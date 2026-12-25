@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "9793e13d20f5ce798dde6d36f2667f79987a34d500d0000ba35950cae6c23002",
+ "source_sha256": "deeb8b5b8e35e80fe6d4f3e5565e94689d47b880ce36d4684b8033ab74116435",
  "texts": {
   "active_sessions": "使用中的工作階段",
   "add_passkey": "新增密碼金鑰",
@@ -211,6 +211,7 @@
   "page_saved": "已儲存的文章",
   "page_scan": "掃描",
   "page_security": "安全中心",
+  "page_shopping": "掃描付款",
   "page_start": "創立企業",
   "page_storefront": "我的店面",
   "page_support": "支援案件",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "9793e13d20f5ce798dde6d36f2667f79987a34d500d0000ba35950cae6c23002",
+ "source_sha256": "deeb8b5b8e35e80fe6d4f3e5565e94689d47b880ce36d4684b8033ab74116435",
  "texts": {
   "active_sessions": "Актыўныя сеансы",
   "add_passkey": "Дадаць ключ доступу",
@@ -211,6 +211,7 @@
   "page_saved": "Захаваныя артыкулы",
   "page_scan": "Сканаваць",
   "page_security": "Цэнтр бяспекі",
+  "page_shopping": "Сканаваць і плаціць",
   "page_start": "Пачаць бізнес",
   "page_storefront": "Мая вітрына",
   "page_support": "Звароты ў падтрымку",

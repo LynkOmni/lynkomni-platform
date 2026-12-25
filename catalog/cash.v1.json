@@ -168,6 +168,15 @@
    "status": "planned"
   },
   {
+   "id": "scan_and_pay_till",
+   "what": "A bag scanned with the shopper's own phone and paid in cash at the till (services/wallet.py paid_cash); the sale is the till's own record",
+   "service": "lynkpos",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": 14,
+   "status": "planned"
+  },
+  {
    "id": "deposit_in_person",
    "what": "A deposit for a pre-order, special order, rental or layaway taken or returned in cash at the till (DepositTaken and DepositSettled with cash)",
    "service": "lynkpos",

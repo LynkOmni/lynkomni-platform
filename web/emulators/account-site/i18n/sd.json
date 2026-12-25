@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "9793e13d20f5ce798dde6d36f2667f79987a34d500d0000ba35950cae6c23002",
+ "source_sha256": "deeb8b5b8e35e80fe6d4f3e5565e94689d47b880ce36d4684b8033ab74116435",
  "texts": {
   "active_sessions": "فعال سيشن",
   "add_passkey": "پاس ڪي شامل ڪريو",
@@ -211,6 +211,7 @@
   "page_saved": "محفوظ ٿيل لکڻيون",
   "page_scan": "اسڪين",
   "page_security": "سلامتي مرڪز",
+  "page_shopping": "اسڪين ڪريو ۽ ادا ڪريو",
   "page_start": "ڪاروبار شروع ڪريو",
   "page_storefront": "منهنجو دڪان",
   "page_support": "سپورٽ ڪيس",

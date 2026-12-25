@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "9793e13d20f5ce798dde6d36f2667f79987a34d500d0000ba35950cae6c23002",
+ "source_sha256": "deeb8b5b8e35e80fe6d4f3e5565e94689d47b880ce36d4684b8033ab74116435",
  "texts": {
   "active_sessions": "செயலில் உள்ள அமர்வுகள்",
   "add_passkey": "கடவுச்சாவியைச் சேர்க்கவும்",
@@ -211,6 +211,7 @@
   "page_saved": "சேமித்த பதிவுகள்",
   "page_scan": "ஸ்கேன் செய்",
   "page_security": "பாதுகாப்பு மையம்",
+  "page_shopping": "ஸ்கேன் செய்து செலுத்து",
   "page_start": "வணிகம் தொடங்குங்கள்",
   "page_storefront": "என் கடைமுகப்பு",
   "page_support": "உதவிக் கோரிக்கைகள்",

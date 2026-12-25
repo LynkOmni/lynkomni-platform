@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "9793e13d20f5ce798dde6d36f2667f79987a34d500d0000ba35950cae6c23002",
+ "source_sha256": "deeb8b5b8e35e80fe6d4f3e5565e94689d47b880ce36d4684b8033ab74116435",
  "texts": {
   "active_sessions": "Ενεργές συνεδρίες",
   "add_passkey": "Προσθήκη κλειδιού πρόσβασης",
@@ -211,6 +211,7 @@
   "page_saved": "Αποθηκευμένα άρθρα",
   "page_scan": "Σάρωση",
   "page_security": "Κέντρο ασφάλειας",
+  "page_shopping": "Σάρωση και πληρωμή",
   "page_start": "Ξεκινήστε επιχείρηση",
   "page_storefront": "Η βιτρίνα μου",
   "page_support": "Υποθέσεις υποστήριξης",

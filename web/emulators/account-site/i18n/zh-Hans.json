@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "9793e13d20f5ce798dde6d36f2667f79987a34d500d0000ba35950cae6c23002",
+ "source_sha256": "deeb8b5b8e35e80fe6d4f3e5565e94689d47b880ce36d4684b8033ab74116435",
  "texts": {
   "active_sessions": "活动会话",
   "add_passkey": "添加通行密钥",
@@ -211,6 +211,7 @@
   "page_saved": "已保存的文章",
   "page_scan": "扫描",
   "page_security": "安全中心",
+  "page_shopping": "扫描付款",
   "page_start": "创办企业",
   "page_storefront": "我的店面",
   "page_support": "支持工单",

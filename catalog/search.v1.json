@@ -2282,6 +2282,19 @@
    "status": "planned"
   },
   {
+   "url": "https://shop.lynkomni.com/{username}/scan-and-pay",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-scan-and-pay",
+   "description_key": "seo_desc_shop-username-scan-and-pay",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/scan-and-pay"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}/betting",
    "kind": "site",
    "title_key": "seo_title_shop-username-betting",

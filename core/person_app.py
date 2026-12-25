@@ -103,7 +103,7 @@ def problems():
     out += [f"{p} is in two places" for p in set(pages) if pages.count(p) > 1]
     with open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8") as f:
         a = json.load(f)
-    paths = {"pay.lynkomni.com": a["pay_paths"], "shop.lynkomni.com": a["shop_paths"], "app.lynkomni.com": [p if isinstance(p, str) else p["path"] for p in a["app_paths"]]}
+    paths = {"pay.lynkomni.com": a["pay_paths"], "shop.lynkomni.com": a["shop_paths"], "account.lynkomni.com": a["account_paths"], "app.lynkomni.com": [p if isinstance(p, str) else p["path"] for p in a["app_paths"]]}
     with open(os.path.join(ROOT, "catalog", "vote.v1.json"), encoding="utf-8") as f:
         paths["vote.lynkomni.com"] = [v for k, v in json.load(f)["voter"]["address"].items() if k not in ("host", "rule")]
     for c in SCAN["codes"]:
