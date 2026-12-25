@@ -42,9 +42,12 @@ const plain = put("plain", "css", `.ws-globe, .ws-menubtn, #screen [data-act], .
 let aside, head;
 [html, head] = take(html, /<header class="pagehead">[\s\S]*?<\/header>\s*/);
 [html, aside] = take(html, /<aside class="panel"[\s\S]*?<\/aside>\s*/);
-let code = "";
-for (;;) { const s = /<script\b[^>]*>([\s\S]*?)<\/script\b[^>]*>\s*/i.exec(html); if (!s) break; code += `${s[1]}\n`; html = html.slice(0, s.index) + html.slice(s.index + s[0].length); }
+let code = "", late = "";
+for (;;) { const s = /<script\b[^>]*>([\s\S]*?)<\/script\b[^>]*>\s*/i.exec(html); if (!s) break; if (s[1].includes("globalThis.__lynkLateRun = ")) late = s[1]; else code += `${s[1]}\n`; html = html.slice(0, s.index) + html.slice(s.index + s[0].length); }
+if (!late) throw new Error("the page has no later part");
+const more = put("more", "js", late);                       // LynkDoc's pages: downloaded when a person opens one of them, never before (ts/src/later.ts wantLate)
 const store = `${read("web", "lite", "hosted.js")}{ const el = (tag, id, inner) => { const e = document.createElement(tag); e.id = id; e.innerHTML = inner; e.hidden = true; document.body.append(e); };
+globalThis.__lynkLateGet = () => { if (document.querySelector("script[data-more]")) return; const s = document.createElement("script"); s.src = "/${more}"; s.dataset.more = ""; s.onerror = () => s.remove(); document.head.append(s); };
 el("div", "lynk-review", ${JSON.stringify(aside[0])}); el("template", "lynk-langs", "{}"); el("template", "lynk-lite", ${JSON.stringify(JSON.stringify({ langs: Object.fromEntries(Object.entries(langs).map(([k, n]) => [k, `/${n}`])), sw: "/sw.js" }))}); }\n`;
 const app = put("app", "js", store + code.replace(/^"use strict";\n/, ""));
 const csp = Object.entries({ ...SAFETY.directives, ...SAFETY.lite_directives }).map(([k, v]) => `${k} ${v}`).join("; ");

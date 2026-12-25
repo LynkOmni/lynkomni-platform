@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hi",
+ "native": "हिन्दी",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "अलार्म",
+  "gwl_k_crash": "टक्कर",
+  "gwl_k_custody": "टूटी हुई सील",
+  "gwl_k_other": "अलार्म",
+  "gwl_k_tamper": "छेड़छाड़",
+  "gwl_k_theft": "संभावित चोरी",
+  "gwl_k_urgent": "तुरंत: नियंत्रण कक्ष चाहिए",
+  "gwl_more": "और अलार्म: {n}",
+  "gwl_n_taken": "संभाला जा रहा है: {n}",
+  "gwl_n_waiting": "प्रतीक्षा में: {n}",
+  "gwl_nobody": "अभी तक किसी ने नहीं सँभाला",
+  "gwl_old": "अद्यतन नहीं है। आख़िरी ख़बर {time} पर।",
+  "gwl_quiet": "कोई खुला अलार्म नहीं",
+  "gwl_rule": "अलार्म कभी आरोप नहीं होता।",
+  "gwl_since": "{time} से",
+  "gwl_taken": "संभाला जा रहा है",
+  "gwl_truck": "ट्रक {n}",
+  "gwl_van": "वैन {n}",
+  "title": "LynkSentry निगरानी दीवार"
+ }
+}

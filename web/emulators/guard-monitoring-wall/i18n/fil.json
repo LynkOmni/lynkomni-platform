@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Mga alarma",
+  "gwl_k_crash": "Banggaan",
+  "gwl_k_custody": "Sirang selyo",
+  "gwl_k_other": "Alarma",
+  "gwl_k_tamper": "Pinakialaman",
+  "gwl_k_theft": "Posibleng pagnanakaw",
+  "gwl_k_urgent": "Agaran: kailangan ang control room",
+  "gwl_more": "Iba pang alarma: {n}",
+  "gwl_n_taken": "Inaasikaso na: {n}",
+  "gwl_n_waiting": "Naghihintay: {n}",
+  "gwl_nobody": "Wala pang humahawak",
+  "gwl_old": "Hindi napapanahon. Huling balita nang {time}.",
+  "gwl_quiet": "Walang bukas na alarma",
+  "gwl_rule": "Ang alarma ay hindi kailanman paratang.",
+  "gwl_since": "Mula {time}",
+  "gwl_taken": "Inaasikaso na",
+  "gwl_truck": "Trak {n}",
+  "gwl_van": "Van na {n}",
+  "title": "Pader ng pagbabantay ng LynkSentry"
+ }
+}

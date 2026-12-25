@@ -140,6 +140,9 @@ function sellFromChannel(prod: number, qtyMilli: number): void {
   LOG.emit("SaleRecorded", sale, "server"); LOG.emit("PaymentRecorded", { payment_id: newId(), sale_id: sale.sale_id, method: "cash", amount: sale.total, status: "cash_received", currency: C.pack().currency }, "server");
   p.level -= qtyMilli; S.total += sale.total; S.count += 1; cart.clear();
 }
+/** An SOS from a basic phone (LynkSentry, ts/src/sentryin.ts LiveSos.press): the cloud raises it once, whichever way it came. */
+const SOS_ME = newId();                  // the sample seller
+function sosFromChannel(): void { LOG.emit("ProtectionAlertRaised", { alert_id: newId(), subject_id: SOS_ME, alert: "sos", level: "urgent" }, "server"); }
 function channelAct(a: string): void {
   const n = /^d(\d)$/.exec(a), long = PH.mode !== "idle" && a.startsWith("nav:") ? document.querySelector<HTMLElement>("#screen .bussd") : null;
   if (long) { long.scrollTop += a === "nav:down" ? 40 : -40; return; }      // the up and down keys read a page longer than the box
@@ -157,7 +160,7 @@ function channelAct(a: string): void {
       const c = parseSms(PH.sms);
       if (!c) PH.reply = t("ch_no_command");
       else if (c.command === "sell") { if (c.pin === PIN && PRODUCTS[c.product]) { sellFromChannel(c.product, c.qty_milli); PH.reply = chRender([["ch_sale_saved", { receipt: S.last }]], (k) => t(k)); } else PH.reply = t("ch_no_command"); }
-      else PH.reply = chRender(chPage({ screen: c.command, prod: null, qty: null, off: 0 }, chCtx()), (k) => t(k));
+      else { if (c.command === "sos_sent") sosFromChannel(); PH.reply = chRender(chPage({ screen: c.command, prod: null, qty: null, off: 0 }, chCtx()), (k) => t(k)); }
       PH.sms = "";
     }
     draw(); return;
@@ -208,8 +211,10 @@ function channelAct(a: string): void {
   }
   if (n) PH.input = (PH.input + n[1]).slice(0, 4);
   else if (a === "call" || a === "soft:left") {
-    const [st, ends, action] = chStep(PH.st, PH.mode === "voice" ? chHeard(PH.input, chShownNames(PH.st, chCtx())) : PH.input, chCtx());   // a voice call: the spoken word back is 0 PH.input = "";
-    if (action) { sellFromChannel(action.sale, action.qty_milli); if (action.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "seller", path: "text", at: Date.now() }, "server"); }
+    const [st, ends, action] = chStep(PH.st, PH.mode === "voice" ? chHeard(PH.input, chShownNames(PH.st, chCtx())) : PH.input, chCtx());   // a voice call: the spoken word back is 0
+    PH.input = "";
+    if (action && "sos" in action) sosFromChannel();
+    else if (action) { sellFromChannel(action.sale, action.qty_milli); if (action.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "seller", path: "text", at: Date.now() }, "server"); }
     PH.st = st; PH.ended = ends;
   }
   draw();

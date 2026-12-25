@@ -14,12 +14,13 @@ KEY_FORM = re.compile(r"^lk_(test|live)_[A-Za-z0-9_-]{32,}$")
 
 class ApiError(Exception):
     """A refusal a developer can act on: its code, the plain reason and the fix. It never carries what was sent."""
-    def __init__(self, code, retry_after=None):
-        self.code, self.retry_after = code, retry_after
+    def __init__(self, code, retry_after=None, detail=()):
+        self.code, self.retry_after, self.detail = code, retry_after, list(detail)
         self.status, self.message, self.fix = REG["errors"][code]
         super().__init__(f"{code}: {self.message}")
     def body(self, request_id):
         out = {"error": {"code": self.code, "message": self.message, "fix": self.fix, "request_id": request_id}}
+        if self.detail: out["error"].update(message=f"{self.message} {'; '.join(self.detail)}.", fields=self.detail)      # names of fields and what they should be, never what was sent
         if self.retry_after is not None: out["error"]["retry_after_s"] = self.retry_after
         return out
 
@@ -28,6 +29,8 @@ def may(role, what): return what in REG["roles"].get(role, ())
 def full(api, scope): return f"{api}:{scope}"
 
 
+def known_scope(s):
+    api, _, name = s.partition(":"); return api in APIS and name in APIS[api]["scopes"]
 def check_scopes(scopes):
     """Every permission by its API and its own name; a wildcard is never accepted."""
     if not scopes: raise ApiError("unknown_scope")
@@ -71,6 +74,11 @@ def end_date_ok(told_on, ends_on):
 
 
 # ---- webhooks
+def destination(url):
+    """The kind of the developer's own cloud place this address names (queue, bus, stream, topic, hub), or None for a web address."""
+    return next((k["id"] for k in REG["destinations"]["kinds"] if re.fullmatch(k["form"], url or "")), None)
+
+
 def endpoint_problem(url, addresses=()):
     """Why an address may not receive notices, or None. `addresses` are what its name points to at that moment: checked when it is
     saved and again before every send, so a name can never be turned towards a private network later."""

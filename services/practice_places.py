@@ -2,7 +2,8 @@
 A test key may belong to one place; then what it makes stays there, what it reads comes from there, and the app's test endpoints are told
 of it like of a real one. A place never touches a real business, and no real record is ever copied into one."""
 import json, secrets, time, uuid
-from core import developers as D, practice as P
+from urllib.parse import parse_qs, urlsplit
+from core import api_fields as F, developers as D, practice as P
 
 DAY = 86400
 
@@ -64,31 +65,41 @@ class PracticePlaces:
 
     def answer(s, place, app, scope, method, path, body, by, t, seen):
         """What the front door gives a test key of this place."""
-        x = s._place(place); doc, kind = x["doc"], P.kind_of(scope); id_ = None if method == "POST" else seen["record"] or s.dev_record(path)
+        x = s._place(place); doc, kind = x["doc"], P.kind_of(scope); (want, id_) = P.asked(scope, method, path)
         s.db.execute("update dv_places set used=? where place=?", (t, place))
         if kind is None: return {"practice": True, "api": scope.split(":")[0], "path": path}
-        if not D.is_write(scope):
+        if want is None: raise D.ApiError("wrong_method")
+        seen["record"] = id_[:80] if id_ else None
+        now = P.time_of(doc, int(t)); look = lambda r: F.shown(doc, r, now) or P.shown(r)      # as a real business answers, or as it was kept when no list of fields is published yet
+        if want in ("list", "one"):
             if id_:
                 r = P.find(doc, id_)
                 if not r or r["kind"] != kind: raise D.ApiError("not_found")
-                return P.shown(r)
-            why, out = P.page(doc, kind, (path.split("after=")[1].split("&")[0] if "after=" in path else None))
+                return look(r)
+            q = {k: v[0] for k, v in parse_qs(urlsplit(path).query).items()}; day = lambda r: time.strftime("%Y-%m-%d", time.gmtime(r["at"]))
+            keep = lambda r: all(look(r).get(k) == q[k] for k in ("state", "project") if k in q and k in F.F["gives"].get(F.reads(kind), {})) and (kind != "pos.sales" or q.get("from", "") <= day(r) <= q.get("to", "9"))
+            why, out = P.page(doc, kind, q.get("after"), look, keep)
             if why: raise D.ApiError(why)
             return out
+        bad = F.wrong(scope, body, bool(id_))                                      # refused for the same reasons and in the same words as by a real business
+        if id_ and scope in F.F["takes"] and bad is None: raise D.ApiError("never_changes" if P.P["kinds"].get(kind, {}).get("fixed") else "wrong_method")
+        if P.fields_problem({k: v for k, v in body.items() if k != "data"} or {"data": ""} if isinstance(body, dict) and scope == "documents:files.write" else body or {}) == "practice_only": raise D.ApiError("practice_only")
+        if bad: raise D.ApiError("wrong_fields", detail=bad)
+        if bad is not None:
+            if id_ and (P.find(doc, id_) or {}).get("kind") != kind: raise D.ApiError("not_found")
+            no = F.refused(doc, scope, body, id_)
+            if no: raise (KeyError if no[0] == 404 else ValueError)(no[1])
+            body = F.kept(scope, body)
         if id_:
             why, r, names = P.change(doc, id_, kind, body or {}, by, int(t)); did = "changed"
             if why: raise D.ApiError(why)
             seen["record"] = id_
-            if not names: return P.shown(r)
+            if not names: return F.answer(doc, scope, r, now) or P.shown(r)
         else:
             why, r = P.make(doc, kind, body or {}, by, int(t)); did = "made"
             if why: raise D.ApiError(why)
             seen["record"] = r["id"]
-        s._keep(place, doc, t); s._tell(x, kind, r, did, t); return P.shown(r)
-    @staticmethod
-    def dev_record(path):
-        from services.developers import record_in
-        return record_in(path)
+        s._keep(place, doc, t); s._tell(x, kind, r, did, t); return F.answer(doc, scope, r, now) or P.shown(r)
     def happen(s, place, by, kind, fields, now=None):
         """Something happens in the practice business itself, as if at its till: the app hears of it like of a real sale."""
         x = s._mine(place, by); t = time.time() if now is None else now
@@ -104,6 +115,7 @@ class PracticePlaces:
         for (h,) in s.db.execute("select hook from dv_hooks where app=? and env='test' and state in ('on','stopped')", (x["app"],)).fetchall():
             h = s.dev._hook(h)
             if type_ in h["events"]: s.dev._line_up(h, x["place"], e, t)
+        s.dev.rules.heard(x["app"], x["place"], e, t, False)
         s.db.commit()
 
     def record(s, place, by, id_):

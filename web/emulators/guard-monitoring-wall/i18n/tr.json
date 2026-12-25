@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Alarmlar",
+  "gwl_k_crash": "Çarpışma",
+  "gwl_k_custody": "Kırık mühür",
+  "gwl_k_other": "Alarm",
+  "gwl_k_tamper": "Kurcalama",
+  "gwl_k_theft": "Olası hırsızlık",
+  "gwl_k_urgent": "Acil: kontrol odası gerekli",
+  "gwl_more": "Diğer alarmlar: {n}",
+  "gwl_n_taken": "İlgileniliyor: {n}",
+  "gwl_n_waiting": "Bekleyen: {n}",
+  "gwl_nobody": "Henüz kimse üstlenmedi",
+  "gwl_old": "Güncel değil. Son haber saati {time}.",
+  "gwl_quiet": "Açık alarm yok",
+  "gwl_rule": "Alarm asla bir suçlama değildir.",
+  "gwl_since": "Başlangıç {time}",
+  "gwl_taken": "İlgileniliyor",
+  "gwl_truck": "Kamyon {n}",
+  "gwl_van": "Kamyonet {n}",
+  "title": "LynkSentry izleme duvarı"
+ }
+}

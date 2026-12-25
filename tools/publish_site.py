@@ -8,7 +8,7 @@ scripts read is exactly what everyone sees. The app then takes the same page ove
 Beside the pages it writes: a sitemap for each language and kind with real dates (a page's date moves only when its words change;
 --before is the last published _lynk/pages.json), the list of changed addresses for search engines (_lynk/changed.json, sent only
 by the deploy step), the IndexNow key file, robots.txt, llms.txt, the permanent redirects, and the headers of every file."""
-import argparse, datetime, functools, hashlib, html as H, http.server, json, os, re, subprocess, sys, threading
+import argparse, datetime, functools, hashlib, html as H, http.server, json, os, re, shutil, subprocess, sys, threading
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -85,7 +85,7 @@ def draw(port, lang, paths):
         pg.on("pageerror", lambda e: wrong.append(str(e)))
         pg.goto(f"http://127.0.0.1:{port}{SF.lang_url(ORIGIN, lang)[len(ORIGIN):] or '/'}"); pg.wait_for_selector(f'#screen[lang="{lang}"] h1', timeout=60000)
         for path in paths:
-            pg.evaluate(GO, path); pg.wait_for_timeout(60); pg.evaluate("() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
+            pg.evaluate(GO, path); pg.wait_for_timeout(60); pg.wait_for_selector("#screen [data-due]", state="detached", timeout=60000); pg.evaluate("() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
             out[path] = pg.evaluate(TAKE)
         b.close()
     if wrong: raise SystemExit(f"{lang}: {wrong[0]}")
@@ -131,6 +131,12 @@ def publish(folder, langs, only=None, before=None, date=None, jobs=2):
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<sitemap><loc>{ORIGIN}/{n}</loc><lastmod>{d}</lastmod></sitemap>\n" for n, d in maps) + "</sitemapindex>\n")
     own = SF.files()
     for n in ("robots.txt", "llms.txt"): write(n, own[n])
+    given = os.path.join(ROOT, "web", "site", "developers")                                  # the documentation as text, the API description, the kits and the vote checking tool, exactly as they are
+    for at, _, names in os.walk(given):
+        for n in names:
+            to = os.path.join(folder, "developers", os.path.relpath(os.path.join(at, n), given)); os.makedirs(os.path.dirname(to), exist_ok=True)
+            if os.path.exists(to): raise SystemExit(f"two files for one address: {to}")
+            shutil.copyfile(os.path.join(at, n), to)
     site = load("catalog", "site.v1.json")["publish"]; write(f"{site['indexnow_key']}.txt", site["indexnow_key"])
     addr = load("catalog", "addresses.v1.json"); folders = [""] + ["/" + SF.lang_url(ORIGIN, l)[len(ORIGIN) + 1:] for l in all_langs if l != "en"]
     rules = [f"{f}{a} {f}{b} 301" for f in folders for a, b in addr["redirects"].items()] + [f"{f}{g} {f}/404.html 410" for f in folders for g in addr["system"]["gone"]["paths"]]

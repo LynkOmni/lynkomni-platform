@@ -494,6 +494,19 @@
    "status": "built"
   },
   {
+   "id": "no-network-sending",
+   "asset": "safety",
+   "threat": "Someone who carries a location message reads it, changes it or sends a false one",
+   "enforced_in": [
+    "services/location_send.py",
+    "core/location_send.py",
+    "services/sealing.py"
+   ],
+   "test": "tests/test_location_send.py::test_only_the_device_itself_is_believed",
+   "build_section": "7B",
+   "status": "built"
+  },
+  {
    "id": "api-keys-and-webhooks",
    "asset": "accounts",
    "threat": "A leaked key or forged webhook acts for a merchant",

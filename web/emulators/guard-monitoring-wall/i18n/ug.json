@@ -1,0 +1,29 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ug",
+ "native": "ئۇيغۇرچە",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "ئاگاھلاندۇرۇشلار",
+  "gwl_k_crash": "سوقۇلۇش",
+  "gwl_k_custody": "بۇزۇلغان پېچەت",
+  "gwl_k_other": "ئاگاھلاندۇرۇش",
+  "gwl_k_tamper": "چېقىلىش",
+  "gwl_k_theft": "ئوغرىلىق بولۇشى مۇمكىن",
+  "gwl_k_urgent": "جىددىي: كونترول ئۆيى كېرەك",
+  "gwl_more": "باشقا ئاگاھلاندۇرۇشلار: {n}",
+  "gwl_n_taken": "بىر تەرەپ قىلىنىۋاتىدۇ: {n}",
+  "gwl_n_waiting": "كۈتۈۋاتقان: {n}",
+  "gwl_nobody": "تېخى ھېچكىم ئۈستىگە ئالمىدى",
+  "gwl_old": "يېڭىلانمىغان. ئاخىرقى خەۋەر {time}.",
+  "gwl_quiet": "ئوچۇق ئاگاھلاندۇرۇش يوق",
+  "gwl_rule": "ئاگاھلاندۇرۇش ھەرگىز ئەيىبلەش ئەمەس.",
+  "gwl_since": "{time} دىن بېرى",
+  "gwl_taken": "بىر تەرەپ قىلىنىۋاتىدۇ",
+  "gwl_truck": "يۈك ماشىنىسى {n}",
+  "gwl_van": "فۇرگون {n}",
+  "title": "LynkSentry كۆزىتىش تېمى"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Larm",
+  "gwl_k_crash": "Krock",
+  "gwl_k_custody": "Bruten plombering",
+  "gwl_k_other": "Larm",
+  "gwl_k_tamper": "Manipulering",
+  "gwl_k_theft": "Möjlig stöld",
+  "gwl_k_urgent": "Brådskande: kontrollrummet behövs",
+  "gwl_more": "Fler larm: {n}",
+  "gwl_n_taken": "Hanteras: {n}",
+  "gwl_n_waiting": "Väntar: {n}",
+  "gwl_nobody": "Ingen har det ännu",
+  "gwl_old": "Inte aktuell. Senaste nytt {time}.",
+  "gwl_quiet": "Inga öppna larm",
+  "gwl_rule": "Ett larm är aldrig en anklagelse.",
+  "gwl_since": "Sedan {time}",
+  "gwl_taken": "Hanteras",
+  "gwl_truck": "Lastbil {n}",
+  "gwl_van": "Skåpbil {n}",
+  "title": "LynkSentry-övervakningsvägg"
+ }
+}

@@ -21,10 +21,10 @@ from services import translation as t  # noqa: E402
 
 
 def main(emulator, folder, only=None):
-    SHARED = {"shell": os.path.join(ROOT, "web", "shell"), "pos": os.path.join(ROOT, "web", "pos"), "footer": os.path.join(ROOT, "web", "footer"), "tracking": os.path.join(ROOT, "web", "tracking"), "navigation": os.path.join(ROOT, "web", "navigation"), "chat": os.path.join(ROOT, "web", "chat"), "assist": os.path.join(ROOT, "web", "assist"), "office": os.path.join(ROOT, "web", "office"), "names": os.path.join(ROOT, "web", "names"), "nameinfo": os.path.join(ROOT, "web", "nameinfo"), "map": os.path.join(ROOT, "web", "map"), "wait": os.path.join(ROOT, "web", "wait"), "shared": os.path.join(ROOT, "web", "shared"), "work": os.path.join(ROOT, "web", "work"), "fields": os.path.join(ROOT, "web", "fields"), "plans": os.path.join(ROOT, "web", "plans"), "waysin": os.path.join(ROOT, "web", "waysin"), "outlink": os.path.join(ROOT, "web", "outlink"), "permissions": os.path.join(ROOT, "web", "permissions"), "portal": os.path.join(ROOT, "web", "portal"), "suggest": os.path.join(ROOT, "web", "suggest"), "blog": os.path.join(ROOT, "web", "blog"), "ideas": os.path.join(ROOT, "web", "ideas"), "menuorder": os.path.join(ROOT, "web", "menuorder"), "person": os.path.join(ROOT, "web", "person"), "market": os.path.join(ROOT, "web", "market"), "checkout": os.path.join(ROOT, "web", "checkout"), "email": os.path.join(ROOT, "web", "email"), "hardware": os.path.join(ROOT, "web", "hardware")}   # shared word packs: the shell's, the POS devices' and the footer's words
+    SHARED = {"devdocs": os.path.join(ROOT, "web", "devdocs"), "shell": os.path.join(ROOT, "web", "shell"), "pos": os.path.join(ROOT, "web", "pos"), "footer": os.path.join(ROOT, "web", "footer"), "tracking": os.path.join(ROOT, "web", "tracking"), "navigation": os.path.join(ROOT, "web", "navigation"), "chat": os.path.join(ROOT, "web", "chat"), "assist": os.path.join(ROOT, "web", "assist"), "office": os.path.join(ROOT, "web", "office"), "names": os.path.join(ROOT, "web", "names"), "nameinfo": os.path.join(ROOT, "web", "nameinfo"), "map": os.path.join(ROOT, "web", "map"), "wait": os.path.join(ROOT, "web", "wait"), "shared": os.path.join(ROOT, "web", "shared"), "work": os.path.join(ROOT, "web", "work"), "fields": os.path.join(ROOT, "web", "fields"), "plans": os.path.join(ROOT, "web", "plans"), "waysin": os.path.join(ROOT, "web", "waysin"), "outlink": os.path.join(ROOT, "web", "outlink"), "permissions": os.path.join(ROOT, "web", "permissions"), "portal": os.path.join(ROOT, "web", "portal"), "suggest": os.path.join(ROOT, "web", "suggest"), "blog": os.path.join(ROOT, "web", "blog"), "ideas": os.path.join(ROOT, "web", "ideas"), "menuorder": os.path.join(ROOT, "web", "menuorder"), "person": os.path.join(ROOT, "web", "person"), "market": os.path.join(ROOT, "web", "market"), "checkout": os.path.join(ROOT, "web", "checkout"), "email": os.path.join(ROOT, "web", "email"), "hardware": os.path.join(ROOT, "web", "hardware")}   # shared word packs: the shell's, the POS devices' and the footer's words
     base = SHARED.get(emulator) or os.path.join(ROOT, "web", "emulators", emulator)
     catalog = json.load(open(os.path.join(base, "strings.en.json"), encoding="utf-8"))
-    table, errors = {}, []
+    table, mine, errors = {}, {}, []
     wanted = [x for x in only.split(",") if x] if only else None
     for lang in t.languages():
         if lang == "en" or (wanted and lang not in wanted):
@@ -37,7 +37,7 @@ def main(emulator, folder, only=None):
         if set(tr) != set(catalog):
             errors.append(f"{lang}: keys differ from strings.en.json: {sorted(set(tr) ^ set(catalog))}")
             continue
-        table[lang] = {catalog[k]: tr[k] for k in catalog}
+        table[lang] = {catalog[k]: tr[k] for k in catalog}; mine[lang] = tr
         for k in catalog:
             why = t.problems(catalog[k], t.ascii_digits(tr[k]).strip())
             if why:
@@ -54,6 +54,12 @@ def main(emulator, folder, only=None):
             continue
         why = {}
         pack = t.build_pack(catalog, lang, engine, reasons=why)
+        # one English text may be two different words elsewhere ("On" a day, "On" for a switch): each key keeps its own translation
+        left = {k: v for k, v in catalog.items() if lang != "en" and not why and table[lang][v] != mine[lang][k]}
+        while left:
+            turn = {v: k for k, v in left.items()}; sub = {k: v for v, k in turn.items()}
+            pack["texts"].update(t.build_pack(sub, lang, t.TableTranslator({lang: {v: mine[lang][k] for k, v in sub.items()}}), reasons=why)["texts"])
+            left = {k: v for k, v in left.items() if k not in sub}
         if why:
             print(f"{lang}: refused {why}")
             return 1

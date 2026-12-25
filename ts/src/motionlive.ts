@@ -16,7 +16,9 @@ export type MoCostKind = (typeof MOT.costs.kinds)[number];
 export type MoEnergy = keyof typeof MOT.fuel.energies;
 export interface MoRes { ok: boolean; why?: string; id?: string }
 export interface MoPerson { id: string; role: string }
-export interface MoUnit { id: string; name: string; kind: LocKind; energy: MoEnergy; tank: number; reading_m: number; reading_t: number; by: string }
+export interface MoUnit { id: string; name: string; kind: LocKind; energy: MoEnergy; tank: number; reading_m: number; reading_t: number; by: string; size?: MoSize }
+/** Outside measures with the load on: centimetres and kilograms, for places and roads with a limit. */
+export interface MoSize { h_cm?: number; w_cm?: number; l_cm?: number; kg?: number }
 export interface MoTrip extends LocTrip { id: string; unit: string; driver: string | null; purpose: MoPurpose | null; claimed: string | null; differs_m: number }
 export interface MoPlan { id: string; unit: string; name: string; metres: number | null; engine_seconds: number | null; days: number | null; last_m: number; last_s: number; last_day: string }
 export interface MoDue { plan: string; unit: string; name: string; state: "ok" | "soon" | "due"; left_m: number | null; left_s: number | null; left_days: number | null }
@@ -60,6 +62,16 @@ export class LiveMotion {
     const id = this.id("u");
     this.units.push({ id, name: u.name.trim(), kind: u.kind, energy: u.energy ?? "liquid", tank: u.tank ?? 0, reading_m: u.reading_m ?? 0, reading_t: this.now(), by: u.by });
     return { ok: true, id };
+  }
+
+  /** A unit's measures for routes; one left out is simply not known. */
+  setSize(unit: string, size: MoSize, by: string): MoRes {
+    const u = this.unit(unit), v = Object.values(size).filter((x) => x !== undefined);
+    if (!u) return moNo("no_unit");
+    if (!this.may(by, "manage")) return moNo("not_allowed");
+    if (!v.length || !v.every((x) => wholeUp(x) && x > 0)) return moNo("size");
+    u.size = { ...size };
+    return { ok: true };
   }
 
   /** The distance on the clock: the last reading and every trip that ended since. */

@@ -1,0 +1,40 @@
+# LynkSurvey
+
+This API answers in practice today. Real businesses follow when the APIs open.
+
+| Permission | What it does |
+|---|---|
+| survey:surveys.read | Reads only |
+| survey:surveys.write | Makes changes |
+| survey:answers.read | Reads only |
+| survey:results.read | Reads only |
+| survey:webhooks | Reads only |
+| survey:tracking.read | Reads only |
+| survey:tracking.events | Reads only |
+
+## What you can ask
+
+| Request | Permission |
+|---|---|
+| GET /v1/survey/surveys | survey:surveys.read |
+| GET /v1/survey/surveys/{record} | survey:surveys.read |
+| POST /v1/survey/surveys | survey:surveys.write |
+| PATCH /v1/survey/surveys/{record} | survey:surveys.write |
+| GET /v1/survey/answers | survey:answers.read |
+| GET /v1/survey/answers/{record} | survey:answers.read |
+| GET /v1/survey/results | survey:results.read |
+| GET /v1/survey/results/{record} | survey:results.read |
+
+```
+curl "https://api.lynkomni.com/v1/survey/surveys" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| SurveyAnswerReceived | answer_id |
+| SurveyResultsVerified | survey_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

@@ -293,6 +293,61 @@
    "offered",
    "in_progress",
    "completed"
+  ],
+  "shipment": [
+   "prepared",
+   "picked_up",
+   "at_hub",
+   "on_the_way",
+   "out_for_delivery",
+   "at_pickup_point",
+   "problem",
+   "delivered"
+  ],
+  "asset_trip": [
+   "started",
+   "completed"
+  ],
+  "rental": [
+   "handed_over",
+   "item_back"
+  ],
+  "sentry_incident": [
+   "raised",
+   "closed"
+  ],
+  "trip": [
+   "started",
+   "completed"
+  ],
+  "voyage": [
+   "planned",
+   "under_way",
+   "overdue",
+   "arrived",
+   "cancelled"
+  ],
+  "flight": [
+   "planned",
+   "in_the_air",
+   "overdue",
+   "landed",
+   "cancelled"
+  ],
+  "unit_service": [
+   "due",
+   "in_progress",
+   "completed"
+  ],
+  "unit_document": [
+   "due",
+   "requested",
+   "renewed",
+   "expired"
+  ],
+  "theft_recovery": [
+   "started",
+   "closed"
   ]
  }
 }

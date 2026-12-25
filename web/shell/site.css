@@ -485,3 +485,12 @@
 .ws-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; } .ws-guide { display: flex; flex-direction: column; gap: 12px; } .ws-guide h2 { margin: 0; font: 700 20px var(--font-heading); } .ws-guidepic svg { display: block; inline-size: 100%; max-inline-size: 320px; block-size: auto; margin-inline: auto; }
 .ws-steps { list-style: decimal; margin: 0; padding-inline-start: 1.5em; color: var(--text-primary); } .ws-steps li { display: list-item; margin-block: 0 10px; } .ws-steps li::marker { font-weight: 700; color: var(--brand-ink); } .ws-askmodel { margin-block-start: 32px; }
 .ws-tool .ws-wkh + .ws-tkhelp { margin-block-start: 0; }
+/* The website's chat (ts/src/sitechat.ts, CHAT IDENTITY 119): LynkAssist's picture in the header and its conversation below it. */
+.ws-chatbtn { display: inline-flex; align-items: center; gap: 8px; padding-inline: 8px 14px; } .ws-chatbtn .ch-pic { flex: none; }
+[data-columns="1"] .ws-chatword { display: none; } [data-columns="1"] .ws-chatbtn { inline-size: 44px; padding: 0; justify-content: center; }
+.ws-chat { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; block-size: min(560px, 72vh); overflow: hidden; }
+.ws-chat .ch-thread { min-block-size: 0; } .ws-cbnote { margin: 0 12px; font: 400 13px/1.4 var(--font-body); color: var(--text-secondary); }
+.ws-cbgo { display: block; margin-block-start: 4px; } .ws-cbgo .ws-textlink { display: inline-flex; align-items: center; min-block-size: 44px; } .ws-cbclose { margin-inline: 12px; }
+@media (max-width: 359px) { .ws-menubtn > span:last-child { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); } .ws-menubtn { inline-size: 44px; padding: 0; justify-content: center; } }
+.ws-mvfacts dl { margin: 0 0 12px; display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); } .ws-mvfacts dt { font: 600 13px/1.4 var(--font-body); color: var(--text-secondary); } .ws-mvfacts dd { margin: 0; }
+.ws-mvfacts.ws-panel { max-inline-size: none; margin-block-end: 16px; } .ws-mvfacts .ws-soon { margin: 0; } .ws-mvfacts ~ .ws-pfnote { margin-block-start: 16px; }

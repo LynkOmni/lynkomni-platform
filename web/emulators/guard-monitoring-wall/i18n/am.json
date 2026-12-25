@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "am",
+ "native": "አማርኛ",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "ማንቂያዎች",
+  "gwl_k_crash": "ግጭት",
+  "gwl_k_custody": "የተሰበረ ማኅተም",
+  "gwl_k_other": "ማንቂያ",
+  "gwl_k_tamper": "መነካካት",
+  "gwl_k_theft": "ስርቆት ሊሆን ይችላል",
+  "gwl_k_urgent": "አስቸኳይ፦ የመቆጣጠሪያ ክፍል ያስፈልጋል",
+  "gwl_more": "ተጨማሪ ማንቂያዎች፦ {n}",
+  "gwl_n_taken": "እየተያዘ ነው፦ {n}",
+  "gwl_n_waiting": "በመጠባበቅ ላይ፦ {n}",
+  "gwl_nobody": "እስካሁን ማንም አልያዘውም",
+  "gwl_old": "ወቅታዊ አይደለም። የመጨረሻው ዜና በ{time}።",
+  "gwl_quiet": "ክፍት ማንቂያ የለም",
+  "gwl_rule": "ማንቂያ ፈጽሞ ክስ አይደለም።",
+  "gwl_since": "ከ{time} ጀምሮ",
+  "gwl_taken": "እየተያዘ ነው",
+  "gwl_truck": "የጭነት መኪና {n}",
+  "gwl_van": "ቫን {n}",
+  "title": "የLynkSentry መከታተያ ግድግዳ"
+ }
+}

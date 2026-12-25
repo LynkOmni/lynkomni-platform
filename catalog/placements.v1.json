@@ -487,7 +487,7 @@
   {
    "id": "lynkhub",
    "kind": "service",
-   "what": "LynkHub, the developer console (part of LynkDev)",
+   "what": "LynkHub, where businesses find, join and leave apps made by others, and developers show theirs (part of LynkDev)",
    "places": [
     "footer",
     "help",
