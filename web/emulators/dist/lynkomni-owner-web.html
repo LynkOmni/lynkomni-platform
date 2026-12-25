@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-nW2PkWjgMTd76dA31hhBREgirnHeoe/4n+Vrfa6KAKg=' 'sha256-KNZB8mEcihooumIO/xtwfS0oURXxEEHfE7+egQAJ54w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-DIpdDR4FJiJceAflddvjW2jbvsY2Kbh455k6AIMoGKg=' 'sha256-KNZB8mEcihooumIO/xtwfS0oURXxEEHfE7+egQAJ54w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -17651,7 +17651,7 @@ class AdOut {
     drafts() { return this.kept().filter((d) => (d.of ?? "") === this.id); }
     kept() { try {
         const x = JSON.parse(keptValue(ADO_DRAFTS) ?? "[]");
-        return Array.isArray(x) ? x : [];
+        return Array.isArray(x) ? x.filter((d) => Number.isInteger(d?.id)) : [];
     }
     catch {
         return [];
@@ -17774,7 +17774,7 @@ class AdOut {
         const { t, esc } = L, d = this.drafts();
         if (!d.length)
             return "";
-        return `<h2>${esc(t("adp_drafts"))}</h2><ul class="sv-rows">${d.map((x) => `<li><span class="sv-main"><span class="sv-nm" dir="auto" data-names="off">${esc(x.name || x.text || "–")}</span><span class="sv-sub">${esc(L.money(Math.max(0, this.cents(x.total))))}</span></span><button type="button" class="${L.btn.secondary}" data-act="adp:o_go:${x.id}">${esc(t("adp_d_go"))}</button><button type="button" class="${L.btn.secondary}" data-act="adp:o_throw:${x.id}">${esc(t("adp_d_drop"))}</button></li>`).join("")}</ul>`;
+        return `<h2>${esc(t("adp_drafts"))}</h2><ul class="sv-rows">${d.map((x) => `<li><span class="sv-main"><span class="sv-nm" dir="auto" data-names="off">${esc(x.name || x.text || "–")}</span><span class="sv-sub">${esc(L.money(Math.max(0, this.cents(x.total))))}</span></span><button type="button" class="${L.btn.secondary}" data-act="adp:o_go:${esc(String(x.id))}">${esc(t("adp_d_go"))}</button><button type="button" class="${L.btn.secondary}" data-act="adp:o_throw:${esc(String(x.id))}">${esc(t("adp_d_drop"))}</button></li>`).join("")}</ul>`;
     }
     clientsHtml(L) {
         const { t, esc } = L, c = this.clients, num = (n) => new Intl.NumberFormat(L.locale).format(n);
