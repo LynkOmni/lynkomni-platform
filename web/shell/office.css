@@ -274,3 +274,7 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .hf-days { display: flex; align-items: flex-end; gap: 2px; block-size: 120px; border-block-end: 1px solid var(--border-strong); } .hf-day { flex: 1 1 0; min-inline-size: 0; block-size: 100%; display: flex; align-items: flex-end; }
 .hf-day i { inline-size: 100%; background: var(--brand-primary); border-start-start-radius: 2px; border-start-end-radius: 2px; } .hf-day i[data-few] { background: transparent; border: 1px dashed var(--border-strong); }
 .hf-ends { display: flex; justify-content: space-between; margin: 0; color: var(--text-secondary); font-size: 13px; }
+/* LynkMPay: the pieces of proof of a dispute, one per line with its own step beside it */
+.mq-proof { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
+.mq-proof li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 44px; border-block-end: 1px solid var(--border-subtle); }
+.mq-proof li > span:first-child { display: flex; align-items: center; gap: 8px; min-inline-size: 0; overflow-wrap: anywhere; } .mq-proof .note { margin: 0; }
