@@ -1,4 +1,5 @@
 /** Searching the cameras in a person's own words, in every language LynkCCTV speaks. Every expected answer was written by hand first. */
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ckEmpty, ckFits, ckRead } from "../src/camask.js";
@@ -50,4 +51,14 @@ test("CTV-26: a white van, not a taxi, after 20:00, over 64 cameras and 30 days"
 test("the example under the search box is itself understood, in every language", async () => {
   const { readFileSync, readdirSync } = await import("node:fs") as unknown as { readFileSync: (p: string, e: string) => string; readdirSync: (p: string) => string[] }, dir = new URL("../../../web/cctv/i18n", import.meta.url).pathname;
   for (const f of readdirSync(dir)) { const l = f.slice(0, -5), s = JSON.parse(readFileSync(`${dir}/${f}`, "utf8")).texts.cv_q_hint as string, q = ckRead(s, l); assert.deepEqual([q.any, q.after, q.not], [[van], 1200, []], `${l}: ${s} ${JSON.stringify(q)}`); }
+});
+
+test("the words the screens themselves show are understood in every language", () => {
+  const read = (f: string): Record<string, string> => JSON.parse(readFileSync(new URL(`../../../web/${f}`, import.meta.url), "utf8")).texts, no: string[] = [];
+  for (const f of readdirSync(new URL("../../../web/cctv/i18n/", import.meta.url))) {
+    const l = f.slice(0, -5), V = read(`cctv/i18n/${f}`), G = read(`gate/i18n/${f}`);
+    for (const c of ["black", "blue", "green", "grey", "red", "white", "yellow"]) if (ckRead(V[`cv_c_${c}`]!, l).any[0]?.colour !== c) no.push(`${l} ${c}`);
+    for (const k of ["car", "van", "truck", "bus", "motorbike"]) { const q = ckRead(G[`ga_c_${k}`]!, l).any; if (q.length !== 1 || q[0]!.kind !== "vehicle") no.push(`${l} ${k}`); }      // some languages have one word for two of them: a wider answer, never none
+  }
+  assert.deepEqual(no, []);
 });
