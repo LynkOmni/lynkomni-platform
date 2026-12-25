@@ -295,6 +295,19 @@
    "no_spare"
   ]
  },
+ "cloud": {
+  "rule": "Video is locked on the site before it leaves. LynkOmni keeps the locked video and cannot open it. The site's recorder holds the key and gives a phone only what its owner may see. The owner writes down one recovery code when the cloud is switched on; without the site and without the code the video is lost for everybody, LynkOmni included, and the owner is told so first. Each copy is in two places inside the region the owner chose, and is called safe only when both have said so. Video whose time is over is deleted in both places with its key.",
+  "copies": 2,
+  "check_days": 7,
+  "code_groups": 8,
+  "code_group": 5,
+  "states": [
+   "waiting",
+   "one_copy",
+   "safe",
+   "gone"
+  ]
+ },
  "quality": {
   "rule": "What a camera writes, in kilobits a second. The person sees before saving how many days then fit on the disk.",
   "kbps": {
