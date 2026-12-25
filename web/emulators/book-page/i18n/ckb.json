@@ -1,0 +1,14 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ckb",
+ "native": "کوردی",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "پارەی بلیتەکەت نەدراوە. دووبارە لە {address} پارە بدە",
+  "bc_m_hello": "بەخێر بێیت! دەرگاکان کاتژمێر 14:00 دەکرێنەوە.",
+  "bc_m_thanks": "سوپاس، تا ئەو کاتە.",
+  "bc_sample_rooms": "ژوورەکانی دەریاچە"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "th",
+ "native": "ไทย",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "ตั๋วของคุณยังไม่ได้จ่าย จ่ายอีกครั้งที่ {address}",
+  "bc_m_hello": "ยินดีต้อนรับ ประตูเปิดเวลา 14:00",
+  "bc_m_thanks": "ขอบคุณ แล้วพบกัน",
+  "bc_sample_rooms": "ห้องพักริมทะเลสาบ"
+ }
+}

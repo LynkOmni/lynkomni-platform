@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "Billetten din er ikke betalt. Betal igjen på {address}",
+  "bc_m_hello": "Velkommen! Dørene åpner klokken 14:00.",
+  "bc_m_thanks": "Takk, vi ses da.",
+  "bc_sample_rooms": "Innsjørommene"
+ }
+}

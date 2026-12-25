@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "Biletiniz ödenmedi. Şurada yeniden ödeyin: {address}",
+  "bc_m_hello": "Hoş geldiniz! Kapılar 14:00 saatinde açılır.",
+  "bc_m_thanks": "Teşekkürler, görüşürüz.",
+  "bc_sample_rooms": "Göl Odaları"
+ }
+}

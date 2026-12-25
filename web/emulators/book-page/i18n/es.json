@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "es",
+ "native": "Español",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "Su entrada no está pagada. Pague otra vez en {address}",
+  "bc_m_hello": "¡Bienvenidos! Las puertas abren a las 14:00.",
+  "bc_m_thanks": "Gracias, hasta entonces.",
+  "bc_sample_rooms": "Habitaciones del Lago"
+ }
+}

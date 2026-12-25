@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bg",
+ "native": "Български",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "Билетът ви не е платен. Платете отново на {address}",
+  "bc_m_hello": "Добре дошли! Вратите отварят в 14:00.",
+  "bc_m_thanks": "Благодаря, до тогава.",
+  "bc_sample_rooms": "Стаи край Езерото"
+ }
+}

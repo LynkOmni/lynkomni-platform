@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "您的票还没有付款。请在 {address} 再次付款",
+  "bc_m_hello": "欢迎！14:00 开门。",
+  "bc_m_thanks": "谢谢，到时见。",
+  "bc_sample_rooms": "湖畔客房"
+ }
+}

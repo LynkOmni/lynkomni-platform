@@ -1,0 +1,14 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sd",
+ "native": "سنڌي",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "توهان جي ٽڪيٽ جي ادائيگي ناهي ٿي. {address} تي ٻيهر ادا ڪريو",
+  "bc_m_hello": "ڀلي ڪري آيا! دروازا 14:00 تي کلن ٿا.",
+  "bc_m_thanks": "مهرباني، پوءِ ملنداسين.",
+  "bc_sample_rooms": "ڍنڍ جا ڪمرا"
+ }
+}

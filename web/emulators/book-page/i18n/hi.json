@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hi",
+ "native": "हिन्दी",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "आपके टिकट का भुगतान नहीं हुआ। {address} पर फिर भुगतान करें",
+  "bc_m_hello": "स्वागत है! दरवाज़े 14:00 बजे खुलते हैं।",
+  "bc_m_thanks": "धन्यवाद, फिर मिलते हैं।",
+  "bc_sample_rooms": "झील के कमरे"
+ }
+}

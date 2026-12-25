@@ -1,0 +1,6 @@
+{
+ "bc_sample_rooms": "Lake Rooms",
+ "bc_m_hello": "Welcome! The doors open at 14:00.",
+ "bc_m_thanks": "Thank you, see you then.",
+ "bc_m_bad": "Your ticket is not paid. Pay again at {address}"
+}

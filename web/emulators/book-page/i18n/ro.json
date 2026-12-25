@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "Biletul dumneavoastră nu este plătit. Plătiți din nou la {address}",
+  "bc_m_hello": "Bun venit! Ușile se deschid la 14:00.",
+  "bc_m_thanks": "Mulțumesc, pe atunci.",
+  "bc_sample_rooms": "Camerele de la Lac"
+ }
+}

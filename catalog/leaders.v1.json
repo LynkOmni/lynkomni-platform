@@ -1516,8 +1516,8 @@
      "id": "safe_messages",
      "leader": "Scams through messages to guests",
      "lynkomni": "Messages about a booking come only inside LynkChat with the business's checked name; a payment is never asked for outside the pay step",
-     "built": false,
-     "build_in": "8"
+     "built": true,
+     "where": "ts/src/bookfind.ts bfRisk, ts/src/bookpage.ts chatPage (ts/test/bookfind.test.ts)"
     },
     {
      "id": "large_chain",

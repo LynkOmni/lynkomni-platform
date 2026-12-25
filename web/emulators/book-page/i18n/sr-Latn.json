@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr-Latn",
+ "native": "Srpski (latinica)",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "Vaša ulaznica nije plaćena. Platite ponovo na {address}",
+  "bc_m_hello": "Dobro došli! Vrata se otvaraju u 14:00.",
+  "bc_m_thanks": "Hvala, vidimo se tada.",
+  "bc_sample_rooms": "Sobe uz Jezero"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ko",
+ "native": "한국어",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "티켓이 결제되지 않았습니다. {address}에서 다시 결제하세요",
+  "bc_m_hello": "환영합니다! 문은 14:00에 엽니다.",
+  "bc_m_thanks": "감사합니다, 그때 봬요.",
+  "bc_sample_rooms": "호수 객실"
+ }
+}

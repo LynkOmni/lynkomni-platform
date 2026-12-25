@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "Papelniykiqa manam pagasqachu. {address} -pi hukmanta pagay",
+  "bc_m_hello": "¡Allin hamusqayki! Punkukuna 14:00 pachapi kichakunqa.",
+  "bc_m_thanks": "Añay, tupananchikkama.",
+  "bc_sample_rooms": "Qucha Wasikuna"
+ }
+}

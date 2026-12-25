@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "A jegye nincs kifizetve. Fizessen újra itt: {address}",
+  "bc_m_hello": "Üdvözöljük! Az ajtók 14:00 órakor nyílnak.",
+  "bc_m_thanks": "Köszönöm, akkor találkozunk.",
+  "bc_sample_rooms": "Tóparti Szobák"
+ }
+}

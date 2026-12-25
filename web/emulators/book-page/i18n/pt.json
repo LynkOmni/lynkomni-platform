@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pt",
+ "native": "Português",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "O seu bilhete não está pago. Pague outra vez em {address}",
+  "bc_m_hello": "Bem-vindo! As portas abrem às 14:00.",
+  "bc_m_thanks": "Obrigado, até lá.",
+  "bc_sample_rooms": "Quartos do Lago"
+ }
+}

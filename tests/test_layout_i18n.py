@@ -475,6 +475,7 @@ DEVICES = {
     "track-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "pay-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 7 (blueprint 67.9, 67.10)
     "status-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
+    "book-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 8 (BOOKING UPDATE 64)
     "shop-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 7 (blueprint 104)
     "help-center": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
     "map-app": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),              # MAP

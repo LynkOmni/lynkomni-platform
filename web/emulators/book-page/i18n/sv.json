@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "Din biljett är inte betald. Betala igen på {address}",
+  "bc_m_hello": "Välkommen! Dörrarna öppnar klockan 14:00.",
+  "bc_m_thanks": "Tack, vi ses då.",
+  "bc_sample_rooms": "Sjörummen"
+ }
+}

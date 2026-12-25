@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ru",
+ "native": "Русский",
+ "source_sha256": "7c31143a7f352dfd99b9694fd40effe943e1e62792ea349709a1a8842f3453c7",
+ "texts": {
+  "bc_m_bad": "Ваш билет не оплачен. Оплатите ещё раз на {address}",
+  "bc_m_hello": "Добро пожаловать! Двери открываются в 14:00.",
+  "bc_m_thanks": "Спасибо, до встречи.",
+  "bc_sample_rooms": "Комнаты у озера"
+ }
+}
