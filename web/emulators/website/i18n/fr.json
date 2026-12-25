@@ -357,7 +357,7 @@
   "ws_ck_never_third_party_cookies": "Aucun cookie d'autres entreprises",
   "ws_ck_never_tracking_pixels": "Aucun pixel de suivi",
   "ws_ck_none_optional": "LynkOmni ne garde rien de facultatif aujourd'hui.",
-  "ws_ck_notice_choices": "Ce qui peut vous parvenir, vos heures calmes et vos réponses Pas maintenant",
+  "ws_ck_notice_choices": "Combien de notifications peuvent vous parvenir, vos heures calmes et vos réponses Pas maintenant",
   "ws_ck_place_cache": "Fichiers de l'application",
   "ws_ck_place_cookie": "Un petit cookie",
   "ws_ck_place_indexed_db": "Base de données hors ligne",
