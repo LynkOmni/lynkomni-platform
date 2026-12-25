@@ -182,6 +182,20 @@
    "retranslated": 0,
    "texts": 13
   },
+  "email": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-25",
+   "fingerprint": "d4f8a3b77a0c85bf2de227f281531cb4aff598a83bb9c8ab95ff71971cfc6bf9",
+   "retranslated": 0,
+   "texts": 78
+  },
   "fields": {
    "checks": [
     "counts",
@@ -223,6 +237,34 @@
    "fingerprint": "dd03db3441a1991faef500019f05169b8e3a45c16efc1cf7eae431f3b3730b3d",
    "retranslated": 0,
    "texts": 68
+  },
+  "hardware": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-25",
+   "fingerprint": "7e013d9ece820528589b3b6c1b5b37527cba641d660347d78cbb8b4319282bd8",
+   "retranslated": 1,
+   "texts": 52
+  },
+  "help-center": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-25",
+   "fingerprint": "f065af47bd80c79e0d40d3cd7bf7b60aa0ea9664cf4112f9815dae85755a0cc7",
+   "retranslated": 6,
+   "texts": 224
   },
   "ideas": {
    "checks": [
@@ -307,6 +349,20 @@
    "fingerprint": "4193f92d0bd6233441b61b8f6ead611eb5ccd28d6f1d4b62702027eff15a9f07",
    "retranslated": 3,
    "texts": 456
+  },
+  "market": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-25",
+   "fingerprint": "ce8196acd189e91b0af5bd86014eb86c33f289d5d939a17663bc5330780d3b31",
+   "retranslated": 1,
+   "texts": 346
   },
   "menuorder": {
    "checks": [
@@ -643,6 +699,20 @@
    "fingerprint": "638891f5589fc6bc8ac200c3a7a91f61c3bcdebb3290e881a23b565cfc70c0ef",
    "retranslated": 1,
    "texts": 47
+  },
+  "support-page": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-25",
+   "fingerprint": "5b9cd11f7119cf117d905512734f9a70f9e501647015a469aeb30100e8aef29c",
+   "retranslated": 0,
+   "texts": 119
   },
   "survey-page": {
    "checks": [
