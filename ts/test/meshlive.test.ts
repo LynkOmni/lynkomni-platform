@@ -45,7 +45,7 @@ test("MSH-06 a removed phone learns nothing more, although everybody is offline"
 });
 test("MSH-07 a stranger's device carries a sealed batch and can neither read nor change it", () => {
   const { cloud, dev } = setUp(), a = dev("a"), s = dev("s", ALL, "neighbour", "p9"); a.write("SaleShared", "s1", "secret"); a.batch("b1", "secret takings"); const m = meMeet(a, s, "bluetooth"); assert.equal(m.b.records, 0); assert.equal(m.b.packets, 1); assert.equal(s.recs.size, 0);
-  const p = s.held.get("b1")!; p.body = `${p.body.slice(0, -4)}9}"}`; s.upload("wifi", cloud.take); assert.equal(cloud.got.length, 0, "a changed batch is refused"); a.upload("wifi", cloud.take); assert.equal(cloud.got.length, 1);
+  const p = s.held.get("b1")!; p.body = `${p.body.slice(0, -4)}9}"}`; s.upload("wifi", cloud.take); assert.equal(cloud.got.length, 0, "a changed batch is refused"); meMeet(s, a, "lan"); assert.equal(a.state("b1"), "sent", "and the good one still counts"); a.upload("wifi", cloud.take); assert.equal(cloud.got.length, 1);
 });
 test("MSH-08 nobody but the cloud can say accepted", () => {
   const { dev } = setUp(), a = dev("a"), liar = dev("liar"); a.batch("b1", "x"); liar.answers.set("b1", { id: "b1", ok: true, at: 0, signed: { text: '{"id":"b1","ok":true,"at":0}', sig: "made up" } }); meMeet(a, liar, "lan"); assert.notEqual(a.state("b1"), "accepted");

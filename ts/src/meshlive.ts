@@ -111,7 +111,8 @@ export class LiveMesh {
   /** With internet of its own: hands packets over, most urgent first, and takes the signed answers. */
   upload(net: "wifi" | "mobile" | "none", cloud: (p: MeCarried) => MeSigned | null): number {
     const d = new Date(this.now() * 1000).toISOString().slice(0, 10); if (d !== this.day) { this.day = d; this.mobileUsed = 0; } let n = 0;
-    for (const p of meOrder([...this.held.values()])) { if (!meUploadOk(net, p.size, p.own || p.kind === "sos", this.mobileUsed)) continue; const a = cloud(p); if (net === "mobile" && !p.own) this.mobileUsed += p.size; if (p.own) this.given.add(p.id); if (a && this.takeAnswer(a)) n++; } return n;
+    for (const p of meOrder([...this.held.values()])) { if (!meUploadOk(net, p.size, p.own || p.kind === "sos", this.mobileUsed)) continue; const a = cloud(p); if (net === "mobile" && !p.own) this.mobileUsed += p.size; if (p.own) this.given.add(p.id); if (a && this.takeAnswer(a)) n++; else if (!a && !p.own) this.held.delete(p.id);   // a copy the cloud cannot read helps nobody; the device that made it still has the good one
+    } return n;
   }
   /** The list of nearby devices, by the name the owner gave each. */
   near(): { name: string; way: MeWay; word: "here" | "quiet" | "gone"; same: boolean }[] { const t = this.now(); return [...this.heard.values()].filter((x) => meNear(x.at, t) !== "gone").sort((a, b) => (a.name < b.name ? -1 : 1)).map((x) => ({ name: x.name, way: x.way, word: meNear(x.at, t), same: x.same })); }

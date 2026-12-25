@@ -98,6 +98,7 @@ import type { OfficeView } from "../../../ts/src/officeview.js";
 import type { WorkView } from "../../../ts/src/workview.js";
 import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
+import type { MeshDemo } from "../../../ts/src/meshdemo.js";
 import type { DdLook, DeskDemo } from "../../../ts/src/deskdemo.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import type { CartDemo, CpLook } from "../../../ts/src/cartdemo.js";
@@ -1320,6 +1321,11 @@ function heldList(): string {
   return `<div class="card" data-item="reserved_stock"><h2>${esc(t("sf_reserved"))}</h2>${rows.length ? `<ul class="list">${rows.join("")}</ul>` : `<p class="sub">${esc(t("sf_none_held"))}</p>`}<p class="sub">${esc(t("sf_stock_note"))}</p></div>`;
 }
 /** LynkMarket orders, problems, returns, reviews and figures (ts/src/marketdesk.ts), from the page's later part; the answers here are the sandbox's. */
+let MESH_NEAR: MeshDemo | null = null;                       // nearby devices (LynkMesh), on a labelled sample
+function nearBox(): string {
+  if (!lateReady()) { whenLate(() => draw()); return `<div class="card">${skeletonHtml("list", t("loading"))}</div>`; }
+  MESH_NEAR ??= new (late<typeof MeshDemo>("MeshDemo"))(nowS); return MESH_NEAR.html({ t, icon, time: (s) => clock(s * 1000), btn: "ghost small", owner: canChangeSettings(S.role) });
+}
 let MD: { key: string; desk: DeskDemo } | null = null;
 function mdDesk(): DeskDemo {
   const key = S.country;
@@ -1713,7 +1719,7 @@ function hubBody(id: string): string {
     case "team": extra = `<label class="switch"><span>${esc(t("staff_profit"))}</span><input type="checkbox" data-in="perm" ${S.perms.staffSeeProfit ? "checked" : ""} ${canChangeSettings(S.role) ? "" : 'disabled data-why="owner_only"'}></label>
       ${canChangeSettings(S.role) ? "" : `<p>${esc(t("owner_only"))}</p>`}<ul class="list card">${S.staff.map((x) => row(x.name, t("role_" + x.role))).join("")}</ul>
       <button class="ghost inline" data-act="invite">${esc(t("invite_staff"))}</button><button class="ghost inline" data-act="clock">${esc(t(S.clockedIn ? "clock_out" : "clock_in"))}</button>${pmTeam()}`; break;
-    case "branches_devices": extra = `<button class="rowbtn card" data-item="emulators_link" data-act="hub:emulators">${icon("ui-grid", "prod")}<span class="main"><span class="nm">${esc(t("emp_title"))}</span><span class="sub">${esc(t("emp_intro"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; extra += `<ul class="list card">${S.devices.map((d) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(d.name)}</span><span class="sub">${esc(t(d.revoked ? "revoked" : "active"))}</span></span>${d.revoked ? "" : `<button class="ghost small" data-act="revoke:${d.id}">${esc(t("it_revoke"))}</button>`}</div></li>`).join("")}</ul><p class="sub">${esc(t("wipe_help"))}</p>${m3Devices()}`; extra += `<h2>${esc(t("dv_title"))}</h2>${hardwarePageHtml(HWL, HWS, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x) })}`; break;
+    case "branches_devices": extra = `<button class="rowbtn card" data-item="emulators_link" data-act="hub:emulators">${icon("ui-grid", "prod")}<span class="main"><span class="nm">${esc(t("emp_title"))}</span><span class="sub">${esc(t("emp_intro"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; extra += `<ul class="list card">${S.devices.map((d) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(d.name)}</span><span class="sub">${esc(t(d.revoked ? "revoked" : "active"))}</span></span>${d.revoked ? "" : `<button class="ghost small" data-act="revoke:${d.id}">${esc(t("it_revoke"))}</button>`}</div></li>`).join("")}</ul><p class="sub">${esc(t("wipe_help"))}</p>${m3Devices()}`; extra += `<h2>${esc(t("dv_title"))}</h2>${hardwarePageHtml(HWL, HWS, { t, icon, when: (x) => clock(x * 1000), role: S.role, primary: "primary inline", secondary: "ghost small", n: (x) => new Intl.NumberFormat(locale()).format(x) })}`; extra += nearBox(); break;
     case "plans_billing": extra = shvPlans() + `<ul class="list card">${TIERS.map((k, i) => `<li><button class="rowbtn" data-act="tier:${k}" aria-pressed="${S.tier === k}"><span class="main"><span class="nm">LynkPOS ${esc(t("tier_" + k))}</span><span class="sub">${esc(t("per_month", { amount: formatMoney((DATA.plans[i] ?? 0) * 100, "USD", locale()) }))}</span></span>${S.tier === k ? icon("ui-check") : ""}</button></li>`).join("")}</ul><p class="sub">${esc(t("prices_usd_note"))}</p>
       <div class="card" data-item="storefront_plans"><h2>${esc(t("sf_plan"))}</h2><ul class="list">${(DATA.storefront?.tiers ?? []).filter((k) => k in (DATA.storefront?.prices_usd ?? {})).map((k) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("tier_" + k))}</span><span class="sub">${esc(t("per_month", { amount: formatMoney((DATA.storefront?.prices_usd[k] ?? 0) * 100, "USD", locale()) }))} · ${esc(new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: 2 }).format((DATA.storefront?.share_bps[k] ?? 0) / 10000))}</span></span></div></li>`).join("")}</ul></div>`; break;
     case "automations": extra = `<ul class="list card">${DATA.automations.map((a) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("auto_" + key(a.id)))}</span><span class="sub">${esc(t("level_" + a.level))}</span></span><label class="switch mini"><span class="sr">${esc(t("it_off_switch"))}</span><input type="checkbox" data-in="auto:${a.id}" ${S.autoOff.has(a.id) ? "" : "checked"}></label></div></li>`).join("")}</ul>
@@ -2216,6 +2222,7 @@ function act(a: string): void {
   if ((k === "cd" || a.startsWith("toggle:cd:")) && lateReady()) { const text = cdDesk().act(a.slice(a.indexOf("cd:") + 3), cdLook()); if (text) { void navigator.clipboard?.writeText(text).catch(() => undefined); toast(t("copied")); } draw(); return; }   // LynkCart for the seller
   if ((k === "ms" || a.startsWith("toggle:ms:")) && lateReady()) { mdDesk().act(a.slice(a.indexOf("ms:") + 3), mdLook()); draw(); return; }   // the shop's side of LynkMarket
   if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); hubPageInView(); return; }   // an office page inside its hub
+  if (k === "mesh" && MESH_NEAR?.act(a.slice(5), t)) { draw(); return; }
   if (k === "of" && lateReady() && OV.act(a)) { if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
   if (namesAct(a, "nmc", "device")) { draw(); return; }   // the owner's choice of how names show on this device
   if (welcomeAct(a, "nmw")) { draw(); return; }           // the first-time welcome card closed: never again on this device
@@ -2479,6 +2486,7 @@ function onChange(el: HTMLInputElement & HTMLSelectElement): void {
     case "forced": S.forced = el.checked; if (!S.forced) flushChats(); break;
     case "restock": S.restock = el.checked; break;
     case "practice": S.practice = el.checked; if (el.checked) S.toggles.add("practice_mode"); else S.toggles.delete("practice_mode"); break;
+    case "mesh:carry": MESH_NEAR?.act("carry", t, el.checked); break;
     case "passport": S.passport = el.checked; break;
     case "health": if (el.checked) S.shared.add("health"); else S.shared.delete("health"); break;
     case "partner": S.partner = pick(PARTNERS.map((p) => p.id), el.value, PARTNERS[0]?.id ?? ""); break;

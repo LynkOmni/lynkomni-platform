@@ -36,6 +36,7 @@ export class SandboxMeshCloud {
   take = (p: MeCarried): MeSigned | null => {
     this.seen++; const had = this.answers.get(p.id); if (had) return had; const b = p.body.slice(16); let text: string | null = null;
     if (msPrint(b).slice(0, 16) === p.body.slice(0, 16)) { const x = JSON.parse(b) as { to: string; text: string }; if (x.to === "cloud") text = x.text; }
-    const ok = text !== null && !this.refuse(text); if (ok) this.got.push({ id: p.id, text: text! }); const a: MeAnswer = { id: p.id, ok, at: this.now() }, s = this.sign(a); if (text !== null) this.answers.set(p.id, s); return s;
+    if (text === null) return null;   // a changed copy gets no word at all, so it never spoils the good one
+    const ok = !this.refuse(text); if (ok) this.got.push({ id: p.id, text }); const a: MeAnswer = { id: p.id, ok, at: this.now() }, s = this.sign(a); this.answers.set(p.id, s); return s;
   };
 }

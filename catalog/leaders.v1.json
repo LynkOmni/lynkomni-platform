@@ -6100,12 +6100,181 @@
    "name": "LynkMesh",
    "kind": "platform_service",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Ditto (device-to-device sync used by airlines and restaurant chains; a judgement); Offline Protocol is compared too",
+   "sources": [
+    "https://www.ditto.com/solutions/peer-to-peer",
+    "https://docs.ditto.live/home/about-ditto",
+    "https://docs.ditto.live/key-concepts/mesh-networking",
+    "https://docs.ditto.live/home/faq",
+    "https://techcrunch.com/2025/03/12/ditto-lands-82m-to-synchronize-data-from-the-edge-to-the-cloud",
+    "https://central.sonatype.com/artifact/com.offlineprotocol/offline-protocol-sdk"
+   ],
+   "gaps": [
+    {
+     "id": "discovery",
+     "leader": "Devices find each other and form a mesh by themselves over Bluetooth, Wi-Fi and the local network",
+     "lynkomni": "The plan of who joins whom, by which way and with which limits is built and proven; the radios themselves come with the phone apps",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "link_plan",
+     "leader": "A few well chosen links in a large mesh, without islands",
+     "lynkomni": "Best links first so nobody in reach is left alone, then a second way for each device, never more than a way can hold",
+     "built": true,
+     "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    },
+    {
+     "id": "ready_spare",
+     "leader": "No new Bluetooth link by itself when the Wi-Fi goes",
+     "lynkomni": "A second way is kept ready before the Wi-Fi goes",
+     "built": true,
+     "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    },
+    {
+     "id": "multihop",
+     "leader": "Data passes through devices in between, which must also ask for that data",
+     "lynkomni": "Devices in between carry records and batches they cannot open, up to eight devices, once each",
+     "built": true,
+     "where": "ts/src/meshlive.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "strangers",
+     "leader": "Only devices of the same app and owner carry for each other",
+     "lynkomni": "Any LynkOmni device may carry a sealed batch for another business when its owner allows it",
+     "built": true,
+     "where": "ts/src/meshlive.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "only_missing",
+     "leader": "Only the changes go, not the whole again",
+     "lynkomni": "Each device says how far it has each other's records and gets exactly the rest",
+     "built": true,
+     "where": "ts/src/meshlive.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "joining",
+     "leader": "Changes made apart are joined without losing any",
+     "lynkomni": "Amounts add up, steps never go back, and of two values written apart the later shows and the other is kept for a person to look at",
+     "built": true,
+     "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    },
+    {
+     "id": "identity",
+     "leader": "Certificates for each device and permissions from the business's own server",
+     "lynkomni": "A pass the cloud signs for one place and the areas a device's work needs, 14 days at most",
+     "built": true,
+     "where": "services/mesh.py (tests/test_mesh.py)"
+    },
+    {
+     "id": "remove_offline",
+     "leader": "Permissions change when a device next signs in",
+     "lynkomni": "A removed device is cut off through the mesh itself: a signed notice with new keys travels from device to device with no internet",
+     "built": true,
+     "where": "services/mesh.py (tests/test_mesh.py)"
+    },
+    {
+     "id": "sealing",
+     "leader": "Links between devices are encrypted",
+     "lynkomni": "Links and contents: a batch is sealed for the cloud alone and signed by its device; shared records are sealed for each area",
+     "built": true,
+     "where": "services/mesh.py (tests/test_mesh.py)"
+    },
+    {
+     "id": "cloud_link",
+     "leader": "A server joins what the devices hold and passes it on",
+     "lynkomni": "The cloud takes each batch once, whoever brings it and however often",
+     "built": true,
+     "where": "services/mesh.py (tests/test_mesh.py)"
+    },
+    {
+     "id": "answer_back",
+     "leader": "A device learns of the cloud only when it reaches the cloud",
+     "lynkomni": "The cloud's signed answer travels back through the mesh, so a till with no internet sees that its sales were accepted",
+     "built": true,
+     "where": "ts/src/meshlive.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "urgent_first",
+     "leader": "Some data can be sent before other data",
+     "lynkomni": "A call for help goes first and past every limit, then alerts and answers, records, batches, files",
+     "built": true,
+     "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    },
+    {
+     "id": "files",
+     "leader": "Attachments of any size, fetched by those who need them",
+     "lynkomni": "Pieces checked one by one, from several neighbours at once, going on where they stopped",
+     "built": true,
+     "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    },
+    {
+     "id": "battery_data",
+     "leader": "Settings for Bluetooth and battery use",
+     "lynkomni": "Limits on storage, mobile data and battery that carrying never passes, set by the owner",
+     "built": true,
+     "where": "ts/src/meshlive.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "nearby_view",
+     "leader": "A picture of who is joined to whom",
+     "lynkomni": "A list of nearby devices by the owner's own names, never a person or a place",
+     "built": true,
+     "where": "ts/src/meshview.ts in the Business app and on the relay page"
+    },
+    {
+     "id": "health",
+     "leader": "Tools that show whether devices are in step",
+     "lynkomni": "What waits, since when, and what is carried for others",
+     "built": true,
+     "where": "ts/src/meshview.ts in the Business app and on the relay page"
+    },
+    {
+     "id": "site_server",
+     "leader": "A server on the premises that keeps everything",
+     "lynkomni": "The device on mains power with the best way keeps everything for the place, and the next takes over by itself",
+     "built": true,
+     "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    },
+    {
+     "id": "bad_neighbour",
+     "leader": "Not named by the leader",
+     "lynkomni": "Too many or wrong packets: a neighbour waits or is left out for fifteen minutes, without blame",
+     "built": true,
+     "where": "ts/src/meshlive.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "versions",
+     "leader": "Old and new versions work side by side",
+     "lynkomni": "Each packet names its version; a device leaves alone what it does not speak",
+     "built": true,
+     "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "MSH-01",
+    "MSH-02",
+    "MSH-03",
+    "MSH-04",
+    "MSH-05",
+    "MSH-06",
+    "MSH-07",
+    "MSH-08",
+    "MSH-09",
+    "MSH-10",
+    "MSH-11",
+    "MSH-12",
+    "MSH-13",
+    "MSH-14",
+    "MSH-15",
+    "MSH-16",
+    "MSH-17",
+    "MSH-18",
+    "MSH-19",
+    "MSH-20"
+   ],
+   "status": "building"
   },
   {
    "id": "driver",
