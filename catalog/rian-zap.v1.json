@@ -3,10 +3,11 @@
  "note": "LynkRian Zap (owner, 25 December 2026): ready answers on every device, with no internet and no AI cost. Rules: core/rian_zap.py and ts/src/rianzap.ts (python3 tools/rian_zap_vectors.py after a change). The answers themselves come from the signed knowledge pack (tools/assist/knowledge_pack.py), the business's own records and the answers its owner approved. The name waits for the lawyer.",
  "rule": "Zap answers only when it is sure. When it is close it offers at most options_max to choose from; otherwise it says it has no ready answer and always shows a next step. The ready question it answered always stands above the answer. A question whose answer needs signing in is recognised and never answered with the nearest open one. It never writes a sentence of its own, and never shows one business's answer to another.",
  "match": {
-  "note": "All whole numbers, in hundredths of a percent. A word of the question that no ready answer knows counts against every answer. When a telling word of the question does not stand in the ready one, only a score of sure_missing is sure (is my money safe is not where is my money); below it the answer is offered to choose. In a business's own answers and records every telling word and number must stand on both sides, so the price of rice is never given for beans, nor Sunday's answer for Monday; only common words (standing in common_rows ready questions or more) may differ, and an ending of at most same_word_ending letters. In every list a number must be the same.",
+  "note": "All whole numbers, in hundredths of a percent. A word of the question that no ready answer knows counts against every answer. When a telling word of the question does not stand in the ready one, only a score of sure_missing is sure (is my money safe is not where is my money); below it the answer is offered to choose. Where open chat can answer, only matches of close_with_ai are offered, so tell me a story is not met with a help page. In a business's own answers and records every telling word and number must stand on both sides, so the price of rice is never given for beans, nor Sunday's answer for Monday; only common words (standing in common_rows ready questions or more) may differ, and an ending of at most same_word_ending letters. In every list a number must be the same.",
   "sure": 6200,
   "sure_missing": 8500,
   "close": 3600,
+  "close_with_ai": 5300,
   "lead": 700,
   "options_max": 3,
   "word_counts": 3,

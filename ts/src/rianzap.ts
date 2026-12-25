@@ -18,7 +18,7 @@ export function rzAsk(question: string, own: RzIndex, business: RzIndex, pack: R
   for (const [from, ix] of [["own", own], ["business", business], ["pack", pack]] as const) {
     const m = rzMatch(ix, question, from === "pack" ? null : plain);
     if (m.kind === "sure") { const e = ix.entries.find((x) => x.id === m.ids[0])!; return { kind: e.a !== null ? "sure" : "sign_in", from, id: e.id, q: e.qs[0]!, a: e.a, source: e.source, options: [], next: rzNext(false, now) }; }
-    if (m.kind === "close" && (!found || m.score > found.m.score)) found = { from, ix, m };
+    if (m.kind === "close" && m.score >= RIAN_ZAP.match[now.ai ? "close_with_ai" : "close"] && (!found || m.score > found.m.score)) found = { from, ix, m };
   }
   const f = found, options = f ? f.m.ids.flatMap((i) => f.ix.entries.filter((e) => e.id === i).map((e) => ({ id: e.id, q: e.qs[0]!, from: f.from }))) : [];
   return { kind: options.length ? "close" : "none", from: null, id: null, q: null, a: null, source: null, options, next: rzNext(!!options.length, now) };

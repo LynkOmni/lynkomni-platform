@@ -139,7 +139,7 @@ def ask(question, own, business, pack, now):
         if m["kind"] == "sure":
             e = next(e for e in ix["entries"] if e["id"] == m["ids"][0])
             return {"kind": "sure" if e["a"] is not None else "sign_in", "from": where, "id": e["id"], "q": e["qs"][0], "a": e["a"], "source": e["source"], "options": [], "next": steps(False, now)}
-        if m["kind"] == "close" and (found is None or m["score"] > found[2]["score"]):
+        if m["kind"] == "close" and m["score"] >= Z["close_with_ai" if now.get("ai") else "close"] and (found is None or m["score"] > found[2]["score"]):
             found = (where, ix, m)
     options = [] if found is None else [{"id": e["id"], "q": e["qs"][0], "from": found[0]} for i in found[2]["ids"] for e in found[1]["entries"] if e["id"] == i]
     return {"kind": "close" if options else "none", "from": None, "id": None, "q": None, "a": None, "source": None, "options": options, "next": steps(bool(options), now)}

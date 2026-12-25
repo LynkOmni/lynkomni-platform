@@ -37,7 +37,7 @@ def files():
              Z.own_propose(book, "joe", "do you DELIVER on sunday", "Yes, until noon.", "2026-12-26", "own-1"), Z.own_decide(book, "eve", "manager", "own-2", True), Z.own_propose(book, "joe", "Is parking free?", "Yes", "2026-12-26"), Z.own_decide(book, "eve", "owner", "own-3", False)]
     own = Z.index(Z.own_entries(book))
     now = {"ai": True, "online": True, "tasks": True}
-    asks = [[q, n, Z.ask(q, own, shop, en, n)] for q in ("do you deliver on sunday?", "how much is rice", "what are your opening hours", "How much is LynkPOS?", "Who gets my legal name?", "LynkPOS price", "tell me a joke about elephants", "how much is beans", "do you deliver on Monday?", "when are you closed?", "are you open now", "how much is the rice?", "do you deliver on sundays") for n in (now, {})]
+    asks = [[q, n, Z.ask(q, own, shop, en, n)] for q in ("do you deliver on sunday?", "how much is rice", "what are your opening hours", "How much is LynkPOS?", "Who gets my legal name?", "LynkPOS price", "tell me a joke about elephants", "tell me a story", "LynkPOS cost price", "how much is beans", "do you deliver on Monday?", "when are you closed?", "are you open now", "how much is the rice?", "do you deliver on sundays") for n in (now, {})]
     form = [[k, o, s, r, Z.form(k, o, s, r)] for k, o, s, r in (
         ("invoice", {"customer": "Kivu Paper", "item": "desks", "quantity": "20", "price": "95.5", "due": "2027-01-31"}, "Invoice Kivu Paper for 20 desks at 95.5 each, due 2027-01-31", {}),
         ("invoice", {"item": "rice", "quantity": "3", "price": "28000", "customer": "8000"}, "Invoice for Alice: 3 bags of rice at 28,000", {}),
