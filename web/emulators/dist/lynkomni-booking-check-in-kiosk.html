@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XKGI1lCLz9sddMytHR0ykwSxw73RWATxkcY+7XHXpzE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-B4LcdJebZJ4SZhyM2qh/+bewxpy4r81n/L/uRZ1Z1BY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Check-in Kiosk</title>
 <meta name="description" content="Interactive emulator of the kiosk where a guest checks in with LynkBooking: scan a ticket or type its code and see the room or what is still to pay. It shows no names, ends each visit by itself and works by touch or by buttons only, with or without internet.">
@@ -10438,6 +10438,18 @@ class LiveBooking {
         b.log.push({ t: this.now(), what: "leaves_early", by });
         this.owe(b, this.paidIn(b) - this.givenBack(b) - quote.total);
         this.freed();
+        return { ok: true, id, owed_back: b.owed_back };
+    }
+    less(id, amount, tag, by) {
+        const b = this.get(id);
+        if (!this.may(by, "desk"))
+            return bkRefuse("not_allowed");
+        if (!b || !["confirmed", "checked_in"].includes(b.state))
+            return bkRefuse("state");
+        if (!bkWhole(amount) || amount < 1 || amount > b.quote.total)
+            return bkRefuse("not_whole");
+        b.quote = { ...b.quote, lines: [...b.quote.lines, { what: "offer", n: 1, each: -amount, amount: -amount, tag }], total: b.quote.total - amount };
+        this.owe(b, this.paidIn(b) - this.givenBack(b) - b.quote.total);
         return { ok: true, id, owed_back: b.owed_back };
     }
     priceKept(id, quote, by) { const b = this.get(id); if (!this.may(by, "set_up"))

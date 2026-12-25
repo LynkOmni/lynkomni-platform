@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-IJWBkKFGTjJgfcthYeAp9ZiluFHgjg+Itz3oyfvX2YE=' 'sha256-cpmq87xc6n/FQNfxT0xUD7CQDSTQcS9Yw2jkgPIrESI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-IJWBkKFGTjJgfcthYeAp9ZiluFHgjg+Itz3oyfvX2YE=' 'sha256-NURIvi/MYwnmC2aKfYdbDzjz+XJz+3C9XO+v9YU2/D8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -72427,6 +72427,18 @@ class LiveBooking {
         this.freed();
         return { ok: true, id, owed_back: b.owed_back };
     }
+    less(id, amount, tag, by) {
+        const b = this.get(id);
+        if (!this.may(by, "desk"))
+            return bkRefuse("not_allowed");
+        if (!b || !["confirmed", "checked_in"].includes(b.state))
+            return bkRefuse("state");
+        if (!bkWhole(amount) || amount < 1 || amount > b.quote.total)
+            return bkRefuse("not_whole");
+        b.quote = { ...b.quote, lines: [...b.quote.lines, { what: "offer", n: 1, each: -amount, amount: -amount, tag }], total: b.quote.total - amount };
+        this.owe(b, this.paidIn(b) - this.givenBack(b) - b.quote.total);
+        return { ok: true, id, owed_back: b.owed_back };
+    }
     priceKept(id, quote, by) { const b = this.get(id); if (!this.may(by, "set_up"))
         return bkRefuse("not_allowed"); if (!b)
         return bkRefuse("no_booking"); b.quote = quote; return { ok: true, id }; }
@@ -73766,6 +73778,7 @@ class LiveHomes {
     reports = [];
     outages = [];
     terms = new Map();
+    moves = new Map();
     paidOut = new Map();
     n = 0;
     constructor(book, hotel, x) {
@@ -73864,10 +73877,36 @@ class LiveHomes {
         const k = this.book.book(h.id);
         if (!k.ok && k.why !== "pay_first")
             return k;
-        const guest_pays = Math.min(b.quote.total, p.quote.total), must = this.musts.get(b.id);
-        if (must)
-            this.musts.set(h.id, must);
+        const guest_pays = Math.min(b.quote.total, p.quote.total);
+        this.follow(b.id, h.id, p, guest_pays);
         return { ok: true, new_id: h.id, owed_back: c.owed_back ?? 0, move: { booking: b.id, to: p, guest_pays, extra: p.quote.total - guest_pays } };
+    }
+    follow(from, to, p, guest_pays) { const must = this.musts.get(from); if (must)
+        this.musts.set(to, must); this.moves.set(from, { new_id: to, service: p.service, guest_pays, extra: p.quote.total - guest_pays }); const n = this.book.get(to); n.quote = { ...n.quote, free_until: Math.max(n.from, this.book.now()), late_fee: 0 }; } // the guest did not choose this place, so saying no to it is free
+    moveNow(booking, by) {
+        const b = this.book.get(booking);
+        if (!b || b.state !== "checked_in")
+            return hmNo("state");
+        const date = bkDate(this.book.now(), this.zone(b.service)), p = this.instead(booking, date)[0];
+        if (!p)
+            return hmNo("none_equal");
+        if (this.book.now() <= b.from)
+            return hmNo("state");
+        const n = this.nights(b).filter((d) => d < date).length, all = b.quote.lines.filter((l) => l.what === "night"), whole = hmSum(b.quote.lines.filter((l) => ["night", "offer"].includes(l.what))), gross = hmSum(all), slept = hmSum(all.filter((l) => l.tag < date)), stayed = gross ? Math.floor((whole * slept) / gross) : 0, q = this.shorter(b, date, n, stayed, 0, ""), rest = b.quote.total - q.total;
+        const h = this.book.hold(p.service, p.ask, { customer: b.customer, source: b.source });
+        if (!h.ok)
+            return h;
+        const e = this.book.endsAt(booking, this.book.now(), q, by);
+        if (!e.ok) {
+            this.book.cancel(h.id, "customer", b.customer);
+            return e;
+        }
+        const k = this.book.book(h.id);
+        if (!k.ok && k.why !== "pay_first")
+            return k;
+        const guest_pays = Math.min(rest, p.quote.total);
+        this.follow(booking, h.id, p, guest_pays);
+        return { ok: true, new_id: h.id, owed_back: e.owed_back ?? 0, host_pays: p.quote.total - guest_pays, move: { booking, to: p, guest_pays, extra: p.quote.total - guest_pays } };
     }
     longer(booking, nights) {
         const b = this.book.get(booking);
@@ -73991,17 +74030,23 @@ class LiveHomes {
         return null; const t = nights >= HOMES.long.month_nights ? { tag: "month", bp: l.month_bp } : nights >= HOMES.long.week_nights ? { tag: "week", bp: l.week_bp } : null; return t && t.bp ? t : null; }
     leaveLong(booking, date) {
         const b = this.book.get(booking);
-        if (!b || b.state !== "checked_in" || b.quote.lines.some((l) => l.what === "code"))
+        if (!b || b.state !== "checked_in" || b.quote.lines.some((l) => l.what === "code" || l.tag === "outage"))
             return null;
         const all = this.nights(b), n = all.filter((d) => d < date).length;
         if (!n || n >= all.length)
             return null;
         const s = this.book.service(b.service), room = (l) => hmSum(l.filter((x) => ["night", "offer"].includes(x.what)));
         const kept = b.quote.lines.filter((l) => l.what === "night" && l.tag < date), gross = hmSum(kept), t = this.tier(b.service, n), off = t ? bkShare(gross, t.bp) : 0, whole = room(b.quote.lines), stayed = Math.min(whole, gross - off), bp = (this.hotel.early.get(s.place) ?? []).filter((e) => e.t <= b.made).at(-1)?.bp ?? 0, keeps = bkShare(whole - stayed, bp);
+        const quote = this.shorter(b, date, n, stayed, keeps, t?.tag ?? "");
+        return { quote, stayed, keeps, back: b.quote.total - quote.total };
+    }
+    shorter(b, date, n, stayed, keeps, tag) {
+        const s = this.book.service(b.service), kept = b.quote.lines.filter((l) => l.what === "night" && l.tag < date), gross = hmSum(kept);
         let left = stayed;
-        const net = kept.map((l, i) => { const amount = i === kept.length - 1 ? left : Math.floor((l.amount * stayed) / Math.max(1, gross)); left -= amount; return { date: l.tag, amount }; }), tax = this.hotel.taxLines(s.place, { ...b.ask, nights: n }, net).flatMap((x) => { const w = b.quote.lines.find((l) => l.what === "tax" && l.tag === x.tag); return w ? [{ what: "tax", ...x, amount: Math.min(x.amount, w.amount) }] : []; });
-        const cut = gross - stayed, lines = [...kept, ...(cut ? [{ what: "offer", n: 1, each: -cut, amount: -cut, tag: t?.tag ?? "" }] : []), ...(keeps ? [{ what: "price", n: 1, each: keeps, amount: keeps, tag: "leaves_early" }] : []), ...tax], total = hmSum(lines);
-        return { quote: { ...b.quote, lines, total }, stayed, keeps, back: b.quote.total - total };
+        const net = kept.map((l, i) => { const amount = i === kept.length - 1 ? left : Math.floor((l.amount * stayed) / Math.max(1, gross)); left -= amount; return { date: l.tag, amount }; });
+        const tax = n ? this.hotel.taxLines(s.place, { ...b.ask, nights: n }, net).flatMap((x) => { const w = b.quote.lines.find((l) => l.what === "tax" && l.tag === x.tag); return w ? [{ what: "tax", ...x, amount: Math.min(x.amount, w.amount) }] : []; }) : [];
+        const cut = gross - stayed, lines = [...kept, ...(cut ? [{ what: "offer", n: 1, each: -cut, amount: -cut, tag }] : []), ...(keeps ? [{ what: "price", n: 1, each: keeps, amount: keeps, tag: "leaves_early" }] : []), ...tax];
+        return { ...b.quote, lines, total: hmSum(lines) };
     }
     leftLong(booking, date, back, by) { const p = this.leaveLong(booking, date), b = this.book.get(booking); if (!p || !b || p.back !== back)
         return hmNo("changed"); return this.book.endsAt(booking, bkAt(date, this.book.service(b.service).leave, this.zone(b.service)), p.quote, by); }
@@ -74206,6 +74251,11 @@ class LiveHomes {
                 return c;
             r.answer = how;
             return { ok: true, back: 0, owed_back: c.owed_back ?? 0 };
+        }
+        if (r.back) {
+            const g = this.book.less(booking, r.back, "outage", desk);
+            if (!g.ok)
+                return g;
         }
         r.answer = how;
         return { ok: true, back: r.back };

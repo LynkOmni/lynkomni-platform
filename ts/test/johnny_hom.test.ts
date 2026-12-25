@@ -200,3 +200,9 @@ test("a village shares the income of 25 homes by nights, meals and a common fund
 test("a guest who arrives after midnight still gets a room for tonight, until six", () => {
   const w = make("2027-01-10"), s = w.home("Flat", 2, 5000), a = { date: "2027-01-10", nights: 1, guests: 1 }; w.go("2027-01-11", 1); assert.equal(w.B.can(s, a), null); w.go("2027-01-11", 6); assert.equal(w.B.can(s, a), "past");
 });
+test("a guest already there moves at once: the nights slept keep their price, the rest comes back, never more to pay", () => {
+  const w = make("2027-07-01", 16), s = w.home("Flat A", 2, 10000), t = w.home("Flat B", 2, 13000), id = w.book(s, { date: "2027-07-01", nights: 5, guests: 2 }); w.enter(id); w.go("2027-07-03", 10);
+  const r = w.L.moveNow(id, "d"); assert.ok(r.ok, r.why);                                       // slept 1 and 2 July: 200.00 kept; 3 nights of 100.00 come back; Flat B costs 3 x 130.00 = 390.00, the guest pays 300.00, the host 90.00
+  assert.deepEqual([w.B.get(id)!.quote.total, r.owed_back, r.move!.guest_pays, r.host_pays, w.B.get(r.new_id!)!.service, w.L.moves.get(id)!.new_id], [20000, 30000, 30000, 9000, t, r.new_id]);
+  assert.equal(w.L.moveNow(id, "d").ok, false); const x = w.book(s, { date: "2027-07-04", nights: 1, guests: 2 }, "h"); assert.equal(w.B.get(x)!.state, "confirmed");   // Flat A is free again
+});
