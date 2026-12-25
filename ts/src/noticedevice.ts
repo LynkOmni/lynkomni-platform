@@ -12,9 +12,11 @@ export type OutsideMode = "open" | "bar" | "locked";
 export type OutsideNote = Line & { live?: LiveLine & { now: string; from?: string }; cause?: string; practice?: boolean };
 const nxEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const NX_MOST = 3;   // the rest is the count: a top bar is for what matters now
-let nxLines: (() => OutsideNote[]) | null = null;
+let nxLines: (() => OutsideNote[]) | null = null, nxClock: ((ms: number) => string) | null = null;
 /** A device shell hands over its bell once; every page that has one shows the same lines outside. */
-export function outsideFrom(lines: () => OutsideNote[]): void { nxLines = lines; }
+export function outsideFrom(lines: () => OutsideNote[], clock?: (ms: number) => string): void { nxLines = lines; nxClock = clock ?? null; }
+/** The device's own clock where it has one, so the locked screen never tells another time than the screen under it. */
+export const outsideClock = (or: (ms: number) => string): ((ms: number) => string) => nxClock ?? or;
 export const outsideNotes = (t: T, now: number, all = false): OutsideNote[] => {
   const own = (nxLines?.() ?? []).filter((l) => all || !l.read && !l.acknowledged && !l.doneBy);
   return own.length ? own : nxLines ? [] : [{ nid: "test", kind: "personal_reminder", title: t("nx_h_test_title"), body: t("nx_h_test_body"), at: now }];

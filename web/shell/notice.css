@@ -1,8 +1,8 @@
 /* NOTICE (owner 2026-12-25): the device's own top bar and locked screen on every emulator, and the notification cards of the account
    and the website. Tokens only; logical CSS; every button is at least the touch target; long words wrap. */
-.nx-over { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; gap: 10px; padding: 12px; box-sizing: border-box; overflow: auto; color: var(--text-primary); background: var(--bg-subtle); }
+.nx-over { position: absolute; inset: 0; z-index: 400; display: flex; flex-direction: column; gap: 10px; padding: 12px; box-sizing: border-box; overflow: auto; color: var(--text-primary); background: var(--bg-subtle); }
 .nx-locked { background: var(--bg-surface); }
-.nx-clock { margin: 4vh 0 8px; text-align: center; font: 700 clamp(32px, 12vmin, 56px)/1.1 var(--font-heading); }
+.nx-clock { margin: 4vh 0 8px; text-align: center; font: 700 40px/1.1 var(--font-heading); }
 .nx-list { display: grid; gap: 8px; margin: 0 auto; padding: 0; list-style: none; inline-size: min(100%, 34rem); }
 .nx-note { display: flex; gap: 10px; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
 .nx-locked .nx-note { background: var(--bg-subtle); }

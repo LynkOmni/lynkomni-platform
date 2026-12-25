@@ -66,7 +66,7 @@ export class DeviceShell {
   private lesson: LnLesson | null = null;
   constructor(private h: DsHost, opts: { firstRun?: boolean } = {}) {
     this.firstRun = opts.firstRun ?? true;
-    if (h.lines) outsideFrom(() => h.lines!());                                   // the same lines in the device's own top bar and on its locked screen (NOTICE)
+    if (h.lines) outsideFrom(() => h.lines!(), (ms) => h.clock(ms));                                   // the same lines in the device's own top bar and on its locked screen (NOTICE)
     this.ideas = new IdeasHost("you", () => ({ service: this.ideasFor()?.service ?? "", language: this.h.locale().language }));
     (globalThis as unknown as { __dsh?: DeviceShell }).__dsh = this;   // lets the layout test open each panel in every language
   }

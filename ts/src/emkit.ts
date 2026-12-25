@@ -11,7 +11,7 @@
 import { loadPrefs, savePrefs } from "./soundprefs.js";
 import { ACCESS_KINDS, deviceAccessHtml, openMicrophone } from "./permissions.js";
 import { SoundHost, soundChoiceHtml } from "./soundview.js";
-import { outsideChoiceHtml, outsideHtml, outsideNotes } from "./noticedevice.js";
+import { outsideChoiceHtml, outsideClock, outsideHtml, outsideNotes } from "./noticedevice.js";
 import type { OutsideMode } from "./noticedevice.js";
 import { NOTICE_PERSON } from "./notice.generated.js";
 import type { Access } from "./permissions.js";
@@ -347,7 +347,7 @@ export function wireKit(k: EmKit, o: { t: T; icon: Icon; online: () => boolean; 
       if (ih) screen.insertAdjacentHTML("beforeend", ih);
       if (k.outside !== "open") {
         const now = Date.now(), at = new Intl.DateTimeFormat(look().lang ?? "en", { hour: "2-digit", minute: "2-digit" });
-        screen.insertAdjacentHTML("beforeend", outsideHtml(k.outside, outsideNotes(o.t, now), o.t, o.icon, { shared: k.role !== null, clock: (ms) => at.format(ms), now, undo: k.answered && now - k.answered.at < NOTICE_PERSON.undo_s * 1000 ? { nid: k.answered.nid, left: Math.ceil(NOTICE_PERSON.undo_s - (now - k.answered.at) / 1000) } : null }));
+        screen.insertAdjacentHTML("beforeend", outsideHtml(k.outside, outsideNotes(o.t, now), o.t, o.icon, { shared: k.role !== null, clock: outsideClock((ms) => at.format(ms)), now, undo: k.answered && now - k.answered.at < NOTICE_PERSON.undo_s * 1000 ? { nid: k.answered.nid, left: Math.ceil(NOTICE_PERSON.undo_s - (now - k.answered.at) / 1000) } : null }));
       }
     },
   };

@@ -165,13 +165,18 @@ for (const e of EMULATORS) {
   const kit = e.modules.includes("ts/src/emkit.js") || e.modules.includes("ts/src/soundview.js"), src = readFileSync(join(ROOT, "web", "emulators", e.id, "app.ts"), "utf8");
   if (!kit && !e.modules.some((m) => m === "ts/src/chatview.js" || m === "ts/src/alertcard.js") && !src.includes("ts/src/soundplay.js")) continue;
   const part = ["ts/src/sounds.generated.js", "ts/src/soundchoice.generated.js", "ts/src/parts.generated.js", "ts/src/notice.generated.js", "ts/src/notice.js", "ts/src/sounds.js", "ts/src/keytones.js", "ts/src/soundprefs.js", "ts/src/soundplay.js", ...(kit ? ["ts/src/soundedit.js", "ts/src/soundview.js"] : [])];
-  if (e.modules.includes("ts/src/emkit.js")) e.modules.splice(e.modules.indexOf("ts/src/emkit.js"), 0, "ts/src/noticeout.js", "ts/src/noticedevice.js");   // the device's own top bar and locked screen
+
   e.modules = e.modules.filter((m) => !part.includes(m)); e.modules.splice(e.modules.indexOf("ts/src/storage.js") + 1, 0, ...part);
 }
 
 for (const e of EMULATORS) if (e.modules.includes("ts/src/sharedview.js") || readFileSync(join(ROOT, "web", "emulators", e.id, "app.ts"), "utf8").includes("ts/src/noticemore.js")) {
   const at = e.modules.indexOf("ts/src/sharedview.js"), part = ["ts/src/parts.generated.js", "ts/src/notice.generated.js", "ts/src/notice.js"].filter((m) => !e.modules.includes(m));
   e.modules.splice(at < 0 ? e.modules.length - 1 : at, 0, ...part, "ts/src/noticemore.js");   // what came, who may send, what rang most
+}
+// the device's own top bar and locked screen, on every device page (ts/src/noticedevice.ts)
+for (const e of EMULATORS) if (e.modules.includes("ts/src/emkit.js") || e.modules.includes("ts/src/deviceshell.js")) {
+  const first = Math.min(...["ts/src/emkit.js", "ts/src/deviceshell.js"].map((m) => e.modules.indexOf(m)).filter((i) => i >= 0));
+  e.modules.splice(first, 0, ...["ts/src/parts.generated.js", "ts/src/notice.generated.js", "ts/src/notice.js"].filter((m) => !e.modules.includes(m)), "ts/src/noticeout.js", "ts/src/noticedevice.js");
 }
 // NOTICE's own cards: notification health, how much, quiet times, install and the privacy card (ts/src/noticecards.ts).
 for (const e of EMULATORS) if (readFileSync(join(ROOT, "web", "emulators", e.id, "app.ts"), "utf8").includes("ts/src/noticecards.js")) {
