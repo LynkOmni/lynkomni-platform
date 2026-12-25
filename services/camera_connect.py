@@ -168,17 +168,23 @@ class Stream:
                 ctx = ssl.create_default_context()
                 ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE
                 self.s = ctx.wrap_socket(self.s)
-            _, sdp = self._say("DESCRIBE", url, Accept="application/sdp")
-            self.track = O.video(sdp, url)
-            h, _ = self._say("SETUP", self.track["control"], Transport="RTP/AVP/TCP;unicast;interleaved=0-1")
+            _, sdp = self._say("DESCRIBE", url, Accept="application/sdp", **self.ALSO)
+            self.track = self._pick(sdp, url)
+            h, _ = self._say("SETUP", self.track["control"], Transport="RTP/AVP/TCP;unicast;interleaved=0-1", **self.ALSO)
             self.talk = h.get("session", "").split(";")[0].strip()
             m = re.search(r"timeout=(\d{1,4})", h.get("session", ""))
             self.keep_s = max(5, (int(m[1]) if m else 60) // 2)
-            self._say("PLAY", url, Session=self.talk, Range="npt=0-")
+            self._say("PLAY", url, Session=self.talk, Range="npt=0-", **self.ALSO)
             self.told = time.monotonic()
         except (OSError, O.Trouble) as e:
             self.close()
             raise e if isinstance(e, O.Trouble) else O.Trouble("no_picture") from None
+
+    ALSO = {}
+
+    @staticmethod
+    def _pick(sdp, url):
+        return O.video(sdp, url)
 
     def __enter__(self):
         return self

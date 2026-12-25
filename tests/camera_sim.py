@@ -15,8 +15,9 @@ TT = "http://www.onvif.org/ver10/schema"
 
 class Sim:
     """new: speaks media version 2. way: "digest", "digest256", "token" (only the older sign-in) or "" (no password). clock: seconds its clock is off."""
-    def __init__(self, user="admin", password="right one", way="digest", new=True, clock=0, stream=True, picture=True, elsewhere="", locked=False, broken="", film=None, cut_after=0, takes=True, after="2.2", back=True):
-        self.__dict__.update(user=user, password=password, way=way, new=new, clock=clock, stream=stream, picture=picture, elsewhere=elsewhere, locked=locked, broken=broken, film=film, cut_after=cut_after, takes=takes, after=after, back=back)
+    def __init__(self, user="admin", password="right one", way="digest", new=True, clock=0, stream=True, picture=True, elsewhere="", locked=False, broken="", film=None, cut_after=0, takes=True, after="2.2", back=True, speaker=False):
+        self.__dict__.update(user=user, password=password, way=way, new=new, clock=clock, stream=stream, picture=picture, elsewhere=elsewhere, locked=locked, broken=broken, film=film, cut_after=cut_after, takes=takes, after=after, back=back, speaker=speaker)
+        self.heard = []
         self.software, self.got, self.away = "2.1", b"", False
         self.plays = 0
         self.tries, self.wrong, self.seen, self.closed = 0, 0, [], False
@@ -136,7 +137,13 @@ class Sim:
         buf, codec = b"", "H265" if self.new else "H264"
         try:
             while True:
-                while b"\r\n\r\n" not in buf:
+                while True:
+                    while buf[:1] == b"$" and len(buf) >= 4 and len(buf) >= 4 + int.from_bytes(buf[2:4], "big"):       # sound for its speaker
+                        n = int.from_bytes(buf[2:4], "big")
+                        self.heard.append(buf[4:4 + n])
+                        buf = buf[4 + n:]
+                    if buf[:1] != b"$" and b"\r\n\r\n" in buf:
+                        break
                     got = c.recv(4096)
                     if not got:
                         return
@@ -149,6 +156,8 @@ class Sim:
                     c.sendall(f'RTSP/1.0 401 Unauthorized\r\nCSeq: {n}\r\nWWW-Authenticate: Basic realm="cam"\r\nWWW-Authenticate: Digest realm="cam", nonce="n1"\r\n\r\n'.encode())
                     continue
                 body = f"v=0\r\nm=audio 0 RTP/AVP 0\r\na=control:track2\r\nm=video 0 RTP/AVP 96\r\na=rtpmap:96 {codec}/90000\r\na=control:track1\r\n" if method == "DESCRIBE" else ""
+                if body and self.speaker and "ver20/backchannel" in head:             # only somebody who asks for the way back is told of it
+                    body += "m=audio 0 RTP/AVP 0 8\r\na=rtpmap:0 PCMU/8000\r\na=control:track5\r\na=sendonly\r\n"
                 c.sendall((f"RTSP/1.0 200 OK\r\nCSeq: {n}\r\nSession: 77;timeout=60\r\nContent-Length: {len(body)}\r\n\r\n{body}").encode())
                 if method == "PLAY" and self.film:                        # a real small stream, faster than life, and the line may be cut once
                     self.plays += 1

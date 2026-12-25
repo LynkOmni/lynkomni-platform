@@ -266,14 +266,30 @@ def video(sdp, base):
             part["control"] = line[10:].strip()
     if not part.get("codec"):
         raise Trouble("no_stream")
-    c = part.get("control", "*")
+    return {"codec": part["codec"], "rate": part["rate"], "control": _track(part.get("control", "*"), base)}
+
+
+def _track(c, base):
     if c == "*":
-        at = base
-    elif c.startswith(("rtsp://", "rtsps://")):
-        at = own(c, urlsplit(base).hostname, ("rtsp", "rtsps"))
-    else:
-        at = base.rstrip("/") + "/" + c.lstrip("/")
-    return {"codec": part["codec"], "rate": part["rate"], "control": at}
+        return base
+    if c.startswith(("rtsp://", "rtsps://")):
+        return own(c, urlsplit(base).hostname, ("rtsp", "rtsps"))
+    return base.rstrip("/") + "/" + c.lstrip("/")
+
+
+def speaker(sdp, base):
+    """The way back to the camera's own speaker, when its description offers one in the plain telephone sound every camera of the standard takes
+    (G.711 mu-law, 8,000 a second): {"control", "type"} or None."""
+    for part in ("\n" + sdp.replace("\r", "")).split("\nm=")[1:]:
+        lines = part.split("\n")
+        m = re.fullmatch(r"audio \d+(?:/\d+)? \S+((?: \d+)+)", lines[0].strip())
+        if not m or "a=sendonly" not in lines:                    # the camera's words: it is "send only" for the one who speaks to it
+            continue
+        maps = {int(x[1]): x[2].upper() for x in (re.match(r"a=rtpmap:(\d+) ([\w.-]+/\d+)", y) for y in lines) if x}
+        kind = next((k for k in map(int, m[1].split()) if maps.get(k, "PCMU/8000" if k == 0 else "") in ("PCMU/8000", "PCMU/8000/1")), None)
+        if kind is not None:
+            return {"control": _track(next((y[10:].strip() for y in lines if y.startswith("a=control:")), "*"), base), "type": kind}
+    return None
 
 
 def whole_picture(codec, packet):
