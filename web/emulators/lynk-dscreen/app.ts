@@ -20,6 +20,7 @@ import { ScreenShow, ssBandHtml, ssBoardHtml, ssToday } from "../../../ts/src/sc
 import { LiveArrivals, abAct, abBoardHtml, abStaffHtml, abVoice } from "../../../ts/src/arriveboard.js";
 import type { AbFact, AbWay } from "../../../ts/src/arriveboard.js";
 import { qrSvg } from "../../../ts/src/qr.js";
+import { SignAds } from "../../../ts/src/signads.js";
 import { watchNames } from "../../../ts/src/names.js";
 
 declare const DATA: Build & { people: { queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
@@ -70,17 +71,23 @@ const arLook = (): { t: T; locale: string; clock: (ms: number) => string; icon: 
 function arrivalsSample(kind: string): void {
   AR = new LiveArrivals(); SILENT = kind === "arrivals-silent"; const now = Date.now(), MIN = 60_000, w: AbWay = kind === "departures" ? "out" : "in"; if (kind === "arrivals-none") return;
   const list: [string, string, string, number, boolean?][] = [["12", "Accra", "3", 2, true], ["7A", "Porto", "1", 6], ["12", "Lima", "3", 11, true], ["N4", "Osaka", "2", 19], ["31", "Oslo", "4", 34], ["7A", "Porto", "1", 48], ["12", "Accra", "3", 62, true], ...(kind === "arrivals-many" ? Array.from({ length: 12 }, (_, i): [string, string, string, number] => [`${40 + i}`, "Santa Cruz de la Sierra", `${i + 1}`, 65 + i * 4]) : [])];
+  if (kind === "arrivals-few") list.length = 2;
   const ids = list.map(([line, place, bay, m, ramp]) => { const id = newId(); AR.plan({ id, way: w, line, place, bay, planned: Math.round(now / MIN + m) * MIN, ramp: ramp === true }); return id; });
   const say = (i: number, x: Partial<AbFact> & Pick<AbFact, "what">): void => { AR.take({ id: newId(), trip: ids[i]!, at: now, by: "motion", ...x }, SILENT ? now - 10 * MIN : now); };
-  say(0, { what: "here" }); say(1, { what: "expected", time: now + 6 * MIN }); say(2, { what: "expected", time: now + 18 * MIN }); say(2, { what: "room", room: "few" }); say(3, { what: "cancelled", by: "staff" });
+  say(0, { what: "here" }); say(1, { what: "expected", time: now + 6 * MIN }); if (ids.length < 4) return; say(2, { what: "expected", time: now + 18 * MIN }); say(2, { what: "room", room: "few" }); say(3, { what: "cancelled", by: "staff" });
 }
 function arrivals(way: AbWay): void {
   const el = $("#screen"), now = Date.now(); if (!SILENT) AR.heard(now); const v = AR.view(now, way, S.turn === "sideways" ? "sideways" : "upright"), key = v.call?.key ?? "", L = arLook();
   el.innerHTML = abBoardHtml(v, way, { ...L, place: t("ds_place"), now, flash: v.call !== null && now - v.call.row.hereAt! < 20_000, digits: (n) => new Intl.NumberFormat(C.locale()).format(n), footer: look().powered })
-    + `<div class="ds-keys"><button type="button" class="ghost" data-act="ds:arsay" ${v.call ? "" : "disabled"}>${esc(t("ds_say_again"))}</button><button type="button" class="ghost" data-act="ds:sound" aria-pressed="${S.sound}">${esc(t("ds_sound"))}: ${esc(t(S.sound ? "ppl_on" : "ppl_off"))}</button></div>`;
+    + signHtml(STOP, v.fresh && v.pages === 1 && v.rows.length <= 2) + `<div class="ds-keys"><button type="button" class="ghost" data-act="ds:arsay" ${v.call ? "" : "disabled"}>${esc(t("ds_say_again"))}</button><button type="button" class="ghost" data-act="ds:sound" aria-pressed="${S.sound}">${esc(t("ds_sound"))}: ${esc(t(S.sound ? "ppl_on" : "ppl_off"))}</button></div>`;
   if (v.call && key !== S.calls) for (const l of S.second && S.second !== S.lang ? [S.lang, S.second] : [S.lang]) chime(abVoice(v.call.row, speakIn(l)), W.isTest() ? "en" : l);
   S.calls = key; const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = abStaffHtml(AR, now, L);
 }
+/** The screen network a business may join (ts/src/signads.ts): between its own content, and on the stop board only when the departures leave
+ *  room. A call and the departures always come first. */
+const ADV = { on: false }, ADS1 = [{ id: "sample", text: "", sample: true }], sampleAds = (): { id: string; text: string; sample: boolean }[] => ADS1.map((x) => ({ ...x, text: t("ad_sample_text") }));
+const SIGN = new SignAds("dscreen_signage", { now: Date.now, ads: sampleAds, seen: () => undefined }), STOP = new SignAds("stop_board", { now: Date.now, ads: sampleAds, seen: () => undefined });
+const signHtml = (s: SignAds, free: boolean): string => s.html(s.current({ screen: "home", country_on: ADV.on, hosting: ADV.on, ad_free: S.tier !== "free" }, free), { t, esc, icon: (id) => icon(id) });
 /** The notice board (ts/src/screenshow.ts): news, offers, events and open jobs of the place on the whole screen. Samples. */
 const NOTES = new ScreenShow();
 function noticesSample(many: boolean): void {
@@ -105,13 +112,14 @@ function drawScreen(): void {
   if (S.board) { arrivals(S.board); return; }
   if (S.poll) { el.innerHTML = svScreenView(SV, look()); const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns"><button type="button" data-act="ds:vote:5">5</button><button type="button" data-act="ds:vote:2">2</button></div>`; return; }
   el.innerHTML = quScreenView(Q, look(), speakIn, pairCodeAt(Math.floor(Date.now() / 180_000)))
-    + band(top?.calledAt ?? null) + `<div class="ds-keys"><button type="button" class="ghost" data-act="ds:again" ${top ? "" : "disabled"}>${esc(t("ds_say_again"))}</button><button type="button" class="ghost" data-act="ds:sound" aria-pressed="${S.sound}">${esc(t("ds_sound"))}: ${esc(t(S.sound ? "ppl_on" : "ppl_off"))}</button></div>`;
+    + (signHtml(SIGN, !top) || band(top?.calledAt ?? null)) + `<div class="ds-keys"><button type="button" class="ghost" data-act="ds:again" ${top ? "" : "disabled"}>${esc(t("ds_say_again"))}</button><button type="button" class="ghost" data-act="ds:sound" aria-pressed="${S.sound}">${esc(t("ds_sound"))}: ${esc(t(S.sound ? "ppl_on" : "ppl_off"))}</button></div>`;
   const key = top ? `${top.id}:${top.calls}` : "";
   if (top && key !== S.said) chime(quVoice(Q, top, t), W.htmlLang());
   S.said = key;
   const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = quDriver(Q, look());
 }
 function act(a: string): void {
+  if (a.startsWith("ad:")) { (S.board ? STOP : SIGN).act(a); draw(); return; }
   if (a.startsWith("qu:")) Q.act(a, { online: S.online, partner: !S.realUser, pairCode, redraw: draw });
   else if (a === "ds:sound") S.sound = !S.sound;
   else if (a.startsWith("ab:")) abAct(a, AR, Date.now(), newId);
@@ -124,9 +132,11 @@ function panel(): void {
   const langs = Object.keys(DATA.i18n);
   $("#panel").innerHTML = panelHtml(["online", "plan", "country", "dark", "lang", "turn"], S, W, C, { tiers: TIERS })
     + `<div class="ctl-extra"><label class="center"><span>${esc(t("ds_second_language"))}</span> <select data-kctl="second"><option value="">–</option>${langs.map((l) => `<option value="${esc(l)}" ${S.second === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>
-      <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label></div>` + DEV.control();
+      <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label><label><input type="checkbox" data-kctl="ads" ${ADV.on ? "checked" : ""}> <span>${esc(t("ad_sponsored"))}</span></label></div>` + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "notices", "notices-many", "notices-none"], (k) => {
+  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "notices", "notices-many", "notices-none", "advert", "arrivals-advert"], (k) => {
+    ADV.on = k.endsWith("advert"); SIGN.stop(); STOP.stop(); if (ADV.on) { S.tier = "free"; SIGN.show(); STOP.show(); panel(); }
+    if (k === "advert") k = "waiting"; if (k === "arrivals-advert") { S.poll = false; S.board = "in"; arrivalsSample("arrivals-few"); draw(); return; }
     if (k.startsWith("notices")) { S.poll = false; S.board = "notices"; S.many = k === "notices-many"; noticesSample(S.many); if (k === "notices-none") { NOTES.items = []; NOTES.add({ kind: "news", title: "-", text: "", from: today(), until: "" }, OWNER, Date.now(), today()); NOTES.items[0]!.off = true; } draw(); return; }
     S.poll = false; S.board = k === "departures" ? "out" : k.startsWith("arrivals") ? "in" : ""; if (S.board) { arrivalsSample(k); draw(); return; }
     S.poll = k === "live-poll";
@@ -146,6 +156,7 @@ function main(): void {
   $("#panel").addEventListener("change", (e) => {
     const el = e.target as HTMLInputElement & HTMLSelectElement;
     if (el.dataset["kctl"] === "second") { S.second = el.value; draw(); return; }
+    if (el.dataset["kctl"] === "ads") { ADV.on = el.checked; SIGN.stop(); STOP.stop(); if (ADV.on) { SIGN.show(); STOP.show(); } draw(); return; }
     if (el.dataset["kctl"] === "only") { Q.joinFrom = el.checked ? "only_at_the_place" : "anywhere"; draw(); return; }
     if (DEV.change(el)) return;
     if (panelChange(el, S, DATA, { tiers: TIERS })) panel(); NOTES.items = []; draw();

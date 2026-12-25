@@ -16,6 +16,7 @@ import { AfterPay, afterPaymentRating } from "../../../ts/src/afterpay.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { VisitEnd } from "../../../ts/src/visitend.js";
+import { SignAds } from "../../../ts/src/signads.js";
 import { watchNames } from "../../../ts/src/names.js";
 
 declare const DATA: Build & { fx: Record<string, number>; fxDecimals: Record<string, number> };
@@ -40,7 +41,8 @@ const tt = (k: string, v?: Record<string, string | number>): string => t(k, v ??
 function display(): string {
   const cur = C.pack().currency, total = cart.total();
   const pb = S.tier === "free" && S.step !== "pay" ? `<small class="pb">${esc(t("powered_by"))} LynkOmni</small>` : "";
-  if (S.step === "welcome") return `<div class="cwel withqr" data-wait-area data-shape="text"><div class="cw-main">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "cmark")}<h2>${esc(t("welcome"))}</h2><p>${esc(t("sample_shop"))}</p>${pb}</div>${ideasQrHtml(t)}</div>`;
+  const ad = signHtml();
+  if (S.step === "welcome") return `<div class="cwel withqr" data-wait-area data-shape="text"><div class="cw-main">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "cmark")}<h2>${esc(t("welcome"))}</h2><p>${esc(t("sample_shop"))}</p>${pb}</div>${ad || ideasQrHtml(t)}</div>`;
   if (S.step === "thanks") return `<div class="cwel" data-wait-area data-shape="text"><span class="bigcheck">${icon("ui-check")}</span><h2>${esc(t("thank_you_visit"))}</h2><p>${esc(C.money(total))}</p>${afterPaymentRating(PH, DM.touch(), S.rated, tt, (id) => icon(id))}${pb}</div>`;
   const second = total ? secondCurrency(total, cur, cur === "USD" ? "EUR" : "USD", fxEstimate(DATA.fx, DATA.fxDecimals)) : null;
   return `<div class="cbas"><ul>${cart.lines().map((l) => `<li><span>${esc(t(l.product.name))}</span><span>${qtyText(l.qtyMilli)} × ${esc(C.money(l.product.price))}</span><strong>${esc(C.money(l.product.price * l.qtyMilli / 1000))}</strong></li>`).join("")}</ul>
@@ -49,6 +51,9 @@ function display(): string {
 }
 /** The thank-you belongs to the person who just paid (ts/src/visitend.ts): it goes back to the welcome by itself. Before that, the till leads. */
 const VE = new VisitEnd({ now: Date.now, place: () => "finished", busy: () => S.step !== "thanks", draw: () => draw(), end: () => { act("clear"); } });
+/** The shop's own choice: an advert on the welcome while no sale is open (ts/src/signads.ts). A sale takes the screen back at once. */
+const ADV = { on: false }, SIGN = new SignAds("customer_display_idle", { now: Date.now, ads: () => [{ id: "sample", text: t("ad_sample_text"), sample: true }], seen: () => undefined });
+const signHtml = (): string => SIGN.html(SIGN.current({ screen: "home", country_on: ADV.on, hosting: ADV.on, ad_free: S.tier !== "free" }, S.step === "welcome"), { t, esc, icon });
 function till(): string {
   return `<h3>${esc(t("customer_display"))}</h3><div class="tbtns">${products.map((p) => `<button data-act="add:${p.id}">+ ${esc(t(p.name))}</button>`).join("")}</div>
     <div class="tbtns"><button data-act="pay" ${cart.lines().length ? "" : "disabled"}>${esc(t("charge"))}</button><button data-act="clear">${esc(t("new_sale"))}</button></div>
@@ -71,6 +76,7 @@ function drawScreen(): void {
   const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = till();
 }
 function act(a: string): void {
+  if (SIGN.act(a)) { draw(); return; }
   const [k = "", v = ""] = a.split(":");
   if (k === "add") { const p = products.find((x) => x.id === v); if (p) { cart.add(p); S.step = "basket"; } }
   if (k === "pay" && cart.lines().length) {
@@ -83,16 +89,16 @@ function act(a: string): void {
   draw();
 }
 function panel(): void {
-  $("#panel").innerHTML = panelHtml(["online", "fail", "plan", "country", "dark", "lang", "turn"], S, W, C, { tiers: TIERS }) + DEV.control();
+  $("#panel").innerHTML = panelHtml(["online", "fail", "plan", "country", "dark", "lang", "turn"], S, W, C, { tiers: TIERS }) + `<div class="ctl-extra"><label><input type="checkbox" data-kctl="ads" ${ADV.on ? "checked" : ""}> <span>${esc(t("ad_sponsored"))}</span></label></div>` + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["welcome", "basket", "pay", "thanks"], (k) => { if (!cart.lines().length && products[0] && products[1]) { cart.add(products[0]); cart.add(products[1], 2000); } S.step = k as Step; S.payState = "sent"; draw(); });
+  stateButtons($("#stateButtons"), ["welcome", "basket", "pay", "thanks", "advert"], (k) => { ADV.on = k === "advert"; SIGN.stop(); if (ADV.on) { S.tier = "free"; S.step = "welcome"; cart.clear(); SIGN.show(); panel(); draw(); return; } if (!cart.lines().length && products[0] && products[1]) { cart.add(products[0]); cart.add(products[1], 2000); } S.step = k as Step; S.payState = "sent"; draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
-  $("#panel").addEventListener("change", (e) => { if (DEV.change(e.target as HTMLElement)) return; if (panelChange(e.target as HTMLSelectElement, S, DATA, { tiers: TIERS })) panel(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); VE.tick(); }, 400);
+  $("#panel").addEventListener("change", (e) => { const ck = e.target as HTMLInputElement; if (ck.dataset["kctl"] === "ads") { ADV.on = ck.checked; SIGN.stop(); if (ADV.on) SIGN.show(); draw(); return; } if (DEV.change(e.target as HTMLElement)) return; if (panelChange(e.target as HTMLSelectElement, S, DATA, { tiers: TIERS })) panel(); draw(); });
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); VE.tick(); if (ADV.on && S.step === "welcome") { const had = Boolean(document.querySelector("#screen .sa")); if (had !== Boolean(signHtml())) draw(); } }, 400);
   REFIT = fitRig($("#rig"), 760); turnNow();
 }
 main();
