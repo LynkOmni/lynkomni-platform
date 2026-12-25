@@ -1,6 +1,6 @@
 /** Adverts on screens many people look at (build section 13, blueprint 79.10): the customer display while no sale is open, LynkDScreen
- *  between the business's own content, and the stop board when the departures leave room. Whether an advert may show at all is only
- *  mayShow (catalog/ads.v1.json): the business joins each place itself and the country is open. This part only keeps time: one advert,
+ *  between the business's own content, and the stop board when the departures leave room. Whether an ad may show at all is only
+ *  mayShow (catalog/ads.v1.json): the business joins each place itself and the country is open. This part only keeps time: one ad,
  *  for a short while, then the business's own content again, never more in an hour than the register allows, and the screen's own work
  *  always takes it back at once. It is chosen from the device's own copy; nothing about the people in front of the screen is used. */
 import { counts, mayShow, slotHtml, whyHtml } from "./ads.js";
@@ -13,9 +13,9 @@ export interface SaPort { now: () => number; /** The adverts on this device for 
 export class SignAds {
   why = ""; reported: string[] = []; private at: number | null = null; private shown: { ad: Ad; from: number } | null = null; private hour: number[] = []; private n = 0;
   constructor(readonly place: string, private p: SaPort) {}
-  /** The screen is needed for its own work, or adverts are off: the advert goes at once. */
+  /** The screen is needed for its own work, or ads are off: the ad goes at once. */
   stop(): void { const s = this.shown; this.shown = null; this.why = ""; if (s) { const ms = this.p.now() - s.from; if (counts(100, ms)) this.p.seen(s.ad.id, ms); } }
-  /** The advert to show now, or null. free: nothing of the screen's own needs the place. */
+  /** The ad to show now, or null. free: nothing of the screen's own needs the place. */
   current(c: AdContext, free: boolean): Ad | null {
     const now = this.p.now(); if (!free || !mayShow(this.place, c)) { this.stop(); this.at = null; return null; }
     if (this.shown) { if (now - this.shown.from < SA_SHOW_S * 1000 || this.why) return this.shown.ad; this.stop(); this.at = now; return null; }

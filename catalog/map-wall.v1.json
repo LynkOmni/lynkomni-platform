@@ -17,6 +17,6 @@
   "a_page": 4,
   "page_seconds": 12,
   "by": ["owner", "manager"],
-  "rule": "Only the organisation's own vehicles, by the name the organisation gave them: never a worker, a person or a child, never a driver's name, a number plate, a load or a customer. An owner or a manager first says that no customer can see the screen; without that word nothing is shown. A vehicle that asked for help is on every page, first. An old place says since when; after the hours above it leaves the screen, never a made-up place. Never an advert on it. Placeholder numbers until tested."
+  "rule": "Only the organisation's own vehicles, by the name the organisation gave them: never a worker, a person or a child, never a driver's name, a number plate, a load or a customer. An owner or a manager first says that no customer can see the screen; without that word nothing is shown. A vehicle that asked for help is on every page, first. An old place says since when; after the hours above it leaves the screen, never a made-up place. Never an ad on it. Placeholder numbers until tested."
  }
 }
