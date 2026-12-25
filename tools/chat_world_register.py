@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """LynkChat's CHAT register: checks catalog/chat-world.v1.json and writes it, with LynkChat's plan limits from services/billing.py,
-into ts/src/chatworld.generated.ts.
+into ts/src/chatworld.generated.ts, and the shared cases of core/chat_world.py into contract/vectors/chat-world.v1.json.
 
-    python3 tools/chat_world_register.py            writes the TypeScript copy
+    python3 tools/chat_world_register.py            writes both
     python3 tools/chat_world_register.py --check    fails when the copy is stale or the register is broken"""
 import json
 import os
+import random
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -14,6 +15,7 @@ from services import billing  # noqa: E402
 
 SRC = os.path.join(ROOT, "catalog", "chat-world.v1.json")
 TS = os.path.join(ROOT, "ts", "src", "chatworld.generated.ts")
+OUT = os.path.join(ROOT, "contract", "vectors", "chat-world.v1.json")
 
 
 def problems(r):
@@ -53,6 +55,73 @@ def text(r):
             "export const CHAT_WORLD = " + json.dumps(r, ensure_ascii=False, separators=(",", ":")) + " as const;\n")
 
 
+def vectors():
+    """The cases both sides must agree on (core/chat_world.py is the reference; ts/test/chatworld_vectors.test.ts the port's proof)."""
+    from core import chat_world as W
+    rnd = random.Random(2512)
+    use = []
+    for limit in (500, 3000, 1500):
+        told, tells = [], []
+        for n in range(1, limit + 3):
+            t = W.use_tell(n, limit, told)
+            if t:
+                told += [f"near:{limit}"] + ([f"reached:{limit}"] if t == "reached" else [])
+                tells.append([n, t])
+        use.append({"limit": limit, "tells": tells})
+    zones = ("Africa/Douala", "Africa/Kigali", "Europe/Paris", "America/New_York", "Asia/Kolkata", "Asia/Kathmandu", "Australia/Lord_Howe", "Pacific/Kiritimati", "America/St_Johns", "Africa/Casablanca")
+    days = ("2026-03-28", "2026-03-29", "2026-10-24", "2026-10-25", "2026-11-01", "2026-12-31", "2027-04-04")
+    ends = [{"in": [d, z], "out": W.day_end(d, z)} for z in zones for d in days]
+    fair = [{"in": [a, z], "out": W.fair_hour(a, z)} for z in zones for a in [W.day_end(d, z) + rnd.randrange(-720, 720) for d in days for _ in range(3)]]
+    lists = W.TRUST["scam"]["words"]
+    scams = []
+    for lang in list(lists) + ["fr-CA", "xx"]:
+        w = lists.get(lang.split("-")[0], lists["en"])
+        for _ in range(12):
+            picks = [rnd.choice(w[k]) for k in ("paid", "out", "rush", "secret") if rnd.random() < .4]
+            text = "  ".join(["Hello", *(p.upper() if rnd.random() < .3 else p.replace("'", "’") for p in picks), rnd.choice(["", "https://pay.lynkomni.com/x", "https://example.com/a", "http://lynkomni.com.example.net/"])])
+            m = {"text": text, "lang": lang, "from": rnd.choice(["customer", "business"]), "senderDays": rnd.choice([0, 6, 7, 400])}
+            if rnd.random() < .5:
+                m["name"] = rnd.choice(["Kivu Market", "Kivu  Rnarket", "K1vu Market", "Lake Shop"])
+            f = {"confirmed": rnd.choice([None, True, False]), "shops": ["Kivu Market"], "knownHosts": rnd.choice([[], ["example.com"]])}
+            scams.append({"in": [m, f], "out": W.scam(m, f)})
+    deals = []
+    for i in range(80):
+        at = 30_000_000; good = {"what": "Rice (sample)", "price": 4500, "currency": "USD", "quantity": 2, "date": None, "notes": ""}
+        day = "2027-01-20" if i % 4 else "2027-01-15"
+        a, why = W.propose("ana", "ben", good, day, "Africa/Kigali", at)
+        steps = []
+        for _ in range(rnd.randrange(1, 14)) if a else ():
+            at += rnd.choice([1, 5, 60, 900]); who = rnd.choice(["ana", "ben", "ben", "eve"]); k = rnd.choice(["counter", "counter", "counter", "yes", "yes", "refuse"] if i % 3 else ["counter"])
+            if k == "counter":
+                who = rnd.choice(["ana", "ben"]) if i % 3 else ("ben" if len(a["by"]) % 2 else "ana"); terms = {**good, "price": rnd.choice([0, 4400, 4600, -1 if i % 3 else 4500])}; r = W.counter(a, who, terms, at); steps.append([k, who, terms, at, r])
+            elif k == "yes":
+                v = len(a["by"]) - rnd.choice([0, 0, 1]); r = W.say_yes(a, who, v, at); steps.append([k, who, v, at, r])
+            else:
+                r = W.refuse(a, who, at) if rnd.random() < .4 else None
+                if r is not None:
+                    steps.append([k, who, None, at, r])
+        deals.append({"terms": good, "day": day, "why": why, "steps": steps, "end": a and {"state": a["state"], "versions": len(a["by"]), "agreed_at": a["agreed_at"]}})
+    offline = []
+    for _ in range(80):
+        msgs, script = [], []
+        for n in range(rnd.randrange(2, 12)):
+            if not msgs or rnd.random() < .5:
+                msgs.append({"ref": f"m{n}", "customer": True, "answered": None}); script.append(["customer", f"m{n}"])
+            else:
+                seen = rnd.choice([m["ref"] for m in msgs] + ["gone"]); why, answers = W.offline_answer(msgs, seen)
+                script.append(["answer", f"m{n}", seen, why, answers])
+                if not why:
+                    for m in msgs:
+                        if m["ref"] in answers:
+                            m["answered"] = f"m{n}"
+                    msgs.append({"ref": f"m{n}", "customer": False, "answered": None})
+        offline.append(script)
+    back = [{"in": [k, ago, who, r], "out": W.take_back("ana", k, 1000, who, 1000 + ago, r)} for k in ("text", "photo", "price", "agreement", "payment") for ago in (0, 15, 16) for who in ("ana", "ben") for r in (False, True)]
+    marks = [{f"s{i}": [f"k{rnd.randrange(12)}" for _ in range(rnd.randrange(0, 3))] for i in range(8)} for _ in range(20)]
+    return json.dumps({"register": "catalog/chat-world.v1.json", "use": use, "day_end": ends, "fair_hour": fair, "scam": scams, "deals": deals, "offline": offline, "take_back": back,
+                       "linked": [{"marks": m, "out": W.linked(m, "s0")} for m in marks], "daily": [{"days": d, "out": W.daily(0, d * 1440)} for d in (0, 6, 7, 29, 30, 89, 90, 1000)]}, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
 def main(argv):
     with open(SRC, encoding="utf-8") as f:
         r = json.load(f)
@@ -60,12 +129,15 @@ def main(argv):
     if bad:
         print("\n".join(bad))
         return 1
-    t = text(r)
-    if "--check" in argv:
-        with open(TS, encoding="utf-8") as f:
-            return 0 if f.read() == t else (print("ts/src/chatworld.generated.ts is stale: run python3 tools/chat_world_register.py") or 1)
-    with open(TS, "w", encoding="utf-8") as f:
-        f.write(t)
+    for path, t in ((TS, text(r)), (OUT, vectors())):
+        if "--check" in argv:
+            with open(path, encoding="utf-8") as f:
+                if f.read() != t:
+                    print(f"{os.path.relpath(path, ROOT)} is stale: run python3 tools/chat_world_register.py")
+                    return 1
+        else:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(t)
     return 0
 
 
