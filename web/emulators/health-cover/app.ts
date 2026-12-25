@@ -42,7 +42,7 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
 /** Everyone has their own PIN (owner rule 2026-11-24). 8642 is Ines's sample duress PIN: the screen looks the same but shows nobody, while
  *  the alert leaves silently. Samples only: a real device keeps a slow salted hash in its encrypted database. */
 const INS = "sample", TEAM: { id: string; name: string; role: MedCoverRole; pin: string; duress?: string }[] = [
-  { id: "ines", name: "Ines", role: "claims", pin: "1357", duress: "8642" }, { id: "kofi", name: "Kofi", role: "senior", pin: "2580" }, { id: "lea", name: "Lea", role: "senior", pin: "5937" }, { id: "mia", name: "Mia", role: "members", pin: "2468" }, { id: "paul", name: "Paul", role: "payments", pin: "3691" }];
+  { id: "kofi", name: "Kofi", role: "senior", pin: "2580", duress: "8642" }, { id: "ines", name: "Ines", role: "claims", pin: "1357", duress: "9753" }, { id: "lea", name: "Lea", role: "senior", pin: "5937" }, { id: "mia", name: "Mia", role: "members", pin: "2468" }, { id: "paul", name: "Paul", role: "payments", pin: "3691" }];
 const STAFF = new StaffLock(TEAM.map((x) => ({ person: x.id, name: x.name, role: x.role, pin: x.pin, ...(x.duress ? { duress: x.duress } : {}) })));
 const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "health-cover", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); } });
 const me = (): string => GATE.me()?.person ?? "";

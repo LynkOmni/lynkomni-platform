@@ -26,6 +26,7 @@ DEVICES = {
     "guard-patrol-phone": ("1357", "pin:{}"),
     "health-clinic": ("2580", "pin:{}"),
     "health-pharmacy": ("3691", "pin:{}"),
+    "health-cover": ("2580", "pin:{}"),
     "health-ward": ("1357", "pin:{}"),
     "health-community": ("1357", "pin:{}"),
     "health-laboratory": ("4719", "pin:{}"),

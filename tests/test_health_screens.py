@@ -468,7 +468,7 @@ class HealthScreens(unittest.TestCase):
 
     def test_the_insurers_duress_pin_shows_nobody(self):
         pg = self.page("health-cover")
-        self.sign(pg, "ines", "8642")
+        self.sign(pg, "kofi", "8642")
         self.assertEqual(pg.locator("#screen .jb").count(), 0)
         self.assertNotIn("M-10", pg.inner_text("#screen"))
         self.assertEqual(self.errors, [])
