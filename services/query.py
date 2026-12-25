@@ -187,6 +187,8 @@ class QueryCloud:
         s.desk = QueryDesk(s)
         from services.query_ask import QueryAsk
         s.asks = QueryAsk(s)
+        from services.query_rivals import QueryRivals
+        s.rivals = QueryRivals(s)
 
     # ---- websites
     def tier(s, owner):
@@ -277,7 +279,7 @@ class QueryCloud:
         rows = s.db.execute("select w.id, w.owner, w.site, w.address, w.why, w.tries, coalesce(p.pace_ms, ?) from qy_wait w left join qy_pace p on p.site=w.site where w.due<=? and coalesce(p.next_at, 0)<=? group by w.site order by min(w.id) limit ?", (ROBOT["pace_ms"], t, t, most)).fetchall()
         for i, owner, site, address, why, tries, pace in rows:
             probe = why.startswith("probe:")          # the robots file, the page list and the like: never a page of the plan
-            mine = why != "outline"                    # a page listed for a page plan is somebody else's: only its headings are kept (query_desk.py)
+            mine = why not in ("outline", "rival")                    # a page listed for a page plan is somebody else's: only its headings are kept (query_desk.py)
             if not s.left(owner, t):
                 s.db.execute("update qy_wait set due=? where owner=?", (t + DAY, owner)); continue
             try:
@@ -430,7 +432,7 @@ class QueryCloud:
         """Everything of a business that leaves."""
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
         for t in ("qy_site", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
-        s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.asks.forget(owner); s.db.commit()
+        s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.asks.forget(owner); s.rivals.forget(owner); s.db.commit()
 
 
 class QueryAutomations:
@@ -483,7 +485,13 @@ class QueryAutomations:
     def ask_answers(s, subject, payload, now=None):
         n = s.q.asks.step(subject, now, 5); return {"asked": n} if n else None
 
-    def handlers(s): return {"query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
+    def rivals_week(s, subject, payload, now=None):
+        n = s.q.rivals.week(subject, now); return {"waiting": n} if n else None
+
+    def popularity(s, subject, payload, now=None):
+        n = s.q.rivals.month(now); return {"websites": n} if n else None
+
+    def handlers(s): return {"query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
 
 
 def register(flow, platform, cloud):

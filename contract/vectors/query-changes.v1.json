@@ -253,6 +253,78 @@
     "site": "ama-cafe.example",
     "name": "Oven"
    }
+  },
+  {
+   "seq": 24,
+   "at": 1798156800,
+   "kind": "rival",
+   "data": {
+    "site": "ama-cafe.example",
+    "address": "https://oven.example/"
+   }
+  },
+  {
+   "seq": 25,
+   "at": 1798156800,
+   "kind": "rival",
+   "data": {
+    "site": "ama-cafe.example",
+    "address": "https://b.example/"
+   }
+  },
+  {
+   "seq": 26,
+   "at": 1798156800,
+   "kind": "rival_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "rival": "b.example"
+   }
+  },
+  {
+   "seq": 27,
+   "at": 1798156800,
+   "kind": "watch",
+   "data": {
+    "site": "ama-cafe.example",
+    "address": "https://oven.example/rye"
+   }
+  },
+  {
+   "seq": 28,
+   "at": 1798156800,
+   "kind": "club",
+   "data": {
+    "site": "ama-cafe.example",
+    "on": true
+   }
+  },
+  {
+   "seq": 29,
+   "at": 1798156800,
+   "kind": "hand",
+   "data": {
+    "site": "ama-cafe.example",
+    "word": "mandazi",
+    "who": "oven.example",
+    "place": 1,
+    "day": "2026-12-25"
+   }
+  },
+  {
+   "seq": 30,
+   "at": 1798156800,
+   "kind": "rival_words",
+   "data": {
+    "site": "ama-cafe.example",
+    "rival": "oven.example",
+    "rows": [
+     [
+      "rye bread",
+      900
+     ]
+    ]
+   }
   }
  ]
 }

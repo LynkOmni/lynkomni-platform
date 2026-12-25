@@ -206,6 +206,9 @@
   "good": 3,
   "weak": 10
  },
+ "rivals": {
+  "most": 10, "pages": 10, "words": 20000, "club_min": 10
+ },
  "answers": {
   "repeat_min": 3, "again_days": 14, "facts_max": 200, "noted_max": 2000, "outline_max": 10, "every_days": 7, "questions_max": 500, "names_max": 30, "asks_max": 100000, "text_max": 2000, "text_days": 90
  },
@@ -2543,6 +2546,8 @@
    "implemented_by": "ts/src/queryauto.ts fix_proof"
   },
   {"id": "query-ask-answers", "area": "Growth", "build_section": "12", "family": "lynkquery", "min_tier": "pro", "trigger": "schedule:minute", "action": "Ask the connected AI assistants the business's own questions through its own account, each question once a week and never above the owner's monthly number", "level": "auto", "assist": null, "touches": [], "customer_message": false, "offline": false, "default": "on", "standing_instruction": false, "implemented_by": "services/query.py ask_answers"},
+  {"id": "query-rivals", "area": "Growth", "build_section": "12", "family": "lynkquery", "min_tier": "plus", "trigger": "schedule:weekly", "action": "Read the rivals' pages a person asked to watch, by their own robots files, and list what changed", "level": "auto", "assist": null, "touches": [], "customer_message": false, "offline": false, "default": "on", "standing_instruction": false, "implemented_by": "services/query.py rivals_week"},
+  {"id": "query-popularity", "area": "Growth", "build_section": "12", "family": "lynkquery", "min_tier": "free", "trigger": "schedule:monthly", "action": "Take the new month's popularity steps from the free public list", "level": "auto", "assist": null, "touches": [], "customer_message": false, "offline": false, "default": "on", "standing_instruction": false, "implemented_by": "services/query.py popularity"},
   {
    "id": "query-wrong-answer",
    "area": "Growth",

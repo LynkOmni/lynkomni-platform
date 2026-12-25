@@ -5,6 +5,7 @@ import { QUERY_REG } from "./query.generated.js";
 import { qyLinkGap, qyRescue } from "./querylinks.js";
 import type { QyHome } from "./querylinks.js";
 import { qyAddress, qyHost, qySite } from "./queryweb.js";
+import { qyNorm } from "./querywords.js";
 import { splitCsv } from "./statements.js";
 
 export interface QyLink { from: string; to: string | null }
@@ -31,3 +32,18 @@ export function qyLostSites(l: QyLinkList): string[] { if (!l.before) return [];
 export const qyLinkRescue = (l: QyLinkList, gone: ReadonlySet<string>, live: QyHome[], visits: (address: string) => number): ReturnType<typeof qyRescue> => { const by = new Map<string, Set<string>>(); for (const x of l.links) if (x.to && gone.has(x.to)) (by.get(x.to) ?? by.set(x.to, new Set()).get(x.to)!).add(qySite(x.from)); return qyRescue([...by].map(([address, s]) => ({ address, linking: s.size, visits: visits(address) })), live); };
 /** Needs at least two rivals' lists; with more, a website must link to as many as the register asks. */
 export function qyListGap(mine: QyLinkList | undefined, rivals: ReadonlyMap<string, QyLinkList>): { least: number; sites: { site: string; rivals: string[] }[] } | null { if (!mine || rivals.size < 2) return null; const least = Math.min(rivals.size, QUERY_REG.links.gap_rivals); return { least, sites: qyLinkGap(new Set(mine.links.map((x) => qySite(x.from))), Object.fromEntries([...rivals].map(([n, l]) => [n, new Set(l.links.map((x) => qySite(x.from)))])), least) }; }
+
+export interface QySeenRival { rival: string; band: { month: string; band: number | null; before: number | null } | null; visits: { low: number; high: number; owners: number } | null; pages: { address: string; read: string | null; title?: string; heads?: string[]; words?: number; status?: number }[]; changes: { address: string; day: string; what: string; was: string | null; now: string }[] }
+export type QyWinWhy = "title" | "heads" | "band";
+/** LynkQuery's own view of who would win a search, from pages it has read: the words in the title, in the headings, and how popular the
+ *  website is. One best page for each website. It is a view with its reasons, never a search engine's order. */
+export function qyWouldWin(word: string, pages: { site: string; address: string; title: string; heads: readonly string[]; band: number | null }[]): { site: string; address: string; points: number; why: QyWinWhy[] }[] {
+  const w = [...new Set(qyNorm(word).split(" ").filter(Boolean))], best = new Map<string, { site: string; address: string; points: number; why: QyWinWhy[] }>(); if (!w.length) return [];
+  for (const p of pages) {
+    const has = (s: string): number => { const t = ` ${qyNorm(s).replace(/[^\p{L}\p{N}\p{M}]+/gu, " ")} `; return w.filter((x) => (/[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff]/.test(x) ? t.includes(x) : t.includes(` ${x} `))).length; };
+    const title = has(p.title), heads = has(p.heads.join(" ")); if (!title && !heads) continue;
+    const pop = p.band === null ? 0 : Math.max(0, 30 - 5 * QUERY_REG.visits.bands.findIndex((b) => b === p.band)), points = Math.round((title * 50) / w.length) + Math.round((heads * 20) / w.length) + pop, why: QyWinWhy[] = [...(title === w.length ? ["title" as const] : []), ...(heads === w.length ? ["heads" as const] : []), ...(pop >= 20 ? ["band" as const] : [])], old = best.get(p.site);
+    if (!old || points > old.points) best.set(p.site, { site: p.site, address: p.address, points, why });
+  }
+  return [...best.values()].sort((a, b) => b.points - a.points || (a.site < b.site ? -1 : 1));
+}

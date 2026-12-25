@@ -93,7 +93,8 @@ class QueryCheck:
     def _take(s, x, t):
         a = x["answer"]
         if not x["why"].startswith("probe:"): s.q.desk.take(x, text_of(a["body"], a["headers"]))
-        if x["why"] == "outline": return
+        if x["why"] == "rival": s.q.rivals.take(x, text_of(a["body"], a["headers"]), t)
+        if x["why"] in ("outline", "rival"): return
         r = s.running(x["owner"], x["site"])
         if not r: return
         run, most, facts = r[0], r[1], json.loads(r[2]); a, why = x["answer"], x["why"]
