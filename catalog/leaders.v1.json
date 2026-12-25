@@ -3767,8 +3767,8 @@
      "id": "screens",
      "leader": "Portals for tenants, owners and staff",
      "lynkomni": "Pages for the office, the tenant and the owner on every device, in every language, online and offline",
-     "built": false,
-     "build_in": "9B"
+     "built": true,
+     "where": "ts/src/propertyview.ts, ts/src/propertymore.ts, web/emulators/property-home and web/emulators/property-care-phone"
     },
     {
      "id": "lease_reading",
