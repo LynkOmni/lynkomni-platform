@@ -1128,6 +1128,43 @@
     "late_s"
    ],
    "note": "The deadline of a voyage's plan passed with no arrival (services/move_watch.py): each step once, to the shore office, then the contacts in the plan, then the line that a person must call the rescue service. Never a position or a name."
+  },
+  "HealthTold": {
+   "written_by": "automation",
+   "payload": [
+    "what",
+    "record",
+    "channel",
+    "lang",
+    "held_until",
+    "at",
+    "early",
+    "late",
+    "ticket",
+    "by_automation"
+   ],
+   "note": "A person was told something neutral about their own appointment, order, cover or share, by the way they chose, in their language; held until quiet hours end. Never a name, an illness, a medicine or a result: 'You have a message' at most."
+  },
+  "HealthTask": {
+   "written_by": "automation",
+   "payload": [
+    "task",
+    "kind",
+    "role",
+    "record",
+    "due",
+    "calls",
+    "by_automation"
+   ],
+   "note": "Somebody at a health place must do something; it stays on their list until a person says it was done. The record is only its tracking word."
+  },
+  "HealthTaskDone": {
+   "written_by": "cloud",
+   "payload": [
+    "task",
+    "kind"
+   ],
+   "note": "A person of the place closed a task with a note; the note is never in the event."
   }
  }
 }

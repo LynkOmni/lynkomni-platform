@@ -1,7 +1,7 @@
 """Johnny's 20 LynkAttend tasks (ATT-01 to ATT-20; catalog/requirements.v1.json), on the real cloud service (people/attendance.py)
 and the real door device (people/door.py), LynkAttend on its own. Sample people and companies only; every expected figure is worked by
 hand beside it. The leader compared is in catalog/leaders.v1.json (lynkattend)."""
-import json, os, unittest
+import json, os, re, unittest
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -194,7 +194,8 @@ class JohnnyAttend(unittest.TestCase):
         s.sync(old, at(z, 2027, 10, 4, 7, 5)); s.a.lock_device(s.m, old.box.d, s.boss, now=at(z, 2027, 10, 4, 10))
         s.tap(old, w[0], "out", at(z, 2027, 10, 4, 10, 30)); self.assertEqual(s.sync(old, at(z, 2027, 10, 4, 11)), ["refused"])
         with self.assertRaisesRegex(PermissionError, "device_not_registered"): s.a.door_pack(old.box.d)
-        held = json.dumps(old.pack); self.assertFalse(any(p in held or s.a.my_details(m)["idcn"] in held for m, p in w), "the thief finds no PIN and no IDCN")
+        held = json.dumps(old.pack); whole = lambda x: re.search(rf"(?<![0-9A-Za-z]){re.escape(x)}(?![0-9A-Za-z])", held)     # a whole value: four digits can stand inside a random code by chance
+        self.assertFalse(any(whole(p) or s.a.my_details(m)["idcn"] in held for m, p in w), "the thief finds no PIN and no IDCN")
         new = s.door(pl); s.load(new); self.assertEqual(len(new.inside), 10)                                              # everyone inside is known to the new door
         for p in w: self.assertEqual(s.tap(new, p, "out", at(z, 2027, 10, 4, 16))["minutes"], 540)
         s.sync(new, at(z, 2027, 10, 4, 16)); self.assertEqual(sum(s.a.hours(s.m, m, daynum(2027, 10, 4), daynum(2027, 10, 4)) for m, _ in w), 5400)

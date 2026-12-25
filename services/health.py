@@ -17,6 +17,7 @@ an insurer or a supplier.
 import datetime
 import hashlib
 import json
+import logging
 import os
 import secrets
 import time
@@ -61,6 +62,8 @@ class HealthCloud:
     def __init__(s, p, key=None, now=time.time, rail=None, countries=None, first_patient=None, stores=(), ears=None):
         s.p, s.db, s.now, s._key, s._cipher, s.rail = p, p.c.store.db, now, key, None, rail or SandboxRail()
         s.countries = countries                            # only for tests: country -> its confirmed answers; otherwise the country packs (core/health_rules.py)
+        s.on_erase = []
+        s.followers = []                                     # the health automations read what is new, after it is kept (services/health_automations.py)
         s.ears = ears or speech.SandboxSpeech()            # LynkOmni's own speech engine once it is installed (ledger later item visit_speech_engine)
         s.stores = frozenset(stores)                       # the countries in which LynkOmni keeps health records; none before the cloud account
         s._first = first_patient
@@ -69,6 +72,7 @@ class HealthCloud:
         create table if not exists hc_staff(place text, person text, role text, starts integer, ends integer);
         create table if not exists hc_devices(device text primary key, place text, kind text, code text unique, starts integer, ends integer);
         create table if not exists hc_keys(owner text primary key, locked blob);
+        create table if not exists hc_fresh(n integer primary key autoincrement, owner text, box blob);
         create table if not exists hc_rows(place text, n integer, oid text, owner text, box blob, bh text, chain text, primary key(place, n), unique(place, oid));
         create table if not exists hc_names(place text, p text, box blob, primary key(place, p));
         create table if not exists hc_joined(place text, gone text, keep text, at integer, dev text, num integer, primary key(place, gone));
@@ -240,7 +244,26 @@ class HealthCloud:
                 s.db.execute("insert or replace into hc_joined values(?,?,?,?,?,?)", (place, gone, op["p"] if op["kind"] == "joined" else None, *key))
             if op["kind"] == "parted":
                 s._part(place, op, gone)
+        s._new(place, "entry", place, op)
         return n
+
+    def _new(s, owner, *what):
+        """Written in the same step as the entry itself, so that a dangerous result is still told when the server stops in between."""
+        if s.followers:
+            s.db.execute("insert into hc_fresh(owner, box) values(?,?)", (owner, s._lock(f"fresh/{owner}", json.dumps(what))))
+
+    def flush(s, now=None):
+        """Tells whoever follows what is new. One that fails is kept and tried again each minute; it never harms the record or the others."""
+        t = s._t(now)
+        for n, owner, box in s.db.execute("select n, owner, box from hc_fresh order by n").fetchall():
+            try:
+                for f in s.followers:
+                    f(*json.loads(s._open(f"fresh/{owner}", box)), now=t)
+            except Exception:                                 # noqa: BLE001 - reported by number only: the words may be somebody's record
+                logging.getLogger("lynkomni.health").error("a follower failed on new item %s; it is tried again", n)
+                continue
+            s.db.execute("delete from hc_fresh where n=?", (n,))
+        s.db.commit()
 
     def _whose(s, place, op):
         """None, or the owner a new entry belongs to instead: named when two records were parted, or by the entry it refers to."""
@@ -313,6 +336,7 @@ class HealthCloud:
         s.db.commit()
         if added or aside:
             s._say(s._place(place)["merchant"], "entries_taken", place=place, added=added, set_aside=len(aside))
+        s.flush(t)
         ahead = max((op["at"] for op in entries if isinstance(op, dict) and isinstance(op.get("at"), int)), default=0) - t // 60
         return {"got": got, "aside": aside, "clock_ahead": ahead > H.ENTRY["clock_ahead_minutes"]}
 
@@ -671,6 +695,8 @@ class HealthCloud:
             s.db.execute("delete from hc_keys where owner=?", (o,))
             s.db.execute("delete from hc_names where place=? and p=?", (place, o.rsplit("/", 1)[1]))
         s.db.execute("delete from hc_links where place=? and p=?", (place, p))
+        for f in s.on_erase:
+            f(place, {o.rsplit("/", 1)[1] for o in owners} | {p})
         s.db.commit()
         s._say(pl["merchant"], "record_erased", place=place)
         return len(owners)
@@ -712,6 +738,7 @@ class HealthCloud:
     def _write(s, kind, lid, sender, receiver, state, x, t):
         text = H.text({"body": x["body"], "history": x["history"]})
         s.db.execute("insert or replace into hc_letters values(?,?,?,?,?,?,?,?)", (kind, lid, sender, receiver, state, s._lock(f"letter/{sender}", text), _h(text), s._next("letter")))
+        s._new(sender, "letter", kind, lid, sender, receiver, state, x)
         s._say(sender, "letter_moved", kind=kind, state=state)
 
     def send(s, sender, kind, receiver, body, now=None):
@@ -732,6 +759,7 @@ class HealthCloud:
             return {"state": old["state"], "again": True}
         s._write(kind, body["id"], sender, receiver, L["start"], {"body": body, "history": [{"state": L["start"], "at": t, "by": None, "d": {}}]}, t)
         s.db.commit()
+        s.flush(t)
         return {"state": L["start"], "again": False}
 
     def answer(s, org, kind, lid, other, to, d, now=None):
@@ -753,6 +781,7 @@ class HealthCloud:
         x["history"].append({"state": to, "at": t, "by": d.get("by"), "d": d})
         s._write(kind, lid, sender, receiver, to, x, t)
         s.db.commit()
+        s.flush(t)
         return {"state": to, "again": False}
 
     def inbox(s, org, after=0, now=None):
