@@ -59,7 +59,7 @@ class Eyes:
                 a, b = (mid[i] - size[i] / 2) / r, (mid[i] + size[i] / 2) / r
                 box = (max(x0, x0 + int(a[0])), max(y0, y0 + int(a[1])), min(x1, x0 + int(b[0])), min(y1, y0 + int(b[1])))
                 if box[2] > box[0] and box[3] > box[1]:
-                    out.append({"box": box, "kind": kind, "sure": int(sure[i, c] * 100)})
+                    out.append({"box": box, "kind": kind, "sub": E.sub_of(self.m["trained_on"], c), "sure": int(sure[i, c] * 100)})
         return E.one_each(out)
 
     def light(self, picture):

@@ -1,6 +1,7 @@
 /** LynkCCTV beyond one camera (CCTV UPDATE, master blueprint section 89; catalog/cctv.v1.json): plates on a list, finding a moment,
  *  following something from camera to camera, moving a camera, a wall of screens, till sales on the video, and sharing with a
  *  monitoring company or a neighbour. It stands on LiveCameras and LiveCameraAlarms. What it finds is Please check, for a person. */
+import { ckEmpty, ckFits, ckRead, type CkQuery } from "./camask.js";
 import { CCTV_RULES } from "./cctv.generated.js";
 import { cvInside } from "./cctv.js";
 import type { CvPoint } from "./cctv.js";
@@ -9,7 +10,7 @@ import type { CmRes } from "./camlive.js";
 import type { CaSeen, LiveCameraAlarms } from "./camalarmlive.js";
 import { gtPlateCode, gtPlateNear } from "./gate.js";
 
-export interface CwSeen { id: string; camera: string; from: number; to: number; kind: CaSeen; colour: string | null; at: CvPoint; plate: string | null; end: CvPoint }
+export interface CwSeen { id: string; camera: string; from: number; to: number; kind: CaSeen; colour: string | null; at: CvPoint; plate: string | null; end: CvPoint; sub?: string | null }
 export interface CwPlate { id: string; code: string; note: string; from: number; until: number; by: string }
 export interface CwMatch { id: string; camera: string; t: number; list: string; sure: boolean; state: "check" | "yes" | "no"; by: string | null }
 export interface CwWall { id: string; site: string; name: string; cameras: string[]; alarm: { id: string; camera: string; until: number } | null }
@@ -33,13 +34,18 @@ export class LiveCameraWatch {
   // ---- what was seen, so a moment can be found
   add(x: Omit<CwSeen, "id" | "plate" | "end"> & { id: string; plate?: string; end?: CvPoint; sure?: number }): CmRes {
     const c = this.a.c, cam = c.camera(x.camera); if (!cam) return cmNo("no_camera"); if (this.seen.some((s) => s.id === x.id)) return { ok: true, id: x.id }; if (![x.from, x.to].every(cmOk) || x.to < x.from || x.to > c.now()) return cmNo("times"); if (c.hidden(x.camera, x.at)) return cmNo("masked");
-    const reads = c.has("plates") && !!x.plate, plate = reads ? gtPlateCode(this.key, x.plate!) : null; this.seen.push({ id: x.id, camera: x.camera, from: x.from, to: x.to, kind: x.kind, colour: x.colour, at: x.at, end: x.end ?? x.at, plate }); if (reads) this.compare(x.camera, x.plate!, plate, x.from, x.sure ?? 100); return { ok: true, id: x.id };
+    const reads = c.has("plates") && !!x.plate, plate = reads ? gtPlateCode(this.key, x.plate!) : null; this.seen.push({ id: x.id, camera: x.camera, from: x.from, to: x.to, kind: x.kind, colour: x.colour, at: x.at, end: x.end ?? x.at, plate, sub: x.sub ?? null }); if (reads) this.compare(x.camera, x.plate!, plate, x.from, x.sure ?? 100); return { ok: true, id: x.id };
   }
   /** "A red car at the gate yesterday afternoon", after the words were turned into what they mean. Only cameras this person may see
    *  recorded, newest first; a search is written down as a look. */
   find(q: { kind?: CaSeen; colour?: string; cameras?: string[]; from: number; until: number; plate?: string; inside?: CvPoint[] }, by: string): CwSeen[] | null {
     const c = this.a.c; if (!c.has("search")) return null; const code = q.plate ? gtPlateCode(this.key, q.plate) : null, may = c.cameras.filter((x) => (!q.cameras || q.cameras.includes(x.id)) && c.can(by, x.id, "recorded")).map((x) => x.id); c.note("looked", by, `find:${may.length}`);
     return this.seen.filter((s) => may.includes(s.camera) && s.from < q.until && q.from <= s.to && (!q.kind || s.kind === q.kind) && (!q.colour || s.colour === q.colour) && (!q.plate || s.plate === code) && (!q.inside || cvInside(q.inside, s.at))).sort((x, y) => y.from - x.from || (x.id < y.id ? -1 : 1));
+  }
+  /** The same search in the person's own words (ts/src/camask.ts): what was understood comes back with what was found, newest first. Only
+   *  cameras this person may see recorded; one search is one look in the log. Nothing understood finds nothing, never everything. */
+  ask(text: string, lang: string, by: string, days = 30): { q: CkQuery; found: CwSeen[] } | null {
+    const c = this.a.c, now = c.now(), q = ckRead(text, lang), all = ckEmpty(q) ? [] : this.find({ from: now - days * 86_400, until: now + 1 }, by); return all && { q, found: all.filter((s) => ckFits(q, s, now, c.offset)) };
   }
   /** Where it may have gone next: the same kind and colour on a camera next to it, within the time it takes to get there. Only
    *  possibilities for a person to look at, never a claim that it is the same one. */

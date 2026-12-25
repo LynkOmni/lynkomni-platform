@@ -47,6 +47,9 @@
    "for": "a strong computer and people far away"
   }
  ],
+ "subs": {
+  "COCO 2017": {"car": [2], "motorcycle": [3], "bus": [5], "truck": [7]}
+ },
  "kinds": {
   "COCO 2017": {
    "person": [0],

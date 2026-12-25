@@ -21,6 +21,7 @@ class Register(unittest.TestCase):
 
     def test_what_nobody_asked_about_is_never_reported(self):
         self.assertEqual([E.kind_of("COCO 2017", c) for c in (0, 2, 7, 15, 24, 60)], ["person", "vehicle", "vehicle", "animal", "bag", None])
+        self.assertEqual([E.sub_of("COCO 2017", c) for c in (0, 2, 3, 5, 7)], [None, "car", "motorcycle", "bus", "truck"])
 
 
 class Looking(unittest.TestCase):

@@ -30,6 +30,11 @@ def kind_of(trained_on, cls):
     return next((k for k, v in REG["kinds"][trained_on].items() if cls in v), None)
 
 
+def sub_of(trained_on, cls):
+    """Which kind of vehicle it looks like (car, truck, bus, motorcycle), only to help a search; None when the model cannot say."""
+    return next((k for k, v in REG["subs"].get(trained_on, {}).items() if cls in v), None)
+
+
 # ---- a box is (left, top, right, bottom) in whole pixels
 def overlap_bp(a, b):
     w, h = min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])
@@ -128,7 +133,7 @@ class Tracks:
 
 def sights(camera, found, t, width, height, by):
     """What goes to the alarm engine (ts/src/camalarmlive.ts sight), and why: what was seen, how sure, and which model said so."""
-    return [{"id": f"{camera}:{t}:{f['track']}", "camera": camera, "t": t, "track": str(f["track"]), "kind": f["kind"], "at": stands_at(f["box"], width, height), "sure": f["sure"], "by": by} for f in found]
+    return [{"id": f"{camera}:{t}:{f['track']}", "camera": camera, "t": t, "track": str(f["track"]), "kind": f["kind"], "at": stands_at(f["box"], width, height), "sure": f["sure"], "by": by, **({"sub": f["sub"]} if f.get("sub") else {})} for f in found]
 
 
 # ---- how many cameras a computer can watch
