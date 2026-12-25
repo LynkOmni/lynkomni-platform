@@ -179,7 +179,8 @@
     "health-ward",
     "health-clinic",
     "health-pharmacy",
-    "health-my"
+    "health-my",
+    "health-community"
    ],
    "section": "9C",
    "session": "MED"
@@ -995,6 +996,102 @@
    ],
    "section": "6",
    "session": "SUPPORT"
+  },
+  {
+   "id": "arrival_help",
+   "service": "lynkmedix",
+   "what": "Somebody at the check-in screen asked for help",
+   "word": "sos",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "arrival_sign",
+   "service": "lynkmedix",
+   "what": "Somebody at the check-in screen has a sign of danger",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "arrival_not_there",
+   "service": "lynkmedix",
+   "what": "Somebody who waits did not come when called",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "next_in_danger",
+   "service": "lynkmedix",
+   "what": "The next person is in danger: staff go to them, a screen never calls them",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "visit_danger",
+   "service": "lynkmedix",
+   "what": "A person at home has a sign of danger",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "health-community"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "visit_not_arrived",
+   "service": "lynkmedix",
+   "what": "A person sent to the clinic did not arrive",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "health-community"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "claim_to_look_at",
+   "service": "lynkmedix",
+   "what": "A claim has something a person at the insurer should look at",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-cover"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "contribution_late",
+   "service": "lynkmedix",
+   "what": "A member's payment to the insurer is late",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "health-cover"
+   ],
+   "section": "9C",
+   "session": "MED"
   }
  ]
 }

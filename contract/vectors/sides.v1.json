@@ -1481,6 +1481,62 @@
   {
    "address": "app.lynkomni.com/business",
    "side": "internal"
+  },
+  {
+   "address": "/health/homes",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/today",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/home",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/person",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/box",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/team",
+   "side": "internal"
+  },
+  {
+   "address": "/health/check-in",
+   "side": "internal"
+  },
+  {
+   "address": "/health/board",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/claim",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/approvals",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/members",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/payments",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/report",
+   "side": "internal"
   }
  ],
  "kinds": [
@@ -2883,6 +2939,62 @@
   {
    "path": "/external/business/settings/passes",
    "kind": "mirrored"
+  },
+  {
+   "path": "/health/homes",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/today",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/home",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/person",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/box",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/team",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/check-in",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/board",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/claim",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/approvals",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/members",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/payments",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/report",
+   "kind": "workspace_only"
   }
  ],
  "twins": [

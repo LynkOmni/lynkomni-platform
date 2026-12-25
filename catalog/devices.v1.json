@@ -584,7 +584,11 @@
    "control-center": "LynkPC",
    "vote-page": "LynkMobile",
    "health-ward": "LynkTab",
-   "support-own": "LynkMobile"
+   "support-own": "LynkMobile",
+   "health-cover": "LynkTab",
+   "health-community": "LynkMobile",
+   "health-checkin": "LynkKiosk",
+   "health-board": "LynkDScreen"
   }
  },
  "shapes": {

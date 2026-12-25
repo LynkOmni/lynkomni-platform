@@ -59,7 +59,9 @@
         "health-laboratory",
         "gate-lane-booth",
         "gate-guard",
-        "health-ward"
+        "health-ward",
+        "health-cover",
+        "health-community"
       ],
       "switch": "Device settings: Key tones on or off, Vibration on or off, Volume low, medium or high",
       "controls": "manager for the device; the signed-in person's own choice where the manager allows it; customer-facing screens follow the manager",
@@ -96,7 +98,9 @@
         "health-laboratory",
         "gate-lane-booth",
         "gate-guard",
-        "health-ward"
+        "health-ward",
+        "health-cover",
+        "health-community"
       ],
       "switch": "Device settings: Key tones; the manager chooses per-key or same tone",
       "controls": "manager; the person's choice where allowed",
@@ -146,7 +150,8 @@
       "id": "queue_calling",
       "what": "The chime and spoken call on the LynkQueue calling screen",
       "emulators": [
-        "lynk-dscreen"
+        "lynk-dscreen",
+        "health-board"
       ],
       "switch": "The screen's sound switch (off until switched on) and Device settings",
       "controls": "manager",

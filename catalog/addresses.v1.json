@@ -617,7 +617,21 @@
   "/business/settings/work-apps",
   "/external/business/settings/work-apps",
   "/business/settings/passes",
-  "/external/business/settings/passes"
+  "/external/business/settings/passes",
+  "/health/homes",
+  "/health/homes/today",
+  "/health/homes/home",
+  "/health/homes/person",
+  "/health/homes/box",
+  "/health/homes/team",
+  "/health/check-in",
+  "/health/board",
+  "/health/cover",
+  "/health/cover/claim",
+  "/health/cover/approvals",
+  "/health/cover/members",
+  "/health/cover/payments",
+  "/health/cover/report"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -697,7 +711,8 @@
   "/shopping",
   "/cards",
   "/names",
-  "/ideas"
+  "/ideas",
+  "/health/cover"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -1007,7 +1022,21 @@
    "/health/ward/patient",
    "/health/ward/round",
    "/health/ward/dose",
-   "/health/ward/shift"
+   "/health/ward/shift",
+   "/health/homes",
+   "/health/homes/today",
+   "/health/homes/home",
+   "/health/homes/person",
+   "/health/homes/box",
+   "/health/homes/team",
+   "/health/check-in",
+   "/health/board",
+   "/health/cover",
+   "/health/cover/claim",
+   "/health/cover/approvals",
+   "/health/cover/members",
+   "/health/cover/payments",
+   "/health/cover/report"
   ],
   "public": {
    "lists": [

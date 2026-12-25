@@ -554,7 +554,11 @@
   "gate-lane-booth": "device",
   "gate-guard": "device",
   "health-ward": "device",
-  "support-own": "page"
+  "support-own": "page",
+  "health-cover": "device",
+  "health-community": "device",
+  "health-checkin": "device",
+  "health-board": "device"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

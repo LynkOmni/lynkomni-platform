@@ -358,6 +358,30 @@
    "root": "#screen",
    "file_kb": 1395,
    "file_kb_reason": "Raised from 1360 to 1395 KB on 25 December 2026 (SUPPORT, LIVE ALERTS): the preview a visitor sees now shows 'someone is in danger' as an alert, so the page carries the alert part and its words in every language (about 27 KB). First-screen and tap budgets are unchanged. Raised from 1350 to 1360 KB on 24 December 2026 (train 13): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. New page of 25 December 2026 (SUPPORT part 2): a business's own help desk with its words in all 51 languages; a real app downloads one language at a time."
+  },
+  "health-board": {
+   "first_tap": "[data-act=\"bo:arrive\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "New (MED, build section 9C), 25 December 2026: the waiting room screen with its engine and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "health-checkin": {
+   "first_tap": "[data-act=\"way:name\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "New (MED, build section 9C), 25 December 2026: the check-in kiosk with its engine, the device's own keyboard, the ticket printer and scanner stand-ins and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "health-community": {
+   "first_tap": "[data-act=\"pin:3\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "New (MED, build section 9C), 24 December 2026: the community health worker's phone with the clinic and home-visit engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "health-cover": {
+   "first_tap": "[data-act=\"pin:3\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "New (MED, build section 9C), 25 December 2026: the insurer's desk with its engine, the device's own keyboard and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   }
  }
 }
