@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "24222593225ff020314f873d9414fa315109952c13b01d4bff3f985cf255836c",
+ "source_sha256": "79ec822fbae3b7718fa1acc586afd7ae0582292f533eeb7ea1deff6f47b83311",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -11284,6 +11284,13 @@
   "prp_ad_costs": "Other costs each month",
   "prp_hood": "Neighbourhood",
   "prp_hood_eg": "Old Harbour",
-  "prp_room": "Private room"
+  "prp_room": "Private room",
+  "gdm_rule": "Each thing stands where its tracker last spoke. Drivers never see this map.",
+  "gdm_title": "Where your things are",
+  "vfm_air_rule": "Solid lines are where an aircraft was heard. Dashed lines are silence or still to come. This is not an aviation chart.",
+  "vfm_air_title": "Flights on the map",
+  "vfm_areas": "Areas",
+  "vfm_sea_rule": "Solid lines are where a boat was heard. Dashed lines are silence or still to come. This is not a sea chart.",
+  "vfm_sea_title": "Boats on the map"
  }
 }

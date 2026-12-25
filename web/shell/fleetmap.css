@@ -2,6 +2,7 @@
 .mp.mp-pane { block-size: 480px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); }
 .mp.mp-pane.mp-full { position: absolute; inset-inline: 0; inset-block-start: 0; z-index: 40; border: 0; border-radius: 0; } body > .mp.mp-pane.mp-full { position: fixed; inset: 0; block-size: auto; }
 .mp-pane .mp-panel.low { display: none; }
+.mp-pane:not([data-narrow="true"]) > .mp-tools [data-act="map:more"] { grid-column: 1 / -1; }
 /* Narrow: the tools stand under the map, not on it. */
 .mp.mp-pane[data-narrow="true"]:not(.mp-full) { block-size: 600px; }
 .mp-pane[data-narrow="true"] > .mp-map { inset-block-end: var(--mp-tools, 170px); }

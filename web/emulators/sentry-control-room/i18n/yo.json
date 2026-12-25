@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "a917831a84dff4f9b44b1c228ba91ec2e5a6b237a521ac6bc532c3057ed6b0c4",
+ "source_sha256": "0a26582e7886b42bcf8e690288863e61b3e93acefd07baed958bdc72494c8c68",
  "texts": {
   "scr_a_after_hours": "Ó yí padà lẹ́yìn àwọn wákàtí rẹ̀",
   "scr_a_crash": "A rí ìkọlù kan, ẹnikẹ́ni kò sì dáhùn",
@@ -12,6 +12,7 @@
   "scr_a_gone_silent": "Ó dáwọ́ ìjábọ̀ dúró",
   "scr_a_jamming": "Àwọn ipò rẹ̀ kò bọ́gbọ́n mu mọ́",
   "scr_a_moved_without_owner": "Ó yí padà nígbà tí a ń ṣọ́ ọ",
+  "scr_a_not_heard": "Kò sẹ́ni tó gbọ́ ìròyìn ẹni yìí",
   "scr_a_power_cut": "Ẹ̀rọ ìtọpinpin pàdánù iná ọkọ̀",
   "scr_a_seal_broken": "A já èdìdì kan",
   "scr_a_shock": "A gbá a",
@@ -48,6 +49,11 @@
   "scr_k_sos": "Ìpè fún ìrànlọ́wọ́",
   "scr_k_tamper": "Ìfọwọ́kàn",
   "scr_k_theft": "Ó lè jẹ́ olè jíjà",
+  "scr_mp_all": "Fi gbogbo rẹ̀ hàn",
+  "scr_mp_places": "Àwọn ibi rẹ",
+  "scr_mp_rule": "Àwọn nǹkan rẹ tó ní ìṣẹ̀lẹ̀ tó ṣí nìkan, àwọn ibi rẹ àti ìkìlọ̀ ìjọba. Kì í ṣe ènìyàn láéláé.",
+  "scr_mp_tab": "Àwòrán ilẹ̀",
+  "scr_mp_things": "Àwọn nǹkan tó ní ìṣẹ̀lẹ̀",
   "scr_need_how": "Ẹ kọ ọ́ sínú àpótí, lẹ́yìn náà ẹ gbìyànjú lẹ́ẹ̀kan sí i.",
   "scr_need_text": "A nílò àkọsílẹ̀ kan.",
   "scr_nobody": "Kò tíì sí ẹni tó gbà á",
@@ -118,8 +124,6 @@
   "scr_so_silent": "Ìpè ìrànlọ́wọ́ ìdákẹ́jẹ́ẹ́ ni èyí.",
   "scr_so_silent_how": "Ẹ má ṣe pe ẹni yìí tàbí kọ̀wé sí i: ó lè fi í sínú ewu.",
   "scr_so_tracker": "Láti ara ẹ̀rọ ìtọpa",
-  "title": "Yàrá ìṣàkóso LynkSentry",
-  "scr_a_not_heard": "Kò sẹ́ni tó gbọ́ ìròyìn ẹni yìí",
   "scr_te_alone": "Kò sí ẹlòmíràn",
   "scr_te_ask": "Ní kí wọ́n lọ",
   "scr_te_back": "Ti padà dé",
@@ -152,6 +156,7 @@
   "scr_te_spoke": "Mo bá {name} sọ̀rọ̀: gbogbo rẹ̀ dára",
   "scr_te_tab": "Àwọn ẹgbẹ́ tó wà níta",
   "scr_te_two": "Kò sẹ́ni tó ń dá gbé ìwé ìdìbò tàbí owó.",
-  "scr_te_two_how": "Ẹ yan ẹlòmíràn."
+  "scr_te_two_how": "Ẹ yan ẹlòmíràn.",
+  "title": "Yàrá ìṣàkóso LynkSentry"
  }
 }

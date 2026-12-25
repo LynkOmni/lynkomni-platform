@@ -11277,5 +11277,12 @@
  "prp_room": "Private room",
  "prp_hood": "Neighbourhood",
  "prp_hood_eg": "Old Harbour",
- "prp_ad_costs": "Other costs each month"
+ "prp_ad_costs": "Other costs each month",
+ "vfm_sea_title": "Boats on the map",
+ "vfm_sea_rule": "Solid lines are where a boat was heard. Dashed lines are silence or still to come. This is not a sea chart.",
+ "vfm_air_title": "Flights on the map",
+ "vfm_air_rule": "Solid lines are where an aircraft was heard. Dashed lines are silence or still to come. This is not an aviation chart.",
+ "vfm_areas": "Areas",
+ "gdm_title": "Where your things are",
+ "gdm_rule": "Each thing stands where its tracker last spoke. Drivers never see this map."
 }

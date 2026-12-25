@@ -13,6 +13,11 @@ let mwOne: MapLand | null = null, mwTowns: Map<string, LocPlace | null> | null =
 export const mwLand = (): MapLand => (mwOne ??= new MapLand(mwSource(), () => null));
 export const mwPictures = (): Readonly<Record<string, string>> => MS_PICTURES;
 
+/** The areas kept for no internet: one list for every map of the device. */
+const MW_AREAS = "lynkomni.map.areas.v1";
+export const mwAreas = (): string | null => keptValue(MW_AREAS);
+export const mwKeepAreas = (v: string): void => { keepValue(MW_AREAS, v === "[]" ? null : v); };
+
 /** The country the business works in, for the distances on its maps; the page says it once, and until then kilometres are used. */
 let mwCc: () => string = () => "";
 export const mwCountry = (from?: () => string): string => { if (from) mwCc = from; return mwCc(); };

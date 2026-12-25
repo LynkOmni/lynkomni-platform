@@ -56,7 +56,11 @@ class MapPlaces(unittest.TestCase):
             if p["state"] == "built":
                 self.assertTrue(REG["part"]["built"] and p.get("screens"), i)
                 for s in p["screens"]:
-                    self.assertIn("MapFrame", read(s), f"{i}: {s} is not on the full map")
+                    self.assertRegex(read(s), r"new (?:MapFrame|FleetMap|PageMap|PlaceMap)\(", f"{i}: {s} is not on the full map")
+                src = read("ts", "src", "fleetmap.ts") + read("ts", "src", "maptools.ts")     # measuring and kept areas are on every map by themselves; the rest is what the page offers
+                for own, word in (("replay", "replay"), ("layers", "layers"), ("zones", "zones")):
+                    if own in p["own"]:
+                        self.assertTrue(all(word in read(x) for x in p["screens"]) and word in src, f"{i}: {own} is missing")
             else:
                 self.assertNotEqual(build_sections.status(p["section"]), "locked", f"section {p['section']} is locked while {i} is due")
 
