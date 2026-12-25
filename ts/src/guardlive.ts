@@ -7,7 +7,7 @@ import { locDistanceM, locReportEvery, locSilence, locZoneMoves } from "./locati
 import type { LocKept, LocKind, LocPlace, LocZone } from "./location.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
-const GG = GUARDING.guard, GT = GUARDING.theft, GS = GUARDING.safe_stop;
+const GG = GUARDING.guard, GUA_T = GUARDING.theft, GS = GUARDING.safe_stop;
 export type GdAlarmName = keyof typeof GUARDING.alarms;
 export type GdLevel = (typeof GUARDING.levels)[number];
 export type GdStopState = (typeof GS.states)[number];
@@ -117,7 +117,7 @@ export class LiveGuard {
   theft(unit: string, on: boolean, by: string): GdRes {
     const i = this.item(unit);
     if (!i) return gdNo("not_protected");
-    if (!this.may(by, GT.on)) return gdNo("not_allowed");
+    if (!this.may(by, GUA_T.on)) return gdNo("not_allowed");
     i.theft = on ? i.theft ?? { t: this.now(), by } : null;
     if (!on) for (const l of this.links) if (l.unit === unit) l.stopped = true;
     return { ok: true };
@@ -130,8 +130,8 @@ export class LiveGuard {
   link(unit: string, hours: number, to: string, by: string, secret: string): GdRes {
     const i = this.item(unit);
     if (!i?.theft) return gdNo("not_in_theft_mode");
-    if (!this.may(by, GT.on)) return gdNo("not_allowed");
-    if (!Number.isSafeInteger(hours) || hours < 1 || hours > GT.link_hours_max) return gdNo("hours");
+    if (!this.may(by, GUA_T.on)) return gdNo("not_allowed");
+    if (!Number.isSafeInteger(hours) || hours < 1 || hours > GUA_T.link_hours_max) return gdNo("hours");
     if (!to.trim()) return gdNo("who_missing");
     if (secret.length < 32) return gdNo("secret_short");
     const id = `l${++this.n}`;
@@ -148,7 +148,7 @@ export class LiveGuard {
   stopLink(id: string, by: string): GdRes {
     const l = this.links.find((x) => x.id === id);
     if (!l) return gdNo("no_link");
-    if (!this.may(by, GT.on)) return gdNo("not_allowed");
+    if (!this.may(by, GUA_T.on)) return gdNo("not_allowed");
     l.stopped = true;
     return { ok: true };
   }

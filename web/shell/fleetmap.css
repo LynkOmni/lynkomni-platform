@@ -1,0 +1,15 @@
+/* The map on LynkMotion's own screens (ts/src/fleetmap.ts). The picture itself is LynkMap's; it never turns round in a right-to-left language. */
+.fm { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); overflow: hidden; }
+.fm-map { position: relative; direction: ltr; block-size: 340px; overflow: hidden; }
+.fm-map canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; display: block; touch-action: none; }
+.fm-marks { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.fm-mark { display: grid; place-items: center; min-inline-size: 34px; block-size: 34px; padding: 0 4px; border-radius: var(--radius-pill); border: 3px solid var(--bg-surface); background: var(--brand-primary); color: var(--on-brand); font: 700 15px/1 var(--font-body); white-space: nowrap; }
+.fm-mark.still, .fm-mark.stop { border-radius: var(--radius-small); }
+.fm-mark.still, .fm-mark.silent { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); }
+.fm-mark.silent, .fm-mark.rough { border-style: dashed; }
+.fm-mark.rough { min-inline-size: 16px; block-size: 16px; padding: 0; border-width: 2px; border-color: var(--text-primary); background: var(--bg-surface); }
+.fm-mark.word { border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); min-inline-size: 28px; block-size: 28px; }
+.fm-scale { position: absolute; left: 10px; bottom: 8px; display: grid; gap: 2px; padding: 3px 6px; border-radius: var(--radius-small); background: var(--bg-base); color: var(--text-primary); }
+.fm-scale i { display: block; block-size: 6px; border: 2px solid var(--text-primary); border-block-start: 0; } .fm-scale b { font: 600 12px/1.2 var(--font-body); }
+.fm-foot { padding: 8px 10px; }
+.fm-tools { display: flex; flex-wrap: wrap; gap: 8px; }

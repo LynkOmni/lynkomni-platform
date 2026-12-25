@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "agreed": "2026-12-24",
+ "blueprint": "91 LOCATION UPDATE",
+ "rule": "Any tracker works: a phone, a tracker that speaks an open standard, a vehicle's own data and a trip file all pass one adapter and become the same positions of the location core. Numbers are read from their written digits, never through a decimal number, so every source gives the same whole micro-degrees, metres, seconds and millimetres a second. A line that cannot be read is listed with why and never guessed. A tracker that says it has no good position is kept as a doubt, never as a place. The adapter decides nothing about consent: the position store does, and it takes positions only from a device a person added.",
+ "sources": {
+  "nmea": {"standard": "NMEA 0183", "from": "trackers, marine and aviation receivers"},
+  "query": {"standard": "the open tracker query format (id, lat, lon, timestamp, speed in knots)", "from": "phones and trackers that call an address"},
+  "fields": {"standard": "JSON over MQTT or HTTPS, with each field named by the business", "from": "outside trackers and a vehicle maker's data through its signed partner"},
+  "gpx": {"standard": "GPX 1.1", "from": "a trip file"},
+  "csv": {"standard": "CSV with a header", "from": "a trip file"}
+ },
+ "speed_units": {"mms": [1, 1], "ms": [1000, 1], "kmh": [2500, 9], "knots": [4630, 9], "mph": [11176, 25]},
+ "time_units": ["s", "ms", "iso"],
+ "acc_m": {"default": 25, "a_hdop": 5},
+ "max_rows": 50000,
+ "why": ["not_readable", "checksum", "no_time", "no_place", "too_many"]
+}

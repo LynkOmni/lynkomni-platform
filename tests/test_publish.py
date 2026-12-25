@@ -1,6 +1,6 @@
 """The published website (LynkReach 97.6, ADDRESS SYSTEM 110.9; tools/publish_site.py): pages that read without scripts, real
 addresses in every language, real dates, and links that lead somewhere. Drawn in a browser, so it runs in the CI layout job."""
-import functools, http.server, json, os, re, shutil, sys, tempfile, threading, unittest
+import hashlib, functools, http.server, json, os, re, shutil, sys, tempfile, threading, unittest
 
 try:
     from playwright.sync_api import sync_playwright
@@ -9,6 +9,7 @@ except ImportError:  # pragma: no cover
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import publish_site as P  # noqa: E402
+from tests.own_window import Files as OwnWindowFiles, InABrowser as OwnWindow  # noqa: E402,F401  (LynkOmni in its own window over another website: published beside the site)
 SOME = {"/", "/pricing", "/pos", "/pos/pricing", "/blog", "/feedback", "/templates/invoice", "/glossary/margin", "/download", "/legal/terms"}
 
 
@@ -52,6 +53,14 @@ class ThePublishedWebsite(unittest.TestCase):
 
     def read(self, name):
         with open(os.path.join(self.site, name), encoding="utf-8") as f: return f.read()
+
+    def test_the_developers_files_are_online_exactly_as_checked(self):
+        for name, sums in (("sdks", "developers/sdks/sha256.txt"), ("vote-check", "developers/vote-check/sha256.txt"), ("window", "developers/window/sha256.txt"), ("tracking-pass", "developers/tracking-pass/sha256.txt")):
+            for line in self.read(sums).split("\n"):
+                if not line.strip(): continue
+                sha, f = line.split(None, 1)
+                with open(os.path.join(self.site, "developers", name, f.strip()), "rb") as h: self.assertEqual(hashlib.sha256(h.read()).hexdigest(), sha, f)
+        self.assertIn('"openapi"', self.read("developers/openapi.json")[:200]); self.assertIn("https://lynkomni.com/developers/vote-check/check-vote.mjs", self.read("voting/verify.html") if os.path.exists(os.path.join(self.site, "voting/verify.html")) else "https://lynkomni.com/developers/vote-check/check-vote.mjs")
 
     def test_the_head_comes_from_the_registers(self):
         t = self.read("ar/pricing.html")

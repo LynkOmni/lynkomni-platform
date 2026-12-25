@@ -30,6 +30,8 @@ function devPublicIp(host: string): boolean | null {
   return !(a === 0 || a === 10 || a === 127 || a >= 224 || (a === 100 && b >= 64 && b < 128) || (a === 169 && b === 254) || (a === 172 && b >= 16 && b < 32) || (a === 192 && b === 168) || (a === 192 && b === 0 && (c === 0 || c === 2)) || (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) || (a === 203 && b === 0 && c === 113));
 }
 /** Why an address may not receive notices, or null. The cloud looks the name up as well, now and before every send. */
+/** The kind of the developer's own cloud place an address names (queue, bus, stream, topic, hub), or null for a web address. */
+export function devDestination(url: string): string | null { return DEVELOPERS.destinations.kinds.find((k) => new RegExp(k.form).test(url))?.id ?? null; }
 export function devEndpointProblem(url: string): "not_an_address" | "needs_https" | "no_sign_in_inside" | "no_fragment" | "wrong_port" | "private_place" | null {
   let u: URL; try { u = new URL(url); } catch { return /^https:\/\//i.test(url) ? "not_an_address" : "needs_https"; }
   if (u.protocol !== "https:" || !u.hostname) return "needs_https";

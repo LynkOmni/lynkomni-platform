@@ -1,0 +1,109 @@
+/** What each permission takes and gives, and the answers of a practice place: the port of core/api_fields.py (shared cases:
+ *  contract/vectors/developers.v1.json fields; python3 tools/developers_vectors.py). One check for real and practice, whole numbers only. */
+import { DEVELOPERS } from "./developers.generated.js";
+import { shaHex, sha256 } from "./sha256.js";
+import type { DevFields, DevPlace, DevRecord } from "./devplaces.js";
+
+type Dict = Record<string, Record<string, string>>;
+const RFX = DEVELOPERS.fields as unknown as { gives: Dict; takes: Dict; changes: Dict; answers: Dict; inside: Dict; choices: Record<string, readonly string[]>; moves: Record<string, readonly string[]>; samples: Record<string, DevFields>; open_leave: readonly string[]; added_taxes: readonly string[]; map_says: Record<string, string>; seal_says: Record<string, string>; pass_says: Record<string, string>; pass_ends: readonly string[]; currency: string; allowed: Record<string, string | null>; blocked: readonly string[] };
+const RFX_DAY = 86400, rfxObj = (v: unknown): v is DevFields => !!v && typeof v === "object" && !Array.isArray(v), rfxWhole = (v: unknown): v is number => Number.isSafeInteger(v), rfxOwn = <T>(d: Record<string, T>, k: string): T | undefined => (Object.hasOwn(d, k) ? d[k] : undefined);
+const rfxDay = (v: unknown): boolean => typeof v === "string" && /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(Date.parse(v)).toISOString().slice(0, 10) === v;
+const RFX_IS: Record<string, (v: unknown) => boolean> = { text: (v) => typeof v === "string", day: rfxDay, whole: rfxWhole, money: rfxWhole, yesno: (v) => typeof v === "boolean", list: Array.isArray, object: rfxObj }, RFX_A: Record<string, string> = { text: "text", day: "a day such as 2027-01-31", whole: "a whole number", money: "a whole number", yesno: "true or false", list: "a list", object: "an object" };
+/** A ready request body for a permission: what the documentation, the try page and the tools send, and what every practice shop accepts. */
+export const devSample = (scope: string, changing = false): DevFields | null => rfxOwn(RFX.samples, changing ? `${scope} change` : scope) ?? null;
+export const devTakes = (scope: string, changing = false): Record<string, string> | null => rfxOwn(changing ? RFX.changes : RFX.takes, scope) ?? null;
+export const devLines = (name: string): Record<string, string> | null => rfxOwn(RFX.inside, name) ?? null;
+export const devChoices = (name: string): readonly string[] | null => rfxOwn(RFX.choices, name) ?? null;
+
+function rfxOf(want: Record<string, string>, body: DevFields, name: string): string[] {
+  const out: string[] = [];
+  for (const [k, kind] of Object.entries(want)) {
+    const v = rfxOwn(body, k), t = kind.replace("?", ""), pick = devChoices(`${name} ${k}`);
+    if (v === undefined || v === null || v === "") { if (!kind.endsWith("?")) out.push(`${k} is needed`); } else if (!RFX_IS[t]!(v)) out.push(`${k} is not ${RFX_A[t]}`); else if (pick && !pick.includes(v as string)) out.push(`${k} is one of ${pick.join(", ")}`);
+  }
+  return [...out, ...Object.keys(body).filter((k) => !Object.hasOwn(want, k)).sort().map((k) => `${k} is not known here`)];
+}
+/** Every wrong field of a request, each in a few words; empty when it fits, null when this permission has no list yet. */
+export function devWrong(scope: string, body: unknown, changing = false): string[] | null {
+  const want = devTakes(scope, changing); if (!want) return null; if (!rfxObj(body) || !Object.keys(body).length) return ["send an object with fields"];
+  const out = rfxOf(want, body, scope);
+  for (const k of Object.keys(want)) { const inside = devLines(`${scope} ${k}`), v = body[k]; if (!inside || !Array.isArray(v)) continue; if (!v.length && !want[k]!.endsWith("?")) out.push(`${k} is empty`); v.forEach((x, i) => out.push(...(rfxObj(x) ? rfxOf(inside, x, `${scope} ${k}`) : ["is not an object"]).map((w) => `${k} ${i + 1}: ${w}`))); }
+  return out.slice(0, 20);
+}
+
+const rfxRound = (a: number, b: number, d: number): number => { const n = BigInt(a) * BigInt(b), m = BigInt(d), q = (2n * (n < 0n ? -n : n) + m) / (2n * m); return Number(n < 0n ? -q : q); };
+const rfxInt = (v: unknown): number => (rfxWhole(v) ? v : 0), rfxNo = (id: string): number => Number(id.split("-")[1]);
+function rfxInvoice(p: DevPlace, r: DevRecord, now: number): DevFields {
+  const f = r.fields, lines = (f["lines"] ?? []) as Record<string, number>[], taxes = (f["taxes"] ?? []) as { kind: string; rate_bp: number }[], nets = lines.map((l) => rfxRound(l["quantity_thousandths"]!, l["unit_minor"]!, 1000) - (l["discount_minor"] || 0)), net = nets.length ? nets.reduce((a, b) => a + b, 0) : rfxInt(f["total_minor"]);
+  const each = (kinds: readonly string[]): number => (nets.length ? nets : [net]).reduce((a, n) => a + taxes.filter((x) => kinds.includes(x.kind)).reduce((b, x) => b + rfxRound(n, x.rate_bp, 10000), 0), 0), tax = each(RFX.added_taxes), held = each(["withholding"]);
+  const credited = p.records.filter((x) => x.kind === "invoicing.credit_notes" && x.fields["invoice"] === r.id).reduce((a, x) => a + rfxInt(x.fields["amount_minor"]), 0), owed = net + tax - held - credited, due = r.at + (rfxInt(f["due_days"]) || 14) * RFX_DAY;
+  return { number: `P${1 + p.records.filter((x) => x.kind === r.kind && rfxNo(x.id) < rfxNo(r.id)).length}`, state: owed === 0 && credited ? "credited" : now > due ? "overdue" : "issued", net_minor: net, tax_minor: tax, total_minor: net + tax, paid_minor: 0, credited_minor: credited, owed_minor: owed, issued_at: r.at, due_at: due };
+}
+const RFX_WORKS: Record<string, (p: DevPlace, r: DevRecord, now: number) => DevFields> = {
+  "trace.passes": (_, r) => ({ goods: `https://shop.lynkomni.com/track/practice-${r.id}`, state: r.fields["step"] || "created", check: "passed", lines: r.history.length, holder: "@practice" }),
+  "check.codes": (_, r) => ({ issuer: "@practice", state: r.fields["state"] || "valid" }), "map.places": (_, r) => ({ version: r.history.length }), "map.areas": (_, r) => ({ state: r.fields["state"] || "on", version: r.history.length, currency: r.fields["currency"] ?? null }),
+  "invoicing.invoices": rfxInvoice, "documents.files": () => ({ version: 1 }), "stock.stock": (_, r) => ({ below_nothing: rfxInt(r.fields["quantity_thousandths"]) < 0 }), "projects.projects": (_, r) => ({ method: r.fields["method"] || "list" }), "pos.catalog": (_, r) => ({ unit: r.fields["unit"] || "each", tracks_stock: r.fields["tracks_stock"] ?? true }),
+  "checkout.paylinks": (_, r, now) => { const ends = r.at + (rfxInt(r.fields["days"]) || 30) * RFX_DAY; return { total_minor: r.fields["amount_minor"] ?? null, made_at: r.at, ends_at: ends, state: r.fields["state"] || (now >= ends ? "ended" : "open") }; },
+  "pos.sales": (_, r) => { const f = r.fields, q = f["quantity_thousandths"], total = rfxInt(f["total_minor"]); return Array.isArray(f["lines"]) && f["lines"].length ? {} : { lines: f["product"] && rfxWhole(q) && q > 0 ? [{ product: f["product"], quantity_thousandths: q, unit_minor: rfxRound(total, 1000, q), total_minor: total }] : [] }; },
+  "hr.leave": (_, r) => ({ kind: RFX.open_leave.includes(r.fields["kind"] as string) ? r.fields["kind"] : "other", state: r.fields["state"] || "asked" }), "projects.tasks": (_, r) => ({ state: r.fields["state"] || "todo", priority: r.fields["priority"] || "normal", days: r.fields["days"] ?? 1 }),
+};
+const RFX_EMPTY: Record<string, unknown> = { text: "", money: 0, whole: 0, yesno: false, list: [], object: {} };
+/** A practice record as a real business's API gives it: exactly the published fields. Null when this kind has no list yet. */
+export function devLike(p: DevPlace, r: DevRecord, now: number): DevFields | null {
+  const gives = rfxOwn(RFX.gives, `${r.kind.replace(".", ":")}.read`); if (!gives) return null;
+  const have: DevFields = { currency: p.currency || RFX.currency, ...Object.fromEntries(Object.entries(r.fields).filter(([, v]) => v !== null)), made_at: r.at, changed_at: r.history.at(-1)!.at, id: r.id, ...RFX_WORKS[r.kind]?.(p, r, now) };
+  return Object.fromEntries(Object.entries(gives).map(([k, t]) => [k, rfxOwn(have, k) ?? (t.endsWith("?") ? null : t === "time" ? r.at : t === "day" ? new Date(r.at * 1000).toISOString().slice(0, 10) : RFX_EMPTY[t])]));
+}
+function rfxBytes(s: unknown): Uint8Array | null { if (typeof s !== "string" || s.length % 4 || !/^[A-Za-z0-9+/]*={0,2}$/.test(s)) return null; const b = atob(s); return Uint8Array.from(b, (c) => c.charCodeAt(0)); }
+function rfxType(b: Uint8Array): string | null {
+  const head = shaHex(b.slice(0, 16)); if (RFX.blocked.some((x) => head.startsWith(x))) return null; for (const [n, m] of Object.entries(RFX.allowed)) if (m && head.startsWith(m)) return n;
+  try { return [...new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(b)].every((c) => "\t\n\r".includes(c) || (c >= " " && c !== "\x7f")) ? "text" : null; } catch { return null; }
+}
+type RfxCorner = { latitude_udeg: number; longitude_udeg: number };
+const rfxSpot = (x: RfxCorner): boolean => Math.abs(x.latitude_udeg) <= 90_000_000 && Math.abs(x.longitude_udeg) <= 180_000_000;
+/** True when an area's edge crosses itself or it has no size (core/map_rules.py area_crosses): exact, on whole numbers. */
+function rfxCrosses(pts: readonly RfxCorner[]): boolean {
+  if (pts.length < 3 || !pts.every(rfxSpot)) return true;
+  const o = pts[0]!, turnOver = (d: number): number => ((((d + 180_000_000) % 360_000_000) + 360_000_000) % 360_000_000) - 180_000_000;
+  const rel = pts.map((p): [bigint, bigint] => [BigInt(p.latitude_udeg - o.latitude_udeg), BigInt(turnOver(p.longitude_udeg - o.longitude_udeg))]), n = rel.length;
+  const turn = (a: [bigint, bigint], b: [bigint, bigint], c: [bigint, bigint]): number => { const x = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); return x > 0n ? 1 : x < 0n ? -1 : 0; };
+  if (rel.reduce((s, a, i) => { const b = rel[(i + 1) % n]!; return s + a[0] * b[1] - b[0] * a[1]; }, 0n) === 0n) return true;
+  for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; const a = rel[i]!, b = rel[i + 1]!, c = rel[j]!, d = rel[(j + 1) % n]!; if (turn(a, b, c) * turn(a, b, d) <= 0 && turn(c, d, a) * turn(c, d, b) <= 0) return true; }
+  return false;
+}
+function rfxMap(scope: string, body: DevFields, was: DevRecord | undefined): string | null {
+  const f: DevFields = { ...was?.fields, ...Object.fromEntries(Object.entries(body).filter(([, v]) => v !== null)) }, named = [...(f["name"] as string).trim()].length, name = named > 0 && named <= 80;
+  if (scope === "map:places.write") return !rfxSpot(f as unknown as RfxCorner) ? "place" : !name ? "name" : was && body["version"] !== was.history.length ? "changed" : null;
+  const pts = f["points"] as RfxCorner[], cur = f["currency"], minor = f["price_minor"], priced = rfxWhole(minor) && minor >= 0 && typeof cur === "string" && /^[A-Z]{3}$/.test(cur);
+  return !name ? "name" : pts.length < 3 || pts.length > 200 || rfxCrosses(pts) ? "points" : (f["kind"] === "delivery") !== priced || (!priced && ((minor ?? null) !== null || (cur ?? null) !== null)) ? "price" : null;
+}
+/** What a real service would refuse although every field is right, in its own words. */
+export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: string | null): { status: 404 | 422; why: string } | null {
+  const find = (kind: string, i: unknown): DevRecord | undefined => p.records.find((x) => x.kind === kind && x.id === i), no = (status: 404 | 422, why: string): { status: 404 | 422; why: string } => ({ status, why });
+  if (scope === "invoicing:credit_notes.write") { const v = find("invoicing.invoices", body["invoice"]); if (!v) return no(404, "there is no such invoice"); const n = body["amount_minor"] as number; if (n <= 0 || n > (devLike(p, v, v.at)!["owed_minor"] as number)) return no(422, "a credit note cannot exceed what is still owed"); }
+  if (scope === "accounting:journal.draft") { const l = body["lines"] as { debit_minor: number; credit_minor: number }[]; if (l.reduce((a, x) => a + x.debit_minor - x.credit_minor, 0) || l.some((x) => x.debit_minor < 0 || x.credit_minor < 0 || !!x.debit_minor === !!x.credit_minor)) return no(422, "a journal must balance and name real accounts"); }
+  if (scope === "projects:tasks.write") { if (!id) { if (!find("projects.projects", body["project"])) return no(404, "there is no such project"); } else if (!RFX.moves[(find("projects.tasks", id)?.fields["state"] as string) || "todo"]!.includes(body["state"] as string)) return no(422, "a task cannot move that way"); }
+  if (scope === "hr:leave.write" && !find("hr.staff", body["staff"])) return no(404, "there is no such person");
+  if (scope === "documents:files.write") { const b = rfxBytes(body["data"]); if (!b) return no(422, "data is the file in base64"); if (!rfxType(b)) return no(422, "this type of file is not kept"); }
+  if (scope === "checkout:paylinks.write" && !id) { const d = (body["days"] ?? 30) as number; if ((body["kind"] === "pay_link" && rfxInt(body["amount_minor"]) <= 0) || d < 1 || d > 90) return no(422, "a link needs an amount above nothing and lasts 1 to 90 days"); }
+  if (scope === "projects:projects.write" && id && !/^\ufeff?BEGIN:VCALENDAR\r?\n/.test(body["calendar"] as string)) return no(422, "this is not a calendar file");
+  if (scope === "trace:passes.write") {
+    const says = RFX.pass_says, given = (k: string): boolean => (body[k] ?? null) !== null, step = body["step"] as string | undefined; if (given("record") || given("epcis")) return no(422, says["practice"]!);
+    if (!id) { const g = (k: string): number | null => (body[k] ?? null) as number | null, lo = g("cold_low_tenths"), hi = g("cold_high_tenths"), most = (n: number | null, m: number): boolean => n === null || (n >= 1 && n <= m); if (!most(g("pieces"), 1_000_000) || !most(g("weight_g"), 1_000_000_000) || (lo === null) !== (hi === null) || (lo !== null && hi !== null && (lo < -2000 || hi > 2000 || lo > hi))) return no(422, says["shape"]!); }
+    else { if (!step) return no(422, "step is needed"); const was = find("trace.passes", id)?.fields["step"] as string | undefined; if (was && RFX.pass_ends.includes(was)) return no(422, says["after_end"]!); if (given("to") !== (step === "handed_over")) return no(422, says["line"]!); }
+  }
+  if (scope === "check:codes.write" && !id && !/^[0-9a-f]{64}$/.test(body["sha256"] as string)) return no(422, RFX.seal_says["sha256"]!);
+  if (scope === "map:places.write" || scope === "map:areas.write") { const w = rfxMap(scope, body, id ? find(scope === "map:places.write" ? "map.places" : "map.areas", id) : undefined); if (w) return no(422, RFX.map_says[w]!); }
+  return null;
+}
+/** An answer's plain reason with what is wrong in it: the named fields, or the service's own words. The same sentence as the cloud's. */
+export function devReason(m: string, e: { code: string; message?: string; fields?: readonly string[] }): string { return e.fields?.length ? `${m} ${e.fields.join("; ")}.` : e.code === "refused" && e.message ? `${e.message[0]!.toUpperCase()}${e.message.slice(1)}.` : m; }
+/** What a practice place keeps: a file's mark, size and type, never the file. */
+export function devKept(scope: string, body: DevFields): DevFields { if (scope !== "documents:files.write") return body; const { data, ...rest } = body, b = rfxBytes(data)!; return { ...rest, type: rfxType(b), size: b.length, sha256: shaHex(sha256(b)) }; }
+/** What a request that made or changed something gets back. */
+export function devReply(p: DevPlace, scope: string, r: DevRecord, now: number): DevFields | null {
+  const want = rfxOwn(RFX.answers, scope), x = devLike(p, r, now); if (!want) return x; if (scope === "projects:projects.write") { const first = r.history.length === 1; return { ...x, added: first ? null : [...String(r.fields["calendar"]).matchAll(/BEGIN:V(?:TODO|EVENT)/g)].length, already: first ? null : 0, unused: first ? null : 0 }; }
+  if (scope === "check:codes.write") return { ...x, code: r.history.length === 1 ? `PRACTICE-${r.id}` : null }; if (scope === "checkout:paylinks.write") return r.history.length === 1 ? { ...x, url: `https://pay.lynkomni.com/link#practice-${r.id}` } : x;
+  const have: DevFields = { ...r.fields, id: r.id, state: "awaiting_approval" }; if (scope === "invoicing:credit_notes.write") have["owed_minor"] = devLike(p, p.records.find((y) => y.id === r.fields["invoice"])!, r.at)!["owed_minor"];
+  return Object.fromEntries(Object.keys(want).map((k) => [k, have[k]]));
+}

@@ -53,6 +53,10 @@ test("AIR-01: an overdue flight is raised from its deadline even when it is sile
   to(4 * H + 1);
   assert.deepEqual(a.overdue(pos).map((x) => [x.tell, x.late_s, x.fuel_out]), [["ops", 3_601, true], ["contacts", 3_601, true], ["call_rescue", 3_601, true]]);
   assert.equal(a.handToRescue(id, "pia").why, "not_allowed");
+  assert.equal(a.called(id, "Tower", "pia").why, "not_allowed", "the desk keeps who was called");
+  assert.equal(a.called(id, "  ", "ops").why, "note_missing");
+  assert.ok(a.called(id, " Tower: looking ", "ops").ok);
+  assert.deepEqual(a.calls.map((c) => [c.flight, c.by, c.note]), [[id, "ops", "Tower: looking"]]);
   assert.ok(a.handToRescue(id, "ops").ok);
   // The landing message had only been waiting for a network: it counts at its own time, ten minutes before the deadline.
   assert.deepEqual(a.land(id, T + 3 * H - 600, "pia"), { ok: true, was_late_s: 0 });
@@ -111,6 +115,26 @@ test("AIR-01: a grounding defect needs a repair and another person's release", (
   assert.ok(a.start(id, T, "pia").ok);
 });
 
+test("AIR-01: a repair that is not right goes back, and every signature is kept", () => {
+  const w = world(), { a, c, to } = w, d = a.defect(c, "Left brake weak", true, "pia").id!, id = a.plan(plan(c, "F9", 3 * H)).id!;
+  assert.equal(a.sendBack(d, "Still weak", "eng2").why, "not_repaired");
+  a.fix(d, "New pads", "eng");
+  assert.equal(a.fix(d, "My own work", "eng2").why, "already_repaired", "nobody takes over a repair to let its first worker release it");
+  assert.equal(a.sendBack(d, "Still weak", "eng").why, "another_person");
+  assert.equal(a.sendBack(d, "Still weak", "pia").why, "not_allowed");
+  assert.equal(a.sendBack(d, " ", "eng2").why, "reason_missing");
+  assert.ok(a.sendBack(d, "Still weak", "eng2").ok);
+  assert.deepEqual(a.defects[0]!.backs.map((b) => [b.by, b.why, b.work]), [["eng2", "Still weak", "New pads"]]);
+  assert.equal(a.release(d, "johnny").why, "not_repaired");
+  to(3 * H);
+  assert.equal(a.start(id, T + 3 * H, "ops", "Must go").why, "grounded", "it is on the ground again");
+  a.fix(d, "New pads and fluid", "eng"); assert.ok(a.release(d, "eng2").ok);
+  const i = a.addInspection({ craft: c, name: "Landing gear", measure: "landings", every: 50, by: "eng" }).id!;
+  assert.ok(a.inspected(i, "eng2", "No cracks").ok);
+  // the sample aircraft came with 900 landings and has not flown since
+  assert.deepEqual(a.signed, [{ inspection: i, craft: c, name: "Landing gear", at: 900, by: "eng2", t: T + 3 * H, note: "No cracks" }]);
+});
+
 test("AIR-01: duty times against the operator's own rule", () => {
   const w = world(), { a, c } = w;
   assert.equal(a.dutyCheck("pia", T, T + 2 * H), null, "no rule, no verdict");
@@ -166,4 +190,17 @@ test("AIR-01: the arrival time says where it comes from, and a shared flight nev
   to(32 * H); assert.equal(a.sharedView(s, "client")!.progress, 95, "never whole before it has landed");
   a.land(f, T + 32 * H, "pia");
   assert.equal(a.sharedView(s, "client"), null);
+});
+
+test("AIR-01: a flight that leaves early is raised no later than its fuel lasts", () => {
+  const { a, c, to } = world(), id = a.plan(plan(c, "E1", 5 * H)).id!;
+  // Planned from 5 h to 7 h; it leaves at 1 h with 4 h of fuel, so the fuel lasts until 5 h, before the old deadline.
+  to(H); assert.ok(a.start(id, T + H, "pia").ok);
+  assert.equal(a.flight(id)!.deadline, T + 5 * H);
+  to(5 * H - 1); assert.deepEqual(a.overdue(), []);
+  to(5 * H); assert.deepEqual(a.overdue().map((x) => x.tell), ["ops"]);
+  // Leaving late moves nothing: planned from 6 h to 8 h, off at 7 h, still due at 8 h.
+  const w = world(), late = w.a.plan(plan(w.c, "E2", 6 * H)).id!;
+  w.to(7 * H); assert.ok(w.a.start(late, T + 7 * H, "pia").ok);
+  assert.equal(w.a.flight(late)!.deadline, T + 8 * H);
 });

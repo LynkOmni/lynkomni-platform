@@ -1,6 +1,7 @@
 __pycache__/
 *.db
 ts/dist/
+cli/dist/
 ts/node_modules
 node_modules
 rust/**/target/

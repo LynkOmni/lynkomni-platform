@@ -11,7 +11,7 @@ export interface MedPlan { insurer: string; id: string; pays_bp: Record<string, 
 export interface MedMember { insurer: string; member: string; plan: string; from: number; paid_to: number; grace: number; employer?: string; ended?: number }
 export interface MedClaim { id: string; insurer: string; member: string; place: string; code: string; day: number; cents: number; state: MedClaimState; pays: number; by: string | null; why: string | null; missing: string[]; times: number }
 export type MedCoverState = "covered" | "grace" | "waiting" | "ended" | "unknown";
-const no = (why: string): { ok: false; why: string } => ({ ok: false, why });
+const mlNo = (why: string): { ok: false; why: string } => ({ ok: false, why });
 
 /** One insurer's answer as a clinic keeps it: with no internet the last answer shows, with its day. */
 export interface MedAnswer { state: MedCoverState; pays_bp: number; needs_yes: boolean; left_cents: number | null; day: number; insurer: string }
@@ -27,17 +27,17 @@ export class LiveCover {
   constructor(private readonly people: Record<string, readonly string[]>, private readonly today: () => number) {}
 
   private insurer(by: string, insurer: string): boolean { return (this.people[insurer] ?? []).includes(by); }
-  plan(by: string, p: MedPlan): MedR { if (!this.insurer(by, p.insurer)) return no("only_the_insurer"); if (Object.values(p.pays_bp).some((b) => !Number.isSafeInteger(b) || b < 0 || b > 10_000)) return no("share"); this.plans.set(`${p.insurer}/${p.id}`, p); return { ok: true }; }
+  plan(by: string, p: MedPlan): MedR { if (!this.insurer(by, p.insurer)) return mlNo("only_the_insurer"); if (Object.values(p.pays_bp).some((b) => !Number.isSafeInteger(b) || b < 0 || b > 10_000)) return mlNo("share"); this.plans.set(`${p.insurer}/${p.id}`, p); return { ok: true }; }
   /** The insurer issues; LynkMedix only shows the card exactly as it was issued. */
   issue(by: string, m: MedMember): MedR {
-    if (!this.insurer(by, m.insurer)) return no("only_the_insurer");
-    if (!this.plans.has(`${m.insurer}/${m.plan}`)) return no("plan");
+    if (!this.insurer(by, m.insurer)) return mlNo("only_the_insurer");
+    if (!this.plans.has(`${m.insurer}/${m.plan}`)) return mlNo("plan");
     this.members.set(`${m.insurer}/${m.member}`, { ...m });
     (this.byInsurer.get(m.insurer) ?? this.byInsurer.set(m.insurer, new Set()).get(m.insurer)!).add(m.member);
     return { ok: true };
   }
-  renew(by: string, insurer: string, member: string, paid_to: number): MedR { if (!this.insurer(by, insurer)) return no("only_the_insurer"); const m = this.members.get(`${insurer}/${member}`); if (!m) return no("unknown"); m.paid_to = Math.max(m.paid_to, paid_to); return { ok: true }; }
-  end(by: string, insurer: string, member: string, day: number): MedR { if (!this.insurer(by, insurer)) return no("only_the_insurer"); const m = this.members.get(`${insurer}/${member}`); if (!m) return no("unknown"); m.ended = day; return { ok: true }; }
+  renew(by: string, insurer: string, member: string, paid_to: number): MedR { if (!this.insurer(by, insurer)) return mlNo("only_the_insurer"); const m = this.members.get(`${insurer}/${member}`); if (!m) return mlNo("unknown"); m.paid_to = Math.max(m.paid_to, paid_to); return { ok: true }; }
+  end(by: string, insurer: string, member: string, day: number): MedR { if (!this.insurer(by, insurer)) return mlNo("only_the_insurer"); const m = this.members.get(`${insurer}/${member}`); if (!m) return mlNo("unknown"); m.ended = day; return { ok: true }; }
 
   state(insurer: string, member: string, code?: string, day: number = this.today()): MedCoverState {
     const m = this.members.get(`${insurer}/${member}`); if (!m) return "unknown";
@@ -62,14 +62,14 @@ export class LiveCover {
 
   /** Approval before treatment is the insurer's answer. An emergency never waits for it. */
   ask(id: string, o: { emergency: boolean }): { treat_now: boolean; answer: "waiting" | "yes" | "no" } { const y = this.yes.get(id); return { treat_now: o.emergency || y?.ok === true, answer: !y ? "waiting" : y.ok ? "yes" : "no" }; }
-  answer(by: string, insurer: string, id: string, ok: boolean, why?: string): MedR { if (!this.insurer(by, insurer)) return no("only_the_insurer"); if (!ok && !why?.trim()) return no("reason"); this.yes.set(id, { by, ok, why: why ?? null }); return { ok: true }; }
+  answer(by: string, insurer: string, id: string, ok: boolean, why?: string): MedR { if (!this.insurer(by, insurer)) return mlNo("only_the_insurer"); if (!ok && !why?.trim()) return mlNo("reason"); this.yes.set(id, { by, ok, why: why ?? null }); return { ok: true }; }
 
   /** The form is checked before it goes, so the clinic mends it at once. The same claim sent again is the same claim. */
   send(c: { id: string; insurer: string; member: string; place: string; code: string; day: number; cents: number; papers?: readonly string[] }, papers: readonly string[] = []): MedR<{ claim: MedClaim; again: boolean }> | { ok: false; why: "missing"; missing: string[] } {
     const missing = [...HEALTH_REG.cover.claim_parts.filter((k) => c[k] === undefined || c[k] === ""), ...papers.filter((x) => !(c.papers ?? []).includes(x))];
     if (!Number.isSafeInteger(c.cents) || c.cents < 1) missing.push("cents");
     if (missing.length) return { ok: false, why: "missing", missing: [...new Set(missing)] };
-    if (!this.people[c.insurer]) return no("unknown_insurer");
+    if (!this.people[c.insurer]) return mlNo("unknown_insurer");
     const old = this.claims.get(c.id);
     if (old) { if (old.state !== "refused" && old.state !== "asked") return { ok: true, claim: old, again: true }; old.cents = c.cents; old.code = c.code; old.state = "sent"; old.by = old.why = null; old.times++; this.history.push({ claim: c.id, state: "sent", by: c.place, day: this.today() }); return { ok: true, claim: old, again: true }; }
     const x: MedClaim = { id: c.id, insurer: c.insurer, member: c.member, place: c.place, code: c.code, day: c.day, cents: c.cents, state: "sent", pays: 0, by: null, why: null, missing: [], times: 1 };
@@ -77,15 +77,15 @@ export class LiveCover {
     return { ok: true, claim: x, again: false };
   }
   /** What the insurer's person sees: this claim and nothing of the record. */
-  forInsurer(by: string, id: string): MedR<{ claim: { member: string; code: string; day: number; cents: number; place: string } }> { const c = this.claims.get(id); if (!c || !this.insurer(by, c.insurer)) return no("only_the_insurer"); return { ok: true, claim: { member: c.member, code: c.code, day: c.day, cents: c.cents, place: c.place } }; }
+  forInsurer(by: string, id: string): MedR<{ claim: { member: string; code: string; day: number; cents: number; place: string } }> { const c = this.claims.get(id); if (!c || !this.insurer(by, c.insurer)) return mlNo("only_the_insurer"); return { ok: true, claim: { member: c.member, code: c.code, day: c.day, cents: c.cents, place: c.place } }; }
   decide(by: string, id: string, to: MedClaimState, o: { pays?: number; why?: string; rule?: boolean } = {}): MedR {
-    const c = this.claims.get(id); if (!c) return no("unknown");
-    if (!this.insurer(by, c.insurer)) return no("only_the_insurer");
-    if (!(HEALTH_REG.cover.moves[c.state] as readonly string[]).includes(to) || to === "sent") return no("move");
-    if (o.rule && to !== "approved" && to !== "paid") return no("a_person_must_say_no");
-    if ((to === "refused" || to === "asked" || to === "part_approved") && !o.why?.trim()) return no("reason");
+    const c = this.claims.get(id); if (!c) return mlNo("unknown");
+    if (!this.insurer(by, c.insurer)) return mlNo("only_the_insurer");
+    if (!(HEALTH_REG.cover.moves[c.state] as readonly string[]).includes(to) || to === "sent") return mlNo("move");
+    if (o.rule && to !== "approved" && to !== "paid") return mlNo("a_person_must_say_no");
+    if ((to === "refused" || to === "asked" || to === "part_approved") && !o.why?.trim()) return mlNo("reason");
     if (to === "approved") c.pays = o.pays ?? this.share(c);
-    if (to === "part_approved") { if (o.pays === undefined || !Number.isSafeInteger(o.pays) || o.pays < 1 || o.pays >= c.cents) return no("amount"); c.pays = o.pays; }
+    if (to === "part_approved") { if (o.pays === undefined || !Number.isSafeInteger(o.pays) || o.pays < 1 || o.pays >= c.cents) return mlNo("amount"); c.pays = o.pays; }
     if (to === "refused") c.pays = 0;
     c.state = to; if (to !== "paid") { c.by = by; c.why = o.why ?? null; }
     this.history.push({ claim: id, state: to, by, day: this.today() });
@@ -93,7 +93,7 @@ export class LiveCover {
   }
   private share(c: MedClaim): number { const m = this.members.get(`${c.insurer}/${c.member}`), p = m && this.plans.get(`${c.insurer}/${m.plan}`); return p ? Math.floor((c.cents * (p.pays_bp[c.code] ?? 0)) / 10_000) : 0; }
   /** An appeal goes to somebody at the insurer who did not refuse it. */
-  appeal(by: string, id: string, to: "approved" | "refused", why: string): MedR { const c = this.claims.get(id); if (!c || c.state !== "refused") return no("not_refused"); if (!this.insurer(by, c.insurer)) return no("only_the_insurer"); if (c.by === by) return no("another_person"); if (!why.trim()) return no("reason"); if (to === "approved") c.pays = this.share(c); c.state = to; c.by = by; c.why = why; this.history.push({ claim: id, state: to, by, day: this.today() }); return { ok: true }; }
+  appeal(by: string, id: string, to: "approved" | "refused", why: string): MedR { const c = this.claims.get(id); if (!c || c.state !== "refused") return mlNo("not_refused"); if (!this.insurer(by, c.insurer)) return mlNo("only_the_insurer"); if (c.by === by) return mlNo("another_person"); if (!why.trim()) return mlNo("reason"); if (to === "approved") c.pays = this.share(c); c.state = to; c.by = by; c.why = why; this.history.push({ claim: id, state: to, by, day: this.today() }); return { ok: true }; }
   /** The employer sees who is covered and how many claims there were in all, never whose or for what. */
   forEmployer(employer: string): { covered: string[]; claims: number | null; cents: number | null } {
     const m = [...this.members.values()].filter((x) => x.employer === employer), who = new Set(m.map((x) => `${x.insurer}/${x.member}`)), c = [...this.claims.values()].filter((x) => who.has(`${x.insurer}/${x.member}`)), few = new Set(c.map((x) => x.member)).size < HEALTH_REG.counts.smallest_group;
@@ -128,24 +128,24 @@ export class LiveSupply {
   readonly recalls: { supplier: string; batch: string; why: string }[] = [];
   constructor(private readonly licensed: ReadonlySet<string>) {}
   order(o: { id: string; place: string; supplier: string; lines: readonly { item: string; qty: number }[] } & Record<string, unknown>): MedR<{ again: boolean }> {
-    if (HEALTH_REG.supply.never_seen_by_supplier.some((k) => k in o || o.lines.some((l) => k in l))) return no("private");
-    if (!this.licensed.has(o.supplier)) return no("licence");
-    if (!o.lines.length || o.lines.some((l) => !Number.isSafeInteger(l.qty) || l.qty < 1)) return no("whole_number");
+    if (HEALTH_REG.supply.never_seen_by_supplier.some((k) => k in o || o.lines.some((l) => k in l))) return mlNo("private");
+    if (!this.licensed.has(o.supplier)) return mlNo("licence");
+    if (!o.lines.length || o.lines.some((l) => !Number.isSafeInteger(l.qty) || l.qty < 1)) return mlNo("whole_number");
     if (this.orders.has(o.id)) return { ok: true, again: true };
     this.orders.set(o.id, { id: o.id, place: o.place, supplier: o.supplier, lines: o.lines.map((l) => ({ ...l })), state: "ordered", sent: [] });
     return { ok: true, again: false };
   }
-  dispatch(supplier: string, id: string, sent: readonly { item: string; batch: string; qty: number; expiry: number }[]): MedR { const o = this.orders.get(id); if (!o || o.supplier !== supplier) return no("unknown"); if (o.state === "sent" || o.state === "delivered" || o.state === "short") return { ok: true }; o.sent = sent.map((x) => ({ ...x })); o.state = "sent"; return { ok: true }; }
+  dispatch(supplier: string, id: string, sent: readonly { item: string; batch: string; qty: number; expiry: number }[]): MedR { const o = this.orders.get(id); if (!o || o.supplier !== supplier) return mlNo("unknown"); if (o.state === "sent" || o.state === "delivered" || o.state === "short") return { ok: true }; o.sent = sent.map((x) => ({ ...x })); o.state = "sent"; return { ok: true }; }
   /** What arrived, counted by the clinic. A shortage is said, never hidden. */
   arrive(place: string, id: string, counted: Record<string, number>): MedR<{ short: { batch: string; qty: number }[]; first: boolean }> {
-    const o = this.orders.get(id); if (!o || o.place !== place || !o.sent.length) return no("unknown");
+    const o = this.orders.get(id); if (!o || o.place !== place || !o.sent.length) return mlNo("unknown");
     const first = o.state === "sent", short = o.sent.filter((x) => (counted[x.batch] ?? 0) < x.qty).map((x) => ({ batch: x.batch, qty: x.qty - (counted[x.batch] ?? 0) }));
     if (first) o.state = short.length ? "short" : "delivered";
     return { ok: true, short, first };
   }
   /** A recall reaches every place the batch was sent to. */
   recall(supplier: string, batch: string, why: string): MedR<{ places: { place: string; qty: number }[] }> {
-    if (!why.trim()) return no("reason");
+    if (!why.trim()) return mlNo("reason");
     const m = new Map<string, number>(); for (const o of this.orders.values()) if (o.supplier === supplier) for (const x of o.sent) if (x.batch === batch) m.set(o.place, (m.get(o.place) ?? 0) + x.qty);
     this.recalls.push({ supplier, batch, why });
     return { ok: true, places: [...m].map(([place, qty]) => ({ place, qty })).sort((a, b) => (a.place < b.place ? -1 : 1)) };

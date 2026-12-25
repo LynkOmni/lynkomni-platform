@@ -6,7 +6,7 @@ import type { LiveMed, MedR, MedRole } from "./medcare.js";
 import { medDraft, medPrivate } from "./medreach.js";
 import type { MedFact } from "./medreach.js";
 
-const no = (why: string): { ok: false; why: string } => ({ ok: false, why });
+const mjNo = (why: string): { ok: false; why: string } => ({ ok: false, why });
 
 // ---- the twelve journeys
 export type MedJourneyName = keyof typeof HEALTH_REG.journeys;
@@ -25,8 +25,8 @@ export class LiveJourneys {
   /** Only the listed facts cross to another service, so a name, an illness, a medicine or a result has no way out. */
   static mayCross(pack: Record<string, unknown>): string[] { return [...new Set([...Object.entries(pack).filter(([k, v]) => !(HEALTH_REG.journey_may_carry as readonly string[]).includes(k) || (typeof v !== "string" && !Number.isSafeInteger(v))).map(([k]) => k), ...medPrivate(pack)])]; }
   start(journey: MedJourneyName, id: string, pack: MedPack): MedR<{ again: boolean }> {
-    if (LiveJourneys.mayCross(pack).length) return no("private");
-    const old = this.runs.get(id); if (old) return old.journey === journey ? { ok: true, again: true } : no("id_taken");
+    if (LiveJourneys.mayCross(pack).length) return mjNo("private");
+    const old = this.runs.get(id); if (old) return old.journey === journey ? { ok: true, again: true } : mjNo("id_taken");
     this.runs.set(id, { id, journey, pack: { ...pack }, steps: [] }); this.go(id); return { ok: true, again: false };
   }
   /** Goes on as far as it can. Called again after a break it repeats nothing. */
@@ -46,11 +46,11 @@ export class LiveJourneys {
   }
   private at(id: string, step: string, state: MedStepState): { r: MedRun; x: MedRun["steps"][number]; s: MedStepRule } | null { const r = this.runs.get(id), x = r?.steps.at(-1); if (!r || !x || x.step !== step || x.state !== state) return null; return { r, x, s: LiveJourneys.rules(r.journey)[r.steps.length - 1]! }; }
   /** The named person says yes, then the step is done. */
-  yes(by: string, id: string, step: string): MedR { const f = this.at(id, step, "waits_yes"); if (!f) return no("not_waiting"); if (this.role(by) !== f.s.person) return no("role"); f.x.by = by; this.run(f.r); this.go(id); return { ok: true }; }
+  yes(by: string, id: string, step: string): MedR { const f = this.at(id, step, "waits_yes"); if (!f) return mjNo("not_waiting"); if (this.role(by) !== f.s.person) return mjNo("role"); f.x.by = by; this.run(f.r); this.go(id); return { ok: true }; }
   /** The other side's answer. A second one changes nothing. */
-  answer(id: string, step: string, ok: boolean): MedR { const f = this.at(id, step, "waits_answer"); if (!f) return no("not_waiting"); f.x.state = ok ? "done" : "task"; this.go(id); return { ok: true }; }
+  answer(id: string, step: string, ok: boolean): MedR { const f = this.at(id, step, "waits_answer"); if (!f) return mjNo("not_waiting"); f.x.state = ok ? "done" : "task"; this.go(id); return { ok: true }; }
   /** A person did by hand what a service could not. A payment by hand needs the paper it stands on. */
-  byHand(by: string, id: string, step: string, note: string): MedR { const f = this.at(id, step, "task"); if (!f) return no("not_waiting"); if (this.role(by) !== f.s.person) return no("role"); if (!note.trim()) return no("note"); f.x.state = "by_hand"; f.x.by = by; f.x.note = note; this.go(id); return { ok: true }; }
+  byHand(by: string, id: string, step: string, note: string): MedR { const f = this.at(id, step, "task"); if (!f) return mjNo("not_waiting"); if (this.role(by) !== f.s.person) return mjNo("role"); if (!note.trim()) return mjNo("note"); f.x.state = "by_hand"; f.x.by = by; f.x.note = note; this.go(id); return { ok: true }; }
   tasks(role?: MedRole): { run: string; step: string; person: MedRole }[] { return [...this.runs.values()].flatMap((r) => { const x = r.steps.at(-1); if (x?.state !== "task") return []; const person = LiveJourneys.rules(r.journey)[r.steps.length - 1]!.person; return !role || role === person ? [{ run: r.id, step: x.step, person }] : []; }); }
   finished(id: string): boolean { const r = this.runs.get(id); return !!r && r.steps.length === LiveJourneys.rules(r.journey).length && ["done", "by_hand"].includes(r.steps.at(-1)!.state); }
 }
@@ -62,16 +62,16 @@ export interface MedListenRun { p: string; by: string; from: number; lines: MedL
 export class LiveListening {
   readonly runs = new Map<string, MedListenRun>();
   constructor(private readonly med: LiveMed, private readonly now: () => number) {}
-  start(id: string, by: string, p: string, said_yes: boolean): MedR { if (!this.med.can(by, "note")) return no("role"); if (!said_yes) return no("needs_a_yes"); if (this.runs.has(id)) return no("id_taken"); this.runs.set(id, { p, by, from: this.now(), lines: [], state: "on", signed: null }); return { ok: true }; }
-  hear(id: string, l: MedLine): MedR { const r = this.runs.get(id); if (!r || r.state !== "on") return no("not_listening"); r.lines.push(l); return { ok: true }; }
+  start(id: string, by: string, p: string, said_yes: boolean): MedR { if (!this.med.can(by, "note")) return mjNo("role"); if (!said_yes) return mjNo("needs_a_yes"); if (this.runs.has(id)) return mjNo("id_taken"); this.runs.set(id, { p, by, from: this.now(), lines: [], state: "on", signed: null }); return { ok: true }; }
+  hear(id: string, l: MedLine): MedR { const r = this.runs.get(id); if (!r || r.state !== "on") return mjNo("not_listening"); r.lines.push(l); return { ok: true }; }
   /** When the person says stop, what was heard goes at once; when the visit ends it waits for the signature. */
-  stop(id: string, person_asked = false): MedR { const r = this.runs.get(id); if (!r || r.state !== "on") return no("not_listening"); if (person_asked) this.drop(r); else r.state = "stopped"; return { ok: true }; }
-  draft(id: string, facts: readonly MedFact[]): MedR<ReturnType<typeof medDraft>> { const r = this.runs.get(id); if (!r || r.state === "gone") return no("not_listening"); return { ok: true, ...medDraft(facts, this.heard(r)) }; }
+  stop(id: string, person_asked = false): MedR { const r = this.runs.get(id); if (!r || r.state !== "on") return mjNo("not_listening"); if (person_asked) this.drop(r); else r.state = "stopped"; return { ok: true }; }
+  draft(id: string, facts: readonly MedFact[]): MedR<ReturnType<typeof medDraft>> { const r = this.runs.get(id); if (!r || r.state === "gone") return mjNo("not_listening"); return { ok: true, ...medDraft(facts, this.heard(r)) }; }
   /** Only the clinician of the visit signs, only facts that match what was heard; what they add themselves is their own words. */
   sign(id: string, by: string, facts: readonly MedFact[], own = ""): MedR<{ note: string }> {
-    const r = this.runs.get(id); if (!r || r.state !== "stopped") return no("not_ready"); if (by !== r.by) return no("role");
-    if (medDraft(facts, this.heard(r)).out.length) return no("source");
-    const text = [...facts.map((f) => `${f.say}: ${f.value} [${f.source}]`), own.trim()].filter(Boolean).join("\n"); if (!text) return no("empty");
+    const r = this.runs.get(id); if (!r || r.state !== "stopped") return mjNo("not_ready"); if (by !== r.by) return mjNo("role");
+    if (medDraft(facts, this.heard(r)).out.length) return mjNo("source");
+    const text = [...facts.map((f) => `${f.say}: ${f.value} [${f.source}]`), own.trim()].filter(Boolean).join("\n"); if (!text) return mjNo("empty");
     const n = this.med.note(by, r.p, text); if (!n.ok) return n; r.signed = { facts: facts.map((f) => ({ ...f })), by }; this.drop(r); return { ok: true, note: n.id };
   }
   /** What nobody signed is deleted too. */

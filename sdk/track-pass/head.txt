@@ -1,0 +1,13 @@
+// The open tracking pass: one record of goods from company to company. This tool works on your own computer and never goes online.
+//
+//   node track-pass.mjs check pass.json                                      is it whole, and where are the goods?
+//   node track-pass.mjs key my.key.json "Pwani Boats"                        makes your company's key, once; keep the file to yourself
+//   node track-pass.mjs start my.key.json pass.json https://you.example/1 [pieces]   starts a pass for goods you send
+//   node track-pass.mjs add my.key.json pass.json at_hub [--country TZ] [--place "Zanzibar"] [--to KEY] [--at 2026-12-24T10:00:00Z]
+//   node track-pass.mjs join one.json two.json out.json                      the newer of two copies
+//   node track-pass.mjs epcis pass.json out.json                             writes it for a system that reads EPCIS 2.0
+//
+// It needs Node.js 20 or newer and nothing else. It ends with 0 when all is well, 1 when a pass needs a look or does not check, and 2 when
+// something could not be done. Everything it does is in this one file, so you can read it or write your own.
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+

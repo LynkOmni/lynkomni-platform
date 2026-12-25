@@ -1,0 +1,29 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sd",
+ "native": "سنڌي",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "الارم",
+  "gwl_k_crash": "ٽڪر",
+  "gwl_k_custody": "ٽٽل مهر",
+  "gwl_k_other": "الارم",
+  "gwl_k_tamper": "ڇيڙڇاڙ",
+  "gwl_k_theft": "ممڪن چوري",
+  "gwl_k_urgent": "فوري: ڪنٽرول روم گهربل آهي",
+  "gwl_more": "وڌيڪ الارم: {n}",
+  "gwl_n_taken": "ڪم هيٺ: {n}",
+  "gwl_n_waiting": "انتظار ۾: {n}",
+  "gwl_nobody": "اڃا ڪنهن نه سنڀاليو آهي",
+  "gwl_old": "تازو ناهي. آخري خبر {time} تي.",
+  "gwl_quiet": "ڪو کليل الارم ناهي",
+  "gwl_rule": "الارم ڪڏهن به الزام ناهي.",
+  "gwl_since": "{time} کان",
+  "gwl_taken": "ڪم هيٺ",
+  "gwl_truck": "ٽرڪ {n}",
+  "gwl_van": "وين {n}",
+  "title": "LynkSentry نگراني ڀت"
+ }
+}

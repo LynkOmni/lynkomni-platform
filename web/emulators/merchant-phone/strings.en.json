@@ -792,5 +792,10 @@
  "it_flows": "Automation builder",
  "auto_paper_low_reorder": "Draft a paper order when a printer runs low",
  "why_paper_low_reorder": "A printer is running low on paper, so an order was drafted. Nothing is sent until you confirm.",
- "it_developers": "Apps and developers"
+ "it_developers": "Apps and developers",
+ "it_protect": "Protect my things",
+ "it_shipments": "Shipments",
+ "it_driving": "Vehicles",
+ "it_sailing": "Voyages",
+ "it_flying": "Flights"
 }

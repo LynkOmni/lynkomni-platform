@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "rw",
+ "native": "Ikinyarwanda",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Impuruza",
+  "gwl_k_crash": "Impanuka",
+  "gwl_k_custody": "Ikimenyetso cyo gufunga cyaciwe",
+  "gwl_k_other": "Impuruza",
+  "gwl_k_tamper": "Gukorwaho",
+  "gwl_k_theft": "Bishoboka ko ari ubujura",
+  "gwl_k_urgent": "Byihutirwa: icyumba cy'ubugenzuzi kirakenewe",
+  "gwl_more": "Izindi mpuruza: {n}",
+  "gwl_n_taken": "Iri kwitabwaho: {n}",
+  "gwl_n_waiting": "Zitegereje: {n}",
+  "gwl_nobody": "Nta wurabifata",
+  "gwl_old": "Ntibigezweho. Amakuru aheruka ni ayo saa {time}.",
+  "gwl_quiet": "Nta mpuruza ifunguye",
+  "gwl_rule": "Impuruza ntabwo ari ikirego na rimwe.",
+  "gwl_since": "Kuva {time}",
+  "gwl_taken": "Iri kwitabwaho",
+  "gwl_truck": "Ikamyo {n}",
+  "gwl_van": "Imodoka nto itwara imizigo {n}",
+  "title": "Urukuta rwo kugenzura rwa LynkSentry"
+ }
+}

@@ -11,6 +11,11 @@ class MerchantOfRecord:
     tax on digital sales (VAT, GST, sales tax) where the law makes the marketplace responsible."""
     def quote(self, country, sale_minor, currency, digital=True):
         raise NotImplementedError
+    def charge(self, ref, country, sale_minor, currency):
+        """Takes a payment the buyer agreed to; the answer comes later as the partner's own notice."""
+        raise NotImplementedError
+    def refund(self, ref, amount_minor, currency):
+        raise NotImplementedError
 
 
 class SandboxMerchantOfRecord(MerchantOfRecord):
@@ -21,6 +26,9 @@ class SandboxMerchantOfRecord(MerchantOfRecord):
             raise ValueError("a sale is a whole number of minor units")
         return {"country": country, "currency": currency, "net_minor": sale_minor, "tax_minor": 0, "total_minor": sale_minor,
                 "tax_status": "unconfirmed", "partner": "sandbox"}
+    def __init__(self): self.asked = []
+    def charge(self, ref, country, sale_minor, currency): self.asked.append(("charge", ref, sale_minor, currency))
+    def refund(self, ref, amount_minor, currency): self.asked.append(("refund", ref, amount_minor, currency))
 
 
 class LiveVideo:

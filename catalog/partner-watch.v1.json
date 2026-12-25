@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "agreed": "2026-12-24 (build section 12, lane M2; master blueprint 44 G and 117.16)",
+ "rule": "What the Partner Hub watches after a partner is connected: its papers, its scorecard and which partner takes the next request. A paper counts only once a second person with the right role has checked it. A partner without every needed paper gets no new request. A request belongs to one partner from the moment it leaves: a lost answer is looked up there and never sent to another. Only a backup two people approved takes over. A score only suggests; a person decides and says why. 'Finished' counts people who got any answer, passed or not, so an easy-going partner is never preferred. All numbers are working values.",
+ "roles": {
+  "see": ["legal_reviewer", "owner", "partner_manager", "security_reviewer"],
+  "file": ["owner", "partner_manager"],
+  "legal": ["legal_reviewer", "owner"],
+  "security": ["owner", "security_reviewer"],
+  "route": ["owner", "partner_manager", "security_reviewer"],
+  "pause": ["owner", "security_reviewer"],
+  "decide": ["owner", "partner_manager"]
+ },
+ "papers": {
+  "contract": {"needed": true, "sign": "legal"},
+  "data_terms": {"needed": true, "sign": "security"},
+  "insurance": {"needed": false, "sign": "legal"},
+  "licence": {"needed": true, "sign": "legal"}
+ },
+ "warn_days": [90, 60, 30, 14, 7, 1],
+ "tell": ["legal@cruxomni.com", "partners@lynkomni.com"],
+ "score": {
+  "days": 30,
+  "min": 20,
+  "parts": {
+   "reliability": {"weight": 30, "zero_bp": 9000, "full_bp": 9990},
+   "speed": {"weight": 20, "zero_bp": 8000, "full_bp": 9900},
+   "accuracy": {"weight": 15, "zero_bp": 9900, "full_bp": 10000},
+   "impact": {"weight": 15, "zero_bp": 9800, "full_bp": 10000},
+   "compliance": {"weight": 10},
+   "contract": {"weight": 5, "zero_bp": 8000, "full_bp": 10000},
+   "ease": {"weight": 5, "each": 25}
+  },
+  "suggest": {"keep": 80, "improve": 60}
+ },
+ "best": {"price": 30, "speed": 30, "finished": 40},
+ "breaker": {"minutes": 10, "min": 10, "bad_bp": 5000, "silent": 5, "good_again": 3},
+ "backup_above": 1000,
+ "pause_review_minutes": 1440
+}

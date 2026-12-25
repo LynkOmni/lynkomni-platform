@@ -3,6 +3,8 @@ ts/src/mapnet.ts, maplive.ts and mapnames.ts, read from the same register, and t
 import json
 import os
 
+from core import location as L
+
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "map.v1.json"), encoding="utf-8") as _f:
     MAP = json.load(_f)
 DAY = 86400
@@ -65,3 +67,51 @@ def share_seconds_ok(seconds):
 def area_due(saved_at, now, wifi, charging):
     """An offline area is refreshed after stale_days, only on Wi-Fi and while charging."""
     return bool(wifi and charging and now - saved_at >= MAP["offline"]["stale_days"] * DAY)
+
+
+def area_problems(x):
+    """What is wrong with a business's own area: its name, what it is for, its shape and, for a delivery area only, its whole price and currency."""
+    cur, minor = x.get("currency"), x.get("price_minor")
+    out = [] if isinstance(x.get("name"), str) and x["name"].strip() and len(x["name"].strip()) <= MAP["places"]["name_max"] else ["name"]
+    if x.get("kind") not in MAP["areas"]["kinds"]:
+        out.append("kind")
+    lo, hi = MAP["areas"]["points"]
+    pts = x.get("points") or []
+    if not lo <= len(pts) <= hi or L.zone_problems({"shape": "polygon", "points": pts}) or area_crosses(pts):
+        out.append("points")
+    priced = isinstance(minor, int) and not isinstance(minor, bool) and minor >= 0 and isinstance(cur, str) and len(cur) == 3 and cur.isascii() and cur.isalpha() and cur.isupper()
+    if (x.get("kind") == "delivery") != priced or (not priced and (minor is not None or cur is not None)):
+        out.append("price")
+    return out
+
+
+def area_crosses(pts):
+    """True when the edge of an area crosses itself, or has no size: then nobody can say what is inside."""
+    if len(pts) < 3 or not all(place_ok(p) for p in pts):
+        return True
+    o = pts[0]
+    rel = [(p[0] - o[0], L.lon_diff(o[1], p[1])) for p in pts]
+    turn = lambda a, b, c: (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    side = lambda n: (n > 0) - (n < 0)
+    n, edges = len(rel), [(rel[i], rel[(i + 1) % len(rel)]) for i in range(len(rel))]
+    if sum(a[0] * b[1] - b[0] * a[1] for a, b in edges) == 0:
+        return True
+    for i in range(n):
+        for j in range(i + 1, n):
+            if j == i + 1 or (i == 0 and j == n - 1):
+                continue
+            (a, b), (c, d) = edges[i], edges[j]
+            if side(turn(a, b, c)) * side(turn(a, b, d)) <= 0 and side(turn(c, d, a)) * side(turn(c, d, b)) <= 0:
+                return True
+    return False
+
+
+def area_for(areas, at, currency=None):
+    """The one area that counts for a door: a no-go area wins, then the cheaper delivery area in this currency; None outside. areas:
+    [{id, kind, points, price_minor, currency, state}]. The same rule as ts/src/maplive.ts deliverTo."""
+    here = [a for a in areas if a.get("state", "on") == "on" and L.in_zone(at, {"shape": "polygon", "points": a["points"]})]
+    no = [a for a in here if a["kind"] == "no_go"]
+    if no:
+        return min(no, key=lambda a: a["id"])
+    d = [a for a in here if a["kind"] == "delivery" and currency in (None, a["currency"])]
+    return min(d, key=lambda a: (a["price_minor"], a["id"])) if d and len({a["currency"] for a in d}) == 1 else None
