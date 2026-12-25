@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-I04jDsNuFY1SXE4hygeBRQqbkywzKZ3Q1YVtaOhUgzY=' 'sha256-/+H8HAq+4IG3JAUDAT+D8n35/UsmZKCLAY64RfDoxr0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-I04jDsNuFY1SXE4hygeBRQqbkywzKZ3Q1YVtaOhUgzY=' 'sha256-n8mqnC+2o67vTHnDEHS9UlsOYV4RBLPtEDeLxudgE3M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -67369,7 +67369,7 @@ class LiveCabs {
             return null;
         m += w.m;
         s += w.s;
-    } const top = Math.min(surge_bp, this.rules.own_most_bp, this.rules.law_most_bp ?? Infinity), raw = bkShare(fare.base + Math.round((fare.km * m) / 1000) + Math.round((fare.minute * s) / 60), this.rules.kind_bp?.[a.kind ?? "taxi"] ?? 10000), plain = Math.max(fare.least, raw); return { total: plain + bkShare(plain, top), m, s, surge_bp: top, fare }; }
+    } const top = Math.min(surge_bp, this.rules.own_most_bp, this.rules.law_most_bp ?? Infinity), raw = bkShare(fare.base + Math.round((fare.km * m) / 1000) + Math.round((fare.minute * s) / 60), this.rules.kind_bp?.[a.kind ?? "taxi"] ?? 10000), alone = Math.max(fare.least, raw), plain = a.shared ? bkShare(alone, 10000 - (this.rules.share_bp ?? 0)) : alone; return { total: plain + bkShare(plain, top), m, s, surge_bp: top, fare }; }
     fits(d, a) { const n = a.people ?? 1; return d.kind === (a.kind ?? "taxi") && n <= Math.min(d.seats, CABS.kinds[d.kind].seats_most) && (!CABS.kinds[d.kind].helmet || d.helmets >= n) && (a.needs ?? []).every((x) => d.needs.includes(x)); }
     best(a, t = this.now(), but = new Set()) { let out = null; for (const d of this.drivers.values()) {
         if (but.has(d.id) || !this.fits(d, a) || !this.can(d.id).ok)
@@ -67629,12 +67629,14 @@ class LiveTransfers {
         this.code = code;
     }
     fits(c, t) { return t.people > c.seats ? "seats" : t.bags > c.bags ? "bags" : t.needs.find((n) => !c.has.includes(n)) ?? null; }
+    fitsCar(id, t) { return this.fits(this.cars.get(id), t); }
     addCar(x) { this.cars.set(x.id, { driver: `driver ${x.id}`, seats: 4, bags: 4, free_at: 0, has: [], papers: { driver: [], car: [] }, ...x }); }
-    book(x) { const t = { people: 1, bags: 1, needs: [], flight: null, car: null, code: this.code(), state: "planned", free_min: XF.free_wait_min, step_price: 0, asks: null, paid: true, until: this.now() + XF.hold_min * 60, ...x, id: `x${++this.n}` }, why = [], c = [...this.cars.values()].find((k) => { const w = this.fits(k, t); if (w) {
+    book(x) { const t = { people: 1, bags: 1, needs: [], flight: null, car: null, code: this.code(), state: "planned", free_min: XF.free_wait_min, step_price: 0, asks: null, paid: true, until: this.now() + XF.hold_min * 60, ...x, id: `x${++this.n}` }, why = [], c = [...this.cars.values()].find((k) => { if (x.car ? k.id !== x.car : k.own)
+        return false; const w = this.fits(k, t); if (w) {
         why.push(w);
         return false;
-    } return !this.busy(k.id, t); }); if (!c)
-        return { ...cbNo(why.length === this.cars.size ? "no_car_fits" : "full"), ...(why[0] ? { missing: why[0] } : {}) }; t.car = c.id; this.trips.set(t.id, t); return { ok: true, id: t.id }; }
+    } return k.own || !this.busy(k.id, t); }); if (!c)
+        return { ...cbNo(why.length === (x.car ? 1 : [...this.cars.values()].filter((k) => !k.own).length) ? "no_car_fits" : "full"), ...(why[0] ? { missing: why[0] } : {}) }; t.car = c.id; this.trips.set(t.id, t); return { ok: true, id: t.id }; }
     span(t) { return [t.at, t.at + (this.way(t.from, t.to)?.s ?? 0)]; }
     busy(car, t, but = "") { const [a, b] = this.span(t); return [...this.trips.values()].some((o) => { if (o.car !== car || o.id === t.id || o.id === but || o.state === "off" || o.state === "done" || (!o.paid && o.until < this.now()))
         return false; const [c, d] = this.span(o), after = this.way(o.to, t.from)?.s ?? Infinity, before = this.way(t.to, o.from)?.s ?? Infinity; return !(d + after <= a || b + before <= c); }); }
@@ -67664,11 +67666,11 @@ class LiveTransfers {
         return { ok: true };
     } t.from = t.asks.to; t.at = t.asks.at; t.price += t.asks.more; t.asks = null; if (this.busy(t.car, t))
         t.car = this.other(t); return t.car ? { ok: true } : cbNo("full"); }
-    other(t, but = new Set()) { return [...this.cars.values()].find((c) => !but.has(c.id) && !this.fits(c, t) && !this.busy(c.id, t))?.id ?? null; }
+    other(t, but = new Set()) { return [...this.cars.values()].find((c) => !c.own && !but.has(c.id) && !this.fits(c, t) && !this.busy(c.id, t))?.id ?? null; }
     static wait(landed, out, free_min, step_price) { const free_until = landed + free_min * 60, over = Math.max(0, out - free_until); return { free_until, pays: xfUp(over / 60, XF.wait_step_min) * step_price }; }
     leave(from, airport, closes, bags, traffic_bp = XF.traffic_bp) { const w = this.way(from, airport); if (!w)
         return null; const drive = xfUp(w.s, 60), parts = [{ what: "drive", min: drive }, { what: "traffic", min: xfUp(drive * traffic_bp, 10000) }, { what: "margin", min: XF.margin_min }, ...(bags ? [{ what: "bags", min: XF.bag_drop_min }] : [])]; return { at: closes - parts.reduce((n, p) => n + p.min, 0) * 60, parts }; }
-    broken(id, where, closes, next) { const t = this.trips.get(id), l = [...this.cars.values()].filter((c) => c.id !== t.car && !this.fits(c, t)).map((c) => { const a = this.way(c.at, where), b = this.way(where, t.to); return a && b ? { car: c.id, at_airport: Math.max(this.now(), c.free_at) + a.s + b.s } : null; }).filter((x) => x !== null).sort((x, y) => x.at_airport - y.at_airport)[0]; if (l && l.at_airport <= closes) {
+    broken(id, where, closes, next) { const t = this.trips.get(id), l = [...this.cars.values()].filter((c) => !c.own && c.id !== t.car && !this.fits(c, t)).map((c) => { const a = this.way(c.at, where), b = this.way(where, t.to); return a && b ? { car: c.id, at_airport: Math.max(this.now(), c.free_at) + a.s + b.s } : null; }).filter((x) => x !== null).sort((x, y) => x.at_airport - y.at_airport)[0]; if (l && l.at_airport <= closes) {
         t.car = l.car;
         return { how: "car", ...l };
     } const f = next(); return f ? { how: "flight", ...f } : { how: "none" }; }
