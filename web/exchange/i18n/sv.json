@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Godkännanden",
   "of_page_xd_asks": "Be om betalning",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Betala utomlands",
   "of_page_xd_people": "Vem som kan få betalt",
   "of_page_xd_rules": "Gränser och personer",
+  "xb_ask": "Det finns inga färska kurser just nu. Fråga i disken.",
+  "xb_b_alerts": "Mina kursaviseringar",
+  "xb_b_none": "Du har inga aviseringar.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Meddelandet väntar under Meddelanden på den här telefonen.",
+  "xb_buy": "Vi köper",
+  "xb_changed": "Ändrat {time}.",
+  "xb_in": "Priser i {cur}",
+  "xb_own": "Det här är kurserna från {name}, inte från LynkOmni.",
+  "xb_sell": "Vi säljer",
   "xc_account": "Konto- eller telefonnummer",
   "xc_add": "Lägg till en person",
   "xc_alert": "Säg till när 1 {a} når så här många {b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "Du förberedde det här, så någon annan godkänner.",
   "xd_why_trust": "Pengar går bara till personer som ägaren litar på.",
   "xd_why_when": "Ange en startdag från i dag och en slutdag efter den.",
-  "xd_why_who": "Välj vem som får pengarna."
+  "xd_why_who": "Välj vem som får pengarna.",
+  "xp_about": "Om den här partnern",
+  "xp_checked": "LynkOmni kontrollerar tillståndet. När det har gått ut skickas inget via den här partnern.",
+  "xp_licence": "Licens",
+  "xp_money": "Dina pengar",
+  "xp_one": "Möjligt belopp per betalning",
+  "xp_until": "Giltig till",
+  "xp_watch": "Tillsyn av",
+  "xp_wrong": "Om något går fel",
+  "xp_wrong_how": "Skriv först till LynkSupport. Om {name} inte löser det kan du klaga hos tillsynsmyndigheten."
  }
 }

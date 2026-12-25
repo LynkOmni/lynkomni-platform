@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Persetujuan",
   "of_page_xd_asks": "Minta dibayar",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Bayar ke luar negeri",
   "of_page_xd_people": "Siapa yang dapat dibayar",
   "of_page_xd_rules": "Batas dan orang",
+  "xb_ask": "Belum ada kurs terbaru saat ini. Silakan tanya di loket.",
+  "xb_b_alerts": "Peringatan kurs saya",
+  "xb_b_none": "Anda tidak punya peringatan.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Pesan menunggu Anda di Pesan pada ponsel ini.",
+  "xb_buy": "Kami membeli",
+  "xb_changed": "Berubah pukul {time}.",
+  "xb_in": "Harga dalam {cur}",
+  "xb_own": "Ini kurs {name}, bukan kurs LynkOmni.",
+  "xb_sell": "Kami menjual",
   "xc_account": "Nomor rekening atau telepon",
   "xc_add": "Tambah orang",
   "xc_alert": "Beri tahu saya saat 1 {a} mencapai sekian {b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "Anda yang menyiapkan ini, jadi orang lain yang menyetujui.",
   "xd_why_trust": "Uang hanya dikirim ke orang yang dipercaya pemilik.",
   "xd_why_when": "Isi hari mulai dari hari ini dan hari akhir sesudahnya.",
-  "xd_why_who": "Pilih siapa yang menerima."
+  "xd_why_who": "Pilih siapa yang menerima.",
+  "xp_about": "Tentang mitra ini",
+  "xp_checked": "LynkOmni memeriksa izinnya. Setelah berakhir, tidak ada yang dikirim lewat mitra ini.",
+  "xp_licence": "Lisensi",
+  "xp_money": "Uang Anda",
+  "xp_one": "Jumlah yang bisa per pembayaran",
+  "xp_until": "Berlaku sampai",
+  "xp_watch": "Diawasi oleh",
+  "xp_wrong": "Jika ada masalah",
+  "xp_wrong_how": "Tulis dulu ke LynkSupport. Jika {name} tidak menyelesaikannya, Anda dapat mengadu ke lembaga yang mengawasinya."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Phê duyệt",
   "of_page_xd_asks": "Yêu cầu thanh toán",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Trả tiền ra nước ngoài",
   "of_page_xd_people": "Ai có thể nhận tiền",
   "of_page_xd_rules": "Giới hạn và mọi người",
+  "xb_ask": "Hiện chưa có tỷ giá mới. Vui lòng hỏi tại quầy.",
+  "xb_b_alerts": "Thông báo tỷ giá của tôi",
+  "xb_b_none": "Bạn chưa có thông báo nào.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Tin nhắn chờ bạn trong mục Tin nhắn trên điện thoại này.",
+  "xb_buy": "Chúng tôi mua",
+  "xb_changed": "Thay đổi lúc {time}.",
+  "xb_in": "Giá tính bằng {cur}",
+  "xb_own": "Đây là tỷ giá của {name}, không phải của LynkOmni.",
+  "xb_sell": "Chúng tôi bán",
   "xc_account": "Số tài khoản hoặc điện thoại",
   "xc_add": "Thêm một người",
   "xc_alert": "Báo cho tôi khi 1 {a} đạt chừng này {b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "Bạn đã chuẩn bị khoản này nên người khác sẽ duyệt.",
   "xd_why_trust": "Tiền chỉ đến những người chủ sở hữu tin cậy.",
   "xd_why_when": "Chọn ngày bắt đầu từ hôm nay và ngày kết thúc sau đó.",
-  "xd_why_who": "Chọn người nhận."
+  "xd_why_who": "Chọn người nhận.",
+  "xp_about": "Về đối tác này",
+  "xp_checked": "LynkOmni kiểm tra giấy phép. Khi giấy phép hết hạn, không khoản nào được gửi qua đối tác này.",
+  "xp_licence": "Giấy phép",
+  "xp_money": "Tiền của bạn",
+  "xp_one": "Số tiền có thể cho mỗi lần thanh toán",
+  "xp_until": "Có hiệu lực đến",
+  "xp_watch": "Được giám sát bởi",
+  "xp_wrong": "Nếu có sự cố",
+  "xp_wrong_how": "Hãy viết cho LynkSupport trước. Nếu {name} không giải quyết, bạn có thể khiếu nại với cơ quan giám sát họ."
  }
 }

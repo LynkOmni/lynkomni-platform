@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Chaskiykuna",
   "of_page_xd_asks": "Qullqi quyta mañakuy",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Hawa suyuman quy",
   "of_page_xd_people": "Pimanmi qullqi quyta atikun",
   "of_page_xd_rules": "Saywakuna, runakuna",
+  "xb_ask": "Kunanqa manam musuq chanin kanchu. Mesapi tapukuy.",
+  "xb_b_alerts": "Chanin willakuyniykuna",
+  "xb_b_none": "Manam willakuyniyki kanchu.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Willakuyqa kay telefonopa Willakuykuna nisqapim suyasunki.",
+  "xb_buy": "Rantiyku",
+  "xb_changed": "{time} pachapi tikrasqa.",
+  "xb_in": "Chaninkuna {cur} nisqapi",
+  "xb_own": "Kayqa {name} chaninkunam, manam LynkOmni chaninkunachu.",
+  "xb_sell": "Rantikuyku",
   "xc_account": "Cuentap utaq telefonop yupaynin",
   "xc_add": "Huk runata yapay",
   "xc_alert": "Willaway 1 {a} kay hina achka {b} chayaptin",
@@ -246,6 +256,15 @@
   "xd_why_second": "Qammi kayta wakichirqanki, chayrayku huk runa arí nin.",
   "xd_why_trust": "Qullqiqa dueñop hap'ipasqan runakunallaman rin.",
   "xd_why_when": "Kunan p'unchawmanta qallariy p'unchawta, chay qhipamantaq tukuy p'unchawta quy.",
-  "xd_why_who": "Pi chaskiqta akllay."
+  "xd_why_who": "Pi chaskiqta akllay.",
+  "xp_about": "Kay yanapaqmanta",
+  "xp_checked": "LynkOmni licenciata qhawan. Tukukuptinqa, kay yanapaqwan manam imapas apachikunchu.",
+  "xp_licence": "Licencia",
+  "xp_money": "Qullqiyki",
+  "xp_one": "Huk pagopi atikuq qullqi",
+  "xp_until": "Kaykama llamk'an",
+  "xp_watch": "Qhawaqnin",
+  "xp_wrong": "Mana allin kaptinqa",
+  "xp_wrong_how": "Ñawpaqta LynkSupport nisqaman qillqay. {name} mana allichaptinqa, qhawaqnin wasipi willakuyta atinki."
  }
 }

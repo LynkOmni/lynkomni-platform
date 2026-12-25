@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Aprobări",
   "of_page_xd_asks": "Cere o plată",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Plătește în străinătate",
   "of_page_xd_people": "Cine poate fi plătit",
   "of_page_xd_rules": "Limite și persoane",
+  "xb_ask": "Acum nu există cursuri recente. Întrebați la ghișeu.",
+  "xb_b_alerts": "Alertele mele de curs",
+  "xb_b_none": "Nu aveți alerte.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Mesajul vă așteaptă la Mesaje, pe acest telefon.",
+  "xb_buy": "Cumpărăm",
+  "xb_changed": "Schimbat la {time}.",
+  "xb_in": "Prețuri în {cur}",
+  "xb_own": "Acestea sunt cursurile {name}, nu ale LynkOmni.",
+  "xb_sell": "Vindem",
   "xc_account": "Număr de cont sau de telefon",
   "xc_add": "Adăugați o persoană",
   "xc_alert": "Anunță-mă când 1 {a} ajunge la atâția {b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "Tu ai pregătit asta, așa că aprobă altcineva.",
   "xd_why_trust": "Banii merg doar la persoane în care proprietarul are încredere.",
   "xd_why_when": "Dă o zi de început de azi înainte și o zi de sfârșit după ea.",
-  "xd_why_who": "Alege cine primește."
+  "xd_why_who": "Alege cine primește.",
+  "xp_about": "Despre acest partener",
+  "xp_checked": "LynkOmni verifică licența. După ce expiră, nu se mai trimite nimic prin acest partener.",
+  "xp_licence": "Licență",
+  "xp_money": "Banii dumneavoastră",
+  "xp_one": "Suma posibilă la o plată",
+  "xp_until": "Valabil până la",
+  "xp_watch": "Supravegheat de",
+  "xp_wrong": "Dacă ceva nu merge bine",
+  "xp_wrong_how": "Scrieți mai întâi la LynkSupport. Dacă {name} nu rezolvă problema, puteți face plângere la autoritatea care îl supraveghează."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Kwemeza",
   "of_page_xd_asks": "Gusaba kwishyurwa",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Kwishyura mu mahanga",
   "of_page_xd_people": "Abashobora kwishyurwa",
   "of_page_xd_rules": "Imipaka n’abantu",
+  "xb_ask": "Nta biciro bishya bihari ubu. Baza ku meza y’abakozi.",
+  "xb_b_alerts": "Imenyesha ryanjye ry’ibiciro",
+  "xb_b_none": "Nta menyesha ufite.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Ubutumwa bugutegereje mu Butumwa kuri iyi telefone.",
+  "xb_buy": "Tugura",
+  "xb_changed": "Byahindutse saa {time}.",
+  "xb_in": "Ibiciro muri {cur}",
+  "xb_own": "Ibi ni ibiciro bya {name}, si ibya LynkOmni.",
+  "xb_sell": "Tugurisha",
   "xc_account": "Nomero ya konti cyangwa ya telefoni",
   "xc_add": "Ongeraho umuntu",
   "xc_alert": "Mbwira 1 {a} igeze kuri uyu mubare wa {b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "Ni wowe wabiteguye, bityo undi muntu arabyemeza.",
   "xd_why_trust": "Amafaranga ajya gusa ku bo nyir’ubucuruzi yizera.",
   "xd_why_when": "Tanga umunsi wo gutangira guhera uyu munsi n’umunsi wo kurangiza nyuma yawo.",
-  "xd_why_who": "Hitamo uyakira."
+  "xd_why_who": "Hitamo uyakira.",
+  "xp_about": "Ibyerekeye uyu mufatanyabikorwa",
+  "xp_checked": "LynkOmni igenzura uruhushya. Iyo rurangiye, nta kintu cyoherezwa binyuze kuri uyu mufatanyabikorwa.",
+  "xp_licence": "Uruhushya",
+  "xp_money": "Amafaranga yawe",
+  "xp_one": "Amafaranga ashoboka ku bwishyu bumwe",
+  "xp_until": "Bifite agaciro kugeza",
+  "xp_watch": "Agenzurwa na",
+  "xp_wrong": "Niba hari ikitagenze neza",
+  "xp_wrong_how": "Banza wandikire LynkSupport. Niba {name} atabikemuye, ushobora kuregera ikigo kimugenzura."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Mga pag-apruba",
   "of_page_xd_asks": "Humiling ng bayad",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Magbayad sa ibang bansa",
   "of_page_xd_people": "Sino ang puwedeng bayaran",
   "of_page_xd_rules": "Mga limitasyon at tao",
+  "xb_ask": "Walang bagong palitan ngayon. Magtanong sa counter.",
+  "xb_b_alerts": "Mga alerto ko sa palitan",
+  "xb_b_none": "Wala kang alerto.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Naghihintay ang mensahe sa Mga Mensahe sa teleponong ito.",
+  "xb_buy": "Bumibili kami",
+  "xb_changed": "Nagbago nang {time}.",
+  "xb_in": "Mga presyo sa {cur}",
+  "xb_own": "Mga palitan ito ng {name}, hindi ng LynkOmni.",
+  "xb_sell": "Nagbebenta kami",
   "xc_account": "Numero ng account o telepono",
   "xc_add": "Magdagdag ng tao",
   "xc_alert": "Sabihan ako kapag umabot ang 1 {a} sa ganito karaming {b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "Ikaw ang naghanda nito, kaya ibang tao ang mag-aapruba.",
   "xd_why_trust": "Sa mga taong pinagkakatiwalaan lang ng may-ari napupunta ang pera.",
   "xd_why_when": "Magbigay ng araw ng simula mula ngayon at araw ng tapos pagkatapos nito.",
-  "xd_why_who": "Piliin kung sino ang tatanggap."
+  "xd_why_who": "Piliin kung sino ang tatanggap.",
+  "xp_about": "Tungkol sa partner na ito",
+  "xp_checked": "Sinusuri ng LynkOmni ang lisensya. Kapag natapos na ito, walang ipapadala sa pamamagitan ng partner na ito.",
+  "xp_licence": "Lisensya",
+  "xp_money": "Ang pera mo",
+  "xp_one": "Halagang puwede sa isang bayad",
+  "xp_until": "Valid hanggang",
+  "xp_watch": "Pinangangasiwaan ng",
+  "xp_wrong": "Kung may magkaproblema",
+  "xp_wrong_how": "Sumulat muna sa LynkSupport. Kung hindi ito maayos ng {name}, puwede kang magreklamo sa tanggapang nangangasiwa rito."
  }
 }

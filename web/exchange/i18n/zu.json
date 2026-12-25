@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Ukugunyaza",
   "of_page_xd_asks": "Cela ukukhokhelwa",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Khokhela phesheya",
   "of_page_xd_people": "Ubani ongakhokhelwa",
   "of_page_xd_rules": "Imikhawulo nabantu",
+  "xb_ask": "Awekho amazinga amasha njengamanje. Sicela ubuze ekhawuntareni.",
+  "xb_b_alerts": "Izaziso zami zamazinga",
+  "xb_b_none": "Awunazo izaziso.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Umlayezo ukulindele kuMilayezo kule foni.",
+  "xb_buy": "Siyathenga",
+  "xb_changed": "Kushintshe ngo-{time}.",
+  "xb_in": "Amanani nge-{cur}",
+  "xb_own": "Lawa ngamazinga ka-{name}, hhayi awe-LynkOmni.",
+  "xb_sell": "Siyathengisa",
   "xc_account": "Inombolo ye-akhawunti noma yocingo",
   "xc_add": "Engeza umuntu",
   "xc_alert": "Ngitshele uma u-1 {a} efinyelela kuleli nani lika-{b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "Kulungiswe nguwe, ngakho omunye umuntu uyagunyaza.",
   "xd_why_trust": "Imali iya kuphela kubantu umnikazi abathembayo.",
   "xd_why_when": "Nikeza usuku lokuqala kusukela namuhla nosuku lokuphela ngemva kwalo.",
-  "xd_why_who": "Khetha ukuthi ubani owamukelayo."
+  "xd_why_who": "Khetha ukuthi ubani owamukelayo.",
+  "xp_about": "Mayelana nalo zakwethu",
+  "xp_checked": "I-LynkOmni ihlola ilayisense. Uma isiphelile, akukho okuthunyelwa ngalo zakwethu.",
+  "xp_licence": "Ilayisensi",
+  "xp_money": "Imali yakho",
+  "xp_one": "Inani elingakhokhwa ngesikhathi esisodwa",
+  "xp_until": "Kusebenza kuze kube",
+  "xp_watch": "Wengamelwe yi",
+  "xp_wrong": "Uma kukhona okungahambi kahle",
+  "xp_wrong_how": "Qala ngokubhalela i-LynkSupport. Uma u-{name} engakuxazululi, ungakhalaza ehhovisi elimengamele."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Onaylar",
   "of_page_xd_asks": "Ödeme iste",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Yurt dışına öde",
   "of_page_xd_people": "Kime ödeme yapılabilir",
   "of_page_xd_rules": "Sınırlar ve kişiler",
+  "xb_ask": "Şu anda güncel kur yok. Lütfen gişeye sorun.",
+  "xb_b_alerts": "Kur uyarılarım",
+  "xb_b_none": "Hiç uyarınız yok.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Mesaj bu telefonda Mesajlar bölümünde sizi bekler.",
+  "xb_buy": "Alıyoruz",
+  "xb_changed": "Değişti: {time}.",
+  "xb_in": "Fiyatlar {cur} cinsinden",
+  "xb_own": "Bu kurlar LynkOmni’nin değil, {name} kurlarıdır.",
+  "xb_sell": "Satıyoruz",
   "xc_account": "Hesap veya telefon numarası",
   "xc_add": "Kişi ekle",
   "xc_alert": "1 {a} şu kadar {b} olunca bana haber ver",
@@ -246,6 +256,15 @@
   "xd_why_second": "Bunu siz hazırladınız, bu yüzden başka biri onaylar.",
   "xd_why_trust": "Para yalnızca sahibinin güvendiği kişilere gider.",
   "xd_why_when": "Bugünden itibaren bir başlangıç günü ve sonrasında bir bitiş günü verin.",
-  "xd_why_who": "Kimin alacağını seçin."
+  "xd_why_who": "Kimin alacağını seçin.",
+  "xp_about": "Bu iş ortağı hakkında",
+  "xp_checked": "LynkOmni lisansı kontrol eder. Süresi dolunca bu iş ortağıyla hiçbir şey gönderilmez.",
+  "xp_licence": "Lisans",
+  "xp_money": "Paranız",
+  "xp_one": "Tek ödemede olabilecek tutar",
+  "xp_until": "Geçerlilik sonu",
+  "xp_watch": "Denetleyen kurum",
+  "xp_wrong": "Bir sorun olursa",
+  "xp_wrong_how": "Önce LynkSupport’a yazın. {name} sorunu çözmezse onu denetleyen kuruma şikâyet edebilirsiniz."
  }
 }

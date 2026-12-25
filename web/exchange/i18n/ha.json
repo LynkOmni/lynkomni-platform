@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Amincewa",
   "of_page_xd_asks": "Nemi a biya ka",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Biya zuwa waje",
   "of_page_xd_people": "Wa za a iya biya",
   "of_page_xd_rules": "Iyakoki da mutane",
+  "xb_ask": "Babu sabon farashi yanzu. Da fatan za a tambaya a kanta.",
+  "xb_b_alerts": "Sanarwar farashina",
+  "xb_b_none": "Ba ka da sanarwa.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Saƙon yana jiran ka a cikin Saƙonni a wannan waya.",
+  "xb_buy": "Muna saya",
+  "xb_changed": "An canja da {time}.",
+  "xb_in": "Farashi a {cur}",
+  "xb_own": "Waɗannan farashin {name} ne, ba na LynkOmni ba.",
+  "xb_sell": "Muna sayarwa",
   "xc_account": "Lambar asusu ko waya",
   "xc_add": "Ƙara mutum",
   "xc_alert": "Gaya mini idan 1 {a} ya kai wannan adadin {b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "Kai ka shirya wannan, don haka wani ne zai amince.",
   "xd_why_trust": "Kuɗi yana zuwa ga mutanen da mai shi ya amince da su kawai.",
   "xd_why_when": "Ba da ranar farawa daga yau da ranar ƙarewa bayanta.",
-  "xd_why_who": "Zaɓi wanda zai karɓa."
+  "xd_why_who": "Zaɓi wanda zai karɓa.",
+  "xp_about": "Game da wannan abokin aiki",
+  "xp_checked": "LynkOmni yana duba lasisi. Bayan ya ƙare, ba a aika komai ta wannan abokin aiki.",
+  "xp_licence": "Lasisi",
+  "xp_money": "Kuɗinka",
+  "xp_one": "Adadin da za a iya biya a lokaci ɗaya",
+  "xp_until": "Yana aiki har",
+  "xp_watch": "Mai sa ido",
+  "xp_wrong": "Idan wani abu ya lalace",
+  "xp_wrong_how": "Ka fara rubuta wa LynkSupport. Idan {name} bai warware ba, za ka iya kai ƙara ga hukumar da ke sa ido a kansa."
  }
 }

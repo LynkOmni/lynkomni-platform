@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Validations",
   "of_page_xd_asks": "Se faire payer",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Payer à l’étranger",
   "of_page_xd_people": "Qui peut être payé",
   "of_page_xd_rules": "Limites et personnes",
+  "xb_ask": "Il n’y a pas de taux récent pour le moment. Demandez au comptoir.",
+  "xb_b_alerts": "Mes alertes de taux",
+  "xb_b_none": "Vous n’avez aucune alerte.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Le message vous attend dans Messages, sur ce téléphone.",
+  "xb_buy": "Nous achetons",
+  "xb_changed": "Modifié à {time}.",
+  "xb_in": "Prix en {cur}",
+  "xb_own": "Ces taux sont ceux de {name}, pas ceux de LynkOmni.",
+  "xb_sell": "Nous vendons",
   "xc_account": "Numéro de compte ou de téléphone",
   "xc_add": "Ajouter une personne",
   "xc_alert": "Me prévenir quand 1 {a} atteint ce nombre de {b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "Vous l’avez préparé, donc quelqu’un d’autre l’approuve.",
   "xd_why_trust": "L’argent va seulement aux personnes de confiance du propriétaire.",
   "xd_why_when": "Donnez un jour de début à partir d’aujourd’hui et un jour de fin après.",
-  "xd_why_who": "Choisissez qui le reçoit."
+  "xd_why_who": "Choisissez qui le reçoit.",
+  "xp_about": "À propos de ce partenaire",
+  "xp_checked": "LynkOmni vérifie la licence. Une fois qu’elle a expiré, rien n’est envoyé par ce partenaire.",
+  "xp_licence": "Permis",
+  "xp_money": "Votre argent",
+  "xp_one": "Montant possible par paiement",
+  "xp_until": "Valable jusqu'au",
+  "xp_watch": "Contrôlé par",
+  "xp_wrong": "En cas de problème",
+  "xp_wrong_how": "Écrivez d’abord à LynkSupport. Si {name} ne règle pas le problème, vous pouvez vous plaindre à l’autorité qui le contrôle."
  }
 }

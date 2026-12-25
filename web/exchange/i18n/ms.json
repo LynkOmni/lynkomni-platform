@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Kelulusan",
   "of_page_xd_asks": "Minta dibayar",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Bayar ke luar negara",
   "of_page_xd_people": "Siapa yang boleh dibayar",
   "of_page_xd_rules": "Had dan orang",
+  "xb_ask": "Tiada kadar terkini sekarang. Sila tanya di kaunter.",
+  "xb_b_alerts": "Makluman kadar saya",
+  "xb_b_none": "Anda tiada makluman.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Mesej menunggu anda dalam Mesej di telefon ini.",
+  "xb_buy": "Kami beli",
+  "xb_changed": "Berubah pada {time}.",
+  "xb_in": "Harga dalam {cur}",
+  "xb_own": "Ini kadar {name}, bukan kadar LynkOmni.",
+  "xb_sell": "Kami jual",
   "xc_account": "Nombor akaun atau telefon",
   "xc_add": "Tambah orang",
   "xc_alert": "Beritahu saya apabila 1 {a} mencapai sebanyak ini {b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "Anda yang menyediakannya, jadi orang lain meluluskannya.",
   "xd_why_trust": "Wang hanya pergi kepada orang yang dipercayai pemilik.",
   "xd_why_when": "Beri hari mula dari hari ini dan hari tamat selepasnya.",
-  "xd_why_who": "Pilih siapa yang menerimanya."
+  "xd_why_who": "Pilih siapa yang menerimanya.",
+  "xp_about": "Tentang rakan kongsi ini",
+  "xp_checked": "LynkOmni menyemak lesen. Selepas tamat, tiada bayaran dihantar melalui rakan kongsi ini.",
+  "xp_licence": "Lesen",
+  "xp_money": "Wang anda",
+  "xp_one": "Jumlah yang boleh bagi satu bayaran",
+  "xp_until": "Sah hingga",
+  "xp_watch": "Diselia oleh",
+  "xp_wrong": "Jika berlaku masalah",
+  "xp_wrong_how": "Tulis kepada LynkSupport dahulu. Jika {name} tidak menyelesaikannya, anda boleh mengadu kepada badan yang menyelianya."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Approvals",
   "of_page_xd_asks": "Ask to be paid",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Pay abroad",
   "of_page_xd_people": "Who can be paid",
   "of_page_xd_rules": "Limits and people",
+  "xb_ask": "There are no fresh rates now. Please ask at the counter.",
+  "xb_b_alerts": "My rate alerts",
+  "xb_b_none": "You have no alerts.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "The message waits for you under Messages on this phone.",
+  "xb_buy": "We buy",
+  "xb_changed": "Changed at {time}.",
+  "xb_in": "Prices in {cur}",
+  "xb_own": "These are the rates of {name}, not of LynkOmni.",
+  "xb_sell": "We sell",
   "xc_account": "Account or phone number",
   "xc_add": "Add a person",
   "xc_alert": "Tell me when 1 {a} reaches this many {b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "You prepared this, so someone else approves it.",
   "xd_why_trust": "Money goes only to people the owner trusts.",
   "xd_why_when": "Give a start day from today and an end day after it.",
-  "xd_why_who": "Choose who receives it."
+  "xd_why_who": "Choose who receives it.",
+  "xp_about": "About this partner",
+  "xp_checked": "LynkOmni checks the licence. Once it has ended, nothing is sent through this partner.",
+  "xp_licence": "Licence",
+  "xp_money": "Your money",
+  "xp_one": "Amount possible in one payment",
+  "xp_until": "Valid until",
+  "xp_watch": "Supervised by",
+  "xp_wrong": "If something goes wrong",
+  "xp_wrong_how": "Write to LynkSupport first. If {name} does not solve it, you can complain to the office that supervises it."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Odobrenja",
   "of_page_xd_asks": "Zatraži uplatu",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Plati u inostranstvo",
   "of_page_xd_people": "Kome može da se plati",
   "of_page_xd_rules": "Ograničenja i ljudi",
+  "xb_ask": "Trenutno nema svežih kurseva. Pitajte na šalteru.",
+  "xb_b_alerts": "Moja obaveštenja o kursu",
+  "xb_b_none": "Nemate obaveštenja.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Poruka vas čeka u Porukama na ovom telefonu.",
+  "xb_buy": "Kupujemo",
+  "xb_changed": "Promenjeno u {time}.",
+  "xb_in": "Cene u {cur}",
+  "xb_own": "Ovo su kursevi koje određuje {name}, a ne LynkOmni.",
+  "xb_sell": "Prodajemo",
   "xc_account": "Broj računa ili telefona",
   "xc_add": "Dodaj osobu",
   "xc_alert": "Javi mi kad 1 {a} dostigne ovoliko {b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "Vi ste ovo pripremili, pa neko drugi odobrava.",
   "xd_why_trust": "Novac ide samo ljudima kojima vlasnik veruje.",
   "xd_why_when": "Upišite dan početka od danas i dan kraja posle njega.",
-  "xd_why_who": "Izaberite ko prima."
+  "xd_why_who": "Izaberite ko prima.",
+  "xp_about": "O ovom partneru",
+  "xp_checked": "LynkOmni proverava dozvolu. Kad istekne, ništa se ne šalje preko ovog partnera.",
+  "xp_licence": "Dozvola",
+  "xp_money": "Vaš novac",
+  "xp_one": "Mogući iznos jednog plaćanja",
+  "xp_until": "Važi do",
+  "xp_watch": "Nadzor vrši",
+  "xp_wrong": "Ako nešto krene naopako",
+  "xp_wrong_how": "Prvo pišite službi LynkSupport. Ako {name} ne reši problem, možete se žaliti organu koji ga nadzire."
  }
 }

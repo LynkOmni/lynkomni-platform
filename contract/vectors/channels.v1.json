@@ -6360,6 +6360,1461 @@
    ]
   ]
  },
+ "exchange": {
+  "ctx": {
+   "names": {
+    "rates": "Rates",
+    "tell": "Tell me",
+    "alerts": "My rate alerts",
+    "remove": "Remove"
+   },
+   "home": "GHS",
+   "curs": [
+    [
+     "AED",
+     "AED"
+    ],
+    [
+     "EUR",
+     "EUR"
+    ],
+    [
+     "INR",
+     "INR"
+    ],
+    [
+     "KES",
+     "KES"
+    ],
+    [
+     "NGN",
+     "NGN"
+    ],
+    [
+     "RWF",
+     "RWF"
+    ],
+    [
+     "TZS",
+     "TZS"
+    ],
+    [
+     "UGX",
+     "UGX"
+    ],
+    [
+     "USD",
+     "USD"
+    ]
+   ],
+   "alerts": [
+    [
+     "a1",
+     "USD",
+     "13.5"
+    ]
+   ],
+   "full": false,
+   "told": "13.5"
+  },
+  "rates": {
+   "USD": {
+    "n": "12.0",
+    "time": "09:00",
+    "old": false
+   },
+   "EUR": {
+    "n": "13.04",
+    "time": "06:00",
+    "old": true
+   }
+  },
+  "sessions": [
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "AED"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "EUR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "INR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "KES"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "NGN"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "RWF"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "TZS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "UGX"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "xb_b_rate",
+       {
+        "a": "USD",
+        "n": "12.0",
+        "b": "GHS"
+       }
+      ],
+      [
+       "xb_changed",
+       {
+        "time": "09:00"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "AED"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "EUR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "INR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "KES"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "NGN"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "RWF"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "TZS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "UGX"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "xb_b_rate",
+       {
+        "a": "EUR",
+        "n": "13.04",
+        "b": "GHS"
+       }
+      ],
+      [
+       "xb_changed",
+       {
+        "time": "06:00"
+       }
+      ],
+      [
+       "xc_old",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "AED"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "EUR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "INR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "KES"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "NGN"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "RWF"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "TZS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "UGX"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "xc_alert",
+       {
+        "a": "USD",
+        "b": "GHS"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "xc_alert",
+       {
+        "a": "USD",
+        "b": "GHS"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "abc",
+     "page": [
+      [
+       "xc_alert",
+       {
+        "a": "USD",
+        "b": "GHS"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0*0",
+     "page": [
+      [
+       "xc_alert",
+       {
+        "a": "USD",
+        "b": "GHS"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "13*5",
+     "page": [
+      [
+       "xc_alert_on",
+       {
+        "a": "USD",
+        "n": "13.5",
+        "b": "GHS"
+       }
+      ],
+      [
+       "xb_b_where",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "alert": [
+       "USD",
+       "13.5"
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "3",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD 1 = GHS 13.5"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "xb_b_rate",
+       {
+        "a": "USD",
+        "n": "13.5",
+        "b": "GHS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Remove"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD 1 = GHS 13.5"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "xb_b_rate",
+       {
+        "a": "USD",
+        "n": "13.5",
+        "b": "GHS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Remove"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD 1 = GHS 13.5"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "stop": "a1"
+     }
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "7",
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "AED"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "EUR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "INR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "KES"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "NGN"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "RWF"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "TZS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "UGX"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "xc_none",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "x",
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "AED"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "EUR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "INR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "KES"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "NGN"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "RWF"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "TZS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "UGX"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "USD"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "AED"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "EUR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "INR"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "KES"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "NGN"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "RWF"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "TZS"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "UGX"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "xc_t_rates",
+       {}
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Rates"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Tell me"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "My rate alerts"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    }
+   ]
+  ],
+  "full": [
+   [
+    "xc_full",
+    {}
+   ],
+   [
+    "xc_full_how",
+    {}
+   ],
+   [
+    "ch_back",
+    {
+     "n": 0
+    }
+   ]
+  ],
+  "no_alerts": [
+   [
+    "xb_b_none",
+    {}
+   ],
+   [
+    "ch_back",
+    {
+     "n": 0
+    }
+   ]
+  ]
+ },
  "main_menu": "00",
  "heard": [
   {

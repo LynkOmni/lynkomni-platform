@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "승인",
   "of_page_xd_asks": "결제 요청",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "해외로 결제",
   "of_page_xd_people": "결제할 수 있는 사람",
   "of_page_xd_rules": "한도와 사람",
+  "xb_ask": "지금은 최신 환율이 없습니다. 창구에 문의해 주세요.",
+  "xb_b_alerts": "내 환율 알림",
+  "xb_b_none": "알림이 없습니다.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "메시지는 이 전화의 메시지에서 기다립니다.",
+  "xb_buy": "삽니다",
+  "xb_changed": "{time}에 변경됨.",
+  "xb_in": "{cur} 기준 가격",
+  "xb_own": "이 환율은 LynkOmni가 아니라 {name}의 환율입니다.",
+  "xb_sell": "팝니다",
   "xc_account": "계좌 또는 전화번호",
   "xc_add": "사람 추가",
   "xc_alert": "1 {a}이(가) 이만큼의 {b}에 이르면 알려 주세요",
@@ -246,6 +256,15 @@
   "xd_why_second": "직접 준비했으므로 다른 사람이 승인합니다.",
   "xd_why_trust": "소유자가 믿는 사람에게만 돈이 갑니다.",
   "xd_why_when": "오늘 이후의 시작일과 그 뒤의 종료일을 입력하세요.",
-  "xd_why_who": "받을 사람을 고르세요."
+  "xd_why_who": "받을 사람을 고르세요.",
+  "xp_about": "이 파트너 정보",
+  "xp_checked": "LynkOmni가 허가를 확인합니다. 허가가 끝나면 이 파트너로는 아무것도 보내지 않습니다.",
+  "xp_licence": "면허",
+  "xp_money": "고객님의 돈",
+  "xp_one": "한 번에 보낼 수 있는 금액",
+  "xp_until": "유효 기한",
+  "xp_watch": "감독 기관",
+  "xp_wrong": "문제가 생기면",
+  "xp_wrong_how": "먼저 LynkSupport에 글을 남겨 주세요. {name}에서 해결하지 않으면 감독 기관에 민원을 낼 수 있습니다."
  }
 }

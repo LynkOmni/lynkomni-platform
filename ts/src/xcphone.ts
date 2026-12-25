@@ -3,12 +3,13 @@
  *  offline, and only the partner's answer moves a payment on. Words live in web/exchange (xc_). Acts: xc:<what>. */
 import { noticeHtml } from "./errorbox.js";
 import { xcUnit } from "./exchange.js";
+import { xpHtml } from "./xcpartner.js";
 import type { LiveExchange, XcOrder, XcQuote, XcRes, XcWay } from "./xclive.js";
 
 export const XV_TABS = ["send", "rates", "orders", "safe"] as const;
 export type XvTab = (typeof XV_TABS)[number];
-export interface XvState { tab: XvTab; side: "have" | "want"; amount: string; to: string; way: XcWay | ""; quote: string; why: boolean; payee: string; adding: boolean; name: string; account: string; msg: string; how: string; good: string; target: string; word: string; each: string; day: string; open: string; practice: boolean; ways: XcQuote[] }
-export const xvFresh = (to: string): XvState => ({ tab: "send", side: "have", amount: "", to, way: "", quote: "", why: false, payee: "", adding: false, name: "", account: "", msg: "", how: "", good: "", target: "", word: "", each: "", day: "", open: "", practice: false, ways: [] });
+export interface XvState { tab: XvTab; side: "have" | "want"; amount: string; to: string; way: XcWay | ""; quote: string; why: boolean; about: boolean; payee: string; adding: boolean; name: string; account: string; msg: string; how: string; good: string; target: string; word: string; each: string; day: string; open: string; practice: boolean; ways: XcQuote[] }
+export const xvFresh = (to: string): XvState => ({ tab: "send", side: "have", amount: "", to, way: "", quote: "", why: false, about: false, payee: "", adding: false, name: "", account: "", msg: "", how: "", good: "", target: "", word: "", each: "", day: "", open: "", practice: false, ways: [] });
 export interface XvLook {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; money: (n: number, cur: string) => string; clock: (s: number) => string; date: (s: number) => string;
   num: (n: string) => string; days: (n: number) => string; online: boolean; me: string; from: string; tos: readonly { cur: string; country: string }[]; decimals: (cur: string) => number; parse: (text: string, cur: string) => number | null; curName: (cur: string) => string; source: (name: string) => string;
@@ -24,6 +25,7 @@ const xvTold = (S: XvState, L: XvLook, field = ""): string => (S.msg ? noticeHtm
 export const xvUnit = (rate: readonly [number, number], from: string, to: string, L: Pick<XvLook, "decimals" | "num">): string => L.num(xcUnit(rate, L.decimals(from), L.decimals(to)));
 const xvLine = (L: XvLook, rate: readonly [number, number], a: string, b: string): string => `<bdi dir="ltr">1 ${L.esc(a)} = ${xvUnit(rate, a, b, L)} ${L.esc(b)}</bdi>`;
 
+const xvNeed = (P: LiveExchange["partners"][number], q: XcQuote): { least: number; most: number; cur: string } | null => { const n = P.needs(q.country, q.purpose); return n && { least: n.least, most: n.most, cur: q.from }; };
 export const xvQuote = (X: LiveExchange, S: XvState): XcQuote | undefined => X.quotes.find((q) => q.id === S.quote);
 function sendTab(X: LiveExchange, S: XvState, L: XvLook): string {
   const t = L.t, q = xvQuote(X, S), live = !!q && X.now() < q.until, own = X.payees.filter((p) => !p.stopped && p.currency === S.to), pick = own.find((p) => p.id === S.payee), cur = S.side === "have" ? L.from : S.to, out: string[] = [], closed = !S.practice && !X.partners.some((p) => X.open(p));
@@ -42,7 +44,7 @@ function sendTab(X: LiveExchange, S: XvState, L: XvLook): string {
       <p class="sub">${L.esc(t("xc_w_full"))}</p></section>
       <section class="xv-card"><h3>${L.esc(t("xc_who"))}</h3>${own.length ? `<div class="xv-list" role="radiogroup" aria-label="${L.esc(t("xc_who"))}" data-order="fixed" data-why="most_used">${own.map((p) => { const waits = X.now() < p.ready; return `<div class="xv-row"><button type="button" role="radio" class="ghost xv-pick" aria-checked="${S.payee === p.id}" data-act="xc:pick:${p.id}"${waits ? " disabled" : ""}><strong>${L.esc(p.own ? t("xc_own") : p.name)}</strong>${waits ? `<span class="sub">${L.esc(t("xc_wait", { name: p.name, time: `${L.date(p.ready)}, ${L.clock(p.ready)}` }))}</span>` : ""}</button>${waits ? xvBtn(L, `notme:${p.id}`, "xc_not_me") : ""}</div>`; }).join("")}</div>` : ""}
       ${S.adding ? `${xvField(L, "xvName", "name", t("ppl_at_name"), S.name, "Esi Owusu", "")}${xvField(L, "xvAcc", "account", t("xc_account"), S.account, "0123 4567 8901", `dir="ltr"`)}<div class="xv-two">${xvBtn(L, "save", "save", true, !L.online)}${xvBtn(L, "noadd", "cancel")}</div>` : xvBtn(L, "add", "xc_add")}</section>
-      <section class="xv-card"><p>${L.esc(t("xc_partner", { name: P.page.name }))}</p><p class="sub">${L.esc(t("xc_licence", { n: P.page.licence }))}${P.page.regulator ? ` · ${L.esc(P.page.regulator)}` : ""}</p><p class="sub">${L.esc(t("xc_kept"))}</p>
+      <section class="xv-card"><p>${L.esc(t("xc_partner", { name: P.page.name }))}</p>${S.about ? "" : `<p class="sub">${L.esc(t("xc_licence", { n: P.page.licence }))}${P.page.regulator ? ` · ${L.esc(P.page.regulator)}` : ""}</p><p class="sub">${L.esc(t("xc_kept"))}</p>`}<button type="button" class="xv-link" aria-expanded="${S.about}" data-act="xc:about">${L.esc(t("xp_about"))}</button>${S.about ? xpHtml(P.page, xvNeed(P, q), L) : ""}
       ${pick ? xvTwice(X, q, pick.id, pick.name, L) : ""}<button type="button" class="primary" data-act="xc:go"${pick && live && L.online ? "" : ` disabled data-why="${L.esc(!L.online ? t("fd_go_online") : !live ? t("xc_over") : t("xc_who"))}"`}>${L.esc(t("xc_send_now", { amount: L.money(q.amount, q.from) }))}</button></section>`);
   }
   return xvTold(S, L, S.adding ? "xvName" : "xvAmount") + out.join("");
@@ -86,7 +88,7 @@ export function xvAct(a: string, X: LiveExchange, S: XvState, L: XvLook): "go" |
   if (k === "side") Object.assign(S, { side: v === "want" ? "want" : "have", quote: "" });
   if (k === "practice") S.practice = true;
   if (k === "price") price(""); if (k === "way") price(v as XcWay);
-  if (k === "why") S.why = !S.why;
+  if (k === "why") S.why = !S.why; if (k === "about") S.about = !S.about;
   if (k === "pick") S.payee = v;
   if (k === "add") S.adding = true; if (k === "noadd") Object.assign(S, { adding: false, name: "", account: "" });
   if (k === "save") { const r = X.addPayee({ name: S.name, country, currency: S.to, details: S.account }, L.me); if (say(r, r.ok ? t("xc_wait", { name: S.name.trim(), time: `${L.date(X.payee(r.id!)!.ready)}, ${L.clock(X.payee(r.id!)!.ready)}` }) : "")) Object.assign(S, { adding: false, name: "", account: "" }); }

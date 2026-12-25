@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "ማጽደቆች",
   "of_page_xd_asks": "እንዲከፈልህ ጠይቅ",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "ወደ ውጭ አገር ክፈል",
   "of_page_xd_people": "ማን ሊከፈለው ይችላል",
   "of_page_xd_rules": "ገደቦች እና ሰዎች",
+  "xb_ask": "አሁን አዲስ ተመን የለም። እባክዎ መስኮቱ ላይ ይጠይቁ።",
+  "xb_b_alerts": "የእኔ የተመን ማሳወቂያዎች",
+  "xb_b_none": "ምንም ማሳወቂያ የለዎትም።",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "መልዕክቱ በዚህ ስልክ መልዕክቶች ውስጥ ይጠብቅዎታል።",
+  "xb_buy": "እንገዛለን",
+  "xb_changed": "በ{time} ተቀይሯል።",
+  "xb_in": "ዋጋዎች በ{cur}",
+  "xb_own": "እነዚህ የ{name} ተመኖች ናቸው፣ የLynkOmni አይደሉም።",
+  "xb_sell": "እንሸጣለን",
   "xc_account": "የሂሳብ ወይም የስልክ ቁጥር",
   "xc_add": "ሰው ያክሉ",
   "xc_alert": "1 {a} ይህን ያህል {b} ሲደርስ ንገረኝ",
@@ -246,6 +256,15 @@
   "xd_why_second": "ይህን ያዘጋጁት እርስዎ ነዎት፣ ስለዚህ ሌላ ሰው ያጸድቀዋል።",
   "xd_why_trust": "ገንዘብ የሚሄደው ባለቤቱ ለሚያምናቸው ሰዎች ብቻ ነው።",
   "xd_why_when": "ከዛሬ ጀምሮ የመነሻ ቀን እና ከዚያ በኋላ የማብቂያ ቀን ይስጡ።",
-  "xd_why_who": "ማን እንደሚቀበል ይምረጡ።"
+  "xd_why_who": "ማን እንደሚቀበል ይምረጡ።",
+  "xp_about": "ስለዚህ አጋር",
+  "xp_checked": "LynkOmni ፈቃዱን ያረጋግጣል። ጊዜው ካለፈ በኋላ በዚህ አጋር በኩል ምንም አይላክም።",
+  "xp_licence": "ፈቃድ",
+  "xp_money": "የእርስዎ ገንዘብ",
+  "xp_one": "በአንድ ክፍያ የሚቻለው መጠን",
+  "xp_until": "እስከ ድረስ የሚሠራ",
+  "xp_watch": "የሚቆጣጠረው",
+  "xp_wrong": "ችግር ከተፈጠረ",
+  "xp_wrong_how": "መጀመሪያ ለLynkSupport ይጻፉ። {name} ካልፈታው ለሚቆጣጠረው ተቋም አቤት ማለት ይችላሉ።"
  }
 }

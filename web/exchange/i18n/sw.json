@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Idhini",
   "of_page_xd_asks": "Omba ulipwe",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Lipa nje ya nchi",
   "of_page_xd_people": "Nani anaweza kulipwa",
   "of_page_xd_rules": "Mipaka na watu",
+  "xb_ask": "Hakuna viwango vipya kwa sasa. Tafadhali uliza kwenye kaunta.",
+  "xb_b_alerts": "Arifa zangu za viwango",
+  "xb_b_none": "Huna arifa.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Ujumbe unakungoja kwenye Ujumbe katika simu hii.",
+  "xb_buy": "Tunanunua",
+  "xb_changed": "Imebadilishwa saa {time}.",
+  "xb_in": "Bei kwa {cur}",
+  "xb_own": "Hivi ni viwango vya {name}, si vya LynkOmni.",
+  "xb_sell": "Tunauza",
   "xc_account": "Nambari ya akaunti au simu",
   "xc_add": "Ongeza mtu",
   "xc_alert": "Niambie 1 {a} ikifika kiasi hiki cha {b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "Wewe ndiye uliyeandaa, kwa hiyo mwingine anaidhinisha.",
   "xd_why_trust": "Pesa zinaenda tu kwa watu ambao mmiliki anawaamini.",
   "xd_why_when": "Toa siku ya kuanza kuanzia leo na siku ya kumaliza baada yake.",
-  "xd_why_who": "Chagua nani anapokea."
+  "xd_why_who": "Chagua nani anapokea.",
+  "xp_about": "Kuhusu mshirika huyu",
+  "xp_checked": "LynkOmni hukagua leseni. Ikiisha muda, hakuna kinachotumwa kupitia mshirika huyu.",
+  "xp_licence": "Leseni",
+  "xp_money": "Pesa zako",
+  "xp_one": "Kiasi kinachowezekana kwa malipo moja",
+  "xp_until": "Halali hadi",
+  "xp_watch": "Anasimamiwa na",
+  "xp_wrong": "Kitu kikienda vibaya",
+  "xp_wrong_how": "Andikia LynkSupport kwanza. Ikiwa {name} hatatatua, unaweza kulalamika kwa ofisi inayomsimamia."
  }
 }

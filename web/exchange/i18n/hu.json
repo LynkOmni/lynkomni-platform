@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Jóváhagyások",
   "of_page_xd_asks": "Fizetés kérése",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Fizetés külföldre",
   "of_page_xd_people": "Kinek lehet fizetni",
   "of_page_xd_rules": "Határok és személyek",
+  "xb_ask": "Most nincs friss árfolyam. Kérdezze meg a pultnál.",
+  "xb_b_alerts": "Árfolyam-értesítéseim",
+  "xb_b_none": "Nincs értesítése.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Az üzenet ezen a telefonon, az Üzenetek között várja.",
+  "xb_buy": "Veszünk",
+  "xb_changed": "Módosítva: {time}.",
+  "xb_in": "Árak: {cur}",
+  "xb_own": "Ezek a(z) {name} árfolyamai, nem a LynkOmni árfolyamai.",
+  "xb_sell": "Eladunk",
   "xc_account": "Számla- vagy telefonszám",
   "xc_add": "Személy hozzáadása",
   "xc_alert": "Szóljon, ha 1 {a} eléri ennyi {b} értékét",
@@ -246,6 +256,15 @@
   "xd_why_second": "Ezt Ön készítette elő, ezért más hagyja jóvá.",
   "xd_why_trust": "Pénz csak olyan személyekhez megy, akikben a tulajdonos megbízik.",
   "xd_why_when": "Adjon meg mai vagy későbbi kezdőnapot és utána egy zárónapot.",
-  "xd_why_who": "Válassza ki a címzettet."
+  "xd_why_who": "Válassza ki a címzettet.",
+  "xp_about": "Erről a partnerről",
+  "xp_checked": "A LynkOmni ellenőrzi az engedélyt. Ha lejárt, ezen a partneren keresztül semmit sem küldünk.",
+  "xp_licence": "Engedély",
+  "xp_money": "Az Ön pénze",
+  "xp_one": "Egy fizetés lehetséges összege",
+  "xp_until": "Érvényes eddig",
+  "xp_watch": "Felügyeli",
+  "xp_wrong": "Ha valami rosszul megy",
+  "xp_wrong_how": "Először a LynkSupportnak írjon. Ha a(z) {name} nem oldja meg, panaszt tehet a felügyeleti szervnél."
  }
 }

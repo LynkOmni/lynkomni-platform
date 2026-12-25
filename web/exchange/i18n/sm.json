@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Faʻamaoniga",
   "of_page_xd_asks": "Talosaga e totogi mai",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Totogi i fafo",
   "of_page_xd_people": "O ai e mafai ona totogi",
   "of_page_xd_rules": "Tapulaʻa ma tagata",
+  "xb_ask": "E leai ni tau fou i le taimi nei. Faʻamolemole fesili i le laulau.",
+  "xb_b_alerts": "Aʻu faʻaaliga o tau",
+  "xb_b_none": "E leai ni au faʻaaliga.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "O loʻo faʻatali le faʻaaliga i Feʻau i lenei telefoni.",
+  "xb_buy": "Matou te faʻatau mai",
+  "xb_changed": "Na suia i le {time}.",
+  "xb_in": "Tau i le {cur}",
+  "xb_own": "O tau nei a {name}, ae lē o ni a LynkOmni.",
+  "xb_sell": "Matou te faʻatau atu",
   "xc_account": "Numera o le teugatupe po o le telefoni",
   "xc_add": "Faʻaopoopo se tagata",
   "xc_alert": "Taʻu mai pe a oʻo le 1 {a} i lenei aofaʻi o {b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "Na e saunia lenei mea, o lea e faʻamaonia ai e se isi.",
   "xd_why_trust": "E alu le tupe na o tagata e talitonu i ai lē e ana.",
   "xd_why_when": "Tuʻu mai se aso amata mai le asō ma se aso faʻaiʻu mulimuli ane.",
-  "xd_why_who": "Filifili po o ai e mauaina."
+  "xd_why_who": "Filifili po o ai e mauaina.",
+  "xp_about": "E uiga i lenei paʻaga",
+  "xp_checked": "E siaki e LynkOmni le laisene. A maeʻa, e leai se mea e lafo e ala i lenei paʻaga.",
+  "xp_licence": "Laisene",
+  "xp_money": "Au tupe",
+  "xp_one": "Aofaʻi e mafai i le totogi e tasi",
+  "xp_until": "E aoga seʻia oʻo i le",
+  "xp_watch": "Vaʻaia e",
+  "xp_wrong": "Afai e tupu se faʻafitauli",
+  "xp_wrong_how": "Tusi muamua i le LynkSupport. Afai e lē foia e {name}, e mafai ona e faʻasea i le ofisa o loʻo vaʻaia o ia."
  }
 }

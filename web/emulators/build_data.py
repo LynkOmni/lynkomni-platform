@@ -32,7 +32,7 @@ def uses_shell(emulator):
 
 # Word folders a page carries when it uses the module anywhere, even through another shared part (the footer and the
 # shell use ts/src/names.ts): every Lynk name a page shows must carry its plain word (catalog/names.v1.json).
-DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")), ("savedposts", os.path.join("web", "blog")), ("marketview", os.path.join("web", "market")), ("mapview", os.path.join("web", "map")), ("mapphone", os.path.join("web", "map")), ("hwview", os.path.join("web", "hardware")), ("gateview", os.path.join("web", "gate")), ("gatepass", os.path.join("web", "gate")), ("gatephone", os.path.join("web", "gate")), ("xcphone", os.path.join("web", "exchange")))
+DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")), ("savedposts", os.path.join("web", "blog")), ("marketview", os.path.join("web", "market")), ("mapview", os.path.join("web", "map")), ("mapphone", os.path.join("web", "map")), ("hwview", os.path.join("web", "hardware")), ("gateview", os.path.join("web", "gate")), ("gatepass", os.path.join("web", "gate")), ("gatephone", os.path.join("web", "gate")), ("xcphone", os.path.join("web", "exchange")), ("exchangephone", os.path.join("web", "exchange")), ("xcboard", os.path.join("web", "exchange")))
 
 
 def imported_modules(emulator):
@@ -243,6 +243,8 @@ def language_packs(emulator):
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder.endswith(os.path.join("web", "exchange")):   # a person's phone and the business's pages each carry only their own words
             keep = imported_literals(emulator)
+            if imports_part(emulator, "xcphone.ts"):          # the phone builds some names as it draws (its tabs, "I pay" or "must arrive"), so it carries all of its own
+                keep |= {k for k in shared.get("en", {}).get("texts", {}) if k.startswith(("xc_", "xp_"))}
             if emulator in LATE_EXCHANGE:
                 import re
                 with open(os.path.join(ROOT, "ts", "src", "xcdesk.ts"), encoding="utf-8") as f:

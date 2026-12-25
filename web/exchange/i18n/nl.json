@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Goedkeuringen",
   "of_page_xd_asks": "Om betaling vragen",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Betalen naar het buitenland",
   "of_page_xd_people": "Wie betaald kan worden",
   "of_page_xd_rules": "Limieten en mensen",
+  "xb_ask": "Er zijn nu geen recente koersen. Vraag het aan de balie.",
+  "xb_b_alerts": "Mijn koersmeldingen",
+  "xb_b_none": "Je hebt geen meldingen.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Het bericht wacht op je bij Berichten op deze telefoon.",
+  "xb_buy": "Wij kopen",
+  "xb_changed": "Gewijzigd om {time}.",
+  "xb_in": "Prijzen in {cur}",
+  "xb_own": "Dit zijn de koersen van {name}, niet van LynkOmni.",
+  "xb_sell": "Wij verkopen",
   "xc_account": "Rekening- of telefoonnummer",
   "xc_add": "Persoon toevoegen",
   "xc_alert": "Laat het me weten als 1 {a} zoveel {b} bereikt",
@@ -246,6 +256,15 @@
   "xd_why_second": "U hebt dit klaargezet, dus iemand anders keurt het goed.",
   "xd_why_trust": "Geld gaat alleen naar mensen die de eigenaar vertrouwt.",
   "xd_why_when": "Geef een begindag vanaf vandaag en een einddag erna.",
-  "xd_why_who": "Kies wie het ontvangt."
+  "xd_why_who": "Kies wie het ontvangt.",
+  "xp_about": "Over deze partner",
+  "xp_checked": "LynkOmni controleert de vergunning. Is die verlopen, dan wordt er niets meer via deze partner verstuurd.",
+  "xp_licence": "Vergunning",
+  "xp_money": "Je geld",
+  "xp_one": "Mogelijk bedrag per betaling",
+  "xp_until": "Geldig tot",
+  "xp_watch": "Onder toezicht van",
+  "xp_wrong": "Als er iets misgaat",
+  "xp_wrong_how": "Schrijf eerst naar LynkSupport. Als {name} het niet oplost, kun je een klacht indienen bij de toezichthouder."
  }
 }

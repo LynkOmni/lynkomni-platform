@@ -1,10 +1,12 @@
 /** LynkExchange's price and book-value rules (EXCHANGE UPDATE, master blueprint 65; section 4 step E4b): the TypeScript port of
  *  core/exchange.py, checked against contract/vectors/exchange.v1.json. The locked levels and tier parts travel in
  *  ts/src/exchange.generated.ts (python3 tools/exchange_vectors.py). Whole numbers only: a rate is a fraction, never a decimal. */
-import { roundDiv } from "./books.js";
 
 export type Levels = readonly (readonly [number, number])[];
 const xbig = (n: number): bigint => BigInt(n);
+/** a times b over d, rounded once, half up (the rule of ts/src/books.ts roundDiv; the shared vectors check it). Its own line, so a wall
+ *  screen or a basic phone that only shows rates never has to carry the accounting rules. */
+const xcDiv = (a: number, b: number, d: number): number => Number((2n * xbig(a) * xbig(b) + xbig(d)) / (2n * xbig(d)));
 const xcWhole = (...v: unknown[]): boolean => v.every((x) => typeof x === "number" && Number.isInteger(x));
 
 export function levelBps(levels: Levels, volume: number): number {
@@ -18,19 +20,19 @@ export const partBps = (tierBps: number, levels: Levels, volume: number): number
 export function quote(amount: number, rateNum: number, rateDen: number, part: number): { part: number; to_amount: number } {
   if (!xcWhole(amount, rateNum, rateDen, part)) throw new Error("whole numbers only");
   if (amount <= 0 || rateNum <= 0 || rateDen <= 0 || !(part >= 0 && part < 10000)) throw new Error("an amount and a rate are more than nothing, and a part is below 100%");
-  const fee = roundDiv(amount * part, 10000);
+  const fee = xcDiv(amount, part, 10000);
   return { part: fee, to_amount: Number((xbig(amount - fee) * xbig(rateNum)) / xbig(rateDen)) };
 }
 
 export function aboveMidBps(amount: number, toAmount: number, midNum: number, midDen: number): number {
   const atMid = Number((xbig(amount) * xbig(midNum)) / xbig(midDen));
   if (atMid <= 0) throw new Error("the mid-market rate gives nothing for this amount");
-  return Math.max(0, roundDiv((atMid - toAmount) * 10000, atMid));
+  return Math.max(0, xcDiv(atMid - toAmount, 10000, atMid));
 }
 
 export function costOut(held: number, heldCost: number, spent: number): number {
   if (!(spent > 0 && spent <= held)) throw new Error("spend more than nothing and at most what is held");
-  return spent === held ? heldCost : roundDiv(heldCost * spent, held);
+  return spent === held ? heldCost : xcDiv(heldCost, spent, held);
 }
 
 export type XcRate = readonly [num: number, den: number];
@@ -39,7 +41,7 @@ export type XcRate = readonly [num: number, den: number];
 export function xcArrives(amount: number, fee: number, rateNum: number, rateDen: number, part: number): number {
   if (!xcWhole(amount, fee, rateNum, rateDen, part)) throw new Error("whole numbers only");
   if (amount <= 0 || fee < 0 || rateNum <= 0 || rateDen <= 0 || !(part >= 0 && part <= 1000)) throw new Error("an amount and a rate are more than nothing, a fee is never negative and a part is at most 10%");
-  return Number((xbig(Math.max(0, amount - roundDiv(amount * part, 10000) - fee)) * xbig(rateNum)) / xbig(rateDen));
+  return Number((xbig(Math.max(0, amount - xcDiv(amount, part, 10000) - fee)) * xbig(rateNum)) / xbig(rateDen));
 }
 /** The least a person pays so that at least `want` arrives, the way's fee and LynkOmni's part included. */
 export function xcNeed(want: number, fee: number, rateNum: number, rateDen: number, part: number): number {
@@ -49,7 +51,7 @@ export function xcNeed(want: number, fee: number, rateNum: number, rateDen: numb
 }
 /** What the full price is made of, in the to currency: at_mid = arrives + part + way + partner, exactly. */
 export function xcWhy(amount: number, fee: number, rate: XcRate, mid: XcRate, part: number): { at_mid: number; arrives: number; part: number; way: number; partner: number } {
-  const arrives = xcArrives(amount, fee, rate[0], rate[1], part), at = (n: number): number => Number((xbig(n) * xbig(mid[0])) / xbig(mid[1])), at_mid = at(amount), ours = at(roundDiv(amount * part, 10000)), way = at(fee);
+  const arrives = xcArrives(amount, fee, rate[0], rate[1], part), at = (n: number): number => Number((xbig(n) * xbig(mid[0])) / xbig(mid[1])), at_mid = at(amount), ours = at(xcDiv(amount, part, 10000)), way = at(fee);
   return { at_mid, arrives, part: ours, way, partner: at_mid - arrives - ours - way };
 }
 /** A rate worked out through a common currency, as the shortest fraction. */

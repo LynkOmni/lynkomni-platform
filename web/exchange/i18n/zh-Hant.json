@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "核准",
   "of_page_xd_asks": "請求付款",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "向境外付款",
   "of_page_xd_people": "可以付款給誰",
   "of_page_xd_rules": "限額與人員",
+  "xb_ask": "目前沒有最新匯率，請到櫃檯詢問。",
+  "xb_b_alerts": "我的匯率提醒",
+  "xb_b_none": "您沒有提醒。",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "訊息會在這支手機的「訊息」裡等您。",
+  "xb_buy": "買入",
+  "xb_changed": "更新於 {time}。",
+  "xb_in": "價格以 {cur} 計",
+  "xb_own": "這是 {name} 的匯率，不是 LynkOmni 的匯率。",
+  "xb_sell": "賣出",
   "xc_account": "帳號或電話號碼",
   "xc_add": "新增人員",
   "xc_alert": "當 1 {a} 達到這麼多 {b} 時告訴我",
@@ -246,6 +256,15 @@
   "xd_why_second": "這是您準備的，因此由其他人核准。",
   "xd_why_trust": "款項只匯給擁有者信任的人。",
   "xd_why_when": "請填寫從今天起的開始日期，以及之後的結束日期。",
-  "xd_why_who": "請選擇收款人。"
+  "xd_why_who": "請選擇收款人。",
+  "xp_about": "關於此合作夥伴",
+  "xp_checked": "LynkOmni 會查核執照。執照到期後，不再透過此合作夥伴匯款。",
+  "xp_licence": "執照",
+  "xp_money": "您的資金",
+  "xp_one": "每筆可付金額",
+  "xp_until": "有效期至",
+  "xp_watch": "監管機構",
+  "xp_wrong": "如果出了問題",
+  "xp_wrong_how": "請先寫信給 LynkSupport。如果 {name} 沒有解決，您可以向監管它的機構投訴。"
  }
 }

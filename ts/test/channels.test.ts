@@ -87,3 +87,9 @@ test("LynkGate on a basic phone gives the same pages as the Python reference: a 
   for (const steps of G.sessions) { let s = gbStart(); assert.deepEqual(gbPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends, action] = gbStep(s, w.input, ctx); s = n; assert.deepEqual(gbPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); assert.deepEqual(action, w.action); } }
   (["open", "visitor", "balance"] as const).forEach((x, i) => assert.deepEqual(gbPage({ ...gbStart(), screen: x }, { ...ctx, opened: false, code: null, balance: null }), G.refused[i]));
 });
+
+test("LynkExchange on a basic phone gives the same pages as the Python reference: rates and alerts, never a payment", async () => {
+  const { xqStart, xqPage, xqStep } = await import("../src/exchangephone.js"), E = V.exchange, ctx = { ...E.ctx, rate: (c: string) => E.rates[c] ?? null, number: (x: string) => /^\d+(\.\d*)?$/.test(x) && Number(x) > 0 };
+  for (const steps of E.sessions) { let s = xqStart(); assert.deepEqual(xqPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends, action] = xqStep(s, w.input, ctx); s = n; assert.deepEqual(xqPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); assert.deepEqual(action, w.action); } }
+  assert.deepEqual(xqPage(xqStep(xqStart(), "2", { ...ctx, full: true })[0], ctx), E.full); assert.deepEqual(xqPage({ ...xqStart(), screen: "alerts" }, { ...ctx, alerts: [] }), E.no_alerts);
+});

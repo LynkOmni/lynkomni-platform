@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Godkjenninger",
   "of_page_xd_asks": "Be om betaling",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Betal til utlandet",
   "of_page_xd_people": "Hvem som kan få betalt",
   "of_page_xd_rules": "Grenser og personer",
+  "xb_ask": "Det finnes ingen ferske kurser nå. Spør i skranken.",
+  "xb_b_alerts": "Mine kursvarsler",
+  "xb_b_none": "Du har ingen varsler.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Meldingen venter under Meldinger på denne telefonen.",
+  "xb_buy": "Vi kjøper",
+  "xb_changed": "Endret {time}.",
+  "xb_in": "Priser i {cur}",
+  "xb_own": "Dette er kursene til {name}, ikke til LynkOmni.",
+  "xb_sell": "Vi selger",
   "xc_account": "Konto- eller telefonnummer",
   "xc_add": "Legg til en person",
   "xc_alert": "Si fra når 1 {a} når så mange {b}",
@@ -246,6 +256,15 @@
   "xd_why_second": "Du klargjorde dette, så noen andre godkjenner.",
   "xd_why_trust": "Penger går bare til personer eieren stoler på.",
   "xd_why_when": "Oppgi en startdag fra i dag og en sluttdag etter den.",
-  "xd_why_who": "Velg hvem som får pengene."
+  "xd_why_who": "Velg hvem som får pengene.",
+  "xp_about": "Om denne partneren",
+  "xp_checked": "LynkOmni kontrollerer tillatelsen. Når den er utløpt, sendes ingenting gjennom denne partneren.",
+  "xp_licence": "Lisens",
+  "xp_money": "Pengene dine",
+  "xp_one": "Mulig beløp per betaling",
+  "xp_until": "Gyldig til",
+  "xp_watch": "Under tilsyn av",
+  "xp_wrong": "Hvis noe går galt",
+  "xp_wrong_how": "Skriv først til LynkSupport. Hvis {name} ikke løser det, kan du klage til tilsynsmyndigheten."
  }
 }

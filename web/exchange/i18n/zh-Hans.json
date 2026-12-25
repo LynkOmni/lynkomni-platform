@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "审批",
   "of_page_xd_asks": "请求付款",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "向境外付款",
   "of_page_xd_people": "可以付款给谁",
   "of_page_xd_rules": "限额与人员",
+  "xb_ask": "目前没有最新汇率，请到柜台询问。",
+  "xb_b_alerts": "我的汇率提醒",
+  "xb_b_none": "您没有提醒。",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "消息会在这部手机的“消息”里等您。",
+  "xb_buy": "买入",
+  "xb_changed": "更新于 {time}。",
+  "xb_in": "价格以 {cur} 计",
+  "xb_own": "这是 {name} 的汇率，不是 LynkOmni 的汇率。",
+  "xb_sell": "卖出",
   "xc_account": "账号或电话号码",
   "xc_add": "添加人员",
   "xc_alert": "当 1 {a} 达到这么多 {b} 时告诉我",
@@ -246,6 +256,15 @@
   "xd_why_second": "这是您准备的，因此由其他人批准。",
   "xd_why_trust": "款项只汇给所有者信任的人。",
   "xd_why_when": "请填写从今天起的开始日期，以及之后的结束日期。",
-  "xd_why_who": "请选择收款人。"
+  "xd_why_who": "请选择收款人。",
+  "xp_about": "关于此合作方",
+  "xp_checked": "LynkOmni 会核查牌照。牌照到期后，不再通过此合作方汇款。",
+  "xp_licence": "执照",
+  "xp_money": "您的资金",
+  "xp_one": "每笔可付金额",
+  "xp_until": "有效期至",
+  "xp_watch": "监管机构",
+  "xp_wrong": "如果出了问题",
+  "xp_wrong_how": "请先写信给 LynkSupport。如果 {name} 没有解决，您可以向监管它的机构投诉。"
  }
 }

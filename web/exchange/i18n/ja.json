@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "承認",
   "of_page_xd_asks": "支払いを依頼",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "海外へ支払う",
   "of_page_xd_people": "支払える相手",
   "of_page_xd_rules": "上限とメンバー",
+  "xb_ask": "今は新しいレートがありません。窓口でお尋ねください。",
+  "xb_b_alerts": "レートのお知らせ",
+  "xb_b_none": "お知らせの設定はありません。",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "お知らせは、この電話の「メッセージ」に届いています。",
+  "xb_buy": "買います",
+  "xb_changed": "{time} に変更。",
+  "xb_in": "価格は {cur} です",
+  "xb_own": "これは {name} のレートで、LynkOmni のレートではありません。",
+  "xb_sell": "売ります",
   "xc_account": "口座番号または電話番号",
   "xc_add": "人を追加",
   "xc_alert": "1 {a} がこの {b} に達したら知らせる",
@@ -246,6 +256,15 @@
   "xd_why_second": "あなたが準備したため、別の人が承認します。",
   "xd_why_trust": "お金はオーナーが信頼する人にだけ送られます。",
   "xd_why_when": "開始日は今日以降、終了日はその後にしてください。",
-  "xd_why_who": "受け取る人を選んでください。"
+  "xd_why_who": "受け取る人を選んでください。",
+  "xp_about": "このパートナーについて",
+  "xp_checked": "LynkOmni が免許を確認します。期限が切れたら、このパートナーでは何も送られません。",
+  "xp_licence": "免許",
+  "xp_money": "お客様のお金",
+  "xp_one": "1回に支払える金額",
+  "xp_until": "有効期限",
+  "xp_watch": "監督機関",
+  "xp_wrong": "問題が起きたら",
+  "xp_wrong_how": "まず LynkSupport にご連絡ください。{name} が解決しない場合は、監督機関に申し立てることができます。"
  }
 }

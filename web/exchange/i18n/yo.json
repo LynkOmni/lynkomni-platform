@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "c668d2ba38bf7fef2b62dd0b553b9e84c242ebe31f76eab46288054b52620641",
+ "source_sha256": "c66f3555c894a85c66976ba5199b9cf63de9936e38c4bad78389a6ea5bd8e153",
  "texts": {
   "of_page_xd_approve": "Ìfọwọ́sí",
   "of_page_xd_asks": "Béèrè fún ìsanwó",
@@ -14,6 +14,16 @@
   "of_page_xd_pay": "Sanwó sí òkè òkun",
   "of_page_xd_people": "Ẹni tí a lè sanwó fún",
   "of_page_xd_rules": "Àwọn òpin àti ènìyàn",
+  "xb_ask": "Kò sí ìwọ̀n tuntun báyìí. Jọ̀wọ́ béèrè ní káńtà.",
+  "xb_b_alerts": "Ìkìlọ̀ ìwọ̀n mi",
+  "xb_b_none": "O kò ní ìkìlọ̀ kankan.",
+  "xb_b_rate": "{a} 1 = {b} {n}",
+  "xb_b_where": "Ìfiránṣẹ́ náà ń dúró dè ọ́ nínú Àwọn ìfiránṣẹ́ lórí fóònù yìí.",
+  "xb_buy": "A ń rà",
+  "xb_changed": "Ó yí padà ní {time}.",
+  "xb_in": "Iye owó ní {cur}",
+  "xb_own": "Ìwọ̀n {name} nìyí, kì í ṣe ti LynkOmni.",
+  "xb_sell": "A ń tà",
   "xc_account": "Nọ́mbà àkáǹtì tàbí fóònù",
   "xc_add": "Fi ènìyàn kún un",
   "xc_alert": "Sọ fún mi nígbà tí 1 {a} bá dé iye {b} yìí",
@@ -246,6 +256,15 @@
   "xd_why_second": "Ìwọ lo múra èyí, nítorí náà ẹlòmíràn ló ń fọwọ́ sí i.",
   "xd_why_trust": "Owó ń lọ sọ́dọ̀ àwọn tí oní-nǹkan gbẹ́kẹ̀ lé nìkan.",
   "xd_why_when": "Fún wa ní ọjọ́ ìbẹ̀rẹ̀ láti òní àti ọjọ́ ìparí lẹ́yìn rẹ̀.",
-  "xd_why_who": "Yan ẹni tí yóò gbà á."
+  "xd_why_who": "Yan ẹni tí yóò gbà á.",
+  "xp_about": "Nípa alábàáṣiṣẹ́ yìí",
+  "xp_checked": "LynkOmni ń yẹ ìwé àṣẹ wò. Tó bá ti parí, a kì í fi ohunkóhun ránṣẹ́ nípasẹ̀ alábàáṣiṣẹ́ yìí.",
+  "xp_licence": "Ìwé àṣẹ",
+  "xp_money": "Owó rẹ",
+  "xp_one": "Iye tó ṣeé san lẹ́ẹ̀kan",
+  "xp_until": "Ó wúlò títí",
+  "xp_watch": "Ẹni tó ń ṣàbójútó rẹ̀",
+  "xp_wrong": "Bí nǹkan bá ṣẹlẹ̀",
+  "xp_wrong_how": "Kọ́kọ́ kọ̀wé sí LynkSupport. Bí {name} kò bá yanjú rẹ̀, o lè fẹjọ́ sùn sí iléeṣẹ́ tó ń ṣàbójútó rẹ̀."
  }
 }
