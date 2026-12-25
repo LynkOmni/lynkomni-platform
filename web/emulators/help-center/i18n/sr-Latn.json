@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "fb57c7c84e8ba4f68168c5d99bd20824cdd69862f17e88a74f0fe2b580d67006",
+ "source_sha256": "00ab9bac701bbd5dd8c650eadeb914b3625ea52a5c7aa5e80105beecf1c80e31",
  "texts": {
   "ah_a": "Sam: samo sitnice koje ničemu ne štete.",
   "ah_b": "Nakon što pritisnete {confirm}: promene u vašem radu.",
@@ -96,6 +96,9 @@
   "hp_a_names_b1": "Pretraga radi sa oba. U svom nalogu možete izabrati da prvo vidite obične reči.",
   "hp_a_names_s": "Svaki naziv Lynk prikazuje se uz običnu reč koja kaže čemu služi.",
   "hp_a_names_t": "Šta znače nazivi Lynk?",
+  "hp_a_notify_none_b1": "Ovaj pregledač ne može da prikazuje obaveštenja. LynkOmni koristi zvonce, imejl, broj na kartici i zvuk dok je stranica otvorena.",
+  "hp_a_notify_none_s": "Ništa nije stiglo? Pogledajte u podešavanjima uređaja obaveštenja, režim fokusa i štednju baterije.",
+  "hp_a_notify_none_t": "Da li obaveštenja stižu na ovaj uređaj?",
   "hp_a_offline_b1": "Prodaja se nikad ne blokira, a gotovina se uvek prima tamo gde se plaća lično. Elektronsko plaćanje važi tek kada ga pružalac potvrdi.",
   "hp_a_offline_s": "Da. Prodaje se bezbedno čuvaju na uređaju i šalju čim se veza vrati.",
   "hp_a_offline_t": "Mogu li da nastavim da prodajem bez interneta?",
@@ -114,6 +117,9 @@
   "hp_a_safer_betting_b1": "Klađenje nije način da zaradite novac ili vratite dug. Nikada se ne kladite da biste povratili izgubljeno. Klađenje je samo za punoletne. Zamolite kladionicu da vam postavi ograničenje ili da vam na neko vreme zabrani klađenje.",
   "hp_a_safer_betting_s": "Pre početka odlučite koliko novca i vremena možete da izgubite i stanite kada to dostignete.",
   "hp_a_safer_betting_t": "Kako da držim klađenje pod kontrolom?",
+  "hp_a_sounds_choose_b1": "Kada je LynkOmni zatvoren, pregledač pušta standardni zvuk uređaja. Vaš sopstveni zvuk svira dok je LynkOmni otvoren.",
+  "hp_a_sounds_choose_s": "LynkOmni koristi zvukove ovog uređaja. Izaberite zvuk za svaku grupu i promenite ga kako želite. Vaši zvukovi ostaju na ovom uređaju.",
+  "hp_a_sounds_choose_t": "Izaberite svoje zvukove",
   "hp_a_staff_pin_b1": "Vlasnik ili menadžer ga ponovo postavlja na uređaju. Niko ne postavlja ponovo svoj sopstveni.",
   "hp_a_staff_pin_s": "Posle nekoliko pogrešnih pokušaja PIN osoblja čeka, a zatim se zaključava. Sa uređaja se nikad ništa ne briše.",
   "hp_a_staff_pin_t": "PIN osoblja je zaključan. Šta sada?",
@@ -229,12 +235,6 @@
   "hp_thanks": "Hvala. Vaš odgovor je ubrojan jednom.",
   "hp_why": "Šta nije bilo u redu?",
   "hp_yes": "Da",
-  "title": "Stranica pomoći",
-  "hp_a_notify_none_b1": "Ovaj pregledač ne može da prikazuje obaveštenja. LynkOmni koristi zvonce, imejl, broj na kartici i zvuk dok je stranica otvorena.",
-  "hp_a_notify_none_s": "Ništa nije stiglo? Pogledajte u podešavanjima uređaja obaveštenja, režim fokusa i štednju baterije.",
-  "hp_a_notify_none_t": "Da li obaveštenja stižu na ovaj uređaj?",
-  "hp_a_sounds_choose_b1": "Kada je LynkOmni zatvoren, pregledač pušta standardni zvuk uređaja. Vaš sopstveni zvuk svira dok je LynkOmni otvoren.",
-  "hp_a_sounds_choose_s": "LynkOmni koristi zvukove ovog uređaja. Izaberite zvuk za svaku grupu i promenite ga kako želite. Vaši zvukovi ostaju na ovom uređaju.",
-  "hp_a_sounds_choose_t": "Izaberite svoje zvukove"
+  "title": "Stranica pomoći"
  }
 }

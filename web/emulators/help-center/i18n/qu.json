@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "fb57c7c84e8ba4f68168c5d99bd20824cdd69862f17e88a74f0fe2b580d67006",
+ "source_sha256": "00ab9bac701bbd5dd8c650eadeb914b3625ea52a5c7aa5e80105beecf1c80e31",
  "texts": {
   "ah_a": "Kikillanmanta: huch’uy ruwaykunallata, mana imatapas dañaqta.",
   "ah_b": "{confirm} ñit’isqaykimanta: llamk’ayniykipi tikraykuna.",
@@ -96,6 +96,9 @@
   "hp_a_names_b1": "Maskayqa iskayninwan llamk'an. Cuentaykipi akllawaq ñawpaqta mana sasa simikunata rikunaykipaq.",
   "hp_a_names_s": "Sapa Lynk suti rikuchikun imatachus ruwan chayta niq mana sasa simiwan.",
   "hp_a_names_t": "¿Imatataq ninku Lynk sutikuna?",
+  "hp_a_notify_none_b1": "Kay navegador mana willaykunata rikuchiyta atinchu. LynkOmni campanata, correota, p'anqa patapi yupayta, p'anqa kichasqa kaptin uyariytapas llamk'achin.",
+  "hp_a_notify_none_s": "Mana imapas hamurqanchu? Dispositivop allichayninkunapi willaykunata, yuyay huñuy modota, bateria waqaychaytapas qhaway.",
+  "hp_a_notify_none_t": "Willaykuna kay dispositivoman chayamunchu?",
   "hp_a_offline_b1": "Rantikuyqa manam hayk'appas hark'asqachu, uyapura qullqi chaskinapitaq efectivoqa chaskisqapunim. Electronico pagoqa quq empresa takyachiptillanmi yupakun.",
   "hp_a_offline_s": "Arí. Rantikusqakuna antakipi allinta waqaychakun, tinkiy kutimuptin hinataq apachikun.",
   "hp_a_offline_t": "¿Mana internetwan rantikuyta atiymanraqchu?",
@@ -114,6 +117,9 @@
   "hp_a_safer_betting_b1": "Apuestaqa manam qullqi maskanapaqchu, manataqmi manu kutichinapaqchu. Ama hayk'aqpas chinkachisqaykita kutichinaykipaq apuestaychu. Apuestaqa kuraq runakunallapaqmi. Apuesta wasita mañakuy limiteta churasunaykipaq utaq huk tiempopaq hark'asunaykipaq.",
   "hp_a_safer_betting_s": "Manaraq qallarispa akllay hayka qullqita, hayka pachatapas chinkachiyta atisqaykita, chayman chayaspataq sayay.",
   "hp_a_safer_betting_t": "Imaynatam apuestata kamachisaq?",
+  "hp_a_sounds_choose_b1": "LynkOmni wisq'asqa kaptin, navegador dispositivop kikin uyariyninta uyarichin. LynkOmni kichasqa kaptin, kikiykip uyariyniyki uyarikun.",
+  "hp_a_sounds_choose_s": "LynkOmni kay dispositivop uyariyninkunata llamk'achin. Sapa huñupaq huk uyariyta akllay, munasqaykiman hina t'ikray. Uyariyniykikuna kay dispositivopi qhipanku.",
+  "hp_a_sounds_choose_t": "Uyariykunaykita akllay",
   "hp_a_staff_pin_b1": "Dueño utaq huk gerente antakipi musuqmanta churan. Manam pipas kikinpatachu musuqmanta churan.",
   "hp_a_staff_pin_s": "Achka pantasqa kutikuna qhipata, llamk'aqpa PINnin suyan, chaymantataq wichq'akun. Antakimantaqa manam hayk'appas imapas pichakunchu.",
   "hp_a_staff_pin_t": "Huk llamk'aqpa PINnin wichq'asqa. ¿Kunanri?",
@@ -229,12 +235,6 @@
   "hp_thanks": "Añay. Kutichiyniyki huk kutilla yupasqa karqan.",
   "hp_why": "¿Imataq mana allinchu karqan?",
   "hp_yes": "Arí",
-  "title": "Yanapay p'anqa",
-  "hp_a_notify_none_b1": "Kay navegador mana willaykunata rikuchiyta atinchu. LynkOmni campanata, correota, p'anqa patapi yupayta, p'anqa kichasqa kaptin uyariytapas llamk'achin.",
-  "hp_a_notify_none_s": "Mana imapas hamurqanchu? Dispositivop allichayninkunapi willaykunata, yuyay huñuy modota, bateria waqaychaytapas qhaway.",
-  "hp_a_notify_none_t": "Willaykuna kay dispositivoman chayamunchu?",
-  "hp_a_sounds_choose_b1": "LynkOmni wisq'asqa kaptin, navegador dispositivop kikin uyariyninta uyarichin. LynkOmni kichasqa kaptin, kikiykip uyariyniyki uyarikun.",
-  "hp_a_sounds_choose_s": "LynkOmni kay dispositivop uyariyninkunata llamk'achin. Sapa huñupaq huk uyariyta akllay, munasqaykiman hina t'ikray. Uyariyniykikuna kay dispositivopi qhipanku.",
-  "hp_a_sounds_choose_t": "Uyariykunaykita akllay"
+  "title": "Yanapay p'anqa"
  }
 }

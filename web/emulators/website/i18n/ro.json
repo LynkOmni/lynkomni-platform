@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
+ "source_sha256": "7d53c71c5c25bb871fae267ae28d0c8b3f66db6481a52349d527f57d7da7e140",
  "texts": {
   "seo_desc_www-about": "LynkOmni vă ajută să vă conduceți afacerea, banii și viața, totul dintr-o singură aplicație, online sau offline. Creat de CruxOmni Group.",
   "seo_desc_www-about-facts": "Fiecare cifră de pe această pagină provine din propriile noastre registre. Puteți cita această pagină.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Ștergeți setările mele",
   "ws_ck_clear_keeps": "Conectarea, textul netrimis și înregistrările care așteaptă să fie trimise rămân.",
   "ws_ck_cleared": "Setări șterse pe acest dispozitiv: {n}.",
+  "ws_ck_coming": "Ce urmează în curând, ca să sune fără internet",
   "ws_ck_device_only": "Doar pe acest dispozitiv",
   "ws_ck_draft": "Păstrează ce ați scris și nu ați trimis încă",
   "ws_ck_easy_reading": "Dacă ajutorul apare câte o propoziție pe rând",
@@ -356,6 +357,7 @@
   "ws_ck_never_third_party_cookies": "Niciun cookie de la alte companii",
   "ws_ck_never_tracking_pixels": "Niciun pixel de urmărire",
   "ws_ck_none_optional": "LynkOmni nu păstrează nimic opțional azi.",
+  "ws_ck_notice_choices": "Cât poate ajunge la dvs., orele de liniște și răspunsurile Nu acum",
   "ws_ck_place_cache": "Fișierele aplicației",
   "ws_ck_place_cookie": "Un mic cookie",
   "ws_ck_place_indexed_db": "Bază de date offline",
@@ -365,6 +367,8 @@
   "ws_ck_saved_posts": "Articole LynkBlog pe care le-ați salvat pentru a le citi offline",
   "ws_ck_signin": "Vă ține conectat pe acest dispozitiv",
   "ws_ck_site_choices": "Țara, limba și modul ușor",
+  "ws_ck_sound_files": "Sunetele alese sau înregistrate pentru notificările dumneavoastră",
+  "ws_ck_sound_picks": "Ce sunet redă fiecare grup de notificări",
   "ws_ck_sounds": "Alegerile dvs. de sunet și vibrație",
   "ws_ck_synced": "Și în contul dvs., pe fiecare dispozitiv pe care vă conectați",
   "ws_ck_title": "Cookie-uri și ce păstrăm pe dispozitivul dvs.",
@@ -1227,10 +1231,6 @@
   "ws_wo_title": "Echipamente care funcționează cu LynkOmni",
   "ws_wo_used": "Folosit de",
   "ws_year": "{price} pe an",
-  "ws_yearly": "Anual",
-  "ws_ck_coming": "Ce urmează în curând, ca să sune fără internet",
-  "ws_ck_notice_choices": "Cât poate ajunge la dvs., orele de liniște și răspunsurile Nu acum",
-  "ws_ck_sound_files": "Sunetele alese sau înregistrate pentru notificările dumneavoastră",
-  "ws_ck_sound_picks": "Ce sunet redă fiecare grup de notificări"
+  "ws_yearly": "Anual"
  }
 }

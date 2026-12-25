@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "fb57c7c84e8ba4f68168c5d99bd20824cdd69862f17e88a74f0fe2b580d67006",
+ "source_sha256": "00ab9bac701bbd5dd8c650eadeb914b3625ea52a5c7aa5e80105beecf1c80e31",
  "texts": {
   "ah_a": "自行處理：只限無害的小事。",
   "ah_b": "在您按下「{confirm}」之後：對您工作內容的變更。",
@@ -96,6 +96,9 @@
   "hp_a_names_b1": "兩種方式都可以搜尋。您可以在帳戶中選擇優先顯示白話詞語。",
   "hp_a_names_s": "每個 Lynk 名稱都搭配一個說明其用途的白話詞語。",
   "hp_a_names_t": "Lynk 名稱是什麼意思？",
+  "hp_a_notify_none_b1": "此瀏覽器無法顯示通知。LynkOmni 會使用鈴鐺、電子郵件、分頁上的數字，並在頁面開啟時發出聲音。",
+  "hp_a_notify_none_s": "什麼都沒收到？請在裝置設定中查看通知、專注模式和省電功能。",
+  "hp_a_notify_none_t": "通知能送達這部裝置嗎？",
   "hp_a_offline_b1": "銷售絕不會被阻擋，凡是當面收款的地方都一律接受現金。電子付款只有在服務商確認後才算數。",
   "hp_a_offline_s": "可以。銷售紀錄會安全地儲存在裝置上，連線恢復後立即傳送。",
   "hp_a_offline_t": "沒有網路時還能繼續銷售嗎？",
@@ -114,6 +117,9 @@
   "hp_a_safer_betting_b1": "投注不是賺錢或還債的辦法。切勿為了贏回損失而投注。投注僅限成年人。可以請投注店為您設定限額，或暫停您投注一段時間。",
   "hp_a_safer_betting_s": "開始前先決定您能承受損失多少錢和時間，達到後就停下。",
   "hp_a_safer_betting_t": "如何控制投注？",
+  "hp_a_sounds_choose_b1": "LynkOmni 關閉時，瀏覽器會播放裝置的標準聲音。LynkOmni 開啟時，會播放您自己的聲音。",
+  "hp_a_sounds_choose_s": "LynkOmni 使用這部裝置本身的聲音。為每個群組選擇聲音，並依您的喜好修改。您的聲音只保存在這部裝置上。",
+  "hp_a_sounds_choose_t": "選擇您的聲音",
   "hp_a_staff_pin_b1": "由擁有者或經理在裝置上重設。任何人都不能重設自己的 PIN。",
   "hp_a_staff_pin_s": "多次輸入錯誤後，員工 PIN 會先等待，然後鎖定。裝置上的內容絕不會被清除。",
   "hp_a_staff_pin_t": "員工 PIN 被鎖定了。怎麼辦？",
@@ -229,12 +235,6 @@
   "hp_thanks": "謝謝。您的回答已計入一次。",
   "hp_why": "哪裡不對？",
   "hp_yes": "有",
-  "title": "說明頁面",
-  "hp_a_notify_none_b1": "此瀏覽器無法顯示通知。LynkOmni 會使用鈴鐺、電子郵件、分頁上的數字，並在頁面開啟時發出聲音。",
-  "hp_a_notify_none_s": "什麼都沒收到？請在裝置設定中查看通知、專注模式和省電功能。",
-  "hp_a_notify_none_t": "通知能送達這部裝置嗎？",
-  "hp_a_sounds_choose_b1": "LynkOmni 關閉時，瀏覽器會播放裝置的標準聲音。LynkOmni 開啟時，會播放您自己的聲音。",
-  "hp_a_sounds_choose_s": "LynkOmni 使用這部裝置本身的聲音。為每個群組選擇聲音，並依您的喜好修改。您的聲音只保存在這部裝置上。",
-  "hp_a_sounds_choose_t": "選擇您的聲音"
+  "title": "說明頁面"
  }
 }

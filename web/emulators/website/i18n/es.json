@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
+ "source_sha256": "7d53c71c5c25bb871fae267ae28d0c8b3f66db6481a52349d527f57d7da7e140",
  "texts": {
   "seo_desc_www-about": "LynkOmni le ayuda a llevar su negocio, su dinero y su vida desde una sola aplicación, con o sin conexión. Creado por CruxOmni Group.",
   "seo_desc_www-about-facts": "Cada cifra de esta página viene de nuestros propios registros. Puede citar esta página.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Borrar mis ajustes",
   "ws_ck_clear_keeps": "Su sesión, lo que escribió sin enviar y los registros pendientes de envío se quedan.",
   "ws_ck_cleared": "Ajustes borrados en este dispositivo: {n}.",
+  "ws_ck_coming": "Lo que viene pronto, para que suene sin internet",
   "ws_ck_device_only": "Solo en este dispositivo",
   "ws_ck_draft": "Guarda lo que escribió y aún no envió",
   "ws_ck_easy_reading": "Si la ayuda se muestra frase por frase",
@@ -356,6 +357,7 @@
   "ws_ck_never_third_party_cookies": "Ninguna cookie de otras empresas",
   "ws_ck_never_tracking_pixels": "Ningún píxel de rastreo",
   "ws_ck_none_optional": "LynkOmni no guarda nada opcional hoy.",
+  "ws_ck_notice_choices": "Cuánto puede llegarle, sus horas tranquilas y lo que respondió con Ahora no",
   "ws_ck_place_cache": "Archivos de la app",
   "ws_ck_place_cookie": "Una cookie pequeña",
   "ws_ck_place_indexed_db": "Base de datos sin conexión",
@@ -365,6 +367,8 @@
   "ws_ck_saved_posts": "Artículos de LynkBlog que guardó para leer sin conexión",
   "ws_ck_signin": "Mantiene su sesión iniciada en este dispositivo",
   "ws_ck_site_choices": "Su país, su idioma y el modo ligero",
+  "ws_ck_sound_files": "Los sonidos que elegiste o grabaste para tus notificaciones",
+  "ws_ck_sound_picks": "Qué sonido reproduce cada grupo de notificaciones",
   "ws_ck_sounds": "Sus elecciones de sonido y vibración",
   "ws_ck_synced": "También en su cuenta, en cada dispositivo donde inicie sesión",
   "ws_ck_title": "Las cookies y lo que guardamos en su dispositivo",
@@ -1227,10 +1231,6 @@
   "ws_wo_title": "Equipos que funcionan con LynkOmni",
   "ws_wo_used": "Lo usan",
   "ws_year": "{price} al año",
-  "ws_yearly": "Anual",
-  "ws_ck_coming": "Lo que viene pronto, para que suene sin internet",
-  "ws_ck_notice_choices": "Cuánto puede llegarle, sus horas tranquilas y lo que respondió con Ahora no",
-  "ws_ck_sound_files": "Los sonidos que elegiste o grabaste para tus notificaciones",
-  "ws_ck_sound_picks": "Qué sonido reproduce cada grupo de notificaciones"
+  "ws_yearly": "Anual"
  }
 }

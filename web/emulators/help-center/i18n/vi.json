@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "fb57c7c84e8ba4f68168c5d99bd20824cdd69862f17e88a74f0fe2b580d67006",
+ "source_sha256": "00ab9bac701bbd5dd8c650eadeb914b3625ea52a5c7aa5e80105beecf1c80e31",
  "texts": {
   "ah_a": "Tự làm: chỉ những việc nhỏ không gây hại gì.",
   "ah_b": "Sau khi bạn nhấn {confirm}: các thay đổi trong công việc của bạn.",
@@ -96,6 +96,9 @@
   "hp_a_names_b1": "Tìm kiếm hoạt động được cả hai cách. Trong tài khoản, bạn có thể chọn xem các từ đơn giản trước.",
   "hp_a_names_s": "Mỗi tên Lynk được hiện kèm một từ đơn giản cho biết nó làm gì.",
   "hp_a_names_t": "Các tên Lynk nghĩa là gì?",
+  "hp_a_notify_none_b1": "Trình duyệt này không hiện được thông báo. LynkOmni dùng chuông, email, con số trên thẻ và âm thanh khi trang đang mở.",
+  "hp_a_notify_none_s": "Không có gì đến? Hãy xem thông báo, chế độ tập trung và tiết kiệm pin trong cài đặt thiết bị.",
+  "hp_a_notify_none_t": "Thông báo có đến được thiết bị này không?",
   "hp_a_offline_b1": "Việc bán hàng không bao giờ bị chặn, và tiền mặt luôn được nhận ở nơi thu tiền trực tiếp. Thanh toán điện tử chỉ được tính khi nhà cung cấp xác nhận.",
   "hp_a_offline_s": "Có. Đơn bán được lưu an toàn trên thiết bị và gửi đi ngay khi có kết nối trở lại.",
   "hp_a_offline_t": "Tôi có thể tiếp tục bán hàng khi không có internet không?",
@@ -114,6 +117,9 @@
   "hp_a_safer_betting_b1": "Cá cược không phải là cách kiếm tiền hay trả nợ. Đừng bao giờ cược để gỡ lại những gì đã mất. Cá cược chỉ dành cho người trưởng thành. Hãy nhờ cửa hàng cá cược đặt giới hạn hoặc tạm ngừng cho bạn cược một thời gian.",
   "hp_a_safer_betting_s": "Trước khi bắt đầu, hãy quyết định bạn có thể mất bao nhiêu tiền và thời gian, và dừng lại khi đến mức đó.",
   "hp_a_safer_betting_t": "Làm sao giữ việc cá cược trong tầm kiểm soát?",
+  "hp_a_sounds_choose_b1": "Khi LynkOmni đã đóng, trình duyệt phát âm thanh chuẩn của thiết bị. Âm thanh riêng của bạn phát khi LynkOmni đang mở.",
+  "hp_a_sounds_choose_s": "LynkOmni dùng âm thanh của chính thiết bị này. Hãy chọn âm thanh cho từng nhóm và chỉnh theo ý bạn. Âm thanh của bạn chỉ ở trên thiết bị này.",
+  "hp_a_sounds_choose_t": "Chọn âm thanh của bạn",
   "hp_a_staff_pin_b1": "Chủ sở hữu hoặc một quản lý đặt lại mã trên thiết bị. Không ai tự đặt lại mã của chính mình.",
   "hp_a_staff_pin_s": "Sau vài lần nhập sai, mã PIN của nhân viên phải chờ rồi bị khóa. Không có gì bị xóa khỏi thiết bị.",
   "hp_a_staff_pin_t": "Mã PIN của nhân viên bị khóa. Giờ làm gì?",
@@ -229,12 +235,6 @@
   "hp_thanks": "Cảm ơn bạn. Câu trả lời của bạn đã được tính một lần.",
   "hp_why": "Điều gì chưa ổn?",
   "hp_yes": "Có",
-  "title": "Trang trợ giúp",
-  "hp_a_notify_none_b1": "Trình duyệt này không hiện được thông báo. LynkOmni dùng chuông, email, con số trên thẻ và âm thanh khi trang đang mở.",
-  "hp_a_notify_none_s": "Không có gì đến? Hãy xem thông báo, chế độ tập trung và tiết kiệm pin trong cài đặt thiết bị.",
-  "hp_a_notify_none_t": "Thông báo có đến được thiết bị này không?",
-  "hp_a_sounds_choose_b1": "Khi LynkOmni đã đóng, trình duyệt phát âm thanh chuẩn của thiết bị. Âm thanh riêng của bạn phát khi LynkOmni đang mở.",
-  "hp_a_sounds_choose_s": "LynkOmni dùng âm thanh của chính thiết bị này. Hãy chọn âm thanh cho từng nhóm và chỉnh theo ý bạn. Âm thanh của bạn chỉ ở trên thiết bị này.",
-  "hp_a_sounds_choose_t": "Chọn âm thanh của bạn"
+  "title": "Trang trợ giúp"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
+ "source_sha256": "7d53c71c5c25bb871fae267ae28d0c8b3f66db6481a52349d527f57d7da7e140",
  "texts": {
   "seo_desc_www-about": "LynkOmniqa yanapasunki qhatuyniykita, qullqiykita, kawsayniykitapas kamachinaykipaq, llapanta huk aplicaciónllamanta, internetwan mana kaptinpas. CruxOmni Groupmi ruwan.",
   "seo_desc_www-about-facts": "Kay p'anqapi llapan yupayqa kikiykup qillqasqaykumantam hamun. Kay p'anqata willakuyta atinki.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Akllasqaykunata pichay",
   "ws_ck_clear_keeps": "Yaykusqayki, mana apachisqa qillqa, apachinapaq suyachkaq qillqasqakunapas qhipanku.",
   "ws_ck_cleared": "Kay aparatopi pichasqa akllaykuna: {n}.",
+  "ws_ck_coming": "Ima hamuqkuna, mana internetwan waqananpaq",
   "ws_ck_device_only": "Kay aparatollapi",
   "ws_ck_draft": "Qillqasqaykita manaraq apachisqaykita waqaychan",
   "ws_ck_easy_reading": "Yanapay sapa kutilla huk rimayllata rikuchinchu icha manachu",
@@ -356,6 +357,7 @@
   "ws_ck_never_third_party_cookies": "Mana huk empresakunapa cookienkuna",
   "ws_ck_never_tracking_pixels": "Mana qatipana pixelkuna",
   "ws_ck_none_optional": "Kunanqa LynkOmniqa mana imatapas munasqaman hinata waqaychanchu.",
+  "ws_ck_notice_choices": "Hayk'a qamman chayamunman, ch'in pachaykikuna, Manaraq kutichiyniykikunapas",
   "ws_ck_place_cache": "Aplicacionpa archivonkuna",
   "ws_ck_place_cookie": "Huk huch'uy cookie",
   "ws_ck_place_indexed_db": "Mana internetwan base de datos",
@@ -365,6 +367,8 @@
   "ws_ck_saved_posts": "Mana internetwan ñawinchanaykipaq waqaychasqayki LynkBlog qillqakuna",
   "ws_ck_signin": "Kay aparatopi yaykusqa kachisunki",
   "ws_ck_site_choices": "Suyuyki, simiyki, chhalla modopas",
+  "ws_ck_sound_files": "Willaykunaykipaq akllasqayki icha hap'isqayki uyariykuna",
+  "ws_ck_sound_picks": "Sapa willay huñu ima uyariyta uyarichin",
   "ws_ck_sounds": "Uyariy kuyuy akllasqaykikuna",
   "ws_ck_synced": "Cuentaykipipas, yaykusqayki sapa aparatopi",
   "ws_ck_title": "Cookiekuna aparatoykipi ima waqaychasqaykupas",
@@ -1227,10 +1231,6 @@
   "ws_wo_title": "LynkOmni nisqawan llamk'aq herramientakuna",
   "ws_wo_used": "Kaykuna llamk'achin",
   "ws_year": "Watapi {price}",
-  "ws_yearly": "Watanpa",
-  "ws_ck_coming": "Ima hamuqkuna, mana internetwan waqananpaq",
-  "ws_ck_notice_choices": "Hayk'a qamman chayamunman, ch'in pachaykikuna, Manaraq kutichiyniykikunapas",
-  "ws_ck_sound_files": "Willaykunaykipaq akllasqayki icha hap'isqayki uyariykuna",
-  "ws_ck_sound_picks": "Sapa willay huñu ima uyariyta uyarichin"
+  "ws_yearly": "Watanpa"
  }
 }

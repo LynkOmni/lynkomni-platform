@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
+ "source_sha256": "7d53c71c5c25bb871fae267ae28d0c8b3f66db6481a52349d527f57d7da7e140",
  "texts": {
   "seo_desc_www-about": "LynkOmni helps you run your business, your money and your life, all from one app, online or offline. Made by CruxOmni Group.",
   "seo_desc_www-about-facts": "Every figure here comes from our own records. You may quote this page.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Clear my settings",
   "ws_ck_clear_keeps": "Your sign-in, unsent typing and records waiting to be sent stay.",
   "ws_ck_cleared": "Settings cleared on this device: {n}.",
+  "ws_ck_coming": "What is coming, so that it rings without internet",
   "ws_ck_device_only": "Only on this device",
   "ws_ck_draft": "Keeps what you typed and have not sent yet",
   "ws_ck_easy_reading": "Whether help shows one sentence at a time",
@@ -356,6 +357,7 @@
   "ws_ck_never_third_party_cookies": "No cookies from other companies",
   "ws_ck_never_tracking_pixels": "No tracking pixels",
   "ws_ck_none_optional": "LynkOmni keeps nothing optional today.",
+  "ws_ck_notice_choices": "How much may reach you, your quiet times, and what you answered with Not now",
   "ws_ck_place_cache": "App files",
   "ws_ck_place_cookie": "One small cookie",
   "ws_ck_place_indexed_db": "Offline database",
@@ -365,6 +367,8 @@
   "ws_ck_saved_posts": "LynkBlog posts you saved to read offline",
   "ws_ck_signin": "Keeps you signed in on this device",
   "ws_ck_site_choices": "Your country, language and light mode",
+  "ws_ck_sound_files": "Sounds you chose or recorded for your notifications",
+  "ws_ck_sound_picks": "Which sound each group of notifications plays",
   "ws_ck_sounds": "Your sound and vibration choices",
   "ws_ck_synced": "Also in your account, on every device you sign in on",
   "ws_ck_title": "Cookies and what we keep on your device",
@@ -1227,10 +1231,6 @@
   "ws_wo_title": "Hardware that works with LynkOmni",
   "ws_wo_used": "Used by",
   "ws_year": "{price} a year",
-  "ws_yearly": "Yearly",
-  "ws_ck_coming": "What is coming, so that it rings without internet",
-  "ws_ck_notice_choices": "How much may reach you, your quiet times, and what you answered with Not now",
-  "ws_ck_sound_files": "Sounds you chose or recorded for your notifications",
-  "ws_ck_sound_picks": "Which sound each group of notifications plays"
+  "ws_yearly": "Yearly"
  }
 }

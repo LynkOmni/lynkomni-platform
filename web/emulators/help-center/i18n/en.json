@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "fb57c7c84e8ba4f68168c5d99bd20824cdd69862f17e88a74f0fe2b580d67006",
+ "source_sha256": "00ab9bac701bbd5dd8c650eadeb914b3625ea52a5c7aa5e80105beecf1c80e31",
  "texts": {
   "ah_a": "By itself: only small things that harm nothing.",
   "ah_b": "After you press {confirm}: changes to your work.",
@@ -96,6 +96,9 @@
   "hp_a_names_b1": "Search works with either one. You can choose to see plain words first in your account.",
   "hp_a_names_s": "Every Lynk name is shown with a plain word that says what it does.",
   "hp_a_names_t": "What do the Lynk names mean?",
+  "hp_a_notify_none_b1": "This browser cannot show notifications. LynkOmni uses the bell, email, a number on the tab, and a sound while the page is open.",
+  "hp_a_notify_none_s": "Nothing came? Look in the device's settings at notifications, focus mode and battery saving.",
+  "hp_a_notify_none_t": "Do notifications reach this device?",
   "hp_a_offline_b1": "A sale is never blocked, and cash is always accepted where money is taken in person. An electronic payment counts only when the provider confirms it.",
   "hp_a_offline_s": "Yes. Sales are saved safely on the device and sent the moment the connection returns.",
   "hp_a_offline_t": "Can I keep selling without internet?",
@@ -114,6 +117,9 @@
   "hp_a_safer_betting_b1": "Betting is not a way to earn money or pay a debt. Never bet to win back what you lost. Betting is for adults only. Ask the betting shop to set a limit or to stop you betting for a while.",
   "hp_a_safer_betting_s": "Decide how much money and time you can afford to lose before you start, and stop when you reach it.",
   "hp_a_safer_betting_t": "How do I keep betting under control?",
+  "hp_a_sounds_choose_b1": "When LynkOmni is closed, a browser plays the device's standard sound. Your own sound plays while LynkOmni is open.",
+  "hp_a_sounds_choose_s": "LynkOmni uses this device's own sounds. Choose any sound for each group and change it as you like. Your sounds stay on this device.",
+  "hp_a_sounds_choose_t": "Choose your sounds",
   "hp_a_staff_pin_b1": "The owner or a manager resets it on the device. Nobody resets their own.",
   "hp_a_staff_pin_s": "After several wrong tries a staff PIN waits, then locks. Nothing on the device is ever wiped.",
   "hp_a_staff_pin_t": "A staff PIN is locked. What now?",
@@ -229,12 +235,6 @@
   "hp_thanks": "Thank you. Your answer was counted once.",
   "hp_why": "What was wrong?",
   "hp_yes": "Yes",
-  "title": "Help page",
-  "hp_a_notify_none_b1": "This browser cannot show notifications. LynkOmni uses the bell, email, a number on the tab, and a sound while the page is open.",
-  "hp_a_notify_none_s": "Nothing came? Look in the device's settings at notifications, focus mode and battery saving.",
-  "hp_a_notify_none_t": "Do notifications reach this device?",
-  "hp_a_sounds_choose_b1": "When LynkOmni is closed, a browser plays the device's standard sound. Your own sound plays while LynkOmni is open.",
-  "hp_a_sounds_choose_s": "LynkOmni uses this device's own sounds. Choose any sound for each group and change it as you like. Your sounds stay on this device.",
-  "hp_a_sounds_choose_t": "Choose your sounds"
+  "title": "Help page"
  }
 }

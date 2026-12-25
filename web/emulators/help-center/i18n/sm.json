@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "fb57c7c84e8ba4f68168c5d99bd20824cdd69862f17e88a74f0fe2b580d67006",
+ "source_sha256": "00ab9bac701bbd5dd8c650eadeb914b3625ea52a5c7aa5e80105beecf1c80e31",
  "texts": {
   "ah_a": "Na o ia: na o mea laiti e lē afaina ai se mea.",
   "ah_b": "A uma ona e oomi le {confirm}: suiga i lau galuega.",
@@ -96,6 +96,9 @@
   "hp_a_names_b1": "E aogā le suʻega i mea uma e lua. E mafai ona e filifili i lau teugātupe e vaʻai muamua i upu faigofie.",
   "hp_a_names_s": "E faʻaalia igoa Lynk taʻitasi faʻatasi ma se upu faigofie e taʻu mai ai lana galuega.",
   "hp_a_names_t": "O le ā le uiga o igoa Lynk?",
+  "hp_a_notify_none_b1": "E lē mafai e lenei suʻega ona faʻaali faʻasilasilaga. E faʻaaoga e le LynkOmni le logo, imeli, se numera i le laupepa, ma se leo aʻo tatala le itulau.",
+  "hp_a_notify_none_s": "Leai se mea na sau? Vaʻai i faʻatulagaga o le masini i faʻasilasilaga, faiga o le taulaʻi ma le sefe o le maa.",
+  "hp_a_notify_none_t": "Pe oʻo mai faʻasilasilaga i lenei masini?",
   "hp_a_offline_b1": "E lē taofia lava se faʻatauga, ma e talia pea tinoitupe i mea e totogi ai i luma o le tagata. E faitauina se totogi faaeletonika pe a faʻamaonia e le kamupani e tuʻuina atu le auaunaga.",
   "hp_a_offline_s": "Ioe. E teu saogalemu faʻatauga i le masini ma lafo loa pe a toe maua le fesoʻotaʻiga.",
   "hp_a_offline_t": "E mafai ona ou faʻatau atu pea e aunoa ma le initaneti?",
@@ -114,6 +117,9 @@
   "hp_a_safer_betting_b1": "O le peti e le o se auala e maua ai tupe pe totogi ai se aitalafu. Aua lava neʻi e peti ina ia toe maua mea na e lusia. O le peti mo na o tagata matutua. Talosaga i le faleoloa peti e seti sau tapulaʻa pe taofi oe mo sina taimi.",
   "hp_a_safer_betting_s": "Filifili ae e te leʻi amataina po o le a le tele o le tupe ma le taimi e mafai ona e lusia, ma taofi pe a e oo i ai.",
   "hp_a_safer_betting_t": "E faapefea ona ou pulea laʻu peti?",
+  "hp_a_sounds_choose_b1": "A tapunia le LynkOmni, e tā e le suʻega leo masani o le masini. E tā lou lava leo aʻo tatala le LynkOmni.",
+  "hp_a_sounds_choose_s": "E faʻaaoga e le LynkOmni leo o lenei masini. Filifili se leo mo vaega taʻitasi ma sui e pei ona e manaʻo ai. E nonofo pea au leo i lenei masini.",
+  "hp_a_sounds_choose_t": "Filifili au leo",
   "hp_a_staff_pin_b1": "E toe setiina e Lē e ana le pisinisi poʻo se pule i le masini. E leai se tasi e toe setiina lana lava PIN.",
   "hp_a_staff_pin_s": "A maeʻa ni taumafaiga sesē, e faʻatali le PIN a le tagata faigaluega ona loka ai lea. E leai lava se mea e tapeina mai le masini.",
   "hp_a_staff_pin_t": "Ua loka le PIN a se tagata faigaluega. O le ā le isi mea?",
@@ -229,12 +235,6 @@
   "hp_thanks": "Faʻafetai. Ua faitauina faʻatasi lau tali.",
   "hp_why": "O le ā le mea na sesē?",
   "hp_yes": "Ioe",
-  "title": "Itulau fesoasoani",
-  "hp_a_notify_none_b1": "E lē mafai e lenei suʻega ona faʻaali faʻasilasilaga. E faʻaaoga e le LynkOmni le logo, imeli, se numera i le laupepa, ma se leo aʻo tatala le itulau.",
-  "hp_a_notify_none_s": "Leai se mea na sau? Vaʻai i faʻatulagaga o le masini i faʻasilasilaga, faiga o le taulaʻi ma le sefe o le maa.",
-  "hp_a_notify_none_t": "Pe oʻo mai faʻasilasilaga i lenei masini?",
-  "hp_a_sounds_choose_b1": "A tapunia le LynkOmni, e tā e le suʻega leo masani o le masini. E tā lou lava leo aʻo tatala le LynkOmni.",
-  "hp_a_sounds_choose_s": "E faʻaaoga e le LynkOmni leo o lenei masini. Filifili se leo mo vaega taʻitasi ma sui e pei ona e manaʻo ai. E nonofo pea au leo i lenei masini.",
-  "hp_a_sounds_choose_t": "Filifili au leo"
+  "title": "Itulau fesoasoani"
  }
 }

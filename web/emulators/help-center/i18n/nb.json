@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "fb57c7c84e8ba4f68168c5d99bd20824cdd69862f17e88a74f0fe2b580d67006",
+ "source_sha256": "00ab9bac701bbd5dd8c650eadeb914b3625ea52a5c7aa5e80105beecf1c80e31",
  "texts": {
   "ah_a": "På egen hånd: bare små ting som ikke skader noe.",
   "ah_b": "Etter at du trykker på {confirm}: endringer i arbeidet ditt.",
@@ -96,6 +96,9 @@
   "hp_a_names_b1": "Søket virker med begge. I kontoen din kan du velge å se de vanlige ordene først.",
   "hp_a_names_s": "Hvert Lynk-navn vises med et vanlig ord som sier hva det gjør.",
   "hp_a_names_t": "Hva betyr Lynk-navnene?",
+  "hp_a_notify_none_b1": "Denne nettleseren kan ikke vise varsler. LynkOmni bruker bjellen, e-post, et tall på fanen og en lyd mens siden er åpen.",
+  "hp_a_notify_none_s": "Kom det ikke noe? Se i enhetens innstillinger etter varsler, fokusmodus og batterisparing.",
+  "hp_a_notify_none_t": "Kommer varsler fram til denne enheten?",
   "hp_a_offline_b1": "Et salg blir aldri blokkert, og kontanter tas alltid imot der det betales på stedet. En elektronisk betaling teller først når leverandøren bekrefter den.",
   "hp_a_offline_s": "Ja. Salg lagres trygt på enheten og sendes så snart forbindelsen er tilbake.",
   "hp_a_offline_t": "Kan jeg fortsette å selge uten internett?",
@@ -114,6 +117,9 @@
   "hp_a_safer_betting_b1": "Spill er ikke en måte å tjene penger eller betale gjeld på. Spill aldri for å vinne tilbake det du har tapt. Spill er bare for voksne. Be spillbutikken sette en grense for deg eller stenge deg ute en stund.",
   "hp_a_safer_betting_s": "Bestem hvor mye penger og tid du har råd til å tape før du begynner, og stopp når du når det.",
   "hp_a_safer_betting_t": "Hvordan holder jeg spillingen under kontroll?",
+  "hp_a_sounds_choose_b1": "Når LynkOmni er lukket, spiller nettleseren enhetens standardlyd. Din egen lyd spilles så lenge LynkOmni er åpent.",
+  "hp_a_sounds_choose_s": "LynkOmni bruker enhetens egne lyder. Velg en lyd for hver gruppe og endre den slik du vil. Lydene dine blir på denne enheten.",
+  "hp_a_sounds_choose_t": "Velg lydene dine",
   "hp_a_staff_pin_b1": "Eieren eller en leder tilbakestiller den på enheten. Ingen tilbakestiller sin egen.",
   "hp_a_staff_pin_s": "Etter flere feil forsøk venter en personal-PIN, og så låses den. Ingenting slettes noen gang fra enheten.",
   "hp_a_staff_pin_t": "En personal-PIN er låst. Hva nå?",
@@ -229,12 +235,6 @@
   "hp_thanks": "Takk. Svaret ditt ble talt én gang.",
   "hp_why": "Hva var galt?",
   "hp_yes": "Ja",
-  "title": "Hjelpeside",
-  "hp_a_notify_none_b1": "Denne nettleseren kan ikke vise varsler. LynkOmni bruker bjellen, e-post, et tall på fanen og en lyd mens siden er åpen.",
-  "hp_a_notify_none_s": "Kom det ikke noe? Se i enhetens innstillinger etter varsler, fokusmodus og batterisparing.",
-  "hp_a_notify_none_t": "Kommer varsler fram til denne enheten?",
-  "hp_a_sounds_choose_b1": "Når LynkOmni er lukket, spiller nettleseren enhetens standardlyd. Din egen lyd spilles så lenge LynkOmni er åpent.",
-  "hp_a_sounds_choose_s": "LynkOmni bruker enhetens egne lyder. Velg en lyd for hver gruppe og endre den slik du vil. Lydene dine blir på denne enheten.",
-  "hp_a_sounds_choose_t": "Velg lydene dine"
+  "title": "Hjelpeside"
  }
 }

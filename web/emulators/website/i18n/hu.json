@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
+ "source_sha256": "7d53c71c5c25bb871fae267ae28d0c8b3f66db6481a52349d527f57d7da7e140",
  "texts": {
   "seo_desc_www-about": "A LynkOmni segít vállalkozása, pénze és élete intézésében, mindezt egyetlen alkalmazásban, online vagy offline. A CruxOmni Group terméke.",
   "seo_desc_www-about-facts": "Az oldal minden számadata a saját nyilvántartásainkból származik. Az oldal szabadon idézhető.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Beállításaim törlése",
   "ws_ck_clear_keeps": "A bejelentkezése, az el nem küldött szöveg és a küldésre váró rekordok megmaradnak.",
   "ws_ck_cleared": "Törölt beállítások ezen az eszközön: {n}.",
+  "ws_ck_coming": "Ami hamarosan jön, hogy internet nélkül is szóljon",
   "ws_ck_device_only": "Csak ezen az eszközön",
   "ws_ck_draft": "Megőrzi, amit beírt és még nem küldött el",
   "ws_ck_easy_reading": "Mondatonként jelenjen-e meg a súgó",
@@ -356,6 +357,7 @@
   "ws_ck_never_third_party_cookies": "Nincsenek más cégek sütijei",
   "ws_ck_never_tracking_pixels": "Nincsenek követőpixelek",
   "ws_ck_none_optional": "A LynkOmni ma semmi választhatót nem tárol.",
+  "ws_ck_notice_choices": "Mennyi érheti el Önt, a csendes idői és a Most nem válaszai",
   "ws_ck_place_cache": "Alkalmazásfájlok",
   "ws_ck_place_cookie": "Egy kis süti",
   "ws_ck_place_indexed_db": "Offline adatbázis",
@@ -365,6 +367,8 @@
   "ws_ck_saved_posts": "A LynkBlog bejegyzései, amelyeket offline olvasáshoz mentett",
   "ws_ck_signin": "Bejelentkezve tart ezen az eszközön",
   "ws_ck_site_choices": "Az Ön országa, nyelve és a könnyű mód",
+  "ws_ck_sound_files": "Az értesítéseihez választott vagy felvett hangok",
+  "ws_ck_sound_picks": "Melyik hang szól az egyes értesítési csoportoknál",
   "ws_ck_sounds": "A hang- és rezgésbeállításai",
   "ws_ck_synced": "A fiókjában is, minden eszközön, ahol bejelentkezik",
   "ws_ck_title": "Sütik és amit az eszközén tárolunk",
@@ -1227,10 +1231,6 @@
   "ws_wo_title": "A LynkOmni rendszerrel működő eszközök",
   "ws_wo_used": "Ki használja",
   "ws_year": "{price} évente",
-  "ws_yearly": "Éves",
-  "ws_ck_coming": "Ami hamarosan jön, hogy internet nélkül is szóljon",
-  "ws_ck_notice_choices": "Mennyi érheti el Önt, a csendes idői és a Most nem válaszai",
-  "ws_ck_sound_files": "Az értesítéseihez választott vagy felvett hangok",
-  "ws_ck_sound_picks": "Melyik hang szól az egyes értesítési csoportoknál"
+  "ws_yearly": "Éves"
  }
 }
