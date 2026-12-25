@@ -391,6 +391,17 @@
    "ready",
    "handed_over",
    "cancelled"
+  ],
+  "pre_order": [
+   "waiting",
+   "arrived",
+   "collected",
+   "cancelled"
+  ],
+  "card_request": [
+   "sent_to_partner",
+   "issued",
+   "rejected"
   ]
  }
 }

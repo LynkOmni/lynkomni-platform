@@ -52,7 +52,8 @@ class LaterParts(unittest.TestCase):
             self.assertFalse(re.search(r'^import (?!type )[^;]*from "[^"]*/(bookway|bookwaypage|flightview|flightlive|flightpage|bookstay|homelive|bookride|linelive|bookcar|carlive|bookcab|cablive|xferlive)\.js";', read("web", "emulators", app, "app.ts"), re.M), app)
             scripts = re.findall(r"<script\b[^>]*>(.*?)</script\b[^>]*>", read("web", "emulators", "dist", f"lynkomni-{app}.html"), re.S | re.I)
             first = next(s for s in scripts if s.startswith("const DATA")); later = next(s for s in scripts if "globalThis.__lynkLateRun = " in s)
-            self.assertIn(f"globalThis.__lynkLate = {{ {names} }}", later, app)
+            handed = {x.strip() for m in re.findall(r"globalThis\.__lynkLate = \{([^}]*)\}", later) for x in m.split(",")}
+            self.assertLessEqual({x.strip() for x in names.split(",")}, handed, app)      # the names, in whatever order they were joined
             for part in held:
                 self.assertNotIn(part, first, app); self.assertIn(part, later, app)
 
