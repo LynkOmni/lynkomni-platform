@@ -4,10 +4,10 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "81e7b94c69dabd473e7c6147b42f1efcd562563852064ec9c06d0827d59af602",
+ "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
  "texts": {
   "bc_about": "About {min} min, {far}",
-  "bc_advert": "Advert",
+  "bc_advert": "Ad",
   "bc_alert": "Follow the price",
   "bc_alert_at": "Tell me when it costs this or less",
   "bc_alert_cheap": "It already costs that or less. You can book it now.",
