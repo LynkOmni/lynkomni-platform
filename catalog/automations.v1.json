@@ -5522,6 +5522,23 @@
    "implemented_by": "identity/automations.py history_auto_delete (daily): identity/my_data.py tick"
   },
   {
+   "id": "own-help-late",
+   "area": "LynkSupport",
+   "build_section": 12,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "Give waiting tickets of a business's own help desk to whoever came free, close those solved over 14 days ago, and tell the helper and the leads once when a customer's ticket is nearly late",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/own_help.py"
+  },
+  {
    "id": "chat-reply-due",
    "area": "LynkChat",
    "build_section": 11,

@@ -53,11 +53,13 @@ export class OwnHelpDesk {
   readonly left = new Map<string, string>();
   private n = 0; private readonly refs = new Set<string>(); private readonly seen = new Set<string>();
   /** `clean` hides card numbers and codes before a text is kept (ts/src/chat.ts mask); `offset`: the business's own clock, in minutes from UTC. */
-  constructor(public tier: SpTier, owner: { id: string; name: string; langs: string[] }, first: { team: string; hours: string; offset: number }, private readonly clean: (s: string) => string = (s) => s) {
+  constructor(public tier: SpTier, owner: { id: string; name: string; langs: string[] }, first: { team: string; hours: string; offset: number }, private readonly clean: (s: string) => string = (s) => s, private readonly newRef: (() => string) | null = null) {
     const f = OH.first; this.hours.push({ id: "h1", name: first.hours, cal: { id: "h1", offset: first.offset, days: [...f.days], open: f.open, close: f.close, holidays: [] } });
     this.teams.push({ id: "t1", name: first.team, hours: "h1", answer: f.answer_minutes, solve: f.solve_minutes });
     this.people.push({ ...owner, role: "owner", teams: ["t1"], online: true, last: 0 });
   }
+  /** The whole desk as it is kept, the same in the cloud (core/own_help.py): one opened there goes on here. */
+  state(): Record<string, unknown> { return structuredClone({ tier: this.tier, n: this.n, left: Object.fromEntries(this.left), seen: [...this.seen].sort(), hours: this.hours, teams: this.teams, people: this.people, kinds: this.kinds, ready: this.ready, articles: this.articles, rules: this.rules, tickets: this.tickets, log: this.log, told: this.told }); }
   // ---- who may do what, and what the plan holds ---------------------------------------------------------------------------
   person(id: string): OhPerson | undefined { return this.people.find((p) => p.id === id); }
   may(id: string, right: OhRight): boolean { const p = this.person(id); return !!p && (OH.roles[p.role] as readonly string[]).includes(right); }
@@ -208,7 +210,7 @@ export class OwnHelpDesk {
 
   // ---- tickets ------------------------------------------------------------------------------------------------------------
   find(id: string): OhTicket | undefined { return this.tickets.find((t) => t.id === id); }
-  private ref(): string { for (;;) { const p = Array.from(crypto.getRandomValues(new Uint32Array(11)), (x) => String(Math.floor((x / 4294967296) * 10))).join(""), r = format("CASE", p + luhnDigit(p)); if (!this.refs.has(r)) { this.refs.add(r); return r; } } }
+  private ref(): string { if (this.newRef) return this.newRef(); for (;;) { const p = Array.from(crypto.getRandomValues(new Uint32Array(11)), (x) => String(Math.floor((x / 4294967296) * 10))).join(""), r = format("CASE", p + luhnDigit(p)); if (!this.refs.has(r)) { this.refs.add(r); return r; } } }
   private cal(t: { team: string }): BizCalendar { const m = this.teams.find((x) => x.id === t.team) ?? this.teams[0]!; return (this.hours.find((h) => h.id === m.hours) ?? this.hours[0]!).cal; }
   /** The kind of question the customer's own words speak of most clearly; none when two are equal. */
   kindOf(text: string): string { const n = this.kinds.map((k) => ({ k, n: ohHas(text, [k.name, ...k.words]) })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n); return n[0] && n[0].n > (n[1]?.n ?? 0) ? n[0].k.id : ""; }

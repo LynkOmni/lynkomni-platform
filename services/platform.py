@@ -169,6 +169,9 @@ class Platform(_Base):
         from services.contact_centre import ContactCentre, register as register_contact_11
         s.contact = ContactCentre(s)                          # LynkChat's contact centre: queues, people, reply times (build section 11)
         register_contact_11(s.flow, s)
+        from services.own_help import OwnHelpDesks, register as register_own_help
+        s.own_help = OwnHelpDesks(s)                          # LynkSupport as a business's own help desk (SUPPORT; core/own_help.py)
+        register_own_help(s.flow, s)
         from services.studio import OwnApps
         from services.outside_goods import OutsideGoods
         s.outside_goods = OutsideGoods(s)                     # products and stock holds from other sales channels (build section 11)

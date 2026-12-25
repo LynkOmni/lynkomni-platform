@@ -1,0 +1,633 @@
+"""A business's own help desk (SUPPORT, owner locked 2026-12-25; claude/lynkomni-support-chat-plans.md): the same engine as ts/src/ownhelp.ts,
+proven by contract/vectors/own-help.v1.json (tools/own_help_vectors.py). The rules live only in catalog/support-plans.v1.json, who gets a
+ticket and the order of the line only in core/support_route.py, open hours only in core/bizcal.py. Records keep the same field names as the
+app's, so a desk saved here opens there. Every step takes the time it happens at, in whole minutes since 1970, and nothing is ever raised:
+a step that may not happen answers ok False and says why."""
+import copy
+import datetime as dt
+import re
+import unicodedata
+
+from core import bizcal, support_route
+from core.support_plan import PLANS, at_least, has, limit
+
+R = PLANS["desk"]
+OPEN = ("waiting", "with_helper", "for_customer")
+
+
+def plain(s):
+    """Lower case, no marks, words apart by one space, with a space at both ends."""
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.category(c).startswith("M")).lower()
+    return f" {' '.join(''.join(c if unicodedata.category(c)[0] in 'LN' else ' ' for c in s).split())} "
+
+
+def spoken(text, words):
+    x = plain(text)
+    return sum(1 for w in words if w.strip() and plain(w) in x)
+
+
+def way(tier, how, signed=()):
+    """May this plan use this way in? A way that needs a partner also needs one signed."""
+    if not at_least(tier, R["ways"][how]):
+        return "plan"
+    return "partner" if how in R["ways_from_a_partner"] and how not in signed else None
+
+
+def real_day(x):
+    try:
+        return re.fullmatch(r"\d{4}-\d\d-\d\d", x) is not None and dt.date.fromisoformat(x) is not None
+    except ValueError:
+        return False
+
+
+def opens(cal):
+    """Hours that open at least once a week; a team with no hours could promise nothing."""
+    whole = lambda v: isinstance(v, int) and not isinstance(v, bool)
+    d = cal["days"]
+    return bool(d) and all(whole(x) and 1 <= x <= 7 for x in d) and len(set(d)) == len(d) and whole(cal["open"]) and whole(cal["close"]) and 0 <= cal["open"] < cal["close"] <= 1440 and all(real_day(x) for x in cal["holidays"])
+
+
+def no(why, **more):
+    return {"ok": False, "why": why, **more}
+
+
+def yes(id_=None, **more):
+    return {"ok": True, **({"id": id_} if id_ is not None else {}), **more}
+
+
+words_of = lambda ws: [w.strip() for w in ws if w.strip()]
+any_word = lambda r: any(v.strip() for v in r.values())
+every_word = lambda r: all(v.strip() for v in r.values())
+
+
+class OwnHelp:
+    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "log", "told")
+
+    def __init__(s, tier, owner, first, clean=lambda x: x, new_ref=None):
+        """clean hides card numbers and codes before a text is kept; new_ref gives a ticket's public number (LOCASE-)."""
+        s.tier, s.clean, s.new_ref, s.n = tier, clean, new_ref or (lambda: ""), 0
+        for k in s.LISTS: setattr(s, k, [])
+        s.left, s.seen = {}, set()
+        f = R["first"]
+        s.hours.append({"id": "h1", "name": first["hours"], "cal": {"id": "h1", "offset": first["offset"], "days": list(f["days"]), "open": f["open"], "close": f["close"], "holidays": []}})
+        s.teams.append({"id": "t1", "name": first["team"], "hours": "h1", "answer": f["answer_minutes"], "solve": f["solve_minutes"]})
+        s.people.append({**owner, "role": "owner", "teams": ["t1"], "online": True, "last": 0})
+
+    # ---- kept and opened again
+    def state(s): return copy.deepcopy({"tier": s.tier, "n": s.n, "left": s.left, "seen": sorted(s.seen), **{k: getattr(s, k) for k in s.LISTS}})
+
+    def set_up(s):
+        """Everything but the tickets, which are kept one by one."""
+        return {"tier": s.tier, "n": s.n, "left": s.left, **{k: getattr(s, k) for k in s.LISTS if k != "tickets"}}
+
+    @classmethod
+    def opened(cls, x, clean=lambda t: t, new_ref=None):
+        s = cls.__new__(cls); s.clean, s.new_ref = clean, new_ref or (lambda: ""); x = copy.deepcopy(x)
+        s.tier, s.n, s.left, s.seen = x["tier"], x["n"], x["left"], set(x["seen"])
+        for k in s.LISTS: setattr(s, k, x[k])
+        return s
+
+    # ---- who may do what, and what the plan holds
+    @staticmethod
+    def _in(rows, id_): return next((x for x in rows if x["id"] == id_), None)
+    def person(s, id_): return s._in(s.people, id_)
+    def may(s, id_, right): p = s.person(id_); return bool(p) and right in R["roles"][p["role"]]
+    def _full(s, what, have): m = limit(s.tier, what); return no("limit", limit=m) if m is not None and have >= m else None
+    def _did(s, by, what, id_, at): s.log.append({"at": at, "by": by, "what": what, "id": id_})
+    def _id(s, p): s.n += 1; return f"{p}{s.n + 1}"
+    def _drop(s, rows, x, by, what, at): rows.remove(x); s._did(by, what, x["id"], at); return yes(x["id"])
+    def _put(s, rows, p, x, by, what, at): id_ = s._id(p); rows.append({"id": id_, **x}); s._did(by, what, id_, at); return yes(id_)
+    def actions(s, by): return s.log if s.may(by, "reports") and has(s.tier, "action_log") else None
+
+    # ---- setting up
+    def add_hours(s, by, name, cal, at):
+        if not s.may(by, "set_up"): return no("rights")
+        if not name.strip(): return no("empty")
+        if not opens(cal): return no("hours")
+        f = s._full("calendars", len(s.hours))
+        if f: return f
+        id_ = s._id("h"); s.hours.append({"id": id_, "name": name.strip(), "cal": {**cal, "id": id_}}); s._did(by, "hours_added", id_, at); return yes(id_)
+
+    def set_hours(s, by, id_, cal, at, name=""):
+        """New hours never move a promise already given later."""
+        h = s._in(s.hours, id_)
+        if not h: return no("not_found")
+        if not s.may(by, "set_up"): return no("rights")
+        if not opens(cal): return no("hours")
+        h["cal"] = {**cal, "id": id_}
+        if name.strip(): h["name"] = name.strip()
+        s._did(by, "hours_changed", id_, at); return yes(id_)
+
+    def add_team(s, by, x, at):
+        if not s.may(by, "set_up"): return no("rights")
+        if not x["name"].strip(): return no("empty")
+        if any(plain(t["name"]) == plain(x["name"]) for t in s.teams): return no("same")
+        f = s._full("teams", len(s.teams))
+        if f: return f
+        hours = x.get("hours") or s.hours[0]["id"]
+        if not s._in(s.hours, hours): return no("not_found")
+        one = s.teams[0]; r = s._put(s.teams, "t", {"name": x["name"].strip(), "hours": hours, "answer": one["answer"], "solve": one["solve"]}, by, "team_added", at)
+        if x.get("answer") is None and x.get("solve") is None: return r
+        return s.set_times(by, r["id"], one["answer"] if x.get("answer") is None else x["answer"], one["solve"] if x.get("solve") is None else x["solve"], at)
+
+    def remove_hours(s, by, id_, at):
+        if not s.may(by, "set_up"): return no("rights")
+        h = s._in(s.hours, id_)
+        if not h: return no("not_found")
+        t = next((x for x in s.teams if x["hours"] == id_), None)
+        return no("in_use", by=t["name"]) if t else s._drop(s.hours, h, by, "hours_removed", at)
+
+    def set_team(s, by, id_, x, at):
+        if not s.may(by, "set_up"): return no("rights")
+        t = s._in(s.teams, id_)
+        if not t or not s._in(s.hours, x["hours"]): return no("not_found")
+        if not x["name"].strip(): return no("empty")
+        if any(y is not t and plain(y["name"]) == plain(x["name"]) for y in s.teams): return no("same")
+        t["name"], t["hours"] = x["name"].strip(), x["hours"]; s._did(by, "team_changed", id_, at); return yes(id_)
+
+    def remove_team(s, by, id_, at):
+        if not s.may(by, "set_up"): return no("rights")
+        t = s._in(s.teams, id_)
+        if not t: return no("not_found")
+        used = next((k["name"] for k in s.kinds if k["team"] == id_), None)
+        if used is None: used = next((p["name"] for p in s.people if p["teams"] == [id_]), None)
+        if used is None: used = next((x["ref"] for x in s.tickets if s._is_open(x) and (x["team"] == id_ or any(a["team"] == id_ and not a["answer"] for a in x["asks"]))), None)
+        if used is not None: return no("in_use", by=used)
+        if any(r["then"] == "team" and r["value"] == id_ for r in s.rules): return no("in_use")
+        for p in s.people: p["teams"] = [x for x in p["teams"] if x != id_]
+        return s._drop(s.teams, t, by, "team_removed", at)
+
+    def set_times(s, by, team, answer, solve, at):
+        """The answer time and the solving time in open minutes. One pair for everyone on Free; each team its own from Plus."""
+        t = s._in(s.teams, team); whole = lambda v: isinstance(v, int) and not isinstance(v, bool)
+        if not t: return no("not_found")
+        if not s.may(by, "set_up"): return no("rights")
+        if not whole(answer) or not whole(solve) or answer < 1 or solve < answer: return no("hours")
+        for x in [t] if has(s.tier, "answer_times_by_team") else s.teams: x["answer"], x["solve"] = answer, solve
+        s._did(by, "times_changed", team, at); return yes(team)
+
+    def add_person(s, by, x, at, yes_to_pay=False):
+        """Helpers above those in the plan are for the owner to add, at the price of one more; Free has no more."""
+        if not s.may(by, "people"): return no("rights")
+        if not x["name"].strip() or not x["teams"]: return no("empty")
+        if s.person(x["id"]): return no("same")
+        if any(not s._in(s.teams, t) for t in x["teams"]): return no("not_found")
+        f = s._full("helpers", len(s.people))
+        if f and (s.tier == "free" or not yes_to_pay): return f
+        s.people.append({**x, "online": False, "last": at}); s._did(by, "person_added", x["id"], at); return yes(x["id"])
+
+    def set_person(s, by, id_, x, at):
+        """Open tickets of a team they leave go back to their old place in the line."""
+        if not s.may(by, "people"): return no("rights")
+        p = s.person(id_)
+        if not p or any(not s._in(s.teams, t) for t in x["teams"]): return no("not_found")
+        if not x["name"].strip() or not x["teams"]: return no("empty")
+        p["name"], p["teams"], p["langs"] = x["name"].strip(), list(x["teams"]), list(x["langs"])
+        if x.get("brands"): p["brands"] = list(x["brands"])
+        else: p.pop("brands", None)
+        for t in s.tickets:
+            if t["helper"] == id_ and s._is_open(t) and not t["kept"] and (t["team"] not in p["teams"] or (p.get("brands") and t["brand"] not in p["brands"])): s._free(t, at, "helper_left")
+        s._did(by, "person_changed", id_, at); return yes(id_)
+
+    def set_role(s, by, id_, role, at):
+        p = s.person(id_)
+        if not p: return no("not_found")
+        if not s.may(by, "people") or by == id_: return no("rights")
+        p["role"] = role; s._did(by, "role_changed", id_, at); return yes(id_)
+
+    def remove_person(s, by, id_, at):
+        """Whoever leaves gives back their open tickets, at their old place in the line. The last owner cannot leave."""
+        p = s.person(id_)
+        if not p: return no("not_found")
+        if not s.may(by, "people"): return no("rights")
+        if p["role"] == "owner" and sum(x["role"] == "owner" for x in s.people) == 1: return no("last_owner")
+        for t in s.tickets:
+            if t["helper"] == id_ and t["step"] not in ("solved", "closed"): s._free(t, at, "helper_left")
+        s.left[id_] = p["name"]; return s._drop(s.people, p, by, "person_removed", at)
+
+    def set_online(s, id_, on, at):
+        p = s.person(id_)
+        if not p: return no("not_found")
+        p["online"] = on
+        if on: p["last"] = at
+        return yes(id_)
+
+    def _kind_bad(s, x, me=None):
+        if not x["name"].strip(): return no("empty")
+        if not s._in(s.teams, x["team"]): return no("not_found")
+        return no("same") if any(k is not me and plain(k["name"]) == plain(x["name"]) for k in s.kinds) else None
+
+    def add_kind(s, by, x, at):
+        if not s.may(by, "set_up"): return no("rights")
+        return s._kind_bad(x) or s._put(s.kinds, "k", {"name": x["name"].strip(), "team": x["team"], "words": words_of(x["words"])}, by, "kind_added", at)
+
+    def set_kind(s, by, id_, x, at):
+        if not s.may(by, "set_up"): return no("rights")
+        k = s._in(s.kinds, id_)
+        if not k or not s._in(s.teams, x["team"]): return no("not_found")
+        bad = s._kind_bad(x, k)
+        if bad: return bad
+        k.update(name=x["name"].strip(), team=x["team"], words=words_of(x["words"])); s._did(by, "kind_changed", id_, at); return yes(id_)
+
+    def remove_kind(s, by, id_, at):
+        """Tickets of a removed kind stay with their team and helper."""
+        if not s.may(by, "set_up"): return no("rights")
+        k = s._in(s.kinds, id_)
+        if not k: return no("not_found")
+        for p in s.people:
+            if "knows" in p:
+                p["knows"] = [x for x in p["knows"] if x != id_]
+                if not p["knows"]: del p["knows"]
+        for t in s.tickets:
+            if t["kind"] == id_: t["kind"] = ""
+        return s._drop(s.kinds, k, by, "kind_removed", at)
+
+    def add_ready(s, by, x, at):
+        """From Max a new ready answer waits for the yes of someone who did not write it."""
+        if not s.may(by, "set_up"): return no("rights")
+        if not x["title"].strip() or not any_word(x["text"]): return no("empty")
+        return s._full("ready_answers", len(s.ready)) or s._put(s.ready, "a", {"title": x["title"].strip(), "text": dict(x["text"]), "approved": not has(s.tier, "answer_approval"), "by": by, "used": 0}, by, "ready_added", at)
+
+    def set_ready(s, by, id_, x, at):
+        """Changed words wait for a yes again on the plan that asks for one; the other languages stay as they were."""
+        if not s.may(by, "set_up"): return no("rights")
+        a = s._in(s.ready, id_)
+        if not a: return no("not_found")
+        if not x["title"].strip() or not every_word(x["text"]): return no("empty")
+        a.update(title=x["title"].strip(), text={**a["text"], **x["text"]}, by=by, approved=not has(s.tier, "answer_approval")); s._did(by, "ready_changed", id_, at); return yes(id_)
+
+    def remove_ready(s, by, id_, at):
+        if not s.may(by, "set_up"): return no("rights")
+        a = s._in(s.ready, id_)
+        if not a: return no("not_found")
+        return no("in_use") if any(r["then"] == "ready_answer" and r["value"] == id_ for r in s.rules) else s._drop(s.ready, a, by, "ready_removed", at)
+
+    def approve_ready(s, by, id_, at):
+        a = s._in(s.ready, id_)
+        if not a: return no("not_found")
+        if not s.may(by, "review") or a["by"] == by: return no("rights")
+        a["approved"] = True; s._did(by, "ready_approved", id_, at); return yes(id_)
+
+    def ready_for(s, id_, ticket):
+        """The words of a ready answer for this customer, in their language or the first one it has; nothing is sent by itself."""
+        a, t = s._in(s.ready, id_), s.find(ticket)
+        if not a or not t or not a["approved"]: return None
+        return a["text"].get(t["lang"], next(iter(a["text"].values()), "")).replace("{name}", t["name"]).replace("{number}", t["ref"])
+
+    def add_article(s, by, x, at):
+        if not s.may(by, "set_up"): return no("rights")
+        if not any_word(x["title"]) or not any_word(x["text"]): return no("empty")
+        return s._full("articles", len(s.articles)) or s._put(s.articles, "p", {"title": dict(x["title"]), "text": dict(x["text"]), "live": x["live"], "by": by, "yes": 0, "no": 0}, by, "article_added", at)
+
+    def set_article(s, by, id_, x, at):
+        if not s.may(by, "set_up"): return no("rights")
+        a = s._in(s.articles, id_)
+        if not a: return no("not_found")
+        if not every_word(x["title"]) or not every_word(x["text"]): return no("empty")
+        a["title"].update(x["title"]); a["text"].update(x["text"]); s._did(by, "article_changed", id_, at); return yes(id_)
+
+    def remove_article(s, by, id_, at): return s._remove(s.articles, by, id_, "article_removed", at)
+    def remove_rule(s, by, id_, at): return s._remove(s.rules, by, id_, "rule_removed", at)
+    def _remove(s, rows, by, id_, what, at):
+        if not s.may(by, "set_up"): return no("rights")
+        x = s._in(rows, id_); return s._drop(rows, x, by, what, at) if x else no("not_found")
+
+    def show_article(s, by, id_, live, at):
+        a = s._in(s.articles, id_)
+        if not a: return no("not_found")
+        if not s.may(by, "set_up"): return no("rights")
+        a["live"] = live; s._did(by, "article_shown" if live else "article_hidden", id_, at); return yes(id_)
+
+    def helped(s, id_, good):
+        a = s._in(s.articles, id_)
+        if a and a["live"]: a["yes" if good else "no"] += 1
+
+    def search(s, text, lang):
+        """Articles on the business's help page that speak of the same thing, best first; only shown ones, at most three."""
+        ws = list(dict.fromkeys(w for w in plain(text).split() if len(w) > 2)); own = lambda r: r.get(lang, next(iter(r.values()), ""))
+        hit = [(spoken(own(a["title"]), ws) * 3 + spoken(own(a["text"]), ws), a) for a in s.articles if a["live"]]
+        return [a for n, a in sorted((x for x in hit if x[0] > 0), key=lambda x: (-x[0], -x[1]["yes"], x[1]["id"]))][:3]
+
+    def _rule_bad(s, x):
+        if len(words_of(x["words"])) > R["rules"]["words_max"]: return no("limit", limit=R["rules"]["words_max"])
+        if (x["then"] == "team" and not s._in(s.teams, x["value"])) or (x["then"] == "ready_answer" and not s._in(s.ready, x["value"])): return no("not_found")
+        return no("step") if x["when"] != "opened" and x["then"] in ("team", "urgent") else None
+
+    def add_rule(s, by, x, at):
+        if not s.may(by, "set_up"): return no("rights")
+        return s._rule_bad(x) or s._full("rules", len(s.rules)) or s._put(s.rules, "r", {"when": x["when"], "words": words_of(x["words"]), "then": x["then"], "value": x["value"], "on": True, "runs": 0}, by, "rule_added", at)
+
+    def set_rule(s, by, id_, x, at):
+        if not s.may(by, "set_up"): return no("rights")
+        r = s._in(s.rules, id_)
+        if not r: return no("not_found")
+        bad = s._rule_bad(x)
+        if bad: return bad
+        r.update(when=x["when"], words=words_of(x["words"]), then=x["then"], value=x["value"]); s._did(by, "rule_changed", id_, at); return yes(id_)
+
+    def switch_rule(s, by, id_, on, at):
+        r = s._in(s.rules, id_)
+        if not r: return no("not_found")
+        if not s.may(by, "set_up"): return no("rights")
+        r["on"] = on; s._did(by, "rule_on" if on else "rule_off", id_, at); return yes(id_)
+
+    def try_rule(s, words):
+        """Which past tickets a rule would have met; it writes and sends nothing."""
+        hit = [t for t in s.tickets if not words or spoken(t["text"], words)]
+        return {"met": len(hit), "of": len(s.tickets), "refs": [t["ref"] for t in hit[-5:]]}
+
+    def _run(s, t, when, at):
+        for r in s.rules:
+            if not r["on"] or r["when"] != when or (r["words"] and not spoken(t["text"], r["words"])): continue
+            r["runs"] += 1
+            if r["then"] == "team":
+                t["team"] = r["value"]
+                if not any(k["id"] == t["kind"] and k["team"] == r["value"] for k in s.kinds): t["kind"] = ""
+            elif r["then"] == "urgent": t["urgent"] = True
+            elif r["then"] == "tell_lead": s.told.append({"id": t["id"], "why": when}); t["toldLead"] = True
+            else:
+                said = s.ready_for(r["value"], t["id"])
+                if said:
+                    t["messages"].append({"from": "assistant", "who": "rule", "text": said, "at": at, "origin": f"{r['id']}:{t['id']}:{when}"}); s._in(s.ready, r["value"])["used"] += 1
+            t["steps"].append({"at": at, "by": "rule", "what": f"rule_{r['then']}", "to": r["id"]})
+
+    # ---- tickets
+    def find(s, id_): return s._in(s.tickets, id_)
+    @staticmethod
+    def _is_open(t): return t["step"] in OPEN
+    def _team(s, id_): return s._in(s.teams, id_) or s.teams[0]
+    def _cal(s, team): return (s._in(s.hours, s._team(team)["hours"]) or s.hours[0])["cal"]
+
+    def kind_of(s, text):
+        """The kind of question the customer's own words speak of most clearly; none when two are equal."""
+        n = sorted(((spoken(text, [k["name"], *k["words"]]), k["id"]) for k in s.kinds), key=lambda x: -x[0])
+        return n[0][1] if n and n[0][0] > (n[1][0] if len(n) > 1 else 0) else ""
+
+    def promise_for(s, team, at): m = s._team(team); return bizcal.add(s._cal(m["id"]), at, m["answer"])
+
+    def open(s, customer, name, way, text, lang, at, brand=None, kind=None, origin=None, after=None):
+        """A customer asks. Never refused for a plan: the month's limit only tells the owner. The same message twice joins once."""
+        if not text.strip(): return no("empty")
+        origin = origin if origin is not None else f"{customer}:{at}:{text}"
+        old = next((t for t in s.tickets if t["messages"][0]["origin"] == origin), None)
+        if old: return yes(old["id"])
+        s.seen.add(origin); text = s.clean(text.strip()); kind = kind if s._in(s.kinds, kind) else s.kind_of(text)
+        team = (s._in(s.kinds, kind) or {"team": s.teams[0]["id"]})["team"]; id_ = s._id("q")
+        t = {"id": id_, "ref": s.new_ref(), "customer": customer, "name": name, "way": way, "brand": brand or "main", "lang": lang, "text": text, "kind": kind, "team": team, "urgent": False, "step": "waiting", "helper": None, "kept": False, "passed": 0,
+             "messages": [{"from": "customer", "who": customer, "text": text, "at": at, "origin": origin}], "asked": at, "answered": None, "promise": 0, "solved": None, "paused": None, "pausedFor": 0, "stars": None, "said": "",
+             "main": None, "after": after, "byAssistant": False, "toldLead": False, "review": None, "asks": [], "steps": [{"at": at, "by": customer, "what": "opened"}]}
+        s.tickets.append(t); s._run(t, "opened", at); t["promise"] = s.promise_for(t["team"], at); return yes(id_)
+
+    def _load(s, id_): return sum(t["helper"] == id_ and t["step"] in ("with_helper", "for_customer") for t in s.tickets)
+    def _who(s, t):
+        return [p for p in s.people if (s.may(p["id"], "review") if t["kept"] else t["team"] in p["teams"]) and p["id"] != t["customer"] and ("brands" not in p or t["brand"] in p["brands"]) and ("knows" not in p or not t["kind"] or t["kind"] in p["knows"])]
+
+    def line(s, team, at):
+        """The line of a team, first to be helped first: urgent, a promise about to be missed, then who asked first."""
+        key = lambda x: support_route.order_key({"fast": x[1]["urgent"], "risk": s.clock(x[1]["id"], at)["state"] in ("at_risk", "missed"), "promise": x[1]["promise"], "level": "help", "asked": x[1]["asked"], "n": x[0]})
+        return [t for _, t in sorted(((i, t) for i, t in enumerate(s.tickets) if t["step"] == "waiting" and t["team"] == team), key=key)]
+
+    def assign(s, at):
+        """Gives waiting tickets to people who can solve them: the helper of the last three days, then the language, then the least busy."""
+        out = []
+        for m in s.teams:
+            for t in s.line(m["id"], at):
+                free = [p for p in s._who(t) if p["online"] and s._load(p["id"]) < R["max_open"]]
+                if not free: continue
+                before = [x["helper"] for x in s.tickets if x["customer"] == t["customer"] and x is not t and x["helper"] and at - (x["asked"] if x["solved"] is None else x["solved"]) <= R["same_helper_minutes"]]
+                got, _ = support_route.choose({"account": t["customer"], "desk": m["id"], "skill": m["id"], "right": None, "country": "", "region": None, "lang": t["lang"], "before": before[-1] if before else None},
+                                              [{"id": p["id"], "desk": m["id"], "langs": p["langs"], "load": s._load(p["id"]), "last": p["last"]} for p in free])
+                if got: s._give(t, got, at); out.append({"ticket": t["id"], "helper": got})
+        return out
+
+    def _give(s, t, who, at):
+        t["helper"], t["step"] = who, "with_helper"; p = s.person(who)
+        if p: p["last"] = at
+        t["steps"].append({"at": at, "by": "desk", "what": "given", "to": who})
+    def _resume(s, t, at):
+        if t["paused"] is not None: t["pausedFor"] += bizcal.minutes(s._cal(t["team"]), t["paused"], at); t["paused"] = None
+    def _free(s, t, at, why): s._resume(t, at); t["helper"], t["step"] = None, "waiting"; t["steps"].append({"at": at, "by": "desk", "what": "back_in_line", "why": why})
+
+    def take(s, by, at):
+        """A free helper takes the first ticket of the line they can solve, never one they choose."""
+        p = s.person(by)
+        if not p or not s.may(by, "answer"): return no("rights")
+        for m in p["teams"]:
+            for t in s.line(m, at):
+                if p in s._who(t): s._give(t, by, at); return yes(t["id"])
+        return no("not_found")
+
+    def sees(s, by, id_):
+        """The ticket as this helper may see it: their teams and brands; nobody ever reads their own as staff."""
+        t, p = s.find(id_), s.person(by)
+        if not t or not p or t["customer"] == by or ("brands" in p and t["brand"] not in p["brands"]): return None
+        return t if s.may(by, "review") or t["team"] in p["teams"] or t["helper"] == by or any(a["team"] in p["teams"] for a in t["asks"]) else None
+
+    def say(s, by, id_, text, at, read, origin=None):
+        """An answer. read: how many messages the writer had seen; one answered since is held until they read it."""
+        origin = origin if origin is not None else f"{by}:{at}:{text}"; t = s.sees(by, id_)
+        if not t: mine = s.find(id_); return no("own_ticket" if mine and mine["customer"] == by else "not_found")
+        if origin in s.seen: return yes(id_)
+        if not text.strip(): return no("empty")
+        if t["helper"] != by: return no("not_yours")
+        if not s._is_open(t): return no("step")
+        if any(m["from"] == "customer" or (m["from"] == "helper" and m["who"] != by) for m in t["messages"][read:]): return no("answered_since")
+        s.seen.add(origin); t["messages"].append({"from": "helper", "who": by, "text": s.clean(text.strip()), "at": at, "origin": origin})
+        if t["answered"] is None: t["answered"] = at
+        return yes(id_)
+
+    def note(s, by, id_, text, at):
+        """Only the team reads a note."""
+        t = s.sees(by, id_)
+        if not t: return no("not_found")
+        if not text.strip(): return no("empty")
+        t["messages"].append({"from": "note", "who": by, "text": s.clean(text.strip()), "at": at, "origin": f"{by}:{at}:note"}); return yes(id_)
+
+    def _mine(s, by, id_):
+        t = s.sees(by, id_)
+        return (None, no("not_found")) if not t else (None, no("not_yours")) if t["helper"] != by else (t, None)
+
+    def wait_for(s, by, id_, at):
+        t, bad = s._mine(by, id_)
+        if bad: return bad
+        if t["step"] != "with_helper" or t["answered"] is None: return no("step")
+        t["step"], t["paused"] = "for_customer", at; t["steps"].append({"at": at, "by": by, "what": "for_customer"}); return yes(id_)
+
+    def write(s, customer, id_, text, at, origin=None):
+        """The customer writes again: it goes on with the same helper; a solved ticket opens again within fourteen days, later a new one is tied to it."""
+        origin = origin if origin is not None else f"{customer}:{at}:{text}"; t = s.find(id_)
+        if not t or t["customer"] != customer: return no("not_found")
+        if origin in s.seen: return yes(id_)
+        if not text.strip(): return no("empty")
+        if t["step"] == "closed" or (t["solved"] is not None and at - t["solved"] > R["reopen_minutes"]):
+            return s.open(customer, t["name"], t["way"], text, t["lang"], at, brand=t["brand"], kind=t["kind"], origin=origin, after=t["id"])
+        s.seen.add(origin); t["messages"].append({"from": "customer", "who": customer, "text": s.clean(text.strip()), "at": at, "origin": origin})
+        if t["step"] == "for_customer": s._resume(t, at); t["step"] = "with_helper"
+        if t["step"] == "solved":
+            t["pausedFor"] += bizcal.minutes(s._cal(t["team"]), t["solved"], at); t["solved"], t["byAssistant"] = None, False
+            if not s._in(s.teams, t["team"]): t["team"] = s.teams[0]["id"]
+            t["steps"].append({"at": at, "by": customer, "what": "opened_again"}); h = s.person(t["helper"]) if t["helper"] else None
+            if h and h["online"]: t["step"] = "with_helper"
+            else: t["helper"], t["step"] = None, "waiting"
+        return yes(id_)
+
+    def solve(s, by, id_, at):
+        t, bad = s._mine(by, id_)
+        if bad: return bad
+        if not s._is_open(t) or t["answered"] is None or any(not a["answer"] for a in t["asks"]): return no("step")
+        s._end(t, by, at); return yes(id_)
+
+    def _end(s, t, by, at): s._resume(t, at); t["step"], t["solved"] = "solved", at; t["steps"].append({"at": at, "by": by, "what": "solved"}); s._run(t, "solved", at)
+
+    def assistant_solved(s, customer, id_, answer, at):
+        """Solved by the business's assistant, only when the customer says it is; anything else goes to a person."""
+        t = s.find(id_)
+        if not t or t["customer"] != customer: return no("not_found")
+        if t["step"] != "waiting": return no("step")
+        t["messages"].append({"from": "assistant", "who": "assistant", "text": answer, "at": at, "origin": f"assistant:{id_}"}); t["byAssistant"] = True; s._end(t, "assistant", at); return yes(id_)
+
+    def pass_on(s, by, id_, team, why, at):
+        """To the team that solves it, once, with a reason and everything already written. The next time the lead keeps it to the end."""
+        t, bad = s._mine(by, id_)
+        if bad: return bad
+        if not why.strip(): return no("no_reason")
+        if not s._is_open(t) or t["kept"]: return no("step")
+        lead = t["passed"] >= R["passes"]
+        if not lead and (not s._in(s.teams, team) or team == t["team"]): return no("not_found")
+        s._resume(t, at); t["passed"] += 1; t["helper"], t["step"] = None, "waiting"
+        if lead: t["kept"] = True
+        else:
+            t["team"] = team
+            if not any(k["id"] == t["kind"] and k["team"] == team for k in s.kinds): t["kind"] = ""
+            t["promise"] = min(t["promise"], s.promise_for(team, at))
+        t["steps"].append({"at": at, "by": by, "what": "to_lead" if lead else "passed", "to": "" if lead else team, "why": why.strip()}); return yes(id_, lead=lead)
+
+    def ask(s, by, id_, team, text, at):
+        """One thing asked of another team while the helper keeps the ticket and the customer."""
+        if not s.sees(by, id_): return no("not_found")
+        if not has(s.tier, "side_tasks"): return no("plan")
+        t, bad = s._mine(by, id_)
+        if bad: return bad
+        if not text.strip(): return no("empty")
+        if not s._in(s.teams, team) or team == t["team"]: return no("not_found")
+        a = s._id("s"); t["asks"].append({"id": a, "team": team, "by": by, "text": s.clean(text.strip()), "answer": ""}); t["steps"].append({"at": at, "by": by, "what": "asked_team", "to": team}); return yes(a)
+
+    def answer_ask(s, by, ticket, ask, text, at):
+        t, p = s.find(ticket), s.person(by); a = s._in(t["asks"], ask) if t else None
+        if not a or not p or t["customer"] == by: return no("not_found")
+        if a["team"] not in p["teams"] and not s.may(by, "review"): return no("rights")
+        if not text.strip(): return no("empty")
+        if a["answer"]: return no("step")
+        a["answer"] = s.clean(text.strip()); t["steps"].append({"at": at, "by": by, "what": "team_answered", "to": a["team"]}); return yes(ask)
+
+    def asked_of(s, by):
+        """What other teams asked of this person's teams and nobody answered yet, oldest first."""
+        p = s.person(by)
+        return [(t, a) for t in s.tickets if t["customer"] != by and s._is_open(t) for a in t["asks"] if not a["answer"] and a["by"] != by and a["team"] in p["teams"]] if p else []
+
+    def tie(s, by, main, ids, at):
+        """One problem behind many tickets: they are tied to the main one by a person, and one answer reaches each customer once."""
+        m = s.sees(by, main)
+        if not has(s.tier, "linked_tickets"): return no("plan")
+        if not m or m["main"]: return no("not_found")
+        for id_ in ids:
+            t = s.sees(by, id_)
+            if t and id_ != main and s._is_open(t) and not any(x["main"] == id_ for x in s.tickets): t["main"] = main; t["steps"].append({"at": at, "by": by, "what": "tied", "to": main})
+        return yes(main)
+
+    def untie(s, by, id_, at):
+        t = s.sees(by, id_)
+        if not t or not t["main"]: return no("not_found")
+        main, t["main"] = t["main"], None; t["steps"].append({"at": at, "by": by, "what": "untied", "to": main}); return yes(id_)
+
+    def answer_all(s, by, main, text, agreed, at):
+        """The answer to all of them, in each customer's language where the business wrote it; agreed: a person read it and said yes."""
+        m = s.sees(by, main)
+        if not m: return no("not_found")
+        if m["helper"] != by and not s.may(by, "review"): return no("not_yours")
+        if not agreed: return no("not_approved")
+        first = next((v for v in text.values() if v.strip()), None)
+        if first is None: return no("empty")
+        every = [t for t in [m, *(x for x in s.tickets if x["main"] == main)] if s._is_open(t)]
+        for t in every:
+            t["messages"].append({"from": "helper", "who": by, "text": s.clean(text.get(t["lang"], "").strip() or first.strip()), "at": at, "origin": f"all:{main}:{t['id']}"})
+            if t["answered"] is None: t["answered"] = at
+            s._end(t, by, at)
+        return yes(main, told=len(every))
+
+    def close(s, at):
+        n = [t for t in s.tickets if t["step"] == "solved" and at - t["solved"] > R["reopen_minutes"]]
+        for t in n: t["step"] = "closed"
+        return len(n)
+
+    def clock(s, id_, at, what="answer"):
+        """First the answer, then the solution; only open minutes count, and none while the customer's word is awaited."""
+        t = s.find(id_)
+        if not t: return None
+        m, cal = s._team(t["team"]), s._cal(t["team"]); of, end = m[what], t["answered"] if what == "answer" else t["solved"]
+        upto = end if end is not None else t["paused"] if t["paused"] is not None else at
+        used = bizcal.minutes(cal, t["asked"], upto) - (t["pausedFor"] if what == "solve" else 0); done = end is not None; stop = not done and t["paused"] is not None
+        late = (at > t["promise"] or used > of) if what == "answer" and not done else used > of
+        due = None if done or stop else t["promise"] if what == "answer" else None if used > of else bizcal.add(cal, at, of - used)
+        return {"used": max(0, used), "of": of, "due": due, "state": "missed" if late else "met" if done else "paused" if stop else "at_risk" if used * 10_000 >= of * R["at_risk_bp"] else "running"}
+
+    def tick(s, at):
+        """Every minute: tickets nearly late are handed to the "late" rules once, and a lead always hears of them."""
+        out = []
+        for t in s.tickets:
+            if s._is_open(t) and t["answered"] is None and not any(x["what"] == "nearly_late" for x in t["steps"]) and s.clock(t["id"], at)["state"] in ("at_risk", "missed"):
+                t["steps"].append({"at": at, "by": "desk", "what": "nearly_late"}); s.told.append({"id": t["id"], "why": "late"}); s._run(t, "late", at); out.append(t["id"])
+        return out
+
+    # ---- after the answer
+    def rate(s, customer, id_, stars, said=""):
+        """One rating, from the customer, never asked twice and never forced."""
+        t = s.find(id_)
+        if not t or t["customer"] != customer: return no("not_found")
+        if t["solved"] is None or t["stars"] is not None: return no("step")
+        if not isinstance(stars, int) or isinstance(stars, bool) or not R["stars"][0] <= stars <= R["stars"][1]: return no("stars")
+        t["stars"], t["said"] = stars, s.clean(said.strip()); return yes(id_)
+
+    def to_review(s, by):
+        """Solved tickets for a lead to read: every low rating and one in twenty of the rest, never the lead's own."""
+        if not s.may(by, "review") or not has(s.tier, "reviews"): return []
+        some = [t for t in s.tickets if t["solved"] is not None and not t["byAssistant"] and t["review"] is None and t["helper"] != by and s.sees(by, t["id"])]
+        return [t for i, t in enumerate(some) if (t["stars"] is not None and t["stars"] <= 2) or i % R["review_one_in"] == 0]
+
+    def review(s, by, id_, good, text):
+        t = s.find(id_)
+        if not t or t not in s.to_review(by): return no("not_found")
+        if not good and not text.strip(): return no("no_reason")
+        t["review"] = {"by": by, "good": good, "text": s.clean(text.strip())}; return yes(id_)
+
+    def report(s, by, start, to):
+        """The figures of a time. Free looks back seven days, Plus a year; nobody else's tickets are ever in them."""
+        if not s.may(by, "reports"): return no("rights")
+        days = R["report_days"][s.tier]
+        if days is not None and to - start > days * 1440: return no("plan", limit=days)
+        every = [t for t in s.tickets if start <= t["asked"] < to]; done = [t for t in every if t["solved"] is not None]; people = [t for t in done if not t["byAssistant"]]; said = [t for t in every if t["answered"] is not None]
+        did = lambda t, *what: any(x["what"] in what for x in t["steps"])
+        def count(f):
+            n = {}
+            for t in every: n[t[f]] = n.get(t[f], 0) + 1
+            return [{"id": k, "n": v} for k, v in sorted(n.items(), key=lambda x: (-x[1], x[0]))]
+        return {"from": start, "to": to, "tickets": len(every), "solved": len(done), "byAssistant": len(done) - len(people), "firstPerson": sum(t["passed"] == 0 and not did(t, "opened_again", "back_in_line") for t in people),
+                "answeredCount": len(said), "inTime": sum(t["answered"] <= t["promise"] for t in said), "again": sum(did(t, "opened_again") for t in every),
+                "stars": {"count": sum(t["stars"] is not None for t in every), "sum": sum(t["stars"] or 0 for t in every)}, "kinds": count("kind"), "teams": count("team")}
+
+    def used(s, at, month_start):
+        """What the month used, for the plan page and the owner's notice."""
+        m = [t for t in s.tickets if month_start <= t["asked"] <= at]
+        return {"helpers": len(s.people), "tickets_a_month": len(m), "assistant_solves_a_month": sum(t["byAssistant"] for t in m), "teams": len(s.teams), "calendars": len(s.hours), "ready_answers": len(s.ready), "articles": len(s.articles), "rules": len(s.rules), "brands": len({t["brand"] for t in s.tickets})}
+
+    def take_data(s, by, at):
+        """Everything the business wrote and received, for the owner, on every plan."""
+        if not s.may(by, "take_data"): return None
+        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets")}})
+
+    def for_customer(s, customer, id_):
+        """What a customer sees of their own ticket: no notes, no reasons between staff, no other customer."""
+        t = s.find(id_)
+        if not t or t["customer"] != customer: return None
+        h = s.person(t["helper"]) if t["helper"] else None
+        return {"ref": t["ref"], "step": t["step"], "helper": h["name"] if h else "", "promise": t["promise"], "messages": copy.deepcopy([m for m in t["messages"] if m["from"] != "note"])}
