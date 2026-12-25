@@ -104,6 +104,33 @@ class Own(unittest.TestCase):
         finally:
             s.shutdown(); s.server_close()
 
+    def test_one_download_for_the_whole_shop_over_its_wifi(self):
+        import os as o, tempfile
+        from identity.offline import DeviceKey
+        from services import rian_package as P
+        with tempfile.TemporaryDirectory() as box:
+            made, key, size = o.path.join(box, "m"), DeviceKey(), P.PACKAGE["part_bytes"]
+            data = o.urandom(size + 777)
+            with open(made, "wb") as f:
+                f.write(data)
+            m = P.make(made, "flex", "1.0", 1, "a/b", "abc", "mit", "A maker", key)
+            mine, theirs = P.Shelf(o.path.join(box, "a"), key.public), P.Shelf(o.path.join(box, "b"), key.public)
+            mine.fetch(m, [lambda want: data[:size] if want == m["parts"][0] else data[size:]])
+            self.assertTrue(mine.switch(m, lambda path: True)["ok"])
+            self.h.shelves = (mine,)
+            s = H.serve(self.h, "127.0.0.1")
+            try:
+                d = self.device("ama", send=H.over_wifi("127.0.0.1", s.server_port))
+                got = d.call("ama", "copies")["lists"][0]
+                self.assertEqual(m, got)
+                self.assertEqual([2], theirs.fetch(got, [lambda want: d.part("ama", want)])["from"])
+                self.assertTrue(theirs.switch(got, lambda path: True)["ok"])
+                self.assertIsNone(d.part("ama", "0" * 64))
+                with open(theirs.file(got), "rb") as f:
+                    self.assertEqual(data, f.read())
+            finally:
+                s.shutdown(); s.server_close()
+
     def test_a_role_never_sees_more_than_it_may(self):
         d = self.device("ama"); list(d.chat("ama", "volt", "What does Ama earn?").ask({"system": "", "messages": [{"role": "user", "content": "What does Ama earn?"}]}))
         self.assertNotIn("180,000", json.dumps(self.model.seen))

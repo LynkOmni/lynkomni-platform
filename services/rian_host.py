@@ -33,10 +33,11 @@ def _pack(o):
 
 class Host:
     """people: {person: {"role", "branch"}}; models: {name: a chat model}; records(role, branch, person, question) -> [{"name", "text"}] reads only what
-    that role may see; line: services/rian_line.py Line, for Crux."""
-    def __init__(self, db, business, plan, people, models, records, clock, line=None, speech=None):
+    that role may see; line: services/rian_line.py Line, for Crux; speech: the file of the speech model; shelves: the models kept here that the
+    shop's other devices may copy (services/rian_package.py Shelf)."""
+    def __init__(self, db, business, plan, people, models, records, clock, line=None, speech=None, shelves=()):
         self.db, self.business, self.plan, self.people, self.models, self.records, self.clock, self.line = db, business, plan, people, models, records, clock, line
-        self.speech = speech
+        self.speech, self.shelves = speech, tuple(shelves)
         self.key, self.on, self.code, self.lock, self.room = DeviceKey(), False, None, threading.RLock(), threading.BoundedSemaphore(AT_ONCE)
         self.priv, self.pub = sealing.generate_keypair()                      # in production both keys live in the computer's own key store
         db.execute("create table if not exists rian_devices(key text primary key, seal text not null, name text not null, people text not null, last integer not null, gone integer not null)")
@@ -141,6 +142,11 @@ class Host:
             return reply(last=True, **r)
         if do == "photo":
             return self._photo(a, reply)
+        if do == "copies":                                                    # the signed lists; the other device checks LynkOmni's signature itself
+            return reply(last=True, ok=True, lists=[m for m in (s.current() for s in self.shelves) if m])
+        if do == "part":
+            part = next((p for p in (s.give(a.get("want")) for s in self.shelves) if p is not None), None)
+            return reply(last=True, ok=part is not None, **({"part_64": base64.b64encode(part).decode()} if part is not None else {"why": "not_here"}))
         if do == "voice":
             return self._voice(a, reply)
         if do != "chat" or a.get("model") not in self.models:
@@ -239,6 +245,11 @@ class Device:
         else:
             return {"ok": False, "why": "too_big"}
         return self.call(person, "photo", w=w, h=h, grey=data, lang=lang)
+
+    def part(self, person, want):
+        """One part of a model from the shop's own computer, for services/rian_package.py Shelf.fetch, which checks its fingerprint."""
+        r = self.call(person, "part", want=want)
+        return base64.b64decode(r["part_64"]) if r["ok"] else None
 
     def voice(self, person, samples, lang):
         """What the person said (16-bit samples, 16,000 a second), as words to look at before they are sent; the computer keeps nothing."""
