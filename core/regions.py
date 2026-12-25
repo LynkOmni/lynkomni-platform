@@ -14,7 +14,9 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
             "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "document_reading", "tax_filing", "mail_calendar",
-            "campaign_email", "campaign_text"]
+            "campaign_email", "campaign_text", "ads_outside"]
+# LYNKADS (owner, 2026-12-25): "ads_outside" (adverts on Facebook, Google, TikTok and the other outside platforms, in the business's own
+# account there) is off until a platform is signed (services/ad_platforms.py); adverts inside LynkOmni keep their own flag "ads".
 # CAMPAIGNS (enterprise step 11, 2026-12-23): "campaign_email" and "campaign_text" (the partners that send a business's own marketing
 # messages; the business pays) are off until one is signed in the country (services/campaign_partners.py); in-app messages work everywhere.
 # TAX FILING (enterprise step 11, 2026-12-23): "tax_filing" (the tax authority's own filing connection or a certified filing partner; the

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "aa695234e00160c0e5a94af9c4009fe3279839ee92a68d58abb4b4fd5e94203c",
+ "source_sha256": "beb93ede176f558eb325a49cdd169f005e496dbd163b62d2b0305d6e100cd260",
  "texts": {
   "hub_act_add_keys": "Đã thêm khóa",
   "hub_act_add_provider": "Đã thêm nhà cung cấp",
@@ -300,6 +300,7 @@
   "hub_sp_trouble": "Khách ít gặp rắc rối",
   "hub_sp_works": "Có trả lời",
   "hub_w_sample": "Đối tác mẫu {n}",
-  "role_legal_reviewer": "Luật sư"
+  "role_legal_reviewer": "Luật sư",
+  "hub_slot_ad_platforms": "Nền tảng quảng cáo"
  }
 }

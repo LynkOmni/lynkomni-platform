@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "aa695234e00160c0e5a94af9c4009fe3279839ee92a68d58abb4b4fd5e94203c",
+ "source_sha256": "beb93ede176f558eb325a49cdd169f005e496dbd163b62d2b0305d6e100cd260",
  "texts": {
   "hub_act_add_keys": "Ключи добавлены",
   "hub_act_add_provider": "Поставщик добавлен",
@@ -300,6 +300,7 @@
   "hub_sp_trouble": "Мало проблем у клиентов",
   "hub_sp_works": "Отвечает",
   "hub_w_sample": "Партнёр для примера {n}",
-  "role_legal_reviewer": "Юрист"
+  "role_legal_reviewer": "Юрист",
+  "hub_slot_ad_platforms": "Рекламные платформы"
  }
 }

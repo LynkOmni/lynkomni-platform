@@ -1420,6 +1420,42 @@
    "who_pays": "user"
   },
   {
+   "id": "ad_platforms",
+   "name": "Outside advertising platforms (Facebook and Instagram, Google and YouTube, TikTok and the others)",
+   "kind": "ad_platform",
+   "used_by": [
+    "ads_outside"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.ad_platforms:AdPlatform",
+   "sandbox": "services.ad_platforms:SandboxAdPlatform",
+   "needed_from_provider": [
+    "app review and company verification at each platform",
+    "permission to manage a business's own advert account",
+    "campaign, limit, result and refusal-reason API",
+    "sandbox and live API keys"
+   ],
+   "placeholders": [
+    {
+     "file": "services/ad_platforms.py",
+     "token": "SandboxAdPlatform"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkAds (owner, 2026-12-25): the business uses its own account and the platform charges it directly; LynkOmni pays and holds nothing. Each platform joins on its own through the Partner Hub. Never betting adverts.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
    "id": "monitoring_centre",
    "name": "24/7 monitoring centre",
    "kind": "monitoring",

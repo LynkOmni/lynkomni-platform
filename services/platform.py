@@ -38,6 +38,8 @@ class Platform(_Base):
         s.identity = StepUp()
         s.services.identity = s.identity
         from services.ad_sales import AdSales
+        from services.ad_outside import AdOutside
+        s.ad_outside = AdOutside(s)                            # LynkAds on outside platforms: one campaign, one budget, one honest count (build section 12)
         s.ad_sales = AdSales(s)                                # selling adverts: portal, looks, odd clicks and invoices (build section 12, 67.14 and 93.6)
         s.dev = DevPlatform(s.c, s.billing, s.rights)
         s.ids, s.vault, s.caps = IdAllocator(s.c.store.db), PiiVault(s.c.store.db), Capabilities(s.c.store.db)

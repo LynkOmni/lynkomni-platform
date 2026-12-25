@@ -11217,6 +11217,140 @@
     "publisher verification for the delegated calendar and mail permissions"
    ],
    "cost": "free"
+  },
+  {
+   "id": "meta_marketing_api",
+   "name": "Meta Marketing API (Facebook, Instagram, Messenger, Threads)",
+   "slots": [
+    "ad_platforms"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "on_request",
+   "route": "apply",
+   "signup": "https://developers.facebook.com/",
+   "docs": "https://developers.facebook.com/docs/marketing-apis",
+   "ask_for": [
+    "business verification of CruxOmni Group",
+    "app review for managing a business's own advert account"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "google_ads_api",
+   "name": "Google Ads API (Search, YouTube, Maps, Display)",
+   "slots": [
+    "ad_platforms"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "on_request",
+   "route": "apply",
+   "signup": "https://ads.google.com/",
+   "docs": "https://developers.google.com/google-ads/api/docs/start",
+   "ask_for": [
+    "developer token and access level",
+    "list of the functions the tool must offer"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "tiktok_business_api",
+   "name": "TikTok API for Business",
+   "slots": [
+    "ad_platforms"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "on_request",
+   "route": "apply",
+   "signup": "https://business-api.tiktok.com/",
+   "docs": "https://business-api.tiktok.com/portal/docs",
+   "ask_for": [
+    "company check, app review and data security check"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "microsoft_ads_api",
+   "name": "Microsoft Advertising API",
+   "slots": [
+    "ad_platforms"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "on_request",
+   "route": "apply",
+   "signup": "https://ads.microsoft.com/",
+   "docs": "https://learn.microsoft.com/advertising/guides/",
+   "ask_for": [
+    "developer token"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "linkedin_marketing_api",
+   "name": "LinkedIn Marketing API",
+   "slots": [
+    "ad_platforms"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "on_request",
+   "route": "apply",
+   "signup": "https://developer.linkedin.com/",
+   "docs": "https://learn.microsoft.com/linkedin/marketing/",
+   "ask_for": [
+    "Advertising API access, decided by LinkedIn"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "amazon_ads_api",
+   "name": "Amazon Ads API",
+   "slots": [
+    "ad_platforms"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_lwa",
+   "sandbox": "on_request",
+   "route": "apply",
+   "signup": "https://advertising.amazon.com/API/docs",
+   "docs": "https://advertising.amazon.com/API/docs",
+   "ask_for": [
+    "API access for managing sellers' and vendors' own accounts"
+   ],
+   "cost": "free"
   }
  ],
  "authorities": {

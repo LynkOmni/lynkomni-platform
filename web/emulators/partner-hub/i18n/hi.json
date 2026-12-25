@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "aa695234e00160c0e5a94af9c4009fe3279839ee92a68d58abb4b4fd5e94203c",
+ "source_sha256": "beb93ede176f558eb325a49cdd169f005e496dbd163b62d2b0305d6e100cd260",
  "texts": {
   "hub_act_add_keys": "चाबियाँ जोड़ी गईं",
   "hub_act_add_provider": "प्रदाता जोड़ा गया",
@@ -300,6 +300,7 @@
   "hub_sp_trouble": "ग्राहकों को कम समस्याएँ",
   "hub_sp_works": "जवाब देता है",
   "hub_w_sample": "नमूना साझेदार {n}",
-  "role_legal_reviewer": "वकील"
+  "role_legal_reviewer": "वकील",
+  "hub_slot_ad_platforms": "विज्ञापन प्लेटफ़ॉर्म"
  }
 }

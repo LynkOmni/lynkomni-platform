@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-AegGrmes/fRYUpUYZ4W9CQRmGni6u7IM5Oid/2c8Qz0=' 'sha256-k+iEHZi4OOASUva3M9srNntt3Wi+EylcMApWAcC/FgU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-SYVWwRZU/XrV2lZwNEJuvtpAsQdb7/Yetf2DmECLW9w=' 'sha256-bMASIS7wU77PTv/UP5+9W3oArAV+2ncxMBNYdo6jsME='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -4933,7 +4933,7 @@ const NAME_INFO_KEYS = { question: "nmi_what_q", answer: "nmi_what_a" };
 
 // ---- ts/src/usernames.generated.js
 const USERNAME_RULE = { "min": 3, "max": 30, "pattern": "^(?!\\.)(?!.*\\.\\.)(?!.*\\.$)[a-z0-9._]{3,30}$", "reserved_endings": [".com", ".net", ".org", ".app", ".io", ".co", ".ai", ".dev", ".africa", ".rw", ".ke", ".ng", ".tz", ".ug", ".gh", ".ae", ".uk", ".us", ".fr", ".de", ".in", ".za"], "look_alike_map": { "0": "o", "1": "l", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "9": "g", "_": "", ".": "", "i": "l", "j": "l", "rn": "m", "vv": "w" } };
-const RESERVED = new Set(["247monitoringcentre", "abuse", "academy", "acc", "account", "accounts", "addemandandmeasurement", "admin", "administrator", "ads", "age", "agent", "agentpartners", "agents", "airalo", "airtel", "airtelmoney", "anonymous", "api", "app", "apple", "applepayandgooglepaytokensvtsandmdes", "apps", "archives", "assist", "attend", "background", "backgroundandreferencecheckprovider", "bank", "bankfeedsaccountinformation", "banks", "bankterminallink", "banktransferandpayout", "benefit", "bet", "betting", "billers", "billing", "booking", "bookings", "calendar", "call", "callpartner", "campaigns", "cardpaymentsacquirer", "cardperkspartnerloungeaccesstravelinsurancepurchaseprotection", "cards", "cart", "cash", "cctv", "centre", "certified", "chat", "chatappandsocialpageconnectors", "check", "checkout", "checks", "classes", "code", "collectionpartners", "collectors", "connectedcar", "connectedcardatapartner", "connection", "connector", "connectors", "contactless", "content", "contentsafetycheck", "continue", "continuewithgooglemicrosoftandapple", "counter", "countryandlocationlookup", "countrypayrollengine", "cover", "covergenius", "crm", "cruxomni", "currency", "custody", "debit", "debitcardaccountpartnerbankoremoneyinstitution", "deliverypartners", "demo", "depositprotection", "depositprotectionschemes", "dev", "developer", "developers", "digital", "directory", "disputeevidencehandofflynkproof", "doc", "docs", "document", "documentreadingbillsreceiptsandpaperforms", "drone", "duffel", "ebm", "edgenetworkandcdnlynkedge", "efris", "einvoice", "emailandcalendarconnectionapersonsownmailboxandcalendar", "emailpartnerforlynkgrowcampaigns", "emoney", "employerofrecord", "employerofrecordpartners", "employment", "engine", "engines", "enterprise", "essential", "essentials", "etims", "examboard", "exchange", "explore", "external", "fee", "feeds", "files", "filestorageandmalwarescanningmerchantlogos", "filing", "fiscal", "flightstatus", "forecasts", "foreignexchangerates", "forms", "fraud", "gate", "genius", "google", "government", "governmentfeecollectors", "gps", "grow", "guard", "health", "help", "hr", "hub", "identity", "identitychecked", "identitypartnerforage", "identitypartnerforidentitycheckedsignaturesinlynkfiles", "information", "institution", "insurer", "inv", "invoice", "invoices", "iot", "job", "jobs", "kenya", "kenyakraetims", "kra", "language", "languagemodelforlynkassist", "legal", "licensedbettingoperatorsforthebettingcounter", "licensedcurrencyandmoneytransferpartnerforlynkexchange", "licensedfinancingpartner", "licensedinsurancepartner", "licensedlenderforlynkcrestcreditcards", "licensedlenderforpayinparts", "licensednotaryservice", "licensedrentinsurer", "licensedsplitpayoutproviderlynksplit", "list", "listing", "listings", "live", "livesessionsandclassesstorefront", "login", "lynk", "lynkacademy", "lynkacc", "lynkassist", "lynkattend", "lynkbet", "lynkblog", "lynkbooking", "lynkcart", "lynkcctv", "lynkchat", "lynkcheck", "lynkcheckout", "lynkcrest", "lynkcrm", "lynkdev", "lynkedge", "lynkessential", "lynkexchange", "lynkfiles", "lynkgate", "lynkgps", "lynkgrow", "lynkguard", "lynkhealth", "lynkhr", "lynkid", "lynkinv", "lynkjobs", "lynkletter", "lynkmap", "lynkmarket", "lynkmedix", "lynkmedixcare", "lynkmedixcover", "lynkmedixsupply", "lynkmesh", "lynkmotion", "lynkmotion_air", "lynkmotion_land", "lynkmotion_sea", "lynkmpay", "lynkoid", "lynkomni", "lynkops", "lynkpos", "lynkproject", "lynkproof", "lynkproperty", "lynkqueue", "lynkrecover", "lynkrewards", "lynkschool", "lynksentry", "lynksplit", "lynkstat", "lynkstock", "lynksuite", "lynksupport", "lynksurvey", "lynktrace", "lynkvcard", "lynkvote", "mail", "mailbox", "map", "mapandsearchlistingconnectors", "market", "marketplace", "marketplacesuppliersandfulfilment", "match", "mdes", "medix", "merchantofrecordandtaxondigitalsalesstorefront", "messaging", "microsoft", "mirrors", "mobilenetworksforthephoneownercheckkycmatchandsimswap", "moneytransfer", "monitoring", "motion", "motion_air", "motion_land", "motion_sea", "mpay", "mpesa", "mtn", "mtnmobilemoney", "national", "nationalidentityconnectorsforlynkvote", "nearbyrelaytransportlynkmesh", "networks", "news", "notary", "null", "official", "officialdronezones", "onlineshop", "onlineshoppluginlistings", "ops", "orders", "organisation", "other", "otherjobsitesandsearchenginesjoblistings", "outside", "outsidewarehouses", "own", "owner", "page", "panel", "paper", "parking", "partner", "partners", "parts", "pay", "payment", "payroll", "pension", "pensionandbenefitproviders", "person", "phone", "physicalcompanioncardkycandfulfilment", "plans", "plugin", "police", "pos", "postal", "printing", "printingandpostalpartnerforlynkvote", "privacy", "project", "property", "propertysite", "propertysiteconnectors", "protection", "public", "publicemploymentservices", "qrpayments", "qualification", "qualificationandexamboardconnectors", "qualified", "queue", "quote", "quotes", "reader", "reading", "receipt", "receipts", "record", "recover", "reference", "refund", "refunds", "register", "registrationgateway", "rent", "results", "return", "reviews", "reward", "rewardandlynksurveypanelpaymentpartner", "rewards", "root", "rra", "rwanda", "rwandarraebm", "safety", "sales", "sample", "satellite", "satellitemessaging", "scanningpartnerforofficefilesandarchivesinlynkfiles", "schemes", "school", "screening", "sdk", "seal", "search", "security", "sentry", "service", "services", "sessions", "shipposition", "shippositionandflightstatusdata", "shop", "shops", "short", "signatures", "signin", "signup", "sim", "sites", "smsemailandpushdelivery", "social", "staff", "staffdirectoryconnectortheorganisationsownloginandstafflist", "standing", "stat", "status", "stock", "storefront", "storefrontfilestoragescanninganddelivery", "suite", "supplier", "suppliers", "supplierscreeningpartner", "support", "survey", "swap", "system", "tables", "tanzania", "tanzaniatravfd", "tap", "taptopayonaphonecontactlesswithoutacardreader", "tax", "taxoffice", "taxofficeeinvoiceconnectororcertifiedeinvoicepartner", "taxreturnfilingtaxauthorityconnection", "tenant", "tenantscreeningprovider", "terminaldrivers", "test", "text", "textandussdpartnerforlynkattendlynkqueueandlynksurvey", "textmessage", "textpartnerforlynkgrowcampaigns", "toll", "tra", "trace", "track", "tracker", "trackerdataplansiotsim", "tracking", "trainline", "transportcardtollandparkingbillers", "travelfraudpartner", "travelmoneypartner", "trustservice", "trustservicepartnerforqualifiedsignaturesinlynkfiles", "trustservicepartnerforthelegalsealonlynkvoteresults", "uganda", "ugandauraefris", "undefined", "upi", "ura", "ussd", "ussdtextmessageshortcodeandvoicemenugateway", "vcard", "verified", "verify", "vfd", "viator", "virtualcardissuerandbinsponsor", "voicecall", "voicecallpartnerforlynksurvey", "voicemenu", "void", "vote", "voyages", "vts", "warehouses", "weather", "weatherforecastsforvoyagesandflights", "without", "witness", "witnessmirrorsoflynkvotespubliclist", "www", "zones"]);
+const RESERVED = new Set(["247monitoringcentre", "abuse", "academy", "acc", "account", "accounts", "addemandandmeasurement", "admin", "administrator", "ads", "advertising", "age", "agent", "agentpartners", "agents", "airalo", "airtel", "airtelmoney", "anonymous", "api", "app", "apple", "applepayandgooglepaytokensvtsandmdes", "apps", "archives", "assist", "attend", "background", "backgroundandreferencecheckprovider", "bank", "bankfeedsaccountinformation", "banks", "bankterminallink", "banktransferandpayout", "benefit", "bet", "betting", "billers", "billing", "booking", "bookings", "calendar", "call", "callpartner", "campaigns", "cardpaymentsacquirer", "cardperkspartnerloungeaccesstravelinsurancepurchaseprotection", "cards", "cart", "cash", "cctv", "centre", "certified", "chat", "chatappandsocialpageconnectors", "check", "checkout", "checks", "classes", "code", "collectionpartners", "collectors", "connectedcar", "connectedcardatapartner", "connection", "connector", "connectors", "contactless", "content", "contentsafetycheck", "continue", "continuewithgooglemicrosoftandapple", "counter", "countryandlocationlookup", "countrypayrollengine", "cover", "covergenius", "crm", "cruxomni", "currency", "custody", "debit", "debitcardaccountpartnerbankoremoneyinstitution", "deliverypartners", "demo", "depositprotection", "depositprotectionschemes", "dev", "developer", "developers", "digital", "directory", "disputeevidencehandofflynkproof", "doc", "docs", "document", "documentreadingbillsreceiptsandpaperforms", "drone", "duffel", "ebm", "edgenetworkandcdnlynkedge", "efris", "einvoice", "emailandcalendarconnectionapersonsownmailboxandcalendar", "emailpartnerforlynkgrowcampaigns", "emoney", "employerofrecord", "employerofrecordpartners", "employment", "engine", "engines", "enterprise", "essential", "essentials", "etims", "examboard", "exchange", "explore", "external", "facebook", "fee", "feeds", "files", "filestorageandmalwarescanningmerchantlogos", "filing", "fiscal", "flightstatus", "forecasts", "foreignexchangerates", "forms", "fraud", "gate", "genius", "google", "government", "governmentfeecollectors", "gps", "grow", "guard", "health", "help", "hr", "hub", "identity", "identitychecked", "identitypartnerforage", "identitypartnerforidentitycheckedsignaturesinlynkfiles", "information", "instagram", "institution", "insurer", "inv", "invoice", "invoices", "iot", "job", "jobs", "kenya", "kenyakraetims", "kra", "language", "languagemodelforlynkassist", "legal", "licensedbettingoperatorsforthebettingcounter", "licensedcurrencyandmoneytransferpartnerforlynkexchange", "licensedfinancingpartner", "licensedinsurancepartner", "licensedlenderforlynkcrestcreditcards", "licensedlenderforpayinparts", "licensednotaryservice", "licensedrentinsurer", "licensedsplitpayoutproviderlynksplit", "list", "listing", "listings", "live", "livesessionsandclassesstorefront", "login", "lynk", "lynkacademy", "lynkacc", "lynkassist", "lynkattend", "lynkbet", "lynkblog", "lynkbooking", "lynkcart", "lynkcctv", "lynkchat", "lynkcheck", "lynkcheckout", "lynkcrest", "lynkcrm", "lynkdev", "lynkedge", "lynkessential", "lynkexchange", "lynkfiles", "lynkgate", "lynkgps", "lynkgrow", "lynkguard", "lynkhealth", "lynkhr", "lynkid", "lynkinv", "lynkjobs", "lynkletter", "lynkmap", "lynkmarket", "lynkmedix", "lynkmedixcare", "lynkmedixcover", "lynkmedixsupply", "lynkmesh", "lynkmotion", "lynkmotion_air", "lynkmotion_land", "lynkmotion_sea", "lynkmpay", "lynkoid", "lynkomni", "lynkops", "lynkpos", "lynkproject", "lynkproof", "lynkproperty", "lynkqueue", "lynkrecover", "lynkrewards", "lynkschool", "lynksentry", "lynksplit", "lynkstat", "lynkstock", "lynksuite", "lynksupport", "lynksurvey", "lynktrace", "lynkvcard", "lynkvote", "mail", "mailbox", "map", "mapandsearchlistingconnectors", "market", "marketplace", "marketplacesuppliersandfulfilment", "match", "mdes", "medix", "merchantofrecordandtaxondigitalsalesstorefront", "messaging", "microsoft", "mirrors", "mobilenetworksforthephoneownercheckkycmatchandsimswap", "moneytransfer", "monitoring", "motion", "motion_air", "motion_land", "motion_sea", "mpay", "mpesa", "mtn", "mtnmobilemoney", "national", "nationalidentityconnectorsforlynkvote", "nearbyrelaytransportlynkmesh", "networks", "news", "notary", "null", "official", "officialdronezones", "onlineshop", "onlineshoppluginlistings", "ops", "orders", "organisation", "other", "otherjobsitesandsearchenginesjoblistings", "others", "outside", "outsideadvertisingplatformsfacebookandinstagramgoogleandyoutubetiktokandtheothers", "outsidewarehouses", "own", "owner", "page", "panel", "paper", "parking", "partner", "partners", "parts", "pay", "payment", "payroll", "pension", "pensionandbenefitproviders", "person", "phone", "physicalcompanioncardkycandfulfilment", "plans", "platforms", "plugin", "police", "pos", "postal", "printing", "printingandpostalpartnerforlynkvote", "privacy", "project", "property", "propertysite", "propertysiteconnectors", "protection", "public", "publicemploymentservices", "qrpayments", "qualification", "qualificationandexamboardconnectors", "qualified", "queue", "quote", "quotes", "reader", "reading", "receipt", "receipts", "record", "recover", "reference", "refund", "refunds", "register", "registrationgateway", "rent", "results", "return", "reviews", "reward", "rewardandlynksurveypanelpaymentpartner", "rewards", "root", "rra", "rwanda", "rwandarraebm", "safety", "sales", "sample", "satellite", "satellitemessaging", "scanningpartnerforofficefilesandarchivesinlynkfiles", "schemes", "school", "screening", "sdk", "seal", "search", "security", "sentry", "service", "services", "sessions", "shipposition", "shippositionandflightstatusdata", "shop", "shops", "short", "signatures", "signin", "signup", "sim", "sites", "smsemailandpushdelivery", "social", "staff", "staffdirectoryconnectortheorganisationsownloginandstafflist", "standing", "stat", "status", "stock", "storefront", "storefrontfilestoragescanninganddelivery", "suite", "supplier", "suppliers", "supplierscreeningpartner", "support", "survey", "swap", "system", "tables", "tanzania", "tanzaniatravfd", "tap", "taptopayonaphonecontactlesswithoutacardreader", "tax", "taxoffice", "taxofficeeinvoiceconnectororcertifiedeinvoicepartner", "taxreturnfilingtaxauthorityconnection", "tenant", "tenantscreeningprovider", "terminaldrivers", "test", "text", "textandussdpartnerforlynkattendlynkqueueandlynksurvey", "textmessage", "textpartnerforlynkgrowcampaigns", "tiktok", "toll", "tra", "trace", "track", "tracker", "trackerdataplansiotsim", "tracking", "trainline", "transportcardtollandparkingbillers", "travelfraudpartner", "travelmoneypartner", "trustservice", "trustservicepartnerforqualifiedsignaturesinlynkfiles", "trustservicepartnerforthelegalsealonlynkvoteresults", "uganda", "ugandauraefris", "undefined", "upi", "ura", "ussd", "ussdtextmessageshortcodeandvoicemenugateway", "vcard", "verified", "verify", "vfd", "viator", "virtualcardissuerandbinsponsor", "voicecall", "voicecallpartnerforlynksurvey", "voicemenu", "void", "vote", "voyages", "vts", "warehouses", "weather", "weatherforecastsforvoyagesandflights", "without", "witness", "witnessmirrorsoflynkvotespubliclist", "www", "youtube", "zones"]);
 
 // ---- ts/src/usernames.js
 
@@ -6299,7 +6299,7 @@ function pageWaiting(w, st, screen, t, redraw, area) {
 const SH = (() => {
 // ---- ts/src/usernames.generated.js
 const USERNAME_RULE = { "min": 3, "max": 30, "pattern": "^(?!\\.)(?!.*\\.\\.)(?!.*\\.$)[a-z0-9._]{3,30}$", "reserved_endings": [".com", ".net", ".org", ".app", ".io", ".co", ".ai", ".dev", ".africa", ".rw", ".ke", ".ng", ".tz", ".ug", ".gh", ".ae", ".uk", ".us", ".fr", ".de", ".in", ".za"], "look_alike_map": { "0": "o", "1": "l", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "9": "g", "_": "", ".": "", "i": "l", "j": "l", "rn": "m", "vv": "w" } };
-const RESERVED = new Set(["247monitoringcentre", "abuse", "academy", "acc", "account", "accounts", "addemandandmeasurement", "admin", "administrator", "ads", "age", "agent", "agentpartners", "agents", "airalo", "airtel", "airtelmoney", "anonymous", "api", "app", "apple", "applepayandgooglepaytokensvtsandmdes", "apps", "archives", "assist", "attend", "background", "backgroundandreferencecheckprovider", "bank", "bankfeedsaccountinformation", "banks", "bankterminallink", "banktransferandpayout", "benefit", "bet", "betting", "billers", "billing", "booking", "bookings", "calendar", "call", "callpartner", "campaigns", "cardpaymentsacquirer", "cardperkspartnerloungeaccesstravelinsurancepurchaseprotection", "cards", "cart", "cash", "cctv", "centre", "certified", "chat", "chatappandsocialpageconnectors", "check", "checkout", "checks", "classes", "code", "collectionpartners", "collectors", "connectedcar", "connectedcardatapartner", "connection", "connector", "connectors", "contactless", "content", "contentsafetycheck", "continue", "continuewithgooglemicrosoftandapple", "counter", "countryandlocationlookup", "countrypayrollengine", "cover", "covergenius", "crm", "cruxomni", "currency", "custody", "debit", "debitcardaccountpartnerbankoremoneyinstitution", "deliverypartners", "demo", "depositprotection", "depositprotectionschemes", "dev", "developer", "developers", "digital", "directory", "disputeevidencehandofflynkproof", "doc", "docs", "document", "documentreadingbillsreceiptsandpaperforms", "drone", "duffel", "ebm", "edgenetworkandcdnlynkedge", "efris", "einvoice", "emailandcalendarconnectionapersonsownmailboxandcalendar", "emailpartnerforlynkgrowcampaigns", "emoney", "employerofrecord", "employerofrecordpartners", "employment", "engine", "engines", "enterprise", "essential", "essentials", "etims", "examboard", "exchange", "explore", "external", "fee", "feeds", "files", "filestorageandmalwarescanningmerchantlogos", "filing", "fiscal", "flightstatus", "forecasts", "foreignexchangerates", "forms", "fraud", "gate", "genius", "google", "government", "governmentfeecollectors", "gps", "grow", "guard", "health", "help", "hr", "hub", "identity", "identitychecked", "identitypartnerforage", "identitypartnerforidentitycheckedsignaturesinlynkfiles", "information", "institution", "insurer", "inv", "invoice", "invoices", "iot", "job", "jobs", "kenya", "kenyakraetims", "kra", "language", "languagemodelforlynkassist", "legal", "licensedbettingoperatorsforthebettingcounter", "licensedcurrencyandmoneytransferpartnerforlynkexchange", "licensedfinancingpartner", "licensedinsurancepartner", "licensedlenderforlynkcrestcreditcards", "licensedlenderforpayinparts", "licensednotaryservice", "licensedrentinsurer", "licensedsplitpayoutproviderlynksplit", "list", "listing", "listings", "live", "livesessionsandclassesstorefront", "login", "lynk", "lynkacademy", "lynkacc", "lynkassist", "lynkattend", "lynkbet", "lynkblog", "lynkbooking", "lynkcart", "lynkcctv", "lynkchat", "lynkcheck", "lynkcheckout", "lynkcrest", "lynkcrm", "lynkdev", "lynkedge", "lynkessential", "lynkexchange", "lynkfiles", "lynkgate", "lynkgps", "lynkgrow", "lynkguard", "lynkhealth", "lynkhr", "lynkid", "lynkinv", "lynkjobs", "lynkletter", "lynkmap", "lynkmarket", "lynkmedix", "lynkmedixcare", "lynkmedixcover", "lynkmedixsupply", "lynkmesh", "lynkmotion", "lynkmotion_air", "lynkmotion_land", "lynkmotion_sea", "lynkmpay", "lynkoid", "lynkomni", "lynkops", "lynkpos", "lynkproject", "lynkproof", "lynkproperty", "lynkqueue", "lynkrecover", "lynkrewards", "lynkschool", "lynksentry", "lynksplit", "lynkstat", "lynkstock", "lynksuite", "lynksupport", "lynksurvey", "lynktrace", "lynkvcard", "lynkvote", "mail", "mailbox", "map", "mapandsearchlistingconnectors", "market", "marketplace", "marketplacesuppliersandfulfilment", "match", "mdes", "medix", "merchantofrecordandtaxondigitalsalesstorefront", "messaging", "microsoft", "mirrors", "mobilenetworksforthephoneownercheckkycmatchandsimswap", "moneytransfer", "monitoring", "motion", "motion_air", "motion_land", "motion_sea", "mpay", "mpesa", "mtn", "mtnmobilemoney", "national", "nationalidentityconnectorsforlynkvote", "nearbyrelaytransportlynkmesh", "networks", "news", "notary", "null", "official", "officialdronezones", "onlineshop", "onlineshoppluginlistings", "ops", "orders", "organisation", "other", "otherjobsitesandsearchenginesjoblistings", "outside", "outsidewarehouses", "own", "owner", "page", "panel", "paper", "parking", "partner", "partners", "parts", "pay", "payment", "payroll", "pension", "pensionandbenefitproviders", "person", "phone", "physicalcompanioncardkycandfulfilment", "plans", "plugin", "police", "pos", "postal", "printing", "printingandpostalpartnerforlynkvote", "privacy", "project", "property", "propertysite", "propertysiteconnectors", "protection", "public", "publicemploymentservices", "qrpayments", "qualification", "qualificationandexamboardconnectors", "qualified", "queue", "quote", "quotes", "reader", "reading", "receipt", "receipts", "record", "recover", "reference", "refund", "refunds", "register", "registrationgateway", "rent", "results", "return", "reviews", "reward", "rewardandlynksurveypanelpaymentpartner", "rewards", "root", "rra", "rwanda", "rwandarraebm", "safety", "sales", "sample", "satellite", "satellitemessaging", "scanningpartnerforofficefilesandarchivesinlynkfiles", "schemes", "school", "screening", "sdk", "seal", "search", "security", "sentry", "service", "services", "sessions", "shipposition", "shippositionandflightstatusdata", "shop", "shops", "short", "signatures", "signin", "signup", "sim", "sites", "smsemailandpushdelivery", "social", "staff", "staffdirectoryconnectortheorganisationsownloginandstafflist", "standing", "stat", "status", "stock", "storefront", "storefrontfilestoragescanninganddelivery", "suite", "supplier", "suppliers", "supplierscreeningpartner", "support", "survey", "swap", "system", "tables", "tanzania", "tanzaniatravfd", "tap", "taptopayonaphonecontactlesswithoutacardreader", "tax", "taxoffice", "taxofficeeinvoiceconnectororcertifiedeinvoicepartner", "taxreturnfilingtaxauthorityconnection", "tenant", "tenantscreeningprovider", "terminaldrivers", "test", "text", "textandussdpartnerforlynkattendlynkqueueandlynksurvey", "textmessage", "textpartnerforlynkgrowcampaigns", "toll", "tra", "trace", "track", "tracker", "trackerdataplansiotsim", "tracking", "trainline", "transportcardtollandparkingbillers", "travelfraudpartner", "travelmoneypartner", "trustservice", "trustservicepartnerforqualifiedsignaturesinlynkfiles", "trustservicepartnerforthelegalsealonlynkvoteresults", "uganda", "ugandauraefris", "undefined", "upi", "ura", "ussd", "ussdtextmessageshortcodeandvoicemenugateway", "vcard", "verified", "verify", "vfd", "viator", "virtualcardissuerandbinsponsor", "voicecall", "voicecallpartnerforlynksurvey", "voicemenu", "void", "vote", "voyages", "vts", "warehouses", "weather", "weatherforecastsforvoyagesandflights", "without", "witness", "witnessmirrorsoflynkvotespubliclist", "www", "zones"]);
+const RESERVED = new Set(["247monitoringcentre", "abuse", "academy", "acc", "account", "accounts", "addemandandmeasurement", "admin", "administrator", "ads", "advertising", "age", "agent", "agentpartners", "agents", "airalo", "airtel", "airtelmoney", "anonymous", "api", "app", "apple", "applepayandgooglepaytokensvtsandmdes", "apps", "archives", "assist", "attend", "background", "backgroundandreferencecheckprovider", "bank", "bankfeedsaccountinformation", "banks", "bankterminallink", "banktransferandpayout", "benefit", "bet", "betting", "billers", "billing", "booking", "bookings", "calendar", "call", "callpartner", "campaigns", "cardpaymentsacquirer", "cardperkspartnerloungeaccesstravelinsurancepurchaseprotection", "cards", "cart", "cash", "cctv", "centre", "certified", "chat", "chatappandsocialpageconnectors", "check", "checkout", "checks", "classes", "code", "collectionpartners", "collectors", "connectedcar", "connectedcardatapartner", "connection", "connector", "connectors", "contactless", "content", "contentsafetycheck", "continue", "continuewithgooglemicrosoftandapple", "counter", "countryandlocationlookup", "countrypayrollengine", "cover", "covergenius", "crm", "cruxomni", "currency", "custody", "debit", "debitcardaccountpartnerbankoremoneyinstitution", "deliverypartners", "demo", "depositprotection", "depositprotectionschemes", "dev", "developer", "developers", "digital", "directory", "disputeevidencehandofflynkproof", "doc", "docs", "document", "documentreadingbillsreceiptsandpaperforms", "drone", "duffel", "ebm", "edgenetworkandcdnlynkedge", "efris", "einvoice", "emailandcalendarconnectionapersonsownmailboxandcalendar", "emailpartnerforlynkgrowcampaigns", "emoney", "employerofrecord", "employerofrecordpartners", "employment", "engine", "engines", "enterprise", "essential", "essentials", "etims", "examboard", "exchange", "explore", "external", "facebook", "fee", "feeds", "files", "filestorageandmalwarescanningmerchantlogos", "filing", "fiscal", "flightstatus", "forecasts", "foreignexchangerates", "forms", "fraud", "gate", "genius", "google", "government", "governmentfeecollectors", "gps", "grow", "guard", "health", "help", "hr", "hub", "identity", "identitychecked", "identitypartnerforage", "identitypartnerforidentitycheckedsignaturesinlynkfiles", "information", "instagram", "institution", "insurer", "inv", "invoice", "invoices", "iot", "job", "jobs", "kenya", "kenyakraetims", "kra", "language", "languagemodelforlynkassist", "legal", "licensedbettingoperatorsforthebettingcounter", "licensedcurrencyandmoneytransferpartnerforlynkexchange", "licensedfinancingpartner", "licensedinsurancepartner", "licensedlenderforlynkcrestcreditcards", "licensedlenderforpayinparts", "licensednotaryservice", "licensedrentinsurer", "licensedsplitpayoutproviderlynksplit", "list", "listing", "listings", "live", "livesessionsandclassesstorefront", "login", "lynk", "lynkacademy", "lynkacc", "lynkassist", "lynkattend", "lynkbet", "lynkblog", "lynkbooking", "lynkcart", "lynkcctv", "lynkchat", "lynkcheck", "lynkcheckout", "lynkcrest", "lynkcrm", "lynkdev", "lynkedge", "lynkessential", "lynkexchange", "lynkfiles", "lynkgate", "lynkgps", "lynkgrow", "lynkguard", "lynkhealth", "lynkhr", "lynkid", "lynkinv", "lynkjobs", "lynkletter", "lynkmap", "lynkmarket", "lynkmedix", "lynkmedixcare", "lynkmedixcover", "lynkmedixsupply", "lynkmesh", "lynkmotion", "lynkmotion_air", "lynkmotion_land", "lynkmotion_sea", "lynkmpay", "lynkoid", "lynkomni", "lynkops", "lynkpos", "lynkproject", "lynkproof", "lynkproperty", "lynkqueue", "lynkrecover", "lynkrewards", "lynkschool", "lynksentry", "lynksplit", "lynkstat", "lynkstock", "lynksuite", "lynksupport", "lynksurvey", "lynktrace", "lynkvcard", "lynkvote", "mail", "mailbox", "map", "mapandsearchlistingconnectors", "market", "marketplace", "marketplacesuppliersandfulfilment", "match", "mdes", "medix", "merchantofrecordandtaxondigitalsalesstorefront", "messaging", "microsoft", "mirrors", "mobilenetworksforthephoneownercheckkycmatchandsimswap", "moneytransfer", "monitoring", "motion", "motion_air", "motion_land", "motion_sea", "mpay", "mpesa", "mtn", "mtnmobilemoney", "national", "nationalidentityconnectorsforlynkvote", "nearbyrelaytransportlynkmesh", "networks", "news", "notary", "null", "official", "officialdronezones", "onlineshop", "onlineshoppluginlistings", "ops", "orders", "organisation", "other", "otherjobsitesandsearchenginesjoblistings", "others", "outside", "outsideadvertisingplatformsfacebookandinstagramgoogleandyoutubetiktokandtheothers", "outsidewarehouses", "own", "owner", "page", "panel", "paper", "parking", "partner", "partners", "parts", "pay", "payment", "payroll", "pension", "pensionandbenefitproviders", "person", "phone", "physicalcompanioncardkycandfulfilment", "plans", "platforms", "plugin", "police", "pos", "postal", "printing", "printingandpostalpartnerforlynkvote", "privacy", "project", "property", "propertysite", "propertysiteconnectors", "protection", "public", "publicemploymentservices", "qrpayments", "qualification", "qualificationandexamboardconnectors", "qualified", "queue", "quote", "quotes", "reader", "reading", "receipt", "receipts", "record", "recover", "reference", "refund", "refunds", "register", "registrationgateway", "rent", "results", "return", "reviews", "reward", "rewardandlynksurveypanelpaymentpartner", "rewards", "root", "rra", "rwanda", "rwandarraebm", "safety", "sales", "sample", "satellite", "satellitemessaging", "scanningpartnerforofficefilesandarchivesinlynkfiles", "schemes", "school", "screening", "sdk", "seal", "search", "security", "sentry", "service", "services", "sessions", "shipposition", "shippositionandflightstatusdata", "shop", "shops", "short", "signatures", "signin", "signup", "sim", "sites", "smsemailandpushdelivery", "social", "staff", "staffdirectoryconnectortheorganisationsownloginandstafflist", "standing", "stat", "status", "stock", "storefront", "storefrontfilestoragescanninganddelivery", "suite", "supplier", "suppliers", "supplierscreeningpartner", "support", "survey", "swap", "system", "tables", "tanzania", "tanzaniatravfd", "tap", "taptopayonaphonecontactlesswithoutacardreader", "tax", "taxoffice", "taxofficeeinvoiceconnectororcertifiedeinvoicepartner", "taxreturnfilingtaxauthorityconnection", "tenant", "tenantscreeningprovider", "terminaldrivers", "test", "text", "textandussdpartnerforlynkattendlynkqueueandlynksurvey", "textmessage", "textpartnerforlynkgrowcampaigns", "tiktok", "toll", "tra", "trace", "track", "tracker", "trackerdataplansiotsim", "tracking", "trainline", "transportcardtollandparkingbillers", "travelfraudpartner", "travelmoneypartner", "trustservice", "trustservicepartnerforqualifiedsignaturesinlynkfiles", "trustservicepartnerforthelegalsealonlynkvoteresults", "uganda", "ugandauraefris", "undefined", "upi", "ura", "ussd", "ussdtextmessageshortcodeandvoicemenugateway", "vcard", "verified", "verify", "vfd", "viator", "virtualcardissuerandbinsponsor", "voicecall", "voicecallpartnerforlynksurvey", "voicemenu", "void", "vote", "voyages", "vts", "warehouses", "weather", "weatherforecastsforvoyagesandflights", "without", "witness", "witnessmirrorsoflynkvotespubliclist", "www", "youtube", "zones"]);
 
 // ---- ts/src/usernames.js
 
@@ -10996,6 +10996,543 @@ function madeLater(make) {
     });
 }
 
+// ---- ts/src/tokens.js
+const tokens = {
+    fonts: { "heading": "'Montserrat', 'Noto Kufi Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Thai', 'Noto Sans Ethiopic', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif", "body": "'Inter', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Thai', 'Noto Sans Ethiopic', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', sans-serif", "mono": "ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, 'Liberation Mono', monospace", "feature_tabular": "\"tnum\" 1, \"lnum\" 1, \"cv05\" 1", "scale_px": [12, 14, 16, 20, 24, 32, 40, 56], "first_load_budget_kb": 100, "scripts_registry": "design/fonts/scripts.v1.json", "device_classes": { "watch": { "type_factor": 0.875, "min_text_px": 14, "space_factor": 0.75 }, "phone": { "type_factor": 1, "min_text_px": 14, "space_factor": 1 }, "tablet": { "type_factor": 1, "min_text_px": 14, "space_factor": 1 }, "computer": { "type_factor": 1, "min_text_px": 14, "space_factor": 1 }, "tv": { "type_factor": 1.5, "min_text_px": 24, "space_factor": 1.5 }, "eink": { "type_factor": 1.125, "min_text_px": 16, "space_factor": 1 }, "voice": { "type_factor": 1, "min_text_px": 14, "space_factor": 1 } } },
+    "light": {
+        "vcard-hub-bg": "#0C2470",
+        "vcard-core-bg": "#320B73",
+        "vcard-omni-bg": "#0B0906",
+        "vcard-edge-bg": "#0A4E54",
+        "on-vcard-edge": "#FFFFFF",
+        "on-vcard-hub": "#FFFFFF",
+        "on-vcard-core": "#FFFFFF",
+        "on-vcard-omni": "#F3DFA2",
+        "on-brand": "#FFFFFF",
+        "on-accent-booking": "#18181B",
+        "on-accent-essential": "#18181B",
+        "on-accent-exchange": "#18181B",
+        "device-shell": "#27272A",
+        "device-shell-edge": "#3F3F46",
+        "device-glass": "#09090B",
+        "device-key": "#52525B",
+        "on-device-key": "#FFFFFF",
+        "device-key-cancel": "#B91C1C",
+        "on-device-key-cancel": "#FFFFFF",
+        "device-key-clear": "#F59E0B",
+        "on-device-key-clear": "#18181B",
+        "device-key-enter": "#047857",
+        "on-device-key-enter": "#FFFFFF",
+        "device-paper": "#FFFFFF",
+        "on-device-paper": "#18181B",
+        "vcard-edge-deep": "#04252A",
+        "vcard-edge-light": "#138A86",
+        "vcard-edge-accent": "#7FF5E0",
+        "vcard-hub-deep": "#050E2B",
+        "vcard-hub-light": "#2950E8",
+        "vcard-hub-accent": "#D6E3FF",
+        "vcard-core-deep": "#10031F",
+        "vcard-core-light": "#6E2BF2",
+        "vcard-core-accent": "#E07BFF",
+        "vcard-omni-deep": "#000000",
+        "vcard-omni-light": "#1A140A",
+        "vcard-omni-accent": "#E8C766",
+        "vcard-gold-light": "#FBEFC4",
+        "vcard-gold-dark": "#B8892F",
+        "vcard-silver-light": "#F4F6FA",
+        "vcard-silver-dark": "#8F9AAA",
+        "vcard-stripe": "#050505",
+        "vcard-panel": "#F4F2EC",
+        "bg-base": "#FAFAFA",
+        "bg-surface": "#FFFFFF",
+        "bg-subtle": "#F4F4F5",
+        "border-subtle": "#E4E4E7",
+        "border-strong": "#A1A1AA",
+        "border-input": "#71717A",
+        "text-primary": "#18181B",
+        "text-secondary": "#71717A",
+        "text-muted": "#A1A1AA",
+        "brand-primary": "#7C4DFF",
+        "brand-hover": "#651FFF",
+        "brand-subtle": "#F3E8FF",
+        "brand-glow": "rgba(124, 77, 255, 0.15)",
+        "brand-ink": "#6D3FE8",
+        "logo-ink": "#18181B",
+        "focus-ring": "#651FFF",
+        "accent-vcard": "#9E75FF",
+        "accent-booking": "#0EA5E9",
+        "accent-essential": "#10B981",
+        "accent-exchange": "#F59E0B",
+        "accent-hub": "#18181B",
+        "accent-vcard-ink": "#6D3FE8",
+        "accent-booking-ink": "#0369A1",
+        "accent-essential-ink": "#047857",
+        "accent-exchange-ink": "#B45309",
+        "status-success-bg": "#ECFDF5",
+        "status-success-border": "#A7F3D0",
+        "status-success-text": "#047857",
+        "status-warning-bg": "#FFFBEB",
+        "status-warning-border": "#FDE68A",
+        "status-warning-text": "#B45309",
+        "status-danger-bg": "#FEF2F2",
+        "status-danger-border": "#FECACA",
+        "status-danger-text": "#B91C1C",
+        "status-info-bg": "#F3E8FF",
+        "status-info-border": "#D8B4FE",
+        "status-info-text": "#6B21A8",
+        "status-neutral-bg": "#F4F4F5",
+        "status-neutral-border": "#D4D4D8",
+        "status-neutral-text": "#3F3F46",
+        "ad-label-bg": "#F4F4F5",
+        "ad-label-text": "#3F3F46",
+        "on-brand-hover": "#FFFFFF",
+        "chat-own-bg": "#E6DDFF",
+        "chat-own-text": "#18181B",
+        "chat-other-bg": "#FFFFFF",
+        "chat-other-border": "#E4E4E7",
+        "chat-line": "#5B33D6",
+        "chat-line-rule": "#B9A6FF"
+    },
+    "dark": {
+        "vcard-hub-bg": "#0C2470",
+        "vcard-core-bg": "#320B73",
+        "vcard-omni-bg": "#0B0906",
+        "vcard-edge-bg": "#0A4E54",
+        "on-vcard-edge": "#FFFFFF",
+        "on-vcard-hub": "#FFFFFF",
+        "on-vcard-core": "#FFFFFF",
+        "on-vcard-omni": "#F3DFA2",
+        "on-brand": "#FFFFFF",
+        "on-accent-booking": "#18181B",
+        "on-accent-essential": "#18181B",
+        "on-accent-exchange": "#18181B",
+        "device-shell": "#27272A",
+        "device-shell-edge": "#3F3F46",
+        "device-glass": "#09090B",
+        "device-key": "#52525B",
+        "on-device-key": "#FFFFFF",
+        "device-key-cancel": "#B91C1C",
+        "on-device-key-cancel": "#FFFFFF",
+        "device-key-clear": "#F59E0B",
+        "on-device-key-clear": "#18181B",
+        "device-key-enter": "#047857",
+        "on-device-key-enter": "#FFFFFF",
+        "device-paper": "#FFFFFF",
+        "on-device-paper": "#18181B",
+        "vcard-edge-deep": "#04252A",
+        "vcard-edge-light": "#138A86",
+        "vcard-edge-accent": "#7FF5E0",
+        "vcard-hub-deep": "#050E2B",
+        "vcard-hub-light": "#2950E8",
+        "vcard-hub-accent": "#D6E3FF",
+        "vcard-core-deep": "#10031F",
+        "vcard-core-light": "#6E2BF2",
+        "vcard-core-accent": "#E07BFF",
+        "vcard-omni-deep": "#000000",
+        "vcard-omni-light": "#1A140A",
+        "vcard-omni-accent": "#E8C766",
+        "vcard-gold-light": "#FBEFC4",
+        "vcard-gold-dark": "#B8892F",
+        "vcard-silver-light": "#F4F6FA",
+        "vcard-silver-dark": "#8F9AAA",
+        "vcard-stripe": "#050505",
+        "vcard-panel": "#F4F2EC",
+        "bg-base": "#09090B",
+        "bg-surface": "#18181B",
+        "bg-subtle": "#27272A",
+        "border-subtle": "#3F3F46",
+        "border-strong": "#52525B",
+        "border-input": "#71717A",
+        "text-primary": "#FAFAFA",
+        "text-secondary": "#A1A1AA",
+        "text-muted": "#71717A",
+        "brand-primary": "#7C4DFF",
+        "brand-hover": "#9E75FF",
+        "brand-subtle": "#1F1047",
+        "brand-glow": "rgba(124, 77, 255, 0.35)",
+        "brand-ink": "#9E75FF",
+        "logo-ink": "#FFFFFF",
+        "focus-ring": "#9E75FF",
+        "accent-vcard": "#B388FF",
+        "accent-booking": "#38BDF8",
+        "accent-essential": "#34D399",
+        "accent-exchange": "#FBBF24",
+        "accent-hub": "#FAFAFA",
+        "accent-vcard-ink": "#B388FF",
+        "accent-booking-ink": "#38BDF8",
+        "accent-essential-ink": "#34D399",
+        "accent-exchange-ink": "#FBBF24",
+        "status-success-bg": "#064E3B",
+        "status-success-border": "#059669",
+        "status-success-text": "#34D399",
+        "status-warning-bg": "#451A03",
+        "status-warning-border": "#D97706",
+        "status-warning-text": "#FBBF24",
+        "status-danger-bg": "#450A0A",
+        "status-danger-border": "#DC2626",
+        "status-danger-text": "#FCA5A5",
+        "status-info-bg": "#2E1065",
+        "status-info-border": "#7C4DFF",
+        "status-info-text": "#D8B4FE",
+        "status-neutral-bg": "#27272A",
+        "status-neutral-border": "#52525B",
+        "status-neutral-text": "#D4D4D8",
+        "ad-label-bg": "#27272A",
+        "ad-label-text": "#D4D4D8",
+        "on-brand-hover": "#18181B",
+        "chat-own-bg": "#352A6B",
+        "chat-own-text": "#FFFFFF",
+        "chat-other-bg": "#27272A",
+        "chat-other-border": "#3F3F46",
+        "chat-line": "#C4B5FD",
+        "chat-line-rule": "#6A5CA8"
+    },
+    "contrast-light": {
+        "vcard-hub-bg": "#0C2470",
+        "vcard-core-bg": "#320B73",
+        "vcard-omni-bg": "#0B0906",
+        "vcard-edge-bg": "#0A4E54",
+        "on-vcard-edge": "#FFFFFF",
+        "on-vcard-hub": "#FFFFFF",
+        "on-vcard-core": "#FFFFFF",
+        "on-vcard-omni": "#F3DFA2",
+        "on-brand": "#FFFFFF",
+        "on-accent-booking": "#18181B",
+        "on-accent-essential": "#18181B",
+        "on-accent-exchange": "#18181B",
+        "device-shell": "#27272A",
+        "device-shell-edge": "#3F3F46",
+        "device-glass": "#09090B",
+        "device-key": "#52525B",
+        "on-device-key": "#FFFFFF",
+        "device-key-cancel": "#B91C1C",
+        "on-device-key-cancel": "#FFFFFF",
+        "device-key-clear": "#F59E0B",
+        "on-device-key-clear": "#18181B",
+        "device-key-enter": "#047857",
+        "on-device-key-enter": "#FFFFFF",
+        "device-paper": "#FFFFFF",
+        "on-device-paper": "#18181B",
+        "vcard-edge-deep": "#04252A",
+        "vcard-edge-light": "#138A86",
+        "vcard-edge-accent": "#7FF5E0",
+        "vcard-hub-deep": "#050E2B",
+        "vcard-hub-light": "#2950E8",
+        "vcard-hub-accent": "#D6E3FF",
+        "vcard-core-deep": "#10031F",
+        "vcard-core-light": "#6E2BF2",
+        "vcard-core-accent": "#E07BFF",
+        "vcard-omni-deep": "#000000",
+        "vcard-omni-light": "#1A140A",
+        "vcard-omni-accent": "#E8C766",
+        "vcard-gold-light": "#FBEFC4",
+        "vcard-gold-dark": "#B8892F",
+        "vcard-silver-light": "#F4F6FA",
+        "vcard-silver-dark": "#8F9AAA",
+        "vcard-stripe": "#050505",
+        "vcard-panel": "#F4F2EC",
+        "bg-base": "#FFFFFF",
+        "bg-surface": "#FFFFFF",
+        "bg-subtle": "#F4F4F5",
+        "border-subtle": "#E4E4E7",
+        "border-strong": "#3F3F46",
+        "border-input": "#3F3F46",
+        "text-primary": "#000000",
+        "text-secondary": "#3F3F46",
+        "text-muted": "#A1A1AA",
+        "brand-primary": "#4C1D95",
+        "brand-hover": "#3B0F7A",
+        "brand-subtle": "#F3E8FF",
+        "brand-glow": "rgba(124, 77, 255, 0.15)",
+        "brand-ink": "#4C1D95",
+        "logo-ink": "#000000",
+        "focus-ring": "#4C1D95",
+        "accent-vcard": "#9E75FF",
+        "accent-booking": "#0EA5E9",
+        "accent-essential": "#10B981",
+        "accent-exchange": "#F59E0B",
+        "accent-hub": "#18181B",
+        "accent-vcard-ink": "#6D3FE8",
+        "accent-booking-ink": "#0369A1",
+        "accent-essential-ink": "#047857",
+        "accent-exchange-ink": "#B45309",
+        "status-success-bg": "#ECFDF5",
+        "status-success-border": "#A7F3D0",
+        "status-success-text": "#047857",
+        "status-warning-bg": "#FFFBEB",
+        "status-warning-border": "#FDE68A",
+        "status-warning-text": "#B45309",
+        "status-danger-bg": "#FEF2F2",
+        "status-danger-border": "#FECACA",
+        "status-danger-text": "#B91C1C",
+        "status-info-bg": "#F3E8FF",
+        "status-info-border": "#D8B4FE",
+        "status-info-text": "#6B21A8",
+        "status-neutral-bg": "#F4F4F5",
+        "status-neutral-border": "#D4D4D8",
+        "status-neutral-text": "#3F3F46",
+        "ad-label-bg": "#F4F4F5",
+        "ad-label-text": "#3F3F46",
+        "on-brand-hover": "#FFFFFF",
+        "chat-own-bg": "#E6DDFF",
+        "chat-own-text": "#000000",
+        "chat-other-bg": "#FFFFFF",
+        "chat-other-border": "#000000",
+        "chat-line": "#4C1D95",
+        "chat-line-rule": "#4C1D95"
+    },
+    "contrast-dark": {
+        "vcard-hub-bg": "#0C2470",
+        "vcard-core-bg": "#320B73",
+        "vcard-omni-bg": "#0B0906",
+        "vcard-edge-bg": "#0A4E54",
+        "on-vcard-edge": "#FFFFFF",
+        "on-vcard-hub": "#FFFFFF",
+        "on-vcard-core": "#FFFFFF",
+        "on-vcard-omni": "#F3DFA2",
+        "on-brand": "#000000",
+        "on-accent-booking": "#18181B",
+        "on-accent-essential": "#18181B",
+        "on-accent-exchange": "#18181B",
+        "device-shell": "#27272A",
+        "device-shell-edge": "#3F3F46",
+        "device-glass": "#09090B",
+        "device-key": "#52525B",
+        "on-device-key": "#FFFFFF",
+        "device-key-cancel": "#B91C1C",
+        "on-device-key-cancel": "#FFFFFF",
+        "device-key-clear": "#F59E0B",
+        "on-device-key-clear": "#18181B",
+        "device-key-enter": "#047857",
+        "on-device-key-enter": "#FFFFFF",
+        "device-paper": "#FFFFFF",
+        "on-device-paper": "#18181B",
+        "vcard-edge-deep": "#04252A",
+        "vcard-edge-light": "#138A86",
+        "vcard-edge-accent": "#7FF5E0",
+        "vcard-hub-deep": "#050E2B",
+        "vcard-hub-light": "#2950E8",
+        "vcard-hub-accent": "#D6E3FF",
+        "vcard-core-deep": "#10031F",
+        "vcard-core-light": "#6E2BF2",
+        "vcard-core-accent": "#E07BFF",
+        "vcard-omni-deep": "#000000",
+        "vcard-omni-light": "#1A140A",
+        "vcard-omni-accent": "#E8C766",
+        "vcard-gold-light": "#FBEFC4",
+        "vcard-gold-dark": "#B8892F",
+        "vcard-silver-light": "#F4F6FA",
+        "vcard-silver-dark": "#8F9AAA",
+        "vcard-stripe": "#050505",
+        "vcard-panel": "#F4F2EC",
+        "bg-base": "#000000",
+        "bg-surface": "#000000",
+        "bg-subtle": "#27272A",
+        "border-subtle": "#3F3F46",
+        "border-strong": "#A1A1AA",
+        "border-input": "#A1A1AA",
+        "text-primary": "#FFFFFF",
+        "text-secondary": "#D4D4D8",
+        "text-muted": "#71717A",
+        "brand-primary": "#C4B5FD",
+        "brand-hover": "#DDD6FE",
+        "brand-subtle": "#1F1047",
+        "brand-glow": "rgba(124, 77, 255, 0.35)",
+        "brand-ink": "#C4B5FD",
+        "logo-ink": "#FFFFFF",
+        "focus-ring": "#C4B5FD",
+        "accent-vcard": "#B388FF",
+        "accent-booking": "#38BDF8",
+        "accent-essential": "#34D399",
+        "accent-exchange": "#FBBF24",
+        "accent-hub": "#FAFAFA",
+        "accent-vcard-ink": "#B388FF",
+        "accent-booking-ink": "#38BDF8",
+        "accent-essential-ink": "#34D399",
+        "accent-exchange-ink": "#FBBF24",
+        "status-success-bg": "#064E3B",
+        "status-success-border": "#059669",
+        "status-success-text": "#34D399",
+        "status-warning-bg": "#451A03",
+        "status-warning-border": "#D97706",
+        "status-warning-text": "#FBBF24",
+        "status-danger-bg": "#450A0A",
+        "status-danger-border": "#DC2626",
+        "status-danger-text": "#FCA5A5",
+        "status-info-bg": "#2E1065",
+        "status-info-border": "#7C4DFF",
+        "status-info-text": "#D8B4FE",
+        "status-neutral-bg": "#27272A",
+        "status-neutral-border": "#52525B",
+        "status-neutral-text": "#D4D4D8",
+        "ad-label-bg": "#27272A",
+        "ad-label-text": "#D4D4D8",
+        "on-brand-hover": "#000000",
+        "chat-own-bg": "#352A6B",
+        "chat-own-text": "#FFFFFF",
+        "chat-other-bg": "#000000",
+        "chat-other-border": "#FFFFFF",
+        "chat-line": "#C4B5FD",
+        "chat-line-rule": "#C4B5FD"
+    },
+    states: { "queued": { "label": "Queued", "icon": "clock", "tone": "neutral", "meaning": "Saved on this device, not sent yet." }, "sent": { "label": "Sent", "icon": "arrow-up", "tone": "info", "meaning": "Left this device, awaiting the cloud. Relayed items stay here until the cloud accepts." }, "accepted": { "label": "Accepted", "icon": "check", "tone": "info", "meaning": "The cloud stored it. A provider has not confirmed any money." }, "confirmed": { "label": "Confirmed", "icon": "double-check", "tone": "success", "meaning": "The provider or issuer confirmed it." }, "failed": { "label": "Failed", "icon": "cross", "tone": "danger", "meaning": "It did not go through. Nothing was charged unless a refund is shown." } },
+    modes: { "touch_target_px": 44, "min_text_scale_percent": 200, "lite": "System fonts only, no animation, no decorative images, smaller first load.", "sunlight": "Uses the high-contrast token set on demand, for bright outdoor screens." },
+    sounds: { "volume_gain": { "low": 0.03, "medium": 0.06, "high": 0.12 }, "tones": { "key": [[1100, 25]], "confirm": [[784, 60], [0, 30], [1047, 90]], "cancel": [[523, 80]], "error": [[330, 120], [0, 40], [262, 160]], "scan": [[1568, 50]], "paid": [[659, 70], [0, 30], [880, 70], [0, 30], [1319, 120]], "printer": [[440, 40], [0, 20], [440, 40]], "pin_same": [[1209, 40]], "clear": [[659, 45]], "nav": [[880, 18]], "tab": [[988, 22]], "toggle_on": [[880, 25], [0, 15], [1175, 30]], "toggle_off": [[1175, 25], [0, 15], [880, 30]], "chat_sent": [[1320, 18]], "chat_received": [[660, 30], [0, 10], [990, 40]], "chat_assist": [[587, 30], [0, 10], [784, 45]], "chat_joined": [[523, 70], [0, 30], [784, 90]], "chat_record_start": [[440, 40], [0, 10], [660, 60]], "chat_record_stop": [[660, 40], [0, 10], [440, 60]], "chat_record_cancel": [[262, 90]], "chat_failed": [[294, 80], [0, 50], [247, 110]], "chat_your_turn": [[698, 90], [0, 40], [1047, 140]], "chat_counter": [[1047, 120], [0, 60], [784, 160]] }, "vibrate": { "key": [10], "confirm": [20, 40, 20], "cancel": [30], "error": [60, 40, 60], "scan": [15], "paid": [30, 40, 30, 40, 60], "printer": [10, 30, 10], "pin_same": [10], "digit": [12], "clear": [14], "nav": [8], "tab": [8], "toggle_on": [15], "toggle_off": [15], "chat_sent": [8], "chat_received": [12], "chat_notify": [40], "chat_joined": [18, 80, 18], "chat_assist": [10], "chat_record_start": [35], "chat_record_stop": [22], "chat_record_cancel": [12, 40, 12], "chat_failed": [60, 50, 60], "chat_your_turn": [50, 60, 50, 60, 80] }, "keypad": { "1": [697, 1209], "2": [697, 1336], "3": [697, 1477], "4": [770, 1209], "5": [770, 1336], "6": [770, 1477], "7": [852, 1209], "8": [852, 1336], "9": [852, 1477], "0": [941, 1336], "*": [941, 1209], "#": [941, 1477] }, "keypad_ms": 70 },
+};
+
+// ---- ts/src/branding.generated.js
+const BRANDING = { "avatar_visibility": { "choices": ["everyone", "businesses", "nobody"], "default": "businesses", "note": "Anyone who may not see the picture sees the person placeholder. businesses means the businesses the person deals with." }, "defaults": { "avatar": "placeholder_person", "cover": "placeholder_lynkomni", "logo": "placeholder_lynkomni", "product": "category_picture", "theme": "neutral" }, "initials": { "colours": { "bg": "brand-subtle", "text": "brand-ink" }, "max_letters": 2, "note": "The first letter of the first word and of the last word, each with its marks; a script without spaces between words (Chinese, Japanese, Thai) takes its first letter only. Letters keep their own case." }, "never_themed": ["app_chrome", "staff_screens", "payment", "refund", "void", "cash_count", "fiscal", "pin", "sign_in", "security"], "palette": { "modes": { "dark": { "on_dark": "#FFFFFF", "page": "bg-base", "text": "text-primary", "toward": "#FFFFFF" }, "light": { "on_dark": "#FFFFFF", "page": "bg-base", "text": "text-primary", "toward": "#000000" } }, "near_lynkomni_distance_sq": 2400, "note": "One colour becomes fill (buttons and bars), on_fill (text on the fill), ink (text and links in the colour on the page), subtle (a tinted surface) and on_subtle (text on it), for light and for dark. Text always reaches 4.5:1 and the fill 3:1 against the page (WCAG 2.2 AA); a colour that does not is moved step by step toward black in light mode and toward white in dark mode, and adjusted says so. Whole numbers only: the colour mix and the contrast use the shared table, so every language gives the same answer. near_lynkomni only flags a colour close to LynkOmni's own violet; a hold for review needs the name or logo too (staff review, section 12).", "roles": ["fill", "on_fill", "ink", "subtle", "on_subtle"], "step_pct": 2, "subtle_mix_pct": { "dark": 80, "light": 88 }, "text_min_x10": 45, "ui_min_x10": 30 }, "pictures": { "accept": ["png", "jpeg", "webp"], "keep_as": "webp", "kinds": { "ad_photo": { "best": [1920, 1920], "count": 60, "default": "none", "max": [6000, 6000], "max_bytes": 8388608, "max_ratio": 4, "min": [600, 600], "needs_description": true, "note": "Owner, 2026-12-25: photos in adverts (LynkAds Studio). One photo of any shape is kept whole; core/ad_media.py cuts it for each place by the shapes of catalog/ad-sales.v1.json media. It is no part of a business's look and writes no brand event.", "ratio": [1, 1], "shape": "any", "sizes": [480, 1080, 1920], "who": "advertiser", "whole": true }, "avatar": { "best": [1024, 1024], "count": 1, "default": "placeholder_person", "max": [6000, 6000], "max_bytes": 8388608, "min": [256, 256], "ratio": [1, 1], "shape": "circle", "shape_tolerance_pct": 2, "sizes": [64, 128, 256, 512], "who": "person" }, "cover": { "best": [2400, 800], "count": 1, "crops": { "computer": [3, 1], "phone": [16, 9] }, "default": "placeholder_lynkomni", "max": [6000, 2000], "max_bytes": 8388608, "min": [1200, 400], "note": "The name, logo and buttons never sit over the outer edges; both crops are previewed before saving.", "ratio": [3, 1], "safe_area_pct": { "block": 18, "inline": 12 }, "shape": "wide", "shape_tolerance_pct": 2, "sizes": [960, 1920, 2880], "who": "business" }, "logo": { "also_checked_by": "services/merchant_logo.validate", "best": [512, 512], "count": 1, "default": "placeholder_lynkomni", "max": [2048, 2048], "max_bytes": 262144, "max_ratio": 4, "min": [64, 64], "ratio": [1, 1], "shape": "rounded_square", "sizes": [64, 128, 256, 512], "who": "business" }, "product_photo": { "best": [2048, 2048], "count": 10, "default": "category_picture", "first_is_cover": true, "max": [6000, 6000], "max_bytes": 8388608, "min": [600, 600], "needs_description": true, "per_variant": true, "ratio": [1, 1], "shape": "square", "shape_tolerance_pct": 2, "sizes": [256, 768, 1536], "who": "business" }, "review_photo": { "best": [2048, 2048], "count": 4, "default": "none", "max": [6000, 6000], "max_bytes": 8388608, "min": [600, 600], "note": "Lane M3, LynkMarket (section 7): pictures a buyer adds to their own review. for_id is the review. It is no part of a business's look and writes no brand event: services/market.py signals it. The review never says who wrote it, and location and camera data are removed like every picture's.", "ratio": [1, 1], "shape": "square", "shape_tolerance_pct": 2, "sizes": [256, 768, 1536], "who": "buyer" } }, "never_for_faces": "Pictures are never used to recognise a face or confirm who someone is.", "reasons": { "animated": "another", "blank": "another", "blurry": "another", "code": "another", "damaged": "another", "duplicate": "another", "empty": "another", "frame": "trim", "gif": "another", "logo_rules": "another", "not_a_picture": "another", "not_allowed": "another", "program": "another", "svg_or_markup": "another", "text": "another", "too_big": "smaller", "too_bright": "another", "too_dark": "another", "too_heavy": "smaller", "too_many": "another", "too_small": "another", "watermark": "another", "wrong_shape": "crop" }, "refuse": ["svg", "gif", "animated", "program", "archive", "markup"], "remove": ["location", "camera", "comments", "colour_profile_names"], "report": true, "rules_note": "Owner, 2026-12-01: every picture upload shows its best size, smallest and largest size, file size limit, shape and file types before a file is chosen, and that pictures carry no writing, watermark, frame or code. A picture that breaks any rule is refused and every reason is said at once with its fix. The device checks first so nothing is sent for nothing; the cloud checks again and only its answer counts.", "scan": { "ask_for_check": ["text", "watermark", "code", "frame", "blurry"], "ask_note": "When the person believes the scan is wrong, Ask for a check keeps the picture hidden for a person at LynkOmni to decide (staff review, section 12); it never shows before that.", "barcode": { "min_width": 48, "rows": 12, "stripes": 24, "widths": 3 }, "blank_var": 16, "blur_active": 2, "blur_energy": 30, "blur_min_active_per_mille": 10, "blurry_note": "Owner, 2026-12-01: blurry pictures are not allowed, for every kind, logos included.", "bright_mean": 245, "bright_var": 400, "char": { "fill_pct": [12, 90], "max_h_pct": 30, "max_w_x10": 20, "min_area": 10, "min_h": 5 }, "checks": { "ad_photo": ["blank", "too_dark", "too_bright", "blurry", "frame", "text", "watermark", "code"], "avatar": ["blank", "too_dark", "too_bright", "blurry", "frame", "text", "watermark", "code"], "cover": ["blank", "too_dark", "too_bright", "blurry", "frame", "text", "watermark", "code"], "logo": ["blank", "blurry", "text", "watermark", "code"], "product_photo": ["blank", "too_dark", "too_bright", "blurry", "text", "watermark", "code", "duplicate"], "review_photo": ["blank", "too_dark", "too_bright", "blurry", "text", "watermark", "code", "duplicate"] }, "contrast": 28, "corner_height_pct": 6, "corner_min_chars": 5, "corner_pct": 22, "dark_mean": 20, "duplicate_bits": 5, "faint": [8, 28], "frame_pct": 6, "frame_tolerance": 6, "keeps": "A refused picture keeps nothing; only a count by reason, for staff to tune the scanner.", "line": { "centre_x10": 5, "faint_min_chars": 6, "faint_min_width_pct": 12, "gap_x10": 12, "height_x10": 18, "min_chars": 4, "widths": 3 }, "logo_lettering_lines": 2, "logo_note": "A logo's own lettering (up to two lines, like the business name) is part of the mark and allowed; small writing in a corner, faint writing over it and codes are still refused.", "not_pictures": "Documents, photos of paper forms, receipts and chat files are documents, not display pictures: they go through LynkFiles and hardware intake and may carry writing.", "qr": { "clear": 14, "corner_x100": 15, "finders": 3, "min_total": 14, "size_x10": 13, "square_x100": 30 }, "size": 480, "who_runs": "LynkOmni's own scanner (core/picture_scan.py, ts/src/picturescan.ts) on every picture of every kind, in every country; no partner. The device runs it first, the cloud again before anything is kept.", "window_div": 20, "window_min": 4 }, "scan_before_show": true }, "placeholders": { "agreed": "Owner, 2026-12-01: profiles and cover photos show a placeholder picture or LynkOmni across the whole ecosystem until the person or business adds its own, and are easy to change.", "business": "The LynkOmni emblem in one colour on a muted tint (brand place placeholder-picture), always with the business's own name written beside it, so it never reads as an official LynkOmni page.", "change": "Wherever the owner sees their own placeholder or picture, a Change button on it opens the picture step at once (Brand look for a business, the profile picture for a person).", "cover": "The designed pattern in the business's colour (or the neutral tint) with the LynkOmni emblem as a faint watermark (brand place placeholder-cover).", "fallback": "Initials from the display name only where a picture cannot be drawn (plain text, a message, a button phone).", "person": "The person placeholder (brand icon ui-user) on the token tint: everywhere a person has no picture or the viewer may not see it." }, "screens": { "brand_settings": { "app_path": "/business/settings/brand", "section": "5", "shows": ["logo", "cover", "colours", "preview_light", "preview_dark", "reset"] } }, "themed_places": ["storefront", "product_page", "service_page", "booking_page", "queue_page", "survey_page", "tracking_page", "kiosk", "customer_display", "queue_screen", "customer_email", "receipt_logo", "invoice_logo", "lynkmarket_card", "customer_portal", "pay_link_page"] };
+const BRAND_LIGHT = [0, 3035, 6071, 9106, 12141, 15176, 18212, 21247, 24282, 27317, 30353, 33465, 36765, 40247, 43914, 47770, 51815, 56054, 60488, 65121, 69954, 74990, 80232, 85681, 91341, 97212, 103298, 109601, 116122, 122865, 129830, 137021, 144438, 152085, 159963, 168074, 176420, 185002, 193824, 202886, 212190, 221739, 231534, 241576, 251869, 262412, 273209, 284260, 295568, 307134, 318960, 331048, 343398, 356013, 368895, 382044, 395462, 409152, 423114, 437350, 451862, 466651, 481718, 497066, 512695, 528606, 544803, 561285, 578054, 595112, 612461, 630100, 648033, 666259, 684782, 703601, 722719, 742136, 761854, 781874, 802198, 822827, 843762, 865005, 886556, 908417, 930590, 953075, 975873, 998987, 1022417, 1046165, 1070231, 1094617, 1119324, 1144354, 1169707, 1195384, 1221388, 1247718, 1274377, 1301365, 1328683, 1356333, 1384316, 1412633, 1441285, 1470273, 1499598, 1529262, 1559265, 1589608, 1620294, 1651322, 1682694, 1714411, 1746474, 1778884, 1811642, 1844750, 1878208, 1912017, 1946178, 1980693, 2015563, 2050787, 2086369, 2122308, 2158605, 2195262, 2232280, 2269659, 2307400, 2345506, 2383976, 2422811, 2462013, 2501583, 2541521, 2581829, 2622507, 2663556, 2704978, 2746773, 2788943, 2831487, 2874408, 2917706, 2961383, 3005438, 3049873, 3094689, 3139887, 3185468, 3231432, 3277781, 3324515, 3371636, 3419144, 3467041, 3515326, 3564001, 3613068, 3662526, 3712377, 3762621, 3813260, 3864294, 3915725, 3967552, 4019778, 4072402, 4125426, 4178851, 4232677, 4286905, 4341536, 4396572, 4452012, 4507858, 4564110, 4620770, 4677838, 4735315, 4793202, 4851499, 4910208, 4969330, 5028865, 5088813, 5149177, 5209956, 5271151, 5332764, 5394795, 5457245, 5520114, 5583404, 5647115, 5711248, 5775804, 5840784, 5906188, 5972018, 6038273, 6104956, 6172066, 6239604, 6307571, 6375969, 6444797, 6514056, 6583748, 6653873, 6724432, 6795425, 6866853, 6938718, 7011019, 7083758, 7156935, 7230551, 7304607, 7379104, 7454042, 7529422, 7605245, 7681511, 7758222, 7835378, 7912979, 7991027, 8069523, 8148466, 8227858, 8307699, 8387990, 8468732, 8549926, 8631572, 8713671, 8796224, 8879231, 8962694, 9046612, 9130987, 9215819, 9301109, 9386857, 9473065, 9559734, 9646862, 9734453, 9822506, 9911021, 10000000];
+
+// ---- ts/src/branding.js
+
+
+const SCALE = 10_000_000, LUM = 10_000, OFF = (SCALE * LUM) / 20;
+const PAL = BRANDING.palette;
+const KINDS = BRANDING.pictures.kinds;
+const tokenOf = (name, mode) => (tokens[mode][name] ?? "").toUpperCase();
+function parseColour(hex) {
+    const m = /^#?([0-9a-fA-F]{6})$/.exec((hex ?? "").trim());
+    if (!m)
+        return null;
+    const s = m[1] ?? "";
+    return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
+}
+const hexOf = (c) => "#" + c.map((x) => x.toString(16).toUpperCase().padStart(2, "0")).join("");
+const lightOf = (x) => BRAND_LIGHT[x] ?? 0;
+const luminance = (c) => 2126 * lightOf(c[0]) + 7152 * lightOf(c[1]) + 722 * lightOf(c[2]);
+function contrastX100(a, b) {
+    const la = luminance(a), lb = luminance(b);
+    const hi = Math.max(la, lb), lo = Math.min(la, lb);
+    return Math.floor(((hi + OFF) * 100) / (lo + OFF));
+}
+function passes(a, b, minX10) {
+    const la = luminance(a), lb = luminance(b);
+    return (Math.max(la, lb) + OFF) * 10 >= minX10 * (Math.min(la, lb) + OFF);
+}
+const mix = (a, b, pctB) => [Math.floor((a[0] * (100 - pctB) + b[0] * pctB + 50) / 100), Math.floor((a[1] * (100 - pctB) + b[1] * pctB + 50) / 100), Math.floor((a[2] * (100 - pctB) + b[2] * pctB + 50) / 100)];
+function toward(colour, target, ok) {
+    for (let pct = 0; pct <= 100; pct += PAL.step_pct) {
+        const c = mix(colour, target, pct);
+        if (ok(c))
+            return [c, pct > 0];
+    }
+    return [target, true];
+}
+function modePalette(rgb, mode) {
+    const m = PAL.modes[mode];
+    const page = parseColour(tokenOf(m.page, mode)), text = parseColour(tokenOf(m.text, mode)), target = parseColour(m.toward);
+    const white = [255, 255, 255], black = [0, 0, 0], t = PAL.text_min_x10, u = PAL.ui_min_x10;
+    const [fill, movedFill] = toward(rgb, target, (c) => passes(c, page, u) && (passes(white, c, t) || passes(black, c, t)));
+    const onFill = passes(white, fill, t) && contrastX100(white, fill) >= contrastX100(black, fill) ? white : passes(black, fill, t) ? black : white;
+    const [ink, movedInk] = toward(rgb, target, (c) => passes(c, page, t));
+    const [subtle] = toward(mix(rgb, page, PAL.subtle_mix_pct[mode]), page, (c) => passes(text, c, t));
+    return [{ fill: hexOf(fill), on_fill: hexOf(onFill), ink: hexOf(ink), subtle: hexOf(subtle), on_subtle: hexOf(text) }, movedFill || movedInk];
+}
+function nearLynkomni(c) {
+    const v = parseColour(tokenOf("brand-primary", "light"));
+    return (c[0] - v[0]) ** 2 + (c[1] - v[1]) ** 2 + (c[2] - v[2]) ** 2 <= PAL.near_lynkomni_distance_sq;
+}
+function palette(hex) {
+    const rgb = parseColour(hex);
+    if (!rgb)
+        return null;
+    const [light, a] = modePalette(rgb, "light");
+    const [dark, b] = modePalette(rgb, "dark");
+    return { colour: hexOf(rgb), light, dark, adjusted: a || b, near_lynkomni: nearLynkomni(rgb) };
+}
+function paletteVars(p, mode) {
+    if (!p)
+        return "";
+    const m = p[mode];
+    return `--brand-fill:${m.fill};--brand-on-fill:${m.on_fill};--brand-ink:${m.ink};--brand-subtle:${m.subtle};--brand-on-subtle:${m.on_subtle};`;
+}
+const NO_SPACE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
+function firstLetter(word) {
+    let out = "";
+    for (const ch of word) {
+        if (!out) {
+            if (/[\p{L}\p{N}]/u.test(ch))
+                out = ch;
+            continue;
+        }
+        if (/\p{M}/u.test(ch))
+            out += ch;
+        else
+            break;
+    }
+    return out;
+}
+function initials(name) {
+    const words = (name ?? "").trim().split(/\s+/u).filter((w) => /[\p{L}\p{N}]/u.test(w));
+    if (!words.length)
+        return "";
+    const first = firstLetter(words[0] ?? "");
+    if (!first)
+        return "";
+    if (NO_SPACE.test(first) || words.length === 1 || BRANDING.initials.max_letters < 2)
+        return first;
+    return first + firstLetter(words[words.length - 1] ?? "");
+}
+function pictureProblems(kind, width, height, sizeBytes) {
+    const k = KINDS[kind];
+    if (!k)
+        return [{ reason: "unknown_kind" }];
+    const out = [];
+    if (sizeBytes > k.max_bytes)
+        out.push({ reason: "too_heavy", have: sizeBytes, limit: k.max_bytes });
+    if (width < (k.min[0] ?? 0) || height < (k.min[1] ?? 0))
+        out.push({ reason: "too_small", have: [width, height], need: [...k.min] });
+    if (width > (k.max[0] ?? 0) || height > (k.max[1] ?? 0))
+        out.push({ reason: "too_big", have: [width, height], limit: [...k.max] });
+    const rw = k.ratio[0] ?? 1, rh = k.ratio[1] ?? 1;
+    const longer = Math.max(width * rh, height * rw), shorter = Math.min(width * rh, height * rw);
+    if ((k.max_ratio !== undefined && longer > shorter * k.max_ratio) || (k.shape_tolerance_pct !== undefined && (longer - shorter) * 100 > shorter * k.shape_tolerance_pct))
+        out.push({ reason: "wrong_shape", have: [width, height], need: [...k.ratio] });
+    return out;
+}
+function pictureProblem(kind, width, height, sizeBytes) {
+    return pictureProblems(kind, width, height, sizeBytes)[0]?.reason ?? null;
+}
+const idiv = (a, b) => Math.floor(a / b);
+function cropBox(kind, width, height, zoomPct = 100, xPct = 50, yPct = 50, ratio = null) {
+    const r = ratio ?? KINDS[kind]?.ratio ?? [1, 1];
+    const rw = r[0] ?? 1, rh = r[1] ?? 1;
+    let bw, bh;
+    if (width * rh >= height * rw) {
+        bh = height;
+        bw = idiv(height * rw, rh);
+    }
+    else {
+        bw = width;
+        bh = idiv(width * rh, rw);
+    }
+    const zoom = Math.min(400, Math.max(100, zoomPct));
+    bw = Math.max(1, idiv(bw * 100, zoom));
+    bh = Math.max(1, idiv(bh * 100, zoom));
+    const x = Math.min(100, Math.max(0, xPct)), y = Math.min(100, Math.max(0, yPct));
+    return [idiv((width - bw) * x, 100), idiv((height - bh) * y, 100), bw, bh];
+}
+function safeArea(width, height) {
+    const s = KINDS["cover"]?.safe_area_pct ?? { inline: 0, block: 0 };
+    const dx = idiv(width * s.inline, 100), dy = idiv(height * s.block, 100);
+    return [dx, dy, width - 2 * dx, height - 2 * dy];
+}
+function themed(place) {
+    if (BRANDING.never_themed.includes(place))
+        return false;
+    return BRANDING.themed_places.includes(place);
+}
+function visible(visibility, viewer) {
+    if (viewer === "self")
+        return true;
+    if (visibility === "everyone")
+        return true;
+    if (visibility === "businesses")
+        return viewer === "business";
+    return false;
+}
+
 // ---- ts/src/history.generated.js
 const HISTORY_RULES = { "agreed": "2026-12-01 (NAVIGATION UPDATE, master blueprint section 102; built from section 5, v0.139.0)", "rule": "Every place has its own address and every move is remembered through one shared part: core/history.py is the reference and ts/src/history.ts must agree on every case of contract/vectors/history.v1.json (run python3 tools/history_vectors.py after a change). No screen writes the browser's history itself.", "moves": { "page": "push", "record": "push", "step": "push", "tab": "replace", "filter": "replace", "search": "replace", "sort": "replace", "expand": "replace", "theme": "replace", "language": "replace", "turn": "none", "popup": { "phone": "push", "tablet": "push", "computer": "none" } }, "restore": ["scroll", "tab", "filters", "search", "expanded", "selected", "draft", "focus"], "done_replaces": ["payment", "refund", "transfer", "vote", "signature", "sign_up", "sign_in", "recovery", "exchange", "booking", "survey_answer"], "focus_screens": ["payment", "pin", "cash_count", "void", "signature", "ballot", "recovery"], "unsaved_choices": ["save_draft", "leave", "stay"], "unsaved": { "rule": "Typing in a field is unsaved work until it is saved or sent. Not counted: searches and filters, fields already kept as a draft on the device (data-draft), and secrets (any field named like never_in_address), which are never kept in a draft either. Save draft keeps the typed values for that place until sign-out or Lock and puts them back when the person returns; Leave forgets them; Stay stays.", "skip_kinds": ["search", "password", "hidden", "file", "checkbox", "radio", "range", "color", "submit", "button"] }, "never_in_address": ["code", "otp", "token", "pin", "password", "passcode", "secret", "key", "card", "pan", "cvv", "session", "recovery_code", "backup_code"], "private_never_cached": true, "cache": { "rule": "A page on a host that search engines do not index (catalog/addresses.v1.json hosts indexed false), or on a host not in the map, is private: never kept in the browser's cache or its back-forward cache, so Back after sign-out or Lock never shows it from memory. A public page may be kept and is checked again before it is reused, so Back stays instant.", "private": { "Cache-Control": "no-store" }, "public": { "Cache-Control": "no-cache" } }, "clear_on": ["sign_out", "lock_everything", "staff_lock", "visit_end", "idle", "next_pin"], "recent": { "max": 10, "where": "device", "shared_devices": false, "cleared_on": ["sign_out", "lock_everything"] }, "outside_arrival": "up", "keys": { "back": ["Alt+ArrowLeft", "Meta+BracketLeft", "BrowserBack", "mouse:3"], "forward": ["Alt+ArrowRight", "Meta+BracketRight", "BrowserForward", "mouse:4"] }, "rtl_keys_mirror": false, "basic_phone": { "back": "0", "main_menu": "00", "voice_back": "back" }, "max_entries": 50 };
 const HISTORY_PUBLIC_HOSTS = ["lynkomni.com", "shop.lynkomni.com", "status.lynkomni.com", "vote.lynkomni.com"];
@@ -13219,9 +13756,123 @@ class AccessGate {
 }
 
 // ---- ts/src/adsales.generated.js
-const AD_SALES = { "streams": { "places": { "how": ["cpm"], "places": ["discover_listing", "shop_search_sponsored", "rider_between_trips", "station_listing", "essential_offer"] }, "receipts": { "how": ["cpm"], "places": ["receipt_footer", "parking_receipt_footer"] }, "till": { "how": ["cpm"], "places": ["pos_idle", "pos_after_sale"] }, "dashboard": { "how": ["cpm"], "places": ["dashboard_card"] }, "screens": { "how": ["cpm"], "places": ["customer_display_idle", "dscreen_signage", "station_price_sign", "gate_lane_idle", "stop_board", "public_camera_page"] }, "listings": { "how": ["cpc"], "places": ["discover_listing", "shop_search_sponsored", "station_listing", "cctv_installer_listing", "route_services"] }, "suppliers": { "how": ["cpc", "share"], "places": ["reorder_promoted", "cctv_installer_listing"] }, "offers": { "how": ["share"], "places": ["loyalty_offer", "gate_pass_offer"] }, "sponsor": { "how": ["month"], "places": ["category_sponsor"] }, "bookings": { "how": ["share"], "places": ["booking_listing"] } }, "about": ["food", "goods", "services", "travel", "other"], "not_sold": ["services_promoted"], "words": { "max": 90, "promises": ["guaranteed", "risk free", "risk-free", "100%", "no risk", "miracle"], "min_shout": 5, "phone_digits": 8 }, "days": { "longest": 365, "month": 30 }, "look": { "hours": 24, "outcomes": ["approved", "change", "refused"], "needs_rule": ["change", "refused"] }, "pacing": { "ahead_minutes": 120, "low_pct": 80 }, "invalid": { "burst": 5, "burst_minutes": 10, "shop_clicks": 20, "shop_pct": 30, "outcomes": ["take_off", "keep"] }, "invoice": { "due_days": 14, "hold_days": 7 }, "prices": { "places": { "cpm": 100 }, "receipts": { "cpm": 80 }, "till": { "cpm": 100 }, "dashboard": { "cpm": 200 }, "screens": { "cpm": 150 }, "listings": { "cpc": 10 }, "suppliers": { "cpc": 25, "share": 300 }, "offers": { "share": 1000 }, "sponsor": { "month": 20000 }, "bookings": { "share": 500 }, "day_min": 100, "managed_bps": 1500 }, "categories": { "blocked": ["gambling", "adult", "tobacco", "weapons", "political", "get_rich_quick", "unlicensed_finance", "counterfeit", "surveillance_tools", "hate"], "age_sensitive": ["alcohol", "dating", "diet_and_body_image", "energy_drinks", "cosmetic_procedures"], "regulated": ["lending", "insurance", "crypto", "investment", "health_and_medicine"] }, "rules": ["scam", "harm", "untrue", "unsuitable"] };
+const AD_SALES = { "streams": { "places": { "how": ["cpm"], "places": ["discover_listing", "shop_search_sponsored", "rider_between_trips", "station_listing", "essential_offer"] }, "receipts": { "how": ["cpm"], "places": ["receipt_footer", "parking_receipt_footer"] }, "till": { "how": ["cpm"], "places": ["pos_idle", "pos_after_sale"] }, "dashboard": { "how": ["cpm"], "places": ["dashboard_card"] }, "screens": { "how": ["cpm"], "places": ["customer_display_idle", "dscreen_signage", "station_price_sign", "gate_lane_idle", "stop_board", "public_camera_page"] }, "listings": { "how": ["cpc"], "places": ["discover_listing", "shop_search_sponsored", "station_listing", "cctv_installer_listing", "route_services"] }, "suppliers": { "how": ["cpc", "share"], "places": ["reorder_promoted", "cctv_installer_listing"] }, "offers": { "how": ["share"], "places": ["loyalty_offer", "gate_pass_offer"] }, "sponsor": { "how": ["month"], "places": ["category_sponsor"] }, "bookings": { "how": ["share"], "places": ["booking_listing"] } }, "about": ["food", "goods", "services", "travel", "other"], "not_sold": ["services_promoted"], "words": { "max": 90, "promises": ["guaranteed", "risk free", "risk-free", "100%", "no risk", "miracle"], "min_shout": 5, "phone_digits": 8 }, "days": { "longest": 365, "month": 30 }, "look": { "hours": 24, "outcomes": ["approved", "change", "refused"], "needs_rule": ["change", "refused"] }, "pacing": { "ahead_minutes": 120, "low_pct": 80 }, "invalid": { "burst": 5, "burst_minutes": 10, "shop_clicks": 20, "shop_pct": 30, "outcomes": ["take_off", "keep"] }, "invoice": { "due_days": 14, "hold_days": 7 }, "media": { "agreed": "2026-12-25 (owner: photos, videos and other display files in the correct format and dimensions, where they fit; LynkAds Studio)", "shapes": { "square": { "ratio": [1, 1], "best": [1080, 1080], "min": [600, 600] }, "card": { "ratio": [4, 5], "best": [1080, 1350], "min": [600, 750] }, "wide": { "ratio": [16, 9], "best": [1920, 1080], "min": [1280, 720] }, "tall": { "ratio": [9, 16], "best": [1080, 1920], "min": [720, 1280] }, "banner": { "ratio": [3, 1], "best": [2400, 800], "min": [1200, 400] } }, "streams": { "places": { "shapes": ["square", "card"], "formats": ["photo", "video", "cards", "collection"] }, "receipts": { "shapes": [], "formats": [] }, "till": { "shapes": ["square"], "formats": ["photo"] }, "dashboard": { "shapes": ["square"], "formats": ["photo"] }, "screens": { "shapes": ["wide", "tall"], "formats": ["photo", "video"] }, "listings": { "shapes": ["square"], "formats": ["photo", "video", "cards", "collection"] }, "suppliers": { "shapes": ["square"], "formats": ["photo"] }, "offers": { "shapes": ["square"], "formats": ["photo"] }, "sponsor": { "shapes": ["banner"], "formats": ["photo"] }, "bookings": { "shapes": ["square"], "formats": ["photo", "cards"] } }, "plays_itself": ["screens"], "video": { "types": ["mp4", "webm"], "codecs": ["h264", "vp8", "vp9", "av1"], "max_bytes": 20971520, "max_side": 3840, "count": 20, "seconds": [5, 15], "cover": "Each video has a cover: a photo shown before it plays, and instead of it where video cannot play." }, "cards": [2, 10], "products": [3, 4], "description_max": 120, "card_words_max": 40, "captions": { "lines": 6, "max": 60 }, "zoom_max": 300 }, "prices": { "places": { "cpm": 100 }, "receipts": { "cpm": 80 }, "till": { "cpm": 100 }, "dashboard": { "cpm": 200 }, "screens": { "cpm": 150 }, "listings": { "cpc": 10 }, "suppliers": { "cpc": 25, "share": 300 }, "offers": { "share": 1000 }, "sponsor": { "month": 20000 }, "bookings": { "share": 500 }, "day_min": 100, "managed_bps": 1500 }, "categories": { "blocked": ["gambling", "adult", "tobacco", "weapons", "political", "get_rich_quick", "unlicensed_finance", "counterfeit", "surveillance_tools", "hate"], "age_sensitive": ["alcohol", "dating", "diet_and_body_image", "energy_drinks", "cosmetic_procedures"], "regulated": ["lending", "insurance", "crypto", "investment", "health_and_medicine"] }, "rules": ["scam", "harm", "untrue", "unsuitable"] };
+
+// ---- ts/src/admedia.js
+
+
+
+const AM = AD_SALES.media, AM_ST = AM.streams;
+const AM_SHAPE = AM.shapes;
+const amLen = (s) => [...s.trim()].length;
+const adShapes = (stream) => AM_ST[stream]?.shapes ?? [];
+const adFormats = (stream) => AM_ST[stream]?.formats ?? [];
+const adShapeSize = (s) => AM_SHAPE[s];
+function adCut(shape, w, h, crop) {
+    const s = AM_SHAPE[shape], [x, y, zoom] = crop ?? [50, 50, 100], box = cropBox("ad_photo", w, h, Math.min(zoom, AM.zoom_max), x, y, s.ratio);
+    return { box, ok: box[2] >= s.min[0] && box[3] >= s.min[1] };
+}
+const amAny = (shapes, f) => !shapes.length || shapes.some((s) => adCut(s, f.w, f.h, f.crop[s]).ok);
+function adFits(stream, m) {
+    const f = m?.files[0], out = {};
+    if (m && f)
+        for (const s of adShapes(stream))
+            if (m.format === "photo" || m.format === "video" || s === "square")
+                out[s] = adCut(s, f.w, f.h, f.crop[s]).ok;
+    return out;
+}
+function amPhoto(f, name, shapes, out) {
+    if (!BRANDING.pictures.accept.includes(f.type)) {
+        out.push([name, "type"]);
+        return;
+    }
+    if (pictureProblems("ad_photo", f.w, f.h, f.bytes).length)
+        out.push([name, "picture"]);
+    else if (!amAny(shapes, f))
+        out.push([name, "small"]);
+    const n = amLen(f.alt);
+    if (!n || n > AM.description_max)
+        out.push([name, "description"]);
+}
+function amVideo(m, shapes, out) {
+    const v = AM.video, f = m.files[0], n = amLen(f.alt), [a, z] = m.cut, lines = m.captions;
+    if (!v.types.includes(f.type) || !v.codecs.includes(f.codec ?? ""))
+        out.push(["file0", "codec"]);
+    if (f.bytes > v.max_bytes)
+        out.push(["file0", "heavy"]);
+    if (Math.max(f.w, f.h) > v.max_side || !amAny(shapes, f))
+        out.push(["file0", "video_size"]);
+    if (!n || n > AM.description_max)
+        out.push(["file0", "description"]);
+    if (!(a >= 0 && a < z && z <= (f.ms ?? 0) && z - a >= v.seconds[0] * 1000 && z - a <= v.seconds[1] * 1000))
+        out.push(["cut", "length"]);
+    if (!m.cover)
+        out.push(["cover", "cover"]);
+    else
+        amPhoto({ ...m.cover, alt: m.cover.alt || f.alt }, "cover", shapes, out);
+    if (lines.length > AM.captions.lines || lines.some((x) => !x.trim() || [...x].length > AM.captions.max))
+        out.push(["captions", "captions_long"]);
+    else if (f.sound && !m.quiet && !lines.length)
+        out.push(["captions", "captions"]);
+}
+function adMediaProblems(stream, m) {
+    if (!m)
+        return [];
+    const k = m.format, out = [];
+    if (!adFormats(stream).includes(k))
+        return [["format", "format"]];
+    const shapes = k === "photo" || k === "video" ? adShapes(stream) : ["square"], n = m.files.length;
+    if (k === "cards") {
+        if (n < AM.cards[0] || n > AM.cards[1])
+            out.push(["files", "cards"]);
+    }
+    else if (n !== 1)
+        return [["files", "file"]];
+    if (k === "video") {
+        amVideo(m, shapes, out);
+        return out;
+    }
+    m.files.forEach((f, i) => {
+        amPhoto(f, `file${i}`, shapes, out);
+        if (k === "cards") {
+            const c = amLen(f.words ?? "");
+            if (!c || c > AM.card_words_max)
+                out.push([`file${i}`, "card_words"]);
+        }
+    });
+    if (k === "collection" && (m.products.length < AM.products[0] || m.products.length > AM.products[1] || new Set(m.products).size < m.products.length))
+        out.push(["products", "products"]);
+    return out;
+}
+function adMediaSigns(m) {
+    if (!m)
+        return [];
+    const out = [...m.files, ...(m.cover ? [m.cover] : [])].some((f) => f.asked) ? ["asked"] : [];
+    if (m.format === "video" && m.files[0]?.sound && m.quiet)
+        out.push("listen");
+    return out;
+}
+const adMediaTexts = (m) => (m ? [...m.files.flatMap((f) => [f.words ?? "", f.alt]).filter(Boolean), ...m.captions] : []);
+function adShown(m, stock, lite) {
+    const words = { format: "words", files: [], products: [] }, left = (p) => !p || (stock[p] ?? 1) > 0;
+    if (!m || lite)
+        return words;
+    const all = m.files.map((_, i) => i), n = m.products.filter(left);
+    if (m.format === "cards") {
+        const files = all.filter((i) => left(m.files[i].to));
+        return files.length ? { format: files.length >= AM.cards[0] ? "cards" : "photo", files, products: [] } : words;
+    }
+    if (m.format === "collection") {
+        const ok = n.length >= AM.products[0];
+        return { format: ok ? "collection" : "photo", files: all, products: ok ? n : [] };
+    }
+    return { format: m.format, files: all, products: [] };
+}
+function adCaption(m, at) { const long = m.cut[1] - m.cut[0], n = m.captions.length; return n && at >= 0 && at < long ? m.captions[Math.floor(at * n / long)] : ""; }
+const adPlaysItself = (stream) => AM.plays_itself.includes(stream);
 
 // ---- ts/src/adsales.js
+
 
 const AS_R = AD_SALES, AS_DAY = 1440;
 const AS_ST = AS_R.streams, AS_PR = AS_R.prices;
@@ -13275,11 +13926,12 @@ function adProblems(a, countries, today) {
         if (a.total < a.day)
             out.push(["total", "total"]);
     }
+    out.push(...adMediaProblems(a.stream, a.media));
     return out;
 }
-function adSigns(words) {
-    const w = AS_R.words, out = new Set();
-    for (const x of Object.values(words)) {
+function adSigns(words, media = null) {
+    const w = AS_R.words, out = new Set(adMediaSigns(media));
+    for (const x of [...Object.values(words), ...adMediaTexts(media)]) {
         const low = x.toLowerCase(), all = [...x];
         if (x.toUpperCase() === x && all.filter((c) => c.toLowerCase() !== c).length >= w.min_shout)
             out.add("shout");
@@ -13352,7 +14004,7 @@ class AdSalesDesk {
             return "not_yours";
         if (a && a.state !== "draft" && a.state !== "change")
             return "state";
-        this.ads.set(i, { ...ad, id: i, advertiser: org, maker: who, state: "draft", sent: null, due: null, by: "", rule: "", why: "", decided: null, new: null, told: [] });
+        this.ads.set(i, { ...ad, media: ad.media ?? null, id: i, advertiser: org, maker: who, state: "draft", sent: null, due: null, by: "", rule: "", why: "", decided: null, new: null, new_media: null, told: [] });
         return "";
     }
     send(who, i, countries, at) {
@@ -13368,7 +14020,7 @@ class AdSalesDesk {
         a.due = at + AS_R.look.hours * 60;
         return "";
     }
-    words(who, i, words, at) {
+    words(who, i, words, at, media = null) {
         const a = this.own(who, i), w = Object.values(words);
         if (!a)
             return "not_yours";
@@ -13376,7 +14028,10 @@ class AdSalesDesk {
             return "state";
         if (!w.length || w.some((x) => !x.trim() || [...x].length > AS_R.words.max))
             return "problems";
+        if (media && adMediaProblems(a.stream, media.now).length)
+            return "problems";
         a.new = { ...words };
+        a.new_media = media;
         a.sent = at;
         a.due = at + AS_R.look.hours * 60;
         a.maker = who;
@@ -13398,9 +14053,12 @@ class AdSalesDesk {
         if (needs && !why.trim())
             return "why";
         if (a.new) {
-            if (outcome === "approved")
+            if (outcome === "approved") {
                 a.words = a.new;
-            a.new = null;
+                if (a.new_media)
+                    a.media = a.new_media.now;
+            }
+            a.new = a.new_media = null;
         }
         else
             a.state = outcome;
@@ -13428,6 +14086,7 @@ class AdSalesDesk {
             return "state";
         a.state = "ended";
         a.new = null;
+        a.new_media = null;
         a.due = null;
         return "";
     }
@@ -15354,7 +16013,7 @@ main();
 watchNames(document.body, () => t);
 void NAME_INFO_KEYS; // this page carries the one-line descriptions, so search and the name notes say what each product does
 
-globalThis.__lynkEarly = { keepLinksInPage, STORAGE, storageItemFor, keptValue, keepValue, stSchedule, flushKept, stUsed, clearMySettings, freeSpace, ST_ITEMS, ST_BUDGET, stMatches, stLocal, stMemory, stPending, stRefused, stTimer, stBytes, refusedKeys, loadingPhase, holdFor, skeletonHtml, updatingChip, listEnd, markBusy, clearBusy, wireBusy, PageWait, counterText, enhanceFields, phWhy, phDraft, phShowRecents, rememberSearch, phWireFields, draftSafe, clearDraft, planPreviewHtml, initialsOf, logoInitialsHtml, pictureHtml, phPicture, uploadHtml, SHAPES, TIMING, phEsc, phBar, BUSY_MAX_MS, WAIT_AREA, ARRIVES_MS, PAGE_RETRY, UPDATING_MS, FIRST_OPEN_WORD, PH_SENSITIVE, phReadList, phWrite, RECENT_MAX, phFormats, phNum, phRestored, phFieldsWired, phAnchor, iconFile, statusIconFile, brandFile, brandSrc, invoiceBrand, chooseAsset, surfaceVariant, poweredBy, markFor, brandMark, identityPictureSvg, BRAND_THEMES, STATUS_STATES, themeVariant, minWidth, INVOICE, NO_BADGE_SCREENS, PIC_SEQ, setIdentityPictures, identityMark, PAGE_PICS, plainDrawing, drawings, paymentOptions, KIND_ICON, PAYMENT_METHODS, GLOBAL_CARD_NETWORKS, ebxFix, fieldMsgHtml, noticeHtml, ourSideHtml, summaryHtml, wireNotices, ebxEsc, EBX_MARK, EMAIL_DOMAINS, CODES, DIGIT_ZEROS, asciiDigits, ownDigits, resendWait, codeFieldHtml, wireCodes, cfEsc, CF_DIGITS, cfClock, phDistance, emailCheck, emailMessage, emailFieldHtml, efSetMsg, efNeeds, wireEmails, efEsc, PH_EMAIL, phoneClean, phoneCodes, phoneReadPasted, phoneCheck, phoneGroups, phoneLengths, PH_RANGE, GENERIC_PHONE, phoneRules, phKind, phDigits, phoneAccept, phoneSample, phoneInternational, lfOrList, countryNamer, flagsShown, lfDetectFlags, lfLengthWords, phoneMessage, lfOption, deviceCountry, lfOptions, phoneFieldHtml, phoneDisplay, phoneValue, wireFields, lfEsc, LF_NAMES, FLAGS, flagOf, countryMark, lfRules, lfMark, dialCountries, LF_HERE, LF_OPTS, COLLATION, bottomBar, serviceMenu, tapsFromHome, menuKey, menuKeyOf, menuOrder, menuLetter, groupOf, templateOf, isFocus, headerFor, centreOf, quickCreate, pageTabs, MO_SCRIPT_OF_LANG, MO_RANGES, MO_ZEROS, MO_TABLES, moScript, moTable, moDigit, moGroup, MO_KEYS, MO_KEYS_MAX, moCompareKeys, menuCompare, NAV, moLabel, moSortBox, moHeadings, moLong, moMatches, moSetPins, moMoved, menuNoticeHtml, menuNoticeAct, moKeys, wireMenus, menuWhereIs, sortedOptions, MO, MO_PINS_KEY, MO_SEEN_KEY, moEsc, moViewer, setMenuViewer, clearMenuRecent, moRecent, moMissed, menuFindsMissed, moLangOf, moItems, moPlace, moWrapOf, moKeyOf, moPinStore, moPins, moSeen, moJump, moWired, loOwn, loEsc, loLabel, loShown, enhanceChoosers, loSync, list0, loClose, loChoose, loToggle, watchChoosers, LO_LONG, LO_HEADINGS, loSeq, loMark, anyDeviceHtml, hardwareNoneHtml, turnFixedHtml, NAMES_REG, NAMES_EN, findNames, unknownNames, plainOf, aboutOf, partOf, labelText, personMode, setPersonMode, deviceMode, setDeviceMode, namesMode, nameLabel, nameEntries, whatIs, explainNames, nmMark, watchNames, nmMarkEarly, nmUnwrapEarly, nmWireTips, namesChoice, namesAct, namePair, nowCalled, forFamily, similarOf, checkPlain, explainText, paperLines, keepBrackets, setKeepBrackets, timesOpened, nameOpened, familiar, nameAsked, takeNameAsks, compareHtml, compareGroupHtml, welcomed, setWelcomed, welcomeCard, welcomeAct, namesIndexHtml, renameNotices, renameAct, namesSheet, namesFocusOf, focusName, NM_REG, NM_BY_NAME, NM_BY_ID, NM_NOT_SHOWN, nmEsc, NM_ALT, NM_RE, nmPattern, NM_ANY_LYNK, entryOf, nameById, allNames, nmSaid, nmFill, NM_KEY, NM_DEVICE_KEY, nmMemory, nmDeviceMemory, nmRead, nmWrite, NM_SKIP, NM_RUNNING, NM_CONTROL, NM_SCREEN, NM_AFTER_INPUT_MS, iconOf, spokenOf, speakable, NM_SEEN, NM_KEEP, NM_WELCOMED, NM_RENAMED, nmMem, nmGet, nmSet, nmJson, nmKeep, nmSeen, nmSeenNow, nmAsks, similarGroups, renamedNames, NAME_INFO_KEYS, USERNAME_RULE, RESERVED, skeleton, check, suggestions, handleFieldHtml, handleBoxHtml, LOOK, normalize, RESERVED_SKELETONS, display, trimDots, HANDLE_HINT, handleEsc, HANDLE_LABEL, qrDivisor, qrRemainder, qrUtf8, qrCodewords, QrGrid, qrFunctionPatterns, qrFormatBits, qrPlace, qrApplyMask, qrPenalty, qrMatrix, qrSvg, QR_BLOCKS, QR_ALIGN, QR_REMAINDER, QR_MAX_BYTES, qrCapacity, QR_EXP, QR_LOG, qrMul, QR_MASKS, INSIDE_HOSTS, OUTSIDE_LINKS, punyDecode, classifyLink, outLinkHtml, outAddressHtml, noticeCardHtml, wireOutLinks, OL_INSIDE, OL_BRAND, OL_SCHEMES, OL_NO, shownHost, oEsc, OL_REL, currentYear, columns, paymentMarks, buildFooter, mainFooterHtml, PER_COLUMN, spanFor, T, footerText, say, FOOTER_KEYS, SAMPLE_PACK, LITE_NAME, GENERIC_METHODS, copyright, shortFooter, LANG, brand, txt, SOCIAL, SOCIAL_LINKS, newsArt, decorative, FOOTER_EMAIL_ID, shortFooterHtml, PosError, lineTotal, Cart, salePayload, deviceStatus, paymentPayload, change, quickCash, paymentState, formatMoney, receiptLines, uuid7, USER_STATES, isMoney, qtyText, homeBlocks, afterSale, adjust, counted, stockAlerts, daySummary, insight, pending, ROLES, canSeeProfit, canChangeSettings, stockState, lineCost, mode, maySync, workspaceTabs, webRule, secondCurrency, parseVoice, homeCards, splitCheck, receiptOptions, returnLine, stockFilter, moveStock, BUSINESS_TYPES, TABS, tabsFor, SETUP_STEPS, ENTITIES, workspaceWord, categoryAccount, isOfficeFamily, nextSetupStep, HANDHELD_TILES, FAST_CHECKOUT, RECEIPT_CHANNELS, BUSINESS_SECTIONS, TILL_ACTIONS, STEP_UP_IN_BROWSER, receiptChannels, within, fxEstimate, practiceLabel, mayShowConfirmed, PROOF_WARNING_KEY, NUMBER_WORDS, IDLE_LOCK_S, SYNC_ORDER, syncOrder, GETTING_IN, SETUP_CHECKLIST, FIRST_PRODUCT_WAYS, nextChecklistStep, TOP_BAR, PAY_WAYS, payWay, creditNeedsCustomer, VOID_REASONS, RETURN_REASONS, REMOVE_REASONS, COUNT_KINDS, STOCK_FILTERS, CHAT_FILTERS, THREAD_ACTIONS, HUB, SETTINGS, combinedLimits, limitCheck, matchStatement, AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, AGENT_STATES, FAIL_REASONS, LOW_FLOAT_RATIO, AGENT_TABS, SERVICE_FLOW, mayHandOverCash, mayStart, commission, lowFloat, floatForecastDays, cashDifference, mayAddPartner, restaurantLimits, deliveryEntitlement, pickQuotes, RESTAURANT_TABS, KITCHEN_WITHOUT_SCREEN, mayOpenTable, kitchenOutput, tipShareForLynkOmni, splitNeedsAtLeast, tableQrPath, kitchenQueue, mayCloseTable, DELIVERY_STATES, PROOFS, mayRequestPartnerDelivery, mayAddRider, nextDeliveryStep, DELIVERY_SHARE_BPS, lynkomniShareCents, mayOpenGroup, groupOutcome, chargedWhen, randomBelow, publicId, Words, Country, EventLog, applyRoot, fitRig, fitToWidth, panelHtml, panelChange, stateButtons, appMainFooter, pageWaiting, TEST_LANGS, PSEUDO, pseudo, esc, pick, plain, randomBytes, newId, reducedMotion, appShortFooter, SH, PIN_RULE, MESSAGE_SYSTEM, MESSAGES, ASSIST, ADDRESS_HOSTS, STOREFRONT_PREFIX, FAMILIES, PRODUCT_PAGES, KP_STATES, KP_HELP, LANGS, NEVER_INDEXED, PROTECTION, CARD_GROUP_NAMES, CARD_TIER_WORD, CARD_WORD, CARD_FORM, OFFLINE_LIMITS, DURESS_VIEW, CAN_MANAGE, QUEUE_EXPIRES_S, pinProblem, afterWrong, dots, pinPad, numberChoices, numberShown, numberMatch, fitPinPads, KEY_TONE, mwLuhn, checkWording, count, ranked, lineHtml, bell, whySheet, banner, feelFor, textParts, mailFrom, mailPart, textPart, messagesList, kindOf, MW_FILL, MW_SECRET, priorityOf, badge, RANK, AREA_ICON, NTF_PIC, faceFor, iconFor, FEEL, lockScreen, GSM, GSM_EXT, decide, answer, buildPack, helpArticles, queryTokens, lookup, askBox, confirmCard, receipt, ACTIONS, CLASS_ORDER, fillIn, title, fixThis, trailHome, parent, trail, upOne, siblings, breadcrumbBar, wireCrumbs, UP_KEY, isUpKey, needsManager, StaffLock, staffWhoRow, lockWhoButton, StaffGate, staffPicker, decideOffline, deviceBanners, raiseLocal, wireDeviceCrumbs, deviceCrumbs, knowledgeFor, LIMIT_KEY, mayManage, DURESS_SCREENS, offlineOf, NEVER_INSIDE, assistAllowedOn, crumbsWired, cardName, cardWord, cardFormFields, packDay, kcache, explainLines, explainFind, exLabel, explainRead, explainHtml, explainShow, EX_MANY, EX_MAX, exFamily, EX_ALL, EX_SKIP, exWords, lnChoices, lnLesson, lnAct, lnAsk, lnHtml, lnShow, LN_PARTS, lnPoint, IDEAS, IDEA_SERVICES, idFingerprint, idWords, idRoute, LiveIdeas, IDR, idOk, idNo, ID_HOUR, ID_DAY, idStarWord, idQuietScreen, IdeasHost, ideasService, ideasLinksHtml, ideasSheetHtml, ideaRow, ideasSimilarHtml, ideasTyped, ideasListHtml, ideasBoardTyped, ideasBoardHtml, idEsc, ID_ERR_WORDS, idErrWord, ID_SAMPLES, idField, idSwitch, idErr, DeviceShell, screenArticles, statePic, designedState, panelShell, sampleAccount, APP_HOST, DEVICES, ifaceFromDevice, ifaceReported, chooseInterface, browserFacts, layoutFor, safeToSwitch, DeviceMode, current, moveFocus, keyMeaning, navPad, refocus, actOf, openList, padPress, wireDevice, deviceChoiceHtml, POINTING, lastOnScreen, FOCUSABLE, epoch, Tracking, promiseMinutes, workingMinutes, STATES, isoAt, percent, REGISTER, trackEta, stepHtml, trackerHtml, trackerLine, towerHtml, exceptionsHtml, scanHtml, extraStepsHtml, RISKS, RISK_WORD, WHY_WORD, TRACK_LINKS, linkState, askWhyNot, askChoiceProblem, takeCode, inputHtml, trackAsksHtml, askChoiceText, trackRequestsHtml, trackTakeHtml, TL, TL_DAY, askOffered, TL_ICON, SHARED, sharedBaseRole, sharedMay, clashRule, sharedSettle, SH_DAY, binnable, purgeDue, mayAudit, calendarSources, clashKinds, clashSafest, shLess, svWhyNotice, sampleShared, calendarHtml, contactsHtml, binHtml, auditHtml, consentsHtml, testCopyHtml, plansLimitsHtml, roleInboxHtml, broadcastHtml, emailInHtml, wordingHtml, resultsHtml, sharedPage, sharedInput, msgAct, sharedAct, SHARED_PAGES, SV_DAY, SRC_WORD, KIND_WORD, CH_WORD, LIM_WORD, TITLE_WORD, ROLE_WORD, AUD_WORD, BOX_WORD, BOX_HELP, MK_WORD, MG_WHY_WORD, SAMPLE_PEOPLE, word, sample, intro, mayLead, mgAgo, sharedTitle, tabsHtml, firstColumnHtml, serviceMenuHtml, quickCreateHtml, quickCreateButton, launcherGroupsHtml, orderedMenuHtml, ashEsc, SHELL_ICON, ashFit, ashWord, ashIcon, ashBadge, ashTab, ashPlace, ADS, mayShow, slotHtml, counts, whyHtml, DRIVERS, driverReleases, driverState, ladderNext, roleStatus, conditionsFor, paperForm, ladderWalk, byHandProblems, sniffType, checkIntake, joinMemory, fixSteps, DAY, ver, newer, needsInstall, driverFallback, roleKind, ir, touchesOf, starts, drvAscii, drvWhole, mayJoin, luhnDigit, luhnOk, format, sha256, K256, shaUtf8, shaHex, OFFICE_SERVICES, OFFICE_PAGES, OFFICE_PATHS, WORK_SERVICES, WORK_PATHS, WORK_PAGES, lateReady, late, whenLate, madeLater, world, HISTORY_RULES, HISTORY_PUBLIC_HOSTS, moveKind, isSecret, addressProblems, keyAction, cacheHeaders, unsavedField, leaveCheck, Trail, runScript, BrowserTrail, MemoryWindow, HashWindow, ScreenTrail, LeaveGuard, wirePrivatePage, deviceTrail, wireSystemBack, wireBrowserBar, TRAIL_DEVICES, WAYS_IN, signUpSteps, signUpNext, emailNeedsCode, providerName, mayStartSignUp, ageCheck, ageBlocked, legalNameProblem, identifierKind, signInWays, sentCodeValid, offlineSignIn, unusual, antiPhishingProblem, backupCodesLeftNote, contactsProblem, mayReset, ownerCheckMethod, ownerCheckOutcome, ownerMatchValid, displayNameProblem, displayChangeAllowed, wasCalled, passwordCommon, passwordPersonal, passwordMeter, passwordCheck, passwordWait, stepUpOptions, stepUpValid, WI_HOUR, WI_DAY, WI_WAYS, byStrength, inList, WI_OUT, OUTSIDE_IDS, outsideName, outsideShown, wiNameClean, wiLeap, wiDaysIn, wiBefore, basicPhoneAllows, extraChecks, countryAllowed, oldDevice, sessionHours, checkup, recoveryWays, neverAllowed, restrictedAfterRecovery, contactsConfirmed, toStrongest, WI_RESETS, WI_OWNER, ownerCheckNeeded, ownerPayer, WI_DISPLAY, WI_USES, WI_CONTACT, WI_RESERVED_SK, WI_BRAND_SK, displayNameTidy, displayNameStart, legalNameUse, WI_PW, WI_STEP, WI_COMMON, WI_RUNS, WI_TAIL, wiRev, passwordNorm, passwordLength, passwordMin, wiDigits, twoFactorOffAllowed, stepUpNeeded, waysStart, outsideButtonsHtml, providerSheetHtml, passwordBoxHtml, passwordLiveHtml, newPasswordHtml, stepUpHtml, stepUpOpen, dateOrder, birthWords, ageStepHtml, signUpHtmlBody, whoHtml, signInHtmlBody, recoverHtmlBody, lostPhoneHtmlBody, securityHtml, phoneOwnerHtml, waysAct, waysTyped, waysInput, WY_PEOPLE, WY_OUT_SAMPLES, wyEsc, WY_ALPHABET, WY_SAMPLE_PASSWORD, wyBtn, wyNever, wyAuth, wyPersonal, wyTwoFactor, liveLook, wyStepHas, SU_ICON, birthFilled, wyAge, signUpHtml, SIGN_IN_VIA, VIA_ICON, signInHtml, waitWords, recoverHtml, lostPhoneHtml, WY_CODE_EVENTS, waysSessionHours, PERMISSIONS, ROLE_RIGHTS, AREA_NAME, pmDecide, pmPlaceSays, pmRoleChange, accessState, askDevice, openCamera, watchPlace, accessCardHtml, permissionsPageHtml, deviceAccessHtml, teamRolesHtml, AccessGate, ACCESS_KINDS, BASE_ROLES, pmRights, pEsc, hasApi, otherWayHtml, AD_SALES, adFloor, adProblems, adSigns, adSpent, adMayShow, adAlert, adOdd, AdSalesDesk, AS_R, AS_DAY, AS_ST, AS_PR, asHas, asCut, asCmp, sponsorCents, adpCents, AdPages, sampleAdverts, ADP_STREAM, ADP_HOW, ADP_ABOUT, ADP_STATE, ADP_RULE, ADP_STREAMS, adpDay, adpIso, adpText, SUGGEST, SUGGEST_KIND, SUGGEST_LINKS, sgLinksFor, sgCmp, sgCandidates, sgMayShow, sgPick, sgChoose, sgAdvise, CAPS, has, ONLY_FOR, sgFits, sorted, SuggestHost, sgCardHtml, sgLine, sgPanelHtml, sgFirstHtml, sgCentreHtml, CX_STATE_WORDS, sgEsc, btn, HARDWARE_REG, hwWarnings, hwMorning, hwAbilities, HW_LIMITS, hwMayChange, hwMayAllowAgain, hwCanon, hwSignature, hwOffers, hwPrintAs, hwLane, LiveHardware, PracticeBus, practiceShop, hwNo, PRACTICE_HARDWARE, hardwarePageHtml, hardwareAct, dvState, dvEsc, dvName, DV_BY, today, MINE_ON, sgHome, sgRoom, advertsPage, sgPage, sales, devices, pmLoad, pmAsk, pmTeam, pmChange, wyAct, staff, commissions, autoSystemHtml, autoDetail, auAct, automations, sharing, trkSample, tlkAct, tracking, trkAct, trkInput, sharedOwner, plansOwner, page, sideBar, placePage, launcherOverlay, draw, keepFocus, act, sgAfter, panel, main, startTrail, SIDE_W, PAGES, PATH, TIERS, S, W, t, C, icon, chip, LOG, key, H, now, SALES, HISTORY, ours, reported, SG, sgCounts, usd, sgLook, adpHost, ADP, adp, adpLook, HWL, HWS, PM_STATES, pmLoaded, PM, PM_PEOPLE, pmPeople, PM_AREAS, WY_SEED, WY, WY_TYPED, wyLook, PM_GATE, SY, DRAFT_IDS, AU, CHAIN, wouldStart, ME, MIN, T_NOW, TRK, TRK_NAMES, TRK_PRACTICE, TS, towerLook, TK, deskLook, SHV, shvLook, shvBuilt, LABEL, DSH, AD, adSlot, OV, WV, work, office, look, RAIL, RAIL_CURRENT, SLOT, MINE, nameOf, appOf, pageUrl, DM, WAIT, NEWS, newsBox, newsWire, PLACE_KEYS, TRAIL, BAR, navButtons };
+globalThis.__lynkEarly = { keepLinksInPage, STORAGE, storageItemFor, keptValue, keepValue, stSchedule, flushKept, stUsed, clearMySettings, freeSpace, ST_ITEMS, ST_BUDGET, stMatches, stLocal, stMemory, stPending, stRefused, stTimer, stBytes, refusedKeys, loadingPhase, holdFor, skeletonHtml, updatingChip, listEnd, markBusy, clearBusy, wireBusy, PageWait, counterText, enhanceFields, phWhy, phDraft, phShowRecents, rememberSearch, phWireFields, draftSafe, clearDraft, planPreviewHtml, initialsOf, logoInitialsHtml, pictureHtml, phPicture, uploadHtml, SHAPES, TIMING, phEsc, phBar, BUSY_MAX_MS, WAIT_AREA, ARRIVES_MS, PAGE_RETRY, UPDATING_MS, FIRST_OPEN_WORD, PH_SENSITIVE, phReadList, phWrite, RECENT_MAX, phFormats, phNum, phRestored, phFieldsWired, phAnchor, iconFile, statusIconFile, brandFile, brandSrc, invoiceBrand, chooseAsset, surfaceVariant, poweredBy, markFor, brandMark, identityPictureSvg, BRAND_THEMES, STATUS_STATES, themeVariant, minWidth, INVOICE, NO_BADGE_SCREENS, PIC_SEQ, setIdentityPictures, identityMark, PAGE_PICS, plainDrawing, drawings, paymentOptions, KIND_ICON, PAYMENT_METHODS, GLOBAL_CARD_NETWORKS, ebxFix, fieldMsgHtml, noticeHtml, ourSideHtml, summaryHtml, wireNotices, ebxEsc, EBX_MARK, EMAIL_DOMAINS, CODES, DIGIT_ZEROS, asciiDigits, ownDigits, resendWait, codeFieldHtml, wireCodes, cfEsc, CF_DIGITS, cfClock, phDistance, emailCheck, emailMessage, emailFieldHtml, efSetMsg, efNeeds, wireEmails, efEsc, PH_EMAIL, phoneClean, phoneCodes, phoneReadPasted, phoneCheck, phoneGroups, phoneLengths, PH_RANGE, GENERIC_PHONE, phoneRules, phKind, phDigits, phoneAccept, phoneSample, phoneInternational, lfOrList, countryNamer, flagsShown, lfDetectFlags, lfLengthWords, phoneMessage, lfOption, deviceCountry, lfOptions, phoneFieldHtml, phoneDisplay, phoneValue, wireFields, lfEsc, LF_NAMES, FLAGS, flagOf, countryMark, lfRules, lfMark, dialCountries, LF_HERE, LF_OPTS, COLLATION, bottomBar, serviceMenu, tapsFromHome, menuKey, menuKeyOf, menuOrder, menuLetter, groupOf, templateOf, isFocus, headerFor, centreOf, quickCreate, pageTabs, MO_SCRIPT_OF_LANG, MO_RANGES, MO_ZEROS, MO_TABLES, moScript, moTable, moDigit, moGroup, MO_KEYS, MO_KEYS_MAX, moCompareKeys, menuCompare, NAV, moLabel, moSortBox, moHeadings, moLong, moMatches, moSetPins, moMoved, menuNoticeHtml, menuNoticeAct, moKeys, wireMenus, menuWhereIs, sortedOptions, MO, MO_PINS_KEY, MO_SEEN_KEY, moEsc, moViewer, setMenuViewer, clearMenuRecent, moRecent, moMissed, menuFindsMissed, moLangOf, moItems, moPlace, moWrapOf, moKeyOf, moPinStore, moPins, moSeen, moJump, moWired, loOwn, loEsc, loLabel, loShown, enhanceChoosers, loSync, list0, loClose, loChoose, loToggle, watchChoosers, LO_LONG, LO_HEADINGS, loSeq, loMark, anyDeviceHtml, hardwareNoneHtml, turnFixedHtml, NAMES_REG, NAMES_EN, findNames, unknownNames, plainOf, aboutOf, partOf, labelText, personMode, setPersonMode, deviceMode, setDeviceMode, namesMode, nameLabel, nameEntries, whatIs, explainNames, nmMark, watchNames, nmMarkEarly, nmUnwrapEarly, nmWireTips, namesChoice, namesAct, namePair, nowCalled, forFamily, similarOf, checkPlain, explainText, paperLines, keepBrackets, setKeepBrackets, timesOpened, nameOpened, familiar, nameAsked, takeNameAsks, compareHtml, compareGroupHtml, welcomed, setWelcomed, welcomeCard, welcomeAct, namesIndexHtml, renameNotices, renameAct, namesSheet, namesFocusOf, focusName, NM_REG, NM_BY_NAME, NM_BY_ID, NM_NOT_SHOWN, nmEsc, NM_ALT, NM_RE, nmPattern, NM_ANY_LYNK, entryOf, nameById, allNames, nmSaid, nmFill, NM_KEY, NM_DEVICE_KEY, nmMemory, nmDeviceMemory, nmRead, nmWrite, NM_SKIP, NM_RUNNING, NM_CONTROL, NM_SCREEN, NM_AFTER_INPUT_MS, iconOf, spokenOf, speakable, NM_SEEN, NM_KEEP, NM_WELCOMED, NM_RENAMED, nmMem, nmGet, nmSet, nmJson, nmKeep, nmSeen, nmSeenNow, nmAsks, similarGroups, renamedNames, NAME_INFO_KEYS, USERNAME_RULE, RESERVED, skeleton, check, suggestions, handleFieldHtml, handleBoxHtml, LOOK, normalize, RESERVED_SKELETONS, display, trimDots, HANDLE_HINT, handleEsc, HANDLE_LABEL, qrDivisor, qrRemainder, qrUtf8, qrCodewords, QrGrid, qrFunctionPatterns, qrFormatBits, qrPlace, qrApplyMask, qrPenalty, qrMatrix, qrSvg, QR_BLOCKS, QR_ALIGN, QR_REMAINDER, QR_MAX_BYTES, qrCapacity, QR_EXP, QR_LOG, qrMul, QR_MASKS, INSIDE_HOSTS, OUTSIDE_LINKS, punyDecode, classifyLink, outLinkHtml, outAddressHtml, noticeCardHtml, wireOutLinks, OL_INSIDE, OL_BRAND, OL_SCHEMES, OL_NO, shownHost, oEsc, OL_REL, currentYear, columns, paymentMarks, buildFooter, mainFooterHtml, PER_COLUMN, spanFor, T, footerText, say, FOOTER_KEYS, SAMPLE_PACK, LITE_NAME, GENERIC_METHODS, copyright, shortFooter, LANG, brand, txt, SOCIAL, SOCIAL_LINKS, newsArt, decorative, FOOTER_EMAIL_ID, shortFooterHtml, PosError, lineTotal, Cart, salePayload, deviceStatus, paymentPayload, change, quickCash, paymentState, formatMoney, receiptLines, uuid7, USER_STATES, isMoney, qtyText, homeBlocks, afterSale, adjust, counted, stockAlerts, daySummary, insight, pending, ROLES, canSeeProfit, canChangeSettings, stockState, lineCost, mode, maySync, workspaceTabs, webRule, secondCurrency, parseVoice, homeCards, splitCheck, receiptOptions, returnLine, stockFilter, moveStock, BUSINESS_TYPES, TABS, tabsFor, SETUP_STEPS, ENTITIES, workspaceWord, categoryAccount, isOfficeFamily, nextSetupStep, HANDHELD_TILES, FAST_CHECKOUT, RECEIPT_CHANNELS, BUSINESS_SECTIONS, TILL_ACTIONS, STEP_UP_IN_BROWSER, receiptChannels, within, fxEstimate, practiceLabel, mayShowConfirmed, PROOF_WARNING_KEY, NUMBER_WORDS, IDLE_LOCK_S, SYNC_ORDER, syncOrder, GETTING_IN, SETUP_CHECKLIST, FIRST_PRODUCT_WAYS, nextChecklistStep, TOP_BAR, PAY_WAYS, payWay, creditNeedsCustomer, VOID_REASONS, RETURN_REASONS, REMOVE_REASONS, COUNT_KINDS, STOCK_FILTERS, CHAT_FILTERS, THREAD_ACTIONS, HUB, SETTINGS, combinedLimits, limitCheck, matchStatement, AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, AGENT_STATES, FAIL_REASONS, LOW_FLOAT_RATIO, AGENT_TABS, SERVICE_FLOW, mayHandOverCash, mayStart, commission, lowFloat, floatForecastDays, cashDifference, mayAddPartner, restaurantLimits, deliveryEntitlement, pickQuotes, RESTAURANT_TABS, KITCHEN_WITHOUT_SCREEN, mayOpenTable, kitchenOutput, tipShareForLynkOmni, splitNeedsAtLeast, tableQrPath, kitchenQueue, mayCloseTable, DELIVERY_STATES, PROOFS, mayRequestPartnerDelivery, mayAddRider, nextDeliveryStep, DELIVERY_SHARE_BPS, lynkomniShareCents, mayOpenGroup, groupOutcome, chargedWhen, randomBelow, publicId, Words, Country, EventLog, applyRoot, fitRig, fitToWidth, panelHtml, panelChange, stateButtons, appMainFooter, pageWaiting, TEST_LANGS, PSEUDO, pseudo, esc, pick, plain, randomBytes, newId, reducedMotion, appShortFooter, SH, PIN_RULE, MESSAGE_SYSTEM, MESSAGES, ASSIST, ADDRESS_HOSTS, STOREFRONT_PREFIX, FAMILIES, PRODUCT_PAGES, KP_STATES, KP_HELP, LANGS, NEVER_INDEXED, PROTECTION, CARD_GROUP_NAMES, CARD_TIER_WORD, CARD_WORD, CARD_FORM, OFFLINE_LIMITS, DURESS_VIEW, CAN_MANAGE, QUEUE_EXPIRES_S, pinProblem, afterWrong, dots, pinPad, numberChoices, numberShown, numberMatch, fitPinPads, KEY_TONE, mwLuhn, checkWording, count, ranked, lineHtml, bell, whySheet, banner, feelFor, textParts, mailFrom, mailPart, textPart, messagesList, kindOf, MW_FILL, MW_SECRET, priorityOf, badge, RANK, AREA_ICON, NTF_PIC, faceFor, iconFor, FEEL, lockScreen, GSM, GSM_EXT, decide, answer, buildPack, helpArticles, queryTokens, lookup, askBox, confirmCard, receipt, ACTIONS, CLASS_ORDER, fillIn, title, fixThis, trailHome, parent, trail, upOne, siblings, breadcrumbBar, wireCrumbs, UP_KEY, isUpKey, needsManager, StaffLock, staffWhoRow, lockWhoButton, StaffGate, staffPicker, decideOffline, deviceBanners, raiseLocal, wireDeviceCrumbs, deviceCrumbs, knowledgeFor, LIMIT_KEY, mayManage, DURESS_SCREENS, offlineOf, NEVER_INSIDE, assistAllowedOn, crumbsWired, cardName, cardWord, cardFormFields, packDay, kcache, explainLines, explainFind, exLabel, explainRead, explainHtml, explainShow, EX_MANY, EX_MAX, exFamily, EX_ALL, EX_SKIP, exWords, lnChoices, lnLesson, lnAct, lnAsk, lnHtml, lnShow, LN_PARTS, lnPoint, IDEAS, IDEA_SERVICES, idFingerprint, idWords, idRoute, LiveIdeas, IDR, idOk, idNo, ID_HOUR, ID_DAY, idStarWord, idQuietScreen, IdeasHost, ideasService, ideasLinksHtml, ideasSheetHtml, ideaRow, ideasSimilarHtml, ideasTyped, ideasListHtml, ideasBoardTyped, ideasBoardHtml, idEsc, ID_ERR_WORDS, idErrWord, ID_SAMPLES, idField, idSwitch, idErr, DeviceShell, screenArticles, statePic, designedState, panelShell, sampleAccount, APP_HOST, DEVICES, ifaceFromDevice, ifaceReported, chooseInterface, browserFacts, layoutFor, safeToSwitch, DeviceMode, current, moveFocus, keyMeaning, navPad, refocus, actOf, openList, padPress, wireDevice, deviceChoiceHtml, POINTING, lastOnScreen, FOCUSABLE, epoch, Tracking, promiseMinutes, workingMinutes, STATES, isoAt, percent, REGISTER, trackEta, stepHtml, trackerHtml, trackerLine, towerHtml, exceptionsHtml, scanHtml, extraStepsHtml, RISKS, RISK_WORD, WHY_WORD, TRACK_LINKS, linkState, askWhyNot, askChoiceProblem, takeCode, inputHtml, trackAsksHtml, askChoiceText, trackRequestsHtml, trackTakeHtml, TL, TL_DAY, askOffered, TL_ICON, SHARED, sharedBaseRole, sharedMay, clashRule, sharedSettle, SH_DAY, binnable, purgeDue, mayAudit, calendarSources, clashKinds, clashSafest, shLess, svWhyNotice, sampleShared, calendarHtml, contactsHtml, binHtml, auditHtml, consentsHtml, testCopyHtml, plansLimitsHtml, roleInboxHtml, broadcastHtml, emailInHtml, wordingHtml, resultsHtml, sharedPage, sharedInput, msgAct, sharedAct, SHARED_PAGES, SV_DAY, SRC_WORD, KIND_WORD, CH_WORD, LIM_WORD, TITLE_WORD, ROLE_WORD, AUD_WORD, BOX_WORD, BOX_HELP, MK_WORD, MG_WHY_WORD, SAMPLE_PEOPLE, word, sample, intro, mayLead, mgAgo, sharedTitle, tabsHtml, firstColumnHtml, serviceMenuHtml, quickCreateHtml, quickCreateButton, launcherGroupsHtml, orderedMenuHtml, ashEsc, SHELL_ICON, ashFit, ashWord, ashIcon, ashBadge, ashTab, ashPlace, ADS, mayShow, slotHtml, counts, whyHtml, DRIVERS, driverReleases, driverState, ladderNext, roleStatus, conditionsFor, paperForm, ladderWalk, byHandProblems, sniffType, checkIntake, joinMemory, fixSteps, DAY, ver, newer, needsInstall, driverFallback, roleKind, ir, touchesOf, starts, drvAscii, drvWhole, mayJoin, luhnDigit, luhnOk, format, sha256, K256, shaUtf8, shaHex, OFFICE_SERVICES, OFFICE_PAGES, OFFICE_PATHS, WORK_SERVICES, WORK_PATHS, WORK_PAGES, lateReady, late, whenLate, madeLater, world, tokens, BRANDING, BRAND_LIGHT, parseColour, contrastX100, passes, toward, modePalette, nearLynkomni, palette, paletteVars, firstLetter, initials, pictureProblems, pictureProblem, cropBox, safeArea, themed, visible, SCALE, LUM, OFF, PAL, KINDS, tokenOf, hexOf, lightOf, luminance, mix, NO_SPACE, idiv, HISTORY_RULES, HISTORY_PUBLIC_HOSTS, moveKind, isSecret, addressProblems, keyAction, cacheHeaders, unsavedField, leaveCheck, Trail, runScript, BrowserTrail, MemoryWindow, HashWindow, ScreenTrail, LeaveGuard, wirePrivatePage, deviceTrail, wireSystemBack, wireBrowserBar, TRAIL_DEVICES, WAYS_IN, signUpSteps, signUpNext, emailNeedsCode, providerName, mayStartSignUp, ageCheck, ageBlocked, legalNameProblem, identifierKind, signInWays, sentCodeValid, offlineSignIn, unusual, antiPhishingProblem, backupCodesLeftNote, contactsProblem, mayReset, ownerCheckMethod, ownerCheckOutcome, ownerMatchValid, displayNameProblem, displayChangeAllowed, wasCalled, passwordCommon, passwordPersonal, passwordMeter, passwordCheck, passwordWait, stepUpOptions, stepUpValid, WI_HOUR, WI_DAY, WI_WAYS, byStrength, inList, WI_OUT, OUTSIDE_IDS, outsideName, outsideShown, wiNameClean, wiLeap, wiDaysIn, wiBefore, basicPhoneAllows, extraChecks, countryAllowed, oldDevice, sessionHours, checkup, recoveryWays, neverAllowed, restrictedAfterRecovery, contactsConfirmed, toStrongest, WI_RESETS, WI_OWNER, ownerCheckNeeded, ownerPayer, WI_DISPLAY, WI_USES, WI_CONTACT, WI_RESERVED_SK, WI_BRAND_SK, displayNameTidy, displayNameStart, legalNameUse, WI_PW, WI_STEP, WI_COMMON, WI_RUNS, WI_TAIL, wiRev, passwordNorm, passwordLength, passwordMin, wiDigits, twoFactorOffAllowed, stepUpNeeded, waysStart, outsideButtonsHtml, providerSheetHtml, passwordBoxHtml, passwordLiveHtml, newPasswordHtml, stepUpHtml, stepUpOpen, dateOrder, birthWords, ageStepHtml, signUpHtmlBody, whoHtml, signInHtmlBody, recoverHtmlBody, lostPhoneHtmlBody, securityHtml, phoneOwnerHtml, waysAct, waysTyped, waysInput, WY_PEOPLE, WY_OUT_SAMPLES, wyEsc, WY_ALPHABET, WY_SAMPLE_PASSWORD, wyBtn, wyNever, wyAuth, wyPersonal, wyTwoFactor, liveLook, wyStepHas, SU_ICON, birthFilled, wyAge, signUpHtml, SIGN_IN_VIA, VIA_ICON, signInHtml, waitWords, recoverHtml, lostPhoneHtml, WY_CODE_EVENTS, waysSessionHours, PERMISSIONS, ROLE_RIGHTS, AREA_NAME, pmDecide, pmPlaceSays, pmRoleChange, accessState, askDevice, openCamera, watchPlace, accessCardHtml, permissionsPageHtml, deviceAccessHtml, teamRolesHtml, AccessGate, ACCESS_KINDS, BASE_ROLES, pmRights, pEsc, hasApi, otherWayHtml, AD_SALES, adCut, adFits, amPhoto, amVideo, adMediaProblems, adMediaSigns, adShown, adCaption, AM, AM_ST, AM_SHAPE, amLen, adShapes, adFormats, adShapeSize, amAny, adMediaTexts, adPlaysItself, adFloor, adProblems, adSigns, adSpent, adMayShow, adAlert, adOdd, AdSalesDesk, AS_R, AS_DAY, AS_ST, AS_PR, asHas, asCut, asCmp, sponsorCents, adpCents, AdPages, sampleAdverts, ADP_STREAM, ADP_HOW, ADP_ABOUT, ADP_STATE, ADP_RULE, ADP_STREAMS, adpDay, adpIso, adpText, SUGGEST, SUGGEST_KIND, SUGGEST_LINKS, sgLinksFor, sgCmp, sgCandidates, sgMayShow, sgPick, sgChoose, sgAdvise, CAPS, has, ONLY_FOR, sgFits, sorted, SuggestHost, sgCardHtml, sgLine, sgPanelHtml, sgFirstHtml, sgCentreHtml, CX_STATE_WORDS, sgEsc, btn, HARDWARE_REG, hwWarnings, hwMorning, hwAbilities, HW_LIMITS, hwMayChange, hwMayAllowAgain, hwCanon, hwSignature, hwOffers, hwPrintAs, hwLane, LiveHardware, PracticeBus, practiceShop, hwNo, PRACTICE_HARDWARE, hardwarePageHtml, hardwareAct, dvState, dvEsc, dvName, DV_BY, today, MINE_ON, sgHome, sgRoom, advertsPage, sgPage, sales, devices, pmLoad, pmAsk, pmTeam, pmChange, wyAct, staff, commissions, autoSystemHtml, autoDetail, auAct, automations, sharing, trkSample, tlkAct, tracking, trkAct, trkInput, sharedOwner, plansOwner, page, sideBar, placePage, launcherOverlay, draw, keepFocus, act, sgAfter, panel, main, startTrail, SIDE_W, PAGES, PATH, TIERS, S, W, t, C, icon, chip, LOG, key, H, now, SALES, HISTORY, ours, reported, SG, sgCounts, usd, sgLook, adpHost, ADP, adp, adpLook, HWL, HWS, PM_STATES, pmLoaded, PM, PM_PEOPLE, pmPeople, PM_AREAS, WY_SEED, WY, WY_TYPED, wyLook, PM_GATE, SY, DRAFT_IDS, AU, CHAIN, wouldStart, ME, MIN, T_NOW, TRK, TRK_NAMES, TRK_PRACTICE, TS, towerLook, TK, deskLook, SHV, shvLook, shvBuilt, LABEL, DSH, AD, adSlot, OV, WV, work, office, look, RAIL, RAIL_CURRENT, SLOT, MINE, nameOf, appOf, pageUrl, DM, WAIT, NEWS, newsBox, newsWire, PLACE_KEYS, TRAIL, BAR, navButtons };
 if (globalThis.__lynkLateRun) setTimeout(globalThis.__lynkLateRun, 0);
 })();
 document.documentElement.dataset.shown = "1"; window.__readyAt = performance.now();
@@ -15365,7 +16024,7 @@ const R = () => { document.documentElement.dataset.ready = "1"; }; if (document.
 globalThis.__lynkLateRun = () => { if (globalThis.__lynkLateDone) return; globalThis.__lynkLateDone = true;
 "use strict";
 (() => {
-const { keepLinksInPage, STORAGE, storageItemFor, keptValue, keepValue, stSchedule, flushKept, stUsed, clearMySettings, freeSpace, ST_ITEMS, ST_BUDGET, stMatches, stLocal, stMemory, stPending, stRefused, stTimer, stBytes, refusedKeys, loadingPhase, holdFor, skeletonHtml, updatingChip, listEnd, markBusy, clearBusy, wireBusy, PageWait, counterText, enhanceFields, phWhy, phDraft, phShowRecents, rememberSearch, phWireFields, draftSafe, clearDraft, planPreviewHtml, initialsOf, logoInitialsHtml, pictureHtml, phPicture, uploadHtml, SHAPES, TIMING, phEsc, phBar, BUSY_MAX_MS, WAIT_AREA, ARRIVES_MS, PAGE_RETRY, UPDATING_MS, FIRST_OPEN_WORD, PH_SENSITIVE, phReadList, phWrite, RECENT_MAX, phFormats, phNum, phRestored, phFieldsWired, phAnchor, iconFile, statusIconFile, brandFile, brandSrc, invoiceBrand, chooseAsset, surfaceVariant, poweredBy, markFor, brandMark, identityPictureSvg, BRAND_THEMES, STATUS_STATES, themeVariant, minWidth, INVOICE, NO_BADGE_SCREENS, PIC_SEQ, setIdentityPictures, identityMark, PAGE_PICS, plainDrawing, drawings, paymentOptions, KIND_ICON, PAYMENT_METHODS, GLOBAL_CARD_NETWORKS, ebxFix, fieldMsgHtml, noticeHtml, ourSideHtml, summaryHtml, wireNotices, ebxEsc, EBX_MARK, EMAIL_DOMAINS, CODES, DIGIT_ZEROS, asciiDigits, ownDigits, resendWait, codeFieldHtml, wireCodes, cfEsc, CF_DIGITS, cfClock, phDistance, emailCheck, emailMessage, emailFieldHtml, efSetMsg, efNeeds, wireEmails, efEsc, PH_EMAIL, phoneClean, phoneCodes, phoneReadPasted, phoneCheck, phoneGroups, phoneLengths, PH_RANGE, GENERIC_PHONE, phoneRules, phKind, phDigits, phoneAccept, phoneSample, phoneInternational, lfOrList, countryNamer, flagsShown, lfDetectFlags, lfLengthWords, phoneMessage, lfOption, deviceCountry, lfOptions, phoneFieldHtml, phoneDisplay, phoneValue, wireFields, lfEsc, LF_NAMES, FLAGS, flagOf, countryMark, lfRules, lfMark, dialCountries, LF_HERE, LF_OPTS, COLLATION, bottomBar, serviceMenu, tapsFromHome, menuKey, menuKeyOf, menuOrder, menuLetter, groupOf, templateOf, isFocus, headerFor, centreOf, quickCreate, pageTabs, MO_SCRIPT_OF_LANG, MO_RANGES, MO_ZEROS, MO_TABLES, moScript, moTable, moDigit, moGroup, MO_KEYS, MO_KEYS_MAX, moCompareKeys, menuCompare, NAV, moLabel, moSortBox, moHeadings, moLong, moMatches, moSetPins, moMoved, menuNoticeHtml, menuNoticeAct, moKeys, wireMenus, menuWhereIs, sortedOptions, MO, MO_PINS_KEY, MO_SEEN_KEY, moEsc, moViewer, setMenuViewer, clearMenuRecent, moRecent, moMissed, menuFindsMissed, moLangOf, moItems, moPlace, moWrapOf, moKeyOf, moPinStore, moPins, moSeen, moJump, moWired, loOwn, loEsc, loLabel, loShown, enhanceChoosers, loSync, list0, loClose, loChoose, loToggle, watchChoosers, LO_LONG, LO_HEADINGS, loSeq, loMark, anyDeviceHtml, hardwareNoneHtml, turnFixedHtml, NAMES_REG, NAMES_EN, findNames, unknownNames, plainOf, aboutOf, partOf, labelText, personMode, setPersonMode, deviceMode, setDeviceMode, namesMode, nameLabel, nameEntries, whatIs, explainNames, nmMark, watchNames, nmMarkEarly, nmUnwrapEarly, nmWireTips, namesChoice, namesAct, namePair, nowCalled, forFamily, similarOf, checkPlain, explainText, paperLines, keepBrackets, setKeepBrackets, timesOpened, nameOpened, familiar, nameAsked, takeNameAsks, compareHtml, compareGroupHtml, welcomed, setWelcomed, welcomeCard, welcomeAct, namesIndexHtml, renameNotices, renameAct, namesSheet, namesFocusOf, focusName, NM_REG, NM_BY_NAME, NM_BY_ID, NM_NOT_SHOWN, nmEsc, NM_ALT, NM_RE, nmPattern, NM_ANY_LYNK, entryOf, nameById, allNames, nmSaid, nmFill, NM_KEY, NM_DEVICE_KEY, nmMemory, nmDeviceMemory, nmRead, nmWrite, NM_SKIP, NM_RUNNING, NM_CONTROL, NM_SCREEN, NM_AFTER_INPUT_MS, iconOf, spokenOf, speakable, NM_SEEN, NM_KEEP, NM_WELCOMED, NM_RENAMED, nmMem, nmGet, nmSet, nmJson, nmKeep, nmSeen, nmSeenNow, nmAsks, similarGroups, renamedNames, NAME_INFO_KEYS, USERNAME_RULE, RESERVED, skeleton, check, suggestions, handleFieldHtml, handleBoxHtml, LOOK, normalize, RESERVED_SKELETONS, display, trimDots, HANDLE_HINT, handleEsc, HANDLE_LABEL, qrDivisor, qrRemainder, qrUtf8, qrCodewords, QrGrid, qrFunctionPatterns, qrFormatBits, qrPlace, qrApplyMask, qrPenalty, qrMatrix, qrSvg, QR_BLOCKS, QR_ALIGN, QR_REMAINDER, QR_MAX_BYTES, qrCapacity, QR_EXP, QR_LOG, qrMul, QR_MASKS, INSIDE_HOSTS, OUTSIDE_LINKS, punyDecode, classifyLink, outLinkHtml, outAddressHtml, noticeCardHtml, wireOutLinks, OL_INSIDE, OL_BRAND, OL_SCHEMES, OL_NO, shownHost, oEsc, OL_REL, currentYear, columns, paymentMarks, buildFooter, mainFooterHtml, PER_COLUMN, spanFor, T, footerText, say, FOOTER_KEYS, SAMPLE_PACK, LITE_NAME, GENERIC_METHODS, copyright, shortFooter, LANG, brand, txt, SOCIAL, SOCIAL_LINKS, newsArt, decorative, FOOTER_EMAIL_ID, shortFooterHtml, PosError, lineTotal, Cart, salePayload, deviceStatus, paymentPayload, change, quickCash, paymentState, formatMoney, receiptLines, uuid7, USER_STATES, isMoney, qtyText, homeBlocks, afterSale, adjust, counted, stockAlerts, daySummary, insight, pending, ROLES, canSeeProfit, canChangeSettings, stockState, lineCost, mode, maySync, workspaceTabs, webRule, secondCurrency, parseVoice, homeCards, splitCheck, receiptOptions, returnLine, stockFilter, moveStock, BUSINESS_TYPES, TABS, tabsFor, SETUP_STEPS, ENTITIES, workspaceWord, categoryAccount, isOfficeFamily, nextSetupStep, HANDHELD_TILES, FAST_CHECKOUT, RECEIPT_CHANNELS, BUSINESS_SECTIONS, TILL_ACTIONS, STEP_UP_IN_BROWSER, receiptChannels, within, fxEstimate, practiceLabel, mayShowConfirmed, PROOF_WARNING_KEY, NUMBER_WORDS, IDLE_LOCK_S, SYNC_ORDER, syncOrder, GETTING_IN, SETUP_CHECKLIST, FIRST_PRODUCT_WAYS, nextChecklistStep, TOP_BAR, PAY_WAYS, payWay, creditNeedsCustomer, VOID_REASONS, RETURN_REASONS, REMOVE_REASONS, COUNT_KINDS, STOCK_FILTERS, CHAT_FILTERS, THREAD_ACTIONS, HUB, SETTINGS, combinedLimits, limitCheck, matchStatement, AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, AGENT_STATES, FAIL_REASONS, LOW_FLOAT_RATIO, AGENT_TABS, SERVICE_FLOW, mayHandOverCash, mayStart, commission, lowFloat, floatForecastDays, cashDifference, mayAddPartner, restaurantLimits, deliveryEntitlement, pickQuotes, RESTAURANT_TABS, KITCHEN_WITHOUT_SCREEN, mayOpenTable, kitchenOutput, tipShareForLynkOmni, splitNeedsAtLeast, tableQrPath, kitchenQueue, mayCloseTable, DELIVERY_STATES, PROOFS, mayRequestPartnerDelivery, mayAddRider, nextDeliveryStep, DELIVERY_SHARE_BPS, lynkomniShareCents, mayOpenGroup, groupOutcome, chargedWhen, randomBelow, publicId, Words, Country, EventLog, applyRoot, fitRig, fitToWidth, panelHtml, panelChange, stateButtons, appMainFooter, pageWaiting, TEST_LANGS, PSEUDO, pseudo, esc, pick, plain, randomBytes, newId, reducedMotion, appShortFooter, SH, PIN_RULE, MESSAGE_SYSTEM, MESSAGES, ASSIST, ADDRESS_HOSTS, STOREFRONT_PREFIX, FAMILIES, PRODUCT_PAGES, KP_STATES, KP_HELP, LANGS, NEVER_INDEXED, PROTECTION, CARD_GROUP_NAMES, CARD_TIER_WORD, CARD_WORD, CARD_FORM, OFFLINE_LIMITS, DURESS_VIEW, CAN_MANAGE, QUEUE_EXPIRES_S, pinProblem, afterWrong, dots, pinPad, numberChoices, numberShown, numberMatch, fitPinPads, KEY_TONE, mwLuhn, checkWording, count, ranked, lineHtml, bell, whySheet, banner, feelFor, textParts, mailFrom, mailPart, textPart, messagesList, kindOf, MW_FILL, MW_SECRET, priorityOf, badge, RANK, AREA_ICON, NTF_PIC, faceFor, iconFor, FEEL, lockScreen, GSM, GSM_EXT, decide, answer, buildPack, helpArticles, queryTokens, lookup, askBox, confirmCard, receipt, ACTIONS, CLASS_ORDER, fillIn, title, fixThis, trailHome, parent, trail, upOne, siblings, breadcrumbBar, wireCrumbs, UP_KEY, isUpKey, needsManager, StaffLock, staffWhoRow, lockWhoButton, StaffGate, staffPicker, decideOffline, deviceBanners, raiseLocal, wireDeviceCrumbs, deviceCrumbs, knowledgeFor, LIMIT_KEY, mayManage, DURESS_SCREENS, offlineOf, NEVER_INSIDE, assistAllowedOn, crumbsWired, cardName, cardWord, cardFormFields, packDay, kcache, explainLines, explainFind, exLabel, explainRead, explainHtml, explainShow, EX_MANY, EX_MAX, exFamily, EX_ALL, EX_SKIP, exWords, lnChoices, lnLesson, lnAct, lnAsk, lnHtml, lnShow, LN_PARTS, lnPoint, IDEAS, IDEA_SERVICES, idFingerprint, idWords, idRoute, LiveIdeas, IDR, idOk, idNo, ID_HOUR, ID_DAY, idStarWord, idQuietScreen, IdeasHost, ideasService, ideasLinksHtml, ideasSheetHtml, ideaRow, ideasSimilarHtml, ideasTyped, ideasListHtml, ideasBoardTyped, ideasBoardHtml, idEsc, ID_ERR_WORDS, idErrWord, ID_SAMPLES, idField, idSwitch, idErr, DeviceShell, screenArticles, statePic, designedState, panelShell, sampleAccount, APP_HOST, DEVICES, ifaceFromDevice, ifaceReported, chooseInterface, browserFacts, layoutFor, safeToSwitch, DeviceMode, current, moveFocus, keyMeaning, navPad, refocus, actOf, openList, padPress, wireDevice, deviceChoiceHtml, POINTING, lastOnScreen, FOCUSABLE, epoch, Tracking, promiseMinutes, workingMinutes, STATES, isoAt, percent, REGISTER, trackEta, stepHtml, trackerHtml, trackerLine, towerHtml, exceptionsHtml, scanHtml, extraStepsHtml, RISKS, RISK_WORD, WHY_WORD, TRACK_LINKS, linkState, askWhyNot, askChoiceProblem, takeCode, inputHtml, trackAsksHtml, askChoiceText, trackRequestsHtml, trackTakeHtml, TL, TL_DAY, askOffered, TL_ICON, SHARED, sharedBaseRole, sharedMay, clashRule, sharedSettle, SH_DAY, binnable, purgeDue, mayAudit, calendarSources, clashKinds, clashSafest, shLess, svWhyNotice, sampleShared, calendarHtml, contactsHtml, binHtml, auditHtml, consentsHtml, testCopyHtml, plansLimitsHtml, roleInboxHtml, broadcastHtml, emailInHtml, wordingHtml, resultsHtml, sharedPage, sharedInput, msgAct, sharedAct, SHARED_PAGES, SV_DAY, SRC_WORD, KIND_WORD, CH_WORD, LIM_WORD, TITLE_WORD, ROLE_WORD, AUD_WORD, BOX_WORD, BOX_HELP, MK_WORD, MG_WHY_WORD, SAMPLE_PEOPLE, word, sample, intro, mayLead, mgAgo, sharedTitle, tabsHtml, firstColumnHtml, serviceMenuHtml, quickCreateHtml, quickCreateButton, launcherGroupsHtml, orderedMenuHtml, ashEsc, SHELL_ICON, ashFit, ashWord, ashIcon, ashBadge, ashTab, ashPlace, ADS, mayShow, slotHtml, counts, whyHtml, DRIVERS, driverReleases, driverState, ladderNext, roleStatus, conditionsFor, paperForm, ladderWalk, byHandProblems, sniffType, checkIntake, joinMemory, fixSteps, DAY, ver, newer, needsInstall, driverFallback, roleKind, ir, touchesOf, starts, drvAscii, drvWhole, mayJoin, luhnDigit, luhnOk, format, sha256, K256, shaUtf8, shaHex, OFFICE_SERVICES, OFFICE_PAGES, OFFICE_PATHS, WORK_SERVICES, WORK_PATHS, WORK_PAGES, lateReady, late, whenLate, madeLater, world, HISTORY_RULES, HISTORY_PUBLIC_HOSTS, moveKind, isSecret, addressProblems, keyAction, cacheHeaders, unsavedField, leaveCheck, Trail, runScript, BrowserTrail, MemoryWindow, HashWindow, ScreenTrail, LeaveGuard, wirePrivatePage, deviceTrail, wireSystemBack, wireBrowserBar, TRAIL_DEVICES, WAYS_IN, signUpSteps, signUpNext, emailNeedsCode, providerName, mayStartSignUp, ageCheck, ageBlocked, legalNameProblem, identifierKind, signInWays, sentCodeValid, offlineSignIn, unusual, antiPhishingProblem, backupCodesLeftNote, contactsProblem, mayReset, ownerCheckMethod, ownerCheckOutcome, ownerMatchValid, displayNameProblem, displayChangeAllowed, wasCalled, passwordCommon, passwordPersonal, passwordMeter, passwordCheck, passwordWait, stepUpOptions, stepUpValid, WI_HOUR, WI_DAY, WI_WAYS, byStrength, inList, WI_OUT, OUTSIDE_IDS, outsideName, outsideShown, wiNameClean, wiLeap, wiDaysIn, wiBefore, basicPhoneAllows, extraChecks, countryAllowed, oldDevice, sessionHours, checkup, recoveryWays, neverAllowed, restrictedAfterRecovery, contactsConfirmed, toStrongest, WI_RESETS, WI_OWNER, ownerCheckNeeded, ownerPayer, WI_DISPLAY, WI_USES, WI_CONTACT, WI_RESERVED_SK, WI_BRAND_SK, displayNameTidy, displayNameStart, legalNameUse, WI_PW, WI_STEP, WI_COMMON, WI_RUNS, WI_TAIL, wiRev, passwordNorm, passwordLength, passwordMin, wiDigits, twoFactorOffAllowed, stepUpNeeded, waysStart, outsideButtonsHtml, providerSheetHtml, passwordBoxHtml, passwordLiveHtml, newPasswordHtml, stepUpHtml, stepUpOpen, dateOrder, birthWords, ageStepHtml, signUpHtmlBody, whoHtml, signInHtmlBody, recoverHtmlBody, lostPhoneHtmlBody, securityHtml, phoneOwnerHtml, waysAct, waysTyped, waysInput, WY_PEOPLE, WY_OUT_SAMPLES, wyEsc, WY_ALPHABET, WY_SAMPLE_PASSWORD, wyBtn, wyNever, wyAuth, wyPersonal, wyTwoFactor, liveLook, wyStepHas, SU_ICON, birthFilled, wyAge, signUpHtml, SIGN_IN_VIA, VIA_ICON, signInHtml, waitWords, recoverHtml, lostPhoneHtml, WY_CODE_EVENTS, waysSessionHours, PERMISSIONS, ROLE_RIGHTS, AREA_NAME, pmDecide, pmPlaceSays, pmRoleChange, accessState, askDevice, openCamera, watchPlace, accessCardHtml, permissionsPageHtml, deviceAccessHtml, teamRolesHtml, AccessGate, ACCESS_KINDS, BASE_ROLES, pmRights, pEsc, hasApi, otherWayHtml, AD_SALES, adFloor, adProblems, adSigns, adSpent, adMayShow, adAlert, adOdd, AdSalesDesk, AS_R, AS_DAY, AS_ST, AS_PR, asHas, asCut, asCmp, sponsorCents, adpCents, AdPages, sampleAdverts, ADP_STREAM, ADP_HOW, ADP_ABOUT, ADP_STATE, ADP_RULE, ADP_STREAMS, adpDay, adpIso, adpText, SUGGEST, SUGGEST_KIND, SUGGEST_LINKS, sgLinksFor, sgCmp, sgCandidates, sgMayShow, sgPick, sgChoose, sgAdvise, CAPS, has, ONLY_FOR, sgFits, sorted, SuggestHost, sgCardHtml, sgLine, sgPanelHtml, sgFirstHtml, sgCentreHtml, CX_STATE_WORDS, sgEsc, btn, HARDWARE_REG, hwWarnings, hwMorning, hwAbilities, HW_LIMITS, hwMayChange, hwMayAllowAgain, hwCanon, hwSignature, hwOffers, hwPrintAs, hwLane, LiveHardware, PracticeBus, practiceShop, hwNo, PRACTICE_HARDWARE, hardwarePageHtml, hardwareAct, dvState, dvEsc, dvName, DV_BY, today, MINE_ON, sgHome, sgRoom, advertsPage, sgPage, sales, devices, pmLoad, pmAsk, pmTeam, pmChange, wyAct, staff, commissions, autoSystemHtml, autoDetail, auAct, automations, sharing, trkSample, tlkAct, tracking, trkAct, trkInput, sharedOwner, plansOwner, page, sideBar, placePage, launcherOverlay, draw, keepFocus, act, sgAfter, panel, main, startTrail, SIDE_W, PAGES, PATH, TIERS, S, W, t, C, icon, chip, LOG, key, H, now, SALES, HISTORY, ours, reported, SG, sgCounts, usd, sgLook, adpHost, ADP, adp, adpLook, HWL, HWS, PM_STATES, pmLoaded, PM, PM_PEOPLE, pmPeople, PM_AREAS, WY_SEED, WY, WY_TYPED, wyLook, PM_GATE, SY, DRAFT_IDS, AU, CHAIN, wouldStart, ME, MIN, T_NOW, TRK, TRK_NAMES, TRK_PRACTICE, TS, towerLook, TK, deskLook, SHV, shvLook, shvBuilt, LABEL, DSH, AD, adSlot, OV, WV, work, office, look, RAIL, RAIL_CURRENT, SLOT, MINE, nameOf, appOf, pageUrl, DM, WAIT, NEWS, newsBox, newsWire, PLACE_KEYS, TRAIL, BAR, navButtons } = globalThis.__lynkEarly;
+const { keepLinksInPage, STORAGE, storageItemFor, keptValue, keepValue, stSchedule, flushKept, stUsed, clearMySettings, freeSpace, ST_ITEMS, ST_BUDGET, stMatches, stLocal, stMemory, stPending, stRefused, stTimer, stBytes, refusedKeys, loadingPhase, holdFor, skeletonHtml, updatingChip, listEnd, markBusy, clearBusy, wireBusy, PageWait, counterText, enhanceFields, phWhy, phDraft, phShowRecents, rememberSearch, phWireFields, draftSafe, clearDraft, planPreviewHtml, initialsOf, logoInitialsHtml, pictureHtml, phPicture, uploadHtml, SHAPES, TIMING, phEsc, phBar, BUSY_MAX_MS, WAIT_AREA, ARRIVES_MS, PAGE_RETRY, UPDATING_MS, FIRST_OPEN_WORD, PH_SENSITIVE, phReadList, phWrite, RECENT_MAX, phFormats, phNum, phRestored, phFieldsWired, phAnchor, iconFile, statusIconFile, brandFile, brandSrc, invoiceBrand, chooseAsset, surfaceVariant, poweredBy, markFor, brandMark, identityPictureSvg, BRAND_THEMES, STATUS_STATES, themeVariant, minWidth, INVOICE, NO_BADGE_SCREENS, PIC_SEQ, setIdentityPictures, identityMark, PAGE_PICS, plainDrawing, drawings, paymentOptions, KIND_ICON, PAYMENT_METHODS, GLOBAL_CARD_NETWORKS, ebxFix, fieldMsgHtml, noticeHtml, ourSideHtml, summaryHtml, wireNotices, ebxEsc, EBX_MARK, EMAIL_DOMAINS, CODES, DIGIT_ZEROS, asciiDigits, ownDigits, resendWait, codeFieldHtml, wireCodes, cfEsc, CF_DIGITS, cfClock, phDistance, emailCheck, emailMessage, emailFieldHtml, efSetMsg, efNeeds, wireEmails, efEsc, PH_EMAIL, phoneClean, phoneCodes, phoneReadPasted, phoneCheck, phoneGroups, phoneLengths, PH_RANGE, GENERIC_PHONE, phoneRules, phKind, phDigits, phoneAccept, phoneSample, phoneInternational, lfOrList, countryNamer, flagsShown, lfDetectFlags, lfLengthWords, phoneMessage, lfOption, deviceCountry, lfOptions, phoneFieldHtml, phoneDisplay, phoneValue, wireFields, lfEsc, LF_NAMES, FLAGS, flagOf, countryMark, lfRules, lfMark, dialCountries, LF_HERE, LF_OPTS, COLLATION, bottomBar, serviceMenu, tapsFromHome, menuKey, menuKeyOf, menuOrder, menuLetter, groupOf, templateOf, isFocus, headerFor, centreOf, quickCreate, pageTabs, MO_SCRIPT_OF_LANG, MO_RANGES, MO_ZEROS, MO_TABLES, moScript, moTable, moDigit, moGroup, MO_KEYS, MO_KEYS_MAX, moCompareKeys, menuCompare, NAV, moLabel, moSortBox, moHeadings, moLong, moMatches, moSetPins, moMoved, menuNoticeHtml, menuNoticeAct, moKeys, wireMenus, menuWhereIs, sortedOptions, MO, MO_PINS_KEY, MO_SEEN_KEY, moEsc, moViewer, setMenuViewer, clearMenuRecent, moRecent, moMissed, menuFindsMissed, moLangOf, moItems, moPlace, moWrapOf, moKeyOf, moPinStore, moPins, moSeen, moJump, moWired, loOwn, loEsc, loLabel, loShown, enhanceChoosers, loSync, list0, loClose, loChoose, loToggle, watchChoosers, LO_LONG, LO_HEADINGS, loSeq, loMark, anyDeviceHtml, hardwareNoneHtml, turnFixedHtml, NAMES_REG, NAMES_EN, findNames, unknownNames, plainOf, aboutOf, partOf, labelText, personMode, setPersonMode, deviceMode, setDeviceMode, namesMode, nameLabel, nameEntries, whatIs, explainNames, nmMark, watchNames, nmMarkEarly, nmUnwrapEarly, nmWireTips, namesChoice, namesAct, namePair, nowCalled, forFamily, similarOf, checkPlain, explainText, paperLines, keepBrackets, setKeepBrackets, timesOpened, nameOpened, familiar, nameAsked, takeNameAsks, compareHtml, compareGroupHtml, welcomed, setWelcomed, welcomeCard, welcomeAct, namesIndexHtml, renameNotices, renameAct, namesSheet, namesFocusOf, focusName, NM_REG, NM_BY_NAME, NM_BY_ID, NM_NOT_SHOWN, nmEsc, NM_ALT, NM_RE, nmPattern, NM_ANY_LYNK, entryOf, nameById, allNames, nmSaid, nmFill, NM_KEY, NM_DEVICE_KEY, nmMemory, nmDeviceMemory, nmRead, nmWrite, NM_SKIP, NM_RUNNING, NM_CONTROL, NM_SCREEN, NM_AFTER_INPUT_MS, iconOf, spokenOf, speakable, NM_SEEN, NM_KEEP, NM_WELCOMED, NM_RENAMED, nmMem, nmGet, nmSet, nmJson, nmKeep, nmSeen, nmSeenNow, nmAsks, similarGroups, renamedNames, NAME_INFO_KEYS, USERNAME_RULE, RESERVED, skeleton, check, suggestions, handleFieldHtml, handleBoxHtml, LOOK, normalize, RESERVED_SKELETONS, display, trimDots, HANDLE_HINT, handleEsc, HANDLE_LABEL, qrDivisor, qrRemainder, qrUtf8, qrCodewords, QrGrid, qrFunctionPatterns, qrFormatBits, qrPlace, qrApplyMask, qrPenalty, qrMatrix, qrSvg, QR_BLOCKS, QR_ALIGN, QR_REMAINDER, QR_MAX_BYTES, qrCapacity, QR_EXP, QR_LOG, qrMul, QR_MASKS, INSIDE_HOSTS, OUTSIDE_LINKS, punyDecode, classifyLink, outLinkHtml, outAddressHtml, noticeCardHtml, wireOutLinks, OL_INSIDE, OL_BRAND, OL_SCHEMES, OL_NO, shownHost, oEsc, OL_REL, currentYear, columns, paymentMarks, buildFooter, mainFooterHtml, PER_COLUMN, spanFor, T, footerText, say, FOOTER_KEYS, SAMPLE_PACK, LITE_NAME, GENERIC_METHODS, copyright, shortFooter, LANG, brand, txt, SOCIAL, SOCIAL_LINKS, newsArt, decorative, FOOTER_EMAIL_ID, shortFooterHtml, PosError, lineTotal, Cart, salePayload, deviceStatus, paymentPayload, change, quickCash, paymentState, formatMoney, receiptLines, uuid7, USER_STATES, isMoney, qtyText, homeBlocks, afterSale, adjust, counted, stockAlerts, daySummary, insight, pending, ROLES, canSeeProfit, canChangeSettings, stockState, lineCost, mode, maySync, workspaceTabs, webRule, secondCurrency, parseVoice, homeCards, splitCheck, receiptOptions, returnLine, stockFilter, moveStock, BUSINESS_TYPES, TABS, tabsFor, SETUP_STEPS, ENTITIES, workspaceWord, categoryAccount, isOfficeFamily, nextSetupStep, HANDHELD_TILES, FAST_CHECKOUT, RECEIPT_CHANNELS, BUSINESS_SECTIONS, TILL_ACTIONS, STEP_UP_IN_BROWSER, receiptChannels, within, fxEstimate, practiceLabel, mayShowConfirmed, PROOF_WARNING_KEY, NUMBER_WORDS, IDLE_LOCK_S, SYNC_ORDER, syncOrder, GETTING_IN, SETUP_CHECKLIST, FIRST_PRODUCT_WAYS, nextChecklistStep, TOP_BAR, PAY_WAYS, payWay, creditNeedsCustomer, VOID_REASONS, RETURN_REASONS, REMOVE_REASONS, COUNT_KINDS, STOCK_FILTERS, CHAT_FILTERS, THREAD_ACTIONS, HUB, SETTINGS, combinedLimits, limitCheck, matchStatement, AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, AGENT_STATES, FAIL_REASONS, LOW_FLOAT_RATIO, AGENT_TABS, SERVICE_FLOW, mayHandOverCash, mayStart, commission, lowFloat, floatForecastDays, cashDifference, mayAddPartner, restaurantLimits, deliveryEntitlement, pickQuotes, RESTAURANT_TABS, KITCHEN_WITHOUT_SCREEN, mayOpenTable, kitchenOutput, tipShareForLynkOmni, splitNeedsAtLeast, tableQrPath, kitchenQueue, mayCloseTable, DELIVERY_STATES, PROOFS, mayRequestPartnerDelivery, mayAddRider, nextDeliveryStep, DELIVERY_SHARE_BPS, lynkomniShareCents, mayOpenGroup, groupOutcome, chargedWhen, randomBelow, publicId, Words, Country, EventLog, applyRoot, fitRig, fitToWidth, panelHtml, panelChange, stateButtons, appMainFooter, pageWaiting, TEST_LANGS, PSEUDO, pseudo, esc, pick, plain, randomBytes, newId, reducedMotion, appShortFooter, SH, PIN_RULE, MESSAGE_SYSTEM, MESSAGES, ASSIST, ADDRESS_HOSTS, STOREFRONT_PREFIX, FAMILIES, PRODUCT_PAGES, KP_STATES, KP_HELP, LANGS, NEVER_INDEXED, PROTECTION, CARD_GROUP_NAMES, CARD_TIER_WORD, CARD_WORD, CARD_FORM, OFFLINE_LIMITS, DURESS_VIEW, CAN_MANAGE, QUEUE_EXPIRES_S, pinProblem, afterWrong, dots, pinPad, numberChoices, numberShown, numberMatch, fitPinPads, KEY_TONE, mwLuhn, checkWording, count, ranked, lineHtml, bell, whySheet, banner, feelFor, textParts, mailFrom, mailPart, textPart, messagesList, kindOf, MW_FILL, MW_SECRET, priorityOf, badge, RANK, AREA_ICON, NTF_PIC, faceFor, iconFor, FEEL, lockScreen, GSM, GSM_EXT, decide, answer, buildPack, helpArticles, queryTokens, lookup, askBox, confirmCard, receipt, ACTIONS, CLASS_ORDER, fillIn, title, fixThis, trailHome, parent, trail, upOne, siblings, breadcrumbBar, wireCrumbs, UP_KEY, isUpKey, needsManager, StaffLock, staffWhoRow, lockWhoButton, StaffGate, staffPicker, decideOffline, deviceBanners, raiseLocal, wireDeviceCrumbs, deviceCrumbs, knowledgeFor, LIMIT_KEY, mayManage, DURESS_SCREENS, offlineOf, NEVER_INSIDE, assistAllowedOn, crumbsWired, cardName, cardWord, cardFormFields, packDay, kcache, explainLines, explainFind, exLabel, explainRead, explainHtml, explainShow, EX_MANY, EX_MAX, exFamily, EX_ALL, EX_SKIP, exWords, lnChoices, lnLesson, lnAct, lnAsk, lnHtml, lnShow, LN_PARTS, lnPoint, IDEAS, IDEA_SERVICES, idFingerprint, idWords, idRoute, LiveIdeas, IDR, idOk, idNo, ID_HOUR, ID_DAY, idStarWord, idQuietScreen, IdeasHost, ideasService, ideasLinksHtml, ideasSheetHtml, ideaRow, ideasSimilarHtml, ideasTyped, ideasListHtml, ideasBoardTyped, ideasBoardHtml, idEsc, ID_ERR_WORDS, idErrWord, ID_SAMPLES, idField, idSwitch, idErr, DeviceShell, screenArticles, statePic, designedState, panelShell, sampleAccount, APP_HOST, DEVICES, ifaceFromDevice, ifaceReported, chooseInterface, browserFacts, layoutFor, safeToSwitch, DeviceMode, current, moveFocus, keyMeaning, navPad, refocus, actOf, openList, padPress, wireDevice, deviceChoiceHtml, POINTING, lastOnScreen, FOCUSABLE, epoch, Tracking, promiseMinutes, workingMinutes, STATES, isoAt, percent, REGISTER, trackEta, stepHtml, trackerHtml, trackerLine, towerHtml, exceptionsHtml, scanHtml, extraStepsHtml, RISKS, RISK_WORD, WHY_WORD, TRACK_LINKS, linkState, askWhyNot, askChoiceProblem, takeCode, inputHtml, trackAsksHtml, askChoiceText, trackRequestsHtml, trackTakeHtml, TL, TL_DAY, askOffered, TL_ICON, SHARED, sharedBaseRole, sharedMay, clashRule, sharedSettle, SH_DAY, binnable, purgeDue, mayAudit, calendarSources, clashKinds, clashSafest, shLess, svWhyNotice, sampleShared, calendarHtml, contactsHtml, binHtml, auditHtml, consentsHtml, testCopyHtml, plansLimitsHtml, roleInboxHtml, broadcastHtml, emailInHtml, wordingHtml, resultsHtml, sharedPage, sharedInput, msgAct, sharedAct, SHARED_PAGES, SV_DAY, SRC_WORD, KIND_WORD, CH_WORD, LIM_WORD, TITLE_WORD, ROLE_WORD, AUD_WORD, BOX_WORD, BOX_HELP, MK_WORD, MG_WHY_WORD, SAMPLE_PEOPLE, word, sample, intro, mayLead, mgAgo, sharedTitle, tabsHtml, firstColumnHtml, serviceMenuHtml, quickCreateHtml, quickCreateButton, launcherGroupsHtml, orderedMenuHtml, ashEsc, SHELL_ICON, ashFit, ashWord, ashIcon, ashBadge, ashTab, ashPlace, ADS, mayShow, slotHtml, counts, whyHtml, DRIVERS, driverReleases, driverState, ladderNext, roleStatus, conditionsFor, paperForm, ladderWalk, byHandProblems, sniffType, checkIntake, joinMemory, fixSteps, DAY, ver, newer, needsInstall, driverFallback, roleKind, ir, touchesOf, starts, drvAscii, drvWhole, mayJoin, luhnDigit, luhnOk, format, sha256, K256, shaUtf8, shaHex, OFFICE_SERVICES, OFFICE_PAGES, OFFICE_PATHS, WORK_SERVICES, WORK_PATHS, WORK_PAGES, lateReady, late, whenLate, madeLater, world, tokens, BRANDING, BRAND_LIGHT, parseColour, contrastX100, passes, toward, modePalette, nearLynkomni, palette, paletteVars, firstLetter, initials, pictureProblems, pictureProblem, cropBox, safeArea, themed, visible, SCALE, LUM, OFF, PAL, KINDS, tokenOf, hexOf, lightOf, luminance, mix, NO_SPACE, idiv, HISTORY_RULES, HISTORY_PUBLIC_HOSTS, moveKind, isSecret, addressProblems, keyAction, cacheHeaders, unsavedField, leaveCheck, Trail, runScript, BrowserTrail, MemoryWindow, HashWindow, ScreenTrail, LeaveGuard, wirePrivatePage, deviceTrail, wireSystemBack, wireBrowserBar, TRAIL_DEVICES, WAYS_IN, signUpSteps, signUpNext, emailNeedsCode, providerName, mayStartSignUp, ageCheck, ageBlocked, legalNameProblem, identifierKind, signInWays, sentCodeValid, offlineSignIn, unusual, antiPhishingProblem, backupCodesLeftNote, contactsProblem, mayReset, ownerCheckMethod, ownerCheckOutcome, ownerMatchValid, displayNameProblem, displayChangeAllowed, wasCalled, passwordCommon, passwordPersonal, passwordMeter, passwordCheck, passwordWait, stepUpOptions, stepUpValid, WI_HOUR, WI_DAY, WI_WAYS, byStrength, inList, WI_OUT, OUTSIDE_IDS, outsideName, outsideShown, wiNameClean, wiLeap, wiDaysIn, wiBefore, basicPhoneAllows, extraChecks, countryAllowed, oldDevice, sessionHours, checkup, recoveryWays, neverAllowed, restrictedAfterRecovery, contactsConfirmed, toStrongest, WI_RESETS, WI_OWNER, ownerCheckNeeded, ownerPayer, WI_DISPLAY, WI_USES, WI_CONTACT, WI_RESERVED_SK, WI_BRAND_SK, displayNameTidy, displayNameStart, legalNameUse, WI_PW, WI_STEP, WI_COMMON, WI_RUNS, WI_TAIL, wiRev, passwordNorm, passwordLength, passwordMin, wiDigits, twoFactorOffAllowed, stepUpNeeded, waysStart, outsideButtonsHtml, providerSheetHtml, passwordBoxHtml, passwordLiveHtml, newPasswordHtml, stepUpHtml, stepUpOpen, dateOrder, birthWords, ageStepHtml, signUpHtmlBody, whoHtml, signInHtmlBody, recoverHtmlBody, lostPhoneHtmlBody, securityHtml, phoneOwnerHtml, waysAct, waysTyped, waysInput, WY_PEOPLE, WY_OUT_SAMPLES, wyEsc, WY_ALPHABET, WY_SAMPLE_PASSWORD, wyBtn, wyNever, wyAuth, wyPersonal, wyTwoFactor, liveLook, wyStepHas, SU_ICON, birthFilled, wyAge, signUpHtml, SIGN_IN_VIA, VIA_ICON, signInHtml, waitWords, recoverHtml, lostPhoneHtml, WY_CODE_EVENTS, waysSessionHours, PERMISSIONS, ROLE_RIGHTS, AREA_NAME, pmDecide, pmPlaceSays, pmRoleChange, accessState, askDevice, openCamera, watchPlace, accessCardHtml, permissionsPageHtml, deviceAccessHtml, teamRolesHtml, AccessGate, ACCESS_KINDS, BASE_ROLES, pmRights, pEsc, hasApi, otherWayHtml, AD_SALES, adCut, adFits, amPhoto, amVideo, adMediaProblems, adMediaSigns, adShown, adCaption, AM, AM_ST, AM_SHAPE, amLen, adShapes, adFormats, adShapeSize, amAny, adMediaTexts, adPlaysItself, adFloor, adProblems, adSigns, adSpent, adMayShow, adAlert, adOdd, AdSalesDesk, AS_R, AS_DAY, AS_ST, AS_PR, asHas, asCut, asCmp, sponsorCents, adpCents, AdPages, sampleAdverts, ADP_STREAM, ADP_HOW, ADP_ABOUT, ADP_STATE, ADP_RULE, ADP_STREAMS, adpDay, adpIso, adpText, SUGGEST, SUGGEST_KIND, SUGGEST_LINKS, sgLinksFor, sgCmp, sgCandidates, sgMayShow, sgPick, sgChoose, sgAdvise, CAPS, has, ONLY_FOR, sgFits, sorted, SuggestHost, sgCardHtml, sgLine, sgPanelHtml, sgFirstHtml, sgCentreHtml, CX_STATE_WORDS, sgEsc, btn, HARDWARE_REG, hwWarnings, hwMorning, hwAbilities, HW_LIMITS, hwMayChange, hwMayAllowAgain, hwCanon, hwSignature, hwOffers, hwPrintAs, hwLane, LiveHardware, PracticeBus, practiceShop, hwNo, PRACTICE_HARDWARE, hardwarePageHtml, hardwareAct, dvState, dvEsc, dvName, DV_BY, today, MINE_ON, sgHome, sgRoom, advertsPage, sgPage, sales, devices, pmLoad, pmAsk, pmTeam, pmChange, wyAct, staff, commissions, autoSystemHtml, autoDetail, auAct, automations, sharing, trkSample, tlkAct, tracking, trkAct, trkInput, sharedOwner, plansOwner, page, sideBar, placePage, launcherOverlay, draw, keepFocus, act, sgAfter, panel, main, startTrail, SIDE_W, PAGES, PATH, TIERS, S, W, t, C, icon, chip, LOG, key, H, now, SALES, HISTORY, ours, reported, SG, sgCounts, usd, sgLook, adpHost, ADP, adp, adpLook, HWL, HWS, PM_STATES, pmLoaded, PM, PM_PEOPLE, pmPeople, PM_AREAS, WY_SEED, WY, WY_TYPED, wyLook, PM_GATE, SY, DRAFT_IDS, AU, CHAIN, wouldStart, ME, MIN, T_NOW, TRK, TRK_NAMES, TRK_PRACTICE, TS, towerLook, TK, deskLook, SHV, shvLook, shvBuilt, LABEL, DSH, AD, adSlot, OV, WV, work, office, look, RAIL, RAIL_CURRENT, SLOT, MINE, nameOf, appOf, pageUrl, DM, WAIT, NEWS, newsBox, newsWire, PLACE_KEYS, TRAIL, BAR, navButtons } = globalThis.__lynkEarly;
 // ---- ts/src/hints.js
 const hEsc = (v) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const FORMAT_HINTS = { amount: "0", count: "0", email: "name@example.com", username: "@username", phone: "123 456 789", code_short: "A1", colour: "#0A7D3B", domain: "example.com", shares: "A1 60, B2 40", quarter: "2027-Q1", when: "2027-01-15 09:00" };
@@ -72590,543 +73249,6 @@ function ptMinor(text, currency) {
 }
 const portalAddDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 const dayGap = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 864e5);
-
-// ---- ts/src/tokens.js
-const tokens = {
-    fonts: { "heading": "'Montserrat', 'Noto Kufi Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Thai', 'Noto Sans Ethiopic', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif", "body": "'Inter', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Thai', 'Noto Sans Ethiopic', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', sans-serif", "mono": "ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, 'Liberation Mono', monospace", "feature_tabular": "\"tnum\" 1, \"lnum\" 1, \"cv05\" 1", "scale_px": [12, 14, 16, 20, 24, 32, 40, 56], "first_load_budget_kb": 100, "scripts_registry": "design/fonts/scripts.v1.json", "device_classes": { "watch": { "type_factor": 0.875, "min_text_px": 14, "space_factor": 0.75 }, "phone": { "type_factor": 1, "min_text_px": 14, "space_factor": 1 }, "tablet": { "type_factor": 1, "min_text_px": 14, "space_factor": 1 }, "computer": { "type_factor": 1, "min_text_px": 14, "space_factor": 1 }, "tv": { "type_factor": 1.5, "min_text_px": 24, "space_factor": 1.5 }, "eink": { "type_factor": 1.125, "min_text_px": 16, "space_factor": 1 }, "voice": { "type_factor": 1, "min_text_px": 14, "space_factor": 1 } } },
-    "light": {
-        "vcard-hub-bg": "#0C2470",
-        "vcard-core-bg": "#320B73",
-        "vcard-omni-bg": "#0B0906",
-        "vcard-edge-bg": "#0A4E54",
-        "on-vcard-edge": "#FFFFFF",
-        "on-vcard-hub": "#FFFFFF",
-        "on-vcard-core": "#FFFFFF",
-        "on-vcard-omni": "#F3DFA2",
-        "on-brand": "#FFFFFF",
-        "on-accent-booking": "#18181B",
-        "on-accent-essential": "#18181B",
-        "on-accent-exchange": "#18181B",
-        "device-shell": "#27272A",
-        "device-shell-edge": "#3F3F46",
-        "device-glass": "#09090B",
-        "device-key": "#52525B",
-        "on-device-key": "#FFFFFF",
-        "device-key-cancel": "#B91C1C",
-        "on-device-key-cancel": "#FFFFFF",
-        "device-key-clear": "#F59E0B",
-        "on-device-key-clear": "#18181B",
-        "device-key-enter": "#047857",
-        "on-device-key-enter": "#FFFFFF",
-        "device-paper": "#FFFFFF",
-        "on-device-paper": "#18181B",
-        "vcard-edge-deep": "#04252A",
-        "vcard-edge-light": "#138A86",
-        "vcard-edge-accent": "#7FF5E0",
-        "vcard-hub-deep": "#050E2B",
-        "vcard-hub-light": "#2950E8",
-        "vcard-hub-accent": "#D6E3FF",
-        "vcard-core-deep": "#10031F",
-        "vcard-core-light": "#6E2BF2",
-        "vcard-core-accent": "#E07BFF",
-        "vcard-omni-deep": "#000000",
-        "vcard-omni-light": "#1A140A",
-        "vcard-omni-accent": "#E8C766",
-        "vcard-gold-light": "#FBEFC4",
-        "vcard-gold-dark": "#B8892F",
-        "vcard-silver-light": "#F4F6FA",
-        "vcard-silver-dark": "#8F9AAA",
-        "vcard-stripe": "#050505",
-        "vcard-panel": "#F4F2EC",
-        "bg-base": "#FAFAFA",
-        "bg-surface": "#FFFFFF",
-        "bg-subtle": "#F4F4F5",
-        "border-subtle": "#E4E4E7",
-        "border-strong": "#A1A1AA",
-        "border-input": "#71717A",
-        "text-primary": "#18181B",
-        "text-secondary": "#71717A",
-        "text-muted": "#A1A1AA",
-        "brand-primary": "#7C4DFF",
-        "brand-hover": "#651FFF",
-        "brand-subtle": "#F3E8FF",
-        "brand-glow": "rgba(124, 77, 255, 0.15)",
-        "brand-ink": "#6D3FE8",
-        "logo-ink": "#18181B",
-        "focus-ring": "#651FFF",
-        "accent-vcard": "#9E75FF",
-        "accent-booking": "#0EA5E9",
-        "accent-essential": "#10B981",
-        "accent-exchange": "#F59E0B",
-        "accent-hub": "#18181B",
-        "accent-vcard-ink": "#6D3FE8",
-        "accent-booking-ink": "#0369A1",
-        "accent-essential-ink": "#047857",
-        "accent-exchange-ink": "#B45309",
-        "status-success-bg": "#ECFDF5",
-        "status-success-border": "#A7F3D0",
-        "status-success-text": "#047857",
-        "status-warning-bg": "#FFFBEB",
-        "status-warning-border": "#FDE68A",
-        "status-warning-text": "#B45309",
-        "status-danger-bg": "#FEF2F2",
-        "status-danger-border": "#FECACA",
-        "status-danger-text": "#B91C1C",
-        "status-info-bg": "#F3E8FF",
-        "status-info-border": "#D8B4FE",
-        "status-info-text": "#6B21A8",
-        "status-neutral-bg": "#F4F4F5",
-        "status-neutral-border": "#D4D4D8",
-        "status-neutral-text": "#3F3F46",
-        "ad-label-bg": "#F4F4F5",
-        "ad-label-text": "#3F3F46",
-        "on-brand-hover": "#FFFFFF",
-        "chat-own-bg": "#E6DDFF",
-        "chat-own-text": "#18181B",
-        "chat-other-bg": "#FFFFFF",
-        "chat-other-border": "#E4E4E7",
-        "chat-line": "#5B33D6",
-        "chat-line-rule": "#B9A6FF"
-    },
-    "dark": {
-        "vcard-hub-bg": "#0C2470",
-        "vcard-core-bg": "#320B73",
-        "vcard-omni-bg": "#0B0906",
-        "vcard-edge-bg": "#0A4E54",
-        "on-vcard-edge": "#FFFFFF",
-        "on-vcard-hub": "#FFFFFF",
-        "on-vcard-core": "#FFFFFF",
-        "on-vcard-omni": "#F3DFA2",
-        "on-brand": "#FFFFFF",
-        "on-accent-booking": "#18181B",
-        "on-accent-essential": "#18181B",
-        "on-accent-exchange": "#18181B",
-        "device-shell": "#27272A",
-        "device-shell-edge": "#3F3F46",
-        "device-glass": "#09090B",
-        "device-key": "#52525B",
-        "on-device-key": "#FFFFFF",
-        "device-key-cancel": "#B91C1C",
-        "on-device-key-cancel": "#FFFFFF",
-        "device-key-clear": "#F59E0B",
-        "on-device-key-clear": "#18181B",
-        "device-key-enter": "#047857",
-        "on-device-key-enter": "#FFFFFF",
-        "device-paper": "#FFFFFF",
-        "on-device-paper": "#18181B",
-        "vcard-edge-deep": "#04252A",
-        "vcard-edge-light": "#138A86",
-        "vcard-edge-accent": "#7FF5E0",
-        "vcard-hub-deep": "#050E2B",
-        "vcard-hub-light": "#2950E8",
-        "vcard-hub-accent": "#D6E3FF",
-        "vcard-core-deep": "#10031F",
-        "vcard-core-light": "#6E2BF2",
-        "vcard-core-accent": "#E07BFF",
-        "vcard-omni-deep": "#000000",
-        "vcard-omni-light": "#1A140A",
-        "vcard-omni-accent": "#E8C766",
-        "vcard-gold-light": "#FBEFC4",
-        "vcard-gold-dark": "#B8892F",
-        "vcard-silver-light": "#F4F6FA",
-        "vcard-silver-dark": "#8F9AAA",
-        "vcard-stripe": "#050505",
-        "vcard-panel": "#F4F2EC",
-        "bg-base": "#09090B",
-        "bg-surface": "#18181B",
-        "bg-subtle": "#27272A",
-        "border-subtle": "#3F3F46",
-        "border-strong": "#52525B",
-        "border-input": "#71717A",
-        "text-primary": "#FAFAFA",
-        "text-secondary": "#A1A1AA",
-        "text-muted": "#71717A",
-        "brand-primary": "#7C4DFF",
-        "brand-hover": "#9E75FF",
-        "brand-subtle": "#1F1047",
-        "brand-glow": "rgba(124, 77, 255, 0.35)",
-        "brand-ink": "#9E75FF",
-        "logo-ink": "#FFFFFF",
-        "focus-ring": "#9E75FF",
-        "accent-vcard": "#B388FF",
-        "accent-booking": "#38BDF8",
-        "accent-essential": "#34D399",
-        "accent-exchange": "#FBBF24",
-        "accent-hub": "#FAFAFA",
-        "accent-vcard-ink": "#B388FF",
-        "accent-booking-ink": "#38BDF8",
-        "accent-essential-ink": "#34D399",
-        "accent-exchange-ink": "#FBBF24",
-        "status-success-bg": "#064E3B",
-        "status-success-border": "#059669",
-        "status-success-text": "#34D399",
-        "status-warning-bg": "#451A03",
-        "status-warning-border": "#D97706",
-        "status-warning-text": "#FBBF24",
-        "status-danger-bg": "#450A0A",
-        "status-danger-border": "#DC2626",
-        "status-danger-text": "#FCA5A5",
-        "status-info-bg": "#2E1065",
-        "status-info-border": "#7C4DFF",
-        "status-info-text": "#D8B4FE",
-        "status-neutral-bg": "#27272A",
-        "status-neutral-border": "#52525B",
-        "status-neutral-text": "#D4D4D8",
-        "ad-label-bg": "#27272A",
-        "ad-label-text": "#D4D4D8",
-        "on-brand-hover": "#18181B",
-        "chat-own-bg": "#352A6B",
-        "chat-own-text": "#FFFFFF",
-        "chat-other-bg": "#27272A",
-        "chat-other-border": "#3F3F46",
-        "chat-line": "#C4B5FD",
-        "chat-line-rule": "#6A5CA8"
-    },
-    "contrast-light": {
-        "vcard-hub-bg": "#0C2470",
-        "vcard-core-bg": "#320B73",
-        "vcard-omni-bg": "#0B0906",
-        "vcard-edge-bg": "#0A4E54",
-        "on-vcard-edge": "#FFFFFF",
-        "on-vcard-hub": "#FFFFFF",
-        "on-vcard-core": "#FFFFFF",
-        "on-vcard-omni": "#F3DFA2",
-        "on-brand": "#FFFFFF",
-        "on-accent-booking": "#18181B",
-        "on-accent-essential": "#18181B",
-        "on-accent-exchange": "#18181B",
-        "device-shell": "#27272A",
-        "device-shell-edge": "#3F3F46",
-        "device-glass": "#09090B",
-        "device-key": "#52525B",
-        "on-device-key": "#FFFFFF",
-        "device-key-cancel": "#B91C1C",
-        "on-device-key-cancel": "#FFFFFF",
-        "device-key-clear": "#F59E0B",
-        "on-device-key-clear": "#18181B",
-        "device-key-enter": "#047857",
-        "on-device-key-enter": "#FFFFFF",
-        "device-paper": "#FFFFFF",
-        "on-device-paper": "#18181B",
-        "vcard-edge-deep": "#04252A",
-        "vcard-edge-light": "#138A86",
-        "vcard-edge-accent": "#7FF5E0",
-        "vcard-hub-deep": "#050E2B",
-        "vcard-hub-light": "#2950E8",
-        "vcard-hub-accent": "#D6E3FF",
-        "vcard-core-deep": "#10031F",
-        "vcard-core-light": "#6E2BF2",
-        "vcard-core-accent": "#E07BFF",
-        "vcard-omni-deep": "#000000",
-        "vcard-omni-light": "#1A140A",
-        "vcard-omni-accent": "#E8C766",
-        "vcard-gold-light": "#FBEFC4",
-        "vcard-gold-dark": "#B8892F",
-        "vcard-silver-light": "#F4F6FA",
-        "vcard-silver-dark": "#8F9AAA",
-        "vcard-stripe": "#050505",
-        "vcard-panel": "#F4F2EC",
-        "bg-base": "#FFFFFF",
-        "bg-surface": "#FFFFFF",
-        "bg-subtle": "#F4F4F5",
-        "border-subtle": "#E4E4E7",
-        "border-strong": "#3F3F46",
-        "border-input": "#3F3F46",
-        "text-primary": "#000000",
-        "text-secondary": "#3F3F46",
-        "text-muted": "#A1A1AA",
-        "brand-primary": "#4C1D95",
-        "brand-hover": "#3B0F7A",
-        "brand-subtle": "#F3E8FF",
-        "brand-glow": "rgba(124, 77, 255, 0.15)",
-        "brand-ink": "#4C1D95",
-        "logo-ink": "#000000",
-        "focus-ring": "#4C1D95",
-        "accent-vcard": "#9E75FF",
-        "accent-booking": "#0EA5E9",
-        "accent-essential": "#10B981",
-        "accent-exchange": "#F59E0B",
-        "accent-hub": "#18181B",
-        "accent-vcard-ink": "#6D3FE8",
-        "accent-booking-ink": "#0369A1",
-        "accent-essential-ink": "#047857",
-        "accent-exchange-ink": "#B45309",
-        "status-success-bg": "#ECFDF5",
-        "status-success-border": "#A7F3D0",
-        "status-success-text": "#047857",
-        "status-warning-bg": "#FFFBEB",
-        "status-warning-border": "#FDE68A",
-        "status-warning-text": "#B45309",
-        "status-danger-bg": "#FEF2F2",
-        "status-danger-border": "#FECACA",
-        "status-danger-text": "#B91C1C",
-        "status-info-bg": "#F3E8FF",
-        "status-info-border": "#D8B4FE",
-        "status-info-text": "#6B21A8",
-        "status-neutral-bg": "#F4F4F5",
-        "status-neutral-border": "#D4D4D8",
-        "status-neutral-text": "#3F3F46",
-        "ad-label-bg": "#F4F4F5",
-        "ad-label-text": "#3F3F46",
-        "on-brand-hover": "#FFFFFF",
-        "chat-own-bg": "#E6DDFF",
-        "chat-own-text": "#000000",
-        "chat-other-bg": "#FFFFFF",
-        "chat-other-border": "#000000",
-        "chat-line": "#4C1D95",
-        "chat-line-rule": "#4C1D95"
-    },
-    "contrast-dark": {
-        "vcard-hub-bg": "#0C2470",
-        "vcard-core-bg": "#320B73",
-        "vcard-omni-bg": "#0B0906",
-        "vcard-edge-bg": "#0A4E54",
-        "on-vcard-edge": "#FFFFFF",
-        "on-vcard-hub": "#FFFFFF",
-        "on-vcard-core": "#FFFFFF",
-        "on-vcard-omni": "#F3DFA2",
-        "on-brand": "#000000",
-        "on-accent-booking": "#18181B",
-        "on-accent-essential": "#18181B",
-        "on-accent-exchange": "#18181B",
-        "device-shell": "#27272A",
-        "device-shell-edge": "#3F3F46",
-        "device-glass": "#09090B",
-        "device-key": "#52525B",
-        "on-device-key": "#FFFFFF",
-        "device-key-cancel": "#B91C1C",
-        "on-device-key-cancel": "#FFFFFF",
-        "device-key-clear": "#F59E0B",
-        "on-device-key-clear": "#18181B",
-        "device-key-enter": "#047857",
-        "on-device-key-enter": "#FFFFFF",
-        "device-paper": "#FFFFFF",
-        "on-device-paper": "#18181B",
-        "vcard-edge-deep": "#04252A",
-        "vcard-edge-light": "#138A86",
-        "vcard-edge-accent": "#7FF5E0",
-        "vcard-hub-deep": "#050E2B",
-        "vcard-hub-light": "#2950E8",
-        "vcard-hub-accent": "#D6E3FF",
-        "vcard-core-deep": "#10031F",
-        "vcard-core-light": "#6E2BF2",
-        "vcard-core-accent": "#E07BFF",
-        "vcard-omni-deep": "#000000",
-        "vcard-omni-light": "#1A140A",
-        "vcard-omni-accent": "#E8C766",
-        "vcard-gold-light": "#FBEFC4",
-        "vcard-gold-dark": "#B8892F",
-        "vcard-silver-light": "#F4F6FA",
-        "vcard-silver-dark": "#8F9AAA",
-        "vcard-stripe": "#050505",
-        "vcard-panel": "#F4F2EC",
-        "bg-base": "#000000",
-        "bg-surface": "#000000",
-        "bg-subtle": "#27272A",
-        "border-subtle": "#3F3F46",
-        "border-strong": "#A1A1AA",
-        "border-input": "#A1A1AA",
-        "text-primary": "#FFFFFF",
-        "text-secondary": "#D4D4D8",
-        "text-muted": "#71717A",
-        "brand-primary": "#C4B5FD",
-        "brand-hover": "#DDD6FE",
-        "brand-subtle": "#1F1047",
-        "brand-glow": "rgba(124, 77, 255, 0.35)",
-        "brand-ink": "#C4B5FD",
-        "logo-ink": "#FFFFFF",
-        "focus-ring": "#C4B5FD",
-        "accent-vcard": "#B388FF",
-        "accent-booking": "#38BDF8",
-        "accent-essential": "#34D399",
-        "accent-exchange": "#FBBF24",
-        "accent-hub": "#FAFAFA",
-        "accent-vcard-ink": "#B388FF",
-        "accent-booking-ink": "#38BDF8",
-        "accent-essential-ink": "#34D399",
-        "accent-exchange-ink": "#FBBF24",
-        "status-success-bg": "#064E3B",
-        "status-success-border": "#059669",
-        "status-success-text": "#34D399",
-        "status-warning-bg": "#451A03",
-        "status-warning-border": "#D97706",
-        "status-warning-text": "#FBBF24",
-        "status-danger-bg": "#450A0A",
-        "status-danger-border": "#DC2626",
-        "status-danger-text": "#FCA5A5",
-        "status-info-bg": "#2E1065",
-        "status-info-border": "#7C4DFF",
-        "status-info-text": "#D8B4FE",
-        "status-neutral-bg": "#27272A",
-        "status-neutral-border": "#52525B",
-        "status-neutral-text": "#D4D4D8",
-        "ad-label-bg": "#27272A",
-        "ad-label-text": "#D4D4D8",
-        "on-brand-hover": "#000000",
-        "chat-own-bg": "#352A6B",
-        "chat-own-text": "#FFFFFF",
-        "chat-other-bg": "#000000",
-        "chat-other-border": "#FFFFFF",
-        "chat-line": "#C4B5FD",
-        "chat-line-rule": "#C4B5FD"
-    },
-    states: { "queued": { "label": "Queued", "icon": "clock", "tone": "neutral", "meaning": "Saved on this device, not sent yet." }, "sent": { "label": "Sent", "icon": "arrow-up", "tone": "info", "meaning": "Left this device, awaiting the cloud. Relayed items stay here until the cloud accepts." }, "accepted": { "label": "Accepted", "icon": "check", "tone": "info", "meaning": "The cloud stored it. A provider has not confirmed any money." }, "confirmed": { "label": "Confirmed", "icon": "double-check", "tone": "success", "meaning": "The provider or issuer confirmed it." }, "failed": { "label": "Failed", "icon": "cross", "tone": "danger", "meaning": "It did not go through. Nothing was charged unless a refund is shown." } },
-    modes: { "touch_target_px": 44, "min_text_scale_percent": 200, "lite": "System fonts only, no animation, no decorative images, smaller first load.", "sunlight": "Uses the high-contrast token set on demand, for bright outdoor screens." },
-    sounds: { "volume_gain": { "low": 0.03, "medium": 0.06, "high": 0.12 }, "tones": { "key": [[1100, 25]], "confirm": [[784, 60], [0, 30], [1047, 90]], "cancel": [[523, 80]], "error": [[330, 120], [0, 40], [262, 160]], "scan": [[1568, 50]], "paid": [[659, 70], [0, 30], [880, 70], [0, 30], [1319, 120]], "printer": [[440, 40], [0, 20], [440, 40]], "pin_same": [[1209, 40]], "clear": [[659, 45]], "nav": [[880, 18]], "tab": [[988, 22]], "toggle_on": [[880, 25], [0, 15], [1175, 30]], "toggle_off": [[1175, 25], [0, 15], [880, 30]], "chat_sent": [[1320, 18]], "chat_received": [[660, 30], [0, 10], [990, 40]], "chat_assist": [[587, 30], [0, 10], [784, 45]], "chat_joined": [[523, 70], [0, 30], [784, 90]], "chat_record_start": [[440, 40], [0, 10], [660, 60]], "chat_record_stop": [[660, 40], [0, 10], [440, 60]], "chat_record_cancel": [[262, 90]], "chat_failed": [[294, 80], [0, 50], [247, 110]], "chat_your_turn": [[698, 90], [0, 40], [1047, 140]], "chat_counter": [[1047, 120], [0, 60], [784, 160]] }, "vibrate": { "key": [10], "confirm": [20, 40, 20], "cancel": [30], "error": [60, 40, 60], "scan": [15], "paid": [30, 40, 30, 40, 60], "printer": [10, 30, 10], "pin_same": [10], "digit": [12], "clear": [14], "nav": [8], "tab": [8], "toggle_on": [15], "toggle_off": [15], "chat_sent": [8], "chat_received": [12], "chat_notify": [40], "chat_joined": [18, 80, 18], "chat_assist": [10], "chat_record_start": [35], "chat_record_stop": [22], "chat_record_cancel": [12, 40, 12], "chat_failed": [60, 50, 60], "chat_your_turn": [50, 60, 50, 60, 80] }, "keypad": { "1": [697, 1209], "2": [697, 1336], "3": [697, 1477], "4": [770, 1209], "5": [770, 1336], "6": [770, 1477], "7": [852, 1209], "8": [852, 1336], "9": [852, 1477], "0": [941, 1336], "*": [941, 1209], "#": [941, 1477] }, "keypad_ms": 70 },
-};
-
-// ---- ts/src/branding.generated.js
-const BRANDING = { "avatar_visibility": { "choices": ["everyone", "businesses", "nobody"], "default": "businesses", "note": "Anyone who may not see the picture sees the person placeholder. businesses means the businesses the person deals with." }, "defaults": { "avatar": "placeholder_person", "cover": "placeholder_lynkomni", "logo": "placeholder_lynkomni", "product": "category_picture", "theme": "neutral" }, "initials": { "colours": { "bg": "brand-subtle", "text": "brand-ink" }, "max_letters": 2, "note": "The first letter of the first word and of the last word, each with its marks; a script without spaces between words (Chinese, Japanese, Thai) takes its first letter only. Letters keep their own case." }, "never_themed": ["app_chrome", "staff_screens", "payment", "refund", "void", "cash_count", "fiscal", "pin", "sign_in", "security"], "palette": { "modes": { "dark": { "on_dark": "#FFFFFF", "page": "bg-base", "text": "text-primary", "toward": "#FFFFFF" }, "light": { "on_dark": "#FFFFFF", "page": "bg-base", "text": "text-primary", "toward": "#000000" } }, "near_lynkomni_distance_sq": 2400, "note": "One colour becomes fill (buttons and bars), on_fill (text on the fill), ink (text and links in the colour on the page), subtle (a tinted surface) and on_subtle (text on it), for light and for dark. Text always reaches 4.5:1 and the fill 3:1 against the page (WCAG 2.2 AA); a colour that does not is moved step by step toward black in light mode and toward white in dark mode, and adjusted says so. Whole numbers only: the colour mix and the contrast use the shared table, so every language gives the same answer. near_lynkomni only flags a colour close to LynkOmni's own violet; a hold for review needs the name or logo too (staff review, section 12).", "roles": ["fill", "on_fill", "ink", "subtle", "on_subtle"], "step_pct": 2, "subtle_mix_pct": { "dark": 80, "light": 88 }, "text_min_x10": 45, "ui_min_x10": 30 }, "pictures": { "accept": ["png", "jpeg", "webp"], "keep_as": "webp", "kinds": { "avatar": { "best": [1024, 1024], "count": 1, "default": "placeholder_person", "max": [6000, 6000], "max_bytes": 8388608, "min": [256, 256], "ratio": [1, 1], "shape": "circle", "shape_tolerance_pct": 2, "sizes": [64, 128, 256, 512], "who": "person" }, "cover": { "best": [2400, 800], "count": 1, "crops": { "computer": [3, 1], "phone": [16, 9] }, "default": "placeholder_lynkomni", "max": [6000, 2000], "max_bytes": 8388608, "min": [1200, 400], "note": "The name, logo and buttons never sit over the outer edges; both crops are previewed before saving.", "ratio": [3, 1], "safe_area_pct": { "block": 18, "inline": 12 }, "shape": "wide", "shape_tolerance_pct": 2, "sizes": [960, 1920, 2880], "who": "business" }, "logo": { "also_checked_by": "services/merchant_logo.validate", "best": [512, 512], "count": 1, "default": "placeholder_lynkomni", "max": [2048, 2048], "max_bytes": 262144, "max_ratio": 4, "min": [64, 64], "ratio": [1, 1], "shape": "rounded_square", "sizes": [64, 128, 256, 512], "who": "business" }, "product_photo": { "best": [2048, 2048], "count": 10, "default": "category_picture", "first_is_cover": true, "max": [6000, 6000], "max_bytes": 8388608, "min": [600, 600], "needs_description": true, "per_variant": true, "ratio": [1, 1], "shape": "square", "shape_tolerance_pct": 2, "sizes": [256, 768, 1536], "who": "business" }, "review_photo": { "best": [2048, 2048], "count": 4, "default": "none", "max": [6000, 6000], "max_bytes": 8388608, "min": [600, 600], "note": "Lane M3, LynkMarket (section 7): pictures a buyer adds to their own review. for_id is the review. It is no part of a business's look and writes no brand event: services/market.py signals it. The review never says who wrote it, and location and camera data are removed like every picture's.", "ratio": [1, 1], "shape": "square", "shape_tolerance_pct": 2, "sizes": [256, 768, 1536], "who": "buyer" } }, "never_for_faces": "Pictures are never used to recognise a face or confirm who someone is.", "reasons": { "animated": "another", "blank": "another", "blurry": "another", "code": "another", "damaged": "another", "duplicate": "another", "empty": "another", "frame": "trim", "gif": "another", "logo_rules": "another", "not_a_picture": "another", "not_allowed": "another", "program": "another", "svg_or_markup": "another", "text": "another", "too_big": "smaller", "too_bright": "another", "too_dark": "another", "too_heavy": "smaller", "too_many": "another", "too_small": "another", "watermark": "another", "wrong_shape": "crop" }, "refuse": ["svg", "gif", "animated", "program", "archive", "markup"], "remove": ["location", "camera", "comments", "colour_profile_names"], "report": true, "rules_note": "Owner, 2026-12-01: every picture upload shows its best size, smallest and largest size, file size limit, shape and file types before a file is chosen, and that pictures carry no writing, watermark, frame or code. A picture that breaks any rule is refused and every reason is said at once with its fix. The device checks first so nothing is sent for nothing; the cloud checks again and only its answer counts.", "scan": { "ask_for_check": ["text", "watermark", "code", "frame", "blurry"], "ask_note": "When the person believes the scan is wrong, Ask for a check keeps the picture hidden for a person at LynkOmni to decide (staff review, section 12); it never shows before that.", "barcode": { "min_width": 48, "rows": 12, "stripes": 24, "widths": 3 }, "blank_var": 16, "blur_active": 2, "blur_energy": 30, "blur_min_active_per_mille": 10, "blurry_note": "Owner, 2026-12-01: blurry pictures are not allowed, for every kind, logos included.", "bright_mean": 245, "bright_var": 400, "char": { "fill_pct": [12, 90], "max_h_pct": 30, "max_w_x10": 20, "min_area": 10, "min_h": 5 }, "checks": { "avatar": ["blank", "too_dark", "too_bright", "blurry", "frame", "text", "watermark", "code"], "cover": ["blank", "too_dark", "too_bright", "blurry", "frame", "text", "watermark", "code"], "logo": ["blank", "blurry", "text", "watermark", "code"], "product_photo": ["blank", "too_dark", "too_bright", "blurry", "text", "watermark", "code", "duplicate"], "review_photo": ["blank", "too_dark", "too_bright", "blurry", "text", "watermark", "code", "duplicate"] }, "contrast": 28, "corner_height_pct": 6, "corner_min_chars": 5, "corner_pct": 22, "dark_mean": 20, "duplicate_bits": 5, "faint": [8, 28], "frame_pct": 6, "frame_tolerance": 6, "keeps": "A refused picture keeps nothing; only a count by reason, for staff to tune the scanner.", "line": { "centre_x10": 5, "faint_min_chars": 6, "faint_min_width_pct": 12, "gap_x10": 12, "height_x10": 18, "min_chars": 4, "widths": 3 }, "logo_lettering_lines": 2, "logo_note": "A logo's own lettering (up to two lines, like the business name) is part of the mark and allowed; small writing in a corner, faint writing over it and codes are still refused.", "not_pictures": "Documents, photos of paper forms, receipts and chat files are documents, not display pictures: they go through LynkFiles and hardware intake and may carry writing.", "qr": { "clear": 14, "corner_x100": 15, "finders": 3, "min_total": 14, "size_x10": 13, "square_x100": 30 }, "size": 480, "who_runs": "LynkOmni's own scanner (core/picture_scan.py, ts/src/picturescan.ts) on every picture of every kind, in every country; no partner. The device runs it first, the cloud again before anything is kept.", "window_div": 20, "window_min": 4 }, "scan_before_show": true }, "placeholders": { "agreed": "Owner, 2026-12-01: profiles and cover photos show a placeholder picture or LynkOmni across the whole ecosystem until the person or business adds its own, and are easy to change.", "business": "The LynkOmni emblem in one colour on a muted tint (brand place placeholder-picture), always with the business's own name written beside it, so it never reads as an official LynkOmni page.", "change": "Wherever the owner sees their own placeholder or picture, a Change button on it opens the picture step at once (Brand look for a business, the profile picture for a person).", "cover": "The designed pattern in the business's colour (or the neutral tint) with the LynkOmni emblem as a faint watermark (brand place placeholder-cover).", "fallback": "Initials from the display name only where a picture cannot be drawn (plain text, a message, a button phone).", "person": "The person placeholder (brand icon ui-user) on the token tint: everywhere a person has no picture or the viewer may not see it." }, "screens": { "brand_settings": { "app_path": "/business/settings/brand", "section": "5", "shows": ["logo", "cover", "colours", "preview_light", "preview_dark", "reset"] } }, "themed_places": ["storefront", "product_page", "service_page", "booking_page", "queue_page", "survey_page", "tracking_page", "kiosk", "customer_display", "queue_screen", "customer_email", "receipt_logo", "invoice_logo", "lynkmarket_card", "customer_portal", "pay_link_page"] };
-const BRAND_LIGHT = [0, 3035, 6071, 9106, 12141, 15176, 18212, 21247, 24282, 27317, 30353, 33465, 36765, 40247, 43914, 47770, 51815, 56054, 60488, 65121, 69954, 74990, 80232, 85681, 91341, 97212, 103298, 109601, 116122, 122865, 129830, 137021, 144438, 152085, 159963, 168074, 176420, 185002, 193824, 202886, 212190, 221739, 231534, 241576, 251869, 262412, 273209, 284260, 295568, 307134, 318960, 331048, 343398, 356013, 368895, 382044, 395462, 409152, 423114, 437350, 451862, 466651, 481718, 497066, 512695, 528606, 544803, 561285, 578054, 595112, 612461, 630100, 648033, 666259, 684782, 703601, 722719, 742136, 761854, 781874, 802198, 822827, 843762, 865005, 886556, 908417, 930590, 953075, 975873, 998987, 1022417, 1046165, 1070231, 1094617, 1119324, 1144354, 1169707, 1195384, 1221388, 1247718, 1274377, 1301365, 1328683, 1356333, 1384316, 1412633, 1441285, 1470273, 1499598, 1529262, 1559265, 1589608, 1620294, 1651322, 1682694, 1714411, 1746474, 1778884, 1811642, 1844750, 1878208, 1912017, 1946178, 1980693, 2015563, 2050787, 2086369, 2122308, 2158605, 2195262, 2232280, 2269659, 2307400, 2345506, 2383976, 2422811, 2462013, 2501583, 2541521, 2581829, 2622507, 2663556, 2704978, 2746773, 2788943, 2831487, 2874408, 2917706, 2961383, 3005438, 3049873, 3094689, 3139887, 3185468, 3231432, 3277781, 3324515, 3371636, 3419144, 3467041, 3515326, 3564001, 3613068, 3662526, 3712377, 3762621, 3813260, 3864294, 3915725, 3967552, 4019778, 4072402, 4125426, 4178851, 4232677, 4286905, 4341536, 4396572, 4452012, 4507858, 4564110, 4620770, 4677838, 4735315, 4793202, 4851499, 4910208, 4969330, 5028865, 5088813, 5149177, 5209956, 5271151, 5332764, 5394795, 5457245, 5520114, 5583404, 5647115, 5711248, 5775804, 5840784, 5906188, 5972018, 6038273, 6104956, 6172066, 6239604, 6307571, 6375969, 6444797, 6514056, 6583748, 6653873, 6724432, 6795425, 6866853, 6938718, 7011019, 7083758, 7156935, 7230551, 7304607, 7379104, 7454042, 7529422, 7605245, 7681511, 7758222, 7835378, 7912979, 7991027, 8069523, 8148466, 8227858, 8307699, 8387990, 8468732, 8549926, 8631572, 8713671, 8796224, 8879231, 8962694, 9046612, 9130987, 9215819, 9301109, 9386857, 9473065, 9559734, 9646862, 9734453, 9822506, 9911021, 10000000];
-
-// ---- ts/src/branding.js
-
-
-const SCALE = 10_000_000, LUM = 10_000, OFF = (SCALE * LUM) / 20;
-const PAL = BRANDING.palette;
-const KINDS = BRANDING.pictures.kinds;
-const tokenOf = (name, mode) => (tokens[mode][name] ?? "").toUpperCase();
-function parseColour(hex) {
-    const m = /^#?([0-9a-fA-F]{6})$/.exec((hex ?? "").trim());
-    if (!m)
-        return null;
-    const s = m[1] ?? "";
-    return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
-}
-const hexOf = (c) => "#" + c.map((x) => x.toString(16).toUpperCase().padStart(2, "0")).join("");
-const lightOf = (x) => BRAND_LIGHT[x] ?? 0;
-const luminance = (c) => 2126 * lightOf(c[0]) + 7152 * lightOf(c[1]) + 722 * lightOf(c[2]);
-function contrastX100(a, b) {
-    const la = luminance(a), lb = luminance(b);
-    const hi = Math.max(la, lb), lo = Math.min(la, lb);
-    return Math.floor(((hi + OFF) * 100) / (lo + OFF));
-}
-function passes(a, b, minX10) {
-    const la = luminance(a), lb = luminance(b);
-    return (Math.max(la, lb) + OFF) * 10 >= minX10 * (Math.min(la, lb) + OFF);
-}
-const mix = (a, b, pctB) => [Math.floor((a[0] * (100 - pctB) + b[0] * pctB + 50) / 100), Math.floor((a[1] * (100 - pctB) + b[1] * pctB + 50) / 100), Math.floor((a[2] * (100 - pctB) + b[2] * pctB + 50) / 100)];
-function toward(colour, target, ok) {
-    for (let pct = 0; pct <= 100; pct += PAL.step_pct) {
-        const c = mix(colour, target, pct);
-        if (ok(c))
-            return [c, pct > 0];
-    }
-    return [target, true];
-}
-function modePalette(rgb, mode) {
-    const m = PAL.modes[mode];
-    const page = parseColour(tokenOf(m.page, mode)), text = parseColour(tokenOf(m.text, mode)), target = parseColour(m.toward);
-    const white = [255, 255, 255], black = [0, 0, 0], t = PAL.text_min_x10, u = PAL.ui_min_x10;
-    const [fill, movedFill] = toward(rgb, target, (c) => passes(c, page, u) && (passes(white, c, t) || passes(black, c, t)));
-    const onFill = passes(white, fill, t) && contrastX100(white, fill) >= contrastX100(black, fill) ? white : passes(black, fill, t) ? black : white;
-    const [ink, movedInk] = toward(rgb, target, (c) => passes(c, page, t));
-    const [subtle] = toward(mix(rgb, page, PAL.subtle_mix_pct[mode]), page, (c) => passes(text, c, t));
-    return [{ fill: hexOf(fill), on_fill: hexOf(onFill), ink: hexOf(ink), subtle: hexOf(subtle), on_subtle: hexOf(text) }, movedFill || movedInk];
-}
-function nearLynkomni(c) {
-    const v = parseColour(tokenOf("brand-primary", "light"));
-    return (c[0] - v[0]) ** 2 + (c[1] - v[1]) ** 2 + (c[2] - v[2]) ** 2 <= PAL.near_lynkomni_distance_sq;
-}
-function palette(hex) {
-    const rgb = parseColour(hex);
-    if (!rgb)
-        return null;
-    const [light, a] = modePalette(rgb, "light");
-    const [dark, b] = modePalette(rgb, "dark");
-    return { colour: hexOf(rgb), light, dark, adjusted: a || b, near_lynkomni: nearLynkomni(rgb) };
-}
-function paletteVars(p, mode) {
-    if (!p)
-        return "";
-    const m = p[mode];
-    return `--brand-fill:${m.fill};--brand-on-fill:${m.on_fill};--brand-ink:${m.ink};--brand-subtle:${m.subtle};--brand-on-subtle:${m.on_subtle};`;
-}
-const NO_SPACE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
-function firstLetter(word) {
-    let out = "";
-    for (const ch of word) {
-        if (!out) {
-            if (/[\p{L}\p{N}]/u.test(ch))
-                out = ch;
-            continue;
-        }
-        if (/\p{M}/u.test(ch))
-            out += ch;
-        else
-            break;
-    }
-    return out;
-}
-function initials(name) {
-    const words = (name ?? "").trim().split(/\s+/u).filter((w) => /[\p{L}\p{N}]/u.test(w));
-    if (!words.length)
-        return "";
-    const first = firstLetter(words[0] ?? "");
-    if (!first)
-        return "";
-    if (NO_SPACE.test(first) || words.length === 1 || BRANDING.initials.max_letters < 2)
-        return first;
-    return first + firstLetter(words[words.length - 1] ?? "");
-}
-function pictureProblems(kind, width, height, sizeBytes) {
-    const k = KINDS[kind];
-    if (!k)
-        return [{ reason: "unknown_kind" }];
-    const out = [];
-    if (sizeBytes > k.max_bytes)
-        out.push({ reason: "too_heavy", have: sizeBytes, limit: k.max_bytes });
-    if (width < (k.min[0] ?? 0) || height < (k.min[1] ?? 0))
-        out.push({ reason: "too_small", have: [width, height], need: [...k.min] });
-    if (width > (k.max[0] ?? 0) || height > (k.max[1] ?? 0))
-        out.push({ reason: "too_big", have: [width, height], limit: [...k.max] });
-    const rw = k.ratio[0] ?? 1, rh = k.ratio[1] ?? 1;
-    const longer = Math.max(width * rh, height * rw), shorter = Math.min(width * rh, height * rw);
-    if ((k.max_ratio !== undefined && longer > shorter * k.max_ratio) || (k.shape_tolerance_pct !== undefined && (longer - shorter) * 100 > shorter * k.shape_tolerance_pct))
-        out.push({ reason: "wrong_shape", have: [width, height], need: [...k.ratio] });
-    return out;
-}
-function pictureProblem(kind, width, height, sizeBytes) {
-    return pictureProblems(kind, width, height, sizeBytes)[0]?.reason ?? null;
-}
-const idiv = (a, b) => Math.floor(a / b);
-function cropBox(kind, width, height, zoomPct = 100, xPct = 50, yPct = 50, ratio = null) {
-    const r = ratio ?? KINDS[kind]?.ratio ?? [1, 1];
-    const rw = r[0] ?? 1, rh = r[1] ?? 1;
-    let bw, bh;
-    if (width * rh >= height * rw) {
-        bh = height;
-        bw = idiv(height * rw, rh);
-    }
-    else {
-        bw = width;
-        bh = idiv(width * rh, rw);
-    }
-    const zoom = Math.min(400, Math.max(100, zoomPct));
-    bw = Math.max(1, idiv(bw * 100, zoom));
-    bh = Math.max(1, idiv(bh * 100, zoom));
-    const x = Math.min(100, Math.max(0, xPct)), y = Math.min(100, Math.max(0, yPct));
-    return [idiv((width - bw) * x, 100), idiv((height - bh) * y, 100), bw, bh];
-}
-function safeArea(width, height) {
-    const s = KINDS["cover"]?.safe_area_pct ?? { inline: 0, block: 0 };
-    const dx = idiv(width * s.inline, 100), dy = idiv(height * s.block, 100);
-    return [dx, dy, width - 2 * dx, height - 2 * dy];
-}
-function themed(place) {
-    if (BRANDING.never_themed.includes(place))
-        return false;
-    return BRANDING.themed_places.includes(place);
-}
-function visible(visibility, viewer) {
-    if (viewer === "self")
-        return true;
-    if (visibility === "everyone")
-        return true;
-    if (visibility === "businesses")
-        return viewer === "business";
-    return false;
-}
 
 // ---- ts/src/portalbuyer.js
 

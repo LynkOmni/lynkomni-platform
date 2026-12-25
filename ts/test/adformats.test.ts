@@ -1,0 +1,26 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { adFormatFind, adFormatMisses, adFormatStatus, adSpread } from "../src/adformats.js";
+import { AdReach, adAbroad, adSplit, adTruth } from "../src/adreach.js";
+const load = (n: string): any => JSON.parse(readFileSync(new URL(`../../../contract/vectors/${n}.v1.json`, import.meta.url), "utf8"));
+
+test("formats agree with the Python reference", () => {
+  const v = load("ad-formats");
+  for (const c of v.misses) assert.deepEqual(adFormatMisses(c.f, c.b), c.out, c.f);
+  for (const c of v.status) assert.equal((adFormatStatus as any)(...c.a), c.out);
+  for (const c of v.find) assert.deepEqual((adFormatFind as any)(...c.a), c.out);
+  const all = [...new Set(v.status.flatMap((c: any) => c.a[2]))] as string[];
+  for (const c of v.spread) { const got = adSpread(c.b, "max", all.length ? Object.keys(PL()) : [], Object.keys(PL())); assert.deepEqual(got, c.out); }
+});
+const PL = (): Record<string, 1> => Object.fromEntries((load("ad-formats").status as any[]).flatMap((c) => c.a[2]).map((k: string) => [k, 1]));
+
+test("one budget over many platforms agrees with the Python reference", () => {
+  const v = load("ad-reach");
+  for (const r of v.runs) {
+    const q = new AdReach(r.total, adSplit(r.total, r.weights));
+    for (const s of r.steps) { const res = (q as any)[s.do](...s.a); if (s.res !== null || s.do === "move") assert.deepEqual(res ?? null, s.res, s.do); assert.deepEqual(q.p, s.p, s.do); }
+  }
+  for (const c of v.truth) assert.deepEqual(adTruth(c.o, c.c), c.out);
+  for (const [c, x, out] of v.abroad) assert.equal(adAbroad(c, x), out);
+});

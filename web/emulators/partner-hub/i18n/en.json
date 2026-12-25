@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "aa695234e00160c0e5a94af9c4009fe3279839ee92a68d58abb4b4fd5e94203c",
+ "source_sha256": "beb93ede176f558eb325a49cdd169f005e496dbd163b62d2b0305d6e100cd260",
  "texts": {
   "hub_act_add_keys": "Keys added",
   "hub_act_add_provider": "Provider added",
@@ -300,6 +300,7 @@
   "hub_sp_trouble": "Few problems for customers",
   "hub_sp_works": "It answers",
   "hub_w_sample": "Sample partner {n}",
-  "role_legal_reviewer": "Lawyer"
+  "role_legal_reviewer": "Lawyer",
+  "hub_slot_ad_platforms": "Advertising platforms"
  }
 }

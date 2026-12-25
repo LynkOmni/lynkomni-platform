@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "aa695234e00160c0e5a94af9c4009fe3279839ee92a68d58abb4b4fd5e94203c",
+ "source_sha256": "beb93ede176f558eb325a49cdd169f005e496dbd163b62d2b0305d6e100cd260",
  "texts": {
   "hub_act_add_keys": "Ua faʻaopoopo ki",
   "hub_act_add_provider": "Ua faʻaopoopo le kamupani",
@@ -300,6 +300,7 @@
   "hub_sp_trouble": "Itiiti faʻafitauli mo tagata faʻatau",
   "hub_sp_works": "E tali mai",
   "hub_w_sample": "Paaga faʻataʻitaʻi {n}",
-  "role_legal_reviewer": "Loia"
+  "role_legal_reviewer": "Loia",
+  "hub_slot_ad_platforms": "Fausaga o faasalalauga"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "aa695234e00160c0e5a94af9c4009fe3279839ee92a68d58abb4b4fd5e94203c",
+ "source_sha256": "beb93ede176f558eb325a49cdd169f005e496dbd163b62d2b0305d6e100cd260",
  "texts": {
   "hub_act_add_keys": "Clés ajoutées",
   "hub_act_add_provider": "Prestataire ajouté",
@@ -300,6 +300,7 @@
   "hub_sp_trouble": "Peu de problèmes pour les clients",
   "hub_sp_works": "Il répond",
   "hub_w_sample": "Partenaire d'exemple {n}",
-  "role_legal_reviewer": "Avocat"
+  "role_legal_reviewer": "Avocat",
+  "hub_slot_ad_platforms": "Plateformes publicitaires"
  }
 }

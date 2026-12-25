@@ -260,6 +260,7 @@
  "hub_slot_vcard_perks": "Card perks partner",
  "hub_slot_vcard_physical": "Physical card maker",
  "hub_slot_vcard_wallet_tokens": "Cards in Apple Pay and Google Pay",
+ "hub_slot_ad_platforms": "Advertising platforms",
  "hub_slot_vehicle_data": "Connected car data",
  "hub_slot_vote_identity_connectors": "Identity connectors for LynkVote",
  "hub_slot_vote_mirror_witnesses_sandbox": "Witness mirrors for LynkVote",

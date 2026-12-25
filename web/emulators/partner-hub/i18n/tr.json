@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "aa695234e00160c0e5a94af9c4009fe3279839ee92a68d58abb4b4fd5e94203c",
+ "source_sha256": "beb93ede176f558eb325a49cdd169f005e496dbd163b62d2b0305d6e100cd260",
  "texts": {
   "hub_act_add_keys": "Anahtarlar eklendi",
   "hub_act_add_provider": "Sağlayıcı eklendi",
@@ -300,6 +300,7 @@
   "hub_sp_trouble": "Müşteriler için az sorun",
   "hub_sp_works": "Yanıt veriyor",
   "hub_w_sample": "Örnek ortak {n}",
-  "role_legal_reviewer": "Avukat"
+  "role_legal_reviewer": "Avukat",
+  "hub_slot_ad_platforms": "Reklam platformları"
  }
 }

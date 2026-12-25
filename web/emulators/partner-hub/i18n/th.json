@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "aa695234e00160c0e5a94af9c4009fe3279839ee92a68d58abb4b4fd5e94203c",
+ "source_sha256": "beb93ede176f558eb325a49cdd169f005e496dbd163b62d2b0305d6e100cd260",
  "texts": {
   "hub_act_add_keys": "เพิ่มกุญแจแล้ว",
   "hub_act_add_provider": "เพิ่มผู้ให้บริการแล้ว",
@@ -300,6 +300,7 @@
   "hub_sp_trouble": "ลูกค้ามีปัญหาน้อย",
   "hub_sp_works": "ตอบสนอง",
   "hub_w_sample": "พันธมิตรตัวอย่าง {n}",
-  "role_legal_reviewer": "ทนายความ"
+  "role_legal_reviewer": "ทนายความ",
+  "hub_slot_ad_platforms": "แพลตฟอร์มโฆษณา"
  }
 }

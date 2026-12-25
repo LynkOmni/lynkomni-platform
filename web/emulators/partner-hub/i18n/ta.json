@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "aa695234e00160c0e5a94af9c4009fe3279839ee92a68d58abb4b4fd5e94203c",
+ "source_sha256": "beb93ede176f558eb325a49cdd169f005e496dbd163b62d2b0305d6e100cd260",
  "texts": {
   "hub_act_add_keys": "சாவிகள் சேர்க்கப்பட்டன",
   "hub_act_add_provider": "வழங்குநர் சேர்க்கப்பட்டார்",
@@ -300,6 +300,7 @@
   "hub_sp_trouble": "வாடிக்கையாளர்களுக்குக் குறைந்த சிக்கல்கள்",
   "hub_sp_works": "பதிலளிக்கிறது",
   "hub_w_sample": "மாதிரிக் கூட்டாளர் {n}",
-  "role_legal_reviewer": "வழக்கறிஞர்"
+  "role_legal_reviewer": "வழக்கறிஞர்",
+  "hub_slot_ad_platforms": "விளம்பர தளங்கள்"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "aa695234e00160c0e5a94af9c4009fe3279839ee92a68d58abb4b4fd5e94203c",
+ "source_sha256": "beb93ede176f558eb325a49cdd169f005e496dbd163b62d2b0305d6e100cd260",
  "texts": {
   "hub_act_add_keys": "שליסלען צוגעגעבן",
   "hub_act_add_provider": "צושטעלער צוגעגעבן",
@@ -300,6 +300,7 @@
   "hub_sp_trouble": "ווייניק פּראָבלעמען פֿאַר קונים",
   "hub_sp_works": "ער ענטפֿערט",
   "hub_w_sample": "בײַשפּיל־שותף {n}",
-  "role_legal_reviewer": "אַדוואָקאַט"
+  "role_legal_reviewer": "אַדוואָקאַט",
+  "hub_slot_ad_platforms": "רעקלאמע פלאטפארמעס"
  }
 }

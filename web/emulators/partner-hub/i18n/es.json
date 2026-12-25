@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "aa695234e00160c0e5a94af9c4009fe3279839ee92a68d58abb4b4fd5e94203c",
+ "source_sha256": "beb93ede176f558eb325a49cdd169f005e496dbd163b62d2b0305d6e100cd260",
  "texts": {
   "hub_act_add_keys": "Claves añadidas",
   "hub_act_add_provider": "Proveedor añadido",
@@ -300,6 +300,7 @@
   "hub_sp_trouble": "Pocos problemas para los clientes",
   "hub_sp_works": "Responde",
   "hub_w_sample": "Socio de ejemplo {n}",
-  "role_legal_reviewer": "Abogado"
+  "role_legal_reviewer": "Abogado",
+  "hub_slot_ad_platforms": "Plataformas publicitarias"
  }
 }

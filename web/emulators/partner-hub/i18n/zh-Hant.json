@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "aa695234e00160c0e5a94af9c4009fe3279839ee92a68d58abb4b4fd5e94203c",
+ "source_sha256": "beb93ede176f558eb325a49cdd169f005e496dbd163b62d2b0305d6e100cd260",
  "texts": {
   "hub_act_add_keys": "已新增金鑰",
   "hub_act_add_provider": "已新增服務商",
@@ -300,6 +300,7 @@
   "hub_sp_trouble": "客戶問題少",
   "hub_sp_works": "有回應",
   "hub_w_sample": "範例合作夥伴 {n}",
-  "role_legal_reviewer": "律師"
+  "role_legal_reviewer": "律師",
+  "hub_slot_ad_platforms": "廣告平台"
  }
 }
