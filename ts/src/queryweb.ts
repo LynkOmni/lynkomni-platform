@@ -5,13 +5,13 @@
  *  test needs no internet and only the cloud (services/query.py) ever goes out. */
 import { QUERY_REG } from "./query.generated.js";
 
-const RB = QUERY_REG.robot;
+const QY_ROBOT = QUERY_REG.robot;
 
 // ---- web addresses
 /** One form of an address: no part mark, no tracking extras, no default door number, the host in small letters. Null when it is no web address. */
 export function qyAddress(raw: string, base?: string): string | null {
   const s = raw.trim();
-  if (!s || s.length > RB.address_max) return null;
+  if (!s || s.length > QY_ROBOT.address_max) return null;
   let u: URL;
   try { u = base === undefined ? new URL(s) : new URL(s, base); } catch { return null; }
   if ((u.protocol !== "https:" && u.protocol !== "http:") || !u.hostname || u.username || u.password) return null;
@@ -25,8 +25,8 @@ export const qySite = (a: string): string => { const h = qyHost(a); return h.sta
 /** A search engine's own pages are never read (the terms of search engines forbid it, and LynkQuery follows them). */
 export function qySearchEngine(a: string): boolean {
   let u: URL; try { u = new URL(a); } catch { return false; }
-  const parts = u.hostname.split("."), named = parts.some((p, i) => i < parts.length - 1 && (RB.never_labels as readonly string[]).includes(p));
-  return named && (u.pathname === "/" || (RB.never_paths as readonly string[]).some((p) => u.pathname === p || u.pathname.startsWith(p.endsWith("/") ? p : `${p}/`)));
+  const parts = u.hostname.split("."), named = parts.some((p, i) => i < parts.length - 1 && (QY_ROBOT.never_labels as readonly string[]).includes(p));
+  return named && (u.pathname === "/" || (QY_ROBOT.never_paths as readonly string[]).some((p) => u.pathname === p || u.pathname.startsWith(p.endsWith("/") ? p : `${p}/`)));
 }
 
 // ---- the robots file (RFC 9309)
@@ -45,10 +45,10 @@ function qyMatches(rule: string, path: string): boolean {
   return !end || at === path.length;
 }
 /** The rules for one robot: its own group when it is named, else everyone's. */
-export function qyRobots(text: string, robot: string = RB.name): QyRobots {
+export function qyRobots(text: string, robot: string = QY_ROBOT.name): QyRobots {
   const groups = new Map<string, QyRobots["rules"]>(), delays = new Map<string, number>(), lists: string[] = [];
   let names: string[] = [], reading = false;
-  for (const raw of text.slice(0, RB.robots_max_bytes).split(/\r\n|\r|\n/)) {
+  for (const raw of text.slice(0, QY_ROBOT.robots_max_bytes).split(/\r\n|\r|\n/)) {
     const line = raw.split("#")[0]!.trim(), c = line.indexOf(":");
     if (c < 1) continue;
     const key = line.slice(0, c).trim().toLowerCase(), val = line.slice(c + 1).trim();
@@ -94,9 +94,9 @@ export function qyPageList(xml: string): QyPageList {
 // ---- one page's parts
 export interface QyTag { name: string; attrs: Record<string, string>; text: string; at: number; head: boolean; deep: number; label?: string }
 export interface QyParts { tags: QyTag[]; words: string[]; text: string; css: number; js: number; data: string[]; deep: number; doctype: boolean; headBroken: boolean; bytes: number }
-const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
-const HEAD = new Set(["title", "meta", "link", "script", "style", "base", "noscript", "template"]);
-const KEEP = new Set(["title", "h1", "h2", "h3", "h4", "h5", "h6", "a", "button", "label", "th", "video", "form", "select", "textarea", "option", "table", "iframe", "marquee", "blink"]);
+const QY_VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+const QY_HEAD = new Set(["title", "meta", "link", "script", "style", "base", "noscript", "template"]);
+const QY_KEEP = new Set(["title", "h1", "h2", "h3", "h4", "h5", "h6", "a", "button", "label", "th", "video", "form", "select", "textarea", "option", "table", "iframe", "marquee", "blink"]);
 const qySpace = (c: number): boolean => c === 32 || (c >= 9 && c <= 13);
 /** Reads a page once, letter by letter: every part with its attributes, and the words a visitor sees. */
 export function qyParts(html: string): QyParts {
@@ -139,8 +139,8 @@ export function qyParts(html: string): QyParts {
     }
     if (name === "head") head = true;
     if (name === "body") { head = false; headDone = true; }
-    if (head && !HEAD.has(name) && name !== "head") { out.headBroken = true; head = false; headDone = true; }
-    const tag: QyTag = { name, attrs, text: "", at: lt, head: head || (!headDone && HEAD.has(name)), deep: stack.length };
+    if (head && !QY_HEAD.has(name) && name !== "head") { out.headBroken = true; head = false; headDone = true; }
+    const tag: QyTag = { name, attrs, text: "", at: lt, head: head || (!headDone && QY_HEAD.has(name)), deep: stack.length };
     out.tags.push(tag); if (stack.length > out.deep) out.deep = stack.length;
     if (name === "script" || name === "style") {
       const low = `</${name}`; let e = i; for (;;) { e = html.indexOf("</", e); if (e < 0 || html.slice(e, e + low.length).toLowerCase() === low) break; e += 2; }
@@ -149,7 +149,7 @@ export function qyParts(html: string): QyParts {
       i = end <= 0 ? n : end; continue;
     }
     if (name === "br" || name === "p" || name === "li" || name === "td" || name === "div") say(" ");
-    if (!VOID.has(name) && !html.startsWith("/>", p - 1)) { stack.push(tag); if ("hidden" in attrs) hidden++; if (KEEP.has(name)) kept.push({ tag, words: [] }); }
+    if (!QY_VOID.has(name) && !html.startsWith("/>", p - 1)) { stack.push(tag); if ("hidden" in attrs) hidden++; if (QY_KEEP.has(name)) kept.push({ tag, words: [] }); }
     if (name === "img" && attrs["alt"]) for (const k of kept) k.words.push(attrs["alt"]);
   }
   for (const k of kept) k.tag.text = k.words.join(" ").replace(/\s+/g, " ").trim();
@@ -187,13 +187,13 @@ export interface QyVisit { status: number; ms: number; links: string[]; retry_af
 export interface QyCrawlSave { site: string; wait: string[]; seen: ReturnType<QySeen["save"]>; done: number; pace: number; tries: [string, number][]; robots: QyRobots | null; limit: number }
 export class QyCrawl {
   private wait: string[] = []; private seen = new QySeen(); private tries = new Map<string, number>();
-  done = 0; pace: number = RB.pace_ms; robots: QyRobots | null = null; closed = 0; failed: string[] = [];
+  done = 0; pace: number = QY_ROBOT.pace_ms; robots: QyRobots | null = null; closed = 0; failed: string[] = [];
   constructor(readonly start: string, public limit: number) { const a = qyAddress(start); if (a) { this.wait.push(a); this.seen.add(a); } }
   /** The robots file's answer: found, none (everything open), or failed (nothing is read until it answers again). */
   rules(status: number, text: string): "open" | "closed" {
     if (status >= 500 || status === 0 || status === 429) { this.robots = null; return "closed"; }
     this.robots = status >= 200 && status < 300 ? qyRobots(text) : { rules: [], delay_s: 0, lists: [] };
-    this.pace = Math.min(RB.pace_max_ms, Math.max(RB.pace_ms, this.robots.delay_s * 1000)); return "open";
+    this.pace = Math.min(QY_ROBOT.pace_max_ms, Math.max(QY_ROBOT.pace_ms, this.robots.delay_s * 1000)); return "open";
   }
   /** The next address to visit, or null: finished, the plan's pages are used up, or the robots file has not answered. */
   next(): string | null {
@@ -206,11 +206,11 @@ export class QyCrawl {
     const busy = v.status === 429 || v.status === 503;
     if (busy || v.status === 0) {
       const t = (this.tries.get(address) ?? 0) + 1; this.tries.set(address, t);
-      this.pace = Math.min(RB.pace_max_ms, Math.max(this.pace * RB.back_off, (v.retry_after_s ?? 0) * 1000));
-      if (t < RB.tries) { this.wait.unshift(address); return this.pace; }
+      this.pace = Math.min(QY_ROBOT.pace_max_ms, Math.max(this.pace * QY_ROBOT.back_off, (v.retry_after_s ?? 0) * 1000));
+      if (t < QY_ROBOT.tries) { this.wait.unshift(address); return this.pace; }
       this.failed.push(address);
-    } else if (v.ms > RB.slow_ms) this.pace = Math.min(RB.pace_max_ms, this.pace * RB.back_off);
-    else { const base = Math.max(RB.pace_ms, (this.robots?.delay_s ?? 0) * 1000); if (this.pace > base) this.pace = Math.max(base, Math.floor(this.pace / RB.back_off)); }
+    } else if (v.ms > QY_ROBOT.slow_ms) this.pace = Math.min(QY_ROBOT.pace_max_ms, this.pace * QY_ROBOT.back_off);
+    else { const base = Math.max(QY_ROBOT.pace_ms, (this.robots?.delay_s ?? 0) * 1000); if (this.pace > base) this.pace = Math.max(base, Math.floor(this.pace / QY_ROBOT.back_off)); }
     this.tries.delete(address); this.done++;
     const mine = qySite(this.start);
     for (const l of v.links) { const a = qyAddress(l, address); if (a && qySite(a) === mine && this.seen.add(a)) this.wait.push(a); }

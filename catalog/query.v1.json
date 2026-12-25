@@ -222,6 +222,46 @@
    503
   ]
  },
+ "adverts": {
+  "libraries": [
+   "google_ads_transparency",
+   "meta_ad_library",
+   "tiktok_ad_library",
+   "linkedin_ad_library",
+   "microsoft_ad_library"
+  ]
+ },
+ "visits": {
+  "known_min": 5,
+  "bands": [
+   1000,
+   5000,
+   10000,
+   50000,
+   100000,
+   500000,
+   1000000,
+   5000000,
+   10000000,
+   50000000
+  ]
+ },
+ "drops": {
+  "position_worse": 1,
+  "shows_down_pct": 10,
+  "clicks_down_pct": 10
+ },
+ "old_pages": {
+  "quiet_days": 365,
+  "min_shows": 100
+ },
+ "copies": {
+  "run": 8,
+  "most_pct": 10
+ },
+ "moves": {
+  "least_shared_pct": 30
+ },
  "fixes": {
   "states": [
    "draft",
@@ -1719,8 +1759,8 @@
    "fact": "hl_no_return",
    "op": "gt",
    "value": 0,
-   "say": "A page in another language does not link back",
-   "fix": "Add the link back"
+   "say": "This page misses a link to one of its other languages",
+   "fix": "Add the missing link"
   },
   {
    "id": "other_language_twice",

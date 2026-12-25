@@ -1,0 +1,146 @@
+/** LiveQuery (LynkQuery, owner 25 December 2026): one business's LynkQuery. Who may do what, the plan's limits, websites and the owner's
+ *  consent to connect Google, fixes that go from draft to approved to live and back, an agency's clients kept apart, the visitor counter
+ *  and search box that keep nobody, LynkOmni's own searches and the Fair Compare club as totals only, outside sources that may stop, work
+ *  that waits while offline, and the doors to other services. It works alone; every other service is only a door handed in. */
+import { QUERY_REG } from "./query.generated.js";
+import { qyCheck, qyFirst, qyHealth } from "./querycheck.js";
+import type { QyFinding, QyPage } from "./querycheck.js";
+import { qyAddress, qyHost, qySite } from "./queryweb.js";
+import { qyNorm } from "./querywords.js";
+import type { QySource } from "./querywords.js";
+import { QyRankBook } from "./queryrank.js";
+import type { QyAdDraft } from "./querycontent.js";
+
+export type QyPlan = keyof typeof QUERY_REG.plans;
+export type QyRole = "owner" | "manager" | "staff" | "viewer" | "client";
+export type QyRight = keyof typeof QUERY_REG.roles;
+export type QyWhy = "not_a_member" | "not_allowed" | "plan_limit" | "not_found" | "already_done" | "no_consent" | "bad_address" | "not_yours" | "wrong_state" | "needs_reason" | "offline" | "same_person" | "stopped" | "too_few" | "no_door" | "private";
+export type QyDo<T = object> = ({ ok: true } & T) | { ok: false; why: QyWhy };
+const qyNo = (why: QyWhy): { ok: false; why: QyWhy } => ({ ok: false, why });
+
+export interface QyWebsite { id: string; address: string; proven: boolean; client: string | null; google: { by: string; at: number } | null }
+export interface QyFix { id: string; site: string; page: string; check: string; before: string; after: string; state: typeof QUERY_REG.fixes.states[number]; by: string; approved_by: string | null; live_at: number | null; reason: string | null }
+export interface QyClient { id: string; name: string; logo: string; people: Set<string>; send: boolean }
+/** Other services, each optional. LynkQuery never needs one of them. */
+export interface QyDoors {
+  /** LynkAds takes a draft and answers with its own number; a person approves and pays there. */
+  ads?: (d: QyAdDraft, by: string) => string;
+  /** LynkFiles, LynkMarket, LynkBlog or any page keeper of LynkOmni: writes a page part and returns false when it cannot. */
+  page?: (address: string, part: string, value: string) => boolean;
+  /** LynkCRM, LynkInv, LynkMarket or LynkBooking: orders and money that came from a page, totals only. */
+  sales?: (address: string, from: string, to: string) => { orders: number; money: number; currency: string } | null;
+  task?: (title: string, by: string) => string;
+  tell?: (to: string, kind: QyNews, about: string) => void;
+}
+export type QyNews = "query_site_down" | "query_site_hidden" | "query_fall" | "query_links_attack" | "query_report_ready" | "query_wrong_answer" | "query_fix_waiting" | "query_source_stopped";
+export interface QyLogLine { at: number; who: string; what: string; about: string }
+
+export class LiveQuery {
+  readonly sites = new Map<string, QyWebsite>(); readonly clients = new Map<string, QyClient>(); readonly fixes = new Map<string, QyFix>(); readonly log: QyLogLine[] = []; readonly ranks = new QyRankBook();
+  private people = new Map<string, QyRole>(); private words = new Map<string, Set<string>>(); private used = new Map<string, { reports: number; pages: number }>(); private waiting: { id: number; what: string; about: string; run: () => void }[] = []; private stopped = new Map<QySource, string>(); private n = 0;
+  private visits = new Map<string, number>(); private finds = new Map<string, number>(); online = true; undone = 0;
+  constructor(owner: string, private plan: QyPlan, private now: () => number, private doors: QyDoors = {}) { this.people.set(owner, "owner"); }
+
+  // ---- people and plan
+  role(who: string): QyRole | null { return this.people.get(who) ?? null; }
+  private may(who: string, right: QyRight): QyWhy | null { const r = this.people.get(who); return !r ? "not_a_member" : (QUERY_REG.roles[right] as readonly string[]).includes(r) ? null : "not_allowed"; }
+  private note(who: string, what: string, about: string): void { this.log.push({ at: this.now(), who, what, about }); }
+  addPerson(by: string, who: string, role: QyRole): QyDo { const w = this.may(by, "people"); if (w) return qyNo(w); if (role === "owner" || this.people.get(who) === "owner" || who === by) return qyNo("not_allowed"); const most = QUERY_REG.plans[this.plan].people; if (!this.people.has(who) && most !== null && this.people.size >= most) return qyNo("plan_limit"); this.people.set(who, role); this.note(by, `person_${role}`, who); return { ok: true }; }
+  removePerson(by: string, who: string): QyDo { const w = this.may(by, "people"); if (w) return qyNo(w); if (!this.people.has(who)) return qyNo("not_found"); if (this.people.get(who) === "owner") return qyNo("not_allowed"); this.people.delete(who); for (const c of this.clients.values()) c.people.delete(who); this.note(by, "person_removed", who); return { ok: true }; }
+  setPlan(p: QyPlan): void { this.plan = p; }
+  get limits(): (typeof QUERY_REG.plans)[QyPlan] { return QUERY_REG.plans[this.plan]; }
+  private month(): { reports: number; pages: number } { const m = new Date(this.now() * 1000).toISOString().slice(0, 7); return this.used.get(m) ?? this.used.set(m, { reports: 0, pages: 0 }).get(m)!; }
+  left(): { reports: number; pages: number; keywords: number; sites: number } { const u = this.month(), l = this.limits, k = [...this.words.values()].reduce((s, x) => s + x.size, 0); return { reports: Math.max(0, l.reports - u.reports), pages: Math.max(0, l.pages - u.pages), keywords: Math.max(0, l.keywords - k), sites: Math.max(0, l.sites - this.sites.size) }; }
+  useReport(who: string): QyDo { const w = this.may(who, "research"); if (w) return qyNo(w); if (!this.left().reports) return qyNo("plan_limit"); this.month().reports++; return { ok: true }; }
+  /** Pages are taken from the plan as they are visited; a check stops at the limit and says where. */
+  usePages(n: number): number { const take = Math.min(n, this.left().pages); this.month().pages += take; return take; }
+
+  // ---- websites and consent
+  addSite(by: string, address: string, client: string | null = null): QyDo<{ id: string }> {
+    const w = this.may(by, "draft"); if (w) return qyNo(w); const a = qyAddress(address); if (!a || !qyHost(a).includes(".")) return qyNo("bad_address"); const id = qySite(a);
+    if (this.sites.has(id)) return qyNo("already_done"); if (client !== null && !this.clients.has(client)) return qyNo("not_found"); if (!this.left().sites) return qyNo("plan_limit");
+    this.sites.set(id, { id, address: new URL(a).origin + "/", proven: false, client, google: null }); this.note(by, "website_added", id); return { ok: true, id };
+  }
+  /** The mark the owner puts on the website or in its name settings, to prove it is theirs. */
+  static mark(business: string, site: string): string { let h = 0x811c9dc5, k = 0x9e3779b9; for (const c of `${business}\n${site}`) { h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193); k = Math.imul(k ^ h, 0x5bd1e995); } return `lynkquery-${(h >>> 0).toString(36)}${(k >>> 0).toString(36)}`; }
+  prove(by: string, site: string, found: string[], business: string): QyDo { const w = this.may(by, "connect"); if (w) return qyNo(w); const s = this.sites.get(site); if (!s) return qyNo("not_found"); if (!found.includes(LiveQuery.mark(business, site))) return qyNo("not_yours"); s.proven = true; this.note(by, "website_proven", site); return { ok: true }; }
+  /** Google's figures come only with the owner's own yes, for a website proven to be theirs. */
+  connectGoogle(by: string, site: string, consent: boolean): QyDo { const w = this.may(by, "connect"); if (w) return qyNo(w); const s = this.sites.get(site); if (!s) return qyNo("not_found"); if (!s.proven) return qyNo("not_yours"); if (!consent) return qyNo("no_consent"); s.google = { by, at: this.now() }; this.note(by, "google_connected", site); return { ok: true }; }
+  /** Ending it deletes what came through it. */
+  endGoogle(by: string, site: string): QyDo<{ deleted: number }> { const w = this.may(by, "connect"); if (w) return qyNo(w); const s = this.sites.get(site); if (!s?.google) return qyNo("not_found"); s.google = null; const deleted = this.ranks.forget(site); this.note(by, "google_ended", site); return { ok: true, deleted }; }
+  follow(by: string, site: string, words: string[]): QyDo<{ added: number; full: number }> { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const l = this.words.get(site) ?? this.words.set(site, new Set()).get(site)!; let added = 0, full = 0, room = this.left().keywords; for (const x of words) { const k = qyNorm(x); if (!k || l.has(k)) continue; if (room <= 0) { full++; continue; } l.add(k); added++; room--; } return { ok: true, added, full }; }
+  followed(site: string): string[] { return [...(this.words.get(site) ?? [])]; }
+
+  // ---- what each person sees
+  /** A client's person sees that client's websites only; every refusal is written down. */
+  see(who: string, site: string): QyDo<{ site: QyWebsite }> { const w = this.may(who, "read"), s = this.sites.get(site); if (w) return qyNo(w); const c = s?.client ? this.clients.get(s.client) : null; if (this.role(who) === "client" && !c?.people.has(who)) { this.note(who, "refused", site); return qyNo("not_found"); } return s ? { ok: true, site: { ...s } } : qyNo("not_found"); }
+  mySites(who: string): string[] { return [...this.sites.keys()].filter((s) => { if (this.may(who, "read")) return false; const c = this.sites.get(s)!.client; return this.role(who) !== "client" || (c !== null && this.clients.get(c)!.people.has(who)); }).sort(); }
+  addClient(by: string, name: string, logo: string): QyDo<{ id: string }> { const w = this.may(by, "clients"); if (w) return qyNo(w); const id = `c${++this.n}`; this.clients.set(id, { id, name, logo, people: new Set(), send: true }); return { ok: true, id }; }
+  letIn(by: string, client: string, who: string): QyDo { const w = this.may(by, "clients"); if (w) return qyNo(w); const c = this.clients.get(client); if (!c) return qyNo("not_found"); if (this.people.has(who) && this.people.get(who) !== "client") return qyNo("not_allowed"); this.people.set(who, "client"); c.people.add(who); return { ok: true }; }
+  /** The month's reports: one for each client, with its own logo and its own websites only, each sent once. */
+  private sent = new Set<string>();
+  reports(month: string, figures: (site: string) => Record<string, number>): { client: string; logo: string; to: string[]; sites: { site: string; figures: Record<string, number> }[] }[] {
+    const out: ReturnType<LiveQuery["reports"]> = []; for (const c of this.clients.values()) { const k = `${month}|${c.id}`; if (!c.send || this.sent.has(k)) continue; this.sent.add(k); const to = [...c.people].sort(); out.push({ client: c.name, logo: c.logo, to, sites: [...this.sites.values()].filter((s) => s.client === c.id).map((s) => ({ site: s.id, figures: figures(s.id) })) }); for (const p of to) this.doors.tell?.(p, "query_report_ready", c.id); } return out;
+  }
+
+  // ---- checking a website
+  check(who: string, site: string, pages: QyPage[], whole: Record<string, number>, visits: (page: string) => number = () => 0): QyDo<{ health: number | null; findings: QyFinding[]; asked: number; pages: number; stopped_at_limit: boolean }> {
+    const w = this.may(who, "research"); if (w) return qyNo(w); const s = this.see(who, site); if (!s.ok) return s; const take = this.usePages(pages.length); if (!take && pages.length) return qyNo("plan_limit");
+    const r = [...pages.slice(0, take).map((p) => qyCheck(p.facts, p.address, p.data)), qyCheck(whole, s.site.address)]; return { ok: true, health: qyHealth(r), findings: qyFirst(r.flatMap((x) => x.findings), visits), asked: r.reduce((n, x) => n + x.asked, 0), pages: take, stopped_at_limit: take < pages.length };
+  }
+  /** What the all-day watch saw: down or hidden is told once, and again only after it was well in between. */
+  private ill = new Map<string, string>();
+  watch(site: string, seen: { status: number; hidden: boolean }): QyNews | null { const x: QyNews | null = seen.status === 0 || seen.status >= 500 ? "query_site_down" : seen.hidden ? "query_site_hidden" : null; if (!x) { this.ill.delete(site); return null; } if (this.ill.get(site) === x) return null; this.ill.set(site, x); for (const [p, r] of this.people) if (r === "owner" || r === "manager") this.doors.tell?.(p, x, site); return x; }
+
+  // ---- fixes
+  draftFix(by: string, f: { site: string; page: string; check: string; before: string; after: string }): QyDo<{ id: string }> { if (by !== "LynkAssist") { const w = this.may(by, "draft"); if (w) return qyNo(w); } if (!this.sites.has(f.site)) return qyNo("not_found"); if (qySite(f.page) !== f.site) return qyNo("not_yours"); if (f.before === f.after) return qyNo("already_done"); const id = `f${++this.n}`; this.fixes.set(id, { id, ...f, state: "draft", by, approved_by: null, live_at: null, reason: null }); return { ok: true, id }; }
+  private move(f: QyFix, to: QyFix["state"]): boolean { return (QUERY_REG.fixes.moves[f.state] as readonly string[]).includes(to); }
+  /** Never LynkAssist, and never the person who wrote it unless they are the only owner or manager. */
+  approve(by: string, id: string): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); const f = this.fixes.get(id); if (!f) return qyNo("not_found"); if (!this.move(f, "approved")) return qyNo("wrong_state"); if (f.by === by && [...this.people].some(([p, r]) => p !== by && (r === "owner" || r === "manager"))) return qyNo("same_person"); f.state = "approved"; f.approved_by = by; this.note(by, "fix_approved", id); return { ok: true }; }
+  refuse(by: string, id: string, reason: string): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); const f = this.fixes.get(id); if (!f) return qyNo("not_found"); if (!reason.trim()) return qyNo("needs_reason"); if (!this.move(f, "refused")) return qyNo("wrong_state"); f.state = "refused"; f.reason = reason.trim(); this.note(by, "fix_refused", id); return { ok: true }; }
+  /** Puts it on the page through that page's own service, or says it must be done by hand. */
+  goLive(by: string, id: string, by_hand = false): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); const f = this.fixes.get(id); if (!f) return qyNo("not_found"); if (!this.move(f, "live")) return qyNo("wrong_state"); if (!this.online) return qyNo("offline"); if (!by_hand && !this.doors.page?.(f.page, f.check, f.after)) return qyNo("no_door"); f.state = "live"; f.live_at = this.now(); this.note(by, "fix_live", id); return { ok: true }; }
+  undo(by: string, id: string, by_hand = false): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); const f = this.fixes.get(id); if (!f) return qyNo("not_found"); if (!this.move(f, "undone") || this.now() - f.live_at! > QUERY_REG.fixes.undo_days * 86_400) return qyNo("wrong_state"); if (!this.online) return qyNo("offline"); if (!by_hand && !this.doors.page?.(f.page, f.check, f.before)) return qyNo("no_door"); f.state = "undone"; this.undone++; this.note(by, "fix_undone", id); return { ok: true }; }
+
+  // ---- offline
+  /** Saved reports, drafts and lists open without a connection. What needs the web waits, in order, and runs once when it is back. */
+  later(what: keyof { crawl: 1; research: 1; send_fix: 1; connect: 1 }, about: string, run: () => void): "done" | "waiting" { if (this.online) { run(); return "done"; } if (!this.waiting.some((w) => w.what === what && w.about === about)) this.waiting.push({ id: ++this.n, what, about, run }); return "waiting"; }
+  get queue(): { what: string; about: string }[] { return this.waiting.map(({ what, about }) => ({ what, about })); }
+  back(): number { this.online = true; const l = this.waiting; this.waiting = []; for (const w of l) w.run(); return l.length; }
+
+  // ---- own counter and search box: totals, nobody in them
+  count(site: string, v: { day: string; page: string; kind_of_source: string; kind_of_device: string } & Record<string, unknown>): QyDo { if (!this.sites.has(site)) return qyNo("not_found"); const extra = Object.keys(v).filter((k) => !(QUERY_REG.privacy.counter_keeps as readonly string[]).includes(k)); if (extra.length) return qyNo("private"); const a = qyAddress(v.page, this.sites.get(site)!.address); if (!a || qySite(a) !== site) return qyNo("not_yours"); const k = [site, v.day, new URL(a).pathname, v.kind_of_source, v.kind_of_device].join("\n"); this.visits.set(k, (this.visits.get(k) ?? 0) + 1); return { ok: true }; }
+  visitsOf(site: string, by: "page" | "source" | "device" | "day"): Record<string, number> { const at = { day: 1, page: 2, source: 3, device: 4 }[by], o: Record<string, number> = {}; for (const [k, n] of this.visits) { const p = k.split("\n"); if (p[0] === site) o[p[at]!] = (o[p[at]!] ?? 0) + n; } return o; }
+  /** Words typed in the website's search box. Anything that looks like a person is thrown away before it is counted. */
+  searched(site: string, typed: string, found: boolean): "counted" | "thrown_away" { const w = qyNorm(typed); if (!w || /@|\d{6,}/.test(typed.replace(/[\s().-]/g, "")) || w.split(" ").length > QUERY_REG.keywords.max_words) return "thrown_away"; const k = `${site}\n${found ? "found" : "nothing"}\n${w}`; this.finds.set(k, (this.finds.get(k) ?? 0) + 1); return "counted"; }
+  searches(site: string, found: boolean): { word: string; n: number }[] { const head = `${site}\n${found ? "found" : "nothing"}\n`, l = [...this.finds].filter(([k]) => k.startsWith(head)).map(([k, n]) => ({ word: k.slice(head.length), n })); return l.filter((x) => x.n >= QUERY_REG.privacy.min_group).sort((a, b) => b.n - a.n || (a.word < b.word ? -1 : 1)); }
+
+  // ---- outside free sources may stop
+  stopSource(s: QySource, day: string): void { this.stopped.set(s, day); for (const [p, r] of this.people) if (r === "owner") this.doors.tell?.(p, "query_source_stopped", s); }
+  /** An old figure keeps its day and says its source has stopped. Nothing is bought to replace it. */
+  sourceState(s: QySource): { state: "working" } | { state: "stopped"; since: string } { const d = this.stopped.get(s); return d ? { state: "stopped", since: d } : { state: "working" }; }
+
+  // ---- doors
+  toAds(by: string, d: QyAdDraft): QyDo<{ id: string }> { const w = this.may(by, "draft"); if (w) return qyNo(w); if (!this.doors.ads) return qyNo("no_door"); const id = this.doors.ads(d, by); this.note(by, "advert_draft", id); return { ok: true, id }; }
+  sales(who: string, page: string, from: string, to: string): QyDo<{ orders: number; money: number; currency: string }> { const s = this.see(who, qySite(page)); if (!s.ok) return s; const x = this.doors.sales?.(page, from, to); return x ? { ok: true, ...x } : qyNo("no_door"); }
+  toTask(by: string, title: string): QyDo<{ id: string }> { const w = this.may(by, "draft"); if (w) return qyNo(w); return this.doors.task ? { ok: true, id: this.doors.task(title, by) } : qyNo("no_door"); }
+}
+
+/** LynkOmni's own searches: totals only. A word shows once enough different businesses' pages were searched for it, never who searched. */
+export class QyPool {
+  private n = new Map<string, Map<string, number>>();
+  add(source: QySource, group: string, word: string, count: number): QyDo { if (!QUERY_REG.sources[source].pool) return qyNo("private"); const w = qyNorm(word), m = this.n.get(w) ?? this.n.set(w, new Map()).get(w)!; m.set(group, (m.get(group) ?? 0) + count); return { ok: true }; }
+  read(word: string): number | null { const m = this.n.get(qyNorm(word)); return !m || m.size < QUERY_REG.privacy.min_group ? null : [...m.values()].reduce((a, b) => a + b, 0); }
+}
+/** The Fair Compare club: a member gives a total and sees where it stands. Under five members, or when one can be worked out, nothing shows. */
+export class QyClub {
+  private m = new Map<string, { trade: string; visits: number }>();
+  give(member: string, trade: string, visits: number, source: QySource, yes: boolean): QyDo { if (!yes) return qyNo("no_consent"); if (source !== "counter" && source !== "by_hand") return qyNo("private"); this.m.set(member, { trade, visits }); return { ok: true }; }
+  leave(member: string): void { this.m.delete(member); }
+  see(member: string): QyDo<{ members: number; low: number; middle: number; high: number; place_pct: number }> { const me = this.m.get(member); if (!me) return qyNo("not_a_member"); const v = [...this.m.values()].filter((x) => x.trade === me.trade).map((x) => x.visits).sort((a, b) => a - b), n = v.length; if (n < QUERY_REG.privacy.min_group) return qyNo("too_few"); const r = (x: number): number => { const p = 10 ** Math.max(0, String(Math.floor(x)).length - 2); return Math.round(x / p) * p; }; return { ok: true, members: n, low: r(v[n >> 2]!), middle: r(v[n >> 1]!), high: r(v[(n * 3) >> 2]!), place_pct: Math.floor((v.filter((x) => x < me.visits).length * 100) / n) }; }
+}
+/** One month's money: what plans really brought (refunds and failed payments out) against the measured cost of servers. Data suppliers are always 0. */
+export function qyMonth(rows: { plan: QyPlan; paid: number; refunded: number; failed: boolean; server: number }[]): { by: Record<QyPlan, { income: number; server: number; covered: boolean }>; suppliers: 0; income: number; server: number } {
+  const by = { free: { income: 0, server: 0, covered: true }, plus: { income: 0, server: 0, covered: true }, pro: { income: 0, server: 0, covered: true }, max: { income: 0, server: 0, covered: true } } as Record<QyPlan, { income: number; server: number; covered: boolean }>; let income = 0, server = 0;
+  for (const r of rows) { const i = r.failed ? 0 : r.paid - r.refunded; by[r.plan].income += i; by[r.plan].server += r.server; income += i; server += r.server; } for (const x of Object.values(by)) x.covered = x.server <= x.income; return { by, suppliers: 0, income, server };
+}
