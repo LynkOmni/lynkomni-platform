@@ -398,7 +398,8 @@ def take(job, reply, ms=0):
         if want["kind"] in ("side", "side_shop"):
             _side(job, a, r)
         elif want["kind"] == "rest":
-            key = _try_sum(job, r)["key"]
+            keys = {_try_sum(job, x)["key"] for x in ([r] if isinstance(r.get("sum"), str) else [{"sum": v} for v in r.values() if isinstance(v, str) and _is_sum(v)])}
+            key = keys.pop() if len(keys) == 1 else "bad"                    # a reply may give its sum under a name of its own; two different ones say nothing
             a["rest"].append(key)
             if key == _best_tries(a)[0]["key"]:
                 a.update(outcome="answered", why=None)
@@ -452,6 +453,11 @@ def _percents(text, decimal):
     return out
 
 
+def _is_sum(s):
+    """A text that is nothing but a sum with figures."""
+    return re.fullmatch(r"[F0-9+*/().,%\s\u00d7\u00f7\u2212\u2013-]+(?:(?:up|down)[F0-9+*/().,%\s\u00d7\u00f7\u2212\u2013-]*)*", s) is not None and "F" in s
+
+
 def _tidy(s):
     """A sum as models often write it: thousands marked with commas, a percent sign, printed signs, and its own result after an equals sign."""
     s = digits(s).translate({0xD7: "*", 0xF7: "/", 0x2212: "-", 0x2013: "-"}).split("=")[0].strip()
@@ -482,9 +488,9 @@ def _plain(v):
 
 
 def _standing(job):
-    """The numbers a sum may write out: those of the question and of the passages shown with it."""
+    """The numbers a sum may write out: those of the question and of the passages shown with it, and how many months lie between two names."""
     a = next(a for a in job["asks"] if a["outcome"] is None)
-    return [v for t in [job["question"]] + [p["text"] for p in _near(job, a)] for v in numbers_in(t, job["decimal"]) + _percents(t, job["decimal"])]
+    return [Fraction(n) for n in D["counts"]] + [v for t in [job["question"]] + [p["text"] for p in _near(job, a)] for v in numbers_in(t, job["decimal"]) + _percents(t, job["decimal"])]
 
 
 def _unit(job, r):

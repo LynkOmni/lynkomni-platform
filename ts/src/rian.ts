@@ -213,6 +213,7 @@ function riPercents(text: string, decimal: string): RiFrac[] {
   return [...t.matchAll(RN)].flatMap((m) => { const v = riNumber(m[0], decimal); if (!v || v.n > 100n * v.d) return []; const after = t.slice(m.index + m[0].length).replace(/^[ \u00a0\u202f]+/, ""), d = v.d * 100n; return RIR.percent_words.some((w) => after.startsWith(w)) ? [riFrac(v.n, d), riFrac(d + v.n, d), riFrac(d - v.n, d)] : []; });
 }
 /** A sum as models often write it: thousands marked with commas, a percent sign, printed signs, and its own result after an equals sign. */
+function riIsSum(s: string): boolean { return /^[F0-9+*/().,%\s\u00d7\u00f7\u2212\u2013-]+(?:(?:up|down)[F0-9+*/().,%\s\u00d7\u00f7\u2212\u2013-]*)*$/.test(s) && s.includes("F"); }
 function riTidy(sum: string): string {
   const signs: Readonly<Record<string, string>> = { "\u00d7": "*", "\u00f7": "/", "\u2212": "-", "\u2013": "-" }, s = riDigits(sum).replace(/[\u00d7\u00f7\u2212\u2013]/g, (c) => signs[c]!).split("=")[0]!.trim();
   return s.replace(/(?<![0-9.,A-Z])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9,])/g, (m) => m.replace(/,/g, "")).replace(/(F[0-9]+|(?<![0-9.A-Z])[0-9]+(?:\.[0-9]+)?)\s*%/g, "($1/100)");
@@ -246,7 +247,7 @@ function riSameButRounded(a: RiAsk): void {
 }
 function riTrySum(job: RiJob, r: Record<string, unknown>): RiTry {
   let s = typeof r.sum === "string" ? riTidy(r.sum) : ""; if (!s) return { key: typeof r.missing === "string" && r.missing.trim() ? "missing" : "bad" };
-  const work = (x: string): RiFrac | null => riWorkOut(x, Object.fromEntries(job.facts.map((f, i) => [`F${i + 1}`, riParse(f.value)])), [job.question, ...riNear(job, job.asks!.find((x) => x.outcome === null)!).map((p) => p.text)].flatMap((t) => [...riNumbersIn(t, job.decimal), ...riPercents(t, job.decimal)])); if (work(s)) s = riWithMinutes(job, s); const v = riBarePercent(job, s) ? null : work(s);
+  const work = (x: string): RiFrac | null => riWorkOut(x, Object.fromEntries(job.facts.map((f, i) => [`F${i + 1}`, riParse(f.value)])), [job.question, ...riNear(job, job.asks!.find((x) => x.outcome === null)!).map((p) => p.text)].flatMap((t) => [...riNumbersIn(t, job.decimal), ...riPercents(t, job.decimal)]).concat(RIR.counts.map((n) => riFrac(BigInt(n))))); if (work(s)) s = riWithMinutes(job, s); const v = riBarePercent(job, s) ? null : work(s);
   return v && v.n >= 0n ? { key: `${v.n}/${v.d}`, sum: s, unit: riUnit(job, r) } : { key: "bad" };
 }
 function riTryWords(job: RiJob, r: Record<string, unknown>): RiTry {
@@ -358,7 +359,8 @@ export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
     job.read_to += RIR.chunk_passages; if (job.read_to >= riOpen(job).length) { job.state = "working"; if (!job.facts.length) job.facts = riOwnReading(job); }
   } else { const a = job.asks!.find((x) => x.outcome === null)!; 
     if (want.kind === "side" || want.kind === "side_shop") riSide(job, a, r);
-    else if (want.kind === "rest") { const key = riTrySum(job, r).key; a.rest!.push(key); if (key === riBestTries(a)[0]!.key) { a.outcome = "answered"; a.why = null; } else if (key !== "bad" || a.rest!.length > 1) { a.outcome = "unsure"; a.why = "left_out"; } }
+    else if (want.kind === "rest") { const keys = new Set((typeof r.sum === "string" ? [r] : Object.values(r).filter((v): v is string => typeof v === "string" && riIsSum(v)).map((sum) => ({ sum }))).map((x) => riTrySum(job, x).key)), key = keys.size === 1 ? [...keys][0]! : "bad";   // a reply may give its sum under a name of its own; two different ones say nothing
+      a.rest!.push(key); if (key === riBestTries(a)[0]!.key) { a.outcome = "answered"; a.why = null; } else if (key !== "bad" || a.rest!.length > 1) { a.outcome = "unsure"; a.why = "left_out"; } }
     else { const t = a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r); if (t.sum !== undefined) { const used = riUsed(job, [t]); if (!riAgreedPrices(a).every((x) => used.has(x))) { t.key = "side"; t.unit = ""; } } a.tries.push(t); riSameButRounded(a); riSettle(a); if ((a.outcome as string | null) === "answered" && a.sides?.length && !riRightPrices(job, a)) { a.outcome = "unsure"; a.why = "rate_side"; } else if ((a.outcome as string | null) === "answered" && a.kind === "number" && riRest(job, a).length) { a.outcome = null; a.why = null; a.rest = []; } }
     riRuleFirst(job, a); riWordsBack(job, a); riTwice(job, a);
     if (job.kept && a.kind === "number" && (a.outcome === "unsure" || a.outcome === "not_in_documents")) { job.kept = false; job.state = "reading"; job.read_to = 0; a.outcome = null; a.why = null; a.tries = []; delete a.rest; }

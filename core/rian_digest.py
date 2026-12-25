@@ -9,7 +9,7 @@ with open(os.path.join(_ROOT, "catalog", "rian-digest.v1.json"), encoding="utf-8
     DIGEST = json.load(_f)
 
 
-def start(pages, lang_name):
+def start(pages, lang_name, lang="en"):
     """pages: the text of each page, or of each part where a file has no pages. Passages that try to give orders are left out."""
     ps, held, texts = [], 0, []
     for n, text in enumerate(pages):
@@ -22,7 +22,7 @@ def start(pages, lang_name):
     decimal = rian.own_decimal(texts)
     if len(ps) > rian.D["passages_max"]:
         return {"ok": False, "why": "too_long"}
-    return {"ok": True, "state": "reading", "lang": lang_name, "decimal": decimal, "passages": ps, "at": 0, "tried": 0, "points": [], "dropped": 0, "left_out": held} if ps else {"ok": False, "why": "empty"}
+    return {"ok": True, "state": "reading", "lang": lang_name, "own": lang in DIGEST["own_words_langs"], "decimal": decimal, "passages": ps, "at": 0, "tried": 0, "points": [], "dropped": 0, "left_out": held} if ps else {"ok": False, "why": "empty"}
 
 
 def _part(job):
@@ -76,6 +76,9 @@ def _checked(job, part, x):
         return None
     whole = rian._SPACES.sub(" ", p["text"])
     at = rian._plain_marks(whole).index(rian._plain_marks(q))
+    figures = rian.numbers_in(point, job["decimal"])
+    if not job["own"] or any(v not in figures for v in rian.numbers_in(q, job["decimal"])):
+        point = ""                                                           # 12 months said as "two years" holds no wrong figure, only a missing one: the document speaks for itself
     return {"point": point, "page": p["page"], "quote": whole[at:at + len(q)], "passage": p["n"]}
 
 

@@ -20,8 +20,18 @@ class RianDigest(unittest.TestCase):
         self.assertEqual([(1, "It runs for 36 months."), (3, "Either side may end it with 90 days' notice.")], [(p["page"], p["point"]) for p in r["points"]])
         self.assertEqual((3, 1), (r["dropped"], r["left_out"]))
 
+    def test_a_point_that_drops_a_figure_gives_way_to_the_documents_words(self):
+        job = G.start(V.LEASE, "Swahili", "fr")
+        G.take(job, V.PT(("Unadumu miaka mitatu.", 1, "runs for 36 months")))
+        self.assertEqual([("", "runs for 36 months")], [(p["point"], p["quote"]) for p in G.result(job)["points"]])
+
+    def test_a_language_that_has_not_passed_shows_only_the_documents_words(self):
+        job = G.start(V.LEASE, "Swahili", "sw")
+        G.take(job, V.PT(("Mkulima analipa kwa miezi 36.", 1, "runs for 36 months")))   # "the farmer pays": every figure right, the meaning wrong
+        self.assertEqual([""], [p["point"] for p in G.result(job)["points"]])
+
     def test_every_page_with_figures_is_accounted_for(self):
-        pages, replies = V.CASES[5]
+        pages, replies = V.CASES[6]
         job = G.start(pages, "French")
         for x in replies:
             G.take(job, x)

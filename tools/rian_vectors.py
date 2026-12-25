@@ -52,6 +52,10 @@ SURER += [
     ("What is the fee?", PARK, "business_computer", None, ['{"asks":[{"ask":"the fee","kind":"number"},{"ask":"the rule","kind":"words"}]}', PARK_READ] + ['{"sum":"F2 + up(F4 - F1) * F3"}'] * 3 + [PARK_QUOTE] * 3 + ['{"sum":"F2 + up(F4 - F1) * F3"}'] * 3),
     ("How long is the car there?", PARK, "business_computer", None, [WORDS1] + ['{"quote":"for 5 hours and 10 minutes","passage":2,"say":""}'] * 3 + [PARK_READ] + ['{"sum":"F4"}'] * 5),
     _case("What is Alice paid?", ["Alice earns 2,400 RWF an hour for the first 40 hours. Hours above 40 are paid at one and a half times that rate.", "She worked 46 hours."], [("rate", "2,400", 1), ("first", "40", 1), ("worked", "46", 2)], [], ["F1 * F2 + (F3 - F2) * F1 * 1.5"] * 5)]
+SURER += [_case("Combien reçoit-il ?", [COPPER[0][0], COPPER[0][1] + " La pesée coûte 500."], COPPER[1] + [("pesée", "500", 2)], [("cuivre", "")] * 2, ["F1 * F3"] * 3) for _ in range(1)]
+SURER[-1][4].extend(['@{"missing": "(F1 * F3)", "complete": "F1 * F3"}'])
+SURER.append((*SURER[-1][:4], SURER[-1][4][:-1] + ['@{"missing": "F1 * F3 - F4", "complete": "F1 * F3"}', '@{"sum": "F1 * F3 - F4"}']))
+SURER.append(_case("Was kostet es von Februar bis September?", ["Die Miete ist 18.000 RWF im Monat."], [("Miete", "18.000", 1)], [], ["8 * F1"] * 5))
 JOBS = [
     ("What is the margin, and the notice?", DOCS, "business_computer", None, [PLAN, READ, M, "nonsense", '{"sum":"100 * (F1-F2)/F1"}', M, W, W.replace("60 days.", "90 days."), W]),
     ("What is the margin, and the notice?", DOCS, "organisation_server", None, [PLAN, READ, M, '{"sum":"F1-F2"}', '{"sum":"F1/F2"}', M, '{"sum":"F1 + 999"}', '{"quote":"","passage":1}', '{"quote":""}', '{"quote":""}']),
