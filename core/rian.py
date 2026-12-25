@@ -305,6 +305,14 @@ def _named(ps, n, holds):
     return found[0] if len(found) == 1 else None
 
 
+def _two_prices(job, a):
+    """The passages shown with a thing asked that hold both a buying and a selling price."""
+    def has(p, words):
+        t = p["text"].lower()
+        return any(re.search(r"(?<!\w)" + re.escape(w), t) for w in words)
+    return [p for p in _near(job, a) if has(p, D["buy_words"]) and has(p, D["sell_words"]) and len(set(numbers_in(p["text"], job["decimal"]))) > 1]
+
+
 def _plain_marks(t):
     return t.translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"'})
 
@@ -318,9 +326,12 @@ def ask_model(job):
     if job["state"] == "reading":
         return _say("read", 0, job, passages=_show(_open(job)[job["read_to"]:job["read_to"] + D["chunk_passages"]]))
     a = next(a for a in job["asks"] if a["outcome"] is None)
+    if a.get("sides") is not None:
+        return dict(_say("side", len(a["sides"]), job, ask=a["ask"], passages=_show(_near(job, a))), careful=len(a["sides"]) > 0)
     if a["kind"] == "number":
         facts = "\n".join(f"F{i + 1} = {f['value']} ({f['name']}, passage {f['passage']})" for i, f in enumerate(job["facts"])) or "(none)"
-        return _say("sum", len(a["tries"]), job, ask=a["ask"], facts=facts, passages=_show(_near(job, a)))
+        p = _say("sum", len(a["tries"]), job, ask=a["ask"], facts=facts, passages=_show(_near(job, a)))
+        return dict(p, user=p["user"] + RIAN["prompts"]["two_prices"]) if _two_prices(job, a) else p
     return _say("words", len(a["tries"]), job, ask=a["ask"], passages=_show(_near(job, a)))
 
 
@@ -357,12 +368,18 @@ def take(job, reply, ms=0):
                 job["facts"] = _own_reading(job)
     else:
         a = next(a for a in job["asks"] if a["outcome"] is None)
-        a["tries"].append(_try_sum(job, r) if a["kind"] == "number" else _try_words(job, r))
-        _settle(a)
+        if want["kind"] == "side":
+            _side(job, a, r)
+        else:
+            a["tries"].append(_try_sum(job, r) if a["kind"] == "number" else _try_words(job, r))
+            _settle(a)
+            if a["outcome"] == "answered" and a["kind"] == "number" and _two_prices(job, a):
+                a.update(outcome=None, sides=[])                             # the sum agreed; now ask by itself which of the two prices counts
         _twice(job, a)
         if job["kept"] and a["kind"] == "number" and a["outcome"] in ("unsure", "not_in_documents"):
             job.update(kept=False, state="reading", read_to=0)              # the kept figures were not enough: read again for this question
             a.update(outcome=None, why=None, tries=[])
+            a.pop("sides", None)
     if job["calls"] >= D["calls_max"] or job["place"] == "lynkomni_server" and job["ms"] >= RIAN["selling"]["server_seconds_max"] * 1000:
         job["asks"] = job["asks"] or [{"ask": job["question"], "kind": "words", "tries": [], "outcome": None}]
         for a in job["asks"]:
@@ -494,6 +511,28 @@ def _settle(a):
             a.update(outcome="answered", why=None)
     elif hopeless or not left_weight or 2 * top - every + left_weight < D["lead"] and left_weight * 2 - (every + left_weight) < D["lead"]:
         a.update(outcome="unsure", why="tries_differ")
+
+
+def _side(job, a, r):
+    """One reply on which of two prices counts. The answer stays only when every reply names a price the sum uses, or says the question is
+    not about handing over or taking the priced thing; a price that is not in the documents counts as an objection."""
+    t = r.get("price")
+    if t is None or not isinstance(t, (str, int, float)):
+        a["sides"].append(None)
+    elif not str(t).strip():
+        a["sides"].append("")
+    else:
+        v = _one_number(str(t), job["decimal"])
+        a["sides"].append(_plain(v) if v is not None and any(v in numbers_in(p["text"], job["decimal"]) for p in _two_prices(job, a)) else None)
+    if len(a["sides"]) < D["sides"]:
+        return
+    count = _score(a)[0]
+    best = max(count, key=lambda k: count[k])
+    used = set()
+    for s in (t["sum"] for t in a["tries"] if t["key"] == best):
+        used |= {job["facts"][int(x) - 1]["value"] for x in re.findall(r"F([0-9]+)", s)} | {_plain(Fraction(x)) for x in re.findall(r"(?<![A-Z0-9.])[0-9]+(?:\.[0-9]+)?", s)}
+    ok = all(s is not None and (not s or s in used) for s in a["sides"])
+    a.update(outcome="answered" if ok else "unsure", why=None if ok else "rate_side")
 
 
 def _twice(job, a):

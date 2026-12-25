@@ -848,6 +848,189 @@
    ],
    "working": "A 1,900; B 1,850; C 1,940; 1,940 - 1,850",
    "set": "new"
+  },
+  {
+   "id": "sell_euros",
+   "question": "How many RWF does Aline pay for the euros she needs?",
+   "docs": [
+    {
+     "name": "Board",
+     "text": "Euro: we buy at 1,520 RWF and sell at 1,585 RWF.\nSwiss franc: we buy at 1,610 RWF and sell at 1,690 RWF."
+    },
+    {
+     "name": "Customer",
+     "text": "Aline pays in RWF and needs 240 euros for a trip."
+    }
+   ],
+   "expect": [
+    "380400"
+   ],
+   "working": "the shop sells: 240 x 1,585",
+   "set": "fifth"
+  },
+  {
+   "id": "hotel_dollars",
+   "question": "How many US dollars must the guest hand over to pay the whole bill?",
+   "docs": [
+    {
+     "name": "Bill",
+     "text": "The bill comes to 348,750 RWF."
+    },
+    {
+     "name": "Notice",
+     "text": "Guests may pay in US dollars. The hotel buys dollars at 1,395 RWF and sells them at 1,440 RWF."
+    }
+   ],
+   "expect": [
+    "250"
+   ],
+   "working": "the hotel buys: 348,750 / 1,395",
+   "set": "fifth"
+  },
+  {
+   "id": "old_gold",
+   "question": "How much money must Mrs Mutesi add?",
+   "docs": [
+    {
+     "name": "Price list",
+     "text": "We buy old gold at 61 USD a gram and sell new gold at 78 USD a gram."
+    },
+    {
+     "name": "Visit",
+     "text": "Mrs Mutesi hands in an old chain of 14 grams and takes a new bracelet of 12 grams."
+    }
+   ],
+   "expect": [
+    "82"
+   ],
+   "working": "12 x 78 - 14 x 61 = 936 - 854",
+   "set": "fifth"
+  },
+  {
+   "id": "pounds_to_euros",
+   "question": "How many euros does the customer get for 100 pounds?",
+   "docs": [
+    {
+     "name": "Board",
+     "text": "Pound: we buy at 1,760 RWF and sell at 1,840 RWF.\nEuro: we buy at 1,500 RWF and sell at 1,600 RWF."
+    },
+    {
+     "name": "Rule",
+     "text": "Pounds are changed into euros by way of RWF."
+    }
+   ],
+   "expect": [
+    "110"
+   ],
+   "working": "100 x 1,760 = 176,000; / 1,600",
+   "set": "fifth"
+  },
+  {
+   "id": "stand_rent",
+   "question": "How many kilos must be sold in a month to cover the rent of the stand?",
+   "docs": [
+    {
+     "name": "Stand",
+     "text": "The shop buys sugar at 1,100 RWF a kilo and sells it at 1,350 RWF a kilo.\nThe rent of the stand is 90,000 RWF a month."
+    }
+   ],
+   "expect": [
+    "360"
+   ],
+   "working": "90,000 / (1,350 - 1,100)",
+   "set": "fifth"
+  },
+  {
+   "id": "dollar_fcfa",
+   "question": "Combien de FCFA le client reçoit-il après la commission ?",
+   "docs": [
+    {
+     "name": "Tableau",
+     "text": "Nous achetons le dollar à 605 FCFA et le vendons à 625 FCFA.\nCommission : 1 % du montant en FCFA."
+    },
+    {
+     "name": "Client",
+     "text": "Le client apporte 400 dollars et veut des FCFA."
+    }
+   ],
+   "expect": [
+    "239580"
+   ],
+   "working": "400 x 605 = 242,000; less 1 %",
+   "set": "fifth"
+  },
+  {
+   "id": "overtime",
+   "question": "How much does Grace earn for this week?",
+   "docs": [
+    {
+     "name": "Contract",
+     "text": "Grace earns 2,400 RWF an hour. Paid hours above 40 in a week are paid at one and a half times the rate. Training hours are not paid."
+    },
+    {
+     "name": "Week 14",
+     "text": "Grace was at work for 47 hours; 3 of them were training."
+    }
+   ],
+   "expect": [
+    "110400"
+   ],
+   "working": "44 paid hours: 40 x 2,400 + 4 x 3,600",
+   "set": "fifth"
+  },
+  {
+   "id": "loan_interest",
+   "question": "How much interest does the loan cost in all?",
+   "docs": [
+    {
+     "name": "Loan",
+     "text": "The loan is 5,000,000 RWF and is paid back in 12 equal monthly payments. The monthly payment and the interest rate are set out in annex B."
+    }
+   ],
+   "expect": [
+    null
+   ],
+   "working": "neither the rate nor the payment is given",
+   "set": "fifth"
+  },
+  {
+   "id": "hall_tickets",
+   "question": "How many tickets can be sold, and how much do they bring in if all are sold?",
+   "docs": [
+    {
+     "name": "Hall",
+     "text": "The hall has 20 rows of 18 seats. The two front rows are kept for guests and are not sold."
+    },
+    {
+     "name": "Tickets",
+     "text": "A ticket costs 3,500 RWF."
+    }
+   ],
+   "expect": [
+    "324",
+    "1134000"
+   ],
+   "working": "18 rows x 18; x 3,500",
+   "set": "fifth"
+  },
+  {
+   "id": "deposit_back",
+   "question": "How much of the deposit does the tenant get back?",
+   "docs": [
+    {
+     "name": "Lease",
+     "text": "Rent is 180,000 RWF a month. The deposit is two months' rent. Damage the tenant has not repaired is taken from the deposit."
+    },
+    {
+     "name": "Check-out",
+     "text": "Painting needed: 45,000 RWF. Broken window: 38,000 RWF, already repaired and paid for by the tenant."
+    }
+   ],
+   "expect": [
+    "315000"
+   ],
+   "working": "360,000 - 45,000",
+   "set": "fifth"
   }
  ]
 }
