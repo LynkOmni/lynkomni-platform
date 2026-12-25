@@ -65,7 +65,8 @@
         "gate-guard",
         "health-ward",
         "gate-control",
-        "cctv-room"
+        "cctv-room",
+        "cctv-phone"
       ],
       "switch": "Device settings: Key tones on or off, Vibration on or off, Volume low, medium or high",
       "controls": "manager for the device; the signed-in person's own choice where the manager allows it; customer-facing screens follow the manager",
@@ -108,7 +109,8 @@
         "gate-guard",
         "health-ward",
         "gate-control",
-        "cctv-room"
+        "cctv-room",
+        "cctv-phone"
       ],
       "switch": "Device settings: Key tones; the manager chooses per-key or same tone",
       "controls": "manager; the person's choice where allowed",
@@ -305,7 +307,8 @@
       "id": "cctv_alerts",
       "what": "LIVE ALERTS in the LynkCCTV control room: a panic button, smoke or somebody where nobody should be, when it comes and again at each call until somebody is on the way; never in the quiet duress view",
       "emulators": [
-        "cctv-room"
+        "cctv-room",
+        "cctv-phone"
       ],
       "switch": "Volume only (Device settings: low, medium or high); a safety alert always sounds",
       "controls": "manager",

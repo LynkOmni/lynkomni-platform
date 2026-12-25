@@ -16,7 +16,9 @@ export interface CmRes { ok: boolean; why?: string; id?: string }
 /** What a country's confirmed law allows; null means nobody confirmed it yet, and the safe answer applies. */
 export interface CmLaw { keep_days: number | null; request_days: number | null; sound: boolean | null; faces: boolean | null }
 export interface CmSite { id: string; name: string; keep_days: number; two: boolean; closed: GtHours[]; mode: CmMode | null; staff_why: string; signs: boolean }
-export interface CmCamera { id: string; site: string; name: string; place: "public" | "staff" | "private"; kbps: number; share_bp: number; ptz: boolean; sound: boolean; recorder: string | null; home: string | null; at: { state: CmHealth; t: number }; weak_password: boolean; old_software: boolean; masks: CvPoint[][]; off: boolean }
+/** What a camera can do besides seeing: speak, sound a siren, switch on lights. */
+export type CmTool = (typeof CCTV_RULES.tools.kinds)[number];
+export interface CmCamera { id: string; site: string; name: string; place: "public" | "staff" | "private"; kbps: number; share_bp: number; ptz: boolean; sound: boolean; recorder: string | null; home: string | null; at: { state: CmHealth; t: number }; weak_password: boolean; old_software: boolean; masks: CvPoint[][]; off: boolean; tools: CmTool[] }
 export interface CmRecorder { id: string; site: string; disk: number; used: number; room: number; spare: boolean; beat: number; back: number | null }
 export interface CmPiece { id: string; camera: string; start: number; end: number; bytes: number; digest: string; seal: string; from: "recorder" | "camera"; recorder: string | null; gone: "time" | "full" | "asked" | null }
 export interface CmGrant { id: string; who: string; cameras: string[] | null; live: boolean; recorded: boolean; export: boolean; hours: GtHours[] | null; until: number | null; by: string; ended: boolean }
@@ -62,11 +64,11 @@ export class LiveCameras {
     const keep = x.keep_days ?? CCTV_RULES.keep.days_default; if (!cmOk(keep) || !keep) return cmNo("not_whole"); const id = this.id("cs"); this.sites.push({ id, name: x.name.trim(), keep_days: keep, two: x.two ?? false, closed: x.closed ?? [], mode: null, staff_why: "", signs: false }); this.note("site_added", by, id); return { ok: true, id };
   }
   /** extra: cameras paid for beyond the plan. A toilet or a changing room is refused, whoever asks. */
-  addCamera(x: { site: string; name: string; place: CmCamera["place"] | "toilet" | "changing_room"; kbps: number; share_bp?: number; ptz?: boolean; sound?: boolean; recorder?: string }, by: string, extra = 0): CmRes {
+  addCamera(x: { site: string; name: string; place: CmCamera["place"] | "toilet" | "changing_room"; kbps: number; share_bp?: number; ptz?: boolean; sound?: boolean; recorder?: string; tools?: CmTool[] }, by: string, extra = 0): CmRes {
     if (!this.may(by, "set_up")) return cmNo("not_allowed"); if (x.place === "toilet" || x.place === "changing_room") return cmNo("never_here"); if (!this.site(x.site)) return cmNo("no_site"); if (!x.name.trim()) return cmNo("name_missing");
     if (!cmOk(x.kbps) || !cmOk(x.share_bp ?? 10_000) || (x.share_bp ?? 0) > 10_000) return cmNo("not_whole"); if (this.cameras.length >= this.limit("cameras")! + extra) return cmNo("higher_plan"); if (x.sound && this.law.sound !== true) return cmNo("sound_not_allowed");
     const r = x.recorder ? this.recorders.find((q) => q.id === x.recorder) : undefined; if (x.recorder && (!r || r.site !== x.site)) return cmNo("no_recorder"); if (r && this.on(r.id) >= r.room) return cmNo("recorder_full");
-    const id = this.id("cc"); this.cameras.push({ id, site: x.site, name: x.name.trim(), place: x.place, kbps: x.kbps, share_bp: x.share_bp ?? 10_000, ptz: x.ptz ?? false, sound: x.sound ?? false, recorder: x.recorder ?? null, home: x.recorder ?? null, at: { state: "ok", t: this.now() }, weak_password: false, old_software: false, masks: [], off: false }); this.note("camera_added", by, id); return { ok: true, id };
+    const id = this.id("cc"); this.cameras.push({ id, site: x.site, name: x.name.trim(), place: x.place, kbps: x.kbps, share_bp: x.share_bp ?? 10_000, ptz: x.ptz ?? false, sound: x.sound ?? false, recorder: x.recorder ?? null, home: x.recorder ?? null, at: { state: "ok", t: this.now() }, weak_password: false, old_software: false, masks: [], off: false, tools: [...(x.tools ?? [])] }); this.note("camera_added", by, id); return { ok: true, id };
   }
   /** One change to many cameras: all of them or none, so nothing is left half done. */
   change(ids: readonly string[], x: Partial<Pick<CmCamera, "kbps" | "share_bp" | "off">>, by: string): CmRes {

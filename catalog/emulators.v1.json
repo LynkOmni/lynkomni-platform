@@ -1805,6 +1805,65 @@
     "outputs": []
    },
    "contract_since": 28
+  },
+  {
+   "id": "cctv.viewer",
+   "service": "lynkcctv",
+   "devices": [
+    "LynkMobile",
+    "LynkTab",
+    "LynkPC"
+   ],
+   "built_in": "cctv-phone",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
+   "id": "cctv.guard",
+   "service": "lynkcctv",
+   "devices": [
+    "LynkMobile",
+    "LynkPOS"
+   ],
+   "built_in": "cctv-phone",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
   }
  ],
  "later_services": {

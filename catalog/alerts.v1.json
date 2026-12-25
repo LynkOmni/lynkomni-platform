@@ -853,6 +853,7 @@
    "private": false,
    "shown_in": [
     "cctv-room",
+    "cctv-phone",
     "cctv-wall"
    ],
    "section": "9",
@@ -865,7 +866,8 @@
    "word": "urgent",
    "private": true,
    "shown_in": [
-    "cctv-room"
+    "cctv-room",
+    "cctv-phone"
    ],
    "section": "9",
    "session": "M5"
@@ -878,6 +880,7 @@
    "private": false,
    "shown_in": [
     "cctv-room",
+    "cctv-phone",
     "cctv-wall"
    ],
    "section": "9",
@@ -890,7 +893,8 @@
    "word": "take_care",
    "private": false,
    "shown_in": [
-    "cctv-room"
+    "cctv-room",
+    "cctv-phone"
    ],
    "section": "9",
    "session": "M5"

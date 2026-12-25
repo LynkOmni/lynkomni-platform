@@ -1,0 +1,181 @@
+/** The LynkCCTV desk (build section 9; CCTV UPDATE, master blueprint section 89): what needs somebody now, the cameras live and earlier,
+ *  finding a moment, keeping it as proof, and how a site is doing. One part for every screen a person watches cameras on: the control room,
+ *  the owner's phone and the guard's phone. It works only on the real engines (camlive.ts, camalarmlive.ts, camwatchlive.ts, camanswer.ts)
+ *  and draws every picture with camview.ts. Who may do what is asked from those engines, never decided here. Words in web/cctv. */
+import { alertListHtml, alertNoteHtml, alertRead, type AlertCard } from "./alertcard.js";
+import { alertOrder, type AlertDo } from "./alerts.js";
+import { noticeHtml } from "./errorbox.js";
+import type { LiveCameras, CmRes, CmTool } from "./camlive.js";
+import type { LiveCameraAlarms, CaAlarm, CaSeen } from "./camalarmlive.js";
+import type { LiveCameraWatch, CwSeen } from "./camwatchlive.js";
+import { cnWord, type LiveCameraAnswers, type CnOutcome } from "./camanswer.js";
+import { camDayHtml, camGridHtml, camPictureHtml, cvAlarm, cvBad, cvWhat, type CvLook, type CvPicture, type CvScene } from "./camview.js";
+import { CCTV_RULES } from "./cctv.generated.js";
+import { shaHex } from "./sha256.js";
+
+export const CAM_DESK_VIEWS = ["now", "cameras", "find", "proof", "site"] as const;
+export const CAM_DESK_WORD = { now: "ga_r_now", cameras: "cv_cameras", find: "cv_find", proof: "cv_proof", site: "cv_site" } as const;
+export interface CamDeskHost {
+  t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; clock: (s: number) => string; date: (ms: number) => string; num: (n: number) => string;
+  now: () => number; me: () => string; role: () => string; names: Readonly<Record<string, string>>; staff: () => readonly { id: string; name: string }[];
+  /** Where the screen is: a view of the desk, or "camera" with the camera's id. */
+  S: { view: string; camera: string };
+  /** True on a screen that may be on the site itself: a silent alarm never shows there, nor why nothing may sound. */
+  here?: () => boolean;
+  /** The panic button, on a phone somebody carries. */
+  panic?: boolean;
+  /** Asks for this device's microphone before speaking (ts/src/permissions.ts AccessGate); a control room has its own on the desk. */
+  microphone?: () => Promise<boolean>; redraw?: () => void;
+}
+export interface CamDeskWorks { cams: LiveCameras; alarms: LiveCameraAlarms; watch: LiveCameraWatch; answers: LiveCameraAnswers; scene: Record<string, CvScene>; site: string }
+export type CamDesk = ReturnType<typeof camDesk>;
+export function camDesk(h: CamDeskHost, w0: CamDeskWorks) {
+  const { t, esc, icon, clock, num, now, me, S, names: NAME } = h, H = 3600;
+  let CAMS = w0.cams, A = w0.alarms, Q = w0.watch, N = w0.answers, SCENE = w0.scene;
+  const when = (s: number): string => `${h.date(s * 1000)} · ${clock(s)}`, L: CvLook = { t, esc, icon, clock };
+  const F = { at: 0, reason: "", viewer: "", words: "", plate: "", why: "", ask: "", msg: "", how: "", where: "", done: "", site: w0.site, kind: "vehicle" as CaSeen, colour: "", days: "1", from: "", link: "", next: "", moved: "" };
+  let OPEN: { id: string; what: "outcome" | "done" | "pass"; text: string; missing: boolean; outcome?: CnOutcome } | null = null;
+  let FOUND: CwSeen[] | null = null;
+  function clear(): void { for (const k of ["reason", "viewer", "words", "plate", "why", "ask", "msg", "how", "where", "from", "link", "next", "moved"] as const) F[k] = ""; OPEN = null; }
+  const siteName = (id: string): string => CAMS.site(id)?.name ?? "", camName = (id: string): string => t(CAMS.camera(id)?.name ?? "");
+  const boss = (): boolean => h.role() === "manager" || h.role() === "owner";
+  /** What a camera shows at a moment: its own picture, what was seen then, and the areas nobody may see. */
+  function picture(id: string, at = 0, stamp = ""): CvPicture {
+    const c = CAMS.camera(id)!, T = at || now(), al = A.alarms.some((a) => a.camera === id && !a.done && a.level === "check") && !at, was = Q.seen.filter((s) => s.camera === id && at && s.from <= at && at <= s.to);
+    const gone = !!at && CAMS.missing(id, at - 5, at + 5).length > 0 && at < now() - 60;
+    return { id, name: camName(id), scene: SCENE[id]!, state: at ? "ok" : c.at.state, novideo: gone, since: at ? at : c.at.t, at: T, live: !at, masks: c.masks, seen: at ? was.map((s) => ({ kind: s.kind, at: s.at })) : al ? [{ kind: "person", at: [5200, 8900] }] : [], ...(stamp ? { stamp } : {}) };
+  }
+
+  // ---- the live alerts
+  const card = (a: CaAlarm): AlertCard => ({ id: a.id, word: cnWord(a), text: `${siteName(a.site)}${a.camera ? `, ${camName(a.camera)}` : ""}: ${cvAlarm(L, a.kind)}`, st: N.state(a.id)!, minutes: Math.floor((now() - a.t) / 60), me: me(), name: (id) => NAME[id] ?? "", num, answer: true, manages: boss(), people: h.staff(),
+    open: OPEN?.id === a.id && OPEN.what !== "outcome" ? { what: OPEN.what, text: OPEN.text, missing: OPEN.missing } : null, when: clock, more: a.times > 1 ? [t("cv_times", { n: num(a.times) })] : [], extra: S.view === "camera" || !a.camera || OPEN?.id === a.id ? [] : [{ label: t("cv_see"), act: `alarm:${a.id}` }] });
+  function alertsHtml(list: readonly CaAlarm[]): string {
+    const ask = OPEN?.what === "outcome" && list.some((a) => a.id === OPEN!.id) ? `<div class="card" role="group" aria-labelledby="cOut"><p id="cOut"><strong>${esc(t("cv_what"))}</strong></p><div class="acts">${CCTV_RULES.alarm.outcomes.map((o) => btn(`was:${o}`, o === "real" ? "cv_was_real" : o === "false" ? "cv_was_false" : "cv_was_test")).join("")}${btn("al:shut:x", "back")}</div></div>` : "";
+    return alertListHtml(t, alertOrder(list.map((a) => ({ ...a, about: a.camera ?? a.site, word: cnWord(a), opened: a.t }))).map((x) => card(A.alarms.find((a) => a.id === x.id)!)), num) + ask;
+  }
+  const btn = (a: string, word: string, main = false, off = false): string => `<button class="${main ? "primary" : "secondary"}" data-act="${a}"${off ? " disabled" : ""}>${esc(t(word))}</button>`;
+  const field = (id: string, key: string, word: string, hint: string, value: string, mode = ""): string => `<label class="field" for="${id}"><span>${esc(t(word))}</span><input id="${id}" data-field="${key}" value="${esc(value)}" placeholder="${esc(hint)}" autocomplete="off"${mode ? ` inputmode="${mode}"` : ""}></label>`;
+  const error = (where: string, id: string): string => (F.msg && F.where === where ? noticeHtml(t, { level: "error", text: F.msg, field: id, how: F.how }) : "");
+  const facts = (...l: string[]): string => l.filter(Boolean).map((x) => `<bdi>${esc(x)}</bdi>`).join(" · ");
+  const choose = (id: string, key: string, word: string, value: string, opts: readonly (readonly [string, string])[], order = 'data-order="alpha"'): string => `<label class="field" for="${id}"><span>${esc(t(word))}</span><select id="${id}" data-pick="${key}" ${order}>${opts.map(([v, w]) => `<option value="${esc(v)}"${v === value ? " selected" : ""}>${esc(w)}</option>`).join("")}</select></label>`;
+  const sitePick = (): string => (CAMS.sites.length > 1 ? choose("cSite", "site", "cv_which", F.site, CAMS.sites.map((s) => [s.id, s.name] as const)) : "");
+  const MODE = { open: "cv_open", closed: "cv_closed", away: "cv_away" } as const;
+  /** Everybody out: asked once more, because every wall shows it at once. */
+  function outHtml(): string {
+    const at = A.evacuating[F.site]; if (at) return `${alertNoteHtml(t, { word: "urgent", text: t("cv_out_on", { time: clock(at.t) }) })}${boss() ? `<div class="acts">${btn("clear", "cv_out_end", true)}</div>` : `<p>${esc(t("fd_ask_manager"))}</p>`}`;
+    return F.ask === "out" ? `<div class="card" role="alertdialog" aria-labelledby="cAll"><p id="cAll"><strong>${esc(t("cv_out_sure", { site: siteName(F.site) }))}</strong></p><div class="acts">${btn("out", "cv_out_yes", true)}${btn("ask:", "cancel")}</div></div>` : `<button class="secondary urgent" data-act="ask:out">${icon("ui-warning")}${esc(t("cv_out"))}</button>`;
+  }
+  function nowView(): string {
+    const list = N.open(null, h.here?.() ?? false);
+    return `<h2>${esc(t("ga_r_now"))}</h2>${h.panic ? `<section class="card" aria-labelledby="c_h"><button class="secondary urgent" id="c_h" data-act="panic">${icon("ui-warning")}${esc(t("cv_p_press"))}</button><p class="sub">${esc(t("cv_p_how"))}</p></section>` : ""}${list.length ? alertsHtml(list) : `<p class="sub">${esc(t("ga_r_calm"))}</p>`}
+      <section class="card" aria-labelledby="c_s"><h3 id="c_s">${esc(t("cv_sites"))}</h3>${CAMS.sites.map((s) => { const bad = CAMS.problems(s.id); return `<div class="row"><div><strong>${esc(s.name)}</strong><span class="sub">${facts(t(MODE[CAMS.mode(s.id)]), t("cv_score", { n: num(CAMS.score(s.id)) }))}</span>${bad.map((b) => `<span class="sub">${facts(camName(b.camera), cvBad(L, CAMS.camera(b.camera)!.at.state, CAMS.camera(b.camera)!.at.t))}</span>`).join("")}</div>${btn(`site:${s.id}`, "cv_show_site")}</div>`; }).join("")}</section>`;
+  }
+  const camerasView = (): string => `<h2>${esc(t("cv_cameras"))}</h2>${sitePick()}${camGridHtml(L, CAMS.cameras.filter((c) => c.site === F.site).map((c) => picture(c.id)), (id) => `camera:${id}`)}`;
+  function cameraView(): string {
+    const c = CAMS.camera(S.camera)!, list = N.open(null, h.here?.() ?? false).filter((a) => a.camera === c.id), T = now(), from = T - 12 * H, at = F.at || T, mine = Q.moving[c.id], other = mine && mine.who !== me() && T - mine.t < CCTV_RULES.ptz.hold_s ? NAME[mine.who] ?? "" : "";
+    const move = !c.ptz || F.at ? "" : `<section class="card" aria-labelledby="c_m"><h3 id="c_m">${esc(t("cv_move"))}</h3>${other ? `<p>${esc(t("cv_in_use", { name: other }))}</p>` : ""}<div class="acts" data-order="fixed" data-why="most_used">${(["left", "right", "up", "down", "near", "far"] as const).map((d) => btn(`move:${d}`, MOVE[d])).join("")}</div>${F.moved ? `<p role="status">${esc(t("cv_m"))}</p>` : ""}</section>`;
+    const keep = !boss() ? "" : F.ask === "keep" ? `${error("reason", "cReason")}${field("cReason", "reason", "cv_keep_why", t("cv_keep_hint"), F.reason)}<div class="acts">${btn("keep", "cv_keep", true)}${btn("ask:", "cancel")}</div>` : `<div class="acts">${btn("ask:keep", "cv_keep")}</div>`;
+    return `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(camName(c.id))}</h2><p class="sub">${esc(siteName(c.site))}</p>${alertsHtml(list)}<figure class="cv-big">${camPictureHtml(L, picture(c.id, F.at, `${NAME[me()] ?? ""} · ${clock(T)}`))}</figure>${toolsHtml(c.id)}
+      <section class="card" aria-labelledby="c_e"><h3 id="c_e">${esc(t("cv_earlier"))}</h3>${camDayHtml(L, { from, until: T, now: T, at, gaps: CAMS.missing(c.id, from, T - 120), alarms: A.alarms.filter((a) => a.camera === c.id).map((a) => a.t), id: "cAt" })}<div class="acts">${F.at ? btn("live", "cv_go_live", true) : ""}</div></section>${move}<section class="card" aria-labelledby="c_k"><h3 id="c_k">${esc(t("cv_keep_title"))}</h3><p class="sub">${esc(t("cv_keep_how"))}</p>${keep || `<p class="sub">${esc(t("fd_ask_manager"))}</p>`}</section>`;
+  }
+  /** Speaking there, a siren and lights: only what this camera has, each with its way to stop. */
+  function toolsHtml(c: string): string {
+    const cam = CAMS.camera(c)!; if (!cam.tools.length || F.at || cam.at.state === "offline") return "";
+    const line = (k: CmTool): string => { const u = Q.used(c, k), mine = u && (k !== "talk" || u.who === me()), w = TOOL[k]; return `${u ? `<p role="status">${esc(k === "talk" ? (mine ? t("cv_t_talking") : t("cv_t_busy", { name: NAME[u.who] ?? "" })) : t(w.on, { time: clock(u.until) }))}</p>` : ""}${!u ? btn(`tool:${k}`, w.go) : mine ? btn(`quiet:${k}`, w.off, true) : ""}`; };
+    return `<section class="card" aria-labelledby="c_t"><h3 id="c_t">${esc(t("cv_t_title"))}</h3>${F.where === "silent" ? noticeHtml(t, { level: "info", text: F.msg }) : error("tool", "c_t")}<div class="cv-tools">${cam.tools.map(line).join("")}</div></section>`;
+  }
+  const TOOL = { talk: { go: "cv_t_talk", on: "cv_t_talking", off: "cv_t_talk_off" }, siren: { go: "cv_t_siren", on: "cv_t_siren_on", off: "cv_t_siren_off" }, light: { go: "cv_t_light", on: "cv_t_light_on", off: "cv_t_light_off" } } as const;
+  function useTool(k: CmTool): void {
+    const r = Q.use(S.camera, k, me()); if (r.ok) return;
+    if (r.why === "silent" && !(h.here?.() ?? false)) tell("silent", "cv_t_silent", "fd_ask_manager"); else if (r.why === "in_use") F.moved = ""; else tell("tool", "ga_p_not_done", "fd_ask_manager");
+  }
+  const MOVE = { left: "cv_left", right: "cv_right", up: "cv_up", down: "cv_down", near: "cv_near", far: "cv_far" } as const;
+  const COLOUR = { black: "cv_c_black", blue: "cv_c_blue", green: "cv_c_green", grey: "cv_c_grey", red: "cv_c_red", white: "cv_c_white", yellow: "cv_c_yellow" } as const;
+  const found = (s: CwSeen, extra = ""): string => `<div class="cv-hit"><button type="button" class="cv-tile" data-act="show:${s.id}">${camPictureHtml(L, picture(s.camera, s.from + 5))}</button><div><strong>${esc(cvWhat(L, s.kind))}</strong><span class="sub">${facts(camName(s.camera), when(s.from), s.colour ? t(COLOUR[s.colour as keyof typeof COLOUR]) : "")}</span>${extra}${btn(`next:${s.id}`, "cv_next")}</div></div>`;
+  function findView(): string {
+    const open = Q.matches.filter((m) => m.state === "check"), more = F.next ? Q.next(F.next, me()) : [], first = Q.seen.find((s) => s.id === F.next);
+    return `<h2>${esc(t("cv_find"))}</h2>${open.map((m) => { const p = Q.plates.find((x) => x.id === m.list)!, s = Q.seen.find((x) => x.camera === m.camera && x.from === m.t)!; return `${alertNoteHtml(t, { word: "please_check", text: t("cv_match", { why: p.note }), how: `${camName(m.camera)} · ${when(m.t)}` })}<div class="card">${s ? `<figure class="cv-mid">${camPictureHtml(L, picture(s.camera, s.from + 5))}</figure>` : ""}<div class="acts">${btn(`match:yes:${m.id}`, "cv_match_yes")}${btn(`match:no:${m.id}`, "cv_match_no")}</div></div>`; }).join("")}
+      <section class="card" aria-labelledby="c_f"><h3 id="c_f">${esc(t("cv_what_seen"))}</h3><div class="two">${choose("cKind", "kind", "cv_kind", F.kind, CCTV_RULES.seen_kinds.map((k) => [k, cvWhat(L, k)] as const))}${choose("cCol", "colour", "cv_colour", F.colour, [["", t("cv_any")], ...Object.entries(COLOUR).map(([k, w]) => [k, t(w)] as const)])}${choose("cDays", "days", "cv_when", F.days, [["1", t("cv_day1")], ["7", t("cv_day7")], ["30", t("cv_day30")]], 'data-order="fixed" data-why="time_size"')}</div><div class="acts">${btn("find", "cv_find", true)}</div><p class="sub">${esc(t("cv_find_how"))}</p></section>
+      ${first ? `<section class="card" aria-labelledby="c_n"><h3 id="c_n">${esc(t("cv_next_title"))}</h3>${more.length ? `<p class="sub">${esc(t("cv_next_how"))}</p>${more.map((x) => found(Q.seen.find((s) => s.id === x.id)!)).join("")}` : `<p class="sub">${esc(t("cv_nothing"))}</p>`}</section>` : ""}
+      ${FOUND ? `<section class="card" aria-labelledby="c_r"><h3 id="c_r">${esc(t("cv_found", { n: num(FOUND.length) }))}</h3>${FOUND.length ? FOUND.slice(0, 8).map((s) => found(s)).join("") : `<p class="sub">${esc(t("cv_nothing"))}</p>`}</section>` : ""}
+      ${boss() ? `<section class="card" aria-labelledby="c_p"><h3 id="c_p">${esc(t("cv_plate"))}</h3>${error("plate", "cPlate")}<div class="two">${field("cPlate", "plate", "cv_plate_no", "LK 204 A", F.plate)}${field("cWhy", "why", "cv_plate_why", t("cv_plate_hint"), F.why)}</div><div class="acts">${btn("plate", "cv_plate_go")}</div><p class="sub">${esc(t("cv_plate_how"))}</p>${Q.plates.map((p) => `<div class="row"><div><strong>${esc(p.note)}</strong><span class="sub">${esc(t("cv_until", { date: h.date(p.until * 1000) }))}</span></div></div>`).join("")}</section>` : ""}`;
+  }
+  function proofView(): string {
+    if (!boss()) return `<h2>${esc(t("cv_proof"))}</h2>${noticeHtml(t, { level: "info", text: t("fd_ask_manager") })}`;
+    return `<h2>${esc(t("cv_proof"))}</h2><p class="sub">${esc(t("cv_proof_how"))}</p>${F.link ? noticeHtml(t, { level: "success", text: t("cv_link", { link: F.link }) }) : ""}${!CAMS.locks.length ? `<p>${esc(t("cv_no_proof"))}</p>` : ""}${[...CAMS.locks].reverse().map((l) => { const p = CAMS.packs.find((x) => x.reason === l.reason && x.start === l.start), shares = p ? CAMS.shares.filter((s) => s.pack === p.id && !s.stopped && now() < s.until) : [];
+      return `<section class="card" aria-labelledby="k_${l.id}"><h3 id="k_${l.id}">${esc(l.reason)}</h3><p class="sub">${facts(l.cameras.map(camName).join(", "), `${when(l.start)} – ${clock(l.end)}`, t("cv_by", { name: NAME[l.by] ?? "" }))}</p><p class="sub">${esc(t("cv_kept_until", { date: h.date(l.until * 1000) }))}</p>
+        ${!p ? `${error(`pack:${l.id}`, `k_${l.id}`)}<div class="acts">${btn(`pack:${l.id}`, "cv_pack", true)}</div>` : `<p>${icon("ui-check")} ${esc(t(CAMS.genuine(p) ? "cv_genuine" : "cv_changed"))}</p><p class="sub">${esc(t("cv_blurred_out"))}</p>${p.missing.map((m) => `<p>${esc(t("cv_gap", { from: clock(m.from), to: clock(m.to) }))}</p>`).join("")}${p.hands.map((h) => `<p class="sub">${facts(t("cv_handed", { name: h.to }), when(h.t))}</p>`).join("")}${shares.map((s) => `<div class="row"><div><strong>${esc(s.viewer)}</strong><span class="sub">${esc(t("cv_link_until", { time: when(s.until) }))}</span></div>${btn(`unshare:${s.id}`, "cv_unshare")}</div>`).join("")}
+          ${F.ask === p.id ? `${error("viewer", "cViewer")}${field("cViewer", "viewer", "cv_viewer", "Kofi Mensah", F.viewer)}<div class="acts">${btn(`share:${p.id}`, "cv_share", true)}${btn("ask:", "cancel")}</div>` : `<div class="acts">${btn(`ask:${p.id}`, "cv_share")}</div>`}`}</section>`; }).join("")}`;
+  }
+  function siteView(): string {
+    const s = CAMS.site(F.site)!, mode = CAMS.mode(s.id), T = now(), looks = CAMS.audit(me(), T - 24 * H, T + 1), asks = CAMS.requests.filter((r) => r.site === s.id);
+    return `<h2>${esc(s.name)}</h2>${sitePick()}<section class="card" aria-labelledby="c_o"><h3 id="c_o">${esc(t("cv_mode"))}</h3><p class="sub">${esc(t("cv_mode_how"))}</p><div class="acts" role="group" data-order="fixed" data-why="most_used">${(["open", "closed", "away"] as const).map((m) => `<button class="secondary" aria-pressed="${mode === m}" data-act="mode:${m}">${esc(t(MODE[m]))}</button>`).join("")}</div></section>
+      <section class="card" aria-labelledby="c_d"><h3 id="c_d">${esc(t("cv_recorder"))}</h3>${CAMS.recorders.filter((r) => r.site === s.id).map((r) => { const f = CAMS.forecast(r.id); return `<p>${facts(t(CAMS.quiet(r.id) ? "cv_rec_quiet" : "cv_rec_ok"), t("cv_disk", { n: num(Math.round((r.used * 100) / r.disk)) }), f.days === null ? "" : t("cv_fits", { n: num(f.days) }))}</p>`; }).join("")}<p class="sub">${esc(t("cv_keeps", { n: num(CAMS.keepDays(s.id)) }))}</p></section>
+      ${asks.length ? `<section class="card" aria-labelledby="c_q"><h3 id="c_q">${esc(t("cv_asks"))}</h3>${asks.map((r) => `<div class="row"><div><strong>${esc(t(r.kind === "see" ? "cv_ask_see" : "cv_ask_remove"))}</strong><span class="sub">${facts(r.cameras.map(camName).join(", "), `${when(r.start)} – ${clock(r.end)}`)}</span><span>${esc(r.state === "asked" ? t("cv_answer_by", { date: h.date(r.due * 1000) }) : r.answer)}</span></div>${r.state === "asked" && boss() && F.ask !== r.id ? btn(`ask:${r.id}`, "cv_answer") : ""}</div>${F.ask === r.id ? `${error("words", "cWords")}${field("cWords", "words", "cv_answer_words", t("cv_answer_hint"), F.words)}<div class="acts">${btn("answer:yes", "cv_say_yes", true)}${btn("answer:no", "cv_say_no")}${btn("ask:", "cancel")}</div>` : ""}`).join("")}</section>` : ""}
+      ${looks ? `<section class="card" aria-labelledby="c_l"><h3 id="c_l">${esc(t("cv_looks"))}</h3>${looks.filter((x) => x.what === "looked" || x.what === "refused").slice(-6).reverse().map((x) => { const id = (x.ref.split(":")[0] === "find" ? "" : x.ref.split(":")[x.ref.startsWith("follow") ? 1 : 0]) ?? ""; return `<div class="row"><div><strong>${esc(NAME[x.by ?? ""] ?? "")}</strong><span class="sub">${facts(clock(x.t), CAMS.camera(id) ? camName(id) : t("cv_find"), x.what === "refused" ? t("cv_refused") : "")}</span></div></div>`; }).join("") || `<p class="sub">${esc(t("ga_none"))}</p>`}</section>` : ""}<div class="acts">${outHtml()}</div>`;
+  }
+
+  const tell = (at: string, word: string, how: string): void => { F.where = at; F.msg = t(word); F.how = t(how); };
+  /** Why something was not done, said beside the box it is about. */
+  function no(where: string, r: CmRes): void {
+    const w: Record<string, readonly [string, string]> = { reason_missing: ["ga_need_reason", "ga_need_how"], name_missing: ["cv_need_name", "ga_need_how"], plate: ["cv_need_plate", "ga_need_how"], already: ["cv_plate_there", "cv_plate_there_how"], nothing_recorded: ["cv_no_video", "cv_no_video_how"], video_changed: ["cv_changed", "fd_ask_manager"] };
+    const [word, how] = w[r.why ?? ""] ?? ["ga_p_not_done", "fd_ask_manager"]; tell(where, word, how);
+  }
+  function alertAct(a: string): boolean {
+    const r = alertRead(a); if (!r) return false;
+    if (r.what === "done") OPEN = { id: r.id, what: "outcome", text: "", missing: false };
+    else if (r.what === "pass") OPEN = { id: r.id, what: "pass", text: "", missing: false };
+    else if (r.what === "shut") OPEN = null;
+    else if (r.what === "save") { const w = N.step(r.id, "done", me(), { text: OPEN?.text ?? "", ...(OPEN?.outcome ? { outcome: OPEN.outcome } : {}) }); if (w === "note_missing") OPEN = { ...OPEN!, missing: true }; else { OPEN = null; if (w) { F.done = ""; tell("alert", "ga_p_not_done", "fd_ask_manager"); } } }
+    else if (r.what === "to") { N.step(r.id, "pass", me(), { to: r.to }); OPEN = null; }
+    else N.step(r.id, r.what as AlertDo, me());
+    return true;
+  }
+  /** Opening a camera is a look, and every look is written down, live and earlier alike. */
+  function look(id: string, at = 0): void { const r = CAMS.look(me(), id, at ? "recorded" : "live"); clear(); if (r.ok) { S.view = "camera"; S.camera = id; F.at = at; F.site = CAMS.camera(id)!.site; } else no("camera", r); }
+  const linkCode = (): string => shaHex(crypto.getRandomValues(new Uint8Array(32)) as Uint8Array).slice(0, 24);
+  function load(w: CamDeskWorks): void { CAMS = w.cams; A = w.alarms; Q = w.watch; N = w.answers; SCENE = w.scene; clear(); FOUND = null; F.at = 0; F.done = ""; F.colour = ""; F.kind = "vehicle"; F.days = "1"; F.site = w.site; }
+  /** What the live part of the screen says: a screen draws again only when that changes, so nobody loses a box they are typing in. */
+const live = (): string => JSON.stringify([N.open(null, h.here?.() ?? false).map((a) => { const s = N.state(a.id)!; return [a.id, s.state, s.call, s.again, a.times, Math.floor((now() - a.t) / 60)]; }), CAMS.cameras.map((c) => [c.at.state, ...c.tools.map((k) => !!Q.used(c.id, k))]), Object.keys(A.evacuating).filter((k) => A.evacuating[k]), Math.floor(now() / 60)]);
+  /** Do what a button says; true when it was one of the desk's. */
+  function act(a: string): boolean {
+    const [k = "", v = "", x = ""] = a.split(":");
+    F.done = ""; F.msg = ""; F.how = ""; F.where = "";
+    if (alertAct(a)) return true;
+    if (k === "view") { clear(); S.view = v; S.camera = ""; F.at = 0; }
+    else if (k === "was" && OPEN) OPEN = { ...OPEN, what: "done", outcome: v as CnOutcome };
+    else if (k === "camera") look(v);
+    else if (k === "alarm") { const al = A.alarms.find((q) => q.id === v); if (al?.camera) { N.step(v, "seen", me()); look(al.camera); } }
+    else if (k === "show") { const s = Q.seen.find((q) => q.id === v); if (s) look(s.camera, s.from + 5); }
+    else if (k === "live") F.at = 0;
+    else if (k === "ask") { const at = F.at; clear(); F.at = at; F.ask = v; }
+    else if (k === "move") { const r = Q.move(S.camera, me(), N.open(null, h.here?.() ?? false).some((q) => q.camera === S.camera)); F.moved = r.ok ? v : ""; }
+    else if (k === "tool") { const id = S.camera; if (v === "talk" && h.microphone) void h.microphone().then((ok) => { if (S.camera === id) { if (ok) useTool("talk"); else tell("tool", "cv_t_mic", "fd_ask_manager"); h.redraw?.(); } }); else useTool(v as CmTool); }
+    else if (k === "quiet") Q.off(S.camera, v as CmTool, me());
+    else if (k === "panic") { const site = F.site; A.panic(site, me()); clear(); S.view = "now"; F.done = t("cv_p_on"); }
+    else if (k === "keep") { const at = F.at || now(), r = CAMS.lock({ cameras: [S.camera], start: at - 300, end: Math.min(at + 300, now()), days: 90, reason: F.reason }, me()); if (r.ok) { const was = F.at; clear(); F.at = was; F.done = t("cv_kept"); } else no("reason", r); }
+    else if (k === "find") { FOUND = Q.find({ kind: F.kind, ...(F.colour ? { colour: F.colour } : {}), from: now() - Number(F.days) * 24 * H, until: now() + 1 }, me()); F.next = ""; }
+    else if (k === "next") { F.next = v; FOUND = null; }
+    else if (k === "match") Q.settle(x, v === "yes", me());
+    else if (k === "plate") { const r = Q.lookOut({ plate: F.plate, note: F.why, until: now() + 30 * 24 * H }, me()); if (r.ok) { clear(); F.done = t("cv_plate_done"); } else no("plate", r); }
+    else if (k === "pack") { const l = CAMS.locks.find((q) => q.id === v)!, r = CAMS.pack({ cameras: l.cameras, start: l.start, end: l.end, reason: l.reason }, me()); if (r.ok) F.done = t("cv_packed"); else no(`pack:${v}`, r); }
+    else if (k === "share") { const c = linkCode(), r = CAMS.share(v, F.viewer, 72, c, me()); if (r.ok) { clear(); F.link = `share.lynkomni.com/cctv#${c}`; } else no("viewer", r); }
+    else if (k === "unshare") CAMS.stopShare(v, me());
+    else if (k === "site") { clear(); F.site = v; S.view = "site"; }
+    else if (k === "mode") CAMS.setMode(F.site, v as "open" | "closed" | "away", me());
+    else if (k === "answer") { const r = CAMS.answer(F.ask, v === "yes", F.words, me()); if (r.ok) clear(); else no("words", r); }
+    else if (k === "out") { A.evacuate(F.site, me()); F.ask = ""; }
+    else if (k === "clear") A.allClear(F.site, me());
+    else return false;
+    return true;
+  }
+  /** A box typed in or a choice made; true when the screen must be drawn again. */
+  function input(f: string, v: string): boolean {
+    if (f === "at") { F.at = now() - Number(v) < 90 ? 0 : Number(v); return true; }
+    if (f === "al_text" && OPEN) OPEN.text = v; else if (f === "reason" || f === "viewer" || f === "words" || f === "plate" || f === "why") F[f] = v;
+    else if (f === "site" || f === "colour" || f === "days") { F[f] = v; return f === "site"; } else if (f === "kind") F.kind = v as CaSeen;
+    return false;
+  }
+  const view = (v: string): string => { const done = F.done ? noticeHtml(t, { level: "success", text: F.done }) : ""; return done + (v === "camera" ? cameraView() : v === "now" ? nowView() : v === "cameras" ? camerasView() : v === "find" ? findView() : v === "proof" ? proofView() : siteView()); };
+  return { F, load, live, act, input, view, look, clear, alertsHtml, outHtml, picture, camName, siteName, boss, btn, field, error, facts, choose, tell, no, forget: (): void => { clear(); FOUND = null; F.done = ""; F.at = 0; } };
+}

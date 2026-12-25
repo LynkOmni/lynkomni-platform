@@ -220,6 +220,19 @@
    "tour"
   ]
  },
+ "tools": {
+  "rule": "A camera with a speaker, a siren or lights is used from the alarm or the camera's own page, by a person who may see it live. Each one stops by itself. While the site is open only a manager or the owner sounds a siren. While a silent alarm is open on a site nothing there makes a sound or a light, so nobody there learns that help was called. Every use is written down.",
+  "kinds": [
+   "talk",
+   "siren",
+   "light"
+  ],
+  "stops_s": {
+   "talk": 60,
+   "siren": 180,
+   "light": 900
+  }
+ },
  "sales": {
   "window_s": 20,
   "kinds": [
@@ -266,6 +279,8 @@
   "list_changed",
   "faces_set",
   "evacuation",
-  "evacuation_ended"
+  "evacuation_ended",
+  "tool_on",
+  "tool_off"
  ]
 }

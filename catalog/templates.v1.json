@@ -542,6 +542,7 @@
   "gate-desk": "device",
   "gate-control": "device",
   "cctv-room": "device",
+  "cctv-phone": "device",
   "gate-sign": "device",
   "cctv-wall": "device",
   "motion-map": "device",

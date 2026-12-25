@@ -4,7 +4,7 @@
 import { CCTV_RULES } from "./cctv.generated.js";
 import { cvInside } from "./cctv.js";
 import type { CvPoint } from "./cctv.js";
-import { cmNo, cmOk } from "./camlive.js";
+import { cmNo, type CmTool, cmOk } from "./camlive.js";
 import type { CmRes } from "./camlive.js";
 import type { CaSeen, LiveCameraAlarms } from "./camalarmlive.js";
 import { gtPlateCode, gtPlateNear } from "./gate.js";
@@ -65,6 +65,24 @@ export class LiveCameraWatch {
   move(camera: string, by: string, forAlarm = false): CmRes & { who?: string } {
     const c = this.a.c, cam = c.camera(camera), t = c.now(); if (!cam?.ptz) return cmNo("cannot_move"); if (!c.has("ptz")) return cmNo("higher_plan"); const rank = by === "tour" ? "tour" as const : !c.may(by, "operate") || !c.can(by, camera, "live") ? null : forAlarm && this.a.list(cam.site).some((x) => x.camera === camera) ? "alarm" as const : c.may(by, "manage") ? "manager" as const : "operator" as const; if (!rank) return cmNo("not_allowed");
     const m = this.moving[camera], O = CCTV_RULES.ptz.order; if (m && m.who !== by && t - m.t < CCTV_RULES.ptz.hold_s && O.indexOf(rank) >= O.indexOf(m.rank)) return { ok: false, why: "in_use", who: m.who }; this.moving[camera] = { who: by, rank, t }; return { ok: true };
+  }
+
+  // ---- speaking through a camera, its siren and its lights
+  private using: { camera: string; tool: CmTool; who: string; until: number }[] = [];
+  /** Who uses it now, and until when; null when nobody does or its time is over. */
+  used(camera: string, tool: CmTool): { who: string; until: number } | null { const u = this.using.find((x) => x.camera === camera && x.tool === tool); return u && u.until > this.a.c.now() ? { who: u.who, until: u.until } : null; }
+  /** Nothing on a site with an open silent alarm makes a sound or a light. A siren in an open shop is a manager's or the owner's. One
+   *  person speaks at a time. Each stops by itself. */
+  use(camera: string, tool: CmTool, by: string): CmRes & { who?: string } {
+    const c = this.a.c, cam = c.camera(camera); if (!cam || !cam.tools.includes(tool)) return cmNo("cannot"); if (!c.may(by, "operate") || !c.can(by, camera, "live")) return cmNo("not_allowed"); if (cam.at.state === "offline") return cmNo("offline");
+    if (this.a.alarms.some((x) => x.site === cam.site && x.quiet && !x.done)) return cmNo("silent"); if (tool === "siren" && c.mode(cam.site) === "open" && !c.may(by, "manage")) return cmNo("needs_manager");
+    const u = this.used(camera, tool); if (tool === "talk" && u && u.who !== by) return { ok: false, why: "in_use", who: u.who };
+    this.using = [...this.using.filter((x) => !(x.camera === camera && x.tool === tool)), { camera, tool, who: by, until: c.now() + CCTV_RULES.tools.stops_s[tool] }]; c.note("tool_on", by, `${camera}:${tool}`); return { ok: true };
+  }
+  /** Anybody who may use it stops it; only the speaker or a manager stops somebody speaking. */
+  off(camera: string, tool: CmTool, by: string): CmRes {
+    const c = this.a.c, u = this.used(camera, tool); if (!u) return { ok: true }; if (!c.may(by, "operate") || !c.can(by, camera, "live") || (tool === "talk" && u.who !== by && !c.may(by, "manage"))) return cmNo("not_allowed");
+    this.using = this.using.filter((x) => !(x.camera === camera && x.tool === tool)); c.note("tool_off", by, `${camera}:${tool}`); return { ok: true };
   }
 
   // ---- a wall of screens

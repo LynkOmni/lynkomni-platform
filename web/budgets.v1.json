@@ -371,6 +371,12 @@
    "file_kb": 1950,
    "file_kb_reason": "Set on 25 December 2026 (build section 9, lane M5): the LynkCCTV video wall carries the shared device parts, LIVE ALERTS, the LynkCCTV engines and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
+  "cctv-phone": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 2075,
+   "file_kb_reason": "Set on 25 December 2026 (build section 9, lane M5): LynkCCTV on a phone carries the shared device parts, LIVE ALERTS and the shared camera desk with its engines and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "cctv-room": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",

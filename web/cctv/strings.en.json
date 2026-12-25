@@ -149,5 +149,21 @@
  "cv_w_exit": "Way out: {name}",
  "cv_w_person": "A person walks into the yard",
  "cv_w_cut": "A camera loses its line",
- "cv_w_back": "The camera works again"
+ "cv_w_back": "The camera works again",
+ "cv_t_title": "Act from here",
+ "cv_t_talk": "Speak there",
+ "cv_t_talking": "You are speaking. People near the camera hear you.",
+ "cv_t_talk_off": "Stop speaking",
+ "cv_t_busy": "{name} is speaking now.",
+ "cv_t_siren": "Sound the siren",
+ "cv_t_siren_on": "The siren sounds until {time}.",
+ "cv_t_siren_off": "Stop the siren",
+ "cv_t_light": "Switch the lights on",
+ "cv_t_light_on": "The lights are on until {time}.",
+ "cv_t_light_off": "Switch the lights off",
+ "cv_t_silent": "Somebody there is being forced. Nothing sounds there, so nobody learns that help was called.",
+ "cv_t_mic": "This device may not use its microphone.",
+ "cv_p_press": "Panic button",
+ "cv_p_how": "Press it when you are in danger. The people who answer are called at once.",
+ "cv_p_on": "Help is called. Go to a safe place if you can."
 }

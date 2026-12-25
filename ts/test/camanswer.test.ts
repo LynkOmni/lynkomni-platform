@@ -4,6 +4,7 @@ import test from "node:test";
 import { LiveCameraAlarms } from "../src/camalarmlive.js";
 import { LiveCameraAnswers, cnWord } from "../src/camanswer.js";
 import { LiveCameras } from "../src/camlive.js";
+import { LiveCameraWatch } from "../src/camwatchlive.js";
 
 function site() {
   let t = 1_000_000; const c = new LiveCameras([{ id: "o", role: "owner" }, { id: "m", role: "manager" }, { id: "g", role: "guard" }, { id: "h", role: "guard" }, { id: "x", role: "cashier" }], "k", () => t), s = c.addSite({ name: "Shop" }, "o").id!, cam = c.addCamera({ site: s, name: "Yard", place: "public", kbps: 1000 }, "o").id!;
@@ -23,4 +24,13 @@ test("a silent alarm never shows on the site it came from, never calls who raise
 });
 test("a camera that needs care waits its turn behind people", () => {
   const w = site(); w.a.camera(w.cam, "offline"); w.a.panic(w.s, "x"); assert.deepEqual(w.n.open(w.s).map(cnWord), ["urgent", "take_care"]); assert.equal(w.n.state("nobody"), null);
+});
+test("a siren in an open shop is a manager's, everything stops by itself, and nothing sounds while a silent alarm is open", () => {
+  let t = 1_000_000; const c = new LiveCameras([{ id: "o", role: "owner" }, { id: "g", role: "guard" }, { id: "h", role: "guard" }, { id: "x", role: "cashier" }], "k", () => t, "Pro"), s = c.addSite({ name: "Shop" }, "o").id!;
+  const cam = c.addCamera({ site: s, name: "Yard", place: "public", kbps: 1000, tools: ["talk", "siren"] }, "o").id!, a = new LiveCameraAlarms(c), q = new LiveCameraWatch(a, "k"); for (const who of ["g", "h"]) c.give({ who, live: true, recorded: false, export: false }, "o"); c.setMode(s, "open", "o");
+  assert.equal(q.use(cam, "light", "o").why, "cannot"); assert.equal(q.use(cam, "talk", "x").why, "not_allowed"); assert.equal(q.use(cam, "siren", "g").why, "needs_manager"); assert.equal(q.use(cam, "siren", "o").ok, true);
+  assert.deepEqual(q.used(cam, "siren"), { who: "o", until: 1_000_180 }); t += 180; assert.equal(q.used(cam, "siren"), null);                 // 3 minutes, then it stops
+  assert.equal(q.use(cam, "talk", "g").ok, true); assert.deepEqual(q.use(cam, "talk", "h"), { ok: false, why: "in_use", who: "g" }); assert.equal(q.off(cam, "talk", "h").why, "not_allowed"); assert.equal(q.off(cam, "talk", "g").ok, true); assert.equal(q.use(cam, "talk", "h").ok, true);
+  c.setMode(s, "away", "o"); assert.equal(q.use(cam, "siren", "g").ok, true); a.duress(s, "h"); assert.equal(q.use(cam, "siren", "g").why, "silent"); assert.equal(q.use(cam, "talk", "g").why, "silent");
+  assert.equal(c.log.filter((l) => l.what === "tool_on").length, 4);
 });
