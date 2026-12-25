@@ -48,6 +48,7 @@
    "scopes": [
     "catalog.read",
     "catalog.write",
+    "orders.read",
     "orders.write",
     "sales.read",
     "shifts.read",

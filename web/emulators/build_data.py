@@ -183,7 +183,7 @@ def market_words(emulator, texts):
     named, desk = imported_literals(emulator), set()
     with open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8") as f:
         if "ts/src/deskdemo.js" in f.read():                      # reached through the page's later part (ts/src/later.ts)
-            for m in ("marketdesk.ts", "deskdemo.ts"):
+            for m in ("marketdesk.ts", "deskdemo.ts", "outsideview.ts"):
                 with open(os.path.join(ROOT, "ts", "src", m), encoding="utf-8") as g:
                     desk |= set(re.findall(r"[\"'`](mkd?_[a-z0-9_]+)[\"'`]", g.read()))
     buyer = "marketview" in imported_modules(emulator)

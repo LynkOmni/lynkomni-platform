@@ -298,7 +298,7 @@ type JobsAPI struct {
 func apis(c *Client) Apis {
 	r := func(api, name, ways string) Records { return Records{c, api, name, ways} }
 	return Apis{
-		Pos:        PosAPI{Catalog: r("pos", "catalog", "lgmc"), Orders: r("pos", "orders", "mc"), Sales: r("pos", "sales", "lg"), Shifts: r("pos", "shifts", "lg")},
+		Pos:        PosAPI{Catalog: r("pos", "catalog", "lgmc"), Orders: r("pos", "orders", "lgmc"), Sales: r("pos", "sales", "lg"), Shifts: r("pos", "shifts", "lg")},
 		Accounting: AccountingAPI{Books: r("accounting", "books", "lg"), Journal: r("accounting", "journal", "m"), Reports: r("accounting", "reports", "r")},
 		Invoicing:  InvoicingAPI{Invoices: r("invoicing", "invoices", "lgm"), CreditNotes: r("invoicing", "credit_notes", "m")},
 		Crm:        CrmAPI{Contacts: r("crm", "contacts", "lgmc"), PartnersRegistrations: r("crm", "partners.registrations", "mc"), PartnersUpdates: r("crm", "partners.updates", "lg"), Tasks: r("crm", "tasks", "mc")},
@@ -397,6 +397,18 @@ type StorefrontOrdersLines struct {
 	QuantityThousandths int64  `json:"quantity_thousandths"`
 	PriceMinor          int64  `json:"price_minor"`
 }
+type PosOrdersLinesNew struct {
+	Product             string `json:"product"`
+	QuantityThousandths int64  `json:"quantity_thousandths"`
+	UnitMinor           int64  `json:"unit_minor"`
+}
+type PosOrdersLines struct {
+	Product             string `json:"product"`
+	Name                string `json:"name"`
+	QuantityThousandths int64  `json:"quantity_thousandths"`
+	UnitMinor           int64  `json:"unit_minor"`
+	TotalMinor          int64  `json:"total_minor"`
+}
 type QueueWaitsSections struct {
 	Section            string `json:"section"`
 	Waiting            int64  `json:"waiting"`
@@ -449,6 +461,22 @@ type PosShifts struct {
 	FloatMinor    *int64 `json:"float_minor,omitempty"`
 	CountedMinor  *int64 `json:"counted_minor,omitempty"`
 	ExpectedMinor *int64 `json:"expected_minor,omitempty"`
+}
+type PosOrders struct {
+	Id         string           `json:"id"`
+	Channel    string           `json:"channel"`
+	Number     string           `json:"number"`
+	State      string           `json:"state"`
+	Way        string           `json:"way"`
+	Paid       string           `json:"paid"`
+	TotalMinor int64            `json:"total_minor"`
+	Currency   string           `json:"currency"`
+	Reason     *string          `json:"reason,omitempty"`
+	AnswerBy   *int64           `json:"answer_by,omitempty"`
+	Sale       *string          `json:"sale,omitempty"`
+	MadeAt     int64            `json:"made_at"`
+	ChangedAt  int64            `json:"changed_at"`
+	Lines      []PosOrdersLines `json:"lines"`
 }
 type StockStock struct {
 	Id                  string `json:"id"`
@@ -929,6 +957,13 @@ type PosCatalogNew struct {
 	Sku         *string `json:"sku,omitempty"`
 	TracksStock *bool   `json:"tracks_stock,omitempty"`
 }
+type PosOrdersNew struct {
+	Channel string              `json:"channel"`
+	Number  string              `json:"number"`
+	Way     string              `json:"way"`
+	Paid    string              `json:"paid"`
+	Lines   []PosOrdersLinesNew `json:"lines"`
+}
 type StockHoldsNew struct {
 	Product             string `json:"product"`
 	QuantityThousandths int64  `json:"quantity_thousandths"`
@@ -1014,6 +1049,9 @@ type PosCatalogChange struct {
 	Barcode     *string `json:"barcode,omitempty"`
 	Sku         *string `json:"sku,omitempty"`
 	TracksStock *bool   `json:"tracks_stock,omitempty"`
+}
+type PosOrdersChange struct {
+	State string `json:"state"`
 }
 type StockHoldsChange struct {
 	State string `json:"state"`

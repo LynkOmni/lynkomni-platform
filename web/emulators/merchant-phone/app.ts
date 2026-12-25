@@ -24,7 +24,7 @@ import { tokens } from "../../../ts/src/tokens.js";
 import { palette } from "../../../ts/src/branding.js";
 import { emailFieldHtml } from "../../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
-import { Cart, PosError, change, formatMoney, paymentPayload, paymentState, qtyText, quickCash, salePayload, uuid7 } from "../../../ts/src/pos.js";
+import { Cart, PosError, change, formatMoney, lineTotal, paymentPayload, paymentState, qtyText, quickCash, salePayload, uuid7 } from "../../../ts/src/pos.js";
 import type { PaymentMethod, PaymentPayload, PaymentStatus, Product, SalePayload, UserState } from "../../../ts/src/pos.js";
 import { adjust, afterSale, canChangeSettings, canSeeProfit, counted, daySummary, homeBlocks, insight, maySync, mode, pending, stockAlerts, stockState } from "../../../ts/src/merchant.js";
 import type { DaySale, Levels, Link, Role, StockItem } from "../../../ts/src/merchant.js";
@@ -98,6 +98,7 @@ import type { WorkView } from "../../../ts/src/workview.js";
 import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 import type { DdLook, DeskDemo } from "../../../ts/src/deskdemo.js";
+import type { OtOrder, OutsideDesk, otSample } from "../../../ts/src/outsideview.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import type { CartDemo, CpLook } from "../../../ts/src/cartdemo.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
@@ -1325,12 +1326,26 @@ function mdDesk(): DeskDemo {
   if (MD?.key !== key) MD = { key, desk: new (late<typeof DeskDemo>("DeskDemo"))(CATALOG.map((p) => ({ name: p.name, price: p.price })), pack().currency, nowS(), t("mk_tell_hint"), () => draw()) };
   return MD.desk;
 }
+/** Orders from other sales channels (ts/src/outsideview.ts): handed over as an ordinary sale on this device. */
+let OTD: { key: string; desk: OutsideDesk } | null = null;
+function otDesk(): OutsideDesk {
+  const key = S.country;
+  if (OTD?.key !== key) OTD = { key, desk: new (late<typeof OutsideDesk>("OutsideDesk"))(late<typeof otSample>("otSample")(CATALOG.map((p) => ({ id: p.id, name: p.name, price: p.price })), nowS()), otSell) };
+  return OTD.desk;
+}
+function otSell(o: OtOrder, total: number): void {
+  S.receiptNo += 1; const cur = pack().currency, sale: SalePayload = { sale_id: newId(), receipt_number_local: `${DEVICE}-${S.receiptNo}`, subtotal: total, discount_total: 0, tax_total: 0, tax_mode: "none", total, currency: cur,
+    lines: o.lines.map((l, i) => ({ line_no: i + 1, product_id: l.product, product_name: l.name, quantity_milli: l.qtyMilli, unit_price: l.price, discount: 0, line_total: otLineOf(l) })) };
+  const p = paymentPayload(newId(), sale.sale_id, o.cash ? "cash" : "credit", total); emit("SaleRecorded", sale); emit("PaymentRecorded", { ...p, currency: cur });
+  S.levels = afterSale(S.levels, sale); S.sales.unshift({ sale, payments: [p], voided: false, at: Date.now(), returned: 0 }); toast(t("saved"));
+}
+const otLineOf = (l: OtOrder["lines"][number]): number => lineTotal(l.qtyMilli, l.price, 0);
 const mdDecimals = (): number => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2;
 const mdLook = (): DdLook => ({ t, esc, icon: (id) => icon(id, "ic fwd"), lang: locale(), dir: $("#display").dir === "rtl" ? "rtl" : "ltr", money: (n, c) => formatMoney(n, c, locale()), online: online(), now: nowS(), decimals: mdDecimals(),
   num: (n, d = 0) => new Intl.NumberFormat(locale(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), clock: (s) => new Intl.DateTimeFormat(locale(), { timeZone: pack().tz, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(s * 1000) });
 function storefrontOrders(): string {
   if (!lateReady()) { whenLate(() => draw()); return `${sfBar(t("sf_orders"), "view:storefront")}<div class="body">${skeletonHtml("list", t("loading"))}</div>`; }
-  return `${sfBar(t("sf_orders"), "view:storefront")}<div class="body">${mdDesk().html(mdLook())}<p class="sub">${esc(t("code_hint"))}</p></div>`;
+  return `${sfBar(t("sf_orders"), "view:storefront")}<div class="body">${mdDesk().html(mdLook())}<p class="sub">${esc(t("code_hint"))}</p>${mdDesk().desk.tab === "orders" && !mdDesk().desk.open ? `<div class="ms">${otDesk().html({ ...mdLook(), currency: pack().currency })}</div>` : ""}</div>`;
 }
 /** LynkCart for the seller (ts/src/cartdesk.ts), from the page's later part; the answers here are the sandbox's. */
 let CARTD: { key: string; desk: CartDemo } | null = null;
@@ -1350,7 +1365,7 @@ function storefrontHome(): string {
     <div class="card" data-item="side_switch"><p class="sub">${esc(t("sf_side_note"))}</p><button class="ghost inline" data-act="side:internal">${icon("ui-home")}<span>${esc(t("sf_switch_to", { side: t("sf_business") }))}</span></button></div>
     <div class="card" data-item="storefront_plan"><h2>${esc(t("sf_plan"))}</h2><p>${esc(sfPlanLine())}</p></div>
     <ul class="list card"><li data-item="offers"><button class="rowbtn" data-act="view:sflistings">${icon("product-pos", "prod")}<span class="main"><span class="nm">${esc(t("sf_offers"))}</span><span class="sub">${esc(t("sf_n_offers", { n: SF.listings.filter((l) => l.published).length }))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
-      <li data-item="market_orders"><button class="rowbtn" data-act="view:sforders">${icon("ui-cart", "prod")}<span class="main"><span class="nm">${esc(t("sf_orders"))}</span></span>${lateReady() && mdDesk().waiting ? `<span class="ms-n">${esc(mdLook().num(mdDesk().waiting))}</span>` : ""}${icon("ui-chevron-right", "ic fwd")}</button></li>
+      <li data-item="market_orders"><button class="rowbtn" data-act="view:sforders">${icon("ui-cart", "prod")}<span class="main"><span class="nm">${esc(t("sf_orders"))}</span></span>${lateReady() && mdDesk().waiting + otDesk().waiting ? `<span class="ms-n">${esc(mdLook().num(mdDesk().waiting + otDesk().waiting))}</span>` : ""}${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li data-item="cart_desk"><button class="rowbtn" data-act="view:sfcart">${icon("product-checkout", "prod")}<span class="main"><span class="nm">${esc(t("it_pay_links"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li data-item="orders"><button class="rowbtn" data-act="view:sfstock">${icon("product-stock", "prod")}<span class="main"><span class="nm">${esc(t("sf_stock"))}</span><span class="sub">${esc(t("sf_n_orders", { n: SF.orders.length }))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li data-item="payouts"><button class="rowbtn" data-act="view:sfpayouts">${icon("product-mpay", "prod")}<span class="main"><span class="nm">${esc(t("sf_payouts"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
@@ -2205,6 +2220,7 @@ function act(a: string): void {
   if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; if (lateReady()) WV.reset(); draw(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
   if (k === "wk" && lateReady() && WV.act(a)) { draw(); return; }
   if ((k === "cd" || a.startsWith("toggle:cd:")) && lateReady()) { const text = cdDesk().act(a.slice(a.indexOf("cd:") + 3), cdLook()); if (text) { void navigator.clipboard?.writeText(text).catch(() => undefined); toast(t("copied")); } draw(); return; }   // LynkCart for the seller
+  if (k === "ot" && lateReady()) { otDesk().act(a.slice(3), { online: online(), now: nowS() }); draw(); return; }                 // an order from another sales channel
   if ((k === "ms" || a.startsWith("toggle:ms:")) && lateReady()) { mdDesk().act(a.slice(a.indexOf("ms:") + 3), mdLook()); draw(); return; }   // the shop's side of LynkMarket
   if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); return; }   // an office page inside its hub
   if (k === "of" && lateReady() && OV.act(a)) { if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }

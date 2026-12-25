@@ -90,6 +90,33 @@
 | pos:catalog.write:sku |
 | pos:catalog.write:tracks_stock |
 | pos:catalog.write:unit |
+| pos:orders.read lines:name |
+| pos:orders.read lines:product |
+| pos:orders.read lines:quantity_thousandths |
+| pos:orders.read lines:total_minor |
+| pos:orders.read lines:unit_minor |
+| pos:orders.read:answer_by |
+| pos:orders.read:changed_at |
+| pos:orders.read:channel |
+| pos:orders.read:currency |
+| pos:orders.read:id |
+| pos:orders.read:lines |
+| pos:orders.read:made_at |
+| pos:orders.read:number |
+| pos:orders.read:paid |
+| pos:orders.read:reason |
+| pos:orders.read:sale |
+| pos:orders.read:state |
+| pos:orders.read:total_minor |
+| pos:orders.read:way |
+| pos:orders.write lines:product |
+| pos:orders.write lines:quantity_thousandths |
+| pos:orders.write lines:unit_minor |
+| pos:orders.write:channel |
+| pos:orders.write:lines |
+| pos:orders.write:number |
+| pos:orders.write:paid |
+| pos:orders.write:way |
 | projects:time.read:approved |
 | projects:time.read:billable |
 | projects:time.read:billed |
@@ -194,10 +221,13 @@
 | voting:votes.write:choices |
 | voting:votes.write:kind |
 | voting:votes.write:method |
+| OutsideOrderMoved |
+| OutsideOrderPlaced |
 | OwnRecordChanged |
 | ops:apps.read |
 | ops:records.read |
 | ops:records.write |
+| pos:orders.read |
 | stock:holds.read |
 
 ## 2026-12-24

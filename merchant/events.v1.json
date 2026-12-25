@@ -1066,6 +1066,28 @@
    ],
    "note": "A subscription waits for the buyer's instruction, is on or is stopped."
   },
+  "OutsideOrderPlaced": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "order_id",
+    "way",
+    "total",
+    "currency",
+    "lines"
+   ],
+   "note": "An order from another sales channel reached the shop. Never the channel's customer, a contact or an address."
+  },
+  "OutsideOrderMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "order_id",
+    "to",
+    "reason"
+   ],
+   "note": "An order from another sales channel took its next step or ended, with the shop's reason where it gave one."
+  },
   "OwnRecordChanged": {
    "written_by": "cloud",
    "payload": [

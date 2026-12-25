@@ -6,6 +6,7 @@ This API answers in practice today. Real businesses follow when the APIs open.
 |---|---|
 | pos:catalog.read | Reads only |
 | pos:catalog.write | Makes changes |
+| pos:orders.read | Reads only |
 | pos:orders.write | Makes changes |
 | pos:sales.read | Reads only |
 | pos:shifts.read | Reads only |
@@ -20,6 +21,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/pos/catalog/{record} | pos:catalog.read |
 | POST /v1/pos/catalog | pos:catalog.write |
 | PATCH /v1/pos/catalog/{record} | pos:catalog.write |
+| GET /v1/pos/orders | pos:orders.read |
+| GET /v1/pos/orders/{record} | pos:orders.read |
 | POST /v1/pos/orders | pos:orders.write |
 | PATCH /v1/pos/orders/{record} | pos:orders.write |
 | GET /v1/pos/sales | pos:sales.read |
@@ -90,6 +93,53 @@ curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
 | sku | text | Yes |
 | tracks_stock | yesno | Yes |
 
+## pos:orders.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| channel | text | No |
+| number | text | No |
+| state | text | No |
+| way | text | No |
+| paid | text | No |
+| total_minor | money | No |
+| currency | text | No |
+| reason | text | Yes |
+| answer_by | time | Yes |
+| sale | text | Yes |
+| made_at | time | No |
+| changed_at | time | No |
+| lines | list | No |
+
+## pos:orders.read lines
+
+| Field | Type | Optional |
+|---|---|---|
+| product | text | No |
+| name | text | No |
+| quantity_thousandths | whole | No |
+| unit_minor | money | No |
+| total_minor | money | No |
+
+## pos:orders.write
+
+| Field | Type | Optional |
+|---|---|---|
+| channel | text | No |
+| number | text | No |
+| way | text | No |
+| paid | text | No |
+| lines | list | No |
+
+## pos:orders.write lines
+
+| Field | Type | Optional |
+|---|---|---|
+| product | text | No |
+| quantity_thousandths | whole | No |
+| unit_minor | money | No |
+
 ## pos:sales.read
 
 | Field | Type | Optional |
@@ -137,5 +187,7 @@ curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
 | ProductArchived | product_id |
 | ShiftOpened | shift_id |
 | ShiftClosed | shift_id |
+| OutsideOrderPlaced | order_id |
+| OutsideOrderMoved | order_id |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

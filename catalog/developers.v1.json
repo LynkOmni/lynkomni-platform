@@ -229,6 +229,10 @@
    "chat.conversations": {
     "new": "ConversationOpened"
    },
+   "pos.orders": {
+    "new": "OutsideOrderPlaced",
+    "change": "OutsideOrderMoved"
+   },
    "ops.records": {
     "new": "OwnRecordChanged",
     "change": "OwnRecordChanged"
@@ -682,6 +686,18 @@
    "api": "ops",
    "scope": "records.read",
    "record": "record_id"
+  },
+  {
+   "type": "OutsideOrderPlaced",
+   "api": "pos",
+   "scope": "orders.read",
+   "record": "order_id"
+  },
+  {
+   "type": "OutsideOrderMoved",
+   "api": "pos",
+   "scope": "orders.read",
+   "record": "order_id"
   },
   {
    "type": "DocumentSigned",

@@ -94,6 +94,10 @@ def register(p):
     def hold(m, b):
         if b["product"] not in goods.known(m): raise KeyError("there is no such product")
         return goods.hold(m, b["product"], b["quantity_thousandths"], b["order"], next((x["quantity_thousandths"] for x in stock(m, {}) if x["id"] == b["product"]), 0))
+    outside = p.outside_orders
+    def outside_order(o): return {"id": o["id"], "channel": o["channel"], "number": o["ref"], "state": o["step"], "way": o["way"], "paid": o["paid"], "total_minor": o["total_minor"], "currency": o["currency"], "reason": o["why"], "answer_by": o["at"] + MK.ANSWER_S if o["step"] == "placed" else None, "sale": o["sale"], "made_at": o["at"], "changed_at": o["changed"], "lines": o["lines"]}
+    reads("pos:orders.read", lambda m, q: [outside_order(o) for o in outside.of(m) if q.get("state") in (None, o["step"])])
+    writes("pos:orders.write", lambda m, b: outside_order(outside.place(m, b["channel"], b["number"], b["way"], b["paid"], b["lines"])), lambda m, i, b: outside_order(outside.cancel(m, i)))
     reads("stock:holds.read", lambda m, q: goods.holds(m)); writes("stock:holds.write", hold, lambda m, i, b: goods.let_go(m, i))
 
     # ---- LynkInv

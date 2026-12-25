@@ -21,7 +21,7 @@ const RETRY_CODES = ["repeat_running"];
 const NEVER = ["coming_soon", "day_used_up", "agent_day", "rule_day"];
 const SAYS = ["no_connection" => ["LynkOmni could not be reached.", "Check the connection. A change can be put in the outbox and sent later."], "not_whole" => ["Only whole numbers are sent.", "Write money in its smallest unit and quantities in thousandths."], "no_key" => ["There is no key.", "Put the key in LYNKOMNI_KEY."], "bad_notice" => ["This notice was not signed by LynkOmni, or it is too old.", "Refuse it. Check that the secret and the untouched body are used."], "not_this_way" => ["These records cannot be used that way.", "Look at the permission's page in the documentation."], "bad_answer" => ["The answer could not be read.", "Try again. A change is safe to send again."]];
 const APIS = [
-  "pos" => ["catalog" => "lgmc", "orders" => "mc", "sales" => "lg", "shifts" => "lg"],
+  "pos" => ["catalog" => "lgmc", "orders" => "lgmc", "sales" => "lg", "shifts" => "lg"],
   "accounting" => ["books" => "lg", "journal" => "m", "reports" => "r"],
   "invoicing" => ["invoices" => "lgm", "credit_notes" => "m"],
   "crm" => ["contacts" => "lgmc", "partners.registrations" => "mc", "partners.updates" => "lg", "tasks" => "mc"],

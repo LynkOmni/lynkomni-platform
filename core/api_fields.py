@@ -108,7 +108,11 @@ CHAT = {"targets": {k: v["first_reply"] for k, v in _SV["contact_centre"]["targe
         "says": {"empty": "write something first", "placeholder": "a word in brackets is still open", "closed": "the conversation is closed: a new message from the customer opens a new one", "solve_first": "a conversation is solved before it is closed", "note": "say in a note why it moves to another group", "group": "nobody is in that group", "custom": "that status is not one of the business's own, or it does not go with away"}}
 HOLD_S = 15 * 60
 def _hold(place, r, now): e = r["at"] + HOLD_S; return {"state": r["fields"].get("state") or ("released" if now >= e else "held"), "ends_at": e}
-WORKS = {"stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+def _order(place, r, now):
+    f = r["fields"]; name = {x["id"]: x["fields"].get("name") or "" for x in place["records"] if x["kind"] == "pos.catalog"}; end = r["at"] + MK.ANSWER_S; st = f.get("state") or ("lapsed" if now >= end else "placed")
+    lines = [{"product": l["product"], "name": name.get(l["product"], ""), "quantity_thousandths": l["quantity_thousandths"], "unit_minor": l["unit_minor"], "total_minor": round_div(l["quantity_thousandths"] * l["unit_minor"], 1000)} for l in f.get("lines") or []]
+    return {"state": st, "answer_by": end if st == "placed" else None, "lines": lines, "total_minor": sum(l["total_minor"] for l in lines)}
+WORKS = {"pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -129,6 +133,10 @@ def product_says(f):
     code = lambda k, most, least=1, more="": f.get(k) is None or least <= len(f[k]) <= most and all(c.isascii() and (c.isalnum() or c in "-" + more) for c in f[k])
     return "a product has a name of 1 to 120 characters" if not str(f["name"]).strip() or len(f["name"]) > 120 else "a price is nothing or more" if not 0 <= f["price"] <= 10**15 else "a barcode has 4 to 32 letters, digits and dashes" if not code("barcode", 32, 4) else "a sku has 1 to 32 letters, digits, dashes, dots and underscores" if not code("sku", 32, 1, "._") else None
 def _held(place, product, now): return sum(x["fields"]["quantity_thousandths"] for x in place["records"] if x["kind"] == "stock.holds" and x["fields"]["product"] == product and _hold(place, x, now)["state"] == "held")
+ORDER_WAYS = CHOICES["pos:orders.write way"]
+def order_says(channel, ref, lines):
+    """Why an order from another channel cannot be taken, or None. For real and practice alike."""
+    return "a channel and an order number have 1 to 60 characters" if not all(x.strip() and len(x) <= 60 for x in (channel, ref)) else f"an order has 1 to {MK.ORDERS['most_lines']} lines" if not 0 < len(lines) <= MK.ORDERS["most_lines"] else "each line has a quantity above nothing and a price of nothing or more" if any(l["quantity_thousandths"] <= 0 or l["unit_minor"] < 0 for l in lines) else None
 def choices_say(l): return None if all(isinstance(x, str) and x.strip() for x in l) and len(set(l)) == len(l) and len(l) >= 2 else "at least two different choices"
 def refused(place, scope, body, id_=None):
     """What a real service would refuse although every field is right, in its own words, or None: (404 or 422, why)."""
@@ -147,6 +155,12 @@ def refused(place, scope, body, id_=None):
         was = r("pos.catalog", id_)["fields"] if id_ else {}; f = {**was, **{k: v for k, v in body.items() if v is not None}}; why = product_says({**f, "price": f.get("price_minor") or 0})
         if not why and f.get("barcode") and any(x["kind"] == "pos.catalog" and x["id"] != id_ and x["fields"].get("barcode") == f["barcode"] for x in place["records"]): why = "another product has this barcode"
         if why: return 422, why
+    if scope == "pos:orders.write":
+        if id_: return None if _order(place, r("pos.orders", id_), place["records"][-1]["at"])["state"] in ("placed", "cancelled") else (422, "the shop has this order already: ask the shop")
+        why = order_says(body["channel"], body["number"], body["lines"])
+        if why: return 422, why
+        if any(not r("pos.catalog", l["product"]) for l in body["lines"]): return 404, "there is no such product"
+        if any(x["kind"] == "pos.orders" and (x["fields"]["channel"], x["fields"]["number"]) == (body["channel"], body["number"]) for x in place["records"]): return 422, "this channel sent this number already"
     if scope == "stock:holds.write" and id_ is None:
         if not r("pos.catalog", body["product"]): return 404, "there is no such product"
         if body["quantity_thousandths"] <= 0: return 422, "a quantity is a positive whole number of thousandths"

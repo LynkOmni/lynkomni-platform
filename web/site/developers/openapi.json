@@ -614,6 +614,189 @@
    }
   },
   "/v1/pos/orders": {
+   "get": {
+    "operationId": "pos_orders_list",
+    "tags": [
+     "LynkPOS"
+    ],
+    "security": [
+     {
+      "key": [
+       "pos:orders.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "channel": {
+              "type": "string"
+             },
+             "number": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "way": {
+              "type": "string"
+             },
+             "paid": {
+              "type": "string"
+             },
+             "total_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "reason": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "answer_by": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "sale": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "made_at": {
+              "type": "integer"
+             },
+             "changed_at": {
+              "type": "integer"
+             },
+             "lines": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "product": {
+                 "type": "string"
+                },
+                "name": {
+                 "type": "string"
+                },
+                "quantity_thousandths": {
+                 "type": "integer"
+                },
+                "unit_minor": {
+                 "type": "integer"
+                },
+                "total_minor": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "product",
+                "name",
+                "quantity_thousandths",
+                "unit_minor",
+                "total_minor"
+               ]
+              }
+             }
+            },
+            "required": [
+             "id",
+             "channel",
+             "number",
+             "state",
+             "way",
+             "paid",
+             "total_minor",
+             "currency",
+             "reason",
+             "answer_by",
+             "sale",
+             "made_at",
+             "changed_at",
+             "lines"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
    "post": {
     "operationId": "pos_orders_make",
     "tags": [
@@ -660,17 +843,59 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "channel": {
+          "type": "string"
+         },
+         "number": {
+          "type": "string"
+         },
+         "way": {
+          "type": "string",
+          "enum": [
+           "pickup",
+           "delivery"
+          ]
+         },
+         "paid": {
+          "type": "string",
+          "enum": [
+           "elsewhere",
+           "cash"
+          ]
+         },
+         "lines": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "product": {
+             "type": "string"
+            },
+            "quantity_thousandths": {
+             "type": "integer"
+            },
+            "unit_minor": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "product",
+            "quantity_thousandths",
+            "unit_minor"
+           ],
+           "additionalProperties": false
+          }
+         }
+        },
+        "required": [
+         "channel",
+         "number",
+         "way",
+         "paid",
+         "lines"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -693,6 +918,171 @@
    }
   },
   "/v1/pos/orders/{record}": {
+   "get": {
+    "operationId": "pos_orders_get",
+    "tags": [
+     "LynkPOS"
+    ],
+    "security": [
+     {
+      "key": [
+       "pos:orders.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "channel": {
+           "type": "string"
+          },
+          "number": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "way": {
+           "type": "string"
+          },
+          "paid": {
+           "type": "string"
+          },
+          "total_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "answer_by": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "sale": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "made_at": {
+           "type": "integer"
+          },
+          "changed_at": {
+           "type": "integer"
+          },
+          "lines": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "product": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "quantity_thousandths": {
+              "type": "integer"
+             },
+             "unit_minor": {
+              "type": "integer"
+             },
+             "total_minor": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "product",
+             "name",
+             "quantity_thousandths",
+             "unit_minor",
+             "total_minor"
+            ]
+           }
+          }
+         },
+         "required": [
+          "id",
+          "channel",
+          "number",
+          "state",
+          "way",
+          "paid",
+          "total_minor",
+          "currency",
+          "reason",
+          "answer_by",
+          "sale",
+          "made_at",
+          "changed_at",
+          "lines"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
    "patch": {
     "operationId": "pos_orders_change",
     "tags": [
@@ -738,17 +1128,18 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "state": {
+          "type": "string",
+          "enum": [
+           "cancelled"
+          ]
+         }
+        },
+        "required": [
+         "state"
+        ],
+        "additionalProperties": false
        }
       }
      }

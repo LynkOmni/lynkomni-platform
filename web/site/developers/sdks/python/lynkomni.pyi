@@ -44,6 +44,16 @@ class StorefrontOrdersLines(TypedDict):
     name: str
     quantity_thousandths: int
     price_minor: int
+class PosOrdersLinesNew(TypedDict):
+    product: str
+    quantity_thousandths: int
+    unit_minor: int
+class PosOrdersLines(TypedDict):
+    product: str
+    name: str
+    quantity_thousandths: int
+    unit_minor: int
+    total_minor: int
 class QueueWaitsSections(TypedDict):
     section: str
     waiting: int
@@ -91,6 +101,21 @@ class PosShifts(TypedDict):
     float_minor: int | None
     counted_minor: int | None
     expected_minor: int | None
+class PosOrders(TypedDict):
+    id: str
+    channel: str
+    number: str
+    state: str
+    way: str
+    paid: str
+    total_minor: int
+    currency: str
+    reason: str | None
+    answer_by: int | None
+    sale: str | None
+    made_at: int
+    changed_at: int
+    lines: list[PosOrdersLines]
 class StockStock(TypedDict):
     id: str
     quantity_thousandths: int
@@ -507,6 +532,12 @@ class PosCatalogNew(TypedDict):
     barcode: NotRequired[str | None]
     sku: NotRequired[str | None]
     tracks_stock: NotRequired[bool | None]
+class PosOrdersNew(TypedDict):
+    channel: str
+    number: str
+    way: Literal["pickup", "delivery"]
+    paid: Literal["elsewhere", "cash"]
+    lines: list[PosOrdersLinesNew]
 class StockHoldsNew(TypedDict):
     product: str
     quantity_thousandths: int
@@ -578,6 +609,8 @@ class PosCatalogChange(TypedDict):
     barcode: NotRequired[str | None]
     sku: NotRequired[str | None]
     tracks_stock: NotRequired[bool | None]
+class PosOrdersChange(TypedDict):
+    state: str
 class StockHoldsChange(TypedDict):
     state: str
 class DocumentsDocumentsChange(TypedDict):
@@ -595,8 +628,11 @@ class _PosCatalog:
     def make(self, fields: PosCatalogNew, repeat_key: str | None = None) -> PosCatalog: ...
     def change(self, id: str, fields: PosCatalogChange, repeat_key: str | None = None) -> PosCatalog: ...
 class _PosOrders:
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[PosOrders]: ...
+    def each(self, **query: Any) -> Iterator[PosOrders]: ...
+    def get(self, id: str, **query: Any) -> PosOrders: ...
+    def make(self, fields: PosOrdersNew, repeat_key: str | None = None) -> PosOrders: ...
+    def change(self, id: str, fields: PosOrdersChange, repeat_key: str | None = None) -> PosOrders: ...
 class _PosSales:
     def list(self, **query: Any) -> Page[PosSales]: ...
     def each(self, **query: Any) -> Iterator[PosSales]: ...

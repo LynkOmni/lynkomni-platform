@@ -3383,6 +3383,16 @@
     "record": "order_id"
    },
    {
+    "event": "OutsideOrderPlaced",
+    "kind": "market_order",
+    "record": "order_id"
+   },
+   {
+    "event": "OutsideOrderMoved",
+    "kind": "market_order",
+    "record": "order_id"
+   },
+   {
     "event": "MarketRefundDue",
     "kind": "refund",
     "record": "refund_id"
