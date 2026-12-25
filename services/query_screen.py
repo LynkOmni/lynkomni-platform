@@ -5,12 +5,20 @@ Who is asking decides what is in it: a client's person gets the own client's web
 clients, fixes, letters or connected accounts. The platform's role map says who somebody is; this module trusts nothing the device says."""
 import datetime as dt
 import json
+import sqlite3
+import types
 
 from services import query as Q
 from services.query_keep import _today
 
 S = Q.REG["screen"]
 STAFF_ONLY = ("log", "fixes", "said_no", "robots", "ad_results")
+
+
+def nothing_yet(plan, who, team, now):
+    """The screens of a business that has no website yet, in the very shape of any other: worked out on an empty store of its own."""
+    db = sqlite3.connect(":memory:"); q = Q.QueryCloud(types.SimpleNamespace(c=types.SimpleNamespace(store=types.SimpleNamespace(db=db, append=lambda *a: None)), billing=types.SimpleNamespace(tier=lambda o, f: plan)), lambda a: None)
+    q.add_site("x", "https://x.example/"); r = screen(q, "x", who, "owner", "x.example", team, now=now); db.close(); r["kept"]["sites"] = []; r["world"].update(site="", all=[]); return r
 
 
 def _side(shows, clicks, counted): return {"shows": shows, "clicks": clicks, "position_x10": 0, "counted": counted}

@@ -3294,6 +3294,14 @@
   "shown": 5,
   "ticket_s": 3600
  },
+ "door": {
+  "asks_most": 20,
+  "changes_most": 200,
+  "every_s": 60,
+  "rounds": 5,
+  "kept_bytes": 4194304,
+  "answers_kept": 100000
+ },
  "screen": {
   "days": 62,
   "pages": 500,

@@ -202,6 +202,8 @@ class QueryCloud:
         s.logs = QueryLogs(s)
         from services.query_site import QuerySite
         s.site = QuerySite(s)
+        from services.query_door import QueryDoor
+        s.door = QueryDoor(s)
 
     # ---- websites
     def tier(s, owner):
@@ -430,6 +432,10 @@ class QueryCloud:
         gone = sum(s.db.execute(f"delete from {x} where day<?", (day,)).rowcount for x in ("qy_visit", "qy_find", "qy_way")); s.db.commit()
         return gone
 
+    def tidy_all(s, now=None):
+        """Everything that is only kept for a time goes when that time is over; the weekly check calls it."""
+        for x in (s, s.site, s.logs, s.door): x.tidy(now)
+
     # ---- drafts wait for a person
     def draft(s, owner, kind, about, now=None):
         i = s.db.execute("insert into qy_draft(owner, kind, about, made, state) values(?,?,?,?,'draft')", (owner, kind, json.dumps(about, sort_keys=True), _now(now))).lastrowid; s.db.commit()
@@ -463,7 +469,7 @@ class QueryCloud:
         """Everything of a business that leaves."""
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
         for t in ("qy_site", "qy_prove", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
-        s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.asks.forget(owner); s.rivals.forget(owner); s.begin.forget(owner); s.see.forget(owner); s.write.forget(owner); s.logs.forget(owner); s.site.forget(owner); s.db.commit()
+        s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.asks.forget(owner); s.rivals.forget(owner); s.begin.forget(owner); s.see.forget(owner); s.write.forget(owner); s.logs.forget(owner); s.site.forget(owner); s.door.forget(owner); s.db.commit()
 
 
 class QueryAutomations:
@@ -484,6 +490,7 @@ class QueryAutomations:
         n = len(s.q.check.step(now)); return {"visited": n} if n else None
 
     def weekly_check(s, subject, payload, now=None):
+        s.q.tidy_all(now)
         n = 0
         for x in s.q.sites(subject):
             try: s.q.check.start(subject, "owner", x, now); n += 1

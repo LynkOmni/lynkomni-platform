@@ -16,7 +16,7 @@ import { PageWait } from "../../../ts/src/placeholder.js";
 import { QY_PAGES, QueryView } from "../../../ts/src/queryview.js";
 import type { QyPageId } from "../../../ts/src/queryview.js";
 import { wireEmails } from "../../../ts/src/emailfield.js";
-import { qsNew, qsWorld } from "../../../ts/src/querysample.js";
+import { qsNew, qsOther, qsWorld } from "../../../ts/src/querysample.js";
 
 declare const DATA: Build;
 type Body = "phone" | "tablet" | "computer";
@@ -40,7 +40,7 @@ const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`statu
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const W2 = qsWorld(Math.floor(Date.now() / 1000));
 const V = new QueryView({
-  t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, month: (m) => new Intl.DateTimeFormat(C.locale(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1))), chip: (s) => chip(s), land: (x) => { try { return new Intl.DisplayNames([C.locale()], { type: "region" }).of(x) ?? x; } catch { return x; } },
+  open: (site) => { FRESH = false; V.load(site === W2.site ? W2 : qsOther(W2, site)); draw(); }, since: () => Math.floor(Date.now() / 1000), t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, month: (m) => new Intl.DateTimeFormat(C.locale(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1))), chip: (s) => chip(s), land: (x) => { try { return new Intl.DisplayNames([C.locale()], { type: "region" }).of(x) ?? x; } catch { return x; } },
   money: (cents) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD" }).format(cents / 100),   // the sample bakery's figures are in dollars
   day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)),
 }, W2);

@@ -97,7 +97,7 @@ class Check(unittest.TestCase):
         self.assertFalse(self.c.running("m", SITE)); self.assertLessEqual(self.c.report("m", SITE)["last"]["pages"], C.SAME_PATH + 3)
 
     def test_the_week_starts_it_and_the_minute_carries_it_on(self):
-        a = Q.QueryAutomations(self.p, self.q); self.assertEqual(a.weekly_check("m", {}, T), {"waiting": 1})
+        self.q.db.execute("insert into qy_visit(owner, site, day, page, source, device, visits) values('m', ?, '2020-01-01', '/', 'direct', 'phone', 5)", (SITE,)); a = Q.QueryAutomations(self.p, self.q); self.addCleanup(lambda: self.assertEqual(self.q.db.execute("select count(*) from qy_visit").fetchone()[0], 0, "old totals go by themselves")); self.assertEqual(a.weekly_check("m", {}, T), {"waiting": 1})
         for i in range(1, 40): a.crawl("m", {}, T + 60 * i)
         self.assertTrue(self.c.report("m", SITE)["last"])
 

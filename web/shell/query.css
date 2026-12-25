@@ -15,6 +15,8 @@
 .qv-row { display: flex; gap: 12px; align-items: baseline; padding-block: 10px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: anywhere; }
 .qv-list > li:last-child { border-block-end: 0; }
 .qv-main { flex: 1; display: grid; min-inline-size: 0; }
+.qv-at { margin: 6px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.qv-main > .qv-btn { justify-self: start; margin-block-start: 10px; }
 .qv-main span { color: var(--text-secondary); font-size: 14px; }
 .qv-row strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .qv code { direction: ltr; unicode-bidi: isolate; font-size: 13px; color: var(--text-secondary); overflow-wrap: anywhere; }
