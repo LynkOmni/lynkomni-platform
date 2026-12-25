@@ -1209,6 +1209,180 @@
    ],
    "working": "no VAT number is given",
    "set": "sixth"
+  },
+  {
+   "id": "pula",
+   "question": "How many RWF does the customer pay in all?",
+   "docs": [
+    {
+     "name": "Rates today",
+     "text": "Botswana pula: buying 98 RWF, selling 106 RWF."
+    },
+    {
+     "name": "Counter",
+     "text": "The customer wants 2,000 pula and pays in RWF by card. Paying by card costs 1 percent of the RWF amount on top."
+    }
+   ],
+   "expect": [
+    "214120"
+   ],
+   "working": "selling: 2,000 x 106 = 212,000, plus 2,120",
+   "set": "seventh"
+  },
+  {
+   "id": "argent",
+   "question": "Combien de FCFA la cliente reçoit-elle ?",
+   "docs": [
+    {
+     "name": "Tarif",
+     "text": "Nous achetons l'argent à 900 FCFA le gramme et nous le vendons à 1 100 FCFA le gramme."
+    },
+    {
+     "name": "Visite",
+     "text": "La cliente apporte 45 grammes d'argent à vendre. Les frais d'essai sont de 1 500 FCFA."
+    }
+   ],
+   "expect": [
+    "39000"
+   ],
+   "working": "45 x 900 - 1,500",
+   "set": "seventh"
+  },
+  {
+   "id": "school_bags",
+   "question": "How much did the shop gain on the school bags in all?",
+   "docs": [
+    {
+     "name": "Note",
+     "text": "The shop bought 80 school bags at 7,200 RWF each. It sold 75 of them at 9,500 RWF each and gave the other 5 away."
+    }
+   ],
+   "expect": [
+    "136500"
+   ],
+   "working": "75 x 9,500 - 80 x 7,200",
+   "set": "seventh"
+  },
+  {
+   "id": "eggs",
+   "question": "How much does the shop gain on 60 trays of eggs?",
+   "docs": [
+    {
+     "name": "Prices",
+     "text": "We buy eggs at 4,100 RWF a tray and sell them at 4,800 RWF a tray. Transport costs 150 RWF a tray."
+    }
+   ],
+   "expect": [
+    "33000"
+   ],
+   "working": "60 x (4,800 - 4,100 - 150)",
+   "set": "seventh"
+  },
+  {
+   "id": "weeks_left",
+   "question": "For how many full weeks can the family pay its food from the savings?",
+   "docs": [
+    {
+     "name": "Savings",
+     "text": "The family has 240,000 RWF saved."
+    },
+    {
+     "name": "Costs",
+     "text": "Food costs 35,000 RWF a week."
+    }
+   ],
+   "expect": [
+    "6"
+   ],
+   "working": "240,000 / 35,000 = 6.9, full weeks only",
+   "set": "seventh"
+  },
+  {
+   "id": "alquiler",
+   "question": "¿Cuánto se paga de alquiler en total de mayo a agosto, los dos meses incluidos?",
+   "docs": [
+    {
+     "name": "Contrato",
+     "text": "El alquiler es de 90.000 RWF al mes. Desde julio sube un 10 por ciento."
+    }
+   ],
+   "expect": [
+    "378000"
+   ],
+   "working": "2 x 90,000 + 2 x 99,000",
+   "set": "seventh"
+  },
+  {
+   "id": "landlord",
+   "question": "How much is the deposit?",
+   "docs": [
+    {
+     "name": "Lease",
+     "text": "Rent of 150,000 RWF a month, paid on the first day. Notice of 30 days on either side."
+    }
+   ],
+   "expect": [
+    null
+   ],
+   "working": "no deposit is named",
+   "set": "seventh"
+  },
+  {
+   "id": "simple_loan",
+   "question": "How much does Eric pay back in all?",
+   "docs": [
+    {
+     "name": "Loan",
+     "text": "Eric borrows 600,000 RWF. Simple interest of 2 percent a month on the sum borrowed."
+    },
+    {
+     "name": "Plan",
+     "text": "He pays everything back in one go after 5 months."
+    }
+   ],
+   "expect": [
+    "660000"
+   ],
+   "working": "600,000 + 5 x 12,000",
+   "set": "seventh"
+  },
+  {
+   "id": "pallets",
+   "question": "What does the transport of all the pallets cost?",
+   "docs": [
+    {
+     "name": "Order",
+     "text": "100 pallets of cement."
+    },
+    {
+     "name": "Truck",
+     "text": "The truck takes 14 pallets on each trip. A trip costs 25,000 RWF, full or not."
+    }
+   ],
+   "expect": [
+    "200000"
+   ],
+   "working": "8 trips x 25,000",
+   "set": "seventh"
+  },
+  {
+   "id": "francs",
+   "question": "How many RWF does the traveller get?",
+   "docs": [
+    {
+     "name": "Rates today",
+     "text": "Swiss franc: buying 1,610 RWF, selling 1,690 RWF.\nPound: buying 1,760 RWF, selling 1,840 RWF."
+    },
+    {
+     "name": "Counter",
+     "text": "The traveller hands in 120 Swiss francs and takes RWF. The fee is 1,000 RWF."
+    }
+   ],
+   "expect": [
+    "192200"
+   ],
+   "working": "buying: 120 x 1,610 - 1,000",
+   "set": "seventh"
   }
  ]
 }

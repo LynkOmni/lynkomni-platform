@@ -376,7 +376,10 @@ def take(job, reply, ms=0):
         if want["kind"] == "side":
             _side(job, a, r)
         else:
-            a["tries"].append(_try_sum(job, r) if a["kind"] == "number" else _try_words(job, r))
+            t = _try_sum(job, r) if a["kind"] == "number" else _try_words(job, r)
+            if "sum" in t and not set(_agreed_prices(a)) <= _used(job, [t]):
+                t = {"key": "side", "sum": t["sum"], "unit": ""}              # not the price that counts here: said to be so and left out of the vote
+            a["tries"].append(t)
             _settle(a)
             if a["outcome"] == "answered" and a.get("sides") and not _right_prices(job, a):
                 a.update(outcome="unsure", why="rate_side")
@@ -492,8 +495,8 @@ def _score(a):
     count, every = {}, 0
     for i, t in enumerate(a["tries"]):
         w = 1 if i < D["quick"] else D["careful_counts"]
-        every += w
-        if t["key"] != "bad":
+        every += w if t["key"] != "side" else 0
+        if t["key"] not in ("bad", "side"):
             count[t["key"]] = count.get(t["key"], 0) + w
     return count, every
 
@@ -506,7 +509,7 @@ def _settle(a):
     best = max(count, key=lambda k: count[k]) if count else None
     top = count[best] if best is not None else 0
     both = all(any(t["key"] == best for t in part) for part in (a["tries"][:D["quick"]], a["tries"][D["quick"]:]))
-    hopeless = n >= D["quick"] and all(t["key"] == "bad" for t in a["tries"][:D["quick"]])
+    hopeless = n >= D["quick"] and all(t["key"] in ("bad", "side") for t in a["tries"][:D["quick"]])
     left_weight = sum(1 if i < D["quick"] else D["careful_counts"] for i in range(n, D["quick"] + D["careful"]))
     if both and 2 * top - every >= D["lead"]:
         if best == "missing":
@@ -514,7 +517,7 @@ def _settle(a):
         else:
             a.update(outcome="answered", why=None)
     elif hopeless or not left_weight or 2 * top - every + left_weight < D["lead"] and left_weight * 2 - (every + left_weight) < D["lead"]:
-        a.update(outcome="unsure", why="tries_differ")
+        a.update(outcome="unsure", why="rate_side" if any(t["key"] == "side" for t in a["tries"]) else "tries_differ")
 
 
 def _things(text):
@@ -565,14 +568,28 @@ def _agreed_prices(a):
     return s[0] if len(s) >= D["sides"] and s[0] and all(x == s[0] for x in s) else []
 
 
+def _used(job, tries):
+    """The figures the sums of these tries use."""
+    used = set()
+    for s in (t["sum"] for t in tries):
+        used |= {job["facts"][int(x) - 1]["value"] for x in re.findall(r"F([0-9]+)", s)} | {_plain(Fraction(x)) for x in re.findall(r"(?<![A-Z0-9.])[0-9]+(?:\.[0-9]+)?", s)}
+    return used
+
+
+def _gain(job, a, tries):
+    """Whether every sum takes a buying price from the selling price of the same line: a question about the gain needs both."""
+    pairs = {(_plain(s), _plain(b)) for _, b, s in _price_lines(job, a)}
+    value = lambda x: job["facts"][int(x[1:]) - 1]["value"] if x[0] == "F" else _plain(Fraction(x))  # noqa: E731
+    return all(any((value(x), value(y)) in pairs for x, y in re.findall(r"(F[0-9]+|[0-9]+(?:\.[0-9]+)?)-\(?(F[0-9]+|[0-9]+(?:\.[0-9]+)?)", re.sub(r"\s", "", t["sum"]))) for t in tries)
+
+
 def _right_prices(job, a):
-    """Whether the agreed sum uses every price that each reply leads to."""
+    """Whether the agreed sum uses every price that each reply leads to, or works out what is gained between buying and selling."""
     count = _score(a)[0]
     best = max(count, key=lambda k: count[k])
-    used = set()
-    for s in (t["sum"] for t in a["tries"] if t["key"] == best):
-        used |= {job["facts"][int(x) - 1]["value"] for x in re.findall(r"F([0-9]+)", s)} | {_plain(Fraction(x)) for x in re.findall(r"(?<![A-Z0-9.])[0-9]+(?:\.[0-9]+)?", s)}
-    return all(s is not None and set(s) <= used for s in a["sides"])
+    tries = [t for t in a["tries"] if t["key"] == best]
+    used, gain = _used(job, tries), _gain(job, a, tries)
+    return all(gain if s is None else set(s) <= used for s in a["sides"])
 
 
 def _twice(job, a):

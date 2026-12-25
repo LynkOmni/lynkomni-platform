@@ -214,13 +214,13 @@ function riTryWords(job: RiJob, r: Record<string, unknown>): RiTry {
 }
 /** A careful try counts double. */
 const riWeight = (i: number): number => (i < RIR.quick ? 1 : RIR.careful_counts);
-function riCount(a: RiAsk): Map<string, number> { const c = new Map<string, number>(); a.tries.forEach((t, i) => { if (t.key !== "bad") c.set(t.key, (c.get(t.key) ?? 0) + riWeight(i)); }); return c; }
+function riCount(a: RiAsk): Map<string, number> { const c = new Map<string, number>(); a.tries.forEach((t, i) => { if (t.key !== "bad" && t.key !== "side") c.set(t.key, (c.get(t.key) ?? 0) + riWeight(i)); }); return c; }
 const riBest = (c: Map<string, number>): string | null => { let b: string | null = null; for (const [k, n] of c) if (b === null || n > c.get(b)!) b = k; return b; };
 function riSettle(a: RiAsk): void {
-  const c = riCount(a), b = riBest(c), n = a.tries.length, top = b === null ? 0 : c.get(b)!, both = [a.tries.slice(0, RIR.quick), a.tries.slice(RIR.quick)].every((p) => p.some((t) => t.key === b)), hopeless = n >= RIR.quick && a.tries.slice(0, RIR.quick).every((t) => t.key === "bad");
-  let every = 0, left = 0; for (let i = 0; i < RIR.quick + RIR.careful; i++) { if (i < n) every += riWeight(i); else left += riWeight(i); }
+  const c = riCount(a), b = riBest(c), n = a.tries.length, top = b === null ? 0 : c.get(b)!, both = [a.tries.slice(0, RIR.quick), a.tries.slice(RIR.quick)].every((p) => p.some((t) => t.key === b)), hopeless = n >= RIR.quick && a.tries.slice(0, RIR.quick).every((t) => t.key === "bad" || t.key === "side");
+  let every = 0, left = 0; for (let i = 0; i < RIR.quick + RIR.careful; i++) { if (i < n) every += a.tries[i]!.key === "side" ? 0 : riWeight(i); else left += riWeight(i); }
   if (both && 2 * top - every >= RIR.lead) { a.outcome = b === "missing" ? "not_in_documents" : "answered"; a.why = b === "missing" ? "missing" : null; }
-  else if (hopeless || !left || (2 * top - every + left < RIR.lead && 2 * left - (every + left) < RIR.lead)) { a.outcome = "unsure"; a.why = "tries_differ"; }
+  else if (hopeless || !left || (2 * top - every + left < RIR.lead && 2 * left - (every + left) < RIR.lead)) { a.outcome = "unsure"; a.why = a.tries.some((t) => t.key === "side") ? "rate_side" : "tries_differ"; }
 }
 /** The words that name a thing. */
 const riThings = (text: string): Set<string> => new Set((text.match(/\p{L}{3,}/gu) ?? []).map((w) => w.toLowerCase()).filter((w) => !(RIR.plain_words as readonly string[]).includes(w)));
@@ -247,9 +247,16 @@ function riSide(job: RiJob, a: RiAsk, r: Record<string, unknown>): void {
   const lines = riPriceLines(job, a), prices = [...new Set([...lines.filter((l) => riShares(gives, l.words)).map((l) => riPlain(l.buy)), ...lines.filter((l) => riShares(gets, l.words)).map((l) => riPlain(l.sell))])]; sides.push(prices.length ? prices : null);
 }
 function riAgreedPrices(a: RiAsk): string[] { const s = a.sides ?? [], first = s[0]; return s.length >= RIR.sides && first?.length && s.every((x) => x !== null && x.join() === first.join()) ? first : []; }
+/** The figures the sums of these tries use. */
+const riUsed = (job: RiJob, tries: readonly RiTry[]): Set<string> => new Set(tries.flatMap((x) => [...[...x.sum!.matchAll(/F([0-9]+)/g)].map((m) => job.facts[Number(m[1]) - 1]!.value), ...[...x.sum!.matchAll(/(?<![A-Z0-9.])[0-9]+(?:\.[0-9]+)?/g)].map((m) => riPlain(riParse(m[0])))]));
+/** Whether every sum takes a buying price from the selling price of the same line: a question about the gain needs both. */
+function riGain(job: RiJob, a: RiAsk, tries: readonly RiTry[]): boolean {
+  const lines = riPriceLines(job, a), value = (x: string): string => (x[0] === "F" ? job.facts[Number(x.slice(1)) - 1]!.value : riPlain(riParse(x)));
+  return tries.every((t) => [...t.sum!.replace(/\s/g, "").matchAll(/(F[0-9]+|[0-9]+(?:\.[0-9]+)?)-\(?(F[0-9]+|[0-9]+(?:\.[0-9]+)?)/g)].some((m) => lines.some((l) => riPlain(l.sell) === value(m[1]!) && riPlain(l.buy) === value(m[2]!))));
+}
 function riRightPrices(job: RiJob, a: RiAsk): boolean {
-  const b = riBest(riCount(a)), used = new Set(a.tries.filter((x) => x.key === b).flatMap((x) => [...[...x.sum!.matchAll(/F([0-9]+)/g)].map((m) => job.facts[Number(m[1]) - 1]!.value), ...[...x.sum!.matchAll(/(?<![A-Z0-9.])[0-9]+(?:\.[0-9]+)?/g)].map((m) => riPlain(riParse(m[0])))]));
-  return a.sides!.every((s) => s !== null && s.every((x) => used.has(x)));
+  const b = riBest(riCount(a)), tries = a.tries.filter((x) => x.key === b), used = riUsed(job, tries), gain = riGain(job, a, tries);
+  return a.sides!.every((s) => (s === null ? gain : s.every((x) => used.has(x))));
 }
 /** Two things asked that end on the same value from the same figures: the model answered one of them twice, and nobody can tell which. */
 function riTwice(job: RiJob, a: RiAsk): void {
@@ -276,7 +283,7 @@ export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
     job.read_to += RIR.chunk_passages; if (job.read_to >= riOpen(job).length) { job.state = "working"; if (!job.facts.length) job.facts = riOwnReading(job); }
   } else { const a = job.asks!.find((x) => x.outcome === null)!; 
     if (want.kind === "side") riSide(job, a, r);
-    else { a.tries.push(a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r)); riSettle(a); if ((a.outcome as string | null) === "answered" && a.sides?.length && !riRightPrices(job, a)) { a.outcome = "unsure"; a.why = "rate_side"; } }
+    else { const t = a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r); if (t.sum !== undefined) { const used = riUsed(job, [t]); if (!riAgreedPrices(a).every((x) => used.has(x))) { t.key = "side"; t.unit = ""; } } a.tries.push(t); riSettle(a); if ((a.outcome as string | null) === "answered" && a.sides?.length && !riRightPrices(job, a)) { a.outcome = "unsure"; a.why = "rate_side"; } }
     riTwice(job, a);
     if (job.kept && a.kind === "number" && (a.outcome === "unsure" || a.outcome === "not_in_documents")) { job.kept = false; job.state = "reading"; job.read_to = 0; a.outcome = null; a.why = null; a.tries = []; }
   }

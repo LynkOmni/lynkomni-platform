@@ -42,6 +42,12 @@ JOBS = [
        [PLAN1, '{"facts":[{"name":"buying","value":"1,395","passage":1},{"name":"selling","value":"1,450","passage":1},{"name":"fee","value":"2,000","passage":1}]}'] + sides + [json.dumps({"sum": s, "unit": "RWF"})] * 3)
       for s, sides in (("F1 * 300 - F3", ['{"gives":"300 dollars","gets":"RWF"}', 'Notes.\n{"gives":"US dollar","gets":"money"}']), ("F2 * 300 - F3", ['{"gives":"dollars","gets":"RWF"}'] * 2), ("1395 * 300 - F3", ['{"gives":"","gets":""}', '{"gives":"dollar","gets":"francs"}']),
                        ("F1 * 300 - F3", ['{"gives":"dollar","gets":""}', "nonsense"]), ("F1 * 300 - F3", ['{"gives":"RWF","gets":"dollars"}', '{"gives":"dollars","gets":"RWF"}']), ("F2 * 300", ['{"gives":"RWF","gets":"dollars"}'] * 2), ("F2 * 300", ['{"gives":"gloves","gets":"masks"}'] * 2))),
+    *(("What do we gain?", [{"name": "Prices", "text": "We buy flour at 18,500 RWF a bag and sell it at 21,000 RWF a bag. Carrying costs 700 RWF a bag."}], "business_computer", None,
+       [PLAN1, '{"facts":[{"name":"buying","value":"18,500","passage":1},{"name":"selling","value":"21,000","passage":1},{"name":"carrying","value":"700","passage":1}]}'] + ['{"gives":"money","gets":"profit"}'] * 2 + [json.dumps({"sum": s, "unit": "RWF"}) for s in ss])
+      for ss in (("F2 - F1 - F3", "21000 - (18500 + F3)", "F2 - F1 - F3"), ("F2 - F3",) * 3, ("F1 - F3 + F2 * 0",) * 3)),
+    *(("How many RWF for 300 dollars?", [{"name": "Board", "text": "US dollar: we buy at 1,395 RWF and sell at 1,450 RWF."}], "business_computer", None,
+       [PLAN1, '{"facts":[{"name":"buying","value":"1,395","passage":1},{"name":"selling","value":"1,450","passage":1}]}'] + ['{"gives":"300 dollars","gets":"RWF"}'] * 2 + [json.dumps({"sum": s, "unit": "RWF"}) for s in ss])
+      for ss in (("F1 * 300", "F2 * 300", "F1 * 300"), ("F2 * 300", "F1 * 300", "F2 * 300", "F1 * 300"), ("F2 * 300", "F2 * 300"), ("F1 * 300", "F1 * 300", "F2 * 300", "F2 * 300", "F2 * 300"))),
     ("Combien ?", [{"name": "Tableau", "text": "Nous ACHETONS le dollar à 605 et le vendons à 625.\nPound: we buy at 0.92 EUR for 1 USD; sell at 7."}], "business_computer", None, [PLAN1, '{"facts":[]}'] + ['{"gives":"dollars","gets":"FCFA"}'] * 2 + ['{"sum":"F1 * 2"}'] * 3),
     ("How much more?", DOCS, "business_computer", None, [PLAN1, READ] + ['{"sum":"F2 - F1"}'] * 2),
     ("How many?", [{"name": "a", "text": "Busy buyers: 5. Sellers: 5."}, {"name": "b", "text": "Resell 6, overbuy 7."}], "business_computer", None, [PLAN1, '{"facts":[]}'] + ['{"sum":"F1"}'] * 3),
