@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
+ "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
  "texts": {
   "active_sessions": "Aktiva sessioner",
   "add_passkey": "Lägg till en passnyckel",
@@ -200,6 +200,7 @@
   "page_me": "Jag",
   "page_memberships": "Medlemskap",
   "page_messages": "Meddelanden",
+  "page_names": "Dina namn",
   "page_notifications": "Aviseringar",
   "page_orders": "Beställningar och bokningar",
   "page_overview": "Ditt konto",

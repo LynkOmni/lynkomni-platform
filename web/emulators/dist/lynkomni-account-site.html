@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9Nq4Ullef6iJXdVXLSf0iCq5qj1Bc2yQsWiYBNeTJsg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jFTveMZHrTj4cSSnUrin/owhhv4KQzCM/3LA9CiuWrQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1539,6 +1539,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .rw-sure { flex: 1 1 100%; }
 :is(.rw-cards, .wl-trip) .field { display: flex; flex-direction: column; gap: 4px; font-weight: 600; min-inline-size: 0; }
 :is(.rw-cards, .wl-trip) .field input { box-sizing: border-box; inline-size: 100%; min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 400; }
+[data-kd] .rw-list li { row-gap: 8px; }
 .kd-pick { display: flex; flex-wrap: wrap; gap: 8px; }
 .kd-pick button.on { background: var(--brand-subtle); border-color: var(--brand-ink); color: var(--text-primary); }
 .kd-name { margin: 4px 0 0; overflow-wrap: anywhere; }
@@ -16139,7 +16140,7 @@ class MyCards {
     btn(act, word, cls = "secondary", name = "") { return `<button type="button" class="${cls}" data-act="${rwEsc(this.c.prefix + act)}"${name ? ` aria-label="${rwEsc(`${this.t(word)}: ${name}`)}"` : ""}><span>${rwEsc(this.t(word))}</span></button>`; }
     bad(at, why) { this.note = { at, ok: false, text: this.t(why === "offline" ? "rw_why_offline" : `kd_why_${why}`), how: this.t(why === "offline" ? "fd_go_online" : `kd_fix_${why}`) }; }
     told(at) { const n = this.note; return !n || n.at !== at ? "" : n.ok ? noticeHtml(this.t, { level: "success", text: n.text }) : noticeHtml(this.t, { level: "error", text: n.text, how: n.how ?? "" }); }
-    field(key, word, type, more) { const id = `kd-${key}`; return `<label class="field" for="${id}"><span>${rwEsc(this.t(word))}</span><input id="${id}" type="${type}" autocomplete="off" data-in="${rwEsc(this.c.prefix + key)}" value="${rwEsc(this.f[key] ?? "")}" ${more}></label>`; }
+    field(key, word, type, eg, more) { const id = `kd-${key}`; return `<label class="field" for="${id}"><span>${rwEsc(this.t(word))}</span><input id="${id}" type="${type}" autocomplete="off" data-in="${rwEsc(this.c.prefix + key)}" value="${rwEsc(this.f[key] ?? "")}" placeholder="${rwEsc(eg)}" ${more}></label>`; }
     select(key, word, first, opts, own) { const id = `kd-${key}`, v = this.f[key] ?? ""; return `<label class="field" for="${id}"><span>${rwEsc(this.t(word))}</span><select id="${id}" data-in="${rwEsc(this.c.prefix + key)}" ${own}><option value="">${rwEsc(this.t(first))}</option>${opts.map(([k, x]) => `<option value="${rwEsc(k)}"${k === v ? " selected" : ""}>${rwEsc(x)}</option>`).join("")}</select></label>`; }
     plain(minor) { return minor === null ? "" : (minor / 10 ** this.c.dec()).toFixed(this.c.dec()); }
     rules(x) { return (this.draft[x.id] ??= { ...x.rules }); }
@@ -16159,13 +16160,13 @@ class MyCards {
             this.f["each"] = this.plain(r.each);
             this.f["month"] = this.plain(r.month);
         }
-        return `<section class="card rw-card"><h3>${rwEsc(this.t("kd_rules"))}</h3>${this.told("rules")}<fieldset class="kd-ways"><legend>${rwEsc(this.t("kd_where"))}</legend>${CARD_SIDE.ways.map(box).join("")}</fieldset><div class="rw-two">${this.field("each", "kd_f_each", "text", `inputmode="decimal" placeholder="${eg}"`)}${this.field("month", "kd_f_month", "text", `inputmode="decimal" placeholder="${eg}"`)}</div><p class="note">${rwEsc(this.t("kd_rules_why"))}</p><div class="actions">${this.btn("save", "kd_save", "primary")}</div></section>`;
+        return `<section class="card rw-card"><h3>${rwEsc(this.t("kd_rules"))}</h3>${this.told("rules")}<fieldset class="kd-ways"><legend>${rwEsc(this.t("kd_where"))}</legend>${CARD_SIDE.ways.map(box).join("")}</fieldset><div class="rw-two">${this.field("each", "kd_f_each", "text", eg, 'inputmode="decimal"')}${this.field("month", "kd_f_month", "text", eg, 'inputmode="decimal"')}</div><p class="note">${rwEsc(this.t("kd_rules_why"))}</p><div class="actions">${this.btn("save", "kd_save", "primary")}</div></section>`;
     }
     tripHtml(x) {
         const rows = x.trips.map((r) => { const where = r.countries.map((c) => this.c.country(c)).join(", "); return `<li><strong>${rwEsc(where)}</strong><span class="note">${rwEsc(this.span(r.start, r.end))}</span>${this.c.chip(r.state)}${this.btn(`endtrip:${r.id}`, "kd_trip_end", "secondary", where)}</li>`; }).join("");
         const chosen = this.picked.map((c) => `<button type="button" class="secondary kd-chosen" data-act="${rwEsc(`${this.c.prefix}unpick:${c}`)}" aria-label="${rwEsc(`${this.t("wl_remove")}: ${this.c.country(c)}`)}"><span>${rwEsc(this.c.country(c))}</span><span aria-hidden="true">×</span></button>`).join("");
         const left = this.c.countries().filter((c) => !this.picked.includes(c)).map((c) => [c, this.c.country(c)]);
-        return `<section class="card rw-card"><h3>${rwEsc(this.t("kd_trip"))}</h3><p>${rwEsc(this.t("kd_trip_why"))}</p>${this.told("trip")}${rows ? `<ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${rows}</ul>` : ""}${this.select("country", "kd_f_country", "kd_choose_country", left, "")}${chosen ? `<div class="wl-shelf">${chosen}</div>` : ""}<div class="rw-two">${this.field("from", "kd_f_from", "date", `min="${this.c.today()}"`)}${this.field("to", "kd_f_to", "date", `min="${this.c.today()}"`)}</div><div class="actions">${this.btn("trip", "kd_trip_tell", "primary")}</div></section>`;
+        return `<section class="card rw-card"><h3>${rwEsc(this.t("kd_trip"))}</h3><p>${rwEsc(this.t("kd_trip_why"))}</p>${this.told("trip")}${rows ? `<ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${rows}</ul>` : ""}${this.select("country", "kd_f_country", "kd_choose_country", left, "")}${chosen ? `<div class="wl-shelf">${chosen}</div>` : ""}<div class="rw-two">${this.field("from", "kd_f_from", "date", this.c.today(), `min="${this.c.today()}"`)}${this.field("to", "kd_f_to", "date", this.c.today(), `min="${this.c.today()}"`)}</div><div class="actions">${this.btn("trip", "kd_trip_tell", "primary")}</div></section>`;
     }
     payHtml(x) {
         const D = CARD_SIDE.dispute, rows = [...x.pays].sort((a, b) => (a.day < b.day ? 1 : -1)).map((p) => {

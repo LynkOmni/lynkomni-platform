@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
+ "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
  "texts": {
   "active_sessions": "활성 세션",
   "add_passkey": "패스키 추가",
@@ -200,6 +200,7 @@
   "page_me": "나",
   "page_memberships": "멤버십",
   "page_messages": "메시지",
+  "page_names": "내 이름",
   "page_notifications": "알림",
   "page_orders": "주문 및 예약",
   "page_overview": "내 계정",

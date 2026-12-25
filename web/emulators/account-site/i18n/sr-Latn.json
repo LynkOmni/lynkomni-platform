@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
+ "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
  "texts": {
   "active_sessions": "Aktivne sesije",
   "add_passkey": "Dodaj pristupni ključ",
@@ -200,6 +200,7 @@
   "page_me": "Ja",
   "page_memberships": "Članstva",
   "page_messages": "Poruke",
+  "page_names": "Vaša imena",
   "page_notifications": "Obaveštenja",
   "page_orders": "Porudžbine i rezervacije",
   "page_overview": "Vaš nalog",

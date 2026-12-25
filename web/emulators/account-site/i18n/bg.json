@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
+ "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
  "texts": {
   "active_sessions": "Активни сесии",
   "add_passkey": "Добавяне на ключ за достъп",
@@ -200,6 +200,7 @@
   "page_me": "Аз",
   "page_memberships": "Членства",
   "page_messages": "Съобщения",
+  "page_names": "Вашите имена",
   "page_notifications": "Известия",
   "page_orders": "Поръчки и резервации",
   "page_overview": "Вашият профил",

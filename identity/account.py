@@ -26,7 +26,7 @@ CONSENT_SCOPES = {"health-pack": "business health pack (LynkStat Score and trend
 MAX_CONSENT_DAYS = {"health-pack": 90, "accountant": 365, "lender": 30, "developer-app": 365, "support": 1, "supplier-sell-through": 365, "location-share": 30}
 REGISTRATION_STEPS = ("profile", "registration", "tax_number", "bank_account")
 PAGES = ("overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "permissions", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "storefront", "trips", "collect",
-         "attendance", "tickets", "answers", "panel", "scan", "me", "saved", "checks", "votes", "learning", "shopping", "cards")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
+         "attendance", "tickets", "answers", "panel", "scan", "me", "saved", "checks", "votes", "learning", "shopping", "cards", "names")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
 def _now(n): return time.time() if n is None else n
 
 
@@ -68,6 +68,8 @@ class Account:
         create table if not exists acct_age_idchecks(lover text primary key, keys text, country text, state text, at real, answered real);
         create table if not exists acct_signup_tries(device text, network text, at real);
         create table if not exists acct_number_checks(person text primary key, confirmed real, reminded real);
+        create table if not exists acct_name_changes(lover text primary key, person text, ref text, state text, requested real, answered real);
+        create table if not exists acct_checked_mark(person text primary key);
         create table if not exists acct_idchecks(lover text primary key, person text, purpose text, state text, partner text, requested real, answered real);
         create table if not exists acct_passkeys(locrd text primary key, person text, device_name text, enrolled_at real, revoked_at real);
         create table if not exists acct_sessions(token text primary key, person text, site text, device_name text, place text, started real, revoked real);
@@ -235,6 +237,34 @@ class Account:
         if why: raise ValueError(f"legal name: {why}")
         s.db.execute("update acct_signup set legal_ref=? where person=?", (legal_ref, person)); s.db.commit()
         return {"ok": True}
+    def ask_legal_name_change(s, person, legal_name, legal_ref, now=None):
+        """After the days for a typo: the licensed partner compares the new name with the person's ID document. The name in the vault
+        changes only on its yes; one request at a time. The device's text is checked and never kept outside the vault."""
+        from core import ways_in
+        why = ways_in.legal_name_problem(legal_name)
+        if why: raise ValueError(f"legal name: {why}")
+        open_ = s.db.execute("select lover from acct_name_changes where person=? and state='sent'", (person,)).fetchone()
+        if open_: raise PermissionError("a check is under way")
+        s.tell_legal_name_use(person, "identity_check", "identity_partner", now)
+        lover = s.ids.assign("VER", uuid.uuid4().hex)
+        s.db.execute("insert into acct_name_changes values(?,?,?,?,?,null)", (lover, person, legal_ref, "sent", _now(now))); s.db.commit()
+        return lover
+    def partner_name_answer(s, lover, confirmed, now=None):
+        """Cloud only, from the partner's answer. A repeated answer changes nothing."""
+        r = s.db.execute("select person, ref, state from acct_name_changes where lover=?", (lover,)).fetchone()
+        if not r: raise ValueError("no such check")
+        if r[2] != "sent": return r[2]
+        state = "confirmed" if confirmed else "failed"
+        s.db.execute("update acct_name_changes set state=?, answered=? where lover=?", (state, _now(now), lover))
+        if confirmed: s.db.execute("update acct_signup set legal_ref=? where person=?", (r[1], r[0]))
+        s.db.commit()
+        return state
+    def set_checked_mark(s, person, on):
+        """The Identity checked mark beside the display name: off by default, only after the partner's check, and it never says anything else."""
+        if on and not s.identity_confirmed(person): raise PermissionError("the identity check comes first")
+        s.db.execute("insert or ignore into acct_checked_mark values(?)" if on else "delete from acct_checked_mark where person=?", (person,)); s.db.commit()
+    def checked_mark(s, person):
+        return s.identity_confirmed(person) and s.db.execute("select 1 from acct_checked_mark where person=?", (person,)).fetchone() is not None
     def tell_legal_name_use(s, person, use, receiver, now=None):
         """Before the legal name goes anywhere the person is told who receives it and why (a registered use only)."""
         from core import ways_in

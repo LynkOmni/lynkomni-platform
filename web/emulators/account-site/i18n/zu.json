@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
+ "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
  "texts": {
   "active_sessions": "Izikhathi ezisebenzayo",
   "add_passkey": "Engeza ukhiye wokungena",
@@ -200,6 +200,7 @@
   "page_me": "Mina",
   "page_memberships": "Ubulungu",
   "page_messages": "Imilayezo",
+  "page_names": "Amagama akho",
   "page_notifications": "Izaziso",
   "page_orders": "Ama-oda nokubhuka",
   "page_overview": "I-akhawunti yakho",

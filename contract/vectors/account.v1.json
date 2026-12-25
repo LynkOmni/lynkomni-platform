@@ -80,7 +80,8 @@
    "votes",
    "learning",
    "shopping",
-   "cards"
+   "cards",
+   "names"
   ]
  },
  "recovery": [

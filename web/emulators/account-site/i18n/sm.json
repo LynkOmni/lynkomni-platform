@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
+ "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
  "texts": {
   "active_sessions": "Taimi ulufale o loʻo faʻagaoioia",
   "add_passkey": "Faʻaopoopo se ki ulufale",
@@ -200,6 +200,7 @@
   "page_me": "Aʻu",
   "page_memberships": "Sui auai",
   "page_messages": "Feʻau",
+  "page_names": "Ou igoa",
   "page_notifications": "Faʻamatalaga",
   "page_orders": "Oka ma tusi o taimi",
   "page_overview": "Lau teugatupe",

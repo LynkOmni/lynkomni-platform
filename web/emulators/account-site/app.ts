@@ -72,6 +72,7 @@ import { SavedShelf, spListHtml, spReadHtml } from "../../../ts/src/savedposts.j
 import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
 import { acSample, LearnView } from "../../../ts/src/academylearn.js";
 import { MyWallet, WL_GIFT, wlSample } from "../../../ts/src/mywallet.js";
+import { MyNames } from "../../../ts/src/mynames.js";
 import { MyCards, kdSample } from "../../../ts/src/mycards.js";
 import { rwAddDays } from "../../../ts/src/rewardslive.js";
 import { WALLET } from "../../../ts/src/wallet.generated.js";
@@ -452,6 +453,11 @@ const MW: MyWallet = new MyWallet({ t, icon: (id) => icon(id), today: lvDay, lan
   code: wlDigits, gift: () => Array.from({ length: 24 }, () => "abcdefghjkmnpqrstuvwxyz23456789"[wlDraw(31)]).join(""), look: () => wlDraw(WALLET.scan_pay.check_one_in_default) === 0,
   later: (fn) => { window.setTimeout(() => { fn(); if (S.screen === "shopping") draw(); }, 1500); }, copy: (text) => { try { void navigator.clipboard?.writeText(text).catch(() => undefined); } catch { /* the link stays on screen to be copied by hand */ } },
   camera: () => (WL_CAM ??= new ScanCam(PM_GATE, (text) => { MW.read(text); draw(); }, () => draw(), "wlVideo", readBar)).view(), pay: (total, shop) => { S.pay = { step: "review", way: "", ref: `trip-${Date.now()}`, at: 0, trip: shop, amount: total }; } }, wlSample(mrDec() ? 10 ** mrDec() : 100));
+// Your names (REAL NAME UPDATE 103): a sample; in use the cloud answers (identity/account.py) and the legal name comes from the vault for this person alone
+const MNS = new MyNames({ t, icon: (id) => icon(id), lang: () => (isTest() ? "en" : S.lang), prefix: "mn:", online: () => S.link !== "offline", now: () => T_NOW(), chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`,
+  later: (fn) => { window.setTimeout(() => { fn(); if (S.screen === "names") draw(); }, 1500); } },
+  { history: [["Grace U.", T_NOW() - 200 * DAY], ["Grace K.", T_NOW() - 5 * DAY]], latin: "", username: "grace.k", legal: "Grace Uwase Kamana", signedUp: T_NOW() - 200 * DAY, checked: true, mark: false, asked: null, partner: true,
+    went: [{ use: "phone_owner_check", at: T_NOW() - 190 * DAY }, { use: "identity_check", at: T_NOW() - 120 * DAY }, { use: "employment", at: T_NOW() - 40 * DAY }] });
 // My cards (LynkVCard, SERVICES UPDATE 67.11): a sample; in use the cloud answers and only the issuer confirms (services/card_side.py)
 const MCD = new MyCards({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "kd:", online: () => S.link !== "offline", money: mrMoney, chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`,
   country: (c) => regionName(c, isTest() ? "en" : S.lang, (DATA.packs[c] as CountryPack | undefined)?.name ?? c), countries: () => DATA.packOrder.filter((c) => !(DATA.packs[c] as CountryPack).sample), dec: mrDec, later: (fn) => { window.setTimeout(() => { fn(); if (S.screen === "cards") draw(); }, 1500); }, stepUp: (then) => stepUp(then) },
@@ -505,7 +511,7 @@ const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";
 const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
 const placeMenu = (look: "row" | "column" | "list"): string => placeMenuHtml(personLook(), { page: S.screen, look, of: (p) => ({ label: t(`page_${p}`), icon: PAGE_ICON[p as Page] ?? "ui-grid" }) });
 const PAGE_ICON: Record<Page, string> = { learning: "ui-doc", overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
-  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc", checks: "ui-check", votes: "product-vote", shopping: "ui-cart", cards: "ui-pay-card" };
+  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc", checks: "ui-check", votes: "product-vote", shopping: "ui-cart", cards: "ui-pay-card", names: "ui-user" };
 const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : S.screen === "pay" ? "/pay" : pagePath(S.screen));
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: false, forcedOffline: false });
 const statePic = (kind: StateKind): Pic | null => {
@@ -674,6 +680,7 @@ function page(): string {
     case "learning": S.learn = LV.place(); return `${pageTitle("learning")}<p class="note">${esc(t("ac_mine"))}</p>${LV.html()}`;
     case "shopping": if (S.pay.trip && (S.pay.step === "review" || S.pay.step === "failed")) { MW.answered(false); S.pay.trip = ""; } return `${pageTitle("shopping")}${MW.shoppingHtml()}`;   // back from paying: the bag as it was
     case "cards": return `${pageTitle("cards")}${S.realUser ? `<div class="cards">${cardsByGroup()}</div>` : MCD.html()}`;
+    case "names": MNS.d.partner = !S.realUser; return `${pageTitle("names")}${MNS.html()}`;
     case "saved": return `${pageTitle("saved")}<div class="sp">${SPV.open ? spReadHtml(spView(), spLook()) : spListHtml(spView(), spLook())}</div>`;
     case "scan": return `${pageTitle("scan")}${oneScanHtml(personLook(), { ...S.scan, online: S.link !== "offline", samples: SCAN_SAMPLES })}`;
     case "me": return `${pageTitle("me")}<div class="card"><h2>${esc(t("person_name"))}</h2><p class="muted"><span dir="ltr">@${esc(S.signUp.username || "grace.k")}</span></p><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span></div></div>${S.size === "computer" ? "" : `<div class="card pn-mecard">${placeMenu("list")}</div>`}`;
@@ -690,7 +697,7 @@ function page(): string {
       </div>`;
     }
     case "profile": return `${pageTitle("profile")}<div class="card">${rows([
-      kv(esc(t("profile_name")), esc(t("person_name")), `<button class="secondary" data-act="edit:name">${esc(t("change"))}</button>`),
+      kv(esc(t("profile_name")), esc(MNS.display()), `<button class="secondary" data-act="go:names">${esc(t("change"))}</button>`),
       kv(esc(t("profile_username")), "@grace.k", `<button class="secondary" data-act="edit:username">${esc(t("change"))}</button>`),
       kv(esc(t("profile_phone")), `•••• 0471 ${S.contactChange ? wait(t("contact_wait", { when: whenOf(S.contactChange.until) })) : ok(t("verified"))}`, S.contactChange ? `<button class="secondary" data-act="contact:cancel">${esc(t("ntf_act_cancel_change"))}</button>` : `<button class="secondary" data-act="contact:start">${esc(t("change"))}</button>`), kv(esc(t("profile_email")), `g•••@example.org ${ok(t("verified"))}`),
       kv(esc(t("profile_language")), esc(langName(isTest() ? "en" : S.lang)), `<button class="secondary" data-act="shell:globe">${esc(t("change"))}</button>`),
@@ -996,6 +1003,7 @@ function act(a: string): void {
     }
     case "md": MDP.act(v, S.link !== "offline"); draw(); return;   // LynkID: what is kept, deleted by the person
     case "wl": wlGo(MW.act(`wl:${v}`)); return;   // gift cards, orders waiting, scan and pay yourself
+    case "mn": MNS.act(`mn:${v}`); draw(); return;   // your names
     case "kd": MCD.act(`kd:${v}`); if (S.overlay !== "stepup") draw(); return;   // my cards
     case "mrp": MRP.act(`mrp:${v}`); draw(); return;   // the wallet's own copies
     case "mr": MR.act(`mr:${v}`); draw(); return;   // My points and rewards
@@ -1254,6 +1262,7 @@ function init(): void {
     if (el.dataset["file"]?.startsWith("su:")) { S.suNote = "su_ok_sample"; draw(); return; }
     if (el.dataset["in"]?.startsWith("su:sk:f:")) { S.suAcct.f[el.dataset["in"].slice(8)] = el.value; return; }
     if (el.dataset["in"]?.startsWith("su:sk:skc:")) { S.suAcct.grid.input(el.dataset["in"].slice(6), el.value); return; }
+    if (el.dataset["in"]?.startsWith("mn:")) { MNS.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("kd:")) { if (MCD.input(el.dataset["in"], el.value)) draw(); return; }
     if (el.dataset["in"]?.startsWith("wl:")) { MW.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("mr:")) { MR.input(el.dataset["in"], el.value); return; }
@@ -1265,7 +1274,7 @@ function init(): void {
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });
-  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (/^(toggle|mc|md|td|kd):/.test(el.dataset["act"] ?? "")) act(el.dataset["act"]!); else if (LV.redraws(el.dataset["in"] ?? "")) { LV.input(el.dataset["in"]!, el.value); draw(); } else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "td:label") TKD.label = el.value; else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
+  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (/^(toggle|mc|md|td|kd|mn):/.test(el.dataset["act"] ?? "")) act(el.dataset["act"]!); else if (LV.redraws(el.dataset["in"] ?? "")) { LV.input(el.dataset["in"]!, el.value); draw(); } else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "td:label") TKD.label = el.value; else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
     if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }

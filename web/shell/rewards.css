@@ -47,7 +47,10 @@
 .rw-sure { flex: 1 1 100%; }
 :is(.rw-cards, .wl-trip) .field { display: flex; flex-direction: column; gap: 4px; font-weight: 600; min-inline-size: 0; }
 :is(.rw-cards, .wl-trip) .field input { box-sizing: border-box; inline-size: 100%; min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 400; }
-[data-kd] .rw-list li { row-gap: 8px; }
+[data-kd] .rw-list li, .wl-bag li { row-gap: 8px; }
+.mn-name { font-size: 1.2rem; overflow-wrap: anywhere; }
+.mn-mark { display: inline-flex; align-items: center; gap: 4px; font-size: 0.875rem; color: var(--brand-ink); }
+.mn-mark svg { inline-size: 18px; block-size: 18px; }
 .kd-pick { display: flex; flex-wrap: wrap; gap: 8px; }
 .kd-pick button.on { background: var(--brand-subtle); border-color: var(--brand-ink); color: var(--text-primary); }
 .kd-name { margin: 4px 0 0; overflow-wrap: anywhere; }

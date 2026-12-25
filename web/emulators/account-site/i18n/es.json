@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
+ "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
  "texts": {
   "active_sessions": "Sesiones activas",
   "add_passkey": "Agregar una llave de acceso",
@@ -200,6 +200,7 @@
   "page_me": "Yo",
   "page_memberships": "Membresías",
   "page_messages": "Mensajes",
+  "page_names": "Sus nombres",
   "page_notifications": "Notificaciones",
   "page_orders": "Pedidos y reservas",
   "page_overview": "Tu cuenta",

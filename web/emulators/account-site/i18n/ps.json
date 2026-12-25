@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
+ "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
  "texts": {
   "active_sessions": "فعال ناستې",
   "add_passkey": "پاس کیلي ور زیاته کړئ",
@@ -200,6 +200,7 @@
   "page_me": "زه",
   "page_memberships": "غړیتوبونه",
   "page_messages": "پیغامونه",
+  "page_names": "ستاسو نومونه",
   "page_notifications": "خبرتیاوې",
   "page_orders": "فرمایشونه او بکنګونه",
   "page_overview": "ستاسو حساب",

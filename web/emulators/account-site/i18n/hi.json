@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
+ "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
  "texts": {
   "active_sessions": "सक्रिय सत्र",
   "add_passkey": "पासकी जोड़ें",
@@ -200,6 +200,7 @@
   "page_me": "मैं",
   "page_memberships": "सदस्यताएँ",
   "page_messages": "संदेश",
+  "page_names": "आपके नाम",
   "page_notifications": "सूचनाएँ",
   "page_orders": "ऑर्डर और बुकिंग",
   "page_overview": "आपका खाता",

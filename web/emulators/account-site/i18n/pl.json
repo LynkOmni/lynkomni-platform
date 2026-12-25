@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
+ "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
  "texts": {
   "active_sessions": "Aktywne sesje",
   "add_passkey": "Dodaj klucz dostępu",
@@ -200,6 +200,7 @@
   "page_me": "Ja",
   "page_memberships": "Członkostwa",
   "page_messages": "Wiadomości",
+  "page_names": "Twoje nazwy",
   "page_notifications": "Powiadomienia",
   "page_orders": "Zamówienia i rezerwacje",
   "page_overview": "Twoje konto",

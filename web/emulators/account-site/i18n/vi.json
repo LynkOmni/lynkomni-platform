@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
+ "source_sha256": "84fe00d22016fd054524a7ed69bcbed479bf698cecaabce6a1f81a77de209f5d",
  "texts": {
   "active_sessions": "Phiên đang hoạt động",
   "add_passkey": "Thêm khóa truy cập",
@@ -200,6 +200,7 @@
   "page_me": "Tôi",
   "page_memberships": "Thành viên",
   "page_messages": "Tin nhắn",
+  "page_names": "Các tên của bạn",
   "page_notifications": "Thông báo",
   "page_orders": "Đơn hàng và đặt chỗ",
   "page_overview": "Tài khoản của bạn",
