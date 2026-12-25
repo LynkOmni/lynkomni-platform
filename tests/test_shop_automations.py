@@ -1,7 +1,6 @@
 """The shop's own automations (services/shop_automations.py, catalog/shop-automations.v1.json; section 14). Every figure is worked by hand."""
-import os, time, unittest, uuid
+import time, unittest, uuid
 
-os.environ["LYNK_MODE"] = "sandbox"
 from contract.tools.validate_contract import uuid7
 from services.shop_automations import RULES
 
