@@ -10,14 +10,14 @@ for the business's own phones, tablets and tills over its own Wi-Fi, also with n
 - When it is off, removed or too busy the device simply uses its other ways (core/rian_choice.py): never a dead end.
 
 Needs a security review before real use (ledger: the attack testers also test this link)."""
-import base64, http.server, ipaddress, json, secrets, sqlite3, threading, urllib.request, zlib
+import base64, http.server, ipaddress, json, secrets, sqlite3, struct, threading, urllib.request, zlib
 
 from core import rian_choice
 from core.emulators import new_code
 from identity.offline import DeviceKey, signature_ok
-from services import rian_reader, sealing
+from services import rian_reader, rian_speech, sealing
 
-CODE_S, CODE_TRIES, MAX_BYTES, AT_ONCE, PHOTO_WIDTH = 600, 5, 2_000_000, 4, 1600
+CODE_S, CODE_TRIES, MAX_BYTES, AT_ONCE, PHOTO_WIDTH, VOICE_S = 600, 5, 2_000_000, 4, 1600, 40
 NEEDS = {"flex": {"memory_gb": 8, "disk_gb": 6}, "volt": {"memory_gb": 16, "disk_gb": 12}, "crux": {"memory_gb": 24, "disk_gb": 36}}       # placeholders until each model is tested on real computers
 
 
@@ -34,8 +34,9 @@ def _pack(o):
 class Host:
     """people: {person: {"role", "branch"}}; models: {name: a chat model}; records(role, branch, person, question) -> [{"name", "text"}] reads only what
     that role may see; line: services/rian_line.py Line, for Crux."""
-    def __init__(self, db, business, plan, people, models, records, clock, line=None):
+    def __init__(self, db, business, plan, people, models, records, clock, line=None, speech=None):
         self.db, self.business, self.plan, self.people, self.models, self.records, self.clock, self.line = db, business, plan, people, models, records, clock, line
+        self.speech = speech
         self.key, self.on, self.code, self.lock, self.room = DeviceKey(), False, None, threading.RLock(), threading.BoundedSemaphore(AT_ONCE)
         self.priv, self.pub = sealing.generate_keypair()                      # in production both keys live in the computer's own key store
         db.execute("create table if not exists rian_devices(key text primary key, seal text not null, name text not null, people text not null, last integer not null, gone integer not null)")
@@ -140,6 +141,8 @@ class Host:
             return reply(last=True, **r)
         if do == "photo":
             return self._photo(a, reply)
+        if do == "voice":
+            return self._voice(a, reply)
         if do != "chat" or a.get("model") not in self.models:
             return reply(last=True, ok=False, why="unknown")
         if not self.room.acquire(blocking=False):
@@ -158,6 +161,22 @@ class Host:
         finally:
             self.room.release()
 
+    def _voice(self, a, reply):
+        if self.speech is None or not isinstance(a.get("sound"), str):
+            return reply(last=True, ok=False, why="no_reader")
+        if not self.room.acquire(blocking=False):
+            return reply(last=True, ok=False, why="busy")
+        try:
+            most = VOICE_S * rian_speech.SPEECH["rate"] * 2
+            d = zlib.decompressobj()
+            raw = d.decompress(base64.b64decode(a["sound"], validate=True), most + 1)
+            if len(raw) > most or len(raw) % 2 or not d.eof:
+                return reply(last=True, ok=False, why="too_long" if len(raw) > most else "broken")
+            reply(last=True, **rian_speech.hear(struct.unpack(f"<{len(raw) // 2}h", raw), a.get("lang"), self.speech))
+        except (OSError, ValueError, zlib.error):
+            reply(last=True, ok=False, why="machine")
+        finally:
+            self.room.release()
 
     def _photo(self, a, reply):
         w, h, lang = a.get("w"), a.get("h"), a.get("lang")
@@ -220,6 +239,12 @@ class Device:
         else:
             return {"ok": False, "why": "too_big"}
         return self.call(person, "photo", w=w, h=h, grey=data, lang=lang)
+
+    def voice(self, person, samples, lang):
+        """What the person said (16-bit samples, 16,000 a second), as words to look at before they are sent; the computer keeps nothing."""
+        if len(samples) > VOICE_S * rian_speech.SPEECH["rate"]:
+            return {"ok": False, "why": "too_long"}
+        return self.call(person, "voice", sound=base64.b64encode(zlib.compress(struct.pack(f"<{len(samples)}h", *samples), 9)).decode(), lang=lang)
 
     def chat(self, person, model, question):
         """A model for services/rian_chat_runner.answer; what it was allowed to read is in .read."""

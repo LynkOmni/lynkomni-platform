@@ -77,6 +77,33 @@ class Own(unittest.TestCase):
         finally:
             s.shutdown(); s.server_close()
 
+    def test_a_phone_is_heard_by_the_shops_computer(self):
+        import random
+        from unittest import mock
+        from services import rian_speech
+        got = []
+
+        def hear(samples, lang, model):
+            got.append((len(samples), samples[0], samples[-1], lang, model))
+            return {"ok": True, "text": "Two bags", "look": []}
+        r = random.Random(4)
+        noise = [r.randrange(-32768, 32768) for _ in range(40 * 16_000)]       # the longest and the hardest to make smaller
+        s = H.serve(self.h, "127.0.0.1")
+        try:
+            d = self.device("ama", send=H.over_wifi("127.0.0.1", s.server_port))
+            self.assertEqual("no_reader", d.voice("ama", [1, 2], "en")["why"])
+            self.h.speech = "/models/speech.bin"
+            self.assertEqual("language", d.voice("ama", [900, -900], "en")["why"])       # no language is open yet
+            with mock.patch.object(rian_speech, "hear", hear):
+                self.assertEqual("Two bags", d.voice("ama", noise, "en")["text"])
+                self.assertEqual([(640_000, noise[0], noise[-1], "en", "/models/speech.bin")], got)
+                self.assertEqual("too_long", d.voice("ama", noise + [0], "en")["why"])
+                self.assertEqual("too_long", d.call("ama", "voice", sound=H.base64.b64encode(H.zlib.compress(bytes(1_280_002))).decode(), lang="en")["why"])
+                self.assertEqual("broken", d.call("ama", "voice", sound=H.base64.b64encode(H.zlib.compress(b"abc")).decode(), lang="en")["why"])
+            self.assertEqual("machine", d.call("ama", "voice", sound="%%%", lang="en")["why"])
+        finally:
+            s.shutdown(); s.server_close()
+
     def test_a_role_never_sees_more_than_it_may(self):
         d = self.device("ama"); list(d.chat("ama", "volt", "What does Ama earn?").ask({"system": "", "messages": [{"role": "user", "content": "What does Ama earn?"}]}))
         self.assertNotIn("180,000", json.dumps(self.model.seen))
