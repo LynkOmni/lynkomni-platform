@@ -2,7 +2,8 @@
  *  lines, the count on the icon, installing, and notification health. The port of core/notice.py on catalog/notice.v1.json outside,
  *  install and health; contract/vectors/notice.v1.json proves the two agree. The browser's own notifications are used: free for
  *  LynkOmni, and what is sent through them is locked end to end, so no browser maker can read it. */
-import { NOTICE_OUT } from "./notice.generated.js";
+import { NOTICE_OUT, NOTICE_PERSON } from "./notice.generated.js";
+import { MESSAGES } from "./parts.generated.js";
 import { mayShowPopup, noticeFamily, noticeLevel, presentNotice } from "./notice.js";
 import type { Busy, LockMode, LockWords } from "./notice.js";
 
@@ -54,6 +55,39 @@ export function healthOf(supported: boolean, allowed: Allowed, needsInstall: boo
   return h.order.map((k) => [k, out[k]!]);
 }
 export const firstFix = (c: readonly (readonly [Check, CheckState])[]): Check | null => c.find(([, s]) => s === "fix")?.[0] ?? null;
+
+// ---- what the person chose: how much may ring, quiet times, one cause ------------------------------------------------------------------
+export type HowMuch = (typeof NOTICE_PERSON.how_much)[number];
+export interface QuietTime { why: string; days: readonly number[]; from: number; to: number }
+const ntHas = (list: readonly string[], x: string): boolean => list.includes(x);
+export function wantedKind(kind: string, much: HowMuch = "everything"): boolean {
+  const f = noticeFamily(kind);
+  if (ntHas(NOTICE_PERSON.important_families, f) || much === "everything") return f === "danger" || f === "security" || much !== "danger";
+  return much === "important" && ntHas(NOTICE_PERSON.important_priorities, MESSAGES.kinds[kind]?.priority ?? "normal");
+}
+export function inQuiet(times: readonly QuietTime[], weekday: number, minute: number): number | null {
+  const i = times.findIndex((q) => (q.from < q.to && q.days.includes(weekday) && q.from <= minute && minute < q.to) || (q.from > q.to && ((q.days.includes(weekday) && minute >= q.from) || (q.days.includes((weekday + 6) % 7) && minute < q.to))));
+  return i < 0 ? null : i;
+}
+export function ringsNow(kind: string, much: HowMuch, times: readonly QuietTime[], weekday: number, minute: number, onShift: boolean | null = null, onCall = false): "ring" | "chosen" | "quiet" | "off_shift" {
+  const f = noticeFamily(kind);
+  if (f === "danger" || f === "security") return "ring";
+  if (!wantedKind(kind, much)) return "chosen";
+  if (inQuiet(times, weekday, minute) !== null) return "quiet";
+  return onShift === false && !onCall && ntHas(NOTICE_PERSON.off_shift_holds, f) ? "off_shift" : "ring";
+}
+export interface Fact { id: string | number; kind: string; place: string; device?: string; at: number }
+/** One line for one cause: many devices of one place at once, or very many alike; danger is never folded as a storm. */
+export function foldFacts(facts: readonly Fact[]): { ids: (string | number)[]; why: "one" | "cause" | "storm" }[] {
+  const c = NOTICE_PERSON.cause, st = NOTICE_PERSON.storm, used = new Set<string | number>(), out: { ids: (string | number)[]; why: "one" | "cause" | "storm" }[] = [];
+  for (const f of facts) {
+    if (used.has(f.id)) continue;
+    const near = facts.filter((x) => !used.has(x.id) && x.place === f.place && x.at >= f.at && x.at - f.at <= c.within_s), devices = near.filter((x) => x.device), alike = near.filter((x) => x.kind === f.kind && x.at - f.at <= st.within_s);
+    const line = f.device && new Set(devices.map((x) => x.device)).size >= c.least ? { ids: devices.map((x) => x.id), why: "cause" as const } : alike.length >= st.least && noticeFamily(f.kind) !== "danger" ? { ids: alike.map((x) => x.id), why: "storm" as const } : { ids: [f.id], why: "one" as const };
+    line.ids.forEach((i) => used.add(i)); out.push(line);
+  }
+  return out;
+}
 
 // ---- what this browser is, worked out on the device and never sent --------------------------------------------------------------------
 export interface BrowserLook { ua: string; touch: number; standalone: boolean }

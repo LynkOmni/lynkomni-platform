@@ -89,7 +89,7 @@ export interface SiteReal { text: string; asked: string | null; what: string; wh
 export interface SiteDevice { size: "small" | "phone" | "tablet" | "large"; touch: boolean; keys: boolean; camera: boolean; sound: boolean }
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 /** The Country and language sheet (LITE UPDATE 96): the choosers ready as options, light mode, and what the Lite web app can do now. */
-export interface SiteSettings { open: boolean; langs: string; countries: string; choice: LiteChoice; state: LiteState; install: boolean; installed: boolean; ready: boolean; missing: string }
+export interface SiteSettings { open: boolean; langs: string; countries: string; choice: LiteChoice; state: LiteState; install: boolean; card?: string; installed: boolean; ready: boolean; missing: string }
 export interface SiteLook {
   /** The website's chat (CHAT IDENTITY 119, ts/src/sitechat.ts): its button in the header and, while it is open, the conversation. */
   chat?: { button: string; panel: string }; set?: SiteSettings; tpl?: TemplateDesk; currency?: string; tool?: { v: Record<string, string>; asked: Record<string, string> | null; copied?: string }; countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
@@ -1019,7 +1019,7 @@ export function downloadHtml(d: SiteData, L: SiteLook): string {
   const card = (id: string, head: string, text: string, extra: string): string => `<li class="ws-panel ws-dlcard" id="${id}"><h2>${esc(head)}</h2><p>${esc(text)}</p>${extra}</li>`;
   const soon = `<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_dl_soon"))}</span></p>`;
   const cards = [card("web", t("ws_dl_web"), t("ws_dl_web_text"), `<p><button type="button" class="ws-primary" data-act="site:app">${esc(t("ws_open"))}</button></p>`),
-    card("pwa", t("ws_dl_install"), t("ws_dl_install_text"), ""),
+    card("pwa", t("ws_dl_install"), t("ws_dl_install_text"), L.set?.card ?? ""),
     card("lite", LITE_NAME, t("ws_dl_lite_text"), `${L.set?.installed ? `<p class="ws-soon" role="status">${L.icon("ui-check")}<span>${esc(t("ws_lt_installed"))}</span></p>` : L.set?.install ? `<p><button type="button" class="ws-primary" data-act="site:install">${esc(t("ws_lt_install"))}</button></p>` : ""}${L.set?.ready ? `<p class="ws-soon" role="status">${L.icon("ui-check")}<span>${esc(t("ws_lt_ready"))}</span></p>` : ""}`),
     card("appstore", "App Store", t("ws_dl_store_text"), soon),
     card("gplay", "Google Play", t("ws_dl_store_text"), soon)].join("");

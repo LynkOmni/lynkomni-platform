@@ -12,6 +12,10 @@ test("outside, badge, live, install, switch and health agree with core/notice.py
   for (const [i, d, out] of V.switch) assert.equal(O.switchOffer(i, d), out);
   for (const [s, p, n, a, out, fix] of V.health) { const h = O.healthOf(s, p, n, "ok", a, V.at); assert.deepEqual(h, out); assert.equal(O.firstFix(h), fix); }
 });
+test("how much, quiet times and one cause agree with core/notice.py", () => {
+  for (const [k, h, d, m, s, c, out] of V.rings) assert.equal(O.ringsNow(k, h, V.quiet, d, m, s, c), out, `${k} ${h} ${d} ${m}`);
+  for (const [f, out] of V.fold) assert.deepEqual(O.foldFacts(f), out);
+});
 test("the browser is recognised for its install steps", () => {
   const k = (ua: string, touch = 0) => O.browserKind({ ua, touch, standalone: false });
   assert.equal(k("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1", 5), "ios_safari");

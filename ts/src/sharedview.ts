@@ -2,6 +2,7 @@
  *  audit viewer, consents, test copy and plans and limits. One shared part draws them on every screen that shows them (the Business
  *  app on a phone and the owner's computer view), on the rules of ts/src/shared.ts; words in web/shared (prefix sv_).
  *  The data on these pages is sample data, labelled Sample; the cloud side is services/shared.py. */
+import { noiseCardHtml } from "./noticemore.js";
 import { noticeHtml, type Notice } from "./errorbox.js";
 import { SHARED } from "./shared.generated.js";
 import { binnable, calendarSources, mayAudit, purgeDue, sharedMay } from "./shared.js";
@@ -254,7 +255,7 @@ export function resultsHtml(st: SharedState, o: SharedLook, kindBuilt: (kind: st
   ].filter((r) => MK_WORD[r.kind] && kindBuilt(r.kind));
   const num = (n: number): string => (n >= lo ? String(n) : o.t("sv_mr_few", { n: lo }));
   return `<section class="sv">${intro(o, "sv_mr_intro")}<ul class="rows sv-rows" data-item="totals">${rows.map((r) => `<li><span class="sv-main"><span class="sv-nm">${o.esc(o.t(word(MK_WORD, r.kind)))}</span><span class="sv-sub">${o.esc(o.t("sv_mr_line", { sent: num(r.sent), delivered: num(r.delivered), failed: num(r.failed), acted: num(r.acted) }))}</span></span></li>`).join("")}</ul>
-    <p class="sv-note" data-item="privacy">${o.icon("ui-lock")}<span>${o.esc(o.t("sv_mr_privacy", { n: lo }))}</span></p></section>`;
+    <p class="sv-note" data-item="privacy">${o.icon("ui-lock")}<span>${o.esc(o.t("sv_mr_privacy", { n: lo }))}</span></p>${noiseCardHtml(rows.map((r) => ({ name: o.t(word(MK_WORD, r.kind)), n: r.delivered })), [o.t("sv_role_rider")], [], o.t, String)}</section>`;
 }
 
 /** The page for an id, with its title word. */

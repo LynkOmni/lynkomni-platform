@@ -13,6 +13,7 @@ import type { Line } from "./notify.js";
 import { askBox, lookup } from "./assist.js";
 import type { Entry as KEntry } from "./assist.js";
 import { deviceCrumbs } from "./devicekit.js";
+import { outsideFrom } from "./noticedevice.js";
 import { nameEntries } from "./names.js";
 import { menuWhereIs } from "./menuorder.js";
 import { IdeasHost, ideasLinksHtml, ideasService, ideasSheetHtml, ideasTyped } from "./ideasview.js";
@@ -65,6 +66,7 @@ export class DeviceShell {
   private lesson: LnLesson | null = null;
   constructor(private h: DsHost, opts: { firstRun?: boolean } = {}) {
     this.firstRun = opts.firstRun ?? true;
+    if (h.lines) outsideFrom(() => h.lines!());                                   // the same lines in the device's own top bar and on its locked screen (NOTICE)
     this.ideas = new IdeasHost("you", () => ({ service: this.ideasFor()?.service ?? "", language: this.h.locale().language }));
     (globalThis as unknown as { __dsh?: DeviceShell }).__dsh = this;   // lets the layout test open each panel in every language
   }

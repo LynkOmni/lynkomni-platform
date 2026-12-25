@@ -1,0 +1,99 @@
+"""NOTICE for people, teams and guests (services/notice_care.py)."""
+import os, sys, unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from core import notice as N  # noqa: E402
+from services.messages import Notifier  # noqa: E402
+from services.notice_care import NoticeCare, UndoFirst  # noqa: E402
+from services.notify_settings import Settings  # noqa: E402
+
+MON10 = 1_800_266_400 - (1_800_266_400 % 86400) + 10 * 3600           # ten in the morning, UTC
+
+
+class Care(unittest.TestCase):
+    def setUp(self):
+        self.n = Notifier(); self.off = {}; self.told = []
+        self.c = NoticeCare(self.n, Settings(self.n), on_shift=lambda p: self.off.get(p), emit=lambda *a: self.told.append(a))
+
+    def send(self, kind, person, ev, now=MON10, **kw):
+        return self.c.notify(kind, person, ev, now, **{"business": "b1", **kw})
+
+    def test_how_much_never_lowers_danger_or_security(self):
+        self.c.set_how_much("ama", "danger")
+        self.assertEqual(self.send("order_step", "ama", "e1")["channels"], ["bell"])
+        self.assertEqual(self.send("new_sign_in", "ama", "e2", business=None)["rings"], "ring")
+        self.assertEqual(self.send("protection_alert", "ama", "e3")["rings"], "ring")
+
+    def test_off_shift_waits_and_the_sender_sees_it_first(self):
+        self.off["jean"] = False
+        self.assertEqual(self.send("staff_request", "jean", "e1")["rings"], "off_shift")
+        self.assertEqual(self.c.before_sending("ama", "jean", "staff_request", MON10 + 9)["start"], "then")
+        self.assertEqual(self.c.before_sending("ama", "jean", "protection_alert")["start"], "now")
+        self.c.send_at("jean", "staff_request", "e9", MON10 + 9, business="b1"); self.c.send_at("jean", "staff_request", "e10", MON10 + 9, business="b1")
+        self.assertEqual(self.c.withdraw("e9"), 1); self.assertEqual(self.c.due(MON10), []); self.off["jean"] = True
+        self.assertEqual([r["rings"] for r in self.c.due(MON10 + 9)], ["ring"])
+
+    def test_everything_about_one_thing_stops_at_once(self):
+        r = self.send("booking_confirmed", "ama", "e1", record="B7")
+        self.c.pause_about("ama", ["B7"])
+        self.assertTrue(self.n.lines[r["nid"]]["cleared"])
+        self.assertEqual(self.send("booking_reminder", "ama", "e2", record="B7")["state"], "suppressed")
+        self.c.start_again("ama", ["B7"]); self.assertNotEqual(self.send("booking_reminder", "ama", "e3", record="B7")["state"], "suppressed")
+
+    def test_a_copy_only_after_a_yes(self):
+        self.c.ask_copy("ama", "ben"); self.send("protection_alert", "ama", "e1")
+        self.assertFalse([l for l in self.n.lines.values() if l["person"] == "ben"])
+        self.c.answer_copy("ben", "ama", True); self.send("protection_alert", "ama", "e2"); self.send("order_step", "ama", "e3")
+        self.assertEqual([l["kind"] for l in self.n.lines.values() if l["person"] == "ben"], ["protection_alert"])
+        self.c.end_copy("ama", "ben"); self.send("protection_alert", "ama", "e4")
+        self.assertEqual(len([l for l in self.n.lines.values() if l["person"] == "ben"]), 1)
+
+    def test_not_for_me_goes_to_the_right_person_and_only_suggests(self):
+        r = self.send("staff_request", "ama", "e1", role="manager")
+        self.c.not_for_me(r["nid"], "ama", "ben", MON10)
+        self.assertEqual(self.n.lines[r["nid"]]["done_by"], "ben"); self.assertEqual(self.told[0][1], "suggestion")
+        own = self.send("new_sign_in", "ama", "e2", business=None)
+        with self.assertRaises(PermissionError):
+            self.c.not_for_me(own["nid"], "ama", "ben", MON10)
+
+    def test_one_cause_one_line_and_no_person_in_the_noise_report(self):
+        facts = [{"id": i, "kind": "device_health", "place": "shop", "device": d, "at": MON10 + i} for i, d in enumerate(("till", "camera", "fridge", "printer"))]
+        out = self.c.one_line("b1", facts, "manager", ["ama"], MON10)
+        self.assertEqual([(w, k) for w, k, _ in out], [("cause", 4)])
+        self.send("staff_request", "ama", "x1", role="cashier")
+        self.assertNotIn("ama", str(self.c.noise("b1", MON10)))
+
+    def test_too_many_for_the_job_tells_the_role_not_the_person(self):
+        for i in range(N.REG["team"]["job_limit_an_hour"]["rider"] + 1):
+            self.c.rung.append({"person": "ben", "role": "rider", "business": "b1", "kind": "staff_request", "at": MON10, "nid": str(i)})
+        self.assertEqual(self.c.over_limit("b1", MON10 + 60), ["rider"])
+
+    def test_must_read_drill_trial_and_last_week(self):
+        self.c.must_read("b1", "notice1", ["ama", "ben"]); self.c.have_read("b1", "notice1", "ama")
+        self.assertEqual(self.c.unread("b1", "notice1"), ["ben"])
+        d = self.c.drill("leak", MON10, [{"seconds": None}, {"seconds": 40}]); self.assertEqual((d["answered_at_step"], d["practice"]), (2, True))
+        self.assertFalse(self.c.drill_due("leak", MON10 + 86400)); self.assertTrue(self.c.drill_due("leak", MON10 + 31 * 86400))
+        self.assertEqual([self.c.trial(5, 5), self.c.trial(100, 9), self.c.trial(100, 10)], ["trying", "open_to_all", "stopped"])
+        self.send("order_step", "ama", "e1"); self.send("new_sign_in", "ama", "e2", business=None)
+        self.assertEqual((self.c.last_week("ama", MON10 + 60), self.c.last_week("ama", MON10 + 60, "danger")), (2, 1))
+
+    def test_a_guest_is_told_about_one_thing_until_it_is_over(self):
+        self.c.tell_me("queue_ticket", "T1", "push:1", MON10)
+        self.assertEqual(self.c.guest_step("queue_ticket", "T1", MON10 + 1), "push:1"); self.assertIsNone(self.c.guest_step("queue_ticket", "T2", MON10 + 1))
+        self.assertEqual(self.c.guest_step("queue_ticket", "T1", MON10 + 2, over=True), "push:1"); self.assertIsNone(self.c.guest_step("queue_ticket", "T1", MON10 + 3))
+        with self.assertRaises(ValueError):
+            self.c.tell_me("vote", "V1", "push:1", MON10)
+
+    def test_ten_seconds_to_undo(self):
+        done = []; u = UndoFirst(lambda n, a: done.append((n, a)))
+        u.act("1", "approve", 100); self.assertTrue(u.undo("1")); u.act("2", "deny", 100); u.tick(109); self.assertEqual(done, [])
+        u.tick(110); self.assertEqual(done, [("2", "deny")]); self.assertEqual(u.act("3", "acknowledge", 100, danger=True), "done")
+
+    def test_quiet_times_need_a_reason_a_day_and_two_times(self):
+        for bad in (("party", [0], 1, 2), ("sleep", [], 1, 2), ("sleep", [7], 1, 2), ("sleep", [0], 5, 5)):
+            with self.assertRaises(ValueError):
+                self.c.add_quiet("ama", *bad)
+
+
+if __name__ == "__main__":
+    unittest.main()

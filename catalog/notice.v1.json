@@ -261,7 +261,7 @@
    "id": "install_card",
    "family": "install",
    "shape": "bottom_sheet",
-   "file": "ts/src/lite.ts",
+   "file": "ts/src/noticecards.ts",
    "who": "a visitor or person who has come back",
    "often": "after a second useful visit, then by the asking rule",
    "build": "NOTICE step 4"
@@ -279,7 +279,7 @@
    "id": "privacy_card",
    "family": "permission",
    "shape": "bottom_sheet",
-   "file": "ts/src/storage.ts",
+   "file": "ts/src/noticecards.ts",
    "who": "a visitor where the country's law asks for it, or if something optional is ever kept",
    "often": "at most once a year",
    "build": "NOTICE step 4"
@@ -720,5 +720,78 @@
   ],
   "quiet_after_days": 7,
   "without": "Where notifications cannot work: the bell, email, a count on the tab, a dot on its icon and a sound while the page is open."
+ },
+ "person": {
+  "note": "What one person may choose about all of it. Danger and security are never lowered by any of these.",
+  "how_much": [
+   "everything",
+   "important",
+   "danger"
+  ],
+  "important_priorities": [
+   "critical",
+   "high"
+  ],
+  "important_families": [
+   "danger",
+   "security",
+   "call"
+  ],
+  "quiet_reasons": [
+   "worship",
+   "class",
+   "sleep",
+   "meeting",
+   "off_shift"
+  ],
+  "quiet_most": 10,
+  "off_shift_holds": [
+   "work"
+  ],
+  "later_min": {
+   "half_hour": 30
+  },
+  "copy": "A person of trust gets a copy of danger messages only after they said yes, and either of the two ends it at any time.",
+  "discreet": "A neutral name, picture and words. Danger still says its level.",
+  "sound_diary": 10,
+  "undo_s": 10
+ },
+ "team": {
+  "job_limit_an_hour": {
+   "note": "Working values: above it the manager is told, never the worker blamed.",
+   "rider": 12,
+   "cashier": 15,
+   "kitchen_staff": 30,
+   "stock_staff": 15,
+   "manager": 20,
+   "owner": 12,
+   "accountant": 10
+  },
+  "cause": {
+   "note": "Many devices of one place that stop within a short time have one cause: one line, not one for each.",
+   "least": 3,
+   "within_s": 120
+  },
+  "storm": {
+   "note": "Very many alike in a minute become one line with a count. Danger is never folded into another person's danger.",
+   "least": 5,
+   "within_s": 60
+  },
+  "trial_days": 7,
+  "trial_people": 20,
+  "trial_stop_pct": 10,
+  "drill": "Once a month for each danger chain, always marked Practice: who answered, how fast, where it stopped."
+ },
+ "guest": {
+  "note": "Without an account: only for one order, ticket or booking, and it ends by itself.",
+  "ends_after_days": 7,
+  "for": [
+   "delivery",
+   "market_order",
+   "order",
+   "queue_ticket",
+   "repair",
+   "shipment"
+  ]
  }
 }

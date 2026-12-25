@@ -207,6 +207,56 @@ def first_fix(checks):
     return next((k for k, s in checks if s == "fix"), None)
 
 
+def wanted(kind, how_much="everything"):
+    """Whether a message of this kind may ring for someone who chose how much may reach them. It always waits in the bell."""
+    p = REG["person"]
+    if family(kind) in p["important_families"] or how_much == "everything":
+        return family(kind) in ("danger", "security") or how_much != "danger"
+    return how_much == "important" and KINDS[kind]["priority"] in p["important_priorities"]
+
+
+def in_quiet(times, weekday, minute):
+    """The quiet time on now, or None. times: [{why, days: [0 to 6, Monday first], from, to}] in minutes of the day; one that ends
+    before it starts goes on into the next morning."""
+    for i, q in enumerate(times):
+        a, b, d = q["from"], q["to"], q["days"]
+        if (a < b and weekday in d and a <= minute < b) or (a > b and ((weekday in d and minute >= a) or ((weekday - 1) % 7 in d and minute < b))):
+            return i
+    return None
+
+
+def rings(kind, how_much="everything", times=(), weekday=0, minute=0, on_shift=None, on_call=False):
+    """ring, or why it only waits in the bell: chosen, quiet or off_shift. on_shift: None when the person has no shifts."""
+    if family(kind) in ("danger", "security"):
+        return "ring"
+    if not wanted(kind, how_much):
+        return "chosen"
+    if in_quiet(times, weekday, minute) is not None:
+        return "quiet"
+    if on_shift is False and not on_call and family(kind) in REG["person"]["off_shift_holds"]:
+        return "off_shift"
+    return "ring"
+
+
+def fold(facts):
+    """One line for one cause (points 111 and 112). facts: [{id, kind, place, device?, at}] oldest first. Returns lines
+    [{ids, why}]: why is one (itself), cause (many devices of one place at once) or storm (many alike at once)."""
+    c, st = REG["team"]["cause"], REG["team"]["storm"]
+    out, used = [], set()
+    for f in facts:
+        if f["id"] in used:
+            continue
+        near = [x for x in facts if x["id"] not in used and x["place"] == f["place"] and 0 <= x["at"] - f["at"] <= c["within_s"]]
+        if f.get("device") and len({x["device"] for x in near if x.get("device")}) >= c["least"]:
+            ids, why = [x["id"] for x in near if x.get("device")], "cause"
+        else:
+            alike = [x for x in near if x["kind"] == f["kind"] and x["at"] - f["at"] <= st["within_s"]]
+            ids, why = ([x["id"] for x in alike], "storm") if len(alike) >= st["least"] and family(f["kind"]) != "danger" else ([f["id"]], "one")
+        used.update(ids)
+        out.append({"ids": ids, "why": why})
+    return out
+
+
 def answers(kind):
     """The nine questions, answered for one message (point 98). Every answer comes from a register; a missing one is an error."""
     k, p = KINDS[kind], present(kind)

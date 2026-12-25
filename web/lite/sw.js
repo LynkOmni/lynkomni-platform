@@ -50,3 +50,28 @@ self.addEventListener("message", (e) => {
     for (const u of e.data.urls ?? []) { const n = nameOf(u); if (n && FILES.has(n) && !(await cache.match(new URL(n, base)))) await cache.add(new URL(n, base)).catch(() => undefined); }
   })());
 });
+
+/* NOTICE (owner 2026-12-25): notifications with the page closed. services/web_push.py writes these letters, locked for this device:
+   t the matter, h the title, b the words, u the address inside LynkOmni, s silent, r ring again, k stays until answered, a answers that
+   work from here, x take it back. Nothing outside LynkOmni is ever opened, and what is over or answered leaves the device. */
+self.addEventListener("push", (e) => e.waitUntil((async () => {
+  let m = null; try { m = e.data?.json(); } catch { /* not ours to read */ }
+  const reg = self.registration;
+  if (m?.x) { for (const n of await reg.getNotifications({ tag: String(m.t) })) n.close(); return; }
+  const one = m && typeof m === "object" ? m : { t: "plain", h: "LynkOmni", b: "", u: "/notifications" };          // always something, never silence
+  await reg.showNotification(String(one.h ?? "LynkOmni"), { body: String(one.b ?? ""), tag: String(m?.t ?? "plain"), silent: Boolean(m?.s) && !m?.r, renotify: Boolean(m?.r), requireInteraction: Boolean(m?.k), ...(m?.at ? { timestamp: m.at * 1000 } : {}),
+    icon: new URL("pwa-192.png", base).href, data: { u: m?.u ?? "/notifications" }, actions: (m?.a ?? []).slice(0, 2).map(([action, title]) => ({ action, title })) });
+  try { const open = (await reg.getNotifications()).length; await self.navigator.setAppBadge?.(open); } catch { /* no count on this icon */ }
+})()));
+self.addEventListener("notificationclick", (e) => {
+  const u = String(e.notification.data?.u ?? "/"), to = new URL(u.startsWith("/") && !u.startsWith("//") ? u : "/", self.location.origin);
+  e.notification.close();
+  e.waitUntil((async () => {
+    const pages = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    if (e.action) { for (const p of pages) p.postMessage({ type: "notice-answer", action: e.action, tag: e.notification.tag }); if (pages.length) return; }
+    const here = pages.find((p) => new URL(p.url).origin === to.origin);
+    if (here) { await here.focus(); here.postMessage({ type: "notice-open", address: to.pathname + to.search }); return; }
+    if (e.action) to.searchParams.set("answer", e.action);
+    await self.clients.openWindow(to.href);
+  })());
+});

@@ -11,6 +11,9 @@
 import { loadPrefs, savePrefs } from "./soundprefs.js";
 import { ACCESS_KINDS, deviceAccessHtml, openMicrophone } from "./permissions.js";
 import { SoundHost, soundChoiceHtml } from "./soundview.js";
+import { outsideChoiceHtml, outsideHtml, outsideNotes } from "./noticedevice.js";
+import type { OutsideMode } from "./noticedevice.js";
+import { NOTICE_PERSON } from "./notice.generated.js";
 import type { Access } from "./permissions.js";
 import type { Volume } from "./soundprefs.js";
 import { esc } from "./shell.js";
@@ -57,6 +60,10 @@ export class EmKit extends PageWait {
   user: ToneSetting = (({ tones, vibration, volume }) => ({ tones, vibration, volume }))(loadPrefs());
   silent = false;
   quietHours = false;
+  /** Beside the device: LynkOmni open, or what the device itself shows in its top bar and on its locked screen (NOTICE). */
+  outside: OutsideMode = "open";
+  /** An answer given from the top bar can be taken back for ten seconds (NOTICE_PERSON undo_s). */
+  answered: { nid: string; at: number } | null = null;
   sheet: "" | "settings" | "sounds" | "access" | "hardware" | "delivery" = "";
   /** This device's access (PERMISSIONS UPDATE, section 109): decided once by the owner or a manager; staff are never asked. */
   access: Partial<Record<Access, boolean>> = {};
@@ -246,6 +253,7 @@ export function kitControl(k: EmKit, t: T): string {
     <label><input type="checkbox" data-kit="practice" ${k.practice ? "checked" : ""}> <span>${esc(t("emk_practice"))}</span></label>
     <label><input type="checkbox" data-kit="quiet" ${k.quietHours ? "checked" : ""}> <span>${esc(t("emk_quiet_hours"))}</span></label>
     <label><input type="checkbox" data-kit="firstopen" ${k.firstOpen ? "checked" : ""}> <span>${esc(t("emk_first_open"))}</span></label>
+    ${k.customerFacing ? "" : outsideChoiceHtml(k.outside, t)}
     <button type="button" class="emk-btn" data-act="emk:sheet:settings">${esc(t("emk_device_settings"))}</button></div>${hardwarePanelHtml(t, k.hw)}`;
 }
 /** The control changes: what the cloud says, practice mode and quiet hours. */
@@ -253,6 +261,7 @@ export function kitChange(k: EmKit, el: HTMLInputElement & HTMLSelectElement, bu
   const w = el.dataset["kit"]; if (!w) return false;
   if (w.startsWith("hw:")) { k.hw.set(w.slice(3), el.value); return true; }
   if (w === "link") { const v = el.value as Link; if (v === "request") k.offered(business, sentBy); else k.cloud(v); }
+  else if (w === "outside") k.outside = el.value === "bar" || el.value === "locked" ? el.value : "open";
   else if (w === "practice") k.practice = el.checked;
   else if (w === "firstopen") { k.setFirstOpen(el.checked); }
   else if (w === "quiet") k.quietHours = el.checked;
@@ -289,6 +298,12 @@ export function wireKit(k: EmKit, o: { t: T; icon: Icon; online: () => boolean; 
       if (!b || b.hasAttribute("disabled")) return;
       const a = b.dataset["act"] ?? "";
       if (a.startsWith("sy:") && b.closest(".emk-sheet")) { e.stopImmediatePropagation(); k.press("key"); k.soundHost(o.redraw).act(a); return; }
+      if (a.startsWith("nx:")) {                                    // the device's own top bar or locked screen: a harmless answer there, everything else opens LynkOmni
+        e.stopImmediatePropagation(); k.press("key"); const [, what = "", nid = ""] = a.split(":"), n = outsideNotes(o.t, Date.now()).find((l) => l.nid === nid);
+        if (what === "undo" && k.answered) { const l = outsideNotes(o.t, Date.now(), true).find((x) => x.nid === nid); if (l) { l.acknowledged = false; l.seen = false; } k.answered = null; o.redraw(); return; }
+        if (what === "here" && n) { n.acknowledged = true; n.seen = true; k.answered = { nid: n.nid, at: Date.now() }; for (let i = 1; i <= NOTICE_PERSON.undo_s; i++) setTimeout(() => { if (k.answered && k.outside !== "open") o.redraw(); }, i * 1000 + 20); } else { if (n) n.seen = true; k.outside = "open"; }
+        o.redraw(); return;
+      }
       if (a === "emk:sheet:sounds") k.soundHost(o.redraw);
       if (a.startsWith("emk:")) { e.stopImmediatePropagation(); k.act(a, look()); o.redraw(); return; }
       const dev = o.device?.() ?? document.getElementById("rig");
@@ -330,6 +345,10 @@ export function wireKit(k: EmKit, o: { t: T; icon: Icon; online: () => boolean; 
       if (sh) screen.insertAdjacentHTML("beforeend", sh);
       const ih = locked ? "" : intakeSheetHtml(o.t, k.hw) + fixSheetHtml(o.t, k.hw, k.emulatorId);                         // sending a file, photo or paper form instead (D19 to D21)
       if (ih) screen.insertAdjacentHTML("beforeend", ih);
+      if (k.outside !== "open") {
+        const now = Date.now(), at = new Intl.DateTimeFormat(look().lang ?? "en", { hour: "2-digit", minute: "2-digit" });
+        screen.insertAdjacentHTML("beforeend", outsideHtml(k.outside, outsideNotes(o.t, now), o.t, o.icon, { shared: k.role !== null, clock: (ms) => at.format(ms), now, undo: k.answered && now - k.answered.at < NOTICE_PERSON.undo_s * 1000 ? { nid: k.answered.nid, left: Math.ceil(NOTICE_PERSON.undo_s - (now - k.answered.at) / 1000) } : null }));
+      }
     },
   };
 }
