@@ -910,8 +910,8 @@
    "n": 40,
    "name": "From chat to sale",
    "group": "team",
-   "state": "later",
-   "where": "LynkCRM and LynkInv doors (14)"
+   "state": "engine",
+   "where": "chatsale.ts ChatSale; chatdoors.ts cdRoad"
   },
   {
    "n": 41,
