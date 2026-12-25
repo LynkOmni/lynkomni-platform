@@ -280,7 +280,7 @@ class Images:
                          "state": state, "review": ("asked" if held_by_person else scan["state"]) if state == "accepted" else None, "described": False,
                          "asked_about": [p["reason"] for p in problems] if held_by_person else [], "fingerprint": found["fingerprint"], **({"look": PL.look(pw, ph, rgba)} if kind == "product_photo" else {}),
                          "visibility": visibility or (BR.B["avatar_visibility"]["default"] if person else None), "reports": 0})
-        if s.review and (held_by_person or scan["state"] == "held"):
+        if s.review and BR.KINDS[kind]["who"] != "advertiser" and (held_by_person or scan["state"] == "held"):   # an advert's photo is looked at with its advert (services/ad_files.py)
             s.review(pid, owner, "asked" if held_by_person else "held")
         if person:
             s._emit(owner, "ProfilePictureChanged", {"lynkid": s.p.account._lynkid(owner), "visibility": s.pics.get(pid)["visibility"]}, person=True)

@@ -4239,6 +4239,36 @@
    "blocks_note": "individual riders and food delivery in any country"
   },
   {
+   "id": "video_processing",
+   "name": "Making adverts' videos smaller and taking their sound out",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Shrinking a video needs LynkOmni's own media workers in the cloud; the sandbox keeps the video as it came and the pages play it muted.",
+   "placeholders": [
+    {
+     "file": "services/ad_files.py",
+     "token": "SandboxVideoWork"
+    }
+   ],
+   "done_when": "Every advert video is kept without sound, in the sizes each place needs, small enough for a slow network, with no location or camera data.",
+   "blocks_note": "showing real advertisers' videos"
+  },
+  {
+   "id": "video_safety_scan",
+   "name": "LynkOmni's own safety scan for videos",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The scan runs on LynkOmni's own servers in production; the sandbox answers clean so the screens can be tried.",
+   "placeholders": [
+    {
+     "file": "services/ad_files.py",
+     "token": "SandboxVideoSafety"
+    }
+   ],
+   "done_when": "Every video is scanned picture by picture on LynkOmni's own servers before anyone else sees it, and anything doubtful waits for a person.",
+   "blocks_note": "showing real advertisers' videos"
+  },
+  {
    "id": "picture_processing",
    "name": "Picture resizing and WebP (the real picture processor)",
    "blocks": [],

@@ -6,6 +6,7 @@ import time
 
 from core import ad_media, ad_sales as A
 from core.regions import COUNTRIES, country, enabled
+from services.ad_files import AdFiles, FileRefused
 from services.ads import REPORT_MIN
 from services.control import COMPANY
 
@@ -17,7 +18,7 @@ class AdSales:
     def __init__(self, platform):
         self.p, self.c, self.ads = platform, platform.c, platform.ads
         self.desk, self.camp, self.shops, self.files, self.n = A.Sales({}), {}, {}, {}, 0
-        self.ads.sales = self
+        self.ads.sales, self.studio = self, AdFiles(platform)
 
     def _log(self, what, **more): self.c.store.append(COMPANY, "server", what, more)
 
@@ -37,7 +38,12 @@ class AdSales:
         return out
 
     # ---- the advertiser
+    def _settled(self, who, media, advertiser=None):
+        org = self.desk.teams.get(who, "")
+        return self.studio.settle(advertiser if org == "staff" and advertiser else org, media)
+
     def draft(self, who, ad, i=None):
+        ad = {**ad, "media": self._settled(who, ad.get("media"), ad.get("advertiser"))}
         if i is None: self.n += 1; i = f"ad{self.n}"
         r = self.desk.draft(who, i, ad)
         if r: raise PermissionError(r) if r == "not_yours" else ValueError(r)
@@ -54,6 +60,9 @@ class AdSales:
         return r
 
     def words(self, who, i, words, now=None, media=None):
+        if media:
+            try: media = {"now": self._settled(who, media["now"])}
+            except FileRefused as e: return e.reason
         r = self.desk.words(who, i, words, _min(now), media)
         if not r: self._log("adsale.words_sent", ad=i)
         return r
@@ -91,10 +100,13 @@ class AdSales:
     def look(self, who, i, outcome, rule="", why="", now=None):
         a = self.desk.ads.get(i)
         first = bool(a and a["state"] == "checking")
+        files = self.media(i) if a else None
         r = self.desk.look(who, i, outcome, rule, why, _min(now))
         if r: return r
         self._log("adsale.looked", ad=i, by=who, outcome=outcome, rule=rule)
-        if outcome == "approved": self._sync(i, who) if first else self._sync(i)
+        if outcome == "approved":
+            self.studio.looked(files, who)
+            self._sync(i, who) if first else self._sync(i)
         return ""
 
     def _sync(self, i, reviewer=None):
@@ -113,7 +125,19 @@ class AdSales:
         """What a screen draws for this campaign beside its words: only files a person has approved, never a sold-out product, and words
         alone in lite mode (core/ad_media.py shown). None when the campaign is not sold here."""
         i = next((k for k, v in self.camp.items() if v == cid), None)
-        return None if i is None else {**ad_media.shown(self.files.get(i), stock or {}, lite), "media": None if lite else self.files.get(i), "plays_itself": ad_media.plays_itself(self.desk.ads[i]["stream"])}
+        if i is None: return None
+        m = self.files.get(i) if not lite and self.studio.may_show(self.files.get(i)) else None
+        return {**ad_media.shown(m, stock or {}, lite), "media": m, "plays_itself": ad_media.plays_itself(self.desk.ads[i]["stream"])}
+
+    def used(self, org):
+        """The files of this advertiser's adverts that run, wait or are kept as drafts."""
+        out = set()
+        for a in self.desk.ads.values():
+            if a["advertiser"] == org and a["state"] not in ("ended", "refused"):
+                for m in (a["media"], a["new_media"] and a["new_media"]["now"]): out |= set(self.studio.ids(m))
+        return out
+
+    def remove_file(self, who, i): return self.studio.remove(self.desk.teams.get(who, ""), i, self.used(self.desk.teams.get(who, "")))
 
     def _events(self, i): return self.ads._valid(self.camp[i])
 
