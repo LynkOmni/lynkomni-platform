@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XuC12QBpdbLR1PRQ5IYjVsaSZQqabFM2WvaZpxa7jFk=' 'sha256-g+8e9cRVXBHSZCC3ftLaYhb09VuwOfmfhg/H7cmeKPg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XuC12QBpdbLR1PRQ5IYjVsaSZQqabFM2WvaZpxa7jFk=' 'sha256-ifkzEK4Xxd3Kqy6lZ8zSbA17GwWiWUhSTj1x0O6PxzE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -75182,7 +75182,7 @@ class PropertyJoin {
         const q = this.S.req(this.L.signing[l.id] ?? ""), open = q && this.S.open(q) && q.hash === H.hash(l);
         return `<div class="acl-acts">${open ? `<p class="note">${pqEsc(this.t("sg_s_sent"))}</p>${v.sampleOn ? this.S.next(q).map((x) => `<button class="secondary" data-act="of:prp:jsign:${l.id}:${pqEsc(x)}">${pqEsc(this.t("sg_sign_as", { name: x }))}</button>`).join("") : ""}` : v.btn(`jask:${l.id}`, "prp_ask_sign")}</div>`;
     }
-    codeBox() { const v = this.v, a = this.seen; return v.section(this.t("sch_code_f"), `${v.form(v.field("jcode", "sch_code_f", "K7QM-2XWP-9DRT"), v.btn("jlook", "sc_f_check"))}${a ? `<p role="status"><strong>${pqEsc(this.t(PJ_CODE[a.answer]))}</strong>${a.from ? ` <bdi>${pqEsc(`${a.from} – ${a.to ?? ""}`)}</bdi>` : ""}</p>` : ""}`); }
+    codeBox() { const v = this.v, a = this.seen; return v.section(this.t("sch_code_f"), `${v.form(v.field("jcode", "sch_code_f", "K7QM-2XWP-9DRT"), v.btn("jlook", "bi_check"))}${a ? `<p role="status"><strong>${pqEsc(this.t(PJ_CODE[a.answer]))}</strong>${a.from ? ` <bdi>${pqEsc(`${a.from} – ${a.to ?? ""}`)}</bdi>` : ""}</p>` : ""}`); }
     mapBox() { const v = this.v, s = this.L.spots[v.P.id]; return v.section(this.t("prp_on_map"), `<p class="note">${pqEsc(this.t("prp_advert_rule"))}</p>${s ? `<p><bdi>${pqEsc(`${(s.lat / 1e6).toFixed(5)}, ${(s.lon / 1e6).toFixed(5)}`)}</bdi></p>` : ""}${v.form(v.field("jspot", "prp_on_map", "48.85660, 2.35220", "text"), v.btn("jmap", "acl_save"))}`); }
     advertBox() {
         const v = this.v, H = v.H, L = this.L;

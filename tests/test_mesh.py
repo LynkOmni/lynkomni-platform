@@ -4,7 +4,7 @@ import os
 import subprocess
 import sys
 import unittest
-os.environ["LYNK_MODE"] = "sandbox"
+import unittest.mock
 from core import mesh as M  # noqa: E402
 from services.mesh import MeshCloud, open_area, packet_body, seal_area, signed, signing_pair  # noqa: E402
 from services.platform import Platform  # noqa: E402
@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class Mesh(unittest.TestCase):
     def setUp(self):
+        mode = unittest.mock.patch.dict(os.environ, {"LYNK_MODE": "sandbox"}); mode.start(); self.addCleanup(mode.stop)   # for this test only: everything on, simulators
         self.p = Platform()
         self.p.register("m1", "RW")
         self.t = 1_800_000_000
