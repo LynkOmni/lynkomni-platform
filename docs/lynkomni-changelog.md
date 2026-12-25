@@ -60,6 +60,12 @@ LynkSupport is a product of its own, and seven parts of the blueprint are writte
 - A business can run its own help desk: $0, $15, $49 or $149 a month for the whole organisation, with its helpers and the same LynkChat plan inside. LynkOmni's own help stays free. LynkChat's plan cards show its messages, its answers by LynkAssist and its history.
 - LynkAds' and LynkQuery's approved prices are locked in the code and shown nowhere until the lawyer clears their names.
 - Blueprint sections 122 to 128 are written: LIVE ALERTS, Continue with LynkOmni, SUPPORT, CHAT, LynkAds, LynkQuery and LynkRian, each with its build table, so no section can close with one of them open.
+## v0.433.2 (2026-12-25)
+A faster account page, and screen checks that always finish.
+- The account page opens faster on slow phones: My learning, From your suppliers and Businesses you supply load right after the first screen, and the long footer is drawn just after it, in its own place.
+- LynkVote's two answers fit on a small phone in every language (Kinyarwanda was too wide).
+- A page always carries every word of the parts it loads later. This also brought back nine words the owner's view was missing.
+- GitHub shares the owner's view out over four of its typing checks, so none runs out of time, and downloads the code a second time when the first download is stuck.
 
 ## v0.433.1 (2026-12-25)
 The checks have everything the tests need.

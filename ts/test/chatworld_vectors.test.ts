@@ -4,11 +4,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { ChatUse, checkLook, nearestLook } from "../src/chatlook.js";
 import { LiveShared } from "../src/chatgroup.js";
-import { ChatPaths } from "../src/chatteam.js";
+import { Branches, ChatPaths, openAtClose, week } from "../src/chatteam.js";
 import type { ChatPath } from "../src/chatteam.js";
 import { Agreements, RefundMirror, SharedBaskets, ShopRequests, zoneDayEnd } from "../src/chatdeal.js";
 import type { DeTerms } from "../src/chatdeal.js";
-import { Senders, fairHour, scam, takeBack } from "../src/chattrust.js";
+import { Senders, closeBusiness, fairHour, scam, takeBack } from "../src/chattrust.js";
 import type { TrFacts, TrMessage, TrMsg } from "../src/chattrust.js";
 import { LiveInbox } from "../src/inboxlive.js";
 import { OfflineDesk } from "../src/chatreach.js";
@@ -72,4 +72,8 @@ test("a look is judged and made smaller the same way on every plan", () => { for
 test("customers walk the approved path while a newer one is written", () => {
   const P = new ChatPaths("pro"), steps = [{ id: "a", kind: "say" as const, text: "Old (sample)", next: "p" }, { id: "p", kind: "person" as const, text: "" }], id = P.save({ name: "Hours", start: "a", steps }, "ana").id!; assert.equal(P.all[0]!.running, null); P.try(id); assert.ok(P.switchOn(id, "ben").ok); P.save({ id, name: "Hours", start: "a", steps: [{ ...steps[0]!, text: "New (sample)" }, steps[1]!] }, "ana");
   assert.equal(P.all[0]!.running!.steps[0]!.text, "Old (sample)"); assert.equal(P.switchOn(id, "ben").why, "try_first"); P.try(id); P.switchOn(id, "ben"); assert.equal(P.all[0]!.running!.steps[0]!.text, "New (sample)");
+});
+test("branches, closing for good, the day and the week agree", () => {
+  for (const c of V["branches"] as unknown as Any[]) { const B = new Branches(); for (const [id, b] of Object.entries(c.branches as Record<string, Any>)) B.add({ id, strict: null, ...b }); for (const [[branch, brand, lang, at], want] of c.asks as Any[]) { const r = B.branchFor({ ...(branch ? { branch } : {}), brand, lang }, at); assert.deepEqual(r && [r.branch, r.why], want); } }
+  for (const c of V["closing"] as unknown as Any[]) assert.deepEqual(closeBusiness(c.chats, c.goes), c.out); for (const c of V["week"] as unknown as Any[]) assert.deepEqual(week(c.rows), c.out); for (const c of V["at_close"] as unknown as Any[]) assert.deepEqual(openAtClose(c.convs, 20, 80), c.out);
 });

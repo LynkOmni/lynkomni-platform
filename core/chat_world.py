@@ -10,6 +10,7 @@ import re
 import unicodedata
 from zoneinfo import ZoneInfo
 
+from core import bizcal
 from core.usernames import skeleton
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -189,7 +190,49 @@ def hold_after_report(bad, sent):
     return bad >= TRUST["bad_min"] and bad * 10000 > sent * TRUST["bad_share_bp"]
 
 
+def helper_act(act):
+    """What an outside assistant may do in a chat by itself: write, marked and limited. Anything binding waits for the person's own yes."""
+    return "person_only" if act in TRUST["helper_never"] else ""
+
+
 def take_back(by, kind, sent_at, who, at, removed=False):
     if by != who: return "not_yours"
     if kind in TRUST["never_taken_back"]: return "stays"
     return "too_late" if not removed and at - sent_at > TRUST["take_back_minutes"] else ""
+
+# ---- branches, the owner's day and week, devices, closing for good, moving in -----------------------------------------------------------
+def branch_for(branches, taken, branch, brand, lang, at):
+    """The branch a person came from; without one the same brand, someone at work, their language, open first, the fewest so far. Never another brand.
+    branches: {id: {brand, langs, cal, people}}; taken: {id: how many}. Returns (branch, 'came_from' or 'chosen') or None."""
+    b = branches.get(branch) if branch else None
+    if b and b["brand"] == brand: return branch, "came_from"
+    same = {i: x for i, x in branches.items() if x["brand"] == brand}
+    pool = {i: x for i, x in same.items() if x["people"] > 0} or same
+    return (min(pool, key=lambda i: (lang not in pool[i]["langs"], bizcal.add(pool[i]["cal"], at, 1), taken.get(i, 0), i)), "chosen") if pool else None
+
+
+def open_at_close(convs, frm, to):
+    """Chats nobody answered or closed today, the longest wait first."""
+    return [c["id"] for c in sorted((c for c in convs if c["waiting"] and frm <= c["last"] < to and c["state"] not in ("solved", "closed")), key=lambda c: c["last"])]
+
+
+def week(rows):
+    """What customers asked this week, in counts of people only; nothing below 5 people is shown."""
+    def by(f):
+        m = {}
+        for r in rows:
+            k = f(r)
+            if k: m.setdefault(k, set()).add(r["person"])
+        return sorted(((k, len(p)) for k, p in m.items() if len(p) >= 5), key=lambda x: (-x[1], x[0]))[:RULES["team"]["week_top"]]
+    return {"top": [{"topic": k, "people": n} for k, n in by(lambda r: r["topic"])], "lost": [{"topic": k, "people": n} for k, n in by(lambda r: r["topic"] if r["lost"] else None)],
+            "missing": [{"what": k, "people": n} for k, n in by(lambda r: r["missing"])], "late": sum(r["waited"] > r["promised"] for r in rows)}
+
+
+def close_business(chats, goes):
+    """Everyone with an open chat is told once, in their language; each open order or payment goes to a named place. Nothing closes while one has nowhere to go."""
+    live = [c for c in chats if c["open"]]; owed = [c for c in live if c.get("order") or (c.get("money") or 0) > 0]
+    stuck = [c["id"] for c in owed if not goes.get(c.get("order") or c["id"])]
+    if stuck: return {"ok": False, "told": [], "moved": [], "stuck": stuck}
+    told = {}
+    for c in live: told.setdefault(c["person"], {"person": c["person"], "lang": c["lang"], "chats": []})["chats"].append(c["id"])
+    return {"ok": True, "told": list(told.values()), "moved": [{"order": c.get("order") or c["id"], "to": goes[c.get("order") or c["id"]]} for c in owed], "stuck": []}

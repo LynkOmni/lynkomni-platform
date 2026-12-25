@@ -14179,8 +14179,8 @@
    "passes": "Each is marked, limited and never agrees to a price alone",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_shared.test.ts; joined with LynkDev: tests/test_johnny_cht44.py; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-45",

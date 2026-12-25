@@ -3,7 +3,7 @@
  *  zoomed before it is kept, shown to nobody else before the safety scan, and seen only by whom the person chose. The ideas come from the
  *  shared LynkFeedback part (ts/src/ideasview.ts). Words: web/shell (bd_me_) and web/ideas (fk_); styles web/shell/rewards.css. */
 import { avatarHtml, markedPictureHtml, pictureProblemsHtml, pictureRulesHtml, type PicProblem } from "./brandview.js";
-import { IDEAS } from "./ideas.generated.js";
+import { IDEAS, IDEA_SERVICES } from "./ideas.generated.js";
 import { ideasSheetHtml, type IdeasHost } from "./ideasview.js";
 import { menuRecentOn, setMenuRecentOn } from "./menuorder.js";
 import { rwDay, rwEsc } from "./myrewards.js";
@@ -110,4 +110,13 @@ export class Leaving {
     return `<fieldset class="ow-see"><legend>${rwEsc(t("fk_leave_q"))}</legend><div class="actions" data-order="fixed" data-why="most_used">${IDEAS.leaving.reasons.map((r) => `<button type="button" class="secondary" data-act="ol:${r}">${rwEsc(t(r === "hard_to_use" ? "fk_kind_hard_to_use" : `fk_leave_${r}`))}</button>`).join("")}</div></fieldset><p class="note">${rwEsc(t("fk_leave_note"))}</p>`;
   }
   act(a: string): void { if (this.h.L.leaving("account", a.slice(3)).ok) this.done = true; }
+}
+
+/** The services a person can suggest for or rate, LynkOmni as a whole among them, A to Z. */
+export const ownServices = (): { id: string; name: string }[] => [{ id: "lynkomni", name: "LynkOmni" }, ...[...new Map(Object.values(IDEA_SERVICES).filter((s) => s.family !== "lynkomni").map((s) => [s.family, s.name]))].map(([id, name]) => ({ id, name }))].sort((a, b) => (a.name < b.name ? -1 : 1));
+/** A sample of one own idea on its way and one rating (at in seconds); in use the cloud sends them. */
+export function ownSample(h: IdeasHost, en: (k: string) => string, now: number): IdeasHost {
+  const day = 86400, at = (now - 20 * day) * 1000, r = h.L.suggest(h.person, { kind: "idea", service: "lynkinv", title: en("fk_s2"), text: "", lang: "en", country: "", public: true }, at);
+  if (r.ok && "id" in r.value) { const id = r.value.id; h.samples.set(id, "fk_s2"); h.L.moderate("lynkomni-staff", id, true, at); h.L.setStatus("lynkomni-staff", id, "planned", { note: en("fk_note_sample") }, at + 5 * day * 1000); }
+  h.L.rate(h.person, "lynkpos", 4, { service: "lynkpos" }, at); return h;
 }

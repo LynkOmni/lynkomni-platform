@@ -118,7 +118,29 @@ def vectors():
         offline.append(script)
     back = [{"in": [k, ago, who, r], "out": W.take_back("ana", k, 1000, who, 1000 + ago, r)} for k in ("text", "photo", "price", "agreement", "payment") for ago in (0, 15, 16) for who in ("ana", "ben") for r in (False, True)]
     marks = [{f"s{i}": [f"k{rnd.randrange(12)}" for _ in range(rnd.randrange(0, 3))] for i in range(8)} for _ in range(20)]
-    return json.dumps({"register": "catalog/chat-world.v1.json", "use": use, "day_end": ends, "fair_hour": fair, "scam": scams, "deals": deals, "offline": offline, "take_back": back,
+    cals = [{"id": "x", "offset": o, "days": d, "open": a, "close": b, "holidays": h} for o, d, a, b, h in ((0, [1, 2, 3, 4, 5], 480, 1020, []), (120, [1, 2, 3, 4, 5, 6, 7], 0, 1440, []), (60, [6, 7], 600, 900, ["2027-01-16"]), (330, [1, 2, 3, 4, 5, 6], 540, 1080, []))]
+    places = []
+    for _ in range(60):
+        bs = {f"b{i}": {"brand": rnd.choice(["A", "A", "B"]), "langs": rnd.sample(["en", "fr", "rw"], rnd.randrange(1, 3)), "cal": rnd.choice(cals), "people": rnd.choice([0, 1, 3])} for i in range(rnd.randrange(1, 6))}
+        taken, asks = {}, []
+        for _ in range(8):
+            q = [rnd.choice([None, None, "b0", "b9"]), rnd.choice(["A", "B", "C"]), rnd.choice(["en", "fr", "sw"]), 30_000_000 + rnd.randrange(20160)]; w = W.branch_for(bs, taken, *q)
+            if w:
+                taken[w[0]] = taken.get(w[0], 0) + 1
+            asks.append([q, w and list(w)])
+        places.append({"branches": bs, "asks": asks})
+    closes = []
+    for _ in range(40):
+        cs = [{"id": f"c{i}", "person": f"p{rnd.randrange(4)}", "lang": "en", "open": rnd.random() < .8, "order": rnd.choice([None, None, f"o{i}"]), "money": rnd.choice([0, 0, 500])} for i in range(rnd.randrange(1, 8))]
+        goes = {k: "Lake Shop" for c in cs for k in (c["order"] or c["id"],) if rnd.random() < .9}; closes.append({"chats": cs, "goes": goes, "out": W.close_business(cs, goes)})
+    weeks = []
+    for _ in range(12):
+        rs = [{"person": f"p{rnd.randrange(12)}", "topic": rnd.choice(["price", "hours", "size"]), "lost": rnd.random() < .4, "missing": rnd.choice([None, None, "red shoes"]), "waited": rnd.randrange(30), "promised": 15} for _ in range(rnd.randrange(3, 60))]
+        weeks.append({"rows": rs, "out": W.week(rs)})
+    ends_ = []
+    for _ in range(20):
+        cs = [{"id": f"c{i}", "state": rnd.choice(["new", "open", "solved", "closed", "pending"]), "last": rnd.randrange(100), "waiting": rnd.random() < .7} for i in range(12)]; ends_.append({"convs": cs, "out": W.open_at_close(cs, 20, 80)})
+    return json.dumps({"register": "catalog/chat-world.v1.json", "branches": places, "closing": closes, "week": weeks, "at_close": ends_, "use": use, "day_end": ends, "fair_hour": fair, "scam": scams, "deals": deals, "offline": offline, "take_back": back,
                        "linked": [{"marks": m, "out": W.linked(m, "s0")} for m in marks], "daily": [{"days": d, "out": W.daily(0, d * 1440)} for d in (0, 6, 7, 29, 30, 89, 90, 1000)], **job_vectors()}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 

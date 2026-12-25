@@ -186,6 +186,28 @@ class Cloud(unittest.TestCase):
         self.plan("pro"); self.assertEqual(len(c.look(SHOP, T + 100 * W.DAY)["look"]["welcome"]), 4); self.plan("free"); c.look(SHOP, T + 101 * W.DAY); c.look(SHOP, T + 500 * W.DAY); self.plan("pro"); self.assertEqual(len(c.look(SHOP, T + 501 * W.DAY)["look"]["welcome"]), 1, "after a year only the smaller look is left")
         self.assertEqual(c.look_save("m-other", {**full, "name": "K1vu Market"}, T)["problems"][0], {"part": "name", "why": "copies", "like": "Kivu Market"})
 
+    # ---- branches, devices, staff, moving in, closing ----
+    def test_a_customer_reaches_their_own_branch_and_never_another_brand(self):
+        c = self.c; cal = {"id": "x", "offset": 120, "days": [1, 2, 3, 4, 5, 6, 7], "open": 0, "close": 1440, "holidays": []}; self.assertTrue(c.branch(SHOP, "north", "Kivu", ["en"], cal, 0)["ok"]); self.assertEqual(c.branch(SHOP, "x", "Hill", ["en"], cal, 1)["why"], "plan"); self.plan("max")
+        c.branch(SHOP, "south", "Kivu", ["fr"], cal, 2); c.branch(SHOP, "hill", "Hill", ["en"], cal, 9); self.assertEqual(c.branch(SHOP, "z", "Hill", ["en"], {**cal, "close": 0}, 1)["why"], "hours")
+        self.assertEqual(c.branch_for(SHOP, "Kivu", "en", T, "north"), {"branch": "north", "why": "came_from"}); self.assertEqual(c.branch_for(SHOP, "Kivu", "en", T, "hill"), {"branch": "south", "why": "chosen"}, "nobody works at north"); self.assertIsNone(c.branch_for(SHOP, "Lake", "en", T))
+
+    def test_a_lost_phone_closes_in_one_step_and_the_sale_goes_on_elsewhere(self):
+        c = self.c
+        for d, w in (("phone", "aline"), ("tablet", "aline"), ("other", "eve")): c.device_in(w, d, T)
+        self.assertTrue(c.step("phone", "cv", "address", T)["ok"]); self.assertEqual(c.device_lost("other", "phone")["why"], "device"); self.assertEqual(c.step("other", "cv", "paid", T)["why"], "person"); self.assertTrue(c.device_lost("tablet", "phone")["ok"])
+        self.assertEqual((c.go_on("tablet", "cv"), c.go_on("phone", "cv"), c.go_on("other", "cv")), ("address", None, None)); self.assertEqual(c.device_in("aline", "phone", T)["why"], "lost"); self.assertEqual(c.step("phone", "cv", "x", T)["why"], "lost")
+        c.staff(SHOP, "grace", True, T); self.assertEqual((c.is_staff(SHOP, "grace"), c.is_staff("m-other", "grace"), c.is_staff(SHOP, "nobody")), (True, False, False)); c.staff(SHOP, "grace", False, T + 1); self.assertFalse(c.is_staff(SHOP, "grace"))
+
+    def test_a_list_from_another_tool_brings_people_never_their_yes(self):
+        c, v = self.c, self.p.vault; a, b = v.put("x", "email", "aline@example.com"), v.put("y", "email", "ben@example.com"); rows = [{"ref": a, "name": "Aline"}, {"ref": b, "name": "Ben"}, {"ref": a, "name": "Aline"}, {"ref": "ben@example.com", "name": "Ben"}, {"ref": b, "name": " "}]
+        self.assertEqual(c.move_in(SHOP, rows), {"kept": 2, "doubles": 1, "bad": 2}); self.assertEqual(c.move_in(SHOP, rows)["kept"], 0); c.sender(SHOP, [], T); self.assertEqual(c.offer(SHOP, "o1", T)["send"], []); self.assertEqual(c.may_start(SHOP, a, T)["why"], "no_yes")
+
+    def test_a_business_closes_only_when_every_order_and_payment_has_a_place(self):
+        c = self.c; g = self.guest(); c.guest_write(g, "1", "Hello (sample)", T); self.assertEqual(len(c.unanswered(SHOP, T, T + 1)), 1); chats = [{"id": "c1", "person": "p1", "lang": "fr", "open": True, "order": "o1", "money": 0}, {"id": "c2", "person": "p1", "lang": "fr", "open": True, "order": None, "money": 500}, {"id": "c3", "person": "p2", "lang": "en", "open": False, "order": "o3"}]
+        self.assertEqual(c.close_business(SHOP, "manager", chats, {}, T)["why"], "yes"); self.assertEqual(c.close_business(SHOP, "owner", chats, {"o1": "Lake Shop"}, T)["stuck"], ["c2"]); r = c.close_business(SHOP, "owner", chats, {"o1": "Lake Shop", "c2": "Lake Shop"}, T)
+        self.assertEqual((r["ok"], r["told"], len(r["moved"])), (True, [{"person": "p1", "lang": "fr", "chats": ["c1", "c2"]}], 2)); self.assertTrue(c.close_business(SHOP, "owner", chats, {}, T)["again"], "nobody is told twice"); self.assertEqual(c._one("select count(*) from cw_link where business=? and is_on=1", SHOP)[0], 0)
+
     # ---- the event log ----
     def test_the_log_says_that_it_happened_never_who_or_what(self):
         import sys, os

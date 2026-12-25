@@ -1,6 +1,8 @@
 /* LynkOmni Account (account.lynkomni.com) in a browser window and on a phone (build section 2). Every part of the frame comes
  * from ts/src/shell.ts and every rule from ts/src/account.ts; this file holds the sample person, the screens and the event log.
  * Words come from web/shell/strings.en.json (the shell) and strings.en.json (this site) and their language packs. */
+import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
+import { skeletonHtml } from "../../../ts/src/placeholder.js";
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import { PAGE_RETRY, PageWait } from "../../../ts/src/placeholder.js";
 import { hintFor } from "../../../ts/src/hints.js";
@@ -47,18 +49,17 @@ import { ticketCard } from "../../../ts/src/peopleparts.js";
 import { breadcrumbBar, siblings, trail, wireCrumbs } from "../../../ts/src/breadcrumbs.js";
 import { loadPrefs, savePrefs } from "../../../ts/src/soundprefs.js";
 import type { SoundPrefs, Volume } from "../../../ts/src/soundprefs.js";
-import { ptBuyerHtml } from "../../../ts/src/portalbuyer.js";
-import { PT_SAMPLE } from "../../../ts/src/portalsample.generated.js";
-import { suSupplierHtml } from "../../../ts/src/supplierpage.js";
-import { skSupplierHtml, skTyped } from "../../../ts/src/supacctpage.js";
+import type { ptBuyerHtml } from "../../../ts/src/portalbuyer.js";
+import type { PT_SAMPLE } from "../../../ts/src/portalsample.generated.js";
+import type { suSupplierHtml } from "../../../ts/src/supplierpage.js";
+import type { skSupplierHtml, skTyped } from "../../../ts/src/supacctpage.js";
 import type { AcSupplierView } from "../../../ts/src/supacclive.js";
-import { SU_SAMPLE } from "../../../ts/src/supsample.generated.js";
+import type { SU_SAMPLE } from "../../../ts/src/supsample.generated.js";
 import type { SuView } from "../../../ts/src/supportal.js";
 import type { PtView } from "../../../ts/src/portallive.js";
-import { Leaving, MyIdeas, MyPicture, type OwnLook } from "../../../ts/src/myown.js";
-import { IdeasHost } from "../../../ts/src/ideasview.js";
-import { IDEA_SERVICES } from "../../../ts/src/ideas.generated.js";
-import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/brandview.js";
+import type { Leaving, MyIdeas, MyPicture, OwnLook, ownSample, ownServices } from "../../../ts/src/myown.js";
+import type { IdeasHost } from "../../../ts/src/ideasview.js";
+import type { setBrandPlaceholders } from "../../../ts/src/brandview.js";
 import { setMenuViewer } from "../../../ts/src/menuorder.js";
 import { TERMS_IN_FORCE, cardPlanName, contactWaitSeconds, coolOffSeconds, mayNow } from "../../../ts/src/protection.js";
 import { watchNames, namePair, nameEntries, namesChoice, namesAct, namesSheet, namesFocusOf, focusName, renameNotices, renameAct } from "../../../ts/src/names.js";
@@ -79,15 +80,15 @@ import type { PcLook } from "../../../ts/src/personchats.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { SavedShelf, spListHtml, spReadHtml } from "../../../ts/src/savedposts.js";
 import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
-import { acSample, LearnView } from "../../../ts/src/academylearn.js";
-import { MyWallet, WL_GIFT, wlSample } from "../../../ts/src/mywallet.js";
-import { MyNames } from "../../../ts/src/mynames.js";
-import { MyCards, kdSample } from "../../../ts/src/mycards.js";
-import { rwAddDays } from "../../../ts/src/rewardslive.js";
+import type { acSample, LearnView } from "../../../ts/src/academylearn.js";
+import type { MyWallet, wlSample } from "../../../ts/src/mywallet.js";
+import type { MyNames } from "../../../ts/src/mynames.js";
+import type { MyCards, kdSample } from "../../../ts/src/mycards.js";
+import type { rwAddDays } from "../../../ts/src/rewardslive.js";
 import { WALLET } from "../../../ts/src/wallet.generated.js";
 import { ScanCam } from "../../../ts/src/scancam.js";
 import { readBar } from "../../../ts/src/barread.js";
-import { MyPapers, MyRewards, rwPapers, rwSample } from "../../../ts/src/myrewards.js";
+import type { MyPapers, MyRewards, rwPapers, rwSample } from "../../../ts/src/myrewards.js";
 import { MyVotes, myVotesHtml, voteCardHtml } from "../../../ts/src/myvotes.js";
 import type { MvLook, MvVote } from "../../../ts/src/myvotes.js";
 import { MyChecks, mcDoc, myChecksHtml } from "../../../ts/src/mychecks.js";
@@ -160,7 +161,7 @@ const S = {
   shares: [] as { id: string; scope: "live" | "trips" | "zones"; until: number }[], plan: null as null | { due: number; checked: boolean }, trusted: "none" as "none" | "invited" | "accepted", passWindow: 0,
   // NEW UPDATE 4 section 2: My details (LynkAttend), My tickets (LynkQueue), My answers and the Panel (LynkSurvey)
   att: "closed" as "closed" | "code_sent" | "open", attShow: "" as "" | "pin" | "idcn", attRequest: null as null | { kind: "delete_my_details" | "dispute"; at: number }, wasThisYou: true,
-  tkLate: false, tkLeft: false, answers: ["sv1", "sv2"] as string[], optOut: [] as string[], panel: false, ptCompany: "", ptF: {} as Record<string, string>, ptNote: "", suF: {} as Record<string, string>, suNote: "", suAcct: skTyped(),
+  tkLate: false, tkLeft: false, answers: ["sv1", "sv2"] as string[], optOut: [] as string[], panel: false, ptCompany: "", ptF: {} as Record<string, string>, ptNote: "", suF: {} as Record<string, string>, suNote: "", suAcct: madeLater(() => late<typeof skTyped>("skTyped")()),
   // MASTER UPDATE section 2: protections (identity/protection.py decides; the page shows), the bell and Messages, LynkAssist
   coolOffUntil: 0, locked: false, advanced: false, secondWay: true, held: "" as "" | "locked" | "cool_off",
   contactChange: null as null | { until: number }, signupWay: "phone" as "phone" | "email",
@@ -200,6 +201,8 @@ const FOOT: { key: string; el: HTMLElement | null } = { key: "", el: null };
 const footKey = (): string => `${S.lang}|${S.size}|${pack().code}|${signedIn()}|${S.screen === "pay"}`;
 function placeFooter(root: HTMLElement): void {
   const slot = root.querySelector<HTMLElement>("#footSlot"); if (!slot) return;
+  // Building the whole main footer costs a slow phone about a seventh of its first screen, and it stands below it: it comes two frames later.
+  if (document.documentElement.dataset["shown"] === undefined) { requestAnimationFrame(() => requestAnimationFrame(() => placeFooter(root))); return; }
   if (!FOOT.el || FOOT.key !== footKey()) {
     const box = document.createElement("div"); box.innerHTML = appFooter();
     FOOT.el = box.firstElementChild as HTMLElement | null; FOOT.key = footKey();
@@ -447,42 +450,37 @@ const mvLook = (): MvLook => ({ t, esc, icon, prefix: "mv:", when: (at) => dateO
 const mvPage = (): string => myVotesHtml(Object.assign(Object.create(MV) as MyVotes, { list: MV.list.map(mvIn) }), mvLook());
 // My learning (LynkAcademy, ACADEMY UPDATE 78.4): a sample business's courses for this person; in use the cloud sends them
 const lvDay = (): string => new Date(T_NOW() * 1000).toISOString().slice(0, 10);
-const LV = new LearnView({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "al:", online: () => S.link !== "offline", now: () => Date.now() }, acSample(lvDay()), "amina");
+const LV: LearnView = madeLater((): LearnView => new (late<typeof LearnView>("LearnView"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "al:", online: () => S.link !== "offline", now: () => Date.now() }, late<typeof acSample>("acSample")(lvDay()), "amina"));
 // My points, stamps, rewards and clubs (LynkRewards, SERVICES UPDATE 67.4): a sample café and pharmacy; in use the cloud sends them (services/rewards.py mine)
 const mrDec = (): number => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2;
 const mrMoney = (n: number): string => new Intl.NumberFormat(locale(), { style: "currency", currency: pack().currency }).format(n / 10 ** mrDec());
-const MR = new MyRewards({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "mr:", online: () => S.link !== "offline", money: mrMoney }, rwSample(lvDay(), mrDec() ? 10 ** mrDec() : 100), "amina");
+const MR: MyRewards = madeLater((): MyRewards => new (late<typeof MyRewards>("MyRewards"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "mr:", online: () => S.link !== "offline", money: mrMoney }, late<typeof rwSample>("rwSample")(lvDay(), mrDec() ? 10 ** mrDec() : 100), "amina"));
 // Gift cards, store credit, orders waiting and scan and pay yourself (SERVICES UPDATE 67.2): a sample; in use the cloud answers (services/wallet.py)
 /** A fair draw from 0 up to n - 1 (n at most 256): a number that is too big is drawn again. This page does not carry ts/src/emulator.ts. */
 const wlDraw = (n: number): number => { const b = new Uint8Array(1); for (;;) { crypto.getRandomValues(b); const v = b[0]! >>> (n === 1 ? 8 : 8 - (32 - Math.clz32(n - 1))); if (v < n) return v; } };
 const wlDigits = (): string => Array.from({ length: WALLET.show.digits }, () => wlDraw(10)).join("");
 const wlGo = (to: "shopping" | "pay" | boolean): void => { if (to === "shopping" || to === "pay") S.screen = to; draw(); };
 let WL_CAM: ScanCam | null = null;
-const MW: MyWallet = new MyWallet({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "wl:", online: () => S.link !== "offline", money: mrMoney }, {
+const MW: MyWallet = madeLater((): MyWallet => new (late<typeof MyWallet>("MyWallet"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "wl:", online: () => S.link !== "offline", money: mrMoney }, {
   code: wlDigits, gift: () => Array.from({ length: 24 }, () => "abcdefghjkmnpqrstuvwxyz23456789"[wlDraw(31)]).join(""), look: () => wlDraw(WALLET.scan_pay.check_one_in_default) === 0,
   later: (fn) => { window.setTimeout(() => { fn(); if (S.screen === "shopping") draw(); }, 1500); }, copy: (text) => { try { void navigator.clipboard?.writeText(text).catch(() => undefined); } catch { /* the link stays on screen to be copied by hand */ } },
-  camera: () => (WL_CAM ??= new ScanCam(PM_GATE, (text) => { MW.read(text); draw(); }, () => draw(), "wlVideo", readBar)).view(), pay: (total, shop) => { S.pay = { step: "review", way: "", ref: `trip-${Date.now()}`, at: 0, trip: shop, amount: total }; } }, wlSample(mrDec() ? 10 ** mrDec() : 100));
+  camera: () => (WL_CAM ??= new ScanCam(PM_GATE, (text) => { MW.read(text); draw(); }, () => draw(), "wlVideo", readBar)).view(), pay: (total, shop) => { S.pay = { step: "review", way: "", ref: `trip-${Date.now()}`, at: 0, trip: shop, amount: total }; } }, late<typeof wlSample>("wlSample")(mrDec() ? 10 ** mrDec() : 100)));
 // Your names (REAL NAME UPDATE 103): a sample; in use the cloud answers (identity/account.py) and the legal name comes from the vault for this person alone
 // The person's own picture, ideas and ratings (ts/src/myown.ts); in use the cloud scans the picture (services/images.py) and keeps the ideas
-setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: "", cover: "", edit: DATA.icons["ui-edit"] ?? "" });
 setMenuViewer({ id: "me", recent: true });   // MENU ORDER: a person's own pins and Recent, with their own switch
 const OWN_LOOK: OwnLook = { t, icon: (id) => icon(id), lang: () => (isTest() ? "en" : S.lang), online: () => S.link !== "offline", chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`, later: (fn) => { setTimeout(fn, 3000); }, draw: () => draw() };
-const MPIC = new MyPicture(OWN_LOOK, () => MNS.display());
-const IDH = new IdeasHost("me", () => ({ service: "lynkomni", language: isTest() ? "en" : S.lang, country: S.country }), (k) => EN[k] ?? k, T_NOW() * 1000);
-{ const at = (T_NOW() - 20 * DAY) * 1000, r = IDH.L.suggest("me", { kind: "idea", service: "lynkinv", title: EN["fk_s2"] ?? "", text: "", lang: "en", country: "RW", public: true }, at);
-  if (r.ok && "id" in r.value) { const id = r.value.id; IDH.samples.set(id, "fk_s2"); IDH.L.moderate("lynkomni-staff", id, true, at); IDH.L.setStatus("lynkomni-staff", id, "planned", { note: EN["fk_note_sample"] ?? "" }, at + 5 * DAY * 1000); }
-  IDH.L.rate("me", "lynkpos", 4, { service: "lynkpos" }, at); }
-const IDEA_NAMES = [{ id: "lynkomni", name: "LynkOmni" }, ...[...new Map(Object.values(IDEA_SERVICES).filter((s) => s.family !== "lynkomni").map((s) => [s.family, s.name]))].map(([id, name]) => ({ id, name })).sort((a, b) => (a.name < b.name ? -1 : 1))];
-const MIDEAS = new MyIdeas(OWN_LOOK, IDH, () => IDEA_NAMES), LEAVE = new Leaving(OWN_LOOK, IDH);
-const MNS = new MyNames({ t, icon: (id) => icon(id), lang: () => (isTest() ? "en" : S.lang), prefix: "mn:", online: () => S.link !== "offline", now: () => T_NOW(), chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`,
+const MPIC: MyPicture = madeLater((): MyPicture => { late<typeof setBrandPlaceholders>("setBrandPlaceholders")({ person: DATA.icons["ui-user"] ?? "", business: "", cover: "", edit: DATA.icons["ui-edit"] ?? "" }); return new (late<typeof MyPicture>("MyPicture"))(OWN_LOOK, () => MNS.display()); });
+const IDH: IdeasHost = madeLater((): IdeasHost => late<typeof ownSample>("ownSample")(new (late<typeof IdeasHost>("IdeasHost"))("me", () => ({ service: "lynkomni", language: isTest() ? "en" : S.lang, country: S.country }), (k) => EN[k] ?? k, T_NOW() * 1000), (k) => EN[k] ?? "", T_NOW()));
+const MIDEAS: MyIdeas = madeLater((): MyIdeas => new (late<typeof MyIdeas>("MyIdeas"))(OWN_LOOK, IDH, late<typeof ownServices>("ownServices"))), LEAVE: Leaving = madeLater((): Leaving => new (late<typeof Leaving>("Leaving"))(OWN_LOOK, IDH));
+const MNS: MyNames = madeLater((): MyNames => new (late<typeof MyNames>("MyNames"))({ t, icon: (id) => icon(id), lang: () => (isTest() ? "en" : S.lang), prefix: "mn:", online: () => S.link !== "offline", now: () => T_NOW(), chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`,
   later: (fn) => { window.setTimeout(() => { fn(); if (S.screen === "names") draw(); }, 1500); } },
   { history: [["Grace U.", T_NOW() - 200 * DAY], ["Grace K.", T_NOW() - 5 * DAY]], latin: "", username: "grace.k", legal: "Grace Uwase Kamana", signedUp: T_NOW() - 200 * DAY, checked: true, mark: false, asked: null, partner: true,
-    went: [{ use: "phone_owner_check", at: T_NOW() - 190 * DAY }, { use: "identity_check", at: T_NOW() - 120 * DAY }, { use: "employment", at: T_NOW() - 40 * DAY }] });
+    went: [{ use: "phone_owner_check", at: T_NOW() - 190 * DAY }, { use: "identity_check", at: T_NOW() - 120 * DAY }, { use: "employment", at: T_NOW() - 40 * DAY }] }));
 // My cards (LynkVCard, SERVICES UPDATE 67.11): a sample; in use the cloud answers and only the issuer confirms (services/card_side.py)
-const MCD = new MyCards({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "kd:", online: () => S.link !== "offline", money: mrMoney, chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`,
+const MCD: MyCards = madeLater((): MyCards => new (late<typeof MyCards>("MyCards"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "kd:", online: () => S.link !== "offline", money: mrMoney, chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`,
   country: (c) => regionName(c, isTest() ? "en" : S.lang, (DATA.packs[c] as CountryPack | undefined)?.name ?? c), countries: () => DATA.packOrder.filter((c) => !(DATA.packs[c] as CountryPack).sample), dec: mrDec, later: (fn) => { window.setTimeout(() => { fn(); if (S.screen === "cards") draw(); }, 1500); }, stepUp: (then) => stepUp(then) },
-  kdSample(lvDay(), mrDec() ? 10 ** mrDec() : 100, (n) => rwAddDays(lvDay(), -n)), (name, last4) => { const [g = "", tier = ""] = name.split(":"); return t("card_line", { name: cardPlanName(g, tier), last4 }); });
-const MRP = new MyPapers({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "mrp:", online: () => S.link !== "offline" }, rwPapers(lvDay()));
+  late<typeof kdSample>("kdSample")(lvDay(), mrDec() ? 10 ** mrDec() : 100, (n) => late<typeof rwAddDays>("rwAddDays")(lvDay(), -n)), (name, last4) => { const [g = "", tier = ""] = name.split(":"); return t("card_line", { name: cardPlanName(g, tier), last4 }); }));
+const MRP: MyPapers = madeLater((): MyPapers => new (late<typeof MyPapers>("MyPapers"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "mrp:", online: () => S.link !== "offline" }, late<typeof rwPapers>("rwPapers")(lvDay())));
 // LynkID: what LynkOmni keeps about this person and the privacy checkup (ts/src/mydata.ts); in use the cloud sends it (identity/my_data.py kept and checkup)
 let MD_MEM = [{ id: "1", what: "pd_eg_shop", at: T_NOW() - 30 * DAY }, { id: "2", what: "pd_eg_short", at: T_NOW() - 90 * DAY }];
 const mdSafe = (m: { id: string }): boolean => { const l = S.lines.find((x) => m.id.startsWith(`${x.nid}-`)); return !!l && !l.read && ["security", "safety"].includes(MESSAGES.kinds[l.kind]?.area ?? ""); };   // a safety message not read yet stays
@@ -689,7 +687,7 @@ const SCAN_SAMPLES = [
   { kind: "pay", text: "https://pay.lynkomni.com/listings/LOLST-2026-1222-0014" }, { kind: "collect", text: "https://shop.lynkomni.com/track/LOSHP-2026-1222-0030" },
   { kind: "join_queue", text: "https://shop.lynkomni.com/mamas.kitchen/queue" }, { kind: "connect_emulator", text: "https://app.lynkomni.com/business/emulators?code=K7M2QX" },
   { kind: "open_ballot", text: "https://vote.lynkomni.com/ballot#k3Jd-88xQ_2" }, { kind: "open", text: "https://shop.lynkomni.com/track/LOORD-2026-1222-0048" },
-  { kind: "gift", text: `${WL_GIFT}SAMPLE-GIFT` }, { kind: "shop_trip", text: "https://shop.lynkomni.com/corner.shop/scan-and-pay" }];
+  { kind: "gift", text: "https://account.lynkomni.com/wallet#SAMPLE-GIFT" }, { kind: "shop_trip", text: "https://shop.lynkomni.com/corner.shop/scan-and-pay" }];
 /** The country's own ways to pay from its pack, never cash (a remote payment). */
 const payWays = () => paymentOptions(pack(), pack().sample).map((m) => ({ id: m.id, label: `ft_pm_${m.id}` in EN ? t(`ft_pm_${m.id}`) : m.label, icon: m.icon }));   // brands stay names; the general ways are translated
 let CAM: { stream: MediaStream; stop: () => void } | null = null;
@@ -716,8 +714,8 @@ function openCode(r: CodeRead): void {
   record("CodeOpened", "device", { kind: r.kind, host: r.host, path: r.path });
   const raw = S.scan.text; S.scan = { text: "", read: null, camera: "off" };   // a gift's code goes straight to the wallet and into no record
   if (r.kind === "pay") { S.pay = { step: "review", way: "", ref: r.value, at: 0, trip: "", amount: 1850 }; S.screen = "pay"; }
-  else if (r.kind === "gift") { MW.openGift(raw); S.screen = "wallet"; }
-  else if (r.kind === "shop_trip") { MW.startAt("corner"); S.screen = "shopping"; }
+  else if (r.kind === "gift") { S.screen = "wallet"; whenLate(() => { MW.openGift(raw); draw(); }); }
+  else if (r.kind === "shop_trip") { S.screen = "shopping"; whenLate(() => { MW.startAt("corner"); draw(); }); }
   else S.screen = r.kind === "collect" ? "collect" : r.kind === "join_queue" ? "tickets" : r.kind === "connect_emulator" ? "businesses" : r.kind === "open_ballot" ? "votes" : r.path.startsWith("/track/") ? "orders" : "overview";
 }
 function paySend(): void {
@@ -732,7 +730,10 @@ function paySend(): void {
 }
 
 // ---------------------------------------------------------------- pages
+/** Pages whose parts load right after the first screen (LITE UPDATE 96): until then they wait in their own shape. */
+const LATE_PAGES = new Set<string>(["learning", "shopping", "cards", "names", "ideas", "profile", "wallet", "memberships", "privacy", "invoices", "buyers"]);
 function page(): string {
+  if (!lateReady() && LATE_PAGES.has(S.screen)) { whenLate(() => draw()); return `${pageTitle(S.screen as Page)}<div class="card">${skeletonHtml("list", t("loading"))}</div>`; }
   const now = T_NOW();
   if (S.screen === "showpass" && !PASSES.ask) S.screen = "passes";   // nobody asks any more: back to the passes
   switch (S.screen) {
@@ -877,15 +878,15 @@ function page(): string {
         : `<p class="muted">${esc(t("panel_intro"))}</p><div class="actions"><button class="primary" data-act="panel:join">${esc(t("panel_join"))}</button></div>`;
       return `${pageTitle("panel")}<div class="cards"><div class="card">${body}</div><div class="card"><h2>${esc(t("panel_rewards"))}</h2>${pay}</div></div>`;
     }
-    case "invoices": {   // LynkInv's customer portal: the businesses you buy from on account (catalog/portal.v1.json; ts/src/portalbuyer.ts)
+    case "invoices": { const PT_S = late<typeof PT_SAMPLE>("PT_SAMPLE");   // LynkInv's customer portal: the businesses you buy from on account (catalog/portal.v1.json; ts/src/portalbuyer.ts)
       const cash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
       const note = S.ptNote ? noticeHtml(t, { level: "info", text: t(S.ptNote) }) : "";
-      return `${pageTitle("invoices")}<div class="card"><p class="muted">${esc(t("pt_sample_on"))}</p>${note}${ptBuyerHtml(PT_SAMPLE.views as unknown as PtView[], S.ptCompany, { t, money: cash, icon, prefix: "pt:", role: PT_SAMPLE.role }, { ...S.ptF, today: PT_SAMPLE.today })}</div>`;
+      return `${pageTitle("invoices")}<div class="card"><p class="muted">${esc(t("pt_sample_on"))}</p>${note}${late<typeof ptBuyerHtml>("ptBuyerHtml")(PT_S.views as unknown as PtView[], S.ptCompany, { t, money: cash, icon, prefix: "pt:", role: PT_S.role }, { ...S.ptF, today: PT_S.today })}</div>`;
     }
-    case "buyers": {   // LynkStock's supplier portal: the businesses you supply (catalog/sourcing.v1.json portal; ts/src/supplierpage.ts)
+    case "buyers": { const SU_S = late<typeof SU_SAMPLE>("SU_SAMPLE");   // LynkStock's supplier portal: the businesses you supply (catalog/sourcing.v1.json portal; ts/src/supplierpage.ts)
       const cash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
       const note = S.suNote ? noticeHtml(t, { level: "info", text: t(S.suNote) }) : "";
-      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}<div class="of-col">${suSupplierHtml(SU_SAMPLE.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_SAMPLE.role }, S.suF)}${skSupplierHtml(SU_SAMPLE.account as unknown as AcSupplierView, { t, money: cash, icon, prefix: "su:", role: SU_SAMPLE.role }, SU_SAMPLE.view.currency, S.suAcct)}</div></div>`;
+      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}<div class="of-col">${late<typeof suSupplierHtml>("suSupplierHtml")(SU_S.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, S.suF)}${late<typeof skSupplierHtml>("skSupplierHtml")(SU_S.account as unknown as AcSupplierView, { t, money: cash, icon, prefix: "su:", role: SU_S.role }, SU_S.view.currency, S.suAcct)}</div></div>`;
     }
     case "payslips": return `${pageTitle("payslips")}<div class="card">${rows([kv(esc(t("payslip_line", { period: "2026-10", employer: t("client_pharmacy") })), "LODOC-9001-0044-2814", `<button class="secondary" data-act="open:payslip">${esc(t("switch_to"))}</button>`)])}<p class="muted">${esc(t("payslips_empty"))}</p></div>`;
     case "payments": {
@@ -1317,7 +1318,7 @@ function init(): void {
   sel.value = "en";
   sel.addEventListener("change", (e) => { S.lang = pick(Object.keys(PACKS).concat(["xx", "xx-rtl"]), (e.target as HTMLSelectElement).value, S.lang); draw(); });
   $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k === "authorize" ? "Sign in to another app" : k === "code" ? "Sign in on another screen" : k === "showpass" ? "Show a pass" : k)}</button>`).join("");
-  $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "showpass") PASSES.open(dateOf(T_NOW())); if (picked === "shopping" && !MW.trip) MW.sampleBag();   // the review panel opens a bag that is already filled
+  $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "showpass") PASSES.open(dateOf(T_NOW())); if (picked === "shopping") whenLate(() => { if (!MW.trip) { MW.sampleBag(); draw(); } });   // the review panel opens a bag that is already filled
      if (picked === "pay") S.pay = { step: "review", way: "", ref: "LOLST-2026-1222-0014", at: 0, trip: "", amount: 1850 }; if (picked === "recover") { S.recover = { otherDevice: null, hasCode: null, started: null }; Object.assign(WY.rc, waysStart(T_NOW(), wySample).rc); } if (picked === "signup") { S.signUp = {}; S.username = ""; S.cloud = null; WY.su.done = []; WY.su.start = null; WY.out.provider = null; WY.out.cancelled = null; WY.su.ageOk = false; WY.su.ageConfirm = false; WY.su.birth = { d: "", m: "", y: "" }; } if (picked === "signin") { WY.si.step = "who"; WY.si.via = null; WY.out.provider = null; WY.out.cancelled = null; } draw(); } } });
   $("#display").addEventListener("click", (e) => {   // Ask now on the Permissions page (the gate shows LynkOmni's card first)
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pm^="ask:"]');
@@ -1391,9 +1392,9 @@ const FLOWS: Record<string, string> = { "/sign-in": "sign_in", "/sign-up": "sign
 const GUARD = new LeaveGuard(HISTORY_RULES, () => document.getElementById("display"), (k) => t(k));
 function startTrail(): void {
   TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
-    address: () => (S.screen === "messages" && S.pcThread ? `${screenPath()}?step=chat` : S.screen === "learning" && LV.place() ? `${screenPath()}?step=${LV.place().replace(".", "-")}` : screenPath()),
+    address: () => (S.screen === "messages" && S.pcThread ? `${screenPath()}?step=chat` : S.screen === "learning" && lateReady() && LV.place() ? `${screenPath()}?step=${LV.place().replace(".", "-")}` : screenPath()),
     snapshot: () => Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])) as Place,
-    restore: (c) => { Object.assign(S, c); if (S.screen === "learning") LV.goto(S.learn); S.overlay = null; draw(); },
+    restore: (c) => { Object.assign(S, c); if (S.screen === "learning") whenLate(() => { LV.goto(S.learn); draw(); }); S.overlay = null; draw(); },
     view: () => ({ scroll: document.getElementById("main")?.scrollTop ?? 0 }),
     putView: (v) => { requestAnimationFrame(() => { const m = document.getElementById("main"); if (m) m.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
     flowOf: (a) => FLOWS[a.split("?")[0] ?? a] ?? null,

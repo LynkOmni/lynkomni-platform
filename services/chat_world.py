@@ -9,6 +9,7 @@ import hashlib
 import json
 import re
 import secrets
+import time
 
 from core import chat_jobs as J
 from core import chat_world as W
@@ -47,6 +48,13 @@ class ChatWorld:
         create table if not exists cw_path(id text primary key, business text, name text, draft text, made_by text, tried text, running text, approved_by text);
         create table if not exists cw_look(business text primary key, full text, kept_until int);
         create table if not exists cw_name(business text primary key, name text);
+        create table if not exists cw_branch(business text, branch text, spec text, taken int default 0, primary key(business, branch));
+        create table if not exists cw_device(device text primary key, who text, at int, lost int default 0);
+        create table if not exists cw_step(conv text primary key, who text, step text, at int);
+        create table if not exists cw_staff(id text, business text, ended int, primary key(id, business));
+        create table if not exists cw_moved(business text, ref text, name text, primary key(business, ref));
+        create table if not exists cw_closed(business text primary key, at int);
+        create table if not exists cw_helper(agent text, day int, n int, primary key(agent, day));
         create index if not exists cw_job_link on cw_job(link); create index if not exists cw_msg_conv on cw_msg(business, conv, n); create index if not exists cw_write_guest on cw_write(guest, at);
         """)
 
@@ -535,3 +543,103 @@ class ChatWorld:
         if until and at > until: full, until = shown, None
         with s.db: s.db.execute("update cw_look set full=?, kept_until=? where business=?", (json.dumps(full), until, business))
         return {"look": shown, "kept_until": until, "always": list(J.LOOK["never_changed"])}
+
+    # ---- outside assistants --------------------------------------------------------------------------------------------------------------
+    # They come only through LynkDev's agents' door (services/agent_door.py), where every message waits for the person's own yes.
+    def helper_for(s, agent, customer=None, now=None):
+        """The mark of an assistant that writes now, or a refusal: it writes as a customer only for the person it works for, within the day's limit."""
+        if customer is not None and customer != agent["person"]: raise PermissionError("an assistant writes only for the person it works for")
+        day = int((time.time() if now is None else now) // 86400); n = (s._one("select n from cw_helper where agent=? and day=?", agent["agent"], day) or (0,))[0]
+        if n >= W.TRUST["helper_a_day"]: raise ValueError(f"an assistant writes at most {W.TRUST['helper_a_day']} messages a day")
+        with s.db: s.db.execute("insert into cw_helper values(?,?,1) on conflict(agent, day) do update set n=n+1", (agent["agent"], day)); s.db.execute("delete from cw_helper where day<?", (day - 1,))
+        return agent["name"]
+
+    @staticmethod
+    def marked(box, r, mark):
+        """The message carries the assistant's name for good, and the conversation says that an outside assistant wrote in it."""
+        if mark is None or not r.get("ok", True): return
+        box.by_msg[r["id"]]["helper"] = mark; box.tag(r["conv"], ["outside_assistant"])
+
+    @staticmethod
+    def helper_may(act):
+        why = W.helper_act(act); return {"ok": not why, **({"why": why} if why else {})}
+
+    # ---- branches --------------------------------------------------------------------------------------------------------------------------
+    def branch(s, business, branch, brand, langs, cal, people):
+        """A branch or a brand of the business: its languages, its opening hours and how many are at work now."""
+        if not branch.strip() or not brand.strip() or not langs: return {"ok": False, "why": "empty"}
+        if W.bizcal.problems(cal): return {"ok": False, "why": "hours"}
+        if not J.whole(people): return {"ok": False, "why": "number"}
+        most = CHAT_LIMITS[s._plan(business)]["brands"]; brands = {json.loads(x)["brand"] for (x,) in s.db.execute("select spec from cw_branch where business=?", (business,))}
+        if most is not None and brand not in brands and len(brands) >= most: return {"ok": False, "why": "plan"}
+        with s.db: s.db.execute("insert into cw_branch(business, branch, spec) values(?,?,?) on conflict(business, branch) do update set spec=excluded.spec", (business, branch, json.dumps({"brand": brand, "langs": list(langs), "cal": cal, "people": people})))
+        return {"ok": True}
+
+    def branch_for(s, business, brand, lang, at, branch=None):
+        rows = s.db.execute("select branch, spec, taken from cw_branch where business=?", (business,)).fetchall()
+        r = W.branch_for({b: json.loads(x) for b, x, _ in rows}, {b: n for b, _, n in rows}, branch, brand, lang, at)
+        if not r: return None
+        with s.db: s.db.execute("update cw_branch set taken=taken+1 where business=? and branch=?", (business, r[0]))
+        return {"branch": r[0], "why": r[1]}
+
+    # ---- devices and staff -------------------------------------------------------------------------------------------------------------------
+    def device_in(s, who, device, at):
+        """A device signed in through LynkOmni's own sign-in (identity/device_session.py); a lost one never comes back by itself."""
+        r = s._one("select who, lost from cw_device where device=?", device)
+        if r and r[1]: return {"ok": False, "why": "lost"}
+        with s.db: s.db.execute("insert or replace into cw_device values(?,?,?,0)", (device, who, at))
+        return {"ok": True}
+
+    def _on(s, device):
+        r = s._one("select who from cw_device where device=? and lost=0", device); return r[0] if r else None
+
+    def device_lost(s, using, lost):
+        """From another device of the same person, everything on the lost one closes in one step."""
+        a, b = s._on(using), s._on(lost)
+        if not a or a != b or using == lost: return {"ok": False, "why": "device"}
+        with s.db: s.db.execute("update cw_device set lost=1 where device=?", (lost,))
+        return {"ok": True}
+
+    def step(s, device, conv, step, at):
+        """The step of a sale is kept with the chat, so another device of the same person goes on from it."""
+        who = s._on(device)
+        if not who: return {"ok": False, "why": "lost"}
+        had = s._one("select who from cw_step where conv=?", conv)
+        if had and had[0] != who: return {"ok": False, "why": "person"}
+        with s.db: s.db.execute("insert or replace into cw_step values(?,?,?,?)", (conv, who, step, at))
+        return {"ok": True}
+
+    def go_on(s, device, conv):
+        who, r = s._on(device), s._one("select who, step from cw_step where conv=?", conv); return r[1] if who and r and r[0] == who else None
+
+    def staff(s, business, person, works, at):
+        with s.db: s.db.execute("insert or replace into cw_staff values(?,?,?)", (person, business, None if works else at))
+
+    def is_staff(s, business, person):
+        """"Is this person really from the shop?" One plain yes or no, the same no for someone who left and someone unknown."""
+        r = s._one("select ended from cw_staff where id=? and business=?", person, business); return bool(r) and r[0] is None
+
+    # ---- moving in, the day, the week, and closing for good ------------------------------------------------------------------------------------
+    def move_in(s, business, rows):
+        """People from another tool: rows of {ref (the vault's), name}. Doubles join, and nobody on the list has said yes to offers here."""
+        n, doubles, bad = 0, 0, 0
+        for r in rows:
+            if not re.fullmatch(r"pii_[0-9a-f]+", r["ref"]) or not r["name"].strip(): bad += 1; continue
+            if s._one("select 1 from cw_moved where business=? and ref=?", business, r["ref"]): doubles += 1; continue
+            with s.db: s.db.execute("insert into cw_moved values(?,?,?)", (business, r["ref"], s.p.vault.put(r["ref"], "name", r["name"].strip())))
+            n += 1
+        return {"kept": n, "doubles": doubles, "bad": bad}
+
+    def unanswered(s, business, frm, to):
+        """The owner's day: chats where the customer's last words still wait, the longest wait first."""
+        out = [{"id": c, "last": t, "waiting": True, "state": "open"} for c, t in s.db.execute("select conv, max(at) from cw_msg where business=? and customer=1 and answered is null group by conv", (business,))]
+        return W.open_at_close(out, frm, to)
+
+    def close_business(s, business, role, chats, goes, at):
+        """Only the owner. Every open order and payment has a place to go first; then the links end, and each customer is told once by the caller."""
+        if role not in OWNER_ROLES: return {"ok": False, "why": "yes", "told": [], "moved": [], "stuck": []}
+        if s._one("select 1 from cw_closed where business=?", business): return {"ok": True, "again": True, "told": [], "moved": [], "stuck": []}
+        r = W.close_business(chats, goes)
+        if r["ok"]:
+            with s.db: s.db.execute("insert into cw_closed values(?,?)", (business, at)); s.db.execute("update cw_link set is_on=0 where business=?", (business,))
+        return r
