@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-C4VZj9Up1m3O+9HufBVUoJE7TifpNaNvbLj/ZOH0tb8=' 'sha256-buN8dLhbiiESBQecFsigC7N0kl8myLISB7mQx57FGeA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-C4VZj9Up1m3O+9HufBVUoJE7TifpNaNvbLj/ZOH0tb8=' 'sha256-9wm35xaA7t2ncxhRigoOgrrfUBQBZ/t1mX5MG1ishRY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -58378,6 +58378,9 @@ const HOTEL = { "version": 1, "agreed": "2026-12-25", "blueprint": "64.12.9", "r
 
 const htNo = (why) => ({ ok: false, why }), htWhole = (n, least = 0) => Number.isSafeInteger(n) && n >= least, sumOf = (l) => l.reduce((n, x) => n + x.amount, 0);
 const htParts = (amount, n) => { const e = Math.floor(amount / n), odd = amount - e * n; return Array.from({ length: n }, (_, i) => e + (i < odd ? 1 : 0)); };
+const htMinor = (typed, decimals) => { const m = /^(\d{1,9})(?:[.,](\d{1,3}))?$/.exec(typed.trim()), part = m?.[2] ?? ""; return m && part.length <= decimals ? Number(m[1]) * 10 ** decimals + Number(part.padEnd(decimals, "0") || 0) : null; };
+const HT_ADD = HOTEL.bill.kinds.filter((k) => k !== "room" && k !== "tax");
+const HT_KIND = { room: "bo_u_room", tax: "of_tax", food: "ho_k_food", bar: "ho_k_bar", shop: "of_dept_shop", laundry: "ho_k_laundry", spa: "ho_k_spa", transport: "bo_k_transfer", damage: "ho_k_damage", other: "ex_cat_other" };
 class LiveHotel {
     book;
     taxes = new Map();
@@ -58873,12 +58876,11 @@ function htPlaceAll(groups, houses) {
 
 
 
+
 const HO_PAGES = ["bk_bills", "bk_rooms", "bk_groups", "bk_close", "bk_house"];
 const hoEsc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hoInt = (s) => (/^\d{1,9}$/.test((s ?? "").trim()) ? Number((s ?? "").trim()) : NaN), hoPct = (s) => { const m = /^(\d{1,3})(?:[.,](\d{1,2}))?$/.exec((s ?? "").trim()); return m ? Number(m[1]) * 100 + Number((m[2] ?? "").padEnd(2, "0")) : NaN; };
 const hoDate = (s) => { const d = (s ?? "").trim(), t = Date.parse(`${d}T00:00:00Z`); return /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === d ? d : null; };
-const HO_ADD = HOTEL.bill.kinds.filter((k) => k !== "room" && k !== "tax");
-const HO_KIND = { room: "bo_u_room", tax: "of_tax", food: "ho_k_food", bar: "ho_k_bar", shop: "of_dept_shop", laundry: "ho_k_laundry", spa: "ho_k_spa", transport: "bo_k_transfer", damage: "ho_k_damage", other: "ex_cat_other" };
 const HO_WAY = { cash: "acl_way_cash", card: "acl_way_card", mobile_money: "acl_way_mobile", bank: "acl_way_bank", company: "of_doc_invoice" };
 class HotelPages {
     v;
@@ -58912,10 +58914,10 @@ class HotelPages {
         const id = v.sel("hb", all.map((b) => b.id)), b = this.B.get(id), here = b.state === "checked_in", pick = `<div class="acl-form">${v.select("hb", "bo_booking", all.map((x) => [x.id, `${x.customer} · ${v.uName(x.units)}`]))}</div>`;
         if (here)
             this.T.open(id, v.who);
-        const q = b.quote.currency, bill = this.T.bill(id), kinds = HO_ADD.map((k) => [k, this.t(HO_KIND[k])]);
+        const q = b.quote.currency, bill = this.T.bill(id), kinds = HT_ADD.map((k) => [k, this.t(HT_KIND[k])]);
         if (!here)
             return `${pick}<p>${hoEsc(`${v.span(b)} · ${v.st(b)}`)}</p>${v.price(b)}${this.B.service(b.service).place && this.v.now >= b.from - 43200 ? v.section(this.t("ho_no_room"), `<div class="acl-form">${v.field("wn", "ho_other_house", "Hill Hotel")}${v.field("wp", "ho_other_price", "120")}${v.field("wr", "ho_other_ride", "15")}</div>${v.acts(v.btn(`noroom:${id}`, "ho_send_there"))}`, "ho_no_room_rule") : ""}`;
-        const rows = bill.items.map((i) => ({ name: i.kind === "room" && !/^\d{4}-/.test(i.name) ? this.t(i.name === "leaves_early" ? "ho_early_part" : "bo_last_minute") : i.name, note: `${this.t(HO_KIND[i.kind])} · ${i.to.map((x) => (i.to.length > 1 ? `${this.who(x.who)} ${this.m(x.amount, q)}` : this.who(x.who))).join(", ")}`, end: hoEsc(this.m(i.amount, q)) }));
+        const rows = bill.items.map((i) => ({ name: i.kind === "room" && !/^\d{4}-/.test(i.name) ? this.t(i.name === "leaves_early" ? "ho_early_part" : "bo_last_minute") : i.name, note: `${this.t(HT_KIND[i.kind])} · ${i.to.map((x) => (i.to.length > 1 ? `${this.who(x.who)} ${this.m(x.amount, q)}` : this.who(x.who))).join(", ")}`, end: hoEsc(this.m(i.amount, q)) }));
         const left = bill.owes.map((o) => this.li(this.who(o.who), `${this.t("bo_to_pay")}: ${this.m(o.left, q)}`)).join(""), waits = bill.paid.filter((p) => !p.ref), payers = bill.owes.filter((o) => o.left > 0).map((o) => [o.who, `${this.who(o.who)} · ${this.m(o.left, q)}`]);
         const add = v.section(this.t("ho_add_to_bill"), `<div class="acl-form">${v.select("ik", "bo_kind", kinds)}${v.field("ia", "of_item", this.t("ho_eg_item"))}${v.num("in", "ho_how_many", "2")}${v.field("ip", "ho_price_each", "4.50")}</div>${v.acts(v.btn(`item:${id}`, "ho_add_to_bill", "primary"))}`);
         const pay = payers.length ? v.section(this.t("pa_record_payment"), `<div class="acl-form">${v.select("pw", "so_f_payer", payers)}${v.select("py", "ho_paid_with", HOTEL.bill.ways.map((w) => [w, this.t(HO_WAY[w])]))}${v.field("pm", "of_col_amount", "50")}</div>${v.acts(v.btn(`paybill:${id}`, "pa_record_payment", "primary"))}`, "ho_pay_rule") : "";
@@ -58940,7 +58942,7 @@ class HotelPages {
         return `${rows.length ? v.table(["of_group", "bo_first_night", "ho_room_list", "of_col_action"], rows) : v.none()}${list}${make}${v.section(this.t("ho_agents"), `${held ? `<ul class="rows">${held}</ul>` : ""}<div class="acl-form">${v.field("an", "ho_agent", "Sun Travel")}${v.select("as", "bo_what", this.kinds())}${v.num("ar", "ho_rooms", "1")}${v.field("af", "so_f_promo_from", bkDay(v.day, 30))}${v.field("at", "so_f_promo_to", bkDay(v.day, 90))}${v.num("ad", "ho_release_days", "14")}</div>${v.acts(v.btn("agent", "ho_keep_rooms", "primary"))}`, "ho_agent_rule")}`;
     }
     closing() {
-        const v = this.v, c = this.ended, w = (k) => this.t(HO_KIND[k]);
+        const v = this.v, c = this.ended, w = (k) => this.t(HT_KIND[k]);
         let out = "";
         if (c?.ok) {
             const d = c.difference, look = c.look.map((l) => { const b = this.B.get(l.booking); return `${b.customer} (${v.uName(b.units)}): ${this.m(l.amount)}`; }).join(", ");
@@ -58976,7 +58978,7 @@ class HotelPages {
             return true;
         if (k === "item") {
             const n = f["in"]?.trim() ? hoInt(f["in"]) : 1;
-            if (say(T.add({ key: `desk${++this.seq}`, booking: a, kind: v.sel("ik", HO_ADD), name: (f["ia"] ?? "").trim() || this.t(HO_KIND[v.sel("ik", HO_ADD)]), n, each: money(f["ip"]), by: v.who })))
+            if (say(T.add({ key: `desk${++this.seq}`, booking: a, kind: v.sel("ik", HT_ADD), name: (f["ia"] ?? "").trim() || this.t(HT_KIND[v.sel("ik", HT_ADD)]), n, each: money(f["ip"]), by: v.who })))
                 clear("ia", "in", "ip");
             return true;
         }

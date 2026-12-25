@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Ov3hIv2S0UeTA5gRhFA0NA5Hlobk5iphp3WZ0wg31u8=' 'sha256-dLoxxN3s5Lr6fcj0RjNisDCAMnSHEu7T/kVPdj+tqkk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-L8Sn5RZ/SwZqq0Zpb6ybUaB/+SaJabNNtO7ivY15tck=' 'sha256-FDemkfO9lS6sJrGlKyTu9waksxzV71fPMiOKk275BKs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -14809,7 +14809,7 @@ const flights = () => (FV ??= lateReady() ? late("fpOpen")({ look, online: () =>
     answer: (then) => { ANSWERS.push(then); window.setTimeout(() => { if (!ANSWERS.includes(then))
         return; ANSWERS.splice(ANSWERS.indexOf(then), 1); then(true); draw(); }, 1500 + ANSWERS.length * 1000); },
     again: (o) => { const s0 = o.offer.slices[0]; return LESS ? { ...o.offer, id: `${o.offer.id}~`, ends: now() + LATER_S + 1800, hold: null, slices: [{ ...s0, fare: { ...s0.fare, adult: { ...s0.fare.adult, base: Math.round(s0.fare.adult.base * 0.7) } } }, ...o.offer.slices.slice(1)] } : null; },
-    doors: { now: () => now() + LATER_S, partner_pay: true, fee: () => unit(5), visa: (_p, place) => (place.country === "FR" ? "unknown" : "not_needed"),
+    doors: { now: () => now() + LATER_S, partner_pay: true, fee: () => unit(5), entry: (_p, place) => (place.country === "FR" ? "unknown" : "not_needed"),
         reprice: (id) => { const o = FV.F.offers.find((x) => x.id === id) ?? FV.F.orders.find((x) => x.offer.id === id)?.offer ?? null; if (!o || !DEARER)
             return o; DEARER = false; const s0 = o.slices[0]; return { ...o, slices: [{ ...s0, fare: { ...s0.fare, adult: { ...s0.fare.adult, base: s0.fare.adult.base + unit(31) } } }, ...o.slices.slice(1)] }; } } }, cur, () => unit(1)) : null);
 const flyOpen = () => !S.realUser || (C.pack().ready["travel_flights"]?.ok ?? false);
@@ -17656,7 +17656,7 @@ class LiveFlights {
         for (const offer of this.offers) {
             if (this.can(offer, a) !== null)
                 continue;
-            const legs = offer.slices, row = { offer, price: tvPrice(offer, tvAges(offer, a.people), a.bags, this.d.fee(offer)), min: legs.reduce((n, s) => n + tvMinutes(s), 0), stops: legs.reduce((n, s) => n + s.legs.length - 1, 0), beats: [], warns: tvWarns(offer, a.people, this.d.visa) };
+            const legs = offer.slices, row = { offer, price: tvPrice(offer, tvAges(offer, a.people), a.bags, this.d.fee(offer)), min: legs.reduce((n, s) => n + tvMinutes(s), 0), stops: legs.reduce((n, s) => n + s.legs.length - 1, 0), beats: [], warns: tvWarns(offer, a.people, this.d.entry) };
             const k = `${tvSame(offer)}|${offer.currency}`;
             same.set(k, [...(same.get(k) ?? []), row]);
         }
@@ -18086,7 +18086,7 @@ class FlightView {
         const o = this.offer();
         if (!o)
             return this.list();
-        const a = this.ask(), { esc, num } = this.L, w = tvWarns(o, a.people, this.h.doors.visa).filter((x) => x.what !== "long");
+        const a = this.ask(), { esc, num } = this.L, w = tvWarns(o, a.people, this.h.doors.entry).filter((x) => x.what !== "long");
         return `${this.head(`${this.city(this.S.from)} – ${this.city(this.S.to)}`)}${this.trip(o.slices)}${w.map((x) => noticeHtml(this.t, { level: x.what === "night" || x.what === "visa_unknown" ? "info" : "warning", text: this.warn(x), how: "" })).join("")}
       <ul class="fv-facts">${[this.terms(o.terms, o.currency), ...(o.terms.free_s && o.terms.cancel !== "all" ? [this.t("bc_f_t_free", { time: this.when(this.h.doors.now() + o.terms.free_s, o.slices[0].legs[0].from.zone) })] : []), this.t("bc_f_bag_in", { n: num(o.bags) })].map((x, i) => `<li>${this.L.icon(i || o.terms.cancel === "all" ? "ui-check" : "ui-info")}<span>${esc(x)}</span></li>`).join("")}</ul><div class="bc-buy">${this.price(tvPrice(o, tvAges(o, a.people), a.bags, this.h.doors.fee(o)))}${this.btn("who", this.t("bc_f_choose"), "primary")}</div>`;
     }

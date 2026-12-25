@@ -89,7 +89,7 @@ export class FlightView {
     return `<dl class="bc-sums">${[...by].map(([k, x]) => row(`${word(k)}: ${num(x.n.size)}`, x.amount)).join("")}${bags ? row(this.t("bc_f_more_bags"), bags.amount) : ""}${p.fee ? row(this.t("bc_f_fee"), p.fee) : ""}<div class="bc-total sum"><dt>${esc(this.t("bc_full_price"))}</dt><dd>${esc(this.money(p.total, p.currency))}</dd></div></dl>`;
   }
   private one(): string {
-    const o = this.offer(); if (!o) return this.list(); const a = this.ask(), { esc, num } = this.L, w = tvWarns(o, a.people, this.h.doors.visa).filter((x) => x.what !== "long");
+    const o = this.offer(); if (!o) return this.list(); const a = this.ask(), { esc, num } = this.L, w = tvWarns(o, a.people, this.h.doors.entry).filter((x) => x.what !== "long");
     return `${this.head(`${this.city(this.S.from)} – ${this.city(this.S.to)}`)}${this.trip(o.slices)}${w.map((x) => noticeHtml(this.t, { level: x.what === "night" || x.what === "visa_unknown" ? "info" : "warning", text: this.warn(x), how: "" })).join("")}
       <ul class="fv-facts">${[this.terms(o.terms, o.currency), ...(o.terms.free_s && o.terms.cancel !== "all" ? [this.t("bc_f_t_free", { time: this.when(this.h.doors.now() + o.terms.free_s, o.slices[0]!.legs[0]!.from.zone) })] : []), this.t("bc_f_bag_in", { n: num(o.bags) })].map((x, i) => `<li>${this.L.icon(i || o.terms.cancel === "all" ? "ui-check" : "ui-info")}<span>${esc(x)}</span></li>`).join("")}</ul><div class="bc-buy">${this.price(tvPrice(o, tvAges(o, a.people), a.bags, this.h.doors.fee(o)))}${this.btn("who", this.t("bc_f_choose"), "primary")}</div>`;
   }

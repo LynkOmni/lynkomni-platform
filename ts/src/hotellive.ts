@@ -25,6 +25,12 @@ const htNo = (why: string): BkRes => ({ ok: false, why }), htWhole = (n: number,
 /** Whole parts that add up exactly; the first ones carry what is over. */
 export const htParts = (amount: number, n: number): number[] => { const e = Math.floor(amount / n), odd = amount - e * n; return Array.from({ length: n }, (_, i) => e + (i < odd ? 1 : 0)); };
 
+/** What a person types as an amount, in whole minor units: digits, and one point or comma with no more decimals than the currency has. Null for anything else, never a guess. */
+export const htMinor = (typed: string, decimals: number): number | null => { const m = /^(\d{1,9})(?:[.,](\d{1,3}))?$/.exec(typed.trim()), part = m?.[2] ?? ""; return m && part.length <= decimals ? Number(m[1]) * 10 ** decimals + Number(part.padEnd(decimals, "0") || 0) : null; };
+/** The kinds a person adds by hand: the room and its taxes come from the booking. And the word of each kind and way to pay. */
+export const HT_ADD = HOTEL.bill.kinds.filter((k) => k !== "room" && k !== "tax");
+export const HT_KIND: Record<HtKind, string> = { room: "bo_u_room", tax: "of_tax", food: "ho_k_food", bar: "ho_k_bar", shop: "of_dept_shop", laundry: "ho_k_laundry", spa: "ho_k_spa", transport: "bo_k_transfer", damage: "ho_k_damage", other: "ex_cat_other" };
+
 export class LiveHotel {
   taxes = new Map<string, HtTax[]>(); items: HtItem[] = []; paid: HtPaid[] = []; groups: HtGroup[] = []; holds: HtHold[] = []; plans = new Map<string, HtPlan>(); claims: HtClaim[] = []; rooms = new Map<string, HtRoom>();
   /** The house's own shares of unused nights that are kept, each from its day on: a booking follows the one that stood when it was made. */

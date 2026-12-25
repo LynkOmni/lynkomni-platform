@@ -76,7 +76,7 @@ let FV: FlightView | null = null, FLYING = false, DEARER = false, LATER_S = 0;
 const flights = (): FlightView | null => (FV ??= lateReady() ? late<typeof fpOpen>("fpOpen")({ look, online: () => S.online, today: () => bkDate(now(), C.pack().tz),
   answer: (then) => { ANSWERS.push(then); window.setTimeout(() => { if (!ANSWERS.includes(then)) return; ANSWERS.splice(ANSWERS.indexOf(then), 1); then(true); draw(); }, 1500 + ANSWERS.length * 1000); },
   again: (o) => { const s0 = o.offer.slices[0]!; return LESS ? { ...o.offer, id: `${o.offer.id}~`, ends: now() + LATER_S + 1800, hold: null, slices: [{ ...s0, fare: { ...s0.fare, adult: { ...s0.fare.adult, base: Math.round(s0.fare.adult.base * 0.7) } } }, ...o.offer.slices.slice(1)] } : null; },
-  doors: { now: () => now() + LATER_S, partner_pay: true, fee: () => unit(5), visa: (_p, place) => (place.country === "FR" ? "unknown" : "not_needed"),
+  doors: { now: () => now() + LATER_S, partner_pay: true, fee: () => unit(5), entry: (_p, place) => (place.country === "FR" ? "unknown" : "not_needed"),
     reprice: (id) => { const o = FV!.F.offers.find((x) => x.id === id) ?? FV!.F.orders.find((x) => x.offer.id === id)?.offer ?? null; if (!o || !DEARER) return o; DEARER = false; const s0 = o.slices[0]!; return { ...o, slices: [{ ...s0, fare: { ...s0.fare, adult: { ...s0.fare.adult, base: s0.fare.adult.base + unit(31) } } }, ...o.slices.slice(1)] }; } } }, cur, () => unit(1)) : null);
 const flyOpen = (): boolean => !S.realUser || (C.pack().ready["travel_flights"]?.ok ?? false);
 /** The provider and the supplier answer here as a sandbox: the payment first, then the airline's ticket. */

@@ -36,7 +36,7 @@ export interface TvOrder {
   changes: TvChange[]; right: boolean; accepted: number; flown: number[]; back: { amount: number; ref: string; how: "card" | "credit"; t: number }[]; owed: { card: number; credit: number; by: number; who: "airline" | "partner" } | null; why: string; log: { t: number; what: string }[];
 }
 export interface TvRes { ok: boolean; why?: string; id?: string }
-export interface TvDoors { now: () => number; /** The offer as the supplier has it now, or null when it is gone. */ reprice: (id: string) => TvOffer | null; /** A licensed partner that can hold the money is signed (option B). */ partner_pay: boolean; /** LynkOmni's own fee for one order, shown before paying. */ fee: (o: TvOffer) => number; visa?: (passport: string, place: TvAirport, transit: boolean) => TvVisa }
+export interface TvDoors { now: () => number; /** The offer as the supplier has it now, or null when it is gone. */ reprice: (id: string) => TvOffer | null; /** A licensed partner that can hold the money is signed (option B). */ partner_pay: boolean; /** LynkOmni's own fee for one order, shown before paying. */ fee: (o: TvOffer) => number; entry?: (passport: string, place: TvAirport, transit: boolean) => TvVisa }
 
 const tvNo = (why: string): TvRes => ({ ok: false, why });
 const tvWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
@@ -79,7 +79,7 @@ export function tvPrice(o: TvOffer, ages: readonly (readonly TvAge[])[], bags: n
 export const tvMinutes = (s: TvSlice): number => Math.round((s.legs.at(-1)!.arr - s.legs[0]!.dep) / 60);
 /** How many calendar days later it lands: 1 for the next day, -1 when it crosses the date line the other way. */
 export function tvDays(l: { dep: number; arr: number; from: TvAirport; to: TvAirport }): number { const a = Date.parse(bkDate(l.dep, l.from.zone)), b = Date.parse(bkDate(l.arr, l.to.zone)); return Math.round((b - a) / 86_400_000); }
-export function tvWarns(o: TvOffer, people: readonly TvPerson[], visa?: TvDoors["visa"]): TvWarn[] {
+export function tvWarns(o: TvOffer, people: readonly TvPerson[], visa?: TvDoors["entry"]): TvWarn[] {
   const out: TvWarn[] = [], L = TV.layover;
   o.slices.forEach((s, slice) => {
     s.legs.forEach((l, i) => {
@@ -122,7 +122,7 @@ export class LiveFlights {
     const same = new Map<string, TvRow[]>();
     for (const offer of this.offers) {
       if (this.can(offer, a) !== null) continue;
-      const legs = offer.slices, row: TvRow = { offer, price: tvPrice(offer, tvAges(offer, a.people), a.bags, this.d.fee(offer)), min: legs.reduce((n, s) => n + tvMinutes(s), 0), stops: legs.reduce((n, s) => n + s.legs.length - 1, 0), beats: [], warns: tvWarns(offer, a.people, this.d.visa) };
+      const legs = offer.slices, row: TvRow = { offer, price: tvPrice(offer, tvAges(offer, a.people), a.bags, this.d.fee(offer)), min: legs.reduce((n, s) => n + tvMinutes(s), 0), stops: legs.reduce((n, s) => n + s.legs.length - 1, 0), beats: [], warns: tvWarns(offer, a.people, this.d.entry) };
       const k = `${tvSame(offer)}|${offer.currency}`; same.set(k, [...(same.get(k) ?? []), row]);
     }
     const rows = [...same.values()].map((g) => {

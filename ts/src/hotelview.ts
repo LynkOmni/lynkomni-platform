@@ -8,15 +8,13 @@ import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { noticeHtml } from "./errorbox.js";
 import { HOTEL } from "./hotel.generated.js";
+import { HT_ADD, HT_KIND } from "./hotellive.js";
 import type { HtKind, HtWay } from "./hotellive.js";
 
 export const HO_PAGES = ["bk_bills", "bk_rooms", "bk_groups", "bk_close", "bk_house"] as const;
 const hoEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hoInt = (s: string | undefined): number => (/^\d{1,9}$/.test((s ?? "").trim()) ? Number((s ?? "").trim()) : NaN), hoPct = (s: string | undefined): number => { const m = /^(\d{1,3})(?:[.,](\d{1,2}))?$/.exec((s ?? "").trim()); return m ? Number(m[1]) * 100 + Number((m[2] ?? "").padEnd(2, "0")) : NaN; };
 const hoDate = (s: string | undefined): string | null => { const d = (s ?? "").trim(), t = Date.parse(`${d}T00:00:00Z`); return /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === d ? d : null; };
-/** The kinds a person adds by hand: the room and its taxes come from the booking. */
-const HO_ADD = HOTEL.bill.kinds.filter((k) => k !== "room" && k !== "tax");
-const HO_KIND: Record<HtKind, string> = { room: "bo_u_room", tax: "of_tax", food: "ho_k_food", bar: "ho_k_bar", shop: "of_dept_shop", laundry: "ho_k_laundry", spa: "ho_k_spa", transport: "bo_k_transfer", damage: "ho_k_damage", other: "ex_cat_other" };
 const HO_WAY: Record<HtWay, string> = { cash: "acl_way_cash", card: "acl_way_card", mobile_money: "acl_way_mobile", bank: "acl_way_bank", company: "of_doc_invoice" };
 
 export class HotelPages {
@@ -40,9 +38,9 @@ export class HotelPages {
   // ---- one guest's bill
   private bills(): string {
     const all = this.stays(), v = this.v; if (!all.length) return v.none(); const id = v.sel("hb", all.map((b) => b.id)), b = this.B.get(id)!, here = b.state === "checked_in", pick = `<div class="acl-form">${v.select("hb", "bo_booking", all.map((x) => [x.id, `${x.customer} · ${v.uName(x.units)}`]))}</div>`;
-    if (here) this.T.open(id, v.who); const q = b.quote.currency, bill = this.T.bill(id), kinds = HO_ADD.map((k) => [k, this.t(HO_KIND[k])] as [string, string]);
+    if (here) this.T.open(id, v.who); const q = b.quote.currency, bill = this.T.bill(id), kinds = HT_ADD.map((k) => [k, this.t(HT_KIND[k])] as [string, string]);
     if (!here) return `${pick}<p>${hoEsc(`${v.span(b)} · ${v.st(b)}`)}</p>${v.price(b)}${this.B.service(b.service)!.place && this.v.now >= b.from - 43200 ? v.section(this.t("ho_no_room"), `<div class="acl-form">${v.field("wn", "ho_other_house", "Hill Hotel")}${v.field("wp", "ho_other_price", "120")}${v.field("wr", "ho_other_ride", "15")}</div>${v.acts(v.btn(`noroom:${id}`, "ho_send_there"))}`, "ho_no_room_rule") : ""}`;
-    const rows = bill.items.map((i) => ({ name: i.kind === "room" && !/^\d{4}-/.test(i.name) ? this.t(i.name === "leaves_early" ? "ho_early_part" : "bo_last_minute") : i.name, note: `${this.t(HO_KIND[i.kind])} · ${i.to.map((x) => (i.to.length > 1 ? `${this.who(x.who)} ${this.m(x.amount, q)}` : this.who(x.who))).join(", ")}`, end: hoEsc(this.m(i.amount, q)) }));
+    const rows = bill.items.map((i) => ({ name: i.kind === "room" && !/^\d{4}-/.test(i.name) ? this.t(i.name === "leaves_early" ? "ho_early_part" : "bo_last_minute") : i.name, note: `${this.t(HT_KIND[i.kind])} · ${i.to.map((x) => (i.to.length > 1 ? `${this.who(x.who)} ${this.m(x.amount, q)}` : this.who(x.who))).join(", ")}`, end: hoEsc(this.m(i.amount, q)) }));
     const left = bill.owes.map((o) => this.li(this.who(o.who), `${this.t("bo_to_pay")}: ${this.m(o.left, q)}`)).join(""), waits = bill.paid.filter((p) => !p.ref), payers = bill.owes.filter((o) => o.left > 0).map((o) => [o.who, `${this.who(o.who)} · ${this.m(o.left, q)}`] as [string, string]);
     const add = v.section(this.t("ho_add_to_bill"), `<div class="acl-form">${v.select("ik", "bo_kind", kinds)}${v.field("ia", "of_item", this.t("ho_eg_item"))}${v.num("in", "ho_how_many", "2")}${v.field("ip", "ho_price_each", "4.50")}</div>${v.acts(v.btn(`item:${id}`, "ho_add_to_bill", "primary"))}`);
     const pay = payers.length ? v.section(this.t("pa_record_payment"), `<div class="acl-form">${v.select("pw", "so_f_payer", payers)}${v.select("py", "ho_paid_with", HOTEL.bill.ways.map((w) => [w, this.t(HO_WAY[w])]))}${v.field("pm", "of_col_amount", "50")}</div>${v.acts(v.btn(`paybill:${id}`, "pa_record_payment", "primary"))}`, "ho_pay_rule") : "";
@@ -72,7 +70,7 @@ export class HotelPages {
 
   // ---- the end of the day
   private closing(): string {
-    const v = this.v, c = this.ended, w = (k: HtKind): string => this.t(HO_KIND[k]); let out = "";
+    const v = this.v, c = this.ended, w = (k: HtKind): string => this.t(HT_KIND[k]); let out = "";
     if (c?.ok) {
       const d = c.difference!, look = c.look!.map((l) => { const b = this.B.get(l.booking)!; return `${b.customer} (${v.uName(b.units)}): ${this.m(l.amount)}`; }).join(", ");
       out = `${d ? noticeHtml(this.t, { level: "warning", text: `${this.t("of_col_difference")}: ${this.m(d)}.${look ? ` ${this.t("ho_look_at", { list: look })}` : ""}`, how: "" }) : noticeHtml(this.t, { level: "success", text: this.t("ho_agrees") })}${v.section(this.t("cm_col_earned"), c.earned!.length ? `<ul class="rows">${c.earned!.map((x) => this.li(w(x.kind), this.m(x.amount))).join("")}</ul>` : v.none())}${v.section(this.t("bo_paid"), c.taken!.length ? `<ul class="rows">${c.taken!.map((x) => this.li(this.t(HO_WAY[x.way]), this.m(x.amount))).join("")}</ul>` : v.none())}${c.waits!.length ? noticeHtml(this.t, { level: "info", text: `${this.t("iv_waiting_provider")}: ${c.waits!.length}`, how: "" }) : ""}`;
@@ -100,7 +98,7 @@ export class HotelPages {
   act(k: string, x: string[]): boolean {
     const v = this.v, T = this.T, B = this.B, f = v.f, [a = "", b = "", c = ""] = x, clear = (...l: string[]): void => { for (const y of l) delete f[y]; }, money = (s: string | undefined): number => v.minor(s ?? "") ?? NaN, say = (r: BkRes, w?: string): boolean => v.said(r, w);
     if (k === "see") return true;
-    if (k === "item") { const n = f["in"]?.trim() ? hoInt(f["in"]) : 1; if (say(T.add({ key: `desk${++this.seq}`, booking: a, kind: v.sel("ik", HO_ADD) as HtKind, name: (f["ia"] ?? "").trim() || this.t(HO_KIND[v.sel("ik", HO_ADD) as HtKind]), n, each: money(f["ip"]), by: v.who }))) clear("ia", "in", "ip"); return true; }
+    if (k === "item") { const n = f["in"]?.trim() ? hoInt(f["in"]) : 1; if (say(T.add({ key: `desk${++this.seq}`, booking: a, kind: v.sel("ik", HT_ADD) as HtKind, name: (f["ia"] ?? "").trim() || this.t(HT_KIND[v.sel("ik", HT_ADD) as HtKind]), n, each: money(f["ip"]), by: v.who }))) clear("ia", "in", "ip"); return true; }
     if (k === "paybill") { const bill = T.bill(a), who = v.sel("pw", bill.owes.filter((o) => o.left > 0).map((o) => o.who)), left = bill.owes.find((o) => o.who === who)?.left ?? 0, n = f["pm"]?.trim() ? money(f["pm"]) : left; if (say(n > left ? { ok: false, why: "too_much" } : T.pay({ key: `pay${++this.seq}`, booking: a, who, way: v.sel("py", HOTEL.bill.ways) as HtWay, amount: n, by: v.who }), "bo_ok_paid")) clear("pm", "pw"); return true; }
     if (k === "splitroom") { const bp = hoPct(f["cp"]), who = (f["cn"] ?? "").trim(); if (!who) say({ ok: false, why: "name" }); else if (Number.isNaN(bp) || bp > 10000) say({ ok: false, why: "not_whole" }); else { for (const i of T.items.filter((y) => y.booking === a && y.kind === "room")) { const p = bkShare(i.amount, bp); say(T.split(i.key, [{ who, amount: p }, { who: "guest", amount: i.amount - p }].filter((y) => y.amount), v.who)); } clear("cn", "cp"); } return true; }
     if (k === "early") { const d = hoDate(f["ed2"]); if (d && say(T.leaveEarly(a, d, Number(b), v.who))) clear("ed2"); return true; }
