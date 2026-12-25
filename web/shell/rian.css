@@ -99,3 +99,18 @@
 }
 @media (prefers-reduced-motion: reduce) { .rn *, .rn *::before { animation: none !important; } }
 .lite .rn * { animation: none !important; }
+/* A long hint stays on one line in the box to write in. */
+.rn-write textarea::placeholder { white-space: nowrap; }
+/* With a whole phone screen to itself: the talk scrolls inside, the box to write in stays above the keyboard. */
+.rn-body { padding: 0 !important; gap: 0 !important; overflow: hidden !important; }
+.rn-body > .of-sample { margin: 8px 10px; }
+.rn-body > .rn-room { flex: 1; min-block-size: 0; display: flex; flex-direction: column; border: 0; border-block-start: 1px solid var(--border-subtle); border-radius: 0; }
+.rn-body > .rn-room > .rn { flex: 1; min-block-size: 0; }
+.rn-room > .rn { block-size: auto; }
+.rn-body .rn-foot:focus-within .rn-tiny { display: none; }
+/* Inside a page of an app: the page itself scrolls, and the box to write in stays at the bottom of what is on screen. */
+.rn-room { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: clip; }
+.rn-room:not(.rn-body *) .rn-main { min-block-size: 420px; }
+.rn-room:not(.rn-body *) :is(.rn-log, .rn-page, .rn-side) { overflow: visible; }
+.rn-room:not(.rn-body *) .rn-foot { position: sticky; inset-block-end: 0; z-index: 1; box-shadow: 0 32px 0 0 var(--bg-surface); }
+.rn-room:not(.rn-body *) .rn-in > :last-child { scroll-margin-block-end: 150px; }

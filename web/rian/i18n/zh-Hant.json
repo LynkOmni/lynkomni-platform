@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "新增檔案",
   "rn_agreed": "{n} 次獨立計算結果一致，其中一次為仔細計算。",
@@ -102,6 +102,8 @@
   "rn_role_manager": "經理",
   "rn_role_stock_staff": "庫存人員",
   "rn_roles": "可以使用的角色",
+  "rn_sample": "範例聊天：請試用這些頁面。這裡寫出的回答都是範例。",
+  "rn_sample_say": "這是範例回答。LynkRian 啟用後會在這裡寫出真正的回答。",
   "rn_save_title": "儲存名稱",
   "rn_search": "在您的聊天中尋找",
   "rn_search_hint": "租金",

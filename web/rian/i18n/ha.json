@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Ƙara fayil",
   "rn_agreed": "Gwaji {n} da aka yi a ware sun yarda, ɗaya daga cikinsu na tsanaki.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Manaja",
   "rn_role_stock_staff": "Ma'aikatan ajiya",
   "rn_roles": "Matsayin da za su iya amfani da ita",
+  "rn_sample": "Hirar misali: gwada shafukan. Amsoshin da ake rubutawa a nan misalai ne.",
+  "rn_sample_say": "Wannan amsar misali ce. LynkRian zai rubuta ta gaskiya a nan bayan an kunna shi.",
   "rn_save_title": "Adana suna",
   "rn_search": "Nemo a hirarrakinka",
   "rn_search_hint": "kuɗin haya",

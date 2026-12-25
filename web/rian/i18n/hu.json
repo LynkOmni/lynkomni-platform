@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Fájl hozzáadása",
   "rn_agreed": "{n} külön próbálkozás egyezett, az egyik alapos volt.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Vezető",
   "rn_role_stock_staff": "Raktári személyzet",
   "rn_roles": "Szerepkörök, amelyek használhatják",
+  "rn_sample": "Mintacsevegés: próbálja ki a képernyőket. Az itt megjelenő válaszok példák.",
+  "rn_sample_say": "Ez egy mintaválasz. A LynkRian ide írja majd a valódit, ha bekapcsolják.",
   "rn_save_title": "Név mentése",
   "rn_search": "Keresés a csevegéseiben",
   "rn_search_hint": "lakbér",

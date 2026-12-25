@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Dodaj datoteku",
   "rn_agreed": "Broj odvojenih pokušaja koji se slažu: {n}, jedan od njih je temeljan.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Menadžer",
   "rn_role_stock_staff": "Magacinsko osoblje",
   "rn_roles": "Uloge koje smeju da ga koriste",
+  "rn_sample": "Primer ćaskanja: isprobajte ekrane. Odgovori koji se ovde pišu su primeri.",
+  "rn_sample_say": "Ovo je primer odgovora. LynkRian će ovde napisati pravi kada bude uključen.",
   "rn_save_title": "Sačuvaj naziv",
   "rn_search": "Pretražite svoja ćaskanja",
   "rn_search_hint": "kirija",

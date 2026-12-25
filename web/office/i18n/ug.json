@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "71f5c87e4948320e422a5482824223c8f3f53b30c37550a4ef326c18e55671bd",
+ "source_sha256": "ea286ed84705fc4bade006de43d4e6ba8c9358f0d1b56f1a5187736169c0e505",
  "texts": {
   "acl_accounts_added": "{n} ھېسابات قوشۇلدى.",
   "acl_accounts_how": "قانچە ھېسابات كېرەك بولسا قوشۇڭ: ھەر بىرىنى بىر قۇرغا يېزىڭ، قۇر قوشۇڭ ياكى ئېلېكترونلۇق جەدۋەلدىن چاپلاڭ.",
@@ -6992,6 +6992,7 @@
   "of_page_acc_taxcodes": "باج كودلىرى",
   "of_page_ag_agents": "سۈنئىي ئەقىل ۋاكالەتچىلىرى",
   "of_page_ag_audit": "ۋاكالەتچى خاتىرىسى",
+  "of_page_ag_chat": "LynkAssist بىلەن پاراڭلىشىش",
   "of_page_ag_evals": "ۋاكالەتچى باھالاش",
   "of_page_ag_outlook": "ئالدىمىزدىكى مۆلچەر ۋە ئادەتتىن تاشقىرى سانلار",
   "of_page_ag_runs": "ۋاكالەتچى ئىجرالىرى",

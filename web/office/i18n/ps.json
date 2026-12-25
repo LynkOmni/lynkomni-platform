@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "71f5c87e4948320e422a5482824223c8f3f53b30c37550a4ef326c18e55671bd",
+ "source_sha256": "ea286ed84705fc4bade006de43d4e6ba8c9358f0d1b56f1a5187736169c0e505",
  "texts": {
   "acl_accounts_added": "{n} حسابونه ورزیات شول.",
   "acl_accounts_how": "څومره حسابونه چې اړتیا لرئ ورزیات کړئ: هر یو په یوه کرښه کې ولیکئ، کرښې ورزیاتې کړئ، یا یې له سپریډشیټ څخه پېست کړئ.",
@@ -6992,6 +6992,7 @@
   "of_page_acc_taxcodes": "د مالیې کوډونه",
   "of_page_ag_agents": "د مصنوعي ځيرکتيا استازي",
   "of_page_ag_audit": "د استازو لاګ",
+  "of_page_ag_chat": "له LynkAssist سره چټ",
   "of_page_ag_evals": "د استازو ارزونه",
   "of_page_ag_outlook": "راتلونکی اټکل او غیر عادي شمېرې",
   "of_page_ag_runs": "د استازو چلونې",

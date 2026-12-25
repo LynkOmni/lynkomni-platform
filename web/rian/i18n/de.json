@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Datei hinzufügen",
   "rn_agreed": "{n} getrennte Versuche stimmen überein, einer davon ein gründlicher.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Leitung",
   "rn_role_stock_staff": "Lagerteam",
   "rn_roles": "Rollen, die ihn nutzen dürfen",
+  "rn_sample": "Beispielchat: Probieren Sie die Seiten aus. Die hier geschriebenen Antworten sind Beispiele.",
+  "rn_sample_say": "Das ist eine Beispielantwort. LynkRian schreibt hier die echte, sobald es eingeschaltet ist.",
   "rn_save_title": "Namen speichern",
   "rn_search": "In Ihren Chats suchen",
   "rn_search_hint": "Miete",

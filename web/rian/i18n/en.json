@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Add a file",
   "rn_agreed": "{n} separate tries agreed, one of them a careful one.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Manager",
   "rn_role_stock_staff": "Stock staff",
   "rn_roles": "Roles that may use it",
+  "rn_sample": "Sample chat: try the screens. The replies written here are examples.",
+  "rn_sample_say": "This is a sample reply. LynkRian writes the real one here once it is switched on.",
   "rn_save_title": "Save name",
   "rn_search": "Find in your chats",
   "rn_search_hint": "rent",

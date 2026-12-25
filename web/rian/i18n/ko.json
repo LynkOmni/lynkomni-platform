@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "파일 추가",
   "rn_agreed": "독립된 계산 {n}회가 일치했으며, 그중 하나는 꼼꼼한 계산입니다.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "매니저",
   "rn_role_stock_staff": "재고 담당",
   "rn_roles": "사용할 수 있는 역할",
+  "rn_sample": "샘플 채팅: 화면을 사용해 보세요. 여기에 적히는 답변은 예시입니다.",
+  "rn_sample_say": "이것은 샘플 답변입니다. LynkRian이 켜지면 실제 답변을 여기에 씁니다.",
   "rn_save_title": "이름 저장",
   "rn_search": "내 채팅에서 찾기",
   "rn_search_hint": "임대료",

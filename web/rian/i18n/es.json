@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Añadir un archivo",
   "rn_agreed": "{n} intentos separados coinciden, uno de ellos cuidadoso.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Encargado",
   "rn_role_stock_staff": "Personal de almacén",
   "rn_roles": "Funciones que pueden usarlo",
+  "rn_sample": "Chat de muestra: pruebe las pantallas. Las respuestas escritas aquí son ejemplos.",
+  "rn_sample_say": "Esta es una respuesta de muestra. LynkRian escribirá aquí la verdadera cuando esté activado.",
   "rn_save_title": "Guardar nombre",
   "rn_search": "Buscar en sus chats",
   "rn_search_hint": "alquiler",

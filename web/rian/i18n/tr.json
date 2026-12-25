@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Dosya ekle",
   "rn_agreed": "{n} ayrı deneme aynı sonucu verdi, biri titiz bir denemeydi.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Müdür",
   "rn_role_stock_staff": "Depo ekibi",
   "rn_roles": "Kullanabilecek roller",
+  "rn_sample": "Örnek sohbet: ekranları deneyin. Burada yazılan yanıtlar örnektir.",
+  "rn_sample_say": "Bu örnek bir yanıttır. LynkRian açıldığında gerçek yanıtı buraya yazacak.",
   "rn_save_title": "Adı kaydet",
   "rn_search": "Sohbetlerinizde arayın",
   "rn_search_hint": "kira",

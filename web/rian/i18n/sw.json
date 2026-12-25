@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Ongeza faili",
   "rn_agreed": "Majaribio {n} tofauti yanakubaliana, moja likiwa la makini.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Meneja",
   "rn_role_stock_staff": "Wafanyakazi wa stoo",
   "rn_roles": "Majukumu yanayoweza kuitumia",
+  "rn_sample": "Mazungumzo ya mfano: jaribu kurasa. Majibu yanayoandikwa hapa ni mifano.",
+  "rn_sample_say": "Hili ni jibu la mfano. LynkRian itaandika jibu halisi hapa itakapowashwa.",
   "rn_save_title": "Hifadhi jina",
   "rn_search": "Tafuta kwenye magumzo yako",
   "rn_search_hint": "kodi",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "添加文件",
   "rn_agreed": "{n} 次独立计算结果一致，其中一次为仔细计算。",
@@ -102,6 +102,8 @@
   "rn_role_manager": "经理",
   "rn_role_stock_staff": "库存员工",
   "rn_roles": "可以使用的角色",
+  "rn_sample": "示例聊天：请试用这些页面。这里写出的回答都是示例。",
+  "rn_sample_say": "这是示例回答。LynkRian 启用后会在这里写出真正的回答。",
   "rn_save_title": "保存名称",
   "rn_search": "在您的聊天中查找",
   "rn_search_hint": "租金",

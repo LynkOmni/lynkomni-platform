@@ -258,7 +258,7 @@ def form(kind, offered, said, record):
     """Fills a form. offered: {field: value} a model or a rule suggests; it counts only when it stands in what the person said. record:
     {field: value} from the business's own records. {"fields": {name: {"value", "from"}}, "missing": [...], "ask": the next field or None}."""
     fields, missing = {}, []
-    for name, of in ZAP["forms"]["kinds"][kind]:
+    for name, of in ZAP["forms"]["kinds"][kind].items():
         v = offered.get(name)
         if isinstance(v, str) and _stands(of, v, said):
             fields[name] = {"value": v.strip(), "from": "said"}

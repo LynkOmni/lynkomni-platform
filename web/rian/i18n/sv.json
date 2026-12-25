@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Lägg till en fil",
   "rn_agreed": "{n} separata försök gav samma svar, varav ett noggrant.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Chef",
   "rn_role_stock_staff": "Lagerpersonal",
   "rn_roles": "Roller som får använda den",
+  "rn_sample": "Exempelchatt: prova skärmarna. Svaren som skrivs här är exempel.",
+  "rn_sample_say": "Det här är ett exempelsvar. LynkRian skriver det riktiga här när det har slagits på.",
   "rn_save_title": "Spara namnet",
   "rn_search": "Sök i dina chattar",
   "rn_search_hint": "hyra",

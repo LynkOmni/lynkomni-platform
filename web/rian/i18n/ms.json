@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Tambah fail",
   "rn_agreed": "{n} percubaan berasingan bersetuju, satu daripadanya percubaan teliti.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Pengurus",
   "rn_role_stock_staff": "Kakitangan stok",
   "rn_roles": "Peranan yang boleh menggunakannya",
+  "rn_sample": "Sembang contoh: cuba skrinnya. Jawapan yang ditulis di sini hanyalah contoh.",
+  "rn_sample_say": "Ini jawapan contoh. LynkRian akan menulis jawapan sebenar di sini selepas dihidupkan.",
   "rn_save_title": "Simpan nama",
   "rn_search": "Cari dalam sembang anda",
   "rn_search_hint": "sewa",

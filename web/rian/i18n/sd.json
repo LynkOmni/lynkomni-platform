@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "فائل شامل ڪريو",
   "rn_agreed": "{n} الڳ ڪوششون متفق ٿيون، جن مان هڪ محتاط هئي.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "مئنيجر",
   "rn_role_stock_staff": "اسٽاڪ جو عملو",
   "rn_roles": "ڪردار جيڪي هي استعمال ڪري سگھن ٿا",
+  "rn_sample": "نموني جي چيٽ: اسڪرينون آزمايو. هتي لکيل جواب مثال آهن.",
+  "rn_sample_say": "هي هڪ نموني جو جواب آهي. چالو ٿيڻ کان پوءِ LynkRian اصل جواب هتي لکندو.",
   "rn_save_title": "نالو محفوظ ڪريو",
   "rn_search": "پنهنجين چيٽن ۾ ڳوليو",
   "rn_search_hint": "ڪرايو",

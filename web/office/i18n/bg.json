@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "71f5c87e4948320e422a5482824223c8f3f53b30c37550a4ef326c18e55671bd",
+ "source_sha256": "ea286ed84705fc4bade006de43d4e6ba8c9358f0d1b56f1a5187736169c0e505",
  "texts": {
   "acl_accounts_added": "Добавени сметки: {n}.",
   "acl_accounts_how": "Добавете колкото сметки са ви нужни: напишете всяка на ред, добавете редове или ги поставете от електронна таблица.",
@@ -6992,6 +6992,7 @@
   "of_page_acc_taxcodes": "Данъчни кодове",
   "of_page_ag_agents": "ИИ агенти",
   "of_page_ag_audit": "Дневник на агентите",
+  "of_page_ag_chat": "Чат с LynkAssist",
   "of_page_ag_evals": "Оценка на агентите",
   "of_page_ag_outlook": "Прогноза и необичайни числа",
   "of_page_ag_runs": "Изпълнения на агенти",

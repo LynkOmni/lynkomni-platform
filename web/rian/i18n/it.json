@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Aggiungi un file",
   "rn_agreed": "{n} tentativi separati concordano, uno dei quali accurato.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Responsabile",
   "rn_role_stock_staff": "Personale di magazzino",
   "rn_roles": "Ruoli che possono usarla",
+  "rn_sample": "Chat di esempio: prova le schermate. Le risposte scritte qui sono esempi.",
+  "rn_sample_say": "Questa è una risposta di esempio. LynkRian scriverà qui quella vera quando sarà attivo.",
   "rn_save_title": "Salva il nome",
   "rn_search": "Cerca nelle tue chat",
   "rn_search_hint": "affitto",

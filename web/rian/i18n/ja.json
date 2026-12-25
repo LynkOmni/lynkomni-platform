@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "ファイルを追加",
   "rn_agreed": "{n} 回の独立した計算が一致しました。うち 1 回は念入りな計算です。",
@@ -102,6 +102,8 @@
   "rn_role_manager": "マネージャー",
   "rn_role_stock_staff": "在庫担当",
   "rn_roles": "使える役割",
+  "rn_sample": "サンプルのチャットです。画面をお試しください。ここに書かれる回答は例です。",
+  "rn_sample_say": "これはサンプルの回答です。LynkRian を有効にすると、本当の回答がここに書かれます。",
   "rn_save_title": "名前を保存",
   "rn_search": "チャットを検索",
   "rn_search_hint": "家賃",

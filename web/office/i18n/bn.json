@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "71f5c87e4948320e422a5482824223c8f3f53b30c37550a4ef326c18e55671bd",
+ "source_sha256": "ea286ed84705fc4bade006de43d4e6ba8c9358f0d1b56f1a5187736169c0e505",
  "texts": {
   "acl_accounts_added": "{n}টি অ্যাকাউন্ট যোগ হয়েছে।",
   "acl_accounts_how": "যত অ্যাকাউন্ট দরকার যোগ করুন: প্রতিটি এক সারিতে লিখুন, সারি যোগ করুন, বা স্প্রেডশিট থেকে পেস্ট করুন।",
@@ -6992,6 +6992,7 @@
   "of_page_acc_taxcodes": "কর কোড",
   "of_page_ag_agents": "এআই এজেন্ট",
   "of_page_ag_audit": "এজেন্ট লগ",
+  "of_page_ag_chat": "LynkAssist-এর সঙ্গে চ্যাট",
   "of_page_ag_evals": "এজেন্ট মূল্যায়ন",
   "of_page_ag_outlook": "আগামীর পূর্বাভাস ও অস্বাভাবিক অঙ্ক",
   "of_page_ag_runs": "এজেন্টের রান",

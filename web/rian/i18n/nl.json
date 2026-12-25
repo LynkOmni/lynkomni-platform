@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Bestand toevoegen",
   "rn_agreed": "{n} aparte pogingen kwamen overeen, waarvan één zorgvuldige.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Manager",
   "rn_role_stock_staff": "Magazijnteam",
   "rn_roles": "Rollen die hem mogen gebruiken",
+  "rn_sample": "Voorbeeldchat: probeer de schermen. De antwoorden die hier worden geschreven, zijn voorbeelden.",
+  "rn_sample_say": "Dit is een voorbeeldantwoord. LynkRian schrijft hier het echte zodra het is ingeschakeld.",
   "rn_save_title": "Naam bewaren",
   "rn_search": "Zoek in uw chats",
   "rn_search_hint": "huur",

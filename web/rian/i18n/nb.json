@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Legg til en fil",
   "rn_agreed": "{n} separate forsøk ga samme svar, ett av dem grundig.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Leder",
   "rn_role_stock_staff": "Lageransatte",
   "rn_roles": "Roller som kan bruke den",
+  "rn_sample": "Eksempelchat: prøv skjermene. Svarene som skrives her, er eksempler.",
+  "rn_sample_say": "Dette er et eksempelsvar. LynkRian skriver det ekte her når det er slått på.",
   "rn_save_title": "Lagre navnet",
   "rn_search": "Søk i chattene dine",
   "rn_search_hint": "husleie",

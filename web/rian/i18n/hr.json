@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Dodaj datoteku",
   "rn_agreed": "Broj odvojenih pokušaja koji se slažu: {n}, jedan od njih je temeljit.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Voditelj",
   "rn_role_stock_staff": "Skladišno osoblje",
   "rn_roles": "Uloge koje ga smiju koristiti",
+  "rn_sample": "Primjer razgovora: isprobajte zaslone. Odgovori koji se ovdje pišu su primjeri.",
+  "rn_sample_say": "Ovo je primjer odgovora. LynkRian će ovdje napisati pravi kad bude uključen.",
   "rn_save_title": "Spremi naziv",
   "rn_search": "Pretražite svoje razgovore",
   "rn_search_hint": "najamnina",

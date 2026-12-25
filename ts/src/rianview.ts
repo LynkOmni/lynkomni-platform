@@ -13,7 +13,7 @@ import { rzAsk, rzOwnDecide, rzOwnEntries, rzOwnPropose, rzTasksFor } from "./ri
 import type { RzAnswer, RzFormKind, RzOwn } from "./rianzap.js";
 import { rzIndex, rzWords } from "./rianfind.js";
 import type { RzEntry, RzIndex } from "./rianfind.js";
-import { riAnswer, riAskModel, riNewPack, riPreview, riStart, riStop, riTake } from "./rian.js";
+import { riAnswer, riAskModel, riNewPack, riNumbersIn, riPlain, riPreview, riStart, riStop, riTake } from "./rian.js";
 import type { RiJob, RiPack, RiPrompt } from "./rian.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
@@ -31,6 +31,9 @@ export interface RnHost {
 type RnScreen = "chat" | "history" | "use" | "controls" | "crux";
 interface RnBeside { zap: RzAnswer | null; why: string | null; next: string[]; back: boolean; tried: string[] }
 const RN_ROLES = ["manager", "cashier", "stock_staff", "accountant"] as const, RN_SUBJECTS = ["chat", "write", "ideas", "translate", "study", "document"] as const;
+
+/** The line of a paper a figure stands on, to show beside it. */
+const rnLine = (text: string, value: string): string => { const lines = text.split("\n"); return lines.find((l) => riNumbersIn(l).some((v) => riPlain(v) === value)) ?? lines[0]!; };
 
 export class RianView {
   screen: RnScreen = "chat"; chat: RhChat; text = ""; search = ""; onlyHere = false; note = ""; ask: "" | "delete" | "title" | "wrong" | "into" = ""; typed = ""; changing: number | null = null; showing: Record<number, number> = {};
@@ -107,7 +110,7 @@ export class RianView {
     else if (k === "delete") { this.leave(); rhDelete(h.stores, this.chat.id, h.me.id); this.chat = this.fresh(true); this.screen = "chat"; }
     else if (k === "wrong") { const l = this.side(), r = rzOwnPropose(h.own, h.me.id, l.zap?.q ?? this.question(), this.typed, h.day(), l.zap?.id ?? null); if (r.ok) { if (h.me.role === "owner") rzOwnDecide(h.own, h.me.id, "owner", r.id!, true); this.ask = ""; this.note = t("rn_wrong_sent"); } else this.note = t("rn_why_empty"); }
     else if (k === "file") h.pickFile((name, text) => { const r = rhFile(this.chat, name, text); this.note = r.ok ? t(r.left_out ? "rn_file_part" : "rn_file_added", { name }) : t(r.why === "orders" ? "rn_file_bad" : r.why === "too_many" ? "rn_file_many" : "rn_file_empty", { n: RIAN_CHAT.files.max }); h.change(); });
-    else if (k === "into") { const kind = x as RzFormKind, said = this.chat.turns.filter((l) => l.who === "person").map((l) => l.text).join("\n"), d = rhTurnInto(this.chat, kind, h.offer(kind, said), {}); this.draft = { kind, saved: false, fields: Object.fromEntries(RIAN_ZAP.forms.kinds[kind].map(([f]) => [f, d.fields[f]?.value ?? ""])) }; this.ask = ""; }
+    else if (k === "into") { const kind = x as RzFormKind, said = this.chat.turns.filter((l) => l.who === "person").map((l) => l.text).join("\n"), d = rhTurnInto(this.chat, kind, h.offer(kind, said), {}); this.draft = { kind, saved: false, fields: Object.fromEntries(Object.keys(RIAN_ZAP.forms.kinds[kind]).map((f) => [f, d.fields[f]?.value ?? ""])) }; this.ask = ""; }
     else if (k === "nodraft") this.draft = null;
     else if (k === "confirm") { const d = this.draft; if (d && Object.values(d.fields).every((v) => v.trim())) { d.saved = true; h.onDraft({ kind: d.kind, fields: { ...d.fields } }); } }
     else if (k === "here") this.onlyHere = !this.onlyHere;
@@ -183,7 +186,7 @@ export class RianView {
   }
   private draftHtml(): string {
     const t = this.h.t, d = this.draft!, need = Object.keys(d.fields).filter((f) => !d.fields[f]!.trim());
-    return `<section class="rn-card"><h3>${esc(t("rn_draft"))}: ${esc(t(`rn_into_${d.kind}`))}</h3>${d.saved ? this.say(t("rn_confirmed"), "good", "ui-check") : `<p class="rn-dim">${esc(t("rn_draft_note"))}</p><div class="rn-grid">${RIAN_ZAP.forms.kinds[d.kind].map(([f, of]) => this.field(`f:${f}`, t(`rn_f_${f}`), of === "day" ? "2027-01-31" : of === "time" ? "09:30" : of === "number" ? "20" : "", d.fields[f]!, { need: need.includes(f), mode: of === "number" ? "decimal" : "text" })).join("")}</div>${need.length ? `<p class="rn-dim">${esc(t("rn_missing", { what: need.map((f) => t(`rn_f_${f}`)).join(", ") }))}</p>` : ""}<div class="rn-row">${this.b("confirm", "rn_confirm", { cls: "rn-go" })}${this.b("nodraft", "rn_back", { cls: "rn-plain" })}</div>`}</section>`;
+    return `<section class="rn-card"><h3>${esc(t("rn_draft"))}: ${esc(t(`rn_into_${d.kind}`))}</h3>${d.saved ? this.say(t("rn_confirmed"), "good", "ui-check") : `<p class="rn-dim">${esc(t("rn_draft_note"))}</p><div class="rn-grid">${Object.entries(RIAN_ZAP.forms.kinds[d.kind]).map(([f, of]) => this.field(`f:${f}`, t(`rn_f_${f}`), of === "day" ? "2027-01-31" : of === "time" ? "09:30" : of === "number" ? "20" : "", d.fields[f]!, { need: need.includes(f), mode: of === "number" ? "decimal" : "text" })).join("")}</div>${need.length ? `<p class="rn-dim">${esc(t("rn_missing", { what: need.map((f) => t(`rn_f_${f}`)).join(", ") }))}</p>` : ""}<div class="rn-row">${this.b("confirm", "rn_confirm", { cls: "rn-go" })}${this.b("nodraft", "rn_back", { cls: "rn-plain" })}</div>`}</section>`;
   }
   private useHtml(): string {
     const t = this.h.t, n = this.h.number, word = { volt: "rn_model_volt", crux: "rn_model_crux", crux_extra: "rn_model_extra" } as const;
@@ -201,7 +204,7 @@ export class RianView {
     if (x.step === "see") return `<section class="rn-card"><h3>${esc(x.q)}</h3><p>${esc(this.onServer() ? t("rn_crux_left", { n: n(String(this.cruxLeft() - 1)) }) : t("rn_crux_free"))}</p>${why}<div class="rn-row">${this.b("start", "rn_start", { cls: "rn-go" })}${this.b("cruxnew", "rn_back", { cls: "rn-plain" })}</div></section>`;
     if (x.step === "work") { const j = x.job!, at = !j.asks ? 0 : j.state === "reading" ? 1 : j.asks.some((a) => a.outcome === null && a.tries.length < 2) ? 2 : 3; return `<section class="rn-card"><h3>${esc(x.q)}</h3><ol class="rn-steps">${["plan", "read", "sum", "check"].map((s, i) => `<li class="${i < at ? "done" : i === at ? "now" : ""}"><i>${i < at ? this.ic("ui-check") : ""}</i><span>${esc(t(`rn_step_${s}`))}</span></li>`).join("")}</ol><div class="rn-row">${this.b("stop", "rn_stop")}</div></section>`; }
     const a = riAnswer(x.job!), got = a.asks.some((r) => r.outcome === "answered" || r.outcome === "not_in_documents");
-    return `${a.asks.map((r) => `<section class="rn-card"><p class="rn-dim">${esc(r.ask)}</p>${r.outcome === "answered" && r.value !== undefined ? `<p class="rn-big">${esc(n(r.value))}${r.unit ? ` <small>${esc(r.unit)}</small>` : ""}</p>${r.facts!.length > 1 ? `<div class="rn-field"><span class="rn-lab">${esc(t("rn_how_worked"))}</span><span class="rn-sum" dir="ltr">${esc(r.sum!.replace(/F(\d+)/g, (m) => n(r.facts!.find((f) => f.id === m)!.value)).replace(/\*/g, "×").replace(/ - /g, " − ").replace(/\//g, "÷"))} = ${esc(n(r.value))}</span></div>` : ""}<div class="rn-field"><span class="rn-lab">${esc(t("rn_figures_from"))}</span><ul class="rn-figs">${r.facts!.map((f) => `<li><strong>${esc(f.name)}</strong><strong>${esc(n(f.value))}</strong><span>${esc(x.job!.passages[f.passage - 1]!.text.split("\n")[0]!)}</span></li>`).join("")}</ul></div>${this.say(t("rn_agreed", { n: n(String(r.agreed)) }), "good", "ui-check")}`
+    return `${a.asks.map((r) => `<section class="rn-card"><p class="rn-dim">${esc(r.ask)}</p>${r.outcome === "answered" && r.value !== undefined ? `<p class="rn-big">${esc(n(r.value))}${r.unit ? ` <small>${esc(r.unit)}</small>` : ""}</p>${r.facts!.length > 1 ? `<div class="rn-field"><span class="rn-lab">${esc(t("rn_how_worked"))}</span><span class="rn-sum" dir="ltr">${esc(r.sum!.replace(/F(\d+)/g, (m) => n(r.facts!.find((f) => f.id === m)!.value)).replace(/\*/g, "×").replace(/ - /g, " − ").replace(/\//g, "÷"))} = ${esc(n(r.value))}</span></div>` : ""}<div class="rn-field"><span class="rn-lab">${esc(t("rn_figures_from"))}</span><ul class="rn-figs">${r.facts!.map((f) => `<li><strong>${esc(f.name)}</strong><strong>${esc(n(f.value))}</strong><span>${esc(rnLine(x.job!.passages[f.passage - 1]!.text, f.value))}</span></li>`).join("")}</ul></div>${this.say(t("rn_agreed", { n: n(String(r.agreed)) }), "good", "ui-check")}`
       : r.outcome === "answered" ? `<p>${esc(r.say || r.quote!)}</p><span class="rn-sum">“${esc(r.quote!)}”</span>${this.say(t("rn_agreed", { n: n(String(r.agreed)) }), "good", "ui-check")}` : `<h3>${esc(t(r.outcome === "not_in_documents" ? "rn_not_in" : "rn_unsure"))}</h3><p>${esc(t(r.outcome === "not_in_documents" ? "rn_not_in_note" : r.why === "stopped" ? "rn_stopped" : r.why === "rate_side" ? "rn_rate_side" : r.why === "same_answer" ? "rn_twice" : "rn_unsure_note"))}</p>`}</section>`).join("")}${a.left_out.length ? this.say(t("rn_file_bad"), "warn", "ui-warning") : ""}${why}${got || !this.onServer() ? "" : this.say(t("rn_crux_none"))}<div class="rn-row">${this.b("cruxnew", "rn_ask_again", { cls: "rn-go" })}</div><p class="rn-dim">${esc(t("rn_can_be_wrong"))}</p>`;
   }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Dodaj plik",
   "rn_agreed": "Liczba zgodnych osobnych prób: {n}, w tym jedna dokładna.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Kierownik",
   "rn_role_stock_staff": "Zespół magazynu",
   "rn_roles": "Role, które mogą go używać",
+  "rn_sample": "Przykładowy czat: wypróbuj ekrany. Odpowiedzi pisane tutaj są przykładami.",
+  "rn_sample_say": "To przykładowa odpowiedź. LynkRian napisze tu prawdziwą, gdy zostanie włączony.",
   "rn_save_title": "Zapisz nazwę",
   "rn_search": "Szukaj w swoich czatach",
   "rn_search_hint": "czynsz",

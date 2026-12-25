@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "ፋይል ጨምር",
   "rn_agreed": "{n} የተለያዩ ሙከራዎች ተስማምተዋል፣ ከእነሱ አንዱ በጥንቃቄ የተደረገ ነው።",
@@ -102,6 +102,8 @@
   "rn_role_manager": "ሥራ አስኪያጅ",
   "rn_role_stock_staff": "የመጋዘን ሠራተኞች",
   "rn_roles": "ሊጠቀሙበት የሚችሉ የሥራ ድርሻዎች",
+  "rn_sample": "የናሙና ውይይት፦ ገጾቹን ይሞክሩ። እዚህ የሚጻፉት መልሶች ምሳሌዎች ናቸው።",
+  "rn_sample_say": "ይህ የናሙና መልስ ነው። LynkRian ሲበራ እውነተኛውን መልስ እዚህ ይጽፋል።",
   "rn_save_title": "ስሙን አስቀምጥ",
   "rn_search": "በውይይቶችዎ ውስጥ ይፈልጉ",
   "rn_search_hint": "ኪራይ",

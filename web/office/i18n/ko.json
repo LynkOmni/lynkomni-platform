@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "71f5c87e4948320e422a5482824223c8f3f53b30c37550a4ef326c18e55671bd",
+ "source_sha256": "ea286ed84705fc4bade006de43d4e6ba8c9358f0d1b56f1a5187736169c0e505",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -6992,6 +6992,7 @@
   "of_page_acc_taxcodes": "세금 코드",
   "of_page_ag_agents": "AI 에이전트",
   "of_page_ag_audit": "에이전트 기록",
+  "of_page_ag_chat": "LynkAssist와 채팅",
   "of_page_ag_evals": "에이전트 평가",
   "of_page_ag_outlook": "전망과 평소와 다른 수치",
   "of_page_ag_runs": "에이전트 실행",

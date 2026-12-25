@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "فایل ورزیات کړئ",
   "rn_agreed": "{n} جلا هڅې سره یوې وې، یوه یې ځیره هڅه وه.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "مدیر",
   "rn_role_stock_staff": "د ګدام کارکوونکي",
   "rn_roles": "هغه دندې چې کارولی یې شي",
+  "rn_sample": "د بېلګې چټ: پاڼې وازمویئ. دلته لیکل شوي ځوابونه بېلګې دي.",
+  "rn_sample_say": "دا د بېلګې ځواب دی. کله چې LynkRian فعال شي، اصلي ځواب به دلته ولیکي.",
   "rn_save_title": "نوم خوندي کړئ",
   "rn_search": "په خپلو چټونو کې ولټوئ",
   "rn_search_hint": "کرایه",

@@ -27,10 +27,10 @@
  "forms": {
   "rule": "A field is filled only from what the person said or from a record. An empty field is asked for, one at a time, never guessed. Every form ends as a draft the person checks.",
   "kinds": {
-   "invoice": [["customer", "text"], ["item", "text"], ["quantity", "number"], ["price", "number"], ["due", "day"]],
-   "order": [["supplier", "text"], ["item", "text"], ["quantity", "number"]],
-   "booking": [["customer", "text"], ["service", "text"], ["day", "day"], ["time", "time"]],
-   "task": [["what", "text"], ["who", "text"], ["due", "day"]]
+   "invoice": {"customer": "text", "item": "text", "quantity": "number", "price": "number", "due": "day"},
+   "order": {"supplier": "text", "item": "text", "quantity": "number"},
+   "booking": {"customer": "text", "service": "text", "day": "day", "time": "time"},
+   "task": {"what": "text", "who": "text", "due": "day"}
   }
  },
  "tasks": {

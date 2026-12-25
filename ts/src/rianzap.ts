@@ -77,7 +77,7 @@ export type RzFormKind = keyof typeof RIAN_ZAP.forms.kinds;
 /** A field counts only when it stands in what the person said, or comes from a record; an empty one is asked for, never guessed. */
 export function rzForm(kind: RzFormKind, offered: Readonly<Record<string, unknown>>, said: string, record: Readonly<Record<string, string>>): { fields: Record<string, { value: string; from: "said" | "record" }>; missing: string[]; ask: string | null } {
   const fields: Record<string, { value: string; from: "said" | "record" }> = {}, missing: string[] = [];
-  for (const [name, of] of RIAN_ZAP.forms.kinds[kind]) { const v = offered[name]; if (typeof v === "string" && rzStands(of, v, said)) fields[name] = { value: v.trim(), from: "said" }; else if (record[name]) fields[name] = { value: record[name]!, from: "record" }; else missing.push(name); }
+  for (const [name, of] of Object.entries(RIAN_ZAP.forms.kinds[kind])) { const v = offered[name]; if (typeof v === "string" && rzStands(of, v, said)) fields[name] = { value: v.trim(), from: "said" }; else if (record[name]) fields[name] = { value: record[name]!, from: "record" }; else missing.push(name); }
   return { fields, missing, ask: missing[0] ?? null };
 }
 // ---- ready-made tasks ----

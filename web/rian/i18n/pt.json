@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Adicionar um ficheiro",
   "rn_agreed": "{n} tentativas separadas concordam, uma delas cuidadosa.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Gerente",
   "rn_role_stock_staff": "Equipe de estoque",
   "rn_roles": "Funções que o podem usar",
+  "rn_sample": "Conversa de exemplo: experimente as telas. As respostas escritas aqui são exemplos.",
+  "rn_sample_say": "Esta é uma resposta de exemplo. O LynkRian escreverá a verdadeira aqui quando for ativado.",
   "rn_save_title": "Guardar nome",
   "rn_search": "Procurar nas suas conversas",
   "rn_search_hint": "renda",

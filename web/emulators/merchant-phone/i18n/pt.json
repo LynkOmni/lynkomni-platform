@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "98ea52a30e41414c948b39e97f333eab9ad040979c5a5d793e460cf50a07b180",
  "texts": {
   "account": "Conta",
   "active": "Ativo",
@@ -233,6 +233,7 @@
   "it_approvals": "Aprovações",
   "it_ask": "Fazer uma pergunta",
   "it_assistant": "Assistente",
+  "it_assistant_chat": "Conversar com o LynkAssist",
   "it_attendance": "Presença",
   "it_audit_export": "Exportação de auditoria",
   "it_automations": "Automatizações",

@@ -165,5 +165,7 @@
  "rn_wrong_hint": "We are open until 20:00 on Friday",
  "rn_wrong_send": "Send to the owner",
  "rn_wrong_sent": "Thank you. It is used once the owner approves it.",
- "rn_wrong_what": "What is right?"
+ "rn_wrong_what": "What is right?",
+ "rn_sample": "Sample chat: try the screens. The replies written here are examples.",
+ "rn_sample_say": "This is a sample reply. LynkRian writes the real one here once it is switched on."
 }

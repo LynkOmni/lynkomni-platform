@@ -9915,5 +9915,6 @@
  "dp_rule_dev_docs": "Guides, the reference for every API and worked examples, in one place.",
  "dp_x_wrong_fields": "Some fields are missing, wrong or not known here. Look at the list of fields of this permission.",
  "dp_x_refused": "The service itself said no. Read its reason and change the request.",
- "dp_why_wrong_fields": "Some fields are missing, wrong or not known here. Look at the list of fields of this permission."
+ "dp_why_wrong_fields": "Some fields are missing, wrong or not known here. Look at the list of fields of this permission.",
+ "of_page_ag_chat": "Chat with LynkAssist"
 }

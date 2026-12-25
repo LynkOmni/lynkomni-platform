@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "66cdf85f2d1158b107c4b9abe3b271727ea2b1d38395b55a43ea2938389804a1",
+ "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
  "texts": {
   "rn_add_file": "Adaugă un fișier",
   "rn_agreed": "{n} încercări separate au dat același rezultat, una dintre ele atentă.",
@@ -102,6 +102,8 @@
   "rn_role_manager": "Manager",
   "rn_role_stock_staff": "Personal de stoc",
   "rn_roles": "Roluri care o pot folosi",
+  "rn_sample": "Conversație de exemplu: încearcă ecranele. Răspunsurile scrise aici sunt exemple.",
+  "rn_sample_say": "Acesta este un răspuns de exemplu. LynkRian îl va scrie aici pe cel real după ce va fi pornit.",
   "rn_save_title": "Salvează numele",
   "rn_search": "Caută în conversațiile tale",
   "rn_search_hint": "chirie",

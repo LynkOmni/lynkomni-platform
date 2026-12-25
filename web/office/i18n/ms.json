@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "71f5c87e4948320e422a5482824223c8f3f53b30c37550a4ef326c18e55671bd",
+ "source_sha256": "ea286ed84705fc4bade006de43d4e6ba8c9358f0d1b56f1a5187736169c0e505",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -6992,6 +6992,7 @@
   "of_page_acc_taxcodes": "Kod cukai",
   "of_page_ag_agents": "Ejen AI",
   "of_page_ag_audit": "Log ejen",
+  "of_page_ag_chat": "Bersembang dengan LynkAssist",
   "of_page_ag_evals": "Penilaian ejen",
   "of_page_ag_outlook": "Tinjauan dan angka luar biasa",
   "of_page_ag_runs": "Larian ejen",
