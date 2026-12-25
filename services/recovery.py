@@ -54,7 +54,7 @@ class Recovery:
         if (m, ref) in s.by_ref: return s.by_ref[(m, ref)]
         if not V.whole(amount) or not amount: raise ValueError("amount")
         i = str(uuid.uuid4()); p = V.policy_for(s.policies.get(m, []), amount, kind)
-        c = s.cases[i] = {"id": i, "m": m, "customer": customer, "ref": ref, "amount": amount, "currency": currency, "kind": kind, "reason": reason, "first_reason": reason, "way": way, "opened": t, "last": t, "tries": {way: 1}, "network": {way: 0}, "policy": p, "state": "trying", "next_at": None, "asked": None, "lang": lang, "last_ok": last_ok, "told": set(), "last_told": None, "won_by": None, "won_way": None, "days": 0, "fresh": False, "plan": None, "log": []}
+        c = s.cases[i] = {"id": i, "m": m, "customer": customer, "ref": ref, "amount": amount, "currency": currency, "kind": kind, "reason": reason, "first_reason": reason, "way": way, "opened": t, "last": t, "tries": {} if way is None else {way: 1}, "first_way": way, "network": {}, "policy": p, "state": "trying", "next_at": None, "asked": None, "lang": lang, "last_ok": last_ok, "told": set(), "last_told": None, "won_by": None, "won_way": None, "days": 0, "fresh": False, "plan": None, "log": []}
         s.by_ref[(m, ref)] = i; s._heard(c, way, provider, reason, t); s._plan(c, t); s._move(c, c["state"], t); return i
 
     def _heard(s, c, way, provider, reason, t):
@@ -101,7 +101,7 @@ class Recovery:
         r["state"] = "confirmed" if ok else "failed"; c["asked"] = None; c["last"] = t; s._heard(c, r["way"], r["provider"], None if ok else reason or "unknown", t); c["log"].append((t, r["way"], "ok" if ok else reason or "unknown"))
         if c["reason"] == "insufficient_funds": s.lack.setdefault(c["m"], []).append((t, bool(ok)))
         if ok and c["state"] in ("won", "lost", "stopped"): r["state"] = "refund_due"; return "refund_due"
-        if ok: s._won(c, "new_way" if c["fresh"] else "other_way" if r["way"] != next(iter(c["tries"])) else "try_again", t); return "confirmed"
+        if ok: s._won(c, "new_way" if c["fresh"] else "other_way" if r["way"] != c["first_way"] else "try_again", t); return "confirmed"
         if c["state"] in ("won", "lost", "stopped"): return "failed"
         fault = reason == "network"; c["reason"] = reason or "unknown"; c["fresh"] = False; c["tries"][r["way"]] = c["tries"].get(r["way"], 0) + (0 if fault else 1); c["network"][r["way"]] = c["network"].get(r["way"], 0) + 1 if fault else 0; before = c["state"]; s._plan(c, t)
         if c["state"] != before and c["state"] != "stopped": s._move(c, c["state"], t)
