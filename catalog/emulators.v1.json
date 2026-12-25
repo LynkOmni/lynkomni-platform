@@ -1585,7 +1585,7 @@
     "min_short_side_px": 320,
     "outputs": []
    },
-   "contract_since": 25
+   "contract_since": 26
   },
   {
    "id": "gate.guard",
@@ -1615,7 +1615,7 @@
     "min_short_side_px": 320,
     "outputs": []
    },
-   "contract_since": 25
+   "contract_since": 26
   }
  ],
  "later_services": {

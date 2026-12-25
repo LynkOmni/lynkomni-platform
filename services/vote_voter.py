@@ -152,7 +152,9 @@ class VoterSide:
         if to_ref == x["ref"] or not any(r["ref"] == to_ref for r in v["roll"]): raise ValueError("choose someone else on the roll")
         s.passed.put(me, {"vid": vid, "from": x["ref"], "to": to_ref, "state": "asked"}); return "asked"
     def take_back(s, m, vid, code):
-        s._voter(m, vid, code); return s.passed.pop(f"{vid}|{_fp(code)}") is not None
+        s._voter(m, vid, code); was = s.passed.pop(f"{vid}|{_fp(code)}")
+        if was and was["state"] == "accepted": s.v._emit(m, "VoteDelegated", {"vote_id": vid, "what": "taken_back"})
+        return was is not None
     def passed_to_me(s, m, vid, code):
         _, x = s._voter(m, vid, code); return [{"id": _d("passed", k)[:16], "from": y["from"], "state": y["state"]} for k, y in s.passed.items() if y["vid"] == vid and y["to"] == x["ref"]]
     def _one(s, m, vid, code, i):
@@ -162,7 +164,8 @@ class VoterSide:
     def answer_pass(s, m, vid, code, i, yes):
         k, y = s._one(m, vid, code, i)
         if yes and sum(1 for x in s.passed_to_me(m, vid, code) if x["state"] == "accepted") >= RULES["delegation"]["most_for_one"]: raise PermissionError("too_many_passed")
-        if yes: y["state"] = "accepted"
+        if yes and y["state"] != "accepted": y["state"] = "accepted"; s.v._emit(m, "VoteDelegated", {"vote_id": vid, "what": "accepted"})
+        elif yes: pass
         else: s.passed.pop(k)
     def cast_for(s, m, vid, code, i, ballot):
         """Casts the vote someone passed on: its own locked ballot. The person who passed it on may still vote themselves instead."""
@@ -204,12 +207,14 @@ class VoterSide:
         if now >= q["closes_at"]: raise PermissionError("closed")
         k = f"{i}|{_d('sign', i, person)}"
         if k in s.signs: return False
-        s.signs.put(k, {"region": region, "person": person if show_name else None, "at": now})
-        if q["reached_at"] is None and s._enough(i, q): q["reached_at"] = now
+        s.signs.put(k, {"region": region, "person": person if show_name else None, "at": now}); s.v._emit(q["m"], "PetitionSigned", {"petition": i, "what": "signed"})
+        if q["reached_at"] is None and s._enough(i, q): q["reached_at"] = now; s.v._emit(q["m"], "PetitionSigned", {"petition": i, "what": "goal_reached"})
         return True
     def unsign(s, i, person, now=None):
         if s._now(now) >= s.petitions[i]["closes_at"]: raise PermissionError("closed")
-        return s.signs.pop(f"{i}|{_d('sign', i, person)}") is not None
+        off = s.signs.pop(f"{i}|{_d('sign', i, person)}") is not None
+        if off: s.v._emit(s.petitions[i]["m"], "PetitionSigned", {"petition": i, "what": "taken_off"})
+        return off
     def _by_region(s, i):
         out = {}
         for k, x in s.signs.items():
@@ -248,7 +253,7 @@ class VoterSide:
         d, now = RULES["problem"], s._now(now); s.v._vote(m, vid)
         if kind not in d["kinds"] or len(text or "") > d["most_letters"]: raise ValueError("choose what is wrong")
         if not s._limit("problem", device, d["most_a_day"], now): raise PermissionError("too_many_today")
-        i = secrets.token_hex(6); s.reports.put(i, {"m": m, "vid": vid, "kind": kind, "place": place, "text": chat.mask(text or "")["text"], "state": "sent", "at": now, "urgent": kind in d["urgent"]}); return i
+        i = secrets.token_hex(6); s.reports.put(i, {"m": m, "vid": vid, "kind": kind, "place": place, "text": chat.mask(text or "")["text"], "state": "sent", "at": now, "urgent": kind in d["urgent"]}); s.v._emit(m, "PollingProblemReported", {"vote_id": vid, "report": i, "kind": kind, "urgent": kind in d["urgent"]}); return i
     def reports_for(s, m, vid): return sorted(({"id": k, **{f: x[f] for f in ("kind", "place", "text", "state", "urgent", "at")}} for k, x in s.reports.items() if x["m"] == m and x["vid"] == vid), key=lambda x: (x["state"] == "settled", not x["urgent"], x["at"]))
     def move_report(s, m, i, to):
         x, st = s.reports[i], RULES["problem"]["states"]
@@ -271,7 +276,8 @@ class VoterSide:
         """Written by the cloud alone, once; a repeat changes nothing. Money confirmed only after the close buys nothing: it is owed back."""
         x = s.buys[i]
         if x["state"] != "sent": return False
-        x["state"] = "failed" if not ok else "confirmed" if s._running(s.v.votes.get(x["vid"]), now) else "refund_due"; return True
+        x["state"] = "failed" if not ok else "confirmed" if s._running(s.v.votes.get(x["vid"]), now) else "refund_due"
+        s.v._emit(s.v.votes.get(x["vid"])["merchant"], "ContestVotesPaid", {"vote_id": x["vid"], "purchase": i, "state": x["state"], "votes": x["count"], "amount": x["amount"], "currency": x["currency"]}); return True
     def free_vote(s, m, vid, person, candidate, now=None):
         v = s.v._vote(m, vid)
         if v["rules"]["kind"] not in RULES["contest"]["kinds"] or not s._running(v, now) or candidate not in v["rules"]["candidates"]: raise PermissionError("not open")

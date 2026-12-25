@@ -28,7 +28,7 @@ class CheckWatch:
         s.next, s.did, s.doors = {}, set(), {}                # flow -> what a pass starts; cases already followed; other services' own steps
         s.updates, s.helpers = {}, {}
 
-    def _signal(s, m, type_, payload, t): return s.p.cloud.signal(m, type_, payload, now=t)
+    def _signal(s, m, type_, payload, t): return s.p.cloud.write(m, type_, payload, now=t)
     def _set(s, role):
         if role not in ("owner", "manager"): raise PermissionError("the owner or a manager decides this")
 

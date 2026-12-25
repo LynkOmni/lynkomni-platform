@@ -295,7 +295,7 @@ class Voting:
         if prev:
             old = s.ballots.get(f"{vid}|{prev['code']}")
             old["counts"] = False
-            s._emit(m, "BallotReplaced", {"vote_id": vid, "tracking_code": prev["code"], "by": "vote_again"})
+            s._emit(m, "BallotReplaced", {"vote_id": vid, "by": "vote_again"})                  # never which ballot: the events must not tell what the voter kept to themselves
         if v["rules"]["vote_again"] or way == "proxy":
             s.links.put(link, {"code": tcode})                       # deleted at closing, so no ballot can be tied to a voter afterwards
         voter["used"] = "proxy" if way == "proxy" else True

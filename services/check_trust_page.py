@@ -30,7 +30,7 @@ class CheckTrustPage:
         s._set(role); have = s.mine(m, now)
         if set(steps) - set(T["may_show"]): raise ValueError("this check is never shown to others")
         if set(steps) - set(have): raise ValueError("only a check that passed and is still good can be shown")
-        s.shown[m] = set(steps); s.p.cloud.signal(m, "CheckTrustChanged", {"shown": len(steps)}, now=_now(now)); return sorted(steps)
+        s.shown[m] = set(steps); s.p.cloud.write(m, "CheckTrustChanged", {"shown": len(steps)}, now=_now(now)); return sorted(steps)
 
     def page(s, m, now=None):
         """What anyone sees: the marks chosen and still good, and whether it is a checked issuer."""

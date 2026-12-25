@@ -655,7 +655,7 @@
     "build_section": "7B",
     "offline": "opens",
     "note": "Only for a customer's own thing: what kind of incident it is and whether it is over. Never a place, a person, who has it, or a call for help",
-     "contract_since": 25
+    "contract_since": 25
    },
    "exchange": {
     "service": "lynkexchange",
@@ -707,7 +707,7 @@
     "link": "vote-chat",
     "build_section": "7",
     "offline": "opens",
-    "contract_since": 25,
+    "contract_since": 26,
     "note": "What is being voted on and until when, never a private code, a choice or a result; Open goes to the person's own ballot at vote.lynkomni.com, never inside the chat"
    }
   },
