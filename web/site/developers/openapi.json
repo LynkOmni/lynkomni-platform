@@ -6249,7 +6249,134 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "kind": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "team": {
+              "type": "string"
+             },
+             "channel": {
+              "type": "string"
+             },
+             "lang": {
+              "type": "string"
+             },
+             "customer": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "urgent": {
+              "type": "boolean"
+             },
+             "with_person": {
+              "type": "boolean"
+             },
+             "asked_at": {
+              "type": "integer"
+             },
+             "promised_at": {
+              "type": "integer"
+             },
+             "answered_at": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "solved_at": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "in_time": {
+              "type": [
+               "boolean",
+               "null"
+              ]
+             },
+             "passed": {
+              "type": "integer"
+             },
+             "stars": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "messages": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "by": {
+                 "type": "string"
+                },
+                "text": {
+                 "type": "string"
+                },
+                "at": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "by",
+                "text",
+                "at"
+               ]
+              }
+             }
+            },
+            "required": [
+             "id",
+             "state",
+             "kind",
+             "team",
+             "channel",
+             "lang",
+             "customer",
+             "urgent",
+             "with_person",
+             "asked_at",
+             "promised_at",
+             "answered_at",
+             "solved_at",
+             "in_time",
+             "passed",
+             "stars",
+             "messages"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -6305,17 +6432,28 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "customer": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         },
+         "lang": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string"
+         },
+         "ref": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "customer",
+         "text"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -6397,7 +6535,116 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "kind": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "team": {
+           "type": "string"
+          },
+          "channel": {
+           "type": "string"
+          },
+          "lang": {
+           "type": "string"
+          },
+          "customer": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "urgent": {
+           "type": "boolean"
+          },
+          "with_person": {
+           "type": "boolean"
+          },
+          "asked_at": {
+           "type": "integer"
+          },
+          "promised_at": {
+           "type": "integer"
+          },
+          "answered_at": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "solved_at": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "in_time": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "passed": {
+           "type": "integer"
+          },
+          "stars": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "messages": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "by": {
+              "type": "string"
+             },
+             "text": {
+              "type": "string"
+             },
+             "at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "by",
+             "text",
+             "at"
+            ]
+           }
+          }
+         },
+         "required": [
+          "id",
+          "state",
+          "kind",
+          "team",
+          "channel",
+          "lang",
+          "customer",
+          "urgent",
+          "with_person",
+          "asked_at",
+          "promised_at",
+          "answered_at",
+          "solved_at",
+          "in_time",
+          "passed",
+          "stars",
+          "messages"
+         ]
         }
        }
       }
@@ -6452,17 +6699,19 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "note": {
+          "type": "string"
+         },
+         "ref": {
+          "type": "string"
+         }
+        },
+        "required": [],
+        "additionalProperties": false
        }
       }
      }
@@ -6544,7 +6793,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "title": {
+              "type": "object"
+             },
+             "text": {
+              "type": "object"
+             },
+             "live": {
+              "type": "boolean"
+             },
+             "helped": {
+              "type": "integer"
+             },
+             "did_not_help": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "title",
+             "text",
+             "live",
+             "helped",
+             "did_not_help"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -6600,17 +6895,22 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "title": {
+          "type": "object"
+         },
+         "text": {
+          "type": "object"
+         },
+         "live": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "title",
+         "text"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -6692,7 +6992,35 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "title": {
+           "type": "object"
+          },
+          "text": {
+           "type": "object"
+          },
+          "live": {
+           "type": "boolean"
+          },
+          "helped": {
+           "type": "integer"
+          },
+          "did_not_help": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "title",
+          "text",
+          "live",
+          "helped",
+          "did_not_help"
+         ]
         }
        }
       }
@@ -6747,17 +7075,19 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "title": {
+          "type": "object"
+         },
+         "text": {
+          "type": "object"
+         },
+         "live": {
+          "type": "boolean"
+         }
+        },
+        "required": [],
+        "additionalProperties": false
        }
       }
      }

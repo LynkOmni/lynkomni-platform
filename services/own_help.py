@@ -10,8 +10,11 @@ import time
 from core import support_plan as SP
 from core.chat import mask
 from core.own_help import OwnHelp, no, way
+from services.contact_centre import cleared
 
 STREAM = "_own_help"
+APP = "app"
+SAYS = {"empty": "write the text first", "plan": "opening tickets from an app comes with the Max plan of LynkSupport", "limit": "the business's plan holds no more", "not_found": "there is no such record", "step": "this ticket is not open"}
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
@@ -123,6 +126,44 @@ class OwnHelpDesks:
         return r
     def seen_by_customer(s, business, customer): d = s._desk(business); return [{"id": t["id"], **d.for_customer(customer, t["id"])} for t in d.tickets if t["customer"] == customer]
     def search(s, business, text, lang): return [{"id": a["id"], "title": a["title"], "text": a["text"]} for a in s._desk(business).search(text, lang)]
+
+    # ---- the business's own apps (LynkSupport API): by a ticket's public number, never with a name, a note or a contact
+    def shown(s, business, t, words=False):
+        d = s._desk(business); open_ = d._is_open(t); sec = lambda m: None if m is None else m * 60
+        out = {"id": t["ref"], "state": t["step"], "kind": (d._in(d.kinds, t["kind"]) or {"name": None})["name"], "team": d._team(t["team"])["name"], "channel": t["way"], "lang": t["lang"], "customer": t["customer"] if t["way"] == "api" else None, "urgent": t["urgent"], "with_person": open_ and t["helper"] is not None,
+               "asked_at": sec(t["asked"]), "promised_at": sec(t["promise"]), "answered_at": sec(t["answered"]), "solved_at": sec(t["solved"]), "in_time": None if t["answered"] is None else t["answered"] <= t["promise"], "passed": t["passed"], "stars": t["stars"], "messages": None}
+        if words: out["messages"] = [{"by": {"customer": "customer", "helper": "business"}.get(m["from"], "assistant"), "text": cleared(m["text"]), "at": m["at"] * 60} for m in t["messages"] if m["from"] != "note"]
+        return out
+    def by_number(s, business, ref):
+        t = next((t for t in s._desk(business).tickets if t["ref"] == ref), None)
+        if not t: raise KeyError("there is no such record")
+        return t
+    def app_tickets(s, business, state=None, customer=None, words=False):
+        d = s.of(business); return [s.shown(business, t, words) for t in reversed(d.tickets) if state in (None, t["step"]) and customer in (None, t["customer"] if t["way"] == "api" else "")] if d else []
+    def _told(s, r):
+        if not r["ok"]: raise (KeyError if r["why"] == "not_found" else ValueError)(SAYS.get(r["why"], r["why"]))
+        return r
+    def app_open(s, business, customer, text, lang="en", kind=None, ref=None, now=None):
+        """A customer asked in the business's own app or website. Helpers see the reference the app gave, so it is never a contact."""
+        d = s._desk(business); k = next((k["id"] for k in d.kinds if k["name"] == kind), None)
+        if kind and not k: raise ValueError("there is no such kind of question at this desk")
+        r = s._told(s.ask(business, customer, customer, text, lang, "api", None, k, f"api:{ref}" if ref else None, now)); return s.shown(business, d.find(r["id"]))
+    def app_write(s, business, ref, text=None, note=None, message=None, now=None):
+        """What the customer wrote next, or a note for the helpers. A solved ticket opens again, and after 14 days a new one is tied to it."""
+        t, d = s.by_number(business, ref), s.of(business)
+        if t["way"] != "api": raise ValueError("an app writes only in tickets that came from an app")
+        if not (text or note or "").strip(): raise ValueError(SAYS["empty"])
+        if note: t["messages"].append({"from": "note", "who": APP, "text": s._clean(note.strip()), "at": minute(time.time() if now is None else now), "origin": f"app:{len(t['messages'])}:note"}); s._keep(business, "noted", ref, now)
+        return s.shown(business, d.find(s._told(s.write(business, t["customer"], t["id"], text, f"api:{message}" if message else None, now))["id"]) if text else t)
+    def app_articles(s, business): d = s.of(business); return [{"id": a["id"], "title": a["title"], "text": a["text"], "live": a["live"], "helped": a["yes"], "did_not_help": a["no"]} for a in d.articles] if d else []
+    def app_article(s, business, id_=None, title=None, text=None, live=None, now=None):
+        """An article added or changed by the business's own app, under the same limits as one written by hand."""
+        d = s._desk(business); a = d._in(d.articles, id_) if id_ else None; at = minute(time.time() if now is None else now)
+        if id_ and not a: raise KeyError("there is no such record")
+        if any(not isinstance(v, str) or not v.strip() for x in (title, text) if x is not None for v in x.values()) or (not a and not (title and text)): raise ValueError(SAYS["empty"])
+        if not a: s._told(d._full("articles", len(d.articles)) or {"ok": True}); id_ = d._put(d.articles, "p", {"title": {}, "text": {}, "live": False, "by": APP, "yes": 0, "no": 0}, APP, "article_added", at)["id"]; a = d.articles[-1]
+        else: d._did(APP, "article_changed", id_, at)
+        a["title"].update(title or {}); a["text"].update(text or {}); a["live"] = a["live"] if live is None else live; s._keep(business, "article", "", now); return next(x for x in s.app_articles(business) if x["id"] == id_)
 
     def forget(s, customer, now=None):
         """A person asks to be forgotten: their name and words leave every business's desk; the ticket stays for the figures only."""

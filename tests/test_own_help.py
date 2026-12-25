@@ -76,5 +76,30 @@ class OwnHelpTest(unittest.TestCase):
         self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets"])); json.dumps(x)
 
 
+class OpenApi(unittest.TestCase):
+    """LynkSupport API: a business's own app, with its own key, on that business's desk only."""
+    def setUp(self):
+        from tests.test_api_routes import Base
+        self.b = b = Base(); b.setUp(); self.p = b.p; self.k = b.p.own_help
+        for m, who in (("m1", "ama"), ("m2", "kofi")): self.p.billing.set_plan(m, "lynksupport", "max"); self.p.shared.set_role(m, who, "owner", "platform"); self.k.start(m, who, who.title(), ["en"], "Help", "Shop", 0, 1_800_000_000)
+    def test_a_ticket_from_the_business_s_website(self):
+        b = self.b; r = b.ok("support:tickets.write", "POST", body={"customer": "web-81", "text": "My card 4111 1111 1111 1111 was charged twice, call +250788000111", "ref": "form-1"}); self.assertRegex(r["id"], "^LOCASE-")
+        self.assertEqual(b.ok("support:tickets.write", "POST", body={"customer": "web-81", "text": "again", "ref": "form-1"})["id"], r["id"]); t = self.k.of("m1").tickets[0]; self.assertEqual((t["way"], t["helper"], t["name"]), ("api", "ama", "web-81"))
+        self.k.do("m1", "ama", "note", t["id"], "Secret note"); self.k.say("m1", "ama", t["id"], "Sent back today", 9)
+        one = b.ok("support:tickets.read", tail=f"/{r['id']}?with=messages"); self.assertEqual([m["by"] for m in one["messages"]], ["customer", "business"]); self.assertTrue(one["with_person"] and one["in_time"])
+        for w in ("4111 1111", "+250788000111", "Secret note", "Ama", "ama"): self.assertNotIn(w, json.dumps(one))
+        self.k.do("m1", "ama", "solve", t["id"]); again = b.ok("support:tickets.write", "PATCH", f"/{r['id']}", {"text": "Still not back", "note": "Seen by the shop too"}); self.assertEqual(again["state"], "with_helper"); self.assertEqual([m["from"] for m in t["messages"]][-2:], ["note", "customer"])
+    def test_another_business_another_plan_and_what_is_wrong(self):
+        b = self.b; x = b.ok("support:tickets.write", "POST", body={"customer": "c", "text": "Hello"})
+        self.assertEqual([t["id"] for t in self.k.app_tickets("m2")], []); self.assertEqual(b.ask("support:tickets.read", tail="/LOCASE-0000-0000-0000")[0], 404)
+        for bad in ({"customer": "c", "text": " "}, {"customer": "c", "text": "Hi", "kind": "No such kind"}): self.assertEqual(b.ask("support:tickets.write", "POST", body=bad)[0], 422, bad)
+        chat = self.k.ask("m1", "jean", "Jean", "In the chat", "en"); ref = self.k.of("m1").find(chat["id"])["ref"]; self.assertIsNone(b.ok("support:tickets.read", tail=f"/{ref}")["customer"]); self.assertEqual(b.ask("support:tickets.write", "PATCH", f"/{ref}", {"text": "I am Jean"})[0], 422)
+        self.p.billing.set_plan("m1", "lynksupport", "pro"); self.assertNotEqual(b.ask("support:tickets.write", "POST", body={"customer": "c", "text": "Hello"})[0], 200); self.assertEqual(b.ok("support:tickets.read")["records"][-1]["id"], x["id"])
+    def test_help_articles_from_outside(self):
+        b = self.b; a = b.ok("support:articles.write", "POST", body={"title": {"en": "Returns"}, "text": {"en": "Within 14 days"}, "live": True}); self.assertEqual(self.k.search("m1", "returns please", "en")[0]["id"], a["id"])
+        c = b.ok("support:articles.write", "PATCH", f"/{a['id']}", {"title": {"fr": "Retours"}, "live": False}); self.assertEqual((c["title"], c["live"]), ({"en": "Returns", "fr": "Retours"}, False)); self.assertEqual(self.k.search("m1", "returns", "en"), [])
+        self.assertEqual(b.ask("support:articles.write", "PATCH", f"/{a['id']}", {"title": {"en": " "}})[0], 422); self.assertEqual(b.ask("support:articles.write", "PATCH", "/p99", {"live": True})[0], 404)
+
+
 if __name__ == "__main__":
     unittest.main()
