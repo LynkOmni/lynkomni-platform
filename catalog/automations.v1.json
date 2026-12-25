@@ -3725,8 +3725,8 @@
    "build_section": 14,
    "family": "lynkchat",
    "min_tier": "plus",
-   "trigger": "event:ConversationOpened",
-   "action": "Answer from the business's own information when nobody is there, say it is an assistant, and hand over to a person",
+   "trigger": "event:MessagePosted",
+   "action": "Answer a customer nobody is answering yet, only with approved answers, say it is an assistant, and hand over to a person",
    "level": "auto",
    "assist": "support",
    "touches": [],
@@ -3734,7 +3734,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/chat_automations.py register"
   },
   {
    "id": "chat-announcement",
@@ -3743,7 +3744,7 @@
    "family": "lynkchat",
    "min_tier": "plus",
    "trigger": "user:announcement",
-   "action": "Draft an announcement to customers who agreed to receive them; a person sends it",
+   "action": "Draft news for the people who chose to follow the business; a person sends it",
    "level": "draft",
    "assist": "draft",
    "touches": [],
@@ -3751,7 +3752,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "opt_in"
+   "consent": "opt_in",
+   "implemented_by": "services/chat_automations.py register"
   },
   {
    "id": "chat-rating",
@@ -3760,7 +3762,7 @@
    "family": "lynkchat",
    "min_tier": "plus",
    "trigger": "event:ConversationClosed",
-   "action": "Ask for a rating after the chat through LynkSurvey, never required",
+   "action": "Let the customer give 1 to 5 after a chat, never required; a LynkSurvey survey after chats takes its place",
    "level": "auto",
    "assist": null,
    "touches": [],
@@ -3768,7 +3770,11 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "never_doubles_with": [
+    "survey-after-chat"
+   ],
+   "implemented_by": "services/chat_automations.py register"
   },
   {
    "id": "hold-capture",

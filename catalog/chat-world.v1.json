@@ -559,7 +559,13 @@
   ],
   "practice_min": 100,
   "calls_never_recorded_without": "a yes from everyone on the call",
-  "week_top": 10
+  "week_top": 10,
+  "rating": {
+   "scale": 5,
+   "open_days": 7,
+   "rest_days": 30,
+   "min_answers": 5
+  }
  },
  "look": {
   "text_contrast_x100": 450,
