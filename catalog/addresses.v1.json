@@ -502,6 +502,7 @@
   "/external/survey/reports",
   "/external/survey/panel",
   "/external/queue/public-page",
+  "/external/gate/desk",
   "/business/emulators",
   "/pos/emulators",
   "/stock/emulators",
@@ -834,7 +835,8 @@
    "/external/business/orders",
    "/external/support",
    "/external/survey/panel",
-   "/external/queue/public-page"
+   "/external/queue/public-page",
+   "/external/gate/desk"
   ],
   "shared": [
    "/stock",

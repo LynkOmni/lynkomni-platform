@@ -17,6 +17,7 @@ export type GtAccountKind = (typeof GATE_RULES.account_kinds)[number];
 export type GtUrgent = (typeof GATE_RULES.emergency.kinds)[number];
 type GtTurnStep = (typeof GATE_RULES.reversible.steps)[number];
 export interface GtRes { ok: boolean; why?: string; id?: string }
+export interface GtPayParts { change?: number }
 export interface GtSite { id: string; name: string; kind: GtSiteKind; currency: string; parking?: GtParking; toll?: GtToll; exit_s?: number; spaces?: number; hours?: GtHours[]; zone?: GtHours[]; passback?: boolean; missing_metres?: number; max_grams?: number; second?: boolean; offline_passages?: number }
 export interface GtLane { id: string; site: string; name: string; dir: "in" | "out"; turns: boolean; types: GtType[]; people: boolean; at_m: number; shut: { from: number; until: number; note: string } | null; urgent: { kind: GtUrgent; t: number } | null; turn: { step: GtTurnStep; to: "in" | "out"; by: string; t: number; second: string | null } | null }
 export interface GtAccount { id: string; name: string; kind: GtAccountKind; site: string | null; plates: string[]; tags: string[]; balance: number; low: number; discount_bp: number; cls: string | null; hours: GtHours[] | null; per_day: number | null; until: number | null; exempt_why: string | null; unsent: number; closed: boolean }
@@ -47,6 +48,8 @@ export class LiveGate {
   drawers: { id: string; who: string; site: string; opened: number; float: number; counted: number | null; closed: number | null }[] = [];
   /** What the site did: who, what and when. No plate, name or phone number is ever in it. */
   log: { t: number; what: (typeof GATE_RULES.log)[number]; by: string | null; ref: string }[] = [];
+  /** Cash given back out of somebody's own drawer. */
+  handed: { by: string; t: number; amount: number }[] = [];
   online = true;
   private here = new Map<string, GtHere>();
   private n = 0;
@@ -104,6 +107,8 @@ export class LiveGate {
   }
   /** The account ends: its vehicles are no longer let in. What was written down stays. */
   closeAccount(id: string, by: string): GtRes { const a = this.account(id); if (!a || a.closed) return gtNo("no_account"); if (!this.may(by, "manage")) return gtNo("not_allowed"); a.closed = true; return { ok: true, id }; }
+  /** Whether this month's plan has room for one more pass. */
+  passRoom(): boolean { const cap = GATE_RULES.visitor_passes_month[this.plan], month = (t: number): string => new Date((t + this.offset) * 1000).toISOString().slice(0, 7); return cap === null || this.log.filter((l) => l.what === "issued" && month(l.t) === month(this.now())).length < cap; }
   /** A pass for a visitor, a delivery, a taxi or a member of staff. Its QR is checked at the gate without the internet. */
   invite(x: { kind: GtPassKind; site: string; name: string; from: number; until: number; entries?: number | null; plate?: string }, host: string): GtRes & { qr?: string } {
     if (!this.people.some((p) => p.id === host)) return gtNo("not_allowed");
@@ -112,8 +117,7 @@ export class LiveGate {
     if (!gtOk(x.from) || !gtOk(x.until) || x.until <= x.from || x.until <= this.now()) return gtNo("times");
     const days = (GATE_RULES.pass.max_days as Record<string, number>)[x.kind]; if (days && x.until - x.from > days * DAY_S) return gtNo("too_long");
     if (["season", "fleet", "exempt", "resident", "staff"].includes(x.kind) && !this.may(host, "manage")) return gtNo("not_allowed");
-    const cap = GATE_RULES.visitor_passes_month[this.plan], month = (t: number): string => new Date((t + this.offset) * 1000).toISOString().slice(0, 7);
-    if (cap !== null && this.log.filter((l) => l.what === "issued" && month(l.t) === month(this.now())).length >= cap) return gtNo("month_full");
+    if (!this.passRoom()) return gtNo("month_full");
     const plate = x.plate ? this.code(x.plate) : null; if (x.plate && !plate) return gtNo("plate");
     const id = this.id("gp"); this.passes.push({ id, kind: x.kind, site: x.site, name: x.name.trim(), from: x.from, until: x.until, entries: x.entries === undefined ? 1 : x.entries, plate, host, cancelled: false, used: [] });
     this.note("issued", host, id); return { ok: true, id, qr: gtPassToken(this.key, id, x.from, x.until) };
@@ -257,7 +261,9 @@ export class LiveGate {
     if (this.drawers.some((d) => d.who === who && d.closed === null)) return gtNo("already");
     const id = this.id("gd"); this.drawers.push({ id, who, site, opened: this.now(), float, counted: null, closed: null }); return { ok: true, id };
   }
-  expected(drawer: string): number { const d = this.drawers.find((x) => x.id === drawer)!; return d.float + this.pays.filter((p) => p.way === "cash" && p.by === d.who && p.state === "paid" && p.t >= d.opened && (d.closed === null || p.t <= d.closed)).reduce((n, p) => n + p.amount, 0); }
+  expected(drawer: string): number { const d = this.drawers.find((x) => x.id === drawer)!; return d.float + this.pays.filter((p) => p.way === "cash" && p.by === d.who && p.state === "paid" && p.t >= d.opened && (d.closed === null || p.t <= d.closed)).reduce((n, p) => n + p.amount, 0) - this.handed.filter((h) => h.by === d.who && h.t >= d.opened && (d.closed === null || h.t <= d.closed)).reduce((n, h) => n + h.amount, 0); }
+  /** Cash given back: only from the drawer of the person who hands it over, and never more than is in it. */
+  cashBack(amount: number, by: string): GtRes { const d = this.drawers.find((x) => x.who === by && x.closed === null); if (!d) return gtNo("no_drawer"); if (!gtOk(amount) || !amount) return gtNo("not_whole"); if (this.expected(d.id) < amount) return gtNo("not_enough"); this.handed.push({ by, t: this.now(), amount }); this.note("cash_back", by, d.id); return { ok: true, id: d.id }; }
   closeDrawer(drawer: string, counted: number, by: string): GtRes & { off?: number } {
     const d = this.drawers.find((x) => x.id === drawer); if (!d) return gtNo("no_drawer"); if (d.closed !== null) return gtNo("already");
     if (d.who !== by && !this.may(by, "manage")) return gtNo("not_allowed"); if (!gtOk(counted)) return gtNo("not_whole");
@@ -299,6 +305,8 @@ export class LiveGate {
     if (this.pays.some((p) => p.state !== "failed" && p.for.split("+").some((b) => bills.includes(b)))) return gtNo("already");
     return this.take(ref, way, amount, given, by);
   }
+  /** Pay for something sold at the operator's desk (ts/src/gatedesklive.ts). */
+  payFor(sale: string, way: GtWay, amount: number, by: string, given = 0): GtRes & { change?: number } { if (!sale.startsWith("gks") || !gtOk(amount) || !amount) return gtNo("nothing_due"); return this.take(sale, way, amount, given, by); }
   topUp(account: string, way: GtWay, amount: number, by: string, given = amount): GtRes & { change?: number } {
     const a = this.account(account); if (!a || a.kind !== "prepaid") return gtNo("no_account"); if (!gtOk(amount) || !amount) return gtNo("not_whole");
     const r = this.take(account, way, amount, given, by); if (r.ok && way === "cash") a.balance += amount; return r;
@@ -414,11 +422,15 @@ export class LiveGate {
     if (!this.may(by, "money")) return gtNo("not_allowed");
     const rows = this.passed.filter((p) => p.site === site && p.t >= from && p.t < until), by_how: Record<string, number> = {}; for (const p of rows) by_how[p.how] = (by_how[p.how] ?? 0) + 1;
     const post = (p: GtPassed): boolean => !!p.who?.startsWith("ga") && this.account(p.who)?.kind === "postpaid", ref = new Set([...this.stays.filter((q) => q.site === site).map((q) => q.id)]);
-    const early = this.pays.filter((p) => p.state === "paid" && ref.has(p.for) && p.t >= from && p.t < until).reduce((n, p) => n + p.amount, 0);
+    const early = this.pays.filter((p) => p.state === "paid" && ref.has(p.for) && (this.paidAt(p.id) ?? p.t) >= from && (this.paidAt(p.id) ?? p.t) < until).reduce((n, p) => n + p.amount, 0);
     return { ok: true, openings: rows.length, by_how, charged: rows.reduce((n, p) => n + p.price, 0), to_bill: rows.filter((p) => post(p) && p.how === "account").reduce((n, p) => n + p.price, 0),
       taken: early + rows.filter((p) => p.how !== "ticket" || !ref.has(p.who ?? "")).reduce((n, p) => n + p.paid, 0), given_back: this.disputes.filter((d) => d.back && rows.some((p) => p.id === d.passed)).reduce((n, d) => n + d.back, 0),
       unmatched: rows.filter((p) => p.how === "person" || p.how === "remote") };
   }
+  /** When a payment counted: cash at once, anything else on the day its provider said so. */
+  paidAt(pay: string): number | null { return this.log.find((l) => l.what === "paid" && l.ref === pay)?.t ?? null; }
+  /** What settled wrong charges gave back in a time, by the day it was decided. */
+  settledBack(site: string, from: number, until: number): number { return this.log.filter((l) => l.what === "settled" && l.t >= from && l.t < until).reduce((n, l) => { const d = this.disputes.find((x) => x.id === l.ref)!; return this.passed.find((p) => p.id === d.passed)!.site === site ? n + d.back : n; }, 0); }
   /** The month's bill of an account that pays later: one line a passage, adding up to the total. */
   bill(account: string, from: number, until: number): { lines: { id: string; t: number; lane: string; price: number }[]; total: number } {
     const lines = this.passed.filter((p) => p.who === account && p.how === "account" && p.price > 0 && p.t >= from && p.t < until && !this.disputes.some((d) => d.passed === p.id && d.state === "upheld")).map((p) => ({ id: p.id, t: p.t, lane: p.lane, price: p.price }));

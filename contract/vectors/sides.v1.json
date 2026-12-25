@@ -955,6 +955,10 @@
    "side": "external"
   },
   {
+   "address": "/external/gate/desk",
+   "side": "external"
+  },
+  {
    "address": "/business/emulators",
    "side": "internal"
   },
@@ -2278,6 +2282,10 @@
   },
   {
    "path": "/external/queue/public-page",
+   "kind": "storefront_only"
+  },
+  {
+   "path": "/external/gate/desk",
    "kind": "storefront_only"
   },
   {

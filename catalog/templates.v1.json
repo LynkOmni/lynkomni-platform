@@ -502,6 +502,7 @@
   "gate-lane-booth": "device",
   "gate-guard": "device",
   "gate-kiosk": "device",
+  "gate-desk": "device",
   "gate-sign": "device",
   "motion-map": "device",
   "motion-tracker-phone": "device",

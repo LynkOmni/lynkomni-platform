@@ -245,6 +245,12 @@
    "file_kb": 1800,
    "file_kb_reason": "New in build section 12 (lane M2): LynkOmni's own Control Center with the feedback engine and desk, the staff PIN and Back and Forward, in all 51 languages; a real page downloads one language at a time."
   },
+  "gate-desk": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 1990,
+   "file_kb_reason": "Set on 25 December 2026 (build section 9, lane M5): the LynkGate operator desk carries the shared device parts and words in all 51 language packs with four LynkGate engines and the QR writer; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "gate-lane-booth": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",

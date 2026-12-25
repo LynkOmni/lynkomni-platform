@@ -428,6 +428,23 @@
   "disputed",
   "settled",
   "cash_counted",
-  "glass_used"
- ]
+  "glass_used",
+  "cash_back"
+ ],
+ "desk": {
+  "kinds": [
+   "pass",
+   "valet"
+  ],
+  "max_days": 366,
+  "sale_states": [
+   "waiting",
+   "sold",
+   "failed",
+   "refund_due",
+   "going_back",
+   "given_back"
+  ],
+  "rule": "An operator sells passes, season permits and valet at a desk. Nothing is handed over before it is paid, and a sale that was paid but could not be made is money due back. Money goes back only through a manager who did not sell it, with a reason; an owner who works alone may. A month is shared only once it is over, from what really came in, and someone who did not prepare it approves it."
+ }
 }
