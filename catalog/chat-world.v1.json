@@ -910,8 +910,8 @@
    "n": 40,
    "name": "From chat to sale",
    "group": "team",
-   "state": "engine",
-   "where": "chatsale.ts ChatSale; chatdoors.ts cdRoad"
+   "state": "screen",
+   "where": "chatsale.ts ChatSale; chatdoors.ts cdRoad; page cht_sale"
   },
   {
    "n": 41,
