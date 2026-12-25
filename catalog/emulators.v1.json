@@ -39,6 +39,12 @@
   "health-my": "A person's own health records in their own account.",
   "health-laboratory": "The laboratory's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "health-pharmacy": "The pharmacy's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "health-cover": "The desk of a health insurer; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "health-supply": "The desk of a medicine supplier; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "health-ward": "The ward's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "health-community": "The phone of a community health worker; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "health-checkin": "The check-in kiosk of a clinic; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "health-board": "The waiting room screen of a clinic; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "health-clinic": "The clinic's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "control-center": "LynkOmni's own Control Center in a staff member's browser (staff.lynkomni.com/control-center); never assigned to a business."
  },

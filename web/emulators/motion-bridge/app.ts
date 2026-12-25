@@ -4,6 +4,7 @@
  *  the lock screen included: never refused, never behind a PIN, and only who commands says how it ended. It is advisory: it never says
  *  that it is safe to sail, never replaces radio, charts or a beacon, and LynkOmni never calls a rescue service by itself. A position
  *  is shown on board only where a rescue needs it and is never in an event. Sample data only. */
+import { alertNoteHtml, alertRing, alertTagHtml } from "../../../ts/src/alertcard.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
@@ -103,15 +104,7 @@ function press(): void {
   if (r.ok && !r.again) { const m = mob()!; LOG.emit("ManOverboard", { incident_id: m.id, vessel_id: BOAT, spot_marked: !m.old }); }
 }
 /** The alarm tone of the shared critical alert (ts/src/notify.ts). A browser with no sound still shows everything in words. */
-function ring(): void {
-  try {
-    const AC = (window as unknown as { AudioContext?: typeof AudioContext }).AudioContext; if (!AC) return;
-    const ac = new AC(), out = ac.createGain(); out.gain.value = EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06; out.connect(ac.destination);
-    let at = ac.currentTime;
-    for (const [f, ms] of feelFor("critical", { quiet: false, silent: false, lowData: false }).tones) { if (f) { const o = ac.createOscillator(); o.frequency.value = f; o.connect(out); o.start(at); o.stop(at + ms / 1000); } at += ms / 1000; }
-    window.setTimeout(() => { void ac.close(); }, (at - ac.currentTime) * 1000 + 200);
-  } catch { /* no sound on this device */ }
-}
+function ring(): void { alertRing(feelFor("critical", { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06); }
 /** Reads the boat's positions: a new anchor alarm and a boat off its way are written once, and an open alarm sounds again. */
 function look(): void {
   const w = watch(), v = E.voyage(TRIP)!, open = w ? E.readWatch(w.id, kept()) : [];
@@ -140,7 +133,7 @@ const ending = (o: string): string => t(o === "recovered" ? "brg_mob_recovered" 
 function mobView(): string {
   const m = mob(); if (!m) return "";
   const p = here(), back = p ? E.wayBack(m.id, p) : null, may = GATE.open && !GATE.limited && ["sky", "m1", "o1"].includes(me());
-  return `<section class="card mob" aria-live="assertive" aria-labelledby="mTitle"><h2 id="mTitle">${esc(t("brg_mob"))}</h2><p>${esc(t("brg_mob_at", { time: clock(m.t) }))} ${chip(cloud("ManOverboard"))}</p>
+  return `<section class="card mob" aria-live="assertive" aria-labelledby="mTitle"><h2 id="mTitle">${alertTagHtml(t, "sos")} ${esc(t("brg_mob"))}</h2><p>${esc(t("brg_mob_at", { time: clock(m.t) }))} ${chip(cloud("ManOverboard"))}</p>
     ${back && m.place ? `<p class="big">${esc(t("brg_mob_go", { n: num(back.distance_m), deg: `${String(back.bearing).padStart(3, "0")}°` }))}</p>` : ""}
     ${m.place ? `<p>${esc(t("brg_mob_spot"))}: <strong>${spot(m.place)}</strong></p>${m.old ? `<p><strong>${esc(t("brg_mob_old"))}</strong></p>` : ""}` : `<p><strong>${esc(t("brg_mob_none"))}</strong></p>`}
     <p><strong>${esc(t("brg_mob_call"))}</strong></p><p>${esc(t("brg_mob_told"))}</p>
@@ -154,11 +147,11 @@ function weatherCard(): string {
 const warnText = (x: VoWarn): string => (x === "certificate_expired" ? t("brg_b_expired") : x === "certificate_missing" ? t("brg_b_missing") : x === "over_capacity" ? t("brg_b_over") : x === "rest_short" ? t("brg_b_rest") : x === "weather_over_limits" ? t("brg_w_over", { time: clock(E.weather(TRIP).at ?? then()) }) : t("brg_w_unknown"));
 function people(): string {
   const v = E.voyage(TRIP)!, b = E.vessel(BOAT)!;
-  return `<section class="card" aria-labelledby="pT"><h3 id="pT">${esc(t("brg_people", { n: num(v.passengers), max: num(b.capacity ?? 0) }))}</h3>${v.over ? noticeHtml(t, { level: "warning", text: t("brg_b_over") }) : ""}<div class="acts"><button class="secondary" data-act="count:on">${esc(t("brg_one_on"))}</button><button class="secondary" data-act="count:off"${v.passengers ? "" : " disabled"}>${esc(t("brg_one_off"))}</button></div></section>`;
+  return `<section class="card" aria-labelledby="pT"><h3 id="pT">${esc(t("brg_people", { n: num(v.passengers), max: num(b.capacity ?? 0) }))}</h3>${v.over ? alertNoteHtml(t, { word: "please_check", text: t("brg_b_over") }) : ""}<div class="acts"><button class="secondary" data-act="count:on">${esc(t("brg_one_on"))}</button><button class="secondary" data-act="count:off"${v.passengers ? "" : " disabled"}>${esc(t("brg_one_off"))}</button></div></section>`;
 }
 function leaving(): string {
   const warns = E.before(TRIP), hard = warns.filter((w) => (SEA.before.needs_reason as readonly string[]).includes(w)), can = me() !== "cal";
-  return `<section class="card" aria-labelledby="bT"><h3 id="bT">${esc(t("brg_before"))}</h3>${warns.length ? warns.map((x) => noticeHtml(t, { level: hard.includes(x) ? "warning" : "info", text: warnText(x) })).join("") : `<p>${esc(t("brg_b_none"))}</p>`}
+  return `<section class="card" aria-labelledby="bT"><h3 id="bT">${esc(t("brg_before"))}</h3>${warns.length ? warns.map((x) => (hard.includes(x) ? alertNoteHtml(t, { word: "please_check", text: warnText(x) }) : noticeHtml(t, { level: "info", text: warnText(x) }))).join("") : `<p>${esc(t("brg_b_none"))}</p>`}
     ${hard.length && can ? `${F.msg ? noticeHtml(t, { level: "error", text: F.msg, field: "reason", how: t("brg_reason_hint") }) : ""}${field("reason", t("brg_reason"), F.reason, t("brg_reason_hint"))}` : ""}${can ? `<div class="acts"><button class="primary" data-act="leave">${esc(t("brg_leave"))}</button></div>` : `<p class="sub">${esc(t("fd_ask_manager"))}</p>`}</section>`;
 }
 function voyageView(): string {
@@ -167,7 +160,7 @@ function voyageView(): string {
   const head = `<h2>${esc(tab("voyage"))}</h2><p>${esc(t("brg_boat", { n: 1 }))} · <strong>${esc(t(state))}</strong></p>`;
   if (v.state === "planned") return `${head}${leaving()}<div class="pair">${weatherCard()}${people()}</div>`;
   if (v.state === "ended") return head;
-  const sail = v.state === "under_way" ? `<section class="card" aria-labelledby="aT"><h3 id="aT">${esc(a ? t("brg_eta", { time: clock(a.at) }) : t("brg_under_way"))}</h3>${a?.late_s ? noticeHtml(t, { level: "warning", text: t("brg_late", { n: num(Math.ceil(a.late_s / 60)) }) }) : ""}${a ? `<p>${esc(t("brg_left", { n: miles(a.left_m) }))}</p><p>${esc(t("brg_speed", { n: knots(a.speed_mms) }))}</p>${a.source === "usual_speed" ? `<p class="sub">${esc(t("brg_usual"))}</p>` : ""}` : ""}${off?.what === "left" ? noticeHtml(t, { level: "warning", text: t("brg_off_line", { time: clock(off.t) }) }) : `<p>${esc(t("brg_on_line"))}</p>`}</section>` : "";
+  const sail = v.state === "under_way" ? `<section class="card" aria-labelledby="aT"><h3 id="aT">${esc(a ? t("brg_eta", { time: clock(a.at) }) : t("brg_under_way"))}</h3>${a?.late_s ? alertNoteHtml(t, { word: "overdue", text: t("brg_late", { n: num(Math.ceil(a.late_s / 60)) }) }) : ""}${a ? `<p>${esc(t("brg_left", { n: miles(a.left_m) }))}</p><p>${esc(t("brg_speed", { n: knots(a.speed_mms) }))}</p>${a.source === "usual_speed" ? `<p class="sub">${esc(t("brg_usual"))}</p>` : ""}` : ""}${off?.what === "left" ? alertNoteHtml(t, { word: "please_check", text: t("brg_off_line", { time: clock(off.t) }) }) : `<p>${esc(t("brg_on_line"))}</p>`}</section>` : "";
   const port = !can ? "" : v.state === "in_port" ? `<div class="acts"><button class="primary" data-act="leave">${esc(t("brg_leave"))}</button></div>`
     : `<section class="card" aria-label="${esc(t("brg_port"))}">${F.msg ? noticeHtml(t, { level: "error", text: F.msg, field: "port", how: t("fd_type_again") }) : ""}${field("port", t("brg_port"), F.port, t("brg_port_hint"))}<div class="acts"><button class="primary" data-act="arrive">${esc(t("brg_arrived"))}</button><button class="secondary" data-act="arrive:last">${esc(t("brg_end"))}</button></div></section>`;
   return `${head}${v.state === "in_port" ? port : ""}<div class="pair">${sail}${weatherCard()}${v.state === "in_port" ? "" : port}${people()}</div>`;
@@ -193,7 +186,7 @@ function writeView(): string {
 }
 function anchorCard(): string {
   const w = watch(); if (!w) return "";
-  return E.readWatch(w.id, kept()).map(({ alarm: a }) => `<section class="card">${noticeHtml(t, { level: "warning", text: t(a.what === "outside" ? "brg_outside" : "brg_blind", { time: clock(a.what === "outside" ? a.t : a.t - SEA.watch.blind_s) }), how: t("brg_ladder") })}${GATE.open ? `<div class="acts"><button class="secondary" data-act="answer:${a.id}:checked_holding">${esc(t("brg_holding"))}</button><button class="secondary" data-act="answer:${a.id}:moving_on_purpose">${esc(t("brg_moving"))}</button><button class="secondary" data-act="answer:${a.id}:dragging_acted">${esc(t("brg_dragging"))}</button></div>` : ""}</section>`).join("");
+  return E.readWatch(w.id, kept()).map(({ alarm: a }) => `<section class="card">${alertNoteHtml(t, { word: "urgent", text: t(a.what === "outside" ? "brg_outside" : "brg_blind", { time: clock(a.what === "outside" ? a.t : a.t - SEA.watch.blind_s) }), how: t("brg_ladder") })}${GATE.open ? `<div class="acts"><button class="secondary" data-act="answer:${a.id}:checked_holding">${esc(t("brg_holding"))}</button><button class="secondary" data-act="answer:${a.id}:moving_on_purpose">${esc(t("brg_moving"))}</button><button class="secondary" data-act="answer:${a.id}:dragging_acted">${esc(t("brg_dragging"))}</button></div>` : ""}</section>`).join("");
 }
 function anchorView(): string {
   const w = watch(), open = w ? E.readWatch(w.id, kept()).length : 0, p = here();

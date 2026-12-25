@@ -84,7 +84,7 @@
 .pscreen .mopts button { font: inherit; } .pscreen .points button { min-height: 44px; padding: 6px 12px; }
 .pscreen .mobbtn { min-height: 48px; padding: 8px 16px; border-radius: var(--radius-control); border: 2px solid var(--status-danger-border); background: var(--status-danger-bg); color: var(--text-primary); font: 700 15px var(--font-body); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .pscreen .mobbar { padding: 8px 16px 0; display: grid; }
-.pscreen .mob { border: 2px solid var(--status-danger-border); background: var(--status-danger-bg); } .pscreen .mcard { margin-block: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; overflow-wrap: anywhere; } .pscreen .mcard h2, .pscreen .mcard h3, .pscreen .mcard p { margin: 0; }
+.pscreen .mob { border-inline-start: 6px solid var(--status-danger-text); } .pscreen .mcard { margin-block: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; overflow-wrap: anywhere; } .pscreen .mcard h2, .pscreen .mcard h3, .pscreen .mcard p { margin: 0; }
 .pscreen .field select { min-height: 48px; padding: 8px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: inherit; }
 .pscreen .acts { display: flex; flex-wrap: wrap; gap: 8px; } .pscreen .acts button { padding: 6px 14px; flex: 1 1 auto; }
 .pscreen .row { padding-block: 6px; border-bottom: 1px solid var(--border-subtle); display: grid; gap: 2px; overflow-wrap: anywhere; } .pscreen .row:last-child { border-bottom: 0; } .pscreen .sub { color: var(--text-secondary); font-size: 13px; }

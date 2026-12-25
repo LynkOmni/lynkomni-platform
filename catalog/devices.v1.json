@@ -580,6 +580,12 @@
    "health-my": "LynkMobile",
    "health-clinic": "LynkTab",
    "health-pharmacy": "LynkTab",
+   "health-cover": "LynkTab",
+   "health-supply": "LynkTab",
+   "health-ward": "LynkTab",
+   "health-community": "LynkMobile",
+   "health-checkin": "LynkKiosk",
+   "health-board": "LynkDScreen",
    "health-laboratory": "LynkTab",
    "control-center": "LynkPC"
   }
