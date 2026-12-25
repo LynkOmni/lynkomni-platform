@@ -5,6 +5,7 @@ internet (each once, a second answer held for its writer), what two sides agreed
 who said yes. Words are kept only sealed away in the vault, never in a table here, an event or a log. The owner is told at 80 of 100
 and when the limit is reached; nobody is refused and nothing is charged without the owner's own yes. A business is never told that a
 person stopped or blocked it. Times are whole minutes since 1970 (UTC)."""
+import hashlib
 import json
 import re
 import secrets
@@ -12,9 +13,15 @@ import secrets
 from core import chat_jobs as J
 from core import chat_world as W
 from core.secrethash import lookup_digest
+from identity.arrive_safe import uuid7
 from services.billing import CHAT_LIMITS
 
 OWNER_ROLES = ("owner",)
+
+
+def _own(i):
+    """A record's own reference in an event: it opens nothing by itself."""
+    return i.split("-", 1)[1]
 
 
 class ChatWorld:
@@ -27,7 +34,7 @@ class ChatWorld:
         create table if not exists cw_msg(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, customer int, words text, at int, answered text, unique(business, ref));
         create table if not exists cw_held(business text, ref text, conv text, by_whom text, words text, why text, primary key(business, ref));
         create table if not exists cw_use(business text, month text, used int default 0, extra int default 0, charged int default 0, told text default '[]', primary key(business, month));
-        create table if not exists cw_agree(id text primary key, state text, a text, words text);
+        create table if not exists cw_agree(id text primary key, state text, a text, words text, business text, conv text);
         create table if not exists cw_sender(id text primary key, since int, sent int default 0, bad int default 0, state text default 'ok', decided_by text, appeal text default 'none');
         create table if not exists cw_mark(id text, mark text, primary key(id, mark));
         create table if not exists cw_person(person text primary key, zone text, child int);
@@ -81,7 +88,7 @@ class ChatWorld:
         business, conv = g; key = f"{guest}|{ref}"
         if s._one("select 1 from cw_msg where business=? and ref=?", business, key): return {"ok": True, "conv": conv, "again": True}
         if s._one("select count(*) from cw_write where guest=? and at>?", guest, at - 1)[0] >= W.REACH["guest_writes_per_minute"]: return {"ok": False, "why": "slow_down"}
-        new = conv is None; conv = conv or "cv-" + secrets.token_hex(8)
+        new = conv is None; conv = conv or uuid7()
         with s.db:
             s.db.execute("delete from cw_write where guest=? and at<=?", (guest, at - 1))
             s.db.execute("insert into cw_write values(?,?)", (guest, at))
@@ -175,11 +182,12 @@ class ChatWorld:
         return {"ok": True, "cents": cents}
 
     # ---- what we agreed ----------------------------------------------------------------------------------------------------------------
-    def propose(s, by, to, terms, day, zone, at):
+    def propose(s, by, to, terms, day, zone, at, business=None, conv=None):
+        """business and conv: the conversation the card was made in, so the business's own record can say that something was agreed."""
         a, why = W.propose(by, to, terms, day, zone, at)
         if why: return {"ok": False, "why": why}
         aid = "ag-" + secrets.token_hex(8)
-        with s.db: s.db.execute("insert into cw_agree values(?,?,?,?)", (aid, a["state"], json.dumps(a), json.dumps([s.p.vault.put(aid, "chat_terms", json.dumps({**terms, "at": at}))])))
+        with s.db: s.db.execute("insert into cw_agree values(?,?,?,?,?,?)", (aid, a["state"], json.dumps(a), json.dumps([s.p.vault.put(aid, "chat_terms", json.dumps({**terms, "at": at}))]), business, conv))
         return {"ok": True, "id": aid}
 
     def _agree(s, aid, act):
@@ -196,7 +204,19 @@ class ChatWorld:
             with s.db: s.db.execute("update cw_agree set words=? where id=?", (json.dumps(refs), aid))
         return r
 
-    def say_yes(s, aid, who, version, at): return s._agree(aid, lambda a: W.say_yes(a, who, version, at))
+    def say_yes(s, aid, who, version, at):
+        was = s._one("select state from cw_agree where id=?", aid); r = s._agree(aid, lambda a: W.say_yes(a, who, version, at))
+        if r["ok"] and r["state"] == "agreed" and was[0] != "agreed": s._agreed(aid)
+        return r
+
+    def _agreed(s, aid):
+        """Written once, when both said yes to the same words: only their fingerprint, the price and its currency."""
+        refs, business, conv = s._one("select words, business, conv from cw_agree where id=?", aid)
+        if not (business and conv): return
+        t = json.loads(s.p.vault.get(json.loads(refs)[-1])); t.pop("at")
+        s.p.cloud.fact(business, "ChatAgreementMade", {"conversation_id": conv, "agreement": _own(aid), "amount": t["price"], "currency": t["currency"],
+                       "terms_sha256": hashlib.sha256(json.dumps(t, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()})
+
     def refuse(s, aid, who, at): return s._agree(aid, lambda a: W.refuse(a, who, at))
 
     def agreement(s, aid, who, at):
@@ -321,7 +341,13 @@ class ChatWorld:
         most = CHAT_LIMITS[s._plan(business)]["shared_open"]
         if most is not None and s._one("select count(*) from cw_job where kind='shared' and business=? and open=1", business)[0] >= most: return {"ok": False, "why": "plan"}
         x, why = J.Shared.open(about, record, by, name, staff, currency, at)
-        return {"ok": False, "why": why} if why else {"ok": True, "id": s._new("shared", business, about, x.d)}
+        if why: return {"ok": False, "why": why}
+        i = s._new("shared", business, about, x.d); s.p.cloud.fact(business, "SharedChatOpened", {"chat": _own(i), "about": about})
+        return {"ok": True, "id": i}
+
+    def _shared_over(s, i, why):
+        with s.db: done = s.db.execute("update cw_job set open=0, link=null where id=? and open=1", (i,)).rowcount
+        if done: s.p.cloud.fact(s._one("select business from cw_job where id=?", i)[0], "SharedChatEnded", {"chat": _own(i), "why": why})
 
     def shared(s, i, step, *a):
         """One step of a shared chat: leave, write, order, agree, ask, vote, bring, stop_link."""
@@ -329,6 +355,9 @@ class ChatWorld:
         r = s._do(i, "shared", J.Shared, lambda x: getattr(x, step)(*a), "chat")
         if step == "stop_link" and r["ok"]:
             with s.db: s.db.execute("update cw_job set link=null where id=?", (i,))
+        if step == "leave" and r["ok"]:                              # the last person left: it ends, and money still owed stays written down
+            ref, d = s._job(i, "shared")
+            if not J.Shared(d)._now() and d["ended"] is None: s.p.vault.replace(ref, json.dumps({**d, "ended": a[1], "link": None})); s._shared_over(i, "everyone_left")
         return r
 
     def shared_invite(s, i, by, at):
@@ -353,11 +382,12 @@ class ChatWorld:
         """Called only with the payment partner's own confirmation."""
         return s._do(i, "shared", J.Shared, lambda x: x.paid(person, amount, partner_ref), "chat")
 
-    def shared_end(s, i, by, at):
+    def shared_end(s, i, by, at, why="closed_by_opener"):
+        """why is matter_ended when the order or trip itself is over."""
+        if why not in ("closed_by_opener", "matter_ended"): raise ValueError(why)
         r = s._do(i, "shared", J.Shared, lambda x: x.end(by, at), "chat")
         if r["ok"]:
-            with s.db: s.db.execute("update cw_job set open=0, link=null where id=?", (i,))
-            r["summary"] = J.Shared(s._job(i, "shared")[1]).summary()
+            s._shared_over(i, why); r["summary"] = J.Shared(s._job(i, "shared")[1]).summary()
         return r
 
     def shared_view(s, i, who, at):

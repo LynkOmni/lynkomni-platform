@@ -186,6 +186,19 @@ class Cloud(unittest.TestCase):
         self.plan("pro"); self.assertEqual(len(c.look(SHOP, T + 100 * W.DAY)["look"]["welcome"]), 4); self.plan("free"); c.look(SHOP, T + 101 * W.DAY); c.look(SHOP, T + 500 * W.DAY); self.plan("pro"); self.assertEqual(len(c.look(SHOP, T + 501 * W.DAY)["look"]["welcome"]), 1, "after a year only the smaller look is left")
         self.assertEqual(c.look_save("m-other", {**full, "name": "K1vu Market"}, T)["problems"][0], {"part": "name", "why": "copies", "like": "Kivu Market"})
 
+    # ---- the event log ----
+    def test_the_log_says_that_it_happened_never_who_or_what(self):
+        import sys, os
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "contract", "tools"))
+        import validate_contract as V
+        c = self.c; g = self.guest(); conv = c.guest_write(g, "1", "Kingfisher (sample)", T)["conv"]; a = c.propose("Aline Kingfisher", "ana", {**RICE, "what": "Kingfisher (sample)"}, "2027-01-20", "Africa/Kigali", T, SHOP, conv)["id"]
+        for _ in range(3): c.say_yes(a, "ana", 1, T)
+        i = c.shared_open(SHOP, "trip", "Kingfisher (sample)", "p0", "Ana Kingfisher", T)["id"]; c.shared(i, "write", "p0", "Kingfisher (sample)", T); c.shared_end(i, "p0", T, "matter_ended"); c.shared_end(i, "p0", T)
+        j = c.shared_open(SHOP, "bill", "x", "p0", "Ana", T)["id"]; c.shared(j, "leave", "p0", T); self.assertEqual(c.shared_join("x", "p1", "Ben", True, T)["why"], "link")
+        got = [(e["type"], e["payload"]) for e in self.p.cloud.of(SHOP, "ChatAgreementMade", "SharedChatOpened", "SharedChatEnded")]; self.assertEqual([(t, p.get("why") or p.get("about") or p.get("amount")) for t, p in got], [("ChatAgreementMade", 4500), ("SharedChatOpened", "trip"), ("SharedChatEnded", "matter_ended"), ("SharedChatOpened", "bill"), ("SharedChatEnded", "everyone_left")])
+        self.assertNotIn("Kingfisher", json.dumps(self.p.c.store.since(SHOP), default=str)); root = json.load(open(os.path.join(os.path.dirname(V.__file__), "..", "event-payloads.v27.json"), encoding="utf-8"))
+        for t, p in got: self.assertEqual(V.validate(p, root["events"][t]["payload"], root), [], t)
+
     def test_the_plan_limits_come_from_one_place(self):
         self.assertEqual(self.c.use(SHOP, T)["limit"], CHAT_LIMITS["free"]["conversations"])
 
