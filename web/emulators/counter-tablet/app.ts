@@ -2,6 +2,7 @@
  *  display, receipt printer, scanner, cash drawer and card tap area. Runs the real rules from ts/src (sale, payments, stock,
  *  tabs by business type, tier limits, restaurant mode, shifts and cash counts, the web rule) on sandbox partners. Nothing
  *  about a country or a maker lives here: the country comes from its pack, the hardware is an original LynkOmni design. */
+import { qrSvg } from "../../../ts/src/qr.js";
 import { deviceTrail, wireSystemBack, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { hintFor } from "../../../ts/src/hints.js";
@@ -350,6 +351,7 @@ const DM = new DeviceMode(DEVICES, "wall-tablet");
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A): the connect request, the disconnected and locked screens,
  *  practice mode, key tones and vibration, the hardware helper and the delivery menu. */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.counter_tablet", "Counter tablet", { short_side: 800, touch: true, camera: true, speaker: true, device_print: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
+KIT.keepQr = (address, label) => qrSvg(address, label, esc);   // "To their LynkOmni account" (70.16): the customer scans it
 KIT.role = () => STAFF.find(WHO)?.role ?? null;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => S.online, redraw: () => draw() });
 function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); KW.after($("#screen").querySelector(".app") as HTMLElement); if (!S.unlocked) TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
@@ -413,7 +415,7 @@ function act(a: string): void {
     case "back": S.view = "main"; S.cdisplay = S.cart.lines().length ? "basket" : "welcome"; break;
     case "new": newSale(); return;
     case "print": printReceipt(); break;
-    case "qr": toast(t("show_qr")); break;
+    case "qr": KIT.toAccount(); break;   // the customer scans it into their own account
     case "msg": LOG.emit("ReceiptDelivered", { sale_id: S.current?.sale.sale_id, channel: "message", by_automation: "receipt-delivery" }, "server"); toast(t("receipt_sent")); return;
     case "openshift": { const f = Math.max(0, Number(v) || 0); S.shift = { id: newId(), float: f, cash: f }; LOG.emit("ShiftOpened", { shift_id: S.shift.id, float_amount: f, currency: C.pack().currency }); break; }
     case "countcash": if (S.shift) { const c = Math.max(0, Number(S.counted) || 0); const id = newId(); LOG.emit("CashCounted", { count_id: id, shift_id: S.shift.id, kind: "spot", counted_cash: c, expected_cash: S.shift.cash, currency: C.pack().currency }); if (c !== S.shift.cash) LOG.emit("CashDifferenceFlagged", { count_id: id, difference: c - S.shift.cash, currency: C.pack().currency }, "server"); toast(t(c === S.shift.cash ? "no_difference" : "difference_flagged")); return; } break;

@@ -1,48 +1,23 @@
 // Profile pictures, logos, covers and brand colours on screen (PROFILE AND BRAND UPDATE, master blueprint 106; build table 106.9).
-// Every screen draws a person's or business's picture, initials and cover only with avatarHtml and coverHtml, and the Brand settings
+// Every screen draws a person's or business's picture, initials and cover only with avatarHtml (ts/src/avatar.ts) and coverHtml, and the Brand settings
 // page only with brandSettingsHtml (words in web/shell, prefix bd_; styles web/shell/brand.css). The rules are ts/src/branding.ts.
 // Every upload shows the picture rules first (pictureRulesHtml). A picture is checked on the device (its type from its bytes, its
 // size, dimensions and shape, and LynkOmni's own scan for writing, watermarks, codes, frames and blur, ts/src/picturescan.ts) and
 // every problem is said at once with its fix (pictureProblemsHtml); the cloud checks again, removes location and camera data and
 // shows nothing before its own scan (services/images.py). Only the cloud's answer counts.
-import { initials, palette, paletteVars, pictureProblems, cropBox, safeArea, parseColour, hexOf } from "./branding.js";
+import { palette, paletteVars, pictureProblems, cropBox, safeArea, parseColour, hexOf } from "./branding.js";
 import { fingerprintDistance, scanPicture } from "./picturescan.js";
 import { BRANDING } from "./branding.generated.js";
 import type { Palette, Mode } from "./branding.js";
+import { avatarHtml, bdEsc, brandArt, changeBtn } from "./avatar.js";
 import { noticeHtml } from "./errorbox.js";
 import { hintFor } from "./hints.js";
 import { pictureHtml, uploadHtml } from "./placeholder.js";
 import { tokens } from "./tokens.js";
 
 type T = (k: string, v?: Record<string, string | number>) => string;
-const bdEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
 
 // ---- the shared parts ---------------------------------------------------------------------------------------------------------
-/** The placeholder pictures (owner 2026-12-01, catalog/branding.v1.json placeholders): the person placeholder icon, the LynkOmni
- *  emblem for a business (brand place placeholder-picture) and for a cover (placeholder-cover), and the Change icon. Each page sets
- *  them once from the brand module (it alone draws LynkOmni's marks); without them the initials show. */
-export interface BrandPlaceholders { person: string; business: string; cover: string; edit: string }
-let BD_ART: BrandPlaceholders | null = null;
-export function setBrandPlaceholders(p: BrandPlaceholders): void { BD_ART = p; }
-const changeBtn = (act?: string, label?: string, word = true): string =>
-  act && label ? `<button class="bd-change" data-act="${bdEsc(act)}" aria-label="${bdEsc(label)}" title="${bdEsc(label)}">${BD_ART?.edit ?? ""}${word ? `<span class="bd-change-word">${bdEsc(label)}</span>` : ""}</button>` : "";
-
-export interface AvatarOpts { name: string; src?: string | null; size?: "s" | "m" | "l"; shape?: "circle" | "square"; label?: string;
-  kind?: "person" | "business"; changeAct?: string; changeLabel?: string }
-/** A person's picture (a circle) or a business's logo (a rounded square). Without a picture, or for a viewer who may not see it,
- *  the placeholder shows: the person placeholder, or the LynkOmni emblem for a business (the name is always written beside it).
- *  The owner's own picture carries a Change button (changeAct). Only a picture carried in the page (data:) is ever drawn. */
-export function avatarHtml(o: AvatarOpts): string {
-  const size = o.size ?? "m", shape = o.shape ?? "circle", label = o.label ?? o.name;
-  const kind = o.kind ?? (shape === "square" ? "business" : "person");
-  const cls = `bd-av bd-av-${size} bd-av-${shape}`, edit = changeBtn(o.changeAct, o.changeLabel, false);   // a small badge: its name is the label
-  const wrap = (inner: string): string => (edit ? `<span class="bd-av-wrap">${inner}${edit}</span>` : inner);
-  if (o.src && o.src.startsWith("data:image/")) return wrap(`<span class="${cls}">${pictureHtml(o.src, label, "1 / 1")}</span>`);
-  const art = BD_ART ? (kind === "business" ? BD_ART.business : BD_ART.person) : "";
-  if (art) return wrap(`<span class="${cls} bd-av-ph bd-av-ph-${kind}" role="img" aria-label="${bdEsc(label)}"><span aria-hidden="true">${art}</span></span>`);
-  return wrap(`<span class="${cls} bd-av-initials" role="img" aria-label="${bdEsc(label)}"><span aria-hidden="true" dir="auto">${bdEsc(initials(o.name))}</span></span>`);
-}
-
 export interface CoverOpts { src?: string | null; alt: string; pal?: Palette | null; mode: Mode; safe?: boolean; crop?: "phone" | "computer"; zoom?: number; changeAct?: string; changeLabel?: string }
 /** A business's cover photo, or the placeholder cover: the designed pattern in its brand colour (the neutral tint without one) with
  *  the LynkOmni emblem as a faint watermark. The outer edges stay clear of the name, logo and buttons (the safe area), shown as a
@@ -52,7 +27,7 @@ export function coverHtml(o: CoverOpts): string {
   const ratio = (BRANDING.pictures.kinds.cover.crops as Record<string, readonly number[]>)[crop] ?? [3, 1];
   const vars = paletteVars(o.pal ?? null, o.mode);
   const z = Math.min(400, Math.max(100, o.zoom ?? 100));
-  const pic = o.src && o.src.startsWith("data:image/") ? pictureHtml(o.src, o.alt, `${ratio[0] ?? 3} / ${ratio[1] ?? 1}`) : `<span class="bd-pattern" aria-hidden="true">${BD_ART ? `<span class="bd-watermark">${BD_ART.cover}</span>` : ""}</span>`;
+  const pic = o.src && o.src.startsWith("data:image/") ? pictureHtml(o.src, o.alt, `${ratio[0] ?? 3} / ${ratio[1] ?? 1}`) : `<span class="bd-pattern" aria-hidden="true">${brandArt() ? `<span class="bd-watermark">${brandArt()!.cover}</span>` : ""}</span>`;
   const s = BRANDING.pictures.kinds.cover.safe_area_pct;
   const safe = o.safe ? `<span class="bd-safe" aria-hidden="true" style="inset: ${s.block}% ${s.inline}%"></span>` : "";
   return `<span class="bd-cover${o.pal ? " bd-branded" : ""}" role="img" aria-label="${bdEsc(o.alt)}" data-crop="${crop}" style="aspect-ratio: ${ratio[0] ?? 3} / ${ratio[1] ?? 1};--bd-zoom:${z / 100};${vars}">${pic}${safe}${changeBtn(o.changeAct, o.changeLabel)}</span>`;

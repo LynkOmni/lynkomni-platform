@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
  "texts": {
   "mk_accept": "Accetta",
   "mk_add": "Aggiungi al cestino",
@@ -353,6 +353,15 @@
   "mkd_wants": "Il cliente vorrebbe: {what}",
   "mkd_words_few": "Una parola appare solo dopo {n} visite.",
   "mk_v_named": "Mostra il mio nome con la recensione",
-  "mk_v_unnamed": "Nessuno vede chi l'ha scritta."
+  "mk_v_unnamed": "Nessuno vede chi l'ha scritta.",
+  "mk_away": "A {distance} dal negozio",
+  "mk_directions": "Come arrivare",
+  "mk_to_home": "Casa",
+  "mk_to_other": "Altro",
+  "mk_to_work": "Lavoro",
+  "mk_where": "Dove",
+  "mk_where_add": "Aggiungi un indirizzo",
+  "mk_where_need": "Aggiunga un indirizzo, così il negozio può consegnare.",
+  "mk_where_pin": "Questo indirizzo non ha un luogo sulla mappa, quindi la tariffa a distanza non è nota."
  }
 }

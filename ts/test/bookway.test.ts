@@ -7,7 +7,7 @@ import { bwLeave } from "../src/bookleave.js";
 import { BookWay } from "../src/bookway.js";
 import { LiveBooking } from "../src/booklive.js";
 import { LiveFind } from "../src/bookfind.js";
-import { bcAct, bcDue, bcNumbers, bcPartPaid, bcShareLink, bcStart } from "../src/bookcust.js";
+import { bcAct, bcDue, bcNumbers, bcPartPaid, bcShareLink, bcStart, bcInput } from "../src/bookcust.js";
 import type { BcLook, BcWorld } from "../src/bookcust.js";
 import { checkResult } from "../src/checks.js";
 import { bfMessage } from "../src/bookfind.js";
@@ -67,4 +67,12 @@ test("what one business offers at one spot shares a number on the map", () => {
 test("LynkCheck says what an outcome means, and a sign in a message is only please check", () => {
   assert.equal(checkResult("booking.business", "waiting"), "waiting"); assert.equal(checkResult("booking.ticket", "used"), "not_passed");
   assert.equal(checkResult("booking.message", bfMessage("Pay at pay.example/x now").length ? "signs" : "no_sign"), "please_check");
+});
+
+test("a chooser takes only what it offers: nothing else a page says goes back into it (code scan, 25 December 2026)", () => {
+  const { S, w } = town(86_400), bad = '2026-12-10"><b id="in">x</b>', L = { t: (k: string) => k, lang: "en", locale: "en" } as unknown as BcLook;
+  bcInput(S, w, "date", "2026-12-11"); assert.equal(S.ask.date, "2026-12-11"); bcInput(S, w, "date", bad); assert.equal(S.ask.date, "");
+  bcInput(S, w, "svc", "hotel"); assert.equal(S.ask.svc, "hotel"); bcInput(S, w, "svc", bad); assert.equal(S.ask.svc, "");
+  const was = S.ask.sort; bcInput(S, w, "sort", bad); assert.equal(S.ask.sort, was);
+  bcAct(S, w, `item:h~${bad}`, L, new Map(), Number); assert.equal(String(S.ask.date).includes("<"), false);
 });

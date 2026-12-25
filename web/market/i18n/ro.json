@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
  "texts": {
   "mk_accept": "Accept",
   "mk_add": "Adăugați în coș",
@@ -353,6 +353,15 @@
   "mkd_wants": "Cumpărătorul ar dori: {what}",
   "mkd_words_few": "Un cuvânt apare doar după {n} vizite.",
   "mk_v_named": "Arată numele meu lângă ea",
-  "mk_v_unnamed": "Nimeni nu vede cine a scris-o."
+  "mk_v_unnamed": "Nimeni nu vede cine a scris-o.",
+  "mk_away": "La {distance} de magazin",
+  "mk_directions": "Cum ajungeți acolo",
+  "mk_to_home": "Acasă",
+  "mk_to_other": "Alta",
+  "mk_to_work": "Serviciu",
+  "mk_where": "Unde",
+  "mk_where_add": "Adăugați o adresă",
+  "mk_where_need": "Adăugați o adresă, ca magazinul să poată livra.",
+  "mk_where_pin": "Această adresă nu are loc pe hartă, așa că taxa în funcție de distanță nu este cunoscută."
  }
 }

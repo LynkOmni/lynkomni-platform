@@ -27,7 +27,7 @@ import { paymentOptions } from "../../../ts/src/payments.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
 import { chatToEnd, setChatPictures } from "../../../ts/src/chatview.js";
-import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/brandview.js";
+import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/avatar.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import type { BookWay } from "../../../ts/src/bookway.js";
@@ -458,6 +458,8 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   stateButtons($("#stateButtons"), SAMPLES, (k) => { load(k as Sample); panel(); draw(); });
 }
+/** What a choice or a step says goes back into the page, so it never carries a sign that could start a tag (code scan, 25 December 2026). Typed text stays as typed and is escaped where it is drawn. */
+const clear = (v: string): string => v.replace(/[<>"]/g, ""), given = (el: HTMLInputElement): string => (el.tagName === "SELECT" || el.type === "checkbox" || el.type === "radio" ? clear(el.value) : el.value);
 function main(): void {
   setChatPictures(DATA.brand.identity);
   setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
@@ -470,20 +472,20 @@ function main(): void {
   BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
   whenLate(() => { if (needsMap() || FLYING || RIDING || GOING || RENTING || "id" in B.place) draw(); });
   draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
-  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(clear(b.dataset["act"] ?? "")); });
   $("#screen").addEventListener("change", (e) => {
     const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";
     if (el.dataset["photo"] === "hs" && el.files?.[0]) { void el.files[0].arrayBuffer().then((x) => { stays()?.photo(new Uint8Array(x), (y) => shaHex(sha256(y))); B.told = null; draw(); }); return; }
-    if (f.startsWith("hs:")) { stays()?.input(f.slice(3), el.value); draw(); return; }
-    if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
-    else if (f.startsWith("tp:")) { cabs()?.input(f.slice(3), el.value, el.checked); draw(); }
-    else if (f.startsWith("cp:")) { cars()?.input(f.slice(3), el.value, el.checked); draw(); }
-    else if (f.startsWith("lr:")) { rides()?.input(f.slice(3), el.value); draw(); }
-    else if (f.startsWith("fv:") && el.tagName === "SELECT") { if (FV?.input(f.slice(3), el.value)) draw(); }
-    else if (f.startsWith("bc:") && el.tagName === "SELECT" && bcInput(B, view(), f.slice(3), el.value)) { if (f === "bc:from" && el.value === "me" && !HERE) void findMe(); draw(); }
+    if (f.startsWith("hs:")) { stays()?.input(f.slice(3), given(el)); draw(); return; }
+    if (a.startsWith("toggle:payway:")) { P.way = ways().find((x) => x.id === a.slice(14))?.id ?? ""; draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
+    else if (f.startsWith("tp:")) { cabs()?.input(f.slice(3), given(el), el.checked); draw(); }
+    else if (f.startsWith("cp:")) { cars()?.input(f.slice(3), given(el), el.checked); draw(); }
+    else if (f.startsWith("lr:")) { rides()?.input(f.slice(3), given(el)); draw(); }
+    else if (f.startsWith("fv:") && el.tagName === "SELECT") { if (FV?.input(f.slice(3), given(el))) draw(); }
+    else if (f.startsWith("bc:") && el.tagName === "SELECT" && bcInput(B, view(), f.slice(3), given(el))) { if (f === "bc:from" && given(el) === "me" && !HERE) void findMe(); draw(); }
   });
   $("#screen").addEventListener("toggle", (e) => { const d = e.target as HTMLDetailsElement; if (d.dataset["more"] === "1") B.more = d.open; }, true);
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f === "chat") B.draft = el.value; else if ((f === "tp:near" || f === "tp:flight") && XV) XV.input(f.slice(3), el.value); else if (f.startsWith("fv:") && el.tagName !== "SELECT") FV?.input(f.slice(3), el.value); else if (f.startsWith("bc:") && el.tagName !== "SELECT") bcInput(B, view(), f.slice(3), el.value); });   // typing never redraws: nothing typed is lost
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f === "chat") B.draft = given(el); else if ((f === "tp:near" || f === "tp:flight") && XV) XV.input(f.slice(3), given(el)); else if (f.startsWith("fv:") && el.tagName !== "SELECT") FV?.input(f.slice(3), given(el)); else if (f.startsWith("bc:") && el.tagName !== "SELECT") bcInput(B, view(), f.slice(3), given(el)); });   // typing never redraws: nothing typed is lost
   $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? "", k = e as KeyboardEvent; if (k.key === "Enter" && (f === "bc:text" || (f === "bc:most" && B.place.at !== "plan"))) { e.preventDefault(); act("bc:say"); } else if (k.key === "Enter" && f === "chat") { e.preventDefault(); act("ch:send"); } });
   $("#panel").addEventListener("change", (e) => { const was = S.country; if (panelChange(e.target as HTMLSelectElement, S, DATA, TIERS)) panel(); if (S.country !== was) load("home_next"); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);

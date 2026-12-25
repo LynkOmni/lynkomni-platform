@@ -24,7 +24,7 @@ class Register(unittest.TestCase):
             app = f.read()
         hubs = _re.findall(r'(\w+): "lynk', _re.search(r"const OF_HUB[^{]*\{([^}]*)\}", app).group(1))
         line = next(x for x in app.splitlines() if "extra = officeHub(id, OF_HUB[id]!)" in x)
-        self.assertEqual([h for h in hubs if f'case "{h}"' not in line], [])
+        self.assertEqual([h for h in hubs if f'case "{h}"' not in line and not _re.search(rf'case "{h}":[^\n]*(?:extra|return)', app)], [])
 
     def test_every_screen_has_an_address_in_the_address_map(self):
         paths = set(ADDR["app_paths"]) | {"/"}

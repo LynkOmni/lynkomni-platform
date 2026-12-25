@@ -53,3 +53,9 @@
 .emk-steps .emk-choice { inline-size: 100%; text-align: start; grid-template-columns: 1fr auto; align-items: center; }
 .emk-steps .emk-choice[aria-pressed="true"]::after { content: "\2713" / ""; font-weight: 700; color: var(--brand-ink); }
 .emk-steps > li::marker { font-weight: 700; }
+/* The code a customer scans to keep a receipt or ticket in their own account. */
+.emk-keep { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.emk-keep svg { inline-size: min(180px, 60%); block-size: auto; border-radius: var(--radius-control); color: var(--device-glass); }
+.emk-keep .qr-bg { fill: var(--device-paper); }
+.emk-keep h2 { margin: 0; }
+.emk-keep p { margin: 0; }
