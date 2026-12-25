@@ -6,6 +6,7 @@
 import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 SRC, TS, ENT = (os.path.join(ROOT, *p) for p in (("catalog", "studio.v1.json"), ("ts", "src", "studio.generated.ts"), ("catalog", "enterprise.v1.json")))
 
 
@@ -18,6 +19,9 @@ def problems(r):
     s = r["version_states"]
     if any(not set(to) <= set(s) for to in s.values()) or "live" in s["draft"]: out.append("version_states: a draft never goes live without being sent")
     if any(not isinstance(v, int) or v < 1 for v in r["limits"].values()): out.append("limits")
+    from core.studio import value_bad                                      # every reason a value is refused for has its words for an app
+    if r["outside"]["role"] not in r["roles"] or r["outside"]["role"] in r["builders"] + r["approvers"]: out.append("outside: an app never builds or approves")
+    if any(not v or v[0].isupper() or v.endswith(".") for v in r["outside"]["says"].values()) or value_bad({"kind": "number"}, "x") not in r["outside"]["says"]: out.append("outside says")
     return out
 
 

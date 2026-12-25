@@ -78,6 +78,7 @@ type Apis struct {
 	Sentry     SentryAPI
 	Cctv       CctvAPI
 	Gate       GateAPI
+	Ops        OpsAPI
 	Storefront StorefrontAPI
 	Identity   IdentityAPI
 	Usernames  UsernamesAPI
@@ -202,6 +203,10 @@ type GateAPI struct {
 	Passages Records
 	Passes   Records
 }
+type OpsAPI struct {
+	Apps    Records
+	Records Records
+}
 type StorefrontAPI struct {
 	Listings Records
 	Orders   Records
@@ -318,6 +323,7 @@ func apis(c *Client) Apis {
 		Sentry:     SentryAPI{Alerts: r("sentry", "alerts", "lg"), Incidents: r("sentry", "incidents", "lg")},
 		Cctv:       CctvAPI{Cameras: r("cctv", "cameras", "lg"), Clips: r("cctv", "clips", "lg"), Alarms: r("cctv", "alarms", "lg")},
 		Gate:       GateAPI{Lanes: r("gate", "lanes", "lg"), Passages: r("gate", "passages", "lg"), Passes: r("gate", "passes", "lgmc")},
+		Ops:        OpsAPI{Apps: r("ops", "apps", "lg"), Records: r("ops", "records", "lgmc")},
 		Storefront: StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg")},
 		Identity:   IdentityAPI{Identity: r("identity", "identity", "lgmc")},
 		Usernames:  UsernamesAPI{Shops: r("usernames", "shops", "lg")},
@@ -376,6 +382,13 @@ type ChatConversationsMessages struct {
 	By   string `json:"by"`
 	Text string `json:"text"`
 	At   int64  `json:"at"`
+}
+type OpsAppsTables struct {
+	Id       string `json:"id"`
+	Name     string `json:"name"`
+	CanWrite bool   `json:"can_write"`
+	Fields   []any  `json:"fields"`
+	Steps    []any  `json:"steps"`
 }
 type PosSales struct {
 	Id            string          `json:"id"`
@@ -577,6 +590,23 @@ type ChatStatuses struct {
 	Load     int64   `json:"load"`
 	Capacity int64   `json:"capacity"`
 }
+type OpsApps struct {
+	Id      string          `json:"id"`
+	Name    string          `json:"name"`
+	Version int64           `json:"version"`
+	Tables  []OpsAppsTables `json:"tables"`
+}
+type OpsRecords struct {
+	Id        string         `json:"id"`
+	App       string         `json:"app"`
+	Table     string         `json:"table"`
+	Number    int64          `json:"number"`
+	Step      *string        `json:"step,omitempty"`
+	Version   int64          `json:"version"`
+	Fields    map[string]any `json:"fields"`
+	MadeAt    int64          `json:"made_at"`
+	ChangedAt int64          `json:"changed_at"`
+}
 type InvoicingInvoicesNew struct {
 	Customer string                      `json:"customer"`
 	Lines    []InvoicingInvoicesLinesNew `json:"lines"`
@@ -674,6 +704,11 @@ type ChatStatusesNew struct {
 	Status string  `json:"status"`
 	Custom *string `json:"custom,omitempty"`
 }
+type OpsRecordsNew struct {
+	App    string         `json:"app"`
+	Table  string         `json:"table"`
+	Fields map[string]any `json:"fields"`
+}
 type CrmContactsChange struct {
 	Fields map[string]any `json:"fields"`
 }
@@ -718,6 +753,11 @@ type ChatConversationsChange struct {
 	Tags  []any   `json:"tags,omitempty"`
 	Group *string `json:"group,omitempty"`
 	Note  *string `json:"note,omitempty"`
+}
+type OpsRecordsChange struct {
+	Version int64          `json:"version"`
+	Fields  map[string]any `json:"fields,omitempty"`
+	Step    *string        `json:"step,omitempty"`
 }
 
 // </register>

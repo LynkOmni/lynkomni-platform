@@ -86,6 +86,9 @@
    "name": "LynkGate"
   },
   {
+   "name": "LynkOps"
+  },
+  {
    "name": "Storefront"
   },
   {
@@ -13925,6 +13928,669 @@
       }
      }
     ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/ops/apps": {
+   "get": {
+    "operationId": "ops_apps_list",
+    "tags": [
+     "LynkOps"
+    ],
+    "security": [
+     {
+      "key": [
+       "ops:apps.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "version": {
+              "type": "integer"
+             },
+             "tables": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "string"
+                },
+                "name": {
+                 "type": "string"
+                },
+                "can_write": {
+                 "type": "boolean"
+                },
+                "fields": {
+                 "type": "array"
+                },
+                "steps": {
+                 "type": "array"
+                }
+               },
+               "required": [
+                "id",
+                "name",
+                "can_write",
+                "fields",
+                "steps"
+               ]
+              }
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "version",
+             "tables"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/ops/apps/{record}": {
+   "get": {
+    "operationId": "ops_apps_get",
+    "tags": [
+     "LynkOps"
+    ],
+    "security": [
+     {
+      "key": [
+       "ops:apps.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "version": {
+           "type": "integer"
+          },
+          "tables": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "can_write": {
+              "type": "boolean"
+             },
+             "fields": {
+              "type": "array"
+             },
+             "steps": {
+              "type": "array"
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "can_write",
+             "fields",
+             "steps"
+            ]
+           }
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "version",
+          "tables"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/ops/records": {
+   "get": {
+    "operationId": "ops_records_list",
+    "tags": [
+     "LynkOps"
+    ],
+    "security": [
+     {
+      "key": [
+       "ops:records.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "app": {
+              "type": "string"
+             },
+             "table": {
+              "type": "string"
+             },
+             "number": {
+              "type": "integer"
+             },
+             "step": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "version": {
+              "type": "integer"
+             },
+             "fields": {
+              "type": "object"
+             },
+             "made_at": {
+              "type": "integer"
+             },
+             "changed_at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "app",
+             "table",
+             "number",
+             "step",
+             "version",
+             "fields",
+             "made_at",
+             "changed_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "operationId": "ops_records_make",
+    "tags": [
+     "LynkOps"
+    ],
+    "security": [
+     {
+      "key": [
+       "ops:records.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "app": {
+          "type": "string"
+         },
+         "table": {
+          "type": "string"
+         },
+         "fields": {
+          "type": "object"
+         }
+        },
+        "required": [
+         "app",
+         "table",
+         "fields"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/ops/records/{record}": {
+   "get": {
+    "operationId": "ops_records_get",
+    "tags": [
+     "LynkOps"
+    ],
+    "security": [
+     {
+      "key": [
+       "ops:records.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "app": {
+           "type": "string"
+          },
+          "table": {
+           "type": "string"
+          },
+          "number": {
+           "type": "integer"
+          },
+          "step": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "version": {
+           "type": "integer"
+          },
+          "fields": {
+           "type": "object"
+          },
+          "made_at": {
+           "type": "integer"
+          },
+          "changed_at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "app",
+          "table",
+          "number",
+          "step",
+          "version",
+          "fields",
+          "made_at",
+          "changed_at"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "ops_records_change",
+    "tags": [
+     "LynkOps"
+    ],
+    "security": [
+     {
+      "key": [
+       "ops:records.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "version": {
+          "type": "integer"
+         },
+         "fields": {
+          "type": "object"
+         },
+         "step": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "version"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
     "responses": {
      "200": {
       "description": "OK",

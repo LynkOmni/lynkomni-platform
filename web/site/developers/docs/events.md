@@ -26,6 +26,7 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | MessagePosted | chat:conversations.read | message_id |
 | MilestoneReached | projects:tasks.read | milestone_id |
 | NegativeStockFlagged | stock:stock.read | product_id |
+| OwnRecordChanged | ops:records.read | record_id |
 | PaymentStatusChanged | payments:payments.read | payment_id |
 | PayoutConfirmed | payments:payments.read | payout_id |
 | PayoutFailed | payments:payments.read | payout_id |

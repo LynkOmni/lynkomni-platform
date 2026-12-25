@@ -12,9 +12,13 @@ class Base(unittest.TestCase):
         self.p = Platform(); self.d = self.p.developers; self.d.gate = lambda *a: None; self.p.account.ways.step_up_valid = lambda *a, **k: True
         for m in ("m1", "m2"):
             self.p.register(m, "RW")
-            for fam in ("lynkinv", "lynkacc", "lynkcrm", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkpos", "lynkstock", "lynkqueue", "lynkattend", "lynksurvey", "lynkvote"): self.p.billing.set_plan(m, fam, "max")
+            for fam in ("lynkinv", "lynkacc", "lynkcrm", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkpos", "lynkstock", "lynkqueue", "lynkattend", "lynksurvey", "lynkvote", "lynkops"): self.p.billing.set_plan(m, fam, "max")
         self.p.billing.set_plan("dev", "lynkdev", "enterprise"); self.scopes = sorted(self.d.routes); self.app = self.d.create_app("dev", "Everything", self.scopes, now=T); self.n = 0
         self.d.allow("m1", self.app, self.scopes, "m1", now=T); self.key = self.d.new_key(self.app, "dev", "live", token="x", now=T)["key"]
+    def own_app(self, plan=None, m="m1"):
+        """A live own app like the one in a practice shop, made by one person and approved by another."""
+        plan = plan or {"tables": next(f for k, f in D.REG["practice"]["samples"]["shop"] if k == "ops.apps")["tables"]}; o = self.p.own_apps; [self.p.shared.set_role(m, w, r, "boss") for w, r in (("grace", "owner"), ("ana", "manager"))]
+        i = o.do(m, "ana", "make", {"name": "Sample repair desk", "plan": plan}, T)["app"]["id"]; [o.do(m, w, what, {"app": i}, T) for w, what in (("ana", "try_out"), ("ana", "send"), ("grace", "approve"))]; return i
     def ask(self, scope, method="GET", tail="", body=None, m="m1", key=None):
         self.n += 1; a, r = scope.split(":"); r = self.d.call(key or self.key, scope, m, method, f"/v1/{a}/{r.rsplit('.', 1)[0]}{tail}", body, f"k{self.n}" if method != "GET" else None, now=T + self.n); return r["status"], r["body"]
     def ok(self, *a, **k): s, b = self.ask(*a, **k); self.assertEqual(s, 200, b); return b
@@ -77,7 +81,7 @@ class Shape(Base):
         sid = t.p.hr.add("m1", "boss", "permanent", "2026-01-01", "x"); t.p.hr.set_entitlement("m1", sid, "annual", 40); t.ok("hr:leave.write", "POST", body={"staff": sid, "kind": "annual", "half_days": 2, "first_day": "2027-02-01", "last_day": "2027-02-01"}); t.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values('m1','RW','RWF')"); t.ok("checkout:paylinks.write", "POST", body={"kind": "pay_link", "amount_minor": 500})
         t.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values('m1','RW','RWF')"); t.p.business.take_username("m1", "cornershop", now=1_800_000_000)
         for scope in ("map:places.write", "map:areas.write", "check:codes.write", "trace:passes.write"): t.ok(scope, "POST", body=F["samples"][scope])
-        t.p.contact.of("m1").add_agent("ama", "Ama"); t.ok("chat:conversations.write", "POST", body=F["samples"]["chat:conversations.write"])
+        t.p.contact.of("m1").add_agent("ama", "Ama"); t.ok("chat:conversations.write", "POST", body=F["samples"]["chat:conversations.write"]); t.ok("ops:records.write", "POST", body={**F["samples"]["ops:records.write"], "app": t.own_app()})
         t.p.map_cloud.know("st1", "street", now=1_800_000_000); t.p.map_cloud.say_name("st1", "en", "Old Road", "official", "council", now=1_800_000_000)
         for scope, want in F["gives"].items():
             l = t.ok(scope)["records"]; t.assertTrue(l, scope)

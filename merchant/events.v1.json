@@ -1065,6 +1065,25 @@
     "state"
    ],
    "note": "A subscription waits for the buyer's instruction, is on or is stopped."
+  },
+  "OwnRecordChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "record_id",
+    "app_id",
+    "table",
+    "change",
+    "step"
+   ],
+   "note": "A record of a business's own app was added, changed, moved, removed or brought back. Never what is written in it, or by whom."
+  },
+  "OwnAppWentLive": {
+   "written_by": "cloud",
+   "payload": [
+    "app_id",
+    "version"
+   ],
+   "note": "A version of a business's own app went live, after it was tried and approved by someone who did not make it."
   }
  }
 }

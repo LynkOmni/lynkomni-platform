@@ -2,7 +2,7 @@
 the same answer from a practice place as from a real business. Pure rules, the same as ts/src/devfields.ts (shared cases:
 contract/vectors/developers.v1.json fields). Whole numbers only. A field or value is refused by name, and every wrong one is named at once."""
 import base64, datetime as dt, hashlib, re
-from core import developers as D, files as FL, map_rules as MR, tracking_pass as TP
+from core import developers as D, files as FL, map_rules as MR, studio as ST, tracking_pass as TP
 from core.books import ADDED_TAXES, round_div
 from core.money import FALLBACK_CURRENCY
 
@@ -82,10 +82,24 @@ def _talk(place, r, now):
     f = r["fields"]; told = any(x["kind"] == "chat.messages" and x["fields"].get("conversation") == r["id"] and x["fields"].get("kind") != "note" for x in place["records"]); state = f.get("state") or ("open" if told else "new"); at, t = r["at"] // 60, CHAT["targets"][f.get("priority") or "normal"]
     n = now // 60 - at; reply = None if told or state in ("solved", "closed") else "missed" if n > t else "paused" if state == "pending" else "at_risk" if n * 10000 >= t * CHAT["at_risk_bp"] else "running"
     return {"lang": f.get("lang") or "en", "state": state, "priority": f.get("priority") or "normal", "queue": "standard", "unanswered": 0 if told else 1, "opened_at": at * 60, "last_at": at * 60, "reply": reply, "reply_due_at": (at + t) * 60 if reply in ("running", "at_risk") else None}
+def own_apps(place):
+    """The own apps of a practice place, on the same engine as a real business's. A plan that is none is left out."""
+    x = ST.Studio(lambda kind, who: [{"id": r["id"], "name": r["id"]} for r in place["records"] if r["kind"] == {"customer": "crm.contacts", "invoice": "invoicing.invoices", "item": "pos.catalog", "project": "projects.projects"}[kind]])
+    for r in place["records"]:
+        f = r["fields"]; d = {"tables": f.get("tables")}
+        if r["kind"] == "ops.apps" and ST.shaped(d) and not ST.problems(d): x.apps.append({"id": r["id"], "name": str(f.get("name") or r["id"]), "icon": "", "versions": [{"n": 1, "state": "live", "def": d, "by": "", "approved": "", "tried": ""}]})
+        if r["kind"] == "hr.staff": x.people.append({"id": r["id"], "name": r["id"], "role": "staff", "teams": []})
+    count = {}
+    for r in place["records"]:
+        f = r["fields"]; t = r["kind"] == "ops.records" and x.at(f.get("app"), f.get("table"))
+        if t: k = (f["app"], t["id"]); count[k] = count.get(k, 0) + 1; v = dict(f["fields"]) if isinstance(f.get("fields"), dict) else {}; x.rows.append({"id": r["id"], "app": f["app"], "table": t["id"], "no": count[k], "by": ST.APP, "at": r["at"], "step": f.get("step") or (t["steps"][0]["id"] if t["steps"] else ""), "rev": len(r["history"]), "gone": False, "v": v, "revs": {k: 1 for k in v}})
+    return ST.as_app(x)
+def _own_app(place, r, now): x = own_apps(place); a = x.app(r["id"]); return ST.app_shown(x, a) if a else {}
+def _own_row(place, r, now): x = own_apps(place); y = ST.find(x.rows, r["id"]); return ST.row_shown(x, y) if y else {}
 _SV = D._read("service.v1.json")
 CHAT = {"targets": {k: v["first_reply"] for k, v in _SV["contact_centre"]["targets"].items()}, "at_risk_bp": _SV["sla"]["at_risk_bp"],
         "says": {"empty": "write something first", "placeholder": "a word in brackets is still open", "closed": "the conversation is closed: a new message from the customer opens a new one", "solve_first": "a conversation is solved before it is closed", "note": "say in a note why it moves to another group", "group": "nobody is in that group", "custom": "that status is not one of the business's own, or it does not go with away"}}
-WORKS = {"chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+WORKS = {"ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -121,6 +135,10 @@ def refused(place, scope, body, id_=None):
         if not body.get("step"): return 422, "step is needed"
         if was and TP.STEPS[was]["ends"]: return 422, TP.REG["says"]["after_end"]
         if (body.get("to") is not None) != (body["step"] == "handed_over"): return 422, TP.REG["says"]["line"]
+    if scope == "ops:records.write":
+        try: ST.app_writes(own_apps(place), body, id_)
+        except KeyError as e: return 404, e.args[0]
+        except ValueError as e: return 422, e.args[0]
     if scope == "chat:statuses.write": return (404, "there is no such record") if not r("hr.staff", body["person"]) else (422, CHAT["says"]["custom"]) if body.get("custom") is not None else None
     if scope in ("chat:messages.write", "chat:conversations.write"):
         talk = r("chat.conversations", id_ or body.get("conversation")); state = talk and _talk(place, talk, talk["at"])["state"]
@@ -148,8 +166,10 @@ MAP_SAYS = {"name": "a name has 1 to 80 characters", "points": "an area has 3 to
             "plan_places": "the plan holds no more places", "place": "a latitude goes to 90 degrees and a longitude to 180, in millionths of a degree", "changed": "it changed since you last read it"}
 
 
-def kept(scope, body):
-    """What a practice place keeps of a request: a file's mark, size and type, never the file; everything else as it was sent."""
+def kept(scope, body, was=None):
+    """What a practice place keeps of a request: a file's mark, size and type, never the file; an own app's record with the fields it had; everything
+    else as it was sent."""
+    if scope == "ops:records.write" and was: return {"step": body["step"]} if body.get("step") is not None else {"fields": {**was["fields"].get("fields", {}), **body["fields"]}}
     if scope != "documents:files.write": return body
     raw = base64.b64decode(body["data"]); return {**{k: v for k, v in body.items() if k != "data"}, "type": FL.sniff(raw), "size": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
 

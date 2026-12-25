@@ -155,9 +155,10 @@ def problems():
     out = []
     contract = json.load(open(max((os.path.join(_ROOT, "contract", f) for f in os.listdir(os.path.join(_ROOT, "contract")) if re.fullmatch(r"event-payloads\.v\d+\.json", f)),
                                   key=lambda p: int(re.search(r"v(\d+)\.json$", p).group(1))), encoding="utf-8"))["events"]
+    signals = json.load(open(os.path.join(_ROOT, "merchant", "events.v1.json"), encoding="utf-8"))["events"]      # what the cloud itself tells about a business, beside the contract
     for t, e in EVENTS.items():
-        if t not in contract: out.append(f"{t}: not in the contract")
-        elif e["record"] not in contract[t]["payload"]["properties"]: out.append(f"{t}: no {e['record']}")
+        if t not in contract and t not in signals: out.append(f"{t}: not in the contract")
+        elif e["record"] not in (contract[t]["payload"]["properties"] if t in contract else signals[t]["payload"]): out.append(f"{t}: no {e['record']}")
         if e["api"] not in APIS or e["scope"] not in APIS[e["api"]]["scopes"]: out.append(f"{t}: {e['api']}:{e['scope']} is no permission")
         if is_write(e["scope"]): out.append(f"{t}: a notice needs only a reading permission")
     if len(EVENTS) != len(REG["events"]): out.append("an event is listed twice")

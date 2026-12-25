@@ -33,6 +33,12 @@ class ChatConversationsMessages(TypedDict):
     by: str
     text: str
     at: int
+class OpsAppsTables(TypedDict):
+    id: str
+    name: str
+    can_write: bool
+    fields: list[Any]
+    steps: list[Any]
 class PosSales(TypedDict):
     id: str
     made_at: int
@@ -212,6 +218,21 @@ class ChatStatuses(TypedDict):
     custom: str | None
     load: int
     capacity: int
+class OpsApps(TypedDict):
+    id: str
+    name: str
+    version: int
+    tables: list[OpsAppsTables]
+class OpsRecords(TypedDict):
+    id: str
+    app: str
+    table: str
+    number: int
+    step: str | None
+    version: int
+    fields: dict[str, Any]
+    made_at: int
+    changed_at: int
 class InvoicingInvoicesNew(TypedDict):
     customer: str
     lines: list[InvoicingInvoicesLinesNew]
@@ -293,6 +314,10 @@ class ChatStatusesNew(TypedDict):
     person: str
     status: Literal["online", "away", "offline"]
     custom: NotRequired[str | None]
+class OpsRecordsNew(TypedDict):
+    app: str
+    table: str
+    fields: dict[str, Any]
 class CrmContactsChange(TypedDict):
     fields: dict[str, Any]
 class ProjectsTasksChange(TypedDict):
@@ -329,6 +354,10 @@ class ChatConversationsChange(TypedDict):
     tags: NotRequired[list[Any] | None]
     group: NotRequired[str | None]
     note: NotRequired[str | None]
+class OpsRecordsChange(TypedDict):
+    version: int
+    fields: NotRequired[dict[str, Any] | None]
+    step: NotRequired[str | None]
 
 G = TypeVar("G")
 class Page(TypedDict, Generic[G]):
@@ -700,6 +729,19 @@ class _Gate:
     lanes: _GateLanes
     passages: _GatePassages
     passes: _GatePasses
+class _OpsApps:
+    def list(self, **query: Any) -> Page[OpsApps]: ...
+    def each(self, **query: Any) -> Iterator[OpsApps]: ...
+    def get(self, id: str, **query: Any) -> OpsApps: ...
+class _OpsRecords:
+    def list(self, **query: Any) -> Page[OpsRecords]: ...
+    def each(self, **query: Any) -> Iterator[OpsRecords]: ...
+    def get(self, id: str, **query: Any) -> OpsRecords: ...
+    def make(self, fields: OpsRecordsNew, repeat_key: str | None = None) -> OpsRecords: ...
+    def change(self, id: str, fields: OpsRecordsChange, repeat_key: str | None = None) -> OpsRecords: ...
+class _Ops:
+    apps: _OpsApps
+    records: _OpsRecords
 class _StorefrontListings:
     def list(self, **query: Any) -> Page[dict[str, Any]]: ...
     def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
@@ -1075,6 +1117,7 @@ class LynkOmni:
     sentry: _Sentry
     cctv: _Cctv
     gate: _Gate
+    ops: _Ops
     storefront: _Storefront
     identity: _Identity
     usernames: _Usernames

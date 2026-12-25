@@ -1,7 +1,9 @@
 // Own apps and spaces (build section 11): a repair shop and a school trip, with every figure worked by hand beside it.
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { LiveStudio, stNames, stProblems, stValueBad, type StDef, type StField, type StTable, type StRole } from "../src/studiolive.js";
+import { LiveFlow, type FwStep } from "../src/flowlive.js";
+import { stFlowDoor } from "../src/studioflow.js";
+import { LiveStudio, stNames, stProblems, stShaped, stValueBad, type StDef, type StField, type StTable, type StRole } from "../src/studiolive.js";
 
 const all = { owner: "all", manager: "all", accountant: "all", staff: "all" } as const, R: StRole[] = ["owner", "manager", "staff"];
 const T = (id: string, fields: StField[], x: Partial<StTable> = {}): StTable => ({ id, name: id, fields, steps: [], see: { ...all }, edit: [...R], ...x });
@@ -91,4 +93,12 @@ test("a space gathers, it never gives: each person sees only what their role may
   assert.equal(why(X.saveSpace("lin", base)), "role"); assert.equal(why(X.saveSpace("ana", { ...base, items: [] })), "empty"); assert.equal(why(X.saveSpace("ana", { ...base, teams: [], people: [] })), "roles"); const s = X.saveSpace("ana", base); assert.ok(s.ok); assert.equal(why(X.saveSpace("ana", base)), "double");
   assert.deepEqual([X.mySpaces("ana")[0]?.items.length, X.mySpaces("lin")[0]?.items.length, X.mySpaces("kofi")[0]?.items.length, X.mySpaces("sam").length], [3, 2, 3, 0]); const d = repair(); for (const t of d.tables) { t.see.staff = "none"; t.edit = ["owner", "manager"]; } d.tables[0]!.steps[0]!.who = ["owner", "manager"]; X.edit(app, "ana", d); go(X, app); assert.deepEqual(X.mySpaces("lin")[0]!.items, [{ kind: "service", id: "lynkpos" }]);
   assert.ok(X.saveSpace("ana", { ...base, id: s.ok ? s.space.id : "", items: [{ kind: "service", id: "lynkacc" }] }).ok); assert.equal(X.mySpaces("lin").length, 0); assert.equal(why(X.dropSpace("lin", "x")), "role");
+});
+test("a plan from outside is asked what it is before it is read", () => { assert.ok(stShaped(repair())); for (const f of [(d: StDef) => { (d.tables[0] as unknown as Record<string, unknown>)["run"] = 1; }, (d: StDef) => { (d.tables[0]!.fields[0] as unknown as Record<string, unknown>)["min"] = "1"; }, (d: StDef) => { delete (d.tables[0]!.see as Partial<StTable["see"]>).staff; }, (d: StDef) => { (d.tables as unknown[]).push(null); }]) { const d = repair(); f(d); assert.equal(stShaped(d), false); assert.equal(LiveStudio.readPlan(JSON.stringify({ name: "x", tables: d.tables })), null); } });
+test("LynkFlow: a job that reaches the check gets its fixer once, as the person, and no automation ever says the yes", () => {
+  const { X, app } = shop(), F = new LiveFlow(), B = "shop"; F.now = () => 0; for (const [id, role] of [["grace", "owner"], ["ana", "manager"], ["lin", "staff"]] as const) F.addPerson({ id, name: id, role, business: B });
+  F.addDoor(stFlowDoor(B, X, (e) => F.emit(e))); const live = (who: string, name: string, steps: FwStep[], runAs?: string): void => { const c = F.create(who, { name, trigger: "flow_event", steps, ...(runAs ? { runAs } : {}) }); assert.ok(c.ok, JSON.stringify(c)); F.simulate(who, c.id!, [{ id: "t", kind: "flow_event", business: B, record: "none", data: { kind: "x" } }]); assert.ok(F.submit(who, c.id!).ok); assert.ok(F.approve("grace", c.id!).ok); assert.ok(F.publish("grace", c.id!).ok); };
+  live("ana", "Give it to Lin", [{ kind: "condition", field: "kind", op: "eq", value: `${app}.jobs.moved` }, { kind: "condition", field: "step", op: "eq", value: "check" }, { kind: "update_field", field: "fixed_by", value: "lin" }]); live("ana", "Say yes", [{ kind: "condition", field: "kind", op: "eq", value: `${app}.jobs.moved` }, { kind: "update_field", field: "step", value: "done" }]);
+  const j = add(X, app, "jobs", "ana", { what: "Pump", hours: 10 }); assert.equal(X.rows[0]!.v["fixed_by"] ?? null, null); assert.ok(X.move(j, "ana", "check").ok); assert.equal(X.rows[0]!.v["fixed_by"], "lin"); assert.equal(X.rows[0]!.step, "check"); assert.equal(F.dead.length, 1); assert.equal(F.dead[0]!.why, "rights"); assert.equal(X.notes.filter((n) => n.field === "fixed_by").length, 1);
+  assert.deepEqual(Object.keys(F.doors[0]!.read(j)!).filter((k) => ["rate", "labour", "total"].includes(k)), []); assert.deepEqual(F.doors[0]!.list(`${app}/jobs/check`, ""), [j]);
 });

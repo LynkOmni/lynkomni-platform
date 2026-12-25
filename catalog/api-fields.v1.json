@@ -23,7 +23,9 @@
   "trace:passes.read": {"id": "text", "goods": "text", "state": "text", "check": "text", "why": "list", "lines": "whole", "holder": "text?", "known": "list", "record": "object", "changed_at": "time"},
   "chat:conversations.read": {"id": "text", "channel": "text", "lang": "text", "state": "text", "priority": "text", "tags": "list", "queue": "text", "customer": "text", "with_person": "yesno", "unanswered": "whole", "opened_at": "time", "last_at": "time", "reply": "text?", "reply_due_at": "time?", "messages": "list?"},
   "chat:queues.read": {"id": "text", "name": "text", "waiting": "whole", "offered": "whole", "longest_minutes": "whole", "at_risk": "whole", "missed": "whole"},
-  "chat:statuses.read": {"id": "text", "status": "text", "custom": "text?", "load": "whole", "capacity": "whole"}
+  "chat:statuses.read": {"id": "text", "status": "text", "custom": "text?", "load": "whole", "capacity": "whole"},
+  "ops:apps.read": {"id": "text", "name": "text", "version": "whole", "tables": "list"},
+  "ops:records.read": {"id": "text", "app": "text", "table": "text", "number": "whole", "step": "text?", "version": "whole", "fields": "object", "made_at": "time", "changed_at": "time"}
  },
  "takes": {
   "invoicing:invoices.write": {"customer": "text", "lines": "list", "due_days": "whole?", "taxes": "list?"},
@@ -41,7 +43,8 @@
   "trace:passes.write": {"pieces": "whole?", "weight_g": "whole?", "cold_low_tenths": "whole?", "cold_high_tenths": "whole?", "record": "object?"},
   "chat:conversations.write": {"channel": "text", "customer": "text", "text": "text", "lang": "text?", "subject": "text?", "priority": "text?", "ref": "text?"},
   "chat:messages.write": {"conversation": "text", "text": "text", "kind": "text?"},
-  "chat:statuses.write": {"person": "text", "status": "text", "custom": "text?"}
+  "chat:statuses.write": {"person": "text", "status": "text", "custom": "text?"},
+  "ops:records.write": {"app": "text", "table": "text", "fields": "object"}
  },
  "changes": {
   "crm:contacts.write": {"fields": "object"},
@@ -52,7 +55,8 @@
   "check:codes.write": {"state": "text"},
   "trace:passes.write": {"step": "text?", "at": "text?", "country": "text?", "place": "text?", "to": "text?", "epcis": "object?"},
   "projects:projects.write": {"calendar": "text"},
-  "chat:conversations.write": {"state": "text?", "tags": "list?", "group": "text?", "note": "text?"}
+  "chat:conversations.write": {"state": "text?", "tags": "list?", "group": "text?", "note": "text?"},
+  "ops:records.write": {"version": "whole", "fields": "object?", "step": "text?"}
  },
  "answers": {
   "invoicing:credit_notes.write": {"id": "text", "invoice": "text", "owed_minor": "money"},
@@ -109,7 +113,9 @@
   "chat:conversations.write": {"channel": "chat", "customer": "sample-4", "text": "Where is my order?"},
   "chat:conversations.write change": {"state": "pending", "tags": ["delivery"]},
   "chat:messages.write": {"conversation": "sample-10", "text": "Your order leaves today."},
-  "chat:statuses.write": {"person": "sample-9", "status": "away"}
+  "chat:statuses.write": {"person": "sample-9", "status": "away"},
+  "ops:records.write": {"app": "sample-11", "table": "jobs", "fields": {"what": "Water pump", "hours": 25}},
+  "ops:records.write change": {"version": 1, "step": "check"}
  },
  "inside": {
   "invoicing:invoices.write taxes": {"kind": "text", "rate_bp": "whole"},
@@ -119,7 +125,8 @@
   "accounting:journal.draft lines": {"account": "text", "debit_minor": "money", "credit_minor": "money"},
   "map:areas.write points": {"latitude_udeg": "whole", "longitude_udeg": "whole"},
   "map:areas.read points": {"latitude_udeg": "whole", "longitude_udeg": "whole"},
-  "chat:conversations.read messages": {"id": "text", "by": "text", "text": "text", "at": "time"}
+  "chat:conversations.read messages": {"id": "text", "by": "text", "text": "text", "at": "time"},
+  "ops:apps.read tables": {"id": "text", "name": "text", "can_write": "yesno", "fields": "list", "steps": "list"}
  },
  "unusual": {"times": 5, "least": 1000, "days": 7, "refused_percent": 50, "refused_least": 200, "note": "A key that asks at least 5 times as much as its usual day, or is refused more than half the time, is pointed out once a day to the developer and, for a live key, to the business. Never an accusation, and nothing stops by itself. Placeholders until tested at scale."}
 }

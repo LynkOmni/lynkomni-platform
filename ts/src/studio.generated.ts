@@ -98,5 +98,31 @@ export const STUDIO = {
   "moved",
   "removed",
   "restored"
- ]
+ ],
+ "outside": {
+  "note": "An outside app has the rights of a member of staff: it never sees a table or a field staff may not see, sees only its own records where staff see only their own, writes only where staff may, and never passes a step that waits for a person's yes. It changes a record only as it stands now.",
+  "role": "staff",
+  "says": {
+   "needed": "is needed",
+   "text": "is a text that is too long or has several lines",
+   "number": "is not a whole number",
+   "low": "is below the least allowed",
+   "high": "is above the most allowed",
+   "date": "is not a day such as 2027-01-31",
+   "yes_no": "is not true or false",
+   "choice": "is not one of its choices",
+   "link": "points to nothing that can be seen here",
+   "worked_out": "is worked out, never written",
+   "double": "is already on another record",
+   "unknown": "is not known here",
+   "role": "staff may not do this here, so an app may not either",
+   "locked": "the record is closed",
+   "step": "the record cannot go to that step",
+   "person": "this step waits for a person",
+   "changed": "it changed since you last read it",
+   "one": "send fields or a step, one at a time",
+   "limit": "there is no room for more records",
+   "missing": "there is no such record"
+  }
+ }
 } as const;

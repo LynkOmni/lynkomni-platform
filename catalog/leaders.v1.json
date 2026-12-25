@@ -3536,9 +3536,9 @@
     {
      "id": "low_code",
      "leader": "Low-code app builder (Zoho Creator, Odoo Studio)",
-     "lynkomni": "Own apps without code: tables, checked fields, exact formulas and totals, steps with approval by someone else, versions tried on every record before they go live",
+     "lynkomni": "Own apps without code: tables, checked fields, exact formulas and totals, steps with approval by someone else, versions tried on every record before they go live; the same in the cloud and through the API, and a change starts a LynkFlow automation",
      "built": true,
-     "where": "ts/src/studiolive.ts; ts/src/studioview.ts ow_use, ow_build; catalog/studio.v1.json"
+     "where": "ts/src/studiolive.ts; ts/src/studioview.ts ow_use, ow_build; ts/src/studioflow.ts; core/studio.py; services/studio.py; catalog/studio.v1.json"
     },
     {
      "id": "marketplace_apps",

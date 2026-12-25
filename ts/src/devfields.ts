@@ -2,6 +2,8 @@
  *  contract/vectors/developers.v1.json fields; python3 tools/developers_vectors.py). One check for real and practice, whole numbers only. */
 import { DEVELOPERS } from "./developers.generated.js";
 import { shaHex, sha256 } from "./sha256.js";
+import { ST_APP, stAppShown, stAppWrites, stAsApp, stRowShown } from "./studioapi.js";
+import { LiveStudio, stProblems, stShaped, type StVal } from "./studiolive.js";
 import type { DevFields, DevPlace, DevRecord } from "./devplaces.js";
 
 type Dict = Record<string, Record<string, string>>;
@@ -46,7 +48,18 @@ function rfxTalk(p: DevPlace, r: DevRecord, now: number): DevFields {
   const reply = told || state === "solved" || state === "closed" ? null : n > t ? "missed" : state === "pending" ? "paused" : n * 10000 >= t * RFX.chat.at_risk_bp ? "at_risk" : "running";
   return { lang: f["lang"] || "en", state, priority: pri, queue: "standard", unanswered: told ? 0 : 1, opened_at: at * 60, last_at: at * 60, reply, reply_due_at: reply === "running" || reply === "at_risk" ? (at + t) * 60 : null };
 }
+/** The own apps of a practice place, on the same engine as a real business's. A plan that is none is left out. */
+function rfxOwnApps(p: DevPlace): LiveStudio {
+  const kinds: Record<string, string> = { customer: "crm.contacts", invoice: "invoicing.invoices", item: "pos.catalog", project: "projects.projects" }, x = new LiveStudio({ list: (k) => p.records.filter((r) => r.kind === kinds[k]).map((r) => ({ id: r.id, name: r.id })) }), count = new Map<string, number>();
+  for (const r of p.records) { const def = { tables: r.fields["tables"] }; if (r.kind === "ops.apps" && stShaped(def) && !stProblems(def).length) x.apps.push({ id: r.id, name: String(r.fields["name"] || r.id), icon: "", versions: [{ n: 1, state: "live", def, by: "", approved: "", tried: "" }] }); if (r.kind === "hr.staff") x.people.push({ id: r.id, name: r.id, role: "staff", teams: [] }); }
+  for (const r of p.records) {
+    const f = r.fields, a = r.kind === "ops.records" ? x.app(f["app"] as string) : undefined, t = a?.versions[0]!.def.tables.find((y) => y.id === f["table"]); if (!a || !t) continue; const k = `${a.id} ${t.id}`, n = (count.get(k) ?? 0) + 1, w = f["fields"], v = (w && typeof w === "object" && !Array.isArray(w) ? { ...w } : {}) as Record<string, StVal>; count.set(k, n);
+    x.rows.push({ id: r.id, app: a.id, table: t.id, no: n, by: ST_APP, at: r.at, step: (f["step"] as string) || t.steps[0]?.id || "", rev: r.history.length, gone: false, v, revs: Object.fromEntries(Object.keys(v).map((y) => [y, 1])) });
+  }
+  return stAsApp(x);
+}
 const RFX_WORKS: Record<string, (p: DevPlace, r: DevRecord, now: number) => DevFields> = {
+  "ops.apps": (p, r) => { const x = rfxOwnApps(p), a = x.app(r.id); return a ? stAppShown(x, a) : {}; }, "ops.records": (p, r) => { const x = rfxOwnApps(p), y = x.rows.find((z) => z.id === r.id); return y ? stRowShown(x, y) : {}; },
   "chat.conversations": rfxTalk, "trace.passes": (_, r) => ({ goods: `https://shop.lynkomni.com/track/practice-${r.id}`, state: r.fields["step"] || "created", check: "passed", lines: r.history.length, holder: "@practice" }),
   "check.codes": (_, r) => ({ issuer: "@practice", state: r.fields["state"] || "valid" }), "map.places": (_, r) => ({ version: r.history.length }), "map.areas": (_, r) => ({ state: r.fields["state"] || "on", version: r.history.length, currency: r.fields["currency"] ?? null }),
   "invoicing.invoices": rfxInvoice, "documents.files": () => ({ version: 1 }), "stock.stock": (_, r) => ({ below_nothing: rfxInt(r.fields["quantity_thousandths"]) < 0 }), "projects.projects": (_, r) => ({ method: r.fields["method"] || "list" }), "pos.catalog": (_, r) => ({ unit: r.fields["unit"] || "each", tracks_stock: r.fields["tracks_stock"] ?? true }),
@@ -99,6 +112,7 @@ export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: stri
     if (!id) { const g = (k: string): number | null => (body[k] ?? null) as number | null, lo = g("cold_low_tenths"), hi = g("cold_high_tenths"), most = (n: number | null, m: number): boolean => n === null || (n >= 1 && n <= m); if (!most(g("pieces"), 1_000_000) || !most(g("weight_g"), 1_000_000_000) || (lo === null) !== (hi === null) || (lo !== null && hi !== null && (lo < -2000 || hi > 2000 || lo > hi))) return no(422, says["shape"]!); }
     else { if (!step) return no(422, "step is needed"); const was = find("trace.passes", id)?.fields["step"] as string | undefined; if (was && RFX.pass_ends.includes(was)) return no(422, says["after_end"]!); if (given("to") !== (step === "handed_over")) return no(422, says["line"]!); }
   }
+  if (scope === "ops:records.write") { const r = stAppWrites(rfxOwnApps(p), body, id); return r.ok ? null : no(r.status, r.why); }
   if (scope === "chat:statuses.write") return !find("hr.staff", body["person"]) ? no(404, "there is no such record") : (body["custom"] ?? null) !== null ? no(422, RFX.chat.says["custom"]!) : null;
   if (scope === "chat:messages.write" || scope === "chat:conversations.write") {
     const talk = find("chat.conversations", id ?? body["conversation"]), state = talk && rfxTalk(p, talk, talk.at)["state"], told = scope === "chat:messages.write", w = (k: string): string => String(body[k] ?? "").trim(); if (told && !talk) return no(404, "there is no such record");
@@ -111,8 +125,8 @@ export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: stri
 }
 /** An answer's plain reason with what is wrong in it: the named fields, or the service's own words. The same sentence as the cloud's. */
 export function devReason(m: string, e: { code: string; message?: string; fields?: readonly string[] }): string { return e.fields?.length ? `${m} ${e.fields.join("; ")}.` : e.code === "refused" && e.message ? `${e.message[0]!.toUpperCase()}${e.message.slice(1)}.` : m; }
-/** What a practice place keeps: a file's mark, size and type, never the file. */
-export function devKept(scope: string, body: DevFields): DevFields { if (scope !== "documents:files.write") return body; const { data, ...rest } = body, b = rfxBytes(data)!; return { ...rest, type: rfxType(b), size: b.length, sha256: shaHex(sha256(b)) }; }
+/** What a practice place keeps: a file's mark, size and type, never the file; an own app's record with the fields it had. */
+export function devKept(scope: string, body: DevFields, was?: DevRecord): DevFields { if (scope === "ops:records.write" && was) return (body["step"] ?? null) !== null ? { step: body["step"] } : { fields: { ...(was.fields["fields"] as object), ...(body["fields"] as object) } }; if (scope !== "documents:files.write") return body; const { data, ...rest } = body, b = rfxBytes(data)!; return { ...rest, type: rfxType(b), size: b.length, sha256: shaHex(sha256(b)) }; }
 /** What a request that made or changed something gets back. */
 export function devReply(p: DevPlace, scope: string, r: DevRecord, now: number): DevFields | null {
   const want = rfxOwn(RFX.answers, scope), x = devLike(p, r, now); if (!want) return x; if (scope === "projects:projects.write") { const first = r.history.length === 1; return { ...x, added: first ? null : [...String(r.fields["calendar"]).matchAll(/BEGIN:V(?:TODO|EVENT)/g)].length, already: first ? null : 0, unused: first ? null : 0 }; }

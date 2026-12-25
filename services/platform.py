@@ -138,6 +138,8 @@ class Platform(_Base):
         from services.contact_centre import ContactCentre, register as register_contact_11
         s.contact = ContactCentre(s)                          # LynkChat's contact centre: queues, people, reply times (build section 11)
         register_contact_11(s.flow, s)
+        from services.studio import OwnApps
+        s.own_apps = OwnApps(s)                               # own apps and spaces of LynkOps and LynkSuite (build section 11)
         from services.track_automations import register as register_tracking_7
         register_tracking_7(s.flow, s)                        # the tracking automations of build section 7 (blueprint 72.4)
         from services.checkout import Checkout

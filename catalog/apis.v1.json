@@ -467,10 +467,14 @@
    "id": "ops",
    "family": "lynkops",
    "name": "LynkOps",
-   "can": "Follows the APIs of LynkAcc, LynkInv, LynkCRM and LynkStat",
+   "can": "The business's own apps: their tables, records and steps, webhooks on record changes; its other parts follow the APIs of LynkAcc, LynkInv, LynkCRM and LynkStat",
    "usage": "as_members",
    "build_section": 4,
-   "scopes": [],
+   "scopes": [
+    "apps.read",
+    "records.read",
+    "records.write"
+   ],
    "own_account": true
   },
   {

@@ -71,6 +71,13 @@ export const stPrint = (d: StDef): string => { const flat = (x: unknown): unknow
 const stCalc = (f: StField): boolean => f.kind === "formula" || f.kind === "rollup";
 const stPlaces = (f: StField): number => (f.kind === "money" || f.money ? 0 : f.places ?? 0);
 
+/** Is this a plan at all: the right parts, each of the right kind, and nothing else beside them? A plan from outside is asked this first. */
+export function stShaped(d: unknown): d is StDef {
+  type Fit = (v: unknown) => boolean; const text: Fit = (v) => typeof v === "string", yes: Fit = (v) => typeof v === "boolean", whole: Fit = (v) => Number.isSafeInteger(v), list: Fit = (v) => Array.isArray(v) && v.every(text);
+  const of = (want: Record<string, Fit>, must: readonly string[]): Fit => (v) => !!v && typeof v === "object" && !Array.isArray(v) && must.every((k) => k in v) && Object.entries(v).every(([k, x]) => Object.hasOwn(want, k) && want[k]!(x)), each = (f: Fit): Fit => (v) => Array.isArray(v) && v.length <= 200 && v.every(f);
+  const field = of({ id: text, name: text, kind: text, required: yes, unique: yes, hidden: list, places: whole, min: whole, max: whole, choices: list, to: text, expr: text, money: yes, from: text, via: text, sum: text }, ["id", "name", "kind"]), step = of({ id: text, name: text, to: list, who: list, approve: yes, needs: list }, ["id", "name", "to", "who"]);
+  const see = of(Object.fromEntries(STU.roles.map((r) => [r, text])), STU.roles), T = { id: text, name: text, fields: each(field), steps: each(step), see, edit: list }; return of({ tables: each(of(T, Object.keys(T))) }, ["tables"])(d);
+}
 /** Everything wrong with an app's plan, each with its place. */
 export function stProblems(d: StDef): StBad[] {
   const bad: StBad[] = [], add = (table: string, field: string, why: string): void => { bad.push({ table, field, why }); }, T = d.tables, doubles = (l: readonly string[]): string[] => l.filter((x, i) => l.indexOf(x) !== i);
@@ -105,7 +112,7 @@ export function stValueBad(f: StField, v: StVal): string {
   switch (f.kind) {
     case "text": return typeof v === "string" && stLen(v) <= STL.text && !/[\r\n]/.test(v) ? "" : "text"; case "long": return typeof v === "string" && stLen(v) <= STL.long ? "" : "text";
     case "number": case "money": return !whole(v) ? "number" : f.min !== undefined && v < f.min ? "low" : f.max !== undefined && v > f.max ? "high" : "";
-    case "date": return stDayNo(v) !== null ? "" : "date"; case "yes_no": return typeof v === "boolean" ? "" : "yes_no"; case "choice": return typeof v === "string" && f.choices!.includes(v) ? "" : "choice";
+    case "date": return stDayNo(v) !== null ? "" : "date"; case "yes_no": return typeof v === "boolean" ? "" : "yes_no"; case "choice": return typeof v === "string" && (f.choices ?? []).includes(v) ? "" : "choice";
     case "person": case "link": return typeof v === "string" ? "" : "link"; default: return "worked_out";
   }
 }
@@ -153,19 +160,25 @@ export class LiveStudio {
   /** The plan alone, without a record, a name or a person: for another business, or to keep. */
   plan(id: string): string { const a = this.app(id), v = a && (this.live(a) ?? this.draft(a)); return v ? JSON.stringify({ name: a.name, icon: a.icon, tables: v.def.tables }) : ""; }
   static readPlan(text: string): { name: string; icon: string; def: StDef } | null {
-    try { const x = JSON.parse(text) as { name?: unknown; icon?: unknown; tables?: unknown }; if (text.length > 500_000 || typeof x.name !== "string" || !Array.isArray(x.tables)) return null; const def = { tables: x.tables as StTable[] }; return stProblems(def).length ? null : { name: x.name, icon: typeof x.icon === "string" ? x.icon : "", def }; } catch { return null; }
+    try { const x = JSON.parse(text) as { name?: unknown; icon?: unknown; tables?: unknown }; if (text.length > 500_000 || typeof x.name !== "string") return null; const def = { tables: x.tables }; return !stShaped(def) || stProblems(def).length ? null : { name: x.name, icon: typeof x.icon === "string" ? x.icon : "", def }; } catch { return null; }
   }
 
   // ---- using it
   private at(app: string, table: string): StTable | undefined { const a = this.app(app); return a && this.live(a)?.def.tables.find((t) => t.id === table); }
   tableOf(r: StRow): StTable | undefined { return this.at(r.app, r.table); }
-  private sees(t: StTable, r: StRow, who: string): boolean { const p = this.person(who); return !!p && (p.role === "owner" || t.see[p.role] === "all" || (t.see[p.role] === "own" && (r.by === who || t.fields.some((f) => f.kind === "person" && r.v[f.id] === who)))); }
+  sees(t: StTable, r: StRow, who: string): boolean { const p = this.person(who); return !!p && (p.role === "owner" || t.see[p.role] === "all" || (t.see[p.role] === "own" && (r.by === who || t.fields.some((f) => f.kind === "person" && r.v[f.id] === who)))); }
   private edits(t: StTable, who: string): boolean { return t.edit.includes(this.person(who)?.role ?? ("" as StRole)); }
   shownFields(t: StTable, who: string): StField[] { const role = this.person(who)?.role; return t.fields.filter((f) => role && !(f.hidden ?? []).includes(role)); }
   private rowsOf(app: string, table: string): StRow[] { return this.rows.filter((r) => r.app === app && r.table === table && !r.gone); }
+  /** Which records point to which through a link field, kept until the next change, so a total over many thousand records stays quick. */
+  private links = new Map<string, Map<string, StRow[]>>(); private linked = "";
+  private pointing(app: string, table: string, via: string): Map<string, StRow[]> {
+    const mark = `${this.notes.length}:${this.rows.length}:${this.apps.length}`; if (mark !== this.linked) { this.links.clear(); this.linked = mark; } const k = `${app} ${table} ${via}`; let m = this.links.get(k);
+    if (!m) { m = new Map(); for (const x of this.rowsOf(app, table)) { const to = x.v[via]; if (typeof to === "string" && to) { const l = m.get(to); if (l) l.push(x); else m.set(to, [x]); } } this.links.set(k, m); } return m;
+  }
   /** A field's value; a worked-out one is worked out now, exactly, and rounded once. */
   value(r: StRow, f: StField): StVal {
-    if (f.kind === "rollup") { const l = this.rowsOf(r.app, f.from!).filter((x) => x.v[f.via!] === r.id); if (!f.sum) return l.length; const g = this.at(r.app, f.from!)?.fields.find((x) => x.id === f.sum); if (!g) return null; let n = 0n; for (const x of l) { const v = this.value(x, g); if (typeof v === "number") n += BigInt(v); } return n <= 9007199254740991n && n >= -9007199254740991n ? Number(n) : null; }
+    if (f.kind === "rollup") { const l = this.pointing(r.app, f.from!, f.via!).get(r.id) ?? []; if (!f.sum) return l.length; const g = this.at(r.app, f.from!)?.fields.find((x) => x.id === f.sum); if (!g) return null; let n = 0n; for (const x of l) { const v = this.value(x, g); if (typeof v === "number") n += BigInt(v); } return n <= 9007199254740991n && n >= -9007199254740991n ? Number(n) : null; }
     if (f.kind !== "formula") return r.v[f.id] ?? null; const t = this.tableOf(r)!, get = (id: string): StField => t.fields.find((x) => x.id === id)!;
     const v = stRun(stTokens(f.expr!)!, (id) => { const g = get(id), x = this.value(r, g); return typeof x === "number" ? stQ(BigInt(x), 10n ** BigInt(this.isMoney(r.app, g) ? this.digits : this.placesOf(r.app, g))) : null; }, (id) => stDayNo(this.value(r, get(id))));
     if (typeof v === "string") return null; const n = stRound(stQ(v.n * 10n ** BigInt(f.money ? this.digits : stPlaces(f)), v.d)); return n <= 9007199254740991n && n >= -9007199254740991n ? Number(n) : null;
@@ -210,7 +223,7 @@ export class LiveStudio {
   /** One of the two is chosen by someone who made neither change. */
   settle(id: number, who: string, take: "mine" | "theirs"): StDone {
     const c = this.clashes.find((x) => x.id === id && !x.settled), r = c && this.rows.find((x) => x.id === c.row); if (!c || !r) return stNo("unknown"); if (!this.builds(who)) return stNo("role"); const last = [...this.notes].reverse().find((n) => n.row === r.id && n.field === c.field); if (c.by === who || last?.who === who) return stNo("own");
-    if (take === "mine") { const t = this.tableOf(r), f = t?.fields.find((x) => x.id === c.field); if (!f || stValueBad(f, c.mine)) return stNo("changed"); r.rev++; this.said(r, who, "changed", c.field, r.v[c.field] ?? null, c.mine); r.v[c.field] = c.mine; r.revs[c.field] = r.rev; } c.settled = who; return { ok: true };
+    if (take === "mine") { const t = this.tableOf(r), f = t?.fields.find((x) => x.id === c.field); if (!f || stValueBad(f, c.mine)) return stNo("changed"); r.rev++; this.said(r, who, "changed", c.field, r.v[c.field] ?? null, c.mine); r.v[c.field] = c.mine; r.revs[c.field] = r.rev; this.said(r, who, "changed"); } c.settled = who; return { ok: true };
   }
   move(id: string, who: string, to: string): StDone {
     const x = this.reach(id, who); if (!x) return stNo("unknown"); const { r, t } = x, s = t.steps.find((y) => y.id === r.step); if (r.gone) return stNo("gone"); if (!s?.to.includes(to)) return stNo("step"); const p = this.person(who)!; if (!s.who.includes(p.role)) return stNo("role"); if (s.approve && r.by === who) return stNo("own");

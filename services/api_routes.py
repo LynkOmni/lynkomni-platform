@@ -261,6 +261,10 @@ def register(p):
     writes("chat:conversations.write", begin, lambda m, i, b: chat.shown(m, said(chat.move, m, i, APP, b.get("state"), b.get("tags"), b.get("group"), b.get("note"))))
     writes("chat:statuses.write", lambda m, b: said(chat.status, m, b["person"], b["status"], b.get("custom")))
 
+    # ---- a business's own apps: their plans and records, with the rights of a member of staff
+    own_apps = p.own_apps
+    reads("ops:apps.read", lambda m, q: own_apps.apps(m)); reads("ops:records.read", lambda m, q: own_apps.records(m, q.get("app"), q.get("table"), q.get("step"))); writes("ops:records.write", own_apps.write, lambda m, i, b: own_apps.write(m, b, i))
+
     # ---- LynkCheck: the results a business may act on, each with its reasons, never as an accusation
     reads("check:checks.read", lambda m, q: [{"id": x["record"], "service": x["service"], "kind": x["kind"], "result": x["check"]["result"] if isinstance(x["check"], dict) else x["check"], "reasons": x["reasons"]} for x in p.checks.please_check(m)])
     def sealed(fn, *a):
