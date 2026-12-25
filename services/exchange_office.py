@@ -79,11 +79,14 @@ class ExchangeOffice:
             return {"state": "no_price", "reason": q.get("reason")}
         part = X.part_bps(s._tier_bps(m), BL.EXCHANGE_LEVELS, s.volume_30d(m))
         price = X.quote(amount, q["rate"][0], q["rate"][1], part)
+        above = X.above_mid_bps(amount, price["to_amount"], *q["mid"])      # refuses an amount so small that nothing would arrive
+        if not price["to_amount"]:
+            raise ValueError("nothing would arrive for this amount")
         qid = uuid7()
         s.quotes.put(qid, {"merchant": m, "kind": kind, "from": from_currency, "to": to_currency, "amount": amount, "rate": q["rate"], "part_bps": part,
                            **price, "until": s.now() + q["seconds"], "practice": bool(practice or q.get("practice")), "for_id": for_id})
         return {"state": "quoted", "quote_id": qid, "amount": amount, "currency": from_currency, "to_amount": price["to_amount"], "to_currency": to_currency,
-                "part": price["part"], "part_bps": part, "seconds": q["seconds"], "above_mid_bps": X.above_mid_bps(amount, price["to_amount"], *q["mid"]),
+                "part": price["part"], "part_bps": part, "seconds": q["seconds"], "above_mid_bps": above,
                 "practice": bool(practice or q.get("practice"))}
 
     def set_approval(s, m, over_minor):
