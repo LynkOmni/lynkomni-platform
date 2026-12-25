@@ -62,11 +62,11 @@ export interface MedListenRun { p: string; by: string; from: number; lines: MedL
 export class LiveListening {
   readonly runs = new Map<string, MedListenRun>();
   constructor(private readonly med: LiveMed, private readonly now: () => number) {}
-  start(id: string, by: string, p: string, said_yes: boolean): MedR { if (!this.med.can(by, "note")) return mjNo("role"); if (!said_yes) return mjNo("needs_a_yes"); if (this.runs.has(id)) return mjNo("id_taken"); this.runs.set(id, { p, by, from: this.now(), lines: [], state: "on", signed: null }); return { ok: true }; }
+  start(id: string, by: string, p: string, said_yes: boolean): MedR { if (!this.med.can(by, "note")) return mjNo("role"); if (!this.med.allows("listening")) return mjNo("not_here_yet"); if (!said_yes) return mjNo("needs_a_yes"); if (this.runs.has(id)) return mjNo("id_taken"); this.runs.set(id, { p, by, from: this.now(), lines: [], state: "on", signed: null }); return { ok: true }; }
   hear(id: string, l: MedLine): MedR { const r = this.runs.get(id); if (!r || r.state !== "on") return mjNo("not_listening"); r.lines.push(l); return { ok: true }; }
   /** When the person says stop, what was heard goes at once; when the visit ends it waits for the signature. */
   stop(id: string, person_asked = false): MedR { const r = this.runs.get(id); if (!r || r.state !== "on") return mjNo("not_listening"); if (person_asked) this.drop(r); else r.state = "stopped"; return { ok: true }; }
-  draft(id: string, facts: readonly MedFact[]): MedR<ReturnType<typeof medDraft>> { const r = this.runs.get(id); if (!r || r.state === "gone") return mjNo("not_listening"); return { ok: true, ...medDraft(facts, this.heard(r)) }; }
+  draft(id: string, facts: readonly MedFact[]): MedR<ReturnType<typeof medDraft>> { const r = this.runs.get(id); if (!r || r.state === "gone") return mjNo("not_listening"); if (!this.med.allows("assistant_draft")) return mjNo("not_here_yet"); return { ok: true, ...medDraft(facts, this.heard(r)) }; }
   /** Only the clinician of the visit signs, only facts that match what was heard; what they add themselves is their own words. */
   sign(id: string, by: string, facts: readonly MedFact[], own = ""): MedR<{ note: string }> {
     const r = this.runs.get(id); if (!r || r.state !== "stopped") return mjNo("not_ready"); if (by !== r.by) return mjNo("role");

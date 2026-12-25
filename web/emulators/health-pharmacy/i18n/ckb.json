@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
+ "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
  "texts": {
   "ma_again": "دووبارە بینووسە",
   "ma_answer": "وەڵامەکەت",
@@ -105,6 +105,7 @@
   "rx_second_how": "کەسێکی تر بە پینی خۆی واژۆ دەکات.",
   "rx_send": "ناردن",
   "rx_short": "تەنها {n} لێرەیە. ئەوەی تر دواتر دەدرێت.",
+  "rx_soon": "بەم زووانە لە وڵاتەکەت.",
   "rx_stock": "کۆگا",
   "rx_stop_batch": "ئەم وەجبەیە ڕابگرە",
   "rx_supplier": "دابینکەری نموونە",

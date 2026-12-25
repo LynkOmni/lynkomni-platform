@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "0941f1a6535c24e078e5d00d544a6529d0a4b7bf78b57057a1c50517a75a341e",
+ "source_sha256": "ca12966c8653bd957aad68070be914da1cb1545ece1a8e23f9f4b426898d6ccc",
  "texts": {
   "hc_add": "Legg til",
   "hc_add_visit": "Legg til et besøk: {amount}",
@@ -127,7 +127,7 @@
   "hc_send": "Send",
   "hc_sign": "Signer",
   "hc_signs": "Målinger",
-  "hc_soon": "Straks tilbake",
+  "hc_soon": "Kommer snart til landet ditt.",
   "hc_stock": "Lager",
   "hc_t_glucose": "Glukose",
   "hc_t_haemoglobin": "Hemoglobin",

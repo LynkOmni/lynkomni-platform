@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
+ "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
  "texts": {
   "ma_again": "Ireseta ulit",
   "ma_answer": "Ang sagot mo",
@@ -105,6 +105,7 @@
   "rx_second_how": "Pumipirma ang ibang tao gamit ang sarili niyang PIN.",
   "rx_send": "Ipadala",
   "rx_short": "{n} lang ang narito. Ibibigay pa ang iba.",
+  "rx_soon": "Malapit nang dumating sa iyong bansa.",
   "rx_stock": "Stock",
   "rx_stop_batch": "Itigil ang batch na ito",
   "rx_supplier": "Halimbawang tagatustos",

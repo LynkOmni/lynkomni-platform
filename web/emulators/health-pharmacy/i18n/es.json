@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
+ "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
  "texts": {
   "ma_again": "Recetar de nuevo",
   "ma_answer": "Tu respuesta",
@@ -105,6 +105,7 @@
   "rx_second_how": "Otra persona firma con su propio PIN.",
   "rx_send": "Enviar",
   "rx_short": "Solo hay {n} aquí. El resto aún se debe.",
+  "rx_soon": "Pronto en tu país.",
   "rx_stock": "Existencias",
   "rx_stop_batch": "Bloquear este lote",
   "rx_supplier": "Proveedor de ejemplo",

@@ -53,7 +53,11 @@ export class MedLog {
 export interface MedBatch { batch: string; item: string; expiry: number; left: number; hold: string | null }
 export interface MedOrder { id: string; p: string; test: string; by: string; at: number; result: number | null; critical: boolean; released: number | null; confirmed: { by: string; at: number } | null; steps: AlertStep[] }
 export interface MedRx { id: string; p: string; item: string; qty: number; by: string; at: number; warned: string[]; reason: string | null; how: string | null; given: { batch: string; qty: number; at: number; by: string; second: string | null }[]; days: number | null; left: number; asked: { id: string; by: string; why: string; at: number } | null; stopped: string | null; ready: number | null; door: number | null; handed: number | null }
-export interface MedOptions { list?: MedList; limits?: MedLimits; danger?: (signs: Record<string, number>) => MedColour | null }
+/** The parts a country's health lawyer must say yes to, and that country's confirmed answers (catalog/health-countries.v1.json, core/health_rules.py
+ *  law). null is a practice place: every part is there, on invented people only. A missing answer is never a yes. */
+export type MedLawPart = (typeof HEALTH_REG.law)[number];
+export type MedLaw = Readonly<Record<string, boolean | number>> | null;
+export interface MedOptions { law?: () => MedLaw; list?: MedList; limits?: MedLimits; danger?: (signs: Record<string, number>) => MedColour | null }
 
 export class LiveMed {
   readonly log: MedLog;
@@ -62,6 +66,8 @@ export class LiveMed {
 
   // ---- who may do what
   clock(): number { return this.now(); }
+  /** Whether this place's country lets it use this part. Care in front of a person is never in that list. */
+  allows(what: MedLawPart): boolean { const l = this.opt.law?.() ?? null; return l === null || l[what] === true; }
   needsTwo(item: string): boolean { return this.opt.list?.two_people?.includes(item) ?? false; }
   private who(id: string): MedStaff | null { const s = this.staff.find((x) => x.id === id); return s && (s.until === undefined || s.until > this.now()) ? s : null; }
   roleOf(by: string): MedRole | null { return this.who(by)?.role ?? null; }
@@ -231,6 +237,7 @@ export class LiveMed {
   prescribe(by: string, p: string, item: string, qty: number, reason?: string, how?: string, days?: number): MedR<{ id: string; warned: string[] }> | { ok: false; why: "warning"; warnings: string[]; list_day: number | null } {
     if (!this.can(by, "prescribe")) return mcNo("role");
     if (!Number.isSafeInteger(qty) || qty < 1 || (days !== undefined && (!Number.isSafeInteger(days) || days < 1))) return mcNo("whole_number");
+    if (this.needsTwo(item) && !this.allows("controlled_electronic")) return mcNo("paper_needed");   // a controlled medicine then needs the country's paper form
     const c = this.check(p, item);
     if (c.warnings.length && !reason?.trim()) return { ok: false, why: "warning", warnings: c.warnings, list_day: c.list_day };
     return { ok: true, id: this.put(by, p, "rx", { item, qty, warned: c.warnings, reason: reason ?? null, how: how?.trim() || null, ...(days === undefined ? {} : { days }) }).id, warned: c.warnings };

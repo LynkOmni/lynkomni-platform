@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
+ "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
  "texts": {
   "ma_again": "بیا درمل ولیکئ",
   "ma_answer": "ستاسو ځواب",
@@ -105,6 +105,7 @@
   "rx_second_how": "بل څوک په خپل پن لاسلیک کوي.",
   "rx_send": "لېږل",
   "rx_short": "دلته یوازې {n} دي. نور لا پاتې دي.",
+  "rx_soon": "ژر ستاسو په هیواد کې.",
   "rx_stock": "ذخیره",
   "rx_stop_batch": "دا بېچ ودروئ",
   "rx_supplier": "د بېلګې عرضه کوونکی",

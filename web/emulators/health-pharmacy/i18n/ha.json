@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
+ "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
  "texts": {
   "ma_again": "Sake rubuta magani",
   "ma_answer": "Amsarka",
@@ -105,6 +105,7 @@
   "rx_second_how": "Wani mutum yana sa hannu da PIN ɗinsa.",
   "rx_send": "Aika",
   "rx_short": "{n} kawai ke nan. Za a ba da sauran daga baya.",
+  "rx_soon": "Yana zuwa ƙasarku nan ba da daɗewa ba.",
   "rx_stock": "Kaya",
   "rx_stop_batch": "Dakatar da wannan rukuni",
   "rx_supplier": "Mai kawo kaya na misali",

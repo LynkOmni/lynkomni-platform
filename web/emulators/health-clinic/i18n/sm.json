@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "0941f1a6535c24e078e5d00d544a6529d0a4b7bf78b57057a1c50517a75a341e",
+ "source_sha256": "ca12966c8653bd957aad68070be914da1cb1545ece1a8e23f9f4b426898d6ccc",
  "texts": {
   "hc_add": "Faʻaopoopo",
   "hc_add_visit": "Faʻaopoopo se asiasiga: {amount}",
@@ -127,7 +127,7 @@
   "hc_send": "Lafo",
   "hc_sign": "Saini",
   "hc_signs": "Faʻailoga o le tino",
-  "hc_soon": "Toe foi mai loa",
+  "hc_soon": "O le a oʻo mai i lou atunuʻu.",
   "hc_stock": "Oloa",
   "hc_t_glucose": "Suka i le toto",
   "hc_t_haemoglobin": "Hemokolopini",

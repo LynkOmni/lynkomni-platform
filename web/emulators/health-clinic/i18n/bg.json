@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "0941f1a6535c24e078e5d00d544a6529d0a4b7bf78b57057a1c50517a75a341e",
+ "source_sha256": "ca12966c8653bd957aad68070be914da1cb1545ece1a8e23f9f4b426898d6ccc",
  "texts": {
   "hc_add": "Добави",
   "hc_add_visit": "Добави посещение: {amount}",
@@ -127,7 +127,7 @@
   "hc_send": "Изпращане",
   "hc_sign": "Подпиши",
   "hc_signs": "Показатели",
-  "hc_soon": "Връщам се скоро",
+  "hc_soon": "Скоро и във вашата държава.",
   "hc_stock": "Наличност",
   "hc_t_glucose": "Глюкоза",
   "hc_t_haemoglobin": "Хемоглобин",

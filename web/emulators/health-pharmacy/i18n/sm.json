@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
+ "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
  "texts": {
   "ma_again": "Toe tusi le vailaʻau",
   "ma_answer": "Lau tali",
@@ -105,6 +105,7 @@
   "rx_second_how": "E saini se isi tagata i lana lava PIN.",
   "rx_send": "Lafo",
   "rx_short": "E naʻo le {n} o iinei. O le toega o le a avatu mulimuli ane.",
+  "rx_soon": "O le a oʻo mai i lou atunuʻu.",
   "rx_stock": "Oloa",
   "rx_stop_batch": "Taofi lenei vaega",
   "rx_supplier": "Faʻataʻitaʻiga o le faʻatau vailaʻau",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "0941f1a6535c24e078e5d00d544a6529d0a4b7bf78b57057a1c50517a75a341e",
+ "source_sha256": "ca12966c8653bd957aad68070be914da1cb1545ece1a8e23f9f4b426898d6ccc",
  "texts": {
   "hc_add": "जोड़ें",
   "hc_add_visit": "मुलाक़ात जोड़ें: {amount}",
@@ -127,7 +127,7 @@
   "hc_send": "भेजें",
   "hc_sign": "हस्ताक्षर करें",
   "hc_signs": "शारीरिक संकेत",
-  "hc_soon": "जल्द वापसी",
+  "hc_soon": "जल्द ही आपके देश में।",
   "hc_stock": "स्टॉक",
   "hc_t_glucose": "ग्लूकोज़",
   "hc_t_haemoglobin": "हीमोग्लोबिन",

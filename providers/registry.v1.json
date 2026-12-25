@@ -4521,6 +4521,16 @@
    "blocks_note": "any real patient's record in LynkMedix"
   },
   {
+   "id": "health_country_rules",
+   "name": "Health rules per country (health lawyer)",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Each country's health record, prescription, delivery, video, insurer and study rules need that country's own health lawyer (owner REMINDER item 9). Until then every pack's health answers are unknown and the safe settings of catalog/health-countries.v1.json apply.",
+   "placeholders": [],
+   "done_when": "Each country's questions are answered in writing by its health lawyer and marked confirmed in its pack (python3 tools/country_health.py --ask RW prints them).",
+   "blocks_note": "real patients in that country, and each part whose answer is missing"
+  },
+  {
    "id": "chat_file_storage",
    "name": "LynkOmni's own storage for files sent in chats, in each data region",
    "blocks": [],

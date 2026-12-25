@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "0941f1a6535c24e078e5d00d544a6529d0a4b7bf78b57057a1c50517a75a341e",
+ "source_sha256": "ca12966c8653bd957aad68070be914da1cb1545ece1a8e23f9f4b426898d6ccc",
  "texts": {
   "hc_add": "添加",
   "hc_add_visit": "添加就诊：{amount}",
@@ -127,7 +127,7 @@
   "hc_send": "发送",
   "hc_sign": "签名",
   "hc_signs": "体征",
-  "hc_soon": "马上回来",
+  "hc_soon": "即将在您的国家/地区推出。",
   "hc_stock": "库存",
   "hc_t_glucose": "葡萄糖",
   "hc_t_haemoglobin": "血红蛋白",

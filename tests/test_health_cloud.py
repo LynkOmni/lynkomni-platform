@@ -236,11 +236,11 @@ class ThePerson(Case):
         self.assertEqual(self.h.take("dev-d1", DAYS["devices"][0]["entries"][:1])["aside"], [], "an old device does not bring it back")
         with self.assertRaisesRegex(PermissionError, "Coming to your country soon."):
             self.h.open_place("m", "RW", practice=False)
-        h = HealthCloud(self.p, key=b"k" * 32, now=lambda: T, countries={"RW": {"keep_years": 10}}, first_patient=True)
-        self.h.db.execute("update hc_places set practice=0")
+        h = HealthCloud(self.p, key=b"k" * 32, now=lambda: T, countries={"RW": {"record_keep_years": 10, "child_keep_age": 21}}, first_patient=True)
+        h.db.execute("update hc_places set practice=0")                                                   # no birth day: kept as for a child born on the last day
         with self.assertRaisesRegex(PermissionError, "kept_by_law"):
             h.erase(self.place, JEAN, "cl", "own")
-        self.assertEqual(h.erase(self.place, JEAN, "cl", "own", now=T + 11 * 366 * DAY), 1)
+        self.assertEqual(h.erase(self.place, JEAN, "cl", "own", now=T + 22 * 366 * DAY), 1)
 
 
 class Letters(Case):

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "0941f1a6535c24e078e5d00d544a6529d0a4b7bf78b57057a1c50517a75a341e",
+ "source_sha256": "ca12966c8653bd957aad68070be914da1cb1545ece1a8e23f9f4b426898d6ccc",
  "texts": {
   "hc_add": "Idagdag",
   "hc_add_visit": "Magdagdag ng konsulta: {amount}",
@@ -127,7 +127,7 @@
   "hc_send": "Ipadala",
   "hc_sign": "Lagdaan",
   "hc_signs": "Mga palatandaan",
-  "hc_soon": "Babalik agad",
+  "hc_soon": "Malapit nang dumating sa iyong bansa.",
   "hc_stock": "Stock",
   "hc_t_glucose": "Glucose sa dugo",
   "hc_t_haemoglobin": "Hemoglobina",

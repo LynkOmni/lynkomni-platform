@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "0941f1a6535c24e078e5d00d544a6529d0a4b7bf78b57057a1c50517a75a341e",
+ "source_sha256": "ca12966c8653bd957aad68070be914da1cb1545ece1a8e23f9f4b426898d6ccc",
  "texts": {
   "hc_add": "افزودن",
   "hc_add_visit": "افزودن ویزیت: {amount}",
@@ -127,7 +127,7 @@
   "hc_send": "ارسال",
   "hc_sign": "امضا",
   "hc_signs": "علائم حیاتی",
-  "hc_soon": "زود برمی‌گردد",
+  "hc_soon": "به‌زودی در کشور شما.",
   "hc_stock": "موجودی",
   "hc_t_glucose": "گلوکز",
   "hc_t_haemoglobin": "هموگلوبین",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "0941f1a6535c24e078e5d00d544a6529d0a4b7bf78b57057a1c50517a75a341e",
+ "source_sha256": "ca12966c8653bd957aad68070be914da1cb1545ece1a8e23f9f4b426898d6ccc",
  "texts": {
   "hc_add": "추가",
   "hc_add_visit": "진료 추가: {amount}",
@@ -127,7 +127,7 @@
   "hc_send": "보내기",
   "hc_sign": "서명",
   "hc_signs": "활력 징후",
-  "hc_soon": "곧 돌아옵니다",
+  "hc_soon": "곧 귀하의 국가에서 제공됩니다.",
   "hc_stock": "재고",
   "hc_t_glucose": "포도당",
   "hc_t_haemoglobin": "헤모글로빈",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "0941f1a6535c24e078e5d00d544a6529d0a4b7bf78b57057a1c50517a75a341e",
+ "source_sha256": "ca12966c8653bd957aad68070be914da1cb1545ece1a8e23f9f4b426898d6ccc",
  "texts": {
   "hc_add": "إضافة",
   "hc_add_visit": "إضافة زيارة: {amount}",
@@ -127,7 +127,7 @@
   "hc_send": "إرسال",
   "hc_sign": "توقيع",
   "hc_signs": "العلامات الحيوية",
-  "hc_soon": "يعود قريبًا",
+  "hc_soon": "قريبًا في بلدك.",
   "hc_stock": "المخزون",
   "hc_t_glucose": "الجلوكوز",
   "hc_t_haemoglobin": "الهيموغلوبين",

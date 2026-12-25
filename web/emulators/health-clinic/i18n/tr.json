@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "0941f1a6535c24e078e5d00d544a6529d0a4b7bf78b57057a1c50517a75a341e",
+ "source_sha256": "ca12966c8653bd957aad68070be914da1cb1545ece1a8e23f9f4b426898d6ccc",
  "texts": {
   "hc_add": "Ekle",
   "hc_add_visit": "Muayene ekle: {amount}",
@@ -127,7 +127,7 @@
   "hc_send": "Gönder",
   "hc_sign": "İmzala",
   "hc_signs": "Bulgular",
-  "hc_soon": "Birazdan dönecek",
+  "hc_soon": "Yakında ülkenizde.",
   "hc_stock": "Stok",
   "hc_t_glucose": "Glikoz",
   "hc_t_haemoglobin": "Hemoglobin",

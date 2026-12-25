@@ -190,5 +190,38 @@
   "confirmed": false,
   "source": "",
   "read": ""
+ },
+ "health": {
+  "answers": {
+   "record_keep_years": null,
+   "child_keep_age": null,
+   "child_decides_age": null,
+   "stays_in_country": null,
+   "electronic_only": null,
+   "electronic_signature": null,
+   "copy_days": null,
+   "breach_hours": null,
+   "prescription_outside": null,
+   "controlled_electronic": null,
+   "medicine_delivery": null,
+   "online_pharmacy": null,
+   "video_visit": null,
+   "listening": null,
+   "records_abroad": null,
+   "insurer_link": null,
+   "new_member_fee": null,
+   "contribution_share": null,
+   "supplier_link": null,
+   "sponsoring": null,
+   "device_test_fee": null,
+   "studies": null,
+   "assistant_draft": null
+  },
+  "confirmed": false,
+  "paper": null,
+  "written_by": null,
+  "read_by": null,
+  "day": null,
+  "note": "Answered only by this country's health lawyer (ledger item health_country_rules); unknown until then, and the safe setting of catalog/health-countries.v1.json applies."
  }
 }

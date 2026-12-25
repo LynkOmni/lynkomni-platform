@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "0941f1a6535c24e078e5d00d544a6529d0a4b7bf78b57057a1c50517a75a341e",
+ "source_sha256": "ca12966c8653bd957aad68070be914da1cb1545ece1a8e23f9f4b426898d6ccc",
  "texts": {
   "hc_add": "Ajouter",
   "hc_add_visit": "Ajouter une visite : {amount}",
@@ -127,7 +127,7 @@
   "hc_send": "Envoyer",
   "hc_sign": "Signer",
   "hc_signs": "Constantes",
-  "hc_soon": "De retour bientôt",
+  "hc_soon": "Bientôt dans votre pays.",
   "hc_stock": "Stock",
   "hc_t_glucose": "Glucose",
   "hc_t_haemoglobin": "Hémoglobine",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "0941f1a6535c24e078e5d00d544a6529d0a4b7bf78b57057a1c50517a75a341e",
+ "source_sha256": "ca12966c8653bd957aad68070be914da1cb1545ece1a8e23f9f4b426898d6ccc",
  "texts": {
   "hc_add": "Додај",
   "hc_add_visit": "Додај посету: {amount}",
@@ -127,7 +127,7 @@
   "hc_send": "Пошаљи",
   "hc_sign": "Потпиши",
   "hc_signs": "Витални знаци",
-  "hc_soon": "Враћам се ускоро",
+  "hc_soon": "Ускоро у вашој земљи.",
   "hc_stock": "Залихе",
   "hc_t_glucose": "Глукоза",
   "hc_t_haemoglobin": "Хемоглобин",

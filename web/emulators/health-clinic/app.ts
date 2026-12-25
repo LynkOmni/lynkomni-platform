@@ -72,7 +72,7 @@ const ROOMS = ["1", "2", "3"] as const;
 let M: LiveMed, P: LivePharmacy, KIOSK: LiveCheckIn, BOARD: LiveBoard, DESK: LiveCoverDesk, COV: LiveCoverPlace, NAMES: Record<string, string> = {}, sent = 0, TRACK: Record<string, string> = {};
 function seed(): void {
   let at = now() - 60; const c = () => at;
-  M = new LiveMed("tab", [...TEAM.map((x) => ({ id: x.id, role: x.role })), { id: "kiosk", role: "kiosk" as const }], () => (at ? c() : now()), { list: LIST(), limits: MED_SAMPLE_LIMITS }); P = new LivePharmacy(M);
+  M = new LiveMed("tab", [...TEAM.map((x) => ({ id: x.id, role: x.role })), { id: "kiosk", role: "kiosk" as const }], () => (at ? c() : now()), { list: LIST(), limits: MED_SAMPLE_LIMITS, law: () => (C.pack().sample ? null : C.pack().hl ?? {}) }); P = new LivePharmacy(M);
   KIOSK = new LiveCheckIn(M, "kiosk", { section: "CLN", after: "A2K9P2", minutes: 12, rooms: () => BOARD.openRooms(), midnight: (x) => { const d = new Date(x * 60_000); d.setHours(0, 0, 0, 0); return Math.floor(d.getTime() / 60_000); } }); BOARD = new LiveBoard(M, KIOSK, { rooms: ROOMS, minutes: 12 }); NAMES = {}; TRACK = {}; sent = 0;
   // A month ago: somebody who comes back today, and a medicine that was given and may be prescribed again.
   const today0 = at; at = now() - 30 * CLINIC_DAY; for (const [item, batch, qty] of [["Ibuprofen", "I-019", 60]] as const) M.receive("paul", item, batch, qty, now() + 60 * CLINIC_DAY);
@@ -193,6 +193,7 @@ const coverOf = (p: string): { insurer: string; member: string } | null => { con
 const coverWord = (s: MedCoverState): string => t(s === "covered" ? "hc_cv_covered" : s === "grace" ? "hc_cv_late" : s === "waiting" || s === "ended" ? "hc_cv_ended" : "hc_cv_unknown");
 const claimWord = (s: string): string => t(s === "sent" ? "hc_cv_sent" : s === "asked" ? "hc_cv_asked" : s === "refused" ? "hc_cv_no" : s === "paid" ? "hc_cv_paid" : "hc_cv_yes");
 function coverCard(p: string): string {
+  if (!M.allows("insurer_link")) return card("cover", t("hc_cover"), `<p class="sub">${esc(t("hc_soon"))}</p>`);
   const l = coverOf(p); if (!l) return card("cover", t("hc_cover"), `<div class="inline">${field("member", t("hc_cv_number"), "M-1041", { max: 20 })}${btn("cv_link", t("hc_add"))}</div>`);
   const { answer: a, fresh } = COV.check(l.insurer, l.member, "C1"), price = COV.price(l.insurer, l.member, "C1", VISIT), scan = `Q-${l.member}`, q = DESK.approvals.get(scan), claims = DESK.claimsOf(l.insurer).filter((c) => c.member === l.member);
   const bill = M.of(p, "bill").find((b) => { const id = claimId(b.id); return !DESK.L.claims.has(id) && !COV.waiting(`c:${id}`); }), queued = M.of(p, "bill").filter((b) => COV.waiting(`c:${claimId(b.id)}`)).length, on = a && (a.state === "covered" || a.state === "grace");

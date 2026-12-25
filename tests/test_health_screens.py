@@ -82,6 +82,28 @@ class HealthScreens(unittest.TestCase):
         self.tap(pg, f"staff:pick:{who}")
         return True
 
+    def test_a_country_without_its_lawyers_answer_shows_coming_soon_and_care_goes_on(self):
+        """MED-02: the sample country is a practice place with every part; no real country has an answer yet."""
+        def country(pg, code):
+            pg.eval_on_selector('#panel select:has(option[value="RW"])', "(el, v) => { el.value = v; el.dispatchEvent(new Event('change', {bubbles: true})); }", code)
+        pg = self.page("health-pharmacy")
+        pg.click('#stateButtons [data-state="packed"]')
+        self.sign(pg, "paul")
+        soon, door = "Coming to your country soon.", '#screen [data-act^="door:"]'
+        self.assertGreater(pg.locator(door).count(), 0)
+        country(pg, "RW")
+        self.assertEqual(pg.locator(door).count(), 0)
+        self.assertIn(soon, pg.inner_text("#screen"))
+        self.assertGreater(pg.locator('#screen [data-act^="hand:"]').count(), 0, "handing over in the pharmacy never waits")
+        pg = self.page("health-clinic")
+        pg.click('#stateButtons [data-state="cover"]')
+        if pg.locator('#screen [data-act="staff:change"], #screen [data-act="staff:pick:rosa"]').count():
+            self.sign(pg, "rosa")
+        self.assertNotIn(soon, pg.inner_text("#screen"))
+        country(pg, "RW")
+        self.assertIn(soon, pg.inner_text("#screen"))
+        self.assertEqual(self.errors, [])
+
     def test_the_room_chooser_takes_only_the_clinics_own_rooms(self):
         """GitHub's security scan, 25 December 2026: what a page says a choice is never goes back into the page unchecked."""
         pg = self.page("health-clinic")
