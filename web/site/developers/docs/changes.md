@@ -240,6 +240,8 @@
 | OutsideOrderMoved |
 | OutsideOrderPlaced |
 | OwnRecordChanged |
+| cards:tracking.events |
+| cards:tracking.read |
 | gate:tracking.events |
 | gate:tracking.read |
 | ops:apps.read |
