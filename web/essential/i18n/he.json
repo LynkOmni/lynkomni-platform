@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "לקנות שוב",
   "es_amount": "סכום",
@@ -184,6 +184,7 @@
   "es_split_go": "לבקש את החלקים שלהם",
   "es_start": "להתחיל",
   "es_stop": "לעצור את זה",
+  "es_suggest": "הצעה בשבילכם",
   "es_t_approval": "ממתינים להסכמה של מי שמשלם עבור משק הבית.",
   "es_t_asking": "שולם. הספק עוד לא ענה בבירור, ולכן אנחנו ממשיכים לשאול. אם זה לא סופק, כל הכסף יוחזר אליך.",
   "es_t_delivered": "הספק סיפק.",

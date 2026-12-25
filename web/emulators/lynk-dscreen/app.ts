@@ -64,7 +64,7 @@ function drawScreen(): void {
   const top = Q.tickets.filter((x) => x.state === "called").sort((a, b) => (b.calledAt ?? 0) - (a.calledAt ?? 0))[0];
   SV.tier = S.tier as AtTier;
   if (S.check !== undefined) {   // LynkCheck on the wall: the shop's check page to scan, and the counter's last answer; never a name or a figure
-    const at = "shop.lynkomni.com/mamas.kitchen/check"; el.innerHTML = ckBoardHtml({ t, icon }, qrSvg(`https://${at}`, t("kc_board"), esc), at, S.check || null);
+    const at = "shop.lynkomni.com/mamas.kitchen/check"; el.innerHTML = ckBoardHtml({ t, icon }, qrSvg(["https:", "", at].join("/"), t("kc_board"), esc), at, S.check || null);
     const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns">${["real", "cancelled", "not_real"].map((n) => `<button type="button" data-act="ds:said:${n}">${esc(t(`kc_r_${n}`))}</button>`).join("")}</div>`; return;
   }
   if (S.poll) { el.innerHTML = svScreenView(SV, look()); const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns"><button type="button" data-act="ds:vote:5">5</button><button type="button" data-act="ds:vote:2">2</button></div>`; return; }

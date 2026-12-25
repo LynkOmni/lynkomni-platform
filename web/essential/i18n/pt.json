@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Comprar de novo",
   "es_amount": "Valor",
@@ -184,6 +184,7 @@
   "es_split_go": "Pedir as partes",
   "es_start": "Começar",
   "es_stop": "Parar isto",
+  "es_suggest": "Sugestão para si",
   "es_t_approval": "À espera do sim de quem paga na sua casa.",
   "es_t_asking": "Pago. O prestador ainda não respondeu com clareza, por isso continuamos a perguntar. Se não foi entregue, recebe todo o seu dinheiro de volta.",
   "es_t_delivered": "O prestador já entregou.",

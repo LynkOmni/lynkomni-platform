@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "もう一度買う",
   "es_amount": "金額",
@@ -184,6 +184,7 @@
   "es_split_go": "それぞれの分をお願いする",
   "es_start": "開始",
   "es_stop": "これを止める",
+  "es_suggest": "あなたへの提案",
   "es_t_approval": "ご家庭の支払い担当の承認を待っています。",
   "es_t_asking": "支払い済みです。事業者の返事がまだはっきりしないため、確認を続けています。届かなかった場合は全額をお返しします。",
   "es_t_delivered": "事業者がお届けしました。",

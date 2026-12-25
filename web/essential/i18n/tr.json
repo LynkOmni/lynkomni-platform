@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Yeniden al",
   "es_amount": "Tutar",
@@ -184,6 +184,7 @@
   "es_split_go": "Paylarını iste",
   "es_start": "Başlat",
   "es_stop": "Bunu durdur",
+  "es_suggest": "Size öneri",
   "es_t_approval": "Haneniz için ödeyen kişinin onayı bekleniyor.",
   "es_t_asking": "Ödendi. Sağlayıcı henüz net yanıt vermedi, sormaya devam ediyoruz. Teslim edilmediyse paranızın tamamını geri alırsınız.",
   "es_t_delivered": "Sağlayıcı teslim etti.",

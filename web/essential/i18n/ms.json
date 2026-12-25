@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Beli lagi",
   "es_amount": "Jumlah",
@@ -184,6 +184,7 @@
   "es_split_go": "Minta bahagian mereka",
   "es_start": "Mula",
   "es_stop": "Hentikan ini",
+  "es_suggest": "Cadangan untuk anda",
   "es_t_approval": "Menunggu persetujuan orang yang membayar untuk isi rumah anda.",
   "es_t_asking": "Sudah dibayar. Pembekal belum menjawab dengan jelas, jadi kami terus bertanya. Jika tidak dihantar, semua wang anda dipulangkan.",
   "es_t_delivered": "Pembekal telah menghantarnya.",

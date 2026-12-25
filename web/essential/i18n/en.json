@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Buy again",
   "es_amount": "Amount",
@@ -184,6 +184,7 @@
   "es_split_go": "Ask for their shares",
   "es_start": "Start",
   "es_stop": "Stop this",
+  "es_suggest": "Suggestion for you",
   "es_t_approval": "Waiting for the person who pays for your household to say yes.",
   "es_t_asking": "Paid. The provider has not answered clearly yet, so we keep asking. If it was not delivered, you get all your money back.",
   "es_t_delivered": "The provider has delivered it.",

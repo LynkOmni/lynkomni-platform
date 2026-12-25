@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Tún rà",
   "es_amount": "Iye owó",
@@ -184,6 +184,7 @@
   "es_split_go": "Béèrè ìpín wọn",
   "es_start": "Bẹ̀rẹ̀",
   "es_stop": "Dá èyí dúró",
+  "es_suggest": "Ìmọ̀ràn fún yín",
   "es_t_approval": "A ń dúró de ẹni tó ń sanwó fún ìdílé rẹ láti gbà.",
   "es_t_asking": "A ti sanwó. Olùpèsè kò tíì dáhùn kedere, nítorí náà a ṣì ń béèrè. Bí kò bá jẹ́ jíjíṣẹ́, gbogbo owó rẹ yóò padà.",
   "es_t_delivered": "Olùpèsè ti fi í jíṣẹ́.",

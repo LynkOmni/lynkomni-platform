@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Comprar de nuevo",
   "es_amount": "Importe",
@@ -184,6 +184,7 @@
   "es_split_go": "Pedir sus partes",
   "es_start": "Empezar",
   "es_stop": "Detener esto",
+  "es_suggest": "Sugerencia para usted",
   "es_t_approval": "Esperando el sí de la persona que paga en su hogar.",
   "es_t_asking": "Pagado. El proveedor aún no ha respondido con claridad, así que seguimos preguntando. Si no se entregó, recupera todo su dinero.",
   "es_t_delivered": "El proveedor lo ha entregado.",

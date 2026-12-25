@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Erneut kaufen",
   "es_amount": "Betrag",
@@ -184,6 +184,7 @@
   "es_split_go": "Um die Anteile bitten",
   "es_start": "Starten",
   "es_stop": "Dies stoppen",
+  "es_suggest": "Vorschlag für Sie",
   "es_t_approval": "Wartet auf das Ja der Person, die für Ihren Haushalt zahlt.",
   "es_t_asking": "Bezahlt. Der Anbieter hat noch nicht klar geantwortet, wir fragen weiter nach. Wurde nicht geliefert, erhalten Sie Ihr ganzes Geld zurück.",
   "es_t_delivered": "Der Anbieter hat geliefert.",

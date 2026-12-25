@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Cumpără din nou",
   "es_amount": "Sumă",
@@ -184,6 +184,7 @@
   "es_split_go": "Cere părțile lor",
   "es_start": "Începe",
   "es_stop": "Oprește",
+  "es_suggest": "Sugestie pentru dumneavoastră",
   "es_t_approval": "Se așteaptă acordul persoanei care plătește pentru familia dvs.",
   "es_t_asking": "Plătit. Furnizorul nu a răspuns clar încă, așa că întrebăm în continuare. Dacă nu s-a livrat, primiți toți banii înapoi.",
   "es_t_delivered": "Furnizorul a livrat.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Thenga futhi",
   "es_amount": "Inani",
@@ -184,6 +184,7 @@
   "es_split_go": "Cela izabelo zabo",
   "es_start": "Qala",
   "es_stop": "Misa lokhu",
+  "es_suggest": "Isiphakamiso sakho",
   "es_t_approval": "Kulindwe ukuthi okhokhela umndeni wakho avume.",
   "es_t_asking": "Kukhokhiwe. Umhlinzeki akakaphenduli ngokucacile, ngakho siyaqhubeka nokubuza. Uma kungalethwanga, uthola yonke imali yakho.",
   "es_t_delivered": "Umhlinzeki ukulethile.",

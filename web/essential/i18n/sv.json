@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Köp igen",
   "es_amount": "Belopp",
@@ -184,6 +184,7 @@
   "es_split_go": "Be om deras delar",
   "es_start": "Starta",
   "es_stop": "Stoppa detta",
+  "es_suggest": "Förslag till dig",
   "es_t_approval": "Väntar på ja från den som betalar för ditt hushåll.",
   "es_t_asking": "Betalt. Leverantören har inte svarat tydligt än, så vi fortsätter att fråga. Om det inte levererades får du tillbaka alla dina pengar.",
   "es_t_delivered": "Leverantören har levererat.",

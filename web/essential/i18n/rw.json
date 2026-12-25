@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Ongera ugure",
   "es_amount": "Umubare w'amafaranga",
@@ -184,6 +184,7 @@
   "es_split_go": "Saba imigabane yabo",
   "es_start": "Tangira",
   "es_stop": "Hagarika ibi",
+  "es_suggest": "Igitekerezo kuri wowe",
   "es_t_approval": "Dutegereje ko uwishyurira urugo rwawe yemera.",
   "es_t_asking": "Byishyuwe. Utanga serivisi ntarasubiza neza, bityo dukomeza kubaza. Niba bitagejejwe, usubizwa amafaranga yawe yose.",
   "es_t_delivered": "Utanga serivisi yabigejeje.",

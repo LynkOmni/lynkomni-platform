@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Opnieuw kopen",
   "es_amount": "Bedrag",
@@ -184,6 +184,7 @@
   "es_split_go": "Om hun deel vragen",
   "es_start": "Starten",
   "es_stop": "Dit stoppen",
+  "es_suggest": "Suggestie voor u",
   "es_t_approval": "Wacht op het ja van wie voor uw huishouden betaalt.",
   "es_t_asking": "Betaald. De aanbieder heeft nog niet duidelijk geantwoord, dus wij blijven vragen. Is het niet geleverd, dan krijgt u al uw geld terug.",
   "es_t_delivered": "De aanbieder heeft het geleverd.",

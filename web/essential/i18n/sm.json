@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Toe faʻatau",
   "es_amount": "Aofaʻi",
@@ -184,6 +184,7 @@
   "es_split_go": "Talosaga mo a latou vaega",
   "es_start": "Amata",
   "es_stop": "Taofi lenei mea",
+  "es_suggest": "Fautuaga mo oe",
   "es_t_approval": "O loʻo faʻatali i le ioe a le tagata e totogi mo lou aiga.",
   "es_t_asking": "Ua totogi. E leʻi manino le tali a le tagata tuʻuina atu, o lea o loʻo matou fesili pea. Afai e leʻi momoliina, e toe maua uma au tupe.",
   "es_t_delivered": "Ua momoliina e le tagata tuʻuina atu.",

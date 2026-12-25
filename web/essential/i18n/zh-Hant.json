@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "再次購買",
   "es_amount": "金額",
@@ -184,6 +184,7 @@
   "es_split_go": "請他們付各自的份額",
   "es_start": "開始",
   "es_stop": "停止",
+  "es_suggest": "給您的建議",
   "es_t_approval": "正在等待為您家付款的人同意。",
   "es_t_asking": "已付款。服務商尚未明確答覆，我們會繼續詢問。如果沒有交付，您會收回全部款項。",
   "es_t_delivered": "服務商已交付。",

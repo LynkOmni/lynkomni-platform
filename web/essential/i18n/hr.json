@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Kupi ponovno",
   "es_amount": "Iznos",
@@ -184,6 +184,7 @@
   "es_split_go": "Zatraži njihove dijelove",
   "es_start": "Pokreni",
   "es_stop": "Zaustavi ovo",
+  "es_suggest": "Prijedlog za vas",
   "es_t_approval": "Čeka se pristanak osobe koja plaća za vaše kućanstvo.",
   "es_t_asking": "Plaćeno. Pružatelj još nije jasno odgovorio, pa nastavljamo pitati. Ako nije isporučeno, vraćamo vam sav novac.",
   "es_t_delivered": "Pružatelj je isporučio.",

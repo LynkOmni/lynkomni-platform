@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "再次购买",
   "es_amount": "金额",
@@ -184,6 +184,7 @@
   "es_split_go": "请他们付各自的份额",
   "es_start": "开始",
   "es_stop": "停止",
+  "es_suggest": "给您的建议",
   "es_t_approval": "正在等待为您家付款的人同意。",
   "es_t_asking": "已付款。服务商尚未明确答复，我们会继续询问。如果没有交付，您会收回全部款项。",
   "es_t_delivered": "服务商已交付。",

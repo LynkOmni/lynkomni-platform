@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Nunua tena",
   "es_amount": "Kiasi",
@@ -184,6 +184,7 @@
   "es_split_go": "Omba sehemu zao",
   "es_start": "Anza",
   "es_stop": "Simamisha hii",
+  "es_suggest": "Pendekezo kwako",
   "es_t_approval": "Tunasubiri anayelipia kaya yako akubali.",
   "es_t_asking": "Imelipwa. Mtoa huduma bado hajajibu wazi, kwa hiyo tunaendelea kuuliza. Kama haikuwasilishwa, unarudishiwa pesa zako zote.",
   "es_t_delivered": "Mtoa huduma amewasilisha.",

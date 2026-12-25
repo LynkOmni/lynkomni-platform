@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Racheter",
   "es_amount": "Montant",
@@ -184,6 +184,7 @@
   "es_split_go": "Demander leurs parts",
   "es_start": "Démarrer",
   "es_stop": "Arrêter ceci",
+  "es_suggest": "Suggestion pour vous",
   "es_t_approval": "En attente de l'accord de la personne qui paie pour votre foyer.",
   "es_t_asking": "Payé. Le prestataire n'a pas encore répondu clairement, alors nous continuons à demander. Si rien n'a été livré, tout votre argent vous est rendu.",
   "es_t_delivered": "Le prestataire l'a livré.",

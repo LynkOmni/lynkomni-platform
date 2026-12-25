@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Kup ponownie",
   "es_amount": "Kwota",
@@ -184,6 +184,7 @@
   "es_split_go": "Poproś o ich części",
   "es_start": "Rozpocznij",
   "es_stop": "Zatrzymaj to",
+  "es_suggest": "Podpowiedź dla Ciebie",
   "es_t_approval": "Czeka na zgodę osoby, która płaci za domowników.",
   "es_t_asking": "Zapłacono. Dostawca nie odpowiedział jeszcze jasno, więc pytamy dalej. Jeśli nie dostarczono, dostaniesz całą kwotę z powrotem.",
   "es_t_delivered": "Dostawca dostarczył.",
