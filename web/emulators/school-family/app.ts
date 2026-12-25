@@ -23,6 +23,7 @@ import { LiveFees } from "../../../ts/src/schoolfees.js";
 import { LiveTimetable } from "../../../ts/src/schooltime.js";
 import { saCard, saRevision } from "../../../ts/src/schoolassist.js";
 import { LiveBank } from "../../../ts/src/schoolbank.js";
+import { LiveTeaching } from "../../../ts/src/schoolteach.js";
 import { sheetAnswer, sheetHtml, sheetPlace, sheetPress } from "../../../ts/src/schoolsheet.js";
 import type { SheetTyped } from "../../../ts/src/schoolsheet.js";
 
@@ -34,14 +35,16 @@ const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
 const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
 
-const STAFF = ([["ama", "head"], ["omar", "office"], ["tia", "teacher"], ["ben", "teacher"], ["dan", "driver"], ["olu", "bursar"]] as const).map(([id, role]) => ({ id: id as string, name: id as string, role: role as ScRole }));
+const STAFF = ([["ama", "head"], ["omar", "office"], ["tia", "teacher"], ["ben", "teacher"], ["dan", "driver"], ["olu", "bursar"], ["olga", "owner"]] as const).map(([id, role]) => ({ id: id as string, name: id as string, role: role as ScRole }));
 const nowS = (): number => Math.floor(Date.now() / 1000), dayAt = (n: number): string => new Date((nowS() + n * 86_400) * 1000).toISOString().slice(0, 10);
 const REST = new Set<number>(); let ME = "Nadia", AGO = 0, NOTE: { ok: boolean; text: string } | null = null, FETCH = "", KIDS: string[] = [];
-let E: LiveSchool, CARE: LiveSchoolCare, FEES: LiveFees, TIME: LiveTimetable, BANK: LiveBank, TERM = "";
+let E: LiveSchool, CARE: LiveSchoolCare, FEES: LiveFees, TIME: LiveTimetable, BANK: LiveBank, TEACH: LiveTeaching, TERM = "";
+/** Homework the child finished with no internet: it waits here with its own day and is sent later. */
+let DONE: { work: string; learner: string; day: string }[] = [];
 /** The child's answers on this phone, each with the time it was given; handed in with no internet they wait here and are sent later. */
 let TYPED: SheetTyped = {}, AT: Record<string, number> = {}, HELD: { paper: string; learner: string; answers: Parameters<LiveBank["handIn"]>[2] }[] = [];
 function seed(k = ""): void {
-  NOTE = null; FETCH = ""; TYPED = {}; AT = {}; HELD = []; REST.clear(); ME = k === "limited" ? "Marc" : "Nadia"; AGO = 0;
+  NOTE = null; FETCH = ""; TYPED = {}; AT = {}; HELD = []; DONE = []; REST.clear(); ME = k === "limited" ? "Marc" : "Nadia"; AGO = 0;
   E = new LiveSchool(STAFF, () => dayAt(-AGO), nowS); CARE = new LiveSchoolCare(E); FEES = new LiveFees(E, C.pack().currency); TIME = new LiveTimetable(E, 7, 6);
   const M = t("sch_maths"), R = t("sch_science"), t1 = E.addTerm("ama", t("sch_term_1"), dayAt(-150), dayAt(-60)).id!; TERM = E.addTerm("ama", t("sch_term_1").replace("1", "2"), dayAt(-59), dayAt(30)).id!;
   const cls = E.addClass("omar", "4A", "tia", [{ subject: M, teacher: "tia" }, { subject: R, teacher: "ben" }]).id!;
@@ -56,6 +59,11 @@ function seed(k = ""): void {
   if (k !== "absent") { const x = CARE.startTrip("dan", r, "home").id!; CARE.getOn(x, "dan", zoe); if (k === "home") CARE.getOff(x, "dan", zoe, "Nadia"); }
   FEES.setPlan("olu", { cls, term: TERM, items: [{ name: t("sch_fee_tuition"), amount: 30_000 }, { name: t("sch_fee_books"), amount: 4_500 }], due: dayAt(10) }); FEES.billClass("olu", cls, TERM); FEES.inParts("olu", FEES.bills[0]!.id, [dayAt(5), dayAt(20)]);
   if (k !== "no_exams") { TIME.addRoom("ama", "1", 40); TIME.addExam("ama", { paper: M, date: dayAt(6), from: 540, minutes: 60, takers: KIDS, room: "1" }); TIME.addExam("ama", { paper: R, date: dayAt(9), from: 540, minutes: 60, takers: KIDS, room: "1" }); }
+  // homework for this week, what was missed on a day away, days at home and a learning plan that waits for the guardian
+  TEACH = new LiveTeaching(E, () => ""); E.tick("tia", cls, dayAt(-1), zoe, "excused", t("sch_why_eg")); AGO = 1; const p1 = TEACH.addPoint("ama", { cls, subject: M, text: t("sch_t_point_eg"), source: t("sch_t_src_eg") }).id!, les = TEACH.plan("tia", { cls, subject: M, day: dayAt(-1), title: t("sch_t_point_eg"), points: [p1], minutes: 45, steps: "", home: t("sch_t_home_eg") }).id!; TEACH.taught("tia", les);
+  if (k !== "no_exams") { TEACH.setHomework("tia", { cls, subject: M, title: t("sch_t_home_eg"), due: dayAt(2), minutes: 40 }); TEACH.setHomework("ben", { cls, subject: R, title: t("sch_t_point2_eg"), due: dayAt(8), minutes: 30, kind: "revision" }); } AGO = 0;
+  if (k === "home_days") TEACH.fromHome("ama", cls, dayAt(0), dayAt(4), t("sch_f_eg"));
+  if (k === "learning_plan") { const g = TEACH.planFor("ama", { learner: zoe, goal: t("sch_p_goal_eg"), why: "", steps: [{ what: t("sch_p_what_eg"), who: "tia" }], review: dayAt(30) }).id!; TEACH.approvePlan("olga", g); }
   // a maths quiz the teacher opened: started, or closed with the answers to look at
   BANK = new LiveBank(E, (l) => TIME.extra.get(l)?.bp ?? 0); if (!k.startsWith("quiz")) return;
   const one = (text: string, options: string[], right: number): string => BANK.add("tia", { subject: M, bank: "1", kind: "one", level: "easy", points: 2, text, options, right: [right] }).id!;
@@ -86,7 +94,7 @@ function today(): string {
   const word = m === "present" ? "sch_present" : m === "late" ? "sch_late" : m === "absent" ? "sch_absent" : m === "excused" ? "sch_excused" : "sch_unmarked", mates = CARE.collectors.filter((c) => c.learner === l);
   return `${m === "absent" ? alertNoteHtml(t, { word: "please_check", text: t("fam_absent", { name: name(l) }), how: t("fam_absent_how") }) : ""}${card("reg", t("of_page_sch_register"), `<p>${esc(t(word))}</p>`)}
     ${rides ? card("bus", t("of_page_sch_bus"), `<p>${esc(off ? `${t("sch_off")} ${clock(off.t)}${off.to ? ` · ${t("sch_fetched_by")} ${off.to}` : ""}` : on ? `${t(x!.way === "home" ? "sch_way_home" : "sch_way_school")} · ${t("sch_on")} ${clock(on.t)}` : t("sch_not_on"))}</p><p class="note">${esc(t("fam_no_place"))}</p>`) : ""}
-    ${card("fetch", t("fam_fetch", { name: name(l) }), `${ul([...E.guardians.filter((g) => g.learner === l && g.limit === "none").map((g) => row(g.person, t("sch_guardian"))), ...mates.map((c) => row(c.person, "", c.by === ME ? `<button class="secondary" data-act="unname:${esc(c.person)}">${esc(t("fam_stop"))}</button>` : ""))])}
+    ${learning()}${card("fetch", t("fam_fetch", { name: name(l) }), `${ul([...E.guardians.filter((g) => g.learner === l && g.limit === "none").map((g) => row(g.person, t("sch_guardian"))), ...mates.map((c) => row(c.person, "", c.by === ME ? `<button class="secondary" data-act="unname:${esc(c.person)}">${esc(t("fam_stop"))}</button>` : ""))])}
       <label class="mfield" for="fetch"><span>${esc(t("crl_f_name"))}</span><input id="fetch" value="${esc(FETCH)}" placeholder="${esc(t("of_grid_eg", { x: "Marta" }))}" autocomplete="off"></label><button class="secondary" data-act="name">${esc(t("acl_save"))}</button>`)}
     ${card("agree", t("fam_agree"), ul((["bus", "health"] as const).map((w) => row(t(w === "bus" ? "of_page_sch_bus" : "sch_notes"), "", CARE.agreedTo(l, w) ? `<button class="secondary" data-act="stop:${w}">${esc(t("fam_stop"))}</button>` : `<button class="secondary" data-act="agree:${w}">${esc(t("fam_yes"))}</button>`))))}`;
 }
@@ -95,6 +103,18 @@ function report(): string {
   const lines = [p.best ? t("fam_best", { subject: p.best }) : "", p.grow ? t("fam_grow", { subject: p.grow }) : "", ...p.up.map((x) => t("fam_up", { subject: x.subject, share: share(x.bp) })), ...p.down.map((x) => t("fam_down", { subject: x.subject, share: share(-x.bp) })), p.here_bp === null ? "" : t("sch_here", { share: share(p.here_bp) })].filter(Boolean);
   return `${card("words", E.term(c.term)?.name ?? "", lines.map((x) => `<p>${esc(x)}</p>`).join(""))}${card("marks", t("of_page_sch_marks"), ul(c.subjects.map((s) => row(s.subject, "", `<span class="tag">${esc(s.bp === null ? "–" : share(s.bp))}</span>`))))}
     ${card("say", t("sch_comment"), `<p dir="auto">${esc(c.comment)}</p>`)}`;
+}
+/** The child's homework, what they missed while away and the days this class learns from home. */
+function homework(): string {
+  const f = TEACH.family(ME, S.child); if (!f) return "";
+  const held = (id: string): boolean => DONE.some((x) => x.work === id && x.learner === S.child), about = (x: { kind: string; about: string }): string => { const l = TEACH.lessons.find((y) => y.id === x.about); return l ? `${l.title}${l.home ? ` · ${l.home}` : ""}` : TEACH.homework.find((y) => y.id === x.about)?.title ?? ""; };
+  return `${f.home ? noticeHtml(t, { level: "info", text: t("sch_f_on", { day: date(f.home.to) }).replace(/\.\.$/, ".") }) : ""}${f.homework.length ? card("hw", t("of_page_sch_homework"), `${ul(f.homework.map((h) => row(h.title, `${h.subject} · ${t("cs_f_due")}: ${date(h.due)} · ${t("sk_minutes", { n: h.minutes })}${h.kind === "revision" ? ` · ${t("sch_h_rev")}` : ""}`, h.state === "open" && !held(h.id) ? `<button class="secondary" data-act="hand:${h.id}">${esc(t("sch_h_in"))}</button>` : `<span class="tag">${esc(t(held(h.id) ? "bd_ds_queued" : h.state === "late" ? "of_case_late" : h.state === "excused" ? "sch_excused" : "sch_q_in"))}</span>`)))}`) : ""}
+    ${f.catch_up.length ? card("catch", t("sch_c_title"), ul(f.catch_up.map((x) => row(about(x), date(x.day))))) : ""}`;
+}
+/** A learning plan the school wrote: it starts only with the guardian's yes. */
+function learning(): string {
+  const p = TEACH.plans.find((x) => x.learner === S.child && x.state !== "ended"); if (!p) return "";
+  return card("lp", t("of_page_sch_plans"), `<p><strong dir="auto">${esc(p.goal)}</strong></p>${ul(p.steps.map((x) => row(x.what, "")))}<p class="note">${esc(`${t("sch_p_review")}: ${date(p.review)}`)}</p>${p.agreed ? `<p><span class="tag">${esc(t("of_agreed"))}</span></p>` : `<button class="primary" data-act="lpyes:${p.id}"${S.online ? "" : " disabled"}>${esc(t("fam_yes"))}</button>${S.online ? "" : `<p class="note">${esc(t("fd_go_online"))}</p>`}`}`);
 }
 /** The quizzes of the child's class. A child under 18 answers here, in the family's own account; right answers show once the teacher closed it. */
 function quizzes(): string {
@@ -107,12 +127,12 @@ function quizzes(): string {
     return card(`q${p.id}`, `${w.title} · ${w.subject}`, body);
   }).join("");
 }
-function sendHeld(): boolean { if (!S.online || !HELD.length) return false; for (const h of HELD) BANK.handIn(h.paper, h.learner, h.answers, nowS(), /,/.test((1.5).toLocaleString(C.locale())) ? "," : "."); HELD = []; return true; }
+function sendHeld(): boolean { if (!S.online) return false; for (const x of DONE) TEACH.handIn(x.work, x.learner, "online", x.day); DONE = []; if (!HELD.length) return false; for (const h of HELD) BANK.handIn(h.paper, h.learner, h.answers, nowS(), /,/.test((1.5).toLocaleString(C.locale())) ? "," : "."); HELD = []; return true; }
 function plan(): string {
   if (!may()) return `<p class="note">${esc(t("fam_nothing"))}</p>`;
   const ex = TIME.exams.filter((e) => e.takers.includes(S.child) && e.date > E.today()), cls = E.cls(E.learner(S.child)?.cls ?? ""), l = saRevision(ex.map((e) => ({ subject: e.paper, day: e.date, bp: cls ? E.subject(S.child, cls.id, e.paper, TERM).bp : null })), E.today(), [...REST]) ?? [];
-  if (!ex.length) return `${quizzes()}<p class="note">${esc(t("fam_no_exams"))}</p>`;
-  return `${quizzes()}<p class="note">${esc(t("fam_plan_note"))}</p>${card("ex", t("sch_exam"), ul([...ex].sort((a, b) => (a.date < b.date ? -1 : 1)).map((e) => row(e.paper, `${date(e.date)} · ${hour(e.from)}`))))}
+  if (!ex.length) return `${homework()}${quizzes()}<p class="note">${esc(t("fam_no_exams"))}</p>`;
+  return `${homework()}${quizzes()}<p class="note">${esc(t("fam_plan_note"))}</p>${card("ex", t("sch_exam"), ul([...ex].sort((a, b) => (a.date < b.date ? -1 : 1)).map((e) => row(e.paper, `${date(e.date)} · ${hour(e.from)}`))))}
     ${card("rest", t("fam_rest"), `<div class="days" role="group" aria-label="${esc(t("fam_rest"))}">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<button class="secondary" data-act="rest:${i}" aria-pressed="${REST.has(i)}">${esc(weekday(i))}</button>`).join("")}</div>`)}
     ${card("days", t("fam_plan"), ul(l.map((x) => row(date(x.day), x.subject, x.last ? `<span class="tag">${esc(t("fam_eve"))}</span>` : ""))))}`;
 }
@@ -153,16 +173,18 @@ function act(a: string): void {
   else if (k === "unname") said(CARE.unname(ME, l, v));
   else if (k === "agree") said(CARE.agree(ME, l, v as "bus" | "health"));
   else if (k === "stop") said(CARE.stopAgree(ME, l, v as "bus" | "health"));
+  else if (k === "hand") { DONE.push({ work: v, learner: l, day: E.today() }); sendHeld(); }
+  else if (k === "lpyes" && S.online) said(TEACH.agree(ME, v));
   else if (k === "qstart" && S.online) { const x = BANK.start(v, l, nowS()); if (!x.ok) NOTE = { ok: false, text: t("sch_why_quiz_open") }; TYPED = {}; AT = {}; }
   else if (k === "qpress") { const [, p = "", q = "", i = ""] = a.split(":"), x = BANK.sheet(p, l).find((y) => y.id === q); if (x) { sheetPress(TYPED, x, Number(i)); AT[q] = nowS(); } }
   else if (k === "qhand") { HELD.push({ paper: v, learner: l, answers: Object.fromEntries(BANK.sheet(v, l).flatMap((q) => { const x = sheetAnswer(q, TYPED[q.id]); return x === null ? [] : [[q.id, { a: x, at: AT[q.id] ?? nowS() }]]; })) }); TYPED = {}; AT = {}; sendHeld(); }
   else if (k === "pay" && S.online) { FEES.pay(ME, E.guardians.find((g) => g.person === ME)!.household, Number(v), "link"); S.ticks = 0; }
   draw();
 }
-const STATES = ["today", "absent", "home", "limited", "card", "no_card", "plan", "no_exams", "quiz", "quiz_on", "quiz_back", "fees"];
+const STATES = ["today", "absent", "home", "limited", "card", "no_card", "plan", "no_exams", "quiz", "quiz_on", "quiz_back", "home_days", "learning_plan", "fees"];
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
-  stateButtons($("#stateButtons"), STATES, (k) => { const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; seed(k); S.view = k === "card" || k === "no_card" ? "card" : k === "plan" || k === "no_exams" || k.startsWith("quiz") ? "plan" : k === "fees" ? "fees" : "today"; draw(); });
+  stateButtons($("#stateButtons"), STATES, (k) => { const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; seed(k); S.view = k === "card" || k === "no_card" ? "card" : k === "plan" || k === "home_days" || k === "no_exams" || k.startsWith("quiz") ? "plan" : k === "fees" ? "fees" : "today"; draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();

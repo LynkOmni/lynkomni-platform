@@ -416,8 +416,8 @@
   "school-family": {
    "first_tap": "[data-act=\"view:card\"]",
    "root": "#screen",
-   "file_kb": 1810,
-   "file_kb_reason": "Raised from 1790 to 1810 KB on 25 December 2026 (MAP, one map everywhere (section 9B, lane M4): LynkSchool's bus way on the location core that the map uses.); first-screen and tap limits unchanged. Raised from 1750 to 1790 KB on 25 December 2026 (section 9B, lane M4: LynkSchool's question bank and quizzes in 50 languages, on LynkAcademy's engine); first-screen and tap limits unchanged. New on 25 December 2026 (section 9B, lane M4): LynkSchool on a guardian's own phone with the school, care, fees and timetable engines, its 21 words and the school words it names in all 51 language packs."
+   "file_kb": 1845,
+   "file_kb_reason": "Raised from 1810 to 1845 KB on 25 December 2026 (LynkSchool's homework, catch-up, days at home and learning plans on the family page (section 9B, lane M4).); first-screen and tap limits unchanged. Raised from 1790 to 1810 KB on 25 December 2026 (MAP, one map everywhere (section 9B, lane M4): LynkSchool's bus way on the location core that the map uses.); first-screen and tap limits unchanged. Raised from 1750 to 1790 KB on 25 December 2026 (section 9B, lane M4: LynkSchool's question bank and quizzes in 50 languages, on LynkAcademy's engine); first-screen and tap limits unchanged. New on 25 December 2026 (section 9B, lane M4): LynkSchool on a guardian's own phone with the school, care, fees and timetable engines, its 21 words and the school words it names in all 51 language packs."
   },
   "school-staff-phone": {
    "first_tap": "[data-act=\"pin:1\"]",
