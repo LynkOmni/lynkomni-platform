@@ -3,6 +3,7 @@ import json, os, unittest, uuid
 from datetime import datetime, timezone
 from unittest import mock
 
+from core import wallet as W
 from core.market import product_code
 
 T0 = datetime(2027, 1, 10, 12, tzinfo=timezone.utc).timestamp(); DAY = 86400
@@ -96,6 +97,13 @@ class Wallet(unittest.TestCase):
     def test_a_changed_price_is_asked_again(self):
         i = self.shop(); self.w.scan("ann", i, MILK, 2000, T0); self.p.market.put(self.m, "Milk", "fresh_food", 170, ways=["pickup"], code=MILK, listing=self.milk, now=T0)
         self.assertEqual(self.w.pay("ann", i, 300, T0), {"ask_again": 340, "changed": [{"code": MILK, "was": 150, "now": 170}]}); self.assertEqual(self.w.pay("ann", i, 340, T0)["total"], 340)
+
+    def test_a_free_bag_needs_no_payment_and_the_sum_is_lynkcarts_own(self):
+        from core import checkout as C
+        lines = [{"code": "1", "price": 1999, "qty": 1500, "staff": None}, {"code": "2", "price": 250, "qty": 3000, "staff": None}]
+        self.assertEqual((W.trip(lines)["total"], C.basket_total(lines)), (3749, 3749))          # 1.5 x 19.99 = 29.985 -> 2999; 3 x 2.50 = 750
+        i = self.shop(); self.p.market.put(self.m, "Leaflet", "fresh_food", 0, ways=["pickup"], code="4006381333948", now=T0)
+        self.w.scan("ann", i, "4006381333948", now=T0); self.assertEqual(self.w.pay("ann", i, 0, T0), {"total": 0}); self.assertEqual(self.w.bag("ann", i)["state"], "paid")
 
     def test_a_drawn_trip_is_looked_at_and_an_old_one_ends(self):
         i = self.shop(5); self.w.draw = lambda n: {5: 0}[n]; self.w.scan("ann", i, MILK, now=T0); self.w.paid_cash(self.m, i, T0); o = self.w.way_out("ann", i, T0)

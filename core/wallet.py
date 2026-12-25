@@ -1,8 +1,6 @@
 """A person's gift cards, scan and pay yourself and orders waiting for goods (catalog/wallet.v1.json; SERVICES UPDATE 67.2)."""
 import hashlib, hmac, json, os
 
-from core import checkout as C
-
 R = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "wallet.v1.json"), encoding="utf-8"))
 
 
@@ -22,9 +20,9 @@ def staff_item(item):
 
 
 def trip(lines):
-    """What a trip comes to: whole minor units, and what still waits for staff."""
+    """What a trip comes to: whole minor units, and what still waits for staff. Each line is rounded once, like LynkCart's own basket."""
     ok = [x for x in lines if x.get("cleared") or not x.get("staff")]
-    return {"total": C.basket_total([{"price": x["price"], "qty": x["qty"]} for x in ok]) if ok else 0, "items": sum(-(-x["qty"] // 1000) for x in lines), "waits": [x["code"] for x in lines if x.get("staff") and not x.get("cleared")]}
+    return {"total": sum((x["price"] * x["qty"] + 500) // 1000 for x in ok), "items": sum(-(-x["qty"] // 1000) for x in lines), "waits": [x["code"] for x in lines if x.get("staff") and not x.get("cleared")]}
 
 
 def still_waiting(need, have): return max(0, need - have)

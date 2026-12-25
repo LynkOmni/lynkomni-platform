@@ -58,8 +58,9 @@ def read_code(text):
     whole, sep, private = text.partition("#")                 # a ballot's private code stands only after the #, and is never given back
     if sep:
         m = _ADDRESS.match(whole)
-        if m and not m.group(3) and _PRIVATE.match(private) and any(c.get("private") and c["host"] == m.group(1).lower() and c["path"] == m.group(2) for c in SCAN["codes"]):
-            return {**no, "kind": "open_ballot", "host": m.group(1).lower(), "path": m.group(2)}
+        c = next((c for c in SCAN["codes"] if c.get("private") and m and not m.group(3) and c["host"] == m.group(1).lower() and c["path"] == m.group(2)), None)
+        if c and _PRIVATE.match(private):
+            return {**no, "kind": c["kind"], "host": m.group(1).lower(), "path": m.group(2)}
         return no if m and m.group(1).lower() in SCAN["open_hosts"] else _outside(text, no)
     m = _ADDRESS.match(text)
     host = m.group(1).lower() if m else ""

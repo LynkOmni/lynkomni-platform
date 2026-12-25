@@ -227,6 +227,8 @@
    "check_in",
    "join_queue",
    "open_ballot",
+   "gift",
+   "shop_trip",
    "connect_emulator"
   ]
  },

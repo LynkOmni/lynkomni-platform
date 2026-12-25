@@ -71,6 +71,10 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { SavedShelf, spListHtml, spReadHtml } from "../../../ts/src/savedposts.js";
 import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
 import { acSample, LearnView } from "../../../ts/src/academylearn.js";
+import { MyWallet, WL_GIFT, wlSample } from "../../../ts/src/mywallet.js";
+import { WALLET } from "../../../ts/src/wallet.generated.js";
+import { ScanCam } from "../../../ts/src/scancam.js";
+import { readBar } from "../../../ts/src/barread.js";
 import { MyPapers, MyRewards, rwPapers, rwSample } from "../../../ts/src/myrewards.js";
 import { MyVotes, myVotesHtml, voteCardHtml } from "../../../ts/src/myvotes.js";
 import type { MvLook, MvVote } from "../../../ts/src/myvotes.js";
@@ -136,7 +140,7 @@ const S = {
   app: null as null | { status: ApplicationStatus; steps: Record<RegistrationStep, boolean>; lynkoid?: string },
   restrictedUntil: 0,
   // INTERFACE UPDATE 73.9 (section 7): the one Scan and the pay focus frame
-  scan: { text: "", read: null as CodeRead | null, camera: "off" as "off" | "on" | "none" }, pay: { step: "review" as PayStep, way: "", ref: "", at: 0 }, payRefused: false,
+  scan: { text: "", read: null as CodeRead | null, camera: "off" as "off" | "on" | "none" }, pay: { step: "review" as PayStep, way: "", ref: "", at: 0, trip: "", amount: 1850 }, payRefused: false,
   workspaces: [] as { entity: "person" | "company" | "organisation" }[],
   testSize: "auto", override: null as string | null, choice: null as Choice | null,
   idCheck: null as null | "sent" | "confirmed", cases: [] as { side: "internal" | "external"; ref: string }[],
@@ -436,6 +440,16 @@ const LV = new LearnView({ t, icon: (id) => icon(id), today: lvDay, lang: () => 
 const mrDec = (): number => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2;
 const mrMoney = (n: number): string => new Intl.NumberFormat(locale(), { style: "currency", currency: pack().currency }).format(n / 10 ** mrDec());
 const MR = new MyRewards({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "mr:", online: () => S.link !== "offline", money: mrMoney }, rwSample(lvDay(), mrDec() ? 10 ** mrDec() : 100), "amina");
+// Gift cards, store credit, orders waiting and scan and pay yourself (SERVICES UPDATE 67.2): a sample; in use the cloud answers (services/wallet.py)
+/** A fair draw from 0 up to n - 1 (n at most 256): a number that is too big is drawn again. This page does not carry ts/src/emulator.ts. */
+const wlDraw = (n: number): number => { const b = new Uint8Array(1); for (;;) { crypto.getRandomValues(b); const v = b[0]! >>> (n === 1 ? 8 : 8 - (32 - Math.clz32(n - 1))); if (v < n) return v; } };
+const wlDigits = (): string => Array.from({ length: WALLET.show.digits }, () => wlDraw(10)).join("");
+const wlGo = (to: "shopping" | "pay" | boolean): void => { if (to === "shopping" || to === "pay") S.screen = to; draw(); };
+let WL_CAM: ScanCam | null = null;
+const MW: MyWallet = new MyWallet({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "wl:", online: () => S.link !== "offline", money: mrMoney }, {
+  code: wlDigits, gift: () => Array.from({ length: 24 }, () => "abcdefghjkmnpqrstuvwxyz23456789"[wlDraw(31)]).join(""), look: () => wlDraw(WALLET.scan_pay.check_one_in_default) === 0,
+  later: (fn) => { window.setTimeout(() => { fn(); if (S.screen === "shopping") draw(); }, 1500); }, copy: (text) => { try { void navigator.clipboard?.writeText(text).catch(() => undefined); } catch { /* the link stays on screen to be copied by hand */ } },
+  camera: () => (WL_CAM ??= new ScanCam(PM_GATE, (text) => { MW.read(text); draw(); }, () => draw(), "wlVideo", readBar)).view(), pay: (total, shop) => { S.pay = { step: "review", way: "", ref: `trip-${Date.now()}`, at: 0, trip: shop, amount: total }; } }, wlSample(mrDec() ? 10 ** mrDec() : 100));
 const MRP = new MyPapers({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "mrp:", online: () => S.link !== "offline" }, rwPapers(lvDay()));
 // LynkID: what LynkOmni keeps about this person and the privacy checkup (ts/src/mydata.ts); in use the cloud sends it (identity/my_data.py kept and checkup)
 let MD_MEM = [{ id: "1", what: "pd_eg_shop", at: T_NOW() - 30 * DAY }, { id: "2", what: "pd_eg_short", at: T_NOW() - 90 * DAY }];
@@ -485,7 +499,7 @@ const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";
 const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
 const placeMenu = (look: "row" | "column" | "list"): string => placeMenuHtml(personLook(), { page: S.screen, look, of: (p) => ({ label: t(`page_${p}`), icon: PAGE_ICON[p as Page] ?? "ui-grid" }) });
 const PAGE_ICON: Record<Page, string> = { learning: "ui-doc", overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
-  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc", checks: "ui-check", votes: "product-vote" };
+  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc", checks: "ui-check", votes: "product-vote", shopping: "ui-cart" };
 const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : S.screen === "pay" ? "/pay" : pagePath(S.screen));
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: false, forcedOffline: false });
 const statePic = (kind: StateKind): Pic | null => {
@@ -599,7 +613,8 @@ function authRecover(): string { wySync(); return `${authMark()}<div class="wy-s
 const SCAN_SAMPLES = [
   { kind: "pay", text: "https://pay.lynkomni.com/listings/LOLST-2026-1222-0014" }, { kind: "collect", text: "https://shop.lynkomni.com/track/LOSHP-2026-1222-0030" },
   { kind: "join_queue", text: "https://shop.lynkomni.com/mamas.kitchen/queue" }, { kind: "connect_emulator", text: "https://app.lynkomni.com/business/emulators?code=K7M2QX" },
-  { kind: "open_ballot", text: "https://vote.lynkomni.com/ballot#k3Jd-88xQ_2" }, { kind: "open", text: "https://shop.lynkomni.com/track/LOORD-2026-1222-0048" }];
+  { kind: "open_ballot", text: "https://vote.lynkomni.com/ballot#k3Jd-88xQ_2" }, { kind: "open", text: "https://shop.lynkomni.com/track/LOORD-2026-1222-0048" },
+  { kind: "gift", text: `${WL_GIFT}SAMPLE-GIFT` }, { kind: "shop_trip", text: "https://shop.lynkomni.com/corner.shop/scan-and-pay" }];
 /** The country's own ways to pay from its pack, never cash (a remote payment). */
 const payWays = () => paymentOptions(pack(), pack().sample).map((m) => ({ id: m.id, label: `ft_pm_${m.id}` in EN ? t(`ft_pm_${m.id}`) : m.label, icon: m.icon }));   // brands stay names; the general ways are translated
 let CAM: { stream: MediaStream; stop: () => void } | null = null;
@@ -624,18 +639,20 @@ function camSeen(): void {
 /** The step a code opens. Nothing is paid, joined, collected or connected by the scan itself. */
 function openCode(r: CodeRead): void {
   record("CodeOpened", "device", { kind: r.kind, host: r.host, path: r.path });
-  S.scan = { text: "", read: null, camera: "off" };
-  if (r.kind === "pay") { S.pay = { step: "review", way: "", ref: r.value, at: 0 }; S.screen = "pay"; }
+  const raw = S.scan.text; S.scan = { text: "", read: null, camera: "off" };   // a gift's code goes straight to the wallet and into no record
+  if (r.kind === "pay") { S.pay = { step: "review", way: "", ref: r.value, at: 0, trip: "", amount: 1850 }; S.screen = "pay"; }
+  else if (r.kind === "gift") { MW.openGift(raw); S.screen = "wallet"; }
+  else if (r.kind === "shop_trip") { MW.startAt("corner"); S.screen = "shopping"; }
   else S.screen = r.kind === "collect" ? "collect" : r.kind === "join_queue" ? "tickets" : r.kind === "connect_emulator" ? "businesses" : r.kind === "open_ballot" ? "votes" : r.path.startsWith("/track/") ? "orders" : "overview";
 }
 function paySend(): void {
   if (S.pay.step !== "review" || S.link === "offline") return;
   S.pay.step = payMove("review", "waiting"); const ref = S.pay.ref;
-  record("PaymentRequested", "device", { for: ref, way: S.pay.way || payWays()[0]?.id, amount_minor: 1850, currency: pack().currency });
+  record("PaymentRequested", "device", { for: ref, way: S.pay.way || payWays()[0]?.id, amount_minor: S.pay.amount, currency: pack().currency });
   window.setTimeout(() => {   // the sandbox provider's answer: written by the cloud, never by the device
     if (S.pay.ref !== ref || S.pay.step !== "waiting") return;
     S.pay.step = payMove("waiting", S.payRefused ? "failed" : "done"); S.pay.at = T_NOW();
-    record(S.pay.step === "done" ? "PaymentConfirmed" : "PaymentFailed", "server", { for: ref }); draw();
+    record(S.pay.step === "done" ? "PaymentConfirmed" : "PaymentFailed", "server", { for: ref }); if (S.pay.trip && S.pay.step === "done") MW.answered(true); draw();
   }, 1200);
 }
 
@@ -649,12 +666,13 @@ function page(): string {
     case "checks": return `${pageTitle("checks")}${myChecksHtml(MCK, mcLook())}`;
     case "votes": return `${pageTitle("votes")}${mvPage()}`;
     case "learning": S.learn = LV.place(); return `${pageTitle("learning")}<p class="note">${esc(t("ac_mine"))}</p>${LV.html()}`;
+    case "shopping": if (S.pay.trip && (S.pay.step === "review" || S.pay.step === "failed")) { MW.answered(false); S.pay.trip = ""; } return `${pageTitle("shopping")}${MW.shoppingHtml()}`;   // back from paying: the bag as it was
     case "saved": return `${pageTitle("saved")}<div class="sp">${SPV.open ? spReadHtml(spView(), spLook()) : spListHtml(spView(), spLook())}</div>`;
     case "scan": return `${pageTitle("scan")}${oneScanHtml(personLook(), { ...S.scan, online: S.link !== "offline", samples: SCAN_SAMPLES })}`;
     case "me": return `${pageTitle("me")}<div class="card"><h2>${esc(t("person_name"))}</h2><p class="muted"><span dir="ltr">@${esc(S.signUp.username || "grace.k")}</span></p><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span></div></div>${S.size === "computer" ? "" : `<div class="card pn-mecard">${placeMenu("list")}</div>`}`;
     case "pay": {
       if (!ready("paylinks")) return `<div class="card pn-pay">${comingSoon(t("pn_k_pay"), t, statePic("coming_soon"), S.notified.has("paylinks"))}</div>`;
-      return payHtml(personLook(), { step: S.pay.step, name: t("shop_name"), handle: "mamas.kitchen", what: t("pn_sample_item"), amount: money(1850), ways: payWays(), way: S.pay.way || payWays()[0]?.id || "", online: S.link !== "offline", ...(S.pay.at ? { when: whenOf(S.pay.at) } : {}) });
+      return payHtml(personLook(), { step: S.pay.step, ...(S.pay.trip ? { name: t(S.pay.trip), handle: "corner.shop", what: t("wl_bag"), amount: mrMoney(S.pay.amount) } : { name: t("shop_name"), handle: "mamas.kitchen", what: t("pn_sample_item"), amount: money(1850) }), ways: payWays(), way: S.pay.way || payWays()[0]?.id || "", online: S.link !== "offline", ...(S.pay.at ? { when: whenOf(S.pay.at) } : {}) });
     }
     case "overview": {
       const todo = S.passkeys.length < 2;
@@ -690,7 +708,7 @@ function page(): string {
     case "wallet": return `${pageTitle("wallet")}<div class="rw-cards">
       <div class="card rw-card"><h2>${esc(t("wallet_points"))}</h2>${rows(MR.points().map((x) => kv(esc(x), "")))}<div class="actions"><button class="secondary" data-act="go:memberships">${esc(t("page_memberships"))}</button></div></div>
       <div class="card rw-card"><h2>${esc(t("wallet_vouchers"))}</h2>${rows(MR.vouchers().map((x) => kv(esc(x.what), esc(x.until))))}</div>
-      <div class="card rw-card"><h2>${esc(t("rw_kept_h"))}</h2>${MRP.html()}</div></div><div class="cards">${cardsByGroup()}</div>`;
+      ${MW.walletHtml()}<div class="card rw-card"><h2>${esc(t("rw_kept_h"))}</h2>${MRP.html()}</div></div><div class="cards">${cardsByGroup()}</div>`;
     case "billing": return `${pageTitle("billing")}<div class="cards">
       <div class="card"><h2>${esc(t("shop_name"))}</h2>${rows([kv(esc(t("plan_line", { family: "LynkPOS", tier: "Plus" })), esc(t("next_bill", { amount: money(1200), when: dateOf(now + 7 * DAY) })), `<button class="secondary" data-act="plan:change">${esc(t("change_plan"))}</button>`)])}<div class="actions"><button class="secondary" data-act="go:transactions">${esc(t("invoices"))}</button><button class="secondary" data-act="open:methods">${esc(t("payment_methods"))}</button></div></div>
       <div class="card"><h2>${esc(t("movement_plans"))}</h2>${rows([kv(esc(t("plan_line", { family: "LynkMotion", tier: "Free" })), esc(t("plan_free_note"))), kv(esc(t("plan_line", { family: "LynkGuard", tier: "Free" })), esc(t("plan_free_note")))])}<p class="muted">${esc(t("movement_plans_note"))}</p><div class="actions"><button class="secondary" data-act="plan:change">${esc(t("change_plan"))}</button></div></div>
@@ -970,6 +988,7 @@ function act(a: string): void {
       draw(); return;
     }
     case "md": MDP.act(v, S.link !== "offline"); draw(); return;   // LynkID: what is kept, deleted by the person
+    case "wl": wlGo(MW.act(`wl:${v}`)); return;   // gift cards, orders waiting, scan and pay yourself
     case "mrp": MRP.act(`mrp:${v}`); draw(); return;   // the wallet's own copies
     case "mr": MR.act(`mr:${v}`); draw(); return;   // My points and rewards
     case "al": LV.act(`al:${v}`); draw(); return;   // My learning
@@ -989,7 +1008,7 @@ function act(a: string): void {
       if (v === "send") paySend();
       if (v === "again") S.pay.step = payMove("failed", "review");
       if (v === "back") { if (TRAIL?.canBack()) TRAIL.back(); else { S.screen = "scan"; draw(); } return; }
-      if (v === "close") S.screen = "transactions";
+      if (v === "close") S.screen = S.pay.trip ? "shopping" : "transactions";
       draw(); return;
     }
     case "pc": pcAct(v); return;
@@ -1202,7 +1221,7 @@ function init(): void {
   sel.value = "en";
   sel.addEventListener("change", (e) => { S.lang = pick(Object.keys(PACKS).concat(["xx", "xx-rtl"]), (e.target as HTMLSelectElement).value, S.lang); draw(); });
   $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k)}</button>`).join("");
-  $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "pay") S.pay = { step: "review", way: "", ref: "LOLST-2026-1222-0014", at: 0 }; if (picked === "recover") { S.recover = { otherDevice: null, hasCode: null, started: null }; Object.assign(WY.rc, waysStart(T_NOW(), wySample).rc); } if (picked === "signup") { S.signUp = {}; S.username = ""; S.cloud = null; WY.su.done = []; WY.su.start = null; WY.out.provider = null; WY.out.cancelled = null; WY.su.ageOk = false; WY.su.ageConfirm = false; WY.su.birth = { d: "", m: "", y: "" }; } if (picked === "signin") { WY.si.step = "who"; WY.si.via = null; WY.out.provider = null; WY.out.cancelled = null; } draw(); } } });
+  $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "pay") S.pay = { step: "review", way: "", ref: "LOLST-2026-1222-0014", at: 0, trip: "", amount: 1850 }; if (picked === "recover") { S.recover = { otherDevice: null, hasCode: null, started: null }; Object.assign(WY.rc, waysStart(T_NOW(), wySample).rc); } if (picked === "signup") { S.signUp = {}; S.username = ""; S.cloud = null; WY.su.done = []; WY.su.start = null; WY.out.provider = null; WY.out.cancelled = null; WY.su.ageOk = false; WY.su.ageConfirm = false; WY.su.birth = { d: "", m: "", y: "" }; } if (picked === "signin") { WY.si.step = "who"; WY.si.via = null; WY.out.provider = null; WY.out.cancelled = null; } draw(); } } });
   $("#display").addEventListener("click", (e) => {   // Ask now on the Permissions page (the gate shows LynkOmni's card first)
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pm^="ask:"]');
     const k = ACCESS_KINDS.find((x) => `ask:${x}` === b?.dataset["pm"]);
@@ -1226,6 +1245,7 @@ function init(): void {
     if (el.dataset["file"]?.startsWith("su:")) { S.suNote = "su_ok_sample"; draw(); return; }
     if (el.dataset["in"]?.startsWith("su:sk:f:")) { S.suAcct.f[el.dataset["in"].slice(8)] = el.value; return; }
     if (el.dataset["in"]?.startsWith("su:sk:skc:")) { S.suAcct.grid.input(el.dataset["in"].slice(6), el.value); return; }
+    if (el.dataset["in"]?.startsWith("wl:")) { MW.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("mr:")) { MR.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("al:")) { if (!LV.redraws(el.dataset["in"])) LV.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"] === "mc:yncode") { MCK.yes.typed = el.value; return; }

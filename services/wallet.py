@@ -137,6 +137,7 @@ class Wallet:
         if not x["lines"]: raise ValueError("the bag is empty")
         if t["waits"]: raise PermissionError("staff")
         if changed or total != t["total"]: return {"ask_again": t["total"], "changed": changed}
+        if not t["total"]: s._paid(x, _now(now)); return {"total": 0}                       # nothing to pay
         link = s.p.checkout.make(x["m"], "basket", "scan_pay", items=[{"ref": l["code"], "price": l["price"], "qty": l["qty"]} for l in x["lines"]], ref=i, days=1, now=now)
         x["state"], x["link"] = "paying", link["link"]; return {"code": link["code"], "url": link["url"], "total": t["total"]}
 
