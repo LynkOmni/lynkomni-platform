@@ -202,6 +202,47 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_lynkcrm_shows_its_customers_on_the_same_map(self):
+        """LynkCRM's territories: customers are buttons on LynkMap, a group splits as the map comes nearer, and a choice becomes a territory's list."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1400, "height": 1000})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE.replace("map-app", "owner-web"))
+            pg.wait_for_function("()=>globalThis.__lynkLate")   # the office pages are the page's later part
+            pg.wait_for_timeout(500)
+            pg.context.set_offline(True)
+            pg.evaluate("()=>document.querySelector('#stateButtons [data-state=\"fcm:map\"]').click()")
+            pg.wait_for_timeout(1500)
+            marks = lambda: pg.evaluate("()=>[...document.querySelectorAll('#fcmMap button.fm-mark')].filter(e=>e.style.visibility!=='hidden').map(e=>[e.textContent,e.getAttribute('aria-label'),e.getAttribute('aria-pressed')])")
+            said = lambda: pg.evaluate("()=>document.querySelector('#screen [aria-live=polite] strong')?.textContent??''")
+            far = marks()
+            group = next(m for m in far if m[0].startswith("×"))
+            self.assertGreater(sum(int(m[0][1:]) if m[0].startswith("×") else 1 for m in far), 9, f"every placed customer is there: {far}")
+            self.assertIn("1", said())
+            pg.evaluate("n=>[...document.querySelectorAll('#fcmMap button.fm-mark')].find(e=>e.getAttribute('aria-label')===n).click()", group[1])
+            pg.wait_for_timeout(500)
+            self.assertEqual(pg.evaluate("()=>document.activeElement.getAttribute('aria-label')"), group[1], "the keyboard stays on the mark")
+            for _ in range(8):
+                pg.click('#fcmMap [data-fm="in"]')
+                pg.wait_for_timeout(400)
+                near = marks()
+                if not any(m[1] == group[1] for m in near):
+                    break
+            self.assertTrue(near and not any(m[1] == group[1] for m in near), f"the group came apart: {near}")
+            self.assertTrue(all(m[2] == "true" for m in near if any(n in group[1] for n in m[1].split(" · ")[0].split(", "))), f"each of them is chosen: {near}")
+            pg.click('#fcmMap [data-fm="all"]')
+            pg.wait_for_timeout(900)
+            pg.evaluate("()=>document.querySelector('[data-act=\"of:fc:view\"]').click()")
+            pg.wait_for_timeout(300)
+            self.assertTrue(all(m[2] == "true" for m in marks()), "all shown are chosen")
+            pg.evaluate("()=>document.querySelector('[data-act=\"of:fc:none\"]').click()")
+            pg.wait_for_timeout(300)
+            self.assertTrue(all(m[2] == "false" for m in marks()), "none is chosen")
+            b.close()
+        self.assertEqual(errs, [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -6,6 +6,9 @@ import { LiveCRM } from "../src/crmlive.js";
 import { LiveDeals } from "../src/deallive.js";
 import { FcStaffList, LiveForecast } from "../src/forecastlive.js";
 import type { Territory } from "../src/forecastlive.js";
+import { fmGroups } from "../src/fleetmap.js";
+import { mpFit } from "../src/mapdraw.js";
+import { mwScene } from "../src/mapworld.js";
 import { DataGrid } from "../src/datagrid.js";
 
 const PEOPLE = [{ id: "omar", role: "owner" }, { id: "johnny", role: "manager" }, { id: "dee", role: "staff" }];
@@ -26,22 +29,19 @@ test("a place is read as any map app writes it, never guessed", () => {
   for (const bad of ["", "Kigali", "30.06", "91, 0", "0, 181", "1.9441 S, 30 E", "1,2,3", "90.0000009, 0"]) assert.equal(tmPlace(bad), null, bad);
 });
 
-test("customers fall in squares to scale; one without a place is said, not drawn", () => {
+test("a customer is on the map where someone placed it; one without a place is said, not drawn", () => {
   const { M, X, crm, id, model } = world(), m = X.model(model)!;
   assert.equal(M.set(id["A"]!, null, "johnny").why, "fcm_why_place");
   assert.equal(M.set(id["A"]!, [0, 0], "nobody").why, "fc_why_person");
-  assert.equal(M.frame(m).dots.length, 0);
+  assert.equal(M.dots(m).length, 0);
   M.set(id["A"]!, [0, 0], "dee"); M.set(id["B"]!, [0, 5_000_000], "dee"); M.set(id["C"]!, [4_000_000, 0], "dee");
-  // 5 degrees across 5 squares, 4 degrees up 4 squares: a square is one degree, 111 195 m; A is bottom left, B bottom right, C top left.
-  const f = M.frame(m);
-  assert.equal(Math.round(f.square_m / 1000), 111);
-  assert.deepEqual(f.dots.map((d) => [d.account, d.territory, d.cell]), [[id["A"], "RW", 24], [id["B"], "RW", 29], [id["C"], "KE", 0]]);
+  assert.deepEqual(M.dots(m), [{ account: id["A"], territory: "RW", at: [0, 0] }, { account: id["B"], territory: "RW", at: [0, 5_000_000] }, { account: id["C"], territory: "KE", at: [4_000_000, 0] }]);
   // Far ways are on the mean sphere: 5 x 111.195 = 556.0 km, 4 x 111.195 = 444.8 km, and across sqrt(556.0^2 + 444.8^2) = 712 km.
   assert.deepEqual(M.missing(), [id["D"]]);
   assert.deepEqual(M.balance(m).map((b) => [b.territory, b.customers, b.unplaced, b.across_m === null ? null : Math.round(b.across_m / 1000)]), [["TOP", 4, 1, 712], ["RW", 2, 0, 556], ["KE", 1, 0, null], ["KEY", 1, 1, null]]);
-  assert.deepEqual(M.frame(m, [id["C"]!]).dots.map((d) => [d.x, d.y]), [[5_000, 5_000]], "looked at alone it is in the middle");
   M.set(id["C"]!, [0, 179_500_000], "dee"); M.set(id["A"]!, [0, -179_500_000], "dee"); M.clear(id["B"]!, "dee");
-  assert.ok(M.frame(m).square_m < 25_000, "one degree apart across the date line, not a whole world");
+  // One degree apart across the date line: the whole world is 360 degrees and 512 pixels at zoom 0, so 304 pixels hold one degree at about zoom 7.7.
+  assert.ok(mpFit(M.dots(m).map((d) => d.at), 400, 400).zoom > 7, "never a whole world for two customers next to each other");
   assert.ok(!JSON.stringify(M.log).includes("179"), "the trail never holds a place");
   const twin = crm.addAccount({ name: "Contoso A2", country: "RW" }, "johnny").id!, g = crm.merge("account", [twin, id["A"]!], "johnny", {});
   assert.ok(g.ok); assert.ok(M.placeOf(crm.account(twin) ? twin : id["A"]!), "a merged customer keeps its place");
@@ -65,4 +65,19 @@ test("many places at once: a pasted line keeps both numbers", () => {
   const g = new DataGrid("g", [{ key: "a", label: "a", kind: "text" }, { key: "p", label: "p", kind: "text", rest: true }]);
   assert.equal(g.paste("Contoso A,-1.9441, 30.0619\nContoso B\t1.5\t2.5"), 2);
   assert.deepEqual(g.filled().map((r) => tmPlace(r["p"]!)), [[-1_944_100, 30_061_900], [1_500_000, 2_500_000]]);
+});
+
+test("customers that would cover each other are one mark until the map is near enough", () => {
+  const p = (x: number, y: number) => ({ x, y });
+  // 0 and 1 are 30 apart (one mark), 2 is 40 from 0 and 10 from 1 (its own: a group is measured from its first place), 3 is out of the picture.
+  assert.deepEqual(fmGroups([p(100, 100), p(130, 100), p(140, 100), null, p(300, 300)]), [[0, 1], [2], [4]]);
+  assert.deepEqual(fmGroups([p(200, 100), p(260, 100), p(280, 100)]), [[0], [1, 2]], "twice as near: the first two are apart");
+  assert.deepEqual(fmGroups([]), []);
+});
+
+test("the light world has every country as land with its name, and its larger towns", () => {
+  const w = mwScene((cc) => `<${cc}>`), names = new Set(w.labels.filter((l) => l.kind === "country").map((l) => l.name));
+  for (const cc of ["RW", "CM", "KE", "FJ", "KI", "US", "RU"]) assert.ok(names.has(`<${cc}>`), cc);
+  assert.ok(w.labels.some((l) => l.kind === "city" && l.name === "Nairobi")); assert.ok(w.areas.length > 200);
+  assert.ok(w.areas.every((a) => a.rings.length > 0 && a.rings.every((r) => r.m.length >= 8)), "no piece of land is too thin to see");
 });
