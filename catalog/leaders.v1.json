@@ -1193,7 +1193,7 @@
      "build_in": "14"
     }
    ],
-   "tasks_target": 20,
+   "tasks_target": 50,
    "johnny_tasks": [
     "CHT-01",
     "CHT-02",
@@ -1525,7 +1525,7 @@
    "leader": null,
    "sources": [],
    "gaps": [],
-   "tasks_target": 20,
+   "tasks_target": 510,
    "johnny_tasks": [],
    "status": "to_find"
   },
@@ -5000,7 +5000,7 @@
      "where": "catalog/support.v1.json desks; ts/src/supportlive.ts suDesk"
     }
    ],
-   "tasks_target": 20,
+   "tasks_target": 48,
    "johnny_tasks": [
     "SUP-01",
     "SUP-02",

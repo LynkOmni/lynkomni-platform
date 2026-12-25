@@ -2,6 +2,72 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.418.0 (2026-12-25)
+Who builds what, brought up to date.
+- LynkBooking, LynkSupport and LynkChat are built in sessions of their own, in whichever section their work stands. LynkAds and LynkQuery are on the list, waiting to be registered.
+- LynkSupport passes with 48 difficult tasks, LynkChat with 50 and LynkBooking with 510. A service can no longer be marked passed with fewer than its own number.
+
+## v0.417.0 (2026-12-25)
+Contract version 26.
+- What LynkCheck and LynkVote's voters write down, the invitation to vote as a chat card, and LynkGate's two screens.
+- A ballot that was replaced is no longer named in the events, so nobody can learn whose it was.
+- One Business menu again: two copies had grown apart.
+
+## v0.416.0 (2026-12-25)
+Clearer words in every language (Lynk Build E, #475, #478, #479).
+- One polite "you" in Dutch, Romanian, Spanish, Italian, Yoruba and Hungarian, and tone marks on 79 Yoruba texts.
+- A button says what to do in every language. Help texts name a button by the button's own words.
+- In LynkAcc, paying by cash says cash, the same word as at the till.
+
+## v0.415.0 (2026-12-25)
+LynkSentry calls again (lane M4, #477).
+- When whoever has an incident goes quiet, the calls start again. An incident that is passed on stays with the first person until the other accepts.
+
+## v0.414.0 (2026-12-25)
+LIVE ALERTS (#476).
+- Alerts about real life have their own card, words and rules on every screen that shows one. They never say Error or Warning.
+- Seen never closes an alert. Done needs a note, and an alert nobody answers calls the next person.
+
+## v0.413.0 (2026-12-25)
+The ward (the MED session).
+- Beds, medicine rounds that read the wristband before every dose, signs, care, food and fluids, handing over a shift, and leaving.
+
+## v0.412.0 (2026-12-25)
+LynkGate's lane booth and the guard's phone (lane M5, #473).
+- The booth checks a plate or ticket, takes cash or card and opens the gate. The guard's phone checks passes without the internet.
+- In an emergency the booth opens a lane without a PIN, from the lock screen too.
+
+## v0.411.0 (2026-12-25)
+LynkRewards for its members (lane M3).
+- Points, levels, stamp cards, rewards, family, giving, birthdays and paid clubs: the rules and the cloud part. No screens yet.
+- A long text in an editable table shows on several lines.
+
+## v0.410.0 (2026-12-25)
+Section 7's last automations (lane M3).
+- Questions to a shop, receipts and warranties the buyer keeps, reviews asked the day after, pre-orders, payslips told and card renewals.
+
+## v0.409.0 (2026-12-25)
+LynkAcademy (lane M3).
+- The course builder, giving training, marking, live classes, selling courses, My learning also offline, and coding practice. Its 20 tasks passed.
+
+## v0.408.0 (2026-12-25)
+LynkVote for voters (lane M3).
+- vote.lynkomni.com, My votes, petitions, contests, code sheets, lost codes and polling problems. Its 20 tasks passed.
+- Ballots, shuffles and trustees' parts are checked more strictly, a repeated ballot counts once, and none is taken after closing.
+
+## v0.407.0 (2026-12-25)
+LynkID (lane M3).
+- What LynkOmni keeps about a person in one place, a privacy checkup, taking the data away, bringing settings back and saved addresses. Its 20 tasks passed.
+
+## v0.406.0 (2026-12-25)
+LynkCheck in full (lane M3).
+- Check codes, a flow builder, cases, partners and their fees, the review desk, the scanner, inspections, papers and badges, sealed bids and fair draws, yes or no questions, My checks and the trust page.
+- 18 of its 20 difficult tasks passed. One waits for section 9 and one for section 11.
+
+## v0.405.0 (2026-12-25)
+A Storefront's public side for its owner (lane M3).
+- Switches for search, the product feed and AI readers, an own address, complete items, and deleting the Storefront.
+
 ## v0.404.1 (2026-12-24)
 GitHub's screen checks finish sooner.
 - Each language and each device's dark theme is now walked by one part. All 20 parts repeated English and the dark theme before.
