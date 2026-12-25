@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "da9ef90905fbab2d925cb15b9036a9a43e9925300792cccd3aea1350eb539ac6",
+ "source_sha256": "609c7c934db4dc2a937906cf19853f4efd3e001a37f7238eeee75953b5faadc1",
  "texts": {
   "kc_check": "Een code controleren",
   "kc_code": "Code op het papier, ticket of label",
@@ -360,6 +360,9 @@
   "yn_sent": "Zij hebben ja gehoord, en verder niets.",
   "yn_title": "Een ja-of-neevraag beantwoorden",
   "yn_wait": "Wachten op het ja",
-  "yn_yes": "De persoon zei ja"
+  "yn_yes": "De persoon zei ja",
+  "kc_board": "Scan om te controleren",
+  "kc_board_sub": "Is uw papier, ticket of product echt? Scan dit met uw telefoon en typ daarna de code.",
+  "kc_made": "Gemaakt door {name} op {day}"
  }
 }

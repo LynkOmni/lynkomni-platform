@@ -763,6 +763,9 @@
   "pv_view": "表示のみ",
   "pv_viewer": "閲覧者",
   "pv_weekly": "毎週",
-  "pv_what_matters_most": "最も重要なこと"
+  "pv_what_matters_most": "最も重要なこと",
+  "pf_found_report": "見つけられ方",
+  "pv_daily": "毎日",
+  "pv_month_total": "月間合計"
  }
 }

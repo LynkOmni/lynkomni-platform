@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "da9ef90905fbab2d925cb15b9036a9a43e9925300792cccd3aea1350eb539ac6",
+ "source_sha256": "609c7c934db4dc2a937906cf19853f4efd3e001a37f7238eeee75953b5faadc1",
  "texts": {
   "kc_check": "Verificați un cod",
   "kc_code": "Codul de pe hârtie, bilet sau etichetă",
@@ -360,6 +360,9 @@
   "yn_sent": "Li s-a spus da și nimic altceva.",
   "yn_title": "Răspundeți la o întrebare cu da sau nu",
   "yn_wait": "Se așteaptă un da",
-  "yn_yes": "Persoana a spus da"
+  "yn_yes": "Persoana a spus da",
+  "kc_board": "Scanați pentru verificare",
+  "kc_board_sub": "Este autentic documentul, biletul sau produsul dumneavoastră? Scanați acest cod cu telefonul, apoi scrieți codul lui.",
+  "kc_made": "Făcut de {name} la {day}"
  }
 }

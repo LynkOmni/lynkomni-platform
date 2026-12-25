@@ -763,6 +763,9 @@
   "pv_view": "View only",
   "pv_viewer": "Viewer",
   "pv_weekly": "Weekly",
-  "pv_what_matters_most": "What matters most"
+  "pv_what_matters_most": "What matters most",
+  "pf_found_report": "How people find you",
+  "pv_daily": "Daily",
+  "pv_month_total": "Monthly total"
  }
 }

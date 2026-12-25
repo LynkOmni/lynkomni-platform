@@ -1593,6 +1593,8 @@
   "your_handle_business": "L'handle della sua attività",
   "your_handle_partner": "Il suo handle da partner",
   "your_handle_shop": "L'handle del suo negozio",
-  "your_handle_user": "Il suo nome utente"
+  "your_handle_user": "Il suo nome utente",
+  "emk_keep_how": "Il cliente scansiona questo con LynkOmni. Funziona una volta, per un'ora.",
+  "emk_keep_wait": "Questo dispositivo è offline. Il documento arriva al cliente quando torna online."
  }
 }

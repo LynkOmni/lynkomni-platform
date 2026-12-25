@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "da9ef90905fbab2d925cb15b9036a9a43e9925300792cccd3aea1350eb539ac6",
+ "source_sha256": "609c7c934db4dc2a937906cf19853f4efd3e001a37f7238eeee75953b5faadc1",
  "texts": {
   "kc_check": "Comprobar un código",
   "kc_code": "Código del papel, la entrada o la etiqueta",
@@ -360,6 +360,9 @@
   "yn_sent": "Se les dijo sí, y nada más.",
   "yn_title": "Responder una pregunta de sí o no",
   "yn_wait": "Esperando su sí",
-  "yn_yes": "Dijo que sí"
+  "yn_yes": "Dijo que sí",
+  "kc_board": "Escanee para comprobar",
+  "kc_board_sub": "¿Es auténtico su papel, su entrada o su producto? Escanee esto con su teléfono y escriba su código.",
+  "kc_made": "Hecho por {name} el {day}"
  }
 }

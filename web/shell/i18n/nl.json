@@ -1593,6 +1593,8 @@
   "your_handle_business": "De handle van uw bedrijf",
   "your_handle_partner": "Uw partnerhandle",
   "your_handle_shop": "De handle van uw winkel",
-  "your_handle_user": "Uw gebruikersnaam"
+  "your_handle_user": "Uw gebruikersnaam",
+  "emk_keep_how": "De klant scant dit met LynkOmni. Het werkt één keer, een uur lang.",
+  "emk_keep_wait": "Dit apparaat is offline. Het document bereikt de klant zodra het weer online is."
  }
 }

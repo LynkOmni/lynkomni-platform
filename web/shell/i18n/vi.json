@@ -1593,6 +1593,8 @@
   "your_handle_business": "Tên định danh doanh nghiệp của bạn",
   "your_handle_partner": "Tên định danh đối tác của bạn",
   "your_handle_shop": "Tên định danh cửa hàng của bạn",
-  "your_handle_user": "Tên người dùng của bạn"
+  "your_handle_user": "Tên người dùng của bạn",
+  "emk_keep_how": "Khách hàng quét mã này bằng LynkOmni. Mã dùng được một lần, trong một giờ.",
+  "emk_keep_wait": "Thiết bị này đang ngoại tuyến. Giấy tờ đến tay khách khi có mạng trở lại."
  }
 }

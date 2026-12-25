@@ -230,6 +230,7 @@
    "open_ballot",
    "gift",
    "shop_trip",
+   "keep_paper",
    "connect_emulator"
   ]
  },
@@ -895,7 +896,8 @@
     "booking-page",
     "health-supply",
     "property-home",
-    "property-care-phone"
+    "property-care-phone",
+    "check-phone"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",

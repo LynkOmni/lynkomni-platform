@@ -1593,6 +1593,8 @@
   "your_handle_business": "Identifikator vaše firme",
   "your_handle_partner": "Vaš partnerski identifikator",
   "your_handle_shop": "Identifikator vaše prodavnice",
-  "your_handle_user": "Vaše korisničko ime"
+  "your_handle_user": "Vaše korisničko ime",
+  "emk_keep_how": "Kupac ovo skenira pomoću LynkOmni. Radi jednom, tokom jednog sata.",
+  "emk_keep_wait": "Ovaj uređaj je van mreže. Dokument stiže kupcu kada se veza vrati."
  }
 }

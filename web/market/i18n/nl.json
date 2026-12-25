@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
  "texts": {
   "mk_accept": "Accepteren",
   "mk_add": "In winkelmand leggen",
@@ -353,6 +353,15 @@
   "mkd_wants": "De koper wil graag: {what}",
   "mkd_words_few": "Een woord verschijnt pas na {n} bezoeken.",
   "mk_v_named": "Mijn naam erbij tonen",
-  "mk_v_unnamed": "Niemand ziet wie het heeft geschreven."
+  "mk_v_unnamed": "Niemand ziet wie het heeft geschreven.",
+  "mk_away": "{distance} van de winkel",
+  "mk_directions": "Hoe komt u er",
+  "mk_to_home": "Thuis",
+  "mk_to_other": "Ander",
+  "mk_to_work": "Werk",
+  "mk_where": "Waarheen",
+  "mk_where_add": "Een adres toevoegen",
+  "mk_where_need": "Voeg een adres toe, zodat de winkel kan bezorgen.",
+  "mk_where_pin": "Dit adres heeft geen plek op de kaart, dus een tarief op afstand is niet bekend."
  }
 }

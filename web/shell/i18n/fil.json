@@ -1593,6 +1593,8 @@
   "your_handle_business": "Ang handle ng negosyo mo",
   "your_handle_partner": "Ang partner handle mo",
   "your_handle_shop": "Ang handle ng tindahan mo",
-  "your_handle_user": "Ang username mo"
+  "your_handle_user": "Ang username mo",
+  "emk_keep_how": "Ini-scan ito ng customer gamit ang LynkOmni. Gumagana ito nang isang beses, sa loob ng isang oras.",
+  "emk_keep_wait": "Offline ang device na ito. Darating sa customer ang dokumento kapag online na ulit."
  }
 }

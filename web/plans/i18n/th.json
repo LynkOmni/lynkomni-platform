@@ -763,6 +763,9 @@
   "pv_view": "ดูอย่างเดียว",
   "pv_viewer": "ผู้ดู",
   "pv_weekly": "รายสัปดาห์",
-  "pv_what_matters_most": "สิ่งที่สำคัญที่สุด"
+  "pv_what_matters_most": "สิ่งที่สำคัญที่สุด",
+  "pf_found_report": "ผู้คนพบคุณอย่างไร",
+  "pv_daily": "รายวัน",
+  "pv_month_total": "ยอดรวมรายเดือน"
  }
 }

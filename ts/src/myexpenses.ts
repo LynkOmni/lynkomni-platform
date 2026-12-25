@@ -41,6 +41,11 @@ export class MyExpenses {
       ${this.box("shop", "xp_f_shop", this.t("xp_eg_shop"), ' maxlength="80"')}<div class="rw-two">${this.box("amount", "pt_col_amount", eg, ' inputmode="decimal" dir="ltr"')}<label class="field" for="xp-day"><span>${rwEsc(this.t("pt_col_day"))}</span><input id="xp-day" type="date" placeholder="${rwEsc(this.c.today())}" data-in="${rwEsc(this.c.prefix)}day" max="${rwEsc(this.c.today())}" value="${rwEsc(this.f["day"] ?? this.c.today())}"></label></div>
       ${this.file ? uploadHtml(this.file.name, this.c.online() ? 100 : 0, this.c.online() ? "sent" : "queued", this.t) : ""}<div class="actions"><label class="secondary bd-upload" for="xpFile">${this.c.icon("ui-plus")}<span>${rwEsc(this.t("xp_receipt"))}</span></label><input class="bd-file" id="xpFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" data-file="${rwEsc(this.c.prefix)}file">${this.btn("add", "xp_save_line", "primary")}${this.btn("shut", "cancel")}</div></div>`;
   }
+  /** A receipt the person already has, put on their open claim (or a new one). False when that receipt is on a claim already. */
+  fromReceipt(shop: string, day: string, amount: number, number: string): boolean {
+    const X = this.X, open = this.mine().find((c) => c.state === "draft" || c.state === "returned"), id = open?.id ?? X.newClaim(this.me, shop, this.me).id; if (!id) return false;
+    const r = X.addLine(id, { kind: "receipt", day, category: "other", merchant: shop, amount, receiptNo: number }, this.me); if (!r.ok && !open) X.claims = X.claims.filter((c) => c.id !== id); return r.ok;
+  }
   private bad(word: string): void { this.note = { ok: false, word }; }
   act(a: string): boolean {
     if (!a.startsWith(this.c.prefix)) return false; const [k = "", v = ""] = a.slice(this.c.prefix.length).split(/:(.*)/s), X = this.X; this.note = null;

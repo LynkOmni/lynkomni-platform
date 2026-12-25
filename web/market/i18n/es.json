@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
  "texts": {
   "mk_accept": "Aceptar",
   "mk_add": "Añadir a la cesta",
@@ -353,6 +353,15 @@
   "mkd_wants": "El comprador quiere: {what}",
   "mkd_words_few": "Una palabra solo aparece después de {n} visitas.",
   "mk_v_named": "Mostrar mi nombre con ella",
-  "mk_v_unnamed": "Nadie ve quién la escribió."
+  "mk_v_unnamed": "Nadie ve quién la escribió.",
+  "mk_away": "A {distance} de la tienda",
+  "mk_directions": "Cómo llegar",
+  "mk_to_home": "Casa",
+  "mk_to_other": "Otra",
+  "mk_to_work": "Trabajo",
+  "mk_where": "Adónde",
+  "mk_where_add": "Añadir una dirección",
+  "mk_where_need": "Añada una dirección para que la tienda pueda entregar.",
+  "mk_where_pin": "Esta dirección no tiene lugar en el mapa, así que no se conoce el coste por distancia."
  }
 }

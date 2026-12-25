@@ -1593,6 +1593,8 @@
   "your_handle_business": "شناسه کسب‌وکار شما",
   "your_handle_partner": "شناسه همکاری شما",
   "your_handle_shop": "شناسه فروشگاه شما",
-  "your_handle_user": "نام کاربری شما"
+  "your_handle_user": "نام کاربری شما",
+  "emk_keep_how": "مشتری این را با LynkOmni اسکن می‌کند. یک بار و تا یک ساعت کار می‌کند.",
+  "emk_keep_wait": "این دستگاه برون‌خط است. سند پس از برخط شدن به مشتری می‌رسد."
  }
 }

@@ -1593,6 +1593,8 @@
   "your_handle_business": "Bedriftens identifikator",
   "your_handle_partner": "Partnerens identifikator",
   "your_handle_shop": "Butikkens identifikator",
-  "your_handle_user": "Brukernavnet ditt"
+  "your_handle_user": "Brukernavnet ditt",
+  "emk_keep_how": "Kunden skanner dette med LynkOmni. Det virker én gang, i én time.",
+  "emk_keep_wait": "Denne enheten er uten nett. Dokumentet når kunden når den er på nett igjen."
  }
 }

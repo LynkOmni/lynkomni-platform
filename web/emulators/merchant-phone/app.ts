@@ -9,6 +9,7 @@
 import { sampleAdverts } from "../../../ts/src/adpagesview.js";
 import { studioFile } from "../../../ts/src/adstudio.js";
 import type { AdPages, AdpHost, AdpLook } from "../../../ts/src/adpagesview.js";
+import { qrSvg } from "../../../ts/src/qr.js";
 import { SHARED_PAGES, sampleShared, sharedPage, sharedTitle, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
 import type { SharedLook, SharedPage, ConsentLink } from "../../../ts/src/sharedview.js";
 import { hintFor } from "../../../ts/src/hints.js";
@@ -20,7 +21,8 @@ import { ACCESS_KINDS, AccessGate, BASE_ROLES, accessState, deviceAccessHtml, pe
 import type { Access, AccessState, PmPerson } from "../../../ts/src/permissions.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
 import { outsideShown } from "../../../ts/src/waysin.js";
-import { avatarHtml, setBrandPlaceholders, brandSettingsHtml, brandStart, brandAct, brandInput, brandPicture, brandColourFrom, fitBox, trimBox, smallerSize } from "../../../ts/src/brandview.js";
+import { brandSettingsHtml, brandStart, brandAct, brandInput, brandPicture, brandColourFrom, fitBox, trimBox, smallerSize } from "../../../ts/src/brandview.js";
+import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/avatar.js";
 import { BRANDING } from "../../../ts/src/branding.generated.js";
 import type { BrandPic } from "../../../ts/src/brandview.js";
 import { tokens } from "../../../ts/src/tokens.js";
@@ -2170,6 +2172,7 @@ const DM = new DeviceMode(DEVICES, "smartphone");
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A): the connect request, the disconnected and locked screens,
  *  practice mode, key tones and vibration, the hardware helper and the delivery menu. */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.merchant_phone", "Phone", { short_side: 390, touch: true, camera: true, speaker: true, device_print: true }, "android"), (type, payload, origin) => { emit(type, payload, origin); });
+KIT.keepQr = (address, label) => qrSvg(address, label, esc);   // "To their LynkOmni account" (70.16): the customer scans it
 KIT.role = () => staffTill() ? (GATE.role() || null) : S.role;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => online(), redraw: () => draw() });
 /** The part of the screen that scrolls. A tap on a page keeps the reader where they were; only another place starts at its top. */

@@ -1593,6 +1593,8 @@
   "your_handle_business": "내 비즈니스 핸들",
   "your_handle_partner": "내 파트너 핸들",
   "your_handle_shop": "내 가게 핸들",
-  "your_handle_user": "내 사용자 이름"
+  "your_handle_user": "내 사용자 이름",
+  "emk_keep_how": "고객이 LynkOmni로 스캔합니다. 한 시간 동안 한 번만 쓸 수 있습니다.",
+  "emk_keep_wait": "이 기기는 오프라인입니다. 다시 온라인이 되면 문서가 고객에게 전달됩니다."
  }
 }

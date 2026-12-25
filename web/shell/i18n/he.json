@@ -1593,6 +1593,8 @@
   "your_handle_business": "מזהה העסק שלך",
   "your_handle_partner": "מזהה השותף שלך",
   "your_handle_shop": "מזהה החנות שלך",
-  "your_handle_user": "שם המשתמש שלך"
+  "your_handle_user": "שם המשתמש שלך",
+  "emk_keep_how": "הלקוח סורק את זה עם LynkOmni. זה פועל פעם אחת, במשך שעה.",
+  "emk_keep_wait": "המכשיר הזה לא מקוון. המסמך יגיע ללקוח כשיחזור לרשת."
  }
 }

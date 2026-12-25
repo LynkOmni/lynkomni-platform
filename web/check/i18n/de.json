@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "da9ef90905fbab2d925cb15b9036a9a43e9925300792cccd3aea1350eb539ac6",
+ "source_sha256": "609c7c934db4dc2a937906cf19853f4efd3e001a37f7238eeee75953b5faadc1",
  "texts": {
   "kc_check": "Code prüfen",
   "kc_code": "Code auf Papier, Ticket oder Etikett",
@@ -360,6 +360,9 @@
   "yn_sent": "Ihr Ja wurde mitgeteilt, sonst nichts.",
   "yn_title": "Eine Ja-oder-Nein-Frage beantworten",
   "yn_wait": "Warten auf das Ja",
-  "yn_yes": "Die Person hat Ja gesagt"
+  "yn_yes": "Die Person hat Ja gesagt",
+  "kc_board": "Zum Prüfen scannen",
+  "kc_board_sub": "Ist Ihr Papier, Ihr Ticket oder Ihr Produkt echt? Scannen Sie dies mit Ihrem Telefon und geben Sie dann den Code ein.",
+  "kc_made": "Ausgestellt von {name} am {day}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "da9ef90905fbab2d925cb15b9036a9a43e9925300792cccd3aea1350eb539ac6",
+ "source_sha256": "609c7c934db4dc2a937906cf19853f4efd3e001a37f7238eeee75953b5faadc1",
  "texts": {
   "kc_check": "Controlla un codice",
   "kc_code": "Codice sul foglio, biglietto o etichetta",
@@ -360,6 +360,9 @@
   "yn_sent": "È stato detto loro sì, e nient'altro.",
   "yn_title": "Rispondi a una domanda sì o no",
   "yn_wait": "In attesa del suo sì",
-  "yn_yes": "Ha detto sì"
+  "yn_yes": "Ha detto sì",
+  "kc_board": "Scansiona per controllare",
+  "kc_board_sub": "Il tuo foglio, biglietto o prodotto è vero? Scansiona questo con il telefono, poi scrivi il suo codice.",
+  "kc_made": "Fatto da {name} il {day}"
  }
 }

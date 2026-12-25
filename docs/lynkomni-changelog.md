@@ -2,6 +2,13 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.449.0 (2026-12-25)
+LynkCheck on its own devices, and the price of one more device (owner, 25 December 2026).
+- One more LynkCheck staff device costs $8 a month on LynkCheck Plus and Pro. Plus with three more devices is $33 for five; LynkCheck Pro has five for $29, so moving up stays the better deal.
+- The price is pinned by the price test, which now checks LynkCheck like every other product. The revenue model was run again: extra LynkCheck devices are not in its assumed figures, so no figure moved.
+- LynkCheck has its staff phone (Scan and check, and Inspections), and works on LynkKiosk, LynkDScreen and the basic phone (lane M3).
+- Lane M3 also: how people find you in LynkGrow, saved addresses, receipts in the customer's own account, Back that names where it goes, a business's own look on its pages, and links that leave only through the notice.
+
 ## v0.448.1 (2026-12-25)
 LynkSchool's pages open in the Business app.
 - A tap on a LynkSchool page in the Business app now opens it; before, nothing happened. A test finds any section whose pages do not open.

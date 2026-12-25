@@ -491,6 +491,7 @@ DEVICES = {
     "booking-ticket-checker": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "booking-check-in-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "booking-arrivals-board": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "check-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-patrol-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-clinic": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # MED (blueprint 121)
     "health-laboratory": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

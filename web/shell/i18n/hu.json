@@ -1593,6 +1593,8 @@
   "your_handle_business": "A vállalkozása azonosítója",
   "your_handle_partner": "A partnerazonosítója",
   "your_handle_shop": "Az üzlete azonosítója",
-  "your_handle_user": "Felhasználóneve"
+  "your_handle_user": "Felhasználóneve",
+  "emk_keep_how": "Az ügyfél a LynkOmnival olvassa be. Egyszer, egy órán át működik.",
+  "emk_keep_wait": "Ez az eszköz offline. A dokumentum akkor ér az ügyfélhez, amikor újra online lesz."
  }
 }

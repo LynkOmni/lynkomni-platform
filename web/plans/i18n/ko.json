@@ -763,6 +763,9 @@
   "pv_view": "보기 전용",
   "pv_viewer": "열람자",
   "pv_weekly": "매주",
-  "pv_what_matters_most": "가장 중요한 것"
+  "pv_what_matters_most": "가장 중요한 것",
+  "pf_found_report": "사람들이 나를 찾는 방법",
+  "pv_daily": "매일",
+  "pv_month_total": "월 합계"
  }
 }

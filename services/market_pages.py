@@ -127,6 +127,15 @@ class MarketPages:
         if n: tenth = (20 * x["stars_sum"] + n) // (2 * n); d["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": f"{tenth // 10}.{tenth % 10}", "reviewCount": n}
         return json.dumps(d, ensure_ascii=False).replace("<", "\\u003c")
 
+    def shop_data(s, m):
+        """Structured data for the shop's own page: its name, its page, what it sells and, when the shop shows where it is, the place."""
+        p = (s.k.shops.get(m) or {}).get("place"); six = lambda n: f"{'-' if n < 0 else ''}{abs(n) // 1_000_000}.{abs(n) % 1_000_000:06d}"
+        d = {"@context": "https://schema.org", "@type": "Store" if p else "OnlineStore", "name": s.k._biz(m)["name"], "url": s.home(m), "currenciesAccepted": s.k._biz(m)["currency"]}
+        if p: d["geo"] = {"@type": "GeoCoordinates", "latitude": six(p[0]), "longitude": six(p[1])}
+        logo = next((u for u in (s.media(i) for i in s.p.images.shown(m, "logo", m)) if u), None)
+        if logo: d["logo"] = d["image"] = logo
+        return json.dumps(d, ensure_ascii=False).replace("<", "\\u003c")
+
     def feed(s, m):
         """The product feed other sales channels read, in the open RSS form with the usual product fields; None while it is off."""
         if not s._on(m, "feed"): return None

@@ -1593,6 +1593,8 @@
   "your_handle_business": "Identificatorul firmei",
   "your_handle_partner": "Identificatorul partenerului",
   "your_handle_shop": "Identificatorul magazinului",
-  "your_handle_user": "Numele dvs. de utilizator"
+  "your_handle_user": "Numele dvs. de utilizator",
+  "emk_keep_how": "Clientul scanează acest cod cu LynkOmni. Funcționează o singură dată, timp de o oră.",
+  "emk_keep_wait": "Acest dispozitiv este offline. Documentul ajunge la client când revine online."
  }
 }

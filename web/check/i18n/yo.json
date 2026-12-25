@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "da9ef90905fbab2d925cb15b9036a9a43e9925300792cccd3aea1350eb539ac6",
+ "source_sha256": "609c7c934db4dc2a937906cf19853f4efd3e001a37f7238eeee75953b5faadc1",
  "texts": {
   "kc_check": "Ṣàyẹ̀wò kóòdù",
   "kc_code": "Kóòdù lórí ìwé, tíkẹ́ẹ̀tì tàbí àmì ọjà",
@@ -360,6 +360,9 @@
   "yn_sent": "Bẹ́ẹ̀ ni nìkan ni a sọ fún wọn.",
   "yn_title": "Dáhùn ìbéèrè bẹ́ẹ̀ ni tàbí bẹ́ẹ̀ kọ́",
   "yn_wait": "A ń dúró de ìdáhùn rẹ̀",
-  "yn_yes": "Ẹni náà gbà bẹ́ẹ̀"
+  "yn_yes": "Ẹni náà gbà bẹ́ẹ̀",
+  "kc_board": "Ṣe àyẹ̀wò nípa sísikáànì",
+  "kc_board_sub": "Ṣé ìwé, tíkẹ́ẹ̀tì tàbí ọjà rẹ jẹ́ ojúlówó? Fi fóònù rẹ sikáànì èyí, lẹ́yìn náà tẹ kóòdù rẹ̀.",
+  "kc_made": "{name} ló ṣe é ní {day}"
  }
 }

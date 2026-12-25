@@ -1593,6 +1593,8 @@
   "your_handle_business": "Handle bisnis Anda",
   "your_handle_partner": "Handle mitra Anda",
   "your_handle_shop": "Handle toko Anda",
-  "your_handle_user": "Nama pengguna Anda"
+  "your_handle_user": "Nama pengguna Anda",
+  "emk_keep_how": "Pelanggan memindai ini dengan LynkOmni. Berfungsi sekali, selama satu jam.",
+  "emk_keep_wait": "Perangkat ini offline. Dokumen sampai ke pelanggan saat kembali online."
  }
 }

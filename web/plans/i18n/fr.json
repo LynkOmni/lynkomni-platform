@@ -763,6 +763,9 @@
   "pv_view": "Consultation seule",
   "pv_viewer": "Lecteur",
   "pv_weekly": "Hebdomadaire",
-  "pv_what_matters_most": "Ce qui compte le plus"
+  "pv_what_matters_most": "Ce qui compte le plus",
+  "pf_found_report": "Comment on vous trouve",
+  "pv_daily": "Chaque jour",
+  "pv_month_total": "Total du mois"
  }
 }

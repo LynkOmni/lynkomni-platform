@@ -1441,6 +1441,14 @@
     "until"
    ],
    "note": "A season permit became free and is offered to the next in line until this time."
+  },
+  "PreOrderMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "pre_order"
+   ],
+   "note": "An order waiting for goods took a step: waiting, arrived, collected or cancelled. Never who waits."
   }
  }
 }

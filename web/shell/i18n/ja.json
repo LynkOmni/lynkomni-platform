@@ -1593,6 +1593,8 @@
   "your_handle_business": "あなたのビジネスのハンドル",
   "your_handle_partner": "あなたのパートナーハンドル",
   "your_handle_shop": "あなたのショップのハンドル",
-  "your_handle_user": "あなたのユーザー名"
+  "your_handle_user": "あなたのユーザー名",
+  "emk_keep_how": "お客様が LynkOmni でこれを読み取ります。使えるのは1回、1時間以内です。",
+  "emk_keep_wait": "この端末はオフラインです。オンラインに戻るとお客様に届きます。"
  }
 }

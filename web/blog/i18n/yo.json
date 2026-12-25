@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "e43da23e77ab65818d85adf05733c812548d5d9b05f83e3c4ff9e48af023764a",
+ "source_sha256": "358ca913954f667330fbaca0879647b42a08cb8370851f0d4f0bee69e3db362e",
  "texts": {
   "lb_add": "Fi apá kan kún un",
   "lb_all": "Gbogbo àkòrí",
@@ -316,6 +316,9 @@
   "lb_use": "Lo èyí",
   "lb_waiting_for": "Ó ń dúró de {part}",
   "lb_when": "Tẹ̀ ẹ́ jáde ní",
-  "lb_yes": "Bẹ́ẹ̀ ni"
+  "lb_yes": "Bẹ́ẹ̀ ni",
+  "lb_sv_away": "Gbé e kúrò",
+  "lb_sv_home": "Fi àwọn àpilẹ̀kọ tuntun hàn ní Ilé mi",
+  "lb_sv_new": "Tuntun lórí LynkBlog"
  }
 }

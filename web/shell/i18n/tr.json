@@ -1593,6 +1593,8 @@
   "your_handle_business": "İşletmenizin kullanıcı adı",
   "your_handle_partner": "Ortak kullanıcı adınız",
   "your_handle_shop": "Mağazanızın kullanıcı adı",
-  "your_handle_user": "Kullanıcı adınız"
+  "your_handle_user": "Kullanıcı adınız",
+  "emk_keep_how": "Müşteri bunu LynkOmni ile tarar. Bir kez ve bir saat boyunca çalışır.",
+  "emk_keep_wait": "Bu cihaz çevrimdışı. Belge, cihaz yeniden çevrimiçi olunca müşteriye ulaşır."
  }
 }

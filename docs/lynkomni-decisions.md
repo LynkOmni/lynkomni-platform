@@ -4,6 +4,7 @@ Every decision the owner made, newest first. Lines are never deleted: a changed 
 
 | Date | Decision | Applied in |
 |---|---|---|
+| 2026-12-25 | Owner: one more LynkCheck staff device costs $8 a month, on LynkCheck Plus and Pro. It follows the locked rule: Pro's price for each of its 5 devices x 1.35, rounded up, so moving up a plan stays the better deal. It replaces "the price waits for the owner". (v0.449.0) | "Use $8. I approve the price for one more LynkCheck staff device: $8 a month, on LynkCheck Plus and Pro" (25 December 2026, 19:44); services/billing.py, tests/test_price_lock.py, blueprint 117.13 |
 | 2026-12-25 | Owner: the word is Ads, never Adverts, everywhere in LynkOmni. (v0.448.0) | "Use the term Ads and not Adverts across the entire LynkOmni ecosystem to follow the naming. Enforce this" (25 December 2026, 16:52) |
 | 2026-12-25 | Owner: every session starts the next piece by itself when one is done, and keeps building while something else takes long, unless it truly must wait. (v0.448.0) | "Always auto start next build when one is done" (25 December 2026, 16:58) |
 | 2026-12-25 | Owner: every map in every service is the full LynkMap, with all its colours and the settings that fit the service, in every build session, now and later; no plain map anywhere. (v0.447.0) | "The full exact Map build on LynkMap should be used everywhere applicable" and "With the applicable settings for the service and color change available for all" (25 December 2026, 16:31 and 16:33) |

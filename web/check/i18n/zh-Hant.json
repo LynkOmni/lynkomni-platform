@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "da9ef90905fbab2d925cb15b9036a9a43e9925300792cccd3aea1350eb539ac6",
+ "source_sha256": "609c7c934db4dc2a937906cf19853f4efd3e001a37f7238eeee75953b5faadc1",
  "texts": {
   "kc_check": "核對代碼",
   "kc_code": "紙張、票券或標籤上的代碼",
@@ -360,6 +360,9 @@
   "yn_sent": "只告訴了他們「是」，沒有其他內容。",
   "yn_title": "回答是或否的問題",
   "yn_wait": "正在等待對方回答「是」",
-  "yn_yes": "對方回答了「是」"
+  "yn_yes": "對方回答了「是」",
+  "kc_board": "掃碼查驗",
+  "kc_board_sub": "您的單據、票或商品是真的嗎？用手機掃描此碼，然後輸入上面的代碼。",
+  "kc_made": "由 {name} 於 {day} 製作"
  }
 }
