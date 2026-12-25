@@ -73,7 +73,7 @@ def main(port, name, path, only=None):
         rows.append({"id": t["id"], "verdict": verdict, "seconds": secs, "tokens": tok, "answer": ans, "facts": job["facts"], "plain": p, "plain_right": plain_right(t, p), "tries": [[x["key"] for x in a["tries"]] for a in job["asks"]]})
         print(t["id"], verdict, secs, "s", tok, "| plain:", plain_right(t, p), p[:100].replace("\n", " "), flush=True)
         for a in ans["asks"]:
-            print("   ", {k: a.get(k) for k in ("ask", "outcome", "value", "sum", "quote", "agreed", "tries")}, flush=True)
+            print("   ", {k: a.get(k) for k in ("ask", "outcome", "value", "unit", "sum", "quote", "agreed", "tries")}, flush=True)
         print("    figures:", [(f["value"], f["name"], f["passage"]) for f in job["facts"]], "tries:", rows[-1]["tries"], flush=True)
     for part in sorted({t["set"] for t in tasks}):
         ids = {t["id"] for t in tasks if t["set"] == part}

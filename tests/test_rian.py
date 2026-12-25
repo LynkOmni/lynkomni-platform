@@ -33,6 +33,19 @@ class Rian(unittest.TestCase):
         a = R.answer(self.go([PLAN, READ] + ['{"sum":"","missing":"rent"}'] * 3))["asks"][0]
         self.assertEqual(a["outcome"], "not_in_documents")
 
+    def test_a_unit_shows_only_when_it_stands_in_the_documents_and_two_tries_name_it(self):
+        def unit(*units):
+            job = R.start("What do both invoices come to?", [{"name": "Bills", "text": "Invoice 1: 200 RWF.\nInvoice 2: 50 RWF, due in 30 days."}], "business_computer")
+            for r in ['{"asks":[{"ask":"total","kind":"number"}]}', '{"facts":[{"name":"one","value":"200","passage":1},{"name":"two","value":"50","passage":1}]}'] + [json.dumps({"sum": "F1 + F2", "unit": u}) for u in units]:
+                R.take(job, r)
+            row = R.answer(job)["asks"][0]
+            self.assertEqual(row["value"], "250")                            # a doubtful unit never takes the figure away
+            return row["unit"]
+        self.assertEqual(unit("RWF", "RWF", "RWF"), "RWF")
+        self.assertEqual(unit("RWF", "", "RWF"), "RWF")
+        for doubt in (("USD", "USD", "USD"), ("RWF", "RWF", "days"), ("RWF", "", ""), ("day", "day", "day"), ("30 days", "30 days", "30 days")):
+            self.assertEqual(unit(*doubt), "", doubt)
+
     def test_quick_tries_alone_never_decide(self):
         seen = []
         replies = iter([PLAN, READ, '{"sum":"F1"}', '{"sum":"F1"}'] + ['{"sum":"F1 - F2"}'] * 3)              # both quick ones misread; the careful ones do not

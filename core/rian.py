@@ -409,13 +409,36 @@ def _standing(job):
     return numbers_in(job["question"], job["decimal"]) + [v for p in _near(job, a) for v in numbers_in(p["text"], job["decimal"])]
 
 
+def _unit(job, r):
+    """The unit a try names, only when it stands as a whole word in the question or the passages shown with it; otherwise ""."""
+    u = _SPACES.sub(" ", r["unit"]).strip() if isinstance(r.get("unit"), str) else ""
+    if not u or len(u) > D["unit_chars"] or re.search(r"[0-9]", digits(u)):
+        return ""
+    a = next(a for a in job["asks"] if a["outcome"] is None)
+    for t in [job["question"]] + [p["text"] for p in _near(job, a)]:
+        t = _SPACES.sub(" ", t)
+        at = t.find(u)
+        while at >= 0:
+            before, after = t[at - 1:at] if at else "", t[at + len(u):at + len(u) + 1]
+            if not (before.isalpha() and u[0].isalpha()) and not ((after.isalpha() or after in tuple("0123456789²³")) and u[-1].isalpha()):
+                return u
+            at = t.find(u, at + 1)
+    return ""
+
+
+def _agreed_unit(tries):
+    """The unit beside an answer: at least unit_tries of the agreeing tries name it and none names another; a doubt shows no unit."""
+    named = [t["unit"] for t in tries if t["unit"]]
+    return named[0] if len(named) >= D["unit_tries"] and len(set(named)) == 1 else ""
+
+
 def _try_sum(job, r):
     known = {f"F{i + 1}": Fraction(f["value"]) for i, f in enumerate(job["facts"])}
     s = r.get("sum") if isinstance(r.get("sum"), str) else ""
     if not s.strip():
         return {"key": "missing" if str(r.get("missing", "")).strip() else "bad"}
     v = work_out(s, known, _standing(job))
-    return {"key": f"{v.numerator}/{v.denominator}", "sum": s.strip()} if v is not None else {"key": "bad"}
+    return {"key": f"{v.numerator}/{v.denominator}", "sum": s.strip(), "unit": _unit(job, r)} if v is not None else {"key": "bad"}
 
 
 def _try_words(job, r):
@@ -498,7 +521,7 @@ def answer(job):
             if a["kind"] == "number":
                 text, rounded = shown(Fraction(best))
                 used = sorted({int(x) for x in re.findall(r"F([0-9]+)", t["sum"])})
-                row.update(value=text, rounded=rounded, sum=t["sum"], facts=[dict(job["facts"][i - 1], id=f"F{i}") for i in used], passages=sorted({job["facts"][i - 1]["passage"] for i in used} | _written_out(job, t["sum"])))
+                row.update(value=text, unit=_agreed_unit([u for u in a["tries"] if u["key"] == best]), rounded=rounded, sum=t["sum"], facts=[dict(job["facts"][i - 1], id=f"F{i}") for i in used], passages=sorted({job["facts"][i - 1]["passage"] for i in used} | _written_out(job, t["sum"])))
             else:
                 row.update(quote=t["quote"], say=t["say"], passages=[int(best[1:])])
         out.append(row)

@@ -8,14 +8,14 @@ import { mqDigits } from "./mapask.js";
 const RD = RIAN.crux, RN = /[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?/g;
 export interface RiFrac { n: bigint; d: bigint }
 export interface RiPassage { n: number; doc: string; text: string }
-export interface RiTry { key: string; sum?: string; quote?: string; say?: string }
+export interface RiTry { key: string; sum?: string; unit?: string; quote?: string; say?: string }
 export interface RiAsk { ask: string; kind: "number" | "words"; tries: RiTry[]; outcome: string | null; why?: string | null }
 export interface RiFact { name: string; value: string; passage: number }
 export interface RiJob { ok: true; state: string; question: string; decimal: string; passages: RiPassage[]; left_out: number[]; place: string; kept: boolean; read_to: number; calls: number; ms: number; facts: RiFact[]; asks: RiAsk[] | null; settled?: boolean }
 export interface RiKept { print: string; facts: RiFact[] }
 export interface RiPack { id: string; questions: number; used: number; running: number }
 export interface RiPrompt { kind: string; try: number; careful: boolean; system: string; user: string }
-export interface RiRow { ask: string; outcome: string; why: string | null; agreed: number; tries: number; value?: string; rounded?: boolean; sum?: string; facts?: (RiFact & { id: string })[]; passages?: number[]; quote?: string; say?: string }
+export interface RiRow { ask: string; outcome: string; why: string | null; agreed: number; tries: number; value?: string; unit?: string; rounded?: boolean; sum?: string; facts?: (RiFact & { id: string })[]; passages?: number[]; quote?: string; say?: string }
 
 const riAbs = (a: bigint): bigint => (a < 0n ? -a : a);
 const riGcd = (a: bigint, b: bigint): bigint => { a = riAbs(a); b = riAbs(b); while (b) [a, b] = [b, a % b]; return a || 1n; };
@@ -171,10 +171,25 @@ function riOwnReading(job: RiJob): RiFact[] {
   }
   return out;
 }
+/** The unit a try names, only when it stands as a whole word in the question or the passages shown with it; otherwise "". */
+function riUnit(job: RiJob, r: Record<string, unknown>): string {
+  const u = typeof r.unit === "string" ? riSpaces(r.unit) : "", own = Array.from(u), L = /^\p{L}$/u;
+  if (!u || own.length > RD.unit_chars || /[0-9]/.test(mqDigits(u))) return "";
+  for (const raw of [job.question, ...riNear(job, job.asks!.find((x) => x.outcome === null)!).map((p) => p.text)]) {
+    const t = riSpaces(raw);
+    for (let at = t.indexOf(u); at >= 0; at = t.indexOf(u, at + 1)) {
+      const before = Array.from(t.slice(Math.max(0, at - 2), at)).pop() ?? "", after = Array.from(t.slice(at + u.length, at + u.length + 2))[0] ?? "";
+      if (!(L.test(before) && L.test(own[0]!)) && !((L.test(after) || /^[0-9²³]$/.test(after)) && L.test(own[own.length - 1]!))) return u;
+    }
+  }
+  return "";
+}
+/** At least unit_tries of the agreeing tries name it and none names another; a doubt shows no unit. */
+function riAgreedUnit(tries: readonly RiTry[]): string { const named = tries.map((t) => t.unit).filter((u): u is string => !!u); return named.length >= RD.unit_tries && new Set(named).size === 1 ? named[0]! : ""; }
 function riTrySum(job: RiJob, r: Record<string, unknown>): RiTry {
   const s = typeof r.sum === "string" ? r.sum.trim() : ""; if (!s) return { key: typeof r.missing === "string" && r.missing.trim() ? "missing" : "bad" };
   const v = riWorkOut(s, Object.fromEntries(job.facts.map((f, i) => [`F${i + 1}`, riParse(f.value)])), [job.question, ...riNear(job, job.asks!.find((x) => x.outcome === null)!).map((p) => p.text)].flatMap((t) => riNumbersIn(t, job.decimal)));
-  return v ? { key: `${v.n}/${v.d}`, sum: s } : { key: "bad" };
+  return v ? { key: `${v.n}/${v.d}`, sum: s, unit: riUnit(job, r) } : { key: "bad" };
 }
 function riTryWords(job: RiJob, r: Record<string, unknown>): RiTry {
   let q = typeof r.quote === "string" ? riSpaces(r.quote).replace(/^[ .,;:…"'“”‘’]+|[ .,;:…"'“”‘’]+$/g, "") : ""; if (!q) return { key: "quote" in r ? "missing" : "bad" };
@@ -233,7 +248,7 @@ export function riAnswer(job: RiJob): { state: string; asks: RiRow[]; left_out: 
     const c = riCount(a), b = riBest(c)!, same = a.tries.filter((t) => t.key === b); row.agreed = same.length;
     if (a.kind === "number") {
       const t = same[0]!, s = riShown(riParse(b)), used = [...new Set([...t.sum!.matchAll(/F([0-9]+)/g)].map((m) => Number(m[1])))].sort((x, y) => x - y), facts = used.map((i) => ({ ...job.facts[i - 1]!, id: `F${i}` }));
-      return { ...row, value: s.text, rounded: s.rounded, sum: t.sum!, facts, passages: [...new Set([...facts.map((f) => f.passage), ...riWrittenOut(job, t.sum!)])].sort((x, y) => x - y) };
+      return { ...row, value: s.text, unit: riAgreedUnit(same), rounded: s.rounded, sum: t.sum!, facts, passages: [...new Set([...facts.map((f) => f.passage), ...riWrittenOut(job, t.sum!)])].sort((x, y) => x - y) };
     }
     const t = same.find((x) => x.say) ?? same[0]!; return { ...row, quote: t.quote!, say: t.say!, passages: [Number(b.slice(1))] };
   });

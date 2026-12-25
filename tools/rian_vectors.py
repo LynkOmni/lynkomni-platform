@@ -31,6 +31,8 @@ JOBS = [
     ("What is the margin?", DOCS, "business_computer", None, [PLAN1, '{"facts":[]}', '{"sum":"4850000 - F2"}', '{"sum":"F1 - 3152500"}', '{"sum":"F1 - 9999"}', '{"sum":"F1-F2"}', '{"sum":"F1-F2"}']),
     ("What is the margin?", DOCS, "business_computer", None, [PLAN1, '{"facts":[{"name":"s","value":"4,850,000 RWF","passage":1},{"name":"two","value":"4,850,000 and 3,152,500","passage":1}]}'] + ['{"sum":"F1"}', '{"sum":"F1*2"}', '{"sum":"F1"}', '{"sum":"F1*2"}', '{"sum":"F1*3"}', '{"sum":"F1"}']),
     ("What is the margin?", DOCS, "business_computer", None, [PLAN1, READ, M, M, 'Notes {not json}: {"a":1}\n1. Sales count.\n{"why":"{x}","sum":"(F1 - F2) / F1 * 100"} done']),
+    *(("What is the margin in % and days?", DOCS, "business_computer", None, [PLAN1, READ] + [json.dumps({"sum": "F1 - F2", "unit": u}) for u in us])
+      for us in (("RWF", "RWF", "RWF"), ("RWF", "", "%"), ("RWF", "", "FRw"), ("RW", "WF", "ay"), ("%", "%", "%"), ("RWF", 7, " RWF "), ("60 days", "day", "days"), ("written  notice", "written notice", None))),
     ("STOP", DOCS, "lynkomni_server", "crux_100", [PLAN, READ, M]),
 ]
 
