@@ -17,6 +17,7 @@ import { CB_PAGES, CabPages } from "./cabview.js";
 import { SHOWDESK_PAGES, ShowPages } from "./showview.js";
 import { DeskExtra } from "./visitextra.js";
 import { PL_KINDS, plKind } from "./placekinds.js";
+import { LayoutUse } from "./layoutuse.js";
 import { LiveLayouts } from "./layoutlive.js";
 import { PlanView } from "./planview.js";
 import { VISITDESK_PAGES, VisitPages } from "./visitview.js";
@@ -44,7 +45,7 @@ export class BookView {
   who = "grace"; note: { ok: boolean; text: string; how?: string } | null = null; sampleOn = false; open = "";
   f: Record<string, string> = {}; day: string; now: number;
   private people: { id: string; role: string }[] = BO_STAFF.map((p) => ({ id: p.id, role: p.role }));
-  private B!: LiveBooking; private X!: LiveBookingPlus; private H!: LiveHotel; private hp!: HotelPages; private L!: LiveHomes; private mp!: HomePages; private N!: LiveLine; private NO!: LineOps; private lp!: LinePages; private cv!: CarPages; private cb!: CabPages; private sv!: ShowPages; private vt!: VisitPages; private vm!: DeskExtra; private pp!: PlanView; private ly!: LiveLayouts; private codes = new Map<string, string>(); private fresh = ""; private outText = "";
+  private B!: LiveBooking; private lu!: LayoutUse; private X!: LiveBookingPlus; private H!: LiveHotel; private hp!: HotelPages; private L!: LiveHomes; private mp!: HomePages; private N!: LiveLine; private NO!: LineOps; private lp!: LinePages; private cv!: CarPages; private cb!: CabPages; private sv!: ShowPages; private vt!: VisitPages; private vm!: DeskExtra; private pp!: PlanView; private ly!: LiveLayouts; private codes = new Map<string, string>(); private fresh = ""; private outText = "";
   constructor(private c: BoCtx) { this.day = c.today; this.now = Date.parse(`${c.today}T08:00:00Z`) / 1000; this.make(); }
   private make(): void {
     const dg = (x: string): string => shaHex(sha256(shaUtf8(x.trim().toUpperCase())));
@@ -54,6 +55,7 @@ export class BookView {
     this.N = new LiveLine(this.people, () => this.now, { code: () => this.code(8), digest: dg }); this.NO = new LineOps(this.N); this.lp = new LinePages(this); this.cv = new CarPages(this); this.cb = new CabPages(this); this.sv = new ShowPages(this); this.vt = new VisitPages(this); this.vm = new DeskExtra(this);
     this.ly = new LiveLayouts(this.people, () => this.now);
     this.pp = new PlanView({ t: this.t, esc: boEsc, num: (n) => new Intl.NumberFormat(this.c.locale()).format(n), lang: () => this.c.locale(), money: (n) => this.c.money(n, this.cur()), minor: (x) => this.minor(x), by: () => this.t(BO_STAFF.find((p) => p.id === this.who)!.word), now: () => this.now, act: "of:bo:pp", kinds: PL_KINDS.filter((k) => !plKind(k).staff), sample: () => (this.sampleOn ? this.c.unit(this.cur()) : null) });
+    this.lu = new LayoutUse({ t: this.t, e: boEsc, n: (n) => this.digits(n), f: () => this.f, now: () => this.now, who: () => this.who, people: () => this.people.map((p) => [p.id, this.t(BO_STAFF.find((q) => q.id === p.id)?.word ?? "")] as const).filter(([, w]) => w), manages: () => this.manages(), btn: (a, w, c) => this.btn(a, w, c), field: (k, l, e, m) => this.field(k, l, e, m), select: (k, l, o) => this.select(k, l, o), sel: (k, o) => this.sel(k, o), when: (x) => this.when(x), stamp: (x) => this.stamp(x), day: () => this.day, tell: (ok, text) => { this.note = { ok, text }; } }, this.ly, this.pp);
   }
   t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   get booking(): LiveBooking { return this.B; }
@@ -117,7 +119,7 @@ export class BookView {
   // ---- pages -------------------------------------------------------------------------------------------------------------------
   draw(page: string): string {
     if (!this.B.services.length && page !== "bk_setup" && page !== "bk_plan" && page !== "bk_homes" && !([...LN_PAGES, ...CV_PAGES, ...CB_PAGES, ...SHOWDESK_PAGES, ...VISITDESK_PAGES] as readonly string[]).includes(page)) return `${this.top(page)}<div class="of-empty"><p>${boEsc(this.t("sd_none"))}</p><p class="note">${boEsc(this.t("bo_first"))}</p>${this.acts(this.btn("sample", "so_load_sample", "primary"))}</div>`;
-    return page === "bk_day" ? this.dayPage() : page === "bk_calendar" ? this.calendarPage() : page === "bk_waiting" ? this.waitingPage() : page === "bk_prices" ? this.pricesPage() : page === "bk_passes" ? this.passesPage() : page === "bk_reviews" ? this.reviewsPage() : page === "bk_setup" ? this.setupPage() : page === "bk_plan" ? this.top(page) + (this.sampleOn || this.pp.P.parts.length ? "" : this.acts(this.btn("sample", "so_load_sample"))) + this.pp.html() : (HO_PAGES as readonly string[]).includes(page) ? this.hp.draw(page) : (HM_PAGES as readonly string[]).includes(page) ? this.mp.draw(page) : (LN_PAGES as readonly string[]).includes(page) ? this.lp.draw(page) : (CV_PAGES as readonly string[]).includes(page) ? this.cv.draw(page) : (CB_PAGES as readonly string[]).includes(page) ? this.cb.draw(page) + this.vm.html(page) : (SHOWDESK_PAGES as readonly string[]).includes(page) ? this.sv.draw(page) + this.vm.html(page) : (VISITDESK_PAGES as readonly string[]).includes(page) ? this.vt.draw(page) + this.vm.html(page) : "";
+    return page === "bk_day" ? this.dayPage() : page === "bk_calendar" ? this.calendarPage() : page === "bk_waiting" ? this.waitingPage() : page === "bk_prices" ? this.pricesPage() : page === "bk_passes" ? this.passesPage() : page === "bk_reviews" ? this.reviewsPage() : page === "bk_setup" ? this.setupPage() : page === "bk_plan" ? this.top(page) + (this.sampleOn || this.pp.P.parts.length ? "" : this.acts(this.btn("sample", "so_load_sample"))) + this.pp.html() + this.lu.html() : (HO_PAGES as readonly string[]).includes(page) ? this.hp.draw(page) : (HM_PAGES as readonly string[]).includes(page) ? this.mp.draw(page) : (LN_PAGES as readonly string[]).includes(page) ? this.lp.draw(page) : (CV_PAGES as readonly string[]).includes(page) ? this.cv.draw(page) : (CB_PAGES as readonly string[]).includes(page) ? this.cb.draw(page) + this.vm.html(page) : (SHOWDESK_PAGES as readonly string[]).includes(page) ? this.sv.draw(page) + this.vm.html(page) : (VISITDESK_PAGES as readonly string[]).includes(page) ? this.vt.draw(page) + this.vm.html(page) : "";
   }
   private dayBar(step: number): string {
     return `<div class="acl-form">${this.field("day", "of_col_date", this.day)}</div>${this.acts(this.btn("go", "bo_show", "primary"), this.btn(`move:${-step}`, "bo_before"), this.btn("move:0", "bo_today"), this.btn(`move:${step}`, "bo_after"))}`;
@@ -287,7 +289,8 @@ export class BookView {
     this.note = null; if (!["open", "go", "move"].includes(k)) this.fresh = "";
     const got = (id: string, code: string | undefined): void => { if (code) { this.fresh = code; this.codes.set(id, code); } };
     if (k === "sample") this.loadSample();
-    else if (k === "pp") { if (this.manages() || /^(tab|see|zoom|tall|tip|pick|look|hide|none|find|drawn)$/.test(v)) this.pp.act(p.slice(3).join(":")); else this.said({ ok: false, why: "not_allowed" }); }
+    else if (k === "lu") { const [w = "", ...r] = p.slice(3).join(":").split(":"); this.lu.act(w, r.join(":")); }
+    else if (k === "pp") { if (this.manages() || /^(tab|see|zoom|tall|tip|pick|look|hide|none|find|drawn|day|come|help|shift|out|gone|floor|about)$/.test(v)) this.pp.act(p.slice(3).join(":")); else this.said({ ok: false, why: "not_allowed" }); }
     else if (k === "tick") { this.now += Number(v); B.tick(); if (this.day < bkDate(this.now, this.zone())) this.day = bkDate(this.now, this.zone()); }
     else if (k === "grid") { const n = this.grid().act(p.slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
     else if (k === "go") { const d = boDate(f["day"]); if (d) { this.day = d; clear("day"); } else this.said({ ok: false, why: "time" }); }

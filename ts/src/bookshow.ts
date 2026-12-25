@@ -31,8 +31,8 @@ export class ShowPart extends MpPart<SwState> {
   readonly halls = new LiveLayouts([{ id: "sample", role: "owner" }], () => this.h.now());
   /** A garden with tables at the front, two wings that bend to the stage, and a lawn to stand on: made in LynkLayout by its owner, sold here by the same names and prices. */
   private garden(u: number): PlacePlan {
-    const P = new PlacePlan(), rows = (name: string, x: number, turn: number, price: number): void => { const id = P.add("rows", x, 330, { seats: [6, 6, 6, 6, 6], bend: 10, turn }); P.rename(id, name); P.price(id, price); P.mark([`${id}:0-1`], "wheelchair"); }; P.add("thing", 0, 0, { what: "stage", w: 420, h: 90 });
-    for (let i = 0; i < 3; i++) { const id = P.add("table", (i - 1) * 190, 170, { name: `Table ${i + 1}`, chairs: 6, whole: false }); P.zone(id, "Tables"); P.price(id, 45 * u); } rows("West Wing", -430, 330, 28 * u); rows("East Wing", 430, 30, 28 * u); const lawn = P.add("area", 0, 400, { room: 80, w: 460, h: 190 }); P.rename(lawn, "Lawn"); P.price(lawn, 15 * u);
+    const P = new PlacePlan(), rows = (name: string, x: number, turn: number, price: number): void => { const id = P.add("rows", x, 330, { seats: [6, 6, 6, 6, 6], bend: 10, turn }); P.rename(id, name); P.price(id, price); P.colour(id, 3); P.mark([`${id}:0-1`], "wheelchair"); }; P.add("thing", 0, 0, { what: "stage", w: 420, h: 90 });
+    for (let i = 0; i < 3; i++) { const id = P.add("table", (i - 1) * 190, 170, { name: `Table ${i + 1}`, chairs: 6, whole: false }); P.zone(id, "Tables"); P.price(id, 45 * u); P.colour(id, 1); } rows("West Wing", -430, 330, 28 * u); rows("East Wing", 430, 30, 28 * u); const lawn = P.add("area", 0, 400, { room: 80, w: 460, h: 190 }); P.rename(lawn, "Lawn"); P.price(lawn, 15 * u); P.colour(lawn, 4);
     P.add("thing", -140, 560, { what: "door", w: 90, h: 24 }); P.add("thing", 0, 560, { what: "exit", w: 110, h: 24 }); P.add("thing", 150, 560, { what: "toilet", w: 90, h: 40 }); P.confirm("sample"); return P;
   }
   /** A sample season and a sample cinema day. */

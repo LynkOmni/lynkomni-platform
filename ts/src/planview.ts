@@ -218,6 +218,10 @@ export class PlanView {
   /** Guests from what was typed or from a file, one on each line: the name, the group and a need. A first line that only names the columns is left out by the person. */
   private listed(text: string): void { const l = text.replace(/^\uFEFF/, "").split(/\r?\n/).slice(0, 2000).map((x) => x.split(/[,;،、，；፣\t]/).map((y) => y.trim().replace(/^"|"$/g, ""))).filter((x) => x[0]).map(([name = "", group = "", ...need]) => ({ name: name.slice(0, 60), group: group.slice(0, 40), need: need.filter(Boolean).join(", ").slice(0, 80) })); if (!l.length) this.note = { level: "warning", text: this.t("bo_why_name") }; else { this.P.invite(l); this.note = { level: "success", text: this.t("pp_g_added", { n: this.n(l.length) }) }; } }
   private box(id: string): string { return typeof document === "undefined" ? "" : (this.root()?.querySelector<HTMLInputElement | HTMLTextAreaElement>(`#${id}`)?.value ?? ""); }
+  /** One of the person's own, opened; a layout to work on that somebody gives; and this one kept among the own. */
+  kept(m: PvKept): PlacePlan { return PlacePlan.from(m.book, this.h.now, (n) => this.t("pp_table_n", { name: this.n(n) })); }
+  work(P: PlacePlan): void { this.P = PlacePlan.from(P.book, this.h.now, (n) => this.t("pp_table_n", { name: this.n(n) })); this.had = true; this.step = 5; this.before = ""; this.clean(); }
+  keepIt(): void { this.keep(); }
   /** Kept under its name among the person's own; the same name keeps the newest. */
   private keep(): void { const m = { name: this.P.name, kind: this.P.kind, book: this.P.book }, i = this.mine.findIndex((x) => x.name === m.name); if (i < 0) this.mine.unshift(m); else this.mine[i] = m; }
   /** One seat more or less in every row, each keeping its own length. */
