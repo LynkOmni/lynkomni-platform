@@ -18,14 +18,15 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all")
+         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert")
 MOVES = ("remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back")         # after these a waiting ticket may have somebody new
 
 
 class OwnHelpDesks:
     def __init__(s, p, code_words=()):
         s.p, s.db, s.words, s.signed, s.desks, s.last = p, p.c.store.db, tuple(code_words), (), {}, {}
-        s.db.execute("create table if not exists own_help(business text primary key, ref text)")
+        s.clock = time.time
+        s.db.execute("create table if not exists own_help(business text primary key, ref text)"); s.db.execute("create table if not exists own_help_trial(business text primary key, until real)")
         s.db.execute("create table if not exists own_help_tickets(business text, ticket text, n int, ref text, primary key(business, ticket))"); s.db.execute("create table if not exists own_help_in(business text, person text, until real, primary key(business, person))"); s.db.execute("create table if not exists own_help_refs(ref text primary key, business text)"); s.db.commit()
 
     # ---- kept
@@ -35,7 +36,16 @@ class OwnHelpDesks:
     def tier(s, business):
         """The business's plan of LynkSupport. Until its prices are in billing every desk is on Free."""
         from services.billing import FAMILIES
-        return s.p.billing.tier(business, "lynksupport") if "lynksupport" in FAMILIES else "free"
+        own = s.p.billing.tier(business, "lynksupport") if "lynksupport" in FAMILIES else "free"
+        return SP.PLANS["trial"]["tier"] if own in ("free", "plus") and s.trial_until(business) > s.clock() else own
+    def trial_until(s, business): r = s.db.execute("select until from own_help_trial where business=?", (business,)).fetchone(); return r[0] if r else 0
+    def start_trial(s, business, by, now=None):
+        """The days of Pro to try, once for each business, asked for by its owner. Nothing is charged, and at the end the desk goes back to its own plan by itself with nothing deleted."""
+        s._inside(business, by, now); d, now = s._desk(business), s.clock() if now is None else now
+        if not d.may(by, "people"): return no("rights")
+        if s.trial_until(business): return no("same")
+        if s.tier(business) not in ("free", "plus"): return no("plan")
+        until = now + SP.PLANS["trial"]["days"] * 86400; s.db.execute("insert into own_help_trial values(?,?)", (business, until)); s.db.commit(); s._desk(business); s._keep(business, "trial_started", "", now); return {"ok": True, "until": until}
 
     def start(s, business, owner, name, langs, team, hours, offset, now=None):
         """The owner opens the desk with its first team and its usual hours. Opening it again changes nothing."""
@@ -93,6 +103,17 @@ class OwnHelpDesks:
         d = s._desk(business); r = d.review(by, ticket, good, text)
         if r["ok"]: s._keep(business, "reviewed", s._number(d, ticket), now)
         return r
+    def learned(s, business, by, ticket, now=None):
+        """The helper read what a lead wrote about their answer."""
+        s._inside(business, by, now); d = s._desk(business); r = d.learned(by, ticket)
+        if r["ok"]: s._keep(business, "learned", s._number(d, ticket), now)
+        return r
+    def look_for(s, business, by, find, now=None):
+        """The tickets that fit, of those this person may see; `find` may also be the number of a view they have."""
+        s._inside(business, by, now); d = s._desk(business)
+        if isinstance(find, str): find = next((v["find"] for v in d.views_of(by) if v["id"] == find), None)
+        if not isinstance(find, dict): raise KeyError("there is no such view")
+        return d.matches(by, find, minute(time.time() if now is None else now))
     def on_shift(s, business, by, on, now=None):
         """Only a person puts themself on or off. Who comes on gets what waits for them."""
         s._inside(business, by, now)
@@ -104,7 +125,7 @@ class OwnHelpDesks:
         d, at = s._desk(business), minute(time.time() if now is None else now); p = d.person(by); s._inside(business, by, now)
         if not p: raise PermissionError("this person does not work at this desk")
         teams = [t["id"] for t in d.teams if t["id"] in p["teams"] or d.may(by, "review")]
-        return {"yours": [t["id"] for t in d.tickets if t["helper"] == by and d._is_open(t)], "waiting": [t["id"] for m in teams for t in d.line(m, at) if d.sees(by, t["id"])], "asked": [(t["id"], a["id"]) for t, a in d.asked_of(by)], "to_read": [t["id"] for t in d.to_review(by)]}
+        return {"yours": [t["id"] for t in d.tickets if t["helper"] == by and d._is_open(t)], "waiting": [t["id"] for m in teams for t in d.line(m, at) if d.sees(by, t["id"])], "asked": [(t["id"], a["id"]) for t, a in d.asked_of(by)], "to_read": [t["id"] for t in d.to_review(by)], "to_learn": d.to_learn(by)}
     # ---- the company's own sign-in (provider ledger staff_directory): only its answer makes it live, lets a person in or stops one
     def came_in(s, business, person, now=None):
         """The company's sign-in said who this person is. It counts for one working day, then they come in again."""
@@ -163,13 +184,14 @@ class OwnHelpDesks:
         if s.of(t[0]).checked(t[1]["id"], file, state, minute(time.time() if now is None else now))["ok"]: s._keep(t[0], f"file_{state}", ref, now)
 
     # ---- its customers
-    def ask(s, business, customer, name, text, lang, how="chat", brand=None, kind=None, origin=None, now=None):
+    def ask(s, business, customer, name, text, lang, how="chat", brand=None, kind=None, origin=None, now=None, country=None):
         """A customer asks, with the time they will be answered by. A way in that the plan or a provider does not have yet says so."""
         bad = way(s.tier(business), how, s.signed)
         if bad: return no(bad)
-        d, at = s._desk(business), minute(time.time() if now is None else now); had = len(d.tickets); r = d.open(customer, name, how, text, lang, at, brand, kind, origin)
+        d, at = s._desk(business), minute(time.time() if now is None else now); had = len(d.tickets); r = d.open(customer, name, how, text, lang, at, brand, kind, origin, country=country or s._country(customer))
         if r["ok"] and len(d.tickets) > had: d.assign(at); s._keep(business, "opened", s._number(d, r["id"]), now)
         return {**r, "promise": d.find(r["id"])["promise"] * 60} if r["ok"] else r
+    def _country(s, person): r = s.p.account.db.execute("select country from acct_signup where person=?", (person,)).fetchone() if isinstance(person, str) else None; return r[0] if r and r[0] else None
     def first_note(s, business, ticket, text, now=None):
         """What a customer answered before the chat, for the helpers only; said once, by the page."""
         t = s._desk(business).find(ticket); origin = f"page:{ticket}"
@@ -230,7 +252,9 @@ class OwnHelpDesks:
             d = s.of(business); had = [t for t in d.tickets if t["customer"] == customer]
             for t in had:
                 for f in d.blank(t, f"forgotten:{t['id']}"): s.p.attachments.drop(f)
-            if had: s._keep(business, "customer_forgotten", "", now, True); n += len(had)
+            times = [y for y in d.times if y["what"] == "customer" and y["who"] == customer]
+            for y in times: d.times.remove(y)
+            if had or times: s._keep(business, "customer_forgotten", "", now, True); n += len(had)
         return n
 
     # ---- every minute

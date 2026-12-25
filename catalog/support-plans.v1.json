@@ -23,8 +23,8 @@
  },
  "features": {
   "saved_views": "plus", "linked_tickets": "plus", "side_tasks": "plus", "answer_times_by_team": "plus", "year_of_reports": "plus", "own_team_name": "plus", "any_colour": "plus", "remove_powered_by": "plus", "assistant_name": "plus",
-  "ask_an_expert": "pro", "reviews": "pro", "forecast": "pro", "read_api": "pro", "action_log": "pro", "own_address": "pro", "message_colours": "pro", "own_reports": "pro", "answer_times_by_customer": "pro",
-  "routing_advice": "max", "planned_reports": "max", "try_changes": "max", "full_api": "max", "custom_roles": "max", "company_sign_in": "max", "answer_approval": "max", "stricter_rules": "max"
+  "ask_an_expert": "pro", "reviews": "pro", "forecast": "pro", "read_api": "pro", "action_log": "pro", "own_address": "pro", "message_colours": "pro", "own_reports": "pro", "answer_times_by_customer": "pro", "team_views": "pro",
+  "customer_contracts": "max", "routing_advice": "max", "planned_reports": "max", "try_changes": "max", "full_api": "max", "custom_roles": "max", "company_sign_in": "max", "answer_approval": "max", "stricter_rules": "max"
  },
  "every_plan": ["right_person_first_time", "ring", "every_language", "offline", "every_device", "accessibility", "scam_shield", "masking", "take_your_data", "honest_waits"],
  "tell_owner_pct": 80,
@@ -68,6 +68,9 @@
   "at_risk_bp": 7500, "max_open": 5, "same_helper_minutes": 4320, "reopen_minutes": 20160, "passes": 1,
   "rules": {"when": ["opened", "late", "solved"], "then": ["team", "urgent", "ready_answer", "tell_lead"], "words_max": 10},
   "stars": [1, 5], "report_days": {"free": 7, "plus": 366, "pro": null, "max": null}, "review_one_in": 20,
+  "views": {"rule": "A person finds tickets by hand on every plan, and keeps a view under a name from Plus. From Pro a lead makes one for the whole team and chooses what each row shows. A view never shows a ticket this person may not see.", "steps": ["open", "waiting", "with_helper", "for_customer", "solved"], "finds": ["step", "team", "kind", "helper", "brand", "way", "lang", "country", "urgent", "late"], "shows": ["team", "helper", "kind", "way", "lang", "brand"], "max": 30},
+  "times": {"rule": "Answer times of their own for a customer or a country, before the team's. The customer's come first, then the country's. A contract with a named customer also has days from and to and may have its own opening hours; it counts only on its days. A promise already given never moves.", "max": 500},
+  "history": {"rule": "Names and words of solved tickets go after the months of the plan they were solved on, or of a higher plan the business has now, so moving down takes nothing away. The figures stay."},
   "reports": {"rule": "A report a business builds itself: one way to split the tickets of a time and the figures it wants. Ratings of one helper stay hidden below the smallest group. A planned one goes once for each full week or month, on the first morning after it, only to people who may read reports, and never when there was no ticket.",
    "splits": ["brand", "helper", "hour", "kind", "lang", "team", "way", "weekday"], "figures": ["tickets", "solved", "first_person", "in_time", "again", "stars"], "every": ["", "week", "month"], "smallest_group": 5, "max": 50},
   "forecast": {"rule": "How many tickets each of the next days will probably bring: the average of the same weekday in the last weeks, always shown with its lowest and highest day and called an estimate. It is not given before there are enough weeks. minutes_each and full_bp are working values: how long a ticket takes and how much of a day is spent on tickets.", "days": 14, "weeks": 8, "min_weeks": 2, "minutes_each": 15, "full_bp": 8000},

@@ -137,7 +137,7 @@ export function olDown(tier: SpTier, m: OlMore): OlMore {
 export interface OlWhole { look: SpLook; more: OlMore }
 /** The nearest whole look a plan holds; one it already holds stays exactly as it is. */
 export function olLower(tier: SpTier, w: OlWhole): OlWhole {
-  return { look: { ...w.look, ...(spHas(tier, "any_colour") || (SUPPORT_PLANS.look.ready_colours as readonly string[]).includes(w.look.colour.toUpperCase()) ? {} : { colour: SUPPORT_PLANS.look.ready_colours[0]! }), ...(spHas(tier, "remove_powered_by") ? {} : { powered: true }), ...(spHas(tier, "own_address") ? {} : { address: "" }), ...(spHas(tier, "assistant_name") ? {} : { assistant: "" }) }, more: olDown(tier, w.more) };
+  return { look: { ...w.look, ...(spHas(tier, "any_colour") || (SUPPORT_PLANS.look.ready_colours as readonly string[]).includes(w.look.colour.toUpperCase()) ? {} : { colour: SUPPORT_PLANS.look.ready_colours[0]! }), ...(spHas(tier, "remove_powered_by") ? {} : { powered: true }), ...(spHas(tier, "own_address") ? {} : { address: "" }), ...(spHas(tier, "assistant_name") ? {} : { assistant: "" }), ...(spHas(tier, "own_team_name") ? {} : { team: "" }) }, more: olDown(tier, w.more) };
 }
 /** Everything about the looks as it is kept, the same in the cloud (core/own_look.py). */
 export interface OlState { tier: SpTier; n: number; gone: string[]; now: OlWhole[]; planned: { id: string; brand: string; at: number; whole: OlWhole }[]; past: Record<string, OlWhole[]>; kept: Record<string, { whole: OlWhole; until: number }>; trials: Record<string, OlTrial> }

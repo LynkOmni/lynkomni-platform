@@ -30,6 +30,7 @@ def random_whole(r, loud):
     w = {"look": O.new_look(pick(NAMES) if some() else "Kivu"), "more": O.new_more()}; l, m = w["look"], w["more"]; l["welcome"] = words()
     if some(): l["colour"] = pick(["#0F766E", "#0f766e", "#123456", "red", "", "#FFFFFF"])
     if some(): l["assistant"] = pick(["Zoe", "LynkAssist", "Equity Bank"])
+    if some(): l["team"] = pick(["Fresh Care", "LynkSupport", "Equity Bank"])
     if some(): l["powered"] = False
     if some(): l["address"] = "help.kivu.example"
     if some(): l["footer"] = ["a"] * pick([1, 11, 31])

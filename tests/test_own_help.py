@@ -137,6 +137,50 @@ class OwnHelpTest(unittest.TestCase):
         self.k.tier = lambda b: "pro"; self.assertEqual(do("try_start", ok=False)["why"], "plan"); do("try_stop"); [self.assertNotIn(w, self.log()) for w in ("Refund", "refund", "Night", "Money")]; self.assertEqual(k[0], "k")
 
 
+class PlanLines(unittest.TestCase):
+    """The lines of the locked plan that were added on 25 December 2026: views, times for a customer or a country, an expert, history and the days to try."""
+    setUp, do, ask, log = OwnHelpTest.setUp, OwnHelpTest.do, OwnHelpTest.ask, OwnHelpTest.log
+    def person(self, id_, role="helper"): self.do("ama", "add_person", {"id": id_, "name": id_.title(), "role": role, "teams": ["t1"], "langs": ["en"]}); self.k.on_shift("kivu", id_, True, MON)
+
+    def test_a_country_and_a_contract_have_their_own_times_and_a_plan_that_ends_takes_back_no_promise(self):
+        x = {"what": "country", "who": "RW", "name": "Rwanda", "answer": 60, "solve": 600}; self.assertEqual(self.do("ama", "set_time", "", x, ok=False)["why"], "plan")
+        self.k.tier = lambda b: "pro"; self.do("ama", "set_time", "", x); self.assertEqual(self.ask("jean", country="RW")["promise"], MON + 3600); self.assertEqual(self.ask("grace")["promise"], MON + 4 * 3600)
+        c = {"what": "customer", "who": "kofi", "name": "Kofi", "answer": 30, "solve": 300, "from": "2027-01-05", "to": "2027-01-31"}; self.assertEqual(self.do("ama", "set_time", "", c, ok=False)["why"], "plan")
+        self.k.tier = lambda b: "max"; self.do("ama", "set_time", "", c); t = self.ask("kofi", country="RW"); self.assertEqual(t["promise"], MON + 1800)                    # the contract before the country
+        self.k.tier = lambda b: "plus"; self.k.of("kivu"); self.assertEqual(self.k.of("kivu").find(t["id"])["promise"] * 60, MON + 1800); self.assertEqual(self.ask("kofi", "Another", MON + 60)["promise"], MON + 60 + 4 * 3600)
+        self.assertNotIn("Kofi", self.log()); self.k.forget("kofi", MON); self.assertEqual([y["who"] for y in self.k.of("kivu").times], ["RW"])
+
+    def test_the_country_of_a_person_comes_from_their_own_account(self):
+        self.p.account.db.execute("insert into acct_signup(person, country) values('p-rw','RW')"); self.k.tier = lambda b: "pro"; self.do("ama", "set_time", "", {"what": "country", "who": "RW", "name": "Rwanda", "answer": 60, "solve": 600})
+        self.assertEqual(self.ask("p-rw")["promise"], MON + 3600); self.assertEqual(self.k.of("kivu").tickets[0]["country"], "RW")
+
+    def test_a_view_shows_only_what_its_reader_may_see(self):
+        self.k.tier = lambda b: "pro"; self.do("ama", "add_team", {"name": "Money", "hours": "h1"}); money = self.k.of("kivu").teams[1]["id"]; self.do("ama", "add_kind", {"name": "Refund", "team": money, "words": ["refund"]}); self.person("ben"); self.person("eve")
+        a, b = self.ask("jean")["id"], self.ask("grace", "A refund")["id"]; self.assertEqual(self.do("ben", "set_view", "", {"name": "All", "find": {"step": "open"}, "team": True, "show": []}, ok=False)["why"], "rights")
+        v = self.do("ama", "set_view", "", {"name": "All open", "find": {"step": "open"}, "team": True, "show": ["team"]})["id"]; self.assertEqual(self.k.look_for("kivu", "ama", v, MON), [a, b]); self.assertEqual(self.k.look_for("kivu", "ben", v, MON), [a])
+        own = self.do("ben", "set_view", "", {"name": "Mine", "find": {"helper": "me"}, "team": False, "show": []})["id"]
+        with self.assertRaises(KeyError): self.k.look_for("kivu", "eve", own, MON)
+        self.assertEqual(self.do("ama", "remove_view", own, ok=False)["why"], "not_found"); self.do("ama", "remove_person", "ben"); self.assertEqual([x["id"] for x in self.k.of("kivu").views], [v])
+
+    def test_an_expert_answers_and_what_they_were_asked_goes_on_when_they_leave(self):
+        self.k.tier = lambda b: "pro"; self.person("ben"); self.person("lea", "lead"); t = self.ask()["id"]; h = self.k.of("kivu").find(t)["helper"]; other = "ben" if h != "ben" else "ama"
+        self.do(h, "ask_expert", t, other, "Is this normal?"); self.k.say("kivu", h, t, "A moment", 1, "s", MON); self.assertEqual(self.do(h, "solve", t, ok=False)["why"], "step"); self.assertEqual(self.k.mine("kivu", other, MON)["asked"], [(t, self.k.of("kivu").find(t)["asks"][0]["id"])])
+        self.assertNotIn("normal", json.dumps(self.k.seen_by_customer("kivu", "jean")))
+        if other == "ben": self.do("ama", "remove_person", "ben"); self.assertEqual(self.k.of("kivu").find(t)["asks"][0]["team"], "t1")
+        x = self.k.of("kivu").find(t)["asks"][0]["id"]; self.do("lea" if h != "lea" else "ama", "answer_ask", t, x, "Yes"); self.do(h, "solve", t)
+
+    def test_words_stay_as_long_as_the_plan_they_were_written_on(self):
+        day = 86400; t = self.ask()["id"]; self.k.say("kivu", "ama", t, "On its way", 1, "s", MON); self.do("ama", "solve", t); self.k.tick("kivu", MON + 15 * day); self.k.tick("kivu", MON + 186 * day); self.assertEqual(self.k.of("kivu").tickets[0]["name"], "Jean")
+        self.k.tick("kivu", MON + 187 * day); self.assertEqual((self.k.of("kivu").tickets[0]["name"], self.k.of("kivu").tickets[0]["solved"]), ("", MON // 60))                    # six months, each counted as 31 days
+        self.k.tier = lambda b: "plus"; t = self.ask("grace", at=MON)["id"]; self.k.say("kivu", "ama", t, "On its way", 1, "s2", MON); self.do("ama", "solve", t); self.k.tier = lambda b: "free"; self.k.tick("kivu", MON + 15 * day); self.k.tick("kivu", MON + 400 * day)
+        self.assertEqual(self.k.of("kivu").tickets[1]["name"], "Grace")                                                                                # moving down takes nothing away
+
+    def test_fourteen_days_of_pro_once_and_only_by_the_owner(self):
+        now = [MON]; self.k.clock = lambda: now[0]; self.assertEqual(self.k.of("kivu").tier, "free"); self.person("ben"); self.assertEqual(self.k.start_trial("kivu", "ben")["why"], "rights")
+        self.assertEqual(self.k.start_trial("kivu", "ama")["until"], MON + 14 * 86400); self.assertEqual(self.k.of("kivu").tier, "pro"); self.do("ama", "add_team", {"name": "Money", "hours": "h1"})
+        now[0] += 14 * 86400; d = self.k.of("kivu"); self.assertEqual((d.tier, len(d.teams)), ("free", 2)); self.assertEqual(self.k.start_trial("kivu", "ama")["why"], "same")
+
+
 class OpenApi(unittest.TestCase):
     """LynkSupport API: a business's own app, with its own key, on that business's desk only."""
     def setUp(self):

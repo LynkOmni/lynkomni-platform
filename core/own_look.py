@@ -26,7 +26,7 @@ def new_more():
 
 
 def new_look(name, colour=None):
-    return {"brand": "main", "name": name, "colour": colour or LOOK["ready_colours"][0], "welcome": {}, "footer": [], "address": "", "powered": True, "assistant": ""}
+    return {"brand": "main", "name": name, "colour": colour or LOOK["ready_colours"][0], "welcome": {}, "footer": [], "address": "", "powered": True, "assistant": "", "team": ""}
 
 
 # ---- what an app sends, built again with only what a look may hold
@@ -52,7 +52,7 @@ def whole(x):
         return {k: text(y, 2000) for k, y in v.items()}
     try:
         l, m = x["look"], x["more"]
-        look = {"brand": text(l["brand"], 12), "name": text(l["name"], 80), "colour": text(l["colour"], 12), "welcome": words(l["welcome"]), "footer": rows(l["footer"], 60, text), "address": text(l["address"], 253), "powered": yes(l["powered"]), "assistant": text(l["assistant"], 80)}
+        look = {"brand": text(l["brand"], 12), "name": text(l["name"], 80), "colour": text(l["colour"], 12), "welcome": words(l["welcome"]), "footer": rows(l["footer"], 60, text), "address": text(l["address"], 253), "powered": yes(l["powered"]), "assistant": text(l["assistant"], 80), "team": text(l.get("team", ""), 40)}
         f, c, r = m["footer"], m["chat"], m["rating"]
         more = {"ready": number(m["ready"]), **{k: text(m[k], 12) for k in ("second", "message", "button")}, "words": {one(k, P["words"]): words(v) for k, v in m["words"].items()}, "welcomes": {one(k, WHEN): words(v) for k, v in m["welcomes"].items()},
                 "greets": rows(m["greets"], P["greets"]["max"], lambda g: {"id": text(g["id"], 12), "page": text(g["page"], 300), "who": one(g["who"], ("", "new", "back")), "lang": text(g["lang"], 3), "open": one(g["open"], ("", "open", "closed")), "days": sorted(set(rows(g["days"], 7, lambda d: one(d, (1, 2, 3, 4, 5, 6, 7))))), "words": words(g["words"]), "second": words(g["second"])}),
@@ -86,6 +86,8 @@ def look_bad(tier, x, proven=()):
     elif not has(tier, "any_colour") and x["colour"].upper() not in LOOK["ready_colours"]: add("colour_plan")
     if x["assistant"] and not has(tier, "assistant_name"): add("assistant_plan")
     if x["assistant"] and taken(x["assistant"], proven): add("name_taken")
+    if x.get("team") and not has(tier, "own_team_name"): add("team_plan")
+    if x.get("team") and taken(x["team"], proven): add("name_taken")
     if not x["powered"] and not has(tier, "remove_powered_by"): add("powered_plan")
     if x["address"] and not has(tier, "own_address"): add("address_plan")
     if any(not w.strip() for w in x["welcome"].values()): add("welcome_empty")
@@ -283,6 +285,7 @@ def lower(tier, w):
     if not has(tier, "remove_powered_by"): l["powered"] = True
     if not has(tier, "own_address"): l["address"] = ""
     if not has(tier, "assistant_name"): l["assistant"] = ""
+    if not has(tier, "own_team_name"): l["team"] = ""
     return {"look": l, "more": down(tier, w["more"])}
 
 

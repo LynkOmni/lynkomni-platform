@@ -23,7 +23,7 @@ NAMES = {"addHours": "add_hours", "setHours": "set_hours", "addTeam": "add_team"
          "approveReady": "approve_ready", "readyFor": "ready_for", "addArticle": "add_article", "setArticle": "set_article", "removeArticle": "remove_article", "showArticle": "show_article", "addRule": "add_rule", "setRule": "set_rule",
          "removeRule": "remove_rule", "switchRule": "switch_rule", "waitFor": "wait_for", "assistantSolved": "assistant_solved", "pass": "pass_on", "answerAsk": "answer_ask", "answerAll": "answer_all", "toReview": "to_review", "forCustomer": "for_customer",
          "kindOf": "kind_of", "promiseFor": "promise_for", "tryRule": "try_rule", "setReport": "set_report", "removeReport": "remove_report", "dueReports": "due_reports", "useAdvice": "use_advice", "setOwnRole": "set_own_role", "removeOwnRole": "remove_own_role", "setSignIn": "set_sign_in", "removeSignIn": "remove_sign_in", "signInAnswer": "sign_in_answer", "letIn": "let_in", "fromCompany": "from_company",
-         "setStrict": "set_strict", "askData": "ask_data", "needsWhy": "needs_why", "takeData": "take_data", "tryStart": "try_start", "tryStep": "try_step", "tryStop": "try_stop", "tryRun": "try_run", "tryChanges": "try_changes", "goLive": "go_live", "takeBack": "take_back"}
+         "setStrict": "set_strict", "askData": "ask_data", "needsWhy": "needs_why", "takeData": "take_data", "tryStart": "try_start", "tryStep": "try_step", "tryStop": "try_stop", "tryRun": "try_run", "tryChanges": "try_changes", "goLive": "go_live", "setTime": "set_time", "removeTime": "remove_time", "askExpert": "ask_expert", "toLearn": "to_learn", "setView": "set_view", "removeView": "remove_view", "viewsOf": "views_of", "takeBack": "take_back"}
 SAID = ["My delivery is LATE", "remboursement s'il vous plaît, Élodie", "Où est ma commande?", "المنتج خاطئ", "refund", "இது உடைந்துள்ளது", "late late refund", "Call 0788 123 456 01 on 2027-01-04 or ٠٧٨٨١٢٣٤٥٦", "Do you open on Sunday?", "  ", "ok"]
 WORDS = [["late", "delivery"], ["refund", "remboursement"], ["خاطئ"], [], ["உடைந்துள்ளது"], ["open"]]
 
@@ -42,6 +42,9 @@ def walk(seed, tier, steps):
     own = lambda: {"name": pick(["By team", "By helper", "Mondays", " "]), "split": pick(["team", "helper", "weekday", "kind", "lang", "colour"]), "figures": pick([["stars", "tickets"], ["in_time"], ["again"], []]), "every": pick(["", "week", "week", "month", "day"]), "to": pick([["ama"], ["ama"], ["ama"], [ids(d.people)], []])}
     strict = lambda: {"look_reason": rnd.random() < .5, "second_person": rnd.random() < .4, "hide_numbers": rnd.random() < .4, "no_assistant": rnd.random() < .3, "warn": rnd.random() < .5, "keep_days": pick([0, 0, 30, 90, 7])}
     lead = lambda: pick(["ama", "ama", by, who()])
+    term = lambda: {"what": (w := pick(["customer", "customer", "country", "team"])), "who": pick(["RW", "KE", "rw"]) if w == "country" else pick(["jean", "kofi", "grace", " "]), "name": pick(["Jean", "Kofi", "Kofi", ""]), "answer": pick([30, 60, 120, 0]), "solve": pick([300, 900, 60]),
+                    **pick([{}, {}, {"from": "2027-01-06", "to": "2027-02-06"}, {"from": "2027-01-06", "hours": ids(d.hours)}, {"to": pick(["2027-02-30", "2027-01-04"]), "from": "2027-01-05"}])}
+    look_for = lambda: {k: v for k, v in {"step": pick(["", "", "open", "waiting", "solved", "gone"]), "team": pick(["", "", ids(d.teams)]), "kind": pick(["", "", "", ids(d.kinds)]), "helper": pick(["", "", "me", ids(d.people)]), "brand": pick(["", "", "b2"]), "lang": pick(["", "", "fr"]), "country": pick(["", "", "RW"]), "urgent": pick([False, False, True]), "late": pick([False, True])}.items() if v}
     tip = lambda: pick([x["key"] for x in d.advice("ama", at) or []] + ["team:k9:t1"])
     def tried():
         """A change on the copy, drawn from what the copy holds."""
@@ -65,13 +68,16 @@ def walk(seed, tier, steps):
             lambda: ("addReady", [by, ready(), at]), lambda: ("setReady", [by, ids(d.ready), ready(), at]), lambda: ("removeReady", [by, ids(d.ready), at]), lambda: ("approveReady", [by, ids(d.ready), at]), lambda: ("readyFor", [ids(d.ready), t]),
             lambda: ("addArticle", [by, {**art(), "live": pick([True, False])}, at]), lambda: ("setArticle", [by, ids(d.articles), art(), at]), lambda: ("removeArticle", [by, ids(d.articles), at]), lambda: ("showArticle", [by, ids(d.articles), pick([True, False]), at]), lambda: ("search", [pick(SAID), lang()]),
             lambda: ("addRule", [by, rule(), at]), lambda: ("setRule", [by, ids(d.rules), rule(), at]), lambda: ("removeRule", [by, ids(d.rules), at]), lambda: ("switchRule", [by, ids(d.rules), pick([True, False]), at]), lambda: ("tryRule", [pick(WORDS)]), lambda: ("kindOf", [pick(SAID)]), lambda: ("promiseFor", [ids(d.teams), at]),
-            *[lambda: ("open", [{"customer": cust(), "name": "Jean", "way": "chat", "text": pick(SAID), "lang": lang(), "at": at, "brand": pick(["main", "b2"]), "origin": f"o{pick([made, made, made, 3])}"}])] * 5, *[lambda: ("assign", [at])] * 4, *[lambda: ("take", [by, at])] * 2,
+            *[lambda: ("open", [{"customer": cust(), "name": "Jean", "way": "chat", "text": pick(SAID), "lang": lang(), "at": at, "brand": pick(["main", "b2"]), "origin": f"o{pick([made, made, made, 3])}", **pick([{}, {"country": "RW"}, {"country": "KE"}])}])] * 5, *[lambda: ("assign", [at])] * 4, *[lambda: ("take", [by, at])] * 2,
             *[lambda: ("say", [by, t, pick(SAID), at, pick([0, 1, 3, 9]), f"s{made}"])] * 4, *[lambda: ("say", [(x := d.find(t)) and x["helper"] or "ama", t, "It is on its way", at, len(x["messages"]) if x else 0, f"s{made}"])] * 5,
             lambda: ("note", [by, t, pick(SAID), at]), lambda: ("waitFor", [(x := d.find(t)) and x["helper"] or by, t, at]), *[lambda: ("write", [(x := d.find(t)) and x["customer"] or "jean", t, pick(SAID), at, f"w{pick([made, 4])}"])] * 3,
             *[lambda: ("solve", [(x := d.find(t)) and x["helper"] or by, t, at])] * 4, lambda: ("assistantSolved", [(x := d.find(t)) and x["customer"] or "jean", t, "See the article", at]), *[lambda: ("pass", [(x := d.find(t)) and x["helper"] or by, t, ids(d.teams), pick(["wrong team", " "]), at])] * 2,
             *[lambda: ("ask", [(x := d.find(t)) and x["helper"] or by, t, ids(d.teams), pick(["Was it paid?", ""]), at])] * 2, lambda: ("answerAsk", [by, t, pick([a["id"] for x in d.tickets for a in x["asks"]] + ["s0"]), pick(["Yes", ""]), at]),
             *[lambda: ("attach", [(x := d.find(t)) and pick([x["customer"], x["helper"] or by]) or by, t, {"id": f"f{pick([made, made, 5])}", "name": pick(["photo.jpg", "bill.pdf", " "]), "size": pick([2000, 2000, 0])}, at])] * 3,
             *[lambda: ("checked", [t, pick([m["file"]["id"] for m in (d.find(t) or {"messages": []})["messages"] if "file" in m] + ["f0"]), pick(["safe", "safe", "warned", "held", "refused"]), at])] * 3,
+            *[lambda: ("setTime", [pick(["ama", "ama", by]), pick(["", "", ids(d.times)]), term(), at])] * 3, lambda: ("removeTime", [by, ids(d.times), at]), lambda: ("promiseFor", [ids(d.teams), at, cust(), pick(["", "RW", "KE"])]), *[lambda: ("matches", [by, look_for(), at])] * 2,
+            *[lambda: ("setView", [pick(["ama", by]), pick(["", "", ids(d.views)]), {"name": pick(["Late", "French", "Mine", " "]), "find": look_for(), "team": pick([True, False]), "show": pick([[], [], ["team", "lang", "colour"]])}, at])] * 2, lambda: ("removeView", [by, ids(d.views), at]), lambda: ("viewsOf", [by]),
+            *[lambda: ("askExpert", [(x := d.find(t)) and x["helper"] or by, t, ids(d.people), pick(["Is this normal?", ""]), at])] * 2, lambda: ("experts", [(x := d.find(t)) and x["helper"] or by, t]), lambda: ("toLearn", [by]), lambda: ("learned", [by, t]),
             lambda: ("tie", [by, t, [ids(d.tickets), ids(d.tickets)], at]), lambda: ("untie", [by, t, at]), lambda: ("answerAll", [by, t, pick([{"en": "Fixed", "fr": "Réparé"}, {"en": ""}]), pick([True, True, False]), at]), lambda: ("close", [at]), lambda: ("tick", [at]),
             lambda: ("clock", [t, at, pick(["answer", "solve"])]), *[lambda: ("rate", [(x := d.find(t)) and x["customer"] or "jean", t, pick([1, 2, 5, 9]), "fine"])] * 2, lambda: ("review", [by, t, pick([True, False]), pick(["Good", ""])]), lambda: ("report", [by, at - pick([10000, 600000]), at + 1]), lambda: ("used", [at, MON]),
             *[lambda: ("setReport", [by, pick(["", "", ids(d.reports)]), own(), at])] * 2, lambda: ("removeReport", [by, ids(d.reports), at]), lambda: ("dueReports", [at]), lambda: ("rows", [by, pick(["kind", "team", "helper", "way", "brand", "lang", "weekday", "hour"]), at - pick([10000, 600000]), at + 1]),
@@ -102,6 +108,21 @@ def busy():
     for x in ("kind", "team", "helper", "way", "brand", "lang", "weekday", "hour"): go("rows", "ama", x, at, end)
     go("hush", "ama", "lang:de:", end); go("useAdvice", "ama", f"team:{d.kinds[0]['id']}:{money}", end); go("advice", "ama", end); go("setOnline", "ben", False, end); go("advice", "ama", end + 90 * 1440)
     return {"tier": "max", "offset": 0, "steps": out, "end": print_of(d.state())}
+
+
+def hotel():
+    """A hotel group on Max: a country's times, a named customer with a contract and opening hours of its own, an expert, a team view and the months its words are kept.
+    Worked by hand: Tuesday 09:00; Rwanda 60 minutes gives 10:00; the contract 30 minutes gives 09:30, and at night, outside the shop's hours, still 30 minutes later."""
+    d = OwnHelp("max", {"id": "ama", "name": "Ama", "langs": ["en"]}, {"team": "Help", "hours": "Shop", "offset": 0}, new_ref=lambda: "REF"); out = []; at = MON; day = 1440
+    def go(op, *args): r = run(d, op, list(args)); out.append([op, list(args), r]); return r
+    go("addPerson", "ama", {"id": "ben", "name": "Ben", "role": "helper", "teams": ["t1"], "langs": ["en"], "knows": ["k9"]}, at); go("setOnline", "ben", True, at); always = go("addHours", "ama", "Always", {"offset": 0, "days": [1, 2, 3, 4, 5, 6, 7], "open": 0, "close": 1440, "holidays": []}, at)["id"]
+    go("setTime", "ama", "", {"what": "country", "who": "RW", "name": "Rwanda", "answer": 60, "solve": 600}, at); go("setTime", "ama", "", {"what": "customer", "who": "kofi", "name": "Kofi", "answer": 30, "solve": 300, "from": "2027-01-05", "to": "2027-01-31", "hours": always}, at)
+    for who, land, when in (("jean", "", at), ("jean", "RW", at), ("kofi", "RW", at), ("kofi", "RW", at + 14 * 60), ("kofi", "RW", at + 30 * day), ("kofi", "", at + 30 * day)): go("promiseFor", "t1", when, who, land)
+    go("removeHours", "ama", always, at); ids = [go("open", {"customer": c, "name": c.title(), "way": "chat", "text": "Hello", "lang": "en", "at": at, "brand": "main", "origin": c, "country": "RW"})["id"] for c in ("jean", "kofi", "grace")]
+    go("assign", at); go("clock", ids[1], at + 29, "answer"); go("clock", ids[1], at + 31, "answer"); go("matches", "ama", {"late": True}, at + 31); go("setView", "ama", "", {"name": "Late", "find": {"late": True, "step": "open"}, "team": True, "show": ["lang", "team"]}, at); go("viewsOf", "ben")
+    h = {i: d.find(i)["helper"] for i in ids}; mine = next(i for i in ids if h[i] == "ama"); go("experts", "ama", mine); a = go("askExpert", "ama", mine, "ben", "Is this normal?", at + 5)["id"]; go("say", "ama", mine, "A moment", at + 6, 1, "s1"); go("solve", "ama", mine, at + 7); go("answerAsk", "ben", mine, a, "Yes", at + 8); go("solve", "ama", mine, at + 9)
+    his = next(i for i in ids if h[i] == "ben"); go("say", "ben", his, "Done", at + 10, 1, "s2"); go("solve", "ben", his, at + 11); go("rate", d.find(his)["customer"], his, 1, "slow"); go("review", "ama", his, False, "Say when you will know"); go("toLearn", "ben"); go("learned", "ben", his); go("toLearn", "ben")
+    go("clear", at + 4000 * day); return {"tier": "max", "offset": 0, "steps": out, "end": print_of(d.state())}
 
 
 def shop():
@@ -148,7 +169,7 @@ def run(d, op, args):
     if op == "open": x = dict(args[0]); r = d.open(x.pop("customer"), x.pop("name"), x.pop("way"), x.pop("text"), x.pop("lang"), x.pop("at"), **x)
     elif op == "tryStep": r = d.try_step(args[0], NAMES.get(args[1], args[1]), *copy.deepcopy(args[2:]))
     else: r = getattr(d, NAMES.get(op, op))(*args)
-    return [a["id"] for a in r] if op == "search" else print_of(r) if op == "takeData" and r else r
+    return [a["id"] for a in r] if op == "search" else print_of(r) if op == "takeData" and r else copy.deepcopy(r)
 
 
 def print_of(state):
@@ -157,7 +178,7 @@ def print_of(state):
 
 
 def text():
-    desks = [walk(seed, tier, 400) for tier in ("free", "plus", "pro", "max") for seed in range(1, 6)] + [busy(), clinic(), shop()]
+    desks = [walk(seed, tier, 400) for tier in ("free", "plus", "pro", "max") for seed in range(1, 6)] + [busy(), clinic(), shop(), hotel()]
     return json.dumps({"about": "GENERATED by tools/own_help_vectors.py from core/own_help.py. Do not edit by hand.", "desks": desks}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
