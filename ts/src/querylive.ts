@@ -44,6 +44,10 @@ export interface QyDoors {
   /** The cloud reads the pages a person listed for a page plan, by their robots files and at their pace; false when the month's pages are used. */
   outline?: (site: string, word: string, addresses: string[]) => boolean;
   /** AI assistants asked through the business's own account: false when it cannot be connected or ended now. The key is typed only on the provider's own page. */
+  /** LynkAssist writes a first draft from the page plan and the own facts (services/query_write.py); false when it cannot begin now. */
+  draftText?: (site: string, plan: QyTextTask) => boolean;
+  /** The cloud makes the key a server sends its log with; shown once. Null when it cannot be made. */
+  logKey?: (site: string) => string | null;
   connectAi?: (assistant: string, most: number) => boolean; endAi?: (assistant: string) => boolean;
   /** LynkProj: a task from a finding; null when that person may not plan there. */
   task?: (title: string, by: string, about?: string) => string | null;
@@ -51,9 +55,12 @@ export interface QyDoors {
   taskOpen?: (id: string) => boolean;
   tell?: (to: string, kind: QyNews, about: string) => void;
 }
+export interface QyTextTask { word: string; lang: string; parts: string[]; words_low: number; words_high: number }
+/** A report the business composed itself: for whom, a note, and the parts in their order. */
+export interface QySheet { name: string; note: string; parts: string[]; monthly: boolean }
 export type QyNews = "query_site_down" | "query_site_hidden" | "query_fall" | "query_links_attack" | "query_report_ready" | "query_wrong_answer" | "query_fix_waiting" | "query_source_stopped";
 /** A change made on this device, in its own order. The device writes queued and sent; accepted and failed come from the cloud alone (services/query_keep.py). */
-export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law" | "links" | "links_out" | "question" | "question_out" | "name" | "name_out" | "rival" | "rival_out" | "watch" | "club" | "hand" | "rival_words" | "history" | "history_out" | "no_letter" | "tag" | "limit" | "mark" | "mark_out" | "tone" | "tone_out" | "announce"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
+export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law" | "links" | "links_out" | "question" | "question_out" | "name" | "name_out" | "rival" | "rival_out" | "watch" | "club" | "hand" | "rival_words" | "history" | "history_out" | "no_letter" | "tag" | "limit" | "mark" | "mark_out" | "tone" | "tone_out" | "announce" | "sheet" | "sheet_out"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
 /** The same name gives the same number on every device. */
 const qyClientId = (name: string): string => { let h = 0x811c9dc5, k = 0x9e3779b9; for (const c of name.toLowerCase().replace(/\s+/g, " ")) { h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193); k = Math.imul(k ^ h, 0x5bd1e995); } return `c${(h >>> 0).toString(36)}${(k >>> 0).toString(36)}`; };
 export interface QyLogLine { at: number; who: string; what: string; about: string }
@@ -169,6 +176,14 @@ export class LiveQuery {
   private limitList = new Map<string, number>();
   limit(site: string): number { return this.limitList.get(site) ?? QUERY_REG.news.limit; }
   setLimit(by: string, site: string, places: number): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); if (!Number.isSafeInteger(places) || places < 1 || places > QUERY_REG.news.limit_most) return qyNo("fields"); this.limitList.set(site, places); this.note(by, "limit", site); this.change("limit", { site, places }); return { ok: true }; }
+  // ---- reports the business composes itself, a first draft of a text, and the key for the server's log
+  private sheetList = new Map<string, QySheet[]>();
+  sheets(site: string): readonly QySheet[] { return this.sheetList.get(site) ?? []; }
+  keepSheet(by: string, site: string, x: QySheet): QyDo { const w = this.may(by, "research"), R = QUERY_REG.reports; if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const name = qlLine(x.name), note = x.note.trim(), l = this.sheets(site).filter((s) => s.name !== name); if (!name || name.length > R.name_letters || note.length > R.note_letters || !x.parts.length || new Set(x.parts).size !== x.parts.length || x.parts.some((p) => !(R.parts as readonly string[]).includes(p))) return qyNo("fields"); if (l.length >= R.most) return qyNo("plan_limit"); const s = { name, note, parts: [...x.parts], monthly: x.monthly }; this.sheetList.set(site, [...l, s].sort((a, b) => (a.name < b.name ? -1 : 1))); this.note(by, "report_kept", name); this.change("sheet", { site, ...s }); return { ok: true }; }
+  dropSheet(by: string, site: string, name: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); const l = this.sheets(site); if (!l.some((s) => s.name === name)) return qyNo("not_found"); this.sheetList.set(site, l.filter((s) => s.name !== name)); this.note(by, "report_removed", name); this.change("sheet_out", { site, name }); return { ok: true }; }
+  /** A draft counts as one research report of the month; offline it waits. */
+  draftText(by: string, site: string, plan: QyTextTask): QyDo<{ waits: boolean }> { const w = this.may(by, "draft"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); if (!this.doors.draftText) return qyNo("no_door"); const go = (): boolean => this.left().reports > 0 && this.doors.draftText!(site, plan) && (this.month().reports++, true); if (!this.online) { this.later("research", `${site} ${plan.word}`, go); return { ok: true, waits: true }; } return go() ? { ok: true, waits: false } : qyNo(this.left().reports ? "no_door" : "plan_limit"); }
+  logKey(by: string, site: string): QyDo<{ key: string }> { const w = this.may(by, "connect"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); if (!this.online) return qyNo("offline"); const key = this.doors.logKey?.(site); if (!key) return qyNo("no_door"); this.note(by, "log_key", site); return { ok: true, key }; }
   // ---- notes on days, the words by which the business judges what is said of it, and telling search engines
   private markList = new Map<string, { day: string; text: string }[]>(); private toneList = new Map<string, { word: string; good: boolean }[]>(); private announces = new Set<string>();
   marks(site: string): readonly { day: string; text: string }[] { return this.markList.get(site) ?? []; }

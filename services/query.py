@@ -194,6 +194,10 @@ class QueryCloud:
         s.begin = QueryStart(s)
         from services.query_see import QuerySee
         s.see = QuerySee(s)
+        from services.query_write import QueryWrite
+        s.write = QueryWrite(s)
+        from services.query_logs import QueryLogs
+        s.logs = QueryLogs(s)
 
     # ---- websites
     def tier(s, owner):
@@ -440,7 +444,7 @@ class QueryCloud:
         """Everything of a business that leaves."""
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
         for t in ("qy_site", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
-        s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.asks.forget(owner); s.rivals.forget(owner); s.begin.forget(owner); s.see.forget(owner); s.db.commit()
+        s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.asks.forget(owner); s.rivals.forget(owner); s.begin.forget(owner); s.see.forget(owner); s.write.forget(owner); s.logs.forget(owner); s.db.commit()
 
 
 class QueryAutomations:
@@ -516,7 +520,10 @@ class QueryAutomations:
     def tell_engines(s, subject, payload, now=None):
         d = s.q.see.tell(subject, now); return {"told": d} if d else None
 
-    def handlers(s): return {"query-robot-lists": s.robot_lists, "query-tell-engines": s.tell_engines, "query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
+    def own_reports(s, subject, payload, now=None):
+        l = s.q.write.month(subject, now); return {"drafts": l} if l else None
+
+    def handlers(s): return {"query-own-reports": s.own_reports, "query-robot-lists": s.robot_lists, "query-tell-engines": s.tell_engines, "query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
 
 
 def register(flow, platform, cloud):

@@ -511,6 +511,44 @@
     "site": "ama-cafe.example",
     "on": true
    }
+  },
+  {
+   "seq": 47,
+   "at": 1798156800,
+   "kind": "sheet",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Hill Bread",
+    "note": "Well done",
+    "parts": [
+     "news",
+     "visits"
+    ],
+    "monthly": true
+   }
+  },
+  {
+   "seq": 48,
+   "at": 1798156800,
+   "kind": "sheet",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Old",
+    "note": "",
+    "parts": [
+     "goals"
+    ],
+    "monthly": false
+   }
+  },
+  {
+   "seq": 49,
+   "at": 1798156800,
+   "kind": "sheet_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Old"
+   }
   }
  ]
 }

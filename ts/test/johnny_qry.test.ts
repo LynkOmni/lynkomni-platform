@@ -79,7 +79,7 @@ test("QRY-13 fourteen websites become one: each useful page has one new home", (
   const p = range(14).flatMap((s) => range(100).map((i) => ({ address: `https://s${s}.example/${i < 10 ? "same" : "p"}-${i}`, title: `t${i}`, mark: i < 10 ? `m${i}` : `m${s}-${i}`, value: s * 100 + i, useful: i !== 99 }))), m = qyMerge(p, "one.example");
   assert.equal(m.homes.size, 14 * 99); assert.equal(m.dropped.length, 14); assert.equal(m.joined, 10 * 13); assert.equal(new Set(m.homes.values()).size, 14 * 99 - 130); assert.ok([...m.homes.values()].every((h) => h.startsWith("https://one.example/")));
 });
-test("QRY-14 on samples: twelve months of adverts from public libraries only, unknown spend is no data", () => {
+test("QRY-14 on samples: twelve months of ads from public libraries only, unknown spend is no data", () => {
   const a = { rival: "r", text: "Big sale", country: "RW", first: "2026-01-05", last: "2026-03-02", spend: null }, r = qyAdverts([{ ...a, library: "meta_ad_library" }, { ...a, library: "google_ads_transparency", country: "KE", last: "2026-04-01" }, { ...a, library: "bought_list" }, { ...a, library: "meta_ad_library", text: "Old", first: "2024-01-01", last: "2024-02-01" }], "2026-01-01", "2026-12-31");
   assert.equal(r.refused, 1); assert.equal(r.adverts.length, 1); assert.deepEqual([r.adverts[0]!.countries, r.adverts[0]!.months, r.adverts[0]!.spend], [["KE", "RW"], ["2026-01", "2026-02", "2026-03", "2026-04"], null]);
 });
@@ -159,7 +159,7 @@ test("QRY-33 an update and a change on one day: separated, or it cannot be", () 
 test("QRY-34 3,000 old pages in four groups; no page that sells is removed", () => {
   const p = range(3_000).map((i) => ({ address: `/p${i}`, word: `w${i % 2_500}`, clicks: i % 4 ? i % 50 : 0, shows: i % 4 ? 500 : 3, sales: i % 20 === 0 ? 1 : 0, linking: i % 4 ? 1 : 0, changed_days: i % 2 ? 800 : 100 + (i % 4 ? 0 : 700), law: i % 97 === 0 })), r = qyOldPages(p), all = Object.values(r.group).flat(); assert.equal(all.length, 3_000); assert.equal(new Set(all).size, 3_000); assert.ok(Object.values(r.group).every((g) => g.length > 0)); const safe = new Set(p.filter((x) => x.sales || x.law).map((x) => x.address)); assert.ok([...r.group.remove, ...r.group.join].every((a) => !safe.has(a))); assert.ok(Object.values(r.into).every((t) => !(t in r.into) && !r.group.remove.includes(t)));
 });
-test("QRY-35 a gap becomes an advert plan; the spend never passes the budget by a cent", () => {
+test("QRY-35 a gap becomes an ad plan; the spend never passes the budget by a cent", () => {
   const d = qyAdDraft([{ word: "a", price: 50 }, { word: "dear", price: 99_999 }], 10_000, 7, "USD")!; assert.equal(d.per_day.reduce((a, b) => a + b, 0), 10_000); assert.deepEqual([d.state, d.words.map((w) => w.word)], ["draft", ["a"]]); assert.equal(qyAdDraft([], 3, 7, "USD"), null);
   const u = new QyPurse(10_000); let bought = 0; for (let i = 0; i < 5_000; i++) if (u.hold(33)) { bought++; u.settle(33, i % 2 ? 33 : 40); } assert.equal(bought, 303); assert.equal(u.spent, 9_999); assert.equal(u.hold(2), false); assert.equal(u.hold(1), true); // 303 x 33 = 9,999
   let door = 0; const q = new LiveQuery("own", "pro", () => T0, { ads: () => `ad${++door}` }); assert.ok(q.toAds("own", d).ok); assert.deepEqual(new LiveQuery("own", "pro", () => T0).toAds("own", d), { ok: false, why: "no_door" });

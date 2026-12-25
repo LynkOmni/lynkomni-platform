@@ -282,7 +282,12 @@
    "Claude-SearchBot": "https://claude.com/crawling/bots.json",
    "PerplexityBot": "https://www.perplexity.ai/perplexitybot.json",
    "CCBot": "https://index.commoncrawl.org/ccbot.json"
-  }
+  },
+  "batch_bytes": 5000000,
+  "batch_open_bytes": 50000000,
+  "line_letters": 20000,
+  "days_back": 7,
+  "parts_most": 200
  },
  "adverts": {
   "libraries": [
@@ -2696,7 +2701,7 @@
    "family": "lynkquery",
    "min_tier": "pro",
    "trigger": "schedule:weekly",
-   "action": "Name the adverts paid for words the website already leads for, as a draft for LynkAds",
+   "action": "Name the ads paid for words the website already leads for, as a draft for LynkAds",
    "level": "draft",
    "assist": "draft",
    "touches": [],
@@ -2842,6 +2847,24 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/query.py tell_engines"
+  },
+  {
+   "id": "query-own-reports",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:monthly",
+   "action": "Prepare each report the business wants every month, once, for a person to read and send",
+   "level": "draft",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "off",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py own_reports",
+   "consent": "opt_in"
   }
  ],
  "connections": [
@@ -3081,5 +3104,40 @@
   "tell_most": 10000,
   "ranges_days": 30,
   "ranges_most": 5000
+ },
+ "writing": {
+  "parts_most": 20,
+  "words_most": 3000,
+  "letters_most": 40000
+ },
+ "reports": {
+  "parts": [
+   "health",
+   "visits",
+   "places",
+   "goals",
+   "pages",
+   "news",
+   "todo",
+   "labels",
+   "ways",
+   "parts",
+   "rivals",
+   "links",
+   "named",
+   "tone",
+   "facts"
+  ],
+  "first": [
+   "health",
+   "visits",
+   "places",
+   "goals",
+   "pages",
+   "news"
+  ],
+  "most": 50,
+  "name_letters": 80,
+  "note_letters": 1000
  }
 }

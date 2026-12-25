@@ -1,5 +1,5 @@
 /** LynkQuery's view of rivals and of moving websites (improvements 23 to 31, 44, 56; tasks QRY-09, QRY-10, QRY-12 to QRY-14, QRY-23).
- *  Rivals' figures are always estimates with a range. Adverts come only from public advert libraries, and spend that nobody published
+ *  Rivals' figures are always estimates with a range. Ads come only from public ad libraries, and spend that nobody published
  *  says no data. */
 import { QUERY_REG } from "./query.generated.js";
 import { qyRound } from "./querywords.js";

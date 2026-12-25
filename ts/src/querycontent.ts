@@ -1,5 +1,5 @@
 /** LynkQuery's content and next steps (improvements 57, 61 to 66, 70; tasks QRY-34 to QRY-36, QRY-38): what to do with old pages, page
- *  plans with sourced facts, copied text, worth in money, the three things to do this week, a drafted advert plan that can never pass its
+ *  plans with sourced facts, copied text, worth in money, the three things to do this week, a drafted ad plan that can never pass its
  *  budget, and moving in from another tool with every row accounted for. */
 import { QUERY_REG } from "./query.generated.js";
 import { qyFault, qyJoin, qyNorm, qyRound } from "./querywords.js";
@@ -44,7 +44,7 @@ export interface QyThing { id: string; kind: "fix" | "write" | "link" | "answer"
 export function qyThree(l: QyThing[]): QyThing[] { const s = [...l].filter((x) => x.worth > 0).sort((a, b) => b.worth * Math.max(1, a.minutes) - a.worth * Math.max(1, b.minutes) || (a.id < b.id ? -1 : 1)), out: QyThing[] = []; for (const x of s) if (out.length < 3 && !out.some((o) => o.kind === x.kind)) out.push(x); for (const x of s) if (out.length < 3 && !out.includes(x)) out.push(x); return out; }
 
 export interface QyAdDraft { state: "draft"; currency: string; budget: number; days: number; per_day: number[]; words: { word: string; price: number }[] }
-/** A gap becomes an advert plan: the budget split into days that add up to it exactly. Nothing runs before a person approves it in LynkAds. */
+/** A gap becomes an ad plan: the budget split into days that add up to it exactly. Nothing runs before a person approves it in LynkAds. */
 export function qyAdDraft(words: { word: string; price: number }[], budget: number, days: number, currency: string): QyAdDraft | null {
   if (!Number.isSafeInteger(budget) || budget <= 0 || !Number.isSafeInteger(days) || days < 1 || budget < days) return null; const each = Math.floor(budget / days), left = budget - each * days;
   return { state: "draft", currency, budget, days, per_day: Array.from({ length: days }, (_, i) => each + (i < left ? 1 : 0)), words: words.filter((w) => w.price > 0 && w.price <= each).map(({ word, price }) => ({ word, price })) };

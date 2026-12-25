@@ -111,3 +111,20 @@ class SandboxTellEngines(TellEngines):
     def __init__(self): self.got = []
 
     def tell(self, host, key, addresses): self.got.append((host, list(addresses))); return "told"
+
+
+class TextWriter:
+    """LynkAssist writes a first draft. It gets the headings of a page plan and the business's own facts, nothing about a person, and keeps
+    nothing it was sent. LynkOmni's own model is meant to stand behind it."""
+
+    def write(self, task):
+        """task: word, lang, parts, facts [{name, value}], words_low, words_high. {ok, text} or {ok: False, why: busy | language}."""
+        raise NotImplementedError
+
+
+class SandboxTextWriter(TextWriter):
+    """SANDBOX: a plain frame of the headings and facts, in no language's own style."""
+
+    def write(self, task):
+        body = "\n\n".join(f"{p}\n" + (f"{task['facts'][i % len(task['facts'])]['name']}: {task['facts'][i % len(task['facts'])]['value']}." if task["facts"] else "...") for i, p in enumerate(task["parts"]))
+        return {"ok": True, "text": f"{task['word']}\n\n{body}"}

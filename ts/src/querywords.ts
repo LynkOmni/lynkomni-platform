@@ -118,7 +118,7 @@ export function qyRising(weeks: Partial<Record<QySource, number[]>>): { state: "
 
 export interface QyPlanWord { word: string; searches: number; click_bp: number; price: number }
 export interface QyForecast { clicks: number; cost: number; orders: number; per_order: number | null; low_clicks: number; high_clicks: number; estimate: true; rows: { word: string; clicks: number; cost: number }[] }
-/** What adverts on these words would bring. Money is whole minor units. With a budget, the cheapest clicks are bought first. */
+/** What ads on these words would bring. Money is whole minor units. With a budget, the cheapest clicks are bought first. */
 export function qyForecast(words: QyPlanWord[], sales_bp: number, budget?: number): QyForecast {
   let left = budget ?? Infinity;
   const rows = [...words].sort((a, b) => a.price - b.price || (a.word < b.word ? -1 : 1)).map((w) => { const most = Math.floor((w.searches * w.click_bp) / 10_000), clicks = w.price > 0 && left !== Infinity ? Math.min(most, Math.floor(left / w.price)) : most, cost = clicks * w.price; left -= cost; return { word: w.word, clicks, cost }; });
