@@ -11,6 +11,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from core import cctv as C  # noqa: E402
+from core import keeper as K  # noqa: E402
 from services import billing  # noqa: E402
 
 OUT = os.path.join(ROOT, "contract", "vectors", "cctv.v1.json")
@@ -68,6 +69,7 @@ def build():
                 days=[dict(disk=d, daily=y, days=C.days_on_disk(d, y)) for d in (0, 10**12, 2 * 10**12) for y in (0, 22_118_400_000, 10**12)],
                 keep=[dict(site=s, country=c, days=C.keep_days(s, c)) for s in (7, 30, 400) for c in (None, 14, 400)],
                 key="k", chains=[dict(pieces=c, at=C.chain_break("k", c)) for c in chains], gaps=[dict(pieces=p, start=a, end=b, out=C.gaps(p, a, b)) for p, a, b in rows], scores=[dict(problems=p, cameras=n, score=C.score(p, n)) for p, n in probs],
+                keeper=[dict(f=f, out=K.health(f)) for f in [dict(used_bp=u, disk_ok=d, heat_tenths_c=h, busy_bp=b, late_s=l, lost_bp=o, spare_quiet_s=q, clock_ok=c) for u, d, h, b, l, o, q, c in ((4000, True, None, 3000, 0, 0, 2, True), (9000, True, 910, 8500, 5, 50, None, False), (9900, False, 800, 9700, 30, 500, 300, True), (8999, True, 799, 8499, 4, 49, 29, True))]],
                 live=[dict(line=k, tiles=x, out=C.live_plan(k, x)) for k in (0, 20, 1000, 2500, 10_000, 100_000) for x in ([], [T(2), T(1), T(0), T(2)], [T(2)] * 16, [T(0), T(1), T(2, 6000, 6000)])])
 
 

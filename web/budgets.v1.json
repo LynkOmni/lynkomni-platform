@@ -338,8 +338,8 @@
   "gate-lane-booth": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 2000,
-   "file_kb_reason": "Raised from 1970 to 2000 KB on 25 December 2026 (LynkGate in the cloud, section 9): the names of six more things that can be followed and their messages, in every language; first-screen and tap budgets are unchanged. Raised from 1950 to 1970 KB on 25 December 2026 (sections 9 and 10, lane M5): LynkGate's kiosk, sign and desk, LynkExchange's phone page and their names in the lists every page carries; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 24 December 2026 (build section 9, lane M5): the LynkGate lane booth is a staff device with the same shared parts and words in all 51 language packs as the LynkGuard gate post, plus LynkGate's engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2015,
+   "file_kb_reason": "Raised from 2000 to 2015 KB on 25 December 2026 (LynkCCTV, lane M5): the one alert part's wall view and LynkCCTV's words the shared parts carry, in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 1970 to 2000 KB on 25 December 2026 (LynkGate in the cloud, section 9): the names of six more things that can be followed and their messages, in every language; first-screen and tap budgets are unchanged. Raised from 1950 to 1970 KB on 25 December 2026 (sections 9 and 10, lane M5): LynkGate's kiosk, sign and desk, LynkExchange's phone page and their names in the lists every page carries; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 24 December 2026 (build section 9, lane M5): the LynkGate lane booth is a staff device with the same shared parts and words in all 51 language packs as the LynkGuard gate post, plus LynkGate's engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "gate-guard": {
    "first_tap": "[data-act=\"pin:1\"]",
@@ -374,14 +374,14 @@
   "cctv-phone": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 2100,
-   "file_kb_reason": "Set on 25 December 2026 (build section 9, lane M5): LynkCCTV on a phone carries the shared device parts, LIVE ALERTS and the shared camera desk with its engines and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2120,
+   "file_kb_reason": "Raised from 2100 to 2120 KB on 25 December 2026 (LynkCCTV, lane M5): connecting real cameras, the recorder's health and live view that fits the line, in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): LynkCCTV on a phone carries the shared device parts, LIVE ALERTS and the shared camera desk with its engines and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "cctv-recorder": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 1990,
-   "file_kb_reason": "Set on 25 December 2026 (build section 9, lane M5): the LynkCCTV recorder carries the shared device parts and the LynkCCTV engine and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2030,
+   "file_kb_reason": "Raised from 1990 to 2030 KB on 25 December 2026 (LynkCCTV, lane M5): connecting real cameras, the recorder's health and live view that fits the line, in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): the LynkCCTV recorder carries the shared device parts and the LynkCCTV engine and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "cctv-camera": {
    "first_tap": "[data-act=\"pin:1\"]",
@@ -392,14 +392,14 @@
   "cctv-monitor": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 2060,
-   "file_kb_reason": "Set on 25 December 2026 (build section 9, lane M5): the LynkCCTV monitoring desk carries LIVE ALERTS, the shared device parts and the LynkCCTV engine and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2080,
+   "file_kb_reason": "Raised from 2060 to 2080 KB on 25 December 2026 (LynkCCTV, lane M5): connecting real cameras, the recorder's health and live view that fits the line, in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): the LynkCCTV monitoring desk carries LIVE ALERTS, the shared device parts and the LynkCCTV engine and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "cctv-room": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 2100,
-   "file_kb_reason": "Set on 25 December 2026 (build section 9, lane M5): the LynkCCTV control room carries the shared device parts, LIVE ALERTS, the LynkCCTV engines and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2120,
+   "file_kb_reason": "Raised from 2100 to 2120 KB on 25 December 2026 (LynkCCTV, lane M5): connecting real cameras, the recorder's health and live view that fits the line, in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): the LynkCCTV control room carries the shared device parts, LIVE ALERTS, the LynkCCTV engines and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "gate-control": {
    "first_tap": "[data-act=\"pin:1\"]",

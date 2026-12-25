@@ -258,6 +258,7 @@
   "rule": "Many cameras open at once without choking the line. An alarm's picture comes first, then the one the person chose, then the others small. What does not fit becomes a still picture now and then, and says so; no camera ever disappears without a word. A share of the line always stays free for the shop's own work.",
   "share_bp": 8000,
   "still_kbit": 400,
+   "small_kbps": 400,
   "still_min_s": 2,
   "still_max_s": 60
  },

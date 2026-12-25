@@ -54,7 +54,9 @@ const PATH = "/cctv", num = (n: number): string => new Intl.NumberFormat(C.local
  *  this emulator it starts switched on, and no sound is recorded. */
 const MIC = new AccessGate({ root: () => document.querySelector<HTMLElement>("#screen"), t: () => t, device: "shared", where: "android", screen: () => null, icon: (id) => icon(id), deviceOn: () => KIT.access, state: async () => "ask" });
 /** Everything a person sees and does here is the shared desk (ts/src/camdesk.ts); this page is its device. */
-const D = camDesk({ t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, here: () => GATE.role() === "guard", panic: true, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
+/** What the phone's line carries now, in kilobits a second; null while it is fast. */
+let LINE: number | null = null;
+const D = camDesk({ t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, here: () => GATE.role() === "guard", panic: true, line: () => LINE, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
 function seed(): void { W0 = camSample(t("cv_plate_hint")); ({ cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0); D.load(W0); }
 const BELL = new AlertBell();
 function ring(): void { if (!GATE.open || GATE.limited) return; const s = BELL.due(N.open(null).map((a) => ({ id: a.id, word: cnWord(a), st: N.state(a.id)! }))); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06); }
@@ -122,10 +124,10 @@ let QUIET = "";
 function panel(): void {
   $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...CAM_DESK_VIEWS, "calm", "going", "what_was_it", "done_note", "pass_on", "panic", "silent", "one_camera", "no_picture", "covered", "moving", "in_use", "earlier", "gap", "keep_reason", "kept", "found", "nothing", "next", "plate_empty", "packed", "share_name", "shared", "answer_empty", "answered", "quiet_recorder", "out_ask", "out", "guard_view", "speaking", "siren", "lights", "nothing_sounds", "pressed"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...CAM_DESK_VIEWS, "calm", "going", "what_was_it", "done_note", "pass_on", "panic", "silent", "one_camera", "slow_line", "very_slow_line", "no_picture", "covered", "moving", "in_use", "earlier", "gap", "keep_reason", "kept", "found", "nothing", "next", "plate_empty", "packed", "share_name", "shared", "answer_empty", "answered", "quiet_recorder", "out_ask", "out", "guard_view", "speaking", "siren", "lights", "nothing_sounds", "pressed"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); D.clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     if (k === "guard_view") { GATE.lockNow(); GATE.goAfterPin(() => { seed(); S.view = "cameras"; draw(); }); draw(); return; }   // sign in as Paul to see what a guard sees
-    GATE.goAfterPin(() => { seed(); QUIET = ""; S.view = "now"; S.camera = ""; const al = A.alarms.find((q) => q.kind === "intrusion")!.id, base = now(), yard = CAM["yard"]!;
+    GATE.goAfterPin(() => { seed(); QUIET = ""; LINE = k === "slow_line" ? 700 : k === "very_slow_line" ? 40 : null; S.view = LINE === null ? "now" : "cameras"; S.camera = ""; const al = A.alarms.find((q) => q.kind === "intrusion")!.id, base = now(), yard = CAM["yard"]!;
       if ((CAM_DESK_VIEWS as readonly string[]).includes(k)) act(`view:${k}`);
       if (k === "calm") for (const q of A.alarms) { N.step(q.id, "going", me()); N.step(q.id, "done", me(), { text: "ok", outcome: "test" }); }
       if (["going", "what_was_it", "done_note", "pass_on"].includes(k)) act(`al:going:${al}`); if (k === "what_was_it" || k === "done_note") act(`al:done:${al}`); if (k === "done_note") { act("was:false"); act(`al:save:${al}`); } if (k === "pass_on") act(`al:pass:${al}`);

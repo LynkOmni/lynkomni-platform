@@ -11,6 +11,7 @@ import type { LiveCameraWatch, CwSeen } from "./camwatchlive.js";
 import { cnWord, type LiveCameraAnswers, type CnOutcome } from "./camanswer.js";
 import { camDayHtml, camGridHtml, camPictureHtml, cvAlarm, cvBad, cvWhat, type CvLook, type CvPicture, type CvScene } from "./camview.js";
 import { CCTV_RULES } from "./cctv.generated.js";
+import { cvLivePlan } from "./cctv.js";
 import { shaHex } from "./sha256.js";
 
 export const CAM_DESK_VIEWS = ["now", "cameras", "find", "proof", "site"] as const;
@@ -22,6 +23,8 @@ export interface CamDeskHost {
   S: { view: string; camera: string };
   /** True on a screen that may be on the site itself: a silent alarm never shows there, nor why nothing may sound. */
   here?: () => boolean;
+  /** How much the line carries, in kilobits a second; null when the desk is on the site itself and nothing has to be spared. */
+  line?: () => number | null;
   /** The panic button, on a phone somebody carries. */
   panic?: boolean;
   /** Asks for this device's microphone before speaking (ts/src/permissions.ts AccessGate); a control room has its own on the desk. */
@@ -32,7 +35,7 @@ export type CamDesk = ReturnType<typeof camDesk>;
 export function camDesk(h: CamDeskHost, w0: CamDeskWorks) {
   const { t, esc, icon, clock, num, now, me, S, names: NAME } = h, H = 3600;
   let CAMS = w0.cams, A = w0.alarms, Q = w0.watch, N = w0.answers, SCENE = w0.scene;
-  const when = (s: number): string => `${h.date(s * 1000)} · ${clock(s)}`, L: CvLook = { t, esc, icon, clock };
+  const when = (s: number): string => `${h.date(s * 1000)} · ${clock(s)}`, L: CvLook = { t, esc, icon, clock, num };
   const F = { at: 0, reason: "", viewer: "", words: "", plate: "", why: "", ask: "", msg: "", how: "", where: "", done: "", site: w0.site, kind: "vehicle" as CaSeen, colour: "", days: "1", from: "", link: "", next: "", moved: "" };
   let OPEN: { id: string; what: "outcome" | "done" | "pass"; text: string; missing: boolean; outcome?: CnOutcome } | null = null;
   let FOUND: CwSeen[] | null = null;
@@ -70,7 +73,12 @@ export function camDesk(h: CamDeskHost, w0: CamDeskWorks) {
     return `<h2>${esc(t("ga_r_now"))}</h2>${h.panic ? `<section class="card" aria-labelledby="c_h"><button class="secondary urgent" id="c_h" data-act="panic">${icon("ui-warning")}${esc(t("cv_p_press"))}</button><p class="sub">${esc(t("cv_p_how"))}</p></section>` : ""}${list.length ? alertsHtml(list) : `<p class="sub">${esc(t("ga_r_calm"))}</p>`}
       <section class="card" aria-labelledby="c_s"><h3 id="c_s">${esc(t("cv_sites"))}</h3>${CAMS.sites.map((s) => { const bad = CAMS.problems(s.id); return `<div class="row"><div><strong>${esc(s.name)}</strong><span class="sub">${facts(t(MODE[CAMS.mode(s.id)]), t("cv_score", { n: num(CAMS.score(s.id)) }))}</span>${bad.map((b) => `<span class="sub">${facts(camName(b.camera), cvBad(L, CAMS.camera(b.camera)!.at.state, CAMS.camera(b.camera)!.at.t))}</span>`).join("")}</div>${btn(`site:${s.id}`, "cv_show_site")}</div>`; }).join("")}</section>`;
   }
-  const camerasView = (): string => `<h2>${esc(t("cv_cameras"))}</h2>${sitePick()}${camGridHtml(L, CAMS.cameras.filter((c) => c.site === F.site).map((c) => picture(c.id)), (id) => `camera:${id}`)}`;
+  /** Many cameras at once: each as big as the line allows, an alarm first; what does not fit says so (core/cctv.py live_plan). */
+  function camerasView(): string {
+    const all = CAMS.cameras.filter((c) => c.site === F.site), line = h.line?.() ?? null, S0 = CCTV_RULES.live.small_kbps;
+    const plan = line === null ? null : cvLivePlan(line, all.map((c) => ({ full: c.kbps, small: Math.min(S0, c.kbps), rank: A.alarms.some((a) => a.camera === c.id && !a.done) ? 0 : 2 })));
+    return `<h2>${esc(t("cv_cameras"))}</h2>${sitePick()}${camGridHtml(L, all.map((c, i) => { const [k, n] = plan?.[i] ?? ["full", null]; return { ...picture(c.id), ...(k === "off" ? { off: true } : n ? { still: n } : {}) }; }), (id) => `camera:${id}`)}`;
+  }
   function cameraView(): string {
     const c = CAMS.camera(S.camera)!, list = N.open(null, h.here?.() ?? false).filter((a) => a.camera === c.id), T = now(), from = T - 12 * H, at = F.at || T, mine = Q.moving[c.id], other = mine && mine.who !== me() && T - mine.t < CCTV_RULES.ptz.hold_s ? NAME[mine.who] ?? "" : "";
     const move = !c.ptz || F.at ? "" : `<section class="card" aria-labelledby="c_m"><h3 id="c_m">${esc(t("cv_move"))}</h3>${other ? `<p>${esc(t("cv_in_use", { name: other }))}</p>` : ""}<div class="acts" data-order="fixed" data-why="most_used">${(["left", "right", "up", "down", "near", "far"] as const).map((d) => btn(`move:${d}`, MOVE[d])).join("")}</div>${F.moved ? `<p role="status">${esc(t("cv_m"))}</p>` : ""}</section>`;

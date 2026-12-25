@@ -64,3 +64,16 @@ export function cvLivePlan(line: number, tiles: readonly { full: number; small: 
   const n = out.filter((k) => k === "still").length, every = n ? Math.min(L.still_max_s, Math.max(L.still_min_s, Math.ceil((L.still_kbit * n) / (room + least * n)))) : null;
   return out.map((k) => [k, k === "still" ? every : null]);
 }
+/** The recorder's health page: what to do, the most pressing first (core/keeper.py health). */
+export type CvTodo = (typeof CCTV_RULES.care.todo)[number];
+export interface CvKeeper { used_bp: number; disk_ok: boolean; heat_tenths_c: number | null; busy_bp: number; late_s: number; lost_bp: number; spare_quiet_s: number | null; clock_ok: boolean }
+export function cvKeeperHealth(f: CvKeeper): { state: "ok" | "look" | "danger"; todo: CvTodo[] } {
+  const K = CCTV_RULES.care.look, D = CCTV_RULES.care.danger, out: ["danger" | "look", CvTodo][] = [];
+  const see = (what: CvTodo, v: number | null, k: keyof typeof K): void => { if (v !== null && v >= K[k]) out.push([v >= D[k] ? "danger" : "look", what]); };
+  if (!f.disk_ok) out.push(["danger", "disk_failing"]);
+  see("disk_full", f.used_bp, "disk_bp"); see("too_hot", f.heat_tenths_c, "hot_tenths_c"); see("too_busy", f.busy_bp, "busy_bp"); see("pictures_late", f.late_s, "late_s"); see("pictures_lost", f.lost_bp, "lost_bp");
+  if (f.spare_quiet_s === null) out.push(["look", "no_spare"]); else see("spare_quiet", f.spare_quiet_s, "alone_s");
+  if (!f.clock_ok) out.push(["look", "clock_off"]);
+  const L = [...out.filter((x) => x[0] === "danger"), ...out.filter((x) => x[0] === "look")];
+  return { state: L.some((x) => x[0] === "danger") ? "danger" : L.some((x) => x[1] !== "no_spare") ? "look" : "ok", todo: L.map((x) => x[1]) };
+}
