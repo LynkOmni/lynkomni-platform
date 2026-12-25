@@ -2718,8 +2718,8 @@
      "id": "blur_first",
      "leader": "People blurred until a permitted person lifts it",
      "lynkomni": "The same for each camera, with a reason that is written down",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "ts/src/camlive.ts, ts/src/camdesk.ts"
     },
     {
      "id": "spoken_warning",

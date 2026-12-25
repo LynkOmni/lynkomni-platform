@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "Kamera imefunikwa.",
   "cv_a_crowd": "Kuna watu wengi mno.",
@@ -61,6 +61,15 @@
   "cv_day7": "Siku 7 zilizopita",
   "cv_disk": "Diski: imejaa {n}%",
   "cv_down": "Chini",
+  "cv_e_done": "Nenosiri limebadilishwa. Liandike: linaonyeshwa mara moja tu.",
+  "cv_e_new": "Ipe nenosiri jipya",
+  "cv_e_not": "Kamera ilibaki na nenosiri lake la zamani.",
+  "cv_e_not_how": "Libadilishe kwenye mipangilio ya kamera yenyewe.",
+  "cv_e_open": "Kamera hii haiwezi kuficha nenosiri jipya njiani. Fanya hivi kwenye mtandao wako mwenyewe tu.",
+  "cv_e_unsure": "Haijulikani kamera ina nenosiri lipi sasa.",
+  "cv_e_unsure_how": "Jaribu yote mawili. Jipya linaonyeshwa hapa.",
+  "cv_e_weak": "Nenosiri la kamera hii ni rahisi kukisia.",
+  "cv_e_yes": "Ndiyo, badilisha",
   "cv_earlier": "Za awali",
   "cv_far": "Pana zaidi",
   "cv_find": "Tafuta wakati",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Husema: mahali hapa pamefungwa na panarekodiwa. Kamwe halisemi wakati wa kengele ya kimya.",
   "cv_x_title": "Tahadhari kwa maneno yako mwenyewe",
   "cv_x_try": "Jaribu",
-  "cv_x_would": "Miito katika siku 7 zilizopita: {n}"
+  "cv_x_would": "Miito katika siku 7 zilizopita: {n}",
+  "cv_y_clear": "Unawaona watu wazi hadi {time}. Hili linaandikwa.",
+  "cv_y_on": "Watu wamefifishwa hapa.",
+  "cv_y_show": "Onyesha watu wazi",
+  "cv_y_title": "Fifisha watu hadi mtu atakapohitaji kuwaona",
+  "cv_y_why": "Kwa nini unahitaji kuwaona?"
  }
 }

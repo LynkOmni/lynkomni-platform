@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "Kamera irapfutse.",
   "cv_a_crowd": "Hari abantu benshi cyane.",
@@ -61,6 +61,15 @@
   "cv_day7": "Iminsi 7 ishize",
   "cv_disk": "Disiki: yuzuye {n}%",
   "cv_down": "Hasi",
+  "cv_e_done": "Ijambobanga ryahindutse. Ryandike: ryerekanwa rimwe gusa.",
+  "cv_e_new": "Yihe ijambobanga rishya",
+  "cv_e_not": "Kamera yagumanye ijambobanga ryayo rya kera.",
+  "cv_e_not_how": "Rihindure mu igenamiterere rya kamera ubwayo.",
+  "cv_e_open": "Iyi kamera ntishobora guhisha ijambobanga rishya mu nzira. Bikore gusa ku muyoboro wawe bwite.",
+  "cv_e_unsure": "Ntibisobanutse ijambobanga kamera ifite ubu.",
+  "cv_e_unsure_how": "Gerageza yombi. Irishya ryerekanwe hano.",
+  "cv_e_weak": "Ijambobanga ry'iyi kamera riroroshye gufora.",
+  "cv_e_yes": "Yego, rihindure",
   "cv_earlier": "Ibya mbere",
   "cv_far": "Agura",
   "cv_find": "Shaka akanya",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Uvuga uti: aha hantu harafunze kandi harafatwa amashusho. Ntuvuga na rimwe mu gihe cy'impuruza icecetse.",
   "cv_x_title": "Impuruza mu magambo yawe",
   "cv_x_try": "Gerageza",
-  "cv_x_would": "Guhamagara mu minsi 7 ishize: {n}"
+  "cv_x_would": "Guhamagara mu minsi 7 ishize: {n}",
+  "cv_y_clear": "Ubona abantu neza kugeza {time}. Ibi birandikwa.",
+  "cv_y_on": "Abantu bahishwe hano.",
+  "cv_y_show": "Erekana abantu neza",
+  "cv_y_title": "Hisha amasura y'abantu kugeza umuntu akeneye kubabona",
+  "cv_y_why": "Kuki ukeneye kubabona?"
  }
 }

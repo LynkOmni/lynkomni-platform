@@ -55,7 +55,7 @@ const F = { user: "", secret: "", name: "", place: "public" as Place, quality: "
 function clear(): void { CLOUD.code = ""; CLOUD.last = ""; LINK.clear(); F.user = ""; F.secret = ""; F.name = ""; F.place = "public"; F.quality = "mid"; F.msg = ""; F.how = ""; F.field = ""; }
 /** One recorder at the shop and its spare. */
 function seed(): void {
-  W0 = camSample(""); CAMS = W0.cams; CAM = W0.cam; SITE = W0.site; clear(); DOOR.why = null; DOOR.empty = false; DOOR.clock = 0; KEEPER = WELL; F.done = ""; F.battery = 0; F.names = {}; F.days = String(CAMS.site(SITE)!.keep_days);
+  W0 = camSample(""); CAMS = W0.cams; CAM = W0.cam; SITE = W0.site; clear(); DOOR.why = null; DOOR.care = null; DOOR.empty = false; DOOR.clock = 0; KEEPER = WELL; F.done = ""; F.battery = 0; F.names = {}; F.days = String(CAMS.site(SITE)!.keep_days);
   CAMS.addRecorder({ site: SITE, disk: 2_000_000_000_000, room: 8, spare: true }, "o1");
 }
 const mine = () => CAMS.recorders.filter((x) => x.site === SITE), cams = () => CAMS.cameras.filter((x) => x.site === SITE), camName = (id: string): string => F.names[id] ?? t(CAMS.camera(id)!.name);
@@ -72,7 +72,15 @@ function recordingView(): string {
       <p>${esc(F.battery ? t("cv_r_battery", { n: num(F.battery) }) : t("cv_r_power"))}</p><p>${esc(t(S.online ? "cv_r_net" : "cv_r_nonet"))}</p><p>${esc(t(all.some((c) => CAMS.broken(c.id)) ? "cv_changed" : "cv_r_sealed"))}</p></section>
     ${moved ? noticeHtml(t, { level: "info", text: t("cv_r_moved", { n: num(moved) }) }) : ""}
     ${careHtml()}${camGridHtml(L, all.map((c) => picture(c.id)), null)}
-    <section class="card" aria-labelledby="r_c"><h3 id="r_c">${esc(t("cv_cameras"))}</h3>${all.map((c) => `<div class="row"><div><strong>${esc(camName(c.id))}</strong><span class="sub">${facts(c.off ? t("cv_r_off_now") : c.at.state !== "ok" ? cvBad(L, c.at.state, c.at.t) : !CAMS.records(c.id) ? t("cv_r_staff") : t("cv_live"), t(quality(c.kbps)))}</span></div>${boss() ? btn(`off:${c.id}`, c.off ? "cv_r_on" : "cv_r_off") : ""}</div>`).join("")}</section>`;
+    <section class="card" aria-labelledby="r_c"><h3 id="r_c">${esc(t("cv_cameras"))}</h3>${all.map((c) => `<div class="row"><div><strong>${esc(camName(c.id))}</strong><span class="sub">${facts(c.off ? t("cv_r_off_now") : c.at.state !== "ok" ? cvBad(L, c.at.state, c.at.t) : !CAMS.records(c.id) ? t("cv_r_staff") : t("cv_live"), t(quality(c.kbps)))}</span></div>${boss() ? btn(`off:${c.id}`, c.off ? "cv_r_on" : "cv_r_off") : ""}</div>${passwordHtml(c.id)}`).join("")}</section>`;
+}
+/** A password that is easy to guess, and a new one made here: shown once, then only the recorder has it. */
+function passwordHtml(id: string): string {
+  const said = LINK.care?.camera === id ? LINK.care.said : null, word = said?.password ? `<p class="rcode" dir="ltr" data-names="off"><span>${esc(said.password)}</span></p>` : "";
+  if (said?.ok) return `${noticeHtml(t, { level: "success", text: t("cv_e_done") })}${word}`; if (!boss()) return "";
+  if (said && said.why === "not_private") return `${noticeHtml(t, { level: "warning", text: t("cv_e_open"), field: "" })}<div class="acts">${btn(`pass_yes:${id}`, "cv_e_yes", true)}${btn("pass_no", "cancel")}</div>`;
+  const bad = !said ? "" : said.why === "unsure" ? noticeHtml(t, { level: "error", text: t("cv_e_unsure"), how: t("cv_e_unsure_how") }) + word : said.why === "not_taken" ? noticeHtml(t, { level: "error", text: t("cv_e_not"), how: t("cv_e_not_how") }) : noticeHtml(t, { level: "error", text: t("cv_n_answer"), how: t("cv_n_none_how") });
+  return CAMS.camera(id)!.weak_password ? `${bad || noticeHtml(t, { level: "warning", text: t("cv_e_weak") })}<div class="acts">${btn(`pass:${id}`, "cv_e_new", true)}</div>` : "";
 }
 /** What the recorder needs from a person, the most pressing first; nothing when all is well. */
 const CARE = { disk_full: "cv_n_h_disk_full", disk_failing: "cv_n_h_disk_failing", too_hot: "cv_n_h_too_hot", too_busy: "cv_n_h_too_busy", pictures_late: "cv_n_h_late", pictures_lost: "cv_n_h_late", spare_quiet: "cv_n_h_spare", clock_off: "cv_n_h_clock", no_spare: "cv_n_h_none" } as const;
@@ -115,6 +123,7 @@ function work(k: string, v: string): void {
   F.done = ""; F.msg = "";
   if (k === "place") F.place = v as Place; else if (k === "quality") F.quality = v as Quality;
   else if (k === "off") { const c = CAMS.camera(v); if (c) CAMS.change([v], { off: !c.off }, me()); }
+  else if (k === "pass" || k === "pass_yes") { if (boss() && LINK.password(v, k === "pass_yes").ok) CAMS.strong(v, me()); } else if (k === "pass_no") LINK.care = null;
   else if (k === "find") LINK.look(); else if (k === "choose") { LINK.choose(v); F.user = ""; F.secret = ""; }
   else if (k === "connect") { LINK.go(F.user, F.secret); F.secret = ""; }                    // a password goes through once and is not kept
   else if (k === "save") {
@@ -186,7 +195,7 @@ let QUIET = "";
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...REC_VIEWS, "one_stopped", "on_battery", "spare_working", "name_missing", "toilet", "high_quality", "added", "no_room", "found", "no_camera", "sign_in", "wrong_password", "no_picture", "connected", "clock_wrong", "needs_care", "days_wrong", "days_saved", "cloud_choose", "cloud_code", "cloud_wrong", "cloud_on"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...REC_VIEWS, "one_stopped", "on_battery", "spare_working", "name_missing", "toilet", "high_quality", "added", "no_room", "found", "no_camera", "sign_in", "wrong_password", "no_picture", "connected", "clock_wrong", "needs_care", "days_wrong", "days_saved", "cloud_choose", "cloud_code", "cloud_wrong", "cloud_on", "weak_password", "password_line", "password_new", "password_refused", "password_unsure"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); CLOUD.on = false; CLOUD.region = "africa"; QUIET = ""; S.view = "recording"; const main_ = mine()[0]!;
       if ((REC_VIEWS as readonly string[]).includes(k)) act(`view:${k}`);
@@ -197,6 +206,7 @@ function panel(): void {
       if (["found", "no_camera", "sign_in", "wrong_password", "no_picture", "connected", "clock_wrong"].includes(k)) { act("view:add"); { DOOR.empty = k === "no_camera"; DOOR.why = k === "wrong_password" || k === "no_picture" ? k : null; DOOR.clock = k === "clock_wrong" ? -7200 : 0; act("find"); if (k === "sign_in") act("choose:f1"); else if (k !== "found" && k !== "no_camera") link(); } }
       if (["name_missing", "toilet", "high_quality", "added", "no_room"].includes(k)) { act("view:add"); link(); if (k !== "name_missing") F.name = t("cv_s_hall"); if (k === "toilet") act("place:toilet"); if (k === "high_quality") act("quality:high"); if (k === "no_room") main_.room = 5; if (k !== "high_quality") act("save"); }
       if (k.startsWith("cloud_")) { act("view:keeping"); if (["cloud_code", "cloud_wrong", "cloud_on"].includes(k)) act("cloud_code"); if (k === "cloud_wrong") CLOUD.last = "00000"; if (k === "cloud_on") CLOUD.last = CLOUD.code.slice(-5); if (k === "cloud_wrong" || k === "cloud_on") act("cloud_on"); }
+      if (k === "weak_password" || k.startsWith("password_")) { CAMS.camera(CAM["door"]!)!.weak_password = true; DOOR.care = k === "password_refused" ? "not_taken" : k === "password_unsure" ? "unsure" : null; if (k !== "weak_password") act(`pass:${CAM["door"]!}`); if (k !== "weak_password" && k !== "password_line") act(`pass_yes:${CAM["door"]!}`); }
       if (k === "days_wrong" || k === "days_saved") { act("view:keeping"); F.days = k === "days_wrong" ? "999" : "14"; act("keep"); }
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }

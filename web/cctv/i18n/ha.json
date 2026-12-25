@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "An rufe kyamarar.",
   "cv_a_crowd": "Mutane sun yi yawa.",
@@ -61,6 +61,15 @@
   "cv_day7": "Kwana 7 da suka wuce",
   "cv_disk": "Faifai: ya cika {n}%",
   "cv_down": "Ƙasa",
+  "cv_e_done": "An canza kalmar sirri. Rubuta ta: sau ɗaya kawai ake nuna ta.",
+  "cv_e_new": "Ba ta sabuwar kalmar sirri",
+  "cv_e_not": "Kyamarar ta riƙe tsohuwar kalmar sirrinta.",
+  "cv_e_not_how": "Canza ta a saitunan kyamarar kanta.",
+  "cv_e_open": "Wannan kyamara ba za ta iya ɓoye sabuwar kalmar sirri a hanya ba. Yi shi a kan hanyar sadarwarka kaɗai.",
+  "cv_e_unsure": "Ba a san wace kalmar sirri kyamarar take da ita yanzu ba.",
+  "cv_e_unsure_how": "Gwada duka biyun. An nuna sabuwar a nan.",
+  "cv_e_weak": "Kalmar sirri ta wannan kyamara tana da sauƙin tsinta.",
+  "cv_e_yes": "Eh, canza ta",
   "cv_earlier": "Na baya",
   "cv_far": "Faɗi sosai",
   "cv_find": "Nemo wani lokaci",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Yana cewa: wannan wuri a rufe yake kuma ana ɗaukar hoto. Ba ya magana ko kaɗan yayin ƙararrawar shiru.",
   "cv_x_title": "Faɗakarwa da kalmominka",
   "cv_x_try": "Gwada",
-  "cv_x_would": "Kira a kwanaki 7 da suka wuce: {n}"
+  "cv_x_would": "Kira a kwanaki 7 da suka wuce: {n}",
+  "cv_y_clear": "Kana ganin mutane sarai har {time}. Ana rubuta wannan.",
+  "cv_y_on": "An dushe mutane a nan.",
+  "cv_y_show": "Nuna mutane sarai",
+  "cv_y_title": "Dushe mutane har sai wani yana buƙatar ganinsu",
+  "cv_y_why": "Me ya sa kake buƙatar ganinsu?"
  }
 }

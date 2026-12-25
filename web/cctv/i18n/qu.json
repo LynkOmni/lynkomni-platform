@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "Camaraqa pakasqam.",
   "cv_a_crowd": "Ancha achka runakunam kachkan.",
@@ -61,6 +61,15 @@
   "cv_day7": "Qhipa 7 p'unchawkuna",
   "cv_disk": "Disco: {n}% hunt'asqa",
   "cv_down": "Uray",
+  "cv_e_done": "Pakasqa rimayqa tikrasqañam. Qillqay: huk kutillam rikuchikun.",
+  "cv_e_new": "Musuq pakasqa rimayta quy",
+  "cv_e_not": "Kamaraqa mawk'a pakasqa rimayninta hap'irqan.",
+  "cv_e_not_how": "Kamarap kikin churanankunapi tikray.",
+  "cv_e_open": "Kay kamaraqa manam musuq pakasqa rimayta ñanpi pakayta atinchu. Qampa redniykillapi ruway.",
+  "cv_e_unsure": "Manam sut'ichu mayqin pakasqa rimaytam kunan kamara kachkan.",
+  "cv_e_unsure_how": "Iskayninta malliy. Musuqqa kaypi rikuchisqam.",
+  "cv_e_weak": "Kay kamarap pakasqa rimaynin watuypaq facil.",
+  "cv_e_yes": "Arí, tikray",
   "cv_earlier": "Ñawpaqta",
   "cv_far": "Aswan kichasqa",
   "cv_find": "Huk ratuta maskay",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Kaytam nin: kay kitiqa wisq'asqam, filmasqataqmi. Upa alarmapiqa manapuni rimanchu.",
   "cv_x_title": "Willaykuna qampa rimayniykiwan",
   "cv_x_try": "Pruebay",
-  "cv_x_would": "Qhipa 7 p'unchawpi waqyakuna: {n}"
+  "cv_x_would": "Qhipa 7 p'unchawpi waqyakuna: {n}",
+  "cv_y_clear": "Runakunata sut'ita rikunki {time} kama. Kayqa qillqasqam.",
+  "cv_y_on": "Runakuna kaypi phuyuyasqa kanku.",
+  "cv_y_show": "Runakunata sut'ita rikuchiy",
+  "cv_y_title": "Runakunata phuyuyachiy pipas rikunan kama",
+  "cv_y_why": "Imanaptintaq paykunata rikunayki?"
  }
 }

@@ -92,3 +92,10 @@ test("two things together, a place not opened on time, and a calm warning", asyn
   W.a.addZone({ camera: cam["door"]!, kind: "intrusion", points: [[0, 0], [10_000, 0], [10_000, 10_000], [0, 10_000]] }, "o"); W.a.sight({ id: "z", camera: cam["door"]!, t: C.now(), track: "z", kind: "person", at: [5000, 5000], sure: 90 }); assert.deepEqual(O.warn(), [cam["door"]]); assert.deepEqual(O.warn(), []);
   go(120); W.a.sight({ id: "z2", camera: cam["door"]!, t: C.now(), track: "z", kind: "person", at: [5000, 5000], sure: 90 }); W.a.duress(site, "g"); assert.deepEqual(O.warn(), []);                                                // a silent alarm: nothing makes a sound
 });
+
+test("people are blurred first, and one manager lifts it for ten minutes with a reason", () => {
+  const { C, cam, go } = world(["yard"]), id = cam["yard"]!; assert.equal(C.clearUntil("m", id), null); assert.equal(C.setBlur(id, true, "", "g").why, "not_allowed"); assert.ok(C.setBlur(id, true, "", "o").ok);
+  assert.equal(C.clearUntil("m", id), 0); assert.equal(C.clearly(id, "I want to", "g").why, "not_allowed"); assert.equal(C.clearly(id, " ", "m").why, "reason_missing"); assert.ok(C.clearly(id, "Two phones taken", "m").ok);
+  assert.equal(C.clearUntil("m", id), T0 + 600); assert.equal(C.clearUntil("o", id), 0); go(600); assert.equal(C.clearUntil("m", id), 0);        // for the manager only, and over after ten minutes
+  assert.equal(C.setBlur(id, false, "", "m").why, "reason_missing"); assert.ok(C.setBlur(id, false, "The yard is empty now", "m").ok); assert.equal(C.log.filter((l) => l.what === "blur_lifted").length, 1);
+});

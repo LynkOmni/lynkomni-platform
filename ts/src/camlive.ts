@@ -18,7 +18,7 @@ export interface CmLaw { keep_days: number | null; request_days: number | null; 
 export interface CmSite { id: string; name: string; keep_days: number; two: boolean; closed: GtHours[]; mode: CmMode | null; staff_why: string; signs: boolean }
 /** What a camera can do besides seeing: speak, sound a siren, switch on lights. */
 export type CmTool = (typeof CCTV_RULES.tools.kinds)[number];
-export interface CmCamera { id: string; site: string; name: string; place: "public" | "staff" | "private"; kbps: number; share_bp: number; ptz: boolean; sound: boolean; recorder: string | null; home: string | null; at: { state: CmHealth; t: number }; weak_password: boolean; old_software: boolean; masks: CvPoint[][]; off: boolean; tools: CmTool[] }
+export interface CmCamera { id: string; site: string; name: string; place: "public" | "staff" | "private"; kbps: number; share_bp: number; ptz: boolean; sound: boolean; recorder: string | null; home: string | null; at: { state: CmHealth; t: number }; weak_password: boolean; old_software: boolean; masks: CvPoint[][]; off: boolean; tools: CmTool[]; blur: boolean }
 export interface CmRecorder { id: string; site: string; disk: number; used: number; room: number; spare: boolean; beat: number; back: number | null }
 export interface CmPiece { id: string; camera: string; start: number; end: number; bytes: number; digest: string; seal: string; from: "recorder" | "camera"; recorder: string | null; gone: "time" | "full" | "asked" | null }
 export interface CmGrant { id: string; who: string; cameras: string[] | null; live: boolean; recorded: boolean; export: boolean; hours: GtHours[] | null; until: number | null; by: string; ended: boolean }
@@ -68,17 +68,28 @@ export class LiveCameras {
     if (!this.may(by, "set_up")) return cmNo("not_allowed"); if (x.place === "toilet" || x.place === "changing_room") return cmNo("never_here"); if (!this.site(x.site)) return cmNo("no_site"); if (!x.name.trim()) return cmNo("name_missing");
     if (!cmOk(x.kbps) || !cmOk(x.share_bp ?? 10_000) || (x.share_bp ?? 0) > 10_000) return cmNo("not_whole"); if (this.cameras.length >= this.limit("cameras")! + extra) return cmNo("higher_plan"); if (x.sound && this.law.sound !== true) return cmNo("sound_not_allowed");
     const r = x.recorder ? this.recorders.find((q) => q.id === x.recorder) : undefined; if (x.recorder && (!r || r.site !== x.site)) return cmNo("no_recorder"); if (r && this.on(r.id) >= r.room) return cmNo("recorder_full");
-    const id = this.id("cc"); this.cameras.push({ id, site: x.site, name: x.name.trim(), place: x.place, kbps: x.kbps, share_bp: x.share_bp ?? 10_000, ptz: x.ptz ?? false, sound: x.sound ?? false, recorder: x.recorder ?? null, home: x.recorder ?? null, at: { state: "ok", t: this.now() }, weak_password: false, old_software: false, masks: [], off: false, tools: [...(x.tools ?? [])] }); this.note("camera_added", by, id); return { ok: true, id };
+    const id = this.id("cc"); this.cameras.push({ id, site: x.site, name: x.name.trim(), place: x.place, kbps: x.kbps, share_bp: x.share_bp ?? 10_000, ptz: x.ptz ?? false, sound: x.sound ?? false, recorder: x.recorder ?? null, home: x.recorder ?? null, at: { state: "ok", t: this.now() }, weak_password: false, old_software: false, masks: [], off: false, tools: [...(x.tools ?? [])], blur: false }); this.note("camera_added", by, id); return { ok: true, id };
   }
   /** One change to many cameras: all of them or none, so nothing is left half done. */
   change(ids: readonly string[], x: Partial<Pick<CmCamera, "kbps" | "share_bp" | "off">>, by: string): CmRes {
     if (!this.may(by, "set_up")) return cmNo("not_allowed"); const L = ids.map((i) => this.camera(i)); if (!L.length || L.some((c) => !c)) return cmNo("no_camera"); if ((x.kbps !== undefined && !cmOk(x.kbps)) || (x.share_bp !== undefined && (!cmOk(x.share_bp) || x.share_bp > 10_000))) return cmNo("not_whole");
     for (const c of L) { Object.assign(c!, x); this.note("camera_changed", by, c!.id); } return { ok: true };
   }
+  /** The recorder gave this camera a new password (ts/src/camconnect.ts). */
+  strong(camera: string, by: string): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "set_up")) return cmNo("not_allowed"); c.weak_password = false; this.note("camera_changed", by, camera); return { ok: true }; }
   /** Areas nobody ever sees, live or recorded: a neighbour's window, a screen with PINs. Taking one away needs a manager and a reason. */
   mask(camera: string, shape: CvPoint[], by: string): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "set_up")) return cmNo("not_allowed"); const w = cvShapeProblem(shape); if (w) return cmNo(w); c.masks.push(shape.map((p) => [p[0], p[1]] as const)); this.note("mask_set", by, camera); return { ok: true }; }
   unmask(camera: string, at: number, reason: string, by: string): CmRes { const c = this.camera(camera); if (!c?.masks[at]) return cmNo("no_mask"); if (!this.may(by, "decide")) return cmNo("not_allowed"); if (!reason.trim()) return cmNo("reason_missing"); c.masks.splice(at, 1); this.note("mask_removed", by, camera); return { ok: true }; }
   hidden(camera: string, p: CvPoint): boolean { return !!this.camera(camera)?.masks.some((m) => cvInside(m, p)); }
+
+  // ---- people blurred first
+  private clear: { who: string; camera: string; until: number }[] = [];
+  /** On by who sets cameras up; off again only by a manager or the owner, with a reason. */
+  setBlur(camera: string, on: boolean, reason: string, by: string): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (!this.may(by, on ? "set_up" : "decide")) return cmNo("not_allowed"); if (!on && !reason.trim()) return cmNo("reason_missing"); c.blur = on; this.note("blur_set", by, `${camera}:${on ? "on" : "off"}`); return { ok: true }; }
+  /** One person sees people clearly here for a few minutes, with a reason. For nobody else does anything change. */
+  clearly(camera: string, reason: string, by: string): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "decide")) { this.note("refused", by, `${camera}:blur`); return cmNo("not_allowed"); } if (!reason.trim()) return cmNo("reason_missing"); this.clear = [...this.clear.filter((x) => !(x.who === by && x.camera === camera)), { who: by, camera, until: this.now() + CCTV_RULES.blur.clear_s }]; this.note("blur_lifted", by, camera); return { ok: true, id: camera }; }
+  /** Until when this person sees people clearly; 0: blurred; null: nothing is blurred here. */
+  clearUntil(who: string, camera: string): number | null { if (!this.camera(camera)?.blur) return null; const x = this.clear.find((q) => q.who === who && q.camera === camera); return x && x.until > this.now() ? x.until : 0; }
 
   // ---- open, closed, away
   mode(site: string): CmMode { const s = this.site(site)!; return s.mode ?? (s.closed.some((h) => gtInHours(h, this.now(), this.offset)) ? "closed" : "open"); }

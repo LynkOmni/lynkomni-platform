@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "A câmera está coberta.",
   "cv_a_crowd": "Há pessoas demais.",
@@ -61,6 +61,15 @@
   "cv_day7": "Os últimos 7 dias",
   "cv_disk": "Disco: {n}% cheio",
   "cv_down": "Baixo",
+  "cv_e_done": "A senha foi mudada. Anote: ela só aparece uma vez.",
+  "cv_e_new": "Dar uma senha nova",
+  "cv_e_not": "A câmera manteve a senha antiga.",
+  "cv_e_not_how": "Mude nas configurações da câmera.",
+  "cv_e_open": "Esta câmera não consegue esconder a senha nova pelo caminho. Faça isso só na sua própria rede.",
+  "cv_e_unsure": "Não está claro qual senha a câmera tem agora.",
+  "cv_e_unsure_how": "Tente as duas. A nova aparece aqui.",
+  "cv_e_weak": "A senha desta câmera é fácil de adivinhar.",
+  "cv_e_yes": "Sim, mudar",
   "cv_earlier": "Anteriores",
   "cv_far": "Mais aberto",
   "cv_find": "Encontrar um momento",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Diz: este local está fechado e é gravado. Nunca fala durante um alarme silencioso.",
   "cv_x_title": "Alertas com as suas palavras",
   "cv_x_try": "Experimentar",
-  "cv_x_would": "Chamadas nos últimos 7 dias: {n}"
+  "cv_x_would": "Chamadas nos últimos 7 dias: {n}",
+  "cv_y_clear": "Você vê as pessoas com clareza até {time}. Fica registrado.",
+  "cv_y_on": "Aqui as pessoas estão desfocadas.",
+  "cv_y_show": "Mostrar as pessoas com clareza",
+  "cv_y_title": "Desfocar as pessoas até alguém precisar de as ver",
+  "cv_y_why": "Por que precisa de as ver?"
  }
 }

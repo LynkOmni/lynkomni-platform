@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "Kamera tertutup.",
   "cv_a_crowd": "Terlalu banyak orang.",
@@ -61,6 +61,15 @@
   "cv_day7": "7 hari terakhir",
   "cv_disk": "Disk: {n}% penuh",
   "cv_down": "Bawah",
+  "cv_e_done": "Kata sandi sudah diubah. Catatlah: ini hanya ditampilkan sekali.",
+  "cv_e_new": "Beri kata sandi baru",
+  "cv_e_not": "Kamera tetap memakai kata sandi lama.",
+  "cv_e_not_how": "Ubah di pengaturan kamera itu sendiri.",
+  "cv_e_open": "Kamera ini tidak bisa menyembunyikan kata sandi baru di perjalanan. Lakukan hanya di jaringan Anda sendiri.",
+  "cv_e_unsure": "Tidak jelas kata sandi mana yang dipakai kamera sekarang.",
+  "cv_e_unsure_how": "Coba keduanya. Yang baru ditampilkan di sini.",
+  "cv_e_weak": "Kata sandi kamera ini mudah ditebak.",
+  "cv_e_yes": "Ya, ubah",
   "cv_earlier": "Sebelumnya",
   "cv_far": "Lebih lebar",
   "cv_find": "Cari momen",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Isinya: tempat ini tutup dan direkam. Tidak pernah berbicara selama alarm senyap.",
   "cv_x_title": "Peringatan dengan kata Anda sendiri",
   "cv_x_try": "Coba",
-  "cv_x_would": "Panggilan dalam 7 hari terakhir: {n}"
+  "cv_x_would": "Panggilan dalam 7 hari terakhir: {n}",
+  "cv_y_clear": "Anda melihat orang dengan jelas sampai {time}. Ini dicatat.",
+  "cv_y_on": "Orang dikaburkan di sini.",
+  "cv_y_show": "Tampilkan orang dengan jelas",
+  "cv_y_title": "Kaburkan orang sampai seseorang perlu melihatnya",
+  "cv_y_why": "Mengapa Anda perlu melihat mereka?"
  }
 }

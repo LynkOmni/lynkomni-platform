@@ -380,5 +380,19 @@
  "cv_x_is_on": "On",
  "cv_x_is_off": "Off",
  "cv_x_remove": "Remove",
- "cv_x_forget": "Forget"
+ "cv_x_forget": "Forget",
+ "cv_y_title": "Blur people until somebody needs to see them",
+ "cv_y_on": "People are blurred here.",
+ "cv_y_show": "Show people clearly",
+ "cv_y_why": "Why do you need to see them?",
+ "cv_y_clear": "You see people clearly until {time}. This is written down.",
+ "cv_e_weak": "This camera's password is easy to guess.",
+ "cv_e_new": "Give it a new password",
+ "cv_e_open": "This camera cannot hide the new password on the way. Do it only on your own network.",
+ "cv_e_yes": "Yes, change it",
+ "cv_e_done": "The password is changed. Write it down: it is shown only once.",
+ "cv_e_not": "The camera kept its old password.",
+ "cv_e_not_how": "Change it in the camera's own settings.",
+ "cv_e_unsure": "It is not clear which password the camera has now.",
+ "cv_e_unsure_how": "Try both. The new one is shown here."
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "Kamera je prekrivena.",
   "cv_a_crowd": "Ima previše ljudi.",
@@ -61,6 +61,15 @@
   "cv_day7": "Posljednjih 7 dana",
   "cv_disk": "Disk: pun {n}%",
   "cv_down": "Dolje",
+  "cv_e_done": "Lozinka je promijenjena. Zapišite je: prikazuje se samo jednom.",
+  "cv_e_new": "Daj joj novu lozinku",
+  "cv_e_not": "Kamera je zadržala staru lozinku.",
+  "cv_e_not_how": "Promijenite je u postavkama same kamere.",
+  "cv_e_open": "Ova kamera ne može sakriti novu lozinku na putu. Učinite to samo u vlastitoj mreži.",
+  "cv_e_unsure": "Nije jasno koju lozinku kamera sada ima.",
+  "cv_e_unsure_how": "Isprobajte obje. Nova je prikazana ovdje.",
+  "cv_e_weak": "Lozinku ove kamere lako je pogoditi.",
+  "cv_e_yes": "Da, promijeni",
   "cv_earlier": "Ranije",
   "cv_far": "Šire",
   "cv_find": "Pronađi trenutak",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Kaže: ovo mjesto je zatvoreno i snima se. Tijekom tihog alarma uvijek šuti.",
   "cv_x_title": "Upozorenja vašim riječima",
   "cv_x_try": "Isprobajte",
-  "cv_x_would": "Pozivi u zadnjih 7 dana: {n}"
+  "cv_x_would": "Pozivi u zadnjih 7 dana: {n}",
+  "cv_y_clear": "Osobe vidite jasno do {time}. To se zapisuje.",
+  "cv_y_on": "Osobe su ovdje zamućene.",
+  "cv_y_show": "Prikaži osobe jasno",
+  "cv_y_title": "Zamuti osobe dok ih netko ne treba vidjeti",
+  "cv_y_why": "Zašto ih trebate vidjeti?"
  }
 }

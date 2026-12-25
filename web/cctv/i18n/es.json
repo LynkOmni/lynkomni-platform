@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "La cámara está tapada.",
   "cv_a_crowd": "Hay demasiadas personas.",
@@ -61,6 +61,15 @@
   "cv_day7": "Los últimos 7 días",
   "cv_disk": "Disco: {n} % lleno",
   "cv_down": "Abajo",
+  "cv_e_done": "La contraseña ha cambiado. Anótela: solo se muestra una vez.",
+  "cv_e_new": "Ponerle una contraseña nueva",
+  "cv_e_not": "La cámara conservó su contraseña antigua.",
+  "cv_e_not_how": "Cámbiela en los ajustes de la cámara.",
+  "cv_e_open": "Esta cámara no puede ocultar la contraseña nueva por el camino. Hágalo solo en su propia red.",
+  "cv_e_unsure": "No está claro qué contraseña tiene ahora la cámara.",
+  "cv_e_unsure_how": "Pruebe las dos. La nueva se muestra aquí.",
+  "cv_e_weak": "La contraseña de esta cámara es fácil de adivinar.",
+  "cv_e_yes": "Sí, cambiarla",
   "cv_earlier": "Anteriores",
   "cv_far": "Más amplio",
   "cv_find": "Buscar un momento",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Dice: este lugar está cerrado y se graba. Nunca habla durante una alarma silenciosa.",
   "cv_x_title": "Alertas con sus propias palabras",
   "cv_x_try": "Probar",
-  "cv_x_would": "Avisos en los últimos 7 días: {n}"
+  "cv_x_would": "Avisos en los últimos 7 días: {n}",
+  "cv_y_clear": "Ve a las personas con claridad hasta las {time}. Queda anotado.",
+  "cv_y_on": "Aquí las personas están difuminadas.",
+  "cv_y_show": "Mostrar a las personas con claridad",
+  "cv_y_title": "Difuminar a las personas hasta que alguien necesite verlas",
+  "cv_y_why": "¿Por qué necesita verlas?"
  }
 }

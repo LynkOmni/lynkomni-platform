@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "Camera bị che.",
   "cv_a_crowd": "Có quá nhiều người.",
@@ -61,6 +61,15 @@
   "cv_day7": "7 ngày qua",
   "cv_disk": "Ổ đĩa: đầy {n}%",
   "cv_down": "Xuống",
+  "cv_e_done": "Mật khẩu đã đổi. Hãy ghi lại: nó chỉ hiện một lần.",
+  "cv_e_new": "Đặt mật khẩu mới",
+  "cv_e_not": "Camera vẫn giữ mật khẩu cũ.",
+  "cv_e_not_how": "Đổi nó trong cài đặt của chính camera.",
+  "cv_e_open": "Camera này không thể giấu mật khẩu mới trên đường truyền. Chỉ làm việc này trong mạng của chính bạn.",
+  "cv_e_unsure": "Không rõ camera hiện có mật khẩu nào.",
+  "cv_e_unsure_how": "Thử cả hai. Mật khẩu mới hiện ở đây.",
+  "cv_e_weak": "Mật khẩu của camera này dễ đoán.",
+  "cv_e_yes": "Có, đổi",
   "cv_earlier": "Trước đó",
   "cv_far": "Rộng hơn",
   "cv_find": "Tìm một thời điểm",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Lời nói là: nơi này đã đóng cửa và đang được ghi hình. Không bao giờ phát tiếng khi có báo động im lặng.",
   "cv_x_title": "Cảnh báo bằng lời của bạn",
   "cv_x_try": "Dùng thử",
-  "cv_x_would": "Số lần gọi trong 7 ngày qua: {n}"
+  "cv_x_would": "Số lần gọi trong 7 ngày qua: {n}",
+  "cv_y_clear": "Bạn thấy rõ người đến {time}. Việc này được ghi lại.",
+  "cv_y_on": "Ở đây người được làm mờ.",
+  "cv_y_show": "Hiện rõ người",
+  "cv_y_title": "Làm mờ người cho đến khi có ai cần thấy họ",
+  "cv_y_why": "Vì sao bạn cần thấy họ?"
  }
 }

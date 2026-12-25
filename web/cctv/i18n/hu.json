@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "A kamera le van takarva.",
   "cv_a_crowd": "Túl sokan vannak.",
@@ -61,6 +61,15 @@
   "cv_day7": "Az utolsó 7 nap",
   "cv_disk": "Lemez: {n}% tele",
   "cv_down": "Le",
+  "cv_e_done": "A jelszó megváltozott. Írja fel: csak egyszer látható.",
+  "cv_e_new": "Új jelszó adása",
+  "cv_e_not": "A kamera megtartotta a régi jelszavát.",
+  "cv_e_not_how": "Módosítsa a kamera saját beállításaiban.",
+  "cv_e_open": "Ez a kamera nem tudja elrejteni az új jelszót útközben. Csak a saját hálózatán tegye.",
+  "cv_e_unsure": "Nem világos, melyik jelszava van most a kamerának.",
+  "cv_e_unsure_how": "Próbálja ki mindkettőt. Az új itt látható.",
+  "cv_e_weak": "Ennek a kamerának a jelszava könnyen kitalálható.",
+  "cv_e_yes": "Igen, módosítás",
   "cv_earlier": "Korábban",
   "cv_far": "Szélesebben",
   "cv_find": "Pillanat keresése",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Ezt mondja: ez a hely zárva van, és felvétel készül. Néma riasztás közben soha nem szól.",
   "cv_x_title": "Riasztások a saját szavaival",
   "cv_x_try": "Kipróbálom",
-  "cv_x_would": "Hívások az utolsó 7 napban: {n}"
+  "cv_x_would": "Hívások az utolsó 7 napban: {n}",
+  "cv_y_clear": "Eddig látja tisztán a személyeket: {time}. Ezt feljegyezzük.",
+  "cv_y_on": "A személyek itt el vannak mosva.",
+  "cv_y_show": "Személyek tiszta mutatása",
+  "cv_y_title": "Személyek elmosása, amíg valakinek látnia nem kell őket",
+  "cv_y_why": "Miért kell látnia őket?"
  }
 }

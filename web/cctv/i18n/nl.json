@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "De camera is bedekt.",
   "cv_a_crowd": "Er zijn te veel mensen.",
@@ -61,6 +61,15 @@
   "cv_day7": "De laatste 7 dagen",
   "cv_disk": "Schijf: {n}% vol",
   "cv_down": "Omlaag",
+  "cv_e_done": "Het wachtwoord is gewijzigd. Schrijf het op: het wordt maar één keer getoond.",
+  "cv_e_new": "Een nieuw wachtwoord geven",
+  "cv_e_not": "De camera hield het oude wachtwoord.",
+  "cv_e_not_how": "Wijzig het in de instellingen van de camera.",
+  "cv_e_open": "Deze camera kan het nieuwe wachtwoord onderweg niet verbergen. Doe dit alleen op uw eigen netwerk.",
+  "cv_e_unsure": "Het is niet duidelijk welk wachtwoord de camera nu heeft.",
+  "cv_e_unsure_how": "Probeer beide. Het nieuwe staat hier.",
+  "cv_e_weak": "Het wachtwoord van deze camera is makkelijk te raden.",
+  "cv_e_yes": "Ja, wijzigen",
   "cv_earlier": "Eerder",
   "cv_far": "Breder",
   "cv_find": "Zoek een moment",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Het zegt: deze plek is gesloten en wordt opgenomen. Tijdens een stil alarm spreekt het nooit.",
   "cv_x_title": "Meldingen in uw eigen woorden",
   "cv_x_try": "Probeer het",
-  "cv_x_would": "Oproepen in de laatste 7 dagen: {n}"
+  "cv_x_would": "Oproepen in de laatste 7 dagen: {n}",
+  "cv_y_clear": "U ziet mensen duidelijk tot {time}. Dit wordt genoteerd.",
+  "cv_y_on": "Mensen zijn hier vervaagd.",
+  "cv_y_show": "Mensen duidelijk tonen",
+  "cv_y_title": "Mensen vervagen tot iemand ze moet zien",
+  "cv_y_why": "Waarom moet u ze zien?"
  }
 }

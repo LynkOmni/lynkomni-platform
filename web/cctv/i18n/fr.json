@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "La caméra est couverte.",
   "cv_a_crowd": "Il y a trop de monde.",
@@ -61,6 +61,15 @@
   "cv_day7": "Les 7 derniers jours",
   "cv_disk": "Disque : plein à {n} %",
   "cv_down": "Bas",
+  "cv_e_done": "Le mot de passe est changé. Notez-le : il n'est montré qu'une seule fois.",
+  "cv_e_new": "Lui donner un nouveau mot de passe",
+  "cv_e_not": "La caméra a gardé son ancien mot de passe.",
+  "cv_e_not_how": "Changez-le dans les réglages de la caméra.",
+  "cv_e_open": "Cette caméra ne peut pas cacher le nouveau mot de passe en chemin. Ne le faites que sur votre propre réseau.",
+  "cv_e_unsure": "On ne sait pas quel mot de passe la caméra a maintenant.",
+  "cv_e_unsure_how": "Essayez les deux. Le nouveau est affiché ici.",
+  "cv_e_weak": "Le mot de passe de cette caméra est facile à deviner.",
+  "cv_e_yes": "Oui, le changer",
   "cv_earlier": "Plus tôt",
   "cv_far": "Plus large",
   "cv_find": "Trouver un moment",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Il dit : ce lieu est fermé et filmé. Il ne parle jamais pendant une alarme silencieuse.",
   "cv_x_title": "Alertes avec vos propres mots",
   "cv_x_try": "Essayer",
-  "cv_x_would": "Appels ces 7 derniers jours : {n}"
+  "cv_x_would": "Appels ces 7 derniers jours : {n}",
+  "cv_y_clear": "Vous voyez les personnes clairement jusqu'à {time}. C'est noté.",
+  "cv_y_on": "Les personnes sont floutées ici.",
+  "cv_y_show": "Montrer clairement les personnes",
+  "cv_y_title": "Flouter les personnes jusqu'à ce que quelqu'un doive les voir",
+  "cv_y_why": "Pourquoi devez-vous les voir ?"
  }
 }

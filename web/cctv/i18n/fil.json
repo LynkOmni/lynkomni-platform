@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "Natatakpan ang kamera.",
   "cv_a_crowd": "Sobrang dami ng tao.",
@@ -61,6 +61,15 @@
   "cv_day7": "Ang huling 7 araw",
   "cv_disk": "Disk: {n}% puno",
   "cv_down": "Pababa",
+  "cv_e_done": "Napalitan na ang password. Isulat ito: isang beses lang itong ipinapakita.",
+  "cv_e_new": "Bigyan ito ng bagong password",
+  "cv_e_not": "Pinanatili ng camera ang luma nitong password.",
+  "cv_e_not_how": "Palitan ito sa sariling settings ng camera.",
+  "cv_e_open": "Hindi maitatago ng camera na ito ang bagong password habang ipinapadala. Gawin lang ito sa sarili mong network.",
+  "cv_e_unsure": "Hindi malinaw kung aling password ang nasa camera ngayon.",
+  "cv_e_unsure_how": "Subukan ang dalawa. Narito ang bago.",
+  "cv_e_weak": "Madaling hulaan ang password ng camera na ito.",
+  "cv_e_yes": "Oo, palitan",
   "cv_earlier": "Mas maaga",
   "cv_far": "Mas malawak",
   "cv_find": "Maghanap ng sandali",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Sinasabi nito: sarado at nire-record ang lugar na ito. Hindi ito nagsasalita habang may tahimik na alarma.",
   "cv_x_title": "Mga alerto sa sarili mong salita",
   "cv_x_try": "Subukan",
-  "cv_x_would": "Mga tawag sa nakaraang 7 araw: {n}"
+  "cv_x_would": "Mga tawag sa nakaraang 7 araw: {n}",
+  "cv_y_clear": "Malinaw mong makikita ang mga tao hanggang {time}. Itinatala ito.",
+  "cv_y_on": "Malabo ang mga tao rito.",
+  "cv_y_show": "Ipakita nang malinaw ang mga tao",
+  "cv_y_title": "Palabuin ang mga tao hanggang may kailangang makakita sa kanila",
+  "cv_y_why": "Bakit mo sila kailangang makita?"
  }
 }

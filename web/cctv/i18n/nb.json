@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "Kameraet er tildekket.",
   "cv_a_crowd": "Det er for mange mennesker.",
@@ -61,6 +61,15 @@
   "cv_day7": "De siste 7 dagene",
   "cv_disk": "Disk: {n} % full",
   "cv_down": "Ned",
+  "cv_e_done": "Passordet er endret. Skriv det ned: det vises bare én gang.",
+  "cv_e_new": "Gi det et nytt passord",
+  "cv_e_not": "Kameraet beholdt det gamle passordet.",
+  "cv_e_not_how": "Endre det i kameraets egne innstillinger.",
+  "cv_e_open": "Dette kameraet kan ikke skjule det nye passordet på veien. Gjør det bare på ditt eget nettverk.",
+  "cv_e_unsure": "Det er uklart hvilket passord kameraet har nå.",
+  "cv_e_unsure_how": "Prøv begge. Det nye vises her.",
+  "cv_e_weak": "Passordet til dette kameraet er lett å gjette.",
+  "cv_e_yes": "Ja, endre det",
   "cv_earlier": "Tidligere",
   "cv_far": "Bredere",
   "cv_find": "Finn et øyeblikk",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Den sier: dette stedet er stengt og blir filmet. Den snakker aldri under en stille alarm.",
   "cv_x_title": "Varsler med dine egne ord",
   "cv_x_try": "Prøv",
-  "cv_x_would": "Varsler de siste 7 dagene: {n}"
+  "cv_x_would": "Varsler de siste 7 dagene: {n}",
+  "cv_y_clear": "Du ser personer tydelig til {time}. Dette blir skrevet ned.",
+  "cv_y_on": "Personer er uskarpe her.",
+  "cv_y_show": "Vis personer tydelig",
+  "cv_y_title": "Gjør personer uskarpe til noen må se dem",
+  "cv_y_why": "Hvorfor må du se dem?"
  }
 }

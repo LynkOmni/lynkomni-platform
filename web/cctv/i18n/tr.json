@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "Kameranın önü kapalı.",
   "cv_a_crowd": "Çok fazla kişi var.",
@@ -61,6 +61,15 @@
   "cv_day7": "Son 7 gün",
   "cv_disk": "Disk: %{n} dolu",
   "cv_down": "Aşağı",
+  "cv_e_done": "Şifre değişti. Bir yere yazın: yalnızca bir kez gösterilir.",
+  "cv_e_new": "Yeni bir şifre ver",
+  "cv_e_not": "Kamera eski şifresini korudu.",
+  "cv_e_not_how": "Kameranın kendi ayarlarından değiştirin.",
+  "cv_e_open": "Bu kamera yeni şifreyi yolda gizleyemez. Bunu yalnızca kendi ağınızda yapın.",
+  "cv_e_unsure": "Kameranın şimdi hangi şifreyi kullandığı belli değil.",
+  "cv_e_unsure_how": "İkisini de deneyin. Yenisi burada görünür.",
+  "cv_e_weak": "Bu kameranın şifresini tahmin etmek kolay.",
+  "cv_e_yes": "Evet, değiştir",
   "cv_earlier": "Daha önce",
   "cv_far": "Daha geniş",
   "cv_find": "Bir an bul",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Şunu söyler: burası kapalı ve kayıt altında. Sessiz alarm sırasında asla konuşmaz.",
   "cv_x_title": "Kendi sözlerinizle uyarılar",
   "cv_x_try": "Deneyin",
-  "cv_x_would": "Son 7 gündeki çağrılar: {n}"
+  "cv_x_would": "Son 7 gündeki çağrılar: {n}",
+  "cv_y_clear": "Kişileri {time} saatine kadar net görürsünüz. Bu kaydedilir.",
+  "cv_y_on": "Kişiler burada bulanık.",
+  "cv_y_show": "Kişileri net göster",
+  "cv_y_title": "Birinin görmesi gerekene kadar kişileri bulanıklaştır",
+  "cv_y_why": "Onları neden görmeniz gerekiyor?"
  }
 }

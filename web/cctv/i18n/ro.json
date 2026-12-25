@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "Camera este acoperită.",
   "cv_a_crowd": "Sunt prea mulți oameni.",
@@ -61,6 +61,15 @@
   "cv_day7": "Ultimele 7 zile",
   "cv_disk": "Disc: plin {n}%",
   "cv_down": "Jos",
+  "cv_e_done": "Parola a fost schimbată. Notați-o: este arătată o singură dată.",
+  "cv_e_new": "Dă-i o parolă nouă",
+  "cv_e_not": "Camera și-a păstrat parola veche.",
+  "cv_e_not_how": "Schimbați-o în setările camerei.",
+  "cv_e_open": "Această cameră nu poate ascunde parola nouă pe drum. Faceți asta numai în rețeaua proprie.",
+  "cv_e_unsure": "Nu este clar ce parolă are acum camera.",
+  "cv_e_unsure_how": "Încercați-le pe amândouă. Cea nouă apare aici.",
+  "cv_e_weak": "Parola acestei camere este ușor de ghicit.",
+  "cv_e_yes": "Da, schimb-o",
   "cv_earlier": "Mai devreme",
   "cv_far": "Mai larg",
   "cv_find": "Găsește un moment",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "Spune: acest loc este închis și înregistrat. Nu vorbește niciodată în timpul unei alarme silențioase.",
   "cv_x_title": "Alerte cu propriile cuvinte",
   "cv_x_try": "Încercați",
-  "cv_x_would": "Apeluri în ultimele 7 zile: {n}"
+  "cv_x_would": "Apeluri în ultimele 7 zile: {n}",
+  "cv_y_clear": "Vedeți persoanele clar până la {time}. Acest lucru se notează.",
+  "cv_y_on": "Aici persoanele sunt estompate.",
+  "cv_y_show": "Arată persoanele clar",
+  "cv_y_title": "Estompați persoanele până când cineva trebuie să le vadă",
+  "cv_y_why": "De ce trebuie să le vedeți?"
  }
 }

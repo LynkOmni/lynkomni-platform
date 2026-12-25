@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "The camera is covered.",
   "cv_a_crowd": "There are too many people.",
@@ -61,6 +61,15 @@
   "cv_day7": "The last 7 days",
   "cv_disk": "Disk: {n}% full",
   "cv_down": "Down",
+  "cv_e_done": "The password is changed. Write it down: it is shown only once.",
+  "cv_e_new": "Give it a new password",
+  "cv_e_not": "The camera kept its old password.",
+  "cv_e_not_how": "Change it in the camera's own settings.",
+  "cv_e_open": "This camera cannot hide the new password on the way. Do it only on your own network.",
+  "cv_e_unsure": "It is not clear which password the camera has now.",
+  "cv_e_unsure_how": "Try both. The new one is shown here.",
+  "cv_e_weak": "This camera's password is easy to guess.",
+  "cv_e_yes": "Yes, change it",
   "cv_earlier": "Earlier",
   "cv_far": "Wider",
   "cv_find": "Find a moment",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "It says: this place is closed and recorded. It never speaks during a silent alarm.",
   "cv_x_title": "Alerts in your own words",
   "cv_x_try": "Try it",
-  "cv_x_would": "Calls in the last 7 days: {n}"
+  "cv_x_would": "Calls in the last 7 days: {n}",
+  "cv_y_clear": "You see people clearly until {time}. This is written down.",
+  "cv_y_on": "People are blurred here.",
+  "cv_y_show": "Show people clearly",
+  "cv_y_title": "Blur people until somebody needs to see them",
+  "cv_y_why": "Why do you need to see them?"
  }
 }

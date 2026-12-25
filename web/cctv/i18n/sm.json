@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "f6165a73c0e959b670ecebe7e9baaaa2225d6309489ec21ccd9ca7f880f81691",
+ "source_sha256": "f845818e55054d8fc3784341f436297b7b38b2994046f2256575e2e8d2701633",
  "texts": {
   "cv_a_covered": "Ua ufitia le meapueata.",
   "cv_a_crowd": "Ua toʻatele naʻuā tagata.",
@@ -61,6 +61,15 @@
   "cv_day7": "Aso e 7 ua tuanaʻi",
   "cv_disk": "Tisiki: {n}% ua tumu",
   "cv_down": "Lalo",
+  "cv_e_done": "Ua suia le upu faʻataga. Tusi i lalo: e faʻatasi lava ona faʻaalia.",
+  "cv_e_new": "Tuʻu i ai se upu faʻataga fou",
+  "cv_e_not": "Na tausia e le mea puʻeata lana upu faʻataga tuai.",
+  "cv_e_not_how": "Sui i faʻatulagaga a le mea puʻeata lava ia.",
+  "cv_e_open": "E lē mafai e lenei mea puʻeata ona natia le upu faʻataga fou i le auala. Fai na o lau lava fesoʻotaʻiga.",
+  "cv_e_unsure": "E lē o manino po o le fea upu faʻataga a le mea puʻeata i le taimi nei.",
+  "cv_e_unsure_how": "Taumafai uma i ai. O le mea fou lea e faʻaalia iinei.",
+  "cv_e_weak": "E faigofie ona mateina le upu faʻataga a lenei mea puʻeata.",
+  "cv_e_yes": "Ioe, sui",
   "cv_earlier": "Muamua atu",
   "cv_far": "Faʻalautele atili",
   "cv_find": "Saʻili se taimi",
@@ -387,6 +396,11 @@
   "cv_x_speak_how": "E faapea mai: ua tapunia ma puʻeina lenei nofoaga. E lē tautala lava i se faʻailo lē leo.",
   "cv_x_title": "Faʻailo i au lava upu",
   "cv_x_try": "Taumafai",
-  "cv_x_would": "Valaau i aso e 7 ua tuanaʻi: {n}"
+  "cv_x_would": "Valaau i aso e 7 ua tuanaʻi: {n}",
+  "cv_y_clear": "E te vaʻai manino i tagata seʻia oʻo i le {time}. E tusia lenei mea.",
+  "cv_y_on": "Ua faʻanenefu tagata iinei.",
+  "cv_y_show": "Faʻaali manino tagata",
+  "cv_y_title": "Faʻanenefu tagata seʻia manaʻomia e se tasi ona vaʻai i ai",
+  "cv_y_why": "Aisea e te manaʻomia ai ona vaʻai ia i latou?"
  }
 }
