@@ -488,7 +488,7 @@
   "help_for_screen": "{screen} のヘルプ",
   "hi_focus_text": "この手順を終えるまで何も送信されません。",
   "hi_focus_title": "この手順を離れますか？",
-  "hi_leave": "休暇",
+  "hi_leave": "離脱",
   "hi_leave_text": "ここで入力した内容はまだ保存されていません。",
   "hi_leave_title": "保存せずに離れますか？",
   "hi_save_draft": "下書きを保存",
