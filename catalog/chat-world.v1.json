@@ -794,14 +794,14 @@
    "name": "Call from the chat",
    "group": "team",
    "state": "partner",
-   "where": "chatteam.ts call (call partner on a test version)"
+   "where": "chatteam.ts call (call partner on a test version); practice page cht_calls"
   },
   {
    "n": 22,
    "name": "Voicemail in writing",
    "group": "team",
    "state": "partner",
-   "where": "chatteam.ts voicemail (speech partner on a test version)"
+   "where": "chatteam.ts voicemail (speech partner on a test version); practice page cht_calls"
   },
   {
    "n": 23,
@@ -906,7 +906,7 @@
    "name": "The call desk",
    "group": "team",
    "state": "partner",
-   "where": "chatteam.ts call, voicemail"
+   "where": "chatteam.ts call, voicemail; practice page cht_calls"
   },
   {
    "n": 38,

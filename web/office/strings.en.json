@@ -11143,5 +11143,22 @@
  "cw_quick_rule": "A quick word is never a yes to a price.",
  "cw_q_thanks": "Thanks",
  "cw_q_good": "Well done",
- "cw_q_sorry": "Sorry"
+ "cw_q_sorry": "Sorry",
+ "of_page_cht_calls": "Calls",
+ "cw_rule_calls": "Call from the chat. Nothing is recorded unless everyone on the call says yes.",
+ "cw_cl_soon": "Real calls are coming to your country soon. This is a practice call.",
+ "cw_cl_start": "Start a practice call",
+ "cw_cl_now": "On the call: {n} min",
+ "cw_cl_drop": "The line drops (sample)",
+ "cw_cl_dropped": "The line dropped. You can go on within {n} minutes.",
+ "cw_cl_on": "Go on with the call",
+ "cw_cl_end": "End the call",
+ "cw_cl_yes": "{name} says yes to recording",
+ "cw_cl_record": "Start recording",
+ "cw_cl_rec": "Recording now",
+ "cw_cl_need": "Everyone on the call must say yes first.",
+ "cw_cl_vm": "Leave a voice message (sample)",
+ "cw_cl_vm_wait": "Its written words follow when the speech partner is signed.",
+ "cw_cl_back": "Ask to be called back",
+ "cw_cl_backs": "Call back in {n} minutes"
 }
