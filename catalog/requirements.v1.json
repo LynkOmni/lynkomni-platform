@@ -15286,6 +15286,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "MPY-01",
+   "title": "The cheapest of two equal providers",
+   "does": "100.00 by card. alpha costs 2.90 + 0.30 = 3.20, beta 2.50 + 0.25 = 2.75: beta is asked first. EUR is taken by alpha alone. 0.99 at 290 bp is 2.871 cents, 3 rounded, + 30 = 33.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-02",
+   "title": "A better provider wins over a cheaper one",
+   "does": "Forty answers each. beta said yes 30 times (7,500), alpha 38 (9,500): 2,000 apart, far more than 100, so alpha goes first although it costs more. With 38 against 38 they are equal and beta, the cheaper, is first. 29 answers say nothing.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-03",
+   "title": "The first provider never got it",
+   "does": "beta cannot be reached: nothing was taken, so alpha is asked at once and says yes. One payment, two providers tried, the cost is alpha's 3.20.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-04",
+   "title": "Nobody knows what happened",
+   "does": "The request was sent and the line went dead. alpha is never asked. beta is asked again what happened after 30 s, 2 min, 10 min, 1 h, 6 h, with the same key. After 24 hours the owner is told once. On the second day beta says yes: paid once.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-05",
+   "title": "He taps twice and the answer comes three times",
+   "does": "Two taps are one payment. The yes arrives three times: 100.00 once. Then a second yes with another number: that is real money taken twice, so 100.00 goes back by itself.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-06",
+   "title": "The no was a yes",
+   "does": "beta says no; she pays again, alpha says yes. An hour later beta says the first one went through after all: it is owed back, the sale is paid once.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-07",
+   "title": "A hotel holds and charges three times",
+   "does": "Held 500.00 with alpha (beta cannot hold). Charged 200.00, then 250.00, then the minibar 40.00 as the last: 490.00 charged, 10.00 given back at once. A fourth charge is refused. Cost: 5.80 + 0.30, 7.25 + 0.30, 1.16 + 0.30 = 15.11.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-08",
+   "title": "A tip on top and a longer stay",
+   "does": "Held 80.00; alpha allows 15% more: up to 92.00. 92.01 is refused, 92.00 is charged. Another hold of 80.00 is raised to 120.00 only when the provider says yes; the first time it says no and 80.00 stays.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-09",
+   "title": "The guest never came",
+   "does": "A 7-day hold from 1 March noon ends 8 March noon. Told once on 6 March (48 hours before). Nobody does anything: on 8 March 300.00 is given back by itself and nothing was earned. Charging it then is refused.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-10",
+   "title": "Refunds in pieces and never too much",
+   "does": "100.00 paid. 30.00 back, 50.00 back: 20.00 left. 20.01 is refused. The provider refuses the 50.00: 70.00 is left again.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-11",
+   "title": "A large refund needs two people",
+   "does": "From 200.00 a second person approves. Ben asks for 200.00: he cannot approve it, a cashier cannot, the owner can. 199.99 goes at once. While it waits the money is not free for another refund.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-12",
+   "title": "Disputed while a refund waits",
+   "does": "She asked for her 400.00 back and also told her bank. The refund still waiting stops, so she is never paid twice. The dispute is lost: 400.00 went back once.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-13",
+   "title": "The disputes desk",
+   "does": "Two disputes. The one that ends first is first. 'Not received' asks for four things; two are there, two are missing. 9.00 is below beta's 10.00 dispute fee, so giving in costs less. Told 7 and 2 days before. Without the missing pieces it needs a reason; after the last day it is too late.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-14",
+   "title": "Somebody tries card after card",
+   "does": "Five failed tries from one device in ten minutes (40) and three ways by one customer in an hour (40): 80 points, a person looks first. One signal alone never sends anyone there. Cash is never checked. Ten minutes later the tries no longer count: 40, she confirms with her bank.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-15",
+   "title": "Far above the usual",
+   "does": "Twenty sales of 20.00: the middle is 20.00. 200.00 is ten times that: 30 points, passed. With another country (20) it is 50: she confirms. With an earlier dispute too (30) it is 80: please check. The owner's own line, 150.00, asks for a confirmation without any signal.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-16",
+   "title": "The day against the providers own list",
+   "does": "Four paid with beta. Its list: one agrees, one says 49.00 where we have 50.00, one is missing, one we never heard of, and one is listed twice.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-17",
+   "title": "The payout is one cent short",
+   "does": "Payments 1,000.00 and 250.50, a refund 100.00, a dispute 49.00 with its 15.00 fee, fees 37.52: 1,250.50 - 201.52 = 1,048.98. The bank shows 1,048.97: 0.01 short, shown as it is.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-18",
+   "title": "Wages for four hundred people",
+   "does": "400 lines of 250.00 = 100,000.00. Line 7 has no number, line 9 is the same person and amount as line 8. Mended, then approved by someone who did not prepare it. 398 go through (99,500.00), line 3 fails, line 5 has no answer yet: only line 3 is sent again, with a new key. A late no for a paid line changes nothing.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-19",
+   "title": "An extra charge only where the law says yes",
+   "does": "200.00 by card with alpha costs 5.80 + 0.30 = 6.10. No confirmed rule: nothing. Cap 200 bp: 4.00. No cap: 6.10, never more. Not allowed: nothing. Cash: nothing.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-20",
+   "title": "A whole day and what the log says",
+   "does": "Cash 50.00, card 100.00 (2.75) with 40.00 back, a disputed 80.00 (2.25), a hold of 60.00, one failed. Charged 230.00, back 40.00, disputed 80.00, cost 5.00: 105.00 left; 60.00 only held. A provider with a fault is passed over. The log holds no customer, way, reason or amount, and another shop sees nothing.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
   }
  ]
 }

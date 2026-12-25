@@ -4540,12 +4540,182 @@
    "name": "LynkMPay",
    "kind": "engine",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Stripe Payments (highest possible scores in more criteria than any other company in The Forrester Wave: Merchant Payment Providers, Q1 2026), with Adyen compared for routing and payments in person, and M-Pesa for mobile money and paying many people",
+   "sources": [
+    "https://stripe.com/blog/everything-we-announced-at-sessions-2026",
+    "https://stripe.com/de-sg/payments",
+    "https://stripe.com/roadmap.md",
+    "https://stripe.com/en-br/sessions/2024/product-roadmap-payments",
+    "https://www.adyen.com/en_gb/uplift/optimise",
+    "https://safaricom.co.ke/lipa-na-m-pesa"
+   ],
+   "gaps": [
+    {
+     "id": "one_way_to_ask",
+     "leader": "One interface for every way to pay",
+     "lynkomni": "One request for every service that takes money; the same reference is one payment, however often it is sent",
+     "built": true,
+     "where": "services/mpay.py pay"
+    },
+    {
+     "id": "no_double_charge",
+     "leader": "Idempotent requests",
+     "lynkomni": "One key for one payment at one provider; a request nobody knows about is never sent to anyone else, the same provider is asked what happened",
+     "built": true,
+     "where": "services/mpay.py answer, to_ask_again"
+    },
+    {
+     "id": "routing",
+     "leader": "The route with the best yes rate and the lowest cost (Adyen)",
+     "lynkomni": "Providers close to the best rate are equal and the cheapest is asked first, from the business's own answers",
+     "built": true,
+     "where": "core/mpay.py route"
+    },
+    {
+     "id": "fail_over",
+     "leader": "A failed request goes through another route",
+     "lynkomni": "The next provider is asked at once, only when the first surely never got the request",
+     "built": true,
+     "where": "services/mpay.py answer"
+    },
+    {
+     "id": "late_yes",
+     "leader": "None found",
+     "lynkomni": "A yes that comes after the payment was over is money owed back, in full and by itself",
+     "built": true,
+     "where": "services/mpay.py _owed"
+    },
+    {
+     "id": "holds",
+     "leader": "Holds, longer holds, several charges from one hold",
+     "lynkomni": "Hold now and charge later in as many pieces as the provider allows, with its own allowance for a tip",
+     "built": true,
+     "where": "services/mpay.py charge"
+    },
+    {
+     "id": "raise_hold",
+     "leader": "A hold can be raised (hotels, car rental)",
+     "lynkomni": "Raised only when the provider says yes",
+     "built": true,
+     "where": "services/mpay.py raise_hold"
+    },
+    {
+     "id": "hold_end",
+     "leader": "A hold that ends has to be watched by the business",
+     "lynkomni": "Told two days before; when its time is over the money goes back by itself and is never counted as earned",
+     "built": true,
+     "where": "services/mpay.py tick"
+    },
+    {
+     "id": "refunds",
+     "leader": "Full and partial refunds",
+     "lynkomni": "In pieces, never above what is left, and nothing is given back twice while a dispute is open",
+     "built": true,
+     "where": "services/mpay.py give_back"
+    },
+    {
+     "id": "refund_control",
+     "leader": "Roles for refunds",
+     "lynkomni": "A second person above the owner's own limit, never the one who asked",
+     "built": true,
+     "where": "services/mpay.py approve_back"
+    },
+    {
+     "id": "disputes",
+     "leader": "Evidence put together by the leader's AI",
+     "lynkomni": "The desk names each missing piece by the reason, the last day first, and says when giving in costs less than the provider's fee",
+     "built": true,
+     "where": "services/mpay.py desk"
+    },
+    {
+     "id": "risk",
+     "leader": "Risk scores trained on a very large network",
+     "lynkomni": "Plain signals from the business's own payments; never one signal alone, never on cash, never refused by itself; a person decides on the goods",
+     "built": true,
+     "where": "core/mpay.py risk"
+    },
+    {
+     "id": "extra_charges",
+     "leader": "Extra charges for a card where allowed",
+     "lynkomni": "Only where the country's rule is confirmed, never above the real cost",
+     "built": true,
+     "where": "core/mpay.py extra_charge"
+    },
+    {
+     "id": "day_check",
+     "leader": "Reports to compare by hand",
+     "lynkomni": "Each day against the provider's own list: agrees, differs, missing on one side, listed twice",
+     "built": true,
+     "where": "core/mpay.py compare"
+    },
+    {
+     "id": "payouts",
+     "leader": "Payout reports",
+     "lynkomni": "Each payout worked out again to the last minor unit; a difference is shown as it is",
+     "built": true,
+     "where": "core/mpay.py payout_expected"
+    },
+    {
+     "id": "pay_many",
+     "leader": "Payouts to many people at once (M-Pesa bulk payment)",
+     "lynkomni": "A whole list checked line by line, approved by a second person, and only surely failed lines sent again",
+     "built": true,
+     "where": "services/mpay.py prepare_list, approve_list"
+    },
+    {
+     "id": "costs",
+     "leader": "Cost of each payment shown",
+     "lynkomni": "The cost of every payment and what is left, per currency",
+     "built": true,
+     "where": "services/mpay.py figures"
+    },
+    {
+     "id": "screens",
+     "leader": "A dashboard for payments, holds, refunds, disputes and payouts",
+     "lynkomni": "The Money pages for all of this, in every language",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "providers_live",
+     "leader": "More than 125 ways to pay in one contract",
+     "lynkomni": "The local ways of every country pack through licensed providers, each opened when its provider signs",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "scale_data",
+     "leader": "Rates and risk learned from trillions in payments",
+     "lynkomni": "Learned across businesses only as totals, never a customer's data, once there is real volume",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "MPY-01",
+    "MPY-02",
+    "MPY-03",
+    "MPY-04",
+    "MPY-05",
+    "MPY-06",
+    "MPY-07",
+    "MPY-08",
+    "MPY-09",
+    "MPY-10",
+    "MPY-11",
+    "MPY-12",
+    "MPY-13",
+    "MPY-14",
+    "MPY-15",
+    "MPY-16",
+    "MPY-17",
+    "MPY-18",
+    "MPY-19",
+    "MPY-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-26"
   },
   {
    "id": "lynkcheckout",

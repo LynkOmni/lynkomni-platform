@@ -1352,6 +1352,15 @@
    ],
    "note": "Pay a provider: a purchase took a step. Never the number, meter or account, the provider's answer or an amount."
   },
+  "MoneyStepMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "what",
+    "step_id"
+   ],
+   "note": "LynkMPay: a payment, refund, dispute or list of people to pay took a step. Never the customer, the way to pay, a reason or an amount."
+  },
   "RecoveryMoved": {
    "written_by": "cloud",
    "payload": [
