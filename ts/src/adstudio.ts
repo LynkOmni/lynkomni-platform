@@ -82,8 +82,8 @@ export class AdStudio {
 
   // ---- pressing and typing
   act(w: string, v: string): boolean {
-    if (w === "stu_kind") { const old = this.kind; this.kind = v as StudioKind; if ((old === "video") !== (v === "video") && v !== "words" && this.m.files.length && Boolean(this.m.files[0]!.ms) !== (v === "video")) this.m = stuEmpty("photo"); if (v === "photo" || v === "collection") this.m.files = this.m.files.slice(0, 1); this.at = 0; this.bad = null; this.vbad = ""; this.place(this.stream); return true; }
-    if (w === "stu_shape") { this.shape = v as AdShape; return true; }
+    if (w === "stu_kind") { if (!Object.hasOwn(STU_KIND, v)) return true; const old = this.kind; this.kind = v as StudioKind; if ((old === "video") !== (v === "video") && v !== "words" && this.m.files.length && Boolean(this.m.files[0]!.ms) !== (v === "video")) this.m = stuEmpty("photo"); if (v === "photo" || v === "collection") this.m.files = this.m.files.slice(0, 1); this.at = 0; this.bad = null; this.vbad = ""; this.place(this.stream); return true; }
+    if (w === "stu_shape") { this.shape = this.shapes().find((x) => x === v) ?? this.shape; return true; }                          // only a shape this place has
     if (w === "stu_at") { this.at = Number(v); return true; }
     if (w === "stu_drop") { if (this.kind === "video") this.m = stuEmpty("video"); else { this.m.files.splice(this.at, 1); this.at = Math.max(0, Math.min(this.at, this.m.files.length - 1)); } return true; }
     if (w === "stu_good") { const p = this.m.products; this.m.products = p.includes(v) ? p.filter((x) => x !== v) : p.length < STU.products[1] ? [...p, v] : p; return true; }
