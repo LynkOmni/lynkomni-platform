@@ -42,6 +42,30 @@ class World(unittest.TestCase):
         spent = sum(Fr(c["spent"] * w.per_cent[1], w.per_cent[0]) for w in self.w.values() for c in w.camps.values()); self.assertLessEqual(spent, 10_000_000); self.assertTrue(all(len(w.camps) == 1 for w in self.w.values()))
         told = self.log("adreach.moved"); self.assertGreater(moves, 5); self.assertEqual(len(told), moves); self.assertTrue(all(t["source"] != t["to"] and t["cents"] > 0 for t in told))         # every move is written down with from, to and how much
 
+    def test_ads_05_a_hundred_countries_by_their_own_clocks(self):
+        # one ad in 100 countries from 27 to 30 March 2027, 06:00 to 10:00 every day; the clocks change in Europe on the 28th. It shows by the clock on the wall where the screen stands: at 06:00 and 09:59, not at 05:59 or 10:00, not on the 26th or 31st
+        import datetime as dt
+        from zoneinfo import ZoneInfo
+        from core.regions import COUNTRIES, country
+        from tests.test_ad_sales import plan
+        self.world(["google"]); lands = sorted(COUNTRIES)[:100]; self.assertGreater(len({country(k)["tz"] for k in lands}), 60); sale = self.p.ad_sales; self.p.ad_sales.team("nia", "staff"); a, z = ((dt.date(2027, 3, d) - dt.date(1970, 1, 1)).days for d in (27, 30))
+        langs = ["en", *(f"l{n}" for n in range(49))]; words = {k: f"Bread {k}" for k in langs}; i = "wide"; row = {**plan(start=a, end=z), "countries": lands, "words": words, "day": 10_000, "total": 40_000}
+        with mock.patch.object(sale, "countries", lambda codes: {k: {"index": 100, "blocked": [], "allowed": [], "on": True} for k in codes}): i = sale.draft("una", row); self.assertEqual(sale.send("una", i, (a - 5) * 86_400), "")
+        self.assertEqual(sale.look("nia", i, "approved", now=(a - 4) * 86_400), ""); sale.hours[i] = [[list(range(7)), 360, 600]]; sale.purse("m1").added = 40_000; sale.purse("m1").held[i] = 40_000; cid = sale.camp[i]; wrong = []
+        for k in lands:
+            tz = ZoneInfo(country(k)["tz"])
+            for d in range(26, 32):
+                for h, m, yes in ((5, 59, 0), (6, 0, 1), (9, 59, 1), (10, 0, 0)):
+                    at = dt.datetime(2027, 3, d, h, m, tzinfo=tz).timestamp()
+                    if sale.serves(cid, at, k) != bool(yes and 27 <= d <= 30): wrong.append((k, d, h, m))
+        self.assertEqual(wrong, []); self.assertEqual({sale.desk.ads[i]["words"][k] for k in langs}, set(words.values()))
+        # 40 accounts in 40 currencies: what each spent, in cents, is never made smaller than it was and never a cent more; the limits never pass $900
+        r = random.Random(5); sum_, exact = 0, Fr(0)
+        for n in range(40):
+            rate = (r.choice([1, 7, 13, 149, 1_301, 25_000]), r.choice([1, 3, 10, 100])); self.p.ad_sales.team(f"o{n}", f"b{n}"); self.x.business(f"b{n}", "max"); w = self.x.world["google"] = SandboxAdPlatform(f"g{n}", f"C{n:02}", rate); self.x.connect(f"o{n}", "google", "a")
+            j, _ = self.x.start(f"o{n}", "B", BRIEF, ["google_search"], 90_000); c = next(iter(w.camps.values())); self.assertLessEqual(Fr(c["limit"] * rate[1], rate[0]), 90_000); w.spend(r.randrange(1, c["limit"])); self.x.look(j); got = self.x.report(f"o{n}", j)["spent"]; true = Fr(c["spent"] * rate[1], rate[0]); self.assertTrue(0 <= got - true < 1); sum_ += got; exact += true
+        self.assertLess(sum_ - exact, 40)
+
     def test_ads_06_ten_thousand_changes_and_all_undone(self):
         # 5,000 campaigns, each with a new budget ($20.00 to $26.00) and a pause: 10,000 changes, then 10,000 times undo, the last first
         self.world(["google", "meta"]); ids = [self.start(["google", "meta"], 2_000, name=f"C{n}") for n in range(5_000)]; look = lambda: {k: {r: (c["limit"], c["state"]) for r, c in w.camps.items()} for k, w in self.w.items()}     # noqa: E731
@@ -51,6 +75,19 @@ class World(unittest.TestCase):
         for k in reversed(n): self.assertEqual(c.undo("una", k), "")
         for i in ids: self.x.turn(i); self.x.turn(i)
         self.assertEqual(look(), was); self.assertTrue(all(self.x.camps[i]["whole"] == 2_000 for i in ids))
+
+    def test_ads_07_two_hundred_thousand_search_words(self):
+        # 40,000 searches, each written in five ways (capitals, order, signs, spaces): 160,000 doubles. Of the 40,000: every 10th holds "free" (4,000), every 10th from the 5th cost $12 without a sale (4,000), 1,000 hold the shop's own name
+        # "Kivu Bread" (and of those, some with "free": the own name wins). 40,000 - 1,000 own = 39,000; the free and the costly among the own ones are kept: 100 + 100
+        from core.ad_words import clean
+        rows = []
+        for n in range(40_000):
+            own = "kivu bread " if n < 1_000 else ""; t = f"{own}{'free ' if n % 10 == 0 else ''}oven{n} shop"; w = t.split(); sp = 240 if n % 10 == 5 else 10
+            rows += [{"text": x, "searches": 50 - k, "spent": sp, "sales": int(n % 10 == 3 and k == 0)} for k, x in enumerate((t, t.upper(), " ".join(reversed(w)), t.replace(" ", "  ") + "!", "\u201c" + t + "\u201d"))]
+        self.assertEqual(len(rows), 200_000); random.Random(7).shuffle(rows); out = clean(rows, ["Kivu Bread"], ["free"], 1_200); why = [w for _, w, _ in out["out"]]
+        self.assertEqual((len(out["brand"]), why.count("double"), why.count("never"), why.count("only_cost")), (1_000, 160_000, 3_900, 3_900)); self.assertEqual(len(out["keep"]), 40_000 - 1_000 - 7_800); self.assertEqual(len(out["keep"]) + 1_000 + len(why), 200_000)
+        self.assertEqual(sum(r["searches"] for r in out["keep"] + out["brand"]), 240 * (len(out["keep"]) + 1_000)); self.assertFalse([r for r in out["keep"] if "free" in r["text"] or "kivu" in r["text"].lower()])
+        self.assertEqual(clean([{"text": "Freeze dryer", "searches": 1}], never=["free"])["keep"][0]["text"], "Freeze dryer")                                                                                        # "free" inside another word is not "free"
 
     def test_ads_09_seven_platforms_claim_1900_of_1000(self):
         # 1,000 orders: 90 from each of seven (630) and 370 that came without an ad. The seven say 1,900: 630 of it is true, 1,270 is not
@@ -147,6 +184,19 @@ class World(unittest.TestCase):
         self.assertEqual({self.w[k].camps[f"{k}-1"]["limit"] for k in six}, {15_000}); self.w["x"].camps["x-1"].update(state="blocked", why="policy"); self.x.look(i); asked = self.w["x"].asked
         self.assertEqual(self.x.fix("una", i, new), {"again": [], "still": {}, "closed": ["x"], "own": []}); self.assertEqual(self.w["x"].asked, asked)
 
+    def test_ads_20_false_clicks_among_true_ones(self):
+        # 370,000 true clicks: 2,000 shops, 40 devices each, spread over 30 days, and 5% of what is seen is pressed. 30,000 false: 100 devices in 100 shops press 300 times each, a press every minute or two. Written error, beforehand: at least 95 of
+        # 100 false ones pointed out, at most 1 in 1,000 true ones; and nothing is taken off before a person says so
+        from core.ad_sales import odd
+        r = random.Random(20); clicks, seen, n = [], {}, 0
+        for _ in range(370_000): s = r.randrange(2_000); clicks.append([f"t{n}", f"s{s}", f"d{r.randrange(40)}", r.randrange(43_200)]); n += 1
+        for c in clicks: seen[c[1]] = seen.get(c[1], 0) + 20
+        for d in range(100):
+            at = r.randrange(40_000)
+            for _ in range(300): clicks.append([f"f{n}", f"s{d}", f"bot{d}", at]); at += r.randrange(1, 3); n += 1; seen[f"s{d}"] += 1
+        self.assertEqual(len(clicks), 400_000); r.shuffle(clicks); hit = {c for f in odd(clicks, seen) for c in f["clicks"]}; false = sum(c[0] == "f" for c in hit); true = len(hit) - false
+        self.assertGreaterEqual(false, 28_500); self.assertLessEqual(true, 370)
+
     def test_ads_21_a_takeover_at_night(self):
         # at 02:00 somebody signs in on a new device, adds a card and asks for $50,000 instead of $900. Everything rests at once: what the platforms may still spend is what they have spent
         self.world(["google", "meta"]); i = self.start(["google", "meta"], 90_000); [w.spend(4_000) for w in self.w.values()]; self.x.look(i)
@@ -219,6 +269,15 @@ class World(unittest.TestCase):
             self.assertIn([-1, "who", "country"], go(p, lands[n - 1], "Baked at six")[1]); i, bad = go(p, k, f"Our own words {n}. Baked at six"); self.assertEqual(bad, []); self.assertEqual(go(p, k, "Baked at six", 30_001)[1], [[-1, "brand", "most", k]]); self.assertEqual(go(p, k, "Baked at six", 30_000)[1], [])
             with self.assertRaises(PermissionError): self.x.waves.lock(p, must=[])
         self.assertEqual(len(self.x.camps), 60); self.assertEqual(sum(c["whole"] for c in self.x.camps.values()), 1_500_000)
+
+    def test_ads_30_three_thousand_running_campaigns_move_in(self):
+        # made with another tool, in francs (13 for a cent), some half spent. Taken over as they are: no new campaign there, every limit the same to the franc, all totals the same, and a new budget works like for any other
+        self.world(["google"], {"google": ("RWF", (13, 1))}); g, r = self.w["google"], random.Random(30)
+        for n in range(3_000): lim = r.randrange(2_000, 900_000); g.camps[f"old-{n}"] = {"limit": lim, "spent": r.randrange(lim), "results": r.randrange(90), "claimed": 0, "state": "running", "why": "", "talk": {}, "without": [], "limited": False, "areas": {}, "sent": [], "name": f"Old {n}"}
+        was = {k: dict(c) for k, c in g.camps.items()}; asked = g.asked; out = self.x.adopt("una", "google"); self.assertEqual(len(out["ids"]), 3_000); self.assertEqual((out["limit"], out["spent"], out["results"]), tuple(sum(c[k] for c in was.values()) for k in ("limit", "spent", "results")))
+        for i in out["ids"]: self.x.turn(i); self.x.look(i)
+        self.assertEqual((g.camps, g.asked), (was, asked)); self.assertFalse([i for i in out["ids"] if self.x.camps[i]["diff"]]); self.assertEqual(sum(p["results"] for i in out["ids"] for p in self.x.report("una", i)["platforms"].values()), out["results"]); self.assertEqual(self.x.adopt("una", "google")["ids"], [])
+        i = out["ids"][0]; self.assertEqual(self.x.control.budget("una", i, 100_000), ""); self.x.turn(i); self.assertEqual(g.camps["old-0"]["limit"], 1_300_000); self.assertEqual(self.x.control.pause("una", i), ""); self.x.turn(i); self.assertLessEqual(g.camps["old-0"]["limit"] - g.camps["old-0"]["spent"], 13)
 
     def test_ads_31_a_years_audit(self):
         # 365 days, one change of the budget each, by two people in turn. Every one can be read with who, what, when, from and to; the sum of the steps is the budget; the log shows any change made to it afterwards

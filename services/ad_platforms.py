@@ -32,6 +32,11 @@ class AdPlatform:
         """A new limit; 0 stops it. {"ok": True} or {"refused": code}."""
         raise NotImplementedError
 
+    def running(self, account_ref):
+        """The campaigns that run in this account already, made elsewhere: [{ref, name, limit, spent, results}] in the account's smallest units. LynkAds
+        can take them over as they are; nothing is made again and nothing stops."""
+        return []
+
     def areas(self, ref, key, adverts):
         """Other areas for a running campaign: adverts as in put(), each with "without", the areas it must not use. Unticked means zero there: a platform's
         offer to spend a little in left-out places is never asked for. {"ok": True} or {"refused": code}."""
@@ -226,6 +231,10 @@ class SandboxAdPlatform(AdPlatform):
     def areas(self, ref, key, adverts):
         def do(): self.camps[ref].update(without=list(adverts[0].get("without", [])), limited=False, sent=adverts); return {"ok": True}
         return self._once(key, do)
+
+    def running(self, account_ref):
+        if self.down: raise AdPlatformDown(self.name)
+        return [{"ref": ref, "name": c.get("name", ref), "limit": c["limit"], "spent": c["spent"], "results": c["results"]} for ref, c in self.camps.items() if c["state"] == "running"]
 
     says = None                                                                       # a test may give it an estimate: (low, high) seen and clicks for each dollar
     def guess(self, account_ref, adverts, limit): return {k: [n * limit // 100 for n in v] for k, v in self.says.items()} if self.says else None

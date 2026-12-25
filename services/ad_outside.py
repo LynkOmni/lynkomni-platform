@@ -235,8 +235,27 @@ class AdOutside:
         if K.platform_of(k) == "lynkomni": return [{"format": f, "extra": {**c["inside"], **self.button.asks(c, k), **({"countries": g["who"]["countries"]} if g["who"].get("countries") else {}), "hours": g["hours"]}} for f in c["by"][k]]
         return [{"format": f, "words": F.words(f, c["brief"]), "files": [a.get("id") for a in c["brief"]["files"]], "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **when, **self.button.asks(c, k)} for f in c["by"][k]]
 
+    # ---- moving in from another tool
+    def adopt(self, who, k):
+        """Takes over what runs at a platform already, made there or with another tool: same campaign, same limit, same money spent; nothing is made
+        again and nothing stops. Returns {ids: ours, limit, spent, results: the platform's own totals, in its smallest units}."""
+        org = self._org(who); o = self._row(org); self.control._may(who, "settings"); a = o["accounts"].get(k)
+        if not a: raise ValueError("account")
+        have = {c["refs"].get(k) for c in self.camps.values() if c["org"] == org}; rows = [r for r in self.world[k].running(a["ref"]) if r["ref"] not in have]; n = F.limit(o["plan"], "running")
+        if 0 <= n < sum(c["org"] == org and not c["over"] for c in self.camps.values()) + len(rows): raise ValueError("plan")
+        cents = [-(-r["limit"] * a["rate"][1] // a["rate"][0]) for r in rows]
+        if o["limit"] is not None and sum(self._whole(c) for c in self.camps.values() if c["org"] == org) + sum(cents) > o["limit"]: raise ValueError("ceiling")
+        out = {"ids": [], **{x: sum(r[x] for r in rows) for x in ("limit", "spent", "results")}}; day = int(time.time()) // 86400
+        for r, total in zip(rows, cents):
+            i = uuid7(); q = Q.Reach(total, {k: total}); q.p[k].update(has=total, state="confirmed")
+            self.camps[i] = {"whole": total, "pace": False, "opened": {day: 0}, "busy": [], "org": org, "name": r["name"], "brief": {"files": [], "words": {}, "products": []}, "by": {k: []}, "link": "", "of": {k: {"hours": [], "who": {}, "days": None}}, "first": {k: total},
+                             "reach": q, "refs": {k: r["ref"]}, "keys": {}, "n": 0, "seen": {}, "over": False, "diff": {}, "stop_at": None, "inside": None, "who": self.control.hand(who), "why": [], "anyway": [], "watch": {}, "days": {}, "by_day": {}, "notes": [], "button": None, "due": {},
+                             "exact": {k: (total, r["limit"])}}
+            self.look(i); out["ids"].append(i)
+        self.control._keep(org, who, "moved_in", "", 0, len(rows), platform=k); self._log("adreach.adopted", platform=k, campaigns=len(rows)); return out
+
     def _rate(self, c, k): return [1, 1] if (p := K.platform_of(k)) == "lynkomni" else self._row(c["org"])["accounts"][p]["rate"]
-    def _units(self, c, k, cents): return Q.abroad(cents, self._rate(c, k))
+    def _units(self, c, k, cents): x = c.get("exact", {}).get(k); return x[1] if x and x[0] == cents else Q.abroad(cents, self._rate(c, k))      # a limit taken over stays exactly what it was
     def _cents(self, c, k, units):
         a, b = self._rate(c, k)
         return -(-units * b // a)                                                    # rounded up: what was spent is never made to look smaller

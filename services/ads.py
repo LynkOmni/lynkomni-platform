@@ -211,7 +211,7 @@ class Ads:
                 continue
             if (c["contexts"] and context not in c["contexts"]) or (c["merchant_types"] and merchant_type not in c["merchant_types"]):
                 continue
-            if s.sales and not s.sales.serves(cid, now):
+            if s.sales and not s.sales.serves(cid, now, pr["country"]):
                 continue
             if c["model"] != "month" and s._cost(c, s._valid(cid)) >= c["budget_minor"]:
                 continue

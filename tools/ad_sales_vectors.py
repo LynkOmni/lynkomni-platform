@@ -73,7 +73,7 @@ def run(seed):
 
 def cases():
     r = random.Random(7); ads = [ad(r) for _ in range(160)]
-    files, costs = [], []
+    files, costs = [], []; r_there = random.Random(5)
     for _ in range(320):
         st = r.choice([s for s in A.S if AM.M["streams"][s]["formats"]] + ["receipts"]); m = media(r, st, r.random() < 0.3); stock = {p: r.choice([0, 0, 3]) for p in r.sample(["p1", "p2", "p3", "p4"], 2)}
         long = m["cut"][1] - m["cut"][0]
@@ -82,7 +82,8 @@ def cases():
     for _ in range(60):
         a = ad(r, True); days = {str(TODAY + d): [r.randrange(0, 4000), r.randrange(0, 90_000)] for d in range(r.randrange(1, 4))}; m = A.spent(a, days)
         t = r.choice([0, m // 2, a["day"] * 1000]); at = (a["start"] + r.choice([-1, 0, 0, 1])) * A.DAY + r.choice([0, 300, 719, 1439])
-        costs.append({"ad": a, "days": days, "spent": m, "at": at, "today": t, "show": A.may_show(a, at, t, m), "alert": A.alert(a, at // A.DAY, m)})
+        there = at // A.DAY + r_there.randrange(-1, 2)
+        costs.append({"local": there, "there": A.may_show(a, at, t, m, there), "ad": a, "days": days, "spent": m, "at": at, "today": t, "show": A.may_show(a, at, t, m), "alert": A.alert(a, at // A.DAY, m)})
     odd = []
     for _ in range(14):
         cl = [[f"c{k}", r.choice("ab"), r.choice(["d1", "d2"]), AT + r.randrange(r.choice([12, 60, 400]))] for k in range(r.choice([4, 9, 30, 60]))]; v = {"a": r.choice([10, 70, 500]), "b": 30}

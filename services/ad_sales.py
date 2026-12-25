@@ -22,6 +22,9 @@ def _week(code, minute):
     return t.weekday() * 1440 + t.hour * 60 + t.minute
 
 
+def _day_there(code, minute): return datetime.fromtimestamp(minute * 60, ZoneInfo(country(code)["tz"])).date().toordinal() - 719_163      # days since 1970 on that country's calendar
+
+
 class AdSales:
     def __init__(self, platform):
         self.p, self.c, self.ads = platform, platform.c, platform.ads
@@ -232,16 +235,17 @@ class AdSales:
         due = min(a["total"], n * max(0, ((_min(None) // A.DAY if day is None else day) - a["start"]) // A.R["days"]["month"] + 1)) if (day is None or day >= a["start"]) else 0
         return min(due, self._cap(i, due))
 
-    def serves(self, cid, now=None):
+    def serves(self, cid, now=None, land=None):
+        """land: the country the screen stands in; its clock decides the first and last day and the hours. Without it, the ad's first country."""
         i = next((k for k, v in self.camp.items() if v == cid), None)
         if i is None: return True                                                     # not sold here (LynkOmni's own managed set-up)
         if i in self.held: return False
-        at = _min(now); a = self.desk.ads[i]; so = self.milli(i)[1]
+        at = _min(now); a = self.desk.ads[i]; so = self.milli(i)[1]; land = land or (a["countries"] or ["XX"])[0]
         if a["how"] == "month": due = min(a["total"], a["price"] * len(a["countries"]) * max(1, (at // A.DAY - a["start"]) // A.R["days"]["month"] + 1)); ok = self._cap(i, due) >= due
         else: ok = so + (self.lent[i].held() if i in self.lent else 0) < self._cap(i, -(-so // 1000)) * 1000
         if not ok: return False                                                       # nothing is paid for it now
-        if i in self.hours and not ad_campaign.on_now(self.hours[i], _week(self.desk.ads[i]["countries"][0], at)): return False
-        return self.desk.running(i, at, *self.milli(i, at // A.DAY))
+        if i in self.hours and not ad_campaign.on_now(self.hours[i], _week(land, at)): return False
+        return self.desk.running(i, at, *self.milli(i, at // A.DAY), _day_there(land, at))
 
     # ---- screens without internet (core/ad_lent.py)
     def _lent(self, i):
