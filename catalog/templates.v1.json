@@ -522,6 +522,7 @@
   "motion-drone-pilot": "device",
   "motion-crew-phone": "device",
   "school-staff-phone": "device",
+  "property-care-phone": "device",
   "motion-bridge": "device",
   "guard-monitoring-wall": "device",
   "guard-gate-post": "device",

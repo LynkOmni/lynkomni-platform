@@ -455,6 +455,7 @@ DEVICES = {
     "trace-rider-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-drone-pilot": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-crew-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "property-care-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "school-staff-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-bridge": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-monitoring-wall": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
