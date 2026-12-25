@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "通知能到达这台设备吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "什么都没收到？请在设备设置中查看通知、专注模式和省电功能。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "选择您的声音",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni 使用这台设备自己的声音。为每个分组选择声音，并按您的喜好修改。您的声音只保存在这台设备上。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "如何知道某项服务出了问题？",
    "acceptedAnswer": {
     "@type": "Answer",

@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Pe oʻo mai faʻasilasilaga i lenei masini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Leai se mea na sau? Vaʻai i faʻatulagaga o le masini i faʻasilasilaga, faiga o le taulaʻi ma le sefe o le maa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Filifili au leo",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E faʻaaoga e le LynkOmni leo o lenei masini. Filifili se leo mo vaega taʻitasi ma sui e pei ona e manaʻo ai. E nonofo pea au leo i lenei masini."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "E faʻapefea ona ou iloa pe i ai se faʻafitauli o se auaunaga?",
    "acceptedAnswer": {
     "@type": "Answer",

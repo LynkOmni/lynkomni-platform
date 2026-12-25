@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Bildirimler bu cihaza ulaşıyor mu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hiçbir şey gelmedi mi? Cihaz ayarlarında bildirimlere, odaklanma moduna ve pil tasarrufuna bakın."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Seslerinizi seçin",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni bu cihazın kendi seslerini kullanır. Her grup için bir ses seçin ve istediğiniz gibi değiştirin. Sesleriniz bu cihazda kalır."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Bir hizmette sorun olduğunu nasıl anlarım?",
    "acceptedAnswer": {
     "@type": "Answer",

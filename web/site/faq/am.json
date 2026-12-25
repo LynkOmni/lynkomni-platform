@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "ማሳወቂያዎች ወደዚህ መሣሪያ ይደርሳሉ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ምንም አልመጣም? በመሣሪያው ቅንብሮች ውስጥ ማሳወቂያዎችን፣ የትኩረት ሁነታን እና ባትሪ ቁጠባን ይመልከቱ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ድምፆችዎን ይምረጡ",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni የዚህን መሣሪያ የራሱን ድምፆች ይጠቀማል። ለእያንዳንዱ ቡድን ድምፅ ይምረጡና እንደፈለጉ ይለውጡት። ድምፆችዎ በዚህ መሣሪያ ላይ ይቆያሉ።"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "አንድ አገልግሎት ችግር እንዳለበት እንዴት አውቃለሁ?",
    "acceptedAnswer": {
     "@type": "Answer",

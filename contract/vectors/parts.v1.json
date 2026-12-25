@@ -38649,6 +38649,20 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-notify_none",
+    "topic": "how_to",
+    "q": "Do notifications reach this device?",
+    "a": "Nothing came? Look in the device's settings at notifications, focus mode and battery saving. This browser cannot show notifications. LynkOmni uses the bell, email, a number on the tab, and a sound while the page is open.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-sounds_choose",
+    "topic": "how_to",
+    "q": "Choose your sounds",
+    "a": "LynkOmni uses this device's own sounds. Choose any sound for each group and change it as you like. Your sounds stay on this device. When LynkOmni is closed, a browser plays the device's standard sound. Your own sound plays while LynkOmni is open.",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-status_where",
     "topic": "how_to",
     "q": "How do I know if a service has a problem?",
@@ -40020,6 +40034,20 @@
     "topic": "how_to",
     "q": "كيف أبلّغ عن مشكلة أو شيء غير آمن؟",
     "a": "استخدم إبلاغ في الإعلان أو المتجر أو الرسالة أو الملف الشخصي. يحصل بلاغك على مرجع خاص به ويمكنك متابعة حالته. لا يُخبَر الشخص المبلَّغ عنه أبدًا بمن أبلغ. إذا كان أحد في خطر الآن، فاتصل أولًا بخدمات الطوارئ المحلية.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-notify_none",
+    "topic": "how_to",
+    "q": "هل تصل الإشعارات إلى هذا الجهاز؟",
+    "a": "لم يصل شيء؟ انظر في إعدادات الجهاز إلى الإشعارات ووضع التركيز وتوفير البطارية. لا يستطيع هذا المتصفح عرض الإشعارات. يستخدم LynkOmni الجرس والبريد الإلكتروني ورقمًا على علامة التبويب وصوتًا ما دامت الصفحة مفتوحة.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-sounds_choose",
+    "topic": "how_to",
+    "q": "اختر أصواتك",
+    "a": "يستخدم LynkOmni أصوات هذا الجهاز. اختر صوتًا لكل مجموعة وعدّله كما تشاء. تبقى أصواتك على هذا الجهاز. عندما يكون LynkOmni مغلقًا، يشغّل المتصفح الصوت العادي للجهاز. ويعمل صوتك الخاص ما دام LynkOmni مفتوحًا.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -41397,6 +41425,20 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-notify_none",
+    "topic": "how_to",
+    "q": "この端末に通知は届いていますか？",
+    "a": "何も届きませんか？端末の設定で、通知、集中モード、省電力をご確認ください。 このブラウザは通知を表示できません。LynkOmni はベル、メール、タブの数字、そしてページを開いている間の音でお知らせします。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-sounds_choose",
+    "topic": "how_to",
+    "q": "音を選ぶ",
+    "a": "LynkOmni はこの端末の音を使います。グループごとに音を選び、お好みに合わせて変えられます。選んだ音はこの端末に残ります。 LynkOmni を閉じているときは、ブラウザーが端末の標準の音を鳴らします。LynkOmni を開いている間は、お選びの音が鳴ります。",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-status_where",
     "topic": "how_to",
     "q": "サービスに問題があるかどうかを知るには？",
@@ -42768,6 +42810,20 @@
     "topic": "how_to",
     "q": "Comment signaler un problème ou quelque chose de dangereux ?",
     "a": "Utilisez Signaler sur l'annonce, la boutique, le message ou le profil. Votre signalement reçoit sa propre référence et vous pouvez suivre son état. La personne signalée ne sait jamais qui l'a signalée. Si quelqu'un est en danger maintenant, contactez d'abord les services d'urgence locaux.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-notify_none",
+    "topic": "how_to",
+    "q": "Les notifications arrivent-elles sur cet appareil ?",
+    "a": "Rien n'est arrivé ? Regardez dans les réglages de l'appareil les notifications, le mode concentration et l'économie de batterie. Ce navigateur ne peut pas afficher de notifications. LynkOmni utilise la cloche, l'e-mail, un nombre sur l'onglet et un son tant que la page est ouverte.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-sounds_choose",
+    "topic": "how_to",
+    "q": "Choisir vos sons",
+    "a": "LynkOmni utilise les sons de cet appareil. Choisissez un son pour chaque groupe et modifiez-le à votre goût. Vos sons restent sur cet appareil. Quand LynkOmni est fermé, le navigateur joue le son standard de l'appareil. Votre propre son est joué tant que LynkOmni est ouvert.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -44145,6 +44201,20 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-notify_none",
+    "topic": "how_to",
+    "q": "Je, arifa zinafika kwenye kifaa hiki?",
+    "a": "Hakuna kilichokuja? Angalia arifa, hali ya umakini na kuokoa betri katika mipangilio ya kifaa. Kivinjari hiki hakiwezi kuonyesha arifa. LynkOmni hutumia kengele, barua pepe, nambari kwenye kichupo, na sauti ukurasa ukiwa wazi.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-sounds_choose",
+    "topic": "how_to",
+    "q": "Chagua sauti zako",
+    "a": "LynkOmni hutumia sauti za kifaa hiki chenyewe. Chagua sauti kwa kila kundi na uibadilishe upendavyo. Sauti zako hubaki kwenye kifaa hiki. LynkOmni inapofungwa, kivinjari hucheza sauti ya kawaida ya kifaa. Sauti yako mwenyewe hucheza wakati LynkOmni iko wazi.",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-status_where",
     "topic": "how_to",
     "q": "Nitajuaje kama huduma ina tatizo?",
@@ -45519,6 +45589,20 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-notify_none",
+    "topic": "how_to",
+    "q": "通知能到达这台设备吗？",
+    "a": "什么都没收到？请在设备设置中查看通知、专注模式和省电功能。 此浏览器无法显示通知。LynkOmni 会使用铃铛、电子邮件、标签页上的数字，并在页面打开时发出声音。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-sounds_choose",
+    "topic": "how_to",
+    "q": "选择您的声音",
+    "a": "LynkOmni 使用这台设备自己的声音。为每个分组选择声音，并按您的喜好修改。您的声音只保存在这台设备上。 LynkOmni 关闭时，浏览器会播放设备的标准声音。LynkOmni 打开时，会播放您自己的声音。",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-status_where",
     "topic": "how_to",
     "q": "如何知道某项服务出了问题？",
@@ -46890,6 +46974,20 @@
     "topic": "how_to",
     "q": "मैं किसी समस्या या असुरक्षित चीज़ की रिपोर्ट कैसे करूँ?",
     "a": "लिस्टिंग, दुकान, संदेश या प्रोफ़ाइल पर रिपोर्ट करें का उपयोग करें। आपकी रिपोर्ट को उसका अपना संदर्भ मिलता है और आप उसकी स्थिति देख सकते हैं। जिस व्यक्ति की रिपोर्ट हुई उसे कभी नहीं बताया जाता कि रिपोर्ट किसने की। अगर कोई अभी खतरे में है, तो पहले स्थानीय आपातकालीन सेवाओं से संपर्क करें।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-notify_none",
+    "topic": "how_to",
+    "q": "क्या सूचनाएँ इस डिवाइस तक पहुँचती हैं?",
+    "a": "कुछ नहीं आया? डिवाइस की सेटिंग में सूचनाएँ, फ़ोकस मोड और बैटरी बचत देखें। यह ब्राउज़र सूचनाएँ नहीं दिखा सकता। LynkOmni घंटी, ईमेल, टैब पर एक संख्या और पेज खुला रहने तक ध्वनि का उपयोग करता है।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-sounds_choose",
+    "topic": "how_to",
+    "q": "अपनी ध्वनियाँ चुनें",
+    "a": "LynkOmni इसी डिवाइस की ध्वनियाँ इस्तेमाल करता है। हर समूह के लिए ध्वनि चुनें और उसे मनचाहे ढंग से बदलें। आपकी ध्वनियाँ इसी डिवाइस पर रहती हैं। LynkOmni बंद होने पर ब्राउज़र डिवाइस की सामान्य ध्वनि बजाता है। LynkOmni खुला रहने पर आपकी अपनी ध्वनि बजती है।",
     "source": "catalog/help.v1.json"
    },
    {

@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Ingabe izaziso zifika kule divayisi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Akukho okufikile? Bheka izaziso, imodi yokugxila nokonga ibhethri kuzilungiselelo zedivayisi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Khetha imisindo yakho",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I-LynkOmni isebenzisa imisindo yale divayisi. Khetha umsindo weqembu ngalinye uwushintshe ngendlela othanda ngayo. Imisindo yakho ihlala kule divayisi."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Ngazi kanjani uma insizakalo inenkinga?",
    "acceptedAnswer": {
     "@type": "Answer",

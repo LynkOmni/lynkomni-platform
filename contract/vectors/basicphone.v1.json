@@ -82,6 +82,16 @@
     "Use Report on the listing, shop, message or profile. Your report gets its own reference and you can follow its status."
    ],
    [
+    "notify_none",
+    "Do notifications reach this device?",
+    "Nothing came? Look in the device's settings at notifications, focus mode and battery saving."
+   ],
+   [
+    "sounds_choose",
+    "Choose your sounds",
+    "LynkOmni uses this device's own sounds. Choose any sound for each group and change it as you like. Your sounds stay on this device."
+   ],
+   [
     "status_where",
     "How do I know if a service has a problem?",
     "Open status.lynkomni.com. It shows every service for your country and what still works."
@@ -3447,6 +3457,46 @@
       "bp_msg_line",
       {
        "n": 2,
+       "title": "Do notifications reach this device?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "Choose your sounds"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
        "title": "How do I know if a service has a problem?"
       }
      ],
@@ -3513,46 +3563,6 @@
     "action": null
    },
    {
-    "input": "9",
-    "screen": "articles",
-    "page": [
-     [
-      "bp_msg_line",
-      {
-       "n": 1,
-       "title": "How do I spot a fake job?"
-      }
-     ],
-     [
-      "bp_msg_line",
-      {
-       "n": 2,
-       "title": "How do I rent a home safely?"
-      }
-     ],
-     [
-      "ch_more",
-      {
-       "n": "9"
-      }
-     ],
-     [
-      "ch_back",
-      {
-       "n": 0
-      }
-     ],
-     [
-      "ch_main_menu",
-      {
-       "n": "00"
-      }
-     ]
-    ],
-    "ends": false,
-    "action": null
-   },
-   {
     "input": "3",
     "screen": "articles",
     "page": [
@@ -3560,14 +3570,14 @@
       "bp_msg_line",
       {
        "n": 1,
-       "title": "How do I spot a fake job?"
+       "title": "How do I reach a person?"
       }
      ],
      [
       "bp_msg_line",
       {
        "n": 2,
-       "title": "How do I rent a home safely?"
+       "title": "How do I meet a buyer or seller safely?"
       }
      ],
      [
@@ -3599,7 +3609,7 @@
      [
       "bp_msg_read",
       {
-       "title": "A real employer never asks you to pay to get a job."
+       "title": "Open a question here and choose Still stuck. What you asked and what you read go with you."
       }
      ],
      [

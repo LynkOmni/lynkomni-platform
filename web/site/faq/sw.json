@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Je, arifa zinafika kwenye kifaa hiki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hakuna kilichokuja? Angalia arifa, hali ya umakini na kuokoa betri katika mipangilio ya kifaa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Chagua sauti zako",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni hutumia sauti za kifaa hiki chenyewe. Chagua sauti kwa kila kundi na uibadilishe upendavyo. Sauti zako hubaki kwenye kifaa hiki."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Nitajuaje kama huduma ina tatizo?",
    "acceptedAnswer": {
     "@type": "Answer",

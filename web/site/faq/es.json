@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "¿Llegan las notificaciones a este dispositivo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "¿No llegó nada? Mire en los ajustes del dispositivo las notificaciones, el modo de concentración y el ahorro de batería."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Elegir tus sonidos",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni usa los sonidos de este dispositivo. Elige un sonido para cada grupo y cámbialo como quieras. Tus sonidos se quedan en este dispositivo."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "¿Cómo sé si un servicio tiene un problema?",
    "acceptedAnswer": {
     "@type": "Answer",
