@@ -1,0 +1,632 @@
+{
+ "version": 1,
+ "agreed": "Owner, 25 December 2026 (NOTICE): one controller decides everything that pops up, rings or asks, for every service and every function, inside and outside, online and offline, on every device and browser, always with the device's own sound, and never with a new cost for LynkOmni.",
+ "rule": "A service only reports a fact; core/notice.py (ts/src/notice.ts) decides who is told, where, when and in which shape. A pop-up that is not listed here is not drawn. One at a time, in the order below; nothing during a protected step except danger and security; at most one question a visit that the person did not start; No is as large as Yes; no advertising, no countdown, no guilt words, no tracking of who opened what.",
+ "order": [
+  "danger",
+  "security",
+  "call",
+  "waited",
+  "work",
+  "permission",
+  "update",
+  "install",
+  "tip"
+ ],
+ "order_note": "danger: someone or something real needs help now (LIVE ALERTS). security: the person's account or device. call: somebody is calling. waited: what the person waits for. work: the work in hand. permission, update, install, tip: LynkOmni asks for something.",
+ "let_through": [
+  "danger",
+  "security"
+ ],
+ "asks": [
+  "permission",
+  "update",
+  "install",
+  "tip"
+ ],
+ "protected": [
+  "payment",
+  "pin",
+  "cash_count",
+  "void",
+  "refund",
+  "signature",
+  "fiscal",
+  "ballot"
+ ],
+ "busy": {
+  "on_call": [
+   "danger",
+   "security"
+  ],
+  "filming": [
+   "danger",
+   "security"
+  ],
+  "typing": [
+   "danger",
+   "security",
+   "call",
+   "waited"
+  ],
+  "driving": [
+   "danger",
+   "security",
+   "call"
+  ],
+  "sharing_screen": [
+   "danger",
+   "security"
+  ]
+ },
+ "busy_note": "What may still show while the person is busy. The rest waits on the device and comes when they are free. While a screen is shared, what shows carries only its level and the service.",
+ "asking": {
+  "per_visit": 1,
+  "not_now_days": [
+   14,
+   60
+  ],
+  "never_after": 2,
+  "started_by_person_always": true
+ },
+ "dismiss": [
+  "button",
+  "back",
+  "escape"
+ ],
+ "shapes": {
+  "top_bar": "a line in the device's own top bar, outside LynkOmni",
+  "banner": "a line at the top inside LynkOmni",
+  "centre_card": "a card in the middle on anything wider than a phone",
+  "bottom_sheet": "a sheet from the bottom on a phone",
+  "small_note": "a short passing line, such as Saved with Undo",
+  "full_screen": "the whole screen: SOS and calls only",
+  "badge": "a count on the bell or the icon"
+ },
+ "full_screen_for": [
+  "danger",
+  "call"
+ ],
+ "popups": [
+  {
+   "id": "live_alert",
+   "family": "danger",
+   "shape": "banner",
+   "file": "ts/src/alertcard.ts",
+   "who": "staff on duty and the people an alert is for",
+   "often": "until somebody says what was done"
+  },
+  {
+   "id": "bell_banner",
+   "family": "work",
+   "shape": "banner",
+   "file": "ts/src/notify.ts",
+   "who": "the person the message is for",
+   "often": "once for each message; an important one until it is seen",
+   "note": "its family is the message's own (kinds below)"
+  },
+  {
+   "id": "bell_list",
+   "family": "work",
+   "shape": "bottom_sheet",
+   "file": "ts/src/notify.ts",
+   "asked": true,
+   "who": "the person",
+   "often": "when opened"
+  },
+  {
+   "id": "undo_note",
+   "family": "waited",
+   "shape": "small_note",
+   "file": "ts/src/shell.ts",
+   "who": "the person who did it",
+   "often": "once, for ten seconds"
+  },
+  {
+   "id": "account_sheets",
+   "family": "work",
+   "shape": "centre_card",
+   "file": "ts/src/shell.ts",
+   "asked": true,
+   "who": "the person",
+   "often": "when opened"
+  },
+  {
+   "id": "leaving_notice",
+   "family": "security",
+   "shape": "centre_card",
+   "file": "ts/src/outlink.ts",
+   "asked": true,
+   "who": "anyone who follows an outside link",
+   "often": "every time"
+  },
+  {
+   "id": "access_card",
+   "family": "permission",
+   "shape": "centre_card",
+   "file": "ts/src/permissions.ts",
+   "who": "the person on their own device; on a shared device the owner or a manager",
+   "often": "when a feature needs it"
+  },
+  {
+   "id": "leave_unsaved",
+   "family": "work",
+   "shape": "centre_card",
+   "file": "ts/src/history.ts",
+   "asked": true,
+   "who": "the person leaving unsaved work",
+   "often": "every time"
+  },
+  {
+   "id": "name_note",
+   "family": "tip",
+   "shape": "centre_card",
+   "file": "ts/src/names.ts",
+   "asked": true,
+   "who": "the person who points at a name",
+   "often": "when opened"
+  },
+  {
+   "id": "chat_sheets",
+   "family": "work",
+   "shape": "bottom_sheet",
+   "file": "ts/src/chatview.ts",
+   "asked": true,
+   "who": "the person in the conversation",
+   "often": "when opened"
+  },
+  {
+   "id": "hardware_sheet",
+   "family": "work",
+   "shape": "bottom_sheet",
+   "file": "ts/src/hardware.ts",
+   "asked": true,
+   "who": "staff at the device",
+   "often": "when opened"
+  },
+  {
+   "id": "device_sheets",
+   "family": "work",
+   "shape": "bottom_sheet",
+   "file": "ts/src/deviceshell.ts",
+   "asked": true,
+   "who": "staff at the device",
+   "often": "when opened"
+  },
+  {
+   "id": "app_menus",
+   "family": "work",
+   "shape": "bottom_sheet",
+   "file": "ts/src/appshell.ts",
+   "asked": true,
+   "who": "the person",
+   "often": "when opened"
+  },
+  {
+   "id": "kit_sheets",
+   "family": "work",
+   "shape": "bottom_sheet",
+   "file": "ts/src/emkit.ts",
+   "asked": true,
+   "who": "staff at the device",
+   "often": "when opened"
+  },
+  {
+   "id": "explain_screen",
+   "family": "tip",
+   "shape": "bottom_sheet",
+   "file": "ts/src/explain.ts",
+   "asked": true,
+   "who": "the person",
+   "often": "when opened"
+  },
+  {
+   "id": "learn_screen",
+   "family": "tip",
+   "shape": "bottom_sheet",
+   "file": "ts/src/learn.ts",
+   "asked": true,
+   "who": "the person",
+   "often": "when opened"
+  },
+  {
+   "id": "suggestion",
+   "family": "tip",
+   "shape": "banner",
+   "file": "ts/src/suggestview.ts",
+   "who": "the owner and managers",
+   "often": "catalog/suggest.v1.json caps",
+   "inline": true
+  },
+  {
+   "id": "feedback_sheet",
+   "family": "tip",
+   "shape": "bottom_sheet",
+   "file": "ts/src/ideasview.ts",
+   "asked": true,
+   "who": "the person",
+   "often": "when opened",
+   "inline": true
+  },
+  {
+   "id": "name_welcome",
+   "family": "tip",
+   "shape": "centre_card",
+   "file": "ts/src/names.ts",
+   "who": "the person, the first time a service opens",
+   "often": "once for each service",
+   "inline": true
+  },
+  {
+   "id": "install_card",
+   "family": "install",
+   "shape": "bottom_sheet",
+   "file": "ts/src/lite.ts",
+   "who": "a visitor or person who has come back",
+   "often": "after a second useful visit, then by the asking rule",
+   "build": "NOTICE step 4"
+  },
+  {
+   "id": "update_ready",
+   "family": "update",
+   "shape": "small_note",
+   "file": "ts/src/lite.ts",
+   "who": "the person",
+   "often": "once for each version",
+   "build": "NOTICE step 4"
+  },
+  {
+   "id": "privacy_card",
+   "family": "permission",
+   "shape": "bottom_sheet",
+   "file": "ts/src/storage.ts",
+   "who": "a visitor where the country's law asks for it, or if something optional is ever kept",
+   "often": "at most once a year",
+   "build": "NOTICE step 4"
+  }
+ ],
+ "screens": [
+  "account-site",
+  "gate-lane-booth",
+  "guard-patrol-phone",
+  "guard-gate-post",
+  "merchant-phone",
+  "motion-bridge",
+  "motion-crew-phone",
+  "motion-flight-ops",
+  "motion-shore-office",
+  "owner-web",
+  "rider-phone"
+ ],
+ "screens_note": "Screens that draw a sheet of their own, opened by the person, for that screen's own work. Each moves onto a shared part when its service is next touched; no new screen is added here.",
+ "levels": {
+  "note": "The makers' own levels (iPhone and Android), by what the message really is, never higher to get attention.",
+  "critical": {
+   "what": "rings through silent mode; needs Apple's approval",
+   "for": "sos"
+  },
+  "time_sensitive": {
+   "what": "may come through a focus mode",
+   "for": "danger, security and what is over in minutes"
+  },
+  "active": {
+   "what": "rings and lights the screen",
+   "for": "what someone waits for or must do"
+  },
+  "passive": {
+   "what": "is in the list, without a sound",
+   "for": "what can wait"
+  }
+ },
+ "sound_groups": {
+  "danger": "SOS and real-life alerts",
+  "security": "your account and devices",
+  "messages": "messages and calls",
+  "orders": "orders and bookings",
+  "money": "money",
+  "work": "work and shifts",
+  "reminders": "reminders",
+  "other": "everything else"
+ },
+ "areas": {
+  "security": {
+   "family": "security",
+   "sound": "security",
+   "sensitive": true
+  },
+  "account": {
+   "family": "security",
+   "sound": "other",
+   "sensitive": true
+  },
+  "safety": {
+   "family": "danger",
+   "sound": "danger",
+   "sensitive": true
+  },
+  "selling": {
+   "family": "work",
+   "sound": "money",
+   "sensitive": true
+  },
+  "money": {
+   "family": "waited",
+   "sound": "money",
+   "sensitive": true
+  },
+  "billing": {
+   "family": "waited",
+   "sound": "money",
+   "sensitive": true
+  },
+  "proof": {
+   "family": "waited",
+   "sound": "money",
+   "sensitive": true
+  },
+  "stock": {
+   "family": "work",
+   "sound": "work",
+   "sensitive": false
+  },
+  "devices": {
+   "family": "work",
+   "sound": "work",
+   "sensitive": false
+  },
+  "staff": {
+   "family": "work",
+   "sound": "work",
+   "sensitive": true
+  },
+  "assist": {
+   "family": "work",
+   "sound": "other",
+   "sensitive": true
+  },
+  "orders": {
+   "family": "waited",
+   "sound": "orders",
+   "sensitive": false
+  },
+  "agent": {
+   "family": "waited",
+   "sound": "money",
+   "sensitive": true
+  },
+  "office": {
+   "family": "work",
+   "sound": "work",
+   "sensitive": true
+  },
+  "support": {
+   "family": "waited",
+   "sound": "messages",
+   "sensitive": true
+  },
+  "storefront": {
+   "family": "work",
+   "sound": "orders",
+   "sensitive": false
+  },
+  "marketing": {
+   "family": "tip",
+   "sound": "other",
+   "sensitive": false
+  },
+  "movement": {
+   "family": "work",
+   "sound": "work",
+   "sensitive": true
+  },
+  "bookings": {
+   "family": "waited",
+   "sound": "orders",
+   "sensitive": false
+  },
+  "developers": {
+   "family": "work",
+   "sound": "work",
+   "sensitive": true
+  },
+  "people": {
+   "family": "waited",
+   "sound": "work",
+   "sensitive": false
+  },
+  "voting": {
+   "family": "waited",
+   "sound": "other",
+   "sensitive": true
+  },
+  "files": {
+   "family": "work",
+   "sound": "work",
+   "sensitive": true
+  },
+  "work": {
+   "family": "waited",
+   "sound": "work",
+   "sensitive": true
+  },
+  "projects": {
+   "family": "work",
+   "sound": "work",
+   "sensitive": false
+  },
+  "school": {
+   "family": "waited",
+   "sound": "other",
+   "sensitive": true
+  },
+  "home": {
+   "family": "waited",
+   "sound": "reminders",
+   "sensitive": false
+  },
+  "jobs": {
+   "family": "waited",
+   "sound": "other",
+   "sensitive": true
+  },
+  "betting": {
+   "family": "work",
+   "sound": "work",
+   "sensitive": true
+  },
+  "tracking": {
+   "family": "waited",
+   "sound": "orders",
+   "sensitive": false
+  },
+  "blog": {
+   "family": "tip",
+   "sound": "other",
+   "sensitive": false
+  },
+  "feedback": {
+   "family": "tip",
+   "sound": "other",
+   "sensitive": false
+  },
+  "customers": {
+   "family": "work",
+   "sound": "messages",
+   "sensitive": true
+  },
+  "checks": {
+   "family": "waited",
+   "sound": "other",
+   "sensitive": true
+  }
+ },
+ "sensitive_note": "Never shown in full on a locked screen, even when the person chose full: money, health, children, votes, staff matters, checks, the account and codes.",
+ "family_of": {
+  "fair_use_warning": "work"
+ },
+ "useful_min": {
+  "critical": null,
+  "high": 1440,
+  "normal": 4320,
+  "low": 1440
+ },
+ "useful_note": "How many minutes a message is still worth ringing for. After that it only waits in the bell. null: until somebody answers it.",
+ "short": {
+  "queue_your_turn": {
+   "min": 15,
+   "level": "time_sensitive"
+  },
+  "queue_next_section": {
+   "min": 15,
+   "level": "time_sensitive"
+  },
+  "queue_missed": {
+   "min": 60
+  },
+  "attend_visitor_arrived": {
+   "min": 60,
+   "level": "time_sensitive"
+  },
+  "attend_visitor_decision": {
+   "min": 60,
+   "level": "time_sensitive"
+  },
+  "attend_pin_sent": {
+   "min": 60
+  },
+  "staff_request": {
+   "min": 60,
+   "level": "time_sensitive"
+  },
+  "sale_failed": {
+   "min": 30
+  },
+  "agent_confirmed": {
+   "min": 60
+  },
+  "agent_failed": {
+   "min": 60
+  },
+  "bet_refused": {
+   "min": 60
+  },
+  "zone_alert": {
+   "min": 120
+  },
+  "fix_my_payment": {
+   "min": 1440
+  },
+  "urgent_broadcast": {
+   "min": 720,
+   "level": "time_sensitive"
+  },
+  "emulator_connect_asked": {
+   "min": 60
+  },
+  "emulator_screen_view": {
+   "min": 30
+  },
+  "tracking_needs_you": {
+   "min": 720
+  }
+ },
+ "actions": {
+  "note": "here: done from the top bar without opening LynkOmni, because it is harmless. unlock: opens LynkOmni after the fingerprint or PIN, shows what will change, then asks. open: opens the exact record. At most two buttons.",
+  "max": 2,
+  "here": [
+   "acknowledge",
+   "snooze",
+   "done",
+   "seen",
+   "undo",
+   "i_need_help"
+  ],
+  "unlock": [
+   "approve",
+   "deny",
+   "confirm",
+   "this_was_not_me",
+   "not_me",
+   "cancel_recovery",
+   "cancel_change",
+   "cancel_close",
+   "i_am_here",
+   "i_am_safe",
+   "recreate_pin",
+   "pay",
+   "pay_share",
+   "fix_payment",
+   "approve_wording",
+   "add_number",
+   "confirm_number",
+   "change_number"
+  ],
+  "by_kind": {
+   "booking_reminder": {
+    "confirm": "here"
+   }
+  }
+ },
+ "lock_screen": {
+  "modes": [
+   "none",
+   "neutral",
+   "full"
+  ],
+  "default": "neutral",
+  "danger": "level and service only",
+  "shared_device": "nothing personal"
+ },
+ "questions": [
+  "who_needs_it",
+  "who",
+  "shape",
+  "level_and_sound",
+  "locked_screen",
+  "actions",
+  "offline",
+  "access",
+  "taken_back"
+ ],
+ "questions_note": "The nine questions every message and every function answers (point 98). Nothing is a good answer, with its reason."
+}
