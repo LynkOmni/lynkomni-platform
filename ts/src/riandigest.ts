@@ -7,14 +7,14 @@ import { riJson, riMarks, riNamed, riNumbersIn, riOrdersIn, riOwnDecimal, riPass
 
 export interface RgPassage { n: number; page: number; text: string }
 export interface RgPoint { point: string; page: number; quote: string; passage: number }
-export interface RgJob { ok: true; state: "reading" | "done" | "stopped"; lang: string; /** Whether summaries in this language passed their test. */ own: boolean; decimal: string; passages: RgPassage[]; at: number; tried: number; points: RgPoint[]; dropped: number; left_out: number }
+export interface RgJob { ok: true; state: "reading" | "done" | "stopped"; lang: string; /** Whether summaries in this language passed their test. */ own: boolean; code: string; decimal: string; passages: RgPassage[]; at: number; tried: number; points: RgPoint[]; dropped: number; left_out: number }
 const RGD = RIAN_DIGEST, RG_CHUNK = RGD.part_passages;
 /** pages: the text of each page, or of each part where a file has no pages. Passages that try to give orders are left out. */
 export function rgStart(pages: readonly string[], langName: string, lang = "en"): RgJob | { ok: false; why: "empty" | "too_long" } {
   const ps: RgPassage[] = [], texts: string[] = []; let held = 0;
   pages.forEach((text, i) => { for (const p of riPassages([{ name: "", text }])) { texts.push(p.text); if (riOrdersIn(p.text)) held++; else ps.push({ n: ps.length + 1, page: i + 1, text: p.text }); } });
   if (ps.length > RIAN.crux.passages_max) return { ok: false, why: "too_long" }; if (!ps.length) return { ok: false, why: "empty" };
-  return { ok: true, state: "reading", lang: langName, own: (RGD.own_words_langs as readonly string[]).includes(lang), decimal: riOwnDecimal(texts), passages: ps, at: 0, tried: 0, points: [], dropped: 0, left_out: held };
+  return { ok: true, state: "reading", lang: langName, own: (RGD.own_words_langs as readonly string[]).includes(lang), code: lang, decimal: riOwnDecimal(texts), passages: ps, at: 0, tried: 0, points: [], dropped: 0, left_out: held };
 }
 const rgPart = (job: RgJob): RgPassage[] => job.passages.slice(job.at, job.at + RG_CHUNK);
 /** The next prompt, or null when the document is read or stopped. */
@@ -31,11 +31,16 @@ export function rgTake(job: RgJob, reply: string): RgJob {
   }
   job.at += RG_CHUNK; job.tried = 0; if (job.at >= job.passages.length) job.state = "done"; return job;
 }
+/** Whether a sentence holds clearly more small words (the, and, of) of another language than of its own. A language without a list is never judged. */
+export function rgOtherLanguage(text: string, lang: string): boolean {
+  const small = RGD.small_words as Readonly<Record<string, readonly string[]>>, said = riMarks(text).toLowerCase().match(/\p{L}+/gu) ?? [], count = (k: string): number => said.filter((w) => small[k]!.includes(w)).length;
+  return lang in small && Object.keys(small).some((k) => count(k) > count(lang) + 1);
+}
 function rgChecked(job: RgJob, part: readonly RgPassage[], x: Record<string, unknown>): RgPoint | null {
   if (typeof x.point !== "string" || typeof x.quote !== "string") return null; const point = riSpaces(x.point), q = riSpaces(x.quote).replace(/^[ .,;:\u2026"'\u201c\u201d\u2018\u2019]+|[ .,;:\u2026"'\u201c\u201d\u2018\u2019]+$/g, ""), long = (s: string): number => Array.from(s).length;
   const short = /[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]/.test(q) ? long(q) < 6 : q.split(" ").length < RGD.quote_words_min; if (!point || short || long(point) > RGD.point_chars || long(q) > RGD.quote_chars_max) return null;
   const p = riNamed(part, x.passage, (p) => riMarks(riSpaces(p.text)).includes(riMarks(q))); if (!p) return null; const stands = riNumbersIn(p.text, job.decimal); if (riNumbersIn(point, job.decimal).some((v) => !stands.some((s) => riSame(s, v)))) return null;
-  const whole = riSpaces(p.text), at = riMarks(whole).indexOf(riMarks(q)), said = riNumbersIn(point, job.decimal), keeps = job.own && riNumbersIn(q, job.decimal).every((v) => said.some((s) => riSame(s, v)));   // 12 months said as "two years" only misses a figure: then the document speaks for itself
+  const whole = riSpaces(p.text), at = riMarks(whole).indexOf(riMarks(q)), said = riNumbersIn(point, job.decimal), keeps = job.own && !rgOtherLanguage(point, job.code) && riNumbersIn(q, job.decimal).every((v) => said.some((s) => riSame(s, v)));   // 12 months said as "two years" only misses a figure: then the document speaks for itself
   return { point: keeps ? point : "", page: p.page, quote: whole.slice(at, at + q.length), passage: p.n };
 }
 export function rgStop(job: RgJob): RgJob { if (job.state === "reading") job.state = "stopped"; return job; }

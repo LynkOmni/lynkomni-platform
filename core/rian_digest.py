@@ -22,7 +22,7 @@ def start(pages, lang_name, lang="en"):
     decimal = rian.own_decimal(texts)
     if len(ps) > rian.D["passages_max"]:
         return {"ok": False, "why": "too_long"}
-    return {"ok": True, "state": "reading", "lang": lang_name, "own": lang in DIGEST["own_words_langs"], "decimal": decimal, "passages": ps, "at": 0, "tried": 0, "points": [], "dropped": 0, "left_out": held} if ps else {"ok": False, "why": "empty"}
+    return {"ok": True, "state": "reading", "lang": lang_name, "own": lang in DIGEST["own_words_langs"], "code": lang, "decimal": decimal, "passages": ps, "at": 0, "tried": 0, "points": [], "dropped": 0, "left_out": held} if ps else {"ok": False, "why": "empty"}
 
 
 def _part(job):
@@ -59,6 +59,14 @@ def take(job, reply):
     return job
 
 
+def other_language(text, lang):
+    """Whether a sentence holds clearly more small words (the, and, of) of another language than of its own. A language without a list is never judged."""
+    small = DIGEST["small_words"]
+    said = re.findall(r"[^\W\d_]+", rian._plain_marks(text).lower())
+    count = {k: sum(w in ws for w in said) for k, ws in small.items()}
+    return lang in small and any(n > count[lang] + 1 for n in count.values())
+
+
 def _checked(job, part, x):
     if not isinstance(x.get("point"), str) or not isinstance(x.get("quote"), str):
         return None
@@ -77,7 +85,7 @@ def _checked(job, part, x):
     whole = rian._SPACES.sub(" ", p["text"])
     at = rian._plain_marks(whole).index(rian._plain_marks(q))
     figures = rian.numbers_in(point, job["decimal"])
-    if not job["own"] or any(v not in figures for v in rian.numbers_in(q, job["decimal"])):
+    if not job["own"] or other_language(point, job["code"]) or any(v not in figures for v in rian.numbers_in(q, job["decimal"])):
         point = ""                                                           # 12 months said as "two years" holds no wrong figure, only a missing one: the document speaks for itself
     return {"point": point, "page": p["page"], "quote": whole[at:at + len(q)], "passage": p["n"]}
 
