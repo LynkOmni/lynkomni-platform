@@ -475,7 +475,7 @@ function main(): void {
     const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";
     if (el.dataset["photo"] === "hs" && el.files?.[0]) { void el.files[0].arrayBuffer().then((x) => { stays()?.photo(new Uint8Array(x), (y) => shaHex(sha256(y))); B.told = null; draw(); }); return; }
     if (f.startsWith("hs:")) { stays()?.input(f.slice(3), el.value); draw(); return; }
-    if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
+    if (a.startsWith("toggle:payway:")) { P.way = ways().find((x) => x.id === a.slice(14))?.id ?? ""; draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
     else if (f.startsWith("tp:")) { cabs()?.input(f.slice(3), el.value, el.checked); draw(); }
     else if (f.startsWith("cp:")) { cars()?.input(f.slice(3), el.value, el.checked); draw(); }
     else if (f.startsWith("lr:")) { rides()?.input(f.slice(3), el.value); draw(); }
