@@ -67,6 +67,7 @@
         "gate-control",
         "cctv-room",
         "cctv-phone",
+        "cctv-monitor",
         "cctv-recorder",
         "cctv-camera"
       ],
@@ -113,6 +114,7 @@
         "gate-control",
         "cctv-room",
         "cctv-phone",
+        "cctv-monitor",
         "cctv-recorder",
         "cctv-camera"
       ],
@@ -312,7 +314,8 @@
       "what": "LIVE ALERTS in the LynkCCTV control room: a panic button, smoke or somebody where nobody should be, when it comes and again at each call until somebody is on the way; never in the quiet duress view",
       "emulators": [
         "cctv-room",
-        "cctv-phone"
+        "cctv-phone",
+        "cctv-monitor"
       ],
       "switch": "Volume only (Device settings: low, medium or high); a safety alert always sounds",
       "controls": "manager",

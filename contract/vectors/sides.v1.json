@@ -959,6 +959,10 @@
    "side": "external"
   },
   {
+   "address": "/external/cctv/monitoring",
+   "side": "external"
+  },
+  {
    "address": "/business/emulators",
    "side": "internal"
   },
@@ -2446,6 +2450,10 @@
   },
   {
    "path": "/external/gate/desk",
+   "kind": "storefront_only"
+  },
+  {
+   "path": "/external/cctv/monitoring",
    "kind": "storefront_only"
   },
   {

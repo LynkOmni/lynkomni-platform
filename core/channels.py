@@ -373,6 +373,66 @@ def gate_step(state, text, ctx):
     return s, True, None
 
 
+# ---- LynkCCTV for an owner with a basic phone (CCTV UPDATE, blueprint 89): the alarms of the site, and open or closed. Going there takes one
+# key; opening the site and calling an alarm nothing need the PIN every time (a duress PIN looks the same and the action carries duress).
+# Closing the site only protects it more, so it needs none. No picture is ever sent to a basic phone.
+CAM_MENU = ("alarms", "open", "closed")
+
+
+def cam_start():
+    return {"screen": "menu", "want": "", "id": "", "off": 0}
+
+
+def cam_page(state, ctx):
+    """ctx: place, mode ("open" or "closed"), names (alarms, open, closed, go, nothing), alarms [(id, text)]."""
+    s, back = state["screen"], ("ch_back", {"n": 0})
+    if s == "menu": return [("cv_b_title", {"place": ctx["place"]}), ("cv_b_now", {"mode": ctx["names"][ctx["mode"]]})] + [("ch_s_choice", {"n": i + 1, "name": ctx["names"][k]}) for i, k in enumerate(CAM_MENU)] + [("ch_end", {"n": 0})]
+    if s == "alarms":
+        rows = ctx["alarms"]
+        if not rows: return [("ga_r_calm", {}), back]
+        return [("ch_s_choice", {"n": i + 1, "name": x[1]}) for i, x in enumerate(rows[state["off"]:state["off"] + PER_PAGE])] + ([("ch_more", {"n": MORE})] if len(rows) > state["off"] + PER_PAGE else []) + [back]
+    if s == "one":
+        now = [x[1] for x in ctx["alarms"] if x[0] == state["id"]]
+        return [("cv_b_alarm", {"text": now[0]}), ("ch_s_choice", {"n": 1, "name": ctx["names"]["go"]}), ("ch_s_choice", {"n": 2, "name": ctx["names"]["nothing"]}), back] if now else [("ga_r_calm", {}), back]
+    if s == "pin": return [("ppl_door_pin", {}), back]
+    if s in ("open", "closed"): return [("cv_b_now", {"mode": ctx["names"][s]})]
+    return [("ch_bye", {})]
+
+
+def cam_step(state, text, ctx):
+    """One reply. Returns (new state, ends, action or None). Actions: {"mode": "open" or "closed"}, {"go": alarm}, {"nothing": alarm}."""
+    s, t = dict(state), (text or "").strip()
+    scr = s["screen"]
+    if scr == "menu":
+        if t == "0": s["screen"] = "bye"; return s, True, None
+        want = CAM_MENU[int(t) - 1] if t in ("1", "2", "3") else ""
+        if want == "closed": s["screen"] = "closed"; return s, True, {"mode": "closed"}
+        if want: s.update(want=want, off=0, screen="pin" if want == "open" else "alarms")
+        return s, False, None
+    if scr == "pin":
+        if t == "0": return cam_start(), False, None
+        duress = ctx.get("pin_duress", lambda _t: False)(t)
+        if not duress and not ctx["pin_ok"](t): return cam_start(), False, None      # a wrong PIN changes nothing and goes back to the menu
+        s["screen"] = "open" if s["want"] == "open" else "bye"
+        return s, True, dict({"mode": "open"} if s["want"] == "open" else {"nothing": s["id"]}, **({"duress": True} if duress else {}))
+    if t == MAIN_MENU: return cam_start(), False, None
+    if scr == "alarms":
+        rows = ctx["alarms"]
+        if t == "0":
+            if s["off"]: s["off"] -= PER_PAGE; return s, False, None
+            return cam_start(), False, None
+        if t == MORE and len(rows) > s["off"] + PER_PAGE: s["off"] += PER_PAGE; return s, False, None
+        if t.isdigit() and 1 <= int(t) <= PER_PAGE and s["off"] + int(t) <= len(rows): s.update(id=rows[s["off"] + int(t) - 1][0], screen="one")
+        return s, False, None
+    if scr == "one":
+        if t == "0": s.update(screen="alarms", off=0); return s, False, None
+        if not any(x[0] == s["id"] for x in ctx["alarms"]): return s, False, None
+        if t == "1": s["screen"] = "bye"; return s, True, {"go": s["id"]}
+        if t == "2": s.update(want="nothing", screen="pin")
+        return s, False, None
+    return s, True, None
+
+
 # ---- LynkExchange for a person with a basic phone (EXCHANGE UPDATE, blueprint 65): today's rate, tell me when a rate is reached, my
 # alerts. No money is sent from this menu. A rate always shows its time and says when it is old; an alert is told once and waits in the
 # phone's own messages, so it costs nobody a text. A star is the point in a number, because a keypad has no other.

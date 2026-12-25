@@ -543,6 +543,7 @@
   "gate-control": "device",
   "cctv-room": "device",
   "cctv-phone": "device",
+  "cctv-monitor": "device",
   "cctv-recorder": "device",
   "cctv-camera": "device",
   "gate-sign": "device",

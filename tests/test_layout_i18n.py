@@ -482,6 +482,7 @@ DEVICES = {
     "gate-control": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "cctv-recorder": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "cctv-camera": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "cctv-monitor": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "cctv-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "cctv-room": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-lane-booth": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

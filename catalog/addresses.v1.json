@@ -506,6 +506,7 @@
   "/external/survey/panel",
   "/external/queue/public-page",
   "/external/gate/desk",
+  "/external/cctv/monitoring",
   "/business/emulators",
   "/pos/emulators",
   "/stock/emulators",
@@ -892,7 +893,8 @@
    "/external/support",
    "/external/survey/panel",
    "/external/queue/public-page",
-   "/external/gate/desk"
+   "/external/gate/desk",
+   "/external/cctv/monitoring"
   ],
   "shared": [
    "/stock",

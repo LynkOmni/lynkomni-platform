@@ -854,7 +854,8 @@
    "shown_in": [
     "cctv-room",
     "cctv-phone",
-    "cctv-wall"
+    "cctv-wall",
+    "cctv-monitor"
    ],
    "section": "9",
    "session": "M5"
@@ -881,7 +882,8 @@
    "shown_in": [
     "cctv-room",
     "cctv-phone",
-    "cctv-wall"
+    "cctv-wall",
+    "cctv-monitor"
    ],
    "section": "9",
    "session": "M5"

@@ -1776,6 +1776,34 @@
    "contract_since": 28
   },
   {
+   "id": "cctv.monitoring_desk",
+   "service": "lynkcctv",
+   "devices": [
+    "LynkPC"
+   ],
+   "built_in": "cctv-monitor",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
    "id": "cctv.recorder",
    "service": "lynkcctv",
    "devices": [

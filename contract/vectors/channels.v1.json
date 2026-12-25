@@ -7198,6 +7198,1661 @@
    ]
   ]
  },
+ "cctv": {
+  "ctx": {
+   "place": "Sample shop",
+   "mode": "closed",
+   "names": {
+    "alarms": "Alarms",
+    "open": "Open",
+    "closed": "Closed",
+    "go": "I am going there",
+    "nothing": "It was nothing"
+   },
+   "alarms": [
+    [
+     "a1",
+     "Alarm 1"
+    ],
+    [
+     "a2",
+     "Alarm 2"
+    ],
+    [
+     "a3",
+     "Alarm 3"
+    ],
+    [
+     "a4",
+     "Alarm 4"
+    ],
+    [
+     "a5",
+     "Alarm 5"
+    ],
+    [
+     "a6",
+     "Alarm 6"
+    ],
+    [
+     "a7",
+     "Alarm 7"
+    ],
+    [
+     "a8",
+     "Alarm 8"
+    ],
+    [
+     "a9",
+     "Alarm 9"
+    ],
+    [
+     "a10",
+     "Alarm 10"
+    ],
+    [
+     "a11",
+     "Alarm 11"
+    ]
+   ]
+  },
+  "sessions": [
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarm 1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Alarm 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Alarm 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Alarm 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Alarm 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Alarm 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Alarm 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Alarm 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "cv_b_alarm",
+       {
+        "text": "Alarm 1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "I am going there"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "It was nothing"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "go": "a1"
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarm 1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Alarm 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Alarm 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Alarm 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Alarm 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Alarm 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Alarm 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Alarm 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarm 9"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Alarm 10"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Alarm 11"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "cv_b_alarm",
+       {
+        "text": "Alarm 10"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "I am going there"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "It was nothing"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1234",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "nothing": "a10"
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarm 1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Alarm 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Alarm 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Alarm 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Alarm 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Alarm 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Alarm 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Alarm 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarm 9"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Alarm 10"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Alarm 11"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarm 1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Alarm 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Alarm 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Alarm 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Alarm 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Alarm 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Alarm 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Alarm 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9999",
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1234",
+     "page": [
+      [
+       "cv_b_now",
+       {
+        "mode": "Open"
+       }
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "mode": "open"
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "8642",
+     "page": [
+      [
+       "cv_b_now",
+       {
+        "mode": "Open"
+       }
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "mode": "open",
+      "duress": true
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "3",
+     "page": [
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "mode": "closed"
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarm 1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Alarm 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Alarm 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Alarm 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Alarm 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Alarm 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Alarm 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Alarm 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "cv_b_alarm",
+       {
+        "text": "Alarm 1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "I am going there"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "It was nothing"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "x",
+     "page": [
+      [
+       "cv_b_alarm",
+       {
+        "text": "Alarm 1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "I am going there"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "It was nothing"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarm 1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Alarm 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Alarm 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Alarm 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Alarm 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Alarm 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Alarm 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Alarm 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "7",
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarm 1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Alarm 2"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Alarm 3"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Alarm 4"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 5,
+        "name": "Alarm 5"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 6,
+        "name": "Alarm 6"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 7,
+        "name": "Alarm 7"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 8,
+        "name": "Alarm 8"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "cv_b_alarm",
+       {
+        "text": "Alarm 1"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "I am going there"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "It was nothing"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "8642",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "nothing": "a1",
+      "duress": true
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "cv_b_title",
+       {
+        "place": "Sample shop"
+       }
+      ],
+      [
+       "cv_b_now",
+       {
+        "mode": "Closed"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Alarms"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Open"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Closed"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ]
+  ],
+  "calm": [
+   [
+    "ga_r_calm",
+    {}
+   ],
+   [
+    "ch_back",
+    {
+     "n": 0
+    }
+   ]
+  ]
+ },
  "exchange": {
   "ctx": {
    "names": {

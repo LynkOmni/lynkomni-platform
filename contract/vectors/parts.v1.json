@@ -14523,6 +14523,17 @@
   },
   {
    "host": "app.lynkomni.com",
+   "path": "/external/cctv/monitoring",
+   "trail": [
+    "/external",
+    "/external/cctv",
+    "/external/cctv/monitoring"
+   ],
+   "up": "/external/cctv",
+   "siblings": []
+  },
+  {
+   "host": "app.lynkomni.com",
    "path": "/business/emulators",
    "trail": [
     "/",
