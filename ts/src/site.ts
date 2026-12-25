@@ -12,6 +12,7 @@
  * is rich but calm and stops under reduced motion and in Lite mode (ts/src/sitemotion.ts). Pages are plain strings (no DOM).
  */
 import { slotHtml, whyHtml } from "./ads.js";
+import { MESSAGES } from "./parts.generated.js";
 import { featureKeys, featureLabel, featureRowHtml, firstTier, planCompareHtml, resolveTiers, valueHtml, whatYouGetHtml, type TierFeatures } from "./plans.js";
 import { esc } from "./shell.js";
 import { planFinder, type PfData } from "./planfinder.js";
@@ -995,7 +996,7 @@ function trustHero(L: SiteLook, trail: [string, string][], title: string, lead: 
 }
 export function trustHtml(d: SiteData, L: SiteLook): string {
   const t = L.t;
-  const rows: [string, string][] = [[t("ws_tr_sec"), "/trust/security"], [t("ws_ct_vuln"), "/trust/disclosure"], [t("ws_ck_nav"), "/legal/cookies"], [nameById("safety") ?? "", "/safety"]];
+  const rows: [string, string][] = [[t("ws_tr_sec"), "/trust/security"], [t("nx_r_title"), "/trust/security#notifications"], [t("ws_ct_vuln"), "/trust/disclosure"], [t("ws_ck_nav"), "/legal/cookies"], [nameById("safety") ?? "", "/safety"]];
   const cards = menuOrder(rows.map(([label, path]) => ({ id: path, label, path })), L.lang).map((r) => `<li class="ws-panel ws-contact" data-label="${esc(r.label)}"><h2>${link(r.path, esc(r.label))}</h2></li>`).join("");
   return trustHero(L, [["/trust", t("ws_tr_nav")]], t("ws_tr_nav"), t("ws_profile_trust"))
     + reveal(`<ul class="ws-dlcards ws-trlist" data-order="alpha" data-find="off" data-menu="web:trust">${cards}</ul>${neverAsk(L)}`);
@@ -1004,7 +1005,12 @@ export function trustSecurityHtml(d: SiteData, L: SiteLook): string {
   const t = L.t;
   const items = [1, 2, 3, 4, 5, 6, 7].map((i) => `<li class="ws-panel">${esc(t(`ws_tr_s${i}`))}</li>`).join("");
   return trustHero(L, [["/trust", t("ws_tr_nav")], ["/trust/security", t("ws_tr_sec")]], t("ws_tr_how"), t("ws_profile_trust"))
-    + reveal(`<ul class="ws-dlcards ws-trlist" data-order="fixed" data-why="safety">${items}</ul><p class="ws-solopen">${esc(t("ws_tr_honest"))}</p><p>${link("/trust/disclosure", esc(t("ws_ct_vuln")), "ws-textlink")}</p>${neverAsk(L)}`);
+    + reveal(`<ul class="ws-dlcards ws-trlist" data-order="fixed" data-why="safety">${items}</ul><p class="ws-solopen">${esc(t("ws_tr_honest"))}</p><p>${link("/trust/disclosure", esc(t("ws_ct_vuln")), "ws-textlink")}</p>${neverAsk(L)}`) + noticeRulesHtml(L);
+}
+/** NOTICE's rules, open to everyone (owner 2026-12-25, point 141): how LynkOmni treats notifications, each one held by a test, and where to report one that pushed. */
+export function noticeRulesHtml(L: SiteLook): string {
+  const t = L.t, items = [t("nx_r_1"), t("nx_r_2"), t("nx_r_3"), t("nx_r_4", { n: MESSAGES.daily_cap }), t("nx_r_5"), t("nx_r_6"), t("nx_r_7"), t("nx_r_8"), t("nx_r_9"), t("nx_r_10")];
+  return reveal(`<section id="notifications" aria-labelledby="wsNoticeRules"><h2 id="wsNoticeRules" class="ws-wkh">${esc(t("nx_r_title"))}</h2><ul class="ws-dlcards ws-trlist" data-order="fixed" data-why="safety">${items.map((x) => `<li class="ws-panel">${esc(x)}</li>`).join("")}</ul><p>${link("/feedback", esc(t("nx_r_report")), "ws-textlink")}</p></section>`);
 }
 export function trustDisclosureHtml(d: SiteData, L: SiteLook): string {
   const t = L.t;

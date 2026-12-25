@@ -1014,6 +1014,49 @@
      "quantity": "whole",
      "received_on": "date"
     }
+   },
+   "on_call": {
+    "columns": [
+     "ref",
+     "team",
+     "staff_ref",
+     "starts_on",
+     "ends_on",
+     "step"
+    ],
+    "required": [
+     "ref",
+     "team",
+     "staff_ref",
+     "starts_on",
+     "ends_on"
+    ],
+    "ref": "ref",
+    "types": {
+     "starts_on": "date",
+     "ends_on": "date",
+     "step": "whole"
+    },
+    "known": {
+     "staff_ref": "staff"
+    }
+   },
+   "notice_rules": {
+    "columns": [
+     "ref",
+     "kind",
+     "team",
+     "after_minutes"
+    ],
+    "required": [
+     "ref",
+     "kind",
+     "team"
+    ],
+    "ref": "ref",
+    "types": {
+     "after_minutes": "whole"
+    }
    }
   },
   "date_formats": [
@@ -1022,7 +1065,7 @@
    "month_first"
   ],
   "max_rows": 100000,
-  "rule": "Charts, opening balances, customers, suppliers, open invoices and bills, and history come in from spreadsheets and other systems' export files. Every file gets a check report first: missing columns, empty required fields, amounts that are not whole minor units of the currency, dates that do not exist, the same reference twice, open items for people not in the file, and opening balances that do not balance. Nothing goes live while the report has an error. Names, emails and phone numbers go straight to the PII vault. Leaving is a full download of every record, at any time, in the same standard files. Voters for LynkVote (68.9, move in from another voting service) come in the same way: a voter's reference only once, and a weight, where the vote counts shares or seats, a whole number of at least 1. From section 4 (SERVICES UPDATE 67.15) Move in covers every service: products, stock levels, members and points, bookings and payees, each checked the same way (a reference only once, amounts in whole minor units, whole numbers, real dates, references to rows that exist). From build section 4B (SIX SERVICES UPDATE 69) LynkHR moves in staff and leave balances and LynkProj moves in projects and tasks, checked the same way; a staff member's name goes straight to the PII vault."
+  "rule": "Charts, opening balances, customers, suppliers, open invoices and bills, and history come in from spreadsheets and other systems' export files. Every file gets a check report first: missing columns, empty required fields, amounts that are not whole minor units of the currency, dates that do not exist, the same reference twice, open items for people not in the file, and opening balances that do not balance. Nothing goes live while the report has an error. Names, emails and phone numbers go straight to the PII vault. Leaving is a full download of every record, at any time, in the same standard files. Voters for LynkVote (68.9, move in from another voting service) come in the same way: a voter's reference only once, and a weight, where the vote counts shares or seats, a whole number of at least 1. From section 4 (SERVICES UPDATE 67.15) Move in covers every service: products, stock levels, members and points, bookings and payees, each checked the same way (a reference only once, amounts in whole minor units, whole numbers, real dates, references to rows that exist). From build section 4B (SIX SERVICES UPDATE 69) LynkHR moves in staff and leave balances and LynkProj moves in projects and tasks, checked the same way; a staff member's name goes straight to the PII vault. From NOTICE (owner 2026-12-25, point 139) rotas and rules come in from other notification and on-call tools: who is on call when and at which step, and which kind goes to which team; a kind LynkOmni does not know stays in the report as one to match by hand, and nothing rings until a person has approved the rules."
  },
  "family_area": {
   "lynkacc": "acc",

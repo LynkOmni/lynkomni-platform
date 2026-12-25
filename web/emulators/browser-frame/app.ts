@@ -19,7 +19,7 @@ import { afterWrong, numberChoices, numberMatch, numberShown, pinPad, KEY_TONE }
 import { alertSounds, loadPrefs, savePrefs } from "../../../ts/src/soundprefs.js";
 import { supportMail } from "../../../ts/src/supportmail.js";
 import { ringFor } from "../../../ts/src/soundplay.js";
-import { banner, bell, count, feelFor, mailPart, messagesList, priorityOf, textPart, whySheet } from "../../../ts/src/notify.js";
+import { banner, bell, count, feelFor, mailPart, messagesList, noticeTap, priorityOf, textPart, whySheet } from "../../../ts/src/notify.js";
 import { bannerNow } from "../../../ts/src/notice.js";
 import type { Line, Priority, Sent } from "../../../ts/src/notify.js";
 import { askBox, buildPack, confirmCard, decide, fixThis, lookup, receipt } from "../../../ts/src/assist.js";
@@ -374,6 +374,7 @@ function act(a: string): void {
       draw(); return;
     }
     case "ntf": {
+      if (noticeTap(`ntf:${v}`)) { draw(); return; }
       const [what = "", nid = "", extra = ""] = v.split(":");
       const l = lineOf(nid);
       if (what === "filter") { S.bellFilter = nid; draw(); return; }

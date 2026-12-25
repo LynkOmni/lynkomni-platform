@@ -2,6 +2,7 @@
  *  on you, what each business may send, which sound that was, a copy for somebody the person trusts, and Stop everything about this.
  *  Pure drawing: the page hands in its lines and settings. Words: nx_ in web/notice. */
 import { noticeFamily } from "./notice.js";
+import { NOTICE_OUT } from "./notice.generated.js";
 import type { Line } from "./notify.js";
 import type { T } from "./shell.js";
 
@@ -42,4 +43,17 @@ export function noiseCardHtml(kinds: readonly { name: string; n: number }[], rol
   const most = Math.max(...kinds.map((k) => k.n), 1);
   return nwCard(t("nx_t_noise"), `<p>${nwEsc(t("nx_t_noise_note"))}</p><ul class="nx-checks">${kinds.map((k) => `<li><span>${nwEsc(k.name)}</span><progress max="${most}" value="${k.n}" aria-label="${nwEsc(k.name)}"></progress><strong>${num(k.n)}</strong></li>`).join("")}</ul>
     ${roles.map((r) => `<p>${nwEsc(t("nx_f_limit", { role: r }))}</p>`).join("")}${silent.map((d) => `<p>${nwEsc(t("nx_t_silent_device", { device: d }))}</p>`).join("")}`);
+}
+/** How a notification looks before it goes out (point 137): the same words where they are read, cut where that place cuts them. The lengths are what each
+ *  place shows at least (catalog/notice.v1.json outside fits), so what fits here fits there. */
+export function previewHtml(from: string, text: string, t: T): string {
+  const place = (key: "bar" | "locked" | "computer" | "watch" | "basic", label: string): string => {
+    const most = NOTICE_OUT.outside.fits[key], all = [...text], cut = all.length > most;
+    return `<li class="nx-seen nx-on-${key}"><strong>${nwEsc(label)}</strong><div class="nx-paper"><span class="nx-from">${nwEsc(from)}</span><span dir="auto">${nwEsc(cut ? `${all.slice(0, most - 1).join("").trimEnd()}…` : text)}</span></div>${cut ? `<p class="nx-small" role="status">${nwEsc(t("nx_v_cut"))}</p>` : ""}</li>`;
+  };
+  return `<section class="nx-preview" aria-label="${nwEsc(t("nx_v_title"))}"><h3>${nwEsc(t("nx_v_title"))}</h3><ul>${place("bar", t("nx_v_bar"))}${place("locked", t("nx_v_lock"))}${place("computer", t("nx_v_computer"))}${place("watch", t("nx_v_watch"))}${place("basic", t("nx_v_basic"))}</ul></section>`;
+}
+/** Proof of sending for a notice the law asks for (point 140): the time, the way and the seal, never the words or the person. */
+export function proofCardHtml(rows: readonly { name: string; at: string; way: string; seal: string }[], t: T): string {
+  return nwCard(t("nx_x_proof"), `<p>${nwEsc(t("nx_x_note"))}</p><ul class="nx-checks">${rows.map((r) => `<li><span>${nwEsc(r.name)} · ${nwEsc(r.at)} · ${nwEsc(r.way)}</span><code dir="ltr">${nwEsc(r.seal.slice(0, 12))}</code></li>`).join("")}</ul>`);
 }

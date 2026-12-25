@@ -228,6 +228,11 @@ class MoveIn:
                       "starts_on": E.parse_date(get(r, "starts_on"), date_format), "total": E.parse_amount(get(r, "total"), dec) if str(get(r, "total")).strip() else None} for r in rows]
             Table(s.p.c.store.db, "movein_bookings").put(m, {"items": items})       # kept as moved-in bookings for LynkBooking's business side (section 8)
             return {"applied": len(items), "report": rep}
+        if kind in ("on_call", "notice_rules"):                       # from another notification or on-call tool (NOTICE, point 139)
+            whole = lambda v, d: int(str(v).strip()) if str(v).strip() else d
+            items = [{"ref": str(get(r, "ref")).strip(), "team": str(get(r, "team")).strip(), "staff": str(get(r, "staff_ref")).strip(), "from": E.parse_date(get(r, "starts_on"), date_format), "to": E.parse_date(get(r, "ends_on"), date_format), "step": whole(get(r, "step"), 1)} for r in rows] if kind == "on_call" else \
+                    [{"ref": str(get(r, "ref")).strip(), "kind": str(get(r, "kind")).strip(), "team": str(get(r, "team")).strip(), "after_s": 60 * whole(get(r, "after_minutes"), 0)} for r in rows]
+            return {"applied": len(items), "report": rep, **s.p.notice_care.move_in(m, kind, items, by)}
         return {"applied": 0, "report": rep}
 
     def catalog_pack(s, m):

@@ -95,6 +95,31 @@ class Care(unittest.TestCase):
                 self.c.add_quiet("ama", *bad)
 
 
+T0 = 1_800_000_000
+
+
+class LastPieces(Care):
+    def test_fewer_like_this_waits_in_the_bell_and_never_for_danger(self):
+        self.c.fewer("ama", "order_step"); r = self.c.notify("order_step", "ama", "e1", T0, business="b", contacts=("bell", "push")); self.assertEqual((r["rings"], r["channels"]), ("fewer", ["bell"]))
+        self.c.fewer("ama", "order_step", False); self.assertEqual(self.c.notify("order_step", "ama", "e2", T0, business="b", record="2", contacts=("bell", "push"))["rings"], "ring")
+        for k in ("protection_alert", "new_sign_in"): self.assertRaises(PermissionError, self.c.fewer, "ama", k)
+
+    def test_not_for_me_without_a_name_goes_to_who_hands_out_the_work(self):
+        r = self.c.notify("staff_request", "ben", "e", T0, business="b"); self.assertRaises(PermissionError, self.c.not_for_me, r["nid"], "ben")
+        self.c.lead = lambda b, p: "ama"; self.c.not_for_me(r["nid"], "ben", now=T0); self.assertEqual(self.c.n.lines[r["nid"]]["done_by"], "ama")
+
+    def test_a_proof_shows_any_later_change_and_carries_no_words_or_person(self):
+        for i in range(3): self.c.prove(self.c.notify("staff_request", "secret-ama", f"e{i}", T0 + i, business="b", record=str(i), facts={"n": f"Secret {i}"})["nid"])
+        self.assertIsNone(self.c.proofs_hold()); self.assertNotIn("ecret", str(self.c.proofs))
+        self.c.proofs[1]["at"] -= 3600; self.assertEqual(self.c.proofs_hold(), 1)
+
+    def test_rotas_and_rules_come_in_and_wait_for_another_person(self):
+        self.assertEqual(self.c.move_in("b", "on_call", [{"ref": "1", "team": "night", "staff": "ama", "from": "2026-12-25", "to": "2026-12-26", "step": 1}, {"ref": "2", "team": "night", "staff": "ben", "from": "2026-12-25", "to": "2026-12-26", "step": 2}], "boss")["to_match"], [])
+        self.assertEqual(self.c.on_call_now("b", "night", "2026-12-25"), []); self.assertRaises(PermissionError, self.c.approve_moved, "b", "on_call", "boss")
+        self.c.approve_moved("b", "on_call", "omar"); self.assertEqual([self.c.on_call_now("b", "night", d, s) for d, s in (("2026-12-26", 1), ("2026-12-26", 2), ("2026-12-27", 1))], [["ama"], ["ben"], []])
+        self.assertEqual(self.c.move_in("b", "notice_rules", [{"ref": "1", "kind": "device_health", "team": "it", "after_s": 0}, {"ref": "2", "kind": "disk full", "team": "it", "after_s": 0}], "boss")["to_match"], ["disk full"]); self.assertRaises(ValueError, self.c.approve_moved, "b", "notice_rules", "omar")
+
+
 class TheApi(unittest.TestCase):
     def test_a_business_app_tells_its_own_people_only_and_once(self):
         from tests.test_api_routes import Base

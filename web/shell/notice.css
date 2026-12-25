@@ -35,3 +35,13 @@
 .nx-qr { inline-size: 160px; max-inline-size: 100%; }
 .nx-field { display: grid; gap: 4px; font-weight: 600; }
 .nx-field input, .nx-field select { min-block-size: 48px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.3 var(--font-body); }
+.nx-preview { display: grid; gap: 10px; container-type: inline-size; }
+.nx-preview h3 { margin: 0; }
+.nx-preview ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; align-items: start; }
+@container (min-width: 560px) { .nx-preview ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.nx-seen { display: grid; gap: 6px; min-inline-size: 0; }
+.nx-seen > strong { font-weight: 600; }
+.nx-paper { display: grid; gap: 2px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); }
+.nx-paper > * { min-inline-size: 0; overflow-wrap: anywhere; }
+.nx-from { font-weight: 600; }
+.nx-on-watch .nx-paper { max-inline-size: 180px; }

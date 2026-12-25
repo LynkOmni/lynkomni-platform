@@ -44,7 +44,7 @@ import { applyLayout } from "../../../ts/src/turn.js";
 import type { Choice } from "../../../ts/src/interfaces.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { arrowNav, gestures } from "../../../ts/src/gestures.js";
-import { bell, messagesList, whySheet } from "../../../ts/src/notify.js";
+import { bell, messagesList, noticeTap, whySheet } from "../../../ts/src/notify.js";
 import { newSme, sentMeHtml, smeAct } from "../../../ts/src/sentme.js";
 import type { Line, Sent } from "../../../ts/src/notify.js";
 import { MESSAGES } from "../../../ts/src/parts.generated.js";
@@ -1187,6 +1187,7 @@ function act(a: string): void {
     }
     case "leave": draw(); return;                                                                    // the last owner cannot leave (note on the page)
     case "ntf": {
+      if (noticeTap(`ntf:${v}`)) { draw(); return; }
       const [what = "", nid = "", extra = ""] = v.split(":");
       const l = S.lines.find((x) => x.nid === nid);
       if (what === "filter") { S.bellFilter = nid; draw(); return; }

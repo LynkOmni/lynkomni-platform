@@ -397,7 +397,7 @@
    "place": "local_storage",
    "key": "lynkomni.notice.v1",
    "kind": "your_choice",
-   "owner": "ts/src/noticecards.ts",
+   "owner": "ts/src/noticeinstall.ts",
    "keep": "until_cleared",
    "max_bytes": 2048,
    "cleared": "clear_my_settings",

@@ -261,7 +261,7 @@
    "id": "install_card",
    "family": "install",
    "shape": "bottom_sheet",
-   "file": "ts/src/noticecards.ts",
+   "file": "ts/src/noticeinstall.ts",
    "who": "a visitor or person who has come back",
    "often": "after a second useful visit, then by the asking rule",
    "build": "NOTICE step 4"
@@ -662,7 +662,15 @@
    },
    "stale_min": 30,
    "over_min": 15
-  }
+  },
+  "fits": {
+   "bar": 110,
+   "locked": 170,
+   "computer": 140,
+   "watch": 60,
+   "basic": 160
+  },
+  "fits_note": "The fewest letters each place shows of a notification before it cuts it (LynkOmni's own planning lengths, on the smallest devices). A preview cuts at the same place, and the most important words come first."
  },
  "install": {
   "rule": "Offered after something worth it, never on the first page, never over what someone reads, never on a customer's or a shared device by itself, and nothing is locked to force it. The device decides which one fits, on the device only; the other one is always one tap away.",

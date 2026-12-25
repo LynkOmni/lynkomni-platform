@@ -218,7 +218,7 @@ class Platform(_Base):
         s.map_cloud = MapCloud(s)                             # LynkMap in the cloud and its automations (MAP, section 7B)
         register_map_7b(s.flow, s)
         from services.notice_care import NoticeCare
-        s.notice_care = NoticeCare(s.notifier, s.notify_settings)   # NOTICE for people, teams and guests: how much, quiet times, one cause
+        s.notice_care = NoticeCare(s.notifier, s.notify_settings, lead=lambda b, p: next((k.split("|", 1)[1] for want in ("manager", "owner") for k, r in sorted(s.shared.roles.items()) if k.startswith(f"{b}|") and r["role"] == want and k.split("|", 1)[1] != p), None))   # NOTICE for people, teams and guests: how much, quiet times, one cause
         from services.message_care import MessageCare, register as register_messages_13
         s.message_care = MessageCare(s)                       # what keeps messages arriving: one door, emails that come back, leaving the news, the providers' reports (71.7; section 13)
         register_messages_13(s.flow, s)

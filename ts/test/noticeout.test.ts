@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { previewHtml } from "../src/noticemore.js";
+import { banner, noticeTap, whySheet } from "../src/notify.js";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as O from "../src/noticeout.js";
@@ -38,4 +40,15 @@ test("a line moves on in place, stays small, never leaves LynkOmni and is taken 
   assert.throws(() => O.outsideOptions(O.outsideLine("order_step", "7"), { title: "", body: "" }, { address: "//elsewhere.example", at: 1 }));
   assert.equal(await O.showOutside(reg, O.outsideLine("order_step", "9", "locked", { shared: true }), { title: "x", body: "y" }, o), false, "a shared device shows nothing personal");
   assert.equal(await O.takeBackOutside(reg, ["r:7"]), 1); assert.equal(shown.size, 0);
+});
+
+test("a preview cuts where each place cuts and says so once for each", () => {
+  const w = (k: string): string => k, long = "x".repeat(150), h = previewHtml("Orders", long, w);
+  assert.equal(h.split('class="nx-seen').length - 1, 5); assert.equal(h.split("nx_v_cut").length - 1, 3);       // 150 letters: over 110, 140 and 60; under 160 and 170
+  assert.ok(!previewHtml("Orders", "Your order is ready", w).includes("nx_v_cut")); assert.ok(!previewHtml("<b>", "<img>", w).includes("<img>"));
+});
+test("fewer like this keeps a kind out of the banner; danger and security have no such button", () => {
+  const t = (k: string): string => k, i = (): string => "", l = { nid: "1", kind: "staff_request", title: "x", at: 1 };
+  assert.ok(banner(l, t, i)); assert.ok(noticeTap("ntf:fewer:staff_request")); assert.equal(banner(l, t, i), ""); assert.ok(whySheet(l, t, i).includes("nx_b_fewer_done")); noticeTap("ntf:fewer:staff_request"); assert.ok(banner(l, t, i));
+  for (const kind of ["protection_alert", "new_sign_in"]) assert.ok(!whySheet({ ...l, kind }, t, i).includes("nx_b_"));
 });

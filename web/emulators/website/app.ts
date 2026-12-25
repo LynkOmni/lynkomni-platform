@@ -20,7 +20,7 @@ import { LANGUAGE_FOLDERS, SITE_ORIGIN, addressIn, deviceHere, docsFrameHtml, li
 import type { SiteReal, DemoDevice, SiteData, SiteDevice, SiteLook } from "../../../ts/src/site.js";
 import { DemoVote } from "../../../ts/src/votedemo.js";
 import { LiveBlog } from "../../../ts/src/bloglive.js";
-import { NoticeHost, installCardHtml, installedHtml, switchCardHtml } from "../../../ts/src/noticecards.js";
+import type { InstallHost, installCardHtml as installCardT, installedHtml as installedT, switchCardHtml as switchCardT } from "../../../ts/src/noticeinstall.js";
 import { qrSvg } from "../../../ts/src/qr.js";
 import { LiteApp, PathWindow, deviceFacts, languageReady, lightMode, liteChoice, liteFiles } from "../../../ts/src/lite.js";
 import type { LiteChoice } from "../../../ts/src/lite.js";
@@ -51,8 +51,14 @@ const TPLS = new TemplateDesk(), tplHere = (): TplKind => (DATA.site.templates ?
 const SET = { open: false, choice: "auto" as LiteChoice, facts: deviceFacts(), missing: "" }, KEPT = "lynkomni.site.v1";
 const APP = new LiteApp(() => redraw());
 /** NOTICE: installing LynkOmni, or LynkOmni Lite where the device is weak; the steps are those of the browser it is opened in. */
-const NOTE = new NoticeHost({ redraw: () => redraw(), install: () => APP.install() });
-const installCard = (): string => { const weak = light().on && light().why !== "choice", to = NOTE.dayWas(weak, light().on ? "lite" : "full"); if (to && !(NOTE.c.said["install_card"] ?? []).length) return switchCardHtml(to, t); if (APP.installed) return installedHtml(t); const o = NOTE.installNow(light().on && light().why !== "choice" ? light().why : null, APP.canInstall, { opened: true }); return o ? installCardHtml(NOTE, o, t, { qr: o.way === "qr" ? qrSvg("https://lynkomni.com/download", t("nx_i_qr"), esc) : "" }) : ""; };
+const NOTE = madeLater(() => new (late<typeof InstallHost>("InstallHost"))({ redraw: () => redraw(), install: () => APP.install() })); let noteAsked = false;
+const installCard = (): string => {
+  if (!lateReady()) { if (!noteAsked) { noteAsked = true; whenLate(() => redraw()); wantLate(); } return ""; }                    // this page alone asks for the later part; its other cards are there already
+  const why = light().on && light().why !== "choice" ? light().why : null, to = NOTE.dayWas(why !== null, light().on ? "lite" : "full");
+  if (to && !(NOTE.c.said["install_card"] ?? []).length) return late<typeof switchCardT>("switchCardHtml")(to, t);
+  if (APP.installed) return late<typeof installedT>("installedHtml")(t);
+  const o = NOTE.installNow(why, APP.canInstall, { opened: true }); return o ? late<typeof installCardT>("installCardHtml")(NOTE, o, t, { qr: o.way === "qr" ? qrSvg("https://lynkomni.com/download", t("nx_i_qr"), esc) : "" }) : "";
+};
 const PRACTICE = new DemoVote();                                            // the demo vote: worked out on this device, never kept or sent
 const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
 /** The full-screen copy of this page (web/emulators/dist/full/lynkomni-website.html, written by web/build.mjs): the website fills the browser it is opened in,
@@ -207,7 +213,7 @@ function bar(): void {
 }
 function act(a: string): void {
   if (a === "nc:switch:lite" || a === "nc:switch:full") { NOTE.desk.notNow("install_card"); act(`site:lite:${a.endsWith("lite") ? "on" : "off"}`); return; }
-  if (NOTE.act(a, t)) return;                                     // the install card (NOTICE)
+  if (a.startsWith("nc:") && lateReady()) { NOTE.actInstall(a.split(":")[1] ?? ""); return; }                                     // the install card (NOTICE)
   const [k = "", v = "", x = ""] = a.split(":");
   if (k === "bl") { if (blogAct(blogPage(), S.path, a)) { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
   if (k === "fk") { IH.act(a, Date.now()); if ((v === "suggest" || v === "rate") && x) FB.service = x; if (S.path !== "/feedback" && IH.mode) { go("/feedback"); return; } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; return; }

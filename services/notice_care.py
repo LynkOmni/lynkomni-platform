@@ -2,6 +2,8 @@
 Rules only in catalog/notice.v1.json and core/notice.py; every message still goes through services/messages.py. This keeps no words of
 a message, no place and no reason a person gave: only settings, references and counts. Nothing here costs LynkOmni anything new: all
 of it uses the bell, push and email that are there."""
+import hashlib
+import json
 import time
 
 from core import notice as N
@@ -21,16 +23,18 @@ def _clock(now, country):
 
 
 class NoticeCare:
-    def __init__(self, notifier, settings, on_shift=None, on_call=None, emit=None):
-        """on_shift(person) and on_call(person): LynkAttend's and the rota's answers, None when the person has no shifts."""
+    def __init__(self, notifier, settings, on_shift=None, on_call=None, emit=None, lead=None):
+        """on_shift(person) and on_call(person): LynkAttend's and the rota's answers, None when the person has no shifts.
+        lead(business, person): who hands out the work of that person, or None."""
         self.n, self.st = notifier, settings
         self.on_shift, self.on_call = on_shift or (lambda p: None), on_call or (lambda p: False)
         self.emit = emit or (lambda who, type_, payload: None)
         self.mine, self.held, self.guests, self.rung, self.must, self.drills, self.waits = {}, {}, {}, [], {}, [], {}
+        self.lead, self.proofs, self.moved = lead or (lambda b, p: None), [], {}
 
     # ---- one person
     def of(self, person):
-        return self.mine.setdefault(person, {"how_much": "everything", "quiet": [], "discreet": False, "simple": False, "copies": {}, "later": []})
+        return self.mine.setdefault(person, {"how_much": "everything", "quiet": [], "discreet": False, "simple": False, "copies": {}, "later": [], "fewer": set()})
 
     def set_how_much(self, person, choice):
         if choice not in PERSON["how_much"]:
@@ -47,6 +51,12 @@ class NoticeCare:
 
     def remove_quiet(self, person, i):
         self.of(person)["quiet"].pop(i)
+
+    def fewer(self, person, kind, on=True):
+        """Fewer like this (point 41): this kind waits in the bell and rings nowhere, until the person takes it back. Never danger or security."""
+        if not N.KINDS[kind]["can_turn_off"] or N.family(kind) in ("danger", "security"):
+            raise PermissionError(f"{kind} always reaches the person")
+        (self.of(person)["fewer"].add if on else self.of(person)["fewer"].discard)(kind)
 
     def set_discreet(self, person, on):
         self.of(person)["discreet"] = bool(on)
@@ -98,7 +108,7 @@ class NoticeCare:
         """The one door for a message to a person: their choices, then the engine, then the copy of a danger message."""
         st = self.st.prefs(person, now)
         st["muted_records"] = self.st.of(person).get("muted_records", set())
-        why = self.rings(person, kind, *_clock(now, kw.get("country")))
+        why = "fewer" if kind in self.of(person)["fewer"] else self.rings(person, kind, *_clock(now, kw.get("country")))
         if why != "ring" and N.KINDS[kind]["can_turn_off"]:
             kw["contacts"] = ("bell",)
         res = self.n.notify(kind, person, event_id, now, prefs=st, **kw)
@@ -136,9 +146,12 @@ class NoticeCare:
             out += [self.notify(k, p, e, now, **kw) for k, p, e, kw in self.held.pop(at)]
         return out
 
-    def not_for_me(self, nid, by, to, now):
+    def not_for_me(self, nid, by, to=None, now=0):
         """One tap sends it to the right person; the rule that chose wrongly goes to the owner as a suggestion, never changed by itself."""
         l = self.n.lines[nid]
+        to = to or self.lead(l["business"], by)                       # one tap without a name: to who hands out the work
+        if to is None:
+            raise PermissionError("nobody to pass it to: choose a person")
         if l["person"] != by or to == by:
             raise PermissionError("only your own, and to somebody else")
         if not l["business"]:
@@ -200,6 +213,45 @@ class NoticeCare:
         d = {"chain": chain, "at": now, "practice": True, "answered_at_step": None if first is None else first + 1, "seconds": None if first is None else answers[first]["seconds"], "steps": len(answers)}
         self.drills.append(d)
         return d
+
+    # ---- proof of sending, for notices the law asks for (point 140)
+    def prove(self, nid):
+        """Seals what is known of one message: when, which ways, its state and the fingerprint of what it was about. Never its words, and the
+        person only as a fingerprint. Each seal holds the one before it, so a later change shows."""
+        l = self.n.lines[nid]
+        f = lambda x: hashlib.sha256(x.encode()).hexdigest()
+        row = {"nid": nid, "business": l["business"], "kind": l["kind"], "person": f(f"{nid}|{l['person']}"), "at": l["updated"], "ways": sorted(l["channels"]),
+               "about": f(json.dumps(l["facts"] or {}, sort_keys=True, default=str)), "before": self.proofs[-1]["seal"] if self.proofs else ""}
+        self.proofs.append({**row, "seal": f(json.dumps(row, sort_keys=True))})
+        return self.proofs[-1]
+
+    def proofs_hold(self):
+        """The number of the first proof that was changed afterwards, or None when all of them hold."""
+        before = ""
+        for i, p in enumerate(self.proofs):
+            row = {k: v for k, v in p.items() if k != "seal"}
+            if row["before"] != before or hashlib.sha256(json.dumps(row, sort_keys=True).encode()).hexdigest() != p["seal"]:
+                return i
+            before = p["seal"]
+        return None
+
+    # ---- moving in from another tool (point 139)
+    def move_in(self, business, kind, items, by):
+        """Rotas and rules wait here until a person approves them. A kind LynkOmni does not know is named, never guessed."""
+        self.moved.setdefault(business, {})[kind] = {"items": items, "by": by, "approved": None}
+        return {"waits": True, "to_match": sorted({i["kind"] for i in items if i["kind"] not in N.KINDS}) if kind == "notice_rules" else []}
+
+    def approve_moved(self, business, kind, by):
+        m = self.moved[business][kind]
+        if by == m["by"]:
+            raise PermissionError("somebody other than who brought it in approves it")
+        if kind == "notice_rules" and any(i["kind"] not in N.KINDS for i in m["items"]):
+            raise ValueError("some kinds still have to be matched")
+        m["approved"] = by
+
+    def on_call_now(self, business, team, day, step=1):
+        m = self.moved.get(business, {}).get("on_call")
+        return [i["staff"] for i in m["items"] if i["team"] == team and i["step"] == step and i["from"] <= day <= i["to"]] if m and m["approved"] else []
 
     def drill_due(self, chain, now):
         last = max((d["at"] for d in self.drills if d["chain"] == chain), default=None)

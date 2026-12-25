@@ -8,7 +8,7 @@ import { lnAct, lnClear, lnHtml, lnLesson, lnPoint, lnShow } from "./learn.js";
 import type { LnLesson } from "./learn.js";
 import type { ExLine } from "./explain.js";
 import * as SH from "./shell.js";
-import { bell, count, badge, whySheet } from "./notify.js";
+import { bell, count, badge, noticeTap, whySheet } from "./notify.js";
 import type { Line } from "./notify.js";
 import { askBox, lookup } from "./assist.js";
 import type { Entry as KEntry } from "./assist.js";
@@ -203,6 +203,7 @@ export class DeviceShell {
     if (k === "ntf") {                                    // the bell's own controls; acting on a line is the device's (run)
       const [what = "", nid = ""] = v.split(":");
       if (what === "filter") { this.filter = nid; this.h.redraw(); return true; }
+      if (noticeTap(`ntf:${v}`)) { this.h.redraw(); return true; }
       if (what === "why") { this.whyNid = nid; this.panel = "why"; this.h.redraw(); return true; }
       if (this.panel === "bell" && (what === "open" || what === "act")) this.panel = "";
       this.h.run(a); this.h.redraw(); return true;
