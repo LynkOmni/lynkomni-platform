@@ -3,6 +3,8 @@
  *  is worked out from it. Two devices that joined the same entries always show the same record.
  *  A named person decides: the engine warns, chases and lists, and never diagnoses, prescribes or signs. Medicine lists, critical limits and
  *  danger signs are handed in by the licensed partner, the laboratory lead and the clinical lead. Whole numbers only; times are minutes. */
+import { alertMay, alertState } from "./alerts.js";
+import type { AlertDo, AlertState, AlertStep } from "./alerts.js";
 import { HEALTH_REG } from "./health.generated.js";
 
 export type MedRole = keyof typeof HEALTH_REG.roles;
@@ -49,7 +51,7 @@ export class MedLog {
 }
 
 export interface MedBatch { batch: string; item: string; expiry: number; left: number; hold: string | null }
-export interface MedOrder { id: string; p: string; test: string; by: string; at: number; result: number | null; critical: boolean; released: number | null; confirmed: { by: string; at: number } | null }
+export interface MedOrder { id: string; p: string; test: string; by: string; at: number; result: number | null; critical: boolean; released: number | null; confirmed: { by: string; at: number } | null; steps: AlertStep[] }
 export interface MedRx { id: string; p: string; item: string; qty: number; by: string; at: number; warned: string[]; reason: string | null; how: string | null; given: { batch: string; qty: number; at: number; by: string; second: string | null }[]; days: number | null; left: number; asked: { id: string; by: string; why: string; at: number } | null; stopped: string | null; ready: number | null; door: number | null; handed: number | null }
 export interface MedOptions { list?: MedList; limits?: MedLimits; danger?: (signs: Record<string, number>) => MedColour | null }
 
@@ -172,22 +174,32 @@ export class LiveMed {
   orders(p?: string): MedOrder[] {
     const m = new Map<string, MedOrder>();
     for (const o of p === undefined ? this.log.all() : this.of(p)) {
-      if (o.kind === "order") m.set(o.id, { id: o.id, p: o.p, test: mcS(o.d.test), by: o.by, at: o.at, result: null, critical: false, released: null, confirmed: null });
+      if (o.kind === "order") m.set(o.id, { id: o.id, p: o.p, test: mcS(o.d.test), by: o.by, at: o.at, result: null, critical: false, released: null, confirmed: null, steps: [] });
       const x = m.get(mcS(o.d.order)); if (!x) continue;
-      if (o.kind === "result") { x.result = mcN(o.d.value); x.critical = o.d.critical === true; x.released = o.at; x.confirmed = null; }
-      if (o.kind === "confirmed" && !x.confirmed) x.confirmed = { by: o.by, at: o.at };
+      if (o.kind === "result") { x.result = mcN(o.d.value); x.critical = o.d.critical === true; x.released = o.at; x.confirmed = null; x.steps = [{ t: o.at, by: o.by, what: "raised" }]; }
+      if (o.kind === "confirmed") { x.confirmed ??= { by: o.by, at: o.at }; x.steps.push({ t: o.at, by: o.by, what: "seen" }); }
+      if (o.kind === "answered") x.steps.push({ t: o.at, by: o.by, what: o.d.what as AlertDo, ...(o.d.to ? { to: mcS(o.d.to) } : {}), ...(o.d.text ? { text: mcS(o.d.text) } : {}) });
     }
     return [...m.values()];
   }
+  /** Every dangerous result that nobody has finished, by the shared rules of LIVE ALERTS (ts/src/alerts.ts): looking at it never closes
+   *  it, taking it stops the calls, silence starts them again, and it is done only with a note of what was done. */
+  dangerous(ladder: readonly string[], wait: number = HEALTH_REG.chase.again_minutes): { order: string; p: string; st: AlertState }[] {
+    const c = HEALTH_REG.chase, rule = { step: Math.max(1, Math.min(wait, c.again_minutes)), each: c.move_up_after_calls, round: false, quiet: c.quiet_minutes };
+    return this.orders().filter((o) => o.critical && o.released !== null).map((o) => ({ order: o.id, p: o.p, st: alertState(rule, o.steps, ladder, this.now()) })).filter((x) => x.st.state !== "done");
+  }
+  /** I'm going, I need help, pass, accept, a note, or done: written down like everything else. */
+  answer(by: string, order: string, what: AlertDo, o: { to?: string; text?: string } = {}): MedR {
+    if (!this.can(by, "confirm")) return mcNo("role");
+    const x = this.dangerous([]).find((y) => y.order === order); if (!x) return mcNo("no_result");
+    if (what === "pass" && !this.can(o.to ?? "", "confirm")) return mcNo("no_person");
+    const why = alertMay(what, x.st, by, o); if (why) return mcNo(why);
+    this.put(by, x.p, "answered", { order, what, ...(o.to ? { to: o.to } : {}), ...(o.text?.trim() ? { text: o.text.trim() } : {}) });
+    return { ok: true };
+  }
   /** Who must be called now for a critical result: at once, again after each wait, and one step up after the set number of calls. */
-  chase(ladder: readonly string[], wait: number = HEALTH_REG.chase.again_minutes): { order: string; p: string; call: string; calls: number; waited: number }[] {
-    const w = Math.max(1, Math.min(wait, HEALTH_REG.chase.again_minutes)), out: { order: string; p: string; call: string; calls: number; waited: number }[] = [];
-    for (const o of this.orders()) {
-      if (!o.critical || o.confirmed || o.released === null) continue;
-      const waited = this.now() - o.released, calls = Math.floor(waited / w) + 1;
-      out.push({ order: o.id, p: o.p, call: ladder[Math.min(ladder.length - 1, Math.floor((calls - 1) / HEALTH_REG.chase.move_up_after_calls))]!, calls, waited });
-    }
-    return out;
+  chase(ladder: readonly string[], wait?: number): { order: string; p: string; call: string; calls: number; waited: number }[] {
+    return this.dangerous(ladder, wait).filter((x) => x.st.state === "open").map((x) => ({ order: x.order, p: x.p, call: x.st.call[0]!, calls: x.st.calls, waited: x.st.waited }));
   }
   refer(by: string, p: string, to: string): MedR<{ id: string }> { if (!this.can(by, "refer")) return mcNo("role"); return { ok: true, id: this.put(by, p, "referral", { to }).id }; }
   closeReferral(by: string, id: string, how: string): MedR { if (!this.can(by, "refer")) return mcNo("role"); const o = this.log.all().find((x) => x.id === id && x.kind === "referral"); if (!o || !how.trim()) return mcNo("unknown"); this.put(by, o.p, "referral_closed", { id, how }); return { ok: true }; }
@@ -195,7 +207,7 @@ export class LiveMed {
   open(): { kind: "test" | "referral"; id: string; p: string; owner: string; at: number }[] {
     const done = new Set(this.kinds("referral_closed").map((o) => mcS(o.d.id))), gone = (id: string) => this.who(id) === null;
     const lead = this.staff.find((s) => s.role === "clinical_lead" && !gone(s.id))?.id ?? "owner";
-    return [...this.orders().filter((o) => !o.confirmed).map((o) => ({ kind: "test" as const, id: o.id, p: o.p, owner: gone(o.by) ? lead : o.by, at: o.at })),
+    return [...this.orders().filter((o) => !o.confirmed || (o.critical && !o.steps.some((x) => x.what === "done"))).map((o) => ({ kind: "test" as const, id: o.id, p: o.p, owner: gone(o.by) ? lead : o.by, at: o.at })),
       ...this.kinds("referral").filter((o) => !done.has(o.id)).map((o) => ({ kind: "referral" as const, id: o.id, p: o.p, owner: gone(o.by) ? lead : o.by, at: o.at }))].sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
   }
 

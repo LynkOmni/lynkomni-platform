@@ -1,7 +1,9 @@
 /** The ward (MED, section 121.12, task MED-13 on the screen): beds that are free, taken, to clean or closed; the medicine round with the
- *  wristband read before every dose; signs that are due; danger that calls until somebody has looked; a shift that ends only when the next
+ *  wristband read before every dose; signs that are due; danger that calls until somebody goes, and stays until it is done; a shift that ends only when the next
  *  nurse has taken over; and leaving with everything ready. Rules in catalog/health.v1.json "ward"; the times are the clinical lead's own and
  *  handed in. It writes through LiveMed, and a planned medicine is an ordinary prescription, so the pharmacy sees it and stops it the same way. */
+import { alertMay, alertState } from "./alerts.js";
+import type { AlertDo, AlertState, AlertStep } from "./alerts.js";
 import { HEALTH_REG } from "./health.generated.js";
 import type { LiveMed, MedColour, MedOp, MedR, MedRx } from "./medcare.js";
 
@@ -97,11 +99,35 @@ export class LiveWard {
   watch(by: string, p: string, every: number): MedR { if (!this.M.can(by, "ward")) return wdNo("role"); if (!this.stay(p)) return wdNo("no_bed"); if (!Number.isSafeInteger(every) || every < 5 || every > WDAY) return wdNo("whole_number"); this.M.put(by, p, "ward_watch", { every }); return { ok: true }; }
   /** When the next signs are due; counted from the last ones, or from when the watch was asked for. */
   signsDue(p: string): { due: number; late: boolean; every: number } | null { const s = this.stay(p), w = this.M.of(p, "ward_watch").filter((o) => s && o.at >= s.at).at(-1); if (!s || !w) return null; const every = Number(w.d.every), last = this.M.of(p, "signs").filter((o) => o.at >= s.at).at(-1), due = last ? last.at + every : w.at; return { due, late: this.M.clock() > due, every }; }
-  /** Red or orange signs call at once, again, and one step up, until somebody has gone to look. */
+  /** Patients whose red or orange signs nobody has finished with, by the shared rules of LIVE ALERTS (ts/src/alerts.ts): looking never
+   *  closes it, nor do calmer signs; taking it stops the calls, silence starts them again, and it is done only with what was done. */
+  danger(ladder: readonly string[]): { p: string; bed: string; colour: MedColour; st: AlertState }[] {
+    const c = HEALTH_REG.chase, rule = { step: c.again_minutes, each: c.move_up_after_calls, round: false, quiet: c.quiet_minutes }, out: { p: string; bed: string; colour: MedColour; st: AlertState }[] = [];
+    for (const { bed, p } of this.beds()) {
+      if (!p) continue;
+      const from = this.stay(p)!.at; let steps: AlertStep[] = [], colour: MedColour = "red";
+      for (const o of this.M.of(p)) {
+        if (o.at < from) continue;
+        if (o.kind === "signs" && (o.d.colour === "red" || o.d.colour === "orange")) { steps.push({ t: o.at, by: o.by, what: "raised" }); colour = o.d.colour; }
+        else if (steps.length && o.kind === "ward_looked") steps.push({ t: o.at, by: o.by, what: "seen" });
+        else if (steps.length && o.kind === "ward_answered") { if (o.d.what === "done") steps = []; else steps.push({ t: o.at, by: o.by, what: o.d.what as AlertDo, ...(o.d.to ? { to: String(o.d.to) } : {}) }); }
+      }
+      if (steps.length) out.push({ p, bed, colour, st: alertState(rule, steps, ladder, this.M.clock()) });
+    }
+    return out.sort((a, b) => Number(b.colour === "red") - Number(a.colour === "red") || b.st.waited - a.st.waited);
+  }
+  /** I'm going, I need help, pass, accept, a note, or done: written down like everything else. */
+  answer(by: string, p: string, what: AlertDo, o: { to?: string; text?: string } = {}): MedR {
+    if (!this.M.can(by, "ward")) return wdNo("role");
+    const x = this.danger([]).find((y) => y.p === p); if (!x) return wdNo("unknown");
+    if (what === "pass" && !this.M.can(o.to ?? "", "ward")) return wdNo("no_person");
+    const why = alertMay(what, x.st, by, o); if (why) return wdNo(why);
+    this.M.put(by, p, what === "seen" ? "ward_looked" : "ward_answered", { what, ...(o.to ? { to: o.to } : {}), ...(o.text?.trim() ? { text: o.text.trim() } : {}) });
+    return { ok: true };
+  }
+  /** Who must be called now. */
   calls(ladder: readonly string[]): { p: string; bed: string; colour: MedColour; call: string; waited: number }[] {
-    const out: { p: string; bed: string; colour: MedColour; call: string; waited: number }[] = [], c = HEALTH_REG.chase;
-    for (const { bed, p } of this.beds()) { if (!p) continue; const s = this.M.of(p, "signs").at(-1), colour = s?.d.colour as MedColour | null | undefined; if (!s || (colour !== "red" && colour !== "orange") || this.M.of(p, "ward_looked").some((o) => o.d.signs === s.id)) continue; const waited = this.M.clock() - s.at, n = Math.floor(waited / c.again_minutes); out.push({ p, bed, colour, call: ladder[Math.min(ladder.length - 1, Math.floor(n / c.move_up_after_calls))]!, waited }); }
-    return out.sort((a, b) => Number(b.colour === "red") - Number(a.colour === "red") || b.waited - a.waited);
+    return this.danger(ladder).filter((x) => x.st.state === "open").map((x) => ({ p: x.p, bed: x.bed, colour: x.colour, call: x.st.call[0]!, waited: x.st.waited }));
   }
   looked(by: string, p: string): MedR { const s = this.M.of(p, "signs").at(-1); if (!this.M.can(by, "ward")) return wdNo("role"); if (!s || !this.stay(p)) return wdNo("unknown"); this.M.put(by, p, "ward_looked", { signs: s.id }); return { ok: true }; }
 

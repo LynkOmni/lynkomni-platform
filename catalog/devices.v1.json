@@ -583,6 +583,7 @@
    "health-ward": "LynkTab",
    "health-community": "LynkMobile",
    "health-checkin": "LynkKiosk",
+   "health-board": "LynkDScreen",
    "health-laboratory": "LynkTab",
    "control-center": "LynkPC"
   }

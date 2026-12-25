@@ -1,0 +1,29 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fa",
+ "native": "فارسی",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "هشدارها",
+  "gwl_k_crash": "تصادف",
+  "gwl_k_custody": "پلمب شکسته",
+  "gwl_k_other": "هشدار",
+  "gwl_k_tamper": "دست‌کاری",
+  "gwl_k_theft": "احتمال سرقت",
+  "gwl_k_urgent": "فوری: اتاق کنترل لازم است",
+  "gwl_more": "هشدارهای دیگر: {n}",
+  "gwl_n_taken": "در حال رسیدگی: {n}",
+  "gwl_n_waiting": "در انتظار: {n}",
+  "gwl_nobody": "هنوز کسی آن را برنداشته",
+  "gwl_old": "به‌روز نیست. آخرین خبر در {time}.",
+  "gwl_quiet": "هیچ هشدار بازی نیست",
+  "gwl_rule": "هشدار هرگز اتهام نیست.",
+  "gwl_since": "از {time}",
+  "gwl_taken": "در حال رسیدگی",
+  "gwl_truck": "کامیون {n}",
+  "gwl_van": "ون {n}",
+  "title": "دیوار پایش LynkSentry"
+ }
+}

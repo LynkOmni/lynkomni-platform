@@ -58,6 +58,8 @@ def flight_problems(r):
         out.append("a zone answer is never called allowed and no legal figure is invented")
     if "never a position" not in r["share"]["rule"] or not 0 < r["share"]["progress_step"] <= 100 or 100 % r["share"]["progress_step"]:
         out.append("a shared flight shows a share of the way, never a position")
+    if "never called safe or allowed" not in r["weather"]["rule"] or "No runway is ever guessed" not in r["arrival"]["rule"]:
+        out.append("weather is never called safe, and a runway is never guessed")
     if set(r["before"]["stops"]) & set(r["before"]["needs_reason"]):
         out.append("what stops a flight is never passed with a reason")
     return out

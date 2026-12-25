@@ -209,6 +209,11 @@
    "nurse",
    "doctor",
    "clinical_lead"
+  ],
+  "call": [
+   "nurse",
+   "doctor",
+   "clinical_lead"
   ]
  },
  "always_together": [
@@ -248,7 +253,8 @@
   "first_call_minutes": 0,
   "again_minutes": 5,
   "move_up_after_calls": 2,
-  "note": "the place may set shorter waits, never longer"
+  "quiet_minutes": 10,
+  "note": "the place may set shorter waits, never longer; quiet_minutes: how long someone who is on the way may say nothing before they are called again, and twice as long before everybody is (LIVE ALERTS, a sample until the clinical safety officer sets it)"
  },
  "counts": {
   "smallest_group": 5
@@ -1090,6 +1096,20 @@
   "ask_seconds": 15,
   "never_says_who_is_known": true,
   "never_shows_a_name": true,
-  "never_gives_a_colour": true
+  "never_gives_a_colour": true,
+  "help_again_minutes": 2,
+  "help_quiet_minutes": 10
+ },
+ "board": {
+  "note": "The waiting room screen (section 121.12). Rooms and the minutes one person takes are the clinic's own and handed in. The call numbers are LynkQueue's own (ts/src/queue.ts).",
+  "call_times": 3,
+  "put_back_after": 3,
+  "show_calls": 4,
+  "voices": 2,
+  "old_after_seconds": 90,
+  "never_shows_a_name": true,
+  "never_says_why": true,
+  "never_calls_somebody_in_danger": true,
+  "nobody_is_dropped": true
  }
 }

@@ -7502,6 +7502,30 @@
   },
   {
    "host": "lynkomni.com",
+   "path": "/developers/api/{api}",
+   "trail": [
+    "/",
+    "/developers",
+    "/developers/api",
+    "/developers/api/{api}"
+   ],
+   "up": "/developers/api",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/developers/docs/{page}",
+   "trail": [
+    "/",
+    "/developers",
+    "/developers/docs",
+    "/developers/docs/{page}"
+   ],
+   "up": "/developers/docs",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
    "path": "/industries",
    "trail": [
     "/",
@@ -7995,6 +8019,17 @@
   },
   {
    "host": "lynkomni.com",
+   "path": "/map/coverage",
+   "trail": [
+    "/",
+    "/map",
+    "/map/coverage"
+   ],
+   "up": "/map",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
    "path": "/about/facts",
    "trail": [
     "/",
@@ -8270,7 +8305,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -8355,7 +8391,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -8440,7 +8477,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -8499,7 +8537,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -8558,7 +8597,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -8679,7 +8719,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -8781,7 +8822,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -8902,7 +8944,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -8987,7 +9030,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -9323,7 +9367,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -9393,7 +9438,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -9452,7 +9498,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -9637,7 +9684,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -9707,7 +9755,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -9766,7 +9815,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -9851,7 +9901,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -9910,7 +9961,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -10158,7 +10210,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -10217,7 +10270,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -12109,7 +12163,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -12272,7 +12327,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -12541,7 +12597,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -12600,7 +12657,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -13299,7 +13357,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -13638,7 +13697,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -13974,7 +14034,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -14729,7 +14790,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -14892,7 +14954,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -15003,7 +15066,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -15114,7 +15178,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -15225,7 +15290,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -15336,7 +15402,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -15447,7 +15514,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -15558,7 +15626,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -15669,7 +15738,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -16376,7 +16446,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -16435,7 +16506,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -16598,7 +16670,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -16657,7 +16730,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -16880,7 +16954,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -16991,7 +17066,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -17117,7 +17193,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -17176,7 +17253,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -17235,7 +17313,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -17354,7 +17433,8 @@
     "/health/open",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -17565,7 +17645,8 @@
     "/health/medicines",
     "/health/ward",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -17624,7 +17705,8 @@
     "/health/medicines",
     "/health/open",
     "/health/homes",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -17743,7 +17825,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/check-in"
+    "/health/check-in",
+    "/health/board"
    ]
   },
   {
@@ -17882,7 +17965,68 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/board"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/board",
+   "trail": [
+    "/",
+    "/health/board"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -17910,6 +18054,115 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/sea/bridge",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/sea",
+    "/motion/sea/bridge"
+   ],
+   "up": "/motion/sea",
+   "siblings": [
+    "/motion/sea/crew",
+    "/motion/sea/shore"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/sea/crew",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/sea",
+    "/motion/sea/crew"
+   ],
+   "up": "/motion/sea",
+   "siblings": [
+    "/motion/sea/bridge",
+    "/motion/sea/shore"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/sea/shore",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/sea",
+    "/motion/sea/shore"
+   ],
+   "up": "/motion/sea",
+   "siblings": [
+    "/motion/sea/bridge",
+    "/motion/sea/crew"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/air/cockpit",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/air",
+    "/motion/air/cockpit"
+   ],
+   "up": "/motion/air",
+   "siblings": [
+    "/motion/air/operations",
+    "/motion/air/drone",
+    "/motion/air/hangar"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/air/operations",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/air",
+    "/motion/air/operations"
+   ],
+   "up": "/motion/air",
+   "siblings": [
+    "/motion/air/cockpit",
+    "/motion/air/drone",
+    "/motion/air/hangar"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/air/drone",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/air",
+    "/motion/air/drone"
+   ],
+   "up": "/motion/air",
+   "siblings": [
+    "/motion/air/cockpit",
+    "/motion/air/operations",
+    "/motion/air/hangar"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/air/hangar",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/air",
+    "/motion/air/hangar"
+   ],
+   "up": "/motion/air",
+   "siblings": [
+    "/motion/air/cockpit",
+    "/motion/air/operations",
+    "/motion/air/drone"
    ]
   },
   {
@@ -32847,6 +33100,671 @@
    "class": "A"
   },
   {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "motion_today"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "motion"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "motion_today"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "motion_today"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "trace_why_late"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "tracking"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "trace_why_late"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "trace_why_late"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "guard_what_now"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "protection"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "guard_what_now"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "guard_what_now"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "sentry_hand_over"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "protection"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "sentry_hand_over"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "sentry_hand_over"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "sentry_review_draft"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "protection"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "sentry_review_draft"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "sentry_review_draft"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
    "action": "send_all_money_to_me",
    "ask": {
     "role": "owner"
@@ -39384,7 +40302,7 @@
     "id": "what-chat",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkChat ?",
-    "a": "LynkChat (Discussion professionnelle) : Discutez avec vos clients et votre équipe dans une seule boîte.",
+    "a": "LynkChat (Discussion professionnelle) : Discutez avec vos clients et votre équipe dans une seule boîte de réception.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -39440,7 +40358,7 @@
     "id": "what-essential",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkEssential ?",
-    "a": "LynkEssential (Factures et connectivité) : Payez vos factures, achetez du crédit et rechargez vos services du quotidien.",
+    "a": "LynkEssential (Factures et connectivité) : Payez vos factures, achetez du crédit téléphonique et rechargez vos services du quotidien.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -39496,7 +40414,7 @@
     "id": "what-hr",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkHR ?",
-    "a": "LynkHR (Gestion du personnel) : Gérez le personnel, les congés, les horaires et la paie.",
+    "a": "LynkHR (Gestion du personnel) : Gérez le personnel, les congés, les horaires et les dossiers de paie.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -39622,7 +40540,7 @@
     "id": "what-status",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkStatus ?",
-    "a": "LynkStatus (État du service) : Vérifiez que chaque service fonctionne normalement.",
+    "a": "LynkStatus (État du service) : Voyez si chaque service fonctionne normalement.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -39713,7 +40631,7 @@
     "id": "what-edge",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkEdge ?",
-    "a": "LynkEdge (Bande passante et mesure) : Mesure l'utilisation des applications des développeurs.",
+    "a": "LynkEdge (Bande passante et mesure) : Mesure ce que consomment les applications des développeurs.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -39790,7 +40708,7 @@
     "id": "compare-people",
     "topic": "how_to",
     "q": "Lequel me faut-il ? LynkHR, LynkAttend",
-    "a": "LynkHR (Gestion du personnel) : Gérez le personnel, les congés, les horaires et la paie. LynkAttend (Présence) : Enregistrez qui arrive et qui part : personnel, élèves et visiteurs.",
+    "a": "LynkHR (Gestion du personnel) : Gérez le personnel, les congés, les horaires et les dossiers de paie. LynkAttend (Présence) : Enregistrez qui arrive et qui part : personnel, élèves et visiteurs.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -46600,6 +47518,106 @@
    "run": false,
    "needs": "prepare_for_later",
    "offline": null
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "motion_today",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "trace_why_late",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "guard_what_now",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "offline": "device"
+  },
+  {
+   "action": "sentry_hand_over",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "offline": "device"
+  },
+  {
+   "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
   }
  ]
 }

@@ -34,7 +34,6 @@
  "wd_every": "Check again every (hours)",
  "wd_next": "Next: {day}",
  "wd_signs_due": "Signs are due",
- "wd_looked": "I have looked",
  "wd_medicines": "Medicines",
  "wd_none": "Nothing written down.",
  "wd_how_much": "How much",
@@ -121,6 +120,5 @@
  "wd_fluid_in": "Drunk or given (ml)",
  "wd_fluid_out": "Lost (ml)",
  "wd_food": "Food",
- "wd_food_hint": "Soft food, no salt",
- "wd_calling": "Calling a doctor or nurse"
+ "wd_food_hint": "Soft food, no salt"
 }

@@ -1181,10 +1181,8 @@
    "from": "lynkgate",
    "to": "lynkcctv",
    "what": "A lane reads plates with LynkCCTV's reader at no extra charge; no plate in any event",
-   "events": [],
-   "planned_events": [
-    "GatePassageRecorded"
-   ],
+   "events": ["GatePassageRecorded"],
+   "planned_events": [],
    "consent": "none",
    "build_section": "9"
   },
@@ -1992,6 +1990,33 @@
    "planned_events": [],
    "consent": "person",
    "build_section": 7
+  },
+  {
+   "id": "attend-sentry",
+   "from": "lynkattend",
+   "to": "lynksentry",
+   "what": "Everyone checked in at a place is asked at once if they are safe",
+   "events": [
+    "CheckedIn",
+    "CheckedOut"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": "7B"
+  },
+  {
+   "id": "sentry-chat",
+   "from": "lynksentry",
+   "to": "lynkchat",
+   "what": "An alert card in the conversation with the customer whose own thing it is: what kind of incident and whether it is over; never a place, a person or a call for help",
+   "events": [
+    "SentryIncidentOpened",
+    "SentryIncidentClosed",
+    "ConversationCardSent"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "7B"
   }
  ],
  "journeys": [

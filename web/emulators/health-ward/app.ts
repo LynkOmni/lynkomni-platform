@@ -1,6 +1,6 @@
 /** The ward's own tablet (MED, build section 9C; catalog/health.v1.json "ward"). A nurse sees every bed, reads the wristband before every
  *  dose, takes the signs that are due and hands the shift over patient by patient; a doctor plans medicines and says who may leave. Danger
- *  calls until somebody has looked, a controlled medicine needs a second person's own PIN, and nobody leaves with a result left unseen.
+ *  calls until somebody goes and says what was done, a controlled medicine needs a second person's own PIN, and nobody leaves with a result left unseen.
  *  Everything runs on the real engine (ts/src/medcare.ts and medward.ts) with no internet. Sample people, medicines and times only, never
  *  medical advice. The product's name and mark wait for the lawyer (ledger item medix_name_clearance), so neither is shown here. */
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
@@ -18,6 +18,13 @@ import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
+import { AlertBell, alertListHtml, alertNoteHtml, alertRing, alertTagHtml } from "../../../ts/src/alertcard.js";
+import type { AlertCard } from "../../../ts/src/alertcard.js";
+import { medAlertAct } from "../../../ts/src/medalert.js";
+import type { MedAlertBox } from "../../../ts/src/medalert.js";
+import { feelFor } from "../../../ts/src/notify.js";
+import { loadPrefs } from "../../../ts/src/soundprefs.js";
+import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { LiveMed } from "../../../ts/src/medcare.js";
 import type { MedColour, MedList, MedOp, MedRole } from "../../../ts/src/medcare.js";
 import { HwSim, hardwareLineHtml, hardwarePanelHtml, intakeSheetHtml } from "../../../ts/src/hardware.js";
@@ -116,7 +123,7 @@ const notice = (): string => (S.msg ? noticeHtml(t, { level: S.msg.level, text: 
 const tag = (word: string): string => `<span class="tag">${esc(word)}</span>`;
 const tickBox = (id: string, label: string): string => `<label class="tick"><input type="checkbox" data-tick="${id}"${S.tick[id] ? " checked" : ""}><span>${esc(label)}</span></label>`;
 const warnWords = (w: string[]): string => w.map((x) => (x.startsWith("allergy:") ? `${t("wd_allergic", { list: x.slice(8) })}.` : x.startsWith("clash:") ? t("wd_w_clash", { what: x.slice(6) }) : t("wd_w_list"))).join(" ");
-const allergies = (p: string): string => { const a = M.allergies(p); return a.length ? noticeHtml(t, { level: "warning", text: t("wd_allergic", { list: a.join(", ") }), how: t("wd_allergic_how") }) : `<p class="sub">${esc(t("wd_no_allergy"))}</p>`; };
+const allergies = (p: string): string => { const a = M.allergies(p); return a.length ? alertNoteHtml(t, { word: "allergy", text: a.join(", "), how: t("wd_allergic_how") }) : `<p class="sub">${esc(t("wd_no_allergy"))}</p>`; };
 const others = (): string[] => TEAM.filter((x) => x.id !== me() && M.can(x.id, "give")).map((x) => x.id);
 /** The second person of a controlled medicine: chosen by name, then their own PIN on the shared pad. */
 function second(): string {
@@ -125,15 +132,24 @@ function second(): string {
   return card("two", t("wd_second"), !w ? `<p class="sub">${esc(t("wd_second_how"))}</p><div class="acts">${others().map((x) => `<button class="secondary" data-act="two:${x}">${esc(`${who(x)} · ${t(`role_${TEAM.find((y) => y.id === x)!.role}`)}`)}</button>`).join("")}</div>`
     : `<div class="dk-gate">${pinPad({ entered: w.pin.length, length: STAFF.lengthOf(w.who), wrong: STAFF.wrong.get(w.who) ?? 0, waitLeft: Math.max(0, Math.ceil(((STAFF.waitUntil.get(w.who) ?? 0) - Date.now()) / 1000)), pictures: GATE.pictures, sound: GATE.sound, title: t("dk_pin_for", { name: who(w.who) }) }, t, icon)}</div><div class="acts"><button class="secondary" data-act="two:">${esc(t("wd_cancel"))}</button></div>`);
 }
-const late = (word: string): string => `<span class="tri tri-red">${icon("ui-warning")}${esc(word)}</span>`;
-const flagTags = (p: string): string => D.flags(p).map((f) => `<span class="tri tri-yellow">${esc(flagWord(f))}</span>`).join("");
-/** Danger calls on whatever page people are, until somebody has gone to look. */
-const calls = (): string => (hidden() ? "" : D.calls(["nia", "ama"]).map((x) => noticeHtml(t, { level: "error", text: `${x.bed} · ${name(x.p)} · ${colourWord(x.colour)}`, how: `${t("wd_calling")}: ${who(x.call)} · ${time(now() - x.waited)}`, fix: { label: t("wd_looked"), act: `looked:${x.p}` } })).join(""));
+const late = (word: string, w: "overdue" | "check_due" = "overdue"): string => alertTagHtml(t, w, word);
+const flagTags = (p: string): string => D.flags(p).map((f) => alertTagHtml(t, "take_care", flagWord(f))).join("");
+/** A patient who needs someone calls on whatever page people are, until somebody says what was done (LIVE ALERTS). */
+let BOX: MedAlertBox | null = null; const BELL = new AlertBell();
+const cards = (): AlertCard[] => D.danger(["nia", "ama"]).map((x) => ({ id: x.p, word: x.colour === "red" ? "urgent" : "please_check", text: t(x.colour === "red" ? "al_needs_now" : "al_needs_soon", { name: `${x.bed} ${name(x.p)}` }), st: x.st, minutes: x.st.waited, me: me(), name: who, num, when: time, answer: M.can(me(), "ward"), people: TEAM.filter((y) => M.can(y.id, "ward")), open: BOX?.id === x.p ? { what: BOX.what, text: S.f.al_text ?? "", missing: BOX.missing } : null }));
+const calls = (): string => (hidden() ? "" : alertListHtml(t, cards(), num));
+/** It sounds when it comes and at each call; never in the quiet duress view. A minute that passes is shown at once, but never while somebody types. */
+let MINUTE = 0;
+function ringNow(): void {
+  if (!GATE.open || hidden()) return;
+  const all = cards(), s = BELL.due(all); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06);
+  if (now() !== MINUTE) { const f = document.activeElement; MINUTE = now(); if (!(f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) && all.length) draw(); }
+}
 function beds(): string {
   const all = D.beds(), free = all.filter((b) => b.state === "free").map((b) => b.bed), nurse = M.can(me(), "bed");
   const row = (b: (typeof all)[number]): string => {
     if (b.p && hidden()) return line(b.bed, t("wd_b_taken"));
-    if (b.p) { const f = D.facts(b.p)!; return `<li><button class="jb" data-act="one:${esc(b.p)}"><strong>${esc(`${b.bed} · ${name(b.p)}`)}</strong><span>${esc(who(D.nurse(b.p) ?? ""))}</span>${f.colour && f.colour !== "green" ? colourTag(f.colour) : ""}${f.late ? late(t("wd_doses_late", { n: num(f.late) })) : ""}${f.signs?.late ? late(t("wd_signs_due")) : ""}${f.care.length ? late(t("wd_care_due")) : ""}${flagTags(b.p)}${D.leaving(b.p) ? `<span class="tri tri-green">${esc(t("wd_may_leave"))}</span>` : ""}</button></li>`; }
+    if (b.p) { const f = D.facts(b.p)!; return `<li><button class="jb" data-act="one:${esc(b.p)}"><strong>${esc(`${b.bed} · ${name(b.p)}`)}</strong><span>${esc(who(D.nurse(b.p) ?? ""))}</span>${f.colour && f.colour !== "green" ? colourTag(f.colour) : ""}${f.late ? late(t("wd_doses_late", { n: num(f.late) })) : ""}${f.signs?.late ? late(t("wd_signs_due"), "check_due") : ""}${f.care.length ? late(t("wd_care_due"), "check_due") : ""}${flagTags(b.p)}${D.leaving(b.p) ? `<span class="tri tri-green">${esc(t("wd_may_leave"))}</span>` : ""}</button></li>`; }
     return line(b.bed, `${t(b.state === "free" ? "wd_b_free" : b.state === "to_clean" ? "wd_b_clean" : "wd_b_closed")}${b.why ? ` · ${b.why}` : ""}`, b.state === "to_clean" && M.can(me(), "clean") && !hidden() ? btn(`clean:${b.bed}`, t("wd_cleaned")) : b.state === "closed" && nurse && !hidden() ? btn(`reopen:${b.bed}`, t("wd_open")) : "");
   };
   return `<h2>${esc(t("wd_beds"))} <span class="count">${esc(`${t("wd_b_free")}: ${num(free.length)}`)}</span></h2>${notice()}<ul class="line" data-order="fixed" data-why="numbered">${all.map(row).join("")}</ul>
@@ -146,15 +162,15 @@ function one(): string {
   const w = D.signsDue(p); if (w && w.every % WHOUR === 0) S.f["every"] ??= String(w.every / WHOUR);
   const ward = M.can(me(), "ward"), doctor = M.can(me(), "prescribe"), last = M.of(p, "signs").at(-1), s = (last?.d.s ?? {}) as Record<string, number>, leave = D.leaving(p), free = D.beds().filter((b) => b.state === "free").map((b) => b.bed), plans = D.plans(p).filter((x) => D.doses(0, now() + 9 * 1440, p).some((d) => d.plan.id === x.id));
   return `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(`${f.bed} · ${name(p)}`)}</h2>${notice()}${allergies(p)}
-    ${f.unseen ? noticeHtml(t, { level: "warning", text: t("wd_unseen", { n: num(f.unseen) }) }) : ""}
+    ${f.unseen ? alertNoteHtml(t, { word: "please_check", text: t("wd_unseen", { n: num(f.unseen) }) }) : ""}
     ${card("know", t("wd_know"), `<div class="acts" data-order="fixed" data-why="safety">${FLAGS.map((x) => `<button class="secondary" data-act="flag:${x}" aria-pressed="${f.flags.includes(x)}"${ward ? "" : " disabled"}>${esc(flagWord(x))}</button>`).join("")}</div>`)}
-    ${card("signs", t("wd_signs"), `${last ? `<p class="acts">${last.d.colour ? colourTag(last.d.colour as MedColour) : ""}<span class="sub">${esc([s.pulse ? `${t("wd_pulse")}: ${num(s.pulse)}` : "", s.breaths ? `${t("wd_breaths")}: ${num(s.breaths)}` : "", time(last.at)].filter(Boolean).join(" · "))}</span></p>` : ""}${f.signs ? `<p class="acts">${f.signs.late ? late(t("wd_signs_due")) : ""}<span class="sub">${esc(t("wd_next", { day: time(f.signs.due) }))}</span></p>` : ""}
+    ${card("signs", t("wd_signs"), `${last ? `<p class="acts">${last.d.colour ? colourTag(last.d.colour as MedColour) : ""}<span class="sub">${esc([s.pulse ? `${t("wd_pulse")}: ${num(s.pulse)}` : "", s.breaths ? `${t("wd_breaths")}: ${num(s.breaths)}` : "", time(last.at)].filter(Boolean).join(" · "))}</span></p>` : ""}${f.signs ? `<p class="acts">${f.signs.late ? late(t("wd_signs_due"), "check_due") : ""}<span class="sub">${esc(t("wd_next", { day: time(f.signs.due) }))}</span></p>` : ""}
     <div class="two">${field("pulse", t("wd_pulse"), num(80), { whole: true, max: 3 })}${field("breaths", t("wd_breaths"), num(16), { whole: true, max: 3 })}</div><p class="sub">${esc(t("wd_choose_colour"))}</p><div class="acts">${(["red", "orange", "yellow", "green"] as const).map((c) => `<button class="tri tri-${c} trib" data-act="colour:${c}" data-saves>${esc(colourWord(c))}</button>`).join("")}</div>
     <div class="inline">${choice("every", t("wd_every"), ["1", "2", "4", "8"], (x) => num(Number(x)))}${btn("watch", t("wd_save"))}</div>`)}
     ${card("meds", t("wd_medicines"), `${list(plans.map((x) => { const d = D.doses(now() - 60, now() + 1440, p).find((y) => y.plan.id === x.id && (y.state === "soon" || y.state === "now" || y.state === "late")); return line(x.rx.item, [x.dose, x.times.map((m) => time(midnight(now()) + m)).join(", ")].join(" · "), x.rx.stopped ? tag(t("wd_stopped")) : d?.state === "late" ? late(t("wd_late")) : d ? `<span class="sub">${esc(t("wd_next", { day: time(d.due) }))}</span>` : ""); }), t("wd_none"))}
-    ${doctor ? `${S.warn.length ? `${noticeHtml(t, { level: "warning", text: warnWords(S.warn), how: t("wd_warn_how") })}${field("pwhy", t("wd_reason"), t("wd_reason_hint"), { max: 200 })}` : ""}<div class="two">${choice("item", t("wd_medicines"), ITEMS, (x) => x)}${field("dose", t("wd_how_much"), t("wd_dose_hint"), { max: 80 })}${choice("times", t("wd_when"), Object.keys(ROUNDS), timesWord)}${field("days", t("wd_days"), num(5), { whole: true, max: 2 })}</div><div class="acts">${btn("plan", t("wd_prescribe"), true)}</div>
+    ${doctor ? `${S.warn.length ? `${alertNoteHtml(t, { word: "please_check", text: warnWords(S.warn), how: t("wd_warn_how") })}${field("pwhy", t("wd_reason"), t("wd_reason_hint"), { max: 200 })}` : ""}<div class="two">${choice("item", t("wd_medicines"), ITEMS, (x) => x)}${field("dose", t("wd_how_much"), t("wd_dose_hint"), { max: 80 })}${choice("times", t("wd_when"), Object.keys(ROUNDS), timesWord)}${field("days", t("wd_days"), num(5), { whole: true, max: 2 })}</div><div class="acts">${btn("plan", t("wd_prescribe"), true)}</div>
     ${plans.some((x) => !x.rx.stopped) ? `<div class="inline">${choice("splan", t("wd_stop"), plans.filter((x) => !x.rx.stopped).map((x) => x.id), (x) => plans.find((y) => y.id === x)?.rx.item ?? "")}${field("swhy", t("wd_reason"), t("wd_stop_hint"), { max: 200 })}${btn("stopplan", t("wd_stop"))}</div>` : ""}` : ""}`)}
-    ${card("care", t("wd_care"), `${list(D.cares(p).map((c) => line(c.what, t("wd_next", { day: time(c.due) }), `${c.late ? late(t("wd_care_due")) : ""}${ward ? `${btn(`caredone:${c.id}`, t("done"))}${btn(`careend:${c.id}`, t("wd_end"))}` : ""}`)), t("wd_none"))}
+    ${card("care", t("wd_care"), `${list(D.cares(p).map((c) => line(c.what, t("wd_next", { day: time(c.due) }), `${c.late ? late(t("wd_care_due"), "check_due") : ""}${ward ? `${btn(`caredone:${c.id}`, t("done"))}${btn(`careend:${c.id}`, t("wd_end"))}` : ""}`)), t("wd_none"))}
     ${ward ? `<div class="inline">${field("care", t("wd_care_what"), t("wd_care_hint"), { max: 80 })}${choice("cevery", t("wd_every"), ["2", "4", "8", "24"], (x) => num(Number(x)))}${btn("care", t("wd_add"))}</div>` : ""}`)}
     ${card("fluids", t("wd_fluids"), `<p>${esc(t("wd_fluids_day", { in: num(D.fluids(p).in), out: num(D.fluids(p).out) }))}</p>${f.food ? `<p><strong>${esc(t("wd_food"))}</strong> ${esc(f.food)}</p>` : ""}${ward ? `<div class="inline">${field("fin", t("wd_fluid_in"), num(250), { whole: true, max: 4 })}${field("fout", t("wd_fluid_out"), num(300), { whole: true, max: 4 })}${btn("fluid", t("wd_save"))}</div><div class="inline">${field("food", t("wd_food"), t("wd_food_hint"), { max: 80 })}${btn("food", t("wd_save"))}</div>` : ""}`)}
     ${card("leave", t("wd_leave"), !leave ? (doctor ? `<div class="acts">${btn("mayleave", t("wd_may_leave"))}</div>` : `<p class="sub">${esc(t("wd_doctor_first"))}</p>`) : `<ul data-order="fixed" data-why="steps">${[...HEALTH_REG.ward.leave_steps].map((x) => `<li class="row"><div><strong>${esc(stepWord(x))}</strong></div>${leave.done.includes(x) ? `<span class="tri tri-green">${icon("ui-check")}${esc(t("done"))}</span>` : ward ? btn(`step:${x}`, t("wd_ready")) : ""}</li>`).join("")}</ul>${M.can(me(), "bed") ? `<div class="acts">${btn("gone", t("wd_gone"), true)}</div>` : ""}`)}
@@ -171,11 +187,11 @@ function dose(): string {
   const r = d.plan.rx, news = r.asked ? [] : M.news(r), band = D.band(d.p)!, food = D.flags(d.p).includes("no_food"), others2 = D.beds().find((b) => b.p && b.p !== d.p)?.p, tries = [band, ...(others2 ? [D.band(others2)!] : [])].sort();
   const head = `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(`${d.bed} · ${name(d.p)}`)}</h2>${notice()}${allergies(d.p)}${card("what", r.item, `<p>${esc(d.plan.dose)}</p><p class="acts"><span class="sub">${esc(time(d.due))}</span>${doseTag(d)}</p>`)}`;
   const not = card("not", t("wd_not_given"), `<div class="inline">${choice("mwhy", t("wd_reason"), MISSED, missedWord)}${btn("missed", t("wd_not_given"))}</div>`);
-  if (r.asked || news.length) return `${head}${noticeHtml(t, { level: "error", text: news.length ? `${t("wd_new_warning")}: ${warnWords(news)}` : t("wd_waits_doctor"), how: t("wd_ask") })}${not}`;
+  if (r.asked || news.length) return `${head}${alertNoteHtml(t, { word: "please_check", text: news.length ? `${t("wd_new_warning")}: ${warnWords(news)}` : t("wd_waits_doctor"), how: t("wd_ask") })}${not}`;
   if (S.band !== band) return `${head}${card("scan", t("wd_read_band"), `<div class="inline">${field("band", t("wd_band"), "W-WD-12", { max: 24 })}${btn("readband", t("wd_check"), true)}</div><p class="sub">${esc(t("wd_samples"))}</p><div class="acts" data-order="fixed" data-why="numbered">${tries.map((b) => `<button class="secondary" data-act="scan:${esc(b)}">${icon("ui-qr")}${esc(b)}</button>`).join("")}</div>`)}${not}`;
-  return `${head}<p class="ok">${icon("ui-check")} ${esc(t("wd_right_person"))}</p>${food ? `${noticeHtml(t, { level: "warning", text: flagWord("no_food") })}${tickBox("food", t("wd_food_ok"))}` : ""}${M.needsTwo(r.item) ? second() : ""}<div class="acts">${btn("give", t("wd_give"), true)}</div>${not}`;
+  return `${head}<p class="ok">${icon("ui-check")} ${esc(t("wd_right_person"))}</p>${food ? `${alertNoteHtml(t, { word: "take_care", text: flagWord("no_food") })}${tickBox("food", t("wd_food_ok"))}` : ""}${M.needsTwo(r.item) ? second() : ""}<div class="acts">${btn("give", t("wd_give"), true)}</div>${not}`;
 }
-const factLine = (p: string): string => { const f = D.facts(p)!; return `<p class="acts">${f.colour ? colourTag(f.colour) : ""}${f.late ? late(t("wd_doses_late", { n: num(f.late) })) : ""}${f.signs?.late ? late(t("wd_signs_due")) : ""}${flagTags(p)}</p><p class="sub">${esc([f.allergies.length ? t("wd_allergic", { list: f.allergies.join(", ") }) : "", f.next ? `${f.next.plan.rx.item}: ${time(f.next.due)}` : "", f.tests ? t("wd_tests_open", { n: num(f.tests) }) : "", f.unseen ? t("wd_unseen", { n: num(f.unseen) }) : "", f.food, ...f.care].filter(Boolean).join(" · "))}</p>`; };
+const factLine = (p: string): string => { const f = D.facts(p)!; return `<p class="acts">${f.colour ? colourTag(f.colour) : ""}${f.late ? late(t("wd_doses_late", { n: num(f.late) })) : ""}${f.signs?.late ? late(t("wd_signs_due"), "check_due") : ""}${flagTags(p)}</p><p class="sub">${esc([f.allergies.length ? t("wd_allergic", { list: f.allergies.join(", ") }) : "", f.next ? `${f.next.plan.rx.item}: ${time(f.next.due)}` : "", f.tests ? t("wd_tests_open", { n: num(f.tests) }) : "", f.unseen ? t("wd_unseen", { n: num(f.unseen) }) : "", f.food, ...f.care].filter(Boolean).join(" · "))}</p>`; };
 function shift(): string {
   const mine = hidden() ? [] : D.mine(me()), offers = hidden() ? [] : D.offers(me()), out = hidden() ? [] : D.offers().filter((x) => x.from === me()), next = TEAM.filter((x) => x.id !== me() && x.role === "nurse").map((x) => x.id), bed = (p: string): string => `${D.bedOf(p)} · ${name(p)}`;
   return `<h2>${esc(t("wd_shift"))}</h2><p class="sub">${esc(t("wd_shift_note"))}</p>${notice()}${offers.map((o) => card(`o${o.id.replace(":", "")}`, `${bed(o.p)}`, `<p class="sub">${esc(`${who(o.from)}: ${o.note}`)}</p>${factLine(o.p)}<div class="acts">${btn(`take:${o.id}`, t("wd_take_over"), true)}</div>`)).join("")}
@@ -225,6 +241,7 @@ function act(a: string): void {
   if (a.startsWith("emk:")) { const [, k, v] = a.split(":"); if (k === "intake") HW.open(v!, "file"); else if (k === "paper") HW.open(v!, "paper"); else if (k === "fisample") HW.sample(v === "program" ? "program" : "good"); else if (k === "fisend") HW.send(S.online); else if (k === "ficlose") HW.close(); draw(); return; }
   if (GATE.act(a)) { if (!GATE.open) { fresh(); S.id = ""; S.view = "beds"; HW.close(); } draw(); return; }
   if (!GATE.open || (hidden() && !a.startsWith("view:"))) { draw(); return; }
+  { const r = medAlertAct(D, me(), a, S.f.al_text ?? ""); if (r) { BOX = r.box; if (!BOX) delete S.f.al_text; if (r.wrote) S.msg = null; tell(); draw(); return; } }
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), u = me(), p = S.id, f = (x: string): string => (S.f[x] ?? "").trim(), free = D.beds().filter((b) => b.state === "free").map((b) => b.bed);
   const go = (r: { ok: boolean; why?: string }, ...clear: string[]): boolean => { if (r.ok) { done(...clear); S.signed = ""; } else refused(r.why ?? ""); return r.ok; };
   if (k === "back") { back(); return; }
@@ -234,7 +251,6 @@ function act(a: string): void {
   else if (k === "one") { fresh(); S.view = "one"; S.id = v; }
   else if (k === "dose") { fresh(); const j = v.lastIndexOf("@"); S.view = "dose"; S.id = v.slice(0, j); S.due = Number(v.slice(j + 1)); }
   else if (k === "two") S.two = v ? { who: v, pin: "", wrong: false } : null;
-  else if (k === "looked") go(D.looked(u, v));
   else if (k === "clean") go(D.cleaned(u, v));
   else if (k === "reopen") go(D.reopen(u, v));
   else if (k === "closebed") { if (!f("cwhy")) need("cwhy"); else go(D.close(u, f("cbed") || free[0] || "", f("cwhy")), "cwhy", "cbed"); }
@@ -282,7 +298,7 @@ function main(): void {
   const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const q = el.dataset?.["tick"]; if (q) { S.tick[q] = el.checked; return; } const k = el.dataset?.["field"]; if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (c.dataset["kit"]?.startsWith("hw:")) { HW.set(c.dataset["kit"].slice(3), c.value); draw(); return; } if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw(); ringNow(); }, 400);
   new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
   REFIT = fitRig($("#rig"), 760); turnNow();
 }

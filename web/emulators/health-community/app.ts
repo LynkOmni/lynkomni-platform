@@ -7,6 +7,7 @@ import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import type { UserState } from "../../../ts/src/pos.js";
+import { alertNoteHtml, alertTagHtml } from "../../../ts/src/alertcard.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
@@ -112,7 +113,7 @@ const list = (rows: string[], none: string): string => (rows.length ? `<ul data-
 const notice = (): string => (S.msg ? noticeHtml(t, { level: S.msg.level, text: S.msg.text, ...(S.msg.how ? { how: S.msg.how } : {}), ...(S.msg.field ? { field: S.msg.field } : {}) } as Parameters<typeof noticeHtml>[1]) : "");
 const tag = (word: string): string => `<span class="tag">${esc(word)}</span>`;
 const pill = (c: "red" | "orange" | "yellow" | "green" | "plain", word: string): string => `<span class="tri${c === "plain" ? "" : ` tri-${c}`}">${c === "red" || c === "orange" ? icon("ui-warning") : c === "green" ? icon("ui-check") : ""}${esc(word)}</span>`;
-const whyTags = (w: readonly MedHomeWhy[]): string => w.map((x) => pill(x === "danger" ? "red" : x === "not_arrived" ? "orange" : "plain", whyWord(x))).join("");
+const whyTags = (w: readonly MedHomeWhy[]): string => w.map((x) => (x === "danger" ? alertTagHtml(t, "urgent", whyWord(x)) : x === "not_arrived" ? alertTagHtml(t, "overdue", whyWord(x)) : pill("plain", whyWord(x)))).join("");
 const homeRow = (h: MedHome, w: readonly MedHomeWhy[], more = ""): string => `<li><button class="jb" data-act="home:${esc(h.home)}"><strong>${esc(h.place)}</strong><span>${esc(h.people.map(name).join(", "))}${more ? ` · ${esc(more)}` : ""}</span>${w.length ? `<span class="tags">${whyTags(w)}</span>` : ""}</button></li>`;
 function today(): string {
   const l: MedDue[] = hidden() ? [] : H.today(me());
@@ -123,7 +124,7 @@ function homes(): string {
   return `<h2>${esc(t("hv_homes"))} <span class="count">${esc(num(l.length))}</span></h2>${notice()}${l.length ? `<ul class="line" data-order="fixed" data-why="time_size">${l.map((h) => homeRow(h, [], lead() ? who(h.worker) : "")).join("")}</ul>` : `<p class="sub">${esc(t("hv_none"))}</p>`}
     ${hidden() || lead() ? "" : card("new", t("hv_add_home"), `${field("place", t("hv_place_label"), t("hv_place_hint"), { max: 120 })}<div class="acts">${btn("addhome", t("hv_add"), true)}</div>`)}`;
 }
-const ST_PILL = (p: string): string => { const s = H.state(p); return s === "danger" ? pill("red", t("hv_r_danger")) : s === "sent" ? pill("orange", t("hv_sent")) : s === "said_no" ? pill("orange", t("hv_said_no")) : s === "checked" ? pill("green", t("hv_checked")) : s === "away" ? tag(t("hv_away")) : tag(t("hv_not_checked")); };
+const ST_PILL = (p: string): string => { const s = H.state(p); return s === "danger" ? alertTagHtml(t, "urgent", t("hv_r_danger")) : s === "sent" ? pill("orange", t("hv_sent")) : s === "said_no" ? pill("orange", t("hv_said_no")) : s === "checked" ? pill("green", t("hv_checked")) : s === "away" ? tag(t("hv_away")) : tag(t("hv_not_checked")); };
 function home(): string {
   const h = hidden() ? undefined : H.home(S.id); if (!h || h.gone) return homes();
   const mine = h.worker === me(), due = H.today(h.worker).find((d) => d.home.home === h.home), workers = TEAM.filter((x) => x.role === "community").map((x) => x.id);
@@ -138,9 +139,9 @@ function one(): string {
   const p = S.id, h = hidden() ? undefined : H.homes().find((x) => x.people.includes(M.id(p))); if (!h) return homes();
   const mine = h.worker === me(), st = H.state(p), b = H.born(p), last = M.of(p, "home_check").at(-1), ask = H.signsFor(p), meds = M.rx(p).some((r) => !r.stopped), way = H.onTheWay().find((o) => o.p === M.id(p)), al = M.allergies(p), vac = H.vaccines(p);
   const questions = [...ask.map((x) => signWord(x.id)), ...(meds ? [t("hv_takes")] : [])];
-  return `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(name(p))}</h2>${notice()}<p class="acts">${ST_PILL(p)}</p><p class="sub">${esc([h.place, b ? (b.exact ? day(b.at + 720) : M.field(p, "born").value ?? "") : ""].filter(Boolean).join(" · "))}</p>${al.length ? noticeHtml(t, { level: "warning", text: t("hv_allergic", { list: al.join(", ") }) }) : ""}
+  return `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(name(p))}</h2>${notice()}<p class="acts">${ST_PILL(p)}</p><p class="sub">${esc([h.place, b ? (b.exact ? day(b.at + 720) : M.field(p, "born").value ?? "") : ""].filter(Boolean).join(" · "))}</p>${al.length ? alertNoteHtml(t, { word: "allergy", text: al.join(", ") }) : ""}
     ${mine ? `<div class="acts">${H.child(p) ? "" : `<button class="secondary" data-act="pregnant" aria-pressed="${H.pregnant(p)}">${esc(t("hv_pregnant"))}</button>`}${st === "to_check" ? btn("away", t("hv_away")) : ""}</div>` : ""}
-    ${st === "danger" && last ? card("danger", t("hv_needs_clinic"), `<ul data-order="fixed" data-why="safety">${(last.d.danger as string[]).map((x) => `<li>${pill("red", signWord(x))}</li>`).join("")}</ul>${mine ? `<div class="inline">${choice("clinic", t("hv_where"), [t("hv_place"), t("hv_lake")], (x) => x)}${btn("send", t("hv_send"), true)}</div><div class="inline">${field("nowhy", t("hv_said_no"), t("hv_no_hint"), { max: 200 })}${btn("saidno", t("hv_save"))}</div>` : ""}`) : ""}
+    ${st === "danger" && last ? card("danger", t("hv_r_danger"), `${alertNoteHtml(t, { word: "urgent", text: t("hv_needs_clinic") })}<ul data-order="fixed" data-why="safety">${(last.d.danger as string[]).map((x) => `<li>${esc(signWord(x))}</li>`).join("")}</ul>${mine ? `<div class="inline">${choice("clinic", t("hv_where"), [t("hv_place"), t("hv_lake")], (x) => x)}${btn("send", t("hv_send"), true)}</div><div class="inline">${field("nowhy", t("hv_said_no"), t("hv_no_hint"), { max: 200 })}${btn("saidno", t("hv_save"))}</div>` : ""}`) : ""}
     ${way ? card("way", t("hv_sent"), `<p class="sub">${esc(t("hv_write_number"))}</p><div class="rxlabel"><strong>${esc(way.number)}</strong><span>${esc(day(way.at))}</span></div>`) : ""}
     ${mine && (st === "to_check" || st === "away" || S.again) ? card("ask", t("hv_signs"), `<div class="acts">${readAloudHtml(t, esc, RA, "signs").replace("<button ", '<button class="secondary" ')}</div>${readAloudNote(t, RA, "signs")}<ul data-order="fixed" data-why="safety">${ask.map((x) => yesNo(x.id, signWord(x.id))).join("")}${meds ? yesNo("takes", t("hv_takes")) : ""}</ul><div class="acts">${btn("check", t("hv_save"), true)}</div>`) : mine && st !== "danger" ? `<div class="acts">${btn("again", t("hv_again"))}</div>` : ""}
     ${vac.length ? card("vac", t("hv_vaccines"), `<ul data-order="fixed" data-why="time_size">${vac.map((v) => { const due = H.dueVaccines(p).some((x) => x.vaccine === v.vaccine && x.dose === v.dose); return line(`${vacWord(v.vaccine)} ${num(v.dose)}`, v.done ? "" : v.due <= now() ? day(v.due) : t("hv_next", { day: day(v.due) }), v.done ? pill("green", t("hv_given")) : due && mine && st === "checked" ? btn(`vac:${v.vaccine}`, t("hv_give"), true) : due ? tag(t("hv_r_vaccine")) : ""); }).join("")}</ul>`) : ""}`;
@@ -152,7 +153,7 @@ function box(): string {
 }
 function team(): string {
   const l = hidden() ? [] : H.team(now() - 30 * HV_DAY), way = hidden() ? [] : H.onTheWay();
-  return `<h2>${esc(t("hv_team"))}</h2>${notice()}${l.map((x) => card(`w_${x.worker}`, who(x.worker), `<p class="sub">${esc(`${t("hv_homes")}: ${num(x.homes)} · ${t("hv_seen_month", { n: num(x.visits) })}`)}</p>${x.danger ? `<p class="acts">${pill("red", t("hv_open_danger", { n: num(x.danger) }))}</p>` : ""}`)).join("")}
+  return `<h2>${esc(t("hv_team"))}</h2>${notice()}${l.map((x) => card(`w_${x.worker}`, who(x.worker), `<p class="sub">${esc(`${t("hv_homes")}: ${num(x.homes)} · ${t("hv_seen_month", { n: num(x.visits) })}`)}</p>${x.danger ? `<p class="acts">${alertTagHtml(t, "urgent", t("hv_open_danger", { n: num(x.danger) }))}</p>` : ""}`)).join("")}
     ${hidden() ? "" : card("way", t("hv_sent"), list(way.map((o) => line(name(o.p), `${o.number} · ${day(o.at)}`, `${o.late ? pill("orange", t("hv_r_back")) : ""}${btn(`arrived:${o.id}`, t("hv_arrived"))}`)), t("hv_none")))}`;
 }
 

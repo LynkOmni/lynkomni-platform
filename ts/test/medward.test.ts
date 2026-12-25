@@ -54,9 +54,11 @@ test("an allergy found later, no food, a doctor's stop and a second person all h
 
 test("a planned medicine reaches the pharmacy with its whole amount", () => { const { M, W, inBed } = ward(), p = inBed("1A"); ok(W.plan("ama", p, { ...PARA, units: 2 })); const w = new LivePharmacy(M).waiting(); assert.equal(w.length, 1); assert.equal(w[0]!.qty, 8); }); // 2 tablets x 2 times x 2 days
 
-test("signs are due by the clock, and danger calls until somebody has looked", () => {
+test("signs are due by the clock, and danger calls until somebody goes, and is done only with words", () => {
   const { c, M, W, inBed } = ward(), p = inBed("1A"); assert.equal(W.signsDue(p), null); assert.equal(why(W.watch("nia", p, 0)), "whole_number"); ok(W.watch("nia", p, 240)); c.t += 1; assert.equal(W.signsDue(p)!.late, true, "never taken"); ok(M.signs("nia", p, { pulse: 80 }, "green")); const at = c.t; assert.deepEqual(W.signsDue(p), { due: at + 240, late: false, every: 240 }); c.t = at + 241; assert.equal(W.signsDue(p)!.late, true);
-  assert.equal(W.calls(["ama"]).length, 0); ok(M.signs("nia", p, { pulse: 140 }, "red")); c.t += 1; assert.equal(W.calls(["ama", "cl"])[0]!.call, "ama"); c.t += 60; assert.equal(W.calls(["ama", "cl"])[0]!.call, "cl", "an hour later it has moved up"); ok(W.looked("ama", p)); assert.equal(W.calls(["ama"]).length, 0); ok(M.signs("nia", p, { pulse: 141 }, "red")); assert.equal(W.calls(["ama"]).length, 1, "new danger calls again");
+  assert.equal(W.calls(["ama"]).length, 0); ok(M.signs("nia", p, { pulse: 140 }, "red")); c.t += 1; assert.equal(W.calls(["ama", "cl"])[0]!.call, "ama"); c.t += 60; assert.equal(W.calls(["ama", "cl"])[0]!.call, "cl", "an hour later it has moved up"); ok(W.looked("ama", p)); assert.equal(W.calls(["ama"]).length, 1, "looking is not going"); ok(W.answer("ama", p, "going")); assert.equal(W.calls(["ama"]).length, 0);
+  ok(M.signs("nia", p, { pulse: 90 }, "green")); assert.equal(W.danger([]).length, 1, "calmer signs never close it"); assert.equal(why(W.answer("ama", p, "done", { text: " " })), "note_missing"); assert.equal(why(W.answer("nia", p, "done", { text: "x" })), "not_yours"); ok(W.answer("ama", p, "done", { text: "Oxygen given" })); assert.equal(W.danger([]).length, 0);
+  ok(M.signs("nia", p, { pulse: 141 }, "red")); assert.equal(W.calls(["ama"]).length, 1, "new danger calls again"); ok(W.answer("ama", p, "going")); c.t += 20; assert.equal(W.calls(["ama"]).length, 1, "on the way and then nothing: it calls again");
 });
 
 test("a shift ends only when the next nurse has taken over, patient by patient", () => {

@@ -3,6 +3,7 @@
  *  done with the customer's code or a photo of the parcel, or says why it could not be done. The screens run on the real engines
  *  (ts/src/motionlive.ts LiveMotion, ts/src/dispatchlive.ts LiveDispatch): an unsafe fault keeps the vehicle in until someone else
  *  repairs it and a manager clears it. Everything works offline and is sent when a link exists. Sample data only. */
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
@@ -85,14 +86,14 @@ const backLink = (): string => `<button class="link" data-act="back">${icon("ui-
 function home(): string {
   const waiting = !S.online && LOG.pending().count ? designedState("sync_pending", t, DATA.statePictures, S.dark, null) : "";
   const due = M.due(VAN)[0]?.state ?? "ok", km = Math.floor(M.odometer(VAN) / 1000);
-  return `${waiting}<h2>${esc(t("mdp_today"))}</h2>${unsafe() ? noticeHtml(t, { level: "error", text: t("mdp_unsafe_note"), how: t("fd_ask_manager") }) : ""}
+  return `${waiting}<h2>${esc(t("mdp_today"))}</h2>${unsafe() ? alertNoteHtml(t, { word: "please_check", text: t("mdp_unsafe_note"), how: t("fd_ask_manager") }) : ""}
     <section class="mcard" aria-labelledby="mVan"><h3 id="mVan">${esc(t("mdp_vehicle"))}</h3><p><strong>Van 7</strong></p><p>${esc(t("mdp_km", { n: new Intl.NumberFormat(C.locale()).format(km) }))}</p>
       <p>${esc(t(due === "due" ? "mdp_service_due" : due === "soon" ? "mdp_service_soon" : "mdp_service_ok"))}</p>${CHECKED ? `<p>${icon("ui-check")}${esc(t("mdp_checked"))}</p>` : ""}</section>
     <div class="mgrid"><button class="${CHECKED ? "secondary" : "primary"}" data-act="view:check">${esc(t("mdp_check"))}</button><button class="${CHECKED ? "primary" : "secondary"}" data-act="view:jobs">${esc(t("mdp_jobs"))}</button></div>${appShortFooter(C)}`;
 }
 function check(): string {
   const opts = (i: MoCheckItem): string => ([["", "ok"], ["minor", "mdp_minor"], ["unsafe", "mdp_unsafe"]] as const).map(([v, w]) => `<button data-act="mark:${i}:${v}" aria-pressed="${(S.marks[i] ?? "") === v}">${esc(t(w))}</button>`).join("");
-  return `${backLink()}<h2>${esc(t("mdp_check"))}</h2>${S.msg ? (unsafe() ? noticeHtml(t, { level: "error", text: S.msg, how: t("fd_ask_manager") }) : noticeHtml(t, { level: "success", text: S.msg })) : ""}
+  return `${backLink()}<h2>${esc(t("mdp_check"))}</h2>${S.msg ? (unsafe() ? alertNoteHtml(t, { word: "please_check", text: S.msg, how: t("fd_ask_manager") }) : noticeHtml(t, { level: "success", text: S.msg })) : ""}
     <ul class="mcheck" data-order="fixed" data-why="steps">${MOTION.checks.items.map((i) => `<li><strong>${esc(itemWord(i))}</strong><div class="mopts" role="group" aria-label="${esc(itemWord(i))}">${opts(i)}</div></li>`).join("")}</ul>
     <button class="primary" data-act="savecheck" data-saves>${esc(t("mdp_save_check"))}</button>`;
 }
@@ -103,7 +104,7 @@ function jobs(): string {
 function detail(j: DsJob): string {
   const st = j.state, blocked = unsafe();
   const steps = st === "offered" ? `<button class="primary" data-act="answer:yes">${esc(t("emk_accept"))}</button><button class="secondary" data-act="answer:no">${esc(t("ntf_act_deny"))}</button>`
-    : st === "accepted" ? `<button class="primary" data-act="step:on_the_way" ${blocked ? `disabled data-why="${esc(t("mdp_blocked"))}"` : ""}>${esc(t("mdp_go"))}</button>${blocked ? noticeHtml(t, { level: "warning", text: t("mdp_blocked"), how: t("mdp_unsafe_note") }) : ""}`
+    : st === "accepted" ? `<button class="primary" data-act="step:on_the_way" ${blocked ? `disabled data-why="${esc(t("mdp_blocked"))}"` : ""}>${esc(t("mdp_go"))}</button>${blocked ? alertNoteHtml(t, { word: "please_check", text: t("mdp_blocked"), how: t("mdp_unsafe_note") }) : ""}`
     : st === "on_the_way" ? `<button class="primary" data-act="step:arrived">${esc(t("mdp_arrive"))}</button><button class="secondary" data-act="failing">${esc(t("mdp_fail"))}</button>`
     : st === "arrived" ? (j.proof === "photo" ? `<button class="primary" data-act="done:photo">${icon("ui-receipt")}${esc(t("mdp_photo"))}</button>`
       : `<label class="codebox">${esc(t("mdp_code"))}<input id="jobCode" inputmode="numeric" maxlength="6" data-sensitive data-field="code" value="${esc(S.typed)}" autocomplete="off"></label><button class="primary" data-act="done:code" ${S.typed.length === 6 ? "" : "disabled"}>${esc(t("ppl_at_done"))}</button><p class="hint">${esc(t("mdp_code"))}: ${esc(CODES[j.id] ?? "")}</p>`)

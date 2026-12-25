@@ -4,7 +4,8 @@
  *  LynkStat's forecast report and LynkHR's quotas and ramp. Pages are drawn only here from LynkCRM's forecast engine
  *  (ts/src/forecastlive.ts). Words live in web/office (prefix fc_). The host binds data-act (of:fc:...) and data-in (of:fc:...). */
 import { LiveForecast, FcStaffList, fcQuotaDoor, fcPartnersFrom, fcQuarterOf, fcQuarterStart, fcSubtree, FC_OPEN_CATEGORIES, FC_KINDS, FC_REASONS, FC_SCENARIOS } from "./forecastlive.js";
-import type { FcStaff, FcRow, Territory } from "./forecastlive.js";
+import { LiveTerrMap, tmPlace } from "./terrmap.js";
+import type { FcStaff, FcRow, Territory, TerritoryModel } from "./forecastlive.js";
 import { SALES_PLAN } from "./forecast.generated.js";
 import type { LiveCRM } from "./crmlive.js";
 import type { LiveDeals } from "./deallive.js";
@@ -109,6 +110,8 @@ export class FcView {
   who = "u-jean"; note: { ok: boolean; text: string } | null = null; sampleOn = false;
   f: Record<string, string> = {}; probs: Record<string, (string | null)[]> = {}; model = ""; plan = ""; snap = "";
   private grids: Record<string, DataGrid> = {};
+  /** The customer map: the engine, the squares chosen and the customers looked at closely. */
+  private tm!: LiveTerrMap; picked: number[] = []; near: string[] | null = null;
   private boundTo: LiveDeals | null = null; private E!: LiveForecast; private list = new FcStaffList();
   constructor(private c: FcCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(FC_SAME[k] ?? k, v);
@@ -118,6 +121,7 @@ export class FcView {
     const d = this.c.deals();
     if (d !== this.boundTo || !this.E) {
       this.boundTo = d; this.E = new LiveForecast(this.c.crm(), d, new FcEither(() => this.c.workforce?.() ?? null, this.list), businessCurrency(this.c.base?.(), this.c.country?.()));
+      this.tm = new LiveTerrMap(this.E); this.picked = []; this.near = null;
       this.sampleOn = false; this.model = ""; this.plan = ""; this.snap = "";
     }
     const com = this.c.commission?.() ?? null;
@@ -168,6 +172,9 @@ export class FcView {
         { key: "industries", label: "fc_col_industries", kind: "text", hint: "fc_hint_industry" },
         { key: "accounts", label: "fc_col_accounts", kind: "text", hint: "fc_hint_accounts" },
         { key: "owner", label: "fc_col_owner", kind: "choice", options: people }], 2, { kind: "geography" });
+      if (id === "fcg_m") return new DataGrid(id, [
+        { key: "account", label: "fc_col_account", kind: "choice", options: this.c.crm().liveAccounts().map((a) => [a.id, a.name] as [string, string]) },
+        { key: "place", label: "fcm_col_place", kind: "text", format: "code_short", example: "-1.9441, 30.0619", rest: true }], 2);
       if (id === "fcg_q") return new DataGrid(id, [
         { key: "territory", label: "fc_col_territory", kind: "choice", options: geo() },
         { key: "target", label: "fc_col_target", kind: "amount", format: "amount" }], 2);
@@ -236,7 +243,7 @@ export class FcView {
       return [`<strong>${fcEsc(m.name)}</strong><br><span class="note"><bdi>${fcEsc(m.id)}</bdi></span>`, `${this.c.chip(FC_MODEL_CHIP[m.state as keyof typeof FC_MODEL_CHIP])} ${fcEsc(this.t(`fc_ms_${m.state}`))}`,
         fcEsc(m.from ? this.t("fc_dates", { from: m.from, to: m.to ?? "…" }) : "—"), fcEsc(this.person(m.preparedBy)), fcEsc(m.approvedBy ? this.person(m.approvedBy) : "—"), this.acts(a)];
     });
-    const open = X.model(this.model) ?? X.models.find((m) => m.state === "planning") ?? X.modelOn(this.c.today);
+    const open = this.openModel();
     const tree = open ? this.treeRows(open.territories, (t, depth) => [`<span class="co-tree" data-depth="${Math.min(depth, 6)}">${this.terrCell(open.territories, t.code)}</span>`, fcEsc(this.t(`fc_kind_${t.kind}`)),
       fcEsc([...t.accounts.map((a) => this.accName(a)), ...t.countries, ...t.industries].join(", ") || this.t("fc_rest")), fcEsc(this.person(t.owner)), fcEsc(t.members.map((p) => this.person(p)).join(", "))]) : [];
     let plan = "";
@@ -256,9 +263,30 @@ export class FcView {
     const liveTs = this.live().filter((t) => t.kind !== "overlay");
     const ask = this.can("plan") && liveTs.length ? `<div class="acl-form">${this.select("fcMac", "macc", "fc_col_account", this.c.crm().liveAccounts().map((a) => [a.id, `${a.name} · ${X.territoryOf(a.id) ?? "—"}`] as [string, string]))}${this.select("fcMto", "mto", "fc_col_territory", liveTs.map((t) => [t.code, `${t.code} · ${t.name}`] as [string, string]))}${this.field("fcMf", "mfrom", "fc_col_from", "fc_hint_day", "numeric")}${this.select("fcMr", "mreason", "fc_col_reason", FC_REASONS.map((r) => [r, this.t(`fc_reason_${r}`)] as [string, string]))}</div><div class="acl-acts">${this.btn("askmove", "fc_ask_move")}</div>` : "";
     return `${this.top("crm_territories")}${this.section("fc_models", `${models.length ? this.table(["fc_col_model", "wf_col_state", "fc_col_dates", "fc_col_prepared", "fc_col_approved", "of_col_action"], models) : this.none("fc_no_model")}${newModel}`, "fc_models_rule")}
-      ${open ? this.section("fc_tree_of", this.table(["fc_col_territory", "fc_col_kind", "fc_col_takes", "fc_col_owner", "fc_col_members"], tree)) : ""}${plan}
+      ${open ? this.section("fc_tree_of", this.table(["fc_col_territory", "fc_col_kind", "fc_col_takes", "fc_col_owner", "fc_col_members"], tree)) : ""}${this.mapSection(open)}${plan}
       ${this.section("fc_moves", `${moves.length ? this.table(["fc_col_account", "fc_col_territory", "fc_col_from", "fc_col_reason", "wf_col_state"], moves) : this.none()}${decide}${ask}`, "fc_moves_rule")}`;
   }
+  /** The customer map: numbered marks to scale; a square with customers is a button, so touch, keys and a mouse all do the same. */
+  private mapSection(open: TerritoryModel | undefined): string {
+    const X = this.X, M = this.tm, F = M.frame(open, this.near), missing = M.missing(), geo = (open?.territories ?? []).filter((t) => t.kind !== "overlay");
+    const no = new Map(this.treeRows(geo, (t) => [t.code]).map((r, i) => [r[0]!, i + 1])), say = (ids: readonly string[]): string => ids.map((a) => this.accName(a)).join(", ");
+    const chosen = this.chosenOn(F.cells), far = F.square_m >= 10_000 ? Math.round(F.square_m / 1000) : Math.round(F.square_m / 100) / 10;
+    const cells = F.cells.map((c) => (c.accounts.length ? `<button class="fcm-c" data-act="of:fc:cell:${c.n}" aria-pressed="${this.picked.includes(c.n)}" aria-label="${fcEsc(say(c.accounts))}"></button>` : `<span class="fcm-c"></span>`)).join("");
+    const dots = F.dots.map((d) => `<span class="fcm-d" aria-hidden="true" style="left:${d.x / 100}%;top:${d.y / 100}%">${d.territory ? no.get(d.territory) ?? "–" : "–"}</span>`).join("");
+    const map = F.dots.length ? `<div class="fcm-map" role="group" aria-label="${fcEsc(this.t("fcm_title"))}">${cells}${dots}</div><p class="note">${fcEsc(this.t("fcm_scale", { n: far.toLocaleString("en") }))}</p>
+      ${(chosen.length && chosen.length < F.dots.length) || this.near ? `<div class="acl-acts">${chosen.length && chosen.length < F.dots.length ? this.btn("near", "fcm_closer") : ""}${this.near ? this.btn("all", "of_show_all") : ""}</div>` : ""}` : "";
+    const pick = !F.dots.length ? "" : chosen.length ? `<p aria-live="polite"><strong>${fcEsc(this.t("fcm_chosen", { n: chosen.length }))}</strong> ${fcEsc(say(chosen))}</p>` : `<p class="note">${fcEsc(this.t("fcm_pick"))}</p>`;
+    const give = !chosen.length || !this.can("plan") ? "" : open?.state === "planning" ? `<div class="acl-form">${this.select("fcMg", "mgive", "fc_col_territory", this.takers(geo).map((t) => [t.code, `${t.code} · ${t.name}`] as [string, string]))}</div><div class="acl-acts">${this.btn("give", "fcm_give", "primary")}</div>` : this.why("fcm_why_planning");
+    const rows = open ? this.treeRows(geo, (t, depth) => { const b = M.balance(open).find((x) => x.territory === t.code)!; return [`<span class="co-tree" data-depth="${Math.min(depth, 6)}"><span class="fcm-n">${no.get(t.code)}</span> ${this.terrCell(geo, t.code)}</span>`, `${b.customers}${b.unplaced ? `<br><span class="note">${fcEsc(this.t("fcm_col_missing"))}: ${b.unplaced}</span>` : ""}`, b.across_m === null ? "—" : fcEsc(this.t("fcm_km", { n: Math.round(b.across_m / 1000).toLocaleString("en") }))]; }) : [];
+    const known = this.c.crm().people.some((p) => p.id === this.who);
+    return this.section("fcm_title", `${map}${pick}${give}${rows.length && F.dots.length ? this.table(["fc_col_territory", "of_fig_customers", "fcm_col_across"], rows, [1, 2]) : ""}
+      ${missing.length ? `<p class="note">${fcEsc(this.t("fcm_missing", { n: missing.length }))} ${fcEsc(say(missing.slice(0, 5)))}${missing.length > 5 ? "…" : ""}</p>` : ""}
+      ${known && X.crm.liveAccounts().length ? `<h3>${fcEsc(this.t("fcm_places"))}</h3><p class="note">${fcEsc(this.t("fcm_places_rule"))}</p>${this.gridHtml("fcg_m")}<div class="acl-acts">${this.btn("places", "fcm_save")}</div>` : ""}`, "fcm_rule");
+  }
+  /** The territories that can take chosen customers: those with countries or a list of their own (terrmap.ts give). */
+  private takers(ts: readonly Territory[]): Territory[] { return ts.filter((t) => t.kind !== "overlay" && (t.countries.length || t.accounts.length)); }
+  private chosenOn(cells: readonly { n: number; accounts: string[] }[]): string[] { return cells.filter((c) => this.picked.includes(c.n)).flatMap((c) => c.accounts); }
+  private openModel(): TerritoryModel | undefined { const X = this.X; return X.model(this.model) ?? X.models.find((m) => m.state === "planning") ?? X.modelOn(this.c.today); }
   private quotasPage(): string {
     const X = this.X, period = this.period(), plans = X.plans.filter((p) => p.period === period), open = X.plan(this.plan) ?? plans.at(-1);
     const head = `<div class="acl-form">${this.field("fcPer", "period", "fc_col_period", "fmt:quarter", "text")}${this.select("fcSc", "scenario", "fc_col_scenario", FC_SCENARIOS.map((s) => [s, this.t(`fc_sc_${s}`)] as [string, string]))}</div><div class="acl-acts">${this.can("plan") ? this.btn("newplan", "fc_new_plan") : ""}</div>`;
@@ -396,6 +424,9 @@ export class FcView {
     X.submit(q, "UK-I", { commit: 15_000_000, best_case: 18_000_000 }, A);
     X.override(q, "CONT", { commit: 0, best_case: 6_000_000 }, this.t("fc_s_why_override"), J);
     X.snapshot(q, J);
+    // Sample places: the middle of the sample customers' cities, typed like anyone would.
+    for (const [name, at] of [["Halden Group", "47.6062, -122.3321"], ["Halden Cloud", "45.5152, -122.6784"], ["Halden Labs", "43.6532, -79.3832"], ["Halden Mexico", "19.4326, -99.1332"], ["Halden Brasil", "-23.5505, -46.6333"],
+      ["Halden Devices", "53.3498, -6.2603"], ["Halden Retail", "51.5072, -0.1276"], ["Halden France", "48.8566, 2.3522"], ["Halden Logistics", "53.5511, 9.9937"], ["Halden Africa", "-1.9441, 30.0619"], ["Halden Software", "12.9716, 77.5946"], ["Halden Finance", "1.3521, 103.8198"]] as const) this.tm.set(by(name), tmPlace(at), J);
     const mv = crm.liveAccounts().find((a) => a.country === "RW");
     if (mv) X.askMove({ account: mv.id, to: "UK-I", from: this.c.today, reason: "workload" }, J);
     this.f["period"] = q; this.who = J; this.sampleOn = true;
@@ -420,7 +451,7 @@ export class FcView {
     if (k !== "grid") this.note = null;
     if (k === "sample") this.loadSample();
     else if (k === "go") this.jump = v;
-    else if (k === "grid") { const rest = parts.slice(3).join(":"); for (const id of ["fcg_t", "fcg_q", "fcg_p", "fcg_r"]) { const n = this.grid(id).act(rest); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; if (n >= 0) break; } }
+    else if (k === "grid") { const rest = parts.slice(3).join(":"); for (const id of ["fcg_t", "fcg_m", "fcg_q", "fcg_p", "fcg_r"]) { const n = this.grid(id).act(rest); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; if (n >= 0) break; } }
     else if (k === "model") this.model = this.model === v ? "" : v;
     else if (k === "newmodel") { const r = X.newModel(f["mname"] ?? "", who); if (this.said(r, "fc_ok_model")) { this.model = r.id!; f["mname"] = ""; } }
     else if (k === "territories") {
@@ -428,6 +459,18 @@ export class FcView {
       const ids = (text: string): string[] => this.listOf(text).map((n) => crm.liveAccounts().find((x) => normalise(x.name) === normalise(n))?.id ?? `?${n}`);
       this.rowsSave("fcg_t", (r) => { const accounts = ids(r["accounts"] ?? ""); if (accounts.some((x) => x.startsWith("?"))) return { ok: false, why: "fc_why_account" };
         return X.setTerritory(m.id, { code: r["code"] ?? "", name: r["name"] ?? "", parent: (r["parent"] ?? "").trim() || null, kind: r["kind"] ?? "geography", accounts, countries: this.listOf((r["countries"] ?? "").toUpperCase()), industries: this.listOf(r["industries"] ?? ""), owner: r["owner"] ?? who, members: [] }, who); });
+    }
+    else if (k === "places") {
+      const n = this.rowsSave("fcg_m", (r) => this.tm.set(r["account"] ?? "", tmPlace(r["place"] ?? ""), who));
+      if (n && this.note?.ok !== false) this.note = { ok: true, text: this.t("fcm_ok_places", { n }) };
+      this.picked = []; this.near = null;
+    }
+    else if (k === "cell") { const n = Number(v); this.picked = this.picked.includes(n) ? this.picked.filter((x) => x !== n) : [...this.picked, n]; }
+    else if (k === "near") { this.near = this.chosenOn(this.tm.frame(this.openModel(), this.near).cells); this.picked = []; }
+    else if (k === "all") { this.near = null; this.picked = []; }
+    else if (k === "give") {
+      const m = this.openModel(), code = f["mgive"] || (this.takers(m?.territories ?? [])[0]?.code ?? ""), r = this.tm.give(m?.id ?? "", code, this.chosenOn(this.tm.frame(m, this.near).cells), who);
+      if (this.said(r, "fcm_ok_given", { n: r.value ?? 0, name: m?.territories.find((t) => t.code === code)?.name ?? code })) this.picked = [];
     }
     else if (k === "simulate") { const r = X.simulate(v, (f["sday"] ?? "").trim() || fcQuarterStart(fcQuarterOf(this.c.today)), who); this.said(r, "fc_ok_simulated", { n: r.sim?.rows.length ?? 0 }); }
     else if (k === "activate") this.said(X.activate(v, who), "fc_ok_active");
@@ -459,7 +502,7 @@ export class FcView {
     if (rest === "who") { this.who = value; this.note = null; }
     else if (rest.startsWith("cat:")) this.said(this.X.setCategory(Number(rest.slice(4)), value, this.who), "fc_ok_category");
     else if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
-    else if (rest.startsWith("grid:")) { const more = rest.slice(5); for (const id of ["fcg_t", "fcg_q", "fcg_p", "fcg_r"]) if (this.grid(id).input(more, value)) break; }
+    else if (rest.startsWith("grid:")) { const more = rest.slice(5); for (const id of ["fcg_t", "fcg_m", "fcg_q", "fcg_p", "fcg_r"]) if (this.grid(id).input(more, value)) break; }
     return true;
   }
 }

@@ -68,6 +68,9 @@ def problems(r):
         out.append("homes: every sign is asked, danger needs an answer, and a position is never kept")
     if not all(r["check_in"][k] is True for k in ("never_says_who_is_known", "never_shows_a_name", "never_gives_a_colour")) or r["roles"]["kiosk"]:
         out.append("check_in: the screen never says who is known, never shows a name, never gives a colour, and the kiosk sees nothing")
+    bo = r["board"]
+    if not all(bo[k] is True for k in ("never_shows_a_name", "never_says_why", "never_calls_somebody_in_danger", "nobody_is_dropped")) or not 1 <= bo["voices"] <= 2:
+        out.append("board: numbers only, never a name or a reason, staff go to somebody in danger, nobody is dropped, and at most two languages are read")
     if not {"diagnose", "prescribe", "sign", "decide_claim"} <= set(r["assist"]["never"]):
         out.append("LynkAssist never diagnoses, prescribes, signs or decides a claim")
     from core import connections  # the services a journey may name are the real ones

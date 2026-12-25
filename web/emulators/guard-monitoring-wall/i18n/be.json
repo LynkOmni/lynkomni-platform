@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "be",
+ "native": "Беларуская",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Трывогі",
+  "gwl_k_crash": "Аварыя",
+  "gwl_k_custody": "Сарваная пломба",
+  "gwl_k_other": "Трывога",
+  "gwl_k_tamper": "Умяшанне",
+  "gwl_k_theft": "Магчымы крадзеж",
+  "gwl_k_urgent": "Тэрмінова: патрэбна дыспетчарская",
+  "gwl_more": "Яшчэ трывогі: {n}",
+  "gwl_n_taken": "У працы: {n}",
+  "gwl_n_waiting": "Чакаюць: {n}",
+  "gwl_nobody": "Пакуль ніхто не ўзяў",
+  "gwl_old": "Даныя састарэлі. Апошнія навіны ў {time}.",
+  "gwl_quiet": "Няма адкрытых трывог",
+  "gwl_rule": "Трывога ніколі не з'яўляецца абвінавачаннем.",
+  "gwl_since": "З {time}",
+  "gwl_taken": "У працы",
+  "gwl_truck": "Грузавік {n}",
+  "gwl_van": "Фургон {n}",
+  "title": "Сцяна назірання LynkSentry"
+ }
+}

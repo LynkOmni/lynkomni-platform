@@ -1347,8 +1347,40 @@
    "side": "internal"
   },
   {
+   "address": "/health/board",
+   "side": "internal"
+  },
+  {
    "address": "/external/business/orders",
    "side": "external"
+  },
+  {
+   "address": "/motion/sea/bridge",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/sea/crew",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/sea/shore",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/cockpit",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/operations",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/drone",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/hangar",
+   "side": "internal"
   },
   {
    "address": "/",
@@ -2777,8 +2809,40 @@
    "kind": "workspace_only"
   },
   {
+   "path": "/health/board",
+   "kind": "workspace_only"
+  },
+  {
    "path": "/external/business/orders",
    "kind": "storefront_only"
+  },
+  {
+   "path": "/motion/sea/bridge",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/sea/crew",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/sea/shore",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/cockpit",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/operations",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/drone",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/hangar",
+   "kind": "workspace_only"
   }
  ],
  "twins": [
