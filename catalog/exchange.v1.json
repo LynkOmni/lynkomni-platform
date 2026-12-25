@@ -138,6 +138,7 @@
   "stale_s": 3600,
   "back_bps": 10,
   "keep_days": 730,
+  "far_bps": 1500,
   "through": [
    "USD",
    "EUR"

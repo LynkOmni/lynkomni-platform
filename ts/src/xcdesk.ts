@@ -14,13 +14,14 @@ import type { XcRate } from "./exchange.js";
 import { GL } from "./gl.generated.js";
 import { glCountryDefaults, glDecimals } from "./glcore.js";
 import { glAmount } from "./glview.js";
+import { xbBoardView, xbRows } from "./xcboard.js";
 import { xpHtml } from "./xcpartner.js";
 import { DataGrid } from "./datagrid.js";
 import { noticeHtml } from "./errorbox.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface XdCtx { t: Tf; icon: (id: string) => string; today: string; currency: () => string; online?: () => boolean; lang?: () => string }
-export const XD_PAGES = ["xd_pay", "xd_approve", "xd_lists", "xd_people", "xd_later", "xd_asks", "xd_month", "xd_rules"] as const;
+export const XD_PAGES = ["xd_pay", "xd_approve", "xd_lists", "xd_people", "xd_later", "xd_asks", "xd_month", "xd_shop", "xd_rules"] as const;
 const xdEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** The currency the sample table counts in (its rate is 1). */
 const XD_BASE = Object.entries(SAMPLE_USD_RATES).find(([, r]) => r === "1")![0];
@@ -75,6 +76,8 @@ export class XdView {
     const add = (name: string, cur: string, own = false): string => E.addPayee({ name, own, country: this.sampleLand(cur), currency: cur, details: `${name} ${cur}` }, "kofi").id!, s1 = add("Blue Coast Textiles", a), s2 = add("Lakeside Parts", b), w1 = add("Amina Yusuf", d), w2 = add("Daniel Otieno", d); this.shift = -4 * XD_DAY; this.market();
     E.setRules({ approve_over: this.usd(1_000), each: this.usd(20_000), day: this.usd(40_000) }, "grace"); const q1 = E.price({ from: this.home, to: a, amount: this.usd(640), country: E.payee(s1)!.country, purpose: "rent" }, "kofi"), o1 = E.place(q1.id!, { payee: s1, checked: this.now() }, "kofi").id!; E.paid(o1, "P-1"); E.settled(o1, E.orders.find((o) => o.id === o1)!.to_amount, "R-1");
     this.shift = -XD_DAY; this.market(); const q2 = E.price({ from: this.home, to: b, amount: this.usd(4_200), country: E.payee(s2)!.country, purpose: "supplier_invoice" }, "kofi"); E.place(q2.id!, { payee: s2, papers: ["invoice"], checked: this.now() }, "kofi"); this.shift = 0; this.market(); void w1; void w2;
+    E.rates.sellers.push({ id: "own", name: "Old Market Change", country: "", home: this.home, licence: "S-own", regulator: this.t("xc_sample"), until: this.now() + 90 * XD_DAY, counter: true, sells: {} });
+    E.rates.setPrices("own", this.home, others.slice(0, 5).map((cur) => { const m = this.mid(cur, this.home), one = (m[0] * 10 ** this.dec(cur)) / (m[1] * 10 ** this.dec(this.home)), per = one >= 1 ? 1 : one >= 0.01 ? 100 : 1000; return { cur, per, buy: Math.floor(one * per * 9_900), sell: Math.ceil(one * per * 10_100) }; }), 0, "ana", this.dec);
   }
   /** The shared card was passed: what waited goes on. */
   passed(): void { const go = this.pending; this.pending = null; go?.(); }
@@ -90,6 +93,7 @@ export class XdView {
     if (step === "held") { Object.assign(f, { holdto: P[1]!.currency, holdamount: amount(3_000), holddays: "60" }); this.act("of:xd:hold"); Object.assign(f, { ipayee: P[0]!.id, kind: "month", each: amount(150), cap: amount(900), start: this.dayText(5), end: this.dayText(200), second: "grace" }); this.instruct(); this.act(`of:xd:live:${X.instructions[0]?.id ?? ""}`); }
     if (step === "desk") { Object.assign(f, { dpayee: P[1]!.id, damount: amount(18_000) }); this.act("of:xd:desk"); } if (step === "ask") { Object.assign(f, { askamount: amount(900), asknote: this.t("xd_eg_template"), askdays: "14" }); this.act("of:xd:ask"); }
     if (step === "match") { const o = X.orders[0]!, d = this.dec(this.home), k = (n: number, c: number): string => (n / 10 ** c).toFixed(c); this.matchGrid().rows = [{ ref: o.ref, amount: k(o.amount, d), arrived: k(o.arrived!, this.dec(o.to)) }, { ref: "R-77", amount: "125", arrived: "430" }]; f["partner"] = o.partner; this.act("of:xd:match"); f["proof"] = X.proof(o.id, "ana").code!; this.act("of:xd:checkproof"); }
+    if (step === "shop_far") { this.shopPage(); this.shopGrid().rows[0]!["sell"] = String(10 ** 6); this.act("of:xd:prices"); } if (step === "shop_old") this.shift += 7_200; if (step === "shop_ended") this.shop()!.until = this.now();
     if (step === "rules" || step === "paused") this.who = "grace"; if (step === "paused") this.act("of:xd:pause:3");
   }
 
@@ -196,6 +200,23 @@ export class XdView {
       ${this.section("xd_check_proof", `<div class="acl-form">${this.field("xdProof", "proof", "xd_code", "57ec 068c e8b5")}</div>${this.acts(this.btn("checkproof", "xd_check_do"))}${this.proofSaid ? `<p role="status">${this.proofSaid}</p>` : ""}`)}`;
   }
 
+  // ---- a licensed money changer's own prices (the Storefront side): typed here, shown on the wall and in LynkExchange for one hour -----
+  private shopGrid(): DataGrid { return this.grid("xdshop", [{ key: "cur", label: "xs_cur", kind: "choice", options: [["", "—"], ...this.currencies()] }, { key: "per", label: "xs_per", kind: "choice", options: [["1", "1"], ["10", "10"], ["100", "100"], ["1000", "1000"]] }, { key: "buy", label: "xb_buy", kind: "amount", eg: "13.5" }, { key: "sell", label: "xb_sell", kind: "amount", eg: "13.8" }], 3); }
+  private shop(): LiveExchange["rates"]["sellers"][number] | undefined { return this.X.rates.sellers.find((s) => s.id === "own"); }
+  private shopPage(): string {
+    const X = this.X, t = this.t, R = X.rates, s = this.shop(), may = X.may(this.who, "approve"); if (!s) return `${this.top("xd_shop")}<p class="note">${xdEsc(t("xs_need"))}</p>`;
+    const ended = X.now() >= s.until, until = R.shownUntil(s.id), last = R.priced.filter((p) => p.seller === s.id).at(-1), g = this.shopGrid(); if (!g.filled().length && !this.f["shopfilled"]) { this.f["shopfilled"] = "1"; const rows = xbRows(R, s.id, this.home, this.dec, true); if (rows.length) g.rows = rows.map((r) => ({ cur: r.cur, per: String(r.per), buy: r.buy, sell: r.sell })); const fee = Object.values(s.sells)[0]?.fee ?? 0; this.f["shopfee"] = fee ? (fee / 10 ** this.dec(this.home)).toFixed(this.dec(this.home)) : ""; }
+    const state = noticeHtml(t, ended ? { level: "warning", text: t("xs_ended") } : until ? { level: "success", text: t("xs_shown", { time: this.time(until) }) } : { level: "warning", text: t("xs_hidden") });
+    return `${this.top("xd_shop")}${state}${may && !ended && Object.keys(s.sells).length ? this.acts(this.btn("still", "xs_still")) : ""}
+      ${this.section("xc_t_rates", `<p class="note">${xdEsc(t("xb_in", { cur: this.home }))}</p>${may && !ended ? `${this.gridHtml(g)}<div class="acl-form">${this.field("xdShopFee", "shopfee", "xd_fee", "0.50", "decimal")}</div>${this.f["shopfar"] ? `<label class="of-check"><input type="checkbox" data-in="of:xd:sure"${this.f["sure"] ? " checked" : ""}><span>${xdEsc(t("xs_sure"))}</span></label>` : ""}${this.acts(this.btn("prices", "acl_save", "primary"))}` : `<p class="note">${xdEsc(t(ended ? "xs_ended" : "xd_why_role"))}</p>`}${last ? `<p class="note">${xdEsc(t(last.what === "still" ? "xs_still" : "xd_l_changed"))}: ${xdEsc(this.name(last.by))}, ${xdEsc(this.when(last.t))}</p>` : ""}`, "xs_how")}
+      ${this.section("xs_wall", `<div class="xd-wall">${xbBoardView(R, s.id, this.home, { t, esc: xdEsc, icon: this.c.icon, num: (n) => { const d = n.split(".")[1]?.length ?? 0; try { return new Intl.NumberFormat(this.lang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n as unknown as number); } catch { return n; } }, money: glAmount, clock: (x) => this.time(x), name: () => "", decimals: this.dec }, 0, 99)}</div>`)}`;
+  }
+  private savePrices(): void {
+    const g = this.shopGrid(), rows = g.filled(), n = (v = ""): number | null => (v.trim() ? xcTyped(v, 4) ?? 0 : null), fee = (this.f["shopfee"] ?? "").trim() ? this.typed("shopfee") ?? -1 : 0, lines = rows.map((r) => ({ cur: r["cur"] ?? "", per: Number(r["per"] || "1"), buy: n(r["buy"]), sell: n(r["sell"]) })), WHY: Record<string, string> = { twice: "xs_twice", below: "xs_below", far: "xs_far", licence: "xs_ended", empty: "xd_why_empty", fee: "xc_bad_amount" };
+    const r = this.X.rates.setPrices("own", this.home, lines, fee, this.who, this.dec, !!this.f["sure"]); this.probs["xdshop"] = []; for (const w of r.wrong) this.probs["xdshop"]![g.rows.indexOf(rows[w.line]!)] = WHY[w.why] ?? "xs_price"; if (r.wrong.some((w) => w.why === "far")) this.f["shopfar"] = "1";
+    if (r.ok) { delete this.f["shopfar"]; delete this.f["sure"]; delete this.f["shopfilled"]; delete this.grids["xdshop"]; } this.note = r.ok ? { ok: true, text: this.t("xd_ok_saved") } : { ok: false, text: this.t(WHY[r.why!] ?? "xs_price") };
+  }
+
   // ---- the owner's limits -------------------------------------------------------------------------------------------------------------
   private rulesPage(): string {
     const X = this.X, t = this.t, R = X.rules, owner = X.may(this.who, "set"), show = (n: number | null): string => (n === null ? xdEsc(t("xd_no_limit")) : this.money(n, this.home)), log = [...X.log].reverse().filter((l) => XD_LOG[l.what]).slice(0, 12);
@@ -212,7 +233,7 @@ export class XdView {
 
   draw(page: string): string {
     if (!this.X.partners.length) return `<h1>${xdEsc(this.t(`of_page_${page}`))}</h1><div class="of-empty"><p>${xdEsc(this.t("coming_soon"))}</p>${this.acts(this.btn("sample", "xc_try", "primary"))}</div>`;
-    switch (page) { case "xd_pay": return this.payPage(); case "xd_approve": return this.approvePage(); case "xd_lists": return this.listsPage(); case "xd_people": return this.peoplePage(); case "xd_later": return this.laterPage(); case "xd_asks": return this.asksPage(); case "xd_month": return this.monthPage(); case "xd_rules": return this.rulesPage(); default: return ""; }
+    switch (page) { case "xd_pay": return this.payPage(); case "xd_approve": return this.approvePage(); case "xd_lists": return this.listsPage(); case "xd_people": return this.peoplePage(); case "xd_later": return this.laterPage(); case "xd_asks": return this.asksPage(); case "xd_month": return this.monthPage(); case "xd_shop": return this.shopPage(); case "xd_rules": return this.rulesPage(); default: return ""; }
   }
 
   // ---- what a press does ------------------------------------------------------------------------------------------------------------
@@ -279,6 +300,8 @@ export class XdView {
     else if (k === "match") { const rows = this.matchGrid().filled().map((r) => ({ ref: (r["ref"] ?? "").trim(), amount: xcTyped(r["amount"] ?? "", this.dec(this.home)) ?? 0, arrived: this.arrivedOf(r) })), [from, until] = this.span(); this.matched = X.matchList(f["partner"] ?? "", rows, from, until, this.who); this.note = null; }
     else if (k === "checkproof") { const r = X.checkProof((f["proof"] ?? "").replace(/\s/g, "")); this.proofSaid = r.result === "passed" ? `<strong>${xdEsc(this.t("xd_passed"))}</strong> ${this.money(r.amount!, r.from!)} → ${this.money(r.arrived!, r.to!)} · ${xdEsc(r.day!)} · ${xdEsc(r.partner!)}` : `<strong>${xdEsc(this.t("xd_not_passed"))}</strong>`; }
     else if (k === "rules") { const n = (key: string): number | null | undefined => ((f[key] ?? "").trim() === "" ? null : this.typed(key) ?? undefined), x = { approve_over: n("over"), each: n("eachmax"), day: n("daymax") }; if (Object.values(x).includes(undefined)) this.said({ ok: false, why: "amount" }, ""); else this.said(X.setRules(x as { approve_over: number | null; each: number | null; day: number | null }, this.who), "xd_ok_saved"); }
+    else if (k === "prices") { if (X.may(this.who, "approve")) this.savePrices(); else this.said({ ok: false, why: "not_allowed" }, ""); }
+    else if (k === "still") { const r = X.may(this.who, "approve") ? X.rates.stillRight("own", this.who) : { ok: false, why: "not_allowed" }; this.note = r.ok ? null : { ok: false, text: this.t(r.why === "licence" ? "xs_ended" : "xd_why_role") }; }
     else if (k === "pause") this.said(X.pause(Number(v), this.who), "xc_pause");
     else if (k === "in") this.said(X.letIn(v, this.who), "xd_ok_saved"); else if (k === "out") this.said(X.letOut(v, this.who), "xd_ok_saved");
     else if (k === "grid") { const g = Object.values(this.grids).find((x) => v.startsWith(`${x.id}:`)); if (g) { const n = g.act(v); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; } }
@@ -291,6 +314,7 @@ export class XdView {
     if (!key.startsWith("of:xd:")) return false; const k = key.slice(6);
     if (k === "who") { this.who = value; this.note = null; this.less = null; return true; }
     if (k === "trusted") { this.said(this.X.setRules({ trusted_only: !this.X.rules.trusted_only }, this.who), "xd_ok_saved"); return true; }
+    if (k === "sure") { if (this.f["sure"]) delete this.f["sure"]; else this.f["sure"] = "1"; return true; }
     if (k === "papers") { if (this.f["papers"]) delete this.f["papers"]; else this.f["papers"] = "1"; return true; }
     if (k.startsWith("grid:")) { const g = Object.values(this.grids).find((x) => k.slice(5).startsWith(`${x.id}:`)); return g ? (g.input(k.slice(5), value), false) : false; }
     if (k.startsWith("f:")) { const id = k.slice(2); this.f[id] = value; if (["payee", "side", "purpose", "rate"].includes(id)) { this.quote = ""; this.ways = []; } return ["payee", "purpose", "rate", "kind", "side", "holdamount", "holddays", "holdto"].includes(id); }

@@ -12,6 +12,7 @@ import type { UserState } from "../../../ts/src/pos.js";
 import { DeviceMode, wireDevice, deviceChoiceHtml } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
+import { wireOutLinks } from "../../../ts/src/outlink.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
 import { codeFieldHtml, wireCodes } from "../../../ts/src/codefield.js";
 import { stepUpHtml, stepUpOpen, waysAct, waysInput, waysStart, waysTyped, type WaysLook } from "../../../ts/src/waysview.js";
@@ -21,7 +22,7 @@ import type { XcPartner } from "../../../ts/src/xclive.js";
 import { LiveRates } from "../../../ts/src/xcratelive.js";
 import { xcTyped } from "../../../ts/src/exchange.js";
 import type { XcRate } from "../../../ts/src/exchange.js";
-import { xvAct, xvFresh, xvHtml, xvPlace, xvQuote } from "../../../ts/src/xcphone.js";
+import { xvAct, xvFresh, xvHtml, xvPlace, xvRisk, xvQuote } from "../../../ts/src/xcphone.js";
 import type { XvLook, XvTab } from "../../../ts/src/xcphone.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
@@ -62,13 +63,13 @@ function seed(): void {
   SHIFT = 0; MOVE = 0; const f = from(), home = (c: string): string => DATA.packOrder.find((k) => DATA.packs[k]!.currency === c && !DATA.packs[k]!.sample) ?? DATA.packOrder[0]!; TOS = Object.keys(SAMPLE_USD_RATES).filter((c) => c !== f && DATA.packOrder.some((k) => DATA.packs[k]!.currency === c)).sort().slice(0, 5).map((cur) => ({ cur, country: home(cur) })); PAIRS = TOS.map((c) => `${f}-${c.cur}`);
   X = new LiveExchange([{ id: ME, role: "owner", name: "Ama Mensah" }], "sample", now, "Free", f, new LiveRates(now), [partner("204", "Baobab Transfers", 40, [1, 0.5, 3]), partner("317", "Harbour Exchange", 25, [2, 1.5, 4])]); WY.step = null; F = xvFresh(TOS[0]!.cur);
   SHIFT = -9 * DAY; for (const c of TOS) { X.addPayee({ name: "Ama Mensah", own: true, country: c.country, currency: c.cur, details: `own ${c.cur}` }, ME); if (TOS.indexOf(c) < 2) X.addPayee({ name: "Kofi Boateng", country: c.country, currency: c.cur, details: `kofi ${c.cur}` }, ME); } SHIFT = 0;
-  for (const [id, name, bps, fee, counter] of [["s1", "Old Market Change", 60, 0, true], ["s2", "River Bureau", 90, 0.3, false]] as const) X.rates.sellers.push({ id, name, country: "", licence: `S-${id}`, regulator: "", until: now() + 90 * DAY, counter, sells: Object.fromEntries(TOS.map((c) => { const m = mid(f, c.cur); return [`${f}-${c.cur}`, { rate: [m[0] * (10_000 - bps), m[1] * 10_000] as const, fee: fee ? dollars(fee) : 0, least: 1, most: 10 ** 12, t: now() }]; })) });
+  for (const [id, name, bps, fee, counter] of [["s1", "Old Market Change", 60, 0, true], ["s2", "River Bureau", 90, 0.3, false]] as const) X.rates.sellers.push({ id, name, country: "", home: f, licence: `S-${id}`, regulator: "", until: now() + 90 * DAY, counter, sells: Object.fromEntries(TOS.map((c) => { const m = mid(f, c.cur); return [`${f}-${c.cur}`, { rate: [m[0] * (10_000 - bps), m[1] * 10_000] as const, fee: fee ? dollars(fee) : 0, least: 1, most: 10 ** 12, t: now() }]; })) });
   market();
 }
 const readMoney = (text: string, cur: string): number | null => xcTyped(text, decimals(cur));
 /** "2 days" in the language's own plural form; a browser without that language uses the pack's own word. */
 const daysText = (n: number): string => { try { const f = new Intl.NumberFormat(locale(), { style: "unit", unit: "day", unitDisplay: "long" }), l = f.resolvedOptions().locale; if (!S.lang.startsWith("xx") && l.split("-")[0] === S.lang.split("-")[0]) return f.format(n); } catch { /* the pack's word below */ } return t("xc_days", { n: num(String(n)) }); };
-const look = (): XvLook => ({ t, esc, icon: (id) => icon(id), money: (n, cur) => C.money(n, cur), clock: (s) => C.clock(s * 1000), date: (s) => C.date(s * 1000), num, days: daysText, online: S.online, me: ME, from: from(), tos: TOS, decimals, parse: readMoney, source: (name) => (name === "Sample" ? t("xc_sample") : name), curName: (cur) => { try { return `${new Intl.DisplayNames([locale()], { type: "currency" }).of(cur) ?? cur} (${cur})`; } catch { return cur; } } });
+const look = (): XvLook => ({ t, esc, icon: (id) => icon(id), money: (n, cur) => C.money(n, cur), clock: (s) => C.clock(s * 1000), date: (s) => C.date(s * 1000), num, days: daysText, online: S.online, me: ME, from: from(), tos: TOS, decimals, parse: readMoney, adult: true, land: C.pack().code, source: (name) => (name === "Sample" ? t("xc_sample") : name), curName: (cur) => { try { return `${new Intl.DisplayNames([locale()], { type: "currency" }).of(cur) ?? cur} (${cur})`; } catch { return cur; } } });
 
 const DM = new DeviceMode(DEVICES, "smartphone");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => null, back: () => undefined, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
@@ -77,7 +78,7 @@ const last = () => X.orders.at(-1);
 function draw(): void {
   const el = $("#screen"), top = el.scrollTop; DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); X.online = S.online; for (const p of X.partners) p.signed = !S.realUser; for (const s of X.rates.sellers) s.country = TOS.find((c) => c.cur === F.to)?.country ?? "";
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned); applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
-  el.innerHTML = `<p class="qp-addr" dir="ltr">lynkomni.com/exchange</p>${WY.step ? `<div class="xv-body" data-wait-area data-shape="record">${stepUpHtml(wyLook(), WY)}</div>` : xvHtml(X, F, look())}`; el.scrollTop = top; wireNotices(el); wireCodes(el, { t, lang: S.lang });
+  el.innerHTML = `<p class="qp-addr" dir="ltr">lynkomni.com/exchange</p>${WY.step ? `<div class="xv-body" data-wait-area data-shape="record">${stepUpHtml(wyLook(), WY)}</div>` : xvHtml(X, F, look())}`; el.scrollTop = top; wireNotices(el); wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "" }); wireCodes(el, { t, lang: S.lang });
   const o = last(), tl = $("#till"), b = (a: string, k: string, on: boolean): string => `<button type="button" data-act="site:${a}"${on ? "" : " disabled"}>${esc(t(k))}</button>`; applyRoot(tl, W);
   tl.innerHTML = `<h3>${esc(t("xc_play"))}</h3><div class="tbtns">${b("paid", "xc_b_paid", o?.state === "placed")}${b("check", "xc_checking", o?.state === "paid")}${b("arrive", "xc_arrived", o?.state === "paid" || o?.state === "checking")}${b("not", "xc_b_not", o?.state === "placed" || o?.state === "paid" || o?.state === "checking")}${b("back", "xc_refunded", o?.state === "refund_due")}${b("day", "xc_b_day", true)}${b("move", "xc_b_rate", true)}</div>`;
   pageWaiting(WAIT, S, el, t, draw);
@@ -100,13 +101,13 @@ function place(): void { const id = xvPlace(X, F, look()); if (id) LOG.emit("Exc
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "real", "dark", "lang", "turn"], S, W, C) + deviceChoiceHtml(DM, t) + hardwareNoneHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["start", "price", "why", "about_partner", "add_person", "waiting_time", "must_arrive", "bad_amount", "over", "step_up", "on_the_way", "arrived", "link", "proof", "late", "not_delivered", "refunded", "same_again", "rates", "alert", "alert_hit", "old_rate", "protection", "paused", "over_limit", "practice", "coming_soon", "empty", "offline"], (k) => {
+  stateButtons($("#stateButtons"), ["start", "price", "why", "about_partner", "add_person", "waiting_time", "must_arrive", "bad_amount", "over", "step_up", "on_the_way", "arrived", "link", "proof", "late", "not_delivered", "refunded", "same_again", "rates", "alert", "alert_hit", "old_rate", "shop", "crypto", "crypto_ok", "protection", "paused", "over_limit", "practice", "coming_soon", "empty", "offline"], (k) => {
     S.online = true; S.realUser = false; seed(); const go = (tab: XvTab): void => act(`xc:tab:${tab}`), amount = (n: number): string => (dollars(n) / 10 ** decimals(from())).toFixed(decimals(from())), price = (n = 100): void => { F.amount = amount(n); act("xc:price"); }, kofi = (): string => X.payees.find((p) => !p.own && p.currency === F.to)!.id, pay = (n = 100): void => { price(n); act(`xc:pick:${kofi()}`); place(); draw(); };
     if (["price", "why", "about_partner", "add_person", "waiting_time", "over", "step_up"].includes(k)) price(); if (k === "why") act("xc:why"); if (k === "about_partner") act("xc:about"); if (k === "add_person" || k === "waiting_time") act("xc:add"); if (k === "waiting_time") { F.name = "Esi Owusu"; F.account = "0123 4567 8901"; act("xc:save"); }
     if (k === "must_arrive") { act("xc:side:want"); F.amount = "250"; act("xc:price"); } if (k === "bad_amount") { F.amount = "0"; act("xc:price"); } if (k === "over") SHIFT += 61; if (k === "step_up") { act(`xc:pick:${kofi()}`); act("xc:go"); }
     if (["on_the_way", "arrived", "link", "proof", "late", "not_delivered", "refunded", "same_again"].includes(k)) { pay(); act("site:paid"); } if (["arrived", "proof", "same_again"].includes(k)) act("site:arrive"); if (k === "link") act(`xc:link:${last()!.id}`); if (k === "proof") act(`xc:proof:${last()!.id}`);
     if (k === "late") { SHIFT += 3_600; market(); } if (k === "not_delivered" || k === "refunded") act("site:not"); if (k === "refunded") act("site:back"); if (k === "same_again") { go("send"); price(); act(`xc:pick:${kofi()}`); }
-    if (["rates", "alert", "alert_hit", "old_rate"].includes(k)) go("rates"); if (k === "alert" || k === "alert_hit") { const r = X.rates.rate(from(), F.to)!; X.rates.alert(ME, `${from()}-${F.to}`, [r.rate[0] * 105, r.rate[1] * 100]); } if (k === "alert_hit") act("site:move"); if (k === "old_rate") SHIFT += 7_200;
+    if (["rates", "alert", "alert_hit", "old_rate", "shop", "crypto", "crypto_ok"].includes(k)) go("rates"); if (k === "alert" || k === "alert_hit") { const r = X.rates.rate(from(), F.to)!; X.rates.alert(ME, `${from()}-${F.to}`, [r.rate[0] * 105, r.rate[1] * 100]); } if (k === "alert_hit") act("site:move"); if (k === "old_rate") SHIFT += 7_200; if (k === "shop") act("xc:shop:s1"); if (k.startsWith("crypto")) { const land = C.pack().code; X.rates.cryptoYes = [land]; for (const [id, name, site] of [["c1", "Sample Coin House", "https://coins.example.com/"], ["c2", "Sample Digital Exchange", "https://digital.example.com/"]] as const) X.rates.crypto.push({ id, name, country: land, licence: `C-${id}`, until: now() + 90 * DAY, fee_text: "0.2%", checked: now() - 3 * DAY, site }); } if (k === "crypto_ok") { act("xc:coin:c1"); xvRisk(X, F, look(), true); }
     if (k === "protection" || k === "paused") go("safe"); if (k === "protection") { F.word = "Blue heron"; act("xc:word"); } if (k === "paused") act("xc:pause:7");
     if (k === "over_limit") { X.setRules({ each: dollars(50) }, ME); price(); act(`xc:pick:${kofi()}`); place(); } if (k === "practice") { S.realUser = true; X.partners.forEach((p) => { p.signed = false; }); act("xc:practice"); price(); } if (k === "coming_soon") { S.realUser = true; panel(); } if (k === "empty") go("orders"); if (k === "offline") { price(); S.online = false; }
     $("#screen").scrollTop = 0; draw();
@@ -115,7 +116,7 @@ function panel(): void {
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? "", k = /^xc:(amount|name|account|target|word|each|day)$/.exec(f)?.[1] as "amount" | "name" | "account" | "target" | "word" | "each" | "day" | undefined; if (k) F[k] = plain(el.value).slice(0, 80); if (f.startsWith("wy:")) { waysInput(WY, f, el.value, el.checked); waysTyped(document, WY, f, t); } });
-  document.addEventListener("change", (e) => { const el = e.target as HTMLInputElement & HTMLSelectElement, f = el.dataset["in"]; if (f === "xc:to" && TOS.some((c) => c.cur === el.value)) { Object.assign(F, { to: el.value, quote: "", payee: "", msg: "", good: "" }); draw(); } if (f === "xc:trusted") { X.setRules({ trusted_only: el.checked }, ME); draw(); } });
+  document.addEventListener("change", (e) => { const el = e.target as HTMLInputElement & HTMLSelectElement, f = el.dataset["in"]; if (f === "xc:to" && TOS.some((c) => c.cur === el.value)) { Object.assign(F, { to: el.value, quote: "", payee: "", msg: "", good: "" }); draw(); } if (f === "xc:risk") { xvRisk(X, F, look(), el.checked); draw(); } if (f === "xc:trusted") { X.setRules({ trusted_only: el.checked }, ME); draw(); } });
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement & HTMLSelectElement; if (DEV.change(el)) return; const was = S.country; if (panelChange(el, S, DATA)) panel(); if (S.country !== was) seed(); draw(); });
   let live = false;

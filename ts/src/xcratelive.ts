@@ -8,8 +8,10 @@ import type { XcRate } from "./exchange.js";
 export interface XrPoint { pair: string; rate: XcRate; t: number; source: string }
 export interface XrSeen { rate: XcRate; t: number; source: string; old: boolean; worked_out: boolean }
 export interface XrAlert { id: string; who: string; pair: string; target: XcRate; up: boolean; armed: boolean; told: number[]; ended: boolean }
-export interface XrSeller { id: string; name: string; country: string; licence: string; regulator: string; until: number; counter: boolean; sells: Record<string, { rate: XcRate; fee: number; least: number; most: number; t: number }> }
-export interface XrCrypto { id: string; name: string; country: string; licence: string; until: number; fee_text: string; checked: number }
+export interface XrSeller { id: string; name: string; country: string; /** the currency its prices are in */ home: string; licence: string; regulator: string; until: number; counter: boolean; sells: Record<string, { rate: XcRate; fee: number; least: number; most: number; t: number }> }
+export interface XrCrypto { id: string; name: string; country: string; licence: string; until: number; fee_text: string; checked: number; site: string }
+/** One line of a seller's own prices: ten-thousandths of the home currency for `per` whole units; null where it does not buy or sell. */
+export interface XrPrice { cur: string; per: number; buy: number | null; sell: number | null }
 export interface XrRes { ok: boolean; why?: string; id?: string }
 const xrNo = (why: string): XrRes => ({ ok: false, why }), xrCur = (c: string): boolean => /^[A-Z]{3,5}$/.test(c), XR = EXCHANGE_RULES.rates;
 
@@ -22,6 +24,8 @@ export class LiveRates {
   cryptoYes: string[] = [];
   watch: Record<string, string[]> = {};
   warned: { who: string; exchange: string; t: number }[] = [];
+  /** Who changed or confirmed a seller's prices, and when. */
+  priced: { seller: string; by: string; t: number; what: "changed" | "still" }[] = [];
   private n = 0;
   private lastBy = new Map<string, XrPoint[]>();
   constructor(public now: () => number, public limit: () => number | null = () => EXCHANGE_RULES.limits.rate_alerts[0]) {}
@@ -60,6 +64,24 @@ export class LiveRates {
   }
   /** The rate board in a shop window: that seller's own rates, and nothing older than an hour. */
   board(seller: string): { pair: string; rate: XcRate; t: number }[] { const s = this.sellers.find((x) => x.id === seller), t = this.now(); return !s || t >= s.until ? [] : Object.entries(s.sells).filter(([, o]) => t - o.t <= XR.stale_s).map(([pair, o]) => ({ pair, rate: o.rate, t: o.t })).sort((a, b) => (a.pair < b.pair ? -1 : 1)); }
+
+  /** The seller types its own prices: all of them or none. A price far from the market is asked about once and kept when the person is
+   *  sure. A licence that has ended shows nothing, so it saves nothing. */
+  setPrices(seller: string, home: string, rows: readonly XrPrice[], fee: number, by: string, decimals: (cur: string) => number, sure = false): XrRes & { wrong: { line: number; why: string }[] } {
+    const s = this.sellers.find((x) => x.id === seller), no = (why: string, wrong: { line: number; why: string }[] = []) => ({ ok: false, why, wrong }); if (!s) return no("no_seller"); if (this.now() >= s.until) return no("licence"); if (!rows.length) return no("empty"); if (!Number.isSafeInteger(fee) || fee < 0) return no("fee");
+    const wrong: { line: number; why: string }[] = [], H = 10 ** decimals(home), sells: XrSeller["sells"] = {}, seen = new Set<string>(), t = this.now(), least = (p: string): { least: number; most: number } => ({ least: s.sells[p]?.least ?? 1, most: s.sells[p]?.most ?? 10 ** 12 });
+    rows.forEach((r, line) => {
+      const bad = (why: string): void => { wrong.push({ line, why }); }, D = 10 ** decimals(r.cur), okN = (n: number | null): boolean => n === null || (Number.isSafeInteger(n) && n > 0 && Number.isSafeInteger(n * H));
+      if (!xrCur(r.cur) || r.cur === home) return bad("currency"); if (seen.has(r.cur)) return bad("twice"); seen.add(r.cur); if (![1, 10, 100, 1000].includes(r.per) || !okN(r.buy) || !okN(r.sell) || (r.buy === null && r.sell === null)) return bad("price"); if (r.buy !== null && r.sell !== null && r.sell < r.buy) return bad("below");
+      const base = 10_000 * r.per * D, m = this.rate(r.cur, home); if (!sure && m && !m.old && [r.buy, r.sell].some((n) => { if (n === null) return false; const at = BigInt(n * H) * BigInt(m.rate[1]) * 10_000n, mid = BigInt(base) * BigInt(m.rate[0]); return at > mid * BigInt(10_000 + XR.far_bps) || at < mid * BigInt(10_000 - XR.far_bps); })) return bad("far");
+      if (r.buy !== null) sells[`${r.cur}-${home}`] = { rate: [r.buy * H, base], fee, ...least(`${r.cur}-${home}`), t }; if (r.sell !== null) sells[`${home}-${r.cur}`] = { rate: [base, r.sell * H], fee, ...least(`${home}-${r.cur}`), t };
+    });
+    if (wrong.length) return no(wrong[0]!.why, wrong); s.sells = sells; this.priced.push({ seller, by, t, what: "changed" }); return { ok: true, wrong };
+  }
+  /** "The prices are still right": the same prices for one more hour, said by a person and never by themselves. */
+  stillRight(seller: string, by: string): XrRes { const s = this.sellers.find((x) => x.id === seller), t = this.now(); if (!s) return xrNo("no_seller"); if (t >= s.until) return xrNo("licence"); if (!Object.keys(s.sells).length) return xrNo("empty"); for (const o of Object.values(s.sells)) o.t = t; this.priced.push({ seller, by, t, what: "still" }); return { ok: true }; }
+  /** Until when the wall and LynkExchange show this seller's prices, or null when they show none now. */
+  shownUntil(seller: string): number | null { const b = this.board(seller), s = this.sellers.find((x) => x.id === seller); return b.length ? Math.min(s!.until, Math.min(...b.map((x) => x.t)) + XR.stale_s) : null; }
 
   // ---- crypto: a list of licensed exchanges with the fees they publish; the person chooses
   exchanges(country: string): XrCrypto[] { return this.cryptoYes.includes(country) ? this.crypto.filter((x) => x.country === country && this.now() < x.until).sort((a, b) => (a.name < b.name ? -1 : 1)) : []; }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-xsrzsFDTd1yHgSiYv2SX1kGbel5imLKaQ5S7L3nYaUA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kX4ulk3IcmjWVHsIN/FzO+i8V5/f6ViplBJGa/+yZks='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkDScreen</title>
 <meta name="description" content="Interactive emulator of LynkDScreen, the main calling screen of LynkQueue: the tickets being called and their counters, the chime and the voice, back soon, how many are waiting and the QR code to join, with or without internet.">
@@ -11756,7 +11756,7 @@ function sampleRate(from, to, decimals) { const q = sampleQuote(from, to, 1_000_
 // ---- ts/src/exchange.generated.js
 const XC_LEVELS = [[0, 50], [100000, 40], [1000000, 30], [10000000, 20]];
 const TIER_PART_BPS = [50, 40, 30, 20];
-const EXCHANGE_RULES = { "version": 1, "agreed": "2026-11-18 (EXCHANGE UPDATE, master blueprint section 65)", "rule": "LynkOmni never holds, pools or settles money and never runs a market: every exchange goes through a licensed partner, and only the partner's own answer moves it on. The first price shown is the full price, beside the mid-market rate. Nothing about an exchange is queued offline. Crypto is prices to watch, lessons and a referral to a licensed exchange, nothing else. The partner checks identity and alone holds or refuses a payment; a flag is never an accusation. LynkAssist never commits an exchange. The protections are on every plan. LynkExchange works on its own; every other service is handed in.", "tiers": ["Free", "Plus", "Pro", "Max"], "level_currency": "USD", "kinds": ["convert", "send", "invoice_in", "bill_out"], "ways": ["bank", "mobile_money", "counter"], "states": { "waiting": ["placed", "cancelled"], "placed": ["paid", "failed", "cancelled"], "paid": ["checking", "settled", "refund_due"], "checking": ["paid", "settled", "refund_due"], "refund_due": ["refunded"], "settled": [], "failed": [], "refunded": [], "cancelled": [] }, "roles": { "see": ["owner", "manager", "accountant", "staff"], "prepare": ["owner", "manager", "accountant", "staff"], "approve": ["owner", "manager"], "set": ["owner"] }, "limits": { "people": [1, 3, 10, null], "batch_payees": [0, 50, 1000, null], "scheduled_and_targets": [1, 10, null, null], "rate_alerts": [3, 25, null, null] }, "needs": { "templates": "Plus", "several_receivers": "Plus", "two_people": "Plus", "hold_rate": "Pro", "large_amounts_desk": "Pro" }, "protect": { "step_s": 300, "new_payee_wait_s": 86400, "pause_days_max": 7, "word_min": 4, "word_max": 30, "price_slip_bps": 10, "same_day_s": 86400, "double_days": 30 }, "flags": { "kinds": ["much_bigger", "many_quickly"], "bigger_times": 5, "bigger_after": 3, "quick_count": 5, "quick_s": 600 }, "instruction": { "every": ["week", "month"], "tell_before_s": 86400, "late_s": 86400, "most_days": 366 }, "ask": { "most_days": 90 }, "rates": { "stale_s": 3600, "back_bps": 10, "keep_days": 730, "through": ["USD", "EUR"] }, "crypto": { "min_age_ok": "adult only", "referral_cents": 0 }, "templates": ["school_fees", "supplier_invoice", "salaries", "rent", "medical"], "log": ["person_let_in", "person_out", "rule_set", "payee_added", "payee_changed", "payee_stopped", "prepared", "approved", "approval_refused", "placed", "cancelled", "paid", "checking", "settled", "failed", "refund_due", "refunded", "fee_back", "paused", "word_set", "instruction_asked", "instruction_live", "instruction_ended", "held_rate", "hold_ended", "desk_asked", "ask_made", "ask_ended", "proof_made", "statement_checked", "flagged", "refused"] };
+const EXCHANGE_RULES = { "version": 1, "agreed": "2026-11-18 (EXCHANGE UPDATE, master blueprint section 65)", "rule": "LynkOmni never holds, pools or settles money and never runs a market: every exchange goes through a licensed partner, and only the partner's own answer moves it on. The first price shown is the full price, beside the mid-market rate. Nothing about an exchange is queued offline. Crypto is prices to watch, lessons and a referral to a licensed exchange, nothing else. The partner checks identity and alone holds or refuses a payment; a flag is never an accusation. LynkAssist never commits an exchange. The protections are on every plan. LynkExchange works on its own; every other service is handed in.", "tiers": ["Free", "Plus", "Pro", "Max"], "level_currency": "USD", "kinds": ["convert", "send", "invoice_in", "bill_out"], "ways": ["bank", "mobile_money", "counter"], "states": { "waiting": ["placed", "cancelled"], "placed": ["paid", "failed", "cancelled"], "paid": ["checking", "settled", "refund_due"], "checking": ["paid", "settled", "refund_due"], "refund_due": ["refunded"], "settled": [], "failed": [], "refunded": [], "cancelled": [] }, "roles": { "see": ["owner", "manager", "accountant", "staff"], "prepare": ["owner", "manager", "accountant", "staff"], "approve": ["owner", "manager"], "set": ["owner"] }, "limits": { "people": [1, 3, 10, null], "batch_payees": [0, 50, 1000, null], "scheduled_and_targets": [1, 10, null, null], "rate_alerts": [3, 25, null, null] }, "needs": { "templates": "Plus", "several_receivers": "Plus", "two_people": "Plus", "hold_rate": "Pro", "large_amounts_desk": "Pro" }, "protect": { "step_s": 300, "new_payee_wait_s": 86400, "pause_days_max": 7, "word_min": 4, "word_max": 30, "price_slip_bps": 10, "same_day_s": 86400, "double_days": 30 }, "flags": { "kinds": ["much_bigger", "many_quickly"], "bigger_times": 5, "bigger_after": 3, "quick_count": 5, "quick_s": 600 }, "instruction": { "every": ["week", "month"], "tell_before_s": 86400, "late_s": 86400, "most_days": 366 }, "ask": { "most_days": 90 }, "rates": { "stale_s": 3600, "back_bps": 10, "keep_days": 730, "far_bps": 1500, "through": ["USD", "EUR"] }, "crypto": { "min_age_ok": "adult only", "referral_cents": 0 }, "templates": ["school_fees", "supplier_invoice", "salaries", "rent", "medical"], "log": ["person_let_in", "person_out", "rule_set", "payee_added", "payee_changed", "payee_stopped", "prepared", "approved", "approval_refused", "placed", "cancelled", "paid", "checking", "settled", "failed", "refund_due", "refunded", "fee_back", "paused", "word_set", "instruction_asked", "instruction_live", "instruction_ended", "held_rate", "hold_ended", "desk_asked", "ask_made", "ask_ended", "proof_made", "statement_checked", "flagged", "refused"] };
 
 // ---- ts/src/exchange.js
 const xbig = (n) => BigInt(n);
@@ -11863,6 +11863,7 @@ class LiveRates {
     cryptoYes = [];
     watch = {};
     warned = [];
+    priced = [];
     n = 0;
     lastBy = new Map();
     constructor(now, limit = () => EXCHANGE_RULES.limits.rate_alerts[0]) {
@@ -11950,6 +11951,49 @@ class LiveRates {
         return L;
     }
     board(seller) { const s = this.sellers.find((x) => x.id === seller), t = this.now(); return !s || t >= s.until ? [] : Object.entries(s.sells).filter(([, o]) => t - o.t <= XR.stale_s).map(([pair, o]) => ({ pair, rate: o.rate, t: o.t })).sort((a, b) => (a.pair < b.pair ? -1 : 1)); }
+    setPrices(seller, home, rows, fee, by, decimals, sure = false) {
+        const s = this.sellers.find((x) => x.id === seller), no = (why, wrong = []) => ({ ok: false, why, wrong });
+        if (!s)
+            return no("no_seller");
+        if (this.now() >= s.until)
+            return no("licence");
+        if (!rows.length)
+            return no("empty");
+        if (!Number.isSafeInteger(fee) || fee < 0)
+            return no("fee");
+        const wrong = [], H = 10 ** decimals(home), sells = {}, seen = new Set(), t = this.now(), least = (p) => ({ least: s.sells[p]?.least ?? 1, most: s.sells[p]?.most ?? 10 ** 12 });
+        rows.forEach((r, line) => {
+            const bad = (why) => { wrong.push({ line, why }); }, D = 10 ** decimals(r.cur), okN = (n) => n === null || (Number.isSafeInteger(n) && n > 0 && Number.isSafeInteger(n * H));
+            if (!xrCur(r.cur) || r.cur === home)
+                return bad("currency");
+            if (seen.has(r.cur))
+                return bad("twice");
+            seen.add(r.cur);
+            if (![1, 10, 100, 1000].includes(r.per) || !okN(r.buy) || !okN(r.sell) || (r.buy === null && r.sell === null))
+                return bad("price");
+            if (r.buy !== null && r.sell !== null && r.sell < r.buy)
+                return bad("below");
+            const base = 10_000 * r.per * D, m = this.rate(r.cur, home);
+            if (!sure && m && !m.old && [r.buy, r.sell].some((n) => { if (n === null)
+                return false; const at = BigInt(n * H) * BigInt(m.rate[1]) * 10000n, mid = BigInt(base) * BigInt(m.rate[0]); return at > mid * BigInt(10_000 + XR.far_bps) || at < mid * BigInt(10_000 - XR.far_bps); }))
+                return bad("far");
+            if (r.buy !== null)
+                sells[`${r.cur}-${home}`] = { rate: [r.buy * H, base], fee, ...least(`${r.cur}-${home}`), t };
+            if (r.sell !== null)
+                sells[`${home}-${r.cur}`] = { rate: [base, r.sell * H], fee, ...least(`${home}-${r.cur}`), t };
+        });
+        if (wrong.length)
+            return no(wrong[0].why, wrong);
+        s.sells = sells;
+        this.priced.push({ seller, by, t, what: "changed" });
+        return { ok: true, wrong };
+    }
+    stillRight(seller, by) { const s = this.sellers.find((x) => x.id === seller), t = this.now(); if (!s)
+        return xrNo("no_seller"); if (t >= s.until)
+        return xrNo("licence"); if (!Object.keys(s.sells).length)
+        return xrNo("empty"); for (const o of Object.values(s.sells))
+        o.t = t; this.priced.push({ seller, by, t, what: "still" }); return { ok: true }; }
+    shownUntil(seller) { const b = this.board(seller), s = this.sellers.find((x) => x.id === seller); return b.length ? Math.min(s.until, Math.min(...b.map((x) => x.t)) + XR.stale_s) : null; }
     exchanges(country) { return this.cryptoYes.includes(country) ? this.crypto.filter((x) => x.country === country && this.now() < x.until).sort((a, b) => (a.name < b.name ? -1 : 1)) : []; }
     refer(who, adult, exchange, country, understood) { if (!adult)
         return xrNo("adults_only"); if (!this.cryptoYes.includes(country))
@@ -11964,8 +12008,8 @@ function xbPrice(rate, fromDec, toDec, per, up) {
     const digits = at(0) < 10n ? 4 : 2, s = at(digits).toString().padStart(digits + 1, "0");
     return `${s.slice(0, -digits)}.${s.slice(-digits)}`;
 }
-function xbRows(R, seller, home, decimals) {
-    const by = new Map(R.board(seller).map((b) => [b.pair, b.rate])), curs = [...new Set([...by.keys()].flatMap((p) => p.split("-")).filter((c) => c !== home))].sort((a, b) => (a < b ? -1 : 1)), H = decimals(home);
+function xbRows(R, seller, home, decimals, hidden = false) {
+    const by = new Map(hidden ? Object.entries(R.sellers.find((s) => s.id === seller)?.sells ?? {}).map(([p, o]) => [p, o.rate]) : R.board(seller).map((b) => [b.pair, b.rate])), curs = [...new Set([...by.keys()].flatMap((p) => p.split("-")).filter((c) => c !== home))].sort((a, b) => (a < b ? -1 : 1)), H = decimals(home);
     return curs.map((cur) => {
         const buy = by.get(`${cur}-${home}`), out = by.get(`${home}-${cur}`), sell = out && [out[1], out[0]], one = buy ?? sell, D = decimals(cur);
         const per = [1, 100, 1000].find((k) => BigInt(one[0]) * BigInt(k) * 10n ** BigInt(D) >= BigInt(one[1]) * 10n ** BigInt(H)) ?? 1000;
@@ -12042,7 +12086,7 @@ function boardRates() {
         sells[`${cur}-${home}`] = { ...one, rate: [m[0] * 99, m[1] * 100] };
         sells[`${home}-${cur}`] = { ...one, rate: [m[1] * 100, m[0] * 101] };
     }
-    R.sellers.push({ id: "s1", name: "Old Market Change", country: C.pack().code, licence: "S-s1", regulator: "", until: now() + 90 * 86_400, counter: true, sells });
+    R.sellers.push({ id: "s1", name: "Old Market Change", country: C.pack().code, home, licence: "S-s1", regulator: "", until: now() + 90 * 86_400, counter: true, sells });
     return R;
 }
 const boardLines = () => (S.turn === "sideways" ? 7 : 6);

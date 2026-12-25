@@ -55,7 +55,7 @@ function boardRates(): LiveRates {
     const m = sampleRate(cur, home, decimals); if (!m) continue; const one = { fee: 0, least: 1, most: 10 ** 12, t: at };
     sells[`${cur}-${home}`] = { ...one, rate: [m[0] * 99, m[1] * 100] }; sells[`${home}-${cur}`] = { ...one, rate: [m[1] * 100, m[0] * 101] };
   }
-  R.sellers.push({ id: "s1", name: "Old Market Change", country: C.pack().code, licence: "S-s1", regulator: "", until: now() + 90 * 86_400, counter: true, sells }); return R;
+  R.sellers.push({ id: "s1", name: "Old Market Change", country: C.pack().code, home, licence: "S-s1", regulator: "", until: now() + 90 * 86_400, counter: true, sells }); return R;
 }
 const boardLines = (): number => (S.turn === "sideways" ? 7 : 6);
 const boardCount = (): number => xbPages(xbRows(boardRates(), "s1", boardHome(), decimals).length, boardLines());

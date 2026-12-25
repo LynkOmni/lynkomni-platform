@@ -247,8 +247,9 @@ def language_packs(emulator):
                 keep |= {k for k in shared.get("en", {}).get("texts", {}) if k.startswith(("xc_", "xp_"))}
             if emulator in LATE_EXCHANGE:
                 import re
-                with open(os.path.join(ROOT, "ts", "src", "xcdesk.ts"), encoding="utf-8") as f:
-                    keep |= set(re.findall(r'"([a-z][a-z0-9]*_[a-z0-9_]+)"', f.read())) | {k for k in shared.get("en", {}).get("texts", {}) if k.startswith(("xd_p_", "xd_paper_", "of_page_xd_"))}
+                for part in ("xcdesk", "xcboard", "xcpartner"):          # the business pages and the parts they draw
+                    with open(os.path.join(ROOT, "ts", "src", f"{part}.ts"), encoding="utf-8") as f: keep |= set(re.findall(r'"([a-z][a-z0-9]*_[a-z0-9_]+)"', f.read()))
+                keep |= {k for k in shared.get("en", {}).get("texts", {}) if k.startswith(("xd_p_", "xd_paper_", "of_page_xd_"))}
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder.endswith("checkout"):
             keep = checkout_words(emulator, shared.get("en", {}).get("texts", {}))

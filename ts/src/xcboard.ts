@@ -13,9 +13,9 @@ export function xbPrice(rate: XcRate, fromDec: number, toDec: number, per: numbe
   const at = (digits: number): bigint => { const n = BigInt(rate[0]) * BigInt(per) * 10n ** BigInt(fromDec + digits), d = BigInt(rate[1]) * 10n ** BigInt(toDec); return up ? (n + d - 1n) / d : n / d; };
   const digits = at(0) < 10n ? 4 : 2, s = at(digits).toString().padStart(digits + 1, "0"); return `${s.slice(0, -digits)}.${s.slice(-digits)}`;
 }
-/** One line a currency: the price of 1, 100 or 1,000 units, so that a small currency still shows real figures. */
-export function xbRows(R: LiveRates, seller: string, home: string, decimals: (cur: string) => number): XbRow[] {
-  const by = new Map(R.board(seller).map((b) => [b.pair, b.rate])), curs = [...new Set([...by.keys()].flatMap((p) => p.split("-")).filter((c) => c !== home))].sort((a, b) => (a < b ? -1 : 1)), H = decimals(home);
+/** One line a currency (hidden: also the ones too old to show, for the seller's own form): the price of 1, 100 or 1,000 units, so that a small currency still shows real figures. */
+export function xbRows(R: LiveRates, seller: string, home: string, decimals: (cur: string) => number, hidden = false): XbRow[] {
+  const by = new Map(hidden ? Object.entries(R.sellers.find((s) => s.id === seller)?.sells ?? {}).map(([p, o]) => [p, o.rate] as const) : R.board(seller).map((b) => [b.pair, b.rate] as const)), curs = [...new Set([...by.keys()].flatMap((p) => p.split("-")).filter((c) => c !== home))].sort((a, b) => (a < b ? -1 : 1)), H = decimals(home);
   return curs.map((cur) => {
     const buy = by.get(`${cur}-${home}`), out = by.get(`${home}-${cur}`), sell: XcRate | undefined = out && [out[1], out[0]], one = buy ?? sell!, D = decimals(cur);
     const per = [1, 100, 1000].find((k) => BigInt(one[0]) * BigInt(k) * 10n ** BigInt(D) >= BigInt(one[1]) * 10n ** BigInt(H)) ?? 1000;
