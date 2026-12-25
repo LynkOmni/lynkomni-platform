@@ -241,6 +241,8 @@ def language_packs(emulator):
             if not imports_part(emulator, "savedposts.ts"):
                 keep = {k for k in keep if not k.startswith("lb_sv_") or k in imported_literals(emulator)}
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
+        if folder.endswith("permissions") and not imports_part(emulator, "workapps.ts"):   # the owner's Work apps page: its words travel only with pages that have it
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if not k.startswith("pm_wa_")}} for lang, v in shared.items()}
         if folder.endswith("market"):   # LynkMarket's words: the shop page carries the buyer's, the seller's desk (ts/src/marketdesk.ts) its own and the ones it borrows
             keep = market_words(emulator, shared.get("en", {}).get("texts", {}))
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
