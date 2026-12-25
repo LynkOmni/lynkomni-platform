@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { adFormatFind, adFormatMisses, adFormatStatus, adSpread } from "../src/adformats.js";
 import { adCampaignProblems, adOnNow, adShares, adSpot } from "../src/adcampaign.js";
+import { adInboxOrder } from "../src/adinboxview.js";
 import { adDiffers, adGuess, adGuessCheck, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
 import { adResultTable, adResultTotal } from "../src/adresults.js";
 import { AdReach, adAbroad, adSplit, adTruth } from "../src/adreach.js";
@@ -45,4 +46,8 @@ test("tests of two adverts and guesses agree with the Python reference", () => {
   for (const [a, b, x, y, rows, over, early] of v.tests) { assert.deepEqual(adPairs(a, b, x, y), rows); assert.equal(adVerdict(rows, true), over); assert.equal(adVerdict(rows, false), early); }
   for (const [runs, day, known, money, days, guess, got, check] of v.guess) { assert.deepEqual(adKnown(runs, day), known); assert.deepEqual(adGuess(known, money, days), guess); assert.deepEqual(adGuessCheck(known, money, got), check); }
   assert.deepEqual(adDiffers({ words: "a", who: ["RW"] }, { words: "b", who: ["RW"] }), ["words"]);
+});
+
+test("the inbox puts first what needs a person, as the Python reference does", () => {
+  for (const [rows, ids] of load("ad-inbox")) assert.deepEqual(adInboxOrder(rows).map((m) => m.id), ids);
 });

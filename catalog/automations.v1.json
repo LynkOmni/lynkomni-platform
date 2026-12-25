@@ -5866,7 +5866,7 @@
    "build_section": 12,
    "family": "platform",
    "min_tier": "free",
-   "trigger": "event:ContactConsentChanged",
+   "trigger": "schedule:hourly",
    "action": "Take a person who withdraws their yes off every platform's list the same day",
    "level": "inform",
    "assist": null,
@@ -5877,7 +5877,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 12, with lists of people who said yes"
+   "implemented_by": "services/ad_automations.py AdAutomations"
   },
   {
    "id": "ads-lead-to-crm",
@@ -5913,7 +5913,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 12, with the one inbox for adverts",
+   "implemented_by": "services/ad_automations.py AdAutomations",
    "consent": "opt_in"
   },
   {
@@ -5931,7 +5931,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 12, with the one inbox for adverts"
+   "implemented_by": "services/ad_automations.py AdAutomations"
   },
   {
    "id": "ads-just-bought",
@@ -5948,7 +5948,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 12, with lists of people who said yes"
+   "implemented_by": "services/ad_automations.py AdAutomations"
   },
   {
    "id": "ads-settings-compared",

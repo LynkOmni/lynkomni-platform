@@ -32,6 +32,24 @@ class AdPlatform:
         """What the platform says now: {"limit", "spent", "results", "claimed", "state": "checking"|"running"|"refused"|"stopped"|"blocked", "why", "adverts": {format: reason code}}."""
         raise NotImplementedError
 
+    # ---- what people write under the adverts; a platform without this simply has nothing to say
+    def comments(self, ref):
+        """Everything written under these adverts so far: [{"id", "kind": "comment"|"message", "who", "text", "at"}]."""
+        return []
+
+    def hide(self, ref, key, comment, on):
+        """Hide a comment there, or show it again: {"ok": True} or {"refused": code}."""
+        raise NotImplementedError
+
+    def reply(self, ref, key, comment, text):
+        """The business's own answer, under its own account there: {"ok": True} or {"refused": code}."""
+        raise NotImplementedError
+
+    def people(self, account_ref, key, list_ref, kind, add, remove):
+        """Lists of people who said yes to exactly this (services/ad_lists.py). kind: show or leave. add and remove: scrambled marks, never an
+        address. {"ref"} of the list there."""
+        raise NotImplementedError
+
 
 class LynkOmniPlaces(AdPlatform):
     """LynkOmni's own places in the same campaign: the shared budget covers search results, screens, receipts and the rest beside the outside
@@ -103,7 +121,7 @@ class SandboxAdPlatform(AdPlatform):
     refuse or block, so every hard day can be practised."""
     def __init__(self, name, currency="USD", per_cent=(1, 1)):
         self.name, self.currency, self.per_cent = name, currency, list(per_cent)
-        self.camps, self.done, self.down, self.refuse, self.no_words, self.lose_answers, self.asked = {}, {}, False, "", {}, 0, 0
+        self.camps, self.done, self.down, self.refuse, self.no_words, self.lose_answers, self.asked, self.lists = {}, {}, False, "", {}, 0, 0, {}
 
     def _once(self, key, do):
         if self.down: raise AdPlatformDown(self.name)
@@ -120,7 +138,7 @@ class SandboxAdPlatform(AdPlatform):
         def do():
             if self.refuse: return {"refused": self.refuse}
             ref = f"{self.name}-{len(self.camps) + 1}"
-            self.camps[ref] = {"limit": limit, "spent": 0, "results": 0, "claimed": 0, "state": "running", "why": "", "adverts": {a["format"]: self.no_words.get(a["format"], "") for a in adverts}, "sent": adverts}
+            self.camps[ref] = {"limit": limit, "spent": 0, "results": 0, "claimed": 0, "state": "running", "why": "", "talk": {}, "adverts": {a["format"]: self.no_words.get(a["format"], "") for a in adverts}, "sent": adverts}
             return {"ref": ref}
         return self._once(key, do)
 
@@ -134,13 +152,35 @@ class SandboxAdPlatform(AdPlatform):
 
     def look(self, ref):
         if self.down: raise AdPlatformDown(self.name)
-        return {k: v for k, v in self.camps[ref].items() if k != "sent"}
+        return {k: v for k, v in self.camps[ref].items() if k not in ("sent", "talk")}
+
+    def comments(self, ref):
+        if self.down: raise AdPlatformDown(self.name)
+        return [{k: v[k] for k in ("id", "kind", "who", "text", "at")} for v in self.camps[ref]["talk"].values()]
+
+    def hide(self, ref, key, comment, on):
+        def do(): self.camps[ref]["talk"][comment]["hidden"] = on; return {"ok": True}
+        return self._once(key, do)
+
+    def reply(self, ref, key, comment, text):
+        def do(): self.camps[ref]["talk"][comment]["replies"].append(text); return {"ok": True}
+        return self._once(key, do)
 
     # ---- the practice world
     def spend(self, units, results=0, claimed=None):
         """Every running campaign spends up to its limit there, never above."""
         for c in self.camps.values():
             if c["state"] == "running": c["spent"] = min(c["limit"], c["spent"] + units); c["results"] += results; c["claimed"] += results if claimed is None else claimed
+
+    def people(self, account_ref, key, list_ref, kind, add, remove):
+        def do():
+            ref = list_ref or f"people-{len(self.lists) + 1}"; self.lists[ref] = (self.lists.get(ref, set()) | set(add)) - set(remove)
+            return {"ref": ref}
+        return self._once(key, do)
+
+    def write(self, ref, cid, text, at, who="Ana", kind="comment"):
+        """Somebody writes under an advert there."""
+        self.camps[ref]["talk"][cid] = {"id": cid, "kind": kind, "who": who, "text": text, "at": at, "hidden": False, "replies": []}
 
     def block(self):
         for c in self.camps.values(): c.update(state="blocked", why="account_blocked")

@@ -5,7 +5,7 @@ import { AD_FORMATS } from "./adformats.generated.js";
 import { adSplit } from "./adreach.js";
 
 export type AdHours = [number[], number, number][];
-export interface AdWho { countries: string[]; near?: { place: string; km: number } | null; languages?: string[]; adults?: boolean }
+export interface AdWho { countries: string[]; near?: { place: string; km: number } | null; languages?: string[]; adults?: boolean; lists?: string[] }
 export interface AdGroup { name?: string; formats: string[]; weight: number; hours: AdHours; who: AdWho }
 export interface AdCampaign { name: string; goal: string; total: number; start: number; end: number; groups: AdGroup[] }
 const ADC = AD_FORMATS.campaign as unknown as { who: string[]; km: [number, number]; least: number; spot_each: number; longest: number; groups: number; own_first: string[]; own: Record<string, string> };

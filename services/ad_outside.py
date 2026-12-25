@@ -7,6 +7,8 @@ from contract.tools.validate_contract import uuid7
 from core import ad_campaign as K, ad_formats as F, ad_learn as L, ad_reach as Q, ad_results as T
 from core.regions import enabled
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
+from services.ad_inbox import AdInbox
+from services.ad_lists import AdLists
 from services.control import COMPANY
 
 
@@ -14,7 +16,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.inbox, self.lists = AdInbox(self), AdLists(self)
 
     def _log(self, what, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -47,6 +49,7 @@ class AdOutside:
         """Off again: its campaigns are asked to stop first, and it goes when each has said so."""
         org = self._org(who); used = [c for c in self.camps.values() if c["org"] == org and any(K.platform_of(q) == k and x["state"] not in ("stopped", "failed") for q, x in c["reach"].p.items())]
         if used: return "running"
+        if not self.lists.empty(org, k): return "running"                                # nobody stays on a list at a platform that is left
         self._row(org)["accounts"].pop(k, None); self._log("adplatform.left", platform=k); return ""
 
     # ---- before sending: what fits where
@@ -85,6 +88,7 @@ class AdOutside:
         """A whole campaign: one goal, one budget, its days and its groups (core/ad_campaign.py). Returns (its id, what is wrong, {format: what
         it misses}); nothing starts while anything is wrong."""
         bad = K.problems(c, int(time.time()) // 86400 if today is None else today)
+        bad += self.lists.wrong(who, c)
         if bad: return None, bad, {}
         inside = inside and {"category": "other", "countries": c["groups"][0]["who"]["countries"], **inside, "start": c["start"], "end": c["end"]}
         i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]])
@@ -156,7 +160,7 @@ class AdOutside:
 
     def _adverts(self, i, k):
         c = self.camps[i]
-        g = c["of"][k]; when = {"hours": g["hours"], "who": g["who"], "days": g["days"]}
+        g = c["of"][k]; when = {"hours": g["hours"], "who": {**g["who"], "lists": [{"ref": (l := self.lists.lists[n])["ref"], "kind": l["kind"]} for n in g["who"]["lists"]]} if g["who"].get("lists") else g["who"], "days": g["days"]}
         if K.platform_of(k) == "lynkomni": return [{"format": f, "extra": {**c["inside"], **({"countries": g["who"]["countries"]} if g["who"].get("countries") else {}), "hours": g["hours"]}} for f in c["by"][k]]
         return [{"format": f, "words": {p: c["brief"]["words"].get(p, []) for p in F.FORMAT[f]["words"]}, "files": [a.get("id") for a in c["brief"]["files"]], "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **when} for f in c["by"][k]]
 
@@ -196,6 +200,8 @@ class AdOutside:
             c["seen"][k] = {**a, "late": False}; r.spent(k, self._cents(c, k, a["spent"]))
             if a["state"] in ("blocked", "refused") and r.p[k]["state"] not in ("failed", "stopped"): c["keys"].pop(k, None); r.lose(k, a["why"]); self._log("adreach.lost", campaign=i, platform=k, why=a["why"])
             elif r.p[k]["asked"] is None and a["limit"] != self._units(c, k, r.p[k]["has"]) and a["state"] != "blocked": c["diff"][k] = {"agreed": self._units(c, k, r.p[k]["has"]), "there": a["limit"]}
+
+        self.inbox.gather(i)
 
     def rest(self, i, why, on=True):
         """Rest for a reason (sold out, too busy, a wrong price), and wake once no reason is left; the owner sees each one."""
@@ -238,10 +244,10 @@ class AdOutside:
             if c["org"] == org: self.rest(i, "security", False)
         return ""
 
-    def lead(self, org, lead_id, code, name=None, phone=None, email=None, agreed=False):
-        """A contact form of a platform. It is kept only with the person's own yes, in LynkCRM and its vault; the log holds its number and the advert."""
+    def lead(self, org, lead_id, code, name=None, phone=None, email=None, agreed=False, talk=None):
+        """talk: (campaign, platform key, message id) where the person wrote inside the platform, so an answer can go there. A contact form of a platform. It is kept only with the person's own yes, in LynkCRM and its vault; the log holds its number and the advert."""
         if not agreed or lead_id in self.leads: return False
-        self.leads[lead_id] = {"org": org, "code": code, "name": name, "phone": phone, "email": email, "record": None}
+        self.leads[lead_id] = {"org": org, "code": code, "name": name, "phone": phone, "email": email, "record": None, "talk": talk}
         self.p.flow.on_event(self._row(org)["shop"], {"id": f"lead:{lead_id}", "type": "AdLeadReceived", "payload": {"lead": lead_id}}); return True
 
     def from_advert(self, org, order_id, code):

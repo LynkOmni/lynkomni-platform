@@ -150,7 +150,7 @@ export class AdPages {
     for (const id of ["adpWords", "adpNew"]) { const b = root.querySelector<HTMLTextAreaElement>(`#${id}`), o = root.querySelector(`#${id}Left`); if (b && o) o.textContent = L.t("adp_left", { n: AD_SALES.words.max - [...b.value].length }); }
   }
   act(act: string, t: AdpLook["t"], money: AdpLook["money"], lang: string): boolean {
-    const [k, w = "", v = ""] = act.split(":"); if (k !== "adp" || w === "support") return false;
+    const [k, w = "", ...rest] = act.split(":"), v = rest.join(":"); if (k !== "adp" || w === "support") return false;
     if (w === "tab") { this.tab = v === "out" ? "out" : "in"; return true; }
     if (this.outside && this.tab === "out") return this.outside.act(w, v, t, money);
     const a = this.D.ads.get(this.open), me = this.h.me, at = this.h.at(); this.msg = null; this.wrong = [];
@@ -200,5 +200,5 @@ export function sampleAdverts(h: AdpHost, lang: string, words: { bread: string; 
   const counts: Record<string, AdpCount> = { ad1: { seen: 4_210, clicks: Object.values(days).reduce((n, d) => n + d[0], 0), sales: null, days } };
   D.close_month(h.org, "sample", { ad1: Math.floor(adSpent(D.ads.get("ad1")!, days) / 2000) }, at - 3 * 1440);
   const p = new AdPages(D, counts, h); p.purse.ask("p0", 5_000); p.purse.answer("p0", true); for (const d of D.docs) D.paid(d.n, at - 2 * 1440);
-  p.outside = AdOut.sample({ online: h.online, plan: "pro", practice: true, later: h.later, log: h.log, today: () => Math.floor(h.at() / 1440), home: h.home, ...(h.products ? { products: h.products } : {}), countries: () => Object.keys(h.countries()).filter((c) => h.countries()[c]!.on) }, adpCents, words.bread, words.beds); return p;
+  p.outside = AdOut.sample({ online: h.online, plan: "pro", practice: true, later: h.later, log: h.log, today: () => Math.floor(h.at() / 1440), home: h.home, ...(h.products ? { products: h.products } : {}), countries: () => Object.keys(h.countries()).filter((c) => h.countries()[c]!.on) }, adpCents, words.bread, words.beds, words.why); return p;
 }

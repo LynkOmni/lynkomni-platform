@@ -188,7 +188,28 @@ class AdAutomations:
             if not l or l["record"]: return None
             l["record"] = p.crm.create(shop, "server", "customer", name=l["name"], email=l["email"], phone=l["phone"], tags=("advert",), source="advert")
             l.update(name=None, phone=None, email=None)                                   # LynkCRM and its vault have them now; no second copy stays here
+            f.on_event(shop, {"id": f"kept:{pl['lead']}", "type": "AdLeadKept", "payload": {"lead": pl["lead"]}}, now=now, depth=1)
             return {"record": l["record"], "advert": l["code"], "why": "a person asked to be contacted from this advert, with their own yes"}
+
+        def answered(f, shop, pl, now):
+            l = x.leads.get(pl.get("lead"))
+            if not l or not l.get("talk"): return None                                     # no way to write back inside the platform: a person calls
+            r = x.inbox.first_answer(*l["talk"], now)
+            return {"lead": pl["lead"], "answered": True, "why": "a new contact got your own approved words at once; a person goes on from there"} if r == "" else None
+
+        def held(f, shop, pl, now):
+            m = x.inbox.items.get(pl.get("comment"))
+            if not m or not m["why"] or m["looked"]: return None
+            x.inbox.hold(pl["comment"]); return {"comment": pl["comment"], "reasons": list(m["why"]), "undo": "show_again", "why": "this comment is hidden until you have looked at it"}
+
+        def no_more(f, shop, pl, now):
+            n = x.lists.follow(shop, now)
+            return {"people": n, "why": "somebody took their yes back in LynkCRM: they are off every platform's list, and the page shows any platform that has not answered yet"} if n else None
+
+        def just_bought(f, shop, pl, now):
+            o = p.market.orders.get(pl.get("order_id"))
+            out = [i for l in (o or {}).get("lines", ()) for i in x.lists.bought(shop, o["buyer"], l["listing"])]
+            return {"lists": out, "why": "a customer who said yes just bought this, so its advert no longer goes to them"} if out else None
 
         # ---- truth
         def orders(f, shop, pl, now):
@@ -256,7 +277,7 @@ class AdAutomations:
         return {"ads-new-product": new_product, "ads-missing-sizes": missing, "ads-tired": tired, "ads-sold-out": sold_out, "ads-too-busy": busy, "ads-page-broken": page_broken,
                 "ads-price-differs": wrong_price, "ads-item-gone": gone, "ads-rights-end": rights, "ads-loss-limit": loss, "ads-freeze": frozen, "ads-budget-moves": moved, "ads-budget-nearly-used": nearly_used,
                 "ads-spending-unusual": unusual, "ads-odd-clicks": odd_clicks, "ads-platform-bills": bills, "ads-balance-nearly-used": balance_low, "ads-balance-back": balance_back, "ads-agency-bills": agency, "ads-lead-to-crm": lead, "ads-orders-matched": orders,
-                "ads-order-placed": orders, "ads-settings-compared": settings, "ads-figures-corrected": corrected, "ads-test-finished": tested, "ads-forecast-checked": guessed, "ads-refused-fix": refused, "ads-connection-ends": ends_soon, "ads-platform-down": down,
+                "ads-order-placed": orders, "ads-settings-compared": settings, "ads-figures-corrected": corrected, "ads-yes-withdrawn": no_more, "ads-just-bought": just_bought, "ads-lead-answered": answered, "ads-comments": held, "ads-test-finished": tested, "ads-forecast-checked": guessed, "ads-refused-fix": refused, "ads-connection-ends": ends_soon, "ads-platform-down": down,
                 "ads-morning-summary": morning, "ads-client-report": report}
 
 

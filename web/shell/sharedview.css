@@ -45,7 +45,7 @@
 .ad-num { flex: none; text-align: end; font-size: 13px; color: var(--text-secondary); }
 .ad-num strong { color: var(--text-primary); }
 .adp > p { margin-block: 2px 6px; }
-.ad-manage > li { flex-wrap: nowrap; } .ad-manage > li > .ad-tick { flex: 1 1 0; inline-size: auto; min-inline-size: 0; }
+.sv-rows .ad-talk { display: block; } .ad-talk .sv-btns { margin-block: 8px 0; } .ad-talk .ad-text { margin: 4px 0; overflow-wrap: anywhere; } .ad-manage > li { flex-wrap: nowrap; } .ad-manage > li > .ad-tick { flex: 1 1 0; inline-size: auto; min-inline-size: 0; }
 .ad-table { flex: none; overflow-x: auto; max-inline-size: 100%; } .ad-table th[scope="row"] { font-weight: 600; min-inline-size: 90px; }
 .ad-days { flex: none; display: flex; align-items: end; gap: 3px; block-size: 90px; padding-block: 6px; border-block-end: 1px solid var(--border-strong); } .ad-days span { flex: 1 1 0; background: var(--brand-primary); }
 .sv-rows.ad-manage + .sv-btns { margin-block-start: 8px; }

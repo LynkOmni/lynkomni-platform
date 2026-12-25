@@ -130,3 +130,13 @@ test("starting a test: the same advert twice, too few days or no room is refused
   assert.deepEqual(o.camps.slice(0, 2).map((c) => [c.name, c.text, c.reach.total]), [["Rolls A", "Warm rolls", 2_501], ["Rolls B", "Rolls, still warm", 2_500]]); assert.match(p.html(L), /adp_t_wait/); act(`adp:o_use:${o.tests[0]!.id}.0`); assert.ok(!o.camps[1]!.reach.stopping);
   (o as any).h.plan = "free"; act("adp:o_new"); p.input("adp:o_name", "More"); p.input("adp:o_text", "More"); act("adp:o_send"); assert.equal(o.msg!.text, "adp_e_room"); assert.equal(o.camps.length, was + 2);
 });
+test("one inbox: what needs a person first, hidden only after the platform's yes, no card number in an answer", () => {
+  const { p, act, net } = make(); act("adp:tab:out"); const o = p.outside!, b = o.inbox; assert.match(p.html(L), /adp_i_title \(3\)/); act("adp:o_page:inbox"); let h = p.html(L); assert.ok(h.indexOf("Zed") < h.indexOf("Ana") && h.indexOf("Ana") < h.indexOf("Ben") && h.indexOf("Ben") < h.indexOf("Mia")); assert.match(h, /adp_i_link/);
+  const wait: (() => void)[] = []; (o as any).h.later = (fn: () => void) => wait.push(fn); act("adp:o_i_show:k2"); assert.ok(b.items[1]!.hidden); assert.match(p.html(L), /adp_o_wait\(TikTok\)/); wait.pop()!(); assert.ok(!b.items[1]!.hidden);
+  act("adp:o_i_open:k1"); p.input("adp:o_i_text", "Pay 4111 1111 1111 1111"); act("adp:o_i_send:k1"); assert.equal(o.wrong[0]!.text, "adp_e_card"); p.input("adp:o_i_text", "Sorry, we look now."); net.on = false; act("adp:o_i_send:k1"); assert.equal(b.text, "Sorry, we look now."); net.on = true;
+  act("adp:o_i_send:k1"); assert.ok(!b.items[0]!.answered); wait.pop()!(); assert.ok(b.items[0]!.answered); act("adp:o_i_done:k3"); assert.equal(b.need(), 1); act("adp:o_i_on"); act("adp:o_i_keepset"); assert.equal(o.wrong[0]!.field, "adiFirst"); p.input("adp:o_i_first", "Thank you!"); act("adp:o_i_keepset"); assert.equal(o.msg!.text, "adp_ok_kept");
+});
+test("a list of people who said yes: numbers only, only on its own platform, and only when it is big enough", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; assert.match(p.html(L), /adp_l_few\(100\)/); act("adp:o_new"); assert.doesNotMatch(p.html(L), /value="l2"/); p.input("adp:o_name", "Again"); p.input("adp:o_text", "Again"); p.desk.act("stu_kind", "photo"); p.desk.m.files = [{ type: "jpeg", w: 1600, h: 1600, bytes: 9, alt: "Bread", crop: {}, src: "data:," }];
+  p.input("adp:o_list", "l1"); assert.match(p.html(L), /adp_l_only/); act("adp:o_pick:google"); act("adp:o_send"); assert.deepEqual(o.wrong, []); assert.deepEqual([Object.keys(o.camps[0]!.by), o.camps[0]!.c!.groups[0]!.who.lists], [["meta"], ["l1"]]);
+});
