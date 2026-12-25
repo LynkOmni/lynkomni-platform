@@ -150,8 +150,8 @@ const kioskNeed = (n: MedNeed): string => t(n === "wheelchair" ? "hc_n_chair" : 
 /** Who checked in alone on the kiosk: the number, the language and what the person needs, and a call for help that stays until somebody went. */
 const came = (p: string): string => { const a = KIOSK.arrivals().find((x) => x.p === p); return a ? `<span>${esc([name(p) === a.number ? "" : a.number, DATA.i18n[a.lang]?.native ?? "", ...a.needs.map(kioskNeed)].filter(Boolean).join(" · "))}</span>` : ""; };
 /** The room this person works in, and the next number for it. The wall shows the number; the name stays on this tablet. */
-const ROOM_OF: Record<string, string> = { ama: "1", nia: "2" };
-const myRoom = (): string => ROOM_OF[me()] ?? "1";
+const ROOM_OF: Record<string, (typeof ROOMS)[number]> = { ama: "1", nia: "2" };   // only ever one of the clinic's own rooms, never what the page says
+const myRoom = (): (typeof ROOMS)[number] => ROOM_OF[me()] ?? "1";
 const roomWord = (r: string): string => t("hc_room_n", { n: num(Number(r)) });
 const called = (x: MedCalled): string => { const n = name(x.p); return n === x.number ? n : `${n} · ${x.number}`; };
 const backRow = (x: MedCalled, word: string): string => line(called(x), t("hc_minutes", { n: num(Math.max(0, now() - x.at)) }), M.can(me(), "arrivals") ? `<button class="secondary" data-act="c_back:${esc(x.number)}">${esc(word)}</button>` : "");
@@ -319,7 +319,7 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (DEV.act(b.dataset["act"] ?? "")) return; if (b.classList.contains("dsh-scrim") && (e.target as HTMLElement).closest("[data-stop]")) return; if (!DSH.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
-  const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const k = el.dataset?.["field"]; if (k === "room") { if (e.type === "change" && ROOM_OF[me()] !== el.value) { ROOM_OF[me()] = el.value; S.msg = null; draw(); } return; } if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; if (k === "name" && e.type === "input") { S.sure = false; const b = document.getElementById("known"); if (b) b.innerHTML = knownHtml(); } };
+  const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const k = el.dataset?.["field"]; if (k === "room") { const room = ROOMS.find((x) => x === el.value); if (e.type === "change" && room && ROOM_OF[me()] !== room) { ROOM_OF[me()] = room; S.msg = null; draw(); } return; } if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; if (k === "name" && e.type === "input") { S.sure = false; const b = document.getElementById("known"); if (b) b.innerHTML = knownHtml(); } };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (COV.flush() && GATE.open && S.view === "patient" && !(document.activeElement instanceof HTMLInputElement)) draw(); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw(); ringNow(); }, 400);
