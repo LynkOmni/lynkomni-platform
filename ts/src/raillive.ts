@@ -5,7 +5,7 @@ import { bkDate, bkDay, bkMinute, bkShare } from "./booklive.js";
 import type { LiveLine, LnPerson, LnRes, LnTicket } from "./linelive.js";
 import { LINES } from "./lines.generated.js";
 
-const RAIL = LINES.rail, rlNo = (why: string): LnRes => ({ ok: false, why }), rlWhole = (n: number, least = 0): boolean => Number.isSafeInteger(n) && n >= least;
+const RLX = LINES.rail, rlNo = (why: string): LnRes => ({ ok: false, why }), rlWhole = (n: number, least = 0): boolean => Number.isSafeInteger(n) && n >= least;
 
 // ---- things that take a place on a part of the way: bicycles, cars, cabins
 /** Places counted by the part of the way. A party gets all it asks for or a clear no. */
@@ -53,19 +53,19 @@ export class LiveRail {
   // ---- a connection
   /** Before the first train arrives: whoever would miss the second one is moved now, with a seat if one exists. */
   connect(first: string, second: string, by: string): LnRes & { code?: string; late_min?: number; kept?: boolean; full?: string } {
-    const a = this.L.tickets.get(first), b = this.L.tickets.get(second); if (!a || !b || b.state !== "live") return rlNo("state"); const there = this.L.at(a.trip, a.to, true) + RAIL.change_min * 60; if (there <= this.L.at(b.trip, b.from, true)) return { ok: true, kept: true }; const n = this.L.next(b, there)[0]; if (n) return { ...this.L.moveTo(second, n, by), kept: false };
+    const a = this.L.tickets.get(first), b = this.L.tickets.get(second); if (!a || !b || b.state !== "live") return rlNo("state"); const there = this.L.at(a.trip, a.to, true) + RLX.change_min * 60; if (there <= this.L.at(b.trip, b.from, true)) return { ok: true, kept: true }; const n = this.L.next(b, there)[0]; if (n) return { ...this.L.moveTo(second, n, by), kept: false };
     const later = [...this.L.trips.values()].filter((t) => t.route === this.L.trips.get(b.trip)!.route && t.state === "planned" && this.L.at(t.id, b.from) >= there).sort((x, y) => x.start - y.start)[0]; return { ok: false, why: "no_seat", ...(later ? { full: later.id } : {}) };
   }
 
   // ---- a sleeper
   /** Families have a cabin of their own, women who ask for it only women beside them, a party is never split, and the fewest cabins are used. */
-  static cabins(parties: readonly RlSleeper[], cabins: number, beds: number = RAIL.cabin_beds): { ok: boolean; cabins: { kind: RlSleeper["kind"]; who: string[]; n: number }[]; without: string[]; empty: number } {
+  static cabins(parties: readonly RlSleeper[], cabins: number, beds: number = RLX.cabin_beds): { ok: boolean; cabins: { kind: RlSleeper["kind"]; who: string[]; n: number }[]; without: string[]; empty: number } {
     const out: { kind: RlSleeper["kind"]; who: string[]; n: number }[] = [], without: string[] = []; for (const kind of ["family", "women", "any"] as const) for (const p of parties.filter((x) => x.kind === kind).sort((a, b) => b.n - a.n)) { if (p.n > beds) { without.push(p.ref); continue; } const c = kind === "family" ? undefined : out.filter((x) => x.kind === kind && x.n + p.n <= beds).sort((a, b) => b.n - a.n)[0]; if (c) { c.who.push(p.ref); c.n += p.n; } else if (out.length < cabins) out.push({ kind, who: [p.ref], n: p.n }); else without.push(p.ref); } return { ok: !without.length, cabins: out, without, empty: out.reduce((n, c) => n + beds - c.n, 0) };
   }
 
   // ---- passes, cards and people who travel every day
   /** The days a pass has used. A night train that starts in the evening and arrives after the night hour uses only the day it starts. */
-  static passDays(rides: readonly { start: number; end: number }[], zone: string): string[] { const days = new Set<string>(); for (const r of rides) { const d = bkDate(r.start, zone), e = bkDate(r.end, zone); days.add(d); if (e === d) continue; if (!(bkMinute(r.start, zone) >= RAIL.night.from_hour * 60 && bkMinute(r.end, zone) >= RAIL.night.to_hour * 60 && e === bkDay(d, 1))) days.add(e); } return [...days].sort(); }
+  static passDays(rides: readonly { start: number; end: number }[], zone: string): string[] { const days = new Set<string>(); for (const r of rides) { const d = bkDate(r.start, zone), e = bkDate(r.end, zone); days.add(d); if (e === d) continue; if (!(bkMinute(r.start, zone) >= RLX.night.from_hour * 60 && bkMinute(r.end, zone) >= RLX.night.to_hour * 60 && e === bkDay(d, 1))) days.add(e); } return [...days].sort(); }
   /** A card's share off counts only for a part that is travelled while the card is valid. */
   static withCard(parts: readonly { price: number; date: string }[], card: { bp: number; until: string }): { price: number; off: number }[] { return parts.map((p) => { const off = p.date <= card.until ? bkShare(p.price, card.bp) : 0; return { price: p.price - off, off }; }); }
   /** A month of tickets for a company's people, by the days each had one, and the part each side pays. */
@@ -75,12 +75,12 @@ export class LiveRail {
 
   // ---- one truth about a platform
   /** The platform of a trip at a stop. Phones, boards and the voice all read this one record; a late change asks staff to help whoever cannot see it. */
-  platform(trip: string, stop: number, platform: string, by: string): LnRes & { help?: string[] } { if (!this.L.may(by, "crew")) return rlNo("not_allowed"); const k = `${trip}|${stop}`, x = this.platforms.get(k); if (x?.platform === platform) return { ok: true, help: [] }; this.platforms.set(k, { stop, platform, was: x?.platform ?? null, version: (x?.version ?? 0) + 1 }); const soon = this.L.at(trip, stop, true) - this.L.now() <= RAIL.platform_help_min * 60; return { ok: true, help: x && soon ? this.L.aboard(trip).filter((t) => t.from === stop && t.state === "live" && this.helped.has(t.who)).map((t) => t.id) : [] }; }
+  platform(trip: string, stop: number, platform: string, by: string): LnRes & { help?: string[] } { if (!this.L.may(by, "crew")) return rlNo("not_allowed"); const k = `${trip}|${stop}`, x = this.platforms.get(k); if (x?.platform === platform) return { ok: true, help: [] }; this.platforms.set(k, { stop, platform, was: x?.platform ?? null, version: (x?.version ?? 0) + 1 }); const soon = this.L.at(trip, stop, true) - this.L.now() <= RLX.platform_help_min * 60; return { ok: true, help: x && soon ? this.L.aboard(trip).filter((t) => t.from === stop && t.state === "live" && this.helped.has(t.who)).map((t) => t.id) : [] }; }
   say(trip: string, stop: number, way: "phone" | "board" | "voice"): { way: string; platform: string; was: string | null; leaves: number; version: number } | null { const x = this.platforms.get(`${trip}|${stop}`); return x ? { way, platform: x.platform, was: x.was, leaves: this.L.at(trip, stop, true), version: x.version } : null; }
 
   // ---- money for a delay
   /** Every ticket on a late trip gets its share by itself, once; a longer delay later adds only the rest. */
-  delay(trip: string, late_min: number, by: string): LnRes & { made?: { ticket: string; amount: number }[] } { if (!this.L.may(by, "desk")) return rlNo("not_allowed"); const bp = RAIL.delay.filter((d) => late_min >= d.from_min).at(-1)?.bp ?? 0, made: { ticket: string; amount: number }[] = []; if (bp) for (const t of this.L.aboard(trip)) { const all = bkShare(t.price, bp), had = this.claims.get(t.id) ?? 0; if (all <= had) continue; this.claims.set(t.id, all); const o = this.L.orders.get(t.order)!; o.extra -= all - had; this.L.settle(o); made.push({ ticket: t.id, amount: all - had }); } return { ok: true, made }; }
+  delay(trip: string, late_min: number, by: string): LnRes & { made?: { ticket: string; amount: number }[] } { if (!this.L.may(by, "desk")) return rlNo("not_allowed"); const bp = RLX.delay.filter((d) => late_min >= d.from_min).at(-1)?.bp ?? 0, made: { ticket: string; amount: number }[] = []; if (bp) for (const t of this.L.aboard(trip)) { const all = bkShare(t.price, bp), had = this.claims.get(t.id) ?? 0; if (all <= had) continue; this.claims.set(t.id, all); const o = this.L.orders.get(t.order)!; o.extra -= all - had; this.L.settle(o); made.push({ ticket: t.id, amount: all - had }); } return { ok: true, made }; }
 
   // ---- help at both ends
   setHelp(stop: string, date: string, people: number, ramp: boolean): void { this.staff.set(`${stop}|${date}`, people); if (ramp) this.ramps.add(stop); else this.ramps.delete(stop); }
@@ -89,6 +89,9 @@ export class LiveRail {
     const r = this.L.route(this.L.trips.get(trip)!), ends = [from, to].map((i) => ({ name: r.stops[i]!.name, day: bkDate(this.L.at(trip, i), r.stops[i]!.zone) })), missing: string[] = []; if (!this.L.free(trip, from, to, { chair: true }).some((s) => s.kind === "wheelchair")) missing.push("place"); for (const e of ends) { if (!this.ramps.has(e.name)) missing.push(`ramp:${e.name}`); if (!((this.staff.get(`${e.name}|${e.day}`) ?? 0) > 0)) missing.push(`help:${e.name}`); } if (missing.length) return { ok: false, why: "help", missing };
     const h = this.L.hold(trip, from, to, [{ who, age: 30, chair: true }], { customer: who, key, source: "own_link" }); if (!h.ok) return h; for (const e of ends) { const k = `${e.name}|${e.day}`; this.staff.set(k, this.staff.get(k)! - 1); } this.helps.set(h.id!, { trip, from: ends[0]!.name, to: ends[1]!.name }); return h;
   }
+
+  /** The same for someone who has a ticket already: a ramp and a person at both ends, or nothing. */
+  helpFor(ticket: string): LnRes { const t = this.L.tickets.get(ticket); if (!t || t.state !== "live") return rlNo("state"); if (this.helps.has(ticket)) return { ok: true }; const r = this.L.route(this.L.trips.get(t.trip)!), ends = [t.from, t.to].map((i) => ({ name: r.stops[i]!.name, k: `${r.stops[i]!.name}|${bkDate(this.L.at(t.trip, i), r.stops[i]!.zone)}` })); if (ends.some((e) => !this.ramps.has(e.name) || !((this.staff.get(e.k) ?? 0) > 0))) return rlNo("help"); for (const e of ends) this.staff.set(e.k, this.staff.get(e.k)! - 1); this.helps.set(ticket, { trip: t.trip, from: ends[0]!.name, to: ends[1]!.name }); this.helped.add(t.who); return { ok: true }; }
 
   // ---- a new timetable
   /** Every ticket sold against the new times. Only a change the traveller would feel is told, once for each person and trip. */
@@ -104,7 +107,7 @@ export class LiveRail {
 
   // ---- someone who gets on later than booked
   /** The train left a stop: seats of people who still did not come are free only after the stops the rule keeps them for. */
-  left(trip: string, stop: number, by: string): string[] { const out: string[] = []; for (const t of this.L.aboard(trip)) if (t.state === "live" && t.seat && t.seen === null && stop >= t.from + RAIL.keep_seat_stops && stop < t.to && this.L.reseat(t.id, null, by).ok) out.push(t.id); return out; }
+  left(trip: string, stop: number, by: string): string[] { const out: string[] = []; for (const t of this.L.aboard(trip)) if (t.state === "live" && t.seat && t.seen === null && stop >= t.from + RLX.keep_seat_stops && stop < t.to && this.L.reseat(t.id, null, by).ok) out.push(t.id); return out; }
   /** Someone with a ticket gets on at a later stop of their own way. */
   boardLate(ticket: string, stop: number, by: string): LnRes & { seat?: string | null } { const t = this.L.tickets.get(ticket); if (!t || t.state !== "live" || stop < t.from || stop >= t.to) return rlNo("wrong_stop"); t.seen = this.L.now(); t.seen_by = by; t.state = "boarded"; if (!t.seat) { const s = this.L.free(t.trip, stop, t.to, t)[0]; if (s) { const was = t.from; t.from = stop; this.L.reseat(t.id, s.no, by); t.from = was; } } return { ok: true, seat: t.seat }; }
 
@@ -121,7 +124,7 @@ export class LiveRail {
 
   // ---- a big group
   /** How many leaders travel free with so many who pay. */
-  static freeLeaders(paying: number, leaders: number, per: number = RAIL.free_leader_per): number { return Math.min(leaders, Math.floor(paying / per)); }
+  static freeLeaders(paying: number, leaders: number, per: number = RLX.free_leader_per): number { return Math.min(leaders, Math.floor(paying / per)); }
   /** Applies it to a group still to be paid: as many grown-ups as the rule allows travel free, the rest pay. */
   leadersFree(order: string, by: string): LnRes & { free?: number; total?: number } { const o = this.L.orders.get(order); if (!o || o.state !== "held" || !this.L.may(by, "desk")) return rlNo("state"); const l = o.tickets.map((k) => this.L.tickets.get(k)!), up = l.filter((t) => t.age === "adult" || t.age === "senior"), free = LiveRail.freeLeaders(l.length - up.length, up.length); for (const t of up.slice(0, free)) { o.total -= t.price; t.price = 0; } return { ok: true, free, total: o.total }; }
   /** A name comes late or changes; the seat and the price stay. */
@@ -159,7 +162,7 @@ export class RailOrders {
 export class PriceGuard {
   open = true; sold: { ref: string; shown: number; right: number | null }[] = []; private last = "";
   constructor(private now: () => number, private zone: string) {}
-  answer(price: number, made_at: number): LnRes & { price?: number } { const fresh = this.now() - made_at <= RAIL.stale_s && bkDate(made_at, this.zone) === bkDate(this.now(), this.zone); if (!fresh) { this.open = false; this.last = "stale"; return rlNo("stale"); } this.open = true; this.last = ""; return { ok: true, price }; }
+  answer(price: number, made_at: number): LnRes & { price?: number } { const fresh = this.now() - made_at <= RLX.stale_s && bkDate(made_at, this.zone) === bkDate(this.now(), this.zone); if (!fresh) { this.open = false; this.last = "stale"; return rlNo("stale"); } this.open = true; this.last = ""; return { ok: true, price }; }
   sell(ref: string, shown: number): LnRes { if (!this.open) return rlNo(this.last); this.sold.push({ ref, shown, right: null }); return { ok: true }; }
   /** The right price became known later: the buyer pays nothing more, gets back what was too much, and the supplier is asked for the rest. */
   right(ref: string, price: number): { back: number; supplier_owes: number } { const s = this.sold.find((x) => x.ref === ref)!; s.right = price; return { back: Math.max(0, s.shown - price), supplier_owes: Math.max(0, price - s.shown) }; }

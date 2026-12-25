@@ -303,5 +303,20 @@
  "bc_l_left": "A smaller vehicle runs today and has no seat for you. What suits you?",
  "bc_l_fee": "If you cancel, the business keeps {fee}.",
  "bc_l_back": "Get my money back",
- "bc_l_next": "Take the trip on {time}"
+ "bc_l_next": "Take the trip on {time}",
+ "bc_l_platform": "Platform {n}",
+ "bc_l_changed": "The platform changed. It was {was}.",
+ "bc_l_delay": "This trip was late. You get {amount} back.",
+ "bc_l_first": "First class",
+ "bc_l_help": "Help getting on and off",
+ "bc_l_help_ok": "Help is booked at both ends.",
+ "bc_l_help_no": "There is no ramp or nobody to help at one end. Please ask the company first.",
+ "bc_l_bed": "Bed in a cabin",
+ "bc_l_none": "None",
+ "bc_l_bed_any": "With anyone",
+ "bc_l_bed_family": "A cabin for my family",
+ "bc_l_bed_women": "With women only",
+ "bc_l_car": "Your vehicle",
+ "bc_l_metres": "Length in metres",
+ "bc_l_car_no": "There is no room for this vehicle. Choose another trip."
 }

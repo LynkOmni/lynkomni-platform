@@ -1088,7 +1088,7 @@ test("LynkTrace: packing against the order, seals, a border paper, a claim and a
 
 test("LynkBooking's pages: set up, book at the desk, check the ticket, answer, passes, gifts and shared calendars (section 8)", () => {
   const v = view(), B = v.bo, clean = (p: string): string => { const h = v.draw("lynkbooking", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{30}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:bo:${a}`), put = (k: string, x: string) => v.input(`of:bo:f:${k}`, x), g = (r: number, k: string, x: string) => v.input(`of:bo:grid:bo:${r}:${k}`, x);
-  const pages = ["bk_day", "bk_calendar", "bk_waiting", "bk_prices", "bk_passes", "bk_reviews", "bk_setup"], homes = ["bk_bills", "bk_rooms", "bk_groups", "bk_close", "bk_house", "bk_homes", "bk_owners", "bk_moves", "bk_helpers", "bk_trips", "bk_lines", "bk_bags", "bk_night"]; for (const p of [...pages, ...homes]) clean(p);
+  const pages = ["bk_day", "bk_calendar", "bk_waiting", "bk_prices", "bk_passes", "bk_reviews", "bk_setup"], homes = ["bk_bills", "bk_rooms", "bk_groups", "bk_close", "bk_house", "bk_homes", "bk_owners", "bk_moves", "bk_helpers", "bk_trips", "bk_lines", "bk_bags", "bk_night", "bk_onway", "bk_boats"]; for (const p of [...pages, ...homes]) clean(p);
   // from nothing: a chair and a room in one save, a row without a name stays with its reason
   g(0, "name", "Chair"); g(0, "kind", "person"); g(1, "kind", "room"); g(1, "fits", "2"); act("units"); assert.deepEqual(B.booking.units.map((u) => [u.name, u.kind, u.fits]), [["Chair", "person", 1]]); assert.ok(clean("bk_setup").includes(EN["bo_why_name"]!));
   g(0, "name", "Room 9"); act("units"); assert.equal(B.booking.units.length, 2);
@@ -1121,6 +1121,16 @@ test("LynkBooking's line pages: seats sold by the stretch, a smaller bus, a clos
   // luggage, costs, the count and a cancelled trip
   put("gn", "bicycle"); put("gk", "15"); act("addbag"); const bag = [...B.lineOps.bags.values()][0]!; assert.equal(bag.price, 800); act(`bagstep:${bag.id}:taken`); put("cv", "50"); act("lostbag"); assert.ok(bag.claim); act(`bagyes:${bag.id}`); assert.equal(bag.claim!.yes, null); clean("bk_bags");
   put("cf", "2"); act("tripcosts"); put("cn0", "0"); put("cn1", "2"); put("cc", "1"); act("counttrip"); clean("bk_night"); put("lm", "25"); act("runlate"); assert.ok(clean("bk_trips").includes("25 min late")); act("canceltrip"); for (const p of ["bk_trips", "bk_bags", "bk_night", "bk_lines"]) clean(p);
+});
+test("LynkBooking on the way: platforms, help, money for a delay, and every limit of a boat", () => {
+  const v = view(), B = v.bo, clean = (p: string): string => { const h = v.draw("lynkbooking", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{30}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:bo:${a}`), put = (k: string, x: string) => v.input(`of:bo:f:${k}`, x), note = () => B.note?.text; clean("bk_onway"); act("sample");
+  clean("bk_onway"); put("wp", "Platform nine"); act("platform"); assert.equal(B.note?.ok, false); put("wp", "4"); act("platform"); put("wp", "9"); act("platform"); const h = clean("bk_onway"); assert.ok(h.includes("Platform 9") && h.includes("It was 4.") && !h.includes("of:bo:delaypay"));
+  clean("bk_trips"); put("lm", "61"); act("runlate"); assert.ok(clean("bk_onway").includes("of:bo:delaypay")); act("delaypay"); assert.match(clean("bk_onway"), /Tickets: \d+\. To give back/);
+  // the gate, the ramp and the storm
+  assert.ok(clean("bk_boats").includes("<strong>16</strong> / 60")); put("yn", "Lea"); put("yk", "danger"); put("yp", "10"); put("yc", "600"); put("yw", "9000"); act("sailput"); assert.equal(note(), EN["ln_why_mix"]);
+  put("yk", "truck"); put("yc", "5000"); act("sailput"); assert.equal(note(), EN["ln_why_deck"]); put("yk", "foot"); put("yc", ""); put("yw", ""); put("yp", "200"); act("sailput"); assert.equal(note(), EN["bo_why_full"]); put("gm", "790"); act("gatecm"); assert.match(note()!, /\$14\.00/);   // 4.20 m is 9 half metres, 7.90 m is 16, at 2.00 each
+  act("rampclose"); assert.ok(clean("bk_boats").includes("Not on board yet: ")); put("zr", "Checked by hand"); act("rampclose"); assert.ok(clean("bk_boats").includes(EN["ln_ramp_closed"]!)); act("storm"); assert.equal(note(), EN["cm_why_reason"]); put("zq", "Strong wind"); act("storm"); assert.equal(note(), "Moved: 3. Still without a place: 0"); clean("bk_boats");
+  put("zn", "Bird Island"); put("zt", "25:00"); act("sailadd"); assert.equal(note(), EN["bo_why_time"]); put("zt", "16:00"); put("zp", "50"); act("sailadd"); assert.ok(clean("bk_boats").includes("Bird Island"));
 });
 test("a business says yes to an app's automation by name and sees what it did", () => {
   const v = view(); v.act("of:dp:sample"); const X = v.dp.X, a = v.dp.app!, r = a.rules.find((x) => a.keys.find((k) => k.id === x.key)?.env === "live")!; v.draw("lynkdev", "dev_connected"); v.act(`of:dp:ruleyes:${a.id}:${r.id}`); assert.equal(r.yes.length, 0);

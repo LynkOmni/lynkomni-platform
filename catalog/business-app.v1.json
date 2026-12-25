@@ -1449,6 +1449,8 @@
     "bk_helpers",
     "bk_trips",
     "bk_bags",
+    "bk_onway",
+    "bk_boats",
     "bk_night",
     "bk_lines",
     "bk_passes",

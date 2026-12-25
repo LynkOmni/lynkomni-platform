@@ -38,3 +38,26 @@ test("a trip that does not run gives a seat on the next one with a new code", ()
 test("a closed stop: the other stop at no higher price, or the money back", () => {
   const w = make(), P = w.P, id = w.buy(), k = P.L.tickets.get(P.L.orders.get(id)!.tickets[0]!)!; P.close(k.trip, 2); assert.equal(P.told.size, 2); P.act("yes"); assert.equal(k.to, 1); assert.equal(P.L.orders.get(id)!.owed_back, 500);   // to Market it is 2.00, not 4.50, twice
 });
+test("a train: first class costs its own price, dinner is paid later and a delay pays once", () => {
+  const w = make(), P = w.P; P.line("train", "City Rail", "City Rail 12", [["Central", 0, 0], ["Hillview", 110, 14]], [600], 16, 5, 2); P.start("train"); Object.assign(P.S, { from: "Central", to: "Hillview", day: "2027-03-03", adults: 1, kind: "first" });
+  const id = w.buy(), k = P.L.tickets.get(P.L.orders.get(id)!.tickets[0]!)!; assert.equal(P.L.orders.get(id)!.paid.reduce((n, x) => n + x.amount, 0), 2200);   // 14.00 + 8.00 for first class
+  assert.ok(P.html().includes("ex_meal_dinner() · $12.00")); P.act("dinner"); const r = P.act("rest"); assert.equal(r?.do === "pay" && r.amount, 1200); P.paid(id, 1200, "meal"); assert.equal(P.L.orders.get(id)!.owed_back, 0);
+  P.R.platform(k.trip, 0, "4", "op"); assert.ok(P.html().includes("bc_l_platform(4)")); P.R.platform(k.trip, 0, "9", "op"); assert.ok(P.html().includes("bc_l_changed(4)") && P.html().includes("bc_l_platform(9)"));
+  P.L.trips.get(k.trip)!.late_s = 61 * 60; P.R.delay(k.trip, 61, "op"); assert.equal(P.L.orders.get(id)!.owed_back, 550); P.R.delay(k.trip, 61, "op"); assert.equal(P.L.orders.get(id)!.owed_back, 550); assert.ok(P.html().includes("bc_l_delay($5.50)"));   // 25% of the 22.00 ticket
+});
+test("beds: women's cabins stay women's, and a bed is never sold twice", () => {
+  const w = make(), P = w.P, id = P.line("train", "City Rail", "Night Train 7", [["Central", 0, 0], ["Far Coast", 560, 30]], [1290], 36); P.beds.set(id, { cabins: 1, price: 1500, parties: new Map() }); P.start("train"); Object.assign(P.S, { from: "Central", to: "Far Coast", day: "2027-03-03", adults: 2, bed: "women" });
+  const o = w.buy(); assert.equal(P.L.orders.get(o)!.paid.reduce((n, x) => n + x.amount, 0), 9000);   // 2 x 30.00 and 2 beds at 15.00
+  P.start("train"); Object.assign(P.S, { from: "Central", to: "Far Coast", day: "2027-03-03", adults: 1, bed: "any" }); P.act(`trip:${P.found()[0]!.trip.id}`); const n = P.L.orders.size; assert.equal(P.act("pay"), null); assert.ok(P.S.why); assert.equal(P.L.orders.size, n);   // the only cabin is a women's cabin
+  P.S.bed = ""; assert.equal(P.act("pay")?.do, "pay");
+});
+test("a ferry: the car is paid by its length, comes back on cancelling, and goes along when the boat does not sail", () => {
+  const w = make(), P = w.P; P.line("ferry", "Island Boat", "Pine Island Line", [["Harbour", 0, 0], ["Pine Island", 45, 7]], [540, 720], 40, 5); const sea = (): void => { P.start("ferry"); Object.assign(P.S, { from: "Harbour", to: "Pine Island", day: "2027-03-03", adults: 2, car: "car", metres: 4.5 }); };
+  sea(); const a = w.buy(), trip = (o: string): string => P.L.orders.get(o)!.tickets.map((x) => P.L.tickets.get(x)!).find((x) => x.state === "live")!.trip, on = (t: string): number => [...(P.boats.sailings.get(t)?.items.values() ?? [])].filter((x) => x.kind === "car").length; assert.equal(P.L.orders.get(a)!.paid.reduce((n, x) => n + x.amount, 0), 3200); assert.equal(on(trip(a)), 1);   // 2 x 7.00 and 9 half metres at 2.00
+  const was = trip(a); P.callOff(was); assert.notEqual(trip(a), was); assert.equal(on(trip(a)), 1);
+  sea(); const b = w.buy(), t = trip(b), n = on(t); P.act("cancel"); assert.equal(P.L.orders.get(b)!.owed_back, 3200); assert.equal(on(t), n - 1);
+  sea(); P.S.car = "truck"; P.S.metres = 12; P.act(`trip:${P.found()[0]!.trip.id}`); for (let i = 0; i < 6; i++) { P.S.at = "trip"; P.act("pay"); } assert.equal(P.S.why, "bc_l_car_no");   // the deck is 60 metres
+});
+test("help is confirmed only with a ramp and a person at both ends", () => {
+  const w = make(), P = w.P; P.S.adults = 1; P.S.kind = "chair"; const id = w.buy(); P.act("help"); assert.equal(P.S.why, "bc_l_help_no"); for (const s of ["Central", "Lakeside"]) P.R.setHelp(s, "2027-03-03", 1, true); P.act("help"); assert.ok(P.html().includes("bc_l_help_ok()")); assert.ok(P.R.helps.has(P.L.orders.get(id)!.tickets[0]!));
+});

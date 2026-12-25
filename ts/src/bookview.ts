@@ -334,7 +334,7 @@ export class BookView {
     if (k === "who") { this.who = value; this.note = null; return true; }
     if (k.startsWith("grid:")) { this.grid().input(k.slice(5), value); return false; }
     if (this.hp.input(k, value) || this.lp.input(k, value)) return false;
-    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["ns", "ps", "qs", "sk", "hb", "ow", "oh", "mb", "gh", "lt", "la", "lb", "lw"].includes(k.slice(2)); }
+    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["ns", "ps", "qs", "sk", "hb", "ow", "oh", "mb", "gh", "lt", "la", "lb", "lw", "zs", "yk"].includes(k.slice(2)); }
     return false;
   }
 }

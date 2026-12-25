@@ -1,25 +1,29 @@
 /** The pages for buses, trains and boats that run a line with stops in LynkBooking (section 8; blueprint 64.12.12; catalog/lines.v1.json): trips with
  *  their seats, lines and vehicles, luggage, and the day's money. Drawn on ts/src/linelive.ts and ts/src/lineops.ts, inside LynkBooking's pages
  *  (ts/src/bookview.ts), whose parts and typed values it shares. Words ln_ (web/office). */
-import { bkDate, bkDay, bkMinute } from "./booklive.js";
+import { bkAt, bkDate, bkDay, bkMinute } from "./booklive.js";
 import type { BookView } from "./bookview.js";
+import { LiveBoat } from "./boatlive.js";
+import type { BtKind, BtSailing } from "./boatlive.js";
 import { DataGrid } from "./datagrid.js";
 import { noticeHtml } from "./errorbox.js";
 import type { LiveLine, LnBagKind, LnRes, LnRules, LnSeat, LnTicket, LnTrip } from "./linelive.js";
 import type { LineOps } from "./lineops.js";
 import { LINES } from "./lines.generated.js";
+import { LiveRail } from "./raillive.js";
 
-export const LN_PAGES = ["bk_trips", "bk_lines", "bk_bags", "bk_night"] as const;
+export const LN_PAGES = ["bk_trips", "bk_lines", "bk_bags", "bk_night", "bk_onway", "bk_boats"] as const;
 const lvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const lvInt = (s: string | undefined): number => (/^\d{1,6}$/.test((s ?? "").trim()) ? Number((s ?? "").trim()) : NaN);
 const LV_BAG: Record<LnBagKind, string> = { bag: "ln_b_bag", big: "ln_b_big", bicycle: "ln_b_bicycle", motorbike: "ln_b_motorbike", goods: "ln_b_goods" };
 const LV_STEP: Record<(typeof LINES.bags.steps)[number], string> = { taken: "ln_s_taken", loaded: "ln_s_loaded", moved: "ln_s_moved", unloaded: "ln_s_unloaded", given: "ln_s_given" };
 const LV_SEAT: Record<LnSeat["kind"], string> = { normal: "ln_seat", women: "ln_seat_women", wheelchair: "ln_seat_chair" };
-const LV_WHY: Record<string, string> = { stops: "ln_why_stops", vehicle_busy: "ln_why_busy", driver_hours: "ln_why_busy", taken: "ln_why_taken", women: "ln_why_taken", wheelchair: "ln_why_taken", needs_place: "ln_why_taken", stop_closed: "ln_why_closed", too_heavy: "ln_why_room", no_room: "ln_why_room", no_lift: "ln_why_lift", past: "bo_why_past", full: "bo_why_full", fare: "bo_why_number", seats: "bo_why_number", not_whole: "bo_why_number", name: "bo_why_name", people: "bo_why_name", time: "bo_why_time" };
+const LV_WHY: Record<string, string> = { stops: "ln_why_stops", vehicle_busy: "ln_why_busy", driver_hours: "ln_why_busy", taken: "ln_why_taken", women: "ln_why_taken", wheelchair: "ln_why_taken", needs_place: "ln_why_taken", stop_closed: "ln_why_closed", too_heavy: "ln_why_room", no_room: "ln_why_room", no_lift: "ln_why_lift", past: "bo_why_past", full: "bo_why_full", fare: "bo_why_number", seats: "bo_why_number", not_whole: "bo_why_number", name: "bo_why_name", people: "bo_why_name", time: "bo_why_time", reason: "cm_why_reason" };
 
 export class LinePages {
   private g: DataGrid | null = null; private why: (string | null)[] = []; private seat = ""; private fresh: { who: string; code: string }[] = []; private left: { ticket: string; next: string | null; on_top: number }[] = []; private told: { ticket: string; end: "from" | "to"; other: number | null }[] = []; private counted: ReturnType<LineOps["count"]> | null = null;
-  constructor(private v: BookView) {}
+  private R: LiveRail; private S: LiveBoat; private on = new Map<string, Set<string>>(); private paid = ""; private ramp: { missing: string[] } | null = null;
+  constructor(private v: BookView) { this.R = new LiveRail(v.line); this.S = new LiveBoat(v.line.people, v.line.now); }
   private get L(): LiveLine { return this.v.line; }
   private get O(): LineOps { return this.v.lineOps; }
   private t = (k: string, x?: Record<string, string | number>): string => this.v.t(k, x);
@@ -36,8 +40,8 @@ export class LinePages {
   private tripPick(): string { return `<div class="acl-form">${this.v.select("lt", "ln_trip", this.today().map((t) => [t.id, this.label(t)]))}</div>`; }
 
   draw(page: string): string {
-    const top = this.v.top(page), v = this.v; if (!this.L.routes.size && page !== "bk_lines") return `${top}<div class="of-empty"><p>${lvEsc(this.t("sd_none"))}</p><p class="note">${lvEsc(this.t("ln_first"))}</p>${this.v.sampleOn ? "" : v.acts(v.btn("sample", "so_load_sample", "primary"))}</div>`;
-    return top + (page === "bk_lines" ? this.linesPage() : page === "bk_night" ? this.nightPage() : !this.today().length ? `${this.days()}<h2>${lvEsc(v.day)}</h2>${v.none()}` : page === "bk_bags" ? this.bagsPage() : this.tripsPage());
+    const top = this.v.top(page), v = this.v; if (page === "bk_boats") return top + this.boatsPage(); if (!this.L.routes.size && page !== "bk_lines") return `${top}<div class="of-empty"><p>${lvEsc(this.t("sd_none"))}</p><p class="note">${lvEsc(this.t("ln_first"))}</p>${this.v.sampleOn ? "" : v.acts(v.btn("sample", "so_load_sample", "primary"))}</div>`;
+    return top + (page === "bk_lines" ? this.linesPage() : page === "bk_night" ? this.nightPage() : !this.today().length ? `${this.days()}<h2>${lvEsc(v.day)}</h2>${v.none()}` : page === "bk_bags" ? this.bagsPage() : page === "bk_onway" ? this.onWayPage() : this.tripsPage());
   }
 
   // ---- a trip: its seats, its people, and what changes
@@ -86,6 +90,37 @@ export class LinePages {
     return `${this.days()}<h2>${lvEsc(v.day)}</h2>${l.length ? table : v.none()}${costs}${count}`;
   }
 
+  // ---- platforms, help and money for a delay
+  private onWayPage(): string {
+    const v = this.v, t = this.pickTrip()!, r = this.L.route(t), st = r.stops.map((s, i): [string, string] => [String(i), s.name]), rows = r.stops.map((s, i) => { const p = this.R.say(t.id, i, "board"); return { name: s.name, note: `${this.hm(this.L.at(t.id, i, true), s.zone)}${p?.was ? ` · ${this.t("ln_platform_was", { was: p.was })}` : ""}`, end: p ? `<strong>${lvEsc(this.t("ln_platform_n", { n: p.platform }))}</strong>` : "" }; }), late = Math.round(t.late_s / 60), helps = [...this.R.helps].filter(([k, h]) => h.trip === t.id && this.L.tickets.has(k));
+    const plat = v.section(this.t("ln_platform_set"), `<div class="acl-form">${v.select("ws", "ln_stop", st)}${v.field("wp", "ln_platform", "4")}</div>${v.acts(v.btn("platform", "acl_save", "primary"))}`), help = v.section(this.t("ln_help"), `${helps.length ? this.lines(helps.map(([k, h]) => ({ name: this.L.tickets.get(k)!.who, note: `${h.from} – ${h.to}`, end: "" }))) : ""}<div class="acl-form">${v.select("wh", "ln_stop", st)}${v.num("wn", "ln_help_staff", "2")}${v.select("wr", "ln_ramp", [["yes", this.t("acl_yes")], ["no", this.t("acl_no")]])}</div>${v.acts(v.btn("helpset", "acl_save", "primary"))}`, "ln_help_rule");
+    return `${this.days()}${this.tripPick()}<h2>${lvEsc(this.label(t))}</h2>${this.lines(rows)}${plat}${help}${v.section(this.t("ln_delay_pay"), `<p>${lvEsc(this.t("ln_late_now", { n: late }))}</p>${late >= LINES.rail.delay[0]!.from_min ? v.acts(v.btn("delaypay", "ln_delay_pay", "primary")) : `<p class="note">${lvEsc(this.t("ln_delay_soon", { n: LINES.rail.delay[0]!.from_min }))}</p>`}${this.paid ? `<p>${lvEsc(this.paid)}</p>` : ""}`, "ln_delay_rule")}`;
+  }
+
+  // ---- boats: every limit at once, the gate, the ramp and a storm
+  private sail(): BtSailing | null { const l = [...this.S.sailings.values()].sort((a, b) => a.leaves - b.leaves); return this.S.sailings.get(this.v.sel("zs", l.map((s) => s.id))) ?? null; }
+  private name(id: string): string { return id.split("~")[0]!; }
+  private boatsPage(): string {
+    const v = this.v, l = [...this.S.sailings.values()].sort((a, b) => a.leaves - b.leaves), s = this.sail(), add = v.section(this.t("ln_sail_add"), `<div class="acl-form">${v.field("zn", "crl_f_name", "Pine Island")}${v.field("zt", "ln_leaves", "09:00")}${v.num("zp", "bo_guests", "200")}${v.num("zj", "ln_jackets", "220")}${v.num("zd", "ln_deck", "120")}${v.num("zw", "ln_tonnes", "150")}</div>${v.acts(v.btn("sailadd", "ln_sail_add", s ? "secondary" : "primary"))}`); if (!s) return `${v.none()}${add}`;
+    const u = this.S.used(s), h = s.ship, z = v.zone(), bar = (w: string, n: number, most: number, unit = ""): string => `<li><span>${lvEsc(this.t(w))}</span><span><strong>${lvEsc(`${n}${unit}`)}</strong> / ${lvEsc(`${most}${unit}`)}</span></li>`, items = [...s.items.values()], here = this.on.get(s.id) ?? new Set<string>(), KIND: Record<BtKind, string> = { foot: "ln_k_foot", car: "ex_vh_car", truck: "ln_k_truck", bus: "ln_k_bus", motorbike: "ln_b_motorbike", bicycle: "ln_b_bicycle", animal: "gd_ty_animal", danger: "ln_k_danger" };
+    const kinds = LINES.boat.kinds.map((k): [string, string] => [k, this.t(KIND[k])]), shut = s.state !== "planned" ? noticeHtml(this.t, { level: "warning", text: this.t("bo_s_cancelled") }) : "", limits = `<ul class="rows">${bar("bo_guests", u.people, h.people)}${bar("ln_jackets", u.people, h.jackets)}${bar("ln_deck", Math.round(u.cm / 100), h.deck_cm / 100)}${bar("ln_tonnes", Math.round(u.kg / 1000), h.weight_kg / 1000)}</ul>`;
+    const put = v.section(this.t("ln_sail_put"), `<div class="acl-form">${v.field("yn", "of_customer", this.t("of_sample_customer_1"))}${v.select("yk", "bo_kind", kinds)}${v.num("yp", "bo_guests", "2")}${v.num("yi", "ln_infants", "0")}${v.num("yc", "ln_cm", "450")}${v.num("yw", "ln_kg", "1600")}</div>${v.acts(v.btn("sailput", "ln_sail_put", "primary"))}`, "ln_sail_rule");
+    const list = items.length ? v.section(this.t("ln_ramp_list"), `<div class="dp-ticks" role="group" aria-label="${lvEsc(this.t("ln_ramp_list"))}">${items.map((x) => `<label class="dp-tick"><input type="checkbox" data-act="of:bo:aboard:${lvEsc(x.ref)}"${here.has(x.ref) ? " checked" : ""}><span>${lvEsc(`${this.name(x.ref)} · ${this.t(KIND[x.kind])}${x.people + x.infants > 1 ? ` · ${x.people + x.infants}` : ""}${x.cm ? ` · ${x.cm / 100} m` : ""}`)}</span></label>`).join("")}</div>${this.ramp?.missing.length ? noticeHtml(this.t, { level: "warning", text: this.t("ln_ramp_missing", { list: this.ramp.missing.map((x) => this.name(x)).join(", ") }) }) : ""}${this.ramp?.missing.length ? `<div class="acl-form">${v.field("zr", "ln_captain", "Checked by hand")}</div>` : ""}${s.closed_by ? noticeHtml(this.t, { level: "success", text: this.t("ln_ramp_closed") }) : v.acts(v.btn("rampclose", "ln_ramp_close", "primary"))}`, "ln_ramp_rule") : "";
+    const cars = items.filter((x) => x.cm), gate = cars.length ? v.section(this.t("ln_gate"), `<div class="acl-form">${v.select("gc", "bo_u_vehicle", cars.map((x) => [x.ref, `${this.name(x.ref)} · ${x.cm / 100} m`]))}${v.num("gm", "ln_cm", "790")}</div>${v.acts(v.btn("gatecm", "ln_gate", "primary"))}`) : "";
+    return `<div class="acl-form">${v.select("zs", "ln_trip", l.map((x) => [x.id, `${v.when(x.leaves)} · ${this.name(x.id)}`]))}</div>${shut}<h2>${lvEsc(`${this.name(s.id)} · ${this.hm(s.leaves, z)}`)}</h2>${limits}${put}${list}${gate}${items.length && !shut ? v.section(this.t("ln_storm"), `<div class="acl-form">${v.field("zq", "ln_captain", "Strong wind")}</div>${v.acts(v.btn("storm", "ln_storm"))}`, "ln_storm_rule") : ""}${add}`;
+  }
+  private boatAct(k: string, x: string): boolean {
+    const v = this.v, f = v.f, s = this.sail(), n = (key: string, d = NaN): number => (f[key]?.trim() ? lvInt(f[key]) : d), WHY: Record<string, string> = { jackets: "ln_why_jackets", mix: "ln_why_mix", danger_people: "ln_why_mix", deck: "ln_why_deck", weight: "ln_why_deck", people: "bo_why_full", residents_first: "bo_why_full", cancelled: "sd_why_state" }, no = (w: string): true => { v.note = { ok: false, text: this.t(WHY[w] ?? LV_WHY[w] ?? "sd_why_state") }; return true; };
+    if (k === "sailadd") { const at = /^(\d{1,2}):(\d\d)$/.exec((f["zt"] ?? "").trim()), name = (f["zn"] ?? "").trim(), p = n("zp"), j = n("zj", p), d = n("zd", 0), w = n("zw", 0); if (!v.manages()) return this.say({ ok: false, why: "not_allowed" }) || true; if (!name) return no("name"); if (!at || Number(at[1]) > 23 || Number(at[2]) > 59) return no("time"); if ([p, j, d, w].some(Number.isNaN) || p < 1) return no("not_whole"); const id = `${name}~${this.L.id("s")}`; this.S.sail(id, { people: p, jackets: j, infant_jackets: Math.max(0, j - p), deck_cm: d * 100, weight_kg: w * 1000, lift: true, cabins: {}, kept: 0 }, bkAt(v.day, Number(at[1]) * 60 + Number(at[2]), v.zone()), v.zone()); f["zs"] = id; for (const y of ["zn", "zt", "zp", "zj", "zd", "zw"]) delete f[y]; v.said({ ok: true }); return true; }
+    if (!s) return false; const here = this.on.get(s.id) ?? new Set<string>(); this.on.set(s.id, here);
+    if (k === "sailput") { const name = (f["yn"] ?? "").trim(), l = [n("yp", 1), n("yi", 0), n("yc", 0), n("yw", 0)] as const; if (!name) return no("name"); if (l.some(Number.isNaN)) return no("not_whole"); const r = this.S.add(s.id, { ref: `${name}~${this.L.id("i")}`, kind: v.sel("yk", LINES.boat.kinds) as BtKind, people: l[0], infants: l[1], cm: l[2], kg: l[3] }); if (!r.ok) return no(r.why!); for (const y of ["yn", "yp", "yi", "yc", "yw"]) delete f[y]; v.said({ ok: true }); return true; }
+    if (k === "aboard") { if (here.has(x)) here.delete(x); else here.add(x); this.ramp = null; v.note = null; return true; }
+    if (k === "rampclose") { const r = this.S.closeRamp(s.id, [...s.items.keys()], [...here], v.who, f["zr"] ?? ""); this.ramp = r.ok ? null : { missing: r.missing ?? [] }; if (r.ok) { delete f["zr"]; v.said({ ok: true }); } else v.note = null; return true; }
+    if (k === "gatecm") { const cm = n("gm"), r = Number.isNaN(cm) || cm < 1 ? null : this.S.measure(s.id, v.sel("gc", [...s.items.values()].filter((y) => y.cm).map((y) => y.ref)), cm, (c) => Math.ceil(c / 50) * 2 * v.unit(), v.who); if (!r) return no("not_whole"); if (!r.ok) return no(r.why!); delete f["gm"]; v.note = { ok: true, text: r.pays ? `${this.t("bo_to_pay")}: ${v.money(r.pays, v.cur())}` : `${this.t("ex_cl_owed_back")}: ${v.money(r.back ?? 0, v.cur())}` }; return true; }
+    if (k === "storm") { if (!(f["zq"] ?? "").trim()) return no("reason"); const r = this.S.storm([s.id], (y) => (y.kind === "truck" ? 0 : 1), () => 0, v.who, f["zq"]!.trim()); if (!r.ok) return this.say(r) || true; delete f["zq"]; v.note = { ok: true, text: this.t("ln_storm_done", { n: r.plan!.size, m: r.without!.length }) }; return true; }
+    return false;
+  }
+
   // ---- steps
   private rules(): LnRules { return { cancel: "flexible", late_bp: 5000, moved_bp: 2500, ages: { baby: 0, child: 5000 }, early: null, seasons: [], weekdays: {}, codes: {}, women: "choice", per_person: null, drive_max_min: 600, bags: { free: 1, free_kg: 23, price: Object.fromEntries(LINES.bags.kinds.map((k, i) => [k, [3, 6, 8, 25, 20][i]! * this.v.unit()])), most_kg: { bag: 30, big: 60, bicycle: 25, motorbike: 160, goods: 90 }, lost_most: 400 * this.v.unit() } }; }
   act(k: string, x: string[]): boolean {
@@ -102,7 +137,11 @@ export class LinePages {
       const at = /^(\d{1,2}):(\d\d)$/.exec((f["tt"] ?? "").trim()), min = at ? Number(at[1]) * 60 + Number(at[2]) : NaN, from = (f["tf"] ?? "").trim() || v.day, n = f["tn"]?.trim() ? lvInt(f["tn"]) : 1; if (!(min < 1440) || !/^\d{4}-\d\d-\d\d$/.test(from) || Number.isNaN(Date.parse(from))) return bad("time"); if (!(n >= 1) || n > 60) return bad("not_whole"); let made = 0, why: LnRes = { ok: true };
       for (let i = 0; i < n; i++) { const r = L.addTrip({ route: v.sel("tr", [...L.routes.keys()]), vehicle: v.sel("tb", [...L.vehicles.keys()]), driver: (f["td"] ?? "").trim() || "–", date: bkDay(from, i), minute: min }, v.who); if (r.ok) made++; else why = r; } if (!made) return bad(why.why!); this.say({ ok: true }); v.note = { ok: true, text: this.t("acl_rows_saved", { n: made }) }; clear("td", "tt", "tn"); return true;
     }
-    if (!t && ["sell", "offtrip", "swapbus", "leftnext", "leftback", "closestop", "otherstop", "runlate", "canceltrip", "addbag", "bagstep", "lostbag", "bagyes"].includes(k)) return bad("time");
+    if (["sailadd", "sailput", "aboard", "rampclose", "gatecm", "storm"].includes(k)) return this.boatAct(k, x.join(":"));
+    if (t && k === "platform") { const n = (f["wp"] ?? "").trim(); if (!/^[0-9A-Za-z]{1,4}$/.test(n)) return bad("not_whole"); if (this.say(this.R.platform(t.id, Number(v.sel("ws", L.route(t).stops.map((_, i) => String(i)))), n, v.who))) clear("wp"); return true; }
+    if (t && k === "helpset") { const n = lvInt(f["wn"]), i = Number(v.sel("wh", L.route(t).stops.map((_, y) => String(y)))), p = L.route(t).stops[i]!; if (Number.isNaN(n)) return bad("not_whole"); this.R.setHelp(p.name, bkDate(L.at(t.id, i), p.zone), n, v.sel("wr", ["yes", "no"]) === "yes"); for (const y of L.aboard(t.id)) if (y.chair) this.R.helpFor(y.id); this.say({ ok: true }); clear("wn"); return true; }
+    if (t && k === "delaypay") { const r = this.R.delay(t.id, Math.round(t.late_s / 60), v.who); if (this.say(r)) this.paid = this.t("ln_delay_done", { n: r.made!.length, amount: this.money(r.made!.reduce((n, y) => n + y.amount, 0), L.route(t)) }); return true; }
+    if (!t && ["platform", "helpset", "delaypay", "sell", "offtrip", "swapbus", "leftnext", "leftback", "closestop", "otherstop", "runlate", "canceltrip", "addbag", "bagstep", "lostbag", "bagyes"].includes(k)) return bad("time");
     if (k === "sell") {
       const from = Number(v.sel("la", this.L.route(t!).stops.slice(0, -1).map((_, i) => String(i)))), ends = this.L.route(t!).stops.map((_, i) => String(i)).slice(from + 1).reverse(), to = Number(v.sel("lb", ends)), who = (f["ln"] ?? "").trim(), age = f["ly"]?.trim() ? lvInt(f["ly"]) : 30, kind = v.sel("lw", ["", "woman", "chair"]); this.fresh = []; if (!who) return bad("name"); if (Number.isNaN(age) || age > 120) return bad("not_whole");
       const h = L.hold(t!.id, from, to, [{ who, age, ...(kind === "woman" ? { woman: true } : {}), ...(kind === "chair" ? { chair: true } : {}), ...(this.seat ? { seat: this.seat } : {}) }], { customer: who, key: L.id("desk"), source: "front_desk" }); if (!h.ok) return bad(h.why!); const p = h.total ? L.paid(h.id!, h.total, `cash:${h.id}`) : L.agree(h.id!, v.who);
@@ -130,12 +169,18 @@ export class LinePages {
   input(k: string, value: string): boolean { if (!k.startsWith("lgrid:")) return false; this.grid().input(k.slice(6), value); return true; }
   private seats(n: number, chairs: number, women: number): LnSeat[] { return Array.from({ length: n }, (_, i) => ({ no: String(i + 1), kind: i < chairs ? "wheelchair" : i < chairs + women ? "women" : "normal", add: 0 })); }
 
+  private boats(d: string, z: string): void {
+    const at = (n: number): string => this.t(`of_sample_customer_${n}`), go = (day: string, m: number): string => { const id = `Pine Island~${this.L.id("s")}`; this.S.sail(id, { people: 120, jackets: 130, infant_jackets: 10, deck_cm: 6000, weight_kg: 60000, lift: true, cabins: {}, kept: 0 }, bkAt(day, m, z), z); return id; }, a = go(d, 9 * 60 + 30); go(d, 15 * 60); go(bkDay(d, 1), 9 * 60 + 30);
+    this.S.add(a, { ref: `${at(1)}~1`, kind: "car", people: 4, infants: 1, cm: 420, kg: 1600 }); this.S.add(a, { ref: `${at(2)}~2`, kind: "truck", people: 1, infants: 0, cm: 1200, kg: 24000 }); this.S.add(a, { ref: `${at(3)}~3`, kind: "foot", people: 12, infants: 0, cm: 0, kg: 0 }); this.on.set(a, new Set([`${at(1)}~1`]));
+  }
   /** Two sample lines with a day of trips, people on board, luggage and costs. */
   sample(d: string, z: string, by: string): void {
+    this.boats(d, z);
     const L = this.L, O = this.O, u = this.v.unit(), c = (n: number): string => this.t(`of_sample_customer_${n}`), line = (name: string, stops: [string, number, number][]): string => L.addRoute({ name, company: this.t("of_sample_business"), currency: this.v.cur(), stops: stops.map(([s, min]) => ({ name: s, min, zone: z })), rules: this.rules(), fares: [{ from: 0, upto: stops.map(([, , p]) => Math.round(p * u)) }], papers: null }, by).id!;
     const a = line("Hill Road", [["Central", 0, 0], ["Market", 35, 2], ["Lakeside", 80, 4.5], ["Hillview", 150, 7]]), b = line("Lake Road", [["Central", 0, 0], ["Harbour", 50, 3]]), bus = (name: string, n: number, w: number, q: number, owner: string): string => L.addVehicle({ name, owner, seats: this.seats(n, w, q), lift: w > 0, hold_kg: 900 }, by).id!, v1 = bus("Bus 1", 32, 1, 4, "Ada Eze"), v2 = bus("Bus 2", 28, 1, 0, "Jean Mugisha"); bus("Bus 3", 14, 0, 0, "Ada Eze");
     const trip = (route: string, vehicle: string, driver: string, minute: number, day = d): string => L.addTrip({ route, vehicle, driver, date: day, minute }, by).id!, t1 = trip(a, v1, "Eric", 10 * 60), t2 = trip(b, v2, "Aline", 9 * 60 + 30), t3 = trip(a, v2, "Aline", 14 * 60); trip(a, v1, "Eric", 10 * 60, bkDay(d, 1));
     const sell = (t: string, from: number, to: number, who: string, n: number, x: Partial<{ age: number; chair: boolean; woman: boolean }> = {}): LnTicket => { const h = L.hold(t, from, to, Array.from({ length: n }, (_, i) => ({ who: n > 1 ? `${who} ${i + 1}` : who, age: 34, ...x })), { customer: who, key: L.id("s"), source: "front_desk" }); L.paid(h.id!, h.total!, `cash:${h.id}`); return L.tickets.get(L.orders.get(h.id!)!.tickets[0]!)!; };
     const one = sell(t1, 0, 3, c(1), 6); sell(t1, 0, 2, c(2), 5); sell(t1, 2, 3, c(3), 5); sell(t1, 1, 3, "Mia", 1, { chair: true }); sell(t2, 0, 1, c(2), 9); sell(t3, 0, 3, c(3), 3); const g = O.addBag(one.id, "bag", 18, by); O.addBag(one.id, "bicycle", 16, by); O.hand(g.id!, "taken", by, "Central"); O.setCosts(t1, { fuel: 12 * u, tolls: 2 * u, driver: 5 * u, other: 0 }, by); O.setCosts(t2, { fuel: 6 * u, tolls: u, driver: 4 * u, other: 0 }, by);
+    this.R.platform(t1, 0, "4", by); for (const x of ["Central", "Market", "Hillview"]) this.R.setHelp(x, d, 2, true); for (const x of L.aboard(t1)) if (x.chair) this.R.helpFor(x.id);
   }
 }
