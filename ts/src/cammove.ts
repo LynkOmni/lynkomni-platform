@@ -22,6 +22,8 @@ const day = (s: string): number | null => { const m = /^(\d{4})-(\d{2})-(\d{2})$
 
 export class LiveMovingIn {
   report: MvReport | null = null;
+  /** Cameras the business added to its plan. */
+  extra = 0;
   /** Addresses of cameras that were added and wait for their password. */
   waiting: Record<string, string> = {};
   constructor(private c: LiveCameras, private staff: () => readonly { id: string; name: string }[], private names: (camera: string) => string, private own: () => Partial<Record<"name" | "address" | "place" | "cameras", string>> = () => ({})) {}
@@ -31,7 +33,7 @@ export class LiveMovingIn {
     const all = splitCsv(text.slice(0, 2_000_000)), head = (all[0] ?? []).map(key), mine = this.own(), at = (names: readonly string[], w?: "name" | "address" | "place" | "cameras"): number => head.findIndex((h) => names.includes(h) || (!!w && !!mine[w] && h === key(mine[w]!))), cell = (r: readonly string[], i: number): string => (i < 0 ? "" : (r[i] ?? "").trim());
     const passwords = head.some((h) => (M.never as readonly string[]).includes(h)), body = all.slice(1, M.rows_max + 1), yes = (s: string): boolean => (M.yes as readonly string[]).includes(key(s)), here = this.c.cameras.filter((q) => q.site === site);
     const N = at(M[kind].name, "name"), first = kind === "cameras" ? at(M.cameras.address, "address") : at(M.people.cameras, "cameras"), missing = N < 0 ? "name" : first < 0 ? (kind === "cameras" ? "address" : "cameras") : null; if (missing) return (this.report = { kind, rows: [], good: 0, passwords, missing });
-    let room = this.c.recorders.find((r) => r.id === recorder)!.room - this.c.cameras.filter((q) => q.recorder === recorder).length; const seen = new Set<string>(), known = new Set([...here.map((q) => key(this.names(q.id))), ...Object.values(this.waiting)]);
+    let room = Math.min(this.c.recorders.find((r) => r.id === recorder)!.room - this.c.cameras.filter((q) => q.recorder === recorder).length, this.c.limit("cameras")! + this.extra - this.c.cameras.length); const seen = new Set<string>(), known = new Set([...here.map((q) => key(this.names(q.id))), ...Object.values(this.waiting)]);
     const rows = body.map((r, i): MvRow => {
       const name = cell(r, N), x: MvRow = { row: i + 2, name, address: "", place: "public", cameras: null, live: false, recorded: false, until: null, who: "", problem: null, added: false }, bad = (p: CoProblem): MvRow => ({ ...x, problem: p }); if (!name) return bad("name_missing");
       if (kind === "cameras") {
@@ -49,7 +51,7 @@ export class LiveMovingIn {
     const R = this.report; if (!R || !R.good) return cmNo("nothing"); if (!this.c.may(by, R.kind === "cameras" ? "set_up" : "decide")) return cmNo("not_allowed"); let added = 0;
     for (const r of R.rows) {
       if (r.problem || r.added) continue;
-      if (R.kind === "cameras") { const a = this.c.addCamera({ site, name: r.name, place: r.place, kbps: CCTV_RULES.quality.kbps.mid, share_bp: 4000, recorder }, by); if (!a.ok) { r.problem = "no_room"; continue; } this.c.waits(a.id!); this.waiting[a.id!] = r.address; named(a.id!, r.name); }
+      if (R.kind === "cameras") { const a = this.c.addCamera({ site, name: r.name, place: r.place, kbps: CCTV_RULES.quality.kbps.mid, share_bp: 4000, recorder }, by, this.extra); if (!a.ok) { r.problem = "no_room"; continue; } this.c.waits(a.id!); this.waiting[a.id!] = r.address; named(a.id!, r.name); }
       else { const g = this.c.give({ who: r.who, cameras: r.cameras ?? [], live: r.live, recorded: r.recorded, export: false, ...(r.until === null ? {} : { until: r.until }) }, by); if (!g.ok) { r.problem = "unknown_person"; continue; } }
       r.added = true; added += 1;
     }

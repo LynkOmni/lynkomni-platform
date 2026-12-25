@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-matsZ9sWVh4muX2A7M5dDSmX4zNrxyxvASggUQdtS5k='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-fGQd0ajlRnKClzOlq+GPLCab/8AZZe8YzKTdcmIJD9Q='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Recorder on LynkPC</title>
 <meta name="description" content="Interactive emulator of the LynkCCTV recorder that stands on the site and writes the video of its cameras, with or without internet: sign in with your own PIN, see what is recorded now, the power and the disk, add a camera and see at once how many days then fit, stop or start a camera, see the spare recorder take over, and set how many days video is kept.">
@@ -11622,6 +11622,7 @@ class LiveMovingIn {
     names;
     own;
     report = null;
+    extra = 0;
     waiting = {};
     constructor(c, staff, names, own = () => ({})) {
         this.c = c;
@@ -11635,7 +11636,7 @@ class LiveMovingIn {
         const N = at(M[kind].name, "name"), first = kind === "cameras" ? at(M.cameras.address, "address") : at(M.people.cameras, "cameras"), missing = N < 0 ? "name" : first < 0 ? (kind === "cameras" ? "address" : "cameras") : null;
         if (missing)
             return (this.report = { kind, rows: [], good: 0, passwords, missing });
-        let room = this.c.recorders.find((r) => r.id === recorder).room - this.c.cameras.filter((q) => q.recorder === recorder).length;
+        let room = Math.min(this.c.recorders.find((r) => r.id === recorder).room - this.c.cameras.filter((q) => q.recorder === recorder).length, this.c.limit("cameras") + this.extra - this.c.cameras.length);
         const seen = new Set(), known = new Set([...here.map((q) => key(this.names(q.id))), ...Object.values(this.waiting)]);
         const rows = body.map((r, i) => {
             const name = cell(r, N), x = { row: i + 2, name, address: "", place: "public", cameras: null, live: false, recorded: false, until: null, who: "", problem: null, added: false }, bad = (p) => ({ ...x, problem: p });
@@ -11707,7 +11708,7 @@ class LiveMovingIn {
             if (r.problem || r.added)
                 continue;
             if (R.kind === "cameras") {
-                const a = this.c.addCamera({ site, name: r.name, place: r.place, kbps: CCTV_RULES.quality.kbps.mid, share_bp: 4000, recorder }, by);
+                const a = this.c.addCamera({ site, name: r.name, place: r.place, kbps: CCTV_RULES.quality.kbps.mid, share_bp: 4000, recorder }, by, this.extra);
                 if (!a.ok) {
                     r.problem = "no_room";
                     continue;

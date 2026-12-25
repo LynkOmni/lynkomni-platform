@@ -14586,13 +14586,13 @@
    "report": "ts/test/johnny_ctv_more.test.ts"
   },
   {
-   "id": "CTV-39",
-   "title": "A hundred cameras from another system",
-   "does": "A depot brings its cameras and users over from another system as a list, with some lines that are wrong",
+   "id": "CTV-31",
+   "title": "A hospital moves 300 cameras",
+   "does": "A hospital brings 300 cameras and their users over from another system as a list, with some lines that are wrong",
    "products": [
     "lynkcctv"
    ],
-   "passes": "96 of 100 cameras are added and 4 say why not, no password is read, and no camera is said to record before its picture came",
+   "passes": "296 of 300 cameras are added and 4 say why not, no password is read, and no camera is said to record before its picture came",
    "step": 10,
    "proves": [],
    "status": "passed",
