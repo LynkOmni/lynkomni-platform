@@ -1,0 +1,17 @@
+/* LynkQuery on a phone, a tablet and a computer: original LynkOmni device bodies. Every colour is a design token. */
+.qbody { position: relative; margin-inline: auto; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 30%, var(--device-glass)); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); }
+.qbody.phone { width: 380px; height: 780px; border-radius: 52px /* hardware shape */; padding: 16px; }
+.qbody.tablet { width: 740px; height: 980px; border-radius: 30px /* hardware shape */; padding: 22px; }
+.qbody.computer { width: 1140px; height: 740px; border-radius: 20px /* hardware shape */; padding: 16px 16px 34px; }
+.qbody.phone[data-turn="sideways"] { width: 780px; height: 380px; }
+.qbody.tablet[data-turn="sideways"] { width: 1040px; height: 740px; }
+.notch { display: none; position: absolute; top: 24px; left: 50%; width: 90px; height: 22px; margin-left: -45px; border-radius: 11px /* hardware shape */; background: var(--device-glass); z-index: 2; }
+.homebar { display: none; position: absolute; bottom: 22px; left: 50%; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px /* hardware shape */; background: var(--on-device-key); opacity: .5; }
+.qbody.phone[data-turn="upright"] :is(.notch, .homebar) { display: block; }
+.qscreen { position: relative; height: 100%; overflow: hidden; background: var(--bg-base); color: var(--text-primary); display: flex; flex-direction: column; font-family: var(--font-body); }
+.qbody.phone .qscreen { border-radius: 38px /* hardware shape */; } .qbody.tablet .qscreen { border-radius: 12px /* hardware shape */; } .qbody.computer .qscreen { border-radius: 8px /* hardware shape */; }
+.qscreen.dark { color-scheme: dark; }
+.qscroll { flex: 1; min-block-size: 0; overflow-y: auto; }
+.qbody.phone[data-turn="upright"] .qscroll { padding-block: 36px 24px; }
+.qbody.computer .qv { max-inline-size: 1080px; margin-inline: auto; }
+.ic { display: inline-block; width: 16px; height: 16px; vertical-align: middle; } .ic svg { width: 100%; height: 100%; display: block; }

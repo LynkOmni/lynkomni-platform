@@ -494,6 +494,7 @@
   "status-page": "page",
   "help-center": "page",
   "map-app": "page",
+  "query-app": "page",
   "browser-frame": "page",
   "website": "page",
   "motion-driver-phone": "device",

@@ -215,6 +215,12 @@
    "file_kb": 1950,
    "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion map is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the location rules; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
+  "query-app": {
+   "first_tap": "[data-qy=\"go:site\"]",
+   "root": "#screen",
+   "file_kb": 2600,
+   "file_kb_reason": "New on 25 December 2026 (LynkQuery): the whole service on a phone, a tablet and a computer, with its website checks (about 190), word tools and links engines, and about 570 texts in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "map-app": {
    "first_tap": "[data-act=\"map:tab:plans\"]",
    "root": "#screen",

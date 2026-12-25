@@ -108,7 +108,7 @@ export function qyParts(html: string): QyParts {
     const lt = html.indexOf("<", i);
     if (lt < 0) { say(html.slice(i)); break; }
     if (lt > i) { const t = html.slice(i, lt); if (head && !kept.length && t.trim()) out.headBroken = true; say(t); }
-    if (html.startsWith("<!--", lt)) { const e = html.indexOf("-->", lt + 4); i = e < 0 ? n : e + 3; continue; }
+    if (html.startsWith("<\!--", lt)) { const e = html.indexOf("-->", lt + 4); i = e < 0 ? n : e + 3; continue; }
     if (html[lt + 1] === "!" || html[lt + 1] === "?") { const e = html.indexOf(">", lt); if (/^<!doctype/i.test(html.slice(lt, lt + 9))) out.doctype = true; i = e < 0 ? n : e + 1; continue; }
     let p = lt + 1; const closing = html[p] === "/"; if (closing) p++;
     const s = p; while (p < n && /[a-zA-Z0-9-]/.test(html[p]!)) p++;

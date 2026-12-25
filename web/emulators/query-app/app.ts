@@ -1,0 +1,89 @@
+/** LynkQuery on a person's own phone, tablet or computer: app.lynkomni.com/search-ranking. Every page is drawn by the shared view
+ *  (ts/src/queryview.ts) on the working engines; this page only gives it the words, the figures' language and who is signed in.
+ *  Sample data only: a made-up bakery. */
+import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
+import type { UserState } from "../../../ts/src/pos.js";
+import { layoutFor } from "../../../ts/src/interfaces.js";
+import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
+import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
+import type { Build, PanelState } from "../../../ts/src/emulator.js";
+import { watchNames } from "../../../ts/src/names.js";
+import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
+import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { PageWait } from "../../../ts/src/placeholder.js";
+import { QY_PAGES, QueryView } from "../../../ts/src/queryview.js";
+import type { QyPageId } from "../../../ts/src/queryview.js";
+import { qsWorld } from "../../../ts/src/querysample.js";
+
+declare const DATA: Build;
+type Body = "phone" | "tablet" | "computer";
+/** Each device with its drawn width, held upright and sideways, and the shape the shared layout rules choose from. */
+const BODY = {
+  phone: { width: 400, sideways: 800, shape: { interface: "phone.touch", width: 390, height: 844 } },
+  tablet: { width: 760, sideways: 1060, shape: { interface: "tablet.touch", width: 800, height: 1280 } },
+  computer: { width: 1160, sideways: 1160, shape: { interface: "computer.pointer", width: 1440, height: 900 } },
+} as const;
+// the review states: every page on the phone, then the pages that change most on the wider screens, and the approvals as each person sees them
+const STAGES: readonly [string, Body, QyPageId, string][] = [...QY_PAGES.map((p): [string, Body, QyPageId, string] => [p, "phone", p, "Ama"]),
+  ["approve_manager", "phone", "approve", "Joel"], ["approve_staff", "phone", "approve", "Keza"],
+  ["tablet_home", "tablet", "home", "Ama"], ["tablet_words", "tablet", "words", "Ama"], ["tablet_approve", "tablet", "approve", "Ama"],
+  ["computer_home", "computer", "home", "Ama"], ["computer_site", "computer", "site", "Ama"], ["computer_visitors", "computer", "visitors", "Ama"]];
+const S: PanelState & { body: Body; ticks: number } = { online: true, fail: false, type: "shop", tier: "pro", country: "", realUser: false, practice: false, dark: false, lang: "en", body: "phone", ticks: 0 };
+const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+const C = new Country(DATA, () => S.country, () => S.lang);
+const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
+const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
+const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
+const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
+const V = new QueryView({
+  t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true,
+  money: (cents) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD" }).format(cents / 100),   // the sample bakery's figures are in dollars
+  day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)),
+}, qsWorld(Math.floor(Date.now() / 1000)));
+
+const WAIT = new PageWait();
+const PATH = "/search-ranking";
+/** Back and Forward (NAVIGATION UPDATE 102): each page of LynkQuery is a place of its own. */
+const N = { get at(): string { return V.page; }, set at(x: string) { V.page = x as QyPageId; V.note = null; } };
+let TRAIL: ScreenTrail<Partial<typeof N>> | null = null;
+const place = (): { id: string; path: string; step?: string } => ({ id: V.page, path: PATH, ...(V.page === "home" ? {} : { step: V.page }) });
+const seen = (): void => { const a = document.getElementById("address"), p = place(); if (a) a.textContent = `app.lynkomni.com${p.path}${p.step ? `?step=${p.step}` : ""}`; TRAIL?.seen(); };
+/** Draws the page again and keeps the menu, the reading place and the button in use where they were. */
+let SHOWN = "";
+function draw(): void {
+  const el = $("#screen"), turned = S.turn ?? "upright", b = BODY[S.body]; V.line(S.online);
+  el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  const body = $("#body"); body.className = `qbody ${S.body}`; body.setAttribute("data-turn", S.body === "computer" ? "upright" : turned);
+  applyLayout(el, layoutFor(DEVICES, S.body === "computer" ? b.shape : turnedShape(turned, b.shape)));
+  const menu = el.querySelector(".qv-nav")?.scrollLeft ?? 0, down = SHOWN === V.page ? el.querySelector(".qscroll")?.scrollTop ?? 0 : 0, used = (document.activeElement as HTMLElement | null)?.dataset?.["qy"];
+  el.innerHTML = `<div class="qscroll" data-wait-area data-shape="list">${V.draw()}</div>`; SHOWN = V.page;
+  const nav = el.querySelector<HTMLElement>(".qv-nav"), now = nav?.querySelector<HTMLElement>("[aria-current]"), box = el.querySelector<HTMLElement>(".qscroll");
+  if (nav && now) { nav.scrollLeft = menu; const n = nav.getBoundingClientRect(), x = now.getBoundingClientRect(); if (x.left < n.left) nav.scrollLeft += x.left - n.left - 12; else if (x.right > n.right) nav.scrollLeft += x.right - n.right + 12; }
+  if (box) box.scrollTop = down;
+  if (used) [...el.querySelectorAll<HTMLElement>("[data-qy]")].find((x) => x.dataset["qy"] === used)?.focus({ preventScroll: true });
+  pageWaiting(WAIT, S, el, t, draw); seen();
+}
+const width = (): number => (S.turn === "sideways" ? BODY[S.body].sideways : BODY[S.body].width);
+function refit(): void { $("#rig").dataset["width"] = String(width()); fitToWidth($("#rig"), width()); }
+function panel(): void {
+  $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
+  $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
+  stateButtons($("#stateButtons"), STAGES.map((x) => x[0]), (k) => { const x = STAGES.find((y) => y[0] === k)!; S.body = x[1]; V.act(`go:${x[2]}`); V.act(`who:${x[3]}`); draw(); refit(); });
+}
+function main(): void {
+  S.country = DATA.packOrder[0] ?? ""; panel(); draw();
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("#screen [data-qy]"); if (!b || b.hasAttribute("disabled")) return;
+    KEYS.hide(); V.act(b.dataset["qy"] ?? ""); draw(); if (V.note) $("#screen").querySelector(".qv-note")?.scrollIntoView({ block: "nearest" }); });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, n = i.dataset?.["qin"]; if (n) V.f[n] = i.value; });
+  $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); refit(); });
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
+  refit(); window.addEventListener("resize", refit);
+}
+/** The device's own on-screen keyboard on the phone and the tablet; a computer types with its own keys. */
+const KEYS = new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => S.body !== "computer");
+main();
+TRAIL = deviceTrail(HISTORY_RULES, { where: place, state: N, keys: ["at"], draw: () => draw(), scroll: () => document.querySelector<HTMLElement>("#screen .qscroll"), device: "phone" });
+/** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
+watchNames(document.body, () => t);

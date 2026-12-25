@@ -465,6 +465,7 @@ DEVICES = {
     "status-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
     "shop-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 7 (blueprint 104)
     "help-center": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
+    "query-app": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # LynkQuery
     "map-app": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),              # MAP
     "support-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 6
     "safety-page":  (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 6
