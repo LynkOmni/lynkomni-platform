@@ -2,6 +2,12 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.448.1 (2026-12-25)
+LynkSchool's pages open in the Business app.
+- A tap on a LynkSchool page in the Business app now opens it; before, nothing happened. A test finds any section whose pages do not open.
+- What a chooser on the booking page and the clinic tablet says is checked before it is used, so nothing slipped into it can reach the page (GitHub security scan).
+- My Health's row of buttons fits a small phone in every language, also when the phone uses a wider letter type.
+
 ## v0.448.0 (2026-12-25)
 Ads, never adverts.
 - Every screen, message and register now says ad or ads, as in LynkAds. A test refuses the old word from now on.
