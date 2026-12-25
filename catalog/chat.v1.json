@@ -410,12 +410,14 @@
     "topics": [
      "security",
      "safety",
-     "fraud"
+     "fraud",
+     "access"
     ],
     "desk": {
      "security": "security",
      "fraud": "security",
-     "safety": "safety"
+     "safety": "safety",
+     "access": "security"
     }
    },
    "match": [
@@ -898,6 +900,24 @@
      "name"
     ],
     "assistant_returns": true
+   },
+   "solved": {
+    "icon": "ui-check",
+    "words": "ch_line_solved",
+    "vars": []
+   },
+   "reopened": {
+    "icon": "ui-undo",
+    "words": "ch_line_reopened",
+    "vars": []
+   },
+   "supervisor_left": {
+    "icon": "ui-signout",
+    "words": "ch_line_supervisor_left",
+    "vars": [
+     "name",
+     "next"
+    ]
    }
   },
   "lines_kept": true,
@@ -916,6 +936,94 @@
    "a name drawn inside a picture",
    "a face or human figure in the LynkAssist picture",
    "two picture sizes in one place"
-  ]
+  ],
+  "finding": {
+   "agreed": "Owner, 25 December 2026, locked as SUPPORT (section 2)",
+   "rule": "The ring turns around the LynkSupport picture only while a person is really being looked for; it never turns when support is closed, when the helper is found or when nothing is being looked for. The words always say it, so the ring and the dot are never the only signal, and a screen reader hears each change once. Online means the helper is in this chat now. LynkAssist never has a ring: it is always there.",
+   "turn_ms": 1500,
+   "after_minutes": 2,
+   "states": {
+    "looking": {
+     "ring": "turning",
+     "dot": "amber",
+     "words": "ch_find_looking",
+     "vars": []
+    },
+    "next": {
+     "ring": "turning",
+     "dot": "amber",
+     "words": "ch_find_next",
+     "vars": []
+    },
+    "team": {
+     "ring": "turning",
+     "dot": "amber",
+     "words": "ch_find_team",
+     "vars": [
+      "team"
+     ]
+    },
+    "reading": {
+     "ring": "turning",
+     "dot": "amber",
+     "words": "ch_find_reading",
+     "vars": [
+      "name"
+     ]
+    },
+    "online": {
+     "ring": "closing",
+     "dot": "green",
+     "words": "ch_id_live",
+     "vars": [
+      "name"
+     ]
+    },
+    "supervisor": {
+     "ring": "none",
+     "dot": "green",
+     "words": "ch_id_live_supervisor",
+     "vars": [
+      "name"
+     ]
+    },
+    "back": {
+     "ring": "still",
+     "dot": "amber",
+     "words": "ch_find_back",
+     "vars": [
+      "name"
+     ]
+    },
+    "lost": {
+     "ring": "turning",
+     "dot": "amber",
+     "words": "ch_find_lost",
+     "vars": [
+      "name"
+     ]
+    },
+    "offline": {
+     "ring": "broken",
+     "dot": "grey",
+     "words": "ch_find_offline",
+     "vars": []
+    },
+    "closed": {
+     "ring": "none",
+     "dot": "grey",
+     "words": "ch_find_closed",
+     "vars": [
+      "when"
+     ]
+    },
+    "solved": {
+     "ring": "none",
+     "dot": "none",
+     "words": "ch_find_solved",
+     "vars": []
+    }
+   }
+  }
  }
 }

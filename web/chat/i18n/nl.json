@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "09b2163e25c7f70c5358dbd3e823d4cf17de3f4da922529563677053fb196d31",
+ "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
  "texts": {
   "ch_answered": "Beantwoord",
   "ch_assist_first": "LynkAssist antwoordt eerst. Een mens is één tik verwijderd.",
@@ -42,8 +42,8 @@
   "ch_id_assistant": "Assistent",
   "ch_id_business": "{name} · {business}",
   "ch_id_business_assistant": "{business} · Assistent",
-  "ch_id_live": "{name} · Livechat",
-  "ch_id_live_supervisor": "{name} · Teamleider · Livechat",
+  "ch_id_live": "{name} · Online",
+  "ch_id_live_supervisor": "{name} · Teamleider · Online",
   "ch_id_not_person": "Assistent, geen mens",
   "ch_id_not_person_short": "Geen mens",
   "ch_id_suggest_only": "Voorstel van LynkAssist. Alleen u ziet dit.",
@@ -111,6 +111,18 @@
   "ch_what_order": "uw bestelling",
   "ch_who_helps": "Wie helpt me?",
   "ch_why_got_chat": "Waarom kreeg ik deze chat?",
-  "ch_write": "Bericht"
+  "ch_write": "Bericht",
+  "ch_find_back": "{name} maakt opnieuw verbinding",
+  "ch_find_closed": "Antwoorden vanaf {when}",
+  "ch_find_looking": "We zoeken iemand",
+  "ch_find_lost": "{name} is de verbinding kwijt. We zoeken iemand",
+  "ch_find_next": "U bent de volgende",
+  "ch_find_offline": "Wacht op uw internet",
+  "ch_find_reading": "{name} leest uw verzoek",
+  "ch_find_solved": "Opgelost",
+  "ch_find_team": "We zoeken iemand in {team}",
+  "ch_line_reopened": "Dit ticket is weer geopend",
+  "ch_line_solved": "Gemarkeerd als opgelost",
+  "ch_line_supervisor_left": "{name} heeft de chat verlaten. {next} is er nog voor u."
  }
 }

@@ -14,7 +14,7 @@
  *  No DOM here: parts return HTML strings and the host binds data-act. Words come from web/chat (prefix ch_) through the host's
  *  t(). Chat is customer-and-business and support only; it is never called end-to-end encrypted. */
 import type { ChatRegister, ChatState, SoundMoment } from "./chat.js";
-import { liveSign, mask, ownConnection, shownState, chatSoundFor, identityPicture, identityLabel, identityHeader, identityLine } from "./chat.js";
+import { liveSign, mask, ownConnection, shownState, chatSoundFor, identityPicture, identityLabel, identityFinding, identityHeader, identityLine } from "./chat.js";
 import { identityPictureSvg, type IdentityPictures } from "./brand.js";
 import { setIdentityPictures } from "./identitymark.js";
 import type { SoundSet, Sound } from "./keytones.js";
@@ -99,7 +99,8 @@ export interface ThreadView {
   /** LynkAssist answers on the reader's own device and nothing is sent (the website's chat): no states, files, voice or sending note */
   local?: boolean;
   /** the chat header (CHAT IDENTITY 119): LynkAssist ('Assistant, not a person') or LynkSupport with who is on now */
-  identity?: { who: "assistant" | "support"; name?: string; supervisor?: boolean };
+  identity?: { who: "assistant" | "support"; name?: string; supervisor?: boolean;
+    /** How the search for a person stands (chat register, identity.finding); the ring turns only while someone is really looked for. */ state?: string; values?: Record<string, string> };
 }
 
 /** The words a code may hide behind in the reader's language (ch_code_words, comma separated). */
@@ -213,7 +214,11 @@ export function messageHtml(reg: ChatRegister, look: ChatLook, m: ChatMsg, v: Th
 export function chatHeaderHtml(reg: ChatRegister, look: ChatLook, id: NonNullable<ThreadView["identity"]>): string {
   const h = identityHeader(reg, id.who, id.name, id.supervisor);
   if (!h) return "";
+  const f = id.who === "support" && id.state ? identityFinding(reg, id.state, { ...(id.name ? { name: id.name } : {}), ...id.values }) : null;
   const verified = h.verified ? `<span class="ch-verified" role="img" aria-label="${chEsc(look.t("ch_id_verified"))}">${look.icon("ui-check")}</span>` : "";
+  if (f) {
+    return `<div class="ch-head" data-who="support" data-state="${chEsc(f.state)}" data-names="off"><span class="ch-ring ring-${f.ring}">${chatPictureHtml(reg, "support", "header")}${f.dot === "none" ? "" : `<span class="ch-dot dot-${f.dot}" aria-hidden="true"></span>`}</span><span class="ch-head-main"><span class="ch-head-name"><span>${chEsc(h.title)}</span>${verified}</span><span class="ch-head-sub" role="status">${chEsc(look.t(f.words, f.vars))}</span></span></div>`;
+  }
   return `<div class="ch-head" data-who="${id.who}" data-names="off">${chatPictureHtml(reg, id.who, "header")}<span class="ch-head-main"><span class="ch-head-name"><span>${chEsc(h.title)}</span>${verified}</span>${h.under ? `<span class="ch-head-sub">${chEsc(look.t(h.under, h.vars))}</span>` : ""}</span></div>`;
 }
 

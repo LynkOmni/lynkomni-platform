@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "09b2163e25c7f70c5358dbd3e823d4cf17de3f4da922529563677053fb196d31",
+ "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
  "texts": {
   "ch_answered": "Răspuns dat",
   "ch_assist_first": "LynkAssist răspunde primul. Un om e la o atingere distanță.",
@@ -42,8 +42,8 @@
   "ch_id_assistant": "Asistent",
   "ch_id_business": "{name} · {business}",
   "ch_id_business_assistant": "{business} · Asistent",
-  "ch_id_live": "{name} · Chat live",
-  "ch_id_live_supervisor": "{name} · Supervizor · Chat live",
+  "ch_id_live": "{name} · Online",
+  "ch_id_live_supervisor": "{name} · Supervizor · Online",
   "ch_id_not_person": "Asistent, nu o persoană",
   "ch_id_not_person_short": "Nu este o persoană",
   "ch_id_suggest_only": "Sugestie de la LynkAssist. Doar dumneavoastră o vedeți.",
@@ -111,6 +111,18 @@
   "ch_what_order": "comanda dvs.",
   "ch_who_helps": "Cine mă ajută?",
   "ch_why_got_chat": "De ce am primit această conversație?",
-  "ch_write": "Mesaj"
+  "ch_write": "Mesaj",
+  "ch_find_back": "{name} se reconectează",
+  "ch_find_closed": "Răspunsuri de la {when}",
+  "ch_find_looking": "Căutăm pe cineva",
+  "ch_find_lost": "{name} a pierdut conexiunea. Căutăm pe cineva",
+  "ch_find_next": "Urmați dumneavoastră",
+  "ch_find_offline": "Se așteaptă internetul dumneavoastră",
+  "ch_find_reading": "{name} vă citește solicitarea",
+  "ch_find_solved": "Rezolvată",
+  "ch_find_team": "Căutăm pe cineva în {team}",
+  "ch_line_reopened": "Acest tichet a fost redeschis",
+  "ch_line_solved": "Marcat ca rezolvat",
+  "ch_line_supervisor_left": "{name} a părăsit chatul. {next} este în continuare cu dumneavoastră."
  }
 }

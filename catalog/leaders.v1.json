@@ -4924,14 +4924,16 @@
    "name": "LynkSupport",
    "kind": "platform_service",
    "home_section": "6",
-   "leader": "Salesforce Service Cloud (case management, Omni-Channel routing, knowledge-grounded replies, swarming with Expert Finder, Customer Service Incident Management and the self-service help centre; a Leader in the 2025 Gartner Magic Quadrant for the CRM Customer Engagement Center for the sixteenth year), with ServiceNow Customer Service Management and Zendesk compared",
+   "leader": "Salesforce Service Cloud (case management, Omni-Channel routing, knowledge-grounded replies, swarming with Expert Finder, Customer Service Incident Management and the self-service help centre; a Leader in the 2025 Gartner Magic Quadrant for the CRM Customer Engagement Center for the sixteenth year), with ServiceNow Customer Service Management Zendesk and Intercom compared",
    "sources": [
     "https://www.salesforce.com/form/service-cloud/2025-gartner-mq-cec",
     "https://www.gartner.com/en/documents/7105830",
     "https://www.salesforce.com/service/cloud/",
     "https://www.techtarget.com/news/What-is-Salesforce-Service-Cloud/849421/",
     "https://www.servicenow.com/blogs/2025/gartner-named-leader-crm-customer-engagement",
-    "https://www.cxtoday.com/uncategorized/gartner-magic-quadrant-crm-customer-engagement-center-2025/"
+    "https://www.cxtoday.com/uncategorized/gartner-magic-quadrant-crm-customer-engagement-center-2025/",
+    "https://support.zendesk.com/hc/en-us/articles/10943174976794-What-s-new-in-Zendesk-July-2026",
+    "https://fin.ai/blog/introducing-fin-4"
    ],
    "gaps": [
     {
@@ -5003,8 +5005,8 @@
      "id": "swarming",
      "leader": "Swarming with Expert Finder",
      "lynkomni": "Ask an expert: a second desk joins a case with a time limit and sees only what the case's consent allows; the owner of the case never changes by itself",
-     "built": false,
-     "build_in": "12"
+     "built": true,
+     "where": "ts/src/supportlive.ts askExpert, expertView, expertSays, sideTask; ts/src/ticketboard.ts"
     },
     {
      "id": "screen_view",
@@ -5031,8 +5033,8 @@
      "id": "quality",
      "leader": "Quality management and satisfaction surveys",
      "lynkomni": "One rating after a case closes, never required, results hidden below 5, and case reviews by a lead with their reasons",
-     "built": false,
-     "build_in": "12"
+     "built": true,
+     "where": "ts/src/supportlive.ts toReview, review, firstTime; ts/src/supportauto.ts ratings; ts/src/ticketboard.ts ticketLeadHtml"
     },
     {
      "id": "desks",
@@ -5040,6 +5042,83 @@
      "lynkomni": "The desks of 74.9, 79.10 and 91.9 (seller support, ads, advertisers, the four location desks, large organisations) as rows of one register, each with its hours, languages and promise",
      "built": true,
      "where": "catalog/support.v1.json desks; ts/src/supportlive.ts suDesk"
+    },
+    {
+     "id": "best_solver",
+     "leader": "Predicts which helper will solve a ticket fastest (Zendesk)",
+     "lynkomni": "Among people equally free with the skill, the one who solves it alone most often, only from 20 solved tickets and only up to a fair share of the day",
+     "built": true,
+     "where": "ts/src/supportlive.ts winsBp, fair; ts/src/supportroute.ts srChoose"
+    },
+    {
+     "id": "routing_advice",
+     "leader": "Suggests improvements to the routing setup (Zendesk)",
+     "lynkomni": "The lead sees what nobody on shift can solve, which tickets went to a wrong team and where the first-time figure fell, with the issue behind it",
+     "built": true,
+     "where": "ts/src/supportcare.ts scMissing, scWatch; ts/src/ticketboard.ts ticketLeadHtml"
+    },
+    {
+     "id": "try_routing",
+     "leader": "A safe copy to try a routing change (Zendesk)",
+     "lynkomni": "A change is run on past tickets without names and never goes live when it is worse",
+     "built": true,
+     "where": "ts/src/supportcare.ts scTry"
+    },
+    {
+     "id": "right_time",
+     "leader": "Decides when work should be done, not only by whom (Salesforce)",
+     "lynkomni": "A ticket that needs a partner or a shop to be open is given when it can be solved, and its promise counts from then",
+     "built": true,
+     "where": "ts/src/supportlive.ts assign, person (ready)"
+    },
+    {
+     "id": "procedures",
+     "leader": "The assistant follows whole procedures and stops for a yes (Intercom)",
+     "lynkomni": "Step by step, the effect shown, a yes before each change, a proof after it, and a hand-over at the step it reached",
+     "built": true,
+     "where": "ts/src/supportcare.ts SupportSteps"
+    },
+    {
+     "id": "one_timeline",
+     "leader": "The whole case on one timeline (Salesforce)",
+     "lynkomni": "Every moment in order, for staff and, without private notes, for the person",
+     "built": true,
+     "where": "ts/src/supportcare.ts scTimeline"
+    },
+    {
+     "id": "live_presence",
+     "leader": "Agent presence shown in messaging (Intercom, Zendesk)",
+     "lynkomni": "A ring that turns only while a person is really looked for, then Online with the helper's display name, the words always saying the same",
+     "built": true,
+     "where": "ts/src/supportfind.ts sfState; ts/src/chatview.ts chatHeaderHtml"
+    },
+    {
+     "id": "ticket_board",
+     "leader": "Shared ticket views with filters (Zendesk)",
+     "lynkomni": "A ticket board with area, step, country, language and urgent filters and saved views; a restricted desk stays closed",
+     "built": true,
+     "where": "ts/src/ticketboard.ts"
+    },
+    {
+     "id": "own_look",
+     "leader": "A help desk in the business's own name and colours (Zendesk, Intercom)",
+     "lynkomni": "Each brand its own name, colours that can always be read, words, footer and address by plan; nobody can use another's name",
+     "built": true,
+     "where": "ts/src/supportplan.ts"
+    },
+    {
+     "id": "case_plan",
+     "leader": "A plan to solve the case, updated during the conversation (Salesforce)",
+     "lynkomni": "Each ticket has a short plan the person sees too, in plain words",
+     "built": false,
+     "build_in": "12"
+    },
+    {
+     "id": "assistant_tests",
+     "leader": "Practice conversations test the assistant before a change (Intercom)",
+     "lynkomni": "Sample conversations in every language, in writing and by voice, before every change of LynkAssist's support answers",
+     "built": false,
+     "build_in": "12"
     }
    ],
    "tasks_target": 48,
@@ -5063,7 +5142,35 @@
     "SUP-17",
     "SUP-18",
     "SUP-19",
-    "SUP-20"
+    "SUP-20",
+    "SUP-21",
+    "SUP-22",
+    "SUP-23",
+    "SUP-24",
+    "SUP-25",
+    "SUP-26",
+    "SUP-27",
+    "SUP-28",
+    "SUP-29",
+    "SUP-30",
+    "SUP-31",
+    "SUP-32",
+    "SUP-33",
+    "SUP-34",
+    "SUP-35",
+    "SUP-36",
+    "SUP-37",
+    "SUP-38",
+    "SUP-39",
+    "SUP-40",
+    "SUP-41",
+    "SUP-42",
+    "SUP-43",
+    "SUP-44",
+    "SUP-45",
+    "SUP-46",
+    "SUP-47",
+    "SUP-48"
    ],
    "status": "building"
   },
