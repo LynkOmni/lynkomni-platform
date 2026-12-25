@@ -4773,7 +4773,7 @@
     {
      "id": "choices",
      "leader": "Pause or cancel only through the business",
-     "lynkomni": "The customer chooses parts, another day, a new way or no more tries, at no charge",
+     "lynkomni": "The customer chooses parts, another day, a pause of a renewal, a new way or no more tries, at no charge",
      "built": true,
      "where": "services/recovery.py choose"
     },
@@ -4822,9 +4822,8 @@
     {
      "id": "screens",
      "leader": "A dashboard for retries, emails and analytics",
-     "lynkomni": "The shop's and the customer's screens for all of this",
-     "built": false,
-     "build_in": "14"
+     "lynkomni": "The shop's page (what waits, who to call, what came back, its own rules) in LynkInv, and the customer's own choices on Fix my payment, in every language",
+     "built": true, "where": "ts/src/recoveryview.ts; ts/src/checkoutview.ts ckChoicesHtml"
     },
     {
      "id": "routing",

@@ -22,7 +22,7 @@
  "policy": {"default": {"window_days": 21, "grace_days": 7, "at_end": "pause", "messages_on_days": [0, 3, 7, 14]}, "at_end": ["pause", "end", "keep_and_owe"], "note": "at_end says what happens to the service when the window closes: paused, ended, or kept with the amount owed on an invoice. The customer is told what and when before it happens."},
  "before": {"way_ends_days": 30, "yearly_notice_days": 7, "price_change_days": 14, "note": "Told before it can fail: a saved way that ends soon, a yearly renewal, a changed amount."},
  "outage": {"min_tries": 5, "failed_bp": 8000, "minutes": 60, "hold_minutes": 60, "note": "When most tries through one provider fail with its own fault within the hour, the tries wait and do not count, and the owner is told once."},
- "choices": {"parts": [2, 3, 4], "parts_gap_days": [7, 14, 30], "most_pause_days": 90, "note": "What a customer may choose instead: pay in parts, another day of the month, a pause. No charge for choosing."},
+ "choices": {"parts": [2, 3, 4], "parts_gap_days": [7, 14, 30], "pause_days": [30, 60, 90], "note": "What a customer may choose instead: pay in parts, another day of the month, a pause of a renewal (once for one payment: the service rests, nothing is asked and the days are added back). No charge for choosing."},
  "people": {"list_from": 3, "note": "Staff call list: after this many tries, the largest amounts first, never outside the hours the customer agreed to."},
  "proof": {"smallest_group": 5, "note": "Figures for fewer than five customers are not shown."},
  "states": ["trying", "waiting_customer", "held", "won", "lost", "stopped"],

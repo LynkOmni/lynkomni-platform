@@ -39,7 +39,7 @@ def story(seed, steps):
         elif do == "paid": a = [f"i{r.randint(1, max(1, n))}"]; got = e.paid_elsewhere("m", a[0], now=t)
         elif do == "choose":
             if not n: continue
-            ref = f"i{r.randint(1, n)}"; c = e.cases[e.by_ref[("m", ref)]]; w = r.choice(("new_way", "parts", "day", "stop")); k = {"new_way": {"way": "momo"}, "parts": {"n": r.choice((2, 3, 5)), "gap_days": 14}, "day": {"day": r.choice((1, 15, 31))}, "stop": {}}[w]; a = [ref, c["customer"], w, k]; ok, _x = _tried(lambda: e.choose(c["id"], c["customer"], w, now=t, **k)); got = c["plan"]
+            ref = f"i{r.randint(1, n)}"; c = e.cases[e.by_ref[("m", ref)]]; w = r.choice(("new_way", "parts", "day", "pause", "stop")); k = {"new_way": {"way": "momo"}, "parts": {"n": r.choice((2, 3, 5)), "gap_days": 14}, "day": {"day": r.choice((1, 15, 31))}, "pause": {"days": r.choice((30, 60, 5))}, "stop": {}}[w]; a = [ref, c["customer"], w, k]; ok, _x = _tried(lambda: e.choose(c["id"], c["customer"], w, now=t, **k)); got = c["plan"]
         elif do == "back": a = [r.choice(who), "visa"]; e.take_back("m", *a, now=t)
         elif do == "new": a = [r.choice(who), "visa", t + 900 * DAY]; e.way_updated("m", a[0], a[1], a[2], now=t)
         else: a = [r.choice(who), "visa", "alpha", 60_000]; e.agree("m", a[0], a[1], a[2], cap=a[3])

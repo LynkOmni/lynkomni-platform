@@ -108,6 +108,14 @@ class Rec(unittest.TestCase):
         with self.assertRaises(ValueError): self.r.choose(i, "ann", "day", now=T0, day=31)
         self.assertEqual((V.move_day("2027-02-10", 31), V.move_day("2027-01-31", 5), V.move_day("2027-12-31", 1)), ("2027-02-28", "2027-02-05", "2028-01-01"))
 
+    def test_rec_15b_he_pauses_for_thirty_days(self):
+        """A 30-day pause from 1 March ends 31 March (31 days in March). Quiet and no service meanwhile; the 7 days of grace and the 21 days to pay come after it: 7 + 30 = day 37, 21 + 30 = day 51. A second pause is refused, and so is one for an order."""
+        self.way(); i = self.fail(); self.r.choose(i, "ann", "pause", now=T0, days=30); on = lambda d: self.r.service_on(i, now=T0 + d * DAY + 60)
+        self.assertEqual((self.due(T0 + 29 * DAY), self.r.tick(self.m, now=T0 + 20 * DAY), [on(1), on(31), on(36), on(38)]), ([], [], [False, True, True, False])); self.assertEqual(self.case(i)["next_at"], T0 + 30 * DAY)
+        for bad in (30, 45):
+            with self.assertRaises(ValueError): self.r.choose(i, "ann", "pause", now=T0, days=bad)
+        self.assertEqual([x["message"] for x in self.r.tick(self.m, now=T0 + 50 * DAY)], ["payment_not_through"]); self.assertEqual([x["message"] for x in self.r.tick(self.m, now=T0 + 51 * DAY + 60)], ["payment_ended"])
+
     def test_rec_16_a_shop_nine_hours_ahead(self):
         """The shop's clock is nine hours ahead. Failed 1 March 20:00 UTC is 2 March there. The third day is 5 March, 09:00 there, 00:00 UTC."""
         self.r.set_policy(self.m, "owner", [BASE], offset=540); self.way(); i = self.fail(t=at(2027, 3, 1, 20), last_ok=at(2027, 2, 1, 0)); self.assertEqual(say(self.case(i)["next_at"]), "03-05 00")

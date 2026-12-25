@@ -54,7 +54,7 @@ class Recovery:
         if (m, ref) in s.by_ref: return s.by_ref[(m, ref)]
         if not V.whole(amount) or not amount: raise ValueError("amount")
         i = str(uuid.uuid4()); p = V.policy_for(s.policies.get(m, []), amount, kind)
-        c = s.cases[i] = {"id": i, "m": m, "customer": customer, "ref": ref, "amount": amount, "currency": currency, "kind": kind, "reason": reason, "first_reason": reason, "way": way, "opened": t, "last": t, "tries": {} if way is None else {way: 1}, "first_way": way, "network": {}, "policy": p, "state": "trying", "next_at": None, "asked": None, "lang": lang, "last_ok": last_ok, "told": set(), "last_told": None, "won_by": None, "won_way": None, "days": 0, "fresh": False, "plan": None, "log": []}
+        c = s.cases[i] = {"id": i, "m": m, "customer": customer, "ref": ref, "amount": amount, "currency": currency, "kind": kind, "reason": reason, "first_reason": reason, "way": way, "opened": t, "last": t, "tries": {} if way is None else {way: 1}, "first_way": way, "network": {}, "policy": p, "state": "trying", "next_at": None, "asked": None, "lang": lang, "last_ok": last_ok, "told": set(), "last_told": None, "won_by": None, "won_way": None, "days": 0, "fresh": False, "plan": None, "pause": 0, "paused_until": None, "log": []}
         s.by_ref[(m, ref)] = i; s._heard(c, way, provider, reason, t); s._plan(c, t); s._move(c, c["state"], t); return i
 
     def _heard(s, c, way, provider, reason, t):
@@ -71,7 +71,7 @@ class Recovery:
         ok = lambda r: V.way_open(r, c["amount"], t, s.asked.get((m, c["customer"], r["id"]), []))
         if does == "wait" and mine is not None and ok(mine):
             hour = V.best_hour(s.hist.get(m, []), s._off(m), c["last_ok"]); days = V.best_days(s.lack.get(m, []), s._off(m))
-            c["next_at"] = V.next_try(c["reason"], c["tries"].get(c["way"], 1), c["last"], c["opened"], c["policy"]["window_days"], hour, days, s._off(m), c["network"].get(c["way"], 0))
+            c["next_at"] = V.next_try(c["reason"], c["tries"].get(c["way"], 1), c["last"], c["opened"], c["policy"]["window_days"] + c["pause"], hour, days, s._off(m), c["network"].get(c["way"], 0))
             if c["next_at"] is not None: c["state"] = "trying"; return
         other = next((r for r in rows if r["id"] != c["way"] and r["id"] not in c["tries"] and ok(r)), None)
         if other is not None and does != "ask": c["way"], c["next_at"], c["state"] = other["id"], t, "trying"; c["network"][other["id"]] = 0; return
@@ -119,7 +119,7 @@ class Recovery:
 
     # ---- what the customer may choose instead
     def choose(s, case, customer, what, now=None, **k):
-        """Only the customer themself: a new way, parts, another day, a pause, or no more tries. Choosing never costs anything."""
+        """Only the customer themself: a new way, parts, another day, a pause of a renewal, or no more tries. Choosing never costs anything."""
         c, t = s.cases[case], _now(now)
         if c["customer"] != customer: raise PermissionError("own payments only")
         if c["state"] not in ("trying", "waiting_customer", "held"): raise ValueError("over")
@@ -127,8 +127,13 @@ class Recovery:
         elif what == "parts": c["plan"] = V.parts(c["amount"], k["n"], V.day_of(t, s._off(c["m"])), k["gap_days"]); c["next_at"] = None; s._move(c, "waiting_customer", t)
         elif what == "day":
             d = V.move_day(V.day_of(t, s._off(c["m"])), k["day"]); at = int(V.datetime.fromisoformat(f"{d}T{V.best_hour([], 0, c['last_ok']):02d}:00:00+00:00").timestamp()) - s._off(c["m"]) * 60
-            if at > c["opened"] + c["policy"]["window_days"] * DAY: raise ValueError("too_late")
+            if at > c["opened"] + (c["policy"]["window_days"] + c["pause"]) * DAY: raise ValueError("too_late")
             c["next_at"] = max(at, t); s._move(c, "trying", t)
+        elif what == "pause":   # the service rests and nothing is asked; once for one payment, and the days to pay are added back
+            if c["kind"] != "renewal" or c["pause"]: raise ValueError("pause")
+            if k["days"] not in V.R["choices"]["pause_days"]: raise ValueError("pause")
+            c["pause"] = k["days"]; c["paused_until"] = c["next_at"] = t + k["days"] * DAY; s._move(c, "trying" if c["way"] is not None and V.does(c["reason"]) == "wait" else "waiting_customer", t)
+            if c["state"] == "waiting_customer": c["next_at"] = None
         elif what == "stop": c["next_at"] = None; s._move(c, "stopped", t)
         else: raise ValueError(what)
         return dict(c, told=None)
@@ -138,15 +143,16 @@ class Recovery:
         """Which messages are due and which windows close. One message for one day of the policy, never two within two days, none once it is over."""
         t, out = _now(now), []; gap = V.R["limits"]["message_gap_hours"] * HOUR
         for c in s._open(m):
-            if t > c["opened"] + c["policy"]["window_days"] * DAY and not c["asked"]: c["end"] = c["policy"]["at_end"]; s._move(c, "lost", t); out.append({"case": c["id"], "message": "payment_ended", "what": c["end"]}); continue
-            days = [d for d in c["policy"]["messages_on_days"] if t >= c["opened"] + d * DAY and d not in c["told"]]
+            if t > c["opened"] + (c["policy"]["window_days"] + c["pause"]) * DAY and not c["asked"]: c["end"] = c["policy"]["at_end"]; s._move(c, "lost", t); out.append({"case": c["id"], "message": "payment_ended", "what": c["end"]}); continue
+            if c["paused_until"] and t < c["paused_until"]: continue   # a pause the customer chose is quiet
+            days = [d for d in c["policy"]["messages_on_days"] if t >= c["opened"] + (d + c["pause"]) * DAY and d not in c["told"]]
             if not days or c["asked"] or (c["last_told"] is not None and t - c["last_told"] < gap): continue
-            c["told"] |= set(days); c["last_told"] = t; out.append({"case": c["id"], "message": "payment_not_through", "needs_you": c["state"] == "waiting_customer", "next_at": c["next_at"], "ends_at": c["opened"] + c["policy"]["window_days"] * DAY, "then": c["policy"]["at_end"]})
+            c["told"] |= set(days); c["last_told"] = t; out.append({"case": c["id"], "message": "payment_not_through", "needs_you": c["state"] == "waiting_customer", "next_at": c["next_at"], "ends_at": c["opened"] + (c["policy"]["window_days"] + c["pause"]) * DAY, "then": c["policy"]["at_end"]})
         return out
 
     def service_on(s, case, now=None):
         """Whether the service goes on meanwhile: through the days of grace, and after a win."""
-        c, t = s.cases[case], _now(now); return c["state"] == "won" or (c["state"] == "lost" and c["policy"]["at_end"] == "keep_and_owe") or (c["state"] not in ("lost", "stopped") and t <= c["opened"] + c["policy"]["grace_days"] * DAY)
+        c, t = s.cases[case], _now(now); return c["state"] == "won" or (c["state"] == "lost" and c["policy"]["at_end"] == "keep_and_owe") or (c["state"] not in ("lost", "stopped") and not (c["paused_until"] and t < c["paused_until"]) and t <= c["opened"] + (c["policy"]["grace_days"] + c["pause"]) * DAY)
 
     def ends_soon(s, m, now=None):
         """Before it can fail: saved ways that end within thirty days, once each."""

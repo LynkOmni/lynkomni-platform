@@ -8,7 +8,7 @@ export type RcEnd = "pause" | "end" | "keep_and_owe";
 export interface RcPolicy { window_days: number; grace_days: number; at_end: RcEnd; messages_on_days: readonly number[]; least?: number; kinds?: readonly string[] }
 export interface RcWay { id: string; provider: string; kind: string; cap: number | null; ends: number | null; agreed: boolean; closed: boolean; said?: number }
 export interface RcPart { day: string; amount: number }
-export interface RcCase { id: string; customer: string; ref: string; amount: number; currency: string; kind: string; reason: string; first: string; way: string | null; opened: number; last: number; tries: Record<string, number>; network: Record<string, number>; policy: RcPolicy; state: RcState; next: number | null; asked: string | null; lastOk: number | null; told: Set<number>; lastTold: number | null; wonBy: string | null; wonWay: string | null; days: number; fresh: boolean; plan: RcPart[] | null; end?: RcEnd; firstWay: string | null }
+export interface RcCase { id: string; customer: string; ref: string; amount: number; currency: string; kind: string; reason: string; first: string; way: string | null; opened: number; last: number; tries: Record<string, number>; network: Record<string, number>; policy: RcPolicy; state: RcState; next: number | null; asked: string | null; lastOk: number | null; told: Set<number>; lastTold: number | null; wonBy: string | null; wonWay: string | null; days: number; fresh: boolean; plan: RcPart[] | null; pause: number; pausedUntil: number | null; end?: RcEnd; firstWay: string | null }
 export interface RcAsk { id: string; case: string; way: string; provider: string; state: "asked" | "confirmed" | "failed" | "refund_due"; at: number }
 export type RcTry = readonly [number, string | null];
 const RC_H = 3600, RC_D = 86400, RC_F = 10_000;
@@ -71,11 +71,11 @@ export class LiveRecovery {
   private may = (c: RcCase, r: RcWay, t: number): boolean => rcWayOpen(r, c.amount, t, this.askedAt.get(`${c.customer}|${r.id}`) ?? []);
   failed(customer: string, ref: string, amount: number, currency: string, reason: string, now: number, x: { way?: string | null; provider?: string | null; kind?: string; lastOk?: number | null } = {}): string {
     const had = this.byRef.get(ref); if (had) return had; const id = this.id("R"), kind = x.kind ?? "renewal", way = x.way ?? null; this.byRef.set(ref, id);
-    const c: RcCase = { id, customer, ref, amount, currency, kind, reason, first: reason, way, firstWay: way, opened: now, last: now, tries: way === null ? {} : { [way]: 1 }, network: {}, policy: rcPolicyFor(this.policies, amount, kind), state: "trying", next: null, asked: null, lastOk: x.lastOk ?? null, told: new Set(), lastTold: null, wonBy: null, wonWay: null, days: 0, fresh: false, plan: null }; this.cases.set(id, c); this.heard(c, way, x.provider ?? null, reason, now); this.planNext(c, now); return id;
+    const c: RcCase = { id, customer, ref, amount, currency, kind, reason, first: reason, way, firstWay: way, opened: now, last: now, tries: way === null ? {} : { [way]: 1 }, network: {}, policy: rcPolicyFor(this.policies, amount, kind), state: "trying", next: null, asked: null, lastOk: x.lastOk ?? null, told: new Set(), lastTold: null, wonBy: null, wonWay: null, days: 0, fresh: false, plan: null, pause: 0, pausedUntil: null }; this.cases.set(id, c); this.heard(c, way, x.provider ?? null, reason, now); this.planNext(c, now); return id;
   }
   private planNext(c: RcCase, t: number): void {
     const does = rcDoes(c.reason), rows = this.ways.get(c.customer) ?? [], mine = rows.find((r) => r.id === c.way); if (does === "stop") { c.next = null; c.state = "stopped"; return; }
-    if (does === "wait" && mine && this.may(c, mine, t)) { c.next = rcNextTry(c.reason, c.tries[c.way!] ?? 1, c.last, c.opened, c.policy.window_days, rcBestHour(this.hist, this.offset, c.lastOk), rcBestDays(this.lack, this.offset), this.offset, c.network[c.way!] ?? 0); if (c.next !== null) { c.state = "trying"; return; } }
+    if (does === "wait" && mine && this.may(c, mine, t)) { c.next = rcNextTry(c.reason, c.tries[c.way!] ?? 1, c.last, c.opened, c.policy.window_days + c.pause, rcBestHour(this.hist, this.offset, c.lastOk), rcBestDays(this.lack, this.offset), this.offset, c.network[c.way!] ?? 0); if (c.next !== null) { c.state = "trying"; return; } }
     const other = rows.find((r) => r.id !== c.way && !(r.id in c.tries) && this.may(c, r, t)); if (other && does !== "ask") { c.way = other.id; c.next = t; c.state = "trying"; c.network[other.id] = 0; return; } c.next = null; c.state = "waiting_customer";
   }
   due(now: number): RcAsk[] {
@@ -92,17 +92,20 @@ export class LiveRecovery {
   }
   private won(c: RcCase, by: string, t: number): void { c.wonBy = by; c.wonWay = c.way; c.days = Math.floor((t - c.opened) / RC_D); c.next = null; c.state = "won"; }
   paidElsewhere(ref: string, now: number): boolean { const c = this.cases.get(this.byRef.get(ref) ?? ""); if (!c || c.state === "won" || c.state === "stopped") return false; this.won(c, "customer", now); return true; }
-  choose(id: string, customer: string, what: "new_way" | "parts" | "day" | "stop", now: number, x: { way?: string; n?: number; gap?: number; day?: number } = {}): string | null {
+  choose(id: string, customer: string, what: "new_way" | "parts" | "day" | "pause" | "stop", now: number, x: { way?: string; n?: number; gap?: number; day?: number; days?: number } = {}): string | null {
     const c = this.cases.get(id); if (!c || c.customer !== customer) return "own"; if (!RC_OPEN.includes(c.state)) return "over";
     if (what === "new_way") { c.way = x.way!; c.next = now; c.fresh = true; c.tries[x.way!] ??= 0; c.state = "trying"; } else if (what === "parts") { const p = rcParts(c.amount, x.n ?? 0, rcDay(now, this.offset), x.gap ?? 0); if (!p) return "parts"; c.plan = p; c.next = null; c.state = "waiting_customer"; }
-    else if (what === "day") { const d = rcMoveDay(rcDay(now, this.offset), x.day ?? 0); if (!d) return "day"; const at = Date.parse(`${d}T00:00:00Z`) / 1000 + rcBestHour([], 0, c.lastOk) * RC_H - this.offset * 60; if (at > c.opened + c.policy.window_days * RC_D) return "too_late"; c.next = Math.max(at, now); c.state = "trying"; } else { c.next = null; c.state = "stopped"; } return null;
+    else if (what === "day") { const d = rcMoveDay(rcDay(now, this.offset), x.day ?? 0); if (!d) return "day"; const at = Date.parse(`${d}T00:00:00Z`) / 1000 + rcBestHour([], 0, c.lastOk) * RC_H - this.offset * 60; if (at > c.opened + (c.policy.window_days + c.pause) * RC_D) return "too_late"; c.next = Math.max(at, now); c.state = "trying"; }
+    else if (what === "pause") { if (c.kind !== "renewal" || c.pause || !(RECOVERY.choices.pause_days as readonly number[]).includes(x.days ?? 0)) return "pause"; c.pause = x.days!; c.pausedUntil = now + x.days! * RC_D; const asks = c.way === null || rcDoes(c.reason) !== "wait"; c.next = asks ? null : c.pausedUntil; c.state = asks ? "waiting_customer" : "trying"; }
+    else { c.next = null; c.state = "stopped"; } return null;
   }
   tick(now: number): { case: string; message: "payment_ended" | "payment_not_through" }[] {
     const out: { case: string; message: "payment_ended" | "payment_not_through" }[] = []; for (const c of this.open()) {
-      if (now > c.opened + c.policy.window_days * RC_D && !c.asked) { c.end = c.policy.at_end; c.state = "lost"; out.push({ case: c.id, message: "payment_ended" }); continue; }
-      const days = c.policy.messages_on_days.filter((d) => now >= c.opened + d * RC_D && !c.told.has(d)); if (!days.length || c.asked || (c.lastTold !== null && now - c.lastTold < RECOVERY.limits.message_gap_hours * RC_H)) continue; days.forEach((d) => c.told.add(d)); c.lastTold = now; out.push({ case: c.id, message: "payment_not_through" });
+      if (now > c.opened + (c.policy.window_days + c.pause) * RC_D && !c.asked) { c.end = c.policy.at_end; c.state = "lost"; out.push({ case: c.id, message: "payment_ended" }); continue; }
+      if (c.pausedUntil !== null && now < c.pausedUntil) continue;
+      const days = c.policy.messages_on_days.filter((d) => now >= c.opened + (d + c.pause) * RC_D && !c.told.has(d)); if (!days.length || c.asked || (c.lastTold !== null && now - c.lastTold < RECOVERY.limits.message_gap_hours * RC_H)) continue; days.forEach((d) => c.told.add(d)); c.lastTold = now; out.push({ case: c.id, message: "payment_not_through" });
     } return out;
   }
-  serviceOn(id: string, now: number): boolean { const c = this.cases.get(id)!; return c.state === "won" || (c.state === "lost" ? c.policy.at_end === "keep_and_owe" : c.state !== "stopped" && now <= c.opened + c.policy.grace_days * RC_D); }
+  serviceOn(id: string, now: number): boolean { const c = this.cases.get(id)!; return c.state === "won" || (c.state === "lost" ? c.policy.at_end === "keep_and_owe" : c.state !== "stopped" && !(c.pausedUntil !== null && now < c.pausedUntil) && now <= c.opened + (c.policy.grace_days + c.pause) * RC_D); }
   callList(): RcCase[] { const n = (c: RcCase): number => Object.values(c.tries).reduce((a, b) => a + b, 0); return this.open().filter((c) => c.state === "waiting_customer" || n(c) >= RECOVERY.people.list_from).sort((a, b) => (a.currency < b.currency ? -1 : a.currency > b.currency ? 1 : b.amount - a.amount || a.opened - b.opened)); }
 }
