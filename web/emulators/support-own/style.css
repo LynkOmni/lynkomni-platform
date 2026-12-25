@@ -166,3 +166,4 @@
 .olv-own { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .olv-own .olv-swatch { inline-size: 32px; block-size: 32px; flex: none; } .olv-own strong { flex: 1 1 120px; overflow-wrap: anywhere; }
 .olv-icon { display: inline-flex; flex: none; }
 .sow-set > .olv-q { margin-block-end: 12px; }
+.twait p { overflow-wrap: anywhere; }
