@@ -2,10 +2,12 @@
  *  against contract/vectors/ad-sales.v1.json. Money is whole US cents; while counting, a thousandth of a cent ("milli") is the unit.
  *  Days are days since 1970, times are minutes since 1970. A step returns "" when it was done, otherwise a short code of why not. */
 import { AD_SALES } from "./adsales.generated.js";
+import { adMediaProblems, adMediaSigns, adMediaTexts } from "./admedia.js";
+import type { AdMedia } from "./admedia.js";
 
 export type AdHow = "cpm" | "cpc" | "share" | "month";
-export interface AdPlan { name: string; stream: string; how: AdHow; places: string[]; countries: string[]; category: string; licensed: string[]; price: number; day: number; total: number; start: number; end: number; words: Record<string, string>; managed: boolean; advertiser?: string }
-export interface SoldAd extends AdPlan { id: string; advertiser: string; maker: string; state: string; sent: number | null; due: number | null; by: string; rule: string; why: string; decided: number | null; new: Record<string, string> | null; told: string[] }
+export interface AdPlan { name: string; stream: string; how: AdHow; places: string[]; countries: string[]; category: string; licensed: string[]; price: number; day: number; total: number; start: number; end: number; words: Record<string, string>; managed: boolean; advertiser?: string; media?: AdMedia | null }
+export interface SoldAd extends AdPlan { id: string; advertiser: string; maker: string; state: string; sent: number | null; due: number | null; by: string; rule: string; why: string; decided: number | null; new: Record<string, string> | null; new_media: { now: AdMedia | null } | null; told: string[] }
 export interface AdCountry { index: number; blocked: readonly string[]; allowed: readonly string[]; on: boolean }
 export interface AdDoc { kind: string; lines: { id: string; amount: number; fee: number }[]; total: number; n: number; org: string; month: string; at: number; due: number | null; paid: number | null }
 export type AdClick = [string, string, string, number];
@@ -48,13 +50,14 @@ export function adProblems(a: AdPlan, countries: Record<string, AdCountry>, toda
     if (a.day < AS_R.prices.day_min) out.push(["day", "day"]);
     if (a.total < a.day) out.push(["total", "total"]);
   }
+  out.push(...adMediaProblems(a.stream, a.media));
   return out;
 }
 
 /** What LynkAssist points out to the person who looks; signs only, it never decides. */
-export function adSigns(words: Record<string, string>): string[] {
-  const w = AS_R.words, out = new Set<string>();
-  for (const x of Object.values(words)) {
+export function adSigns(words: Record<string, string>, media: AdMedia | null = null): string[] {
+  const w = AS_R.words, out = new Set<string>(adMediaSigns(media));
+  for (const x of [...Object.values(words), ...adMediaTexts(media)]) {
     const low = x.toLowerCase(), all = [...x];
     if (x.toUpperCase() === x && all.filter((c) => c.toLowerCase() !== c).length >= w.min_shout) out.add("shout");
     if (["http", "www.", ".com"].some((k) => low.includes(k))) out.add("link");
@@ -109,7 +112,7 @@ export class AdSalesDesk {
     if (org === "staff" && ad.managed) org = ad.advertiser ?? "";
     if (!org || org === "staff" || (a && a.advertiser !== org)) return "not_yours";
     if (a && a.state !== "draft" && a.state !== "change") return "state";
-    this.ads.set(i, { ...ad, id: i, advertiser: org, maker: who, state: "draft", sent: null, due: null, by: "", rule: "", why: "", decided: null, new: null, told: [] });
+    this.ads.set(i, { ...ad, media: ad.media ?? null, id: i, advertiser: org, maker: who, state: "draft", sent: null, due: null, by: "", rule: "", why: "", decided: null, new: null, new_media: null, told: [] });
     return "";
   }
   send(who: string, i: string, countries: Record<string, AdCountry>, at: number): string {
@@ -120,12 +123,13 @@ export class AdSalesDesk {
     a.state = "checking"; a.sent = at; a.due = at + AS_R.look.hours * 60;
     return "";
   }
-  words(who: string, i: string, words: Record<string, string>, at: number): string {
+  words(who: string, i: string, words: Record<string, string>, at: number, media: { now: AdMedia | null } | null = null): string {
     const a = this.own(who, i), w = Object.values(words);
     if (!a) return "not_yours";
     if (a.state !== "approved" && a.state !== "paused") return "state";
     if (!w.length || w.some((x) => !x.trim() || [...x].length > AS_R.words.max)) return "problems";
-    a.new = { ...words }; a.sent = at; a.due = at + AS_R.look.hours * 60; a.maker = who;
+    if (media && adMediaProblems(a.stream, media.now).length) return "problems";
+    a.new = { ...words }; a.new_media = media; a.sent = at; a.due = at + AS_R.look.hours * 60; a.maker = who;
     return "";
   }
   waiting(): string[] { return [...this.ads.values()].filter((a) => a.state === "checking" || a.new).sort((a, b) => (a.due ?? 0) - (b.due ?? 0) || asCmp(a.id, b.id)).map((a) => a.id); }
@@ -137,7 +141,7 @@ export class AdSalesDesk {
     if (!asHas(AS_R.look.outcomes, outcome)) return "outcome";
     if (needs && !asHas(AS_R.rules, rule)) return "rule";
     if (needs && !why.trim()) return "why";
-    if (a.new) { if (outcome === "approved") a.words = a.new; a.new = null; } else a.state = outcome;
+    if (a.new) { if (outcome === "approved") { a.words = a.new; if (a.new_media) a.media = a.new_media.now; } a.new = a.new_media = null; } else a.state = outcome;
     a.by = who; a.rule = needs ? rule : ""; a.why = needs ? why.trim() : ""; a.decided = at; a.due = null;
     return "";
   }
@@ -152,7 +156,7 @@ export class AdSalesDesk {
     const a = this.own(who, i);
     if (!a) return "not_yours";
     if (!["approved", "paused", "checking", "change", "draft"].includes(a.state)) return "state";
-    a.state = "ended"; a.new = null; a.due = null;
+    a.state = "ended"; a.new = null; a.new_media = null; a.due = null;
     return "";
   }
   budget(who: string, i: string, day: number, total: number, soFar: number): string {

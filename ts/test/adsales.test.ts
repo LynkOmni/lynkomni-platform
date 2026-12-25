@@ -6,6 +6,8 @@ import { adSalesAct, adSalesHtml, adSalesInput, newAsvView } from "../src/adsale
 import type { AsvLook } from "../src/adsalesview.js";
 import { AdSalesDesk, adAlert, adFloor, adMayShow, adOdd, adProblems, adSigns, adSpent } from "../src/adsales.js";
 
+import { adCaption, adCut, adFits, adMediaProblems, adShown } from "../src/admedia.js";
+
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/ad-sales.v1.json", import.meta.url), "utf8"));
 test("prices, problems, signs, costs and odd clicks", () => {
   for (const c of V.floors) assert.equal(adFloor(c.a[0], c.a[1], c.a[2]), c.out);
@@ -13,6 +15,14 @@ test("prices, problems, signs, costs and odd clicks", () => {
   for (const c of V.signs) assert.deepEqual(adSigns(c.words), c.out);
   for (const c of V.costs) { assert.equal(adSpent(c.ad, c.days), c.spent); assert.equal(adMayShow(c.ad, c.at, c.today, c.spent), c.show); assert.equal(adAlert(c.ad, Math.floor(c.at / 1440), c.spent), c.alert); }
   for (const c of V.odd) assert.deepEqual(adOdd(c.clicks, c.views), c.out);
+});
+test("files: what is wrong, where they fit, what shows and the captions", () => {
+  for (const c of V.cuts) assert.deepEqual(adCut(c.a[0], c.a[1], c.a[2], c.a[3]), { box: c.box, ok: c.ok });
+  for (const c of V.files) {
+    assert.deepEqual(adMediaProblems(c.stream, c.media), c.problems); assert.deepEqual(adFits(c.stream, c.media), c.fits); assert.deepEqual(adSigns({ en: "Bread" }, c.media), c.signs);
+    assert.deepEqual(adShown(c.media, c.stock, false), c.shown); assert.deepEqual(adShown(c.media, c.stock, true), c.lite);
+    for (const [at, x] of c.captions) assert.equal(adCaption(c.media, at), x);
+  }
 });
 test("every step of the desk", () => {
   for (const r of V.runs) {

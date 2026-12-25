@@ -4,7 +4,7 @@ from services/ads.py; this service never counts by itself, and it never takes a 
 The log holds codes and whole numbers, never an advert's words."""
 import time
 
-from core import ad_sales as A
+from core import ad_media, ad_sales as A
 from core.regions import COUNTRIES, country, enabled
 from services.ads import REPORT_MIN
 from services.control import COMPANY
@@ -16,7 +16,7 @@ def _min(now): return int(time.time() if now is None else now) // 60
 class AdSales:
     def __init__(self, platform):
         self.p, self.c, self.ads = platform, platform.c, platform.ads
-        self.desk, self.camp, self.shops, self.n = A.Sales({}), {}, {}, 0
+        self.desk, self.camp, self.shops, self.files, self.n = A.Sales({}), {}, {}, {}, 0
         self.ads.sales = self
 
     def _log(self, what, **more): self.c.store.append(COMPANY, "server", what, more)
@@ -53,8 +53,8 @@ class AdSales:
         if not r: self._log("adsale.sent", ad=i)
         return r
 
-    def words(self, who, i, words, now=None):
-        r = self.desk.words(who, i, words, _min(now))
+    def words(self, who, i, words, now=None, media=None):
+        r = self.desk.words(who, i, words, _min(now), media)
         if not r: self._log("adsale.words_sent", ad=i)
         return r
 
@@ -81,7 +81,12 @@ class AdSales:
     # ---- LynkOmni's people look
     def waiting(self, now=None):
         """What waits for a person, the soonest due first, with the signs LynkAssist found (automation ads-prescreen: a draft, never a decision)."""
-        return [{"id": i, "due": self.desk.ads[i]["due"], "signs": A.signs(self.desk.ads[i]["new"] or self.desk.ads[i]["words"])} for i in self.desk.waiting()]
+        return [{"id": i, "due": self.desk.ads[i]["due"], "signs": A.signs(self.desk.ads[i]["new"] or self.desk.ads[i]["words"], self.media(i))} for i in self.desk.waiting()]
+
+    def media(self, i):
+        """The files a person looks at: the new ones when the advertiser changed them, otherwise those it has."""
+        a = self.desk.ads[i]
+        return a["new_media"]["now"] if a["new_media"] else a["media"]
 
     def look(self, who, i, outcome, rule="", why="", now=None):
         a = self.desk.ads.get(i)
@@ -96,12 +101,20 @@ class AdSales:
         """The advert as services/ads.py serves it. Its number stays the same when words or budget change."""
         a = self.desk.ads[i]
         if reviewer:
+            self.files[i] = a["media"]
             self.camp[i] = self.ads.create_campaign(a["advertiser"], a["category"], a["words"], a["countries"], a["how"], a["price"], a["total"], "USD", a["places"], a["licensed"], day_minor=a["day"] or None)
             self.ads.review(self.camp[i], reviewer)
             return
+        self.files[i] = a["media"]
         self.c.store.append(COMPANY, "server", "ad.campaign", {**self.ads._all()[self.camp[i]], "creative": a["words"], "budget_minor": a["total"], "day_minor": a["day"] or None})
 
     # ---- showing and cost
+    def drawn(self, cid, stock=None, lite=False):
+        """What a screen draws for this campaign beside its words: only files a person has approved, never a sold-out product, and words
+        alone in lite mode (core/ad_media.py shown). None when the campaign is not sold here."""
+        i = next((k for k, v in self.camp.items() if v == cid), None)
+        return None if i is None else {**ad_media.shown(self.files.get(i), stock or {}, lite), "media": None if lite else self.files.get(i), "plays_itself": ad_media.plays_itself(self.desk.ads[i]["stream"])}
+
     def _events(self, i): return self.ads._valid(self.camp[i])
 
     def own(self, cid):

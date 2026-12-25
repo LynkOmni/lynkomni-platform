@@ -6,6 +6,7 @@ fraction; an invoice rounds down once, on the whole campaign, and what is left o
 times are minutes since 1970. A step returns "" when it was done, otherwise a short code of why not."""
 import json, os
 
+from core import ad_media
 from services import billing
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,7 +51,7 @@ def problems(ad, countries, today):
     else:
         if ad["day"] < P["day_min"]: out.append(["day", "day"])
         if ad["total"] < ad["day"]: out.append(["total", "total"])
-    return out
+    return out + ad_media.problems(ad["stream"], ad.get("media"))
 
 
 def sponsor_cents(ad):
@@ -59,17 +60,17 @@ def sponsor_cents(ad):
     return ad["price"] * len(ad["countries"]) * max(0, (ad["end"] - ad["start"] + m) // m)
 
 
-def signs(words):
+def signs(words, media=None):
     """What LynkAssist points out to the person who looks (automation ads-prescreen): signs only, it never decides."""
     w, out = R["words"], set()
-    for x in words.values():
+    for x in list(words.values()) + ad_media.texts(media):
         low = x.lower()
         if x.upper() == x and sum(c.lower() != c for c in x) >= w["min_shout"]: out.add("shout")
         if any(k in low for k in ("http", "www.", ".com")): out.add("link")
         if sum("0" <= c <= "9" for c in x) >= w["phone_digits"]: out.add("phone")
         if any(k in low for k in w["promises"]): out.add("promise")
         if "!!" in x: out.add("marks")
-    return sorted(out)
+    return sorted(out | set(ad_media.signs(media)))
 
 
 # ---- what it costs
@@ -141,7 +142,7 @@ class Sales:
         if org == "staff" and ad["managed"]: org = ad.get("advertiser", "")
         if not org or org == "staff" or (a and a["advertiser"] != org): return "not_yours"
         if a and a["state"] not in ("draft", "change"): return "state"
-        s.ads[i] = {**ad, "id": i, "advertiser": org, "maker": who, "state": "draft", "sent": None, "due": None, "by": "", "rule": "", "why": "", "decided": None, "new": None, "told": []}
+        s.ads[i] = {**ad, "media": ad.get("media"), "id": i, "advertiser": org, "maker": who, "state": "draft", "sent": None, "due": None, "by": "", "rule": "", "why": "", "decided": None, "new": None, "new_media": None, "told": []}
         return ""
 
     def send(s, who, i, countries, at):
@@ -152,13 +153,15 @@ class Sales:
         a.update(state="checking", sent=at, due=at + R["look"]["hours"] * 60)
         return ""
 
-    def words(s, who, i, words, at):
-        """New words for an advert that runs: the old ones go on showing until a person has looked."""
+    def words(s, who, i, words, at, media=None):
+        """New words, or new words and files, for an advert that runs: the old ones go on showing until a person has looked. media is
+        {"now": the block, or None for words alone}; left out, the files stay as they are."""
         a = s._own(who, i)
         if not a: return "not_yours"
         if a["state"] not in ("approved", "paused"): return "state"
         if not words or any(not x.strip() or len(x) > R["words"]["max"] for x in words.values()): return "problems"
-        a.update(new=dict(words), sent=at, due=at + R["look"]["hours"] * 60, maker=who)
+        if media and ad_media.problems(a["stream"], media["now"]): return "problems"
+        a.update(new=dict(words), new_media=media, sent=at, due=at + R["look"]["hours"] * 60, maker=who)
         return ""
 
     def waiting(s): return [a["id"] for a in sorted(s.ads.values(), key=lambda a: (a["due"] or 0, a["id"])) if a["state"] == "checking" or a["new"]]
@@ -172,8 +175,10 @@ class Sales:
         if outcome in R["look"]["needs_rule"] and rule not in RULES: return "rule"
         if outcome in R["look"]["needs_rule"] and not why.strip(): return "why"
         if a["new"]:
-            if outcome == "approved": a["words"] = a["new"]
-            a["new"] = None
+            if outcome == "approved":
+                a["words"] = a["new"]
+                if a["new_media"]: a["media"] = a["new_media"]["now"]
+            a["new"] = a["new_media"] = None
         else: a["state"] = outcome
         a.update(by=who, rule="" if outcome == "approved" else rule, why="" if outcome == "approved" else why.strip(), decided=at, due=None)
         return ""
@@ -189,7 +194,7 @@ class Sales:
         a = s._own(who, i)
         if not a: return "not_yours"
         if a["state"] not in ("approved", "paused", "checking", "change", "draft"): return "state"
-        a.update(state="ended", new=None, due=None)
+        a.update(state="ended", new=None, new_media=None, due=None)
         return ""
 
     def budget(s, who, i, day, total, so_far):

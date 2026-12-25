@@ -6,7 +6,7 @@ import copy, json, os, random, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import ad_sales as A  # noqa: E402
+from core import ad_media as AM, ad_sales as A  # noqa: E402
 
 TEAMS = {"una": "acme", "ben": "acme", "kai": "zeta", "nia": "staff", "ola": "staff"}
 C = {"RW": {"index": 100, "blocked": ["food"], "allowed": [], "on": True}, "KE": {"index": 37, "blocked": [], "allowed": ["alcohol"], "on": True}, "FR": {"index": 125, "blocked": [], "allowed": [], "on": False}}
@@ -26,6 +26,30 @@ def ad(r, good=False):
     return a
 
 
+def file(r, good, video=False, square=False):
+    w, h = r.choice([(1920, 1920), (1600, 1600)]) if good else r.choice([(1920, 1920), (1920, 1080), (1080, 1920), (900, 700), (600, 600), (2400, 800), (500, 900), (2400, 599), (6001, 3000)])
+    f = {"type": r.choice(["mp4", "webm"]) if video else r.choice(["jpeg", "png", "webp"]), "w": w, "h": h, "bytes": 400_000 if good else r.choice([400_000, 400_000, 8_388_609, 20_971_521]), "alt": "A loaf of bread" if good else r.choice(["A loaf", "A loaf", " ", "x" * 121, "é" * 120]),
+         "crop": {} if r.random() < 0.6 else {r.choice(list(AM.M["shapes"])): [r.choice([0, 50, 100]), r.choice([0, 30, 100]), r.choice([100, 140, 400])]}}
+    if video: f.update(ms=r.choice([12_000, 15_000, 31_250] if good else [4_999, 5_000, 15_001]), codec="h264" if good else r.choice(["h264", "vp9", "h265"]), sound=r.random() < 0.5)
+    if not good and r.random() < 0.1: f["type"] = "gif"
+    if r.random() < 0.1: f["asked"] = True
+    return f
+
+
+def media(r, stream, good=False):
+    k = r.choice(AM.M["streams"][stream]["formats"] or ["photo"]) if good or r.random() < 0.7 else r.choice(["video", *AM.FORMATS])
+    m = {"format": k, "files": [], "cover": None, "cut": [0, 0], "quiet": False, "captions": [], "products": []}
+    if k == "cards": m["files"] = [{**file(r, good), "words": "Bread" if good else r.choice(["Bread", "Bread", "", "x" * 41]), "to": r.choice(["", "p1", "p2", "p3"])} for _ in range(r.choice([2, 3, 10] if good else [1, 2, 10, 11]))]
+    else: m["files"] = [file(r, good, k == "video") for _ in range(1 if good else r.choice([1] * 9 + [0, 2]))]
+    if k == "collection": m["products"] = r.choice([["p1", "p2", "p3"], ["p1", "p2", "p3", "p4"]] if good else [["p1", "p2", "p3"], ["p1", "p2"], ["p1", "p1", "p2"], ["p1", "p2", "p3", "p4", "p5"]])
+    if k == "video" and m["files"]:
+        ms = m["files"][0].get("ms", 0)
+        m.update(cover=file(r, good) if good or r.random() < 0.8 else None, cut=[0, min(ms, 12_000)] if good else r.choice([[0, ms], [1000, ms], [0, 15_000], [-1, 6000], [3000, 3000]]), quiet=r.random() < 0.4)
+        m["captions"] = ["Fresh from six", "At the corner"] if good else r.choice([[], [], ["Fresh"], ["x" * 61], ["a"] * 7, [" "]])
+        if m["cover"] and r.random() < 0.5: m["cover"]["alt"] = ""
+    return m
+
+
 def run(seed):
     r = random.Random(seed); s, steps, at, so = A.Sales(dict(TEAMS)), [], AT, {}
     for k in range(170):
@@ -35,8 +59,10 @@ def run(seed):
         if x and x["state"] in ("checking", "draft") and r.random() < 0.6: do = "look" if x["state"] == "checking" else "send"
         if x and r.random() < 0.5: who = {"look": "nia"}.get(do, "una" if x["advertiser"] == "acme" else "kai")
         g = ad(r, True)
+        if r.random() < 0.5 and AM.M["streams"][g["stream"]]["formats"]: g["media"] = media(r, g["stream"], True)
+        more = [{"now": r.choice([None, media(r, x["stream"], r.random() < 0.7)])}] if x and r.random() < 0.5 else []
         g["start"], g["end"] = g["start"] + at // A.DAY - TODAY, g["end"] + at // A.DAY - TODAY
-        w = {"draft": [who, i, g], "send": [who, i, C, x["start"] * A.DAY if x and r.random() < 0.9 else at], "words": [who, i, dict(r.choice(WORDS)), at], "look": [who, i, r.choice(["approved", "approved", "change", "refused", "maybe"]), r.choice(["scam", "untrue", ""]), r.choice(["Say who sells it", " "]), at],
+        w = {"draft": [who, i, g], "send": [who, i, C, x["start"] * A.DAY if x and r.random() < 0.9 else at], "words": [who, i, dict(r.choice(WORDS)), at, *more], "look": [who, i, r.choice(["approved", "approved", "change", "refused", "maybe"]), r.choice(["scam", "untrue", ""]), r.choice(["Say who sells it", " "]), at],
              "pause": [who, i, r.random() < 0.5], "end": [who, i], "budget": [who, i, r.choice([100, 300, 50]), r.choice([100, 900, 5000]), so.get(i, 0)], "tell": [i, at // A.DAY, so.get(i, 0)],
              "close_month": [r.choice(["acme", "zeta"]), f"m{k // 30}", {k2: max(0, v // 1000 - (r.choice([0, 60]) if r.random() < 0.3 else 0)) for k2, v in so.items()}, at], "paid": [r.randrange(1, 6), at], "held": [r.choice(["acme", "zeta"]), at], "running": [i, at, r.choice([0, 0, 90_000]), so.get(i, 0)], "waiting": []}[do]
         if do in ("tell", "running") and i not in s.ads: continue
@@ -47,7 +73,12 @@ def run(seed):
 
 def cases():
     r = random.Random(7); ads = [ad(r) for _ in range(160)]
-    costs = []
+    files, costs = [], []
+    for _ in range(320):
+        st = r.choice([s for s in A.S if AM.M["streams"][s]["formats"]] + ["receipts"]); m = media(r, st, r.random() < 0.3); stock = {p: r.choice([0, 0, 3]) for p in r.sample(["p1", "p2", "p3", "p4"], 2)}
+        long = m["cut"][1] - m["cut"][0]
+        files.append({"stream": st, "media": m, "problems": AM.problems(st, m), "fits": AM.fits(st, m), "signs": A.signs({"en": "Bread"}, m), "stock": stock, "shown": AM.shown(m, stock, False), "lite": AM.shown(m, stock, True),
+                      "captions": [[at, AM.caption(m, at)] for at in (0, 4_999, 6_000, long - 1, long)] if m["captions"] and long > 0 else []})
     for _ in range(60):
         a = ad(r, True); days = {str(TODAY + d): [r.randrange(0, 4000), r.randrange(0, 90_000)] for d in range(r.randrange(1, 4))}; m = A.spent(a, days)
         t = r.choice([0, m // 2, a["day"] * 1000]); at = (a["start"] + r.choice([-1, 0, 0, 1])) * A.DAY + r.choice([0, 300, 719, 1439])
@@ -56,8 +87,9 @@ def cases():
     for _ in range(14):
         cl = [[f"c{k}", r.choice("ab"), r.choice(["d1", "d2"]), AT + r.randrange(r.choice([12, 60, 400]))] for k in range(r.choice([4, 9, 30, 60]))]; v = {"a": r.choice([10, 70, 500]), "b": 30}
         odd.append({"clicks": cl, "views": v, "out": A.odd(cl, v)})
-    return {"teams": TEAMS, "countries": C, "today": TODAY, "floors": [{"a": [s, h, ix], "out": A.floor(s, h, ix)} for s in A.S for h in A.S[s]["how"] for ix in ([100], [37], [35, 125], [1], [])],
-            "problems": [{"ad": a, "out": A.problems(a, C, TODAY)} for a in ads], "signs": [{"words": w, "out": A.signs(w)} for w in WORDS], "costs": costs, "odd": odd, "runs": [run(s) for s in range(10)]}
+    cuts = [{"a": [s, w, h, c], "box": AM.cut(s, w, h, c)[0], "ok": AM.cut(s, w, h, c)[1]} for s in AM.M["shapes"] for w, h in ((1920, 1080), (1080, 1920), (1081, 1351), (601, 601)) for c in (None, [0, 100, 100], [33, 71, 250], [50, 50, 999])]
+    return {"cuts": cuts, "teams": TEAMS, "countries": C, "today": TODAY, "floors": [{"a": [s, h, ix], "out": A.floor(s, h, ix)} for s in A.S for h in A.S[s]["how"] for ix in ([100], [37], [35, 125], [1], [])],
+            "problems": [{"ad": a, "out": A.problems(a, C, TODAY)} for a in ads], "signs": [{"words": w, "out": A.signs(w)} for w in WORDS], "files": files, "costs": costs, "odd": odd, "runs": [run(s) for s in range(10)]}
 
 
 def files():
