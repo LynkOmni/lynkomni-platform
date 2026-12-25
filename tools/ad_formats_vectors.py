@@ -5,7 +5,7 @@ import copy, json, os, random, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import ad_areas as B, ad_credit as CR, ad_mix as MX, ad_letters as LE, ad_lent as E, ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_control as O, ad_manage as M, ad_insight as N, ad_plan as P, ad_world as W, ad_share as S, ad_lift as X, ad_formats as F, ad_reach as Q  # noqa: E402
+from core import ad_areas as B, ad_credit as CR, ad_mix as MX, ad_letters as LE, ad_phone as PH, ad_lent as E, ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_control as O, ad_manage as M, ad_insight as N, ad_plan as P, ad_world as W, ad_share as S, ad_lift as X, ad_formats as F, ad_reach as Q  # noqa: E402
 
 PL = [p for p in F.PLATFORM if p != "lynkomni"]
 
@@ -297,12 +297,28 @@ def letters():
     return {"steps": out, "ways": [[y, m, LE.way(y, m)] for y in ([], ["email"], ["text"], ["email", "text"]) for m in (True, False)]}
 
 
+
+def phone():
+    """Sixty calls from a phone with buttons, any keys at all; the PIN 4719 is right, the third wrong one locks."""
+    r, out = random.Random(38), []; names = {"new": "New ad", "mine": "Your ads", "stop": "Stop"}; items = [[f"L{n}", f"Bread {n}"] for n in range(6)]
+    for q in range(60):
+        ads = [["a1", "Bread"], ["a2", "Beds"]][:q % 3]; tries = [0]
+        def pin(t): tries[0] += t != "4719"; return "ok" if t == "4719" else "locked" if tries[0] > 2 else "wrong"
+        ctx = {"names": names, "items": items, "ads": ads, "money": lambda c: f"${c // 100}.{c % 100:02d}", "one": lambda i: {"spent": 310, "most": 1_400, "state": "on" if i == "a1" else "off"}, "left": 2, "pin": pin}
+        s, steps, keys = PH.start(), [], ["1", "1", "2", "2", "4719"] if q % 4 == 0 else ["2", "1", "1"] if q % 4 == 1 else []
+        for n in range(12):
+            k = keys[n] if n < len(keys) else r.choice(["0", "1", "2", "3", "4", "9", "00", "4719", "1111", "", "x"]); s, end, act = PH.step(s, k, ctx); steps.append([k, s, end, act, PH.page(s, ctx)])
+            if end: break
+        out.append([ads, steps])
+    return out
+
+
 def files():
     d = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n"  # noqa: E731
     keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}
     keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["areas"] = {k: v for k, v in keep["areas"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}; keep["plan"] = {k: v for k, v in keep["plan"].items() if k != "rule"}; keep["share"] = {k: v for k, v in keep["share"].items() if k != "rule"}; keep["lift"] = {k: v for k, v in keep["lift"].items() if k != "rule"}; keep["world"] = {k: v for k, v in keep["world"].items() if k != "rule"}; keep["learn"] = {k: v for k, v in keep["learn"].items() if k != "rule"}; keep["inbox"], keep["lists"] = ({k: v for k, v in keep[x].items() if k != "rule"} for x in ("inbox", "lists")); keep["control"] = {k: v for k, v in keep["control"].items() if k != "rule"}
     return {"ts/src/adformats.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-formats.v1.json; never edit by hand. */\nexport const AD_FORMATS = " + d(keep)[:-1] + " as const;\n",
-            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-letters.v1.json": d(letters()), "contract/vectors/ad-credit.v1.json": d(credits()), "contract/vectors/ad-mix.v1.json": d(mixes()), "contract/vectors/ad-areas.v1.json": d(areas()), "contract/vectors/ad-lent.v1.json": d(lent()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-plan.v1.json": d(plans()), "contract/vectors/ad-world.v1.json": d(world()), "contract/vectors/ad-share.v1.json": d(shared()), "contract/vectors/ad-lift.v1.json": d(lifts()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-insight.v1.json": d(insight()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
+            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-phone.v1.json": d(phone()), "contract/vectors/ad-letters.v1.json": d(letters()), "contract/vectors/ad-credit.v1.json": d(credits()), "contract/vectors/ad-mix.v1.json": d(mixes()), "contract/vectors/ad-areas.v1.json": d(areas()), "contract/vectors/ad-lent.v1.json": d(lent()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-plan.v1.json": d(plans()), "contract/vectors/ad-world.v1.json": d(world()), "contract/vectors/ad-share.v1.json": d(shared()), "contract/vectors/ad-lift.v1.json": d(lifts()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-insight.v1.json": d(insight()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
 
 
 if __name__ == "__main__":

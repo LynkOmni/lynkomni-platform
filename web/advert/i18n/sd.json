@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "توهان جا اشتهار",
   "adp_new": "نئون اشتهار",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "سندس ها {n} تي ختم ٿئي ٿي.",
   "adp_st_title": "منظوري جا مرحلا",
   "adp_st_add": "قدم شامل ڪريو",
-  "adp_st_away": "غير حاضر"
+  "adp_st_away": "غير حاضر",
+  "adp_ph_which": "ڪهڙي شيءِ؟",
+  "adp_ph_day": "هڪ ڏينهن جا ڪيترا؟",
+  "adp_ph_days": "ڪيترا ڏينهن؟",
+  "adp_ph_most": "{d} ڏينهن لاءِ وڌ ۾ وڌ {n} لڳندا.",
+  "adp_ph_spent": "{m} مان {n} خرچ ٿيا"
  }
 }

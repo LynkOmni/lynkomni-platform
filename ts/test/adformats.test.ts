@@ -18,6 +18,7 @@ import { adResultTable, adResultTotal } from "../src/adresults.js";
 import { adCredit } from "../src/adcredit.js";
 import type { AdCredit } from "../src/adcredit.js";
 import { adMix } from "../src/admix.js";
+import { afPage, afStart, afStep } from "../src/adphone.js";
 import { AdPost, adLetterWay } from "../src/adletters.js";
 import { AdReach, adAbroad, adSplit, adTruth } from "../src/adreach.js";
 const load = (n: string): any => JSON.parse(readFileSync(new URL(`../../../contract/vectors/${n}.v1.json`, import.meta.url), "utf8"));
@@ -131,4 +132,11 @@ test("emails and texts: who may hear what is the same in both languages", () => 
   const v = load("ad-letters"), p = new AdPost();
   for (const [o, w, d, why, did] of v.steps) { assert.equal(p.why(o, w, d), why); if (did) { const was = p.got(o, w, d); if (did === "back") p.back(o, w, was); } }
   for (const [y, m, x] of v.ways) assert.equal(adLetterWay(y, m), x);
+});
+
+test("ads from a phone with buttons: every key leads to the same place in both languages", () => {
+  for (const [ads, steps] of load("ad-phone")) {
+    let s = afStart(), tries = 0; const ctx = { names: { new: "New ad", mine: "Your ads", stop: "Stop" }, items: [0, 1, 2, 3, 4, 5].map((n): [string, string] => [`L${n}`, `Bread ${n}`]), ads, money: (c: number) => `$${(c / 100).toFixed(2)}`, one: (i: string) => ({ spent: 310, most: 1_400, state: (i === "a1" ? "on" : "off") as "on" | "off" }), left: 2, pin: (t: string) => { if (t === "4719") return "ok" as const; return ++tries > 2 ? "locked" as const : "wrong" as const; } };
+    for (const [k, next, end, action, page] of steps) { const r = afStep(s, k, ctx); assert.deepEqual([r[0], r[1], r[2]], [next, end, action]); s = r[0]; assert.deepEqual(afPage(s, ctx), page); }
+  }
 });

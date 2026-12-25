@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "ستاسو اعلانونه",
   "adp_new": "نوی اعلان",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "خوښه یې په {n} پای ته رسېږي.",
   "adp_st_title": "د منظورۍ ګامونه",
   "adp_st_add": "ګام زيات کړئ",
-  "adp_st_away": "نشته"
+  "adp_st_away": "نشته",
+  "adp_ph_which": "کوم محصول؟",
+  "adp_ph_day": "د ورځې څومره؟",
+  "adp_ph_days": "څو ورځې؟",
+  "adp_ph_most": "د {d} ورځو لپاره تر ډېره {n} لګښت لري.",
+  "adp_ph_spent": "له {m} څخه {n} لګول شوي"
  }
 }

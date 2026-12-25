@@ -1,5 +1,6 @@
 """LynkAds on a phone with buttons only (USSD or text; ADS-38; build section 12): start an ad for one of the shop's own products, see it, stop it. Commands are
-menu numbers. The most it can cost is said before the yes, and the yes is the PIN. Python reference; the page and its TypeScript twin follow with its emulator."""
+menu numbers. The most it can cost is said before the yes, and the yes is the PIN. Python reference; ts/src/adphone.ts
+must agree on contract/vectors/ad-phone.v1.json. Words adp_ph_ and those of Your ads."""
 from core.channels import MAIN_MENU, MORE
 
 PER_PAGE, DAYS, A_DAY = 4, (3, 7, 14), (100, 200, 500)                                 # US cents a day; shown in the shop's own money
@@ -9,17 +10,16 @@ def start(): return {"screen": "menu", "off": 0, "item": "", "cents": 0, "days":
 
 
 def page(s, ctx):
-    """ctx: items [(id, name)], ads [(id, name)], money(cents) -> words, one(id) -> {spent, most, people, state}. [(word key, values)]."""
+    """ctx: names (new, mine, stop), items [(id, name)], ads [(id, name)], money(cents) -> words, one(id) -> {spent, most, state: on or off}, left (tries of the PIN). [(word key, values)]."""
     scr = s["screen"]; back, row = ("ch_back", {"n": 0}), lambda rows: [("ch_s_choice", {"n": n + 1, "name": x[1]}) for n, x in enumerate(rows[s["off"]:s["off"] + PER_PAGE])] + ([("ch_more", {"n": MORE})] if len(rows) > s["off"] + PER_PAGE else [])       # noqa: E731
-    if scr == "menu": return [("ap_new", {"n": 1}), ("ap_mine", {"n": 2}), ("ch_end", {"n": 0})]
-    if scr == "item": return [("ap_which", {}), *row(ctx["items"]), back]
-    if scr == "cents": return [("ap_a_day", {}), *[("ch_s_choice", {"n": n + 1, "name": ctx["money"](c)}) for n, c in enumerate(A_DAY)], back]
-    if scr == "days": return [("ap_days", {}), *[("ch_s_choice", {"n": n + 1, "name": str(d)}) for n, d in enumerate(DAYS)], back]
-    if scr == "sure": return [("ap_most", {"money": ctx["money"](s["cents"] * s["days"]), "days": s["days"]}), ("ap_pin", {}), back]
-    if scr == "wrong": return [("ap_wrong", {}), ("ap_most", {"money": ctx["money"](s["cents"] * s["days"]), "days": s["days"]}), ("ap_pin", {}), back]
-    if scr == "ads": return row(ctx["ads"]) + [back] if ctx["ads"] else [("ap_none", {}), back]
-    if scr == "one": x = ctx["one"](s["id"]); return [(f"ap_{x['state']}", {}), ("ap_spent", {"money": ctx["money"](x["spent"]), "most": ctx["money"](x["most"]), "people": x["people"]}), *([("ap_stop", {"n": 1})] if x["state"] == "on" else []), back]
-    return [({"sent": "ap_sent", "stopping": "ap_stopping", "locked": "ap_locked"}.get(scr, "ch_bye"), {})]
+    if scr == "menu": return [("adp_title", {}), *[("ch_s_choice", {"n": n + 1, "name": ctx["names"][k]}) for n, k in enumerate(("new", "mine"))], ("ch_end", {"n": 0})]
+    if scr == "item": return [("adp_ph_which", {}), *row(ctx["items"]), back]
+    if scr == "cents": return [("adp_ph_day", {}), *[("ch_s_choice", {"n": n + 1, "name": ctx["money"](c)}) for n, c in enumerate(A_DAY)], back]
+    if scr == "days": return [("adp_ph_days", {}), *[("ch_s_choice", {"n": n + 1, "name": str(d)}) for n, d in enumerate(DAYS)], back]
+    if scr in ("sure", "wrong"): return ([("bp_wrong_pin", {"left": ctx["left"]})] if scr == "wrong" else []) + [("adp_ph_most", {"n": ctx["money"](s["cents"] * s["days"]), "d": s["days"]}), ("bp_enter_pin", {}), back]
+    if scr == "ads": return row(ctx["ads"]) + [back] if ctx["ads"] else [("adp_none", {}), back]
+    if scr == "one": x = ctx["one"](s["id"]); return [("adp_s_approved" if x["state"] == "on" else "adp_o_stopped", {}), ("adp_ph_spent", {"n": ctx["money"](x["spent"]), "m": ctx["money"](x["most"])}), *([("ch_s_choice", {"n": 1, "name": ctx["names"]["stop"]})] if x["state"] == "on" else []), back]
+    return [({"sent": "adp_o_sent", "stopping": "adp_b_stopping", "locked": "bp_locked"}.get(scr, "ch_bye"), {})]
 
 
 def step(s, text, ctx):

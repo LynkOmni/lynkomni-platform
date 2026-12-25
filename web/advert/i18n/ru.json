@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "Ваши объявления",
   "adp_new": "Новое объявление",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "Согласие заканчивается {n}.",
   "adp_st_title": "Шаги одобрения",
   "adp_st_add": "Добавить шаг",
-  "adp_st_away": "Отошёл"
+  "adp_st_away": "Отошёл",
+  "adp_ph_which": "Какой товар?",
+  "adp_ph_day": "Сколько в день?",
+  "adp_ph_days": "Сколько дней?",
+  "adp_ph_most": "Это стоит не больше {n} (дней: {d}).",
+  "adp_ph_spent": "Потрачено {n} из {m}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "Iklan anda",
   "adp_new": "Iklan baharu",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "Persetujuannya tamat pada {n}.",
   "adp_st_title": "Langkah kelulusan",
   "adp_st_add": "Tambah langkah",
-  "adp_st_away": "Tiada"
+  "adp_st_away": "Tiada",
+  "adp_ph_which": "Produk yang mana?",
+  "adp_ph_day": "Berapa sehari?",
+  "adp_ph_days": "Berapa hari?",
+  "adp_ph_most": "Untuk {d} hari paling banyak {n}.",
+  "adp_ph_spent": "{n} dibelanjakan daripada {m}"
  }
 }

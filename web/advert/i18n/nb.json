@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "Dine annonser",
   "adp_new": "Ny annonse",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "Samtykket slutter {n}.",
   "adp_st_title": "Godkjenningstrinn",
   "adp_st_add": "Legg til et steg",
-  "adp_st_away": "Borte"
+  "adp_st_away": "Borte",
+  "adp_ph_which": "Hvilket produkt?",
+  "adp_ph_day": "Hvor mye per dag?",
+  "adp_ph_days": "Hvor mange dager?",
+  "adp_ph_most": "For {d} dager koster det høyst {n}.",
+  "adp_ph_spent": "{n} av {m} brukt"
  }
 }

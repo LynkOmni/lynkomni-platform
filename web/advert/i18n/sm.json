@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "Au faʻasalalauga",
   "adp_new": "Faʻasalalauga fou",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "E uma lana ioe i le {n}.",
   "adp_st_title": "Laasaga o faʻamaoniga",
   "adp_st_add": "Faʻaopoopo se laasaga",
-  "adp_st_away": "Le o iai"
+  "adp_st_away": "Le o iai",
+  "adp_ph_which": "O le fea oloa?",
+  "adp_ph_day": "E fia i le aso?",
+  "adp_ph_days": "E fia aso?",
+  "adp_ph_most": "E lē sili atu i le {n} mo aso e {d}.",
+  "adp_ph_spent": "Ua faʻaalu {n} mai le {m}"
  }
 }

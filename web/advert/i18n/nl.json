@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "Uw advertenties",
   "adp_new": "Nieuwe advertentie",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "De toestemming eindigt op {n}.",
   "adp_st_title": "Goedkeuringsstappen",
   "adp_st_add": "Stap toevoegen",
-  "adp_st_away": "Afwezig"
+  "adp_st_away": "Afwezig",
+  "adp_ph_which": "Welk product?",
+  "adp_ph_day": "Hoeveel per dag?",
+  "adp_ph_days": "Hoeveel dagen?",
+  "adp_ph_most": "Voor {d} dagen kost het hoogstens {n}.",
+  "adp_ph_spent": "{n} van {m} uitgegeven"
  }
 }

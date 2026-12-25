@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "உங்கள் விளம்பரங்கள்",
   "adp_new": "புதிய விளம்பரம்",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "அவரது சம்மதம் {n} அன்று முடிகிறது.",
   "adp_st_title": "ஒப்புதல் படிகள்",
   "adp_st_add": "படியைச் சேர்",
-  "adp_st_away": "இல்லை"
+  "adp_st_away": "இல்லை",
+  "adp_ph_which": "எந்தப் பொருள்?",
+  "adp_ph_day": "ஒரு நாளுக்கு எவ்வளவு?",
+  "adp_ph_days": "எத்தனை நாட்கள்?",
+  "adp_ph_most": "{d} நாட்களுக்கு அதிகபட்சம் {n} ஆகும்.",
+  "adp_ph_spent": "{m} இல் {n} செலவானது"
  }
 }

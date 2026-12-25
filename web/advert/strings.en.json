@@ -548,5 +548,10 @@
  "adp_cp_e_end": "Their yes ends on {n}.",
  "adp_st_title": "Approval steps",
  "adp_st_add": "Add a step",
- "adp_st_away": "Away"
+ "adp_st_away": "Away",
+ "adp_ph_which": "Which product?",
+ "adp_ph_day": "How much a day?",
+ "adp_ph_days": "How many days?",
+ "adp_ph_most": "For {d} days it costs at most {n}.",
+ "adp_ph_spent": "{n} of {m} spent"
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "Amatangazo yawe",
   "adp_new": "Itangazo rishya",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "Kwemera kwe kurangira ku ya {n}.",
   "adp_st_title": "Intambwe zo kwemeza",
   "adp_st_add": "Ongeraho intambwe",
-  "adp_st_away": "Ntahari"
+  "adp_st_away": "Ntahari",
+  "adp_ph_which": "Ni ikihe gicuruzwa?",
+  "adp_ph_day": "Angahe ku munsi?",
+  "adp_ph_days": "Iminsi ingahe?",
+  "adp_ph_most": "Ku minsi {d} ntibirenza {n}.",
+  "adp_ph_spent": "Hakoreshejwe {n} kuri {m}"
  }
 }

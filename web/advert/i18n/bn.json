@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "আপনার বিজ্ঞাপন",
   "adp_new": "নতুন বিজ্ঞাপন",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "তাঁর সম্মতি {n} তারিখে শেষ।",
   "adp_st_title": "অনুমোদনের ধাপ",
   "adp_st_add": "ধাপ যোগ করুন",
-  "adp_st_away": "অনুপস্থিত"
+  "adp_st_away": "অনুপস্থিত",
+  "adp_ph_which": "কোন পণ্য?",
+  "adp_ph_day": "দিনে কত?",
+  "adp_ph_days": "কত দিন?",
+  "adp_ph_most": "{d} দিনের জন্য সর্বোচ্চ {n} খরচ হবে।",
+  "adp_ph_spent": "{m} থেকে {n} খরচ হয়েছে"
  }
 }

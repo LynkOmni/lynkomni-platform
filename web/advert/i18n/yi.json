@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "אייערע אנאנסן",
   "adp_new": "נייע אנאנס",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "דאָס יאָ ענדיקט זיך {n}.",
   "adp_st_title": "באַשטעטיקונג־שריטן",
   "adp_st_add": "צולייגן אַ טראָט",
-  "adp_st_away": "אַוועק"
+  "adp_st_away": "אַוועק",
+  "adp_ph_which": "וועלכע סחורה?",
+  "adp_ph_day": "וויפֿל אַ טאָג?",
+  "adp_ph_days": "וויפֿל טעג?",
+  "adp_ph_most": "פֿאַר {d} טעג קאָסט עס העכסטנס {n}.",
+  "adp_ph_spent": "אויסגעגעבן {n} פֿון {m}"
  }
 }

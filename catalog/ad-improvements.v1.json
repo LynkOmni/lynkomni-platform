@@ -99,7 +99,7 @@
   {"n": 96, "state": "part", "file": "core/ad_world.py", "marker": "def brand_wrong(", "left": "words, own websites and a limit for each country; a locked logo is open"},
   {"n": 97, "state": "open", "left": "one currency for the head office with the dated rate"},
   {"n": 98, "state": "part", "file": "ts/src/adoutview.ts", "marker": "keepValue", "left": "drafts offline; the Lite check of these pages is open"},
-  {"n": 99, "state": "waits", "waits_on": "the text partner; the menu itself is open"},
+  {"n": 99, "state": "part", "file": "core/ad_phone.py", "marker": "def step(", "left": "the menu works on the practice phone; a real number waits for the text partner"},
   {"n": 100, "state": "waits", "waits_on": "the online account"},
   {"n": 101, "state": "waits", "waits_on": "support staff in each language"},
   {"n": 102, "state": "part", "file": "core/ad_learn.py", "marker": "def guess", "left": "low, likely and high; the best mix of platforms is open"},

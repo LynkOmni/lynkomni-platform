@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "Вашы аб'явы",
   "adp_new": "Новая аб'ява",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "Згода заканчваецца {n}.",
   "adp_st_title": "Крокі ўхвалы",
   "adp_st_add": "Дадаць крок",
-  "adp_st_away": "Адышоў"
+  "adp_st_away": "Адышоў",
+  "adp_ph_which": "Які тавар?",
+  "adp_ph_day": "Колькі на дзень?",
+  "adp_ph_days": "Колькі дзён?",
+  "adp_ph_most": "Гэта каштуе не больш за {n} (дзён: {d}).",
+  "adp_ph_spent": "Выдаткавана {n} з {m}"
  }
 }

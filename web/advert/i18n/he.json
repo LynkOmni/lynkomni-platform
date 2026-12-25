@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "המודעות שלך",
   "adp_new": "מודעה חדשה",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "ההסכמה שלו מסתיימת ב-{n}.",
   "adp_st_title": "שלבי אישור",
   "adp_st_add": "הוספת צעד",
-  "adp_st_away": "לא נמצא"
+  "adp_st_away": "לא נמצא",
+  "adp_ph_which": "איזה מוצר?",
+  "adp_ph_day": "כמה ליום?",
+  "adp_ph_days": "כמה ימים?",
+  "adp_ph_most": "ל-{d} ימים זה עולה לכל היותר {n}.",
+  "adp_ph_spent": "הוצאו {n} מתוך {m}"
  }
 }

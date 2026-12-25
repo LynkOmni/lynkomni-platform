@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "आपके विज्ञापन",
   "adp_new": "नया विज्ञापन",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "उनकी हाँ {n} को ख़त्म होती है।",
   "adp_st_title": "स्वीकृति के चरण",
   "adp_st_add": "चरण जोड़ें",
-  "adp_st_away": "अनुपस्थित"
+  "adp_st_away": "अनुपस्थित",
+  "adp_ph_which": "कौन सा उत्पाद?",
+  "adp_ph_day": "दिन का कितना?",
+  "adp_ph_days": "कितने दिन?",
+  "adp_ph_most": "{d} दिनों के लिए ज़्यादा से ज़्यादा {n} लगेंगे।",
+  "adp_ph_spent": "{m} में से {n} ख़र्च"
  }
 }

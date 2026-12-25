@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "Οι διαφημίσεις σας",
   "adp_new": "Νέα διαφήμιση",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "Η συγκατάθεσή του λήγει στις {n}.",
   "adp_st_title": "Βήματα έγκρισης",
   "adp_st_add": "Προσθήκη βήματος",
-  "adp_st_away": "Απών"
+  "adp_st_away": "Απών",
+  "adp_ph_which": "Ποιο προϊόν;",
+  "adp_ph_day": "Πόσα την ημέρα;",
+  "adp_ph_days": "Πόσες ημέρες;",
+  "adp_ph_most": "Για {d} ημέρες κοστίζει το πολύ {n}.",
+  "adp_ph_spent": "Ξοδεύτηκαν {n} από {m}"
  }
 }

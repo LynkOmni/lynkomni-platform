@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "Ang iyong mga patalastas",
   "adp_new": "Bagong patalastas",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "Matatapos ang pahintulot niya sa {n}.",
   "adp_st_title": "Mga hakbang ng pag-apruba",
   "adp_st_add": "Magdagdag ng hakbang",
-  "adp_st_away": "Wala"
+  "adp_st_away": "Wala",
+  "adp_ph_which": "Aling produkto?",
+  "adp_ph_day": "Magkano kada araw?",
+  "adp_ph_days": "Ilang araw?",
+  "adp_ph_most": "Hanggang {n} ang gastos sa {d} araw.",
+  "adp_ph_spent": "Nagastos na {n} mula sa {m}"
  }
 }

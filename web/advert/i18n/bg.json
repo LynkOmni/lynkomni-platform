@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "Вашите обяви",
   "adp_new": "Нова обява",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "Съгласието изтича на {n}.",
   "adp_st_title": "Стъпки за одобрение",
   "adp_st_add": "Добави стъпка",
-  "adp_st_away": "Отдалечен"
+  "adp_st_away": "Отдалечен",
+  "adp_ph_which": "Кой продукт?",
+  "adp_ph_day": "Колко на ден?",
+  "adp_ph_days": "Колко дни?",
+  "adp_ph_most": "За {d} дни струва най-много {n}.",
+  "adp_ph_spent": "Похарчени {n} от {m}"
  }
 }

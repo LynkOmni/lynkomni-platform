@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "ڕیکلامەکانت",
   "adp_new": "ڕیکلامی نوێ",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "ڕەزامەندییەکەی لە {n} کۆتایی دێت.",
   "adp_st_title": "هەنگاوەکانی ڕەزامەندی",
   "adp_st_add": "هەنگاو زیاد بکە",
-  "adp_st_away": "نییە"
+  "adp_st_away": "نییە",
+  "adp_ph_which": "کام بەرهەم؟",
+  "adp_ph_day": "ڕۆژانە چەند؟",
+  "adp_ph_days": "چەند ڕۆژ؟",
+  "adp_ph_most": "بۆ {d} ڕۆژ زۆرترین {n} تێدەچێت.",
+  "adp_ph_spent": "{n} لە {m} خەرج کراوە"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "Os seus anúncios",
   "adp_new": "Novo anúncio",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "O seu sim termina em {n}.",
   "adp_st_title": "Passos de aprovação",
   "adp_st_add": "Adicionar um passo",
-  "adp_st_away": "Ausente"
+  "adp_st_away": "Ausente",
+  "adp_ph_which": "Que produto?",
+  "adp_ph_day": "Quanto por dia?",
+  "adp_ph_days": "Quantos dias?",
+  "adp_ph_most": "Por {d} dias custa no máximo {n}.",
+  "adp_ph_spent": "Gastos {n} de {m}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "你的廣告",
   "adp_new": "新廣告",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "同意於{n}結束。",
   "adp_st_title": "核准步驟",
   "adp_st_add": "新增步驟",
-  "adp_st_away": "離開"
+  "adp_st_away": "離開",
+  "adp_ph_which": "哪件商品？",
+  "adp_ph_day": "每天多少？",
+  "adp_ph_days": "多少天？",
+  "adp_ph_most": "{d}天最多花費{n}。",
+  "adp_ph_spent": "已花費{n}，共{m}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "Anunțurile dvs.",
   "adp_new": "Anunț nou",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "Acordul se încheie la {n}.",
   "adp_st_title": "Pași de aprobare",
   "adp_st_add": "Adăugați un pas",
-  "adp_st_away": "Absent"
+  "adp_st_away": "Absent",
+  "adp_ph_which": "Ce produs?",
+  "adp_ph_day": "Cât pe zi?",
+  "adp_ph_days": "Câte zile?",
+  "adp_ph_most": "Pentru {d} zile costă cel mult {n}.",
+  "adp_ph_spent": "S-au cheltuit {n} din {m}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "ማስታወቂያዎችዎ",
   "adp_new": "አዲስ ማስታወቂያ",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "ፈቃዳቸው {n} ላይ ያበቃል።",
   "adp_st_title": "የማጽደቅ ደረጃዎች",
   "adp_st_add": "እርምጃ ያክሉ",
-  "adp_st_away": "የለም"
+  "adp_st_away": "የለም",
+  "adp_ph_which": "የትኛው ምርት?",
+  "adp_ph_day": "በቀን ስንት?",
+  "adp_ph_days": "ለስንት ቀናት?",
+  "adp_ph_most": "ለ{d} ቀናት ቢበዛ {n} ያስወጣል።",
+  "adp_ph_spent": "ከ{m} ውስጥ {n} ወጥቷል"
  }
 }

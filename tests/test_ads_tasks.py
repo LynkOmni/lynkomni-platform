@@ -527,20 +527,20 @@ class World(unittest.TestCase):
         # Mama Ana: 1, her second product, $2.00 a day, 7 days: the most is $14.00 and it stands on the page before the PIN. Two wrong PINs start nothing. Later $3.10 spent; 2, the ad, 1: stopped
         from core import ad_phone as A
         self.world(["google"]); pins = iter(["wrong", "wrong", "ok"]); runs = {}; usd = lambda c: f"${c // 100}.{c % 100:02d}"                                                                                     # noqa: E731
-        def one(i): r = self.x.report("una", i); return {"spent": r["spent"], "most": r["total"], "people": 0, "state": "off" if r["over"] or not self.x.not_stopped(i) else "on"}
-        ctx = {"items": [(f"L{n}", f"Bread {n}") for n in range(6)], "money": usd, "pin": lambda t: next(pins), "one": one, "ads": []}; s, said = A.start(), []
+        def one(i): r = self.x.report("una", i); return {"spent": r["spent"], "most": r["total"], "state": "off" if r["over"] or not self.x.not_stopped(i) else "on"}
+        ctx = {"items": [(f"L{n}", f"Bread {n}") for n in range(6)], "money": usd, "pin": lambda t: next(pins), "one": one, "ads": [], "names": {"new": "New ad", "mine": "Your ads", "stop": "Stop"}, "left": 2}; s, said = A.start(), []
         def key(t):
             nonlocal s
             s, end, act = A.step(s, t, ctx); lines = A.page(s, ctx); said.append(lines); self.assertLessEqual(len(lines), 7)
             if act and "start" in act:
-                self.assertIn(("ap_most", {"money": "$14.00", "days": 7}), said[-2]); item, cents, days = act["start"]; i = self.start(["google"], cents * days, name=item); runs[i] = item; ctx["ads"].append((i, item))
+                self.assertIn(("adp_ph_most", {"n": "$14.00", "d": 7}), said[-2]); item, cents, days = act["start"]; i = self.start(["google"], cents * days, name=item); runs[i] = item; ctx["ads"].append((i, item))
             if act and "stop" in act: self.x.stop("una", act["stop"])
             if end: s = A.start()
             return end
         for t in ("1", "9", "0", "1", "2", "2", "2"): self.assertFalse(key(t))
         self.assertEqual(s["item"], "L1"); self.assertEqual([key(t) for t in ("1111", "2222")], [False, False]); self.assertEqual(runs, {}); self.assertTrue(key("4321")); self.assertEqual(list(runs.values()), ["L1"]); i = list(runs)[0]; self.assertEqual(self.there(i), 1_400)
-        self.w["google"].spend(310); self.x.look(i); [key(t) for t in ("2", "1")]; self.assertIn(("ap_spent", {"money": "$3.10", "most": "$14.00", "people": 0}), said[-1]); self.assertTrue(key("1")); self.assertEqual(self.x.not_stopped(i), []); [key(t) for t in ("2", "1")]; self.assertEqual(said[-1][0], ("ap_off", {}))
-        self.assertFalse([k for k, _ in said[-1] if k == "ap_stop"]); r = random.Random(38)
+        self.w["google"].spend(310); self.x.look(i); [key(t) for t in ("2", "1")]; self.assertIn(("adp_ph_spent", {"n": "$3.10", "m": "$14.00"}), said[-1]); self.assertTrue(key("1")); self.assertEqual(self.x.not_stopped(i), []); [key(t) for t in ("2", "1")]; self.assertEqual(said[-1][0], ("adp_o_stopped", {}))
+        self.assertFalse([k for k, _ in said[-1] if k == "ch_s_choice"]); r = random.Random(38)
         for _ in range(20_000): q = A.step(s, r.choice("0123456789*#x") + r.choice(["", "", "0", "9"]), {**ctx, "pin": lambda t: "wrong"}); self.assertIsNone(q[2]); s = A.start() if q[1] else q[0]; A.page(s, ctx)      # any keys at all: no ad without the right PIN, no dead end
 
     def test_ads_40_the_grand_test(self):

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "e4902d271548633cc0243b56b2803d4ef2203d0260de3b518183defeca68e93d",
+ "source_sha256": "94953fc4bb16f2120a537f93912409b01fcfc6607fa6b83092d647a8c9a97e54",
  "texts": {
   "adp_title": "Az ön hirdetései",
   "adp_new": "Új hirdetés",
@@ -555,6 +555,11 @@
   "adp_cp_e_end": "A beleegyezése ekkor lejár: {n}.",
   "adp_st_title": "Jóváhagyási lépések",
   "adp_st_add": "Lépés hozzáadása",
-  "adp_st_away": "Távol"
+  "adp_st_away": "Távol",
+  "adp_ph_which": "Melyik termék?",
+  "adp_ph_day": "Mennyi naponta?",
+  "adp_ph_days": "Hány nap?",
+  "adp_ph_most": "{d} napra legfeljebb ennyibe kerül: {n}.",
+  "adp_ph_spent": "{n} elköltve ebből: {m}"
  }
 }
