@@ -13906,8 +13906,8 @@
    "passes": "The plan and price show first; one yes for each real change; nothing is charged twice",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined3.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-24",
@@ -14192,8 +14192,8 @@
    "passes": "Each follows its own stricter rules, and nothing crosses over",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_shared.test.ts; joined: ts/test/johnny_cht_joined3.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-46",
@@ -14231,8 +14231,8 @@
    "passes": "All three are stopped or corrected, each with a plain reason",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_shared.test.ts; joined: ts/test/johnny_cht_joined3.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-49",

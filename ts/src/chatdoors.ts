@@ -20,6 +20,14 @@ import type { Devices } from "./chattrust.js";
 import type { CaArticles, CaCard } from "./chatassist.js";
 import type { ExactAnswer } from "./chatexact.js";
 import type { LiveDev } from "./devlive.js";
+import type { DeDoor } from "./chatdeal.js";
+import type { LiveHotel } from "./hotellive.js";
+import type { BkAsk } from "./booklive.js";
+import type { DsJob, LiveDispatch } from "./dispatchlive.js";
+import type { LiveMed } from "./medcare.js";
+import type { LiveSchool } from "./schoollive.js";
+import type { LookDesk } from "./lookreview.js";
+import type { TrStrict } from "./chattrust.js";
 
 /** LynkStock counts whole thousandths of a unit; a basket counts whole pieces. A hold is taken for every line or for none. */
 export function cdStock(st: LiveStock, wh: string, prices: (sku: string) => number | null, today: () => string): DeStock {
@@ -143,4 +151,60 @@ export function cdTool(dev: LiveDev, deliver: (business: string, to: string, tex
 /** Answers written without internet that promised a piece: only an answer that was really sent takes it from LynkStock; a held one takes nothing. */
 export function cdPromises(desks: readonly { waiting: readonly { ref: string }[]; held: readonly { ref: string }[] }[], stock: DeStock, promised: readonly { answer: string; sku: string; quantity: number }[]): { kept: string[]; none: string[]; short: string[] } {
   const not = new Set(desks.flatMap((d) => [...d.waiting, ...d.held]).map((a) => a.ref)), out = { kept: [] as string[], none: [] as string[], short: [] as string[] }; for (const p of promised) if (not.has(p.answer)) out.none.push(p.answer); else (stock.take(p.answer, [{ sku: p.sku, quantity: p.quantity }]) ? out.kept : out.short).push(p.answer); return out;
+}
+
+/** "Move the hotel": every room of a booking or a group goes to the new day in LynkBooking, or none does. The money shown is LynkBooking's
+ *  own new price less the old one. who is the guest or company that booked; back is the manager whose rights put a price back when a later step fails. */
+export function cdHotelMove(H: LiveHotel, who: string, back: string): DeDoor {
+  const B = H.book, done = new Map<string, { id: string; ask: BkAsk; quote: NonNullable<ReturnType<typeof B.get>>["quote"] }[]>(), rooms = (a: Record<string, unknown>): string[] => H.groups.find((g) => g.id === a["group"])?.bookings ?? [String(a["group"])];
+  const look = (a: Record<string, unknown>): { ok: boolean; why?: string; cents: number; effect: string } => {
+    const no = (why: string): { ok: boolean; why: string; cents: number; effect: string } => ({ ok: false, why, cents: 0, effect: "" }), date = String(a["date"]), want = new Map<string, number>(); let cents = 0, from = "";
+    for (const id of rooms(a)) {
+      const b = B.get(id); if (!b || b.customer !== who) return no("missing"); if (b.state !== "confirmed") return no("state"); if (B.feeNow(b) > 0) return no("too_late"); if (b.ask.date === date) return no("same"); from = b.ask.date!;
+      const q = B.quote(b.service, { ...b.ask, date }); if (typeof q === "string") return no(q); cents += q.total - b.quote.total; const old = new Set(Array.from({ length: b.ask.nights ?? 1 }, (_, i) => day(b.ask.date!, i)));
+      for (let i = 0; i < (b.ask.nights ?? 1); i++) { const n = day(date, i); if (!old.has(n)) want.set(`${b.service}|${n}`, (want.get(`${b.service}|${n}`) ?? 0) + 1); }
+    }
+    for (const [k, n] of want) { const [s = "", d = ""] = k.split("|"); if (H.freeOn(s, d) < n) return no("hotel_full"); } return { ok: true, cents, effect: `${rooms(a).length} × ${from} → ${date}` };
+  }, day = (d: string, plus: number): string => new Date(Date.parse(`${d}T00:00:00Z`) + plus * 86_400_000).toISOString().slice(0, 10);
+  const putBack = (l: { id: string; ask: BkAsk; quote: NonNullable<ReturnType<typeof B.get>>["quote"] }[]): boolean => l.every((x) => B.change(x.id, x.ask, who).ok && (B.get(x.id)!.quote.total === x.quote.total || B.priceKept(x.id, x.quote, back).ok));
+  return { check: look,
+    do(key, a) {
+      if (done.has(key)) return { ok: true, proof: key }; const l: { id: string; ask: BkAsk; quote: NonNullable<ReturnType<typeof B.get>>["quote"] }[] = [];
+      for (const id of rooms(a)) { const b = B.get(id)!, was = { id, ask: { ...b.ask }, quote: b.quote }, r = B.change(id, { date: String(a["date"]) }, who); if (!r.ok) { putBack(l); return { ok: false, why: r.why! }; } l.push(was); } done.set(key, l); return { ok: true, proof: rooms(a).join(",") };
+    },
+    undo(key) { const l = done.get(key); if (!l) return false; done.delete(key); return putBack(l); } };
+}
+/** "Tell the driver": the job in LynkMotion ends with its reason and the same trip is asked again for the new time. The driver answers for
+ *  themself; the chat says "asked", never "coming". */
+export function cdTripMove(J: LiveDispatch, by: string): DeDoor {
+  const done = new Map<string, { was: DsJob; now: string }>(), job = (ref: unknown): DsJob | undefined => J.jobs.filter((x) => x.ref === ref).at(-1), again = (j: DsJob, shift: number): { ok: boolean; why?: string; id?: string } => J.add({ ref: j.ref, place: j.place, stay_s: j.stay_s, load: j.load, skills: j.skills, by, ...(j.from !== null ? { from: j.from + shift } : {}), ...(j.to !== null ? { to: j.to + shift } : {}), ...(j.proof ? { proof: j.proof } : {}), ...(j.limit ? { limit: j.limit } : {}) });
+  return { check(a) { const j = job(a["ref"]); return j && ["waiting", "offered", "accepted"].includes(j.state) ? { ok: true, cents: 0, effect: `${j.ref} +${String(a["days"])}` } : { ok: false, why: j ? "state" : "missing", cents: 0, effect: "" }; },
+    do(key, a) {
+      if (done.has(key)) return { ok: true, proof: done.get(key)!.now }; const j = job(a["ref"])!, was = { ...j }, c = J.change(j.id, "cancelled", by, "moved to another day"); if (!c.ok) return { ok: false, why: c.why! };
+      const r = again(was, Number(a["days"]) * 86_400); if (!r.ok) return { ok: false, why: r.why! }; if (was.driver) J.offer(r.id!, was.driver, by); done.set(key, { was, now: r.id! }); return { ok: true, proof: r.id! };
+    },
+    undo(key) { const x = done.get(key); if (!x) return false; done.delete(key); if (!J.change(x.now, "cancelled", by, "put back").ok) return false; const r = again(x.was, 0); if (r.ok && x.was.driver) J.offer(r.id!, x.was.driver, by); return r.ok; } };
+}
+/** "Put the bill right": an issued bill never changes, so a lower price is one credit note in LynkInv and a higher one a second bill. It runs last, because it cannot be taken back. */
+export function cdBillMove(inv: LiveInvoices, by: string): DeDoor {
+  const done = new Map<string, string>(); return { check(a) { const i = inv.invoices.find((x) => x.no === a["bill"]), c = Number(a["change"]); return !i ? { ok: false, why: "missing", cents: 0, effect: "" } : c < 0 && -c > inv.open(i) ? { ok: false, why: "paid_bill", cents: 0, effect: "" } : { ok: true, cents: 0, effect: `${i.no} ${c}` }; },
+    do(key, a) {
+      const had = done.get(key); if (had) return { ok: true, proof: had }; const i = inv.invoices.find((x) => x.no === a["bill"])!, c = Number(a["change"]); if (!c) { done.set(key, i.no!); return { ok: true, proof: i.no! }; }
+      const r = c < 0 ? inv.creditNote(i.no!, -c, "The stay was moved", by) : inv.issue(inv.draft({ customer: i.customer, currency: i.currency, lines: [{ text: "The stay was moved", qty: 1000, unit: c, tax_bp: 0 }] }, by).id ?? "", by); if (!r.ok || !r.id) return { ok: false, why: r.why ?? "missing" }; done.set(key, r.id); return { ok: true, proof: r.id };
+    } };
+}
+type CdStrict = (kind: TrStrict, who: string, what?: string) => CwRes;
+/** Who reads a clinic's chat: only people LynkMedix lets write in a record; the front desk, the till and everyone else do not. */
+export const cdClinic = (med: Pick<LiveMed, "can">, strict: CdStrict) => (who: string, what?: string): CwRes => strict("clinic", med.can(who, "note") ? "care_team" : "other", what);
+/** Who reads a school's chat about a learner: the teachers of that learner's own class and the head. A guardian reads only what LynkSchool lets that guardian see of their own child. */
+export const cdSchool = (S: LiveSchool, strict: CdStrict) => (who: string, learner: string, what?: string): CwRes => {
+  const c = S.cls(S.learner(learner)?.cls ?? ""), mine = !!c && (c.teacher === who || c.subjects.some((x) => x.teacher === who)); if (!mine && S.role(who) === null) return S.view(who, learner) ? { ok: true } : { ok: false, why: "reader" };
+  return strict("school", mine ? "class_team" : S.role(who) === "head" ? "lead" : "other", what);
+};
+/** A name the rules refuse stays refused until a person at LynkOmni has looked (LynkCheck's name desk): "it is really mine" is a question for
+ *  them, never a way round. One of LynkOmni's own names is never asked about. */
+export function cdNames(desk: LookDesk, known: { name: string; business: string }[]): { ask(business: string, name: string, why: string, at: number): CwRes; after(business: string, name: string): "waiting" | "yours" | "no" } {
+  const id = (b: string, n: string): string => `chat:${b}:${n}`; return {
+    ask(business, name, why, at) { if (why !== "copies") return { ok: false, why }; const r = desk.tell(id(business, name), "name", "copies", at, "", business); return r ? { ok: false, why: r } : { ok: true, id: id(business, name) }; },
+    after(business, name) { const c = desk.cases.get(id(business, name)); if (!c || c.state !== "closed") return "waiting"; if (c.outcome !== "fine") return "no"; if (!known.some((k) => k.business === business && k.name === name)) known.push({ name, business }); return "yours"; } };
 }
