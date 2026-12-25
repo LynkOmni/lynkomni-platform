@@ -24,13 +24,16 @@ import type { SvLook, SvPlan } from "../../../ts/src/surveydesk.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { LiveVisits, vpAct, vpInput, vpKioskHtml } from "../../../ts/src/visitlive.js";
+import { AskHere, ahSample } from "../../../ts/src/askhere.js";
+import { menuOrder } from "../../../ts/src/navigation.js";
+import { ReadAloud, readAloudHtml, readAloudNote } from "../../../ts/src/readaloud.js";
 import { VisitEnd } from "../../../ts/src/visitend.js";
 import type { VeLook } from "../../../ts/src/visitend.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
 declare const DATA: Build & { people: { attend: Record<AtTier, AtPlan>; queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
-type Mode = "home" | "visitor" | "door" | "tickets" | "answer" | "near";
+type Mode = "home" | "visitor" | "door" | "tickets" | "answer" | "near" | "ask";
 const S: PanelState & { mode: Mode; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", mode: "home", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -65,12 +68,17 @@ function nearHtml(): string {
   const far = new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer", unitDisplay: "short", maximumFractionDigits: 1 }), list: [string, number, boolean | null][] = need === "clinic" ? [["A", 1.2, true], ["C", 1.9, null], ["B", 0.8, false]] : need === "pharmacy" ? [["A", 0.4, true], ["B", 1.6, false]] : [["A", 2.2, true]];
   return `<div class="khome knear"><div class="kneeds">${MF_NEEDS.map((k) => `<button type="button" class="kchoice" data-act="near:${k}" aria-pressed="${k === need}"><span><strong>${esc(needWord(k))}</strong></span></button>`).join("")}</div>${list.map(([n, km, open]) => `<div class="kfound"><strong>Sample ${n}</strong><span>${esc(`${far.format(km)} · ${t(open === null ? "mp_h_unknown" : open ? "mp_v_open" : "mp_v_closed")}`)}</span></div>`).join("")}</div>`;
 }
+/** The helper (ts/src/askhere.ts): only approved answers, always an assistant. The demo's answers are samples. */
+const HELP_PACK = ahSample(Object.fromEntries(Object.keys(DATA.i18n).map((l) => [l, (k: string): string => DATA.i18n[l]?.texts[k] ?? DATA.i18n["en"]?.texts[k] ?? k])));
+const ASK = new AskHere({ pack: () => HELP_PACK, lang: () => (DATA.i18n[S.lang] ? S.lang : "en"), note: (outcome, reason) => { LOG.emit("PlaceHelperAsked", { device_id: PH.att.deviceId, outcome, reason }); } });
+const ALOUD: ReadAloud = new ReadAloud(() => draw());
+const askHtml = (): string => ASK.html({ t, icon: (id) => icon(id), sample: true, tickets: true, aloud: (id) => readAloudHtml(t, esc, ALOUD, id) + readAloudNote(t, ALOUD, id), sort: (r) => menuOrder(r, W.htmlLang()) });
 /** One visit at a time (ts/src/visitend.ts): asks "Are you still there?", ends a forgotten visit, and shows the welcome when nobody is here. */
 let ownLang = "en";
 const finished = (): boolean => (S.mode === "tickets" && PH.q.kioskDone !== null) || (S.mode === "answer" && PH.s.kiosk.done) || (S.mode === "visitor" && VISIT.kiosk.step === "done") || (S.mode === "door" && PH.att.door.step === "done");
 const VE = new VisitEnd({ now: Date.now, place: () => (S.mode === "home" ? "start" : finished() ? "finished" : "visit"), busy: () => false, draw: () => draw(), end: () => { S.lang = ownLang; act("go:home"); panel(); } });
 const veLook = (): VeLook => ({ t, num: (n) => new Intl.NumberFormat(C.locale()).format(n), icon: (id) => icon(id), logo: brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark"), touch: DM.touch(), still: reducedMotion(),
-  cards: [["product-attend", "k_attend", "k_attend_sub"], ["ui-user", "vp_k_visitor", "vp_k_type"], ["product-queue", "k_ticket", "k_ticket_sub"], ["product-survey", "k_answer", "k_answer_sub"]].map(([i, a, b]) => ({ icon: i!, title: t(a!), text: t(b!) })) });
+  cards: [["product-attend", "k_attend", "k_attend_sub"], ["ui-user", "vp_k_visitor", "vp_k_type"], ["product-queue", "k_ticket", "k_ticket_sub"], ["product-survey", "k_answer", "k_answer_sub"], ["product-assist", "ah_title", "ah_sub"]].map(([i, a, b]) => ({ icon: i!, title: t(a!), text: t(b!) })) });
 /** The person's own language, for this visit only. */
 const langPick = (): string => `<label class="klang"><span>${esc(t("language"))}</span><select data-klang data-own="${esc(ownLang)}">${Object.keys(DATA.i18n).map((l) => `<option value="${esc(l)}" ${S.lang === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>`;
 function home(): string {
@@ -79,6 +87,7 @@ function home(): string {
     <button type="button" class="kchoice" data-act="go:visitor">${icon("ui-user")}<span><strong>${esc(t("vp_k_visitor"))}</strong><span>${esc(t("vp_k_type"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:tickets">${icon("product-queue")}<span><strong>${esc(t("k_ticket"))}</strong><span>${esc(t("k_ticket_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:answer">${icon("product-survey")}<span><strong>${esc(t("k_answer"))}</strong><span>${esc(t("k_answer_sub"))}</span></span></button>
+    <button type="button" class="kchoice" data-act="go:ask">${icon("product-assist")}<span><strong>${esc(t("ah_title"))}</strong><span>${esc(t("ah_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:near">${icon("product-map")}<span><strong>${esc(t("mp_h_near"))}</strong><span>${esc(MF_NEEDS.map((k) => needWord(k)).join(" · "))}</span></span></button></div>`;
 }
 const bar = (title: string, tt: T = t, attrs = ""): string => `<div class="kbar"${attrs}><button type="button" class="kback" data-act="go:home" aria-label="${esc(tt("k_home"))}">${icon("ui-arrow-left")}</button><h2>${esc(title)}</h2></div>`;
@@ -91,6 +100,7 @@ function screen(): string {
   if (S.mode === "visitor") return bar(t("vp_k_visitor")) + vpKioskHtml(VISIT, PH.att.people, { t, icon: (id) => icon(id), boss: false, day: (x) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", day: "numeric", month: "short" }).format(Date.parse(x)), time: (m) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", hour: "2-digit", minute: "2-digit" }).format(m * 60_000) });
   if (S.mode === "tickets") return bar(t("k_ticket")) + quKioskView(PH.q, quLook());
   if (S.mode === "answer") return bar(t("k_answer")) + svKioskView(PH.s, svLook());
+  if (S.mode === "ask") return bar(t("ah_title")) + askHtml();
   if (S.mode === "near") return bar(t("mp_h_near")) + nearHtml();
   return home();
 }
@@ -121,6 +131,7 @@ function drawScreen(): void {
 }
 function act(a: string): void {
   if (VE.act(a)) return;
+  if (a.startsWith("ra:")) { ALOUD.press(a.slice(3), ASK.spoken(), W.htmlLang()); return; } ALOUD.stop(); if (ASK.act(a)) { draw(); return; }
   if (vpAct(a, VISIT, { id: "", boss: false })) { draw(); return; }
   if (a.startsWith("at:")) PH.att.act(a, { online: S.online, partner: !S.realUser });
   else if (a.startsWith("qu:")) PH.q.act(a, { online: S.online, partner: !S.realUser, pairCode, redraw: draw });
@@ -129,8 +140,9 @@ function act(a: string): void {
   else if (a === "go:tickets") { S.mode = "tickets"; PH.q.kioskDone = null; PH.q.refused = ""; }
   else if (a === "go:visitor") { S.mode = "visitor"; visitSample(); VISIT.kiosk = LiveVisits.fresh(); }
   else if (a === "go:door") { S.mode = "door"; PH.att.doorReset(); }
+  else if (a === "go:ask") { S.mode = "ask"; ASK.clear(); }
   else if (a === "go:near") { S.mode = "near"; need = "clinic"; } else if (a.startsWith("near:")) need = a.slice(5) as MfNeed;
-  else if (a === "go:home") { S.mode = "home"; S.lang = ownLang; PH.att.doorReset(); PH.s.restartKiosk(); PH.q.kioskDone = null; PH.q.refused = ""; need = "clinic"; VISIT.kiosk = LiveVisits.fresh(); }
+  else if (a === "go:home") { S.mode = "home"; S.lang = ownLang; ASK.clear(); PH.att.doorReset(); PH.s.restartKiosk(); PH.q.kioskDone = null; PH.q.refused = ""; need = "clinic"; VISIT.kiosk = LiveVisits.fresh(); }
   draw();
 }
 function panel(): void {
@@ -139,7 +151,7 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
   const typePin = (pin: string): void => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin) PH.att.doorDigit(d); };
-  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "tickets", "ticket-taken", "answer", "answer-done", "near", "welcome-screen", "still-there"], (k) => {
+  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "tickets", "ticket-taken", "answer", "answer-done", "near", "ask", "ask-answer", "ask-which", "ask-person", "welcome-screen", "still-there"], (k) => {
     VE.state = "live"; if (k === "welcome-screen" || k === "still-there") { S.mode = k === "still-there" ? "tickets" : "home"; VE.show(k === "still-there" ? "ask" : "welcome"); draw(); return; }
     for (const m of PH.members) if (m.state === "in") m.state = "out";            // each state starts from an empty building
     PH.q.kioskDone = null;
@@ -149,6 +161,7 @@ function panel(): void {
     }
     if (k === "home") S.mode = "home";
     else if (k === "near") S.mode = "near";
+    else if (k.startsWith("ask")) { S.mode = "ask"; ASK.clear(); if (k === "ask-answer") ASK.act("ah:card:s2"); else if (k === "ask-person") ASK.act("ah:no"); else if (k === "ask-which") ASK.state = { on: "which", cards: ["s1", "s4"] }; }
     else if (k === "tickets") S.mode = "tickets";
     else if (k === "ticket-taken") { S.mode = "tickets"; act("qu:kiosk:SRV"); return; }
     else if (k === "answer") { S.mode = "answer"; PH.s.restartKiosk(); }
@@ -166,7 +179,7 @@ function main(): void {
   for (const k of ["pointerdown", "keydown"] as const) document.addEventListener(k, (e) => { if (!e.isTrusted || (e.target as HTMLElement).closest?.("#panel, #stateButtons")) return; if (VE.touch()) { WOKE = Date.now(); if (k === "keydown") { e.preventDefault(); e.stopImmediatePropagation(); } } }, true);
   document.addEventListener("click", (e) => { if (e.isTrusted && Date.now() - WOKE < 700 && (e.target as HTMLElement).closest("#screen")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else vpInput(el.dataset["in"] ?? "", el.value, VISIT); });
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else if (!ASK.input(el.dataset["in"] ?? "", el.value)) vpInput(el.dataset["in"] ?? "", el.value, VISIT); });
   $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["klang"] !== undefined) { S.lang = el.value; draw(); return; } if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
   $("#cam").addEventListener("click", () => { if (PH.door.out?.means === "face") act(PH.att.readers.face ? "at:readerok" : "at:readerbroken"); });
   $("#reader").addEventListener("click", () => { if (PH.door.out?.means === "finger") act(PH.att.readers.finger ? "at:readerok" : "at:readerbroken"); });
@@ -178,6 +191,7 @@ function main(): void {
   });
   document.addEventListener("keydown", (e) => {
     if (DEV.key(e)) return;
+    if (e.key === "Enter" && (e.target as HTMLElement).id === "ah-q") { act("ah:ask"); e.preventDefault(); return; }
     if ((e.target as HTMLElement).closest("input,select,textarea")) return;
     if (S.mode === "visitor" && VISIT.kiosk.step === "code" && (/^\d$/.test(e.key) || e.key === "Backspace")) { act(e.key === "Backspace" ? "vp:back" : `vp:d:${e.key}`); e.preventDefault(); return; }
     if (S.mode !== "door") return;

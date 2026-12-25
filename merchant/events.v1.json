@@ -1123,6 +1123,15 @@
     "version"
    ],
    "note": "A version of a business's own app went live, after it was tried and approved by someone who did not make it."
+  },
+  "PlaceHelperAsked": {
+   "written_by": "device",
+   "payload": [
+    "device_id",
+    "outcome",
+    "reason"
+   ],
+   "note": "Somebody asked the helper on a shared screen: answered, asked which, or sent to the staff, and why. Never what was asked."
   }
  }
 }

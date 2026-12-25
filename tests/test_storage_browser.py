@@ -68,6 +68,8 @@ class WhatPagesReallyKeep(unittest.TestCase):
         pg.click("#screen [data-act='ve:go']"); self.assertIn("Zenobia", find(), "still here: nothing is lost")
         pg.clock.run_for(95_000); self.assertTrue(pg.locator("#screen .khome").count()); self.assertNotIn("Zenobia", find()); self.assertEqual(pg.evaluate("() => document.querySelector('#screen').lang"), "en", "the language was for that visit only")
         pg.evaluate("() => document.querySelector('#screen [data-act=\"go:visitor\"]').click()"); self.assertNotIn("Zenobia", find())
+        pg.click("#screen .kback"); pg.evaluate("() => document.querySelector('#screen [data-act=\"go:ask\"]').click()"); pg.evaluate("() => { const i = document.querySelector('#screen #ah-q'); i.value = 'Zenobia asks'; i.dispatchEvent(new Event('input', { bubbles: true })); }"); self.assertIn("Zenobia", find())
+        pg.click("#screen .kback"); pg.evaluate("() => document.querySelector('#screen [data-act=\"go:ask\"]').click()"); self.assertNotIn("Zenobia", find(), "a question never waits for the next person")
         pg.click("#screen .kback"); pg.clock.run_for(47_000); self.assertTrue(pg.locator("#screen .ve-welcome").count(), "the welcome when nobody is here")
         pg.click("#screen .ve-start"); self.assertTrue(pg.locator("#screen .khome").count(), "the first touch only wakes the screen")
         pg.go_back(); self.assertNotIn("Zenobia", pg.content(), "going back never opens someone else's visit"); ctx.close()

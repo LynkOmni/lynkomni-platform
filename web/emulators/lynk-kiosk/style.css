@@ -39,3 +39,4 @@
 .kiosk[data-turn="sideways"] { inline-size: 660px; } .kiosk[data-turn="sideways"] .kscreen { block-size: 370px; }
 .knear { justify-content: flex-start; } .kneeds { display: grid; gap: 12px; inline-size: 100%; justify-items: center; } .knear .kchoice[aria-pressed="true"] { border-color: var(--brand-ink); background: var(--brand-subtle); }
 .kfound { inline-size: 100%; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 4px; border-block-end: 1px solid var(--border-subtle); text-align: start; }
+[dir="rtl"] .kback svg { transform: scaleX(-1); }
