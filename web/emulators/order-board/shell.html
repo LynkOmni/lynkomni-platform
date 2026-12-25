@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order board</title>
+<meta name="description" content="Interactive emulator of the LynkPOS order board: customers see which orders are being prepared and which are ready to collect, by number only, with a chime and a voice, with or without internet.">
+<style>/*@TOKENS@*/
+/*@STYLE@*/</style>
+</head>
+<body>
+<header class="pagehead">
+  <h1>Order board <span class="draft">Draft design</span></h1>
+  <p>Interactive emulator of the LynkPOS order board, on any TV with a browser, display board or monitor. It follows the till and the kitchen: the buttons beside it play them. Order numbers only, never a name, an item or a price. Real LynkOmni rules, sample orders. Not reviewed by a designer yet.</p>
+</header>
+<main class="stage">
+  <section class="rig" id="rig" aria-label="Order board" data-width="724">
+    <div class="fit"><div class="wall"><div class="tv"><div class="tvscreen light" id="screen"></div><div class="tvbar"><span class="tvspk" aria-hidden="true"></span><div class="mark" aria-hidden="true">/*@BODYMARK@*/</div><span class="tvspk" aria-hidden="true"></span></div></div>
+      <div class="tvpad" id="pad"></div></div><div class="fake-till" id="till"></div></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Emulator controls"></aside>
+</main>
+<script>/*@SCRIPT@*/</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "id",
+ "native": "Bahasa Indonesia",
+ "source_sha256": "cccf1371a5858fe98de46a0286354be553e0bdbc83a0607e33714cfb65b1de15",
+ "texts": {
+  "obd_second": "Bahasa kedua untuk suara",
+  "obd_sound": "Suara",
+  "title": "Papan pesanan"
+ }
+}

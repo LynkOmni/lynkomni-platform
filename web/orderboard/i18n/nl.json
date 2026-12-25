@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Opnieuw oproepen",
+  "ob_cancel": "Bestelling annuleren",
+  "ob_collected": "Opgehaald",
+  "ob_look": "Uw nummer staat op uw bon",
+  "ob_mark_ready": "Klaar",
+  "ob_missed": "Vraag het aan de balie",
+  "ob_new": "Nieuwe bestelling",
+  "ob_not_ready": "Nog niet klaar",
+  "ob_page": "{n} van {total}",
+  "ob_prep_none": "Er wachten geen bestellingen",
+  "ob_preparing": "Wordt bereid",
+  "ob_ready": "Klaar om af te halen",
+  "ob_ready_none": "Nog niets klaar",
+  "ob_say": "Bestelling {n} is klaar. U kunt die ophalen.",
+  "ob_stale": "Dit scherm is niet bijgewerkt. Vraag het aan de balie.",
+  "ob_undo": "Ongedaan maken",
+  "ob_wait": "Ongeveer {n} min"
+ }
+}

@@ -36,6 +36,7 @@
         "stock-scanner",
         "lynk-kiosk",
         "lynk-dscreen",
+        "order-board",
         "lynk-cdisplay",
         "files-signing",
         "motion-driver-phone",
@@ -115,9 +116,10 @@
     },
     {
       "id": "queue_calling",
-      "what": "The chime and spoken call on the LynkQueue calling screen",
+      "what": "The chime and spoken call on the LynkQueue calling screen and the order board",
       "emulators": [
-        "lynk-dscreen"
+        "lynk-dscreen",
+        "order-board"
       ],
       "switch": "The screen's sound switch (off until switched on) and Device settings",
       "controls": "manager",

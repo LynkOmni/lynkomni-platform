@@ -30,7 +30,7 @@ CONTROLS = {
     "touch or buttons": '[data-ctl="version"], [data-ctl="version-only"], .vonly',
     "hardware": '[data-ctl="hardware"], [data-ctl="hardware-none"]',
 }
-TURNS = ["customer-display", "kitchen-screen", "lynk-cdisplay", "lynk-dscreen", "lynk-kiosk", "files-signing", "guard-gate-post", "motion-map", "sentry-control-room", "motion-dispatch-desk"]
+TURNS = ["customer-display", "kitchen-screen", "lynk-cdisplay", "lynk-dscreen", "order-board", "lynk-kiosk", "files-signing", "guard-gate-post", "motion-map", "sentry-control-room", "motion-dispatch-desk"]
 
 
 def open_page(b, name, width=1280):
@@ -142,7 +142,7 @@ class Panels(unittest.TestCase):
     def test_the_two_displays_take_taps_in_touch_mode(self):
         with sync_playwright() as p:
             b = p.chromium.launch()
-            for name in ("lynk-dscreen", "lynk-cdisplay"):
+            for name in ("lynk-dscreen", "order-board", "lynk-cdisplay"):
                 with self.subTest(page=name):
                     pg, errors = open_page(b, name)
                     values = pg.eval_on_selector('select[data-ctl="version"]', "s => [...s.options].map((o) => o.value)")

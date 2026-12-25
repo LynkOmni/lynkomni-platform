@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Rop opp igjen",
+  "ob_cancel": "Avbestill",
+  "ob_collected": "Hentet",
+  "ob_look": "Nummeret ditt står på kvitteringen",
+  "ob_mark_ready": "Klar",
+  "ob_missed": "Spør i disken",
+  "ob_new": "Ny bestilling",
+  "ob_not_ready": "Ikke klar ennå",
+  "ob_page": "{n} av {total}",
+  "ob_prep_none": "Ingen bestillinger venter",
+  "ob_preparing": "Klargjøres",
+  "ob_ready": "Klar til henting",
+  "ob_ready_none": "Ingenting er klart ennå",
+  "ob_say": "Bestilling {n} er klar. Du kan hente den nå.",
+  "ob_stale": "Skjermen er ikke oppdatert. Spør i disken.",
+  "ob_undo": "Angre",
+  "ob_wait": "Omtrent {n} min"
+ }
+}

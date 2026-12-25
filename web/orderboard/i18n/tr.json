@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Yeniden çağır",
+  "ob_cancel": "Siparişi iptal et",
+  "ob_collected": "Teslim alındı",
+  "ob_look": "Numaranız fişinizde yazıyor",
+  "ob_mark_ready": "Hazır",
+  "ob_missed": "Lütfen tezgâha sorun",
+  "ob_new": "Yeni sipariş",
+  "ob_not_ready": "Henüz hazır değil",
+  "ob_page": "{n} / {total}",
+  "ob_prep_none": "Bekleyen sipariş yok",
+  "ob_preparing": "Hazırlanıyor",
+  "ob_ready": "Teslim almaya hazır",
+  "ob_ready_none": "Henüz hazır olan yok",
+  "ob_say": "{n} numaralı sipariş hazır. Lütfen alın.",
+  "ob_stale": "Bu ekran güncel değil. Lütfen tezgâha sorun.",
+  "ob_undo": "Geri al",
+  "ob_wait": "Yaklaşık {n} dk"
+ }
+}
