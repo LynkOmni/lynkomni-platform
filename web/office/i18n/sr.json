@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "Додато конта: {n}.",
   "acl_accounts_how": "Додајте колико год конта вам треба: унесите свако у ред, додајте редове или их налепите из табеле.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Са датумом истека",
   "wh_write_off_rule": "Отпис чека менаџера или власника, никад особу која га тражи.",
   "wh_write_offs": "Отписи",
-  "wh_yes": "Да"
+  "wh_yes": "Да",
+  "of_page_st_fair": "Људи и планета",
+  "sc_st_held": "Задржана"
  }
 }

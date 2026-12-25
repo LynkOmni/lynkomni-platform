@@ -47,6 +47,15 @@ def problems(r):
     for words in ("nothing of any other supplier", "never another supplier's name or price", "refusals included", "Screening is never sent by the supplier"):
         if words not in po.get("rule", ""):
             out.append(f"the supplier portal's rule says: {words}")
+    fa = r.get("fair", {})
+    qs = fa.get("questions", [])
+    if len({q["id"] for q in qs}) != len(qs) or {q["part"] for q in qs} != set(fa.get("parts", [])) or not all(1 <= q["weight"] <= 5 for q in qs):
+        out.append("the fair business questions are named once, cover every part and weigh 1 to 5")
+    if {q["id"] for q in qs if q["stop"]} < {"child_labour", "forced_labour", "bribery"} or not 0 <= fa.get("claimed_bp", -1) < 10000 or not 1 <= fa.get("valid_months", 0) <= 36:
+        out.append("children at work, forced work and bribery stop a supplier; an unseen answer counts for less; answers last 1 to 36 months")
+    for words in ("never an accusation", "never gives a supplier a certificate", "sees only its own answers"):
+        if words not in fa.get("rule", ""):
+            out.append(f"the fair business rule says: {words}")
     ac = r.get("supplier_account", {})
     cat, inv, auc = ac.get("catalogue", {}), ac.get("invoice", {}), ac.get("auction", {})
     if cat.get("columns", [])[:4] != ["item", "name", "unit", "price"] or not 1 <= cat.get("max_rows", 0) <= 100000:

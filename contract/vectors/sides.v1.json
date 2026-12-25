@@ -955,6 +955,14 @@
    "side": "external"
   },
   {
+   "address": "/external/gate/desk",
+   "side": "external"
+  },
+  {
+   "address": "/external/cctv/monitoring",
+   "side": "external"
+  },
+  {
    "address": "/business/emulators",
    "side": "internal"
   },
@@ -1352,6 +1360,22 @@
   },
   {
    "address": "/gate/booth",
+   "side": "internal"
+  },
+  {
+   "address": "/gate/control",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/control",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/recorder",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/camera",
    "side": "internal"
   },
   {
@@ -2553,6 +2577,14 @@
    "kind": "storefront_only"
   },
   {
+   "path": "/external/gate/desk",
+   "kind": "storefront_only"
+  },
+  {
+   "path": "/external/cctv/monitoring",
+   "kind": "storefront_only"
+  },
+  {
    "path": "/business/emulators",
    "kind": "mirrored"
   },
@@ -2950,6 +2982,22 @@
   },
   {
    "path": "/gate/booth",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/gate/control",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/control",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/recorder",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/camera",
    "kind": "workspace_only"
   },
   {

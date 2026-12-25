@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Inosuku lokuphelelwa",
   "wh_write_off_rule": "Ukususa isitoko kulinda umphathi noma umnikazi, hhayi lowo ocelayo.",
   "wh_write_offs": "Isitoko esisusiwe",
-  "wh_yes": "Yebo"
+  "wh_yes": "Yebo",
+  "of_page_st_fair": "Abantu neplanethi",
+  "sc_st_held": "Kubanjiwe"
  }
 }

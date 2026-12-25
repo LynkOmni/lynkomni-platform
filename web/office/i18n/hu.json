@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Lejárati dátummal",
   "wh_write_off_rule": "A leírás vezetőre vagy a tulajdonosra vár, soha nem a kérőre.",
   "wh_write_offs": "Leírások",
-  "wh_yes": "Igen"
+  "wh_yes": "Igen",
+  "of_page_st_fair": "Emberek és bolygó",
+  "sc_st_held": "Visszatartva"
  }
 }

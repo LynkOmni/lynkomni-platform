@@ -33,7 +33,7 @@ def uses_shell(emulator):
 
 # Word folders a page carries when it uses the module anywhere, even through another shared part (the footer and the
 # shell use ts/src/names.ts): every Lynk name a page shows must carry its plain word (catalog/names.v1.json).
-DEEP_WORDS = (("screenshow", os.path.join("web", "screenshow")), ("orderboard", os.path.join("web", "orderboard")), ("errorbox", os.path.join("web", "fields")), ("alertcard", os.path.join("web", "alerts")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("passview", os.path.join("web", "passes")), ("workapps", os.path.join("web", "permissions")), ("workapps", os.path.join("web", "waysin")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("adpagesview", os.path.join("web", "advert")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")), ("savedposts", os.path.join("web", "blog")), ("marketview", os.path.join("web", "market")), ("mapview", os.path.join("web", "map")), ("mapphone", os.path.join("web", "map")), ("bookhouse", os.path.join("web", "bookhouse")), ("bookhouse", os.path.join("web", "office")), ("bookcust", os.path.join("web", "bookcust")), ("bookcust", os.path.join("web", "office")), ("docsview", os.path.join("web", "devdocs")), ("hwview", os.path.join("web", "hardware")), ("gateview", os.path.join("web", "gate")), ("gatepass", os.path.join("web", "gate")), ("gatephone", os.path.join("web", "gate")), ("xcphone", os.path.join("web", "exchange")), ("exchangephone", os.path.join("web", "exchange")), ("xcboard", os.path.join("web", "exchange")))
+DEEP_WORDS = (("screenshow", os.path.join("web", "screenshow")), ("orderboard", os.path.join("web", "orderboard")), ("errorbox", os.path.join("web", "fields")), ("alertcard", os.path.join("web", "alerts")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("passview", os.path.join("web", "passes")), ("workapps", os.path.join("web", "permissions")), ("workapps", os.path.join("web", "waysin")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("adpagesview", os.path.join("web", "advert")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")), ("savedposts", os.path.join("web", "blog")), ("marketview", os.path.join("web", "market")), ("mapview", os.path.join("web", "map")), ("mapphone", os.path.join("web", "map")), ("bookhouse", os.path.join("web", "bookhouse")), ("bookhouse", os.path.join("web", "office")), ("bookcust", os.path.join("web", "bookcust")), ("bookcust", os.path.join("web", "office")), ("docsview", os.path.join("web", "devdocs")), ("hwview", os.path.join("web", "hardware")), ("gateview", os.path.join("web", "gate")), ("camview", os.path.join("web", "cctv")), ("camview", os.path.join("web", "gate")), ("cambasic", os.path.join("web", "cctv")), ("cambasic", os.path.join("web", "gate")), ("gatepass", os.path.join("web", "gate")), ("gatephone", os.path.join("web", "gate")), ("xcphone", os.path.join("web", "exchange")), ("exchangephone", os.path.join("web", "exchange")), ("xcboard", os.path.join("web", "exchange")))
 
 
 def imported_modules(emulator):
@@ -97,14 +97,11 @@ def with_late(src, path):
     """A page's code with the parts it takes from its later half read as imports: the page reaches them through ts/src/later.ts, so
     app.ts names only their types (late<typeof X>("X")), yet every word they show travels with the page (web/build.mjs LATER_ROOTS)."""
     import re
-    if not path.endswith("app.ts"): if not path.endswith("app.ts"):
+    if not path.endswith("app.ts"):
         return src
     later = set(re.findall(r'\blate<[^()"]*>\("(\w+)"\)', src))
-    return src
-    src = re.sub(r'^import type (?=\{([^}]*)\}|[^;]*/docs(?:live|view)\.js";)',
-                  lambda ", src, flags=re.M)
-    run = set(re.findall(r'late<typeof (\w+)>\("', src))   # the names the page runs from its later part
-    return re.sub(r"^import type (?=\{([^}]*)\})", lambda m: "import " if run & set(re.findall(r"\w+", m.group(1));', src[m.end():]) else m.group(0), m[0], src, flags=re.M), flags=re.M)
+    return re.sub(r'^import type (?=\{([^}]*)\}|[^;]*/docs(?:live|view)\.js";)',
+                  lambda m: "import " if m[1] is None or later & set(re.findall(r"\w+", m[1])) or re.match(r'[^;]*/docs(?:live|view)\.js";', src[m.end():]) else m[0], src, flags=re.M)
 
 
 def part_words_left_out(emulator):
@@ -308,7 +305,7 @@ def language_packs(emulator):
         if folder.endswith("market"):   # LynkMarket's words: the shop page carries the buyer's, the seller's desk (ts/src/marketdesk.ts) its own and the ones it borrows
             keep = market_words(emulator, shared.get("en", {}).get("texts", {}))
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
-        if folder.endswith(os.path.join("web", "gate")):   # each LynkGate screen carries only the words it can show
+        if folder.endswith((os.path.join("web", "gate"), os.path.join("web", "cctv"))):   # each LynkGate and LynkCCTV screen carries only the words it can show
             keep = imported_literals(emulator) | {"role_guard"}
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder.endswith(os.path.join("web", "exchange")):   # a person's phone and the business's pages each carry only their own words

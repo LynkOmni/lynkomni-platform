@@ -14936,6 +14936,28 @@
   },
   {
    "host": "app.lynkomni.com",
+   "path": "/external/gate/desk",
+   "trail": [
+    "/external",
+    "/external/gate",
+    "/external/gate/desk"
+   ],
+   "up": "/external/gate",
+   "siblings": []
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/cctv/monitoring",
+   "trail": [
+    "/external",
+    "/external/cctv",
+    "/external/cctv/monitoring"
+   ],
+   "up": "/external/cctv",
+   "siblings": []
+  },
+  {
+   "host": "app.lynkomni.com",
    "path": "/business/emulators",
    "trail": [
     "/",
@@ -18614,8 +18636,66 @@
    ],
    "up": "/gate",
    "siblings": [
+    "/gate/control",
     "/gate/guard",
     "/gate/kiosk"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/gate/control",
+   "trail": [
+    "/",
+    "/gate",
+    "/gate/control"
+   ],
+   "up": "/gate",
+   "siblings": [
+    "/gate/booth",
+    "/gate/guard",
+    "/gate/kiosk"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/cctv/control",
+   "trail": [
+    "/",
+    "/cctv",
+    "/cctv/control"
+   ],
+   "up": "/cctv",
+   "siblings": [
+    "/cctv/recorder",
+    "/cctv/camera"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/cctv/recorder",
+   "trail": [
+    "/",
+    "/cctv",
+    "/cctv/recorder"
+   ],
+   "up": "/cctv",
+   "siblings": [
+    "/cctv/control",
+    "/cctv/camera"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/cctv/camera",
+   "trail": [
+    "/",
+    "/cctv",
+    "/cctv/camera"
+   ],
+   "up": "/cctv",
+   "siblings": [
+    "/cctv/control",
+    "/cctv/recorder"
    ]
   },
   {
@@ -18629,6 +18709,7 @@
    "up": "/gate",
    "siblings": [
     "/gate/booth",
+    "/gate/control",
     "/gate/kiosk"
    ]
   },
@@ -19341,6 +19422,7 @@
    "up": "/gate",
    "siblings": [
     "/gate/booth",
+    "/gate/control",
     "/gate/guard"
    ]
   },

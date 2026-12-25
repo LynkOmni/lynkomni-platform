@@ -26,6 +26,12 @@ DEVICES = {
     "motion-bridge": ("1357", "pin:{}"),
     "guard-gate-post": ("1357", "pin:{}"),
     "gate-desk": ("2580", "pin:{}"),
+    "gate-control": ("2580", "pin:{}"),
+    "cctv-room": ("2580", "pin:{}"),
+    "cctv-phone": ("2580", "pin:{}"),
+    "cctv-monitor": ("1357", "pin:{}"),
+    "cctv-recorder": ("4719", "pin:{}"),
+    "cctv-camera": ("2580", "pin:{}"),
     "gate-lane-booth": ("1357", "pin:{}"),
     "gate-guard": ("1357", "pin:{}"),
     "guard-patrol-phone": ("1357", "pin:{}"),
@@ -52,7 +58,7 @@ DEVICES = {
 # Buttons that only lock, pick a person or ask for the duress PIN; a manager's approval pad is its own screen.
 NOT_A_SCREEN = {"locked", "lock_screen", "pick_staff", "duress", "approve_second", "locked_emergency"}
 # On the kitchen screen's Free plan the orders print on paper and nobody uses the screen, so there is nothing to sign in to.
-NO_SCREEN_IN_USE = {("kitchen-screen", "printed")}
+NO_SCREEN_IN_USE = {("kitchen-screen", "printed"), ("cctv-camera", "filming_locked"), ("cctv-camera", "dark_screen")}   # the phone camera locks itself, or goes dark, while it films
 PAD = '[data-act^="pin:"], [data-act="d1"]'
 
 
@@ -84,7 +90,7 @@ class PanelNeverSkipsThePin(unittest.TestCase):
             b.close()
 
 
-LOCKS = {"stock-scanner": "lock_screen", "rider-phone": "lock_screen", "motion-driver-phone": "lock_screen", "trace-rider-phone": "lock_screen", "motion-drone-pilot": "lock_screen", "motion-crew-phone": "lock_screen", "school-staff-phone": "lock_screen", "property-care-phone": "lock_screen", "motion-bridge": "lock_screen", "guard-gate-post": "lock_screen", "gate-desk": "lock_screen", "gate-lane-booth": "lock_screen", "gate-guard": "lock_screen", "guard-patrol-phone": "lock_screen", "booking-front-desk": "lock_screen", "booking-ticket-checker": "lock_screen", "health-clinic": "lock_screen", "health-pharmacy": "lock_screen", "health-cover": "lock_screen", "health-supply": "lock_screen", "health-ward": "lock_screen", "health-community": "lock_screen", "health-laboratory": "lock_screen", "motion-map": "lock_screen", "motion-tracker-phone": "lock_screen", "sentry-control-room": "lock_screen", "motion-dispatch-desk": "lock_screen", "motion-hangar": "lock_screen", "motion-flight-ops": "lock_screen", "motion-cockpit": "lock_screen", "motion-shore-office": "lock_screen", "kitchen-screen": "lock_screen", "bet-counter": "lock_screen", "counter-tablet": "locked"}
+LOCKS = {"stock-scanner": "lock_screen", "rider-phone": "lock_screen", "cctv-phone": "lock_screen", "cctv-monitor": "lock_screen", "cctv-recorder": "lock_screen", "cctv-camera": "lock_screen", "motion-driver-phone": "lock_screen", "trace-rider-phone": "lock_screen", "motion-drone-pilot": "lock_screen", "motion-crew-phone": "lock_screen", "school-staff-phone": "lock_screen", "property-care-phone": "lock_screen", "motion-bridge": "lock_screen", "guard-gate-post": "lock_screen", "gate-desk": "lock_screen", "gate-control": "lock_screen", "cctv-room": "lock_screen", "gate-lane-booth": "lock_screen", "gate-guard": "lock_screen", "guard-patrol-phone": "lock_screen", "booking-front-desk": "lock_screen", "booking-ticket-checker": "lock_screen", "health-clinic": "lock_screen", "health-pharmacy": "lock_screen", "health-cover": "lock_screen", "health-supply": "lock_screen", "health-ward": "lock_screen", "health-community": "lock_screen", "health-laboratory": "lock_screen", "motion-map": "lock_screen", "motion-tracker-phone": "lock_screen", "sentry-control-room": "lock_screen", "motion-dispatch-desk": "lock_screen", "motion-hangar": "lock_screen", "motion-flight-ops": "lock_screen", "motion-cockpit": "lock_screen", "motion-shore-office": "lock_screen", "kitchen-screen": "lock_screen", "bet-counter": "lock_screen", "counter-tablet": "locked"}
 DOTS = ".pinpad .pdot, .lock .dots i"
 LANG = '#cLang, select[data-ctl="lang"]'
 KEYS_FIT = """() => { const k = document.querySelector('.pinpad .pkeys') || document.querySelector('.lock .soft');

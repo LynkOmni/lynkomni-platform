@@ -807,7 +807,9 @@
    "what": "A gate was forced",
    "word": "urgent",
    "private": false,
-   "shown_in": [],
+   "shown_in": [
+    "gate-control"
+   ],
    "section": "9",
    "session": "M5"
   },
@@ -817,7 +819,9 @@
    "what": "A gate does not open or close",
    "word": "please_check",
    "private": false,
-   "shown_in": [],
+   "shown_in": [
+    "gate-control"
+   ],
    "section": "9",
    "session": "M5"
   },
@@ -1203,7 +1207,8 @@
    "word": "urgent",
    "private": false,
    "shown_in": [
-    "gate-lane-booth"
+    "gate-lane-booth",
+    "gate-control"
    ],
    "section": "9",
    "session": "M5"
@@ -1216,7 +1221,8 @@
    "private": false,
    "shown_in": [
     "gate-lane-booth",
-    "gate-guard"
+    "gate-guard",
+    "gate-control"
    ],
    "section": "9",
    "session": "M5"
@@ -1229,6 +1235,86 @@
    "private": false,
    "shown_in": [
     "gate-guard"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "gate_help",
+   "service": "lynkgate",
+   "what": "A driver asks for help at a lane or a kiosk",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "gate-control"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "gate_quiet",
+   "service": "lynkgate",
+   "what": "A lane's reader or barrier gives no sign",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "gate-control"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "camera_danger",
+   "service": "lynkcctv",
+   "what": "Somebody pressed the panic button, or smoke is in the picture",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "cctv-room",
+    "cctv-phone",
+    "cctv-wall",
+    "cctv-monitor"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "camera_silent",
+   "service": "lynkcctv",
+   "what": "Somebody typed the duress PIN: told to everybody else, never on the site it came from",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "cctv-room",
+    "cctv-phone"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "camera_look",
+   "service": "lynkcctv",
+   "what": "A camera saw something somebody has to look at: a person where nobody should be, a crowd, a fall, a covered camera",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "cctv-room",
+    "cctv-phone",
+    "cctv-wall",
+    "cctv-monitor"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "camera_care",
+   "service": "lynkcctv",
+   "what": "A camera gives no picture",
+   "word": "take_care",
+   "private": false,
+   "shown_in": [
+    "cctv-room",
+    "cctv-phone"
    ],
    "section": "9",
    "session": "M5"

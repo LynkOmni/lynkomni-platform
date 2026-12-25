@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Dengan tanggal kedaluwarsa",
   "wh_write_off_rule": "Penghapusan menunggu manajer atau pemilik, tidak pernah peminta.",
   "wh_write_offs": "Penghapusan",
-  "wh_yes": "Ya"
+  "wh_yes": "Ya",
+  "of_page_st_fair": "Manusia dan bumi",
+  "sc_st_held": "Ditahan"
  }
 }

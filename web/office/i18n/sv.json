@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Med utgångsdatum",
   "wh_write_off_rule": "En avskrivning väntar på en chef eller ägaren, aldrig den som frågar.",
   "wh_write_offs": "Avskrivningar av varor",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "of_page_st_fair": "Människor och miljö",
+  "sc_st_held": "Spärrat"
  }
 }

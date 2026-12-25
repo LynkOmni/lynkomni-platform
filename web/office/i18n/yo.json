@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ẹ ṣàfikún iye àkáǹtì tí ẹ nílò: ẹ tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Pẹ̀lú ọjọ́ ìparí",
   "wh_write_off_rule": "Yíyọ ọjà kúrò ń dúró de alákòóso tàbí ẹni tó ni, kì í ṣe ẹni tó béèrè.",
   "wh_write_offs": "Ọjà tí a yọ kúrò",
-  "wh_yes": "Bẹ́ẹ̀ni"
+  "wh_yes": "Bẹ́ẹ̀ni",
+  "of_page_st_fair": "Ènìyàn àti ayé",
+  "sc_st_held": "Ó wà ní ìdádúró"
  }
 }

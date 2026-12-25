@@ -689,10 +689,9 @@
     {
      "id": "sustainability",
      "leader": "Sustainability ratings and standard questionnaires (human rights) on the profile",
-     "lynkomni": "Not built",
-     "built": false,
-     "where": "section 9",
-     "build_in": "9"
+     "lynkomni": "The same 13 questions about people, planet and honesty for every supplier, in its own language; a yes counts in full only once its evidence was checked; a no about children, forced work or bribery stops new orders until the owner goes on with a plan; a rating from outside is kept with its proof and never mixed into the figures",
+     "built": true,
+     "where": "fairlive.ts; fairview.ts st_fair; fairpage.ts on the supplier's own page"
     },
     {
      "id": "auctions",
@@ -723,7 +722,8 @@
     "STK-11",
     "STK-12",
     "STK-13",
-    "STK-14"
+    "STK-14",
+    "STK-15"
    ],
    "status": "building",
    "compared": "2026-12-16",
@@ -3721,18 +3721,105 @@
      "id": "camera_care",
      "leader": "Camera password and firmware management",
      "lynkomni": "Passwords and software of cameras changed from LynkCCTV through the on-site box; the problem is listed today",
-     "built": false,
-     "build_in": "9"
+     "built": true
     },
     {
      "id": "camera_drivers",
      "leader": "Thousands of supported camera models",
-     "lynkomni": "Open standards first, through LynkDriver's camera kinds and the on-site box",
+     "lynkomni": "Open standards first, through LynkDriver's camera kinds and the on-site recorder, by finding a camera or by typing its address; cameras that give only their video are shown and recorded too. Proven on simulated cameras; the list of real models grows with real sites",
+     "built": true
+    },
+    {
+     "id": "eyes",
+     "leader": "Built-in video analytics",
+     "lynkomni": "Own picture recognition on the site's own computer (people, vehicles, animals, bags, smoke), offline, only with openly licensed models listed in a register",
      "built": false,
      "build_in": "9"
+    },
+    {
+     "id": "measured_accuracy",
+     "leader": "Accuracy stated by each maker",
+     "lynkomni": "Accuracy measured on a fixed test set by day, night and weather, the weakest group shown; an alert kind stays off until it passes its bar",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "own_word_alerts",
+     "leader": "Rules set up by an installer, and alerts described in words",
+     "lynkomni": "Alerts in the owner's own words and alerts that join two or more things, tried on last week's video before they are switched on",
+     "built": true,
+     "where": "ts/src/camownlive.ts, ts/src/camcasedesk.ts (CTV-24)"
+    },
+    {
+     "id": "learns_site",
+     "leader": "Tuning by an installer",
+     "lynkomni": "One tap on Wrong alarm teaches that site only",
+     "built": true,
+     "where": "ts/src/camalarmlive.ts (CTV-25)"
+    },
+    {
+     "id": "search_words",
+     "leader": "Search with and, or, not, and by picture",
+     "lynkomni": "The same in every interface language, always 'looks like', never 'is'",
+     "built": true,
+     "where": "ts/src/camask.ts, ts/src/camlooks.ts, core/looks.py (CTV-26)"
+    },
+    {
+     "id": "live_journey",
+     "leader": "Following a person or a vehicle across cameras",
+     "lynkomni": "New sightings join one timeline by themselves with doors, gates and till sales, never by face",
+     "built": true,
+     "where": "ts/src/camcaselive.ts (CTV-27)"
+    },
+    {
+     "id": "case_desk",
+     "leader": "Case management and shared evidence",
+     "lynkomni": "Search, clips, notes and the evidence pack in one case, with a drafted story whose every sentence opens its clip and that a person signs",
+     "built": true,
+     "where": "ts/src/camcaselive.ts, ts/src/camcasedesk.ts (CTV-28, CTV-29)"
+    },
+    {
+     "id": "signed_video",
+     "leader": "Video signed from the camera to the export",
+     "lynkomni": "The camera's own signature checked and kept beside LynkCCTV's seal, with content credentials on exports",
+     "built": true
+    },
+    {
+     "id": "moving_in",
+     "leader": "Migration tools from other systems",
+     "lynkomni": "Camera lists, places, users and rights come over with a check report",
+     "built": true,
+     "where": "ts/src/cammove.ts (CTV-31)"
+    },
+    {
+     "id": "site_keys",
+     "leader": "Encryption with keys the customer may hold",
+     "lynkomni": "Video locked before it leaves the site with keys only the site holds, and a recovery key for the owner",
+     "built": true,
+     "where": "core/camera_keys.py, services/camera_cloud.py, ts/src/camcode.ts"
+    },
+    {
+     "id": "blur_first",
+     "leader": "People blurred until a permitted person lifts it",
+     "lynkomni": "The same for each camera, with a reason that is written down",
+     "built": true,
+     "where": "ts/src/camlive.ts, ts/src/camdesk.ts"
+    },
+    {
+     "id": "spoken_warning",
+     "leader": "Spoken warnings through the camera",
+     "lynkomni": "In the local language, by the owner's rule, only in closed hours, never an accusation",
+     "built": true
+    },
+    {
+     "id": "ai_door",
+     "leader": "An open door for a customer's own AI tools",
+     "lynkomni": "A read-only door for the AI tools a business already uses, with its consent, by camera group, written down and switched off in one tap",
+     "built": false,
+     "build_in": "11"
     }
    ],
-   "tasks_target": 20,
+   "tasks_target": 40,
    "johnny_tasks": [
     "CTV-01",
     "CTV-02",
@@ -3753,7 +3840,23 @@
     "CTV-17",
     "CTV-18",
     "CTV-19",
-    "CTV-20"
+    "CTV-20",
+    "CTV-23",
+    "CTV-24",
+    "CTV-25",
+    "CTV-26",
+    "CTV-27",
+    "CTV-28",
+    "CTV-29",
+    "CTV-30",
+    "CTV-31",
+    "CTV-32",
+    "CTV-33",
+    "CTV-34",
+    "CTV-35",
+    "CTV-36",
+    "CTV-37",
+    "CTV-39"
    ],
    "status": "building",
    "compared": "2026-12-25"
@@ -3873,8 +3976,8 @@
      "id": "screens",
      "leader": "Lane, booth, kiosk, sign, control room and customer screens",
      "lynkomni": "The eight LynkGate screens on the devices that fit them, in every language, online and offline",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "web/emulators/gate-lane-booth, gate-guard, gate-kiosk, gate-sign, gate-pass, gate-desk, gate-control; core/channels.py gate_* on a basic phone"
     },
     {
      "id": "cloud",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añada todas las cuentas que necesite: escriba una por fila, añada filas o péguelas desde una hoja de cálculo.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Con fecha de caducidad",
   "wh_write_off_rule": "Una baja espera a un responsable o al propietario, nunca a quien la pide.",
   "wh_write_offs": "Bajas",
-  "wh_yes": "Sí"
+  "wh_yes": "Sí",
+  "of_page_st_fair": "Personas y planeta",
+  "sc_st_held": "Bloqueado"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Có hạn sử dụng",
   "wh_write_off_rule": "Hủy hàng chờ quản lý hoặc chủ sở hữu, không bao giờ là người đề nghị.",
   "wh_write_offs": "Hủy hàng",
-  "wh_yes": "Có"
+  "wh_yes": "Có",
+  "of_page_st_fair": "Con người và hành tinh",
+  "sc_st_held": "Đang bị giữ"
  }
 }

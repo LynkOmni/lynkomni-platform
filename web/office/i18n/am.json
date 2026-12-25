@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "የማብቂያ ቀን ያለው",
   "wh_write_off_rule": "ስረዛ ሥራ አስኪያጅን ወይም ባለቤቱን ይጠብቃል፣ ጠያቂውን ፈጽሞ አይደለም።",
   "wh_write_offs": "ስረዛዎች",
-  "wh_yes": "አዎ"
+  "wh_yes": "አዎ",
+  "of_page_st_fair": "ሰዎች እና ምድር",
+  "sc_st_held": "ታግዷል"
  }
 }

@@ -338,14 +338,14 @@
   "gate-lane-booth": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 2000,
-   "file_kb_reason": "Raised from 1970 to 2000 KB on 25 December 2026 (LynkGate in the cloud, section 9): the names of six more things that can be followed and their messages, in every language; first-screen and tap budgets are unchanged. Raised from 1950 to 1970 KB on 25 December 2026 (sections 9 and 10, lane M5): LynkGate's kiosk, sign and desk, LynkExchange's phone page and their names in the lists every page carries; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 24 December 2026 (build section 9, lane M5): the LynkGate lane booth is a staff device with the same shared parts and words in all 51 language packs as the LynkGuard gate post, plus LynkGate's engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2015,
+   "file_kb_reason": "Raised from 2000 to 2015 KB on 25 December 2026 (LynkCCTV, lane M5): the one alert part's wall view and LynkCCTV's words the shared parts carry, in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 1970 to 2000 KB on 25 December 2026 (LynkGate in the cloud, section 9): the names of six more things that can be followed and their messages, in every language; first-screen and tap budgets are unchanged. Raised from 1950 to 1970 KB on 25 December 2026 (sections 9 and 10, lane M5): LynkGate's kiosk, sign and desk, LynkExchange's phone page and their names in the lists every page carries; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 24 December 2026 (build section 9, lane M5): the LynkGate lane booth is a staff device with the same shared parts and words in all 51 language packs as the LynkGuard gate post, plus LynkGate's engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "gate-guard": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 1990,
-   "file_kb_reason": "Raised from 1950 to 1970 KB on 25 December 2026 (train 14, v0.434.0 to v0.446.0): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 24 December 2026 (build section 9, lane M5): the LynkGate guard phone is a staff device with the same shared parts and words in all 51 language packs as the LynkGuard gate post, plus LynkGate's engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2000,
+   "file_kb_reason": "Raised from 1990 to 2000 KB on 25 December 2026 (LynkGate's control room): the words of the control room in every language and its page; first-screen and tap budgets are unchanged. Raised from 1950 to 1990 KB on 25 December 2026 (LynkGate in the cloud, section 9): the names of six more things that can be followed and their messages, in every language; first-screen and tap budgets are unchanged. Set on 24 December 2026 (build section 9, lane M5): the LynkGate guard phone is a staff device with the same shared parts and words in all 51 language packs as the LynkGuard gate post, plus LynkGate's engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "health-ward": {
    "first_tap": "[data-act=\"pin:3\"]",
@@ -386,8 +386,50 @@
   "gate-desk": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 2035,
-   "file_kb_reason": "Raised from 2010 to 2035 KB on 25 December 2026 (train 14, v0.434.0 to v0.446.0): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): the LynkGate operator desk carries the shared device parts and words in all 51 language packs with four LynkGate engines and the QR writer; a real device downloads one language at a time. Raised from 1990 to 2010 KB the same day for sorting vehicles by camera and sensor in the shared LynkGate engine. First-screen and tap budgets are the shared ones."
+   "file_kb": 2045,
+   "file_kb_reason": "Raised from 2030 to 2045 KB on 25 December 2026 (LynkGate's toll roads by phone): the new page part and its words in every language; first-screen and tap budgets are unchanged. Raised from 2010 to 2030 KB on 25 December 2026 (sections 9 and 10, lane M5): LynkGate's kiosk, sign and desk, LynkExchange's phone page and their names in the lists every page carries; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): the LynkGate operator desk carries the shared device parts and words in all 51 language packs with four LynkGate engines and the QR writer; a real device downloads one language at a time. Raised from 1990 to 2010 KB the same day for sorting vehicles by camera and sensor in the shared LynkGate engine. First-screen and tap budgets are the shared ones."
+  },
+  "cctv-wall": {
+   "first_tap": "#till [data-act=\"person\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 25 December 2026 (build section 9, lane M5): the LynkCCTV video wall carries the shared device parts, LIVE ALERTS, the LynkCCTV engines and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "cctv-phone": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 2322,
+   "file_kb_reason": "Raised from 2299 to 2322 KB on 25 December 2026 (LynkCCTV, lane M5): software for a camera, the owner's own recorded warning, somebody lying still and a camera's address typed by hand, with their words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2263 to 2299 KB on 25 December 2026 (LynkCCTV, lane M5): video a camera signed itself, its checks and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2170 to 2263 KB on 25 December 2026 (LynkCCTV, lane M5): the one alert part's wall view and LynkCCTV's kinds of alarm and addresses in the registers every page carries. First-screen and tap budgets are unchanged. Raised from 2120 to 2170 KB on 25 December 2026 (LynkCCTV, lane M5): searching in a person's own words, with the words of every language on the device so it works without internet, and the owner's recovery code; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2100 to 2120 KB on 25 December 2026 (LynkCCTV, lane M5): connecting real cameras, the recorder's health and live view that fits the line, in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): LynkCCTV on a phone carries the shared device parts, LIVE ALERTS and the shared camera desk with its engines and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "cctv-recorder": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 2228,
+   "file_kb_reason": "Raised from 2189 to 2228 KB on 25 December 2026 (LynkCCTV, lane M5): software for a camera, the owner's own recorded warning, somebody lying still and a camera's address typed by hand, with their words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2143 to 2189 KB on 25 December 2026 (LynkCCTV, lane M5): the one alert part's wall view and LynkCCTV's kinds of alarm and addresses in the registers every page carries. First-screen and tap budgets are unchanged. Raised from 2110 to 2143 KB on 25 December 2026 (LynkCCTV, lane M5): the one alert part's wall view and LynkCCTV's kinds of alarm and addresses in the registers every page carries. First-screen and tap budgets are unchanged. Raised from 2030 to 2060 KB on 25 December 2026 (LynkCCTV, lane M5): searching in a person's own words, with the words of every language on the device so it works without internet, and the owner's recovery code; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 1990 to 2030 KB on 25 December 2026 (LynkCCTV, lane M5): connecting real cameras, the recorder's health and live view that fits the line, in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): the LynkCCTV recorder carries the shared device parts and the LynkCCTV engine and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "cctv-camera": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 2059,
+   "file_kb_reason": "Raised from 2040 to 2059 KB on 25 December 2026 (LynkCCTV, lane M5): the one alert part's wall view and LynkCCTV's kinds of alarm and addresses in the registers every page carries. First-screen and tap budgets are unchanged. Raised from 1975 to 2040 KB on 25 December 2026 (LynkCCTV, lane M5): the search words of every language, on the device so they work without internet; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): an old phone as a camera carries the shared device parts and the LynkCCTV engine and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "cctv-monitor": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 2106,
+   "file_kb_reason": "Raised from 2090 to 2106 KB on 25 December 2026 (LynkCCTV, lane M5): the one alert part's wall view and LynkCCTV's kinds of alarm and addresses in the registers every page carries. First-screen and tap budgets are unchanged. Raised from 2080 to 2090 KB on 25 December 2026 (LynkCCTV, lane M5): the search words of every language, on the device so they work without internet; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2060 to 2080 KB on 25 December 2026 (LynkCCTV, lane M5): connecting real cameras, the recorder's health and live view that fits the line, in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): the LynkCCTV monitoring desk carries LIVE ALERTS, the shared device parts and the LynkCCTV engine and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "cctv-room": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 2325,
+   "file_kb_reason": "Raised from 2301 to 2325 KB on 25 December 2026 (LynkCCTV, lane M5): software for a camera, the owner's own recorded warning, somebody lying still and a camera's address typed by hand, with their words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2277 to 2301 KB on 25 December 2026 (LynkCCTV, lane M5): video a camera signed itself, its checks and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2265 to 2277 KB on 25 December 2026 (LynkCCTV, lane M5): the one alert part's wall view and LynkCCTV's kinds of alarm and addresses in the registers every page carries. First-screen and tap budgets are unchanged. Raised from 2170 to 2265 KB on 25 December 2026 (LynkCCTV, lane M5): the one alert part's wall view and LynkCCTV's kinds of alarm and addresses in the registers every page carries. First-screen and tap budgets are unchanged. Raised from 2120 to 2170 KB on 25 December 2026 (LynkCCTV, lane M5): searching in a person's own words, with the words of every language on the device so it works without internet, and the owner's recovery code; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 2100 to 2120 KB on 25 December 2026 (LynkCCTV, lane M5): connecting real cameras, the recorder's health and live view that fits the line, in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): the LynkCCTV control room carries the shared device parts, LIVE ALERTS, the LynkCCTV engines and pictures, with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "gate-control": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 2075,
+   "file_kb_reason": "Raised from 2060 to 2075 KB on 25 December 2026 (LynkGate's control room): the words of the control room in every language and its page; first-screen and tap budgets are unchanged. Set on 25 December 2026 (build section 9, lane M5): the LynkGate control room carries the shared device parts, LIVE ALERTS and four LynkGate engines with their words in all 51 language packs; a real device downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "gate-kiosk": {
    "first_tap": "[data-act=\"go:park\"]",

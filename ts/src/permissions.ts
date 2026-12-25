@@ -117,6 +117,11 @@ export async function openCamera(): Promise<MediaStream | null> {
   try { return await (navigator as Nav).mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); } catch { return null; }
 }
 
+/** Opens the microphone to record a person's own words, after AccessGate said "use". The caller stops every track when it is done. */
+export async function openMicrophone(): Promise<MediaStream | null> {
+  try { return await (navigator as Nav).mediaDevices.getUserMedia({ audio: true }); } catch { return null; }
+}
+
 export interface PlaceFix { t: number; at: readonly [number, number]; acc_m: number; speed_mms: number | null }
 /** Follows where the device is, after AccessGate said "use", until the returned function is called. Whole numbers only (millionths of a
  *  degree, metres, millimetres a second). Nothing is kept or sent here. */

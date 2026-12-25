@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Ina tarehe ya kuisha muda",
   "wh_write_off_rule": "Kufuta bidhaa husubiri meneja au mmiliki, kamwe si aliyeomba.",
   "wh_write_offs": "Bidhaa zilizofutwa",
-  "wh_yes": "Ndiyo"
+  "wh_yes": "Ndiyo",
+  "of_page_st_fair": "Watu na dunia",
+  "sc_st_held": "Imezuiwa"
  }
 }

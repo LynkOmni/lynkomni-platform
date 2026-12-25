@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Med utløpsdato",
   "wh_write_off_rule": "En avskrivning venter på en leder eller eieren, aldri den som spør.",
   "wh_write_offs": "Avskrivning av varer",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "of_page_st_fair": "Mennesker og miljø",
+  "sc_st_held": "Sperret"
  }
 }

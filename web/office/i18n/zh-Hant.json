@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "有到期日",
   "wh_write_off_rule": "報廢等待經理或擁有者批准，絕不由申請人批准。",
   "wh_write_offs": "報廢",
-  "wh_yes": "是"
+  "wh_yes": "是",
+  "of_page_st_fair": "人與地球",
+  "sc_st_held": "已扣留"
  }
 }

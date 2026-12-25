@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u redak, dodajte retke ili ih zalijepite iz proračunske tablice.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "S datumom isteka",
   "wh_write_off_rule": "Otpis čeka voditelja ili vlasnika, nikad osobu koja ga traži.",
   "wh_write_offs": "Otpisi",
-  "wh_yes": "Da"
+  "wh_yes": "Da",
+  "of_page_st_fair": "Ljudi i planet",
+  "sc_st_held": "Zadržana"
  }
 }

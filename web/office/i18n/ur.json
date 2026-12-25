@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} اکاؤنٹ شامل ہو گئے۔",
   "acl_accounts_how": "جتنے اکاؤنٹ چاہییں شامل کریں: ہر ایک کو ایک قطار میں لکھیں، قطاریں شامل کریں، یا اسپریڈشیٹ سے چسپاں کریں۔",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "میعاد کی تاریخ کے ساتھ",
   "wh_write_off_rule": "تلفی مینیجر یا مالک کا انتظار کرتی ہے، درخواست کرنے والے کا کبھی نہیں۔",
   "wh_write_offs": "تلفیاں",
-  "wh_yes": "ہاں"
+  "wh_yes": "ہاں",
+  "of_page_st_fair": "لوگ اور زمین",
+  "sc_st_held": "روکی ہوئی"
  }
 }

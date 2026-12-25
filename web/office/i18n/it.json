@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiunga tutti i conti che le servono: ne scriva uno per riga, aggiunga righe o li incolli da un foglio di calcolo.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Con data di scadenza",
   "wh_write_off_rule": "Una svalutazione attende un responsabile o il titolare, mai chi la chiede.",
   "wh_write_offs": "Scarti",
-  "wh_yes": "Sì"
+  "wh_yes": "Sì",
+  "of_page_st_fair": "Persone e pianeta",
+  "sc_st_held": "Bloccato"
  }
 }

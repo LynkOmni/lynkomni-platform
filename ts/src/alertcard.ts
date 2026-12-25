@@ -108,3 +108,6 @@ export function alertRing(tones: readonly (readonly [number, number])[], gain: n
     window.setTimeout(() => { void ac.close(); }, (at - ac.currentTime) * 1000 + 200);
   } catch { /* no sound on this device */ }
 }
+
+/** One urgent message on a whole wall screen that nobody taps: what is happening, what to do now, and the ways to go (an icon with each). */
+export const alertWallHtml = (n: { text: string; how: string; ways?: readonly { icon: string; text: string }[] }): string => `<section class="al-wall" role="alert"><h2>${AL_MARK.urgent}<span>${alEsc(n.text)}</span></h2><p>${alEsc(n.how)}</p>${n.ways?.length ? `<ul data-order="fixed" data-why="safety">${n.ways.map((w) => `<li>${w.icon}<span>${alEsc(w.text)}</span></li>`).join("")}</ul>` : ""}</section>`;

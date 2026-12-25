@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Cu dată de expirare",
   "wh_write_off_rule": "O scoatere din evidență așteaptă un manager sau proprietarul, niciodată persoana care cere.",
   "wh_write_offs": "Scoateri din evidență",
-  "wh_yes": "Da"
+  "wh_yes": "Da",
+  "of_page_st_fair": "Oameni și planetă",
+  "sc_st_held": "Blocat"
  }
 }

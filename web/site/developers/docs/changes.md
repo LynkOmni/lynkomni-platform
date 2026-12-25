@@ -240,6 +240,8 @@
 | OutsideOrderMoved |
 | OutsideOrderPlaced |
 | OwnRecordChanged |
+| gate:tracking.events |
+| gate:tracking.read |
 | ops:apps.read |
 | ops:records.read |
 | ops:records.write |

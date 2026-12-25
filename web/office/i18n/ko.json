@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "만료일 있음",
   "wh_write_off_rule": "폐기는 요청한 사람이 아닌 관리자나 소유자의 승인을 기다립니다.",
   "wh_write_offs": "폐기",
-  "wh_yes": "예"
+  "wh_yes": "예",
+  "of_page_st_fair": "사람과 지구",
+  "sc_st_held": "보류됨"
  }
 }

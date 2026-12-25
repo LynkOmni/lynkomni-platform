@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} هەژمار زیادکران.",
   "acl_accounts_how": "هەر ئەوەندە هەژمار کە پێویستتە زیاد بکە: هەر یەکێک لە ڕیزێکدا بنووسە، ڕیز زیاد بکە، یان لە خشتەیەکەوە بیلکێنە.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "بە بەرواری بەسەرچوون",
   "wh_write_off_rule": "لابردن چاوەڕێی بەڕێوەبەر یان خاوەن دەکات، هەرگیز داواکار نا.",
   "wh_write_offs": "لابراوەکان",
-  "wh_yes": "بەڵێ"
+  "wh_yes": "بەڵێ",
+  "of_page_st_fair": "مرۆڤ و هەسارە",
+  "sc_st_held": "ڕاگیراوە"
  }
 }

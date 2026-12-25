@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Avec date de péremption",
   "wh_write_off_rule": "Une mise au rebut attend un responsable ou le propriétaire, jamais la personne qui la demande.",
   "wh_write_offs": "Mises au rebut",
-  "wh_yes": "Oui"
+  "wh_yes": "Oui",
+  "of_page_st_fair": "Humains et planète",
+  "sc_st_held": "Bloqué"
  }
 }

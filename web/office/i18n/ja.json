@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "有効期限あり",
   "wh_write_off_rule": "評価損はマネージャーかオーナーを待ちます。申請者が承認することはありません。",
   "wh_write_offs": "廃棄",
-  "wh_yes": "はい"
+  "wh_yes": "はい",
+  "of_page_st_fair": "人と地球",
+  "sc_st_held": "保留中"
  }
 }

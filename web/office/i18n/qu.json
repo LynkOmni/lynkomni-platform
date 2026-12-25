@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Tukukuy p'unchawniyuq",
   "wh_write_off_rule": "Qulluyqa huk kamachiqta utaq dueñota suyan, manam hayk'appas mañakuqtachu.",
   "wh_write_offs": "Stockmanta qichuykuna",
-  "wh_yes": "Arí"
+  "wh_yes": "Arí",
+  "of_page_st_fair": "Runakuna, Pachamama",
+  "sc_st_held": "Hark'asqa"
  }
 }

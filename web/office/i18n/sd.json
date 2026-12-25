@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} کاتا شامل ٿيا.",
   "acl_accounts_how": "جيترا کاتا گهرجن شامل ڪريو: هر هڪ کي هڪ قطار ۾ لکو، قطارون شامل ڪريو، يا اسپريڊشيٽ مان پيسٽ ڪريو.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "مدت پوري ٿيڻ جي تاريخ سان",
   "wh_write_off_rule": "ختم ڪرڻ مينيجر يا مالڪ جو انتظار ڪري ٿو، درخواست ڪندڙ جو ڪڏهن به نه.",
   "wh_write_offs": "ختم ڪيل اسٽاڪ",
-  "wh_yes": "ها"
+  "wh_yes": "ها",
+  "of_page_st_fair": "ماڻهو ۽ ڌرتي",
+  "sc_st_held": "روڪيل"
  }
 }

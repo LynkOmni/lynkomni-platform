@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "עם תאריך תפוגה",
   "wh_write_off_rule": "מחיקה ממתינה למנהל או לבעלים, לעולם לא למבקש.",
   "wh_write_offs": "מחיקות",
-  "wh_yes": "כן"
+  "wh_yes": "כן",
+  "of_page_st_fair": "אנשים וכוכב הלכת",
+  "sc_st_held": "מעוכבת"
  }
 }

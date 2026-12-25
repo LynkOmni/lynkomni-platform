@@ -7,8 +7,9 @@ import { LiveSupplierPortal } from "./supportal.js";
 import type { SuView } from "./supportal.js";
 import { LiveSupplierAccount } from "./supacclive.js";
 import type { AcSupplierView } from "./supacclive.js";
+import { FAIR, LiveFair, type FrSupplierView } from "./fairlive.js";
 
-export function suSample(): { today: string; role: "supplier_admin"; view: SuView; account: AcSupplierView } {
+export function suSample(): { today: string; role: "supplier_admin"; view: SuView; account: AcSupplierView; fair: FrSupplierView } {
   const clock = { day: "2026-11-02" }, today = (): string => clock.day;
   const S = new LiveSourcing(today); S.people = [{ id: "u-owner", role: "owner" }, { id: "u-buyer", role: "manager" }, { id: "u-staff", role: "staff" }]; S.screening = new SandboxScreening();
   const IBAN = "GB33 BUKB 2020 1555 5555 55", co = (name: string, tax: string) => ({ name, legal_name: `${name} Ltd`, tax_id: tax, country: "GB", currency: "GBP", terms: 30, bank: { iban: IBAN, holder: `${name} Ltd` }, categories: ["packaging"] });
@@ -37,5 +38,8 @@ export function suSample(): { today: string; role: "supplier_admin"; view: SuVie
   const other = P.invite("u-owner", "acct-other", S.reg("Northgate Supplies")!.id, "bidder").id!; P.join(other, "acct-other");
   const au = A.createAuction({ title: "Pallets 2027", lines: [{ sku: "PAL-1", qty: 200_000, unit: "each" }], starts: "2026-12-01T10:00", ends: "2026-12-01T11:00", ceiling: 300_000, step: 5_000, target: 250_000, shows: "rank_and_best", near: 5, extend: 5, maxExtensions: 3, invited: [reg, "Northgate Supplies"] }, "u-staff").id!;
   time = "2026-12-01T10:20"; A.auctionBid(me, reg, au, [1_400]); A.auctionBid(other, S.reg("Northgate Supplies")!.id, au, [1_350]);
-  return { today: clock.day, role: "supplier_admin", view: P.view(me, reg) as SuView, account: A.viewFor(me, reg) as AcSupplierView };
+  // The questions about people and planet: answered in part, one with a plan.
+  const F = new LiveFair(S); F.ask(reg, "u-buyer"); for (const { id } of FAIR.questions) if (id !== "energy" && id !== "water") F.answer(reg, id, { answer: id === "waste" ? "no" : "yes", ref: id === "waste" ? "" : "LODOC-2001-0001-5006" }, me);
+  F.plan(reg, "waste", "Separate cardboard and film", "2027-02-01", "u-buyer");
+  return { today: clock.day, role: "supplier_admin", view: P.view(me, reg) as SuView, account: A.viewFor(me, reg) as AcSupplierView, fair: F.forSupplier(reg) };
 }

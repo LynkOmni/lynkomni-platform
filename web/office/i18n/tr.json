@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "Son kullanma tarihli",
   "wh_write_off_rule": "Bir imha, isteyen kişiyi değil, bir yöneticiyi ya da sahibi bekler.",
   "wh_write_offs": "İmhalar",
-  "wh_yes": "Evet"
+  "wh_yes": "Evet",
+  "of_page_st_fair": "İnsan ve gezegen",
+  "sc_st_held": "Bekletiliyor"
  }
 }

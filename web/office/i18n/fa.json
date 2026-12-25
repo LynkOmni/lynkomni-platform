@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "f97a63ab57a602c32cba70c4fb99cb96ec40977cd5206b6ea31bbaeddd74fa9b",
+ "source_sha256": "f8d7250dd2ca5fe849f370ecea130684983842e9309068ae93685abd7707e138",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -11795,6 +11795,8 @@
   "wh_with_expiry": "با تاریخ انقضا",
   "wh_write_off_rule": "حذف منتظر مدیر یا مالک است، هرگز خود درخواست‌کننده.",
   "wh_write_offs": "حذف‌ها",
-  "wh_yes": "بله"
+  "wh_yes": "بله",
+  "of_page_st_fair": "مردم و سیاره",
+  "sc_st_held": "نگه داشته شده"
  }
 }
