@@ -1,0 +1,21 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
+import { RkTask, rkCan } from "../src/riantaskview.js"; import type { RkHost, RkRecords } from "../src/riantaskview.js"; import { RianDemo } from "../src/riandemo.js";
+const read = (p: string): Record<string, string> => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${p}/strings.en.json`, import.meta.url)), "utf8")), W = { ...read("chat"), ...read("rian") };
+const t = (k: string, v: Record<string, string | number> = {}): string => { assert.ok(k in W, k); return W[k]!.replace(/\{(\w+)\}/g, (_, x: string) => { assert.ok(x in v, `${k} ${x}`); return String(v[x]); }); };
+const text = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+const host = (r: RkRecords, copied: string[] = []): RkHost => ({ t, icon: () => "", day: () => "2026-12-25", dayText: (d) => d, number: (x) => x, copy: (x) => void copied.push(x), tasks: { records: () => r, money: (n, c) => `${n} ${c}`, minor: (x) => (/^\d+$/.test(x) ? Number(x) : null) } });
+test("late payers: one row for each customer, a reminder that names the sum and the first due day", () => {
+  const got: string[] = [], k = new RkTask(host({ invoices: [{ id: "INV-1", customer: "Kivu", due: "2026-12-20", left: 50000, currency: "RWF" }, { id: "INV-2", customer: "Kivu", due: "2026-11-30", left: 120000, currency: "RWF" }, { id: "INV-3", customer: "Joe", due: "2026-12-01", left: 5, currency: "RWF", held: "plan" }] }, got), "chase_late");
+  assert.match(text(k.html()), /Kivu 170000 RWF Days late: 25 · INV-2, INV-1/); assert.match(text(k.html()), /not complete\): 1/); k.act("remind:0"); assert.match(k.html(), /170000 RWF has been due since 2026-11-30/); k.act("copy"); assert.deepEqual(got, ["Hello Kivu, a friendly reminder: 170000 RWF has been due since 2026-11-30. Thank you for paying soon."]);
+});
+test("a price: found by name, never below the cost without saying so, and only a draft", () => {
+  const k = new RkTask(host({ prices: [{ id: "a", name: "Rice", currency: "RWF", price: 28000, cost: 24000 }, { id: "b", name: "Oil", currency: "RWF", price: 9, cost: null }] }), "price_change");
+  k.input("tkfind", "ri"); assert.ok(/Rice/.test(k.html()) && !/Oil/.test(k.html())); k.act("item:a"); assert.match(k.html(), /disabled/); k.input("tkprice", "20000"); assert.match(text(k.html()), /New price 20000 RWF −28\.6%/); assert.match(k.html(), /below the cost/); k.act("confirm"); assert.match(k.html(), /Nothing was sent/); k.input("tkprice", "2x"); k.act("confirm"); assert.doesNotMatch(k.html(), /Saved as a draft/);
+});
+test("a task without its records is asked like any question; the sample pages show every task", () => {
+  (globalThis as unknown as { document: unknown }).document = { querySelector: () => null };
+  assert.equal(rkCan("chase_late", host({})), false); assert.equal(rkCan("answer_complaint", host({ invoices: [] })), false);
+  const d = new RianDemo({ t, icon: () => "", picture: () => "", day: "2026-12-25", number: String, dayText: (x) => x, lang: () => "en", langName: () => "English", country: () => "RW", online: () => true, redraw: () => undefined, run: () => undefined, ready: () => [], currency: () => "USD" });
+  for (const [k, want] of [["chase_late", /Hillside \$170\.00 Days late: 26/], ["tomorrow_stock", /B-2 To order: 0\.5 Needed tomorrow: 7\.5\. There: 7\./], ["week_summary", /Sales \$590\.00 The week before: \$400\.00 · \+47\.5%/], ["tomorrow_bookings", /09:00 – 10:10 Amina Uwase Same person, same time · Not confirmed yet/], ["rent_due", /Hillside \$90\.00 Days left: 6/]] as const) { d.view.act(`rn:task:${k}`); assert.match(text(d.html()), want, k); }
+  d.view.act("rn:task:price_change"); d.view.act("rn:tk:item:a"); d.view.input("rn:tkprice", "٢٩٫٥"); assert.match(text(d.html()), /\$29\.50 \+5\.4%/); d.view.act("rn:tk:close"); assert.match(d.html(), /Quick starts/); d.view.act("rn:task:new_booking"); assert.match(d.html(), /Still missing|rn-grid/);
+});

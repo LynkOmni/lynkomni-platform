@@ -5,6 +5,8 @@ import { RianView } from "./rianview.js";
 import type { RnHost, RnModel } from "./rianview.js";
 import { rcNewMeter } from "./rianchoice.js";
 import type { RcPlan } from "./rianchoice.js";
+import { riDigits } from "./rian.js";
+import type { RkRecords } from "./riantaskview.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
 
@@ -13,6 +15,8 @@ export interface RoCtx {
   t: T; icon: Icon; picture: (place: "header" | "message") => string; day: string; number: (whole: number) => string; dayText: (day: string) => string;
   lang: () => string; langName: () => string; country: () => string; online: () => boolean; redraw: () => void; run: (act: string) => void;
   ready: () => readonly { id: string; q: string; also?: string[]; a: string; source: string }[];
+  /** The business's own currency and, where the page has them, its real records; the rest of the one-tap tasks then show sample records. */
+  currency?: () => string; locale?: () => string; records?: () => RkRecords;
   me?: string; role?: string; plan?: RcPlan; trade?: string; canRead?: readonly string[];
 }
 const RO_WAIT = 350, RO_LINES: readonly [string, number, number][] = [["A-1", 6500, 120], ["B-2", 4200, 40]];
@@ -25,6 +29,19 @@ export class RianDemo {
   private papers(): string { const c = this.c; return RO_LINES.map(([name, price, count]) => `${name} · ${c.t("rn_f_price")}: ${price} · ${c.t("rn_f_quantity")}: ${count}`).join("\n"); }
   /** The sample reply, piece by piece as a model would give it. */
   private readonly say: RnModel = (_p, stop) => { const c = this.c; return (async function* () { await roWait(RO_WAIT); for (const w of c.t("rn_sample_say").split(/(?<=\s)/)) { if (stop()) return; yield w; await roWait(25); } })(); };
+  /** Sample records in the business's own currency, counted from today. */
+  private records(): RkRecords {
+    const c = this.c, t = c.t, cur = c.currency!(), one = 10 ** roPlaces(cur), at = (n: number): string => new Date(Date.parse(`${c.day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10), who = t("rn_h_name"), firm = t("rn_h_supplier"), money = (n: number, amount: number): { day: string; amount: number; currency: string } => ({ day: at(n), amount: amount * one, currency: cur });
+    return {
+      invoices: [{ id: "INV-1007", customer: firm, due: at(-26), left: 120 * one, currency: cur }, { id: "INV-1012", customer: firm, due: at(-5), left: 50 * one, currency: cur }, { id: "INV-1015", customer: who, due: at(-1), left: 70 * one, currency: cur }, { id: "INV-1016", customer: who, due: at(9), left: 90 * one, currency: cur }, { id: "INV-1003", customer: who, due: at(-40), left: 30 * one, currency: cur, held: "dispute" }],
+      items: [{ id: "a", name: "A-1", on_hand: 9000 }, { id: "b", name: "B-2", on_hand: 5000, arriving: [{ day: at(1), quantity: 2000 }] }, { id: "c", name: "C-3", on_hand: 0 }],
+      sold: [["a", 10, 12, 9, 8], ["b", 8, 7, 9, 6], ["c", 4]].flatMap(([item, ...q]) => q.map((n, w) => ({ item: item as string, day: at(-6 - 7 * w), quantity: 1000 * (n as number) }))),
+      sales: [money(-1, 186), money(-2, 142), money(-4, 98), money(-6, 164), money(-8, 120), money(-10, 131), money(-13, 149)], costs: [money(-3, 210), money(-9, 190)],
+      bookings: [{ id: "1", day: at(1), start: 540, end: 610, with: who, state: "booked" }, { id: "2", day: at(1), start: 600, end: 660, with: who, state: "confirmed" }, { id: "3", day: at(1), start: 660, end: 700, with: firm, state: "confirmed" }],
+      rents: [{ id: "1", tenant: who, due: at(-3), left: 150 * one, currency: cur }, { id: "2", tenant: firm, due: at(6), left: 90 * one, currency: cur }],
+      prices: [{ id: "a", name: "A-1", currency: cur, price: 28 * one, cost: 24 * one }, { id: "b", name: "B-2", currency: cur, price: 42 * one, cost: 31 * one }, { id: "c", name: "C-3", currency: cur, price: 15 * one, cost: null }], ...c.records?.(),
+    };
+  }
   get view(): RianView {
     const c = this.c, lang = c.lang(); if (this.made?.lang === lang) return this.made.view;
     const host: RnHost = {
@@ -35,6 +52,7 @@ export class RianDemo {
       models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
       records: () => [], offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
       person: () => c.run("support:chat"), help: () => c.run("support:chat"), cruxPlace: () => "lynkomni_server",
+      ...(c.currency ? { tasks: { records: () => this.records(), money: (n: number, cur: string) => roMoney(n, cur, c.locale?.() ?? lang), minor: roMinor } } : {}),
     };
     const view = new RianView(host); view.crux.q = c.t("rn_crux_hint"); view.crux.docs = this.papers(); this.made = { lang, view }; return view;
   }
@@ -54,6 +72,14 @@ export class RianDemo {
   }
   /** True when the page should draw again. */
   input(name: string, value: string): boolean { return name.startsWith("rn:") && this.view.input(name, value); }
+}
+/** The decimals of a currency, from the device's own tables. */
+const roPlaces = (cur: string): number => new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 0;
+/** Whole minor units as money, exact. */
+function roMoney(n: number, cur: string, locale: string): string { const d = roPlaces(cur), s = String(Math.abs(n)).padStart(d + 1, "0"); return new Intl.NumberFormat(locale, { style: "currency", currency: cur }).format(`${n < 0 ? "-" : ""}${d ? `${s.slice(0, -d)}.${s.slice(-d)}` : s}` as unknown as number); }
+/** A typed price in whole minor units, digits in any script; null for anything that is not one, never a rounded guess. */
+function roMinor(typed: string, cur: string): number | null {
+  const d = roPlaces(cur), m = /^([0-9]{1,12})(?:[.,\u066b]([0-9]{1,4}))?$/.exec(riDigits(typed).replace(/[\s\u00a0\u202f]/g, "")), part = m?.[2] ?? ""; return !m || part.length > d ? null : Number(m[1]! + part.padEnd(d, "0"));
 }
 /** A plain text file from the person's own device; nothing leaves it here. */
 function roFile(got: (name: string, text: string) => void): void {
