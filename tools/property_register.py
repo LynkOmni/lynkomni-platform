@@ -20,6 +20,7 @@ SAYS = {
     "space": ("stays with the landlord and is shown", "never above what was really spent", "did not prepare it", "keeps the old one", "never offered in silence"),
     "upkeep": ("without the tenant's yes", "gets no work", "never lower danger without a reason", "Fair wear is never charged", "never runs backwards"),
     "together": ("adding up exactly", "votes once", "Without the quorum nothing is decided", "never booked twice"),
+    "ahead": ("always shown as a range", "never from what other landlords charge", "only signed agreements", "only when the tenant asks"),
 }
 
 

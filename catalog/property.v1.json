@@ -337,11 +337,37 @@
   "special_bp": 7500,
   "rule": "An owners' or residents' association shares its budget by each unit's own weight, adding up exactly. Each unit votes once with its weight. An ordinary decision needs more than half of the weight that voted for or against; a special one needs the share of all weight kept here. Without the quorum nothing is decided. A secret vote goes through LynkVote. A shared space is never booked twice, and a unit keeps to the limit the association set."
  },
+ "ahead": {
+  "set": [
+   "owner",
+   "manager",
+   "accountant"
+  ],
+  "decide": [
+   "owner",
+   "manager"
+  ],
+  "least": 5,
+  "least_months": 3,
+  "kinds": [
+   "rent",
+   "service",
+   "utility",
+   "parking",
+   "other",
+   "repair",
+   "upkeep",
+   "insurance",
+   "tax"
+  ],
+  "rule": "A suggested rent is an estimate from the business's own agreements for units of the same kind, always shown as a range with how many it rests on, never given on fewer than the number kept here, and never from what other landlords charge. The months ahead count only signed agreements. A tenant's rent record is made only when the tenant asks, holds only days and amounts, and can be checked by whoever they give it to. An offer to buy is seen only by the owners and those who act for them until one is taken; the owner decides and says why another was not taken."
+ },
  "never": [
   "Holding rent, deposits or an owner's money",
   "Accepting, refusing or ranking a tenant by a computer",
   "Serving a notice or carrying out an eviction",
   "Asking about who a person is",
-  "Showing one tenant anything about another"
+  "Showing one tenant anything about another",
+  "Setting a rent from what other landlords charge"
  ]
 }
