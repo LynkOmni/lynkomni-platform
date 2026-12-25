@@ -45,6 +45,7 @@ class ContractV27(unittest.TestCase):
         self.assertEqual(V27["events"]["RegisterMarked"]["payload"]["properties"]["mark"]["enum"], load("school.v1.json", "catalog")["record"]["attendance"]["marks"])
         self.assertEqual(B.HANDED[:len(s["desk_team"]["pass_reasons"])], s["desk_team"]["pass_reasons"]); self.assertEqual(B.SHARED_ABOUT, w["shared"]["about"])
         self.assertEqual(sorted(ids_marked(load("emulators.v1.json", "catalog"), 27)), sorted(B.EMULATORS))
+        self.assertLessEqual(set(ids_marked(load("tracking.v1.json", "catalog"), 27)), set(B.TRACKING_KINDS))
         self.assertEqual([k for k, x in c["cards"]["kinds"].items() if x.get("contract_since") == 27], B.CARDS)
 
     def test_each_event_is_checked(self):

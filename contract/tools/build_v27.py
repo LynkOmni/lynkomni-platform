@@ -31,6 +31,7 @@ REF = {"type": "string", "pattern": "^[0-9a-f]{12,64}$", "description": "The rec
 # Frozen with version 27 from the registers of 2026-12-25 (tests/test_contract_v27.py compares them while they are the newest).
 CARDS = ["product"]
 EMULATORS = ["school.staff_phone"]
+TRACKING_KINDS = ["gate_pass", "gate_permit", "gate_dispute", "gate_bill", "gate_topup", "gate_tag"]   # LynkGate in the cloud (lane M5, piece 7) follows these
 DESKS = ["billing", "technical", "ads_report", "advertisers", "organisations", "motion", "trace", "guard", "sentry", "health", "developers", "complaints"]
 ROUTED = ["skill", "wider_region", "any_country", "translation", "lead"]                 # added to the reasons of version 10
 HANDED = ["outside_desk", "needs_skill", "needs_rights", "higher_help", "other_team", "not_solved", "shift_end", "helper_lost", "asked_for_person", "not_sure"]
@@ -92,12 +93,13 @@ def build():
     v = copy.deepcopy(load("event-payloads.v26.json"))
     v["$id"] = "lynkomni/event-payloads.v27"
     v["description"] = ("Contract version 27 (master blueprint sections 124, 125, 64 and 80): version 26, with why a conversation went where it went, a booking that moved, shared chats and agreements, "
-                        "one chat card and one emulator id. Upcaster 26 to 27 only raises the version.")
+                        "one chat card, one emulator id and six tracking kinds of LynkGate. Upcaster 26 to 27 only raises the version.")
     for e in v["events"].values():
         e["schema_version"] = VERSION
         prop = e["payload"].get("properties", {}).get("emulator")
         if isinstance(prop, dict) and "enum" in prop: grow(prop, EMULATORS)
     grow(v["events"]["ConversationCardSent"]["payload"]["properties"]["card"], CARDS)
+    grow(v["events"]["TrackingStepMarked"]["payload"]["properties"]["kind"], TRACKING_KINDS)
     routed, handed = (v["events"][n]["payload"]["properties"] for n in ("ConversationRouted", "ConversationHandedOver"))
     for p in (routed, handed): grow(p["desk"], DESKS); p["shift_end"] = dict(YES)
     grow(routed["reason"], ROUTED); handed["reason"] = one_of(HANDED)

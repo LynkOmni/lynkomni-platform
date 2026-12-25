@@ -1,6 +1,6 @@
 {
  "$id": "lynkomni/event-payloads.v27",
- "description": "Contract version 27 (master blueprint sections 124, 125, 64 and 80): version 26, with why a conversation went where it went, a booking that moved, shared chats and agreements, one chat card and one emulator id. Upcaster 26 to 27 only raises the version.",
+ "description": "Contract version 27 (master blueprint sections 124, 125, 64 and 80): version 26, with why a conversation went where it went, a booking that moved, shared chats and agreements, one chat card, one emulator id and six tracking kinds of LynkGate. Upcaster 26 to 27 only raises the version.",
  "$defs": {
   "uuid": {
    "type": "string",
@@ -14940,7 +14940,13 @@
        "voyage",
        "flight",
        "unit_service",
-       "unit_document"
+       "unit_document",
+       "gate_pass",
+       "gate_permit",
+       "gate_dispute",
+       "gate_bill",
+       "gate_topup",
+       "gate_tag"
       ]
      },
      "record": {
