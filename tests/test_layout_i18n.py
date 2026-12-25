@@ -425,7 +425,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.click('#stateButtons button[data-state="security"]'); pg.click('#display [data-act="lock:start"]'); step_ok(pg); check("everything locked")
         pg.click('#display [data-act="lock:undo"]'); step_ok(pg)
         pg.click('#stateButtons button[data-state="profile"]'); pg.click('[data-act="contact:start"]'); step_ok(pg); check("contact change waiting")
-        pg.click('#stateButtons button[data-state="notifications"]'); pg.click('[data-act="nset:deputy"]'); pg.click('[data-act="nset:remind"]'); pg.click('[data-act="nset:test"]'); check("notification settings in use")
+        pg.click('#stateButtons button[data-state="notifications"]'); pg.click('[data-act="nset:deputy"]'); pg.click('[data-act="nset:remind"]'); pg.click('[data-act="nc:test"]'); check("notification settings in use")
         pg.click('#stateButtons button[data-state="assist"]'); pg.click('[data-act="assistc:lock_everything"]'); check("assist card")
         pg.click('#display [data-act="assist:check"]'); step_ok(pg); pg.click('#display [data-act="assist:confirm"]'); check("assist receipt")
         pg.click('#stateButtons button[data-state="signin"]'); choose_and_type_who(pg); pg.click('[data-act="wy:si:who"]'); pg.click('[data-act="wy:si:way:email_code"]'); check("signin extra check"); pg.click('[data-act="wy:si:extra"]'); pg.click('#stateButtons button[data-state="security"]'); check("cool-off")
