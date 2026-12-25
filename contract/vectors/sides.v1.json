@@ -1303,6 +1303,10 @@
    "side": "internal"
   },
   {
+   "address": "/health/calls",
+   "side": "internal"
+  },
+  {
    "address": "/health/ward",
    "side": "internal"
   },
@@ -2822,6 +2826,10 @@
   },
   {
    "path": "/health/open",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/calls",
    "kind": "workspace_only"
   },
   {
