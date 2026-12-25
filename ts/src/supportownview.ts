@@ -11,6 +11,7 @@ import type { SvState } from "./supportvisit.js";
 import { caDomain } from "./cart.js";
 import { OwnLooks, newOlMore, olCheck } from "./ownlook.js";
 import type { OlMore, OlNow } from "./ownlook.js";
+import { uploadHtml } from "./placeholder.js";
 import { avatarHtml, markedPictureHtml, pictureProblemsHtml, pictureRulesHtml } from "./brandview.js";
 import type { PicProblem } from "./brandview.js";
 import { OLV_PARTS, olvAct, olvBadHtml, olvCodeHtml, olvInput, olvPartHtml, olvPreviewHtml } from "./ownlookview.js";
@@ -27,7 +28,7 @@ export type SowTab = "work" | "setup" | "report" | "look" | "plan" | "page";
 /** A business's own web address for one brand's help page, as the cloud says it is: the record to add, and on only while that record is found. */
 export interface SowSite { host: string; name: string; value: string; on: boolean; /** Looked for, and not there yet. */ asked: boolean }
 /** The logo of one brand's page: what customers see, and a picture that was chosen but breaks a rule. */
-export interface SowLogo { src: string; problems: PicProblem[]; held: string; /** Waiting for its check. */ wait: boolean }
+export interface SowLogo { src: string; /** The file's own name. */ name: string; problems: PicProblem[]; held: string; /** Waiting for its check. */ wait: boolean }
 export type SowSiteWhy = "" | "host" | "taken" | "limit";
 export interface SowState { /** The own address of each brand, what is typed, why it cannot be, and what the host must ask the cloud now. */ sites: Map<string, SowSite>; siteText: string; siteWhy: SowSiteWhy; siteAsk: { what: "ask" | "check" | "drop"; brand: string; host: string } | null; logos: Map<string, SowLogo>; /** The days of Pro to try: until when, or null when they were never used; `trialAsk`: the host asks the cloud now. */ trial: string | null; trialAsk: boolean; /** This person is an owner. */ owner: boolean; tab: SowTab; tier: SpTier; other: SpTier | ""; used: Partial<Record<SpLimit, number>>; open: number; proven: string[];
   now: SpLook; saved: SpLook; /** The rest of the look being changed, what customers see now, what is planned and what can be undone. */ more: OlvState; looks: OwnLooks; /** Now, in minutes since 1970, and the opening hours in the reader's words. */ clock: number; hours: string; /** The business itself, whose name is always said under every brand. */ business: string; page: string; /** Changes of the other brands that are not saved yet, the name of a new brand, and whether this one is about to leave. */ drafts: Map<string, { now: SpLook; more: OlMore }>; brandName: string | null; brandGone: boolean; brandMsg: "" | "empty" | "limit" | "same"; /** The business asks its customers not to write private details. */ warn: boolean; mode: Mode; tried: boolean; done: boolean; online: boolean; ask: SvState }
@@ -70,7 +71,7 @@ function sowSiteHtml(L: SowView, st: SowState): string {
 /** The logo of this brand's page, with the rules before a picture is chosen and every fault at once after. It shows to customers after its check. */
 function sowLogoHtml(L: SowView, st: SowState): string {
   const { t, esc } = L, x = st.logos.get(st.now.brand), name = st.now.name || st.business;
-  return `<section class="sup-card"><h2>${esc(t("bd_logo"))}</h2>${x?.src ? `<div class="sow-logo">${avatarHtml({ name, src: x.src, size: "l", shape: "square" })}${x.wait ? `<p>${esc(t("ph_logo_checking"))}</p>` : ""}</div>` : ""}${x?.problems.length ? `${markedPictureHtml(t, x.held, x.problems)}${pictureProblemsHtml(t, x.problems, "sow:logo", "sowLogo")}` : ""}${pictureRulesHtml(t, "logo")}
+  return `<section class="sup-card"><h2>${esc(t("bd_logo"))}</h2>${x?.src ? `<div class="sow-logo">${avatarHtml({ name, src: x.src, size: "l", shape: "square" })}</div>${x.wait ? `${uploadHtml(x.name, st.online ? 100 : 0, st.online ? "sent" : "queued", t)}<p>${esc(t("bd_me_wait"))}</p>` : ""}` : ""}${x?.problems.length ? `${markedPictureHtml(t, x.held, x.problems)}${pictureProblemsHtml(t, x.problems, "sow:logo", "sowLogo")}` : ""}${pictureRulesHtml(t, "logo")}
     <input type="file" id="sowLogo" class="ohv-file" data-in="sow:logofile" accept="image/png,image/jpeg,image/webp" tabindex="-1" aria-hidden="true"><div class="sup-btns">${sowBtn(L, "sow:logo:pick", x?.src ? "bd_change" : "bd_add")}${x?.src ? sowBtn(L, "sow:logo:drop", "bd_remove") : ""}</div></section>`;
 }
 /** The cloud's answer about an own address. */

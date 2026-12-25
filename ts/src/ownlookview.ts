@@ -94,7 +94,7 @@ export function olvCodeHtml(L: OlvLook, look: SpLook, m: OlMore, address: string
   const c = olColours(look, m, "light"), dark = !!c && contrastX100(parseColour(c.main.fill)!, [255, 255, 255]) >= 450, style = m.code === "standard" || !dark ? "" : ` style="--olv-code:${c!.main.fill}"`; return `<figure class="olv-code olv-code-${m.code}"${style}>${qrSvg(address, L.t("olv_code_alt"), L.esc)}${m.code === "framed" ? `<figcaption dir="auto">${L.esc(look.name)}</figcaption>` : ""}</figure><p class="sup-ref" data-names="off"><bdi>${L.esc(address.replace("https://", ""))}</bdi></p>`;
 }
 /** The business's own logo beside its name; without one only the name. */
-export const olvLogo = (name: string, src: string): string => (src ? avatarHtml({ name, src, size: "m", shape: "square", label: "" }) : "");
+export const olvLogo = (name: string, src: string): string => (src ? `<span class="sow-mark" aria-hidden="true">${avatarHtml({ name, src, size: "m", shape: "square" })}</span>` : "");
 /** The customer page with everything chosen: the first words, the questions, the foot and the button. */
 export function olvPreviewHtml(L: OlvLook, look: SpLook, m: OlMore, mode: Mode, business: string, hours: string, now: OlNow = { open: true, back: false }, logo = ""): string {
   const c = olColours(look, m, mode); if (!c) return ""; const f = olFooter(look.name || business, m, hours), waits = olWord(m, "waiting", L.lang);

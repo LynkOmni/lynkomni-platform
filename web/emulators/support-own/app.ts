@@ -80,7 +80,7 @@ const deskTabs = (): { id: SowTab; label: string }[] => ownDeskTabs(O).map((id) 
 /** The help page as its customers use it, on the very desk above; a sample customer or somebody without an account. */
 let P: OwpState | null = null;
 const plook = (): OwpLook => ({ ...sview(), ...olook() });
-function helpPage(): OwpState { if (!P || P.D !== O.D || P.looks !== V.looks) { P = newOwpState(O.D, V.looks, O.now); P.me = { id: "jean", name: "Jean" }; } if (!V.looks.now.has(P.brand)) P.brand = "main"; Object.assign(P, { now: O.now, mode: V.mode, online: S.online, hours: V.hours, ask: V.ask, logos: new Map([...V.logos].map(([k, x]) => [k, x.src])) }); return P; }
+function helpPage(): OwpState { if (!P || P.D !== O.D || P.looks !== V.looks) { P = newOwpState(O.D, V.looks, O.now); P.me = { id: "jean", name: "Jean" }; } if (!V.looks.now.has(P.brand)) P.brand = "main"; Object.assign(P, { now: O.now, mode: V.mode, online: S.online, hours: V.hours, ask: V.ask, logos: new Map([...V.logos].filter(([, x]) => !x.wait).map(([k, x]) => [k, x.src])) }); return P; }
 const pagePath = (brand = P?.brand ?? "main"): string => `/kivufreshmarket/help${brand === "main" ? "" : `/${brand}`}`;
 const pageAddress = (): string => { const own = V.sites.get(P?.brand ?? "main"); return own?.on ? own.host : `shop.lynkomni.com${pagePath()}`; };
 function pageTab(): string {
@@ -96,12 +96,12 @@ function sampleLogo(): string {
 /** A chosen logo: checked on the device by every rule; the cloud's scan comes a moment later (a sample of it here), and customers see it only after that. */
 let PIC: PfRead | null = null;
 function logoCame(r: PfRead): void {
-  const b = V.now.brand, had = V.logos.get(b); PIC = r; if (r.problems.length) { V.logos.set(b, { src: had?.src ?? "", wait: false, problems: r.problems, held: r.src }); draw(); return; }
-  const v = V; v.logos.set(b, { src: r.src, wait: true, problems: [], held: "" }); draw(); const go = (): void => { if (!S.online) { window.setTimeout(go, 1000); return; } const x = v.logos.get(b); if (x?.src === r.src) { x.wait = false; if (V === v) drawSoon(); } }; window.setTimeout(go, 1500);
+  const b = V.now.brand, had = V.logos.get(b); PIC = r; if (r.problems.length) { V.logos.set(b, { src: had?.src ?? "", wait: false, problems: r.problems, held: r.src, name: r.name }); draw(); return; }
+  const v = V; v.logos.set(b, { src: r.src, wait: true, problems: [], held: "", name: r.name }); draw(); const go = (): void => { if (!S.online) { window.setTimeout(go, 1000); return; } const x = v.logos.get(b); if (x?.src === r.src) { x.wait = false; if (V === v) drawSoon(); } }; window.setTimeout(go, 1500);
 }
 function logoAct(a: string): void {
   if (a === "pick") document.getElementById("sowLogo")?.click(); else if (a === "drop") { V.logos.delete(V.now.brand); draw(); }
-  else if (a === "ask" && PIC) { const b = V.now.brand; V.logos.set(b, { src: V.logos.get(b)?.src ?? "", wait: true, problems: [], held: "" }); draw(); } else if (PIC) pfFix("logo", a, PIC, [], logoCame);
+  else if (a === "ask" && PIC) { const b = V.now.brand; V.logos.set(b, { src: V.logos.get(b)?.src ?? "", wait: true, problems: [], held: "", name: PIC.name }); draw(); } else if (PIC) pfFix("logo", a, PIC, [], logoCame);
 }
 /** What the page's parts are drawn with. */
 const sview = (): SowView => { const num = new Intl.NumberFormat(C.locale()); return { t, esc, lang: W.htmlLang(), num: (n) => num.format(n), rtl: W.dir() === "rtl", day: (x) => fmt(Date.parse(`${x}T00:00:00Z`) / 60_000, { day: "numeric", month: "long", year: "numeric" }) }; };
@@ -132,7 +132,7 @@ function stage(k: Stage): void {
     if (k === "name_taken") { V.now.name = "LynkSupport"; supportOwnAct(V, "sow:save"); }
     if (k === "unreadable_colour") V.now.colour = "#FFF59D";
     if (k === "look_plus") { V.now.powered = false; V.now.assistant = "Kivu Guide"; supportOwnAct(V, "sow:save"); }
-    if (k === "look_logo") { V.logos.set("main", { src: sampleLogo(), wait: false, problems: [], held: "" }); V.now.team = "Fresh Care"; supportOwnAct(V, "sow:save"); }
+    if (k === "look_logo") { V.logos.set("main", { src: sampleLogo(), wait: false, problems: [], held: "", name: "logo.png" }); V.now.team = "Fresh Care"; supportOwnAct(V, "sow:save"); }
     if (k === "look_logo_refused") { const c = document.createElement("canvas"); c.width = 60; c.height = 40; c.toBlob((b) => { if (b && S.stage === k) pfRead("logo", b, "logo.png", [], logoCame); }); }
     if (!["look_free", "look_plus", "look_logo", "look_logo_refused"].includes(k)) lookStage(k);
   } else if (k.startsWith("own_web_address")) { V.tab = "look"; V.tier = V.looks.tier = V.more.tier = "pro"; V.siteText = "help.example.com"; for (const x of k === "own_web_address" ? ["ask", "check"] : ["ask", "check", "check"]) { supportOwnAct(V, `sow:site:${x}`); siteCloud(); } } else if (k === "two_brands") { V.tier = "pro"; O = working("pro"); supportOwnAct(V, "sow:addbrand"); supportOwnInput(V, W.htmlLang(), "sow:brandname", "Kivu Bakery"); supportOwnAct(V, "sow:addbrand:yes"); }
