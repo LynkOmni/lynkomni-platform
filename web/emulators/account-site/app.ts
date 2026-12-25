@@ -15,7 +15,7 @@ import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
-import { AccessGate, ACCESS_KINDS, accessRowHtml, accessState, openCamera, permissionsPageHtml, takeContactEmail } from "../../../ts/src/permissions.js";
+import { AccessGate, ACCESS_KINDS, accessRowHtml, accessState, openCamera, permissionsPageHtml, takeContactEmail, watchPlace } from "../../../ts/src/permissions.js";
 import type { Access, AccessState } from "../../../ts/src/permissions.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, securityHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
@@ -46,6 +46,8 @@ import { MESSAGES } from "../../../ts/src/parts.generated.js";
 import { askBox, buildPack, confirmCard, decide, lookup, receipt } from "../../../ts/src/assist.js";
 import { idcn } from "../../../ts/src/attendance.js";
 import { ticketCard } from "../../../ts/src/peopleparts.js";
+import type { MyAddresses } from "../../../ts/src/myaddresses.js";
+import type { mpRead } from "../../../ts/src/mapgeo.js";
 import { wayBackHtml, wayRecentHtml } from "../../../ts/src/wayback.js";
 import { breadcrumbBar, siblings, trail, wireCrumbs } from "../../../ts/src/breadcrumbs.js";
 import { loadPrefs, savePrefs } from "../../../ts/src/soundprefs.js";
@@ -504,6 +506,13 @@ const MDV: MyDevice = madeLater((): MyDevice => new (late<typeof MyDevice>("MyDe
   { month: lvDay().slice(0, 7), by: { pages: 31_400_000, pictures: 46_200_000, messages: 3_100_000, updates: 6_800_000 }, wifi: 210_000_000 }));
 // My receipts (EMULATOR UPDATE 70.16): a sample; in use the cloud answers a scanned code (services/person_side.py keep) and sends the person's own
 let RP_ASKED = 0;
+/** Where the person is now, once, through the one gate; the position goes nowhere but into the address they are writing. */
+async function hereNow(): Promise<{ pin: readonly [number, number] } | { why: string }> {
+  const no = async (): Promise<{ why: string }> => ({ why: `${t("pm_k_location")}: ${t(`pm_st_${await accessState("location")}`)}. ${t("pm_in_choose_place")}` });
+  if ((await PM_GATE.need("location")) !== "use") return no();
+  return new Promise((done) => { const stop = watchPlace((f) => { stop(); done({ pin: f.at }); }, () => { stop(); void no().then(done); }); });
+}
+const MAD: MyAddresses = madeLater((): MyAddresses => new (late<typeof MyAddresses>("MyAddresses"))({ t: (k, x) => t(k, x), icon: (id) => icon(id), prefix: "ad:", online: () => S.link !== "offline", draw: () => draw(), read: (x) => late<typeof mpRead>("mpRead")(x)?.place ?? null, here: hereNow }, TKD.addresses));
 const RPV: MyReceipts = madeLater((): MyReceipts => { const cash = (n: number, cur: string): string => new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(n / 10 ** mrDec()), rows = late<typeof rpSample>("rpSample")(lvDay(), 10 ** mrDec(), pack().currency, t);
   const fresh = (): RpRow => ({ ...late<typeof rpSample>("rpSample")(lvDay(), 10 ** mrDec(), pack().currency, t)[0]!, id: `n${++RP_ASKED}`, number: `A-${430 + RP_ASKED}`, day: lvDay() });
   return new (late<typeof MyReceipts>("MyReceipts"))({ ...OWN_LOOK, prefix: "rp:", money: cash, keep: (code) => (code.startsWith("SAMPLE-LATE") ? "waiting" : code.length < 4 ? "ended" : fresh()),
@@ -571,7 +580,7 @@ const personLook = (): PersonLook => ({ t, icon, lang: isTest() ? "en" : S.lang 
 const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";      // TURN UPDATE 76.8: the phone turned sideways (844 by 390)
 const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
 const placeMenu = (look: "row" | "column" | "list"): string => placeMenuHtml(personLook(), { page: S.screen, look, of: (p) => ({ label: t(`page_${p}`), icon: PAGE_ICON[p as Page] ?? "ui-grid" }) });
-const PAGE_ICON: Record<Page, string> = { learning: "ui-doc", overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
+const PAGE_ICON: Record<Page, string> = { addresses: "ui-home", learning: "ui-doc", overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
   attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc", passes: "ui-qr", checks: "ui-check", votes: "product-vote", shopping: "ui-cart", cards: "ui-pay-card", names: "ui-user", ideas: "ui-bolt", expenses: "ui-receipt", device: "ui-grid", work: "ui-user", documents: "ui-doc" };
 const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : S.screen === "authorize" ? "/authorize" : S.screen === "code" ? "/code" : S.screen === "showpass" ? "/passes/show" : S.screen === "pay" ? "/pay" : pagePath(S.screen));
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: false, forcedOffline: false });
@@ -775,7 +784,7 @@ function paySend(): void {
 
 // ---------------------------------------------------------------- pages
 /** Pages whose parts load right after the first screen (LITE UPDATE 96): until then they wait in their own shape. */
-const LATE_PAGES = new Set<string>(["learning", "shopping", "cards", "names", "ideas", "profile", "wallet", "memberships", "privacy", "invoices", "buyers", "expenses", "device", "work", "documents", "transactions"]);
+const LATE_PAGES = new Set<string>(["addresses", "learning", "shopping", "cards", "names", "ideas", "profile", "wallet", "memberships", "privacy", "invoices", "buyers", "expenses", "device", "work", "documents", "transactions"]);
 function page(): string {
   if (!lateReady() && LATE_PAGES.has(S.screen)) { whenLate(() => draw()); return `${pageTitle(S.screen as Page)}<div class="card">${skeletonHtml("list", t("loading"))}</div>`; }
   const now = T_NOW();
@@ -839,6 +848,7 @@ function page(): string {
       ])}</div></div>`;
     case "orders": return `${pageTitle("orders")}${trackPage(now)}<p class="muted">${esc(t("trk_privacy"))}</p>`;
     case "transactions": return `${pageTitle("transactions")}${RPV.html()}<div class="card"><h2>${esc(t("rp_owed"))}</h2>${rows([kv(esc(t("client_taxi")), `${esc(whenOf(now - 5 * DAY))} · ${esc(money(4200))} · ${wait(t("refund_owed", { amount: money(4200) }))}`)])}</div>`;
+    case "addresses": return `${pageTitle("addresses")}${MAD.html()}`;
     case "wallet": return `${pageTitle("wallet")}<div class="rw-cards">
       <div class="card rw-card"><h2>${esc(t("wallet_points"))}</h2>${rows(MR.points().map((x) => kv(esc(x), "")))}<div class="actions"><button class="secondary" data-act="go:memberships">${esc(t("page_memberships"))}</button></div></div>
       <div class="card rw-card"><h2>${esc(t("wallet_vouchers"))}</h2>${rows(MR.vouchers().map((x) => kv(esc(x.what), esc(x.until))))}</div>
@@ -1145,6 +1155,7 @@ function act(a: string): void {
     case "ds": MDS.act(`ds:${v}`); draw(); return;   // Documents: signing needs the internet and the version they opened
     case "mw": MWK.act(`mw:${v}`); draw(); return;   // My work: each ask is a request the manager answers
     case "dv": MDV.act(`dv:${v}`); draw(); return;   // This device
+    case "ad": MAD.act(`ad:${v}`); draw(); return;   // saved addresses and delivery wishes
     case "rp": RPV.act(`rp:${v}`); draw(); return;   // My receipts: a scanned paper joins only on the person's yes
     case "xp": XP.act(`xp:${v}`); draw(); return;   // My expenses
     case "mr": MR.act(`mr:${v}`); draw(); return;   // My points and rewards
@@ -1418,19 +1429,19 @@ function init(): void {
     if (el.dataset["in"]?.startsWith("mn:")) { MNS.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("kd:")) { if (MCD.input(el.dataset["in"], el.value)) draw(); return; }
     if (el.dataset["in"]?.startsWith("wl:")) { MW.input(el.dataset["in"], el.value); return; }
+    if (el.dataset["in"]?.startsWith("ad:")) { if (MAD.input(el.dataset["in"], el.value)) draw(); return; }
     if (el.dataset["in"] === "rp:q") { RPV.input("rp:q", el.value); draw(); return; }
     if (el.dataset["in"]?.startsWith("ds:")) { MDS.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("xp:")) { XP.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("mr:")) { MR.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("al:")) { if (!LV.redraws(el.dataset["in"])) LV.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"] === "mc:yncode") { MCK.yes.typed = el.value; return; }
-    if (el.dataset["in"] === "td:addr") { TKD.typed = el.value; return; }
     if (el.dataset["in"] === "mc:words") { MCK.words = el.value; return; }
     if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });
-  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] === "el:as") { EL.as = el.value; draw(); return; } if (el.dataset["in"]?.startsWith("mw:")) { MWK.input(el.dataset["in"], el.value); draw(); return; } if (el.dataset["in"] === "dv:limit") { MDV.input("dv:limit", el.value); draw(); return; } if (el.dataset["in"] === "oi:service") { MIDEAS.input("oi:service", el.value); draw(); return; } if (/^(toggle|mc|md|td|kd|mn|op|oi|mw|ds):/.test(el.dataset["act"] ?? "") || el.dataset["act"]?.startsWith("ps:") || el.dataset["act"]?.startsWith("el:pick:") || el.dataset["act"] === "el:hide") act(el.dataset["act"]!); else if (LV.redraws(el.dataset["in"] ?? "")) { LV.input(el.dataset["in"]!, el.value); draw(); } else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "td:label") TKD.label = el.value; else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
+  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] === "el:as") { EL.as = el.value; draw(); return; } if (el.dataset["in"]?.startsWith("mw:")) { MWK.input(el.dataset["in"], el.value); draw(); return; } if (el.dataset["in"] === "dv:limit") { MDV.input("dv:limit", el.value); draw(); return; } if (el.dataset["in"] === "oi:service") { MIDEAS.input("oi:service", el.value); draw(); return; } if (/^(toggle|mc|md|td|kd|mn|op|oi|mw|ds):/.test(el.dataset["act"] ?? "") || el.dataset["act"]?.startsWith("ps:") || el.dataset["act"]?.startsWith("el:pick:") || el.dataset["act"] === "el:hide") act(el.dataset["act"]!); else if (LV.redraws(el.dataset["in"] ?? "")) { LV.input(el.dataset["in"]!, el.value); draw(); } else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "ad:label") MAD.input("ad:label", el.value); else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
     if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }

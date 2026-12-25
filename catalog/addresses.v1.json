@@ -638,6 +638,7 @@
  "receipt_check": "https://pay.lynkomni.com/r/{LORCP}",
  "account_paths": [
   "/",
+  "/addresses",
   "/billing",
   "/businesses",
   "/buyers",

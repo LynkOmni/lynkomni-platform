@@ -188,6 +188,8 @@ class Platform(_Base):
         from services.domains import Domains
         s.domains = Domains(lambda m: bool(s.billing.entitlement(m, "lynkcheckout").get("custom_domain")))      # a business's own web addresses (section 7)
         s.cart = Cart(s)                                      # LynkCart's basket before paying (section 7)
+        from services.my_addresses import MyAddresses
+        s.my_addresses = MyAddresses(s)                       # a person's saved addresses and delivery wishes (MAP 120.12, TRACKING 72.3; section 7)
         from services.market import Market
         s.market = Market(s)                                  # LynkMarket's orders, saved lists and buying again (blueprint 104; section 7)
         s.account.take.join("orders", lambda person: [{"order_id": o["id"], "shop": s.market.shop_name(o["merchant"]), "total": o["total"], "paid": o["paid"], "currency": o["currency"], "step": o["step"]} for o in s.market.orders.values() if o["buyer"] == person] + s.person_side.wallet(person) + s.rewards.mine(person) + [s.wallet.mine(person)])      # the file a person takes away (LynkID)

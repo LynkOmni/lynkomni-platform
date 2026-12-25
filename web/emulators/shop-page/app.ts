@@ -49,12 +49,12 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number; slugs: Record<string, Record<string, string>> };
-const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "receive_no_address", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
 /** `check`: LynkCheck's public pages (blueprint 117.8), a shop's check page or the list of checked issuers; null is the market. */
-const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", notified: false, far: false, check: null as null | "issuers" | { shop: string }, find: "", kind: "", tell: false };
+const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", notified: false, far: false, none: false, check: null as null | "issuers" | { shop: string }, find: "", kind: "", tell: false };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -109,6 +109,7 @@ function world(): MkWorld {
       shop("corner", "hint_shop", "corner.shop", 2400, { regular_off_bps: 500, own: { rule: "distance", base: unit(1), per_km: unit(0.5), most_metres: 10_000, by: "own_rider", minutes: 60 }, show_offers: true, pays_up_to: unit(1), site: "https://corner-shop.example/" }),
       shop("music", "sh_music_shop", "sound.house", 5200, { show_offers: true }),
     ],
+    mine: P.none ? [] : [{ id: "home", label: "home", line: "12 Market Street", away: { kitchen: P.far ? 90_000 : 900, corner: P.far ? 90_000 : 2400, music: P.far ? 90_000 : 5200 } }, { id: "work", label: "work", line: "Main Road 4", away: {} }],   // the cloud works each distance out (services/my_addresses.py)
     offers: P.far ? [] : [{ id: "partner-1", verified: true, fee: unit(2.5), minutes: 25, stars: 47 }, { id: "partner-2", verified: true, fee: unit(2), minutes: 70, stars: null }] };
 }
 const look = (): MkLook => ({ link: (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab"), cls: "mk-link" }), t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), listHint: t("mk_g_groceries"), amountHint: hintFor("amount", t, W.htmlLang()) });
@@ -266,7 +267,7 @@ function act(a: string): void {
 /** While someone types a name only the list changes, so the box keeps what is typed. */
 function ktList(): void { const box = document.createElement("div"); box.innerHTML = checkBody(); const now = document.querySelector("#screen .kt-list, #screen .kt > p.kt-card"), next = box.querySelector(".kt-list, .kt > p.kt-card"); if (now && next) now.replaceWith(next); }
 function load(k: Sample): void {
-  Object.assign(M, mkStart()); Object.assign(P, { step: null, way: "", id: "", at: 0, order: "", notified: false, far: k === "too_far", check: null, find: "", kind: "", tell: false }); CKS.reset();
+  Object.assign(M, mkStart()); Object.assign(P, { step: null, way: "", id: "", at: 0, order: "", notified: false, far: k === "too_far", none: k === "receive_no_address", check: null, find: "", kind: "", tell: false }); CKS.reset();
   const go = (p: MkPlace): void => { M.place = p; }, put = (...ids: string[]): void => ids.forEach((i) => mkAct(M, world(), `add:${ID[i]}`));
   if (k === "search") M.query = t("p_rice").split(" ")[0] ?? "";
   if (k === "nothing_found") M.query = "zzzz";

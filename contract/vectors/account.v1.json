@@ -53,6 +53,7 @@
    "orders",
    "transactions",
    "wallet",
+   "addresses",
    "billing",
    "memberships",
    "privacy",
