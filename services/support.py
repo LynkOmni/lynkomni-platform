@@ -36,6 +36,8 @@ class Support:
                                         priority int, state text, prev_state text, owner_kind text, owner text, authenticated int, created real, side text default 'internal');
         create table if not exists transfers(id integer primary key autoincrement, conv text, frm text, dest_kind text, dest text, reason text, status text,
                                              requested_at real, timeout_s real, retried int default 0);""")
+        from services.support_people import SupportPeople
+        s.people = SupportPeople(s)                       # needs, people on a ticket, earned skills, covered messages and a rest (SUPPORT 14.13 to 14.18)
     def _log(s, conv, actor, action, detail=None): s.c.store.append("_support", actor or "system", "support.audit", {"conv": conv, "action": action, "detail": detail})
     # agents, priority, routing
     def register_agent(s, agent, role, dept, languages=("en",), skills=None, country=None, rights=None, knows=()):
@@ -59,7 +61,7 @@ class Support:
         t = {"account": account or "", "desk": dept, "skill": need.get("skill", dept), "right": need.get("right"), "country": country, "region": support_route.region(country), "lang": language}
         rows = s.db.execute("select agent,dept,languages,skills,country,rights,knows from agents where available=1").fetchall()
         on = [{"id": a, "desk": d, "langs": json.loads(lg), "skills": json.loads(sk or "null"), "country": co, "region": support_route.region(co), "rights": json.loads(ri or "null"),
-               "knows": json.loads(kn or "[]"), "load": s._load(a), "last": 0} for a, d, lg, sk, co, ri, kn in rows if d == dept and a not in exclude]
+               "knows": json.loads(kn or "[]"), "load": s._load(a), "last": 0} for a, d, lg, sk, co, ri, kn in rows if d == dept and a not in exclude and not s.people.resting(a)]
         return support_route.choose(t, [h for h in on if h["load"] < support_route.REG["assignment"]["max_open"]])[0]
     # cases and conversations (separate records)
     def open_case(s, requester, category):

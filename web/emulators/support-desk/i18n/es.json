@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "c78811fc7a22901203fe96a721198ba3c1cd61f4bdc31a83ef3f2bc102e59c9d",
+ "source_sha256": "3f93d2e85becd44f4dd1506acefa4726fa1115abcb08fa24ca236b6a9a66559f",
  "texts": {
   "adk_asks": "El anunciante pide otra revisión",
   "adk_back": "Mostrarlo de nuevo",
@@ -297,6 +297,10 @@
   "sup_st_part": "Una parte no funciona",
   "sup_st_question": "Solo una pregunta",
   "sup_st_trouble": "Funciona con problemas",
-  "title": "Soporte"
+  "title": "Soporte",
+  "sud_fr": "Problemas nuevos o cambiados",
+  "sud_fr_give": "Dárselo al equipo",
+  "sud_fr_rule": "Una buena respuesta de práctica y recibe estos tickets.",
+  "sud_fr_write": "escriba un ticket de ejemplo"
  }
 }

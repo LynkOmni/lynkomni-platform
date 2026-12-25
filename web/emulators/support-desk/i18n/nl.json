@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "c78811fc7a22901203fe96a721198ba3c1cd61f4bdc31a83ef3f2bc102e59c9d",
+ "source_sha256": "3f93d2e85becd44f4dd1506acefa4726fa1115abcb08fa24ca236b6a9a66559f",
  "texts": {
   "adk_asks": "De adverteerder vraagt om een nieuwe beoordeling",
   "adk_back": "Weer tonen",
@@ -297,6 +297,10 @@
   "sup_st_part": "Een deel werkt niet",
   "sup_st_question": "Alleen een vraag",
   "sup_st_trouble": "Het werkt met moeite",
-  "title": "Ondersteuning"
+  "title": "Ondersteuning",
+  "sud_fr": "Nieuwe of gewijzigde problemen",
+  "sud_fr_give": "Geef het aan het team",
+  "sud_fr_rule": "Eén goed oefenantwoord en u krijgt deze tickets.",
+  "sud_fr_write": "schrijf een voorbeeldticket"
  }
 }

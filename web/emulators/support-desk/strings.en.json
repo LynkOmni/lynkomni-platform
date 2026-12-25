@@ -290,5 +290,9 @@
  "sud_rh_go": "Practise now",
  "sud_rh_res": "{ok} of {n} right",
  "sud_rh_good": "LynkAssist is ready.",
- "sud_rh_bad": "The change waits. Something went wrong in:"
+ "sud_rh_bad": "The change waits. Something went wrong in:",
+ "sud_fr": "New or changed problems",
+ "sud_fr_rule": "One good practice answer, and you get these tickets.",
+ "sud_fr_write": "write a sample ticket",
+ "sud_fr_give": "Give it to the team"
 }
