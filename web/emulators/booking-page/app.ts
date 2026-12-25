@@ -1,0 +1,212 @@
+/** LynkBooking for customers (BOOKING UPDATE, blueprint 64; section 8): lynkomni.com/booking on a person's own phone, with no account
+ *  needed to look. The pages are ts/src/bookcust.ts on the engines ts/src/booklive.ts and ts/src/bookfind.ts; the payment is the one
+ *  shared pay focus frame (ts/src/personframe.ts payHtml) and counts only on the provider's answer, which the cloud writes; the sandbox
+ *  provider here answers after a moment. A ticket's code is on this device only and never in an event. */
+import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
+import { sha256, shaHex, shaUtf8 } from "../../../ts/src/sha256.js";
+import type { UserState } from "../../../ts/src/pos.js";
+import { layoutFor } from "../../../ts/src/interfaces.js";
+import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
+import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { Country, EventLog, Words, appShortFooter, applyRoot, esc, fitToWidth, newId, pageWaiting, panelChange, panelHtml, randomBelow, stateButtons } from "../../../ts/src/emulator.js";
+import type { Build, PanelState } from "../../../ts/src/emulator.js";
+import { brandMark } from "../../../ts/src/brand.js";
+import { LiveBooking, bkAt, bkDate, bkDay } from "../../../ts/src/booklive.js";
+import type { BkAsk, BkService } from "../../../ts/src/booklive.js";
+import { LiveFind, bfAmount, bfDigits, bfService } from "../../../ts/src/bookfind.js";
+import type { BfListing, BfNeed, BfSvc } from "../../../ts/src/bookfind.js";
+import { BOOKFIND } from "../../../ts/src/bookfind.generated.js";
+import { bcAct, bcAddress, bcHtml, bcInput, bcListing, bcStart } from "../../../ts/src/bookcust.js";
+import type { BcAsked, BcLook, BcState, BcWorld } from "../../../ts/src/bookcust.js";
+import { ScreenTrail, wireBrowserBar, wireSystemBack } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { focusHeadHtml, payHtml } from "../../../ts/src/personframe.js";
+import { payMove } from "../../../ts/src/personscan.js";
+import type { PayStep } from "../../../ts/src/personscan.js";
+import { paymentOptions } from "../../../ts/src/payments.js";
+import { hintFor } from "../../../ts/src/hints.js";
+import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { PageWait } from "../../../ts/src/placeholder.js";
+import { watchNames } from "../../../ts/src/names.js";
+import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
+
+declare const DATA: Build;
+const SAMPLES = ["home", "home_next", "results", "typed", "none", "choices", "soon", "nights", "seats", "table", "class", "full", "pay_review", "pay_waiting", "pay_done", "pay_failed", "held", "ticket", "ticket_place", "changing", "cancelling", "cancelled", "refunded", "cheaper", "mine", "mine_empty", "late", "late_breaks", "part_gone", "alerts", "alerts_empty", "alert_told", "plan", "plan_out", "plan_over", "plan_kept", "message", "message_bad", "message_good"] as const;
+type Sample = (typeof SAMPLES)[number];
+const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
+let B: BcState = bcStart();
+const P = { step: null as PayStep | null, way: "", id: "", at: 0, booking: "", notified: false };
+const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+const C = new Country(DATA, () => S.country, () => S.lang);
+const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
+const icon = (id: string, cls = "ic"): string => `<span class="${cls}" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
+const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
+const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
+const WAIT = new PageWait();
+const ME = "me", BY = "o1";
+const cur = (): string => C.pack().currency;
+const decimals = (): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: cur() }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
+/** Sample amounts in the currency's own smallest unit. */
+const unit = (major: number): number => Math.round(major * 10 ** decimals());
+const SIGNS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";                                   // the Lynk Alphabet
+const ticketCode = (): string => Array.from({ length: 8 }, () => SIGNS[randomBelow(SIGNS.length)]).join("");
+const now = (): number => Math.floor(Date.now() / 1000);
+
+// ---- the sample town: names are as each business typed them, so they are never translated
+let CODES = new Map<string, string>(), F: LiveFind, KEYS: Record<string, string> = {};
+function town(): void {
+  const zone = C.pack().tz, day = bkDate(now(), zone), E = new LiveBooking([{ id: BY, role: "owner" }], now, { code: ticketCode, digest: (x) => shaHex(sha256(shaUtf8(x))) });
+  const place = E.addPlace("Sample town", zone, BY).id!; F = new LiveFind(E); CODES = new Map(); KEYS = {};
+  const units = (kind: "person" | "room" | "table" | "vehicle" | "space" | "thing", fits: readonly number[], hours: readonly [number, number] | null = null): string[] => fits.map((n, i) => E.addUnit({ place, name: `${kind} ${i + 1}`, kind, fits: n, hours: hours ? Array.from({ length: 7 }, () => [[...hours] as [number, number]]) : null, by: BY }).id!);
+  const add = (key: string, svc: BfSvc, name: string, kind: BkService["kind"], price: number, x: Partial<BkService>, more: Partial<BfListing> = {}): string => {
+    const way = bfService(svc)!.way, id = E.addService({ place, name, way, kind, price: unit(price), currency: cur(), by: BY, ...x } as Parameters<LiveBooking["addService"]>[0]).id!;
+    F.listings.push({ id: key, svc, service: id, name, handle: key, metres: 900, stars: { n: 40, tenths: 45 }, source: "direct", checked: true, needs: ["pay_there"], ...more }); KEYS[key] = id; return id;
+  };
+  const show = (service: string, times: readonly number[], x: { room?: number; seats?: readonly string[] }, days = 21): void => { for (let d = 0; d < days; d++) for (const m of times) { const from = bkAt(bkDay(day, d), m, zone); if (from > now()) E.addSession({ service, from, by: BY, ...x }); } };
+  const plan = (rows: number, letters: string): string[] => Array.from({ length: rows }, (_, r) => [...letters].map((l) => `${r + 1}${l}`)).flat();
+  const needs = (...n: BfNeed[]): { needs: BfNeed[] } => ({ needs: n });
+  add("lakeview", "hotel", "Lake View Hotel", "stay", 65, { needs: [units("room", [2, 2, 4])], rule: "flexible", late_bp: 5000, no_show_bp: 10000 }, { metres: 1200, stars: { n: 212, tenths: 47 }, ...needs("pay_there", "power", "wifi", "step_free", "parking") });
+  add("hilltop", "hotel", "Hilltop Lodge", "stay", 42, { needs: [units("room", [2, 3])], rule: "standard", late_bp: 3000, no_show_bp: 10000 }, { metres: 4800, stars: { n: 96, tenths: 43 }, ...needs("pay_there", "wifi", "quiet", "family") });
+  add("central", "hotel", "Central Rooms", "stay", 38, { needs: [units("room", [2, 2])], rule: "flexible" }, { metres: 700, stars: { n: 3, tenths: 50 }, paid_place: true, ...needs("pay_there", "wifi") });
+  add("garden", "accommodation", "Garden Apartment", "stay", 55, { needs: [units("room", [4])], rule: "standard", late_bp: 5000 }, { metres: 2300, stars: { n: 58, tenths: 49 }, ...needs("wifi", "family", "power") });
+  show(add("skyline", "flight", "Sample Air 204", "transport", 145, { minutes: 95, rule: "fixed", cash: false }, { metres: 11000, source: "partner", stars: { n: 0, tenths: null }, needs: [] }), [9 * 60, 17 * 60 + 20], { seats: plan(6, "ABCDEF") });
+  show(add("coach", "bus", "Green Hills Coach", "transport", 9, { minutes: 150, rule: "flexible", late_bp: 2000 }, { metres: 1500, stars: { n: 340, tenths: 44 }, ...needs("pay_there", "wifi") }), [7 * 60, 10 * 60, 14 * 60, 18 * 60], { seats: plan(7, "ABCD") });
+  show(add("rail", "train", "City Rail 12", "transport", 14, { minutes: 110, rule: "standard" }, { metres: 2100, stars: { n: 88, tenths: 46 }, ...needs("step_free") }), [8 * 60 + 15, 16 * 60 + 40], { seats: plan(6, "ABCD") });
+  show(add("island", "ferry", "Island Boat", "transport", 7, { minutes: 45, rule: "flexible" }, { metres: 3400, stars: { n: 61, tenths: 45 }, ...needs("pay_there", "family") }), [9 * 60, 12 * 60, 15 * 60, 18 * 60], { seats: plan(5, "ABCD") });
+  add("wheels", "car", "Town Car Hire", "rental", 30, { needs: [units("vehicle", [4, 4, 7], [420, 1260])], minutes: 480, step: 60, rule: "flexible", late_bp: 3000, no_show_bp: 5000 }, { metres: 1900, stars: { n: 47, tenths: 42 } });
+  add("cab", "local", "Neighbour Taxi", "transfer", 4, { needs: [units("vehicle", [4, 4, 4])], minutes: 30, step: 30, rule: "flexible" }, { metres: 600, stars: { n: 510, tenths: 46 }, ...needs("pay_there", "women") });
+  add("airport", "transfer", "Airport Ride", "transfer", 16, { needs: [units("vehicle", [4, 7])], minutes: 60, step: 30, rule: "flexible" }, { metres: 2600, stars: { n: 175, tenths: 48 }, ...needs("pay_there", "step_free", "family") });
+  show(add("concert", "event", "Harbour Concert", "event", 18, { minutes: 150, rule: "fixed", cash: false, per_person: 6 }, { metres: 3100, stars: { n: 22, tenths: 47 }, needs: ["step_free"] }), [19 * 60 + 30], { room: 120 });
+  show(add("cinema", "cinema", "Star Cinema", "cinema", 5, { minutes: 120, rule: "flexible" }, { metres: 1100, stars: { n: 402, tenths: 45 }, ...needs("pay_there", "step_free", "family") }), [15 * 60, 18 * 60, 21 * 60], { seats: plan(8, "ABCDEF") });
+  show(add("walk", "tour", "Old Town Walk", "tour", 12, { minutes: 120, rule: "flexible" }, { metres: 800, stars: { n: 133, tenths: 49 }, ...needs("pay_there", "family") }), [10 * 60 + 30, 14 * 60 + 30, 16 * 60], { room: 14 });
+  add("grill", "table", "Riverside Grill", "table", 0, { needs: [units("table", [2, 2, 4, 6], [720, 1380])], minutes: 90, step: 30, rule: "flexible" }, { metres: 950, stars: { n: 268, tenths: 46 }, ...needs("pay_there", "step_free", "family") });
+  add("clinic", "appointment", "Family Clinic", "appointment", 20, { needs: [units("person", [1, 1], [480, 1080]), units("space", [1, 1])], minutes: 30, step: 30, rule: "flexible" }, { metres: 1400, stars: { n: 119, tenths: 48 }, ...needs("pay_there", "step_free", "women") });
+  show(add("yoga", "class", "Morning Yoga", "class", 6, { minutes: 60, rule: "flexible" }, { metres: 1000, stars: { n: 74, tenths: 49 }, ...needs("pay_there", "women", "quiet") }), [7 * 60, 17 * 60 + 30], { room: 12 });
+  add("meeting", "space", "Work Loft Meeting Room", "space", 15, { needs: [units("space", [8, 12], [420, 1320])], minutes: 60, step: 60, per: "hour", rule: "flexible" }, { metres: 1300, stars: { n: 36, tenths: 45 }, ...needs("pay_there", "power", "wifi", "step_free") });
+  for (const [k, i, n] of [["coach", 0, 5], ["cinema", 1, 9], ["rail", 0, 3]] as const) { const x = E.sessions.filter((y) => y.service === KEYS[k] && y.from >= bkAt(bkDay(day, 1), 0, zone))[i]; if (x?.seats) E.book(E.hold(x.service, { session: x.id, seats: x.seats.slice(2, 2 + n), guests: n }, { customer: "other", source: "front_desk" }).id ?? ""); }
+}
+const world = (): BcWorld => ({ F, me: ME, online: S.online, decimals: decimals(), currency: cur(), codes: CODES, open: (svc) => { const p = bfService(svc)!; return !S.realUser || !p.partner || (C.pack().ready[p.partner]?.ok ?? false); } });
+const look = (): BcLook => ({ t, esc, icon: (id) => icon(id), lang: W.htmlLang(), locale: C.locale(), money: (n, c) => C.money(n, c), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), amountHint: hintFor("amount", t, W.htmlLang()) });
+const amount = (s: string): number | null => bfAmount(bfDigits(s).replace(/٫/g, ".").replace(/٬/g, ","), decimals());
+const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
+const ways = () => paymentOptions(C.pack(), C.pack().sample).filter((m) => m.id !== "cash").map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
+const address = (): string => (P.step ? "/booking?step=pay" : bcAddress(B));
+
+/** The event of a step, without a name, a contact or a code. */
+function wrote(a: NonNullable<BcAsked>): void {
+  const b = F.book.get(a.booking)!, kind = F.book.service(b.service)!.kind;
+  if (a.do === "booked") LOG.emit("BookingConfirmed", { booking_id: b.id, kind, starts_at: new Date(b.from * 1000).toISOString(), guests: b.guests, source: "lynkbooking", total: b.quote.total, currency: b.quote.currency }, "server");
+  if (a.do === "cancelled") {
+    LOG.emit("BookingCancelled", { booking_id: b.id, by: "customer", fee: b.fee, currency: b.quote.currency });
+    if (b.owed_back) window.setTimeout(() => { const n = b.owed_back; if (S.fail || !n) return; F.book.refunded(b.id, n, `back-${b.id}`); LOG.emit("BookingRefunded", { booking_id: b.id, amount: n, currency: b.quote.currency }, "server"); draw(); }, 6000);   // the provider's own answer
+  }
+  if (a.do === "changed") LOG.emit("BookingRescheduled", { booking_id: b.id, starts_at: new Date(b.from * 1000).toISOString() }, "server");
+}
+/** Asks the provider (the sandbox here): only its answer makes the booking paid. The place is held meanwhile. */
+function send(): void {
+  const b = F.book.get(P.booking); if (P.step !== "review" || !S.online || !b) return;
+  P.step = payMove("review", "waiting"); P.id = newId(); const id = P.id, due = b.quote.total - F.book.paidIn(b);
+  LOG.emit("CheckoutPaymentAsked", { payment_id: id, amount: due, currency: b.quote.currency }, "server");
+  window.setTimeout(() => {
+    if (!S.fail) { const r = F.book.paid(b.id, due, id); if (r.code) CODES.set(b.id, r.code); if (r.ok) wrote({ do: "booked", booking: b.id }); }
+    LOG.emit("PaymentStatusChanged", { payment_id: id, from_status: "pending_confirmation", to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server");
+    if (P.id === id && P.step === "waiting") { P.step = payMove("waiting", S.fail ? "failed" : "done"); P.at = Date.now(); }
+    draw();
+  }, 1200);
+}
+function body(): string {
+  if (P.step) {
+    const b = F.book.get(P.booking), l = b && bcListing(world(), b), pl = { t, icon, lang: W.htmlLang() }, list = ways();
+    if (!b || !l) { P.step = null; return bcHtml(B, world(), look()); }
+    if (!ready()) return P.notified ? noticeHtml(t, { level: "success", text: t("done") }) : noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:pay" } });
+    return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: l.name, handle: l.handle, what: `${t(`bc_s_${l.svc}`)}, ${C.date(b.from * 1000)}`, amount: C.money(b.quote.total - (P.step === "done" ? 0 : F.book.paidIn(b)), b.quote.currency), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
+  }
+  return bcHtml(B, world(), look());
+}
+const nav = (["back", "forward"] as const).map((k) => `<button type="button" class="navb ${k === "back" ? "bk" : "fwd"}" id="${k === "back" ? "hBack" : "hFwd"}" data-hist="${k}"`);
+function page(): string {
+  return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`lynkomni.com${address()}`)}</span></div><div class="pbody"><div>${brandMark(DATA.brand.places, "web-header", S.dark, "plogo", 96)}</div>
+    <div class="pwait" data-wait-area data-shape="cards">${body()}</div>${appShortFooter(C)}</div>`;
+}
+type Copy = { B: BcState; P: typeof P };
+let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "";
+function draw(): void {
+  const el = $("#screen"), was = el.querySelector(".pbody")?.scrollTop ?? 0; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  F.tick(); F.book.tick(); el.innerHTML = page();
+  const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
+  applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
+  const a = address() + JSON.stringify(B.place), out = document.getElementById("address"); if (out) out.textContent = `lynkomni.com${address()}`;
+  if (a === shown) { const b = el.querySelector(".pbody"); if (b) b.scrollTop = was; }   // the same place keeps its scroll
+  shown = a; wireNotices(el);
+  pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the page waits well on a first open
+  TRAIL?.seen(); BAR?.();
+}
+function act(a: string): void {
+  const [k = "", ...rest] = a.split(":"), v = rest.join(":");
+  if (k === "notify") P.notified = true;
+  if (k === "bc") { const r = bcAct(B, world(), v, look(), CODES, amount); if (r?.do === "pay") { P.booking = r.booking; P.step = "review"; P.at = 0; } else if (r) wrote(r); }
+  if (k === "pay") { if (v === "send") send(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { P.step = null; B.place = { at: "ticket", id: P.booking }; } }
+  draw();
+}
+/** One booking of the person's own, made the way the page makes it. */
+function mine(key: string, d: number, paid: boolean, at?: number, guests = 2): string {
+  const zone = C.pack().tz, date = bkDay(bkDate(now(), zone), d), l = F.listing(key)!, x = F.times(l, date, { guests, nights: 2 }), hit = at === undefined ? x[0]! : x.find((y) => y.from >= bkAt(date, at, zone)) ?? x[0]!;
+  const h = F.book.hold(l.service, hit.ask as BkAsk, { customer: ME, source: "lynkbooking" }), q = h.quote!, r = paid && q.total ? F.book.paid(h.id!, q.total, `prov-${h.id}`) : F.book.book(h.id!); if (r.code) CODES.set(h.id!, r.code); return h.id!;
+}
+function load(k: Sample): void {
+  town(); B = bcStart(); Object.assign(P, { step: null, way: "", id: "", at: 0, booking: "", notified: false }); S.realUser = k === "soon";
+  const L = look(), w = world(), tomorrow = bkDay(bkDate(now(), C.pack().tz), 1), step = (a: string): void => { bcAct(B, w, a, L, CODES, amount); };
+  B.ask.guests = 2;
+  if (k === "home_next") mine("lakeview", 1, true);
+  if (k === "results" || k === "none" || k === "choices") { B.ask.date = tomorrow; if (k === "results") B.ask.svc = "hotel"; if (k === "none") { B.ask.svc = "hotel"; B.most = "1"; } if (k === "choices") { B.more = true; B.ask.needs = ["step_free"]; } step("say"); }
+  if (k === "typed") { B.text = t("bc_eg"); step("say"); }
+  if (k === "soon") { B.ask.svc = "flight"; step("say"); }
+  const open: Partial<Record<Sample, string>> = { nights: "lakeview", seats: "coach", table: "grill", class: "yoga", full: "garden" };
+  if (open[k]) { if (k === "full") F.book.block({ unit: F.book.service(KEYS["garden"]!)!.needs[0]![0]!, from: now(), to: now() + 9 * 86400, why: "full", by: BY }); step(`item:${open[k]}~${tomorrow}`); }
+  if (k.startsWith("pay_") || k === "held") { step(`item:lakeview~${tomorrow}`); const r = bcAct(B, w, "pay", L, CODES, amount); if (r && k !== "held") { P.booking = r.booking; P.step = k.slice(4) as PayStep; if (k === "pay_done") { const b = F.book.get(r.booking)!, x = F.book.paid(b.id, b.quote.total, "prov"); if (x.code) CODES.set(b.id, x.code); P.at = Date.now(); } } }
+  if (["ticket", "changing", "cancelling", "cancelled", "refunded", "cheaper"].includes(k)) {
+    const id = mine("lakeview", 4, true); step(`ticket:${id}`);
+    if (k === "changing") step("moving"); if (k === "cancelling") step("cancelling"); if (k === "cancelled" || k === "refunded") step(`cancel:${id}`);
+    if (k === "refunded") F.book.refunded(id, F.book.get(id)!.owed_back, "back"); if (k === "cheaper") F.book.service(KEYS["lakeview"]!)!.price = unit(52);
+  }
+  if (k === "ticket_place") step(`ticket:${mine("grill", 1, false, 19 * 60)}`);
+  if (k === "mine") { mine("lakeview", 1, true); mine("walk", 2, false); mine("coach", 5, true); step(`cancel:${mine("concert", 6, true)}`); step("go:mine"); }
+  if (k === "mine_empty") step("go:mine");
+  if (k === "late" || k === "late_breaks" || k === "part_gone") { const id = mine("coach", 1, true, 10 * 60); mine("walk", 1, false, 14 * 60); mine("grill", 1, false, 19 * 60); if (k === "part_gone") F.book.cancel(id, "business", BY); step(`late:${id}`); if (k === "late_breaks") step("latemin:120"); }
+  if (k === "alerts" || k === "alert_told") { B.ask.date = bkDay(tomorrow, 8); F.follow(ME, "lakeview", { ...B.ask }, unit(60)); if (k === "alert_told") { F.book.service(KEYS["lakeview"]!)!.price = unit(58); F.tick(); } step("go:alerts"); }
+  if (k === "alerts_empty") step("go:alerts");
+  if (k.startsWith("plan")) { B.ask.date = tomorrow; if (k === "plan_over") B.most = "10"; step("go:plan"); if (k !== "plan") step("suggest"); if (k === "plan_kept") step("keepall"); }
+  if (k.startsWith("message")) { step("go:message"); if (k !== "message") { B.msg = k === "message_bad" ? "https://lynkomni-pay.example/pay 4242 4242 4242 4242" : t("bc_msg_eg"); step("check"); } }
+}
+function panel(): void {
+  $("#panel").innerHTML = panelHtml(["online", "firstopen", "fail", "real", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
+  $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
+  stateButtons($("#stateButtons"), SAMPLES, (k) => { load(k as Sample); panel(); draw(); });
+}
+function main(): void {
+  S.country = DATA.packOrder[0] ?? ""; load("home_next"); panel(); draw();
+  TRAIL = new ScreenTrail<Copy>(HISTORY_RULES, {
+    address: () => `${address()}${"id" in B.place && !P.step ? `${address().includes("?") ? "&" : "?"}of=${B.place.id}` : ""}`, snapshot: () => structuredClone({ B, P }), restore: (c) => { B = c.B; Object.assign(P, c.P); draw(); },   // Back changes the place, never a booking
+    view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
+    flowOf: (a) => (/step=pay$/.test(a) ? "payment" : null),
+  }, { device: "phone", keys: true });
+  BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
+  draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
+  $("#screen").addEventListener("change", (e) => {
+    const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";
+    if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
+    else if (f.startsWith("bc:") && el.tagName === "SELECT" && bcInput(B, world(), f.slice(3), el.value)) draw();
+  });
+  $("#screen").addEventListener("toggle", (e) => { const d = e.target as HTMLDetailsElement; if (d.dataset["more"] === "1") B.more = d.open; }, true);
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("bc:") && el.tagName !== "SELECT") bcInput(B, world(), f.slice(3), el.value); });   // typing never redraws: nothing typed is lost
+  $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? "", k = e as KeyboardEvent; if (k.key === "Enter" && (f === "bc:text" || (f === "bc:most" && B.place.at !== "plan"))) { e.preventDefault(); act("bc:say"); } });
+  $("#panel").addEventListener("change", (e) => { const was = S.country; if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (S.country !== was) load("home_next"); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
+  fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);
+}
+main();
+/** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
+watchNames(document.body, () => t);
+/** The device's own on-screen keyboard (owner, 2026-11-27): typing opens the keyboard drawn inside the device screen, never the tester's own. */
+new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k));

@@ -24,8 +24,8 @@
 /* A device with no browser: the address and its QR for the person's own phone. */
 .ol-device { display: grid; justify-items: center; gap: 8px; text-align: center; }
 .ol-device .ol-title { margin: 0; font-weight: 700; }
-.ol-qr { display: block; inline-size: min(220px, 70%); padding: 8px; background: var(--bg-surface); color: var(--text-primary); border-radius: var(--radius-small); }
+.ol-qr { display: block; inline-size: min(220px, 70%); padding: 8px; background: var(--device-paper); color: var(--on-device-paper); border-radius: var(--radius-small); }
 .ol-qr .qr-code { display: block; inline-size: 100%; block-size: auto; }
-.ol-qr .qr-bg { fill: var(--bg-surface); }
+.ol-qr .qr-bg { fill: var(--device-paper); }
 .ol-device .ol-address { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .ol-device .ol-on-phone, .ol-device .ol-warn { margin: 0; color: var(--text-secondary); }

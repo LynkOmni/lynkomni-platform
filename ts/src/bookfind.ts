@@ -73,7 +73,8 @@ export class LiveFind {
   plan(parts: readonly BfSvc[], a: Omit<BfAsk, "svc" | "sort">): BfPlan {
     const picked: BfRow[] = [], missing: BfSvc[] = [], gap = BF.trip.gap_min * 60;
     const wanted = [...new Set(parts)].slice(0, BF.plan.parts_max);
-    const choices = (svc: BfSvc): BfRow[] => this.find({ ...a, svc, max: null, sort: "best" }).rows.filter((r) => !r.other_day).flatMap((r) => this.times(r.listing, r.date, a).map((x) => ({ ...r, ...x })));
+    const awake = (r: BfRow): number => { const s = this.book.service(r.listing.service)!, z = this.book.zone(s); return s.way === "nights" || (r.from >= bkAt(r.date, BF.plan.day_from_min, z) && r.from <= bkAt(r.date, BF.plan.day_to_min, z)) ? 0 : 1; };   // daytime first
+    const choices = (svc: BfSvc): BfRow[] => this.find({ ...a, svc, max: null, sort: "best" }).rows.filter((r) => !r.other_day).flatMap((r) => this.times(r.listing, r.date, a).map((x) => ({ ...r, ...x }))).map((r, i) => ({ r, i, night: awake(r) })).sort((x, y) => x.night - y.night || x.i - y.i).map((x) => x.r);
     const clash = (r: BfRow, but: BfRow | null): boolean => bfService(r.listing.svc)!.way !== "nights" && picked.some((p) => p !== but && bfService(p.listing.svc)!.way !== "nights" && r.from < p.to + gap && p.from < r.to + gap);
     for (const svc of wanted) { const c = choices(svc).find((r) => !clash(r, null)); if (c) picked.push(c); else missing.push(svc); }
     const sum = (): number => picked.reduce((n, r) => n + r.quote.total, 0), one = new Set(picked.map((r) => r.quote.currency)).size < 2;

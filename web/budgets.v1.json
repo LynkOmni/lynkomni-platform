@@ -293,6 +293,12 @@
    "file_kb": 2060,
    "file_kb_reason": "New in build section 7 (lane M3): LynkMarket and the shop page, the order service with the shared tracker, the shopping helper and search with a picture (read on the device, so its barcode and likeness readers travel with the page), with Back and Forward, the one shared pay step (and the parts it brings), pictures and logos, names with their plain words and its words in all 51 languages."
   },
+  "booking-page": {
+   "first_tap": "[data-act=\"bc:go:mine\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "New in build section 8: LynkBooking for customers, one search over 16 services with the booking engine itself, seats, tickets, a planner, price alerts and the message check, the one shared pay step (and the parts it brings) and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "booking-front-desk": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
