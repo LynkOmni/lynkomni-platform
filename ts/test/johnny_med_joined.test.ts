@@ -9,7 +9,7 @@ import type { MedRole, MedStaff } from "../src/medcare.js";
 import { LiveJourneys, LiveListening, LiveVoicePlan, medAsk } from "../src/medjourney.js";
 import type { MedAsked, MedDoor, MedJourneyName, MedPack } from "../src/medjourney.js";
 
-const T0 = 29_000_000, ROLES = Object.keys(HEALTH_REG.roles) as MedRole[], TEAM: MedStaff[] = ROLES.map((r) => ({ id: r, role: r }));
+const T0 = 29_000_000, ROLES = (Object.keys(HEALTH_REG.roles) as MedRole[]).filter((r) => r !== "kiosk") /* a machine, not a person: it asks nothing */, TEAM: MedStaff[] = ROLES.map((r) => ({ id: r, role: r }));
 const ok = <X extends { ok: boolean }>(x: X): Extract<X, { ok: true }> => { assert.ok(x.ok, JSON.stringify(x)); return x as Extract<X, { ok: true }>; };
 const why = (x: { ok: boolean; why?: string }): string | undefined => { assert.equal(x.ok, false); return x.why; };
 const role = (p: string) => (ROLES as string[]).includes(p) ? (p as MedRole) : null;

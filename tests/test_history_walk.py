@@ -118,8 +118,8 @@ class BackAndForwardEverywhere(unittest.TestCase):
                         steps = 0
                         while pr[can] and steps < 80:
                             q = self.press_and_leave(pg, keys)
-                            if e == "lynk-kiosk" and way == "back" and q["index"] == 0 and not q["canForward"]:
-                                pr = q; break   # back at the kiosk's start ends the visit and clears it (102.12)
+                            if e in ("lynk-kiosk", "health-checkin") and way == "back" and q["index"] == 0 and not q["canForward"]:
+                                pr = q; break   # back at a kiosk's start ends the visit and clears it (102.12)
                             self.assertEqual(q["index"], pr["index"] + (-1 if way == "back" else 1), f"{way} moves one place at a time")
                             self.assertEqual(q["shown"], q["here"], f"{way}: the screen shows {q['shown']} but the trail is at {q['here']}")
                             pr, steps = q, steps + 1

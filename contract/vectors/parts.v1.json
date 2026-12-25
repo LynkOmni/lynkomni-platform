@@ -8302,7 +8302,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -8384,7 +8390,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -8466,7 +8478,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -8522,7 +8540,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -8578,7 +8602,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -8696,7 +8726,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -8795,7 +8831,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -8913,7 +8955,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -8995,7 +9043,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -9328,7 +9382,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -9395,7 +9455,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -9451,7 +9517,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -9633,7 +9705,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -9700,7 +9778,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -9756,7 +9840,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -9838,7 +9928,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -9894,7 +9990,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -10139,7 +10241,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -10195,7 +10303,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -12084,7 +12198,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -12244,7 +12364,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -12510,7 +12636,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -12566,7 +12698,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -13262,7 +13400,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -13598,7 +13742,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -13931,7 +14081,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -14683,7 +14839,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -14843,7 +15005,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -14951,7 +15119,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -15059,7 +15233,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -15167,7 +15347,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -15275,7 +15461,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -15383,7 +15575,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -15491,7 +15689,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -15599,7 +15803,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -16303,7 +16513,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -16359,7 +16575,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -16519,7 +16741,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -16575,7 +16803,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -16795,7 +17029,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -16903,7 +17143,13 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
    ]
   },
   {
@@ -16971,6 +17217,1258 @@
     "/guard/assets",
     "/guard/rentals",
     "/guard/gate"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/waiting",
+   "trail": [
+    "/",
+    "/health/waiting"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/visit",
+   "trail": [
+    "/",
+    "/health/visit"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/tests",
+   "trail": [
+    "/",
+    "/health/tests"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/tests/sample",
+   "trail": [
+    "/",
+    "/health/tests",
+    "/health/tests/sample"
+   ],
+   "up": "/health/tests",
+   "siblings": [
+    "/health/tests/quality",
+    "/health/tests/machine",
+    "/health/tests/released"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/tests/quality",
+   "trail": [
+    "/",
+    "/health/tests",
+    "/health/tests/quality"
+   ],
+   "up": "/health/tests",
+   "siblings": [
+    "/health/tests/sample",
+    "/health/tests/machine",
+    "/health/tests/released"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/tests/machine",
+   "trail": [
+    "/",
+    "/health/tests",
+    "/health/tests/machine"
+   ],
+   "up": "/health/tests",
+   "siblings": [
+    "/health/tests/sample",
+    "/health/tests/quality",
+    "/health/tests/released"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/tests/released",
+   "trail": [
+    "/",
+    "/health/tests",
+    "/health/tests/released"
+   ],
+   "up": "/health/tests",
+   "siblings": [
+    "/health/tests/sample",
+    "/health/tests/quality",
+    "/health/tests/machine"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines",
+   "trail": [
+    "/",
+    "/health/medicines"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/pack",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/pack"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/packed",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/packed"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/stock",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/stock"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/batch",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/batch"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/controlled",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/controlled"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/orders",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/orders"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/orders/arrived",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/orders",
+    "/health/medicines/orders/arrived"
+   ],
+   "up": "/health/medicines/orders",
+   "siblings": []
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/recalls",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/recalls"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/questions",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/questions"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/open",
+   "trail": [
+    "/",
+    "/health/open"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward",
+   "trail": [
+    "/",
+    "/health/ward"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward/patient",
+   "trail": [
+    "/",
+    "/health/ward",
+    "/health/ward/patient"
+   ],
+   "up": "/health/ward",
+   "siblings": [
+    "/health/ward/round",
+    "/health/ward/dose",
+    "/health/ward/shift"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward/round",
+   "trail": [
+    "/",
+    "/health/ward",
+    "/health/ward/round"
+   ],
+   "up": "/health/ward",
+   "siblings": [
+    "/health/ward/patient",
+    "/health/ward/dose",
+    "/health/ward/shift"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward/dose",
+   "trail": [
+    "/",
+    "/health/ward",
+    "/health/ward/dose"
+   ],
+   "up": "/health/ward",
+   "siblings": [
+    "/health/ward/patient",
+    "/health/ward/round",
+    "/health/ward/shift"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward/shift",
+   "trail": [
+    "/",
+    "/health/ward",
+    "/health/ward/shift"
+   ],
+   "up": "/health/ward",
+   "siblings": [
+    "/health/ward/patient",
+    "/health/ward/round",
+    "/health/ward/dose"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/homes",
+   "trail": [
+    "/",
+    "/health/homes"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/homes/today",
+   "trail": [
+    "/",
+    "/health/homes",
+    "/health/homes/today"
+   ],
+   "up": "/health/homes",
+   "siblings": [
+    "/health/homes/home",
+    "/health/homes/person",
+    "/health/homes/box",
+    "/health/homes/team"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/homes/home",
+   "trail": [
+    "/",
+    "/health/homes",
+    "/health/homes/home"
+   ],
+   "up": "/health/homes",
+   "siblings": [
+    "/health/homes/today",
+    "/health/homes/person",
+    "/health/homes/box",
+    "/health/homes/team"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/homes/person",
+   "trail": [
+    "/",
+    "/health/homes",
+    "/health/homes/person"
+   ],
+   "up": "/health/homes",
+   "siblings": [
+    "/health/homes/today",
+    "/health/homes/home",
+    "/health/homes/box",
+    "/health/homes/team"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/homes/box",
+   "trail": [
+    "/",
+    "/health/homes",
+    "/health/homes/box"
+   ],
+   "up": "/health/homes",
+   "siblings": [
+    "/health/homes/today",
+    "/health/homes/home",
+    "/health/homes/person",
+    "/health/homes/team"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/homes/team",
+   "trail": [
+    "/",
+    "/health/homes",
+    "/health/homes/team"
+   ],
+   "up": "/health/homes",
+   "siblings": [
+    "/health/homes/today",
+    "/health/homes/home",
+    "/health/homes/person",
+    "/health/homes/box"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/check-in",
+   "trail": [
+    "/",
+    "/health/check-in"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/board",
+    "/health/cover",
+    "/health/supply"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/board",
+   "trail": [
+    "/",
+    "/health/board"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/cover",
+    "/health/supply"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/cover",
+   "trail": [
+    "/",
+    "/health/cover"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/supply"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/cover/claim",
+   "trail": [
+    "/",
+    "/health/cover",
+    "/health/cover/claim"
+   ],
+   "up": "/health/cover",
+   "siblings": [
+    "/health/cover/approvals",
+    "/health/cover/members",
+    "/health/cover/payments",
+    "/health/cover/report"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/cover/approvals",
+   "trail": [
+    "/",
+    "/health/cover",
+    "/health/cover/approvals"
+   ],
+   "up": "/health/cover",
+   "siblings": [
+    "/health/cover/claim",
+    "/health/cover/members",
+    "/health/cover/payments",
+    "/health/cover/report"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/cover/members",
+   "trail": [
+    "/",
+    "/health/cover",
+    "/health/cover/members"
+   ],
+   "up": "/health/cover",
+   "siblings": [
+    "/health/cover/claim",
+    "/health/cover/approvals",
+    "/health/cover/payments",
+    "/health/cover/report"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/cover/payments",
+   "trail": [
+    "/",
+    "/health/cover",
+    "/health/cover/payments"
+   ],
+   "up": "/health/cover",
+   "siblings": [
+    "/health/cover/claim",
+    "/health/cover/approvals",
+    "/health/cover/members",
+    "/health/cover/report"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/cover/report",
+   "trail": [
+    "/",
+    "/health/cover",
+    "/health/cover/report"
+   ],
+   "up": "/health/cover",
+   "siblings": [
+    "/health/cover/claim",
+    "/health/cover/approvals",
+    "/health/cover/members",
+    "/health/cover/payments"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/supply",
+   "trail": [
+    "/",
+    "/health/supply"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward",
+    "/health/homes",
+    "/health/check-in",
+    "/health/board",
+    "/health/cover"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/supply/order",
+   "trail": [
+    "/",
+    "/health/supply",
+    "/health/supply/order"
+   ],
+   "up": "/health/supply",
+   "siblings": [
+    "/health/supply/packing",
+    "/health/supply/pack",
+    "/health/supply/stock",
+    "/health/supply/arrived",
+    "/health/supply/recalls",
+    "/health/supply/report"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/supply/packing",
+   "trail": [
+    "/",
+    "/health/supply",
+    "/health/supply/packing"
+   ],
+   "up": "/health/supply",
+   "siblings": [
+    "/health/supply/order",
+    "/health/supply/pack",
+    "/health/supply/stock",
+    "/health/supply/arrived",
+    "/health/supply/recalls",
+    "/health/supply/report"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/supply/pack",
+   "trail": [
+    "/",
+    "/health/supply",
+    "/health/supply/pack"
+   ],
+   "up": "/health/supply",
+   "siblings": [
+    "/health/supply/order",
+    "/health/supply/packing",
+    "/health/supply/stock",
+    "/health/supply/arrived",
+    "/health/supply/recalls",
+    "/health/supply/report"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/supply/stock",
+   "trail": [
+    "/",
+    "/health/supply",
+    "/health/supply/stock"
+   ],
+   "up": "/health/supply",
+   "siblings": [
+    "/health/supply/order",
+    "/health/supply/packing",
+    "/health/supply/pack",
+    "/health/supply/arrived",
+    "/health/supply/recalls",
+    "/health/supply/report"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/supply/arrived",
+   "trail": [
+    "/",
+    "/health/supply",
+    "/health/supply/arrived"
+   ],
+   "up": "/health/supply",
+   "siblings": [
+    "/health/supply/order",
+    "/health/supply/packing",
+    "/health/supply/pack",
+    "/health/supply/stock",
+    "/health/supply/recalls",
+    "/health/supply/report"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/supply/recalls",
+   "trail": [
+    "/",
+    "/health/supply",
+    "/health/supply/recalls"
+   ],
+   "up": "/health/supply",
+   "siblings": [
+    "/health/supply/order",
+    "/health/supply/packing",
+    "/health/supply/pack",
+    "/health/supply/stock",
+    "/health/supply/arrived",
+    "/health/supply/report"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/supply/report",
+   "trail": [
+    "/",
+    "/health/supply",
+    "/health/supply/report"
+   ],
+   "up": "/health/supply",
+   "siblings": [
+    "/health/supply/order",
+    "/health/supply/packing",
+    "/health/supply/pack",
+    "/health/supply/stock",
+    "/health/supply/arrived",
+    "/health/supply/recalls"
    ]
   },
   {
@@ -17107,498 +18605,6 @@
     "/motion/air/cockpit",
     "/motion/air/operations",
     "/motion/air/drone"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/waiting",
-   "trail": [
-    "/",
-    "/health/waiting"
-   ],
-   "up": "/",
-   "siblings": [
-    "/accounting",
-    "/analytics",
-    "/betting",
-    "/business",
-    "/academy",
-    "/assistant",
-    "/cards",
-    "/marketing",
-    "/loyalty",
-    "/chat",
-    "/clients",
-    "/crm",
-    "/deliveries",
-    "/float",
-    "/invoicing",
-    "/notifications",
-    "/pos",
-    "/services",
-    "/stock",
-    "/tracking",
-    "/motion",
-    "/protection",
-    "/guard",
-    "/attendance",
-    "/queue",
-    "/survey",
-    "/exchange",
-    "/voting",
-    "/hr",
-    "/project",
-    "/school",
-    "/property",
-    "/files",
-    "/jobs",
-    "/booking",
-    "/cctv",
-    "/gate",
-    "/essential",
-    "/developers",
-    "/check",
-    "/map",
-    "/health/visit",
-    "/health/tests",
-    "/health/medicines",
-    "/health/open"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/visit",
-   "trail": [
-    "/",
-    "/health/visit"
-   ],
-   "up": "/",
-   "siblings": [
-    "/accounting",
-    "/analytics",
-    "/betting",
-    "/business",
-    "/academy",
-    "/assistant",
-    "/cards",
-    "/marketing",
-    "/loyalty",
-    "/chat",
-    "/clients",
-    "/crm",
-    "/deliveries",
-    "/float",
-    "/invoicing",
-    "/notifications",
-    "/pos",
-    "/services",
-    "/stock",
-    "/tracking",
-    "/motion",
-    "/protection",
-    "/guard",
-    "/attendance",
-    "/queue",
-    "/survey",
-    "/exchange",
-    "/voting",
-    "/hr",
-    "/project",
-    "/school",
-    "/property",
-    "/files",
-    "/jobs",
-    "/booking",
-    "/cctv",
-    "/gate",
-    "/essential",
-    "/developers",
-    "/check",
-    "/map",
-    "/health/waiting",
-    "/health/tests",
-    "/health/medicines",
-    "/health/open"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/tests",
-   "trail": [
-    "/",
-    "/health/tests"
-   ],
-   "up": "/",
-   "siblings": [
-    "/accounting",
-    "/analytics",
-    "/betting",
-    "/business",
-    "/academy",
-    "/assistant",
-    "/cards",
-    "/marketing",
-    "/loyalty",
-    "/chat",
-    "/clients",
-    "/crm",
-    "/deliveries",
-    "/float",
-    "/invoicing",
-    "/notifications",
-    "/pos",
-    "/services",
-    "/stock",
-    "/tracking",
-    "/motion",
-    "/protection",
-    "/guard",
-    "/attendance",
-    "/queue",
-    "/survey",
-    "/exchange",
-    "/voting",
-    "/hr",
-    "/project",
-    "/school",
-    "/property",
-    "/files",
-    "/jobs",
-    "/booking",
-    "/cctv",
-    "/gate",
-    "/essential",
-    "/developers",
-    "/check",
-    "/map",
-    "/health/waiting",
-    "/health/visit",
-    "/health/medicines",
-    "/health/open"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/tests/sample",
-   "trail": [
-    "/",
-    "/health/tests",
-    "/health/tests/sample"
-   ],
-   "up": "/health/tests",
-   "siblings": [
-    "/health/tests/quality",
-    "/health/tests/machine",
-    "/health/tests/released"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/tests/quality",
-   "trail": [
-    "/",
-    "/health/tests",
-    "/health/tests/quality"
-   ],
-   "up": "/health/tests",
-   "siblings": [
-    "/health/tests/sample",
-    "/health/tests/machine",
-    "/health/tests/released"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/tests/machine",
-   "trail": [
-    "/",
-    "/health/tests",
-    "/health/tests/machine"
-   ],
-   "up": "/health/tests",
-   "siblings": [
-    "/health/tests/sample",
-    "/health/tests/quality",
-    "/health/tests/released"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/tests/released",
-   "trail": [
-    "/",
-    "/health/tests",
-    "/health/tests/released"
-   ],
-   "up": "/health/tests",
-   "siblings": [
-    "/health/tests/sample",
-    "/health/tests/quality",
-    "/health/tests/machine"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/medicines",
-   "trail": [
-    "/",
-    "/health/medicines"
-   ],
-   "up": "/",
-   "siblings": [
-    "/accounting",
-    "/analytics",
-    "/betting",
-    "/business",
-    "/academy",
-    "/assistant",
-    "/cards",
-    "/marketing",
-    "/loyalty",
-    "/chat",
-    "/clients",
-    "/crm",
-    "/deliveries",
-    "/float",
-    "/invoicing",
-    "/notifications",
-    "/pos",
-    "/services",
-    "/stock",
-    "/tracking",
-    "/motion",
-    "/protection",
-    "/guard",
-    "/attendance",
-    "/queue",
-    "/survey",
-    "/exchange",
-    "/voting",
-    "/hr",
-    "/project",
-    "/school",
-    "/property",
-    "/files",
-    "/jobs",
-    "/booking",
-    "/cctv",
-    "/gate",
-    "/essential",
-    "/developers",
-    "/check",
-    "/map",
-    "/health/waiting",
-    "/health/visit",
-    "/health/tests",
-    "/health/open"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/medicines/pack",
-   "trail": [
-    "/",
-    "/health/medicines",
-    "/health/medicines/pack"
-   ],
-   "up": "/health/medicines",
-   "siblings": [
-    "/health/medicines/packed",
-    "/health/medicines/stock",
-    "/health/medicines/batch",
-    "/health/medicines/controlled",
-    "/health/medicines/orders",
-    "/health/medicines/recalls",
-    "/health/medicines/questions"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/medicines/packed",
-   "trail": [
-    "/",
-    "/health/medicines",
-    "/health/medicines/packed"
-   ],
-   "up": "/health/medicines",
-   "siblings": [
-    "/health/medicines/pack",
-    "/health/medicines/stock",
-    "/health/medicines/batch",
-    "/health/medicines/controlled",
-    "/health/medicines/orders",
-    "/health/medicines/recalls",
-    "/health/medicines/questions"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/medicines/stock",
-   "trail": [
-    "/",
-    "/health/medicines",
-    "/health/medicines/stock"
-   ],
-   "up": "/health/medicines",
-   "siblings": [
-    "/health/medicines/pack",
-    "/health/medicines/packed",
-    "/health/medicines/batch",
-    "/health/medicines/controlled",
-    "/health/medicines/orders",
-    "/health/medicines/recalls",
-    "/health/medicines/questions"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/medicines/batch",
-   "trail": [
-    "/",
-    "/health/medicines",
-    "/health/medicines/batch"
-   ],
-   "up": "/health/medicines",
-   "siblings": [
-    "/health/medicines/pack",
-    "/health/medicines/packed",
-    "/health/medicines/stock",
-    "/health/medicines/controlled",
-    "/health/medicines/orders",
-    "/health/medicines/recalls",
-    "/health/medicines/questions"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/medicines/controlled",
-   "trail": [
-    "/",
-    "/health/medicines",
-    "/health/medicines/controlled"
-   ],
-   "up": "/health/medicines",
-   "siblings": [
-    "/health/medicines/pack",
-    "/health/medicines/packed",
-    "/health/medicines/stock",
-    "/health/medicines/batch",
-    "/health/medicines/orders",
-    "/health/medicines/recalls",
-    "/health/medicines/questions"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/medicines/orders",
-   "trail": [
-    "/",
-    "/health/medicines",
-    "/health/medicines/orders"
-   ],
-   "up": "/health/medicines",
-   "siblings": [
-    "/health/medicines/pack",
-    "/health/medicines/packed",
-    "/health/medicines/stock",
-    "/health/medicines/batch",
-    "/health/medicines/controlled",
-    "/health/medicines/recalls",
-    "/health/medicines/questions"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/medicines/recalls",
-   "trail": [
-    "/",
-    "/health/medicines",
-    "/health/medicines/recalls"
-   ],
-   "up": "/health/medicines",
-   "siblings": [
-    "/health/medicines/pack",
-    "/health/medicines/packed",
-    "/health/medicines/stock",
-    "/health/medicines/batch",
-    "/health/medicines/controlled",
-    "/health/medicines/orders",
-    "/health/medicines/questions"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/medicines/questions",
-   "trail": [
-    "/",
-    "/health/medicines",
-    "/health/medicines/questions"
-   ],
-   "up": "/health/medicines",
-   "siblings": [
-    "/health/medicines/pack",
-    "/health/medicines/packed",
-    "/health/medicines/stock",
-    "/health/medicines/batch",
-    "/health/medicines/controlled",
-    "/health/medicines/orders",
-    "/health/medicines/recalls"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/health/open",
-   "trail": [
-    "/",
-    "/health/open"
-   ],
-   "up": "/",
-   "siblings": [
-    "/accounting",
-    "/analytics",
-    "/betting",
-    "/business",
-    "/academy",
-    "/assistant",
-    "/cards",
-    "/marketing",
-    "/loyalty",
-    "/chat",
-    "/clients",
-    "/crm",
-    "/deliveries",
-    "/float",
-    "/invoicing",
-    "/notifications",
-    "/pos",
-    "/services",
-    "/stock",
-    "/tracking",
-    "/motion",
-    "/protection",
-    "/guard",
-    "/attendance",
-    "/queue",
-    "/survey",
-    "/exchange",
-    "/voting",
-    "/hr",
-    "/project",
-    "/school",
-    "/property",
-    "/files",
-    "/jobs",
-    "/booking",
-    "/cctv",
-    "/gate",
-    "/essential",
-    "/developers",
-    "/check",
-    "/map",
-    "/health/waiting",
-    "/health/visit",
-    "/health/tests",
-    "/health/medicines"
    ]
   },
   {
@@ -19733,6 +20739,22 @@
    ],
    "up": "/health",
    "siblings": [
+    "/health/cover",
+    "/health/sharing",
+    "/health/looks"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/health/cover",
+   "trail": [
+    "/",
+    "/health",
+    "/health/cover"
+   ],
+   "up": "/health",
+   "siblings": [
+    "/health/card",
     "/health/sharing",
     "/health/looks"
    ]
@@ -19748,6 +20770,7 @@
    "up": "/health",
    "siblings": [
     "/health/card",
+    "/health/cover",
     "/health/looks"
    ]
   },
@@ -19762,6 +20785,7 @@
    "up": "/health",
    "siblings": [
     "/health/card",
+    "/health/cover",
     "/health/sharing"
    ]
   },

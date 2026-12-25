@@ -2,6 +2,7 @@
  *  (section 7B; catalog/voyages.v1.json, catalog/flights.v1.json, catalog/broadcasts.v1.json). Figures come only from
  *  ts/src/sealive.ts, ts/src/airlive.ts and ts/src/broadcasts.ts. Everything is advisory: never "safe", never navigation, and
  *  LynkOmni calls nobody by itself. Others nearby live only in memory. Words live in web/office (prefix vf_); acts are of:vf:... */
+import { alertNoteHtml } from "./alertcard.js";
 import { LiveAround, brRead } from "./broadcasts.js";
 import type { BrSource } from "./broadcasts.js";
 import { LiveSea } from "./sealive.js";
@@ -116,7 +117,7 @@ abstract class WaterAir {
   protected aroundPage(page: string): string {
     const here = vfPlace(this.f["here"] ?? ""), reach = this.whole("reach") ?? 50, list = here ? this.around.around(here, reach * 1000) : [];
     const rows = list.map((x) => this.row(vfApart(x.name || x.id), [...(x.name ? [vfApart(x.id)] : []), this.t("vf_away", { n: Math.round(x.away_m / 1000) }), ...(x.speed_mms === undefined ? [] : [this.t("vf_speed", { n: VF_KN(x.speed_mms) })]), ...(x.height_m === undefined ? [] : [this.t("vf_height", { n: x.height_m })]), this.t("vf_heard", { n: Math.max(0, Math.floor((this.now - x.place_t) / 60)) })], x.distress ? `<strong>${vfEsc(this.t("vf_distress"))}</strong>` : ""));
-    const help = list.some((x) => x.distress) ? noticeHtml(this.t, { level: "warning", text: this.t("vf_distress"), how: this.t("vf_distress_do") }) : "";
+    const help = list.some((x) => x.distress) ? alertNoteHtml(this.t, { word: "sos", text: this.t("vf_distress"), how: this.t("vf_distress_do") }) : "";
     const src: [string, string][] = this.service === "sea" ? [["ais", "AIS (AIVDM)"]] : [["aircraft_json", "aircraft.json"], ["sbs", "SBS (MSG)"]];
     return `${this.top(page, "vf_rule_around")}<div class="acl-form">${this.field("here", "vf_here", "-1.95, 30.06")}${this.field("reach", "vf_reach", "50")}</div><div class="acl-acts">${this.btn("look", "vf_look")}</div>${help}${here ? this.section(this.t(`of_page_${page}`), rows.length ? this.rows(rows) : `<p class="note">${vfEsc(this.t("sd_none"))}</p>`) : ""}${this.section(this.t("vf_receiver"), `${src.length > 1 ? `<div class="acl-form">${this.select("src", "crl_f_kind", src)}</div>` : ""}<div class="acl-form"><label class="of-field" for="${this.hand}heard"><span>${vfEsc(this.t("vf_heard_text"))}</span><textarea id="${this.hand}heard" rows="4" dir="ltr" autocomplete="off" data-in="of:vf:${this.hand}:f:heard" placeholder="${vfEsc(this.t("of_grid_eg", { x: vfApart(this.service === "sea" ? "!AIVDM,1,1,,B,177KQJ5000G?tO`K>RA1wUbN0TKH,0*5C" : "MSG,3,1,1,06A1E3,1") }))}">${vfEsc(this.f["heard"] ?? "")}</textarea></label></div><div class="acl-acts">${this.btn("read", "vf_read")}</div>`)}${this.sampleOn ? "" : `<div class="acl-acts">${this.btn("sample", "so_load_sample")}</div>`}`;
   }

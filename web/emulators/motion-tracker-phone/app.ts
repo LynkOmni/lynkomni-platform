@@ -4,6 +4,7 @@
  *  low battery; positions made offline are kept on the phone and sent when a link exists; a position that makes no sense is
  *  left out and a rough one is kept and marked. All of it comes from the real rules (ts/src/location.ts). A position is never
  *  in an event, never shown on this page as a place, and never shown to a customer. A child is never tracked. Sample data only. */
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
@@ -81,7 +82,7 @@ const DSH = panelShell({
 function safeAsk(): string {
   if (!S.asked) return "";
   const both = (["safe", "need_help"] as const).filter((x) => x !== S.safe).map((x) => `<button class="${x === "need_help" ? "danger" : "primary"}" data-act="answer:${x}">${esc(t(x === "safe" ? "mtp_sc_safe" : "mtp_sc_help"))}</button>`).join("");
-  const said = !S.safe ? "" : S.went ? noticeHtml(t, { level: S.safe === "safe" ? "success" : "warning", text: t(S.safe === "safe" ? "mtp_sc_said_safe" : "mtp_sc_said_help") }) : noticeHtml(t, { level: "warning", text: t("mtp_sc_wait") });
+  const said = !S.safe ? "" : S.went ? (S.safe === "safe" ? noticeHtml(t, { level: "success", text: t("mtp_sc_said_safe") }) : alertNoteHtml(t, { word: "sos", text: t("mtp_sc_said_help") })) : noticeHtml(t, { level: "warning", text: t("mtp_sc_wait") });
   return `<section class="mcard ask" aria-labelledby="scq"><h2 id="scq">${esc(t("mtp_sc_title"))}</h2><p>${esc(t("mtp_sc_text", { shop: t("sample_shop"), place: "Depot 1" }))}</p>${said}${S.safe ? `<p>${esc(t("mtp_sc_change"))}</p>` : ""}<div class="mgrid">${both}</div></section>`;
 }
 // ---- an SOS (LynkSentry; ts/src/sentryin.ts LiveSos, catalog/protection.v1.json sos): from this phone at any time, signed in with the
@@ -105,7 +106,7 @@ function sosPart(): string {
   if (S.sos === "count") return `<section class="mcard ask" aria-live="polite" aria-labelledby="soq"><h2 id="soq">${esc(t("mtp_so_count", { n: Math.max(0, GUARDING.sos.countdown_s - (now() - S.sosAt)) }))}</h2><p>${esc(t("mtp_so_quiet_how"))}</p>
     <div class="mgrid"><button class="danger" data-act="sos:now">${esc(t("mtp_so_now"))}</button><button class="secondary" data-act="sos:quiet">${esc(t("mtp_so_quiet"))}</button><button class="secondary" data-act="sos:cancel">${esc(t("cancel"))}</button></div></section>`;
   const mine = sosWho === me(), seen = mine ? SOS.seen(sosWho) : null;
-  if (mine && S.sos === "waiting") return `<section class="mcard ask">${noticeHtml(t, { level: "warning", text: t("mtp_so_wait") })}</section>`;
+  if (mine && S.sos === "waiting") return `<section class="mcard ask">${alertNoteHtml(t, { word: "sos", text: t("mtp_so_wait") })}</section>`;
   if (mine && S.sos === "gone" && seen) return `<section class="mcard ask" aria-labelledby="sos1"><h2 id="sos1">${esc(t("mtp_so_sent", { n: seen.told }))}</h2>${seen.has ? `<p>${esc(t("mtp_so_has"))}</p>` : ""}<p>${esc(t("mtp_so_call"))}</p><div class="mgrid"><button class="primary" data-act="sos:safe">${esc(t("mtp_sc_safe"))}</button></div><p>${esc(t("mtp_so_pin"))}</p></section>`;
   return `<div class="mgrid"><button class="danger" data-act="sos:ask">${esc(t("mtp_so_ask"))}</button></div>`;
 }

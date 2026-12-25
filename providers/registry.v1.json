@@ -207,6 +207,10 @@
     {
      "file": "ts/src/explive.ts",
      "token": "SandboxPayoutRail"
+    },
+    {
+     "file": "services/health.py",
+     "token": "SandboxRail"
     }
    ],
    "when_off": {
@@ -4481,6 +4485,20 @@
    ],
    "done_when": "The master key is made, held and turned over inside the cloud's key service, never leaves it, every use is logged, and tests prove that an old day still opens after a turn-over and that no day opens with a wrong key.",
    "blocks_note": "storing real people's and vehicles' positions"
+  },
+  {
+   "id": "health_store_keys",
+   "name": "LynkMedix's record store: the master key in a key service",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "There is no cloud account yet (owner action, Google Cloud account); until then the key comes from the environment or is new for each run, and no real patient's record is kept (medix_first_patient).",
+   "placeholders": [
+    {
+     "file": "services/health.py",
+     "token": "PLACEHOLDER"
+    }
+   ],
+   "done_when": "The master key is made, held and turned over inside the cloud's key service, never leaves it, every use is logged, and tests prove that an old day still opens after a turn-over and that no day opens with a wrong key."
   },
   {
    "id": "medix_name_clearance",
