@@ -154,6 +154,8 @@ class Platform(_Base):
         register_checkout_7(s.flow, s)
         from services.booking_links import BookingLinks
         s.booking_links = BookingLinks(s)                     # one held booking paid by several people or by someone else (LynkBooking with LynkCart, section 8)
+        from services.layouts import Layouts
+        s.layouts = Layouts(s)                                # LynkLayout: which layout of seats, tables or places is used where, for every service (SEAT, section 8)
         from services.booking_automations import register as register_booking_8
         register_booking_8(s.flow, s)                         # LynkBooking's automations of build section 8 (blueprint 64.11, 64.12, 63.4)
         s.flow.on_tick.append(lambda kind, subjects, now: s.booking_links.tick(now) and [])  # a link whose place is no longer kept stops by itself

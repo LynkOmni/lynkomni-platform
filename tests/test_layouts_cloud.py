@@ -1,0 +1,69 @@
+"""LynkLayout's keeping place (services/layouts.py on core/layouts.py; SEAT, owner 25 December 2026)."""
+import copy
+import os
+import subprocess
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from core import layouts as LY  # noqa: E402
+from services.layouts import Refused  # noqa: E402
+from services.platform import Platform  # noqa: E402
+from tools.layouts_vectors import BOOKS, NOW  # noqa: E402
+
+M = "m1"
+
+
+class Cloud(unittest.TestCase):
+    def setUp(self):
+        os.environ["LYNK_MODE"] = "sandbox"; self.addCleanup(lambda: os.environ.pop("LYNK_MODE", None)); self.p = Platform(); self.L = self.p.layouts
+        for who, role in (("own", "owner"), ("man", "manager"), ("ser", "staff")): self.p.shared.set_role(M, who, role, "own2")
+        self.hall, self.bus = copy.deepcopy(BOOKS[0]), copy.deepcopy(BOOKS[3])
+
+    def refused(self, why, f, *a, **k):
+        with self.assertRaises(Refused) as c: f(*a, **k)
+        self.assertEqual(c.exception.why, why); return c.exception
+
+    def test_vectors_are_current(self):
+        self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", "layouts_vectors.py"), "--check"], capture_output=True).returncode, 0)
+
+    def test_only_a_confirmed_sound_layout_and_only_by_an_owner_or_manager(self):
+        self.refused("not_allowed", self.L.use, M, "event", "e1", self.hall, "ser")
+        self.refused("not_confirmed", self.L.use, M, "event", "e1", {**self.hall, "ok": False}, "own")
+        bad = copy.deepcopy(self.hall); bad["parts"][0]["seats"] = [3, "4"]; self.refused("rows", self.L.use, M, "event", "e1", bad, "own")
+        self.refused("not_a_layout", self.L.use, M, "event", "e1", {"parts": 3}, "own"); self.assertEqual(self.L.use(M, "event", "e1", self.hall, "man", now=NOW), 1)
+
+    def test_a_sold_place_is_never_lost_unnoticed(self):
+        self.L.use(M, "event", "e1", self.hall, "own", now=NOW); small = copy.deepcopy(self.hall); small["parts"][0]["seats"] = [3, 2]
+        self.assertEqual(self.refused("sold", self.L.use, M, "event", "e1", small, "own", sold=["A1", "B4"], now=NOW).places, ["B4"])
+        self.assertEqual(self.L.use(M, "event", "e1", small, "own", sold=["A1"], now=NOW), 2); self.refused("sold", self.L.use, M, "event", "e1", {**small, "parts": []}, "own", sold=["A1"])
+        self.assertEqual(self.L.back(M, "event", "e1", 1, "own", sold=["A1"], now=NOW), 3); self.assertEqual([v["n"] for v in self.L.versions(M, "event", "e1")], [1, 2, 3])
+
+    def test_a_bus_is_entered_once_and_changes_only_with_a_reason(self):
+        self.L.use(M, "line", "b1", self.bus, "man", now=NOW); self.refused("locked", self.L.use, M, "line", "b1", self.bus, "ser"); self.refused("reason", self.L.use, M, "line", "b1", self.bus, "man")
+        self.L.use(M, "line", "b1", self.bus, "man", why="Two rows of seats taken out", now=NOW); self.L.allow(M, "line", "b1", "ser", "man"); self.L.use(M, "line", "b1", self.bus, "ser", why="A seat repaired", now=NOW)
+        self.assertEqual(self.L.versions(M, "line", "b1")[-1]["by"], "ser")
+
+    def test_a_providers_layout_stays_as_it_arrives_and_its_people_are_told_once(self):
+        told = []; self.L.on_gone["flight"] = lambda m, ref, places, now: told.append((m, ref, places))
+        self.assertEqual(self.L.arrive(M, "flight", "f1", "air", self.hall, now=NOW), []); self.refused("fixed", self.L.use, M, "flight", "f1", self.hall, "own"); self.refused("fixed", self.L.lock, M, "flight", "f1", "own")
+        small = copy.deepcopy(self.hall); small["parts"][0]["seats"] = [3]
+        self.assertEqual(self.L.arrive(M, "flight", "f1", "air", small, sold=["A1", "B2"], now=NOW), ["B2"]); self.L.arrive(M, "flight", "f1", "air", small, sold=["A1", "B2"], now=NOW); self.assertEqual(told, [(M, "f1", ["B2"])])
+        self.assertEqual(self.L.shown(M, "flight", "f1")["set_by"], "air"); self.assertTrue(self.L.withdraw(M, "flight", "f1")); self.assertIsNone(self.L.shown(M, "flight", "f1"))
+
+    def test_guests_are_never_in_the_layout_or_the_public_copy(self):
+        party = {**self.hall, "priv": True, "guests": [{"id": "g1", "name": "Ama Osei", "group": "", "need": "", "food": "Vegetarian", "apart": ["g2"]}], "at_table": {"g1": "p2"}}
+        self.L.use(M, "party", "w1", party, "own", now=NOW); kept = str([dict(v) for _, v in self.L.t.items()]) + str([dict(v) for _, v in self.L.v.items()]); self.assertNotIn("Ama", kept)
+        self.assertNotIn("Ama", str(self.L.shown(M, "party", "w1"))); self.assertEqual(self.L.own(M, "party", "w1", "ser")["guests"][0]["name"], "Ama Osei"); self.refused("not_allowed", self.L.own, M, "party", "w1", "stranger")
+        self.assertNotIn("Ama", str([str(e) for e in self.p.c.store.since(0)] if hasattr(self.p.c.store, "since") else "")); self.L.forget(M, "party", "w1"); self.assertEqual(self.L.own(M, "party", "w1", "own")["guests"], [])
+
+    def test_another_business_never_reads_it(self):
+        self.L.use(M, "event", "e1", self.hall, "own", now=NOW); self.assertIsNone(self.L.shown("m2", "event", "e1")); self.refused("none", self.L.own, "m2", "event", "e1", "own")
+
+    def test_public_keeps_what_a_customer_needs(self):
+        b = LY.public(BOOKS[5]); self.assertEqual(b["parts"], BOOKS[5]["parts"]); self.assertEqual(b["answers"], {}); self.assertNotIn("kept", b)
+
+
+if __name__ == "__main__":
+    unittest.main()
