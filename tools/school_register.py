@@ -28,6 +28,13 @@ def problems(r):
     for part, words in (("admissions", ("LynkAssist never does", "with a reason", "never more places than there are", "by someone else")),
                         ("fees", ("because of money", "only when the provider confirms", "did not ask for it", "adds up exactly"))):
         out += [f"the {part} rule says: {w}" for w in words if w not in r[part]["rule"]]
+    k = r["care"]
+    for part, words in (("health", ("only what to do, never why", "guardian's agreement")), ("incidents", ("never by LynkAssist", "none is ever looked for")),
+                        ("gate", ("only yes or no", "never followed")), ("roll_call", ("never as safe", "without internet")),
+                        ("bus", ("never kept or shown", "says it is empty", "guardian's agreement")), ("meals", ("never shown at the counter",)), ("loans", ("never keep a learner",))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in k[part]["rule"]]
+    if "teacher" in k["health"]["read"] or "driver" in k["health"]["read"] or not set(k["incidents"]["private"]) <= set(k["incidents"]["kinds"]):
+        out.append("health notes in full are for the nurse and the head, and private kinds are kinds of incident")
     if not set(r["admissions"]["decide"]) <= set(c["lead"]) or not set(r["fees"]["approve"]) <= set(c["lead"]):
         out.append("only an owner or a head admits a learner or approves help with fees")
     if r["children"]["no_learner_account_under"] != 18:

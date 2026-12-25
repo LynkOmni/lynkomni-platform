@@ -281,5 +281,96 @@
    12
   ],
   "rule": "Fees are whole minor units in one currency for each school. A family gets one statement for all its learners. Help is taken off in the order it was given and never makes a fee less than nothing; who helps is never shown to other families or to the learner. Help is approved by someone who did not ask for it. Cash counts at once; any other way only when the provider confirms it. What is paid too much is credit for the family. Splitting into parts adds up exactly. A learner is never kept from a lesson, a meal, an exam or a report card because of money."
+ },
+ "care": {
+  "health": {
+   "kinds": [
+    "allergy",
+    "medicine",
+    "condition",
+    "vaccination"
+   ],
+   "write": [
+    "nurse",
+    "head",
+    "owner"
+   ],
+   "read": [
+    "nurse",
+    "head",
+    "owner"
+   ],
+   "rule": "A health note is written with the guardian's agreement and read in full only by the nurse and the head. A teacher, driver or cook who is with the learner sees only what to do, never why. Every look is written down."
+  },
+  "incidents": {
+   "kinds": [
+    "accident",
+    "behaviour",
+    "bullying",
+    "safeguarding",
+    "property"
+   ],
+   "private": [
+    "safeguarding",
+    "bullying"
+   ],
+   "private_read": [
+    "counsellor",
+    "head",
+    "owner"
+   ],
+   "rule": "Any member of staff writes what happened, in facts. Safeguarding and bullying are read only by the counsellor and the head, and never by LynkAssist. Someone the report is about never reads or closes it. A word on the private line has no name and none is ever looked for. LynkSchool decides nothing about a child."
+  },
+  "gate": {
+   "by": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "rule": "A visitor says whom they come to see and is in or out, never followed. A learner leaves early only with someone their guardian named and who is not kept away by a court or the school; the person at the gate is told only yes or no."
+  },
+  "roll_call": {
+   "start": [
+    "owner",
+    "head",
+    "office",
+    "teacher"
+   ],
+   "rule": "Everyone who should be inside is on the list: learners marked here today who have not left, staff and visitors who are in. It works without internet, every device can tick, and someone not found is shown as not found, never as safe. It ends only when everyone is found, or a head writes why."
+  },
+  "bus": {
+   "plan": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "run": [
+    "driver",
+    "teacher",
+    "office",
+    "head",
+    "owner"
+   ],
+   "late_s": 900,
+   "rule": "A learner rides only with the guardian's agreement. Getting on and getting off are ticked, with or without internet, and the guardians are told. Where a child is, is never kept or shown: only the bus has a position, and the guardian sees its stops. A trip cannot end while someone is still ticked on, and whoever drove walks through the bus and says it is empty. A young learner gets off only to someone who may collect them."
+  },
+  "meals": {
+   "serve": [
+    "office",
+    "teacher",
+    "head",
+    "owner"
+   ],
+   "rule": "The person serving sees only whether to serve and what the learner must not eat. Who eats for free is never shown at the counter. One meal for each sitting; a second is asked about, never refused in front of others."
+  },
+  "loans": {
+   "give": [
+    "owner",
+    "head",
+    "office",
+    "teacher"
+   ],
+   "rule": "A book or device is one learner's until it comes back. Late or lost ones are listed for the school and told to the guardian; they never keep a learner from anything."
+  }
  }
 }
