@@ -639,7 +639,6 @@
   "/health/cover/members",
   "/health/cover/payments",
   "/health/cover/report",
-  "/external/gate/desk",
   "/gate/kiosk",
   "/school/staff",
   "/health/medicines/orders/arrived",

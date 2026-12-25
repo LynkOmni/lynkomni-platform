@@ -1483,10 +1483,6 @@
    "side": "internal"
   },
   {
-   "address": "/external/gate/desk",
-   "side": "external"
-  },
-  {
    "address": "/gate/kiosk",
    "side": "internal"
   },
@@ -3103,10 +3099,6 @@
   {
    "path": "/health/cover/report",
    "kind": "workspace_only"
-  },
-  {
-   "path": "/external/gate/desk",
-   "kind": "storefront_only"
   },
   {
    "path": "/gate/kiosk",

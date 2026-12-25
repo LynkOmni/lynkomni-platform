@@ -19,7 +19,7 @@
   "cv_a_not_closed": "Il posto non è stato chiuso in orario.",
   "cv_a_not_opened": "Il posto non è stato aperto in orario.",
   "cv_a_offline": "La telecamera non dà immagine.",
-  "cv_a_own": "Il tuo avviso",
+  "cv_a_own": "Il Suo avviso",
   "cv_a_panic": "Qualcuno ha premuto il pulsante antipanico.",
   "cv_a_sensor": "Un sensore ha inviato un allarme.",
   "cv_a_smoke": "Sembra fumo. LynkCCTV non è un allarme antincendio.",
@@ -70,7 +70,7 @@
   "cv_e_not": "La telecamera ha tenuto la vecchia password.",
   "cv_e_not_how": "Cambiala nelle impostazioni della telecamera.",
   "cv_e_old": "Il software di questa telecamera non è aggiornato.",
-  "cv_e_open": "Questa telecamera non può nascondere la nuova password lungo il percorso. Fallo solo sulla tua rete.",
+  "cv_e_open": "Questa telecamera non può nascondere la nuova password lungo il percorso. Lo faccia solo sulla Sua rete.",
   "cv_e_unsure": "Non è chiaro quale password abbia ora la telecamera.",
   "cv_e_unsure_how": "Prova entrambe. Quella nuova è mostrata qui.",
   "cv_e_weak": "La password di questa telecamera è facile da indovinare.",
@@ -110,7 +110,7 @@
   "cv_j_add": "Aggiungi",
   "cv_j_close": "Chiudi il caso",
   "cv_j_could": "Potrebbe essere la stessa persona?",
-  "cv_j_could_how": "LynkCCTV confronta tipo, colore e ora, mai un volto. Decidi tu.",
+  "cv_j_could_how": "LynkCCTV confronta tipo, colore e ora, mai un volto. Decide Lei.",
   "cv_j_door": "Si è aperta una porta",
   "cv_j_ended": "Com'è finita",
   "cv_j_first": "Visto prima: {camera}",
@@ -470,13 +470,13 @@
   "cv_x_remove": "Rimuovi",
   "cv_x_speak": "Pronuncia un avviso quando il posto è chiuso",
   "cv_x_speak_how": "La telecamera dice le parole che ha registrato. Non parla mai durante un allarme silenzioso.",
-  "cv_x_title": "Avvisi con parole tue",
+  "cv_x_title": "Avvisi con parole Sue",
   "cv_x_try": "Prova",
   "cv_x_would": "Chiamate negli ultimi 7 giorni: {n}",
   "cv_y_clear": "Vedi le persone chiaramente fino alle {time}. Viene annotato.",
   "cv_y_on": "Qui le persone sono sfocate.",
   "cv_y_show": "Mostra le persone chiaramente",
   "cv_y_title": "Sfoca le persone finché qualcuno non deve vederle",
-  "cv_y_why": "Perché devi vederle?"
+  "cv_y_why": "Perché deve vederle?"
  }
 }
