@@ -67,6 +67,7 @@ class Care(unittest.TestCase):
         self.k.got_back("b1", b["back_id"]); self.assertEqual(self.k.backs[b["back_id"]]["state"], "returned")
 
     def test_lynkomni_keeps_nothing_of_a_delivery_given_back(self):
+        from services.deliverers import verify_in_sandbox; verify_in_sandbox(self.p.deliverers, "r", now=T0)
         o = self.bought(total=130000, offers=[{"id": "r", "verified": True, "fee": 20000}], choice="r"); self.assertEqual(self.k.orders[o]["share"], 2000)       # 10% of 200.00
         p = self.k.report("b1", o, "damaged", [self.rice, self.oil], "refund", now=T0 + H); self.k.offer(self.m, p, "refund", 130000, T0 + H); self.assertEqual(self.of("MarketBackDue")[0]["delivery_share"], 0)
 

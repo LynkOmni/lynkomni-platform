@@ -150,7 +150,7 @@ class Market:
         picked = None
         if way == "delivery":
             goods = sum(M.half_up(x["price"] * q, 1000) for x, q in lines)
-            d = M.delivery_choices(s.shops.get(m) or {}, goods, metres, area, offers, regions_share())
+            d = M.delivery_choices(s.shops.get(m) or {}, goods, metres, area, s.p.deliverers.offers(offers, now), regions_share())   # who is checked is said by the checks alone (services/deliverers.py), never by the caller
             picked = next((c for c in d["choices"] if c["id"] == choice), None) if choice else (d["choices"] or [None])[0]
             if not picked: return {"why": "no_delivery", "closed": d["closed"]}
         t_ = M.totals([{"price": x["price"], "qty_milli": q} for x, q in lines], way, picked)
@@ -268,6 +268,7 @@ class Market:
         t, o = _now(now), s._shops_order(m, oid); s._at = t
         if to in ("refused", "failed") and reason not in O["refuse_reasons" if to == "refused" else "fail_reasons"]: raise ValueError("choose a reason")
         if to == "on_the_way" and o["way"] != "delivery": raise ValueError("not_now")
+        if to == "on_the_way" and (o["choice"] or {}).get("by") == "matched" and not s.p.deliverers.may_deliver(o["choice"]["id"], t): raise ValueError("deliverer_not_checked")   # a check may have ended since the order
         s._move(o, to, "shop", reason, t)
         return o["step"]
 
