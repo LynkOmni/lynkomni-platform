@@ -104,6 +104,10 @@
 .rn-card { scroll-margin-block: 12px; }
 .rn-draft-text { padding: 12px; border-radius: var(--radius-card); background: var(--bg-subtle); color: var(--text-primary); }
 .rn-figs li > span { color: var(--text-secondary); font-size: 14px; grid-column: 1 / -1; }
+.rn-own-code { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; align-items: center; }
+.rn-own-code svg { inline-size: min(100%, 220px); block-size: auto; }
+.rn-own-who { border: 0; padding: 0; margin: 0; }
+.rn-own-time { display: grid; grid-template-columns: repeat(2, minmax(0, 160px)); gap: 14px; }
 .rn-steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .rn-steps li { display: flex; gap: 12px; align-items: center; color: var(--text-secondary); }
 .rn-steps li.now, .rn-diff { list-style: none; padding: 0; display: flex; flex-direction: column; }

@@ -50,10 +50,12 @@ export interface RnHost {
   ear?: { listen: () => Promise<RjListening | null>; hear: (sound: Int16Array, lang: string) => Promise<{ ok: boolean; text?: string }> };
   /** Whether this country's tax rules are confirmed by its lawyer and accountant; until then an answer about tax says so. */
   ruleKnown?: () => boolean;
+  /** The owner's page for this very computer (ts/src/rianownview.ts), on pages that run on a business's own computer. */
+  shop?: { title: string; html: (counted: string) => string; act: (a: string) => void; input: (name: string, value: string) => void; leave: () => void; used: () => number };
   /** The quick starts people saved here, their own and those shared with the team. */
   saved?: RzTask[];
 }
-type RnScreen = "chat" | "history" | "use" | "controls" | "crux" | "compare" | "digest";
+type RnScreen = "chat" | "history" | "use" | "controls" | "crux" | "compare" | "digest" | "own";
 interface RnBeside { zap: RzAnswer | null; why: string | null; next: string[]; back: boolean; tried: string[] }
 const RN_ROLES = ["manager", "cashier", "stock_staff", "accountant"] as const, RN_SUBJECTS = ["chat", "write", "ideas", "translate", "study", "document"] as const;
 
@@ -154,7 +156,8 @@ export class RianView {
     else if (k === "nochange") { this.changing = null; this.text = ""; }
     else if (k === "version") { const [n, v] = x.split(".").map(Number); this.showing[n!] = v!; }
     else if (k === "new" || k === "private") { this.leave(); this.chat = this.fresh(k === "new"); this.text = ""; this.screen = "chat"; }
-    else if (k === "go") { this.screen = x as RnScreen; this.note = ""; this.ask = ""; }
+    else if (k === "own") { if (h.me.role === "owner") h.shop?.act(x); }
+    else if (k === "go") { h.shop?.leave(); this.screen = x as RnScreen; this.note = ""; this.ask = ""; }
     else if (k === "open") this.open(x);
     else if (k === "ask") { this.ask = this.ask === x ? "" : x as typeof this.ask; this.typed = x === "title" ? this.chat.title : ""; }
     else if (k === "rename") { if (rhRename(this.chat, h.me.id, this.typed)) this.ask = ""; }
@@ -204,6 +207,7 @@ export class RianView {
     if (name.startsWith("rn:tk") && this.task) return this.task.input(name.slice(3), value);
     if (name.startsWith("rn:cmp")) { this.pair.input(name.slice(3), value); return false; }
     if (name.startsWith("rn:ph:") && this.photo) { this.photo.answers[name.slice(6)] = value; return false; }
+    if (name.startsWith("rn:own:")) { if (this.h.me.role === "owner") this.h.shop?.input(name.slice(7), value); return false; }
     if (name === "rn:search") { this.search = value; return true; }
     if (name === "rn:limit") { const v = value.trim(); rcControl(this.h.rules, this.h.plan, this.h.me.role, "person_day", v === "" ? null : /^[0-9]{1,5}$/.test(v) ? Number(v) : NaN); return false; }
     if (name.startsWith("rn:f:") && this.draft) { this.draft.fields[name.slice(5)] = value; return false; }
@@ -222,9 +226,9 @@ export class RianView {
   }
   html(): string {
     const t = this.h.t, s = this.screen, wide = this.sideHtml();
-    return `<div class="rn"><header class="rn-head">${s === "chat" ? this.h.picture("header") : this.iconB("go:chat", "ui-arrow-left", "rn_back")}<div class="rn-name"><strong>${esc(s === "chat" ? "LynkAssist" : t(s === "history" ? "rn_open_history" : s === "use" ? "rn_open_use" : s === "controls" ? "rn_controls" : s === "compare" ? "rn_cmp" : s === "digest" ? "rn_dg" : "rn_crux"))}</strong>${s === "chat" ? `<span>${esc(t("ch_id_not_person"))}</span>` : ""}</div>
+    return `<div class="rn"><header class="rn-head">${s === "chat" ? this.h.picture("header") : this.iconB("go:chat", "ui-arrow-left", "rn_back")}<div class="rn-name"><strong>${esc(s === "chat" ? "LynkAssist" : s === "own" ? this.h.shop?.title ?? "" : t(s === "history" ? "rn_open_history" : s === "use" ? "rn_open_use" : s === "controls" ? "rn_controls" : s === "compare" ? "rn_cmp" : s === "digest" ? "rn_dg" : "rn_crux"))}</strong>${s === "chat" ? `<span>${esc(t("ch_id_not_person"))}</span>` : ""}</div>
       ${s === "chat" ? this.iconB("go:history", "ui-clock", "rn_open_history", "rn-only-small") + this.iconB("new", "ui-plus", "rn_new", "rn-only-small") + this.iconB("go:use", "ui-settings", "rn_open_use", "rn-only-wide") : ""}</header>
-      <div class="rn-main"><aside class="rn-side" aria-label="${esc(t("rn_open_history"))}">${wide}</aside>${this.photo ? `<div class="rn-page"><div class="rn-in">${this.photoHtml()}</div></div>` : s === "chat" ? this.talkHtml() : `<div class="rn-page"><div class="rn-in">${s === "history" ? wide + this.b("go:use", "rn_open_use", { icon: "ui-settings" }) : s === "use" ? this.useHtml() : s === "controls" ? this.controlsHtml() : s === "compare" ? this.pair.html() : s === "digest" ? this.digest.html() : this.cruxHtml()}</div></div>`}</div></div>`;
+      <div class="rn-main"><aside class="rn-side" aria-label="${esc(t("rn_open_history"))}">${wide}</aside>${this.photo ? `<div class="rn-page"><div class="rn-in">${this.photoHtml()}</div></div>` : s === "chat" ? this.talkHtml() : `<div class="rn-page"><div class="rn-in">${s === "history" ? wide + this.b("go:use", "rn_open_use", { icon: "ui-settings" }) : s === "use" ? this.useHtml() : s === "own" ? this.ownHtml() : s === "controls" ? this.controlsHtml() : s === "compare" ? this.pair.html() : s === "digest" ? this.digest.html() : this.cruxHtml()}</div></div>`}</div></div>`;
   }
   private sideHtml(): string {
     const t = this.h.t, all = rhHistory(this.h.stores.chats, this.h.me.id, this.h.plan, this.h.day()), found = rhHistory(this.h.stores.chats, this.h.me.id, this.h.plan, this.h.day(), this.search), id = this.screen === "history" ? "rn-search" : "rn-search-side";
@@ -300,7 +304,11 @@ export class RianView {
   private useHtml(): string {
     const t = this.h.t, n = this.h.number, word = { volt: "rn_model_volt", crux: "rn_model_crux", crux_extra: "rn_model_extra" } as const;
     return `<section class="rn-card"><h3>${esc(t("rn_use"))}</h3>${rcMeter(this.h.meter, this.h.plan, this.h.day()).map((r) => `<div class="rn-use"><div><span>${esc(t(word[r.what]))}</span><span>${esc(t("rn_left", { n: n(String(r.left)) }))}</span></div>${r.limit ? `<div class="rn-bar" aria-hidden="true"><i style="inline-size:${Math.min(100, Math.round(100 * r.used! / r.limit))}%"></i></div><p class="rn-dim">${esc(t("rn_used_of", { used: n(String(r.used)), limit: n(String(r.limit)) }))} · ${esc(t(r.renews === "day" ? "rn_renews_day" : "rn_renews_month"))}</p>` : ""}</div>`).join("")}</section>
-      <section class="rn-card"><label class="rn-tick" for="rn-here"><input type="checkbox" id="rn-here" data-act="rn:here"${this.onlyHere ? " checked" : ""}><span><strong>${esc(t("rn_only_here"))}</strong><span class="rn-dim">${esc(t("rn_only_here_note"))}</span></span></label></section>${this.alone ? "" : this.b("go:controls", "rn_controls", { icon: "ui-settings" })}`;
+      <section class="rn-card"><label class="rn-tick" for="rn-here"><input type="checkbox" id="rn-here" data-act="rn:here"${this.onlyHere ? " checked" : ""}><span><strong>${esc(t("rn_only_here"))}</strong><span class="rn-dim">${esc(t("rn_only_here_note"))}</span></span></label></section>${this.alone ? "" : this.b("go:controls", "rn_controls", { icon: "ui-settings" })}${this.h.shop && this.h.me.role === "owner" && RIAN_CHOICE.plans[this.h.plan].own_computers !== 0 ? `<button type="button" data-act="rn:go:own">${this.ic("ui-settings")}<span>${esc(this.h.shop.title)}</span></button>` : ""}`;
+  }
+  private ownHtml(): string {
+    const o = this.h.shop, limit = RIAN_CHOICE.plans[this.h.plan].own_computers as number | null; if (!o || this.h.me.role !== "owner") return this.say(this.h.t("rn_team_only_owner"), "", "ui-lock");
+    return o.html(limit === null ? "" : this.h.t("rn_used_of", { used: this.h.number(String(o.used())), limit: this.h.number(String(limit)) }));
   }
   private controlsHtml(): string {
     const t = this.h.t, r = this.h.rules, holds = RIAN_CHOICE.plans[this.h.plan].controls as readonly string[], own = this.h.me.role === "owner", tick = (act: string, on: boolean, word: string, id: string): string => `<label class="rn-tick" for="rn-${id}"><input type="checkbox" id="rn-${id}" data-act="rn:${act}"${on ? " checked" : ""}${own ? "" : ' disabled data-why="shown"'}><span>${esc(t(word))}</span></label>`;

@@ -2419,6 +2419,188 @@
    ],
    "working": "4,000 - 3 x 650 + 1,200",
    "set": "thirteenth"
+  },
+  {
+   "id": "farm_rent",
+   "question": "How much rent is paid for the field over the whole contract?",
+   "docs": [
+    {
+     "name": "Contract",
+     "text": "The contract runs from January 2025 to December 2026. There are two seasons a year. The rent is 45,000 RWF for each season. The first season is free."
+    },
+    {
+     "name": "Neighbour",
+     "text": "The neighbour pays 52,000 RWF for each season."
+    }
+   ],
+   "expect": [
+    "135000"
+   ],
+   "working": "(2 x 2 - 1) x 45,000",
+   "set": "fourteenth"
+  },
+  {
+   "id": "bidons",
+   "question": "Combien paie le client en tout ?",
+   "docs": [
+    {
+     "name": "Prix",
+     "text": "Un bidon d'huile de 20 litres coûte 38 000 FCFA. Un bidon vide rendu est repris 1 500 FCFA."
+    },
+    {
+     "name": "Vente",
+     "text": "Le client achète 3 bidons et rend 2 bidons vides."
+    }
+   ],
+   "expect": [
+    "111000"
+   ],
+   "working": "3 x 38,000 - 2 x 1,500",
+   "set": "fourteenth"
+  },
+  {
+   "id": "ausschuss",
+   "question": "Wie viele gute Teile stellt die Maschine in 5 Tagen her?",
+   "docs": [
+    {
+     "name": "Maschine",
+     "text": "Die Maschine läuft 16 Stunden am Tag und stellt 45 Teile in der Stunde her. 2 Prozent der Teile sind Ausschuss."
+    },
+    {
+     "name": "Personal",
+     "text": "An der Maschine arbeiten 3 Leute."
+    }
+   ],
+   "expect": [
+    "3528"
+   ],
+   "working": "16 x 45 x 5 x 0.98",
+   "set": "fourteenth"
+  },
+  {
+   "id": "viaje",
+   "question": "¿Cuánto paga la familia por ir y volver?",
+   "docs": [
+    {
+     "name": "Tarifas",
+     "text": "Un trayecto en autobús cuesta 12 euros por adulto y 7 euros por niño."
+    },
+    {
+     "name": "Familia",
+     "text": "Viajan 2 adultos y 3 niños. El abuelo se queda en casa."
+    }
+   ],
+   "expect": [
+    "90"
+   ],
+   "working": "2 x (2 x 12 + 3 x 7)",
+   "set": "fourteenth"
+  },
+  {
+   "id": "panels",
+   "question": "What does the shop pay in total for its panels, put up and working?",
+   "docs": [
+    {
+     "name": "Offer",
+     "text": "One panel gives 300 watts and costs 95,000 RWF. Putting up all the panels costs 60,000 RWF once."
+    },
+    {
+     "name": "Shop",
+     "text": "The shop needs at least 2,000 watts. It opened 6 years ago."
+    }
+   ],
+   "expect": [
+    "725000"
+   ],
+   "working": "7 x 95,000 + 60,000",
+   "set": "fourteenth"
+  },
+  {
+   "id": "euros_supplier",
+   "question": "How many RWF does the shopkeeper hand over in all?",
+   "docs": [
+    {
+     "name": "Board",
+     "text": "Euro: we buy at 1,480 RWF and sell at 1,530 RWF."
+    },
+    {
+     "name": "Counter",
+     "text": "A shopkeeper needs 300 euros for her supplier. Each exchange costs her 2,000 RWF on top."
+    }
+   ],
+   "expect": [
+    "461000"
+   ],
+   "working": "300 x 1,530 + 2,000",
+   "set": "fourteenth"
+  },
+  {
+   "id": "deposit_paid",
+   "question": "How much was the deposit?",
+   "docs": [
+    {
+     "name": "Lease",
+     "text": "The rent is 180,000 RWF a month, due on the 5th. The deposit was paid on 2 March 2026 and is given back within 30 days after the tenant leaves."
+    }
+   ],
+   "expect": [
+    null
+   ],
+   "working": "the amount of the deposit is not named",
+   "set": "fourteenth"
+  },
+  {
+   "id": "farine",
+   "question": "Pour combien de jours complets la farine suffit-elle ?",
+   "docs": [
+    {
+     "name": "Réserve",
+     "text": "Le boulanger a 12 sacs de 50 kg de farine. Un sac coûte 32 000 FCFA."
+    },
+    {
+     "name": "Travail",
+     "text": "Il utilise 85 kg de farine par jour."
+    }
+   ],
+   "expect": [
+    "7"
+   ],
+   "working": "down(12 x 50 / 85)",
+   "set": "fourteenth"
+  },
+  {
+   "id": "loan_month",
+   "question": "How much does Eric pay each month?",
+   "docs": [
+    {
+     "name": "Loan",
+     "text": "Eric borrows 600,000 RWF. He pays it back in 6 equal parts, one a month. With each part he also pays interest of 1 percent of the whole loan."
+    }
+   ],
+   "expect": [
+    "106000"
+   ],
+   "working": "600,000 / 6 + 600,000 x 0.01",
+   "set": "fourteenth"
+  },
+  {
+   "id": "troco",
+   "question": "Quanto troco recebe o Paulo?",
+   "docs": [
+    {
+     "name": "Tarifa",
+     "text": "O táxi custa 1 200 FCFA pelos primeiros 3 km e 250 FCFA por cada km seguinte."
+    },
+    {
+     "name": "Viagem",
+     "text": "A viagem do Paulo tem 11 km. Ele entrega uma nota de 5 000 FCFA."
+    }
+   ],
+   "expect": [
+    "1800"
+   ],
+   "working": "5,000 - (1,200 + 8 x 250)",
+   "set": "fourteenth"
   }
  ]
 }

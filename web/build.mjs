@@ -138,6 +138,8 @@ for (const e of EMULATORS) {
     const foot = e.modules.findIndex((m) => m === "ts/src/footer.js" || m.startsWith("SH="));
     e.modules.splice(foot < 0 ? e.modules.length - 1 : foot, 0, ...top, ...(e.modules.includes("ts/src/qr.js") ? [] : ["ts/src/qr.js"]), "ts/src/outlink.generated.js", "ts/src/outlink.js");
   }
+  // LynkRian on a business's own computer: the owner's page for it (its code is drawn by the QR part above)
+  if (appSrc.includes("ts/src/rianownview.js")) e.modules.splice(e.modules.length - 1, 0, ...(e.modules.includes("ts/src/qr.js") ? [] : ["ts/src/qr.js"]), "ts/src/rianownview.js");
   // PERMISSIONS UPDATE (owner 2026-12-08): a page that asks for device access or shows team roles carries the one permissions part
   if (appSrc.includes("ts/src/permissions.js") && !e.modules.includes("ts/src/permissions.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/permissions.generated.js", "ts/src/permissions.js");
   if (appSrc.includes("ts/src/suggestview.js") && !e.modules.includes("ts/src/suggestview.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/suggest.generated.js", "ts/src/suggest.js", "ts/src/suggestview.js");   // suggested connections: the rules, then the card part
