@@ -141,91 +141,133 @@ class Camera:
         standards = [x for x, ok in (("T", new), ("S", "media" in has), ("G", {"recording", "replay"} <= set(has)), ("M", "analytics" in has or keep["sees"])) if ok]
         return {**who, "standards": standards, "keep": keep, "wall": wall, "clock_off_s": self.offset, "warnings": warn}
 
-    # ---- the picture ---------------------------------------------------------------------------------------------------------------
     def picture(self, url, codec):
         """Opens the stream as the recorder will and waits for the first whole picture. How long it took, in milliseconds."""
-        u, start, count, offers = urlsplit(url), time.monotonic(), 0, ""
-        if not O.home(u.hostname or "", self.nets):
+        start = time.monotonic()
+        with Stream(self, url, RULES["picture_s"]) as s:
+            while True:
+                if O.whole_picture(s.track["codec"], s.packet()):
+                    return {"codec": s.track["codec"], "ms": int((time.monotonic() - start) * 1000)}
+
+
+class Stream:
+    """A camera's stream, opened and playing. packet() gives its video, piece by piece. for_s: how long the whole may take; quiet_s: how
+    long it may say nothing."""
+    def __init__(self, camera, url, for_s=None, quiet_s=None):
+        u = urlsplit(url)
+        if not O.home(u.hostname or "", camera.nets):
             raise O.Trouble("not_home")
-        end = start + RULES["picture_s"]
+        self.cam, self.url, self.quiet, self.count, self.offers, self.buf, self.talk = camera, url, quiet_s or RULES["picture_s"], 0, "", b"", ""
+        self.end = time.monotonic() + for_s if for_s else None
         try:
-            s = socket.create_connection((u.hostname, u.port or (322 if u.scheme == "rtsps" else 554)), RULES["answer_s"])
+            self.s = socket.create_connection((u.hostname, u.port or (322 if u.scheme == "rtsps" else 554)), RULES["answer_s"])
         except OSError:
             raise O.Trouble("no_picture") from None
-        buf = b""
-
-        def more():
-            nonlocal buf
-            left = end - time.monotonic()
-            if left <= 0 or len(buf) > RULES["most_bytes"]:
-                raise O.Trouble("no_picture")
-            s.settimeout(left)
-            got = s.recv(65_536)
-            if not got:
-                raise O.Trouble("no_picture")
-            buf += got
-
-        def packet():
-            """The next piece of picture, or None when an answer starts here."""
-            nonlocal buf
-            while len(buf) < 4:
-                more()
-            if buf[:1] != b"$":
-                return None
-            n = int.from_bytes(buf[2:4], "big")
-            while len(buf) < 4 + n:
-                more()
-            out, buf = (buf[1], buf[4:4 + n]), buf[4 + n:]
-            return out
-
-        def say(method, to, **head):
-            nonlocal buf, count, offers
-            for turn in (0, 1):
-                count += 1
-                auth = sign(offers, self.user, self.password, method, to) if offers and self.user else None
-                lines = [f"{method} {to} RTSP/1.0", f"CSeq: {count}", "User-Agent: LynkCCTV"] + [f"{k}: {v}" for k, v in head.items()] + ([f"Authorization: {auth}"] if auth else [])
-                s.sendall(("\r\n".join(lines) + "\r\n\r\n").encode())
-                while packet() is not None:
-                    pass
-                while b"\r\n\r\n" not in buf:
-                    more()
-                top, buf = buf.split(b"\r\n\r\n", 1)
-                code, h = O.answer(top.decode("utf-8", "replace"))
-                n = int(h.get("content-length") or 0) if (h.get("content-length") or "0").isdigit() else 0
-                if n > RULES["most_bytes"]:
-                    raise O.Trouble("bad_answer")
-                while len(buf) < n:
-                    more()
-                body, buf = buf[:n], buf[n:]
-                if code == 401 and not turn and not auth and self.user:
-                    offers = h.get("www-authenticate", "")
-                    continue
-                if code in (401, 403):
-                    raise O.Trouble("wrong_password" if self.user else "no_password")
-                if code != 200:
-                    raise O.Trouble("no_picture")
-                return h, body.decode("utf-8", "replace")
-
         try:
             if u.scheme == "rtsps":
                 ctx = ssl.create_default_context()
                 ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE
-                s = ctx.wrap_socket(s)
-            h, sdp = say("DESCRIBE", url, Accept="application/sdp")
-            track = O.video(sdp, url)
-            h, _ = say("SETUP", track["control"], Transport="RTP/AVP/TCP;unicast;interleaved=0-1")
-            talk = h.get("session", "").split(";")[0]
-            say("PLAY", url, Session=talk, Range="npt=0-")
+                self.s = ctx.wrap_socket(self.s)
+            _, sdp = self._say("DESCRIBE", url, Accept="application/sdp")
+            self.track = O.video(sdp, url)
+            h, _ = self._say("SETUP", self.track["control"], Transport="RTP/AVP/TCP;unicast;interleaved=0-1")
+            self.talk = h.get("session", "").split(";")[0].strip()
+            m = re.search(r"timeout=(\d{1,4})", h.get("session", ""))
+            self.keep_s = max(5, (int(m[1]) if m else 60) // 2)
+            self._say("PLAY", url, Session=self.talk, Range="npt=0-")
+            self.told = time.monotonic()
+        except (OSError, O.Trouble) as e:
+            self.close()
+            raise e if isinstance(e, O.Trouble) else O.Trouble("no_picture") from None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+    def close(self):
+        self.s.close()
+
+    def hang_up(self):
+        """Ends the waiting from another thread."""
+        try:
+            self.s.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
+
+    def _more(self):
+        left = min(self.quiet, self.end - time.monotonic()) if self.end else self.quiet
+        if left <= 0 or len(self.buf) > RULES["most_bytes"]:
+            raise O.Trouble("no_picture")
+        self.s.settimeout(left)
+        got = self.s.recv(65_536)
+        if not got:
+            raise O.Trouble("no_picture")
+        self.buf += got
+
+    def _piece(self):
+        """The next piece, or None when an answer starts here."""
+        while len(self.buf) < 4:
+            self._more()
+        if self.buf[:1] != b"$":
+            return None
+        n = int.from_bytes(self.buf[2:4], "big")
+        while len(self.buf) < 4 + n:
+            self._more()
+        out, self.buf = (self.buf[1], self.buf[4:4 + n]), self.buf[4 + n:]
+        return out
+
+    def _send(self, method, to, head):
+        self.count += 1
+        auth = sign(self.offers, self.cam.user, self.cam.password, method, to) if self.offers and self.cam.user else None
+        lines = [f"{method} {to} RTSP/1.0", f"CSeq: {self.count}", "User-Agent: LynkCCTV"] + [f"{k}: {v}" for k, v in head.items()] + ([f"Authorization: {auth}"] if auth else [])
+        self.s.sendall(("\r\n".join(lines) + "\r\n\r\n").encode())
+        return bool(auth)
+
+    def _answer(self):
+        while b"\r\n\r\n" not in self.buf:
+            self._more()
+        top, self.buf = self.buf.split(b"\r\n\r\n", 1)
+        code, h = O.answer(top.decode("utf-8", "replace"))
+        said = h.get("content-length") or "0"
+        n = int(said) if re.fullmatch(r"\d{1,9}", said) else 0
+        if n > RULES["most_bytes"]:
+            raise O.Trouble("bad_answer")
+        while len(self.buf) < n:
+            self._more()
+        body, self.buf = self.buf[:n], self.buf[n:]
+        return code, h, body.decode("utf-8", "replace")
+
+    def _say(self, method, to, **head):
+        for turn in (0, 1):
+            signed = self._send(method, to, head)
+            while self._piece() is not None:
+                pass
+            code, h, body = self._answer()
+            if code == 401 and not turn and not signed and self.cam.user:
+                self.offers = h.get("www-authenticate", "")
+                continue
+            if code in (401, 403):
+                raise O.Trouble("wrong_password" if self.cam.user else "no_password")
+            if code != 200:
+                raise O.Trouble("no_picture")
+            return h, body
+
+    def packet(self):
+        """The next piece of video. Says now and then that somebody still watches, so the camera does not stop."""
+        try:
             while True:
-                p = packet()
+                if time.monotonic() - self.told > self.keep_s:
+                    self._send("GET_PARAMETER", self.url, {"Session": self.talk})
+                    self.told = time.monotonic()
+                p = self._piece()
                 if p is None:
-                    raise O.Trouble("bad_answer")
-                if p[0] == 0 and O.whole_picture(track["codec"], p[1]):
-                    return {"codec": track["codec"], "ms": int((time.monotonic() - start) * 1000)}
-        except (OSError, ssl.SSLError):
+                    self._answer()                       # the answer to that
+                elif p[0] == 0:
+                    return p[1]
+        except OSError:
             raise O.Trouble("no_picture") from None
-        finally:
-            s.close()
 
 
 def connect(address, user, password, nets=(), now=time.time):

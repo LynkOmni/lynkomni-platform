@@ -15,8 +15,9 @@ TT = "http://www.onvif.org/ver10/schema"
 
 class Sim:
     """new: speaks media version 2. way: "digest", "digest256", "token" (only the older sign-in) or "" (no password). clock: seconds its clock is off."""
-    def __init__(self, user="admin", password="right one", way="digest", new=True, clock=0, stream=True, picture=True, elsewhere="", locked=False, broken=""):
-        self.__dict__.update(user=user, password=password, way=way, new=new, clock=clock, stream=stream, picture=picture, elsewhere=elsewhere, locked=locked, broken=broken)
+    def __init__(self, user="admin", password="right one", way="digest", new=True, clock=0, stream=True, picture=True, elsewhere="", locked=False, broken="", film=None, cut_after=0):
+        self.__dict__.update(user=user, password=password, way=way, new=new, clock=clock, stream=stream, picture=picture, elsewhere=elsewhere, locked=locked, broken=broken, film=film, cut_after=cut_after)
+        self.plays = 0
         self.tries, self.wrong, self.seen, self.closed = 0, 0, [], False
         sim = self
 
@@ -131,7 +132,14 @@ class Sim:
                     continue
                 body = f"v=0\r\nm=audio 0 RTP/AVP 0\r\na=control:track2\r\nm=video 0 RTP/AVP 96\r\na=rtpmap:96 {codec}/90000\r\na=control:track1\r\n" if method == "DESCRIBE" else ""
                 c.sendall((f"RTSP/1.0 200 OK\r\nCSeq: {n}\r\nSession: 77;timeout=60\r\nContent-Length: {len(body)}\r\n\r\n{body}").encode())
-                if method == "PLAY" and self.picture:
+                if method == "PLAY" and self.film:                        # a real small stream, faster than life, and the line may be cut once
+                    self.plays += 1
+                    for i, p in enumerate(self.film):
+                        if self.cut_after and self.plays == 1 and i == self.cut_after:
+                            c.close()
+                            return
+                        c.sendall(b"$\x00" + struct.pack(">H", len(p)) + p)
+                elif method == "PLAY" and self.picture:
                     nal = (lambda k: bytes([k << 1, 1])) if self.new else (lambda k: bytes([k]))
                     for i, k in enumerate((1, 1, 19 if self.new else 5)):            # two pictures that need another one, then a whole one
                         p = struct.pack(">BBHII", 0x80, 96, i, i, 1) + nal(k) + b"\x00" * 20

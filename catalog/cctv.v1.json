@@ -91,7 +91,16 @@
   "silent_s": 30,
   "spare_back_s": 300,
   "disk_warn_bp": 9000,
-  "rule": "A piece of video joins once by its own fingerprint and is sealed to the one before it, so a piece that was changed or taken out shows. What a camera kept itself while the line was down fills the gap later. When a recorder goes quiet its cameras move to a spare with room, and go back when it has been steady again."
+  "piece_s": 10,
+   "quiet_s": 10,
+   "again_s": [
+    1,
+    2,
+    5,
+    10,
+    30
+   ],
+   "rule": "A piece of video joins once by its own fingerprint and is sealed to the one before it, so a piece that was changed or taken out shows. What a camera kept itself while the line was down fills the gap later. When a recorder goes quiet its cameras move to a spare with room, and go back when it has been steady again."
  },
  "keep": {
   "days_default": 30,
