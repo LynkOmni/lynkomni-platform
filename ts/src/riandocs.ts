@@ -155,8 +155,8 @@ class RfPdf {
     const show = (s: string): void => {
       if (!f) return; const run = ++this.runs, step = f.two ? 2 : 1;
       for (let i = 0; i + step <= s.length; i += step) {
-        const c = f.two ? s.charCodeAt(i) * 256 + s.charCodeAt(i + 1) : s.charCodeAt(i), p = rfTimes(tm, ctm), w = ((f.width(c) / 1000) * size + tc + (c === 32 && !f.two ? tw : 0)) * th, high = Math.hypot(p[2]!, p[3]!) * size;
-        out.push({ c: f.map.get(c) ?? f.base(c), x: p[4]!, y: p[5]!, w: w * Math.hypot(p[0]!, p[1]!), h: high || 1, run }); tm = rfTimes([1, 0, 0, 1, w, 0], tm);
+        const c = f.two ? s.charCodeAt(i) * 256 + s.charCodeAt(i + 1) : s.charCodeAt(i), p = rfTimes(tm, ctm), w = ((f.width(c) / 1000) * size + tc + (c === 32 && !f.two ? tw : 0)) * th, high = Math.hypot(p[2]!, p[3]!) * size, up = Math.abs(p[1]!) > Math.abs(p[0]!) ? Math.sign(p[1]!) : 0;   // text written up or down the page is read along its own line
+        out.push({ c: f.map.get(c) ?? f.base(c), x: up ? p[5]! * up : p[4]!, y: up ? -p[4]! * up : p[5]!, w: w * Math.hypot(p[0]!, p[1]!), h: high || 1, run }); tm = rfTimes([1, 0, 0, 1, w, 0], tm);
       }
     }, n = (i: number): number => (typeof a[i] === "number" ? (a[i] as number) : 0), line = (x: number, y: number): void => { tl = rfTimes([1, 0, 0, 1, x, y], tl); tm = tl; }, s = (i: number): string => (a[i] as RfStr | undefined)?.s ?? "";
     for (let x = L.next(false); x !== undefined; x = L.next(false)) {
@@ -218,10 +218,20 @@ function rfLines(marks: readonly RfMark[]): string {
   const lines: RfMark[][] = []; let cur: RfMark[] = [];
   for (const m of marks) { const p = cur[cur.length - 1]; if (p && Math.abs(m.y - p.y) > 0.45 * Math.max(m.h, p.h)) { lines.push(cur); cur = []; } cur.push(m); } if (cur.length) lines.push(cur);
   const join = (l: readonly RfMark[], back: boolean): string => l.reduce((s, m, i) => { const p = l[i - 1], gap = !p ? 0 : back ? p.x - (m.x + m.w) : m.x - (p.x + p.w); return s + (p && (gap > 0.17 * m.h || gap < -2 * m.h) && !/\s$/.test(s) && !/^\s/.test(m.c) ? (gap > 2.2 * m.h ? "  " : " ") : "") + m.c; }, "");
-  return lines.map((l) => {
-    if (l.filter((m) => RF_RTL.test(m.c)).length * 2 <= l.filter((m) => /\p{L}/u.test(m.c)).length) return join(rfInOrder(l), false).replace(/ {3,}/g, "  ").trim();
-    return join([...l].sort((a, b) => b.x - a.x), true).normalize("NFKC").replace(/[0-9A-Za-z\u0660-\u0669\u06f0-\u06f9](?:[0-9A-Za-z\u0660-\u0669\u06f0-\u06f9.,:/%+@_-]*[0-9A-Za-z\u0660-\u0669\u06f0-\u06f9%])?(?: [A-Za-z][0-9A-Za-z.,-]*)*/g, (x) => Array.from(x).reverse().join("")).trim();
-  }).filter((x, i, all) => x || all[i - 1]).join("\n");
+  const rtlPage = marks.filter((m) => RF_RTL.test(m.c)).length * 2 > marks.filter((m) => /\p{L}/u.test(m.c)).length;   // there, a table row of figures starts at the right: the page's own order stays
+  const rows = lines.map((l) => {
+    const back = l.filter((m) => RF_RTL.test(m.c)).length * 2 > l.filter((m) => /\p{L}/u.test(m.c)).length, from = Math.min(...l.map((m) => m.x)), to = Math.max(...l.map((m) => m.x + m.w)), place = { from, to, y: l[0]!.y, h: Math.max(...l.map((m) => m.h)), back };
+    if (!back) return { ...place, text: join(rtlPage ? l : rfInOrder(l), false).replace(/ {3,}/g, "  ").trim() };
+    return { ...place, text: join([...l].sort((a, b) => b.x - a.x), true).normalize("NFKC").replace(/[0-9A-Za-z\u0660-\u0669\u06f0-\u06f9](?:[0-9A-Za-z\u0660-\u0669\u06f0-\u06f9.,:/%+@_-]*[0-9A-Za-z\u0660-\u0669\u06f0-\u06f9%])?(?: [A-Za-z][0-9A-Za-z.,-]*)*/g, (x) => Array.from(x).reverse().join("")).trim() };
+  }), full = Math.max(...rows.map((r) => r.to)), edge = Math.min(...rows.map((r) => r.from));
+  // A sentence that runs on in the next line is one line again: the line before is full, the next starts at the same place right under it. A word
+  // cut with a hyphen stays cut, because nobody can tell whether the hyphen belongs to it.
+  let out = "";
+  rows.forEach((r, i) => {
+    const p = rows[i - 1], on = !!p && !!r.text && p.y - r.y > 0.5 * r.h && p.y - r.y < 1.7 * Math.max(p.h, r.h) && Math.abs(p.h - r.h) < 0.2 * p.h && p.back === r.back && (p.back ? p.from < edge + 0.16 * (full - edge) && Math.abs(p.to - r.to) < 1.5 * r.h : p.to > full - 0.16 * (full - edge) && Math.abs(p.from - r.from) < 1.5 * r.h) && !/ {2}/.test(p.text + r.text) && !/[-\u2010]$/.test(p.text) && p.to - p.from > 12 * p.h;
+    out += !p ? r.text : on ? (/[\u3000-\u9fff\uff00-\uffef]$/.test(p.text) && /^[\u3000-\u9fff\uff00-\uffef]/.test(r.text) ? "" : " ") + r.text : `\n${r.text}`;
+  });
+  return out.replace(/\n{3,}/g, "\n\n");
 }
 async function rfPdf(bytes: Uint8Array): Promise<RfResult> {
   const p = new RfPdf(rfLatin(bytes)); await p.load(); const pages = p.pages(), out: string[] = []; if (!pages.length) throw new RfStop("broken");

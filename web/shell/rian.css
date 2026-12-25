@@ -60,7 +60,7 @@
 [dir="rtl"] .rn-head .rn-icon[data-act="rn:go:chat"] > .ic, [dir="rtl"] .rn-acts .rn-icon[data-act^="rn:version"] > .ic { transform: scaleX(-1); }
 [dir="rtl"] .rn-write .rn-send > .ic { transform: none; }
 .rn-files { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
-.rn-files span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow-wrap: anywhere; }
+.rn-files > span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow-wrap: anywhere; }
 .rn-files .ic { inline-size: 16px; block-size: 16px; }
 .rn-tiny { font-size: 13px; line-height: 1.4; color: var(--text-secondary); text-align: center; }
 .rn-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px; }

@@ -8,6 +8,7 @@ test("PDF: Russian, Hindi, Chinese and Arabic come out in reading order, figures
   assert.match(await text("chrome_zh.pdf"), /^租赁合同第14号\n每月租金为150,000法郎，每月1日支付。\n/); assert.match(await text("ar.pdf"), /^عقد إيجار رقم 14\n\.?الإيجار الشهري 150,000 فرنك يدفع في اليوم الأول\.?\n/);
   const r = await rfRead(file("rl.pdf")); assert.ok(r.ok && r.pages === 2 && r.text === "Invoice INV-7: total 1,250.50 USD, café (net)\n\nPage two: due 2027-01-31");
 });
+test("PDF: a sentence that runs over two lines is one line again, so Word and PDF of one contract compare the same", async () => { assert.equal((await text("chrome_en.pdf")).split("\n")[2], "The tenant gives 30 days' notice; the deposit (300,000 RWF) comes back within 14 days."); });
 test("Excel: every sheet by its name, a percent as it is shown", async () => { assert.equal(await text("b.xlsx"), "Prices & rates\nItem | Price | Tax\nA-1 | 6500 | 18%\n\nStock\nA-1 | 120"); assert.equal((await readXlsx(file("b.xlsx")))[1]![1], "6500"); });
 test("what cannot be read is said, never guessed", async () => {
   const why = async (b: Uint8Array): Promise<string> => { const r = await rfRead(b); return r.ok ? "read" : r.why; }, bytes = (s: string): Uint8Array => new TextEncoder().encode(s);

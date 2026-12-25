@@ -17,7 +17,8 @@ export class RvCompare {
     this.why = "";
     if (k === "go") { if (!this.a.trim() || !this.b.trim()) this.why = "rn_why_empty"; else { this.got = rqCompare(this.a, this.b); this.only = false; this.shown = RV_STEP; if (!this.got.ok) { this.got = null; this.why = "rn_cmp_long"; } } }
     else if (k === "again") this.got = null; else if (k === "only") this.only = !this.only; else if (k === "more") this.shown += RV_STEP;
-    else if (k === "filea" || k === "fileb") this.h.pickFile((_name, f) => { if (!f.ok) this.why = `rn_doc_${f.why}`; else { if (k === "filea") this.a = f.text; else this.b = f.text; if (f.left_out) this.why = "rn_doc_part"; } this.h.change(); });
+    else if (k === "filea" || k === "fileb") this.h.pickFile((_name, f) => { if (!f.ok) this.why = `rn_doc_${f.why}`; else { const text = f.text.replace(/ \| /g, "  "); if (k === "filea") this.a = text; else this.b = text;   // a table line reads the same from Word and from a PDF
+      if (f.left_out) this.why = "rn_doc_part"; } this.h.change(); });
   }
   input(name: string, value: string): void { if (name === "cmpa") this.a = value; else if (name === "cmpb") this.b = value; }
 
