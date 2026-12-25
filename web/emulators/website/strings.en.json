@@ -130,6 +130,7 @@
  "ws_ck_signin": "Keeps you signed in on this device",
  "ws_ck_draft": "Keeps what you typed and have not sent yet",
  "ws_ck_queue": "Keeps sales and records made offline until LynkOmni has them",
+ "ws_ck_device_key": "A key that locks your waiting answers, so nobody else can read them",
  "ws_ck_app_files": "Keeps the app's own files so it opens fast and works offline",
  "ws_ck_recent_searches": "Your recent searches",
  "ws_ck_names_first": "Whether product names or plain words show first",

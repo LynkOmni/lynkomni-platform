@@ -1156,10 +1156,9 @@
     {
      "id": "presence",
      "leader": "End-user presence detection for messaging",
-     "lynkomni": "Closed another way (owner, 25 December 2026): a business is never shown when a customer is online. Not yet on screen: the staff member sees that the customer will be notified",
-     "built": false,
-     "where": "section 14",
-     "build_in": "14"
+     "lynkomni": "Closed another way (owner, 25 December 2026): a business is never shown when a customer is online; the conversation page tells staff that the customer is notified when they send",
+     "built": true,
+     "where": "ts/src/ccview.ts console, cw_will_tell"
     },
     {
      "id": "voice_console",
@@ -1187,10 +1186,9 @@
     {
      "id": "offline",
      "leader": "Not offered by the leader",
-     "lynkomni": "On screen since 25 December 2026 (page cht_offline): answers written without internet go in once each, in order, and a second answer is held (ts/src/chatreach.ts OfflineDesk, CHT-22). Still to come: keeping them through a restart of the device",
-     "built": false,
-     "where": "section 14",
-     "build_in": "14"
+     "lynkomni": "Answers written without internet go in once each, in order, a second answer is held for its writer, and they stay on the device through a restart, sealed with a key the device never gives out (page cht_offline, CHT-22)",
+     "built": true,
+     "where": "ts/src/chatreach.ts OfflineDesk, ts/src/storageseal.ts keepSealed"
     }
    ],
    "tasks_target": 20,

@@ -5,12 +5,18 @@ import { ChatCards, SharedBaskets, ShopRequests } from "./chatdeal.js";
 import type { DeStock } from "./chatdeal.js";
 import { OfflineDesk } from "./chatreach.js";
 import { Branches } from "./chatteam.js";
+import { flushKept, keepValue, keptKeys } from "./storage.js";
+import { keepSealed, keptSealed } from "./storageseal.js";
+import { noticeHtml } from "./errorbox.js";
 import { cwEsc } from "./cwview.js";
+import type { CwCtx } from "./cwview.js";
 import { CwMore } from "./cwmore.js";
 
 /** The sample shops beside the business, and the sample person who asks (sample names, never translated). */
 const CW_SHOPS = ["Lake Shop", "Hill Store"], CW_ASKER = "Aline", CW_ME = "me";
-const CW_SHOP_ACTS = ["askadd", "asksend", "askoffer", "askchoose", "asknew", "item", "more", "less", "basket", "again", "care", "nudge", "offwrite", "offother", "offback", "branch", "comes"];
+/** Answers waiting on this device: a kind of unsent typing (register item draft), one sealed record each. */
+const CW_KEPT = `lynk.draft.chat.${CW_ME}.`;
+const CW_SHOP_ACTS = ["askadd", "asksend", "askoffer", "askchoose", "asknew", "item", "more", "less", "basket", "again", "care", "nudge", "offwrite", "offother", "offback", "offsend", "offdrop", "branch", "comes"];
 interface CwOrder { id: string; lines: { sku: string; quantity: number; price: number }[]; total: number }
 
 export class CwShop extends CwMore {
@@ -22,7 +28,30 @@ export class CwShop extends CwMore {
     give: (key) => { for (const l of this.taken.get(key) ?? []) { const g = this.goods.get(l.sku); if (g) g.stock += l.quantity; } this.taken.delete(key); },
   };
   baskets = new SharedBaskets(this.shelf); cards = new ChatCards(); orders: CwOrder[] = []; private open_ = ""; private step = 0;
-  desk = new OfflineDesk(); branches = new Branches(); private writes = 0;
+  desk = new OfflineDesk(); branches = new Branches(); private saving: Promise<void> = Promise.resolve(); private unkept = false;
+
+  constructor(c: CwCtx) { super(c); void this.loadDesk(); }
+  // ---- 38. answers kept through a restart of the device ----------------------------------------------------------------------------
+  private async loadDesk(): Promise<void> {
+    const got: string[] = []; for (const k of keptKeys(CW_KEPT)) { const x = await keptSealed(k, CW_ME); if (x) got.push(x); }
+    if (this.desk.restore(got)) this.showDesk();
+  }
+  /** One sealed record for each answer; what was sent or thrown away is forgotten. One save after another, never two at once. */
+  private saveDesk(): Promise<void> {
+    return (this.saving = this.saving.then(async () => {
+      const now = this.desk.records(), keep = new Set(now.map((r) => CW_KEPT + r.ref)); let ok = true;
+      for (const r of now) ok = (await keepSealed(CW_KEPT + r.ref, CW_ME, r.text)) && ok;
+      for (const k of keptKeys(CW_KEPT)) if (!keep.has(k)) keepValue(k, null);
+      flushKept(); this.unkept = !ok; this.showDesk();
+    }).catch(() => { this.unkept = true; this.showDesk(); }));
+  }
+  private showDesk(): void { const el = typeof document === "undefined" ? null : document.getElementById("cwDesk"); if (el) el.innerHTML = this.deskHtml(); }
+  private deskHtml(): string {
+    const D = this.desk, names = this.chats(), who = (id: string): string => cwEsc(names.find(([x]) => x === id)?.[1] ?? "");
+    const safe = this.unkept ? noticeHtml(this.t, { level: "warning", text: this.t("cw_not_kept"), how: this.t("cw_not_kept_how") }) : `<p class="note">${cwEsc(this.t("cw_desk_kept"))}</p>`;
+    const wait = D.waiting.length ? this.section("cw_waits_title", `${safe}${this.table(["cc_console", "dp_answer"], D.waiting.map((a) => [who(a.conv), cwEsc(a.text)]))}<div class="acl-acts">${this.btn(`offother:${D.waiting[0]!.conv}`, "cw_colleague_answers")}${this.btn("offback", "cw_back_online", "primary")}</div>`) : "";
+    return `${wait}${D.held.length ? this.section("cw_held_title", this.table(["cc_console", "dp_answer", "of_col_action"], D.held.map((a) => [who(a.conv), cwEsc(a.text), `<span class="acl-acts">${this.btn(`offsend:${a.ref}`, "sd_send_anyway", "link")}${this.btn(`offdrop:${a.ref}`, "gl_delete_record", "link")}</span>`]))) : ""}`;
+  }
 
   protected override more(page: string): string { switch (page) { case "cht_ask": return this.askPage(); case "cht_basket": return this.basketPage(); case "cht_offline": return this.offlinePage(); case "cht_branches": return this.branchPage(); default: return super.more(page); } }
   protected count(key: string): number { const v = (this.f[key] ?? "").trim(); return /^\d{1,6}$/.test(v) ? Number(v) : -1; }
@@ -54,11 +83,10 @@ export class CwShop extends CwMore {
 
   // ---- 38. answer offline ---------------------------------------------------------------------------------------------------------
   private offlinePage(): string {
-    const names = this.chats(); if (!names.length) return `${this.top("cht_offline")}${this.section("cc_conversations", this.none())}`;
-    const conv = names.some(([id]) => id === this.f["oconv"]) ? this.f["oconv"]! : names[0]![0], list = (x: readonly { conv: string; text: string }[]): string => this.table(["cc_console", "dp_answer"], x.map((a) => [cwEsc(names.find(([id]) => id === a.conv)?.[1] ?? ""), cwEsc(a.text)])), D = this.desk;
+    const names = this.chats(); if (!names.length) return `${this.top("cht_offline")}${this.section("cc_conversations", this.none())}<div id="cwDesk">${this.deskHtml()}</div>`;
+    const conv = names.some(([id]) => id === this.f["oconv"]) ? this.f["oconv"]! : names[0]![0];
     const form = `<div class="acl-form">${this.select("oconv", "cc_console", names)}${this.field("otext", "dp_answer", this.t("cw_hint_welcome"))}</div><div class="acl-acts">${this.btn(`offwrite:${conv}`, "acl_save", "primary")}</div>`;
-    const wait = D.waiting.length ? this.section("cw_waits_title", `${list(D.waiting)}<div class="acl-acts">${this.btn(`offother:${D.waiting[0]!.conv}`, "cw_colleague_answers")}${this.btn("offback", "cw_back_online", "primary")}</div>`) : "";
-    return `${this.top("cht_offline")}${this.section("cw_write_offline", form)}${wait}${D.held.length ? this.section("cw_held_title", list(D.held)) : ""}`;
+    return `${this.top("cht_offline")}${this.section("cw_write_offline", form)}<div id="cwDesk">${this.deskHtml()}</div>`;
   }
 
   // ---- 47. branches ---------------------------------------------------------------------------------------------------------------
@@ -92,9 +120,10 @@ export class CwShop extends CwMore {
     else if (k === "again") { const o = this.orders[Number(v)]; if (!o) return no("missing"); const r = this.cards.again(o.lines, this.shelf); this.open_ = this.baskets.open(); for (const l of r.lines) this.baskets.change(this.open_, "customer", `s-${++this.step}`, { sku: l.sku, add: l.quantity }); this.said({ ok: true }, "cw_ok_again"); }
     else if (k === "care") { const o = this.orders[Number(v)]; if (!o) return no("missing"); this.said(this.cards.aftercare(o.id, w as "return" | "repair" | "guarantee", `receipt:${o.id}`, now), "cw_ok_care"); }
     else if (k === "nudge") this.said(this.cards.remind(CW_ME, this.orders[Number(v)]?.id ?? "", now + 1440, now), "cw_ok_remind");
-    else if (k === "offwrite") { const m = text("otext"); if (!m) return no("empty"); const seen = this.c.inbox().of(v).at(-1)?.id; this.desk.write({ ref: `off-${++this.writes}`, conv: v, person: CW_ME, text: m, at: now, seen }); f["otext"] = ""; this.said({ ok: true }, "cw_ok_waiting"); }
+    else if (k === "offwrite") { const m = text("otext"); if (!m) return no("empty"); const seen = this.c.inbox().of(v).at(-1)?.id; this.desk.write({ ref: `off-${crypto.randomUUID()}`, conv: v, person: CW_ME, text: m, at: now, seen }); f["otext"] = ""; this.said({ ok: true }, "cw_ok_waiting"); void this.saveDesk(); }
+    else if (k === "offsend" || k === "offdrop") { if (this.said(this.desk.release(this.c.inbox(), v, k === "offsend", now), k === "offsend" ? "of_state_issued" : "gl_ok_deleted")) void this.saveDesk(); }
     else if (k === "offother") this.said(this.c.inbox().write(v, "colleague", "public", this.t("cw_hint_welcome"), now, true), "cw_colleague_did");
-    else if (k === "offback") { const r = OfflineDesk.settle(this.c.inbox(), [this.desk], now); this.note = { ok: true, text: this.t("cw_ok_settled", { n: r.sent, m: r.held }) }; }
+    else if (k === "offback") { const r = OfflineDesk.settle(this.c.inbox(), [this.desk], now); this.note = { ok: true, text: this.t("cw_ok_settled", { n: r.sent, m: r.held }) }; void this.saveDesk(); }
     else if (k === "branch") {
       const n = text("bname"), langs = text("blang").toLowerCase().split(/[\s,]+/).filter((x) => /^[a-z]{2,3}(-[a-z]+)?$/.test(x)), min = (key: string): number => { const m = /^(\d{1,2})(?::?(\d{2}))?$/.exec(text(key)), t = m ? Number(m[1]) * 60 + Number(m[2] ?? 0) : -1; return m && Number(m[2] ?? 0) < 60 && t <= 1440 ? t : -1; }, open = min("bopen"), close = min("bclose");
       if (!n || !langs.length) return no("empty"); if (open < 0 || !(close > open)) return no("hours"); this.branches.add({ id: n, brand: CW_ME, langs, cal: { id: n, offset: -new Date(now * 60_000).getTimezoneOffset(), days: [1, 2, 3, 4, 5, 6, 7], open, close, holidays: [] }, strict: null, people: 1 }); f["bname"] = ""; this.said({ ok: true }, "fw_ok_saved");

@@ -102,6 +102,21 @@
    "status": "in_use"
   },
   {
+   "id": "device_key",
+   "place": "indexed_db",
+   "key": "lynkomni-key",
+   "kind": "essential",
+   "owner": "ts/src/storageseal.ts",
+   "keep": "until_cleared",
+   "max_bytes": 1024,
+   "cleared": "browser_data",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
    "id": "queue",
    "place": "indexed_db",
    "key": "lynkomni-queue",
