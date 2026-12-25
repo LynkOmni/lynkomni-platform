@@ -2697,8 +2697,7 @@
      "id": "signed_video",
      "leader": "Video signed from the camera to the export",
      "lynkomni": "The camera's own signature checked and kept beside LynkCCTV's seal, with content credentials on exports",
-     "built": false,
-     "build_in": "9"
+     "built": true
     },
     {
      "id": "moving_in",
@@ -2766,6 +2765,7 @@
     "CTV-29",
     "CTV-31",
     "CTV-32",
+    "CTV-33",
     "CTV-34",
     "CTV-35",
     "CTV-36",

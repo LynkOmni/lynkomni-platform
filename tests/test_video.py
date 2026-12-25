@@ -17,9 +17,9 @@ def nals(codec):
     return [n.rstrip(b"\x00") for n in d.replace(b"\x00\x00\x00\x01", b"\x00\x00\x01").split(b"\x00\x00\x01") if n]
 
 
-def packets(codec, most=300, seq=65_530):
+def packets(codec, most=300, seq=65_530, parts=None):
     """The stream as a camera sends it: big parts cut in pieces, the last piece of a picture marked, 10 pictures a second."""
-    out, t, L = [], 0xFFFFFFFF - 20_000, nals(codec)
+    out, t, L = [], 0xFFFFFFFF - 20_000, parts or nals(codec)
     for i, n in enumerate(L):
         k = n[0] & 31 if codec == "h264" else (n[0] >> 1) & 63
         pic = k in (1, 5) if codec == "h264" else k < 32

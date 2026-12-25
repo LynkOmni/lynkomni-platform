@@ -153,3 +153,16 @@ test("an inspector reads which version of the recognition said what, and what pe
   ["real", "false", "real", "test", null].forEach((w, i) => { t += 1000; A.sight({ id: `x${i}`, camera: cam, t, track: `x${i}`, kind: "person", at: [i * 2000 + 500, 5000], sure: 80 + i, by: i < 2 ? "one 1.0" : "one 1.1" }); const a = A.alarms.at(-1)!; if (w) { A.see(a.id, "o"); A.close(a.id, w as "real", "looked", "o"); } });
   const r = A.aiRecord(site, T0, t + 1, "o")!; assert.deepEqual(r.totals, [{ by: "one 1.0", right: 1, wrong: 1, open: 0 }, { by: "one 1.1", right: 1, wrong: 0, open: 1 }]); assert.equal(r.rows.length, 5); assert.deepEqual([r.rows[1]!.sure, r.rows[1]!.outcome, r.rows[1]!.who], [81, "false", "o"]); assert.equal(A.aiRecord(site, T0, t, "g"), null);
 });
+
+test("a camera signs its own video: a change, a swapped camera and a stop are told, and a person confirms which camera it is", () => {
+  let t = T0; const C = new LiveCameras([{ id: "o", role: "owner" }, { id: "g", role: "guard" }], "k", () => t, "Max"), site = C.addSite({ name: "Shop" }, "o").id!, rec = C.addRecorder({ site, disk: 10 ** 12, room: 8 }, "o").id!, cam = C.addCamera({ site, name: "Till", place: "public", kbps: 1000, recorder: rec }, "o").id!, one = shaHex(sha256(shaUtf8("one"))), two = shaHex(sha256(shaUtf8("two"))); let k = 0;
+  const put = (signed: "right" | "changed" | "missing" | null, certificate = one, known = false) => { const start = t; t += 60; return C.piece({ camera: cam, start, end: t, bytes: 10, digest: shaHex(sha256(shaUtf8(`p${++k}`))), signed, signer: signed ? { maker: "Acme", serial: "7", certificate, known } : null }); };
+  put(null); assert.deepEqual(C.signature(cam), { state: "none", at: 0, signer: "unknown" }); assert.equal(C.score(site), 100);
+  put("right"); put("right"); assert.deepEqual(C.signature(cam), { state: "right", at: 0, signer: "unknown" }); assert.equal(C.trustSigner(cam, one, "g").why, "not_allowed"); assert.equal(C.trustSigner(cam, two, "o").why, "certificate"); assert.ok(C.trustSigner(cam, one, "o").ok); assert.equal(C.signature(cam).signer, "you");
+  put(null); put(null); put(null); assert.equal(C.signature(cam).state, "stopped"); assert.deepEqual(C.problems(site), [{ camera: cam, what: "signature" }]); assert.equal(C.score(site), 70);      // 100 - 30 for one problem on one camera
+  put("right"); assert.equal(C.signature(cam).state, "right"); put("right", two); assert.equal(C.signature(cam).signer, "other"); assert.equal(C.score(site), 70); put("right"); assert.equal(C.signature(cam).signer, "you"); assert.equal(C.log.filter((l) => l.what === "signer_changed").length, 2);
+  const at = t; put("changed"); assert.deepEqual(C.signature(cam), { state: "changed", at, signer: "you" }); assert.equal(C.log.at(-1)!.what, "signature_wrong");
+  // ten pieces: one before it signed, three in the stop, five right... and one that does not fit
+  const p = C.pack({ cameras: [cam], start: T0, end: t, reason: "Till" }, "o"); assert.ok(p.ok); assert.deepEqual(C.packs[0]!.signed, { right: 5, wrong: 1, none: 4 }); assert.equal(C.packs[0]!.pieces.length, 10);
+  t += D; assert.equal(C.signature(cam).state, "none");                    // a day later nothing is left to complain about
+});

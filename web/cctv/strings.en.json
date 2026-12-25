@@ -431,7 +431,7 @@
  "cv_sg_you": "You confirmed this camera.",
  "cv_sg_maker": "Confirmed by the maker: {name}",
  "cv_sg_other": "This camera now signs with another code. Check that nobody swapped it.",
- "cv_sg_pack": "The camera's own signature fits {n} of {total} pieces of video.",
+ "cv_sg_pack": "Video that fits the camera's own signature: {n} of {total}.",
  "cv_sg_cc": "Anyone can check who made this copy and what was changed in it.",
  "cv_e_old": "This camera's software is out of date."
 }

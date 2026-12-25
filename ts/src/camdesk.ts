@@ -112,7 +112,7 @@ export function camDesk(h: CamDeskHost, w0: CamDeskWorks) {
   function signedHtml(site: string): string {
     const list = CAMS.cameras.filter((c) => c.site === site && c.signer); if (!list.length) return "";
     return `<section class="card" aria-labelledby="c_sg"><h3 id="c_sg">${esc(t("cv_sg_t"))}</h3><p class="sub">${esc(t("cv_sg_how"))}</p>${list.map((c) => { const s = CAMS.signature(c.id), code = c.signer!.certificate.match(/.{4}/g)!.join(" "), ask = s.signer === "unknown" || s.signer === "other";
-      return `<div class="row"><div><strong>${esc(c.name)}</strong><span>${s.state === "right" && s.signer !== "other" ? icon("ui-check") : icon("ui-warning")} ${esc(signWord(c.id))}</span>${ask ? `<span class="sub">${esc(t("cv_sg_unknown"))}</span><code class="cv-code" dir="ltr">${esc(code)}</code>` : `<span class="sub">${esc(s.signer === "you" ? t("cv_sg_you") : t("cv_sg_maker", { name: c.signer!.maker }))}</span>`}</div>${ask && boss() ? btn(`signer:${c.id}`, "cv_sg_trust") : ""}</div>`; }).join("")}</section>`;
+      return `<div class="row"><div><strong>${esc(camName(c.id))}</strong><span>${s.state === "right" && s.signer !== "other" ? icon("ui-check") : icon("ui-warning")} ${esc(signWord(c.id))}</span>${ask ? `<span class="sub">${esc(t("cv_sg_unknown"))}</span><code class="cv-code" dir="ltr">${esc(code)}</code>` : `<span class="sub">${esc(s.signer === "you" ? t("cv_sg_you") : t("cv_sg_maker", { name: c.signer!.maker }))}</span>`}</div>${ask && boss() ? btn(`signer:${c.id}`, "cv_sg_trust") : ""}</div>`; }).join("")}</section>`;
   }
   function aiHtml(site: string): string {
     const r = A.aiRecord(site, now() - 30 * 24 * H, now() + 1, me()); if (!r?.totals.length) return "";

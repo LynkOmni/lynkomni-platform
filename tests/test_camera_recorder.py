@@ -8,15 +8,16 @@ import unittest
 
 from services import camera_connect as C
 from services.camera_recorder import RECORD, Recorder
+from tests.camera_signer import NOW, Signer, certificate, pem
 from tests.camera_sim import Sim
-from tests.test_video import boxes, packets
+from tests.test_video import boxes, nals, packets
 
 NET = ("127.0.0.0/8",)
 
 
 class Recording(unittest.TestCase):
-    def go(self, until, password="right one", **k):
-        sim = Sim(film=packets("h265"), **k)
+    def go(self, until, password="right one", film=None, trusted=None, **k):
+        sim = Sim(film=film or packets("h265"), **k)
         self.addCleanup(sim.close)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -24,7 +25,7 @@ class Recording(unittest.TestCase):
         url = con.about()["keep"]["stream"]
         con.password = password
         told, self.dir = [], tmp.name
-        r = Recorder("cc1", con, url, tmp.name, lambda k, f: told.append((k, f)), piece_s=1)
+        r = Recorder("cc1", con, url, tmp.name, lambda k, f: told.append((k, f)), piece_s=1, trusted=trusted)
         t = threading.Thread(target=r.run, daemon=True)
         t.start()
         end = time.monotonic() + 10
@@ -54,6 +55,25 @@ class Recording(unittest.TestCase):
     def test_a_wrong_password_stops_the_trying(self):
         told, _ = self.go(lambda T: any(k == "offline" for k, _ in T), password="changed since")
         self.assertEqual(told, [("offline", {"camera": "cc1", "why": "wrong_password"})])
+
+    def test_a_camera_that_signs_is_checked_while_it_is_recorded(self):
+        root = certificate("Maker")
+        signer, film, first = Signer("h265", *certificate("Camera", root)), [], True
+        for n in nals("h265"):                               # the test pattern again, with the camera's own message before each next group
+            k = n[0] >> 1 & 63
+            if 16 <= k <= 21 and not first:
+                film.append(signer.close(NOW, NOW + 1))
+            if k < 32:
+                signer.add(n, 16 <= k <= 21)
+                first = False
+            film.append(n)
+        whole = lambda T: sum(f.get("signed") == "right" for k, f in T if k == "piece") >= 1
+        told, _ = self.go(whole, film=packets("h265", parts=film), trusted=pem(root[0]))
+        self.assertNotIn("changed", {f.get("signed") for k, f in told if k == "piece"})
+        p = next(f for k, f in told if k == "piece" and f["signed"])
+        self.assertEqual((p["signed"], p["signer"]["maker"], p["signer"]["known"], len(p["signer"]["certificate"])), ("right", "Acme", True, 64))
+        told, _ = self.go(lambda T: any(k == "piece" for k, _ in T))
+        self.assertIsNone(next(f for k, f in told if k == "piece")["signed"])      # most cameras do not sign: nothing is claimed
 
     def test_what_a_power_cut_left_is_never_taken_for_a_whole_piece(self):
         with tempfile.TemporaryDirectory() as d:

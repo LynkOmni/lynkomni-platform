@@ -21,7 +21,7 @@ const PART: Record<CsPart, string> = { reported_by: "cv_j_told", saw_it: "cv_j_s
 const END: Record<CsOutcome, string> = { solved: "cv_j_solved", not_solved: "cv_j_unsolved", nothing: "cv_was_false" };
 
 /** What the panel beside the screen offers. */
-export const CAM_CASE_STATES = ["case_name_empty", "case_offers", "case_facts", "case_story", "case_wrong", "case_ready", "case_signed", "case_ending", "case_done", "own_empty", "own_tried", "own_on"] as const;
+export const CAM_CASE_STATES = ["case_name_empty", "case_offers", "case_facts", "case_story", "case_wrong", "case_ready", "case_signed", "case_ending", "case_done", "own_empty", "own_tried", "own_on", "own_signed_wrong", "own_signed_other"] as const;
 export function camCaseDesk(h: CamCaseHost) {
   const { t, esc, btn, field, choose, facts, F, me } = h; let TRY = "";
   const seen = (id: string | null): CwSeen | undefined => h.W().watch.seen.find((s) => s.id === id);
@@ -102,6 +102,10 @@ export function camCaseDesk(h: CamCaseHost) {
     if (k === "case_name_empty") act("case_new", "", "", site);
     else if (k.startsWith("case_")) { follow(s.id); if (k === "case_offers") return; yes(); for (const o of Q.around(h.at())) Q.add(h.at(), o, me()); Q.note(h.at(), t("cv_j_note_hint"), me()); Q.person(h.at(), { name: "Kofi Mensah", part: "saw_it", note: "" }, me()); if (k === "case_facts") return; Q.draft(h.at(), me()); const c = mine()!; if (k === "case_story") return; if (k === "case_wrong") { F["ask"] = `fix:${c.facts[0]!.id}`; act("case_fixed", c.facts[0]!.id, "", site); return; }
       c.facts.forEach((f, i) => Q.check(c.id, f.id, i !== 1, i === 1 ? t("cv_j_note_hint") : "", me())); if (k === "case_ready") return; Q.keep(c.id, me()); Q.sign(c.id, me(), h.staff().find((p) => p.id !== me())?.id ?? null); if (k === "case_signed") return; F["ask"] = "case_close"; if (k === "case_ending") { act("case_closed", "", "", site); return; } F["case_why"] = t("cv_j_note_hint"); act("case_closed", "", "", site); }
+    else if (k === "own_signed_wrong" || k === "own_signed_other") {
+      const C = W.a.c, c = C.cameras.find((x) => x.signer)!, end = Math.floor(Date.now() / 1000), code = "0f".repeat(32);
+      C.piece({ camera: c.id, start: end - 60, end, bytes: 10, digest: code, signed: k === "own_signed_wrong" ? "changed" : "right" }); if (k === "own_signed_other") { C.trustSigner(c.id, c.signer!.certificate, me() === "g1" ? "o1" : me()); c.signer = { ...c.signer!, certificate: code }; }
+    }
     else if (k === "own_empty") { F["own_words"] = "…"; act("own_try", "", "", site); }
     else { F["own_words"] = `${t("ga_c_car")}`; act("own_try", "", "", site); if (k === "own_on") { act("own_on", O.rules[0]!.id, "", site); W.a.taught = [{ camera: s.camera, kind: "person", cell: "5:8", wrong: 3, most: 68 }]; } }
   }

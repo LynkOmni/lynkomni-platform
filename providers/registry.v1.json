@@ -4608,6 +4608,16 @@
    "blocks_note": "keeping real customers' video in the cloud"
   },
   {
+   "id": "copy_certificate",
+   "name": "A certificate that proves which business made a copy of its camera video",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Content credentials need a certificate from a certificate company on the open standard's trust list, made for each business. The code works today with test certificates and stays off: a copy leaves with LynkCCTV's own seal.",
+   "placeholders": [],
+   "done_when": "A business can get its own certificate from such a company, its key stays in a safe key store, a copy is read as trusted by an outside checker, and the site page then says so.",
+   "blocks_note": "saying that a copy of camera video carries content credentials"
+  },
+  {
    "id": "picture_storage",
    "name": "LynkOmni's own picture storage in each data region",
    "blocks": [],

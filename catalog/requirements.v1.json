@@ -14612,6 +14612,19 @@
    "report": "tests/test_keeper.py"
   },
   {
+   "id": "CTV-33",
+   "title": "A changed second is found, signed by the camera or not",
+   "does": "Somebody changes one picture in the third second of a clip, once on a camera that signs its video and once on one that does not",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "LynkCCTV's seal finds the second both times, and the camera's own signature also names the picture",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_camera_proof.py"
+  },
+  {
    "id": "CTV-34",
    "title": "A farm offline for seven days",
    "does": "A farm has no line for seven days, and its recorder stood still for two hours that the camera's own card kept",
