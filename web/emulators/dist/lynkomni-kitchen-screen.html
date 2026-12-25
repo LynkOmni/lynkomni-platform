@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-iHaCkIU/jGkuO7eK9/AUrtZMYa8djgBAwXlDdXEndkw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-K0vcSTQ8T+7RiL/b3j6mBhVnOqfg3ak2zcWt1xkrXK8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Kitchen Screen</title>
 <meta name="description" content="Interactive emulator of the kitchen screen for restaurant mode (N1): a wall-mounted display that shows every table order as it is sent from the till, with a bump bar to mark items ready. Works offline over the shop's network or LynkMesh.">
@@ -10087,7 +10087,7 @@ function obBoardHtml(v, o) {
     const { t } = o, list = (l, none, ready) => l.length ? `<ul class="ob-list${l.length <= 4 ? " few" : ""}">${l.map((n) => (ready && o.flash && v.call?.number === n ? `<li class="ob-num on"><span class="ic" aria-hidden="true">${o.bell}</span><bdi dir="ltr">${obE(n)}</bdi></li>` : obNum(n))).join("")}</ul>` : `<p class="ob-none">${obE(t(none))}</p>`;
     return `<header class="ob-head"><h2>${obE(o.place)}</h2><span class="ob-clock">${obE(o.clock)}</span></header>
     ${v.fresh ? "" : `<p class="notice ob-stale" role="status">${obE(t("ob_stale"))}</p>`}
-    <div class="ob-cols${v.fresh ? "" : " old"}"><section class="ob-ready" aria-live="polite"><h3>${obE(t("ob_ready"))}</h3>${list(v.ready, "ob_ready_none", true)}${v.missed.length ? `<p class="ob-missed"><strong>${v.missed.map((n) => `<bdi dir="ltr">${obE(n)}</bdi>`).join(" · ")}</strong> <span>${obE(t("ob_missed"))}</span></p>` : ""}</section>
+    <div class="ob-cols${v.fresh ? "" : " old"}" data-wait-area data-shape="text"><section class="ob-ready" aria-live="polite"><h3>${obE(t("ob_ready"))}</h3>${list(v.ready, "ob_ready_none", true)}${v.missed.length ? `<p class="ob-missed"><strong>${v.missed.map((n) => `<bdi dir="ltr">${obE(n)}</bdi>`).join(" · ")}</strong> <span>${obE(t("ob_missed"))}</span></p>` : ""}</section>
     <section class="ob-prep"><div class="ob-top"><h3>${obE(t("ob_preparing"))}</h3>${v.wait !== null && v.fresh ? `<p class="ob-wait">${obE(t("ob_wait", { n: o.digits(v.wait) }))}</p>` : ""}</div>${list(v.preparing, "ob_prep_none", false)}</section></div>
     <footer class="ob-foot"><span>${obE(t("ob_look"))}</span>${v.pages > 1 ? `<span class="ob-page">${obE(t("ob_page", { n: o.digits(v.page + 1), total: o.digits(v.pages) }))}</span>` : ""}${o.footer}</footer>`;
 }
