@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "分享我的位置",
   "cw_shared_until": "分享至 {time}",
   "cw_show_plan": "顯示計畫",
+  "cw_side_only_this": "只會傳送您在這裡寫的內容，回覆也會回到這裡。",
   "cw_st_ask": "讓他們輸入",
   "cw_st_choose": "讓他們選擇",
   "cw_st_end": "聊天結束",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Yabelana ngalapho ngikhona",
   "cw_shared_until": "Kwabelwana kuze kube ngu-{time}",
   "cw_show_plan": "Khombisa uhlelo",
+  "cw_side_only_this": "Kuthunyelwa kuphela okubhala lapha. Impendulo ibuya lapha.",
   "cw_st_ask": "Bavumele babhale",
   "cw_st_choose": "Bavumele bakhethe",
   "cw_st_end": "Ingxoxo iyaphela",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiunga tutti i conti che le servono: ne scriva uno per riga, aggiunga righe o li incolli da un foglio di calcolo.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Condividi dove sono",
   "cw_shared_until": "Condiviso fino alle {time}",
   "cw_show_plan": "Mostra il piano",
+  "cw_side_only_this": "Viene inviato solo ciò che scrive qui. La risposta arriva qui.",
   "cw_st_ask": "Far scrivere",
   "cw_st_choose": "Far scegliere",
   "cw_st_end": "La chat finisce",

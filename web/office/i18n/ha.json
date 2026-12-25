@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Raba inda nake",
   "cw_shared_until": "Ana rabawa har {time}",
   "cw_show_plan": "Nuna tsarin",
+  "cw_side_only_this": "Abin da kuka rubuta a nan kawai ake aikawa. Amsar za ta dawo nan.",
   "cw_st_ask": "Su rubuta da kansu",
   "cw_st_choose": "Su zaɓa da kansu",
   "cw_st_end": "Hirar ta ƙare",

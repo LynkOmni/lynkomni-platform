@@ -11122,5 +11122,6 @@
   "cw_w_broken": "It is broken",
   "cw_w_wrong_item": "It is the wrong item",
   "cw_ok_wrong": "The right people have your report.",
-  "cw_seen_title": "What you see of a customer"
+  "cw_seen_title": "What you see of a customer",
+ "cw_side_only_this": "Only what you write here goes out. The answer comes back here."
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Bagikan di mana saya",
   "cw_shared_until": "Dibagikan sampai {time}",
   "cw_show_plan": "Tampilkan rencana",
+  "cw_side_only_this": "Hanya yang Anda tulis di sini yang dikirim. Jawabannya masuk ke sini.",
   "cw_st_ask": "Biarkan mengetik",
   "cw_st_choose": "Biarkan memilih",
   "cw_st_end": "Obrolan berakhir",

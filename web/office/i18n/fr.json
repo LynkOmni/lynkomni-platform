@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Partager où je suis",
   "cw_shared_until": "Partagé jusqu'à {time}",
   "cw_show_plan": "Montrer le plan",
+  "cw_side_only_this": "Seul ce que vous écrivez ici est envoyé. La réponse arrive ici.",
   "cw_st_ask": "Laisser écrire",
   "cw_st_choose": "Laisser choisir",
   "cw_st_end": "La discussion se termine",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Ibahagi kung nasaan ako",
   "cw_shared_until": "Ibinabahagi hanggang {time}",
   "cw_show_plan": "Ipakita ang plano",
+  "cw_side_only_this": "Ang isinusulat mo lang dito ang ipapadala. Dito rin darating ang sagot.",
   "cw_st_ask": "Pasulatin sila",
   "cw_st_choose": "Papiliin sila",
   "cw_st_end": "Matatapos ang chat",

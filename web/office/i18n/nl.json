@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als u nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Delen waar ik ben",
   "cw_shared_until": "Gedeeld tot {time}",
   "cw_show_plan": "Het plan tonen",
+  "cw_side_only_this": "Alleen wat u hier schrijft, wordt verstuurd. Het antwoord komt hier binnen.",
   "cw_st_ask": "Laten typen",
   "cw_st_choose": "Laten kiezen",
   "cw_st_end": "De chat stopt",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Del hvor jeg er",
   "cw_shared_until": "Delt til {time}",
   "cw_show_plan": "Vis planen",
+  "cw_side_only_this": "Bare det du skriver her, blir sendt. Svaret kommer hit.",
   "cw_st_ask": "La dem skrive",
   "cw_st_choose": "La dem velge",
   "cw_st_end": "Chatten slutter",

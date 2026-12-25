@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Chia sẻ nơi tôi đang ở",
   "cw_shared_until": "Chia sẻ đến {time}",
   "cw_show_plan": "Xem kế hoạch",
+  "cw_side_only_this": "Chỉ nội dung bạn viết ở đây được gửi đi. Câu trả lời sẽ về đây.",
   "cw_st_ask": "Để họ gõ",
   "cw_st_choose": "Để họ chọn",
   "cw_st_end": "Cuộc trò chuyện kết thúc",

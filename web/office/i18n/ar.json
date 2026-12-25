@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "أُضيف {n} من الحسابات.",
   "acl_accounts_how": "أضف ما تحتاجه من حسابات: اكتب كل حساب في صف، أو أضف صفوفًا، أو الصقها من جدول بيانات.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "شارك مكاني",
   "cw_shared_until": "المشاركة حتى {time}",
   "cw_show_plan": "اعرض الخطة",
+  "cw_side_only_this": "لا يُرسل إلا ما تكتبه هنا. ويصل الرد إلى هنا.",
   "cw_st_ask": "دعهم يكتبون",
   "cw_st_choose": "دعهم يختارون",
   "cw_st_end": "تنتهي الدردشة",

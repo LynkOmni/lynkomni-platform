@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Podeli gde sam",
   "cw_shared_until": "Podeljeno do {time}",
   "cw_show_plan": "Prikaži plan",
+  "cw_side_only_this": "Šalje se samo ono što ovde napišete. Odgovor stiže ovde.",
   "cw_st_ask": "Neka pišu",
   "cw_st_choose": "Neka biraju",
   "cw_st_end": "Ćaskanje se završava",

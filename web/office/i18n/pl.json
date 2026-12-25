@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Udostępnij, gdzie jestem",
   "cw_shared_until": "Udostępnione do {time}",
   "cw_show_plan": "Pokaż plan",
+  "cw_side_only_this": "Wysyłane jest tylko to, co tu wpiszesz. Odpowiedź przyjdzie tutaj.",
   "cw_st_ask": "Daj napisać",
   "cw_st_choose": "Daj wybrać",
   "cw_st_end": "Czat się kończy",

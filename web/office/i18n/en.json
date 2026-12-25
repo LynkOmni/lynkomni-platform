@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Share where I am",
   "cw_shared_until": "Shared until {time}",
   "cw_show_plan": "Show the plan",
+  "cw_side_only_this": "Only what you write here goes out. The answer comes back here.",
   "cw_st_ask": "Let them type",
   "cw_st_choose": "Let them choose",
   "cw_st_end": "The chat ends",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Partilhar onde estou",
   "cw_shared_until": "Partilhado até às {time}",
   "cw_show_plan": "Mostrar o plano",
+  "cw_side_only_this": "Só é enviado o que escrever aqui. A resposta chega aqui.",
   "cw_st_ask": "Deixar escrever",
   "cw_st_choose": "Deixar escolher",
   "cw_st_end": "A conversa termina",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Megosztom, hol vagyok",
   "cw_shared_until": "Megosztva eddig: {time}",
   "cw_show_plan": "A terv megjelenítése",
+  "cw_side_only_this": "Csak az megy ki, amit ide ír. A válasz ide érkezik.",
   "cw_st_ask": "Hadd írjanak",
   "cw_st_choose": "Hadd válasszanak",
   "cw_st_end": "A csevegés véget ér",

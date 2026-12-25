@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Nerede olduğumu paylaş",
   "cw_shared_until": "{time} saatine kadar paylaşılıyor",
   "cw_show_plan": "Planı göster",
+  "cw_side_only_this": "Yalnızca buraya yazdıklarınız gönderilir. Yanıt buraya gelir.",
   "cw_st_ask": "Yazdır",
   "cw_st_choose": "Seçtir",
   "cw_st_end": "Sohbet biter",

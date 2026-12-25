@@ -1148,10 +1148,9 @@
     {
      "id": "side_conversations",
      "leader": "Side conversations and child tickets to other teams, Slack and Teams",
-     "lynkomni": "On screen since 25 December 2026 (page cht_side): a side thread to a team or an approved supplier beside the chat; neither the customer nor another supplier can reach a word of it (ts/src/chatteam.ts SideThreads, CHT-33 alone and joined). Still to come: reaching a supplier who has no account, by email",
-     "built": false,
-     "where": "section 14 (LynkChat's home section)",
-     "build_in": "14"
+     "lynkomni": "On screen since 25 December 2026 (page cht_side): a side thread to a team or an approved supplier beside the chat; neither the customer nor another supplier can reach a word of it (ts/src/chatteam.ts SideThreads, CHT-33 alone and joined). A supplier with no account is asked by email and answers by email into the same side chat; the emails go out once the email partner is signed. Other companies' chat tools join through LynkDev",
+     "built": true,
+     "where": "ts/src/chatteam.ts SideThreads; services/chat_world.py side_mail"
     },
     {
      "id": "presence",

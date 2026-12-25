@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Arată unde sunt",
   "cw_shared_until": "Partajat până la {time}",
   "cw_show_plan": "Arată planul",
+  "cw_side_only_this": "Se trimite doar ce scrieți aici. Răspunsul ajunge aici.",
   "cw_st_ask": "Lasă-i să scrie",
   "cw_st_choose": "Lasă-i să aleagă",
   "cw_st_end": "Chatul se încheie",

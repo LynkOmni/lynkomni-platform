@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Kongsi di mana saya",
   "cw_shared_until": "Dikongsi hingga {time}",
   "cw_show_plan": "Tunjukkan rancangan",
+  "cw_side_only_this": "Hanya yang anda tulis di sini dihantar. Jawapan masuk ke sini.",
   "cw_st_ask": "Biar mereka taip",
   "cw_st_choose": "Biar mereka pilih",
   "cw_st_end": "Sembang tamat",

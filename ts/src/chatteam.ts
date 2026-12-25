@@ -15,17 +15,19 @@ import type { CaArticles, CaCard, CaPack, CaTest } from "./chatassist.js";
 const TE = CHAT_WORLD.team;
 
 // ---- 36. side threads ---------------------------------------------------------------------------------------------------------------
-export interface SideThread { id: string; conv: string; with: { kind: "team" | "supplier"; id: string }; lines: { id: string; by: string; text: string; file: string | null; at: number }[]; open: boolean }
+/** email: a supplier with no account; id is their address, and they answer by email. */
+export type SideKind = "team" | "supplier" | "email";
+export interface SideThread { id: string; conv: string; with: { kind: SideKind; id: string }; lines: { id: string; by: string; text: string; file: string | null; at: number }[]; open: boolean }
 export class SideThreads {
   all = new Map<string, SideThread>(); private n = 0; private byConv = new Map<string, SideThread[]>();
   constructor(public plan: CwPlan) {}
   /** Nothing of the customer's chat goes along by itself: the staff member writes what the other side needs to know. */
   open(conv: string, to: SideThread["with"]): CwRes {
-    const p = CHAT_WORLD.plans[this.plan]; if (!p.side_threads || (to.kind === "supplier" && !p.suppliers)) return { ok: false, why: "plan" };
+    const p = CHAT_WORLD.plans[this.plan]; if (!p.side_threads || (to.kind !== "team" && !p.suppliers)) return { ok: false, why: "plan" };
     const id = `sd-${++this.n}`, t: SideThread = { id, conv, with: { ...to }, lines: [], open: true }; this.all.set(id, t); (this.byConv.get(conv) ?? this.byConv.set(conv, []).get(conv)!).push(t); return { ok: true, id };
   }
   /** as says who speaks: one of the business's own people, or the other side of this very thread. */
-  write(id: string, as: "staff" | { kind: "team" | "supplier"; id: string }, by: string, text: string, at: number, file: string | null = null): CwRes {
+  write(id: string, as: "staff" | { kind: SideKind; id: string }, by: string, text: string, at: number, file: string | null = null): CwRes {
     const t = this.all.get(id); if (!t || !t.open || (as !== "staff" && (as.kind !== t.with.kind || as.id !== t.with.id))) return { ok: false, why: "missing" }; if (!text.trim() && !file) return { ok: false, why: "empty" };
     const m = `${id}.${t.lines.length + 1}`; t.lines.push({ id: m, by, text, file, at }); return { ok: true, id: m };
   }

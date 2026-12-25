@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "Dela var jag är",
   "cw_shared_until": "Delas till {time}",
   "cw_show_plan": "Visa planen",
+  "cw_side_only_this": "Bara det du skriver här skickas. Svaret kommer hit.",
   "cw_st_ask": "Låt dem skriva",
   "cw_st_choose": "Låt dem välja",
   "cw_st_end": "Chatten slutar",

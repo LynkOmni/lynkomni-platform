@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "4324354715d58850533c0d0dac779e3682296c26f5e07cc2b397f3c231631447",
+ "source_sha256": "34b53e9cb6473fd3c3fda6265adacc1f29ddf0b51f54c487135f258161990775",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -3452,6 +3452,7 @@
   "cw_share_place": "今いる場所を共有",
   "cw_shared_until": "{time}まで共有中",
   "cw_show_plan": "計画を見る",
+  "cw_side_only_this": "送信されるのは、ここに書いた内容だけです。返事もここに届きます。",
   "cw_st_ask": "入力してもらう",
   "cw_st_choose": "選んでもらう",
   "cw_st_end": "チャットが終わる",
