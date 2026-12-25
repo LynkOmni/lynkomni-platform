@@ -337,7 +337,10 @@
     "units",
     "zones"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/schoolcareview.ts"
+   ]
   },
   "property-map": {
    "service": "lynkproperty",
@@ -349,7 +352,11 @@
     "near_me",
     "layers"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/propertyjoin.ts",
+    "web/emulators/property-homes/app.ts"
+   ]
   },
   "check-map": {
    "service": "lynkcheck",

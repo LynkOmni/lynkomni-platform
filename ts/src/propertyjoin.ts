@@ -6,6 +6,9 @@ import { LivePropertyLinks, LkSandboxInsurer, LkSandboxSites, lkInvoicerFor } fr
 import { PROPERTY } from "./property.generated.js";
 import { letAdd, letMonths } from "./propertylive.js";
 import type { LetLease } from "./propertylive.js";
+import { PlaceBook } from "./placebook.js";
+import { PlaceMap } from "./placemap.js";
+import type { PlShow } from "./placemap.js";
 import { pqEsc } from "./propertyview.js";
 import type { PropertyView } from "./propertyview.js";
 import { LiveSign } from "./signlive.js";
@@ -32,7 +35,15 @@ export class PropertyJoin {
     const q = this.S.req(this.L.signing[l.id] ?? ""), open = q && this.S.open(q) && q.hash === H.hash(l); return `<div class="acl-acts">${open ? `<p class="note">${pqEsc(this.t("sg_s_sent"))}</p>${v.sampleOn ? this.S.next(q).map((x) => `<button class="secondary" data-act="of:prp:jsign:${l.id}:${pqEsc(x)}">${pqEsc(this.t("sg_sign_as", { name: x }))}</button>`).join("") : ""}` : v.btn(`jask:${l.id}`, "prp_ask_sign")}</div>`;
   }
   codeBox(): string { const v = this.v, a = this.seen; return v.section(this.t("sch_code_f"), `${v.form(v.field("jcode", "sch_code_f", "K7QM-2XWP-9DRT"), v.btn("jlook", "bi_check"))}${a ? `<p role="status"><strong>${pqEsc(this.t(PJ_CODE[a.answer]!))}</strong>${a.from ? ` <bdi>${pqEsc(`${a.from} – ${a.to ?? ""}`)}</bdi>` : ""}</p>` : ""}`); }
-  mapBox(): string { const v = this.v, s = this.L.spots[v.P.id]; return v.section(this.t("prp_on_map"), `<p class="note">${pqEsc(this.t("prp_advert_rule"))}</p>${s ? `<p><bdi>${pqEsc(`${(s.lat / 1e6).toFixed(5)}, ${(s.lon / 1e6).toFixed(5)}`)}</bdi></p>` : ""}${v.form(v.field("jspot", "prp_on_map", "48.85660, 2.35220", "text"), v.btn("jmap", "acl_save"))}${v.form(v.field("jhood", "prp_hood", this.L.hoods[v.P.id] || this.t("prp_hood_eg")), v.btn("jhood", "acl_save"))}`); }
+  /** Every place that has a spot, on LynkMap: those with something empty apart, and the square an ad shows of each. */
+  readonly chart = new PlaceMap((k, x) => this.t(k, x), "of:prp", "prpMap", () => this.places, () => this.onMap()); private places = new PlaceBook();
+  private onMap(): PlShow | null {
+    const H = this.v.H, d = H.today(), all = H.places.filter((p) => this.L.spots[p.id]); if (!all.length) return null; const free = (p: string): number => H.roll(p, d).filter((x) => x.status === "empty").length;
+    return { near: true, title: "prpm_title", rule: "prpm_rule", marks: all.map((p) => { const s = this.L.spots[p.id]!, n = free(p.id); return { key: p.id, at: [s.lat, s.lon] as const, layer: n ? "empty" : "full", place: "", text: p.name, name: `${p.name}, ${this.t("prp_empty")}: ${n}` }; }),
+      layers: [{ id: "full", name: this.t("prpm_full") }, { id: "empty", name: this.t("prpm_empty") }, { id: "ads", name: this.t("prpm_square") }], zones: all.map((p) => ({ zone: { shape: "polygon" as const, points: LivePropertyLinks.square(this.L.spots[p.id]!) }, layer: "ads" })),
+      card: (id) => { const p = H.place(id); return p ? `<p><strong>${pqEsc(p.name)}</strong><br><span class="note">${pqEsc(`${this.t("prp_homes_units")}: ${H.roll(id, d).length} · ${this.t("prp_empty")}: ${free(id)}${this.L.hoods[id] ? ` · ${this.L.hoods[id]}` : ""}`)}</span></p>` : ""; } };
+  }
+  mapBox(): string { const v = this.v, s = this.L.spots[v.P.id]; return this.chart.html() + v.section(this.t("prp_on_map"), `<p class="note">${pqEsc(this.t("prp_advert_rule"))}</p>${s ? `<p><bdi>${pqEsc(`${(s.lat / 1e6).toFixed(5)}, ${(s.lon / 1e6).toFixed(5)}`)}</bdi></p>` : ""}${v.form(v.field("jspot", "prp_on_map", "48.85660, 2.35220", "text"), v.btn("jmap", "acl_save"))}${v.form(v.field("jhood", "prp_hood", this.L.hoods[v.P.id] || this.t("prp_hood_eg")), v.btn("jhood", "acl_save"))}`); }
   advertBox(): string {
     const v = this.v, H = v.H, L = this.L; L.tidy(); const u = v.f["aunit"] ?? "", mine = L.adverts.filter((a) => a.state === "up" && H.unit(a.unit)?.place === v.P.id), d = H.today();
     const list = mine.map((a) => { const s = L.shown(a.id)!; return `<h3>${pqEsc(H.unit(a.unit)!.name)}</h3>${v.facts([["bu_hint_prefix", v.m(a.rent)], ...s.costs.map((y): [string, string] => ["prp_ad_costs", `${y.name}: ${v.m(y.amount)}`]), ["prp_rent_deposit", v.m(s.deposit)], ["prp_hood", s.hood || "–"], ["acl_f_from", a.from], ["prp_floor_area", `${s.area / 100} m²`], ["prp_on_map", s.near ? `≈ ${(s.near.lat / 1e6).toFixed(4)}, ${(s.near.lon / 1e6).toFixed(4)}` : "–"]])}<p dir="auto">${pqEsc(a.words)}</p>

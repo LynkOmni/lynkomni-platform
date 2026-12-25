@@ -2,6 +2,9 @@
  *  catalog/property.v1.json links.homes). Looking needs no account. The whole cost each month and the deposit come first, and only the
  *  neighbourhood: the exact address comes with a booked viewing and goes when it ends. Everything runs on the real engines (LiveHomes on
  *  LynkProperty's ads, viewings and applications). Sample homes only. */
+import { PageMap } from "../../../ts/src/pagemap.js";
+import type { PmShow } from "../../../ts/src/pagemap.js";
+import { mwCountry } from "../../../ts/src/mapworld.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
@@ -35,16 +38,16 @@ const HM_KIND: Record<string, string> = { home: "prp_home", room: "prp_room", be
 const HM_ASK: Record<string, string> = { income: "prp_proof_income", reference: "prp_reference_from_landlord", identity: "hms_id", guarantor: "prp_guarantor", deposit: "prp_rent_deposit" };
 const HM_BAD: Record<PhReport, string> = { not_real: "hms_r_real", wrong_price: "hms_r_price", money_first: "hms_r_money", unfair: "hms_r_unfair" };
 const HM_WHY: Record<string, string> = { sign_in: "hms_sign_in", too_many: "hms_many", same_time: "hms_same", already: "hms_same", not_open: "hms_closed" };
-const F: { kind: string; most: string; tick: Record<string, boolean>; why: string } = { kind: "", most: "", tick: {}, why: "not_real" };
+const F: { map: boolean; only: string[]; kind: string; most: string; tick: Record<string, boolean>; why: string } = { map: false, only: [], kind: "", most: "", tick: {}, why: "not_real" };
 const decimals = (): number => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 0;
 let NOTE: { ok: boolean; text: string } | null = null, H: LiveProperty, P: LiveHomes, NO = 0;
 function seed(k = ""): void {
-  NOTE = null; Object.assign(F, { kind: "", most: k === "nofit" ? "1" : "", tick: {}, why: "not_real" }); S.me = ["", "signedout", "nofit"].includes(k) ? "" : "Zoe";
+  NOTE = null; Object.assign(F, { map: k === "map", only: [], kind: "", most: k === "nofit" ? "1" : "", tick: {}, why: "not_real" }); S.me = ["", "map", "signedout", "nofit"].includes(k) ? "" : "Zoe";
   H = new LiveProperty([{ id: "mia", name: "Mia", role: "manager" }, { id: "leo", name: "Leo", role: "letting" }], TODAY); const A = new LiveAhead(H, nowS), L = new LivePropertyLinks(H, A, { now: nowS });
   P = new LiveHomes(H, A, L, () => `LORPT-${++NO}`); S.ad = "";
   const cur = C.pack().currency, unit = 10 ** decimals(), day = TODAY(), noon = (Math.floor(nowS() / 86_400) + 1) * 86_400 + 12 * 3600;
   const place = (name: string, hood: string, lat: number, lon: number): string => { const id = H.addPlace("mia", { name, kind: "building", currency: cur, country: S.country || "XX", owners: [{ owner: "Ann", bp: 10000 }], from: day }).id!; L.setSpot("mia", id, { lat, lon }); L.setHood("mia", id, hood); return id; };
-  const river = place("River House", t("prp_hood_eg"), 48_856_613, 2_352_222), hill = place("Hill House", "Hillside", 48_871_200, 2_331_900);
+  const river = place("River House", t("prp_hood_eg"), -1_286_400, 36_817_200), hill = place("Hill House", "Hillside", -1_262_300, 36_803_900);
   if (k === "empty") return;
   const add = (at: string, name: string, kind: LetUnit["kind"], area: number, rent: number, heat: number, from: number, words: string, asks: string[] | null, times: number): string => {
     const u = H.addUnit("mia", { place: at, name, kind, area }).id!; if (asks) H.setAsks("leo", u, asks); for (let i = 0; i < times; i++) A.addView("mia", u, noon + i * 90_000, noon + i * 90_000 + 1800);
@@ -70,11 +73,20 @@ const name = (h: PhHome): string => `${t(HM_KIND[h.kind] ?? "prp_home")} · ${si
 /** Doing something needs an account: the button stands for the sign-in page and the way back. */
 const signIn = (): string => `${note("hms_sign_in")}${btn("signin", t("sign_in"), "primary", !S.online)}`;
 
+const fits = (): PhHome[] => { const most = F.most.trim() ? ckParseAmount(F.most, decimals()) : null; return P.list({ kind: F.kind, most: most ? { amount: most, currency: C.pack().currency } : null }); };
+/** The homes that fit, each in the middle of its neighbourhood's square; or a person's own viewings at their exact place until they end. */
+function onMap(): PmShow | null {
+  const h = fits().filter((x) => x.near); if (!h.length) return null;
+  return { label: t("hms_map"), act: "spot", offer: { near: true }, items: h.map((x) => ({ id: x.id, at: [x.near!.lat, x.near!.lon] as const, text: money(x.monthly), name: `${name(x)}, ${t("hms_month", { amount: money(x.monthly) })}, ${x.hood}`, on: F.only.includes(x.id) })) };
+}
+function myMap(): PmShow | null { const v = S.me ? P.mine(S.me).filter((x) => x.spot) : []; return v.length ? { label: t("hms_mine"), act: "go", items: v.map((x) => ({ id: x.view, at: [x.spot!.lat, x.spot!.lon] as const, text: C.clock(x.from * 1000), name: `${x.where}, ${when(x.from)}`, on: false })) } : null; }
+const MAPS = { list: new PageMap((k, v) => t(k, v), "hmsMap", onMap), mine: new PageMap((k, v) => t(k, v), "hmsMine", myMap) };
 function list(): string {
-  const cur = C.pack().currency, most = F.most.trim() ? ckParseAmount(F.most, decimals()) : null, rows = P.list({ kind: F.kind, most: most ? { amount: most, currency: cur } : null });
+  const cur = C.pack().currency, most = F.most.trim() ? ckParseAmount(F.most, decimals()) : null, all = P.list({ kind: F.kind, most: most ? { amount: most, currency: cur } : null }), rows = F.only.length ? all.filter((h) => F.only.includes(h.id)) : all;
   const kinds = P.kinds(), pick = `<label class="mfield" for="kind"><span>${esc(t("acl_col_journal_kind"))}</span><select id="kind"><option value="" data-place="first">${esc(t("cc_any"))}</option>${kinds.map((k) => `<option value="${k}"${F.kind === k ? " selected" : ""}>${esc(t(HM_KIND[k]!))}</option>`).join("")}</select></label>`;
   if (!kinds.length) return `<p role="status">${esc(t("hms_empty"))}</p>`;
   return `<div class="mcard">${pick}<label class="mfield" for="most"><span>${esc(t("hms_most"))}</span><input id="most" inputmode="decimal" autocomplete="off" value="${esc(F.most)}" placeholder="${esc(t("of_grid_eg", { x: "1000" }))}"></label>${F.most.trim() && most === null ? note("fd_type_again") : ""}</div>
+    ${onMap() ? btn("map", t(F.map ? "hms_hide_map" : "hms_show_map")) : ""}${F.map && onMap() ? `<section aria-labelledby="h_map"><h3 id="h_map">${esc(t("hms_map"))}</h3>${note("hms_map_rule")}${MAPS.list.html()}</section>` : ""}${F.only.length ? `<p role="status">${esc(t("hms_here", { n: rows.length }))}</p>${btn("all", t("hms_all"))}` : ""}
     ${rows.length ? rows.map((h) => card(h.id, name(h), `<p class="big">${esc(t("hms_month", { amount: money(h.monthly) }))}</p><p dir="auto">${esc(h.hood)}</p><p class="note">${esc(t("hms_free", { day: date(h.from) }))}</p>${btn(`one:${h.id}`, t("bo_open"))}`)).join("") : `<p role="status">${esc(t("hms_none"))}</p>`}`;
 }
 function applying(h: PhHome): string {
@@ -94,7 +106,7 @@ function one(): string {
 const alertSafe = (): string => noticeHtml(t, { level: "info", text: t("hms_safe") });
 function mine(): string {
   if (!S.me) return `<div class="mcard">${signIn()}</div>`; const v = P.mine(S.me); if (!v.length) return `<p>${esc(t("hms_no_mine"))}</p>${btn("view:list", t("hms_all"), "primary")}`;
-  return `${note("hms_address")}${v.map((x) => card(x.view, x.where, `<p>${esc(when(x.from))}</p><div class="days">${x.ad ? btn(`one:${x.ad}`, t("bo_open")) : ""}${btn(`cancel:${x.view}`, t("hms_cancel"), "secondary", !S.online)}</div>`)).join("")}${offline()}`;
+  return `${note("hms_address")}${v.map((x) => card(x.view, x.where, `<p>${esc(when(x.from))}</p><div class="days">${x.ad ? btn(`one:${x.ad}`, t("bo_open")) : ""}${btn(`cancel:${x.view}`, t("hms_cancel"), "secondary", !S.online)}</div>`)).join("")}${myMap() ? MAPS.mine.html() : ""}${offline()}`;
 }
 const HMS_TABS: readonly [View, string, string][] = [["list", "hms_all", "ui-home"], ["mine", "hms_mine", "ui-user"]];
 const PATH: Record<View, string> = { list: "/harbour.homes/homes", one: "/harbour.homes/homes?step=home", mine: "/harbour.homes/homes?step=viewings" };
@@ -119,6 +131,10 @@ function act(a: string): void {
   const [k = "", v = ""] = a.split(":"); NOTE = null;
   const said = (r: LetRes, word: string): void => { NOTE = { ok: r.ok, text: t(r.ok ? word : HM_WHY[r.why ?? ""] ?? "hms_gone", { n: PROPERTY.links.homes.views_most }) }; top(); };
   if (k === "view") { S.view = v as View; top(); }
+  else if (k === "spot") { const ids = v.split("+"), same = ids.join() === F.only.join(); MAPS.list.pressed(ids); F.only = same ? [] : ids; }
+  else if (k === "go") { const x = P.mine(S.me).find((y) => v.split("+").includes(y.view)); if (x?.ad) { S.view = "one"; S.ad = x.ad; top(); } }
+  else if (k === "map") { F.map = !F.map; F.only = []; MAPS.list.forget(); }
+  else if (k === "all") { F.only = []; MAPS.list.forget(); }
   else if (k === "one") { S.view = "one"; S.ad = v; F.tick = {}; top(); }
   else if (!S.online) { /* nothing is booked, sent or reported with no internet */ }
   else if (k === "signin") S.me = "Zoe";
@@ -128,17 +144,18 @@ function act(a: string): void {
   else if (k === "report") said(P.report(S.me || null, S.ad, F.why as PhReport), "hms_reported");
   draw();
 }
-const STATES = ["list", "one", "signedout", "booked", "mine", "applied", "accepted", "refused", "nofit", "empty"];
+const STATES = ["list", "map", "one", "signedout", "booked", "mine", "applied", "accepted", "refused", "nofit", "empty"];
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
-  stateButtons($("#stateButtons"), STATES, (k) => { seed(k); S.view = ["list", "nofit", "empty"].includes(k) ? "list" : k === "mine" ? "mine" : "one"; top(); draw(); });
+  stateButtons($("#stateButtons"), STATES, (k) => { seed(k); S.view = ["list", "map", "nofit", "empty"].includes(k) ? "list" : k === "mine" ? "mine" : "one"; top(); draw(); });
 }
 function main(): void {
-  S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
+  S.country = DATA.packOrder[0] ?? ""; mwCountry(() => (C.pack().sample ? "" : C.pack().code)); seed(); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (!DEV.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("keydown", (e) => { DEV.key(e); });
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (i.id === "most") F.most = plain(i.value).slice(0, 14); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement; if (i.id === "kind") F.kind = i.value; else if (i.id === "why") F.why = i.value; else if (i.dataset["tick"]) F.tick[i.dataset["tick"]] = i.checked; if (i.id === "kind" || i.id === "most") draw(); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement; if (i.id === "kind" || i.id === "most") { F.only = []; MAPS.list.forget(); }
+    if (i.id === "kind") F.kind = i.value; else if (i.id === "why") F.why = i.value; else if (i.dataset["tick"]) F.tick[i.dataset["tick"]] = i.checked; if (i.id === "kind" || i.id === "most") draw(); });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(c, S, DATA)) panel(); if (c.dataset["ctl"] === "lang" || c.dataset["ctl"] === "country") { seed(); if (S.view === "one") S.view = "list"; } if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
   REFIT = fitRig($("#rig"), 400); turnNow();
   TRAIL = deviceTrail(HISTORY_RULES, { where: () => ({ id: S.view === "one" ? `one-${S.ad}` : S.view, path: PATH[S.view] }), state: S, keys: ["view", "ad"], draw: () => { NOTE = null; draw(); }, scroll: () => document.querySelector<HTMLElement>("#screen .rbody"), device: "phone" });

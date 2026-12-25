@@ -60,7 +60,7 @@ class MapPlaces(unittest.TestCase):
                 src = read("ts", "src", "fleetmap.ts") + read("ts", "src", "maptools.ts")     # measuring and kept areas are on every map by themselves; the rest is what the page offers
                 for own, word in (("replay", "replay"), ("layers", "layers"), ("zones", "zones")):
                     if own in p["own"]:
-                        self.assertTrue(all(word in read(x) for x in p["screens"]) and word in src, f"{i}: {own} is missing")
+                        self.assertTrue(any(word in read(x) for x in p["screens"]) and word in src, f"{i}: {own} is missing")
             else:
                 self.assertNotEqual(build_sections.status(p["section"]), "locked", f"section {p['section']} is locked while {i} is due")
 

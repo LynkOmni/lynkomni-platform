@@ -11284,5 +11284,17 @@
  "vfm_air_rule": "Solid lines are where an aircraft was heard. Dashed lines are silence or still to come. This is not an aviation chart.",
  "vfm_areas": "Areas",
  "gdm_title": "Where your things are",
- "gdm_rule": "Each thing stands where its tracker last spoke. Drivers never see this map."
+ "gdm_rule": "Each thing stands where its tracker last spoke. Drivers never see this map.",
+ "prpm_title": "Your places on the map",
+ "prpm_rule": "Press a place to choose it. The square is all an ad shows before a viewing is agreed.",
+ "prpm_full": "Nothing empty",
+ "prpm_empty": "With something empty",
+ "prpm_square": "Seen in ads",
+ "schm_title": "The bus on the map",
+ "schm_rule": "Only the bus has a place here, never a learner. Guardians never see this map.",
+ "schm_stops": "Bus stops",
+ "schm_ground": "School grounds",
+ "schm_middle": "Middle of the grounds (latitude, longitude)",
+ "schm_far": "How far they reach (m)",
+ "schm_here": "The bus is at the school."
 }

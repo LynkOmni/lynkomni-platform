@@ -104,6 +104,8 @@ export class LivePropertyLinks {
   setHood(by: string, place: string, name: string): LetRes { const p = this.h.place(place), w = name.trim(); if (!this.h.can(by, LK.map.set)) return lkNo("not_allowed"); if (!p) return lkNo("place"); if (!w || w.length > 60 || w.toLowerCase().includes(p.name.toLowerCase())) return lkNo("where"); this.hoods[place] = w; return { ok: true }; }
   /** The middle of the square a place stands in: wider in degrees near the poles, where a degree is shorter. */
   static near(s: LkSpot): LkSpot { const a = LK.map.step, far = Math.abs(s.lat), b = far > 75_000_000 ? a * 4 : far > 45_000_000 ? a * 2 : a, mid = (v: number, step: number): number => Math.floor(v / step) * step + step / 2; return { lat: mid(s.lat, a), lon: mid(s.lon, b) }; }
+  /** That square itself, which is all an ad shows of where a home is. */
+  static square(s: LkSpot): [number, number][] { const m = LivePropertyLinks.near(s), a = LK.map.step / 2, far = Math.abs(s.lat), b = far > 75_000_000 ? a * 4 : far > 45_000_000 ? a * 2 : a; return [[m.lat - a, m.lon - b], [m.lat + a, m.lon - b], [m.lat + a, m.lon + b], [m.lat - a, m.lon + b]]; }
   /** Where a home is, for this person now: the exact door only for an agreed viewing until it ends, its tenants and the office. */
   where(unit: string, person: string): (LkSpot & { exact: boolean }) | null {
     const u = this.h.unit(unit), s = u && this.spots[u.place]; if (!s) return null; const t = (this.d.now ?? ((): number => Math.floor(Date.now() / 1000)))(), day = this.h.today();

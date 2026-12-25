@@ -5,6 +5,8 @@ import type { LocKept } from "../src/location.js";
 import { GuardView } from "../src/guardview.js";
 import { AirView, SeaView } from "../src/seaairview.js";
 import { tkLast, tkReplay, tkWays } from "../src/trackmap.js";
+import { LivePropertyLinks } from "../src/propertylinks.js";
+import { SchoolView } from "../src/schoolview.js";
 import { fmGroups } from "../src/fleetmap.js";
 import type { PlShow } from "../src/placemap.js";
 
@@ -40,4 +42,17 @@ test("LynkGuard's map is for the owner and the manager, never a driver, and one 
 test("marks with a name are put together when they would cover each other sideways", () => {
   // two names of 80 and 60 pixels, 50 apart: half of each is 70, so they cover each other; 34 pixels lower they do not
   assert.deepEqual(fmGroups([{ x: 0, y: 0 }, { x: 50, y: 10 }], 38, [80, 60]), [[0, 1]]); assert.deepEqual(fmGroups([{ x: 0, y: 0 }, { x: 50, y: 34 }], 38, [80, 60]), [[0], [1]]); assert.deepEqual(fmGroups([{ x: 0, y: 0 }, { x: 50, y: 10 }]), [[0], [1]]);
+});
+
+test("LynkSchool's map holds the bus and its stops, never a learner, and only while the trip runs", () => {
+  const v = new SchoolView({ ...ctx, t: (k: string, x?: Record<string, string | number>) => (k === "sch_stops_eg" ? "Market, Bridge" : ctx.t(k, x)), share: (n: number) => String(n), money: (n: number) => String(n), minor: () => 0, currency: () => "USD", offset: () => 0 } as never); v.act("of:sch:sample"); v.f["route"] = v.care.C.routes[0]!.id; const what = (): PlShow => shown(v.care)!;
+  const C = v.care.C, home = C.trips.at(-1)!, said = JSON.stringify(what().marks); assert.deepEqual(what().marks.map((m) => m.layer), ["bus", "stops", "stops"]); assert.equal(what().zones!.length, 1); for (const l of v.E.learners) assert.ok(!said.includes(l.name), l.name);
+  assert.equal(C.atSchool(home.id, "omar"), false, "half of the way home"); assert.deepEqual(C.busWay(home.id, "Nadia"), [], "a guardian gets nothing"); assert.ok(v.draw("sch_bus").includes('id="schMap"')); v.who = "Nadia"; assert.equal(shown(v.care), null); v.who = "omar";
+  for (const l of C.onBoard(home.id)) assert.ok(C.getOff(home.id, "omar", l, "Nadia").ok); assert.ok(C.endTrip(home.id, "omar", true).ok); assert.deepEqual(C.busWay(home.id, "omar"), []); C.busHeard(home.id, [at(1, 1)]); assert.deepEqual(C.busWay(home.id, "omar"), [], "nothing is kept after the trip"); assert.deepEqual(what().marks.map((m) => m.layer), ["stops", "stops"], "no trip, no bus");
+  v.act("of:sch:bus:go:to_school"); assert.ok(C.atSchool(C.trips.at(-1)!.id, "omar")); assert.equal(C.setGround("omar", [0, 0], 10).why, "ground"); assert.equal(C.setGround("dan", [0, 0], 100).why, "not_allowed", "a driver does not set the grounds");
+});
+
+test("LynkProperty's places on the map: what an ad shows is a square round the middle people see, not round the door", () => {
+  const spot = { lat: -1_286_400, lon: 36_817_200 }, q = LivePropertyLinks.square(spot), mid = LivePropertyLinks.near(spot);
+  assert.deepEqual(q, [[mid.lat - 2500, mid.lon - 2500], [mid.lat + 2500, mid.lon - 2500], [mid.lat + 2500, mid.lon + 2500], [mid.lat - 2500, mid.lon + 2500]]); assert.ok(spot.lat >= q[0]![0] && spot.lat <= q[1]![0] && spot.lon >= q[0]![1] && spot.lon <= q[2]![1]);
 });

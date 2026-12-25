@@ -372,7 +372,11 @@
     "owner"
    ],
    "late_s": 900,
-   "rule": "A learner rides only with the guardian's agreement. Getting on and getting off are ticked, with or without internet, and the guardians are told. Where a child is, is never kept or shown: only the bus has a position, and the guardian sees its stops. A trip cannot end while someone is still ticked on, and whoever drove walks through the bus and says it is empty. A young learner gets off only to someone who may collect them."
+   "ground_m": [
+    20,
+    2000
+   ],
+   "rule": "A learner rides only with the guardian's agreement. Getting on and getting off are ticked, with or without internet, and the guardians are told. Where a child is, is never kept or shown: only the bus has a position, and the guardian sees its stops. A trip cannot end while someone is still ticked on, and whoever drove walks through the bus and says it is empty. A young learner gets off only to someone who may collect them. The bus's own place is kept only while its trip runs and is shown only to the school's people who plan or run the bus."
   },
   "meals": {
    "serve": [

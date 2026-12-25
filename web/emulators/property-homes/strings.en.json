@@ -38,5 +38,10 @@
  "hms_safe": "Never pay before you have seen the home and signed the agreement.",
  "hms_many": "You can hold {n} viewings at one time. Cancel one first.",
  "hms_gone": "This is no longer free. Choose something else.",
- "hms_same": "You already have a viewing at that time or of this home."
+ "hms_same": "You already have a viewing at that time or of this home.",
+ "hms_show_map": "Show the map",
+ "hms_hide_map": "Hide the map",
+ "hms_map": "Where they are",
+ "hms_map_rule": "Each mark is a neighbourhood, never the exact door.",
+ "hms_here": "Homes chosen on the map: {n}"
 }

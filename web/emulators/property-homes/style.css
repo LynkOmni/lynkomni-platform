@@ -53,3 +53,4 @@
 .primary[disabled], .secondary[disabled] { opacity: .5; cursor: not-allowed; }
 .tick { display: flex; align-items: center; gap: 10px; min-height: 48px; } .tick input { width: 22px; height: 22px; flex: none; accent-color: var(--brand-primary); }
 .mcard button { align-self: stretch; } .days button { flex: 1 1 140px; }
+.fcm-map { inline-size: 100%; }

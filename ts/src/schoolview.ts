@@ -2,6 +2,7 @@
  *  guardians, the attendance register, marks and report cards. Pages are drawn only here, from LynkSchool's engine
  *  (ts/src/schoollive.ts), which works on its own with no other LynkOmni product. A flag is something to look at, never a verdict, and a
  *  card is never held back because of money. Words live in web/office (prefix sch_). The host binds data-act and data-in (of:sch:...). */
+import type { PlaceBook } from "./placebook.js";
 import { SCHOOL } from "./school.generated.js";
 import { LiveSchool, scCommentParts } from "./schoollive.js";
 import type { ScHere, ScLimit, ScRes, ScStaff } from "./schoollive.js";
@@ -14,7 +15,7 @@ import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface ShCtx { t: Tf; icon: (id: string) => string; today: string; /** A share in basis points, written the reader's way. */ share: (bp: number) => string; /** Money in the books' own currency: written, and read back from what a person typed (null when it is not an amount). */ money: (minor: number) => string; minor: (text: string) => number | null; currency: () => string; /** Seconds the school's clock is ahead of UTC. */ offset: () => number; /** LynkInv, when the business uses it. */ invoicer?: () => LkInvoicer | null }
+export interface ShCtx { /** Where the business's own places are (MAP). */ places?: PlaceBook; t: Tf; icon: (id: string) => string; today: string; /** A share in basis points, written the reader's way. */ share: (bp: number) => string; /** Money in the books' own currency: written, and read back from what a person typed (null when it is not an amount). */ money: (minor: number) => string; minor: (text: string) => number | null; currency: () => string; /** Seconds the school's clock is ahead of UTC. */ offset: () => number; /** LynkInv, when the business uses it. */ invoicer?: () => LkInvoicer | null }
 export const SCH_PAGES = ["sch_today", "sch_learners", "sch_register", "sch_marks", "sch_cards", ...SM_PAGES, ...SB_PAGES, ...SQ_PAGES] as const;
 export const shEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** The sample's staff; a real school's own staff come from LynkHR or its own list. */
@@ -173,6 +174,7 @@ export class SchoolView {
   }
   act(a: string): boolean {
     if (!a.startsWith("of:sch:")) return false;
+    const on = this.care.chart.act(a, this.who); if (on) { this.note = on.note; return true; }
     const rest = a.slice(7), [k = "", v = "", x = ""] = rest.split(":"), E = this.E, f = this.f, why = f["why"] ?? "";
     if (this.more.act(rest) || this.care.act(rest) || this.bank.act(rest)) return true;
     if (k === "grid") { const n = this.grid().act(rest.slice(5)); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; return true; }
@@ -215,6 +217,7 @@ export class SchoolView {
   }
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:sch:")) return false;
+    if (this.care.chart.input(key, value)) return false;
     const rest = key.slice(7);
     if (rest === "who") { this.who = value; this.note = null; this.care.shut(); }
     else if (this.bank.input(rest, value) || this.more.input(rest, value)) { /* a table of the other pages */ }

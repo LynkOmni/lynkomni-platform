@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "79ec822fbae3b7718fa1acc586afd7ae0582292f533eeb7ea1deff6f47b83311",
+ "source_sha256": "cffe9117b207a705f383e10972f5e7084e72a2049472f556f5d45c0b73ed9cc5",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -11291,6 +11291,18 @@
   "vfm_air_title": "Flights on the map",
   "vfm_areas": "Areas",
   "vfm_sea_rule": "Solid lines are where a boat was heard. Dashed lines are silence or still to come. This is not a sea chart.",
-  "vfm_sea_title": "Boats on the map"
+  "vfm_sea_title": "Boats on the map",
+  "prpm_empty": "With something empty",
+  "prpm_full": "Nothing empty",
+  "prpm_rule": "Press a place to choose it. The square is all an ad shows before a viewing is agreed.",
+  "prpm_square": "Seen in ads",
+  "prpm_title": "Your places on the map",
+  "schm_far": "How far they reach (m)",
+  "schm_ground": "School grounds",
+  "schm_here": "The bus is at the school.",
+  "schm_middle": "Middle of the grounds (latitude, longitude)",
+  "schm_rule": "Only the bus has a place here, never a learner. Guardians never see this map.",
+  "schm_stops": "Bus stops",
+  "schm_title": "The bus on the map"
  }
 }
