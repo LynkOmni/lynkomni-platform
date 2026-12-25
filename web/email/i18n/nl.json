@@ -83,6 +83,10 @@
   "em_vote_reminder": "De stemming sluit binnenkort",
   "em_vote_results": "De uitslag van de stemming is bekend",
   "em_vote_rules_changed": "Een regel van de stemming is veranderd",
-  "em_word": "Uw geheime woord: {word}"
+  "em_word": "Uw geheime woord: {word}",
+  "em_app_leaving": "Een app waarbij u inlogt, stopt met LynkOmni",
+  "em_app_unused": "Een app die je niet meer gebruikt, eindigt binnenkort",
+  "em_elsewhere_asked_too_often": "Een andere app vraagt u steeds om in te loggen",
+  "em_new_app_sign_in": "Je hebt met LynkOmni bij een andere app ingelogd"
  }
 }

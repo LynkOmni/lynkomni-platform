@@ -670,6 +670,14 @@
     "via": "tap"
    },
    {
+    "screen": "work_apps",
+    "via": "tap"
+   },
+   {
+    "screen": "passes",
+    "via": "tap"
+   },
+   {
     "screen": "recycle_bin",
     "via": "tap"
    },

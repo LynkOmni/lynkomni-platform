@@ -83,6 +83,10 @@
   "em_vote_reminder": "Ìdìbò náà máa parí láìpẹ́",
   "em_vote_results": "Èsì ìdìbò náà ti jáde",
   "em_vote_rules_changed": "Òfin kan nínú ìdìbò náà ti yí padà",
-  "em_word": "Ọ̀rọ̀ àṣírí yín: {word}"
+  "em_word": "Ọ̀rọ̀ àṣírí yín: {word}",
+  "em_app_leaving": "Áàpù kan tí o máa ń wọlé sí yóò dáwọ́ lílo LynkOmni dúró",
+  "em_app_unused": "Áàpù tí o kò lò mọ́ máa parí láìpẹ́",
+  "em_elsewhere_asked_too_often": "Áàpù mìíràn ń béèrè léraléra pé kí o wọlé",
+  "em_new_app_sign_in": "O wọlé sí áàpù mìíràn pẹ̀lú LynkOmni"
  }
 }

@@ -83,6 +83,10 @@
   "em_vote_reminder": "A szavazás hamarosan zárul",
   "em_vote_results": "Megvan a szavazás eredménye",
   "em_vote_rules_changed": "Megváltozott a szavazás egyik szabálya",
-  "em_word": "Az Ön titkos szava: {word}"
+  "em_word": "Az Ön titkos szava: {word}",
+  "em_app_leaving": "Egy alkalmazás, amelybe bejelentkezik, többé nem használja majd a LynkOmnit",
+  "em_app_unused": "Egy már nem használt alkalmazás hamarosan megszűnik",
+  "em_elsewhere_asked_too_often": "Egy másik alkalmazás újra meg újra bejelentkezést kér",
+  "em_new_app_sign_in": "Bejelentkezett egy másik alkalmazásba a LynkOmni segítségével"
  }
 }

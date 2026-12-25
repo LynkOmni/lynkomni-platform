@@ -608,7 +608,11 @@
   "/health/ward/dose",
   "/health/ward/shift",
   "/business/apps",
-  "/external/business/apps"
+  "/external/business/apps",
+  "/business/settings/work-apps",
+  "/external/business/settings/work-apps",
+  "/business/settings/passes",
+  "/external/business/settings/passes"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -681,7 +685,10 @@
   "/health/sharing",
   "/health/looks",
   "/learning",
-  "/authorize"
+  "/authorize",
+  "/code",
+  "/passes",
+  "/passes/show"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -856,7 +863,9 @@
    "/motion/checks",
    "/motion/checks/new",
    "/check",
-   "/map"
+   "/map",
+   "/business/settings/work-apps",
+   "/business/settings/passes"
   ],
   "storefront_only": [
    "/external/academy/listings",

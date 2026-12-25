@@ -181,5 +181,322 @@
    "test": true,
    "ok": false
   }
+ ],
+ "samples": [
+  {
+   "who": "yes",
+   "facts": [
+    "openid"
+   ],
+   "gives": {
+    "sub": "practice-yes"
+   }
+  },
+  {
+   "who": "yes",
+   "facts": [
+    "openid",
+    "name",
+    "username",
+    "email",
+    "picture",
+    "country",
+    "language",
+    "adult"
+   ],
+   "gives": {
+    "sub": "practice-yes",
+    "name": "Grace Sample",
+    "preferred_username": "grace.sample",
+    "email": "grace@example.com",
+    "email_verified": true,
+    "country": "RW",
+    "locale": "en",
+    "adult": true
+   }
+  },
+  {
+   "who": "hides",
+   "facts": [
+    "openid"
+   ],
+   "gives": {
+    "sub": "practice-hides"
+   }
+  },
+  {
+   "who": "hides",
+   "facts": [
+    "openid",
+    "name",
+    "username",
+    "email",
+    "picture",
+    "country",
+    "language",
+    "adult"
+   ],
+   "gives": {
+    "sub": "practice-hides",
+    "name": "Grace Sample",
+    "preferred_username": "grace.sample",
+    "email": "practice-7k2m@hidden.lynkomni.com",
+    "email_verified": true,
+    "country": "RW",
+    "locale": "en",
+    "adult": true
+   }
+  },
+  {
+   "who": "no",
+   "facts": [
+    "openid"
+   ],
+   "gives": {
+    "sub": "practice-no"
+   }
+  },
+  {
+   "who": "no",
+   "facts": [
+    "openid",
+    "name",
+    "username",
+    "email",
+    "picture",
+    "country",
+    "language",
+    "adult"
+   ],
+   "gives": {
+    "sub": "practice-no",
+    "name": "Grace Sample",
+    "preferred_username": "grace.sample",
+    "email": "grace@example.com",
+    "email_verified": true,
+    "country": "RW",
+    "locale": "en",
+    "adult": true
+   }
+  },
+  {
+   "who": "stops",
+   "facts": [
+    "openid"
+   ],
+   "gives": {
+    "sub": "practice-stops"
+   }
+  },
+  {
+   "who": "stops",
+   "facts": [
+    "openid",
+    "name",
+    "username",
+    "email",
+    "picture",
+    "country",
+    "language",
+    "adult"
+   ],
+   "gives": {
+    "sub": "practice-stops",
+    "name": "Grace Sample",
+    "preferred_username": "grace.sample",
+    "email": "grace@example.com",
+    "email_verified": true,
+    "country": "RW",
+    "locale": "en",
+    "adult": true
+   }
+  },
+  {
+   "who": "locks",
+   "facts": [
+    "openid"
+   ],
+   "gives": {
+    "sub": "practice-locks"
+   }
+  },
+  {
+   "who": "locks",
+   "facts": [
+    "openid",
+    "name",
+    "username",
+    "email",
+    "picture",
+    "country",
+    "language",
+    "adult"
+   ],
+   "gives": {
+    "sub": "practice-locks",
+    "name": "Grace Sample",
+    "preferred_username": "grace.sample",
+    "email": "grace@example.com",
+    "email_verified": true,
+    "country": "RW",
+    "locale": "en",
+    "adult": true
+   }
+  }
+ ],
+ "checks": [
+  {
+   "has": [],
+   "says": [
+    {
+     "id": "live",
+     "done": false,
+     "must": true
+    },
+    {
+     "id": "proved",
+     "done": false,
+     "must": true
+    },
+    {
+     "id": "tried",
+     "done": false,
+     "must": true
+    },
+    {
+     "id": "out",
+     "done": false,
+     "must": false
+    },
+    {
+     "id": "owner",
+     "done": false,
+     "must": true
+    },
+    {
+     "id": "name",
+     "done": false,
+     "must": true
+    }
+   ]
+  },
+  {
+   "has": [
+    "live"
+   ],
+   "says": [
+    {
+     "id": "live",
+     "done": true,
+     "must": true
+    },
+    {
+     "id": "proved",
+     "done": false,
+     "must": true
+    },
+    {
+     "id": "tried",
+     "done": false,
+     "must": true
+    },
+    {
+     "id": "out",
+     "done": false,
+     "must": false
+    },
+    {
+     "id": "owner",
+     "done": false,
+     "must": true
+    },
+    {
+     "id": "name",
+     "done": false,
+     "must": true
+    }
+   ]
+  },
+  {
+   "has": [
+    "live",
+    "proved",
+    "tried"
+   ],
+   "says": [
+    {
+     "id": "live",
+     "done": true,
+     "must": true
+    },
+    {
+     "id": "proved",
+     "done": true,
+     "must": true
+    },
+    {
+     "id": "tried",
+     "done": true,
+     "must": true
+    },
+    {
+     "id": "out",
+     "done": false,
+     "must": false
+    },
+    {
+     "id": "owner",
+     "done": false,
+     "must": true
+    },
+    {
+     "id": "name",
+     "done": false,
+     "must": true
+    }
+   ]
+  },
+  {
+   "has": [
+    "live",
+    "proved",
+    "tried",
+    "out",
+    "owner",
+    "name"
+   ],
+   "says": [
+    {
+     "id": "live",
+     "done": true,
+     "must": true
+    },
+    {
+     "id": "proved",
+     "done": true,
+     "must": true
+    },
+    {
+     "id": "tried",
+     "done": true,
+     "must": true
+    },
+    {
+     "id": "out",
+     "done": true,
+     "must": false
+    },
+    {
+     "id": "owner",
+     "done": true,
+     "must": true
+    },
+    {
+     "id": "name",
+     "done": true,
+     "must": true
+    }
+   ]
+  }
  ]
 }

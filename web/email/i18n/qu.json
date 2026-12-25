@@ -83,6 +83,10 @@
   "em_vote_reminder": "Akllay pisi p'unchawllapi wichqakunqa",
   "em_vote_results": "Akllaypa tukuynin lluqsimurqaña",
   "em_vote_rules_changed": "Akllaypa huk kamachiynin tikrakurqa",
-  "em_word": "Pakasqa simiyki: {word}"
+  "em_word": "Pakasqa simiyki: {word}",
+  "em_app_leaving": "Yaykusqayki app manaña LynkOmnita llamkachinqachu",
+  "em_app_unused": "Manaña servichikusqayki aplicacion pisillamanta tukunqa",
+  "em_elsewhere_asked_too_often": "Huk aplicacion mana samaspa yaykunaykita mañasunki",
+  "em_new_app_sign_in": "LynkOmniwan huk aplicacionman yaykurqanki"
  }
 }

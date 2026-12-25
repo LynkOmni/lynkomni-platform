@@ -83,6 +83,10 @@
   "em_vote_reminder": "O le a lata ona tapunia le palota",
   "em_vote_results": "Ua oʻo mai iʻuga o le palota",
   "em_vote_rules_changed": "Ua suia se tulafono o le palota",
-  "em_word": "Lau upu faalilolilo: {word}"
+  "em_word": "Lau upu faalilolilo: {word}",
+  "em_app_leaving": "O se polokalama e te saini i ai o le a lē toe faʻaaogāina le LynkOmni",
+  "em_app_unused": "O se polokalama ua e lē toe faʻaaogaina o le a vave muta",
+  "em_elsewhere_asked_too_often": "O loʻo talosaga soo mai se isi polokalama ia e saini i totonu",
+  "em_new_app_sign_in": "Ua e saini i se isi polokalama ma le LynkOmni"
  }
 }

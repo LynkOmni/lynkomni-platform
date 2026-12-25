@@ -83,6 +83,10 @@
   "em_vote_reminder": "การลงคะแนนใกล้ปิดแล้ว",
   "em_vote_results": "ผลการลงคะแนนออกแล้ว",
   "em_vote_rules_changed": "กฎข้อหนึ่งของการลงคะแนนเปลี่ยนไป",
-  "em_word": "คำลับของคุณ: {word}"
+  "em_word": "คำลับของคุณ: {word}",
+  "em_app_leaving": "แอปที่คุณลงชื่อเข้าใช้จะเลิกใช้ LynkOmni",
+  "em_app_unused": "แอปที่คุณไม่ได้ใช้แล้วกำลังจะสิ้นสุด",
+  "em_elsewhere_asked_too_often": "แอปอื่นขอให้คุณลงชื่อเข้าใช้ซ้ำ ๆ",
+  "em_new_app_sign_in": "คุณลงชื่อเข้าใช้แอปอื่นด้วย LynkOmni"
  }
 }

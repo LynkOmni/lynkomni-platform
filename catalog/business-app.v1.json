@@ -1526,6 +1526,28 @@
     "ow_people"
    ],
    "path": "/business/apps"
+  },
+  {
+   "id": "work_apps",
+   "blueprint": "101",
+   "items": [
+    "allow",
+    "people",
+    "rules",
+    "history"
+   ],
+   "path": "/business/settings/work-apps"
+  },
+  {
+   "id": "passes",
+   "blueprint": "101",
+   "items": [
+    "check",
+    "give",
+    "out",
+    "history"
+   ],
+   "path": "/business/settings/passes"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

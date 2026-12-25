@@ -83,6 +83,10 @@
   "em_vote_reminder": "Itora riri hafi gufungwa",
   "em_vote_results": "Ibyavuye mu itora byatangajwe",
   "em_vote_rules_changed": "Itegeko rimwe ry'itora ryahindutse",
-  "em_word": "Ijambo ryawe ry'ibanga: {word}"
+  "em_word": "Ijambo ryawe ry'ibanga: {word}",
+  "em_app_leaving": "Porogaramu winjiramo igiye guhagarika gukoresha LynkOmni",
+  "em_app_unused": "Porogaramu utagikoresha igiye kurangira",
+  "em_elsewhere_asked_too_often": "Indi porogaramu ikomeza kugusaba kwinjira",
+  "em_new_app_sign_in": "Winjiye mu yindi porogaramu ukoresheje LynkOmni"
  }
 }

@@ -9,6 +9,7 @@ PINS = {"counter-tablet": "1234", "stock-scanner": "2468", "rider-phone": "1357"
 ROLE_PINS = {("support-desk", "team_board"): "1357", ("control-center", "all_is_fine"): "8024", ("control-center", "something_fell"): "8024",
              **{("control-center", s): "5937" for s in ("answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off")},
              ("control-center", "next_check"): "9035", ("control-center", "check_open"): "9035", ("control-center", "check_training"): "7418", ("control-center", "checks_board"): "6274",
+             **{("control-center", s): "3479" for s in ("apps_waiting", "app_open", "app_reported", "app_stopped")},
              **{("control-center", s): p for s, p in (("fairness", "7206"), ("regulator_view", "6350"), ("report_draft", "6274"), ("legal_new", "6350"), ("legal_second", "8024"), ("legal_answer", "6350"), ("legal_name", "6350"), ("picture_reported", "9035"), ("name_reported", "9035"), ("another_look", "5812"), ("looks_waiting", "6274"), ("report_public", "6274"))}}
 # Buttons that only lock, pick a person, ask for the duress PIN or open a manager's approval pad.
 NOT_A_SCREEN = {"locked", "lock_screen", "pick_staff", "duress", "approve_second"}

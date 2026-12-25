@@ -492,6 +492,12 @@
   },
   "own_apps": {
    "template": "list"
+  },
+  "work_apps": {
+   "template": "settings"
+  },
+  "passes": {
+   "template": "settings"
   }
  },
  "places": {

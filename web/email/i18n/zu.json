@@ -83,6 +83,10 @@
   "em_vote_reminder": "Ukuvota kuzovalwa maduze",
   "em_vote_results": "Imiphumela yokuvota isiphumile",
   "em_vote_rules_changed": "Umthetho wokuvota ushintshile",
-  "em_word": "Igama lakho eliyimfihlo: {word}"
+  "em_word": "Igama lakho eliyimfihlo: {word}",
+  "em_app_leaving": "Uhlelo lokusebenza ongena kulo luzoyeka ukusebenzisa i-LynkOmni",
+  "em_app_unused": "Uhlelo lokusebenza ongasalusebenzisi luzophela maduze",
+  "em_elsewhere_asked_too_often": "Olunye uhlelo lokusebenza luqhubeka nokukucela ukuthi ungene",
+  "em_new_app_sign_in": "Ungene kolunye uhlelo lokusebenza nge-LynkOmni"
  }
 }

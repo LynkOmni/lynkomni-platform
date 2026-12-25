@@ -78,7 +78,8 @@
    "saved",
    "checks",
    "votes",
-   "learning"
+   "learning",
+   "passes"
   ]
  },
  "recovery": [

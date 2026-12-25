@@ -83,6 +83,10 @@
   "em_vote_reminder": "투표가 곧 마감됩니다",
   "em_vote_results": "투표 결과가 나왔습니다",
   "em_vote_rules_changed": "투표 규칙이 바뀌었습니다",
-  "em_word": "나의 비밀 단어: {word}"
+  "em_word": "나의 비밀 단어: {word}",
+  "em_app_leaving": "로그인하는 앱이 LynkOmni 사용을 중단합니다",
+  "em_app_unused": "더 이상 쓰지 않는 앱이 곧 종료됩니다",
+  "em_elsewhere_asked_too_often": "다른 앱이 계속 로그인을 요청하고 있습니다",
+  "em_new_app_sign_in": "LynkOmni로 다른 앱에 로그인했습니다"
  }
 }

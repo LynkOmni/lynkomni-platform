@@ -83,6 +83,10 @@
   "em_vote_reminder": "ምርጫው በቅርቡ ይዘጋል",
   "em_vote_results": "የምርጫው ውጤት ወጥቷል",
   "em_vote_rules_changed": "አንድ የምርጫ ደንብ ተቀይሯል",
-  "em_word": "ሚስጥራዊ ቃልዎ፦ {word}"
+  "em_word": "ሚስጥራዊ ቃልዎ፦ {word}",
+  "em_app_leaving": "የሚገቡበት መተግበሪያ LynkOmniን መጠቀም ሊያቆም ነው",
+  "em_app_unused": "ከእንግዲህ የማይጠቀሙበት መተግበሪያ በቅርቡ ያበቃል",
+  "em_elsewhere_asked_too_often": "ሌላ መተግበሪያ እንዲገቡ ደጋግሞ እየጠየቀ ነው",
+  "em_new_app_sign_in": "በLynkOmni ወደ ሌላ መተግበሪያ ገብተዋል"
  }
 }

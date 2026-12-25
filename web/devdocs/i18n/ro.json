@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "1236adfd8992a1d64f32f059698294e23c8b0004e6707cb6ea8ed18199bd930c",
+ "source_sha256": "aa2276732176057890142b681a6670c40e791f06824ff37dfb8529872af9bf6e",
  "texts": {
   "dc_all": "Toate paginile într-un fișier, pentru instrumente AI",
   "dc_answer": "Răspuns",
@@ -151,6 +151,13 @@
   "dc_x_wrong_fields": "Unele câmpuri lipsesc, sunt greșite sau nu sunt cunoscute aici. Vedeți lista câmpurilor acestei permisiuni.",
   "dc_x_wrong_method": "La această adresă, GET citește, POST creează și PATCH modifică o înregistrare.",
   "dc_x_wrong_network": "Cheia nu este permisă din această rețea. Adăugați adresa la cheie.",
-  "dc_yes": "Da"
+  "dc_yes": "Da",
+  "dc_g_signin": "Continuă cu LynkOmni",
+  "dc_si_1": "Salvează adresele aplicației în LynkDev și exersează o conectare.",
+  "dc_si_2": "Merge orice bibliotecă OpenID Connect. Găsește totul la {url}.",
+  "dc_si_3": "Creează state, nonce și code challenge noi la fiecare conectare. Refuză un răspuns cu alt state.",
+  "dc_si_4": "Schimbă codul cu răspunsul pe propriul tău server.",
+  "dc_si_5": "Păstrează numărul numit sub împreună cu contul. O adresă de e-mail se poate schimba, sub niciodată.",
+  "dc_si_6": "Ai deja conturi? Lasă oamenii să se conecteze întâi ca înainte, apoi adaugă LynkOmni. Aceeași adresă de e-mail nu este niciodată de ajuns."
  }
 }

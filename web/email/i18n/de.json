@@ -83,6 +83,10 @@
   "em_vote_reminder": "Die Abstimmung endet bald",
   "em_vote_results": "Die Ergebnisse der Abstimmung sind da",
   "em_vote_rules_changed": "Eine Regel der Abstimmung wurde geändert",
-  "em_word": "Ihr geheimes Wort: {word}"
+  "em_word": "Ihr geheimes Wort: {word}",
+  "em_app_leaving": "Eine App, bei der Sie sich anmelden, nutzt LynkOmni bald nicht mehr",
+  "em_app_unused": "Eine App, die Sie nicht mehr nutzen, endet bald",
+  "em_elsewhere_asked_too_often": "Eine andere App fordert Sie immer wieder zur Anmeldung auf",
+  "em_new_app_sign_in": "Sie haben sich mit LynkOmni bei einer anderen App angemeldet"
  }
 }

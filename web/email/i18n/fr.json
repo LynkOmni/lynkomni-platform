@@ -83,6 +83,10 @@
   "em_vote_reminder": "Le vote se termine bientôt",
   "em_vote_results": "Les résultats du vote sont publiés",
   "em_vote_rules_changed": "Une règle du vote a changé",
-  "em_word": "Votre mot secret : {word}"
+  "em_word": "Votre mot secret : {word}",
+  "em_app_leaving": "Une de vos applications n'utilisera bientôt plus LynkOmni",
+  "em_app_unused": "Une application que vous n'utilisez plus prend bientôt fin",
+  "em_elsewhere_asked_too_often": "Une autre application vous demande sans cesse de vous connecter",
+  "em_new_app_sign_in": "Nouvelle connexion à une autre application avec LynkOmni"
  }
 }

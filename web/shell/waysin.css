@@ -20,7 +20,11 @@
 .wy-check { display: flex; align-items: center; gap: 8px; min-block-size: 44px; overflow-wrap: anywhere; }
 .wy-rows li > .wy-el { flex: 1 1 100%; }   /* Continue with LynkOmni: the tick, then the fact and what would be given */
 .ebx + .wy-el-head { margin-block-start: 12px; }
-.wy-check input { inline-size: 20px; block-size: 20px; flex: none; margin: 0; }
+.ebx + .wy-auth-wrap { margin-block-start: 16px; }   /* a message above the box never touches it */
+.wy-el-num > button { font-size: 22px; }             /* the numbers to choose from: large enough to compare with the other screen */
+.wy-el-more { margin-block-start: 12px; }
+.wy-el-why { flex: 1 1 100%; margin-block-end: 0; }
+.wy-check input { accent-color: var(--brand-ink); inline-size: 20px; block-size: 20px; flex: none; margin: 0; }
 .wy-ways, .wy-btns, .wy-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .wy-ways > button, .wy-btns > button, .wy-links > button, .wy > button { white-space: normal; overflow-wrap: break-word; max-inline-size: 100%; }
 /* a button never breaks inside a word (owner report 2026-11-26): on a narrow screen each takes its own full row instead */
@@ -58,7 +62,8 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .wy-or::before, .wy-or::after { content: ""; flex: 1; border-block-start: 1px solid var(--border-subtle); }
 .wy-outside { display: flex; flex-direction: column; gap: 12px; }
 .wy-out-btn { inline-size: 100%; justify-content: center; }
-.wy-rows li.wy-ask { flex-direction: column; align-items: stretch; gap: 8px; }
+.wy-rows li.wy-ask { flex-flow: column nowrap; align-items: stretch; gap: 8px; }
+.wy-ask > .wy-main { flex: 0 0 auto; }   /* a column: the text takes only its own height */
 /* Sign-up, sign-in and getting back in: one balanced column in the middle (owner, 2 December 2026). Full width on a phone; a
    centred card with its own surface wherever the host gives it more room (container query, not the window). */
 .wy-auth-wrap { container-type: inline-size; inline-size: 100%; display: flex; flex-direction: column; align-items: center; }
@@ -89,3 +94,27 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .wy-suopt .ic { flex: none; }
 .wy-suopt[aria-checked="true"] { border-color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand-ink); }
 .wy-step { gap: 10px; }
+/* Passes and certificates (ts/src/passview.ts) */
+.ps-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; align-items: start; }
+.wy:has(> .ps-grid), .wy:has(> .ps-two) { max-inline-size: none; }
+.ps-pass { border-block-start: 4px solid var(--brand-ink); }
+.ps-pass.ps-over { border-block-start-color: var(--border-subtle); }
+.ps-kind { margin: 0; font: 600 13px var(--font-body); color: var(--text-secondary); }
+.ps-pass p, .ps-add p, .ps-two p { margin: 0; overflow-wrap: anywhere; }
+.ps-facts { display: grid; gap: 6px; margin: 0; }
+.ps-facts > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.ps-facts dt { color: var(--text-secondary); min-inline-size: 0; overflow-wrap: anywhere; }
+.ps-facts dd { margin: 0; font-weight: 600; min-inline-size: 0; overflow-wrap: anywhere; }
+.ps-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding-block-start: 10px; border-block-start: 1px solid var(--border-subtle); }
+.ps-row > span { flex: 1 1 9em; min-inline-size: 0; overflow-wrap: anywhere; }
+.ps-add { display: flex; flex-direction: column; gap: 10px; padding-block-start: 10px; border-block-start: 1px solid var(--border-subtle); }
+.ps-qr { color: black; }   /* always dark on light, in the dark theme too: many cameras read nothing else */
+.ps-qr .qr-code { display: block; inline-size: min(100%, 200px); block-size: auto; border-radius: var(--radius-small); }
+.ps-qr .qr-bg { fill: white; }
+.ps-add > .wy-code { align-self: flex-start; }
+.ps-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
+.ps-col { display: grid; gap: 16px; min-inline-size: 0; }
+.ps-two h3 { margin: 0; font: 600 17px var(--font-heading); overflow-wrap: anywhere; }
+.ps-set { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.ps-set legend { padding: 0; font-weight: 600; }
+.ps-why { flex: 1 1 100%; }

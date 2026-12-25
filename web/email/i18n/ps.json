@@ -83,6 +83,10 @@
   "em_vote_reminder": "رایه ورکول ژر تړل کېږي",
   "em_vote_results": "د رایې پایلې خپرې شوې",
   "em_vote_rules_changed": "د رایې یو اصول بدل شو",
-  "em_word": "ستاسو پټه کلمه: {word}"
+  "em_word": "ستاسو پټه کلمه: {word}",
+  "em_app_leaving": "یو اپلیکېشن چې تاسو ورننوځئ د LynkOmni کارول بندوي",
+  "em_app_unused": "یو اپلېکېشن چې نور یې نه کاروئ ډېر ژر پای ته رسېږي",
+  "em_elsewhere_asked_too_often": "بل اپلېکېشن په پرله پسې توګه له تاسو د ننوتلو غوښتنه کوي",
+  "em_new_app_sign_in": "تاسو د LynkOmni سره بل اپلېکېشن ته ننوتلئ"
  }
 }

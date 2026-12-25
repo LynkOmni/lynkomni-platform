@@ -83,6 +83,10 @@
   "em_vote_reminder": "Votul se închide curând",
   "em_vote_results": "Rezultatele votului au apărut",
   "em_vote_rules_changed": "O regulă a votului s-a schimbat",
-  "em_word": "Cuvântul dvs. secret: {word}"
+  "em_word": "Cuvântul dvs. secret: {word}",
+  "em_app_leaving": "O aplicație la care te conectezi nu va mai folosi LynkOmni",
+  "em_app_unused": "O aplicație pe care nu o mai folosești se încheie curând",
+  "em_elsewhere_asked_too_often": "Altă aplicație îți tot cere să te conectezi",
+  "em_new_app_sign_in": "Te-ai conectat la altă aplicație cu LynkOmni"
  }
 }

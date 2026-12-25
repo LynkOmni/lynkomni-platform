@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "1236adfd8992a1d64f32f059698294e23c8b0004e6707cb6ea8ed18199bd930c",
+ "source_sha256": "aa2276732176057890142b681a6670c40e791f06824ff37dfb8529872af9bf6e",
  "texts": {
   "dc_all": "Tutte le pagine in un file, per gli strumenti di IA",
   "dc_answer": "Risposta",
@@ -151,6 +151,13 @@
   "dc_x_wrong_fields": "Alcuni campi mancano, sono errati o non sono conosciuti qui. Guarda l’elenco dei campi di questa autorizzazione.",
   "dc_x_wrong_method": "A questo indirizzo GET legge, POST crea e PATCH modifica una scheda.",
   "dc_x_wrong_network": "La chiave non è permessa da questa rete. Aggiungi l'indirizzo alla chiave.",
-  "dc_yes": "Sì"
+  "dc_yes": "Sì",
+  "dc_g_signin": "Continua con LynkOmni",
+  "dc_si_1": "Salva gli indirizzi della tua app in LynkDev e prova un accesso.",
+  "dc_si_2": "Va bene qualsiasi libreria OpenID Connect. Trova tutto all'indirizzo {url}.",
+  "dc_si_3": "Crea state, nonce e code challenge nuovi per ogni accesso. Rifiuta una risposta con un altro state.",
+  "dc_si_4": "Scambia il codice con la risposta sul tuo server.",
+  "dc_si_5": "Conserva il numero chiamato sub insieme all'account. Un indirizzo email può cambiare, sub mai.",
+  "dc_si_6": "Hai già degli account? Fai accedere prima le persone nel vecchio modo, poi aggiungi LynkOmni. Lo stesso indirizzo email non basta mai."
  }
 }

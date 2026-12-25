@@ -380,7 +380,8 @@
       "assist_sensitive_action",
       "card_details",
       "storefront_delete",
-      "elsewhere_sign_in"
+      "elsewhere_sign_in",
+      "work_apps"
     ]
   },
   "offline_sign_in": {

@@ -75,3 +75,4 @@
 .lrv-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; align-items: start; } .lrv-two > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .lrv-pic { max-inline-size: 280px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; } .lrv-name { display: flex; flex-direction: column; color: var(--text-primary); overflow-wrap: anywhere; } .lrv-name strong { font: 700 20px var(--font-heading); }
 .ldv-ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); column-gap: 12px; } .ldv-ticks legend { grid-column: 1 / -1; }
+.cc-rows .si-line { display: grid; gap: 2px; justify-content: stretch; } .cc-rows .si-line strong { font-weight: 600; overflow-wrap: anywhere; }

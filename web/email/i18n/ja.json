@@ -83,6 +83,10 @@
   "em_vote_reminder": "投票はまもなく終了します",
   "em_vote_results": "投票の結果が出ました",
   "em_vote_rules_changed": "投票のルールが変わりました",
-  "em_word": "あなたの合言葉: {word}"
+  "em_word": "あなたの合言葉: {word}",
+  "em_app_leaving": "ログインしているアプリが LynkOmni の利用をやめます",
+  "em_app_unused": "使わなくなったアプリがまもなく終了します",
+  "em_elsewhere_asked_too_often": "別のアプリが何度もサインインを求めています",
+  "em_new_app_sign_in": "LynkOmniでほかのアプリにサインインしました"
  }
 }

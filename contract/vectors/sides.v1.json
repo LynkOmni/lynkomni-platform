@@ -1449,6 +1449,22 @@
   {
    "address": "/external/business/apps",
    "side": "external"
+  },
+  {
+   "address": "/business/settings/work-apps",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/settings/work-apps",
+   "side": "external"
+  },
+  {
+   "address": "/business/settings/passes",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/settings/passes",
+   "side": "external"
   }
  ],
  "kinds": [
@@ -2819,6 +2835,22 @@
   {
    "path": "/external/business/apps",
    "kind": "mirrored"
+  },
+  {
+   "path": "/business/settings/work-apps",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/settings/work-apps",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/settings/passes",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/settings/passes",
+   "kind": "mirrored"
   }
  ],
  "twins": [
@@ -3257,6 +3289,14 @@
   {
    "workspace": "/map",
    "storefront": "/external/map"
+  },
+  {
+   "workspace": "/business/settings/work-apps",
+   "storefront": "/external/business/settings/work-apps"
+  },
+  {
+   "workspace": "/business/settings/passes",
+   "storefront": "/external/business/settings/passes"
   }
  ]
 }

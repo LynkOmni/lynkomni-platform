@@ -83,6 +83,10 @@
   "em_vote_reminder": "投票即将截止",
   "em_vote_results": "投票结果已公布",
   "em_vote_rules_changed": "投票的一条规则已更改",
-  "em_word": "您的暗语：{word}"
+  "em_word": "您的暗语：{word}",
+  "em_app_leaving": "您登录的一个应用将停止使用 LynkOmni",
+  "em_app_unused": "你不再使用的一个应用即将结束",
+  "em_elsewhere_asked_too_often": "另一个应用不断要求你登录",
+  "em_new_app_sign_in": "你使用 LynkOmni 登录了另一个应用"
  }
 }

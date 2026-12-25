@@ -83,6 +83,10 @@
   "em_vote_reminder": "La votazione chiude presto",
   "em_vote_results": "Sono usciti i risultati del voto",
   "em_vote_rules_changed": "Una regola del voto è cambiata",
-  "em_word": "La sua parola segreta: {word}"
+  "em_word": "La sua parola segreta: {word}",
+  "em_app_leaving": "Un'app a cui accedi smetterà di usare LynkOmni",
+  "em_app_unused": "Un'app che non usi più sta per terminare",
+  "em_elsewhere_asked_too_often": "Un'altra app continua a chiederti di accedere",
+  "em_new_app_sign_in": "Hai effettuato l'accesso a un'altra app con LynkOmni"
  }
 }

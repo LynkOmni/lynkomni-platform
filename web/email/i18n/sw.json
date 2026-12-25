@@ -83,6 +83,10 @@
   "em_vote_reminder": "Kura itafungwa hivi karibuni",
   "em_vote_results": "Matokeo ya kura yametoka",
   "em_vote_rules_changed": "Kanuni moja ya kura imebadilika",
-  "em_word": "Neno lako la siri: {word}"
+  "em_word": "Neno lako la siri: {word}",
+  "em_app_leaving": "Programu unayoingia itaacha kutumia LynkOmni",
+  "em_app_unused": "Programu ambayo huitumii tena itaisha hivi karibuni",
+  "em_elsewhere_asked_too_often": "Programu nyingine inaendelea kukuomba uingie",
+  "em_new_app_sign_in": "Umeingia kwenye programu nyingine kwa LynkOmni"
  }
 }

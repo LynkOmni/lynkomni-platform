@@ -83,6 +83,10 @@
   "em_vote_reminder": "ووٹنگ جلد بند ہوگی",
   "em_vote_results": "ووٹنگ کے نتائج آ گئے",
   "em_vote_rules_changed": "ووٹنگ کا ایک اصول بدل گیا",
-  "em_word": "آپ کا خفیہ لفظ: {word}"
+  "em_word": "آپ کا خفیہ لفظ: {word}",
+  "em_app_leaving": "جس ایپ میں آپ سائن ان کرتے ہیں وہ LynkOmni کا استعمال بند کر دے گی",
+  "em_app_unused": "ایک ایپ جو آپ اب استعمال نہیں کرتے جلد ختم ہوگی",
+  "em_elsewhere_asked_too_often": "ایک دوسری ایپ آپ سے مسلسل سائن ان کرنے کو کہہ رہی ہے",
+  "em_new_app_sign_in": "آپ نے LynkOmni کے ساتھ دوسری ایپ میں سائن ان کیا"
  }
 }

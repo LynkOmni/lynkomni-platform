@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "1236adfd8992a1d64f32f059698294e23c8b0004e6707cb6ea8ed18199bd930c",
+ "source_sha256": "aa2276732176057890142b681a6670c40e791f06824ff37dfb8529872af9bf6e",
  "texts": {
   "dc_all": "Todas las páginas en un archivo, para herramientas de IA",
   "dc_answer": "Respuesta",
@@ -151,6 +151,13 @@
   "dc_x_wrong_fields": "Faltan campos, o algunos son incorrectos o no se conocen aquí. Mire la lista de campos de este permiso.",
   "dc_x_wrong_method": "En esta dirección, GET lee, POST crea y PATCH cambia un registro.",
   "dc_x_wrong_network": "La clave no se permite desde esta red. Añada la dirección a la clave.",
-  "dc_yes": "Sí"
+  "dc_yes": "Sí",
+  "dc_g_signin": "Continuar con LynkOmni",
+  "dc_si_1": "Guarda las direcciones de tu app en LynkDev y practica un inicio de sesión.",
+  "dc_si_2": "Sirve cualquier biblioteca de OpenID Connect. Lo encuentra todo en {url}.",
+  "dc_si_3": "Crea state, nonce y code challenge nuevos para cada inicio de sesión. Rechaza una respuesta con otro state.",
+  "dc_si_4": "Cambia el código por la respuesta en tu propio servidor.",
+  "dc_si_5": "Guarda el número llamado sub con tu cuenta. Un correo electrónico puede cambiar, sub nunca.",
+  "dc_si_6": "¿Ya tienes cuentas? Deja que las personas entren primero como antes y luego añade LynkOmni. El mismo correo electrónico nunca basta."
  }
 }

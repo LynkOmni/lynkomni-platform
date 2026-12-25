@@ -83,6 +83,10 @@
   "em_vote_reminder": "ההצבעה נסגרת בקרוב",
   "em_vote_results": "תוצאות ההצבעה פורסמו",
   "em_vote_rules_changed": "כלל בהצבעה השתנה",
-  "em_word": "מילת הסוד שלך: {word}"
+  "em_word": "מילת הסוד שלך: {word}",
+  "em_app_leaving": "אפליקציה שאתם נכנסים אליה תפסיק להשתמש ב-LynkOmni",
+  "em_app_unused": "אפליקציה שאינה בשימוש שלך מסתיימת בקרוב",
+  "em_elsewhere_asked_too_often": "אפליקציה אחרת מבקשת ממך שוב ושוב להיכנס",
+  "em_new_app_sign_in": "נכנסת לאפליקציה אחרת עם LynkOmni"
  }
 }

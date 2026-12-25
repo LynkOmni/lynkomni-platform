@@ -819,10 +819,27 @@
    ],
    "note": "Other apps asked this person to sign in again and again without a finish, so asking is paused for the rest of the hour. The person is told; it is never an accusation against the app."
   },
+  "ElsewhereLeaving": {
+   "payload": [
+    "lynkid",
+    "app",
+    "ends_at"
+   ],
+   "note": "A company stops using LynkOmni on a day at least 30 days ahead. Each person who signs in there is told, to add another way in first."
+  },
+  "ElsewhereUnused": {
+   "payload": [
+    "lynkid",
+    "app",
+    "ends_at"
+   ],
+   "note": "An app the person signs in to was not used for six months. They are reminded once; its access ends after a year unless they keep it."
+  },
   "SignedInElsewhere": {
    "payload": [
     "lynkid",
-    "app"
+    "app",
+    "first"
    ],
    "note": "The person signed in to another company's app with LynkOmni (build section 11). Never what was shared or the app's own number for the person."
   },

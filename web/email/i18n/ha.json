@@ -83,6 +83,10 @@
   "em_vote_reminder": "Zaɓen zai rufe nan ba da daɗewa ba",
   "em_vote_results": "Sakamakon zaɓen ya fito",
   "em_vote_rules_changed": "Wata dokar zaɓen ta canja",
-  "em_word": "Kalmar sirrinka: {word}"
+  "em_word": "Kalmar sirrinka: {word}",
+  "em_app_leaving": "Wata manhaja da kuke shiga za ta daina amfani da LynkOmni",
+  "em_app_unused": "Manhajar da ba ka ƙara amfani da ita za ta ƙare nan ba da daɗewa ba",
+  "em_elsewhere_asked_too_often": "Wata manhaja na ta neman ka shiga",
+  "em_new_app_sign_in": "Ka shiga wata manhaja da LynkOmni"
  }
 }

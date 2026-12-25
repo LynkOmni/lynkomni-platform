@@ -83,6 +83,10 @@
   "em_vote_reminder": "Pemungutan suara segera ditutup",
   "em_vote_results": "Hasil pemungutan suara sudah keluar",
   "em_vote_rules_changed": "Satu aturan pemungutan suara berubah",
-  "em_word": "Kata rahasia Anda: {word}"
+  "em_word": "Kata rahasia Anda: {word}",
+  "em_app_leaving": "Aplikasi yang Anda masuki akan berhenti memakai LynkOmni",
+  "em_app_unused": "Aplikasi yang tidak lagi Anda pakai segera berakhir",
+  "em_elsewhere_asked_too_often": "Aplikasi lain terus meminta Anda masuk",
+  "em_new_app_sign_in": "Anda masuk ke aplikasi lain dengan LynkOmni"
  }
 }

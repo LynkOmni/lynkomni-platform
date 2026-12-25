@@ -83,6 +83,10 @@
   "em_vote_reminder": "التصويت يُغلق قريبًا",
   "em_vote_results": "صدرت نتائج التصويت",
   "em_vote_rules_changed": "تغيّرت قاعدة في التصويت",
-  "em_word": "كلمتك السرية: {word}"
+  "em_word": "كلمتك السرية: {word}",
+  "em_app_leaving": "تطبيق تسجّل الدخول إليه سيتوقف عن استخدام LynkOmni",
+  "em_app_unused": "تطبيق لم تعد تستخدمه ينتهي قريبًا",
+  "em_elsewhere_asked_too_often": "تطبيق آخر يطلب منك تسجيل الدخول مرارًا",
+  "em_new_app_sign_in": "سجّلت الدخول إلى تطبيق آخر باستخدام LynkOmni"
  }
 }

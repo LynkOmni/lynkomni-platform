@@ -9,8 +9,10 @@ import type { DocsHost } from "./docsview.js";
 import { DEVELOPERS } from "./developers.generated.js";
 import { DEV_EVENTS, devApi, devMay, devWrites } from "./devrules.js";
 import { LiveDev, devRandom } from "./devlive.js";
-import { EL_FACTS, elLink, elProblem } from "./elsewhere.js";
-import type { ElSetup, ElWant } from "./elsewhere.js";
+import { EL_FACTS, elCheck, elHosts, elLater, elLink, elPractise, EL_SAMPLES, elProblem } from "./elsewhere.js";
+import { ELSEWHERE } from "./elsewhere.generated.js";
+import { SIGNIN_BUTTON } from "./signinbutton.generated.js";
+import type { ElSample, ElSetup, ElWant } from "./elsewhere.js";
 import { DataGrid } from "./datagrid.js";
 import { DOOR, LiveDoor, doorTools } from "./devdoor.js";
 import type { DevAgent, DoorLevel, DoorSaid } from "./devdoor.js";
@@ -322,18 +324,39 @@ export class DpView {
   }
   // ---- signing people in to the app with their LynkOmni account
   private si = new Map<string, ElSetup>();
-  private signinPage(a: DevApp): string {
-    const had = this.si.get(a.id), word: Record<string, string> = { name: "dp_si_name", username: "dp_username", email: "of_field_email", language: "crl_f_lang", adult: "dp_si_adult" }, link = had ? elLink(a.id, had) : "";
-    const facts = EL_FACTS.map((f) => this.pick(`dpSi_${f}`, `si_${f}`, word[f]!, [["off", this.t("gw_use_off")], ["wants", this.t("gw_use_optional")], ["needs", this.t("mk_col_needed")]], true)).join("");
-    return `${this.top("dev_signin")}${this.proveBox}<section class="of-form"><div class="acl-form">${this.area("dpSiBack", "si_back", "dp_si_back", "https://app.example.com/back")}${this.field("dpSiWhy", "si_why", "dp_si_why", this.t("sc_hint_rec_reason"))}${this.field("dpSiOut", "si_out", "dp_si_out", "https://app.example.com/signed-out", ' dir="ltr" inputmode="url"')}</div>
-      <h3>${dpEsc(this.t("dp_si_facts"))}</h3><div class="acl-form">${facts}</div><label class="dp-tick"><input type="checkbox" data-act="of:dp:tick:si|server"${this.ticks.has("si|server") ? " checked" : ""}>${dpEsc(this.t("dp_si_server"))}</label><div class="acl-acts">${this.btn("sisave", "acl_save", "primary")}</div></section>
-      ${had ? this.box("dp_si_button", `<p class="note">${dpEsc(this.t("dp_si_wait"))}</p><pre class="dp-code" dir="ltr" data-names="off" tabindex="0">${dpEsc(`<a href="${link}">${this.t("dp_si_continue")}</a>`)}</pre><div class="acl-acts">${this.btn("sicopy", "dp_copy")}</div>`) : ""}`;
+  /** Where each app stands: a change that waits, what was tried and proved, the answer of the look, the danger address and the last practice. */
+  private sx = new Map<string, { next: ElSetup | null; tried: boolean; proved: string; open: boolean; no: boolean; asked: boolean; signal: string; leaves: number; said: Record<string, unknown> | null; later: Record<string, unknown> | null; record: string }>();
+  private spot(a: DevApp) { let x = this.sx.get(a.id); if (!x) this.sx.set(a.id, (x = { next: null, tried: false, proved: "", open: false, no: false, asked: false, signal: "", leaves: 0, said: null, later: null, record: devRandom(32) })); return x; }
+  private left(s: ElSetup, x: { tried: boolean; proved: string }) { const h = elHosts(s); return elCheck({ live: h.length > 0, proved: h.length > 0 && x.proved === h.join(), tried: x.tried, out: s.signOut !== "", owner: true, name: !/lynk\s*omni/i.test(s.company) }); }
+  /** How many started, said yes and said no this month, from identity/elsewhere_more.py figures; nothing is made up here. */
+  signinCounts = new Map<string, { started: number; yes: number; no: number }>();
+  /** Everything after the settings: what is still to do, the text records, practice, the look, the secret, the danger address and leaving. */
+  private signinMore(a: DevApp, had: ElSetup): string {
+    const x = this.spot(a), s = x.next ?? had, code = (v: string): string => `<code dir="ltr" data-names="off">${dpEsc(v)}</code>`, pre = (v: unknown): string => `<pre class="dp-code" dir="ltr" data-names="off" tabindex="0">${dpEsc(JSON.stringify(v, null, 2))}</pre>`, list = this.left(s, x), hosts = elHosts(s), ready = list.every((c) => c.done || !c.must);
+    const todo = `<ul class="dp-todo">${list.map((c) => `<li><span>${dpEsc(this.t(`dp_si_c_${c.id}`))}</span><strong>${dpEsc(this.t(c.done ? "of_done" : c.must ? "of_to_do" : "gw_use_optional"))}</strong></li>`).join("")}</ul>`;
+    const rec = hosts.length && x.proved !== hosts.join() ? `<h3>${dpEsc(this.t("dp_si_record"))}</h3>${hosts.map((h) => `<p>${code(`_lynkomni-app.${h}`)} ${code(x.record)}</p>`).join("")}<div class="acl-acts">${this.btn("siproved", "sc_revalidate", "primary")}</div>` : "";
+    const look = x.open && !x.next ? `<p>${dpEsc(this.t("dp_si_open"))}</p>` : x.no ? `<p>${dpEsc(this.t("acl_f_reason"))}: ${dpEsc(this.t("dp_si_bad_why"))}</p>${x.asked ? "" : `<div class="acl-acts">${this.btn("siagain", "dp_si_again")}</div>`}` : `<p class="note">${dpEsc(this.t(x.open ? "dp_si_next" : "dp_si_wait"))}</p>${ready ? `<p>${dpEsc(this.t("dp_si_look", { n: ELSEWHERE.limits.look_days }))}</p><div class="acl-acts">${this.btn("silook", "gw_send", "primary")}</div>` : ""}`;
+    const said = x.said ? pre(x.said) + (x.later ? pre(x.later) : "") : "";
+    const end = x.leaves ? `<p><strong>${dpEsc(this.when(x.leaves))}</strong></p><div class="acl-acts">${this.btn("sistay", "dp_cancel")}</div>` : `<div class="acl-acts">${this.btn("sileave", "dp_si_leave")}</div>`;
+    return `${this.box("dp_si_todo", `${todo}${rec}${look}`)}${this.box("dp_si_play", `<div class="acl-form">${this.pick("dpSiWho", "si_who", "gw_sample_person", EL_SAMPLES.map((w) => [w, this.t(`dp_si_p_${w}`)] as const))}</div><div class="acl-acts">${this.btn("siplay", "fw_try", x.tried ? "secondary" : "primary")}</div>${said}`, "dp_si_play_rule")}
+      <section class="of-form"><div class="acl-form">${this.field("dpSiSignal", "si_signal", "dp_si_signal", "https://app.example.com/signals", ' dir="ltr" inputmode="url"')}</div><div class="acl-acts">${this.btn("sisignal", "acl_save")}</div></section>
+      ${had.server ? `<section class="of-form"><p class="note">${dpEsc(this.t("dp_si_old"))}</p><div class="acl-acts">${this.btn("sisecret", "dp_roll_secret")}</div></section>` : ""}${x.open ? this.box("dp_month", `<ul class="dp-todo">${dvFigures(this.signinCounts.get(a.id)).map(([w, n]) => `<li><span>${dpEsc(this.t(w))}</span><strong>${dpEsc(n === null ? this.t("bd_fewer_than", { n: ELSEWHERE.limits.small_group }) : this.num(n))}</strong></li>`).join("")}</ul>`) : ""}${x.open || x.leaves ? this.box("dp_si_leave", end, "dp_si_leave_rule") : ""}`;
   }
+  private signinPage(a: DevApp): string {
+    const had = this.si.get(a.id), word: Record<string, string> = { name: "dp_si_name", username: "dp_username", email: "of_field_email", language: "crl_f_lang", adult: "dp_si_adult", picture: "pt_pk_photo", country: "gl_f_jurisdiction" }, link = had ? elLink(a.id, had) : "";
+    const facts = EL_FACTS.map((f) => this.pick(`dpSi_${f}`, `si_${f}`, word[f]!, [["off", this.t("gw_use_off")], ["wants", this.t("gw_use_optional")], ["needs", this.t("mk_col_needed")]], true)).join("");
+    return `${this.top("dev_signin")}${this.proveBox}<section class="of-form"><div class="acl-form">${this.field("dpSiCompany", "si_company", "acl_company", a.name)}${this.pick("dpSiWork", "si_work", "cu_f_audience", [["person", this.t("of_people")], ["work", this.t("of_entity_business")], ["either", `${this.t("of_people")} · ${this.t("of_entity_business")}`]])}${this.field("dpSiWhy", "si_why", "dp_si_why", this.t("sc_hint_rec_reason"))}${this.field("dpSiOut", "si_out", "dp_si_out", "https://app.example.com/signed-out", ' dir="ltr" inputmode="url"')}</div>${this.area("dpSiBack", "si_back", "dp_si_back", "https://app.example.com/back")}
+      <h3>${dpEsc(this.t("dp_si_facts"))}</h3><div class="acl-form">${facts}</div><label class="dp-tick"><input type="checkbox" data-act="of:dp:tick:si|server"${this.ticks.has("si|server") ? " checked" : ""}>${dpEsc(this.t("dp_si_server"))}</label><label class="dp-tick"><input type="checkbox" data-act="of:dp:tick:si|stay"${this.ticks.has("si|stay") ? " checked" : ""}>${dpEsc(this.t("dp_si_stay"))}</label><label class="dp-tick"><input type="checkbox" data-act="of:dp:tick:si|older"${this.ticks.has("si|older") ? " checked" : ""}>${dpEsc(this.t("dp_si_older"))}</label><label class="dp-tick"><input type="checkbox" data-act="of:dp:tick:si|saml"${this.ticks.has("si|saml") ? " checked" : ""}>${dpEsc(this.t("dp_si_saml"))}</label>${this.ticks.has("si|saml") ? `<div class="acl-form">${this.field("dpSiEntity", "si_entity", "dp_si_entity", "https://app.example.com/saml", ' dir="ltr"')}</div><p class="note">${dpEsc(this.t("dp_si_meta", { url: `${ELSEWHERE.issuer}/saml/metadata` }))}</p>` : ""}<div class="acl-acts">${this.btn("sisave", "acl_save", "primary")}</div></section>
+      ${had ? this.signinMore(a, had) : ""}${had && had.entity === undefined ? this.box("dp_si_button", `<pre class="dp-code" dir="ltr" data-names="off" tabindex="0">${dpEsc(this.signinCode(link))}</pre><div class="acl-acts">${this.btn("sicopy", "dp_copy")}</div>`) : ""}`;
+  }
+  /** The style of the ready button and the link itself, to paste as they are. */
+  private signinCode(link: string): string { return `${SIGNIN_BUTTON}\n<a class="lynk-continue" href="${dpEsc(link)}">${dpEsc(this.t("dp_si_continue"))}</a>`; }
   private signinSave(a: DevApp, proved: boolean): void {
-    const s: ElSetup = { redirects: [...new Set((this.f["si_back"] ?? "").split(/\s+/).filter(Boolean))], purpose: (this.f["si_why"] ?? "").trim(), signOut: (this.f["si_out"] ?? "").trim(), server: this.ticks.has("si|server"), facts: Object.fromEntries(EL_FACTS.map((f) => [f, (this.f[`si_${f}`] || "off") as ElWant])) };
-    const bad = elProblem(s); if (bad) { this.note = { ok: false, text: this.t(bad === "why" ? "dp_si_bad_why" : bad === "out" ? "dp_why_url_bad" : "dp_si_bad_back") }; return; }
+    const s: ElSetup = { redirects: [...new Set((this.f["si_back"] ?? "").split(/\s+/).filter(Boolean))], purpose: (this.f["si_why"] ?? "").trim(), signOut: (this.f["si_out"] ?? "").trim(), server: this.ticks.has("si|server"), company: (this.f["si_company"] ?? "").trim() || a.name, work: (this.f["si_work"] || "person") as ElSetup["work"], stay: this.ticks.has("si|stay"), older: this.ticks.has("si|older"), ...(this.ticks.has("si|saml") ? { entity: (this.f["si_entity"] ?? "").trim(), work: "work" as const, server: false, stay: false } : {}), facts: Object.fromEntries(EL_FACTS.map((f) => [f, (this.f[`si_${f}`] || "off") as ElWant])) };
+    const bad = elProblem(s); if (bad) { this.note = { ok: false, text: this.t(bad === "why" ? "dp_si_bad_why" : bad === "entity" ? "dp_si_bad_entity" : bad === "out" ? "dp_why_url_bad" : "dp_si_bad_back") }; return; }
     if (!proved) { this.prove = "signin"; return; }
-    this.si.set(a.id, s); this.note = { ok: true, text: this.t("dp_saved") }; if (s.server) this.shown = { what: "secret", value: `lks_${devRandom(43)}` };
+    const x = this.spot(a), old = this.si.get(a.id); if (old && x.open) { x.next = s; x.no = false; x.asked = false; this.note = { ok: true, text: this.t("dp_si_next") }; return; }      // an app people already use goes on as it was
+    x.no = false; x.asked = false; this.si.set(a.id, s); this.note = { ok: true, text: this.t("dp_saved") }; if (s.server) this.shown = { what: "secret", value: `lks_${devRandom(43)}` };
   }
   private copy(text: string): void { try { void navigator.clipboard?.writeText(text).catch(() => undefined); } catch { /* the text stays on screen to be copied by hand */ } this.note = { ok: true, text: this.t("dp_copied") }; }
   private makeKey(env: DevEnv, proved: boolean): void {
@@ -364,7 +387,7 @@ export class DpView {
       case "leave": this.said(X.setRole(app.id, DP_ME, v, null), "dp_left"); break;
       case "key": if (v === "live") { if (X.plan === "free") this.said({ ok: false, why: "plan" }, ""); else this.prove = "key"; } else this.makeKey("test", false); break;
       case "roll": if (app.keys.find((x) => x.id === v)?.env === "live") this.prove = v; else this.rollKey(v, false); break;
-      case "proved": { const p = this.prove; this.prove = null; if (p === "key") this.makeKey("live", true); else if (p === "signin") this.signinSave(app, true); else if (p) this.rollKey(p, true); break; }
+      case "proved": { const p = this.prove; this.prove = null; if (p === "key") this.makeKey("live", true); else if (p === "signin") this.signinSave(app, true); else if (p === "sisecret") { this.shown = { what: "secret", value: `lks_${devRandom(43)}` }; this.note = { ok: true, text: this.t("dp_si_old") }; } else if (p === "sileave") this.spot(app).leaves = X.now() + ELSEWHERE.limits.leave_days * 86400; else if (p) this.rollKey(p, true); break; }
       case "unprove": this.prove = null; break;
       case "stop": this.said(X.stopKey(app.id, DP_ME, v), "dp_key_stopped"); break;
       case "bad": this.bad = !this.bad; break;
@@ -377,7 +400,14 @@ export class DpView {
       case "batch": { this.skip++; const r = this.files.start(app.id, DP_ME, this.spotOf(app)?.id ?? "", this.f["batchtext"] ?? ""); this.wrong = r.ok ? r.problems : []; if (!r.ok) this.said(r, "ag_ok_done"); else if (r.job) { for (let i = 0; i < 500 && r.job.state === "waiting"; i++) { this.files.run(app.id, DP_ME); if (r.job.state === "waiting") this.skip++; } this.f["batchtext"] = ""; X.deliver(); } break; }
       case "batchcopy": { const j = app.jobs.at(-1); if (j) this.copy(LiveFiles.results(j)); break; }
       case "sisave": this.signinSave(app, false); break;
-      case "sicopy": { const x = this.si.get(app.id); if (x) this.copy(`<a href="${dpEsc(elLink(app.id, x))}">${dpEsc(this.t("dp_si_continue"))}</a>`); break; }
+      case "siproved": { const s = this.spot(app).next ?? this.si.get(app.id); if (s) { this.spot(app).proved = elHosts(s).join(); this.note = { ok: true, text: this.t("of_done") }; } break; }
+      case "siplay": { const s = this.spot(app).next ?? this.si.get(app.id), x = this.spot(app), w = (this.f["si_who"] || "yes") as ElSample; if (s) { x.said = elPractise(app.id, s, w, X.now()); x.later = x.signal ? elLater(app.id, w, X.now()) : null; if (!("error" in x.said)) x.tried = true; } break; }
+      case "silook": { const x = this.spot(app), s = x.next ?? this.si.get(app.id); if (!s) break; this.skip += ELSEWHERE.limits.look_days * 86400; if (s.purpose.split(/\s+/).length < 3 && s.purpose.length < 20) x.no = true; else { this.si.set(app.id, s); x.next = null; x.open = true; } break; }
+      case "siagain": { const x = this.spot(app); x.no = false; x.asked = true; this.note = { ok: true, text: this.t("dp_saved") }; break; }
+      case "sisignal": { const v = (this.f["si_signal"] ?? "").trim(); if (v && elProblem({ redirects: ["https://a.example.com/"], purpose: "a good reason", signOut: v, server: true, company: "", work: "person", stay: false, facts: {} })) this.note = { ok: false, text: this.t("dp_why_url_bad") }; else { this.spot(app).signal = v; this.note = { ok: true, text: this.t("dp_saved") }; } break; }
+      case "sisecret": case "sileave": this.prove = k; break;
+      case "sistay": this.spot(app).leaves = 0; break;
+      case "sicopy": { const x = this.si.get(app.id); if (x) this.copy(this.signinCode(elLink(app.id, x))); break; }
       case "copycode": this.copy(this.code(app)); break;
       case "addhook": { const r = X.addHook(app.id, DP_ME, this.f["hookenv"] === "live" ? "live" : "test", this.f["url"] ?? "", chosen("ev")); if (this.said(r, "dp_hook_made") && r.ok) { this.shown = { what: "secret", value: r.secret }; this.f["url"] = ""; clear("ev"); } break; }
       case "secret": { const r = X.rollSecret(app.id, DP_ME, v); if (this.said(r, "dp_secret_made") && r.ok) this.shown = { what: "secret", value: r.secret }; break; }
@@ -430,3 +460,5 @@ export class DpView {
   }
 }
 const DEVELOPERS_HOST = "api.lynkomni.com";
+/** The three totals with their words; a total from 1 to 4 is null, so nobody is recognised. */
+export const dvFigures = (c?: { started: number; yes: number; no: number }): (readonly [string, number | null])[] => ([["ag_log_started", c?.started ?? 0], ["fb_yes", c?.yes ?? 0], ["fb_no", c?.no ?? 0]] as const).map(([w, n]) => [w, n > 0 && n < ELSEWHERE.limits.small_group ? null : n] as const);

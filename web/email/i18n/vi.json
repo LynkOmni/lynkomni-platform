@@ -83,6 +83,10 @@
   "em_vote_reminder": "Cuộc bỏ phiếu sắp đóng",
   "em_vote_results": "Đã có kết quả bỏ phiếu",
   "em_vote_rules_changed": "Một quy tắc bỏ phiếu đã thay đổi",
-  "em_word": "Từ bí mật của bạn: {word}"
+  "em_word": "Từ bí mật của bạn: {word}",
+  "em_app_leaving": "Một ứng dụng bạn đăng nhập sẽ ngừng dùng LynkOmni",
+  "em_app_unused": "Một ứng dụng bạn không còn dùng sắp kết thúc",
+  "em_elsewhere_asked_too_often": "Một ứng dụng khác liên tục yêu cầu bạn đăng nhập",
+  "em_new_app_sign_in": "Bạn đã đăng nhập vào ứng dụng khác bằng LynkOmni"
  }
 }

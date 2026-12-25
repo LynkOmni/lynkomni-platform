@@ -83,6 +83,10 @@
   "em_vote_reminder": "Avstemningen stenger snart",
   "em_vote_results": "Resultatet av avstemningen er klart",
   "em_vote_rules_changed": "En regel i avstemningen er endret",
-  "em_word": "Ditt hemmelige ord: {word}"
+  "em_word": "Ditt hemmelige ord: {word}",
+  "em_app_leaving": "En app du logger på, slutter å bruke LynkOmni",
+  "em_app_unused": "En app du ikke lenger bruker, avsluttes snart",
+  "em_elsewhere_asked_too_often": "En annen app ber deg stadig om å logge inn",
+  "em_new_app_sign_in": "Du logget inn på en annen app med LynkOmni"
  }
 }
