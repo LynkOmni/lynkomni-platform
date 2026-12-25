@@ -128,6 +128,7 @@ class Screens(unittest.TestCase):
         self.assertGreaterEqual(n, 51)
 
 
+
 class TheBell(unittest.TestCase):
     """The bell, a phone notification and a locked phone use the same levels: a message about real life carries its word."""
     def test_a_message_and_its_alert_word_have_the_same_priority(self):
