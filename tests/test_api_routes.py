@@ -87,6 +87,21 @@ class Answers(Base):
         q = self.p.queue; q.add_manager("m1", "boss"); at = q.add_place("m1", "boss", country="RW", tz="UTC", now=T); q.set_hours("m1", at, "GEN", "boss", 0, 1440, 0, now=T); b = {"place": at, "section": "GEN", "contact": NAMES[1]}
         r = self.ok("queue:tickets.write", "POST", body=b); self.assertEqual((r["state"], r["number"]), ("asked", "")); self.assertEqual(self.ok("queue:tickets.read")["records"], [r]); self.assertNotIn(NAMES[1], json.dumps(r))
         for x, s in ((b, 422), ({**b, "section": "LAB"}, 422), ({**b, "place": "none"}, 404), ({**b, "contact": "me"}, 422)): self.assertEqual(self.ask("queue:tickets.write", "POST", body=x)[0], s, x)
+    def test_translation_is_paid_by_the_character_and_only_under_a_limit(self):
+        from services.translation import SandboxTranslator; b = {"to": "fr", "texts": ["Your order is ready."] * 100}; s, x = self.ask("translation:texts.write", "POST", body=b); self.assertEqual((s, x["error"]["code"]), (503, "coming_soon")); self.p.translator = SandboxTranslator()
+        self.assertEqual(self.ask("translation:texts.write", "POST", body=b)[1]["error"]["code"], "cap_reached", "no limit set: nothing with a price is used"); self.d.set_cap("dev", 1)
+        r = self.ok("translation:texts.write", "POST", body=b); self.assertEqual((r["characters"], len(r["texts"]), r["texts"][0]["translated"]), (2_000, 100, True))                  # 100 x 20 characters
+        self.assertEqual(self.d.usage("dev", "2027-01")["priced"], {"translated_characters": {"used": 2_000, "above_plan": 2_000, "cents": 1}})                        # 2,000 x 500 / 1,000,000 = 1 cent
+        self.assertEqual(self.ask("translation:texts.write", "POST", body=b)[1]["error"]["code"], "cap_reached"); self.assertEqual(self.d.usage("dev", "2027-01")["extra_cents"], 1)                                                     # 4,000 would be 2 cents, above the limit of 1
+        self.assertEqual(D.price_of(2_999, 500, 1_000_000), 1); self.assertEqual(D.price_of(3_000, 500, 1_000_000), 2); self.assertEqual(D.price_of(1_000_000, 500, 1_000_000, 2000), 400)      # 1.4995, 1.5 half up, and 20% off
+        self.p.translator = type("Unsure", (SandboxTranslator,), {"translate": lambda s, t, a, b: ["" for _ in t], "plain_tokens": True})(); self.d.set_cap("dev", 100); r = self.ok("translation:texts.write", "POST", body={"to": "sw", "texts": ["Pay 500 now"]}); self.assertEqual((r["characters"], r["texts"][0]["text"], r["texts"][0]["translated"]), (0, "Pay 500 now", False), "what is not translated is not charged")
+    def test_assistant_questions_first_use_the_plan(self):
+        self.p.billing.set_plan("m1", "lynkassist", "free"); self.ok("invoicing:invoices.write", "POST", body={"customer": "c1", "lines": [{"quantity_thousandths": 1000, "unit_minor": 700}]})
+        from core.api_fields import ASKED_PARTS; from services.assist_connect import KINDS; self.assertEqual({k: tuple(x[0] for x in v) for k, v in ASKED_PARTS.items()}, KINDS)
+        r = self.ok("assistant:assist.ask", "POST", body={"question": "owed"}); self.assertEqual({x["part"]: (x["count"], x["total_minor"], x["source"]) for x in r["parts"]}["owed"], (1, 826, "lynkinv"))                    # 700 and 18% tax
+        for _ in range(9): self.ok("assistant:assist.ask", "POST", body={"question": "week"})
+        self.assertEqual(self.ask("assistant:assist.ask", "POST", body={"question": "week"})[1]["error"]["code"], "cap_reached", "the plan holds ten"); self.d.set_cap("dev", 5); [self.ok("assistant:assist.ask", "POST", body={"question": "week"}) for _ in range(5)]
+        self.assertEqual(self.d.usage("dev", "2027-01")["priced"]["assistant_questions"], {"used": 15, "above_plan": 5, "cents": 1})                                       # 5 x 200 / 1,000 = 1 cent
     def test_products_from_another_channel_wait_for_a_till(self):
         P = {"name": "Honey", "price_minor": 2500, "barcode": "4006381333931"}; r = self.ok("pos:catalog.write", "POST", body=P); i = r["id"]; self.assertEqual((r["waiting"], r["unit"], r["tracks_stock"], r["currency"]), (True, "piece", True, "RWF")); self.assertEqual(self.ask("pos:catalog.write", "POST", body=P)[0], 422, "one barcode, one product")
         self.assertEqual(self.ok("pos:catalog.write", "PATCH", f"/{i}", {"price_minor": 2600})["price_minor"], 2600); e = self.p.outside_goods.for_till("m1"); self.assertEqual([(t, x.get("price"), x.get("base_version"), x.get("changes")) for t, x in e], [("ProductCreated", 2500, None, None), ("ProductUpdated", None, 1, {"price": 2600})])
@@ -116,6 +131,11 @@ class Answers(Base):
 
 class Full(Base):
     biz = "0190a000-0000-7000-8000-0000000000a1"
+    def test_payments_and_a_survey_from_outside(self):
+        a = lambda t, x: self.p.c.store.append(self.biz, "till", t, x); a("PaymentRecorded", {"payment_id": "y1", "sale_id": "s1", "method": "card", "amount": 900, "status": "pending_confirmation", "currency": "RWF"}); self.assertEqual(self.ok("payments:payments.read")["records"][0]["state"], "pending_confirmation")
+        a("PaymentStatusChanged", {"payment_id": "y1", "from_status": "pending_confirmation", "to_status": "confirmed", "source": "provider_callback"}); self.assertEqual(self.ok("payments:payments.read", tail="/y1")["state"], "confirmed"); self.assertEqual(self.ok("payments:payments.read", tail="?state=failed")["records"], [])
+        b = {"contact": NAMES[1]}; self.assertEqual(self.ask("survey:surveys.write", "POST", body=b)[0], 422); s = self.p.survey; s.add_role(self.biz, "boss", "owner"); i = s.create(self.biz, "boss", "satisfaction", [{"id": "visit", "type": "rating", "text": "How was it?"}], rule="invited", after="api"); s.set_state(self.biz, i, "boss", "open")
+        r = self.ok("survey:surveys.write", "POST", body=b); self.assertEqual(r["survey"], i); one = lambda: s.answer(i, "smartphone", [{"q": "visit", "number": 5}], seconds=30, invite_code=r["code"]); self.assertNotEqual(one().get("state"), "refused"); self.assertEqual(one()["state"], "refused", "the code works once")
     def test_a_shop_from_outside(self):
         i, o = self.shop(); x = self.ok("storefront:listings.read", tail=f"/{i}"); self.assertEqual((x["price_minor"], x["on_hand_thousandths"], x["ways"]), (30000, 7000, ["pickup", "delivery"]))                    # 9 less the 2 sold
         r = self.ok("storefront:orders.read")["records"][0]; self.assertEqual((r["total_minor"], r["state"], r["lines"][0]["quantity_thousandths"]), (61500, "received", 2000)); self.assertNotIn('"b1"', json.dumps(r))
@@ -150,6 +170,7 @@ class Shape(Base):
         t.p.contact.of(t.biz).add_agent("ama", "Ama"); t.ok("chat:conversations.write", "POST", body=F["samples"]["chat:conversations.write"]); t.ok("ops:records.write", "POST", body={**F["samples"]["ops:records.write"], "app": t.own_app()})
         t.p.map_cloud.know("st1", "street", now=1_800_000_000); t.p.map_cloud.say_name("st1", "en", "Old Road", "official", "council", now=1_800_000_000)
         t.everything()
+        t.p.c.store.append(t.biz, "till", "PaymentRecorded", {"payment_id": "y1", "sale_id": "s1", "method": "cash", "amount": 10, "status": "cash_received", "currency": "RWF"})
         for scope, want in F["gives"].items():
             l = t.ok(scope)["records"]; t.assertTrue(l, scope)
             for r in l:

@@ -175,6 +175,7 @@ class Platform(_Base):
         from services.developers import Developers, register as register_dev_11
         from services.docs import Docs, register as register_docs
         s.docs = Docs(s.c)                                    # LynkDoc: the open door for AI tools and the answers about the APIs (section 11)
+        s.translator = None                                   # the translation engine of texts people type; set where its server runs (ledger later item translation_server)
         s.developers = Developers(s)                          # LynkDev: the one front door of every API (blueprint 50 and 92; section 11)
         register_dev_11(s.flow, s); register_docs(s.flow, s)
         from services.api_routes import register as register_apis

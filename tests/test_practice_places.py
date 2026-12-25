@@ -114,6 +114,7 @@ class Places(unittest.TestCase):
         from tests.test_api_routes import Base
         real = Base("setUp"); real.setUp(); real.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values('m1','RW','RWF')"); real.p.business.take_username("m1", "cornershop", now=T); d = real.d; place = d.places.make(real.app, "dev", "Same", "shop", now=T); key = d.new_key(real.app, "dev", "test", now=T, place=place)["key"]; n = 0; compared = 0
         real.p.queue.add_manager("m1", "boss"); line = real.p.queue.add_place("m1", "boss", country="RW", tz="UTC", now=T); real.p.queue.set_hours("m1", line, "GEN", "boss", 0, 1440, 0, now=T)
+        from services.translation import SandboxTranslator; real.p.translator = SandboxTranslator(); d.set_cap("dev", 100_000); [real.p.billing.set_plan("m1", x, "max") for x in ("lynkassist", "lynksurvey")]; real.p.survey.ask_after = lambda m, service, contact_ref=None: {"survey_id": "s", "code": "c"}
         rice = "01a00000-0000-7000-8000-000000000001"; [real.p.c.store.append("m1", "till", t_, x) for t_, x in (("ProductCreated", {"product_id": rice, "name": "Rice", "unit": "kg", "price": 900, "track_stock": True, "currency": "RWF"}), ("StockReceived", {"stock_receipt_id": "r", "lines": [{"product_id": rice, "quantity_milli": 40_000}]}))]
         staff = real.p.hr.add("m1", "boss", "permanent", "2026-01-01", "x"); real.p.hr.set_entitlement("m1", staff, "annual", 10); bill = real.ok("invoicing:invoices.write", "POST", body=F.F["samples"]["invoicing:invoices.write"])["id"]; pr = real.ok("projects:projects.write", "POST", body={"name": "x"})["id"]
         mine = {"sample-7": bill, "sample-8": pr, "sample-9": staff, "sample-10": real.ok("chat:conversations.write", "POST", body={"channel": "chat", "customer": "c", "text": "Hello"})["id"], "sample-11": real.own_app(), "sample-12": line, "sample-1": rice}; real.p.contact.of("m1").add_agent(staff, "x"); swap = lambda b: {k: swap(v) for k, v in b.items()} if isinstance(b, dict) else [swap(v) for v in b] if isinstance(b, list) else mine.get(b, b) if isinstance(b, str) else b
@@ -125,7 +126,7 @@ class Places(unittest.TestCase):
                 self.assertEqual(a["status"], p["status"], (scope, b, a["body"], p["body"]))
                 if a["status"] == 200: self.assertEqual(kind(a["body"]), kind(p["body"]), scope)
                 else: self.assertEqual((a["body"]["error"]["code"], a["body"]["error"].get("fields")), (p["body"]["error"]["code"], p["body"]["error"].get("fields")), (scope, b))
-        self.assertEqual(compared, 250)
+        self.assertEqual(compared, 280)
         for at, scope in enumerate(F.F["gives"]):
             r = d.call(key, scope, "", "GET", f"/v1/{scope.replace(':', '/').rsplit('.', 1)[0]}", now=T + 500 + at)["body"]["records"] if scope.split(":")[1] in real.d._app(real.app)["scopes"] or scope in real.scopes else []
             for x in r: self.assertEqual(set(x), set(F.F["gives"][scope]), scope)

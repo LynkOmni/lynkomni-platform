@@ -9,10 +9,11 @@ import datetime as dt, json, secrets, time, uuid
 from urllib.parse import parse_qs, parse_qsl, unquote, urlencode, urlsplit
 from core import developers as D
 from core.secrethash import lookup_digest
-from services.billing import API_OWN_ACCOUNT
+from services.billing import API_BUSINESS_DISCOUNT_BPS, API_OWN_ACCOUNT, API_PRICES
 from services.control import COMPANY
 
 DAY = 86400
+UNITS = {"translated_characters": (API_PRICES["translation_per_million_chars_cents"], 1_000_000), "assistant_questions": (API_PRICES["lynkassist_requests_per_1000_cents"], 1000)}      # sold by the amount: cents for how many
 def _now(n): return time.time() if n is None else n
 def _day(t): return time.strftime("%Y-%m-%d", time.gmtime(t))
 API_FIELDS = D._read("api-fields.v1.json")
@@ -43,6 +44,7 @@ class Developers:
         s.places = PracticePlaces(s)
         from services.agent_door import AgentDoor
         s.db.executescript("""
+        create table if not exists dv_units(owner text, business text, month text, kind text, n integer, included integer, primary key(owner, business, month, kind));
         create table if not exists dv_apps(app text primary key, owner text, name text, scopes text, state text, version text, own text, at real);
         create table if not exists dv_team(app text, person text, role text, primary key(app, person));
         create table if not exists dv_keys(key_id text primary key, app text, env text, digest text unique, name text, scopes text, networks text, at real, ends real, stopped real, last_used real, place text);
@@ -231,11 +233,27 @@ class Developers:
     def extra_cents(s, person, month, more=0, day=None):
         """This month's price of the calls above each day's allowance ($0.0005 each, services/improvements.py Meter)."""
         limit = s.p.billing.entitlement(person, "lynkdev").get("api_calls_per_day")
-        if limit is None: return 0
+        if limit is None: return s.unit_cents(person, month)
         days = dict(s.db.execute("select day,n from dv_day where owner=? and day like ?", (person, month + "%")).fetchall())
         if more: days[day] = days.get(day, 0) + more
         from services.improvements import Meter
-        return D.cost_cents(sum(max(0, n - limit) for n in days.values()), 0, int(Meter.OVER_USD * 100000))
+        return D.cost_cents(sum(max(0, n - limit) for n in days.values()), 0, int(Meter.OVER_USD * 100000)) + s.unit_cents(person, month)
+    def unit_cents(s, person, month, kind=None, more=0):
+        """This month's price of what is sold by its amount (services/billing.py API_PRICES), only above what each business's plan holds."""
+        use = {}
+        for k, n, inc in s.db.execute("select kind,n,included from dv_units where owner=? and month=?", (person, month)).fetchall(): use[k] = use.get(k, 0) + (0 if inc is None else max(0, n - inc))
+        if kind: use[kind] = use.get(kind, 0) + more
+        return sum(D.price_of(n, *UNITS[k], s._off(person)) for k, n in use.items())
+    def _off(s, person): return API_BUSINESS_DISCOUNT_BPS if s.p.billing.tier(person, "lynkdev") == "business" else 0
+    def spend(s, business, kind, n, included=0, only_ask=False):
+        """What the call now being answered uses of something with a price. Above the plan it is used only under the spending limit its payer set, and
+        nothing is ever charged without one; practice places never come here."""
+        who, t = s._payer; month = _day(t)[:7]; had = s.db.execute("select n from dv_units where owner=? and business=? and month=? and kind=?", (who, business, month, kind)).fetchone(); had = had[0] if had else 0
+        over = 0 if included is None else max(0, had + n - included) - max(0, had - included)
+        if over:
+            cap = (s.db.execute("select cap_cents from dv_limits where owner=?", (who,)).fetchone() or (None,))[0]
+            if not cap or s.extra_cents(who, month) - s.unit_cents(who, month) + s.unit_cents(who, month, kind, over) > cap: raise D.ApiError("cap_reached")
+        if not only_ask: s.db.execute("insert into dv_units values(?,?,?,?,?,?) on conflict(owner,business,month,kind) do update set n=n+excluded.n, included=excluded.included", (who, business, month, kind, n, included))
     def _speed(s, a, key_id, env, t):
         most = D.REG["rates"]["per_second"]["test" if env == "test" else "business" if a["own"] else s._tier(a)]
         r = s.db.execute("select at,n from dv_second where key_id=?", (key_id,)).fetchone(); sec = int(t)
@@ -330,7 +348,7 @@ class Developers:
         try:
             if r[7]: st, out = 200, s.places.answer(r[7], a, scope, method, path, body, kid, t, seen)
             elif env == "test": st, out = 200, {"test": True, "api": scope.split(":")[0], "path": path}
-            else: st, out = 200, s.routes[scope](business, method, path, body)
+            else: s._payer = (a["own"] or a["owner"], t); st, out = 200, s.routes[scope](business, method, path, body)
         except D.ApiError:
             if rep: s.db.execute("delete from dv_repeat where app=? and env=? and k=?", (a["app"], slot, rep))
             raise
@@ -391,7 +409,8 @@ class Developers:
                 "requests": [dict(zip(("request_id", "method", "scope", "status", "at"), r)) for r in asked], "notices": [dict(zip(("send", "type", "sequence", "state", "tries"), r)) for r in told]}
     def usage(s, person, month):
         limit = s.p.billing.entitlement(person, "lynkdev").get("api_calls_per_day")
-        return {"days": dict(s.db.execute("select day,n from dv_day where owner=? and day like ? order by day", (person, month + "%")).fetchall()), "per_day": limit, "extra_cents": s.extra_cents(person, month)}
+        return {"days": dict(s.db.execute("select day,n from dv_day where owner=? and day like ? order by day", (person, month + "%")).fetchall()), "per_day": limit, "extra_cents": s.extra_cents(person, month),
+                "priced": {k: {"used": n, "above_plan": o, "cents": D.price_of(o, *UNITS[k], s._off(person))} for k, n, o in s.db.execute("select kind,sum(n),sum(case when included is null or n<=included then 0 else n-included end) from dv_units where owner=? and month=? group by kind order by kind", (person, month)).fetchall()}}
 
     # ---- webhooks
     def add_endpoint(s, app, by, env, url, events, now=None):

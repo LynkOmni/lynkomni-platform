@@ -7,7 +7,7 @@ import { LiveStudio, stProblems, stShaped, type StVal } from "./studiolive.js";
 import type { DevFields, DevPlace, DevRecord } from "./devplaces.js";
 
 type Dict = Record<string, Record<string, string>>;
-const RFX = DEVELOPERS.fields as unknown as { gives: Dict; takes: Dict; changes: Dict; answers: Dict; inside: Dict; choices: Record<string, readonly string[]>; moves: Record<string, readonly string[]>; samples: Record<string, DevFields>; open_leave: readonly string[]; added_taxes: readonly string[]; ways_of: Record<string, readonly string[]>; queue_says: Record<string, string>; order_answer_s: number; order_lines: number; map_says: Record<string, string>; seal_says: Record<string, string>; chat: { targets: Record<string, number>; at_risk_bp: number; says: Record<string, string> }; pass_says: Record<string, string>; pass_ends: readonly string[]; currency: string; allowed: Record<string, string | null>; blocked: readonly string[] };
+const RFX = DEVELOPERS.fields as unknown as { gives: Dict; takes: Dict; changes: Dict; answers: Dict; inside: Dict; choices: Record<string, readonly string[]>; moves: Record<string, readonly string[]>; samples: Record<string, DevFields>; open_leave: readonly string[]; added_taxes: readonly string[]; ways_of: Record<string, readonly string[]>; queue_says: Record<string, string>; languages: readonly string[]; asked_parts: Record<string, readonly (readonly [string, string, boolean])[]>; order_answer_s: number; order_lines: number; map_says: Record<string, string>; seal_says: Record<string, string>; chat: { targets: Record<string, number>; at_risk_bp: number; says: Record<string, string> }; pass_says: Record<string, string>; pass_ends: readonly string[]; currency: string; allowed: Record<string, string | null>; blocked: readonly string[] };
 const RFX_DAY = 86400, rfxObj = (v: unknown): v is DevFields => !!v && typeof v === "object" && !Array.isArray(v), rfxWhole = (v: unknown): v is number => Number.isSafeInteger(v), rfxOwn = <T>(d: Record<string, T>, k: string): T | undefined => (Object.hasOwn(d, k) ? d[k] : undefined);
 const rfxDay = (v: unknown): boolean => typeof v === "string" && /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(Date.parse(v)).toISOString().slice(0, 10) === v;
 const RFX_IS: Record<string, (v: unknown) => boolean> = { text: (v) => typeof v === "string", day: rfxDay, whole: rfxWhole, money: rfxWhole, yesno: (v) => typeof v === "boolean", list: Array.isArray, object: rfxObj }, RFX_A: Record<string, string> = { text: "text", day: "a day such as 2027-01-31", whole: "a whole number", money: "a whole number", yesno: "true or false", list: "a list", object: "an object" };
@@ -113,6 +113,7 @@ function rfxMap(scope: string, body: DevFields, was: DevRecord | undefined): str
   const pts = f["points"] as RfxCorner[], cur = f["currency"], minor = f["price_minor"], priced = rfxWhole(minor) && minor >= 0 && typeof cur === "string" && /^[A-Z]{3}$/.test(cur);
   return !name ? "name" : pts.length < 3 || pts.length > 200 || rfxCrosses(pts) ? "points" : (f["kind"] === "delivery") !== priced || (!priced && ((minor ?? null) !== null || (cur ?? null) !== null)) ? "price" : null;
 }
+const rfxChars = (l: readonly string[]): number => l.reduce((a, x) => a + [...x].length, 0);
 /** What a real service would refuse although every field is right, in its own words. */
 export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: string | null): { status: 404 | 422; why: string } | null {
   const find = (kind: string, i: unknown): DevRecord | undefined => p.records.find((x) => x.kind === kind && x.id === i), no = (status: 404 | 422, why: string): { status: 404 | 422; why: string } => ({ status, why });
@@ -134,6 +135,11 @@ export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: stri
     const now = Math.max(...p.records.map((x) => x.at)), sum = (kind: string, live: (x: DevRecord) => boolean): number => p.records.filter((x) => x.kind === kind && x.fields["product"] === of && live(x)).reduce((a, x) => a + rfxInt(x.fields["quantity_thousandths"]), 0), free = sum("stock.stock", () => true) - sum("stock.holds", (x) => rfxHold(x, now).state === "held");
     if (free < q) return no(422, `not enough is free: ${Math.max(0, free)} thousandths`);
   }
+  if (scope === "translation:texts.write") {
+    const from = (body["from"] as string) || "en", to = body["to"] as string, l = body["texts"] as unknown[]; if (!RFX.languages.includes(to) || !RFX.languages.includes(from)) return no(422, "from and to are LynkOmni's languages, such as en or fr"); if (from === to) return no(422, "from and to are two different languages");
+    if (l.length < 1 || l.length > 100 || !l.every((x) => typeof x === "string" && x.trim()) || rfxChars(l as string[]) > 20_000) return no(422, "1 to 100 texts, 20,000 characters together");
+  }
+  if (scope === "survey:surveys.write") { const c = body["contact"] as string; if (!c.includes("@") && c.replace(/[^0-9]/g, "").length < 6) return no(422, "a survey goes to an email address or a phone number"); }
   if (scope === "queue:tickets.write") {
     const at = find("queue.places", body["place"]); if (!at) return no(404, "there is no such place"); if (!((at.fields["sections"] ?? []) as unknown[]).includes(body["section"])) return no(422, RFX.queue_says["section"]!);
     if (p.records.some((x) => x.kind === "queue.tickets" && ["place", "section", "contact"].every((k) => x.fields[k] === body[k]))) return no(422, RFX.queue_says["one_waiting_ticket_per_phone"]!); const c = body["contact"] as string; if (!c.includes("@") && c.replace(/[^0-9]/g, "").length < 6) return no(422, RFX.queue_says["contact"]!);
@@ -167,6 +173,9 @@ export function devKept(scope: string, body: DevFields, was?: DevRecord): DevFie
 /** What a request that made or changed something gets back. */
 export function devReply(p: DevPlace, scope: string, r: DevRecord, now: number): DevFields | null {
   const want = rfxOwn(RFX.answers, scope), x = devLike(p, r, now); if (!want) return x; if (scope === "projects:projects.write") { const first = r.history.length === 1; return { ...x, added: first ? null : [...String(r.fields["calendar"]).matchAll(/BEGIN:V(?:TODO|EVENT)/g)].length, already: first ? null : 0, unused: first ? null : 0 }; }
+  if (scope === "translation:texts.write") { const f = r.fields, l = f["texts"] as string[], to = f["to"] as string; return { from: f["from"] || "en", to, texts: l.map((y) => ({ text: `[${to}] ${y}`, translated: true, why: null })), characters: rfxChars(l) }; }
+  if (scope === "assistant:assist.ask") return { question: r.fields["question"], parts: RFX.asked_parts[r.fields["question"] as string]!.map(([part, source, money]) => ({ part, count: 0, ...(money ? { total_minor: 0 } : {}), source })), left_out: [], label: "from the records" };
+  if (scope === "survey:surveys.write") return { survey: "practice", code: `PRACTICE-${r.id}` };
   if (scope === "check:codes.write") return { ...x, code: r.history.length === 1 ? `PRACTICE-${r.id}` : null }; if (scope === "checkout:paylinks.write") return r.history.length === 1 ? { ...x, url: `https://pay.lynkomni.com/link#practice-${r.id}` } : x;
   if (scope === "chat:messages.write") return { id: r.id, conversation: r.fields["conversation"], answered: rfxTold(p, r.fields["conversation"])[0]?.id === r.id ? 1 : 0, hidden: [] };
   const have: DevFields = { ...r.fields, id: r.id, state: "awaiting_approval" }; if (scope === "invoicing:credit_notes.write") have["owed_minor"] = devLike(p, p.records.find((y) => y.id === r.fields["invoice"])!, r.at)!["owed_minor"];

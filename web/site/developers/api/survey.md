@@ -19,7 +19,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/survey/surveys | survey:surveys.read |
 | GET /v1/survey/surveys/{record} | survey:surveys.read |
 | POST /v1/survey/surveys | survey:surveys.write |
-| PATCH /v1/survey/surveys/{record} | survey:surveys.write |
 | GET /v1/survey/answers | survey:answers.read |
 | GET /v1/survey/answers/{record} | survey:answers.read |
 | GET /v1/survey/results | survey:results.read |
@@ -30,6 +29,14 @@ curl "https://api.lynkomni.com/v1/survey/surveys" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+```
+curl -X POST "https://api.lynkomni.com/v1/survey/surveys" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"contact":"person@example.com"}'
+```
+
 ## survey:surveys.read
 
 | Field | Type | Optional |
@@ -37,6 +44,12 @@ curl "https://api.lynkomni.com/v1/survey/surveys" \
 | id | text | No |
 | kind | text | No |
 | state | text | No |
+
+## survey:surveys.write
+
+| Field | Type | Optional |
+|---|---|---|
+| contact | text | No |
 
 ## survey:answers.read
 

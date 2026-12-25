@@ -382,6 +382,7 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | analytics:exports.read:format |
 | analytics:exports.read:id |
 | analytics:exports.read:next_days |
+| assistant:assist.ask:question |
 | attendance:checkins.read:id |
 | attendance:checkins.read:in_at |
 | attendance:checkins.read:minutes |
@@ -457,6 +458,14 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | ops:records.write:app |
 | ops:records.write:fields |
 | ops:records.write:table |
+| payments:payments.read:amount_minor |
+| payments:payments.read:changed_at |
+| payments:payments.read:currency |
+| payments:payments.read:id |
+| payments:payments.read:made_at |
+| payments:payments.read:method |
+| payments:payments.read:sale |
+| payments:payments.read:state |
 | pos:catalog.read:waiting |
 | pos:catalog.write:barcode |
 | pos:catalog.write:name |
@@ -589,6 +598,10 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | survey:surveys.read:id |
 | survey:surveys.read:kind |
 | survey:surveys.read:state |
+| survey:surveys.write:contact |
+| translation:texts.write:from |
+| translation:texts.write:texts |
+| translation:texts.write:to |
 | voting:votes.read:id |
 | voting:votes.read:kind |
 | voting:votes.read:state |
@@ -1463,6 +1476,19 @@ curl "https://api.lynkomni.com/v1/payments/payments" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## payments:payments.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| sale | text | Yes |
+| method | text | No |
+| amount_minor | money | No |
+| currency | text | No |
+| state | text | No |
+| made_at | time | No |
+| changed_at | time | No |
+
 ## What your server can hear about
 
 | Notice | Record |
@@ -1576,7 +1602,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | Request | Permission |
 |---|---|
 | POST /v1/assistant/assist | assistant:assist.ask |
-| PATCH /v1/assistant/assist/{record} | assistant:assist.ask |
 | POST /v1/assistant/assist | assistant:assist.draft |
 | PATCH /v1/assistant/assist/{record} | assistant:assist.draft |
 
@@ -1585,8 +1610,14 @@ curl -X POST "https://api.lynkomni.com/v1/assistant/assist" \
   -H "Authorization: Bearer $LYNKOMNI_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
-  -d '{"note":"Sample"}'
+  -d '{"question":"week"}'
 ```
+
+## assistant:assist.ask
+
+| Field | Type | Optional |
+|---|---|---|
+| question | text | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -2446,11 +2477,33 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 # Translation
 
-This API does not answer yet. Its permissions are shown so you can plan.
+This API answers in practice today. Real businesses follow when the APIs open.
 
 | Permission | What it does |
 |---|---|
-| translation:translate | Makes changes |
+| translation:texts.write | Makes changes |
+
+## What you can ask
+
+| Request | Permission |
+|---|---|
+| POST /v1/translation/texts | translation:texts.write |
+
+```
+curl -X POST "https://api.lynkomni.com/v1/translation/texts" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"to":"fr","texts":["Your order is ready."]}'
+```
+
+## translation:texts.write
+
+| Field | Type | Optional |
+|---|---|---|
+| to | text | No |
+| from | text | Yes |
+| texts | list | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -2815,7 +2868,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/survey/surveys | survey:surveys.read |
 | GET /v1/survey/surveys/{record} | survey:surveys.read |
 | POST /v1/survey/surveys | survey:surveys.write |
-| PATCH /v1/survey/surveys/{record} | survey:surveys.write |
 | GET /v1/survey/answers | survey:answers.read |
 | GET /v1/survey/answers/{record} | survey:answers.read |
 | GET /v1/survey/results | survey:results.read |
@@ -2826,6 +2878,14 @@ curl "https://api.lynkomni.com/v1/survey/surveys" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+```
+curl -X POST "https://api.lynkomni.com/v1/survey/surveys" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"contact":"person@example.com"}'
+```
+
 ## survey:surveys.read
 
 | Field | Type | Optional |
@@ -2833,6 +2893,12 @@ curl "https://api.lynkomni.com/v1/survey/surveys" \
 | id | text | No |
 | kind | text | No |
 | state | text | No |
+
+## survey:surveys.write
+
+| Field | Type | Optional |
+|---|---|---|
+| contact | text | No |
 
 ## survey:answers.read
 

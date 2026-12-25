@@ -1,7 +1,7 @@
 """What each permission takes and gives (catalog/api-fields.v1.json; LynkAPI, build section 11): one check for every request, real or practice, and
 the same answer from a practice place as from a real business. Pure rules, the same as ts/src/devfields.ts (shared cases:
 contract/vectors/developers.v1.json fields). Whole numbers only. A field or value is refused by name, and every wrong one is named at once."""
-import base64, datetime as dt, hashlib, re
+import base64, datetime as dt, hashlib, json, os, re
 from core import developers as D, files as FL, map_rules as MR, market as MK, studio as ST, tracking_pass as TP
 from core.books import ADDED_TAXES, round_div
 from core.money import FALLBACK_CURRENCY
@@ -134,9 +134,15 @@ def product_says(f):
     return "a product has a name of 1 to 120 characters" if not str(f["name"]).strip() or len(f["name"]) > 120 else "a price is nothing or more" if not 0 <= f["price"] <= 10**15 else "a barcode has 4 to 32 letters, digits and dashes" if not code("barcode", 32, 4) else "a sku has 1 to 32 letters, digits, dashes, dots and underscores" if not code("sku", 32, 1, "._") else None
 def _held(place, product, now): return sum(x["fields"]["quantity_thousandths"] for x in place["records"] if x["kind"] == "stock.holds" and x["fields"]["product"] == product and _hold(place, x, now)["state"] == "held")
 ORDER_WAYS = CHOICES["pos:orders.write way"]
+ASKED_PARTS = {"week": [["sales", "lynkpos", True], ["payments", "lynkinv", False], ["owed", "lynkinv", True], ["bills", "lynkacc", False]], "owed": [["owed", "lynkinv", True], ["overdue", "lynkinv", True]], "due_soon": [["due_today", "lynkinv", False], ["bills", "lynkacc", False], ["drafts", "lynkflow", False]]}      # the parts of services/assist_connect.py KINDS
+def reachable(c): return "@" in c or sum(x.isdigit() for x in c) >= 6
 def order_says(channel, ref, lines):
     """Why an order from another channel cannot be taken, or None. For real and practice alike."""
     return "a channel and an order number have 1 to 60 characters" if not all(x.strip() and len(x) <= 60 for x in (channel, ref)) else f"an order has 1 to {MK.ORDERS['most_lines']} lines" if not 0 < len(lines) <= MK.ORDERS["most_lines"] else "each line has a quantity above nothing and a price of nothing or more" if any(l["quantity_thousandths"] <= 0 or l["unit_minor"] < 0 for l in lines) else None
+LANGUAGES = sorted(json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "design", "fonts", "scripts.v1.json"), encoding="utf-8"))["languages"])
+def texts_say(b):
+    """Why these texts cannot be translated, or None: LynkOmni's own languages, at most 100 texts and 20,000 characters at once."""
+    return "from and to are LynkOmni's languages, such as en or fr" if b["to"] not in LANGUAGES or (b.get("from") or "en") not in LANGUAGES else "from and to are two different languages" if b["to"] == (b.get("from") or "en") else "1 to 100 texts, 20,000 characters together" if not 0 < len(b["texts"]) <= 100 or not all(isinstance(x, str) and x.strip() for x in b["texts"]) or sum(map(len, b["texts"])) > 20_000 else None
 def choices_say(l): return None if all(isinstance(x, str) and x.strip() for x in l) and len(set(l)) == len(l) and len(l) >= 2 else "at least two different choices"
 def refused(place, scope, body, id_=None):
     """What a real service would refuse although every field is right, in its own words, or None: (404 or 422, why)."""
@@ -172,6 +178,8 @@ def refused(place, scope, body, id_=None):
         why = "section" if body["section"] not in at["fields"].get("sections", []) else "one_waiting_ticket_per_phone" if any(x["kind"] == "queue.tickets" and same(x["fields"]) for x in place["records"]) else None
         if not why and "@" not in body["contact"] and sum(c.isdigit() for c in body["contact"]) < 6: why = "contact"
         if why: return 422, QUEUE_SAYS[why]
+    if scope == "translation:texts.write" and texts_say(body): return 422, texts_say(body)
+    if scope == "survey:surveys.write" and not reachable(body["contact"]): return 422, "a survey goes to an email address or a phone number"
     if scope == "voting:votes.write" and choices_say(body["choices"]): return 422, choices_say(body["choices"])
     if scope == "documents:documents.write" and id_:
         was = r("documents.documents", id_)["fields"].get("state")
@@ -241,6 +249,9 @@ def answer(place, scope, r, now):
     if scope == "checkout:paylinks.write": x = shown(place, r, now); return {**x, "url": f"https://pay.lynkomni.com/link#practice-{r['id']}"} if len(r["history"]) == 1 else x
     if scope == "projects:projects.write":
         one = len(r["history"]) == 1; return {**shown(place, r, now), "added": None if one else len(re.findall(r"BEGIN:V(?:TODO|EVENT)", r["fields"]["calendar"])), "already": None if one else 0, "unused": None if one else 0}
+    if scope == "translation:texts.write": f = r["fields"]; return {"from": f.get("from") or "en", "to": f["to"], "texts": [{"text": f"[{f['to']}] {x}", "translated": True, "why": None} for x in f["texts"]], "characters": sum(map(len, f["texts"]))}
+    if scope == "assistant:assist.ask": return {"question": r["fields"]["question"], "parts": [{"part": k, "count": 0, **({"total_minor": 0} if money else {}), "source": src} for k, src, money in ASKED_PARTS[r["fields"]["question"]]], "left_out": [], "label": "from the records"}
+    if scope == "survey:surveys.write": return {"survey": "practice", "code": f"PRACTICE-{r['id']}"}
     if scope == "check:codes.write": return {**shown(place, r, now), "code": f"PRACTICE-{r['id']}" if len(r["history"]) == 1 else None}
     if scope == "chat:messages.write":
         mine = [x for x in place["records"] if x["kind"] == "chat.messages" and x["fields"].get("conversation") == r["fields"]["conversation"] and x["fields"].get("kind") != "note"]; return {"id": r["id"], "conversation": r["fields"]["conversation"], "answered": int(bool(mine) and mine[0]["id"] == r["id"]), "hidden": []}

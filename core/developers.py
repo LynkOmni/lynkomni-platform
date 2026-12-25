@@ -139,6 +139,10 @@ def clean(value):
     return value
 
 
+def price_of(units, cents, per, discount_bps=0):
+    """The price of an amount sold at so many cents for so many, worked exactly and rounded once, half up."""
+    top = units * cents * (10000 - discount_bps); den = per * 10000
+    return (2 * top + den) // (2 * den)
 def cost_cents(units, included, cents_per_1000, discount_bps=0):
     """A month's price for one kind of use: only what is above the included part, worked exactly and rounded once, half up."""
     top = max(0, units - included) * cents_per_1000 * (10000 - discount_bps); den = 1000 * 10000

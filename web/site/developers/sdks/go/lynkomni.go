@@ -52,50 +52,51 @@ var says = map[string][2]string{
 
 // Apis are LynkOmni's APIs.
 type Apis struct {
-	Pos        PosAPI
-	Accounting AccountingAPI
-	Invoicing  InvoicingAPI
-	Crm        CrmAPI
-	Stock      StockAPI
-	Rewards    RewardsAPI
-	Analytics  AnalyticsAPI
-	Growth     GrowthAPI
-	Chat       ChatAPI
-	Payments   PaymentsAPI
-	Recovery   RecoveryAPI
-	Checkout   CheckoutAPI
-	Assistant  AssistantAPI
-	Cards      CardsAPI
-	Developer  DeveloperAPI
-	Bookings   BookingsAPI
-	Essentials EssentialsAPI
-	MotionLand MotionLandAPI
-	MotionSea  MotionSeaAPI
-	MotionAir  MotionAirAPI
-	Map        MapAPI
-	Trace      TraceAPI
-	Guard      GuardAPI
-	Sentry     SentryAPI
-	Cctv       CctvAPI
-	Gate       GateAPI
-	Ops        OpsAPI
-	Storefront StorefrontAPI
-	Identity   IdentityAPI
-	Usernames  UsernamesAPI
-	Documents  DocumentsAPI
-	Attendance AttendanceAPI
-	Queue      QueueAPI
-	Survey     SurveyAPI
-	Exchange   ExchangeAPI
-	Bet        BetAPI
-	Voting     VotingAPI
-	Check      CheckAPI
-	Hr         HrAPI
-	Projects   ProjectsAPI
-	School     SchoolAPI
-	Academy    AcademyAPI
-	Property   PropertyAPI
-	Jobs       JobsAPI
+	Pos         PosAPI
+	Accounting  AccountingAPI
+	Invoicing   InvoicingAPI
+	Crm         CrmAPI
+	Stock       StockAPI
+	Rewards     RewardsAPI
+	Analytics   AnalyticsAPI
+	Growth      GrowthAPI
+	Chat        ChatAPI
+	Payments    PaymentsAPI
+	Recovery    RecoveryAPI
+	Checkout    CheckoutAPI
+	Assistant   AssistantAPI
+	Cards       CardsAPI
+	Developer   DeveloperAPI
+	Bookings    BookingsAPI
+	Essentials  EssentialsAPI
+	MotionLand  MotionLandAPI
+	MotionSea   MotionSeaAPI
+	MotionAir   MotionAirAPI
+	Map         MapAPI
+	Trace       TraceAPI
+	Guard       GuardAPI
+	Sentry      SentryAPI
+	Cctv        CctvAPI
+	Gate        GateAPI
+	Ops         OpsAPI
+	Storefront  StorefrontAPI
+	Translation TranslationAPI
+	Identity    IdentityAPI
+	Usernames   UsernamesAPI
+	Documents   DocumentsAPI
+	Attendance  AttendanceAPI
+	Queue       QueueAPI
+	Survey      SurveyAPI
+	Exchange    ExchangeAPI
+	Bet         BetAPI
+	Voting      VotingAPI
+	Check       CheckAPI
+	Hr          HrAPI
+	Projects    ProjectsAPI
+	School      SchoolAPI
+	Academy     AcademyAPI
+	Property    PropertyAPI
+	Jobs        JobsAPI
 }
 type PosAPI struct {
 	Catalog Records
@@ -215,6 +216,7 @@ type StorefrontAPI struct {
 	Returns  Records
 	Problems Records
 }
+type TranslationAPI struct{ Texts Records }
 type IdentityAPI struct{ Identity Records }
 type UsernamesAPI struct{ Shops Records }
 type DocumentsAPI struct {
@@ -298,50 +300,51 @@ type JobsAPI struct {
 func apis(c *Client) Apis {
 	r := func(api, name, ways string) Records { return Records{c, api, name, ways} }
 	return Apis{
-		Pos:        PosAPI{Catalog: r("pos", "catalog", "lgmc"), Orders: r("pos", "orders", "lgmc"), Sales: r("pos", "sales", "lg"), Shifts: r("pos", "shifts", "lg")},
-		Accounting: AccountingAPI{Books: r("accounting", "books", "lg"), Journal: r("accounting", "journal", "m"), Reports: r("accounting", "reports", "r")},
-		Invoicing:  InvoicingAPI{Invoices: r("invoicing", "invoices", "lgm"), CreditNotes: r("invoicing", "credit_notes", "m")},
-		Crm:        CrmAPI{Contacts: r("crm", "contacts", "lgmc"), PartnersRegistrations: r("crm", "partners.registrations", "mc"), PartnersUpdates: r("crm", "partners.updates", "lg"), Tasks: r("crm", "tasks", "mc")},
-		Stock:      StockAPI{Stock: r("stock", "stock", "lg"), Holds: r("stock", "holds", "lgmc"), Transfers: r("stock", "transfers", "mc"), Reorders: r("stock", "reorders", "mc")},
-		Rewards:    RewardsAPI{Points: r("rewards", "points", "lgmc")},
-		Analytics:  AnalyticsAPI{Reports: r("analytics", "reports", "r"), Exports: r("analytics", "exports", "lg")},
-		Growth:     GrowthAPI{Campaigns: r("growth", "campaigns", "lg"), Audiences: r("growth", "audiences", "lg")},
-		Chat:       ChatAPI{Conversations: r("chat", "conversations", "lgmc"), Messages: r("chat", "messages", "m"), Queues: r("chat", "queues", "lg"), Statuses: r("chat", "statuses", "lgm")},
-		Payments:   PaymentsAPI{Payments: r("payments", "payments", "lgmc"), Refunds: r("payments", "refunds", "mc")},
-		Recovery:   RecoveryAPI{Retries: r("recovery", "retries", "lgmc")},
-		Checkout:   CheckoutAPI{Paylinks: r("checkout", "paylinks", "lgmc")},
-		Assistant:  AssistantAPI{Assist: r("assistant", "assist", "mc")},
-		Cards:      CardsAPI{Cards: r("cards", "cards", "mc"), Limits: r("cards", "limits", "mc"), Statements: r("cards", "statements", "lg")},
-		Developer:  DeveloperAPI{Apps: r("developer", "apps", "lgmc")},
-		Bookings:   BookingsAPI{Availability: r("bookings", "availability", "lg"), Bookings: r("bookings", "bookings", "mc")},
-		Essentials: EssentialsAPI{Purchases: r("essentials", "purchases", "lgmc")},
-		MotionLand: MotionLandAPI{Units: r("motion-land", "units", "lg"), Trips: r("motion-land", "trips", "lg"), Places: r("motion-land", "places", "lg"), Routes: r("motion-land", "routes", "lg"), Maps: r("motion-land", "maps", "lg")},
-		MotionSea:  MotionSeaAPI{Units: r("motion-sea", "units", "lg"), Voyages: r("motion-sea", "voyages", "lg"), Places: r("motion-sea", "places", "lg"), Maps: r("motion-sea", "maps", "lg")},
-		MotionAir:  MotionAirAPI{Units: r("motion-air", "units", "lg"), Flights: r("motion-air", "flights", "lg"), Places: r("motion-air", "places", "lg"), Maps: r("motion-air", "maps", "lg")},
-		Map:        MapAPI{Maps: r("map", "maps", "lg"), Places: r("map", "places", "lgmc"), Areas: r("map", "areas", "lgmc")},
-		Trace:      TraceAPI{Shipments: r("trace", "shipments", "lgmc"), Proof: r("trace", "proof", "lg"), Passes: r("trace", "passes", "lgmc")},
-		Guard:      GuardAPI{Assets: r("guard", "assets", "lg"), Rules: r("guard", "rules", "lg")},
-		Sentry:     SentryAPI{Alerts: r("sentry", "alerts", "lg"), Incidents: r("sentry", "incidents", "lg")},
-		Cctv:       CctvAPI{Cameras: r("cctv", "cameras", "lg"), Clips: r("cctv", "clips", "lg"), Alarms: r("cctv", "alarms", "lg")},
-		Gate:       GateAPI{Lanes: r("gate", "lanes", "lg"), Passages: r("gate", "passages", "lg"), Passes: r("gate", "passes", "lgmc")},
-		Ops:        OpsAPI{Apps: r("ops", "apps", "lg"), Records: r("ops", "records", "lgmc")},
-		Storefront: StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg")},
-		Identity:   IdentityAPI{Identity: r("identity", "identity", "lgmc")},
-		Usernames:  UsernamesAPI{Shops: r("usernames", "shops", "lg")},
-		Documents:  DocumentsAPI{Files: r("documents", "files", "lgm"), Documents: r("documents", "documents", "lgmc"), Signatures: r("documents", "signatures", "mc")},
-		Attendance: AttendanceAPI{People: r("attendance", "people", "lgmc"), Checkins: r("attendance", "checkins", "lg"), Visitors: r("attendance", "visitors", "lg"), Hours: r("attendance", "hours", "lg")},
-		Queue:      QueueAPI{Places: r("queue", "places", "lg"), Tickets: r("queue", "tickets", "lgm"), Waits: r("queue", "waits", "lg")},
-		Survey:     SurveyAPI{Surveys: r("survey", "surveys", "lgmc"), Answers: r("survey", "answers", "lg"), Results: r("survey", "results", "lg")},
-		Exchange:   ExchangeAPI{Rates: r("exchange", "rates", "lg"), Quotes: r("exchange", "quotes", "mc"), Transfers: r("exchange", "transfers", "lgmc"), Recipients: r("exchange", "recipients", "lg")},
-		Bet:        BetAPI{Shops: r("bet", "shops", "lg"), Bets: r("bet", "bets", "lg"), Tickets: r("bet", "tickets", "lg"), Payouts: r("bet", "payouts", "lg"), Referrals: r("bet", "referrals", "lg"), Settlements: r("bet", "settlements", "lg")},
-		Voting:     VotingAPI{Votes: r("voting", "votes", "lgm"), Rolls: r("voting", "rolls", "mc"), Results: r("voting", "results", "lg"), Proofs: r("voting", "proofs", "lg")},
-		Check:      CheckAPI{Checks: r("check", "checks", "lgmc"), Codes: r("check", "codes", "lgmc")},
-		Hr:         HrAPI{Staff: r("hr", "staff", "lgm"), Leave: r("hr", "leave", "lgm")},
-		Projects:   ProjectsAPI{Projects: r("projects", "projects", "lgmc"), Tasks: r("projects", "tasks", "lgmc"), Time: r("projects", "time", "lg")},
-		School:     SchoolAPI{Classes: r("school", "classes", "lg"), Timetable: r("school", "timetable", "lg"), Attendance: r("school", "attendance", "lg"), Marks: r("school", "marks", "lg"), Fees: r("school", "fees", "lg")},
-		Academy:    AcademyAPI{Courses: r("academy", "courses", "lgmc"), Learners: r("academy", "learners", "lg"), Results: r("academy", "results", "lg")},
-		Property:   PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgmc")},
-		Jobs:       JobsAPI{Jobs: r("jobs", "jobs", "lgmc"), Applications: r("jobs", "applications", "lg"), Offers: r("jobs", "offers", "mc")},
+		Pos:         PosAPI{Catalog: r("pos", "catalog", "lgmc"), Orders: r("pos", "orders", "lgmc"), Sales: r("pos", "sales", "lg"), Shifts: r("pos", "shifts", "lg")},
+		Accounting:  AccountingAPI{Books: r("accounting", "books", "lg"), Journal: r("accounting", "journal", "m"), Reports: r("accounting", "reports", "r")},
+		Invoicing:   InvoicingAPI{Invoices: r("invoicing", "invoices", "lgm"), CreditNotes: r("invoicing", "credit_notes", "m")},
+		Crm:         CrmAPI{Contacts: r("crm", "contacts", "lgmc"), PartnersRegistrations: r("crm", "partners.registrations", "mc"), PartnersUpdates: r("crm", "partners.updates", "lg"), Tasks: r("crm", "tasks", "mc")},
+		Stock:       StockAPI{Stock: r("stock", "stock", "lg"), Holds: r("stock", "holds", "lgmc"), Transfers: r("stock", "transfers", "mc"), Reorders: r("stock", "reorders", "mc")},
+		Rewards:     RewardsAPI{Points: r("rewards", "points", "lgmc")},
+		Analytics:   AnalyticsAPI{Reports: r("analytics", "reports", "r"), Exports: r("analytics", "exports", "lg")},
+		Growth:      GrowthAPI{Campaigns: r("growth", "campaigns", "lg"), Audiences: r("growth", "audiences", "lg")},
+		Chat:        ChatAPI{Conversations: r("chat", "conversations", "lgmc"), Messages: r("chat", "messages", "m"), Queues: r("chat", "queues", "lg"), Statuses: r("chat", "statuses", "lgm")},
+		Payments:    PaymentsAPI{Payments: r("payments", "payments", "lgmc"), Refunds: r("payments", "refunds", "mc")},
+		Recovery:    RecoveryAPI{Retries: r("recovery", "retries", "lgmc")},
+		Checkout:    CheckoutAPI{Paylinks: r("checkout", "paylinks", "lgmc")},
+		Assistant:   AssistantAPI{Assist: r("assistant", "assist", "mc")},
+		Cards:       CardsAPI{Cards: r("cards", "cards", "mc"), Limits: r("cards", "limits", "mc"), Statements: r("cards", "statements", "lg")},
+		Developer:   DeveloperAPI{Apps: r("developer", "apps", "lgmc")},
+		Bookings:    BookingsAPI{Availability: r("bookings", "availability", "lg"), Bookings: r("bookings", "bookings", "mc")},
+		Essentials:  EssentialsAPI{Purchases: r("essentials", "purchases", "lgmc")},
+		MotionLand:  MotionLandAPI{Units: r("motion-land", "units", "lg"), Trips: r("motion-land", "trips", "lg"), Places: r("motion-land", "places", "lg"), Routes: r("motion-land", "routes", "lg"), Maps: r("motion-land", "maps", "lg")},
+		MotionSea:   MotionSeaAPI{Units: r("motion-sea", "units", "lg"), Voyages: r("motion-sea", "voyages", "lg"), Places: r("motion-sea", "places", "lg"), Maps: r("motion-sea", "maps", "lg")},
+		MotionAir:   MotionAirAPI{Units: r("motion-air", "units", "lg"), Flights: r("motion-air", "flights", "lg"), Places: r("motion-air", "places", "lg"), Maps: r("motion-air", "maps", "lg")},
+		Map:         MapAPI{Maps: r("map", "maps", "lg"), Places: r("map", "places", "lgmc"), Areas: r("map", "areas", "lgmc")},
+		Trace:       TraceAPI{Shipments: r("trace", "shipments", "lgmc"), Proof: r("trace", "proof", "lg"), Passes: r("trace", "passes", "lgmc")},
+		Guard:       GuardAPI{Assets: r("guard", "assets", "lg"), Rules: r("guard", "rules", "lg")},
+		Sentry:      SentryAPI{Alerts: r("sentry", "alerts", "lg"), Incidents: r("sentry", "incidents", "lg")},
+		Cctv:        CctvAPI{Cameras: r("cctv", "cameras", "lg"), Clips: r("cctv", "clips", "lg"), Alarms: r("cctv", "alarms", "lg")},
+		Gate:        GateAPI{Lanes: r("gate", "lanes", "lg"), Passages: r("gate", "passages", "lg"), Passes: r("gate", "passes", "lgmc")},
+		Ops:         OpsAPI{Apps: r("ops", "apps", "lg"), Records: r("ops", "records", "lgmc")},
+		Storefront:  StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg")},
+		Translation: TranslationAPI{Texts: r("translation", "texts", "m")},
+		Identity:    IdentityAPI{Identity: r("identity", "identity", "lgmc")},
+		Usernames:   UsernamesAPI{Shops: r("usernames", "shops", "lg")},
+		Documents:   DocumentsAPI{Files: r("documents", "files", "lgm"), Documents: r("documents", "documents", "lgmc"), Signatures: r("documents", "signatures", "mc")},
+		Attendance:  AttendanceAPI{People: r("attendance", "people", "lgmc"), Checkins: r("attendance", "checkins", "lg"), Visitors: r("attendance", "visitors", "lg"), Hours: r("attendance", "hours", "lg")},
+		Queue:       QueueAPI{Places: r("queue", "places", "lg"), Tickets: r("queue", "tickets", "lgm"), Waits: r("queue", "waits", "lg")},
+		Survey:      SurveyAPI{Surveys: r("survey", "surveys", "lgm"), Answers: r("survey", "answers", "lg"), Results: r("survey", "results", "lg")},
+		Exchange:    ExchangeAPI{Rates: r("exchange", "rates", "lg"), Quotes: r("exchange", "quotes", "mc"), Transfers: r("exchange", "transfers", "lgmc"), Recipients: r("exchange", "recipients", "lg")},
+		Bet:         BetAPI{Shops: r("bet", "shops", "lg"), Bets: r("bet", "bets", "lg"), Tickets: r("bet", "tickets", "lg"), Payouts: r("bet", "payouts", "lg"), Referrals: r("bet", "referrals", "lg"), Settlements: r("bet", "settlements", "lg")},
+		Voting:      VotingAPI{Votes: r("voting", "votes", "lgm"), Rolls: r("voting", "rolls", "mc"), Results: r("voting", "results", "lg"), Proofs: r("voting", "proofs", "lg")},
+		Check:       CheckAPI{Checks: r("check", "checks", "lgmc"), Codes: r("check", "codes", "lgmc")},
+		Hr:          HrAPI{Staff: r("hr", "staff", "lgm"), Leave: r("hr", "leave", "lgm")},
+		Projects:    ProjectsAPI{Projects: r("projects", "projects", "lgmc"), Tasks: r("projects", "tasks", "lgmc"), Time: r("projects", "time", "lg")},
+		School:      SchoolAPI{Classes: r("school", "classes", "lg"), Timetable: r("school", "timetable", "lg"), Attendance: r("school", "attendance", "lg"), Marks: r("school", "marks", "lg"), Fees: r("school", "fees", "lg")},
+		Academy:     AcademyAPI{Courses: r("academy", "courses", "lgmc"), Learners: r("academy", "learners", "lg"), Results: r("academy", "results", "lg")},
+		Property:    PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgmc")},
+		Jobs:        JobsAPI{Jobs: r("jobs", "jobs", "lgmc"), Applications: r("jobs", "applications", "lg"), Offers: r("jobs", "offers", "mc")},
 	}
 }
 
@@ -477,6 +480,16 @@ type PosOrders struct {
 	MadeAt     int64            `json:"made_at"`
 	ChangedAt  int64            `json:"changed_at"`
 	Lines      []PosOrdersLines `json:"lines"`
+}
+type PaymentsPayments struct {
+	Id          string  `json:"id"`
+	Sale        *string `json:"sale,omitempty"`
+	Method      string  `json:"method"`
+	AmountMinor int64   `json:"amount_minor"`
+	Currency    string  `json:"currency"`
+	State       string  `json:"state"`
+	MadeAt      int64   `json:"made_at"`
+	ChangedAt   int64   `json:"changed_at"`
 }
 type StockStock struct {
 	Id                  string `json:"id"`
@@ -963,6 +976,17 @@ type PosOrdersNew struct {
 	Way     string              `json:"way"`
 	Paid    string              `json:"paid"`
 	Lines   []PosOrdersLinesNew `json:"lines"`
+}
+type TranslationTextsNew struct {
+	To    string  `json:"to"`
+	From  *string `json:"from,omitempty"`
+	Texts []any   `json:"texts"`
+}
+type AssistantAssistNew struct {
+	Question string `json:"question"`
+}
+type SurveySurveysNew struct {
+	Contact string `json:"contact"`
 }
 type StockHoldsNew struct {
 	Product             string `json:"product"`

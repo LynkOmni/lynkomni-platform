@@ -8,6 +8,7 @@
 | analytics:exports.read:format |
 | analytics:exports.read:id |
 | analytics:exports.read:next_days |
+| assistant:assist.ask:question |
 | attendance:checkins.read:id |
 | attendance:checkins.read:in_at |
 | attendance:checkins.read:minutes |
@@ -83,6 +84,14 @@
 | ops:records.write:app |
 | ops:records.write:fields |
 | ops:records.write:table |
+| payments:payments.read:amount_minor |
+| payments:payments.read:changed_at |
+| payments:payments.read:currency |
+| payments:payments.read:id |
+| payments:payments.read:made_at |
+| payments:payments.read:method |
+| payments:payments.read:sale |
+| payments:payments.read:state |
 | pos:catalog.read:waiting |
 | pos:catalog.write:barcode |
 | pos:catalog.write:name |
@@ -215,6 +224,10 @@
 | survey:surveys.read:id |
 | survey:surveys.read:kind |
 | survey:surveys.read:state |
+| survey:surveys.write:contact |
+| translation:texts.write:from |
+| translation:texts.write:texts |
+| translation:texts.write:to |
 | voting:votes.read:id |
 | voting:votes.read:kind |
 | voting:votes.read:state |

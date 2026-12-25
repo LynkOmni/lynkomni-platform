@@ -534,7 +534,7 @@
    "usage": "translation_per_million_chars_cents",
    "build_section": 11,
    "scopes": [
-    "translate"
+    "texts.write"
    ],
    "own_account": true
   },

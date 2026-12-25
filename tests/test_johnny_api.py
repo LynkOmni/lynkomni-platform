@@ -54,7 +54,7 @@ class Johnny(Base):
         self.assertEqual(self.d.call(self.key, "pos:sales.read", "m1", "GET", "/v1/pos/sales?after=s49&only=total_minor", now=T + 901, have=mark)["body"]["records"], [{"id": "new", "total_minor": 5}])
     def test_api_09_fields_nobody_knows(self):
         for scope, takes in self.F()["takes"].items(): s, b = self.ask(scope, "POST", body={"state": "paid", "merchant": "m2"} if "state" not in takes else {"merchant": "m2"}); self.assertEqual((s, "merchant" in b["error"]["message"]), (422, True), scope)
-        self.assertEqual(len(self.F()["takes"]), 25)
+        self.assertEqual(len(self.F()["takes"]), 28)
     def F(self): return json.load(open(os.path.join(ROOT, "catalog", "api-fields.v1.json"), encoding="utf-8"))
     def test_api_10_two_hundred_wrong_requests(self):
         bad = [None, [], "x", 5, {"lines": None}, {"customer": "", "lines": []}, {"customer": "c", "lines": "x"}, {"customer": "c", "lines": [[]]}, {"customer": "c", "lines": self.lines(), "due_days": "14"}, {"customer": "c", "lines": self.lines(), "due_days": True}]; got = []

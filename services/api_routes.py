@@ -4,6 +4,9 @@ the repeat; here nothing is decided again and nothing is copied. An answer never
 whole minor units with its currency; lists come 50 at a time. A permission without a function here says "coming soon", never a made-up answer."""
 import base64, calendar, datetime as dt, itertools, json, time
 from urllib.parse import parse_qs, unquote, urlsplit
+from services import translation as TR
+from services.assist_connect import ConnectAssist
+from uuid import uuid4
 from core import api_fields as F, developers as D, market as MK, surveys as SV
 from people import common
 
@@ -368,6 +371,41 @@ def register(p):
         if who.get("status") != 200 or "shop" not in who: raise KeyError("there is no such shop")
         l = [x for x in k.listings.values() if x["merchant"] == who["shop"] and MK.shown(x)]; return {"id": one.lstrip("@").lower(), "name": k.shop_name(who["shop"]), "url": p.market_pages.home(who["shop"]), "listings": len(l), "reviews": sum(x.get("reviews", 0) for x in l)}
     d.route("usernames:shops.read", shop)
+
+    # ---- payments as the tills and the provider wrote them: an electronic one counts only as confirmed when the provider said so
+    def payments(m, q):
+        out = {}
+        for e in store.of(m, "PaymentRecorded", "PaymentStatusChanged"):
+            x = e["payload"]
+            if e["type"] == "PaymentRecorded": out[x["payment_id"]] = {"id": x["payment_id"], "sale": x["sale_id"], "method": x["method"], "amount_minor": x["amount"], "currency": x["currency"], "state": x["status"], "made_at": _epoch(e["ts"]), "changed_at": _epoch(e["ts"])}
+            elif x["payment_id"] in out: out[x["payment_id"]].update(state=x["to_status"], changed_at=_epoch(e["ts"]))
+        return [r for r in out.values() if q.get("state") in (None, r["state"])]
+    reads("payments:payments.read", payments)
+
+    # ---- LynkOmni's own translation engine: every text passes services/translation.run or comes back as it was, and only translated ones are charged
+    def translate(m, b):
+        if F.texts_say(b): raise ValueError(F.texts_say(b))
+        src, l, eng = b.get("from") or "en", b["texts"], p.translator
+        if eng is None: raise D.ApiError("coming_soon")                                    # it opens with the engine's own server (ledger later item translation_server)
+        d.spend(m, "translated_characters", sum(map(len, l)), only_ask=True)
+        got = TR.run(eng, l, src, b["to"]); done = [x is not None for x, _, _ in got]; n = sum(len(t) for t, ok in zip(l, done) if ok)
+        if n: d.spend(m, "translated_characters", n)
+        return {"from": src, "to": b["to"], "texts": [{"text": x if ok else t, "translated": ok, "why": None if ok else "the engine was not sure enough, so your own words came back"} for t, (x, _, _), ok in zip(l, got, done)], "characters": n}
+    writes("translation:texts.write", translate)
+
+    # ---- LynkAssist's questions across services: figures from the records with their source; what a manager may not see is left out and said so
+    def ask(m, b):
+        d.spend(m, "assistant_questions", 1, p.billing.entitlement(m, "lynkassist").get("ai_questions"))
+        r = ConnectAssist(p, m, "api", "api").do("api", "api", "manager", "ask_across", kind=b["question"])["result"]
+        return {"question": b["question"], "parts": [{"part": k, **v} for k, v in r["parts"].items()], "left_out": r["hidden"], "label": r["label"]}
+    writes("assistant:assist.ask", ask)
+    def send_survey(m, b):
+        """The business's open survey for this moment, for one customer of another system: a code that works once. Its address and sending stay with LynkSurvey."""
+        if not F.reachable(b["contact"]): raise ValueError("a survey goes to an email address or a phone number")
+        r = p.survey.ask_after(m, "api", contact_ref=p.survey.vault.put(uuid4().hex, "contact", b["contact"].strip()))
+        if not r: raise ValueError("no open survey is set to follow another system")
+        return {"survey": r["survey_id"], "code": r["code"]}
+    writes("survey:surveys.write", send_survey)
 
     # ---- the trackers of each service: the steps a customer may see, by the public id or the record's own
     def trackers(kinds):

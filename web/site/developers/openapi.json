@@ -98,6 +98,9 @@
    "name": "Custody check"
   },
   {
+   "name": "Translation"
+  },
+  {
    "name": "Identity check"
   },
   {
@@ -6320,7 +6323,64 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "sale": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "method": {
+              "type": "string"
+             },
+             "amount_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "made_at": {
+              "type": "integer"
+             },
+             "changed_at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "sale",
+             "method",
+             "amount_minor",
+             "currency",
+             "state",
+             "made_at",
+             "changed_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -6467,7 +6527,46 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "sale": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "method": {
+           "type": "string"
+          },
+          "amount_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "made_at": {
+           "type": "integer"
+          },
+          "changed_at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "sale",
+          "method",
+          "amount_minor",
+          "currency",
+          "state",
+          "made_at",
+          "changed_at"
+         ]
         }
        }
       }
@@ -17280,6 +17379,90 @@
     }
    }
   },
+  "/v1/translation/texts": {
+   "post": {
+    "operationId": "translation_texts_make",
+    "tags": [
+     "Translation"
+    ],
+    "security": [
+     {
+      "key": [
+       "translation:texts.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "to": {
+          "type": "string"
+         },
+         "from": {
+          "type": "string"
+         },
+         "texts": {
+          "type": "array"
+         }
+        },
+        "required": [
+         "to",
+         "texts"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
   "/v1/identity/identity": {
    "post": {
     "operationId": "identity_identity_make",
@@ -20674,17 +20857,15 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "contact": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "contact"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -20783,82 +20964,6 @@
           "kind",
           "state"
          ]
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
-   "patch": {
-    "operationId": "survey_surveys_change",
-    "tags": [
-     "LynkSurvey"
-    ],
-    "security": [
-     {
-      "key": [
-       "survey:surveys.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
         }
        }
       }
