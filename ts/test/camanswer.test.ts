@@ -59,6 +59,6 @@ test("an alarm says why it called, and a kind still on trial calls nobody", () =
   let t = 1_000_000; const c = new LiveCameras([{ id: "o", role: "owner" }], "k", () => t, "Pro"), s = c.addSite({ name: "Shop" }, "o").id!, cam = c.addCamera({ site: s, name: "Yard", place: "public", kbps: 1000 }, "o").id!, a = new LiveCameraAlarms(c); c.setMode(s, "closed", "o");
   const z = a.addZone({ camera: cam, kind: "intrusion", points: [[0, 0], [10000, 0], [10000, 10000], [0, 10000]] }, "o").id!;
   assert.deepEqual(a.sight({ id: "1", camera: cam, t, track: "1", kind: "person", at: [5000, 9000], sure: 91, by: "yolox-nano 0.1.1rc0", trial: true }), []); assert.equal(a.tried.length, 1);
-  assert.equal(a.sight({ id: "2", camera: cam, t, track: "1", kind: "person", at: [5000, 9000], sure: 91, by: "yolox-nano 0.1.1rc0" }).length, 1); assert.deepEqual(a.alarms[0]!.why, { kind: "person", sure: 91, by: "yolox-nano 0.1.1rc0", zone: z });
+  assert.equal(a.sight({ id: "2", camera: cam, t, track: "1", kind: "person", at: [5000, 9000], sure: 91, by: "yolox-nano 0.1.1rc0" }).length, 1); assert.deepEqual(a.alarms[0]!.why, { kind: "person", sure: 91, by: "yolox-nano 0.1.1rc0", zone: z, at: [5000, 9000] });
   a.panic(s, "o"); assert.equal(a.alarms[1]!.why, null);
 });

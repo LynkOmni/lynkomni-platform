@@ -16,3 +16,5 @@
 .cv-bar span { position: absolute; inset-block: 0; } .cv-rec { background: var(--brand-primary); } .cv-gap { background: repeating-linear-gradient(45deg, var(--bg-surface), var(--bg-surface) 4px, var(--border-strong) 4px, var(--border-strong) 6px); } .cv-tick { inline-size: 4px; margin-inline-start: -2px; background: var(--status-danger-text); }
 .cv-day input[type="range"] { inline-size: 100%; min-block-size: var(--touch-target); accent-color: var(--brand-primary); margin: 0; padding: 0; border: 0; }
 .cv-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; align-items: start; } .cv-tools p { grid-column: 1 / -1; }
+.cv-story { list-style: none; margin: 0; padding: 0; } .cv-story li { display: flex; flex-direction: column; gap: 4px; padding-block: 8px; border-inline-start: 3px solid var(--brand-ink); padding-inline-start: 12px; overflow-wrap: anywhere; } .cv-line { display: grid; gap: 8px; padding-block: 12px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: anywhere; } .cv-line:last-child { border-block-end: 0; }
+.cv-line p { margin: 0; }

@@ -21,6 +21,7 @@ import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { camDesk, CAM_DESK_VIEWS, CAM_DESK_WORD } from "../../../ts/src/camdesk.js";
+import { CAM_CASE_STATES } from "../../../ts/src/camcasedesk.js";
 import { camSample } from "../../../ts/src/camsample.js";
 import { cnWord } from "../../../ts/src/camanswer.js";
 
@@ -108,12 +109,12 @@ function act(a: string): void {
   D.act(a); draw();
 }
 /** The sample recorders speak by themselves, as real ones do. */
-function alive(): boolean { if (S.ticks % 25 === 0) for (const r of CAMS.recorders) if (r.id !== QUIET) CAMS.beat(r.id); ring(); return D.live() !== SHOWN; }
+function alive(): boolean { if (S.ticks % 25 === 0) for (const r of CAMS.recorders) if (r.id !== QUIET) CAMS.beat(r.id); W0.own.tick(); W0.own.warn(); ring(); return D.live() !== SHOWN; }
 let QUIET = "";
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...CAM_DESK_VIEWS, "calm", "going", "what_was_it", "done_note", "pass_on", "panic", "silent", "one_camera", "no_picture", "covered", "moving", "in_use", "earlier", "gap", "keep_reason", "kept", "found", "in_words", "no_word", "nothing", "next", "plate_empty", "packed", "share_name", "shared", "answer_empty", "answered", "quiet_recorder", "out_ask", "out", "guard_view"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...CAM_DESK_VIEWS, "calm", "going", "what_was_it", "done_note", "pass_on", "panic", "silent", "one_camera", "no_picture", "covered", "moving", "in_use", "earlier", "gap", "keep_reason", "kept", "found", "in_words", "no_word", "nothing", "next", "plate_empty", "packed", "share_name", "shared", "answer_empty", "answered", "quiet_recorder", "out_ask", "out", "guard_view", ...CAM_CASE_STATES], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); D.clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     if (k === "guard_view") { GATE.lockNow(); GATE.goAfterPin(() => { seed(); S.view = "cameras"; draw(); }); draw(); return; }   // sign in as Paul to see what a guard sees
     GATE.goAfterPin(() => { seed(); QUIET = ""; S.view = "now"; S.camera = ""; const al = A.alarms.find((q) => q.kind === "intrusion")!.id, base = now(), yard = CAM["yard"]!;
@@ -130,6 +131,7 @@ function panel(): void {
       if (["packed", "share_name", "shared"].includes(k)) { CAMS.lock({ cameras: [yard], start: base - 5 * H - 600, end: base - 4 * H - 1800, days: 90, reason: t("cv_keep_hint") }, "o1"); act("view:proof"); act(`pack:${CAMS.locks[0]!.id}`); const p = CAMS.packs[0]; if (p && k !== "packed") { act(`ask:${p.id}`); if (k === "shared") F.viewer = "Kofi Mensah"; act(`share:${p.id}`); } }
       if (["answer_empty", "answered", "out_ask", "out", "quiet_recorder"].includes(k)) act("view:site"); if (k === "answer_empty" || k === "answered") { act(`ask:${CAMS.requests[0]!.id}`); if (k === "answered") F.words = t("cv_answer_hint"); act("answer:yes"); }
       if (k === "quiet_recorder") { QUIET = CAMS.recorders[0]!.id; CAMS.recorders[0]!.beat = base - 120; } if (k === "out_ask" || k === "out") act("ask:out"); if (k === "out") act("out");
+      if ((CAM_CASE_STATES as readonly string[]).includes(k)) { act(k.startsWith("own") ? "view:site" : "view:cases"); D.stage(k, F.site); }
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
 function main(): void {
