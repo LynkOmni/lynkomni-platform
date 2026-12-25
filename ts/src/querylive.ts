@@ -2,6 +2,7 @@
  *  consent to connect Google, fixes that go from draft to approved to live and back, an agency's clients kept apart, the visitor counter
  *  and search box that keep nobody, LynkOmni's own searches and the Fair Compare club as totals only, outside sources that may stop, work
  *  that waits while offline, and the doors to other services. It works alone; every other service is only a door handed in. */
+import type { QyLink, QyLinkList } from "./queryown.js";
 import { qyWrongDesk } from "./querydesk.js";
 import type { QyFact, QyNoted } from "./querydesk.js";
 import { QUERY_REG } from "./query.generated.js";
@@ -48,7 +49,7 @@ export interface QyDoors {
 }
 export type QyNews = "query_site_down" | "query_site_hidden" | "query_fall" | "query_links_attack" | "query_report_ready" | "query_wrong_answer" | "query_fix_waiting" | "query_source_stopped";
 /** A change made on this device, in its own order. The device writes queued and sent; accepted and failed come from the cloud alone (services/query_keep.py). */
-export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
+export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law" | "links" | "links_out"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
 /** The same name gives the same number on every device. */
 const qyClientId = (name: string): string => { let h = 0x811c9dc5, k = 0x9e3779b9; for (const c of name.toLowerCase().replace(/\s+/g, " ")) { h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193); k = Math.imul(k ^ h, 0x5bd1e995); } return `c${(h >>> 0).toString(36)}${(k >>> 0).toString(36)}`; };
 export interface QyLogLine { at: number; who: string; what: string; about: string }
@@ -130,6 +131,11 @@ export class LiveQuery {
   /** What a person noted of one answer. Nothing is asked in the business's name. */
   noteAnswer(by: string, site: string, x: { assistant: string; question: string; named: boolean; fact: string | null; said: string | null }): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const assistant = qlLine(x.assistant), question = qlLine(x.question), said = x.fact === null ? null : qlLine(x.said ?? ""); if (!assistant || !question || said === "") return qyNo("fields"); if (x.fact !== null && !this.facts(site).some((f) => f.name === x.fact)) return qyNo("not_found"); if (this.noted(site).length >= QUERY_REG.answers.noted_max) return qyNo("plan_limit"); const n: QyNoted = { kind: "answer", assistant, question, day: this.day(), named: x.named, fact: x.fact, said }; this.notes.set(site, [...this.noted(site), n]); this.note(by, "answer_noted", assistant); this.change("answer", { site, assistant, question, day: n.day, named: x.named, fact: x.fact, said }); return { ok: true }; }
   corrected(by: string, site: string, assistant: string, fact: string): QyDo { const w = this.may(by, "draft"); if (w) return qyNo(w); const x = qyWrongDesk(this.noted(site), this.facts(site)).find((r) => r.assistant === assistant && r.fact === fact); if (!x) return qyNo("not_found"); if (x.state !== "draft" && x.state !== "still_wrong") return qyNo("wrong_state"); this.notes.set(site, [...this.noted(site), { kind: "corrected", assistant, fact, day: this.day() }]); this.note(by, "answer_corrected", fact); this.change("corrected", { site, assistant, fact, day: this.day() }); return { ok: true }; }
+  /** Lists of links: "" is the business's own, every other name a rival's. A new list keeps the one before, so what was lost shows. */
+  private linkLists = new Map<string, Map<string, QyLinkList>>();
+  links(site: string): ReadonlyMap<string, QyLinkList> { return this.linkLists.get(site) ?? new Map(); }
+  setLinks(by: string, site: string, of: string, links: QyLink[]): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const name = qlLine(of); if (!links.length) return qyNo("fields"); const l = new Map(this.links(site)), old = l.get(name); if (name && !old && [...l.keys()].filter(Boolean).length >= QUERY_REG.links.rivals_max) return qyNo("plan_limit"); const day = this.day(); l.set(name, { day, links, before: old ? (old.day === day ? old.before : old.links) : null }); this.linkLists.set(site, l); this.note(by, "links", name || site); this.change("links", { site, of: name, day, rows: links.map((x) => [x.from, x.to]) }); return { ok: true }; }
+  dropLinks(by: string, site: string, of: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); const l = new Map(this.links(site)); if (!l.delete(of)) return qyNo("not_found"); this.linkLists.set(site, l); this.note(by, "links_removed", of || site); this.change("links_out", { site, of }); return { ok: true }; }
   /** A page the law asks for is never removed or joined away. */
   setLaw(by: string, page: string, on: boolean): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); const site = qySite(page); if (!this.sites.has(site)) return qyNo("not_yours"); const l = new Set(this.law(site)); if (on) l.add(page); else l.delete(page); this.lawful.set(site, l); this.note(by, on ? "law_page" : "law_page_out", page); this.change("law", { site, page, on }); return { ok: true }; }
   private day(): string { return new Date(this.now() * 1000).toISOString().slice(0, 10); }

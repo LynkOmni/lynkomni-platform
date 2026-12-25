@@ -195,7 +195,7 @@
   "attack_days": 7,
   "attack_min": 500,
   "gap_rivals": 3,
-  "bad_signs": 2
+  "bad_signs": 2, "list_max": 20000, "rivals_max": 10
  },
  "proof": {
   "min_pages": 10,
@@ -210,7 +210,7 @@
   "repeat_min": 3, "again_days": 14, "facts_max": 200, "noted_max": 2000, "outline_max": 10
  },
  "logs": {
-  "waste_status": [
+  "names": ["Googlebot", "bingbot", "YandexBot", "Baiduspider", "DuckDuckBot", "Applebot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "CCBot"], "waste_status": [
    301,
    302,
    307,

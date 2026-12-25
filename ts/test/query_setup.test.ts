@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { QY_ASKS, qyAsk } from "../src/queryask.js";
+import { qyLostSites, qyReadLinks } from "../src/queryown.js";
 import { qyCarries, qyNamed, qyWrongDesk } from "../src/querydesk.js";
 import { qyOldPages } from "../src/querycontent.js";
 import { execFileSync } from "node:child_process";
@@ -88,7 +89,7 @@ test("each change on the device goes to the cloud once, in order, and waits whil
 test("what a device sends is what the cloud takes (contract/vectors/query-changes.v1.json, also read by tests/test_query_keep.py)", () => {
   const at = Date.UTC(2026, 11, 25) / 1000, q = new LiveQuery("Ama", "pro", () => at); q.addSite("Ama", "ama-cafe.example"); q.follow("Ama", "ama-cafe.example", ["Mandazi", "rye bread"]); q.addClient("Ama", "Hill Bread", ""); q.addSite("Ama", "hill.example", [...q.clients.keys()][0]!); q.bring("Ama", [["mandazi", 1300]], "2026-12-25");
   const g = q.setGoal("Ama", { site: "ama-cafe.example", kind: "place", word: "Mandazi", target: 3, by_day: "2027-03-31" }); q.setGoal("Ama", { site: "ama-cafe.example", kind: "visits", word: null, target: 500, by_day: "2027-03-31" }); assert.ok(g.ok); q.removeGoal("Ama", g.id);
-  const S = "ama-cafe.example"; for (const r of [q.setFact("Ama", S, "Price of rye", "3,500", `${S}/rye`), q.setFact("Ama", S, "Opens", "07:00", ""), q.noteAnswer("Ama", S, { assistant: "Assistant A", question: "How much is rye?", named: true, fact: "Price of rye", said: "3,000" }), q.corrected("Ama", S, "Assistant A", "Price of rye"), q.dropFact("Ama", S, "Opens"), q.setLaw("Ama", `https://${S}/terms`, true)]) assert.ok(r.ok);
+  const S = "ama-cafe.example"; for (const r of [q.setFact("Ama", S, "Price of rye", "3,500", `${S}/rye`), q.setFact("Ama", S, "Opens", "07:00", ""), q.noteAnswer("Ama", S, { assistant: "Assistant A", question: "How much is rye?", named: true, fact: "Price of rye", said: "3,000" }), q.corrected("Ama", S, "Assistant A", "Price of rye"), q.dropFact("Ama", S, "Opens"), q.setLaw("Ama", `https://${S}/terms`, true), q.setLinks("Ama", S, "", [{ from: "https://a.example/x", to: `https://${S}/rye` }]), q.setLinks("Ama", S, "Rival", [{ from: "https://b.example/x", to: null }]), q.dropLinks("Ama", S, "Rival")]) assert.ok(r.ok);
   assert.deepEqual(q.send().map(({ seq, at: t, kind, data }) => ({ seq, at: t, kind, data })), JSON.parse(readFileSync(new URL("../../../contract/vectors/query-changes.v1.json", import.meta.url), "utf8")).changes);
 });
 test("the program the cloud runs is the one these checks make", () => {
@@ -124,3 +125,16 @@ test("the desk, the page plan and old pages on the screen", () => {
   v.act("go:tools"); h = v.draw(); assert.ok(h.includes("\u2066/easter-2020\u2069: Remove") && h.includes("\u2066/rye-2021\u2069: Join with \u2066/rye\u2069") && h.includes("\u2066/terms\u2069: Keep")); v.act("law:https://amas-bread.example/easter-2020"); assert.ok(v.draw().includes("\u2066/easter-2020\u2069: Keep")); assert.equal(w.live.law(w.site).size, 2);
 });
 test("the shop's plain view shows the same figures", () => { const { v } = make(); v.page = "shop"; const h = v.draw(); assert.ok(h.includes(W["qy_sf"]!) && h.includes("Visits in one month: 1260") && h.includes("opening hours") && !/\bqy_|undefined/.test(h)); });
+test("links lists from Google Search Console and other tools: every row used or left out", () => {
+  const S = "me.example"; assert.deepEqual(qyReadLinks("Site,Linking pages\na.example,12\nb.example,3\na.example,12", S), { links: [{ from: "https://a.example/", to: null }, { from: "https://b.example/", to: null }], out: 1, rows: 3 });
+  assert.deepEqual(qyReadLinks('"Referring page URL"\t"Target URL"\n"https://a.example/p,1"\t"https://www.me.example/rye"\n"https://me.example/x"\t"https://me.example/y"\nnothing\t', S), { links: [{ from: "https://a.example/p,1", to: "https://www.me.example/rye" }], out: 2, rows: 3 });
+  assert.equal(qyReadLinks("hello\n3.5\nana@a.example", S).links.length, 0); assert.deepEqual(qyReadLinks([["Domain", "Rank"], ["c.example", "55.2"]], null).links, [{ from: "https://c.example/", to: null }]); const l = (x: string) => ({ from: `https://${x}/`, to: null }); assert.deepEqual(qyLostSites({ day: "", links: [l("a.example")], before: [l("a.example"), l("b.example")] }), ["b.example"]);
+});
+test("links, robots, copied text and an advert draft on the screen", async () => {
+  const { v, w } = make(); v.act("go:links"); let h = v.draw(); assert.ok(h.includes("Websites: 5. Links: 6.") && h.includes("old-blog.example") && h.includes("/old/rye → /rye") && h.includes("food-map.example") && !h.includes("visit-kigali.example</")); assert.ok(h.includes("rivals: 3") || h.includes("3 rivals"));
+  v.f["lkof"] = "new"; v.f["lkrows"] = "x.example"; v.act("links"); assert.equal(v.note!.text, W["qy_why_rival"]); v.f["lkname"] = "Oven"; v.act("links"); assert.equal(v.note!.text, "Links brought in: 1. Left out: 0."); v.f["lkrows"] = "words only"; v.act("links"); assert.equal(v.note!.text, W["qy_why_links"]); v.act("linksout:Oven"); assert.equal(w.live.links(w.site).size, 4); await v.file(new TextEncoder().encode("new.example/a,amas-bread.example/rye"), "links"); assert.ok(v.draw().includes("Websites: 1. Links: 1."));
+  const L = (ua: string, p = "/", st = 200): string => `9.9.9.9 - - [25/Dec/2026:10:00:00 +0000] "GET ${p} HTTP/1.1" ${st} 10 "-" "${ua}"`; const log = [L("Mozilla/5.0"), L("x Googlebot/2.1", "/old", 404), L("x Googlebot/2.1"), L("GPTBot/1.2"), "rubbish"].join("\n"); v.act("go:tools"); await v.log(new Blob([log])); h = v.draw(); assert.ok(h.includes("Lines: 5. Visits by people: 1. Not readable: 1.") && h.includes("Visits: 2. Wasted on moved or broken pages: 1.")); assert.ok(!h.includes("9.9.9.9"));
+ await v.log(await new Response(new Blob([log]).stream().pipeThrough(new CompressionStream("gzip"))).blob()); assert.ok(v.draw().includes("Lines: 5.")); await v.log(new Blob(["just a letter\n"])); assert.equal(v.note!.text, W["qy_why_log"]);
+  v.f["cpa"] = "we bake every morning before the sun is up in Kigali"; v.f["cpb"] = "They say we bake every morning before the sun is up today"; v.act("copied"); assert.ok(v.draw().includes("Too much is the same")); v.f["cpb"] = "Something else entirely"; v.act("copied"); assert.ok(v.draw().includes("The same words: 0%")); v.act("advert"); assert.equal(v.note!.text, W["qy_said_ad"]); v.f["budget"] = "x"; v.act("advert"); assert.equal(v.note!.text, W["qy_whole"]);
+  w.voice.length = 0; v.act("go:ranks"); assert.ok(v.draw().includes(W["qy_no_data"]!));
+});

@@ -154,6 +154,47 @@
     "page": "https://ama-cafe.example/terms",
     "on": true
    }
+  },
+  {
+   "seq": 15,
+   "at": 1798156800,
+   "kind": "links",
+   "data": {
+    "site": "ama-cafe.example",
+    "of": "",
+    "day": "2026-12-25",
+    "rows": [
+     [
+      "https://a.example/x",
+      "https://ama-cafe.example/rye"
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 16,
+   "at": 1798156800,
+   "kind": "links",
+   "data": {
+    "site": "ama-cafe.example",
+    "of": "Rival",
+    "day": "2026-12-25",
+    "rows": [
+     [
+      "https://b.example/x",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 17,
+   "at": 1798156800,
+   "kind": "links_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "of": "Rival"
+   }
   }
  ]
 }

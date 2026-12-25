@@ -11,7 +11,7 @@ import urllib.parse
 from services import query as Q
 from services.query_keep import Refused, _day, _today, _whole, norm
 
-R = Q.REG["answers"]
+R, L = Q.REG["answers"], Q.REG["links"]
 
 
 def plain(v):
@@ -36,7 +36,7 @@ def _line(x):
 
 
 class QueryDesk:
-    TABLES = ("qy_fact", "qy_noted", "qy_law", "qy_where", "qy_outline", "qy_shown", "qy_changed")
+    TABLES = ("qy_fact", "qy_noted", "qy_law", "qy_where", "qy_outline", "qy_shown", "qy_changed", "qy_linklist", "qy_link")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
@@ -47,6 +47,8 @@ class QueryDesk:
         create table if not exists qy_where(owner text, site text, page text, said text, primary key(owner, site, page, said));
         create table if not exists qy_outline(owner text, site text, word text, place integer, address text, asked integer, state text, lang text, heads text, words integer, primary key(owner, site, word, address));
         create index if not exists qy_outline_at on qy_outline(owner, address, state);
+        create table if not exists qy_linklist(owner text, site text, of text, day text, at integer, primary key(owner, site, of));
+        create table if not exists qy_link(owner text, site text, of text, address text, target text, last_day text, primary key(owner, site, of, address, target));
         create table if not exists qy_shown(owner text, site text, page text, word text, day text, shows integer, clicks integer, primary key(owner, site, page, word, day));
         create table if not exists qy_changed(owner text, site text, page text, day text, primary key(owner, site, page));""")
         cloud.desk = s
@@ -90,6 +92,35 @@ class QueryDesk:
         if s.q.host_of(page) != site or len(page) > Q.ROBOT["address_max"]: raise Refused("not_yours")
         s.db.execute("insert or ignore into qy_law values(?,?,?)" if d["on"] else "delete from qy_law where owner=? and site=? and page=?", (owner, site, page))
         return site
+
+    def _links(s, owner, d, at, now):
+        """A whole list replaces the one before; what is in it no more stays with its last day, so what was lost can be told."""
+        site, of, rows, day = s.q.keep._own(owner, d["site"]), d["of"], d["rows"], d["day"]
+        if of != "": of = _line(of)
+        if not _day(day) or day > _today(now) or not isinstance(rows, list) or not 0 < len(rows) <= L["list_max"]: raise Refused("fields")
+        if of and not s.db.execute("select 1 from qy_linklist where owner=? and site=? and of=?", (owner, site, of)).fetchone() and s.db.execute("select count(*) from qy_linklist where owner=? and site=? and of<>''", (owner, site)).fetchone()[0] >= L["rivals_max"]: raise Refused("plan_limit")
+        s._newest("select at from qy_linklist where owner=? and site=? and of=?", (owner, site, of), at)
+        for a, to in rows:
+            if not s.q.host_of(a) or len(a) > Q.ROBOT["address_max"] or (to is not None and (of or s.q.host_of(to) != site or len(to) > Q.ROBOT["address_max"])): raise Refused("fields")
+        old = s.db.execute("select day from qy_linklist where owner=? and site=? and of=?", (owner, site, of)).fetchone()
+        s.db.execute("delete from qy_link where owner=? and site=? and of=? and last_day<?", (owner, site, of, old[0] if old and old[0] != day else ""))
+        s.db.execute("insert or replace into qy_linklist values(?,?,?,?,?)", (owner, site, of, day, at))
+        s.db.executemany("insert or replace into qy_link values(?,?,?,?,?,?)", [(owner, site, of, a, to or "", day) for a, to in rows])
+        return site
+
+    def _links_out(s, owner, d, at, now):
+        site = s.q.keep._own(owner, d["site"])
+        if not s.db.execute("delete from qy_linklist where owner=? and site=? and of=?", (owner, site, d["of"])).rowcount: raise Refused("not_found")
+        s.db.execute("delete from qy_link where owner=? and site=? and of=?", (owner, site, d["of"]))
+        return site
+
+    def links(s, owner, site):
+        """Each list with its links and those of the list before, in the shape the screens use."""
+        out = {}
+        for of, day in s.db.execute("select of, day from qy_linklist where owner=? and site=? order by of", (owner, site)).fetchall():
+            l = s.db.execute("select address, target, last_day from qy_link where owner=? and site=? and of=? order by address, target", (owner, site, of)).fetchall()
+            out[of] = {"day": day, "links": [{"from": a, "to": t or None} for a, t, x in l if x == day], "gone": [{"from": a, "to": t or None} for a, t, x in l if x != day]}
+        return out
 
     # ---- answers of AI assistants
     def facts(s, owner, site): return [dict(zip(("name", "value", "source"), r)) for r in s.db.execute("select name, value, source from qy_fact where owner=? and site=? order by name", (owner, site))]
@@ -168,15 +199,18 @@ class QueryDesk:
         s.db.executemany("insert or replace into qy_shown values(?,?,?,?,?,?,?)", [(owner, site, p, norm(w), day, a, b) for p, w, day, a, b in rows if s.q.host_of(p) == site and _day(day) and _whole(a) and _whole(b)]); s.db.commit()
 
     def old_pages(s, owner, site, now=None):
-        """Every page that answers, in the shape of QyOldPage. Sales and links from others are not known here and are said to be unknown (null)."""
+        """Every page that answers, in the shape of QyOldPage. Sales are not known here, and links only from the business's own list; what is not known is null."""
         t = Q._now(now); since = _today(t - 365 * Q.DAY); s.q._site(owner, site)
         seen = dict(s.db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day>=? group by page", (owner, site, since)))
         changed, law, out = dict(s.db.execute("select page, day from qy_changed where owner=? and site=?", (owner, site))), {p for p, in s.db.execute("select page from qy_law where owner=? and site=?", (owner, site))}, []
+        mine = s.links(owner, site).get(""); to = {}
+        for x in (mine or {"links": []})["links"]: to.setdefault(x["to"], set()).add(s.q.host_of(x["from"]))
+        whole = bool(mine) and all(x["to"] for x in mine["links"])          # a list without target pages says nothing about one page
         for a, ans in s.db.execute("select address, answer from qy_page where owner=? and site=? order by address", (owner, site)).fetchall():
             x = json.loads(ans)
             if x.get("status") != 200 or x.get("hops") or x.get("file"): continue
             w = s.db.execute("select word, sum(shows), sum(clicks) from qy_shown where owner=? and site=? and page=? and day>=? group by word order by 3 desc, 2 desc, 1", (owner, site, a, since)).fetchall()
-            out.append({"address": a, "word": w[0][0] if w else "", "clicks": max(seen.get(urllib.parse.urlsplit(a).path or "/", 0), sum(r[2] for r in w)), "shows": sum(r[1] for r in w), "sales": None, "linking": None, "changed_days": (t // Q.DAY - _ago(changed[a]) // Q.DAY) if a in changed else None, "law": a in law})
+            out.append({"address": a, "word": w[0][0] if w else "", "clicks": max(seen.get(urllib.parse.urlsplit(a).path or "/", 0), sum(r[2] for r in w)), "shows": sum(r[1] for r in w), "sales": None, "linking": len(to[a]) if a in to else 0 if whole else None, "changed_days": (t // Q.DAY - _ago(changed[a]) // Q.DAY) if a in changed else None, "law": a in law})
         return out
 
     def changed(s, owner, site, rows):

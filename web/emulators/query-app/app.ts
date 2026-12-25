@@ -84,8 +84,9 @@ function main(): void {
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLElement, a = i.dataset?.["enter"]; if (e.key === "Enter" && a) { e.preventDefault(); KEYS.hide(); V.act(a); draw(); } });
   document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement & HTMLSelectElement;
     if (i.dataset?.["qcol"]) { V.column(i.dataset["qcol"] as "word" | "count", Number(i.value)); draw(); }
-    else if (i.dataset?.["qpick"]) { V.f[i.dataset["qpick"]] = i.value; if (i.dataset["qpick"] === "sendway") draw(); }
-    else if (i.hasAttribute?.("data-qfile") && i.files?.[0]) void i.files[0].arrayBuffer().then((b) => V.file(new Uint8Array(b))).then(draw); });
+    else if (i.dataset?.["qpick"]) { V.f[i.dataset["qpick"]] = i.value; if (["sendway", "lkof", "anfact"].includes(i.dataset["qpick"])) draw(); }
+    else if (i.dataset?.["qfile"] === "log" && i.files?.[0]) void V.log(i.files[0]).then(draw);
+    else if (i.hasAttribute?.("data-qfile") && i.files?.[0]) { const kind = i.dataset["qfile"] ?? ""; void i.files[0].arrayBuffer().then((b) => V.file(new Uint8Array(b), kind)).then(draw); } });
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); refit(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined);
     // the sandbox cloud answers what was sent a moment ago; never in the middle of typing

@@ -62,4 +62,13 @@ class Desk(unittest.TestCase):
         self.q.end_google("m", SITE, "owner"); self.assertEqual(self.q.db.execute("select count(*) from qy_shown").fetchone()[0], 0); self.q.forget("m"); self.assertFalse([t for t in D.QueryDesk.TABLES if self.q.db.execute(f"select 1 from {t} where owner='m'").fetchone()])
 
 
+    def test_link_lists_keep_what_was_lost(self):
+        self.q.check.start("m", "staff", SITE, self.t); self.run_all(); f = lambda of, day, rows, **k: self.go("links", {"of": of, "day": day, "rows": rows}, **k)
+        self.assertEqual(f("", "2026-11-01", [["https://a.example/1", AT + "/rye"], ["https://b.example/1", AT + "/"]]), "accepted"); self.assertEqual(f("", "2026-12-01", [["https://a.example/1", AT + "/rye"], ["https://a.example/2", AT + "/rye"]]), "accepted"); x = self.d.links("m", SITE)[""]
+        self.assertEqual((len(x["links"]), [g["from"] for g in x["gone"]]), (2, ["https://b.example/1"])); r = {p["address"][len(AT):]: p["linking"] for p in self.d.old_pages("m", SITE, self.t)}; self.assertEqual((r["/rye"], r["/cakes"]), (1, 0))
+        self.assertEqual(f("", "2026-12-20", [["https://a.example/1", AT + "/rye"]]), "accepted"); self.assertEqual([g["from"] for g in self.d.links("m", SITE)[""]["gone"]], ["https://a.example/2"], "only the list before is kept")
+        self.assertEqual(f("Rival", "2026-12-01", [["https://a.example/1", None]]), "accepted"); self.assertEqual(f("Rival", "2026-12-01", [["https://a.example/1", AT]]), "fields"); self.assertEqual(f("", "2026-12-02", [["https://a.example/1", "https://other.example/"]]), "fields"); self.assertEqual(f("", "2026-12-24", [["https://a.example/1", None]], role="viewer"), "not_allowed")
+        self.assertEqual(self.go("links_out", {"of": ""}), "accepted"); self.assertEqual(self.go("links_out", {"of": ""}), "not_found"); self.assertEqual(list(self.d.links("m", SITE)), ["Rival"])
+
+
 if __name__ == "__main__": unittest.main()
