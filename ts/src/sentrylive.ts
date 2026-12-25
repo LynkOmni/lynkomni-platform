@@ -148,6 +148,15 @@ export class LiveSentry {
     return { ok: true };
   }
 
+  /** Someone nobody had heard from was heard again. It is written down; a person still closes the incident, and a call for help stays one. */
+  heard(id: string, who: string): SnRes {
+    const i = this.incident(id);
+    if (!i || i.closed || i.kind === "sos") return snNo("no_incident");
+    if (i.about !== who) return snNo("not_allowed");
+    this.step(i, who, "safe");
+    return { ok: true };
+  }
+
   close(id: string, by: string, outcome: SnOutcome, text: string): SnRes {
     const i = this.incident(id);
     if (!i || i.closed) return snNo("no_incident");
