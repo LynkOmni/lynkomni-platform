@@ -4704,12 +4704,168 @@
    "name": "LynkRecover",
    "kind": "engine",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Stripe revenue recovery (Smart Retries, automatic card updates, customer emails, automations and recovery analytics), with Butter Payments, FlexPay and FlyCode compared for backup ways to pay and coordinated messages",
+   "sources": [
+    "https://docs.stripe.com/billing/revenue-recovery",
+    "https://docs.stripe.com/billing/revenue-recovery/smart-retries",
+    "https://docs.stripe.com/billing/revenue-recovery/customer-emails",
+    "https://support.stripe.com/questions/payments-recovered-by-stripe",
+    "https://www.chargebee.com/docs/payments/flexpay.html",
+    "https://www.flycode.com/flycode-vs-butter-payments"
+   ],
+   "gaps": [
+    {
+     "id": "retry_timing",
+     "leader": "Retries at the best time, learned from a very large number of payments",
+     "lynkomni": "The best hour and the best days of the month from the business's own answers, once there are enough; a safe ladder for each reason until then",
+     "built": true,
+     "where": "core/recovery.py best_hour, best_days, next_try"
+    },
+    {
+     "id": "hard_declines",
+     "leader": "No retry after a hard decline",
+     "lynkomni": "Each reason has its own path: wait, another way, ask the customer, or stop for good",
+     "built": true,
+     "where": "core/recovery.py does"
+    },
+    {
+     "id": "card_updates",
+     "leader": "Saved cards renewed by the card networks",
+     "lynkomni": "A card the provider reports as renewed is tried at once",
+     "built": true,
+     "where": "services/recovery.py way_updated"
+    },
+    {
+     "id": "backup_way",
+     "leader": "Another saved card is tried when the first fails (FlyCode)",
+     "lynkomni": "The customer's own second and third way, in their order, each inside its own cap",
+     "built": true,
+     "where": "services/recovery.py _plan"
+    },
+    {
+     "id": "emails",
+     "leader": "Emails when a payment fails, a card ends or the customer must confirm",
+     "lynkomni": "Messages on the days the business set, with what is tried next, what can be chosen and what happens at the end; never two within two days, none once paid",
+     "built": true,
+     "where": "services/recovery_automations.py tell; services/recovery.py tick"
+    },
+    {
+     "id": "before_expiry",
+     "leader": "An email a month before a card ends",
+     "lynkomni": "Told once, thirty days before any saved way ends",
+     "built": true,
+     "where": "services/recovery.py ends_soon"
+    },
+    {
+     "id": "policies",
+     "leader": "Different retry rules for different customers through automations",
+     "lynkomni": "Up to ten policies by amount and kind of payment, each with its window, days of grace and end",
+     "built": true,
+     "where": "services/recovery.py set_policy"
+    },
+    {
+     "id": "own_page",
+     "leader": "A hosted page to update the card",
+     "lynkomni": "Fix my payment: the plain reason, another way, a cash code or parts, without signing in",
+     "built": true,
+     "where": "services/checkout.py fix_link"
+    },
+    {
+     "id": "choices",
+     "leader": "Pause or cancel only through the business",
+     "lynkomni": "The customer chooses parts, another day, a new way or no more tries, at no charge",
+     "built": true,
+     "where": "services/recovery.py choose"
+    },
+    {
+     "id": "analytics",
+     "leader": "Failure and recovery rates, recovered volume",
+     "lynkomni": "Rates by number and by amount, per currency, by reason and by what brought it back, counted only on the provider's confirmation",
+     "built": true,
+     "where": "services/recovery.py figures"
+    },
+    {
+     "id": "staff_list",
+     "leader": "Recent failed payments of the largest customers",
+     "lynkomni": "A call list with the largest first, only what machines did not bring back",
+     "built": true,
+     "where": "services/recovery.py call_list"
+    },
+    {
+     "id": "network_rules",
+     "leader": "Retries kept inside the card networks' limits (FlyCode)",
+     "lynkomni": "Never more than eight tries of one way in thirty days, over all of a customer's payments",
+     "built": true,
+     "where": "core/recovery.py way_open"
+    },
+    {
+     "id": "outage",
+     "leader": "None found",
+     "lynkomni": "While a provider itself has a fault every try waits and none counts; the owner hears once",
+     "built": true,
+     "where": "core/recovery.py outage"
+    },
+    {
+     "id": "double_pay",
+     "leader": "None found",
+     "lynkomni": "Paid by link while a try is on its way: the late yes is owed back at once, never a second payment",
+     "built": true,
+     "where": "services/recovery.py answer"
+    },
+    {
+     "id": "offline",
+     "leader": "None found",
+     "lynkomni": "Payments queued offline are followed until they are answered",
+     "built": true,
+     "where": "services/recovery.py left_waiting"
+    },
+    {
+     "id": "screens",
+     "leader": "A dashboard for retries, emails and analytics",
+     "lynkomni": "The shop's and the customer's screens for all of this",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "routing",
+     "leader": "A failed payment is sent through another payment company (FlyCode, Chargebee)",
+     "lynkomni": "A second signed provider for the same way to pay",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "scale_data",
+     "leader": "Models trained on payments of millions of businesses",
+     "lynkomni": "Learned across businesses only as totals, never a customer's data, once there is real volume",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "REC-01",
+    "REC-02",
+    "REC-03",
+    "REC-04",
+    "REC-05",
+    "REC-06",
+    "REC-07",
+    "REC-08",
+    "REC-09",
+    "REC-10",
+    "REC-11",
+    "REC-12",
+    "REC-13",
+    "REC-14",
+    "REC-15",
+    "REC-16",
+    "REC-17",
+    "REC-18",
+    "REC-19",
+    "REC-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-25"
   },
   {
    "id": "hub",

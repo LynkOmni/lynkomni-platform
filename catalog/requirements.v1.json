@@ -15026,6 +15026,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "REC-01",
+   "title": "No money on monday paid a week later",
+   "does": "Failed 1 March at noon. Tries on day 3 (4 March), 5 more (9 March): the second goes through. One case, two requests, won after 8 days.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-02",
+   "title": "A closed card goes to the way she agreed to next",
+   "does": "Her card is closed. She agreed to mobile money as her second way: it is asked at once, the card never again.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-03",
+   "title": "Nothing beyond her cap and nothing after she ends it",
+   "does": "Her cap is 50.00. 49.00 may be asked, 51.00 never. She ends the instruction on day 2: the try of day 3 is not made.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-04",
+   "title": "She pays by link while the card is being asked",
+   "does": "The try is on its way when she pays with the link. The card's late yes is money owed back, never a second payment.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-05",
+   "title": "The network is down for a night",
+   "does": "A fault of the network waits 1, 6, then 24 hours and never counts as a try of hers. The count stays 1 (the first), so three real tries are left.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-06",
+   "title": "The provider falls over and two hundred tries wait",
+   "does": "Five of six answers in the hour are the provider's own fault: 8,333 of 10,000, over 8,000. Every due try waits an hour, the owner hears once, nobody's tries are used up.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-07",
+   "title": "Two policies for small and large",
+   "does": "From 1,000.00 up: 45 days and the amount stays owed. 999.99 follows the small policy and is paused after 10 days.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-08",
+   "title": "The best hour comes from the shops own answers",
+   "does": "At 08 h 9 of 10 went through, at 15 h 4 of 10: together 13 of 20, 6,500 of 10,000. 08 h has 9,000, clearly better, so the next try is at 08. With 19 answers there is no history yet and the hour of her last payment, 14, stays.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-09",
+   "title": "The day wages come",
+   "does": "After an empty account, tries on the 25th went through 9 of 10 times, other days 2 of 10. Failed on 18 March: the plain day is the 21st; the 25th is within the week, so she is asked then. Failed on 1 March, the 25th is too far: the 4th stays.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-10",
+   "title": "Never more than eight tries in thirty days",
+   "does": "Two subscriptions on one card: seven tries were used by the first. The second case's first failure is the eighth, so the card is not asked again until the oldest is thirty days old.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-11",
+   "title": "The bank sends a new card",
+   "does": "The card had ended. On day 4 the provider reports the renewed card: it is tried at once and goes through, and counts as brought back by the new card.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-12",
+   "title": "A safety stop and a dispute are never asked again",
+   "does": "A payment stopped for safety and one she disputed: no try, no second way, no message.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-13",
+   "title": "Four messages at most and none once paid",
+   "does": "Messages on days 0, 3, 7 and 14. The round did not run from day 1 to day 8: on day 8 one message goes, not two. Paid on day 9: day 14 is silent.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-14",
+   "title": "She pays in three parts",
+   "does": "100.00 in three parts a fortnight apart: 33.34, 33.33, 33.33, together 100.00. The large try stops. Nobody else may choose for her.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-15",
+   "title": "Ask me on the fifth and the thirty first",
+   "does": "She asks for the 5th: the try is on 5 March. The 31st is 30 days away, past the 21 days: refused. Moving a due day: 31 becomes 28 February, and 5 after 31 January becomes 5 February.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-16",
+   "title": "A shop nine hours ahead",
+   "does": "The shop's clock is nine hours ahead. Failed 1 March 20:00 UTC is 2 March there. The third day is 5 March, 09:00 there, 00:00 UTC.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-17",
+   "title": "The owner reads the truth",
+   "does": "Six customers, 10.00 to 60.00. Won: 10, 20 and 30 (two by trying again, one by herself). Lost: 40 and 50. Open: 60. Rate 3 of 5: 6,000. Amount 60.00 of 150.00: 4,000. Failed 210.00. Four customers in another shop see no figures.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-18",
+   "title": "The call list starts with the largest",
+   "does": "Only what machines did not bring back: 500.00 and 20.00 wait for the customer, 90.00 has had three tries. The order is 500, 90, 20.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-19",
+   "title": "A card that ends soon is told before it fails",
+   "does": "Ends in 29 days: told once. Ends in 31 days: not yet. An instruction she ended: never.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-20",
+   "title": "Offline payments left waiting and a silent log",
+   "does": "Two payments queued offline on Friday: one answered, one not. The owner hears about the second after 24 hours, once a day. The whole log holds no customer, card, reason or amount.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
   }
  ]
 }

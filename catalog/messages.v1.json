@@ -2520,6 +2520,69 @@
    "note": "LynkRecover: a payment did not go through, with a link to choose another way to pay (67.9)"
   },
   {
+   "id": "payment_not_through",
+   "area": "money",
+   "trigger": "RecoveryMoved",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "billing@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "fix_payment"
+   ],
+   "build_section": 14,
+   "note": "LynkRecover: a payment did not go through; what is tried next, what the customer can choose and what happens at the end"
+  },
+  {
+   "id": "payment_ended",
+   "area": "money",
+   "trigger": "RecoveryMoved",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "billing@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "fix_payment"
+   ],
+   "build_section": 14,
+   "note": "LynkRecover: the days to pay are over; what the business does now, as it was told before"
+  },
+  {
+   "id": "way_ends_soon",
+   "area": "money",
+   "trigger": "WayEndsSoon",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "billing@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "fix_payment"
+   ],
+   "build_section": 14,
+   "note": "LynkRecover: a saved way to pay ends within thirty days, told once"
+  },
+  {
    "id": "card_renewal_soon",
    "area": "money",
    "trigger": "CardRenewalSoon",
