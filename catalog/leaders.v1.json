@@ -3447,36 +3447,36 @@
      "id": "state_reports",
      "leader": "State and provincial reporting with validation",
      "lynkomni": "Returns for a ministry built from the records with every total traced, checked before sending; totals only outside the school",
-     "built": false,
-     "build_in": "9B"
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
     },
     {
      "id": "early_warning",
      "leader": "An at-risk dashboard",
      "lynkomni": "A flag for a named person with its reasons, never a verdict and never sent by itself",
-     "built": false,
-     "build_in": "9B"
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
     },
     {
      "id": "transcripts",
      "leader": "Transcripts, class rank and grade point averages",
      "lynkomni": "A learner's record over the years with a check code, in up to two languages, moved to a new school with the guardian's agreement",
-     "built": false,
-     "build_in": "9B"
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
     },
     {
      "id": "offline",
      "leader": "Not named in the pages read",
      "lynkomni": "The school keeper device: registers, marks, cash fees and roll call without internet for days, joined once",
-     "built": false,
-     "build_in": "9B"
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
     },
     {
      "id": "move_in",
      "leader": "Data import",
      "lynkomni": "Learners, guardians, classes and past marks moved in with a check report",
-     "built": false,
-     "build_in": "9B"
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
     }
    ],
    "tasks_target": 20,

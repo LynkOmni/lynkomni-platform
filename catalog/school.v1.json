@@ -406,5 +406,55 @@
    10000
   ],
   "rule": "No learner has two exams at once, and no room holds more than its seats. Neighbours sit different papers wherever there are enough papers, and where not it is said. Extra time and a separate room are for those the school agreed them for, and the seating plan never says why."
+ },
+ "years": {
+  "year_end": {
+   "outcomes": [
+    "up",
+    "repeat",
+    "finished"
+   ],
+   "decide": [
+    "owner",
+    "head"
+   ],
+   "rule": "At the end of a year a head decides for each learner, with a reason when a learner repeats. LynkAssist proposes nothing here. The year's record is then closed and never changes."
+  },
+  "transcript": {
+   "issue": [
+    "owner",
+    "head"
+   ],
+   "code_groups": 3,
+   "rule": "A learner's record over the years is issued by a head to the grown learner or a guardian who may see it. Its check code answers only whether it is real, still valid and for which years: never a mark or a name. A wrong one is cancelled with a reason and stays answerable as cancelled. A code is kept only as a fingerprint."
+  },
+  "transfer": {
+   "rule": "A learner's record goes to another school only when a guardian who may see it, or the grown learner, agrees. It holds report cards, attendance and the years; health notes only when that is agreed too; never fees owed, incidents or what a court ordered. The new school sees where it came from and that nothing was changed on the way."
+  },
+  "returns": {
+   "make": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "approve": [
+    "owner",
+    "head"
+   ],
+   "rule": "A return to a ministry is made of totals, each traced to the learners it counts inside the school and to none outside. What does not add up is said before it is sent. Someone who did not make it approves it, and one that was sent never changes: a correction is a new one that names the old one. It goes only through the signed register partner, or as a file the school sends itself."
+  },
+  "early": {
+   "look": [
+    "owner",
+    "head",
+    "counsellor"
+   ],
+   "drop_bp": 1500,
+   "incidents": 3,
+   "rule": "A flag lists its reasons and goes to a named person, never to the learner, the guardians or another school. Safeguarding, bullying, health and money are never among the reasons. It decides nothing. The person writes what they did, or that nothing is needed, and the same reasons do not come back until something new happens."
+  },
+  "keeper": {
+   "rule": "One device keeps the school going without internet for days. What each device did waits sealed, in its own order, and joins once. Two devices that say different things about one learner are kept side by side for a person to settle, never overwritten."
+  }
  }
 }
