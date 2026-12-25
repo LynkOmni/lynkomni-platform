@@ -42,14 +42,14 @@
   "qy_f_search": "在搜尋中可見",
   "qy_f_title": "頁面標題",
   "qy_fell": "造訪量為什麼下降",
-  "qy_fell_sub": "比上個月少了 {n} 次訪問。",
+  "qy_fell_sub": "比上個月少了 {n} 次造訪。",
   "qy_fewer": "顯示較少",
   "qy_fixes": "等待人工處理的修正",
   "qy_fixes_sub": "LynkAssist 和員工撰寫草稿。由店主或經理核准。每項修正可在 90 天內復原。",
   "qy_forecast": "廣告可能帶來什麼",
   "qy_forecast_sub": "先買最便宜的點按。更改預算看看。",
   "qy_found": "需修正：{n} 項",
-  "qy_found_sub": "已讀頁面：{p} 個，已做檢查：{n} 項。能帶來最多訪問的排在前面。",
+  "qy_found_sub": "已讀頁面：{p} 個，已做檢查：{n} 項。能帶來最多造訪的排在前面。",
   "qy_gap": "連結了競爭對手卻沒有連結您的網站",
   "qy_gap_sub": "只列出連結了 {n} 個或更多競爭對手的網站。",
   "qy_go_offline": "試試離線",
@@ -146,7 +146,7 @@
   "qy_v_tablet": "平板電腦",
   "qy_v_website": "其他網站",
   "qy_voice": "您在這些搜尋中的占比",
-  "qy_voice_sub": "在您追蹤的詞帶來的所有訪問中，屬於您的訪問。",
+  "qy_voice_sub": "在您追蹤的詞帶來的所有造訪中，屬於您的造訪。",
   "qy_whole": "輸入預算（例如 320）和 0 到 99 之間的買家數。",
   "qy_why_needs_reason": "請先寫原因，讓作者知道要改什麼。",
   "qy_why_no": "如果拒絕，請寫原因",
@@ -167,6 +167,6 @@
   "qy_wrong_sub": "已發現，追溯到頁面，並在兩週後再次詢問。",
   "qy_yes": "核准",
   "qy_you_are": "您是",
-  "qy_your_address": "您的-lynk-地址"
+  "qy_your_address": "您的-lynk-網址"
  }
 }
