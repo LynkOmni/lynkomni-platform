@@ -3,7 +3,7 @@
 Copy the link LynkDev shows you and give it the class `lynk-continue`. There is no script, no cookie, and nothing is sent to LynkOmni before the visitor taps.
 
 ```html
-<link rel="stylesheet" href="https://lynkomni.com/developers/signin-button/lynk-button.css" integrity="sha384-3sHIGIJ7x/vqzLVIMyucGgnlzB+qwRPPW0zSaXp5MWF5D7W6s2mzdTaX8NOThj/1" crossorigin="anonymous">
+<link rel="stylesheet" href="https://lynkomni.com/developers/signin-button/lynk-button.css" integrity="sha384-Lnx2DkTC8Cg8tzT27A5jG+F/4p7NFcFrcUo7tTR79Kwfl/RxCM1IjBvgOkk/sZvW" crossorigin="anonymous">
 
 <a class="lynk-continue" lang="en" href="THE LINK FROM LYNKDEV">Continue with LynkOmni</a>
 ```

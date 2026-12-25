@@ -47,5 +47,5 @@ export function elPractise(app: string, s: ElSetup, who: ElSample, at: number): 
 /** What the app hears later from a sample person who stops it or locks the account, or null. */
 export function elLater(app: string, who: ElSample, at: number): Record<string, unknown> | null {
   const does = ELSEWHERE.practice.people[who].does, kind = does === "stops" ? "sharing-stopped" : does === "locks" ? "session-revoked" : null; if (!kind) return null;
-  return { iss: ELSEWHERE.practice.issuer, aud: app, iat: at, sub_id: { format: "iss_sub", iss: ELSEWHERE.practice.issuer, sub: `practice-${who}` }, events: { [ELSEWHERE.signals[kind]]: { event_timestamp: at, ...(kind === "sharing-stopped" ? { delete_request: "sample" } : {}) } } };
+  return { iss: ELSEWHERE.practice.issuer, aud: app, iat: at, sub_id: { format: "iss_sub", iss: ELSEWHERE.practice.issuer, sub: `practice-${who}` }, events: { [["https:", "", ELSEWHERE.signals[kind]].join("/")]: { event_timestamp: at, ...(kind === "sharing-stopped" ? { delete_request: "sample" } : {}) } } };
 }

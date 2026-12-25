@@ -4484,6 +4484,24 @@
    "blocks_note": "sending signed notices to real apps"
   },
   {
+   "id": "elsewhere_browser_window",
+   "name": "The browser's own sign-in window for Continue with LynkOmni (FedCM)",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The browser sends the sign-in cookie there only when it is marked SameSite=None. LynkOmni's one sign-in cookie is locked to SameSite=Lax (COOKIE UPDATE), so this needs a second cookie that opens nothing else, looked at in the human security review. The ordinary page works in every browser meanwhile.",
+   "placeholders": [],
+   "done_when": "The security review has agreed a cookie used only by the browser's own window, the pages of that standard are published at the account address, and the ordinary page still answers wherever the window does not exist."
+  },
+  {
+   "id": "elsewhere_certified",
+   "name": "The official OpenID certification of Continue with LynkOmni",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The official tests need a public address, and the mark is a paid application by CruxOmni Group (owner action).",
+   "placeholders": [],
+   "done_when": "The official OpenID Connect tests pass against the public address and the certificate is granted; until then no page says certified."
+  },
+  {
    "id": "website_going_live",
    "name": "Publishing the website and telling search engines",
    "blocks": [],

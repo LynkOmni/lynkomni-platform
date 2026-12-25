@@ -5699,7 +5699,7 @@
     {
      "id": "sign_in_elsewhere",
      "leader": "Signs people in to other companies' apps",
-     "lynkomni": "In part: Continue with LynkOmni works in the cloud on the open standards, each app with its own number for a person, each fact with its own yes, apps told of a sign-out; its screens and button come next",
+     "lynkomni": "In part: Continue with LynkOmni works on the open standards for people, on another screen with a code, and for developers (practice people, checker, safe changes, ready button and guide), with danger signals and Hide my email; still to come: the owner's page for work apps, joining and leaving through SCIM, older apps through SAML, and the browser's own sign-in window",
      "built": false,
      "where": "identity/elsewhere.py, core/elsewhere.py",
      "build_in": "11"
