@@ -126,7 +126,7 @@ function wall(what: "map" | "vehicles"): void {
 /** Is it real? on a wall: the code people scan to check something on their own phone. Nobody's result ever shows here. */
 function checkWall(): void {
   const el = $("#screen"), a = "https://lynkomni.com/verify";
-  el.innerHTML = `<header class="ab-head"><h2>${esc(t("sp_check"))}</h2><span>${esc(t("ds_place"))}</span><span class="ab-clock">${esc(clock(Date.now()))}</span></header><div class="ck-wall">${qrSvg(a, a.slice(8), esc)}<div><p>${esc(t("sp_check_how"))}</p><p><strong translate="no"><bdi dir="ltr">${a.slice(8)}</bdi></strong></p></div></div><footer class="ab-foot">${look().powered}</footer>`;
+  el.innerHTML = `<header class="ab-head"><h2>${esc(t("sp_check"))}</h2><span>${esc(t("ds_place"))}</span><span class="ab-clock">${esc(clock(Date.now()))}</span></header><div class="ck-wall" data-wait-area data-shape="media">${qrSvg(a, a.slice(8), esc)}<div><p>${esc(t("sp_check_how"))}</p><p><strong translate="no"><bdi dir="ltr">${a.slice(8)}</bdi></strong></p></div></div><footer class="ab-foot">${look().powered}</footer>`;
   const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<p>${esc(t("sp_check_kept"))}</p>`;
 }
 /** What the owner decided for this screen (ts/src/screenplan.ts): kept on the device, followed without internet. */
@@ -142,7 +142,7 @@ let REFIT: (() => void) | undefined;
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tv"), screens: [$("#screen")], turn: spTurn(PLAN, S.turn, true), width: 724, sidewaysWidth: 460, shape: { width: 1920, height: 1080, device: "queue-display" } }, REFIT);
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); }
 function drawScreen(): void {
-  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.dataset["alone"] = "";
   Q.tier = S.tier as AtTier; Q.voice = S.second && S.second !== S.lang ? [S.lang, S.second] : [S.lang];
   const top = Q.tickets.filter((x) => x.state === "called").sort((a, b) => (b.calledAt ?? 0) - (a.calledAt ?? 0))[0];
   SV.tier = S.tier as AtTier;

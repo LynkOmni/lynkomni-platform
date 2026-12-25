@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+Wav0vVnrhWXLZf4vn98oFes/pDrsg8xJ2NwLInjBuM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-dcHOzZP5tekIxFsV4Hug1bgdSnYJz4RExMWdzDgHfC0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Tracker App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of a worker&#39;s phone used as a tracker with LynkMotion: the worker agrees first, the position is shared only during the shift and only with the owner and managers, sharing stops in one tap, the phone reports less often on a low battery, and positions made offline are kept and sent when a link exists.">
@@ -1758,7 +1758,7 @@ function wireBusy(root, t) {
 const WAIT_AREA = ".body, .rbody, .qp-body, .sp-body, .home, .tiles12, .display-main, [data-wait-area]";
 const ARRIVES_MS = 900;
 const PAGE_RETRY = "ph:retry";
-const UPDATING_MS = 1200;
+const UPDATING_MS = 1200, ALONE_AGAIN_MS = 5000;
 const FIRST_OPEN_WORD = "emk_first_open";
 class PageWait {
     firstOpen = false;
@@ -1803,16 +1803,16 @@ class PageWait {
             return;
         }
         const phase = loadingPhase(elapsed, false);
-        const shape = area.dataset["shape"] ?? "list";
+        const alone = screen.dataset["alone"] !== undefined, shape = area.dataset["shape"] ?? "list";
         if (phase === "nothing")
             area.style.visibility = "hidden"; // nothing new before 300 ms, and nothing jumps
         else {
             if (w.shown === null)
                 w.shown = now;
             area.innerHTML = skeletonHtml(shape, o.t("loading")) + (phase === "slow"
-                ? `<p class="ph-slow" role="status">${phEsc(o.t("ph_slow"))} <button type="button" class="${phEsc(o.retryClass)}" data-act="${phEsc(o.retryAct)}">${phEsc(o.t("action_retry"))}</button></p>` : "");
+                ? `<p class="ph-slow" role="status">${phEsc(o.t("ph_slow"))}${alone ? "" : ` <button type="button" class="${phEsc(o.retryClass)}" data-act="${phEsc(o.retryAct)}">${phEsc(o.t("action_retry"))}</button>`}</p>` : "");
         }
-        const next = phase === "nothing" ? TIMING.SHOW_AFTER - elapsed : online ? Math.max(ARRIVES_MS - elapsed, holdFor(w.shown ?? now, now), 50) : TIMING.SLOW_AFTER - elapsed;
+        const next = phase === "nothing" ? TIMING.SHOW_AFTER - elapsed : online ? Math.max(ARRIVES_MS - elapsed, holdFor(w.shown ?? now, now), 50) : phase === "slow" && alone ? ALONE_AGAIN_MS : TIMING.SLOW_AFTER - elapsed;
         if (next > 0 && typeof window !== "undefined")
             window.setTimeout(() => o.redraw(), next + 5);
     }

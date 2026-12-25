@@ -53,14 +53,14 @@ const mwMap = (label: string): string => `<div class="mw-map" role="img" aria-la
 /** The map of the place, for everyone. */
 export function mwPlaceHtml(w: LiveMapWall, L: MwLook): string {
   const { t } = L, l = w.places();
-  return `${mwHead(L.place, L, t("mw_map"))}<div class="mw">${mwMap(t("mw_map"))}<ul class="mw-list" data-order="fixed" data-why="time_size"><li class="mw-here"><i class="mw-dot"></i><strong>${mwE(t("mw_here"))}</strong></li>${l.map((p) => `<li><b class="mw-n">${L.digits(p.n)}</b><span><strong><bdi>${mwE(p.name)}</bdi></strong><small>${mwE(t("mw_away", { d: L.far(p.m) }))}</small></span></li>`).join("")}</ul></div><footer class="ab-foot">${L.footer}</footer>`;
+  return `${mwHead(L.place, L, t("mw_map"))}<div class="mw" data-wait-area data-shape="media">${mwMap(t("mw_map"))}<ul class="mw-list" data-order="fixed" data-why="time_size"><li class="mw-here"><i class="mw-dot"></i><strong>${mwE(t("mw_here"))}</strong></li>${l.map((p) => `<li><b class="mw-n">${L.digits(p.n)}</b><span><strong><bdi>${mwE(p.name)}</bdi></strong><small>${mwE(t("mw_away", { d: L.far(p.m) }))}</small></span></li>`).join("")}</ul></div><footer class="ab-foot">${L.footer}</footer>`;
 }
 export const mwSay = (r: MwRow, L: Pick<MwLook, "t" | "clock">): string => (r.state === "moving" ? L.t("mw_moving") : r.state === "help" ? L.t("mw_needs") : L.t(r.state === "parked" ? "mw_parked" : "mw_silent", { time: L.clock(r.since) }));
 /** The vehicles, only on a screen no customer can see. */
 export function mwUnitsHtml(w: LiveMapWall, L: MwLook): string {
   const { t } = L, v = w.view(L.now); if (!w.private) return `${mwHead(t("mw_vehicles"), L, L.place)}<p class="ab-none">${mwE(t("mw_rule"))}</p><footer class="ab-foot">${L.footer}</footer>`;
   const alarm = v.all.filter((r) => r.state === "help").map((r) => `<p class="mw-help" role="alert">${L.icon("ui-warning")}<strong>${mwE(t("mw_help", { name: r.name }))}</strong></p>`).join("");
-  return `${mwHead(t("mw_vehicles"), L, L.place)}${L.online ? "" : `<p class="notice" role="status">${mwE(t("mw_offline"))}</p>`}${alarm}<div class="mw">${mwMap(t("mw_vehicles"))}${v.rows.length ? `<ul class="mw-list" data-order="fixed" data-why="time_size">${v.rows.map((r) => `<li data-unit="${r.state}"><b class="mw-n">${L.digits(r.n)}</b><span><strong><bdi>${mwE(r.name)}</bdi></strong><small>${mwE(mwSay(r, L))}</small></span></li>`).join("")}</ul>` : `<p class="ab-none">${mwE(t("mw_none"))}</p>`}</div>
+  return `${mwHead(t("mw_vehicles"), L, L.place)}${L.online ? "" : `<p class="notice" role="status">${mwE(t("mw_offline"))}</p>`}${alarm}<div class="mw" data-wait-area data-shape="media">${mwMap(t("mw_vehicles"))}${v.rows.length ? `<ul class="mw-list" data-order="fixed" data-why="time_size">${v.rows.map((r) => `<li data-unit="${r.state}"><b class="mw-n">${L.digits(r.n)}</b><span><strong><bdi>${mwE(r.name)}</bdi></strong><small>${mwE(mwSay(r, L))}</small></span></li>`).join("")}</ul>` : `<p class="ab-none">${mwE(t("mw_none"))}</p>`}</div>
     <footer class="ab-foot">${v.pages > 1 ? `<span><bdi dir="ltr">${L.digits(v.page + 1)} / ${L.digits(v.pages)}</bdi></span>` : ""}${L.footer}</footer>`;
 }
 /** Draws the map into the page just written: every mark in view, the nearest that holds them all. The canvas is kept between draws, so the map never blinks. */
@@ -75,4 +75,4 @@ export class MapWallCanvas {
   }
 }
 /** The word an owner or a manager gives before the vehicles may show. */
-export const mwPrivateHtml = (on: boolean, may: boolean, t: MwLook["t"]): string => `<p class="sub">${mwE(t("mw_rule"))}</p><label class="mw-private"><input type="checkbox" data-in="mw:private" ${on ? "checked" : ""}${may ? "" : " disabled"}> <span>${mwE(t("mw_private"))}</span></label>`;
+export const mwPrivateHtml = (on: boolean, may: boolean, t: MwLook["t"]): string => `<p class="sub">${mwE(t("mw_rule"))}</p><label class="mw-private"><input type="checkbox" data-in="mw:private" ${on ? "checked" : ""}${may ? "" : " disabled data-why=\"shown\""}> <span>${mwE(t("mw_private"))}</span></label>`;

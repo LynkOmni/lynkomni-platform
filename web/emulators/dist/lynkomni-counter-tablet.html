@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2A/v9iKC8raQNTwr4fO66YOmfV3J1TiN0LpK57QtfSQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-3GWvk7dseYu1ZZm26za6TcuxY6o9v1bBl5OsWU8Euns='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkPOS counter till: a tablet on a stand with a customer-facing display, printer, scanner, cash drawer and card tap area. Real sale rules, sandbox partners.">
@@ -2092,7 +2092,7 @@ function wireBusy(root, t) {
 const WAIT_AREA = ".body, .rbody, .qp-body, .sp-body, .home, .tiles12, .display-main, [data-wait-area]";
 const ARRIVES_MS = 900;
 const PAGE_RETRY = "ph:retry";
-const UPDATING_MS = 1200;
+const UPDATING_MS = 1200, ALONE_AGAIN_MS = 5000;
 const FIRST_OPEN_WORD = "emk_first_open";
 class PageWait {
     firstOpen = false;
@@ -2137,16 +2137,16 @@ class PageWait {
             return;
         }
         const phase = loadingPhase(elapsed, false);
-        const shape = area.dataset["shape"] ?? "list";
+        const alone = screen.dataset["alone"] !== undefined, shape = area.dataset["shape"] ?? "list";
         if (phase === "nothing")
             area.style.visibility = "hidden"; // nothing new before 300 ms, and nothing jumps
         else {
             if (w.shown === null)
                 w.shown = now;
             area.innerHTML = skeletonHtml(shape, o.t("loading")) + (phase === "slow"
-                ? `<p class="ph-slow" role="status">${phEsc(o.t("ph_slow"))} <button type="button" class="${phEsc(o.retryClass)}" data-act="${phEsc(o.retryAct)}">${phEsc(o.t("action_retry"))}</button></p>` : "");
+                ? `<p class="ph-slow" role="status">${phEsc(o.t("ph_slow"))}${alone ? "" : ` <button type="button" class="${phEsc(o.retryClass)}" data-act="${phEsc(o.retryAct)}">${phEsc(o.t("action_retry"))}</button>`}</p>` : "");
         }
-        const next = phase === "nothing" ? TIMING.SHOW_AFTER - elapsed : online ? Math.max(ARRIVES_MS - elapsed, holdFor(w.shown ?? now, now), 50) : TIMING.SLOW_AFTER - elapsed;
+        const next = phase === "nothing" ? TIMING.SHOW_AFTER - elapsed : online ? Math.max(ARRIVES_MS - elapsed, holdFor(w.shown ?? now, now), 50) : phase === "slow" && alone ? ALONE_AGAIN_MS : TIMING.SLOW_AFTER - elapsed;
         if (next > 0 && typeof window !== "undefined")
             window.setTimeout(() => o.redraw(), next + 5);
     }

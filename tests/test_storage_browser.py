@@ -1,7 +1,7 @@
 """The browser check of COOKIE UPDATE (blueprint 99, build table 99.6): every page is opened and used a little, then everything it
 really keeps on the device (browser storage, cookies, offline databases, caches) is compared with catalog/storage.v1.json. Anything
 kept that is not listed fails. The website's Cookies page clears the visitor's own choices and keeps drafts. CI layout job."""
-import glob, os, unittest
+import glob, json, os, pathlib, unittest
 
 from core import storage as ST
 
@@ -73,6 +73,24 @@ class WhatPagesReallyKeep(unittest.TestCase):
         pg.click("#screen .kback"); pg.clock.run_for(47_000); self.assertTrue(pg.locator("#screen .ve-welcome").count(), "the welcome when nobody is here")
         pg.click("#screen .ve-start"); self.assertTrue(pg.locator("#screen .khome").count(), "the first touch only wakes the screen")
         pg.go_back(); self.assertNotIn("Zenobia", pg.content(), "going back never opens someone else's visit"); ctx.close()
+
+    def test_big_screens_and_kiosks_wait_well(self):
+        """Build section 13, row 83.6: the first time a shared screen opens, every view shows a shape of what is coming, then the content by
+        itself. Without internet it says it takes longer; a screen nobody can press tries again by itself, with no Retry button."""
+        reg = json.loads(pathlib.Path(ROOT, "catalog", "shared-screens.v1.json").read_text(encoding="utf-8"))["screens"]; alone = {k for k, v in reg.items() if not v["visit"]}; empty = []
+        for page in reg:
+            pg = self.browser.new_page(viewport={"width": 1280, "height": 1000}); pg.clock.install(); pg.goto("file://" + os.path.join(DIST, f"lynkomni-{page}.html")); pg.wait_for_selector("html[data-ready]", state="attached")
+            first = lambda on: pg.evaluate("(on) => { const b = document.querySelector('[data-kit=\"firstopen\"]'); b.checked = on; b.dispatchEvent(new Event('change', { bubbles: true })); }", on)
+            for st in pg.evaluate("() => [...document.querySelectorAll('#stateButtons [data-state]')].map((b) => b.dataset.state)"):
+                first(False); pg.evaluate("(s) => document.querySelector(`#stateButtons [data-state=\"${s}\"]`).click()", st); pg.clock.run_for(50)
+                if not pg.locator("#screen [data-wait-area]").count(): continue
+                want = pg.evaluate("() => document.querySelector('#screen').innerText.trim().length"); first(True); pg.clock.run_for(500)
+                if not pg.locator("#screen [class*=skel]").count(): empty.append(f"{page} {st}: no shape while it waits")
+                pg.clock.run_for(2_500)
+                if not want or pg.evaluate("() => document.querySelector('#screen').innerText.trim().length") < want / 2: empty.append(f"{page} {st}: the content never came")
+            if page in alone: self.assertEqual(pg.evaluate("() => document.querySelector('#screen').dataset.alone"), "", page)
+            pg.close()
+        self.assertEqual(empty, [])
 
     def test_a_signer_who_walks_away_leaves_nothing(self):
         """The signing tablet: the signer types a name and leaves. The tablet asks, then locks for the staff; nothing is signed and nothing stays."""

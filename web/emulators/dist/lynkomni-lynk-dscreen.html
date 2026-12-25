@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-V2L67/AKUznvfhswob58WwgA5SQ4t4Z4/pKUo3QLAcA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NVNHjI3mfYktz/MANnyUgmU8O/3hHHUQtglEl77VUrM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkDScreen</title>
 <meta name="description" content="Interactive emulator of LynkDScreen, the main calling screen of LynkQueue: the tickets being called and their counters, the chime and the voice, back soon, how many are waiting and the QR code to join, with or without internet.">
@@ -1765,7 +1765,7 @@ function wireBusy(root, t) {
 const WAIT_AREA = ".body, .rbody, .qp-body, .sp-body, .home, .tiles12, .display-main, [data-wait-area]";
 const ARRIVES_MS = 900;
 const PAGE_RETRY = "ph:retry";
-const UPDATING_MS = 1200;
+const UPDATING_MS = 1200, ALONE_AGAIN_MS = 5000;
 const FIRST_OPEN_WORD = "emk_first_open";
 class PageWait {
     firstOpen = false;
@@ -1810,16 +1810,16 @@ class PageWait {
             return;
         }
         const phase = loadingPhase(elapsed, false);
-        const shape = area.dataset["shape"] ?? "list";
+        const alone = screen.dataset["alone"] !== undefined, shape = area.dataset["shape"] ?? "list";
         if (phase === "nothing")
             area.style.visibility = "hidden"; // nothing new before 300 ms, and nothing jumps
         else {
             if (w.shown === null)
                 w.shown = now;
             area.innerHTML = skeletonHtml(shape, o.t("loading")) + (phase === "slow"
-                ? `<p class="ph-slow" role="status">${phEsc(o.t("ph_slow"))} <button type="button" class="${phEsc(o.retryClass)}" data-act="${phEsc(o.retryAct)}">${phEsc(o.t("action_retry"))}</button></p>` : "");
+                ? `<p class="ph-slow" role="status">${phEsc(o.t("ph_slow"))}${alone ? "" : ` <button type="button" class="${phEsc(o.retryClass)}" data-act="${phEsc(o.retryAct)}">${phEsc(o.t("action_retry"))}</button>`}</p>` : "");
         }
-        const next = phase === "nothing" ? TIMING.SHOW_AFTER - elapsed : online ? Math.max(ARRIVES_MS - elapsed, holdFor(w.shown ?? now, now), 50) : TIMING.SLOW_AFTER - elapsed;
+        const next = phase === "nothing" ? TIMING.SHOW_AFTER - elapsed : online ? Math.max(ARRIVES_MS - elapsed, holdFor(w.shown ?? now, now), 50) : phase === "slow" && alone ? ALONE_AGAIN_MS : TIMING.SLOW_AFTER - elapsed;
         if (next > 0 && typeof window !== "undefined")
             window.setTimeout(() => o.redraw(), next + 5);
     }
@@ -13373,7 +13373,7 @@ const mwHead = (title, L, sub) => `<header class="ab-head"><h2>${mwE(title)}</h2
 const mwMap = (label) => `<div class="mw-map" role="img" aria-label="${mwE(label)}"><div class="mw-marks" aria-hidden="true"></div></div>`;
 function mwPlaceHtml(w, L) {
     const { t } = L, l = w.places();
-    return `${mwHead(L.place, L, t("mw_map"))}<div class="mw">${mwMap(t("mw_map"))}<ul class="mw-list" data-order="fixed" data-why="time_size"><li class="mw-here"><i class="mw-dot"></i><strong>${mwE(t("mw_here"))}</strong></li>${l.map((p) => `<li><b class="mw-n">${L.digits(p.n)}</b><span><strong><bdi>${mwE(p.name)}</bdi></strong><small>${mwE(t("mw_away", { d: L.far(p.m) }))}</small></span></li>`).join("")}</ul></div><footer class="ab-foot">${L.footer}</footer>`;
+    return `${mwHead(L.place, L, t("mw_map"))}<div class="mw" data-wait-area data-shape="media">${mwMap(t("mw_map"))}<ul class="mw-list" data-order="fixed" data-why="time_size"><li class="mw-here"><i class="mw-dot"></i><strong>${mwE(t("mw_here"))}</strong></li>${l.map((p) => `<li><b class="mw-n">${L.digits(p.n)}</b><span><strong><bdi>${mwE(p.name)}</bdi></strong><small>${mwE(t("mw_away", { d: L.far(p.m) }))}</small></span></li>`).join("")}</ul></div><footer class="ab-foot">${L.footer}</footer>`;
 }
 const mwSay = (r, L) => (r.state === "moving" ? L.t("mw_moving") : r.state === "help" ? L.t("mw_needs") : L.t(r.state === "parked" ? "mw_parked" : "mw_silent", { time: L.clock(r.since) }));
 function mwUnitsHtml(w, L) {
@@ -13381,7 +13381,7 @@ function mwUnitsHtml(w, L) {
     if (!w.private)
         return `${mwHead(t("mw_vehicles"), L, L.place)}<p class="ab-none">${mwE(t("mw_rule"))}</p><footer class="ab-foot">${L.footer}</footer>`;
     const alarm = v.all.filter((r) => r.state === "help").map((r) => `<p class="mw-help" role="alert">${L.icon("ui-warning")}<strong>${mwE(t("mw_help", { name: r.name }))}</strong></p>`).join("");
-    return `${mwHead(t("mw_vehicles"), L, L.place)}${L.online ? "" : `<p class="notice" role="status">${mwE(t("mw_offline"))}</p>`}${alarm}<div class="mw">${mwMap(t("mw_vehicles"))}${v.rows.length ? `<ul class="mw-list" data-order="fixed" data-why="time_size">${v.rows.map((r) => `<li data-unit="${r.state}"><b class="mw-n">${L.digits(r.n)}</b><span><strong><bdi>${mwE(r.name)}</bdi></strong><small>${mwE(mwSay(r, L))}</small></span></li>`).join("")}</ul>` : `<p class="ab-none">${mwE(t("mw_none"))}</p>`}</div>
+    return `${mwHead(t("mw_vehicles"), L, L.place)}${L.online ? "" : `<p class="notice" role="status">${mwE(t("mw_offline"))}</p>`}${alarm}<div class="mw" data-wait-area data-shape="media">${mwMap(t("mw_vehicles"))}${v.rows.length ? `<ul class="mw-list" data-order="fixed" data-why="time_size">${v.rows.map((r) => `<li data-unit="${r.state}"><b class="mw-n">${L.digits(r.n)}</b><span><strong><bdi>${mwE(r.name)}</bdi></strong><small>${mwE(mwSay(r, L))}</small></span></li>`).join("")}</ul>` : `<p class="ab-none">${mwE(t("mw_none"))}</p>`}</div>
     <footer class="ab-foot">${v.pages > 1 ? `<span><bdi dir="ltr">${L.digits(v.page + 1)} / ${L.digits(v.pages)}</bdi></span>` : ""}${L.footer}</footer>`;
 }
 class MapWallCanvas {
@@ -13407,7 +13407,7 @@ class MapWallCanvas {
         marks.innerHTML = pts.map((p) => { const q = mpProject(this.cam, p.at); return q ? `<b class="mw-n" data-unit="${p.state}" style="left:${Math.round(q.x)}px;top:${Math.round(q.y)}px">${digits(p.n)}</b>` : ""; }).join("");
     }
 }
-const mwPrivateHtml = (on, may, t) => `<p class="sub">${mwE(t("mw_rule"))}</p><label class="mw-private"><input type="checkbox" data-in="mw:private" ${on ? "checked" : ""}${may ? "" : " disabled"}> <span>${mwE(t("mw_private"))}</span></label>`;
+const mwPrivateHtml = (on, may, t) => `<p class="sub">${mwE(t("mw_rule"))}</p><label class="mw-private"><input type="checkbox" data-in="mw:private" ${on ? "checked" : ""}${may ? "" : " disabled data-why=\"shown\""}> <span>${mwE(t("mw_private"))}</span></label>`;
 
 // ---- ts/src/screenshow.generated.js
 const SCREEN_SHOW = { "kinds": ["news", "offer", "event", "job"], "needs_last_day": ["offer", "event", "job"], "approvers": ["owner", "manager"], "title_max": 60, "text_max": 140, "most": 20, "longest_days": 366, "seconds": 12, "quiet_after_call_seconds": 25, "board_cards": 4, "board_seconds": 15 };
@@ -13657,7 +13657,7 @@ function abBoardHtml(v, way, o) {
     const rows = v.rows.map((r) => `<tr data-trip="${r.state}"${o.flash && v.call?.row.id === r.id ? ' class="on"' : ""}><td class="ab-time"><bdi>${abE(abTime(r, o.now, o))}</bdi></td><th scope="row" class="ab-line"><bdi>${abE(r.line)}</bdi></th><td class="ab-place"><bdi>${abE(r.place)}</bdi>${r.ramp || r.room !== "plenty" ? `<small>${[r.ramp ? t("ab_ramp") : "", r.room === "few" ? t("ab_few") : r.room === "full" ? t("ab_full") : ""].filter(Boolean).map(abE).join(" · ")}</small>` : ""}</td>
       <td class="ab-bay"><bdi>${abE(r.bay)}</bdi></td><td class="ab-state">${o.icon(abIcon[r.state])}<span>${abE(abState(r, o))}</span></td></tr>`).join("");
     return `<header class="ab-head"><h2>${abE(t(way === "in" ? "ab_in" : "ab_out"))}</h2><span>${abE(o.place)}</span><span class="ab-clock">${abE(o.clock(o.now))}</span></header>${v.fresh ? "" : `<p class="notice" role="status">${abE(t("ab_stale"))}</p>`}
-    <div class="ab-body" data-wait-area data-shape="rows">${rows ? `<table class="ab-table" aria-live="polite"><thead><tr>${head("ab_time")}${head("ab_line")}${head(way === "in" ? "ab_from" : "ab_to")}${head("ab_bay")}<td></td></tr></thead><tbody>${rows}</tbody></table>` : `<p class="ab-none">${abE(t("ab_none"))}</p>`}</div>
+    <div class="ab-body" data-wait-area data-shape="table">${rows ? `<table class="ab-table" aria-live="polite"><thead><tr>${head("ab_time")}${head("ab_line")}${head(way === "in" ? "ab_from" : "ab_to")}${head("ab_bay")}<td></td></tr></thead><tbody>${rows}</tbody></table>` : `<p class="ab-none">${abE(t("ab_none"))}</p>`}</div>
     <footer class="ab-foot">${v.pages > 1 ? `<span><bdi dir="ltr">${o.digits(v.page + 1)} / ${o.digits(v.pages)}</bdi></span>` : ""}${o.footer}</footer>`;
 }
 const abNewForm = () => ({ way: "out", line: "", place: "", bay: "", time: "", daily: false, bad: "" });
@@ -14254,7 +14254,7 @@ function wall(what) {
 }
 function checkWall() {
     const el = $("#screen"), a = "https://lynkomni.com/verify";
-    el.innerHTML = `<header class="ab-head"><h2>${esc(t("sp_check"))}</h2><span>${esc(t("ds_place"))}</span><span class="ab-clock">${esc(clock(Date.now()))}</span></header><div class="ck-wall">${qrSvg(a, a.slice(8), esc)}<div><p>${esc(t("sp_check_how"))}</p><p><strong translate="no"><bdi dir="ltr">${a.slice(8)}</bdi></strong></p></div></div><footer class="ab-foot">${look().powered}</footer>`;
+    el.innerHTML = `<header class="ab-head"><h2>${esc(t("sp_check"))}</h2><span>${esc(t("ds_place"))}</span><span class="ab-clock">${esc(clock(Date.now()))}</span></header><div class="ck-wall" data-wait-area data-shape="media">${qrSvg(a, a.slice(8), esc)}<div><p>${esc(t("sp_check_how"))}</p><p><strong translate="no"><bdi dir="ltr">${a.slice(8)}</bdi></strong></p></div></div><footer class="ab-foot">${look().powered}</footer>`;
     const tl = $("#till");
     applyRoot(tl, W);
     tl.innerHTML = `<p>${esc(t("sp_check_kept"))}</p>`;
@@ -14280,6 +14280,7 @@ function drawScreen() {
     el.classList.toggle("dark", S.dark);
     el.classList.toggle("light", !S.dark);
     applyRoot(el, W);
+    el.dataset["alone"] = "";
     Q.tier = S.tier;
     Q.voice = S.second && S.second !== S.lang ? [S.lang, S.second] : [S.lang];
     const top = Q.tickets.filter((x) => x.state === "called").sort((a, b) => (b.calledAt ?? 0) - (a.calledAt ?? 0))[0];
