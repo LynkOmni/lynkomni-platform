@@ -53,6 +53,7 @@
    "dark": {"rule": "The colours of the page while the customer's screen is dark, apart from the others; one left empty follows the same colour of the light page. Each is moved until it can be read.", "from": "max"},
    "feet": {"rule": "Another foot for some pages of the business's website; the closest match is shown, and every other page keeps the usual foot.", "from": "max", "max": 50},
    "own": {"rule": "A look the business saved under a name: colours, letters, layout, button, sounds, rating and foot, never its words, contacts or links. Used again it can be undone. On Max every brand may use it.", "from": "pro", "shared_from": "max", "max": 50, "name": 40},
+   "mail": {"rule": "Emails about tickets go out from an address of the business's own, once its own records name LynkOmni's delivery partner; while one is missing they go out from LynkOmni's address. Counted with the own web addresses of the plan (own_addresses), one for each brand.", "from": "pro", "free_mail": ["gmail.com", "outlook.com", "hotmail.com", "yahoo.com", "icloud.com", "proton.me", "mail.com"]},
    "icon": {"rule": "A small picture of the business's own on the chat button, checked and scanned like a logo.", "from": "pro"},
    "colours_from": {"second": "pro", "message": "pro", "button": "pro"},
    "question_kinds": ["text", "choice", "number"],

@@ -47,6 +47,19 @@ class OwnLookTest(unittest.TestCase):
         self.plan("plus")
         with self.assertRaises(PermissionError): self.k.set_logo("kivu", "ama", "main", b"x", now=MON, icon=True)
         self.assertIsNone(self.page()["icon"])
+    def test_emails_from_the_business_own_address_only_while_its_records_are_found(self):
+        from services import emails as S
+        from core.own_look import P
+        import os
+        growth = open(os.path.join(os.path.dirname(__file__), "..", "catalog", "growth.v1.json"), encoding="utf-8").read(); self.assertTrue(all(f'"{x}"' in growth for x in P["mail"]["free_mail"]))
+        door = S.SandboxEmailDoor(); desk = S.EmailDesk(door, lambda person: {"to": "jean@example.com"}, about=self.h.letter); self.p.notifier.sender = desk; self.k.mail = door
+        self.plan("plus"); self.assertEqual(self.k.ask_mail("kivu", "ama", "main", "help@kivu.example")["why"], "plan"); self.plan("pro"); self.assertEqual(self.k.ask_mail("kivu", "ama", "main", "kivu@gmail.com")["why"], "address")
+        r = self.k.ask_mail("kivu", "ama", "main", "Help@Kivu.example", MON); self.assertEqual((r["ok"], r["on"], len(r["records"])), (True, False, 3)); self.assertFalse(self.k.check_mail("kivu", "ama", now=MON))
+        self.h.ask("kivu", "jean", "Jean", "Hello", "en", now=MON); last = lambda: str(door.sent[-1][1]["From"]); self.assertIn("via LynkOmni", last())
+        door.found["kivu.example"] = {"spf": True, "dkim_bits": 2048, "dmarc": "reject"}; self.assertTrue(self.k.check_mail("kivu", "ama", now=MON))
+        desk.send("jean", "own_help_received", "en"); self.assertIn("<help@kivu.example>", last()); self.assertNotIn("via", last()); self.assertEqual(door.sent[-1][1]["Reply-To"], "help@kivu.example")
+        door.found["kivu.example"]["spf"] = False; desk.send("jean", "own_help_received", "en"); self.assertIn("via LynkOmni", last())                      # a record is gone: the email still goes
+        door.found["kivu.example"]["spf"] = True; self.plan("plus"); desk.send("jean", "own_help_received", "en"); self.assertIn("via LynkOmni", last())
     def test_a_customer_hears_once_until_they_write_again(self):
         told = lambda: [k for _, _, k, _ in self.p.notifier.sender.sent if k.startswith("own_help_")]
         r = self.h.ask("kivu", "jean", "Jean", "Hello", "en", brand="main", now=MON)

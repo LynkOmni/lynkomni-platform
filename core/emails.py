@@ -159,11 +159,12 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
         raise ValueError("the subject is too long")
 
     m = EmailMessage()
-    m["From"] = formataddr((f"{business} via LynkOmni" if business else "LynkOmni", sender))
+    own_sender = look.get("sender") if look else None                 # its own address, once its records were found (services/own_look.py)
+    m["From"] = formataddr((business, own_sender)) if own_sender and business else formataddr((f"{business} via LynkOmni" if business else "LynkOmni", sender))
     if to:
         m["To"] = to
     m["Subject"] = title
-    back = reply_to or next(iter(re.findall(r"[\w.+-]+@[\w.-]+", _SENDERS[sender]["replies_to"])), None)
+    back = reply_to or own_sender or next(iter(re.findall(r"[\w.+-]+@[\w.-]+", _SENDERS[sender]["replies_to"])), None)
     if back:
         m["Reply-To"] = back
     m["Auto-Submitted"] = "auto-generated"
@@ -224,10 +225,10 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
     return m
 
 
-def proof(domain, found):
-    """May this domain send? found is what was read from the domain's own records: spf (bool), dkim_bits, dmarc (its policy)."""
+def proof(domain, found, own=False):
+    """May this domain send? own: it belongs to a business that sends its own ticket emails from it. found is what was read from the domain's own records: spf (bool), dkim_bits, dmarc (its policy)."""
     P = REG["proof"]
-    if domain not in P["domains"]:
+    if not own and domain not in P["domains"]:
         return ["domain"]
     out = [] if found.get("spf") is True else ["spf"]
     if int(found.get("dkim_bits") or 0) < P["dkim_min_bits"]:

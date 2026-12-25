@@ -454,5 +454,11 @@
  "olv_look_rule": "Keeps the colours, letters, layout, button and foot. Your words stay as they are.",
  "olv_e_foot": "This foot needs a contact or a link you have not written yet.",
  "olv_look_shared": "Every brand of yours can use it.",
- "olv_icon": "Picture on the chat button"
+ "olv_icon": "Picture on the chat button",
+ "olm_title": "Emails from your own address",
+ "olm_rule": "Customers see your address instead of LynkOmni's. What they answer by email goes there.",
+ "olm_on": "Your emails go out from your own address.",
+ "olm_bad": "Type an address of your own web address, not of a free email service.",
+ "olm_how": "Add these records where you bought your web address, then check them here.",
+ "olm_not": "Not all records are there yet. It can take a day."
 }

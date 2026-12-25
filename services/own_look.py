@@ -11,6 +11,7 @@ import time
 import uuid
 
 from core import bizcal, cart, own_look as O
+from core import emails
 from services import images
 
 minute = lambda t: int(t // 60)
@@ -32,6 +33,7 @@ class OwnLooks:
     def __init__(s, p):
         s.p, s.db, s.desks, s.looks, s.proven = p, p.c.store.db, p.own_help, {}, lambda business: ()        # proven: names other businesses have shown are theirs
         s.db.execute("create table if not exists own_look(business text primary key, ref text)"); s.db.execute("create table if not exists own_look_met(business text, mark text, primary key(business, mark))"); s.db.execute("create table if not exists own_look_sites(business text, brand text, host text, token text, is_on int, looked real, n integer primary key autoincrement, unique(business, brand))"); s.db.commit()
+        s.db.execute("create table if not exists own_look_mail(business text, brand text, address text, is_on int, primary key(business, brand))"); s.mail = None      # mail: the delivery partner's door (services/emails.py EmailDoor), or None while there is none
         s.records = None                                       # the texts found now at a name of the internet's address book, or None while nothing can be looked up (later item own_page_hosting)
 
     # ---- kept
@@ -116,7 +118,7 @@ class OwnLooks:
         if not L or brand not in L.now: return None
         w, tier = L.now[brand], L.tier; look, more = w["look"], w["more"]; own = tier != "free"; pic = s.logo(business, brand) if own else None
         c = {m: {k: O.colours(look, more, m)["main"][k] for k in ("fill", "on")} for m in ("light", "dark")} if own else None; main = L.now["main"]["look"]["name"] if "main" in L.now else look["name"]
-        return {"name": look["name"], "logo": s._png(pic) if pic else None, "colours": c, "head": O.P["layouts"][more.get("layout", 0)]["head"] if tier in ("pro", "max") else "bar",
+        return {"name": look["name"], "logo": s._png(pic) if pic else None, "colours": c, "head": O.P["layouts"][more.get("layout", 0)]["head"] if tier in ("pro", "max") else "bar", "sender": s.mail_from(business, brand),
                 "foot": [x for r in O.foot(look["name"], more, "") if r["part"] != "name" for x in r["text"]] + ([main] if main != look["name"] else []), "powered": look["powered"]}
     def _png(s, picture):
         """The logo as a PNG: many mail programs draw nothing else."""
@@ -124,6 +126,37 @@ class OwnLooks:
         sizes = images.BR.KINDS["logo"]["sizes"]; data = s.p.images.store.get(f"{picture}/{sizes[-1]}")
         if not data: return None
         im = Image.open(io.BytesIO(data)).convert("RGBA"); im.thumbnail((320, 80)); out = io.BytesIO(); im.save(out, "PNG"); return out.getvalue()
+
+    # ---- its own address on those emails, from Pro. It counts only while the domain's records name LynkOmni's delivery partner.
+    def _mails(s, business): return s.db.execute("select brand, address, is_on from own_look_mail where business=? order by rowid", (business,)).fetchall()
+    def mail_from(s, business, brand="main"):
+        L = s.of(business); most = O.PLANS["limits"]["own_addresses"][L.tier] if L else 0
+        rows = [r for r in s._mails(business) if L and r[0] in L.now]; rows = rows if most is None else rows[:most]; return next((r[1] for r in rows if r[0] == brand and r[2]), None)
+    def mail_site(s, business, by, brand="main", now=None):
+        s._may(business, by, now); r = next((r for r in s._mails(business) if r[0] == brand), None)
+        return r and {"address": r[1], "on": s.mail_from(business, brand) == r[1], "records": s.mail.to_add(r[1].split("@")[1]) if s.mail else []}
+    def ask_mail(s, business, by, brand, text, now=None):
+        """The records to add; emails keep going out from LynkOmni's address until they are found."""
+        L = s._may(business, by, now); most, address = O.PLANS["limits"]["own_addresses"][L.tier], O.mail_address(text)
+        if brand not in L.now: raise KeyError("there is no such brand")
+        if most == 0: return {"ok": False, "why": "plan"}
+        if not address: return {"ok": False, "why": "address"}
+        if s.mail is None: return {"ok": False, "why": "later"}
+        if most is not None and sum(r[0] != brand and r[0] in L.now for r in s._mails(business)) >= most: return {"ok": False, "why": "limit", "limit": most}
+        if s.db.execute("select 1 from own_look_mail where substr(address, instr(address, '@') + 1)=? and business<>? and is_on=1", (address.split("@")[1], business)).fetchone(): return {"ok": False, "why": "taken"}
+        s.db.execute("insert or replace into own_look_mail values(?,?,?,0)", (business, brand, address)); s.db.commit(); s._keep(business, "mail_asked", now); return {"ok": True, **s.mail_site(business, by, brand, now)}
+    def check_mail(s, business, by, brand="main", now=None):
+        """Read by the cloud itself, never told by an app; each email reads them again before it goes (services/emails.py)."""
+        s._may(business, by, now); r = next((r for r in s._mails(business) if r[0] == brand), None)
+        if not r or not s.mail: return False
+        host = r[1].split("@")[1]; on = not emails.proof(host, s.mail.records(host), own=True) and not s.db.execute("select 1 from own_look_mail where substr(address, instr(address, '@') + 1)=? and business<>? and is_on=1", (host, business)).fetchone()
+        s.db.execute("update own_look_mail set is_on=? where business=? and brand=?", (int(on), business, brand)); s.db.commit()
+        if on != bool(r[2]): s._keep(business, "mail_on" if on else "mail_off", now)
+        return on
+    def drop_mail(s, business, by, brand="main", now=None):
+        s._may(business, by, now); n = s.db.execute("delete from own_look_mail where business=? and brand=?", (business, brand)).rowcount; s.db.commit()
+        if n: s._keep(business, "mail_dropped", now)
+        return n > 0
 
     # ---- the public address (catalog/addresses.v1.json): shop.lynkomni.com/{username}/help, and /help/{brand} for each other brand
     def _handle(s, business): r = s.p.business.db.execute("select username from biz where lynkoid=?", (business,)).fetchone(); return r[0] if r and r[0] else None

@@ -9,6 +9,7 @@ import type { SpBad, SpLimit, SpLook, SpTier } from "./supportplan.js";
 import { newSvState, visitorHtml } from "./supportvisit.js";
 import type { SvState } from "./supportvisit.js";
 import { caDomain } from "./cart.js";
+import { emailFieldHtml } from "./emailfield.js";
 import { OwnLooks, newOlMore, olCheck } from "./ownlook.js";
 import type { OlMore, OlNow } from "./ownlook.js";
 import { uploadHtml } from "./placeholder.js";
@@ -27,12 +28,17 @@ export interface SowDesk { tabs: readonly { id: SowTab; label: string }[]; html:
 export type SowTab = "work" | "setup" | "report" | "look" | "plan" | "page";
 /** A business's own web address for one brand's help page, as the cloud says it is: the record to add, and on only while that record is found. */
 export interface SowSite { host: string; name: string; value: string; on: boolean; /** Looked for, and not there yet. */ asked: boolean }
+/** The business's own address on the emails about its tickets (Pro), as the cloud says it is: the records to add, and on only while all are found. */
+export interface SowMail { address: string; records: readonly { type: string; name: string; value: string }[]; on: boolean; asked: boolean }
+export type SowMailWhy = "" | "address" | "taken" | "limit";
+/** An address of the business's own domain, in small letters: never LynkOmni's and never one of a free email service (core/own_look.py mail_address). */
+export function sowMailAddress(x: string): string | null { const m = /^([a-z0-9](?:[a-z0-9._+-]{0,62}[a-z0-9])?)@([a-z0-9.-]+)$/.exec(x.trim().toLowerCase()), host = m && !m[1]!.includes("..") ? caDomain(m[2]!) : null; return host && !(SUPPORT_PLANS.look.parts.mail.free_mail as readonly string[]).includes(host) ? `${m![1]}@${host}` : null; }
 /** The logo of one brand's page: what customers see, and a picture that was chosen but breaks a rule. */
 export interface SowLogo { src: string; /** The file's own name. */ name: string; problems: PicProblem[]; held: string; /** Waiting for its check. */ wait: boolean }
 export type SowSiteWhy = "" | "host" | "taken" | "limit";
-export interface SowState { /** The own address of each brand, what is typed, why it cannot be, and what the host must ask the cloud now. */ sites: Map<string, SowSite>; siteText: string; siteWhy: SowSiteWhy; siteAsk: { what: "ask" | "check" | "drop"; brand: string; host: string } | null; logos: Map<string, SowLogo>; /** The name typed for a look to keep, and why it cannot be kept. */ lookName: string; lookWhy: string; /** The days of Pro to try: until when, or null when they were never used; `trialAsk`: the host asks the cloud now. */ trial: string | null; trialAsk: boolean; /** This person is an owner. */ owner: boolean; tab: SowTab; tier: SpTier; other: SpTier | ""; used: Partial<Record<SpLimit, number>>; open: number; proven: string[];
+export interface SowState { /** The own address of each brand, what is typed, why it cannot be, and what the host must ask the cloud now. */ sites: Map<string, SowSite>; siteText: string; siteWhy: SowSiteWhy; siteAsk: { what: "ask" | "check" | "drop"; brand: string; host: string } | null; /** The own email address of each brand, the same way. */ mails: Map<string, SowMail>; mailText: string; mailWhy: SowMailWhy; mailAsk: { what: "ask" | "check" | "drop"; brand: string; address: string } | null; logos: Map<string, SowLogo>; /** The name typed for a look to keep, and why it cannot be kept. */ lookName: string; lookWhy: string; /** The days of Pro to try: until when, or null when they were never used; `trialAsk`: the host asks the cloud now. */ trial: string | null; trialAsk: boolean; /** This person is an owner. */ owner: boolean; tab: SowTab; tier: SpTier; other: SpTier | ""; used: Partial<Record<SpLimit, number>>; open: number; proven: string[];
   now: SpLook; saved: SpLook; /** The rest of the look being changed, what customers see now, what is planned and what can be undone. */ more: OlvState; looks: OwnLooks; /** Now, in minutes since 1970, and the opening hours in the reader's words. */ clock: number; hours: string; /** The business itself, whose name is always said under every brand. */ business: string; page: string; /** Changes of the other brands that are not saved yet, the name of a new brand, and whether this one is about to leave. */ drafts: Map<string, { now: SpLook; more: OlMore }>; brandName: string | null; brandGone: boolean; brandMsg: "" | "empty" | "limit" | "same"; /** The business asks its customers not to write private details. */ warn: boolean; mode: Mode; tried: boolean; done: boolean; online: boolean; ask: SvState }
-export const newSowState = (tier: SpTier, look: SpLook, more: OlMore = newOlMore()): SowState => ({ sites: new Map(), siteText: "", siteWhy: "", siteAsk: null, logos: new Map(), lookName: "", lookWhy: "", trial: null, trialAsk: false, owner: true, tab: "look", tier, other: "", used: {}, open: 0, proven: [], now: structuredClone(look), saved: structuredClone(look), more: { tier, part: "main", more: structuredClone(more), tried: false, day: "", planned: "" }, looks: new OwnLooks(tier, [{ look, more }]), clock: 0, hours: "", business: look.name, page: "https://shop.lynkomni.com/", drafts: new Map(), brandName: null, brandGone: false, brandMsg: "", warn: false, mode: "light", tried: false, done: false, online: true, ask: newSvState() });
+export const newSowState = (tier: SpTier, look: SpLook, more: OlMore = newOlMore()): SowState => ({ sites: new Map(), siteText: "", siteWhy: "", siteAsk: null, mails: new Map(), mailText: "", mailWhy: "", mailAsk: null, logos: new Map(), lookName: "", lookWhy: "", trial: null, trialAsk: false, owner: true, tab: "look", tier, other: "", used: {}, open: 0, proven: [], now: structuredClone(look), saved: structuredClone(look), more: { tier, part: "main", more: structuredClone(more), tried: false, day: "", planned: "" }, looks: new OwnLooks(tier, [{ look, more }]), clock: 0, hours: "", business: look.name, page: "https://shop.lynkomni.com/", drafts: new Map(), brandName: null, brandGone: false, brandMsg: "", warn: false, mode: "light", tried: false, done: false, online: true, ask: newSvState() });
 /** What customers see of this brand now. */
 const sowSeen = (st: SowState): { look: SpLook; more: OlMore } => st.looks.now.get(st.now.brand)!;
 const sowBack = (st: SowState): void => { const x = sowSeen(st); st.now = structuredClone(x.look); st.saved = structuredClone(x.look); st.more.more = structuredClone(x.more); };
@@ -69,6 +75,15 @@ function sowSiteHtml(L: SowView, st: SowState): string {
     : D.on ? `${noticeHtml(t, { level: "success", text: t("ows_on") })}<p data-names="off"><bdi dir="ltr">${esc(D.host)}</bdi></p><div class="sup-btns">${sowBtn(L, "sow:site:drop", "olv_remove", "", ` aria-label="${esc(t("olv_remove"))}: ${esc(D.host)}"`)}</div>`
     : `<p>${esc(t("ows_how"))}</p><dl class="sow-rows">${row("ows_type", "TXT")}${row("ohv_name", D.name)}${row("ows_value", D.value)}</dl>${D.asked ? noticeHtml(t, { level: "info", text: t("ows_not") }) : ""}<div class="sup-btns">${sowBtn(L, "sow:site:check", "ows_check", "sup-primary")}${sowBtn(L, "sow:site:drop", "olv_remove", "", ` aria-label="${esc(t("olv_remove"))}: ${esc(D.host)}"`)}</div>`}</section>`;
 }
+function sowMailHtml(L: SowView, st: SowState): string {
+  const { t, esc } = L, D = st.mails.get(st.now.brand), can = !sowAt(L, st, SUPPORT_PLANS.look.parts.mail.from), max = spLimit(st.tier, "own_addresses"), drop = D ? sowBtn(L, "sow:mail:drop", "olv_remove", "", ` aria-label="${esc(t("olv_remove"))}: ${esc(D.address)}"`) : "", row = (label: string, value: string): string => `<div class="sow-row"><dt>${esc(t(label))}</dt><dd data-names="off"><bdi dir="ltr">${esc(value)}</bdi></dd></div>`;
+  const why = st.mailWhy === "limit" ? noticeHtml(t, { level: "info", text: t("ohv_full", { n: L.num(max ?? 0) }), fix: { label: t("ohv_see_plan"), act: "sow:tab:plan" } }) : st.mailWhy ? noticeHtml(t, { level: "error", text: t(st.mailWhy === "taken" ? "ohv_same" : "olm_bad"), fix: { label: t("olv_mail"), focus: "sowMail" } }) : "";
+  return `<section class="sup-card"><h2>${esc(t("olm_title"))}</h2>${!can ? `<p>${esc(t("olm_rule"))} ${sowAt(L, st, SUPPORT_PLANS.look.parts.mail.from)}</p>` : !D ? `<p>${esc(t("olm_rule"))}</p>${emailFieldHtml({ t }, { id: "sowMail", label: t("olv_mail"), text: st.mailText, dataIn: "sow:mail" })}${why}<div class="sup-btns">${sowBtn(L, "sow:mail:ask", "sow_save")}</div>`
+    : D.on ? `${noticeHtml(t, { level: "success", text: t("olm_on") })}<p data-names="off"><bdi dir="ltr">${esc(D.address)}</bdi></p><div class="sup-btns">${drop}</div>`
+    : `<p>${esc(t("olm_how"))}</p>${D.records.map((r, i) => `<h3>${esc(L.num(i + 1))}</h3><dl class="sow-rows">${row("ows_type", r.type)}${row("ohv_name", r.name)}${row("ows_value", r.value)}</dl>`).join("")}${D.asked ? noticeHtml(t, { level: "info", text: t("olm_not") }) : ""}<div class="sup-btns">${sowBtn(L, "sow:mail:check", "ows_check", "sup-primary")}${drop}</div>`}</section>`;
+}
+/** The cloud's answer about an own email address. */
+export function supportMail(st: SowState, brand: string, r: SowMail | SowMailWhy | null): void { st.mailAsk = null; if (typeof r === "string") { st.mailWhy = r; return; } st.mailWhy = ""; st.mailText = ""; if (r) st.mails.set(brand, r); else st.mails.delete(brand); }
 /** Which picture is being changed: the logo, or in the part of the chat button its own small one (Pro). */
 export const sowPicKey = (st: SowState): string => (st.more.part === "chat" ? `${st.now.brand}:icon` : st.now.brand);
 const sowIcon = (st: SowState): string => (st.tier === "pro" || st.tier === "max" ? st.logos.get(`${st.now.brand}:icon`)?.src ?? "" : "");
@@ -99,7 +114,7 @@ function sowLookHtml(L: SowView, st: SowState): string {
     ${sowBox(L, "sowTeam", "team", "sow_team", n.team ?? "", "Fresh Care", { off: !spHas(st.tier, "own_team_name"), from: sowFrom(L, st, "own_team_name") })}
     <label class="sow-tick" for="sowPowered"><input type="checkbox" id="sowPowered" data-in="sow:powered"${n.powered ? " checked" : ""}${spHas(st.tier, "remove_powered_by") ? "" : ` disabled data-why="${L.esc(L.t("sow_e_plan"))}"`}><span>${L.esc(L.t("sow_powered"))} ${sowFrom(L, st, "remove_powered_by")}</span></label>`;
   return `${st.done && same ? noticeHtml(L.t, { level: "success", text: L.t("sow_saved") }) : ""}${bad}${sowBrandHtml(L, st)}<label class="sup-field" for="olvPart"><span>${L.esc(L.t("olv_part"))}</span><select id="olvPart" data-in="olv:part">${sortedOptions(part, L.lang).rest.map((o) => `<option value="${o.value}"${o.value === V.part ? " selected" : ""}>${L.esc(o.label)}</option>`).join("")}</select></label>
-    <section class="sup-card"><h2>${L.esc(L.t(`olv_p_${V.part}`))}</h2>${V.part === "main" ? main : V.part === "looks" ? sowLooksHtml(L, st) : olvPartHtml(L, V, n)}${V.part === "code" ? olvCodeHtml(L, n, V.more, st.page) : ""}<div class="sup-btns">${V.part === "looks" ? "" : sowBtn(L, "sow:save", "sow_save", "sup-primary")}${st.looks.canUndo(n.brand) ? sowBtn(L, "sow:undo", "sow_undo") : ""}</div></section>${V.part === "main" ? sowLogoHtml(L, st) + sowSiteHtml(L, st) : V.part === "chat" ? sowLogoHtml(L, st) : ""}
+    <section class="sup-card"><h2>${L.esc(L.t(`olv_p_${V.part}`))}</h2>${V.part === "main" ? main : V.part === "looks" ? sowLooksHtml(L, st) : olvPartHtml(L, V, n)}${V.part === "code" ? olvCodeHtml(L, n, V.more, st.page) : ""}<div class="sup-btns">${V.part === "looks" ? "" : sowBtn(L, "sow:save", "sow_save", "sup-primary")}${st.looks.canUndo(n.brand) ? sowBtn(L, "sow:undo", "sow_undo") : ""}</div></section>${V.part === "main" ? sowLogoHtml(L, st) + sowSiteHtml(L, st) + sowMailHtml(L, st) : V.part === "chat" ? sowLogoHtml(L, st) : ""}
     <section class="sup-card"><label class="sup-field" for="olvDay"><span>${L.esc(L.t("olv_plan"))}</span><input type="text" dir="ltr" autocomplete="off" id="olvDay" data-in="olv:day" value="${L.esc(V.day)}" placeholder="2027-12-25"></label>${V.planned === "bad" ? noticeHtml(L.t, { level: "error", text: L.t("olv_e_time"), fix: { label: L.t("olv_plan"), focus: "olvDay" } }) : V.planned ? noticeHtml(L.t, { level: "success", text: L.t("olv_planned", { date: L.day ? L.day(V.planned) : V.planned }) }) : ""}<div class="sup-btns">${sowBtn(L, "sow:plan", "olv_plan_b")}</div></section>
     <section class="sup-card"><h2>${L.esc(L.t("sow_preview"))}</h2><div class="sup-btns" role="group" aria-label="${L.esc(L.t("sow_preview"))}">${(["light", "dark"] as const).map((m) => sowBtn(L, `sow:mode:${m}`, `sow_${m}`, "", ` aria-pressed="${st.mode === m}"`)).join("")}</div>${olvPreviewHtml(L, n, V.more, st.mode, st.business, st.hours, sowMoment(V), st.logos.get(n.brand)?.src, sowIcon(st))}<h3>${L.esc(L.t("olv_mail"))}</h3>${olvMailHtml(L, V, n, st.mode, st.business, st.logos.get(n.brand)?.src)}</section>`;
 }
@@ -134,6 +149,10 @@ export function supportOwnAct(st: SowState, act: string): boolean {
     const host = caDomain(st.siteText); st.siteWhy = ""; if (a === "ask" && !host) { st.siteWhy = "host"; return true; } const max = spLimit(st.tier, "own_addresses"); if (a === "ask" && max !== null && st.sites.size >= max) { st.siteWhy = "limit"; return true; }
     st.siteAsk = { what: a as "ask" | "check" | "drop", brand: st.now.brand, host: host ?? "" }; return true;
   }
+  if (what === "mail") {
+    const address = sowMailAddress(st.mailText); st.mailWhy = ""; if (a === "ask" && !address) { st.mailWhy = "address"; return true; } const max = spLimit(st.tier, "own_addresses"); if (a === "ask" && max !== null && st.mails.size >= max) { st.mailWhy = "limit"; return true; }
+    st.mailAsk = { what: a as "ask" | "check" | "drop", brand: st.now.brand, address: address ?? "" }; return true;
+  }
   if (what === "tab") { st.tab = a as SowTab; return true; }
   if (what === "trial") { st.trialAsk = true; return true; }
   if (what === "mode") { st.mode = a as Mode; return true; }
@@ -142,7 +161,7 @@ export function supportOwnAct(st: SowState, act: string): boolean {
     st.brandMsg = ""; if (a !== "yes") { st.brandName = a === "no" ? null : ""; return true; } st.looks.tier = st.tier;
     const r = st.looks.addBrand(st.now.brand, st.brandName ?? ""); if (r.ok) { st.brandName = null; sowBrandGo(st, r.id!); } else st.brandMsg = r.why!; return true;
   }
-  if (what === "dropbrand") { st.brandGone = a === ""; if (a === "yes") { const b = st.now.brand; if (st.looks.removeBrand(b)) { st.drafts.delete(b); st.logos.delete(b); st.logos.delete(`${b}:icon`); sowBrandGo(st, [...st.looks.now.keys()][0]!); } } return true; }
+  if (what === "dropbrand") { st.brandGone = a === ""; if (a === "yes") { const b = st.now.brand; if (st.looks.removeBrand(b)) { st.drafts.delete(b); st.mails.delete(b); st.logos.delete(b); st.logos.delete(`${b}:icon`); sowBrandGo(st, [...st.looks.now.keys()][0]!); } } return true; }
   if (what === "keeplook") { st.looks.tier = st.tier; const r = st.looks.keepLook({ look: st.now, more: st.more.more }, st.lookName); st.lookWhy = r.ok ? "" : r.why!; if (r.why === "look") { st.tried = true; st.lookWhy = ""; } if (r.ok) { st.lookName = ""; st.done = false; } return true; }
   if (what === "uselook") { st.looks.tier = st.tier; if (st.looks.useLook(a, st.now.brand)) { sowBack(st); st.tried = false; st.done = true; } return true; }
   if (what === "droplook") { st.looks.dropLook(a); return true; }
@@ -160,6 +179,7 @@ export function supportOwnInput(st: SowState, lang: string, box: string, value: 
   const [area, k] = box.split(":"), n = st.now; if (area !== "sow") return "";
   if (k === "other") { st.other = value as SpTier | ""; return "chosen"; }
   if (k === "brand") { sowBrandGo(st, value); return "chosen"; } if (k === "brandname") { st.brandName = value; return "typed"; }
+  if (k === "mail") { st.mailText = value; return "typed"; }
   if (k === "lookname") { st.lookName = value; return "typed"; }
   if (k === "powered") { n.powered = on; st.done = false; return "chosen"; }
   st.done = false;

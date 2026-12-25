@@ -6,6 +6,7 @@ import copy
 import re
 import unicodedata
 
+from core import cart
 from core.branding import palette, parse
 from core.own_help import mark
 from core.support_plan import PLANS, at_least, has, limit
@@ -116,6 +117,12 @@ def many(tier, what):
 def link(x):
     """A web address a customer may be sent to: https only, a real host, nothing hidden in it."""
     m = LINK.fullmatch(x.strip()); return bool(m) and int(m[1] or 0) <= 65535
+
+
+def mail_address(x):
+    """An address of the business's own domain, in small letters, or None: never LynkOmni's and never one of a free email service."""
+    m = re.fullmatch(r"([a-z0-9](?:[a-z0-9._+-]{0,62}[a-z0-9])?)@([a-z0-9.-]+)", str(x or "").strip().lower()); host = cart.domain(m[2]) if m and ".." not in m[1] else None
+    return f"{m[1]}@{host}" if host and host not in P["mail"]["free_mail"] else None
 
 
 def page_part(x): return PAGE.fullmatch(x.strip()) is not None

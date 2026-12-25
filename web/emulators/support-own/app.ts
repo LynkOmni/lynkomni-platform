@@ -12,7 +12,7 @@ import { pfFix, pfRead } from "../../../ts/src/picturefile.js";
 import type { PfRead } from "../../../ts/src/picturefile.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import type { SpLook, SpTier } from "../../../ts/src/supportplan.js";
-import { supportSite, newSowState, supportLookAct, supportLookInput, supportOwnAct, sowPicKey, supportOwnHtml, supportOwnInput } from "../../../ts/src/supportownview.js";
+import { supportMail, supportSite, newSowState, supportLookAct, supportLookInput, supportOwnAct, sowPicKey, supportOwnHtml, supportOwnInput } from "../../../ts/src/supportownview.js";
 import type { SowTab, SowView } from "../../../ts/src/supportownview.js";
 import { SUPPORT_PLANS } from "../../../ts/src/supportplans.generated.js";
 import { alertRing } from "../../../ts/src/alertcard.js";
@@ -37,7 +37,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "own_report", "own_report_form", "days_and_advice", "plan_without_reports", "trying_changes", "a_copy_tried", "a_copy_went_live", "own_roles", "company_sign_in", "stricter_rules", "second_person", "why_you_open_it", "finding_tickets", "a_view_for_the_team", "asking_an_expert", "what_your_lead_wrote", "times_by_customer", "a_contract", "look_free", "look_plus", "look_logo", "look_logo_refused", "look_ready", "look_colours", "look_words", "look_welcomes", "look_two_versions", "look_footer", "look_button", "look_letters", "look_sounds", "look_layout", "look_saved_looks", "look_dark_and_feet", "look_own_icon", "look_questions", "look_rating", "look_code", "own_web_address", "own_web_address_on", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_trying_pro", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "visitor_answered", "visitor_account"] as const;
+const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "own_report", "own_report_form", "days_and_advice", "plan_without_reports", "trying_changes", "a_copy_tried", "a_copy_went_live", "own_roles", "company_sign_in", "stricter_rules", "second_person", "why_you_open_it", "finding_tickets", "a_view_for_the_team", "asking_an_expert", "what_your_lead_wrote", "times_by_customer", "a_contract", "look_free", "look_plus", "look_logo", "look_logo_refused", "look_ready", "look_colours", "look_words", "look_welcomes", "look_two_versions", "look_footer", "look_button", "look_letters", "look_sounds", "look_layout", "look_saved_looks", "look_dark_and_feet", "look_own_icon", "look_own_email", "look_own_email_on", "look_questions", "look_rating", "look_code", "own_web_address", "own_web_address_on", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_trying_pro", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "visitor_answered", "visitor_account"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "desk", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -121,7 +121,7 @@ function draw(): void {
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   const a = document.getElementById("address"); if (a) a.textContent = V.tab === "page" ? pageAddress() : "app.lynkomni.com/support-desk";
   const again = el.querySelector(".tbody"); const now = `${V.tab}:${V.tab === "page" ? P?.open : O.open}:${O.msg ? "said" : ""}`; if (again) again.scrollTop = now === SHOWN || !O.msg && now === SHOWN.replace("said", "") ? top : 0; SHOWN = now; chatToEnd(el);
-  wireNotices(el); wireEmails(el, { t, onEmail: (_id, v) => { V.ask.email = v; } });
+  wireNotices(el); wireEmails(el, { t, onEmail: (id, v) => { if (id === "sowMail") V.mailText = v.text; else V.ask.email = v; } });
   pageWaiting(WAIT, S, el, t, draw);                                               // PLACEHOLDER UPDATE 83
 }
 /** A state of the page for review, made by the engine's own steps. */
@@ -160,6 +160,7 @@ function lookStage(k: Stage): void {
   else if (k === "look_saved_looks") { V.tier = V.looks.tier = V.more.tier = "max"; part("ready"); press("olv:ready:4"); part("looks"); for (const n of [t("ohr_month"), t("ohr_week")]) { V.lookName = n; supportOwnAct(V, "sow:keeplook"); V.now.colour = "#B45309"; } V.lookName = t("ohr_month"); supportOwnAct(V, "sow:keeplook"); }
   else if (k === "look_dark_and_feet") { V.tier = V.looks.tier = V.more.tier = "max"; V.mode = "dark"; part("colours"); say("dark_main", "#B45309"); say("dark_button", "#1D4ED8"); part("footer"); press("olv:footer:7"); say("contact", "help@example.com"); say("links", "https://example.com/returns"); press("olv:foot"); say("fpage0", "/shop*"); say("fpreset0", "1"); }
   else if (k === "look_own_icon") { V.tier = V.looks.tier = V.more.tier = "pro"; part("chat"); press("olv:chat:3"); press("olv:size:large"); V.logos.set(sowPicKey(V), { src: sampleLogo(), wait: false, problems: [], held: "", name: "icon.png" }); }
+  else if (k === "look_own_email" || k === "look_own_email_on") { V.tier = V.looks.tier = V.more.tier = "pro"; V.mailText = "help@kivufresh.example"; for (const x of ["ask", "check", ...(k === "look_own_email_on" ? ["check"] : [])]) { supportOwnAct(V, `sow:mail:${x}`); mailCloud(); } }
   else if (k === "look_ready") { part("ready"); press("olv:ready:3"); }
   else if (k === "look_colours") { V.tier = "pro"; part("colours"); say("second", "#1D4ED8"); say("message", "#B45309"); }
   else if (k === "look_welcomes" || k === "look_two_versions") {
@@ -257,6 +258,12 @@ function siteCloud(): void {
   if (q.what === "drop") supportSite(V, q.brand, null); else if (q.what === "check" && D) supportSite(V, q.brand, { ...D, on: D.asked, asked: true });
   else if (q.what === "ask") supportSite(V, q.brand, [...V.sites.values()].some((x) => x.host === q.host) ? "taken" : { host: q.host, name: `_lynkomni-help.${q.host}`, value: crypto.randomUUID().replaceAll("-", ""), on: false, asked: false });
 }
+/** The cloud's answer about an own email address, as a sample: the first look finds a record missing, the second finds them all. */
+function mailCloud(): void {
+  const q = V.mailAsk; if (!q) return; const D = V.mails.get(q.brand), host = q.address.split("@")[1] ?? "";
+  if (q.what === "drop") supportMail(V, q.brand, null); else if (q.what === "check" && D) supportMail(V, q.brand, { ...D, on: D.asked, asked: true });
+  else if (q.what === "ask") supportMail(V, q.brand, { address: q.address, records: [{ type: "TXT", name: host, value: "v=spf1 include:sample.example ~all" }, { type: "TXT", name: `lynk._domainkey.${host}`, value: "v=DKIM1; k=rsa; p=SAMPLE" }, { type: "TXT", name: `_dmarc.${host}`, value: "v=DMARC1; p=quarantine" }], on: false, asked: false });
+}
 /** The cloud's answer to the days of Pro, as a sample. */
 function trialCloud(): void { if (!V.trialAsk) return; V.trialAsk = false; V.trial = new Date((O.now + SUPPORT_PLANS.trial.days * 1440) * 60_000).toISOString().slice(0, 10); V.tier = V.looks.tier = V.more.tier = O.D.tier = "pro"; }
 function act(a: string): void {
@@ -274,7 +281,7 @@ function act(a: string): void {
   if (a === "ch:closedetails") { O.details = ""; draw(); return; }
   const look = supportLookAct(sview(), V, a); if (look) { if (look.listen !== undefined) listen(look.listen); draw(); return; }
   if (a.startsWith("sow:logo:")) { logoAct(a.slice(9)); return; }
-  if (visitorAct(V.ask, a) || supportOwnAct(V, a) || ownDeskAct(olook(), O, a)) { siteCloud(); trialCloud(); if (O.tab) { V.tab = O.tab; O.tab = ""; } draw(); }
+  if (visitorAct(V.ask, a) || supportOwnAct(V, a) || ownDeskAct(olook(), O, a)) { siteCloud(); mailCloud(); trialCloud(); if (O.tab) { V.tab = O.tab; O.tab = ""; } draw(); }
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);

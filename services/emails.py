@@ -17,6 +17,10 @@ class EmailDoor:
     def deliver(self, message, stream):
         raise NotImplementedError
 
+    def to_add(self, domain):
+        """The records a business adds at its own domain so the partner may send for it: [{type, name, value}]."""
+        raise NotImplementedError
+
 
 class SandboxEmailDoor(EmailDoor):
     """SANDBOX: keeps the emails in memory. Nothing leaves this machine."""
@@ -27,6 +31,9 @@ class SandboxEmailDoor(EmailDoor):
 
     def records(self, domain):
         return self.found.get(domain, {})
+
+    def to_add(self, domain):
+        return [{"type": "TXT", "name": domain, "value": "v=spf1 include:sandbox.example ~all"}, {"type": "TXT", "name": f"lynk._domainkey.{domain}", "value": "v=DKIM1; k=rsa; p=SANDBOX"}, {"type": "TXT", "name": f"_dmarc.{domain}", "value": "v=DMARC1; p=quarantine"}]
 
     def deliver(self, message, stream):
         if self.down:
@@ -68,8 +75,12 @@ class EmailDesk:
             return self._held(kind, "no_address")
         if self.stopped(who["to"]):
             return self._held(kind, "came_back")
+        about = dict(self.about(person, kind, lang) or {})
+        own = (about.get("look") or {}).get("sender")
+        if own and E.proof(own.split("@")[1], self.door.records(own.split("@")[1]), own=True):      # a record is gone: the email still goes, from LynkOmni's address
+            about["look"] = {**about["look"], "sender": None}
         try:
-            message = E.compose(kind, lang, self.today().year, **{**who, **(self.about(person, kind, lang) or {})})
+            message = E.compose(kind, lang, self.today().year, **{**who, **about})
         except ValueError:
             return self._held(kind, "not_ready")
         if not self.door.deliver(message, stream):
