@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-CuK2r9ZtsW2qCOS/l47Dref/bwcM1hnKvgzCRZmXp+8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Tun/lWmWJ1i98zkXIH0K6s+8u/uyIdXgHyDwrsBJeBQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMesh Relay</title>
 <meta name="description" content="Interactive emulator of LynkMesh: a till with no connection hands a sealed batch of sales to a nearby LynkOmni device that has one. The sale shows sent, awaiting cloud until the cloud accepts it. LynkMesh carries data, never money, and takes no fee.">
@@ -5653,7 +5653,11 @@ function lnHtml(l, t, esc) {
     <div class="ln-nav" data-order="fixed" data-why="steps">${last ? `<button type="button" class="dsh-secondary" data-act="dsh:learn:again">${esc(t("ln_again"))}</button><button type="button" class="dsh-primary" data-act="dsh:close">${esc(t("ln_finish"))}</button>`
         : `${l.at === 0 ? "" : `<button type="button" class="dsh-secondary" data-act="dsh:learn:back">${esc(t("ln_back"))}</button>`}<button type="button" class="dsh-primary" data-act="dsh:learn:next"${asks && l.picked === null ? ` disabled data-why="${esc(t("ln_answer_first"))}"` : ""}>${esc(t("ln_next"))}</button>`}</div></aside>`;
 }
+const marked = [];
+function lnClear() { for (const e of marked.splice(0))
+    e.classList.remove("mo-found"); }
 function lnShow(root, el) {
+    lnClear();
     const scrim = root.querySelector(".dsh-scrim");
     if (!scrim)
         return;
@@ -5662,6 +5666,7 @@ function lnShow(root, el) {
         return;
     el.scrollIntoView({ block: "center", inline: "nearest" });
     el.classList.add("mo-found");
+    marked.push(el);
     const r = root.getBoundingClientRect(), e = el.getBoundingClientRect();
     scrim.classList.toggle("ln-top", e.top + e.height / 2 > r.top + r.height / 2);
 }
@@ -7009,6 +7014,7 @@ class DeviceShell {
     helpButton() { return `<button class="dsh-btn" data-act="dsh:help" aria-label="${SH.esc(this.h.t("help"))}" title="${SH.esc(this.h.t("help"))}">${this.h.icon("ui-info")}</button>`; }
     searchField() { return `<button class="dsh-field" data-act="dsh:search" title="${SH.esc(this.h.t("find_or_do_hint"))}">${this.h.icon("ui-search")}<span>${SH.esc(this.h.t("find_or_do"))}</span></button>`; }
     overlay() {
+        lnClear();
         const { t, icon } = this.h;
         const p = this.firstRun ? "locale" : this.panel;
         if (!p)
