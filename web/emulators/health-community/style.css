@@ -61,7 +61,7 @@
 .pscreen .line .jb { align-items: flex-start; } .pscreen .jb .tags { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 100%; } .pscreen .line .jb > span:not(.tags) { flex: 1 1 100%; }
 .pscreen .jb .tri .ic { color: inherit; }
 .pscreen .ask { display: flex; flex-direction: column; gap: 6px; padding-block: 6px; border-block-end: 1px solid var(--border-subtle); } .pscreen .ask:last-child { border-block-end: 0; } .pscreen .ask .secondary { flex: 1 1 100px; }
-.mtabs { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 2px; padding: 6px 8px 22px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); }
+.mtabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 6px 8px 22px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); }
 .mtabs button { min-height: 52px; min-width: 0; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); font: 600 12px/1.2 var(--font-body); cursor: pointer; }
 .mtabs button[aria-current="page"] { background: var(--brand-subtle); color: var(--brand-ink); } .mtabs .ic { width: 20px; height: 20px; }
 .phone[data-turn="sideways"] { width: 780px; height: 380px; } .phone[data-turn="sideways"] .rtop { padding-top: 14px; } .phone[data-turn="sideways"] .notch { display: none; }
