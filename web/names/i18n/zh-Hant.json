@@ -62,7 +62,7 @@
   "nm_pc": "電腦",
   "nm_pos": "收銀",
   "nm_pref_brand": "Lynk名稱加白話說明",
-  "nm_pref_device": "此裝置遵循店主的選擇。",
+  "nm_pref_device": "此裝置遵循擁有者的選擇。",
   "nm_pref_note": "白話說明優先會在每個Lynk名稱前顯示白話說明。適合還在熟悉名稱的人。",
   "nm_pref_plain": "白話說明優先",
   "nm_pref_title": "產品名稱",

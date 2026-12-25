@@ -41695,7 +41695,7 @@
     "id": "help-outside_sign_in",
     "topic": "how_to",
     "q": "Puis-je continuer avec Google, Microsoft ou Apple ?",
-    "a": "Oui. Vous confirmez toujours votre numéro de téléphone avec son propre code et choisissez votre propre nom d'utilisateur. LynkOmni ne reprend jamais votre nom d'utilisateur ni votre âge auprès d'eux. Ces choix ne sont pas proposés sur les appareils partagés du personnel ni sur les téléphones basiques.",
+    "a": "Oui. Vous confirmez quand même votre numéro de téléphone avec son propre code et choisissez votre propre nom d'utilisateur. LynkOmni ne reprend jamais votre nom d'utilisateur ni votre âge auprès d'eux. Ces choix ne sont pas proposés sur les appareils partagés du personnel ni sur les téléphones basiques.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -41716,7 +41716,7 @@
     "id": "help-names",
     "topic": "how_to",
     "q": "Que signifient les noms Lynk ?",
-    "a": "Chaque nom Lynk est affiché avec un mot simple qui dit ce qu'il fait. La recherche fonctionne avec l'un comme avec l'autre. Vous pouvez choisir de voir d'abord les mots simples dans votre compte.",
+    "a": "Chaque nom Lynk est affiché avec un mot simple qui dit ce qu'il fait. La recherche fonctionne avec l'un comme avec l'autre. Dans votre compte, vous pouvez choisir de voir d'abord les mots simples.",
     "source": "catalog/help.v1.json"
    },
    {

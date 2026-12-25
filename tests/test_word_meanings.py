@@ -23,6 +23,8 @@ PAIRS = [
     ("shared:sv_ch_post", "permissions:pm_right_post", ()),              # by mail / post to the books
     ("shell:ppl_sec_clt", "plans:pf_collections", ()),                   # picking up / getting paid what is owed
     ("office:mk_record_made", "office:pt_report_post", ()),              # record production / report a post
+    ("office:gl_f_owner", "office:of_role_owner", ()),                   # in charge of a task / owns the business
+    ("office:gw_col_owner", "office:of_role_owner", ()),
 ]
 
 
