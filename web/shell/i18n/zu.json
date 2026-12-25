@@ -1590,6 +1590,9 @@
   "your_handle_business": "Igama lebhizinisi lakho",
   "your_handle_partner": "Igama lakho lozakwethu",
   "your_handle_shop": "Igama lesitolo sakho",
-  "your_handle_user": "Igama lakho lomsebenzisi"
+  "your_handle_user": "Igama lakho lomsebenzisi",
+  "who_checked": "Ubunikazi buhloliwe",
+  "who_from": "Umthumeli",
+  "who_was": "Igama langaphambilini: {name}"
  }
 }

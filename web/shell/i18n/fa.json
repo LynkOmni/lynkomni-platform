@@ -1590,6 +1590,9 @@
   "your_handle_business": "شناسه کسب‌وکار شما",
   "your_handle_partner": "شناسه همکاری شما",
   "your_handle_shop": "شناسه فروشگاه شما",
-  "your_handle_user": "نام کاربری شما"
+  "your_handle_user": "نام کاربری شما",
+  "who_checked": "هویت بررسی شده",
+  "who_from": "از طرف",
+  "who_was": "نام پیشین: {name}"
  }
 }

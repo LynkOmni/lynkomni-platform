@@ -1590,6 +1590,9 @@
   "your_handle_business": "آپ کے کاروبار کا ہینڈل",
   "your_handle_partner": "آپ کا پارٹنر ہینڈل",
   "your_handle_shop": "آپ کی دکان کا ہینڈل",
-  "your_handle_user": "آپ کا صارف نام"
+  "your_handle_user": "آپ کا صارف نام",
+  "who_checked": "شناخت جانچی گئی",
+  "who_from": "بھیجنے والے",
+  "who_was": "پہلے نام {name} تھا"
  }
 }

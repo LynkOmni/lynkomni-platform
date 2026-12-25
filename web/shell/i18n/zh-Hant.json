@@ -1590,6 +1590,9 @@
   "your_handle_business": "你的企業帳號名稱",
   "your_handle_partner": "你的合作夥伴帳號名稱",
   "your_handle_shop": "你的商店帳號名稱",
-  "your_handle_user": "你的使用者名稱"
+  "your_handle_user": "你的使用者名稱",
+  "who_checked": "身分已核驗",
+  "who_from": "來自",
+  "who_was": "曾用名：{name}"
  }
 }

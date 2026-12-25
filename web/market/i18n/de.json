@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "d6d8a3941c1460f452aa6c964cbaf0202036a0cd1089947df8fbe74257d3553f",
+ "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
  "texts": {
   "mk_accept": "Annehmen",
   "mk_add": "In den Warenkorb",
@@ -351,6 +351,8 @@
   "mkd_up": "{n} % mehr als zuvor",
   "mkd_visits": "Besuche: {n}",
   "mkd_wants": "Der Käufer möchte: {what}",
-  "mkd_words_few": "Ein Wort erscheint erst nach {n} Besuchen."
+  "mkd_words_few": "Ein Wort erscheint erst nach {n} Besuchen.",
+  "mk_v_named": "Meinen Namen dazu zeigen",
+  "mk_v_unnamed": "Niemand sieht, wer es geschrieben hat."
  }
 }

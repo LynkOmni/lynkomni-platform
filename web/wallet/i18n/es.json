@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Añadir",
   "wl_again": "Comprar otra vez",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Leche",
   "wl_s_words": "¡Disfrute de un café!",
   "wl_sample_gift": "Regalo de muestra",
+  "wl_say_from": "Decir que es de mi parte",
   "wl_scan": "Escanear un artículo",
   "wl_self": "Escanee y pague usted mismo",
   "wl_self_why": "Escanee los artículos mientras compra, pague con su teléfono y evite la caja.",

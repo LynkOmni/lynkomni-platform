@@ -1228,6 +1228,7 @@
   "ws_wo_title": "Apparaten die met LynkOmni werken",
   "ws_wo_used": "Gebruikt door",
   "ws_year": "{price} per jaar",
-  "ws_yearly": "Jaarlijks"
+  "ws_yearly": "Jaarlijks",
+  "ws_ck_data_meter": "Uw mobiele data deze maand en uw limiet"
  }
 }

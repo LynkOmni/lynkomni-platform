@@ -1590,6 +1590,9 @@
   "your_handle_business": "ناسێنەری بازرگانییەکەت",
   "your_handle_partner": "ناسێنەری هاوبەشییەکەت",
   "your_handle_shop": "ناسێنەری دوکانەکەت",
-  "your_handle_user": "ناوی بەکارهێنەری تۆ"
+  "your_handle_user": "ناوی بەکارهێنەری تۆ",
+  "who_checked": "ناسنامە پشکنراوە",
+  "who_from": "لەلایەن",
+  "who_was": "ناوی پێشوو: {name}"
  }
 }

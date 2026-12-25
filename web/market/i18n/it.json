@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "d6d8a3941c1460f452aa6c964cbaf0202036a0cd1089947df8fbe74257d3553f",
+ "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
  "texts": {
   "mk_accept": "Accetta",
   "mk_add": "Aggiungi al cestino",
@@ -351,6 +351,8 @@
   "mkd_up": "{n}% in più di prima",
   "mkd_visits": "Visite: {n}",
   "mkd_wants": "Il cliente vorrebbe: {what}",
-  "mkd_words_few": "Una parola appare solo dopo {n} visite."
+  "mkd_words_few": "Una parola appare solo dopo {n} visite.",
+  "mk_v_named": "Mostra il mio nome con la recensione",
+  "mk_v_unnamed": "Nessuno vede chi l'ha scritta."
  }
 }

@@ -1590,6 +1590,9 @@
   "your_handle_business": "แฮนเดิลธุรกิจของคุณ",
   "your_handle_partner": "แฮนเดิลพาร์ทเนอร์ของคุณ",
   "your_handle_shop": "แฮนเดิลร้านของคุณ",
-  "your_handle_user": "ชื่อผู้ใช้ของคุณ"
+  "your_handle_user": "ชื่อผู้ใช้ของคุณ",
+  "who_checked": "ตรวจตัวตนแล้ว",
+  "who_from": "จาก",
+  "who_was": "ชื่อเดิม {name}"
  }
 }

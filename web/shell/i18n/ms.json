@@ -1590,6 +1590,9 @@
   "your_handle_business": "Pengendali perniagaan anda",
   "your_handle_partner": "Pengendali rakan kongsi anda",
   "your_handle_shop": "Pengendali kedai anda",
-  "your_handle_user": "Nama pengguna anda"
+  "your_handle_user": "Nama pengguna anda",
+  "who_checked": "Identiti telah disemak",
+  "who_from": "Daripada",
+  "who_was": "Dahulu bernama {name}"
  }
 }

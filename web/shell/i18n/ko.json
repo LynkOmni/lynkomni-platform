@@ -1590,6 +1590,9 @@
   "your_handle_business": "내 비즈니스 핸들",
   "your_handle_partner": "내 파트너 핸들",
   "your_handle_shop": "내 가게 핸들",
-  "your_handle_user": "내 사용자 이름"
+  "your_handle_user": "내 사용자 이름",
+  "who_checked": "신원 확인됨",
+  "who_from": "보낸 사람",
+  "who_was": "이전 이름: {name}"
  }
 }

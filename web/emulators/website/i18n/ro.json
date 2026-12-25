@@ -1228,6 +1228,7 @@
   "ws_wo_title": "Echipamente care funcționează cu LynkOmni",
   "ws_wo_used": "Folosit de",
   "ws_year": "{price} pe an",
-  "ws_yearly": "Anual"
+  "ws_yearly": "Anual",
+  "ws_ck_data_meter": "Datele dumneavoastră mobile de luna aceasta și limita"
  }
 }

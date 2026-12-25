@@ -1590,6 +1590,9 @@
   "your_handle_business": "El identificador de su empresa",
   "your_handle_partner": "Su identificador de socio",
   "your_handle_shop": "El identificador de su tienda",
-  "your_handle_user": "Su nombre de usuario"
+  "your_handle_user": "Su nombre de usuario",
+  "who_checked": "Identidad verificada",
+  "who_from": "De parte de",
+  "who_was": "Antes se llamaba {name}"
  }
 }

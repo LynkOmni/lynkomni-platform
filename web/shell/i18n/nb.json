@@ -1590,6 +1590,9 @@
   "your_handle_business": "Bedriftens identifikator",
   "your_handle_partner": "Partnerens identifikator",
   "your_handle_shop": "Butikkens identifikator",
-  "your_handle_user": "Brukernavnet ditt"
+  "your_handle_user": "Brukernavnet ditt",
+  "who_checked": "Identiteten er kontrollert",
+  "who_from": "Fra",
+  "who_was": "Het tidligere {name}"
  }
 }

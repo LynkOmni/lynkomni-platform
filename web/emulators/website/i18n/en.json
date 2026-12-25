@@ -1228,6 +1228,7 @@
   "ws_wo_used": "Used by",
   "ws_year": "{price} a year",
   "ws_yearly": "Yearly",
-  "ws_ck_device_key": "A key that locks your waiting answers, so nobody else can read them"
+  "ws_ck_device_key": "A key that locks your waiting answers, so nobody else can read them",
+  "ws_ck_data_meter": "Your mobile data this month and your limit"
  }
 }

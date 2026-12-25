@@ -1590,6 +1590,9 @@
   "your_handle_business": "İşletmenizin kullanıcı adı",
   "your_handle_partner": "Ortak kullanıcı adınız",
   "your_handle_shop": "Mağazanızın kullanıcı adı",
-  "your_handle_user": "Kullanıcı adınız"
+  "your_handle_user": "Kullanıcı adınız",
+  "who_checked": "Kimlik kontrol edildi",
+  "who_from": "Gönderen",
+  "who_was": "Önceki adı: {name}"
  }
 }

@@ -1590,6 +1590,9 @@
   "your_handle_business": "आपके व्यवसाय का हैंडल",
   "your_handle_partner": "आपका पार्टनर हैंडल",
   "your_handle_shop": "आपकी दुकान का हैंडल",
-  "your_handle_user": "आपका यूज़रनेम"
+  "your_handle_user": "आपका यूज़रनेम",
+  "who_checked": "पहचान जाँची गई",
+  "who_from": "भेजने वाले",
+  "who_was": "पहले नाम {name} था"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Fi kún un",
   "wl_again": "Tún rajà",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Wàrà",
   "wl_s_words": "Gbádùn kọfí!",
   "wl_sample_gift": "Àpẹẹrẹ ẹ̀bùn",
+  "wl_say_from": "Sọ pé láti ọ̀dọ̀ mi ni",
   "wl_scan": "Ṣàyẹ̀wò ọjà kan",
   "wl_self": "Ṣàyẹ̀wò kí o sì sanwó fúnra rẹ",
   "wl_self_why": "Ṣàyẹ̀wò àwọn ọjà bí o ṣe ń rajà, sanwó lórí fóònù rẹ kí o sì fo ibi ìsanwó.",

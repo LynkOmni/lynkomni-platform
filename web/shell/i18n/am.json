@@ -1590,6 +1590,9 @@
   "your_handle_business": "የንግድዎ መለያ ስም",
   "your_handle_partner": "የአጋርነት መለያ ስምዎ",
   "your_handle_shop": "የሱቅዎ መለያ ስም",
-  "your_handle_user": "የእርስዎ የተጠቃሚ ስም"
+  "your_handle_user": "የእርስዎ የተጠቃሚ ስም",
+  "who_checked": "ማንነት ተረጋግጧል",
+  "who_from": "ላኪ",
+  "who_was": "የቀድሞ ስም፦ {name}"
  }
 }

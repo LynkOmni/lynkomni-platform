@@ -421,6 +421,22 @@
     "lynkomni.com"
    ],
    "status": "in_use"
+  },
+  {
+   "id": "data_meter",
+   "place": "local_storage",
+   "key": "lynkomni.data.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/mydevice.ts",
+   "keep": "until_cleared",
+   "max_bytes": 256,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "account.lynkomni.com",
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
   }
  ],
  "keeps": {

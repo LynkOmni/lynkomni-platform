@@ -1590,6 +1590,9 @@
   "your_handle_business": "Your business handle",
   "your_handle_partner": "Your partner handle",
   "your_handle_shop": "Your shop handle",
-  "your_handle_user": "Your username"
+  "your_handle_user": "Your username",
+  "who_checked": "Identity checked",
+  "who_from": "From",
+  "who_was": "Was called {name}"
  }
 }

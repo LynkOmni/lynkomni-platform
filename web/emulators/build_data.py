@@ -97,11 +97,14 @@ def with_late(src, path):
     """A page's code with the parts it takes from its later half read as imports: the page reaches them through ts/src/later.ts, so
     app.ts names only their types (late<typeof X>("X")), yet every word they show travels with the page (web/build.mjs LATER_ROOTS)."""
     import re
-    if not path.endswith("app.ts"):
+    if not path.endswith("app.ts"): if not path.endswith("app.ts"):
         return src
     later = set(re.findall(r'\blate<[^()"]*>\("(\w+)"\)', src))
-    return re.sub(r'^import type (?=\{([^}]*)\}|[^;]*/docs(?:live|view)\.js";)',
-                  lambda m: "import " if m[1] is None or later & set(re.findall(r"\w+", m[1])) or re.match(r'[^;]*/docs(?:live|view)\.js";', src[m.end():]) else m[0], src, flags=re.M)
+    return src
+    src = re.sub(r'^import type (?=\{([^}]*)\}|[^;]*/docs(?:live|view)\.js";)',
+                  lambda ", src, flags=re.M)
+    run = set(re.findall(r'late<typeof (\w+)>\("', src))   # the names the page runs from its later part
+    return re.sub(r"^import type (?=\{([^}]*)\})", lambda m: "import " if run & set(re.findall(r"\w+", m.group(1));', src[m.end():]) else m.group(0), m[0], src, flags=re.M), flags=re.M)
 
 
 def part_words_left_out(emulator):
@@ -233,6 +236,10 @@ def account_leaves(word):
     person's own picture and ideas, but never draws these pages (size budget; tests/test_words_guard.py reads the same rule)."""
     mine = ("bd_me", "bd_rule", "bd_why_", "bd_fix_", "bd_ask", "bd_how_ask", "bd_marked", "bd_add", "bd_change", "bd_remove", "bd_sample", "bd_use_sample", "bd_zoom", "bd_save")
     board = ("fk_board", "fk_lead", "fk_search", "fk_search_hint", "fk_status", "fk_sort", "fk_filter_all", "fk_coming", "fk_none", "fk_sort_most_voted", "fk_sort_newest", "fk_sort_recently_done")
+    if word.startswith("sg_"): return True   # LynkFiles' answers to a sender (ts/src/signlive.ts): Documents says it in its own words
+    if word.startswith(("ex_why_", "wf_why_", "wf_ok_", "pay_why_")):   # the expense engine's answers to a manager or to finance: My expenses shows only its own (ts/src/myexpenses.ts XP_WHY)
+        import re
+        with open(os.path.join(ROOT, "ts", "src", "myexpenses.ts"), encoding="utf-8") as f: return word not in set(re.findall(r'"([a-z]+_why_[a-z_]+)"', f.read()))
     return (word.startswith("bd_") and not word.startswith(mine)) or word in board
 
 
@@ -270,10 +277,10 @@ def language_packs(emulator):
             with open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8") as f: app = f.read()
             office, mine, page = ("ts/src/officeview.js" in app), ("ts/src/mychecks.js" in app), ("ts/src/checkpage.js" in app)
             if (office and folder.endswith("person")) or (not office and (mine or page) and not folder.endswith("person")):
-                parts, named = (["scanview.ts"] if office or page else []) + (["checkpage.ts", "checktrustlive.ts", "marketview.ts"] if page else []) + (["mychecks.ts", "outputs.ts", "yesno.ts"] if mine else []), set()
+                parts, named = (["scanview.ts"] if office or page else []) + (["checkpage.ts", "checktrustlive.ts", "marketview.ts"] if page else []) + (["mychecks.ts", "outputs.ts", "yesno.ts"] if mine else []) + (["myexpenses.ts"] if imports_part(emulator, "myexpenses.ts") else []) + (["mydocuments.ts"] if imports_part(emulator, "mydocuments.ts") else []) + (["mywork.ts"] if imports_part(emulator, "mywork.ts") else []), set()
                 for m in parts:
                     with open(os.path.join(ROOT, "ts", "src", m), encoding="utf-8") as f: named |= set(re.findall(r'"([a-z]+_[a-z0-9_]+)"', f.read()))
-                begins = (("mc_", "mm_", "of_out_", "yn_q_") if mine else ()) + (("kc_r_", "kc_h_", "kt_k_", "mc_s_") if page else ()) + (("of_grid_", "of_col_action") if imports_part(emulator, "datagrid.ts") else ())
+                begins = (("mc_", "mm_", "of_out_", "yn_q_") if mine else ()) + (("ex_st_", "ex_cat_") if imports_part(emulator, "myexpenses.ts") else ()) + (("wk_leave_", "wk_step_", "wf_lv_") if imports_part(emulator, "mywork.ts") else ()) + (("kc_r_", "kc_h_", "kt_k_", "mc_s_") if page else ()) + (("of_grid_", "of_col_action") if imports_part(emulator, "datagrid.ts") else ())
                 shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in named or k.startswith(begins)}} for lang, v in shared.items()}
         if folder.endswith("academy") and emulator == "account-site":   # My learning carries only the learner's words (size budget)
             import re

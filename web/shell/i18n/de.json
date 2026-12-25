@@ -1590,6 +1590,9 @@
   "your_handle_business": "Das Handle Ihres Unternehmens",
   "your_handle_partner": "Ihr Partner-Handle",
   "your_handle_shop": "Das Handle Ihres Geschäfts",
-  "your_handle_user": "Ihr Benutzername"
+  "your_handle_user": "Ihr Benutzername",
+  "who_checked": "Identität geprüft",
+  "who_from": "Von",
+  "who_was": "Hieß vorher {name}"
  }
 }

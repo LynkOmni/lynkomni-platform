@@ -1590,6 +1590,9 @@
   "your_handle_business": "Handle bisnis Anda",
   "your_handle_partner": "Handle mitra Anda",
   "your_handle_shop": "Handle toko Anda",
-  "your_handle_user": "Nama pengguna Anda"
+  "your_handle_user": "Nama pengguna Anda",
+  "who_checked": "Identitas sudah diperiksa",
+  "who_from": "Dari",
+  "who_was": "Dulu bernama {name}"
  }
 }

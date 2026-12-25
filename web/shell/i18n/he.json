@@ -1590,6 +1590,9 @@
   "your_handle_business": "מזהה העסק שלך",
   "your_handle_partner": "מזהה השותף שלך",
   "your_handle_shop": "מזהה החנות שלך",
-  "your_handle_user": "שם המשתמש שלך"
+  "your_handle_user": "שם המשתמש שלך",
+  "who_checked": "זהות שנבדקה",
+  "who_from": "מאת",
+  "who_was": "שם קודם: {name}"
  }
 }

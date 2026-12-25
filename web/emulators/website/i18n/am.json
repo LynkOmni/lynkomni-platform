@@ -1228,6 +1228,7 @@
   "ws_wo_title": "ከ LynkOmni ጋር የሚሠሩ መሣሪያዎች",
   "ws_wo_used": "የሚጠቀሙበት",
   "ws_year": "በዓመት {price}",
-  "ws_yearly": "ዓመታዊ"
+  "ws_yearly": "ዓመታዊ",
+  "ws_ck_data_meter": "የዚህ ወር የሞባይል ዳታዎ እና ገደብዎ"
  }
 }

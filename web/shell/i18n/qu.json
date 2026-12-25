@@ -1590,6 +1590,9 @@
   "your_handle_business": "Ruranaykipa riqsichiq sutin",
   "your_handle_partner": "Yanapakuq riqsichiq sutiyki",
   "your_handle_shop": "Tiendaykipa riqsichiq sutin",
-  "your_handle_user": "Usuario sutiyki"
+  "your_handle_user": "Usuario sutiyki",
+  "who_checked": "Pi kaynin qhawasqaña",
+  "who_from": "Apachiq",
+  "who_was": "Ñawpaq sutin: {name}"
  }
 }

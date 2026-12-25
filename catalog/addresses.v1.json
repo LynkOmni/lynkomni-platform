@@ -731,7 +731,9 @@
   "/school/fees",
   "/home/rent",
   "/home/repairs",
-  "/home/property"
+  "/home/property",
+  "/expenses",
+  "/device"
  ],
  "pay_paths": [
   "/r/{LORCP}",

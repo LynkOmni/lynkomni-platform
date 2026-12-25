@@ -1590,6 +1590,9 @@
   "your_handle_business": "Το αναγνωριστικό της επιχείρησής σας",
   "your_handle_partner": "Το αναγνωριστικό συνεργάτη σας",
   "your_handle_shop": "Το αναγνωριστικό του καταστήματός σας",
-  "your_handle_user": "Το όνομα χρήστη σας"
+  "your_handle_user": "Το όνομα χρήστη σας",
+  "who_checked": "Ελεγμένη ταυτότητα",
+  "who_from": "Από",
+  "who_was": "Παλιό όνομα: {name}"
  }
 }

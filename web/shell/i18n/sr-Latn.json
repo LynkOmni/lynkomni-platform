@@ -1590,6 +1590,9 @@
   "your_handle_business": "Identifikator vaše firme",
   "your_handle_partner": "Vaš partnerski identifikator",
   "your_handle_shop": "Identifikator vaše prodavnice",
-  "your_handle_user": "Vaše korisničko ime"
+  "your_handle_user": "Vaše korisničko ime",
+  "who_checked": "Identitet je proveren",
+  "who_from": "Od",
+  "who_was": "Ranije ime: {name}"
  }
 }

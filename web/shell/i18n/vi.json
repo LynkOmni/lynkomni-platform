@@ -1590,6 +1590,9 @@
   "your_handle_business": "Tên định danh doanh nghiệp của bạn",
   "your_handle_partner": "Tên định danh đối tác của bạn",
   "your_handle_shop": "Tên định danh cửa hàng của bạn",
-  "your_handle_user": "Tên người dùng của bạn"
+  "your_handle_user": "Tên người dùng của bạn",
+  "who_checked": "Đã kiểm tra danh tính",
+  "who_from": "Từ",
+  "who_was": "Tên cũ: {name}"
  }
 }

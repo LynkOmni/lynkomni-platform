@@ -1590,6 +1590,9 @@
   "your_handle_business": "معرّف نشاطك التجاري",
   "your_handle_partner": "معرّفك كشريك",
   "your_handle_shop": "معرّف متجرك",
-  "your_handle_user": "اسم المستخدم الخاص بك"
+  "your_handle_user": "اسم المستخدم الخاص بك",
+  "who_checked": "هوية متحقق منها",
+  "who_from": "من",
+  "who_was": "الاسم السابق: {name}"
  }
 }

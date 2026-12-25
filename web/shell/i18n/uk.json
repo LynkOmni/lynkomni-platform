@@ -1590,6 +1590,9 @@
   "your_handle_business": "Ім'я вашого бізнесу",
   "your_handle_partner": "Ваше ім'я партнера",
   "your_handle_shop": "Ім'я вашого магазину",
-  "your_handle_user": "Ваше ім'я користувача"
+  "your_handle_user": "Ваше ім'я користувача",
+  "who_checked": "Особу перевірено",
+  "who_from": "Від кого",
+  "who_was": "Колишнє ім'я: {name}"
  }
 }

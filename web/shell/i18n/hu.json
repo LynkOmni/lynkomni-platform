@@ -1590,6 +1590,9 @@
   "your_handle_business": "A vállalkozása azonosítója",
   "your_handle_partner": "A partnerazonosítója",
   "your_handle_shop": "Az üzlete azonosítója",
-  "your_handle_user": "Felhasználóneve"
+  "your_handle_user": "Felhasználóneve",
+  "who_checked": "Ellenőrzött személyazonosság",
+  "who_from": "Feladó",
+  "who_was": "Korábbi név: {name}"
  }
 }

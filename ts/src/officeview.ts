@@ -323,7 +323,7 @@ export class OfficeView {
     this.pt = new PtView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, crm: () => this.crm.crm, deals: () => this.pipe.deals, books: () => this.acc.books });
     this.sa = new SaView({ t: c.t, money: c.money, icon: c.icon, today: c.today, src: () => this.sc.engine, sampleSourcing: () => { this.sc.act("of:sc:sample"); } });
     this.sk = new SkView({ t: c.t, money: c.money, icon: c.icon, today: c.today, src: () => this.sc.engine, acct: () => this.sa.A, now: () => this.sa.now(), sample: () => this.sa.sample(), sampleOn: () => this.sa.sampleOn, later: (n) => { this.sa.shift += n; } });
-    this.pa = new PaView({ t: c.t, money: c.money, icon: c.icon, today: c.today, dark: () => c.dark?.() ?? false, inv: () => this.inv.L, sales: () => this.sales.sales });
+    this.pa = new PaView({ t: c.t, money: c.money, icon: c.icon, today: c.today, dark: () => c.dark?.() ?? false, lang: () => c.lang?.() ?? "en", rtl: () => typeof document !== "undefined" && getComputedStyle(document.documentElement).direction === "rtl", inv: () => this.inv.L, sales: () => this.sales.sales });
     this.fa = new FixView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
     this.acc.ap = () => (this.buy.sups.suppliers.length ? this.buy.ap : null);   // the supplier list switches on the supplier checks and payment runs
   }

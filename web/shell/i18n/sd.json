@@ -1590,6 +1590,9 @@
   "your_handle_business": "توهان جي ڪاروبار جو هينڊل",
   "your_handle_partner": "توهان جو ڀائيوار هينڊل",
   "your_handle_shop": "توهان جي دڪان جو هينڊل",
-  "your_handle_user": "توهان جو يوزر نالو"
+  "your_handle_user": "توهان جو يوزر نالو",
+  "who_checked": "سڃاڻپ جاچيل",
+  "who_from": "موڪليندڙ",
+  "who_was": "اڳوڻو نالو: {name}"
  }
 }

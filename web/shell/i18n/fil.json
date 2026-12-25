@@ -1590,6 +1590,9 @@
   "your_handle_business": "Ang handle ng negosyo mo",
   "your_handle_partner": "Ang partner handle mo",
   "your_handle_shop": "Ang handle ng tindahan mo",
-  "your_handle_user": "Ang username mo"
+  "your_handle_user": "Ang username mo",
+  "who_checked": "Nasuri ang pagkakakilanlan",
+  "who_from": "Mula kay",
+  "who_was": "Dating {name}"
  }
 }

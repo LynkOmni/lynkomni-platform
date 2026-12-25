@@ -1590,6 +1590,9 @@
   "your_handle_business": "Irangamuntu y'ubucuruzi bwawe",
   "your_handle_partner": "Irangamuntu yawe y'umufatanyabikorwa",
   "your_handle_shop": "Irangamuntu y'iduka ryawe",
-  "your_handle_user": "Izina ukoresha"
+  "your_handle_user": "Izina ukoresha",
+  "who_checked": "Umwirondoro wagenzuwe",
+  "who_from": "Bivuye kwa",
+  "who_was": "Yahoze yitwa {name}"
  }
 }

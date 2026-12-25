@@ -6897,9 +6897,8 @@
     {
      "id": "delivery_network",
      "leader": "Its own delivery network",
-     "lynkomni": "Not yet: delivery companies and riders signed and verified for each country, and the seller's own riders",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Delivery companies and riders checked in full by two people (services/deliverers.py); only they are offered on an order and only they leave with it (services/market.py), beside the seller's own riders and couriers; each country opens as its delivery partners sign",
+     "built": true
     },
     {
      "id": "seller_figures",

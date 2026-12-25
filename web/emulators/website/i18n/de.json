@@ -1228,6 +1228,7 @@
   "ws_wo_title": "Geräte, die mit LynkOmni funktionieren",
   "ws_wo_used": "Genutzt von",
   "ws_year": "{price} pro Jahr",
-  "ws_yearly": "Jährlich"
+  "ws_yearly": "Jährlich",
+  "ws_ck_data_meter": "Ihre mobilen Daten in diesem Monat und Ihre Grenze"
  }
 }

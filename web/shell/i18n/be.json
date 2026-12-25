@@ -1590,6 +1590,9 @@
   "your_handle_business": "Ідэнтыфікатар вашага бізнесу",
   "your_handle_partner": "Ваш партнёрскі ідэнтыфікатар",
   "your_handle_shop": "Ідэнтыфікатар вашай крамы",
-  "your_handle_user": "Ваша імя карыстальніка"
+  "your_handle_user": "Ваша імя карыстальніка",
+  "who_checked": "Асоба праверана",
+  "who_from": "Ад каго",
+  "who_was": "Ранейшае імя: {name}"
  }
 }

@@ -1590,6 +1590,9 @@
   "your_handle_business": "سودىڭىزنىڭ بەلگىسى",
   "your_handle_partner": "ھەمكارلىق بەلگىڭىز",
   "your_handle_shop": "دۇكىنىڭىزنىڭ بەلگىسى",
-  "your_handle_user": "ئىشلەتكۈچى نامىڭىز"
+  "your_handle_user": "ئىشلەتكۈچى نامىڭىز",
+  "who_checked": "كىملىك تەكشۈرۈلگەن",
+  "who_from": "ئەۋەتكۈچى",
+  "who_was": "بۇرۇنقى ئىسمى: {name}"
  }
 }

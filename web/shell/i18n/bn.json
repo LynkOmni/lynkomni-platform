@@ -1590,6 +1590,9 @@
   "your_handle_business": "আপনার ব্যবসার হ্যান্ডেল",
   "your_handle_partner": "আপনার অংশীদার হ্যান্ডেল",
   "your_handle_shop": "আপনার দোকানের হ্যান্ডেল",
-  "your_handle_user": "আপনার ইউজারনেম"
+  "your_handle_user": "আপনার ইউজারনেম",
+  "who_checked": "পরিচয় যাচাই করা",
+  "who_from": "পাঠিয়েছেন",
+  "who_was": "আগের নাম: {name}"
  }
 }

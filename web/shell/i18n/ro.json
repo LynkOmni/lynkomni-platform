@@ -1590,6 +1590,9 @@
   "your_handle_business": "Identificatorul firmei",
   "your_handle_partner": "Identificatorul partenerului",
   "your_handle_shop": "Identificatorul magazinului",
-  "your_handle_user": "Numele dvs. de utilizator"
+  "your_handle_user": "Numele dvs. de utilizator",
+  "who_checked": "Identitate verificată",
+  "who_from": "De la",
+  "who_was": "Numele de dinainte: {name}"
  }
 }
