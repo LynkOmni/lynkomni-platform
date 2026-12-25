@@ -12,6 +12,7 @@
   "legal": ["owner", "legal_reviewer", "check_lead"],
   "looks": ["owner", "check_lead", "check_reviewer"],
   "names": ["owner", "feedback_lead", "feedback_staff"],
+  "senders": ["owner", "check_lead", "check_reviewer"],
   "trust": ["owner", "check_lead", "legal_reviewer", "fairness_reviewer"]
  },
  "report_currency": "USD",

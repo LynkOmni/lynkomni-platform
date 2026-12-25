@@ -368,5 +368,17 @@
  "si_by": "Run by {name}",
  "si_why_asks": "Why it asks",
  "si_needs": "Needed to sign in",
- "si_wants": "Optional"
+ "si_wants": "Optional",
+ "cp_senders": "Message senders",
+ "sde_age": "Here for {n} days.",
+ "sde_sent": "Messages sent first: {n}.",
+ "sde_linked": "Accounts that belong together: {n}.",
+ "sde_new": "New people a day: {n}.",
+ "sde_lift": "Let it send again",
+ "sde_limit": "Keep it limited",
+ "sde_second": "The business asks for another look.",
+ "sde_rule": "Reports only hold a sender. A person decides.",
+ "sde_none": "No sender is waiting.",
+ "sde_told": "The business is told, and may ask for another look once.",
+ "sde_own": "You decided this one. Someone else looks at it now."
 }

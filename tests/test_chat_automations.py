@@ -107,6 +107,15 @@ class SideChatByEmail(unittest.TestCase):
         self.staff("Ten bags?"); down = SandboxEmailDoor(down=True); self.assertEqual(self.c.side_mail(self.i, down, T), "not_taken"); self.assertEqual(self.c.side_mail(self.i, SandboxEmailDoor(found={}), T), "no_proof")
         self.assertEqual(self.c.side_mail(self.i, self.door, T), "sent")
 
+class SenderCases(unittest.TestCase):
+    def test_staff_see_counts_and_a_second_look_needs_someone_else(self):
+        c = Platform().chat_world; c.sender("prize.club", ["a" * 64], M - 3 * 1440); c.sender("prize.club2", ["a" * 64], M - 1440); c.sender("good.shop", ["b" * 64], M)
+        for _ in range(10): c.report("prize.club")
+        row = {"sender": "prize.club", "days": 3, "sent": 0, "reports": 10, "linked": 2, "new_people_a_day": 50, "asks_again": False, "decided_by": None}
+        self.assertEqual(c.sender_cases(M), [row]); c.decide("prize.club", "sami", True); self.assertEqual(c.sender_cases(M), [])
+        c.ask_again("prize.club"); self.assertEqual(c.sender_cases(M), [{**row, "asks_again": True, "decided_by": "sami"}]); self.assertEqual(c.hear("prize.club", "sami", True)["why"], "same_person")
+        self.assertTrue(c.hear("prize.club", "eva", True)["ok"]); self.assertEqual(c.sender_cases(M), [])
+
 
 if __name__ == "__main__":
     unittest.main()

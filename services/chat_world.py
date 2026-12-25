@@ -301,6 +301,17 @@ class ChatWorld:
             for x in s.linked(business): s.db.execute("update cw_sender set state=?, decided_by=?, bad=case when ? then bad else 0 end where id=? and state='held'", ("limited" if limit else "ok", staff, int(limit), x))
         return {"ok": True}
 
+    def sender_cases(s, at):
+        """What waits for a person at LynkOmni (staff.lynkomni.com/control-center, Message senders): counts only, one row for each group of
+        linked accounts, those asking for another look first. Never who reported, a customer or anyone's words."""
+        out, seen = [], set()
+        for i, since, sent, bad, state, by, appeal in s.db.execute("select id, since, sent, bad, state, decided_by, appeal from cw_sender where appeal='open' or state='held' order by appeal='open' desc, since, id").fetchall():
+            group = s.linked(i)
+            if appeal != "open" and i in seen: continue
+            seen.update(group if state == "held" else ())
+            out.append({"sender": i, "days": (at - since) // W.DAY, "sent": sent, "reports": bad, "linked": len(group), "new_people_a_day": W.daily(since, at), "asks_again": appeal == "open", "decided_by": by})
+        return out
+
     def ask_again(s, business):
         with s.db: return {"ok": s.db.execute("update cw_sender set appeal='open' where id=? and state='limited' and appeal='none'", (business,)).rowcount == 1}
 
