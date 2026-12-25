@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jXKaBslMuwWF2rcooqEGLE+fxRyzxFxj3sTlqV/SwjQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8MLkpexpgQMvfI+3GCtPj2Ynr/XC6ST/NTI1Lh1K8uc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Support Page</title>
 <meta name="description" content="Interactive emulator of the support page: LynkAssist first and a person one tap away, promises shown before writing, and a yes before a helper sees anything.">
@@ -10800,7 +10800,7 @@ function supWhere(H, L, st, c) {
     const out = [], inc = c.incident ? H.incidents.find((i) => i.id === c.incident) : undefined;
     if (inc)
         out.push(noticeHtml(L.t, { level: inc.step === "resolved" ? "success" : "info", text: L.t(`sup_i_${inc.step}`) }));
-    if (c.step === "assistant" && c.messages.some((m) => m.from === "assist"))
+    if (c.step === "assistant" && c.messages.some((m) => m.from === "assist") && !st.steps[c.id])
         out.push(`<div class="sup-btns">${supBtn(L, `sup:solved:${c.id}`, "sup_solved")}</div>`);
     const place = H.place(c.id, st.now);
     if (place)
@@ -10823,7 +10823,7 @@ function supSteps(L, st, c) {
     if (!P || !sfOpen(c) || P.state === "handed")
         return "";
     const row = (s, i) => `<li${P.step === s ? ' aria-current="step"' : ""}><span>${L.esc(L.t(`sup_ps_${s.id}`))}</span>${i < P.done.length ? ` <strong>${L.esc(L.t("sup_plan_done"))}</strong>` : ""}</li>`;
-    const now = P.step, foot = P.state === "finished" ? supP(L, L.t("sup_ps_done")) : P.state === "asks" && now ? `${supP(L, L.t(`sup_pe_${now.id}`))}<div class="sup-btns">${supBtn(L, `sup:stepyes:${c.id}`, "sup_ps_yes", "sup-primary")}${supBtn(L, `sup:stepno:${c.id}`, "sup_ps_no")}</div>` : "";
+    const now = P.step, foot = P.state === "finished" ? `${supP(L, L.t("sup_ps_done"))}<div class="sup-btns">${supBtn(L, `sup:solved:${c.id}`, "sup_solved", "sup-primary")}</div>` : P.state === "asks" && now ? `${supP(L, L.t(`sup_pe_${now.id}`))}<div class="sup-btns">${supBtn(L, `sup:stepyes:${c.id}`, "sup_ps_yes", "sup-primary")}${supBtn(L, `sup:stepno:${c.id}`, "sup_ps_no")}</div>` : "";
     return `<section class="sup-plan" role="status"><h3>${L.esc(L.t("sup_ps_title"))}</h3><ol data-order="fixed" data-why="steps">${P.steps.map(row).join("")}</ol>${foot}</section>`;
 }
 function supMates(H, L, st, c) {
@@ -10842,7 +10842,7 @@ function supInvited(H, L, st) {
 }
 function supNeeds(H, L, st) {
     const kept = H.needsOf(st.who.account), pick = st.needs ?? kept;
-    return `<section class="sup-sec"><h2>${L.esc(L.t("sup_needs"))}</h2><div class="sup-card">${SUPPORT_RULES.routing.needs.list.map((x) => `<label class="sup-tick" for="supNeed_${x}"><input type="checkbox" id="supNeed_${x}" data-in="sup:need:${x}"${pick.includes(x) ? " checked" : ""}><span>${L.esc(L.t(`sup_nd_${x}`))}</span></label>`).join("")}
+    return `<section class="sup-sec"><h2>${L.esc(L.t("sup_needs"))}</h2><div class="sup-card"><div>${SUPPORT_RULES.routing.needs.list.map((x) => `<label class="sup-tick" for="supNeed_${x}"><input type="checkbox" id="supNeed_${x}" data-in="sup:need:${x}"${pick.includes(x) ? " checked" : ""}><span>${L.esc(L.t(`sup_nd_${x}`))}</span></label>`).join("")}</div>
     ${supP(L, L.t("sup_needs_rule"), "sup-note")}${st.needs ? `<div class="sup-btns">${supBtn(L, "sup:needsave", "sup_needs_yes", "sup-primary")}</div>` : kept.length ? noticeHtml(L.t, { level: "success", text: L.t("sow_saved") }) : ""}</div></section>`;
 }
 const supReason = (c) => (c.fast ? "fast_lane" : c.written && c.helper === null ? "out_of_hours" : c.helper ? "handover" : "");
@@ -11339,7 +11339,7 @@ function page() {
     const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
     return `<div class="urlbar">${icon("ui-lock")}<span class="u">${esc(GO || "lynkomni.com/support")}</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("sup_heading"))}</h1>
-    <div class="twait" data-wait-area data-shape="chat">${GUEST ? `<h2>${esc(t("sup_vis"))}</h2>${visitorHtml({ t, esc }, VS)}` : `${callerHtml(CKH, look(), Q)}${supportPageHtml(H, look(), V)}${checkHelpHtml(CKH, look(), Q)}`}</div>${appShortFooter(C)}</div>`;
+    <div class="twait" data-wait-area data-shape="chat">${GUEST ? `<section class="sup-sec"><h2>${esc(t("sup_vis"))}</h2>${visitorHtml({ t, esc }, VS)}</section>` : `${callerHtml(CKH, look(), Q)}${supportPageHtml(H, look(), V)}${checkHelpHtml(CKH, look(), Q)}`}</div>${appShortFooter(C)}</div>`;
 }
 function draw() {
     const el = $("#screen"), body = el.querySelector(".tbody"), top = body ? body.scrollTop : 0;

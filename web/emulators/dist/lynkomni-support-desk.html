@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-YS9TX+wPSil1hQMrRveuj2sgFeqgoiSSGQcU/FGDPb8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-MFcXkhRknrI3th/4BdiwZ+GL0bNDFmN0XYQf2KEvbIo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Support Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own support desk at staff.lynkomni.com/support: each request with its two clocks, the conversation, notes, joining a person's requests and requests that open again.">
@@ -12635,7 +12635,7 @@ function panel() {
             draw();
             return;
         }
-        const lead = k === "team_board", was = S.stage === "team_board", swap = lead ? GATE.me()?.person !== "lea" : was && k !== "signed_in";
+        const LEADS = ["team_board", "practice_to_read", "change_tried"], lead = LEADS.includes(k), was = LEADS.includes(S.stage), swap = lead ? GATE.me()?.person !== "lea" : was && k !== "signed_in";
         if (swap)
             GATE.lockNow();
         if (k !== "signed_in")
