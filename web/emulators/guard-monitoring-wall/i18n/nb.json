@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Alarmer",
+  "gwl_k_crash": "Kollisjon",
+  "gwl_k_custody": "Brutt plombe",
+  "gwl_k_other": "Alarm",
+  "gwl_k_tamper": "Manipulering",
+  "gwl_k_theft": "Mulig tyveri",
+  "gwl_k_urgent": "Haster: kontrollrommet trengs",
+  "gwl_more": "Flere alarmer: {n}",
+  "gwl_n_taken": "Under behandling: {n}",
+  "gwl_n_waiting": "Venter: {n}",
+  "gwl_nobody": "Ingen har den ennå",
+  "gwl_old": "Ikke oppdatert. Siste nytt {time}.",
+  "gwl_quiet": "Ingen åpne alarmer",
+  "gwl_rule": "En alarm er aldri en anklage.",
+  "gwl_since": "Siden {time}",
+  "gwl_taken": "Under behandling",
+  "gwl_truck": "Lastebil {n}",
+  "gwl_van": "Varebil {n}",
+  "title": "LynkSentry-overvåkingsvegg"
+ }
+}

@@ -37,6 +37,10 @@
   "pay-page": "A page a person opens from a pay link on their own phone.",
   "support-desk": "LynkOmni's own support desk in a staff member's browser (staff.lynkomni.com/support); never assigned to a business.",
   "shop-page": "LynkMarket and a shop, opened by a person on their own phone.",
+  "health-my": "A person's own health records in their own account.",
+  "health-laboratory": "The laboratory's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "health-pharmacy": "The pharmacy's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "health-clinic": "The clinic's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "control-center": "LynkOmni's own Control Center in a staff member's browser (staff.lynkomni.com/control-center); never assigned to a business."
  },
  "no_panel_services": [
@@ -1063,9 +1067,9 @@
    "devices": [
     "LynkDScreen"
    ],
-   "built_in": null,
+   "built_in": "guard-monitoring-wall",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",
@@ -1299,9 +1303,9 @@
     "LynkTab",
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "motion-bridge",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1327,9 +1331,9 @@
    "devices": [
     "LynkMobile"
    ],
-   "built_in": null,
+   "built_in": "motion-crew-phone",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1355,9 +1359,9 @@
    "devices": [
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "motion-shore-office",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1383,9 +1387,9 @@
    "devices": [
     "LynkTab"
    ],
-   "built_in": null,
+   "built_in": "motion-cockpit",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1411,9 +1415,9 @@
    "devices": [
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "motion-flight-ops",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1440,9 +1444,9 @@
     "LynkMobile",
     "LynkTab"
    ],
-   "built_in": null,
+   "built_in": "motion-drone-pilot",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1469,9 +1473,9 @@
     "LynkTab",
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "motion-hangar",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1519,6 +1523,34 @@
     "outputs": []
    },
    "contract_since": 23
+  },
+  {
+   "id": "trace.rider",
+   "service": "lynktrace",
+   "devices": [
+    "LynkMobile"
+   ],
+   "built_in": "trace-rider-phone",
+   "build_section": "7B",
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 25
   }
  ],
  "later_services": {

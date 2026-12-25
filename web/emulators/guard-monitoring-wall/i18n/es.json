@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "es",
+ "native": "Español",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Alarmas",
+  "gwl_k_crash": "Choque",
+  "gwl_k_custody": "Precinto roto",
+  "gwl_k_other": "Alarma",
+  "gwl_k_tamper": "Manipulación",
+  "gwl_k_theft": "Posible robo",
+  "gwl_k_urgent": "Urgente: hace falta la sala de control",
+  "gwl_more": "Más alarmas: {n}",
+  "gwl_n_taken": "En atención: {n}",
+  "gwl_n_waiting": "En espera: {n}",
+  "gwl_nobody": "Nadie lo tiene todavía",
+  "gwl_old": "No está al día. Últimas noticias a las {time}.",
+  "gwl_quiet": "No hay alarmas abiertas",
+  "gwl_rule": "Una alarma nunca es una acusación.",
+  "gwl_since": "Desde las {time}",
+  "gwl_taken": "En atención",
+  "gwl_truck": "Camión {n}",
+  "gwl_van": "Furgoneta {n}",
+  "title": "Muro de vigilancia LynkSentry"
+ }
+}

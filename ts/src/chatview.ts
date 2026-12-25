@@ -96,6 +96,8 @@ export interface ThreadView {
   /** the host's own tools just above the composer (a business's card buttons, saved replies) */
   beforeCompose?: string;
   act?: string;
+  /** LynkAssist answers on the reader's own device and nothing is sent (the website's chat): no states, files, voice or sending note */
+  local?: boolean;
   /** the chat header (CHAT IDENTITY 119): LynkAssist ('Assistant, not a person') or LynkSupport with who is on now */
   identity?: { who: "assistant" | "support"; name?: string; supervisor?: boolean };
 }
@@ -119,6 +121,7 @@ export function signHtml(reg: ChatRegister, look: ChatLook, v: Pick<ThreadView, 
 }
 
 function chMeta(reg: ChatRegister, look: ChatLook, m: ChatMsg, v: ThreadView, act: string): string {
+  if (v.local) return `<span class="ch-meta">${chEsc(look.clock(m.at))}</span>`;
   const st = m.out ? shownState(m.state, v.reader ?? "customer", v.readerShowsSeen !== false) : null;
   return `<span class="ch-meta">${chEsc(look.clock(m.at))}${m.edited ? ` · <span>${chEsc(look.t("ch_edited"))}</span>` : ""}${st ? look.chip(st) : ""}
     <button class="ch-more" data-act="${act}:details:${chEsc(m.id)}" aria-label="${chEsc(look.t("ch_details"))}">${look.icon("ui-info")}</button></span>${st === "failed" ? `<button class="ch-retry" data-act="${act}:retry:${chEsc(m.id)}">${chEsc(look.t("ch_try_again"))}</button>` : ""}`;
@@ -229,12 +232,12 @@ export function warningHtml(look: ChatLook, found: readonly string[], act = "ch"
 }
 
 /** The composer: a visible label, an example as its hint, Send, a voice message and a photo or file. */
-export function composerHtml(look: ChatLook, v: Pick<ThreadView, "draft" | "draftHint" | "act">): string {
+export function composerHtml(look: ChatLook, v: Pick<ThreadView, "draft" | "draftHint" | "act" | "local">): string {
   const act = v.act ?? "ch";
-  return `<div class="ch-compose"><label class="ch-label" for="chIn">${chEsc(look.t("ch_write"))}</label>
-    <button class="iconbtn" data-act="${act}:attach" aria-label="${chEsc(look.t("ch_attach"))}">${look.icon("ui-doc")}</button>
+  return `<div class="ch-compose"${v.local ? ' data-local' : ""}><label class="ch-label" for="chIn">${chEsc(look.t("ch_write"))}</label>
+    ${v.local ? "" : `<button class="iconbtn" data-act="${act}:attach" aria-label="${chEsc(look.t("ch_attach"))}">${look.icon("ui-doc")}</button>`}
     <input id="chIn" data-in="chat" data-draft="chat:${chEsc(v.act ?? "thread")}" value="${chEsc(v.draft)}" placeholder="${chEsc(v.draftHint)}" autocomplete="off" enterkeyhint="send">
-    <button class="iconbtn" data-act="${act}:record" aria-label="${chEsc(look.t("ch_record"))}">${look.icon("ui-mic")}</button>
+    ${v.local ? "" : `<button class="iconbtn" data-act="${act}:record" aria-label="${chEsc(look.t("ch_record"))}">${look.icon("ui-mic")}</button>`}
     <button class="iconbtn primary" data-act="${act}:send" aria-label="${chEsc(look.t("ch_send"))}">${look.icon("ui-chevron-right", "ic fwd")}</button></div>`;
 }
 
@@ -255,7 +258,7 @@ export function threadHtml(reg: ChatRegister, look: ChatLook, v: ThreadView): st
     <div class="ch-msgs" role="log" aria-label="${chEsc(v.title)}">${v.msgs.map((m) => `${m.id === v.unreadFrom ? `<p class="ch-unread"><span>${chEsc(look.t("ch_unread_line"))}</span></p>` : ""}${messageHtml(reg, look, m, v, m.replyTo ? byId.get(m.replyTo) : undefined)}`).join("")}</div>
     ${signHtml(reg, look, v)}${conn ? `<p class="ch-conn" role="status">${look.icon(v.online ? "ui-sync" : "ui-offline")}<span>${chEsc(look.t(conn.words, { n: conn.n }))}</span></p>` : ""}
     ${details ? detailsHtml(reg, look, details, act) : ""}${warningHtml(look, v.warning ?? [], act)}${v.beforeCompose ?? ""}${composerHtml(look, v)}
-    <p class="ch-protect">${chEsc(look.t("ch_protected_note"))}</p></div>`;
+    ${v.local ? "" : `<p class="ch-protect">${chEsc(look.t("ch_protected_note"))}</p>`}</div>`;
 }
 
 export interface InboxRow { id: string; name: string; last: string; at: number | null; unread: number; support?: boolean; /** a chat with LynkAssist */ assistant?: boolean; side?: "internal" | "external"; sign?: { sign: string; author: string }; muted?: boolean }

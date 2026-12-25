@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Riasztások",
+  "gwl_k_crash": "Ütközés",
+  "gwl_k_custody": "Feltört plomba",
+  "gwl_k_other": "Riasztás",
+  "gwl_k_tamper": "Illetéktelen beavatkozás",
+  "gwl_k_theft": "Lehetséges lopás",
+  "gwl_k_urgent": "Sürgős: a vezérlőteremre van szükség",
+  "gwl_more": "További riasztások: {n}",
+  "gwl_n_taken": "Folyamatban: {n}",
+  "gwl_n_waiting": "Várakozik: {n}",
+  "gwl_nobody": "Még senki sem vette át",
+  "gwl_old": "Nem friss. Utolsó hír ekkor: {time}.",
+  "gwl_quiet": "Nincs nyitott riasztás",
+  "gwl_rule": "A riasztás soha nem vád.",
+  "gwl_since": "Ekkortól: {time}",
+  "gwl_taken": "Folyamatban",
+  "gwl_truck": "Teherautó {n}",
+  "gwl_van": "Furgon {n}",
+  "title": "LynkSentry megfigyelőfal"
+ }
+}

@@ -116,6 +116,7 @@ class Emulators(unittest.TestCase):
             urls -= {"https://schema.org"}   # the name of the page-data vocabulary search engines read (website, section 5); never loaded
             urls -= {"http://www.w3.org/2005/Atom", "https://jsonfeed.org/version/1.1"}   # names inside the Atom and JSON feeds LynkBlog writes (ts/src/bloglive.ts feeds, v0.205.0); never loaded
             urls -= {"http://www.opengis.net/kml/2.2", "http://www.topografix.com/GPX/1/1"}   # names inside the KML and GPX map files LynkMap writes (ts/src/mapwork.ts, MAP); never loaded
+            urls -= {"https://roadco.example/track/{ref}"}   # the example and the sample carrier's page address in LynkTrace (ts/src/traceview.ts, 7B); opened only by a person through the leaving notice, never loaded
             urls = {u for u in urls if not u.startswith("http://schemas.openxmlformats.org/")}   # names inside the Word and Excel files a page makes (ts/src/outputs.ts, v0.151.0); never loaded
             # the example address of a typing box and of sample apps, on the domains reserved for examples (PLT-01, v0.318.0; the Partner Hub's ways, v0.320.0), and the pattern
             # a typed address is checked with ("https://" and then not a space); never loaded

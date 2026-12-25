@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Alarme",
+  "gwl_k_crash": "Coliziune",
+  "gwl_k_custody": "Sigiliu rupt",
+  "gwl_k_other": "Alarmă",
+  "gwl_k_tamper": "Intervenție neautorizată",
+  "gwl_k_theft": "Posibil furt",
+  "gwl_k_urgent": "Urgent: este nevoie de camera de control",
+  "gwl_more": "Alte alarme: {n}",
+  "gwl_n_taken": "În lucru: {n}",
+  "gwl_n_waiting": "În așteptare: {n}",
+  "gwl_nobody": "Nu l-a preluat încă nimeni",
+  "gwl_old": "Neactualizat. Ultimele vești la {time}.",
+  "gwl_quiet": "Nicio alarmă deschisă",
+  "gwl_rule": "O alarmă nu este niciodată o acuzație.",
+  "gwl_since": "De la {time}",
+  "gwl_taken": "În lucru",
+  "gwl_truck": "Camion {n}",
+  "gwl_van": "Furgonetă {n}",
+  "title": "Perete de supraveghere LynkSentry"
+ }
+}

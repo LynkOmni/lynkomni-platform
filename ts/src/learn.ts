@@ -53,12 +53,17 @@ export function lnHtml(l: LnLesson, t: LnT, esc: (s: string) => string): string 
     <div class="ln-nav" data-order="fixed" data-why="steps">${last ? `<button type="button" class="dsh-secondary" data-act="dsh:learn:again">${esc(t("ln_again"))}</button><button type="button" class="dsh-primary" data-act="dsh:close">${esc(t("ln_finish"))}</button>`
       : `${l.at === 0 ? "" : `<button type="button" class="dsh-secondary" data-act="dsh:learn:back">${esc(t("ln_back"))}</button>`}<button type="button" class="dsh-primary" data-act="dsh:learn:next"${asks && l.picked === null ? ` disabled data-why="${esc(t("ln_answer_first"))}"` : ""}>${esc(t("ln_next"))}</button>`}</div></aside>`;
 }
+const marked: Element[] = [];
+/** Takes the outline off the part the lesson spoke about last. A screen that keeps a part between two draws (a map) would keep its outline too. */
+export function lnClear(): void { for (const e of marked.splice(0)) e.classList.remove("mo-found"); }
+
 /** After every draw of a lesson: the part it speaks about comes into view with an outline, and the sheet moves to the other half of the
  *  screen, so it never lies over what it explains. */
 export function lnShow(root: HTMLElement, el: HTMLElement | undefined): void {
+  lnClear();
   const scrim = root.querySelector<HTMLElement>(".dsh-scrim"); if (!scrim) return;
   scrim.classList.add("ln-scrim"); if (!el) return;
-  el.scrollIntoView({ block: "center", inline: "nearest" }); el.classList.add("mo-found");
+  el.scrollIntoView({ block: "center", inline: "nearest" }); el.classList.add("mo-found"); marked.push(el);
   const r = root.getBoundingClientRect(), e = el.getBoundingClientRect();
   scrim.classList.toggle("ln-top", e.top + e.height / 2 > r.top + r.height / 2);
 }

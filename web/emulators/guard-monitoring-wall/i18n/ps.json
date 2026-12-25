@@ -1,0 +1,29 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ps",
+ "native": "پښتو",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "الارمونه",
+  "gwl_k_crash": "ټکر",
+  "gwl_k_custody": "مات شوی مهر",
+  "gwl_k_other": "الارم",
+  "gwl_k_tamper": "لاسوهنه",
+  "gwl_k_theft": "احتمالي غلا",
+  "gwl_k_urgent": "بېړنی: د کنټرول خونې ته اړتیا ده",
+  "gwl_more": "نور الارمونه: {n}",
+  "gwl_n_taken": "د کار لاندې: {n}",
+  "gwl_n_waiting": "په تمه: {n}",
+  "gwl_nobody": "تر اوسه چا نه دی اخیستی",
+  "gwl_old": "تازه نه دی. وروستی خبر په {time}.",
+  "gwl_quiet": "هېڅ خلاص الارم نشته",
+  "gwl_rule": "الارم هېڅکله تور نه دی.",
+  "gwl_since": "له {time} راهیسې",
+  "gwl_taken": "د کار لاندې",
+  "gwl_truck": "لارۍ {n}",
+  "gwl_van": "وین {n}",
+  "title": "د LynkSentry د څارنې دیوال"
+ }
+}

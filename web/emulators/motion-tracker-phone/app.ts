@@ -9,7 +9,7 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
-import { Country, EventLog, Words, applyRoot, esc, fitToWidth, panelChange, panelHtml, stateButtons, appShortFooter } from "../../../ts/src/emulator.js";
+import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, panelChange, panelHtml, stateButtons, appShortFooter } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { designedState, panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
 import type { Entry } from "../../../ts/src/shell.js";
@@ -22,10 +22,13 @@ import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { locBatterySays, locJoin, locMayStore, locReportEvery } from "../../../ts/src/location.js";
 import type { LocFix } from "../../../ts/src/location.js";
+import { LiveSentry } from "../../../ts/src/sentrylive.js";
+import { LiveSos } from "../../../ts/src/sentryin.js";
+import { GUARDING } from "../../../ts/src/guarding.generated.js";
 
 
 declare const DATA: Build;
-const S: PanelState & { moving: boolean; battery: number; said: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", moving: true, battery: 80, said: "", ticks: 0 };
+const S: PanelState & { moving: boolean; battery: number; said: string; ticks: number; asked: boolean; safe: "" | "safe" | "need_help"; went: boolean; sos: "" | "count" | "waiting" | "gone"; sosAt: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", moving: true, battery: 80, said: "", ticks: 0, asked: false, safe: "", went: false, sos: "", sosAt: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -73,6 +76,46 @@ const DSH = panelShell({
   run: (a) => { act(a); }, redraw: () => draw(),
 });
 
+/** "Are you safe?" (LynkSentry; services/safe_checks.py for_person and answer): asked of everyone in a place, answered by the person
+ *  signed in, with or without sharing a position. The answer waits on the phone without internet and is never shown as sent before it is. */
+function safeAsk(): string {
+  if (!S.asked) return "";
+  const both = (["safe", "need_help"] as const).filter((x) => x !== S.safe).map((x) => `<button class="${x === "need_help" ? "danger" : "primary"}" data-act="answer:${x}">${esc(t(x === "safe" ? "mtp_sc_safe" : "mtp_sc_help"))}</button>`).join("");
+  const said = !S.safe ? "" : S.went ? noticeHtml(t, { level: S.safe === "safe" ? "success" : "warning", text: t(S.safe === "safe" ? "mtp_sc_said_safe" : "mtp_sc_said_help") }) : noticeHtml(t, { level: "warning", text: t("mtp_sc_wait") });
+  return `<section class="mcard ask" aria-labelledby="scq"><h2 id="scq">${esc(t("mtp_sc_title"))}</h2><p>${esc(t("mtp_sc_text", { shop: t("sample_shop"), place: "Depot 1" }))}</p>${said}${S.safe ? `<p>${esc(t("mtp_sc_change"))}</p>` : ""}<div class="mgrid">${both}</div></section>`;
+}
+// ---- an SOS (LynkSentry; ts/src/sentryin.ts LiveSos, catalog/protection.v1.json sos): from this phone at any time, signed in with the
+// own PIN, with or without sharing a position. A few seconds to take it back, then it goes by every way that works. A quiet one
+// leaves nothing on the screen. "I am safe" locks the phone and asks for the person's own PIN; the duress PIN looks the same.
+const PEOPLE = [{ id: "o1", role: "owner" }, { id: "m1", role: "manager" }, { id: "d1", role: "driver" }], SOS_ID = newId();
+let DESK = new LiveSentry(PEOPLE, now), SOS = new LiveSos(DESK), sosWho = "", sosQuiet = false, sayingSafe = false;
+function freshSos(): void { DESK = new LiveSentry(PEOPLE, now); DESK.chain = ["m1", "o1"]; SOS = new LiveSos(DESK); S.sos = ""; sosWho = ""; sosQuiet = false; sayingSafe = false; }
+function sendSos(quiet: boolean): void {
+  if (S.sos !== "count") return;
+  sosWho = me(); sosQuiet = quiet; S.sosAt = now();
+  if (S.online) goSos(); else S.sos = quiet ? "" : "waiting";
+  if (!S.online && quiet) quietWaits = true;
+}
+let quietWaits = false;
+function goSos(): void {
+  quietWaits = false; SOS.press({ source: "phone", from: sosWho, t: S.sosAt, way: "internet", quiet: sosQuiet }); S.sos = sosQuiet ? "" : "gone";
+  LOG.emit("ProtectionAlertRaised", { alert_id: newId(), subject_id: SOS_ID, alert: "sos", level: "urgent" });
+}
+function sosPart(): string {
+  if (S.sos === "count") return `<section class="mcard ask" aria-live="polite" aria-labelledby="soq"><h2 id="soq">${esc(t("mtp_so_count", { n: Math.max(0, GUARDING.sos.countdown_s - (now() - S.sosAt)) }))}</h2><p>${esc(t("mtp_so_quiet_how"))}</p>
+    <div class="mgrid"><button class="danger" data-act="sos:now">${esc(t("mtp_so_now"))}</button><button class="secondary" data-act="sos:quiet">${esc(t("mtp_so_quiet"))}</button><button class="secondary" data-act="sos:cancel">${esc(t("cancel"))}</button></div></section>`;
+  const mine = sosWho === me(), seen = mine ? SOS.seen(sosWho) : null;
+  if (mine && S.sos === "waiting") return `<section class="mcard ask">${noticeHtml(t, { level: "warning", text: t("mtp_so_wait") })}</section>`;
+  if (mine && S.sos === "gone" && seen) return `<section class="mcard ask" aria-labelledby="sos1"><h2 id="sos1">${esc(t("mtp_so_sent", { n: seen.told }))}</h2>${seen.has ? `<p>${esc(t("mtp_so_has"))}</p>` : ""}<p>${esc(t("mtp_so_call"))}</p><div class="mgrid"><button class="primary" data-act="sos:safe">${esc(t("mtp_sc_safe"))}</button></div><p>${esc(t("mtp_so_pin"))}</p></section>`;
+  return `<div class="mgrid"><button class="danger" data-act="sos:ask">${esc(t("mtp_so_ask"))}</button></div>`;
+}
+/** Back from the lock after "I am safe": only the same person's PIN counts, and the page is the same for the duress PIN. */
+function saidSafe(): void {
+  if (!sayingSafe || !GATE.open) return;
+  sayingSafe = false;
+  if (me() !== sosWho) return;
+  SOS.safe(sosWho, GATE.limited ? "duress" : "own"); S.sos = "";
+}
 function home(): string {
   const shop = t("sample_shop");
   if (!AGREED.has(me())) return `<h2>${esc(t("mtp_agree_title"))}</h2><section class="mcard" aria-label="${esc(t("mtp_agree_title"))}"><ul class="facts" data-order="fixed" data-why="steps">
@@ -112,37 +155,45 @@ function drawScreen(): void {
   const top = (bar: string): string => `<header class="rtop"><span class="rmark">${icon("product-motion")}</span><strong>${esc(t("title"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
   else { el.classList.toggle("lowlit", DSH.pictures);
-    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${home()}</div>${DSH.overlay()}`; }
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${sosPart()}${safeAsk()}${home()}</div>${DSH.overlay()}`; }
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
 }
 function act(a: string): void {
-  if (GATE.act(a)) return;
+  if (GATE.act(a)) { if (sayingSafe) { saidSafe(); draw(); } return; }
   const who = me();
   if (a === "agree" && who) { AGREED.add(who); ON_SHIFT.delete(who); }        // agreeing shares nothing by itself: the shift starts it
   else if (a === "stop") { AGREED.delete(who); ON_SHIFT.delete(who); }        // one tap: nothing more is kept from now on
   else if (a === "start" && AGREED.has(who)) ON_SHIFT.add(who);
   else if (a === "end") ON_SHIFT.delete(who);
+  else if (a === "answer:safe" || a === "answer:need_help") { S.safe = a === "answer:safe" ? "safe" : "need_help"; S.went = S.online; }
+  else if (a === "sos:ask") { S.sos = "count"; S.sosAt = now(); }
+  else if (a === "sos:cancel") S.sos = "";
+  else if (a === "sos:now" || a === "sos:quiet") sendSos(a === "sos:quiet");
+  else if (a === "sos:safe") { sayingSafe = true; GATE.lockNow(); }
   else if (a === "back") { back(); return; }
   draw();
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message", "safe_ask", "safe_said", "safe_help", "safe_waiting", "sos_count", "sos_sent", "sos_has_it", "sos_waiting"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); const who = me(); AGREED.delete(who); ON_SHIFT.delete(who); if (k !== "ask") AGREED.add(who); if (k !== "ask" && k !== "off_shift") ON_SHIFT.add(who); S.moving = k !== "still"; const was = S.battery = 80;
+    GATE.goAfterPin(() => { seed(); freshSos(); const who = me(); AGREED.delete(who); ON_SHIFT.delete(who); if (k !== "ask") AGREED.add(who); if (k !== "ask" && k !== "off_shift") ON_SHIFT.add(who); S.moving = k !== "still"; const was = S.battery = 80;
       S.battery = k === "low_battery" ? 15 : k === "last_message" ? 4 : 80; S.said = locBatterySays(was, S.battery) ?? "";
+      S.asked = k.startsWith("safe_"); S.safe = k === "safe_said" ? "safe" : k === "safe_help" || k === "safe_waiting" ? "need_help" : ""; S.went = k !== "safe_waiting"; const off = k === "safe_waiting" || k === "sos_waiting"; if (off || !S.online) { S.online = !off; panel(); }
+      if (k.startsWith("sos_")) { S.sos = "count"; S.sosAt = now(); if (k !== "sos_count") sendSos(false); if (k === "sos_has_it") DESK.hasIt(DESK.incidents[0]!.id, "m1"); }
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
 function main(): void {
-  S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
+  S.country = DATA.packOrder[0] ?? ""; seed(); freshSos(); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (DEV.act(b.dataset["act"] ?? "")) return; if (b.classList.contains("dsh-scrim") && (e.target as HTMLElement).closest("[data-stop]")) return; if (!DSH.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
-  document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
+  document.addEventListener("keydown", (e) => { if (GATE.key(e)) { if (sayingSafe) { saidSafe(); draw(); } return; } if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   document.addEventListener("input", (e) => { DSH.input(e.target as HTMLInputElement); });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); if (c.dataset["ctl"] === "turn") (window as unknown as { __refit: () => void }).__refit(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (GATE.tick()) draw(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (S.safe && !S.went && S.online && S.ticks % 5 === 0) { S.went = true; draw(); }
+    if (S.sos === "count" && GATE.open) { if (now() - S.sosAt >= GUARDING.sos.countdown_s) sendSos(false); draw(); } else if ((S.sos === "waiting" || quietWaits) && S.online) { goSos(); draw(); } if (GATE.tick()) draw(); }, 400);
   const base = Number($("#rig").dataset["width"]) || 400;
   (window as unknown as { __refit: () => void }).__refit = () => { const r = $("#rig"); document.documentElement.style.setProperty("--fit", String(Math.min(1, (r.clientWidth - 8) / (S.turn === "sideways" ? 800 : base)))); };
   addEventListener("resize", () => (window as unknown as { __refit: () => void }).__refit());

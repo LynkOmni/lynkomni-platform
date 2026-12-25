@@ -33,6 +33,15 @@ def lang_url(url, lang):
     return url if lang == "en" else f"{ORIGIN}/{FOLDERS.get(lang, lang.lower())}{'' if path == '/' else path}"
 
 
+def docs_urls():
+    """LynkDoc's pages (tools/devdocs_register.py): the guides, the lists and the APIs that already answer; an API that does not yet is not
+    offered to search engines."""
+    sys.path.insert(0, ROOT)
+    from core import developers as D
+    with open(os.path.join(ROOT, "catalog", "devdocs.v1.json"), encoding="utf-8") as f: guides = [g["id"] for g in json.load(f)["guides"]]
+    return [f"{ORIGIN}/developers/docs/{i}" for i in guides + ["errors", "events", "changes"]] + [f"{ORIGIN}/developers/api/{a}" for a in sorted({k.split(".")[0] for k in D.REG["practice"]["kinds"]})]
+
+
 def files():
     with open(os.path.join(ROOT, "catalog", "search.v1.json"), encoding="utf-8") as f:
         pages = [p for p in json.load(f)["pages"] if p["url"].startswith(ORIGIN) and p["status"] == "built"]
@@ -43,6 +52,7 @@ def files():
     with open(os.path.join(ROOT, "catalog", "site.v1.json"), encoding="utf-8") as f:
         own_pricing = json.load(f)["product_pages"]["pricing"]
     urls = [p["url"] for p in pages] + [f'{p["url"]}/pricing' for p in pages if own_pricing and p["kind"] == "product"]   # each product's own Pricing page
+    urls += docs_urls()
     for u in sorted(urls):
         for l in L:
             out.append(f'<url><loc>{escape(lang_url(u, l))}</loc></url>')

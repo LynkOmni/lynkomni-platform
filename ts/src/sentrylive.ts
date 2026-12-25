@@ -22,6 +22,8 @@ export class LiveSentry {
   notices: SnAlarm[] = [];
   /** Who is told, in turn. An empty list means the owners. */
   chain: string[] = [];
+  /** What still holds an incident open, for example a step of its response plan (sentryplans.ts). */
+  holds: (i: SnIncident) => string | null = () => null;
   private n = 0;
   constructor(public people: readonly { id: string; role: string }[], public now: () => number, public tell: (to: string, incident: SnIncident) => void = () => undefined) {}
 
@@ -126,6 +128,8 @@ export class LiveSentry {
     if (!(SI.outcomes as readonly string[]).includes(outcome)) return snNo("outcome");
     if (!text.trim()) return snNo("reason_missing");
     if (i.kind === "sos" && !i.person_safe && !["owner", "manager"].includes(this.people.find((p) => p.id === by)?.role ?? "")) return snNo("person_not_safe");
+    const held = this.holds(i);
+    if (held) return snNo(held);
     i.closed = { t: this.now(), by, outcome };
     this.step(i, by, "closed", text.trim());
     return { ok: true };

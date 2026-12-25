@@ -1235,6 +1235,102 @@
    "side": "external"
   },
   {
+   "address": "/motion/sea/bridge",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/sea/crew",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/sea/shore",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/cockpit",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/operations",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/drone",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/hangar",
+   "side": "internal"
+  },
+  {
+   "address": "/health/waiting",
+   "side": "internal"
+  },
+  {
+   "address": "/health/visit",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/sample",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/quality",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/machine",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/released",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/pack",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/packed",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/stock",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/batch",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/controlled",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/orders",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/recalls",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/questions",
+   "side": "internal"
+  },
+  {
+   "address": "/health/open",
+   "side": "internal"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -2547,6 +2643,102 @@
   {
    "path": "/external/business/orders",
    "kind": "storefront_only"
+  },
+  {
+   "path": "/motion/sea/bridge",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/sea/crew",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/sea/shore",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/cockpit",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/operations",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/drone",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/hangar",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/waiting",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/visit",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests/sample",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests/quality",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests/machine",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests/released",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/pack",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/packed",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/stock",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/batch",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/controlled",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/orders",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/recalls",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/questions",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/open",
+   "kind": "workspace_only"
   }
  ],
  "twins": [

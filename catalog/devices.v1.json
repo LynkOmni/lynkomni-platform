@@ -578,6 +578,10 @@
    "pay-page": "LynkMobile",
    "support-desk": "LynkPC",
    "shop-page": "LynkMobile",
+   "health-my": "LynkMobile",
+   "health-clinic": "LynkTab",
+   "health-pharmacy": "LynkTab",
+   "health-laboratory": "LynkTab",
    "control-center": "LynkPC"
   }
  },

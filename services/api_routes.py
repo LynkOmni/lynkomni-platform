@@ -1,0 +1,274 @@
+"""LynkAPI (build section 11; catalog/apis.v1.json): what each permission really answers, taken from the service that owns the records, through that
+service's own functions and rules. The front door (services/developers.py) has already checked the key, the business's yes, the plan, the speed and
+the repeat; here nothing is decided again and nothing is copied. An answer never holds a name, a contact, a PIN, a face, pay or a position; money is
+whole minor units with its currency; lists come 50 at a time. A permission without a function here says "coming soon", never a made-up answer."""
+import base64, calendar, itertools, time
+from urllib.parse import parse_qs, unquote, urlsplit
+from core import api_fields as F, developers as D
+
+from core.tracking_pass import to_epcis
+from services.sealed_codes import SAYS as SEAL_SAYS
+from services.track_passes import SAYS as PASS_SAYS
+PAGE = D.REG["practice"]["page"]
+def _epoch(ts): return calendar.timegm(time.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S"))
+def _ask(path):
+    """What an address asks for: the record, if one is named, and the words after the question mark."""
+    u = urlsplit(path); parts = [x for x in u.path.split("/") if x]; return (unquote(parts[3]) if len(parts) > 3 else None), {k: v[0] for k, v in parse_qs(u.query).items()}
+def _page(rows, q):
+    after = q.get("after")
+    if after is not None:
+        i = next((i for i, r in enumerate(rows) if r["id"] == after), None)
+        if i is None: raise KeyError("there is no such record to go on from")
+        rows = rows[i + 1:]
+    return {"records": rows[:PAGE], "next": rows[PAGE - 1]["id"] if len(rows) > PAGE else None}
+def _show(rows, one, q):
+    if one is None: return _page(rows, q)
+    r = next((r for r in rows if r["id"] == one), None)
+    if r is None: raise KeyError("there is no such record")
+    return r
+
+def _fit(scope, body, changing=False):
+    """What was sent against what the permission takes: every wrong field at once, before the service is asked anything."""
+    bad = F.wrong(scope, body, changing)
+    if bad: raise D.ApiError("wrong_fields", detail=bad)
+
+
+def register(p):
+    """Gives the front door one function for each permission that has a real answer today."""
+    d, store = p.developers, p.c.store
+    own = lambda table, m: [(k, v) for k, v in table.items() if v["merchant"] == m]
+    def reads(scope, rows):
+        def fn(m, method, path, body):
+            if method != "GET": raise D.ApiError("wrong_method")
+            one, q = _ask(path); return _show(rows(m, q), one, q)
+        d.route(scope, fn)
+    def writes(scope, make=None, change=None):
+        def fn(m, method, path, body):
+            one, _ = _ask(path)
+            if method == "POST" and one is None and make: _fit(scope, body); return make(m, body)
+            if method == "PATCH" and one is not None and change:
+                _fit(scope, body, True); return change(m, one, body)
+            if method == "PATCH" and one is not None and D.REG["practice"]["kinds"].get(scope.replace(":", ".").rsplit(".", 1)[0], {}).get("fixed"): raise D.ApiError("never_changes")
+            raise D.ApiError("wrong_method")
+        d.route(scope, fn)
+
+    # ---- LynkPOS and LynkStock: the event log is the truth, so what is shown is what the tills wrote
+    def sales(m, q):
+        gone = {e["payload"]["sale_id"] for e in store.of(m, "SaleVoided")}; back = {}
+        for e in store.of(m, "ReturnRecorded"): back[e["payload"]["sale_id"]] = back.get(e["payload"]["sale_id"], 0) + e["payload"]["refund_total"]
+        out = []
+        for e in store.of(m, "SaleRecorded"):
+            x = e["payload"]
+            if q.get("from") and e["ts"][:10] < q["from"] or q.get("to") and e["ts"][:10] > q["to"]: continue
+            out.append({"id": x["sale_id"], "made_at": _epoch(e["ts"]), "currency": x["currency"], "total_minor": x["total"], "tax_minor": x["tax_total"], "discount_minor": x["discount_total"], "returned_minor": back.get(x["sale_id"], 0), "voided": x["sale_id"] in gone,
+                        "lines": [{"product": l["product_id"], "quantity_thousandths": l["quantity_milli"], "unit_minor": l["unit_price"], "total_minor": l["line_total"]} for l in x["lines"]]})
+        return out
+    def products(m, q):
+        out = {}
+        for e in store.of(m, "ProductCreated", "ProductUpdated", "ProductArchived"):
+            x = e["payload"]; r = out.get(x["product_id"])
+            if e["type"] == "ProductCreated": out[x["product_id"]] = {"id": x["product_id"], "name": x["name"], "unit": x["unit"], "price_minor": x["price"], "currency": x["currency"], "barcode": x.get("barcode"), "sku": x.get("sku"), "tracks_stock": x["track_stock"], "archived": False, "changed_at": _epoch(e["ts"])}
+            elif r and e["type"] == "ProductArchived": r.update(archived=True, changed_at=_epoch(e["ts"]))
+            elif r:
+                for a, b in x["changes"].items(): r.update({{"price": "price_minor", "track_stock": "tracks_stock"}.get(a, a): b} if a != "tax_code" else {})
+                r["changed_at"] = _epoch(e["ts"])
+        return list(out.values())
+    def shifts(m, q):
+        out = {}
+        for e in store.of(m, "ShiftOpened", "ShiftClosed"):
+            x = e["payload"]; r = out.setdefault(x["shift_id"], {"id": x["shift_id"], "currency": x["currency"], "opened_at": None, "closed_at": None, "float_minor": None, "counted_minor": None, "expected_minor": None})
+            if e["type"] == "ShiftOpened": r.update(opened_at=_epoch(e["ts"]), float_minor=x["float_amount"])
+            else: r.update(closed_at=_epoch(e["ts"]), counted_minor=x["counted_cash"], expected_minor=x["expected_cash"])
+        return list(out.values())
+    def stock(m, q):
+        level, at = {}, {}
+        def move(e, product, n): level[product] = level.get(product, 0) + n; at[product] = _epoch(e["ts"])
+        lines, gone = {}, set()
+        for e in store.of(m, "StockReceived", "StockAdjusted", "StockCounted", "SaleRecorded", "SaleVoided", "ReturnRecorded"):
+            x, t = e["payload"], e["type"]
+            if t == "StockReceived": [move(e, l["product_id"], l["quantity_milli"]) for l in x["lines"]]
+            elif t == "StockAdjusted": move(e, x["product_id"], x["delta_milli"])
+            elif t == "StockCounted": move(e, x["product_id"], x["counted_milli"] - x["device_view_milli"])            # a count moves by its difference, so sales made meanwhile stay counted
+            elif t == "SaleRecorded": lines[x["sale_id"]] = x["lines"]; [move(e, l["product_id"], -l["quantity_milli"]) for l in x["lines"]]
+            elif t == "SaleVoided" and x["sale_id"] in lines and x["sale_id"] not in gone: gone.add(x["sale_id"]); [move(e, l["product_id"], l["quantity_milli"]) for l in lines[x["sale_id"]]]
+            elif t == "ReturnRecorded": [move(e, l["product_id"], l["quantity_milli"]) for l in x["lines"] if l["restock"]]
+        return [{"id": k, "quantity_thousandths": v, "below_nothing": v < 0, "changed_at": at[k]} for k, v in level.items()]
+    reads("pos:sales.read", sales); reads("pos:catalog.read", products); reads("pos:shifts.read", shifts); reads("stock:stock.read", stock)
+
+    # ---- LynkInv
+    def invoice(i, v): return {"id": i, "number": f"{v['series']}{v['number']}", "customer": v["customer"], "state": p.invoicing.state(i), "currency": v["currency"], "net_minor": v["net_minor"], "tax_minor": v["tax_minor"], "total_minor": v["total_minor"], "paid_minor": v["paid_minor"], "credited_minor": v["credited_minor"], "owed_minor": p.invoicing.outstanding(i), "issued_at": int(v["issued_at"]), "due_at": int(v["due_at"])}
+    def make_invoice(m, b):
+        rows = b["lines"]
+        r = p.invoicing.issue(m, b["customer"], [{"qty_milli": l["quantity_thousandths"], "unit_minor": l["unit_minor"], "discount_minor": l.get("discount_minor") or 0} for l in rows], due_days=b.get("due_days") or 14, taxes=b.get("taxes"), preparer="api"); return {"held": r["held"], "state": r["state"]} if "held" in r else invoice(r["id"], p.invoicing.inv[r["id"]])
+    def make_credit(m, b):
+        if (p.invoicing.inv.get(b["invoice"]) or {}).get("merchant") != m: raise KeyError("there is no such invoice")
+        r = p.invoicing.credit_note(m, b["invoice"], b["amount_minor"], b["reason"]); return {"id": r["credit"], "invoice": b["invoice"], "owed_minor": r["outstanding_minor"]}
+    reads("invoicing:invoices.read", lambda m, q: [invoice(k, v) for k, v in own(p.invoicing.inv, m) if q.get("state") in (None, p.invoicing.state(k))]); writes("invoicing:invoices.write", make_invoice); writes("invoicing:credit_notes.write", make_credit)
+
+    # ---- LynkCRM: a record's kind, tags and fields that are not hidden; a name, an email or a phone number stays in the vault
+    SEEN = {"id": "api", "role": "staff", "team": None}
+    def contact(m, i, v): r = p.crm.view(m, {**SEEN, "id": v["owner"]}, i); return {"id": i, "kind": r["kind"], "tags": r["tags"], "fields": r["fields"], "made_at": _epoch(v["created"])}
+    def make_contact(m, b):
+        i = p.crm.create(m, "api", b["kind"], name=b.get("name"), email=b.get("email"), phone=b.get("phone"), tags=b.get("tags") or (), fields=b.get("fields"), source="api"); return contact(m, i, p.crm.recs[i])
+    def change_contact(m, i, b):
+        if (p.crm.recs.get(i) or {}).get("merchant") != m: raise KeyError("there is no such record")
+        p.crm.update(m, i, "api", b["fields"]); return contact(m, i, p.crm.recs[i])
+    reads("crm:contacts.read", lambda m, q: [contact(m, k, v) for k, v in own(p.crm.recs, m) if not v.get("merged_into")]); writes("crm:contacts.write", make_contact, change_contact)
+
+    # ---- LynkAcc and LynkStat
+    def draft(m, b):
+        r = p.books.prepare_journal(m, "manual", [[l["account"], l["debit_minor"], l["credit_minor"]] for l in b["lines"]], "api", b.get("date"))
+        if "pending" not in r: raise RuntimeError("a journal from an app only ever waits for a person")
+        return {"id": r["pending"], "state": r["state"]}
+    reads("accounting:books.read", lambda m, q: [{"id": e["event_id"], "kind": e["type"], "lines": [{"account": a, "debit_minor": x, "credit_minor": y} for a, x, y in e["lines"]]} for e in p.accountant.journal(m)])
+    def report(fn):
+        def f(m, method, path, body):
+            if method != "GET": raise D.ApiError("wrong_method")
+            return fn(m)
+        return f
+    d.route("accounting:reports.read", report(lambda m: p.books.statements(m))); writes("accounting:journal.draft", draft); d.route("analytics:reports.read", report(lambda m: p.stats.figures(m)))
+
+    # ---- LynkFiles: what a file is, never what is in it, unless the file itself is asked for
+    def file(v): return {"id": v["id"], "kind": v["kind"], "type": v["type"], "record_kind": v["record_kind"], "record": v["record_id"], "version": len(v["versions"]), "size": v["versions"][-1]["size"], "sha256": v["versions"][-1]["sha256"], "on_hold": bool(v["hold"])}
+    def files(m, method, path, body):
+        if method != "GET": raise D.ApiError("wrong_method")
+        one, q = _ask(path); l = [file(v) for _, v in own(p.files.docs, m) if not v.get("deleted")]
+        if one is None: return _page(l, q)
+        r = dict(_show(l, one, q)); o = p.files.open(m, one, "api"); return {**r, "data": base64.b64encode(o["data"]).decode()} if q.get("with") == "data" and o["in_browser"] else r
+    def make_file(m, b):
+        try: raw = base64.b64decode(b["data"], validate=True)
+        except Exception: raise ValueError("data is the file in base64") from None
+        i = p.files.store(m, "api", b["record_kind"], b["record"], b["kind"], raw); return file(p.files.docs[i])
+    d.route("documents:files.read", files); writes("documents:files.write", make_file)
+
+    # ---- LynkHR: never a name, pay, a health or family detail
+    def staff(m, q): return [{"id": k, "kind": v["kind"], "role": v["role"], "start_date": v["start"], "branch": v["branch"], "department": v["department"], "left": bool(v["left"])} for k, v in own(p.hr.staff, m)]
+    def leave(i, v): return {"id": i, "staff": v["staff"], "kind": v["kind"] if v["kind"] in F.OPEN_LEAVE else "other", "half_days": v["half_days"], "first_day": v["first"], "last_day": v["last"], "state": v["state"]}
+    def ask_leave(m, b):
+        r = p.hr.request_leave(m, b["staff"], b["kind"], b["half_days"], b["first_day"], b["last_day"]); return leave(r["request"], p.hr.leave[r["request"]])
+    reads("hr:staff.read", staff); reads("hr:leave.read", lambda m, q: [leave(k, v) for k, v in own(p.hr.leave, m)]); writes("hr:leave.write", ask_leave)
+
+    # ---- LynkProj
+    def project(i, v): return {"id": i, "name": v["name"], "method": v["method"]}
+    def task(i, v): return {"id": i, "project": v["project"], "title": v["title"], "state": v["state"], "priority": v["priority"], "due_day": v["due"], "days": v["days"], "waits_on": list(v["waits_on"])}
+    def make_project(m, b): i = p.projects.create(m, "api", b["name"], b.get("method") or "list"); return {**project(i, p.projects.projects[i]), "added": None, "already": None, "unused": None}
+    def make_task(m, b): i = p.projects.add_task(m, b["project"], "api", b["title"], b.get("priority") or "normal", due=b.get("due_day"), days=1 if b.get("days") is None else b["days"]); return task(i, p.projects.tasks[i])
+    def bring_tasks(m, i, b):
+        if i not in p.projects.projects or p.projects.projects[i]["merchant"] != m: raise KeyError("there is no such record")
+        return {**project(i, p.projects.projects[i]), **p.projects.from_calendar(m, i, "api", b["calendar"])}
+    def move_task(m, i, b): p.projects.move(m, i, b["state"], "api"); return task(i, p.projects.tasks[i])
+    reads("projects:projects.read", lambda m, q: [project(k, v) for k, v in own(p.projects.projects, m)]); writes("projects:projects.write", make_project, bring_tasks)
+    def tasks(m, method, path, body):
+        if method != "GET": raise D.ApiError("wrong_method")
+        one, q = _ask(path); l = [task(k, v) for k, v in own(p.projects.tasks, m) if q.get("project") in (None, v["project"])]
+        return {"calendar": p.projects.calendar(m, q.get("project"))} if one is None and q.get("as") == "calendar" else _show(l, one, q)
+    d.route("projects:tasks.read", tasks); writes("projects:tasks.write", make_task, move_task)
+
+    # ---- LynkCart: a link is made and read; what was paid counts only once the provider said so
+    def link(v): return {"id": v["id"], "kind": v["kind"], "currency": v["currency"], "total_minor": v["total"], "paid_minor": v["paid"], "state": p.checkout.state(v["id"]), "made_at": int(v["made_at"]), "ends_at": int(v["ends_at"]), "ref": v["ref"]}
+    def make_link(m, b):
+        r = p.checkout.make(m, b["kind"], "api", amount=b.get("amount_minor"), days=b.get("days"), ref=b.get("ref")); return {**link(p.checkout.links[r["link"]]), "url": r["url"]}
+    def stop_link(m, i, b):
+        p.checkout.stop(m, i, "api"); return link(p.checkout.links[i])
+    reads("checkout:paylinks.read", lambda m, q: [link(v) for v in p.checkout.links.values() if v["merchant"] == m]); writes("checkout:paylinks.write", make_link, stop_link)
+
+    # ---- LynkQueue, LynkAttend, LynkSurvey, LynkVote: numbers and states, never a person
+    db = store.db
+    reads("queue:places.read", lambda m, q: [{"id": x, "sections": [r[0] for r in db.execute("select code from qu_sections where place=? order by code", (x,))]} for x in p.queue.places(m)])
+    reads("queue:waits.read", lambda m, q: [{"id": x, "sections": [{k: s[k] for k in ("section", "waiting", "longest_wait_minutes", "open_counters")} for s in p.queue.live(m, x)["sections"]]} for x in p.queue.places(m)])
+    reads("queue:tickets.read", lambda m, q: [{"id": r[0], **p.queue.ticket(r[0])} for r in db.execute("select ticket_id from qu_tickets where merchant=? order by rowid", (m,)).fetchall()])
+    reads("attendance:people.read", lambda m, q: [{"id": x["member_id"], "place": x["place_id"], "state": x["state"]} for x in p.attendance.live(m)["people"]])
+    reads("attendance:checkins.read", lambda m, q: [dict(zip(("id", "person", "place", "in_at", "out_at", "minutes"), r)) for r in db.execute("select record_id,member,place,in_at,out_at,minutes from at_records where merchant=? order by rowid", (m,)).fetchall()])
+    reads("attendance:visitors.read", lambda m, q: [{"id": x["visitor_id"], "place": x["place_id"], "in_at": x["in_at"]} for x in p.attendance.inside(m)["visitors"]])
+    def surveys(m): return db.execute("select survey_id,kind,state,by from sv_surveys where merchant=? order by rowid", (m,)).fetchall()
+    reads("survey:surveys.read", lambda m, q: [{"id": i, "kind": k, "state": st} for i, k, st, _ in surveys(m)]); reads("survey:results.read", lambda m, q: [{"id": i, **p.survey.results(m, i, by)} for i, _, _, by in surveys(m)])
+    votes = lambda m: own(p.vote.votes, m)
+    reads("voting:votes.read", lambda m, q: [{"id": i, "kind": v["rules"].get("kind") or v.get("kind"), "state": v["state"]} for i, v in votes(m)])
+    reads("voting:results.read", lambda m, q: [{"id": i, "state": v["state"], "results": v["results"]} for i, v in votes(m) if v["state"] in ("counted", "certified")])
+    def proofs(m, method, path, body):
+        """The public list of each vote, or one counted vote's whole record, line by line, for the published checking tool."""
+        if method != "GET": raise D.ApiError("wrong_method")
+        one, q = _ask(path); l = [{"id": i, **p.vote.public_list(i)} for i, v in votes(m) if v["state"] in ("open", "closed", "counted", "certified")]
+        if one is None or q.get("with") != "record": return _show(l, one, q)
+        if not any(x["id"] == one for x in l): raise KeyError("there is no such record")
+        try: after = int(q.get("after") or 0); step = list(itertools.islice(p.vote.record(one), after, after + 21))
+        except (PermissionError, ValueError): raise ValueError("a vote's record is published once it is counted; after is a line's number") from None
+        return {"records": step[:20], "next": str(after + 20) if len(step) > 20 else None}
+    d.route("voting:proofs.read", proofs)
+
+    # ---- LynkMap: a business's own places and areas, the price at a door, and every name that changed. Map pieces, open search and routes join with
+    # LynkOmni's own map data (ledger later item map_hosting); until then they are not answered, never made up
+    def spot(v): return {"id": v["place_id"], "kind": v["kind"], "name": v["name"], "latitude_udeg": v["at"][0], "longitude_udeg": v["at"][1], "landmark": v["landmark"] or None, "public": v["public"], "version": v["version"]}
+    def put_spot(*a):
+        try: return p.map_cloud.put(*a)
+        except ValueError as e: raise ValueError(F.MAP_SAYS.get(str(e), str(e)))
+    def make_spot(m, b): return spot(put_spot(m, b["kind"], b["name"], [b["latitude_udeg"], b["longitude_udeg"]], b.get("landmark") or "", b.get("public") or False))
+    def move_spot(m, i, b):
+        v = p.map_cloud.get(m, i)
+        if v is None: raise KeyError("there is no such record")
+        r = put_spot(m, b.get("kind") or v["kind"], b.get("name") or v["name"], [v["at"][0] if b.get("latitude_udeg") is None else b["latitude_udeg"], v["at"][1] if b.get("longitude_udeg") is None else b["longitude_udeg"]],
+                            v["landmark"] if b.get("landmark") is None else b["landmark"], v["public"] if b.get("public") is None else b["public"], i, b["version"])
+        if r.get("clash"): raise ValueError(F.MAP_SAYS["changed"])
+        return spot(r)
+    corners = lambda l: [[x["latitude_udeg"], x["longitude_udeg"]] for x in l]
+    def area(v): return {"id": v["area_id"], "kind": v["kind"], "name": v["name"], "points": [{"latitude_udeg": a, "longitude_udeg": b} for a, b in v["points"]], "price_minor": v["price_minor"], "currency": v["currency"], "state": v["state"], "version": v["version"]}
+    def keep_area(m, b, i=None):
+        try: return area(p.map_cloud.put_area(m, {k: corners(v) if k == "points" else v for k, v in b.items() if v is not None}, i))
+        except LookupError: raise KeyError("there is no such record")
+        except ValueError as e: raise ValueError(F.MAP_SAYS.get(str(e), str(e)))
+    def areas(m, q):
+        if "at" not in q: return [area(v) for v in p.map_cloud.areas(m)]
+        try: at = [int(x) for x in q["at"].split(",")]; v = p.map_cloud.deliver_to(m, at, q.get("currency"))
+        except ValueError: raise ValueError("at is a latitude and a longitude in millionths of a degree, such as -1286389,36817223")
+        return [area(v)] if v else []
+    def names(m, q):
+        show = lambda r: {"id": str(r["n"]), "place": r["place"], "kind": r["kind"], "lang": r["lang"], "name": r["name"], "from_day": r["from_day"]}
+        if q.get("place") and q.get("day"): r = p.map_cloud.name_on(q["place"], q.get("lang") or "en", q["day"]); return [show(r)] if r else []
+        return [show(r) for r in p.map_cloud.changes(0, q.get("place"), q.get("lang"), -1)]
+    reads("map:places.read", lambda m, q: [spot(v) for v in p.map_cloud.places(m)]); writes("map:places.write", make_spot, move_spot)
+    reads("map:areas.read", areas); writes("map:areas.write", keep_area, lambda m, i, b: keep_area(m, b, i)); reads("map:maps.read", names)
+
+    # ---- LynkTrace: the open tracking pass, one record of goods from company to company
+    def passing(fn, *a, **k):
+        try: return fn(*a, **k)
+        except ValueError as e: raise ValueError(PASS_SAYS.get(e.args[0], str(e.args[0])))
+    def passes(m, method, path, body):
+        if method != "GET": raise D.ApiError("wrong_method")
+        one, q = _ask(path); r = _show(p.track_passes.of(m), one, q); return {"id": one, "epcis": to_epcis(r["record"])} if one and q.get("as") == "epcis" else r
+    def make_pass(m, b):
+        if b.get("record") is not None: return passing(p.track_passes.take, m, b["record"])
+        return passing(p.track_passes.start, m, {k: v for k, v in b.items() if v is not None})
+    def grow_pass(m, i, b):
+        if b.get("epcis") is not None: return passing(p.track_passes.bring_in, m, i, b["epcis"])
+        if not b.get("step"): raise D.ApiError("wrong_fields", detail=["step is needed"])
+        return passing(p.track_passes.add, m, i, b["step"], at=b.get("at"), **{k: b.get(k) for k in ("country", "place", "to")})
+    d.route("trace:passes.read", passes); writes("trace:passes.write", make_pass, grow_pass)
+
+    # ---- LynkCheck: the results a business may act on, each with its reasons, never as an accusation
+    reads("check:checks.read", lambda m, q: [{"id": x["record"], "service": x["service"], "kind": x["kind"], "result": x["check"]["result"] if isinstance(x["check"], dict) else x["check"], "reasons": x["reasons"]} for x in p.checks.please_check(m)])
+    def sealed(fn, *a):
+        try: return fn(*a)
+        except ValueError as e: raise ValueError(SEAL_SAYS.get(str(e), str(e)))
+    def codes(m, q):
+        if "code" not in q: return p.sealed_codes.of(m)
+        r = sealed(p.sealed_codes.check, q["code"]); return [r] if r else []
+    reads("check:codes.read", codes); writes("check:codes.write", lambda m, b: sealed(p.sealed_codes.seal, m, b["sha256"]), lambda m, i, b: p.sealed_codes.withdraw(m, i))
+
+    # ---- the trackers of each service: the steps a customer may see, by the public id or the record's own
+    def trackers(kinds):
+        def fn(m, method, path, body):
+            if method != "GET": raise D.ApiError("wrong_method")
+            one, q = _ask(path); l = [(k, r) for (k, r), v in p.tracking.t.recs.items() if k in kinds and v["owner"] == m]
+            if one is None: return _page([{"id": r, "kind": k, "state": p.tracking.t.state(k, r)} for k, r in l], q)
+            k = next((k for k, r in l if r == one), None)
+            if k is None: raise KeyError("there is no such record")
+            v = p.tracking.view(k, one, "customer"); return {"id": one, "kind": k, "tracker": {a: b for a, b in v.items() if a not in ("record", "owner")}}
+        return fn
+    for a in D.APIS.values():
+        if a.get("tracks") and "tracking.read" in a["scopes"]: d.route(f"{a['id']}:tracking.read", trackers(set(a["tracks"])))
+    def username(m, method, path, body):
+        one, _ = _ask(path)
+        if method != "GET" or one is None: raise D.ApiError("wrong_method")
+        s = p.account.username_status(one); return {"id": one, "free": s in ("free", "available") if isinstance(s, str) else bool(s)}
+    d.route("usernames:usernames.check", username)
+    return d.routes
