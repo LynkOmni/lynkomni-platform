@@ -66,7 +66,7 @@
   "qc_description_same_s": "다른 페이지의 설명이 같습니다",
   "qc_description_short_f": "방문자가 무엇을 얻는지 말하세요",
   "qc_description_short_s": "설명 내용이 매우 적습니다",
-  "qc_everything_closed_f": "접근을 여세요",
+  "qc_everything_closed_f": "웹사이트를 여세요",
   "qc_everything_closed_s": "robots 파일이 웹사이트 전체를 닫습니다",
   "qc_far_too_deep_f": "더 가깝게 두세요",
   "qc_far_too_deep_s": "시작 페이지에서 매우 멉니다",
