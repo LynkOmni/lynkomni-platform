@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Чака се доставчикът",
   "trk_why_clash": "Два края не съвпадат",
   "trk_why_stuck": "Блокирано",
-  "trk_why_waiting_on_customer": "Чака клиента"
+  "trk_why_waiting_on_customer": "Чака клиента",
+  "trk_k_gate_bill": "Плащане по номер на кола",
+  "trk_k_gate_dispute": "Грешни такси",
+  "trk_k_gate_pass": "Код за посетител",
+  "trk_k_gate_permit": "Абонамент за паркиране",
+  "trk_k_gate_tag": "Автомобилен етикет",
+  "trk_k_gate_topup": "Зареждане на сметка"
  }
 }

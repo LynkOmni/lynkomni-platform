@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Menunggu pembekal",
   "trk_why_clash": "Dua pengakhiran bercanggah",
   "trk_why_stuck": "Tersekat",
-  "trk_why_waiting_on_customer": "Menunggu pelanggan"
+  "trk_why_waiting_on_customer": "Menunggu pelanggan",
+  "trk_k_gate_bill": "Bayar dengan nombor plat",
+  "trk_k_gate_dispute": "Caj yang salah",
+  "trk_k_gate_pass": "Kod untuk pelawat",
+  "trk_k_gate_permit": "Pas parkir bermusim",
+  "trk_k_gate_tag": "Tag kenderaan",
+  "trk_k_gate_topup": "Tambah nilai akaun"
  }
 }

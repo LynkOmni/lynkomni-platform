@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Đang chờ nhà cung cấp",
   "trk_why_clash": "Hai kết thúc mâu thuẫn",
   "trk_why_stuck": "Bị kẹt",
-  "trk_why_waiting_on_customer": "Đang chờ khách"
+  "trk_why_waiting_on_customer": "Đang chờ khách",
+  "trk_k_gate_bill": "Trả theo biển số",
+  "trk_k_gate_dispute": "Khoản phí sai",
+  "trk_k_gate_pass": "Mã cho khách",
+  "trk_k_gate_permit": "Vé đỗ xe dài hạn",
+  "trk_k_gate_tag": "Thẻ xe",
+  "trk_k_gate_topup": "Nạp tiền tài khoản"
  }
 }

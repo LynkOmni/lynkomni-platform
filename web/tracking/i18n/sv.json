@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Väntar på leverantören",
   "trk_why_clash": "Två avslut stämmer inte överens",
   "trk_why_stuck": "Fastnat",
-  "trk_why_waiting_on_customer": "Väntar på kunden"
+  "trk_why_waiting_on_customer": "Väntar på kunden",
+  "trk_k_gate_bill": "Betala med registreringsnummer",
+  "trk_k_gate_dispute": "Felaktiga avgifter",
+  "trk_k_gate_pass": "Kod till en besökare",
+  "trk_k_gate_permit": "Parkeringstillstånd",
+  "trk_k_gate_tag": "Fordonstagg",
+  "trk_k_gate_topup": "Fyll på ett konto"
  }
 }

@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Kulindwe umhlinzeki",
   "trk_why_clash": "Iziphetho ezimbili aziboni ngaso linye",
   "trk_why_stuck": "Kubambekile",
-  "trk_why_waiting_on_customer": "Kulindele ikhasimende"
+  "trk_why_waiting_on_customer": "Kulindele ikhasimende",
+  "trk_k_gate_bill": "Khokha ngenombolo yemoto",
+  "trk_k_gate_dispute": "Izindleko ezingalungile",
+  "trk_k_gate_pass": "Ikhodi yesivakashi",
+  "trk_k_gate_permit": "Imvume yokupaka",
+  "trk_k_gate_tag": "Ithegi yemoto",
+  "trk_k_gate_topup": "Faka imali ku-akhawunti"
  }
 }

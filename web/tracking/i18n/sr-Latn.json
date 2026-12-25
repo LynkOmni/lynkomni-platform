@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Čeka se pružalac",
   "trk_why_clash": "Dva završetka se ne slažu",
   "trk_why_stuck": "Zaglavljeno",
-  "trk_why_waiting_on_customer": "Čeka kupca"
+  "trk_why_waiting_on_customer": "Čeka kupca",
+  "trk_k_gate_bill": "Plati pomoću tablica",
+  "trk_k_gate_dispute": "Pogrešne naplate",
+  "trk_k_gate_pass": "Kod za posetioca",
+  "trk_k_gate_permit": "Parking pretplata",
+  "trk_k_gate_tag": "Oznaka vozila",
+  "trk_k_gate_topup": "Dopuni račun"
  }
 }

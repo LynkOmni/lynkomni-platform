@@ -315,6 +315,12 @@
   "trk_k_home_repair": "Reparación en casa",
   "trk_repair_done": "Trabajo hecho",
   "trk_repair_given": "Encargada a alguien",
-  "trk_repair_time_agreed": "Hora acordada"
+  "trk_repair_time_agreed": "Hora acordada",
+  "trk_k_gate_bill": "Pagar con la matrícula",
+  "trk_k_gate_dispute": "Cargos incorrectos",
+  "trk_k_gate_pass": "Código para un visitante",
+  "trk_k_gate_permit": "Permiso de temporada",
+  "trk_k_gate_tag": "Etiqueta del vehículo",
+  "trk_k_gate_topup": "Recargar una cuenta"
  }
 }

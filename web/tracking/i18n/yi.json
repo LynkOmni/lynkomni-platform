@@ -315,6 +315,12 @@
   "trk_waiting_provider": "מע וואַרט אויפֿן צושטעלער",
   "trk_why_clash": "צוויי סופֿן שטימען נישט",
   "trk_why_stuck": "פֿאַרשטעקט",
-  "trk_why_waiting_on_customer": "וואַרט אויפֿן קונה"
+  "trk_why_waiting_on_customer": "וואַרט אויפֿן קונה",
+  "trk_k_gate_bill": "באַצאָלן מיטן אויטאָ־נומער",
+  "trk_k_gate_dispute": "פֿאַלשע אָפּצאָלן",
+  "trk_k_gate_pass": "קאָד פֿאַר אַ גאַסט",
+  "trk_k_gate_permit": "שטענדיקער פּאַרקפּלאַץ",
+  "trk_k_gate_tag": "וועהיקל־צעטל",
+  "trk_k_gate_topup": "אַרײַנלייגן געלט אין אַ קאָנטע"
  }
 }

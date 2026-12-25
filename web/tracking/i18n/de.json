@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Wartet auf den Anbieter",
   "trk_why_clash": "Zwei Enden widersprechen sich",
   "trk_why_stuck": "Hängt fest",
-  "trk_why_waiting_on_customer": "Wartet auf den Kunden"
+  "trk_why_waiting_on_customer": "Wartet auf den Kunden",
+  "trk_k_gate_bill": "Per Kennzeichen zahlen",
+  "trk_k_gate_dispute": "Falsche Beträge",
+  "trk_k_gate_pass": "Code für einen Besucher",
+  "trk_k_gate_permit": "Dauerparkplatz",
+  "trk_k_gate_tag": "Fahrzeug-Tag",
+  "trk_k_gate_topup": "Konto aufladen"
  }
 }

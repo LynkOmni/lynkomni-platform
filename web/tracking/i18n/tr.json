@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Sağlayıcı bekleniyor",
   "trk_why_clash": "İki sonuç çelişiyor",
   "trk_why_stuck": "Takıldı",
-  "trk_why_waiting_on_customer": "Müşteriyi bekliyor"
+  "trk_why_waiting_on_customer": "Müşteriyi bekliyor",
+  "trk_k_gate_bill": "Plakayla öde",
+  "trk_k_gate_dispute": "Yanlış ücretler",
+  "trk_k_gate_pass": "Ziyaretçi için kod",
+  "trk_k_gate_permit": "Park aboneliği",
+  "trk_k_gate_tag": "Araç etiketi",
+  "trk_k_gate_topup": "Hesaba para yükle"
  }
 }

@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Quq empresata suyachkan",
   "trk_why_clash": "Iskay tukukuy mana tupanchu",
   "trk_why_stuck": "Hark'akusqa",
-  "trk_why_waiting_on_customer": "Rantiqta suyachkan"
+  "trk_why_waiting_on_customer": "Rantiqta suyachkan",
+  "trk_k_gate_bill": "Karrup yupayninwan pagay",
+  "trk_k_gate_dispute": "Pantasqa cobrokuna",
+  "trk_k_gate_pass": "Watukuqpaq yupay",
+  "trk_k_gate_permit": "Sayanapaq unay qillqa",
+  "trk_k_gate_tag": "Carro etiqueta",
+  "trk_k_gate_topup": "Cuentaman qullqita churay"
  }
 }

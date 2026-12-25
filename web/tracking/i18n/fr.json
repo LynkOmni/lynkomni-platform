@@ -315,6 +315,12 @@
   "trk_waiting_provider": "En attente du prestataire",
   "trk_why_clash": "Deux fins se contredisent",
   "trk_why_stuck": "Bloqué",
-  "trk_why_waiting_on_customer": "En attente du client"
+  "trk_why_waiting_on_customer": "En attente du client",
+  "trk_k_gate_bill": "Payer avec la plaque",
+  "trk_k_gate_dispute": "Montants contestés",
+  "trk_k_gate_pass": "Code pour un visiteur",
+  "trk_k_gate_permit": "Abonnement de stationnement",
+  "trk_k_gate_tag": "Badge de véhicule",
+  "trk_k_gate_topup": "Recharger un compte"
  }
 }

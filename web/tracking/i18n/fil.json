@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Hinihintay ang provider",
   "trk_why_clash": "Magkasalungat ang dalawang pagtatapos",
   "trk_why_stuck": "Natigil",
-  "trk_why_waiting_on_customer": "Naghihintay sa customer"
+  "trk_why_waiting_on_customer": "Naghihintay sa customer",
+  "trk_k_gate_bill": "Magbayad gamit ang plaka",
+  "trk_k_gate_dispute": "Mga maling singil",
+  "trk_k_gate_pass": "Code para sa bisita",
+  "trk_k_gate_permit": "Buwanang paradahan",
+  "trk_k_gate_tag": "Tag ng sasakyan",
+  "trk_k_gate_topup": "Magdagdag sa account"
  }
 }

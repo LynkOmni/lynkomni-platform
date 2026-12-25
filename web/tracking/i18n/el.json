@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Αναμονή για τον πάροχο",
   "trk_why_clash": "Δύο καταλήξεις δεν συμφωνούν",
   "trk_why_stuck": "Κόλλησε",
-  "trk_why_waiting_on_customer": "Αναμονή για τον πελάτη"
+  "trk_why_waiting_on_customer": "Αναμονή για τον πελάτη",
+  "trk_k_gate_bill": "Πληρωμή με πινακίδα",
+  "trk_k_gate_dispute": "Λάθος χρεώσεις",
+  "trk_k_gate_pass": "Κωδικός για επισκέπτη",
+  "trk_k_gate_permit": "Συνδρομή στάθμευσης",
+  "trk_k_gate_tag": "Ετικέτα οχήματος",
+  "trk_k_gate_topup": "Φόρτιση λογαριασμού"
  }
 }

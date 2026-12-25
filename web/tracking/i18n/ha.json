@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Ana jiran mai bayarwa",
   "trk_why_clash": "Ƙarewa biyu sun saɓa",
   "trk_why_stuck": "Ya makale",
-  "trk_why_waiting_on_customer": "Ana jiran abokin ciniki"
+  "trk_why_waiting_on_customer": "Ana jiran abokin ciniki",
+  "trk_k_gate_bill": "Biya da lambar mota",
+  "trk_k_gate_dispute": "Caji marasa daidai",
+  "trk_k_gate_pass": "Lamba don baƙo",
+  "trk_k_gate_permit": "Izinin ajiye mota",
+  "trk_k_gate_tag": "Alamar mota",
+  "trk_k_gate_topup": "Ƙara kuɗi a asusu"
  }
 }

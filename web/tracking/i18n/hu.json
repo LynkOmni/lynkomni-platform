@@ -315,6 +315,12 @@
   "trk_k_home_repair": "Javítás otthon",
   "trk_repair_done": "A munka kész",
   "trk_repair_given": "Kiadva valakinek",
-  "trk_repair_time_agreed": "Időpont egyeztetve"
+  "trk_repair_time_agreed": "Időpont egyeztetve",
+  "trk_k_gate_bill": "Fizetés rendszámmal",
+  "trk_k_gate_dispute": "Hibás díjak",
+  "trk_k_gate_pass": "Kód egy látogatónak",
+  "trk_k_gate_permit": "Parkolóbérlet",
+  "trk_k_gate_tag": "Járműcímke",
+  "trk_k_gate_topup": "Számla feltöltése"
  }
 }

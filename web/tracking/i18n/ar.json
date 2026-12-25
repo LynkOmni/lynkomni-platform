@@ -315,6 +315,12 @@
   "trk_waiting_provider": "بانتظار المزوّد",
   "trk_why_clash": "نهايتان متعارضتان",
   "trk_why_stuck": "متوقف",
-  "trk_why_waiting_on_customer": "بانتظار العميل"
+  "trk_why_waiting_on_customer": "بانتظار العميل",
+  "trk_k_gate_bill": "ادفع برقم اللوحة",
+  "trk_k_gate_dispute": "مبالغ خاطئة",
+  "trk_k_gate_pass": "رمز لزائر",
+  "trk_k_gate_permit": "اشتراك وقوف",
+  "trk_k_gate_tag": "بطاقة المركبة",
+  "trk_k_gate_topup": "اشحن حسابًا"
  }
 }

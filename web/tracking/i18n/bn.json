@@ -315,6 +315,12 @@
   "trk_waiting_provider": "প্রদানকারীর অপেক্ষা",
   "trk_why_clash": "দুটি সমাপ্তি মিলছে না",
   "trk_why_stuck": "আটকে আছে",
-  "trk_why_waiting_on_customer": "গ্রাহকের অপেক্ষায়"
+  "trk_why_waiting_on_customer": "গ্রাহকের অপেক্ষায়",
+  "trk_k_gate_bill": "নম্বর প্লেট দিয়ে টাকা দিন",
+  "trk_k_gate_dispute": "ভুল চার্জ",
+  "trk_k_gate_pass": "অতিথির জন্য কোড",
+  "trk_k_gate_permit": "পার্কিংয়ের স্থায়ী জায়গা",
+  "trk_k_gate_tag": "গাড়ির ট্যাগ",
+  "trk_k_gate_topup": "অ্যাকাউন্টে টাকা ভরুন"
  }
 }

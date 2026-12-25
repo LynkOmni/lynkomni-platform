@@ -1387,6 +1387,60 @@
     "by_automation"
    ],
    "note": "LynkProperty: a tenant's report reached the owner or manager of that place (references and how many photos; never the tenant's words, name or address)."
+  },
+  "GatePassShared": {
+   "written_by": "cloud",
+   "payload": [
+    "pass_id"
+   ],
+   "note": "A visitor's pass was made or shared (LynkGate, services/gate_cloud.py). Never whose it is."
+  },
+  "GateVisitorCame": {
+   "written_by": "cloud",
+   "payload": [
+    "pass_id"
+   ],
+   "note": "The site's keeper says a pass opened a lane on its way in."
+  },
+  "GateArrivingSoon": {
+   "written_by": "cloud",
+   "payload": [
+    "pass_id",
+    "minutes"
+   ],
+   "note": "The visitor's own phone says how many minutes they still need. Never where they are."
+  },
+  "GateBalanceLow": {
+   "written_by": "cloud",
+   "payload": [
+    "account_id",
+    "below_zero"
+   ],
+   "note": "A prepaid gate account went under the line its driver chose; once until it is topped up."
+  },
+  "GateBillReady": {
+   "written_by": "cloud",
+   "payload": [
+    "bill_id",
+    "due"
+   ],
+   "note": "Something to pay later by plate, or a month of an account, is ready. Never the plate."
+  },
+  "GateDisputeMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "dispute_id",
+    "state"
+   ],
+   "note": "A person of the site decided about a charge a driver said is wrong."
+  },
+  "GatePermitOffered": {
+   "written_by": "cloud",
+   "payload": [
+    "permit_id",
+    "until"
+   ],
+   "note": "A season permit became free and is offered to the next in line until this time."
   }
  }
 }

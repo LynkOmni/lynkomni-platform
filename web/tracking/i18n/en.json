@@ -315,6 +315,12 @@
   "trk_k_home_repair": "Repair at home",
   "trk_repair_done": "Work done",
   "trk_repair_given": "Given to someone",
-  "trk_repair_time_agreed": "Time agreed"
+  "trk_repair_time_agreed": "Time agreed",
+  "trk_k_gate_bill": "Pay by plate",
+  "trk_k_gate_dispute": "Wrong charges",
+  "trk_k_gate_pass": "Code for a visitor",
+  "trk_k_gate_permit": "Season permit",
+  "trk_k_gate_tag": "Vehicle tag",
+  "trk_k_gate_topup": "Top up an account"
  }
 }

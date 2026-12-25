@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
+ "source_sha256": "7d1370e80954f0c03d8ac98c0637cb1dee51d95673345fc0a49ba1495dfc27a0",
  "texts": {
   "hub_act_add_keys": "Ua faʻaopoopo ki",
   "hub_act_add_provider": "Ua faʻaopoopo le kamupani",
@@ -307,6 +307,8 @@
   "role_legal_reviewer": "Loia",
   "role_partner_manager": "Pule o paaga",
   "role_security_reviewer": "Siaki saogalemu",
-  "role_support": "Lagolago"
+  "role_support": "Lagolago",
+  "hub_slot_emission_register": "Resitala o asu o taʻavale",
+  "hub_slot_toll_network": "Fesoʻotaʻiga o totogi o auala"
  }
 }

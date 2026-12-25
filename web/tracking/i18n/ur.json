@@ -315,6 +315,12 @@
   "trk_waiting_provider": "فراہم کنندہ کا انتظار",
   "trk_why_clash": "دو اختتام آپس میں نہیں ملتے",
   "trk_why_stuck": "رکا ہوا",
-  "trk_why_waiting_on_customer": "گاہک کا انتظار"
+  "trk_why_waiting_on_customer": "گاہک کا انتظار",
+  "trk_k_gate_bill": "نمبر پلیٹ سے ادا کریں",
+  "trk_k_gate_dispute": "غلط رقمیں",
+  "trk_k_gate_pass": "مہمان کے لیے کوڈ",
+  "trk_k_gate_permit": "پارکنگ کی مستقل جگہ",
+  "trk_k_gate_tag": "گاڑی کا ٹیگ",
+  "trk_k_gate_topup": "اکاؤنٹ میں رقم ڈالیں"
  }
 }

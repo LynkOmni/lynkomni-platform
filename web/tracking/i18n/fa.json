@@ -315,6 +315,12 @@
   "trk_waiting_provider": "در انتظار ارائه‌دهنده",
   "trk_why_clash": "دو پایان با هم نمی‌خوانند",
   "trk_why_stuck": "گیر کرده",
-  "trk_why_waiting_on_customer": "در انتظار مشتری"
+  "trk_why_waiting_on_customer": "در انتظار مشتری",
+  "trk_k_gate_bill": "پرداخت با پلاک",
+  "trk_k_gate_dispute": "مبالغ اشتباه",
+  "trk_k_gate_pass": "کد برای مهمان",
+  "trk_k_gate_permit": "اشتراک پارکینگ",
+  "trk_k_gate_tag": "برچسب خودرو",
+  "trk_k_gate_topup": "شارژ حساب"
  }
 }

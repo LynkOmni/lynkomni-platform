@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Dutegereje utanga serivisi",
   "trk_why_clash": "Imperuka ebyiri ntizihura",
   "trk_why_stuck": "Byahagaze",
-  "trk_why_waiting_on_customer": "Bitegereje umukiriya"
+  "trk_why_waiting_on_customer": "Bitegereje umukiriya",
+  "trk_k_gate_bill": "Ishyura ukoresheje nimero",
+  "trk_k_gate_dispute": "Amafaranga yabazwe nabi",
+  "trk_k_gate_pass": "Kode y'umushyitsi",
+  "trk_k_gate_permit": "Ifatabuguzi rya parikingi",
+  "trk_k_gate_tag": "Akarango k'ikinyabiziga",
+  "trk_k_gate_topup": "Ongera amafaranga kuri konti"
  }
 }

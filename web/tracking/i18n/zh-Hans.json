@@ -315,6 +315,12 @@
   "trk_k_home_repair": "住处维修",
   "trk_repair_done": "维修已做完",
   "trk_repair_given": "已派人处理",
-  "trk_repair_time_agreed": "时间已约定"
+  "trk_repair_time_agreed": "时间已约定",
+  "trk_k_gate_bill": "用车牌付款",
+  "trk_k_gate_dispute": "错误收费",
+  "trk_k_gate_pass": "访客代码",
+  "trk_k_gate_permit": "长期停车位",
+  "trk_k_gate_tag": "车辆标签",
+  "trk_k_gate_topup": "为账户充值"
  }
 }

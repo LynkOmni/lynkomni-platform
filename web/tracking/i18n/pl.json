@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Czeka na dostawcę",
   "trk_why_clash": "Dwa zakończenia są sprzeczne",
   "trk_why_stuck": "Utknęło",
-  "trk_why_waiting_on_customer": "Czeka na klienta"
+  "trk_why_waiting_on_customer": "Czeka na klienta",
+  "trk_k_gate_bill": "Zapłać, podając numer",
+  "trk_k_gate_dispute": "Błędne opłaty",
+  "trk_k_gate_pass": "Kod dla gościa",
+  "trk_k_gate_permit": "Abonament parkingowy",
+  "trk_k_gate_tag": "Znacznik pojazdu",
+  "trk_k_gate_topup": "Doładuj konto"
  }
 }

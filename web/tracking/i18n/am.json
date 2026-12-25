@@ -315,6 +315,12 @@
   "trk_waiting_provider": "አቅራቢውን በመጠበቅ ላይ",
   "trk_why_clash": "ሁለት መጨረሻዎች አይስማሙም",
   "trk_why_stuck": "ተቀርቅሯል",
-  "trk_why_waiting_on_customer": "ደንበኛውን በመጠበቅ ላይ"
+  "trk_why_waiting_on_customer": "ደንበኛውን በመጠበቅ ላይ",
+  "trk_k_gate_bill": "በታርጋ ይክፈሉ",
+  "trk_k_gate_dispute": "የተሳሳቱ ክፍያዎች",
+  "trk_k_gate_pass": "ለእንግዳ ኮድ",
+  "trk_k_gate_permit": "የመኪና ማቆሚያ ደንበኝነት",
+  "trk_k_gate_tag": "የተሽከርካሪ መለያ",
+  "trk_k_gate_topup": "ሒሳብ ይሙሉ"
  }
 }

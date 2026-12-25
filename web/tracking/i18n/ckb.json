@@ -315,6 +315,12 @@
   "trk_waiting_provider": "چاوەڕێی دابینکەر",
   "trk_why_clash": "دوو کۆتایی یەک ناگرنەوە",
   "trk_why_stuck": "گیراوە",
-  "trk_why_waiting_on_customer": "چاوەڕوانی کڕیار"
+  "trk_why_waiting_on_customer": "چاوەڕوانی کڕیار",
+  "trk_k_gate_bill": "بە ژمارەی ئۆتۆمبێل پارە بدە",
+  "trk_k_gate_dispute": "پارەی هەڵە",
+  "trk_k_gate_pass": "کۆد بۆ میوان",
+  "trk_k_gate_permit": "ئابوونەی پارکینگ",
+  "trk_k_gate_tag": "تاگی ئۆتۆمبێل",
+  "trk_k_gate_topup": "پارە بخە سەر هەژمار"
  }
 }

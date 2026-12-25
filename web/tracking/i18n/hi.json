@@ -315,6 +315,12 @@
   "trk_waiting_provider": "प्रदाता का इंतज़ार",
   "trk_why_clash": "दो अंत आपस में मेल नहीं खाते",
   "trk_why_stuck": "अटका हुआ",
-  "trk_why_waiting_on_customer": "ग्राहक की प्रतीक्षा"
+  "trk_why_waiting_on_customer": "ग्राहक की प्रतीक्षा",
+  "trk_k_gate_bill": "नंबर प्लेट से चुकाएँ",
+  "trk_k_gate_dispute": "गलत शुल्क",
+  "trk_k_gate_pass": "मेहमान के लिए कोड",
+  "trk_k_gate_permit": "पार्किंग की स्थायी जगह",
+  "trk_k_gate_tag": "वाहन टैग",
+  "trk_k_gate_topup": "खाते में पैसे डालें"
  }
 }

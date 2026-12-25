@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Venter på leverandøren",
   "trk_why_clash": "To avslutninger er uenige",
   "trk_why_stuck": "Står fast",
-  "trk_why_waiting_on_customer": "Venter på kunden"
+  "trk_why_waiting_on_customer": "Venter på kunden",
+  "trk_k_gate_bill": "Betal med skiltnummer",
+  "trk_k_gate_dispute": "Feil avgifter",
+  "trk_k_gate_pass": "Kode til en besøkende",
+  "trk_k_gate_permit": "Parkeringstillatelse",
+  "trk_k_gate_tag": "Kjøretøybrikke",
+  "trk_k_gate_topup": "Fyll på en konto"
  }
 }

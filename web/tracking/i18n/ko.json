@@ -315,6 +315,12 @@
   "trk_waiting_provider": "제공업체 대기 중",
   "trk_why_clash": "두 종료 상태가 서로 다릅니다",
   "trk_why_stuck": "멈춤",
-  "trk_why_waiting_on_customer": "고객 대기 중"
+  "trk_why_waiting_on_customer": "고객 대기 중",
+  "trk_k_gate_bill": "차량 번호로 결제",
+  "trk_k_gate_dispute": "잘못된 요금",
+  "trk_k_gate_pass": "방문객용 코드",
+  "trk_k_gate_permit": "정기 주차권",
+  "trk_k_gate_tag": "차량 태그",
+  "trk_k_gate_topup": "계정 충전"
  }
 }

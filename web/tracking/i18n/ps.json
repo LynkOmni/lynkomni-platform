@@ -315,6 +315,12 @@
   "trk_waiting_provider": "د وړاندې کوونکي انتظار",
   "trk_why_clash": "دوه پایې سره سمې نه دي",
   "trk_why_stuck": "بند پاتې",
-  "trk_why_waiting_on_customer": "د پېرودونکي په تمه"
+  "trk_why_waiting_on_customer": "د پېرودونکي په تمه",
+  "trk_k_gate_bill": "په نمبر پلېټ پیسې ورکړئ",
+  "trk_k_gate_dispute": "ناسمې پیسې",
+  "trk_k_gate_pass": "د مېلمه لپاره کوډ",
+  "trk_k_gate_permit": "د پارکینګ دایمي ځای",
+  "trk_k_gate_tag": "د موټر ټګ",
+  "trk_k_gate_topup": "حساب ته پیسې واچوئ"
  }
 }

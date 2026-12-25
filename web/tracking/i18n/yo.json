@@ -315,6 +315,12 @@
   "trk_k_home_repair": "Àtúnṣe ní ilé",
   "trk_repair_done": "Iṣẹ́ ti parí",
   "trk_repair_given": "A ti fún ẹnìkan",
-  "trk_repair_time_agreed": "A ti fohùnṣọ̀kan lórí àkókò"
+  "trk_repair_time_agreed": "A ti fohùnṣọ̀kan lórí àkókò",
+  "trk_k_gate_bill": "Fi nọ́ńbà ọkọ̀ sanwó",
+  "trk_k_gate_dispute": "Owó tí kò tọ́",
+  "trk_k_gate_pass": "Kóòdù fún àlejò",
+  "trk_k_gate_permit": "Àyè ìgbọ́kọ̀sí olóṣooṣù",
+  "trk_k_gate_tag": "Àmì ọkọ̀",
+  "trk_k_gate_topup": "Fi owó kún àkáǹtì"
  }
 }

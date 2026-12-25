@@ -1195,6 +1195,43 @@
    ],
    "section": "9C",
    "session": "MED"
+  },
+  {
+   "id": "gate_emergency",
+   "service": "lynkgate",
+   "what": "Lanes are open for an emergency",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "gate-lane-booth"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "gate_look",
+   "service": "lynkgate",
+   "what": "Something at a lane does not fit; a person looks before it opens",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "gate-lane-booth",
+    "gate-guard"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "gate_child_not_listed",
+   "service": "lynkgate",
+   "what": "Someone who is not on the list came for a child",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "gate-guard"
+   ],
+   "section": "9",
+   "session": "M5"
   }
  ]
 }

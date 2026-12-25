@@ -226,6 +226,8 @@ class Platform(_Base):
         register_moves_7b(s.flow, s)                          # the automations of the location services (section 7B)
         from services.move_watch import register as register_watch_7b
         register_watch_7b(s.flow, s)                          # late flights and voyages, and the state LynkMotion reports (section 7B)
+        from services.gate_cloud import register as register_gate_9
+        register_gate_9(s.flow, s)                            # LynkGate in the cloud: its trackers, messages and automations (GATE UPDATE 90, section 9)
         from services.location_send import LocationSending
         s.sending = LocationSending(s)                        # how records reach it when there is no network (blueprint section 49)
         from services.school import register as register_school_9b

@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Aguardando o fornecedor",
   "trk_why_clash": "Dois finais não batem",
   "trk_why_stuck": "Parado",
-  "trk_why_waiting_on_customer": "Aguardando o cliente"
+  "trk_why_waiting_on_customer": "Aguardando o cliente",
+  "trk_k_gate_bill": "Pagar com a placa",
+  "trk_k_gate_dispute": "Cobranças erradas",
+  "trk_k_gate_pass": "Código para um visitante",
+  "trk_k_gate_permit": "Permissão mensal",
+  "trk_k_gate_tag": "Etiqueta do veículo",
+  "trk_k_gate_topup": "Recarregar uma conta"
  }
 }

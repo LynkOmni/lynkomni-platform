@@ -382,7 +382,9 @@
   "jobs:offers.write": true,
   "jobs:webhooks": false,
   "property:tracking.read": false,
-  "property:tracking.events": false
+  "property:tracking.events": false,
+  "gate:tracking.read": false,
+  "gate:tracking.events": false
  },
  "signature": {
   "secrets": [
@@ -800,7 +802,9 @@
    "jobs:offers.write": "jobs.offers",
    "jobs:webhooks": null,
    "property:tracking.read": null,
-   "property:tracking.events": null
+   "property:tracking.events": null,
+   "gate:tracking.read": null,
+   "gate:tracking.events": null
   },
   "asked": [
    [

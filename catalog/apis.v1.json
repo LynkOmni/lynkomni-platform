@@ -884,9 +884,19 @@
     "lanes.read",
     "passages.read",
     "passes.write",
-    "passes.read"
+    "passes.read",
+    "tracking.read",
+    "tracking.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "tracks": [
+    "gate_pass",
+    "gate_permit",
+    "gate_dispute",
+    "gate_bill",
+    "gate_topup",
+    "gate_tag"
+   ]
   },
   {
    "id": "ops",

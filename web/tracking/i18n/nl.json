@@ -315,6 +315,12 @@
   "trk_k_home_repair": "Reparatie thuis",
   "trk_repair_done": "Werk gedaan",
   "trk_repair_given": "Aan iemand gegeven",
-  "trk_repair_time_agreed": "Tijd afgesproken"
+  "trk_repair_time_agreed": "Tijd afgesproken",
+  "trk_k_gate_bill": "Betalen op kenteken",
+  "trk_k_gate_dispute": "Verkeerde bedragen",
+  "trk_k_gate_pass": "Code voor een bezoeker",
+  "trk_k_gate_permit": "Parkeerabonnement",
+  "trk_k_gate_tag": "Voertuigtag",
+  "trk_k_gate_topup": "Een account opwaarderen"
  }
 }

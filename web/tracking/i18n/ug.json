@@ -315,6 +315,12 @@
   "trk_waiting_provider": "تەمىنلىگۈچىنى ساقلاۋاتىدۇ",
   "trk_why_clash": "ئىككى ئاخىرلىشىش ماس كەلمەيدۇ",
   "trk_why_stuck": "توختاپ قالغان",
-  "trk_why_waiting_on_customer": "خېرىدارنى كۈتۈۋاتىدۇ"
+  "trk_why_waiting_on_customer": "خېرىدارنى كۈتۈۋاتىدۇ",
+  "trk_k_gate_bill": "ماشىنا نومۇرى بىلەن تۆلەش",
+  "trk_k_gate_dispute": "خاتا ھەقلەر",
+  "trk_k_gate_pass": "مېھمان ئۈچۈن كود",
+  "trk_k_gate_permit": "توختىتىش مۇشتەرىلىكى",
+  "trk_k_gate_tag": "ماشىنا بەلگىسى",
+  "trk_k_gate_topup": "ھېساباتقا پۇل قاچىلاش"
  }
 }

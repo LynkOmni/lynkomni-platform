@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Ждём поставщика",
   "trk_why_clash": "Два исхода противоречат друг другу",
   "trk_why_stuck": "Застряло",
-  "trk_why_waiting_on_customer": "Ждёт клиента"
+  "trk_why_waiting_on_customer": "Ждёт клиента",
+  "trk_k_gate_bill": "Оплата по номеру машины",
+  "trk_k_gate_dispute": "Неверные списания",
+  "trk_k_gate_pass": "Код для гостя",
+  "trk_k_gate_permit": "Абонемент на парковку",
+  "trk_k_gate_tag": "Метка транспорта",
+  "trk_k_gate_topup": "Пополнить счёт"
  }
 }

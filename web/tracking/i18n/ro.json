@@ -315,6 +315,12 @@
   "trk_k_home_repair": "Reparație acasă",
   "trk_repair_done": "Lucrare făcută",
   "trk_repair_given": "Dată cuiva",
-  "trk_repair_time_agreed": "Oră stabilită"
+  "trk_repair_time_agreed": "Oră stabilită",
+  "trk_k_gate_bill": "Plată cu numărul mașinii",
+  "trk_k_gate_dispute": "Taxe greșite",
+  "trk_k_gate_pass": "Cod pentru un vizitator",
+  "trk_k_gate_permit": "Abonament de parcare",
+  "trk_k_gate_tag": "Etichetă auto",
+  "trk_k_gate_topup": "Alimentați un cont"
  }
 }

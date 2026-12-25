@@ -315,6 +315,12 @@
   "trk_waiting_provider": "Menunggu penyedia",
   "trk_why_clash": "Dua akhir saling bertentangan",
   "trk_why_stuck": "Macet",
-  "trk_why_waiting_on_customer": "Menunggu pelanggan"
+  "trk_why_waiting_on_customer": "Menunggu pelanggan",
+  "trk_k_gate_bill": "Bayar dengan pelat nomor",
+  "trk_k_gate_dispute": "Biaya salah",
+  "trk_k_gate_pass": "Kode untuk tamu",
+  "trk_k_gate_permit": "Langganan parkir",
+  "trk_k_gate_tag": "Tag kendaraan",
+  "trk_k_gate_topup": "Isi saldo akun"
  }
 }

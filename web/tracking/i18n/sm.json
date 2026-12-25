@@ -315,6 +315,12 @@
   "trk_waiting_provider": "O loʻo faʻatali le kamupani",
   "trk_why_clash": "E le tutusa iʻuga e lua",
   "trk_why_stuck": "Ua mau",
-  "trk_why_waiting_on_customer": "O loʻo faʻatali le tagata faʻatau"
+  "trk_why_waiting_on_customer": "O loʻo faʻatali le tagata faʻatau",
+  "trk_k_gate_bill": "Totogi i le numera o le taʻavale",
+  "trk_k_gate_dispute": "Totogi sesē",
+  "trk_k_gate_pass": "Numera mo se asiasi",
+  "trk_k_gate_permit": "Pasi paka masani",
+  "trk_k_gate_tag": "Pine o le taʻavale",
+  "trk_k_gate_topup": "Faʻaopoopo tupe i se teugatupe"
  }
 }

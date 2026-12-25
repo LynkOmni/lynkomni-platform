@@ -315,6 +315,12 @@
   "trk_waiting_provider": "ממתין לספק",
   "trk_why_clash": "שני סיומים סותרים",
   "trk_why_stuck": "תקוע",
-  "trk_why_waiting_on_customer": "ממתין ללקוח"
+  "trk_why_waiting_on_customer": "ממתין ללקוח",
+  "trk_k_gate_bill": "תשלום לפי מספר רכב",
+  "trk_k_gate_dispute": "חיובים שגויים",
+  "trk_k_gate_pass": "קוד לאורח",
+  "trk_k_gate_permit": "מנוי חניה",
+  "trk_k_gate_tag": "תג רכב",
+  "trk_k_gate_topup": "טעינת חשבון"
  }
 }

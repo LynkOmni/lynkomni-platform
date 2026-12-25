@@ -315,6 +315,12 @@
   "trk_waiting_provider": "事業者の対応待ち",
   "trk_why_clash": "2つの終わり方が食い違っています",
   "trk_why_stuck": "止まっています",
-  "trk_why_waiting_on_customer": "お客様待ち"
+  "trk_why_waiting_on_customer": "お客様待ち",
+  "trk_k_gate_bill": "ナンバーで支払う",
+  "trk_k_gate_dispute": "誤った請求",
+  "trk_k_gate_pass": "来客用コード",
+  "trk_k_gate_permit": "定期駐車",
+  "trk_k_gate_tag": "車両タグ",
+  "trk_k_gate_topup": "アカウントに入金する"
  }
 }
