@@ -31,8 +31,8 @@ import { qyAdDraft, qyCopied, qyOldPages, qyPagePlan } from "./querycontent.js";
 import { QY_ASKS, qyAsk } from "./queryask.js";
 import type { QyPagePlan } from "./querycontent.js";
 import type { QyAskHit, QyAskId } from "./queryask.js";
-import { qyGoalState } from "./querylive.js";
-import type { QyGoalState } from "./querylive.js";
+import { LiveQuery, qyGoalState } from "./querylive.js";
+import type { QyGoalState, QyRight } from "./querylive.js";
 import type { QsWorld } from "./querysample.js";
 import { deliverOutput, outputsHtml } from "./outputs.js";
 import { qyFindTable, qyOpenFile, qyReadTable, qySaveFile } from "./queryfile.js";
@@ -55,6 +55,8 @@ const QV_SITE = "my-bakery.example", QV_CLIENT = "Hill Bread";
 const qvPath = (a: string): string => { try { const u = new URL(a); return u.pathname + u.search; } catch { return a; } };
 /** The same line once, with how often it happened. */
 const qvSum = (l: { name: string; text: string }[], num: (n: number) => string): { name: string; text: string }[] => { const m = new Map<string, { name: string; text: string; n: number }>(); for (const x of l) { const k = `${x.name}\n${x.text}`, y = m.get(k); if (y) y.n++; else m.set(k, { ...x, n: 1 }); } return [...m.values()].map((x) => ({ name: x.name, text: x.n > 1 ? `${x.text} · ×${num(x.n)}` : x.text })); };
+/** What a button needs, where it is not "research" (catalog/query.v1.json roles); "read" is for everybody who may see the website. */
+const QV_RIGHT: Record<string, QyRight | "read"> = { ...Object.fromEntries(["go", "who", "line", "all", "ask", "find", "sum", "save", "read", "text", "clean", "copied", "mv", "pv", "ss", "themes", "ideas", "sheet", "part", "partup", "partadd", "out"].map((k) => [k, "read" as const])), ...Object.fromEntries(["yes", "no", "live", "undo", "club", "law", "announce"].map((k) => [k, "approve" as const])), ...Object.fromEntries(["ai", "aiyes", "aiend", "logkey"].map((k) => [k, "connect" as const])), ...Object.fromEntries(["askfix", "fact", "factout", "corrected", "draft", "noletter", "letters", "mvwatch", "site"].map((k) => [k, "draft" as const])), client: "clients" };
 /** The part of LynkQuery a change belongs to, by the title of its own card. */
 const QV_PARTS: Record<string, string> = { website: "qy_sites", person: "qy_people", google: "qy_p_ranks", goal: "qy_goals", fact: "qy_fc", answer_noted: "qy_an", answer_corrected: "qy_wrong", links: "qy_lk", questions: "qy_ai_q", rival: "qy_rv", rival_words: "qy_gp", club: "qy_rv_club", no_letter: "qy_lt", limit: "qy_lm", ad_result: "qy_lr", report: "qy_p_report", log: "qy_lg", mark: "qy_nt", announce: "qy_sl", history: "qy_ht", ai: "qy_ai", law: "qy_old", advert: "qy_forecast", task: "qy_three", figures: "qy_searches", moved: "qy_mw", listing: "qy_lb" };
 const qvApart = (x: string): string => `\u2066${x}\u2069`;
@@ -73,6 +75,7 @@ export class QueryView {
   }
   /** This page's results as one document, from the very figures on the screen and in the reader's language; null when the page holds no result. */
   doc(lang: string, dir: "ltr" | "rtl"): OutDoc | null {
+    if (this.page === "shop" || !this.mine() || (this.page !== "report" && !this.pages().includes(this.page))) return null;
     const t = this.c.t, w = this.w, q = w.live, plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""), S: DocSection[] = [], add = (heading: string, head: string[], rows: string[][], num: number[] = []): void => { if (rows.length) S.push({ heading, table: { head: head.map((h) => t(`qy_h_${h}`)), rows: rows.map((r) => r.map(plain)), num } }); };
     const shares = (heading: string, l: { name: string; text: string }[]): void => { if (l.length) S.push({ heading, lines: l.map((x) => plain(`${x.name}: ${x.text}`)) }); };
     if (this.page === "home") { shares(t("qy_three"), (QY_AUTO.three_things(w.things) ?? []).map((x) => ({ name: t(x.what), text: t("qy_worth", { money: this.c.money(x.worth), n: x.minutes }) }))); shares(t("qy_goals"), this.goals().map((g) => ({ name: g.name, text: `${t("qy_goal_now", { a: g.now, b: g.to, c: g.by })} ${t(g.state === "no_data" ? "qy_no_data" : `qy_goal_${g.state}`)}` }))); shares(t("qy_fell"), this.fellBars()); const all = this.siteRows(); if (all.length > 1) shares(t("qy_al"), all.map((x) => ({ name: x.name, text: [x.health, ...x.about].join(". ").replace(/\.\./g, ".") }))); shares(t("qy_nt"), q.marks(w.site).map((m) => ({ name: this.c.day(m.day), text: m.text }))); }
@@ -115,6 +118,7 @@ export class QueryView {
     else if (k === "line") { if (q.online) q.online = false; else { q.back(); this.sends.online(); } this.note = { ok: true, text: t(q.online ? "qy_online" : "qy_offline") }; }
     else if (k === "read") { const h = (this.f["html"] ?? "").trim(); if (!h) { this.own = null; this.note = { ok: false, text: t("qy_paste_first") }; return; } const p = qyFacts({ address: "https://your-page.example/", status: 200, hops: 0, headers: {}, html: h, ms: 0 }); for (const g of ["ms_first", "no_hsts", "no_csp", "no_nosniff", "no_frame_rule", "no_referrer", "no_permissions", "not_compressed", "no_cache"]) delete p.facts[g]; const r = qyCheck(p.facts, p.address, p.data); this.own = { findings: qyFirst(r.findings, () => 0), asked: r.asked, health: qyHealth([r]) }; }
     else if (k === "clean") { const c = new QyClean(); (this.f["words"] ?? "").split("\n").forEach((l, i) => c.add("typed", i + 1, l)); this.cleaned = c; }
+    else if (k === "askfix") { const f = this.w.findings[Number(x)], part = f && LiveQuery.partOf(f.id); if (f && part) said(q.askFix(this.who, this.w.site, f.page, part), "qy_said_fix_ask"); }
     else if (k === "task") { const f = this.w.findings[Number(x)]; if (!f) return; const [, fix] = this.said(f), about = this.about(f), who = this.who, make = () => q.toTask(who, `${fix}: ${f.page}`, about); if (q.online) said(make(), "qy_said_task"); else { q.later("send_fix", about, make); this.note = { ok: true, text: t("qy_waits") }; } }
     else if (k === "site") { const r = q.addSite(this.who, (this.f["site"] ?? "").trim(), this.f["of"] || null); said(r, "qy_said_site"); if (r.ok) this.f["site"] = ""; }
     else if (k === "check") { const r = q.checkNow(this.who, this.w.site); if (!r.ok) said(r, ""); else if (r.waits) this.note = { ok: true, text: t("qy_waits") }; }
@@ -207,15 +211,28 @@ export class QueryView {
   private card(title: string, body: string, sub = ""): string { return `<section class="qv-card"><h2>${qvEsc(title)}</h2>${sub ? `<p class="qv-sub">${qvEsc(sub)}</p>` : ""}${body}</section>`; }
   /** A check's own words, or the shared words for page data and AI readers. */
   private said(f: QyFinding): [string, string] { const t = this.c.t; return f.type ? [t("qy_d_s", { type: f.type, part: f.part! }), t("qy_d_f", { part: f.part! })] : f.part ? [t("qy_ai_s", { part: f.part }), t("qy_ai_f")] : [t(`qc_${f.id}_s`), t(`qc_${f.id}_f`)]; }
-  private finding(f: QyFinding): string { const t = this.c.t, [say, fix] = this.said(f), p = f.page.startsWith("https://your-page") ? "" : new URL(f.page).pathname; return `<li class="qv-row qv-find"><span class="qv-lvl ${f.level}">${qvEsc(t(`qy_l_${f.level}`))}</span><span class="qv-main"><b>${qvEsc(say)}${f.count > 1 ? ` (${this.c.num(f.count)})` : ""}</b><span>${qvEsc(fix)}</span></span>${p ? `<code>${qvEsc(p)}</code>` : ""}${p && this.w.live.hasTasks ? (this.w.live.tasked(this.about(f)) ? `<span class="qv-lvl low">${qvEsc(t("qy_in_task"))}</span>` : this.btn(`task:${this.w.findings.indexOf(f)}`, t("qy_to_task"), "soft", ` aria-label="${qvEsc(`${t("qy_to_task")}: ${fix}`)}"`)) : ""}</li>`; }
+  /** LynkAssist can write a title or a description; what it wrote waits under To approve. */
+  private askable(f: QyFinding): string { const t = this.c.t, q = this.w.live, part = LiveQuery.partOf(f.id); if (!part) return ""; const x = q.openFix(f.page, part); return x ? `<span class="qv-lvl low">${qvEsc(t(`qy_st_${x.state}`))}</span>` : (QUERY_REG.roles.draft as readonly string[]).includes(q.role(this.who) ?? "") ? this.btn(`askfix:${this.w.findings.indexOf(f)}`, t("qy_fix_ask"), "soft", ` aria-label="${qvEsc(`${t("qy_fix_ask")}: ${t(`qy_f_${part}`)} ${qvPath(f.page)}`)}"`) : ""; }
+  private finding(f: QyFinding): string { const t = this.c.t, [say, fix] = this.said(f), p = f.page.startsWith("https://your-page") ? "" : new URL(f.page).pathname; return `<li class="qv-row qv-find"><span class="qv-lvl ${f.level}">${qvEsc(t(`qy_l_${f.level}`))}</span><span class="qv-main"><b>${qvEsc(say)}${f.count > 1 ? ` (${this.c.num(f.count)})` : ""}</b><span>${qvEsc(fix)}</span></span>${p ? `<code>${qvEsc(p)}</code>` : ""}${p ? this.askable(f) : ""}${p && this.w.live.hasTasks ? (this.w.live.tasked(this.about(f)) ? `<span class="qv-lvl low">${qvEsc(t("qy_in_task"))}</span>` : this.btn(`task:${this.w.findings.indexOf(f)}`, t("qy_to_task"), "soft", ` aria-label="${qvEsc(`${t("qy_to_task")}: ${fix}`)}"`)) : ""}</li>`; }
   private bars(l: { name: string; bp: number; text: string }[]): string { return `<ul class="qv-bars">${l.map((x) => `<li><span>${qvEsc(x.name)}</span><b>${qvEsc(x.text)}</b><i style="inline-size:${Math.max(1, Math.round(x.bp / 100))}%"></i></li>`).join("")}</ul>`; }
   private pct(bp: number): string { return `${this.c.num(bp / 100)}%`; }
+  // ---- one gate in front of every page: who may see this website, and only the buttons a person may use
+  /** The pages of a role. A client's person never sees approvals, tools or the set up of the agency's other clients. */
+  private pages(): readonly QyPageId[] { return this.w.live.role(this.who) === "client" ? QY_PAGES.filter((p) => !["approve", "tools", "setup"].includes(p)) : QY_PAGES; }
+  private mine(): boolean { return this.w.live.mySites(this.who).includes(this.w.site); }
+  private can(act: string): boolean { const right = QV_RIGHT[act] ?? "research"; return right === "read" || (QUERY_REG.roles[right] as readonly string[]).includes(this.w.live.role(this.who) ?? ""); }
+  /** Takes out buttons a person may not use, the boxes that only fed them, and a card that then holds nothing. */
+  private gate(html: string): string {
+    const lost = (part: string): string => { let main = false, any = false; const l = part.replace(/<button\b[^>]*data-qy="([a-z]+)[^"]*"[^>]*>[\s\S]*?<\/button>/g, (m, k: string) => (this.can(k) ? m : ((any = true), (main ||= m.startsWith('<button type="button" class="qv-btn main"')), ""))); return (main && !l.includes('class="qv-btn main"')) || (any && !l.includes('class="qv-btn')) ? l.replace(/<label class="qv-field">[\s\S]*?<\/label>/g, "").replace(/<div class="qv-pick">[\s\S]*?<\/div>/g, "") : l; };
+    return html.replace(/<section class="qv-card">[\s\S]*?<\/section>/g, (m) => { const l = lost(m); return l === m || l.replace(/<h2>[\s\S]*?<\/h2>|<h3>[\s\S]*?<\/h3>|<p class="qv-sub">[\s\S]*?<\/p>/g, "").replace(/<(?!svg|input|select|textarea|button)[^>]*>/g, "").trim() ? l : ""; }).replace(/<li class="qv-fix">[\s\S]*?<\/li>/g, (m) => (/class="qv-btn main"/.test(m) ? m : m.replace(/<label class="qv-field">[\s\S]*?<\/label>/g, "")));
+  }
   draw(): string {
-    if (this.page === "shop") return this.shop();
+    if (this.page === "shop") return this.mine() ? this.shop() : `<p>${qvEsc(this.c.t("qy_not_shared"))}</p>`;
+    if (this.page !== "report" && !this.pages().includes(this.page)) this.page = "home";
     const t = this.c.t, q = this.w.live, wait = [...q.fixes.values()].filter((x) => x.state === "draft").length;
     return `<div class="qv"><header class="qv-head"><div><p class="qv-name">LynkQuery</p><p class="qv-sub">${qvEsc(t("qy_plain"))}</p></div>${this.c.host ? "" : this.btn("line", t(q.online ? "qy_go_offline" : "qy_go_online"))}</header>
-<nav class="qv-nav tabs" aria-label="${qvEsc(t("qy_menu"))}" data-order="fixed" data-why="most_used">${QY_PAGES.map((p) => `<button type="button" data-qy="go:${p}"${p === this.page ? ` aria-current="page"` : ""}>${qvEsc(t(`qy_p_${p}`))}${p === "approve" && wait ? ` <span class="qv-n">${this.c.num(wait)}</span>` : ""}</button>`).join("")}</nav>
-${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">${qvEsc(this.note.text)}</p>` : ""}${this.waiting()}<main class="qv-page" id="qv-page">${this[this.page]()}${this.c.host && this.doc("en", "ltr") ? outputsHtml((k) => t(k), qvEsc, "out", "qv-btn soft").replace(/data-act=/g, "data-qy=") + this.sendHtml() : ""}</main></div>`;
+<nav class="qv-nav tabs" aria-label="${qvEsc(t("qy_menu"))}" data-order="fixed" data-why="most_used">${this.pages().map((p) => `<button type="button" data-qy="go:${p}"${p === this.page ? ` aria-current="page"` : ""}>${qvEsc(t(`qy_p_${p}`))}${p === "approve" && wait ? ` <span class="qv-n">${this.c.num(wait)}</span>` : ""}</button>`).join("")}</nav>
+${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">${qvEsc(this.note.text)}</p>` : ""}${this.waiting()}<main class="qv-page" id="qv-page">${this.mine() ? this.gate(this[this.page]()) : this.card("LynkQuery", `<p>${qvEsc(t("qy_not_shared"))}</p>`)}${this.c.host && this.doc("en", "ltr") ? outputsHtml((k) => t(k), qvEsc, "out", "qv-btn soft").replace(/data-act=/g, "data-qy=") + (this.can("send") ? this.sendHtml() : "") : ""}</main></div>`;
   }
   /** What is not yet with the cloud, by its state and number; nothing shows when all of it is. */
   private waiting(): string { const l = this.w.live.changes, one = (s: "queued" | "sent" | "failed"): string => { const n = l.filter((c) => c.state === s).length; return n && this.c.chip ? `${this.c.chip(s)} <span class="qv-n">${this.c.num(n)}</span>` : ""; }, h = [one("queued"), one("sent"), one("failed")].filter(Boolean).join(" "); return h ? `<p class="qv-state" role="status">${h}</p>` : ""; }

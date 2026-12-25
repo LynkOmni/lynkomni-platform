@@ -361,7 +361,36 @@
    "title": 300,
    "description": 600,
    "search": 40
-  }
+  },
+  "from_checks": {
+   "title": [
+    "title_missing",
+    "title_empty",
+    "title_long",
+    "title_short",
+    "title_same",
+    "title_shouts",
+    "title_repeats"
+   ],
+   "description": [
+    "description_missing",
+    "description_long",
+    "description_short",
+    "description_same"
+   ]
+  },
+  "drafted": {
+   "title": [
+    15,
+    60
+   ],
+   "description": [
+    50,
+    160
+   ]
+  },
+  "drafts_a_week": 10,
+  "refused_days": 90
  },
  "assist": {
   "may": [
@@ -2892,6 +2921,23 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/query.py site_day"
+  },
+  {
+   "id": "query-draft-fixes",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "Draft a page title or description by LynkAssist for the findings worth most, from the page's own words and the business's facts; a person approves each",
+   "level": "draft",
+   "assist": "draft",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py draft_fixes"
   }
  ],
  "connections": [

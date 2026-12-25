@@ -113,7 +113,17 @@ def register(p, now=time.time):
         of(m, q)
         return c.check.rows(m, q.get("website"))
 
-    ways = {"findings.read": reads(findings), "words.read": reads(words), "words.write": follow, "goals.read": reads(goals), "websites.read": reads(websites), "websites.write": writes, "pages.read": reads(pages), "visits.read": reads(visits),
+    def each(fn):
+        """Rows of every website asked for."""
+        return reads(lambda m, q: [{"id": f"{w} {i}", "website": w, **row} for w in of(m, q) for i, row in fn(m, w)])
+
+    at = lambda x: x and x["within"]
+    speed = each(lambda m, w: [(r["page"] or "all", {"page": r["page"], "visits": r["visits"], "shown_within_ms": at(r["shown"]), "answered_within_ms": at(r["answered"]), "moved_within_x1000": at(r["jumped"])}) for r in c.site.speeds(m, w, now())])
+    moves = each(lambda m, w: [(r["old"], {"old": r["old"], "new": r["new"], "state": r["state"], "looked_on": r["day"], "until": r["until"]}) for r in c.site.moves(m, w)])
+    listings = each(lambda m, w: [(r["address"], {"address": r["address"], "state": r["state"], "missing": r["missing"], "looked_on": r["day"]}) for r in c.site.listings(m, w)])
+    rivals = each(lambda m, w: [(r["rival"], {"rival": r["rival"], "among_most_visited": r["band"] and r["band"]["band"], "visits_low": r["visits"] and r["visits"]["low"], "visits_high": r["visits"] and r["visits"]["high"]}) for r in c.rivals.report(m, w, now())["rivals"]])
+    reports = each(lambda m, w: [(r["name"], {k: r[k] for k in ("name", "note", "parts", "monthly")}) for r in c.write.sheets(m, w)])
+    ways = {"speed.read": speed, "moves.read": moves, "listings.read": listings, "rivals.read": rivals, "reports.read": reports, "findings.read": reads(findings), "words.read": reads(words), "words.write": follow, "goals.read": reads(goals), "websites.read": reads(websites), "websites.write": writes, "pages.read": reads(pages), "visits.read": reads(visits),
             "searches.read": reads(searches), "fixes.read": reads(lambda m, q: c.draft_rows(m))}
     for scope, fn in ways.items():
         d.route(f"query:{scope}", fn)

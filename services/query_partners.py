@@ -121,6 +121,10 @@ class TextWriter:
         """task: word, lang, parts, facts [{name, value}], words_low, words_high. {ok, text} or {ok: False, why: busy | language}."""
         raise NotImplementedError
 
+    def line(self, task):
+        """A page's title or description. task: part, lang, title, heading, description, facts [{name, value}], letters_low, letters_high. {ok, text} or {ok: False, why}."""
+        raise NotImplementedError
+
 
 class SandboxTextWriter(TextWriter):
     """SANDBOX: a plain frame of the headings and facts, in no language's own style."""
@@ -128,3 +132,7 @@ class SandboxTextWriter(TextWriter):
     def write(self, task):
         body = "\n\n".join(f"{p}\n" + (f"{task['facts'][i % len(task['facts'])]['name']}: {task['facts'][i % len(task['facts'])]['value']}." if task["facts"] else "...") for i, p in enumerate(task["parts"]))
         return {"ok": True, "text": f"{task['word']}\n\n{body}"}
+
+    def line(self, task):
+        s = " \u2013 ".join(x for x in dict.fromkeys([task["heading"] or task["title"], *(f"{f['name']}: {f['value']}" for f in task["facts"])]) if x)
+        return {"ok": True, "text": s[:task["letters_high"]]}

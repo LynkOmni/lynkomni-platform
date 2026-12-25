@@ -440,7 +440,7 @@ class QueryCloud:
         return out
 
     def draft_rows(s, owner):
-        return [{"id": str(i), "kind": k, "state": st, "made_at": t, "from": json.loads(a).get("from"), "to": json.loads(a).get("to")} for i, k, a, t, st in s.db.execute("select id, kind, about, made, state from qy_draft where owner=? order by id", (owner,))]
+        return [{"id": str(i), "kind": k, "state": st, "made_at": t, "page": None, "from": json.loads(a).get("from"), "to": json.loads(a).get("to")} for i, k, a, t, st in s.db.execute("select id, kind, about, made, state from qy_draft where owner=? order by id", (owner,))] + s.site.fix_rows(owner)
 
     def forget(s, owner):
         """Everything of a business that leaves."""
@@ -530,7 +530,10 @@ class QueryAutomations:
         for x in l: s._tell(subject, "query_address_lost", x["address"], "query-moved-addresses")
         return {"waiting": n, "lost": l} if n or l else None
 
-    def handlers(s): return {"query-moved-addresses": s.site_day, "query-own-reports": s.own_reports, "query-robot-lists": s.robot_lists, "query-tell-engines": s.tell_engines, "query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
+    def draft_fixes(s, subject, payload, now=None):
+        n = s.q.site.propose(subject, now); return {"drafts": n} if n else None
+
+    def handlers(s): return {"query-draft-fixes": s.draft_fixes, "query-moved-addresses": s.site_day, "query-own-reports": s.own_reports, "query-robot-lists": s.robot_lists, "query-tell-engines": s.tell_engines, "query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
 
 
 def register(flow, platform, cloud):

@@ -20,7 +20,7 @@ import type { QyAdDraft } from "./querycontent.js";
 export type QyPlan = keyof typeof QUERY_REG.plans;
 export type QyRole = "owner" | "manager" | "staff" | "viewer" | "client";
 export type QyRight = keyof typeof QUERY_REG.roles;
-export type QyWhy = "not_a_member" | "not_allowed" | "plan_limit" | "not_found" | "already_done" | "no_consent" | "bad_address" | "not_yours" | "wrong_state" | "needs_reason" | "offline" | "same_person" | "stopped" | "too_few" | "no_door" | "private" | "fields" | "only_owner" | "too_long" | "engine" | "too_many";
+export type QyWhy = "not_a_member" | "not_allowed" | "plan_limit" | "not_found" | "already_done" | "no_consent" | "bad_address" | "not_yours" | "wrong_state" | "needs_reason" | "offline" | "same_person" | "stopped" | "too_few" | "no_door" | "private" | "fields" | "only_owner" | "too_long" | "not_clear" | "engine" | "too_many";
 export type QyDo<T = object> = ({ ok: true } & T) | { ok: false; why: QyWhy };
 const qyNo = (why: QyWhy): { ok: false; why: QyWhy } => ({ ok: false, why });
 
@@ -50,6 +50,8 @@ export interface QyDoors {
   /** The cloud makes the key a server sends its log with; shown once. Null when it cannot be made. */
   logKey?: (site: string) => string | null;
   connectAi?: (assistant: string, most: number) => boolean; endAi?: (assistant: string) => boolean;
+  /** LynkAssist writes a page's title or description (services/query_site.py); null when nothing honest fits. */
+  lineFix?: (page: string, part: string) => { before: string; after: string } | null;
   /** LynkProj: a task from a finding; null when that person may not plan there. */
   task?: (title: string, by: string, about?: string) => string | null;
   /** LynkProj: whether that task is still to be done. */
@@ -61,7 +63,7 @@ export interface QyTextTask { word: string; lang: string; parts: string[]; words
 export interface QySheet { name: string; note: string; parts: string[]; monthly: boolean }
 export type QyNews = "query_site_down" | "query_site_hidden" | "query_fall" | "query_links_attack" | "query_report_ready" | "query_wrong_answer" | "query_fix_waiting" | "query_source_stopped";
 /** A change made on this device, in its own order. The device writes queued and sent; accepted and failed come from the cloud alone (services/query_keep.py). */
-export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law" | "links" | "links_out" | "question" | "question_out" | "name" | "name_out" | "rival" | "rival_out" | "watch" | "club" | "hand" | "rival_words" | "history" | "history_out" | "no_letter" | "tag" | "limit" | "mark" | "mark_out" | "tone" | "tone_out" | "announce" | "sheet" | "sheet_out" | "ad_result" | "moved" | "listing" | "listing_out" | "fix" | "fix_move"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
+export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law" | "links" | "links_out" | "question" | "question_out" | "name" | "name_out" | "rival" | "rival_out" | "watch" | "club" | "hand" | "rival_words" | "history" | "history_out" | "no_letter" | "tag" | "limit" | "mark" | "mark_out" | "tone" | "tone_out" | "announce" | "sheet" | "sheet_out" | "ad_result" | "moved" | "listing" | "listing_out" | "fix" | "fix_move" | "fix_ask"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
 /** The same name gives the same number on every device. */
 const qyClientId = (name: string): string => { let h = 0x811c9dc5, k = 0x9e3779b9; for (const c of name.toLowerCase().replace(/\s+/g, " ")) { h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193); k = Math.imul(k ^ h, 0x5bd1e995); } return `c${(h >>> 0).toString(36)}${(k >>> 0).toString(36)}`; };
 export interface QyLogLine { at: number; who: string; what: string; about: string }
@@ -232,6 +234,13 @@ export class LiveQuery {
 
   // ---- fixes
   draftFix(by: string, f: { site: string; page: string; check: string; before: string; after: string }): QyDo<{ id: string }> { if (by !== "LynkAssist") { const w = this.may(by, "draft"); if (w) return qyNo(w); } if (!this.sites.has(f.site)) return qyNo("not_found"); if (qySite(f.page) !== f.site) return qyNo("not_yours"); if (f.before === f.after) return qyNo("already_done"); if (f.after.length > ((QUERY_REG.fixes.text_max as Record<string, number>)[f.check] ?? 0)) return qyNo("too_long"); if ([...this.fixes.values()].some((x) => x.page === f.page && x.check === f.check && (x.state === "draft" || x.state === "approved"))) return qyNo("already_done"); const id = `f${++this.n}`; this.fixes.set(id, { id, ...f, state: "draft", by, approved_by: null, live_at: null, reason: null }); this.change("fix", { site: f.site, page: f.page, check: f.check, before: f.before, after: f.after, assist: by === "LynkAssist" }); return { ok: true, id }; }
+  /** Which part of a page LynkAssist can write to settle a finding; null when it is another kind of work. */
+  static partOf(check: string): "title" | "description" | null { return (Object.entries(QUERY_REG.fixes.from_checks) as ["title" | "description", readonly string[]][]).find(([, l]) => l.includes(check))?.[0] ?? null; }
+  openFix(page: string, part: string): QyFix | null { return [...this.fixes.values()].reverse().find((x) => x.page === page && x.check === part && ["draft", "approved", "live"].includes(x.state)) ?? null; }
+  /** LynkAssist drafts it in the cloud; a person approves. Offline it waits with the other changes. */
+  askFix(by: string, site: string, page: string, part: string): QyDo { const w = this.may(by, "draft"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); if (qySite(page) !== site) return qyNo("not_yours"); if (this.openFix(page, part)) return qyNo("already_done"); const r = this.online ? this.doors.lineFix?.(page, part) : undefined; if (r === null) return qyNo("not_clear"); this.change("fix_ask", { site, page, check: part }); if (r) this.takeFixes([{ site, page, check: part, before: r.before, after: r.after, state: "draft", by: "LynkAssist", approved_by: null, live_at: null, reason: null }]); return { ok: true }; }
+  /** Fixes the cloud holds, from other devices and from LynkAssist's weekly work. One open fix for each part of a page. */
+  takeFixes(rows: readonly Omit<QyFix, "id">[]): void { for (const r of rows) { if (!this.sites.has(r.site) || this.openFix(r.page, r.check)) continue; const id = `f${++this.n}`; this.fixes.set(id, { id, ...r }); } }
   private told(f: QyFix, to: QyFix["state"]): void { this.change("fix_move", { site: f.site, page: f.page, check: f.check, to, reason: f.reason }); }
   // ---- after a move, and what others write about the business (querysite.ts)
   private readonly listed = new Map<string, Set<string>>();

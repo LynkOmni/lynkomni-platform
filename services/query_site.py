@@ -42,7 +42,7 @@ def look(old, new, a):
 
 
 class QuerySite:
-    TABLES = ("qy_speed", "qy_moved_to", "qy_listing", "qy_fix", "qy_door", "qy_door_day")
+    TABLES = ("qy_speed", "qy_moved_to", "qy_listing", "qy_fix", "qy_door", "qy_door_day", "qy_face")
 
     def __init__(s, cloud):
         s.q, s.db, s.others = cloud, cloud.db, lambda owner, who: False        # others: is there another owner or manager? (the platform's role map)
@@ -50,7 +50,8 @@ class QuerySite:
         create table if not exists qy_speed(owner text, site text, day text, page text, device text, kind text, step integer, n integer, primary key(owner, site, day, page, device, kind, step));
         create table if not exists qy_moved_to(owner text, site text, old text, new text, at integer, read_at integer, state text, told text, primary key(owner, site, old));
         create table if not exists qy_listing(owner text, site text, address text, at integer, read_at integer, state text, missing text, primary key(owner, site, address));
-        create table if not exists qy_fix(id integer primary key, owner text, site text, page text, part text, was text, now text, state text, by_who text, approved_by text, live_at integer, reason text);
+        create table if not exists qy_fix(id integer primary key, owner text, site text, page text, part text, was text, now text, state text, by_who text, approved_by text, live_at integer, reason text, made integer);
+        create table if not exists qy_face(owner text, site text, page text, title text, descr text, h1 text, lang text, primary key(owner, site, page));
         create table if not exists qy_door(ticket text primary key, owner text, address text, lang text, at integer, answer text);
         create table if not exists qy_door_day(owner text, day text, n integer, primary key(owner, day));""")
         cloud.site = s
@@ -115,8 +116,41 @@ class QuerySite:
         if part not in FIX["text_max"] or not isinstance(was, str) or not isinstance(to, str) or len(to) > FIX["text_max"][part] or to == was: raise Refused("not_complete")
         r = s._last(owner, page, part)
         if r and r["state"] in ("draft", "approved"): raise Refused("already_done")
-        s.db.execute("insert into qy_fix(owner, site, page, part, was, now, state, by_who) values(?,?,?,?,?,?,'draft',?)", (owner, site, page, part, was, to, "LynkAssist" if d.get("assist") else s.q.keep.who))
+        s.db.execute("insert into qy_fix(owner, site, page, part, was, now, state, by_who, made) values(?,?,?,?,?,?,'draft',?,?)", (owner, site, page, part, was, to, "LynkAssist" if d.get("assist") else s.q.keep.who, now))
         return site
+
+    # ---- a title or description drafted by LynkAssist from a finding
+    def faces(s, owner, site, pages):
+        """What a finished check knows of each page's own title, description and first heading."""
+        s.db.execute("delete from qy_face where owner=? and site=?", (owner, site))
+        s.db.executemany("insert or ignore into qy_face values(?,?,?,?,?,?,?)", [(owner, site, p["address"], p["title"][:600], p["desc"][:1200], p["h1"][:600], p.get("lang") or "") for p in pages if p["status"] == 200 and not p["hops"] and not p["hidden"]])
+
+    def _line(s, owner, site, page, part, now):
+        """One draft, or why there is none. It says only what the page and the business's own facts say, and fits the length search shows."""
+        from services.query_write import honest
+        if part not in FIX["drafted"]: raise Refused("not_complete")
+        r = s.db.execute("select title, descr, h1, lang from qy_face where owner=? and site=? and page=?", (owner, site, page)).fetchone()
+        if not r: raise Refused("not_found")
+        if not s.q.write.writer: raise Refused("no_door")
+        was, (low, high) = r[0] if part == "title" else r[1], FIX["drafted"][part]
+        facts = [{"name": f["name"], "value": f["value"]} for f in s.q.desk.facts(owner, site) if f["source"]]
+        got = s.q.write.writer.line({"part": part, "lang": r[3], "title": r[0], "heading": r[2], "description": r[1], "facts": facts, "letters_low": low, "letters_high": high})
+        text = " ".join(got["text"].split()) if got["ok"] else ""
+        if not low <= len(text) <= high or text == was or honest(text, facts, " ".join(r[:3]))[1]: raise Refused("not_clear")
+        s._fix(owner, {"site": site, "page": page, "check": part, "before": was, "after": text, "assist": True}, now, now)
+
+    def _fix_ask(s, owner, d, at, now): site = s.q.keep._own(owner, d["site"]); s._line(owner, site, d["page"], d["check"], now); return site
+
+    def propose(s, owner, now=None):
+        """The week's drafts, for the findings worth most. What a person refused lately is not written again."""
+        t, n, parts = Q._now(now), 0, {i: p for p, l in FIX["from_checks"].items() for i in l}
+        if not s.q.write.writer: return 0
+        for site, page, i in s.db.execute("select site, page, id from qy_found where owner=? and state='open' order by site, place", (owner,)).fetchall():
+            if i not in parts or n >= FIX["drafts_a_week"]: continue
+            if s.db.execute("select 1 from qy_fix where owner=? and page=? and part=? and (state in ('draft','approved','live') or made>?)", (owner, page, parts[i], t - FIX["refused_days"] * Q.DAY)).fetchone(): continue
+            try: s._line(owner, site, page, parts[i], t); n += 1
+            except Refused: continue
+        s.db.commit(); return n
 
     def _fix_move(s, owner, d, at, now):
         """Approved, live, undone or refused, each only from the state before it; never by the one who wrote it when another person can."""
@@ -130,6 +164,8 @@ class QuerySite:
         return d["site"]
 
     def fixes(s, owner, site): return [dict(zip(("page", "check", "before", "after", "state", "by", "approved_by", "live_at", "reason"), r)) for r in s.db.execute("select page, part, was, now, state, by_who, approved_by, live_at, reason from qy_fix where owner=? and site=? order by id", (owner, site))]
+
+    def fix_rows(s, owner): return [{"id": f"page {i}", "kind": k, "state": st, "made_at": t, "page": p, "from": a or None, "to": b} for i, k, st, t, p, a, b in s.db.execute("select id, part, state, made, page, was, now from qy_fix where owner=? order by id", (owner,))]
 
     def shown(s, key):
         """What the website's own script puts on its pages: only words a person approved and put live, the newest for each part (42)."""

@@ -70,9 +70,17 @@ class Answers(QueryBase):
         self.assertEqual([(r["word"], r["found"], r["times"]) for r in self.ok("query:searches.read")["records"]], [("rye bread", True, 5), ("gluten free", False, 6)], "4 times is too few to show")
         self.assertEqual(self.ok("query:visits.read", tail="?from=2026-01-01&to=2026-01-31")["records"], [])
 
+    def test_speed_moves_listings_rivals_and_reports(self):
+        site = self.add(); q = self.p.query; F = f"https://{site}/"; go = lambda i, k, **d: self.assertEqual(q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": i, "at": T, "kind": k, "data": {"site": site, **d}}], T)[0]["state"], "accepted", k)
+        go(1, "moved", pairs=[[F + "old", F + "rye"]]); go(2, "listing", address="https://map.example/b"); go(3, "rival", address="https://good.example/"); go(4, "sheet", name="Hill", note="", parts=["visits"], monthly=True); go(5, "fix", page=F, check="title", before="", after="Bread in Kigali")
+        q.db.execute("insert into qy_speed values('m1',?,?,'/','phone','shown',2500,20)", (site, DAY)); one = lambda s: self.ok(f"query:{s}.read")["records"]
+        self.assertEqual([(r["page"], r["visits"], r["shown_within_ms"], r["answered_within_ms"]) for r in one("speed")], [("", 20, 2500, None), ("/", 20, 2500, None)])
+        self.assertEqual([one("moves")[0][k] for k in ("old", "state", "looked_on")], [F + "old", None, None]); self.assertEqual([one("listings")[0][k] for k in ("address", "missing")], ["https://map.example/b", []])
+        self.assertEqual([one("rivals")[0][k] for k in ("rival", "among_most_visited", "visits_low")], ["good.example", None, None]); self.assertEqual([one("reports")[0][k] for k in ("name", "parts", "monthly")], ["Hill", ["visits"], True]); self.assertEqual([one("fixes")[0][k] for k in ("kind", "page", "to")], ["title", F, "Bread in Kigali"])
+
     def test_a_fix_is_shown_and_never_approved_by_an_app(self):
         self.add(); i = self.p.query.draft("m1", "redirect", {"from": "/old", "to": "/rye"}, T)
-        self.assertEqual(self.ok("query:fixes.read")["records"], [{"id": str(i), "kind": "redirect", "state": "draft", "made_at": T, "from": "/old", "to": "/rye"}])
+        self.assertEqual(self.ok("query:fixes.read")["records"], [{"id": str(i), "kind": "redirect", "state": "draft", "made_at": T, "page": None, "from": "/old", "to": "/rye"}])
         self.assertFalse([s for s in QA.MINE["row"]["scopes"] if s.startswith("fixes") and D.is_write(s)])
         for how in ("POST", "PATCH", "DELETE"):
             self.assertGreaterEqual(self.ask("query:fixes.read", how, f"/{i}", {"state": "approved"})[0], 400, how)
@@ -130,12 +138,14 @@ class Fields(QueryBase):
         self.assertEqual(self.ask("query:words.write", "POST", body={"website": site, "word": "Rye Bread"})[0], 200)
         q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": 1, "at": T, "kind": "goal", "data": {"site": site, "kind": "visits", "target": 9, "by_day": "2099-01-01"}}], T)
         q.db.execute("insert into qy_found values('m1',?,?,'title_missing',?,'high',?,?,'open',0,0)", (site, f"https://{site}/", json.dumps({"count": 1}), T, T))
+        q.db.execute("insert into qy_speed values('m1',?,?,'/','phone','shown',2500,20)", (site, DAY))
+        for i, (k, d) in enumerate((("moved", {"pairs": [[f"https://{site}/a", f"https://{site}/b"]]}), ("listing", {"address": "https://map.example/b"}), ("rival", {"address": "https://good.example/"}), ("sheet", {"name": "Hill", "note": "", "parts": ["visits"], "monthly": True}))): self.assertEqual(q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": 2 + i, "at": T, "kind": k, "data": {"site": site, **d}}], T)[0]["state"], "accepted")
         for scope, want in QA.MINE["fields"]["gives"].items():
             r = self.ok(scope)["records"] if not D.is_write(scope) else [q.keep.words("m1")[0]]
             self.assertTrue(r, scope); self.assertEqual(set(r[0]), set(want), scope)
             for k, kind in want.items():
                 v = r[0][k]
-                self.assertTrue(v is None and kind.endswith("?") or type(v) is {"text": str, "yesno": bool}.get(kind.rstrip("?"), int), (scope, k, v))
+                self.assertTrue(v is None and kind.endswith("?") or type(v) is {"text": str, "yesno": bool, "list": list}.get(kind.rstrip("?"), int), (scope, k, v))
         self.assertEqual(F.problems(), [])
 
 

@@ -619,6 +619,16 @@
     "to": "approved",
     "reason": null
    }
+  },
+  {
+   "seq": 56,
+   "at": 1798156800,
+   "kind": "fix_ask",
+   "data": {
+    "site": "ama-cafe.example",
+    "page": "https://ama-cafe.example/rye",
+    "check": "title"
+   }
   }
  ]
 }
