@@ -3,6 +3,8 @@
  *  (ts/src/peoplecrypto.ts); PhPost is the post office a test needs, and the real one (services/people_chats.py) keeps the same rules and sees
  *  just as little: who, to whom and when. The post office can neither add a person to a group nor a device to a person unseen: members count
  *  only when an admin invited them inside the sealed group, devices only when an older device of the same person signed for them. */
+import { tgrCardProblem, tgrKeeps, tgrMay, tgrPayKey, tgrView } from "./peopletogether.js";
+import type { TgrCard, TgrDeed, TgrDo, TgrDoor } from "./peopletogether.js";
 import { PEOPLE_CHATS } from "./peoplechats.generated.js";
 import { pzAnswer, pzB64, pzBundle, pzBytes, pzOpen, pzOpenGroup, pzSafety, pzSeal, pzSealGroup, pzSelf, pzSender, pzShare, pzStart, pzTake } from "./peoplecrypto.js";
 import type { PzBundle, PzGroupSealed, PzSealed, PzSelf, PzSender, PzSession } from "./peoplecrypto.js";
@@ -62,16 +64,16 @@ export class PhPost {
 
 // ---- a person's device ------------------------------------------------------------------------------------------------------------------
 export type PhState = "queued" | "sent" | "accepted" | "confirmed" | "failed";
-export interface PhLine { id: string; by: string; kind: "text" | "joined" | "left" | "removed" | "new_device" | "invited"; text: string; at: number; state: PhState; got: string[]; seen: string[]; gone: number | null; back: boolean }
+export interface PhLine { id: string; by: string; kind: "text" | "card" | "joined" | "left" | "removed" | "new_device" | "invited"; text: string; at: number; state: PhState; got: string[]; seen: string[]; gone: number | null; back: boolean; card?: TgrCard; deeds?: TgrDeed[] }
 export interface PhChat { id: string; kind: "person" | "group"; name: string; state: "asked" | "asks_me" | "invites_me" | "open" | "left"; lines: PhLine[]; days: number; members: { who: string; admin: boolean }[]; invited: Map<string, number>; blocked: boolean; muted: boolean }
-type PhWord = { k: "text"; id: string; text: string; days: number; group?: string } | { k: "got" | "seen"; ids: string[]; group?: string } | { k: "back"; id: string; group?: string } | { k: "yes" } | { k: "days"; days: number; group?: string }
+type PhWord = { k: "text"; id: string; text: string; days: number; group?: string } | { k: "card"; id: string; card: TgrCard; group?: string } | { k: "deed"; card: string; deed: TgrDeed; group?: string } | { k: "got" | "seen"; ids: string[]; group?: string } | { k: "back"; id: string; group?: string } | { k: "yes" } | { k: "days"; days: number; group?: string }
   | { k: "invite"; group: string; name: string; members: { who: string; admin: boolean }[] } | { k: "invited"; group: string; who: string } | { k: "joined"; group: string; share: string } | { k: "share"; group: string; share: string } | { k: "members"; group: string; members: { who: string; admin: boolean }[]; invited: [string, number][] } | { k: "left"; group: string } | { k: "removed"; group: string; who: string } | { k: "own"; to: string; word: PhWord };
 export interface PhNews { chat: string; line: PhLine }
 
 export class PhDevice {
   chats = new Map<string, PhChat>(); online = true; showSeen = true;
   private sessions = new Map<string, PzSession[]>(); private known = new Map<string, Map<string, { ik: string; sign: string }>>(); private mine = new Map<string, PzSender>(); private theirs = new Map<string, PzSender>(); private early: { e: PhEnvelope; tries: number }[] = [];
-  private queue: { chat: string; id: string }[] = []; private turn: Promise<unknown> = Promise.resolve(); private c = 0;
+  private queue: { chat: string; id: string; deed?: TgrDeed }[] = []; private loose = new Map<string, TgrDeed[]>(); private turn: Promise<unknown> = Promise.resolve(); private c = 0;
   private constructor(readonly user: string, readonly id: string, private self: PzSelf, private post: PhPost, private now: () => number) {}
   /** The first device of a person, or another one that an older device signs for. */
   static async open(user: string, id: string, post: PhPost, now: () => number, older: PhDevice | null = null): Promise<PhDevice | null> {
@@ -116,15 +118,41 @@ export class PhDevice {
   private async writeGroup(c: PhChat, t: string): Promise<PhRes> { return t.length > PHR.messages.text_chars ? { ok: false, why: "long" } : this.go(c, this.line(c, this.user, "text", t, undefined, undefined, "queued")); }
   private async go(c: PhChat, l: PhLine): Promise<PhRes> {
     if (!this.online) { this.queue.push({ chat: c.id, id: l.id }); return { ok: true, id: l.id }; }
-    const w: PhWord = { k: "text", id: l.id, text: l.text, days: c.days, ...(c.kind === "group" ? { group: c.id } : {}) }, r = c.kind === "group" ? await this.toGroup(c, w) : await this.say(c.id, w); l.state = r.ok ? "sent" : "failed";
+    const g = c.kind === "group" ? { group: c.id } : {}, w: PhWord = l.card ? { k: "card", id: l.id, card: l.card, ...g } : { k: "text", id: l.id, text: l.text, days: c.days, ...g }, r = c.kind === "group" ? await this.toGroup(c, w) : await this.say(c.id, w); l.state = r.ok ? "sent" : "failed";
     if (!r.ok && c.state === "asked" && c.lines.length === 1) this.chats.delete(c.id); return { ...r, id: l.id };
   }
   /** Back on the internet: everything written meanwhile goes, in its order, each once. */
-  back(): Promise<number> { return this.alone(async () => { this.online = true; const q = this.queue; this.queue = []; let n = 0; for (const x of q) { const c = this.chats.get(x.chat), l = c?.lines.find((y) => y.id === x.id); if (c && l && !l.back && l.state === "queued" && (await this.go(c, l)).ok) n += 1; } return n; }); }
+  back(): Promise<number> { return this.alone(async () => { this.online = true; const q = this.queue; this.queue = []; let n = 0; for (const x of q) { const c = this.chats.get(x.chat), l = c?.lines.find((y) => y.id === x.id); if (c && l && x.deed) { if ((await this.pass(c, l.id, x.deed)).ok) n += 1; } else if (c && l && !l.back && l.state === "queued" && (await this.go(c, l)).ok) n += 1; } return n; }); }
   /** The answer to a request. A no is never told to the other side. */
   answer(from: string, yes: boolean): Promise<PhRes> { return this.alone(async () => { const c = this.chats.get(from); if (c?.state !== "asks_me") return { ok: false, why: "nothing" }; const r = this.post.answer(this.user, from, yes, this.now()); if (!yes) this.chats.delete(from); else if (r.ok) { c.state = "open"; await this.say(from, { k: "yes" }); await this.receipts(c, "got", c.lines.map((l) => l.id)); } return r; }); }
+  // ---- doing things together (ts/src/peopletogether.ts) ---------------------------------------------------------------------------------
+  private everyone = (c: PhChat): string[] => (c.kind === "group" ? c.members.map((m) => m.who) : [this.user, c.id]);
+  /** Puts a card in an open chat, sealed like a message. What moves money or orders never waits offline. */
+  put(chat: string, x: Omit<TgrCard, "id" | "by">): Promise<PhRes> { return this.alone(async () => {
+    const c = this.chats.get(chat); if (!c || c.state !== "open" || c.blocked) return { ok: false, why: "chat" }; if (!this.online && (PHR.doing.online_only as readonly string[]).includes(x.kind)) return { ok: false, why: "offline" };
+    const id = this.fresh(), card: TgrCard = { ...x, what: x.what.trim(), id, by: this.user }, bad = tgrCardProblem(card, this.everyone(c)); if (bad) return { ok: false, why: bad };
+    const l = this.line(c, this.user, "card", card.what, id, undefined, "queued"); l.card = card; l.deeds = []; l.gone = null; return this.go(c, l);
+  }); }
+  /** Does something on a card; the card's own rules say who may do what. */
+  doOn(chat: string, card: string, d: TgrDo, door: TgrDoor): Promise<PhRes> { return this.alone(async () => {
+    const c = this.chats.get(chat), l = c?.lines.find((x) => x.id === card); if (!c || c.state !== "open" || c.blocked || !l?.card) return { ok: false, why: "chat" }; const all = this.everyone(c), bad = tgrMay(tgrView(l.card, l.deeds!, all, door), this.user, d, all); if (bad) return { ok: false, why: bad };
+    if (!this.online && (d.do === "paid" || d.do === "ordered" || d.do === "booked")) return { ok: false, why: "offline" };
+    const deed = { ...d, id: this.fresh(), who: this.user, n: 1 + Math.max(0, ...l.deeds!.filter((x) => x.who === this.user).map((x) => x.n)) } as TgrDeed; l.deeds!.push(deed); if (!this.online) { this.queue.push({ chat, id: card, deed }); return { ok: true, id: deed.id }; } return { ...(await this.pass(c, card, deed)), id: deed.id };
+  }); }
+  /** Pays this person's part of a split through the payment partner: one key for one part, so pressing twice is one payment. */
+  async payPart(chat: string, card: string, door: TgrDoor): Promise<PhRes> {
+    const c = this.chats.get(chat), l = c?.lines.find((x) => x.id === card); if (!c || !l?.card || l.card.kind !== "split") return { ok: false, why: "chat" }; if (!this.online) return { ok: false, why: "offline" };
+    const p = tgrView(l.card, l.deeds!, this.everyone(c), door).parts.find((x) => x.who === this.user); if (!p || p.owes - p.waiting <= 0 || l.card.by === this.user) return { ok: false, why: "nothing" };
+    const r = await door.pay({ key: tgrPayKey(card, this.user, p.paid + p.waiting, p.owes - p.waiting), card, from: this.user, to: l.card.by, minor: p.owes - p.waiting, currency: l.card.currency! }); if (!r.ok || !r.ref) return { ok: false, why: r.why ?? "refused" };
+    return l.deeds!.some((d) => d.do === "paid" && d.ref === r.ref) ? { ok: true } : this.doOn(chat, card, { do: "paid", ref: r.ref }, door);
+  }
+  private pass(c: PhChat, card: string, deed: TgrDeed): Promise<PhRes> { const w: PhWord = { k: "deed", card, deed, ...(c.kind === "group" ? { group: c.id } : {}) }; return c.kind === "group" ? this.toGroup(c, w) : this.say(c.id, w); }
+  private took(c: PhChat, by: string, id: string, card: TgrCard, at: number, state: PhState): PhLine | null {
+    if (c.lines.some((l) => l.id === id) || card?.id !== id || card.by !== by || tgrCardProblem(card, [...this.everyone(c), ...Object.keys(card.shares ?? {}).filter((w) => this.post.exists(w))])) return null; const l = this.line(c, by, "card", card.what, id, at, state); l.gone = null; l.card = card; l.deeds = (this.loose.get(id) ?? []).filter((d) => tgrKeeps(card, d)); this.loose.delete(id); return l;
+  }
+  private did(c: PhChat, by: string, card: string, d: TgrDeed): void { if (d?.who !== by) return; const l = c.lines.find((x) => x.id === card); if (!l) { const w = this.loose.get(card) ?? []; if (w.length < 200 && this.loose.size < 200) this.loose.set(card, [...w, d]); return; } if (l.card && tgrKeeps(l.card, d) && !l.deeds!.some((x) => x.id === d.id)) l.deeds!.push(d); }
   private async receipts(c: PhChat, k: "got" | "seen", ids: string[]): Promise<void> { if (!ids.length) return; if (c.kind === "person") await this.say(c.id, { k, ids }, null, false); else for (const by of new Set(c.lines.filter((l) => ids.includes(l.id)).map((l) => l.by))) if (by !== this.user) await this.say(by, { k, ids: ids.filter((i) => c.lines.find((l) => l.id === i)?.by === by), group: c.id }, c.id, false); }
-  read(chat: string): Promise<number> { return this.alone(async () => { const c = this.chats.get(chat); if (!c || c.state !== "open") return 0; const l = c.lines.filter((x) => x.by !== this.user && x.kind === "text" && !x.seen.includes(this.user)); for (const x of l) x.seen.push(this.user); if (this.showSeen && l.length) await this.receipts(c, "seen", l.map((x) => x.id)); return l.length; }); }
+  read(chat: string): Promise<number> { return this.alone(async () => { const c = this.chats.get(chat); if (!c || c.state !== "open") return 0; const l = c.lines.filter((x) => x.by !== this.user && (x.kind === "text" || x.kind === "card") && !x.seen.includes(this.user)); for (const x of l) x.seen.push(this.user); if (this.showSeen && l.length) await this.receipts(c, "seen", l.map((x) => x.id)); return l.length; }); }
   /** Takes an own message back on every device, for a short time; the other side sees that one was taken back. */
   takeBack(chat: string, id: string): Promise<PhRes> { return this.alone(async () => { const c = this.chats.get(chat), l = c?.lines.find((x) => x.id === id); if (!c || !l || l.by !== this.user || l.kind !== "text" || l.back) return { ok: false, why: "message" }; if (this.now() - l.at > PHR.messages.take_back_minutes) return { ok: false, why: "late" }; const was = l.state; l.back = true; l.text = ""; const w: PhWord = { k: "back", id, ...(c.kind === "group" ? { group: chat } : {}) }; return was === "queued" ? { ok: true } : c.kind === "group" ? this.toGroup(c, w) : this.say(chat, w); }); }
   /** How long new messages of a chat stay, on every device of everyone in it; 0 keeps them. */
@@ -175,10 +203,12 @@ export class PhDevice {
   }
   private async word(e: PhEnvelope, w: PhWord, news: PhNews[], got: Map<string, string[]>, via: string | null): Promise<"" | "key"> {
     const from = e.from, group = "group" in w ? w.group : undefined, c = this.chats.get(group ?? from), member = !!group && !!c?.members.some((m) => m.who === from);
-    if ((w.k === "text" || w.k === "back" || w.k === "days" || w.k === "invited") && (group ?? null) !== via) return "";   // what belongs to a group comes sealed to the group, and nothing else does
+    if ((w.k === "text" || w.k === "back" || w.k === "days" || w.k === "invited" || w.k === "card" || w.k === "deed") && (group ?? null) !== via) return "";   // what belongs to a group comes sealed to the group, and nothing else does
     if (from === this.user && w.k !== "share" && w.k !== "joined") return via && c ? this.own(via, w, e.at) : "";
     switch (w.k) {
       case "text": { if (c?.blocked) return ""; if (group && !member) return ""; const chat = c ?? this.chat(from, "person", from, "asks_me"); if (chat.lines.some((l) => l.id === w.id) || (!group && chat.state === "asks_me" && chat.lines.length >= PHR.reach.messages_before_yes)) return ""; if (chat.state === "asked") chat.state = "open"; const l = this.line(chat, from, "text", String(w.text).slice(0, PHR.messages.text_chars), w.id, e.at); if (w.days) l.gone = e.at + w.days * PH_DAY; const hidden = !!group && this.chats.get(from)?.blocked; if (hidden) { chat.lines.pop(); return ""; } news.push({ chat: chat.id, line: l }); (got.get(chat.id) ?? got.set(chat.id, []).get(chat.id)!).push(l.id); return ""; }
+      case "card": { if (!c || c.state !== "open" || c.blocked || (group && (!member || this.chats.get(from)?.blocked))) return ""; const l = this.took(c, from, w.id, w.card, e.at, "accepted"); if (l) { news.push({ chat: c.id, line: l }); (got.get(c.id) ?? got.set(c.id, []).get(c.id)!).push(l.id); } return ""; }
+      case "deed": if (c && !c.blocked && (!group || member)) this.did(c, from, w.card, w.deed); return "";
       case "yes": if (c?.state === "asked") c.state = "open"; return "";
       case "got": case "seen": if (c && (!group || member)) for (const l of c.lines) if (l.by === this.user && w.ids.includes(l.id)) { const list = w.k === "got" ? l.got : l.seen; if (!list.includes(from)) list.push(from); if (!l.got.includes(from)) l.got.push(from); const others = c.kind === "group" ? c.members.filter((m) => m.who !== this.user) : [{ who: c.id }]; if (l.state !== "failed") l.state = others.every((m) => l.seen.includes(m.who)) ? "confirmed" : others.every((m) => l.got.includes(m.who)) ? "accepted" : l.state; } return "";
       case "back": { const l = c?.lines.find((x) => x.id === w.id && x.by === from && x.kind === "text"); if (l && e.at - l.at <= PHR.messages.take_back_minutes) { l.back = true; l.text = ""; } return ""; }
@@ -198,6 +228,7 @@ export class PhDevice {
     const c = this.chats.get(to);
     if (w.k === "invite" && w.members.length === 1 && w.members[0]!.who === this.user) { const g = this.chat(w.group, "group", w.name, "open"); g.members = w.members; return ""; }
     if (w.k === "text") { const chat = c ?? this.chat(to, "person", to, "asked"); if (!chat.lines.some((l) => l.id === w.id)) { const l = this.line(chat, this.user, "text", w.text, w.id, at, "sent"); if (w.days) l.gone = at + w.days * PH_DAY; } }
+    else if (w.k === "card") { if (c) this.took(c, this.user, w.id, w.card, at, "sent"); } else if (w.k === "deed") { if (c) this.did(c, this.user, w.card, w.deed); }
     else if (w.k === "yes") { if (c) c.state = "open"; } else if (w.k === "back") { const l = c?.lines.find((x) => x.id === w.id && x.by === this.user); if (l) { l.back = true; l.text = ""; } }
     else if (w.k === "days") { if (c) c.days = w.days; } else if (w.k === "invited") c?.invited.set(w.who, at); else if (w.k === "left") { if (c) this.gone(c, this.user, "left"); } else if (w.k === "removed") { if (c) this.gone(c, w.who, "removed"); }
     return "";
