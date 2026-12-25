@@ -2327,7 +2327,7 @@
      "leader": "Check-in, SOS and emergency call buttons",
      "lynkomni": "A trip plan the cloud watches tells trusted contacts when nobody checks in, even with a dead phone",
      "built": true,
-     "where": "identity/arrive_safe.py"
+     "where": "identity/arrive_safe.py; for people sent out to work, alone or in a team, ts/src/outteams.ts (ts/test/outteams.test.ts)"
     },
     {
      "id": "one_incident",
