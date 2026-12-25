@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "deeb8b5b8e35e80fe6d4f3e5565e94689d47b880ce36d4684b8033ab74116435",
+ "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
  "texts": {
   "active_sessions": "فعال سیشن",
   "add_passkey": "پاس کی شامل کریں",
@@ -192,6 +192,7 @@
   "page_billing": "سبسکرپشن اور بلنگ",
   "page_businesses": "کاروبار اور تنظیمیں",
   "page_buyers": "کمپنیاں جنہیں آپ سامان دیتے ہیں",
+  "page_cards": "کارڈز",
   "page_checks": "میری جانچیں",
   "page_collect": "وصولی کوڈ",
   "page_invoices": "آپ کے سپلائرز سے",

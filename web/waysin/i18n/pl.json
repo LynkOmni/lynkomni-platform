@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "0c5ae09738739425720069785984548b3aba78c209e2a28d75b95bf98e5a65bc",
+ "source_sha256": "9259b70a889596a3ceb78adb3831b9ec6836e1d239b00d97e5487dc74e7f7c42",
  "texts": {
   "wy_activity_title": "Aktywność zabezpieczeń",
   "wy_add_contact": "Dodaj osobę",
@@ -256,6 +256,7 @@
   "wy_su_act_anti_phishing_word_change": "zmienić słowo chroniące przed phishingiem",
   "wy_su_act_assist_sensitive_action": "pozwolić LynkAssist to zrobić",
   "wy_su_act_card_details": "zobaczyć dane swojej karty",
+  "wy_su_act_card_rules_loosen": "pozwolić swojej karcie na więcej",
   "wy_su_act_close_account": "zamknąć konto",
   "wy_su_act_contact_change": "zmienić e-mail lub numer telefonu",
   "wy_su_act_country_lock_change": "zmienić blokadę krajów",

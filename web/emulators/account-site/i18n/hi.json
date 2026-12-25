@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "deeb8b5b8e35e80fe6d4f3e5565e94689d47b880ce36d4684b8033ab74116435",
+ "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
  "texts": {
   "active_sessions": "सक्रिय सत्र",
   "add_passkey": "पासकी जोड़ें",
@@ -192,6 +192,7 @@
   "page_billing": "सदस्यताएँ और बिलिंग",
   "page_businesses": "व्यवसाय और संगठन",
   "page_buyers": "कंपनियाँ जिन्हें आप माल देते हैं",
+  "page_cards": "कार्ड",
   "page_checks": "मेरी जाँचें",
   "page_collect": "पिकअप कोड",
   "page_invoices": "आपके आपूर्तिकर्ताओं से",

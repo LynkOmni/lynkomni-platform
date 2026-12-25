@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "deeb8b5b8e35e80fe6d4f3e5565e94689d47b880ce36d4684b8033ab74116435",
+ "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
  "texts": {
   "active_sessions": "Aktive Sitzungen",
   "add_passkey": "Passkey hinzufügen",
@@ -192,6 +192,7 @@
   "page_billing": "Abonnements und Abrechnung",
   "page_businesses": "Unternehmen und Organisationen",
   "page_buyers": "Unternehmen, die Sie beliefern",
+  "page_cards": "Karten",
   "page_checks": "Meine Prüfungen",
   "page_collect": "Collect Pass",
   "page_invoices": "Von Ihren Lieferanten",

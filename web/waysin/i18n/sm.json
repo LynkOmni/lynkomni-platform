@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "0c5ae09738739425720069785984548b3aba78c209e2a28d75b95bf98e5a65bc",
+ "source_sha256": "9259b70a889596a3ceb78adb3831b9ec6836e1d239b00d97e5487dc74e7f7c42",
  "texts": {
   "wy_activity_title": "Gaoioiga saogalemu",
   "wy_add_contact": "Faʻaopoopo se tagata",
@@ -256,6 +256,7 @@
   "wy_su_act_anti_phishing_word_change": "sui lau upu tetee i le faʻaʻoleʻole",
   "wy_su_act_assist_sensitive_action": "tuʻu LynkAssist e fai lenei mea",
   "wy_su_act_card_details": "vaʻai i faʻamatalaga o lau kata",
+  "wy_su_act_card_rules_loosen": "faʻatagaina nisi mea i lau kata",
   "wy_su_act_close_account": "tapuni lau faʻamatalaga",
   "wy_su_act_contact_change": "sui lau imeli poʻo le numera telefoni",
   "wy_su_act_country_lock_change": "sui lau loka atunuʻu",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "deeb8b5b8e35e80fe6d4f3e5565e94689d47b880ce36d4684b8033ab74116435",
+ "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
  "texts": {
   "active_sessions": "فعال ناستې",
   "add_passkey": "پاس کیلي ور زیاته کړئ",
@@ -192,6 +192,7 @@
   "page_billing": "ګډونونه او بلونه",
   "page_businesses": "سوداګرۍ او سازمانونه",
   "page_buyers": "هغه شرکتونه چې تاسو ورته توکي ورکوئ",
+  "page_cards": "کارتونه",
   "page_checks": "زما پلټنې",
   "page_collect": "د اخیستلو کوډ",
   "page_invoices": "ستاسو له عرضه کوونکو",

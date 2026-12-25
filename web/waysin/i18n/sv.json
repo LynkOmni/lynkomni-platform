@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "0c5ae09738739425720069785984548b3aba78c209e2a28d75b95bf98e5a65bc",
+ "source_sha256": "9259b70a889596a3ceb78adb3831b9ec6836e1d239b00d97e5487dc74e7f7c42",
  "texts": {
   "wy_activity_title": "Säkerhetsaktivitet",
   "wy_add_contact": "Lägg till en person",
@@ -256,6 +256,7 @@
   "wy_su_act_anti_phishing_word_change": "ändra ditt antinätfiskeord",
   "wy_su_act_assist_sensitive_action": "låta LynkAssist göra det här",
   "wy_su_act_card_details": "se dina kortuppgifter",
+  "wy_su_act_card_rules_loosen": "tillåta mer för ditt kort",
   "wy_su_act_close_account": "stänga ditt konto",
   "wy_su_act_contact_change": "ändra din e-postadress eller ditt telefonnummer",
   "wy_su_act_country_lock_change": "ändra ditt landslås",

@@ -22,5 +22,5 @@ test("my cards: subscriptions, a trip and a dispute", () => {
   const { m } = page(); m.act("kd:stop:0"); assert.match(m.html(), /kd_stop_done/); assert.match(m.html(), /kd:allow:0/); m.act("kd:trip"); assert.match(m.html(), /kd_why_countries/);
   assert.ok(m.input("kd:country", "KE")); m.input("kd:from", "2027-01-20"); m.input("kd:to", "2027-01-31"); m.act("kd:trip"); assert.match(m.html(), /\[confirmed\]/); m.act("kd:endtrip:n1"); assert.equal(m.cards[0]!.trips.length, 0);
   assert.doesNotMatch(m.html(), /kd:wrong:p4/); m.act("kd:wrong:p2"); m.act("kd:send"); assert.match(m.html(), /kd_why_reason/); m.input("kd:reason", "not_me"); assert.match(m.html(), /kd_not_me/); m.act("kd:send"); assert.match(m.html(), /\[accepted\]/); assert.doesNotMatch(m.html(), /kd:wrong:p2/);
-  const off = page(false).m; off.act("kd:stop:0"); assert.match(off.html(), /kd_why_offline/); assert.equal(off.cards[0]!.regular[0]!.stopped, false);
+  const off = page(false).m; off.act("kd:stop:0"); assert.match(off.html(), /rw_why_offline/); assert.equal(off.cards[0]!.regular[0]!.stopped, false);
 });

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "deeb8b5b8e35e80fe6d4f3e5565e94689d47b880ce36d4684b8033ab74116435",
+ "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
  "texts": {
   "active_sessions": "الجلسات النشطة",
   "add_passkey": "إضافة مفتاح مرور",
@@ -192,6 +192,7 @@
   "page_billing": "الاشتراكات والفوترة",
   "page_businesses": "الأعمال والمؤسسات",
   "page_buyers": "الشركات التي تورّد لها",
+  "page_cards": "البطاقات",
   "page_checks": "عمليات التحقق",
   "page_collect": "رمز الاستلام",
   "page_invoices": "من مورّديك",

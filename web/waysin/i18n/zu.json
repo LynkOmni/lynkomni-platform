@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "0c5ae09738739425720069785984548b3aba78c209e2a28d75b95bf98e5a65bc",
+ "source_sha256": "9259b70a889596a3ceb78adb3831b9ec6836e1d239b00d97e5487dc74e7f7c42",
  "texts": {
   "wy_activity_title": "Okwenzeka kwezokuphepha",
   "wy_add_contact": "Engeza umuntu",
@@ -256,6 +256,7 @@
   "wy_su_act_anti_phishing_word_change": "ushintshe igama lakho lokuvimba ukukhwabanisa",
   "wy_su_act_assist_sensitive_action": "uvumele i-LynkAssist yenze lokhu",
   "wy_su_act_card_details": "ubone imininingwane yekhadi lakho",
+  "wy_su_act_card_rules_loosen": "uvumele ikhadi lakho okwengeziwe",
   "wy_su_act_close_account": "uvale i-akhawunti yakho",
   "wy_su_act_contact_change": "ushintshe i-imeyili noma inombolo yocingo",
   "wy_su_act_country_lock_change": "ushintshe ukukhiya kwezwe",

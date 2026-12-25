@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "0c5ae09738739425720069785984548b3aba78c209e2a28d75b95bf98e5a65bc",
+ "source_sha256": "9259b70a889596a3ceb78adb3831b9ec6836e1d239b00d97e5487dc74e7f7c42",
  "texts": {
   "wy_activity_title": "Bezbednosna aktivnost",
   "wy_add_contact": "Dodaj osobu",
@@ -256,6 +256,7 @@
   "wy_su_act_anti_phishing_word_change": "promeniti reč protiv krađe identiteta",
   "wy_su_act_assist_sensitive_action": "pustiti LynkAssist da to uradi",
   "wy_su_act_card_details": "videti podatke svoje kartice",
+  "wy_su_act_card_rules_loosen": "dozvoliti više svojoj kartici",
   "wy_su_act_close_account": "zatvoriti nalog",
   "wy_su_act_contact_change": "promeniti imejl ili broj telefona",
   "wy_su_act_country_lock_change": "promeniti zaključavanje na zemlje",

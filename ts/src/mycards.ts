@@ -7,7 +7,7 @@ import { CARD_SIDE } from "./cardside.generated.js";
 import { KD_OPEN, kdLooser, kdMayDispute, kdTripProblem } from "./cardside.js";
 import type { KdRules, KdWay } from "./cardside.js";
 import { noticeHtml } from "./errorbox.js";
-import { rwDay, rwEsc } from "./myrewards.js";
+import { rwDay, rwEsc, rwLang } from "./myrewards.js";
 import type { RwLook } from "./myrewards.js";
 import type { UserState } from "./pos.js";
 
@@ -27,11 +27,12 @@ export class MyCards {
   constructor(private readonly c: KdLook, public cards: KdCard[], private readonly plan: (name: string, last4: string) => string) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private say = (s: string): string => (/^kd_s_\w+$/.test(s) ? this.t(s) : s);
+  private span(a: string, b: string): string { const at = (d: string): Date => new Date(`${d}T12:00:00Z`); return new Intl.DateTimeFormat(rwLang(this.c.lang()), { dateStyle: "medium", timeZone: "UTC" }).formatRange(at(a), at(b)); }
   private day = (d: string): string => rwDay(this.c.lang(), d);
   private btn(act: string, word: string, cls = "secondary", name = ""): string { return `<button type="button" class="${cls}" data-act="${rwEsc(this.c.prefix + act)}"${name ? ` aria-label="${rwEsc(`${this.t(word)}: ${name}`)}"` : ""}><span>${rwEsc(this.t(word))}</span></button>`; }
-  private bad(at: string, why: string): void { this.note = { at, ok: false, text: this.t(`kd_why_${why}`), how: this.t(`kd_fix_${why}`) }; }
+  private bad(at: string, why: string): void { this.note = { at, ok: false, text: this.t(why === "offline" ? "rw_why_offline" : `kd_why_${why}`), how: this.t(why === "offline" ? "fd_go_online" : `kd_fix_${why}`) }; }
   private told(at: string): string { const n = this.note; return !n || n.at !== at ? "" : n.ok ? noticeHtml(this.t, { level: "success", text: n.text }) : noticeHtml(this.t, { level: "error", text: n.text, how: n.how ?? "" }); }
-  private field(key: string, word: string, type: string, more: string): string { const id = `kd-${key}`; return `<label class="field" for="${id}"><span>${rwEsc(this.t(word))}</span><input id="${id}" type="${type}" autocomplete="off" data-in="${rwEsc(this.c.prefix + key)}" value="${rwEsc(this.f[key] ?? "")}" ${more}></label>`; }
+  private field(key: string, word: string, type: string, eg: string, more: string): string { const id = `kd-${key}`; return `<label class="field" for="${id}"><span>${rwEsc(this.t(word))}</span><input id="${id}" type="${type}" autocomplete="off" data-in="${rwEsc(this.c.prefix + key)}" value="${rwEsc(this.f[key] ?? "")}" placeholder="${rwEsc(eg)}" ${more}></label>`; }
   private select(key: string, word: string, first: string, opts: readonly [string, string][], own: string): string { const id = `kd-${key}`, v = this.f[key] ?? ""; return `<label class="field" for="${id}"><span>${rwEsc(this.t(word))}</span><select id="${id}" data-in="${rwEsc(this.c.prefix + key)}" ${own}><option value="">${rwEsc(this.t(first))}</option>${opts.map(([k, x]) => `<option value="${rwEsc(k)}"${k === v ? " selected" : ""}>${rwEsc(x)}</option>`).join("")}</select></label>`; }
   private plain(minor: number | null): string { return minor === null ? "" : (minor / 10 ** this.c.dec()).toFixed(this.c.dec()); }
   private rules(x: KdCard): KdRules { return (this.draft[x.id] ??= { ...x.rules }); }
@@ -49,13 +50,13 @@ export class MyCards {
     const r = this.rules(x), eg = this.c.dec() ? "50.00" : "50000";
     const box = (w: KdWay): string => `<label class="kd-switch"><input type="checkbox" data-act="${rwEsc(`${this.c.prefix}way:${w}`)}"${r[w] ? " checked" : ""}><span>${rwEsc(this.t(`kd_way_${w}`))}</span></label>`;
     if (this.f["each"] === undefined) { this.f["each"] = this.plain(r.each); this.f["month"] = this.plain(r.month); }
-    return `<section class="card rw-card"><h3>${rwEsc(this.t("kd_rules"))}</h3>${this.told("rules")}<fieldset class="kd-ways"><legend>${rwEsc(this.t("kd_where"))}</legend>${CARD_SIDE.ways.map(box).join("")}</fieldset><div class="rw-two">${this.field("each", "kd_f_each", "text", `inputmode="decimal" placeholder="${eg}"`)}${this.field("month", "kd_f_month", "text", `inputmode="decimal" placeholder="${eg}"`)}</div><p class="note">${rwEsc(this.t("kd_rules_why"))}</p><div class="actions">${this.btn("save", "kd_save", "primary")}</div></section>`;
+    return `<section class="card rw-card"><h3>${rwEsc(this.t("kd_rules"))}</h3>${this.told("rules")}<fieldset class="kd-ways"><legend>${rwEsc(this.t("kd_where"))}</legend>${CARD_SIDE.ways.map(box).join("")}</fieldset><div class="rw-two">${this.field("each", "kd_f_each", "text", eg, 'inputmode="decimal"')}${this.field("month", "kd_f_month", "text", eg, 'inputmode="decimal"')}</div><p class="note">${rwEsc(this.t("kd_rules_why"))}</p><div class="actions">${this.btn("save", "kd_save", "primary")}</div></section>`;
   }
   private tripHtml(x: KdCard): string {
-    const rows = x.trips.map((r) => { const where = r.countries.map((c) => this.c.country(c)).join(", "); return `<li><strong>${rwEsc(where)}</strong><span class="note">${rwEsc(this.t("kd_trip_days", { from: this.day(r.start), to: this.day(r.end) }))}</span>${this.c.chip(r.state)}${this.btn(`endtrip:${r.id}`, "kd_trip_end", "secondary", where)}</li>`; }).join("");
+    const rows = x.trips.map((r) => { const where = r.countries.map((c) => this.c.country(c)).join(", "); return `<li><strong>${rwEsc(where)}</strong><span class="note">${rwEsc(this.span(r.start, r.end))}</span>${this.c.chip(r.state)}${this.btn(`endtrip:${r.id}`, "kd_trip_end", "secondary", where)}</li>`; }).join("");
     const chosen = this.picked.map((c) => `<button type="button" class="secondary kd-chosen" data-act="${rwEsc(`${this.c.prefix}unpick:${c}`)}" aria-label="${rwEsc(`${this.t("wl_remove")}: ${this.c.country(c)}`)}"><span>${rwEsc(this.c.country(c))}</span><span aria-hidden="true">×</span></button>`).join("");
     const left = this.c.countries().filter((c) => !this.picked.includes(c)).map((c): [string, string] => [c, this.c.country(c)]);
-    return `<section class="card rw-card"><h3>${rwEsc(this.t("kd_trip"))}</h3><p>${rwEsc(this.t("kd_trip_why"))}</p>${this.told("trip")}${rows ? `<ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${rows}</ul>` : ""}${this.select("country", "kd_f_country", "kd_choose_country", left, "")}${chosen ? `<div class="wl-shelf">${chosen}</div>` : ""}<div class="rw-two">${this.field("from", "kd_f_from", "date", `min="${this.c.today()}"`)}${this.field("to", "kd_f_to", "date", `min="${this.c.today()}"`)}</div><div class="actions">${this.btn("trip", "kd_trip_tell", "primary")}</div></section>`;
+    return `<section class="card rw-card"><h3>${rwEsc(this.t("kd_trip"))}</h3><p>${rwEsc(this.t("kd_trip_why"))}</p>${this.told("trip")}${rows ? `<ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${rows}</ul>` : ""}${this.select("country", "kd_f_country", "kd_choose_country", left, "")}${chosen ? `<div class="wl-shelf">${chosen}</div>` : ""}<div class="rw-two">${this.field("from", "kd_f_from", "date", this.c.today(), `min="${this.c.today()}"`)}${this.field("to", "kd_f_to", "date", this.c.today(), `min="${this.c.today()}"`)}</div><div class="actions">${this.btn("trip", "kd_trip_tell", "primary")}</div></section>`;
   }
   private payHtml(x: KdCard): string {
     const D = CARD_SIDE.dispute, rows = [...x.pays].sort((a, b) => (a.day < b.day ? 1 : -1)).map((p) => { const shop = this.say(p.shop);

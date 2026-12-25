@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "0c5ae09738739425720069785984548b3aba78c209e2a28d75b95bf98e5a65bc",
+ "source_sha256": "9259b70a889596a3ceb78adb3831b9ec6836e1d239b00d97e5487dc74e7f7c42",
  "texts": {
   "wy_activity_title": "نشاط الأمان",
   "wy_add_contact": "إضافة شخص",
@@ -256,6 +256,7 @@
   "wy_su_act_anti_phishing_word_change": "تغيّر كلمة مكافحة التصيد",
   "wy_su_act_assist_sensitive_action": "تدع LynkAssist يقوم بذلك",
   "wy_su_act_card_details": "ترى تفاصيل بطاقتك",
+  "wy_su_act_card_rules_loosen": "تسمح لبطاقتك بالمزيد",
   "wy_su_act_close_account": "تغلق حسابك",
   "wy_su_act_contact_change": "تغيّر بريدك الإلكتروني أو رقم هاتفك",
   "wy_su_act_country_lock_change": "تغيّر قفل الدولة",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "deeb8b5b8e35e80fe6d4f3e5565e94689d47b880ce36d4684b8033ab74116435",
+ "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
  "texts": {
   "active_sessions": "Àwọn ìgbà tó ń ṣiṣẹ́",
   "add_passkey": "Ṣàfikún kọ́kọ́rọ́ ìwọlé",
@@ -192,6 +192,7 @@
   "page_billing": "Ìforúkọsílẹ̀ àti ìsanwó",
   "page_businesses": "Iṣẹ́ òwò àti àjọ",
   "page_buyers": "Àwọn ilé-iṣẹ́ tí o ń pèsè ọjà fún",
+  "page_cards": "Àwọn káàdì",
   "page_checks": "Àwọn àyẹ̀wò mi",
   "page_collect": "Collect Pass",
   "page_invoices": "Láti ọ̀dọ̀ àwọn olùpèsè rẹ",

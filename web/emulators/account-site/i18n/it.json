@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "deeb8b5b8e35e80fe6d4f3e5565e94689d47b880ce36d4684b8033ab74116435",
+ "source_sha256": "7eb7488f1ee053df92958622141136119c378b9ee0111b10d96dc7c5aafc3b28",
  "texts": {
   "active_sessions": "Sessioni attive",
   "add_passkey": "Aggiungi una passkey",
@@ -192,6 +192,7 @@
   "page_billing": "Abbonamenti e fatturazione",
   "page_businesses": "Attività e organizzazioni",
   "page_buyers": "Aziende che rifornisci",
+  "page_cards": "Carte",
   "page_checks": "Le mie verifiche",
   "page_collect": "Collect Pass",
   "page_invoices": "Dai tuoi fornitori",

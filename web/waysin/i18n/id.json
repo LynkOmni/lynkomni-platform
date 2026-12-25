@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "0c5ae09738739425720069785984548b3aba78c209e2a28d75b95bf98e5a65bc",
+ "source_sha256": "9259b70a889596a3ceb78adb3831b9ec6836e1d239b00d97e5487dc74e7f7c42",
  "texts": {
   "wy_activity_title": "Aktivitas keamanan",
   "wy_add_contact": "Tambahkan orang",
@@ -256,6 +256,7 @@
   "wy_su_act_anti_phishing_word_change": "mengubah kata anti-phishing",
   "wy_su_act_assist_sensitive_action": "membiarkan LynkAssist melakukannya",
   "wy_su_act_card_details": "melihat detail kartu Anda",
+  "wy_su_act_card_rules_loosen": "mengizinkan lebih banyak untuk kartu Anda",
   "wy_su_act_close_account": "menutup akun Anda",
   "wy_su_act_contact_change": "mengubah email atau nomor telepon",
   "wy_su_act_country_lock_change": "mengubah kunci negara",
