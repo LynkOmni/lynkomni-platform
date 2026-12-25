@@ -6,6 +6,7 @@
 import { mask } from "./chat.js";
 import { CHAT } from "./chat.generated.js";
 import { noticeHtml } from "./errorbox.js";
+import { mpRead } from "./mapgeo.js";
 import { MY_DATA } from "./mydata.generated.js";
 import { TD_LABELS, tdAddressProblem, type TdAddress } from "./takedata.js";
 
@@ -41,7 +42,6 @@ export const adLine = (a: AdAddress): string => [a.text || a.look_for || a.note 
 
 export interface AdLook {
   t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; prefix: string; online: () => boolean; draw: () => void;
-  /** Reads a place code or coordinates (ts/src/mapgeo.ts mpRead). */ read: (text: string) => AdPin | null;
   /** Where the person is now, through the one gate; the reason in words when it cannot be said. */ here: () => Promise<{ pin: AdPin } | { why: string }>;
 }
 const adEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -93,7 +93,7 @@ export class MyAddresses {
     return true;
   }
   private save(f: AdAddress & AdDetails): void {
-    const typed = f.pin ? null : this.code.trim() ? this.c.read(this.code) : null, lost = !f.pin && this.code.trim() && !typed, more = { ...f, pin: f.pin ?? typed };
+    const typed = f.pin ? null : this.code.trim() ? mpRead(this.code)?.place ?? null : null, lost = !f.pin && this.code.trim() && !typed, more = { ...f, pin: f.pin ?? typed };
     this.bad = [...(lost ? ["pin"] : []), ...adProblems(f.label, f.text, more, this.list.length - (f.id ? 1 : 0)).filter((b) => !(lost && b === "where"))]; if (this.bad.length) return;
     const kept: AdAddress = { id: f.id || `n${++this.n}`, label: f.label, text: adOne(f.text), ...adDetails(more) }, at = this.list.findIndex((x) => x.id === f.id);
     const key = (x: AdAddress): string => JSON.stringify([x.text.toLowerCase(), adDetails(x)]), same = this.list.some((x) => key(x) === key(kept));

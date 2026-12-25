@@ -10,7 +10,7 @@ test("the same answers as core/my_data.py", () => {
   for (const c of V["address_seen"]!) assert.deepEqual(adSeen(c["who"]!, c["step"]!), c["expect"]);
 });
 const PIN: AdPin = [1_950_000, 30_060_000];
-const make = (list: AdAddress[] = [], here: { pin: AdPin } | { why: string } = { pin: PIN }) => new MyAddresses({ t: (k) => k, icon: () => "", prefix: "ad:", online: () => true, draw: () => undefined, read: (x) => (x === "CODE" ? PIN : null), here: async () => here }, list);
+const make = (list: AdAddress[] = [], here: { pin: AdPin } | { why: string } = { pin: PIN }) => new MyAddresses({ t: (k) => k, icon: () => "", prefix: "ad:", online: () => true, draw: () => undefined, here: async () => here }, list);
 test("a place without a street name: a pin and what to look for", async () => {
   const M = make(); M.act("ad:add"); M.act("ad:save"); assert.match(M.html(), /ad_not_yet.*ad_err_where/s);
   M.act("ad:here"); await Promise.resolve(); await Promise.resolve(); assert.match(M.html(), /ad_pin_on/); M.act("ad:save"); assert.match(M.html(), /ad_err_look/);
@@ -19,7 +19,7 @@ test("a place without a street name: a pin and what to look for", async () => {
 });
 test("a typed code, a refusal, changing, using first and deleting", async () => {
   const M = make([{ id: "a", label: "home", text: "12 Market Street" }, { id: "b", label: "work", text: "Main Road 4" }], { why: "blocked here" });
-  M.act("ad:change:b"); M.act("ad:here"); await Promise.resolve(); await Promise.resolve(); assert.match(M.html(), /blocked here/); M.input("ad:code", "nonsense"); M.act("ad:save"); assert.match(M.html(), /ad_err_pin/); M.input("ad:code", "CODE"); M.act("ad:save");
+  M.act("ad:change:b"); M.act("ad:here"); await Promise.resolve(); await Promise.resolve(); assert.match(M.html(), /blocked here/); M.input("ad:code", "nonsense"); M.act("ad:save"); assert.match(M.html(), /ad_err_pin/); M.input("ad:code", "1.95, 30.06"); M.act("ad:save");
   assert.deepEqual([M.list[1]!.pin, M.list.length], [PIN, 2]); M.act("ad:first:b"); assert.deepEqual(M.list.map((x) => x.id), ["b", "a"]); M.act("ad:drop:b"); assert.deepEqual(M.list.map((x) => x.id), ["a"]);
 });
 test("kept once, never a card number, full says so, and typed marks stay text", () => {

@@ -47,7 +47,6 @@ import { askBox, buildPack, confirmCard, decide, lookup, receipt } from "../../.
 import { idcn } from "../../../ts/src/attendance.js";
 import { ticketCard } from "../../../ts/src/peopleparts.js";
 import type { MyAddresses } from "../../../ts/src/myaddresses.js";
-import type { mpRead } from "../../../ts/src/mapgeo.js";
 import { wayBackHtml, wayRecentHtml } from "../../../ts/src/wayback.js";
 import { breadcrumbBar, siblings, trail, wireCrumbs } from "../../../ts/src/breadcrumbs.js";
 import { loadPrefs, savePrefs } from "../../../ts/src/soundprefs.js";
@@ -512,7 +511,7 @@ async function hereNow(): Promise<{ pin: readonly [number, number] } | { why: st
   if ((await PM_GATE.need("location")) !== "use") return no();
   return new Promise((done) => { const stop = watchPlace((f) => { stop(); done({ pin: f.at }); }, () => { stop(); void no().then(done); }); });
 }
-const MAD: MyAddresses = madeLater((): MyAddresses => new (late<typeof MyAddresses>("MyAddresses"))({ t: (k, x) => t(k, x), icon: (id) => icon(id), prefix: "ad:", online: () => S.link !== "offline", draw: () => draw(), read: (x) => late<typeof mpRead>("mpRead")(x)?.place ?? null, here: hereNow }, TKD.addresses));
+const MAD: MyAddresses = madeLater((): MyAddresses => new (late<typeof MyAddresses>("MyAddresses"))({ t: (k, x) => t(k, x), icon: (id) => icon(id), prefix: "ad:", online: () => S.link !== "offline", draw: () => draw(), here: hereNow }, TKD.addresses));
 const RPV: MyReceipts = madeLater((): MyReceipts => { const cash = (n: number, cur: string): string => new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(n / 10 ** mrDec()), rows = late<typeof rpSample>("rpSample")(lvDay(), 10 ** mrDec(), pack().currency, t);
   const fresh = (): RpRow => ({ ...late<typeof rpSample>("rpSample")(lvDay(), 10 ** mrDec(), pack().currency, t)[0]!, id: `n${++RP_ASKED}`, number: `A-${430 + RP_ASKED}`, day: lvDay() });
   return new (late<typeof MyReceipts>("MyReceipts"))({ ...OWN_LOOK, prefix: "rp:", money: cash, keep: (code) => (code.startsWith("SAMPLE-LATE") ? "waiting" : code.length < 4 ? "ended" : fresh()),

@@ -166,11 +166,20 @@ class PersonSide:
     # ---- orders waiting for goods
     def pre_order(s, m, person, product, quantity_milli, lang="en", now=None):
         if not P.whole(quantity_milli) or not quantity_milli: raise ValueError("a quantity is a whole number above nothing")
-        i = uuid.uuid4().hex; s.waiting[i] = {"id": i, "m": m, "person": person, "product": product, "need": quantity_milli, "have": 0, "at": _now(now), "lang": lang, "told": False}; return i
+        i = uuid.uuid4().hex; s.waiting[i] = {"id": i, "m": m, "person": person, "product": product, "need": quantity_milli, "have": 0, "at": _now(now), "lang": lang, "told": False}; s._moved(m, i, "waiting", now); return i
+    def _moved(s, m, i, state, now): s.p.cloud.signal(m, "PreOrderMoved", {"state": state, "pre_order": i}, now=now)
     def waits(s, m, product, person): return product is not None and any(x["m"] == m and x["product"] == product and x["person"] == person for x in s.waiting.values())
-    def cancel_pre_order(s, person, i):
-        if s.waiting.get(i, {}).get("person") != person: raise KeyError("no such order")
-        del s.waiting[i]
+    def cancel_pre_order(s, person, i, now=None):
+        x = s.waiting.get(i, {})
+        if x.get("person") != person: raise KeyError("no such order")
+        if x["told"]: raise ValueError("the goods are here")                                 # all of it arrived: it is the shop's to hand over
+        del s.waiting[i]; s._moved(x["m"], i, "cancelled", now)
+    def hand_over_pre_order(s, m, i, now=None):
+        """The shop hands over an order whose goods all arrived."""
+        x = s.waiting.get(i, {})
+        if x.get("m") != m: raise KeyError("no such order")
+        if not x["told"]: raise ValueError("the goods are not here yet")
+        del s.waiting[i]; s._moved(m, i, "collected", now)
 
     # ---- payslips, payouts, deliveries
     def payslip(s, m, person, lodoc, period, now=None):

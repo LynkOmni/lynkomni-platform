@@ -1243,6 +1243,14 @@
    ],
    "note": "All the goods of a waiting order are here. Never who waits."
   },
+  "PreOrderMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "pre_order"
+   ],
+   "note": "An order waiting for goods took a step: waiting, arrived, collected or cancelled. Never who waits."
+  },
   "CardRenewalSoon": {
    "written_by": "cloud",
    "payload": [
@@ -1254,7 +1262,11 @@
   },
   "CardSideChanged": {
    "written_by": "cloud",
-   "payload": ["card", "what", "state"],
+   "payload": [
+    "card",
+    "what",
+    "state"
+   ],
    "note": "A cardholder changed their own spending rules, stopped a shop from taking money or told the issuer of a trip (services/card_side.py). Never the shop, the countries or an amount."
   },
   "CardSpendOutsideRules": {

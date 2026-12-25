@@ -157,6 +157,15 @@ class Automations(unittest.TestCase):
         with self.assertRaises(PermissionError): self.k.give_reason("olga", "x2", "Team stay")
         self.k.give_reason("ann", "x2", " Team   stay "); self.assertEqual(self.k.outside["x2"]["reason"], "Team stay"); self.assertNotIn("Team", json.dumps(self.of("CardReasonAsked")))
 
+    def test_an_order_waiting_for_goods_is_followed_and_handed_over_once_all_of_it_is_here(self):
+        lamp = str(uuid.uuid4()); k = self.k; steps = lambda i: [e["payload"]["step"] for e in self.p.c.store.of(self.m, "TrackingStepReached") if e["payload"]["record"] == i]
+        a, b = k.pre_order(self.m, "ann", lamp, 1000, now=T0), k.pre_order(self.m, "ben", lamp, 1000, now=T0)
+        with self.assertRaises(ValueError): k.hand_over_pre_order(self.m, a, now=T0)              # nothing came in yet
+        k.waiting[a]["told"] = True; k._moved(self.m, a, "arrived", T0 + 5)
+        with self.assertRaises(ValueError): k.cancel_pre_order("ann", a, now=T0 + 6)
+        with self.assertRaises(KeyError): k.hand_over_pre_order(str(uuid.uuid4()), a, now=T0 + 6)
+        k.hand_over_pre_order(self.m, a, now=T0 + 7); k.cancel_pre_order("ben", b, now=T0 + 8)
+        self.assertEqual((steps(a), steps(b)), (["waiting", "arrived", "collected"], ["waiting", "cancelled"])); self.assertNotIn("ann", str([e["payload"] for e in self.p.c.store.of(self.m, "PreOrderMoved")]))
 
 if __name__ == "__main__":
     unittest.main()
