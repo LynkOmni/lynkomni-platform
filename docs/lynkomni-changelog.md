@@ -5,7 +5,7 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 ## v0.448.2 (2026-12-25)
 Small faults GitHub's screen checks found.
 - LynkExchange on a phone: the box for a new receiver shows Name, not the word's code, and a money changer's name no longer touches the line under it.
-- Tamil: the Business app's bottom bar and LynkBooking's times fit; no word is cut.
+- Tamil: the Business app's bottom bar, LynkBooking's times and the names in LynkAcc's tax return fit; no word is cut.
 - The screen checks run in 28 parts instead of 20, because two parts ran out of time; the time limit is unchanged.
 - For the build: one page can be built by itself in seconds (LYNK_ONLY), and a stopped check run no longer holds the next one up.
 
