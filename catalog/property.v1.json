@@ -179,7 +179,11 @@
    2,
    24
   ],
-  "rule": "Money is whole minor units in the property's own currency, and two currencies are never added together. Each period of an agreement is billed exactly once; a part of a period is charged by its days and rounded once. Cash counts at once, any other way only when the provider confirms it, and nothing is ever taken by itself without the tenant's own capped instruction. A payment goes to the oldest amount due, or to the one the tenant names, and what is left is the tenant's credit. A late fee needs the country's rule confirmed and the agreement's own words, is charged once for one bill, and is let go only with a reason by someone who did not ask. LynkOmni never holds rent."
+  "rule": "Money is whole minor units in the property's own currency, and two currencies are never added together. Each period of an agreement is billed exactly once; a part of a period is charged by its days and rounded once. Cash counts at once, any other way only when the provider confirms it, and nothing is ever taken by itself without the tenant's own capped instruction. A payment goes to the oldest amount due, or to the one the tenant names, and what is left is the tenant's credit. A late fee needs the country's rule confirmed and the agreement's own words, is charged once for one bill, and is let go only with a reason by someone who did not ask. LynkOmni never holds rent.",
+  "remind": {
+   "days_before": 3,
+   "rule": "Told once for each due day, only while something is still open, by the way the tenant chose, held in quiet hours. Paying is always the tenant's own step."
+  }
  },
  "deposit": {
   "take": [
