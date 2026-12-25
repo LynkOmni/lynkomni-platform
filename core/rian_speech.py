@@ -16,6 +16,25 @@ def one_script(text, lang):
     return "".join(_CYR.get(c, c) for c in text.lower()) if lang == "sr" else text
 
 
+def written(text, lang):
+    """What the person sees: Serbian heard in Latin letters is shown in the Cyrillic ones LynkOmni writes it in; names with q, w, x or y stay."""
+    if lang != "sr":
+        return text
+    back = {v: k for k, v in _CYR.items()}
+
+    def word(m):
+        w, out, i = m[0], "", 0
+        if re.search("[qwxyQWXY]", w):
+            return w
+        while i < len(w):
+            n = 2 if w[i:i + 2].lower() in ("lj", "nj", "dž") else 1
+            c = back.get(w[i:i + n].lower(), w[i:i + n])
+            out += c.upper() if w[i].isupper() else c
+            i += n
+        return out
+    return re.sub(r"[^\W\d_]+", word, text)
+
+
 def units(text):
     """What is counted: the words without marks and capitals, or the letters where a language writes without spaces."""
     t = re.sub("[\u064b-\u0652\u0670]", "", unicodedata.normalize("NFKC", text).lower().replace("\u200c", " "))   # vowel marks are optional in Arabic script, and a half space parts a word like a whole one

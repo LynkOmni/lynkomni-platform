@@ -2,7 +2,7 @@
 comes in as 16-bit samples at 16,000 a second, one channel; it is written to a private folder only while it is read, and deleted then."""
 import array, os, shutil, subprocess, sys, tempfile, wave
 
-from core.rian_speech import SPEECH, look_at, louder, reader
+from core.rian_speech import SPEECH, look_at, louder, reader, written
 
 PROGRAM = "whisper-cli"
 
@@ -36,4 +36,5 @@ def hear(samples, lang, models, program=PROGRAM, trial=False):
     text = " ".join(done.stdout.decode("utf-8", "replace").split())
     if done.returncode or not text:
         return {"ok": False, "why": "machine" if done.returncode else "nothing"}
+    text = written(text, lang)
     return {"ok": True, "text": text, "look": look_at(text)}

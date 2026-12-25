@@ -58,6 +58,10 @@ class RianSpeech(unittest.TestCase):
         self.assertEqual(LOUD[:4], [0, 9000, -9000, 4000])
         self.assertEqual([30000, 1], S.louder([30000, 1]))
 
+    def test_serbian_is_shown_in_its_own_letters(self):
+        self.assertEqual("Љубав и џеп, 12 Њива у Wizz", S.written("Ljubav i džep, 12 Njiva u Wizz", "sr"))
+        self.assertEqual("Ljubav", S.written("Ljubav", "hr"))
+
     def test_each_language_has_its_reader(self):
         self.assertEqual(("buzz-sw", "sw"), S.reader("sw"))
         self.assertIsNone(S.reader("rw"))
