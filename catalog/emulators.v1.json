@@ -49,7 +49,8 @@
   "health-checkin": "The check-in kiosk of a clinic; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "health-board": "The waiting room screen of a clinic; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "exchange-phone": "A person's own exchanges on their own phone; nothing to connect or count.",
-  "gate-pass": "A person's own gate passes, parked car and trips on their own phone; nothing to connect or count."
+  "gate-pass": "A person's own gate passes, parked car and trips on their own phone; nothing to connect or count.",
+  "school-family": "LynkSchool on a guardian's own phone, in their own account."
  },
  "no_panel_services": [
   "lynkacc",
@@ -1721,13 +1722,40 @@
     "outputs": []
    },
    "contract_since": 25
+  },
+  {
+   "id": "school.staff_phone",
+   "service": "lynkschool",
+   "devices": [
+    "LynkMobile"
+   ],
+   "built_in": "school-staff-phone",
+   "build_section": "9B",
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 26
   }
  ],
  "later_services": {
   "note": "These services gain their billing family in build section 4 and register their emulators in the section that builds them (blueprint 70.13 and 70.16).",
   "lynkvote": "13",
   "lynkexchange": "10",
-  "lynkschool": "9B",
   "lynkproperty": "9B",
   "lynkjobs": "8B",
   "lynkcheck": "7"

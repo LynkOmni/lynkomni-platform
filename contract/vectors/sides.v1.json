@@ -1545,6 +1545,10 @@
   {
    "address": "/gate/kiosk",
    "side": "internal"
+  },
+  {
+   "address": "/school/staff",
+   "side": "internal"
   }
  ],
  "kinds": [
@@ -3010,6 +3014,10 @@
   },
   {
    "path": "/gate/kiosk",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/school/staff",
    "kind": "workspace_only"
   }
  ],

@@ -501,6 +501,9 @@
   },
   "exchange": {
    "template": "list"
+  },
+  "school": {
+   "template": "list"
   }
  },
  "places": {
@@ -566,7 +569,9 @@
   "exchange-phone": "page",
   "gate-kiosk": "device",
   "gate-desk": "device",
-  "gate-sign": "device"
+  "gate-sign": "device",
+  "school-staff-phone": "device",
+  "school-family": "page"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

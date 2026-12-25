@@ -1576,6 +1576,28 @@
     "xd_rules"
    ],
    "path": "/exchange"
+  },
+  {
+   "id": "school",
+   "blueprint": "69.5, 78.18 and 80 (SCHOOL UPDATE)",
+   "service_section": "9B",
+   "items": [
+    "sch_learners",
+    "sch_register",
+    "sch_marks",
+    "sch_cards",
+    "sch_admit",
+    "sch_fees",
+    "sch_times",
+    "sch_exams",
+    "sch_health",
+    "sch_gate",
+    "sch_bus",
+    "sch_meals",
+    "sch_records",
+    "sch_returns"
+   ],
+   "path": "/school"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

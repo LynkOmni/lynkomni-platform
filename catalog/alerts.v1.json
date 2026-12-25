@@ -1092,6 +1092,46 @@
    ],
    "section": "9C",
    "session": "MED"
+  },
+  {
+   "id": "school_not_found",
+   "service": "lynkschool",
+   "what": "Someone was not found in the emergency roll call",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "owner-web",
+    "merchant-phone",
+    "school-staff-phone"
+   ],
+   "section": "9B",
+   "session": "M4"
+  },
+  {
+   "id": "school_may_not_fetch",
+   "service": "lynkschool",
+   "what": "Someone who may not fetch a learner asked for them at the gate",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "owner-web",
+    "merchant-phone",
+    "school-staff-phone"
+   ],
+   "section": "9B",
+   "session": "M4"
+  },
+  {
+   "id": "school_child_absent",
+   "service": "lynkschool",
+   "what": "A child was marked absent and the guardian is told",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "school-family"
+   ],
+   "section": "9B",
+   "session": "M4"
   }
  ]
 }

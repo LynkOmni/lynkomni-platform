@@ -2067,6 +2067,19 @@
    "planned_events": [],
    "consent": "none",
    "build_section": 6
+  },
+  {
+   "id": "vote-sentry",
+   "from": "lynkvote",
+   "to": "lynksentry",
+   "what": "The people working at polling places and carrying election material say they are fine at set times; someone not heard from becomes an incident. Never where they are, and never anything about a voter or a ballot",
+   "events": [
+    "SentryIncidentOpened",
+    "SentryIncidentClosed"
+   ],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": "7B"
   }
  ],
  "journeys": [

@@ -2357,7 +2357,7 @@
      "leader": "Check-in, SOS and emergency call buttons",
      "lynkomni": "A trip plan the cloud watches tells trusted contacts when nobody checks in, even with a dead phone",
      "built": true,
-     "where": "identity/arrive_safe.py"
+     "where": "identity/arrive_safe.py; for people sent out to work, alone or in a team, ts/src/outteams.ts (ts/test/outteams.test.ts)"
     },
     {
      "id": "one_incident",
@@ -3975,12 +3975,151 @@
    "name": "LynkSchool",
    "kind": "product",
    "home_section": "9B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "PowerSchool SIS (over 60 million students and 18,000 customers in more than 90 countries by its own figures); a leading school system outside North America is compared in the next piece",
+   "sources": [
+    "https://www.businesswire.com/news/home/20240813927044",
+    "https://go.powerschool.com/rs/861-RMI-846/images/PowerSchool_SIS_Feature_Flyer.pdf",
+    "https://www.alabamaachieves.org/wp-content/uploads/2021/07/PowerSchool-SIS_Overview-Flyer.pdf",
+    "https://www.trustradius.com/products/powerschool-student-information-system"
+   ],
+   "gaps": [
+    {
+     "id": "register",
+     "leader": "Attendance by teachers with reports",
+     "lynkomni": "A register for each session that keeps every correction with its reason, tells guardians once, and shows who is not marked yet",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "gradebook",
+     "leader": "A gradebook with standards and a comment bank",
+     "lynkomni": "Marks as whole points with weights, worked exactly and rounded once; excused is never counted as nothing; quiz marks wait for the teacher",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "report_cards",
+     "leader": "Report cards and progress reports",
+     "lynkomni": "A card approved by someone who did not write it, never changed afterwards, never held back over money",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "guardian_view",
+     "leader": "One portal for a family with several children",
+     "lynkomni": "Each guardian sees only their own learners, within the limits a court or the school set, and every look is written down",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "enrolment",
+     "leader": "Online registration and enrolment",
+     "lynkomni": "Applications, waiting list, entrance tests and a named person who admits; the guardian does it once for several children",
+     "built": true,
+     "where": "ts/src/schooladmit.ts (ts/test/schoolfees.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "scheduling",
+     "leader": "A master scheduler",
+     "lynkomni": "A timetable built and checked for teachers, rooms and classes, proposed by LynkAssist and confirmed by the head, with cover lessons",
+     "built": true,
+     "where": "ts/src/schooltime.ts (ts/test/schooltime.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "fees",
+     "leader": "Fee collection and online payment",
+     "lynkomni": "Fees as LynkInv invoices paid by link or cash, family statements, payment plans, sponsors and grants; a learner is never locked out over money",
+     "built": true,
+     "where": "ts/src/schoolfees.ts (ts/test/schoolfees.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "health_safety",
+     "leader": "Health records and incidents",
+     "lynkomni": "Health notes only for those who need them, incidents, visitors, an emergency roll call that works offline, a private line about bullying",
+     "built": true,
+     "where": "ts/src/schoolcare.ts (ts/test/schoolcare.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "transport_meals",
+     "leader": "Transport in day-to-day operations",
+     "lynkomni": "Bus routes with attendance on the bus, never a child's position; meals with allergy alerts and free meals nobody else sees",
+     "built": true,
+     "where": "ts/src/schoolcare.ts (ts/test/schoolcare.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "library_assets",
+     "leader": "Library and school property through partners",
+     "lynkomni": "Textbooks, library loans and devices issued to a learner and returned",
+     "built": true,
+     "where": "ts/src/schoolcare.ts (ts/test/schoolcare.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "exams",
+     "leader": "Assessment management",
+     "lynkomni": "Exam timetable, seating with no clash, question bank and results that come back as proposed marks",
+     "built": false,
+     "build_in": "9B"
+    },
+    {
+     "id": "state_reports",
+     "leader": "State and provincial reporting with validation",
+     "lynkomni": "Returns for a ministry built from the records with every total traced, checked before sending; totals only outside the school",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "early_warning",
+     "leader": "An at-risk dashboard",
+     "lynkomni": "A flag for a named person with its reasons, never a verdict and never sent by itself",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "transcripts",
+     "leader": "Transcripts, class rank and grade point averages",
+     "lynkomni": "A learner's record over the years with a check code, in up to two languages, moved to a new school with the guardian's agreement",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "offline",
+     "leader": "Not named in the pages read",
+     "lynkomni": "The school keeper device: registers, marks, cash fees and roll call without internet for days, joined once",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "move_in",
+     "leader": "Data import",
+     "lynkomni": "Learners, guardians, classes and past marks moved in with a check report",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "SCH-01",
+    "SCH-02",
+    "SCH-03",
+    "SCH-04",
+    "SCH-05",
+    "SCH-06",
+    "SCH-07",
+    "SCH-08",
+    "SCH-09",
+    "SCH-10",
+    "SCH-11",
+    "SCH-12",
+    "SCH-13",
+    "SCH-14",
+    "SCH-15",
+    "SCH-16",
+    "SCH-17",
+    "SCH-18",
+    "SCH-19",
+    "SCH-20"
+   ],
+   "status": "building"
   },
   {
    "id": "lynkacademy",

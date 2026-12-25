@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "rw",
+ "native": "Ikinyarwanda",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "Uyu munsi {name} yanditswe ko atahari.",
+  "fam_absent_how": "Hamagara ishuri niba atari byo.",
+  "fam_agree": "Ibyo wemeye",
+  "fam_best": "Isomo ryiza kurusha: {subject}",
+  "fam_down": "{subject} ryamanutseho {share}",
+  "fam_eve": "Umunsi ubanziriza ikizamini",
+  "fam_fetch": "Ushobora gutwara {name}",
+  "fam_grow": "Aho ashobora gutera imbere cyane: {subject}",
+  "fam_no_card": "Nta ndangamanota iraboneka.",
+  "fam_no_exams": "Nta bizamini biteganyijwe.",
+  "fam_no_place": "Ishuri ntirigaragaza na rimwe aho umwana ari.",
+  "fam_nothing": "Nta cyo kureba kiri hano.",
+  "fam_pay_wait": "Dutegereje utanga serivisi yo kwishyura. Bibarwa amaze kubyemeza.",
+  "fam_plan": "Gahunda yo kwiga",
+  "fam_plan_note": "Igitekerezo gishingiye ku minsi y’ibizamini n’amanota kugeza ubu. Imura iminsi uko ushaka.",
+  "fam_rest": "Iminsi yo kutiga",
+  "fam_sample": "Umuryango w’urugero. Nta kintu cy’ukuri kiri hano.",
+  "fam_stop": "Bikureho",
+  "fam_title": "Abana banjye ku ishuri",
+  "fam_up": "{subject} ryazamutseho {share}",
+  "fam_yes": "Ndabyemeye"
+ }
+}

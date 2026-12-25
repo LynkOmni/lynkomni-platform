@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "Kunan {name} mana hamuq qillqasqa.",
+  "fam_absent_how": "Mana chiqap kaptinqa yachay wasita qayay.",
+  "fam_agree": "Ima arí nisqayki",
+  "fam_best": "Aswan allin yachana: {subject}",
+  "fam_down": "{subject} {share} uraykurqan",
+  "fam_eve": "Hatun tapuy ñawpaq punchaw",
+  "fam_fetch": "Pi {name} pusanman",
+  "fam_grow": "Aswan wiñana kaq: {subject}",
+  "fam_no_card": "Manaraqmi willakuy rapi rikunapaq kanchu.",
+  "fam_no_exams": "Manam hatun tapuy kanchu.",
+  "fam_no_place": "Yachay wasiqa manam haykapipas rikuchinchu maypi wawa kasqanta.",
+  "fam_nothing": "Kaypi manam imapas rikunapaq kanchu.",
+  "fam_pay_wait": "Pagay quqta suyachkanchik. Pay chiqaqchaptin yupakun.",
+  "fam_plan": "Yachana plan",
+  "fam_plan_note": "Hatun tapuy punchawkunamanta chaninkunamantapas huk yuyay. Punchawkunata munasqaykiman hina kuyuchiy.",
+  "fam_rest": "Mana yachana punchawkuna",
+  "fam_sample": "Qhawarichina ayllu. Kaypi manam imapas chiqapchu.",
+  "fam_stop": "Kutichiy",
+  "fam_title": "Yachay wasipi wawaykuna",
+  "fam_up": "{subject} {share} wicharqan",
+  "fam_yes": "Arí nini"
+ }
+}

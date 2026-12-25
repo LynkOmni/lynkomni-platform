@@ -590,7 +590,8 @@
    "health-checkin": "LynkKiosk",
    "health-board": "LynkDScreen",
    "gate-pass": "LynkMobile",
-   "exchange-phone": "LynkMobile"
+   "exchange-phone": "LynkMobile",
+   "school-family": "LynkMobile"
   }
  },
  "shapes": {

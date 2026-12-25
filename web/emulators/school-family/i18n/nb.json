@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "{name} ble ført som fraværende i dag.",
+  "fam_absent_how": "Ring skolen hvis dette ikke stemmer.",
+  "fam_agree": "Det du har sagt ja til",
+  "fam_best": "Beste fag: {subject}",
+  "fam_down": "{subject}: ned {share}",
+  "fam_eve": "Dagen før eksamen",
+  "fam_fetch": "Hvem som kan hente {name}",
+  "fam_grow": "Mest rom for å vokse: {subject}",
+  "fam_no_card": "Det finnes ennå ikke noe karakterkort å se.",
+  "fam_no_exams": "Ingen eksamener er planlagt.",
+  "fam_no_place": "Skolen viser aldri hvor et barn er.",
+  "fam_nothing": "Det er ingenting å se her.",
+  "fam_pay_wait": "Venter på betalingsleverandøren. Det teller når de bekrefter.",
+  "fam_plan": "Leseplan",
+  "fam_plan_note": "Et forslag ut fra eksamensdagene og karakterene så langt. Flytt dagene som du vil.",
+  "fam_rest": "Dager uten lesing",
+  "fam_sample": "Eksempelfamilie. Ingenting her er ekte.",
+  "fam_stop": "Trekk tilbake",
+  "fam_title": "Barna mine på skolen",
+  "fam_up": "{subject}: opp {share}",
+  "fam_yes": "Jeg samtykker"
+ }
+}

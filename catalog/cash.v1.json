@@ -247,6 +247,15 @@
    "offline": true,
    "build_section": 9,
    "status": "planned"
+  },
+  {
+   "id": "school_fees_in_person",
+   "what": "School fees paid at the school office",
+   "service": "lynkschool",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": "9B",
+   "status": "planned"
   }
  ],
  "not_applicable": [

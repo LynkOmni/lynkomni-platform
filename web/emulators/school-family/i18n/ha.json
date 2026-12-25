@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "An rubuta cewa {name} ya yi fashi yau.",
+  "fam_absent_how": "Kira makaranta idan wannan ba daidai ba ne.",
+  "fam_agree": "Abin da ka amince da shi",
+  "fam_best": "Darasin da ya fi kyau: {subject}",
+  "fam_down": "{subject} ya ragu da {share}",
+  "fam_eve": "Ranar kafin jarrabawa",
+  "fam_fetch": "Wa zai iya ɗaukar {name}",
+  "fam_grow": "Inda za a fi samun ci gaba: {subject}",
+  "fam_no_card": "Babu katin rahoto da za a gani tukuna.",
+  "fam_no_exams": "Babu jarrabawar da aka tsara.",
+  "fam_no_place": "Makaranta ba ta taɓa nuna inda yaro yake ba.",
+  "fam_nothing": "Babu abin gani a nan.",
+  "fam_pay_wait": "Ana jiran mai ba da sabis na biya. Zai shiga lissafi idan sun tabbatar.",
+  "fam_plan": "Tsarin karatu",
+  "fam_plan_note": "Shawara ce daga ranakun jarrabawa da makin zuwa yanzu. Matsar da ranaku yadda kake so.",
+  "fam_rest": "Ranaku marasa karatu",
+  "fam_sample": "Iyalin misali. Babu abin gaske a nan.",
+  "fam_stop": "Janye",
+  "fam_title": "Yarana a makaranta",
+  "fam_up": "{subject} ya ƙaru da {share}",
+  "fam_yes": "Na yarda"
+ }
+}
