@@ -5143,7 +5143,6 @@
   "fc_why_territory": "Zaɓi yanki daga samfurin da ke aiki.",
   "fc_why_waiting": "Canja wurin wannan abokin ciniki yana jira tuni.",
   "fcm_chosen": "An zaɓa: {n}.",
-  "fcm_closer": "Duba kusa",
   "fcm_col_across": "Mafi nisa tsakani",
   "fcm_col_missing": "Ba sa kan taswira",
   "fcm_col_place": "Wuri",
@@ -5152,14 +5151,13 @@
   "fcm_missing": "Har yanzu ba sa kan taswira: {n}.",
   "fcm_ok_given": "Abokan ciniki {n} yanzu suna {name}. Gwada samfurin kafin ya fara aiki.",
   "fcm_ok_places": "An adana wurare {n}.",
-  "fcm_pick": "Zaɓi murabba'i ɗaya ko fiye don zaɓar abokan cinikin da ke ciki.",
+  "fcm_pick": "Zaɓi abokan ciniki a kan taswira ta danna alamominsu.",
   "fcm_places": "Inda abokan ciniki suke",
   "fcm_places_rule": "A kowace manhajar taswira, kwafi lambobi biyu na wurin ka liƙa su a nan.",
   "fcm_rule": "Kowace lamba abokin ciniki ne kuma tana nuna yankinsa. Abokin ciniki yana kan taswira ne kawai inda wani ya sa shi. Taswirar tana bisa ma'auni kuma har yanzu ba ta da tituna.",
   "fcm_save": "Adana wuraren",
-  "fcm_scale": "Faɗin murabba'i ɗaya ya kai kusan {n} km.",
   "fcm_title": "Abokan ciniki a kan taswira",
-  "fcm_why_none": "Zaɓi aƙalla murabba'i ɗaya mai abokan ciniki.",
+  "fcm_why_none": "Zaɓi aƙalla abokin ciniki ɗaya.",
   "fcm_why_place": "Liƙa lambobi biyu: arewa ko kudu da farko, sannan gabas ko yamma.",
   "fcm_why_planning": "Fara sabon samfuri don canza yankuna daga taswira.",
   "fcm_why_rest": "Wannan zai canza abin da yankin ke ɗauka. Fara ba shi ƙasa, ko ka zaɓi wani yanki.",
@@ -11129,6 +11127,9 @@
   "wh_with_expiry": "Mai ranar ƙarewa",
   "wh_write_off_rule": "Cire kaya yana jiran manaja ko mai shi, ba wanda ya nema ba.",
   "wh_write_offs": "Kayan da aka cire",
-  "wh_yes": "E"
+  "wh_yes": "E",
+  "fcm_in": "Ƙara girma",
+  "fcm_out": "Rage girma",
+  "fcm_view": "Zaɓi duk waɗanda ake gani"
  }
 }

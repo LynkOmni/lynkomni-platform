@@ -5143,7 +5143,6 @@
   "fc_why_territory": "Wybierz obszar obowiązującego modelu.",
   "fc_why_waiting": "Przeniesienie tego klienta już oczekuje.",
   "fcm_chosen": "Wybrano: {n}.",
-  "fcm_closer": "Zobacz z bliska",
   "fcm_col_across": "Największa odległość",
   "fcm_col_missing": "Poza mapą",
   "fcm_col_place": "Miejsce",
@@ -5152,14 +5151,13 @@
   "fcm_missing": "Jeszcze nie na mapie: {n}.",
   "fcm_ok_given": "Liczba klientów, którzy są teraz w {name}: {n}. Zasymuluj model, zanim zacznie obowiązywać.",
   "fcm_ok_places": "Zapisane miejsca: {n}.",
-  "fcm_pick": "Wybierz jeden lub więcej kwadratów, aby wybrać klientów w środku.",
+  "fcm_pick": "Wybierz klientów na mapie, naciskając ich znaki.",
   "fcm_places": "Gdzie są klienci",
   "fcm_places_rule": "W dowolnej aplikacji z mapami skopiuj dwie liczby miejsca i wklej je tutaj.",
   "fcm_rule": "Każdy numer to klient i pokazuje jego obszar. Klient jest na mapie tylko tam, gdzie ktoś go umieścił. Mapa jest w skali i nie ma jeszcze ulic.",
   "fcm_save": "Zapisz miejsca",
-  "fcm_scale": "Jeden kwadrat ma około {n} km szerokości.",
   "fcm_title": "Klienci na mapie",
-  "fcm_why_none": "Wybierz co najmniej jeden kwadrat z klientami.",
+  "fcm_why_none": "Wybierz co najmniej jednego klienta.",
   "fcm_why_place": "Wklej dwie liczby: najpierw północ lub południe, potem wschód lub zachód.",
   "fcm_why_planning": "Zacznij nowy model, aby zmieniać obszary na mapie.",
   "fcm_why_rest": "To zmieniłoby zakres obszaru. Najpierw przypisz mu kraj albo wybierz inny obszar.",
@@ -11129,6 +11127,9 @@
   "wh_with_expiry": "Z datą ważności",
   "wh_write_off_rule": "Odpis czeka na kierownika lub właściciela, nigdy na osobę, która o niego prosi.",
   "wh_write_offs": "Odpisy",
-  "wh_yes": "Tak"
+  "wh_yes": "Tak",
+  "fcm_in": "Powiększ",
+  "fcm_out": "Pomniejsz",
+  "fcm_view": "Wybierz wszystkich widocznych"
  }
 }

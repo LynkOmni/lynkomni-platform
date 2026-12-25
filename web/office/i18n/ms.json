@@ -5143,7 +5143,6 @@
   "fc_why_territory": "Pilih wilayah daripada model yang berkuat kuasa.",
   "fc_why_waiting": "Pemindahan untuk pelanggan ini sudah menunggu.",
   "fcm_chosen": "Dipilih: {n}.",
-  "fcm_closer": "Lihat lebih dekat",
   "fcm_col_across": "Jarak paling jauh",
   "fcm_col_missing": "Tiada pada peta",
   "fcm_col_place": "Lokasi",
@@ -5152,14 +5151,13 @@
   "fcm_missing": "Belum ada pada peta: {n}.",
   "fcm_ok_given": "{n} pelanggan kini berada dalam {name}. Simulasikan model sebelum ia berkuat kuasa.",
   "fcm_ok_places": "{n} tempat disimpan.",
-  "fcm_pick": "Pilih satu petak atau lebih untuk memilih pelanggan di dalamnya.",
+  "fcm_pick": "Pilih pelanggan pada peta dengan menekan tandanya.",
   "fcm_places": "Di mana pelanggan berada",
   "fcm_places_rule": "Dalam sebarang aplikasi peta, salin dua nombor tempat itu dan tampalkannya di sini.",
   "fcm_rule": "Setiap nombor ialah seorang pelanggan dan menunjukkan wilayahnya. Pelanggan ada pada peta hanya di tempat seseorang meletakkannya. Peta ini mengikut skala dan belum ada jalan.",
   "fcm_save": "Simpan tempat",
-  "fcm_scale": "Lebar satu petak adalah sekitar {n} km.",
   "fcm_title": "Pelanggan pada peta",
-  "fcm_why_none": "Pilih sekurang-kurangnya satu petak yang ada pelanggan.",
+  "fcm_why_none": "Pilih sekurang-kurangnya seorang pelanggan.",
   "fcm_why_place": "Tampalkan dua nombor: utara atau selatan dahulu, kemudian timur atau barat.",
   "fcm_why_planning": "Mulakan model baharu untuk mengubah wilayah daripada peta.",
   "fcm_why_rest": "Ini akan mengubah apa yang diliputi wilayah itu. Beri negara dahulu, atau pilih wilayah lain.",
@@ -11129,6 +11127,9 @@
   "wh_with_expiry": "Dengan tarikh luput",
   "wh_write_off_rule": "Hapus kira menunggu pengurus atau pemilik, tidak pernah peminta.",
   "wh_write_offs": "Hapus kira",
-  "wh_yes": "Ya"
+  "wh_yes": "Ya",
+  "fcm_in": "Besarkan",
+  "fcm_out": "Kecilkan",
+  "fcm_view": "Pilih semua yang kelihatan"
  }
 }

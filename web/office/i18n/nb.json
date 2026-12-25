@@ -5143,7 +5143,6 @@
   "fc_why_territory": "Velg et område i modellen som er i bruk.",
   "fc_why_waiting": "En flytting for denne kunden venter allerede.",
   "fcm_chosen": "Valgt: {n}.",
-  "fcm_closer": "Se nærmere",
   "fcm_col_across": "Lengste avstand",
   "fcm_col_missing": "Ikke på kartet",
   "fcm_col_place": "Sted",
@@ -5152,14 +5151,13 @@
   "fcm_missing": "Ikke på kartet ennå: {n}.",
   "fcm_ok_given": "{n} kunder er nå i {name}. Simuler modellen før den trer i kraft.",
   "fcm_ok_places": "{n} steder lagret.",
-  "fcm_pick": "Velg én eller flere ruter for å velge kundene i dem.",
+  "fcm_pick": "Velg kunder på kartet ved å trykke på merkene deres.",
   "fcm_places": "Hvor kundene er",
   "fcm_places_rule": "Kopier de to tallene for stedet i en hvilken som helst kartapp, og lim dem inn her.",
   "fcm_rule": "Hvert tall er en kunde og viser området. En kunde er på kartet bare der noen har plassert den. Kartet er i riktig målestokk og har ingen gater ennå.",
   "fcm_save": "Lagre stedene",
-  "fcm_scale": "Én rute er omtrent {n} km bred.",
   "fcm_title": "Kunder på kartet",
-  "fcm_why_none": "Velg minst én rute med kunder.",
+  "fcm_why_none": "Velg minst én kunde.",
   "fcm_why_place": "Lim inn to tall: først nord eller sør, så øst eller vest.",
   "fcm_why_planning": "Start en ny modell for å endre områder fra kartet.",
   "fcm_why_rest": "Dette ville endre hva området omfatter. Gi det et land først, eller velg et annet område.",
@@ -11129,6 +11127,9 @@
   "wh_with_expiry": "Med utløpsdato",
   "wh_write_off_rule": "En avskrivning venter på en leder eller eieren, aldri den som spør.",
   "wh_write_offs": "Avskrivning av varer",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "fcm_in": "Zoom inn",
+  "fcm_out": "Zoom ut",
+  "fcm_view": "Velg alle som vises"
  }
 }

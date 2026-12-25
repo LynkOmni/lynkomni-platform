@@ -5143,7 +5143,6 @@
   "fc_why_territory": "Odaberite područje modela na snazi.",
   "fc_why_waiting": "Premještaj za ovog kupca već čeka.",
   "fcm_chosen": "Odabrano: {n}.",
-  "fcm_closer": "Pogledaj izbliza",
   "fcm_col_across": "Najveća udaljenost",
   "fcm_col_missing": "Nisu na karti",
   "fcm_col_place": "Mjesto",
@@ -5152,14 +5151,13 @@
   "fcm_missing": "Još nisu na karti: {n}.",
   "fcm_ok_given": "Kupci koji su sada u {name}: {n}. Simulirajte model prije nego što stupi na snagu.",
   "fcm_ok_places": "Sačuvana mjesta: {n}.",
-  "fcm_pick": "Odaberite jedan ili više kvadrata da odaberete kupce u njima.",
+  "fcm_pick": "Birajte kupce na karti pritiskom na njihove oznake.",
   "fcm_places": "Gdje su kupci",
   "fcm_places_rule": "U bilo kojoj aplikaciji s kartama kopirajte dva broja mjesta i zalijepite ih ovdje.",
   "fcm_rule": "Svaki broj je kupac i pokazuje njegovu teritoriju. Kupac je na karti samo tamo gdje ga je neko postavio. Karta je u mjerilu i još nema ulica.",
   "fcm_save": "Sačuvaj mjesta",
-  "fcm_scale": "Jedan kvadrat je širok oko {n} km.",
   "fcm_title": "Kupci na karti",
-  "fcm_why_none": "Odaberite barem jedan kvadrat s kupcima.",
+  "fcm_why_none": "Odaberite barem jednog kupca.",
   "fcm_why_place": "Zalijepite dva broja: prvo sjever ili jug, zatim istok ili zapad.",
   "fcm_why_planning": "Pokrenite novi model da mijenjate teritorije s karte.",
   "fcm_why_rest": "Ovo bi promijenilo šta teritorija obuhvata. Prvo joj dodajte zemlju ili odaberite drugu teritoriju.",
@@ -11129,6 +11127,9 @@
   "wh_with_expiry": "S datumom isteka",
   "wh_write_off_rule": "Otpis čeka menadžera ili vlasnika, nikad osobu koja ga traži.",
   "wh_write_offs": "Otpisi",
-  "wh_yes": "Da"
+  "wh_yes": "Da",
+  "fcm_in": "Povećaj",
+  "fcm_out": "Smanji",
+  "fcm_view": "Izaberi sve prikazane"
  }
 }

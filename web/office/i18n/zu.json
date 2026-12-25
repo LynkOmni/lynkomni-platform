@@ -5143,7 +5143,6 @@
   "fc_why_territory": "Khetha indawo yemodeli esebenzayo.",
   "fc_why_waiting": "Ukudluliselwa kwaleli khasimende sekuvele kulindile.",
   "fcm_chosen": "Okukhethiwe: {n}.",
-  "fcm_closer": "Bheka eduze",
   "fcm_col_across": "Ibanga elide kakhulu",
   "fcm_col_missing": "Akukho kumephu",
   "fcm_col_place": "Indawo",
@@ -5152,14 +5151,13 @@
   "fcm_missing": "Abakabi kumephu: {n}.",
   "fcm_ok_given": "Amakhasimende angu-{n} manje aku-{name}. Lingisa imodeli ngaphambi kokuthi iqale ukusebenza.",
   "fcm_ok_places": "Izindawo ezingu-{n} zigciniwe.",
-  "fcm_pick": "Khetha isikwele esisodwa noma ngaphezulu ukuze ukhethe amakhasimende angaphakathi.",
+  "fcm_pick": "Khetha amakhasimende kumephu ngokucindezela izimpawu zawo.",
   "fcm_places": "Lapho amakhasimende ekhona",
   "fcm_places_rule": "Kunoma yiluphi uhlelo lokusebenza lwemephu, kopisha izinombolo ezimbili zendawo bese uzinamathisela lapha.",
   "fcm_rule": "Inombolo ngayinye iyikhasimende futhi ikhombisa indawo yalo yokuthengisa. Ikhasimende likumephu kuphela lapho umuntu elibeke khona. Imephu ilandela isikali futhi ayikabi nemigwaqo.",
   "fcm_save": "Gcina izindawo",
-  "fcm_scale": "Isikwele esisodwa sibanzi cishe ngo-{n} km.",
   "fcm_title": "Amakhasimende kumephu",
-  "fcm_why_none": "Khetha okungenani isikwele esisodwa esinamakhasimende.",
+  "fcm_why_none": "Khetha okungenani ikhasimende elilodwa.",
   "fcm_why_place": "Namathisela izinombolo ezimbili: inyakatho noma iningizimu kuqala, bese kuba impumalanga noma intshonalanga.",
   "fcm_why_planning": "Qala imodeli entsha ukuze uguqule izindawo zokuthengisa kumephu.",
   "fcm_why_rest": "Lokhu kungashintsha okuthathwa yindawo yokuthengisa. Yinike izwe kuqala, noma khetha enye.",
@@ -11129,6 +11127,9 @@
   "wh_with_expiry": "Inosuku lokuphelelwa",
   "wh_write_off_rule": "Ukususa isitoko kulinda umphathi noma umnikazi, hhayi lowo ocelayo.",
   "wh_write_offs": "Isitoko esisusiwe",
-  "wh_yes": "Yebo"
+  "wh_yes": "Yebo",
+  "fcm_in": "Sondeza",
+  "fcm_out": "Hlehlisa",
+  "fcm_view": "Khetha wonke abonakalayo"
  }
 }

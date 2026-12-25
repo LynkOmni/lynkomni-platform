@@ -5143,7 +5143,6 @@
   "fc_why_territory": "Llamk'achkaq rikch'anapa suyunta akllay.",
   "fc_why_waiting": "Kay rantiqpa astayninqa ñam suyachkan.",
   "fcm_chosen": "Akllasqa: {n}.",
-  "fcm_closer": "Aswan qayllamanta qaway",
   "fcm_col_across": "Aswan karu",
   "fcm_col_missing": "Manam mapapichu",
   "fcm_col_place": "Kiti",
@@ -5152,14 +5151,13 @@
   "fcm_missing": "Manaraq mapapichu: {n}.",
   "fcm_ok_given": "{n} rantiqkunam kunan {name} ukupi kachkanku. Manaraq qallarichkaptin rikch'anata malliy.",
   "fcm_ok_places": "{n} maypi waqaychasqa.",
-  "fcm_pick": "Huk utaq aswan tawa k'uchuta akllay, ukunpi rantiqkunata akllanaykipaq.",
+  "fcm_pick": "Mapapi rantiqkunata akllay, paykunapa unanchankunata ñitispa.",
   "fcm_places": "Maypi rantiqkuna kachkanku",
   "fcm_places_rule": "Mayqin mapa appmantapas iskay yupayninta copiaspa kayman k'askachiy.",
   "fcm_rule": "Sapa yupaymi huk rantiq, suyuntam rikuchin. Rantiqqa mapapi rikukun pipas churasqallanpim. Mapaqa chiqan tupuyuqmi, manaraqmi ñankuna kanchu.",
   "fcm_save": "Maypi kasqanta waqaychay",
-  "fcm_scale": "Huk tawa k'uchuqa {n} km hinam anchun.",
   "fcm_title": "Mapapi rantiqkuna",
-  "fcm_why_none": "Rantiqniyuq huk tawa k'uchullatapas akllay.",
+  "fcm_why_none": "Huk rantiqllatapas akllay.",
   "fcm_why_place": "Iskay yupayta k'askachiy: ñawpaqta chincha utaq qulla, chaymanta anti utaq kunti.",
   "fcm_why_planning": "Mapamanta suyukunata tikranapaq musuq rikch'anata qallariy.",
   "fcm_why_rest": "Kayqa suyupa hap'isqantam tikranman. Ñawpaqta huk mamallaqtata churay utaq huk suyuta akllay.",
@@ -11129,6 +11127,9 @@
   "wh_with_expiry": "Tukukuy p'unchawniyuq",
   "wh_write_off_rule": "Qulluyqa huk kamachiqta utaq dueñota suyan, manam hayk'appas mañakuqtachu.",
   "wh_write_offs": "Stockmanta qichuykuna",
-  "wh_yes": "Arí"
+  "wh_yes": "Arí",
+  "fcm_in": "Hatunyachiy",
+  "fcm_out": "Huch'uyyachiy",
+  "fcm_view": "Llapa rikukuqkunata akllay"
  }
 }

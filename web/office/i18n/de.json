@@ -5143,7 +5143,6 @@
   "fc_why_territory": "Wählen Sie ein Gebiet des geltenden Modells.",
   "fc_why_waiting": "Für diesen Kunden wartet bereits ein Umzug.",
   "fcm_chosen": "Ausgewählt: {n}.",
-  "fcm_closer": "Näher ansehen",
   "fcm_col_across": "Größte Entfernung",
   "fcm_col_missing": "Nicht auf der Karte",
   "fcm_col_place": "Standort",
@@ -5152,14 +5151,13 @@
   "fcm_missing": "Noch nicht auf der Karte: {n}.",
   "fcm_ok_given": "{n} Kunden sind jetzt in {name}. Simulieren Sie das Modell, bevor es in Kraft tritt.",
   "fcm_ok_places": "{n} Orte gespeichert.",
-  "fcm_pick": "Wählen Sie ein oder mehrere Quadrate, um die Kunden darin auszuwählen.",
+  "fcm_pick": "Wählen Sie Kunden auf der Karte, indem Sie auf ihre Markierungen drücken.",
   "fcm_places": "Wo die Kunden sind",
   "fcm_places_rule": "Kopieren Sie in einer beliebigen Karten-App die zwei Zahlen des Ortes und fügen Sie beide hier ein.",
   "fcm_rule": "Jede Zahl ist ein Kunde und zeigt sein Gebiet. Ein Kunde ist nur dort auf der Karte, wo ihn jemand eingetragen hat. Die Karte ist maßstabsgetreu und hat noch keine Straßen.",
   "fcm_save": "Orte speichern",
-  "fcm_scale": "Ein Quadrat ist etwa {n} km breit.",
   "fcm_title": "Kunden auf der Karte",
-  "fcm_why_none": "Wählen Sie mindestens ein Quadrat mit Kunden.",
+  "fcm_why_none": "Wählen Sie mindestens einen Kunden.",
   "fcm_why_place": "Fügen Sie zwei Zahlen ein: zuerst Nord oder Süd, dann Ost oder West.",
   "fcm_why_planning": "Beginnen Sie ein neues Modell, um Gebiete auf der Karte zu ändern.",
   "fcm_why_rest": "Das würde ändern, was das Gebiet umfasst. Geben Sie ihm zuerst ein Land oder wählen Sie ein anderes Gebiet.",
@@ -11129,6 +11127,9 @@
   "wh_with_expiry": "Mit Ablaufdatum",
   "wh_write_off_rule": "Eine Abschreibung wartet auf eine Führungskraft oder den Inhaber, nie auf die beantragende Person.",
   "wh_write_offs": "Abschreibungen",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "fcm_in": "Vergrößern",
+  "fcm_out": "Verkleinern",
+  "fcm_view": "Alle angezeigten auswählen"
  }
 }

@@ -5143,7 +5143,6 @@
   "fc_why_territory": "Choisissez un territoire du modèle en service.",
   "fc_why_waiting": "Un transfert pour ce client est déjà en attente.",
   "fcm_chosen": "Sélection : {n}.",
-  "fcm_closer": "Voir de plus près",
   "fcm_col_across": "Plus grande distance",
   "fcm_col_missing": "Hors de la carte",
   "fcm_col_place": "Lieu",
@@ -5152,14 +5151,13 @@
   "fcm_missing": "Pas encore sur la carte : {n}.",
   "fcm_ok_given": "{n} clients sont maintenant dans {name}. Simulez le modèle avant sa mise en service.",
   "fcm_ok_places": "{n} lieux enregistrés.",
-  "fcm_pick": "Choisissez un ou plusieurs carrés pour choisir les clients qui s'y trouvent.",
+  "fcm_pick": "Choisissez des clients sur la carte en appuyant sur leurs repères.",
   "fcm_places": "Où se trouvent les clients",
   "fcm_places_rule": "Dans n'importe quelle application de cartes, copiez les deux nombres du lieu et collez-les ici.",
   "fcm_rule": "Chaque numéro est un client et indique son territoire. Un client n'est sur la carte que là où quelqu'un l'a placé. La carte est à l'échelle et n'a pas encore de rues.",
   "fcm_save": "Enregistrer les lieux",
-  "fcm_scale": "Un carré fait environ {n} km de large.",
   "fcm_title": "Les clients sur la carte",
-  "fcm_why_none": "Choisissez au moins un carré avec des clients.",
+  "fcm_why_none": "Choisissez au moins un client.",
   "fcm_why_place": "Collez deux nombres : d'abord nord ou sud, puis est ou ouest.",
   "fcm_why_planning": "Commencez un nouveau modèle pour modifier les territoires depuis la carte.",
   "fcm_why_rest": "Cela changerait ce que couvre le territoire. Donnez-lui d'abord un pays ou choisissez un autre territoire.",
@@ -11129,6 +11127,9 @@
   "wh_with_expiry": "Avec date de péremption",
   "wh_write_off_rule": "Une mise au rebut attend un responsable ou le propriétaire, jamais la personne qui la demande.",
   "wh_write_offs": "Mises au rebut",
-  "wh_yes": "Oui"
+  "wh_yes": "Oui",
+  "fcm_in": "Zoom avant",
+  "fcm_out": "Zoom arrière",
+  "fcm_view": "Choisir tous ceux affichés"
  }
 }

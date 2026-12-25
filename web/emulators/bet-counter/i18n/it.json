@@ -105,7 +105,7 @@
   "bt_sample_win": "biglietto vincente",
   "bt_sample_win_second": "biglietto vincente che richiede una seconda persona",
   "bt_scan_hint": "Tenga il codice della schedina sotto lo scanner sotto lo schermo.",
-  "bt_scan_samples": "Nessun biglietto cartaceo qui: scegli un biglietto di esempio da scansionare",
+  "bt_scan_samples": "Nessun biglietto cartaceo qui: scelga un biglietto di esempio da scansionare",
   "bt_second": "Un secondo addetto approva",
   "bt_second_needed": "I pagamenti da {amount} in su richiedono un secondo addetto.",
   "bt_send": "Invia all'operatore",

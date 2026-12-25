@@ -207,7 +207,7 @@
    ],
    "date": "2026-12-25",
    "fingerprint": "015152433d959fe63ed4ab8c14ab9511269150222b477eb3fd58cfb7e9ca33d0",
-   "retranslated": 0,
+   "retranslated": 4,
    "texts": 82
   },
   "fields": {
@@ -359,10 +359,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-24",
-   "fingerprint": "4193f92d0bd6233441b61b8f6ead611eb5ccd28d6f1d4b62702027eff15a9f07",
-   "retranslated": 3,
-   "texts": 456
+   "date": "2026-12-25",
+   "fingerprint": "86a4bf33741de269905ec91138466c450ffc6e5a57631bfbb28dafe13323a711",
+   "retranslated": 17,
+   "texts": 473
   },
   "market": {
    "checks": [
@@ -738,8 +738,8 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "2521960c04f7e59e2859cd2589033bef55a67774571d35261512c1393a44bebf",
-   "retranslated": 3,
+   "fingerprint": "4515cb763b5552cf8a8f3bee1070f4e89fb9cba7903733b1884e2a37489de9c8",
+   "retranslated": 126,
    "texts": 245
   },
   "survey-page": {

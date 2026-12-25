@@ -5143,7 +5143,6 @@
   "fc_why_territory": "Välj ett område i den gällande modellen.",
   "fc_why_waiting": "En flytt för den här kunden väntar redan.",
   "fcm_chosen": "Valda: {n}.",
-  "fcm_closer": "Titta närmare",
   "fcm_col_across": "Längsta avstånd",
   "fcm_col_missing": "Inte på kartan",
   "fcm_col_place": "Plats",
@@ -5152,14 +5151,13 @@
   "fcm_missing": "Ännu inte på kartan: {n}.",
   "fcm_ok_given": "{n} kunder är nu i {name}. Simulera modellen innan den börjar gälla.",
   "fcm_ok_places": "{n} platser sparade.",
-  "fcm_pick": "Välj en eller flera rutor för att välja kunderna i dem.",
+  "fcm_pick": "Välj kunder på kartan genom att trycka på deras märken.",
   "fcm_places": "Var kunderna finns",
   "fcm_places_rule": "Kopiera platsens två tal i valfri kartapp och klistra in dem här.",
   "fcm_rule": "Varje siffra är en kund och visar kundens område. En kund finns på kartan bara där någon har placerat den. Kartan är skalenlig och har inga gator än.",
   "fcm_save": "Spara platserna",
-  "fcm_scale": "En ruta är ungefär {n} km bred.",
   "fcm_title": "Kunder på kartan",
-  "fcm_why_none": "Välj minst en ruta med kunder.",
+  "fcm_why_none": "Välj minst en kund.",
   "fcm_why_place": "Klistra in två tal: först nord eller syd, sedan öst eller väst.",
   "fcm_why_planning": "Starta en ny modell för att ändra områden från kartan.",
   "fcm_why_rest": "Det här skulle ändra vad området omfattar. Ge det ett land först, eller välj ett annat område.",
@@ -11129,6 +11127,9 @@
   "wh_with_expiry": "Med utgångsdatum",
   "wh_write_off_rule": "En avskrivning väntar på en chef eller ägaren, aldrig den som frågar.",
   "wh_write_offs": "Avskrivningar av varor",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "fcm_in": "Zooma in",
+  "fcm_out": "Zooma ut",
+  "fcm_view": "Välj alla som visas"
  }
 }

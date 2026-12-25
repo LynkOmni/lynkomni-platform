@@ -5143,7 +5143,6 @@
   "fc_why_territory": "请从生效模型中选择区域。",
   "fc_why_waiting": "该客户的转移已在等待中。",
   "fcm_chosen": "已选：{n}。",
-  "fcm_closer": "放大查看",
   "fcm_col_across": "最远距离",
   "fcm_col_missing": "不在地图上",
   "fcm_col_place": "地点",
@@ -5152,14 +5151,13 @@
   "fcm_missing": "尚未在地图上：{n}。",
   "fcm_ok_given": "{n} 位客户现在属于{name}。模型生效前请先模拟。",
   "fcm_ok_places": "已保存 {n} 个位置。",
-  "fcm_pick": "选择一个或多个方格，即可选中其中的客户。",
+  "fcm_pick": "在地图上按客户的标记即可选择客户。",
   "fcm_places": "客户在哪里",
   "fcm_places_rule": "在任意地图应用中复制该位置的两个数字，然后粘贴到这里。",
   "fcm_rule": "每个数字代表一位客户，并显示其所属区域。只有有人标注过位置的客户才会出现在地图上。地图按比例绘制，暂无街道。",
   "fcm_save": "保存位置",
-  "fcm_scale": "每个方格约宽 {n} 公里。",
   "fcm_title": "地图上的客户",
-  "fcm_why_none": "请至少选择一个有客户的方格。",
+  "fcm_why_none": "请至少选择一位客户。",
   "fcm_why_place": "请粘贴两个数字：先是北或南，再是东或西。",
   "fcm_why_planning": "要从地图更改区域，请先新建一个模型。",
   "fcm_why_rest": "这会改变该区域的覆盖范围。请先为它设置国家，或选择其他区域。",
@@ -11129,6 +11127,9 @@
   "wh_with_expiry": "有到期日",
   "wh_write_off_rule": "报废等待经理或所有者批准，绝不由申请人批准。",
   "wh_write_offs": "报废",
-  "wh_yes": "是"
+  "wh_yes": "是",
+  "fcm_in": "放大",
+  "fcm_out": "缩小",
+  "fcm_view": "选择所有显示的客户"
  }
 }

@@ -5143,7 +5143,6 @@
   "fc_why_territory": "Yürürlükteki modelden bir bölge seçin.",
   "fc_why_waiting": "Bu müşteri için bekleyen bir taşıma zaten var.",
   "fcm_chosen": "Seçilen: {n}.",
-  "fcm_closer": "Yakından bak",
   "fcm_col_across": "En uzak mesafe",
   "fcm_col_missing": "Haritada değil",
   "fcm_col_place": "Yer",
@@ -5152,14 +5151,13 @@
   "fcm_missing": "Henüz haritada değil: {n}.",
   "fcm_ok_given": "{n} müşteri artık {name} içinde. Yürürlüğe girmeden önce modeli simüle edin.",
   "fcm_ok_places": "{n} yer kaydedildi.",
-  "fcm_pick": "İçindeki müşterileri seçmek için bir veya daha fazla kare seçin.",
+  "fcm_pick": "Haritada işaretlerine basarak müşterileri seçin.",
   "fcm_places": "Müşteriler nerede",
   "fcm_places_rule": "Herhangi bir harita uygulamasında yerin iki sayısını kopyalayıp buraya yapıştırın.",
   "fcm_rule": "Her sayı bir müşteridir ve bölgesini gösterir. Bir müşteri haritada yalnızca birinin yerleştirdiği yerde görünür. Harita ölçeklidir ve henüz sokak içermez.",
   "fcm_save": "Yerleri kaydet",
-  "fcm_scale": "Bir kare yaklaşık {n} km genişliğindedir.",
   "fcm_title": "Haritadaki müşteriler",
-  "fcm_why_none": "İçinde müşteri olan en az bir kare seçin.",
+  "fcm_why_none": "En az bir müşteri seçin.",
   "fcm_why_place": "İki sayı yapıştırın: önce kuzey veya güney, sonra doğu veya batı.",
   "fcm_why_planning": "Bölgeleri haritadan değiştirmek için yeni bir model başlatın.",
   "fcm_why_rest": "Bu, bölgenin neyi kapsadığını değiştirir. Önce ona bir ülke verin veya başka bir bölge seçin.",
@@ -11129,6 +11127,9 @@
   "wh_with_expiry": "Son kullanma tarihli",
   "wh_write_off_rule": "Bir imha, isteyen kişiyi değil, bir yöneticiyi ya da sahibi bekler.",
   "wh_write_offs": "İmhalar",
-  "wh_yes": "Evet"
+  "wh_yes": "Evet",
+  "fcm_in": "Yakınlaştır",
+  "fcm_out": "Uzaklaştır",
+  "fcm_view": "Görünenlerin tümünü seç"
  }
 }
