@@ -15,10 +15,20 @@ R = Q.REG["answers"]
 TOKEN = re.compile(r"\d{1,2}[:h.]\d{2}(?:\s*(?:[–-]|to)\s*\d{1,2}[:h.]\d{2})?|\d+(?:[ ,.'\u202f\u066c]\d{3})*(?:[.,]\d+)?")
 
 
+JOINED = "\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3005-\u30ff\u3400-\u9fff\uf900-\ufaff"      # writing without spaces between words: Thai, Lao, Burmese, Khmer, Japanese, Chinese
+
+
 def names_in(text, names):
-    """Which names stand in the text as whole words, whatever the capitals."""
+    """Which names stand in the text as whole words, whatever the capitals. Where a language writes its words together, a neighbour letter does not count."""
     t = f" {plain(text)} "
-    return [n for n in names if re.search(rf"(?<!\w){re.escape(plain(n))}(?!\w)", t)]
+    return [n for n in names if (x := plain(n)) and re.search(rf"(?:(?<!\w)|(?<=[{JOINED}])|(?=[{JOINED}])){re.escape(x)}(?:(?!\w)|(?=[{JOINED}])|(?<=[{JOINED}]))", t)]
+
+
+def tone(text, mine, good, bad):
+    """How an answer speaks of the business, by the business's own words, in the sentences that name it: good, bad, both or none."""
+    l = [x for x in re.split(r"[.!?\n\u0964\u061f\u06d4\u3002\uff01\uff1f\u1362]+", text) if names_in(x, mine)]
+    g, b = any(names_in(x, good) for x in l), any(names_in(x, bad) for x in l)
+    return "both" if g and b else "good" if g else "bad" if b else "none"
 
 
 def states(text, value):
@@ -39,7 +49,7 @@ class QueryAsk:
         create table if not exists qy_ai(owner text, assistant text, name text, secret_ref text, by_who text, since integer, most integer, state text, primary key(owner, assistant));
         create table if not exists qy_question(owner text, site text, question text, fact text, at integer, primary key(owner, site, question));
         create table if not exists qy_name(owner text, site text, name text, mine integer, primary key(owner, site, name));
-        create table if not exists qy_answer(id integer primary key, owner text, site text, assistant text, question text, day text, named integer, rivals text, cited text, fact text, said text, how text, text text, unique(owner, site, assistant, question, day));""")
+        create table if not exists qy_answer(id integer primary key, owner text, site text, assistant text, question text, day text, named integer, rivals text, cited text, fact text, said text, how text, text text, tone text, unique(owner, site, assistant, question, day));""")
         cloud.asks = s
 
     # ---- the account: online, by the owner alone
@@ -108,11 +118,11 @@ class QueryAsk:
         names = s.db.execute("select name, mine from qy_name where owner=? and site=?", (owner, site)).fetchall()
         hit, cited = set(names_in(r["text"], [n for n, _ in names])), sorted({h for h in map(s.q.host_of, r.get("cited", [])) if h})[:20]
         named = any(n in hit for n, mine in names if mine) or site in cited or bool(re.search(rf"(?<![\w.-]){re.escape(site)}(?![\w-])", r["text"].lower()))
-        how, said = None, None
+        how, said, tw = None, None, s.q.see.tones(owner, site)
         if fact is not None:
             v = s.db.execute("select value from qy_fact where owner=? and site=? and name=?", (owner, site, fact)).fetchone()
             if v: how, said = states(r["text"], v[0])
-        s.db.execute("insert or ignore into qy_answer(owner, site, assistant, question, day, named, rivals, cited, fact, said, how, text) values(?,?,?,?,?,?,?,?,?,?,?,?)", (owner, site, a["assistant"], question, today, int(named), json.dumps(sorted(n for n, mine in names if not mine and n in hit)), json.dumps(cited), fact, said, how, r["text"][:R["text_max"]]))
+        s.db.execute("insert or ignore into qy_answer(owner, site, assistant, question, day, named, rivals, cited, fact, said, how, text, tone) values(?,?,?,?,?,?,?,?,?,?,?,?,?)", (owner, site, a["assistant"], question, today, int(named), json.dumps(sorted(n for n, mine in names if not mine and n in hit)), json.dumps(cited), fact, said, how, r["text"][:R["text_max"]], tone(r["text"], [*(n for n, m in names if m), site], [w["word"] for w in tw if w["good"]], [w["word"] for w in tw if not w["good"]]) if named and tw else None))
         if how in ("right", "other"): s._note(owner, site, a["name"], question, fact, said, named, today)
 
     def _note(s, owner, site, name, question, fact, said, named, today):
@@ -149,8 +159,9 @@ class QueryAsk:
         for a, d in sorted(by.items()):
             bp = [(2 * y * 10_000 + n) // (2 * n) for n, y in d.values()]; ok = len(bp) >= R["repeat_min"]
             out.append({"assistant": s._title(owner, a), "asked": sum(n for n, _ in d.values()), "low_bp": min(bp) if ok else None, "high_bp": max(bp) if ok else None})
+        said = dict(s.db.execute("select tone, count(*) from qy_answer where owner=? and site=? and day>=? and tone is not null group by tone", (owner, site, since)))
         top = lambda m: [{"name": k, "n": v} for k, v in sorted(m.items(), key=lambda x: (-x[1], x[0]))[:20]]
-        return {"asked": total, "assistants": out, "rivals": top(rivals), "cited": top(cited), "look": [{"id": i, "assistant": s._title(owner, a), "question": q, "fact": f, "text": x} for i, a, q, f, x in s.db.execute("select id, assistant, question, fact, text from qy_answer where owner=? and site=? and how='unsure' and text<>'' order by day desc, id limit 50", (owner, site)).fetchall()]}
+        return {"tone": {k: said.get(k, 0) for k in ("good", "bad", "both", "none")} if sum(said.values()) >= Q.REG["privacy"]["min_group"] else None, "asked": total, "assistants": out, "rivals": top(rivals), "cited": top(cited), "look": [{"id": i, "assistant": s._title(owner, a), "question": q, "fact": f, "text": x} for i, a, q, f, x in s.db.execute("select id, assistant, question, fact, text from qy_answer where owner=? and site=? and how='unsure' and text<>'' order by day desc, id limit 50", (owner, site)).fetchall()]}
 
     def questions(s, owner, site): return [{"question": q, "fact": f} for q, f in s.db.execute("select question, fact from qy_question where owner=? and site=? order by at, question", (owner, site))]
     def names(s, owner, site): return [{"name": n, "mine": bool(m)} for n, m in s.db.execute("select name, mine from qy_name where owner=? and site=? order by mine desc, name", (owner, site))]

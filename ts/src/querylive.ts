@@ -6,6 +6,7 @@ import type { QyLink, QyLinkList } from "./queryown.js";
 import type { QyHist, QyHistKind, QyHistRow } from "./queryhist.js";
 import { qyWrongDesk } from "./querydesk.js";
 import type { QyFact, QyNoted } from "./querydesk.js";
+import type { QyWay } from "./querysee.js";
 import { QUERY_REG } from "./query.generated.js";
 import { qyCheck, qyFirst, qyHealth } from "./querycheck.js";
 import type { QyFinding, QyPage } from "./querycheck.js";
@@ -52,7 +53,7 @@ export interface QyDoors {
 }
 export type QyNews = "query_site_down" | "query_site_hidden" | "query_fall" | "query_links_attack" | "query_report_ready" | "query_wrong_answer" | "query_fix_waiting" | "query_source_stopped";
 /** A change made on this device, in its own order. The device writes queued and sent; accepted and failed come from the cloud alone (services/query_keep.py). */
-export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law" | "links" | "links_out" | "question" | "question_out" | "name" | "name_out" | "rival" | "rival_out" | "watch" | "club" | "hand" | "rival_words" | "history" | "history_out" | "no_letter" | "tag" | "limit"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
+export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law" | "links" | "links_out" | "question" | "question_out" | "name" | "name_out" | "rival" | "rival_out" | "watch" | "club" | "hand" | "rival_words" | "history" | "history_out" | "no_letter" | "tag" | "limit" | "mark" | "mark_out" | "tone" | "tone_out" | "announce"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
 /** The same name gives the same number on every device. */
 const qyClientId = (name: string): string => { let h = 0x811c9dc5, k = 0x9e3779b9; for (const c of name.toLowerCase().replace(/\s+/g, " ")) { h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193); k = Math.imul(k ^ h, 0x5bd1e995); } return `c${(h >>> 0).toString(36)}${(k >>> 0).toString(36)}`; };
 export interface QyLogLine { at: number; who: string; what: string; about: string }
@@ -168,6 +169,17 @@ export class LiveQuery {
   private limitList = new Map<string, number>();
   limit(site: string): number { return this.limitList.get(site) ?? QUERY_REG.news.limit; }
   setLimit(by: string, site: string, places: number): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); if (!Number.isSafeInteger(places) || places < 1 || places > QUERY_REG.news.limit_most) return qyNo("fields"); this.limitList.set(site, places); this.note(by, "limit", site); this.change("limit", { site, places }); return { ok: true }; }
+  // ---- notes on days, the words by which the business judges what is said of it, and telling search engines
+  private markList = new Map<string, { day: string; text: string }[]>(); private toneList = new Map<string, { word: string; good: boolean }[]>(); private announces = new Set<string>();
+  marks(site: string): readonly { day: string; text: string }[] { return this.markList.get(site) ?? []; }
+  mark(by: string, site: string, day: string, typed: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const text = qlLine(typed), l = this.marks(site); if (!text || text.length > QUERY_REG.see.note_letters || !/^\d{4}-\d{2}-\d{2}$/.test(day) || day > this.day()) return qyNo("fields"); if (l.some((m) => m.day === day && m.text === text)) return qyNo("already_done"); if (l.length >= QUERY_REG.see.notes_most) return qyNo("plan_limit"); this.markList.set(site, [...l, { day, text }].sort((a, b) => (a.day === b.day ? (a.text < b.text ? -1 : 1) : a.day < b.day ? 1 : -1))); this.note(by, "mark", day); this.change("mark", { site, day, text }); return { ok: true }; }
+  dropMark(by: string, site: string, day: string, text: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); const l = this.marks(site); if (!l.some((m) => m.day === day && m.text === text)) return qyNo("not_found"); this.markList.set(site, l.filter((m) => m.day !== day || m.text !== text)); this.note(by, "mark_removed", day); this.change("mark_out", { site, day, text }); return { ok: true }; }
+  tones(site: string): readonly { word: string; good: boolean }[] { return this.toneList.get(site) ?? []; }
+  tone(by: string, site: string, typed: string, good: boolean): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const word = qlLine(typed), l = this.tones(site).filter((x) => x.word !== word); if (!word || word.length > QUERY_REG.see.tone_letters) return qyNo("fields"); if (l.length >= QUERY_REG.see.tone_most) return qyNo("plan_limit"); this.toneList.set(site, [...l, { word, good }]); this.change("tone", { site, word, good }); return { ok: true }; }
+  dropTone(by: string, site: string, word: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); const l = this.tones(site); if (!l.some((x) => x.word === word)) return qyNo("not_found"); this.toneList.set(site, l.filter((x) => x.word !== word)); this.change("tone_out", { site, word }); return { ok: true }; }
+  announcing(site: string): boolean { return this.announces.has(site); }
+  /** Search engines hear of new, changed and gone pages only when an owner or a manager wants it. */
+  announce(by: string, site: string, on: boolean): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); if (on) this.announces.add(site); else this.announces.delete(site); this.note(by, on ? "announce_on" : "announce_off", site); this.change("announce", { site, on }); return { ok: true }; }
   // ---- a person's own labels on followed words
   private tagList = new Map<string, Map<string, Set<string>>>();
   tags(site: string, word: string): string[] { return [...(this.tagList.get(site)?.get(qyNorm(word)) ?? [])].sort(); }
@@ -215,7 +227,10 @@ export class LiveQuery {
   back(): number { this.online = true; const l = this.waiting; this.waiting = []; for (const w of l) w.run(); return l.length; }
 
   // ---- own counter and search box: totals, nobody in them
-  count(site: string, v: { day: string; page: string; kind_of_source: string; kind_of_device: string } & Record<string, unknown>): QyDo { if (!this.sites.has(site)) return qyNo("not_found"); const extra = Object.keys(v).filter((k) => !(QUERY_REG.privacy.counter_keeps as readonly string[]).includes(k)); if (extra.length) return qyNo("private"); const a = qyAddress(v.page, this.sites.get(site)!.address); if (!a || qySite(a) !== site) return qyNo("not_yours"); const k = [site, v.day, new URL(a).pathname, v.kind_of_source, v.kind_of_device].join("\n"); this.visits.set(k, (this.visits.get(k) ?? 0) + 1); return { ok: true }; }
+  /** Steps from page to page, as totals; a step is no new visit. */
+  private wayList = new Map<string, number>();
+  ways(site: string): QyWay[] { return [...this.wayList].map(([k, n]) => { const [s, from, to] = k.split("\n") as [string, string, string]; return { s, from, to, n }; }).filter((x) => x.s === site).map(({ from, to, n }) => ({ from, to, n })); }
+  count(site: string, v: { day: string; page: string; kind_of_source: string; kind_of_device: string } & Record<string, unknown>): QyDo { if (!this.sites.has(site)) return qyNo("not_found"); const extra = Object.keys(v).filter((k) => !(QUERY_REG.privacy.counter_keeps as readonly string[]).includes(k)); if (extra.length) return qyNo("private"); const a = qyAddress(v.page, this.sites.get(site)!.address); if (!a || qySite(a) !== site) return qyNo("not_yours"); const page = new URL(a).pathname; if (typeof v["before"] === "string") { const k = [site, v["before"], page].join("\n"); this.wayList.set(k, (this.wayList.get(k) ?? 0) + 1); return { ok: true }; } const k = [site, v.day, page, v.kind_of_source, v.kind_of_device].join("\n"); this.visits.set(k, (this.visits.get(k) ?? 0) + 1); return { ok: true }; }
   visitsOf(site: string, by: "page" | "source" | "device" | "day"): Record<string, number> { const at = { day: 1, page: 2, source: 3, device: 4 }[by], o: Record<string, number> = {}; for (const [k, n] of this.visits) { const p = k.split("\n"); if (p[0] === site) o[p[at]!] = (o[p[at]!] ?? 0) + n; } return o; }
   /** Words typed in the website's search box. Anything that looks like a person is thrown away before it is counted. */
   searched(site: string, typed: string, found: boolean): "counted" | "thrown_away" { const w = qyNorm(typed); if (!w || /@|\d{6,}/.test(typed.replace(/[\s().-]/g, "")) || w.split(" ").length > QUERY_REG.keywords.max_words) return "thrown_away"; const k = `${site}\n${found ? "found" : "nothing"}\n${w}`; this.finds.set(k, (this.finds.get(k) ?? 0) + 1); return "counted"; }

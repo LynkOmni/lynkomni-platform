@@ -41,3 +41,11 @@ export function qyReadTable(t: QyTable): QyFileRead {
   for (const r of t.rows) { const raw = r.cells[t.word] ?? "", f = qyFault(raw), n = qfNumber(r.cells[t.count] ?? ""); if (f) { out.push({ at: r.at, why: f }); continue; } if (n === null) { out.push({ at: r.at, why: "number" }); continue; } const k = qyNorm(raw), old = good.get(k); if (old === undefined) good.set(k, n); else out.push({ at: r.at, why: old === n ? "repeat" : "two" }); }
   return { rows: t.rows.length, good, out };
 }
+/** Saves one ready file on the person's device. A page shown inside a host that saves files for it hands the file to the host, where the
+ *  person still confirms; anywhere else it is the browser's own download. */
+export function qySaveFile(name: string, type: string, text: string): void {
+  if (typeof document === "undefined") return; const blob = new Blob([text], { type });
+  const plain = (): void => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30_000); };
+  const host = (globalThis as { claude?: { use?: (n: string) => Promise<unknown> } }).claude; if (!host?.use) { plain(); return; }
+  void host.use("downloads").then((d) => { const save = (d as { save?: (r: { filename: string; data: Blob }) => Promise<unknown> } | null)?.save; if (save) save({ filename: name, data: blob }).catch(() => undefined); else plain(); }, plain);
+}

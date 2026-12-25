@@ -17,7 +17,7 @@ REG = Q.REG
 WORDS = REG["keywords"]
 OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
-KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research", "limit": "research"}
+KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "tone": "research", "tone_out": "research", "announce": "approve"}
 
 
 def norm(raw):
@@ -105,7 +105,7 @@ class QueryKeep:
             try:
                 if c["kind"] not in KINDS: raise Refused("not_known")
                 if who == "LynkAssist" or role not in REG["roles"][KINDS[c["kind"]]]: raise Refused("not_allowed")
-                about = getattr(next(x for x in (s, s.q.desk, s.q.asks, s.q.rivals, s.q.begin) if hasattr(x, "_" + c["kind"])), "_" + c["kind"])(owner, c["data"], min(t, c["at"]) if _whole(c.get("at")) else t, t)
+                about = getattr(next(x for x in (s, s.q.desk, s.q.asks, s.q.rivals, s.q.begin, s.q.see) if hasattr(x, "_" + c["kind"])), "_" + c["kind"])(owner, c["data"], min(t, c["at"]) if _whole(c.get("at")) else t, t)
                 s.db.execute("insert into qy_log(owner, at, who, what, about) values(?,?,?,?,?)", (owner, t, who, c["kind"], about))
             except (Refused, KeyError, TypeError, AttributeError) as e:
                 s.db.execute("rollback to one")
@@ -238,9 +238,9 @@ class QueryKeep:
         """The latest figure of each source with its day; sources that disagree are both shown."""
         return [{"source": a, "day": b, "value": c, **({"country": k} if k else {})} for a, b, c, k in s.db.execute("select source, max(day), value, country from qy_fig where owner=? and word=? group by source, country order by source, country", (owner, norm(word)))]
 
-    def _place(s, owner, site, word):
-        """The latest day's place: over all devices, weighed by how often the page was shown."""
-        r = s.db.execute("select sum(place_x10*shows), sum(shows) from qy_place where owner=? and site=? and word=? and place_x10 is not null and shows>0 and day=(select max(day) from qy_place where owner=? and site=? and word=?)", (owner, site, word, owner, site, word)).fetchone()
+    def _place(s, owner, site, word, until="9999"):
+        """The latest day's place, up to a day: over all devices, weighed by how often the page was shown."""
+        r = s.db.execute("select sum(place_x10*shows), sum(shows) from qy_place where owner=? and site=? and word=? and place_x10 is not null and shows>0 and day=(select max(day) from qy_place where owner=? and site=? and word=? and day<=?)", (owner, site, word, owner, site, word, until)).fetchone()
         return (2 * r[0] + r[1]) // (2 * r[1]) if r and r[1] else None
 
     def clients(s, owner): return [{"id": i, "name": n, "send": bool(x), "websites": [w for w, in s.db.execute("select site from qy_site where owner=? and client=? order by site", (owner, i))]} for i, n, x in s.db.execute("select id, name, send from qy_client where owner=? order by name", (owner,))]

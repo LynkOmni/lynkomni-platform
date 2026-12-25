@@ -1,6 +1,6 @@
 /** The one small script a customer puts on their own website (LynkQuery, improvements 14 and 24): a visitor counter without cookies and
  *  the search box <lynk-search>. It keeps nothing on the visitor's device and sends no address, name, exact referrer or typed contact:
- *  only the page, the kind of place the visitor came from and the kind of device. A browser that asks not to be followed is not counted.
+ *  only the page, the page before it on the same website, the kind of place the visitor came from and the kind of device. A browser that asks not to be followed is not counted.
  *  It never slows or breaks the page it is on: it starts after the page, and any fault stays silent.
  *
  *  <script defer src=".../lynk.js" data-to="https://..." data-count></script>   <lynk-search></lynk-search> */
@@ -32,7 +32,7 @@ export function qeStart(w: Window & typeof globalThis): void {
   const n = w.navigator as Navigator & { globalPrivacyControl?: boolean }, quiet = n.globalPrivacyControl === true || n.doNotTrack === "1" || n.webdriver === true;
   const send = (kind: string, b: Record<string, string | boolean>): void => { if (quiet) return; try { n.sendBeacon(`${to}/${kind}`, JSON.stringify(b)); } catch { /* the page matters more than a figure */ } };
   if ("count" in me.dataset) {
-    let last = ""; const one = (): void => { const page = qePage(w.location.pathname); if (page === last) return; const s = last ? "inside" : qeSource(d.referrer, w.location.hostname); last = page; send("count", { page, kind_of_source: s === "inside" ? "website" : s, first: s !== "inside", kind_of_device: qeDevice(w.innerWidth, n.maxTouchPoints > 0) }); };
+    let last = ""; const one = (): void => { const page = qePage(w.location.pathname); if (page === last) return; const s = last ? "inside" : qeSource(d.referrer, w.location.hostname), before = last || (s === "inside" ? qePage(new URL(d.referrer).pathname) : ""); last = page; send("count", { page, kind_of_source: s === "inside" ? "website" : s, first: s !== "inside", kind_of_device: qeDevice(w.innerWidth, n.maxTouchPoints > 0), ...(before && before !== page ? { before } : {}) }); };
     const start = (): void => { one(); w.addEventListener("popstate", one); w.addEventListener("pageshow", (e) => { if ((e as PageTransitionEvent).persisted) { last = ""; one(); } }); };
     if ((d as Document & { prerendering?: boolean }).prerendering) d.addEventListener("prerenderingchange", start, { once: true }); else start();
   }

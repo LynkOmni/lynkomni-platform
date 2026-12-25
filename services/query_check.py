@@ -156,6 +156,7 @@ class QueryCheck:
             s.db.execute("update qy_run set ended=?, pages=0 where id=?", (t, run)); return
         read, n = {p["address"] for p in pages} | {front}, {"new": 0, "fixed": 0, "back": 0}
         old = {(p, i): st for p, i, st in s.db.execute("select page, id, state from qy_found where owner=? and site=?", (owner, site))}
+        s.q.see.pages_seen(owner, site, pages)
         s.q.desk.changed(owner, site, [(p["address"], p.get("changed")) for p in facts.get("list") or []])
         here = set()
         for place, f in enumerate(res["findings"]):

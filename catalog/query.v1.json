@@ -153,7 +153,8 @@
    "day",
    "page",
    "kind_of_source",
-   "kind_of_device"
+   "kind_of_device",
+   "before"
   ],
   "never_kept": [
    "name",
@@ -268,7 +269,20 @@
    500,
    502,
    503
-  ]
+  ],
+  "lists": {
+   "Googlebot": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+   "bingbot": "https://www.bing.com/toolbox/bingbot.json",
+   "DuckDuckBot": "https://duckduckgo.com/duckduckbot.json",
+   "Applebot": "https://search.developer.apple.com/applebot.json",
+   "GPTBot": "https://openai.com/gptbot.json",
+   "OAI-SearchBot": "https://openai.com/searchbot.json",
+   "ChatGPT-User": "https://openai.com/chatgpt-user.json",
+   "ClaudeBot": "https://claude.com/crawling/bots.json",
+   "Claude-SearchBot": "https://claude.com/crawling/bots.json",
+   "PerplexityBot": "https://www.perplexity.ai/perplexitybot.json",
+   "CCBot": "https://index.commoncrawl.org/ccbot.json"
+  }
  },
  "adverts": {
   "libraries": [
@@ -2794,6 +2808,40 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/query.py place_moves"
+  },
+  {
+   "id": "query-robot-lists",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "Read the address lists that search engines and AI companies publish for their own robots, so false robots are recognised",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py robot_lists"
+  },
+  {
+   "id": "query-tell-engines",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Tell search engines which pages of the website are new, changed or gone, when the owner or a manager switched it on",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py tell_engines"
   }
  ],
  "connections": [
@@ -3000,7 +3048,8 @@
   "pages_a_day": 5000,
   "a_minute": 3000,
   "keep_months": 25,
-  "script_max_bytes": 14000
+  "script_max_bytes": 14000,
+  "ways_a_day": 5000
  },
  "search_box": {
   "pages": 2000,
@@ -3022,5 +3071,15 @@
  "news": {
   "limit": 3,
   "limit_most": 50
+ },
+ "see": {
+  "notes_most": 500,
+  "note_letters": 120,
+  "tone_most": 100,
+  "tone_letters": 40,
+  "list_most": 50000,
+  "tell_most": 10000,
+  "ranges_days": 30,
+  "ranges_most": 5000
  }
 }

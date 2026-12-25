@@ -23,6 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "catalog", "query.v1.json"), encoding="utf-8") as _f:
     REG = json.load(_f)
 ROBOT = REG["robot"]
+LISTS = frozenset(REG["logs"]["lists"].values())      # the robots' owners publish these files for everyone
 AGENT = f"Mozilla/5.0 (compatible; {ROBOT['name']}/1.0; +https://lynkomni.com/robot)"
 COUNTER = REG["counter"]
 HOPS = 5
@@ -128,7 +129,7 @@ def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_conn
     for _ in range(HOPS + 1):
         u = urllib.parse.urlsplit(url)
         port = u.port or (443 if u.scheme == "https" else 80)
-        if u.scheme not in ("http", "https") or not u.hostname or u.username or u.password or port not in (80, 443) or len(url) > ROBOT["address_max"] or search_engine(url):
+        if u.scheme not in ("http", "https") or not u.hostname or u.username or u.password or port not in (80, 443) or len(url) > ROBOT["address_max"] or (search_engine(url) and url not in LISTS):
             raise PermissionError("not an address we visit")
         try:
             sock = connect((public_address(u.hostname, port, resolve), port), timeout)
@@ -191,6 +192,8 @@ class QueryCloud:
         s.rivals = QueryRivals(s)
         from services.query_start import QueryStart
         s.begin = QueryStart(s)
+        from services.query_see import QuerySee
+        s.see = QuerySee(s)
 
     # ---- websites
     def tier(s, owner):
@@ -355,12 +358,15 @@ class QueryCloud:
         t = _now(now)
         who = s._from(key, origin, agent, t)
         b = _small(body)
-        if who and b and set(b) <= {"page", "kind_of_source", "kind_of_device", "first"} and b.get("kind_of_source") in COUNTER["sources"] and b.get("kind_of_device") in COUNTER["devices"] and isinstance(b.get("first"), bool) and isinstance(b.get("page"), str) and b["page"].startswith("/"):
+        if who and b and set(b) <= {"page", "kind_of_source", "kind_of_device", "first", "before"} and b.get("kind_of_source") in COUNTER["sources"] and b.get("kind_of_device") in COUNTER["devices"] and isinstance(b.get("first"), bool) and isinstance(b.get("page"), str) and b["page"].startswith("/"):
             owner, site = who
             day, page = time.strftime("%Y-%m-%d", time.gmtime(t)), clean_page(b["page"])
             if not s.db.execute("select 1 from qy_visit where owner=? and site=? and day=? and page=? limit 1", (owner, site, day, page)).fetchone() and s.db.execute("select count(distinct page) from qy_visit where owner=? and site=? and day=?", (owner, site, day)).fetchone()[0] >= COUNTER["pages_a_day"]:
                 page = "/*"
             s.db.execute("insert into qy_visit values(?,?,?,?,?,?,1,?) on conflict do update set views=views+1, visits=visits+excluded.visits", (owner, site, day, page, b["kind_of_source"] if b["first"] else "inside", b["kind_of_device"], int(b["first"])))
+            came = b.get("before")
+            if not b["first"] and isinstance(came, str) and came.startswith("/") and page != "/*" and (came := clean_page(came)) != page and s.db.execute("select 1 from qy_visit where owner=? and site=? and day=? and page=? limit 1", (owner, site, day, came)).fetchone() and (s.db.execute("select 1 from qy_way where owner=? and site=? and day=? and came=? and page=?", (owner, site, day, came, page)).fetchone() or s.db.execute("select count(*) from qy_way where owner=? and site=? and day=?", (owner, site, day)).fetchone()[0] < COUNTER["ways_a_day"]):
+                s.db.execute("insert into qy_way values(?,?,?,?,?,1) on conflict do update set n=n+1", (owner, site, day, came, page))      # one step, only between pages counted that day
         s.db.commit()
 
     def found(s, key, origin, agent, body, now=None):
@@ -398,7 +404,7 @@ class QueryCloud:
         y, m = (int(x) for x in time.strftime("%Y %m", time.gmtime(_now(now))).split())
         n = y * 12 + m - 1 - COUNTER["keep_months"]
         day = f"{n // 12:04d}-{n % 12 + 1:02d}-01"
-        gone = sum(s.db.execute(f"delete from {x} where day<?", (day,)).rowcount for x in ("qy_visit", "qy_find")); s.db.commit()
+        gone = sum(s.db.execute(f"delete from {x} where day<?", (day,)).rowcount for x in ("qy_visit", "qy_find", "qy_way")); s.db.commit()
         return gone
 
     # ---- drafts wait for a person
@@ -434,7 +440,7 @@ class QueryCloud:
         """Everything of a business that leaves."""
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
         for t in ("qy_site", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
-        s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.asks.forget(owner); s.rivals.forget(owner); s.begin.forget(owner); s.db.commit()
+        s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.asks.forget(owner); s.rivals.forget(owner); s.begin.forget(owner); s.see.forget(owner); s.db.commit()
 
 
 class QueryAutomations:
@@ -504,7 +510,13 @@ class QueryAutomations:
         for x in l: s._tell(subject, "query_place_moved", f"{x['website']} {x['word']}", "query-place-moves")
         return {"words": [x["word"] for x in l]} if l else None
 
-    def handlers(s): return {"query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
+    def robot_lists(s, subject, payload, now=None):
+        n = s.q.see.robot_lists(now); return {"lists": n} if n else None
+
+    def tell_engines(s, subject, payload, now=None):
+        d = s.q.see.tell(subject, now); return {"told": d} if d else None
+
+    def handlers(s): return {"query-robot-lists": s.robot_lists, "query-tell-engines": s.tell_engines, "query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
 
 
 def register(flow, platform, cloud):

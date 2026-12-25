@@ -95,3 +95,19 @@ class SandboxTopicInterest(TopicInterest):
     """SANDBOX: a calm topic, and one that rises when its name holds "sourdough"."""
 
     def weeks(self, word, n): return [100] * (n - 2) + ([260, 300] if "sourdough" in word else [100, 100])
+
+
+class TellEngines:
+    """The open way search engines share for being told that a page is new, changed or gone. Free; it needs the website's own key file."""
+
+    def tell(self, host, key, addresses):
+        """"told", "refused" (the key or an address does not fit) or "busy" (tried again the next day)."""
+        raise NotImplementedError
+
+
+class SandboxTellEngines(TellEngines):
+    """SANDBOX: keeps what it was told."""
+
+    def __init__(self): self.got = []
+
+    def tell(self, host, key, addresses): self.got.append((host, list(addresses))); return "told"
