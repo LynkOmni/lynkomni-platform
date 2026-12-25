@@ -21,7 +21,7 @@ const shAdd = (day: string, n: number): string => new Date(Date.parse(`${day}T00
 export class SchoolView {
   who = "ama"; note: { ok: boolean; text: string; how?: string } | null = null; sampleOn = false; open = "";
   f: Record<string, string> = {};
-  private E: LiveSchool; private told = 0; private n = 0;
+  E: LiveSchool; private told = 0; private n = 0;
   constructor(private c: ShCtx) { this.E = this.make(); }
   private make(): LiveSchool { return new LiveSchool(SH_STAFF, () => this.c.today, () => Math.floor(Date.parse(`${this.c.today}T08:00:00Z`) / 1000) + ++this.n, () => { this.told++; }); }
   get S(): LiveSchool { return this.E; }
@@ -93,7 +93,7 @@ export class SchoolView {
   private limitWord(l: ScLimit): string { return this.t(l === "none" ? "sch_limit_none" : l === "no_records" ? "sch_limit_records" : "sch_limit_contact"); }
   private learnersPage(): string {
     const E = this.E, all = E.learners.filter((l) => l.state === "enrolled"), l = E.learner(this.open);
-    const rows = all.map((x) => [`<strong>${shEsc(x.name)}</strong>`, shEsc(x.cls ? E.cls(x.cls)!.name : ""), shEsc(E.guardians.filter((g) => g.learner === x.id).map((g) => g.person).join(", ") || "–"), this.btn(`open:${x.id}`, "acl_dispute_open")]);
+    const rows = all.map((x) => [`<strong>${shEsc(x.name)}</strong>`, shEsc(x.cls ? E.cls(x.cls)!.name : ""), shEsc(E.guardians.filter((g) => g.learner === x.id).map((g) => g.person).join(", ") || "–"), this.btn(`open:${x.id}`, "sc_show")]);
     const g = l ? E.guardians.filter((x) => x.learner === l.id) : [];
     const one = l ? this.section(l.name, `${g.length ? this.table(["sch_guardian", "of_entity_household", "sch_limit"], g.map((x) => [shEsc(x.person), shEsc(x.household), shEsc(this.limitWord(x.limit))])) : `<p class="note">${shEsc(this.t("so_none"))}</p>`}
       <div class="acl-form">${this.field("schGName", "gname", "sch_guardian", "Nadia")}${this.field("schGHome", "ghome", "of_entity_household", "1")}</div><div class="acl-acts">${this.btn("guardian", "sch_add_guardian")}</div>
@@ -123,7 +123,7 @@ export class SchoolView {
     const w = works.find((x) => x.id === this.f["work"]) ?? works.at(-1); if (w) this.f["work"] = w.id;
     const rows = E.roll(cls).map((l) => { const m = w ? E.markOf(w.id, l.id) : undefined, s = E.subject(l.id, cls, subject, term.id);
       const mine = !w ? "–" : m?.state === "proposed" ? `${m.points} / ${w.max}<br><span class="note">${shEsc(this.t("sch_proposed"))}</span>` : m ? (m.points === null ? shEsc(`${this.t("sch_excused")}: ${m.excused}`) : `${m.points} / ${w.max}`) : shEsc(this.t("acl_acq_missing"));
-      const box = w ? `<input id="schP${l.id}" aria-label="${shEsc(`${this.t("pl_col_points")} · ${l.name}`)}" data-in="of:sch:f:p_${l.id}" inputmode="numeric" autocomplete="off" value="${shEsc(this.f[`p_${l.id}`] ?? "")}" placeholder="${shEsc(this.t("of_grid_eg", { x: String(Math.round(w.max * 0.7)) }))}">${m?.state === "proposed" ? this.btn(`confirm:${l.id}`, "sch_confirm") : ""}` : "";
+      const box = w ? `<input id="schP${l.id}" aria-label="${shEsc(`${this.t("pl_col_points")} · ${l.name}`)}" data-in="of:sch:f:p_${l.id}" inputmode="numeric" autocomplete="off" value="${shEsc(this.f[`p_${l.id}`] ?? "")}" placeholder="${shEsc(this.t("of_grid_eg", { x: String(Math.round(w.max * 0.7)) }))}">${m?.state === "proposed" ? `<div class="acl-acts">${this.btn(`confirm:${l.id}`, "sch_confirm")}</div>` : ""}` : "";
       return [`<strong>${shEsc(l.name)}</strong>`, mine, `${shEsc(this.share(s.bp))}${s.band ? ` · ${shEsc(s.band)}` : ""}`, box]; });
     return `${this.top("sch_marks")}<div class="acl-form">${this.select("schMCls", "cls", "sch_class", this.classes())}${pick}${works.length ? this.select("schMWork", "work", "sch_work", works.map((x) => [x.id, `${x.title} · ${this.share(x.weight)}`])) : ""}${this.field("schMWhy", "why", "sch_change_why", this.t("sch_why_eg"))}</div>
       <p class="note">${shEsc(`${term.name} · ${term.from} – ${term.to}`)}</p>${works.length ? `${this.table(["sch_learner", "sch_mark", "sch_term_mark", "pl_col_points"], rows, [2])}<div class="acl-acts">${this.btn("marks", "acl_save", "primary")}</div>` : `<p class="note">${shEsc(this.t("so_none"))}</p>`}
@@ -132,12 +132,12 @@ export class SchoolView {
 
   private cardsPage(): string {
     const E = this.E, cls = this.cls(), term = this.termNow(); if (!term) return `${this.top("sch_cards")}<p class="note">${shEsc(this.t("sch_first"))}</p>`;
-    const rows = E.roll(cls).map((l) => { const c = E.card(l.id, term.id); return [`<strong>${shEsc(l.name)}</strong>`, shEsc(c ? `${this.t(c.state === "draft" ? "of_state_draft" : "fw_state_published")} · ${this.t("gl_col_version")} ${c.version}` : this.t("fb_todo_missing")), this.btn(`card:${l.id}`, "acl_dispute_open")]; });
+    const rows = E.roll(cls).map((l) => { const c = E.card(l.id, term.id); return [`<strong>${shEsc(l.name)}</strong>`, shEsc(c ? `${this.t(c.state === "draft" ? "of_state_draft" : "fw_state_published")} · ${this.t("gl_col_version")} ${c.version}` : this.t("fb_todo_missing")), this.btn(`card:${l.id}`, "sc_show")]; });
     const l = E.learner(this.open), c = l ? E.card(l.id, term.id) : undefined, live = l?.cls ? E.cls(l.cls)!.subjects.map((s) => E.subject(l.id, l.cls!, s.subject, term.id)) : [], h = l ? E.here(l.id, term.from, term.to) : null;
     const show = c?.state === "published" ? c.subjects : live, missing = show.filter((s) => s.missing.length);
     const one = l ? this.section(l.name, `${this.table(["sch_subject", "sch_term_mark"], show.map((s) => [shEsc(s.subject), `${shEsc(this.share(s.bp))}${s.band ? ` · ${shEsc(s.band)}` : ""}${s.missing.length ? `<br><span class="note">${shEsc(this.t("sch_missing", { list: s.missing.join(", ") }))}</span>` : ""}`]), [1])}
       <p>${shEsc(this.t("sch_here", { share: this.share(c?.state === "published" ? c.here_bp : h?.bp ?? null) }))}</p>${c ? `<p><strong>${shEsc(this.t("sch_comment"))}:</strong> <span dir="auto">${shEsc(c.comment)}</span> · ${shEsc(this.name(c.by))}</p>` : ""}${c?.state === "published" ? `<p class="note">${shEsc(this.t("sch_approved_by", { name: this.name(c.approved_by ?? "") }))}</p>` : ""}
-      ${c?.state === "draft" ? `<div class="acl-acts">${this.btn(`publish:${c.id}`, "sd_publish", "primary")}</div>` : ""}<div class="acl-form">${this.field("schCom", "comment", "sch_comment", this.t("sch_comment_eg"))}${c?.state === "published" ? this.field("schCWhy", "why", "sch_change_why", this.t("sch_why_eg")) : ""}</div><div class="acl-acts">${this.btn(`draft:${l.id}`, "sch_draft")}</div>${missing.length ? "" : ""}`) : "";
+      ${c?.state === "draft" ? `<div class="acl-acts">${this.btn(`publish:${c.id}`, "sd_publish", "primary")}</div>` : ""}<label class="of-field" for="schCom"><span>${shEsc(this.t("sch_comment"))}</span><textarea id="schCom" rows="2" data-draft data-in="of:sch:f:comment" placeholder="${shEsc(this.t("of_grid_eg", { x: this.t("sch_comment_eg") }))}">${shEsc(this.f["comment"] ?? "")}</textarea></label><div class="acl-form">${c?.state === "published" ? this.field("schCWhy", "why", "sch_change_why", this.t("sch_why_eg")) : ""}</div><div class="acl-acts">${this.btn(`draft:${l.id}`, "sch_draft")}</div>${missing.length ? "" : ""}`) : "";
     return `${this.top("sch_cards")}<div class="acl-form">${this.select("schKCls", "cls", "sch_class", this.classes())}</div><p class="note">${shEsc(`${term.name} · ${term.from} – ${term.to}`)}</p>${this.table(["sch_learner", "of_col_state", "of_col_action"], rows)}${one}`;
   }
 

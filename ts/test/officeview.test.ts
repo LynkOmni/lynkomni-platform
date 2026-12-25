@@ -1131,7 +1131,7 @@ test("LynkSchool: the register, marks and report cards on the page, each by the 
   // Zoe: 24 of 30 by 40 % and 41 of 50 by 60 %: 32 + 49.2 = 81.2
   assert.ok(clean("sch_marks").includes("81.2%")); act(`confirm:${id("Max")}`); assert.ok(clean("sch_marks").includes("70%"));          // 35 of 50 alone, the quiz is excused
   put(`p_${id("Kai")}`, "51"); act("marks"); assert.equal(note(), EN["sch_why_points"]); put(`p_${id("Zoe")}`, "44"); put(`p_${id("Kai")}`, ""); act("marks"); assert.equal(note(), EN["ct_why_reason"]);
-  clean("sch_cards"); act(`card:${id("Lea")}`); const h = clean("sch_cards"), card = S.card(id("Lea"), S.terms[0]!.id)!; assert.ok(h.includes(EN["sd_publish"]!)); act(`publish:${card.id}`); assert.equal(note(), EN["sch_why_not_allowed"]);
+  clean("sch_cards"); act(`card:${id("Lea")}`); const h = clean("sch_cards"), card = S.card(id("Lea"), S.terms[0]!.id)!; assert.ok(h.includes(EN["sd_publish"]!)); act(`publish:${card.id}`); assert.equal(note(), EN["sch_why_not_allowed"]); clean("sch_register"); put("why", "Went home at once"); act(`tick:${id("Lea")}:absent`); act(`card:${id("Kai")}`); act(`card:${id("Lea")}`);
   who("ama"); act(`publish:${card.id}`); assert.equal(note(), EN["sch_why_changed"], "the register moved since it was written"); who("tia"); put("comment", "Well done"); act(`draft:${id("Lea")}`); who("ama"); act(`publish:${S.card(id("Lea"), S.terms[0]!.id)!.id}`); assert.equal(note(), EN["sch_sent"]);
   clean("sch_learners"); act(`open:${id("Zoe")}`); clean("sch_learners"); put("lwho", "Marc"); put("lim", "no_contact"); put("paper", ""); act("limit"); assert.equal(note(), EN["sch_why_paper"]);
 });

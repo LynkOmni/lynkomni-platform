@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "5533edcc3a6cfcf55d12eb57b50e725774a69afe75aa204334e3ae2a894ee56a",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -338,6 +338,7 @@
   "it_running_low": "Geht zur Neige",
   "it_sailing": "Fahrten",
   "it_sales": "Umsatz",
+  "it_school": "Schule",
   "it_seats": "Plätze",
   "it_settings": "Einstellungen",
   "it_shipments": "Sendungen",

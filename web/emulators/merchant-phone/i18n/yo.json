@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "5533edcc3a6cfcf55d12eb57b50e725774a69afe75aa204334e3ae2a894ee56a",
  "texts": {
   "account": "Àkọọ́lẹ̀",
   "active": "Ó ń ṣiṣẹ́",
@@ -338,6 +338,7 @@
   "it_running_low": "Ó ń tán",
   "it_sailing": "Àwọn ìrìnàjò",
   "it_sales": "Títà",
+  "it_school": "Ilé ìwé",
   "it_seats": "Ààyè òṣìṣẹ́",
   "it_settings": "Ètò",
   "it_shipments": "Àwọn ẹrù tí a fi ránṣẹ́",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "5533edcc3a6cfcf55d12eb57b50e725774a69afe75aa204334e3ae2a894ee56a",
  "texts": {
   "account": "खाता",
   "active": "सक्रिय",
@@ -338,6 +338,7 @@
   "it_running_low": "ख़त्म होने वाले",
   "it_sailing": "यात्राएँ",
   "it_sales": "बिक्री",
+  "it_school": "स्कूल",
   "it_seats": "सीटें",
   "it_settings": "सेटिंग",
   "it_shipments": "शिपमेंट",

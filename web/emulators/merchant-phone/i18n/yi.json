@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "5533edcc3a6cfcf55d12eb57b50e725774a69afe75aa204334e3ae2a894ee56a",
  "texts": {
   "account": "חשבון",
   "active": "אַקטיוו",
@@ -338,6 +338,7 @@
   "it_running_low": "גייט אויס",
   "it_sailing": "נסיעות",
   "it_sales": "פֿאַרקויפֿן",
+  "it_school": "שול",
   "it_seats": "זיצערטער",
   "it_settings": "אײַנשטעלונגען",
   "it_shipments": "שיקונגען",
