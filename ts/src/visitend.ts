@@ -21,6 +21,8 @@ export interface VePort {
   place: () => VePlace;
   /** True while a payment waits for the provider: the visit never ends by itself then. */
   busy: () => boolean;
+  /** Seconds more before the question, where a person looks for long without a touch (reading a paper). */
+  patience?: () => number;
   /** Clears everything the person typed, chose or saw, and goes back to the start. */
   end: () => void;
   draw: () => void;
@@ -41,7 +43,7 @@ export class VisitEnd {
     if (this.state !== "welcome") return false; this.state = "live"; this.p.draw(); return true;
   }
   tick(): void {
-    if (!this.armed) return; const quiet = Math.floor((this.p.now() - this.last) / 1000), [what, left] = veNow(this.p.place(), quiet, this.extra, this.p.busy());
+    if (!this.armed) return; const quiet = Math.floor((this.p.now() - this.last) / 1000), [what, left] = veNow(this.p.place(), quiet, this.extra + (this.p.patience?.() ?? 0), this.p.busy());
     if (what === "end") { this.finish(); return; }
     if (what === "stay") { if (this.state !== "live") { this.state = "live"; this.p.draw(); } return; }
     if (what === "welcome") {

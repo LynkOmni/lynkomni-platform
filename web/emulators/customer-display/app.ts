@@ -15,6 +15,7 @@ import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { AfterPay, afterPaymentRating } from "../../../ts/src/afterpay.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { VisitEnd } from "../../../ts/src/visitend.js";
 import { watchNames } from "../../../ts/src/names.js";
 
 declare const DATA: Build & { fx: Record<string, number>; fxDecimals: Record<string, number> };
@@ -46,6 +47,8 @@ function display(): string {
     <div class="ctot"><span>${esc(t("your_total"))}</span><strong>${esc(C.money(total))}</strong></div>${second ? `<p class="sec">${esc(t("second_currency", { amount: C.money(second.amount, second.currency), currency: cur }))}</p>` : ""}
     ${S.step === "pay" ? `<div class="cpay"><span class="qr">${icon("ui-qr")}</span><div><strong>${esc(t("pay_by_qr"))}</strong>${chip(S.payState)}<p>${esc(t("not_proof"))}</p></div></div>` : ""}${pb}</div>`;
 }
+/** The thank-you belongs to the person who just paid (ts/src/visitend.ts): it goes back to the welcome by itself. Before that, the till leads. */
+const VE = new VisitEnd({ now: Date.now, place: () => "finished", busy: () => S.step !== "thanks", draw: () => draw(), end: () => { act("clear"); } });
 function till(): string {
   return `<h3>${esc(t("customer_display"))}</h3><div class="tbtns">${products.map((p) => `<button data-act="add:${p.id}">+ ${esc(t(p.name))}</button>`).join("")}</div>
     <div class="tbtns"><button data-act="pay" ${cart.lines().length ? "" : "disabled"}>${esc(t("charge"))}</button><button data-act="clear">${esc(t("new_sale"))}</button></div>
@@ -72,10 +75,10 @@ function act(a: string): void {
   if (k === "add") { const p = products.find((x) => x.id === v); if (p) { cart.add(p); S.step = "basket"; } }
   if (k === "pay" && cart.lines().length) {
     S.step = "pay"; S.payState = S.online ? "sent" : "queued"; LOG.emit("PaymentRecorded", { payment_id: newId(), method: "other", amount: cart.total(), status: "pending_confirmation", currency: C.pack().currency });
-    window.setTimeout(() => { if (!S.online) return; S.payState = S.fail ? "failed" : "confirmed"; LOG.emit("PaymentStatusChanged", { to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server"); if (!S.fail) window.setTimeout(() => { S.step = "thanks"; draw(); }, 900); draw(); }, reducedMotion() ? 300 : 1800);
+    window.setTimeout(() => { if (!S.online) return; S.payState = S.fail ? "failed" : "confirmed"; LOG.emit("PaymentStatusChanged", { to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server"); if (!S.fail) window.setTimeout(() => { S.step = "thanks"; VE.touch(); draw(); }, 900); draw(); }, reducedMotion() ? 300 : 1800);
   }
   if (k === "clear") { cart.clear(); S.step = "welcome"; S.rated = null; }
-  if (k === "ppl" && a.startsWith("ppl:rate:") && S.step === "thanks" && S.rated === null) { const n = Number(a.slice(9)); if (PH.rate(n, "pos", S.lang)) S.rated = n; }
+  if (k === "ppl" && a.startsWith("ppl:rate:") && S.step === "thanks" && S.rated === null) { const n = Number(a.slice(9)); if (PH.rate(n, "pos", S.lang)) S.rated = n; VE.touch(); }
   if (k === "afterpay") PH.afterPayment = !PH.afterPayment;
   draw();
 }
@@ -89,7 +92,7 @@ function main(): void {
   panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   $("#panel").addEventListener("change", (e) => { if (DEV.change(e.target as HTMLElement)) return; if (panelChange(e.target as HTMLSelectElement, S, DATA, { tiers: TIERS })) panel(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); VE.tick(); }, 400);
   REFIT = fitRig($("#rig"), 760); turnNow();
 }
 main();

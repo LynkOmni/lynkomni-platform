@@ -19,6 +19,15 @@ class SharedScreens(unittest.TestCase):
         self.assertTrue({"draft", "recent_searches", "names_first", "easy_reading", "map_mine", "saved_posts"} <= set(S.forgotten())); self.assertTrue({"signin", "queue", "app_files", "sounds"}.isdisjoint(S.forgotten()))
 
 
+class EveryScreen(unittest.TestCase):
+    def test_every_customer_screen_ends_its_visit_or_says_why_not(self):
+        reg = json.loads(read("catalog/emulators.v1.json"))["emulators"]
+        for e in reg:
+            if e.get("built_in") and e.get("user") == "none": self.assertIn(e["built_in"], S.R["screens"], f"{e['id']}: a screen customers use needs its line in catalog/shared-screens.v1.json screens")
+        for page, x in S.R["screens"].items():
+            self.assertEqual("visitend.js" in read(f"web/emulators/{page}/app.ts"), x["visit"], page); self.assertTrue(x["visit"] or x.get("why"), page)
+
+
 class Names(unittest.TestCase):
     """REAL NAME UPDATE, 103.9 section 13: display names or initials only."""
 

@@ -8,6 +8,15 @@
  "finished_after_seconds": 20,
  "welcome_after_seconds": 45,
  "welcome_step_seconds": 8,
+ "reading_extra_seconds": 240,
+ "screens": {
+  "lynk-kiosk": { "visit": true },
+  "files-signing": { "visit": true, "note": "Only the signer's side; while somebody reads the document they get reading_extra_seconds more. When it ends, the tablet locks for the staff's PIN, with nothing signed." },
+  "customer-display": { "visit": true, "note": "Only the thank-you with its rating; the till drives everything before it." },
+  "order-board": { "visit": false, "why": "It shows order numbers to everybody; nobody types on it." },
+  "lynk-cdisplay": { "visit": false, "why": "It shows the ticket being served and a code to scan; nobody types on it." },
+  "lynk-dscreen": { "visit": false, "why": "It shows calls, arrivals and results to everybody; nobody types on it." }
+ },
  "names": {
   "rule": "A screen that many people see shows a person only by the display name they chose; without one, only by the first word of the business's own record, or by initials when an owner or manager chooses that. A whole name from a record, a legal name, an email address or a phone number never shows. Two people who would read the same get one more letter, then a number.",
   "how": ["display", "initials"],

@@ -4,7 +4,7 @@ import json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT))
 from core import shared_screens as S  # noqa: E402
 
-KEYS = ("ask_after_seconds", "answer_within_seconds", "more_time_seconds", "finished_after_seconds", "welcome_after_seconds", "welcome_step_seconds", "device_keeps")
+KEYS = ("ask_after_seconds", "answer_within_seconds", "more_time_seconds", "finished_after_seconds", "welcome_after_seconds", "welcome_step_seconds", "reading_extra_seconds", "device_keeps")
 PEOPLE = [["Ama Mensah", ""], ["Ama Owusu", ""], ["Aline", ""], ["Ama Mensah", "Ama M. 🙂"], ["Jean-Pierre  Habimana", ""], ["王小明", ""], ["王小明", "小明"], ["김 민수", ""], ["สมชาย ใจดี", ""], ["राम कुमार", ""], ["محمد علي", ""], ["ama@shop.com", ""], ["", ""], ["🙂", ""], ["Ama", "0788 123 456"], ["Wolfeschlegelsteinhausenbergerdorff Hubert", ""], ["Éric Ndayisaba", "é"], ["O'Neil Shaun", ""]]
 LISTS = [[["Ama Mensah", ""], ["Ama Owusu", ""], ["Eric", ""]], [["Ama Mensah", ""], ["Ama Mugisha", ""]], [["Ama", ""], ["Ama", ""]], [["王小明", ""], ["王大", ""]]]
 

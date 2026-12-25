@@ -74,6 +74,18 @@ class WhatPagesReallyKeep(unittest.TestCase):
         pg.click("#screen .ve-start"); self.assertTrue(pg.locator("#screen .khome").count(), "the first touch only wakes the screen")
         pg.go_back(); self.assertNotIn("Zenobia", pg.content(), "going back never opens someone else's visit"); ctx.close()
 
+    def test_a_signer_who_walks_away_leaves_nothing(self):
+        """The signing tablet: the signer types a name and leaves. The tablet asks, then locks for the staff; nothing is signed and nothing stays."""
+        ctx = self.browser.new_context(viewport={"width": 1280, "height": 1000}); pg = ctx.new_page(); pg.clock.install()
+        pg.goto("file://" + os.path.join(DIST, "lynkomni-files-signing.html")); pg.wait_for_selector("html[data-ready]", state="attached")
+        find = lambda: pg.evaluate("() => document.querySelector('#screen').innerText + [...document.querySelectorAll('#screen input')].map((x) => x.value).join() + JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage })")
+        pg.evaluate("() => [...document.querySelectorAll('#stateButtons button')].find((b) => b.outerHTML.includes('sign') && b.textContent.trim() === 'sign').click()")
+        for d in "4826": pg.click(f"#screen [data-act='pin:{d}']")
+        pg.wait_for_selector("#screen #fsName"); pg.click("#screen #fsName"); pg.evaluate("() => { const i = document.querySelector('#screen #fsName'); i.value = 'Zenobia Q'; i.dispatchEvent(new Event('input', { bubbles: true })); }"); self.assertIn("Zenobia", find())
+        pg.clock.run_for(62_000); self.assertTrue(pg.locator("#screen .ve-ask").count()); self.assertNotIn("Zenobia", find())
+        pg.clock.run_for(32_000); self.assertFalse(pg.locator("#screen .ve-ask, #screen #fsName, #screen .doc").count(), "locked for the staff"); self.assertTrue(pg.locator("#screen [data-act^='pin:'], #screen [data-act^='staff:']").count()); self.assertNotIn("Zenobia", find())
+        self.assertNotIn("DocumentSigned", pg.inner_text("#log")); ctx.close()
+
     def test_clear_my_settings_keeps_drafts(self):
         ctx = self.browser.new_context(viewport={"width": 1280, "height": 900})
         pg = ctx.new_page()
