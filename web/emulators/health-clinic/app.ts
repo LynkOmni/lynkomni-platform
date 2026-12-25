@@ -215,6 +215,16 @@ function listenCard(p: string): string {
     ${r.lines.length ? `<ul class="heard" data-order="fixed" data-why="steps">${r.lines.map((l) => `<li><p><span class="sub">${esc(l.who === "person" ? name(p) : who(r.by))}</span> ${heardHtml(l.text ?? "")}</p>${on ? "" : l.other !== undefined ? `<p class="sub">${esc(t("hc_ls_which"))}</p><div class="acts">${[["first", l.text], ["second", l.other]].filter(([, x]) => x).map(([k, x]) => `<button class="secondary" data-act="ls_${k}:${esc(l.id)}">${esc(x!)}</button>`).join("")}</div>` : `<div class="acts"><button class="secondary" data-act="ls_keep:${esc(l.id)}" aria-pressed="${!!l.kept}">${l.kept ? icon("ui-check") : ""}${esc(t("hc_ls_keep"))}</button></div>`}</li>`).join("")}</ul>` : ""}
     ${on ? "" : `<div class="acts">${r.lines.some((l) => l.kept) ? btn("ls_sign", t("hc_sign"), true) : ""}${btn("ls_drop", t("hc_ls_drop"))}</div>`}`);
 }
+/** A plan read by phone call, for a person with a button phone (MED-31). The clinician chooses how often; the cloud makes the calls. */
+const PC_TIMES: Readonly<Record<string, readonly number[]>> = { "1": [480], "2": [480, 1200], "3": [480, 840, 1200], "4": [420, 720, 1020, 1320] };
+const pcAt = (n: string): string => (PC_TIMES[n] ?? []).map((m) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", hour: "numeric", minute: "2-digit" }).format(Date.UTC(2026, 0, 1, 0, m))).join(", ");
+function planCard(p: string): string {
+  const rx = M.rx(p).filter((x) => !x.stopped && x.how), last = M.of(p).filter((o) => o.kind === "call_plan" || o.kind === "call_stop").at(-1); if (!rx.length) return "";
+  if (!M.allows("plan_calls")) return card("calls", t("hc_pc"), `<p class="sub">${esc(t("hc_soon"))}</p>`);
+  if (last?.kind === "call_plan") { const l = last.d.lines as { rx: string; times: number[] }[]; return card("calls", t("hc_pc"), `${list(l.map((x) => line(rx.find((y) => y.id === x.rx)?.item ?? "", pcAt(String(x.times.length)))), "")}<p class="sub" role="status">${esc(t("hc_pc_wait"))}</p><div class="acts">${btn("pc_stop", t("hc_pc_stop"))}</div>`); }
+  return card("calls", t("hc_pc"), `<p class="sub">${esc(t("hc_pc_note"))}</p>${rx.map((x) => { const k = `pc_${x.id}`, v = S.f[k] ?? "0"; return `<label class="field" for="f_${esc(k)}"><span>${esc(`${x.item} · ${t("hc_pc_often")}`)}</span><select id="f_${esc(k)}" data-field="${esc(k)}">${["0", ...Object.keys(PC_TIMES)].map((n) => `<option value="${n}"${n === v ? " selected" : ""}>${esc(n === "0" ? num(0) : `${num(Number(n))} · ${pcAt(n)}`)}</option>`).join("")}</select></label>`; }).join("")}
+    ${[["pc_shared", "hc_pc_shared"], ["pc_yes", "hc_ls_yes"]].map(([k, w]) => `<label class="tick"><input type="checkbox" data-field="${k}" ${S.f[k!] ? "checked" : ""}><span>${esc(t(w!))}</span></label>`).join("")}<div class="acts">${btn("pc_start", t("hc_pc_start"))}</div>`);
+}
 function coverCard(p: string): string {
   if (!M.allows("insurer_link")) return card("cover", t("hc_cover"), `<p class="sub">${esc(t("hc_soon"))}</p>`);
   const l = coverOf(p); if (!l) return card("cover", t("hc_cover"), `<div class="inline">${field("member", t("hc_cv_number"), "M-1041", { max: 20 })}${btn("cv_link", t("hc_add"))}</div>`);
@@ -242,6 +252,7 @@ function patient(): string {
   if (can("refer")) parts.push(card("refer", t("hc_refer"), `<div class="inline">${field("to", t("hc_refer_to"), t("hc_refer_hint"), { max: 80 })}${btn("refer", t("hc_send"))}</div>`));
   if (can("bill")) { const bills = M.of(p, "bill"), owed = bills.reduce((n, b) => n + M.owed(b.id), 0);
     parts.push(card("bill", t("hc_bill"), `<p><strong>${esc(t("hc_owed", { amount: C.money(owed) }))}</strong></p><div class="acts">${owed ? btn("cash", t("hc_cash_all"), true) : ""}${btn("bill", t("hc_add_visit", { amount: C.money(VISIT) }))}</div>`)); }
+  if (can("prescribe") || can("question")) parts.push(planCard(p));
   if (can("cover")) parts.push(coverCard(p));
   return `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(name(p))}</h2>${notice()}${parts.join("")}${can("note") && M.line().some((x) => x.p === p) ? `<div class="acts">${btn("finish", t("hc_finish"), true)}</div>` : ""}`;
 }
@@ -315,6 +326,14 @@ function act(a: string): void {
   else if (k === "seen") { if (M.confirm(u, v).ok) done(); }
   else if (k === "prescribe") { const q = whole("qty"), dd = f("days") ? whole("days") : undefined; if (!q) need("qty", t("hc_need_whole")); else if (dd === null || dd === 0) need("days", t("hc_need_whole")); else if (!f("take")) need("take"); else { const r = M.prescribe(u, p, f("item") || ITEMS[0]!, q, f("reason") || undefined, f("take"), dd ?? undefined); if (r.ok) { WARN = null; done("qty", "reason", "take", "days"); } else if (r.why === "warning" && "warnings" in r) { if (WARN) need("reason", t("hc_need")); else S.msg = null; WARN = r.warnings; } } }
   else if (k === "rx_again") { const x = M.rx(p).find((y) => y.id === v); if (x) { const r = M.prescribe(u, p, x.item, x.qty, undefined, x.how ?? undefined, x.days ?? undefined); WARN = null; if (r.ok) done(); else if (r.why === "warning" && "warnings" in r) { S.msg = null; WARN = r.warnings; S.f = { ...S.f, item: x.item, qty: String(x.qty), take: x.how ?? "", ...(x.days ? { days: String(x.days) } : {}) }; } } }   // checked again as new today; a warning opens the form, already filled in
+  else if (k === "pc_start") {
+    const l = M.rx(p).filter((x) => !x.stopped && x.how && PC_TIMES[S.f[`pc_${x.id}`] ?? ""]).map((x) => ({ rx: x.id, times: [...PC_TIMES[S.f[`pc_${x.id}`]!]!] }));
+    if (!l.length) S.msg = { level: "error", text: t("hc_need"), how: t("hc_pc_often") }; else if (!S.f.pc_yes) S.msg = { level: "error", text: t("hc_ls_ask"), how: t("hc_ls_yes") };
+    else if (S.f.pc_shared && !M.field(p, "born").value) S.msg = { level: "error", text: t("hc_need"), how: t("hc_born") };      // the call must be able to ask who answers
+    else if (!S.online) S.msg = { level: "error", text: t("offline"), how: t("hc_pc") };
+    else { M.put(u, p, "call_plan", { lines: l, shared: !!S.f.pc_shared }); done("pc_yes", "pc_shared", ...l.map((x) => `pc_${x.rx}`)); }
+  }
+  else if (k === "pc_stop") { M.put(u, p, "call_stop", {}); done(); }
   else if (k === "ls_start") { if (!S.f.ls_yes) S.msg = { level: "error", text: t("hc_ls_ask"), how: t("hc_ls_yes") }; else { const id = `L${++RUNS}`; if (LISTEN.start(id, u, p, true).ok) { TALK = { id, p, next: 0 }; done("ls_yes"); S.msg = null; } } }
   else if (TALK && k === "ls_end") { LISTEN.stop(TALK.id); S.msg = null; }
   else if (TALK && (k === "ls_stop" || k === "ls_drop")) { if (k === "ls_stop") LISTEN.stop(TALK.id, true); else LISTEN.forget(TALK.id, u); TALK = null; S.msg = { level: "success", text: t("hc_ls_gone") }; }

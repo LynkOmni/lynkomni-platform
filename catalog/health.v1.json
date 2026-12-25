@@ -1215,5 +1215,17 @@
   "courier_never_told_what": true,
   "less_says_why": true,
   "recall_open_until_all_answer": true
+ },
+ "plan_calls": {
+  "note": "A clinic's medicine plan read by phone call, for a person with a button phone (MED-31). The clinic writes the plan and the times; LynkMedix only reads them out and writes down the answers. The minutes are samples until the clinical safety officer approves them.",
+  "again_minutes": 30,
+  "tries": 3,
+  "window_minutes": 120,
+  "plan_from": 480,
+  "plan_to": 1200,
+  "plan_tries": 3,
+  "missed_in_a_row": 2,
+  "most_lines": 8,
+  "most_times": 4
  }
 }

@@ -171,5 +171,12 @@
  "hc_ls_drop": "Delete everything heard",
  "hc_ls_gone": "What was heard is deleted.",
  "hc_ls_net": "Listening needs the internet. Write the note by hand.",
- "hc_ls_lang": "Not ready in this language yet. Write the note by hand."
+ "hc_ls_lang": "Not ready in this language yet. Write the note by hand.",
+ "hc_pc": "Read the plan by phone",
+ "hc_pc_note": "Calls go to the number the person gave. Nothing is said before they confirm that the call is for them.",
+ "hc_pc_shared": "Others use this phone too",
+ "hc_pc_start": "Start the calls",
+ "hc_pc_stop": "Stop the calls",
+ "hc_pc_wait": "Reminders start when the person shows that they understand the plan.",
+ "hc_pc_often": "How often?"
 }

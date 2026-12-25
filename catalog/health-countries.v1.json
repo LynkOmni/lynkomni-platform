@@ -123,6 +123,13 @@
    "ask": "May a visit be listened to by the software, with the person's yes, to draft the note?"
   },
   {
+   "id": "plan_calls",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May a clinic, with the person's yes, have a machine call them and read out their medicine plan and its times?"
+  },
+  {
    "id": "records_abroad",
    "type": "yes_no",
    "must": false,

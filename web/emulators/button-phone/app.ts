@@ -10,10 +10,10 @@ import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { APP_HOST } from "../../../ts/src/deviceshell.js";
 import { chooseInterface } from "../../../ts/src/interfaces.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
-import { chPage, chQPage, chQStart, chQStep, chRender, chSPage, chSStart, chSStep, chStart, chStep, chHeard, chShownNames, parseSms } from "../../../ts/src/channels.js";
+import { chPage, chPPage, chPStart, chPStep, chQPage, chQStart, chQStep, chRender, chSPage, chSStart, chSStep, chStart, chStep, chHeard, chShownNames, parseSms } from "../../../ts/src/channels.js";
 import { mfPage, mfStart, mfStep } from "../../../ts/src/mapphone.js";
 import type { MfCtx, MfState } from "../../../ts/src/mapphone.js";
-import type { ChQAction, ChQCtx, ChQState, ChSCtx, ChSState, ChState } from "../../../ts/src/channels.js";
+import type { ChPCtx, ChPState, ChQAction, ChQCtx, ChQState, ChSCtx, ChSState, ChState } from "../../../ts/src/channels.js";
 import { ASK_INTENTS, nextCode, runningLate, ticketNumber, waitMinutes } from "../../../ts/src/queue.js";
 import { askAnswer } from "../../../ts/src/queueask.js";
 import type { AskIntent } from "../../../ts/src/queue.js";
@@ -41,7 +41,7 @@ const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 type Kind = "button-phone" | "feature-phone" | "basic-phone";
 const KINDS: Kind[] = ["button-phone", "feature-phone", "basic-phone"];
 const WORKING_MS = 700;
-const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
+const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "plan", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
   // MASTER UPDATE section 3: the LynkOmni account on a basic phone (identity/basic_phone.py): sign up, sign in, help, the bell
   acct: bpStart() as BpState, wrong: 0, read: new Set<string>(), created: false, ageRefusedAt: null as number | null };
 /** LynkQueue by basic phone (build section 3B; core/channels.py queue menu): a sample place whose queue keeper gives the number. The
@@ -79,6 +79,11 @@ function queueMove(): void {
 const SQ = { st: chSStart() as ChSState, survey: newId() };
 const sCtx = (): ChSCtx => ({ org: t("sample_shop"), minutes: 1, anonymous: true, questions: [{ id: "visit", type: "rating", text: t("ch_s_sample_q1") }, { id: "again", type: "yes_no", text: t("ch_s_sample_q2") }] });
 /** LynkMap by basic phone (MAP; core/channels.py map menu): the person types where they are; "*" types a sample town. Sample places, open ones first. */
+/** A clinic's medicine plan by phone call (MED-31; core/channels.py plan menu): the clinic calls, the page is read aloud and the keys answer.
+ *  Sample medicines, never medical advice. First the plan is understood; the next call is the reminder. */
+const PLN = { st: chPStart() as ChPState, knows: false, waits: 0 }, PLN_YEAR = "1961";
+const plCtx = (): ChPCtx => { const h = (x: number): string => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", hour: "numeric", minute: "2-digit" }).format(Date.UTC(2026, 0, 1, x)); return { place: t("ch_m_place"), asks_year: true, year: (x) => x === PLN_YEAR, can_wait: PLN.waits < 2, minutes: 30, due: ["a"],
+  plan: [{ id: "a", name: "Paracetamol", how: "500 mg", times: [h(8), h(14), h(20)] }, { id: "b", name: "Amoxicillin", how: "500 mg", times: [h(8), h(20)] }] }; };
 const MF = { st: mfStart() as MfState }, MF_TOWN = "Kigali", MF_CODE = "2P43+8X";
 const mfCtx = (): MfCtx => { const km = (x: number): string => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer", unitDisplay: "short", maximumFractionDigits: 1 }).format(x), line = (n: string, x: number, o: boolean | null): string => `Sample ${n}, ${km(x)}, ${t(o === null ? "mp_h_unknown" : o ? "mp_v_open" : "mp_v_closed")}`; return { names: { clinic: t("mp_h_clinic"), pharmacy: t("mp_h_pharmacy"), fuel: t("mp_h_fuel") }, place: (x) => ([MF_TOWN.toLowerCase(), MF_CODE.toLowerCase()].includes(x.trim().toLowerCase()) ? MF_TOWN : null), find: (_p, k) => (k === "clinic" ? [line("A", 1.2, true), line("C", 1.9, null), line("B", 0.8, false), line("D", 3.1, false)] : k === "pharmacy" ? [line("A", 0.4, true)] : [line("A", 2.2, true)]) }; };
 const ACCT_PIN = "4719";                 // the sample account's PIN
@@ -117,7 +122,7 @@ function channelBody(): string {
     const text = chRender(bpPage(PH.acct, acctCtx()), (k) => t(k));
     return `${head}<pre class="bussd" role="status">${esc(text)}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.acct.screen === "pin" || PH.acct.screen === "new_pin" || PH.acct.screen === "pin_again" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>${PH.acct.screen === "username" ? `<p class="bnote">${esc(t("bp_star_hint", { name: SAMPLE_USER }))}</p>` : ""}`}${soft(t("ch_send"), t("back"))}`;
   }
-  if (PH.mode === "idle") return `${head}<ol class="bmenu">${[t("ch_dial"), t("ch_text"), t("ch_voice"), t("bp_dial_account"), t("ch_q_dial"), t("ch_s_dial"), t("mp_h_near")].map((w, i) => `<li class="${i === S.sel ? "sel" : ""}">${i + 1}. ${esc(w)}</li>`).join("")}</ol><p class="bnote">${esc(t("ch_sandbox"))}</p>${soft(t("confirm"), "")}`;
+  if (PH.mode === "idle") return `${head}<ol class="bmenu">${[t("ch_dial"), t("ch_text"), t("ch_voice"), t("bp_dial_account"), t("ch_q_dial"), t("ch_s_dial"), t("mp_h_near"), t("ch_m_call")].map((w, i) => `<li class="${i === S.sel ? "sel" : ""}">${i + 1}. ${esc(w)}</li>`).join("")}</ol><p class="bnote">${esc(t("ch_sandbox"))}</p>${soft(t("confirm"), "")}`;
   if (PH.mode === "queue") {
     const text = chRender(chQPage(QQ.st, qCtx()), (k) => t(k));
     const said = PH.heard && PH.reply ? `<p class="bnote">“${esc(PH.heard)}”</p><p class="breply" role="status">${esc(PH.reply)}</p>` : "";
@@ -128,6 +133,7 @@ function channelBody(): string {
     return `${head}<pre class="bussd" role="status">${esc(text)}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   }
   if (PH.mode === "map") return `${head}<pre class="bussd" role="status">${esc(chRender(mfPage(MF.st, mfCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
+  if (PH.mode === "plan") return `${head}<pre class="bussd" role="status">${esc(chRender(chPPage(PLN.st, plCtx()), (k) => t(k)))}</pre><p class="bnote">${icon("ui-mic")} ${esc(t("ch_spoken"))}</p>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>${PLN.st.screen === "year" ? `<p class="bnote">${esc(t("bp_star_hint", { name: PLN_YEAR }))}</p>` : ""}`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "sms") return `${head}<p class="bt">${esc(t("ch_message_to"))}</p><p class="bsms">${esc(PH.sms)}_</p>${PH.reply ? `<p class="bsms in" role="status">${esc(PH.reply)}</p>` : ""}${soft(t("ch_send"), t("back"))}`;
   const text = chRender(chPage(PH.st, chCtx()), (k) => t(k));
   const spoken = PH.mode === "voice" ? `<p class="bnote">${icon("ui-mic")} ${esc(t("ch_spoken"))}</p>` : "";
@@ -147,10 +153,10 @@ function channelAct(a: string): void {
   const n = /^d(\d)$/.exec(a), long = PH.mode !== "idle" && a.startsWith("nav:") ? document.querySelector<HTMLElement>("#screen .bussd") : null;
   if (long) { long.scrollTop += a === "nav:down" ? 40 : -40; return; }      // the up and down keys read a page longer than the box
   if (PH.mode === "idle") {
-    const pickMode = (i: number): void => { PH.mode = (["ussd", "sms", "voice", "acct", "queue", "survey", "map"] as const)[i] ?? "ussd"; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
-    if (n && Number(n[1]) >= 1 && Number(n[1]) <= 7) pickMode(Number(n[1]) - 1);
+    const pickMode = (i: number): void => { PH.mode = (["ussd", "sms", "voice", "acct", "queue", "survey", "map", "plan"] as const)[i] ?? "ussd"; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); PLN.st = chPStart(PLN.knows ? "dose" : "plan"); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
+    if (n && Number(n[1]) >= 1 && Number(n[1]) <= 8) pickMode(Number(n[1]) - 1);
     else if (a === "call" || a === "soft:left") pickMode(S.sel);
-    else if (a === "nav:up") S.sel = Math.max(0, S.sel - 1); else if (a === "nav:down") S.sel = Math.min(6, S.sel + 1);
+    else if (a === "nav:up") S.sel = Math.max(0, S.sel - 1); else if (a === "nav:down") S.sel = Math.min(7, S.sel + 1);
     draw(); return;
   }
   if (a === "end" || a === "soft:right") { if (PH.mode === "sms" && PH.sms) PH.sms = PH.sms.slice(0, -1); else { PH.mode = "idle"; S.sel = 0; } draw(); return; }
@@ -186,6 +192,17 @@ function channelAct(a: string): void {
       const [st, ends, action] = chSStep(SQ.st, PH.input, sCtx()); PH.input = "";
       if (action) LOG.emit("SurveyAnswerReceived", { answer_id: newId(), survey_id: SQ.survey, version: 1, way: "basic_phone", test: false }, "server");
       SQ.st = st; PH.ended = ends;
+    }
+    draw(); return;
+  }
+  if (PH.mode === "plan") {
+    if (n) PH.input = (PH.input + n[1]).slice(0, 4); else if (a === "star" && PLN.st.screen === "year") PH.input = PLN_YEAR;
+    else if (a === "call" || a === "soft:left") {
+      const [st, ends, action] = chPStep(PLN.st, PH.input, plCtx()); PH.input = "";
+      if (action && "understood" in action) PLN.knows = true;
+      if (action && "wait" in action) PLN.waits += 1; else if (action && ("taken" in action || "not_taken" in action)) PLN.waits = 0;
+      if (action) LOG.emit("plan_call_answered", { call: "CL-1" }, "server");      // never who, which medicine or why
+      PLN.st = st; PH.ended = ends;
     }
     draw(); return;
   }

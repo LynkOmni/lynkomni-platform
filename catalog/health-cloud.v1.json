@@ -536,6 +536,41 @@
   "unshare": {
    "by": "person",
    "part": "looks"
+  },
+  "call_plan": {
+   "act": [
+    "prescribe",
+    "question"
+   ],
+   "part": "medicines"
+  },
+  "call_stop": {
+   "act": [
+    "prescribe",
+    "question"
+   ],
+   "part": "medicines",
+   "or": "person"
+  },
+  "plan_heard": {
+   "by": "machine",
+   "part": "medicines"
+  },
+  "dose_said": {
+   "by": "machine",
+   "part": "medicines"
+  },
+  "call_back": {
+   "by": "machine",
+   "part": "medicines"
+  },
+  "called_back": {
+   "act": [
+    "prescribe",
+    "question",
+    "signs"
+   ],
+   "part": "medicines"
   }
  },
  "kiosk_writes": [

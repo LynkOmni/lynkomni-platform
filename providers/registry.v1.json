@@ -4546,6 +4546,21 @@
    "blocks_note": "listening to a real visit"
   },
   {
+   "id": "plan_call_voice",
+   "name": "LynkMedix's medicine calls: a licensed voice partner and approved voices",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "No voice-call partner is signed in any country (ledger survey_voice_calls and svc_call_partner), and nobody has listened to the medicine words in each language yet. Until then services/plan_calls.py answers with SandboxPlanVoice: no phone rings.",
+   "placeholders": [
+    {
+     "file": "services/plan_calls.py",
+     "token": "SandboxPlanVoice"
+    }
+   ],
+   "done_when": "A licensed partner is connected through the Partner Hub and PlanVoice has its real adapter; a pharmacist and speakers of each language approved how the medicines and the numbers sound; and a real button phone was called in that country, with keys and sound working.",
+   "blocks_note": "a real medicine call to a person"
+  },
+  {
    "id": "chat_file_storage",
    "name": "LynkOmni's own storage for files sent in chats, in each data region",
    "blocks": [],
