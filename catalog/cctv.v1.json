@@ -345,6 +345,31 @@
  "follow": {
   "most": 5
  },
+ "cases": {
+  "rule": "While something is going on, or afterwards, a person follows it from camera to camera. LynkCCTV only offers sightings that could be the same one, by kind, colour, direction and time, never by a face; a person says yes or no to each. A case keeps the search, the moments, notes, people involved and the packs together until it is closed. The story is drafted from what is in the case, every sentence opens its own moment, and nobody can sign it before a person has checked each sentence. The person who wrote or changed it never signs alone when the site asks for two people. A closed case never changes.",
+  "facts": [
+   "seen",
+   "went",
+   "alarm",
+   "sale",
+   "gate",
+   "door",
+   "note"
+  ],
+  "parts": [
+   "reported_by",
+   "saw_it",
+   "lost_something",
+   "unknown"
+  ],
+  "outcomes": [
+   "solved",
+   "not_solved",
+   "nothing"
+  ],
+  "moment_pad_s": 10,
+  "moment_days": 365
+ },
  "log": [
   "site_added",
   "camera_added",
@@ -379,6 +404,9 @@
   "evacuation_ended",
   "tool_on",
   "tool_off",
+  "case_opened",
+  "case_signed",
+  "case_closed",
   "keep_set"
  ]
 }
