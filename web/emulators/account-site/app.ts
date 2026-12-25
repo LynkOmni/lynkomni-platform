@@ -363,7 +363,7 @@ const heldNote = (why: string): string => (why === "locked" ? off(t("lock_done")
 const fresh = (then: string): boolean => { if (S.stepup?.ok && S.stepup.then === then) { S.stepup = null; return true; } stepUp(then); return false; };
 /** A place's own name for the Back arrow and Recent (NAVIGATION UPDATE 102.10); a chat, a sign-in page or a payment has none. */
 const placeName = (address: string): string => { const [path = "", view] = address.split("?"), p = PAGES.find((x) => pagePath(x) === path); return p ? t(`page_${p}`) : path === "/" && !view ? t("page_overview") : ""; };
-const wayLook = () => ({ t: (k: string) => t(k), name: placeName });
+const wayLook = () => ({ t: (k: string) => t(k), word: "back", name: placeName });
 /** How the page was opened, from the review panel: a link, an email, a notification, a QR code and a search result all build the path behind it. */
 function arrived(page: Page): void {
   S.overlay = null; S.screen = page; draw();
