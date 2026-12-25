@@ -9435,5 +9435,21 @@
  "mk_c_safe": "Nothing in it opens, pays or is a program",
  "mk_c_free": "No other profile has this model",
  "mk_used": "Businesses that use it: {n}",
- "mk_new": "New profile"
+ "mk_new": "New profile",
+ "mk_hw_bump_bar": "Bump bar",
+ "mk_hw_camera": "Camera",
+ "mk_hw_feedback_buttons": "Feedback buttons",
+ "mk_hw_fingerprint_reader": "Fingerprint reader",
+ "mk_hw_label_printer": "Label printer",
+ "mk_hw_number_board": "Number board",
+ "mk_hw_pager": "Pager",
+ "mk_hw_receipt_printer": "Receipt printer",
+ "mk_hw_scale": "Scale",
+ "mk_hw_scanner": "Scanner",
+ "mk_hw_speaker": "Speaker",
+ "mk_way_bluetooth": "Bluetooth",
+ "mk_way_device_print": "This device's own printing",
+ "mk_way_network": "Wi-Fi or wired network",
+ "mk_way_serial": "Serial cable with a USB adapter",
+ "mk_way_usb": "USB cable"
 }

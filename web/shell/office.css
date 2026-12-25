@@ -239,3 +239,4 @@
 .dp-once { border-color: var(--status-warning-border); background: var(--status-warning-bg); }
 .hv-p { margin: 0 0 8px; }   /* the lines about an app on LynkHub */
 .mk-ok, .mk-no { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; } .mk-ok .ic, .mk-no .ic { flex: none; inline-size: 20px; block-size: 20px; } .mk-ok { color: var(--status-success-text); } .mk-no { color: var(--status-danger-text); }
+.mk-checks li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }
