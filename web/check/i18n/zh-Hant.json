@@ -6,6 +6,8 @@
  "native": "繁體中文",
  "source_sha256": "609c7c934db4dc2a937906cf19853f4efd3e001a37f7238eeee75953b5faadc1",
  "texts": {
+  "kc_board": "掃碼查驗",
+  "kc_board_sub": "您的單據、票或商品是真的嗎？用手機掃描此碼，然後輸入上面的代碼。",
   "kc_check": "核對代碼",
   "kc_code": "紙張、票券或標籤上的代碼",
   "kc_compare": "請與紙張上的內容比對。",
@@ -25,6 +27,7 @@
   "kc_h_used": "讓人入場前請先詢問經理。",
   "kc_h_wrong_day": "正確日期：{day}。",
   "kc_h_wrong_place": "請為他們指路：{place}。",
+  "kc_made": "由 {name} 於 {day} 製作",
   "kc_name": "紙張上的姓名",
   "kc_news": "未連網核對。距上次更新的天數：{n}。",
   "kc_next": "核對下一個",
@@ -360,9 +363,6 @@
   "yn_sent": "只告訴了他們「是」，沒有其他內容。",
   "yn_title": "回答是或否的問題",
   "yn_wait": "正在等待對方回答「是」",
-  "yn_yes": "對方回答了「是」",
-  "kc_board": "掃碼查驗",
-  "kc_board_sub": "您的單據、票或商品是真的嗎？用手機掃描此碼，然後輸入上面的代碼。",
-  "kc_made": "由 {name} 於 {day} 製作"
+  "yn_yes": "對方回答了「是」"
  }
 }

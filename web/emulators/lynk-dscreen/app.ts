@@ -101,7 +101,7 @@ function drawScreen(): void {
     const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<p class="tname">${esc(t("xc_play"))}</p><div class="tbtns"><button type="button" data-act="ds:fresh">${esc(t("xc_b_rate"))}</button><button type="button" data-act="ds:old">${esc(t("xc_b_day"))}</button></div>`; return;
   }
   if (S.check !== undefined) {   // LynkCheck on the wall: the shop's check page to scan, and the counter's last answer; never a name or a figure
-    const at = "shop.lynkomni.com/mamas.kitchen/check"; el.innerHTML = ckBoardHtml({ t, icon }, qrSvg(`https://${at}`, t("kc_board"), esc), at, S.check || null);
+    const at = "shop.lynkomni.com/mamas.kitchen/check"; el.innerHTML = ckBoardHtml({ t, icon }, qrSvg("https://" + at, t("kc_board"), esc), at, S.check || null);
     const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns">${["real", "cancelled", "not_real"].map((n) => `<button type="button" data-act="ds:said:${n}">${esc(t(`kc_r_${n}`))}</button>`).join("")}</div>`; return;
   }
   if (S.poll) { el.innerHTML = svScreenView(SV, look()); const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns"><button type="button" data-act="ds:vote:5">5</button><button type="button" data-act="ds:vote:2">2</button></div>`; return; }

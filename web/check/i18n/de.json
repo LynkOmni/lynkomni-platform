@@ -6,6 +6,8 @@
  "native": "Deutsch",
  "source_sha256": "609c7c934db4dc2a937906cf19853f4efd3e001a37f7238eeee75953b5faadc1",
  "texts": {
+  "kc_board": "Zum Prüfen scannen",
+  "kc_board_sub": "Ist Ihr Papier, Ihr Ticket oder Ihr Produkt echt? Scannen Sie dies mit Ihrem Telefon und geben Sie dann den Code ein.",
   "kc_check": "Code prüfen",
   "kc_code": "Code auf Papier, Ticket oder Etikett",
   "kc_compare": "Vergleichen Sie dies mit dem Papier.",
@@ -25,6 +27,7 @@
   "kc_h_used": "Fragen Sie die Leitung, bevor jemand hineingeht.",
   "kc_h_wrong_day": "Der richtige Tag: {day}.",
   "kc_h_wrong_place": "Zeigen Sie den Weg: {place}.",
+  "kc_made": "Ausgestellt von {name} am {day}",
   "kc_name": "Name auf dem Papier",
   "kc_news": "Ohne Internet geprüft. Tage seit den letzten Neuigkeiten: {n}.",
   "kc_next": "Nächsten prüfen",
@@ -360,9 +363,6 @@
   "yn_sent": "Ihr Ja wurde mitgeteilt, sonst nichts.",
   "yn_title": "Eine Ja-oder-Nein-Frage beantworten",
   "yn_wait": "Warten auf das Ja",
-  "yn_yes": "Die Person hat Ja gesagt",
-  "kc_board": "Zum Prüfen scannen",
-  "kc_board_sub": "Ist Ihr Papier, Ihr Ticket oder Ihr Produkt echt? Scannen Sie dies mit Ihrem Telefon und geben Sie dann den Code ein.",
-  "kc_made": "Ausgestellt von {name} am {day}"
+  "yn_yes": "Die Person hat Ja gesagt"
  }
 }

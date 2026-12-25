@@ -6,6 +6,8 @@
  "native": "Română",
  "source_sha256": "609c7c934db4dc2a937906cf19853f4efd3e001a37f7238eeee75953b5faadc1",
  "texts": {
+  "kc_board": "Scanați pentru verificare",
+  "kc_board_sub": "Este autentic documentul, biletul sau produsul dumneavoastră? Scanați acest cod cu telefonul, apoi scrieți codul lui.",
   "kc_check": "Verificați un cod",
   "kc_code": "Codul de pe hârtie, bilet sau etichetă",
   "kc_compare": "Comparați acestea cu hârtia.",
@@ -25,6 +27,7 @@
   "kc_h_used": "Întrebați un manager înainte să intre cineva.",
   "kc_h_wrong_day": "Ziua corectă: {day}.",
   "kc_h_wrong_place": "Arătați-le drumul: {place}.",
+  "kc_made": "Făcut de {name} la {day}",
   "kc_name": "Numele de pe hârtie",
   "kc_news": "Verificat fără internet. Zile de la ultimele noutăți: {n}.",
   "kc_next": "Verificați următorul",
@@ -360,9 +363,6 @@
   "yn_sent": "Li s-a spus da și nimic altceva.",
   "yn_title": "Răspundeți la o întrebare cu da sau nu",
   "yn_wait": "Se așteaptă un da",
-  "yn_yes": "Persoana a spus da",
-  "kc_board": "Scanați pentru verificare",
-  "kc_board_sub": "Este autentic documentul, biletul sau produsul dumneavoastră? Scanați acest cod cu telefonul, apoi scrieți codul lui.",
-  "kc_made": "Făcut de {name} la {day}"
+  "yn_yes": "Persoana a spus da"
  }
 }
