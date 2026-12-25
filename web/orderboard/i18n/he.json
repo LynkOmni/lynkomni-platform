@@ -1,0 +1,27 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "he",
+ "native": "עברית",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "קריאה חוזרת",
+  "ob_cancel": "ביטול ההזמנה",
+  "ob_collected": "נאסף",
+  "ob_look": "המספר שלך מופיע בקבלה",
+  "ob_mark_ready": "מוכן",
+  "ob_missed": "נא לשאול בדלפק",
+  "ob_new": "הזמנה חדשה",
+  "ob_not_ready": "עדיין לא מוכן",
+  "ob_page": "{n} מתוך {total}",
+  "ob_prep_none": "אין הזמנות ממתינות",
+  "ob_preparing": "בהכנה",
+  "ob_ready": "מוכן לאיסוף",
+  "ob_ready_none": "עדיין אין שום דבר מוכן",
+  "ob_say": "הזמנה {n} מוכנה. נא לאסוף אותה.",
+  "ob_stale": "המסך הזה לא מעודכן. נא לשאול בדלפק.",
+  "ob_undo": "ביטול",
+  "ob_wait": "בערך {n} דק׳"
+ }
+}

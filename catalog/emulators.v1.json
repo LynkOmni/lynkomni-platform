@@ -296,9 +296,9 @@
    "devices": [
     "LynkDScreen"
    ],
-   "built_in": null,
+   "built_in": "order-board",
    "build_section": 13,
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",

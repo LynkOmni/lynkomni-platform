@@ -22,6 +22,7 @@ import { SAMPLE_USD_RATES } from "../../../ts/src/fxsample.generated.js";
 import { sampleRate } from "../../../ts/src/samplefx.js";
 import { xbBoardView, xbPages, xbRows } from "../../../ts/src/xcboard.js";
 import type { XbLook } from "../../../ts/src/xcboard.js";
+import { ScreenShow, ssBandHtml, ssToday } from "../../../ts/src/screenshow.js";
 import { watchNames } from "../../../ts/src/names.js";
 
 declare const DATA: Build & { people: { queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
@@ -76,6 +77,14 @@ function chime(text: string, lang: string): void {
  *  practice mode, key tones and vibration, the hardware helper and the delivery menu. */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "queue.board", "Waiting room", { short_side: 1080, keys: true, speaker: true }, "tv"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => S.online, redraw: () => draw() });
+/** The business's own news and offers between calls: a sample of what the owner put on the screens. */
+const SHOW = new ScreenShow(); const OWNER = { id: "o1", role: "owner" };
+const today = (): string => ssToday(Date.now(), C.pack().tz);
+const showDay = (d: string): string => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", day: "numeric", month: "long" }).format(Date.parse(d));
+function band(lastCall: number | null): string {
+  const d = today(); SHOW.items = []; for (const [kind, title, text] of [["news", "ss_h_title", "ss_h_text"], ["offer", "p_soup", ""]] as const) SHOW.add({ kind, title: t(title), text: text ? t(text) : "", from: d, until: kind === "offer" ? ssToday(Date.now() + 5 * 86_400_000, C.pack().tz) : "" }, OWNER, Date.now(), d);
+  return ssBandHtml(SHOW.current(Date.now(), d, lastCall), { t, day: showDay, icon });
+}
 let REFIT: (() => void) | undefined;
 /** Turning (owner, 2026-11-26): Upright or Sideways from the panel; the body takes its turned shape and the screen its layout. */
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tv"), screens: [$("#screen")], turn: S.turn, width: 724, sidewaysWidth: 460, shape: { width: 1920, height: 1080, device: "queue-display" } }, REFIT);
@@ -91,7 +100,7 @@ function drawScreen(): void {
   }
   if (S.poll) { el.innerHTML = svScreenView(SV, look()); const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns"><button type="button" data-act="ds:vote:5">5</button><button type="button" data-act="ds:vote:2">2</button></div>`; return; }
   el.innerHTML = quScreenView(Q, look(), speakIn, pairCodeAt(Math.floor(Date.now() / 180_000)))
-    + `<div class="ds-keys"><button type="button" class="ghost" data-act="ds:again" ${top ? "" : "disabled"}>${esc(t("ds_say_again"))}</button><button type="button" class="ghost" data-act="ds:sound" aria-pressed="${S.sound}">${esc(t("ds_sound"))}: ${esc(t(S.sound ? "ppl_on" : "ppl_off"))}</button></div>`;
+    + band(top?.calledAt ?? null) + `<div class="ds-keys"><button type="button" class="ghost" data-act="ds:again" ${top ? "" : "disabled"}>${esc(t("ds_say_again"))}</button><button type="button" class="ghost" data-act="ds:sound" aria-pressed="${S.sound}">${esc(t("ds_sound"))}: ${esc(t(S.sound ? "ppl_on" : "ppl_off"))}</button></div>`;
   const key = top ? `${top.id}:${top.calls}` : "";
   if (top && key !== S.said) chime(quVoice(Q, top, t), W.htmlLang());
   S.said = key;
@@ -135,7 +144,7 @@ function main(): void {
     if (panelChange(el, S, DATA, { tiers: TIERS })) panel(); draw();
   });
   document.addEventListener("keydown", (e) => { if (DEV.key(e)) return; });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (!reducedMotion() && S.ticks % 15 === 0 && document.querySelector("#screen .flash")) draw(); if (S.board === "rates" && S.ticks % 25 === 0 && boardCount() > 1) { S.page = (S.page ?? 0) + 1; draw(); } }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (!reducedMotion() && S.ticks % 15 === 0 && document.querySelector("#screen .flash") || S.ticks % 30 === 0 && !S.poll && !document.activeElement?.closest("#screen, #till")) draw(); if (S.board === "rates" && S.ticks % 25 === 0 && boardCount() > 1) { S.page = (S.page ?? 0) + 1; draw(); } }, 400);
   REFIT = fitRig($("#rig"), 724); turnNow();
 }
 main();

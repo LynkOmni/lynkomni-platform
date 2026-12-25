@@ -594,7 +594,8 @@
    "school-family": "LynkMobile",
    "booking-page": "LynkMobile",
    "health-supply": "LynkTab",
-   "property-home": "LynkMobile"
+   "property-home": "LynkMobile",
+   "order-board": "LynkDScreen"
   }
  },
  "shapes": {

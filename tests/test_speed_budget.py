@@ -76,7 +76,7 @@ class TimeToSkeleton(unittest.TestCase):
     """PLACEHOLDER UPDATE 83 (row 83.6): on a first open, nothing new shows before 300 ms and the shape-matched skeleton is up soon
     after; a page with its own First open box (pageWaiting) and a device with the kit (emkit) are both measured."""
     KIT, OWN, SHELL = '[data-kit="firstopen"]', '[data-ctl="firstopen"]', "#cFirst"
-    PAGES = {"counter-tablet": KIT, "kitchen-screen": KIT, "lynk-kiosk": KIT, "lynk-dscreen": KIT,
+    PAGES = {"counter-tablet": KIT, "kitchen-screen": KIT, "lynk-kiosk": KIT, "lynk-dscreen": KIT, "order-board": KIT,
              "lynk-cdisplay": KIT, "customer-display": KIT, "track-page": OWN, "queue-page": OWN, "gate-pass": OWN, "exchange-phone": OWN, "survey-page": OWN, "status-page": OWN, "help-center": OWN, "map-app": OWN, "pay-page": OWN, "vote-page": OWN, "shop-page": OWN, "health-my": OWN, "school-family": OWN, "property-home": OWN, "booking-page": OWN, "support-page": OWN, "safety-page": OWN, "support-own": OWN, "vcard-card": OWN,
              "owner-web": OWN, "browser-frame": SHELL, "account-site": SHELL, "website": OWN}
     # first screen is sign-in, with nothing to load: the POS terminal, the betting counter (v0.97.1), the rider phone and the stock scanner (v0.98.0), the signing tablet (v0.131.0) and the Business app wait on every screen after it (checked
