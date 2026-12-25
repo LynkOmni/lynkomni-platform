@@ -70,7 +70,7 @@ class Screen(unittest.TestCase):
         with open(OUT, encoding="utf-8") as f: self.assertEqual(json.load(f)["cases"], json.loads(json.dumps(self.c)), "run python3 tests/test_query_screen.py --write")
 
     def test_a_used_business_fills_every_part(self):
-        k, w = self.c["owner"]["kept"], self.c["owner"]["world"]; may_be_empty = {"said_no", "hand", "rival_words", "history", "links", "rising", "inside", "open", "link_facts", "robots", "band", "server_log", "texts", "checked"}
+        k, w = self.c["owner"]["kept"], self.c["owner"]["world"]; may_be_empty = {"proofs", "harm", "said_no", "hand", "rival_words", "history", "links", "rising", "inside", "open", "link_facts", "robots", "band", "server_log", "texts", "checked"}
         self.assertEqual([x for x, v in {**k, **w}.items() if v in ([], {}, None, "", 0) and x not in may_be_empty], []); self.assertEqual(next(x for x in w["words"] if x["word"] == "rye bread")["now"], 31)
         self.assertEqual([(d["page"], d["before"]["clicks"], d["after"]["clicks"], d["hidden"]) for d in w["drop"]], [("/cakes", 90, 8, True)]); self.assertIn(F + "gone", w["gone"]); self.assertTrue(w["health"] and w["findings"] and w["report"]["last"])
 

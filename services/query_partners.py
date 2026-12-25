@@ -113,6 +113,23 @@ class SandboxTellEngines(TellEngines):
     def tell(self, host, key, addresses): self.got.append((host, list(addresses))); return "told"
 
 
+class PageDrawer:
+    """A browser of LynkOmni's own that opens a page, lets its scripts run and gives the page as a visitor sees it. It runs on a server of its
+    own without any key, reaches public addresses only, keeps the robots file and sends no form. Free but for that server."""
+
+    def draw(self, address):
+        """{ok, html} or {ok: False}."""
+        raise NotImplementedError
+
+
+class SandboxPageDrawer(PageDrawer):
+    """SANDBOX: puts in what a made-up page keeps for later."""
+
+    def __init__(self, later): self.later, self.asked = later, []
+
+    def draw(self, address): self.asked.append(address); return {"ok": True, "html": self.later[address]} if address in self.later else {"ok": False}
+
+
 class TextWriter:
     """LynkAssist writes a first draft. It gets the headings of a page plan and the business's own facts, nothing about a person, and keeps
     nothing it was sent. LynkOmni's own model is meant to stand behind it."""

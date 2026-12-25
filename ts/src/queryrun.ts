@@ -7,7 +7,13 @@ import type { QyFacts, QyFinding, QyPage, QyRead, QySiteFacts } from "./queryche
 import { qyChanges } from "./queryrivals.js";
 import { qyNorm } from "./querywords.js";
 import type { QyChange, QySeenPage } from "./queryrivals.js";
-import { qyPageList, qyParts, qyRobots } from "./queryweb.js";
+import { qyPageList, qyParts, qyRobots, qySite } from "./queryweb.js";
+import { qyAttack } from "./querylinks.js";
+import { QY_AUTO } from "./queryauto.js";
+import { qyProve } from "./queryrank.js";
+import type { QyDropRow, QyPair } from "./queryrank.js";
+import type { QyHome } from "./querylinks.js";
+import type { QyArrived } from "./querylinks.js";
 
 const QN_MOVED = /^(url_|https$|status|hops$|loop$|temp_redirect$|redirect_to_http$)/;
 const qnMark = (words: string[]): string => { const s = words.join(" ").toLowerCase(); let a = 0xdeadbeef, b = 0x41c6ce57, c = 0x811c9dc5, d = 0x9e3779b9; for (let i = 0; i < s.length; i++) { const x = s.charCodeAt(i); a = Math.imul(a ^ x, 2654435761); b = Math.imul(b ^ x, 1597334677); c = Math.imul(c ^ x, 0x01000193); d = Math.imul(d ^ x, 0x5bd1e995); d ^= d >>> 13; } return [s.length, a, b, c, d].map((x) => (x >>> 0).toString(36)).join("-"); };
@@ -38,10 +44,23 @@ export function qySeenNow(j: { address: string; status: number; hops: number; ht
   const p = qyFacts({ address: j.address, status: j.status, hops: j.hops, html: j.html, headers: {}, ms: 0 }), page = { address: j.address, status: j.status, hops: j.hops, hidden: p.hidden, title: p.title.slice(0, 300), words: p.words.length, linking: 0, main: p.main, heads: j.html ? qyOutline(j.html).headings : [] };
   return { page, changes: qyChanges(j.old, page) };
 }
-export type QyJob = { do: "front"; read: QyRead; most: number } | ({ do: "seen" } & Parameters<typeof qySeenNow>[0]) | { do: "outline"; html: string } | { do: "pages"; reads: QyRead[]; robots_text: string | null; names?: { to: string; words: string }[] } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: QyPage[]; site: QySiteFacts; front: string; visits: Record<string, number> };
+/** One page that links to the business: does it still link, with which words, hidden or not, to how many other websites, and does it have
+ *  anything to do with the business's own words. `topic` is null when the business follows no word and gave no name. */
+export function qyLinked(html: string, address: string, to: string, words: readonly string[]): { links: boolean; anchor: string; hidden: boolean; outside: number; topic: boolean | null; mark: string } {
+  const p = qyParts(html), at = (h: string): string => { try { const u = new URL(h, address); return /^https?:$/.test(u.protocol) ? qySite(u.href) : ""; } catch { return ""; } }, own = qySite(address), all = p.tags.filter((t) => t.name === "a" && t.attrs["href"]).map((t) => ({ t, site: at(t.attrs["href"]!) })), me = all.find((x) => x.site === to)?.t;
+  const flat = (s: string): string => ` ${qyNorm(s).replace(/[^\p{L}\p{N}\p{M}]+/gu, " ")} `, text = flat(p.words.join(" ")), w = words.map((x) => flat(x).trim()).filter(Boolean);
+  return { links: !!me, anchor: me ? qyNorm(me.text).slice(0, 120) : "", hidden: !!me && ("hidden" in me.attrs || /display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?![.\d])|text-indent\s*:\s*-\d{3}/i.test(me.attrs["style"] ?? "")), outside: new Set(all.map((x) => x.site).filter((x) => x && x !== own)).size, topic: w.length ? w.some((x) => (/[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff]/.test(x) ? text.includes(x) : text.includes(` ${x} `))) : null, mark: p.words.length >= 30 ? qnMark(p.words) : "" };
+}
+export type QyJob = { do: "linked"; html: string; address: string; to: string; words: string[] } | { do: "attack"; links: QyArrived[] } | { do: "fall"; rows: QyDropRow[] } | { do: "lost"; broken: { address: string; linking: number; visits: number }[]; live: QyHome[] } | { do: "publish"; read: QyRead } | { do: "proof"; changed: QyPair[]; same: QyPair[] } | { do: "front"; read: QyRead; most: number } | ({ do: "seen" } & Parameters<typeof qySeenNow>[0]) | { do: "outline"; html: string } | { do: "pages"; reads: QyRead[]; robots_text: string | null; names?: { to: string; words: string }[] } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: QyPage[]; site: QySiteFacts; front: string; visits: Record<string, number> };
 /** One job in, one answer out. A page that breaks the reader gives null and never stops the others. */
 export function qyJob(j: QyJob): unknown {
-  if (j.do === "pages") return j.reads.map((r) => { try { return j.names ? { ...qyKeep(r, j.robots_text), inside: qyInsidePage(r, j.names) } : qyKeep(r, j.robots_text); } catch { return null; } });
+  if (j.do === "pages") return j.reads.map((r) => { try { const later = r.rendered === undefined ? {} : { later: qyFacts({ ...r, html: r.rendered, rendered: undefined }).own }; return j.names ? { ...qyKeep(r, j.robots_text), inside: qyInsidePage(r, j.names), ...later } : qyKeep(r, j.robots_text); } catch { return null; } });
+  if (j.do === "linked") return qyLinked(j.html, j.address, j.to, j.words);
+  if (j.do === "attack") return qyAttack(j.links);
+  if (j.do === "fall") return QY_AUTO.fall(j.rows);
+  if (j.do === "lost") return QY_AUTO.lost_links(j.broken, j.live);
+  if (j.do === "publish") return QY_AUTO.before_publish(j.read);
+  if (j.do === "proof") return qyProve(j.changed, j.same);
   if (j.do === "front") return qyFrontCheck(j.read, j.most);
   if (j.do === "seen") return qySeenNow(j);
   if (j.do === "outline") return qyOutline(j.html);

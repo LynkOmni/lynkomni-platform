@@ -170,6 +170,8 @@ class QueryCloud:
         s.p, s.db, s.visit = platform, platform.c.store.db, visit
         s.db.executescript("""
         create table if not exists qy_site(owner text, site text, front text, client text, proven integer, google_ref text, ill text, primary key(owner, site));
+        create table if not exists qy_once(owner text, site text, kind text, about text, at integer, primary key(owner, site, kind, about));
+        create table if not exists qy_proof(owner text, site text, part text, day text, answer text, low integer, high integer, pages integer, primary key(owner, site, part));
         create table if not exists qy_prove(owner text, site text, at integer, state text, primary key(owner, site));
         create table if not exists qy_pace(site text primary key, next_at integer, pace_ms integer);
         create table if not exists qy_robots(origin text primary key, rules text, read_at integer, open integer);
@@ -202,6 +204,8 @@ class QueryCloud:
         s.logs = QueryLogs(s)
         from services.query_site import QuerySite
         s.site = QuerySite(s)
+        from services.query_harm import QueryHarm
+        s.harm = QueryHarm(s)
         from services.query_door import QueryDoor
         s.door = QueryDoor(s)
 
@@ -307,7 +311,7 @@ class QueryCloud:
         rows = s.db.execute("select w.id, w.owner, w.site, w.address, w.why, w.tries, coalesce(p.pace_ms, ?) from qy_wait w left join qy_pace p on p.site=w.site where w.due<=? and coalesce(p.next_at, 0)<=? group by w.site order by min(w.id) limit ?", (ROBOT["pace_ms"], t, t, most)).fetchall()
         for i, owner, site, address, why, tries, pace in rows:
             probe = why.startswith("probe:")          # the robots file, the page list and the like: never a page of the plan
-            mine = why not in ("outline", "rival", "listing") and not why.startswith("door:")                    # a page listed for a page plan is somebody else's: only its headings are kept (query_desk.py)
+            mine = why not in ("outline", "rival", "listing") and not why.startswith(("door:", "linked:"))                    # a page listed for a page plan is somebody else's: only its headings are kept (query_desk.py)
             if not s.left(owner, t):
                 s.db.execute("update qy_wait set due=? where owner=?", (t + DAY, owner)); continue
             try:
@@ -318,13 +322,13 @@ class QueryCloud:
                     s.db.execute("update qy_wait set due=? where owner=? and site=?", (t + 3600, owner, site)); continue
                 if why != "probe:robots" and not allowed(rob, address):
                     s.db.execute("delete from qy_wait where id=?", (i,))
-                    s.desk.closed(owner, address); s.site.closed(owner, address, why, t); s.looked(owner, site, address, b"")
+                    s.desk.closed(owner, address); s.site.closed(owner, address, why, t); s.looked(owner, site, address, b""); s.harm.closed(owner, why, site) if why.startswith("linked:") else None
                     if mine and not probe: s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"closed_by_robots": True})))
                     continue
                 least = max(ROBOT["pace_ms"], min(ROBOT["pace_max_ms"], rob["delay_s"] * 1000))
                 a = s.visit(address)
             except PermissionError:
-                s.db.execute("delete from qy_wait where id=?", (i,)); s.desk.closed(owner, address); s.site.closed(owner, address, why, t); s.looked(owner, site, address, b""); continue
+                s.db.execute("delete from qy_wait where id=?", (i,)); s.desk.closed(owner, address); s.site.closed(owner, address, why, t); s.looked(owner, site, address, b""); s.harm.closed(owner, why, site) if why.startswith("linked:") else None; continue
             busy = a["status"] in (0, 429, 503)
             try: asked = int(a["headers"].get("retry-after", 0)) * 1000
             except ValueError: asked = 0
@@ -432,6 +436,27 @@ class QueryCloud:
         gone = sum(s.db.execute(f"delete from {x} where day<?", (day,)).rowcount for x in ("qy_visit", "qy_find", "qy_way")); s.db.commit()
         return gone
 
+    def once(s, owner, site, kind, about, t):
+        """True the first time only, so the same thing is told once."""
+        return bool(s.db.execute("insert or ignore into qy_once values(?,?,?,?,?)", (owner, site, kind, about, t)).rowcount)
+
+    def proofs(s, owner, site): return [{"part": p, "day": d, "answer": a, "low": lo, "high": hi, "pages": n} for p, d, a, lo, hi, n in s.db.execute("select part, day, answer, low, high, pages from qy_proof where owner=? and site=? order by part", (owner, site))]
+
+    def prove_fixes(s, owner, site, now):
+        """Pages whose fix has been live for 28 days, 28 days before and after, beside the pages nobody touched in the same days."""
+        d = lambda x: time.strftime("%Y-%m-%d", time.gmtime(x)); W, n = 28 * DAY, 0
+        path = lambda a: urllib.parse.urlsplit(a).path or "/"
+        for part, in s.db.execute("select distinct part from qy_fix where owner=? and site=? and state='live'", (owner, site)).fetchall():
+            l = [(path(p), at) for p, at in s.db.execute("select page, live_at from qy_fix where owner=? and site=? and part=? and state='live' and live_at<=?", (owner, site, part, now - W))]
+            if not l: continue
+            visits = lambda a, b: dict(s.db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day>=? and day<? group by page", (owner, site, d(a), d(b))))
+            touched = {path(p) for p, in s.db.execute("select page from qy_fix where owner=? and site=? and live_at is not null", (owner, site))}; mid = sorted(at for _, at in l)[len(l) // 2]; b0, a0 = visits(mid - W, mid), visits(mid, mid + W)
+            pair = lambda p, at: {"before": visits(at - W, at).get(p, 0), "after": visits(at, at + W).get(p, 0)}
+            changed = [x for x in (pair(p, at) for p, at in dict(l).items()) if x["before"]]; same = [{"before": v, "after": a0.get(p, 0)} for p, v in b0.items() if p not in touched]
+            r = s.check.reader({"do": "proof", "changed": changed, "same": same})
+            if r and r.get("why") != "too_few_pages": s.db.execute("insert or replace into qy_proof values(?,?,?,?,?,?,?,?)", (owner, site, part, d(now), r["answer"], r["low_pct"], r["high_pct"], len(changed))); n += 1
+        s.db.commit(); return n
+
     def tidy_all(s, now=None):
         """Everything that is only kept for a time goes when that time is over; the weekly check calls it."""
         for x in (s, s.site, s.logs, s.door): x.tidy(now)
@@ -468,8 +493,8 @@ class QueryCloud:
     def forget(s, owner):
         """Everything of a business that leaves."""
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
-        for t in ("qy_site", "qy_prove", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
-        s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.asks.forget(owner); s.rivals.forget(owner); s.begin.forget(owner); s.see.forget(owner); s.write.forget(owner); s.logs.forget(owner); s.site.forget(owner); s.door.forget(owner); s.db.commit()
+        for t in ("qy_site", "qy_prove", "qy_once", "qy_proof", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
+        s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.asks.forget(owner); s.rivals.forget(owner); s.begin.forget(owner); s.see.forget(owner); s.write.forget(owner); s.logs.forget(owner); s.site.forget(owner); s.door.forget(owner); s.harm.forget(owner); s.db.commit()
 
 
 class QueryAutomations:
@@ -557,7 +582,50 @@ class QueryAutomations:
     def draft_fixes(s, subject, payload, now=None):
         n = s.q.site.propose(subject, now); return {"drafts": n} if n else None
 
-    def handlers(s): return {"query-draft-fixes": s.draft_fixes, "query-moved-addresses": s.site_day, "query-own-reports": s.own_reports, "query-robot-lists": s.robot_lists, "query-tell-engines": s.tell_engines, "query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
+    def links_attack(s, subject, payload, now=None):
+        l = s.q.harm.day(subject, now)
+        for x in l: s._tell(subject, "query_links_attack", x["website"], "query-links-attack")
+        return {"drafts": l} if l else None
+
+    def fall(s, subject, payload, now=None):
+        """Told when visits fell by a tenth or more, once in 28 days for each website, with what made them fall."""
+        from services.query_screen import screen
+        out, t = [], _now(now)
+        for x in s.q.sites(subject):
+            r = s.q.check.reader({"do": "fall", "rows": rows}) if (rows := screen(s.q, subject, "", "owner", x, now=t)["world"]["drop"]) else None
+            if r and s.q.once(subject, x, "fall", str(t // (28 * DAY)), t): s._tell(subject, "query_fall", x, "query-fall"); out.append({"website": x, "lost": r["lost"], "cause": r["causes"][0]["cause"]})
+        s.q.db.commit(); return {"fell": out} if out else None
+
+    def lost_links(s, subject, payload, now=None):
+        """Gone pages that others still link to, as a draft of redirects; the same ones are drafted once."""
+        out, t = 0, _now(now)
+        for x in s.q.sites(subject):
+            to = {}
+            for l in (s.q.desk.links(subject, x).get("") or {"links": []})["links"]: to.setdefault(l["to"], set()).add(s.q.host_of(l["from"]))
+            st = {a: json.loads(b).get("status", 0) for a, b in s.q.db.execute("select address, answer from qy_page where owner=? and site=?", (subject, x))}; title = dict(s.q.db.execute("select page, title from qy_face where owner=? and site=?", (subject, x)))
+            broken = [{"address": a, "linking": len(h), "visits": 0} for a, h in to.items() if a and (st.get(a) == 0 or st.get(a, 200) >= 400)]
+            r = s.q.check.reader({"do": "lost", "broken": broken, "live": [{"address": a, "title": title.get(a) or ""} for a, c in st.items() if c == 200]}) if broken else None
+            if r and (r["redirects"] or r["ask"]) and s.q.once(subject, x, "lost", hashlib.sha256(json.dumps(sorted(b["address"] for b in broken)).encode()).hexdigest()[:24], t): s.q.draft(subject, "redirects", {"website": x, "redirects": r["redirects"][:500], "ask": r["ask"][:500]}, t); out += 1
+        s.q.db.commit(); return {"drafts": out} if out else None
+
+    def before_publish(s, subject, payload, now=None):
+        """A page about to go out from another LynkOmni service, checked before it does; it never holds the page back by itself."""
+        if not payload.get("html") or not payload.get("address"): return None
+        l = s.q.check.reader({"do": "publish", "read": {"address": payload["address"], "status": 200, "hops": 0, "html": payload["html"], "headers": {}, "ms": 0}})
+        return {"findings": l} if l else None
+
+    def fix_proof(s, subject, payload, now=None):
+        n = sum(s.q.prove_fixes(subject, x, _now(now)) for x in s.q.sites(subject)); return {"proofs": n} if n else None
+
+    def source_stopped(s, subject, payload, now=None):
+        """An own account that answers no more (its key was refused, or its month is used), told once until it works again."""
+        out, t = [], _now(now)
+        for a in s.q.asks.accounts(subject, t):
+            if a["state"] == "on": s.q.db.execute("delete from qy_once where owner=? and kind='source' and about=?", (subject, a["assistant"]))
+            elif s.q.once(subject, "", "source", a["assistant"], t): s._tell(subject, "query_source_stopped", a["assistant"], "query-source-stopped"); out.append(a["assistant"])
+        s.q.db.commit(); return {"stopped": out} if out else None
+
+    def handlers(s): return {"query-fall": s.fall, "query-lost-links": s.lost_links, "query-before-publish": s.before_publish, "query-fix-proof": s.fix_proof, "query-source-stopped": s.source_stopped, "query-links-attack": s.links_attack, "query-draft-fixes": s.draft_fixes, "query-moved-addresses": s.site_day, "query-own-reports": s.own_reports, "query-robot-lists": s.robot_lists, "query-tell-engines": s.tell_engines, "query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
 
 
 def register(flow, platform, cloud):

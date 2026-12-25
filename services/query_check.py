@@ -43,8 +43,8 @@ def text_of(body, headers):
 class QueryCheck:
     TABLES = ("qy_run", "qy_part", "qy_found", "qy_title", "qy_inside")
 
-    def __init__(s, cloud, reader=node):
-        s.q, s.db, s.reader = cloud, cloud.db, reader
+    def __init__(s, cloud, reader=node, drawer=None):
+        s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
         s.db.executescript("""
         create table if not exists qy_run(id integer primary key, owner text, site text, began integer, ended integer, most integer, facts text, health integer, asked integer, pages integer, new integer, fixed integer, back integer);
         create table if not exists qy_part(run integer, owner text, address text, page text, primary key(run, address));
@@ -99,6 +99,7 @@ class QueryCheck:
         if not x["why"].startswith("probe:"): s.q.looked(x["owner"], x["site"], x["address"], a["body"] if a["status"] == 200 and s.q.host_of(a["address"]) == x["site"] else b"")
         if x["why"] == "prove": return
         if x["why"] in ("moved", "listing") or x["why"].startswith("door:"): s.q.site.take(x, text_of(a["body"], a["headers"]), t); return
+        if x["why"].startswith("linked:"): s.q.harm.take(x, text_of(a["body"], a["headers"])); return
         if x["why"] in ("outline", "rival"): return
         r = s.running(x["owner"], x["site"])
         if not r: return
@@ -132,11 +133,21 @@ class QueryCheck:
         kind = a["headers"].get("content-type", "text/html").split(";")[0].strip().lower()
         if kind not in ("text/html", "application/xhtml+xml", "") and a["status"] < 400: s.db.execute("delete from qy_part where run=? and address=?", (run, x["address"])); return   # a picture or a file is not a page
         if a["status"] == 200 and not a["hops"]: s.q.desk.scan(x["owner"], x["site"], x["address"], text_of(a["body"], a["headers"]))
-        got = s.reader({"do": "pages", "robots_text": facts.get("robots_text"), "reads": [{"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}], "names": [{"to": to, "words": w} for to, w in s.db.execute("select address, title from qy_title where owner=? and site=? and address<>? order by address limit 5000", (x["owner"], x["site"], x["address"]))]})
-        page = got[0] if got else None
+        read = {"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}; ask = {"do": "pages", "robots_text": facts.get("robots_text"), "reads": [read], "names": [{"to": to, "words": w} for to, w in s.db.execute("select address, title from qy_title where owner=? and site=? and address<>? order by address limit 5000", (x["owner"], x["site"], x["address"]))]}
+        got = s.reader(ask)
+        seen = s._drawn(run, facts, x["address"], a, got[0] if got else None, read["html"])
+        if seen is not None: read["rendered"] = seen; got = s.reader(ask) or got
+        page = got[0] if got else None; later = page.pop("later", []) if page else []
         s._names(x, page.pop("inside", []) if page else [], page)
         s.db.execute("insert or replace into qy_part values(?,?,?,?)", (run, x["owner"], x["address"], json.dumps(page) if page else None))
-        s._add(x["owner"], x["site"], run, most, ([a["address"]] if a["hops"] else []) + (page["own"] if page else []), t)
+        s._add(x["owner"], x["site"], run, most, ([a["address"]] if a["hops"] else []) + (page["own"] if page else []) + later, t)
+
+    def _drawn(s, run, facts, address, a, page, html):
+        """The page as a visitor's browser shows it after its scripts, for pages that say almost nothing without them; None when it is not drawn."""
+        d = Q.REG["draw"]
+        if not s.drawer or not page or a["status"] != 200 or a["hops"] or page["facts"].get("words", 0) >= d["words_below"] or "<script" not in html.lower() or facts.get("drawn", 0) >= d["a_check"]: return None
+        r = s.drawer.draw(address); facts["drawn"] = facts.get("drawn", 0) + 1; s.db.execute("update qy_run set facts=? where id=?", (json.dumps(facts), run))
+        return r["html"][:d["html_max"]] if r.get("ok") else None
 
     def _names(s, x, inside, page):
         """Which own pages this one names without a link; and its own name, so that later pages can be read for it."""

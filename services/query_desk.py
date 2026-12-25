@@ -106,6 +106,7 @@ class QueryDesk:
         s.db.execute("delete from qy_link where owner=? and site=? and of=? and last_day<?", (owner, site, of, old[0] if old and old[0] != day else ""))
         s.db.execute("insert or replace into qy_linklist values(?,?,?,?,?)", (owner, site, of, day, at))
         s.db.executemany("insert or replace into qy_link values(?,?,?,?,?,?)", [(owner, site, of, a, to or "", day) for a, to in rows])
+        if not of: s.q.harm.arrived(owner, site, [a for a, _ in rows], day)
         return site
 
     def _links_out(s, owner, d, at, now):

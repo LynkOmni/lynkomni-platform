@@ -1694,6 +1694,8 @@
       "day": "2026-12-25"
      }
     ],
+    "proofs": [],
+    "harm": null,
     "checked": 0
    }
   },
@@ -2911,6 +2913,8 @@
       "day": "2026-12-25"
      }
     ],
+    "proofs": [],
+    "harm": null,
     "checked": 0
    }
   },
@@ -3028,6 +3032,8 @@
     "speeds": [],
     "moves": [],
     "listed": [],
+    "proofs": [],
+    "harm": null,
     "checked": 0
    }
   }

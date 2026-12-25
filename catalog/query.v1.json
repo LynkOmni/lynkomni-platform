@@ -193,6 +193,12 @@
   "spread_pct": 20
  },
  "links": {
+  "look_days": 30,
+  "read_a_day": 1000,
+  "everywhere": 100,
+  "anchor_websites": 10,
+  "mark_websites": 3,
+  "harm_shown": 5000,
   "attack_share_pct": 60,
   "attack_days": 7,
   "attack_min": 500,
@@ -2561,7 +2567,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts fall"
+   "implemented_by": "services/query.py fall"
   },
   {
    "id": "query-links-attack",
@@ -2578,7 +2584,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts links_attack"
+   "implemented_by": "services/query_harm.py day"
   },
   {
    "id": "query-lost-links",
@@ -2595,7 +2601,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts lost_links"
+   "implemented_by": "services/query.py lost_links"
   },
   {
    "id": "query-page-moved",
@@ -2629,7 +2635,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts before_publish"
+   "implemented_by": "services/query.py before_publish"
   },
   {
    "id": "query-fix-proof",
@@ -2646,7 +2652,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts fix_proof"
+   "implemented_by": "services/query.py fix_proof"
   },
   {
    "id": "query-ask-answers",
@@ -2783,7 +2789,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts source_stopped"
+   "implemented_by": "services/query.py source_stopped"
   },
   {
    "id": "query-goals",
@@ -3293,6 +3299,11 @@
   "a_day": 200,
   "shown": 5,
   "ticket_s": 3600
+ },
+ "draw": {
+  "words_below": 60,
+  "a_check": 100,
+  "html_max": 4000000
  },
  "door": {
   "asks_most": 20,
