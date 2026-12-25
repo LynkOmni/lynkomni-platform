@@ -45,6 +45,7 @@ class Register(unittest.TestCase):
     def test_the_waits_are_lynksentrys_own(self):
         i = load("catalog", "protection.v1.json")["incidents"]
         self.assertEqual((A.REGISTER["calling"]["urgent"]["step"], A.REGISTER["calling"]["due"]["step"]), (i["step_s"], i["warning_step_s"]))
+        self.assertEqual((A.REGISTER["calling"]["urgent"]["quiet"], A.REGISTER["calling"]["due"]["quiet"]), (i["quiet_s"], i["warning_quiet_s"]))
 
     def test_every_lynksentry_alarm_is_a_kind_with_the_same_level(self):
         want = {"urgent": "urgent", "warning": "due", "notice": "note"}

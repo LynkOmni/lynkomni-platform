@@ -86,7 +86,7 @@ export class LiveSos {
     if (pin === "own") { for (const c of open) if (!c.forced) this.desk.safe(c.incident, who); return { ok: true }; }
     const c = open.at(-1)!, now = this.desk.now();
     c.quiet = true; c.forced = true;
-    const i = this.desk.incident(c.incident)!; i.has = null;
+    const i = this.desk.incident(c.incident)!; this.desk.release(i);
     this.desk.raise({ id: `duress:${who}:${now}`, about: who, alarm: "sos", level: "urgent", t: Math.min(now, i.alarms.at(-1)!.t + GUARDING.incidents.join_s) });
     return { ok: true };
   }

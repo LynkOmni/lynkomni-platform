@@ -104,7 +104,7 @@ function helpHtml(): string {
 function alarmsHtml(): string {
   const list = alarms();
   return list.length ? `<section class="mcard" aria-labelledby="c_al"><h3 id="c_al">${esc(t("pat_alarms"))}</h3><ul class="points" data-order="fixed" data-why="time_size">${list.map((i) => { const p = points().find((x) => x.id === i.about);
-    return `<li><div>${alertTagHtml(t, i.level === "urgent" ? "urgent" : "please_check")}<strong>${esc(t(i.alarms.some((a) => a.alarm === "seal_broken") ? "pat_k_seal" : "pat_k_door"))}</strong><span class="sub">${p ? `${esc(name(p))} · ` : ""}${esc(clock(i.opened))}</span></div>${i.has === me() ? `<span class="tag">${esc(t("pat_mine"))}</span>` : i.has ? `<span class="tag">${esc(STAFF.staff.find((x) => x.person === i.has)?.name ?? "")}</span>` : `<button class="secondary" data-act="have:${i.id}">${esc(t("pat_have"))}</button>`}</li>`; }).join("")}</ul></section>` : "";
+    return `<li><div>${alertTagHtml(t, i.level === "urgent" ? "urgent" : "please_check")}<strong>${esc(t(i.alarms.some((a) => a.alarm === "seal_broken") ? "pat_k_seal" : "pat_k_door"))}</strong><span class="sub">${p ? `${esc(name(p))} · ` : ""}${esc(clock(i.opened))}</span></div>${i.to === me() ? `<button class="secondary" data-act="accept:${i.id}">${esc(t("al_accept_act"))}</button>` : i.has === me() ? (i.again ? `<button class="secondary" data-act="have:${i.id}">${esc(t("al_still_act"))}</button>` : `<span class="tag">${esc(t("pat_mine"))}</span>`) : i.has ? `<span class="tag">${esc(STAFF.staff.find((x) => x.person === i.has)?.name ?? "")}</span>` : `<button class="secondary" data-act="have:${i.id}">${esc(t("pat_have"))}</button>`}</li>`; }).join("")}</ul></section>` : "";
 }
 function home(): string {
   if (GATE.limited) return `<h2>${esc(t("pat_round"))}</h2><p class="hint">${esc(t("pat_rule"))}</p>${appShortFooter(C)}`;      // the quiet duress view shows no points and no alarms
@@ -191,6 +191,7 @@ function act(a: string): void {
   else if (k === "report") { const r = R.problem(ROUND, who, { point: S.point, kind: S.kind as RdProblem, note: S.typed }); if (r.ok) { if (!S.online) KEPT.add("problem"); go("home"); FLASH = S.online ? t("pat_told") : ""; } else S.msg = t("pat_need"); }
   else if (k === "finish") { const r = R.finish(ROUND, who, S.typed); if (r.ok) { if (!S.online) KEPT.add("finish"); go("home"); } else if (S.view !== "finish") go("finish"); else S.msg = t("pat_need"); }
   else if (k === "have") I.hasIt(v, who);
+  else if (k === "accept") I.accept(v, who);
   else if (k === "help") {
     if (v === "ask") HELP = "ask";
     else if (v === "no") HELP = "";

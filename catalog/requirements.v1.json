@@ -6308,8 +6308,8 @@
   },
   {
    "id": "SEN-08",
-   "title": "Once someone has it, nobody else is woken",
-   "does": "Once someone has it, nobody else is woken",
+   "title": "Once someone has it, nobody else is woken; if they go quiet they are called again, then everyone is",
+   "does": "Once someone has it, nobody else is woken; if they go quiet they are called again, then everyone is",
    "products": [
     "lynksentry"
    ],
@@ -6321,8 +6321,8 @@
   },
   {
    "id": "SEN-09",
-   "title": "At the end of a shift an incident goes to a named person with a note, never to nobody",
-   "does": "At the end of a shift an incident goes to a named person with a note, never to nobody",
+   "title": "At the end of a shift a named person is asked with a note, and it stays with the first until they accept",
+   "does": "At the end of a shift a named person is asked with a note, and it stays with the first until they accept",
    "products": [
     "lynksentry"
    ],
