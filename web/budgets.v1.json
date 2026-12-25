@@ -290,8 +290,8 @@
   "motion-cockpit": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 1980,
-   "file_kb_reason": "Raised from 1950 to 1980 KB on 25 December 2026 (LIVE ALERTS): the one alert part, its rules and its 29 words in all 51 language packs (about 25 KB); a real app downloads one language at a time. First-screen and tap budgets are unchanged. Before: Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion Air cockpit is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the aircraft and location engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 1994,
+   "file_kb_reason": "Raised from 1980 to 1994 KB on 25 December 2026 (LynkCCTV, lane M5): the one alert part's wall view and LynkCCTV's kinds of alarm and addresses in the registers every page carries. First-screen and tap budgets are unchanged. Raised from 1950 to 1980 KB on 25 December 2026 (LIVE ALERTS): the one alert part, its rules and its 29 words in all 51 language packs (about 25 KB); a real app downloads one language at a time. First-screen and tap budgets are unchanged. Before: Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion Air cockpit is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the aircraft and location engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "motion-shore-office": {
    "first_tap": "[data-act=\"pin:1\"]",
