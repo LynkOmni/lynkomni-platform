@@ -46,6 +46,7 @@ import { MESSAGES } from "../../../ts/src/parts.generated.js";
 import { askBox, buildPack, confirmCard, decide, lookup, receipt } from "../../../ts/src/assist.js";
 import { idcn } from "../../../ts/src/attendance.js";
 import { ticketCard } from "../../../ts/src/peopleparts.js";
+import { wayBackHtml, wayRecentHtml } from "../../../ts/src/wayback.js";
 import { breadcrumbBar, siblings, trail, wireCrumbs } from "../../../ts/src/breadcrumbs.js";
 import { loadPrefs, savePrefs } from "../../../ts/src/soundprefs.js";
 import type { SoundPrefs, Volume } from "../../../ts/src/soundprefs.js";
@@ -354,8 +355,18 @@ const holds = (act: string): "" | "locked" | "cool_off" => { const r = mayNow(ac
 const heldNote = (why: string): string => (why === "locked" ? off(t("lock_done")) : why === "cool_off" ? wait(t("held_note", { when: whenOf(S.coolOffUntil) })) : "");
 /** A step that needs a fresh check that it is the person: true when the check just passed for this very step. */
 const fresh = (then: string): boolean => { if (S.stepup?.ok && S.stepup.then === then) { S.stepup = null; return true; } stepUp(then); return false; };
+/** A place's own name for the Back arrow and Recent (NAVIGATION UPDATE 102.10); a chat, a sign-in page or a payment has none. */
+const placeName = (address: string): string => { const [path = "", view] = address.split("?"), p = PAGES.find((x) => pagePath(x) === path); return p ? t(`page_${p}`) : path === "/" && !view ? t("page_overview") : ""; };
+const wayLook = () => ({ t: (k: string) => t(k), name: placeName });
+/** How the page was opened, from the review panel: a link, an email, a notification, a QR code and a search result all build the path behind it. */
+function arrived(page: Page): void {
+  S.overlay = null; S.screen = page; draw();
+  const behind = trail("account.lynkomni.com", screenPath()).slice(0, -1).map((address) => ({ address, copy: { ...Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])), screen: PAGES.find((x) => pagePath(x) === address) ?? "overview" } as Place }));
+  TRAIL?.arrive(behind); draw();
+}
 function crumbs(): string {
   if (!signedIn()) return "";
+  if (S.size === "phone") { const back = wayBackHtml(wayLook(), TRAIL?.backTo() ?? null); if (back) return back; }   // no browser bar here: the arrow says where it goes
   let steps: string[] = []; try { steps = trail("account.lynkomni.com", screenPath()); } catch { return ""; }
   const label = (p: string) => (p === "/" ? t("page_overview") : t(`page_${PAGES.find((x) => pagePath(x) === p) ?? "overview"}`));
   const sibs = siblings("account.lynkomni.com", screenPath()).filter((p) => PAGES.some((x) => pagePath(x) === p)).map((p) => ({ path: p, label: label(p) }));
@@ -416,7 +427,7 @@ function doLock(by: "in_person" | "not_me" | "assist"): void {
   S.locked = true; S.sessions = S.sessions.slice(0, 1);
   record("EverythingLocked", "server", { by, sessions_ended: true, cards: "freeze_sent", keys: "paused", shares_kept: S.shares.length });
   if (by === "not_me") record("NotMeReported", "server", { rolled_back: ["sessions", "contact_change"] });
-  S.contactChange = null; tell("everything_locked", "lock_done");
+  S.contactChange = null; tell("everything_locked", "lock_done"); TRAIL?.clear("lock_everything");   // nothing behind, and Recent is forgotten
 }
 
 // ---------------------------------------------------------------- navigation
@@ -792,6 +803,7 @@ function page(): string {
         <div class="card"><h2>${esc(t("overview_welcome", { name: t("person_name") }))}</h2><div class="muted">${esc(t("your_lynkid"))}</div><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span><button class="copy" data-act="copy:lynkid" aria-label="${esc(t("copy"))}">${icon("ui-copy")}</button></div></div>
         <div class="card"><h2>${esc(t("page_security"))}</h2>${todo ? wait(t("overview_security_todo")) : ok(t("overview_security_ok", { n: S.passkeys.length }))}<div class="actions"><button class="secondary" data-act="go:security">${esc(t("page_security"))}</button></div></div>
         <div class="card wide"><h2>${esc(t("shortcuts"))}</h2><div class="actions">${(["businesses", "wallet", "billing", "privacy", "payments", "start"] as Page[]).map((p) => `<button class="secondary" data-act="go:${p}">${icon(PAGE_ICON[p])}<span>${esc(t(`page_${p}`))}</span></button>`).join("")}</div></div>
+        ${wayRecentHtml(wayLook(), TRAIL?.nav.trail.recent() ?? [], "/")}
       </div>`;
     }
     case "profile": return `${pageTitle("profile")}${MPIC.html()}<div class="card">${rows([
@@ -1088,6 +1100,10 @@ function act(a: string): void {
       if (what === "need") { const x = TRACKED[w], i = x ? homeItem(TRK, x.kind, x.record, w, now) : null, to = i ? homeNeed(i) : null, p = to ? pageAt(to.page) : null; if (p) { S.screen = p; S.overlay = null; } draw(); return; }
       S.track.open = S.track.open === w ? null : w; draw(); return;
     }
+    case "way": {   // the Back arrow that names where it goes, and Recent (NAVIGATION UPDATE 102.10)
+      if (v === "back") { TRAIL?.back(); return; }
+      const to = PAGES.find((x) => pagePath(x) === v.slice(3)); if (to) { S.screen = to; S.pcThread = ""; S.overlay = null; draw(); } return;
+    }
     case "nav": { if (v === "more") { S.overlay = S.overlay === "pages" ? null : "pages"; draw(); return; } S.screen = pick(SCREENS, v, S.screen); S.overlay = null; draw(); return; }
     case "ptab": { const to = PLACE_START[v]; if (to) S.screen = pick(SCREENS, to, S.screen); S.overlay = null; draw(); return; }
     case "sp": {   // Saved posts: save (online only), read, remove; online again, the cloud's answer settles each copy
@@ -1342,6 +1358,7 @@ function init(): void {
   bind("#cDark", (el) => { S.theme = el.checked ? "dark" : "light"; draw(); });
   bind("#cFirst", (el) => { FIRST.on = el.checked; draw(); });
   bind("#cMode", (el) => { S.mode = pick(["", "lite", "sunlight"] as ("" | "lite" | "sunlight")[], el.value, S.mode); draw(); });
+  $<HTMLSelectElement>("#cFrom").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, to = PAGES.find((x) => x === el.value); if (to) arrived(to); el.value = ""; });
   bind("#cPayNo", (el) => { S.payRefused = el.checked; });
   bind("#cReal", (el) => { S.realUser = el.checked; draw(); });
   const country = $<HTMLSelectElement>("#cCountry");

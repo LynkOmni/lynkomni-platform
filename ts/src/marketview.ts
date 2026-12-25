@@ -56,6 +56,34 @@ export function mkAddress(p: MkPlace, w: MkWorld): string {
     default: return "/";
   }
 }
+/** A place's own name, for the Back arrow that names where it goes (NAVIGATION UPDATE 102.10). */
+export function mkPlaceName(p: MkPlace, s: MkState, w: MkWorld, t: MkLook["t"]): string {
+  const item = (id: string): string => w.listings.find((x) => x.id === id)?.name ?? "LynkMarket", shop = (id: string): string => w.shops.find((x) => x.id === id)?.name ?? "LynkMarket";
+  switch (p.at) {
+    case "category": return p.id ? t(`mk_c_${p.id}`) : "LynkMarket";
+    case "item": return item(p.id);
+    case "picture": return item(p.item);
+    case "shop": return shop(p.id);
+    case "receive": return shop(p.shop);
+    case "compare": return t("mk_compare");
+    case "basket": return t("mk_basket");
+    case "saved": return s.lists.find((l) => l.id === p.list)?.name || t("mk_saved");
+    case "list": return p.name || t("mk_list_first");
+    case "again": case "order": return t("mk_again");
+    case "report": case "return": case "review": return t(`mk_${p.at}`);
+    case "ask": return t("ask_assist_short");
+    case "look": return t("mk_q_title");
+    default: return "LynkMarket";
+  }
+}
+/** The places above this one, the start first: built behind a page that was opened from a link, a code or a search result. */
+export function mkAbove(p: MkPlace, w: MkWorld): MkPlace[] {
+  const home: MkPlace = { at: "home" };
+  if (p.at === "home") return [];
+  if (p.at === "item") { const x = w.listings.find((y) => y.id === p.id); return x ? [home, { at: "shop", id: x.shop }] : [home]; }
+  if (p.at === "picture") { const i: MkPlace = { at: "item", id: p.item }; return [...mkAbove(i, w), i]; }
+  return ["order", "report", "return", "review"].includes(p.at) ? [home, { at: "again" }] : [home];
+}
 const shopOf = (w: MkWorld, id: string): MkShopInfo | undefined => w.shops.find((s) => s.id === id);
 export const mkBasketCount = (s: MkState): number => Object.values(s.baskets).reduce((n, b) => n + Object.values(b).reduce((a, q) => a + q, 0), 0);
 const linesOf = (s: MkState, w: MkWorld, shop: string): { x: MkListing; qty: number }[] => Object.entries(s.baskets[shop] ?? {}).flatMap(([id, qty]) => { const x = w.listings.find((y) => y.id === id); return x && qty > 0 ? [{ x, qty }] : []; });
