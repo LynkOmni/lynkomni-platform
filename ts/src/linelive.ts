@@ -12,7 +12,7 @@ export interface LnStop { name: string; /** Minutes after the start when it leav
 /** What the operator promises and asks, shown before paying. */
 export interface LnRules {
   cancel: BkRule; late_bp: number; /** What a traveller gets on top when the operator changes their trip. */ moved_bp: number; ages: Partial<Record<LnAge, number>>; /** A share off for booking this many days before. */ early: { days: number; bp: number } | null;
-  seasons: readonly { from: string; to: string; bp: number }[]; weekdays: Partial<Record<number, number>>; codes: Readonly<Record<string, number>>; women: "law" | "choice"; per_person: number | null; drive_max_min: number;
+  seasons: readonly { from: string; to: string; bp: number }[]; weekdays: Partial<Record<number, number>>; codes: Readonly<Record<string, number>>; /** The price by how full the trip is, inside the operator's own least and most. */ full?: { steps: readonly { from_bp: number; bp: number }[]; least_bp: number; most_bp: number }; women: "law" | "choice"; per_person: number | null; drive_max_min: number;
   bags: { free: number; free_kg: number; price: Partial<Record<LnBagKind, number>>; most_kg: Partial<Record<LnBagKind, number>>; lost_most: number };
 }
 export type LnBagKind = (typeof LINES.bags.kinds)[number];
@@ -89,8 +89,15 @@ export class LiveLine {
     const x = this.trips.get(trip)!, r = this.route(x), f = r.fares.filter((y) => y.from <= t).at(-1) ?? r.fares[0]!, date = bkDate(this.at(trip, from), r.stops[from]!.zone), base = f.upto[to]! - f.upto[from]! + (p.lap ? 0 : add), shares: { what: string; bp: number }[] = [];
     const share = (what: string, bp: number | undefined): void => { if (bp !== undefined && bp !== 10000) shares.push({ what, bp }); };
     share("season", r.rules.seasons.find((s) => s.from <= date && date <= s.to)?.bp); share("day", r.rules.weekdays[bkWeekday(date)]); share("age", r.rules.ages[lnAge(p.age)]);
-    if (r.rules.early && this.at(trip, from) - t >= r.rules.early.days * 86_400) share("early", 10000 - r.rules.early.bp); const c = r.rules.codes[code]; if (c !== undefined) share("code", 10000 - c); return { base, shares, total: lnShares(base, shares.map((s) => s.bp)) };
+    if (r.rules.early && this.at(trip, from) - t >= r.rules.early.days * 86_400) share("early", 10000 - r.rules.early.bp); const c = r.rules.codes[code]; if (c !== undefined) share("code", 10000 - c); if (r.rules.full) share("full", this.fullShare(trip, r.rules.full, t)); return { base, shares, total: lnShares(base, shares.map((s) => s.bp)) };
   }
+  /** How full a trip is on its fullest part, in hundredths of a percent. */
+  fullness(trip: string): number { const t = this.trips.get(trip)!, n = this.route(t).stops.length - 1, all = this.vehicles.get(t.vehicle)!.seats.length, part = new Array<number>(n).fill(0); for (const l of this.on.get(trip)!.values()) for (const k of l) for (let i = k.from; i < k.to; i++) part[i]! += 1; return Math.floor((Math.max(0, ...part) * 10000) / all); }
+  private seen_full = new Map<string, { t: number; bp: number }>();
+  /** What was true at the start of a second holds for that whole second. */
+  private fullShare(trip: string, f: NonNullable<LnRules["full"]>, t: number): number { let x = this.seen_full.get(trip); if (!x || x.t < t) { x = { t, bp: this.fullness(trip) }; this.seen_full.set(trip, x); } const bp = f.steps.filter((s) => s.from_bp <= x.bp).at(-1)?.bp ?? 10000; return Math.min(f.most_bp, Math.max(f.least_bp, bp)); }
+  /** Another seat on the same trip, or none any more. */
+  reseat(ticket: string, seat: string | null, by: string): LnRes { const t = this.tickets.get(ticket); if (!t || !this.may(by, "crew") || !this.live(t)) return lnNo("state"); if (seat && !this.seatFree(t.trip, seat, t.from, t.to, new Set([t.id]))) return lnNo("taken"); this.rise(t); t.seat = seat; this.sit(t); this.note("reseat", ticket, by); return { ok: true }; }
   /** The papers someone still lacks for a line over a border: named before anyone pays. */
   papersMissing(trip: string, from: number, to: number, p: LnPerson): string[] { const r = this.route(this.trips.get(trip)!); if (!r.papers || r.stops.slice(from, to + 1).every((s) => s.country === r.stops[from]!.country)) return []; if (!p.nation) return ["nation"]; const need = r.papers[p.nation] ?? r.papers["*"] ?? []; return need.filter((n) => !(p.papers ?? []).includes(n)); }
 

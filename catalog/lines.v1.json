@@ -15,6 +15,9 @@
  "care": {"rule": "When a traveller dies, every message to them stops at once and for good, the part not travelled is paid back to whoever paid, and the luggage waits for the family."},
  "ask": {"rule": "An office that asks about a passenger gets one record, only with its paper, only after a second person said yes, and the access is written down."},
  "door": {"answers": ["ok", "used", "other_trip", "wrong_stop", "stopped", "not_valid"], "early_min": 60},
+ "full": {"rule": "A price that follows how full a trip is moves only inside the operator's own least and most. Everyone who asks in the same second sees the same price, and a price shown stays for the ten minutes a place is kept."},
+ "rail": {"change_min": 8, "platform_help_min": 5, "keep_seat_stops": 1, "free_leader_per": 10, "stale_s": 600, "cabin_beds": 4, "delay": [{"from_min": 60, "bp": 2500}, {"from_min": 120, "bp": 5000}], "night": {"from_hour": 19, "to_hour": 4},
+  "rule": "A train that divides seats everyone in the part that goes to their stop. A late train moves whoever would miss the next one before they arrive. Money for a delay comes by itself and once. A place for a wheelchair is confirmed only with the ramp and the help at both ends. A pass counts one day for a night train that starts in the evening. The operator may be kinder than these figures, never less than its country's law."},
  "crew": {"rule": "Hours at the wheel follow the operator's own limit, and a change that breaks it is refused."},
  "gap": {"rule": "Seats counted, tickets checked and cash handed in are put side by side. A difference is shown for a person to look at and never called theft."}
 }
