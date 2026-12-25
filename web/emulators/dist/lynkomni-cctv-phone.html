@@ -1505,6 +1505,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .pscreen .tabs button[aria-selected="true"] { border: 2px solid var(--brand-primary); background: var(--brand-subtle); font-weight: 700; }
 .pscreen .rbody > * { flex: none; } .pscreen .tabs button { flex: 1 1 30%; } .pscreen .urgent { inline-size: 100%; }
 .chip { display: inline-flex; gap: 4px; align-items: center; padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); font-size: 13px; } .chip .ic { inline-size: 12px; block-size: 12px; }
+.pscreen .rbody :is(p, h2, h3, strong) { overflow-wrap: anywhere; }
 /* script cover */
 :is([lang|="ar"], [lang|="fa"], [lang|="ur"], [lang|="ps"], [lang|="ckb"], [lang|="sd"], [lang|="ug"], [lang|="hi"], [lang|="bn"], [lang|="ta"], [lang|="th"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-transform: none !important; }
 :is([lang|="zh-Hans"], [lang|="zh-Hant"], [lang|="ja"], [lang|="ko"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-spacing-trim: space-all; }

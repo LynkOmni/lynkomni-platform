@@ -54,3 +54,4 @@
 .tscreen .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
 .tscreen .tile { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-small); background: var(--bg-base); min-inline-size: 0; }
 .tscreen .tile strong { font: 700 20px/1.2 var(--font-heading); } .tscreen .tile span { font-size: 13px; }
+.tscreen .rbody :is(p, h2, h3, strong) { overflow-wrap: anywhere; }

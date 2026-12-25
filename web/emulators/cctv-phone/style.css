@@ -38,3 +38,4 @@
 .pscreen .tabs button[aria-selected="true"] { border: 2px solid var(--brand-primary); background: var(--brand-subtle); font-weight: 700; }
 .pscreen .rbody > * { flex: none; } .pscreen .tabs button { flex: 1 1 30%; } .pscreen .urgent { inline-size: 100%; }
 .chip { display: inline-flex; gap: 4px; align-items: center; padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); font-size: 13px; } .chip .ic { inline-size: 12px; block-size: 12px; }
+.pscreen .rbody :is(p, h2, h3, strong) { overflow-wrap: anywhere; }

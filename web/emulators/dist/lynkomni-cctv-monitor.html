@@ -1521,6 +1521,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .tscreen .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
 .tscreen .tile { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-small); background: var(--bg-base); min-inline-size: 0; }
 .tscreen .tile strong { font: 700 20px/1.2 var(--font-heading); } .tscreen .tile span { font-size: 13px; }
+.tscreen .rbody :is(p, h2, h3, strong) { overflow-wrap: anywhere; }
 /* script cover */
 :is([lang|="ar"], [lang|="fa"], [lang|="ur"], [lang|="ps"], [lang|="ckb"], [lang|="sd"], [lang|="ug"], [lang|="hi"], [lang|="bn"], [lang|="ta"], [lang|="th"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num, .tscreen .qr .code) { letter-spacing: 0 !important; text-transform: none !important; }
 :is([lang|="zh-Hans"], [lang|="zh-Hant"], [lang|="ja"], [lang|="ko"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num, .tscreen .qr .code) { letter-spacing: 0 !important; text-spacing-trim: space-all; }
