@@ -789,6 +789,7 @@ body { margin: 0; min-height: 100vh; }
 .lo-selbtn.lo-empty .lo-now { color: var(--text-secondary); }
 .lo-selbtn .lo-caret { inline-size: 8px; block-size: 8px; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); flex: none; }
 .lo-selbtn[aria-expanded="true"] .lo-caret { transform: rotate(-135deg) translateY(-2px); }
+[dir="rtl"] .lo-selbtn .lo-caret { transform: rotate(-45deg) translateY(-2px); } [dir="rtl"] .lo-selbtn[aria-expanded="true"] .lo-caret { transform: rotate(135deg) translateY(-2px); }   /* the caret points down in right-to-left languages too */
 .lo-selbtn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; border-color: var(--focus-ring); }
 .lo-selbtn:disabled { opacity: 0.55; cursor: not-allowed; }
 .lo-pop { position: absolute; inset-inline-start: 0; inset-block-start: calc(100% + 4px); z-index: 40; inline-size: max(100%, min(280px, 90vw)); max-inline-size: 100vw; display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--border-input); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 16px 40px -16px color-mix(in srgb, var(--text-primary) 35%, transparent); }
