@@ -131,9 +131,40 @@ class Tracks:
         return any(t - x["t"] <= LOOK["keep_track_s"] for x in self.live)
 
 
+class Lying:
+    """Who lies still, by the spot and not by the person: when somebody falls, the box changes so much that it may get a new number."""
+
+    def __init__(self):
+        self.spots = []
+
+    def join(self, found, t):
+        """The same things, with "lies": how many seconds so far, once it is long enough."""
+        self.spots = [s for s in self.spots if t - s["t"] <= REG["lying"]["gone_s"]]
+        out = []
+        for f in found:
+            w, h = f["box"][2] - f["box"][0], f["box"][3] - f["box"][1]
+            if f["kind"] == "person" and w * 100 >= h * REG["lying"]["wide_pc"]:
+                s = max(self.spots, key=lambda s: overlap_bp(s["box"], f["box"]), default=None)
+                if not s or overlap_bp(s["box"], f["box"]) < REG["lying"]["same_bp"]:       # compared with where it began, so somebody who crawls away starts again
+                    s = {"box": f["box"], "since": t}
+                    self.spots.append(s)
+                s["t"] = t
+                if t - s["since"] >= REG["lying"]["still_s"]:
+                    f = {**f, "lies": t - s["since"]}
+            out.append(f)
+        return out
+
+
+def on_trial(found, rows=None):
+    """Marks what may not call anybody yet, because its kind did not pass its bar in every group (may_call)."""
+    rows = REG["measured"] if rows is None else rows
+    kinds = {k: bool(may_call(rows, k)) for k in {f["kind"] for f in found} | {"lying"}}
+    return [{**f, **({"trial": True} if kinds[f["kind"]] else {}), **({"lies_trial": True} if f.get("lies") and kinds["lying"] else {})} for f in found]
+
+
 def sights(camera, found, t, width, height, by):
     """What goes to the alarm engine (ts/src/camalarmlive.ts sight), and why: what was seen, how sure, and which model said so."""
-    return [{"id": f"{camera}:{t}:{f['track']}", "camera": camera, "t": t, "track": str(f["track"]), "kind": f["kind"], "at": stands_at(f["box"], width, height), "sure": f["sure"], "by": by, **({"sub": f["sub"]} if f.get("sub") else {}), **({"look": f["look"], "colour": f["colour"]} if f.get("look") else {})} for f in found]
+    return [{"id": f"{camera}:{t}:{f['track']}", "camera": camera, "t": t, "track": str(f["track"]), "kind": f["kind"], "at": stands_at(f["box"], width, height), "sure": f["sure"], "by": by, **({"sub": f["sub"]} if f.get("sub") else {}), **({"look": f["look"], "colour": f["colour"]} if f.get("look") else {}), **{k: f[k] for k in ("lies", "trial", "lies_trial") if f.get(k)}} for f in found]
 
 
 # ---- how many cameras a computer can watch

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "An rufe kyamarar.",
   "cv_a_crowd": "Mutane sun yi yawa.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Zai iya gani har {time}",
   "cv_live": "Kai tsaye",
   "cv_looks": "Wanda ya duba",
+  "cv_ly_how": "Ana sanar da kai idan mutum ya kwanta a wuri guda na daƙiƙa {n}. Na'urar tana iya rasa ganin wani, don haka ba ta taɓa maye gurbin kulawarka ba.",
+  "cv_ly_t": "Wani yana kwance ba ya motsi",
+  "cv_ly_trial": "Ana gwaji: har yanzu ba ya kiran kowa. An gani zuwa yanzu: {n}.",
   "cv_m": "Kyamarar tana juyawa.",
   "cv_m_all": "An kira kowa.",
   "cv_m_call": "Kira {name} yanzu",

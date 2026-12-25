@@ -60,6 +60,29 @@ class Looking(unittest.TestCase):
         self.assertEqual(s, [{"id": "cc1:50:4", "camera": "cc1", "t": 50, "track": "4", "kind": "person", "at": [500, 1000], "sure": 91, "by": "yolox-nano 0.1.1rc0"}])
 
 
+class LyingStill(unittest.TestCase):
+    def feed(self, boxes, step=5):
+        k = E.Lying()
+        return [k.join([{"box": b, "kind": "person", "sure": 80, "track": 1}] if b else [], i * step)[0].get("lies") if b else None for i, b in enumerate(boxes)]
+
+    def test_somebody_who_falls_and_stays_there_is_told_after_half_a_minute(self):
+        up, down = (100, 100, 160, 260), (80, 220, 240, 290)                               # 60 by 160, then 160 by 70: 160 * 100 >= 70 * 120
+        self.assertEqual(self.feed([up, up] + [down] * 8), [None] * 8 + [30, 35])          # lies since 10 seconds, so told at 40
+        self.assertEqual(self.feed([down, down, None, down, down, down, down]), [None] * 6 + [30])        # somebody walked in between for a moment
+        self.assertEqual(self.feed([down, None, None, None] + [down] * 6), [None] * 10)    # gone for 20 seconds: it begins again
+
+    def test_who_sits_bends_or_moves_on_is_not_lying_still(self):
+        self.assertEqual(self.feed([(0, 0, 100, 90)] * 10), [None] * 10)                   # 100 * 100 < 90 * 120
+        self.assertEqual(self.feed([(i * 60, 0, i * 60 + 160, 70) for i in range(10)]), [None] * 10)      # 60 pixels each time, compared with where it began
+        self.assertEqual(E.Lying().join([{"box": (0, 0, 200, 50), "kind": "animal"}], 0), [{"box": (0, 0, 200, 50), "kind": "animal"}])
+
+    def test_nothing_calls_before_it_is_measured(self):
+        f = [{"kind": "person", "lies": 30}, {"kind": "bag"}]
+        self.assertEqual(E.on_trial(f), [{"kind": "person", "lies": 30, "trial": True, "lies_trial": True}, {"kind": "bag", "trial": True}])
+        good = [{"group": g, "kind": "person", "there": 100, "found_bp": 9500, "right_bp": 9500} for g in E.BAR["groups"]]
+        self.assertEqual(E.on_trial(f, good)[0], {"kind": "person", "lies": 30, "lies_trial": True})      # people may call; lying still may not yet
+
+
 class Computer(unittest.TestCase):
     def test_how_many_cameras_it_can_watch(self):
         # 4 cores, 30% kept free: 2800 ms of work a second. A look of 100 ms twice a second is 200 ms: 14 cameras

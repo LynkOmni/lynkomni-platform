@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "カメラが覆われています。",
   "cv_a_crowd": "人が多すぎます。",
@@ -179,6 +179,9 @@
   "cv_link_until": "{time}まで見られます",
   "cv_live": "ライブ",
   "cv_looks": "見た人",
+  "cv_ly_how": "人が同じ場所に {n} 秒横たわっていると、お知らせします。見落とすこともあるので、ご自身の見守りの代わりにはなりません。",
+  "cv_ly_t": "動かずに横たわっている人",
+  "cv_ly_trial": "試験中：まだ誰も呼びません。これまでの検出数：{n}。",
   "cv_m": "カメラが動いています。",
   "cv_m_all": "全員に電話しました。",
   "cv_m_call": "今すぐ{name}さんに電話してください",

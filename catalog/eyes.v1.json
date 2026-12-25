@@ -77,6 +77,13 @@
   "same_height_bp": 5500,
   "reserve_bp": 3000
  },
+ "lying": {
+  "rule": "Somebody who lies still may need help: a person's box that is clearly wider than high, in the same spot for the whole time. It is about a shape and a time, never about health, and it can miss somebody. The owner switches it on for a camera. It stays on trial, calling nobody, until it is measured on its own test pictures (kind \"lying\").",
+  "wide_pc": 120,
+  "same_bp": 3000,
+  "still_s": 30,
+  "gone_s": 10
+ },
  "looks": {
   "rule": "What something looks like, so a person can ask for others that look the same: how much of each colour is in its upper, middle and lower part, in thousandths. For a person the head is left out, so this is about clothes and never about a face or a body. A picture without colours, such as at night, gives no look at all. Two that look the same are only two that look the same.",
   "colours": [

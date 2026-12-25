@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "ካሜራው ተሸፍኗል።",
   "cv_a_crowd": "በጣም ብዙ ሰዎች አሉ።",
@@ -179,6 +179,9 @@
   "cv_link_until": "እስከ {time} ሊያየው ይችላል",
   "cv_live": "ቀጥታ",
   "cv_looks": "ማን ተመለከተ",
+  "cv_ly_how": "አንድ ሰው ለ{n} ሰከንድ በአንድ ቦታ ሲተኛ ይነገርዎታል። አንድን ሰው ላያይ ይችላል፣ ስለዚህ የእርስዎን ጥንቃቄ በጭራሽ አይተካም።",
+  "cv_ly_t": "አንድ ሰው ሳይንቀሳቀስ ተኝቷል",
+  "cv_ly_trial": "በሙከራ ላይ፦ እስካሁን ማንንም አይጠራም። እስካሁን የታዩ፦ {n}።",
   "cv_m": "ካሜራው እየዞረ ነው።",
   "cv_m_all": "ለሁሉም ተደውሏል።",
   "cv_m_call": "አሁን ይደውሉ፦ {name}",

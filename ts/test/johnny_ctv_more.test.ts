@@ -191,3 +191,10 @@ test("CTV-39: a monitoring company handles 200 alarms in one night and sends nob
   assert.equal(M.cases.filter((c) => c.sent !== null).length, 10); assert.ok(M.cases.every((c) => c.sent === null || c.done!.what === "real")); assert.equal(M.cases.filter((c) => c.done!.note === "A cat").length, 40);      // 0, 5, 10 ... 195
   assert.deepEqual(M.report("k7", T0, T0 + D), { alarms: 10, wait_s: 20, nothing: 0 }); assert.deepEqual(M.report("k5", T0, T0 + D), { alarms: 10, wait_s: 20, nothing: 10 });
 });
+
+test("somebody lying still is told by day too, only where it is switched on, and never while on trial", () => {
+  let t = T0; const C = new LiveCameras([{ id: "o", role: "owner" }, { id: "g", role: "guard" }], "k", () => t, "Max"), site = C.addSite({ name: "Hall" }, "o").id!, cam = C.addCamera({ site, name: "h", place: "public", kbps: 1000 }, "o").id!, A = new LiveCameraAlarms(C); C.setMode(site, "open", "o"); let n = 0;
+  const lies = (s: number, trial = false) => A.sight({ id: `l${++n}`, camera: cam, t, track: "1", kind: "person", at: [5000, 5000], sure: 80, ...(s ? { lies: s } : {}), ...(trial ? { lies_trial: true } : {}) });
+  assert.deepEqual(lies(30), []); assert.equal(A.setLying(cam, true, "g").why, "not_allowed"); assert.ok(A.setLying(cam, true, "o").ok); assert.deepEqual(lies(0), []); assert.deepEqual(lies(30, true), []); assert.equal(A.tried.length, 1); assert.equal(A.alarms.length, 0);
+  const a = lies(30)[0]!; t += 5; assert.deepEqual(lies(35), [a]); assert.equal(A.alarms[0]!.kind, "fall"); assert.equal(A.alarms[0]!.level, "check"); assert.equal(A.alarms.length, 1);
+});

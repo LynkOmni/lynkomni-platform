@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "The camera is covered.",
   "cv_a_crowd": "There are too many people.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Can see it until {time}",
   "cv_live": "Live",
   "cv_looks": "Who looked",
+  "cv_ly_how": "You are told when a person lies in one spot for {n} seconds. It can miss somebody, so it never replaces your own care.",
+  "cv_ly_t": "Somebody lying still",
+  "cv_ly_trial": "On trial: it calls nobody yet. Seen so far: {n}.",
   "cv_m": "The camera is turning.",
   "cv_m_all": "Everybody was called.",
   "cv_m_call": "Call {name} now",

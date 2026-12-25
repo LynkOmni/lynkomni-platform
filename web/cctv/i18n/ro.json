@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "Camera este acoperită.",
   "cv_a_crowd": "Sunt prea mulți oameni.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Îl poate vedea până la {time}",
   "cv_live": "În direct",
   "cv_looks": "Cine s-a uitat",
+  "cv_ly_how": "Sunteți anunțat când o persoană stă întinsă în același loc {n} secunde. Poate să nu observe pe cineva, așa că nu înlocuiește niciodată grija dumneavoastră.",
+  "cv_ly_t": "Cineva întins nemișcat",
+  "cv_ly_trial": "În probă: încă nu cheamă pe nimeni. Văzuți până acum: {n}.",
   "cv_m": "Camera se rotește.",
   "cv_m_all": "Toți au fost sunați.",
   "cv_m_call": "Sunați acum: {name}",

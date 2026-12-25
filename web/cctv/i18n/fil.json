@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "Natatakpan ang kamera.",
   "cv_a_crowd": "Sobrang dami ng tao.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Makikita ito hanggang {time}",
   "cv_live": "Live",
   "cv_looks": "Sino ang tumingin",
+  "cv_ly_how": "Sasabihan ka kapag may taong nakahiga sa iisang lugar nang {n} segundo. Maaaring may hindi ito mapansin, kaya hindi nito kailanman papalitan ang sarili mong pag-aalaga.",
+  "cv_ly_t": "May nakahigang hindi gumagalaw",
+  "cv_ly_trial": "Sinusubukan pa: wala pa itong tinatawag. Nakita na: {n}.",
   "cv_m": "Umiikot ang kamera.",
   "cv_m_all": "Natawagan na ang lahat.",
   "cv_m_call": "Tawagan si {name} ngayon",

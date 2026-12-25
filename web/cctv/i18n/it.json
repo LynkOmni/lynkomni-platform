@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "La telecamera è coperta.",
   "cv_a_crowd": "Ci sono troppe persone.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Può vederlo fino al {time}",
   "cv_live": "In diretta",
   "cv_looks": "Chi ha guardato",
+  "cv_ly_how": "Riceve un avviso quando una persona resta sdraiata nello stesso punto per {n} secondi. Può sfuggire qualcuno, quindi non sostituisce mai la sua attenzione.",
+  "cv_ly_t": "Qualcuno sdraiato immobile",
+  "cv_ly_trial": "In prova: non chiama ancora nessuno. Visti finora: {n}.",
   "cv_m": "La telecamera sta girando.",
   "cv_m_all": "Sono stati chiamati tutti.",
   "cv_m_call": "Chiami {name} ora",

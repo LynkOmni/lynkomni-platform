@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "Die Kamera ist verdeckt.",
   "cv_a_crowd": "Es sind zu viele Personen da.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Zugang bis {time}",
   "cv_live": "Live",
   "cv_looks": "Wer nachgesehen hat",
+  "cv_ly_how": "Sie werden benachrichtigt, wenn jemand {n} Sekunden lang an einer Stelle liegt. Es kann jemanden übersehen und ersetzt nie Ihre eigene Aufmerksamkeit.",
+  "cv_ly_t": "Jemand liegt still",
+  "cv_ly_trial": "Im Test: Es ruft noch niemanden an. Bisher gesehen: {n}.",
   "cv_m": "Die Kamera dreht sich.",
   "cv_m_all": "Alle wurden angerufen.",
   "cv_m_call": "Rufen Sie jetzt {name} an",

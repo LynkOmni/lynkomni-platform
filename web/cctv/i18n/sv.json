@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "Kameran är övertäckt.",
   "cv_a_crowd": "Det är för många människor.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Kan se det till {time}",
   "cv_live": "Direkt",
   "cv_looks": "Vilka som har tittat",
+  "cv_ly_how": "Du får veta när en person ligger på samma ställe i {n} sekunder. Någon kan missas, så det ersätter aldrig din egen omsorg.",
+  "cv_ly_t": "Någon som ligger stilla",
+  "cv_ly_trial": "På prov: det ringer ingen än. Sett hittills: {n}.",
   "cv_m": "Kameran vrider sig.",
   "cv_m_all": "Alla har ringts upp.",
   "cv_m_call": "Ring {name} nu",

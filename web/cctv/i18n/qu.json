@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "Camaraqa pakasqam.",
   "cv_a_crowd": "Ancha achka runakunam kachkan.",
@@ -179,6 +179,9 @@
   "cv_link_until": "{time} kama rikuyta atin",
   "cv_live": "Kunallan",
   "cv_looks": "Pitaq qhawarqan",
+  "cv_ly_how": "Willasunkikum runa huk kitillapi {n} segundo sirisqa kaptin. Manapas pitapas rikunmanchu, chaymi manapuni qampa qhawasqaykita rantinchu.",
+  "cv_ly_t": "Pipas mana kuyuspa sirichkan",
+  "cv_ly_trial": "Pruebapi: manaraqmi pitapas waqyanchu. Kunankama rikusqa: {n}.",
   "cv_m": "Camaraqa muyuchkanmi.",
   "cv_m_all": "Llapan runata waqyasqaña.",
   "cv_m_call": "Kunan {name} waqyay",

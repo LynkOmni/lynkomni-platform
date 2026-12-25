@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "Kamera imefunikwa.",
   "cv_a_crowd": "Kuna watu wengi mno.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Anaweza kuiona hadi {time}",
   "cv_live": "Moja kwa moja",
   "cv_looks": "Nani alitazama",
+  "cv_ly_how": "Unaambiwa mtu akilala mahali pamoja kwa sekunde {n}. Mfumo unaweza kumkosa mtu, kwa hiyo hauchukui kamwe nafasi ya uangalizi wako.",
+  "cv_ly_t": "Mtu amelala bila kusogea",
+  "cv_ly_trial": "Kwenye majaribio: bado haumwiti yeyote. Walioonekana hadi sasa: {n}.",
   "cv_m": "Kamera inageuka.",
   "cv_m_all": "Wote wamepigiwa simu.",
   "cv_m_call": "Mpigie {name} sasa",

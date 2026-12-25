@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "Ua ufitia le meapueata.",
   "cv_a_crowd": "Ua toʻatele naʻuā tagata.",
@@ -179,6 +179,9 @@
   "cv_link_until": "E mafai ona vaʻai seʻia oʻo i le {time}",
   "cv_live": "Tuʻusaʻo",
   "cv_looks": "O ai na vaʻai",
+  "cv_ly_how": "E logoina oe pe a taoto se tagata i le nofoaga e tasi mo le {n} sekone. Atonu e lē iloa se tasi, o lea e lē suia ai lava lau lava vaʻaiga.",
+  "cv_ly_t": "O loʻo taoto se tasi e lē minoi",
+  "cv_ly_trial": "O loʻo faʻataʻitaʻi: e leʻi valaʻau i se tasi. Ua vaʻaia: {n}.",
   "cv_m": "O loʻo liliu le meapueata.",
   "cv_m_all": "Ua uma ona valaʻau tagata uma.",
   "cv_m_call": "Valaʻau nei iā {name}",

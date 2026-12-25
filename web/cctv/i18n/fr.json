@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "La caméra est couverte.",
   "cv_a_crowd": "Il y a trop de monde.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Accès jusqu'au {time}",
   "cv_live": "En direct",
   "cv_looks": "Qui a regardé",
+  "cv_ly_how": "Vous êtes prévenu quand une personne reste allongée au même endroit {n} secondes. Le système peut en manquer : il ne remplace jamais votre attention.",
+  "cv_ly_t": "Une personne allongée sans bouger",
+  "cv_ly_trial": "À l’essai : cela n’appelle encore personne. Vus jusqu’ici : {n}.",
   "cv_m": "La caméra tourne.",
   "cv_m_all": "Tout le monde a été appelé.",
   "cv_m_call": "Appelez {name} maintenant",

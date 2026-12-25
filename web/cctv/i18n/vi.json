@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "Camera bị che.",
   "cv_a_crowd": "Có quá nhiều người.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Được xem đến {time}",
   "cv_live": "Trực tiếp",
   "cv_looks": "Ai đã xem",
+  "cv_ly_how": "Bạn được báo khi một người nằm ở một chỗ trong {n} giây. Hệ thống có thể bỏ sót ai đó, nên không bao giờ thay được sự quan tâm của chính bạn.",
+  "cv_ly_t": "Có người nằm bất động",
+  "cv_ly_trial": "Đang thử: chưa gọi ai cả. Đã thấy đến nay: {n}.",
   "cv_m": "Camera đang xoay.",
   "cv_m_all": "Đã gọi cho mọi người.",
   "cv_m_call": "Gọi {name} ngay",

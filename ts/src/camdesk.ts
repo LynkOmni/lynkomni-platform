@@ -11,6 +11,7 @@ import type { LiveCameraWatch, CwSeen } from "./camwatchlive.js";
 import { cnWord, type LiveCameraAnswers, type CnOutcome } from "./camanswer.js";
 import { camDayHtml, camGridHtml, camPictureHtml, cvAlarm, cvBad, cvWhat, type CvLook, type CvPicture, type CvScene } from "./camview.js";
 import { CCTV_RULES } from "./cctv.generated.js";
+import { EYES_LYING } from "./cctv.generated.js";
 import { openMicrophone } from "./permissions.js";
 import type { VoiceBox } from "./camvoice.js";
 import { cvLivePlan, type CvProblem } from "./cctv.js";
@@ -121,6 +122,11 @@ export function camDesk(h: CamDeskHost, w0: CamDeskWorks) {
     return `<section class="card" aria-labelledby="c_ai"><h3 id="c_ai">${esc(t("cv_i_title"))}</h3><p class="sub">${esc(t("cv_i_how"))}</p>${r.totals.map((x) => `<div class="row"><div><strong><bdi>${esc(x.by)}</bdi></strong><span class="sub">${esc(t("cv_i_line", { n: num(x.right), m: num(x.wrong), k: num(x.open) }))}</span></div></div>`).join("")}</section>`;
   }
   /** Which cameras blur people first, on the site's page. */
+  /** Somebody lying still, camera by camera; on trial until it is measured. */
+  function lyingHtml(site: string): string {
+    if (!boss()) return ""; const tried = A.tried.filter((x) => x.lies && CAMS.camera(x.camera)?.site === site).length;
+    return `<section class="card" aria-labelledby="c_ly"><h3 id="c_ly">${esc(t("cv_ly_t"))}</h3><p class="sub">${esc(t("cv_ly_how", { n: num(EYES_LYING.still_s) }))}</p><p>${esc(t("cv_ly_trial", { n: num(tried) }))}</p>${CAMS.cameras.filter((c) => c.site === site).map((c) => `<div class="row"><div><strong>${esc(camName(c.id))}</strong><span class="sub">${esc(t(A.lying[c.id] ? "cv_x_is_on" : "cv_x_is_off"))}</span></div>${btn(`lying:${c.id}`, A.lying[c.id] ? "cv_x_off" : "cv_x_on")}</div>`).join("")}</section>`;
+  }
   function blursHtml(site: string): string {
     return boss() ? `<section class="card" aria-labelledby="c_yb"><h3 id="c_yb">${esc(t("cv_y_title"))}</h3>${CAMS.cameras.filter((c) => c.site === site).map((c) => `<div class="row"><div><strong>${esc(camName(c.id))}</strong><span class="sub">${esc(t(c.blur ? "cv_x_is_on" : "cv_x_is_off"))}</span></div>${F.ask === `blur:${c.id}` ? "" : btn(c.blur ? `ask:blur:${c.id}` : `blur:${c.id}`, c.blur ? "cv_x_off" : "cv_x_on")}</div>${F.ask === `blur:${c.id}` ? `${error("blur", "cBlur")}${field("cBlur", "clear_why", "cv_plate_why", t("cv_j_title_hint"), F.clear_why)}<div class="acts">${btn(`blur:${c.id}`, "cv_x_off", true)}${btn("ask:", "cancel")}</div>` : ""}`).join("")}${liftedHtml(site)}</section>` : "";
   }
@@ -169,7 +175,7 @@ export function camDesk(h: CamDeskHost, w0: CamDeskWorks) {
     return `<h2>${esc(s.name)}</h2>${sitePick()}<section class="card" aria-labelledby="c_o"><h3 id="c_o">${esc(t("cv_mode"))}</h3><p class="sub">${esc(t("cv_mode_how"))}</p><div class="acts" role="group" data-order="fixed" data-why="most_used">${(["open", "closed", "away"] as const).map((m) => `<button class="secondary" aria-pressed="${mode === m}" data-act="mode:${m}">${esc(t(MODE[m]))}</button>`).join("")}</div></section>
       <section class="card" aria-labelledby="c_d"><h3 id="c_d">${esc(t("cv_recorder"))}</h3>${CAMS.recorders.filter((r) => r.site === s.id).map((r) => { const f = CAMS.forecast(r.id); return `<p>${facts(t(CAMS.quiet(r.id) ? "cv_rec_quiet" : "cv_rec_ok"), t("cv_disk", { n: num(Math.round((r.used * 100) / r.disk)) }), f.days === null ? "" : t("cv_fits", { n: num(f.days) }))}</p>`; }).join("")}<p class="sub">${esc(t("cv_keeps", { n: num(CAMS.keepDays(s.id)) }))}</p></section>${signedHtml(s.id)}
       ${tried.length ? `<section class="card" aria-labelledby="c_y"><h3 id="c_y">${esc(t("cv_tried_t"))}</h3><p>${esc(t("cv_tried", { n: num(tried.length) }))}</p></section>` : ""}${asks.length ? `<section class="card" aria-labelledby="c_q"><h3 id="c_q">${esc(t("cv_asks"))}</h3>${asks.map((r) => `<div class="row"><div><strong>${esc(t(r.kind === "see" ? "cv_ask_see" : "cv_ask_remove"))}</strong><span class="sub">${facts(r.cameras.map(camName).join(", "), `${when(r.start)} – ${clock(r.end)}`)}</span><span>${esc(r.state === "asked" ? t("cv_answer_by", { date: h.date(r.due * 1000) }) : r.answer)}</span></div>${r.state === "asked" && boss() && F.ask !== r.id ? btn(`ask:${r.id}`, "cv_answer") : ""}</div>${F.ask === r.id ? `${error("words", "cWords")}${field("cWords", "words", "cv_answer_words", t("cv_answer_hint"), F.words)}<div class="acts">${btn("answer:yes", "cv_say_yes", true)}${btn("answer:no", "cv_say_no")}${btn("ask:", "cancel")}</div>` : ""}`).join("")}</section>` : ""}
-      ${looks ? `<section class="card" aria-labelledby="c_l"><h3 id="c_l">${esc(t("cv_looks"))}</h3>${looks.filter((x) => x.what === "looked" || x.what === "refused").slice(-6).reverse().map((x) => { const id = (x.ref.split(":")[0] === "find" ? "" : x.ref.split(":")[x.ref.startsWith("follow") ? 1 : 0]) ?? ""; return `<div class="row"><div><strong>${esc(NAME[x.by ?? ""] ?? "")}</strong><span class="sub">${facts(clock(x.t), CAMS.camera(id) ? camName(id) : t("cv_find"), x.what === "refused" ? t("cv_refused") : "")}</span></div></div>`; }).join("") || `<p class="sub">${esc(t("ga_none"))}</p>`}</section>` : ""}${K.ownHtml(s.id)}${blursHtml(s.id)}${aiHtml(s.id)}<div class="acts">${outHtml()}</div>`;
+      ${looks ? `<section class="card" aria-labelledby="c_l"><h3 id="c_l">${esc(t("cv_looks"))}</h3>${looks.filter((x) => x.what === "looked" || x.what === "refused").slice(-6).reverse().map((x) => { const id = (x.ref.split(":")[0] === "find" ? "" : x.ref.split(":")[x.ref.startsWith("follow") ? 1 : 0]) ?? ""; return `<div class="row"><div><strong>${esc(NAME[x.by ?? ""] ?? "")}</strong><span class="sub">${facts(clock(x.t), CAMS.camera(id) ? camName(id) : t("cv_find"), x.what === "refused" ? t("cv_refused") : "")}</span></div></div>`; }).join("") || `<p class="sub">${esc(t("ga_none"))}</p>`}</section>` : ""}${K.ownHtml(s.id)}${lyingHtml(s.id)}${blursHtml(s.id)}${aiHtml(s.id)}<div class="acts">${outHtml()}</div>`;
   }
 
   const tell = (at: string, word: string, how: string): void => { F.where = at; F.msg = t(word); F.how = t(how); };
@@ -209,6 +215,7 @@ const live = (): string => JSON.stringify([N.open(null, h.here?.() ?? false).map
     else if (k === "follow") { if (K.follow(v)) { F.at = 0; clear(); } }
     else if (K.act(k, v, x, F.site)) { /* cases and own alerts */ }
     else if (k === "clearly") { const at = F.at, r = CAMS.clearly(S.camera, F.clear_why, me()); if (r.ok) { clear(); F.at = at; } else no("clearly", r); }
+    else if (k === "lying") A.setLying(v, !A.lying[v], me());
     else if (k === "blur") { const c = CAMS.camera(v), r = c ? CAMS.setBlur(v, !c.blur, F.clear_why, me()) : null; if (r?.ok) clear(); else if (r) no("blur", r); }
     else if (k === "move") { const r = Q.move(S.camera, me(), N.open(null, h.here?.() ?? false).some((q) => q.camera === S.camera)); F.moved = r.ok ? v : ""; }
     else if (k === "tool") { const id = S.camera; if (v === "talk" && h.microphone) void h.microphone().then((ok) => { if (S.camera === id) { if (ok) useTool("talk"); else tell("tool", "cv_t_mic", "fd_ask_manager"); h.redraw?.(); } }); else useTool(v as CmTool); }

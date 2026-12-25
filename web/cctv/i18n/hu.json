@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "A kamera le van takarva.",
   "cv_a_crowd": "Túl sokan vannak.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Eddig láthatja: {time}",
   "cv_live": "Élő",
   "cv_looks": "Ki nézte meg",
+  "cv_ly_how": "Értesítést kap, ha valaki {n} másodpercig egy helyben fekszik. Előfordulhat, hogy nem vesz észre valakit, ezért soha nem pótolja az Ön figyelmét.",
+  "cv_ly_t": "Valaki mozdulatlanul fekszik",
+  "cv_ly_trial": "Próbaüzem: még senkit sem hív. Eddig észlelt: {n}.",
   "cv_m": "A kamera forog.",
   "cv_m_all": "Mindenkit felhívtak.",
   "cv_m_call": "Hívja most: {name}",

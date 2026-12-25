@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "Kamera tertutup.",
   "cv_a_crowd": "Terlalu banyak orang.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Dapat melihat sampai {time}",
   "cv_live": "Langsung",
   "cv_looks": "Siapa yang melihat",
+  "cv_ly_how": "Anda diberi tahu saat seseorang terbaring di satu tempat selama {n} detik. Sistem bisa melewatkan orang, jadi tidak pernah menggantikan perhatian Anda sendiri.",
+  "cv_ly_t": "Seseorang terbaring diam",
+  "cv_ly_trial": "Dalam uji coba: belum memanggil siapa pun. Terlihat sejauh ini: {n}.",
   "cv_m": "Kamera sedang berputar.",
   "cv_m_all": "Semua orang sudah ditelepon.",
   "cv_m_call": "Telepon {name} sekarang",

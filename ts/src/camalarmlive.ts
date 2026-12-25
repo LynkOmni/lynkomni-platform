@@ -13,7 +13,7 @@ export type CaSeen = (typeof CCTV_RULES.seen_kinds)[number];
 export type CaLevel = keyof typeof CCTV_RULES.levels;
 /** An area or a line drawn on one camera. min_s: how long before it counts. most: how many people are too many. */
 export interface CaZone { id: string; camera: string; kind: CaZoneKind; points: CvPoint[]; looks_for: CaSeen[]; modes: CmMode[]; min_s: number; most: number; way: "in" | "out" | null; on: boolean }
-export interface CaSight { id: string; camera: string; t: number; track: string; kind: CaSeen; at: CvPoint; sure: number; by?: string; trial?: boolean }
+export interface CaSight { id: string; camera: string; t: number; track: string; kind: CaSeen; at: CvPoint; sure: number; by?: string; trial?: boolean; lies?: number; lies_trial?: boolean }
 /** Why an alarm called: what was seen, how sure, which model or camera said so, and the zone whose rule called. For inspectors, beside what the person decided. */
 export interface CaWhy { kind: CaSeen; sure: number; by: string; zone: string; at?: CvPoint }
 /** What wrong alarms taught about one spot of one camera: how sure LynkCCTV must be there for this kind of thing. */
@@ -52,8 +52,12 @@ export class LiveCameraAlarms {
       if (z.kind === "crowd") { const n = [...this.last.values()].filter((l) => l.camera === s.camera && l.kind === "person" && s.t - l.t <= 5 && cvInside(z.points, l.at)).length; if (n > z.most) out.push(this.raise("crowd", cam.site, s.camera, z.id, s.t, false, null, { kind: s.kind, sure: s.sure, by: s.by ?? "", zone: z.id, at: s.at })); }
       else if (s.t - this.since.get(k)! >= z.min_s) out.push(this.raise(z.kind, cam.site, s.camera, z.id, s.t, false, null, { kind: s.kind, sure: s.sure, by: s.by ?? "", zone: z.id, at: s.at }));
     }
+    if (s.lies && s.kind === "person" && this.lying[s.camera]) { if (s.lies_trial) this.tried.push(s); else out.push(this.raise("fall", cam.site, s.camera, null, s.t, false, null, { kind: s.kind, sure: s.sure, by: s.by ?? "", zone: "", at: s.at })); }
     return [...new Set(out)];
   }
+  /** Cameras that tell when somebody lies still for a while (core/eyes.py Lying), open or closed; the owner or a manager switches it. */
+  lying: Record<string, boolean> = {};
+  setLying(camera: string, on: boolean, by: string): CmRes { if (!this.c.camera(camera)) return cmNo("no_camera"); if (!this.c.may(by, "set_up")) return cmNo("not_allowed"); this.lying[camera] = on; this.c.note("camera_changed", by, camera); return { ok: true }; }
   // ---- learning this site from wrong alarms, on the site only
   taught: CaTaught[] = [];
   private cell(at: CvPoint): string { const n = CCTV_RULES.own.cell; return `${Math.floor(at[0] / n)}:${Math.floor(at[1] / n)}`; }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "카메라가 가려져 있습니다.",
   "cv_a_crowd": "사람이 너무 많습니다.",
@@ -179,6 +179,9 @@
   "cv_link_until": "{time}까지 볼 수 있음",
   "cv_live": "실시간",
   "cv_looks": "누가 보았는지",
+  "cv_ly_how": "사람이 한곳에 {n}초 동안 누워 있으면 알려 드립니다. 놓칠 수도 있으므로 직접 살피는 일을 절대 대신하지 않습니다.",
+  "cv_ly_t": "움직이지 않고 누워 있는 사람",
+  "cv_ly_trial": "시험 중: 아직 아무도 부르지 않습니다. 지금까지 감지: {n}.",
   "cv_m": "카메라가 돌고 있습니다.",
   "cv_m_all": "모두에게 전화했습니다.",
   "cv_m_call": "지금 {name} 님에게 전화하세요",

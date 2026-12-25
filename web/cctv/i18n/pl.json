@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "Kamera jest zasłonięta.",
   "cv_a_crowd": "Jest za dużo osób.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Dostęp do {time}",
   "cv_live": "Na żywo",
   "cv_looks": "Kto patrzył",
+  "cv_ly_how": "Dostaniesz wiadomość, gdy ktoś leży w jednym miejscu przez {n} sekund. System może kogoś przeoczyć, więc nigdy nie zastąpi Twojej uwagi.",
+  "cv_ly_t": "Ktoś leży nieruchomo",
+  "cv_ly_trial": "Na próbę: jeszcze nikogo nie wzywa. Zauważono dotąd: {n}.",
   "cv_m": "Kamera się obraca.",
   "cv_m_all": "Zadzwoniono już do wszystkich.",
   "cv_m_call": "Zadzwoń teraz: {name}",

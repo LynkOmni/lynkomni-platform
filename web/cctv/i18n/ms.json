@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "Kamera ditutup.",
   "cv_a_crowd": "Terlalu ramai orang.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Boleh melihatnya hingga {time}",
   "cv_live": "Langsung",
   "cv_looks": "Siapa yang melihat",
+  "cv_ly_how": "Anda diberitahu apabila seseorang terbaring di satu tempat selama {n} saat. Sistem mungkin terlepas pandang, jadi ia tidak pernah menggantikan perhatian anda sendiri.",
+  "cv_ly_t": "Seseorang terbaring kaku",
+  "cv_ly_trial": "Dalam percubaan: belum memanggil sesiapa. Dilihat setakat ini: {n}.",
   "cv_m": "Kamera sedang berpusing.",
   "cv_m_all": "Semua orang sudah ditelefon.",
   "cv_m_call": "Telefon {name} sekarang",

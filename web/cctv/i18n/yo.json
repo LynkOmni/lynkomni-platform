@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "A ti bo kámẹ́rà náà.",
   "cv_a_crowd": "Àwọn ènìyàn ti pọ̀ jù.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Ó lè rí i títí di {time}",
   "cv_live": "Lọ́wọ́lọ́wọ́",
   "cv_looks": "Ẹni tí ó wò ó",
+  "cv_ly_how": "A ó sọ fún ọ nígbà tí ènìyàn bá dùbúlẹ̀ sí ibì kan náà fún ìṣẹ́jú àáyá {n}. Ó lè má rí ẹnì kan, nítorí náà kò lè rọ́pò ìtọ́jú tìrẹ láé.",
+  "cv_ly_t": "Ẹnì kan dùbúlẹ̀ láìmira",
+  "cv_ly_trial": "Ó wà nínú ìdánwò: kò tíì pe ẹnikẹ́ni. Iye tó ti rí: {n}.",
   "cv_m": "Kámẹ́rà náà ń yí.",
   "cv_m_all": "A ti pe gbogbo ènìyàn.",
   "cv_m_call": "Pe {name} báyìí",

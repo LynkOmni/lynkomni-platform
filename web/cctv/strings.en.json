@@ -463,5 +463,8 @@
  "cv_vo_by": "Recorded by {name}. Length: {n} seconds.",
  "cv_vo_quiet": "Nothing was heard.",
  "cv_vo_quiet_how": "Come closer to the device and speak louder.",
- "cv_vo_first": "Record the words first."
+ "cv_vo_first": "Record the words first.",
+ "cv_ly_t": "Somebody lying still",
+ "cv_ly_how": "You are told when a person lies in one spot for {n} seconds. It can miss somebody, so it never replaces your own care.",
+ "cv_ly_trial": "On trial: it calls nobody yet. Seen so far: {n}."
 }

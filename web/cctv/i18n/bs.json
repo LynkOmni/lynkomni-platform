@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "Kamera je prekrivena.",
   "cv_a_crowd": "Ima previše ljudi.",
@@ -179,6 +179,9 @@
   "cv_link_until": "Može vidjeti do {time}",
   "cv_live": "Uživo",
   "cv_looks": "Ko je gledao",
+  "cv_ly_how": "Dobit ćete obavijest kad osoba leži na istom mjestu {n} sekundi. Može nekoga ne primijetiti, zato nikad ne zamjenjuje vašu brigu.",
+  "cv_ly_t": "Neko nepomično leži",
+  "cv_ly_trial": "Na probi: još nikoga ne poziva. Dosad viđeno: {n}.",
   "cv_m": "Kamera se okreće.",
   "cv_m_all": "Svi su pozvani.",
   "cv_m_call": "Nazovite sada: {name}",

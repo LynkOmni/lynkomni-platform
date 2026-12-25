@@ -101,7 +101,7 @@ class Watch:
     """One camera: looks only where something moved, goes on looking while something is there, and at the whole picture now and then."""
 
     def __init__(self, eyes, camera):
-        self.eyes, self.camera, self.tracks = eyes, camera, E.Tracks()
+        self.eyes, self.camera, self.tracks, self.lying = eyes, camera, E.Tracks(), E.Lying()
         self.before, self.whole, self.looks, self.frames = None, None, 0, 0
 
     def frame(self, picture, t):
@@ -118,4 +118,4 @@ class Watch:
             self.whole = t
         self.looks += 1
         m = self.eyes.m
-        return E.sights(self.camera, self.tracks.join(self.eyes.looks(picture, self.eyes.look(picture, part)), t), t, w, h, f"{m['id']} {m['version']}")
+        return E.sights(self.camera, E.on_trial(self.lying.join(self.tracks.join(self.eyes.looks(picture, self.eyes.look(picture, part)), t), t)), t, w, h, f"{m['id']} {m['version']}")

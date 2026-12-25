@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "32287af2d8945161c5a736868b1ccf6178ef352bcfde4196edaa97e3c468d98a",
+ "source_sha256": "db805efae93e02ddbd27b5c0f83ff6d35ae0c92477fb5be7a369f8591bc7435d",
  "texts": {
   "cv_a_covered": "摄像头被遮挡。",
   "cv_a_crowd": "人太多了。",
@@ -179,6 +179,9 @@
   "cv_link_until": "可查看至 {time}",
   "cv_live": "实时",
   "cv_looks": "谁看过",
+  "cv_ly_how": "有人在同一处躺了 {n} 秒时会通知您。系统可能会漏看，所以绝不能代替您自己的照看。",
+  "cv_ly_t": "有人躺着不动",
+  "cv_ly_trial": "试用中：目前还不会呼叫任何人。至今发现：{n}。",
   "cv_m": "摄像头正在转动。",
   "cv_m_all": "已给所有人打过电话。",
   "cv_m_call": "现在打给{name}",
