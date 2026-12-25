@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "668cd7cf0099cc316e3be0b69285ccee7c2ccbcaf89071db6aa19ce0630a1028",
  "texts": {
   "em_account_close_requested": "حساب شما بسته خواهد شد",
   "em_account_created": "حساب LynkOmni شما آماده است",
@@ -60,6 +60,7 @@
   "em_number_removed_reassigned": "شماره تلفن شما برداشته شد",
   "em_outside_sign_in_linked": "راه تازه‌ای برای ورود افزوده شد",
   "em_outside_sign_in_unlinked": "یک راه ورود برداشته شد",
+  "em_own_help_report": "گزارش برنامه‌ریزی‌شدهٔ میز کمک شما آماده است",
   "em_owner_summary": "روز شما به عدد",
   "em_passkey_added": "یک کلید عبور به حساب شما افزوده شد",
   "em_passkey_removed": "یک کلید عبور از حساب شما برداشته شد",

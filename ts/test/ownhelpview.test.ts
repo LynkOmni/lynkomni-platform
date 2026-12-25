@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CHAT } from "../src/chat.generated.js";
 import { OwnHelpDesk } from "../src/ownhelp.js";
-import { newOhvState, ohvDoc, ownDeskAct, ownDeskFile, ownDeskHtml, ownDeskInput, ownDeskSay, ownDeskTabs } from "../src/ownhelpview.js";
+import { newOhvState, ohvDoc, ohrDoc, ownDeskAct, ownDeskFile, ownDeskHtml, ownDeskInput, ownDeskSay, ownDeskTabs } from "../src/ownhelpview.js";
 import type { OhvLook } from "../src/ownhelpview.js";
 import type { Notice } from "../src/errorbox.js";
 import type { ChatRegister } from "../src/chat.js";
@@ -66,4 +66,13 @@ test("files: refused with the reason before they are sent, seen by the other sid
   assert.equal(ownDeskFile(L, st, "a", file("bill <b>.pdf", head("%PDF-1.7"))), true); assert.ok(has("bill &lt;b&gt;.pdf") && has("ohv_f_waits") && !has("bill <b>")); assert.equal(D.forCustomer("jean", id)!.messages.length, 1); D.checked(id, "a", "safe", AT); assert.equal(D.forCustomer("jean", id)!.messages.length, 2); assert.equal(D.find(id)!.answered, AT);
   D.attach("jean", id, { id: "b", name: "secret-name.jpg", size: 9000 }, AT); assert.equal(has("secret-name"), false); D.checked(id, "b", "held", AT); assert.ok(has("secret-name") && has("ohv:letfile:b")); const ben = newOhvState(D, "ben", AT); ownDeskAct(L, ben, `ohv:open:${id}`); const h = ownDeskHtml(L, ben, "work"); assert.equal(h.includes("secret-name") || h.includes("ohv:letfile"), false);
   ownDeskAct(L, st, "ohv:letfile:b"); assert.equal(D.find(id)!.messages.at(-1)!.file!.state, "warned"); assert.ok(has("ohv_f_warn")); assert.ok(ownDeskHtml(L, ben, "work").includes("secret-name"));
+});
+test("reports: built, opened and removed by the business; the next days and advice each on its own plan", () => {
+  const mk = (tier: "plus" | "pro" | "max") => { const D = new OwnHelpDesk(tier, { id: "ama", name: "Ama", langs: ["en"] }, { team: "Help", hours: "Shop", offset: 0 }), st = newOhvState(D, "ama", AT); return { D, st, act: (...a: string[]): void => a.forEach((x) => { ownDeskAct(L, st, x); }), html: (): string => ownDeskHtml(L, st, "report") }; };
+  const p = mk("plus"); assert.equal(p.html().match(/ohr_plan/g)!.length, 1); assert.equal(p.html().includes("ohv:repnew"), false); const q = mk("pro"); assert.ok(q.html().includes("ohv:repnew") && q.html().includes("ohr_days_few 2")); q.act("ohv:repnew"); assert.equal(q.html().includes("ohrEvery"), false);                                                             // sending by itself comes with Max
+  const m = mk("max"); m.act("ohv:repnew"); m.act("ohv:repsave"); assert.ok(m.html().includes('data-focus="ohrName"') || JSON.stringify(m.st.msg).includes("ohrName")); m.st.f["rname"] = "By <team>"; m.act("ohv:fig:tickets", "ohv:fig:in_time", "ohv:repsave"); assert.ok(JSON.stringify(m.st.msg).includes("ohrFigs")); m.act("ohv:fig:tickets"); ownDeskInput(L, m.st, "ohv:rsplit", "lang"); ownDeskInput(L, m.st, "ohv:revery", "week"); m.act("ohv:rcpt:ama", "ohv:repsave"); assert.ok(JSON.stringify(m.st.msg).includes("ohrTo")); m.act("ohv:rcpt:ama", "ohv:repsave");
+  assert.deepEqual(m.D.reports.map((r) => [r.name, r.split, r.figures, r.every, r.to]), [["By <team>", "lang", ["tickets"], "week", ["ama"]]]);
+  for (let i = 0; i < 6; i++) m.D.open({ customer: `c${i}`, name: "Ana", way: "chat", text: "Olá", lang: "pt", at: AT - 5 });
+  const h = m.html(); assert.ok(h.includes("By &lt;team>") && h.includes("Portuguese") && !h.includes("By <team>")); assert.deepEqual(ohrDoc(L, m.st)!.sections[0]!.table!.rows, [["Portuguese", "6"]]);
+  assert.ok(h.includes("ohv:adgo:lang:pt:")); m.act("ohv:adgo:lang:pt:"); assert.deepEqual([m.st.tab, m.st.part, m.st.f["lang"], m.st.adding], ["setup", "people", "pt", true]); m.act("ohv:adno:lang:pt:"); assert.equal(m.html().includes("ohv:adno:lang"), false); m.act(`ohv:gone:${m.D.reports[0]!.id}`, `ohv:repremove:${m.D.reports[0]!.id}`); assert.equal(m.D.reports.length, 0);
 });

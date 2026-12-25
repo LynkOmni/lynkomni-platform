@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "668cd7cf0099cc316e3be0b69285ccee7c2ccbcaf89071db6aa19ce0630a1028",
  "texts": {
   "em_account_close_requested": "Uw account wordt gesloten",
   "em_account_created": "Uw LynkOmni-account is klaar",
@@ -60,6 +60,7 @@
   "em_number_removed_reassigned": "Uw telefoonnummer is verwijderd",
   "em_outside_sign_in_linked": "Er is een nieuwe manier van inloggen toegevoegd",
   "em_outside_sign_in_unlinked": "Er is een manier van inloggen verwijderd",
+  "em_own_help_report": "Een gepland rapport van uw helpdesk is klaar",
   "em_owner_summary": "Uw dag in cijfers",
   "em_passkey_added": "Er is een passkey aan uw account toegevoegd",
   "em_passkey_removed": "Er is een passkey van uw account verwijderd",

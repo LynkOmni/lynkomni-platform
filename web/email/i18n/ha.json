@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "668cd7cf0099cc316e3be0b69285ccee7c2ccbcaf89071db6aa19ce0630a1028",
  "texts": {
   "em_account_close_requested": "Za a rufe asusunka",
   "em_account_created": "Asusunka na LynkOmni ya shirya",
@@ -60,6 +60,7 @@
   "em_number_removed_reassigned": "An cire lambar wayarka",
   "em_outside_sign_in_linked": "An ƙara sabuwar hanyar shiga",
   "em_outside_sign_in_unlinked": "An cire wata hanyar shiga",
+  "em_own_help_report": "Rahoton teburin taimako da ka tsara ya shirya",
   "em_owner_summary": "Ranarka a lambobi",
   "em_passkey_added": "An ƙara maɓallin shiga a asusunka",
   "em_passkey_removed": "An cire maɓallin shiga daga asusunka",

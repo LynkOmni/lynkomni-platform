@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "668cd7cf0099cc316e3be0b69285ccee7c2ccbcaf89071db6aa19ce0630a1028",
  "texts": {
   "em_account_close_requested": "هەژمارەکەت دادەخرێت",
   "em_account_created": "هەژماری LynkOmniت ئامادەیە",
@@ -60,6 +60,7 @@
   "em_number_removed_reassigned": "ژمارەی تەلەفۆنت لابرا",
   "em_outside_sign_in_linked": "ڕێگەیەکی نوێی چوونەژوورەوە زیاد کرا",
   "em_outside_sign_in_unlinked": "ڕێگەیەکی چوونەژوورەوە لابرا",
+  "em_own_help_report": "ڕاپۆرتی پلانکراوی مێزی یارمەتی ئامادەیە",
   "em_owner_summary": "ڕۆژەکەت بە ژمارە",
   "em_passkey_added": "کلیلی چوونەژوورەوە بۆ هەژمارەکەت زیاد کرا",
   "em_passkey_removed": "کلیلی چوونەژوورەوە لە هەژمارەکەت لابرا",

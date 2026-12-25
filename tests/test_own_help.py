@@ -5,7 +5,7 @@ from core.own_help import OwnHelp
 from services.platform import Platform
 from tools import own_help_vectors as V
 
-MON = V.MON * 60                                        # Monday 4 January 2027, 09:00 UTC, in seconds
+MON = V.MON * 60                                        # Tuesday 5 January 2027, 09:00 UTC, in seconds
 
 
 class OwnHelpTest(unittest.TestCase):
@@ -90,8 +90,15 @@ class OwnHelpTest(unittest.TestCase):
         for w in ("bill", "photo", "jean"): self.assertNotIn(w, self.log())
         self.k.forget("jean"); self.assertNotIn("photo", json.dumps(self.k.of("kivu").state()))
         with self.assertRaises(PermissionError): A.open("f3", {"id": "ama", "side": "staff"})
+    def test_a_planned_report_goes_once_a_week_to_people_who_may_read_it_and_never_says_what_is_in_it(self):
+        own = {"name": "By team", "split": "team", "figures": ["tickets"], "every": "week", "to": ["ama"]}; self.assertEqual(self.do("ama", "set_report", "", own, ok=False)["why"], "plan")
+        self.k.tier = lambda business: "max"; self.do("ama", "set_report", "", own); told = []; self.p.notifier.notify = lambda kid, person, event, now, **x: told.append((kid, person, event, x)); self.ask(text="Secret words")
+        mon = MON + 6 * 86400; self.assertEqual(self.k.send_reports("kivu", mon - 60), []); self.k.desks.clear(); self.assertEqual(len(self.k.send_reports("kivu", mon)), 1); self.k.desks.clear(); self.assertEqual(self.k.send_reports("kivu", mon + 60), [])
+        self.assertEqual([x[:2] for x in told], [("own_help_report", "ama")]); self.assertNotIn("Secret", json.dumps(told)); self.assertNotIn("By team", self.log()); self.assertEqual(self.k.send_reports("kivu", mon + 7 * 86400), [])        # nobody asked anything the week after
+        self.assertEqual(self.k.rows("kivu", "ama", "team", MON - 1, MON + 86400)[0]["tickets"], 1); self.assertIsNone(self.k.rows("kivu", "kofi", "team", MON - 1, MON + 86400)); self.assertIsNone(self.k.forecast("kivu", "ama", mon)); self.assertEqual(self.k.advice("kivu", "ama", mon), [])
+
     def test_all_the_business_s_data_in_one_file(self):
-        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets"])); json.dumps(x)
+        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "reports"])); json.dumps(x)
 
 
 class OpenApi(unittest.TestCase):

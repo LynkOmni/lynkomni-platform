@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "668cd7cf0099cc316e3be0b69285ccee7c2ccbcaf89071db6aa19ce0630a1028",
  "texts": {
   "em_account_close_requested": "Ваш налог ће бити затворен",
   "em_account_created": "Ваш LynkOmni налог је спреман",
@@ -60,6 +60,7 @@
   "em_number_removed_reassigned": "Ваш број телефона је уклоњен",
   "em_outside_sign_in_linked": "Додат је нови начин пријаве",
   "em_outside_sign_in_unlinked": "Уклоњен је начин пријаве",
+  "em_own_help_report": "Планирани извештај службе за помоћ је спреман",
   "em_owner_summary": "Ваш дан у бројкама",
   "em_passkey_added": "Вашем налогу је додат приступни кључ",
   "em_passkey_removed": "Са вашег налога је уклоњен приступни кључ",

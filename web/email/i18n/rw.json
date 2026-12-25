@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "668cd7cf0099cc316e3be0b69285ccee7c2ccbcaf89071db6aa19ce0630a1028",
  "texts": {
   "em_account_close_requested": "Konti yawe izafungwa",
   "em_account_created": "Konti yawe ya LynkOmni iriteguye",
@@ -60,6 +60,7 @@
   "em_number_removed_reassigned": "Nimero yawe ya telefone yakuweho",
   "em_outside_sign_in_linked": "Uburyo bushya bwo kwinjira bwongewemo",
   "em_outside_sign_in_unlinked": "Uburyo bumwe bwo kwinjira bwakuwemo",
+  "em_own_help_report": "Raporo wateganyije y'ibiro by'ubufasha iriteguye",
   "em_owner_summary": "Umunsi wawe mu mibare",
   "em_passkey_added": "Urufunguzo rwo kwinjira rwongewe kuri konti yawe",
   "em_passkey_removed": "Urufunguzo rwo kwinjira rwakuwe kuri konti yawe",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "668cd7cf0099cc316e3be0b69285ccee7c2ccbcaf89071db6aa19ce0630a1028",
  "texts": {
   "em_account_close_requested": "Ο λογαριασμός σας θα κλείσει",
   "em_account_created": "Ο λογαριασμός σας στο LynkOmni είναι έτοιμος",
@@ -60,6 +60,7 @@
   "em_number_removed_reassigned": "Ο αριθμός τηλεφώνου σας αφαιρέθηκε",
   "em_outside_sign_in_linked": "Προστέθηκε νέος τρόπος σύνδεσης",
   "em_outside_sign_in_unlinked": "Αφαιρέθηκε ένας τρόπος σύνδεσης",
+  "em_own_help_report": "Η προγραμματισμένη αναφορά βοήθειας είναι έτοιμη",
   "em_owner_summary": "Η μέρα σας σε αριθμούς",
   "em_passkey_added": "Προστέθηκε κλειδί πρόσβασης στον λογαριασμό σας",
   "em_passkey_removed": "Αφαιρέθηκε κλειδί πρόσβασης από τον λογαριασμό σας",

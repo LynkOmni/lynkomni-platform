@@ -16,12 +16,12 @@ sys.path.insert(0, ROOT)
 from core.own_help import OwnHelp  # noqa: E402
 
 OUT = os.path.join(ROOT, "contract", "vectors", "own-help.v1.json")
-MON = 29985660                                    # Monday 4 January 2027, 09:00 UTC, in minutes since 1970
+MON = 29985660                                    # Tuesday 5 January 2027, 09:00 UTC, in minutes since 1970
 NAMES = {"addHours": "add_hours", "setHours": "set_hours", "addTeam": "add_team", "setTeam": "set_team", "removeTeam": "remove_team", "removeHours": "remove_hours", "setTimes": "set_times", "addPerson": "add_person", "setPerson": "set_person",
          "setRole": "set_role", "removePerson": "remove_person", "setOnline": "set_online", "addKind": "add_kind", "setKind": "set_kind", "removeKind": "remove_kind", "addReady": "add_ready", "setReady": "set_ready", "removeReady": "remove_ready",
          "approveReady": "approve_ready", "readyFor": "ready_for", "addArticle": "add_article", "setArticle": "set_article", "removeArticle": "remove_article", "showArticle": "show_article", "addRule": "add_rule", "setRule": "set_rule",
          "removeRule": "remove_rule", "switchRule": "switch_rule", "waitFor": "wait_for", "assistantSolved": "assistant_solved", "pass": "pass_on", "answerAsk": "answer_ask", "answerAll": "answer_all", "toReview": "to_review", "forCustomer": "for_customer",
-         "kindOf": "kind_of", "promiseFor": "promise_for", "tryRule": "try_rule"}
+         "kindOf": "kind_of", "promiseFor": "promise_for", "tryRule": "try_rule", "setReport": "set_report", "removeReport": "remove_report", "dueReports": "due_reports", "useAdvice": "use_advice"}
 SAID = ["My delivery is LATE", "remboursement s'il vous plaît, Élodie", "Où est ma commande?", "المنتج خاطئ", "refund", "இது உடைந்துள்ளது", "late late refund", "Do you open on Sunday?", "  ", "ok"]
 WORDS = [["late", "delivery"], ["refund", "remboursement"], ["خاطئ"], [], ["உடைந்துள்ளது"], ["open"]]
 
@@ -37,6 +37,8 @@ def walk(seed, tier, steps):
     rule = lambda: {"when": pick(["opened", "opened", "late", "solved"]), "words": pick(WORDS), "then": (then := pick(["team", "urgent", "ready_answer", "tell_lead"])), "value": ids(d.teams) if then == "team" else ids(d.ready) if then == "ready_answer" else ""}
     ready = lambda: {"title": pick(["Late", "Hours", ""]), "text": pick([{"en": "Hello {name}, {number}"}, {"fr": "Bientôt", "en": "Soon"}, {"en": " "}])}
     art = lambda: {"title": pick([{"en": "Late delivery"}, {"fr": "Commande"}, {"en": ""}]), "text": {"en": pick(["refund within 14 days", "We open on Sunday"])}}
+    own = lambda: {"name": pick(["By team", "By helper", "Mondays", " "]), "split": pick(["team", "helper", "weekday", "kind", "lang", "colour"]), "figures": pick([["stars", "tickets"], ["in_time"], ["again"], []]), "every": pick(["", "week", "week", "month", "day"]), "to": pick([["ama"], ["ama"], ["ama"], [ids(d.people)], []])}
+    tip = lambda: pick([x["key"] for x in d.advice("ama", at) or []] + ["team:k9:t1"])
     def person(x):
         if rnd.random() < .3: x["brands"] = [pick(["main", "b2"])]
         return x
@@ -59,9 +61,30 @@ def walk(seed, tier, steps):
             *[lambda: ("attach", [(x := d.find(t)) and pick([x["customer"], x["helper"] or by]) or by, t, {"id": f"f{pick([made, made, 5])}", "name": pick(["photo.jpg", "bill.pdf", " "]), "size": pick([2000, 2000, 0])}, at])] * 3,
             *[lambda: ("checked", [t, pick([m["file"]["id"] for m in (d.find(t) or {"messages": []})["messages"] if "file" in m] + ["f0"]), pick(["safe", "safe", "warned", "held", "refused"]), at])] * 3,
             lambda: ("tie", [by, t, [ids(d.tickets), ids(d.tickets)], at]), lambda: ("untie", [by, t, at]), lambda: ("answerAll", [by, t, pick([{"en": "Fixed", "fr": "Réparé"}, {"en": ""}]), pick([True, True, False]), at]), lambda: ("close", [at]), lambda: ("tick", [at]),
-            lambda: ("clock", [t, at, pick(["answer", "solve"])]), *[lambda: ("rate", [(x := d.find(t)) and x["customer"] or "jean", t, pick([1, 2, 5, 9]), "fine"])] * 2, lambda: ("review", [by, t, pick([True, False]), pick(["Good", ""])]), lambda: ("report", [by, at - pick([10000, 600000]), at + 1]), lambda: ("used", [at, MON]), lambda: ("forCustomer", [cust(), t])])()
+            lambda: ("clock", [t, at, pick(["answer", "solve"])]), *[lambda: ("rate", [(x := d.find(t)) and x["customer"] or "jean", t, pick([1, 2, 5, 9]), "fine"])] * 2, lambda: ("review", [by, t, pick([True, False]), pick(["Good", ""])]), lambda: ("report", [by, at - pick([10000, 600000]), at + 1]), lambda: ("used", [at, MON]),
+            *[lambda: ("setReport", [by, pick(["", "", ids(d.reports)]), own(), at])] * 2, lambda: ("removeReport", [by, ids(d.reports), at]), lambda: ("dueReports", [at]), lambda: ("rows", [by, pick(["kind", "team", "helper", "way", "brand", "lang", "weekday", "hour"]), at - pick([10000, 600000]), at + 1]),
+            lambda: ("forecast", [by, at]), lambda: ("advice", [by, at]), lambda: ("useAdvice", [by, tip(), at]), *([lambda: ("hush", [by, tip(), at])] if rnd.random() < .2 else []), lambda: ("forCustomer", [cust(), t])])()
         out.append([op, args, run(d, op, args)])
     return {"tier": tier, "offset": first_offset(seed), "steps": out, "end": print_of(d.state())}
+
+
+def busy():
+    """Ten weeks at a shop on Max: every Monday 4 questions about refunds, every other weekday one. All refunds are passed from Help to Money, which solves
+    them; one in five comes in German at night. Worked by hand: each Monday to come 4, the other weekdays 1, never on Sunday."""
+    d = OwnHelp("max", {"id": "ama", "name": "Ama", "langs": ["en"]}, {"team": "Help", "hours": "Shop", "offset": 0}, new_ref=lambda: "REF"); out = []; at = MON + 6 * 1440
+    def go(op, *args): r = run(d, op, list(args)); out.append([op, list(args), r]); return r
+    go("addTeam", "ama", {"name": "Money", "hours": "h1"}, at); money = d.teams[1]["id"]; go("addPerson", "ama", {"id": "ben", "name": "Ben", "role": "helper", "teams": [money], "langs": ["en"]}, at); go("setOnline", "ben", True, at); go("addKind", "ama", {"name": "Refund", "team": "t1", "words": ["refund"]}, at)
+    go("setReport", "ama", "", {"name": "Weeks", "split": "kind", "figures": ["tickets", "stars"], "every": "week", "to": ["ama"]}, at); go("setReport", "ama", "", {"name": "Months", "split": "helper", "figures": ["solved"], "every": "month", "to": ["ama"]}, at); go("addReady", "ama", {"title": "Refund rules", "text": {"en": "Within 14 days"}}, at)
+    for day in range(70):
+        now = at + day * 1440; go("dueReports", now - 61); go("dueReports", now); go("dueReports", now + 1)
+        for i in range(0 if day % 7 == 6 else 4 if day % 7 == 0 else 1):
+            night = (day + i) % 5 == 0; m = now + 30 + i + (660 if night else 0); t = go("open", {"customer": f"c{day}{i}", "name": "Jean", "way": "chat", "text": "A refund", "lang": "de" if night else "en", "at": m, "brand": "main", "origin": f"o{day}{i}"})["id"]
+            go("assign", m); go("pass", "ama", t, money, "a refund", m + 1); go("assign", m + 1); go("say", "ben", t, "Paid back", m + 2, 1, f"s{day}{i}"); go("solve", "ben", t, m + 3); go("rate", f"c{day}{i}", t, 5 if i else 4)
+    end = at + 70 * 1440
+    for x in ("forecast", "advice"): go(x, "ama", end); go(x, "ben", end)
+    for x in ("kind", "team", "helper", "way", "brand", "lang", "weekday", "hour"): go("rows", "ama", x, at, end)
+    go("hush", "ama", "lang:de:", end); go("useAdvice", "ama", f"team:{d.kinds[0]['id']}:{money}", end); go("advice", "ama", end); go("setOnline", "ben", False, end); go("advice", "ama", end + 90 * 1440)
+    return {"tier": "max", "offset": 0, "steps": out, "end": print_of(d.state())}
 
 
 def first_offset(seed):
@@ -81,7 +104,7 @@ def print_of(state):
 
 
 def text():
-    desks = [walk(seed, tier, 400) for tier in ("free", "plus", "pro", "max") for seed in range(1, 6)]
+    desks = [walk(seed, tier, 400) for tier in ("free", "plus", "pro", "max") for seed in range(1, 6)] + [busy()]
     return json.dumps({"about": "GENERATED by tools/own_help_vectors.py from core/own_help.py. Do not edit by hand.", "desks": desks}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 

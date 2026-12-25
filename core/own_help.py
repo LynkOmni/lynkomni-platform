@@ -62,7 +62,7 @@ every_word = lambda r: all(v.strip() for v in r.values())
 
 
 class OwnHelp:
-    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "log", "told")
+    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "log", "told", "reports", "hushed")
 
     def __init__(s, tier, owner, first, clean=lambda x: x, new_ref=None):
         """clean hides card numbers and codes before a text is kept; new_ref gives a ticket's public number (LOCASE-)."""
@@ -85,7 +85,7 @@ class OwnHelp:
     def opened(cls, x, clean=lambda t: t, new_ref=None):
         s = cls.__new__(cls); s.clean, s.new_ref = clean, new_ref or (lambda: ""); x = copy.deepcopy(x)
         s.tier, s.n, s.left, s.seen = x["tier"], x["n"], x["left"], set(x["seen"])
-        for k in s.LISTS: setattr(s, k, x[k])
+        for k in s.LISTS: setattr(s, k, x.get(k, []))
         return s
 
     # ---- who may do what, and what the plan holds
@@ -515,13 +515,13 @@ class OwnHelp:
         if not s._is_open(t) or t["kept"]: return no("step")
         lead = t["passed"] >= R["passes"]
         if not lead and (not s._in(s.teams, team) or team == t["team"]): return no("not_found")
-        s._resume(t, at); t["passed"] += 1; t["helper"], t["step"] = None, "waiting"
+        was = ""; s._resume(t, at); t["passed"] += 1; t["helper"], t["step"] = None, "waiting"
         if lead: t["kept"] = True
         else:
             t["team"] = team
-            if not any(k["id"] == t["kind"] and k["team"] == team for k in s.kinds): t["kind"] = ""
+            if t["kind"] and not any(k["id"] == t["kind"] and k["team"] == team for k in s.kinds): was, t["kind"] = t["kind"], ""
             t["promise"] = min(t["promise"], s.promise_for(team, at))
-        t["steps"].append({"at": at, "by": by, "what": "to_lead" if lead else "passed", "to": "" if lead else team, "why": why.strip()}); return yes(id_, lead=lead)
+        t["steps"].append({"at": at, "by": by, "what": "to_lead" if lead else "passed", "to": "" if lead else team, "why": why.strip(), **({"was": was} if was else {})}); return yes(id_, lead=lead)
 
     def ask(s, by, id_, team, text, at):
         """One thing asked of another team while the helper keeps the ticket and the customer."""
@@ -630,11 +630,131 @@ class OwnHelp:
         did = lambda t, *what: any(x["what"] in what for x in t["steps"])
         def count(f):
             n = {}
-            for t in every: n[t[f]] = n.get(t[f], 0) + 1
+            for t in every: k = s._first(t) if f == "kind" else t[f]; n[k] = n.get(k, 0) + 1
             return [{"id": k, "n": v} for k, v in sorted(n.items(), key=lambda x: (-x[1], x[0]))]
         return {"from": start, "to": to, "tickets": len(every), "solved": len(done), "byAssistant": len(done) - len(people), "firstPerson": sum(t["passed"] == 0 and not did(t, "opened_again", "back_in_line") for t in people),
                 "answeredCount": len(said), "inTime": sum(t["answered"] <= t["promise"] for t in said), "again": sum(did(t, "opened_again") for t in every),
                 "stars": {"count": sum(t["stars"] is not None for t in every), "sum": sum(t["stars"] or 0 for t in every)}, "kinds": count("kind"), "teams": count("team")}
+
+    # ---- a business's own reports, the days to come and advice
+    def _local(s, at): return at + s.hours[0]["cal"]["offset"]
+    def _split(s, t, by):
+        m = s._local(t["asked"])
+        return t["helper"] or "" if by == "helper" else str(m % 1440 // 60) if by == "hour" else str((m // 1440 + 3) % 7 + 1) if by == "weekday" else t["lang"].split("-")[0] if by == "lang" else s._first(t) if by == "kind" else t[by]
+    @staticmethod
+    def _first(t): return next((x["was"] for x in t["steps"] if x.get("was")), t["kind"])     # what the customer asked about, also after it was passed on
+
+    def set_report(s, by, id_, x, at):
+        """Add a report (id empty) or change one."""
+        r = R["reports"]
+        if not s.may(by, "reports"): return no("rights")
+        if not has(s.tier, "own_reports") or (x["every"] and not has(s.tier, "planned_reports")): return no("plan")
+        had = s._in(s.reports, id_)
+        if id_ and not had: return no("not_found")
+        figures, to = [f for f in r["figures"] if f in x["figures"]], list(dict.fromkeys(x["to"]))
+        if not x["name"].strip() or not figures or (x["every"] and not to): return no("empty")
+        if x["split"] not in r["splits"] or x["every"] not in r["every"] or any(not s.may(p, "reports") for p in to): return no("not_found")
+        if any(y is not had and plain(y["name"]) == plain(x["name"]) for y in s.reports): return no("same")
+        if not had and len(s.reports) >= r["max"]: return no("limit", limit=r["max"])
+        every = x["every"]; new = {"name": x["name"].strip(), "split": x["split"], "figures": figures, "every": every, "to": to if every else [], "sent": (had["sent"] if had and had["every"] == every else s._ended(every, at)[1]) if every else 0}
+        if had: had.update(new); s._did(by, "report_changed", id_, at); return yes(id_)
+        return s._put(s.reports, "r", new, by, "report_added", at)
+
+    def remove_report(s, by, id_, at):
+        if not s.may(by, "reports"): return no("rights")
+        r = s._in(s.reports, id_); return s._drop(s.reports, r, by, "report_removed", at) if r else no("not_found")
+
+    def rows(s, by, split, start, to):
+        """The rows of a time split one way, the most tickets first; hours and weekdays in their own order."""
+        if not s.may(by, "reports") or not has(s.tier, "own_reports"): return None
+        m = {}
+        for t in s.tickets:
+            if not start <= t["asked"] < to: continue
+            id_ = s._split(t, split); r = m.setdefault(id_, {"id": id_, **{k: 0 for k in ("tickets", "solved", "people", "first", "answered", "inTime", "again", "rated", "stars")}}); did = {x["what"] for x in t["steps"]}; back = "opened_again" in did
+            r["tickets"] += 1; r["again"] += back
+            if t["answered"] is not None: r["answered"] += 1; r["inTime"] += t["answered"] <= t["promise"]
+            if t["stars"] is not None: r["rated"] += 1; r["stars"] += t["stars"]
+            if t["solved"] is not None:
+                r["solved"] += 1
+                if not t["byAssistant"]: r["people"] += 1; r["first"] += t["passed"] == 0 and not back and "back_in_line" not in did
+        if split == "helper":
+            for r in m.values():
+                if r["rated"] < R["reports"]["smallest_group"]: r["stars"] = None
+        return sorted(m.values(), key=(lambda r: int(r["id"])) if split in ("hour", "weekday") else lambda r: (-r["tickets"], r["id"]))
+
+    def _ended(s, every, at):
+        """The last full week (Monday first) or month before now, as local days."""
+        d = s._local(at) // 1440
+        if every == "week": e = d - (d + 3) % 7; return e - 7, e
+        zero = dt.date(1970, 1, 1); this = (zero + dt.timedelta(d)).replace(day=1); return ((this - dt.timedelta(1)).replace(day=1) - zero).days, (this - zero).days
+
+    def due_reports(s, at):
+        """Planned reports whose time has ended and whose morning has come; each is given once, and not when there was nothing in it."""
+        out, cal = [], s.hours[0]["cal"]
+        if not has(s.tier, "planned_reports"): return out
+        for r in s.reports:
+            if not r["every"]: continue
+            a, b = s._ended(r["every"], at)
+            if b <= r["sent"] or s._local(at) < b * 1440 + cal["open"]: continue
+            r["sent"] = b; start, till = a * 1440 - cal["offset"], b * 1440 - cal["offset"]; to = [p for p in r["to"] if s.may(p, "reports")]
+            if to and any(start <= t["asked"] < till for t in s.tickets): out.append({"id": r["id"], "name": r["name"], "from": start, "till": till, "to": to})
+        return out
+
+    def forecast(s, by, at):
+        """The next days, from the same weekday of the last weeks. None: not this person, not this plan, or too few weeks yet."""
+        f = R["forecast"]
+        if not s.may(by, "reports") or not has(s.tier, "forecast") or not s.tickets: return None
+        off, today, n, hours = s.hours[0]["cal"]["offset"], s._local(at) // 1440, {}, [0] * 24; first = today
+        for t in s.tickets:
+            m = s._local(t["asked"]); d = m // 1440
+            if d < today:
+                first = min(first, d); n[d] = n.get(d, 0) + 1
+                if d >= today - f["weeks"] * 7: hours[m % 1440 // 60] += 1
+        weeks = min(f["weeks"], (today - first) // 7)
+        if weeks < f["min_weeks"]: return None
+        shut = lambda d: all((dt.date(1970, 1, 1) + dt.timedelta(d)).isoformat() in h["cal"]["holidays"] for h in s.hours); days = []
+        for i in range(f["days"]):
+            day = today + i; skip = i // 7; past = [n.get(d, 0) for d in (day - 7 * (skip + j) for j in range(1, weeks + 1)) if not shut(d)]
+            expected = -(-sum(past) // len(past)) if past else 0; open_ = max(bizcal.minutes(h["cal"], day * 1440 - off, (day + 1) * 1440 - off) for h in s.hours)
+            days.append({"day": day, "expected": expected, "low": min(past, default=0), "high": max(past, default=0), "people": -(-expected * f["minutes_each"] * 10_000 // (open_ * f["full_bp"])) if open_ else 0, "open": open_ > 0})
+        return {"weeks": weeks, "days": days, "hour": hours.index(max(hours)), "have": len(s.people)}
+
+    def advice(s, by, at):
+        """What the last tickets say about the set-up, each with its figures; never about how well a person works."""
+        a = R["advice"]
+        if not s.may(by, "reports") or not has(s.tier, "routing_advice"): return None
+        out, every = [], [t for t in s.tickets if at - a["days"] * 1440 <= t["asked"] <= at]; first = s._first
+        add = lambda what, n, of, id_="", team="": out.append({"key": f"{what}:{id_}:{team}", "what": what, "n": n, "of": of, "id": id_, "team": team})
+        for k in s.kinds:
+            solved = [t for t in every if t["solved"] is not None and not t["byAssistant"] and first(t) == k["id"]]
+            for m in s.teams:
+                n = sum(t["team"] == m["id"] for t in solved)
+                if m["id"] != k["team"] and n >= a["min"] and n * 10_000 >= len(solved) * a["team_bp"]: add("team", n, len(solved), k["id"], m["id"])
+        general = sum(first(t) == "" for t in every)
+        if general >= a["min"] and general * 10_000 >= len(every) * a["general_bp"]: add("general", general, len(every))
+        for m in s.teams:
+            own = [t for t in every if t["team"] == m["id"]]; cal = s._in(s.hours, m["hours"])["cal"]; n = sum(bizcal.minutes(cal, t["asked"], t["asked"] + 1) == 0 for t in own)
+            if n >= a["min"] and n * 10_000 >= len(own) * a["outside_bp"]: add("hours", n, len(own), "", m["id"])
+        speak, said = {x.split("-")[0] for p in s.people for x in p["langs"]}, {}
+        for t in every:
+            x = t["lang"].split("-")[0]
+            if x not in speak: said[x] = said.get(x, 0) + 1
+        for x, n in said.items():
+            if n >= a["min"]: add("lang", n, len(every), x)
+        for r in s.ready:
+            if r["used"] >= a["ready_used"] and not any(plain(x) == plain(r["title"]) for p in s.articles for x in p["title"].values()): add("article", r["used"], 0, r["id"])
+        return sorted((x for x in out if not any(h["key"] == x["key"] and h["until"] > at for h in s.hushed)), key=lambda x: (-x["n"], x["key"]))
+
+    def use_advice(s, by, key, at):
+        """Yes to advice about a team: that kind of question goes there from now on. The other advice is done by hand."""
+        x = next((y for y in s.advice(by, at) or [] if y["key"] == key and y["what"] == "team"), None)
+        if not x: return no("not_found")
+        k = s._in(s.kinds, x["id"]); return s.set_kind(by, k["id"], {"name": k["name"], "team": x["team"], "words": k["words"]}, at)
+
+    def hush(s, by, key, at):
+        """No: not said again for a while."""
+        if not any(x["key"] == key for x in s.advice(by, at) or []): return no("not_found")
+        s.hushed[:] = [h for h in s.hushed if h["key"] != key] + [{"key": key, "until": at + R["advice"]["hush_days"] * 1440}]; return yes()
 
     def used(s, at, month_start):
         """What the month used, for the plan page and the owner's notice."""
@@ -644,7 +764,7 @@ class OwnHelp:
     def take_data(s, by, at):
         """Everything the business wrote and received, for the owner, on every plan."""
         if not s.may(by, "take_data"): return None
-        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets")}})
+        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "reports")}})
 
     def for_customer(s, customer, id_):
         """What a customer sees of their own ticket: no notes, no reasons between staff, no other customer."""

@@ -5548,6 +5548,23 @@
    "implemented_by": "services/own_help.py"
   },
   {
+   "id": "own-help-report",
+   "area": "LynkSupport",
+   "build_section": 12,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "Tell the people chosen by a business that a report it planned for its own help desk is ready, once for each full week or month that had tickets, with a link and never the figures",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/own_help.py"
+  },
+  {
    "id": "chat-reply-due",
    "area": "LynkChat",
    "build_section": 11,

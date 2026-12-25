@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "668cd7cf0099cc316e3be0b69285ccee7c2ccbcaf89071db6aa19ce0630a1028",
  "texts": {
   "em_account_close_requested": "계정이 닫힐 예정입니다",
   "em_account_created": "LynkOmni 계정이 준비되었습니다",
@@ -60,6 +60,7 @@
   "em_number_removed_reassigned": "전화번호가 삭제되었습니다",
   "em_outside_sign_in_linked": "새 로그인 방법이 추가되었습니다",
   "em_outside_sign_in_unlinked": "로그인 방법 하나가 삭제되었습니다",
+  "em_own_help_report": "계획한 헬프 데스크 보고서가 준비되었습니다",
   "em_owner_summary": "숫자로 보는 하루",
   "em_passkey_added": "계정에 패스키가 추가되었습니다",
   "em_passkey_removed": "계정에서 패스키가 삭제되었습니다",

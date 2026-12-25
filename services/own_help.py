@@ -18,7 +18,7 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all")
+         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all")
 MOVES = ("remove_person", "set_person", "pass_on", "remove_kind")         # after these a waiting ticket may have somebody new
 
 
@@ -102,6 +102,9 @@ class OwnHelpDesks:
         teams = [t["id"] for t in d.teams if t["id"] in p["teams"] or d.may(by, "review")]
         return {"yours": [t["id"] for t in d.tickets if t["helper"] == by and d._is_open(t)], "waiting": [t["id"] for m in teams for t in d.line(m, at) if d.sees(by, t["id"])], "asked": [(t["id"], a["id"]) for t, a in d.asked_of(by)], "to_read": [t["id"] for t in d.to_review(by)]}
     def report(s, business, by, start, to): return s._desk(business).report(by, minute(start), minute(to))
+    def rows(s, business, by, split, start, to): return s._desk(business).rows(by, split, minute(start), minute(to))
+    def forecast(s, business, by, now=None): return s._desk(business).forecast(by, minute(time.time() if now is None else now))
+    def advice(s, business, by, now=None): return s._desk(business).advice(by, minute(time.time() if now is None else now))
 
     def take_data(s, business, by, now=None):
         d = s._desk(business); x = d.take_data(by, minute(time.time() if now is None else now))
@@ -213,6 +216,13 @@ class OwnHelpDesks:
             s.p.c.store.append(business, "server", "AlertSent", {"kind": "own_help_late", "ref": t["ref"], "detail": {"to": to + [p["id"] for p in d.people if d.may(p["id"], "review") and p["id"] not in to]}, "by_automation": "own-help-late"})
         if given or closed or late: s._keep(business, "minute", "", now, bool(closed))
         return [s._number(d, x) for x in late]
+    def send_reports(s, business, now):
+        """The reports the business planned, once for each full week or month that had tickets: a link to each person who may read them, never the figures."""
+        d = s.of(business); due = d.due_reports(minute(now)) if d else []
+        for r in due:
+            for person in r["to"]: s.p.notifier.notify("own_help_report", person, f"own_help_report:{business}:{r['id']}:{r['till']}", now, record=r["id"], business=business)
+        if due: s._keep(business, "reports_sent", "", now)
+        return due
 
 
 def register(flow, p):
@@ -221,3 +231,7 @@ def register(flow, p):
     def late(f, m, pl, now):
         refs = k.tick(m, now); return {"tickets": refs, "why": "a customer's ticket is nearly late"} if refs else None
     flow.handle("own-help-late", late)
+
+    def report(f, m, pl, now):
+        due = k.send_reports(m, now); return {"reports": [r["id"] for r in due], "why": "a report this business planned is ready"} if due else None
+    flow.handle("own-help-report", report)

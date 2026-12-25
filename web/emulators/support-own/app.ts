@@ -33,7 +33,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "look_free", "look_plus", "look_ready", "look_colours", "look_words", "look_footer", "look_button", "look_letters", "look_sounds", "look_questions", "look_rating", "look_code", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "visitor_answered", "visitor_account"] as const;
+const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "own_report", "own_report_form", "days_and_advice", "plan_without_reports", "look_free", "look_plus", "look_ready", "look_colours", "look_words", "look_footer", "look_button", "look_letters", "look_sounds", "look_questions", "look_rating", "look_code", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "visitor_answered", "visitor_account"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "desk", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -64,6 +64,12 @@ function working(tier: SpTier, me = "ama"): ReturnType<typeof newOhvState> {
   ask("Jean", "sup_is_delivery_late", 9, 30); D.assign(at(9, 31)); ask("Kofi", "sup_is_order_wrong", 9, 50); return newOhvState(D, me, at(10));
 }
 let O = working("plus");
+/** A sample of six weeks at a desk on this plan: more questions on Mondays, refunds that another team solves, a language nobody speaks and evenings. */
+function busy(tier: SpTier): ReturnType<typeof newOhvState> {
+  const st = working(tier), D = st.D, T0 = at(8); if (D.person("ben")) D.setOnline("ben", true, T0 - 60 * 1440); const pay = D.teams.find((x) => x.id !== "t1")?.id ?? "t1", lang = W.htmlLang(), money = D.addKind("ama", { name: t("sud_d_payments"), team: "t1", words: ["refund"] }, T0).id!, days = 42, seen = D.tickets.splice(0);
+  for (let d = days; d > 0; d--) { const day = T0 - d * 1440, week = ((Math.floor(day / 1440) + 3) % 7) + 1; for (let i = 0; i < (week === 7 ? 0 : week === 1 ? 14 : 5 + (d % 4)); i++) { const m = day + 60 + i * 37 + (i % 6 === 5 ? 540 : 0), who = `c${d}-${i}`, q = i % 3 === 0; const id = D.open({ customer: who, name: "Kofi", way: i % 4 === 1 ? "email" : "chat", text: t(q ? "sud_d_payments" : "sup_is_delivery_late"), lang: i % 7 === 6 ? "pt" : lang, at: m, brand: "main", kind: q ? money : D.kinds[0]!.id, origin: who }).id!; D.assign(m); const h = D.find(id)!.helper; if (!h) continue; let by = h; if (q && pay !== "t1") { D.pass(h, id, pay, t("sud_t_orders"), m + 1); D.assign(m + 1); by = D.find(id)!.helper ?? ""; } if (by) { D.say(by, id, t("ohv_article_hint"), m + 9, 9); D.solve(by, id, m + 25); D.rate(who, id, i % 5 === 4 ? 3 : 5); } } D.close(day + 1430); }
+  D.tickets.push(...seen); D.setReport("ama", "", { name: t("ohv_team"), split: "team", figures: ["tickets", "in_time", "stars"], every: tier === "max" ? "week" : "", to: tier === "max" ? ["ama"] : [] }, st.now); return st;
+}
 const DESK_WORDS: Readonly<Record<string, string>> = { work: "ohv_work", setup: "ohv_setup", report: "ohv_report" };
 const deskTabs = (): { id: SowTab; label: string }[] => ownDeskTabs(O).map((id) => ({ id, label: DESK_WORDS[id]! }));
 
@@ -146,6 +152,7 @@ function deskStage(k: Stage): boolean {
   else if (k === "automatic_work") { part("rules"); press("ohv:add"); ownDeskInput(L, O, "ohv:words", t("sup_is_delivery_late")); }
   else if (k === "over_the_limit") { O = working("free"); V.tier = "free"; part("teams"); press("ohv:add"); O.f["name"] = t("sud_d_payments"); press("ohv:save"); }
   else if (k === "report") V.tab = "report";
+  else if (k.startsWith("own_report") || k === "days_and_advice" || k === "plan_without_reports") { O = busy(k === "plan_without_reports" ? "plus" : "max"); V.tier = O.D.tier; V.tab = "report"; O.last = 30; if (k === "own_report_form") press("ohv:repnew", "ohv:fig:stars"); if (k === "own_report_form") { O.every = "week"; O.f["rname"] = t("ohv_team"); } if (k === "own_report") press(`ohv:rep:${O.D.reports[0]!.id}`); }
   else return false;
   return true;
 }
@@ -172,7 +179,7 @@ function act(a: string): void {
   if (a.startsWith("ch:details:")) { const id = a.slice(11); O.details = O.details === id ? "" : id; draw(); return; }
   if (a === "ch:closedetails") { O.details = ""; draw(); return; }
   const look = supportLookAct(sview(), V, a); if (look) { if (look.listen !== undefined) listen(look.listen); draw(); return; }
-  if (visitorAct(V.ask, a) || supportOwnAct(V, a) || ownDeskAct(olook(), O, a)) draw();
+  if (visitorAct(V.ask, a) || supportOwnAct(V, a) || ownDeskAct(olook(), O, a)) { if (O.tab) { V.tab = O.tab; O.tab = ""; } draw(); }
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);

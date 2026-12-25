@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "668cd7cf0099cc316e3be0b69285ccee7c2ccbcaf89071db6aa19ce0630a1028",
  "texts": {
   "em_account_close_requested": "आपका खाता बंद कर दिया जाएगा",
   "em_account_created": "आपका LynkOmni खाता तैयार है",
@@ -60,6 +60,7 @@
   "em_number_removed_reassigned": "आपका फ़ोन नंबर हटा दिया गया",
   "em_outside_sign_in_linked": "साइन इन का नया तरीका जोड़ा गया",
   "em_outside_sign_in_unlinked": "साइन इन का एक तरीका हटाया गया",
+  "em_own_help_report": "आपके सहायता डेस्क की तय रिपोर्ट तैयार है",
   "em_owner_summary": "आँकड़ों में आपका दिन",
   "em_passkey_added": "आपके खाते में एक पासकी जोड़ी गई",
   "em_passkey_removed": "आपके खाते से एक पासकी हटाई गई",

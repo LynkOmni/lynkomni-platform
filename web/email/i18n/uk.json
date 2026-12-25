@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "668cd7cf0099cc316e3be0b69285ccee7c2ccbcaf89071db6aa19ce0630a1028",
  "texts": {
   "em_account_close_requested": "Ваш обліковий запис буде закрито",
   "em_account_created": "Ваш обліковий запис LynkOmni готовий",
@@ -60,6 +60,7 @@
   "em_number_removed_reassigned": "Ваш номер телефону вилучено",
   "em_outside_sign_in_linked": "Додано новий спосіб входу",
   "em_outside_sign_in_unlinked": "Вилучено спосіб входу",
+  "em_own_help_report": "Запланований звіт служби підтримки готовий",
   "em_owner_summary": "Ваш день у цифрах",
   "em_passkey_added": "До облікового запису додано ключ доступу",
   "em_passkey_removed": "З облікового запису вилучено ключ доступу",

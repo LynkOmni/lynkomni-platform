@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "668cd7cf0099cc316e3be0b69285ccee7c2ccbcaf89071db6aa19ce0630a1028",
  "texts": {
   "em_account_close_requested": "Vaš račun će biti zatvoren",
   "em_account_created": "Vaš LynkOmni račun je spreman",
@@ -60,6 +60,7 @@
   "em_number_removed_reassigned": "Vaš telefonski broj je uklonjen",
   "em_outside_sign_in_linked": "Dodan je novi način prijave",
   "em_outside_sign_in_unlinked": "Uklonjen je način prijave",
+  "em_own_help_report": "Planirani izvještaj službe za pomoć je spreman",
   "em_owner_summary": "Vaš dan u brojkama",
   "em_passkey_added": "Vašem računu je dodan pristupni ključ",
   "em_passkey_removed": "S vašeg računa je uklonjen pristupni ključ",

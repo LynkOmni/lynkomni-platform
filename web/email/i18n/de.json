@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "668cd7cf0099cc316e3be0b69285ccee7c2ccbcaf89071db6aa19ce0630a1028",
  "texts": {
   "em_account_close_requested": "Ihr Konto wird geschlossen",
   "em_account_created": "Ihr LynkOmni-Konto ist bereit",
@@ -60,6 +60,7 @@
   "em_number_removed_reassigned": "Ihre Telefonnummer wurde entfernt",
   "em_outside_sign_in_linked": "Eine neue Anmeldemöglichkeit wurde hinzugefügt",
   "em_outside_sign_in_unlinked": "Eine Anmeldemöglichkeit wurde entfernt",
+  "em_own_help_report": "Ein geplanter Bericht Ihres Helpdesks ist bereit",
   "em_owner_summary": "Ihr Tag in Zahlen",
   "em_passkey_added": "Ihrem Konto wurde ein Passkey hinzugefügt",
   "em_passkey_removed": "Aus Ihrem Konto wurde ein Passkey entfernt",

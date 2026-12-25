@@ -139,3 +139,8 @@
 .ohv-read .ch-compose { display: none; }
 /* a name in another script keeps its own direction and stands where the page begins */
 .pscreen [dir="auto"]:not(button) { text-align: -webkit-match-parent; text-align: match-parent; }
+.ohr-wide { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.ohr-rows, .ohr-days { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; } .ohr-rows { gap: 12px; margin-block-start: 12px; } .ohr-more { margin: 0 0 12px; padding-inline-start: 20px; } .ohr-rows .sow-row { padding: 6px 0; } .ohr-rows li + li { border-block-start: 1px solid var(--border-subtle); padding-block-start: 12px; }
+.ohr-days li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 4px 12px; overflow-wrap: anywhere; hyphens: auto; align-items: center; padding: 10px 0; border-block-start: 1px solid var(--border-subtle); font-size: 14px; }
+.ohr-days li > :last-child { text-align: end; font-weight: 600; } .ohr-days .ohr-head { font-size: 13px; font-weight: 600; border: 0; } .ohr-days .short > :last-child { color: var(--status-warning-text); }
+.ohr-n { display: flex; flex-direction: column; gap: 4px; } .ohr-track { block-size: 6px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; } .ohr-track i { display: block; block-size: 100%; background: var(--brand-ink); }

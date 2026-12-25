@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "668cd7cf0099cc316e3be0b69285ccee7c2ccbcaf89071db6aa19ce0630a1028",
  "texts": {
   "em_account_close_requested": "سيُغلق حسابك",
   "em_account_created": "حسابك في LynkOmni جاهز",
@@ -60,6 +60,7 @@
   "em_number_removed_reassigned": "أُزيل رقم هاتفك",
   "em_outside_sign_in_linked": "أُضيفت طريقة جديدة لتسجيل الدخول",
   "em_outside_sign_in_unlinked": "أُزيلت طريقة لتسجيل الدخول",
+  "em_own_help_report": "تقرير مكتب المساعدة الذي خططت له جاهز",
   "em_owner_summary": "يومك بالأرقام",
   "em_passkey_added": "أُضيف مفتاح مرور إلى حسابك",
   "em_passkey_removed": "أُزيل مفتاح مرور من حسابك",
