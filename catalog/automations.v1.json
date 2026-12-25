@@ -1426,7 +1426,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/dev_rules.py"
   },
   {
    "id": "key-rotation-reminder",
@@ -2010,7 +2011,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py window",
    "consent": "transactional"
   },
   {
@@ -2028,8 +2029,11 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
-   "consent": "transactional"
+   "implemented_by": "services/move_automations.py exception",
+   "consent": "transactional",
+   "never_doubles_with": [
+    "redelivery-offer"
+   ]
   },
   {
    "id": "redelivery-offer",
@@ -2046,7 +2050,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py redelivery",
    "consent": "transactional"
   },
   {
@@ -2064,7 +2068,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py ready",
    "consent": "transactional"
   },
   {
@@ -2084,7 +2088,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py zone_moves",
    "consent": "transactional"
   },
   {
@@ -2102,7 +2106,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py still"
   },
   {
    "id": "promise-at-risk",
@@ -2119,7 +2123,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py risk"
   },
   {
    "id": "proof-onto-invoice",
@@ -2136,7 +2140,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py proof"
   },
   {
    "id": "cash-on-delivery-check",
@@ -2153,7 +2157,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py unpaid"
   },
   {
    "id": "theft-tamper-alert",
@@ -2170,7 +2174,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py theft"
   },
   {
    "id": "curfew-zone-breach",
@@ -2187,7 +2191,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py breach"
   },
   {
    "id": "rental-ending",
@@ -2204,7 +2208,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py rental",
    "consent": "transactional"
   },
   {
@@ -2222,7 +2226,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py tag",
    "consent": "transactional"
   },
   {
@@ -2242,7 +2246,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py share_ending",
    "consent": "transactional"
   },
   {
@@ -2260,7 +2264,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py daily"
   },
   {
    "id": "control-tower-summary",
@@ -2277,7 +2281,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py summary"
   },
   {
    "id": "attend-hours-to-payroll",
@@ -2383,7 +2387,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 4, blueprint 63.4) on LynkFlow"
+   "implemented_by": "services/move_automations.py field_shift"
   },
   {
    "id": "attend-fire-list-incident",
@@ -2400,7 +2404,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 4, blueprint 63.4) on LynkFlow"
+   "implemented_by": "services/move_automations.py fire_list"
   },
   {
    "id": "attend-was-this-you",
@@ -3551,7 +3555,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/cold_goods.py register"
   },
   {
    "id": "points-expiry-notice",
@@ -4178,7 +4183,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned for build section 7B on the tracking engine (services/tracking.py)"
+   "implemented_by": "services/move_automations.py assign"
   },
   {
    "id": "tracking-replan-failed",
@@ -4195,8 +4200,12 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned for build section 7B on the tracking engine (services/tracking.py)",
-   "consent": "transactional"
+   "implemented_by": "services/move_automations.py replan",
+   "consent": "transactional",
+   "never_doubles_with": [
+    "order-updates",
+    "tracking-delay-notice"
+   ]
   },
   {
    "id": "tracking-close-the-loop",
@@ -6170,6 +6179,40 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/ad_automations.py AdAutomations"
+  },
+  {
+   "id": "flight-late-told",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmotion_air",
+   "min_tier": "free",
+   "trigger": "event:FlightOverdue",
+   "action": "Tell the operations desk, then the contacts in the plan, that a flight has not landed by its deadline, and that a person must call the rescue service",
+   "level": "inform",
+   "assist": "watch",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/move_watch.py told_flight"
+  },
+  {
+   "id": "voyage-late-told",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmotion_sea",
+   "min_tier": "free",
+   "trigger": "event:VoyageLate",
+   "action": "Tell the shore office, then the contacts in the plan, that a vessel has not arrived by its deadline, and that a person must call the rescue service",
+   "level": "inform",
+   "assist": "watch",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/move_watch.py told_voyage"
   }
  ],
  "careful": [

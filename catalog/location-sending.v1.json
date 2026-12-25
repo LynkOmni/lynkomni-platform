@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "agreed": "2026-12-23",
+ "blueprint": "49 (six no-network layers) and 91 LOCATION UPDATE",
+ "rule": "How a phone or tracker gets its record to the cloud when there is no network. Everything is kept on the device first and uploaded in order when any network returns; nothing is made up for the time in between. Without a network a position travels only sealed, so whoever carries it cannot read it. The device shows queued or sent; only the cloud says accepted. An SOS goes by every way within reach and is never held back by a plan, a price or a missing position. A safe stop, money, a sale, a PIN and a vote never travel this way. No event or log carries a position.",
+ "kinds": ["sos", "last_report", "alert", "position"],
+ "never": ["safe_stop", "payment", "sale", "refund", "pin", "ballot"],
+ "ways": [
+  {"id": "network", "kinds": ["sos", "last_report", "alert", "position"], "max_bytes": null, "feature": null, "partner": null, "who_pays": "none"},
+  {"id": "mesh", "kinds": ["sos", "last_report", "alert", "position"], "max_bytes": 262144, "feature": null, "partner": null, "who_pays": "none"},
+  {"id": "text", "kinds": ["sos", "last_report", "alert", "position"], "max_bytes": 117, "feature": "text_tracking", "partner": "ussd_gateway", "who_pays": "user"},
+  {"id": "satellite_phone", "kinds": ["sos", "last_report", "alert"], "max_bytes": 160, "feature": null, "partner": "satellite_messaging", "who_pays": "user"},
+  {"id": "satellite_tracker", "kinds": ["sos", "last_report", "alert", "position"], "max_bytes": 160, "feature": "satellite_on_demand", "partner": "satellite_messaging", "who_pays": "user"}
+ ],
+ "broadcast": {
+  "kinds": ["vessel", "aircraft"], "feature": "ship_and_flight_data", "partner": "transport_data", "own_first_s": 900,
+  "rule": "Ship and aircraft broadcasts come from the licensed partner, never from the device's own record. They fill only times when the unit's own trackers were silent for fifteen minutes, and stay marked as broadcasts."
+ },
+ "queue": {"batch": 200, "waiting_max": 50000, "rule": "The oldest waiting record goes first. When the device is full, every second position of the older half is let go, never an SOS, an alert or the first and last one, and the number let go is shown."},
+ "clock": {"device_off_s": 120, "rule": "The time comes from the satellites where the device has it. A position timed only by the device's own clock is put right when it comes straight over a network and that clock is more than two minutes wrong; by any other way the delay is not known, so its time stays as it was sent."},
+ "text": {"prefix": "LO1.", "max_chars": 160, "points": 2}
+}

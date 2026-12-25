@@ -47,7 +47,8 @@ class ForecastRegister(unittest.TestCase):
     def test_every_word_of_the_pages_exists(self):
         text = open(os.path.join(SRC, "forecastview.ts"), encoding="utf-8").read() + open(os.path.join(SRC, "forecastlive.ts"), encoding="utf-8").read()
         same = dict(re.findall(r'(fc_[a-z0-9_]+): "([a-z]+_[a-z0-9_]+)"', text))
-        for k in set(re.findall(r'"(fc_[a-z0-9_]+)"', text)) - set(same):
+        text += open(os.path.join(SRC, "terrmap.ts"), encoding="utf-8").read()
+        for k in set(re.findall(r'"(fcm?_[a-z0-9_]+)"', text)) - set(same):
             self.assertIn(k, OFFICE, k)
         for k, v in same.items():
             self.assertNotIn(k, OFFICE, f"{k} reuses {v}, so it is never written twice")

@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "uk",
+ "native": "Українська",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Тривоги",
+  "gwl_k_crash": "Аварія",
+  "gwl_k_custody": "Зірвана пломба",
+  "gwl_k_other": "Тривога",
+  "gwl_k_tamper": "Втручання",
+  "gwl_k_theft": "Можлива крадіжка",
+  "gwl_k_urgent": "Терміново: потрібна диспетчерська",
+  "gwl_more": "Ще тривоги: {n}",
+  "gwl_n_taken": "В роботі: {n}",
+  "gwl_n_waiting": "Очікують: {n}",
+  "gwl_nobody": "Поки ніхто не взяв",
+  "gwl_old": "Дані застаріли. Останні новини о {time}.",
+  "gwl_quiet": "Немає відкритих тривог",
+  "gwl_rule": "Тривога ніколи не є звинуваченням.",
+  "gwl_since": "З {time}",
+  "gwl_taken": "В роботі",
+  "gwl_truck": "Вантажівка {n}",
+  "gwl_van": "Фургон {n}",
+  "title": "Стіна спостереження LynkSentry"
+ }
+}

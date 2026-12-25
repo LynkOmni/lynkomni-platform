@@ -471,6 +471,21 @@
   },
   "developers": {
    "template": "list"
+  },
+  "protect": {
+   "template": "list"
+  },
+  "shipments": {
+   "template": "list"
+  },
+  "driving": {
+   "template": "list"
+  },
+  "sailing": {
+   "template": "list"
+  },
+  "flying": {
+   "template": "list"
   }
  },
  "places": {
@@ -500,16 +515,29 @@
   "browser-frame": "page",
   "website": "page",
   "motion-driver-phone": "device",
+  "trace-rider-phone": "device",
+  "motion-drone-pilot": "device",
+  "motion-crew-phone": "device",
+  "motion-bridge": "device",
+  "guard-monitoring-wall": "device",
   "guard-gate-post": "device",
   "motion-map": "device",
   "motion-tracker-phone": "device",
   "sentry-control-room": "device",
   "motion-dispatch-desk": "device",
+  "motion-hangar": "device",
+  "motion-flight-ops": "device",
+  "motion-cockpit": "device",
+  "motion-shore-office": "device",
   "pay-page": "page",
   "support-page": "page",
   "safety-page": "page",
   "guard-patrol-phone": "device",
-  "shop-page": "page"
+  "shop-page": "page",
+  "health-clinic": "device",
+  "health-pharmacy": "device",
+  "health-laboratory": "device",
+  "health-my": "page"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

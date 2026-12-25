@@ -16,7 +16,14 @@ export type AvBlock = (typeof AV.before.stops)[number] | (typeof AV.before.needs
 export type AvMeasure = (typeof AV.inspections.measures)[number];
 export interface AvRes { ok: boolean; why?: string; id?: string }
 export interface AvPerson { id: string; role: string }
-export interface AvCraft { id: string; name: string; kind: AvKind; airframe_s: number; landings: number; engines: number[]; needs: string[] }
+export interface AvCraft { id: string; name: string; kind: AvKind; airframe_s: number; landings: number; engines: number[]; needs: string[]; limits?: AvLimits }
+/** The owner's own weather limits for an aircraft; one left out is simply not set. */
+export interface AvLimits { wind_mms?: number; visibility_m?: number; cloud_base_m?: number }
+export interface AvHour { t: number; wind_mms: number; visibility_m?: number; cloud_base_m?: number }
+export interface AvForecast { source: string; made: number; hours: AvHour[] }
+export type AvOver = (typeof AV.weather.measures)[number];
+/** The parts of a flight's time with how many confirmed logs stand behind each; null where there are too few. */
+export interface AvPredict { out_s: number | null; out_n: number; air_s: number; air_n: number; in_s: number | null; in_n: number; from: "confirmed_logs" | "own_flights" | "plan"; take_off: number; landing: number; on_stand: number | null; late_s: number; estimate: true }
 export interface AvFlight {
   id: string; craft: string; ref: string; pilot: string; others: string[]; from: string; to: string; leave: number; deadline: number; endurance_s: number; souls: number; state: AvState;
   off: number | null; down: number | null; told: number[]; reason: string; deadlines: { was: number; reason: string; by: string }[];
@@ -25,8 +32,10 @@ export interface AvTimes { off_stand: number; take_off: number; landing: number;
 export interface AvLog extends AvTimes { id: string; flight: string; version: number; block_s: number; air_s: number; by: string; reason: string; confirmed: string | null }
 export interface AvInspection { id: string; craft: string; name: string; measure: AvMeasure; engine: number | null; every: number; last: number; last_day: string }
 export interface AvDue { id: string; name: string; state: "ok" | "soon" | "due"; left: number }
-export interface AvDefect { id: string; craft: string; text: string; grounding: boolean; by: string; t: number; fixed_by: string | null; work: string; released_by: string | null }
+export interface AvDefect { id: string; craft: string; text: string; grounding: boolean; by: string; t: number; fixed_by: string | null; work: string; released_by: string | null; backs: { by: string; t: number; why: string; work: string }[] }
+export interface AvSigned { inspection: string; craft: string; name: string; at: number; by: string; t: number; note: string }
 export interface AvZone { id: string; name: string; zone: LocZone; from_m: number; to_m: number; starts: number | null; ends: number | null }
+export interface AvCall { flight: string; t: number; by: string; note: string }
 export interface AvShare { id: string; flight: string; to: string[]; until: number; stopped: number | null }
 export interface AvShared { state: AvState; progress: number; arrives: number | null; estimate: true }
 
@@ -59,12 +68,15 @@ export class LiveAir {
   flights: AvFlight[] = [];
   logs: AvLog[] = [];
   inspections: AvInspection[] = [];
+  signed: AvSigned[] = [];
   defects: AvDefect[] = [];
   certificates: { person: string; kind: string; ends: string; told: number[] }[] = [];
   duties: { person: string; from: number; to: number }[] = [];
   dutyRule: { flight_s: number; duty_s: number; rest_s: number; source: string } | null = null;
   zones: { source: string; made: number; list: AvZone[] } | null = null;
   shares: AvShare[] = [];
+  forecasts = new Map<string, AvForecast>();
+  calls: AvCall[] = [];
   private n = 0;
   constructor(public people: readonly AvPerson[], public now: () => number) {}
 
@@ -182,6 +194,8 @@ export class LiveAir {
     this.move(f, "airborne");
     f.off = t; f.reason = reason.trim();
     // Leaving late moves nothing by itself: the deadline stays until somebody gives a new one.
+    // Leaving early can only bring it forward: the flight is raised no later than its fuel lasts.
+    f.deadline = Math.min(f.deadline, t + f.endurance_s);
     return { ok: true, blocks };
   }
   land(flight: string, t: number, by: string): AvRes & { was_late_s?: number } {
@@ -232,6 +246,15 @@ export class LiveAir {
     if (!f) return avNo("no_flight");
     if (!this.may(by, "operate")) return avNo("not_allowed");
     return this.move(f, "handed_to_rescue") ? { ok: true } : avNo("state");
+  }
+
+  /** Who was called about a flight and what they said, kept with its time for the next person on shift. LynkOmni calls nobody itself. */
+  called(flight: string, note: string, by: string): AvRes {
+    if (!this.flight(flight)) return avNo("no_flight");
+    if (!this.may(by, "operate")) return avNo("not_allowed");
+    if (!note.trim()) return avNo("note_missing");
+    this.calls.push({ flight, t: this.now(), by, note: note.trim() });
+    return { ok: true };
   }
 
   // ---- logs, hours and the pilot's logbook
@@ -301,12 +324,14 @@ export class LiveAir {
       return { id: i.id, name: i.name, state: left <= 0 ? "due" : soon ? "soon" : "ok", left };
     }).sort((a, b) => rank[a.state] - rank[b.state] || (a.name < b.name ? -1 : 1));
   }
-  inspected(id: string, by: string): AvRes {
+  /** An engineer signs that an inspection is done; who, when and at which count is kept and never changed. */
+  inspected(id: string, by: string, note = ""): AvRes {
     const i = this.inspections.find((x) => x.id === id);
     if (!i) return avNo("no_inspection");
     if (!this.may(by, "engineer")) return avNo("not_allowed");
     if (this.hours(i.craft).unlogged && i.measure !== "days") return avNo("logs_missing");
     i.last = this.measured(i.craft, i.measure, i.engine); i.last_day = avDay(this.now());
+    this.signed.push({ inspection: id, craft: i.craft, name: i.name, at: i.last, by, t: this.now(), note: note.trim() });
     return { ok: true };
   }
   defect(craft: string, text: string, grounding: boolean, by: string): AvRes {
@@ -314,15 +339,28 @@ export class LiveAir {
     if (!this.may(by, "record")) return avNo("not_allowed");
     if (!text.trim()) return avNo("text_missing");
     const id = this.id("d");
-    this.defects.push({ id, craft, text: text.trim(), grounding, by, t: this.now(), fixed_by: null, work: "", released_by: null });
+    this.defects.push({ id, craft, text: text.trim(), grounding, by, t: this.now(), fixed_by: null, work: "", released_by: null, backs: [] });
     return { ok: true, id };
   }
   fix(defect: string, work: string, by: string): AvRes {
     const d = this.defects.find((x) => x.id === defect);
     if (!d || d.released_by) return avNo("no_defect");
     if (!this.may(by, "engineer")) return avNo("not_allowed");
+    if (d.fixed_by) return avNo("already_repaired");
     if (!work.trim()) return avNo("work_missing");
     d.fixed_by = by; d.work = work.trim();
+    return { ok: true };
+  }
+  /** The second person found the repair not right: it is open again, and what was tried stays on the record. */
+  sendBack(defect: string, why: string, by: string): AvRes {
+    const d = this.defects.find((x) => x.id === defect);
+    if (!d || d.released_by) return avNo("no_defect");
+    if (!d.fixed_by) return avNo("not_repaired");
+    if (!this.may(by, "engineer") && !this.may(by, "manage")) return avNo("not_allowed");
+    if (by === d.fixed_by) return avNo("another_person");
+    if (!why.trim()) return avNo("reason_missing");
+    d.backs.push({ by, t: this.now(), why: why.trim(), work: d.work });
+    d.fixed_by = null; d.work = "";
     return { ok: true };
   }
   release(defect: string, by: string): AvRes {
@@ -360,6 +398,49 @@ export class LiveAir {
     if (past.length < AV.arrival.least_flights) return { at: f.deadline, source: "plan", flights: past.length, estimate: true };
     return { at: (f.off ?? f.leave) + past[Math.floor((past.length - 1) / 2)]!, source: "own_flights", flights: past.length, estimate: true };
   }
+  /** The same estimate in its parts: from the stand to take-off, in the air, and from landing to the stand, each the middle of the
+   *  last confirmed logs at that place. Where there are too few, the part is not known and the arrival falls back as arrival() does. */
+  predict(flight: string): AvPredict | null {
+    const f = this.flight(flight), a = this.arrival(flight);
+    if (!f || !a) return null;
+    const kind = this.craft(f.craft)!.kind, L = AV.arrival, logs = this.flights.filter((x) => x !== f && x.state === "landed" && this.craft(x.craft)!.kind === kind).map((x) => ({ x, l: this.current(x.id) })).filter((y): y is { x: AvFlight; l: AvLog } => !!y.l?.confirmed).sort((p, q) => q.l.off_stand - p.l.off_stand);
+    const mid = (v: number[]): number | null => { const s = v.slice(0, L.history).sort((p, q) => p - q); return s.length < L.least_flights ? null : s[Math.floor((s.length - 1) / 2)]!; };
+    const outs = logs.filter((y) => y.x.from === f.from).map((y) => y.l.take_off - y.l.off_stand), airs = logs.filter((y) => y.x.from === f.from && y.x.to === f.to).map((y) => y.l.air_s), ins = logs.filter((y) => y.x.to === f.to).map((y) => y.l.on_stand - y.l.landing);
+    const out_s = mid(outs), air = mid(airs), in_s = mid(ins), take_off = f.off ?? f.leave + (out_s ?? 0), air_s = air ?? Math.max(0, a.at - (f.off ?? f.leave)), landing = take_off + air_s;
+    return { out_s, out_n: Math.min(outs.length, L.history), air_s, air_n: air === null ? a.flights : Math.min(airs.length, L.history), in_s, in_n: Math.min(ins.length, L.history), from: air === null ? a.source : "confirmed_logs", take_off, landing, on_stand: in_s === null ? null : landing + in_s, late_s: Math.max(0, landing - f.deadline), estimate: true };
+  }
+
+  // ---- weather, from the partner only
+  setLimits(craft: string, x: AvLimits, by: string): AvRes {
+    const c = this.craft(craft), v = Object.values(x).filter((n) => n !== undefined);
+    if (!c) return avNo("no_craft");
+    if (!this.may(by, "manage")) return avNo("not_allowed");
+    if (!v.length || !v.every((n) => avWhole(n) && n > 0)) return avNo("not_whole");
+    c.limits = { ...x };
+    return { ok: true };
+  }
+  /** The weather partner's forecast for one place, handed in. */
+  setForecast(place: string, f: AvForecast): AvRes {
+    if (!place.trim() || !f.source.trim() || !avWhole(f.made) || f.made > this.now()) return avNo("source_missing");
+    if (!f.hours.length || !f.hours.every((h) => avWhole(h.t) && avWhole(h.wind_mms) && (h.visibility_m === undefined || avWhole(h.visibility_m)) && (h.cloud_base_m === undefined || avWhole(h.cloud_base_m)))) return avNo("not_whole");
+    this.forecasts.set(place.trim(), { source: f.source.trim(), made: f.made, hours: [...f.hours].sort((a, b) => a.t - b.t) });
+    return { ok: true };
+  }
+  /** The two ends of a flight against the owner's own limits. Never "safe": within the limits, over them or not known. */
+  weather(flight: string): { answer: (typeof AV.weather.answers)[number]; ends: { end: "from" | "to"; answer: (typeof AV.weather.answers)[number]; over: AvOver[]; at: number | null; source: string | null; made: number | null }[] } | null {
+    const f = this.flight(flight), W = AV.weather;
+    if (!f || (f.state !== "planned" && f.state !== "airborne")) return null;
+    const lim = this.craft(f.craft)!.limits ?? {}, p = this.predict(flight)!;
+    const over = (h: AvHour): AvOver[] => [...(lim.wind_mms !== undefined && h.wind_mms > lim.wind_mms ? ["wind" as const] : []), ...(lim.visibility_m !== undefined && h.visibility_m !== undefined && h.visibility_m < lim.visibility_m ? ["visibility" as const] : []), ...(lim.cloud_base_m !== undefined && h.cloud_base_m !== undefined && h.cloud_base_m < lim.cloud_base_m ? ["cloud_base" as const] : [])];
+    const known = (h: AvHour): boolean => lim.wind_mms !== undefined && lim.visibility_m !== undefined && lim.cloud_base_m !== undefined && h.visibility_m !== undefined && h.cloud_base_m !== undefined;
+    const ends = ([["from", f.from, p.take_off], ["to", f.to, p.landing]] as const).filter(([e]) => e === "to" || f.state === "planned").map(([end, place, t]) => {
+      const x = this.forecasts.get(place), hours = x && this.now() - x.made <= W.stale_s ? x.hours.filter((h) => Math.abs(h.t - t) <= W.around_s) : [], bad = hours.find((h) => over(h).length);
+      const answer: (typeof W.answers)[number] = bad ? "over_limits" : hours.some((h) => h.t <= t) && hours.some((h) => h.t >= t) && hours.every(known) ? "within_limits" : "unknown";
+      return { end, answer, over: bad ? over(bad) : [], at: bad?.t ?? null, source: x?.source ?? null, made: x?.made ?? null };
+    });
+    return { answer: ends.some((e) => e.answer === "over_limits") ? "over_limits" : ends.every((e) => e.answer === "within_limits") ? "within_limits" : "unknown", ends };
+  }
+
   share(flight: string, to: string[], until: number, by: string): AvRes {
     const f = this.flight(flight);
     if (!f) return avNo("no_flight");

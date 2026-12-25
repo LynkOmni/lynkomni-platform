@@ -3638,6 +3638,51 @@
    "note": "LynkCart: a subscription's next payment, a few days before, or why it is held"
   },
   {
+   "id": "safe_check",
+   "area": "movement",
+   "trigger": "SafeCheckAsked",
+   "audience": "staff",
+   "basis": "safety",
+   "priority": "critical",
+   "channels": [
+    "bell",
+    "push",
+    "text"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "i_am_safe",
+    "i_need_help"
+   ],
+   "build_section": "7B"
+  },
+  {
+   "id": "craft_late",
+   "area": "safety",
+   "trigger": "FlightOverdue",
+   "audience": "trusted_contact",
+   "basis": "safety",
+   "priority": "critical",
+   "channels": [
+    "bell",
+    "push",
+    "email",
+    "text"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "acknowledge"
+   ],
+   "build_section": "7B",
+   "note": "an aircraft or a vessel has not arrived by the deadline of its plan; never says where it is, and never that LynkOmni has called anybody"
+  },
+  {
    "id": "picture_may_show",
    "area": "account",
    "trigger": "look.decided",

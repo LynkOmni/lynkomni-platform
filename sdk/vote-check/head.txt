@@ -1,0 +1,12 @@
+// LynkVote's checking tool. It checks a counted vote on your own computer, from the vote's published record alone.
+//
+//   node check-vote.mjs record.jsonl              checks everything
+//   node check-vote.mjs record.jsonl --sample 500 checks the proofs of 500 ballots chosen by chance (for a very large vote)
+//   node check-vote.mjs record.jsonl --json       gives the answer as JSON, for a program
+//
+// It needs Node.js 20 or newer and nothing else. It never goes online. It ends with 0 when every check passed, 1 when one did not
+// and 2 when the record could not be read. Everything it does is in this one file, so you can read it or write your own.
+import { createReadStream } from "node:fs";
+import { createInterface } from "node:readline";
+import { randomInt } from "node:crypto";
+

@@ -15,6 +15,9 @@ export function late<T>(name: string): T {
   return w[name] as T;
 }
 
+/** Asks for the later part now: a hosted page downloads it only when a screen needs it (web/lite/hosted.js); every other page carries it already. */
+export function wantLate(): void { (globalThis as { __lynkLateGet?: () => void }).__lynkLateGet?.(); }
+
 /** Runs now if the later part has run, otherwise as soon as it has. */
 export function whenLate(fn: () => void): void {
   if (lateReady()) fn(); else globalThis.addEventListener("lynk-late", () => fn(), { once: true });

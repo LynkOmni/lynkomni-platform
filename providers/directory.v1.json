@@ -6096,7 +6096,8 @@
     "content_store",
     "logo_storage",
     "files_scanning",
-    "document_reading"
+    "document_reading",
+    "cloud_events"
    ],
    "covers": [
     "@ALL"
@@ -11351,6 +11352,114 @@
     "API access for managing sellers' and vendors' own accounts"
    ],
    "cost": "free"
+  },
+  {
+   "id": "vincario",
+   "name": "Vincario (stolen vehicle check)",
+   "slots": [
+    "vehicle_register"
+   ],
+   "covers": [
+    "CZ",
+    "HU",
+    "IT",
+    "RO",
+    "SI",
+    "SK"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_path",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://vincario.com/",
+   "docs": "https://vincario.com/api-docs/",
+   "ask_for": [
+    "API key and secret",
+    "which police registers answer today",
+    "written confirmation that only yes, no or not known is returned"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "carvertical",
+   "name": "carVertical (vehicle history API)",
+   "slots": [
+    "vehicle_register"
+   ],
+   "covers": [
+    "LT",
+    "US"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.carvertical.com/business/api",
+   "docs": "https://www.carvertical.com/business/api",
+   "ask_for": [
+    "API contract and keys",
+    "the full list of countries with theft and register data",
+    "written confirmation that no owner's name is sent"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "wmo_swic",
+   "name": "WMO Severe Weather Information Centre",
+   "slots": [
+    "official_warnings"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "xml_feed",
+    "open_standard"
+   ],
+   "auth": "none",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "cost": "free",
+   "except_": [
+    "@SANCTIONED"
+   ],
+   "signup": "https://severeweather.wmo.int/note.html",
+   "docs": "https://severeweather.wmo.int/feeds.html",
+   "ask_for": [
+    "permission to show the national services' warnings in LynkOmni, and the attribution text",
+    "how often the feeds may be read"
+   ]
+  },
+  {
+   "id": "ifrc_alert_hub",
+   "name": "IFRC Alert Hub",
+   "slots": [
+    "official_warnings"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "xml_feed",
+    "open_standard"
+   ],
+   "auth": "none",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "cost": "free",
+   "except_": [
+    "@SANCTIONED"
+   ],
+   "signup": "https://alerthub.ifrc.org/",
+   "docs": "https://alerthub.ifrc.org/",
+   "ask_for": [
+    "permission to use the aggregated warnings, and the attribution text",
+    "how often the feeds may be read"
+   ]
   }
  ],
  "authorities": {
@@ -12983,7 +13092,8 @@
      "test and live credentials"
     ]
    }
-  }
+  },
+  "vehicle_register": {}
  },
  "authority_slots": [
   "e_invoice_network",
@@ -13001,7 +13111,8 @@
   "svc_government_fees",
   "svc_transport_billers",
   "vote_identity_connectors",
-  "vote_print_post"
+  "vote_print_post",
+  "vehicle_register"
  ],
  "gap_reasons": {
   "no_residents": "No one lives there, so nothing is offered.",

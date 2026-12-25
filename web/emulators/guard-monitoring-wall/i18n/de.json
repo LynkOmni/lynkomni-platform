@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "de",
+ "native": "Deutsch",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Alarme",
+  "gwl_k_crash": "Unfall",
+  "gwl_k_custody": "Gebrochenes Siegel",
+  "gwl_k_other": "Alarm",
+  "gwl_k_tamper": "Manipulation",
+  "gwl_k_theft": "Möglicher Diebstahl",
+  "gwl_k_urgent": "Dringend: Leitstelle nötig",
+  "gwl_more": "Weitere Alarme: {n}",
+  "gwl_n_taken": "In Bearbeitung: {n}",
+  "gwl_n_waiting": "Wartend: {n}",
+  "gwl_nobody": "Noch niemand kümmert sich darum",
+  "gwl_old": "Nicht aktuell. Letzte Meldung um {time}.",
+  "gwl_quiet": "Keine offenen Alarme",
+  "gwl_rule": "Ein Alarm ist nie eine Anschuldigung.",
+  "gwl_since": "Seit {time}",
+  "gwl_taken": "In Bearbeitung",
+  "gwl_truck": "Lkw {n}",
+  "gwl_van": "Transporter {n}",
+  "title": "LynkSentry-Überwachungswand"
+ }
+}
