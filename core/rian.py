@@ -398,6 +398,7 @@ def take(job, reply, ms=0):
         if want["kind"] in ("side", "side_shop"):
             _side(job, a, r)
         elif want["kind"] == "rest":
+            r = r["sum"] if isinstance(r.get("sum"), dict) else r
             keys = {_try_sum(job, x)["key"] for x in ([r] if isinstance(r.get("sum"), str) else [{"sum": v} for v in r.values() if isinstance(v, str) and _is_sum(v)])}
             key = keys.pop() if len(keys) == 1 else "bad"                    # a reply may give its sum under a name of its own; two different ones say nothing
             a["rest"].append(key)
