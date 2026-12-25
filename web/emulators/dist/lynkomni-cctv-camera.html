@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lIbC0IxRf3wXL6EHWe/RY1/1Vom/3+EM32m6Z745q3M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-CqKOqFCgKDdcAsnDSS9fRFw05BJZSX9C8VB06krv3mo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Camera on LynkMobile</title>
 <meta name="description" content="Interactive emulator of an old phone used as a LynkCCTV camera: sign in with your own PIN, put it where it sees the door, say yes to its camera and start. It tells everybody in front of it that the place is filmed, tells you when something moves, sends still pictures on slow internet, rests when it is too hot, and needs a PIN to stop. This emulator never uses the camera of your device.">
@@ -11571,8 +11571,8 @@ function camSample(plateNote) {
     SHIFT = -26 * H;
     CAMS.ask({ site: first, kind: "see", cameras: [CAM["door"]], start: base - 4 * H, end: base - 3 * H });
     SHIFT = -150;
-    A.sight({ id: "v1", camera: CAM["yard"], t: now(), track: "a", kind: "person", at: [5200, 8900], sure: 90, by: "sample" });
-    A.sight({ id: "v0", camera: CAM["yard"], t: now(), track: "b", kind: "animal", at: [2000, 8000], sure: 62, by: "sample", trial: true });
+    A.sight({ id: "v1", camera: CAM["yard"], t: now(), track: "a", kind: "person", at: [5200, 8900], sure: 90, by: "Sample 1.0" });
+    A.sight({ id: "v0", camera: CAM["yard"], t: now(), track: "b", kind: "animal", at: [2000, 8000], sure: 62, by: "Sample 1.0", trial: true });
     SHIFT = -40 * 60;
     A.camera(CAM["cars"], "offline");
     SHIFT = 0;

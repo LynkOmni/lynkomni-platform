@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-miPKfZR6KBXRj9xk/5lUv+TVjcQ4khHuJL4GK6GYAcY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-zD/oesyVr2kH630hCbkDgKFOgz45X/HKVwXG8v4tJHo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Recorder on LynkPC</title>
 <meta name="description" content="Interactive emulator of the LynkCCTV recorder that stands on the site and writes the video of its cameras, with or without internet: sign in with your own PIN, see what is recorded now, the power and the disk, add a camera and see at once how many days then fit, stop or start a camera, see the spare recorder take over, and set how many days video is kept.">
@@ -12066,8 +12066,8 @@ function camSample(plateNote) {
     SHIFT = -26 * H;
     CAMS.ask({ site: first, kind: "see", cameras: [CAM["door"]], start: base - 4 * H, end: base - 3 * H });
     SHIFT = -150;
-    A.sight({ id: "v1", camera: CAM["yard"], t: now(), track: "a", kind: "person", at: [5200, 8900], sure: 90, by: "sample" });
-    A.sight({ id: "v0", camera: CAM["yard"], t: now(), track: "b", kind: "animal", at: [2000, 8000], sure: 62, by: "sample", trial: true });
+    A.sight({ id: "v1", camera: CAM["yard"], t: now(), track: "a", kind: "person", at: [5200, 8900], sure: 90, by: "Sample 1.0" });
+    A.sight({ id: "v0", camera: CAM["yard"], t: now(), track: "b", kind: "animal", at: [2000, 8000], sure: 62, by: "Sample 1.0", trial: true });
     SHIFT = -40 * 60;
     A.camera(CAM["cars"], "offline");
     SHIFT = 0;
