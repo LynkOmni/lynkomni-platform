@@ -15,6 +15,9 @@ export interface CoHours { site: string; open_by: number | null; close_by: numbe
 export class LiveOwnAlerts {
   rules: CoRule[] = [];
   hours: CoHours[] = [];
+  /** The words each site speaks, in its owner's own voice: only what was recorded and used is ever said. */
+  voices: Record<string, { by: string; t: number; ms: number; wav: Uint8Array }> = {};
+  setVoice(site: string, x: { ms: number; wav: Uint8Array }, by: string): CmRes { const C = this.w.a.c; if (!C.site(site)) return cmNo("no_site"); if (C.role(by) !== "owner") return cmNo("not_allowed"); if (x.ms < 1000 || x.ms > CCTV_RULES.own.voice_s * 1000 + 200) return cmNo("times"); this.voices[site] = { by, t: C.now(), ms: x.ms, wav: x.wav }; C.note("camera_changed", by, site); return { ok: true }; }
   /** Cameras that may speak the warning while the place is closed. */
   speak: Record<string, boolean> = {};
   said: { t: number; camera: string; alarm: string }[] = [];
@@ -57,12 +60,12 @@ export class LiveOwnAlerts {
   }
 
   // ---- a calm spoken warning
-  setSpeak(camera: string, on: boolean, by: string): CmRes { const C = this.w.a.c, cam = C.camera(camera); if (!cam) return cmNo("no_camera"); if (C.role(by) !== "owner") return cmNo("not_allowed"); if (on && !cam.tools.includes("talk")) return cmNo("cannot_speak"); this.speak[camera] = on; C.note("camera_changed", by, camera); return { ok: true }; }
-  /** Cameras that speak now, for alarms that just called: "This place is closed and recorded." Never while it is open, never beside a silent
+  setSpeak(camera: string, on: boolean, by: string): CmRes { const C = this.w.a.c, cam = C.camera(camera); if (!cam) return cmNo("no_camera"); if (C.role(by) !== "owner") return cmNo("not_allowed"); if (on && !cam.tools.includes("talk")) return cmNo("cannot_speak"); if (on && !this.voices[cam.site]) return cmNo("record_first"); this.speak[camera] = on; C.note("camera_changed", by, camera); return { ok: true }; }
+  /** Cameras that speak now, for alarms that just called: the owner's own recorded words. Never while it is open, never beside a silent
    *  alarm, and not again within the minute. */
   warn(): string[] {
     const A = this.w.a, C = A.c, t = C.now(), out: string[] = [];
-    for (const a of A.alarms) { if (a.done || !a.camera || !["intrusion", "line", "loiter"].includes(a.kind) || t - a.last > 10 || !this.speak[a.camera] || C.mode(a.site) === "open" || A.alarms.some((q) => q.site === a.site && q.quiet && !q.done) || this.said.some((x) => x.camera === a.camera && t - x.t < CCTV_RULES.own.say_again_s)) continue; this.said.push({ t, camera: a.camera, alarm: a.id }); C.note("tool_on", null, `${a.camera}:warning`); out.push(a.camera); }
+    for (const a of A.alarms) { if (a.done || !a.camera || !["intrusion", "line", "loiter"].includes(a.kind) || t - a.last > 10 || !this.speak[a.camera] || !this.voices[a.site] || C.mode(a.site) === "open" || A.alarms.some((q) => q.site === a.site && q.quiet && !q.done) || this.said.some((x) => x.camera === a.camera && t - x.t < CCTV_RULES.own.say_again_s)) continue; this.said.push({ t, camera: a.camera, alarm: a.id }); C.note("tool_on", null, `${a.camera}:warning`); out.push(a.camera); }
     return out;
   }
 }

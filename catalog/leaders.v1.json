@@ -2723,8 +2723,7 @@
      "id": "spoken_warning",
      "leader": "Spoken warnings through the camera",
      "lynkomni": "In the local language, by the owner's rule, only in closed hours, never an accusation",
-     "built": false,
-     "build_in": "9"
+     "built": true
     },
     {
      "id": "ai_door",

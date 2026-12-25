@@ -351,7 +351,7 @@
  "cv_x_learn": "Learned from wrong alarms",
  "cv_x_learn_how": "LynkCCTV is more careful in these places. A person who is clearly seen still calls.",
  "cv_x_speak": "Speak a warning while the place is closed",
- "cv_x_speak_how": "It says: this place is closed and recorded. It never speaks during a silent alarm.",
+ "cv_x_speak_how": "The camera says the words you recorded. It never speaks during a silent alarm.",
  "cv_x_open_by": "Should be open at",
  "cv_x_close_by": "Should be closed at",
  "cv_x_hours": "Opened and closed on time",
@@ -451,5 +451,17 @@
  "cv_f_model": "Check that the file is for this model.",
  "cv_f_same": "The camera still has its old software.",
  "cv_f_back": "The camera has not come back yet.",
- "cv_f_back_how": "Go to it and see whether its light is on."
+ "cv_f_back_how": "Go to it and see whether its light is on.",
+ "cv_vo_none": "Nobody has recorded the words yet.",
+ "cv_vo_say": "For example: this place is closed and recorded.",
+ "cv_vo_rec": "Record the words",
+ "cv_vo_now": "Speak now. It stops by itself after {n} seconds.",
+ "cv_vo_stop": "Stop",
+ "cv_vo_hear": "Listen",
+ "cv_vo_use": "Use these words",
+ "cv_vo_again": "Record again",
+ "cv_vo_by": "Recorded by {name}. Length: {n} seconds.",
+ "cv_vo_quiet": "Nothing was heard.",
+ "cv_vo_quiet_how": "Come closer to the device and speak louder.",
+ "cv_vo_first": "Record the words first."
 }

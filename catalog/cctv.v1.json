@@ -498,6 +498,7 @@
   "surer": 5,
   "person_most": 85,
   "cell": 1000,
+  "voice_s": 15,
   "say_again_s": 60
  },
  "log": [

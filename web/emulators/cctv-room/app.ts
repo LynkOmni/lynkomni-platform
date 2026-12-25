@@ -18,6 +18,7 @@ import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { AccessGate } from "../../../ts/src/permissions.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { camDesk, CAM_DESK_VIEWS, CAM_DESK_WORD } from "../../../ts/src/camdesk.js";
@@ -50,7 +51,9 @@ const me = (): string => GATE.me()?.person ?? "";
 let W0 = camSample(t("cv_plate_hint")), { cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0;
 const PATH = "/cctv/control", num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n), clock = (s: number): string => C.clock(s * 1000);
 /** Everything a person sees and does here is the shared desk (ts/src/camdesk.ts); this page is its device. */
-const D = camDesk({ lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S }, W0), F = D.F;
+/** This device's microphone, for the owner's own words of the spoken warning (ts/src/permissions.ts). */
+const MIC = new AccessGate({ root: () => document.querySelector<HTMLElement>("#screen"), t: () => t, device: "shared", where: "android", screen: () => null, icon: (id) => icon(id), deviceOn: () => KIT.access, state: async () => "ask" });
+const D = camDesk({ lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
 function seed(): void { W0 = camSample(t("cv_plate_hint")); ({ cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0); D.load(W0); }
 const BELL = new AlertBell();
 function ring(): void { if (!GATE.open || GATE.limited) return; const s = BELL.due(N.open(null).map((a) => ({ id: a.id, word: cnWord(a), st: N.state(a.id)! }))); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06); }

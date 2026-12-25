@@ -25,7 +25,7 @@ export function camSample(plateNote: string): CamSample {
     CAMS.setMode(s, i ? "away" : "closed", "o1");
   }
   for (const who of ["g1", "m1"]) CAMS.give({ who, live: true, recorded: true, export: who === "m1" }, "o1");
-  CAMS.credentials = true;
+  CAMS.credentials = true; OWN.setVoice(first, { ms: 4000, wav: new Uint8Array(44) }, "o1");
   CAMS.mask(CAM["yard"]!, [[7800, 1200], [9900, 1200], [9900, 5200], [7800, 5200]], "o1");
   A.addZone({ camera: CAM["yard"]!, kind: "intrusion", points: [[500, 4000], [9500, 4000], [9500, 9900], [500, 9900]] }, "o1");
   SHIFT = 0; for (const r of CAMS.recorders) CAMS.beat(r.id); for (const c of CAMS.cameras) for (let h = 12; h > 0; h--) if (!(c.id === CAM["yard"] && h === 5)) CAMS.piece({ camera: c.id, start: base - h * H, end: base - (h - 1) * H, bytes: 360_000_000, digest: shaHex(sha256(shaUtf8(`${c.id}:${h}`))), ...([CAM["yard"], CAM["till"]].includes(c.id) ? { signed: "right" as const, signer: { maker: "Sample", serial: c.id, certificate: shaHex(sha256(shaUtf8(`certificate:${c.id}`))), known: c.id === CAM["till"] } } : {}) });

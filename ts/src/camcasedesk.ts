@@ -7,11 +7,14 @@ import type { CmRes } from "./camlive.js";
 import type { CwSeen, LiveCameraWatch } from "./camwatchlive.js";
 import type { CsCase, CsFact, CsOutcome, CsPart, LiveCameraCases } from "./camcaselive.js";
 import type { LiveOwnAlerts } from "./camownlive.js";
+import { VoiceBox, voWav } from "./camvoice.js";
 
 export interface CamCaseHost {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; num: (n: number) => string; clock: (s: number) => string; when: (s: number) => string; now: () => number; me: () => string; boss: () => boolean; owner: () => boolean; name: (id: string) => string; staff: () => readonly { id: string; name: string }[]; lang: () => string;
   cam: (id: string) => string; what: (s: CwSeen) => string; colour: (s: CwSeen) => string; picture: (s: CwSeen) => string; said: (q: CkQuery) => string; hours: (m: number) => string;
   btn: (a: string, word: string, main?: boolean, off?: boolean) => string; field: (id: string, key: string, word: string, hint: string, value: string, mode?: string) => string; choose: (id: string, key: string, word: string, value: string, opts: readonly (readonly [string, string])[], order?: string) => string; facts: (...l: string[]) => string;
+  /** Opens the microphone, once AccessGate said yes, and records into the box; missing where a device has none. */
+  voice?: (box: VoiceBox) => void;
   F: Record<string, string | number>; tell: (at: string, word: string, how: string) => void; no: (at: string, r: CmRes) => void; error: (at: string, id: string) => string;
   /** Which case is open: kept where the screen keeps its place, so Back goes to it. */
   at: () => string; open: (id: string) => void;
@@ -21,9 +24,9 @@ const PART: Record<CsPart, string> = { reported_by: "cv_j_told", saw_it: "cv_j_s
 const END: Record<CsOutcome, string> = { solved: "cv_j_solved", not_solved: "cv_j_unsolved", nothing: "cv_was_false" };
 
 /** What the panel beside the screen offers. */
-export const CAM_CASE_STATES = ["case_name_empty", "case_offers", "case_facts", "case_story", "case_wrong", "case_ready", "case_signed", "case_ending", "case_done", "own_empty", "own_tried", "own_on", "own_signed_wrong", "own_signed_other"] as const;
+export const CAM_CASE_STATES = ["case_name_empty", "case_offers", "case_facts", "case_story", "case_wrong", "case_ready", "case_signed", "case_ending", "case_done", "own_empty", "own_tried", "own_on", "own_signed_wrong", "own_signed_other", "own_voice_now", "own_voice_ready", "own_voice_quiet", "own_voice_first"] as const;
 export function camCaseDesk(h: CamCaseHost) {
-  const { t, esc, btn, field, choose, facts, F, me } = h; let TRY = "";
+  const { t, esc, btn, field, choose, facts, F, me } = h; let TRY = ""; const VOICE = new VoiceBox();
   const seen = (id: string | null): CwSeen | undefined => h.W().watch.seen.find((s) => s.id === id);
   const mine = (): CsCase | undefined => h.W().cases.cases.find((c) => c.id === h.at());
   /** One fact as a sentence. */
@@ -53,6 +56,14 @@ export function camCaseDesk(h: CamCaseHost) {
       ${on && h.boss() ? `<section class="card" aria-labelledby="j_c"><h3 id="j_c">${esc(t("cv_j_close"))}</h3>${h.error("keep", "j_c")}${c.facts.some((f) => f.camera) ? (c.packs.length ? `<p>${h.icon("ui-check")} ${esc(t("cv_kept"))}</p>` : `<div class="acts">${btn("case_keep", "cv_j_keep")}</div>`) : ""}${F["ask"] === "case_close" ? `${h.error("end", "cEnd")}<div class="two">${choose("cOutc", "case_end", "cv_j_ended", String(F["case_end"]), CCTV_RULES.cases.outcomes.map((o) => [o, t(END[o])] as const))}${field("cEnd", "case_why", "cv_j_note", t("cv_j_note_hint"), String(F["case_why"]))}</div><div class="acts">${btn("case_closed", "cv_j_close", true)}${btn("ask:", "cancel")}</div>` : `<div class="acts">${btn("ask:case_close", "cv_j_close")}</div>`}</section>` : ""}`;
   }
 
+  /** The words of the spoken warning, in the owner's own voice. */
+  function voiceHtml(site: string): string {
+    const v = h.W().own.voices[site], B = VOICE, saved = v ? `<p>${h.icon("ui-check")} ${esc(t("cv_vo_by", { name: h.name(v.by), n: h.num(Math.round(v.ms / 1000)) }))}</p>` : `<p>${esc(t("cv_vo_none"))}</p>`; if (!h.owner() || !h.voice) return saved;
+    if (B.state === "speaking") return `<p role="status"><strong>${esc(t("cv_vo_now", { n: h.num(CCTV_RULES.own.voice_s) }))}</strong></p><p class="sub">${esc(t("cv_vo_say"))}</p><div class="acts">${btn("vo_stop", "cv_vo_stop", true)}</div>`;
+    if (B.state === "ready") return `<div class="acts">${btn("vo_use", "cv_vo_use", true)}${btn("vo_hear", "cv_vo_hear")}${btn("vo_rec", "cv_vo_again")}</div>`;
+    const first = h.error("voice", "x_s"); return `${saved}${first ? "" : `<p class="sub">${esc(t("cv_vo_say"))}</p>`}${B.state === "quiet" ? noticeHtml(t, { level: "error", text: t("cv_vo_quiet"), how: t("cv_vo_quiet_how") }) : ""}${first}<div class="acts">${btn("vo_rec", v ? "cv_vo_again" : "cv_vo_rec", !v)}</div>`;
+  }
+
   // ---- alerts in the owner's own words, on the site's page
   function ownHtml(site: string): string {
     const { own: O, watch: Q } = h.W(), C = Q.a.c; if (!h.boss()) return ""; const H = O.hours.find((x) => x.site === site), clockOf = (m: number | null | undefined): string => (m === null || m === undefined ? "" : `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
@@ -61,7 +72,7 @@ export function camCaseDesk(h: CamCaseHost) {
     return `<section class="card" aria-labelledby="x_t"><h3 id="x_t">${esc(t("cv_x_title"))}</h3><p class="sub">${esc(t("cv_x_how"))}</p>${h.error("own", "cOwn")}${field("cOwn", "own_words", "cv_x_label", t("cv_q_hint"), String(F["own_words"]))}<div class="acts">${btn("own_try", "cv_x_try", true)}</div>
       ${O.rules.filter((r) => r.site === site).map((r) => { const n = r.tried?.hits.length ?? 0, many = n > CCTV_RULES.own.many_a_day * CCTV_RULES.own.try_days; return `<div class="cv-line"><p><strong><bdi>${esc(r.text)}</bdi></strong> <span class="sub">${facts(t("cv_q_got", { what: h.said(r.q) }), t(r.on ? "cv_x_is_on" : "cv_x_is_off"))}</span></p>${r.tried ? `<p>${esc(t("cv_x_would", { n: h.num(n) }))}</p>` : ""}${many && !r.on ? `<p>${esc(t("cv_x_many"))}</p>` : ""}${TRY === r.id ? r.tried!.hits.slice(0, 4).map((x) => tile(seen(x)!, "")).join("") : ""}<div class="acts">${r.on ? btn(`own_off:${r.id}`, "cv_x_off") : r.tried ? btn(`own_on:${r.id}`, "cv_x_on", true) : ""}${btn(`own_again:${r.id}`, "cv_x_try")}${btn(`own_del:${r.id}`, "cv_x_remove")}</div></div>`; }).join("")}</section>
       <section class="card" aria-labelledby="x_h"><h3 id="x_h">${esc(t("cv_x_hours"))}</h3><div class="two">${choose("cOpenBy", "own_open", "cv_x_open_by", pick("own_open", H?.open_by), times, 'data-order="fixed" data-why="time_size"')}${choose("cCloseBy", "own_close", "cv_x_close_by", pick("own_close", H?.close_by), times, 'data-order="fixed" data-why="time_size"')}</div><div class="acts">${btn("own_hours", "cv_j_save")}</div></section>
-      ${speakers.length ? `<section class="card" aria-labelledby="x_s"><h3 id="x_s">${esc(t("cv_x_speak"))}</h3><p class="sub">${esc(t("cv_x_speak_how"))}</p>${speakers.map((c) => `<div class="row"><div><strong>${esc(h.cam(c.id))}</strong><span class="sub">${esc(t(O.speak[c.id] ? "cv_x_is_on" : "cv_x_is_off"))}</span></div>${h.owner() ? btn(`own_speak:${c.id}`, O.speak[c.id] ? "cv_x_off" : "cv_x_on") : ""}</div>`).join("")}</section>` : ""}
+      ${speakers.length ? `<section class="card" aria-labelledby="x_s"><h3 id="x_s">${esc(t("cv_x_speak"))}</h3><p class="sub">${esc(t("cv_x_speak_how"))}</p>${voiceHtml(site)}${speakers.map((c) => `<div class="row"><div><strong>${esc(h.cam(c.id))}</strong><span class="sub">${esc(t(O.speak[c.id] ? "cv_x_is_on" : "cv_x_is_off"))}</span></div>${h.owner() ? btn(`own_speak:${c.id}`, O.speak[c.id] ? "cv_x_off" : "cv_x_on") : ""}</div>`).join("")}</section>` : ""}
       ${taught.length ? `<section class="card" aria-labelledby="x_l"><h3 id="x_l">${esc(t("cv_x_learn"))}</h3><p class="sub">${esc(t("cv_x_learn_how"))}</p>${taught.map((x) => `<div class="row"><div><strong>${esc(h.cam(x.camera))}</strong><span class="sub">${facts(t("cv_was_false"), t("cv_times", { n: h.num(x.wrong) }))}</span></div>${btn(`own_forget:${x.camera}`, "cv_x_forget")}</div>`).join("")}</section>` : ""}`;
   }
   const minutes = (v: string): number | null => (/^\d\d:\d\d$/.test(v) ? Number(v.slice(0, 2)) * 60 + Number(v.slice(3)) : null);
@@ -88,7 +99,9 @@ export function camCaseDesk(h: CamCaseHost) {
     else if (k === "own_on") { O.turn(v, true, me(), true); TRY = ""; }          // the number of calls and the warning are shown beside this button
     else if (k === "own_off") O.turn(v, false, me());
     else if (k === "own_del") O.remove(v, me());
-    else if (k === "own_speak") O.setSpeak(v, !O.speak[v], me());
+    else if (k === "own_speak") { if (O.setSpeak(v, !O.speak[v], me()).why === "record_first") h.tell("voice", "cv_vo_first", "cv_vo_say"); }
+    else if (k === "vo_rec") { VOICE.drop(); h.voice?.(VOICE); } else if (k === "vo_stop") VOICE.end(); else if (k === "vo_hear") VOICE.play();
+    else if (k === "vo_use") { if (VOICE.wav && O.setVoice(site, { ms: VOICE.ms, wav: VOICE.wav }, me()).ok) VOICE.drop(); }
     else if (k === "own_forget") h.W().watch.a.forget(v, me());
     else if (k === "own_hours") { const was = O.hours.find((q) => q.site === site), val = (key: string, old: number | null | undefined): number | null => (F[key] === "" ? old ?? null : minutes(String(F[key]))); O.setHours(site, val("own_open", was?.open_by), val("own_close", was?.close_by), me()); wipe("own_open", "own_close"); }
     else return false;
@@ -106,9 +119,13 @@ export function camCaseDesk(h: CamCaseHost) {
       const C = W.a.c, c = C.cameras.find((x) => x.signer)!, end = Math.floor(Date.now() / 1000), code = "0f".repeat(32);
       C.piece({ camera: c.id, start: end - 60, end, bytes: 10, digest: code, signed: k === "own_signed_wrong" ? "changed" : "right" }); if (k === "own_signed_other") { C.trustSigner(c.id, c.signer!.certificate, me() === "g1" ? "o1" : me()); c.signer = { ...c.signer!, certificate: code }; }
     }
+    else if (k.startsWith("own_voice_")) {
+      delete O.voices[site]; const c = W.a.c.cameras.find((x) => x.tools.includes("talk")); if (k === "own_voice_first" && c) act("own_speak", c.id, "", site); if (k === "own_voice_now") VOICE.state = "speaking"; if (k === "own_voice_quiet") VOICE.state = "quiet";
+      if (k === "own_voice_ready") { VOICE.wav = voWav([new Float32Array(8000)], 8000); VOICE.ms = 4000; VOICE.state = "ready"; }
+    }
     else if (k === "own_empty") { F["own_words"] = "…"; act("own_try", "", "", site); }
     else { F["own_words"] = `${t("ga_c_car")}`; act("own_try", "", "", site); if (k === "own_on") { act("own_on", O.rules[0]!.id, "", site); W.a.taught = [{ camera: s.camera, kind: "person", cell: "5:8", wrong: 3, most: 68 }]; } }
   }
-  return { view: (): string => { const c = mine(); return c ? caseHtml(c) : listHtml(); }, ownHtml, act, follow, reset: (): void => { TRY = ""; }, stage,
+  return { view: (): string => { const c = mine(); return c ? caseHtml(c) : listHtml(); }, ownHtml, act, follow, reset: (): void => { TRY = ""; VOICE.drop(); }, stage,
     live: (): unknown => { const c = mine(); return c ? h.W().cases.offers(c.id, me()).map((o) => o.id) : 0; } };
 }
