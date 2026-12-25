@@ -25,6 +25,11 @@ def problems(r):
                         ("report_card", ("never held back because of money", "did not write it", "never changes")),
                         ("guardians", ("only their own learners", "nothing at all", "never shown to the other household", "Every look is written down"))):
         out += [f"the {part} rule says: {w}" for w in words if w not in c[part]["rule"]]
+    for part, words in (("admissions", ("LynkAssist never does", "with a reason", "never more places than there are", "by someone else")),
+                        ("fees", ("because of money", "only when the provider confirms", "did not ask for it", "adds up exactly"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in r[part]["rule"]]
+    if not set(r["admissions"]["decide"]) <= set(c["lead"]) or not set(r["fees"]["approve"]) <= set(c["lead"]):
+        out.append("only an owner or a head admits a learner or approves help with fees")
     if r["children"]["no_learner_account_under"] != 18:
         out.append("a learner under 18 has no account of their own")
     return out

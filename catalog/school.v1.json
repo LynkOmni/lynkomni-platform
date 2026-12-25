@@ -212,5 +212,74 @@
    "households_max": 4,
    "rule": "A learner has guardians in one or more households, and each sees only their own learners. A court order or the school can limit a guardian: no records means no marks, register or reports; no contact means nothing at all, messages included. A limit is set and lifted by a head with its paper, takes effect at once and is never shown to the other household. Every look is written down."
   }
+ },
+ "admissions": {
+  "decide": [
+   "owner",
+   "head"
+  ],
+  "take_in": [
+   "owner",
+   "head",
+   "office"
+  ],
+  "criteria": [
+   "sibling",
+   "staff_child",
+   "distance",
+   "entrance_mark",
+   "date_applied",
+   "special_need"
+  ],
+  "states": [
+   "applied",
+   "waiting",
+   "offered",
+   "accepted",
+   "declined",
+   "refused",
+   "withdrawn"
+  ],
+  "offer_days": [
+   3,
+   60
+  ],
+  "children_per_form": [
+   1,
+   12
+  ],
+  "rule": "One form serves several children of a family. The school publishes the order of its reasons before it opens, and the list is made from them alone; two learners who are equal go by the time they applied. A named person makes every offer and every refusal, with a reason; LynkAssist never does. An offer holds a place until its day and never more places than there are. A place given up goes to the next one waiting, for a person to offer. A refused family may ask for it to be looked at again, by someone else."
+ },
+ "fees": {
+  "set": [
+   "owner",
+   "head",
+   "bursar"
+  ],
+  "take": [
+   "owner",
+   "head",
+   "bursar",
+   "office"
+  ],
+  "approve": [
+   "owner",
+   "head"
+  ],
+  "help_kinds": [
+   "sibling",
+   "sponsor",
+   "grant",
+   "bursary"
+  ],
+  "ways": [
+   "cash",
+   "link"
+  ],
+  "plan_parts": [
+   2,
+   12
+  ],
+  "rule": "Fees are whole minor units in one currency for each school. A family gets one statement for all its learners. Help is taken off in the order it was given and never makes a fee less than nothing; who helps is never shown to other families or to the learner. Help is approved by someone who did not ask for it. Cash counts at once; any other way only when the provider confirms it. What is paid too much is credit for the family. Splitting into parts adds up exactly. A learner is never kept from a lesson, a meal, an exam or a report card because of money."
  }
 }
