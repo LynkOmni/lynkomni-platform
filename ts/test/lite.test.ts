@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { dvAdd, dvKept, dvMayUse, dvMove, dvState, MyDevice } from "../src/mydevice.js";
+import { dvAdd, dvMayUse, dvMove, dvState, MyDevice } from "../src/mydevice.js";
 import { lightMode, liteChoice, type LiteChoice, type LiteFacts } from "../src/lite.js";
 const root = new URL("../../..", import.meta.url).pathname;
 
@@ -27,5 +27,4 @@ test("this device: a service with something unsent stays, the limit holds a down
   M.act("dv:remove:vote"); assert.equal(M.services[1]!.state, "away"); M.input("dv:limit", "50"); assert.match(M.html(), /dv_near/);
   M.count("pictures", 9_000_000, false); assert.match(M.html(), /dv_reached/); M.act("dv:open:vote"); assert.equal(M.services[1]!.state, "away"); assert.match(M.html(), /dv_waits_wifi/);
   assert.equal(JSON.parse(kept!).limit, 50); M.act("dv:clear"); assert.equal(cleared, 1); assert.equal(M.limit, 0);
-  assert.equal(dvKept("essential", () => [["lynk.draft.a", "xy"], ["other", "zzz"]]), 14);
 });

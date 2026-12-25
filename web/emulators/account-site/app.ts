@@ -88,7 +88,7 @@ import type { rwAddDays } from "../../../ts/src/rewardslive.js";
 import { WALLET } from "../../../ts/src/wallet.generated.js";
 import { ScanCam } from "../../../ts/src/scancam.js";
 import { readBar } from "../../../ts/src/barread.js";
-import type { MyDevice, dvKept } from "../../../ts/src/mydevice.js";
+import type { MyDevice } from "../../../ts/src/mydevice.js";
 import type { MyExpenses, xpSample } from "../../../ts/src/myexpenses.js";
 import type { MyPapers, MyRewards, rwPapers, rwSample } from "../../../ts/src/myrewards.js";
 import { MyVotes, myVotesHtml, voteCardHtml } from "../../../ts/src/myvotes.js";
@@ -96,7 +96,7 @@ import type { MvLook, MvVote } from "../../../ts/src/myvotes.js";
 import { MyChecks, mcDoc, myChecksHtml } from "../../../ts/src/mychecks.js";
 import type { McLook } from "../../../ts/src/mychecks.js";
 import { MyDataPage, myDataHtml } from "../../../ts/src/mydata.js";
-import { clearKept, clearMySettings, keepValue, keptValue } from "../../../ts/src/storage.js";
+import { clearKept, clearMySettings, keepValue, keptBytes, keptValue } from "../../../ts/src/storage.js";
 import { TakeData, takeDataHtml, tdFile, tdPartWord, tdSettings } from "../../../ts/src/takedata.js";
 import { YesAnswer } from "../../../ts/src/yesno.js";
 import { deliverOutput, OUTPUT_KINDS } from "../../../ts/src/outputs.js";
@@ -469,9 +469,8 @@ const MW: MyWallet = madeLater((): MyWallet => new (late<typeof MyWallet>("MyWal
 // My expenses for the business they work for (OFFICE UPDATE 66.10): a sample employer on LynkAcc's own expense engine
 const XP: MyExpenses = madeLater((): MyExpenses => new (late<typeof MyExpenses>("MyExpenses"))({ ...OWN_LOOK, today: lvDay, prefix: "xp:", money: mrMoney, decimals: mrDec }, late<typeof xpSample>("xpSample")(lvDay(), 10 ** mrDec(), pack().currency, t), "me"));
 // This device (LITE UPDATE 96): what the page keeps here is read from the browser; the services and this month's data are a sample
-const dvEntries = (): [string, string][] => { const out: [string, string][] = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k) out.push([k, localStorage.getItem(k) ?? ""]); } } catch { /* a blocked store keeps nothing */ } return out; };
 const MDV: MyDevice = madeLater((): MyDevice => new (late<typeof MyDevice>("MyDevice"))({ ...OWN_LOOK, today: lvDay, prefix: "dv:", light: () => (S.mode === "lite" ? "on" : S.fullMode ? "off" : "auto"), setLight: (v) => { S.mode = v === "on" ? "lite" : S.mode === "lite" ? "" : S.mode; S.fullMode = v === "off"; },
-  kept: () => { const k = late<typeof dvKept>("dvKept"); return { essential: k("essential", dvEntries), your_choice: k("your_choice", dvEntries), files: new Blob([document.documentElement.outerHTML]).size }; }, waiting: () => S.pending, clear: () => { clearMySettings(); }, keep: (v) => keepValue("lynkomni.data.v1", v), read: () => keptValue("lynkomni.data.v1") },
+  kept: () => ({ essential: keptBytes("essential"), your_choice: keptBytes("your_choice"), files: new Blob([document.documentElement.outerHTML]).size }), waiting: () => S.pending, clear: () => { clearMySettings(); }, keep: (v) => keepValue("lynkomni.data.v1", v), read: () => keptValue("lynkomni.data.v1") },
   ([["LynkBooking", 1_900_000, "here", 0], ["LynkChat", 1_100_000, "here", 0], ["LynkSurvey", 800_000, "away", 0], ["LynkVote", 1_400_000, "away", 0], ["LynkAcademy", 2_300_000, "away", 0]] as const).map(([name, bytes, state, unsent]) => ({ id: name.toLowerCase(), name, plain: namePair(name, t).sub, bytes, state, unsent })).sort((a, b) => a.name.localeCompare(b.name)),
   { month: lvDay().slice(0, 7), by: { pages: 31_400_000, pictures: 46_200_000, messages: 3_100_000, updates: 6_800_000 }, wifi: 210_000_000 }));
 // Your names (REAL NAME UPDATE 103): a sample; in use the cloud answers (identity/account.py) and the legal name comes from the vault for this person alone

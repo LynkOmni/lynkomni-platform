@@ -3,7 +3,6 @@
  *  catalog/lite.v1.json (core/lite.py is the reference; `python3 tools/lite_vectors.py` after a change) and what is kept is
  *  catalog/storage.v1.json. Clear my settings never touches what waits to be sent. Words dv_; acts and typing carry the host's prefix. */
 import { LITE } from "./lite.generated.js";
-import { STORAGE } from "./storage.generated.js";
 import { noticeHtml } from "./errorbox.js";
 
 const DV_MB = 1_000_000;
@@ -79,9 +78,4 @@ export class MyDevice {
     return true;
   }
   input(name: string, value: string): boolean { if (name !== `${this.c.prefix}limit`) return false; this.limit = Number(value) || 0; this.save(); return true; }
-}
-/** How many bytes this device keeps of one kind of the storage register (only what the page can read). */
-export function dvKept(kind: string, read: () => [string, string][]): number {
-  const items = (STORAGE.items as readonly { place: string; key: string; kind: string }[]).filter((i) => i.place === "local_storage" && i.kind === kind), enc = new TextEncoder();
-  return read().filter(([k]) => items.some((i) => (i.key.endsWith("*") ? k.startsWith(i.key.slice(0, -1)) : i.key === k))).reduce((s, [k, v]) => s + enc.encode(k + v).length, 0);
 }

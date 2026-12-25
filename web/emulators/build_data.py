@@ -229,6 +229,9 @@ def account_leaves(word):
     person's own picture and ideas, but never draws these pages (size budget; tests/test_words_guard.py reads the same rule)."""
     mine = ("bd_me", "bd_rule", "bd_why_", "bd_fix_", "bd_ask", "bd_how_ask", "bd_marked", "bd_add", "bd_change", "bd_remove", "bd_sample", "bd_use_sample", "bd_zoom", "bd_save")
     board = ("fk_board", "fk_lead", "fk_search", "fk_search_hint", "fk_status", "fk_sort", "fk_filter_all", "fk_coming", "fk_none", "fk_sort_most_voted", "fk_sort_newest", "fk_sort_recently_done")
+    if word.startswith(("ex_why_", "wf_why_", "wf_ok_", "pay_why_")):   # the expense engine's answers to a manager or to finance: My expenses shows only its own (ts/src/myexpenses.ts XP_WHY)
+        import re
+        with open(os.path.join(ROOT, "ts", "src", "myexpenses.ts"), encoding="utf-8") as f: return word not in set(re.findall(r'"([a-z]+_why_[a-z_]+)"', f.read()))
     return (word.startswith("bd_") and not word.startswith(mine)) or word in board
 
 

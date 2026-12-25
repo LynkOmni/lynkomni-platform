@@ -63,6 +63,12 @@ function stUsed(s: Storage): number {
   for (let i = 0; i < s.length; i++) { const k = s.key(i); if (k && storageItemFor("local_storage", k)) n += stBytes(k) + stBytes(s.getItem(k) ?? ""); }
   return n;
 }
+/** How many bytes this device keeps for LynkOmni of one kind of the register (This device, ts/src/mydevice.ts). */
+export function keptBytes(kind: string): number {
+  const s = stLocal(); let n = 0;
+  try { if (s) for (let i = 0; i < s.length; i++) { const k = s.key(i); if (k && storageItemFor("local_storage", k)?.kind === kind) n += stBytes(k) + stBytes(s.getItem(k) ?? ""); } } catch { /* blocked store: nothing kept there */ }
+  return n;
+}
 /** Clear my settings: removes every kept choice of the person (kind your_choice) on this device. Drafts, queued records and sign-in
  *  stay. Returns how many values were removed. */
 export function clearMySettings(): number {
