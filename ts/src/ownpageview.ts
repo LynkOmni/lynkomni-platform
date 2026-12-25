@@ -11,6 +11,7 @@ import type { OlNow, OlWhole, OwnLooks } from "./ownlook.js";
 import { olvButtonHtml, olvFont, olvRates } from "./ownlookview.js";
 import type { OlvLook } from "./ownlookview.js";
 import { bizMinutes } from "./bizcal.js";
+import { uploadHtml } from "./placeholder.js";
 import { newSvState, visitorHtml } from "./supportvisit.js";
 import type { SvState } from "./supportvisit.js";
 import { threadHtml } from "./chatview.js";
@@ -41,7 +42,7 @@ function owpFrame(L: OwpLook, st: OwpState, body: string): string {
 const owpOwn = (r: Record<string, string>, lang: string): string => r[lang.split("-")[0]!] ?? Object.values(r)[0] ?? "";
 function owpArticles(L: OwpLook, st: OwpState): string {
   const { t, esc } = L; if (!st.D.articles.some((a) => a.live)) return ""; const list = st.find.trim() ? st.D.search(st.find, L.lang) : [];
-  return `<section class="sup-card"><form class="owp-find" data-owp="find"><label class="sup-field" for="owpFind"><span>${esc(t("owp_search"))}</span><input type="search" id="owpFind" data-in="owp:find" value="${esc(st.find)}" placeholder="${esc(t("sup_is_order_wrong"))}" autocomplete="off"></label>${owpBtn(L, "owp:search", "owp_search")}</form>
+  return `<section class="sup-card"><form class="owp-find" data-owp="find"><label class="sup-field" for="owpFind"><span>${esc(t("owp_search"))}</span><input type="search" id="owpFind" data-in="owp:find" data-recents="help" value="${esc(st.find)}" placeholder="${esc(t("sup_is_order_wrong"))}" autocomplete="off"></label>${owpBtn(L, "owp:search", "owp_search")}</form>
     ${!st.find.trim() ? "" : list.length ? list.map((a) => `<article class="owp-art"><h3 dir="auto">${esc(owpOwn(a.title, L.lang))}</h3><p dir="auto">${esc(owpOwn(a.text, L.lang))}</p>${st.helped.includes(a.id) ? `<p>${esc(t("owp_thanks"))}</p>` : `<p>${esc(t("owp_helped"))}</p><div class="sup-btns">${owpBtn(L, `owp:yes:${a.id}`, "owp_yes")}${owpBtn(L, `owp:no:${a.id}`, "owp_no")}</div>`}</article>`).join("") : `<p>${esc(t("owp_nomatch"))}</p>`}</section>`;
 }
 /** The question itself, and what the business wants to know before the chat. */
@@ -60,7 +61,7 @@ function owpTalk(L: OwpLook, st: OwpState, T: OhTicket, messages: readonly OhMes
   const out: ChatMsg[] = []; let who = ""; const name = (id: string): string => st.D.person(id)?.name ?? st.D.left.get(id) ?? "", business = owpWhole(st).look.name;
   messages.forEach((m, i) => {
     if (m.from === "helper" && m.who !== who) { who = m.who; out.push({ id: `${T.id}-j${i}`, author: "system", out: false, text: "", at: m.at, state: "accepted", line: { kind: "business_joined", values: { name: name(m.who) } } }); }
-    out.push({ id: `${T.id}-${i}`, author: m.from === "customer" ? "customer" : m.from === "assistant" ? "assistant" : "business", out: m.from === "customer", text: m.file ? (ohSeen(m.file) ? m.file.name : L.t(m.file.state === "refused" ? "ohv_f_refused" : "ohv_f_waits")) : m.text, at: m.at, state: "accepted", times: { written: m.at }, ...(m.from === "helper" ? { from: { name: name(m.who), business } } : {}) });
+    out.push({ id: `${T.id}-${i}`, author: m.from === "customer" ? "customer" : m.from === "assistant" ? "assistant" : "business", out: m.from === "customer", text: m.file ? (ohSeen(m.file) || m.file.state === "checking" ? m.file.name : L.t(m.file.state === "refused" ? "ohv_f_refused" : "ohv_f_waits")) : m.text, at: m.at, state: "accepted", times: { written: m.at }, ...(m.from === "helper" ? { from: { name: name(m.who), business } } : {}) });
   });
   return out;
 }
@@ -68,7 +69,7 @@ function owpTalk(L: OwpLook, st: OwpState, T: OhTicket, messages: readonly OhMes
 function owpTicket(L: OwpLook, st: OwpState, T: OhTicket): string {
   const { t, esc } = L, m = owpWhole(st).more, seen = st.D.forCustomer(st.me!.id, T.id)!, words = T.step === "waiting" ? olWord(m, owpMoment(st).open ? "waiting" : "away", L.lang) : T.step === "solved" ? olWord(m, "solved", L.lang) : "", rates = olvRates(m);
   const rate = T.solved === null ? "" : T.stars !== null ? `<p dir="auto">${esc(olWord(m, "thanks", L.lang) || t("owp_thanks"))}</p>` : `<p dir="auto"><strong>${esc(olSay(m.rating.ask, L.lang) || t("olv_r_hint"))}</strong></p><div class="owp-rate" role="group" aria-label="${esc(t(`olv_r_${m.rating.style}`))}">${rates.map((r) => `<button type="button" data-act="owp:rate:${r.stars}" aria-label="${esc(`${L.num(r.stars)} / ${L.num(5)}`)}">${r.svg}</button>`).join("")}</div>`;
-  return `<div class="sup-btns">${owpBtn(L, "owp:back", "back")}</div><section class="sup-card ohv-talk"><p><strong>${esc(owpStep(L, T))}</strong> <span class="sup-ref"><bdi>${esc(T.ref)}</bdi></span></p>${words ? `<p dir="auto">${esc(words)}</p>` : ""}${threadHtml(L.reg, L.chat, { id: T.id, kind: "customer_business", title: owpWhole(st).look.name, side: "internal", msgs: owpTalk(L, st, T, seen.messages), online: st.online, draft: st.draft, draftHint: t("sup_is_delivery_late"), warning: st.warn, readerShowsSeen: true, act: "ch", ...(st.details ? { details: st.details } : {}) })}<input type="file" id="owpFile" class="ohv-file" data-in="owp:file" tabindex="-1" aria-label="${esc(t("ohv_f_add"))}"></section>${rate ? `<section class="sup-card">${rate}${T.step === "solved" ? `<p>${esc(t("owp_reopen", { when: L.when(T.solved! + SUPPORT_PLANS.desk.reopen_minutes) }))}</p>` : ""}</section>` : ""}`;
+  return `<div class="sup-btns">${owpBtn(L, "owp:back", "back")}</div><section class="sup-card ohv-talk"><p><strong>${esc(owpStep(L, T))}</strong> <span class="sup-ref"><bdi>${esc(T.ref)}</bdi></span></p>${words ? `<p dir="auto">${esc(words)}</p>` : ""}${threadHtml(L.reg, L.chat, { id: T.id, kind: "customer_business", title: owpWhole(st).look.name, side: "internal", msgs: owpTalk(L, st, T, seen.messages), online: st.online, draft: st.draft, draftHint: t("sup_is_delivery_late"), warning: st.warn, readerShowsSeen: true, act: "ch", ...(st.details ? { details: st.details } : {}) })}<input type="file" id="owpFile" class="ohv-file" data-in="owp:file" tabindex="-1" aria-label="${esc(t("ohv_f_add"))}">${seen.messages.filter((x) => x.from === "customer" && x.file?.state === "checking").map((x) => uploadHtml(x.file!.name, st.online ? 100 : 0, st.online ? "sent" : "queued", t)).join("")}</section>${rate ? `<section class="sup-card">${rate}${T.step === "solved" ? `<p>${esc(t("owp_reopen", { when: L.when(T.solved! + SUPPORT_PLANS.desk.reopen_minutes) }))}</p>` : ""}</section>` : ""}`;
 }
 export function ownPageHtml(L: OwpLook, st: OwpState): string {
   const T = st.open ? owpMine(st).find((x) => x.id === st.open) : undefined, said = st.msg ? noticeHtml(L.t, st.msg) : "", off = st.online ? "" : noticeHtml(L.t, { level: "info", text: L.t("sow_offline") });

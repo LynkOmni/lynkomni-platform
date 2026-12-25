@@ -127,7 +127,7 @@ function stage(k: Stage): void {
 /** The help page's own pages, each reached by what a customer does. */
 function helpStage(k: Stage): void {
   const p = helpPage(), L = plook(), lang = W.htmlLang(); V.tab = "page";
-  if (k === "help_page_search") { p.find = t("sup_is_order_wrong"); ownPageAct(L, p, "owp:search"); }
+  if (k === "help_page_search") { p.find = t("sup_is_order_wrong").split(" ").sort((x, y) => y.length - x.length)[0]!.slice(0, 16); ownPageAct(L, p, "owp:search"); }
   else if (k === "help_page_questions") { V.tier = O.D.tier = "pro"; V.looks.tier = "pro"; const w = structuredClone(V.looks.now.get("main")!); w.more.questions = [{ id: "q1", ask: { [lang]: t("sud_t_orders") }, kind: "choice", choices: [t("sup_is_delivery_late"), t("sup_is_order_wrong")], must: true }, { id: "q2", ask: { [lang]: t("olv_q_hint") }, kind: "number", choices: [], must: false, after: { id: "q1", is: t("sup_is_delivery_late") } }]; V.looks.save(w); V.more.more = structuredClone(w.more); p.text = t("sup_is_delivery_late"); ownPageAct(L, p, "owp:send"); }
   else if (k === "help_page_ticket") { const id = O.D.tickets.find((x) => x.customer === "jean")!.id; ownDeskAct(olook(), O, `ohv:open:${id}`); ownDeskSay(olook(), O, t("ohv_ready_hint", { name: "Jean", number: "2101" })); O.open = ""; ownPageAct(L, p, `owp:open:${id}`); }
   else if (k === "help_page_rating") { const g = O.D.tickets.find((x) => x.customer === "grace")!; g.stars = null; p.me = { id: "grace", name: "Grace" }; ownPageAct(L, p, `owp:open:${g.id}`); }
