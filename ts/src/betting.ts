@@ -22,6 +22,23 @@ function whole(n: number, what: string): number {
   return n;
 }
 const big = (n: number): bigint => BigInt(n);
+/** How many lines a slip holds: one for each pick, one for a multiple, every combination of a system, twice as many each way. */
+export function betLines(type: string, picks: readonly number[], sizes: readonly number[] = [], eachWay = false): number {
+  const n = picks.length, comb = (a: number, b: number): number => { let r = 1; for (let i = 1; i <= b; i++) r = (r * (a - b + i)) / i; return Math.round(r); };
+  if (!n || picks.some((p) => whole(p, "picks") < 1) || (type !== "pool" && picks.some((p) => p !== 1))) throw new Error("picks");
+  let k: number;
+  if (type === "single" || type === "each_way") k = n;
+  else if (type === "multiple" || type === "bet_builder") { if (n < 2) throw new Error("picks"); k = 1; }
+  else if (type === "system") { if (!sizes.length || new Set(sizes).size !== sizes.length || sizes.some((z) => whole(z, "size") < 1 || z > n)) throw new Error("sizes"); k = sizes.reduce((s, z) => s + comb(n, z), 0); }
+  else if (type === "pool") k = picks.reduce((a, b) => a * b, 1);
+  else throw new Error(`unknown bet type ${type}`);
+  k *= eachWay || type === "each_way" ? 2 : 1; if (k > BETTING.lines.most) throw new Error("too_many_lines"); return k;
+}
+/** What a system could pay when every pick wins; the operator's own figure wins when it answers. */
+export function betSystemWin(unit: number, odds: readonly number[], sizes: readonly number[], maxWin: number | null = null): number {
+  const sets = (from: number, z: number): number[][] => (z === 0 ? [[]] : odds.slice(from).flatMap((o, i) => sets(from + i + 1, z - 1).map((c) => [o, ...c])));
+  const win = sizes.reduce((s, z) => s + sets(0, z).reduce((a, c) => a + betPossibleWin(unit, c), 0), 0); return maxWin === null ? win : Math.min(win, maxWin);
+}
 /** Whether a bet may start, or the first reason it may not. Offline a bet is only ever a queued slip (betOfflineSlip). */
 export function betMayStart(online: boolean, operatorSigned: boolean, ageConfirmed: boolean, selfExcluded = false): BetStartAnswer {
   if (!online) return "offline";
