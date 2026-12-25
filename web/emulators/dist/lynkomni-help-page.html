@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-3KhF1sbakwNYv567pcjC/kUI1FJD60wzqIWOU6rtDtc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-zbvMIrHLmCjDcxwseuluNRsoce7V/+9hBc6/Y0ygisY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Help Page of a Business</title>
 <meta name="description" content="Interactive emulator of a business's help page as its customers use it: search, ask, follow a ticket and rate.">
@@ -13604,12 +13604,12 @@ function olvCodeHtml(L, look, m, address, logo = "") {
     return `<figure class="olv-code olv-code-${m.code}"${style}>${m.code === "framed" ? olvLogo(look.name, logo) : ""}${qrSvg(address, L.t("olv_code_alt"), L.esc)}${m.code === "framed" ? `<figcaption dir="auto">${L.esc(look.name)}</figcaption>` : ""}</figure><p class="sup-ref" data-names="off"><bdi>${L.esc(address.replace("https://", ""))}</bdi></p>`;
 }
 function olvPrintHtml(L, look, m, address, logo, what) {
-    const { esc } = L, c = olColours(look, m, "light"), ink = m.code !== "standard" && c && contrastX100(parseColour(c.main.fill), [255, 255, 255]) >= 450 ? c.main.fill : "CanvasText", qr = qrSvg(address, L.t("olv_code_alt"), esc), pic = logo ? `<img src="${esc(logo)}" alt="">` : "", where = `<p class="w" dir="ltr">${esc(address.replace("https://", ""))}</p>`, name = `<h1 dir="auto">${esc(look.name)}</h1>`;
+    const { esc } = L, c = olColours(look, m, "light"), ink = m.code !== "standard" && c && contrastX100(parseColour(c.main.fill), [255, 255, 255]) >= 450 ? c.main.fill : "CanvasText", qr = qrSvg(address, L.t("olv_code_alt"), esc), pic = logo ? `<div class="p" style="background-image:url(${esc(logo)})"></div>` : "", where = `<p class="w" dir="ltr">${esc(address.replace("https://", ""))}</p>`, name = `<h1 dir="auto">${esc(look.name)}</h1>`;
     const body = what === "labels" ? `<div class="s">${Array.from({ length: 24 }, () => `<div class="l">${qr}<strong dir="auto">${esc(look.name)}</strong></div>`).join("")}</div>` : `<main class="${what}">${pic}${name}${what === "poster" ? `<p class="h" dir="auto">${esc(olWelcome(look, m, L.lang, { open: true, back: false }))}</p>` : ""}<div class="q">${qr}</div>${where}</main>`;
     return `<!DOCTYPE html><html lang="${esc(L.lang)}" dir="${L.rtl ? "rtl" : "ltr"}"><head><meta charset="utf-8"><title>${esc(look.name)}</title><style>
 @page { size: A4; margin: ${what === "labels" ? "8mm" : "16mm"}; } :root { color-scheme: light; } body { margin: 0; font-family: Inter, system-ui, sans-serif; color: ${ink}; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 svg { inline-size: 100%; block-size: auto; display: block; fill: currentColor; } svg .qr-bg { fill: Canvas; } main { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8mm; min-block-size: 250mm; } main.code { min-block-size: 0; gap: 4mm; }
-img { max-inline-size: 60mm; max-block-size: 30mm; } h1 { margin: 0; font-size: ${what === "poster" ? "34pt" : "18pt"}; overflow-wrap: anywhere; } .h { margin: 0; font-size: 20pt; } .q { inline-size: ${what === "poster" ? "120mm" : "60mm"}; } .w { margin: 0; font-size: ${what === "poster" ? "14pt" : "10pt"}; }
+.p { inline-size: 60mm; block-size: 30mm; background: center / contain no-repeat; } h1 { margin: 0; font-size: ${what === "poster" ? "34pt" : "18pt"}; overflow-wrap: anywhere; } .h { margin: 0; font-size: 20pt; } .q { inline-size: ${what === "poster" ? "120mm" : "60mm"}; } .w { margin: 0; font-size: ${what === "poster" ? "14pt" : "10pt"}; }
 .s { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; } .l { break-inside: avoid; padding: 2mm; } .l svg { inline-size: 30mm; margin: 0 auto; } .l strong { display: block; font-size: 8pt; overflow-wrap: anywhere; }
 </style></head><body>${body}</body></html>`;
 }
