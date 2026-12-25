@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "cfff408187c85027549351c21e993a70e9d6b9315c53a74b0a503ecfcdfeba03",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -600,6 +600,8 @@
   "ntf_act_open": "খোলা",
   "ntf_act_snooze": "পরে মনে করান",
   "ntf_act_this_was_not_me": "এটি আমি ছিলাম না",
+  "ntf_al_please_check": "অনুগ্রহ করে যাচাই করুন",
+  "ntf_al_sos": "জরুরি সাহায্য",
   "ntf_all": "সব",
   "ntf_area_account": "অ্যাকাউন্ট",
   "ntf_area_devices": "ডিভাইস",

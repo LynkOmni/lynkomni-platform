@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "cfff408187c85027549351c21e993a70e9d6b9315c53a74b0a503ecfcdfeba03",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "לייגט צו דעם ערשטן",
@@ -600,6 +600,8 @@
   "ntf_act_open": "אָפֿן",
   "ntf_act_snooze": "דערמאָנט מיר שפּעטער",
   "ntf_act_this_was_not_me": "דאָס בין איך נישט געווען",
+  "ntf_al_please_check": "ביטע קאָנטראָלירט",
+  "ntf_al_sos": "נויט־רוף",
   "ntf_all": "אַלע",
   "ntf_area_account": "חשבון",
   "ntf_area_devices": "מכשירים",

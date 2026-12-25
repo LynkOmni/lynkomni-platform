@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "cfff408187c85027549351c21e993a70e9d6b9315c53a74b0a503ecfcdfeba03",
  "texts": {
   "account_menu": "اڪائونٽ",
   "action_add": "پهريون شامل ڪريو",
@@ -600,6 +600,8 @@
   "ntf_act_open": "کليل",
   "ntf_act_snooze": "پوءِ ياد ڏياريو",
   "ntf_act_this_was_not_me": "اهو مان نه هوس",
+  "ntf_al_please_check": "مهرباني ڪري چيڪ ڪريو",
+  "ntf_al_sos": "هنگامي مدد",
   "ntf_all": "سڀ",
   "ntf_area_account": "اڪائونٽ",
   "ntf_area_devices": "ڊوائيسون",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "cfff408187c85027549351c21e993a70e9d6b9315c53a74b0a503ecfcdfeba03",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -600,6 +600,8 @@
   "ntf_act_open": "खुला",
   "ntf_act_snooze": "बाद में याद दिलाएँ",
   "ntf_act_this_was_not_me": "यह मैं नहीं था",
+  "ntf_al_please_check": "कृपया जांचें",
+  "ntf_al_sos": "आपातकालीन मदद",
   "ntf_all": "सभी",
   "ntf_area_account": "खाता",
   "ntf_area_devices": "डिवाइस",

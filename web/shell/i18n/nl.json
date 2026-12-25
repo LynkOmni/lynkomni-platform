@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "cfff408187c85027549351c21e993a70e9d6b9315c53a74b0a503ecfcdfeba03",
  "texts": {
   "account_menu": "Account",
   "action_add": "Voeg de eerste toe",
@@ -600,6 +600,8 @@
   "ntf_act_open": "Open",
   "ntf_act_snooze": "Later herinneren",
   "ntf_act_this_was_not_me": "Dit was ik niet",
+  "ntf_al_please_check": "Controleer",
+  "ntf_al_sos": "SOS",
   "ntf_all": "Alle",
   "ntf_area_account": "Account",
   "ntf_area_devices": "Apparaten",

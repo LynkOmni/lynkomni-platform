@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "cfff408187c85027549351c21e993a70e9d6b9315c53a74b0a503ecfcdfeba03",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -600,6 +600,8 @@
   "ntf_act_open": "Open",
   "ntf_act_snooze": "Remind me later",
   "ntf_act_this_was_not_me": "This was not me",
+  "ntf_al_please_check": "Please check",
+  "ntf_al_sos": "SOS",
   "ntf_all": "All",
   "ntf_area_account": "Account",
   "ntf_area_devices": "Devices",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "cfff408187c85027549351c21e993a70e9d6b9315c53a74b0a503ecfcdfeba03",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -600,6 +600,8 @@
   "ntf_act_open": "Öppet",
   "ntf_act_snooze": "Påminn mig senare",
   "ntf_act_this_was_not_me": "Det var inte jag",
+  "ntf_al_please_check": "Kontrollera",
+  "ntf_al_sos": "SOS",
   "ntf_all": "Alla",
   "ntf_area_account": "Konto",
   "ntf_area_devices": "Enheter",

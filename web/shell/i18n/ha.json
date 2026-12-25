@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "cfff408187c85027549351c21e993a70e9d6b9315c53a74b0a503ecfcdfeba03",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -600,6 +600,8 @@
   "ntf_act_open": "A buɗe",
   "ntf_act_snooze": "Tunatar da ni daga baya",
   "ntf_act_this_was_not_me": "Ba ni ba ne",
+  "ntf_al_please_check": "Da fatan a duba",
+  "ntf_al_sos": "SOS",
   "ntf_all": "Duka",
   "ntf_area_account": "Asusu",
   "ntf_area_devices": "Na'urori",

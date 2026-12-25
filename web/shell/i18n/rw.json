@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "cfff408187c85027549351c21e993a70e9d6b9315c53a74b0a503ecfcdfeba03",
  "texts": {
   "account_menu": "Konti",
   "action_add": "Ongeraho icya mbere",
@@ -600,6 +600,8 @@
   "ntf_act_open": "Irafunguye",
   "ntf_act_snooze": "Unyibutse nyuma",
   "ntf_act_this_was_not_me": "Si jye wabikoze",
+  "ntf_al_please_check": "Nyamuneka genzura",
+  "ntf_al_sos": "SOS",
   "ntf_all": "Byose",
   "ntf_area_account": "Konti",
   "ntf_area_devices": "Ibikoresho",

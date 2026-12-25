@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "cfff408187c85027549351c21e993a70e9d6b9315c53a74b0a503ecfcdfeba03",
  "texts": {
   "account_menu": "Налог",
   "action_add": "Додај први",
@@ -600,6 +600,8 @@
   "ntf_act_open": "Отворено",
   "ntf_act_snooze": "Подсети ме касније",
   "ntf_act_this_was_not_me": "То нисам био ја",
+  "ntf_al_please_check": "Молимо проверите",
+  "ntf_al_sos": "Позив у помоћ",
   "ntf_all": "Све",
   "ntf_area_account": "Налог",
   "ntf_area_devices": "Уређаји",
