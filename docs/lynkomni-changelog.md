@@ -2,6 +2,13 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.450.0 (2026-12-25)
+Contract version 28: what travel, trips, cameras, exchange and chat write down.
+- LynkBooking: an order at an airline or hotel, the ticket once it really arrives, changes, stays and their bill, a trip that changed or was settled, and luggage.
+- LynkCCTV: cameras, their health, alarms and sealed video, also with no internet; what the cloud keeps, loses, deletes and shares.
+- LynkExchange: receivers, approvals, held rates, instructions and money owed back. LynkChat: links, guests, held answers, agreements, offers and senders.
+- 49 new events; none carries a name, a contact, a picture, a plate, a face, bank details or a place. An older event still reads.
+
 ## v0.449.0 (2026-12-25)
 LynkCheck on its own devices, and the price of one more device (owner, 25 December 2026).
 - One more LynkCheck staff device costs $8 a month on LynkCheck Plus and Pro. Plus with three more devices is $33 for five; LynkCheck Pro has five for $29, so moving up stays the better deal.
