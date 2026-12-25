@@ -486,7 +486,7 @@
   "help_for_screen": "{screen}的帮助",
   "hi_focus_text": "完成此步骤之前不会发送任何内容。",
   "hi_focus_title": "要离开此步骤吗？",
-  "hi_leave": "请假",
+  "hi_leave": "退出",
   "hi_leave_text": "你在这里输入的内容尚未保存。",
   "hi_leave_title": "不保存就离开吗？",
   "hi_save_draft": "保存草稿",

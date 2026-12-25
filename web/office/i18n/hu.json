@@ -8404,7 +8404,7 @@
   "sc_scorecard_rule": "Időben teljesített szállítások {a}, elfogadott áruk {b}, megválaszolt ajánlatkérések {c}.",
   "sc_scorecards": "Értékelőlapok",
   "sc_scores_rule": "Pontozzon minden szállítót minden szempontnál 0 és {max} között.",
-  "sc_scr_clear": "Törlés",
+  "sc_scr_clear": "Nincs találat",
   "sc_scr_not_asked": "Még nincs kérve",
   "sc_scr_pending": "Várakozás a partnerre",
   "sc_scr_possible_match": "Lehetséges egyezés",

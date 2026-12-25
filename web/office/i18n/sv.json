@@ -8404,7 +8404,7 @@
   "sc_scorecard_rule": "Leveranser i tid {a}, varor godkända {b}, anbud besvarade {c}.",
   "sc_scorecards": "Resultatkort",
   "sc_scores_rule": "Ge varje leverantör 0 till {max} poäng på varje kriterium.",
-  "sc_scr_clear": "Rensa",
+  "sc_scr_clear": "Inga träffar",
   "sc_scr_not_asked": "Inte efterfrågat ännu",
   "sc_scr_pending": "Väntar på partnern",
   "sc_scr_possible_match": "Möjlig träff",

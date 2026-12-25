@@ -486,7 +486,7 @@
   "help_for_screen": "Ayuda para {screen}",
   "hi_focus_text": "No se envía nada hasta que termine este paso.",
   "hi_focus_title": "¿Salir de este paso?",
-  "hi_leave": "Permisos",
+  "hi_leave": "Salir",
   "hi_leave_text": "Lo que escribió aquí aún no se ha guardado.",
   "hi_leave_title": "¿Salir sin guardar?",
   "hi_save_draft": "Guardar borrador",

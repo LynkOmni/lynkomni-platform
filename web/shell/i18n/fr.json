@@ -486,7 +486,7 @@
   "help_for_screen": "Aide pour {screen}",
   "hi_focus_text": "Rien n'est envoyé tant que vous n'avez pas fini cette étape.",
   "hi_focus_title": "Quitter cette étape ?",
-  "hi_leave": "Congés",
+  "hi_leave": "Quitter",
   "hi_leave_text": "Ce que vous avez saisi ici n'est pas encore enregistré.",
   "hi_leave_title": "Quitter sans enregistrer ?",
   "hi_save_draft": "Garder le brouillon",

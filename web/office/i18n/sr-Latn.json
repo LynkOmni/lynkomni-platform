@@ -8404,7 +8404,7 @@
   "sc_scorecard_rule": "Isporuke na vreme {a}, prihvaćena roba {b}, odgovoreni pozivi {c}.",
   "sc_scorecards": "Ocene dobavljača",
   "sc_scores_rule": "Ocenite svakog dobavljača od 0 do {max} po svakom kriterijumu.",
-  "sc_scr_clear": "Obriši",
+  "sc_scr_clear": "Bez poklapanja",
   "sc_scr_not_asked": "Još nije zatraženo",
   "sc_scr_pending": "Čeka partnera",
   "sc_scr_possible_match": "Moguće podudaranje",

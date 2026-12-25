@@ -8404,7 +8404,7 @@
   "sc_scorecard_rule": "Livrări la timp {a}, mărfuri acceptate {b}, oferte răspunse {c}.",
   "sc_scorecards": "Fișe de evaluare",
   "sc_scores_rule": "Dați fiecărui furnizor între 0 și {max} puncte la fiecare criteriu.",
-  "sc_scr_clear": "Goliți",
+  "sc_scr_clear": "Nicio potrivire",
   "sc_scr_not_asked": "Încă necerut",
   "sc_scr_pending": "Așteaptă partenerul",
   "sc_scr_possible_match": "Posibilă potrivire",

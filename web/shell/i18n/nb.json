@@ -752,7 +752,7 @@
   "ppl_at_inside_n": "{n} inne",
   "ppl_at_lang_back": "Tilbake til {lang}",
   "ppl_at_lang_on": "Viser {lang} for deg.",
-  "ppl_at_leave": "Gå ut",
+  "ppl_at_leave": "Permisjon",
   "ppl_at_leave_note": "En innregistrering under godkjent fravær flagges.",
   "ppl_at_limit": "Denne planen dekker {n} personer. Velg en større plan for å legge til flere.",
   "ppl_at_lock": "Lås",

@@ -486,7 +486,7 @@
   "help_for_screen": "{screen}的說明",
   "hi_focus_text": "完成此步驟之前不會傳送任何內容。",
   "hi_focus_title": "要離開此步驟嗎？",
-  "hi_leave": "請假",
+  "hi_leave": "退出",
   "hi_leave_text": "你在這裡輸入的內容尚未儲存。",
   "hi_leave_title": "不儲存就離開嗎？",
   "hi_save_draft": "儲存草稿",

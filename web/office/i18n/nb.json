@@ -8404,7 +8404,7 @@
   "sc_scorecard_rule": "Leveranser i tide {a}, varer godtatt {b}, bud besvart {c}.",
   "sc_scorecards": "Resultatkort",
   "sc_scores_rule": "Gi hver leverandør 0 til {max} poeng på hvert kriterium.",
-  "sc_scr_clear": "Tøm",
+  "sc_scr_clear": "Ingen treff",
   "sc_scr_not_asked": "Ikke spurt ennå",
   "sc_scr_pending": "Venter på partneren",
   "sc_scr_possible_match": "Mulig treff",
