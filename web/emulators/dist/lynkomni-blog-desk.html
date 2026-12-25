@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-AFblXRrc6Ngx9AOD7taDldSEak4SG4rqGECZ8QWpSc4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Lm//ByK3kdZYj33y46wbSIgiZx9h+S7K6aV0j22U7iA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni LynkBlog Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own LynkBlog desk at staff.lynkomni.com/blog: write a post in parts with live facts, pass every check, get the editor's and the claims reviewer's approval, schedule or publish, correct with a dated note, and see the email subscribers, figures and automations.">
@@ -12182,7 +12182,17 @@ function blNeedsClaims(p) {
         return true;
     return blTexts(p).some((t) => /\d/.test(t));
 }
-const has = (text, word) => new RegExp(`(^|[^\\p{L}\\p{N}])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}\\p{N}])`, "iu").test(text);
+const wordRe = (word) => new RegExp(`(^|[^\\p{L}\\p{N}])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}\\p{N}])`, "iu");
+const plainWord = (word) => [...word].every((c) => c < "\u007f");
+const HAS = new Map(); // a pattern is made once for each word: a post is checked against every name in the register
+const has = (text, word) => {
+    if (plainWord(word) && !text.toLowerCase().includes(word.toLowerCase()))
+        return false; // most words are not there at all, and that is quick to see
+    let r = HAS.get(word);
+    if (!r)
+        HAS.set(word, r = wordRe(word));
+    return r.test(text);
+};
 const TYPED = /([$€£¥₦₵]|\b(?:USD|EUR|GBP|RWF|KES|NGN|GHS|XAF|XOF|ZAR)\b)\s?\d|\d[\d.,]*\s?(%|[$€£¥₦₵]|\b(?:USD|EUR|GBP|RWF|KES|NGN|GHS|XAF|XOF|ZAR)\b)/u;
 const LINK = /\[[^\]]+\]\((\/[^)\s]*)\)/g;
 const blHas = has;

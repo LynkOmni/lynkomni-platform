@@ -75,6 +75,7 @@ GitHub's screen checks finish sooner.
 - Learn this screen marks one part at a time. On the LynkMotion map the part before kept its outline.
 - LynkAcc's tax return on a phone: the names of its totals fit in every language (Kinyarwanda was cut).
 - LynkCRM and LynkProj are marked passed: every gap to the leader is built and their 20 tasks have passed.
+- The website opens about a fifth faster: the sample blog is made ready only when somebody opens the blog.
 
 ## v0.404.0 (2026-12-24)
 Contract version 25: what more services write down.

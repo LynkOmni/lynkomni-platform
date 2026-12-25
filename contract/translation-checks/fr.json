@@ -37,10 +37,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-23",
-   "fingerprint": "6eaed09f83526a8362748e5b6b3b1b744775d560376b3cc21e2d6add5d2fa455",
-   "retranslated": 1,
-   "texts": 432
+   "date": "2026-12-25",
+   "fingerprint": "28b12995622fe325d5df80b1b99df9b55f753ca445aa0d273e32e76632d4e0a1",
+   "retranslated": 4,
+   "texts": 527
   },
   "assist": {
    "checks": [
@@ -331,10 +331,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-24",
-   "fingerprint": "e1735a3945e624f683d5ae12ade772522405a3c129de16377b1674ed667cd943",
-   "retranslated": 5,
-   "texts": 799
+   "date": "2026-12-25",
+   "fingerprint": "219c48e9ee040fc9de9908704aa7a5191c7aa743b0511499d31f4d078b8bd109",
+   "retranslated": 0,
+   "texts": 800
   },
   "mesh-relay": {
    "checks": [
@@ -443,10 +443,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-24",
-   "fingerprint": "decf6492391a24aa1b560b622edfacea82f9568c8e42e3457aed980fc665cd81",
-   "retranslated": 63,
-   "texts": 298
+   "date": "2026-12-25",
+   "fingerprint": "44995d16848b6febf71a92fe61d7763950f13312c27be078ec459e7faba7db26",
+   "retranslated": 0,
+   "texts": 302
   },
   "permissions": {
    "checks": [
@@ -471,10 +471,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-23",
-   "fingerprint": "f60e5ef14c47bfbdd1b748d461598c8657f9d15b5ff072e8d7938172a1279c4d",
+   "date": "2026-12-25",
+   "fingerprint": "c5439223114fa28e5b4958597b133d3ed1b09901bc057d524093c5ee9ff08146",
    "retranslated": 0,
-   "texts": 29
+   "texts": 30
   },
   "plans": {
    "checks": [
@@ -598,9 +598,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "086deecf5718024128845cb895dd721d119cdbf80332d1fcc4af33a8631cc09e",
+   "fingerprint": "bdaa153031e9def7748a16318b73559cb0c2b7aaea936dadfcbf36421701399f",
    "retranslated": 2,
-   "texts": 1571
+   "texts": 1573
   },
   "status-page": {
    "checks": [
@@ -723,10 +723,24 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-24",
-   "fingerprint": "a4856214e02edf7383ebf42a58d5d3b08182a731ccbc9997569c1f167afc60f0",
-   "retranslated": 3,
-   "texts": 323
+   "date": "2026-12-25",
+   "fingerprint": "8556696cb9143ff7f3e1b0cf70d238baccbe84fa6b5ae34e1ed02baee1894680",
+   "retranslated": 0,
+   "texts": 324
+  },
+  "website": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-25",
+   "fingerprint": "c3b8212e804d89845decb026dd09bf6797ba01da6ea084ef2572bdbb5e2f683f",
+   "retranslated": 1,
+   "texts": 1221
   },
   "work": {
    "checks": [

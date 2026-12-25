@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "1ff7f4f73791d734df42dae02f9929df1b4a2499df11e453709e0dc984cc6a97",
+ "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
  "texts": {
   "active_sessions": "Ibihe byo kwinjira birimo",
   "add_passkey": "Ongeraho urufunguzo rwo kwinjira",
@@ -145,7 +145,7 @@
   "nav_billing": "Gahunda",
   "nav_businesses": "Ubucuruzi",
   "nav_more": "Ibindi",
-  "nav_overview": "Mu rugo",
+  "nav_overview": "Ahabanza",
   "nav_security": "Umutekano",
   "nav_wallet": "Ikofi",
   "never_allowed": "Ntibikorwa na rimwe: SMS yonyine, ibibazo by'umutekano, gusubizaho kuri telefoni, imeyili yonyine.",

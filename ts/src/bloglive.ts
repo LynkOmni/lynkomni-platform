@@ -102,7 +102,15 @@ export function blNeedsClaims(p: Pick<BlPost, "kind" | "blocks" | "title" | "des
   return blTexts(p).some((t) => /\d/.test(t));
 }
 
-const has = (text: string, word: string): boolean => new RegExp(`(^|[^\\p{L}\\p{N}])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}\\p{N}])`, "iu").test(text);
+const wordRe = (word: string): RegExp => new RegExp(`(^|[^\\p{L}\\p{N}])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}\\p{N}])`, "iu");
+const plainWord = (word: string): boolean => [...word].every((c) => c < "\u007f");
+const HAS = new Map<string, RegExp>();   // a pattern is made once for each word: a post is checked against every name in the register
+const has = (text: string, word: string): boolean => {
+  if (plainWord(word) && !text.toLowerCase().includes(word.toLowerCase())) return false;     // most words are not there at all, and that is quick to see
+  let r = HAS.get(word);
+  if (!r) HAS.set(word, r = wordRe(word));
+  return r.test(text);
+};
 /** A typed price or figure: a currency sign or code beside a number, or a percentage. Live facts are blocks, never typed. */
 const TYPED = /([$€£¥₦₵]|\b(?:USD|EUR|GBP|RWF|KES|NGN|GHS|XAF|XOF|ZAR)\b)\s?\d|\d[\d.,]*\s?(%|[$€£¥₦₵]|\b(?:USD|EUR|GBP|RWF|KES|NGN|GHS|XAF|XOF|ZAR)\b)/u;
 const LINK = /\[[^\]]+\]\((\/[^)\s]*)\)/g;

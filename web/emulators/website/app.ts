@@ -89,8 +89,9 @@ const lookNow = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W
 /** LynkBlog (catalog/blog.v1.json): the blog with its two sample posts, published through the engine from the English words, and the
  *  reader's own choices on its pages. */
 const EN = (k: string): string => W.english(k);
-const BLOGS = HOSTED ? new LiveBlog(BL_STAFF, blogFactsFrom(DATA.site)) : sampleBlog(blogFactsFrom(DATA.site), EN);
-const BP: Omit<BlogPage, "L" | "art"> = { site: DATA.site, blog: BLOGS, en: EN, original: false, q: "", asked: null, voted: {}, copied: "", sub: { choice: "weekly", topics: [], done: false, email: "", valid: false, consent: false, tried: false } };
+let BLOGS: LiveBlog | null = null;       // made when the first blog page opens: checking the sample posts is work the home page never waits for
+const blogs = (): LiveBlog => BLOGS ??= HOSTED ? new LiveBlog(BL_STAFF, blogFactsFrom(DATA.site)) : sampleBlog(blogFactsFrom(DATA.site), EN);
+const BP: Omit<BlogPage, "L" | "art"> = { site: DATA.site, get blog() { return blogs(); }, en: EN, original: false, q: "", asked: null, voted: {}, copied: "", sub: { choice: "weekly", topics: [], done: false, email: "", valid: false, consent: false, tried: false } };
 const blogPage = (): BlogPage => Object.assign(BP, { L: look(), art: S.dark ? DATA.blogArt.dark : DATA.blogArt.light }) as BlogPage;
 /** LynkFeedback (FEEDBACK UPDATE, catalog/ideas.v1.json): Suggest an improvement and Rate this service on every product page and the
  *  public ideas board on /feedback, through the one shared part; the visitor is a signed-in sample person. */

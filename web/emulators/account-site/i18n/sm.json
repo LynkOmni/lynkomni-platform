@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "1ff7f4f73791d734df42dae02f9929df1b4a2499df11e453709e0dc984cc6a97",
+ "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
  "texts": {
   "active_sessions": "Taimi ulufale o loʻo faʻagaoioia",
   "add_passkey": "Faʻaopoopo se ki ulufale",
@@ -145,7 +145,7 @@
   "nav_billing": "Fuafuaga",
   "nav_businesses": "Pisinisi",
   "nav_more": "Isi mea",
-  "nav_overview": "Fale",
+  "nav_overview": "Amataga",
   "nav_security": "Saogalemu",
   "nav_wallet": "Atotupe",
   "never_allowed": "E le faia lava: naʻo feʻau tusitusi, fesili saogalemu, toe seti i le telefoni, naʻo le imeli.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "1ff7f4f73791d734df42dae02f9929df1b4a2499df11e453709e0dc984cc6a97",
+ "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
  "texts": {
   "active_sessions": "Mga aktibong session",
   "add_passkey": "Magdagdag ng passkey",
@@ -145,7 +145,7 @@
   "nav_billing": "Mga plano",
   "nav_businesses": "Mga negosyo",
   "nav_more": "Iba pa",
-  "nav_overview": "Bahay",
+  "nav_overview": "Home",
   "nav_security": "Seguridad",
   "nav_wallet": "Wallet",
   "never_allowed": "Hindi kailanman: SMS lang, mga tanong pangseguridad, reset sa telepono, email lang.",
