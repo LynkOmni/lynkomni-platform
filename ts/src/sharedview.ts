@@ -2,7 +2,7 @@
  *  audit viewer, consents, test copy and plans and limits. One shared part draws them on every screen that shows them (the Business
  *  app on a phone and the owner's computer view), on the rules of ts/src/shared.ts; words in web/shared (prefix sv_).
  *  The data on these pages is sample data, labelled Sample; the cloud side is services/shared.py. */
-import { noiseCardHtml, previewHtml, proofCardHtml } from "./noticemore.js";
+import { noiseCardHtml, noticePreviewHtml, proofCardHtml } from "./noticemore.js";
 import { noticeHtml, type Notice } from "./errorbox.js";
 import { SHARED } from "./shared.generated.js";
 import { binnable, calendarSources, mayAudit, purgeDue, sharedMay } from "./shared.js";
@@ -242,7 +242,7 @@ export function wordingHtml(st: SharedState, o: SharedLook, built: (section: str
     <p class="sv-note" data-item="limits">${o.esc(o.t("sv_mw_limits", { chars: MESSAGE_SYSTEM.wording.max_chars, fills: MESSAGE_SYSTEM.wording.placeholders.join(" "), must: MESSAGE_SYSTEM.wording.required.join(" ") }))}</p>
     ${w.why ? noticeHtml(o.t, svWhyNotice(o, w.why, w.why === "not_allowed" ? "svMwKind" : "svMwText", w.why === "not_allowed" ? "sv_mw_which" : "sv_mw_words")) : ""}
     <p class="sv-btns"><button class="${o.btn.primary}" data-wait data-act="shv:mw:save"${why ? ` disabled data-why="${o.esc(why)}"` : ""}>${o.esc(o.t("sv_mw_save"))}</button></p>
-    ${previewHtml(kinds.includes(w.kind) ? o.t(word(MK_WORD, w.kind)) : "LynkOmni", w.text, o.t)}
+    ${noticePreviewHtml(kinds.includes(w.kind) ? o.t(word(MK_WORD, w.kind)) : "LynkOmni", w.text, o.t)}
     <p class="sv-note" data-item="preview">${o.esc(o.t("sv_mw_languages"))}</p>${state}</section>`;
 }
 

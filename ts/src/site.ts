@@ -1010,7 +1010,7 @@ export function trustSecurityHtml(d: SiteData, L: SiteLook): string {
 /** NOTICE's rules, open to everyone (owner 2026-12-25, point 141): how LynkOmni treats notifications, each one held by a test, and where to report one that pushed. */
 export function noticeRulesHtml(L: SiteLook): string {
   const t = L.t, items = [t("nx_r_1"), t("nx_r_2"), t("nx_r_3"), t("nx_r_4", { n: MESSAGES.daily_cap }), t("nx_r_5"), t("nx_r_6"), t("nx_r_7"), t("nx_r_8"), t("nx_r_9"), t("nx_r_10")];
-  return reveal(`<section id="notifications" aria-labelledby="wsNoticeRules"><h2 id="wsNoticeRules" class="ws-wkh">${esc(t("nx_r_title"))}</h2><ul class="ws-dlcards ws-trlist" data-order="fixed" data-why="safety">${items.map((x) => `<li class="ws-panel">${esc(x)}</li>`).join("")}</ul><p>${link("/feedback", esc(t("nx_r_report")), "ws-textlink")}</p></section>`);
+  return reveal(`<section id="notifications" class="ws-part" aria-labelledby="wsNoticeRules"><h2 id="wsNoticeRules" class="ws-wkh">${esc(t("nx_r_title"))}</h2><ul class="ws-dlcards ws-trlist" data-order="fixed" data-why="safety">${items.map((x) => `<li class="ws-panel">${esc(x)}</li>`).join("")}</ul><p>${link("/feedback", esc(t("nx_r_report")), "ws-textlink")}</p></section>`);
 }
 export function trustDisclosureHtml(d: SiteData, L: SiteLook): string {
   const t = L.t;
@@ -1025,13 +1025,13 @@ export function downloadHtml(d: SiteData, L: SiteLook): string {
   const card = (id: string, head: string, text: string, extra: string): string => `<li class="ws-panel ws-dlcard" id="${id}"><h2>${esc(head)}</h2><p>${esc(text)}</p>${extra}</li>`;
   const soon = `<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_dl_soon"))}</span></p>`;
   const cards = [card("web", t("ws_dl_web"), t("ws_dl_web_text"), `<p><button type="button" class="ws-primary" data-act="site:app">${esc(t("ws_open"))}</button></p>`),
-    card("pwa", t("ws_dl_install"), t("ws_dl_install_text"), L.set?.card ?? ""),
+    card("pwa", t("ws_dl_install"), t("ws_dl_install_text"), ""),
     card("lite", LITE_NAME, t("ws_dl_lite_text"), `${L.set?.installed ? `<p class="ws-soon" role="status">${L.icon("ui-check")}<span>${esc(t("ws_lt_installed"))}</span></p>` : L.set?.install ? `<p><button type="button" class="ws-primary" data-act="site:install">${esc(t("ws_lt_install"))}</button></p>` : ""}${L.set?.ready ? `<p class="ws-soon" role="status">${L.icon("ui-check")}<span>${esc(t("ws_lt_ready"))}</span></p>` : ""}`),
     card("appstore", "App Store", t("ws_dl_store_text"), soon),
     card("gplay", "Google Play", t("ws_dl_store_text"), soon)].join("");
   return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/download", t("ws_dl_nav")]])}${eyebrow(L.emblem, t("ws_dl_nav"))}<h1 class="ws-display">${esc(t("ws_dl_title"))}</h1>
     <p class="ws-lead">${esc(t("ws_profile_devices"))}</p></div><div class="ws-devices ws-rise">${deviceHtml(L, "phone", sampleScreen(L, "phone"))}</div></div></section>
-    ${reveal(`<ul class="ws-dlcards ws-solhub" data-order="fixed" data-why="most_used">${cards}</ul>`)}${L.set ? reveal(`<div class="ws-panel ws-vt">${lightModeHtml(L)}</div>`) : ""}`;
+    ${reveal(`${L.set?.card ? `<div class="ws-panel ws-install">${L.set.card}</div>` : ""}<ul class="ws-dlcards ws-solhub" data-order="fixed" data-why="most_used">${cards}</ul>`)}${L.set ? reveal(`<div class="ws-panel ws-vt">${lightModeHtml(L)}</div>`) : ""}`;
 }
 /** The start page: one free account for every service; what sign-up asks for (said plainly, never the age needed), the two ways
  *  in, and what comes next. Create account and Sign in open the account site (the app), like Open LynkOmni. */

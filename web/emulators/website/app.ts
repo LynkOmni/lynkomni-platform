@@ -205,6 +205,8 @@ function go(path: string): void {
   if (TRAIL.go("page", path).did === "refused") return;
   open(path, 0);
 }
+/** A link to a page, or to one part of it ("/trust/security#notifications"). */
+function goPart(to: string): void { const [path = "/", part] = to.split("#"); go(path || S.path); if (part) document.getElementById(part)?.scrollIntoView({ block: "start" }); }
 /** The browser bar's buttons follow what Back and Forward can do; their names are in the visitor's language. */
 function bar(): void {
   if (!TRAIL) return;
@@ -305,9 +307,9 @@ function main(): void {
   document.addEventListener("click", (e) => {
     if (HOSTED && (e.ctrlKey || e.metaKey || e.shiftKey)) return;      // a new tab is the browser's own business
     const g = (e.target as HTMLElement).closest<HTMLElement>("[data-go]");
-    if (g) { e.preventDefault(); go(g.dataset["go"] ?? "/"); return; }
+    if (g) { e.preventDefault(); goPart(g.dataset["go"] ?? "/"); return; }
     const f = (e.target as HTMLElement).closest<HTMLAnchorElement>("footer.mainfoot a[href^='/']");   // the footer's own pages open on the website
-    if (f) { e.preventDefault(); const [path = "/", part] = PATHS.inside(f.getAttribute("href") ?? "/").split("#"); go(path); if (part) document.getElementById(part)?.scrollIntoView({ block: "start" }); return; }
+    if (f) { e.preventDefault(); goPart(PATHS.inside(f.getAttribute("href") ?? "/")); return; }
     const h = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-hist]");
     if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") TRAIL.back(); else if (w === "forward") TRAIL.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");

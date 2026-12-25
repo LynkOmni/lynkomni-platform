@@ -405,7 +405,12 @@ function laterSecond(split) {
 const EARLY_FIT = `(() => { const r = document.getElementById("rig"); const w = r ? Number(r.dataset.width) : 0; if (w) document.documentElement.style.setProperty("--fit", String(Math.min(1, (r.clientWidth - 8) / w))); })();`;
 let stale = [];
 let GALLERY_DATA = null;   // the Business app's build data: its icons and product names fill the part gallery
+// The website's first download counts most (catalog/lite.v1.json): it carries only the modules its own page reaches, or that its later part does.
+{ const site = EMULATORS.find((e) => e.id === "website"), app = "web/emulators/website/app.js", seen = new Set(), todo = [app, ...Object.keys(LATER_ROOTS).filter((m) => site.modules.includes(m)), ...site.modules.filter((m) => m.includes("=")).flatMap((m) => m.split("=")[1].split("+"))];
+  while (todo.length) { const m = todo.pop(); if (seen.has(m) || !existsSync(join(WEB, ".build", m))) continue; seen.add(m); todo.push(...valueImports(m)); }
+  site.modules = site.modules.filter((m) => m.includes("=") || seen.has(m)); }
 for (const e of EMULATORS) {
+  if (process.env.LYNK_ONLY && !process.env.LYNK_ONLY.split(",").includes(e.id)) continue;       // while working: only these pages (a finished piece is always built whole)
   const D = JSON.parse(execFileSync("python3", [join(WEB, "emulators", "build_data.py"), e.id], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 26 }));
   if (e.id === "merchant-phone") GALLERY_DATA = D;
   const dir = join(WEB, "emulators", e.id);
@@ -440,7 +445,7 @@ for (const e of EMULATORS) {
   const { NAV } = await import(join(WEB, ".build", "ts", "src", "navigation.generated.js"));
   const { DEVICES } = await import(join(WEB, ".build", "ts", "src", "interfaces.generated.js"));
   const words = { ...JSON.parse(read(join(WEB, "navigation", "strings.en.json"))), ...JSON.parse(read(join(WEB, "chat", "strings.en.json"))), ...JSON.parse(read(join(WEB, "assist", "strings.en.json"))) };
-  const names = Object.fromEntries(GALLERY_DATA.launcher.map((x) => [x.family, x.name]));
+    const names = Object.fromEntries(GALLERY_DATA.launcher.map((x) => [x.family, x.name]));
   // LynkAssist's and LynkSupport's profile pictures (CHAT IDENTITY 119), from the brand module like every page that draws a chat
   const pictures = JSON.parse(execFileSync("python3", ["-c", "import json,sys; sys.path.insert(0,'.'); sys.path.insert(0,'web/emulators'); import build_data; print(json.dumps(build_data.identity_pictures()))"], { cwd: ROOT, encoding: "utf8" }));
   const icons = JSON.parse(execFileSync("python3", ["-c", "import json,sys; sys.path.insert(0,'.'); import brand; print(json.dumps({i: brand.icon_svg(i) for i in sys.argv[1:]}))", ...new Set([...galleryHtml(NAV, DEVICES, words, names, pictures).matchAll(/\/\*@I:([a-z0-9-]+)@\*\//g)].map((m) => m[1]))], { cwd: ROOT, encoding: "utf8" }));

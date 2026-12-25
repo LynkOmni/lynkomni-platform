@@ -4,7 +4,6 @@
 import { noticeHtml } from "./errorbox.js";
 import { SOUND_CHOICE, SOUND_EDIT } from "./soundchoice.generated.js";
 import { alike, applyRecipe, joinSounds, loudnessDb, mixDown, soundMs, soundPicture, toRate, vibrationFrom, wavFile } from "./soundedit.js";
-import { randomBelow } from "./emulator.js";
 import { pickSound, recipeProblems, soundProblem, withSet } from "./sounds.js";
 import type { SoundPick, SoundPlan, SoundPrefsFor, SoundRecipe, SoundRepeat, SoundSet, SoundSource } from "./sounds.js";
 import { dropFile, keepFile, keepValue, keptFile, keptFileNames } from "./storage.js";
@@ -18,6 +17,8 @@ export type SoundRow = (typeof SOUND_ROWS)[number];
 type SyProblem = "open" | "big" | "long" | "short" | "quiet" | "never";
 interface Draft { source: SoundSource; volume: number; repeat: SoundRepeat; bytes: ArrayBuffer | null; samples: Float32Array | null; recipe: SoundRecipe; problem: SyProblem | null; more: boolean }
 
+/** A whole number below n for the learning game, without the bias of a remainder. */
+function syBelow(n: number): number { const most = Math.floor(256 / n) * n, b = new Uint8Array(1); do crypto.getRandomValues(b); while (b[0]! >= most); return b[0]! % n; }
 const syEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const syNum = (v: unknown, lo: number, hi: number, or: number): number => (Number.isInteger(v) && (v as number) >= lo && (v as number) <= hi ? v as number : or);
 const syOne = (p: SoundPrefsFor, row: string): SoundPick | undefined => (row === "all" ? p.all : p.group?.[row]);
@@ -39,8 +40,8 @@ export class SoundHost {
   game: { want: SoundRow; from: SoundRow[]; said: SoundRow | null } | null = null;
   private play(): void {
     const heard = SOUND_ROWS.filter((r) => r !== "all" && !["silent", "vibrate"].includes(this.plan(r).source)); if (heard.length < 3) { this.game = null; return; }
-    const from = [...heard]; while (from.length > 3) from.splice(randomBelow(from.length), 1);
-    const want = from[randomBelow(3)]!; this.game = { want, from, said: null }; this.sound(want);
+    const from = [...heard]; while (from.length > 3) from.splice(syBelow(from.length), 1);
+    const want = from[syBelow(3)]!; this.game = { want, from, said: null }; this.sound(want);
   }
   private sound(row: SoundRow): void {
     const p = this.plan(row), tone: SoundPlan = { ...p, source: "lynk", repeat: "once" };

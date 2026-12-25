@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { previewHtml } from "../src/noticemore.js";
+import { noticePreviewHtml } from "../src/noticemore.js";
 import { banner, noticeTap, whySheet } from "../src/notify.js";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -43,9 +43,9 @@ test("a line moves on in place, stays small, never leaves LynkOmni and is taken 
 });
 
 test("a preview cuts where each place cuts and says so once for each", () => {
-  const w = (k: string): string => k, long = "x".repeat(150), h = previewHtml("Orders", long, w);
+  const w = (k: string): string => k, long = "x".repeat(150), h = noticePreviewHtml("Orders", long, w);
   assert.equal(h.split('class="nx-seen').length - 1, 5); assert.equal(h.split("nx_v_cut").length - 1, 3);       // 150 letters: over 110, 140 and 60; under 160 and 170
-  assert.ok(!previewHtml("Orders", "Your order is ready", w).includes("nx_v_cut")); assert.ok(!previewHtml("<b>", "<img>", w).includes("<img>"));
+  assert.ok(!noticePreviewHtml("Orders", "Your order is ready", w).includes("nx_v_cut")); assert.ok(!noticePreviewHtml("<b>", "<img>", w).includes("<img>"));
 });
 test("fewer like this keeps a kind out of the banner; danger and security have no such button", () => {
   const t = (k: string): string => k, i = (): string => "", l = { nid: "1", kind: "staff_request", title: "x", at: 1 };

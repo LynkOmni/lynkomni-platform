@@ -74,6 +74,12 @@ class EveryLinkLeadsSomewhere(unittest.TestCase):
                     pg.wait_for_timeout(60)
                     if nf["ws_nf_title"] in pg.inner_text("#screen"):
                         bad.append(f"{path} -> {target}")
+                # a link to one part of a page opens that page at that part
+                pg.evaluate(GO, "/trust")
+                pg.wait_for_timeout(60)
+                pg.locator('#screen [data-go="/trust/security#notifications"]').first.click()
+                pg.wait_for_timeout(120)
+                self.assertTrue(pg.locator("#notifications").is_visible())
                 # the designed pages: a removed address says gone, anything unknown says not found, both with ways on
                 pg.evaluate(GO, "/gps")
                 pg.wait_for_timeout(60)

@@ -46,7 +46,7 @@ export function noiseCardHtml(kinds: readonly { name: string; n: number }[], rol
 }
 /** How a notification looks before it goes out (point 137): the same words where they are read, cut where that place cuts them. The lengths are what each
  *  place shows at least (catalog/notice.v1.json outside fits), so what fits here fits there. */
-export function previewHtml(from: string, text: string, t: T): string {
+export function noticePreviewHtml(from: string, text: string, t: T): string {
   const place = (key: "bar" | "locked" | "computer" | "watch" | "basic", label: string): string => {
     const most = NOTICE_OUT.outside.fits[key], all = [...text], cut = all.length > most;
     return `<li class="nx-seen nx-on-${key}"><strong>${nwEsc(label)}</strong><div class="nx-paper"><span class="nx-from">${nwEsc(from)}</span><span dir="auto">${nwEsc(cut ? `${all.slice(0, most - 1).join("").trimEnd()}…` : text)}</span></div>${cut ? `<p class="nx-small" role="status">${nwEsc(t("nx_v_cut"))}</p>` : ""}</li>`;
