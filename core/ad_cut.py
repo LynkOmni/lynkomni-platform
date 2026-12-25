@@ -8,12 +8,12 @@ CLEAR = {"v": (14, 35)}                                                         
 def _ceil(a, b): return -(-a // b)
 
 
-def place(shape, w, h, keep=()):
+def place(shape, w, h, keep=(), outside=True):
     """keep: [[x, y, width, height]] in the file's own dots. {how: cut, box: [x, y, w, h]} or {how: whole, on: [width, height], box: where the whole picture lies on it};
     fine: False when the piece would be smaller than the place allows."""
     a, b = R["ratios"][shape]; top, low = CLEAR.get(shape, (0, 0)); cw = min(w, h * a // b); ch = min(h, cw * b // a); least = R["min"][shape]
     x0, y0 = min((k[0] for k in keep), default=w // 2), min((k[1] for k in keep), default=h // 2); x1, y1 = max((k[0] + k[2] for k in keep), default=w // 2), max((k[1] + k[3] for k in keep), default=h // 2)
-    if not keep: top = low = 0
+    if not keep or not outside: top = low = 0                                          # LynkOmni's own screens draw no buttons over a picture
     xs = max(0, x1 - cw), min(w - cw, x0); ys = max(0, y1 - ch * (100 - low) // 100), min(h - ch, y0 - _ceil(ch * top, 100))
     if xs[0] <= xs[1] and ys[0] <= ys[1]:
         mid = lambda lo, hi, want: min(hi, max(lo, want)); box = [mid(*xs, (x0 + x1 - cw) // 2), mid(*ys, (y0 + y1 - ch) // 2), cw, ch]                    # noqa: E731

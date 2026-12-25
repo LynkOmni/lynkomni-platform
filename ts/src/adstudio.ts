@@ -2,7 +2,7 @@
  *  rules and the video reader, cut for each place with a slider or the arrow keys, described, and shown as they will look. Drawn only
  *  here. Words adp_ (web/advert) and bd_ (web/shell). Nothing leaves the device before the advert is sent; the cloud reads every file
  *  again (services/ad_files.py). A video cannot play in this page yet, so its cover photo stands for it. */
-import { STU_SHAPE, adPictureHtml } from "./admediaview.js";
+import { STU_SHAPE, adMarksCut, adPictureHtml, adPlacedAs } from "./admediaview.js";
 import type { AdGood } from "./admediaview.js";
 import { AD_SALES } from "./adsales.generated.js";
 import { adCut, adFormats, adMediaProblems, adShapeSize } from "./admedia.js";
@@ -23,15 +23,15 @@ const stuEmpty = (kind: AdFormat): AdMedia => ({ format: kind, files: [], cover:
 const stuMb = (n: number): number => Math.floor(n / 1_048_576);
 
 export class AdStudio {
-  kind: StudioKind = "words"; m: AdMedia = stuEmpty("photo"); shape: AdShape = "square"; at = 0; tried = false;
-  private bad: { src: string; problems: PicProblem[]; to: string; keep: AdFile | null } | null = null; private vbad = "";
+  kind: StudioKind = "words"; m: AdMedia = stuEmpty("photo"); shape: AdShape = "square"; at = 0; tried = false; mark = 0;
+  private L: StudioLook | null = null; private bad: { src: string; problems: PicProblem[]; to: string; keep: AdFile | null } | null = null; private vbad = "";
   /** Crop to fit, Make it smaller or Trim the edges, on the photo that was just refused. */
   redo: ((how: string) => void) | null = null;
-  constructor(public stream: string, private goods: () => readonly AdGood[] = () => []) {}
+  constructor(public stream: string, private goods: () => readonly AdGood[] = () => [], /** for outside platforms too: their tall and wide places, and the buttons they draw */ private out = false) {}
 
   /** The place changed: only what it can show stays chosen; the files themselves stay. */
   place(stream: string): void { this.stream = stream; if (this.kind !== "words" && !adFormats(stream).includes(this.kind)) this.kind = "words"; const s = this.shapes(); if (!s.includes(this.shape)) this.shape = s[0] ?? "square"; }
-  shapes(): AdShape[] { return this.kind === "cards" || this.kind === "collection" ? ["square"] : [...((ADST.streams as unknown as Record<string, { shapes: AdShape[] }>)[this.stream]?.shapes ?? [])]; }
+  shapes(): AdShape[] { return this.kind === "cards" || this.kind === "collection" ? ["square"] : this.out ? ["square", "card", "tall", "wide"] : [...((ADST.streams as unknown as Record<string, { shapes: AdShape[] }>)[this.stream]?.shapes ?? [])]; }
   take(m: AdMedia | null): void { if (m) { this.m = { ...m, files: m.files.map((f) => ({ ...f, crop: { ...f.crop } })), captions: [...m.captions], products: [...m.products] }; this.kind = m.format as StudioKind; } else { this.m = stuEmpty("photo"); this.kind = "words"; } this.at = 0; this.bad = null; this.vbad = ""; this.tried = false; this.place(this.stream); }
   media(): AdMedia | null { return this.kind === "words" ? null : { ...this.m, format: this.kind, captions: this.m.captions.map((x) => x.trim()).filter(Boolean) }; }
   problems(): [string, string][] { this.tried = true; return this.kind === "words" ? [] : this.m.files.length ? adMediaProblems(this.stream, this.media()) : [["files", "file"]]; }
@@ -51,8 +51,22 @@ export class AdStudio {
   private cutter(L: StudioLook, f: AdFile): string {
     const s = this.shapes(), now = s.includes(this.shape) ? this.shape : s[0]!, c = f.crop[now] ?? [50, 50, 100], ok = adCut(now, f.w, f.h, f.crop[now]).ok, size = adShapeSize(now).best;
     return `${s.length > 1 ? `<div class="sv-chips" role="group" aria-label="${L.esc(L.t("adp_looks"))}">${s.map((x) => `<button type="button" class="${L.btn.secondary}" data-act="adp:stu_shape:${x}" aria-pressed="${x === now}">${L.esc(L.t(STU_SHAPE[x]))}</button>`).join("")}</div>` : ""}
-      <div class="ad-frame">${adPictureHtml(L.esc, f, now)}</div><p class="sv-note">${L.esc(L.t("bd_rule_best", { w: size[0], h: size[1] }))}</p>${ok ? "" : noticeHtml(L.t, { level: "warning", text: L.t("adp_e_small", { name: L.t(STU_SHAPE[now]) }), fix: { label: L.t("bd_fix_picture"), focus: this.kind === "video" ? "adpFcover" : "adpFphoto" } })}
-      <div class="ad-cut">${this.slider(L, "x", "adp_cx", c[0], 0, 100)}${this.slider(L, "y", "adp_cy", c[1], 0, 100)}${this.slider(L, "zoom", "bd_zoom", c[2], 100, ADST.zoom_max)}</div>`;
+      <div class="ad-frame">${adPictureHtml(L.esc, f, now, this.out)}</div><div class="ad-said">${this.saidHtml(L, f, now)}</div><p class="sv-note">${L.esc(L.t("bd_rule_best", { w: size[0], h: size[1] }))}</p>${ok ? "" : noticeHtml(L.t, { level: "warning", text: L.t("adp_e_small", { name: L.t(STU_SHAPE[now]) }), fix: { label: L.t("bd_fix_picture"), focus: this.kind === "video" ? "adpFcover" : "adpFphoto" } })}
+      <div class="ad-cut">${this.slider(L, "x", "adp_cx", c[0], 0, 100)}${this.slider(L, "y", "adp_cy", c[1], 0, 100)}${this.slider(L, "zoom", "bd_zoom", c[2], 100, ADST.zoom_max)}</div>${this.marksHtml(L, f)}`;
+  }
+  /** Whether this place cuts off a marked part, shows the whole photo instead, or has buttons of its own over it. */
+  private saidHtml(L: StudioLook, f: AdFile, now: AdShape): string {
+    const cut = adMarksCut(f, now, this.out), whole = adPlacedAs(f, now, this.out).how === "whole";
+    return `${cut ? `${noticeHtml(L.t, { level: "warning", text: L.t("adp_ct_bad"), fix: { label: L.t("adp_ct_auto"), act: "adp:stu_auto" } })}` : whole ? `<p class="sv-note">${L.esc(L.t("adp_ct_whole"))}</p>` : ""}${now === "tall" && this.out ? `<p class="sv-note">${L.esc(L.t("adp_ct_clear"))}</p>` : ""}`;
+  }
+  /** What must always show: up to three marks on the whole photo, each moved by sliders, so keys and one thumb do it too. */
+  private marksHtml(L: StudioLook, f: AdFile): string {
+    const { t, esc } = L, k = f.keep ?? [], n = Math.min(this.mark, k.length - 1), m = k[n], pct = (v: number, of: number): number => Math.round((v * 100) / of);
+    const pick = k.length > 1 ? `<div class="sv-chips" role="group" aria-label="${esc(t("adp_ct_title"))}">${k.map((_, i) => `<button type="button" class="${L.btn.secondary}" data-act="adp:stu_mark:${i}" aria-pressed="${i === n}">${new Intl.NumberFormat(L.locale).format(i + 1)}</button>`).join("")}</div>` : "";
+    return `<h4>${esc(t("adp_ct_title"))}</h4><p class="sv-note">${esc(t("adp_ct_note"))}</p>${m ? `<div class="ad-frame ad-marks">${this.marksPic(L.esc, f)}</div>${pick}<div class="ad-cut">${this.slider(L, "mx", "adp_cx", pct(m[0], f.w), 0, 95)}${this.slider(L, "my", "adp_cy", pct(m[1], f.h), 0, 95)}${this.slider(L, "mw", "adp_ct_w", pct(m[2], f.w), 5, 100)}${this.slider(L, "mh", "adp_ct_h", pct(m[3], f.h), 5, 100)}</div>` : ""}<p class="sv-btns">${k.length < 3 ? `<button type="button" class="${L.btn.secondary}" data-act="adp:stu_marked">${esc(t("adp_ct_add"))}</button>` : ""}${m ? `<button type="button" class="${L.btn.secondary}" data-act="adp:stu_unmark:${n}" aria-label="${esc(`${t("bd_remove")}: ${n + 1}`)}">${esc(t("bd_remove"))}</button>` : ""}</p>`;
+  }
+  private marksPic(esc: (s: string) => string, f: AdFile): string {
+    const line = Math.max(2, Math.round(Math.max(f.w, f.h) / 160)); return f.src ? `<svg class="ad-pic" viewBox="0 0 ${f.w} ${f.h}" aria-hidden="true"><image href="${esc(f.src)}" width="${f.w}" height="${f.h}" preserveAspectRatio="none"/>${(f.keep ?? []).map((m, i) => `<rect class="ad-mark${i === this.mark ? " on" : ""}" x="${m[0]}" y="${m[1]}" width="${m[2]}" height="${m[3]}" stroke-width="${line}"/>`).join("")}</svg>` : "";
   }
   private alt(L: StudioLook, f: AdFile): string { return `<label class="sv-field" for="adpAlt"><span>${L.esc(L.t("adp_alt"))}</span><input class="text" id="adpAlt" data-in="adp:stu_alt" maxlength="${ADST.description_max}" placeholder="${L.esc(L.t("adp_x_alt"))}" value="${L.esc(f.alt)}" autocomplete="off"></label>`; }
   private film(L: StudioLook): string {
@@ -63,6 +77,7 @@ export class AdStudio {
       ${f.sound ? `<label class="ad-tick"><input type="checkbox" data-act="adp:stu_quiet"${this.m.quiet ? " checked" : ""}><span>${L.esc(L.t("adp_quiet"))}</span></label>` : ""}`;
   }
   html(L: StudioLook): string {
+    this.L = L;
     const { t, esc } = L, can = adFormats(this.stream).filter((k) => k !== "collection" || this.goods().length >= ADST.products[0]); if (!can.length) return "";
     const v = ADST.video, f = this.kind === "video" ? this.m.cover : this.m.files[this.at], n = this.m.files.length;
     const kinds = `<div class="sv-chips" role="group" aria-label="${esc(t("adp_files"))}">${(["words", ...can] as StudioKind[]).map((k) => `<button type="button" class="${L.btn.secondary}" data-act="adp:stu_kind:${k}" aria-pressed="${k === this.kind}">${esc(t(STU_KIND[k]))}</button>`).join("")}</div>`;
@@ -84,7 +99,12 @@ export class AdStudio {
   act(w: string, v: string): boolean {
     if (w === "stu_kind") { if (!Object.hasOwn(STU_KIND, v)) return true; const old = this.kind; this.kind = v as StudioKind; if ((old === "video") !== (v === "video") && v !== "words" && this.m.files.length && Boolean(this.m.files[0]!.ms) !== (v === "video")) this.m = stuEmpty("photo"); if (v === "photo" || v === "collection") this.m.files = this.m.files.slice(0, 1); this.at = 0; this.bad = null; this.vbad = ""; this.place(this.stream); return true; }
     if (w === "stu_shape") { this.shape = this.shapes().find((x) => x === v) ?? this.shape; return true; }                          // only a shape this place has
-    if (w === "stu_at") { this.at = Number(v); return true; }
+    const f = this.kind === "video" ? this.m.cover : this.m.files[this.at];
+    if (w === "stu_marked" && f) { const k = (f.keep ??= []); if (k.length < 3) { k.push([Math.floor(f.w * 0.35), Math.floor(f.h * 0.35), Math.floor(f.w * 0.3), Math.floor(f.h * 0.3)]); this.mark = k.length - 1; } return true; }
+    if (w === "stu_unmark" && f?.keep) { f.keep.splice(Number(v), 1); this.mark = 0; return true; }
+    if (w === "stu_mark") { this.mark = Number(v); return true; }
+    if (w === "stu_auto" && f) { delete f.crop[this.shape]; return true; }
+    if (w === "stu_at") { this.mark = 0; this.at = Number(v); return true; }
     if (w === "stu_drop") { if (this.kind === "video") this.m = stuEmpty("video"); else { this.m.files.splice(this.at, 1); this.at = Math.max(0, Math.min(this.at, this.m.files.length - 1)); } return true; }
     if (w === "stu_good") { const p = this.m.products; this.m.products = p.includes(v) ? p.filter((x) => x !== v) : p.length < ADST.products[1] ? [...p, v] : p; return true; }
     if (w === "stu_quiet") { this.m.quiet = !this.m.quiet; return true; }
@@ -95,13 +115,18 @@ export class AdStudio {
     const f = this.kind === "video" ? this.m.cover : this.m.files[this.at];
     if (w === "stu_caps") this.m.captions = v.split("\n"); else if (w === "stu_alt" && f) f.alt = v; else if (w === "stu_card" && f) f.words = v;
     else if (w === "stu_adpCutA" || w === "stu_adpCutZ") { const n = Math.round(Number(v.replace(",", ".")) * 1000); if (Number.isFinite(n)) this.m.cut[w.endsWith("A") ? 0 : 1] = n; }
+    else if (f?.keep && ["stu_mx", "stu_my", "stu_mw", "stu_mh"].includes(w)) {
+      const m = f.keep[Math.min(this.mark, f.keep.length - 1)]; if (!m) return "typed"; const n = Number(v), i = ["stu_mx", "stu_my", "stu_mw", "stu_mh"].indexOf(w), of = i % 2 ? f.h : f.w; m[i as 0] = Math.floor((of * n) / 100);
+      const at = i % 2, size = at + 2; if (i < 2) m[size as 2] = Math.min(m[size as 2], of - m[at as 0]); else m[at as 0] = Math.min(m[at as 0], of - m[size as 2]);
+    }
     else if (f && (w === "stu_x" || w === "stu_y" || w === "stu_zoom")) { const c: AdCrop = [...(f.crop[this.shape] ?? [50, 50, 100])]; c[w === "stu_x" ? 0 : w === "stu_y" ? 1 : 2] = Number(v); f.crop[this.shape] = c; }
     return "typed";
   }
   /** While a slider moves only the picture is drawn again, so the finger or key never loses it. */
   moved(root: ParentNode, esc: (s: string) => string): void {
     const f = this.kind === "video" ? this.m.cover : this.m.files[this.at], o = root.querySelector(".ad-studio .ad-frame .ad-pic"); if (!f || !o) return;
-    o.outerHTML = adPictureHtml(esc, f, this.shape);
+    o.outerHTML = adPictureHtml(esc, f, this.shape, this.out); const k = root.querySelector(".ad-studio .ad-marks .ad-pic"); if (k) k.outerHTML = this.marksPic(esc, f);
+    const said = root.querySelector(".ad-studio .ad-said"); if (said && this.L) said.innerHTML = this.saidHtml(this.L, f, this.shapes().includes(this.shape) ? this.shape : this.shapes()[0]!);
   }
   private put(f: AdFile, to: string): void {
     if (to === "cover") { this.m.cover = f; return; }

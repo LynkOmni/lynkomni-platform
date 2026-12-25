@@ -19,6 +19,7 @@ import { adCredit } from "../src/adcredit.js";
 import type { AdCredit } from "../src/adcredit.js";
 import { adMix } from "../src/admix.js";
 import { afPage, afStart, afStep } from "../src/adphone.js";
+import { adMarkSeen, adPlace, adShorter } from "../src/adcut.js";
 import { AdPost, adLetterWay } from "../src/adletters.js";
 import { AdReach, adAbroad, adSplit, adTruth } from "../src/adreach.js";
 const load = (n: string): any => JSON.parse(readFileSync(new URL(`../../../contract/vectors/${n}.v1.json`, import.meta.url), "utf8"));
@@ -139,4 +140,9 @@ test("ads from a phone with buttons: every key leads to the same place in both l
     let s = afStart(), tries = 0; const ctx = { names: { new: "New ad", mine: "Your ads", stop: "Stop" }, items: [0, 1, 2, 3, 4, 5].map((n): [string, string] => [`L${n}`, `Bread ${n}`]), ads, money: (c: number) => `$${(c / 100).toFixed(2)}`, one: (i: string) => ({ spent: 310, most: 1_400, state: (i === "a1" ? "on" : "off") as "on" | "off" }), left: 2, pin: (t: string) => { if (t === "4719") return "ok" as const; return ++tries > 2 ? "locked" as const : "wrong" as const; } };
     for (const [k, next, end, action, page] of steps) { const r = afStep(s, k, ctx); assert.deepEqual([r[0], r[1], r[2]], [next, end, action]); s = r[0]; assert.deepEqual(afPage(s, ctx), page); }
   }
+});
+
+test("a photo or video cut around what must stay is the same in both languages", () => {
+  const v = load("ad-cut"); for (const [s, w, h, keep, p, seen] of v.place) { const x = adPlace(s, w, h, keep); assert.deepEqual(x, p); assert.deepEqual(keep.map((k: any) => adMarkSeen(x, k)), seen); }
+  for (const [ms, a, b, lines, must, out] of v.shorter) assert.deepEqual(adShorter(ms, a, b, lines, must), out);
 });

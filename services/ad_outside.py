@@ -4,7 +4,7 @@ joined, and otherwise from the business's own shop through order(). The log hold
 import secrets, time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_credit as CREDIT, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_meet as MEET, ad_plan as P, ad_reach as Q, ad_results as T
+from core import ad_campaign as K, ad_credit as CREDIT, ad_cut as CUT, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_meet as MEET, ad_plan as P, ad_reach as Q, ad_results as T
 from core.regions import country, enabled
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
 from services.ad_button import AdButton
@@ -282,7 +282,11 @@ class AdOutside:
         c = self.camps[i]
         g = c["of"][k]; when = {"hours": g["hours"], "who": {**g["who"], "lists": [{"ref": (l := self.lists.lists[n])["ref"], "kind": l["kind"]} for n in g["who"]["lists"]]} if g["who"].get("lists") else g["who"], "days": g["days"]}
         if K.platform_of(k) == "lynkomni": return [{"format": f, "extra": {**c["inside"], **self.button.asks(c, k), **({"countries": g["who"]["countries"]} if g["who"].get("countries") else {}), "hours": g["hours"]}} for f in c["by"][k]]
-        return [{"format": f, "words": F.words(f, c["brief"]), "files": [a.get("id") for a in c["brief"]["files"]], "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **when, **self.button.asks(c, k)} for f in c["by"][k]]
+        return [{"format": f, "words": F.words(f, c["brief"]), "files": [a.get("id") for a in c["brief"]["files"]], "cuts": [self._cut(f, a) for a in c["brief"]["files"]], "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **when, **self.button.asks(c, k)} for f in c["by"][k]]
+
+    def _cut(self, f, a):
+        """What each shape of this format shows of a file: as the business moved it, else around what it marked (core/ad_cut.py)."""
+        own = F.cuts(f, a["w"], a["h"], a.get("crop")); return {s: CUT.place(s, a["w"], a["h"], a["keep"]) if a.get("keep") and s not in (a.get("crop") or {}) else {"how": "cut", "box": b[:4], "fine": b[4]} for s, b in own.items()}
 
     # ---- one campaign under each country's own rules, and a long list of products
     def by_law(self, who, c, brief, category, link="", today=None, rules=None):

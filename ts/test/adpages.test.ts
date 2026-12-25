@@ -274,3 +274,15 @@ test("approval steps: each by its own person, the stand-in only while that one i
   c.steps = [{ role: "me", from_minor: 0, stand_in: null }, { role: "max", from_minor: 50_000, stand_in: null }]; n = ask("kim", 60_000); act(`adp:o_c_yes:${n}`); assert.equal(done, 2); act(`adp:o_c_yes:${n}`); assert.equal(done, 2);      // one person never gives two of the steps
   n = ask("me", 9_000); act(`adp:o_c_yes:${n}`); assert.equal(done, 2); const was = c.steps.length; act("adp:o_c_stepoff:0"); assert.equal(c.steps.length, was); assert.equal(c.asks.at(-1)!.name, "flow");
 });
+
+test("marks on a photo: every place fits around them by itself, a move that cuts one is said, and one press puts it right", () => {
+  const st = new AdStudio("places", () => [], true), f: any = { type: "jpeg", w: 3840, h: 2160, bytes: 9, alt: "Bread", crop: {}, src: "data:," }; st.take({ format: "photo", files: [f], cover: null, cut: [0, 0], quiet: false, captions: [], products: [] } as any); const X = L as any, g = (): any => st.m.files[0]!;
+  assert.doesNotMatch(st.html(X), /ad-marks/); st.act("stu_marked", ""); assert.deepEqual(g().keep, [[1344, 756, 1152, 648]]); st.input("stu_mx", "0"); st.input("stu_my", "20"); st.input("stu_mw", "20"); assert.deepEqual(g().keep[0], [0, 432, 768, 648]);
+  st.act("stu_marked", ""); st.input("stu_mx", "80"); st.act("stu_shape", "tall"); assert.match(st.html(X), /adp_ct_whole/); assert.match(st.html(X), /ad-ground/); assert.match(st.html(X), /adp_ct_clear/);      // marks at both edges: no tall cut holds both, so the whole photo shows
+  st.input("stu_x", "50"); assert.match(st.html(X), /adp_ct_bad/); st.act("stu_auto", ""); assert.doesNotMatch(st.html(X), /adp_ct_bad/); st.act("stu_unmark", "1"); assert.equal(g().keep.length, 1); assert.doesNotMatch(st.html(X), /adp_ct_whole/);
+  st.input("stu_mw", "100"); assert.deepEqual(g().keep[0].slice(0, 3), [0, 432, 3840]); st.input("stu_mx", "95"); assert.ok(g().keep[0][0] + g().keep[0][2] <= 3840);
+});
+test("the right kind of ad for what a business has, and a report link that ends", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_page:finder"); const few = p.html(L); act("adp:o_has:video"); assert.notEqual(p.html(L), few); assert.match(p.html(L), /adp_fam_short|adp_video/); p.input("adp:o_wish", "contacts"); act("adp:o_wished"); assert.equal(o.goal, "contacts"); assert.ok(o.form);
+  act("adp:o_back"); act("adp:o_page:known"); assert.match(p.html(L), /adp_kn_who/); act("adp:o_page:list"); act("adp:o_page:results"); act("adp:o_rp"); assert.match(p.html(L), /adp_rp_on\(/); act("adp:o_rp_off:0"); assert.doesNotMatch(p.html(L), /adp_rp_on\(/);
+});
