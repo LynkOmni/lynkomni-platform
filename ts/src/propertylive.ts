@@ -102,11 +102,11 @@ export class LiveProperty {
     const id = this.next("u"); this.units.push({ id, place: d.place, name: d.name.trim(), kind: d.kind, area: d.area ?? 0, inside: d.inside ?? null, off: [] }); return { ok: true, id };
   }
   offUse(by: string, unit: string, reason: LetUnit["off"][number]["reason"], from: string, to: string | null = null): LetRes {
-    const u = this.unit(unit); if (!this.can(by, LR.places.set)) return no("not_allowed"); if (!u) return no("unit"); if (!has(LR.places.off_reasons, reason)) return no("reason");
+    const u = this.unit(unit); if (!this.can(by, LR.places.off)) return no("not_allowed"); if (!u) return no("unit"); if (!has(LR.places.off_reasons, reason)) return no("reason");
     if (!letDayOk(from) || (to !== null && (!letDayOk(to) || to < from))) return no("days");
     if (this.holding(unit, from, to).length) return no("let"); u.off.push({ from, to, reason }); return { ok: true };
   }
-  backInUse(by: string, unit: string, day: string): LetRes { const o = this.unit(unit)?.off.find((x) => x.from <= day && (x.to === null || x.to >= day)); if (!this.can(by, LR.places.set)) return no("not_allowed"); if (!o || !letDayOk(day)) return no("in_use"); o.to = letAdd(day, -1); return { ok: true }; }
+  backInUse(by: string, unit: string, day: string): LetRes { const o = this.unit(unit)?.off.find((x) => x.from <= day && (x.to === null || x.to >= day)); if (!this.can(by, LR.places.off)) return no("not_allowed"); if (!o || !letDayOk(day)) return no("in_use"); o.to = letAdd(day, -1); return { ok: true }; }
 
   // ---- agreements ----
   /** The last day an agreement holds the unit; null when it goes on. */
@@ -246,6 +246,10 @@ export class LiveProperty {
       for (const p of [...this.pays].reverse()) { const t = Math.min(over, p.put.filter((y) => y.bill === b.id).reduce((n, y) => n + y.amount, 0)); if (t > 0) { p.put.push({ bill: b.id, amount: -t, day: this.today() }); over -= t; } }
     }
     this.settle(l.id);
+  }
+  /** Takes an amount off bills of one kind already made, the newest first: money given back after a year was worked out. */
+  takeOff(lease: string, key: string, amount: number): number {
+    let left = amount; for (const b of this.bills.filter((x) => x.lease === lease && x.key.startsWith(key)).reverse()) { const t = Math.min(left, b.amount - b.off); b.off += t; left -= t; } this.replace(this.lease(lease)!); return amount - left;
   }
   /** What is owed by how long it is late, for one agreement or for a place. */
   aged(of: { lease?: string; place?: string }, day = this.today()): { soon: number; late: number[] } {

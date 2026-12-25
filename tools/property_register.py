@@ -17,6 +17,9 @@ SAYS = {
     "rent": ("never added together", "exactly once", "rounded once", "only when the provider confirms", "never holds rent", "by someone who did not ask"),
     "deposit": ("never holds it", "never for fair wear", "did not ask for it", "without waiting for the rest"),
     "owners": ("really received", "adds up exactly", "never an owner's money", "did not prepare it", "only when the provider confirms"),
+    "space": ("stays with the landlord and is shown", "never above what was really spent", "did not prepare it", "keeps the old one", "never offered in silence"),
+    "upkeep": ("without the tenant's yes", "gets no work", "never lower danger without a reason", "Fair wear is never charged", "never runs backwards"),
+    "together": ("adding up exactly", "votes once", "Without the quorum nothing is decided", "never booked twice"),
 }
 
 
@@ -33,6 +36,9 @@ def problems(r):
         out.append("what may be asked is never what must not be asked")
     if r["rent"]["ages"] != sorted(r["rent"]["ages"]):
         out.append("the ages of what is owed go up")
+    u = r["upkeep"]
+    if not set(u["urgent"]) < set(u["kinds"]) or not u["hours"]["urgent"] < u["hours"]["soon"] < u["hours"]["normal"]:
+        out.append("urgent kinds are kinds of report, and urgent comes first")
     return out
 
 
