@@ -54,14 +54,14 @@ class Support:
         from services.billing import SUPPORT_LEVELS
         return SUPPORT_LEVELS.index(s.billing.support_level(account))
     def _load(s, agent): return s.db.execute("select count(*) from convs where owner_kind='agent' and owner=? and state not in ('resolved','closed')", (agent,)).fetchone()[0]
-    def _pick(s, dept, language, exclude=(), need=None, country=None, account=None):
+    def _pick(s, dept, language, exclude=(), need=None, country=None, account=None, issue=None):
         """Right person, first time (core/support_route.py, the same answer as the app's engine): the skill and right for the issue, then the
         country, its region, any country, then a colleague with translation. Nobody able: None, and the ticket waits in its own line."""
         need = need or {}
-        t = {"account": account or "", "desk": dept, "skill": need.get("skill", dept), "right": need.get("right"), "country": country, "region": support_route.region(country), "lang": language}
+        t = {"account": account or "", "desk": dept, "skill": need.get("skill", dept), "right": need.get("right"), "country": country, "region": support_route.region(country), "lang": language, "fresh": issue if issue and s.people.is_fresh(issue) else None}
         rows = s.db.execute("select agent,dept,languages,skills,country,rights,knows from agents where available=1").fetchall()
         on = [{"id": a, "desk": d, "langs": json.loads(lg), "skills": json.loads(sk or "null"), "country": co, "region": support_route.region(co), "rights": json.loads(ri or "null"),
-               "knows": json.loads(kn or "[]"), "load": s._load(a), "last": 0} for a, d, lg, sk, co, ri, kn in rows if d == dept and a not in exclude and not s.people.resting(a)]
+               "knows": json.loads(kn or "[]"), "refreshed": s.people.refreshed(a), "load": s._load(a), "last": 0} for a, d, lg, sk, co, ri, kn in rows if d == dept and a not in exclude and not s.people.resting(a)]
         return support_route.choose(t, [h for h in on if h["load"] < support_route.REG["assignment"]["max_open"]])[0]
     # cases and conversations (separate records)
     def open_case(s, requester, category):
@@ -88,7 +88,7 @@ class Support:
         dept = SIDE_DEPT if side == "external" and category not in OWN_DESKS else support_route.desk(topic, side, "person", product or "")   # urgent matters and complaints keep their own desks
         route = "seller_support" if side == "external" else "support"
         s.db.execute("insert into convs values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (conv, route, case_id, customer_ref, account, category, product, language, s.priority_for(account), "initiated", None, None, None, int(authenticated), _now(now), side))
-        s.db.commit(); agent = s._pick(dept, language, need=support_route.needs(topic, product or "", issue), country=country, account=account or customer_ref); s._track(conv, None, "initiated")
+        s.db.commit(); agent = s._pick(dept, language, need=support_route.needs(topic, product or "", issue), country=country, account=account or customer_ref, issue=issue); s.people.about(conv, issue); s._track(conv, None, "initiated")
         if agent: s._own(conv, "agent", agent, "assigned")
         else: s._own(conv, "queue", f"queue:{dept}", "queued")      # always a responsible agent or a monitored queue
         s._log(conv, "system", "opened", {"category": category, "side": side}); return conv
@@ -110,6 +110,7 @@ class Support:
     def take_from_queue(s, agent, conv):
         r = s._agent(agent); c = s.get(conv)
         if not r or c["owner_kind"] != "queue" or c["owner"] != f"queue:{r[1]}": raise PermissionError("not your queue")
+        if not s.people.can_take(agent, conv): raise PermissionError("this needs a skill, or a practice, this person does not have yet")
         s._own(conv, "agent", agent, "assigned"); s._log(conv, agent, "taken_from_queue")
     # agent actions: an allowlist, never credential changes
     def agent_action(s, conv, agent, action, **kw):
@@ -164,7 +165,7 @@ class Support:
             if _now(now) < req + to: continue
             s.db.execute("update transfers set status='timed_out' where id=?", (tid,)); c = s.get(conv); s._back(conv); s._log(conv, "system", "transfer_timed_out", dest)
             dept = s._agent(dest)[1] if kind == "agent" and s._agent(dest) else (dest if kind == "dept" else None)
-            alt = s._pick(dept, c["language"], exclude=(frm, dest)) if dept and not retried else None
+            alt = s._pick(dept, c["language"], exclude=(frm, dest), issue=s.people.issue_of(conv)) if dept and not retried else None
             if alt and s._agent(frm)[3]:
                 r = s.request_transfer(conv, frm, "agent", alt, "automatic retry after timeout", to, now); s.db.execute("update transfers set retried=1 where id=?", (r["transfer"],)); out.append(("retried", conv, alt))
             elif not s._agent(frm) or not s._agent(frm)[3]:

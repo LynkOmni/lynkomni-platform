@@ -10,6 +10,7 @@ import type { ChatLook } from "./chatview.js";
 import type { ChatRegister } from "./chat.js";
 import { supTeam, supportTalk } from "./supporttalk.js";
 import { sortedOptions } from "./menuorder.js";
+import { alertNoteHtml } from "./alertcard.js";
 import { noticeHtml } from "./errorbox.js";
 import { sfMine, sfOpen, sfState, sfStep } from "./supportfind.js";
 import type { SrStops } from "./supportroute.js";
@@ -47,7 +48,7 @@ function supAsk(L: SupLook, st: SupState): string {
   return `<section class="sup-card"><h2>${L.esc(L.t("sup_new"))}</h2>
     <label class="sup-field" for="supTopic"><span>${L.esc(L.t("sup_topic"))}</span><select id="supTopic" data-in="sup:topic">${all.map((x) => `<option value="${L.esc(x.value)}"${x.value === st.topic ? " selected" : ""}>${L.esc(x.label)}</option>`).join("")}</select></label>
     ${issues.length > 2 ? `<label class="sup-field" for="supIssue"><span>${L.esc(L.t("sup_issue"))}</span><select id="supIssue" data-in="sup:issue">${issues.map((x) => `<option value="${L.esc(x.value)}"${x.value === st.issue ? " selected" : ""}>${L.esc(x.label)}</option>`).join("")}</select></label>` : ""}
-    ${st.topic === "safety" ? noticeHtml(L.t, { level: "warning", text: L.t("sup_danger") }) : st.topic === "access" ? noticeHtml(L.t, { level: "info", text: L.t("sup_access") }) : ""}
+    ${st.topic === "safety" ? alertNoteHtml(L.t, { word: "take_care", text: L.t("sup_danger") }) : st.topic === "access" ? noticeHtml(L.t, { level: "info", text: L.t("sup_access") }) : ""}
     <label class="sup-field" for="supStops"><span>${L.esc(L.t("sup_stops"))}</span><select id="supStops" data-in="sup:stops">${["", ...SUPPORT_RULES.routing.stops].map((x) => `<option value="${x}"${x === st.stops ? " selected" : ""}>${L.esc(L.t(x ? `sup_st_${x}` : "sup_st_none"))}</option>`).join("")}</select></label>
     <label class="sup-field" for="supText"><span>${L.esc(L.t("sup_text"))}</span><textarea id="supText" rows="3" data-in="sup:text" data-draft="support:new" placeholder="${L.esc(L.t("sup_text_hint"))}">${L.esc(st.text)}</textarea></label>
     ${st.missing ? noticeHtml(L.t, { level: "error", text: L.t("sup_text_missing"), fix: { label: L.t("sup_text"), focus: "supText" } }) : ""}

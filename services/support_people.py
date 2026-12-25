@@ -26,7 +26,10 @@ class SupportPeople:
         create table if not exists support_mates(conv text, who text, kind text, yes int, primary key(conv, who));
         create table if not exists support_practice(id integer primary key autoincrement, agent text, skill text, conv text, text text, answer text default '', state text default 'open');
         create table if not exists support_covered(conv text, message text, agent text, at real, primary key(conv, message));
-        create table if not exists support_rests(agent text, at real, until real);""")
+        create table if not exists support_rests(agent text, at real, until real);
+        create table if not exists support_issue(conv text primary key, issue text);
+        create table if not exists support_fresh(issue text primary key, desk text, sample text);
+        create table if not exists support_refreshed(agent text, issue text, primary key(agent, issue));""")
     # what helps the person
     def set_needs(s, account, needs, yes):
         keep = [x for x in R["needs"]["list"] if x in needs]
@@ -86,9 +89,51 @@ class SupportPeople:
         r = s.db.execute("select agent,skill,state from support_practice where id=?", (sid,)).fetchone(); l, h = s.s._agent(lead), r and s.s._agent(r[0])
         if not r or not l or l[0] != "support_lead" or lead == r[0] or not h or h[1] != l[1]: raise PermissionError("a lead of this desk reads it")
         if r[2] != "sent": raise ValueError("nothing to read yet")
+        if r[1].startswith("issue:"):                                   # a new or changed problem: one good answer is enough
+            s.db.execute("update support_practice set state=? where id=?", ("good" if good else "again", sid))
+            if good: s.db.execute("insert or ignore into support_refreshed values(?,?)", (r[0], r[1][6:]))
+            s.db.commit(); return bool(good)
         s.db.execute("update support_practice set state=? where id=?", ("good" if good else "again", sid)); won = bool(good) and s.good(r[0], r[1]) >= R["practice"]["good"]
         if won: s.db.execute("update agents set skills=? where agent=?", (json.dumps(sorted(set(s._skills(r[0])) | {r[1]})), r[0]))
         s.db.commit(); return won
+    # a new or changed problem: nobody gets its tickets before one good practice answer on the sample the lead wrote
+    def about(s, conv, issue):
+        if issue: s.db.execute("insert or replace into support_issue values(?,?)", (conv, issue)); s.db.commit()
+    def issue_of(s, conv): r = s.db.execute("select issue from support_issue where conv=?", (conv,)).fetchone(); return r[0] if r else None
+    def release(s, issues):
+        """A new version added or changed these problems: whoever practised them before practises again. All of them or none."""
+        bad = [i for i in issues if i not in support_route.ISSUES]
+        if bad: raise ValueError(f"not in the list of problems: {', '.join(sorted(bad))}")
+        for i in issues:
+            s.db.execute("insert or replace into support_fresh values(?,?,null)", (i, support_route.desk(support_route.ISSUES[i]["topic"]))); s.db.execute("delete from support_refreshed where issue=?", (i,))
+            s.db.execute("update support_practice set state='again' where skill=? and state in ('open','sent')", (f"issue:{i}",))
+        s.db.commit()
+    def is_fresh(s, issue): return s.db.execute("select 1 from support_fresh where issue=?", (issue,)).fetchone() is not None
+    def refreshed(s, agent): return [r[0] for r in s.db.execute("select issue from support_refreshed where agent=?", (agent,))]
+    def fresh_for(s, agent):
+        """New or changed problems of this person's team they have not practised, and whether a sample waits."""
+        a, mine, done = s.s._agent(agent), s._skills(agent), s.refreshed(agent)
+        if not a: return []
+        return [{"issue": i, "sample": t is not None} for i, t in s.db.execute("select issue,sample from support_fresh where desk=? order by issue", (a[1],)) if i not in done and (mine is None or support_route.needs(support_route.ISSUES[i]["topic"], "", i)["skill"] in mine)]
+    def write_sample(s, lead, issue, text):
+        """The team's lead writes it; whoever explains a problem to the team knows it."""
+        l, f = s.s._agent(lead), s.db.execute("select desk from support_fresh where issue=?", (issue,)).fetchone()
+        if not l or l[0] != "support_lead" or not f or f[0] != l[1]: raise PermissionError("the lead of the problem's team writes the sample")
+        if not text.strip(): raise ValueError("write the sample first")
+        s.db.execute("update support_fresh set sample=? where issue=?", (blank(text.strip()), issue)); s.db.execute("insert or ignore into support_refreshed values(?,?)", (lead, issue)); s.db.commit()
+    def sample_fresh(s, agent, issue):
+        f = next((x for x in s.fresh_for(agent) if x["issue"] == issue), None)
+        if not f: raise ValueError("nothing to practise here")
+        if not f["sample"]: raise ValueError("the lead has not written a sample yet")
+        now = s.db.execute("select id from support_practice where agent=? and skill=? and state in ('open','sent')", (agent, f"issue:{issue}")).fetchone()
+        if now: return now[0]
+        i = s.db.execute("insert into support_practice(agent,skill,conv,text) select ?,?,'',sample from support_fresh where issue=?", (agent, f"issue:{issue}", issue)).lastrowid; s.db.commit(); return i
+    def can_take(s, agent, conv):
+        """The skill and right for the ticket, nobody they know, and its problem practised when it is new or changed."""
+        c, i = s.s.get(conv), s.issue_of(conv); d, sk, ri, kn = s.db.execute("select dept,skills,rights,knows from agents where agent=?", (agent,)).fetchone()
+        topic = c["category"] if c["category"] in R["topic_skill"] else "general"; need = support_route.needs(topic, c["product"] or "", i)
+        return support_route.can_solve({"account": c["account"] or c["customer"], "desk": c["owner"][6:], "skill": need["skill"], "right": need["right"], "fresh": i if i and s.is_fresh(i) else None},
+                                       {"id": agent, "desk": d, "skills": json.loads(sk or "null"), "rights": json.loads(ri or "null"), "knows": json.loads(kn or "[]"), "refreshed": s.refreshed(agent)})
     # a message that hurts, and a rest
     def cover(s, agent, conv, message, now=None):
         if s.s.get(conv)["owner"] != agent: raise PermissionError("only the responsible agent covers a message")

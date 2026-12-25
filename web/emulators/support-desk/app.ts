@@ -35,7 +35,7 @@ import { adDeskAct, adDeskHtml, adDeskInput, adkMineHtml, newAdkView } from "../
 import type { AdkLook } from "../../../ts/src/addeskview.js";
 
 declare const DATA: Build;
-const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "waiting_for_person", "same_person", "opened_again", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "ticket_board", "linked_tickets", "team_board", "covered", "resting", "practice", "practice_to_read", "change_tried", "new_problem", "new_problem_lead"] as const;
+const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "overdue", "waiting_for_person", "same_person", "opened_again", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "ticket_board", "linked_tickets", "team_board", "covered", "resting", "practice", "practice_to_read", "change_tried", "new_problem", "new_problem_lead", "in_danger"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "morning" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -83,10 +83,11 @@ function stage(k: Stage): void {
   const ask = (account: string, text: string, at: number, x: Partial<SuAsk> = {}): string => { const id = H.open({ account, topic: "technical", side: "internal", asks: "business", service: "lynkpos", level: "help", lang: S.lang, country: S.country, text: t(text), at, ...x }).id!; if (H.find(id)!.step === "assistant") H.person(id, at); return id; };
   const a = ask("ama", "sud_x_printer", m(9)), b = ask("kofi", "sud_x_drawer", m(9, 30), { level: "priority" });
   if (k === "same_person") ask("ama", "sud_x_same", m(9, 40));
-  ask("juma", "sud_x_printer", m(9, 50), { topic: "safety" }); H.assign(m(9, 55));
+  ask("juma", "sup_is_in_danger", m(9, 50), { topic: "safety", issue: "in_danger" }); H.assign(m(9, 55));
   if (k !== "same_person") { H.helpers[0]!.online = false; ask("grace", "sud_x_drawer", m(9, 58)); H.helpers[0]!.online = true; }
   V.open = a;
   if (k === "at_risk") { V.now = m(12, 45); V.open = b; H.raise(V.now); }                                       // priority: 240 minutes from 09:30; 195 used
+  if (k === "overdue") { V.now = m(14); V.open = b; H.raise(V.now); }                                          // and at 13:30 the promise has passed
   if (k === "waiting_for_person") { H.say("ana", a, t("sud_x_fix"), m(9, 57), true); V.now = m(15); }
   if (k === "opened_again") { H.say("ana", a, t("sud_x_fix"), m(9, 57)); H.resolve("ana", a, m(10)); H.write(a, t("sud_x_same"), m(13)); V.now = m(13, 5); }
   WR = new LiveWrongs(["ana", "lea", "sam"]); WD = newWrDesk(V.me); NEWEST = { printer: 2, drawer: 1 };
@@ -178,10 +179,10 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   stateButtons($("#stateButtons"), STAGES, (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }
-    // the board is the team lead's own: the lock asks for Lea's PIN there, and for Ana's again after it
-    const LEADS = ["team_board", "practice_to_read", "change_tried", "new_problem_lead"], lead = LEADS.includes(k), was = LEADS.includes(S.stage), swap = lead ? GATE.me()?.person !== "lea" : was && k !== "signed_in"; if (swap) GATE.lockNow();
+    // the board is the team lead's own and a safety request is the safety desk's: the lock asks for Lea's or Sam's PIN there, and for Ana's again after it
+    const LEADS = ["team_board", "practice_to_read", "change_tried", "new_problem_lead"], own = (x: string): string => (LEADS.includes(x) ? "lea" : x === "in_danger" ? "sam" : ""), who = own(k), swap = who ? GATE.me()?.person !== who : own(S.stage) !== "" && k !== "signed_in"; if (swap) GATE.lockNow();
     if (k !== "signed_in") stage(k as Stage);
-    if (swap) { GATE.open = false; GATE.who = lead ? "lea" : "ana"; }
+    if (swap) { GATE.open = false; GATE.who = who || "ana"; }
     GATE.goAfterPin(() => draw()); draw();                                            // the PIN is never skipped
   });
 }
