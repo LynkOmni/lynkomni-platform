@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Активне сесије",
   "ad_add": "Додај адресу",
@@ -298,6 +298,7 @@
   "page_answers": "Моји одговори",
   "page_assist": "Историја LynkAssist-а",
   "page_attendance": "Моји подаци (присуство)",
+  "page_bets": "Моје опкладе",
   "page_billing": "Претплате и наплата",
   "page_businesses": "Фирме и организације",
   "page_buyers": "Фирме које снабдевате",

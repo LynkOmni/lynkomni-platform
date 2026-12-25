@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Sessões ativas",
   "ad_add": "Adicionar uma morada",
@@ -298,6 +298,7 @@
   "page_answers": "As minhas respostas",
   "page_assist": "Histórico do LynkAssist",
   "page_attendance": "Os meus dados (presença)",
+  "page_bets": "As minhas apostas",
   "page_billing": "Subscrições e faturação",
   "page_businesses": "Negócios e organizações",
   "page_buyers": "Empresas que fornece",

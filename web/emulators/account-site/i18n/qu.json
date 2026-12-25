@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Llamk'aq yaykusqakuna",
   "ad_add": "Direccionta yapay",
@@ -298,6 +298,7 @@
   "page_answers": "Kutichiyniykuna",
   "page_assist": "LynkAssistpa willakuynin",
   "page_attendance": "Willakuyniykuna (kasqay)",
+  "page_bets": "Apuestaykuna",
   "page_billing": "Suscripcionkuna qullqichaykunapas",
   "page_businesses": "Negociokuna organizacionkunapas",
   "page_buyers": "Rantikusqayki kampaniakuna",

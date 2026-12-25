@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Phiên đang hoạt động",
   "ad_add": "Thêm địa chỉ",
@@ -298,6 +298,7 @@
   "page_answers": "Câu trả lời của tôi",
   "page_assist": "Lịch sử LynkAssist",
   "page_attendance": "Thông tin của tôi (chấm công)",
+  "page_bets": "Lượt cược của tôi",
   "page_billing": "Gói đăng ký và thanh toán",
   "page_businesses": "Doanh nghiệp và tổ chức",
   "page_buyers": "Công ty bạn cung cấp hàng",

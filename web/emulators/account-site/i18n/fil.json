@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Mga aktibong session",
   "ad_add": "Magdagdag ng address",
@@ -298,6 +298,7 @@
   "page_answers": "Ang mga sagot ko",
   "page_assist": "Kasaysayan ng LynkAssist",
   "page_attendance": "Ang mga detalye ko (pagdalo)",
+  "page_bets": "Mga taya ko",
   "page_billing": "Mga subscription at singil",
   "page_businesses": "Mga negosyo at organisasyon",
   "page_buyers": "Mga kumpanyang sinusuplayan mo",

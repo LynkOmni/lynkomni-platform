@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "فعال سيشن",
   "ad_add": "پتو شامل ڪريو",
@@ -298,6 +298,7 @@
   "page_answers": "منهنجا جواب",
   "page_assist": "LynkAssist جي تاريخ",
   "page_attendance": "منهنجي تفصيل (حاضري)",
+  "page_bets": "منهنجون شرطون",
   "page_billing": "سبسڪرپشن ۽ بلنگ",
   "page_businesses": "ڪاروبار ۽ ادارا",
   "page_buyers": "ڪمپنيون جن کي توهان سامان ڏيو ٿا",

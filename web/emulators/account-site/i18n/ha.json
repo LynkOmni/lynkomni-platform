@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Zaman da ke aiki",
   "ad_add": "Ƙara adireshi",
@@ -298,6 +298,7 @@
   "page_answers": "Amsoshina",
   "page_assist": "Tarihin LynkAssist",
   "page_attendance": "Bayanaina (halartar aiki)",
+  "page_bets": "Fare na",
   "page_billing": "Rajista da biyan kuɗi",
   "page_businesses": "Kasuwanci da ƙungiyoyi",
   "page_buyers": "Kamfanonin da kake kai wa kaya",

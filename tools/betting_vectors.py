@@ -61,7 +61,7 @@ def build():
 
 
 def ts_text():
-    keep = {k: B.REG[k] for k in ("request_states", "results", "check_order", "refer_steps", "payout_ways", "stake_methods", "never_stake_methods", "odds_scale", "flags", "expiry_days", "odds_formats", "kinds", "bet_types", "lines", "booking_code", "kiosk_reminder_minutes")}
+    keep = {k: B.REG[k] for k in ("request_states", "results", "check_order", "refer_steps", "payout_ways", "stake_methods", "never_stake_methods", "odds_scale", "flags", "expiry_days", "odds_formats", "kinds", "bet_types", "lines", "booking_code", "kiosk_reminder_minutes")} | {"time_out_days": B.REG["safer_betting"]["time_out_days"]}
     for k in ("lines", "booking_code"): keep[k] = {a: b for a, b in keep[k].items() if a != "note"}
     keep["flags"] = {k: v for k, v in keep["flags"].items() if k != "note"}
     keep["expiry_days"] = {k: v for k, v in keep["expiry_days"].items() if k != "note"}

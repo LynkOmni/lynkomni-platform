@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Aktivne sesije",
   "ad_add": "Dodaj adresu",
@@ -298,6 +298,7 @@
   "page_answers": "Moji odgovori",
   "page_assist": "Historija LynkAssista",
   "page_attendance": "Moji podaci (prisutnost)",
+  "page_bets": "Moje opklade",
   "page_billing": "Pretplate i naplata",
   "page_businesses": "Kompanije i organizacije",
   "page_buyers": "Firme koje opskrbljujete",

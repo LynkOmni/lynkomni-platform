@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Active sessions",
   "ad_add": "Add an address",
@@ -298,6 +298,7 @@
   "page_answers": "My answers",
   "page_assist": "LynkAssist history",
   "page_attendance": "My details (attendance)",
+  "page_bets": "My bets",
   "page_billing": "Subscriptions and billing",
   "page_businesses": "Businesses and organizations",
   "page_buyers": "Businesses you supply",

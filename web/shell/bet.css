@@ -1,0 +1,14 @@
+/* LynkBet for the customer (blueprint 86), drawn by ts/src/betself.ts */
+.bf { display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; } .bf h3, .bf p, .bf dl { margin: 0; overflow-wrap: anywhere; }
+.bf-row { display: flex; flex-wrap: wrap; gap: 8px; } .bf .bf-row > button { flex: 1 1 7rem; min-block-size: 48px; min-inline-size: 0; }
+.bf button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); color: var(--text-primary); }
+.bf-mid { display: flex; flex-direction: column; gap: 12px; text-align: center; } .bf-num { font-size: 2rem; font-weight: 700; letter-spacing: .06em; padding: 12px; border-radius: var(--radius-card); background: var(--bg-subtle); color: var(--text-primary); }
+.bf-game { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.bf-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; } .bf-odds { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: 8px; } .bf-odds > button { min-block-size: 56px; min-inline-size: 0; }
+.bf-two { display: flex; flex-direction: column; align-items: center; gap: 2px; } .bf-sum > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 8px 0; border-block-end: 1px solid var(--border-subtle); } .bf-sum dd { margin: 0; }
+.bf-note, .bf-bad { display: flex; align-items: flex-start; gap: 8px; } .bf-note { font-size: .92em; } .bf-note .ic, .bf-bad .ic { flex: none; } .bf-bad { color: var(--status-danger-text, var(--text-primary)); font-weight: 600; } .bf-small { font-size: .92em; }
+.bf-field { display: flex; flex-direction: column; gap: 4px; font-weight: 600; } .bf-field input { box-sizing: border-box; inline-size: 100%; min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; }
+.bf-tick { display: flex; align-items: center; gap: 10px; min-block-size: 44px; } .bf-tick input { inline-size: 24px; block-size: 24px; flex: none; margin: 0; }
+.bf-board { display: flex; flex-direction: column; gap: 16px; padding: 20px; block-size: 100%; box-sizing: border-box; overflow: auto; color: var(--text-primary); background: var(--bg-page, var(--bg-surface)); } .bf-board h2, .bf-board p { margin: 0; }
+.bf-cols { display: flex; flex-wrap: wrap; gap: 16px 32px; flex: 1; } .bf-cols > section { flex: 2 1 20rem; min-inline-size: 0; } .bf-cols > section + section { flex: 1 1 10rem; }
+.bf-board table { inline-size: 100%; border-collapse: collapse; } .bf-board th, .bf-board td { padding: 8px; text-align: start; border-block-end: 1px solid var(--border-subtle); overflow-wrap: anywhere; } .bf-board b { font-size: 1.25em; }

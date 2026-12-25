@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "فعال سیشن",
   "ad_add": "پتا شامل کریں",
@@ -298,6 +298,7 @@
   "page_answers": "میرے جوابات",
   "page_assist": "LynkAssist کی تاریخ",
   "page_attendance": "میری تفصیلات (حاضری)",
+  "page_bets": "میری شرطیں",
   "page_billing": "سبسکرپشن اور بلنگ",
   "page_businesses": "کاروبار اور تنظیمیں",
   "page_buyers": "کمپنیاں جنہیں آپ سامان دیتے ہیں",

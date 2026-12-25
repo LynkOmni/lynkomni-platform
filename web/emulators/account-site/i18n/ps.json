@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "فعال ناستې",
   "ad_add": "پته ورزیاته کړئ",
@@ -298,6 +298,7 @@
   "page_answers": "زما ځوابونه",
   "page_assist": "د LynkAssist تاریخچه",
   "page_attendance": "زما معلومات (حاضري)",
+  "page_bets": "زما شرطونه",
   "page_billing": "ګډونونه او بلونه",
   "page_businesses": "سوداګرۍ او سازمانونه",
   "page_buyers": "هغه شرکتونه چې تاسو ورته توکي ورکوئ",

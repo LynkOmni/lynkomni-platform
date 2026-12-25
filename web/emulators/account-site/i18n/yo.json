@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Àwọn ìgbà tó ń ṣiṣẹ́",
   "ad_add": "Fi àdírẹ́sì kún un",
@@ -298,6 +298,7 @@
   "page_answers": "Àwọn ìdáhùn mi",
   "page_assist": "Ìtàn LynkAssist",
   "page_attendance": "Àwọn àlàyé mi (wíwá síbi iṣẹ́)",
+  "page_bets": "Àwọn tẹ́tẹ́ mi",
   "page_billing": "Ìforúkọsílẹ̀ àti ìsanwó",
   "page_businesses": "Iṣẹ́ òwò àti àjọ",
   "page_buyers": "Àwọn ilé-iṣẹ́ tí ẹ ń pèsè ọjà fún",

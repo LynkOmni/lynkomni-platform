@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "활성 세션",
   "ad_add": "주소 추가",
@@ -298,6 +298,7 @@
   "page_answers": "내 답변",
   "page_assist": "LynkAssist 기록",
   "page_attendance": "내 정보(출석)",
+  "page_bets": "내 베팅",
   "page_billing": "구독 및 결제",
   "page_businesses": "비즈니스 및 조직",
   "page_buyers": "납품하는 회사",

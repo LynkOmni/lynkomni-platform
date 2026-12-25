@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Aktív munkamenetek",
   "ad_add": "Cím hozzáadása",
@@ -298,6 +298,7 @@
   "page_answers": "Válaszaim",
   "page_assist": "LynkAssist-előzmények",
   "page_attendance": "Adataim (jelenlét)",
+  "page_bets": "Fogadásaim",
   "page_billing": "Előfizetések és számlázás",
   "page_businesses": "Vállalkozások és szervezetek",
   "page_buyers": "Cégek, amelyeknek szállít",

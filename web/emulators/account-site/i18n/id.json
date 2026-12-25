@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Sesi aktif",
   "ad_add": "Tambahkan alamat",
@@ -298,6 +298,7 @@
   "page_answers": "Jawaban saya",
   "page_assist": "Riwayat LynkAssist",
   "page_attendance": "Data saya (kehadiran)",
+  "page_bets": "Taruhan saya",
   "page_billing": "Langganan dan penagihan",
   "page_businesses": "Bisnis dan organisasi",
   "page_buyers": "Perusahaan yang Anda pasok",

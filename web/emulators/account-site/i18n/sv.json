@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Aktiva sessioner",
   "ad_add": "Lägg till en adress",
@@ -298,6 +298,7 @@
   "page_answers": "Mina svar",
   "page_assist": "Historik för LynkAssist",
   "page_attendance": "Mina uppgifter (närvaro)",
+  "page_bets": "Mina spel",
   "page_billing": "Abonnemang och fakturering",
   "page_businesses": "Företag och organisationer",
   "page_buyers": "Företag du levererar till",

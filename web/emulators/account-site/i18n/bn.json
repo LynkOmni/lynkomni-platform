@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "সক্রিয় সেশন",
   "ad_add": "ঠিকানা যোগ করুন",
@@ -298,6 +298,7 @@
   "page_answers": "আমার উত্তর",
   "page_assist": "LynkAssist-এর ইতিহাস",
   "page_attendance": "আমার তথ্য (উপস্থিতি)",
+  "page_bets": "আমার বাজি",
   "page_billing": "সাবস্ক্রিপশন ও বিল",
   "page_businesses": "ব্যবসা ও প্রতিষ্ঠান",
   "page_buyers": "যে কোম্পানিগুলোকে আপনি পণ্য দেন",

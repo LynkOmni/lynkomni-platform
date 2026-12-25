@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "有効なセッション",
   "ad_add": "住所を追加",
@@ -298,6 +298,7 @@
   "page_answers": "自分の回答",
   "page_assist": "LynkAssistの履歴",
   "page_attendance": "自分の情報（勤怠）",
+  "page_bets": "自分のベット",
   "page_billing": "サブスクリプションと請求",
   "page_businesses": "ビジネスと組織",
   "page_buyers": "納品先の会社",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Активные сеансы",
   "ad_add": "Добавить адрес",
@@ -298,6 +298,7 @@
   "page_answers": "Мои ответы",
   "page_assist": "История LynkAssist",
   "page_attendance": "Мои данные (посещаемость)",
+  "page_bets": "Мои ставки",
   "page_billing": "Подписки и оплата",
   "page_businesses": "Бизнесы и организации",
   "page_buyers": "Компании, которым вы поставляете",

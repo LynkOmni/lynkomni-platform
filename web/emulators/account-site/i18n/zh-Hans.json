@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "活动会话",
   "ad_add": "添加地址",
@@ -298,6 +298,7 @@
   "page_answers": "我的回答",
   "page_assist": "LynkAssist 记录",
   "page_attendance": "我的信息（考勤）",
+  "page_bets": "我的投注",
   "page_billing": "订阅与账单",
   "page_businesses": "企业与组织",
   "page_buyers": "您供货的公司",

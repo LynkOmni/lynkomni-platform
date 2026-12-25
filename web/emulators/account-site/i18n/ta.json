@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "செயலில் உள்ள அமர்வுகள்",
   "ad_add": "முகவரியைச் சேர்",
@@ -298,6 +298,7 @@
   "page_answers": "என் பதில்கள்",
   "page_assist": "LynkAssist வரலாறு",
   "page_attendance": "என் விவரங்கள் (வருகை)",
+  "page_bets": "என் பந்தயங்கள்",
   "page_billing": "சந்தாக்களும் கட்டணமும்",
   "page_businesses": "வணிகங்களும் அமைப்புகளும்",
   "page_buyers": "நீங்கள் பொருள் வழங்கும் நிறுவனங்கள்",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Actieve sessies",
   "ad_add": "Een adres toevoegen",
@@ -298,6 +298,7 @@
   "page_answers": "Mijn antwoorden",
   "page_assist": "LynkAssist-geschiedenis",
   "page_attendance": "Mijn gegevens (aanwezigheid)",
+  "page_bets": "Mijn weddenschappen",
   "page_billing": "Abonnementen en facturering",
   "page_businesses": "Bedrijven en organisaties",
   "page_buyers": "Bedrijven die u belevert",

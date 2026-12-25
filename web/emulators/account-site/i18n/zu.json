@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
+ "source_sha256": "978c113c06ecda9b3bd915be1e9eace88aae3b95a8f52cbd62d50675dfe20133",
  "texts": {
   "active_sessions": "Izikhathi ezisebenzayo",
   "ad_add": "Engeza ikheli",
@@ -298,6 +298,7 @@
   "page_answers": "Izimpendulo zami",
   "page_assist": "Umlando we-LynkAssist",
   "page_attendance": "Imininingwane yami (ukuba khona)",
+  "page_bets": "Ukubheja kwami",
   "page_billing": "Okubhaliselwe nokukhokha",
   "page_businesses": "Amabhizinisi nezinhlangano",
   "page_buyers": "Izinkampani ozihlinzekayo",
