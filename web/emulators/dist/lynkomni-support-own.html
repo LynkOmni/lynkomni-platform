@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NIXx04bWAWxbtFOaRzYGaLbB4h6Qrvr9+YMFeu9CIdo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-X+bR45qpxSRo/lTaSM80CAsCPvRx41YD2SUhj1VGZjE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business Help Desk</title>
 <meta name="description" content="Interactive emulator of a business's own help desk: its name and colours, its plan, and the page its customers see.">
@@ -1503,6 +1503,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .sow-rows { margin: 0; display: flex; flex-direction: column; } .sow-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; } .sow-row + .sow-row { border-block-start: 1px solid var(--border-subtle); } .sow-row dt { flex: 1 1 50%; overflow-wrap: anywhere; min-width: 0; } .sow-row dd { margin: 0; font-weight: 600; text-align: end; overflow-wrap: anywhere; min-width: 0; }
 .sup-btns button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
 .sup-field input:disabled { background: var(--bg-subtle); }
+
+.sup-field .sow-long { min-height: 64px; } .sup-field textarea:disabled { background: var(--bg-subtle); }
 /* script cover */
 :is([lang|="ar"], [lang|="fa"], [lang|="ur"], [lang|="ps"], [lang|="ckb"], [lang|="sd"], [lang|="ug"], [lang|="hi"], [lang|="bn"], [lang|="ta"], [lang|="th"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-transform: none !important; }
 :is([lang|="zh-Hans"], [lang|="zh-Hant"], [lang|="ja"], [lang|="ko"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-spacing-trim: space-all; }
@@ -10026,7 +10028,10 @@ const sowPlace = { name_empty: "sowName", name_taken: "sowName", colour: "sowCod
 const sowLabel = { sowName: "sow_name", sowCode: "sow_code", sowAssist: "sow_assist", sowPowered: "sow_powered", sowAddress: "sow_addr", sowWelcome: "sow_welcome", sowFooter: "sow_footer" };
 const sowFrom = (L, st, feature) => (spHas(st.tier, feature) ? "" : `<span class="sow-from">${L.esc(L.t("sow_from", { plan: L.t(`pv_${SUPPORT_PLANS.features[feature]}`) }))}</span>`);
 function sowBox(L, id, box, label, value, hint, o = {}) {
-    return `<label class="sup-field" for="${id}"><span>${L.esc(L.t(label))} ${o.from ?? ""}</span><input id="${id}" data-in="sow:${box}" value="${L.esc(value)}" placeholder="${L.esc(hint)}" autocomplete="off"${o.ltr ? ' dir="ltr"' : ""}${o.off ? ` disabled data-why="${L.esc(L.t("sow_e_plan"))}"` : ""}></label>`;
+    const off = o.off ? ` disabled data-why="${L.esc(L.t("sow_e_plan"))}"` : "", box2 = o.long ? `<textarea class="sow-long" id="${id}" rows="2" data-in="sow:${box}" data-draft="support:own" placeholder="${L.esc(hint)}"${off}>${L.esc(value)}</textarea>` : "";
+    if (box2)
+        return `<label class="sup-field" for="${id}"><span>${L.esc(L.t(label))} ${o.from ?? ""}</span>${box2}</label>`;
+    return `<label class="sup-field" for="${id}"><span>${L.esc(L.t(label))} ${o.from ?? ""}</span><input id="${id}" data-in="sow:${box}" value="${L.esc(value)}" placeholder="${L.esc(hint)}" autocomplete="off"${o.ltr ? ' dir="ltr"' : ""}${off}></label>`;
 }
 function sowPreviewHtml(L, look, p, mode, business) {
     const g = spPage([look], look.brand, L.lang, business), m = p?.[mode], vars = m ? `--sow-fill:${m.fill};--sow-on:${m.on_fill};` : "";
@@ -10042,8 +10047,8 @@ function sowLookHtml(L, st) {
     ${sowBox(L, "sowName", "name", "sow_name", n.name, "Kivu Fresh Market")}
     <fieldset class="sow-set"><legend>${L.esc(L.t("sow_colour"))}</legend><div class="sow-colours">${SUPPORT_PLANS.look.ready_colours.map((c, i) => `<button type="button" class="sow-dot" style="background:${c}" data-act="sow:colour:${c}" aria-pressed="${n.colour.toUpperCase() === c}" aria-label="${L.esc(L.t("sow_colour"))} ${L.esc(L.num(i + 1))}"></button>`).join("")}</div></fieldset>
     ${sowBox(L, "sowCode", "code", "sow_code", n.colour, "#0F766E", { off: !code, from: sowFrom(L, st, "any_colour"), ltr: true })}${r.moved ? noticeHtml(L.t, { level: "info", text: L.t("sow_moved") }) : ""}
-    ${sowBox(L, "sowWelcome", "welcome", "sow_welcome", W, L.t("sow_welcome_hint"))}
-    ${sowBox(L, "sowFooter", "footer", "sow_footer", n.footer[0] ?? "", L.t("sow_footer_hint"), { off: max === 0, from: max === 0 ? `<span class="sow-from">${L.esc(L.t("sow_from", { plan: L.t("pv_plus") }))}</span>` : "" })}
+    ${sowBox(L, "sowWelcome", "welcome", "sow_welcome", W, L.t("sow_welcome_hint"), { long: true })}
+    ${sowBox(L, "sowFooter", "footer", "sow_footer", n.footer[0] ?? "", L.t("sow_footer_hint"), { long: true, off: max === 0, from: max === 0 ? `<span class="sow-from">${L.esc(L.t("sow_from", { plan: L.t("pv_plus") }))}</span>` : "" })}
     ${sowBox(L, "sowAssist", "assist", "sow_assist", n.assistant, "Kivu Guide", { off: !spHas(st.tier, "assistant_name"), from: sowFrom(L, st, "assistant_name") })}
     ${sowBox(L, "sowAddress", "address", "sow_addr", n.address, "help.example.com", { off: !spHas(st.tier, "own_address"), from: sowFrom(L, st, "own_address"), ltr: true })}
     <label class="sow-tick" for="sowPowered"><input type="checkbox" id="sowPowered" data-in="sow:powered"${n.powered ? " checked" : ""}${spHas(st.tier, "remove_powered_by") ? "" : ` disabled data-why="${L.esc(L.t("sow_e_plan"))}"`}><span>${L.esc(L.t("sow_powered"))} ${sowFrom(L, st, "remove_powered_by")}</span></label>

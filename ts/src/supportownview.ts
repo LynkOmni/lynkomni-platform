@@ -25,8 +25,10 @@ const sowBad: Readonly<Record<SpBad, string>> = { name_empty: "sow_e_name", name
 const sowPlace: Readonly<Record<SpBad, string>> = { name_empty: "sowName", name_taken: "sowName", colour: "sowCode", colour_plan: "sowCode", assistant_plan: "sowAssist", powered_plan: "sowPowered", address_plan: "sowAddress", welcome_empty: "sowWelcome", footer_plan: "sowFooter" };
 const sowLabel: Readonly<Record<string, string>> = { sowName: "sow_name", sowCode: "sow_code", sowAssist: "sow_assist", sowPowered: "sow_powered", sowAddress: "sow_addr", sowWelcome: "sow_welcome", sowFooter: "sow_footer" };
 const sowFrom = (L: SowView, st: SowState, feature: string): string => (spHas(st.tier, feature) ? "" : `<span class="sow-from">${L.esc(L.t("sow_from", { plan: L.t(`pv_${(SUPPORT_PLANS.features as Readonly<Record<string, SpTier>>)[feature]!}`) }))}</span>`);
-function sowBox(L: SowView, id: string, box: string, label: string, value: string, hint: string, o: { off?: boolean; from?: string; ltr?: boolean } = {}): string {
-  return `<label class="sup-field" for="${id}"><span>${L.esc(L.t(label))} ${o.from ?? ""}</span><input id="${id}" data-in="sow:${box}" value="${L.esc(value)}" placeholder="${L.esc(hint)}" autocomplete="off"${o.ltr ? ' dir="ltr"' : ""}${o.off ? ` disabled data-why="${L.esc(L.t("sow_e_plan"))}"` : ""}></label>`;
+function sowBox(L: SowView, id: string, box: string, label: string, value: string, hint: string, o: { off?: boolean; from?: string; ltr?: boolean; long?: boolean } = {}): string {
+  const off = o.off ? ` disabled data-why="${L.esc(L.t("sow_e_plan"))}"` : "", box2 = o.long ? `<textarea class="sow-long" id="${id}" rows="2" data-in="sow:${box}" data-draft="support:own" placeholder="${L.esc(hint)}"${off}>${L.esc(value)}</textarea>` : "";
+  if (box2) return `<label class="sup-field" for="${id}"><span>${L.esc(L.t(label))} ${o.from ?? ""}</span>${box2}</label>`;
+  return `<label class="sup-field" for="${id}"><span>${L.esc(L.t(label))} ${o.from ?? ""}</span><input id="${id}" data-in="sow:${box}" value="${L.esc(value)}" placeholder="${L.esc(hint)}" autocomplete="off"${o.ltr ? ' dir="ltr"' : ""}${off}></label>`;
 }
 /** What the customer sees first: the business's name, its colours made readable, its words; and what nobody can switch off. */
 export function sowPreviewHtml(L: SowView, look: SpLook, p: Palette | null, mode: Mode, business: string): string {
@@ -43,8 +45,8 @@ function sowLookHtml(L: SowView, st: SowState): string {
     ${sowBox(L, "sowName", "name", "sow_name", n.name, "Kivu Fresh Market")}
     <fieldset class="sow-set"><legend>${L.esc(L.t("sow_colour"))}</legend><div class="sow-colours">${SUPPORT_PLANS.look.ready_colours.map((c, i) => `<button type="button" class="sow-dot" style="background:${c}" data-act="sow:colour:${c}" aria-pressed="${n.colour.toUpperCase() === c}" aria-label="${L.esc(L.t("sow_colour"))} ${L.esc(L.num(i + 1))}"></button>`).join("")}</div></fieldset>
     ${sowBox(L, "sowCode", "code", "sow_code", n.colour, "#0F766E", { off: !code, from: sowFrom(L, st, "any_colour"), ltr: true })}${r.moved ? noticeHtml(L.t, { level: "info", text: L.t("sow_moved") }) : ""}
-    ${sowBox(L, "sowWelcome", "welcome", "sow_welcome", W, L.t("sow_welcome_hint"))}
-    ${sowBox(L, "sowFooter", "footer", "sow_footer", n.footer[0] ?? "", L.t("sow_footer_hint"), { off: max === 0, from: max === 0 ? `<span class="sow-from">${L.esc(L.t("sow_from", { plan: L.t("pv_plus") }))}</span>` : "" })}
+    ${sowBox(L, "sowWelcome", "welcome", "sow_welcome", W, L.t("sow_welcome_hint"), { long: true })}
+    ${sowBox(L, "sowFooter", "footer", "sow_footer", n.footer[0] ?? "", L.t("sow_footer_hint"), { long: true, off: max === 0, from: max === 0 ? `<span class="sow-from">${L.esc(L.t("sow_from", { plan: L.t("pv_plus") }))}</span>` : "" })}
     ${sowBox(L, "sowAssist", "assist", "sow_assist", n.assistant, "Kivu Guide", { off: !spHas(st.tier, "assistant_name"), from: sowFrom(L, st, "assistant_name") })}
     ${sowBox(L, "sowAddress", "address", "sow_addr", n.address, "help.example.com", { off: !spHas(st.tier, "own_address"), from: sowFrom(L, st, "own_address"), ltr: true })}
     <label class="sow-tick" for="sowPowered"><input type="checkbox" id="sowPowered" data-in="sow:powered"${n.powered ? " checked" : ""}${spHas(st.tier, "remove_powered_by") ? "" : ` disabled data-why="${L.esc(L.t("sow_e_plan"))}"`}><span>${L.esc(L.t("sow_powered"))} ${sowFrom(L, st, "remove_powered_by")}</span></label>
