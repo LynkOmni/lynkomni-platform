@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "Magtanong ngayon",
   "pm_card_next": "Susunod na magtatanong ang telepono o browser mo. Mababago mo ito anumang oras sa Mga Pahintulot.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "Tagal ng isang sign-in",
   "pm_wa_min": "{n} min",
   "pm_wa_no_limit": "Walang limitasyon",
+  "pm_wa_none": "Wala pa.",
   "pm_wa_owner": "Ang may-ari lang ang nagbabago ng pahinang ito.",
   "pm_wa_rules": "Mga patakaran para sa lahat ng app sa trabaho",
   "pm_wa_save": "I-save ang mga patakaran",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "Fråga nu",
   "pm_card_next": "Din telefon eller webbläsare frågar dig sedan. Du kan ändra det när som helst under Behörigheter.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "En inloggning varar",
   "pm_wa_min": "{n} min",
   "pm_wa_no_limit": "Ingen gräns",
+  "pm_wa_none": "Inget än.",
   "pm_wa_owner": "Bara ägaren ändrar den här sidan.",
   "pm_wa_rules": "Regler för alla jobbappar",
   "pm_wa_save": "Spara reglerna",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "Hỏi ngay",
   "pm_card_next": "Tiếp theo điện thoại hoặc trình duyệt sẽ hỏi. Bạn có thể đổi lúc nào cũng được trong mục Quyền.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "Một lần đăng nhập kéo dài",
   "pm_wa_min": "{n} phút",
   "pm_wa_no_limit": "Không giới hạn",
+  "pm_wa_none": "Chưa có gì.",
   "pm_wa_owner": "Chỉ chủ sở hữu thay đổi trang này.",
   "pm_wa_rules": "Quy tắc cho mọi ứng dụng công việc",
   "pm_wa_save": "Lưu quy tắc",
