@@ -79,7 +79,8 @@ const deskTabs = (): { id: SowTab; label: string }[] => ownDeskTabs(O).map((id) 
 let P: OwpState | null = null;
 const plook = (): OwpLook => ({ ...sview(), ...olook() });
 function helpPage(): OwpState { if (!P || P.D !== O.D || P.looks !== V.looks) { P = newOwpState(O.D, V.looks, O.now); P.me = { id: "jean", name: "Jean" }; } if (!V.looks.now.has(P.brand)) P.brand = "main"; Object.assign(P, { now: O.now, mode: V.mode, online: S.online, hours: V.hours, ask: V.ask }); return P; }
-const pageAddress = (brand = P?.brand ?? "main"): string => `shop.lynkomni.com/kivufreshmarket/help${brand === "main" ? "" : `/${brand}`}`;
+const pagePath = (brand = P?.brand ?? "main"): string => `/kivufreshmarket/help${brand === "main" ? "" : `/${brand}`}`;
+const pageAddress = (): string => `shop.lynkomni.com${pagePath()}`;
 function pageTab(): string {
   const p = helpPage(), way = (act: string, label: string, on: boolean): string => `<button type="button" class="ohv-day" data-act="${act}" aria-pressed="${on}" dir="auto">${esc(label)}</button>`, brands = [...V.looks.now.values()];
   return `<section class="sup-card"><p><strong>${esc(t("owp_as"))}</strong></p><div class="ohv-days ohr-wide" role="group" aria-label="${esc(t("owp_as"))}">${way("pg:me:1", "Jean", p.me !== null)}${way("pg:me:0", t("owp_visitor"), p.me === null)}</div>${brands.length > 1 ? `<div class="ohv-days ohr-wide" role="group" aria-label="${esc(t("ohv_brand"))}">${brands.map((b) => way(`pg:brand:${b.look.brand}`, b.look.name, b.look.brand === p.brand)).join("")}</div>` : ""}<div class="ohv-days ohr-wide" role="group">${way("sow:mode:light", t("sow_light"), V.mode === "light")}${way("sow:mode:dark", t("sow_dark"), V.mode === "dark")}</div></section>${ownPageHtml(plook(), p)}`;
@@ -88,7 +89,7 @@ function pageTab(): string {
 /** What the page's parts are drawn with. */
 const sview = (): SowView => { const num = new Intl.NumberFormat(C.locale()); return { t, esc, lang: W.htmlLang(), num: (n) => num.format(n), rtl: W.dir() === "rtl", day: (x) => fmt(Date.parse(`${x}T00:00:00Z`) / 60_000, { day: "numeric", month: "long", year: "numeric" }) }; };
 function page(): string {
-  const cal = O.D.hours[0]!.cal; V.clock = O.now; V.warn = O.D.strict.warn; V.looks.tick(O.now); V.hours = `${fmt(DAY + cal.open, { hour: "numeric", minute: "2-digit" })} – ${fmt(DAY + cal.close, { hour: "numeric", minute: "2-digit" })}`; V.page = `https://${pageAddress(V.now.brand)}`;
+  const cal = O.D.hours[0]!.cal; V.clock = O.now; V.warn = O.D.strict.warn; V.looks.tick(O.now); V.hours = `${fmt(DAY + cal.open, { hour: "numeric", minute: "2-digit" })} – ${fmt(DAY + cal.close, { hour: "numeric", minute: "2-digit" })}`; V.page = `https://shop.lynkomni.com${pagePath(V.now.brand)}`;
   V.online = S.online; O.online = S.online; O.brands = [...V.looks.now.values()].map((w) => ({ id: w.look.brand, name: w.look.name })); const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">${V.tab === "page" ? pageAddress() : "app.lynkomni.com/support-desk"}</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("sow_heading"))}</h1>
