@@ -25,7 +25,7 @@ export interface SuHelper { id: string; desk: SuDeskId; langs: string[]; lead: b
   /** The most open conversations their lead gave them; the register's limit when absent. */ limit?: number;
   /** In training: answers go out only while their lead is in the conversation. */ learner?: boolean;
   /** What they can solve, wherever they sit; absent: the issues of their own desk. */ skills?: string[]; /** Rights they hold; absent: those of their desk. */ rights?: string[];
-  /** The country they work from. */ country?: string; /** Accounts of people they know: never given to them. */ knows?: string[]; /** New or changed issues they practised since the last version. */ refreshed?: string[]; /** The end of today's shift. */ ends?: number; /** Since when their connection is gone. */ lost?: number }
+  /** The country they work from. */ country?: string; /** Accounts of people they know: never given to them. */ knows?: string[]; /** New or changed issues they practised since the last version. */ refreshed?: string[]; /** The end of today's shift. */ ends?: number; /** Since when their connection is gone. */ lost?: number; /** Resting after a hard ticket until then: nobody new is given to them. */ rests?: number }
 /** A team named by its problem: the system works out where it belongs. */
 export interface SuTurn { topic: SuTopic; service?: string; issue?: string }
 export type SuPassReason = (typeof SR.desk_team.pass_reasons)[number];
@@ -37,7 +37,12 @@ export interface SuBoard { waiting: number; longest: number; atRisk: string[]; m
 export interface SuAsk { account: string; topic: SuTopic; side: "internal" | "external"; asks: SuAsks; service: string; level: SuLevel; lang: string; country: string; text: string; at: number;
   /** A known issue of the register. */ issue?: string; /** How much it stops the person. */ stops?: SrStops; /** Helpers a complaint is about: it is closed to them. */ about?: string[];
   /** It can only be solved from this moment on (a partner or a shop that opens then): it is given then, and the promise counts from then. */ ready?: number }
-export interface SuMessage { from: "person" | "assist" | "helper" | "note" | "system"; who: string; text: string; at: number; origin: string }
+export interface SuMessage { from: "person" | "assist" | "helper" | "note" | "system"; who: string; text: string; at: number; origin: string; /** Covered at the desk because it hurts: still there, opened only on purpose. */ covered?: boolean }
+export type SuNeed = (typeof SR.routing.needs.list)[number];
+/** A colleague, or someone who helps for the person: sees the ticket and writes in it after their own yes. */
+export interface SuMate { who: string; as: "colleague" | "for_me"; yes: boolean; at: number }
+/** A sample ticket a helper answers to earn a skill, and what the lead said about it. */
+export interface SuPractice { id: string; who: string; skill: string; case: string; text: string; answer: string; state: "open" | "sent" | "good" | "again" }
 export interface SuCase extends SuAsk {
   id: string; /** The number people see (LOCASE-); the id is the engine's own key. */ ref: string; desk: SuDeskId; fast: boolean;
   /** Since when the helper has the ticket open and is in the conversation; before that they are still reading. */ on: number | null; step: SuStep; helper: string | null; messages: SuMessage[]; tried: string[];
@@ -51,7 +56,7 @@ export interface SuCase extends SuAsk {
   kept: boolean;                         // the lead has it to the end
   linked: string[]; voice: string | null; task: { until: number } | null;      // other tickets of the same matter; whose helper speaks for this one; work asked of another team
   experts: { who: string; until: number }[]; words: { by: string; until: number; kept: number | null }[];       // who was asked to look, and the helpers' own promises
-  money: (typeof SR.routing.money.states)[number] | null; reminded: number; /** The short plan both sides see. */ plan: { text: string; done: number | null }[]; review: { by: string; good: boolean; why: string; at: number } | null;
+  money: (typeof SR.routing.money.states)[number] | null; reminded: number; /** The short plan both sides see. */ plan: { text: string; done: number | null }[]; /** Who else may see this ticket and write in it. */ mates: SuMate[]; review: { by: string; good: boolean; why: string; at: number } | null;
   audit: { who: string; what: string; at: number; why: string }[];
 }
 export interface SuClock { target: number; elapsed: number; state: "running" | "at_risk" | "missed" | "met" | "paused"; due: number | null }
@@ -161,7 +166,7 @@ export class LiveSupport {
     if (x.issue && !this.known(x.issue)) return { ok: false, why: "issue" };
     const id = `case${++this.n}`, fast = suFast(x.topic);
     const c: SuCase = { ...x, text: x.text.trim(), id, ref: this.ref(), on: null, desk: suDesk(x), fast, step: "assistant", helper: null, messages: [{ from: "person", who: x.account, text: x.text.trim(), at: x.at, origin: id }],
-      tried: [], asked: null, answered: null, pauses: [], resolved: null, written: false, promise: null, into: null, after: null, incident: null, raised: false, pass: null, lines: [], with: [], found: null, kept: false, linked: [], voice: null, task: null, experts: [], words: [], money: null, reminded: 0, plan: [], review: null, audit: [] };
+      tried: [], asked: null, answered: null, pauses: [], resolved: null, written: false, promise: null, into: null, after: null, incident: null, raised: false, pass: null, lines: [], with: [], found: null, kept: false, linked: [], voice: null, task: null, experts: [], words: [], money: null, reminded: 0, plan: [], mates: [], review: null, audit: [] };
     this.cases.push(c); this.log(c, x.account, "opened", x.at);
     if (fast) this.person(id, x.at);
     return { ok: true, id };
@@ -190,7 +195,7 @@ export class LiveSupport {
     const c = this.find(id); if (!c || c.fast || c.helper !== null || (c.step !== "assistant" && c.step !== "waiting")) return false;
     const topic = x.topic && !suFast(x.topic) ? x.topic : c.topic, level = x.level && SR.levels.indexOf(x.level) > SR.levels.indexOf(c.level) ? x.level : c.level;
     if (topic === c.topic && level === c.level) return false;
-    c.topic = topic; c.level = level; c.desk = suDesk(c);
+    c.topic = topic; c.level = level; c.desk = suDesk(c); if (!this.mayShare(c)) c.mates = [];
     if (c.asked !== null) c.promise = Math.min(c.promise!, bizAdd(this.cal(c), c.asked, suTargets(level, false).reply));
     this.log(c, "system", "sorted", at, `${topic} ${level}`); return true;
   }
@@ -235,7 +240,7 @@ export class LiveSupport {
       const line = this.line(d.id, at); if (line.length === 0) continue;
       for (const c of line) {
         if (!this.openNow(c, at) || (c.ready !== undefined && at < c.ready)) continue;
-        const free = (h: SuHelper): boolean => h.online && h.lost === undefined && room(h) > 0 && (c.fast || c.stops === "question" || h.ends === undefined || h.ends - at > SR.routing.shift_end_minutes);
+        const free = (h: SuHelper): boolean => h.online && h.lost === undefined && (h.rests === undefined || at >= h.rests) && room(h) > 0 && (c.fast || c.stops === "question" || h.ends === undefined || h.ends - at > SR.routing.shift_end_minutes);
         const t: SrTicket = { ...this.ticket(c), before: c.helper ?? last.get(c.account) };
         const as = (h: SuHelper): SrHelper => ({ id: h.id, desk: h.desk, langs: h.langs, load: load.get(h.id) ?? 0, last: h.last, ...(t.hard ? { hard: this.hardLately(h.id, at) } : {}), ...(h.country ? { country: h.country, region: srRegion(h.country) } : {}), ...(h.skills ? { skills: h.skills } : {}), ...(h.rights ? { rights: h.rights } : {}), ...(h.knows ? { knows: h.knows } : {}), ...(h.refreshed ? { refreshed: h.refreshed } : {}), ...(this.fair(h, today) ? { wins_bp: this.winsBp(h.id, t.skill) } : {}) });
         let got = srChoose(t, this.helpers.filter((h) => h.desk === d.id && free(h)).map(as));
@@ -298,16 +303,18 @@ export class LiveSupport {
   note(who: string, id: string, text: string, at: number): SuRes { const c = this.find(id); if (!c) return { ok: false, why: "unknown" }; if (!this.atDesk(who, c)) return { ok: false, why: "desk" }; c.messages.push({ from: "note", who, text, at, origin: id }); return { ok: true, id }; }
   private resume(c: SuCase, at: number): void { const p = c.pauses[c.pauses.length - 1]; if (p && p.to === null) p.to = at; }
   /** The person writes again: resumes, reopens within the window with the same helper when free, or opens a new linked case after it. */
-  write(id: string, text: string, at: number): SuRes {
+  write(id: string, text: string, at: number, by = ""): SuRes {
     let c = this.find(id); if (!c) return { ok: false, why: "unknown" };
+    const mate = by !== "" && by !== c.account; if (mate && !this.isMate(c, by)) return { ok: false, why: "not_yours" };
     if (text.trim() === "") return { ok: false, why: "empty" };
     while (c.step === "joined") c = this.find(c.into!)!;
     if (c.step === "closed" || (c.step === "resolved" && at > c.resolved! + SR.reopen.minutes)) {
+      if (mate) return { ok: false, why: "closed" };                                              // only the person opens a new one
       const { account, topic, side, asks, service, level, lang, country } = c, r = this.open({ account, topic, side, asks, service, level, lang, country, text, at });
       if (r.ok) { const next = this.find(r.id!)!; next.after = c.id; if (next.step === "assistant") this.person(next.id, at); }
       return r;
     }
-    c.messages.push({ from: "person", who: c.account, text: text.trim(), at, origin: c.id });
+    c.messages.push({ from: "person", who: mate ? by : c.account, text: text.trim(), at, origin: c.id });
     if (c.step === "waiting_for_person") { this.resume(c, at); if (c.helper && this.helper(c.helper)?.online) c.step = "assigned"; else { c.step = "waiting"; c.written = true; } }
     else if (c.step === "resolved") {
       this.unwon(c.id); this.log(c, c.account, "reopened", at); c.pauses.push({ from: c.resolved!, to: at }); c.resolved = null; c.lines.push({ kind: "reopened", who: c.account, to: "", desk: c.desk, at });
@@ -529,11 +536,57 @@ export class LiveSupport {
   planDone(who: string, id: string, n: number, at: number): SuRes { const c = this.find(id), s = c?.plan[n]; if (!c || !s || c.helper !== who) return { ok: false, why: "not_yours" }; if (s.done !== null) return { ok: false, why: "step" }; s.done = at; return { ok: true, id }; }
   /** What the person sees of their own case: their step, their messages, never a note. */
   forPerson(account: string, id: string): { id: string; step: SuTrack; promise: number | null; messages: SuMessage[] } | null {
-    let c = this.find(id); if (!c || c.account !== account) return null;
+    let c = this.find(id); if (!c || (c.account !== account && !this.isMate(c, account))) return null;
     while (c.step === "joined") c = this.find(c.into!)!;
     if (c.task) return null;                                                          // work between teams is never the person's
     return { id: c.id, step: SR.tracker[c.step], promise: c.answered === null && c.resolved === null ? c.promise : null, messages: c.messages.filter((m) => m.from !== "note") };
   }
+  // ---- what helps the person, who else is on the ticket, earned skills and a rest (SUPPORT 14.13 to 14.18) ----------------------------
+  private readonly helps = new Map<string, SuNeed[]>();
+  /** Kept only with the person's yes; an empty list or a no takes it away. */
+  setNeeds(account: string, list: readonly string[], yes: boolean): SuNeed[] { const ok = SR.routing.needs.list.filter((x) => list.includes(x)); if (yes && ok.length) this.helps.set(account, [...ok]); else this.helps.delete(account); return this.needsOf(account); }
+  needsOf(account: string): SuNeed[] { return [...(this.helps.get(account) ?? [])]; }
+  isMate(c: SuCase, who: string): boolean { return c.mates.some((m) => m.who === who && m.yes); }
+  /** May someone else be on this ticket? Never on a personal, safety or security one. */
+  mayShare(c: SuCase): boolean { return !c.fast && !(SR.routing.with_you.never as readonly string[]).includes(c.topic); }
+  /** The person invites; the answer is the same whether or not such a username exists. */
+  invite(account: string, id: string, who: string, as: SuMate["as"], at: number): SuRes {
+    const c = this.find(id), w = who.trim().replace(/^@/, "").toLowerCase(); if (!c || c.account !== account) return { ok: false, why: "not_yours" }; if (!this.mayShare(c)) return { ok: false, why: "personal" };
+    if (w === "" || w === account) return { ok: false, why: "empty" }; if (c.mates.some((m) => m.who === w)) return { ok: true, id }; if (c.mates.length >= SR.routing.with_you.max) return { ok: false, why: "full" };
+    c.mates.push({ who: w, as, yes: false, at }); this.log(c, account, "invited", at); return { ok: true, id };
+  }
+  invitedTo(who: string): SuCase[] { return this.cases.filter((c) => c.mates.some((m) => m.who === who && !m.yes)); }
+  answerInvite(who: string, id: string, yes: boolean, at: number): SuRes { const c = this.find(id), m = c?.mates.find((x) => x.who === who && !x.yes); if (!c || !m) return { ok: false, why: "unknown" }; if (yes) m.yes = true; else c.mates = c.mates.filter((x) => x !== m); this.log(c, who, yes ? "mate_in" : "mate_no", at); return { ok: true, id }; }
+  /** The person ends it, or the one who was added leaves: at once. */
+  letGo(by: string, id: string, who: string, at: number): SuRes { const c = this.find(id); if (!c || (by !== c.account && by !== who) || !c.mates.some((m) => m.who === who)) return { ok: false, why: "not_yours" }; c.mates = c.mates.filter((m) => m.who !== who); this.log(c, by, "mate_out", at); return { ok: true, id }; }
+
+  readonly practice: SuPractice[] = [];
+  /** A sample made from a well-solved ticket of this skill the helper never touched; blank takes out everything personal. */
+  sample(who: string, skill: string, blank: (text: string) => string): SuRes {
+    const h = this.helper(who); if (!h) return { ok: false, why: "unknown" }; if (h.skills === undefined || h.skills.includes(skill)) return { ok: false, why: "has" };
+    const open = this.practice.find((p) => p.who === who && p.skill === skill && p.state === "open"); if (open) return { ok: true, id: open.id };
+    const c = this.cases.find((x) => x.review?.good && !x.fast && x.topic !== "complaint" && this.ticket(x).skill === skill && !this.closedTo(who, x) && !x.messages.some((m) => m.who === who) && !this.practice.some((p) => p.who === who && p.case === x.id)); if (!c) return { ok: false, why: "none" };
+    const id = `p${this.practice.length + 1}`; this.practice.push({ id, who, skill, case: c.id, text: blank(c.text), answer: "", state: "open" }); return { ok: true, id };
+  }
+  sendSample(who: string, id: string, answer: string): SuRes { const p = this.practice.find((x) => x.id === id); if (!p || p.who !== who) return { ok: false, why: "not_yours" }; if (p.state !== "open") return { ok: false, why: "step" }; if (answer.trim() === "") return { ok: false, why: "empty" }; p.answer = answer.trim(); p.state = "sent"; return { ok: true, id }; }
+  goodSamples(who: string, skill: string): number { return this.practice.filter((p) => p.who === who && p.skill === skill && p.state === "good").length; }
+  /** A lead of the helper's desk reads it, never their own; enough good ones and the skill is theirs. */
+  judge(lead: string, id: string, good: boolean): SuRes & { won?: boolean } {
+    const p = this.practice.find((x) => x.id === id), l = this.helper(lead), h = p && this.helper(p.who); if (!p || !h || !l?.lead || l.id === h.id || l.desk !== h.desk) return { ok: false, why: "desk" }; if (p.state !== "sent") return { ok: false, why: "step" };
+    p.state = good ? "good" : "again"; const won = good && this.goodSamples(h.id, p.skill) >= SR.routing.practice.good; if (won && !h.skills!.includes(p.skill)) h.skills = [...h.skills!, p.skill]; return { ok: true, id, won };
+  }
+
+  /** Covers a message that hurts: it stays in the ticket and the lead sees that it happened. */
+  cover(who: string, id: string, n: number, at: number): SuRes { const c = this.find(id), m = c?.messages[n]; if (!c || !m || (c.helper !== who && !c.with.includes(who))) return { ok: false, why: "not_yours" }; if (m.from !== "person") return { ok: false, why: "step" }; if (!m.covered) { m.covered = true; this.log(c, who, "covered", at); } return { ok: true, id }; }
+  /** Covered messages of the last day at this lead's desk: who may need them. */
+  rough(lead: string, at: number): SuCase[] { const l = this.helper(lead); return !l?.lead ? [] : this.cases.filter((c) => c.desk === l.desk && !this.closedTo(lead, c) && c.audit.some((a) => a.what === "covered" && a.at > at - 1440)); }
+  private readonly rested = new Map<string, number[]>();
+  mayRest(who: string, at: number): boolean {
+    const h = this.helper(who), Q = SR.routing.rest; if (!h?.online || (h.rests !== undefined && at < h.rests) || (this.rested.get(who) ?? []).filter((x) => x > at - 1440).length >= Q.a_day) return false; const last = (this.rested.get(who) ?? []).at(-1) ?? -1;
+    return this.cases.some((c) => c.audit.some((a) => a.who === who && a.at > at - Q.within && a.at > last && (a.what === "covered" || (a.what === "resolved" && this.hard(c)))));
+  }
+  rest(who: string, at: number): SuRes { if (!this.mayRest(who, at)) return { ok: false, why: "step" }; this.helper(who)!.rests = at + SR.routing.rest.minutes; this.rested.set(who, [...(this.rested.get(who) ?? []), at]); return { ok: true }; }
+  ready(who: string): void { delete this.helper(who)?.rests; }
   /** What a helper sees: only cases of their own desk. */
   forHelper(who: string, id: string): SuCase | null { const c = this.find(id); return c && this.atDesk(who, c) ? c : null; }
 
@@ -584,8 +637,8 @@ export class LiveSupport {
     const I = SR.routing.idle, out: { case: string; what: "remind" | "solved" | "lead" }[] = [];
     for (const c of this.cases) {
       if (c.step !== "waiting_for_person") continue;
-      const days = Math.floor((at - c.pauses[c.pauses.length - 1]!.from) / 1440), due = I.remind_days.filter((d) => days >= d).length;
-      if (days >= I.solve_days) { if ((I.never as readonly string[]).includes(c.topic)) { if (c.reminded <= I.remind_days.length) { c.reminded = I.remind_days.length + 1; out.push({ case: c.id, what: "lead" }); } } else { this.finish(c, "system", at); out.push({ case: c.id, what: "solved" }); } }
+      const days = Math.floor((at - c.pauses[c.pauses.length - 1]!.from) / 1440), slow = this.needsOf(c.account).includes("more_time") ? SR.routing.needs.slower : 1, due = I.remind_days.filter((d) => days >= d * slow).length;
+      if (days >= I.solve_days * slow) { if ((I.never as readonly string[]).includes(c.topic)) { if (c.reminded <= I.remind_days.length) { c.reminded = I.remind_days.length + 1; out.push({ case: c.id, what: "lead" }); } } else { this.finish(c, "system", at); out.push({ case: c.id, what: "solved" }); } }
       else if (due > c.reminded) { c.reminded = due; out.push({ case: c.id, what: "remind" }); }
     }
     return out;

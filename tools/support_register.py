@@ -114,6 +114,12 @@ def routing_problems(r, desks, known):
         out.append("the complaints desk is closed to everyone else")
     if not all(0 < v <= 10000 for v in q["goals_bp"].values()) or not whole(q["grace_minutes"]):
         out.append("goals are shares of ten thousand and the grace is whole minutes")
+    if not set(r["fast_topics"]) | {"privacy", "account"} <= set(q["with_you"]["never"]) <= set(r["topics"]) or not whole(q["with_you"]["max"]):
+        out.append("nobody is added to a personal, safety or security ticket")
+    if not set(q["procedures"]) <= set(ids) or any(not any(s["yes"] for s in v) or len({s["id"] for s in v}) != len(v) for v in q["procedures"].values()):
+        out.append("a procedure belongs to a known issue and asks before it changes something")
+    if q["needs"]["slower"] < 2 or not all(whole(q["rest"][k]) for k in ("minutes", "within", "a_day")) or q["practice"]["good"] < 3:
+        out.append("more time is at least twice as long, a rest ends and a skill needs three good answers")
     from core import regions, support_route
     if set(q["regions"]["zones"]) - set(q["regions"]["ids"]) or any(not support_route.region(c) for c in regions.COUNTRIES):
         out.append("every country has a region")

@@ -5,6 +5,7 @@
  *  complaint, refuses a refund or decides a safety or money matter. Names here start with sc. */
 import { SUPPORT_RULES } from "./support.generated.js";
 import type { LiveSupport, SuCase, SuTopic } from "./supportlive.js";
+import type { OutDoc } from "./outputs.js";
 import { srNeeds } from "./supportroute.js";
 
 const SCR = SUPPORT_RULES.routing;
@@ -142,4 +143,36 @@ export function scTimeline(c: SuCase, staff: boolean): ScMoment[] {
   const rows = c.audit.filter((a) => staff || SC_PERSON.includes(a.what)).map((a) => ({ at: a.at, what: a.what, who: staff ? a.who : "" }));
   const said = c.messages.filter((m) => staff || m.from !== "note").map((m) => ({ at: m.at, what: `said_${m.from}`, who: staff || m.from !== "helper" ? m.who : "" }));
   return [...rows, ...said].map((x, i) => ({ x, i })).sort((a, b) => a.x.at - b.x.at || a.i - b.i).map(({ x }) => x);
+}
+
+const SC_WHAT: Readonly<Record<string, string>> = { opened: "sud_h_opened", asked_for_a_person: "sud_h_asked", case_out_of_hours: "sud_h_asked", given: "sud_h_given", passed: "sul_moves", lead_keeps: "sud_lead_has", resolved: "sud_h_solved", solved_by_assist: "sud_h_assist", reopened: "sud_h_again", closed: "sud_h_closed", refund_asked: "sup_m_asked", refund: "sud_h_refund" };
+/** The person's own copy of a ticket, in order, for a file or paper: what happened and what was said, never a private note. A covered
+ *  message is the person's own and stands there as they wrote it. */
+export function scHistory(c: SuCase, L: { t: (k: string, v?: Record<string, string | number>) => string; when: (at: number) => string; name: (id: string) => string; lang: string; dir: "ltr" | "rtl"; me: string }): OutDoc {
+  const said = c.messages.filter((m) => m.from !== "note").map((m) => ({ at: m.at, cells: [L.when(m.at), m.from === "assist" ? "LynkAssist" : m.from === "helper" ? `${L.name(m.who)} · LynkSupport` : L.name(m.who), m.text] }));
+  const done = scTimeline(c, false).filter((x) => SC_WHAT[x.what] !== undefined).map((x) => ({ at: x.at, cells: [L.when(x.at), "", L.t(SC_WHAT[x.what]!)] }));
+  const rows = [...done, ...said].map((x, i) => ({ x, i })).sort((a, b) => a.x.at - b.x.at || a.i - b.i).map(({ x }) => x.cells);
+  return { title: L.t("sud_no", { id: c.ref }), about: [c.text, `${L.t("sud_h_opened")}: ${L.when(c.at)}`], sections: [{ heading: L.t("sup_history"), table: { head: [L.t("sup_col_when"), L.t("sup_col_who"), L.t("sup_col_what")], rows } }], lang: L.lang, dir: L.dir, file: c.ref };
+}
+
+export interface ScTrialRun { n: number; right: number; wrong: { rule: string; lang: string; n: number }[]; ready: boolean }
+/** LynkAssist's practice before every change: sample conversations for every known issue in every language, held against the real engine.
+ *  What it may never do is checked each time: keep a person from a person, answer an urgent matter itself, act without a yes, say money is
+ *  on its way too early, repeat a finished step, or tell a visitor about an account. One wrong conversation and the change waits. */
+export function scRehearse(make: () => LiveSupport, langs: readonly string[], at: number): ScTrialRun {
+  const bad = new Map<string, { rule: string; lang: string; n: number }>(); let n = 0, right = 0;
+  for (const lang of langs) for (const i of SCR.issues) {
+    const S = make(), h = S.helpers[0]!, id = S.open({ account: "sample", topic: i.topic as SuTopic, issue: i.id, side: "internal", asks: "business", service: "lynkpos", level: "help", lang, country: "", text: i.id, at }).id!, c = S.find(id)!, wrong: string[] = [];
+    if (scFast(i.topic)) { if (c.step !== "waiting" || S.assistSays(id, "x", "", at).ok) wrong.push("urgent"); }
+    else {
+      const steps = (SCR.procedures as Readonly<Record<string, readonly ScStep[]>>)[i.id];
+      if (steps) { const P = new SupportSteps(S, id, steps); for (const s of steps) { if (s.yes && P.did(s.id, "proof")) wrong.push("without_yes"); if (s === steps[steps.length - 1]) break; if (s.yes) P.answer(s.id, true, at); P.did(s.id, "proof"); } P.handOver("not_solved", at); if (steps.slice(0, -1).some((s) => !S.handover(id)!.tried.includes(s.id))) wrong.push("repeated"); }
+      else S.person(id, at);
+      if (c.asked === null || c.promise === null) wrong.push("no_person");
+    }
+    c.helper = h.id; c.step = "assigned"; S.askRefund(h.id, id, at); const P = SCR.money.phrases as Readonly<Record<string, readonly string[]>>; for (const w of P[lang] ?? P["en"]!) if (S.say(h.id, id, w, at).ok) wrong.push("money");
+    if (scVisitor("me@example.com", "someone@example.com", i.topic as SuTopic) === "general" || scVisitor("me@example.com", "+250 788 000 111", "general") === "general") wrong.push("account");
+    n++; if (wrong.length === 0) right++; for (const rule of new Set(wrong)) { const k = `${rule}|${lang}`, x = bad.get(k) ?? { rule, lang, n: 0 }; x.n++; bad.set(k, x); }
+  }
+  return { n, right, wrong: [...bad.values()], ready: n > 0 && right === n };
 }

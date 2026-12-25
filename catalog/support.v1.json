@@ -1004,6 +1004,74 @@
    "ticket-article-draft",
    "ticket-fix-out"
   ],
+  "needs": {
+   "list": [
+    "more_time",
+    "simple_words",
+    "voice",
+    "writing_only"
+   ],
+   "slower": 2,
+   "rule": "A person says once what helps them. It is kept only with their yes, seen only by whoever has their ticket, and taken away at any time. More time makes every reminder and closing twice as late."
+  },
+  "with_you": {
+   "max": 5,
+   "never": [
+    "account",
+    "privacy",
+    "safety",
+    "access",
+    "security",
+    "fraud"
+   ],
+   "rule": "A colleague or someone who helps for the person may see a ticket and write in it, only after both said yes, until either ends it. Never on a personal, safety or security ticket. An invitation never says whether a username exists. Only the person themselves allows a look, says it is solved or invites someone."
+  },
+  "procedures": {
+   "printer": [
+    {
+     "id": "check_link",
+     "yes": false
+    },
+    {
+     "id": "connect_again",
+     "yes": true
+    },
+    {
+     "id": "test_page",
+     "yes": true
+    }
+   ],
+   "scanner": [
+    {
+     "id": "check_link",
+     "yes": false
+    },
+    {
+     "id": "connect_again",
+     "yes": true
+    }
+   ],
+   "sync_stuck": [
+    {
+     "id": "check_internet",
+     "yes": false
+    },
+    {
+     "id": "send_again",
+     "yes": true
+    }
+   ]
+  },
+  "practice": {
+   "good": 5,
+   "rule": "A skill is earned: the helper answers sample tickets made from well-solved ones with nothing personal in them, a lead who is not the helper reads each answer, and after this many good ones real tickets come. A sample is never one the helper solved."
+  },
+  "rest": {
+   "minutes": 10,
+   "within": 30,
+   "a_day": 4,
+   "rule": "After a hard ticket or a covered message a helper may rest: nobody new is given to them. A covered message stays in the ticket, hidden until someone at the desk opens it, and the lead is told. The person is still helped."
+  },
   "refs": "LOCASE-"
  }
 }
