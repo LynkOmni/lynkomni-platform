@@ -1429,7 +1429,11 @@
     "sch_learners",
     "sch_register",
     "sch_marks",
-    "sch_cards"
+    "sch_cards",
+    "sch_admit",
+    "sch_fees",
+    "sch_times",
+    "sch_exams"
    ],
    "path": "/school"
   },

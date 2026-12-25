@@ -1127,6 +1127,7 @@ test("LynkSchool: the register, marks and report cards on the page, each by the 
   const S = v.sch.S, id = (n: string) => S.learners.find((l) => l.name === n)!.id;
   assert.ok(clean("sch_today").includes(t("sch_in_a_row", { n: 4 })), "Kai was away three days and today");
   clean("sch_register"); who("ben"); act(`tick:${id("Tom")}:late`); assert.equal(note(), EN["sd_why_state"], "Tom is in the other class"); who("tia"); act(`tick:${id("Kai")}:late`); assert.equal(note(), EN["ct_why_reason"]); put("why", "Bus broke down"); act(`tick:${id("Kai")}:late`); assert.ok(clean("sch_register").includes("Bus broke down"));
+  clean("sch_learners"); who("omar"); v.input("of:sch:grid:sch:0:name", "Pia"); act("learners"); assert.equal(v.sch.note!.ok, true, "the empty second row is not a mistake"); act(`tick:${S.learners.at(-1)!.id}:present`); clean("sch_register"); who("tia");
   act("allhere"); assert.ok(clean("sch_register").includes(t("sch_open", { n: 0 })));
   // Zoe: 24 of 30 by 40 % and 41 of 50 by 60 %: 32 + 49.2 = 81.2
   assert.ok(clean("sch_marks").includes("81.2%")); act(`confirm:${id("Max")}`); assert.ok(clean("sch_marks").includes("70%"));          // 35 of 50 alone, the quiz is excused
@@ -1134,4 +1135,29 @@ test("LynkSchool: the register, marks and report cards on the page, each by the 
   clean("sch_cards"); act(`card:${id("Lea")}`); const h = clean("sch_cards"), card = S.card(id("Lea"), S.terms[0]!.id)!; assert.ok(h.includes(EN["sd_publish"]!)); act(`publish:${card.id}`); assert.equal(note(), EN["sch_why_not_allowed"]); clean("sch_register"); put("why", "Went home at once"); act(`tick:${id("Lea")}:absent`); act(`card:${id("Kai")}`); act(`card:${id("Lea")}`);
   who("ama"); act(`publish:${card.id}`); assert.equal(note(), EN["sch_why_changed"], "the register moved since it was written"); who("tia"); put("comment", "Well done"); act(`draft:${id("Lea")}`); who("ama"); act(`publish:${S.card(id("Lea"), S.terms[0]!.id)!.id}`); assert.equal(note(), EN["sch_sent"]);
   clean("sch_learners"); act(`open:${id("Zoe")}`); clean("sch_learners"); put("lwho", "Marc"); put("lim", "no_contact"); put("paper", ""); act("limit"); assert.equal(note(), EN["sch_why_paper"]);
+});
+
+test("LynkSchool: admissions, fees, the timetable with cover and exams on the page", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkschool", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{60}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:sch:${a}`), put = (k: string, x: string) => v.input(`of:sch:f:${k}`, x), who = (x: string) => v.input("of:sch:who", x), note = () => v.sch.note!.text;
+  act("sample"); const S = v.sch.S, M = v.sch.more, kid = (n: string) => M.A.children.find((c) => c.name === n)!.id;
+  // admissions: Finn is first now (650 m, on the form before Gia); Eve holds one of the two places
+  let h = clean("sch_admit"); assert.ok(h.includes(t("sch_places_left", { n: 1, all: 2 })) && h.includes(EN["sch_asked_again"]!));
+  act(`adm:offer:${kid("Gia")}`); assert.equal(note(), EN["sch_why_order"]); who("omar"); act(`adm:offer:${kid("Finn")}`); assert.equal(note(), EN["sch_why_not_allowed"]); who("ama"); act(`adm:offer:${kid("Finn")}`); assert.equal(v.sch.note!.ok, true);
+  act(`adm:back:${kid("Hugo")}`); assert.equal(note(), EN["acl_why_own"], "Ama refused, so someone else looks again"); who("olu"); put("awhy", "Moved closer"); act(`adm:back:${kid("Hugo")}`); assert.equal(M.A.child(kid("Hugo"))!.state, "waiting");
+  act(`adm:yes:${kid("Eve")}`); assert.equal(note(), EN["sch_on_roll"]); assert.ok(S.learners.some((l) => l.name === "Eve"));
+  v.input("of:sch:m:kids:smkids:0:who", "Nadia"); v.input("of:sch:m:kids:smkids:0:name", "Ivy"); v.input("of:sch:m:kids:smkids:0:far", "x"); v.input("of:sch:m:kids:smkids:1:who", "Rosa"); v.input("of:sch:m:kids:smkids:1:name", "Noa"); v.input("of:sch:m:kids:smkids:1:mark", "72"); act("m:save:kids");
+  assert.ok(clean("sch_admit").includes(EN["sch_why_figure"]!), "one good row is kept, the other stays with its reason"); assert.equal(M.A.child(kid("Noa"))!.facts.entrance_mark, 7200);
+  // fees: 300 + 45 = 345.00 each; Kai half (172.50) with 100 paid; Lea's link waits; Max waits for his help; Zoe's family paid 15 too much
+  const F = M.F, fam = (n: string) => F.family(S.learners.find((l) => l.name === n)!.id)!, unit = v.sch.c.minor("1")!; who("bea"); h = clean("sch_fees");
+  assert.deepEqual([F.credit(fam("Zoe")), F.dues(fam("Kai"))[0]!.amount, F.dues(fam("Lea"))[0]!.amount].map((x) => x / unit), [15, 72.5, 345]); assert.equal(F.forecast().late / unit, 417.5);
+  act(`fee:help:${F.help.find((x) => !x.ok)!.id}`); assert.equal(note(), EN["sch_why_not_allowed"]); act("fee:bill"); assert.ok(note().includes(t("sch_help_first", { list: "Max" }))); who("ama"); act(`fee:help:${F.help.find((x) => !x.ok)!.id}`); act("fee:bill"); assert.ok(note().includes(t("sch_billed", { n: 1 })));
+  act(`open:${fam("Kai")}`); h = clean("sch_fees"); assert.ok(h.includes(EN["sch_help_sponsor"]!)); assert.ok(!JSON.stringify(F.statement("Peter")).includes("Hope Fund"), "the family never sees who helps");
+  put("pamount", "72,50"); put("pway", "cash"); act(`fee:pay:${fam("Kai")}`); assert.equal(F.dues(fam("Kai")).length, 0); put("pamount", "0"); act(`fee:pay:${fam("Kai")}`); assert.equal(note(), EN["sch_why_amount"]);
+  // the week: 2 classes, 5 + 4 lessons each, approved; Tia is away today and only someone free may cover
+  h = clean("sch_times"); assert.equal(M.T.now()!.lessons.length, 18); const c = M.T.covers.find((x) => !x.by); assert.ok(c, "Tia teaches on this day");
+  who("omar"); act(`tt:cover:${c!.id}`); assert.equal(note(), EN["sch_why_not_allowed"]); if (M.T.freeFor(c!).length) { who("ama"); act(`tt:cover:${c!.id}`); assert.equal(c!.by, "ama"); }
+  v.input("of:sch:m:needs:smneeds:0:n", "31"); v.input("of:sch:m:needs:smneeds:0:cls", S.classes[0]!.id); v.input("of:sch:m:needs:smneeds:0:subject", EN["sch_maths"]!); act("tt:make"); assert.equal(note(), EN["sch_why_fit"], "31 lessons in a week of 30"); assert.ok(clean("sch_times").includes(EN["sch_not_fit_how"]!)); assert.equal(M.T.now()!.lessons.length, 18);
+  // exams: 4A and 4B at once in one room; Max sits apart and the page does not say why; Lea has a quarter more: 90 + 23 minutes
+  act(`open:${M.T.exams[0]!.id}`); h = clean("sch_exams"); assert.ok(h.includes(t("sch_apart", { list: "Max" })) && h.includes(t("sk_minutes", { n: 113 })));
+  put("ecls", S.classes[0]!.id); put("esub", EN["sch_science"]!); put("eday", M.T.exams[0]!.date); put("efrom", "10:00"); put("emin", "60"); put("eroom", "R2"); act("ex:add"); assert.equal(note(), EN["sch_why_twice"]); assert.ok(clean("sch_exams").includes(EN["sch_twice_how"]!));
 });

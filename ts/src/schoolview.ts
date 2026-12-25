@@ -5,44 +5,48 @@
 import { SCHOOL } from "./school.generated.js";
 import { LiveSchool } from "./schoollive.js";
 import type { ScHere, ScLimit, ScRes, ScStaff } from "./schoollive.js";
+import { SM_PAGES, SchoolMore } from "./schoolmore.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface ShCtx { t: Tf; icon: (id: string) => string; today: string; /** A share in basis points, written the reader's way. */ share: (bp: number) => string }
-export const SCH_PAGES = ["sch_today", "sch_learners", "sch_register", "sch_marks", "sch_cards"] as const;
-const shEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export interface ShCtx { t: Tf; icon: (id: string) => string; today: string; /** A share in basis points, written the reader's way. */ share: (bp: number) => string; /** Money in the books' own currency: written, and read back from what a person typed (null when it is not an amount). */ money: (minor: number) => string; minor: (text: string) => number | null; currency: () => string }
+export const SCH_PAGES = ["sch_today", "sch_learners", "sch_register", "sch_marks", "sch_cards", ...SM_PAGES] as const;
+export const shEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** The sample's staff; a real school's own staff come from LynkHR or its own list. */
-const SH_STAFF: readonly ScStaff[] = [{ id: "ama", name: "Ama", role: "head" }, { id: "omar", name: "Omar", role: "office" }, { id: "tia", name: "Tia", role: "teacher" }, { id: "ben", name: "Ben", role: "teacher" }];
-const shInt = (s: string): number => (/^\d{1,5}$/.test(s.trim()) ? Number(s.trim()) : NaN);
-const shAdd = (day: string, n: number): string => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+const SH_STAFF: readonly ScStaff[] = [{ id: "ama", name: "Ama", role: "head" }, { id: "omar", name: "Omar", role: "office" }, { id: "tia", name: "Tia", role: "teacher" }, { id: "ben", name: "Ben", role: "teacher" },
+  { id: "olu", name: "Olu", role: "owner" }, { id: "bea", name: "Bea", role: "bursar" }, { id: "nia", name: "Nia", role: "nurse" }, { id: "cleo", name: "Cleo", role: "counsellor" }, { id: "dan", name: "Dan", role: "driver" }];
+export const shInt = (s: string): number => (/^\d{1,5}$/.test(s.trim()) ? Number(s.trim()) : NaN);
+export const shAdd = (day: string, n: number): string => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 
 export class SchoolView {
   who = "ama"; note: { ok: boolean; text: string; how?: string } | null = null; sampleOn = false; open = "";
   f: Record<string, string> = {};
   E: LiveSchool; private told = 0; private n = 0;
-  constructor(private c: ShCtx) { this.E = this.make(); }
+  /** Admissions, fees, the timetable and exams (ts/src/schoolmore.ts). */
+  more: SchoolMore;
+  constructor(readonly c: ShCtx) { this.E = this.make(); this.more = new SchoolMore(this); }
   private make(): LiveSchool { return new LiveSchool(SH_STAFF, () => this.c.today, () => Math.floor(Date.parse(`${this.c.today}T08:00:00Z`) / 1000) + ++this.n, () => { this.told++; }); }
   get S(): LiveSchool { return this.E; }
   reset(): void { this.note = null; this.open = ""; }
-  private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
+  t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
 
   // ---- parts ----
-  private role(r: string): string { return this.t(r === "head" ? "sch_role_head" : r === "teacher" ? "sch_role_teacher" : "of_dept_office"); }
-  private name(id: string): string { return this.E.staff.find((s) => s.id === id)?.name ?? this.E.learner(id)?.name ?? id; }
-  private btn(act: string, word: string, cls = "secondary", v?: Record<string, string | number>): string { return `<button class="${cls}" data-act="of:sch:${shEsc(act)}">${shEsc(this.t(word, v))}</button>`; }
-  private field(id: string, key: string, label: string, eg: string, mode = "text"): string { return `<label class="of-field" for="${id}"><span>${shEsc(this.t(label))}</span><input id="${id}" data-in="of:sch:f:${key}" inputmode="${mode}" autocomplete="off" value="${shEsc(this.f[key] ?? "")}" placeholder="${shEsc(this.t("of_grid_eg", { x: eg }))}"></label>`; }
-  private select(id: string, key: string, label: string, opts: readonly (readonly [string, string])[]): string {
+  role(r: string): string { return this.t(r === "head" ? "sch_role_head" : r === "teacher" ? "sch_role_teacher" : r === "owner" ? "of_role_owner" : r === "bursar" ? "sch_role_bursar" : r === "nurse" ? "sch_role_nurse" : r === "counsellor" ? "sch_role_counsellor" : r === "driver" ? "fb_focus_driver" : "of_dept_office"); }
+  name(id: string): string { return this.E.staff.find((s) => s.id === id)?.name ?? this.E.learner(id)?.name ?? id; }
+  btn(act: string, word: string, cls = "secondary", v?: Record<string, string | number>): string { return `<button class="${cls}" data-act="of:sch:${shEsc(act)}">${shEsc(this.t(word, v))}</button>`; }
+  field(id: string, key: string, label: string, eg: string, mode = "text"): string { return `<label class="of-field" for="${id}"><span>${shEsc(this.t(label))}</span><input id="${id}" data-in="of:sch:f:${key}" inputmode="${mode}" autocomplete="off" value="${shEsc(this.f[key] ?? "")}" placeholder="${shEsc(this.t("of_grid_eg", { x: eg }))}"></label>`; }
+  select(id: string, key: string, label: string, opts: readonly (readonly [string, string])[]): string {
     if (!opts.some(([a]) => a === this.f[key])) this.f[key] = opts[0]?.[0] ?? "";
     return `<label class="of-field" for="${id}"><span>${shEsc(this.t(label))}</span><select id="${id}" data-in="of:sch:f:${key}">${opts.map(([a, b]) => `<option value="${shEsc(a)}"${a === this.f[key] ? " selected" : ""}>${shEsc(b)}</option>`).join("")}</select></label>`;
   }
-  private table(head: string[], rows: string[][], num: number[] = []): string {
+  table(head: string[], rows: string[][], num: number[] = []): string {
     const h = head.map((x) => this.t(x));
     return `<div class="dg-wrap"><table class="of-table of-stack"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${shEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${shEsc(h[i])}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
-  private section(title: string, body: string): string { return `<section class="of-form"><h2>${shEsc(title)}</h2>${body}</section>`; }
-  private top(page: string): string {
+  section(title: string, body: string): string { return `<section class="of-form"><h2>${shEsc(title)}</h2>${body}</section>`; }
+  top(page: string): string {
     const n = !this.note ? "" : noticeHtml(this.t, this.note.ok ? { level: "success", text: this.note.text } : { level: "error", text: this.note.text, how: this.note.how ?? this.t("wf_fix") });
     const who = `<label class="of-field acl-who" for="schWho"><span>${shEsc(this.t("acl_working_as"))}</span><select id="schWho" data-in="of:sch:who">${this.E.staff.map((s) => `<option value="${s.id}"${s.id === this.who ? " selected" : ""}>${shEsc(`${s.name} · ${this.role(s.role)}`)}</option>`).join("")}</select></label>`;
     return `<h1>${shEsc(this.t(`of_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${shEsc(this.t("sch_sample_on"))}</span></p>` : ""}<div class="acl-form">${who}</div>${n}<p class="note">${shEsc(this.t(`sch_rule_${page.slice(4)}`))}</p>`;
@@ -52,16 +56,18 @@ export class SchoolView {
     if (w === "own_work") return { text: this.t("acl_why_own"), how: this.t("fd_ask_manager") };
     if (w === "days" || w === "terms_overlap") return { text: this.t(w === "days" ? "cm_why_day" : "sch_why_terms") };
     if (w === "reason_missing") return { text: this.t("ct_why_reason") };
+    const more = this.more.why(w); if (more) return { text: this.t(more) };
     return { text: this.t(w === "name" || w === "subject" ? "crl_why_name" : w === "marks_missing" || w === "comment_missing" ? `sch_why_${w}` : w === "paper_missing" ? "sch_why_paper" : w === "changed_since" ? "sch_why_changed" : w === "weights_over" || w === "weight" ? "sch_why_weights" : w === "points" || w === "max" ? "sch_why_points" : w === "class" ? "sch_why_class" : w === "no_school" ? "sch_closed" : "sd_why_state") };
   }
-  private said(r: ScRes, word = "acl_ok_kept", v?: Record<string, string | number>): boolean { this.note = r.ok ? { ok: true, text: this.t(word, v) } : { ok: false, ...this.why(r.why ?? "") }; return r.ok; }
-  private classes(): [string, string][] { return this.E.classes.map((c) => [c.id, c.name]); }
-  private termNow() { const d = this.c.today; return this.E.terms.find((t) => t.from <= d && d <= t.to) ?? this.E.terms.at(-1); }
+  said(r: ScRes, word = "acl_ok_kept", v?: Record<string, string | number>): boolean { this.note = r.ok ? { ok: true, text: this.t(word, v) } : { ok: false, ...this.why(r.why ?? "") }; return r.ok; }
+  classes(): [string, string][] { return this.E.classes.map((c) => [c.id, c.name]); }
+  termNow() { const d = this.c.today; return this.E.terms.find((t) => t.from <= d && d <= t.to) ?? this.E.terms.at(-1); }
   private share(bp: number | null): string { return bp === null ? "–" : this.c.share(bp); }
 
   // ---- pages ----
   draw(page: string): string {
     if (!this.E.classes.length && page !== "sch_learners") return `${this.top(page)}<div class="of-empty"><p>${shEsc(this.t("sd_none"))}</p><p class="note">${shEsc(this.t("sch_first"))}</p><div class="acl-acts">${this.btn("sample", "so_load_sample", "primary")}</div></div>`;
+    if ((SM_PAGES as readonly string[]).includes(page)) return this.more.draw(page);
     return page === "sch_today" ? this.todayPage() : page === "sch_learners" ? this.learnersPage() : page === "sch_register" ? this.registerPage() : page === "sch_marks" ? this.marksPage() : page === "sch_cards" ? this.cardsPage() : "";
   }
   private todayPage(): string {
@@ -77,7 +83,7 @@ export class SchoolView {
   private lg = new DataGrid("sch", [], 0); private lgWhy: (string | null)[] = [];
   private grid(): DataGrid {
     const cols: GridCol[] = [{ key: "name", label: "sch_learner", kind: "text", eg: "Zoe" }, { key: "cls", label: "sch_class", kind: "choice", options: this.classes() }, { key: "who", label: "sch_guardian", kind: "text", eg: "Nadia" }, { key: "home", label: "of_entity_household", kind: "text", eg: "1" }];
-    const g = new DataGrid("sch", cols, 0); g.rows = this.lg.rows.length ? this.lg.rows : [{ name: "", cls: "", who: "", home: "" }, { name: "", cls: "", who: "", home: "" }];
+    const g = new DataGrid("sch", cols, 0, { cls: this.classes()[0]?.[0] ?? "" }); g.rows = this.lg.rows.length ? this.lg.rows : [0, 1].map(() => ({ name: "", cls: this.classes()[0]?.[0] ?? "", who: "", home: "" }));
     (g as unknown as { pasted: string }).pasted = (this.lg as unknown as { pasted: string }).pasted ?? ""; this.lg = g; return g;
   }
   private saveLearners(): void {
@@ -104,7 +110,7 @@ export class SchoolView {
       ${E.classes.length ? this.section(this.t("sch_add_learners"), `${this.grid().html(this.c.t, shEsc, "of:sch:grid", this.lgWhy)}<div class="acl-acts">${this.btn("learners", "acl_save", "primary")}</div>`) : ""}${setup}`;
   }
 
-  private cls(): string { if (!this.E.cls(this.f["cls"] ?? "")) this.f["cls"] = this.E.classes[0]?.id ?? ""; return this.f["cls"]!; }
+  cls(): string { if (!this.E.cls(this.f["cls"] ?? "")) this.f["cls"] = this.E.classes[0]?.id ?? ""; return this.f["cls"]!; }
   private hereWord(m: ScHere | undefined): string { return this.t(m === "present" ? "sch_present" : m === "late" ? "sch_late" : m === "absent" ? "sch_absent" : m === "excused" ? "sch_excused" : "sch_unmarked"); }
   private registerPage(): string {
     const E = this.E, cls = this.cls(), day = (this.f["day"] ||= this.c.today), s = E.session(cls, day), term = this.termNow(), on = E.isSchoolDay(day);
@@ -143,7 +149,7 @@ export class SchoolView {
 
   /** A labelled sample: two classes with a register, marks, a proposed mark, a court's limit and cards in every state. */
   sample(): void {
-    this.E = this.make(); this.told = 0; this.sampleOn = true; this.note = null; this.open = ""; this.f = {}; const E = this.E, d = this.c.today, term = E.addTerm("ama", this.t("sch_term_1"), shAdd(d, -60), shAdd(d, 30)).id!, M = this.t("sch_maths"), R = this.t("sch_science");
+    this.E = this.make(); this.told = 0; this.sampleOn = true; this.note = null; this.open = ""; this.f = {}; this.more = new SchoolMore(this); const E = this.E, d = this.c.today, term = E.addTerm("ama", this.t("sch_term_1"), shAdd(d, -60), shAdd(d, 30)).id!, M = this.t("sch_maths"), R = this.t("sch_science");
     const a = E.addClass("omar", "4A", "tia", [{ subject: M, teacher: "tia" }, { subject: R, teacher: "ben" }]).id!, b = E.addClass("omar", "4B", "ben", [{ subject: M, teacher: "tia" }, { subject: R, teacher: "ben" }]).id!;
     const kid = (n: string, cls: string, g: string): string => { const l = E.enrol("omar", { name: n, adult: false, cls, since: shAdd(d, -60) }).id!; E.addGuardian("omar", l, g, g, ""); return l; };
     const zoe = kid("Zoe", a, "Nadia"), kai = kid("Kai", a, "Peter"), lea = kid("Lea", a, "Rosa"), max = kid("Max", a, "Ivan"), ida = kid("Ida", b, "Mona"); kid("Tom", b, "Lucy");
@@ -154,11 +160,12 @@ export class SchoolView {
     const q = work(a, M, "tia", this.t("sch_quiz"), 30, 4000), x = work(a, M, "tia", this.t("sch_exam"), 50, 6000), s = work(a, R, "ben", this.t("sch_exam"), 40, 10_000);
     for (const [l, p] of [[zoe, [24, 41, 33]], [kai, [15, 22, 18]], [lea, [27, 46, 37]]] as const) { E.mark("tia", q, l, p[0]); E.mark("tia", x, l, p[1]); E.mark("ben", s, l, p[2]); }
     E.mark("tia", q, max, null, this.t("sch_why_eg")); E.propose("lynkacademy", x, max, 35); E.mark("ben", s, max, 29);
-    E.publish(E.draft("tia", zoe, term, this.t("sch_comment_eg")).id!, "ama"); E.draft("tia", lea, term, this.t("sch_comment_eg")); this.told = 0;
+    E.publish(E.draft("tia", zoe, term, this.t("sch_comment_eg")).id!, "ama"); E.draft("tia", lea, term, this.t("sch_comment_eg")); this.more.sample({ a, b, zoe, kai, lea, max, ida, term, M, R }); this.told = 0;
   }
   act(a: string): boolean {
     if (!a.startsWith("of:sch:")) return false;
     const rest = a.slice(7), [k = "", v = "", x = ""] = rest.split(":"), E = this.E, f = this.f, why = f["why"] ?? "";
+    if (this.more.act(rest)) return true;
     if (k === "grid") { const n = this.grid().act(rest.slice(5)); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; return true; }
     this.note = null;
     if (k === "sample") this.sample();
@@ -186,6 +193,7 @@ export class SchoolView {
     if (!key.startsWith("of:sch:")) return false;
     const rest = key.slice(7);
     if (rest === "who") { this.who = value; this.note = null; }
+    else if (this.more.input(rest, value)) { /* a table of the other pages */ }
     else if (rest.startsWith("grid:")) this.grid().input(rest.slice(5), value);
     else if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
     return true;
