@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "اوس پوښتنه وکړه",
   "pm_card_next": "بیا به ستاسو تلیفون یا براوزر پوښتنه وکړي. تاسو یې هر وخت په اجازو کې بدلولی شئ.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "یو ننوتل دوام کوي",
   "pm_wa_min": "{n} دقیقې",
   "pm_wa_no_limit": "بې حده",
+  "pm_wa_none": "تر اوسه هېڅ نه.",
   "pm_wa_owner": "یوازې مالک دا پاڼه بدلوي.",
   "pm_wa_rules": "د کار د ټولو اپلیکېشنونو قواعد",
   "pm_wa_save": "قواعد خوندي کړئ",

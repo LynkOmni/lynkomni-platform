@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-auA+ZPVABql+1o37w22s1pqKNMY8SRYxSAiPPCSIPSQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-otT7fZJLvUEL2AWzemj5ptM/rCerOUlImjbmwSKejis='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1823,11 +1823,13 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .ps-qr .qr-bg { fill: white; }
 .ps-add > .wy-code { align-self: flex-start; }
 .ps-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
-.ps-col { display: grid; gap: 16px; min-inline-size: 0; }
+.ps-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-inline-size: 0; }
+.ps-two > *, .ps-col > * { min-inline-size: 0; }
 .ps-two h3 { margin: 0; font: 600 17px var(--font-heading); overflow-wrap: anywhere; }
-.ps-set { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.ps-set { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9em), 1fr)); gap: 0 12px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
 .ps-set legend { padding: 0; font-weight: 600; }
 .ps-why { flex: 1 1 100%; }
+.ps-why input { inline-size: 100%; }
 
 /* The browser bar's Back, Forward and Reload in every emulator that draws a browser (NAVIGATION UPDATE 102.13); included with ts/src/history.ts. */
 .navbtns { display: inline-flex; gap: 2px; flex: none; }
@@ -12969,15 +12971,15 @@ class PassDesk {
     } return false; }
 }
 function passDeskHtml(d, L, leads) {
-    const { t, esc } = L, dis = leads ? "" : " disabled", sec = (id, word, body) => `<section class="wy-card" aria-labelledby="${id}"><h3 id="${id}">${esc(t(word))}</h3>${body}</section>`;
-    const give = sec("psGive", "ps_b_give", `${PS_KINDS.map((k) => `<label class="wy-check"><input type="checkbox" data-act="ps:give:${k}"${d.gives.has(k) ? " checked" : ""}${dis}><span>${esc(t(PS_WORDS[k]))}</span></label>`).join("")}<p class="wy-sub">${esc(t("ps_b_off"))}</p>`);
+    const { t, esc } = L, dis = leads ? "" : " disabled", sec = (id, item, word, body) => `<section class="wy-card" data-item="${item}" aria-labelledby="${id}"><h3 id="${id}">${esc(t(word))}</h3>${body}</section>`;
+    const give = sec("psGive", "give", "ps_b_give", `${PS_KINDS.map((k) => `<label class="wy-check"><input type="checkbox" data-act="ps:give:${k}"${d.gives.has(k) ? " checked" : ""}${dis}><span>${esc(t(PS_WORDS[k]))}</span></label>`).join("")}<p class="wy-sub">${esc(t("ps_b_off"))}</p>`);
     const row = (o) => `<li><span class="wy-main"><span class="wy-nm" data-names="off">${esc(o.title)}</span><span class="wy-sub">${esc(t(PS_WORDS[o.kind]))} · ${esc(t("ps_b_phones", { n: L.num(o.phones) }))}</span></span>${leads ? psBtn(L, `open:${o.ref}`, "ps_b_cancel", "secondary", ` aria-expanded="${d.open === o.ref}"`) : ""}${d.open === o.ref && leads ? `<div class="wy-field ps-why"><label for="psWhy">${esc(t("ps_b_reason"))}</label><input class="text" id="psWhy" data-in="ps:why" maxlength="200" autocomplete="off" placeholder="${esc(t("ps_b_hint"))}" value="${esc(d.why)}"><div class="wy-links">${psBtn(L, `cancel:${o.ref}`, "ps_b_cancel", "primary", " data-wait")}</div></div>` : ""}</li>`;
-    const out = sec("psOut", "ps_b_out", `${d.out.length ? `<ul class="wy-rows">${d.out.map(row).join("")}</ul>` : `<p class="wy-note">${esc(t("ps_none"))}</p>`}<p class="wy-sub">${esc(t("ps_b_who"))}</p>`);
+    const out = sec("psOut", "out", "ps_b_out", `${d.out.length ? `<ul class="wy-rows">${d.out.map(row).join("")}</ul>` : `<p class="wy-note">${esc(t("ps_none"))}</p>`}<p class="wy-sub">${esc(t("ps_b_who"))}</p>`);
     const choose = `<div class="wy-field"><label for="psKind">${esc(t("ps_b_kind"))}</label><select id="psKind" data-in="ps:kind">${PS_KINDS.map((k) => `<option value="${k}"${k === d.kind ? " selected" : ""}>${esc(t(PS_WORDS[k]))}</option>`).join("")}</select></div><fieldset class="ps-set"><legend>${esc(t("ps_b_need"))}</legend>${psFacts(d.kind).map((f) => `<label class="wy-check"><input type="checkbox" data-act="ps:need:${f}"${d.need.has(f) ? " checked" : ""}><span>${esc(t(PS_WORDS[f]))}</span></label>`).join("")}</fieldset><div class="wy-links">${psBtn(L, "ask", "ps_b_ask", "primary", " data-wait")}</div>`;
     const wait = `<p>${esc(t("ps_b_hold"))}</p>${psQr(L, "https://account.lynkomni.com/passes/show?ask=sample")}<p role="status">${esc(t("ps_b_wait"))}</p>${psSampleBox(L, psBtn(L, "real", "ps_s_shows") + psBtn(L, "no", "ps_s_bad"))}<div class="wy-links">${psBtn(L, "again", "ps_not_now")}</div>`;
     const said = `${psSay(L, d.step === "real" ? { level: "success", text: t("ps_b_real") } : { level: "error", text: t("ps_b_no"), how: t("ps_b_no_why") })}${d.step === "real" ? psLines(L, d.got, Object.keys(d.got)) : ""}<div class="wy-links">${psBtn(L, "again", "ps_b_again", "primary")}</div>`;
-    const past = d.changes.length ? sec("psPast", "ps_h_title", `<ul class="wy-rows">${d.changes.map((c) => `<li><span class="wy-main"><span data-names="off">${esc(t(PS_WORDS[c.what], { name: c.name, what: c.thing }))}</span><span class="wy-sub">${esc(c.when)}</span></span></li>`).join("")}</ul>`) : "";
-    return `<div class="wy"><h2>${esc(t("ps_b_title"))}</h2><p class="wy-note">${esc(t("ps_b_intro"))}</p>${leads ? "" : `<p class="wy-note"><strong>${esc(t("ps_b_lead"))}</strong></p>`}${psSay(L, d.told)}<div class="ps-two">${sec("psCheck", "ps_b_check", d.step === "choose" ? choose : d.step === "wait" ? wait : said)}<div class="ps-col">${give}${out}${past}</div></div></div>`;
+    const past = sec("psPast", "history", "ps_h_title", d.changes.length ? `<ul class="wy-rows">${d.changes.map((c) => `<li><span class="wy-main"><span data-names="off">${esc(t(PS_WORDS[c.what], { name: c.name, what: c.thing }))}</span><span class="wy-sub">${esc(c.when)}</span></span></li>`).join("")}</ul>` : `<p class="wy-note">${esc(t("ps_none"))}</p>`);
+    return `<div class="wy"><h2>${esc(t("ps_b_title"))}</h2><p class="wy-note">${esc(t("ps_b_intro"))}</p>${leads ? "" : `<p class="wy-note"><strong>${esc(t("ps_b_lead"))}</strong></p>`}${psSay(L, d.told)}<div class="ps-two">${sec("psCheck", "check", "ps_b_check", d.step === "choose" ? choose : d.step === "wait" ? wait : said)}<div class="ps-col">${give}${out}${past}</div></div></div>`;
 }
 const PS_SAMPLE = { ticket: { event: "Lake Concert", place: "Lake Hall", starts: "2027-02-01 19:00", seat: "C14" }, membership: { member_of: "Book Club", level: "Gold", member_since: "2025-03-04" }, certificate: { course: "Food Safety", issuer: "Safe Kitchen", result: "92 / 100", awarded: "2026-12-01" } };
 const psWallet = () => new PassWallet([{ id: "tk1", kind: "ticket", title: "Lake Concert", facts: PS_SAMPLE.ticket, on: [], cancelled: false }, { id: "mb1", kind: "membership", title: "Book Club", facts: PS_SAMPLE.membership, on: [], cancelled: false }, { id: "ct1", kind: "certificate", title: "Food Safety", facts: PS_SAMPLE.certificate, on: [], cancelled: false }, { id: "tk0", kind: "ticket", title: "Garden Party", facts: { event: "Garden Party", place: "Lake Hall", starts: "2027-01-09 15:00", seat: "A02" }, on: [], cancelled: true }], "482 615", { who: "Lake Hall", kind: "ticket", needs: ["event", "seat"], wants: ["starts"] });

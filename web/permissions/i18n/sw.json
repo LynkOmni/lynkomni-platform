@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "Uliza sasa",
   "pm_card_next": "Kisha simu au kivinjari chako kitauliza. Unaweza kubadilisha wakati wowote kwenye Ruhusa.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "Kuingia kumoja hudumu",
   "pm_wa_min": "Dak {n}",
   "pm_wa_no_limit": "Bila kikomo",
+  "pm_wa_none": "Bado hakuna.",
   "pm_wa_owner": "Mmiliki pekee ndiye anayebadilisha ukurasa huu.",
   "pm_wa_rules": "Kanuni za programu zote za kazi",
   "pm_wa_save": "Hifadhi kanuni",

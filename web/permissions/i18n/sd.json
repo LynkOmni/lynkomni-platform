@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "هاڻي پڇو",
   "pm_card_next": "ان کان پوءِ توهان جو فون يا برائوزر پڇندو. توهان ان کي ڪڏهن به اجازتن ۾ بدلائي سگهو ٿا.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "هڪ سائن ان هلي ٿو",
   "pm_wa_min": "{n} منٽ",
   "pm_wa_no_limit": "ڪا حد ناهي",
+  "pm_wa_none": "اڃا ڪجهه به نه.",
   "pm_wa_owner": "هي صفحو صرف مالڪ بدلائي ٿو.",
   "pm_wa_rules": "ڪم جي سڀني ايپن لاءِ قاعدا",
   "pm_wa_save": "قاعدا محفوظ ڪريو",

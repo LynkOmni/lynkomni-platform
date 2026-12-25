@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "Preguntar ahora",
   "pm_card_next": "Después te preguntará tu teléfono o navegador. Puedes cambiarlo cuando quieras en Permisos.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "Un inicio de sesión dura",
   "pm_wa_min": "{n} min",
   "pm_wa_no_limit": "Sin límite",
+  "pm_wa_none": "Nada todavía.",
   "pm_wa_owner": "Solo el propietario cambia esta página.",
   "pm_wa_rules": "Reglas para todas las apps de trabajo",
   "pm_wa_save": "Guardar las reglas",

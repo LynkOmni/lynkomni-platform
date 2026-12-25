@@ -1361,11 +1361,13 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .ps-qr .qr-bg { fill: white; }
 .ps-add > .wy-code { align-self: flex-start; }
 .ps-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
-.ps-col { display: grid; gap: 16px; min-inline-size: 0; }
+.ps-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-inline-size: 0; }
+.ps-two > *, .ps-col > * { min-inline-size: 0; }
 .ps-two h3 { margin: 0; font: 600 17px var(--font-heading); overflow-wrap: anywhere; }
-.ps-set { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.ps-set { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9em), 1fr)); gap: 0 12px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
 .ps-set legend { padding: 0; font-weight: 600; }
 .ps-why { flex: 1 1 100%; }
+.ps-why input { inline-size: 100%; }
 
 /* The browser bar's Back, Forward and Reload in every emulator that draws a browser (NAVIGATION UPDATE 102.13); included with ts/src/history.ts. */
 .navbtns { display: inline-flex; gap: 2px; flex: none; }

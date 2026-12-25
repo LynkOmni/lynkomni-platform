@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "现在询问",
   "pm_card_next": "接下来手机或浏览器会询问你。你可以随时在权限中更改。",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "一次登录的有效时间",
   "pm_wa_min": "{n} 分钟",
   "pm_wa_no_limit": "不限",
+  "pm_wa_none": "暂无。",
   "pm_wa_owner": "只有所有者可以更改此页面。",
   "pm_wa_rules": "所有工作应用的规则",
   "pm_wa_save": "保存规则",

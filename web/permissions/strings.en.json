@@ -110,5 +110,6 @@
  "pm_wa_h_people_on": "{name} connected {app}",
  "pm_wa_h_people_off": "{name} disconnected {app}",
  "pm_wa_owner": "Only the owner changes this page.",
- "pm_wa_keep": "Save who may use it"
+ "pm_wa_keep": "Save who may use it",
+ "pm_wa_none": "Nothing yet."
 }
