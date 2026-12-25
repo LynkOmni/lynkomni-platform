@@ -879,15 +879,19 @@ function overlay(): string {
 
 let lastOverlay: Overlay = null;
 const WAIT = new PageWait(), FIRST = { on: false };
-function draw(): void { if (S.screen === "showpass" && !PASSES.ask) S.screen = "passes";   /* nobody asks any more: back to the passes */ const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = anyDeviceHtml(t);   /* how this device is used (owner, 2026-11-26) */
+/** Words beside the screen are written again only when they change: the same words put back would make the browser lay the page out again. */
+const DRAWN = new Map<string, string>();
+const drawnOnce = (id: string, v: string, put: (el: HTMLElement) => void): void => { if (DRAWN.get(id) === v) return; const el = document.getElementById(id); if (!el) return; put(el); DRAWN.set(id, v); };
+const textOnce = (id: string, v: string): void => drawnOnce(id, v, (el) => { el.textContent = v; });
+function draw(): void { if (S.screen === "showpass" && !PASSES.ask) S.screen = "passes";   /* nobody asks any more: back to the passes */ const dh = anyDeviceHtml(t); drawnOnce("cDevice", dh, (el) => { el.innerHTML = dh; });   /* how this device is used (owner, 2026-11-26) */
   if (lastOverlay === "bell" && S.overlay !== "bell" && S.overlay !== "why") S.lastOpened = Date.now();   // New becomes Earlier once the bell was seen
   if (S.overlay === "bell") S.lines.forEach((l) => { l.seen = true; });
   lastOverlay = S.overlay;
   S.choice = choose(); S.size = SIZE_OF_CLASS[S.choice.class] ?? "computer";
   const d = $("#display");
-  d.dataset["deviceClass"] = S.choice.class; d.dataset["interface"] = S.choice.interface;      // type scale and focus rules per device (design tokens)
-  d.className = `display ${S.theme}`;
-  if (S.mode) d.setAttribute("data-mode", S.mode); else d.removeAttribute("data-mode");
+  if (d.dataset["deviceClass"] !== S.choice.class) d.dataset["deviceClass"] = S.choice.class; if (d.dataset["interface"] !== S.choice.interface) d.dataset["interface"] = S.choice.interface;      // type scale and focus rules per device (design tokens)
+  if (d.className !== `display ${S.theme}`) d.className = `display ${S.theme}`;
+  if ((S.mode || null) !== d.getAttribute("data-mode")) { if (S.mode) d.setAttribute("data-mode", S.mode); else d.removeAttribute("data-mode"); }
   const wantLang = S.lang === "xx-rtl" ? "ar" : S.lang === "xx" ? "en" : S.lang;
   if (d.lang !== wantLang) d.lang = wantLang;   // only on a change: setting the same value still restyles the whole screen
   const wantDir = S.lang === "xx-rtl" ? "rtl" : S.lang === "xx" ? "ltr" : PACKS[S.lang]?.dir ?? "ltr";
@@ -903,12 +907,12 @@ function draw(): void { if (S.screen === "showpass" && !PASSES.ask) S.screen = "
   const toasts = S.undo.openToasts(Date.now()).map((u) => undoToast(u, Date.now(), t, icon)).join("");
   const shellHtml = `<div class="shell">${head}<div class="shell-body">${beside ? nav : "<i hidden></i>"}${column || "<i hidden></i>"}<main class="shell-main" id="main"><div data-wait-area data-wrap>${paying ? "" : crumbs()}${row}${page()}</div>${paying ? "" : `<div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div>`}</main></div>${beside ? "" : nav}${overlay()}<div class="toasts">${toasts}</div></div>`;
   if (!patchShell(d, shellHtml)) { d.innerHTML = shellHtml; placeFooter(d); }
-  $("#device").className = `device ${S.size}${turned() ? " side" : ""}`;
+  const dc = `device ${S.size}${turned() ? " side" : ""}`; if ($("#device").className !== dc) $("#device").className = dc;
   if (S.testSize !== "auto") applyLayout(d, layout);
-  $("#tab").className = `tab ${S.theme}`;                       // the tab and its icon follow the page theme (brand surface "favicon")
-  $("#url").textContent = `https://account.lynkomni.com${screenPath()}`;
-  $("#tabTitle").textContent = t("site_title");
-  $("#screensHint").textContent = t("screens_hint");
+  if ($("#tab").className !== `tab ${S.theme}`) $("#tab").className = `tab ${S.theme}`;                       // the tab and its icon follow the page theme (brand surface "favicon")
+  textOnce("url", `https://account.lynkomni.com${screenPath()}`);
+  textOnce("tabTitle", t("site_title"));
+  textOnce("screensHint", t("screens_hint"));
   document.querySelectorAll<HTMLElement>("#stateButtons button").forEach((b) => b.classList.toggle("on", b.dataset["state"] === S.screen));
   if (WAIT.firstOpen !== FIRST.on) WAIT.setFirstOpen(FIRST.on);      // PLACEHOLDER UPDATE 83: the page waits well on a first open
   wireOutLinks(d, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
@@ -1334,6 +1338,8 @@ init();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);
 wireCrumbs(document);   // the up key and Copy link of the breadcrumb trail (CONNECT UPDATE 71.5)
+/** The browser prepares the one big tap handler while nothing else happens, so the first real tap does not wait for it ("keep" does nothing). */
+((globalThis as { requestIdleCallback?: (f: () => void, o: { timeout: number }) => number }).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 200)))(() => act("keep"), { timeout: 1500 });
 void NAME_INFO_KEYS;   // this page carries the one-line descriptions, so search and the name notes say what each product does
 
 /** The device's own on-screen keyboard (owner, 2026-11-27): typing opens the keyboard drawn inside the device screen, never the tester's own. */

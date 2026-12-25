@@ -45,6 +45,8 @@ def imported_modules(emulator):
 # Pages that draw a chat only in their later part (LynkChat's team inbox in the owner's browser; ts/src/later.ts): the chat's words
 # and the two profile pictures travel with them too, although the first part never names the chat.
 LATE_CHAT = ("owner-web",)
+# The same for LIVE ALERTS: sea, air, stock and project pages draw an alert only in the later part (tests/test_alerts.py checks every page).
+LATE_ALERTS = ("owner-web", "merchant-phone")
 
 
 def shared_folders(emulator):
@@ -52,7 +54,7 @@ def shared_folders(emulator):
         src = f.read()
     mods = imported_modules(emulator)
     deep = [folder for module, folder in DEEP_WORDS if module in mods]
-    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep + ([os.path.join("web", "chat")] if emulator in LATE_CHAT else [])))
+    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep + ([os.path.join("web", "chat")] if emulator in LATE_CHAT else []) + ([os.path.join("web", "alerts")] if emulator in LATE_ALERTS else [])))
 
 
 def _packs(base):
