@@ -379,5 +379,8 @@
  "wy_el_r_unsafe": "It seems unsafe",
  "wy_el_r_misleads": "It pretends to be something else",
  "wy_el_r_broken": "It does not work",
- "wy_el_r_data": "It asks for too much"
+ "wy_el_r_data": "It asks for too much",
+ "wy_su_act_work_apps": "change your team's work apps",
+ "wy_el_rule_device": "Your business allows this only on a device your account already knows.",
+ "wy_el_rule_country": "Your business does not allow this from where you are now."
 }

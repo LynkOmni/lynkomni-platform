@@ -116,9 +116,9 @@ class Tasks(Base):
             app, _ = self.company(i); sec = self.e.register(app, f"dev{i}", [CB], "So your books are there on every device", ("name",), (), "server", OUT, "fresh", T, work="work")["client_secret"]
             for x in ("staff1", "staff2"): self.e.look(app, x, True, now=T)
             q = self.ask(app, scope="openid name", now=T + i * 400); self.assertEqual(self.e.shown(self.jo, q, T + i * 400)["workspaces"], [])
-            with self.assertRaises(PermissionError): self.m.allow(org, self.jo, app)
+            with self.assertRaises(PermissionError): self.m.allow(org, self.jo, app, token="fresh")
             with self.assertRaises(PermissionError): self.e.answer(self.jo, self.tok, q, True, (), T + i * 400, org=org)
-            self.m.allow(org, "boss", app, roles=i == 0, now=T); self.assertEqual([w["name"] for w in self.e.shown(self.jo, q, T + i * 400)["workspaces"]], ["Kigali Foods"])
+            self.m.allow(org, "boss", app, roles=i == 0, now=T, token="fresh"); self.assertEqual([w["name"] for w in self.e.shown(self.jo, q, T + i * 400)["workspaces"]], ["Kigali Foods"])
             r = self.swap(parse_qs(urlsplit(self.e.answer(self.jo, self.tok, q, True, (), T + i * 400, org=org)).query)["code"][0], T + i * 400 + 1, app, sec); c = E.read(r["id_token"], self.keys()); self.assertEqual((c["org_name"], c.get("org_role")), ("Kigali Foods", "manager" if i == 0 else None)); self.assertNotIn(org, json.dumps(c)); apps.append(r["access_token"])
         self.assertEqual([len(x["people"]) for x in self.m.report_for(org, "boss")["apps"]], [1] * 14); five = T + 14 * 400; idp.remove_member("boss", org, self.jo); self.e.tell(five + 59); self.assertEqual(self.e.apps(self.jo, five + 60), [])
         for a in apps: self.refused("invalid_token", self.e.userinfo, a, five + 60)

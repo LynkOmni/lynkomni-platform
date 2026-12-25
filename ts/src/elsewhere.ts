@@ -7,7 +7,7 @@ export type ElFact = keyof typeof ELSEWHERE.facts;
 export type ElWant = "needs" | "wants" | "off";
 /** The facts an app may ask for beside its own number for the person. */
 export const EL_FACTS = (Object.keys(ELSEWHERE.facts) as ElFact[]).filter((f) => f !== "openid");
-export interface ElSetup { redirects: string[]; purpose: string; facts: Record<string, ElWant>; server: boolean; signOut: string; company: string; work: "person" | "either" | "work"; stay: boolean }
+export interface ElSetup { redirects: string[]; purpose: string; facts: Record<string, ElWant>; server: boolean; signOut: string; company: string; work: "person" | "either" | "work"; stay: boolean; /** The name of an older app that only knows SAML; empty for every other. */ entity?: string }
 
 /** May an app be answered at this address? A developer's own computer only for the app's own team. */
 export function elRedirectOk(url: string, team: boolean): boolean {
@@ -15,7 +15,8 @@ export function elRedirectOk(url: string, team: boolean): boolean {
   return (team && /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?(\/[^#]*)?$/.test(url)) || devEndpointProblem(url) === null;
 }
 /** What is wrong with a setup, or null: the addresses, the reason, or the address told of a sign-out. */
-export function elProblem(s: ElSetup): "back" | "why" | "out" | null {
+export function elProblem(s: ElSetup): "back" | "why" | "out" | "entity" | null {
+  if (s.entity !== undefined && (!/^\S{4,1000}$/.test(s.entity) || s.redirects.length !== 1)) return "entity";
   if (!s.redirects.length || s.redirects.length > ELSEWHERE.limits.redirects || !s.redirects.every((u) => elRedirectOk(u, true))) return "back";
   const n = [...s.purpose.trim()].length; if (n < 10 || n > 200) return "why";
   return s.signOut && devEndpointProblem(s.signOut) !== null ? "out" : null;

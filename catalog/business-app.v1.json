@@ -1336,6 +1336,17 @@
    "path": "/business/settings/suggestions"
   },
   {
+   "id": "work_apps",
+   "blueprint": "101",
+   "items": [
+    "allow",
+    "people",
+    "rules",
+    "history"
+   ],
+   "path": "/business/settings/work-apps"
+  },
+  {
    "id": "role_inbox",
    "blueprint": "71.7",
    "items": [

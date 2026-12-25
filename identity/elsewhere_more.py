@@ -141,9 +141,10 @@ class More:
         return s.a.auth.db.execute("select email from identities where person=?", (s.e._split(r[1])[0],)).fetchone()[0]
 
     # ---- work accounts: only what the organisation's owner allows
-    def allow(s, org, by, app, on=True, roles=False, people=None, now=None):
+    def allow(s, org, by, app, on=True, roles=False, people=None, now=None, token=None):
         """The organisation's owner lets its people sign in to this app with their work account; for everyone, or only the roles named."""
         if s.a.idp.role_of(by, org) != "owner": raise PermissionError("only the organisation's owner allows a work app")
+        s.e.work._fresh(by, token, now)
         if on: s.db.execute("insert or replace into el_org values(?,?,?,?,?,?)", (org, app, by, _now(now), int(bool(roles)), json.dumps(sorted(people)) if people else None))
         else: s.db.execute("delete from el_org where org=? and app=?", (org, app))
         s.db.execute("insert into el_orglog values(?,?,?,?,?)", (org, app, by, "allowed" if on else "stopped", _now(now))); s.db.commit()
@@ -162,7 +163,7 @@ class More:
         for app, who, at, people in s.db.execute("select app,by,at,people from el_org where org=? order by at", (org,)).fetchall():
             users = [s.e._split(w)[0] for (w,) in s.db.execute("select person from el_yes where app=?", (app,)).fetchall() if s.e._split(w)[1] == org and s.e._yes(app, w)]
             out.append({"app": s.e.dev._app(app)["name"], "allowed_by": s.a._lynkid(who), "at": at, "roles": json.loads(people) if people else None, "people": sorted(s.a._lynkid(p) for p in users)})
-        return {"apps": out, "changes": [{"app": s.e.dev._app(a)["name"], "by": s.a._lynkid(b), "what": w, "at": at} for a, b, w, at in s.db.execute("select app,by,what,at from el_orglog where org=? order by at", (org,)).fetchall()]}
+        return {"apps": out, "changes": [{"app": s.e.dev._app(a)["name"] if a else None, "by": s.a._lynkid(b), "what": w, "at": at} for a, b, w, at in s.db.execute("select app,by,what,at from el_orglog where org=? order by at", (org,)).fetchall()]}
 
     # ---- what reports say, and the stop button
     def reported(s, staff):
@@ -239,7 +240,7 @@ class More:
 
     # ---- once a minute, after the first half's own round
     def tick(s, t):
-        n = s._send(t); s.e.build.tick(t)
+        n = s._send(t); s.e.build.tick(t); s.e.work.step(t)
         for (app,) in s.db.execute("select distinct app from el_sites where good is not null and good<=?", (t - E.LIM["prove_days"] * DAY,)).fetchall():
             if not s.proved(app, t): s.db.execute("update el_sites set good=null where app=? and good<=?", (app, t - (E.LIM["prove_days"] + E.LIM["prove_grace_days"]) * DAY))
         s.db.execute("delete from el_devices where at<?", (t - DAY,)); s.db.execute("delete from el_guess where at<?", (t - DAY,)); s.db.execute("delete from el_old where until<?", (t,)); s.db.execute("delete from el_fresh where ask not in (select ask from el_asks)"); s.db.commit(); return n

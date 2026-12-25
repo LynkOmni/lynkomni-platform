@@ -41,6 +41,8 @@ class SignInElsewhere:
         create table if not exists el_fresh(ask text primary key, max_age int);""")
         from identity.elsewhere_more import More
         from identity.elsewhere_build import Build
+        from identity.elsewhere_work import Work
+        s.work = Work(s)      # an organisation's own rules, who joined and left, and older apps
         s.build = Build(s)    # practice, what is still to do, changes that wait, a second look and leaving
         s.plus = More(s)      # other screens, danger signals, Hide my email, the apps an organisation allows and the stop button
 
@@ -75,7 +77,7 @@ class SignInElsewhere:
         """An app that only signs people in: it reads nothing of any business."""
         return s.dev.create_app(person, name, [], now=now, sign_in_only=True)
     def _mark(s, app):
-        r = s._reg(app); return hashlib.sha256(json.dumps([s.dev._app(app)["name"], *(r[k] for k in ("redirects", "needs", "wants", "purpose", "kind", "sign_out", "stay", "company", "work"))]).encode()).hexdigest()
+        r = s._reg(app); return hashlib.sha256(json.dumps([s.dev._app(app)["name"], *(r[k] for k in ("redirects", "needs", "wants", "purpose", "kind", "sign_out", "stay", "company", "work")), *([s.work.entity(app)] if s.work.entity(app) else [])]).encode()).hexdigest()
     def look(s, app, person, yes, note="", now=None):
         """A person at LynkOmni looks at exactly what is registered: who owns it, the addresses, the reason and the facts. An email address takes two different people."""
         if not s.dev.hub.staff(person) or s.dev.role(app, person): raise PermissionError("only a reviewer at LynkOmni who is not on the app's team")
@@ -187,12 +189,12 @@ class SignInElsewhere:
         else: s.db.execute("update el_yes set last=?, reminded=null where app=? and person=?", (t, app, who))
         if hide is not None: s.plus.hide(who, app, hide)
         s.db.commit(); s.a.emit(person, "SignedInElsewhere", {"lynkid": s.a._lynkid(person), "app": app, "first": first}, now); return who, given
-    def answer(s, person, session, ask, yes, facts=(), now=None, token=None, org=None, hide=None):
+    def answer(s, person, session, ask, yes, facts=(), now=None, token=None, org=None, hide=None, country=None):
         """The person's yes or no, from their own signed-in session. A yes gives a code that works once; the browser goes back to the app's address."""
         t = _now(now); q = s._asked(ask, now); s.shown(person, ask, now, org); reg = s._reg(q["app"])
         if org and (reg["work"] == "person" or not s.plus.may_work(q["app"], person, org)): raise PermissionError("choose one of your own workspaces whose owner allowed this app")
         if yes and not org and reg["work"] == "work": raise PermissionError("this app is for businesses: choose which one signs in")
-        f = s.db.execute("select max_age from el_fresh where ask=?", (ask,)).fetchone(); row = s._ready(person, session, yes, now, token, None if f is None else f[0])
+        f = s.db.execute("select max_age from el_fresh where ask=?", (ask,)).fetchone(); own = s.work.check(person, org, country, now) if yes and org else None; row = s._ready(person, session, yes, now, token, min((x for x in (own, f and f[0]) if x is not None), default=None))
         if s.db.execute("update el_asks set used=1, person=? where ask=? and used=0", (person, ask)).rowcount != 1: raise Refused("access_denied", "this request is over: start again in the app")
         s.db.commit()
         s.plus.count(q["app"], "yes" if yes else "no", t)
@@ -232,9 +234,11 @@ class SignInElsewhere:
         if t >= r[6] + E.LIM["code_s"] or r[2] != redirect_uri or not E.verifier_ok(code_verifier, r[5]) or not set(facts) <= set(s._yes(app, person, now)): raise no
         return s._give(app, person, facts, key, d, r[7], t, now, nonce=r[4], family=secrets.token_hex(8) if r[9] else None)
     def _give(s, app, person, facts, key, code, signed_in, t, now, nonce=None, family=None):
-        access = "lka_" + secrets.token_urlsafe(32); s.db.execute("insert into el_tokens values(?,?,?,?,?,?,?)", (lookup_digest(access), code, app, person, json.dumps(facts), t + E.LIM["token_s"], key)); out = {}
+        over = s.work.ends(person, signed_in)
+        if over and t >= over: raise Refused("invalid_grant", "the organisation's time for one sign-in is over: sign in again")
+        access = "lka_" + secrets.token_urlsafe(32); s.db.execute("insert into el_tokens values(?,?,?,?,?,?,?)", (lookup_digest(access), code, app, person, json.dumps(facts), min(t + E.LIM["token_s"], over or t + E.LIM["token_s"]), key)); out = {}
         if family: out["refresh_token"] = "lkr_" + secrets.token_urlsafe(32); s.db.execute("insert into el_stay values(?,?,?,?,?,?,?,?,?,0)", (lookup_digest(out["refresh_token"]), family, code, app, person, json.dumps(facts), key, t, signed_in))
-        s.db.commit(); claims = {"iss": E.ISSUER, "aud": app, "sub": s._sub(app, person), "iat": int(t), "exp": int(t) + E.LIM["id_token_s"], "auth_time": int(signed_in), **({"nonce": nonce} if nonce else {}), **s._values(person, facts, now, app)}
+        s.db.commit(); claims = {"iss": E.ISSUER, "aud": app, "sub": s._sub(app, person), "iat": int(t), "exp": int(t) + E.LIM["id_token_s"], "auth_time": int(signed_in), **({"nonce": nonce} if nonce else {}), **({"session_expires_at": int(over)} if over else {}), **s._values(person, facts, now, app)}
         return {"access_token": access, "token_type": "DPoP" if key else "Bearer", "expires_in": E.LIM["token_s"], "scope": " ".join([*facts, *([E.STAY] if family else [])]), "id_token": E.sign(s._key(t), claims), **out}
     def _again(s, app, reg, refresh, key, t, now):
         """A refresh key works once and gives the next one. One used twice was copied: the whole family ends, the app's person included, and the app is told."""

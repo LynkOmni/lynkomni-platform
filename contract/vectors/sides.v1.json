@@ -1119,6 +1119,14 @@
    "side": "external"
   },
   {
+   "address": "/business/settings/work-apps",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/settings/work-apps",
+   "side": "external"
+  },
+  {
    "address": "/business/team-inbox",
    "side": "internal"
   },
@@ -2433,6 +2441,14 @@
    "kind": "mirrored"
   },
   {
+   "path": "/business/settings/work-apps",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/settings/work-apps",
+   "kind": "mirrored"
+  },
+  {
    "path": "/business/team-inbox",
    "kind": "mirrored"
   },
@@ -2929,6 +2945,10 @@
   {
    "workspace": "/business/settings/suggestions",
    "storefront": "/external/business/settings/suggestions"
+  },
+  {
+   "workspace": "/business/settings/work-apps",
+   "storefront": "/external/business/settings/work-apps"
   },
   {
    "workspace": "/business/team-inbox",

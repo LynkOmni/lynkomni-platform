@@ -7,6 +7,7 @@ export interface ElShown {
   /** The person's own display name and username. */ me: { name: string; username: string };
   /** The workspaces that may sign in instead, when the app is also for businesses; empty when it is not. */ workspaces: readonly { id: string; name: string }[]; as: string;
   facts: readonly { fact: string; needed: boolean; value: string }[];
+  /** The organisation's own rule stops this sign-in: the device is new, or the place is not one of its countries. */ rule?: "device" | "country" | "";
   /** Hide my email: undefined when the app does not ask for the address. */ hide?: boolean;
 }
 /** Signing in on a TV, a kiosk or a car: the code typed or scanned, then the number that stands on that screen. */
@@ -32,8 +33,8 @@ export function elYesHtml(look: ElLook, x: ElShown, picked: ReadonlySet<string>)
     ${x.again ? `<p class="wy-note">${elEsc(t("wy_el_before"))}</p>` : `<h2>${elEsc(t("wy_el_why"))}</h2><p class="wy-note" data-names="off" dir="auto">${elEsc(x.purpose)}</p>`}
     <h2>${elEsc(t("wy_el_gets", { app: x.app }))}</h2><ul class="wy-rows">${x.facts.map(fact).join("")}</ul>${x.hide === undefined || x.again ? "" : `<label class="wy-check"><input type="checkbox" data-act="el:hide"${x.hide ? " checked" : ""}><span class="wy-main"><span class="wy-nm">${elEsc(t("wy_el_hide"))}</span>${elSub(t("wy_el_hide_how", { app: x.app }))}</span></label>`}
     <p class="wy-note">${elEsc(t("wy_el_never"))}</p>${x.stays ? `<p class="wy-note">${elEsc(t("wy_el_stays"))}</p>` : ""}${x.teamOnly ? `<p class="wy-note"><strong>${elEsc(t("wy_el_team"))}</strong></p>` : ""}
-    <div class="wy-btns">${elBtn(look, "no", t("wy_not_now"))}${elBtn(look, "yes", x.again ? t("wy_el_again", { name: x.me.name }) : t("wy_el_yes"), "primary", " data-wait")}</div>
-    <p class="wy-sub">${elEsc(t("wy_el_back", { site: x.goesTo }))}</p></div></div>`;
+    <div class="wy-btns">${elBtn(look, "no", t("wy_not_now"))}${x.rule ? "" : elBtn(look, "yes", x.again ? t("wy_el_again", { name: x.me.name }) : t("wy_el_yes"), "primary", " data-wait")}</div>
+    ${x.rule ? `<p class="wy-note"><strong>${elEsc(t(x.rule === "device" ? "wy_el_rule_device" : "wy_el_rule_country"))}</strong></p>` : ""}<p class="wy-sub">${elEsc(t("wy_el_back", { site: x.goesTo }))}</p></div></div>`;
 }
 /** Opened inside another app's window, where that app could read what is typed: nothing can be typed here, only the way out is shown. */
 export function elInsideHtml(look: ElLook): string { return `<div class="wy-auth-wrap"><div class="wy wy-auth"><h1>${elEsc(look.t("wy_el_inside"))}</h1></div></div>`; }

@@ -618,6 +618,10 @@
     "via": "tap"
    },
    {
+    "screen": "work_apps",
+    "via": "tap"
+   },
+   {
     "screen": "recycle_bin",
     "via": "tap"
    },

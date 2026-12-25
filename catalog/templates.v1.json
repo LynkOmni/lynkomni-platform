@@ -466,6 +466,9 @@
   "suggestions": {
    "template": "settings"
   },
+  "work_apps": {
+   "template": "settings"
+  },
   "developers": {
    "template": "list"
   }

@@ -9393,5 +9393,9 @@
  "dp_si_next": "Your change waits until LynkOmni has looked. Your app works as before.",
  "dp_si_again": "Ask another person to look",
  "dp_si_leave": "Stop using Continue with LynkOmni",
- "dp_si_leave_rule": "People hear it at least 30 days before, so nobody is locked out."
+ "dp_si_leave_rule": "People hear it at least 30 days before, so nobody is locked out.",
+ "dp_si_saml": "My app only knows SAML",
+ "dp_si_entity": "SAML name of your app (entity ID)",
+ "dp_si_meta": "Give your app this address: {url}",
+ "dp_si_bad_entity": "An older app needs its SAML name and exactly one address."
 }

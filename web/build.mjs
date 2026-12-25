@@ -126,6 +126,7 @@ for (const e of EMULATORS) {
   }
   // PERMISSIONS UPDATE (owner 2026-12-08): a page that asks for device access or shows team roles carries the one permissions part
   if (appSrc.includes("ts/src/permissions.js") && !e.modules.includes("ts/src/permissions.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/permissions.generated.js", "ts/src/permissions.js");
+  if (appSrc.includes("ts/src/workapps.js")) e.modules.splice(e.modules.length - 1, 0, ...["ts/src/elsewhere.generated.js", "ts/src/devrules.js", "ts/src/workapps.js"].filter((m) => !e.modules.includes(m)));   // work apps: the owner's page (Continue with LynkOmni)
   if (appSrc.includes("ts/src/suggestview.js") && !e.modules.includes("ts/src/suggestview.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/suggest.generated.js", "ts/src/suggest.js", "ts/src/suggestview.js");   // suggested connections: the rules, then the card part
   // DRIVER UPDATE D26: a page that shows the Hardware page carries its rules, its engine and its one view
   if (appSrc.includes("ts/src/hwview.js")) e.modules.splice(e.modules.length - 1, 0, ...["ts/src/sha256.js", "ts/src/drivers.generated.js", "ts/src/drivers.js", "ts/src/errorbox.js"].filter((m) => !e.modules.includes(m)), "ts/src/hwrules.generated.js", "ts/src/hwrules.js", "ts/src/hwlive.js", "ts/src/hwview.js");

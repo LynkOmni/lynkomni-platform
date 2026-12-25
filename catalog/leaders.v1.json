@@ -5699,9 +5699,9 @@
     {
      "id": "sign_in_elsewhere",
      "leader": "Signs people in to other companies' apps",
-     "lynkomni": "In part: Continue with LynkOmni works on the open standards for people, on another screen with a code, and for developers (practice people, checker, safe changes, ready button and guide), with danger signals and Hide my email; still to come: the owner's page for work apps, joining and leaving through SCIM, older apps through SAML, and the browser's own sign-in window",
+     "lynkomni": "In part: Continue with LynkOmni works on the open standards for people, on another screen with a code, and for developers (practice people, checker, safe changes, ready button and guide), with danger signals, Hide my email, the owner's page for work apps with the organisation's own rules, people joining and leaving through SCIM, and older apps through SAML; still to come: the browser's own sign-in window, which waits for the outside security review",
      "built": false,
-     "where": "identity/elsewhere.py, core/elsewhere.py",
+     "where": "identity/elsewhere.py, identity/elsewhere_work.py, core/elsewhere_work.py, ts/src/workapps.ts",
      "build_in": "11"
     },
     {

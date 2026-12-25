@@ -35,6 +35,10 @@ class PracticeWeb:
     def post(s, url, headers, body, timeout_s):
         s.got.append((url, headers, body)); a = s.answers.get(url, 200)
         return a.pop(0) if isinstance(a, list) else a
+    def send(s, method, url, headers, body, timeout_s):
+        """A request whose answer is read too: (status, words). A new record gets a number."""
+        s.got.append((f"{method} {url}", headers, body)); a = s.answers.get(f"{method} {url}"); a = a.pop(0) if isinstance(a, list) and a else a
+        return a if a else (201, json.dumps({"id": f"r{len(s.got)}"})) if method == "POST" else (200, "{}")
 
 
 class Developers:

@@ -8,6 +8,6 @@ declare module "node:crypto" {
 declare module "node:fs" { export function readFileSync(path: string, enc: string): string; }
 declare module "node:test" { export function test(name: string, fn: () => void | Promise<void>): void; }
 declare module "node:assert/strict" { const assert: { equal(a: unknown, b: unknown, m?: string): void; notEqual(a: unknown, b: unknown, m?: string): void;
-  ok(v: unknown, m?: string): void; throws(fn: () => unknown, m?: unknown): void; deepEqual(a: unknown, b: unknown, m?: string): void; }; export default assert; }
+  ok(v: unknown, m?: string): void; throws(fn: () => unknown, m?: unknown): void; deepEqual(a: unknown, b: unknown, m?: string): void; match(v: string, re: RegExp, m?: string): void; doesNotMatch(v: string, re: RegExp, m?: string): void; }; export default assert; }
 declare const process: { cwd(): string };
 declare const Buffer: { from(s: string, enc?: string): { toString(enc: string): string } };
