@@ -112,3 +112,18 @@ def recipe_problems(r, length_ms):
     if r.get("fade_in_ms", 0) + r.get("fade_out_ms", 0) > max(left, 0) and not {"fade_in_ms", "fade_out_ms"} & set(out):
         out.append("fades")
     return out
+
+
+def night_volume(volume, group, hour):
+    """Softer at night, only when the person asked for it: half as loud from 21:00 to 07:00, never for danger or security."""
+    n = CHOOSE["night"]
+    if group in n["never_for"] or not (hour >= n["from_hour"] or hour < n["to_hour"]):
+        return volume
+    return volume * n["volume_pct"] // 100
+
+
+def with_set(prefs, name):
+    """A ready set for every group at once; what the person made or picked themselves stays."""
+    own = lambda c: c and c["source"] in ("file", "recording")
+    s, g = CHOOSE["sets"][name], {k: v for k, v in (prefs.get("group") or {}).items() if own(v)}
+    return {**prefs, "all": prefs["all"] if own(prefs.get("all")) else s["all"], "group": {**{k: v for k, v in s.items() if k != "all"}, **g}}

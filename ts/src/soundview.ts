@@ -4,8 +4,9 @@
 import { noticeHtml } from "./errorbox.js";
 import { SOUND_CHOICE, SOUND_EDIT } from "./soundchoice.generated.js";
 import { alike, applyRecipe, joinSounds, loudnessDb, mixDown, soundMs, soundPicture, toRate, vibrationFrom, wavFile } from "./soundedit.js";
-import { pickSound, recipeProblems, soundProblem } from "./sounds.js";
-import type { SoundPick, SoundPlan, SoundPrefsFor, SoundRecipe, SoundRepeat, SoundSource } from "./sounds.js";
+import { randomBelow } from "./emulator.js";
+import { pickSound, recipeProblems, soundProblem, withSet } from "./sounds.js";
+import type { SoundPick, SoundPlan, SoundPrefsFor, SoundRecipe, SoundRepeat, SoundSet, SoundSource } from "./sounds.js";
 import { dropFile, keepFile, keepValue, keptFile, keptFileNames } from "./storage.js";
 import { SY_FILES, SY_KEY, loadPicks, playPlan, stopSound, syContext, sySamples } from "./soundplay.js";
 import type { KeptSound } from "./soundplay.js";
@@ -33,6 +34,17 @@ export class SoundHost {
     if (row === "all") { if (c) this.prefs.all = c; else delete this.prefs.all; }
     else { const g = { ...this.prefs.group }; if (c) g[row] = c; else delete g[row]; this.prefs.group = g; }
     this.keep();
+  }
+  /** Learn your sounds (point 135): one group sounds, the person says which; three to choose from, never timed and never scored. */
+  game: { want: SoundRow; from: SoundRow[]; said: SoundRow | null } | null = null;
+  private play(): void {
+    const heard = SOUND_ROWS.filter((r) => r !== "all" && !["silent", "vibrate"].includes(this.plan(r).source)); if (heard.length < 3) { this.game = null; return; }
+    const from = [...heard]; while (from.length > 3) from.splice(randomBelow(from.length), 1);
+    const want = from[randomBelow(3)]!; this.game = { want, from, said: null }; this.sound(want);
+  }
+  private sound(row: SoundRow): void {
+    const p = this.plan(row), tone: SoundPlan = { ...p, source: "lynk", repeat: "once" };
+    void playPlan({ ...p, repeat: "once" }, true, row).then((done) => { if (!done) void playPlan(tone, true, row); });
   }
   begin(row: SoundRow): void {
     stopSound(); this.playing = false; this.saved = ""; this.near = null; this.open = row;
@@ -99,7 +111,7 @@ export class SoundHost {
     const d = this.draft; if (!d) return;
     if (this.playing) { stopSound(); this.playing = false; this.o.redraw(); return; }
     const x = this.result();
-    if (d.source === "lynk") void playPlan({ source: "lynk", id: null, from: "all", volume: d.volume, repeat: "once", pause_ms: 0, fallback: null });
+    if (d.source === "lynk") void playPlan({ source: "lynk", id: null, from: "all", volume: d.volume, repeat: "once", pause_ms: 0, fallback: null }, true, this.open && this.open !== "all" ? this.open : "other");
     else if (x) this.playing = sySamples(x, SOUND_EDIT.rate, d.volume, d.repeat === "once" ? 1 : 3, SOUND_CHOICE.pause_ms.start, () => { this.playing = false; this.o.redraw(); });
     this.o.redraw();
   }
@@ -128,7 +140,11 @@ export class SoundHost {
     if (!a.startsWith("sy:")) return false;
     if (!this.may) return true;
     const [, what = "", v = ""] = a.split(":"), d = this.draft;
-    if (what === "open") this.begin(v as SoundRow);
+    if (what === "set" && v in SOUND_CHOICE.sets) { this.shut(); this.prefs = withSet(this.prefs, v as SoundSet); this.keep(); this.saved = "device"; }
+    else if (what === "night") { this.prefs.night = !this.prefs.night; this.keep(); }
+    else if (what === "game") { if (v === "off") this.game = null; else if (v === "again" && this.game) this.sound(this.game.want); else this.play(); }
+    else if (what === "say" && this.game) this.game.said = v as SoundRow;
+    else if (what === "open") this.begin(v as SoundRow);
     else if (what === "shut") this.shut();
     else if (what === "src" && d) { stopSound(); this.playing = false; if (v === "same" && this.open) { void this.back(this.open); return true; } d.source = v as SoundSource; d.problem = null; if (v !== "file" && v !== "recording") { d.samples = null; d.bytes = null; d.recipe = {}; } if (SOUND_CHOICE.never_silent.includes(this.open as never) && SOUND_CHOICE.without_sound.includes(v as never)) d.problem = "never"; }
     else if (what === "rec") { if (this.recording) this.stopRecording(); else void this.record(); return true; }
@@ -193,7 +209,11 @@ export function soundChoiceHtml(h: SoundHost, t: T, icon: Icon, lang = "en"): st
   };
   const rows = SOUND_ROWS.map((row) => { const gone = h.plan(row === "all" ? "other" : row).fallback === "gone" && syOne(h.prefs, row)?.id;
     return `<li class="sy-item" data-sound-row="${row}"><div class="sy-head"><span class="sy-name">${E(`sy_g_${row}`)}</span><span class="sy-now">${syEsc(soundNow(h, row, t))}</span>${h.open === row ? "" : `<button type="button" class="sy-btn" data-act="sy:open:${row}"${h.may ? "" : " disabled"}>${E("sy_change")}</button>`}</div>${gone ? `<p class="sy-note">${E("sy_gone")}</p>` : ""}${h.open === row ? editor(row) : ""}</li>`; }).join("");
+  const g = h.game, name = (r: SoundRow): string => t(`sy_g_${r}`);
+  const game = `<div class="sy-row"><button type="button" class="sy-btn" data-act="sy:game:${g ? "off" : ""}" aria-expanded="${g !== null}">${E("sy_game")}</button></div>${g ? `<div class="sy-game"><p>${E("sy_game_q")}</p><div class="sy-row" role="group"><button type="button" class="sy-btn" data-act="sy:game:again">${E("sy_listen")}</button>${g.from.map((r) => `<button type="button" class="sy-btn" data-act="sy:say:${r}" aria-pressed="${g.said === r}">${syEsc(name(r))}</button>`).join("")}</div>${g.said ? `<p role="status">${syEsc(t(g.said === g.want ? "sy_game_yes" : "sy_game_no", { group: name(g.want) }))}</p><div class="sy-row"><button type="button" class="sy-btn" data-act="sy:game:next">${E("sy_game_next")}</button></div>` : ""}</div>` : ""}`;
   const near = h.alikeTo ? noticeHtml(t, { level: "info", text: t("sy_alike", { group: t(`sy_g_${h.alikeTo}`) }) }) : "";
   return `<section class="sy" aria-labelledby="syT"><h2 id="syT">${E("sy_title")}</h2><p class="sy-note">${E("sy_intro")}</p>${h.saved ? noticeHtml(t, { level: h.saved === "device" ? "success" : "warning", text: t(h.saved === "device" ? "sy_saved" : "sy_this_visit") }) : ""}${near}
-    <ul class="sy-list">${rows}</ul><p class="sy-note">${E("sy_browser")}</p></section>`;
+    <div class="sy-row" role="group" aria-label="${E("sy_sets")}"><span class="sy-lead">${E("sy_sets")}</span>${([["calm", E("sy_s_calm")], ["shop", E("sy_s_shop")], ["kitchen", E("sy_s_kitchen")], ["night_shift", E("sy_s_night_shift")], ["hearing", E("sy_s_hearing")]] as const).map(([k, w]) => `<button type="button" class="sy-btn" data-act="sy:set:${k}"${h.may ? "" : " disabled"}>${w}</button>`).join("")}</div><p class="sy-note">${E("sy_sets_note")}</p>
+    <div class="sy-row"><button type="button" class="sy-btn" data-act="sy:night:" aria-pressed="${h.prefs.night === true}"${h.may ? "" : " disabled"}>${E("sy_night")}</button></div><p class="sy-note">${E("sy_night_note")}</p>
+    <ul class="sy-list">${rows}</ul>${game}<p class="sy-note">${E("sy_browser")}</p></section>`;
 }

@@ -79,5 +79,19 @@
  "sy_cut_from": "Cut from",
  "sy_cut_to": "Cut to",
  "sy_cut_back": "Put the part back",
- "sy_add": "Add a sound at the end"
+ "sy_add": "Add a sound at the end",
+ "sy_sets": "Ready sets",
+ "sy_s_calm": "Calm",
+ "sy_s_shop": "Shop",
+ "sy_s_kitchen": "Kitchen",
+ "sy_s_night_shift": "Night shift",
+ "sy_s_hearing": "Hard of hearing",
+ "sy_sets_note": "This changes all groups at once. Your own sounds stay.",
+ "sy_night": "Softer at night",
+ "sy_night_note": "From 21:00 to 07:00. Danger and security stay loud.",
+ "sy_game": "Learn your sounds",
+ "sy_game_q": "Listen. Which group was that?",
+ "sy_game_yes": "Yes, that was {group}.",
+ "sy_game_no": "No, that was {group}.",
+ "sy_game_next": "Next sound"
 }

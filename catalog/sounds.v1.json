@@ -75,6 +75,144 @@
       "least": 0,
       "most": 100,
       "start": 80
+    },
+    "sets": {
+      "calm": {
+        "all": {
+          "source": "lynk",
+          "volume": 40,
+          "repeat": "once"
+        },
+        "danger": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "until_answered"
+        },
+        "security": {
+          "source": "lynk",
+          "volume": 60,
+          "repeat": "once"
+        },
+        "other": {
+          "source": "silent"
+        }
+      },
+      "shop": {
+        "all": {
+          "source": "lynk",
+          "volume": 60,
+          "repeat": "once"
+        },
+        "danger": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "until_answered"
+        },
+        "security": {
+          "source": "lynk",
+          "volume": 80,
+          "repeat": "once"
+        },
+        "orders": {
+          "source": "lynk",
+          "volume": 90,
+          "repeat": "three"
+        },
+        "money": {
+          "source": "lynk",
+          "volume": 80,
+          "repeat": "once"
+        },
+        "other": {
+          "source": "vibrate"
+        }
+      },
+      "kitchen": {
+        "all": {
+          "source": "vibrate"
+        },
+        "danger": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "until_answered"
+        },
+        "security": {
+          "source": "lynk",
+          "volume": 80,
+          "repeat": "once"
+        },
+        "orders": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "three"
+        },
+        "work": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "once"
+        },
+        "call": {
+          "source": "lynk",
+          "volume": 80,
+          "repeat": "once"
+        },
+        "other": {
+          "source": "silent"
+        }
+      },
+      "night_shift": {
+        "all": {
+          "source": "lynk",
+          "volume": 30,
+          "repeat": "once"
+        },
+        "danger": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "until_answered"
+        },
+        "security": {
+          "source": "lynk",
+          "volume": 60,
+          "repeat": "once"
+        },
+        "work": {
+          "source": "lynk",
+          "volume": 50,
+          "repeat": "once"
+        },
+        "other": {
+          "source": "silent"
+        }
+      },
+      "hearing": {
+        "all": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "three"
+        },
+        "danger": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "until_answered"
+        },
+        "security": {
+          "source": "lynk",
+          "volume": 100,
+          "repeat": "three"
+        }
+      }
+    },
+    "sets_note": "A set changes every group at once with LynkOmni's own tone for each group (design/tokens.v1.json group_*), so each group is heard apart; a file or recording the person chose stays. Danger is never softened.",
+    "night": {
+      "from_hour": 21,
+      "to_hour": 7,
+      "volume_pct": 50,
+      "never_for": [
+        "danger",
+        "security"
+      ],
+      "note": "Softer at night, only when the person switches it on; no microphone and nothing recorded."
     }
   },
   "edit": {

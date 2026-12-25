@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { pickSound, recipeProblems, soundForMessage, soundProblem } from "../src/sounds.js";
-import type { SoundPick, SoundPrefsFor, SoundRecipe } from "../src/sounds.js";
+import { nightVolume, pickSound, recipeProblems, soundForMessage, soundProblem, withSet } from "../src/sounds.js";
+import type { SoundPick, SoundPrefsFor, SoundRecipe, SoundSet } from "../src/sounds.js";
 import { alike, applyRecipe, changePitch, changeSpeed, joinSounds, lessNoise, loudnessDb, peakDb, soundMs, soundPicture, toRate, toneControl, trimSilence, vibrationFrom, wavFile } from "../src/soundedit.js";
 
 interface Vec { choices: SoundPick[]; problems: [number, string, string | null][]; prefs: SoundPrefsFor[]; pick: { prefs: number; group: string; kind: string | null; service: string | null; person: string | null; have: string[] | null; out: unknown }[];
@@ -70,4 +70,10 @@ test("the picture, the vibration, the file and any rate", () => {
 });
 test("two sounds that are alike are told apart from two that are not", () => {
   assert.ok(alike(tone(800, 700), tone(810, 720)) > 85); assert.ok(alike(tone(800, 700), tone(300, 700)) < 60); assert.equal(alike(tone(800, 300), tone(800, 900)), 0);
+});
+test("ready sets and softer at night agree with core/sounds.py; danger always sounds and is never softened", () => {
+  const W = V as unknown as { night: [number, string, number, number][]; sets: [number, SoundSet, SoundPrefsFor][]; prefs: SoundPrefsFor[] };
+  for (const [v, g, h, want] of W.night) assert.equal(nightVolume(v, g, h), want, `${v} ${g} ${h}`);
+  for (const [i, n, want] of W.sets) { const got = withSet(W.prefs[i]!, n); assert.deepEqual(got, want); for (const g of ["danger", "security"]) assert.equal(soundProblem(got.group![g]!, g), null, `${n} ${g}`); }
+  assert.deepEqual([nightVolume(100, "orders", 23), nightVolume(100, "danger", 23)], [50, 100]);
 });

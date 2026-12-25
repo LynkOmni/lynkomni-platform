@@ -8,7 +8,7 @@ export type SoundSource = keyof typeof SOUND_CHOICE.sources;
 export type SoundRepeat = (typeof SOUND_CHOICE.repeat)[number];
 export type SoundLevel = (typeof SOUND_CHOICE.order)[number];
 export interface SoundPick { source: SoundSource; id?: string; volume?: number; repeat?: SoundRepeat; pause_ms?: number; length_ms?: number; loudness_db?: number }
-export interface SoundPrefsFor { person?: Record<string, SoundPick>; kind?: Record<string, SoundPick>; service?: Record<string, SoundPick>; group?: Record<string, SoundPick>; all?: SoundPick }
+export interface SoundPrefsFor { person?: Record<string, SoundPick>; kind?: Record<string, SoundPick>; service?: Record<string, SoundPick>; group?: Record<string, SoundPick>; all?: SoundPick; /** softer from 21:00 to 07:00 */ night?: boolean }
 export interface SoundPlan { source: SoundSource; id: string | null; from: SoundLevel | "device"; volume: number; repeat: SoundRepeat; pause_ms: number; fallback: string | null }
 export interface SoundRecipe { start_ms?: number; end_ms?: number; cuts?: readonly (readonly [number, number])[]; gain_db?: number; fade_in_ms?: number; fade_out_ms?: number; bass_db?: number; middle_db?: number; treble_db?: number;
   speed_pct?: number; pitch?: number; even?: boolean; rising?: boolean; trim_silence?: boolean; less_noise?: boolean; clear_voice?: boolean }
@@ -61,4 +61,16 @@ export function recipeProblems(r: SoundRecipe, lengthMs: number): string[] {
   if (left > SOUND_EDIT.most_ms) out.push("too_long");
   if ((r.fade_in_ms ?? 0) + (r.fade_out_ms ?? 0) > Math.max(left, 0) && !out.includes("fade_in_ms") && !out.includes("fade_out_ms")) out.push("fades");
   return out;
+}
+
+/** Softer at night, only when the person asked for it (point 133): never for danger or security, no microphone. */
+export function nightVolume(volume: number, group: string, hour: number): number {
+  const n = SOUND_CHOICE.night;
+  return (n.never_for as readonly string[]).includes(group) || !(hour >= n.from_hour || hour < n.to_hour) ? volume : Math.floor((volume * n.volume_pct) / 100);
+}
+export type SoundSet = keyof typeof SOUND_CHOICE.sets;
+/** A ready set for every group at once (point 134); what the person made or picked themselves stays. */
+export function withSet(prefs: SoundPrefsFor, name: SoundSet): SoundPrefsFor {
+  const own = (c?: SoundPick): boolean => c !== undefined && soFile(c.source), s = SOUND_CHOICE.sets[name] as unknown as Record<string, SoundPick>, { all, ...rest } = s;
+  return { ...prefs, all: own(prefs.all) ? prefs.all! : { ...all! }, group: { ...rest, ...Object.fromEntries(Object.entries(prefs.group ?? {}).filter(([, c]) => own(c))) } };
 }

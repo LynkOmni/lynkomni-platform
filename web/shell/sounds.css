@@ -34,3 +34,5 @@
 @container (min-width: 640px) { .sy-more { grid-template-columns: 1fr 1fr; } }
 .sy-tick { display: flex; align-items: center; gap: 12px; min-block-size: 44px; overflow-wrap: anywhere; }
 .sy-tick input { inline-size: 22px; block-size: 22px; flex: none; margin: 0; accent-color: var(--brand-primary); }
+.sy-game { display: grid; gap: 8px; }
+.sy-game p { margin: 0; }

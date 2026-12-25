@@ -2,7 +2,7 @@
  *  on the sound screen (ts/src/soundview.ts) is the one heard, on any page. Where a page cannot play the device's own sound, the spare
  *  tone handed in plays instead: never silence for danger. Rules: ts/src/sounds.ts. Nothing leaves the device. */
 import { playSound } from "./keytones.js";
-import { pickSound } from "./sounds.js";
+import { nightVolume, pickSound } from "./sounds.js";
 import type { SoundPlan, SoundPrefsFor, SoundRecipe } from "./sounds.js";
 import { SOUNDS } from "./sounds.generated.js";
 import { loadPrefs } from "./soundprefs.js";
@@ -30,11 +30,12 @@ export function sySamples(x: Float32Array, rate: number, volume: number, times: 
 }
 /** Plays the plan of one message (ts/src/sounds.ts soundForMessage). Returns false when the device must play its own sound: the caller
  *  then shows the notification with the device's sound, or its spare tone. Never throws and never leaves danger silent. */
-export async function playPlan(plan: SoundPlan, vibration = true): Promise<boolean> {
+export async function playPlan(plan: SoundPlan, vibration = true, group = "other"): Promise<boolean> {
   const buzz = (p: number[]): void => { try { if (vibration && typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(p); } catch { /* no vibration here */ } };
   if (plan.source === "silent") return true;
   if (plan.source === "vibrate") { buzz([200, 100, 200]); return true; }
-  if (plan.source === "lynk") { playSound(SOUNDS, "confirm", { tones: true, vibration, volume: plan.volume < 34 ? "low" : plan.volume < 67 ? "medium" : "high" }); return true; }
+  if (plan.source === "lynk") { const say = (): void => playSound(SOUNDS, `group_${group}`, { tones: true, vibration, volume: plan.volume < 34 ? "low" : plan.volume < 67 ? "medium" : "high" });   // each group has its own pattern, so the ear knows which it is
+    say(); if (plan.repeat !== "once") for (let i = 1; i < 3; i++) setTimeout(say, i * plan.pause_ms); return true; }
   if (plan.source !== "device" && plan.id) {
     const f = await keptFile<KeptSound>(SY_FILES, plan.id), ac = syContext();
     if (f && ac) { try { const b = await ac.decodeAudioData(f.ready.slice(0)); buzz(f.vibration); return sySamples(b.getChannelData(0), b.sampleRate, plan.volume, plan.repeat === "three" ? 3 : 1, plan.pause_ms, () => undefined, plan.repeat === "until_answered"); } catch { return false; } }
@@ -43,5 +44,6 @@ export async function playPlan(plan: SoundPlan, vibration = true): Promise<boole
 }
 /** Rings for one group with the person's choice; spare plays where the device's own sound cannot be played from here. */
 export function ringFor(group: string, spare: () => void, o: { kind?: string; service?: string; person?: string; vibration?: boolean } = {}): void {
-  void playPlan(pickSound(loadPicks(), group, o), o.vibration ?? loadPrefs().vibration).then((done) => { if (!done) spare(); }, () => spare());
+  const prefs = loadPicks(), plan = pickSound(prefs, group, o); if (prefs.night) plan.volume = nightVolume(plan.volume, group, new Date().getHours());
+  void playPlan(plan, o.vibration ?? loadPrefs().vibration, group).then((done) => { if (!done) spare(); }, () => spare());
 }
