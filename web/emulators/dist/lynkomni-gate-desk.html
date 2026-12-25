@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4zqMTG9oR0LjMbPrMhl80CnPHfvB9FTmZaKHW6GXL7o='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-K4JOV/1ZHmmgMSq6MbrURNXKloDhRJdnHMWc4FgjkVg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Operator Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of the desk where a car park, an estate or a toll road sells to the public with LynkGate: sign in with your own PIN, sell a pass, a season permit or valet parking for cash or a card, give money back, settle a charge a driver says is wrong, and share a month's income between the landlord and the operator.">
@@ -9184,7 +9184,7 @@ function outsideHtml(mode, notes, t, icon, o) {
     const count = iconCount(notes), more = count - out.length;
     const list = `${out.length ? `<ul class="nx-list">${out.join("")}</ul>` : ""}${more > 0 ? `<p class="nx-more">${nxEsc(t("nx_new_n", { n: more }))}</p>` : out.length ? "" : `<p class="nx-more">${nxEsc(t("nx_nothing"))}</p>`}`;
     const undo = o.undo ? `<p class="nx-more"><button type="button" class="nx-btn" data-act="nx:undo:${nxEsc(o.undo.nid)}">${nxEsc(t("nx_f_undo", { n: o.undo.left }))}</button></p>` : ""; // ten seconds to change one's mind
-    return `<section class="nx-over nx-${mode}" aria-label="${nxEsc(t(mode === "locked" ? "nx_show_locked" : "nx_show_bar"))}">${mode === "locked" ? `<p class="nx-clock">${nxEsc(o.clock(o.now))}</p>` : ""}${undo}${list}
+    return `<section class="nx-over ${mode === "locked" ? "nx-locked" : "nx-bar"}" aria-label="${nxEsc(t(mode === "locked" ? "nx_show_locked" : "nx_show_bar"))}">${mode === "locked" ? `<p class="nx-clock">${nxEsc(o.clock(o.now))}</p>` : ""}${undo}${list}
     ${mode === "locked" && o.shared ? `<p class="nx-small">${nxEsc(t("nx_lock_shared"))}</p>` : ""}<button type="button" class="nx-btn nx-back" data-act="nx:open:">${nxEsc(t("nx_show_open"))}</button></section>`;
 }
 const outsideChoiceHtml = (mode, t) => `<label><span>${nxEsc(t("nx_show_as"))}</span> <select data-kit="outside">${[["open", t("nx_show_open")], ["bar", t("nx_show_bar")], ["locked", t("nx_show_locked")]].map(([v, w]) => `<option value="${v}"${mode === v ? " selected" : ""}>${nxEsc(w)}</option>`).join("")}</select></label>`;
@@ -11497,7 +11497,7 @@ function kitChange(k, el, business, sentBy) {
             k.cloud(v);
     }
     else if (w === "outside")
-        k.outside = el.value === "bar" || el.value === "locked" ? el.value : "open";
+        k.outside = el.value === "bar" ? "bar" : el.value === "locked" ? "locked" : "open";
     else if (w === "practice")
         k.practice = el.checked;
     else if (w === "firstopen") {

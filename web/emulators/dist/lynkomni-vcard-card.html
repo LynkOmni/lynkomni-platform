@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-KSw5NuUhcYgmJlnD3SKkSm9ckFgRUxwIfBjWRI4P44s='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-3lNMwV5y7bVji1eGu/v+lq0L7dKn7sAIHpaM6PZEiYk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkVCard Card</title>
 <meta name="description" content="Interactive emulator of the LynkVCard: the four tier faces as a real card that flips to its back, freeze (shown as frozen only when the issuer confirms) and card details shown only after a fresh check inside the licensed issuer's secure display, hidden again after a short time and never offline. No card number ever reaches this screen.">
@@ -7683,7 +7683,7 @@ function outsideHtml(mode, notes, t, icon, o) {
     const count = iconCount(notes), more = count - out.length;
     const list = `${out.length ? `<ul class="nx-list">${out.join("")}</ul>` : ""}${more > 0 ? `<p class="nx-more">${nxEsc(t("nx_new_n", { n: more }))}</p>` : out.length ? "" : `<p class="nx-more">${nxEsc(t("nx_nothing"))}</p>`}`;
     const undo = o.undo ? `<p class="nx-more"><button type="button" class="nx-btn" data-act="nx:undo:${nxEsc(o.undo.nid)}">${nxEsc(t("nx_f_undo", { n: o.undo.left }))}</button></p>` : ""; // ten seconds to change one's mind
-    return `<section class="nx-over nx-${mode}" aria-label="${nxEsc(t(mode === "locked" ? "nx_show_locked" : "nx_show_bar"))}">${mode === "locked" ? `<p class="nx-clock">${nxEsc(o.clock(o.now))}</p>` : ""}${undo}${list}
+    return `<section class="nx-over ${mode === "locked" ? "nx-locked" : "nx-bar"}" aria-label="${nxEsc(t(mode === "locked" ? "nx_show_locked" : "nx_show_bar"))}">${mode === "locked" ? `<p class="nx-clock">${nxEsc(o.clock(o.now))}</p>` : ""}${undo}${list}
     ${mode === "locked" && o.shared ? `<p class="nx-small">${nxEsc(t("nx_lock_shared"))}</p>` : ""}<button type="button" class="nx-btn nx-back" data-act="nx:open:">${nxEsc(t("nx_show_open"))}</button></section>`;
 }
 const outsideChoiceHtml = (mode, t) => `<label><span>${nxEsc(t("nx_show_as"))}</span> <select data-kit="outside">${[["open", t("nx_show_open")], ["bar", t("nx_show_bar")], ["locked", t("nx_show_locked")]].map(([v, w]) => `<option value="${v}"${mode === v ? " selected" : ""}>${nxEsc(w)}</option>`).join("")}</select></label>`;

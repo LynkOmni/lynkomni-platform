@@ -261,7 +261,7 @@ export function kitChange(k: EmKit, el: HTMLInputElement & HTMLSelectElement, bu
   const w = el.dataset["kit"]; if (!w) return false;
   if (w.startsWith("hw:")) { k.hw.set(w.slice(3), el.value); return true; }
   if (w === "link") { const v = el.value as Link; if (v === "request") k.offered(business, sentBy); else k.cloud(v); }
-  else if (w === "outside") k.outside = el.value === "bar" || el.value === "locked" ? el.value : "open";
+  else if (w === "outside") k.outside = el.value === "bar" ? "bar" : el.value === "locked" ? "locked" : "open";
   else if (w === "practice") k.practice = el.checked;
   else if (w === "firstopen") { k.setFirstOpen(el.checked); }
   else if (w === "quiet") k.quietHours = el.checked;

@@ -43,7 +43,7 @@ export function outsideHtml(mode: OutsideMode, notes: readonly OutsideNote[], t:
   const count = iconCount(notes), more = count - out.length;
   const list = `${out.length ? `<ul class="nx-list">${out.join("")}</ul>` : ""}${more > 0 ? `<p class="nx-more">${nxEsc(t("nx_new_n", { n: more }))}</p>` : out.length ? "" : `<p class="nx-more">${nxEsc(t("nx_nothing"))}</p>`}`;
   const undo = o.undo ? `<p class="nx-more"><button type="button" class="nx-btn" data-act="nx:undo:${nxEsc(o.undo.nid)}">${nxEsc(t("nx_f_undo", { n: o.undo.left }))}</button></p>` : "";   // ten seconds to change one's mind
-  return `<section class="nx-over nx-${mode}" aria-label="${nxEsc(t(mode === "locked" ? "nx_show_locked" : "nx_show_bar"))}">${mode === "locked" ? `<p class="nx-clock">${nxEsc(o.clock(o.now))}</p>` : ""}${undo}${list}
+  return `<section class="nx-over ${mode === "locked" ? "nx-locked" : "nx-bar"}" aria-label="${nxEsc(t(mode === "locked" ? "nx_show_locked" : "nx_show_bar"))}">${mode === "locked" ? `<p class="nx-clock">${nxEsc(o.clock(o.now))}</p>` : ""}${undo}${list}
     ${mode === "locked" && o.shared ? `<p class="nx-small">${nxEsc(t("nx_lock_shared"))}</p>` : ""}<button type="button" class="nx-btn nx-back" data-act="nx:open:">${nxEsc(t("nx_show_open"))}</button></section>`;
 }
 /** The reviewer's choice beside a device: LynkOmni open, the top bar, or the locked screen. */
