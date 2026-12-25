@@ -101,6 +101,7 @@ import type { DdLook, DeskDemo } from "../../../ts/src/deskdemo.js";
 import type { OtOrder, OutsideDesk, otSample } from "../../../ts/src/outsideview.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import type { CartDemo, CpLook } from "../../../ts/src/cartdemo.js";
+import { LiveArrivals, abAct, abNewForm, abStaffHtml, abWall } from "../../../ts/src/arriveboard.js";
 import { ScreenShow, ssAct, ssInput, ssManageHtml, ssNewForm, ssToday } from "../../../ts/src/screenshow.js";
 import type { OcFull, OcLook, OcStay } from "../../../ts/src/occupancylive.js";
 import { LiveVisits, vpAct, vpInput, vpManageHtml } from "../../../ts/src/visitlive.js";
@@ -381,6 +382,12 @@ function showCard(): string {
   const d = showToday(); if (!SHOW.log.length) { SHOW.add({ kind: "news", title: t("ss_h_title"), text: t("ss_h_text"), from: d, until: "" }, { id: "c1", role: "cashier" }, Date.now(), d); SHOW_FORM = ssNewForm(d); }
   return `<div class="card">${ssManageHtml(SHOW, SHOW_FORM, S.role, d, { t, icon: (id) => icon(id), day: (x) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", day: "numeric", month: "long" }).format(Date.parse(x)) })}</div>`;
 }
+/** What arrives and leaves at the business's place, for its big screens (ts/src/arriveboard.ts). Staff say what happens; an owner or a manager adds times. */
+const ARR = new LiveArrivals((h, d) => abWall(h, d, pack().tz, Date.now())), ARR_FORM = abNewForm();
+const arrTime = (ms: number): string => new Intl.DateTimeFormat(locale(), { timeZone: pack().tz, hour: "2-digit", minute: "2-digit" }).format(ms);
+function arriveCard(): string {
+  return `<div class="card" data-item="arrivals_board"><h2>${esc(t("ab_in"))} · ${esc(t("ab_out"))}</h2><p class="sub">${esc(t("ab_help"))}</p>${abStaffHtml(ARR, Date.now(), { t, locale: locale(), clock: arrTime, icon: (id) => icon(id), sample: "Accra" }, S.role === "owner" || S.role === "manager" ? ARR_FORM : undefined)}</div>`;
+}
 const quQr = (): string => pairCodeAt(Math.floor(Date.now() / 180_000));
 const QU_PAGES: Record<string, { title: string; draw: () => string }> = {
   queue_places: { title: "ppl_qu_place", draw: () => quSetupView(PH.q, quLook()) + `<div class="card" data-item="q_public_preview"><h2>${esc(t("ppl_qu_public"))}</h2>${quPublicView(PH.q, quLook())}</div>` },
@@ -389,7 +396,7 @@ const QU_PAGES: Record<string, { title: string; draw: () => string }> = {
   queue_reports: { title: "ppl_reports", draw: () => quReportsView(PH.q, quLook()) }, queue_reception: { title: "ppl_reception_title", draw: () => quReceptionView(PH.q, quLook()) },
   queue_counter: { title: "ppl_counter_title", draw: () => quCounterView(PH.q, quLook()) },
   queue_kiosk: { title: "ppl_qu_kiosk", draw: () => `<div class="card" data-item="kiosk_tickets">${quKioskView(PH.q, quLook())}</div>` },
-  queue_screen: { title: "ppl_qu_screen", draw: () => `<div class="card" data-item="calling_screen">${quScreenView(PH.q, quLook(), SPEAK.t, quQr())}</div><div class="card ph-cds" data-item="counter_displays"><h2>LynkCDisplay</h2>${PH.q.counters.map((c) => quCDisplayView(PH.q, c.id, quLook())).join("")}</div>${showCard()}` },
+  queue_screen: { title: "ppl_qu_screen", draw: () => `<div class="card" data-item="calling_screen">${quScreenView(PH.q, quLook(), SPEAK.t, quQr())}</div><div class="card ph-cds" data-item="counter_displays"><h2>LynkCDisplay</h2>${PH.q.counters.map((c) => quCDisplayView(PH.q, c.id, quLook())).join("")}</div>${arriveCard()}${showCard()}` },
 };
 /** LynkSurvey in full (ts/src/surveydesk.ts): each sub-page of app.lynkomni.com/survey. LynkKiosk, LynkDScreen, LynkCDisplay and the
  *  person's phone have their own emulators; their screens are shown here too, as a tablet on a stand or any screen would show them. */
@@ -2281,6 +2288,7 @@ function act(a: string): void {
   }
   if (a.startsWith("oc:") && FULL.act(a, ocLook)) { draw(); return; }
   if (vpAct(a, VISIT, visitWho())) { draw(); return; }
+  if (abAct(a, ARR, Date.now(), newId, ARR_FORM, (h) => abWall(h, 0, pack().tz, Date.now()))) { draw(); return; }
   if (ssAct(a, SHOW, SHOW_FORM, showWho(), Date.now(), showToday())) { draw(); return; }
   if (a.startsWith("qu:")) { PH.q.act(a, { online: online(), partner: !S.realUser, pairCode, redraw: draw }); draw(); return; }
   if (a.startsWith("sv:")) { PH.s.act(a, { online: online(), partner: !S.realUser, redraw: draw }); if (a === "sv:new" || a.startsWith("sv:edit:")) S.hub = "survey_new"; draw(); return; }
@@ -2466,6 +2474,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }
+  if (k === "ab:line" || k === "ab:place" || k === "ab:bay" || k === "ab:time") { ARR_FORM[k.slice(3) as "line"] = el.value.slice(0, 60); return; }
   if (ssInput(k, el.value, SHOW_FORM) || vpInput(k, el.value, VISIT) || (k === "oc:room" && FULL.input(k, el.value))) return;
   if (k.startsWith("qu:")) { if (el.tagName !== "SELECT" && PH.q.input(k, el.value)) draw(); return; }
   if (k.startsWith("sv:")) { if (el.tagName !== "SELECT" && PH.s.input(k, el.value)) draw(); return; }

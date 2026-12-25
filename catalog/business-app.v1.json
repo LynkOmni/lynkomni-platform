@@ -784,6 +784,7 @@
    "blueprint": "63 (NEW UPDATE 4, LynkQueue in full; build section 3B)",
    "items": [
     "calling_screen",
+    "arrivals_board",
     "counter_displays",
     "screen_show"
    ],
