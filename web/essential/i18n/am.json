@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "እንደገና ግዛ",
   "es_amount": "መጠን",
@@ -184,6 +184,7 @@
   "es_split_go": "ድርሻቸውን ጠይቅ",
   "es_start": "ጀምር",
   "es_stop": "ይህን አቁም",
+  "es_suggest": "ለእርስዎ ሐሳብ",
   "es_t_approval": "ለቤተሰብዎ የሚከፍለው ሰው እስኪስማማ እየተጠበቀ ነው።",
   "es_t_asking": "ተከፍሏል። አቅራቢው ገና በግልጽ አልመለሰም፣ ስለዚህ መጠየቃችንን እንቀጥላለን። ካልደረሰ ገንዘብዎ በሙሉ ይመለስልዎታል።",
   "es_t_delivered": "አቅራቢው አድርሶታል።",

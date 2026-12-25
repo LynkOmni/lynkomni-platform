@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Musuqmanta rantiy",
   "es_amount": "Qullqi",
@@ -184,6 +184,7 @@
   "es_split_go": "Rakinkuta mañakuy",
   "es_start": "Qallariy",
   "es_stop": "Kayta sayachiy",
+  "es_suggest": "Qampaq yuyaychay",
   "es_t_approval": "Aylluykipaq pagaqpa arí niynintam suyachkanchik.",
   "es_t_asking": "Pagasqaña. Quqqa manaraq sutillatachu kutichin, chaymi tapuchkallaniku. Mana qusqa kaptinqa, llapan qullqiykim kutimunqa.",
   "es_t_delivered": "Quqmi qurqanña.",

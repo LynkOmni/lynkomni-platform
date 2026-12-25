@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Bumili ulit",
   "es_amount": "Halaga",
@@ -184,6 +184,7 @@
   "es_split_go": "Hingin ang mga bahagi nila",
   "es_start": "Simulan",
   "es_stop": "Itigil ito",
+  "es_suggest": "Mungkahi para sa iyo",
   "es_t_approval": "Hinihintay ang pagpayag ng nagbabayad para sa sambahayan mo.",
   "es_t_asking": "Bayad na. Hindi pa malinaw ang sagot ng provider, kaya patuloy kaming nagtatanong. Kung hindi ito naihatid, babalik sa iyo ang lahat ng pera mo.",
   "es_t_delivered": "Naihatid na ito ng provider.",

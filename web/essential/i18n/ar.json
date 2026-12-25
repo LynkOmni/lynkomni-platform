@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "اشترِ مجددًا",
   "es_amount": "المبلغ",
@@ -184,6 +184,7 @@
   "es_split_go": "اطلب حصصهم",
   "es_start": "ابدأ",
   "es_stop": "أوقف هذا",
+  "es_suggest": "اقتراح لك",
   "es_t_approval": "بانتظار موافقة من يدفع عن أسرتك.",
   "es_t_asking": "تم الدفع. لم يرد المزود بوضوح بعد، لذلك نواصل السؤال. إن لم يُسلَّم، تستعيد كل أموالك.",
   "es_t_delivered": "سلّمه المزود.",

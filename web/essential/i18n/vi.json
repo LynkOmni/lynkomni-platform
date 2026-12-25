@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Mua lại",
   "es_amount": "Số tiền",
@@ -184,6 +184,7 @@
   "es_split_go": "Hỏi phần của họ",
   "es_start": "Bắt đầu",
   "es_stop": "Dừng việc này",
+  "es_suggest": "Gợi ý cho bạn",
   "es_t_approval": "Đang chờ người trả tiền cho gia đình bạn đồng ý.",
   "es_t_asking": "Đã trả. Nhà cung cấp chưa trả lời rõ, nên chúng tôi vẫn đang hỏi. Nếu không giao được, bạn nhận lại toàn bộ tiền.",
   "es_t_delivered": "Nhà cung cấp đã giao.",

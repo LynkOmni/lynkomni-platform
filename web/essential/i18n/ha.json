@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Sake saya",
   "es_amount": "Adadi",
@@ -184,6 +184,7 @@
   "es_split_go": "Nemi kasonsu",
   "es_start": "Fara",
   "es_stop": "Dakatar da wannan",
+  "es_suggest": "Shawara gare ka",
   "es_t_approval": "Ana jiran mai biya wa gidanku ya yarda.",
   "es_t_asking": "An biya. Mai samarwa bai amsa sarai ba tukuna, don haka muna ci gaba da tambaya. Idan ba a isar ba, za a mayar maka duk kuɗinka.",
   "es_t_delivered": "Mai samarwa ya isar.",

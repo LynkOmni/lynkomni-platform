@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "다시 구매",
   "es_amount": "금액",
@@ -184,6 +184,7 @@
   "es_split_go": "각자의 몫 요청하기",
   "es_start": "시작",
   "es_stop": "중지",
+  "es_suggest": "당신을 위한 제안",
   "es_t_approval": "가족의 결제를 맡은 사람의 동의를 기다리고 있습니다.",
   "es_t_asking": "결제되었습니다. 공급업체의 답이 아직 분명하지 않아 계속 묻고 있습니다. 제공되지 않았다면 전액을 돌려받습니다.",
   "es_t_delivered": "공급업체가 제공했습니다.",

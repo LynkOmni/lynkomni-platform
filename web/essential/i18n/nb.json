@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "134ea8287216e4e5d02f2239894cccb32a9478ef71d3db34acf922ff807fb956",
+ "source_sha256": "8ecef42d840efcd285c5fdace12c67abc1ddebee4de918844720b325772c04df",
  "texts": {
   "es_again": "Kjøp igjen",
   "es_amount": "Beløp",
@@ -184,6 +184,7 @@
   "es_split_go": "Be om andelene deres",
   "es_start": "Start",
   "es_stop": "Stopp dette",
+  "es_suggest": "Forslag til deg",
   "es_t_approval": "Venter på ja fra den som betaler for husholdningen din.",
   "es_t_asking": "Betalt. Leverandøren har ikke svart tydelig ennå, så vi fortsetter å spørre. Ble det ikke levert, får du alle pengene tilbake.",
   "es_t_delivered": "Leverandøren har levert.",
