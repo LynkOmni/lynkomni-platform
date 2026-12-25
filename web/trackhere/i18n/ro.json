@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Caută alt număr",
+  "kt_box": "Numărul de pe bonul dumneavoastră",
+  "kt_go": "Afișează",
+  "kt_how": "Țineți codul în fața cititorului sau scrieți numărul de sub el.",
+  "kt_how_type": "Scrieți numărul de sub cod.",
+  "kt_none": "Nu găsim acest număr.",
+  "kt_none_how": "Verificați-l și scrieți-l din nou sau întrebați personalul.",
+  "kt_offline": "Această căutare are nevoie de internet.",
+  "kt_offline_how": "Încercați din nou peste puțin timp sau întrebați personalul.",
+  "kt_phone": "Acest cod se deschide pe telefonul dumneavoastră.",
+  "kt_phone_how": "Scanați-l cu camera telefonului.",
+  "kt_private": "Aici se văd doar pașii, niciodată un nume sau o adresă.",
+  "kt_sub": "Comandă, livrare sau bon de ordine",
+  "kt_title": "Urmăriți o comandă"
+ }
+}

@@ -1132,6 +1132,14 @@
     "reason"
    ],
    "note": "Somebody asked the helper on a shared screen: answered, asked which, or sent to the staff, and why. Never what was asked."
+  },
+  "PlaceTrackerLooked": {
+   "written_by": "device",
+   "payload": [
+    "device_id",
+    "outcome"
+   ],
+   "note": "Somebody looked up a number on a shared screen: found, none, on their own phone, or offline. Never the number."
   }
  }
 }

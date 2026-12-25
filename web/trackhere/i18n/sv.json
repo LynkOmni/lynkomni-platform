@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Sök ett annat nummer",
+  "kt_box": "Numret på ditt kvitto eller din biljett",
+  "kt_go": "Visa",
+  "kt_how": "Håll koden framför läsaren eller skriv numret under den.",
+  "kt_how_type": "Skriv numret under koden.",
+  "kt_none": "Vi hittar inte det här numret.",
+  "kt_none_how": "Kontrollera det och skriv igen, eller fråga personalen.",
+  "kt_offline": "Den här sökningen behöver internet.",
+  "kt_offline_how": "Försök igen om en stund, eller fråga personalen.",
+  "kt_phone": "Den här koden öppnas i din egen telefon.",
+  "kt_phone_how": "Skanna den med telefonens kamera.",
+  "kt_private": "Här syns bara stegen, aldrig ett namn eller en adress.",
+  "kt_sub": "Beställning, leverans eller biljett",
+  "kt_title": "Följ en beställning"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pl",
+ "native": "Polski",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Szukaj innego numeru",
+  "kt_box": "Numer na paragonie lub bilecie",
+  "kt_go": "Pokaż",
+  "kt_how": "Przyłóż kod do czytnika albo wpisz numer pod nim.",
+  "kt_how_type": "Wpisz numer pod kodem.",
+  "kt_none": "Nie znajdujemy tego numeru.",
+  "kt_none_how": "Sprawdź go i wpisz ponownie albo zapytaj personel.",
+  "kt_offline": "To wyszukiwanie wymaga Internetu.",
+  "kt_offline_how": "Spróbuj ponownie za chwilę albo zapytaj personel.",
+  "kt_phone": "Ten kod otwiera się na Twoim telefonie.",
+  "kt_phone_how": "Zeskanuj go aparatem telefonu.",
+  "kt_private": "Widać tu tylko etapy, nigdy imię ani adres.",
+  "kt_sub": "Zamówienie, dostawa lub bilet",
+  "kt_title": "Śledź zamówienie"
+ }
+}
