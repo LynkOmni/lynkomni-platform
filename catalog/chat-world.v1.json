@@ -835,8 +835,8 @@
    "n": 27,
    "name": "Both sides write in their own language",
    "group": "team",
-   "state": "engine",
-   "where": "services/chat_world.py read_in on services/translation.py, with chatexact.ts"
+   "state": "screen",
+   "where": "services/chat_world.py read_in on services/translation.py; chatread.ts on the team inbox (cht_inbox), with chatexact.ts"
   },
   {
    "n": 28,

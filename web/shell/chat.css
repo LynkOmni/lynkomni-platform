@@ -126,3 +126,5 @@
 /* a business's own picture inside the ring, until its logo is there (LynkChat 35) */
 .cw-shop { inline-size: 44px; block-size: 44px; align-items: center; justify-content: center; background: var(--brand-subtle); color: var(--brand-ink); }
 .cw-shop > :first-child { inline-size: 24px; block-size: 24px; border-radius: 0; }
+/* a translated message in the team inbox: its language and the way to the original (LynkChat 27) */
+.cc-read { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 8px; }

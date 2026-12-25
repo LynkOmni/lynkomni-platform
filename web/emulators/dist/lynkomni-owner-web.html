@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ESGhAApBoFsY6WFjnzmacGcdBYL44pXMWP+ycYJagq0=' 'sha256-O+//UoPm0C7JL56oZFppHGZDCkKlXXJfVn+Sziwa5HA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ESGhAApBoFsY6WFjnzmacGcdBYL44pXMWP+ycYJagq0=' 'sha256-Q187nugqxNJeesowHNPk9z98AHxFxLzs/FQdL9RLUeI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -1785,6 +1785,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 /* a business's own picture inside the ring, until its logo is there (LynkChat 35) */
 .cw-shop { inline-size: 44px; block-size: 44px; align-items: center; justify-content: center; background: var(--brand-subtle); color: var(--brand-ink); }
 .cw-shop > :first-child { inline-size: 24px; block-size: 24px; border-radius: 0; }
+/* a translated message in the team inbox: its language and the way to the original (LynkChat 27) */
+.cc-read { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 8px; }
 
 /* The page-template parts (ts/src/pagekit.ts; INTERFACE UPDATE 73.6). Tokens only. */
 .pk-record { display: flex; flex-direction: column; gap: 8px; }
@@ -41483,8 +41485,8 @@ class OfficeView {
         if (c.pictures)
             setChatPictures(c.pictures);
         this.kd = new KdView({ t: c.t, icon: c.icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => c.online?.() ?? true, lang: () => c.lang?.() ?? "en", redraw: () => c.redraw?.(), ...(c.gate ? { gate: c.gate } : {}), ...(c.country ? { country: c.country } : {}), ...(c.tier ? { tier: c.tier } : {}) });
-        this.cc = new CcView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, ...(c.business ? { business: c.business } : {}) });
-        this.cw = new CwFirst({ person: (id) => this.cc.who2(id), sell: () => ({ road: cdRoad(this.pipe.leads, this.sales.sales), items: this.sales.sales.prices.map((p) => ({ sku: p.sku, what: this.sales.stock.item(p.sku)?.name ?? p.sku, price: p.price })), country: this.acc.books.gl.entity.jurisdiction || c.country?.() || "", by: this.sales.who }), assistant: () => ({ A: this.cc.assistant.A, who: this.cc.who }), currency: () => this.acc.books.gl.entity.currency, t: c.t, icon: c.icon, money: c.money, today: c.today, lang: () => (typeof document === "undefined" ? "en" : document.documentElement.lang || "en"), inbox: () => this.cc.X, now: () => this.cc.now, business: () => c.business?.() || "Kivu Fresh Market" });
+        this.cc = new CcView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, lang: () => c.lang?.() ?? "en", online: () => c.online?.() ?? true, ...(c.business ? { business: c.business } : {}) });
+        this.cw = new CwFirst({ person: (id) => this.cc.who2(id), sell: () => ({ road: cdRoad(this.pipe.leads, this.sales.sales), items: this.sales.sales.prices.map((p) => ({ sku: p.sku, what: this.sales.stock.item(p.sku)?.name ?? p.sku, price: p.price })), country: this.acc.books.gl.entity.jurisdiction || c.country?.() || "", by: this.sales.who }), assistant: () => ({ A: this.cc.assistant.A, who: this.cc.who }), currency: () => this.acc.books.gl.entity.currency, t: c.t, icon: c.icon, money: c.money, today: c.today, lang: () => c.lang?.() ?? "en", inbox: () => this.cc.X, now: () => this.cc.now, business: () => c.business?.() || "Kivu Fresh Market" });
         this.ac = new AcView({ t: c.t, icon: c.icon, today: c.today, lang: () => c.lang?.() ?? "en", online: () => c.online?.() ?? true, money: c.money, currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
         this.rw = new RewardsView({ t: c.t, icon: c.icon, today: c.today, lang: () => c.lang?.() ?? "en", money: (n, cur) => ivMoney(n, cur), currency: () => this.acc.books.gl.entity.currency, ...(c.tier ? { tier: c.tier } : {}) });
         this.fb = new FbView({ t: c.t, icon: c.icon, today: c.today });
@@ -62325,7 +62327,29 @@ class CaPart {
     }
 }
 
+// ---- ts/src/chatread.js
+
+const crBase = (l) => l.toLowerCase().split("-")[0];
+function crRead(text, from, to, door, o = {}) {
+    const as = (state, shown = text) => ({ text: shown, from, state });
+    if (!text.trim() || crBase(from) === crBase(to) || !door)
+        return as("own");
+    const got = door(text, from, to);
+    if (got === undefined)
+        return as(o.online === false ? "waiting" : "own");
+    if (got === null || !got.trim() || !checkMeaning(text, from, got, to, o.kept ?? []).ok)
+        return as("failed");
+    return o.original ? as("original") : as("translated", got);
+}
+function crLang(code, reader) { try {
+    return new Intl.DisplayNames([reader], { type: "language" }).of(code) ?? code;
+}
+catch {
+    return code;
+} }
+
 // ---- ts/src/ccview.js
+
 
 
 
@@ -62343,6 +62367,10 @@ const CC_SEATS = [
     { id: "max", role: "lead", name: "wk_sample_staff_3", groups: ["fr"], langs: ["fr", "en"] }, { id: "kim", role: "observer", name: "wk_sample_staff_4", groups: ["en"], langs: ["en"] },
 ];
 const CC_GROUPS = ["en", "fr"];
+const CC_READS = {
+    "fr>en>Je ne trouve pas mon reçu (exemple).": "I cannot find my receipt (sample).", "sw>en>Habari, nahitaji msaada na ankara yangu (mfano).": "Hello, I need help with my invoice (sample).", "fr>en>Quelles sont vos heures d'ouverture ? (exemple)": "What are your opening hours? (sample)",
+    "en>fr>Our invoice shows the wrong number of seats (sample).": "Notre facture indique un mauvais nombre de places (exemple).", "en>fr>The export to a spreadsheet stopped working (sample).": "L'export vers un tableur ne marche plus (exemple).", "en>fr>Can I change my delivery day? (sample)": "Puis-je changer mon jour de livraison ? (exemple)", "en>fr>We cannot sign in at all (sample).": "Nous ne pouvons plus nous connecter (exemple).",
+};
 const SD_SAME = new Set(["empty", "placeholder", "someone_else", "role"]);
 const CC_WHY = new Set(["assigned_to_other", "answered_meanwhile", "observer", "note", "not_offered", "too_late", "custom", "closed", "solve_first", "exists", "group", "limit"]);
 const ccMin = (day, h, m = 0) => Date.parse(`${day}T00:00:00Z`) / 60_000 + h * 60 + m;
@@ -62374,6 +62402,7 @@ class CcView {
     }
     ca = null;
     more = "";
+    originals = new Set();
     get assistant() {
         void this.X;
         return (this.ca ??= new CaPart({ t: this.c.t, inbox: () => this.X, who: () => this.who, now: () => this.now, langs: () => [["en", "en"], ["fr", "fr"]], say: (n) => { this.note = n; } }));
@@ -62494,13 +62523,17 @@ class CcView {
         this.srWhy = why;
         this.note = why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
     }
+    get reads() { return this.c.read ?? (this.sampleOn ? (text, from, to) => CC_READS[`${from}>${to}>${text}`] : undefined); }
     look() { return { t: this.t, icon: (id) => this.c.icon(id), chip: this.c.chip ?? (() => ""), clock: (at) => ccHhmm(at) }; }
     threadView(id, msgs) { return { id, kind: "customer_business", title: this.t("cc_console"), side: "internal", msgs, online: true, teamView: true, reader: "business", draft: "", draftHint: "", act: CC_CH }; }
     chatMsg(m) {
         const X = this.X, business = this.c.business?.() || CC_BUSINESS, helper = m.author === IN_ASSISTANT, mine = !m.fromCustomer && m.author === this.who;
+        const lang = this.c.lang?.() ?? "en", from = X.conv(m.conv)?.lang ?? lang, got = m.fromCustomer ? crRead(m.text, from, lang, this.reads, { original: this.originals.has(m.id), online: this.c.online?.() ?? true }) : null, name = crLang(from, lang);
+        const sure = got?.state === "translated" || got?.state === "original";
+        const read = !got || got.state === "own" ? "" : sure ? `<span class="cc-read"><span class="ch-note">${ccEsc(`${got.state === "original" ? "" : `${this.t("cw_translation")} · `}${name}`)}</span><button class="secondary" data-act="of:cc:orig:${ccEsc(m.id)}">${ccEsc(this.t(got.state === "original" ? "cw_translation" : "show_original"))}</button></span>` : `<span class="ch-note">${ccEsc(this.t(got.state === "failed" ? "could_not_translate" : "will_translate_online"))}</span>`;
         const note = m.fromCustomer ? `${this.t("sd_from_customer")} · ${m.answeredBy ? this.t("cc_answered_by", { name: this.who2(X.messages.find((x) => x.id === m.answeredBy)?.author ?? "") }) : this.t("cc_not_answered")}` : m.kind === "note" ? this.t("sd_note_only_team") : "";
-        return { id: m.id, author: m.fromCustomer ? "customer" : helper ? "assistant" : "business", out: mine, text: m.text, at: m.at, state: "accepted", times: { sent: m.at },
-            ...(m.fromCustomer ? {} : { from: { name: this.who2(m.author), business, ownAssistant: helper } }), ...(note ? { noteHtml: `<span class="ch-note">${ccEsc(note)}</span>` } : {}) };
+        return { id: m.id, author: m.fromCustomer ? "customer" : helper ? "assistant" : "business", out: mine, text: got?.text ?? m.text, at: m.at, state: "accepted", times: { sent: m.at },
+            ...(m.fromCustomer ? {} : { from: { name: this.who2(m.author), business, ownAssistant: helper } }), ...(note || read ? { noteHtml: `${read}${note ? `<span class="ch-note">${ccEsc(note)}</span>` : ""}` } : {}) };
     }
     console(id) {
         const X = this.X, c = X.conv(id);
@@ -62599,6 +62632,11 @@ class CcView {
             this.note = { ok: true, text: this.t("cc_ok_routed", { n: X.route(this.now) }) };
         else if (k === "ch")
             this.more = v === "details" ? parts.slice(4).join(":") : "";
+        else if (k === "orig") {
+            const id = parts.slice(3).join(":");
+            if (!this.originals.delete(id))
+                this.originals.add(id);
+        }
         else if (k === "open") {
             this.more = "";
             this.open = v;
