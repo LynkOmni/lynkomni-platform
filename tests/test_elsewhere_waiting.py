@@ -65,7 +65,7 @@ class Window(Base):
             s, h, b = self.call("/window/answer", v, self.form(me["id"])); self.assertTrue(b["continue_on"].startswith(E.ISSUER + "/authorize?")); self.assertEqual(h["access-control-allow-origin"], "https://app.example.com"); self.assertIn("ask=", self.h("GET", b["continue_on"], now=T)[1]["location"])
             self.yes(); b = self.call("/window/answer", v, self.form(me["id"]))[2]; t = json.loads(b["token"]); c = E.read(self.swap(t["code"])["id_token"], self.e.keys(T)["keys"]); self.assertEqual((c["nonce"], c["name"] != ""), ("n1", True)); self.assertNotEqual(c["sub"], me["id"])
             for bad in (dict(value="wrong"), dict(headers={"origin": "https://app.example.com"}), dict(headers={**self.ON, "origin": "https://evil.example.org"}), dict(now=T + 12 * 3600)): self.assertEqual(self.call("/window/answer", **{"value": v, "form": self.form(me["id"]), **bad})[0], 401, bad)
-            self.assertEqual(self.call("/window/answer", v, self.form("someone"))[0], 401); self.assertRaises(PermissionError, self.e._ready, self.jo, v, True, T); self.a.protect.lock_everything(self.jo, "self", True, now=T + 2); self.assertEqual(self.call("/window/accounts", v, now=T + 3)[0], 401)
+            self.assertEqual(self.call("/window/answer", v, self.form("someone"))[0], 401); self.assertRaises(PermissionError, self.e._ready, self.jo, v, True, T); self.a.protect.lock_everything(self.jo, "person", True, now=T + 2); self.assertEqual(self.call("/window/accounts", v, now=T + 3)[0], 401)
 
 
 class Cards(Base):

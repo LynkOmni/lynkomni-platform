@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "8fb836c3b28293ade51a86f1aec8083f9a06aa30fa06ec23089ff1e8a53cf2dc",
+ "source_sha256": "ac8e23a12b09aaf028b21d2df9dc3b57add3a336a8165ea65d4b85cc67a7428d",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -3246,6 +3246,7 @@
   "dp_si_name": "Orúkọ ìfihàn",
   "dp_si_next": "Àyípadà rẹ ń dúró títí LynkOmni yóò fi wò ó. Áàpù rẹ ń ṣiṣẹ́ bíi ti tẹ́lẹ̀.",
   "dp_si_old": "Àṣírí àtijọ́ yóò ṣiṣẹ́ fún ọjọ́ kan sí i.",
+  "dp_si_older": "RS256 nìkan ni láíbúrárì mi mọ̀",
   "dp_si_open": "Gbogbo ènìyàn lè wọlé sí áàpù rẹ báyìí.",
   "dp_si_out": "Àdírẹ́sì tí a máa ń sọ fún nígbà tí ẹnìkan bá jáde (kò pọndandan)",
   "dp_si_p_hides": "Grace fi àdírẹ́sì ímeèlì rẹ̀ pamọ́",

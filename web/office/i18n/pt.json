@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "8fb836c3b28293ade51a86f1aec8083f9a06aa30fa06ec23089ff1e8a53cf2dc",
+ "source_sha256": "ac8e23a12b09aaf028b21d2df9dc3b57add3a336a8165ea65d4b85cc67a7428d",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -3246,6 +3246,7 @@
   "dp_si_name": "Nome de exibição",
   "dp_si_next": "A sua alteração aguarda até o LynkOmni a analisar. A aplicação funciona como antes.",
   "dp_si_old": "O segredo antigo funciona mais um dia.",
+  "dp_si_older": "A minha biblioteca só conhece RS256",
   "dp_si_open": "Agora todos podem iniciar sessão na sua aplicação.",
   "dp_si_out": "Endereço que avisamos quando alguém termina sessão (opcional)",
   "dp_si_p_hides": "Grace oculta o seu endereço de email",

@@ -22,3 +22,9 @@ Open the sign-in page in the phone's own secure browser window, never in a web v
 Every standard OpenID Connect library works. Give it this address and your app's id:
 
 `https://account.lynkomni.com/.well-known/openid-configuration`
+
+A library that only knows RS256: tick that choice on your app's sign-in page in LynkDev. The word `profile` works too; it means those of the display name, username, picture and language that your app registered.
+
+## Someone with a button phone
+
+On a TV, a kiosk or a counter screen, also offer a box for a username. Send it as `login_hint` with the ordinary device request and show the `number` you get back in large figures. The person dials the LynkOmni menu on their own phone, chooses that number and types their PIN. You get the same answer whether or not the username exists, so say only "Look at your phone". This opens in a country once its text and USSD partner is signed.

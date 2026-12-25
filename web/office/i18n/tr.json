@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "8fb836c3b28293ade51a86f1aec8083f9a06aa30fa06ec23089ff1e8a53cf2dc",
+ "source_sha256": "ac8e23a12b09aaf028b21d2df9dc3b57add3a336a8165ea65d4b85cc67a7428d",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -3246,6 +3246,7 @@
   "dp_si_name": "Görünen ad",
   "dp_si_next": "Değişikliğiniz LynkOmni inceleyene kadar bekler. Uygulamanız eskisi gibi çalışır.",
   "dp_si_old": "Eski gizli anahtar bir gün daha çalışır.",
+  "dp_si_older": "Kitaplığım yalnızca RS256 biliyor",
   "dp_si_open": "Artık herkes uygulamanızda oturum açabilir.",
   "dp_si_out": "Biri oturumu kapattığında haber verdiğimiz adres (isteğe bağlı)",
   "dp_si_p_hides": "Grace e-posta adresini gizliyor",

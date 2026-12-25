@@ -382,5 +382,9 @@
  "wy_el_r_data": "It asks for too much",
  "wy_su_act_work_apps": "change your team's work apps",
  "wy_el_rule_device": "Your business allows this only on a device your account already knows.",
- "wy_el_rule_country": "Your business does not allow this from where you are now."
+ "wy_el_rule_country": "Your business does not allow this from where you are now.",
+ "wy_el_id": "That a licensed partner checked who you are",
+ "wy_el_id_adult": "That a licensed partner checked you are an adult",
+ "wy_el_real": "That you are a real person",
+ "wy_el_unchecked": "Not checked yet, so nothing is told."
 }

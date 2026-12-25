@@ -7,7 +7,7 @@ export type ElFact = keyof typeof ELSEWHERE.facts;
 export type ElWant = "needs" | "wants" | "off";
 /** The facts an app may ask for beside its own number for the person. */
 export const EL_FACTS = (Object.keys(ELSEWHERE.facts) as ElFact[]).filter((f) => f !== "openid");
-export interface ElSetup { redirects: string[]; purpose: string; facts: Record<string, ElWant>; server: boolean; signOut: string; company: string; work: "person" | "either" | "work"; stay: boolean; /** The name of an older app that only knows SAML; empty for every other. */ entity?: string }
+export interface ElSetup { redirects: string[]; purpose: string; facts: Record<string, ElWant>; server: boolean; signOut: string; company: string; work: "person" | "either" | "work"; stay: boolean; /** The name of an older app that only knows SAML; empty for every other. */ entity?: string; /** Signed the older way for a library that only knows RS256 (identity/elsewhere.py set_alg). */ older?: boolean }
 
 /** May an app be answered at this address? A developer's own computer only for the app's own team. */
 export function elRedirectOk(url: string, team: boolean): boolean {

@@ -14,8 +14,10 @@ export interface ElShown {
 export interface ElCode { typed: string; ask: { app: string; screen: string; purpose: string; numbers: readonly string[]; facts: ElShown["facts"] } | null; /** A labelled sample of that other screen, in an emulator only. */ sample?: { code: string; number: string; screen: string } }
 export interface ElApp { app: string; name: string; company: string; org: string; facts: readonly string[]; since: string; last: string; /** The day its access ends when it was not used for six months, else empty. */ ends: string; /** Hide my email: its emails come through, are stopped, or it has the real address. */ mail?: "on" | "off"; /** The company stops using LynkOmni on this day. */ leaves?: string }
 export interface ElStopped { name: string; state: "asked" | "deleted" | "no_answer" }
+/** A licensed partner's yes (LynkCheck): only yes is ever told, so a missing one is shown to the person. */
+const EL_CHECKED: readonly string[] = ["identity_checked", "adult_checked", "real_person"];
 const elEsc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const EL_WORDS: Record<string, string> = { name: "wy_el_name", username: "wy_el_username", picture: "wy_el_picture", country: "wy_el_country", email: "wy_el_email", language: "wy_el_language", adult: "wy_el_adult" };
+const EL_WORDS: Record<string, string> = { name: "wy_el_name", username: "wy_el_username", picture: "wy_el_picture", country: "wy_el_country", email: "wy_el_email", language: "wy_el_language", adult: "wy_el_adult", identity_checked: "wy_el_id", adult_checked: "wy_el_id_adult", real_person: "wy_el_real" };
 const elSub = (s: string): string => `<span class="wy-sub">${elEsc(s)}</span>`;
 const elBtn = (look: ElLook, act: string, word: string, kind: "primary" | "secondary" = "secondary", extra = ""): string => `<button type="button" class="${look.btn[kind]}" data-act="el:${elEsc(act)}"${extra}>${elEsc(word)}</button>`;
 
@@ -23,7 +25,7 @@ const elBtn = (look: ElLook, act: string, word: string, kind: "primary" | "secon
  *  off. Someone who said yes to all of it before goes on with one tap, and still sees what the app gets. */
 export function elYesHtml(look: ElLook, x: ElShown, picked: ReadonlySet<string>): string {
   const t = look.t, fact = (f: ElShown["facts"][number]): string => {
-    const what = `<span class="wy-main"><span class="wy-nm">${elEsc(t(EL_WORDS[f.fact]!))}</span>${f.value ? `<span class="wy-sub" data-names="off"><bdi>${elEsc(f.value)}</bdi></span>` : ""}</span>`;
+    const what = `<span class="wy-main"><span class="wy-nm">${elEsc(t(EL_WORDS[f.fact]!))}</span>${f.value ? `<span class="wy-sub" data-names="off"><bdi>${elEsc(f.value)}</bdi></span>` : EL_CHECKED.includes(f.fact) ? elSub(t("wy_el_unchecked")) : ""}</span>`;
     return `<li>${x.again ? what : f.needed ? `${what}${elSub(t("wy_el_needed"))}` : `<label class="wy-check wy-el"><input type="checkbox" data-act="el:pick:${elEsc(f.fact)}"${picked.has(f.fact) ? " checked" : ""}>${what}</label>`}</li>`;
   };
   const as = x.workspaces.length ? `<div class="wy-field"><label for="elAs">${elEsc(t("wy_el_as"))}</label><select id="elAs" data-in="el:as" data-order="fixed" data-why="most_used"><option value="">${elEsc(t("wy_el_me"))}</option>${x.workspaces.map((w) => `<option value="${elEsc(w.id)}"${w.id === x.as ? " selected" : ""}>${elEsc(w.name)}</option>`).join("")}</select>${x.as ? `<p class="wy-sub">${elEsc(t("wy_el_org"))}</p>` : ""}</div>` : "";

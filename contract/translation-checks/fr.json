@@ -121,10 +121,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-24",
-   "fingerprint": "0bfa1ad6bb40ce36fb85862a7481ac009508ed2e7ce4e03502a1ffa5700f31f0",
+   "date": "2026-12-25",
+   "fingerprint": "c936c635a7b91eead65c625b8adb46fd316e2fde05f310226c3381d9babbe061",
    "retranslated": 0,
-   "texts": 82
+   "texts": 89
   },
   "chat": {
    "checks": [
@@ -640,9 +640,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "517ae542d99d814bc3e98decfda6ab02517463557190590079ab985c758fa285",
+   "fingerprint": "3f75cdafa3cbcd59ceeb3ad3caa89b982815320101cc925e937f2ce7e5ba3946",
    "retranslated": 0,
-   "texts": 384
+   "texts": 388
   },
   "work": {
    "checks": [

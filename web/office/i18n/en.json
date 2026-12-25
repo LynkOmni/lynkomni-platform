@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "8fb836c3b28293ade51a86f1aec8083f9a06aa30fa06ec23089ff1e8a53cf2dc",
+ "source_sha256": "ac8e23a12b09aaf028b21d2df9dc3b57add3a336a8165ea65d4b85cc67a7428d",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -3246,6 +3246,7 @@
   "dp_si_name": "Display name",
   "dp_si_next": "Your change waits until LynkOmni has looked. Your app works as before.",
   "dp_si_old": "The old secret works for one more day.",
+  "dp_si_older": "My library only knows RS256",
   "dp_si_open": "Everyone can sign in to your app now.",
   "dp_si_out": "Address we tell when someone signs out (optional)",
   "dp_si_p_hides": "Grace hides her email address",

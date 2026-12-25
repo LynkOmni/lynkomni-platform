@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "8fb836c3b28293ade51a86f1aec8083f9a06aa30fa06ec23089ff1e8a53cf2dc",
+ "source_sha256": "ac8e23a12b09aaf028b21d2df9dc3b57add3a336a8165ea65d4b85cc67a7428d",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -3246,6 +3246,7 @@
   "dp_si_name": "Display name",
   "dp_si_next": "Naghihintay ang iyong pagbabago hanggang matingnan ito ng LynkOmni. Gumagana ang iyong app gaya ng dati.",
   "dp_si_old": "Gagana pa ang lumang lihim nang isang araw.",
+  "dp_si_older": "RS256 lang ang alam ng library ko",
   "dp_si_open": "Makakapag-sign in na ang lahat sa iyong app.",
   "dp_si_out": "Address na sinasabihan namin kapag may nag-sign out (opsyonal)",
   "dp_si_p_hides": "Itinatago ni Grace ang kanyang email address",

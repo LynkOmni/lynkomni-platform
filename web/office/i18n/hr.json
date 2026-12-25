@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "8fb836c3b28293ade51a86f1aec8083f9a06aa30fa06ec23089ff1e8a53cf2dc",
+ "source_sha256": "ac8e23a12b09aaf028b21d2df9dc3b57add3a336a8165ea65d4b85cc67a7428d",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u redak, dodajte retke ili ih zalijepite iz proračunske tablice.",
@@ -3246,6 +3246,7 @@
   "dp_si_name": "Prikazno ime",
   "dp_si_next": "Vaša promjena čeka dok je LynkOmni ne pregleda. Aplikacija radi kao i prije.",
   "dp_si_old": "Stara tajna vrijedi još jedan dan.",
+  "dp_si_older": "Moja biblioteka zna samo RS256",
   "dp_si_open": "Sada se svi mogu prijaviti u vašu aplikaciju.",
   "dp_si_out": "Adresa kojoj javljamo kada se netko odjavi (neobavezno)",
   "dp_si_p_hides": "Grace skriva svoju adresu e-pošte",

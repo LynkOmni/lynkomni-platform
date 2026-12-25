@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "8fb836c3b28293ade51a86f1aec8083f9a06aa30fa06ec23089ff1e8a53cf2dc",
+ "source_sha256": "ac8e23a12b09aaf028b21d2df9dc3b57add3a336a8165ea65d4b85cc67a7428d",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -3246,6 +3246,7 @@
   "dp_si_name": "Tên hiển thị",
   "dp_si_next": "Thay đổi của bạn chờ đến khi LynkOmni xem xét. Ứng dụng vẫn chạy như trước.",
   "dp_si_old": "Mã bí mật cũ dùng được thêm một ngày.",
+  "dp_si_older": "Thư viện của tôi chỉ biết RS256",
   "dp_si_open": "Giờ mọi người đều có thể đăng nhập vào ứng dụng của bạn.",
   "dp_si_out": "Địa chỉ chúng tôi báo khi có người đăng xuất (không bắt buộc)",
   "dp_si_p_hides": "Grace ẩn địa chỉ email của mình",

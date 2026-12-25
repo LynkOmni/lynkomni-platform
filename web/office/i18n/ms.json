@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "8fb836c3b28293ade51a86f1aec8083f9a06aa30fa06ec23089ff1e8a53cf2dc",
+ "source_sha256": "ac8e23a12b09aaf028b21d2df9dc3b57add3a336a8165ea65d4b85cc67a7428d",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -3246,6 +3246,7 @@
   "dp_si_name": "Nama paparan",
   "dp_si_next": "Perubahan anda menunggu sehingga LynkOmni menyemaknya. Aplikasi anda berjalan seperti biasa.",
   "dp_si_old": "Rahsia lama berfungsi satu hari lagi.",
+  "dp_si_older": "Pustaka saya hanya mengenali RS256",
   "dp_si_open": "Semua orang kini boleh log masuk ke aplikasi anda.",
   "dp_si_out": "Alamat yang kami maklumkan apabila seseorang log keluar (pilihan)",
   "dp_si_p_hides": "Grace menyembunyikan alamat e-melnya",

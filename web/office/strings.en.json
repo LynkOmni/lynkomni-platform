@@ -9397,5 +9397,6 @@
  "dp_si_saml": "My app only knows SAML",
  "dp_si_entity": "SAML name of your app (entity ID)",
  "dp_si_meta": "Give your app this address: {url}",
- "dp_si_bad_entity": "An older app needs its SAML name and exactly one address."
+ "dp_si_bad_entity": "An older app needs its SAML name and exactly one address.",
+ "dp_si_older": "My library only knows RS256"
 }

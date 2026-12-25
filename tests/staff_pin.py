@@ -8,7 +8,8 @@ PINS = {"counter-tablet": "1234", "stock-scanner": "2468", "rider-phone": "1357"
 # Screens that belong to one role: the lock asks for that person's PIN there.
 ROLE_PINS = {("support-desk", "team_board"): "1357", ("control-center", "all_is_fine"): "8024", ("control-center", "something_fell"): "8024",
              **{("control-center", s): "5937" for s in ("answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off")},
-             ("control-center", "next_check"): "9035", ("control-center", "check_open"): "9035", ("control-center", "check_training"): "7418", ("control-center", "checks_board"): "6274"}
+             ("control-center", "next_check"): "9035", ("control-center", "check_open"): "9035", ("control-center", "check_training"): "7418", ("control-center", "checks_board"): "6274",
+             **{("control-center", s): "3479" for s in ("apps_waiting", "app_open", "app_reported", "app_stopped")}}
 # Buttons that only lock, pick a person, ask for the duress PIN or open a manager's approval pad.
 NOT_A_SCREEN = {"locked", "lock_screen", "pick_staff", "duress", "approve_second"}
 

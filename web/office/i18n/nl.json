@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "8fb836c3b28293ade51a86f1aec8083f9a06aa30fa06ec23089ff1e8a53cf2dc",
+ "source_sha256": "ac8e23a12b09aaf028b21d2df9dc3b57add3a336a8165ea65d4b85cc67a7428d",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -3246,6 +3246,7 @@
   "dp_si_name": "Weergavenaam",
   "dp_si_next": "Uw wijziging wacht tot LynkOmni ernaar heeft gekeken. Uw app werkt zoals voorheen.",
   "dp_si_old": "Het oude geheim werkt nog één dag.",
+  "dp_si_older": "Mijn bibliotheek kent alleen RS256",
   "dp_si_open": "Iedereen kan nu bij uw app inloggen.",
   "dp_si_out": "Adres dat we inlichten als iemand uitlogt (optioneel)",
   "dp_si_p_hides": "Grace verbergt haar e-mailadres",
