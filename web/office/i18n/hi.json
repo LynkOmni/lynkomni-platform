@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "समाप्ति तिथि के साथ",
   "wh_write_off_rule": "बट्टे खाते के लिए मैनेजर या मालिक की प्रतीक्षा होती है, अनुरोध करने वाले की कभी नहीं।",
   "wh_write_offs": "बट्टे खाते",
-  "wh_yes": "हाँ"
+  "wh_yes": "हाँ",
+  "of_page_ac_build": "कोर्स निर्माता",
+  "of_page_ac_courses": "कोर्स",
+  "of_page_ac_figures": "प्रगति",
+  "of_page_ac_give": "प्रशिक्षण",
+  "of_page_ac_learn": "सीखें",
+  "of_page_ac_live": "लाइव कक्षाएँ",
+  "of_page_ac_mark": "अंक देना",
+  "of_page_ac_people": "सीखने वाले",
+  "of_page_ac_sell": "कोर्स बेचें",
+  "of_page_ck_all": "सभी जाँचें",
+  "of_page_ck_desk": "समीक्षा डेस्क",
+  "of_page_ck_figures": "जाँच के आँकड़े",
+  "of_page_ck_flows": "जाँच के क्रम",
+  "of_page_ck_inspect": "निरीक्षण",
+  "of_page_ck_links": "जुड़ी हुई जाँचें",
+  "of_page_ck_owners": "कारोबार के मालिक",
+  "of_page_ck_scan": "स्कैन करें और जाँचें",
+  "of_page_ck_trust": "भरोसे का पेज",
+  "of_page_ck_yesno": "हाँ या नहीं वाले सवाल"
  }
 }

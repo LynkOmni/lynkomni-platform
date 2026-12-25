@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Địa chỉ bên dưới mã",
   "pn_camera_on": "Đang tìm mã.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Kết nối thiết bị này với một doanh nghiệp",
   "pn_k_join_queue": "Vào hàng chờ",
   "pn_k_open": "Mở một trang LynkOmni",
+  "pn_k_open_ballot": "Mở lá phiếu",
   "pn_k_pay": "Thanh toán",
   "pn_needs_net": "Hãy kết nối internet để tiếp tục. Mã vẫn được giữ ở đây.",
   "pn_no_camera": "Máy ảnh không đọc được mã ở đây. Hãy nhập địa chỉ ghi bên dưới mã.",

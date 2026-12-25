@@ -303,6 +303,10 @@
   "role_legal_reviewer": "وکیل",
   "role_partner_manager": "د ملګرو مدیر",
   "role_security_reviewer": "د امنیت کتونکی",
-  "role_support": "ملاتړ"
+  "role_support": "ملاتړ",
+  "hub_slot_check_bank_account": "د بانکي حساب د ملکیت کتنې",
+  "hub_slot_check_identity": "د هویت کتنې",
+  "hub_slot_check_registry": "د سوداګرۍ د ثبت کتنې",
+  "hub_slot_data_copy": "شخصي ورېځ زېرمه"
  }
 }

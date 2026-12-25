@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Con data di scadenza",
   "wh_write_off_rule": "Una svalutazione attende un responsabile o il titolare, mai chi la chiede.",
   "wh_write_offs": "Svalutazioni",
-  "wh_yes": "Sì"
+  "wh_yes": "Sì",
+  "of_page_ac_build": "Editor dei corsi",
+  "of_page_ac_courses": "Corsi",
+  "of_page_ac_figures": "Avanzamento",
+  "of_page_ac_give": "Formazione",
+  "of_page_ac_learn": "Impara",
+  "of_page_ac_live": "Lezioni dal vivo",
+  "of_page_ac_mark": "Correzione",
+  "of_page_ac_people": "Allievi",
+  "of_page_ac_sell": "Vendi corsi",
+  "of_page_ck_all": "Tutte le verifiche",
+  "of_page_ck_desk": "Scrivania di revisione",
+  "of_page_ck_figures": "Cifre dei controlli",
+  "of_page_ck_flows": "Percorsi di controllo",
+  "of_page_ck_inspect": "Ispezioni",
+  "of_page_ck_links": "Controlli collegati",
+  "of_page_ck_owners": "Proprietari dell'azienda",
+  "of_page_ck_scan": "Scansiona e controlla",
+  "of_page_ck_trust": "Pagina di fiducia",
+  "of_page_ck_yesno": "Domande sì o no"
  }
 }

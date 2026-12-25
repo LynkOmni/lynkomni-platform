@@ -1128,6 +1128,326 @@
     "late_s"
    ],
    "note": "The deadline of a voyage's plan passed with no arrival (services/move_watch.py): each step once, to the shore office, then the contacts in the plan, then the line that a person must call the rescue service. Never a position or a name."
+  },
+  "ShopPublicSet": {
+   "written_by": "cloud",
+   "payload": [
+    "choice",
+    "on",
+    "role"
+   ],
+   "note": "The owner or a manager switched one of the Storefront's public choices: search, the product feed or AI readers. Never who by name."
+  },
+  "StorefrontDeleted": {
+   "written_by": "cloud",
+   "payload": [
+    "role"
+   ],
+   "note": "The owner deleted the Storefront after the step-up card; its addresses answer gone from then on."
+  },
+  "CheckCodeIssued": {
+   "written_by": "cloud",
+   "payload": [
+    "ref",
+    "what",
+    "items"
+   ],
+   "note": "A check code was made for a document, a ticket, a file or a batch of labels. Never the code itself, a name or a figure. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckCodeReplaced": {
+   "written_by": "cloud",
+   "payload": [
+    "ref",
+    "state",
+    "reason"
+   ],
+   "note": "A paper was replaced or cancelled, or a batch recalled, and why. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckCodeUsed": {
+   "written_by": "cloud",
+   "payload": [
+    "ref",
+    "again",
+    "where"
+   ],
+   "note": "A ticket or pass had been used before; the earlier use stands. Never who holds it. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckFlagRaised": {
+   "written_by": "cloud",
+   "payload": [
+    "ref",
+    "sign"
+   ],
+   "note": "A sign for a person to look at. Never an accusation and never acts by itself. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckCodesArrived": {
+   "written_by": "cloud",
+   "payload": [
+    "scans",
+    "first",
+    "again"
+   ],
+   "note": "The scans a gate made with no internet reached the cloud: counts only."
+  },
+  "CheckRequested": {
+   "written_by": "cloud",
+   "payload": [
+    "check",
+    "steps"
+   ],
+   "note": "A check waits for the person's yes. Never who it is about. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckResultRecorded": {
+   "written_by": "cloud",
+   "payload": [
+    "check",
+    "result",
+    "acts_alone"
+   ],
+   "note": "A check's answer: passed, not passed or please check. Please check never acts by itself. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckFeeRecorded": {
+   "written_by": "cloud",
+   "payload": [
+    "check",
+    "price",
+    "share",
+    "payer"
+   ],
+   "note": "A partner did a paid step: its price and LynkOmni's share, and who pays. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckStoppedByPerson": {
+   "written_by": "cloud",
+   "payload": [
+    "check"
+   ],
+   "note": "The person did not start this check: it stopped at once and goes to the safety desk. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckConsentWithdrawn": {
+   "written_by": "cloud",
+   "payload": [
+    "check",
+    "delete_day"
+   ],
+   "note": "The person withdrew: sharing stopped, and the day the data goes. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckDisputeOpened": {
+   "written_by": "cloud",
+   "payload": [
+    "check"
+   ],
+   "note": "The person says a result is wrong; someone who did not decide it looks again. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckPartnerUnavailable": {
+   "written_by": "cloud",
+   "payload": [
+    "country",
+    "since_day"
+   ],
+   "note": "A partner is down: its checks went to the next one or wait. Never the partner's name. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckMarkRemoved": {
+   "written_by": "cloud",
+   "payload": [
+    "group",
+    "kinds",
+    "day"
+   ],
+   "note": "A mark went on the day a paper it needs ended: the group and the kinds of paper, never whose. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckAccessReviewed": {
+   "written_by": "cloud",
+   "payload": [
+    "kept",
+    "ended",
+    "paused"
+   ],
+   "note": "An access review round closed: counts only. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckTenderSet": {
+   "written_by": "cloud",
+   "payload": [
+    "tender",
+    "closes"
+   ],
+   "note": "A tender with sealed bids opened for bids. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckTenderOpened": {
+   "written_by": "cloud",
+   "payload": [
+    "tender",
+    "bids"
+   ],
+   "note": "The bids were opened after closing time: how many counted. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckRegistryChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "watch",
+    "what"
+   ],
+   "note": "A registry partner says something changed at a business that is watched: which watch and what kind of change, never the business. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckDetailUpdated": {
+   "written_by": "cloud",
+   "payload": [
+    "update",
+    "detail"
+   ],
+   "note": "A person changed one of their own details: which kind, never the detail. On the person's own stream. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckDetailShared": {
+   "written_by": "cloud",
+   "payload": [
+    "check",
+    "detail"
+   ],
+   "note": "The person told this business that a detail a check used has changed; never the detail. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckHelperRefused": {
+   "written_by": "cloud",
+   "payload": [
+    "helper",
+    "why"
+   ],
+   "note": "A software helper tried what it may not do; nothing happened. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckYesReceived": {
+   "written_by": "cloud",
+   "payload": [
+    "question"
+   ],
+   "note": "Someone answered a business's yes or no question with a yes: which question, never who. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckTrustChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "shown"
+   ],
+   "note": "A business chose which of its own passed checks its trust page shows: how many, never which. Moves into the contract with LynkCheck's contract version."
+  },
+  "ShopChatOpened": {
+   "written_by": "cloud",
+   "payload": [
+    "thread_id",
+    "topic",
+    "lang"
+   ],
+   "note": "A person asked a shop something before anyone answered. Never what they wrote."
+  },
+  "ShopQuestionAnswered": {
+   "written_by": "cloud",
+   "payload": [
+    "thread_id",
+    "topic",
+    "answer",
+    "listings"
+   ],
+   "note": "LynkAssist answered from the shop's own records, or handed the question to its staff."
+  },
+  "ChatAwaySent": {
+   "written_by": "cloud",
+   "payload": [
+    "thread_id",
+    "opens_day",
+    "opens_minute",
+    "lang"
+   ],
+   "note": "The shop is closed: the person was told once, with the time it opens when that is known."
+  },
+  "ReviewAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "sale_id",
+    "lang"
+   ],
+   "note": "A person who said yes was asked once for a review. Never who."
+  },
+  "WalletFiled": {
+   "written_by": "cloud",
+   "payload": [
+    "sale_id",
+    "filed"
+   ],
+   "note": "A receipt and its warranties joined the buyer's own wallet. Never whose."
+  },
+  "MessageSent": {
+   "written_by": "cloud",
+   "payload": [
+    "thread_id",
+    "message_id",
+    "from_lang",
+    "to_lang"
+   ],
+   "note": "A chat message was accepted; its two readers' languages decide whether it is translated. Never the words."
+  },
+  "StorefrontPayoutSent": {
+   "written_by": "cloud",
+   "payload": [
+    "payout",
+    "sales",
+    "paid",
+    "currency"
+   ],
+   "note": "The provider paid a seller out; the figures add up to the sales in it."
+  },
+  "PayslipIssued": {
+   "written_by": "cloud",
+   "payload": [
+    "payslip",
+    "period"
+   ],
+   "note": "LynkAcc's payroll made a payslip. Never whose, and never a figure."
+  },
+  "PreOrderArrived": {
+   "written_by": "cloud",
+   "payload": [
+    "pre_order",
+    "product_id"
+   ],
+   "note": "All the goods of a waiting order are here. Never who waits."
+  },
+  "CardRenewalSoon": {
+   "written_by": "cloud",
+   "payload": [
+    "card",
+    "day",
+    "period"
+   ],
+   "note": "A subscription on a card is likely to take money soon (an estimate)."
+  },
+  "CardSpendOutsideRules": {
+   "written_by": "cloud",
+   "payload": [
+    "txn",
+    "card",
+    "rules"
+   ],
+   "note": "A card payment is outside the organisation's own rules: a reason is asked. The payment is not stopped."
+  },
+  "CardReasonAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "txn",
+    "card"
+   ],
+   "note": "The person who holds the card was asked for a reason."
+  },
+  "RewardLevelChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "member",
+    "level",
+    "up"
+   ],
+   "note": "A member's level changed. The member is a number of this programme only, never a person."
+  },
+  "BirthdayRewardIssued": {
+   "written_by": "cloud",
+   "payload": [
+    "member"
+   ],
+   "note": "A member who chose it got this year's birthday reward. Never the birthday or who."
   }
  }
 }

@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "মেয়াদ শেষের তারিখসহ",
   "wh_write_off_rule": "বাতিল একজন ম্যানেজার বা মালিকের অপেক্ষায় থাকে, অনুরোধকারীর কখনো নয়।",
   "wh_write_offs": "বাতিলগুলো",
-  "wh_yes": "হ্যাঁ"
+  "wh_yes": "হ্যাঁ",
+  "of_page_ac_build": "কোর্স নির্মাতা",
+  "of_page_ac_courses": "কোর্স",
+  "of_page_ac_figures": "অগ্রগতি",
+  "of_page_ac_give": "প্রশিক্ষণ",
+  "of_page_ac_learn": "শিখুন",
+  "of_page_ac_live": "লাইভ ক্লাস",
+  "of_page_ac_mark": "নম্বর দেওয়া",
+  "of_page_ac_people": "শিক্ষার্থী",
+  "of_page_ac_sell": "কোর্স বিক্রি",
+  "of_page_ck_all": "সব যাচাই",
+  "of_page_ck_desk": "পর্যালোচনা ডেস্ক",
+  "of_page_ck_figures": "যাচাইয়ের সংখ্যা",
+  "of_page_ck_flows": "যাচাইয়ের ধারা",
+  "of_page_ck_inspect": "পরিদর্শন",
+  "of_page_ck_links": "সংযুক্ত যাচাই",
+  "of_page_ck_owners": "ব্যবসার মালিক",
+  "of_page_ck_scan": "স্ক্যান ও যাচাই",
+  "of_page_ck_trust": "আস্থার পাতা",
+  "of_page_ck_yesno": "হ্যাঁ বা না প্রশ্ন"
  }
 }

@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "만료일 있음",
   "wh_write_off_rule": "폐기는 요청한 사람이 아닌 관리자나 소유자의 승인을 기다립니다.",
   "wh_write_offs": "폐기",
-  "wh_yes": "예"
+  "wh_yes": "예",
+  "of_page_ac_build": "강좌 편집기",
+  "of_page_ac_courses": "강좌",
+  "of_page_ac_figures": "진행 상황",
+  "of_page_ac_give": "교육",
+  "of_page_ac_learn": "배우기",
+  "of_page_ac_live": "실시간 수업 목록",
+  "of_page_ac_mark": "채점",
+  "of_page_ac_people": "학습자",
+  "of_page_ac_sell": "강좌 판매",
+  "of_page_ck_all": "모든 확인",
+  "of_page_ck_desk": "검토 데스크",
+  "of_page_ck_figures": "확인 수치",
+  "of_page_ck_flows": "확인 절차",
+  "of_page_ck_inspect": "점검",
+  "of_page_ck_links": "연결된 확인",
+  "of_page_ck_owners": "사업체 소유자",
+  "of_page_ck_scan": "스캔하고 확인",
+  "of_page_ck_trust": "신뢰 페이지",
+  "of_page_ck_yesno": "예 또는 아니요 질문"
  }
 }

@@ -804,6 +804,7 @@
   "write_message": "Üzenet írása",
   "wrong_code": "Hibás kód. Próbáld újra.",
   "your_data_yours": "Az adataid a tieid. Bármikor exportálhatod őket.",
-  "your_phone": "Telefonszámod"
+  "your_phone": "Telefonszámod",
+  "it_checks": "Ellenőrzések"
  }
 }

@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Със срок на годност",
   "wh_write_off_rule": "Отписването чака управител или собственика, никога човека, който го иска.",
   "wh_write_offs": "Отписвания",
-  "wh_yes": "Да"
+  "wh_yes": "Да",
+  "of_page_ac_build": "Редактор на курсове",
+  "of_page_ac_courses": "Курсове",
+  "of_page_ac_figures": "Напредък",
+  "of_page_ac_give": "Обучение",
+  "of_page_ac_learn": "Учене",
+  "of_page_ac_live": "Часове на живо",
+  "of_page_ac_mark": "Проверка",
+  "of_page_ac_people": "Обучаеми",
+  "of_page_ac_sell": "Продажба на курсове",
+  "of_page_ck_all": "Всички проверки",
+  "of_page_ck_desk": "Бюро за преглед",
+  "of_page_ck_figures": "Цифри за проверките",
+  "of_page_ck_flows": "Потоци за проверка",
+  "of_page_ck_inspect": "Инспекции",
+  "of_page_ck_links": "Свързани проверки",
+  "of_page_ck_owners": "Собственици на фирмата",
+  "of_page_ck_scan": "Сканирай и провери",
+  "of_page_ck_trust": "Страница за доверие",
+  "of_page_ck_yesno": "Въпроси с да или не"
  }
 }

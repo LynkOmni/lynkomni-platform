@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "有効期限あり",
   "wh_write_off_rule": "評価損はマネージャーかオーナーを待ちます。申請者が承認することはありません。",
   "wh_write_offs": "評価損",
-  "wh_yes": "はい"
+  "wh_yes": "はい",
+  "of_page_ac_build": "コース作成",
+  "of_page_ac_courses": "コース",
+  "of_page_ac_figures": "進み具合",
+  "of_page_ac_give": "研修",
+  "of_page_ac_learn": "学ぶ",
+  "of_page_ac_live": "ライブ授業一覧",
+  "of_page_ac_mark": "採点",
+  "of_page_ac_people": "受講者",
+  "of_page_ac_sell": "コースの販売",
+  "of_page_ck_all": "すべての確認",
+  "of_page_ck_desk": "審査デスク",
+  "of_page_ck_figures": "確認の数字",
+  "of_page_ck_flows": "確認の流れ",
+  "of_page_ck_inspect": "点検",
+  "of_page_ck_links": "関連する確認",
+  "of_page_ck_owners": "事業の所有者",
+  "of_page_ck_scan": "読み取りと確認",
+  "of_page_ck_trust": "信頼ページ",
+  "of_page_ck_yesno": "はい・いいえの質問"
  }
 }

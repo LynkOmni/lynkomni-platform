@@ -23,6 +23,7 @@ from contract.tools.validate_contract import uuid7
 from core import enterprise as E
 from core import vote_count as C
 from core import vote_crypto as V
+from core import vote_voter as R
 from services.improvements import Table
 from services.vote_partners import SandboxVoteIdentity, SandboxVoteMirror, SandboxVotePost, SandboxVoteSeal
 
@@ -44,6 +45,7 @@ class Voting:
         s.mirrors = mirrors if mirrors is not None else [SandboxVoteMirror("sandbox-witness-a"), SandboxVoteMirror("sandbox-witness-b")]
         s.votes, s.voters, s.ballots, s.links = Table(db, "vote_votes"), Table(db, "vote_voters"), Table(db, "vote_ballots"), Table(db, "vote_links")
         s.gov, s.decisions, s.minutes, s.history = Table(db, "vote_gov"), Table(db, "vote_decisions"), Table(db, "vote_minutes"), Table(db, "vote_history")
+        s.spoilt, s.seen = Table(db, "vote_spoilt"), Table(db, "vote_seen")
 
     # ---- helpers ---------------------------------------------------------------------------------------------------------------
     def _emit(s, m, type_, payload):
@@ -63,13 +65,13 @@ class Voting:
         return s.p.billing.entitlement(m, "lynkvote")
 
     @staticmethod
-    def contests_for(method, candidates, seats=1, top=None, points=None, weight=1):
+    def contests_for(method, candidates, seats=1, top=None, points=None, weight=1, blank=False):
         """The contest a ballot must fit, from the method's ballot type; the proofs check it, so a ballot can only hold allowed values.
         A weighted vote gives a voter of weight w one choice worth w (the weight is on the roll; the choice stays locked)."""
         n = len(candidates)
         ballot = REG["methods"][method]["ballot"]
         if ballot == "choose":
-            return [{"id": "main", "options": n, "values": [0, weight], "totals": [weight]}]
+            return [{"id": "main", "options": n, "values": [0, weight], "totals": [0, weight] if blank else [weight]}]
         if ballot == "approve":
             return [{"id": "main", "options": n, "values": [0, 1], "totals": list(range(n + 1))}]
         if ballot == "scores":
@@ -88,7 +90,7 @@ class Voting:
     # ---- set-up ----------------------------------------------------------------------------------------------------------------
     def create(s, m, by, kind, method, candidates, assurance="basic", ways=("online_link",), seats=1, trustees=3, threshold=2,
                vote_again=False, majority="simple", quorum=None, closes_at=None, federation_id=None, top=None, points=None,
-               costs=None, budget_total=None):
+               costs=None, budget_total=None, blank=False, opens_at=None, early_from=None, early_groups=(), pressure=False, sign_in="code"):
         if kind not in REG["kinds"] or method not in REG["methods"] or assurance not in REG["assurance"]:
             raise ValueError("unknown kind, method or assurance level")
         if any(w not in REG["ways"] for w in ways):
@@ -108,11 +110,12 @@ class Voting:
             raise ValueError("a budget vote needs each project's cost and the total, in whole minor units")
         vid = uuid7()
         public = s.p.ids.assign("VOT", vid)
-        contests = s.contests_for(method, candidates, seats, top, points)
+        contests = s.contests_for(method, candidates, seats, top, points, blank=blank)
         rules = {"kind": kind, "method": method, "candidates": list(candidates), "seats": seats, "assurance": assurance, "ways": list(ways),
                  "trustees": trustees, "threshold": threshold, "vote_again": vote_again, "majority": majority, "quorum": quorum,
                  "closes_at": closes_at, "contests": contests, "top": top, "points": points, "costs": costs, "budget_total": budget_total,
-                 "seed": secrets.token_hex(16)}
+                 "seed": secrets.token_hex(16), "blank": blank, "opens_at": opens_at, "early_from": early_from, "early_groups": list(early_groups),
+                 "pressure": pressure, "sign_in": sign_in}
         s.votes.put(vid, {"id": vid, "public_id": public, "merchant": m, "by": by, "state": "set_up", "rules": rules, "publics": [],
                           "roll": [], "roll_locked": False, "extra_voters": 0, "federation_id": federation_id, "federation": None, "branches": []})
         ev = {"vote_id": vid, "kind": kind, "method": method, "assurance": assurance, "contests": len(contests)}
@@ -261,24 +264,41 @@ class Voting:
         s._need(v, "open")
         if way not in v["rules"]["ways"]:
             raise PermissionError("this way to vote is not open for this vote")
-        voter = s.voters.get(f"{vid}|{_fp(code)}")
+        return s.cast_as(m, vid, f"{vid}|{_fp(code)}", ballot, way)
+
+    def cast_as(s, m, vid, key, ballot, way, sheet=False):
+        """Casts for one place on the roll (the key is the fingerprint of its code). A vote passed to someone else is replaced by the
+        voter's own; a ballot under a pressure code is taken like any other and set aside."""
+        v, voter = s._vote(m, vid), s.voters.get(key)
+        s._need(v, "open")
         if not voter:
             raise PermissionError("this code is not on the roll")
-        if voter["used"] and not v["rules"]["vote_again"]:
+        if R.window(v["rules"].get("opens_at"), v["rules"].get("closes_at"), s.now(), v["rules"].get("early_from"), v["rules"].get("early_groups") or (), s._place(v, voter["ref"])["group"]) in ("soon", "closed"):
+            raise PermissionError("voting is not open now")
+        fp = f"{vid}|{R.ballot_print(ballot)}"
+        twin = None if sheet else s.seen.get(fp)                 # every locked ballot is unlike any other; a sheet's own ballots may come back
+        if twin and voter["used"] is True:
+            return twin["code"]                                   # the device sends again what already arrived: the same receipt, counted once
+        if twin:
+            raise PermissionError("a copy of another ballot is never cast")
+        if voter["used"] and not v["rules"]["vote_again"] and voter["used"] != "proxy":
             raise PermissionError("already voted")
-        if not V.check_ballot(s.key(v), vid, s.ballot_contests(m, vid, code), ballot):
+        if fp in s.spoilt:
+            raise PermissionError("a tested ballot is never cast")
+        if not V.check_ballot(s.key(v), vid, s.contests_of(v, voter["ref"]), ballot):
             raise ValueError("ballot_proof_failed")
         tcode = V.tracking_code(v["head"], vid, ballot)
-        s.ballots.put(f"{vid}|{tcode}", {"code": tcode, "ballot": ballot, "counts": True})
-        link = f"{vid}|{_fp(code)}"
+        s.seen.put(fp, {"code": tcode})                           # the ballot's own fingerprint and its public code, never whose it is
+        s.ballots.put(f"{vid}|{tcode}", {"code": tcode, "ballot": ballot, "counts": not voter.get("pressure")})
+        link = key
         prev = s.links.get(link)
         if prev:
             old = s.ballots.get(f"{vid}|{prev['code']}")
             old["counts"] = False
             s._emit(m, "BallotReplaced", {"vote_id": vid, "tracking_code": prev["code"], "by": "vote_again"})
-        if v["rules"]["vote_again"]:
+        if v["rules"]["vote_again"] or way == "proxy":
             s.links.put(link, {"code": tcode})                       # deleted at closing, so no ballot can be tied to a voter afterwards
-        voter["used"] = True
+        voter["used"] = "proxy" if way == "proxy" else True
         v["head"] = tcode
         s._emit(m, "BallotCast", {"vote_id": vid, "tracking_code": tcode, "way": way})
         s.publish_mirrors(vid)                                # every witness's copy follows the list at once
@@ -286,13 +306,15 @@ class Voting:
 
     def ballot_contests(s, m, vid, code):
         """What the voter's device locks against: the vote's contest, or for a weighted vote the one sized by the voter's weight."""
-        v = s._vote(m, vid)
+        return s.contests_of(s._vote(m, vid), s.voters.get(f"{vid}|{_fp(code)}")["ref"])
+
+    @staticmethod
+    def _place(v, ref):
+        return next(x for x in v["roll"] if x["ref"] == ref)
+
+    def contests_of(s, v, ref):
         r = v["rules"]
-        if r["method"] != "weighted":
-            return r["contests"]
-        voter = s.voters.get(f"{vid}|{_fp(code)}")
-        w = next(x["weight"] for x in v["roll"] if x["ref"] == voter["ref"])
-        return s.contests_for("weighted", r["candidates"], weight=w)
+        return r["contests"] if r["method"] != "weighted" else s.contests_for("weighted", r["candidates"], weight=s._place(v, ref)["weight"], blank=r.get("blank", False))
 
     def challenged(s, m, vid, tracking_code):
         """The voter tested the device instead of casting: recorded, never counted."""
@@ -300,9 +322,19 @@ class Voting:
         s._emit(m, "BallotChallenged", {"vote_id": vid, "tracking_code": tracking_code})
 
     def public_list(s, vid):
+        """The public list. Which ballots were replaced or set aside is never public: someone who pressed a voter could look it up. After
+        closing only their number is; accredited observers get the rest (not_counted_for)."""
         v = s.votes.get(vid)
         entries = [x for k, x in s.ballots.items() if k.startswith(vid + "|")]
-        return {"codes": sorted(x["code"] for x in entries), "head": v.get("head"), "replaced": sorted(x["code"] for x in entries if not x["counts"])}
+        return {"codes": sorted(x["code"] for x in entries), "head": v.get("head"),
+                "not_counted": None if v["state"] == "open" else sum(1 for x in entries if not x["counts"])}
+
+    def not_counted_for(s, m, vid, role):
+        """For an accredited observer or a trustee after closing, so the count can be worked out again from the counted ballots alone."""
+        if role not in ("observer", "trustee"):
+            raise PermissionError("only an accredited observer or a trustee")
+        s._need(s._vote(m, vid), "closed", "counted", "certified")
+        return sorted(x["code"] for k, x in s.ballots.items() if k.startswith(vid + "|") and not x["counts"])
 
     # ---- mirrors and witnesses (68.7) -----------------------------------------------------------------------------------------
     def publish_mirrors(s, vid):
@@ -332,7 +364,7 @@ class Voting:
     def remind(s, m, vid, round_):
         v = s._vote(m, vid)
         s._need(v, "open")
-        waiting = [x["ref"] for k, x in s.voters.items() if k.startswith(vid + "|") and not x["used"]]
+        waiting = [x["ref"] for k, x in s.voters.items() if k.startswith(vid + "|") and not x["used"] and not x.get("pressure")]
         s._emit(m, "VoteReminderSent", {"vote_id": vid, "round": round_})
         return len(waiting)
 
@@ -379,13 +411,13 @@ class Voting:
         if len(parts_by_trustee) < rules["threshold"]:
             raise PermissionError("a threshold of trustees must open the count together")
         for j, parts in parts_by_trustee.items():
-            if len(parts) != len(op["cts"]) or not all(V.check_partial(v["publics"], p, ct, f"{vid}:{i}") for i, (p, ct) in enumerate(zip(parts, op["cts"]))):
+            if len(parts) != len(op["cts"]) or any(p["index"] != j for p in parts) or not all(V.check_partial(v["publics"], p, ct, f"{vid}:{i}") for i, (p, ct) in enumerate(zip(parts, op["cts"]))):
                 raise ValueError(f"trustee {j}'s opening does not check")
         chosen = sorted(parts_by_trustee)[:rules["threshold"]]
         heaviest = max([x["weight"] for x in v["roll"]] or [1])
         limit = max(1, len(s._counted(vid))) * max(rules.get("top") or 5, rules.get("points") or 1, len(rules["candidates"]), heaviest)
         values = [V.combine(ct, [parts_by_trustee[j][i] for j in chosen], limit) for i, ct in enumerate(op["cts"])]
-        results = s._count(rules, op, values)
+        results = s._count(rules, op, values, len(s._counted(vid)) - sum(values) if rules.get("blank") and op["mode"] == "totals" else None)
         proofs = {"parts": {str(j): parts_by_trustee[j] for j in chosen}, "opened": values}
         v["results"], v["proofs"], v["state"] = results, proofs, "counted"
         s._emit(m, "TallyPublished", {"vote_id": vid, "results_sha256": _sha(results), "proofs_sha256": _sha(proofs), "trustees": len(chosen)})
@@ -416,7 +448,7 @@ class Voting:
         return [V.partial_open(publics, j, x_j, ct, rng, f"{vid}:{i}") for i, ct in enumerate(cts)]
 
     @staticmethod
-    def _count(rules, op, values):
+    def _count(rules, op, values, blank_ballots=None):
         cands, method, seed, seats = rules["candidates"], rules["method"], rules["seed"], rules["seats"]
         if op["mode"] == "totals":
             totals = dict(zip(cands, values))
@@ -442,7 +474,8 @@ class Voting:
                 out = C.largest_remainder(totals, seats, method.rsplit("_", 1)[1], seed=seed)
             else:
                 raise ValueError(f"{method} is not counted from totals")
-            return dict(out, totals=totals, method=method, official=True)
+            blank = {"blank": blank_ballots} if blank_ballots is not None and method in ("plurality", "yes_no") else {}
+            return dict(out, totals=totals, method=method, official=True, **blank)
         w = op["width"]
         rows = [values[i:i + w] for i in range(0, len(values), w)]
         ballot = REG["methods"][method]["ballot"]
@@ -513,8 +546,11 @@ class Voting:
             if rule == "delegates":
                 for c, seats in C.dhondt(totals, b["rules"]["seats"], seed=b["rules"]["seed"])["seats"].items():
                     delegates[c] += seats
-            if n >= small:
-                shown.append({"vote": b["public_id"], "totals": totals})
+            shown.append({"vote": b["public_id"], "totals": totals, "n": n})
+        keep = {x["vote"] for x in shown if x["n"] >= small}
+        if rule == "pooled":                                          # the total is public here, so one hidden branch alone would be given away by it
+            keep = set(R.groups_shown({x["vote"]: x["n"] for x in shown}, small)[0])
+        shown = [{"vote": x["vote"], "totals": x["totals"]} for x in shown if x["vote"] in keep]
         score = {"pooled": pooled, "branch_vote": branch_wins, "delegates": delegates}[rule]
         ranked = sorted(cands, key=lambda c: (-score[c], C.lots(cands, f["rules"]["seed"]).index(c)))
         return {"rule": rule, "score": score, "winners": ranked[:f["rules"]["seats"]], "branches": len(branch_votes), "shown": shown,

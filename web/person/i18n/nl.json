@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Adres onder de code",
   "pn_camera_on": "Er wordt een code gezocht.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Dit apparaat met een bedrijf verbinden",
   "pn_k_join_queue": "In de wachtrij gaan staan",
   "pn_k_open": "Een LynkOmni-pagina openen",
+  "pn_k_open_ballot": "Een stembiljet openen",
   "pn_k_pay": "Betalen",
   "pn_needs_net": "Maak verbinding met internet om verder te gaan. De code blijft hier.",
   "pn_no_camera": "De camera kan hier geen codes lezen. Typ het adres dat onder de code staat.",

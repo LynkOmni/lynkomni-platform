@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Com data de validade",
   "wh_write_off_rule": "Um abate espera por um responsável ou pelo proprietário, nunca por quem o pede.",
   "wh_write_offs": "Abates",
-  "wh_yes": "Sim"
+  "wh_yes": "Sim",
+  "of_page_ac_build": "Criar cursos",
+  "of_page_ac_courses": "Cursos",
+  "of_page_ac_figures": "Progresso",
+  "of_page_ac_give": "Formação",
+  "of_page_ac_learn": "Aprender",
+  "of_page_ac_live": "Aulas ao vivo",
+  "of_page_ac_mark": "Correção",
+  "of_page_ac_people": "Alunos",
+  "of_page_ac_sell": "Vender cursos",
+  "of_page_ck_all": "Todas as verificações",
+  "of_page_ck_desk": "Mesa de revisão",
+  "of_page_ck_figures": "Números das verificações",
+  "of_page_ck_flows": "Fluxos de verificação",
+  "of_page_ck_inspect": "Inspeções",
+  "of_page_ck_links": "Verificações ligadas",
+  "of_page_ck_owners": "Donos da empresa",
+  "of_page_ck_scan": "Ler e verificar",
+  "of_page_ck_trust": "Página de confiança",
+  "of_page_ck_yesno": "Perguntas de sim ou não"
  }
 }

@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "有到期日",
   "wh_write_off_rule": "报废等待经理或所有者批准，绝不由申请人批准。",
   "wh_write_offs": "报废",
-  "wh_yes": "是"
+  "wh_yes": "是",
+  "of_page_ac_build": "课程编辑器",
+  "of_page_ac_courses": "课程",
+  "of_page_ac_figures": "进度",
+  "of_page_ac_give": "培训",
+  "of_page_ac_learn": "学习",
+  "of_page_ac_live": "直播课程",
+  "of_page_ac_mark": "评分",
+  "of_page_ac_people": "学员",
+  "of_page_ac_sell": "出售课程",
+  "of_page_ck_all": "全部核查",
+  "of_page_ck_desk": "审核台",
+  "of_page_ck_figures": "核查数据",
+  "of_page_ck_flows": "核查流程",
+  "of_page_ck_inspect": "检查",
+  "of_page_ck_links": "关联核查",
+  "of_page_ck_owners": "企业所有者",
+  "of_page_ck_scan": "扫描核对",
+  "of_page_ck_trust": "信任页面",
+  "of_page_ck_yesno": "是或否的问题"
  }
 }

@@ -303,6 +303,10 @@
   "role_legal_reviewer": "वकील",
   "role_partner_manager": "साझेदार प्रबंधक",
   "role_security_reviewer": "सुरक्षा समीक्षक",
-  "role_support": "सहायता"
+  "role_support": "सहायता",
+  "hub_slot_check_bank_account": "बैंक खाते के मालिक की जाँच",
+  "hub_slot_check_identity": "पहचान की जाँच",
+  "hub_slot_check_registry": "कारोबार पंजीकरण की जाँच",
+  "hub_slot_data_copy": "निजी क्लाउड स्टोरेज"
  }
 }

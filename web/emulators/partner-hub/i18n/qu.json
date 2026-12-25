@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Abogado",
   "role_partner_manager": "Yanapaqkunata kamachiq",
   "role_security_reviewer": "Amachay qhawaq",
-  "role_support": "Yanapay"
+  "role_support": "Yanapay",
+  "hub_slot_check_bank_account": "Banco cuentayuq qhawariykuna",
+  "hub_slot_check_identity": "Pi kasqanmanta qhawariykuna",
+  "hub_slot_check_registry": "Negocio qillqana qhawariykuna",
+  "hub_slot_data_copy": "Kikin phuyupi waqaychana"
  }
 }

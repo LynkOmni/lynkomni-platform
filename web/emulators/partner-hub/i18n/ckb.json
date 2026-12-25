@@ -303,6 +303,10 @@
   "role_legal_reviewer": "پارێزەر",
   "role_partner_manager": "بەڕێوەبەری هاوبەشان",
   "role_security_reviewer": "پشکنەری ئاسایش",
-  "role_support": "پشتگیری"
+  "role_support": "پشتگیری",
+  "hub_slot_check_bank_account": "پشکنینی خاوەندارێتی هەژماری بانکی",
+  "hub_slot_check_identity": "پشکنینی ناسنامە",
+  "hub_slot_check_registry": "پشکنینی تۆماری بازرگانی",
+  "hub_slot_data_copy": "بیرگەی هەوریی کەسی"
  }
 }

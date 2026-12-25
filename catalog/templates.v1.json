@@ -483,6 +483,12 @@
   },
   "flying": {
    "template": "list"
+  },
+  "storefront_public_page": {
+   "template": "settings"
+  },
+  "checks": {
+   "template": "list"
   }
  },
  "places": {
@@ -534,7 +540,8 @@
   "health-clinic": "device",
   "health-pharmacy": "device",
   "health-laboratory": "device",
-  "health-my": "page"
+  "health-my": "page",
+  "vote-page": "page"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

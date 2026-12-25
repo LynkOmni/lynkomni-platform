@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Lauya",
   "role_partner_manager": "Manajan abokan hulɗa",
   "role_security_reviewer": "Mai duba tsaro",
-  "role_support": "Taimako"
+  "role_support": "Taimako",
+  "hub_slot_check_bank_account": "Binciken mai asusun banki",
+  "hub_slot_check_identity": "Binciken ainihin mutum",
+  "hub_slot_check_registry": "Binciken rajistar kasuwanci",
+  "hub_slot_data_copy": "Ma’ajiyar gajimare ta kai"
  }
 }

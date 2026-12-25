@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Avvocato",
   "role_partner_manager": "Gestore dei partner",
   "role_security_reviewer": "Revisore della sicurezza",
-  "role_support": "Assistenza"
+  "role_support": "Assistenza",
+  "hub_slot_check_bank_account": "Verifiche dell'intestatario del conto bancario",
+  "hub_slot_check_identity": "Verifiche dell'identità",
+  "hub_slot_check_registry": "Verifiche nel registro delle imprese",
+  "hub_slot_data_copy": "Spazio online personale"
  }
 }

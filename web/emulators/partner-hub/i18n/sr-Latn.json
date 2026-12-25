@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Advokat",
   "role_partner_manager": "Menadžer partnera",
   "role_security_reviewer": "Bezbednosni recenzent",
-  "role_support": "Podrška"
+  "role_support": "Podrška",
+  "hub_slot_check_bank_account": "Provere vlasništva bankovnog računa",
+  "hub_slot_check_identity": "Provere identiteta",
+  "hub_slot_check_registry": "Provere u registru privrednih društava",
+  "hub_slot_data_copy": "Sopstveno skladište u oblaku"
  }
 }

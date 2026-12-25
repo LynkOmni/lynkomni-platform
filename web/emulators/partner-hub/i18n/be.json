@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Юрыст",
   "role_partner_manager": "Менеджар партнёраў",
   "role_security_reviewer": "Правершчык бяспекі",
-  "role_support": "Падтрымка"
+  "role_support": "Падтрымка",
+  "hub_slot_check_bank_account": "Праверкі ўладальніка банкаўскага рахунку",
+  "hub_slot_check_identity": "Праверкі асобы",
+  "hub_slot_check_registry": "Праверкі ў рэестры прадпрыемстваў",
+  "hub_slot_data_copy": "Асабістае воблачнае сховішча"
  }
 }

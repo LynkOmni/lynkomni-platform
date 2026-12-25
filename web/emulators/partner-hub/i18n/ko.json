@@ -303,6 +303,10 @@
   "role_legal_reviewer": "변호사",
   "role_partner_manager": "파트너 관리자",
   "role_security_reviewer": "보안 검토자",
-  "role_support": "지원"
+  "role_support": "지원",
+  "hub_slot_check_bank_account": "은행 계좌 소유자 확인",
+  "hub_slot_check_identity": "신원 확인",
+  "hub_slot_check_registry": "사업자 등록 확인",
+  "hub_slot_data_copy": "개인 클라우드 저장소"
  }
 }

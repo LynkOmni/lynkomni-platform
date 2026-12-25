@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Có hạn sử dụng",
   "wh_write_off_rule": "Hủy hàng chờ quản lý hoặc chủ sở hữu, không bao giờ là người đề nghị.",
   "wh_write_offs": "Hủy hàng",
-  "wh_yes": "Có"
+  "wh_yes": "Có",
+  "of_page_ac_build": "Trình tạo khóa học",
+  "of_page_ac_courses": "Khóa học",
+  "of_page_ac_figures": "Tiến độ",
+  "of_page_ac_give": "Đào tạo",
+  "of_page_ac_learn": "Học",
+  "of_page_ac_live": "Lớp trực tiếp",
+  "of_page_ac_mark": "Chấm bài",
+  "of_page_ac_people": "Người học",
+  "of_page_ac_sell": "Bán khóa học",
+  "of_page_ck_all": "Tất cả lần kiểm tra",
+  "of_page_ck_desk": "Bàn xét duyệt",
+  "of_page_ck_figures": "Số liệu kiểm tra",
+  "of_page_ck_flows": "Quy trình kiểm tra",
+  "of_page_ck_inspect": "Kiểm định",
+  "of_page_ck_links": "Kiểm tra có liên quan",
+  "of_page_ck_owners": "Chủ sở hữu doanh nghiệp",
+  "of_page_ck_scan": "Quét và kiểm tra",
+  "of_page_ck_trust": "Trang tin cậy",
+  "of_page_ck_yesno": "Câu hỏi có hoặc không"
  }
 }

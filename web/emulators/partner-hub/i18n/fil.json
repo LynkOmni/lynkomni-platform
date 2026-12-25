@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Abogado",
   "role_partner_manager": "Partner manager",
   "role_security_reviewer": "Security reviewer",
-  "role_support": "Suporta"
+  "role_support": "Suporta",
+  "hub_slot_check_bank_account": "Mga pagsusuri ng may-ari ng bank account",
+  "hub_slot_check_identity": "Mga pagsusuri ng pagkakakilanlan",
+  "hub_slot_check_registry": "Mga pagsusuri sa rehistro ng negosyo",
+  "hub_slot_data_copy": "Sariling cloud storage"
  }
 }

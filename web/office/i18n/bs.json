@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "S datumom isteka",
   "wh_write_off_rule": "Otpis čeka menadžera ili vlasnika, nikad osobu koja ga traži.",
   "wh_write_offs": "Otpisi",
-  "wh_yes": "Da"
+  "wh_yes": "Da",
+  "of_page_ac_build": "Uređivač kurseva",
+  "of_page_ac_courses": "Kursevi",
+  "of_page_ac_figures": "Napredak",
+  "of_page_ac_give": "Obuka",
+  "of_page_ac_learn": "Uči",
+  "of_page_ac_live": "Časovi uživo",
+  "of_page_ac_mark": "Ocjenjivanje",
+  "of_page_ac_people": "Polaznici",
+  "of_page_ac_sell": "Prodaja kurseva",
+  "of_page_ck_all": "Sve provjere",
+  "of_page_ck_desk": "Sto za pregled",
+  "of_page_ck_figures": "Brojke provjera",
+  "of_page_ck_flows": "Tokovi provjere",
+  "of_page_ck_inspect": "Pregledi",
+  "of_page_ck_links": "Povezane provjere",
+  "of_page_ck_owners": "Vlasnici firme",
+  "of_page_ck_scan": "Skeniraj i provjeri",
+  "of_page_ck_trust": "Stranica povjerenja",
+  "of_page_ck_yesno": "Pitanja s da ili ne"
  }
 }

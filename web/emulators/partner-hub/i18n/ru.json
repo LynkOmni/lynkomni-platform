@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Юрист",
   "role_partner_manager": "Менеджер партнёров",
   "role_security_reviewer": "Специалист по безопасности",
-  "role_support": "Поддержка"
+  "role_support": "Поддержка",
+  "hub_slot_check_bank_account": "Проверки владельца банковского счёта",
+  "hub_slot_check_identity": "Проверки личности",
+  "hub_slot_check_registry": "Проверки в реестре компаний",
+  "hub_slot_data_copy": "Личное облачное хранилище"
  }
 }

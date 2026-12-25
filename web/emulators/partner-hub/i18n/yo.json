@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Agbẹjọ́rò",
   "role_partner_manager": "Alákòóso alábàáṣiṣẹ́",
   "role_security_reviewer": "Olùyẹ̀wò ààbò",
-  "role_support": "Ìrànlọ́wọ́"
+  "role_support": "Ìrànlọ́wọ́",
+  "hub_slot_check_bank_account": "Àyẹ̀wò ẹni tó ni àkọọ́lẹ̀ báǹkì",
+  "hub_slot_check_identity": "Àyẹ̀wò ìdánimọ̀",
+  "hub_slot_check_registry": "Àyẹ̀wò ìforúkọsílẹ̀ òwò",
+  "hub_slot_data_copy": "Ibi ìpamọ́ kíláòdù ti ara ẹni"
  }
 }

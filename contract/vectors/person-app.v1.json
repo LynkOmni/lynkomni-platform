@@ -323,6 +323,96 @@
    }
   },
   {
+   "text": "https://vote.lynkomni.com/ballot#k3Jd-88xQ_2",
+   "expect": {
+    "kind": "open_ballot",
+    "host": "vote.lynkomni.com",
+    "path": "/ballot",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://vote.lynkomni.com/check#b1.0f9a",
+   "expect": {
+    "kind": "open_ballot",
+    "host": "vote.lynkomni.com",
+    "path": "/check",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://vote.lynkomni.com/ballot",
+   "expect": {
+    "kind": "open",
+    "host": "vote.lynkomni.com",
+    "path": "/ballot",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://vote.lynkomni.com/ballot#",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://vote.lynkomni.com/ballot#<b>",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://vote.lynkomni.com/results#k3Jd-88xQ_2",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://vote.lynkomni.com/ballot?x=1#k3Jd-88xQ_2",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://vote.lynkomni.com.example.com/ballot#k3Jd-88xQ_2",
+   "expect": {
+    "kind": "outside",
+    "host": "vote.lynkomni.com.example.com",
+    "path": "",
+    "value": "",
+    "look_alike": true
+   }
+  },
+  {
+   "text": "https://example.com/a#b",
+   "expect": {
+    "kind": "outside",
+    "host": "example.com",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
    "text": "",
    "expect": {
     "kind": "unknown",

@@ -303,6 +303,10 @@
   "role_legal_reviewer": "وکیل",
   "role_partner_manager": "شراکت داری کا منتظم",
   "role_security_reviewer": "سیکیورٹی جائزہ کار",
-  "role_support": "مدد"
+  "role_support": "مدد",
+  "hub_slot_check_bank_account": "بینک اکاؤنٹ کی ملکیت کی جانچ",
+  "hub_slot_check_identity": "شناخت کی جانچ",
+  "hub_slot_check_registry": "کاروباری رجسٹری کی جانچ",
+  "hub_slot_data_copy": "ذاتی کلاؤڈ اسٹوریج"
  }
 }

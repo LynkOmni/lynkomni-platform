@@ -378,7 +378,8 @@
       "advanced_protection_change",
       "account_merge",
       "assist_sensitive_action",
-      "card_details"
+      "card_details",
+      "storefront_delete"
     ]
   },
   "offline_sign_in": {

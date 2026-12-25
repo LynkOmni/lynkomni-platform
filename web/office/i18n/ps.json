@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "د پای نېټې سره",
   "wh_write_off_rule": "لرې کول د مدیر یا مالک په تمه وي، هېڅکله د غوښتونکي نه.",
   "wh_write_offs": "لرې شوي توکي",
-  "wh_yes": "هو"
+  "wh_yes": "هو",
+  "of_page_ac_build": "د کورس جوړوونکی",
+  "of_page_ac_courses": "کورسونه",
+  "of_page_ac_figures": "پرمختګ",
+  "of_page_ac_give": "روزنه",
+  "of_page_ac_learn": "زده کړه",
+  "of_page_ac_live": "ژوندي ټولګي",
+  "of_page_ac_mark": "نمرې ورکول",
+  "of_page_ac_people": "زده کوونکي",
+  "of_page_ac_sell": "د کورسونو پلور",
+  "of_page_ck_all": "ټولې پلټنې",
+  "of_page_ck_desk": "د کتنې مېز",
+  "of_page_ck_figures": "د کتنو شمېرې",
+  "of_page_ck_flows": "د کتنې بهیرونه",
+  "of_page_ck_inspect": "پلټنې",
+  "of_page_ck_links": "تړلې کتنې",
+  "of_page_ck_owners": "د سوداګرۍ مالکان",
+  "of_page_ck_scan": "سکن او کتنه",
+  "of_page_ck_trust": "د باور پاڼه",
+  "of_page_ck_yesno": "د هو یا نه پوښتنې"
  }
 }

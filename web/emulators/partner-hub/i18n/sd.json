@@ -303,6 +303,10 @@
   "role_legal_reviewer": "وڪيل",
   "role_partner_manager": "ڀائيوارن جو منتظم",
   "role_security_reviewer": "سيڪيورٽي جائزو وٺندڙ",
-  "role_support": "مدد"
+  "role_support": "مدد",
+  "hub_slot_check_bank_account": "بئنڪ اڪائونٽ جي مالڪي جون جاچون",
+  "hub_slot_check_identity": "سڃاڻپ جون جاچون",
+  "hub_slot_check_registry": "ڪاروباري رجسٽر جون جاچون",
+  "hub_slot_data_copy": "ذاتي ڪلائوڊ اسٽوريج"
  }
 }

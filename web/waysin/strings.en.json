@@ -321,5 +321,6 @@
  "wy_word_rule": "3 to 30 letters, numbers or spaces, in any language. Capitals and small letters are kept exactly as you type them.",
  "wy_word_title": "Anti-phishing word",
  "wy_word_too_long": "Use 30 letters or fewer.",
- "wy_word_too_short": "Use at least 3 letters."
+ "wy_word_too_short": "Use at least 3 letters.",
+ "wy_su_act_storefront_delete": "delete your Storefront"
 }

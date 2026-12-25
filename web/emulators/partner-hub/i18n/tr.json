@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Avukat",
   "role_partner_manager": "Ortak yöneticisi",
   "role_security_reviewer": "Güvenlik denetçisi",
-  "role_support": "Destek"
+  "role_support": "Destek",
+  "hub_slot_check_bank_account": "Banka hesabı sahipliği kontrolleri",
+  "hub_slot_check_identity": "Kimlik kontrolleri",
+  "hub_slot_check_registry": "Ticaret sicili kontrolleri",
+  "hub_slot_data_copy": "Kişinin kendi bulut depolaması"
  }
 }

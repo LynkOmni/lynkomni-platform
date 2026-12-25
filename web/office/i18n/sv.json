@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Med utgångsdatum",
   "wh_write_off_rule": "En avskrivning väntar på en chef eller ägaren, aldrig den som frågar.",
   "wh_write_offs": "Avskrivningar av fordringar",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "of_page_ac_build": "Kursbyggare",
+  "of_page_ac_courses": "Kurser",
+  "of_page_ac_figures": "Framsteg",
+  "of_page_ac_give": "Utbildning",
+  "of_page_ac_learn": "Lär dig",
+  "of_page_ac_live": "Livelektioner",
+  "of_page_ac_mark": "Rättning",
+  "of_page_ac_people": "Deltagare",
+  "of_page_ac_sell": "Sälj kurser",
+  "of_page_ck_all": "Alla kontroller",
+  "of_page_ck_desk": "Granskningsbord",
+  "of_page_ck_figures": "Siffror om kontroller",
+  "of_page_ck_flows": "Kontrollflöden",
+  "of_page_ck_inspect": "Inspektioner",
+  "of_page_ck_links": "Sammankopplade kontroller",
+  "of_page_ck_owners": "Företagets ägare",
+  "of_page_ck_scan": "Skanna och kontrollera",
+  "of_page_ck_trust": "Förtroendesida",
+  "of_page_ck_yesno": "Ja- eller nej-frågor"
  }
 }

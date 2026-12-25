@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Dengan tanggal kedaluwarsa",
   "wh_write_off_rule": "Penghapusan menunggu manajer atau pemilik, tidak pernah peminta.",
   "wh_write_offs": "Penghapusan",
-  "wh_yes": "Ya"
+  "wh_yes": "Ya",
+  "of_page_ac_build": "Pembuat kursus",
+  "of_page_ac_courses": "Kursus",
+  "of_page_ac_figures": "Kemajuan",
+  "of_page_ac_give": "Pelatihan",
+  "of_page_ac_learn": "Belajar",
+  "of_page_ac_live": "Kelas langsung",
+  "of_page_ac_mark": "Penilaian",
+  "of_page_ac_people": "Peserta",
+  "of_page_ac_sell": "Jual kursus",
+  "of_page_ck_all": "Semua pemeriksaan",
+  "of_page_ck_desk": "Meja tinjauan",
+  "of_page_ck_figures": "Angka pemeriksaan",
+  "of_page_ck_flows": "Alur pemeriksaan",
+  "of_page_ck_inspect": "Inspeksi",
+  "of_page_ck_links": "Pemeriksaan terhubung",
+  "of_page_ck_owners": "Pemilik usaha",
+  "of_page_ck_scan": "Pindai dan periksa",
+  "of_page_ck_trust": "Halaman kepercayaan",
+  "of_page_ck_yesno": "Pertanyaan ya atau tidak"
  }
 }

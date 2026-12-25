@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "میعاد کی تاریخ کے ساتھ",
   "wh_write_off_rule": "تلفی مینیجر یا مالک کا انتظار کرتی ہے، درخواست کرنے والے کا کبھی نہیں۔",
   "wh_write_offs": "تلفیاں",
-  "wh_yes": "ہاں"
+  "wh_yes": "ہاں",
+  "of_page_ac_build": "کورس ساز",
+  "of_page_ac_courses": "کورس",
+  "of_page_ac_figures": "پیش رفت",
+  "of_page_ac_give": "تربیت",
+  "of_page_ac_learn": "سیکھیں",
+  "of_page_ac_live": "براہ راست کلاسیں",
+  "of_page_ac_mark": "جانچ",
+  "of_page_ac_people": "سیکھنے والے",
+  "of_page_ac_sell": "کورس بیچیں",
+  "of_page_ck_all": "تمام جانچیں",
+  "of_page_ck_desk": "جائزہ میز",
+  "of_page_ck_figures": "چیک کے اعداد",
+  "of_page_ck_flows": "چیک کے مراحل",
+  "of_page_ck_inspect": "معائنے",
+  "of_page_ck_links": "جڑے ہوئے چیک",
+  "of_page_ck_owners": "کاروبار کے مالکان",
+  "of_page_ck_scan": "اسکین کریں اور چیک کریں",
+  "of_page_ck_trust": "اعتماد کا صفحہ",
+  "of_page_ck_yesno": "ہاں یا نہیں کے سوال"
  }
 }

@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Umunyamategeko",
   "role_partner_manager": "Umuyobozi w'abafatanyabikorwa",
   "role_security_reviewer": "Umugenzuzi w'umutekano",
-  "role_support": "Ubufasha"
+  "role_support": "Ubufasha",
+  "hub_slot_check_bank_account": "Igenzura rya nyir'konti ya banki",
+  "hub_slot_check_identity": "Igenzura ry'umwirondoro",
+  "hub_slot_check_registry": "Igenzura mu gitabo cy'ubucuruzi",
+  "hub_slot_data_copy": "Ububiko bw’umuntu bwo kuri interineti"
  }
 }

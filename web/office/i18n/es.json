@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Con fecha de caducidad",
   "wh_write_off_rule": "Una baja espera a un responsable o al propietario, nunca a quien la pide.",
   "wh_write_offs": "Bajas",
-  "wh_yes": "Sí"
+  "wh_yes": "Sí",
+  "of_page_ac_build": "Crear cursos",
+  "of_page_ac_courses": "Cursos",
+  "of_page_ac_figures": "Avance",
+  "of_page_ac_give": "Formación",
+  "of_page_ac_learn": "Aprender",
+  "of_page_ac_live": "Clases en directo",
+  "of_page_ac_mark": "Corrección",
+  "of_page_ac_people": "Alumnos",
+  "of_page_ac_sell": "Vender cursos",
+  "of_page_ck_all": "Todas las verificaciones",
+  "of_page_ck_desk": "Escritorio de revisión",
+  "of_page_ck_figures": "Cifras de comprobaciones",
+  "of_page_ck_flows": "Flujos de comprobación",
+  "of_page_ck_inspect": "Inspecciones",
+  "of_page_ck_links": "Comprobaciones conectadas",
+  "of_page_ck_owners": "Dueños de la empresa",
+  "of_page_ck_scan": "Escanear y comprobar",
+  "of_page_ck_trust": "Página de confianza",
+  "of_page_ck_yesno": "Preguntas de sí o no"
  }
 }

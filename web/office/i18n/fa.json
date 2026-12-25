@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "با تاریخ انقضا",
   "wh_write_off_rule": "حذف منتظر مدیر یا مالک است، هرگز خود درخواست‌کننده.",
   "wh_write_offs": "حذف‌ها",
-  "wh_yes": "بله"
+  "wh_yes": "بله",
+  "of_page_ac_build": "سازنده دوره",
+  "of_page_ac_courses": "دوره‌ها",
+  "of_page_ac_figures": "پیشرفت",
+  "of_page_ac_give": "آموزش",
+  "of_page_ac_learn": "یادگیری",
+  "of_page_ac_live": "کلاس‌های زنده",
+  "of_page_ac_mark": "تصحیح",
+  "of_page_ac_people": "فراگیران",
+  "of_page_ac_sell": "فروش دوره",
+  "of_page_ck_all": "همه بررسی‌ها",
+  "of_page_ck_desk": "میز بازبینی",
+  "of_page_ck_figures": "ارقام بررسی",
+  "of_page_ck_flows": "روندهای بررسی",
+  "of_page_ck_inspect": "بازرسی‌ها",
+  "of_page_ck_links": "بررسی‌های مرتبط",
+  "of_page_ck_owners": "مالکان کسب‌وکار",
+  "of_page_ck_scan": "اسکن و بررسی",
+  "of_page_ck_trust": "صفحهٔ اعتماد",
+  "of_page_ck_yesno": "پرسش‌های بله یا خیر"
  }
 }

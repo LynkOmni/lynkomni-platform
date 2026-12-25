@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Ina tarehe ya kuisha muda",
   "wh_write_off_rule": "Kufuta bidhaa husubiri meneja au mmiliki, kamwe si aliyeomba.",
   "wh_write_offs": "Bidhaa zilizofutwa",
-  "wh_yes": "Ndiyo"
+  "wh_yes": "Ndiyo",
+  "of_page_ac_build": "Kitengeneza kozi",
+  "of_page_ac_courses": "Kozi",
+  "of_page_ac_figures": "Maendeleo",
+  "of_page_ac_give": "Mafunzo",
+  "of_page_ac_learn": "Jifunze",
+  "of_page_ac_live": "Madarasa ya moja kwa moja",
+  "of_page_ac_mark": "Usahihishaji",
+  "of_page_ac_people": "Wanafunzi",
+  "of_page_ac_sell": "Uza kozi",
+  "of_page_ck_all": "Ukaguzi wote",
+  "of_page_ck_desk": "Dawati la uhakiki",
+  "of_page_ck_figures": "Takwimu za ukaguzi",
+  "of_page_ck_flows": "Mitiririko ya ukaguzi",
+  "of_page_ck_inspect": "Ukaguzi",
+  "of_page_ck_links": "Ukaguzi uliounganishwa",
+  "of_page_ck_owners": "Wamiliki wa biashara",
+  "of_page_ck_scan": "Changanua na uangalie",
+  "of_page_ck_trust": "Ukurasa wa uaminifu",
+  "of_page_ck_yesno": "Maswali ya ndiyo au hapana"
  }
 }

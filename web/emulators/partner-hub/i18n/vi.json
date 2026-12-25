@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Luật sư",
   "role_partner_manager": "Quản lý đối tác",
   "role_security_reviewer": "Người rà soát bảo mật",
-  "role_support": "Hỗ trợ"
+  "role_support": "Hỗ trợ",
+  "hub_slot_check_bank_account": "Kiểm tra chủ tài khoản ngân hàng",
+  "hub_slot_check_identity": "Kiểm tra danh tính",
+  "hub_slot_check_registry": "Kiểm tra đăng ký kinh doanh",
+  "hub_slot_data_copy": "Kho đám mây của riêng người dùng"
  }
 }

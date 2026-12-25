@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Mit Ablaufdatum",
   "wh_write_off_rule": "Eine Abschreibung wartet auf eine Führungskraft oder den Inhaber, nie auf die beantragende Person.",
   "wh_write_offs": "Abschreibungen",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "of_page_ac_build": "Kurs-Editor",
+  "of_page_ac_courses": "Kurse",
+  "of_page_ac_figures": "Fortschritt",
+  "of_page_ac_give": "Schulung",
+  "of_page_ac_learn": "Lernen",
+  "of_page_ac_live": "Live-Unterricht",
+  "of_page_ac_mark": "Bewertung",
+  "of_page_ac_people": "Lernende",
+  "of_page_ac_sell": "Kurse verkaufen",
+  "of_page_ck_all": "Alle Prüfungen",
+  "of_page_ck_desk": "Prüftisch",
+  "of_page_ck_figures": "Zahlen zu Prüfungen",
+  "of_page_ck_flows": "Prüfabläufe",
+  "of_page_ck_inspect": "Kontrollen",
+  "of_page_ck_links": "Verbundene Prüfungen",
+  "of_page_ck_owners": "Eigentümer des Unternehmens",
+  "of_page_ck_scan": "Scannen und prüfen",
+  "of_page_ck_trust": "Vertrauensseite",
+  "of_page_ck_yesno": "Ja-oder-Nein-Fragen"
  }
 }

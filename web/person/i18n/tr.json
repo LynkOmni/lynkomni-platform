@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Kodun altındaki adres",
   "pn_camera_on": "Kod aranıyor.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Bu cihazı bir işletmeye bağla",
   "pn_k_join_queue": "Sıraya gir",
   "pn_k_open": "Bir LynkOmni sayfası aç",
+  "pn_k_open_ballot": "Oy pusulası aç",
   "pn_k_pay": "Öde",
   "pn_needs_net": "Devam etmek için internete bağlanın. Kod burada kalır.",
   "pn_no_camera": "Kamera burada kod okuyamıyor. Kodun altında yazan adresi girin.",

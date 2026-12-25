@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Àdírẹ́sì tó wà lábẹ́ kóòdù",
   "pn_camera_on": "A ń wá kóòdù.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "So ẹ̀rọ yìí pọ̀ mọ́ iṣẹ́ òwò kan",
   "pn_k_join_queue": "Wọ orí ìlà",
   "pn_k_open": "Ṣí ojú ìwé LynkOmni",
+  "pn_k_open_ballot": "Ṣí ìwé ìbò",
   "pn_k_pay": "Sanwó",
   "pn_needs_net": "So pọ̀ mọ́ íńtánẹ́ẹ̀tì láti tẹ̀síwájú. Kóòdù náà á wà níbí.",
   "pn_no_camera": "Kámẹ́rà kò lè ka kóòdù níbí. Tẹ àdírẹ́sì tí a kọ sábẹ́ kóòdù náà.",

@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Ügyvéd",
   "role_partner_manager": "Partnerkapcsolati vezető",
   "role_security_reviewer": "Biztonsági ellenőr",
-  "role_support": "Ügyfélszolgálat"
+  "role_support": "Ügyfélszolgálat",
+  "hub_slot_check_bank_account": "Bankszámla-tulajdonosi ellenőrzések",
+  "hub_slot_check_identity": "Személyazonosság-ellenőrzések",
+  "hub_slot_check_registry": "Cégnyilvántartási ellenőrzések",
+  "hub_slot_data_copy": "Saját felhőtárhely"
  }
 }

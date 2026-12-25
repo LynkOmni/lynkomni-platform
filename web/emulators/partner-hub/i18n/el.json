@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Δικηγόρος",
   "role_partner_manager": "Υπεύθυνος συνεργατών",
   "role_security_reviewer": "Ελεγκτής ασφαλείας",
-  "role_support": "Υποστήριξη"
+  "role_support": "Υποστήριξη",
+  "hub_slot_check_bank_account": "Έλεγχοι δικαιούχου τραπεζικού λογαριασμού",
+  "hub_slot_check_identity": "Έλεγχοι ταυτότητας",
+  "hub_slot_check_registry": "Έλεγχοι στο μητρώο επιχειρήσεων",
+  "hub_slot_data_copy": "Προσωπικός χώρος στο cloud"
  }
 }

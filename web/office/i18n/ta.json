@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "காலாவதி தேதியுடன்",
   "wh_write_off_rule": "தள்ளுபடி மேலாளர் அல்லது உரிமையாளருக்காகக் காத்திருக்கும், கோரியவருக்காக ஒருபோதும் அல்ல.",
   "wh_write_offs": "தள்ளுபடிகள்",
-  "wh_yes": "ஆம்"
+  "wh_yes": "ஆம்",
+  "of_page_ac_build": "பாடநெறி உருவாக்கி",
+  "of_page_ac_courses": "பாடநெறிகள்",
+  "of_page_ac_figures": "முன்னேற்றம்",
+  "of_page_ac_give": "பயிற்சி",
+  "of_page_ac_learn": "கற்கவும்",
+  "of_page_ac_live": "நேரலை வகுப்புகள்",
+  "of_page_ac_mark": "மதிப்பெண் இடுதல்",
+  "of_page_ac_people": "கற்பவர்கள்",
+  "of_page_ac_sell": "பாடநெறி விற்பனை",
+  "of_page_ck_all": "எல்லா சரிபார்ப்புகளும்",
+  "of_page_ck_desk": "மதிப்பாய்வு மேசை",
+  "of_page_ck_figures": "சரிபார்ப்பு எண்கள்",
+  "of_page_ck_flows": "சரிபார்ப்பு வரிசைகள்",
+  "of_page_ck_inspect": "ஆய்வுகள்",
+  "of_page_ck_links": "இணைந்த சரிபார்ப்புகள்",
+  "of_page_ck_owners": "வணிக உரிமையாளர்கள்",
+  "of_page_ck_scan": "ஸ்கேன் செய்து சரிபார்",
+  "of_page_ck_trust": "நம்பிக்கைப் பக்கம்",
+  "of_page_ck_yesno": "ஆம் அல்லது இல்லை கேள்விகள்"
  }
 }

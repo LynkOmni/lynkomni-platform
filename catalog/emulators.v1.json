@@ -40,7 +40,8 @@
   "health-laboratory": "The laboratory's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "health-pharmacy": "The pharmacy's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "health-clinic": "The clinic's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
-  "control-center": "LynkOmni's own Control Center in a staff member's browser (staff.lynkomni.com/control-center); never assigned to a business."
+  "control-center": "LynkOmni's own Control Center in a staff member's browser (staff.lynkomni.com/control-center); never assigned to a business.",
+  "vote-page": "A voter's own page, opened from a private link on their own phone."
  },
  "no_panel_services": [
   "lynkacc",

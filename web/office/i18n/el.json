@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Με ημερομηνία λήξης",
   "wh_write_off_rule": "Μια διαγραφή περιμένει διευθυντή ή τον ιδιοκτήτη, ποτέ αυτόν που τη ζητά.",
   "wh_write_offs": "Διαγραφές απαιτήσεων",
-  "wh_yes": "Ναι"
+  "wh_yes": "Ναι",
+  "of_page_ac_build": "Δημιουργία μαθήματος",
+  "of_page_ac_courses": "Μαθήματα",
+  "of_page_ac_figures": "Πρόοδος",
+  "of_page_ac_give": "Εκπαίδευση",
+  "of_page_ac_learn": "Μάθηση",
+  "of_page_ac_live": "Ζωντανά μαθήματα",
+  "of_page_ac_mark": "Βαθμολόγηση",
+  "of_page_ac_people": "Εκπαιδευόμενοι",
+  "of_page_ac_sell": "Πώληση μαθημάτων",
+  "of_page_ck_all": "Όλοι οι έλεγχοι",
+  "of_page_ck_desk": "Γραφείο εξέτασης",
+  "of_page_ck_figures": "Αριθμοί ελέγχων",
+  "of_page_ck_flows": "Ροές ελέγχου",
+  "of_page_ck_inspect": "Επιθεωρήσεις",
+  "of_page_ck_links": "Συνδεδεμένοι έλεγχοι",
+  "of_page_ck_owners": "Ιδιοκτήτες επιχείρησης",
+  "of_page_ck_scan": "Σάρωση και έλεγχος",
+  "of_page_ck_trust": "Σελίδα εμπιστοσύνης",
+  "of_page_ck_yesno": "Ερωτήσεις ναι ή όχι"
  }
 }

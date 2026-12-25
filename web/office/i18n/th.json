@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "มีวันหมดอายุ",
   "wh_write_off_rule": "การตัดจำหน่ายรอผู้จัดการหรือเจ้าของ ไม่ใช่ผู้ขอเลย",
   "wh_write_offs": "การตัดจำหน่าย",
-  "wh_yes": "ใช่"
+  "wh_yes": "ใช่",
+  "of_page_ac_build": "เครื่องมือสร้างหลักสูตร",
+  "of_page_ac_courses": "หลักสูตร",
+  "of_page_ac_figures": "ความคืบหน้า",
+  "of_page_ac_give": "การฝึกอบรม",
+  "of_page_ac_learn": "เรียนรู้",
+  "of_page_ac_live": "ชั้นเรียนแบบสด",
+  "of_page_ac_mark": "การให้คะแนน",
+  "of_page_ac_people": "ผู้เรียนทั้งหมด",
+  "of_page_ac_sell": "ขายหลักสูตร",
+  "of_page_ck_all": "การตรวจสอบทั้งหมด",
+  "of_page_ck_desk": "โต๊ะตรวจทาน",
+  "of_page_ck_figures": "ตัวเลขการตรวจ",
+  "of_page_ck_flows": "ลำดับการตรวจ",
+  "of_page_ck_inspect": "การตรวจสภาพ",
+  "of_page_ck_links": "การตรวจที่เชื่อมโยงกัน",
+  "of_page_ck_owners": "เจ้าของธุรกิจ",
+  "of_page_ck_scan": "สแกนและตรวจ",
+  "of_page_ck_trust": "หน้าความน่าเชื่อถือ",
+  "of_page_ck_yesno": "คำถามใช่หรือไม่"
  }
 }

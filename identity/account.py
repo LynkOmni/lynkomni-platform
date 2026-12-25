@@ -26,7 +26,7 @@ CONSENT_SCOPES = {"health-pack": "business health pack (LynkStat Score and trend
 MAX_CONSENT_DAYS = {"health-pack": 90, "accountant": 365, "lender": 30, "developer-app": 365, "support": 1, "supplier-sell-through": 365, "location-share": 30}
 REGISTRATION_STEPS = ("profile", "registration", "tax_number", "bank_account")
 PAGES = ("overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "permissions", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "storefront", "trips", "collect",
-         "attendance", "tickets", "answers", "panel", "scan", "me", "saved")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
+         "attendance", "tickets", "answers", "panel", "scan", "me", "saved", "checks", "votes", "learning")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
 def _now(n): return time.time() if n is None else n
 
 
@@ -93,6 +93,11 @@ class Account:
         from identity.phone_owner import PhoneOwner
         s.owner = PhoneOwner(s)         # section 4C point 4: the phone owner check, only where deep identity is needed
         from identity.outside import OutsideSignIn
+        from identity.my_data import MyData
+        s.my_data = MyData(s)           # LynkID: what is kept about the person, deleted there, and the privacy checkup
+        from identity.follow import Follow
+        from identity.take_data import TakeData
+        s.follow, s.take = Follow(s), TakeData(s)      # LynkID: choices that follow the person, and the file they take away
         s.outside = OutsideSignIn(s)    # OUTSIDE SIGN-IN UPDATE: Continue with Google, Microsoft and Apple (blueprint 101)
     # ---- events
     def _lynkid(s, person):
@@ -309,6 +314,11 @@ class Account:
             s.tell_legal_name_use(person, "legal_request", receiver, now); s.db.execute("insert into acct_legal_went values(?,?,?,?)", (person, "legal_request", receiver, at))
             s.emit(person, "LegalNameShared", {"lynkid": s._lynkid(person), "use": "legal_request", "receiver": "authority"}, now)
         s.db.execute("delete from acct_legal_quiet where person=? and request=?", (person, request)); s.db.commit()
+    def own_details(s, person):
+        """The person's own details for the person alone (the file they take away, identity/take_data.py): never for anyone else."""
+        r = s.db.execute("select lynkid,username,lang from acct_people where person=?", (person,)).fetchone(); c = s.auth.db.execute("select phone,email from identities where person=?", (person,)).fetchone() or (None, None)
+        legal = s.db.execute("select legal_ref from acct_signup where person=?", (person,)).fetchone(); v = lambda ref: s.p.vault.get(ref) if ref else None
+        return {"lynkid": r[0], "username": r[1], "display_name": s.display_name(person), "language": r[2], "legal_name": v(legal[0] if legal else None), "email": v(c[1]), "phone": v(c[0])}
     def legal_name_went(s, person):
         """Where your legal name went: every receiver, the use and when (the account site's Your names page, section 7)."""
         from core import ways_in
@@ -576,6 +586,7 @@ class Account:
         if not r or r[2] != "waiting": raise PermissionError("no waiting change")
         if s.on_hold(change_id): raise PermissionError("held: the alert about this change has not reached you yet")
         if _now(now) < r[1]: raise PermissionError("the waiting period is not over")
+        if s.protect.locked(person) or s.protect.after_recovery(person, "payout_change", now): raise PermissionError("held: the account is locked or was just recovered")
         s.db.execute("update acct_payout set status='applied' where id=?", (change_id,)); s.db.commit()
         s.emit(person, "PayoutChangeApplied", {"lynkid": s._lynkid(person), "lynkoid": s.ids.public_for("OID", r[0]), "approved_by": "waiting_period"}, now)
     def cancel_payout_change(s, person, change_id, by, now=None):
@@ -609,7 +620,7 @@ class Account:
     def close_if_due(s, person, now=None):
         r = s.db.execute("select status,closes_at,lynkid from acct_people where person=?", (person,)).fetchone()
         if r[0] != "closing" or _now(now) < r[1]: return False
-        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.idp.close_person(person); s.p.vault.delete_subject(person)
+        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.idp.close_person(person); s.p.vault.delete_subject(person); s.my_data.gone(person); s.p.person_side.gone(person); s.p.rewards.gone(person); s.follow.gone(person); s.take.gone(person)
         s.db.execute("update acct_people set status='closed' where person=?", (person,)); s.db.commit()
         s.emit(person, "AccountClosed", {"lynkid": r[2]}, now); return True                      # the LynkID and the username stay reserved for ever
     # ---- businesses and the accountant's client switcher

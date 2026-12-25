@@ -92,9 +92,9 @@ class Core(unittest.TestCase):
     def test_a_shuffle_with_a_changed_ballot_is_caught(self):
         rows = [V.lock_ballot(self.h, self.vid, self.con, [c], self.rng)[0]["cts"] for c in ([1, 0], [0, 1], [1, 0])]
         sh = V.shuffle(self.h, rows, self.rng, "m", rounds=6)
-        self.assertTrue(V.check_shuffle(self.h, rows, sh, "m"))
-        self.assertFalse(V.check_shuffle(self.h, rows, {"rows": [rows[1]] + sh["rows"][1:], "proof": sh["proof"]}, "m"))
-        self.assertFalse(V.check_shuffle(self.h, rows, {"rows": sh["rows"], "proof": sh["proof"][1:] + sh["proof"][:1]}, "m"))
+        self.assertTrue(V.check_shuffle(self.h, rows, sh, "m", 6)); self.assertFalse(V.check_shuffle(self.h, rows, sh, "m"), "too few rounds"); self.assertFalse(V.check_shuffle(self.h, rows, {"rows": sh["rows"], "proof": []}, "m"), "no proof proves nothing")
+        self.assertFalse(V.check_shuffle(self.h, rows, {"rows": [rows[1]] + sh["rows"][1:], "proof": sh["proof"]}, "m", 6))
+        self.assertFalse(V.check_shuffle(self.h, rows, {"rows": sh["rows"], "proof": sh["proof"][1:] + sh["proof"][:1]}, "m", 6))
 
 
 class Counting(unittest.TestCase):

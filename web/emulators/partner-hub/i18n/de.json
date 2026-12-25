@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Anwalt",
   "role_partner_manager": "Partnermanager",
   "role_security_reviewer": "Sicherheitsprüfer",
-  "role_support": "Support"
+  "role_support": "Support",
+  "hub_slot_check_bank_account": "Prüfungen des Bankkontoinhabers",
+  "hub_slot_check_identity": "Identitätsprüfungen",
+  "hub_slot_check_registry": "Prüfungen im Unternehmensregister",
+  "hub_slot_data_copy": "Eigener Cloud-Speicher"
  }
 }

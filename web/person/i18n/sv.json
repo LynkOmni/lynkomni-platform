@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Adress under koden",
   "pn_camera_on": "Letar efter en kod.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Anslut enheten till ett företag",
   "pn_k_join_queue": "Ställ dig i kö",
   "pn_k_open": "Öppna en LynkOmni-sida",
+  "pn_k_open_ballot": "Öppna en valsedel",
   "pn_k_pay": "Betala",
   "pn_needs_net": "Anslut till internet för att fortsätta. Koden finns kvar här.",
   "pn_no_camera": "Kameran kan inte läsa koder här. Skriv adressen som står under koden.",

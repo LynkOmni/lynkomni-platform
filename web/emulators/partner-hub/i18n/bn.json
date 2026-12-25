@@ -303,6 +303,10 @@
   "role_legal_reviewer": "আইনজীবী",
   "role_partner_manager": "অংশীদার ব্যবস্থাপক",
   "role_security_reviewer": "নিরাপত্তা পর্যালোচক",
-  "role_support": "সহায়তা"
+  "role_support": "সহায়তা",
+  "hub_slot_check_bank_account": "ব্যাংক হিসাবের মালিকানা যাচাই",
+  "hub_slot_check_identity": "পরিচয় যাচাই",
+  "hub_slot_check_registry": "ব্যবসা নিবন্ধন যাচাই",
+  "hub_slot_data_copy": "নিজস্ব ক্লাউড স্টোরেজ"
  }
 }

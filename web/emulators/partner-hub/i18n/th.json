@@ -303,6 +303,10 @@
   "role_legal_reviewer": "ทนายความ",
   "role_partner_manager": "ผู้จัดการพันธมิตร",
   "role_security_reviewer": "ผู้ตรวจสอบความปลอดภัย",
-  "role_support": "ฝ่ายช่วยเหลือ"
+  "role_support": "ฝ่ายช่วยเหลือ",
+  "hub_slot_check_bank_account": "การตรวจสอบเจ้าของบัญชีธนาคาร",
+  "hub_slot_check_identity": "การตรวจสอบตัวตน",
+  "hub_slot_check_registry": "การตรวจสอบทะเบียนธุรกิจ",
+  "hub_slot_data_copy": "ที่เก็บข้อมูลบนคลาวด์ส่วนตัว"
  }
 }

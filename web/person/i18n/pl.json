@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Adres pod kodem",
   "pn_camera_on": "Szukanie kodu.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Połącz to urządzenie z firmą",
   "pn_k_join_queue": "Dołącz do kolejki",
   "pn_k_open": "Otwórz stronę LynkOmni",
+  "pn_k_open_ballot": "Otwórz kartę do głosowania",
   "pn_k_pay": "Zapłać",
   "pn_needs_net": "Połącz się z internetem, aby kontynuować. Kod zostaje tutaj.",
   "pn_no_camera": "Aparat nie może tutaj odczytać kodów. Wpisz adres podany pod kodem.",

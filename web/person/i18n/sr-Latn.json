@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Adresa ispod koda",
   "pn_camera_on": "Traži se kod.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Poveži ovaj uređaj sa firmom",
   "pn_k_join_queue": "Stani u red",
   "pn_k_open": "Otvori LynkOmni stranicu",
+  "pn_k_open_ballot": "Otvori glasački listić",
   "pn_k_pay": "Plati",
   "pn_needs_net": "Povežite se na internet da biste nastavili. Kod ostaje ovde.",
   "pn_no_camera": "Kamera ovde ne može da čita kodove. Unesite adresu napisanu ispod koda.",

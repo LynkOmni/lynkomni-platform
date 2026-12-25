@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "بە بەرواری بەسەرچوون",
   "wh_write_off_rule": "لابردن چاوەڕێی بەڕێوەبەر یان خاوەن دەکات، هەرگیز داواکار نا.",
   "wh_write_offs": "لابراوەکان",
-  "wh_yes": "بەڵێ"
+  "wh_yes": "بەڵێ",
+  "of_page_ac_build": "دروستکەری خول",
+  "of_page_ac_courses": "خولەکان",
+  "of_page_ac_figures": "پێشکەوتن",
+  "of_page_ac_give": "ڕاهێنان",
+  "of_page_ac_learn": "فێربە",
+  "of_page_ac_live": "وانە ڕاستەوخۆکان",
+  "of_page_ac_mark": "نمرەدان",
+  "of_page_ac_people": "فێرخوازان",
+  "of_page_ac_sell": "فرۆشتنی خول",
+  "of_page_ck_all": "هەموو پشکنینەکان",
+  "of_page_ck_desk": "مێزی پێداچوونەوە",
+  "of_page_ck_figures": "ژمارەکانی پشکنین",
+  "of_page_ck_flows": "ڕەوتەکانی پشکنین",
+  "of_page_ck_inspect": "پشکنینەکان",
+  "of_page_ck_links": "پشکنینە پەیوەستەکان",
+  "of_page_ck_owners": "خاوەنەکانی بازرگانی",
+  "of_page_ck_scan": "سکان و پشکنین",
+  "of_page_ck_trust": "پەڕەی متمانە",
+  "of_page_ck_yesno": "پرسیارەکانی بەڵێ یان نەخێر"
  }
 }

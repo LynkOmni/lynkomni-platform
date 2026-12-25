@@ -303,6 +303,10 @@
   "role_legal_reviewer": "وکیل",
   "role_partner_manager": "مدیر شرکا",
   "role_security_reviewer": "بازبین امنیت",
-  "role_support": "پشتیبانی"
+  "role_support": "پشتیبانی",
+  "hub_slot_check_bank_account": "بررسی‌های مالکیت حساب بانکی",
+  "hub_slot_check_identity": "بررسی‌های هویت",
+  "hub_slot_check_registry": "بررسی‌های ثبت شرکت‌ها",
+  "hub_slot_data_copy": "فضای ابری شخصی"
  }
 }

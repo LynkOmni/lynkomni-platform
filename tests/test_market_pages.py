@@ -38,14 +38,37 @@ class Pages(unittest.TestCase):
         self.p.domains.check(self.m, "shop", []); self.assertEqual(self.g.answer(path)["status"], 200)                    # the record is gone: back to LynkOmni's address
 
     def test_a_deleted_storefront_is_gone_for_good_but_not_while_a_buyer_waits(self):
-        o = self.k.order("ana", self.m, [{"listing": self.a, "qty_milli": 1000}], "pickup", "cash", 1250, "k1", now=T0)["order"]
-        with self.assertRaises(PermissionError): self.g.delete(self.m, "manager")
-        with self.assertRaises(ValueError) as e: self.g.delete(self.m, "owner")
-        self.assertEqual(str(e.exception), "open_orders"); self.k.shop_moves(self.m, o, "refused", reason="closed", now=T0)
-        for n in ("search", "feed", "ai"): self.g.switch(self.m, "owner", n, True)
-        path = self.k.address(self.a); self.g.delete(self.m, "owner")
+        o = self.k.order("ana", self.m, [{"listing": self.a, "qty_milli": 1000}], "pickup", "cash", 1250, "k1", now=T0)["order"]; end = lambda role="owner", tok="ok": self.g.delete(self.m, role, "mama", tok, now=T0)
+        ok = lambda tok, act, now=None, person=None: (tok, act, person) == ("ok", "storefront_delete", "mama")
+        with mock.patch.object(self.p.account.ways, "step_up_valid", ok):
+            with self.assertRaises(PermissionError): end("manager")
+            self.assertEqual(self.g.view(self.m, "owner")["waiting"], 1)
+            with self.assertRaises(ValueError) as e: end()
+            self.assertEqual(str(e.exception), "buyers_wait"); self.k.shop_moves(self.m, o, "refused", reason="closed", now=T0)
+            for n in ("search", "feed", "ai"): self.g.switch(self.m, "owner", n, True)
+            path = self.k.address(self.a)
+            with self.assertRaises(PermissionError) as e: end(tok=None)
+            self.assertEqual((str(e.exception), self.g.answer(path)["status"]), ("step_up", 200)); end(); end()                # asking twice changes nothing
         for x in ("/mamas.kitchen", path, "/mamas.kitchen/feed.xml", "/mamas.kitchen/anything/else"): self.assertEqual(self.g.answer(x), {"status": 410})
         self.assertEqual((self.g.sitemap(), self.g.feed(self.m)), ([], None)); self.assertNotIn("mamas.kitchen", self.g.robots())
+        with self.assertRaises(ValueError): self.k.put(self.m, "New", "pantry", 100, now=T0)
+        with self.assertRaises(ValueError): self.g.switch(self.m, "owner", "search", True)
+        self.assertEqual(sum(e["type"] == "StorefrontDeleted" for e in self.events()), 1)
+
+    def test_a_deleted_storefront_ends_its_regular_orders(self):
+        self.k.set_shop(self.m, regular_off_bps=500); r = self.k.start_regular("ana", self.m, [{"listing": self.a, "qty_milli": 1000}], "pickup", "cash", "week", T0 // 86400 + 7, 5000, now=T0); self.assertIn("regular", r)
+        with mock.patch.object(self.p.account.ways, "step_up_valid", lambda *a, **k: True): self.g.delete(self.m, "owner", "mama", "ok", now=T0)
+        self.assertEqual(self.k.regular[r["regular"]]["state"], "stopped")
+
+    def events(self): return [e for e in self.p.c.store.since(self.m)]
+
+    def test_the_screen_says_what_is_on_and_which_items_could_say_more(self):
+        self.k.put(self.m, "Bread", "pantry", 100, now=T0); v = self.g.view(self.m, "manager")
+        self.assertEqual((v["address"], v["on"], v["in_search"], v["feed"], v["live"], v["complete"]), ("https://shop.lynkomni.com/mamas.kitchen", {"search": False, "feed": False, "ai": False}, False, None, 2, 0))
+        self.assertEqual([(x["name"], x["lacks"]) for x in v["lacks"]], [("Bread", ["picture", "text", "code"]), ("Café crème & co <1 kg>", ["picture", "code"])])
+        self.g.switch(self.m, "manager", "feed", True, now=T0); self.g.switch(self.m, "manager", "feed", True, now=T0); self.assertEqual(self.g.view(self.m, "owner")["feed"], "https://shop.lynkomni.com/mamas.kitchen/feed.xml")
+        self.assertEqual([e["payload"] for e in self.events() if e["type"] == "ShopPublicSet"], [{"choice": "feed", "on": True, "role": "manager"}])       # written once, and only what changed
+        with self.assertRaises(PermissionError): self.g.view(self.m, "cashier")
 
     def test_the_feed_says_what_the_page_says(self):
         self.g.switch(self.m, "manager", "feed", True); b = self.k.put(self.m, "Bread", "pantry", 5, on_hand_milli=0, now=T0); ns = {"g": "http://base.google.com/ns/1.0"}

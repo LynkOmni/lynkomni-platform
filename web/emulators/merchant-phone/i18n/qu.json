@@ -594,7 +594,7 @@
   "send": "Kachay",
   "send_code": "Unanchata kachay",
   "sent_to_kitchen": "Wayk'unaman kachasqa",
-  "services": "Yanapakuykuna",
+  "services": "Yanapakuy",
   "services_for_customers": "Rantiqkunapaq yanapaykuna",
   "setup_help": "Yaqa iskay minuto. Ima ruwaytapas saqiyta atinki.",
   "setup_ready": "Llapan listoñam.",
@@ -711,7 +711,7 @@
   "ta_voice_note": "Kunka willakuy",
   "tab_books": "Qullqi qillqakuna",
   "tab_business": "Negocio",
-  "tab_chats": "Rimanakuykuna",
+  "tab_chats": "Rimanakuy",
   "tab_contacts": "Riqsisqakuna",
   "tab_customers": "Rantiqkuna",
   "tab_float": "Sencillo qullqi",
@@ -721,7 +721,7 @@
   "tab_members": "Kuskakuna",
   "tab_organisation": "Organizacion",
   "tab_sell": "Rantikuy",
-  "tab_services": "Yanapakuykuna",
+  "tab_services": "Yanapakuy",
   "tab_stock": "Imakuna",
   "tab_tables": "Mesakuna",
   "tab_workspace": "Kikiypa maypiy",
@@ -804,6 +804,7 @@
   "write_message": "Huk willakuyta qillqay",
   "wrong_code": "Pantasqa unancha. Wakmanta ruway.",
   "your_data_yours": "Willakuyniykikunaqa qampam. Ima pachapas hawaman apay.",
-  "your_phone": "Telefono yupayniyki"
+  "your_phone": "Telefono yupayniyki",
+  "it_checks": "Qawariykuna"
  }
 }

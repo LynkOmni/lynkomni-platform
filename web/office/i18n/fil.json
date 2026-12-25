@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "May petsa ng pag-expire",
   "wh_write_off_rule": "Ang pag-alis sa stock ay naghihintay ng manager o may-ari, hindi kailanman ng humiling.",
   "wh_write_offs": "Mga pag-alis sa stock",
-  "wh_yes": "Oo"
+  "wh_yes": "Oo",
+  "of_page_ac_build": "Gawaan ng kurso",
+  "of_page_ac_courses": "Mga kurso",
+  "of_page_ac_figures": "Pag-unlad",
+  "of_page_ac_give": "Pagsasanay",
+  "of_page_ac_learn": "Mag-aral",
+  "of_page_ac_live": "Mga live na klase",
+  "of_page_ac_mark": "Pagmamarka",
+  "of_page_ac_people": "Mga nag-aaral",
+  "of_page_ac_sell": "Magbenta ng mga kurso",
+  "of_page_ck_all": "Lahat ng pagsusuri",
+  "of_page_ck_desk": "Mesa ng pagsusuri",
+  "of_page_ck_figures": "Mga bilang ng pagsusuri",
+  "of_page_ck_flows": "Mga daloy ng pagsusuri",
+  "of_page_ck_inspect": "Mga inspeksiyon",
+  "of_page_ck_links": "Magkakaugnay na pagsusuri",
+  "of_page_ck_owners": "Mga may-ari ng negosyo",
+  "of_page_ck_scan": "Mag-scan at magsuri",
+  "of_page_ck_trust": "Page ng tiwala",
+  "of_page_ck_yesno": "Mga tanong na oo o hindi"
  }
 }

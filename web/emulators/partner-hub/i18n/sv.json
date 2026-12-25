@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Jurist",
   "role_partner_manager": "Partneransvarig",
   "role_security_reviewer": "Säkerhetsgranskare",
-  "role_support": "Support"
+  "role_support": "Support",
+  "hub_slot_check_bank_account": "Kontroller av bankkontots ägare",
+  "hub_slot_check_identity": "Identitetskontroller",
+  "hub_slot_check_registry": "Kontroller i företagsregistret",
+  "hub_slot_data_copy": "Egen molnlagring"
  }
 }

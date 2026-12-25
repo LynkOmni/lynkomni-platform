@@ -303,6 +303,10 @@
   "role_legal_reviewer": "אַדוואָקאַט",
   "role_partner_manager": "שותפֿים־פֿאַרוואַלטער",
   "role_security_reviewer": "זיכערהייט־קאָנטראָלירער",
-  "role_support": "הילף"
+  "role_support": "הילף",
+  "hub_slot_check_bank_account": "קאָנטראָלן פֿון באַנק־קאָנטע אייגנטום",
+  "hub_slot_check_identity": "קאָנטראָלן פֿון אידענטיטעט",
+  "hub_slot_check_registry": "קאָנטראָלן אינעם געשעפֿט־רעגיסטער",
+  "hub_slot_data_copy": "אייגענער וואָלקן־לאַגער"
  }
 }

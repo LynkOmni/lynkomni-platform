@@ -1797,7 +1797,8 @@
    "used_by": [
     "accountant",
     "invoicing",
-    "crm"
+    "crm",
+    "voting"
    ],
    "countries": "all",
    "status": "sandbox",
@@ -1811,6 +1812,10 @@
    "placeholders": [
     {
      "file": "services/enterprise.py",
+     "token": "SANDBOX"
+    },
+    {
+     "file": "services/vote_voter.py",
      "token": "SANDBOX"
     }
    ],
@@ -3766,6 +3771,152 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "user"
+  },
+  {
+   "id": "check_identity",
+   "name": "Identity check partner",
+   "kind": "checks",
+   "used_by": [
+    "check_identity"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.check_partners:IdentityPartner",
+   "sandbox": "services.check_partners:SandboxIdentityPartner",
+   "needed_from_provider": [
+    "identity-check agreement per country",
+    "only passed, failed or unclear and the day it ends, never the document, its number or the date of birth",
+    "the fee per check, shown before it starts",
+    "sandbox and live API keys and signed answer notices"
+   ],
+   "placeholders": [
+    {
+     "file": "services/check_partners.py",
+     "token": "SandboxIdentityPartner"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkCheck (blueprint 117): ID document with a live face, an age yes or no, an address. Several can be signed for one country, tried in order.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "check_registry",
+   "name": "Business registry partner",
+   "kind": "checks",
+   "used_by": [
+    "check_registry"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.check_partners:RegistryPartner",
+   "sandbox": "services.check_partners:SandboxRegistryPartner",
+   "needed_from_provider": [
+    "access to the country's business registry, its owners and tax numbers",
+    "the owners of each layer with their shares",
+    "the fee per check, shown before it starts",
+    "sandbox and live API keys and signed answer notices"
+   ],
+   "placeholders": [
+    {
+     "file": "services/check_partners.py",
+     "token": "SandboxRegistryPartner"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkCheck (blueprint 117): everyone in control then gets a check of their own, with their own yes.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "check_bank_account",
+   "name": "Bank account ownership partner",
+   "kind": "checks",
+   "used_by": [
+    "check_bank_account"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.check_partners:BankAccountPartner",
+   "sandbox": "services.check_partners:SandboxBankAccountPartner",
+   "needed_from_provider": [
+    "bank account ownership checks per country",
+    "only match, no match or unclear, never a balance or a movement",
+    "the fee per check, shown before it starts",
+    "sandbox and live API keys and signed answer notices"
+   ],
+   "placeholders": [
+    {
+     "file": "services/check_partners.py",
+     "token": "SandboxBankAccountPartner"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkCheck (blueprint 117): the account is in the business's own name before money goes there.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "data_copy",
+   "name": "A person's own cloud storage (a copy of their own data)",
+   "kind": "productivity",
+   "used_by": [
+    "data_copy"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.data_copy_partners:DataCopy",
+   "sandbox": "services.data_copy_partners:SandboxDataCopy",
+   "needed_from_provider": [
+    "a registered application at each storage service, with consent to add one file only and never to read what is there",
+    "an answer from the storage when the file arrived whole, with its size and fingerprint"
+   ],
+   "placeholders": [
+    {
+     "file": "services/data_copy_partners.py",
+     "token": "SandboxDataCopy"
+    },
+    {
+     "file": "identity/take_data.py",
+     "token": "SandboxDataCopy"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkID (section 7): downloading everything as one file works everywhere meanwhile. The person connects only their own storage; LynkOmni never sees a password and keeps only the storage's consent reference.",
+   "integrate": [
+    "Register the application at each provider and pass its review",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "none"
   }
  ],
  "later": [

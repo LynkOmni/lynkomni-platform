@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "З тэрмінам прыдатнасці",
   "wh_write_off_rule": "Спісанне чакае кіраўніка або ўладальніка, ніколі не таго, хто просіць.",
   "wh_write_offs": "Спісанні",
-  "wh_yes": "Так"
+  "wh_yes": "Так",
+  "of_page_ac_build": "Канструктар курсаў",
+  "of_page_ac_courses": "Курсы",
+  "of_page_ac_figures": "Поспехі",
+  "of_page_ac_give": "Навучанне",
+  "of_page_ac_learn": "Вучыцца",
+  "of_page_ac_live": "Жывыя заняткі",
+  "of_page_ac_mark": "Праверка",
+  "of_page_ac_people": "Навучэнцы",
+  "of_page_ac_sell": "Продаж курсаў",
+  "of_page_ck_all": "Усе праверкі",
+  "of_page_ck_desk": "Стол праверкі",
+  "of_page_ck_figures": "Лічбы праверак",
+  "of_page_ck_flows": "Сцэнарыі праверкі",
+  "of_page_ck_inspect": "Агляды",
+  "of_page_ck_links": "Звязаныя праверкі",
+  "of_page_ck_owners": "Уладальнікі кампаніі",
+  "of_page_ck_scan": "Сканаваць і правяраць",
+  "of_page_ck_trust": "Старонка даверу",
+  "of_page_ck_yesno": "Пытанні «так ці не»"
  }
 }

@@ -303,6 +303,10 @@
   "role_legal_reviewer": "வழக்கறிஞர்",
   "role_partner_manager": "கூட்டாளர் மேலாளர்",
   "role_security_reviewer": "பாதுகாப்பு மதிப்பாய்வாளர்",
-  "role_support": "உதவி"
+  "role_support": "உதவி",
+  "hub_slot_check_bank_account": "வங்கிக் கணக்கு உரிமைச் சோதனைகள்",
+  "hub_slot_check_identity": "அடையாளச் சோதனைகள்",
+  "hub_slot_check_registry": "வணிகப் பதிவுச் சோதனைகள்",
+  "hub_slot_data_copy": "சொந்த மேகச் சேமிப்பகம்"
  }
 }

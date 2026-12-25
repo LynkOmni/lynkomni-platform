@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Адвокат",
   "role_partner_manager": "Мениджър партньори",
   "role_security_reviewer": "Проверител по сигурността",
-  "role_support": "Поддръжка"
+  "role_support": "Поддръжка",
+  "hub_slot_check_bank_account": "Проверки на титуляря на банкова сметка",
+  "hub_slot_check_identity": "Проверки на самоличността",
+  "hub_slot_check_registry": "Проверки в търговския регистър",
+  "hub_slot_data_copy": "Собствено облачно хранилище"
  }
 }

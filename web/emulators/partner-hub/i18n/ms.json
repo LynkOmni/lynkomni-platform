@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Peguam",
   "role_partner_manager": "Pengurus rakan",
   "role_security_reviewer": "Penyemak keselamatan",
-  "role_support": "Sokongan"
+  "role_support": "Sokongan",
+  "hub_slot_check_bank_account": "Semakan pemilikan akaun bank",
+  "hub_slot_check_identity": "Semakan identiti",
+  "hub_slot_check_registry": "Semakan daftar perniagaan",
+  "hub_slot_data_copy": "Storan awan sendiri"
  }
 }

@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Inosuku lokuphelelwa",
   "wh_write_off_rule": "Ukususa isitoko kulinda umphathi noma umnikazi, hhayi lowo ocelayo.",
   "wh_write_offs": "Isitoko esisusiwe",
-  "wh_yes": "Yebo"
+  "wh_yes": "Yebo",
+  "of_page_ac_build": "Umakhi wesifundo",
+  "of_page_ac_courses": "Izifundo",
+  "of_page_ac_figures": "Inqubekela phambili",
+  "of_page_ac_give": "Ukuqeqeshwa",
+  "of_page_ac_learn": "Funda",
+  "of_page_ac_live": "Amakilasi abukhoma",
+  "of_page_ac_mark": "Ukumaka",
+  "of_page_ac_people": "Abafundi",
+  "of_page_ac_sell": "Thengisa izifundo",
+  "of_page_ck_all": "Konke ukuhlola",
+  "of_page_ck_desk": "Ideski lokubuyekeza",
+  "of_page_ck_figures": "Izibalo zokuhlola",
+  "of_page_ck_flows": "Izinqubo zokuhlola",
+  "of_page_ck_inspect": "Ukuhlolwa",
+  "of_page_ck_links": "Ukuhlola okuxhumene",
+  "of_page_ck_owners": "Abanikazi bebhizinisi",
+  "of_page_ck_scan": "Skena uhlole",
+  "of_page_ck_trust": "Ikhasi lokwethembeka",
+  "of_page_ck_yesno": "Imibuzo kayebo noma cha"
  }
 }

@@ -1409,6 +1409,10 @@
   {
    "address": "app.lynkomni.com/business",
    "side": "internal"
+  },
+  {
+   "address": "/external/business/public-page",
+   "side": "external"
   }
  ],
  "kinds": [
@@ -2739,6 +2743,10 @@
   {
    "path": "/health/open",
    "kind": "workspace_only"
+  },
+  {
+   "path": "/external/business/public-page",
+   "kind": "storefront_only"
   }
  ],
  "twins": [

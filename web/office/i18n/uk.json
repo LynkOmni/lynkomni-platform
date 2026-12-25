@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "З терміном придатності",
   "wh_write_off_rule": "Списання чекає керівника або власника, ніколи не того, хто його запросив.",
   "wh_write_offs": "Списання",
-  "wh_yes": "Так"
+  "wh_yes": "Так",
+  "of_page_ac_build": "Конструктор курсів",
+  "of_page_ac_courses": "Курси",
+  "of_page_ac_figures": "Успіхи",
+  "of_page_ac_give": "Навчання",
+  "of_page_ac_learn": "Вчитися",
+  "of_page_ac_live": "Живі заняття",
+  "of_page_ac_mark": "Перевірка",
+  "of_page_ac_people": "Учні",
+  "of_page_ac_sell": "Продаж курсів",
+  "of_page_ck_all": "Усі перевірки",
+  "of_page_ck_desk": "Стіл перевірки",
+  "of_page_ck_figures": "Цифри перевірок",
+  "of_page_ck_flows": "Сценарії перевірки",
+  "of_page_ck_inspect": "Огляди",
+  "of_page_ck_links": "Пов'язані перевірки",
+  "of_page_ck_owners": "Власники компанії",
+  "of_page_ck_scan": "Сканувати й перевіряти",
+  "of_page_ck_trust": "Сторінка довіри",
+  "of_page_ck_yesno": "Запитання «так чи ні»"
  }
 }

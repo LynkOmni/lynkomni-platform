@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Ikhasi lokuvota",
+  "vp_chair": "Khetha usihlalo omusha",
+  "vp_con": "Isitolo semakethe esihle kakhulu",
+  "vp_motion": "Ukuvula ngeSonto",
+  "vp_no": "Cha",
+  "vp_order": "Iyiphi iphrojekthi kuqala?",
+  "vp_pet": "Indawo ephephile yokuwela ngasesikoleni",
+  "vp_pet_text": "Izingane ziwela umgwaqo omatasa njalo ekuseni.",
+  "vp_r_against": "Abasebenzi badinga usuku lokuphumula.",
+  "vp_r_for": "Imindeni ikhululekile ngalolo suku.",
+  "vp_s1": "Amakilasi amaningi akusihlwa",
+  "vp_s2": "Izimali zonyaka eziphansi",
+  "vp_s3": "Inkundla yokudlala entsha",
+  "vp_yes": "Yebo"
+ }
+}

@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Son kullanma tarihli",
   "wh_write_off_rule": "Bir imha, isteyen kişiyi değil, bir yöneticiyi ya da sahibi bekler.",
   "wh_write_offs": "İmhalar",
-  "wh_yes": "Evet"
+  "wh_yes": "Evet",
+  "of_page_ac_build": "Kurs oluşturucu",
+  "of_page_ac_courses": "Kurslar",
+  "of_page_ac_figures": "İlerleme",
+  "of_page_ac_give": "Eğitim",
+  "of_page_ac_learn": "Öğren",
+  "of_page_ac_live": "Canlı dersler",
+  "of_page_ac_mark": "Değerlendirme",
+  "of_page_ac_people": "Öğrenciler",
+  "of_page_ac_sell": "Kurs satışı",
+  "of_page_ck_all": "Tüm kontroller",
+  "of_page_ck_desk": "İnceleme masası",
+  "of_page_ck_figures": "Kontrol rakamları",
+  "of_page_ck_flows": "Kontrol akışları",
+  "of_page_ck_inspect": "Denetimler",
+  "of_page_ck_links": "Bağlantılı kontroller",
+  "of_page_ck_owners": "İşletmenin sahipleri",
+  "of_page_ck_scan": "Tara ve kontrol et",
+  "of_page_ck_trust": "Güven sayfası",
+  "of_page_ck_yesno": "Evet hayır soruları"
  }
 }

@@ -804,6 +804,7 @@
   "write_message": "Skriv en melding",
   "wrong_code": "Feil kode. Prøv igjen.",
   "your_data_yours": "Dataene dine er dine. Eksporter dem når som helst.",
-  "your_phone": "Telefonnummeret ditt"
+  "your_phone": "Telefonnummeret ditt",
+  "it_checks": "Kontroller"
  }
 }

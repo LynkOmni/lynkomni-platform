@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Met houdbaarheidsdatum",
   "wh_write_off_rule": "Een afboeking wacht op een manager of de eigenaar, nooit op de aanvrager.",
   "wh_write_offs": "Afboekingen",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "of_page_ac_build": "Cursusmaker",
+  "of_page_ac_courses": "Cursussen",
+  "of_page_ac_figures": "Voortgang",
+  "of_page_ac_give": "Training",
+  "of_page_ac_learn": "Leren",
+  "of_page_ac_live": "Livelessen",
+  "of_page_ac_mark": "Nakijken",
+  "of_page_ac_people": "Cursisten",
+  "of_page_ac_sell": "Cursussen verkopen",
+  "of_page_ck_all": "Alle controles",
+  "of_page_ck_desk": "Beoordeeltafel",
+  "of_page_ck_figures": "Cijfers van controles",
+  "of_page_ck_flows": "Controlestromen",
+  "of_page_ck_inspect": "Inspecties",
+  "of_page_ck_links": "Verbonden controles",
+  "of_page_ck_owners": "Eigenaren van het bedrijf",
+  "of_page_ck_scan": "Scannen en controleren",
+  "of_page_ck_trust": "Vertrouwenspagina",
+  "of_page_ck_yesno": "Ja-of-neevragen"
  }
 }

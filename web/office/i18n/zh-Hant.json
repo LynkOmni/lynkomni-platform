@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "有到期日",
   "wh_write_off_rule": "報廢等待經理或所有者批准，絕不由申請人批准。",
   "wh_write_offs": "報廢",
-  "wh_yes": "是"
+  "wh_yes": "是",
+  "of_page_ac_build": "課程編輯器",
+  "of_page_ac_courses": "課程",
+  "of_page_ac_figures": "進度",
+  "of_page_ac_give": "培訓",
+  "of_page_ac_learn": "學習",
+  "of_page_ac_live": "直播課程",
+  "of_page_ac_mark": "評分",
+  "of_page_ac_people": "學員",
+  "of_page_ac_sell": "出售課程",
+  "of_page_ck_all": "全部查核",
+  "of_page_ck_desk": "審核台",
+  "of_page_ck_figures": "核查數據",
+  "of_page_ck_flows": "核查流程",
+  "of_page_ck_inspect": "檢查",
+  "of_page_ck_links": "關聯核查",
+  "of_page_ck_owners": "企業擁有者",
+  "of_page_ck_scan": "掃描核對",
+  "of_page_ck_trust": "信任頁面",
+  "of_page_ck_yesno": "是或否的問題"
  }
 }

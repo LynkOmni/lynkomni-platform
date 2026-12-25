@@ -303,6 +303,10 @@
   "role_legal_reviewer": "律師",
   "role_partner_manager": "合作夥伴經理",
   "role_security_reviewer": "安全審查員",
-  "role_support": "支援"
+  "role_support": "支援",
+  "hub_slot_check_bank_account": "銀行帳戶所有權檢查",
+  "hub_slot_check_identity": "身分檢查",
+  "hub_slot_check_registry": "企業登記資料檢查",
+  "hub_slot_data_copy": "個人雲端儲存"
  }
 }

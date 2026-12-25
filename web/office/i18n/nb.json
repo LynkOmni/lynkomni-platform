@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Med utløpsdato",
   "wh_write_off_rule": "En avskrivning venter på en leder eller eieren, aldri den som spør.",
   "wh_write_offs": "Avskrivning av fordringer",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "of_page_ac_build": "Kursbygger",
+  "of_page_ac_courses": "Kurs",
+  "of_page_ac_figures": "Fremgang",
+  "of_page_ac_give": "Opplæring",
+  "of_page_ac_learn": "Lær",
+  "of_page_ac_live": "Direktetimer",
+  "of_page_ac_mark": "Retting",
+  "of_page_ac_people": "Deltakere",
+  "of_page_ac_sell": "Selg kurs",
+  "of_page_ck_all": "Alle kontroller",
+  "of_page_ck_desk": "Kontrollbord",
+  "of_page_ck_figures": "Tall for sjekker",
+  "of_page_ck_flows": "Sjekkflyter",
+  "of_page_ck_inspect": "Inspeksjoner",
+  "of_page_ck_links": "Sammenkoblede sjekker",
+  "of_page_ck_owners": "Bedriftens eiere",
+  "of_page_ck_scan": "Skann og sjekk",
+  "of_page_ck_trust": "Tillitsside",
+  "of_page_ck_yesno": "Ja- eller nei-spørsmål"
  }
 }

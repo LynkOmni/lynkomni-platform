@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Ummeli",
   "role_partner_manager": "Umphathi wabalingani",
   "role_security_reviewer": "Umhloli wezokuphepha",
-  "role_support": "Usizo"
+  "role_support": "Usizo",
+  "hub_slot_check_bank_account": "Ukuhlola umnikazi we-akhawunti yasebhange",
+  "hub_slot_check_identity": "Ukuhlola ubunikazi",
+  "hub_slot_check_registry": "Ukuhlola irejista yamabhizinisi",
+  "hub_slot_data_copy": "Indawo yokugcina yefu yomuntu siqu"
  }
 }

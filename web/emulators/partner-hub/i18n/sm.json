@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Loia",
   "role_partner_manager": "Pule o paaga",
   "role_security_reviewer": "Siaki saogalemu",
-  "role_support": "Lagolago"
+  "role_support": "Lagolago",
+  "hub_slot_check_bank_account": "Siaki o lē e ona le teugatupe",
+  "hub_slot_check_identity": "Siaki o faʻamatalaga patino",
+  "hub_slot_check_registry": "Siaki i le resitala o pisinisi",
+  "hub_slot_data_copy": "Teuga patino i le ao"
  }
 }

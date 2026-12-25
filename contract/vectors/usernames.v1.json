@@ -457,7 +457,16 @@
   "witness",
   "witnessmirrorsoflynkvotespubliclist",
   "www",
-  "zones"
+  "zones",
+  "apersonsowncloudstorageacopyoftheirowndata",
+  "bankaccountownershippartner",
+  "business",
+  "businessregistrypartner",
+  "copy",
+  "identitycheckpartner",
+  "ownership",
+  "registry",
+  "their"
  ],
  "cases": [
   {

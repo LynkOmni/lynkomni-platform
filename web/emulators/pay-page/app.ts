@@ -86,7 +86,7 @@ function planBody(): string {
 }
 /** The ways to pay on the pay step: the buyer's own saved way first, then this country's, the last used first. */
 function payWays(): { id: string; label: string; icon: string }[] {
-  const all = ways(); if (!inBasket()) return all; const order = caWays(all.map((w) => w.id), all.map((w) => w.id), B.used), w = all.find((x) => x.icon === "ui-card") ?? all[0];
+  const all = ways(); if (!inBasket()) return all; const order = caWays(all.map((w) => w.id), all.map((w) => w.id), B.used), w = all.find((x) => x.icon === "ui-pay-card") ?? all[0];
   return [...(B.asked && w ? [{ id: "saved", label: t("ck_c_ending", { way: w.label, last: "4242" }), icon: w.icon }] : []), ...order.map((id) => all.find((x) => x.id === id)!)];
 }
 function basketAct(v: string, x: string): void {

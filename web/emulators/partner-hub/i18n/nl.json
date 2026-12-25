@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Advocaat",
   "role_partner_manager": "Partnerbeheerder",
   "role_security_reviewer": "Beveiligingscontroleur",
-  "role_support": "Ondersteuning"
+  "role_support": "Ondersteuning",
+  "hub_slot_check_bank_account": "Controles van de houder van de bankrekening",
+  "hub_slot_check_identity": "Identiteitscontroles",
+  "hub_slot_check_registry": "Controles in het handelsregister",
+  "hub_slot_data_copy": "Eigen cloudopslag"
  }
 }

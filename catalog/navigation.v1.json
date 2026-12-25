@@ -467,6 +467,52 @@
     "storefront_pay_links",
     "storefront_payouts"
    ]
+  },
+  {
+   "service": "business",
+   "family": null,
+   "overview": "business",
+   "lists": [
+    "daily_close",
+    "money",
+    "invoicing",
+    "customers",
+    "books",
+    "loyalty",
+    "growth",
+    "assistant",
+    "agents",
+    "flows",
+    "campaigns",
+    "checks",
+    "developers",
+    "cards",
+    "online_shop",
+    "agent_earnings",
+    "pickup_point",
+    "academy",
+    "deliveries",
+    "team",
+    "people",
+    "projects",
+    "documents",
+    "branches_devices",
+    "plans_billing",
+    "driver",
+    "brand_settings"
+   ],
+   "reports": "reports",
+   "automations": "automations",
+   "emulators": "emulators",
+   "settings": "settings",
+   "storefront": [
+    "storefront",
+    "storefront_listings",
+    "storefront_orders",
+    "storefront_pay_links",
+    "storefront_payouts",
+    "storefront_public_page"
+   ]
   }
  ],
  "header_ways_in": {
@@ -870,7 +916,8 @@
     "help-center": "One public page (lynkomni.com/faq); a question opens in place and a search shows its results on the same page, so nothing is behind it but the browser's own Back.",
     "support-page": "One page (lynkomni.com/support); a request opens in place on the same page, so nothing is behind it but the browser's own Back.",
     "safety-page": "One page (lynkomni.com/safety); the form, the person's reports and decisions stay on the same page, so nothing is behind it but the browser's own Back.",
-    "pay-page": "One public page (pay.lynkomni.com/link, /fix, /download) opened from a link; the payment step opens in place with its own Cancel and Close and is never a place to come back to, so Back never repeats a payment; the phone browser's own Back leaves it."
+    "pay-page": "One public page (pay.lynkomni.com/link, /fix, /download) opened from a link; the payment step opens in place with its own Cancel and Close and is never a place to come back to, so Back never repeats a payment; the phone browser's own Back leaves it.",
+    "vote-page": "A voter's private page (vote.lynkomni.com) opened from a link; its steps replace each other in place with their own Back, so Back never casts, tests or shows a ballot again; the phone browser's own Back leaves it."
    },
    "own_way": {
     "button-phone": "Menus by numbers: 0 is Back and 00 the Main menu on every menu with a Back line, and on a voice call the spoken word back is 0 (core/channels.py, identity/basic_phone.py and their TypeScript ports, contract vectors)."

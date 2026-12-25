@@ -108,7 +108,12 @@ def register(flow, account, platform):
         f.emit(person, "CheckupDue", {"lynkid": acct._lynkid(person), "reason": reason}, "security-checkup-yearly", now)
         return {"reminder": "security_checkup", "why": "a year since the last checkup, or few backup codes left"}
 
-    for aid, fn in (("recovery-wait-reminder", recovery_wait_reminder), ("recovery-review", recovery_review), ("security-checkup-yearly", checkup_yearly), ("number-confirm-yearly", number_confirm), ("storefront-first-paid-listing", first_paid_listing), ("sign-in-alert", sign_in_alert), ("recovery-guide", recovery_guide), ("consent-expiry", consent_expiry), ("data-request-timer", data_request_timer),
+    def history_auto_delete(f, person, payload, now):
+        """LynkID: what is older than the person chose deletes itself, and sign-ins that ended more than a year ago."""
+        n = acct.my_data.tick(person, now)
+        return {"deleted": n, "why": "older than the time the person chose, or a sign-in that ended more than a year ago"} if n else None
+
+    for aid, fn in (("history-auto-delete", history_auto_delete), ("recovery-wait-reminder", recovery_wait_reminder), ("recovery-review", recovery_review), ("security-checkup-yearly", checkup_yearly), ("number-confirm-yearly", number_confirm), ("storefront-first-paid-listing", first_paid_listing), ("sign-in-alert", sign_in_alert), ("recovery-guide", recovery_guide), ("consent-expiry", consent_expiry), ("data-request-timer", data_request_timer),
                     ("start-business-tracker", start_business_tracker), ("churn-watch", churn_watch), ("renewal-reminder", renewal_reminder)):
         flow.handle(aid, fn)
 

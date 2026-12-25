@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Dengan tarikh luput",
   "wh_write_off_rule": "Hapus kira menunggu pengurus atau pemilik, tidak pernah peminta.",
   "wh_write_offs": "Hapus kira",
-  "wh_yes": "Ya"
+  "wh_yes": "Ya",
+  "of_page_ac_build": "Pembina kursus",
+  "of_page_ac_courses": "Kursus",
+  "of_page_ac_figures": "Kemajuan",
+  "of_page_ac_give": "Latihan",
+  "of_page_ac_learn": "Belajar",
+  "of_page_ac_live": "Kelas langsung",
+  "of_page_ac_mark": "Penandaan",
+  "of_page_ac_people": "Pelajar",
+  "of_page_ac_sell": "Jual kursus",
+  "of_page_ck_all": "Semua semakan",
+  "of_page_ck_desk": "Meja semakan",
+  "of_page_ck_figures": "Angka semakan",
+  "of_page_ck_flows": "Aliran semakan",
+  "of_page_ck_inspect": "Pemeriksaan",
+  "of_page_ck_links": "Semakan berkaitan",
+  "of_page_ck_owners": "Pemilik perniagaan",
+  "of_page_ck_scan": "Imbas dan semak",
+  "of_page_ck_trust": "Halaman kepercayaan",
+  "of_page_ck_yesno": "Soalan ya atau tidak"
  }
 }

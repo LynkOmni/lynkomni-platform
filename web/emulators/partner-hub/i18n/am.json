@@ -303,6 +303,10 @@
   "role_legal_reviewer": "ጠበቃ",
   "role_partner_manager": "የአጋር አስተዳዳሪ",
   "role_security_reviewer": "የደኅንነት ገምጋሚ",
-  "role_support": "ድጋፍ"
+  "role_support": "ድጋፍ",
+  "hub_slot_check_bank_account": "የባንክ ሂሳብ ባለቤትነት ማረጋገጫዎች",
+  "hub_slot_check_identity": "የማንነት ማረጋገጫዎች",
+  "hub_slot_check_registry": "የንግድ መዝገብ ማረጋገጫዎች",
+  "hub_slot_data_copy": "የግል የደመና ማከማቻ"
  }
 }

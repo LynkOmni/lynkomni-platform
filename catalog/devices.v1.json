@@ -581,7 +581,8 @@
    "health-clinic": "LynkTab",
    "health-pharmacy": "LynkTab",
    "health-laboratory": "LynkTab",
-   "control-center": "LynkPC"
+   "control-center": "LynkPC",
+   "vote-page": "LynkMobile"
   }
  },
  "shapes": {

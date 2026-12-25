@@ -9922,6 +9922,25 @@
   "wh_with_expiry": "Cu dată de expirare",
   "wh_write_off_rule": "O scoatere din evidență așteaptă un manager sau proprietarul, niciodată persoana care cere.",
   "wh_write_offs": "Anulări de creanțe",
-  "wh_yes": "Da"
+  "wh_yes": "Da",
+  "of_page_ac_build": "Editor de cursuri",
+  "of_page_ac_courses": "Cursuri",
+  "of_page_ac_figures": "Progres",
+  "of_page_ac_give": "Instruire",
+  "of_page_ac_learn": "Învață",
+  "of_page_ac_live": "Ore în direct",
+  "of_page_ac_mark": "Corectare",
+  "of_page_ac_people": "Cursanți",
+  "of_page_ac_sell": "Vinde cursuri",
+  "of_page_ck_all": "Toate verificările",
+  "of_page_ck_desk": "Birou de evaluare",
+  "of_page_ck_figures": "Cifrele verificărilor",
+  "of_page_ck_flows": "Fluxuri de verificare",
+  "of_page_ck_inspect": "Inspecții",
+  "of_page_ck_links": "Verificări legate",
+  "of_page_ck_owners": "Proprietarii firmei",
+  "of_page_ck_scan": "Scanează și verifică",
+  "of_page_ck_trust": "Pagina de încredere",
+  "of_page_ck_yesno": "Întrebări cu da sau nu"
  }
 }

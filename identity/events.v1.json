@@ -821,6 +821,15 @@
     "desk"
    ],
    "note": "CHAT UPDATE 74: the person reported a business with a reason from the list (never their words); the report (LORPT-) went to the security or safety desk. The business is never told who reported it."
-  }
+  },
+  "KeepTimeSet": {"payload": ["lynkid", "kind", "days"], "note": "LynkID: after how many days one kind of history deletes itself; null = only when the person deletes it"},
+  "HistoryDeleted": {"payload": ["lynkid", "kind", "count", "by"], "note": "LynkID: how many lines of one kind went, by = self or auto; never what they said"},
+  "AssistMemorySet": {"payload": ["lynkid", "on"], "note": "LynkID: whether LynkAssist may remember things for this person"},
+  "PrivacyStepLooked": {"payload": ["lynkid", "step"], "note": "LynkID: the person looked at one step of the privacy checkup and said it is right"},
+  "DeviceKeptApart": {"payload": ["lynkid", "apart"], "note": "LynkID: one device no longer takes or gives the person's choices, or does again; never which device"},
+  "SavedAddressesChanged": {"payload": ["lynkid", "count"], "note": "LynkID: how many addresses the person keeps; never an address"},
+  "DataTaken": {"payload": ["lynkid", "parts", "to"], "note": "LynkID: the person fetched their own file; to = download or own_storage; told to their other devices"},
+  "DataCopyAnswered": {"payload": ["lynkid", "copy_id", "state"], "note": "LynkID: the person's own storage confirmed or failed a copy; written by the cloud only"},
+  "SettingsBroughtBack": {"payload": ["lynkid", "count"], "note": "LynkID: how many settings came back from an earlier file; never which"}
  }
 }

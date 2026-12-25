@@ -303,6 +303,10 @@
   "role_legal_reviewer": "Avocat",
   "role_partner_manager": "Manager de parteneri",
   "role_security_reviewer": "Evaluator de securitate",
-  "role_support": "Asistență"
+  "role_support": "Asistență",
+  "hub_slot_check_bank_account": "Verificări ale titularului contului bancar",
+  "hub_slot_check_identity": "Verificări de identitate",
+  "hub_slot_check_registry": "Verificări în registrul comerțului",
+  "hub_slot_data_copy": "Spațiu propriu în cloud"
  }
 }
