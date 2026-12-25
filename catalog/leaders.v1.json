@@ -58,17 +58,17 @@
      "id": "promotions",
      "leader": "A promotion engine across all touchpoints",
      "lynkomni": "Six kinds of offer, codes, days and hours; the mix that saves most of all tried",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tillprice.ts (POS-03, POS-04, POS-20); its screens are still to build"
+     "where": "ts/src/tillprice.ts, tilloffice.ts and tillview.ts: all six kinds with codes, days and hours, tried on the practice till (POS-03, POS-04, POS-20)"
     },
     {
      "id": "roles_and_reasons",
      "leader": "Permissions and manager approval",
      "lynkomni": "Limits by role that a business may only make stricter; another person's yes, never the asker's",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tilllive.ts (POS-05); its screens are still to build"
+     "where": "ts/src/tilllive.ts and tillview.ts: Rules at the till, and a second person on every discount above a limit (POS-05)"
     },
     {
      "id": "split_ways",
@@ -122,9 +122,9 @@
      "id": "training",
      "leader": "A practice mode",
      "lynkomni": "The same till, with nothing reaching a figure",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tilllive.ts (POS-15); its screens are still to build"
+     "where": "ts/src/tilllive.ts and tillview.ts: the practice till, whose sales reach no figure (POS-15)"
     },
     {
      "id": "loss_prevention",
