@@ -9809,7 +9809,7 @@
    "stop": false,
    "job": {
     "ok": true,
-    "state": "done",
+    "state": "working",
     "question": "How many RWF for 300 dollars?",
     "decimal": ".",
     "passages": [
@@ -9863,7 +9863,7 @@
         "unit": "RWF"
        }
       ],
-      "outcome": "answered",
+      "outcome": null,
       "sides": [
        [
         "1395"
@@ -9871,35 +9871,19 @@
        [
         "1395"
        ]
-      ],
-      "why": null
+      ]
      }
     ]
    },
    "answer": {
-    "state": "done",
+    "state": "working",
     "asks": [
      {
       "ask": "margin",
-      "outcome": "answered",
+      "outcome": "unsure",
       "why": null,
-      "agreed": 2,
-      "tries": 4,
-      "value": "418500",
-      "unit": "RWF",
-      "rounded": false,
-      "sum": "F1 * 300",
-      "facts": [
-       {
-        "name": "buying",
-        "value": "1395",
-        "passage": 1,
-        "id": "F1"
-       }
-      ],
-      "passages": [
-       1
-      ]
+      "agreed": 0,
+      "tries": 4
      }
     ],
     "left_out": [],

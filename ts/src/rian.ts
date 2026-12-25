@@ -263,7 +263,7 @@ const riWeight = (i: number): number => (i < RIR.quick ? 1 : RIR.careful_counts)
 function riCount(a: RiAsk): Map<string, number> { const c = new Map<string, number>(); a.tries.forEach((t, i) => { if (t.key !== "bad" && t.key !== "side") c.set(t.key, (c.get(t.key) ?? 0) + riWeight(i)); }); return c; }
 const riBest = (c: Map<string, number>): string | null => { let b: string | null = null; for (const [k, n] of c) if (b === null || n > c.get(b)!) b = k; return b; };
 function riSettle(a: RiAsk): void {
-  const c = riCount(a), b = riBest(c), n = a.tries.length, top = b === null ? 0 : c.get(b)!, both = [a.tries.slice(0, RIR.quick), a.tries.slice(RIR.quick)].every((p) => p.some((t) => t.key === b)), hopeless = n >= RIR.quick && a.tries.slice(0, RIR.quick).every((t) => t.key === "bad" || t.key === "side");
+  const c = riCount(a), b = riBest(c), n = a.tries.length, top = b === null ? 0 : c.get(b)!, both = [a.tries.slice(0, RIR.quick), a.tries.slice(RIR.quick).filter((_, i) => RIR.careful_by[i] === "second")].every((p) => p.some((t) => t.key === b)), hopeless = n >= RIR.quick && a.tries.slice(0, RIR.quick).every((t) => t.key === "bad" || t.key === "side");
   let every = 0, left = 0; for (let i = 0; i < RIR.quick + RIR.careful; i++) { if (i < n) every += a.tries[i]!.key === "side" ? 0 : riWeight(i); else left += riWeight(i); }
   if (both && 2 * top - every >= RIR.lead) { a.outcome = b === "missing" ? "not_in_documents" : "answered"; a.why = b === "missing" ? "missing" : null; }
   else if (hopeless || !left || (2 * top - every + left < RIR.lead && 2 * left - (every + left) < RIR.lead)) { a.outcome = "unsure"; a.why = a.tries.some((t) => t.key === "side") ? "rate_side" : "tries_differ"; }

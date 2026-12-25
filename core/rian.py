@@ -612,12 +612,13 @@ def _score(a):
 
 def _settle(a):
     """Answered once one result outweighs all the others by lead and both a quick and a careful try are behind it; unsure once that can no longer happen. Quick
-    tries alone never decide: on a real model they misread a question in the same way and then agree on the mistake; nor does the second model alone."""
+    tries alone never decide: on a real model they misread a question in the same way and then agree on the mistake; nor does the second model alone. The first model
+    also takes one careful turn, but never decides without the second."""
     count, every = _score(a)
     n = len(a["tries"])
     best = max(count, key=lambda k: count[k]) if count else None
     top = count[best] if best is not None else 0
-    both = all(any(t["key"] == best for t in part) for part in (a["tries"][:D["quick"]], a["tries"][D["quick"]:]))
+    both = all(any(t["key"] == best for t in part) for part in (a["tries"][:D["quick"]], [t for t, who in zip(a["tries"][D["quick"]:], D["careful_by"]) if who == "second"]))
     hopeless = n >= D["quick"] and all(t["key"] in ("bad", "side") for t in a["tries"][:D["quick"]])
     left_weight = sum(1 if i < D["quick"] else D["careful_counts"] for i in range(n, D["quick"] + D["careful"]))
     if both and 2 * top - every >= D["lead"]:

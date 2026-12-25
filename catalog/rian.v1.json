@@ -60,6 +60,7 @@
   "asks_max": 6,
   "quick": 2,
   "careful": 3,
+  "careful_by": ["second", "first", "second"],
   "careful_counts": 2,
   "lead": 3,
   "calls_max": 70,

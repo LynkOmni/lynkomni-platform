@@ -98,6 +98,19 @@ class Rian(unittest.TestCase):
         a = R.answer(R.run(R.start("What is the margin?", DOCS, "business_computer"), pair))["asks"][0]
         self.assertEqual((a["value"], said, pair.tokens), ("1697500", [("first", k) for k in ("plan", "read", "sum", "sum")] + [("second", "sum")], {"in": 2, "out": 4}))
 
+    def test_the_first_model_takes_one_careful_turn_but_never_decides_alone(self):
+        for second, outcome in (("F1", "unsure"), ("", "unsure"), ("F1 - F2", "answered")):
+            order = []
+
+            class Model:
+                def __init__(self, name, text): self.name, self.text, self.tokens = name, text, {}
+                def __call__(self, p):
+                    if p["kind"] == "sum":
+                        order.append(self.name + ("!" if p["careful"] else ""))
+                    return {"plan": PLAN, "read": READ}.get(p["kind"], json.dumps({"sum": self.text}))
+            a = R.answer(R.run(R.start("What is the margin?", DOCS, "business_computer"), Pair(Model("first", "F1 - F2"), Model("second", second))))["asks"][0]
+            self.assertEqual((outcome, ["first", "first", "second!", "first!", "second!"][:len(order)]), (a["outcome"], order))
+
     def test_whole_things_and_a_model_that_read_nothing(self):
         known = {"F1": R.Fraction(152), "F2": R.Fraction(38)}
         self.assertEqual([str(R.work_out(x, known, [R.Fraction(37), R.Fraction(15), R.Fraction(7)])) for x in ("up(F1 / F2)", "up(F1 / 37)", "down(15 / 7)")], ["4", "5", "2"])
