@@ -6996,6 +6996,370 @@
    "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
   },
   {
+   "id": "SUP-21",
+   "title": "10,000 tickets for every service, from 40 countries in 25 languages, each reach the right desk",
+   "does": "10,000 tickets for every service, from 40 countries in 25 languages, each reach the right desk",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-22",
+   "title": "The app and the server choose the same helper for 5,000 tickets, for the same reason",
+   "does": "The app and the server choose the same helper for 5,000 tickets, for the same reason",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/support_route.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-23",
+   "title": "A rare language: the search widens in order and never reaches someone who cannot solve it",
+   "does": "A rare language: the search widens in order and never reaches someone who cannot solve it",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-24",
+   "title": "Twelve calendars, five holidays and two clock changes: every promise right to the minute",
+   "does": "Twelve calendars, five holidays and two clock changes: every promise right to the minute",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-25",
+   "title": "A connection dies after 14 messages: a new helper with the skill, nothing repeated, the promise kept",
+   "does": "A connection dies after 14 messages: a new helper with the skill, nothing repeated, the promise kept",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-26",
+   "title": "300 tickets of the highest plans arrive before a free one, and the free one's promise is kept",
+   "does": "300 tickets of the highest plans arrive before a free one, and the free one's promise is kept",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-27",
+   "title": "One fault behind 500 tickets: 470 told once and solved together, 30 kept apart",
+   "does": "One fault behind 500 tickets: 470 told once and solved together, 30 kept apart",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-28",
+   "title": "A complaint about a helper and that helper's lead reaches neither, and the refund goes to Payments",
+   "does": "A complaint about a helper and that helper's lead reaches neither, and the refund goes to Payments",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-29",
+   "title": "Locked out at 03:00 beside a fraudster: a person within 15 minutes, and nobody can reset a sign-in",
+   "does": "Locked out at 03:00 beside a fraudster: a person within 15 minutes, and nobody can reset a sign-in",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-30",
+   "title": "Ninety days, six reopenings, joined copies, one pass and a lead: one history in order",
+   "does": "Ninety days, six reopenings, joined copies, one pass and a lead: one history in order",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-31",
+   "title": "A thousand issues and 200 unclear ones reach the solving team, with one question at most",
+   "does": "A thousand issues and 200 unclear ones reach the solving team, with one question at most",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-32",
+   "title": "Idle helpers without the skill get none of sixty card disputes",
+   "does": "Idle helpers without the skill get none of sixty card disputes",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-33",
+   "title": "Two wrong teams: the lead takes the ticket and keeps it",
+   "does": "Two wrong teams: the lead takes the ticket and keeps it",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-34",
+   "title": "Three other teams help behind the scenes and the person speaks to one helper",
+   "does": "Three other teams help behind the scenes and the person speaks to one helper",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-35",
+   "title": "400 messages with several problems: each its own ticket, one helper for all",
+   "does": "400 messages with several problems: each its own ticket, one helper for all",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-36",
+   "title": "200 helpers blink for 40 seconds: only the 15 who stay away lose their tickets, once",
+   "does": "200 helpers blink for 40 seconds: only the 15 who stay away lose their tickets, once",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-37",
+   "title": "Of 1,000 refunds nobody can say the 150 unconfirmed ones are on their way",
+   "does": "Of 1,000 refunds nobody can say the 150 unconfirmed ones are on their way",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-38",
+   "title": "A new version changes 30 issues, adds 12 and removes 5, right before the first ticket",
+   "does": "A new version changes 30 issues, adds 12 and removes 5, right before the first ticket",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_world.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-39",
+   "title": "Five helpers fall ill with 23 promises and every one is kept",
+   "does": "Five helpers fall ill with 23 promises and every one is kept",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_leaders.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-40",
+   "title": "2,000 visitors without an account get help, and 60 who ask about others learn nothing",
+   "does": "2,000 visitors without an account get help, and 60 who ask about others learn nothing",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_world.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-41",
+   "title": "The person most likely to solve it is chosen and the work stays fairly shared",
+   "does": "The person most likely to solve it is chosen and the work stays fairly shared",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_world.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-42",
+   "title": "A worse routing change tried on 50,000 past tickets never goes live",
+   "does": "A worse routing change tried on 50,000 past tickets never goes live",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_world.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-43",
+   "title": "A ticket that needs a partner at 09:00 is given at 09:00, and the promise says so",
+   "does": "A ticket that needs a partner at 09:00 is given at 09:00, and the promise says so",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_world.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-44",
+   "title": "A seven-step procedure stops for each yes and is handed over at step five",
+   "does": "A seven-step procedure stops for each yes and is handed over at step five",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_world.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-45",
+   "title": "The first-time figure falls in one country and the lead knows the same day why",
+   "does": "The first-time figure falls in one country and the lead knows the same day why",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_world.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-46",
+   "title": "1,000 tickets through this routing and through a plain queue, both counted",
+   "does": "1,000 tickets through this routing and through a plain queue, both counted",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_world.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-47",
+   "title": "Twelve hotel brands on LynkSupport alone, each showing only its own look",
+   "does": "Twelve hotel brands on LynkSupport alone, each showing only its own look",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_world.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
+   "id": "SUP-48",
+   "title": "80 helpers move from Max to Plus with 900 open tickets, and nothing is lost",
+   "does": "80 helpers move from Max to Plus with 900 open tickets, and nothing is lost",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup_world.test.ts; project doc claude/lynkomni-support-chat-leader-tasks.md"
+  },
+  {
    "id": "SFT-01",
    "title": "A thousand reports about one offer are one piece of work, not a thousand",
    "does": "A thousand reports about one offer are one piece of work, not a thousand",

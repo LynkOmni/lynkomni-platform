@@ -29,6 +29,17 @@ export class SupportCare {
     const c = this.S.find(id); if (!c || c.fast || c.helper || scFast(guess.topic) || !this.S.known(guess.issue) || !this.once("ticket-fill-in", id, at, guess.issue)) return false;
     c.issue = guess.issue; if (guess.service) c.service = guess.service; this.S.sort(id, { topic: guess.topic }, at); return true;
   }
+  private readonly unsure = new Map<string, string[]>();
+  /** The issue is unclear: one short question with two to four choices, once for each ticket, before anyone is looked for. */
+  askOnce(id: string, choices: readonly string[]): boolean {
+    const c = this.S.find(id); if (!c || c.step !== "assistant" || c.fast || this.unsure.has(id) || choices.length < 2 || choices.length > 4 || !choices.every((x) => this.S.known(x))) return false;
+    this.unsure.set(id, [...choices]); return true;
+  }
+  /** The person's choice names the issue; "none of these" leaves it to one trained person at the general desk, who sends it once. */
+  chose(id: string, issue: string | null, topicOf: (issue: string) => SuTopic, at: number): boolean {
+    const c = this.S.find(id), q = this.unsure.get(id); if (!c || !q || q.length === 0 || (issue !== null && !q.includes(issue))) return false;
+    this.unsure.set(id, []); if (issue !== null) this.fillIn(id, { issue, topic: topicOf(issue) }, at); else { this.S.sort(id, { topic: "general" }, at); c.audit.push({ who: "system", what: "unclear", at, why: "" }); } this.S.person(id, at); return true;
+  }
   /** An open ticket of the same person about the same thing, shown before a new one is opened. */
   similar(account: string, x: { topic: SuTopic; service: string; issue?: string }): SuCase | null {
     if (this.off.has("ticket-similar") || scFast(x.topic)) return null;

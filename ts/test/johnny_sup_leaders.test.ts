@@ -5,6 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LiveSupport, suDesk } from "../src/supportlive.js";
 import type { SuAsk, SuDeskId, SuHelper, SuLevel, SuTopic } from "../src/supportlive.js";
+import { SupportCare } from "../src/supportcare.js";
 import { srIssue, srNeeds } from "../src/supportroute.js";
 import { SUPPORT_RULES } from "../src/support.generated.js";
 import type { BizCalendar } from "../src/bizcal.js";
@@ -40,13 +41,13 @@ test("SUP-23: an Arabic payout from Chad at 19:50 goes to the one skilled person
 });
 test("SUP-24: twelve calendars, five holidays, one promise each, right to the minute", () => {
   // 08:00 to 18:00 local, Monday to Friday; asked Monday 09:00 UTC with 480 open minutes to answer
-  const off = [0, 60, 120, 180, 240, 300, 330, 540, -180, -300, -360, -480], cal = new Map<string, BizCalendar>(off.map((o, i) => [`C${i}`, { id: `C${i}`, offset: o, days: [1, 2, 3, 4, 5], open: 480, close: 1080, holidays: i % 5 === 0 || i === 1 || i === 6 ? ["2027-01-04"] : [] }]));
+  const off = [0, 60, 120, 180, 240, 300, 330, 540, -180, -300, -360, -480], cal = new Map<string, BizCalendar>(off.map((o, i) => [`C${i}`, { id: `C${i}`, offset: o, days: [1, 2, 3, 4, 5], open: 480, close: 1080, holidays: i % 5 === 0 || i === 1 || i === 6 ? ["2027-01-04"] : [], ...(i === 2 ? { changes: [{ from: at(0, 23), offset: 180 }] } : i === 3 ? { changes: [{ from: at(0, 23), offset: 120 }] } : {}) }]));      // two places change their clock that night: one forward, one back
   assert.equal([...cal.values()].filter((c) => c.holidays.length).length, 5);
   const S = new LiveSupport([], (c) => cal.get(c) ?? null);
   // open minutes left on Monday from 09:00 UTC (local 09:00 + offset, day ends 18:00), then Tuesday from 08:00 local
-  const hand = off.map((o, i) => { const local = 540 + o, holiday = [0, 1, 5, 6, 10].includes(i), start = Math.max(local, 480), left = holiday ? 0 : Math.max(0, 1080 - start); return left >= 480 ? MON + start + 480 - o : MON + 1440 + 480 + (480 - left) - o; });
+  const hand = off.map((o, i) => { const local = 540 + o, holiday = [0, 1, 5, 6, 10].includes(i), start = Math.max(local, 480), left = holiday ? 0 : Math.max(0, 1080 - start); return left >= 480 ? MON + start + 480 - o : MON + 1440 + 480 + (480 - left) - (i === 2 ? 180 : i === 3 ? 120 : o); });
   for (let k = 0; k < 600; k++) { const id = asked(S, { account: `p${k}`, country: `C${k % 12}` }), c = S.find(id)!; assert.equal(c.promise, hand[k % 12], `C${k % 12}`); }
-  assert.equal(hand[2], at(1, 7));                                    // +2: 11:00 local, 420 minutes left; the other 60 end Tuesday 09:00 local, 07:00 UTC
+  assert.equal(hand[2], at(1, 6)); assert.equal(hand[3], at(1, 8));                                    // +2: 11:00 local, 420 minutes left; the other 60 end Tuesday 09:00 local, 06:00 UTC after the change; +3: 360 left, the other 120 end Tuesday 10:00 local, 08:00 UTC at +2
 });
 test("SUP-25: a connection dies for good after 14 messages: one new helper with the skill, the whole story, the promise kept", () => {
   const S = new LiveSupport([helper("ana", { skills: ["office"] }), helper("ben", { skills: ["office"], online: false }), helper("cy", { skills: ["selling"] })]), id = asked(S, { service: "lynkacc", at: at(0, 9) }); S.assign(at(0, 9));
@@ -95,6 +96,15 @@ test("SUP-31: a thousand known issues each go to the team that solves them, firs
   const S = new LiveSupport([]); for (const d of SUPPORT_RULES.desks) for (let k = 0; k < 20; k++) S.helpers.push(helper(`${d.id}-${k}`, { desk: d.id as SuDeskId, skills: [], limit: 5 }));
   for (const i of R.issues) for (const [n, h] of S.helpers.filter((x) => x.desk === suDesk({ topic: i.topic, side: "internal", asks: "person", service: "lynkpos" })).entries()) if (n >= 10) h.skills = [...new Set([...h.skills!, srNeeds(i.topic, "lynkpos", i.id).skill])];
   let right = 0; for (let k = 0; k < 1000; k++) { const i = R.issues[k % R.issues.length]!, id = asked(S, { account: `p${k}`, asks: "person", topic: i.topic, issue: i.id, at: at(0, 9) }), given = S.assign(at(0, 9)); assert.equal(given.length, 1, i.id); const h = given[0]!.helper; if (S.helpers.find((x) => x.id === h)!.skills!.includes(srNeeds(i.topic, "lynkpos", i.id).skill)) right++; S.say(h, id, "ok", at(0, 9)); S.resolve(h, id, at(0, 9)); }
+  // 200 more are written unclearly: one question each; 190 choose the issue, 10 say none of these and one trained person at the general desk reads them
+  const K = new SupportCare(S), topicOf = (x: string): SuTopic => srIssue(x)!.topic as SuTopic, calm = R.issues.filter((i) => !(SUPPORT_RULES.fast_topics as readonly string[]).includes(i.topic) && i.topic !== "complaint"); let first = 0, general = 0;
+  for (const h of S.helpers) if (h.desk === "general") h.skills = [...h.skills!, "general", "selling"];
+  for (let k = 0; k < 200; k++) {
+    const i = calm[k % calm.length]!, other = calm[(k + 1) % calm.length]!, id = S.open(ask({ account: `u${k}`, asks: "person", topic: "general", text: k % 2 ? "Haifanyi kazi, please aidez-moi" : "It does not work", at: at(0, 10) })).id!;
+    assert.equal(K.askOnce(id, [i.id, other.id]), true); assert.equal(K.askOnce(id, [i.id, other.id]), false); assert.equal(K.chose(id, k < 190 ? i.id : null, topicOf, at(0, 10)), true); assert.equal(K.chose(id, i.id, topicOf, at(0, 10)), false);
+    const g = S.assign(at(0, 10)); assert.equal(g.length, 1, i.id); const h = S.helpers.find((x) => x.id === g[0]!.helper)!; if (k < 190) { if (h.skills!.includes(srNeeds(i.topic, "lynkpos", i.id).skill) && S.find(id)!.issue === i.id) first++; } else if (h.desk === "general") general++; S.say(h.id, id, "ok", at(0, 10)); S.resolve(h.id, id, at(0, 10));
+  }
+  assert.deepEqual([first, general], [190, 10]);                        // 1,000 clear and 190 asked once: 1,190 of 1,200 first time, 991 of 1,000; the pass line is 950
   assert.equal(right, 1000); assert.ok(S.firstTime(at(0, 0), at(1, 0)).every((x) => x.first_team_bp === 10_000 && x.first_person_bp === 10_000)); assert.ok(R.issues.every((i) => srIssue(i.id)));
 });
 test("SUP-32: forty idle helpers without the skill get none of sixty card disputes; the wait shown is the real one", () => {
