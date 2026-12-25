@@ -79,7 +79,7 @@ def _packs(base):
 
 # The MASTER UPDATE section 1 parts (the bell, sign-in parts, LynkAssist, breadcrumbs): their words travel only in a file that
 # shows them, so a device that does not import them never carries their words (size budget).
-PART_MODULES = ("legaldeskview.ts", "lookreviewview.ts", "checktrustview.ts", "checkreport.ts", "explain.ts", "supportmail.ts", "sentme.ts", "devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts")   # ads and hints: their words travel only with pages that import them
+PART_MODULES = ("legaldeskview.ts", "lookreviewview.ts", "checktrustview.ts", "checkreport.ts", "explain.ts", "supportmail.ts", "sentme.ts", "devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts", "meshview.ts")   # ads and hints: their words travel only with pages that import them
 PART_WORDS = {"explain.ts": ("ex_",), "learn.ts": ("ln_",), "checkreport.ts": ("ctr_",), "supportmail.ts": ("spm_",), "sentme.ts": ("sme_",), "signin.ts": ("pin_", "match_"), "notify.ts": ("ntf_", "msg_"), "assist.ts": ("as_",), "breadcrumbs.ts": ("crumbs",), "peopleparts.ts": ("ppl_",),
               "attenddesk.ts": ("ppl_at_",), "queuedesk.ts": ("ppl_qu_",), "surveydesk.ts": ("ppl_sv_",),   # build section 3B: each desk's own words travel only with that desk
               "emkit.ts": ("emk_",), "meshview.ts": ("mh_",), "emulatorpanel.ts": ("emp_",),
@@ -92,7 +92,7 @@ def with_late(src, path):
     """A page's code with its later part's documentation read as an import: the page reaches it through ts/src/later.ts, so app.ts
     names only its types, yet every word it shows travels with the page (web/build.mjs LATER_ROOTS)."""
     import re
-    return re.sub(r'^import type (?=[^;]*/docs(?:live|view)\.js";)', "import ", src, flags=re.M) if path.endswith("app.ts") else src
+    return re.sub(r'^import type (?=[^;]*/(?:docs(?:live|view)|meshdemo)\.js";)', "import ", src, flags=re.M) if path.endswith("app.ts") else src
 
 
 def part_words_left_out(emulator):
