@@ -30,7 +30,10 @@ export interface OhKind { id: string; name: string; team: string; words: string[
 export interface OhReady { id: string; title: string; text: Record<string, string>; approved: boolean; by: string; used: number }
 export interface OhArticle { id: string; title: Record<string, string>; text: Record<string, string>; live: boolean; by: string; yes: number; no: number }
 export interface OhRule { id: string; when: OhWhen; words: string[]; then: OhThen; value: string; on: boolean; runs: number }
-export interface OhMessage { from: "customer" | "helper" | "assistant" | "note"; who: string; text: string; at: number; origin: string }
+export interface OhMessage { from: "customer" | "helper" | "assistant" | "note"; who: string; text: string; at: number; origin: string; /** A file in place of words; nobody else sees it before its check. */ file?: OhFile }
+export interface OhFile { id: string; name: string; size: number; state: "checking" | "safe" | "warned" | "held" | "refused" }
+/** A file the other side may see and open. */
+export const ohSeen = (f: OhFile): boolean => f.state === "safe" || f.state === "warned";
 export interface OhTicket {
   id: string; ref: string; customer: string; name: string; way: OhWay; brand: string; lang: string; text: string; kind: string; team: string; urgent: boolean; step: OhStep; helper: string | null; kept: boolean; passed: number;
   messages: OhMessage[]; asked: number; answered: number | null; /** The time told to the customer; it only ever moves earlier. */ promise: number; solved: number | null; paused: number | null; pausedFor: number; stars: number | null; said: string;
@@ -258,6 +261,18 @@ export class OwnHelpDesk {
     if (t.messages.slice(read).some((m) => m.from === "customer" || (m.from === "helper" && m.who !== by))) return { ok: false, why: "answered_since" };
     this.seen.add(origin); t.messages.push({ from: "helper", who: by, text: this.clean(text.trim()), at, origin }); if (t.answered === null) t.answered = at; return { ok: true, id };
   }
+  /** A file from the customer or the ticket's helper. Its size and kind were judged on the device; the cloud's check decides (ts/src/attachments.ts). */
+  attach(by: string, id: string, file: { id: string; name: string; size: number }, at: number): OhRes {
+    const t = this.find(id), mine = t?.customer === by; if (!t || (!mine && !this.sees(by, id))) return { ok: false, why: "not_found" }; if (t.messages.some((m) => m.file?.id === file.id)) return { ok: true, id: file.id };
+    if (!mine && t.helper !== by) return { ok: false, why: "not_yours" }; if (!this.isOpen(t)) return { ok: false, why: "step" }; if (!file.name.trim() || file.size <= 0) return { ok: false, why: "empty" };
+    if (mine && t.step === "for_customer") { this.resume(t, at); t.step = "with_helper"; }
+    t.messages.push({ from: mine ? "customer" : "helper", who: by, text: "", at, origin: `file:${file.id}`, file: { id: file.id, name: this.clean(file.name.trim()), size: file.size, state: "checking" } }); return { ok: true, id: file.id };
+  }
+  /** What the check, or a lead who looked at a held file, said. A helper's file is an answer only once the customer can see it. */
+  checked(id: string, file: string, state: Exclude<OhFile["state"], "checking">, at: number): OhRes {
+    const t = this.find(id), m = t?.messages.find((x) => x.file?.id === file); if (!t || !m?.file) return { ok: false, why: "not_found" }; if (m.file.state !== "checking" && m.file.state !== "held") return { ok: false, why: "step" };
+    m.file.state = state; if (ohSeen(m.file) && m.from === "helper" && t.answered === null) t.answered = at; return { ok: true, id: file };
+  }
   /** Only the team reads a note. */
   note(by: string, id: string, text: string, at: number): OhRes { const t = this.sees(by, id); if (!t) return { ok: false, why: "not_found" }; if (!text.trim()) return { ok: false, why: "empty" }; t.messages.push({ from: "note", who: by, text: this.clean(text.trim()), at, origin: `${by}:${at}:note` }); return { ok: true, id }; }
   waitFor(by: string, id: string, at: number): OhRes { const t = this.sees(by, id); if (!t) return { ok: false, why: "not_found" }; if (t.helper !== by) return { ok: false, why: "not_yours" }; if (t.step !== "with_helper" || t.answered === null) return { ok: false, why: "step" }; t.step = "for_customer"; t.paused = at; t.steps.push({ at, by, what: "for_customer" }); return { ok: true, id }; }
@@ -326,7 +341,7 @@ export class OwnHelpDesk {
   /** Everything the business wrote and received, for the owner, on every plan. */
   takeData(by: string, at: number): { made: number; hours: OhHours[]; teams: OhTeam[]; people: OhPerson[]; kinds: OhKind[]; ready: OhReady[]; articles: OhArticle[]; rules: OhRule[]; tickets: OhTicket[] } | null { if (!this.may(by, "take_data")) return null; this.did(by, "data_taken", "", at); return structuredClone({ made: at, hours: this.hours, teams: this.teams, people: this.people, kinds: this.kinds, ready: this.ready, articles: this.articles, rules: this.rules, tickets: this.tickets }); }
   /** What a customer sees of their own ticket: no notes, no reasons between staff, no other customer. */
-  forCustomer(customer: string, id: string): { ref: string; step: OhStep; helper: string; promise: number; messages: OhMessage[] } | null { const t = this.find(id); if (!t || t.customer !== customer) return null; return { ref: t.ref, step: t.step, helper: t.helper ? this.person(t.helper)?.name ?? "" : "", promise: t.promise, messages: t.messages.filter((m) => m.from !== "note").map((m) => ({ ...m })) }; }
+  forCustomer(customer: string, id: string): { ref: string; step: OhStep; helper: string; promise: number; messages: OhMessage[] } | null { const t = this.find(id); if (!t || t.customer !== customer) return null; return { ref: t.ref, step: t.step, helper: t.helper ? this.person(t.helper)?.name ?? "" : "", promise: t.promise, messages: t.messages.filter((m) => m.from !== "note" && (!m.file || m.from === "customer" || ohSeen(m.file))).map((m) => ({ ...m })) }; }
 }
 /** Hours that open at least once a week; a team with no hours could promise nothing. */
 export function ohOpens(cal: Omit<BizCalendar, "id">): boolean { return cal.days.length > 0 && cal.days.every((d) => Number.isInteger(d) && d >= 1 && d <= 7) && new Set(cal.days).size === cal.days.length && Number.isInteger(cal.open) && Number.isInteger(cal.close) && cal.open >= 0 && cal.close <= 1440 && cal.close > cal.open && cal.holidays.every(ohDate); }

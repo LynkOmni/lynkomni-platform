@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CHAT } from "../src/chat.generated.js";
 import { OwnHelpDesk } from "../src/ownhelp.js";
-import { newOhvState, ohvDoc, ownDeskAct, ownDeskHtml, ownDeskInput, ownDeskSay, ownDeskTabs } from "../src/ownhelpview.js";
+import { newOhvState, ohvDoc, ownDeskAct, ownDeskFile, ownDeskHtml, ownDeskInput, ownDeskSay, ownDeskTabs } from "../src/ownhelpview.js";
 import type { OhvLook } from "../src/ownhelpview.js";
 import type { Notice } from "../src/errorbox.js";
 import type { ChatRegister } from "../src/chat.js";
@@ -58,4 +58,12 @@ test("changing and removing: what is still used names what uses it, and nobody's
   ownDeskAct(L, st, "ohv:remove:ben"); assert.equal(D.people.length, 1); assert.equal(D.find(id)!.step, "waiting"); part("kinds"); ownDeskAct(L, st, `ohv:remove:${k}`); assert.equal(D.find(id)!.kind, ""); assert.equal(D.find(id)!.team, money);
   const r = D.addReady("ama", { title: "Late", text: { en: "Soon", fr: "Bientôt" } }, AT).id!; D.addRule("ama", { when: "late", words: [], then: "ready_answer", value: r }, AT); part("ready"); ownDeskAct(L, st, `ohv:remove:${r}`); assert.ok(ownDeskHtml(L, st, "setup").includes("ohv_in_use ohv_rules")); save(r, { text: "Today" }); assert.deepEqual(D.ready[0]!.text, { en: "Today", fr: "Bientôt" });
   part("rules"); save(D.rules[0]!.id, { then: "tell_lead" }); assert.equal(D.rules[0]!.then, "tell_lead"); ownDeskAct(L, st, `ohv:remove:${D.rules[0]!.id}`); part("ready"); ownDeskAct(L, st, `ohv:remove:${r}`); assert.equal(D.ready.length, 0);
+});
+test("files: refused with the reason before they are sent, seen by the other side only after the check, held ones decided by a lead", () => {
+  const D = new OwnHelpDesk("plus", { id: "ama", name: "Ama", langs: ["en"] }, { team: "Help", hours: "Shop", offset: 0 }), id = D.open({ customer: "jean", name: "Jean", way: "chat", text: "Late", lang: "en", at: AT }).id!; D.assign(AT); D.addPerson("ama", { id: "ben", name: "Ben", role: "helper", teams: ["t1"], langs: ["en"] }, AT);
+  const st = newOhvState(D, "ama", AT), head = (s: string): Uint8Array => new TextEncoder().encode(s), file = (name: string, h: Uint8Array, size = 5000) => ({ name, size, head: h, blob: new Blob([]) }), has = (x: string): boolean => ownDeskHtml(L, st, "work").includes(x); ownDeskAct(L, st, `ohv:open:${id}`);
+  assert.equal(ownDeskFile(L, st, "a", file("setup.exe", new Uint8Array([0x4d, 0x5a]))), false); assert.ok(has("ohv_f_program")); assert.equal(ownDeskFile(L, st, "a", file("film.pdf", head("%PDF-1.7"), 501 * 1024 * 1024)), false); assert.ok(has("ohv_f_big 500")); assert.equal(D.find(id)!.messages.length, 1);        // Plus sends up to 500 MB
+  assert.equal(ownDeskFile(L, st, "a", file("bill <b>.pdf", head("%PDF-1.7"))), true); assert.ok(has("bill &lt;b&gt;.pdf") && has("ohv_f_waits") && !has("bill <b>")); assert.equal(D.forCustomer("jean", id)!.messages.length, 1); D.checked(id, "a", "safe", AT); assert.equal(D.forCustomer("jean", id)!.messages.length, 2); assert.equal(D.find(id)!.answered, AT);
+  D.attach("jean", id, { id: "b", name: "secret-name.jpg", size: 9000 }, AT); assert.equal(has("secret-name"), false); D.checked(id, "b", "held", AT); assert.ok(has("secret-name") && has("ohv:letfile:b")); const ben = newOhvState(D, "ben", AT); ownDeskAct(L, ben, `ohv:open:${id}`); const h = ownDeskHtml(L, ben, "work"); assert.equal(h.includes("secret-name") || h.includes("ohv:letfile"), false);
+  ownDeskAct(L, st, "ohv:letfile:b"); assert.equal(D.find(id)!.messages.at(-1)!.file!.state, "warned"); assert.ok(has("ohv_f_warn")); assert.ok(ownDeskHtml(L, ben, "work").includes("secret-name"));
 });

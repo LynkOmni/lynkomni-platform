@@ -102,8 +102,9 @@
 .out-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .out-row .out-label { inline-size: 100%; font-size: 13px; color: var(--text-primary); }
 .out-row button { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
 .out-row button:focus-visible { outline: 3px solid var(--focus-ring); }
-/* files and voice on a business's own ticket come with the shared attachments; until then no button promises them */
-.ohv-talk [data-act="ch:attach"], .ohv-talk [data-act="ch:record"] { display: none; }
+/* a voice message comes with the recorder every chat will share; until then no button promises it */
+.ohv-talk [data-act="ch:record"] { display: none; }
+.ohv-file { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; pointer-events: none; }
 /* the rest of Your look (ts/src/ownlookview.ts): the choices, and the page a customer will see, in light or in dark */
 .olv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
 .olv-card { min-height: 64px; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 500 13px/1.25 var(--font-body); text-align: center; cursor: pointer; overflow-wrap: anywhere; min-width: 0; }

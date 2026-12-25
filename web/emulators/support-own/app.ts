@@ -17,10 +17,13 @@ import { alertRing } from "../../../ts/src/alertcard.js";
 import { SOUNDS } from "../../../ts/src/sounds.generated.js";
 import { loadPrefs } from "../../../ts/src/soundprefs.js";
 import { OwnHelpDesk } from "../../../ts/src/ownhelp.js";
-import { newOhvState, ownDeskAct, ownDeskHtml, ownDeskInput, ownDeskSay, ownDeskTabs } from "../../../ts/src/ownhelpview.js";
+import { newOhvState, ownDeskAct, ownDeskFile, ownDeskHtml, ownDeskInput, ownDeskSay, ownDeskTabs } from "../../../ts/src/ownhelpview.js";
 import type { OhvLook } from "../../../ts/src/ownhelpview.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
 import { mask } from "../../../ts/src/chat.js";
+import { ATTACHMENTS } from "../../../ts/src/attachments.generated.js";
+import { attachLimitMb, judgeFile } from "../../../ts/src/attachments.js";
+import type { AttachmentRegister } from "../../../ts/src/attachments.js";
 import { chatToEnd, prepareSend, setChatPictures } from "../../../ts/src/chatview.js";
 import { visitorAct } from "../../../ts/src/supportvisit.js";
 import { wireEmails } from "../../../ts/src/emailfield.js";
@@ -30,7 +33,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "look_free", "look_plus", "look_ready", "look_colours", "look_words", "look_footer", "look_button", "look_letters", "look_sounds", "look_questions", "look_rating", "look_code", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "visitor_answered", "visitor_account"] as const;
+const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "look_free", "look_plus", "look_ready", "look_colours", "look_words", "look_footer", "look_button", "look_letters", "look_sounds", "look_questions", "look_rating", "look_code", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "visitor_answered", "visitor_account"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "desk", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -130,6 +133,10 @@ function deskStage(k: Stage): boolean {
   else if (k === "reading_a_solved_one") { O = working("max"); V.tier = "max"; V.tab = "work"; const g = O.D.tickets.find((x) => x.customer === "grace")!.id; O.D.addPerson("ama", { id: "lea", name: "Lea", role: "lead", teams: ["t1"], langs: [W.htmlLang()] }, at(10)); O.me = "lea"; press(`ohv:open:${g}`); }
   else if (k === "about_to_remove") { part("people"); press("ohv:gone:ama"); }
   else if (k === "waits_for_a_yes") { O = working("max"); V.tier = "max"; O.D.addPerson("ama", { id: "lea", name: "Lea", role: "lead", teams: ["t1"], langs: [W.htmlLang()] }, at(10)); O.me = "lea"; part("ready"); }
+  else if (k === "files_on_a_ticket" || k === "a_program_refused") { V.tab = "work"; press(`ohv:open:${jean}`); const pdf = new TextEncoder().encode("%PDF-1.7 sample"); ownDeskFile(L, O, "f1", { name: "invoice-2101.pdf", size: 48_200, head: pdf, blob: new Blob([pdf]) }); O.D.checked(jean, "f1", "safe", at(10)); O.D.attach("jean", jean, { id: "f2", name: "photo.jpg", size: 2_340_000 }, at(10));
+    if (k === "a_program_refused") ownDeskFile(L, O, "f3", { name: "setup.exe", size: 900_000, head: new Uint8Array([0x4d, 0x5a, 0x90, 0]), blob: new Blob([]) }); }
+  else if (k === "a_file_on_its_way") { V.tab = "work"; press(`ohv:open:${jean}`); const pdf = new TextEncoder().encode("%PDF-1.7 sample"); ownDeskFile(L, O, "f1", { name: "invoice-2101.pdf", size: 48_200, head: pdf, blob: new Blob([pdf]) }); }
+  else if (k === "a_held_file") { V.tab = "work"; O.D.attach("jean", jean, { id: "f2", name: "photo.jpg", size: 2_340_000 }, at(10)); O.D.checked(jean, "f2", "held", at(10)); O.files.set("f2", new Blob(["%PDF-1.7 sample"])); press(`ohv:open:${jean}`); }
   else if (k === "change_a_person") { part("people"); press("ohv:edit:ben"); }
   else if (k === "still_used") { part("teams"); press("ohv:gone:t1", "ohv:remove:t1"); }
   else if (k === "people") part("people");
@@ -152,7 +159,14 @@ function drawSoon(): void {
   if (DOWN) { WAITS = true; return; }
   window.setTimeout(() => { WAITS = false; const a = document.activeElement as HTMLElement | null, id = a?.id ?? "", go = a?.dataset?.["act"]; draw(); const again = id ? document.getElementById(id) : go ? $("#screen").querySelector<HTMLElement>(`[data-act="${CSS.escape(go)}"]`) : null; again?.focus({ preventScroll: true }); }, 0);
 }
+/** A chosen file goes on its way; the cloud's answer comes a moment later (a sample of it here), and never while there is no internet. */
+async function sendFile(f: File): Promise<void> {
+  const head = new Uint8Array(await f.slice(0, 64).arrayBuffer()), id = crypto.randomUUID(), at0 = O, t0 = O.open, R = ATTACHMENTS as unknown as AttachmentRegister;
+  if (ownDeskFile(olook(), O, id, { name: f.name, size: f.size, head, blob: f })) { const go = (): void => { if (!S.online) { window.setTimeout(go, 1000); return; } at0.D.checked(t0, id, judgeFile(R, f.name, head, f.size, attachLimitMb(R, "staff", at0.D.tier)).result, at0.now); draw(); }; window.setTimeout(go, 1200); }
+  draw();
+}
 function act(a: string): void {
+  if (a === "ch:attach") { document.getElementById("ohvFile")?.click(); return; }
   if (a === "ch:send" || a === "ch:sendmasked") { send(a === "ch:sendmasked"); return; }
   if (a === "ch:edit") { O.warn = []; draw(); document.getElementById("chIn")?.focus(); return; }
   if (a.startsWith("ch:details:")) { const id = a.slice(11); O.details = O.details === id ? "" : id; draw(); return; }
@@ -170,7 +184,7 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (i.dataset["in"] === "sv:text") V.ask.text = i.value; else if (i.dataset["in"] === "chat") O.draft = i.value; else if ((i.dataset["in"] ?? "").startsWith("ohv:") && i.matches("input, textarea")) ownDeskInput(olook(), O, i.dataset["in"]!, i.value); else if ((i.dataset["in"] ?? "").startsWith("olv:") && i.matches("input:not([type=checkbox]), textarea")) supportLookInput(sview(), V, i.dataset["in"]!, i.value); else if (i.matches("input:not([type=checkbox]), textarea")) supportOwnInput(V, W.htmlLang(), i.dataset["in"] ?? "", i.value); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k.startsWith("ohv:")) { if (i.matches("select") ? ownDeskInput(olook(), O, k, i.value) === "chosen" : k === "ohv:words") drawSoon(); return; }
+  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k === "ohv:file") { const f = i.files?.[0]; if (f) void sendFile(f); return; } if (k.startsWith("ohv:")) { if (i.matches("select") ? ownDeskInput(olook(), O, k, i.value) === "chosen" : k === "ohv:words") drawSoon(); return; }
     if (k.startsWith("olv:")) { supportLookInput(sview(), V, k, i.value, i.checked); if (i.matches("select, input[type=checkbox]")) draw(); else if (k !== "olv:day") drawSoon(); return; } if (i.matches("select, input[type=checkbox]") ? supportOwnInput(V, W.htmlLang(), k, i.value, i.checked) === "chosen" : /^sow:(name|code|welcome|assist)$/.test(k)) drawSoon(); });
   document.addEventListener("pointerdown", () => { DOWN = true; }, true); for (const e of ["pointerup", "pointercancel"]) document.addEventListener(e, () => { DOWN = false; if (WAITS) drawSoon(); }, true);
   $("#panel").addEventListener("change", (e) => {

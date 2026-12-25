@@ -262,5 +262,17 @@
  "ohv_brands_all": "All brands",
  "ohv_change": "Change",
  "ohv_approve": "Approve",
- "ohv_waits_yes": "Waiting for approval"
+ "ohv_waits_yes": "Waiting for approval",
+ "ohv_f_add": "Add a file",
+ "ohv_f_files": "Files",
+ "ohv_f_empty": "This file is empty.",
+ "ohv_open": "Open",
+ "ohv_refuse": "Refuse",
+ "ohv_f_waits": "Being checked. It shows after the check.",
+ "ohv_f_held": "Held until a team lead has looked at it.",
+ "ohv_f_refused": "This file was not sent.",
+ "ohv_f_big": "This file is too big. The most is {n} MB.",
+ "ohv_f_program": "Programs cannot be sent. Send a picture or a document.",
+ "ohv_f_let": "Let it through",
+ "ohv_f_warn": "Open it only if you know who sent it."
 }

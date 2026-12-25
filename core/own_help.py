@@ -13,6 +13,7 @@ from core.support_plan import PLANS, at_least, has, limit
 
 R = PLANS["desk"]
 OPEN = ("waiting", "with_helper", "for_customer")
+SEEN = ("safe", "warned")                         # a file the other side may see and open
 
 
 def plain(s):
@@ -436,6 +437,26 @@ class OwnHelp:
         if t["answered"] is None: t["answered"] = at
         return yes(id_)
 
+    def attach(s, by, id_, file, at):
+        """A file from the customer or the ticket's helper. Its size and kind were judged on the device; the cloud's check decides."""
+        t = s.find(id_); mine = bool(t) and t["customer"] == by
+        if not t or (not mine and not s.sees(by, id_)): return no("not_found")
+        if any(m.get("file", {}).get("id") == file["id"] for m in t["messages"]): return yes(file["id"])
+        if not mine and t["helper"] != by: return no("not_yours")
+        if not s._is_open(t): return no("step")
+        if not file["name"].strip() or file["size"] <= 0: return no("empty")
+        if mine and t["step"] == "for_customer": s._resume(t, at); t["step"] = "with_helper"
+        t["messages"].append({"from": "customer" if mine else "helper", "who": by, "text": "", "at": at, "origin": f"file:{file['id']}", "file": {"id": file["id"], "name": s.clean(file["name"].strip()), "size": file["size"], "state": "checking"}}); return yes(file["id"])
+
+    def checked(s, id_, file, state, at):
+        """What the check, or a lead who looked at a held file, said. A helper's file is an answer only once the customer can see it."""
+        t = s.find(id_); m = next((m for m in t["messages"] if m.get("file", {}).get("id") == file), None) if t else None
+        if not m: return no("not_found")
+        if m["file"]["state"] not in ("checking", "held"): return no("step")
+        m["file"]["state"] = state
+        if state in SEEN and m["from"] == "helper" and t["answered"] is None: t["answered"] = at
+        return yes(file)
+
     def note(s, by, id_, text, at):
         """Only the team reads a note."""
         t = s.sees(by, id_)
@@ -630,4 +651,4 @@ class OwnHelp:
         t = s.find(id_)
         if not t or t["customer"] != customer: return None
         h = s.person(t["helper"]) if t["helper"] else None
-        return {"ref": t["ref"], "step": t["step"], "helper": h["name"] if h else "", "promise": t["promise"], "messages": copy.deepcopy([m for m in t["messages"] if m["from"] != "note"])}
+        return {"ref": t["ref"], "step": t["step"], "helper": h["name"] if h else "", "promise": t["promise"], "messages": copy.deepcopy([m for m in t["messages"] if m["from"] != "note" and ("file" not in m or m["from"] == "customer" or m["file"]["state"] in SEEN)])}

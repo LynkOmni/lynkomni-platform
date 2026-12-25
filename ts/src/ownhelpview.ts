@@ -3,15 +3,19 @@
  *  articles, automatic work) and the report. Drawn only here, from the working engine ts/src/ownhelp.ts; the conversation is the shared
  *  chat part and always names the business, never LynkSupport. Words: prefix ohv_, with the desk's sud_ and sul_ words where they say
  *  the same. Acts are ohv:<what>:<id>. */
-import { ohDate } from "./ownhelp.js";
+import { ohDate, ohSeen } from "./ownhelp.js";
+import { ATTACHMENTS } from "./attachments.generated.js";
+import { attachLimitMb, judgeFile } from "./attachments.js";
+import type { AttachmentRegister } from "./attachments.js";
 import type { OwnHelpDesk } from "./ownhelp.js";
-import type { OhReport, OhRes, OhRole, OhThen, OhTicket, OhWhen, OhWhy } from "./ownhelp.js";
+import type { OhFile, OhMessage, OhReport, OhRes, OhRole, OhThen, OhTicket, OhWhen, OhWhy } from "./ownhelp.js";
 import { SUPPORT_PLANS } from "./supportplans.generated.js";
 import { spHas, spLimit } from "./supportplan.js";
 import type { SpLimit } from "./supportplan.js";
 import { supMarkHtml } from "./supportmark.js";
 import { alertTagHtml } from "./alertcard.js";
 import { noticeHtml } from "./errorbox.js";
+import { uploadHtml } from "./placeholder.js";
 import type { Notice } from "./errorbox.js";
 import { threadHtml } from "./chatview.js";
 import type { ChatLook, ChatMsg } from "./chatview.js";
@@ -23,8 +27,8 @@ import type { OutDoc, OutputKind } from "./outputs.js";
 type OhvT = (k: string, v?: Record<string, string | number>) => string;
 export interface OhvLook { t: OhvT; esc: (s: string) => string; lang: string; dir: "ltr" | "rtl"; reg: ChatRegister; chat: ChatLook; num: (n: number) => string; /** A moment in the reader's words. */ when: (at: number) => string; business: string }
 export type OhvPart = "people" | "teams" | "hours" | "kinds" | "ready" | "articles" | "rules";
-export interface OhvState { D: OwnHelpDesk; me: string; now: number; online: boolean; open: string; draft: string; read: number; warn: string[]; details: string; note: string; tool: "" | "pass" | "ask" | "tie"; /** Tickets chosen to be linked, the one answer to all of them, and whether it was read and is about to be sent. */ tie: string[]; all: string; sure: boolean; /** The answer to another team, by what was asked; the words of a review. */ reply: Record<string, string>; learn: string; /** In the set-up: what is being changed, and what is about to be removed. */ edit: string; gone: string; /** Teams chosen for a person. */ sel: string[]; brands: readonly { id: string; name: string }[]; to: string; why: string; part: OhvPart; f: Record<string, string>; days: number[]; adding: boolean; last: number; msg: Notice | null }
-export const newOhvState = (D: OwnHelpDesk, me: string, now: number): OhvState => ({ D, me, now, online: true, open: "", draft: "", read: 0, warn: [], details: "", note: "", tool: "", tie: [], all: "", sure: false, reply: {}, learn: "", edit: "", gone: "", sel: [], brands: [], to: "", why: "", part: "people", f: {}, days: [1, 2, 3, 4, 5, 6], adding: false, last: 7, msg: null });
+export interface OhvState { D: OwnHelpDesk; me: string; now: number; online: boolean; open: string; draft: string; read: number; warn: string[]; details: string; note: string; tool: "" | "pass" | "ask" | "tie"; /** Tickets chosen to be linked, the one answer to all of them, and whether it was read and is about to be sent. */ tie: string[]; all: string; sure: boolean; /** The answer to another team, by what was asked; the words of a review. */ reply: Record<string, string>; learn: string; /** In the set-up: what is being changed, and what is about to be removed. */ edit: string; gone: string; /** Teams chosen for a person. */ sel: string[]; brands: readonly { id: string; name: string }[]; /** The files this device holds, by their number. */ files: Map<string, Blob>; to: string; why: string; part: OhvPart; f: Record<string, string>; days: number[]; adding: boolean; last: number; msg: Notice | null }
+export const newOhvState = (D: OwnHelpDesk, me: string, now: number): OhvState => ({ D, me, now, online: true, open: "", draft: "", read: 0, warn: [], details: "", note: "", tool: "", tie: [], all: "", sure: false, reply: {}, learn: "", edit: "", gone: "", sel: [], brands: [], files: new Map(), to: "", why: "", part: "people", f: {}, days: [1, 2, 3, 4, 5, 6], adding: false, last: 7, msg: null });
 
 const ohvBtn = (L: OhvLook, act: string, key: string, cls = "", more = ""): string => `<button type="button"${cls ? ` class="${cls}"` : ""} data-act="${L.esc(act)}"${more}>${L.esc(L.t(key))}</button>`;
 type Opt = { value: string; label: string };
@@ -48,13 +52,24 @@ function ohvList(L: OhvLook, st: OhvState): string {
   const asked = D.askedOf(st.me), read = D.toReview(st.me);
   return `${here}${asked.length ? part("ohv_asked", "sud_none", [...new Set(asked.map((x) => x.ticket))]) : ""}${part("sud_yours", "sud_none", mine)}${part("sud_waiting", "sud_none_waiting", line, line.length ? `<div class="sup-btns">${ohvBtn(L, "ohv:next", "ohv_next", "sup-primary")}</div>` : "")}${done.length ? part("sup_s_resolved", "sud_none", done) : ""}${read.length ? part("sud_review", "sud_none", read.slice(0, 10)) : ""}`;
 }
+const ohvFileSays: Readonly<Partial<Record<OhFile["state"], string>>> = { checking: "ohv_f_waits", held: "ohv_f_held", refused: "ohv_f_refused", warned: "ohv_f_warn" };
+/** Who sent a file always sees its name; the other side only after the check. */
+const ohvMayOpen = (st: OhvState, m: OhMessage): boolean => m.who === st.me || ohSeen(m.file!);
+const ohvSize = (L: OhvLook, n: number): string => new Intl.NumberFormat(L.lang, { style: "unit", unit: n < 1_000_000 ? "kilobyte" : "megabyte", unitDisplay: "short", maximumFractionDigits: 1 }).format(n < 1_000_000 ? Math.max(1, Math.round(n / 1000)) : n / 1_000_000);
+/** The files of a ticket. A held one waits for a lead who did not send it. */
+function ohvFiles(L: OhvLook, st: OhvState, t: OhTicket, mine: boolean): string {
+  const { t: w, esc } = L, all = t.messages.filter((m) => m.file), lead = st.D.may(st.me, "review");
+  const row = (m: OhMessage): string => { const f = m.file!, may = ohvMayOpen(st, m), decide = f.state === "held" && lead && m.who !== st.me, says = ohvFileSays[f.state], who = m.from === "customer" ? t.name : ohvName(st.D, m.who);
+    return `<li class="sup-row sup-k">${m.who === st.me && f.state === "checking" ? uploadHtml(f.name, st.online ? 100 : 0, st.online ? "sent" : "queued", w) : `<span class="sup-title" dir="auto">${may || decide ? esc(f.name) : esc(who)}</span>`}<span>${may || decide ? `<bdi>${esc(who)}</bdi> · ` : ""}${esc(ohvSize(L, f.size))}</span>${says ? `<span>${esc(w(says))}</span>` : ""}<div class="sup-btns">${(may && ohSeen(f)) || decide ? ohvBtn(L, `ohv:openfile:${f.id}`, "ohv_open") : ""}${decide ? `${ohvBtn(L, `ohv:letfile:${f.id}`, "ohv_f_let")}${ohvBtn(L, `ohv:refusefile:${f.id}`, "ohv_refuse")}` : ""}</div></li>`; };
+  return !mine && !all.length ? "" : `<section class="sup-card"><h2>${esc(w("ohv_f_files"))}${all.length ? ` ${esc(L.num(all.length))}` : ""}</h2>${all.length ? `<ul class="sup-list" data-order="fixed" data-why="time_size">${all.map(row).join("")}</ul>` : ""}${mine ? `<div class="sup-btns">${ohvBtn(L, "ohv:pickfile", "ohv_f_add")}</div><input type="file" id="ohvFile" class="ohv-file" data-in="ohv:file" tabindex="-1" aria-hidden="true">` : ""}</section>`;
+}
 /** The conversation, with each arrival as a line: a helper of the business by display name, never LynkSupport. */
 function ohvTalk(L: OhvLook, st: OhvState, t: OhTicket): ChatMsg[] {
   const out: ChatMsg[] = []; let who = "";
   t.messages.forEach((m, i) => {
     if (m.from === "note") return;
     if (m.from === "helper" && m.who !== who) { who = m.who; out.push({ id: `${t.id}-j${i}`, author: "system", out: false, text: "", at: m.at, state: "accepted", line: { kind: "business_joined", values: { name: ohvName(st.D, m.who) } } }); }
-    out.push({ id: `${t.id}-${i}`, author: m.from === "customer" ? "customer" : m.from === "assistant" ? "assistant" : "business", out: m.who === st.me, text: m.text, at: m.at, state: "accepted", times: { written: m.at }, ...(m.from === "helper" ? { from: { name: ohvName(st.D, m.who), business: L.business } } : {}) });
+    out.push({ id: `${t.id}-${i}`, author: m.from === "customer" ? "customer" : m.from === "assistant" ? "assistant" : "business", out: m.who === st.me, text: m.file ? (ohvMayOpen(st, m) ? m.file.name : L.t(ohvFileSays[m.file.state] ?? "ohv_f_waits")) : m.text, at: m.at, state: "accepted", times: { written: m.at }, ...(m.from === "helper" ? { from: { name: ohvName(st.D, m.who), business: L.business } } : {}) });
   });
   return out;
 }
@@ -69,7 +84,7 @@ function ohvTicket(L: OhvLook, st: OhvState, t: OhTicket): string {
     : all.length ? `<section class="sup-card"><h2>${esc(w("sud_linkeds"))} ${esc(L.num(all.length))}</h2><ul class="sup-list" data-order="fixed" data-why="time_size">${all.map((x) => row(x, "")).join("")}</ul>${openAll.length > 1 && (mine || D.may(st.me, "review")) ? `${ohvBox(L, "ohvAll", "all", "ohv_all", st.all, w("sud_hint_answer"), true)}${st.sure ? noticeHtml(w, { level: "warning", text: w("ohv_all_ask", { n: L.num(openAll.length) }), fix: { label: w("ohv_send_answer"), act: "ohv:all:yes" } }) : ""}<div class="sup-btns">${st.sure ? ohvBtn(L, "ohv:notall", "sul_stay") : ohvBtn(L, "ohv:all", "ohv_all", "sup-primary")}</div>` : ""}</section>` : "";
   const read = D.toReview(st.me).includes(t) ? `<section class="sup-card"><h2>${esc(w("sud_review"))}</h2>${ohvBox(L, "ohvRead", "readwhy", "sud_review_why", st.learn, w("sud_review_hint"), true)}<div class="sup-btns">${ohvBtn(L, "ohv:review:good", "sud_good")}${ohvBtn(L, "ohv:review:better", "sud_better")}</div></section>` : t.review && (t.helper === st.me || D.may(st.me, "review")) ? `<section class="sup-card"><h2>${esc(w(t.review.good ? "sud_good" : "sud_better"))}</h2><p dir="auto"><strong>${esc(ohvName(D, t.review.by))}</strong> ${esc(t.review.text)}</p></section>` : "", brand = st.brands.length > 1 ? st.brands.find((b) => b.id === t.brand)?.name ?? "" : "";
   return `<div class="sup-btns">${ohvBtn(L, "ohv:back", "back")}</div><section class="sup-card"><h2 dir="auto">${esc(t.name)}${kind ? ` · ${esc(kind)}` : ""}</h2><p class="sup-ref" data-names="off">${esc(t.ref)}</p><p class="ohv-marks">${ohvMark(L, D, t, st.now)}</p><p dir="auto">${esc(team)}${t.helper ? ` · ${esc(ohvName(D, t.helper))}` : ""}${brand ? ` · ${esc(brand)}` : ""}</p>${t.stars !== null ? `<p>${esc(w("ohv_rated", { n: L.num(t.stars) }))}</p>` : ""}</section>
-    <section class="sup-card ohv-talk${mine ? "" : " ohv-read"}">${threadHtml(L.reg, L.chat, { id: t.id, kind: "customer_business", title: t.name, side: "internal", msgs: ohvTalk(L, st, t), online: st.online, teamView: true, draft: st.draft, draftHint: w("sud_hint_answer"), warning: st.warn, readerShowsSeen: true, act: "ch", ...(st.details ? { details: st.details } : {}) })}${mine ? "" : `<p>${esc(w(t.step === "waiting" ? "sud_waiting" : ohvOpen(t) ? "sup_s_with" : "sup_s_resolved"))}</p>`}</section>${tools}${ties}${asks}${read}
+    <section class="sup-card ohv-talk${mine ? "" : " ohv-read"}">${threadHtml(L.reg, L.chat, { id: t.id, kind: "customer_business", title: t.name, side: "internal", msgs: ohvTalk(L, st, t), online: st.online, teamView: true, draft: st.draft, draftHint: w("sud_hint_answer"), warning: st.warn, readerShowsSeen: true, act: "ch", ...(st.details ? { details: st.details } : {}) })}${mine ? "" : `<p>${esc(w(t.step === "waiting" ? "sud_waiting" : ohvOpen(t) ? "sup_s_with" : "sup_s_resolved"))}</p>`}</section>${ohvFiles(L, st, t, mine)}${tools}${ties}${asks}${read}
     <section class="sup-card"><h2>${esc(w("sud_note"))}</h2>${notes.map((m) => `<p dir="auto"><strong>${esc(ohvName(D, m.who))}</strong> ${esc(m.text)}</p>`).join("")}${ohvBox(L, "ohvNote", "note", "sud_note_only", st.note, w("sud_note_hint"))}<div class="sup-btns">${ohvBtn(L, "ohv:note", "sud_add_note")}</div></section>`;
 }
 
@@ -175,6 +190,9 @@ export function ownDeskAct(L: OhvLook, st: OhvState, act: string): boolean {
   if (what === "solve") { const r = D.solve(st.me, st.open, st.now); if (!r.ok) return say(r); st.open = ""; return say(r, undefined, "sud_ok_solved"); }
   if (what === "pass" || what === "ask") { const r = what === "pass" ? D.pass(st.me, st.open, st.to, st.why, st.now) : D.ask(st.me, st.open, st.to, st.why, st.now); if (r.ok) { st.tool = ""; st.why = ""; if (what === "pass") { D.assign(st.now); st.open = ""; } } return say(r, r.why === "empty" ? { label: "sud_side_text", focus: "ohvWhy" } : undefined, what === "pass" ? "sul_moves" : "sud_side_ok"); }
   if (what === "note") { const r = D.note(st.me, st.open, st.note, st.now); if (r.ok) { st.note = ""; st.read = T?.messages.length ?? 0; } return say(r, { label: "sud_note", focus: "ohvNote" }, "sud_ok_note"); }
+  if (what === "pickfile") { document.getElementById("ohvFile")?.click(); return false; }
+  if (what === "openfile") { const b = st.files.get(a), f = T?.messages.find((m) => m.file?.id === a)?.file; if (b && f) ohvKeep(f.name, b); return false; }
+  if (what === "letfile" || what === "refusefile") return say(D.checked(st.open, a, what === "letfile" ? "warned" : "refused", st.now));
   if (what === "add") { st.adding = true; st.edit = ""; st.gone = ""; st.f = {}; st.days = [1, 2, 3, 4, 5, 6]; st.sel = D.teams.length === 1 ? [D.teams[0]!.id] : []; return true; }
   if (what === "member") { st.sel = st.sel.includes(a) ? st.sel.filter((x) => x !== a) : [...st.sel, a]; return true; }
   if (what === "cancel") { st.adding = false; st.edit = ""; st.gone = ""; return true; }
@@ -233,4 +251,13 @@ export function ownDeskInput(L: OhvLook, st: OhvState, box: string, value: strin
 export function ownDeskSay(L: OhvLook, st: OhvState, text: string): boolean {
   const r = st.D.say(st.me, st.open, text, st.now, st.read); if (r.ok) { st.draft = ""; st.warn = []; st.read = st.D.find(st.open)!.messages.length; st.msg = null; } else st.msg = ohvSaid(L.t, r, { label: "ch_write", focus: "chIn" }); return r.ok;
 }
-function ohvFile(name: string, text: string): void { const u = URL.createObjectURL(new Blob([text], { type: "application/json" })), a = document.createElement("a"); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
+/** A file the helper chose: judged here by its bytes first, so what can never go says why at once. It is checked again in the cloud, which alone
+ *  shows it to the customer; `true`: it is on its way under this number. */
+export function ownDeskFile(L: OhvLook, st: OhvState, id: string, file: { name: string; size: number; head: Uint8Array; blob: Blob }): boolean {
+  const R = ATTACHMENTS as unknown as AttachmentRegister, max = attachLimitMb(R, "staff", st.D.tier), r = judgeFile(R, file.name, file.head, file.size, max), pick = { label: L.t("ohv_f_add"), act: "ohv:pickfile" };
+  if (r.result === "refused") { st.msg = { level: "error", text: r.why === "too_big" ? L.t("ohv_f_big", { n: L.num(max) }) : L.t(r.why === "empty" ? "ohv_f_empty" : "ohv_f_program"), fix: pick }; return false; }
+  const x = st.D.attach(st.me, st.open, { id, name: file.name, size: file.size }, st.now); if (!x.ok) { st.msg = ohvSaid(L.t, x, { label: "ohv_f_add", focus: "ohvFile" }); return false; }
+  st.files.set(id, file.blob); st.read = st.D.find(st.open)!.messages.length; st.msg = null; return true;
+}
+function ohvFile(name: string, text: string): void { ohvKeep(name, new Blob([text], { type: "application/json" })); }
+function ohvKeep(name: string, b: Blob): void { const u = URL.createObjectURL(b), a = document.createElement("a"); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }

@@ -26,7 +26,7 @@ class OwnHelpDesks:
     def __init__(s, p, code_words=()):
         s.p, s.db, s.words, s.signed, s.desks, s.last = p, p.c.store.db, tuple(code_words), (), {}, {}
         s.db.execute("create table if not exists own_help(business text primary key, ref text)")
-        s.db.execute("create table if not exists own_help_tickets(business text, ticket text, n int, ref text, primary key(business, ticket))"); s.db.commit()
+        s.db.execute("create table if not exists own_help_tickets(business text, ticket text, n int, ref text, primary key(business, ticket))"); s.db.execute("create table if not exists own_help_refs(ref text primary key, business text)"); s.db.commit()
 
     # ---- kept
     def _clean(s, text): return mask(text, s.words)["text"]
@@ -61,7 +61,7 @@ class OwnHelpDesks:
         d = s.desks[business]; before = s.last.get(business, set()); put = lambda subject, x: (s.p.vault.delete_subject(subject), s.p.vault.put(subject, "note", json.dumps(x, ensure_ascii=False)))[1]
         s.db.execute("insert or replace into own_help values(?,?)", (business, put(f"own_help:{business}", d.set_up())))
         for n, t in enumerate(d.tickets):
-            if every or d._is_open(t) or t["id"] in before or t["ref"] == ticket: s.db.execute("insert or replace into own_help_tickets values(?,?,?,?)", (business, t["id"], n, put(f"own_help:{business}:{t['id']}", t)))
+            if every or d._is_open(t) or t["id"] in before or t["ref"] == ticket: s.db.execute("insert or ignore into own_help_refs values(?,?)", (t["ref"], business)); s.db.execute("insert or replace into own_help_tickets values(?,?,?,?)", (business, t["id"], n, put(f"own_help:{business}:{t['id']}", t)))
         s.db.commit(); s.last[business] = {t["id"] for t in d.tickets if d._is_open(t)}
         s.p.c.store.append(STREAM, "server", "own_help.step", {"business": business, "what": what, "ticket": ticket, "at": time.time() if now is None else now})
 
@@ -108,6 +108,26 @@ class OwnHelpDesks:
         if x is None: raise PermissionError("only an owner takes the desk's data")
         s._keep(business, "data_taken", "", now); return x
 
+    # ---- files on a ticket, sent and checked by the one attachment engine (services/attachments.py); the conversation is the ticket's number
+    def of_ticket(s, ref):
+        """(business, ticket) of a ticket's public number, or None."""
+        r = s.db.execute("select business from own_help_refs where ref=?", (ref,)).fetchone()
+        return (r[0], next(t for t in s.of(r[0]).tickets if t["ref"] == ref)) if r else None
+    def reads(s, business, person, ref): d = s.of(business); return d.sees(person, s.of_ticket(ref)[1]["id"]) is not None
+    def leads(s, business, person): return s.of(business).may(person, "review")
+    def send_file(s, business, who, ticket, file, name, size, sha256, now=None):
+        """The customer or the ticket's helper sends a file: it joins the ticket at once and is seen by the other side after its check."""
+        d, at = s._desk(business), minute(time.time() if now is None else now); t = d.find(ticket)
+        if not t: return no("not_found")
+        r = d.attach(who, ticket, {"id": file, "name": str(name), "size": size}, at)
+        if not r["ok"]: return r
+        s._keep(business, "file_sent", t["ref"], now); return {**r, **s.p.attachments.start(t["ref"], {"id": who, "side": "person" if t["customer"] == who else "staff"}, file, name, size, sha256)}
+    def file_checked(s, ref, file, state, now=None):
+        """Said only by the check, or by a lead's decision on a held file. A question to the sender leaves it waiting."""
+        t = s.of_ticket(ref)
+        if not t or state not in ("safe", "warned", "held", "refused"): return
+        if s.of(t[0]).checked(t[1]["id"], file, state, minute(time.time() if now is None else now))["ok"]: s._keep(t[0], f"file_{state}", ref, now)
+
     # ---- its customers
     def ask(s, business, customer, name, text, lang, how="chat", brand=None, kind=None, origin=None, now=None):
         """A customer asks, with the time they will be answered by. A way in that the plan or a provider does not have yet says so."""
@@ -132,7 +152,7 @@ class OwnHelpDesks:
         d = s._desk(business); open_ = d._is_open(t); sec = lambda m: None if m is None else m * 60
         out = {"id": t["ref"], "state": t["step"], "kind": (d._in(d.kinds, t["kind"]) or {"name": None})["name"], "team": d._team(t["team"])["name"], "channel": t["way"], "lang": t["lang"], "customer": t["customer"] if t["way"] == "api" else None, "urgent": t["urgent"], "with_person": open_ and t["helper"] is not None,
                "asked_at": sec(t["asked"]), "promised_at": sec(t["promise"]), "answered_at": sec(t["answered"]), "solved_at": sec(t["solved"]), "in_time": None if t["answered"] is None else t["answered"] <= t["promise"], "passed": t["passed"], "stars": t["stars"], "messages": None}
-        if words: out["messages"] = [{"by": {"customer": "customer", "helper": "business"}.get(m["from"], "assistant"), "text": cleared(m["text"]), "at": m["at"] * 60} for m in t["messages"] if m["from"] != "note"]
+        if words: out["messages"] = [{"by": {"customer": "customer", "helper": "business"}.get(m["from"], "assistant"), "text": cleared(m["text"]), "at": m["at"] * 60} for m in t["messages"] if m["from"] != "note" and "file" not in m]
         return out
     def by_number(s, business, ref):
         t = next((t for t in s._desk(business).tickets if t["ref"] == ref), None)
@@ -172,6 +192,8 @@ class OwnHelpDesks:
             d = s.of(business); had = [t for t in d.tickets if t["customer"] == customer]
             for t in had:
                 gone = f"forgotten:{t['id']}"; t.update(customer=gone, name="", text="", said="")
+                for m in t["messages"]:
+                    if m.pop("file", None): s.p.attachments.drop(m["origin"].partition(":")[2])
                 for i, m in enumerate(t["messages"]): d.seen.discard(m["origin"]); m.update(who=gone if m["from"] == "customer" else m["who"], text="", origin=f"{gone}:{i}")
                 for a in t["asks"]: a["text"], a["answer"] = "", a["answer"] and "-"
                 for x in t["steps"]: x["by"] = gone if x["by"] == customer else x["by"]; x.pop("why", None)

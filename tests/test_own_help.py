@@ -72,6 +72,24 @@ class OwnHelpTest(unittest.TestCase):
             rnd.choice([lambda: self.ask(f"c{i}", rnd.choice(["refund", "late"]), at), lambda: self.k.say("kivu", x.get("helper") or "ama", t, "Hello", 99, now=at), lambda: self.k.do("kivu", x.get("helper") or "ama", "solve", t, now=at), lambda: self.k.write("kivu", x.get("customer", ""), t, "still", now=at),
                         lambda: self.k.rate("kivu", x.get("customer", ""), t, 1, now=at), lambda: self.k.review("kivu", "ama", t, True, now=at), lambda: self.k.tick("kivu", at + 15 * 86400) if i == 150 else None, lambda: self.k.do("kivu", "ama", "remove_kind", kind, now=at) if i > 120 else None])()
             want = V.print_of({**d.state(), "seen": []}); self.k.desks.pop("kivu"); got = V.print_of({**self.k.of("kivu").state(), "seen": []}); self.assertEqual(got, want, i); self.k.desks["kivu"] = d
+    def test_a_file_is_seen_only_after_its_check_and_only_by_the_people_of_the_ticket(self):
+        import hashlib
+        A = self.p.attachments; pdf, exe = b"%PDF-1.7 a bill", b"MZ\x90\x00 a program"; sha = lambda b: hashlib.sha256(b).hexdigest(); self.k.tier = lambda b: "plus"; self.do("ama", "add_person", {"id": "ben", "name": "Ben", "role": "helper", "teams": ["t1"], "langs": ["en"]})
+        t = self.ask()["id"]; ref = self.k.of("kivu").find(t)["ref"]; F = lambda i: next(m["file"] for m in self.k.of("kivu").find(t)["messages"] if m.get("file", {}).get("id") == i)
+        r = self.k.send_file("kivu", "ama", t, "f1", "bill.pdf", len(pdf), sha(pdf), MON + 60); self.assertEqual((r["ok"], r["state"], F("f1")["state"]), (True, "uploading", "checking")); self.assertEqual(len(self.k.seen_by_customer("kivu", "jean")[0]["messages"]), 1); self.assertIsNone(self.k.of("kivu").find(t)["answered"])
+        A.piece("f1", {"id": "ama"}, 0, pdf); self.assertEqual(F("f1")["state"], "safe"); self.assertEqual(self.k.seen_by_customer("kivu", "jean")[0]["messages"][1]["file"]["name"], "bill.pdf"); self.assertIsNotNone(self.k.of("kivu").find(t)["answered"])
+        self.assertEqual(A.open("f1", {"id": "jean", "side": "person"})["data"], pdf); self.assertEqual(A.open("f1", {"id": "ben", "side": "staff"})["data"], pdf)
+        for who in ({"id": "kofi", "side": "person"}, {"id": "stranger", "side": "staff", "role": "owner", "business": "kivu"}):
+            with self.assertRaises(PermissionError): A.open("f1", who)
+        # a program that calls itself a picture is refused by its bytes; a file whose bytes say another kind is held, and only a lead who did not send it decides
+        self.k.send_file("kivu", "jean", t, "f2", "photo.jpg", len(exe), sha(exe), MON + 120); A.piece("f2", {"id": "jean"}, 0, exe); self.assertEqual(F("f2")["state"], "refused")
+        self.k.send_file("kivu", "jean", t, "f3", "photo.jpg", len(pdf), sha(pdf), MON + 180); A.piece("f3", {"id": "jean"}, 0, pdf); self.assertEqual(F("f3")["state"], "held")
+        for who in ("ben", "jean"):
+            with self.assertRaises(PermissionError): A.decide("f3", {"id": who, "side": "staff"}, True)
+        A.decide("f3", {"id": "ama", "side": "staff"}, True); self.assertEqual(F("f3")["state"], "warned"); self.k.desks.clear(); self.assertEqual(F("f3")["state"], "warned")
+        for w in ("bill", "photo", "jean"): self.assertNotIn(w, self.log())
+        self.k.forget("jean"); self.assertNotIn("photo", json.dumps(self.k.of("kivu").state()))
+        with self.assertRaises(PermissionError): A.open("f3", {"id": "ama", "side": "staff"})
     def test_all_the_business_s_data_in_one_file(self):
         self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets"])); json.dumps(x)
 
