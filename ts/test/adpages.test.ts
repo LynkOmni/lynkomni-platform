@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { adMediaHtml } from "../src/admediaview.js";
 import { adpCents, sampleAdverts } from "../src/adpagesview.js";
 import { AdStudio } from "../src/adstudio.js";
+import { toCsv } from "../src/outputs.js";
 import type { AdpHost, AdpLook } from "../src/adpagesview.js";
 
 const AT = 29_900_000, T = (k: string, v?: Record<string, string | number>): string => (v && Object.keys(v).length ? `${k}(${Object.values(v).join(",")})` : k), E = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -99,4 +100,21 @@ test("many campaigns: found by name, shown by state, paused, shown again and sto
   p.input("adp:o_find", "bre"); assert.deepEqual(o.shown().map((c) => c.id), ["out0"]); act("adp:o_tick:out0"); act("adp:o_tick:out1"); act("adp:o_many:pause"); assert.deepEqual(o.camps.map((c) => c.why), [["paused"], ["sold_out"]]);   // only what is on the screen
   assert.equal(o.camps[0]!.reach.p["meta"]!.has, 8450); p.input("adp:o_find", ""); act("adp:o_tick:out0"); act("adp:o_tick:out1"); act("adp:o_many:go"); assert.deepEqual(o.camps.map((c) => c.why), [[], ["sold_out"]]); assert.equal(o.camps[0]!.reach.p["meta"]!.has, 13_000);
   act("adp:o_tick:out0"); act("adp:o_tick:out1"); act("adp:o_many:stop"); assert.ok(o.camps.every((c) => c.reach.stopping)); act("adp:o_show:on"); assert.match(p.html(L), /adp_no_match/);
+});
+test("money paid ahead: what is left, more of it, and back when nothing runs", () => {
+  const { p, act } = make(); const left = 5_000 - Math.floor(Object.values(p.counts["ad1"]!.days).reduce((n, d) => n + d[0], 0) * 12); assert.match(p.html(L), new RegExp(`adp_m_left\\(\\$${(left / 100).toFixed(2)}\\)`)); assert.doesNotMatch(p.html(L), /money_back/);
+  p.input("adp:pay", "4.99"); act("adp:money_add"); assert.equal(p.msg?.text, "adp_e_least($5.00)"); p.input("adp:pay", "5"); act("adp:money_add"); assert.equal(p.purse.added, 5_500); act("adp:open:ad1"); act("adp:end"); act("adp:back");
+  assert.match(p.html(L), /money_back/); act("adp:money_back"); assert.match(p.html(L), /adp_m_left\(\$0\.00\)/); assert.equal(Object.values(p.purse.backs)[0]![0], left + 500);
+});
+test("a draft stays on the device with its groups, goes on without its photo, and is gone once sent", () => {
+  const { p, act, net } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_new"); p.input("adp:o_name", "Bread"); p.input("adp:o_text", "Fresh bread, card 4111 1111 1111 1111"); act("adp:o_group:new"); p.input("adp:o_near", "Huye"); p.input("adp:o_km", "9");
+  p.desk.act("stu_kind", "photo"); p.desk.m.files = [{ type: "jpeg", w: 1600, h: 1600, bytes: 9, alt: "Bread", crop: {}, src: "data:," }]; net.on = false; act("adp:o_send"); assert.equal(p.outside!.msg!.how, "adp_o_kept"); act("adp:o_keep"); net.on = true;
+  assert.equal(o.drafts().length, 1); assert.doesNotMatch(JSON.stringify(o.drafts()), /4111|data:/); assert.match(p.html(L), /adp_d_go/);
+  act("adp:o_new"); assert.equal(o.name, ""); act("adp:o_back"); act(`adp:o_go:${o.drafts()[0]!.id}`); assert.deepEqual([o.name, o.groups.length, o.groups[1]!.near, o.msg!.text], ["Bread", 2, "Huye", "adp_d_photo"]);
+  act("adp:o_send"); assert.deepEqual(o.wrong, []); assert.equal(o.drafts().length, 0);
+});
+test("one result page: platforms, campaigns and days add up to the same, and the files carry the same figures", () => {
+  const { p, act } = make(); act("adp:tab:out"); act("adp:o_page:results"); act("adp:o_span:14"); const h = p.html(L), d = (p.outside as any).doc; assert.match(h, /\$197\.90/);          // 84.50 + 51.20 + 49.80 + 12.40, all of it in 14 days
+  const sum = (n: number, col: number): number => d.sections[n].table.rows.reduce((s: number, r: any) => s + (typeof r[col] === "string" ? Number(r[col].replace(/\D/g, "")) : r[col].minor), 0);
+  assert.deepEqual([sum(0, 1), sum(2, 1), sum(3, 1)], [19_790, 19_790, 19_790]); assert.deepEqual([sum(0, 2), sum(2, 2), sum(3, 2)], [115, 115, 115]); assert.equal(d.sections[3].table.rows.length, 14); assert.match(toCsv(d), /adp_r_by_day/);
 });

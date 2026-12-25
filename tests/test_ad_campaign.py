@@ -96,6 +96,13 @@ class World(unittest.TestCase):
         with self.assertRaises(PermissionError): self.x.pause("kai", [a])
         self.assertEqual(self.x.camps[a]["why"], ["sold_out"])
 
+    def test_one_result_page(self):
+        i, *_ = self.inside(); g = self.w["google"]
+        for day, (spend, res) in enumerate(((1_000, 4), (2_000, 6), (500, 0), (900, 3)), 100): g.spend(spend, res); self.x.day(i, day)
+        r = self.x.results("una", 102, 103); self.assertEqual(r["platform"], [["google", 1_400, 3, 467]]); self.assertEqual(r["day"], [[102, 500, 0, None], [103, 900, 3, 300]])       # 1,400 / 3 = 466.67
+        self.assertEqual((r["total"], r["before"]), ([1_400, 3, 467], [3_000, 10, 300])); self.x.order("acme", "o1", f"{i}.google"); self.assertEqual(self.x.results("una", 102, 103)["orders"]["google"], [1, 13])
+        self.s.team("kai", "zeta"); self.assertEqual(self.x.results("kai", 1, 999)["platform"], [])
+
     def test_stopping_ends_it_everywhere(self):
         i, *_ = self.inside(); self.approve(); ad = next(iter(self.s.camp))
         self.assertEqual(self.x.stop("una", i), []); self.assertTrue(self.x.camps[i]["over"]); self.assertEqual(self.s.desk.ads[ad]["state"], "ended"); self.assertFalse(self.s.serves(self.s.camp[ad], T0))

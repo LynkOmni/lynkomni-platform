@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { adFormatFind, adFormatMisses, adFormatStatus, adSpread } from "../src/adformats.js";
 import { adCampaignProblems, adOnNow, adShares, adSpot } from "../src/adcampaign.js";
+import { adResultTable, adResultTotal } from "../src/adresults.js";
 import { AdReach, adAbroad, adSplit, adTruth } from "../src/adreach.js";
 const load = (n: string): any => JSON.parse(readFileSync(new URL(`../../../contract/vectors/${n}.v1.json`, import.meta.url), "utf8"));
 
@@ -32,4 +33,8 @@ test("campaigns, groups and LynkAds Spot agree with the Python reference", () =>
   for (const [c, day, out] of v.problems) assert.deepEqual(adCampaignProblems(c, day), out);
   for (const [t, g, out] of v.shares) assert.deepEqual(adShares(t, g), out);
   for (const [a, out] of v.spot) assert.deepEqual((adSpot as any)(...a), out, JSON.stringify(a));
+});
+
+test("one result page agrees with the Python reference", () => {
+  for (const c of load("ad-results")) { for (const by of ["platform", "campaign", "day"] as const) assert.deepEqual(adResultTable(c.camps, by, c.a, c.b), c[by], by); assert.deepEqual(adResultTotal(c.camps, c.a, c.b), c.total); }
 });

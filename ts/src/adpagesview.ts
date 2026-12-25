@@ -5,6 +5,7 @@ import { AdSalesDesk, adFloor, adProblems, adSpent, sponsorCents } from "./adsal
 import type { AdCountry, AdHow, AdPlan, SoldAd } from "./adsales.js";
 import { AD_SALES } from "./adsales.generated.js";
 import { AdOut } from "./adoutview.js";
+import { AD_PAY_LEAST, AdPurse, adGross } from "./adprepaid.js";
 import { adMediaHtml } from "./admediaview.js";
 import type { AdGood } from "./admediaview.js";
 import { AdStudio } from "./adstudio.js";
@@ -37,6 +38,7 @@ const adpText = (cents: number): string => (cents / 100).toFixed(2);
 
 export class AdPages {
   open = ""; edit: "" | "budget" | "words" = ""; form: AdpForm | null = null; msg: Notice | null = null; wrong: [string, string][] = []; tab: "in" | "out" = "in"; studio = new AdStudio("listings", () => this.h.products?.() ?? []); outside: AdOut | null = null;
+  purse = new AdPurse(); pay = "20.00"; private paying = 0;
   budget = { day: "", total: "" }; words = ""; private n = 100;
   constructor(public D: AdSalesDesk, public counts: Record<string, AdpCount>, private h: AdpHost) {}
 
@@ -80,10 +82,17 @@ export class AdPages {
     if (o && this.tab === "out") return `<div class="sv adp">${tabs}${o.html(L)}</div>`;
     return `<div class="sv adp">${tabs}${this.note(L)}${this.form ? this.formHtml(L, this.form) : a ? this.one(L, a) : this.list(L)}</div>`;
   }
+  private used(): Record<string, number> { return Object.fromEntries(this.mine().filter((a) => this.counts[a.id]).map((a) => [a.id, adGross(this.cents(a), a.managed)])); }
+  /** What was paid ahead and is left. Adverts in LynkOmni show only while it lasts; what nobody uses goes back when the person asks. */
+  private money(L: AdpLook): string {
+    const { t, esc } = L, left = Math.max(0, this.purse.left(this.used())), wait = Object.values(this.purse.asked).filter((x) => x[1] === "asked").reduce((s, x) => s + x[0], 0), live = this.mine().some((a) => a.state === "approved"), idle = left > 0 && !this.mine().some((a) => ["approved", "paused", "checking"].includes(a.state));
+    return `<h2>${esc(t("adp_m_left", { n: L.money(left) }))}</h2><p class="sv-note">${esc(t("adp_m_rule"))}</p>${wait ? `<p class="sv-note">${esc(t("adp_m_wait", { n: L.money(wait) }))}</p>` : ""}${!left && live ? noticeHtml(t, { level: "warning", text: t("adp_m_empty"), fix: { label: t("adp_m_add"), focus: "adpPay" } }) : ""}
+      <label class="sv-field" for="adpPay"><span>${esc(t("adp_m_amount"))} ($)</span><input class="text" id="adpPay" data-in="adp:pay" inputmode="decimal" placeholder="20.00" value="${esc(this.pay)}" autocomplete="off"></label><p class="sv-btns">${this.btn(L, "money_add", "adp_m_add")}${idle ? `<button type="button" class="${L.btn.secondary}" data-act="adp:money_back">${esc(t("adp_m_back", { n: L.money(left) }))}</button>` : ""}</p>`;
+  }
   private list(L: AdpLook): string {
     const { t, esc } = L, rows = this.mine(), docs = this.D.docs.filter((d) => d.org === this.h.org), held = this.D.held(this.h.org, this.h.at());
     return `${held ? noticeHtml(t, { level: "warning", text: t("adp_held") }) : ""}${this.h.sample ? `<p class="sv-note sv-sample">${esc(t("adp_sample"))}</p>` : ""}<p class="sv-note">${esc(t("adp_intro"))}</p><p class="sv-btns">${this.btn(L, "new", "adp_new", true)}</p>
-      ${rows.length ? `<ul class="sv-rows">${rows.map((a) => `<li><span class="sv-main"><span class="sv-nm" dir="auto" data-names="off">${esc(a.name)}</span><span class="sv-sub">${esc(t(ADP_STATE[a.state]!))} · ${esc(L.money(this.cents(a)))} / ${esc(L.money(a.total))}</span></span><button type="button" class="${L.btn.secondary}" data-act="adp:open:${esc(a.id)}" aria-label="${esc(`${t("adp_open")}: ${a.name}`)}">${esc(t("adp_open"))}</button></li>`).join("")}</ul>` : `<p class="sv-note">${esc(t("adp_none"))}</p>`}
+      ${rows.length ? `<ul class="sv-rows">${rows.map((a) => `<li><span class="sv-main"><span class="sv-nm" dir="auto" data-names="off">${esc(a.name)}</span><span class="sv-sub">${esc(t(ADP_STATE[a.state]!))} · ${esc(L.money(this.cents(a)))} / ${esc(L.money(a.total))}</span></span><button type="button" class="${L.btn.secondary}" data-act="adp:open:${esc(a.id)}" aria-label="${esc(`${t("adp_open")}: ${a.name}`)}">${esc(t("adp_open"))}</button></li>`).join("")}</ul>` : `<p class="sv-note">${esc(t("adp_none"))}</p>`}${this.money(L)}
       ${docs.length ? `<h2>${esc(t("adp_bills"))}</h2><p class="sv-note">${esc(t("adp_bill_rule"))}</p><ul class="sv-rows">${[...docs].reverse().map((d) => `<li><span class="sv-main"><span class="sv-nm">${esc(L.money(d.total))}</span><span class="sv-sub">${esc(d.kind === "credit" ? t("adp_b_credit") : d.paid !== null ? t("adp_b_paid") : this.h.at() >= d.due! ? t("adp_b_late") : t("adp_b_due", { when: L.day(Math.floor(d.due! / 1440)) }))}</span></span></li>`).join("")}</ul>` : ""}`;
   }
   private one(L: AdpLook, a: SoldAd): string {
@@ -123,7 +132,7 @@ export class AdPages {
     const [a, w = ""] = k.split(":"); if (a !== "adp") return "";
     if (w.startsWith("stu_")) return (this.tab === "out" && this.outside ? this.outside.studio : this.studio).input(w, v);
     if (w.startsWith("o_") && this.outside) return this.outside.input(w, v);
-    if (w === "b_day") this.budget.day = v; else if (w === "b_total") this.budget.total = v; else if (w === "new_words") this.words = v;
+    if (w === "pay") this.pay = v; else if (w === "b_day") this.budget.day = v; else if (w === "b_total") this.budget.total = v; else if (w === "new_words") this.words = v;
     else { const f = this.form; if (!f) return "typed";
       if (w === "stream" && ADP_STREAMS[v]) { f.stream = v; f.how = ADP_STREAMS[v]!.how[0]!; f.price = adpText(this.low(f)); this.studio.place(v); return "redraw"; }
       if (w === "how" && ADP_STREAMS[f.stream]!.how.includes(v as AdHow)) { f.how = v as AdHow; f.price = adpText(this.low(f)); return "redraw"; }
@@ -156,6 +165,12 @@ export class AdPages {
     if (w === "budget" && a) { this.edit = this.edit === "budget" ? "" : "budget"; this.budget = { day: adpText(a.day), total: adpText(a.total) }; return true; }
     if (w === "words" && a) { this.edit = this.edit === "words" ? "" : "words"; this.words = Object.values(a.words)[0] ?? ""; return true; }
     if (!this.h.online() && w !== "keep") { this.msg = { level: "error", text: t("offline"), how: t("fd_go_online") }; return true; }
+    if (w === "money_add") {
+      const c = adpCents(this.pay); if (c < AD_PAY_LEAST) return no(t("adp_e_least", { n: money(AD_PAY_LEAST) }), "adpPay", "adp_m_amount");
+      const key = `p${++this.paying}`; this.purse.ask(key, c); this.h.log("adsale.money_asked", { cents: c });
+      this.h.later(() => { this.purse.answer(key, true); this.msg = { level: "success", text: t("adp_m_ok") }; }); return true;            // a practice partner answers; in the cloud only the real one does
+    }
+    if (w === "money_back") { const key = `b${++this.paying}`, c = this.purse.free() - Object.values(this.used()).reduce((s, n) => s + n, 0); if (this.purse.back(key, c) === "") { this.msg = { level: "success", text: t("adp_m_asked") }; this.h.log("adsale.back_asked", { cents: c }); } return true; }
     if ((w === "send" || w === "keep") && this.form) {
       const f = this.form, p = this.plan(f, lang), id = f.id || `ad${++this.n}`;
       if (w === "keep") { if (!p.name.trim()) { this.wrong = [["name", "name"]]; return true; } }
@@ -184,6 +199,6 @@ export function sampleAdverts(h: AdpHost, lang: string, words: { bread: string; 
   const days: Record<string, readonly [number, number]> = {}; for (let n = 1; n <= 8; n++) days[String(day - n)] = [18 + ((n * 7) % 11), 0];
   const counts: Record<string, AdpCount> = { ad1: { seen: 4_210, clicks: Object.values(days).reduce((n, d) => n + d[0], 0), sales: null, days } };
   D.close_month(h.org, "sample", { ad1: Math.floor(adSpent(D.ads.get("ad1")!, days) / 2000) }, at - 3 * 1440);
-  const p = new AdPages(D, counts, h);
+  const p = new AdPages(D, counts, h); p.purse.ask("p0", 5_000); p.purse.answer("p0", true); for (const d of D.docs) D.paid(d.n, at - 2 * 1440);
   p.outside = AdOut.sample({ online: h.online, plan: "pro", practice: true, later: h.later, log: h.log, today: () => Math.floor(h.at() / 1440), home: h.home, ...(h.products ? { products: h.products } : {}), countries: () => Object.keys(h.countries()).filter((c) => h.countries()[c]!.on) }, adpCents, words.bread, words.beds); return p;
 }

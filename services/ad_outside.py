@@ -4,7 +4,7 @@ joined, and otherwise from the business's own shop through order(). The log hold
 import time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_formats as F, ad_reach as Q
+from core import ad_campaign as K, ad_formats as F, ad_reach as Q, ad_results as T
 from core.regions import enabled
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
 from services.control import COMPANY
@@ -77,7 +77,7 @@ class AdOutside:
         if groups: first = K.shares(total, [{**g, "formats": [f for f in g["formats"] if f in good]} for g in groups]); by = {k: by[k] for k in first}
         else: first = Q.split(total, {k: (weights or {}).get(k, 1) for k in by})
         i = uuid7()
-        self.camps[i] = {"org": org, "name": name, "brief": brief, "by": by, "link": link, "of": of, "reach": Q.Reach(total, first), "refs": {}, "keys": {}, "n": 0, "seen": {}, "over": False, "diff": {}, "stop_at": None, "inside": inside, "who": who, "why": [], "anyway": [], "watch": {}, "days": {}, "notes": []}
+        self.camps[i] = {"org": org, "name": name, "brief": brief, "by": by, "link": link, "of": of, "reach": Q.Reach(total, first), "refs": {}, "keys": {}, "n": 0, "seen": {}, "over": False, "diff": {}, "stop_at": None, "inside": inside, "who": who, "why": [], "anyway": [], "watch": {}, "days": {}, "by_day": {}, "notes": []}
         self._log("adreach.started", campaign=i, platforms=sorted(by), total=total)
         self.turn(i); return i, left
 
@@ -203,6 +203,7 @@ class AdOutside:
         self.look(i); c = self.camps[i]
         x = [sum(r["spent"] for r in c["reach"].p.values()), sum(v.get("results", 0) for v in c["seen"].values())]
         if not c["days"] or list(c["days"].values())[-1] != x or day is not None: c["days"][len(c["days"]) if day is None else day] = x
+        c["by_day"][int(time.time()) // 86400 if day is None else day] = {k: [x["spent"], c["seen"].get(k, {}).get("results", 0)] for k, x in c["reach"].p.items() if k in c["refs"]}
         m = c["reach"].move({k: v.get("results", 0) for k, v in c["seen"].items() if not v.get("late")})
         if m: self._log("adreach.moved", campaign=i, source=m[0], to=m[1], cents=m[2])
         self.turn(i); return m
@@ -247,6 +248,15 @@ class AdOutside:
         c = self.camps[i]; org = c["org"]
         rows = [{"id": o["id"], "by": o["code"].split(".", 1)[1] if o["code"].startswith(i + ".") else "", "state": o["state"]} for o in self.orders.get(org, {}).values()]
         return Q.truth(rows, {k: v.get("claimed", 0) for k, v in c["seen"].items()})
+
+    def results(self, who, a, b):
+        """Every campaign of this business from day a to day b, by platform, campaign and day, beside the same length of time before it, and what
+        LynkOmni's own books say about orders beside what each platform says."""
+        org = self._org(who); mine = {i: c for i, c in self.camps.items() if c["org"] == org}; runs = [{"id": i, "days": c["by_day"]} for i, c in mine.items()]
+        truth = {}
+        for i in mine:
+            for k, r in self.truth_of(i)["platforms"].items(): t = truth.setdefault(K.platform_of(k), [0, 0]); t[0] += r["counted"]; t[1] += r["claimed"]
+        return {**{by: T.table(runs, by, a, b) for by in ("platform", "campaign", "day")}, "total": T.total(runs, a, b), "before": T.total(runs, 2 * a - b - 1, a - 1), "orders": truth}
 
     def report(self, who, i):
         c = self._mine(who, i); r = c["reach"]

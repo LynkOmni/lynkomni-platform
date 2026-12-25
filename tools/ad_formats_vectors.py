@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Writes ts/src/adformats.generated.ts from catalog/ad-formats.v1.json, and the shared cases contract/vectors/ad-formats.v1.json
-(core/ad_formats.py), contract/vectors/ad-reach.v1.json (core/ad_reach.py) and contract/vectors/ad-campaign.v1.json (core/ad_campaign.py).   python3 tools/ad_formats_vectors.py [--check]"""
+(core/ad_formats.py), contract/vectors/ad-reach.v1.json (core/ad_reach.py), contract/vectors/ad-campaign.v1.json (core/ad_campaign.py) and contract/vectors/ad-results.v1.json (core/ad_results.py).   python3 tools/ad_formats_vectors.py [--check]"""
 import copy, json, os, random, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import ad_campaign as K, ad_formats as F, ad_reach as Q  # noqa: E402
+from core import ad_campaign as K, ad_results as T, ad_formats as F, ad_reach as Q  # noqa: E402
 
 PL = [p for p in F.PLATFORM if p != "lynkomni"]
 
@@ -82,12 +82,28 @@ def campaigns():
     return out
 
 
+def results():
+    r, out = random.Random(9), []
+    for _ in range(40):
+        camps = []
+        for c in range(r.randrange(1, 5)):
+            ks, days, now = r.sample(["meta", "meta.2", "google", "lynkomni", "x"], r.randrange(1, 5)), {}, {}
+            for d in range(100, 116):
+                if r.random() < 0.25: continue
+                for k in ks:
+                    if r.random() < 0.8: s, n = now.get(k, [0, 0]); now[k] = [s + r.randrange(900), n + r.randrange(8)]
+                days[d] = copy.deepcopy(now)
+            camps.append({"id": f"c{c}", "days": days})
+        a = r.randrange(98, 112); b = a + r.randrange(8); out.append({"camps": camps, "a": a, "b": b, **{by: T.table(camps, by, a, b) for by in ("platform", "campaign", "day")}, "total": T.total(camps, a, b)})
+    return out
+
+
 def files():
     d = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n"  # noqa: E731
     keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}
     keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}
     return {"ts/src/adformats.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-formats.v1.json; never edit by hand. */\nexport const AD_FORMATS = " + d(keep)[:-1] + " as const;\n",
-            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
+            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
 
 
 if __name__ == "__main__":
