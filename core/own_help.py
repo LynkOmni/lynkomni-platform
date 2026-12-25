@@ -84,7 +84,7 @@ class OwnHelp:
 
     def __init__(s, tier, owner, first, clean=lambda x: x, new_ref=None):
         """clean hides card numbers and codes before a text is kept; new_ref gives a ticket's public number (LOCASE-)."""
-        s.tier, s.mask, s.new_ref, s.n, s.signin, s.strict = tier, clean, new_ref or (lambda: ""), 0, None, strict_rules()
+        s.tier, s.mask, s.new_ref, s.n, s.signin, s.strict, s.practice, s.before = tier, clean, new_ref or (lambda: ""), 0, None, strict_rules(), None, None
         for k in s.LISTS: setattr(s, k, [])
         s.left, s.seen = {}, set()
         f = R["first"]
@@ -93,16 +93,16 @@ class OwnHelp:
         s.people.append({**owner, "role": "owner", "teams": ["t1"], "online": True, "last": 0})
 
     # ---- kept and opened again
-    def state(s): return copy.deepcopy({"tier": s.tier, "n": s.n, "left": s.left, "seen": sorted(s.seen), "signin": s.signin, "strict": s.strict, **{k: getattr(s, k) for k in s.LISTS}})
+    def state(s): return copy.deepcopy({"tier": s.tier, "n": s.n, "left": s.left, "seen": sorted(s.seen), "signin": s.signin, "strict": s.strict, "practice": s.practice, "before": s.before, **{k: getattr(s, k) for k in s.LISTS}})
 
     def set_up(s):
         """Everything but the tickets, which are kept one by one."""
-        return {"tier": s.tier, "n": s.n, "left": s.left, "signin": s.signin, "strict": s.strict, **{k: getattr(s, k) for k in s.LISTS if k != "tickets"}}
+        return {"tier": s.tier, "n": s.n, "left": s.left, "signin": s.signin, "strict": s.strict, "practice": s.practice, "before": s.before, **{k: getattr(s, k) for k in s.LISTS if k != "tickets"}}
 
     @classmethod
     def opened(cls, x, clean=lambda t: t, new_ref=None):
         s = cls.__new__(cls); s.mask, s.new_ref = clean, new_ref or (lambda: ""); x = copy.deepcopy(x)
-        s.tier, s.n, s.left, s.seen = x["tier"], x["n"], x["left"], set(x["seen"]); s.signin, s.strict = x.get("signin"), x.get("strict") or strict_rules()
+        s.tier, s.n, s.left, s.seen = x["tier"], x["n"], x["left"], set(x["seen"]); s.signin, s.strict = x.get("signin"), x.get("strict") or strict_rules(); s.practice, s.before = x.get("practice"), x.get("before")
         for k in s.LISTS: setattr(s, k, x.get(k, []))
         return s
 
@@ -916,6 +916,120 @@ class OwnHelp:
         """No: not said again for a while."""
         if not any(x["key"] == key for x in s.advice(by, at) or []): return no("not_found")
         s.hushed[:] = [h for h in s.hushed if h["key"] != key] + [{"key": key, "until": at + R["advice"]["hush_days"] * 1440}]; return yes()
+
+    # ---- trying changes on a practice copy
+    TRY = {re.sub(r"[A-Z]", lambda m: "_" + m[0].lower(), k): k for k in R["practice"]["steps"]}
+    def _parts(s):
+        """The set-up that decides where a ticket goes: what a practice copy holds."""
+        return copy.deepcopy({**{k: getattr(s, k) for k in ("hours", "teams", "kinds", "rules")}, "people": [{"id": p["id"], "teams": p["teams"], "langs": p["langs"], "brands": p.get("brands"), "knows": p.get("knows")} for p in s.people]})
+    def _give_parts(s, x, only=None):
+        """These parts become the set-up; a rule keeps how often it ran, and one whose ready answer is gone is switched off."""
+        x, runs = copy.deepcopy(x), {r["id"]: r["runs"] for r in s.rules}
+        for r in x["rules"]:
+            r["runs"] = runs.get(r["id"], r["runs"])
+            if r["then"] == "ready_answer" and not s._in(s.ready, r["value"]): r["on"] = False
+        for k in ("hours", "teams", "kinds", "rules"): getattr(s, k)[:] = x[k]
+        for y in x["people"]:
+            p = s.person(y["id"])
+            if not p or (only is not None and y["id"] not in only): continue
+            p["teams"], p["langs"] = y["teams"], y["langs"]
+            for k in ("brands", "knows"):
+                if y[k]: p[k] = y[k]
+                else: p.pop(k, None)
+    def _try_desk(s):
+        """A desk with the changed set-up and no ticket in it."""
+        d = s.opened({"tier": s.tier, "n": s.practice["n"], "left": {}, "seen": [], "strict": s.strict, "people": s.people, "roles": s.roles, "ready": s.ready}, s.mask); d._give_parts(s.practice["set"]); return d
+    def _no_try(s, by): return no("rights") if not s.may(by, "set_up") else no("plan") if not has(s.tier, "try_changes") else None
+
+    def try_start(s, by, at):
+        """A new copy of the set-up as it is now; an older copy is left."""
+        bad = s._no_try(by)
+        if bad: return bad
+        x = s._parts(); s.practice = {"by": by, "at": at, "tried": False, "base": x, "set": copy.deepcopy(x), "n": s.n}; s._did(by, "try_started", "", at); return yes()
+    def try_step(s, by, step, args, at):
+        """One change on the copy, under the same rules as on the desk itself. The time comes last; set_hours may name the hours too."""
+        args = list(args)
+        bad = s._no_try(by)
+        if bad: return bad
+        if not s.practice or step not in s.TRY: return no("step")
+        d = s._try_desk(); r = getattr(d, step)(by, *(args[:2] + [at] + args[2:3] if step == "set_hours" else args + [at]))
+        if r["ok"]: s.practice.update(set=d._parts(), n=d.n, tried=False)
+        return r
+    def try_stop(s, by, at):
+        if not s.may(by, "set_up"): return no("rights")
+        if not s.practice: return no("not_found")
+        s.practice = None; s._did(by, "try_left", "", at); return yes()
+    def try_changes(s):
+        """What is different on the copy: which part, which one of it, and how."""
+        out = []
+        for part in ("people", "teams", "hours", "kinds", "rules") if s.practice else ():
+            was, now = ([{k: v for k, v in x.items() if k != "runs"} for x in s.practice[w][part]] for w in ("base", "set"))
+            for x in now:
+                old = s._in(was, x["id"])
+                if old != x: out.append({"part": part, "id": x["id"], "how": "changed" if old else "added"})
+            out += [{"part": part, "id": x["id"], "how": "removed"} for x in was if not s._in(now, x["id"])]
+        return out
+
+    def _would(s, t):
+        """Where this past ticket would go with this set-up, and what the customer would be told."""
+        kind = s.kind_of(t["text"]); team = (s._in(s.kinds, kind) or {"team": s.teams[0]["id"]})["team"]; urgent = False
+        for r in s.rules:
+            if not r["on"] or r["when"] != "opened" or (r["words"] and not spoken(t["text"], r["words"])): continue
+            if r["then"] == "team":
+                team = r["value"]
+                if (s._in(s.kinds, kind) or {"team": ""})["team"] != team: kind = ""
+            elif r["then"] == "urgent": urgent = True
+        promise = s.promise_for(team, t["asked"]); p = s.person(t["helper"]) if t["helper"] else None
+        return {"team": team, "urgent": urgent, "wait": promise - t["asked"], "nobody": not s._who({**t, "team": team, "kind": kind, "kept": False}), "kept": t["answered"] is not None and t["answered"] <= promise,
+                "right": t["solved"] is not None and p is not None and (team == t["team"] if s._in(s.teams, t["team"]) else team in p["teams"])}
+    def try_run(s, by, at):
+        """The past tickets of the desk through the set-up of now and through the copy. Writes nothing to any ticket."""
+        bad = s._no_try(by); q = R["practice"]
+        if bad or not s.practice: return bad or no("step")
+        all_ = [t for t in s.tickets if t["text"] and at - q["days"] * 1440 <= t["asked"] <= at][-q["max"]:]; d = s._try_desk(); pairs = [(t, s._would(t), d._would(t)) for t in all_]; n = len(all_)
+        def sums(i):
+            f = lambda k: sum(p[i][k] for p in pairs); return {**{k: f(k) for k in ("right", "kept", "nobody", "urgent")}, "wait": (2 * f("wait") + n) // (2 * n) if n else 0}
+        good = lambda x: (not x["nobody"], x["right"], x["kept"]); better = [t["id"] for t, a, b in pairs if good(b) > good(a)]; worse = [t["id"] for t, a, b in pairs if good(b) < good(a)]; s.practice["tried"] = True
+        return {"of": n, "solved": sum(t["solved"] is not None and s.person(t["helper"]) is not None for t in all_), "answered": sum(t["answered"] is not None for t in all_), "moved": sum(a["team"] != b["team"] for _, a, b in pairs), "now": sums(1), "then": sums(2), "better": len(better), "worse": len(worse), "good": better[-q["show"]:], "bad": worse[-q["show"]:]}
+
+    def _swap(s, was, to, at):
+        """From one set-up to another, only while the desk still is what the first one says; what somebody changed meanwhile is never lost."""
+        now, bare = s._parts(), lambda x: {**{k: x[k] for k in ("hours", "teams", "kinds")}, "rules": [{k: v for k, v in r.items() if k != "runs"} for r in x["rules"]]}
+        moved = [y["id"] for y in to["people"] if s._in(was["people"], y["id"]) != y]
+        if bare(now) != bare(was) or any(s.person(i) and s._in(now["people"], i) != s._in(was["people"], i) for i in moved): return no("changed_since")
+        s._give_parts(to, moved); s._settle(at); return None
+    def _settle(s, at):
+        """People and tickets never point at a team or a kind that is gone. An open ticket goes to the team its question belongs to now."""
+        has_ = lambda rows, i: s._in(rows, i) is not None
+        for p in s.people:
+            p["teams"] = [x for x in p["teams"] if has_(s.teams, x)] or [s.teams[0]["id"]]
+            if "knows" in p:
+                p["knows"] = [x for x in p["knows"] if has_(s.kinds, x)]
+                if not p["knows"]: del p["knows"]
+        for t in s.tickets:
+            if t["kind"] and not has_(s.kinds, t["kind"]): t["kind"] = ""
+            if not s._is_open(t): continue
+            if not has_(s.teams, t["team"]): t["team"] = (s._in(s.kinds, t["kind"]) or {"team": s.teams[0]["id"]})["team"]; t["steps"].append({"at": at, "by": "desk", "what": "moved", "to": t["team"]})
+            for a in t["asks"]:
+                if not a["answer"] and not has_(s.teams, a["team"]): a["team"] = t["team"]
+            p = s.person(t["helper"]) if t["helper"] else None
+            if p and not t["kept"] and (t["team"] not in p["teams"] or ("brands" in p and t["brand"] not in p["brands"])): s._free(t, at, "helper_left")
+    def go_live(s, by, at):
+        """The copy becomes the set-up, after it was tried. What was there before is kept, so it can come back."""
+        bad = s._no_try(by)
+        if bad: return bad
+        if not s.practice: return no("step")
+        if not s.try_changes(): return no("empty")
+        if not s.practice["tried"]: return no("not_tried")
+        old = s._parts(); bad = s._swap(s.practice["base"], s.practice["set"], at)
+        if bad: return bad
+        s.n = max(s.n, s.practice["n"]); s.practice, s.before = None, {"by": by, "at": at, "old": old, "went": s._parts()}; s._did(by, "went_live", "", at); return yes()
+    def take_back(s, by, at):
+        if not s.may(by, "set_up"): return no("rights")
+        if not s.before: return no("not_found")
+        bad = s._swap(s.before["went"], s.before["old"], at)
+        if bad: return bad
+        s.before = None; s._did(by, "taken_back", "", at); return yes()
 
     def used(s, at, month_start):
         """What the month used, for the plan page and the owner's notice."""

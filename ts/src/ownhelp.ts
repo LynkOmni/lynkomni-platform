@@ -19,7 +19,7 @@ export type OhWay = keyof typeof OH.ways;
 export type OhStep = "waiting" | "with_helper" | "for_customer" | "solved" | "closed";
 export type OhWhen = "opened" | "late" | "solved";
 export type OhThen = "team" | "urgent" | "ready_answer" | "tell_lead";
-export type OhWhy = "not_found" | "rights" | "limit" | "empty" | "same" | "plan" | "partner" | "hours" | "step" | "not_yours" | "answered_since" | "no_reason" | "own_ticket" | "not_approved" | "last_owner" | "in_use" | "stars" | "alone" | "strict" | "domain";
+export type OhWhy = "not_found" | "rights" | "limit" | "empty" | "same" | "plan" | "partner" | "hours" | "step" | "not_yours" | "answered_since" | "no_reason" | "own_ticket" | "not_approved" | "last_owner" | "in_use" | "stars" | "alone" | "strict" | "domain" | "changed_since" | "not_tried";
 export interface OhRes { ok: boolean; why?: OhWhy; id?: string; /** For a limit: how many the plan holds. */ limit?: number; /** For something still used: the name of what uses it. */ by?: string; /** Kept until a second person says yes. */ waits?: boolean }
 
 export interface OhHours { id: string; name: string; cal: BizCalendar }
@@ -55,6 +55,12 @@ export interface OhTicket {
   main: string | null; after: string | null; byAssistant: boolean; toldLead: boolean; review: { by: string; good: boolean; text: string } | null; asks: { id: string; team: string; by: string; text: string; answer: string }[]; steps: { at: number; by: string; what: string; to?: string; why?: string; /** The kind of question before it was passed on. */ was?: string }[];
 }
 export interface OhClock { used: number; of: number; due: number | null; state: "running" | "at_risk" | "missed" | "met" | "paused" }
+/** The part of the set-up a practice copy holds; people only with what decides which tickets they get. */
+export interface OhParts { hours: OhHours[]; teams: OhTeam[]; kinds: OhKind[]; rules: OhRule[]; people: { id: string; teams: string[]; langs: string[]; brands: string[] | null; knows: string[] | null }[] }
+export interface OhChange { part: "people" | "teams" | "hours" | "kinds" | "rules"; id: string; how: "added" | "changed" | "removed" }
+export interface OhTried { right: number; kept: number; nobody: number; urgent: number; /** Minutes from asking to the promised time, on average. */ wait: number }
+/** Past tickets through both set-ups. good and bad: the last few tickets it goes better or worse for, by their id. */
+export interface OhTrial { of: number; solved: number; answered: number; moved: number; now: OhTried; then: OhTried; better: number; worse: number; good: string[]; bad: string[] }
 export interface OhReport { from: number; to: number; tickets: number; solved: number; byAssistant: number; firstPerson: number; inTime: number; answeredCount: number; again: number; stars: { count: number; sum: number }; kinds: { id: string; n: number }[]; teams: { id: string; n: number }[] }
 
 const ohPlain = (s: string): string => ` ${s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
@@ -67,6 +73,8 @@ export class OwnHelpDesk {
   readonly log: { at: number; by: string; what: string; id: string; why?: string }[] = [];
   readonly roles: OhOwnRole[] = []; readonly waits: OhWait[] = [];
   signin: OhSignIn | null = null; strict: OhStrict = ohStrict();
+  /** Changes being tried on a copy, and the set-up from before the last ones that went live. */
+  practice: { by: string; at: number; tried: boolean; base: OhParts; set: OhParts; n: number } | null = null; before: { by: string; at: number; old: OhParts; went: OhParts } | null = null;
   /** Tickets the owner or a lead was told about by a rule. */
   readonly told: { id: string; why: string }[] = [];
   readonly reports: OhOwn[] = [];
@@ -82,7 +90,7 @@ export class OwnHelpDesk {
     this.people.push({ ...owner, role: "owner", teams: ["t1"], online: true, last: 0 });
   }
   /** The whole desk as it is kept, the same in the cloud (core/own_help.py): one opened there goes on here. */
-  state(): Record<string, unknown> { return structuredClone({ tier: this.tier, n: this.n, left: Object.fromEntries(this.left), seen: [...this.seen].sort(), hours: this.hours, teams: this.teams, people: this.people, kinds: this.kinds, ready: this.ready, articles: this.articles, rules: this.rules, tickets: this.tickets, log: this.log, told: this.told, reports: this.reports, hushed: this.hushed, roles: this.roles, waits: this.waits, signin: this.signin, strict: this.strict }); }
+  state(): Record<string, unknown> { return structuredClone({ tier: this.tier, n: this.n, left: Object.fromEntries(this.left), seen: [...this.seen].sort(), hours: this.hours, teams: this.teams, people: this.people, kinds: this.kinds, ready: this.ready, articles: this.articles, rules: this.rules, tickets: this.tickets, log: this.log, told: this.told, reports: this.reports, hushed: this.hushed, roles: this.roles, waits: this.waits, signin: this.signin, strict: this.strict, practice: this.practice, before: this.before }); }
   private clean(s: string): string { const x = this.mask(s); return this.strict.hide_numbers ? ohHide(x) : x; }
   // ---- who may do what, and what the plan holds ---------------------------------------------------------------------------
   person(id: string): OhPerson | undefined { return this.people.find((p) => p.id === id); }
@@ -470,6 +478,82 @@ export class OwnHelpDesk {
   useAdvice(by: string, key: string, at: number): OhRes { const x = this.advice(by, at)?.find((y) => y.key === key && y.what === "team"), k = this.kinds.find((y) => y.id === x?.id); return x && k ? this.setKind(by, k.id, { name: k.name, team: x.team, words: k.words }, at) : { ok: false, why: "not_found" }; }
   /** No: not said again for a while. */
   hush(by: string, key: string, at: number): OhRes { if (!this.advice(by, at)?.some((x) => x.key === key)) return { ok: false, why: "not_found" }; const i = this.hushed.findIndex((h) => h.key === key); if (i >= 0) this.hushed.splice(i, 1); this.hushed.push({ key, until: at + OH.advice.hush_days * 1440 }); return { ok: true }; }
+  // ---- trying changes on a practice copy ----------------------------------------------------------------------------------
+  /** The set-up that decides where a ticket goes: what a practice copy holds. */
+  private parts(): OhParts { return structuredClone({ hours: this.hours, teams: this.teams, kinds: this.kinds, rules: this.rules, people: this.people.map((p) => ({ id: p.id, teams: p.teams, langs: p.langs, brands: p.brands ?? null, knows: p.knows ?? null })) }); }
+  /** These parts become the set-up; a rule keeps how often it ran, and one whose ready answer is gone is switched off. */
+  private giveParts(from: OhParts, only: readonly string[] | null = null): void {
+    const x = structuredClone(from), runs = new Map(this.rules.map((r) => [r.id, r.runs]));
+    for (const r of x.rules) { r.runs = runs.get(r.id) ?? r.runs; if (r.then === "ready_answer" && !this.ready.some((a) => a.id === r.value)) r.on = false; }
+    this.hours.splice(0, this.hours.length, ...x.hours); this.teams.splice(0, this.teams.length, ...x.teams); this.kinds.splice(0, this.kinds.length, ...x.kinds); this.rules.splice(0, this.rules.length, ...x.rules);
+    for (const y of x.people) { const p = this.person(y.id); if (!p || (only && !only.includes(y.id))) continue; p.teams = y.teams; p.langs = y.langs; if (y.brands?.length) p.brands = y.brands; else delete p.brands; if (y.knows?.length) p.knows = y.knows; else delete p.knows; }
+  }
+  /** A desk with the changed set-up and no ticket in it. */
+  private tryDesk(): OwnHelpDesk {
+    const P = this.practice!, d = new OwnHelpDesk(this.tier, { id: "", name: "", langs: [] }, { team: "", hours: "", offset: 0 }, this.mask, this.newRef); d.people.splice(0, 1, ...structuredClone(this.people)); d.roles.push(...structuredClone(this.roles)); d.ready.push(...structuredClone(this.ready)); d.strict = this.strict; d.n = P.n; d.rules.push(...P.set.rules); d.giveParts(P.set); return d;
+  }
+  private noTry(by: string): OhRes | null { return !this.may(by, "set_up") ? { ok: false, why: "rights" } : !spHas(this.tier, "try_changes") ? { ok: false, why: "plan" } : null; }
+  /** The copy as a desk to look at and to change with the same steps; what is changed on it is kept on the copy only. */
+  tryView(): OwnHelpDesk | null {
+    if (!this.practice) return null; const steps = OH.practice.steps as readonly string[];
+    return new Proxy(this.tryDesk(), { get: (d, k) => (k === "tryRule" ? this.tryRule.bind(this) : typeof k === "string" && steps.includes(k) ? (by: string, ...a: unknown[]) => { const n = k === "setHours" || k === "addPerson" ? a.length - (typeof a.at(-1) === "string" ? 2 : 1) : a.length - 1; return this.tryStep(by, k, [...a.slice(0, n), ...a.slice(n + 1)], a[n] as number); } : Reflect.get(d, k)) });
+  }
+  /** A new copy of the set-up as it is now; an older copy is left. */
+  tryStart(by: string, at: number): OhRes { const bad = this.noTry(by); if (bad) return bad; this.practice = { by, at, tried: false, base: this.parts(), set: this.parts(), n: this.n }; this.did(by, "try_started", "", at); return { ok: true }; }
+  /** One change on the copy, under the same rules as on the desk itself. The time comes last; setHours may name the hours too. */
+  tryStep(by: string, step: string, args: readonly unknown[], at: number): OhRes {
+    const bad = this.noTry(by); if (bad) return bad; if (!this.practice || !(OH.practice.steps as readonly string[]).includes(step)) return { ok: false, why: "step" };
+    const d = this.tryDesk(), go = (d as unknown as Record<string, (...a: unknown[]) => OhRes>)[step]!, r = step === "setHours" ? d.setHours(by, args[0] as string, args[1] as Omit<BizCalendar, "id">, at, args[2] as string | undefined) : go.call(d, by, ...structuredClone(args), at);
+    if (r.ok) Object.assign(this.practice, { set: d.parts(), n: d.n, tried: false }); return r;
+  }
+  tryStop(by: string, at: number): OhRes { if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; if (!this.practice) return { ok: false, why: "not_found" }; this.practice = null; this.did(by, "try_left", "", at); return { ok: true }; }
+  /** What is different on the copy: which part, which one of it, and how. */
+  tryChanges(): OhChange[] {
+    const P = this.practice, out: OhChange[] = []; if (!P) return out;
+    for (const part of ["people", "teams", "hours", "kinds", "rules"] as const) {
+      const was = P.base[part] as { id: string }[], now = P.set[part] as { id: string }[];
+      for (const x of now) { const old = was.find((y) => y.id === x.id); if (!old || ohBare(old) !== ohBare(x)) out.push({ part, id: x.id, how: old ? "changed" : "added" }); } for (const x of was) if (!now.some((y) => y.id === x.id)) out.push({ part, id: x.id, how: "removed" });
+    }
+    return out;
+  }
+  /** Where this past ticket would go with this set-up, and what the customer would be told. */
+  private would(t: OhTicket): { team: string; urgent: boolean; wait: number; nobody: boolean; kept: boolean; right: boolean } {
+    let kind = this.kindOf(t.text), team = this.kinds.find((k) => k.id === kind)?.team ?? this.teams[0]!.id, urgent = false;
+    for (const r of this.rules) { if (!r.on || r.when !== "opened" || (r.words.length && ohHas(t.text, r.words) === 0)) continue; if (r.then === "team") { team = r.value; if (this.kinds.find((k) => k.id === kind)?.team !== team) kind = ""; } else if (r.then === "urgent") urgent = true; }
+    const promise = this.promiseFor(team, t.asked), p = t.helper ? this.person(t.helper) : undefined;
+    return { team, urgent, wait: promise - t.asked, nobody: !this.who({ ...t, team, kind, kept: false }).length, kept: t.answered !== null && t.answered <= promise, right: t.solved !== null && !!p && (this.teams.some((m) => m.id === t.team) ? team === t.team : p.teams.includes(team)) };
+  }
+  /** The past tickets of the desk through the set-up of now and through the copy. Writes nothing to any ticket. */
+  tryRun(by: string, at: number): OhTrial | OhRes {
+    const bad = this.noTry(by), Q = OH.practice; if (bad || !this.practice) return bad ?? { ok: false, why: "step" };
+    const all = this.tickets.filter((t) => t.text && t.asked >= at - Q.days * 1440 && t.asked <= at).slice(-Q.max), d = this.tryDesk(), pairs = all.map((t) => ({ t, a: this.would(t), b: d.would(t) })), n = all.length;
+    const sums = (i: "a" | "b"): OhTried => { const f = (k: keyof OhTried): number => pairs.reduce((x, p) => x + Number(p[i][k]), 0); return { right: f("right"), kept: f("kept"), nobody: f("nobody"), urgent: f("urgent"), wait: n ? Math.floor((2 * f("wait") + n) / (2 * n)) : 0 }; };
+    const good = (x: { nobody: boolean; right: boolean; kept: boolean }): number => (x.nobody ? 0 : 4) + (x.right ? 2 : 0) + (x.kept ? 1 : 0), better = pairs.filter((p) => good(p.b) > good(p.a)).map((p) => p.t.id), worse = pairs.filter((p) => good(p.b) < good(p.a)).map((p) => p.t.id); this.practice.tried = true;
+    return { of: n, solved: all.filter((t) => t.solved !== null && t.helper && this.person(t.helper)).length, answered: all.filter((t) => t.answered !== null).length, moved: pairs.filter((p) => p.a.team !== p.b.team).length, now: sums("a"), then: sums("b"), better: better.length, worse: worse.length, good: better.slice(-Q.show), bad: worse.slice(-Q.show) };
+  }
+  /** From one set-up to another, only while the desk still is what the first one says; what somebody changed meanwhile is never lost. */
+  private swap(was: OhParts, to: OhParts, at: number): OhRes | null {
+    const now = this.parts(), one = (x: OhParts, id: string): string => ohBare(x.people.find((p) => p.id === id) ?? null), moved = to.people.filter((p) => one(was, p.id) !== ohBare(p)).map((p) => p.id);
+    if ((["hours", "teams", "kinds", "rules"] as const).some((k) => ohBare(now[k]) !== ohBare(was[k])) || moved.some((id) => this.person(id) && one(now, id) !== one(was, id))) return { ok: false, why: "changed_since" };
+    this.giveParts(to, moved); this.settle(at); return null;
+  }
+  /** People and tickets never point at a team or a kind that is gone. An open ticket goes to the team its question belongs to now. */
+  private settle(at: number): void {
+    const has = (rows: readonly { id: string }[], id: string): boolean => rows.some((x) => x.id === id), home = this.teams[0]!.id;
+    for (const p of this.people) { p.teams = p.teams.filter((x) => has(this.teams, x)); if (!p.teams.length) p.teams = [home]; if (p.knows) { p.knows = p.knows.filter((x) => has(this.kinds, x)); if (!p.knows.length) delete p.knows; } }
+    for (const t of this.tickets) {
+      if (t.kind && !has(this.kinds, t.kind)) t.kind = ""; if (!this.isOpen(t)) continue;
+      if (!has(this.teams, t.team)) { t.team = this.kinds.find((k) => k.id === t.kind)?.team ?? home; t.steps.push({ at, by: "desk", what: "moved", to: t.team }); } for (const a of t.asks) if (!a.answer && !has(this.teams, a.team)) a.team = t.team;
+      const p = t.helper ? this.person(t.helper) : undefined; if (p && !t.kept && (!p.teams.includes(t.team) || (p.brands && !p.brands.includes(t.brand)))) this.free(t, at, "helper_left");
+    }
+  }
+  /** The copy becomes the set-up, after it was tried. What was there before is kept, so it can come back. */
+  goLive(by: string, at: number): OhRes {
+    const bad = this.noTry(by), P = this.practice; if (bad) return bad; if (!P) return { ok: false, why: "step" }; if (!this.tryChanges().length) return { ok: false, why: "empty" }; if (!P.tried) return { ok: false, why: "not_tried" };
+    const old = this.parts(), no = this.swap(P.base, P.set, at); if (no) return no; this.n = Math.max(this.n, P.n); this.practice = null; this.before = { by, at, old, went: this.parts() }; this.did(by, "went_live", "", at); return { ok: true };
+  }
+  takeBack(by: string, at: number): OhRes { if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; if (!this.before) return { ok: false, why: "not_found" }; const no = this.swap(this.before.went, this.before.old, at); if (no) return no; this.before = null; this.did(by, "taken_back", "", at); return { ok: true }; }
+
   /** What the month used, for the plan page and the owner's notice. */
   used(at: number, monthStart: number): Partial<Record<SpLimit, number>> { const m = this.tickets.filter((t) => t.asked >= monthStart && t.asked <= at); return { helpers: this.people.length, tickets_a_month: m.length, assistant_solves_a_month: m.filter((t) => t.byAssistant).length, teams: this.teams.length, calendars: this.hours.length, ready_answers: this.ready.length, articles: this.articles.length, rules: this.rules.length, brands: new Set(this.tickets.map((t) => t.brand)).size }; }
   /** Everything the business wrote and received, for the owner, on every plan. */
@@ -478,6 +562,8 @@ export class OwnHelpDesk {
   forCustomer(customer: string, id: string): { ref: string; step: OhStep; helper: string; promise: number; messages: OhMessage[] } | null { const t = this.find(id); if (!t || t.customer !== customer) return null; return { ref: t.ref, step: t.step, helper: t.helper ? this.person(t.helper)?.name ?? "" : "", promise: t.promise, messages: t.messages.filter((m) => m.from !== "note" && (!m.file || m.from === "customer" || ohSeen(m.file))).map((m) => ({ ...m })) }; }
 }
 /** The stricter rules, all off unless said. */
+/** A part of the set-up in one line, whatever the order of its fields; how often a rule ran is no change. */
+const ohBare = (x: unknown): string => JSON.stringify(x, (k, v: unknown) => (k === "runs" ? undefined : v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v));
 export const ohStrict = (x: Partial<OhStrict> = {}): OhStrict => ({ look_reason: !!x.look_reason, second_person: !!x.second_person, hide_numbers: !!x.hide_numbers, no_assistant: !!x.no_assistant, warn: !!x.warn, keep_days: x.keep_days ?? 0 });
 /** Long numbers (accounts, phones, papers) hidden; a date stays. */
 export const ohHide = (s: string): string => s.replace(/((?<!\p{Nd})(?:19|20)[0-9]{2}-[0-9]{2}-[0-9]{2}(?!\p{Nd}))|\p{Nd}(?:[ ().\u00a0-]?\p{Nd}){7,}/gu, (m, day?: string) => (day ? m : "••••"));

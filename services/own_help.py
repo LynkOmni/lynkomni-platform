@@ -18,8 +18,8 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all")
-MOVES = ("remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind")         # after these a waiting ticket may have somebody new
+         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all")
+MOVES = ("remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back")         # after these a waiting ticket may have somebody new
 
 
 class OwnHelpDesks:
@@ -80,7 +80,7 @@ class OwnHelpDesks:
         r = getattr(d, step)(by, *args, at)
         if r["ok"]:
             if step in MOVES: d.assign(at)
-            s._keep(business, step, s._number(d, args[0]) if args else s._number(d, r.get("id")), now, step == "remove_kind")
+            s._keep(business, step, s._number(d, args[0]) if args else s._number(d, r.get("id")), now, step in ("remove_kind", "go_live", "take_back"))
         return r
 
     def say(s, business, by, ticket, text, read, origin=None, now=None):
@@ -128,6 +128,12 @@ class OwnHelpDesks:
     def report(s, business, by, start, to): return s._desk(business).report(by, minute(start), minute(to))
     def rows(s, business, by, split, start, to): return s._desk(business).rows(by, split, minute(start), minute(to))
     def forecast(s, business, by, now=None): return s._desk(business).forecast(by, minute(time.time() if now is None else now))
+    def try_run(s, business, by, now=None):
+        """The desk's own past tickets through its set-up of now and through the practice copy: figures and ticket numbers, never a name or a word."""
+        s._inside(business, by, now)
+        d = s._desk(business); r = d.try_run(by, minute(time.time() if now is None else now))
+        if "of" in r: s._keep(business, "tried", "", now)
+        return r
     def advice(s, business, by, now=None): return s._desk(business).advice(by, minute(time.time() if now is None else now))
 
     def take_data(s, business, by, now=None):

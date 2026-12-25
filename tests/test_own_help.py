@@ -120,6 +120,22 @@ class OwnHelpTest(unittest.TestCase):
     def test_all_the_business_s_data_in_one_file(self):
         self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "reports", "look"])); json.dumps(x)
 
+    def test_a_change_is_tried_on_past_tickets_goes_live_and_comes_back_and_nothing_of_it_reaches_a_customer_or_the_log(self):
+        """Worked by hand: 9 past tickets. The 6 about refunds were passed from Help to Money, which solved them; the 3 others stayed with Help. Now 3 of 9
+        go to the right team at once; with a kind of question for refunds, 9 of 9."""
+        self.k.tier = lambda b: "max"; m = self.do("ama", "add_team", {"name": "Money", "hours": "h1"})["id"]; self.do("ama", "add_person", {"id": "ben", "name": "Ben", "role": "helper", "teams": [m], "langs": ["en"]}); self.k.on_shift("kivu", "ben", True, MON)
+        for i in range(9):
+            at = MON + i * 60; t = self.ask(f"c{i}", "A refund please" if i % 3 else "Hello there", at)["id"]; h = "ama"
+            if i % 3: self.do("ama", "pass_on", t, m, "a refund", at=at); h = "ben"
+            self.k.say("kivu", h, t, "Done", 1, f"s{i}", at + 60); self.do(h, "solve", t, at=at + 120)
+        e = MON + 3600; do = lambda *a, **x: self.do("ama", *a, at=e, **x); kept = json.dumps(self.k.of("kivu").tickets); self.do("ben", "try_start", ok=False); do("try_start"); k = do("try_step", "add_kind", [{"name": "Refund", "team": m, "words": ["refund"]}])["id"]
+        do("go_live", ok=False); self.k.desks.clear(); r = self.k.try_run("kivu", "ama", e); self.assertEqual((r["of"], r["solved"], r["now"]["right"], r["then"]["right"], r["better"], r["worse"]), (9, 9, 3, 9, 6, 0))
+        self.assertEqual((json.dumps(self.k.of("kivu").tickets), self.k.of("kivu").kinds), (kept, [])); self.assertEqual(self.k.try_run("kivu", "ben", e)["why"], "rights")
+        self.k.desks.clear(); do("go_live"); t = self.ask("zoe", "A refund now", e)["id"]; self.assertEqual(self.k.of("kivu").find(t)["team"], m); self.assertEqual(self.k.of("kivu").find(t)["helper"], "ben")
+        self.k.desks.clear(); do("take_back"); self.assertEqual((self.k.of("kivu").kinds, self.k.of("kivu").find(t)["team"], self.k.of("kivu").find(t)["kind"]), ([], m, "")); do("take_back", ok=False)
+        do("try_start"); do("try_step", "add_team", [{"name": "Night", "hours": "h1"}]); self.k.try_run("kivu", "ama", e); do("set_times", "t1", 60, 600); self.assertEqual(do("go_live", ok=False)["why"], "changed_since")                 # what somebody changed meanwhile is never lost
+        self.k.tier = lambda b: "pro"; self.assertEqual(do("try_start", ok=False)["why"], "plan"); do("try_stop"); [self.assertNotIn(w, self.log()) for w in ("Refund", "refund", "Night", "Money")]; self.assertEqual(k[0], "k")
+
 
 class OpenApi(unittest.TestCase):
     """LynkSupport API: a business's own app, with its own key, on that business's desk only."""
