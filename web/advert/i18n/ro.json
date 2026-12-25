@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Anunțurile tale",
   "adp_new": "Anunț nou",
@@ -330,6 +330,24 @@
   "adp_m_title": "Lipiți rânduri dintr-o foaie de calcul",
   "adp_m_check": "Verifică",
   "adp_a_client": "Client",
-  "adp_label": "Etichetă"
+  "adp_label": "Etichetă",
+  "adp_p_title": "Ce rămâne după reclame",
+  "adp_p_costs": "Marfă, livrare, comisioane și taxe",
+  "adp_p_unknown": "{n} comenzi nu au încă costuri. Ce rămâne se mai poate schimba.",
+  "adp_y_title": "De ce s-a schimbat",
+  "adp_y_mu": "S-au cheltuit mai mulți bani: circa {n} rezultate în plus.",
+  "adp_y_md": "S-au cheltuit mai puțini bani: circa {n} rezultate în minus.",
+  "adp_y_pu": "Fiecare rezultat a costat mai puțin: circa {n} rezultate în plus.",
+  "adp_y_pd": "Fiecare rezultat a costat mai mult: circa {n} rezultate în minus.",
+  "adp_y_top": "Cea mai mare parte vine de la {name}.",
+  "adp_y_same": "Aproape ca înainte.",
+  "adp_w_title": "De la văzut la comandat",
+  "adp_w_seen": "De câte ori văzut",
+  "adp_w_none": "{name} nu spune asta.",
+  "adp_f_title": "Cum se fac aceste cifre",
+  "adp_f_spent": "Cheltuiala este ce spune fiecare platformă că a încasat. LynkOmni nu adaugă nimic.",
+  "adp_f_results": "Rezultatele le numără platforma. Comenzile reale le numără LynkOmni, fiecare o singură dată.",
+  "adp_i_answer": "Scrieți un răspuns",
+  "adp_m_rows": "Verificați rândurile"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Vos annonces",
   "adp_new": "Nouvelle annonce",
@@ -330,6 +330,24 @@
   "adp_m_title": "Coller des lignes d'un tableur",
   "adp_m_check": "Contrôle",
   "adp_a_client": "Client indépendant",
-  "adp_label": "Étiquette"
+  "adp_label": "Étiquette",
+  "adp_p_title": "Ce qui reste après les annonces",
+  "adp_p_costs": "Marchandises, livraison, frais et taxes",
+  "adp_p_unknown": "{n} commandes n'ont pas encore de coûts. Le reste peut donc changer.",
+  "adp_y_title": "Pourquoi cela a changé",
+  "adp_y_mu": "Plus d'argent dépensé : environ {n} résultats de plus.",
+  "adp_y_md": "Moins d'argent dépensé : environ {n} résultats de moins.",
+  "adp_y_pu": "Chaque résultat a coûté moins : environ {n} résultats de plus.",
+  "adp_y_pd": "Chaque résultat a coûté plus : environ {n} résultats de moins.",
+  "adp_y_top": "L'essentiel vient de {name}.",
+  "adp_y_same": "Presque comme avant.",
+  "adp_w_title": "De la vue à la commande",
+  "adp_w_seen": "Nombre de vues",
+  "adp_w_none": "{name} ne le dit pas.",
+  "adp_f_title": "Comment ces chiffres sont faits",
+  "adp_f_spent": "La dépense est ce que chaque plateforme dit avoir facturé. LynkOmni n'ajoute rien.",
+  "adp_f_results": "Les résultats sont comptés par la plateforme. Les commandes réelles sont comptées par LynkOmni, une seule fois chacune.",
+  "adp_i_answer": "Écrire une réponse",
+  "adp_m_rows": "Vérifier les lignes"
  }
 }

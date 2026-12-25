@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Willayniykikuna",
   "adp_new": "Musuq willay",
@@ -330,6 +330,24 @@
   "adp_m_title": "Yupana tablamanta siqikunata k'askachiy",
   "adp_m_check": "Qhaway",
   "adp_a_client": "Rantiq",
-  "adp_label": "Etiqueta"
+  "adp_label": "Etiqueta",
+  "adp_p_title": "Willakuykuna qhipaman ima puchun",
+  "adp_p_costs": "Rantinakuna, apachiy, paganakuna, impuesto",
+  "adp_p_unknown": "{n} mañakuykunapa manaraq gastunkuna kanchu. Chaymi puchuqqa tikrakunman.",
+  "adp_y_title": "Imaraykum tikrakurqan",
+  "adp_y_mu": "Aswan qullqi gastakurqan: yaqa {n} lluqsiqkuna aswan.",
+  "adp_y_md": "Pisi qullqi gastakurqan: yaqa {n} lluqsiqkuna pisi.",
+  "adp_y_pu": "Sapa lluqsiq aswan barato karqan: yaqa {n} lluqsiqkuna aswan.",
+  "adp_y_pd": "Sapa lluqsiq aswan caro karqan: yaqa {n} lluqsiqkuna pisi.",
+  "adp_y_top": "Aswan achkaqa {name} manta hamurqan.",
+  "adp_y_same": "Yaqa ñawpaq hina.",
+  "adp_w_title": "Qhawasqamanta mañakuykama",
+  "adp_w_seen": "Hayk'a kuti qhawasqa",
+  "adp_w_none": "{name} manam kayta ninchu.",
+  "adp_f_title": "Imaynatam kay yupaykuna ruwakun",
+  "adp_f_spent": "Gastuqa sapa plataformapa cobrani nisqanmi. LynkOmni manam imatapas yapanchu.",
+  "adp_f_results": "Lluqsiqkunataqa plataformam yupan. Chiqap mañakuykunataqa LynkOmnim yupan, sapakamata huk kutilla.",
+  "adp_i_answer": "Kutichiyta qillqay",
+  "adp_m_rows": "Siq'ikunata qhaway"
  }
 }

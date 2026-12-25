@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Iklan Anda",
   "adp_new": "Iklan baru",
@@ -330,6 +330,24 @@
   "adp_m_title": "Tempel baris dari spreadsheet",
   "adp_m_check": "Periksa",
   "adp_a_client": "Pemberi kerja",
-  "adp_label": "Label"
+  "adp_label": "Label",
+  "adp_p_title": "Yang tersisa setelah iklan",
+  "adp_p_costs": "Barang, pengiriman, biaya, dan pajak",
+  "adp_p_unknown": "{n} pesanan belum punya biaya. Jadi sisanya masih bisa berubah.",
+  "adp_y_title": "Mengapa berubah",
+  "adp_y_mu": "Uang yang dikeluarkan lebih banyak: sekitar {n} hasil lebih banyak.",
+  "adp_y_md": "Uang yang dikeluarkan lebih sedikit: sekitar {n} hasil lebih sedikit.",
+  "adp_y_pu": "Setiap hasil lebih murah: sekitar {n} hasil lebih banyak.",
+  "adp_y_pd": "Setiap hasil lebih mahal: sekitar {n} hasil lebih sedikit.",
+  "adp_y_top": "Sebagian besar berasal dari {name}.",
+  "adp_y_same": "Hampir sama seperti sebelumnya.",
+  "adp_w_title": "Dari dilihat sampai dipesan",
+  "adp_w_seen": "Berapa kali dilihat",
+  "adp_w_none": "{name} tidak menyebutkan ini.",
+  "adp_f_title": "Cara angka ini dibuat",
+  "adp_f_spent": "Pengeluaran adalah jumlah yang ditagih menurut setiap platform. LynkOmni tidak menambah apa pun.",
+  "adp_f_results": "Hasil dihitung oleh platform. Pesanan nyata dihitung oleh LynkOmni, tiap pesanan satu kali saja.",
+  "adp_i_answer": "Tulis jawaban",
+  "adp_m_rows": "Periksa baris"
  }
 }

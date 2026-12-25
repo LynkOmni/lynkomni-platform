@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Jouw advertenties",
   "adp_new": "Nieuwe advertentie",
@@ -330,6 +330,24 @@
   "adp_m_title": "Rijen plakken uit een spreadsheet",
   "adp_m_check": "Controleren",
   "adp_a_client": "Opdrachtgever",
-  "adp_label": "Etiket"
+  "adp_label": "Etiket",
+  "adp_p_title": "Wat overblijft na de advertenties",
+  "adp_p_costs": "Goederen, bezorging, kosten en belasting",
+  "adp_p_unknown": "{n} bestellingen hebben nog geen kosten. Wat overblijft kan dus veranderen.",
+  "adp_y_title": "Waarom het veranderde",
+  "adp_y_mu": "Meer geld uitgegeven: ongeveer {n} resultaten meer.",
+  "adp_y_md": "Minder geld uitgegeven: ongeveer {n} resultaten minder.",
+  "adp_y_pu": "Elk resultaat kostte minder: ongeveer {n} resultaten meer.",
+  "adp_y_pd": "Elk resultaat kostte meer: ongeveer {n} resultaten minder.",
+  "adp_y_top": "Het meeste kwam van {name}.",
+  "adp_y_same": "Bijna zoals eerst.",
+  "adp_w_title": "Van gezien tot besteld",
+  "adp_w_seen": "Keren gezien",
+  "adp_w_none": "{name} zegt dit niet.",
+  "adp_f_title": "Hoe deze cijfers ontstaan",
+  "adp_f_spent": "Uitgegeven is wat elk platform zegt te hebben gerekend. LynkOmni telt niets op.",
+  "adp_f_results": "Resultaten telt het platform. Echte bestellingen telt LynkOmni, elke maar één keer.",
+  "adp_i_answer": "Een antwoord schrijven",
+  "adp_m_rows": "De rijen controleren"
  }
 }

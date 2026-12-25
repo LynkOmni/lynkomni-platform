@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Vaši oglasi",
   "adp_new": "Novi oglas",
@@ -330,6 +330,24 @@
   "adp_m_title": "Zalijepi redove iz tabele",
   "adp_m_check": "Provjeri",
   "adp_a_client": "Klijent",
-  "adp_label": "Naljepnica"
+  "adp_label": "Naljepnica",
+  "adp_p_title": "Šta ostaje nakon oglasa",
+  "adp_p_costs": "Roba, dostava, naknade i porez",
+  "adp_p_unknown": "{n} narudžbi još nema troškove. Ostatak se može promijeniti.",
+  "adp_y_title": "Zašto se promijenilo",
+  "adp_y_mu": "Potrošeno je više novca: oko {n} rezultata više.",
+  "adp_y_md": "Potrošeno je manje novca: oko {n} rezultata manje.",
+  "adp_y_pu": "Svaki rezultat je koštao manje: oko {n} rezultata više.",
+  "adp_y_pd": "Svaki rezultat je koštao više: oko {n} rezultata manje.",
+  "adp_y_top": "Najviše je došlo sa {name}.",
+  "adp_y_same": "Skoro kao prije.",
+  "adp_w_title": "Od viđenog do naručenog",
+  "adp_w_seen": "Koliko puta viđeno",
+  "adp_w_none": "{name} to ne kaže.",
+  "adp_f_title": "Kako nastaju ove brojke",
+  "adp_f_spent": "Potrošeno je ono što svaka platforma kaže da je naplatila. LynkOmni ne dodaje ništa.",
+  "adp_f_results": "Rezultate broji platforma. Prave narudžbe broji LynkOmni, svaku samo jednom.",
+  "adp_i_answer": "Napišite odgovor",
+  "adp_m_rows": "Provjerite redove"
  }
 }

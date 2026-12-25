@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Twoje reklamy",
   "adp_new": "Nowa reklama",
@@ -330,6 +330,24 @@
   "adp_m_title": "Wklej wiersze z arkusza kalkulacyjnego",
   "adp_m_check": "Sprawdź",
   "adp_a_client": "Zleceniodawca",
-  "adp_label": "Etykieta"
+  "adp_label": "Etykieta",
+  "adp_p_title": "Co zostaje po reklamach",
+  "adp_p_costs": "Towar, dostawa, opłaty i podatek",
+  "adp_p_unknown": "{n} zamówień nie ma jeszcze kosztów. Reszta może się więc zmienić.",
+  "adp_y_title": "Dlaczego to się zmieniło",
+  "adp_y_mu": "Wydano więcej pieniędzy: około {n} wyników więcej.",
+  "adp_y_md": "Wydano mniej pieniędzy: około {n} wyników mniej.",
+  "adp_y_pu": "Każdy wynik kosztował mniej: około {n} wyników więcej.",
+  "adp_y_pd": "Każdy wynik kosztował więcej: około {n} wyników mniej.",
+  "adp_y_top": "Większość pochodzi z {name}.",
+  "adp_y_same": "Prawie tak samo jak wcześniej.",
+  "adp_w_title": "Od zobaczenia do zamówienia",
+  "adp_w_seen": "Ile razy widziano",
+  "adp_w_none": "{name} tego nie podaje.",
+  "adp_f_title": "Jak powstają te liczby",
+  "adp_f_spent": "Wydatek to kwota, którą według siebie pobrała każda platforma. LynkOmni nic nie dolicza.",
+  "adp_f_results": "Wyniki liczy platforma. Prawdziwe zamówienia liczy LynkOmni, każde tylko raz.",
+  "adp_i_answer": "Napisz odpowiedź",
+  "adp_m_rows": "Sprawdź wiersze"
  }
 }

@@ -116,7 +116,7 @@ test("a draft stays on the device with its groups, goes on without its photo, an
 test("one result page: platforms, campaigns and days add up to the same, and the files carry the same figures", () => {
   const { p, act } = make(); act("adp:tab:out"); act("adp:o_page:results"); act("adp:o_span:14"); const h = p.html(L), d = (p.outside as any).doc; assert.match(h, /\$197\.90/);          // 84.50 + 51.20 + 49.80 + 12.40, all of it in 14 days
   const sum = (n: number, col: number): number => d.sections[n].table.rows.reduce((s: number, r: any) => s + (typeof r[col] === "string" ? Number(r[col].replace(/\D/g, "")) : r[col].minor), 0);
-  assert.deepEqual([sum(0, 1), sum(2, 1), sum(3, 1)], [19_790, 19_790, 19_790]); assert.deepEqual([sum(0, 2), sum(2, 2), sum(3, 2)], [115, 115, 115]); assert.equal(d.sections[3].table.rows.length, 14); assert.match(toCsv(d), /adp_r_by_day/);
+  assert.deepEqual([sum(0, 1), sum(3, 1), sum(4, 1)], [19_790, 19_790, 19_790]); assert.deepEqual([sum(0, 2), sum(3, 2), sum(4, 2)], [115, 115, 115]); assert.equal(d.sections[4].table.rows.length, 14); assert.match(toCsv(d), /adp_r_by_day/);
 });
 test("a test of two adverts: named only when it is over and hardly luck, and a person chooses", () => {
   const { p, act, log } = make(true); act("adp:tab:out"); const o = p.outside!; assert.match(p.html(L), /adp_t_win\(Bread B\)/);          // 21 against 48 for about the same money: 34.5 expected, 13 x 13 = 169 over 3.8415 x 17.2 = 66
@@ -155,4 +155,9 @@ test("rows from a spreadsheet are checked and kept as drafts, and a client's adv
 test("one reason why it does not show, and a result dearer than the business wants", () => {
   const { p, act } = make(); act("adp:tab:out"); const o = p.outside!, c = o.camps[0]!; c.c = { ...c.c!, groups: [{ ...c.c!.groups[0]!, hours: [] }], end: c.c!.start }; act("adp:o_open:out0"); assert.match(p.html(L), /adp_s_ended/); c.c.end += 99; c.c.start += 90; assert.match(p.html(L), /adp_n_later/); c.c.start -= 90; assert.match(p.html(L), /adp_s_approved/);
   assert.doesNotMatch(p.html(L), /adp_g_over/); c.most = 178; assert.match(p.html(L), /adp_g_over\(\$1\.78\)/); c.most = 179; assert.doesNotMatch(p.html(L), /adp_g_over/);              // $185.50 for 104 results is a little over $1.78
+});
+test("what is left after every cost, why the period differs, and the way to an order", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_page:results"); const h = p.html(L), n = o.money.filter((x) => x.state === "confirmed").length, b = o.money.length - n;
+  // each kept order: $25.00 less $14.25; a returned one still costs $2.75; two orders have no price of goods yet; the adverts cost $185.50
+  const left = n * 2_500 - (n * 1_425 - o.money.filter((x) => x.state === "confirmed" && x.goods === null).length * 1_150) - b * 275 - 18_550; assert.ok(h.includes(money(left)), money(left)); assert.match(h, /adp_p_unknown\(2\)/); assert.match(h, /adp_y_mu/); assert.match(h, /adp_w_none\(TikTok\)/); assert.match(h, /1\.98%/);          // 1,012 of 51,000
 });

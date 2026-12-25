@@ -5,6 +5,7 @@ import { adFormatFind, adFormatMisses, adFormatStatus, adSpread } from "../src/a
 import { adCampaignProblems, adOnNow, adShares, adSpot } from "../src/adcampaign.js";
 import { adLowered, adMay, adNeeds, adRuleHits } from "../src/adcontrol.js";
 import { adCells, adRows, adStateNow, adTooDear } from "../src/admanage.js";
+import { adBestLeft, adLeft, adOfTenThousand, adPath, adWhy, adWhySays } from "../src/adinsight.js";
 import { adInboxOrder } from "../src/adinboxview.js";
 import { adDiffers, adGuess, adGuessCheck, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
 import { adResultTable, adResultTotal } from "../src/adresults.js";
@@ -62,4 +63,9 @@ test("roles, the second person and own rules agree with the Python reference", (
 test("why it does not show, the price of a result and pasted rows agree with the Python reference", () => {
   const v = load("ad-manage"); for (const [c, t, m, out] of v.state) assert.equal(adStateNow(c, t, m), out); for (const [[a, b, c], out] of v.dear) assert.equal(adTooDear(a, b, c), out);
   for (const [x, out] of v.cells) assert.deepEqual(adCells(x), out, x); for (const [t, k, d, out] of v.rows) assert.deepEqual(adRows(t, k, d), out);
+});
+
+test("what is left, why it changed and the way to an order agree with the Python reference", () => {
+  const v = load("ad-insight"); for (const [o, s, x, b] of v.left) { assert.deepEqual(adLeft(o, s), x); assert.deepEqual(adBestLeft(x), b); }
+  for (const [a, b, w, n, says] of v.why) { assert.deepEqual(adWhy(a, b), w); assert.deepEqual(adWhySays(w, n), says); } for (const [p, out] of v.path) assert.deepEqual(adPath(p), out); for (const [[a, b], out] of v.share) assert.equal(adOfTenThousand(a, b), out);
 });

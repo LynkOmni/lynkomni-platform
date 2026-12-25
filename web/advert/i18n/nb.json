@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Dine annonser",
   "adp_new": "Ny annonse",
@@ -330,6 +330,24 @@
   "adp_m_title": "Lim inn rader fra et regneark",
   "adp_m_check": "Kontroller",
   "adp_a_client": "Klient",
-  "adp_label": "Etikett"
+  "adp_label": "Etikett",
+  "adp_p_title": "Det som blir igjen etter annonsene",
+  "adp_p_costs": "Varer, levering, gebyrer og skatt",
+  "adp_p_unknown": "{n} bestillinger har ingen kostnader ennå. Det som blir igjen kan endre seg.",
+  "adp_y_title": "Hvorfor det endret seg",
+  "adp_y_mu": "Mer penger brukt: omtrent {n} flere resultater.",
+  "adp_y_md": "Mindre penger brukt: omtrent {n} færre resultater.",
+  "adp_y_pu": "Hvert resultat kostet mindre: omtrent {n} flere resultater.",
+  "adp_y_pd": "Hvert resultat kostet mer: omtrent {n} færre resultater.",
+  "adp_y_top": "Det meste kom fra {name}.",
+  "adp_y_same": "Nesten som før.",
+  "adp_w_title": "Fra sett til bestilt",
+  "adp_w_seen": "Ganger sett",
+  "adp_w_none": "{name} sier ikke dette.",
+  "adp_f_title": "Slik lages tallene",
+  "adp_f_spent": "Brukt er det hver plattform sier den har tatt betalt. LynkOmni legger ikke til noe.",
+  "adp_f_results": "Resultater teller plattformen. Virkelige bestillinger teller LynkOmni, hver bare én gang.",
+  "adp_i_answer": "Skriv et svar",
+  "adp_m_rows": "Kontroller radene"
  }
 }

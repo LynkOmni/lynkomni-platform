@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Ang iyong mga patalastas",
   "adp_new": "Bagong patalastas",
@@ -330,6 +330,24 @@
   "adp_m_title": "Mag-paste ng mga hanay mula sa spreadsheet",
   "adp_m_check": "Suriin",
   "adp_a_client": "Kliyenteng nagpapagawa",
-  "adp_label": "Etiketa"
+  "adp_label": "Etiketa",
+  "adp_p_title": "Ang natitira pagkatapos ng mga patalastas",
+  "adp_p_costs": "Paninda, paghahatid, bayarin at buwis",
+  "adp_p_unknown": "{n} order ang wala pang gastos. Kaya maaari pang magbago ang natitira.",
+  "adp_y_title": "Bakit ito nagbago",
+  "adp_y_mu": "Mas maraming pera ang nagastos: mga {n} resulta ang nadagdag.",
+  "adp_y_md": "Mas kaunting pera ang nagastos: mga {n} resulta ang nabawas.",
+  "adp_y_pu": "Mas mura ang bawat resulta: mga {n} resulta ang nadagdag.",
+  "adp_y_pd": "Mas mahal ang bawat resulta: mga {n} resulta ang nabawas.",
+  "adp_y_top": "Karamihan ay galing sa {name}.",
+  "adp_y_same": "Halos tulad ng dati.",
+  "adp_w_title": "Mula nakita hanggang na-order",
+  "adp_w_seen": "Ilang beses nakita",
+  "adp_w_none": "Hindi ito sinasabi ng {name}.",
+  "adp_f_title": "Paano ginagawa ang mga numerong ito",
+  "adp_f_spent": "Ang nagastos ay ang siningil ayon sa bawat platform. Walang idinadagdag ang LynkOmni.",
+  "adp_f_results": "Ang platform ang nagbibilang ng mga resulta. Ang LynkOmni ang nagbibilang ng tunay na order, isang beses lang bawat isa.",
+  "adp_i_answer": "Sumulat ng sagot",
+  "adp_m_rows": "Suriin ang mga hanay"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Amatangazo yawe",
   "adp_new": "Itangazo rishya",
@@ -330,6 +330,24 @@
   "adp_m_title": "Shyiramo imirongo ivuye mu mbonerahamwe y'ibarura",
   "adp_m_check": "Genzura",
   "adp_a_client": "Utanga akazi",
-  "adp_label": "Akarango"
+  "adp_label": "Akarango",
+  "adp_p_title": "Ibisigara nyuma y'amatangazo",
+  "adp_p_costs": "Ibicuruzwa, kugeza ku mukiriya, amafaranga ya serivisi n'umusoro",
+  "adp_p_unknown": "Komande {n} ntizirabona ikiguzi. Ibisigara rero bishobora guhinduka.",
+  "adp_y_title": "Impamvu byahindutse",
+  "adp_y_mu": "Hakoreshejwe amafaranga menshi: hiyongereyeho ibisubizo hafi {n}.",
+  "adp_y_md": "Hakoreshejwe amafaranga make: hagabanutseho ibisubizo hafi {n}.",
+  "adp_y_pu": "Buri gisubizo cyahendutse: hiyongereyeho ibisubizo hafi {n}.",
+  "adp_y_pd": "Buri gisubizo cyahenze: hagabanutseho ibisubizo hafi {n}.",
+  "adp_y_top": "Ibyinshi byaturutse kuri {name}.",
+  "adp_y_same": "Ni hafi nka mbere.",
+  "adp_w_title": "Kuva ku kubona kugera kuri komande",
+  "adp_w_seen": "Inshuro ryabonywe",
+  "adp_w_none": "{name} ntibivuga.",
+  "adp_f_title": "Uko iyi mibare iboneka",
+  "adp_f_spent": "Ayakoreshejwe ni ayo buri rubuga ruvuga ko rwishyuje. LynkOmni nta cyo yongeraho.",
+  "adp_f_results": "Ibisubizo bibarwa n'urubuga. Komande nyazo zibarwa na LynkOmni, buri yose inshuro imwe gusa.",
+  "adp_i_answer": "Andika igisubizo",
+  "adp_m_rows": "Genzura imirongo"
  }
 }

@@ -29,7 +29,7 @@ class AdPlatform:
         raise NotImplementedError
 
     def look(self, ref):
-        """What the platform says now: {"limit", "spent", "results", "claimed", "state": "checking"|"running"|"refused"|"stopped"|"blocked", "why", "adverts": {format: reason code}}."""
+        """What the platform says now: {"limit", "spent", "results", "claimed", "seen" and "clicks" where the platform says them, "state": "checking"|"running"|"refused"|"stopped"|"blocked", "why", "adverts": {format: reason code}}."""
         raise NotImplementedError
 
     # ---- what people write under the adverts; a platform without this simply has nothing to say

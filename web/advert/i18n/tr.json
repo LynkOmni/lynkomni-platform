@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Reklamlarınız",
   "adp_new": "Yeni reklam",
@@ -330,6 +330,24 @@
   "adp_m_title": "Elektronik tablodan satır yapıştır",
   "adp_m_check": "Denetle",
   "adp_a_client": "İş veren",
-  "adp_label": "Etiket"
+  "adp_label": "Etiket",
+  "adp_p_title": "Reklamlardan sonra kalan",
+  "adp_p_costs": "Mal, teslimat, ücretler ve vergi",
+  "adp_p_unknown": "{n} siparişin maliyeti henüz yok. Kalan tutar bu yüzden değişebilir.",
+  "adp_y_title": "Neden değişti",
+  "adp_y_mu": "Daha çok para harcandı: yaklaşık {n} sonuç fazla.",
+  "adp_y_md": "Daha az para harcandı: yaklaşık {n} sonuç eksik.",
+  "adp_y_pu": "Her sonuç daha ucuza geldi: yaklaşık {n} sonuç fazla.",
+  "adp_y_pd": "Her sonuç daha pahalıya geldi: yaklaşık {n} sonuç eksik.",
+  "adp_y_top": "Çoğu buradan geldi: {name}.",
+  "adp_y_same": "Neredeyse önceki gibi.",
+  "adp_w_title": "Görülmeden siparişe",
+  "adp_w_seen": "Kaç kez görüldü",
+  "adp_w_none": "{name} bunu bildirmiyor.",
+  "adp_f_title": "Bu rakamlar nasıl oluşur",
+  "adp_f_spent": "Harcama, her platformun aldığını söylediği tutardır. LynkOmni hiçbir şey eklemez.",
+  "adp_f_results": "Sonuçları platform sayar. Gerçek siparişleri LynkOmni sayar, her birini yalnızca bir kez.",
+  "adp_i_answer": "Yanıt yaz",
+  "adp_m_rows": "Satırları kontrol et"
  }
 }

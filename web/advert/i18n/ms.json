@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Iklan anda",
   "adp_new": "Iklan baharu",
@@ -330,6 +330,24 @@
   "adp_m_title": "Tampal baris dari hamparan",
   "adp_m_check": "Semak",
   "adp_a_client": "Pemberi kerja",
-  "adp_label": "Label"
+  "adp_label": "Label",
+  "adp_p_title": "Baki selepas iklan",
+  "adp_p_costs": "Barang, penghantaran, yuran dan cukai",
+  "adp_p_unknown": "{n} pesanan belum ada kos. Jadi bakinya masih boleh berubah.",
+  "adp_y_title": "Mengapa ia berubah",
+  "adp_y_mu": "Lebih banyak wang dibelanjakan: sekitar {n} keputusan lebih.",
+  "adp_y_md": "Kurang wang dibelanjakan: sekitar {n} keputusan kurang.",
+  "adp_y_pu": "Setiap keputusan lebih murah: sekitar {n} keputusan lebih.",
+  "adp_y_pd": "Setiap keputusan lebih mahal: sekitar {n} keputusan kurang.",
+  "adp_y_top": "Kebanyakannya datang dari {name}.",
+  "adp_y_same": "Hampir sama seperti dahulu.",
+  "adp_w_title": "Daripada dilihat hingga dipesan",
+  "adp_w_seen": "Berapa kali dilihat",
+  "adp_w_none": "{name} tidak menyatakan ini.",
+  "adp_f_title": "Cara angka ini dibuat",
+  "adp_f_spent": "Perbelanjaan ialah jumlah yang dicaj menurut setiap platform. LynkOmni tidak menambah sebarang kos.",
+  "adp_f_results": "Keputusan dikira oleh platform. Pesanan sebenar dikira oleh LynkOmni, setiap satu sekali sahaja.",
+  "adp_i_answer": "Tulis jawapan",
+  "adp_m_rows": "Semak baris"
  }
 }

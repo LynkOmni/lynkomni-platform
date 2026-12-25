@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Tus anuncios",
   "adp_new": "Nuevo anuncio",
@@ -330,6 +330,24 @@
   "adp_m_title": "Pegar filas de una hoja de cálculo",
   "adp_m_check": "Comprobar",
   "adp_a_client": "Cliente profesional",
-  "adp_label": "Etiqueta"
+  "adp_label": "Etiqueta",
+  "adp_p_title": "Lo que queda después de los anuncios",
+  "adp_p_costs": "Productos, entrega, comisiones e impuestos",
+  "adp_p_unknown": "{n} pedidos aún no tienen costes. Lo que queda puede cambiar.",
+  "adp_y_title": "Por qué cambió",
+  "adp_y_mu": "Se gastó más dinero: unos {n} resultados más.",
+  "adp_y_md": "Se gastó menos dinero: unos {n} resultados menos.",
+  "adp_y_pu": "Cada resultado costó menos: unos {n} resultados más.",
+  "adp_y_pd": "Cada resultado costó más: unos {n} resultados menos.",
+  "adp_y_top": "La mayor parte vino de {name}.",
+  "adp_y_same": "Casi igual que antes.",
+  "adp_w_title": "De ver a pedir",
+  "adp_w_seen": "Veces visto",
+  "adp_w_none": "{name} no lo dice.",
+  "adp_f_title": "Cómo se hacen estas cifras",
+  "adp_f_spent": "Lo gastado es lo que cada plataforma dice haber cobrado. LynkOmni no añade nada.",
+  "adp_f_results": "Los resultados los cuenta la plataforma. Los pedidos reales los cuenta LynkOmni, cada uno una sola vez.",
+  "adp_i_answer": "Escribir una respuesta",
+  "adp_m_rows": "Comprobar las filas"
  }
 }

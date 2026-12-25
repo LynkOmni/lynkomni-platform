@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Izikhangiso zakho",
   "adp_new": "Isikhangiso esisha",
@@ -330,6 +330,24 @@
   "adp_m_title": "Namathisela imigqa evela kuspredishithi",
   "adp_m_check": "Hlola",
   "adp_a_client": "Onikeza umsebenzi",
-  "adp_label": "Ilebula"
+  "adp_label": "Ilebula",
+  "adp_p_title": "Okusalayo ngemva kwezikhangiso",
+  "adp_p_costs": "Izimpahla, ukulethwa, izimali zesevisi nentela",
+  "adp_p_unknown": "Ama-oda angu-{n} awakabi nazo izindleko. Ngakho okusalayo kungashintsha.",
+  "adp_y_title": "Kungani kushintshile",
+  "adp_y_mu": "Kusetshenziswe imali eningi: cishe imiphumela engu-{n} ngaphezulu.",
+  "adp_y_md": "Kusetshenziswe imali encane: cishe imiphumela engu-{n} ngaphansi.",
+  "adp_y_pu": "Umphumela ngamunye ubushibhile: cishe imiphumela engu-{n} ngaphezulu.",
+  "adp_y_pd": "Umphumela ngamunye ubize kakhulu: cishe imiphumela engu-{n} ngaphansi.",
+  "adp_y_top": "Okuningi kuvele ku-{name}.",
+  "adp_y_same": "Cishe kufana nakuqala.",
+  "adp_w_title": "Kusukela ekubonweni kuya ku-oda",
+  "adp_w_seen": "Izikhathi ebonwe ngazo",
+  "adp_w_none": "I-{name} ayikusho lokhu.",
+  "adp_f_title": "Zakhiwa kanjani lezi zibalo",
+  "adp_f_spent": "Okusetshenzisiwe yilokho inkundla ngayinye ethi ikukhokhisile. I-LynkOmni ayengezi lutho.",
+  "adp_f_results": "Imiphumela ibalwa yinkundla. Ama-oda angempela abalwa yi-LynkOmni, ngalinye kanye kuphela.",
+  "adp_i_answer": "Bhala impendulo",
+  "adp_m_rows": "Hlola imigqa"
  }
 }

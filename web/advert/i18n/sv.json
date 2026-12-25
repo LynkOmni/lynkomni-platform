@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Dina annonser",
   "adp_new": "Ny annons",
@@ -330,6 +330,24 @@
   "adp_m_title": "Klistra in rader från ett kalkylark",
   "adp_m_check": "Kontrollera",
   "adp_a_client": "Klient",
-  "adp_label": "Etikett"
+  "adp_label": "Etikett",
+  "adp_p_title": "Vad som blir kvar efter annonserna",
+  "adp_p_costs": "Varor, leverans, avgifter och skatt",
+  "adp_p_unknown": "{n} beställningar har inga kostnader än. Det som blir kvar kan ändras.",
+  "adp_y_title": "Varför det ändrades",
+  "adp_y_mu": "Mer pengar lades ut: ungefär {n} fler resultat.",
+  "adp_y_md": "Mindre pengar lades ut: ungefär {n} färre resultat.",
+  "adp_y_pu": "Varje resultat kostade mindre: ungefär {n} fler resultat.",
+  "adp_y_pd": "Varje resultat kostade mer: ungefär {n} färre resultat.",
+  "adp_y_top": "Det mesta kom från {name}.",
+  "adp_y_same": "Nästan som förut.",
+  "adp_w_title": "Från sedd till beställd",
+  "adp_w_seen": "Gånger sedd",
+  "adp_w_none": "{name} säger inte detta.",
+  "adp_f_title": "Så görs siffrorna",
+  "adp_f_spent": "Utlagt är vad varje plattform säger att den tog betalt. LynkOmni lägger inte till något.",
+  "adp_f_results": "Resultaten räknar plattformen. Riktiga beställningar räknar LynkOmni, var och en bara en gång.",
+  "adp_i_answer": "Skriv ett svar",
+  "adp_m_rows": "Kontrollera raderna"
  }
 }

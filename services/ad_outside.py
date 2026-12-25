@@ -4,7 +4,7 @@ joined, and otherwise from the business's own shop through order(). The log hold
 import time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_formats as F, ad_learn as L, ad_manage as M, ad_reach as Q, ad_results as T
+from core import ad_campaign as K, ad_formats as F, ad_insight as N, ad_learn as L, ad_manage as M, ad_reach as Q, ad_results as T
 from core.regions import enabled
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
 from services.ad_control import AdControl
@@ -306,9 +306,12 @@ class AdOutside:
         return out
 
     # ---- orders and one honest count
-    def order(self, org, order_id, code, state="confirmed"):
-        """A confirmed sale, or its return. code: the ad code of the link the order began from ("" for none). The same order counts once."""
-        self.orders.setdefault(org, {})[order_id] = {"id": order_id, "code": code, "state": state}
+    def order(self, org, order_id, code, state="confirmed", money=None):
+        """A confirmed sale, or its return. code: the ad code of the link the order began from ("" for none). The same order counts once.
+        money: {value, goods, delivery, fees, tax} in US cents, what is not known yet left out; a later call adds to it."""
+        if set(money or ()) - {"value", *N.COSTS} or any(not isinstance(v, int) or v < 0 for v in (money or {}).values()): raise ValueError("money")
+        was = self.orders.setdefault(org, {}).get(order_id, {})
+        self.orders[org][order_id] = {**was, **(money or {}), "id": order_id, "code": code, "state": state}
 
     def truth(self, who, i):
         self._mine(who, i); return self.truth_of(i)
@@ -326,6 +329,25 @@ class AdOutside:
         for i in mine:
             for k, r in self.truth_of(i)["platforms"].items(): t = truth.setdefault(K.platform_of(k), [0, 0]); t[0] += r["counted"]; t[1] += r["claimed"]
         return {**{by: T.table(runs, by, a, b) for by in ("platform", "campaign", "day")}, "total": T.total(runs, a, b), "before": T.total(runs, 2 * a - b - 1, a - 1), "orders": truth}
+
+    def left(self, who):
+        """What is left after goods, delivery, fees, tax and the adverts themselves, by campaign, the best first."""
+        org = self._org(who); rows = N.left([{**{k: o.get(k) for k in ("value", *N.COSTS)}, "by": o["code"].split(".", 1)[0], "state": o["state"]} for o in self.orders.get(org, {}).values()],
+                                            {i: sum(x["spent"] for x in c["reach"].p.values()) for i, c in self.camps.items() if c["org"] == org})
+        return [[i, *rows[i]] for i in N.best(rows)]
+
+    def why(self, who, a, b):
+        """Why the results from day a to day b differ from the same length of time before."""
+        org = self._org(who); runs = [{"id": i, "days": c["by_day"]} for i, c in self.camps.items() if c["org"] == org]; was, now = ({r[0]: [r[1], r[2]] for r in T.table(runs, "platform", *d)} for d in ((2 * a - b - 1, a - 1), (a, b)))
+        w = N.why(was, now); return {**w, "says": N.says(w, sum(v[1] for v in was.values()))}
+
+    def path(self, who, i):
+        """From seen to ordered for one campaign: [seen, clicks, orders, platforms that do not say]."""
+        c = self._mine(who, i); rows = {}
+        for k, v in c["seen"].items():
+            r = rows.setdefault(K.platform_of(k), {"seen": 0, "clicks": 0})
+            for n in ("seen", "clicks"): r[n] = None if r[n] is None or v.get(n) is None else r[n] + v[n]
+        seen, clicks, silent = N.path(rows); return [seen, clicks, sum(r["counted"] for r in self.truth_of(i)["platforms"].values()), silent]
 
     def report(self, who, i):
         c = self._mine(who, i); r = c["reach"]

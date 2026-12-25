@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Tallace-tallacenka",
   "adp_new": "Sabuwar talla",
@@ -330,6 +330,24 @@
   "adp_m_title": "Liƙa layuka daga takardar lissafi",
   "adp_m_check": "Duba",
   "adp_a_client": "Mai ba da aiki",
-  "adp_label": "Alama"
+  "adp_label": "Alama",
+  "adp_p_title": "Abin da ya rage bayan talla",
+  "adp_p_costs": "Kaya, isarwa, kuɗin aiki da haraji",
+  "adp_p_unknown": "Oda {n} ba su da kuɗin kashewa tukuna. Don haka ragowar na iya canzawa.",
+  "adp_y_title": "Dalilin da ya canza",
+  "adp_y_mu": "An kashe ƙarin kuɗi: kusan sakamako {n} ƙari.",
+  "adp_y_md": "An kashe kuɗi kaɗan: kusan sakamako {n} ƙasa.",
+  "adp_y_pu": "Kowane sakamako ya yi arha: kusan sakamako {n} ƙari.",
+  "adp_y_pd": "Kowane sakamako ya yi tsada: kusan sakamako {n} ƙasa.",
+  "adp_y_top": "Yawanci daga {name} ya fito.",
+  "adp_y_same": "Kusan kamar da.",
+  "adp_w_title": "Daga gani zuwa oda",
+  "adp_w_seen": "Sau nawa aka gani",
+  "adp_w_none": "{name} ba ya faɗin wannan.",
+  "adp_f_title": "Yadda ake samun waɗannan lambobi",
+  "adp_f_spent": "Abin da aka kashe shi ne abin da kowane dandali ya ce ya caja. LynkOmni ba ya ƙara komai.",
+  "adp_f_results": "Dandali ne ke ƙidaya sakamako. LynkOmni ke ƙidaya oda na gaske, kowace sau ɗaya kawai.",
+  "adp_i_answer": "Rubuta amsa",
+  "adp_m_rows": "Duba layuka"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Ihre Anzeigen",
   "adp_new": "Neue Anzeige",
@@ -330,6 +330,24 @@
   "adp_m_title": "Zeilen aus einer Tabellenkalkulation einfügen",
   "adp_m_check": "Prüfen",
   "adp_a_client": "Auftraggeber",
-  "adp_label": "Etikett"
+  "adp_label": "Etikett",
+  "adp_p_title": "Was nach den Anzeigen bleibt",
+  "adp_p_costs": "Ware, Lieferung, Gebühren und Steuern",
+  "adp_p_unknown": "{n} Bestellungen haben noch keine Kosten. Der Rest kann sich also ändern.",
+  "adp_y_title": "Warum es sich geändert hat",
+  "adp_y_mu": "Mehr Geld ausgegeben: etwa {n} Ergebnisse mehr.",
+  "adp_y_md": "Weniger Geld ausgegeben: etwa {n} Ergebnisse weniger.",
+  "adp_y_pu": "Jedes Ergebnis kostete weniger: etwa {n} Ergebnisse mehr.",
+  "adp_y_pd": "Jedes Ergebnis kostete mehr: etwa {n} Ergebnisse weniger.",
+  "adp_y_top": "Das meiste kam von {name}.",
+  "adp_y_same": "Fast wie zuvor.",
+  "adp_w_title": "Vom Sehen zur Bestellung",
+  "adp_w_seen": "Wie oft gesehen",
+  "adp_w_none": "{name} sagt das nicht.",
+  "adp_f_title": "Wie diese Zahlen entstehen",
+  "adp_f_spent": "Ausgegeben ist, was jede Plattform berechnet hat. LynkOmni schlägt nichts auf.",
+  "adp_f_results": "Ergebnisse zählt die Plattform. Echte Bestellungen zählt LynkOmni, jede nur einmal.",
+  "adp_i_answer": "Antwort schreiben",
+  "adp_m_rows": "Zeilen prüfen"
  }
 }

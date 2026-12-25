@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Matangazo yako",
   "adp_new": "Tangazo jipya",
@@ -330,6 +330,24 @@
   "adp_m_title": "Bandika safu kutoka lahajedwali",
   "adp_m_check": "Kagua",
   "adp_a_client": "Mwajiri wa kazi",
-  "adp_label": "Lebo"
+  "adp_label": "Lebo",
+  "adp_p_title": "Kinachobaki baada ya matangazo",
+  "adp_p_costs": "Bidhaa, uwasilishaji, ada na kodi",
+  "adp_p_unknown": "Oda {n} bado hazina gharama. Kwa hiyo kinachobaki kinaweza kubadilika.",
+  "adp_y_title": "Kwa nini ilibadilika",
+  "adp_y_mu": "Pesa zaidi zilitumika: takriban matokeo {n} zaidi.",
+  "adp_y_md": "Pesa kidogo zilitumika: takriban matokeo {n} pungufu.",
+  "adp_y_pu": "Kila tokeo liligharimu kidogo: takriban matokeo {n} zaidi.",
+  "adp_y_pd": "Kila tokeo liligharimu zaidi: takriban matokeo {n} pungufu.",
+  "adp_y_top": "Sehemu kubwa ilitoka {name}.",
+  "adp_y_same": "Karibu kama awali.",
+  "adp_w_title": "Kutoka kuonekana hadi kuagizwa",
+  "adp_w_seen": "Mara ilipoonekana",
+  "adp_w_none": "{name} haisemi hili.",
+  "adp_f_title": "Jinsi takwimu hizi zinavyopatikana",
+  "adp_f_spent": "Matumizi ni kiasi ambacho kila jukwaa linasema limetoza. LynkOmni haiongezi chochote.",
+  "adp_f_results": "Matokeo huhesabiwa na jukwaa. Oda halisi huhesabiwa na LynkOmni, kila moja mara moja tu.",
+  "adp_i_answer": "Andika jibu",
+  "adp_m_rows": "Kagua safu"
  }
 }

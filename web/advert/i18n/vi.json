@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -330,6 +330,24 @@
   "adp_m_title": "Dán các dòng từ bảng tính",
   "adp_m_check": "Kiểm tra",
   "adp_a_client": "Bên thuê",
-  "adp_label": "Nhãn"
+  "adp_label": "Nhãn",
+  "adp_p_title": "Còn lại gì sau quảng cáo",
+  "adp_p_costs": "Hàng hóa, giao hàng, phí và thuế",
+  "adp_p_unknown": "{n} đơn hàng chưa có chi phí. Vì vậy phần còn lại có thể thay đổi.",
+  "adp_y_title": "Vì sao thay đổi",
+  "adp_y_mu": "Chi nhiều tiền hơn: thêm khoảng {n} kết quả.",
+  "adp_y_md": "Chi ít tiền hơn: bớt khoảng {n} kết quả.",
+  "adp_y_pu": "Mỗi kết quả rẻ hơn: thêm khoảng {n} kết quả.",
+  "adp_y_pd": "Mỗi kết quả đắt hơn: bớt khoảng {n} kết quả.",
+  "adp_y_top": "Phần lớn đến từ {name}.",
+  "adp_y_same": "Gần như trước.",
+  "adp_w_title": "Từ lúc xem đến khi đặt hàng",
+  "adp_w_seen": "Số lần được xem",
+  "adp_w_none": "{name} không cho biết điều này.",
+  "adp_f_title": "Các con số này được tính thế nào",
+  "adp_f_spent": "Tiền đã chi là số mỗi nền tảng nói đã thu. LynkOmni không cộng thêm gì.",
+  "adp_f_results": "Kết quả do nền tảng đếm. Đơn hàng thật do LynkOmni đếm, mỗi đơn chỉ một lần.",
+  "adp_i_answer": "Viết câu trả lời",
+  "adp_m_rows": "Kiểm tra các hàng"
  }
 }

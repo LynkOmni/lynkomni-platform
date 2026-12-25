@@ -11,6 +11,7 @@ import type { AdKnown, AdPair } from "./adlearn.js";
 import { AdControlPage } from "./adcontrolview.js";
 import { AdInboxPage } from "./adinboxview.js";
 import type { AdTalk } from "./adinboxview.js";
+import type { AdMoneyOrder, AdPathRow } from "./adinsight.js";
 import { adRows, adStateNow, adTooDear } from "./admanage.js";
 import type { AdRow, AdStateNow } from "./admanage.js";
 import { AdReach, adSplit, adTruth } from "./adreach.js";
@@ -31,7 +32,7 @@ import type { Notice } from "./errorbox.js";
 
 export interface AdoLook extends StudioLook { lang: string; money: (cents: number) => string; language: string; day: (day: number) => string; country: (code: string) => string }
 export interface AdoHost { products?: () => readonly AdGood[]; today: () => number; countries: () => string[]; home: () => string; online: () => boolean; plan: string; practice: boolean; later: (fn: () => void) => void; log: (type: string, payload: Record<string, unknown>) => void }
-interface AdoCamp { id: string; name: string; text: string; reach: AdReach; by: Record<string, string[]>; results: Record<string, number>; truth: AdTruth | null; why: string[]; c?: AdCampaign; loss?: number; days?: AdDays; known?: AdKnown; label?: string; most?: number }
+interface AdoCamp { id: string; name: string; text: string; reach: AdReach; by: Record<string, string[]>; results: Record<string, number>; truth: AdTruth | null; why: string[]; c?: AdCampaign; loss?: number; days?: AdDays; known?: AdKnown; label?: string; most?: number; path?: Record<string, AdPathRow> }
 /** Two campaigns that differ in their words only (services/ad_outside.py test): its last day is fixed, and a person chooses. */
 interface AdoTest { id: string; arms: [string, string]; first: number; last: number; chosen: boolean }
 /** A campaign kept on this device until it is sent: its words and choices, never its photos (files are too big to keep). */
@@ -64,7 +65,7 @@ export class AdOut {
   name = ""; text = ""; head = ""; total = "50.00"; chosen: string[] = []; studio = new AdStudio("places", () => this.h.products?.() ?? []); private n = 0;
   quick = false; goal = "visits"; where = ""; near = ""; km = ""; adults = false; timed = false; days: number[] = [0, 1, 2, 3, 4]; from = "08:00"; to = "18:00"; first = ""; last = ""; long = "7"; loss = "";
   share = "1"; at = 0; groups: AdoGroup[] = []; show: (typeof ADO_SHOW)[number] = "all"; find = ""; picked: string[] = []; page: "list" | "results" | "inbox" | "control" | "bring" = "list"; span = 7; private doc: OutDoc | null = null; private from_ = 0; private look: AdoLook | null = null;
-  clients: AdoClients | null = null; id = ""; label = ""; most = ""; bring = ""; report: AdRow[] | null = null;
+  money: AdMoneyOrder[] = []; clients: AdoClients | null = null; id = ""; label = ""; most = ""; bring = ""; report: AdRow[] | null = null;
   lists: AdoList[] = []; list = ""; tests: AdoTest[] = []; test = false; other = ""; tdays = "14";
   inbox: AdInboxPage; control: AdControlPage;
   constructor(private h: AdoHost, private cents: (v: string) => number) { this.inbox = new AdInboxPage({ now: () => Date.now() / 1000, platform: (k) => this.name_(k), campaign: (id) => this.camps.find((c) => c.id === id)?.name ?? "", ask: (fn) => { if (h.practice) h.later(fn); }, log: h.log });
@@ -129,7 +130,7 @@ export class AdOut {
   }
   private results(L: AdoLook): string {
     const orders: Record<string, [number, number]> = {}; for (const c of this.camps) for (const [k, r] of Object.entries(c.truth?.platforms ?? {})) { const o = (orders[adPlatformOf(k)] ??= [0, 0]); o[0] += r.counted; o[1] += r.claimed; }
-    const r = adResultsHtml(L, { runs: this.camps.map((c) => ({ id: c.id, days: c.days ?? {} })), names: Object.fromEntries(this.camps.map((c) => [c.id, c.name])), today: this.h.today(), span: this.span, orders, platform: (k) => this.name_(k) }); this.doc = r.doc;
+    const r = adResultsHtml(L, { runs: this.camps.map((c) => ({ id: c.id, days: c.days ?? {} })), names: Object.fromEntries(this.camps.map((c) => [c.id, c.name])), today: this.h.today(), span: this.span, orders, platform: (k) => this.name_(k), money: this.money, spent: Object.fromEntries(this.camps.map((c) => [c.id, this.spent(c)])), path: Object.assign({}, ...this.camps.map((c) => c.path ?? {})) as Record<string, AdPathRow> }); this.doc = r.doc;
     return `<p class="sv-btns">${this.btn(L, "o_page:list", "adp_back")}</p><h2>${L.esc(L.t("adp_o_results"))}</h2>${this.h.practice ? `<p class="sv-note sv-sample">${L.esc(L.t("adp_o_practice"))}</p>` : ""}${r.html}`;
   }
   /** What this money could bring, from this business's own last days only, or the plain word that they say too little. */
@@ -170,7 +171,7 @@ export class AdOut {
     const { t, esc } = L, num = (n: number): string => new Intl.NumberFormat(L.locale).format(n), day = adoIso(this.h.today()), good = this.report?.filter((r) => !r.wrong.length).length ?? 0;
     const say: Readonly<Record<string, () => string>> = { known: () => t("adp_e_known"), name: () => t("adp_e_name"), words: () => t("adp_e_words"), platform: () => t("adp_e_platform"), least: () => t("adp_e_least", { n: L.money(AD_LEAST) }), date: () => t("adp_e_date", { n: day }), past: () => t("adp_e_past"), order: () => t("adp_e_order"), longest: () => t("adp_e_longest", { n: 366 }) };
     return `<p class="sv-btns">${this.btn(L, "o_page:list", "adp_back")}</p><h2>${esc(t("adp_m_title"))}</h2><p class="sv-note" id="adoBringHow">${esc(t("adp_m_hint", { n: day }))}</p>
-      <label class="sv-field" for="adoBring"><span>${esc(t("adp_m_title"))}</span><textarea id="adoBring" rows="5" data-in="adp:o_bring" data-draft="adp:o_bring" aria-describedby="adoBringHow" placeholder="${esc(`${t("adp_x_bread")}; ${t("adp_x_bread")}; TikTok; 50; ${day}; ${day}`)}">${esc(this.bring)}</textarea></label><p class="sv-btns">${this.btn(L, "o_check", "adp_m_check", !good)}</p>
+      <label class="sv-field" for="adoBring"><span>${esc(t("adp_m_title"))}</span><textarea id="adoBring" rows="5" data-in="adp:o_bring" data-draft="adp:o_bring" aria-describedby="adoBringHow" placeholder="${esc(`${t("adp_x_bread")}; ${t("adp_x_bread")}; TikTok; 50; ${day}; ${day}`)}">${esc(this.bring)}</textarea></label><p class="sv-btns">${this.btn(L, "o_check", "adp_m_rows", !good)}</p>
       ${this.report ? `<p><strong>${esc(t("adp_m_ready", { n: num(good) }))}</strong></p>${good ? `<p class="sv-btns">${this.btn(L, "o_takein", "adp_m_keep", true)}</p>` : ""}${this.report.some((r) => r.wrong.length) ? `<ul class="sv-rows">${this.report.filter((r) => r.wrong.length).map((r) => `<li><span class="sv-main"><span class="sv-nm">${esc(t("adp_m_row", { n: num(r.row) }))}${r.name ? ` · <bdi data-names="off">${esc(r.name)}</bdi>` : ""}</span>${r.wrong.map((w) => `<span class="sv-sub">${esc(say[w]!())}</span>`).join("")}</span></li>`).join("")}</ul>` : ""}` : ""}`;
   }
   private takeIn(): boolean {
@@ -374,6 +375,8 @@ export class AdOut {
     o.lists = [{ id: "l1", name: words, platform: "meta", kind: "show", on: 240 }, { id: "l2", name: words, platform: "meta", kind: "leave", on: 41 }];
     const other = (id: string, name: string, role: "" | "manager"): AdoClients["list"][number] => { const x = new AdOut(h, cents); x.id = id; x.accounts = ["meta"]; if (role) { const r_ = new AdReach(9_000, { meta: 9_000 }); r_.ask(); r_.answer("meta", true); r_.spent("meta", 3_120); x.camps = [{ id: `${id}0`, name: words, text: words, reach: r_, by: { meta: ["meta_feed"] }, results: { meta: 26 }, truth: null, why: [], days: run({ meta: [3_120, 26] }, 6), c: { name: words, goal: "visits", total: 9_000, start: h.today() - 5, end: h.today() + 9, groups: [{ formats: ["meta_feed"], weight: 1, hours: [], who: { countries: [h.home()] } }] } }]; } x.control.team = [{ id: "me", name: "Una", role: role || "reader" }]; return { id, name, role, out: x }; };
     o.clients = { at: "", own: o, list: [other("luna", "Cafe Luna", "manager"), other("mira", "Hotel Mira", "")] }; for (const c of o.clients.list) c.out.clients = o.clients;
+    o.camps[0]!.path = { meta: { seen: 41_200, clicks: 610 }, google: { seen: 9_800, clicks: 402 }, tiktok: { seen: null, clicks: null } };
+    o.money = orders.filter((x) => x.by).map((x, i): AdMoneyOrder => ({ by: "out0", state: x.state, value: 2_500, goods: i === 5 || i === 20 ? null : 1_150, delivery: 200, fees: 75, tax: 0 }));
     o.tests = [{ id: "s", arms: ["test0", "test1"], first: h.today() - 14, last: h.today() - 1, chosen: false }]; return o;
   }
 }

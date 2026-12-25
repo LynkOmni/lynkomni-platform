@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "あなたの広告",
   "adp_new": "新しい広告",
@@ -330,6 +330,24 @@
   "adp_m_title": "表計算ソフトから行を貼り付け",
   "adp_m_check": "確認",
   "adp_a_client": "依頼主",
-  "adp_label": "ラベル"
+  "adp_label": "ラベル",
+  "adp_p_title": "広告の後に残るお金",
+  "adp_p_costs": "商品、配送、手数料、税",
+  "adp_p_unknown": "{n}件の注文はまだ費用が分かりません。残る額は変わることがあります。",
+  "adp_y_title": "変わった理由",
+  "adp_y_mu": "使ったお金が増えました: 結果は約{n}件多いです。",
+  "adp_y_md": "使ったお金が減りました: 結果は約{n}件少ないです。",
+  "adp_y_pu": "1件の結果が安くなりました: 結果は約{n}件多いです。",
+  "adp_y_pd": "1件の結果が高くなりました: 結果は約{n}件少ないです。",
+  "adp_y_top": "主な理由は{name}です。",
+  "adp_y_same": "前とほぼ同じです。",
+  "adp_w_title": "見られてから注文まで",
+  "adp_w_seen": "見られた回数",
+  "adp_w_none": "{name}はこれを知らせていません。",
+  "adp_f_title": "この数字の出し方",
+  "adp_f_spent": "費用は各プラットフォームが請求したと伝えた額です。LynkOmniは何も上乗せしません。",
+  "adp_f_results": "結果はプラットフォームが数えます。実際の注文はLynkOmniが1件につき1回だけ数えます。",
+  "adp_i_answer": "返事を書く",
+  "adp_m_rows": "行を確認する"
  }
 }

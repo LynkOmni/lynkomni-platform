@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "내 광고",
   "adp_new": "새 광고",
@@ -330,6 +330,24 @@
   "adp_m_title": "스프레드시트에서 행 붙여넣기",
   "adp_m_check": "확인",
   "adp_a_client": "의뢰인",
-  "adp_label": "라벨"
+  "adp_label": "라벨",
+  "adp_p_title": "광고 뒤에 남는 돈",
+  "adp_p_costs": "상품, 배송, 수수료, 세금",
+  "adp_p_unknown": "주문 {n}건은 아직 비용이 없습니다. 그래서 남는 돈은 바뀔 수 있습니다.",
+  "adp_y_title": "바뀐 이유",
+  "adp_y_mu": "돈을 더 썼습니다: 결과가 약 {n}건 많습니다.",
+  "adp_y_md": "돈을 덜 썼습니다: 결과가 약 {n}건 적습니다.",
+  "adp_y_pu": "결과 하나가 더 쌌습니다: 결과가 약 {n}건 많습니다.",
+  "adp_y_pd": "결과 하나가 더 비쌌습니다: 결과가 약 {n}건 적습니다.",
+  "adp_y_top": "대부분 {name}에서 나왔습니다.",
+  "adp_y_same": "이전과 거의 같습니다.",
+  "adp_w_title": "본 것부터 주문까지",
+  "adp_w_seen": "본 횟수",
+  "adp_w_none": "{name}: 이 정보를 알려 주지 않습니다.",
+  "adp_f_title": "이 숫자를 계산하는 방법",
+  "adp_f_spent": "쓴 돈은 각 플랫폼이 청구했다고 알린 금액입니다. LynkOmni는 아무것도 더하지 않습니다.",
+  "adp_f_results": "결과는 플랫폼이 셉니다. 실제 주문은 LynkOmni가 하나씩 한 번만 셉니다.",
+  "adp_i_answer": "답장 쓰기",
+  "adp_m_rows": "줄 확인하기"
  }
 }

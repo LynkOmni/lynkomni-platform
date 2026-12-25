@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "I tuoi annunci",
   "adp_new": "Nuovo annuncio",
@@ -330,6 +330,24 @@
   "adp_m_title": "Incolla righe da un foglio di calcolo",
   "adp_m_check": "Verifica",
   "adp_a_client": "Committente",
-  "adp_label": "Etichetta"
+  "adp_label": "Etichetta",
+  "adp_p_title": "Che cosa resta dopo gli annunci",
+  "adp_p_costs": "Merce, consegna, commissioni e tasse",
+  "adp_p_unknown": "{n} ordini non hanno ancora costi. Quello che resta può cambiare.",
+  "adp_y_title": "Perché è cambiato",
+  "adp_y_mu": "Più denaro speso: circa {n} risultati in più.",
+  "adp_y_md": "Meno denaro speso: circa {n} risultati in meno.",
+  "adp_y_pu": "Ogni risultato è costato meno: circa {n} risultati in più.",
+  "adp_y_pd": "Ogni risultato è costato di più: circa {n} risultati in meno.",
+  "adp_y_top": "La maggior parte viene da {name}.",
+  "adp_y_same": "Quasi come prima.",
+  "adp_w_title": "Dalla vista all'ordine",
+  "adp_w_seen": "Volte visto",
+  "adp_w_none": "{name} non lo dice.",
+  "adp_f_title": "Come nascono queste cifre",
+  "adp_f_spent": "La spesa è ciò che ogni piattaforma dice di aver addebitato. LynkOmni non aggiunge nulla.",
+  "adp_f_results": "I risultati li conta la piattaforma. Gli ordini reali li conta LynkOmni, ognuno una sola volta.",
+  "adp_i_answer": "Scrivere una risposta",
+  "adp_m_rows": "Controllare le righe"
  }
 }

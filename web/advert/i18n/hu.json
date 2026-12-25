@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Az ön hirdetései",
   "adp_new": "Új hirdetés",
@@ -330,6 +330,24 @@
   "adp_m_title": "Sorok beillesztése táblázatkezelőből",
   "adp_m_check": "Ellenőrzés",
   "adp_a_client": "Ügyfél",
-  "adp_label": "Címke"
+  "adp_label": "Címke",
+  "adp_p_title": "Mi marad a hirdetések után",
+  "adp_p_costs": "Áru, szállítás, díjak és adó",
+  "adp_p_unknown": "Még költség nélküli rendelés: {n}. A maradék ezért még változhat.",
+  "adp_y_title": "Miért változott",
+  "adp_y_mu": "Több pénz ment el: körülbelül {n} eredménnyel több.",
+  "adp_y_md": "Kevesebb pénz ment el: körülbelül {n} eredménnyel kevesebb.",
+  "adp_y_pu": "Egy eredmény olcsóbb volt: körülbelül {n} eredménnyel több.",
+  "adp_y_pd": "Egy eredmény drágább volt: körülbelül {n} eredménnyel kevesebb.",
+  "adp_y_top": "A legtöbb innen jött: {name}.",
+  "adp_y_same": "Majdnem ugyanaz, mint előtte.",
+  "adp_w_title": "A látástól a rendelésig",
+  "adp_w_seen": "Hányszor látták",
+  "adp_w_none": "{name} ezt nem közli.",
+  "adp_f_title": "Hogyan készülnek ezek a számok",
+  "adp_f_spent": "Az elköltött pénz az, amit az egyes platformok felszámítottak. A LynkOmni semmit sem ad hozzá.",
+  "adp_f_results": "Az eredményeket a platform számolja. A valódi rendeléseket a LynkOmni számolja, mindegyiket csak egyszer.",
+  "adp_i_answer": "Válasz írása",
+  "adp_m_rows": "Sorok ellenőrzése"
  }
 }

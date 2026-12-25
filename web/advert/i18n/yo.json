@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "2bf3b6edab5f82cc1416eb388dcef1df80a20f543024111d7aa9113789676ecd",
+ "source_sha256": "dae9167b09de58838c0681d4ec21a1b49b3d36b26fe9d215c4ae89ee5fd25555",
  "texts": {
   "adp_title": "Àwọn ìpolówó rẹ",
   "adp_new": "Ìpolówó tuntun",
@@ -330,6 +330,24 @@
   "adp_m_title": "Lẹ̀ àwọn ìlà láti inú ìwé ìṣírò",
   "adp_m_check": "Ṣàyẹ̀wò",
   "adp_a_client": "Olùgbanisíṣẹ́",
-  "adp_label": "Àmì"
+  "adp_label": "Àmì",
+  "adp_p_title": "Ohun tó kù lẹ́yìn ìpolówó",
+  "adp_p_costs": "Ọjà, ìfiránṣẹ́, owó iṣẹ́ àti owó orí",
+  "adp_p_unknown": "Ìbéèrè ọjà {n} kò tíì ní iye owó. Nítorí náà ohun tó kù lè yí padà.",
+  "adp_y_title": "Ìdí tó fi yí padà",
+  "adp_y_mu": "A ná owó púpọ̀ sí i: nǹkan bí àbájáde {n} ló pọ̀ sí i.",
+  "adp_y_md": "A ná owó díẹ̀: nǹkan bí àbájáde {n} ló dín kù.",
+  "adp_y_pu": "Àbájáde kọ̀ọ̀kan dínwó: nǹkan bí àbájáde {n} ló pọ̀ sí i.",
+  "adp_y_pd": "Àbájáde kọ̀ọ̀kan wọ́n: nǹkan bí àbájáde {n} ló dín kù.",
+  "adp_y_top": "Èyí tó pọ̀ jù wá láti {name}.",
+  "adp_y_same": "Ó fẹ́rẹ̀ẹ́ dà bíi ti tẹ́lẹ̀.",
+  "adp_w_title": "Láti rírí dé ìbéèrè ọjà",
+  "adp_w_seen": "Iye ìgbà tí a rí i",
+  "adp_w_none": "{name} kì í sọ èyí.",
+  "adp_f_title": "Bí a ṣe ń rí àwọn nọ́ńbà yìí",
+  "adp_f_spent": "Owó tí a ná ni iye tí pèpéle kọ̀ọ̀kan sọ pé òun gbà. LynkOmni kì í fi ohunkóhun kún un.",
+  "adp_f_results": "Pèpéle ló ń ka àbájáde. LynkOmni ló ń ka ìbéèrè ọjà tòótọ́, ẹyọ kọ̀ọ̀kan lẹ́ẹ̀kan ṣoṣo.",
+  "adp_i_answer": "Kọ èsì",
+  "adp_m_rows": "Yẹ àwọn ìlà wò"
  }
 }
