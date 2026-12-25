@@ -215,6 +215,8 @@ class Platform(_Base):
         s.person_side = PersonSide(s)                         # a person's side of dealing with a business: hours, wallet, pre-orders, payslips told, payouts, cards (section 7)
         from services.rewards import Rewards
         s.rewards = Rewards(s)                                # LynkRewards for its members (SERVICES UPDATE 67.4; section 7)
+        from services.reward_offers import RewardOffers
+        s.reward_offers = RewardOffers(s)                     # offers, challenges, referrals, care, liability and trials (section 14)
         from services.wallet import Wallet
         s.wallet = Wallet(s)                                  # gift cards, store credit, scan and pay yourself, orders waiting (SERVICES UPDATE 67.2; section 7)
         from services.card_side import CardSide
