@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-mt+Wbo+zUMqEDpQ7YMXhXWbvQWS9TWTYSt7YWD7nndE=' 'sha256-9bNQRmO8YsLspqPmy56icEEUr6f8N3sLD79xtyrxgCU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-mt+Wbo+zUMqEDpQ7YMXhXWbvQWS9TWTYSt7YWD7nndE=' 'sha256-FCqLmoXgalQ9a7J3lfsP2ApEzCPvq+S5F03xhhy5s2s='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -65164,7 +65164,8 @@ class LiveShared {
         return ps.map((person) => ({ person, owes: c.items.filter((i) => i.by === person).reduce((s, i) => s + i.quantity * i.price, 0) + base + (over-- > 0 ? 1 : 0) }));
     }
     agree(chat, by, shared = 0) { const c = this.chats.get(chat); if (!c || c.opener !== by || c.frozen || c.ended !== null)
-        return { ok: false, why: "chat" }; const o = this.owe(chat, shared); if (!o.some((x) => x.owes))
+        return { ok: false, why: "chat" }; if (!Number.isInteger(shared) || shared < 0)
+        return { ok: false, why: "number" }; const o = this.owe(chat, shared); if (!o.some((x) => x.owes))
         return { ok: false, why: "empty" }; c.frozen = o; return { ok: true }; }
     paid(chat, person, amount, partnerRef) {
         const c = this.chats.get(chat);
@@ -65172,6 +65173,8 @@ class LiveShared {
             return { ok: false, why: "chat" };
         if (c.asked.has(partnerRef))
             return { ok: true };
+        if (!Number.isInteger(amount) || amount <= 0)
+            return { ok: false, why: "number" };
         const owes = c.frozen.find((x) => x.person === person)?.owes;
         if (owes === undefined)
             return { ok: false, why: "person" };
@@ -65765,7 +65768,7 @@ class ChatPaths {
         if (max !== null && this.all.length >= max)
             return { ok: false, why: "plan" };
     } if (!o.name.trim() || !o.steps.length || o.steps.length > TE.path_steps_max)
-        return { ok: false, why: "steps" }; const id = old?.id ?? `pa-${++this.n}`, p = { id, name: o.name.trim(), start: o.start, steps: o.steps.map((s) => ({ ...s, ...(s.choices ? { choices: s.choices.map((c) => ({ ...c })) } : {}) })), by, tried: null, live: old?.live ?? null, approvedBy: old?.approvedBy ?? null }; if (old)
+        return { ok: false, why: "steps" }; const id = old?.id ?? `pa-${++this.n}`, p = { id, name: o.name.trim(), start: o.start, steps: o.steps.map((s) => ({ ...s, ...(s.choices ? { choices: s.choices.map((c) => ({ ...c })) } : {}) })), by, tried: null, live: old?.live ?? null, approvedBy: old?.approvedBy ?? null, running: old?.running ?? null }; if (old)
         this.all[this.all.indexOf(old)] = p;
     else
         this.all.push(p); return { ok: true, id }; }
@@ -65848,7 +65851,7 @@ class ChatPaths {
     switchOn(id, by) { const p = this.all.find((x) => x.id === id); if (!p)
         return { ok: false, why: "missing" }; if (by === p.by)
         return { ok: false, why: "own" }; if (p.tried !== ChatPaths.print(p))
-        return { ok: false, why: "try_first" }; p.live = p.tried; p.approvedBy = by; return { ok: true }; }
+        return { ok: false, why: "try_first" }; p.live = p.tried; p.approvedBy = by; p.running = { start: p.start, steps: p.steps.map((s) => ({ ...s, ...(s.choices ? { choices: s.choices.map((c) => ({ ...c })) } : {}) })) }; return { ok: true }; }
 }
 function practise(now, changed, tests, articles = null) {
     if (tests.length < TE.practice_min)
