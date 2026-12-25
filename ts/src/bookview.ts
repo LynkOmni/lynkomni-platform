@@ -89,7 +89,7 @@ export class BookView {
   }
   private price(b: Bk): string {
     const q = b.quote, m = (n: number): string => boEsc(this.c.money(n, q.currency));
-    const line = q.lines.map((l) => `<li><span>${boEsc(l.what === "night" ? l.tag : l.what === "offer" ? this.t("bo_last_minute") : l.what === "code" ? l.tag : l.n > 1 && l.what === "guest" ? `${this.t("bo_guests")} × ${l.n}` : this.sName(b.service))}</span><span>${m(l.amount)}</span></li>`).join("");
+    const line = q.lines.map((l) => `<li><span>${boEsc(l.what === "night" ? l.tag : l.what === "offer" ? this.t("bo_last_minute") : l.what === "code" || l.what === "tax" ? l.tag : l.n > 1 && l.what === "guest" ? `${this.t("bo_guests")} × ${l.n}` : this.sName(b.service))}</span><span>${m(l.amount)}</span></li>`).join("");
     const more: [string, number][] = [["bo_total", q.total], ["bo_paid", this.B.paidIn(b)], ["bo_to_pay", this.due(b)], ...(b.owed_back ? [["ex_cl_owed_back", b.owed_back] as [string, number]] : [])];
     return `<ul class="rows">${line}${more.map(([w, n]) => `<li><span><strong>${boEsc(this.t(w))}</strong></span><span><strong>${m(n)}</strong></span></li>`).join("")}</ul>`;
   }

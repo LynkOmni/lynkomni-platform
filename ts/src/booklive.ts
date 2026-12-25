@@ -28,8 +28,8 @@ export interface BkService {
   /** For nights: when a room can be entered and must be left, in minutes of the day. */ enter: number; leave: number;
 }
 export interface BkSession { id: string; service: string; from: number; to: number; room: number; seats: readonly string[] | null; stopped: boolean }
-export interface BkAsk { start?: number; date?: string; nights?: number; minutes?: number; session?: string; seats?: readonly string[]; guests: number; groups?: Partial<Record<BkGroup, number>>; prefer?: string; code?: string }
-export interface BkQuote { lines: { what: "price" | "night" | "guest" | "code" | "offer"; n: number; each: number; amount: number; tag: string }[]; total: number; currency: string; deposit: number; late_fee: number; no_show_fee: number; rule: BkRule; free_until: number | null; start: number }
+export interface BkAsk { start?: number; date?: string; nights?: number; minutes?: number; session?: string; seats?: readonly string[]; guests: number; groups?: Partial<Record<BkGroup, number>>; prefer?: string; code?: string; /** The ages of the children among the guests, for taxes that leave them out. */ young?: readonly number[]; /** The agent who holds rooms here. */ agent?: string }
+export interface BkQuote { lines: { what: "price" | "night" | "guest" | "code" | "offer" | "tax"; n: number; each: number; amount: number; tag: string }[]; total: number; currency: string; deposit: number; late_fee: number; no_show_fee: number; rule: BkRule; free_until: number | null; start: number }
 export interface Bk {
   id: string; service: string; units: string[]; session: string | null; seats: string[]; from: number; to: number; guests: number; customer: string; source: BkSource; quote: BkQuote; state: BkState;
   until: number | null; made: number; digest: string | null; paid: { amount: number; ref: string; t: number }[]; back: { amount: number; ref: string; t: number }[]; owed_back: number; cash: boolean;
@@ -74,6 +74,8 @@ export class LiveBooking {
   guards: ((s: BkService, a: BkAsk, from: number, to: number, but: string) => string | null)[] = [];
   /** Offers shown before booking, as a share taken off the price, each with its own line. */
   offersOn: ((s: BkService, a: BkAsk, start: number) => { tag: string; bp: number } | null)[] = [];
+  /** Taxes and set fees that belong in the first price shown, each with its own line (ts/src/hotellive.ts). `net` is the price of each night. */
+  taxesOn: ((s: BkService, a: BkAsk, start: number, net: readonly { date: string; amount: number }[]) => { tag: string; n: number; each: number; amount: number }[])[] = [];
   constructor(public people: readonly { id: string; role: string }[], public now: () => number, private doors: BkDoors) {}
 
   private may(who: string, what: keyof typeof R.roles): boolean { const r = this.people.find((p) => p.id === who)?.role; return !!r && (R.roles[what] as readonly string[]).includes(r); }
@@ -226,17 +228,22 @@ export class LiveBooking {
     let total = lines.reduce((n, l) => n + l.amount, 0);
     for (const f of this.offersOn) { const o = f(s, a, w[0]), off = o ? bkShare(total, o.bp) : 0; if (o && off) { lines.push({ what: "offer", n: 1, each: -off, amount: -off, tag: o.tag }); total -= off; } }
     if (a.code) { const bp = s.codes[a.code]; if (bp === undefined) return "code"; const off = bkShare(total, bp); lines.push({ what: "code", n: 1, each: -off, amount: -off, tag: a.code }); total -= off; }
+    if (this.taxesOn.length) {
+      const nights = lines.filter((l) => l.what === "night"), cut = total, all = nights.reduce((n, l) => n + l.amount, 0); let left = cut;      // what is taken off is shared over the nights, the last takes what is over
+      const net = nights.map((l, i) => { const amount = i === nights.length - 1 ? left : Math.floor((l.amount * cut) / Math.max(1, all)); left -= amount; return { date: l.tag, amount }; });
+      for (const f of this.taxesOn) for (const x of f(s, a, w[0], net)) { lines.push({ what: "tax", ...x }); total += x.amount; }
+    }
     if (!Number.isSafeInteger(total)) return "not_whole";
     const until = R.cancel[s.rule].free_until_s;
     return { lines, total, currency: s.currency, deposit: bkShare(total, s.deposit_bp), late_fee: s.rule === "fixed" ? total : bkShare(total, s.late_bp), no_show_fee: s.rule === "fixed" ? total : bkShare(total, s.no_show_bp), rule: s.rule, free_until: until === null ? null : w[0] - until, start: w[0] };
   }
 
   // ---- booking
-  private fit(s: BkService, a: BkAsk, customer: string, but = ""): { from: number; to: number; units: string[]; seats: string[] } | string {
+  private fit(s: BkService, a: BkAsk, customer: string, but = "", joined = false): { from: number; to: number; units: string[]; seats: string[] } | string {
     const w = this.when(s, a);
     if (typeof w === "string") return w;
     const [from, to] = w;
-    if (from <= this.now()) return "past";
+    if (from <= this.now() && !joined) return "past";                             // one made without a network may have begun before it is sent
     for (const g of this.guards) { const no = g(s, a, from, to, but); if (no) return no; }
     if (s.per_person !== null) { const had = this.bookings.filter((b) => b.service === s.id && b.session === (a.session ?? null) && b.customer === customer && b.id !== but && this.live(b)).reduce((n, b) => n + b.guests, 0); if (had + a.guests > s.per_person) return "per_person"; }
     if (a.session) {
@@ -502,6 +509,22 @@ export class LiveBooking {
     b.customer = to; b.log.push({ t: this.now(), what: "passed_on", by: from }); return { ok: true, id, code: this.ticket(b) };
   }
 
+  // ---- rooms and tables moved by the business
+  /** Other units for the same booking, free for the whole of it from now on. The price and the ticket stay. */
+  toUnits(id: string, units: readonly string[], by: string): BkRes {
+    const b = this.get(id); if (!this.may(by, "desk")) return bkRefuse("not_allowed"); if (!b || !["confirmed", "checked_in", "asked"].includes(b.state)) return bkRefuse("state");
+    if (units.length !== b.units.length || new Set(units).size !== units.length) return bkRefuse("units");
+    if (!units.every((u) => { const x = this.unit(u); return x && (b.units.includes(u) || this.unitFree(x, Math.max(b.from, this.now()), b.to, b.id)); })) return bkRefuse("full");
+    b.units = [...units]; this.index(b); b.log.push({ t: this.now(), what: "moved_room", by }); return { ok: true, id };
+  }
+  /** A stay that ends sooner: the rest of the room is free at once, and the price becomes what the rules shown at booking say. */
+  endsAt(id: string, to: number, quote: BkQuote, by: string): BkRes & { owed_back?: number } {
+    const b = this.get(id); if (!this.may(by, "desk")) return bkRefuse("not_allowed"); if (!b || b.state !== "checked_in" || to >= b.to || to <= b.from) return bkRefuse("state");
+    b.to = to; b.quote = quote; b.log.push({ t: this.now(), what: "leaves_early", by }); this.owe(b, this.paidIn(b) - this.givenBack(b) - quote.total); this.freed(); return { ok: true, id, owed_back: b.owed_back };
+  }
+  /** Bookings from another system keep the price they were made at (ts/src/hotellive.ts checks the list first). */
+  priceKept(id: string, quote: BkQuote, by: string): BkRes { const b = this.get(id); if (!this.may(by, "set_up")) return bkRefuse("not_allowed"); if (!b) return bkRefuse("no_booking"); b.quote = quote; return { ok: true, id }; }
+
   // ---- without a network
   /** Bookings another device made while it was offline, in the order they were made. A clash is kept and waits for a manager. */
   join(list: readonly { key: string; service: string; ask: BkAsk; customer: string; source: BkSource; t: number; digest: string }[]): { added: string[]; clashes: string[]; again: number; refused: string[] } {
@@ -510,7 +533,7 @@ export class LiveBooking {
       if (this.bookings.some((b) => b.log[0]!.what === `offline:${x.key}`)) { out.again++; continue; }
       const s = this.service(x.service), q = s ? this.quote(x.service, x.ask) : "no_service", w = s ? this.when(s, x.ask) : "no_service";
       if (!s || typeof q === "string" || typeof w === "string") { out.refused.push(x.key); continue; }
-      const f = this.fit(s, x.ask, x.customer), ok = typeof f !== "string", id = this.id("bk");
+      const f = this.fit(s, x.ask, x.customer, "", true), ok = typeof f !== "string", id = this.id("bk");
       this.bookings.push({ id, service: s.id, units: ok ? f.units : [], session: x.ask.session ?? null, seats: ok ? f.seats : [...(x.ask.seats ?? [])], from: w[0], to: w[1], guests: x.ask.guests, customer: x.customer, source: x.source, quote: q, state: "confirmed", until: null, made: x.t, digest: x.digest, paid: [], back: [], owed_back: 0, cash: q.total > 0, asked: null, coming: false, fee: 0, first: false,
         log: [{ t: x.t, what: `offline:${x.key}`, by: x.customer }], dispute: null, clash: ok ? null : f, ask: { ...x.ask }, pass: null }); this.index(this.bookings.at(-1)!);
       (ok ? out.added : out.clashes).push(id);

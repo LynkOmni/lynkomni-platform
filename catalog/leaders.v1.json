@@ -1525,6 +1525,41 @@
      "lynkomni": "500 rooms and 10,000 requests in a few seconds with no room sold twice, counted again without the engine",
      "built": true,
      "where": "ts/src/booklive.ts (BKG-20)"
+    },
+    {
+     "id": "hotel_bill",
+     "leader": "A separate hotel system for guest bills, groups and the night closing",
+     "lynkomni": "One bill for each guest with shares that add up exactly, groups for all or none, weekly payments, and a night closing that names every difference",
+     "built": true,
+     "where": "ts/src/hotellive.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "stay_taxes",
+     "leader": "Taxes and fees often added late",
+     "lynkomni": "Every tax and set fee, by night or by arrival, is in the first price and is the bill",
+     "built": true,
+     "where": "ts/src/hotellive.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "hotel_rooms",
+     "leader": "Housekeeping, closed rooms and allotments in a hotel system",
+     "lynkomni": "Cleaning in the order promises can be kept, closed rooms with every booking moved or named, and agents' rooms released to the minute",
+     "built": true,
+     "where": "ts/src/hotellive.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "listing_trust",
+     "leader": "Fake listings found after guests report them",
+     "lynkomni": "No listing opens before six checks, copied pictures wait for a person, and a new payout account waits three days and is checked again",
+     "built": true,
+     "where": "ts/src/hotelguard.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "move_in",
+     "leader": "Moving bookings by hand or by a partner",
+     "lynkomni": "Thousands of coming bookings join after a check, at their own price, none twice; two houses become one",
+     "built": true,
+     "where": "ts/src/hotellive.ts (ts/test/johnny_htl.test.ts)"
     }
    ],
    "tasks_target": 20,
@@ -1576,7 +1611,31 @@
     "FLY-27",
     "FLY-28",
     "FLY-29",
-    "FLY-30"
+    "FLY-30",
+    "HTL-01",
+    "HTL-02",
+    "HTL-03",
+    "HTL-04",
+    "HTL-05",
+    "HTL-07",
+    "HTL-08",
+    "HTL-10",
+    "HTL-11",
+    "HTL-14",
+    "HTL-15",
+    "HTL-16",
+    "HTL-17",
+    "HTL-19",
+    "HTL-20",
+    "HTL-21",
+    "HTL-22",
+    "HTL-23",
+    "HTL-24",
+    "HTL-25",
+    "HTL-26",
+    "HTL-27",
+    "HTL-28",
+    "HTL-29"
    ],
    "status": "building",
    "compared": "2026-12-24"

@@ -140,7 +140,7 @@ function shopHtml(S: BcState, w: BcWorld, L: BcLook, handle: string): string {
 // ---- one place, its times, its seats and its full price
 function priceHtml(L: BcLook, w: BcWorld, q: BkQuote, service: string): string {
   const { t, esc } = L, m = (n: number): string => L.money(n, q.currency);
-  const line = (x: BkQuote["lines"][number]): string => x.what === "night" ? t("bc_for_night", { date: day(L, x.tag) }) : x.what === "offer" ? t("bo_last_minute") : x.what === "code" ? x.tag : x.what === "guest" ? t("bc_each", { n: L.num(x.n), amount: m(x.each) }) : t("bo_total");
+  const line = (x: BkQuote["lines"][number]): string => x.what === "night" ? t("bc_for_night", { date: day(L, x.tag) }) : x.what === "offer" ? t("bo_last_minute") : x.what === "code" || x.what === "tax" ? x.tag : x.what === "guest" ? t("bc_each", { n: L.num(x.n), amount: m(x.each) }) : t("bo_total");
   const lines = q.lines.length > 1 || q.lines[0]?.what === "guest" ? q.lines.map((x) => `<div><dt>${esc(line(x))}</dt><dd>${esc(m(x.amount))}</dd></div>`).join("") : "";
   return `<dl class="bc-sums">${lines}<div class="bc-total${lines ? " sum" : ""}"><dt>${esc(t("bc_full_price"))}</dt><dd>${esc(q.total ? m(q.total) : t("bc_free"))}</dd></div></dl><p class="bc-sub">${esc(q.free_until === null ? t("bo_never_free") : t("bo_free_until", { time: moment(L, w, q.free_until, service) }))}${q.no_show_fee || q.late_fee ? ` ${esc(t("bo_fees", { late: m(q.late_fee), absent: m(q.no_show_fee) }))}` : ""}</p>`;
 }
