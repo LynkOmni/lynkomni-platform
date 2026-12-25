@@ -10,7 +10,7 @@ import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, pageWaiting, panelChange, panelHtml, publicId, randomBelow, stateButtons, appShortFooter } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark, markFor } from "../../../ts/src/brand.js";
-import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/brandview.js";
+import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/avatar.js";
 import { mkAbove, mkFirstDay, mkAct, mkAddress, mkHtml, mkInput, mkPlaceName, mkReceive, mkStart } from "../../../ts/src/marketview.js";
 import type { MkLook, MkPlace, MkShopInfo, MkState, MkWorld } from "../../../ts/src/marketview.js";
 import { pfFix, pfRead } from "../../../ts/src/picturefile.js";
@@ -30,6 +30,7 @@ import { mkRegularMost, mkSpreadBack } from "../../../ts/src/market.js";
 import { MC_LINES } from "../../../ts/src/marketcare.js";
 import type { McRegular } from "../../../ts/src/marketcare.js";
 import type { MkListing, MkReturnRule } from "../../../ts/src/market.js";
+import { ownLookVars } from "../../../ts/src/ownlook.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
 import { wayBackHtml } from "../../../ts/src/wayback.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar, wireSystemBack } from "../../../ts/src/history.js";
@@ -216,6 +217,12 @@ const GUARD = new LeaveGuard(HISTORY_RULES, () => $("#screen"), (k) => t(k));
 /** What the Back arrow names: the place kept for that address (a payment step or a check has none of its own). */
 const placeName = (a: string): string => { const c = TRAIL?.copyOf(a); return !c || c.P.step ? "" : c.P.check === "issuers" ? t("kt_issuers") : c.P.check ? mkPlaceName({ at: "shop", id: c.P.check.shop }, c.M, world(), t) : mkPlaceName(c.M.place, c.M, world(), t); };
 let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "";
+/** A shop's own pages carry its colour; LynkMarket itself, a payment and another shop's page never do (106.9). */
+const COLOURS: Record<string, string> = { corner: "#15803D", music: "#B45309" };
+function ownLook(el: HTMLElement): void {
+  const p = M.place, id = P.step || P.check ? "" : p.at === "shop" ? p.id : p.at === "receive" ? p.shop : p.at === "item" ? world().listings.find((x) => x.id === p.id)?.shop ?? "" : "", body = el.querySelector<HTMLElement>(".pwait");
+  if (body && id) body.style.cssText = ownLookVars(p.at === "item" ? "product_page" : "storefront", { name: "", colour: COLOURS[id] ?? null }, S.dark ? "dark" : "light");
+}
 function draw(): void {
   const el = $("#screen"), was = el.querySelector(".pbody")?.scrollTop ?? 0; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   el.innerHTML = page();
@@ -223,6 +230,7 @@ function draw(): void {
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   const a = address(), out = document.getElementById("address"); if (out) out.textContent = `shop.lynkomni.com${a}`;
   if (a === shown) { const b = el.querySelector(".pbody"); if (b) b.scrollTop = was; }   // the same place keeps its scroll
+  ownLook(el);
   shown = a; wireNotices(el); wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "", protectedNow: () => (P.step ? "payment" : null) });
   pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the page waits well on a first open
   TRAIL?.seen(); BAR?.();

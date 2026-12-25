@@ -2,6 +2,9 @@
  *  no app and no account. See the wait before taking a ticket, join (the link, LynkChat or a basic phone, as the place's
  *  plan and the country's partner allow), follow the place in the queue, Running late once, Leave queue, "Please come now", and the
  *  place's public queue page. The buttons beside it play reception and the counters. Never a name; the phone number is never shown. */
+import { ownHeadHtml, ownLookVars } from "../../../ts/src/ownlook.js";
+import { setBrandPlaceholders } from "../../../ts/src/avatar.js";
+import { markFor } from "../../../ts/src/brand.js";
 import { hardwareNoneHtml } from "../../../ts/src/devicenote.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, panelChange, panelHtml, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
@@ -35,13 +38,17 @@ const DM = new DeviceMode(DEVICES, "smartphone");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => null, back: () => undefined, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
 
 const WAIT = new PageWait();
+setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: "", edit: "" });
+/** The place's own look on its own page (106.9). */
+const OWN = (): { name: string; colour: string } => ({ name: t("sample_shop"), colour: "#15803D" });
 function draw(): void {
   const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   Q.tier = S.tier as AtTier;
   const tabs = `<div class="qp-tabs" role="tablist" data-order="alpha" data-menu="queue">${(["ticket", "public"] as const).map((k) => `<button type="button" role="tab" aria-selected="${S.tab === k}" data-act="tab:${k}">${esc(t(`qp_tab_${k}`))}</button>`).join("")}</div>`;
-  el.innerHTML = `<p class="qp-addr" dir="ltr">shop.lynkomni.com/sample.place/queue</p>${tabs}<div class="qp-body" role="tabpanel">${S.tab === "ticket" ? quPhoneView(Q, look()) : quPublicView(Q, look())}${S.online ? "" : `<p class="notice" role="status">${esc(t("qp_offline"))}</p>`}</div>${Q.plan.own_logo ? "" : look().powered}`;
+  el.innerHTML = `<p class="qp-addr" dir="ltr">shop.lynkomni.com/sample.place/queue</p>${ownHeadHtml(OWN())}${tabs}<div class="qp-body" role="tabpanel">${S.tab === "ticket" ? quPhoneView(Q, look()) : quPublicView(Q, look())}${S.online ? "" : `<p class="notice" role="status">${esc(t("qp_offline"))}</p>`}</div>${Q.plan.own_logo ? "" : look().powered}`;
+  el.style.cssText = ownLookVars("queue_page", OWN(), S.dark ? "dark" : "light");
   const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = quDriver(Q, look());
   pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83
 }

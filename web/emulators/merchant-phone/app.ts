@@ -18,7 +18,8 @@ import { ACCESS_KINDS, AccessGate, BASE_ROLES, accessState, deviceAccessHtml, pe
 import type { Access, AccessState, PmPerson } from "../../../ts/src/permissions.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
 import { outsideShown } from "../../../ts/src/waysin.js";
-import { avatarHtml, setBrandPlaceholders, brandSettingsHtml, brandStart, brandAct, brandInput, brandPicture, brandColourFrom, fitBox, trimBox, smallerSize } from "../../../ts/src/brandview.js";
+import { brandSettingsHtml, brandStart, brandAct, brandInput, brandPicture, brandColourFrom, fitBox, trimBox, smallerSize } from "../../../ts/src/brandview.js";
+import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/avatar.js";
 import { BRANDING } from "../../../ts/src/branding.generated.js";
 import type { BrandPic } from "../../../ts/src/brandview.js";
 import { tokens } from "../../../ts/src/tokens.js";

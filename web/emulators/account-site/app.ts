@@ -62,7 +62,7 @@ import type { SuView } from "../../../ts/src/supportal.js";
 import type { PtView } from "../../../ts/src/portallive.js";
 import type { Leaving, MyIdeas, MyPicture, OwnLook, ownSample, ownServices } from "../../../ts/src/myown.js";
 import type { IdeasHost } from "../../../ts/src/ideasview.js";
-import type { setBrandPlaceholders } from "../../../ts/src/brandview.js";
+import type { setBrandPlaceholders } from "../../../ts/src/avatar.js";
 import { setMenuViewer } from "../../../ts/src/menuorder.js";
 import { TERMS_IN_FORCE, cardPlanName, contactWaitSeconds, coolOffSeconds, mayNow } from "../../../ts/src/protection.js";
 import { watchNames, namePair, nameEntries, namesChoice, namesAct, namesSheet, namesFocusOf, focusName, renameNotices, renameAct } from "../../../ts/src/names.js";
