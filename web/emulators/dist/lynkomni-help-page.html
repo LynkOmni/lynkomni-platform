@@ -1738,8 +1738,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .bd-mark { position: absolute; border: 2px solid var(--status-danger-text); border-radius: var(--radius-small); box-shadow: 0 0 0 2px var(--bg-surface); pointer-events: none; }
 
 /* The help page of a business, for its customers only; its parts are styled with the business's own help desk (web/emulators/support-own/style.css). */
-.phone[data-size="tablet"] { width: 800px; height: 1000px; border-radius: 40px; } .phone[data-size="web"] { width: 1220px; height: 800px; border-radius: 20px; padding: 10px; }
-.phone[data-size="tablet"] .pscreen { border-radius: 26px; } .phone[data-size="web"] .pscreen { border-radius: 12px; } .phone[data-size="tablet"] .notch, .phone[data-size="web"] .notch, .phone[data-size="web"] .homebar { display: none; }
+.phone[data-size="tablet"] { width: 800px; height: 1000px; border-radius: 40px; } .phone[data-size="web"] { width: 1220px; height: 800px; border-radius: 20px; padding: 10px; } /* hardware shape */
+.phone[data-size="tablet"] .pscreen { border-radius: 26px; } .phone[data-size="web"] .pscreen { border-radius: 12px; } .phone[data-size="tablet"] .notch, .phone[data-size="web"] .notch, .phone[data-size="web"] .homebar { display: none; } /* hardware shape */
 /* beside each other where there is room, packed so no box stands beside an empty space */
 .phone[data-size="tablet"] .owp-body, .phone[data-size="web"] .owp-body, .phone[data-turn="sideways"] .owp-body { display: block; columns: 2 300px; column-gap: 14px; } .phone[data-size] .owp-body > *, .phone[data-turn="sideways"] .owp-body > * { break-inside: avoid; margin-block-end: 14px; }
 .owp-body > .notice, .owp-body:has(.ohv-talk) > .sup-btns { column-span: all; }
@@ -1747,6 +1747,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .phone[data-size] .owp-body:has(.ohv-talk), .phone[data-turn="sideways"] .owp-body:has(.ohv-talk) { columns: auto; } .owp-body > .sup-ref { column-span: all; } .phone[data-size] .urlbar { margin-block-start: 14px; }
 /* a voice message comes with the recorder every chat will share; until then no button promises it */
 .ohv-talk [data-act="ch:record"] { display: none; }
+.owp-body > .sup-ref { padding-block-start: 8px; }
 /* script cover */
 :is([lang|="ar"], [lang|="fa"], [lang|="ur"], [lang|="ps"], [lang|="ckb"], [lang|="sd"], [lang|="ug"], [lang|="hi"], [lang|="bn"], [lang|="ta"], [lang|="th"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-transform: none !important; }
 :is([lang|="zh-Hans"], [lang|="zh-Hant"], [lang|="ja"], [lang|="ko"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-spacing-trim: space-all; }
