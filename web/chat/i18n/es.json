@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "09b2163e25c7f70c5358dbd3e823d4cf17de3f4da922529563677053fb196d31",
+ "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
  "texts": {
   "ch_answered": "Respondido",
   "ch_assist_first": "LynkAssist responde primero. Una persona está a un toque.",
@@ -42,8 +42,8 @@
   "ch_id_assistant": "Asistente",
   "ch_id_business": "{name} · {business}",
   "ch_id_business_assistant": "{business} · Asistente",
-  "ch_id_live": "{name} · Chat en vivo",
-  "ch_id_live_supervisor": "{name} · Supervisor · Chat en vivo",
+  "ch_id_live": "{name} · En línea",
+  "ch_id_live_supervisor": "{name} · Supervisor · En línea",
   "ch_id_not_person": "Asistente, no una persona",
   "ch_id_not_person_short": "No es una persona",
   "ch_id_suggest_only": "Sugerencia de LynkAssist. Solo usted la ve.",
@@ -111,6 +111,18 @@
   "ch_what_order": "su pedido",
   "ch_who_helps": "¿Quién me ayuda?",
   "ch_why_got_chat": "¿Por qué recibí esta conversación?",
-  "ch_write": "Mensaje"
+  "ch_write": "Mensaje",
+  "ch_find_back": "{name} se está reconectando",
+  "ch_find_closed": "Respuestas desde {when}",
+  "ch_find_looking": "Buscando a alguien",
+  "ch_find_lost": "{name} perdió la conexión. Buscando a alguien",
+  "ch_find_next": "Eres el siguiente",
+  "ch_find_offline": "Esperando tu conexión a internet",
+  "ch_find_reading": "{name} está leyendo tu solicitud",
+  "ch_find_solved": "Resuelta",
+  "ch_find_team": "Buscando a alguien en {team}",
+  "ch_line_reopened": "Este ticket se abrió de nuevo",
+  "ch_line_solved": "Marcado como resuelto",
+  "ch_line_supervisor_left": "{name} ha salido del chat. {next} sigue contigo."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "09b2163e25c7f70c5358dbd3e823d4cf17de3f4da922529563677053fb196d31",
+ "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
  "texts": {
   "ch_answered": "Megválaszolva",
   "ch_assist_first": "Először a LynkAssist válaszol. Egy ember egy koppintásnyira van.",
@@ -42,8 +42,8 @@
   "ch_id_assistant": "Asszisztens",
   "ch_id_business": "{name} · {business}",
   "ch_id_business_assistant": "{business} · Asszisztens",
-  "ch_id_live": "{name} · Élő csevegés",
-  "ch_id_live_supervisor": "{name} · Csoportvezető · Élő csevegés",
+  "ch_id_live": "{name} · Elérhető",
+  "ch_id_live_supervisor": "{name} · Csoportvezető · Elérhető",
   "ch_id_not_person": "Asszisztens, nem ember",
   "ch_id_not_person_short": "Nem ember",
   "ch_id_suggest_only": "A LynkAssist javaslata. Csak Ön látja.",
@@ -111,6 +111,18 @@
   "ch_what_order": "a rendelése",
   "ch_who_helps": "Ki segít nekem?",
   "ch_why_got_chat": "Miért kaptam ezt a csevegést?",
-  "ch_write": "Üzenet"
+  "ch_write": "Üzenet",
+  "ch_find_back": "{name} újra csatlakozik",
+  "ch_find_closed": "Válaszok ekkortól: {when}",
+  "ch_find_looking": "Keresünk valakit",
+  "ch_find_lost": "{name} kapcsolata megszakadt. Keresünk valakit",
+  "ch_find_next": "Ön a következő",
+  "ch_find_offline": "Várunk az internetére",
+  "ch_find_reading": "{name} olvassa a kérését",
+  "ch_find_solved": "Megoldva",
+  "ch_find_team": "Keresünk valakit itt: {team}",
+  "ch_line_reopened": "Ezt a jegyet újra megnyitották",
+  "ch_line_solved": "Megoldottként jelölve",
+  "ch_line_supervisor_left": "{name} kilépett a csevegésből. {next} továbbra is Önnel van."
  }
 }

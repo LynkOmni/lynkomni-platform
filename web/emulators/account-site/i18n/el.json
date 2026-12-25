@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "Ενεργές συνεδρίες",
   "add_passkey": "Προσθήκη κλειδιού πρόσβασης",
@@ -203,6 +203,7 @@
   "page_orders": "Παραγγελίες και κρατήσεις",
   "page_overview": "Ο λογαριασμός σας",
   "page_panel": "Πάνελ LynkSurvey",
+  "page_passes": "Πάσα και πιστοποιητικά",
   "page_payments": "Πάγιες πληρωμές",
   "page_payslips": "Εκκαθαριστικά μισθοδοσίας",
   "page_permissions": "Δικαιώματα",

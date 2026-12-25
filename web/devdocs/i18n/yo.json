@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "1236adfd8992a1d64f32f059698294e23c8b0004e6707cb6ea8ed18199bd930c",
+ "source_sha256": "aa2276732176057890142b681a6670c40e791f06824ff37dfb8529872af9bf6e",
  "texts": {
   "dc_all": "Gbogbo ojú ìwé nínú fáìlì kan, fún àwọn irinṣẹ́ AI",
   "dc_answer": "Ìdáhùn",
@@ -151,6 +151,13 @@
   "dc_x_wrong_fields": "Àwọn àyè kan kò sí, wọ́n ṣàṣìṣe tàbí a kò mọ̀ wọ́n níbí. Ẹ wo àkójọ àwọn àyè ìyọ̀ǹda yìí.",
   "dc_x_wrong_method": "Ní àdírẹ́sì yìí, GET ń kà, POST ń ṣẹ̀dá, PATCH sì ń yí àkọsílẹ̀ padà.",
   "dc_x_wrong_network": "A kò gba kọ́kọ́rọ́ náà láti nẹ́tíwọ́ọ̀kì yìí. Fi àdírẹ́sì náà kún kọ́kọ́rọ́ náà.",
-  "dc_yes": "Bẹ́ẹ̀ni"
+  "dc_yes": "Bẹ́ẹ̀ni",
+  "dc_g_signin": "Tẹ̀síwájú pẹ̀lú LynkOmni",
+  "dc_si_1": "Fi àwọn àdírẹ́sì áàpù rẹ pamọ́ sí LynkDev kí o sì dánra wọlé lẹ́ẹ̀kan.",
+  "dc_si_2": "Ilé àkójọ OpenID Connect èyíkéyìí ló ń ṣiṣẹ́. Ó máa ń rí ohun gbogbo ní {url}.",
+  "dc_si_3": "Ṣẹ̀dá state, nonce àti code challenge tuntun fún ìwọlé kọ̀ọ̀kan. Kọ ìdáhùn tó ní state mìíràn.",
+  "dc_si_4": "Pààrọ̀ kóòdù náà fún ìdáhùn lórí sáfà tìrẹ.",
+  "dc_si_5": "Tọ́jú nọ́mbà tí a ń pè ní sub pẹ̀lú àkántì. Àdírẹ́sì ímeèlì lè yí padà, sub kì í yí padà láé.",
+  "dc_si_6": "Ṣé o ti ní àkántì tẹ́lẹ̀? Jẹ́ kí àwọn ènìyàn kọ́kọ́ wọlé ní ọ̀nà àtijọ́, lẹ́yìn náà fi LynkOmni kún un. Àdírẹ́sì ímeèlì kan náà kò tó láé."
  }
 }

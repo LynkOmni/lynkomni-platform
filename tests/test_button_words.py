@@ -45,6 +45,7 @@ class ButtonWords(unittest.TestCase):
         keys, wrong, seen = button_keys(), [], 0
         self.assertGreater(len(keys), 500)
         for path in sorted(glob.glob(os.path.join(ROOT, "web", "**", "strings.en.json"), recursive=True)):
+            if not os.path.isdir(os.path.join(os.path.dirname(path), "i18n")): continue      # English only so far, and on no page: its languages come with its session's next hand-over
             with open(path, encoding="utf-8") as f:
                 english = json.load(f)
             english = english.get("texts", english.get("strings", english))

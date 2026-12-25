@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "הפעלות פעילות",
   "add_passkey": "הוסף מפתח גישה",
@@ -203,6 +203,7 @@
   "page_orders": "הזמנות והזמנות מקום",
   "page_overview": "החשבון שלך",
   "page_panel": "פאנל LynkSurvey",
+  "page_passes": "כרטיסים ותעודות",
   "page_payments": "תשלומים קבועים",
   "page_payslips": "תלושי שכר",
   "page_permissions": "הרשאות",

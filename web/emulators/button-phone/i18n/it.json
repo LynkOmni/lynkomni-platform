@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
+ "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
  "texts": {
   "bp_agree": "{n}. Accetto",
   "bp_alert": "Avviso di sicurezza in attesa. Apra Messaggi per leggerlo.",
@@ -87,6 +87,13 @@
   "ch_text": "Invia un SMS",
   "ch_voice": "Chiama il menu vocale",
   "ch_working": "Un momento, ci stiamo lavorando.",
-  "title": "LynkPOS su un telefono a tasti"
+  "title": "LynkPOS su un telefono a tasti",
+  "bp_app_asks": "{app} chiede di farti accedere.",
+  "bp_app_done": "Guarda l'altro schermo. Se non si è aperto, ricomincia da lì.",
+  "bp_app_gets": "Riceve: {facts}",
+  "bp_app_line": "{n}. Accesso a un'app ({count})",
+  "bp_app_no": "{n}. No, non sono io",
+  "bp_app_number": "Scrivi il numero su quello schermo: {numbers}",
+  "bp_app_x_fact": "Il tuo nome visibile"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
+ "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
  "texts": {
   "account": "Cuenta",
   "active": "Kawsachkan",
@@ -302,6 +302,7 @@
   "it_online_shop": "Internetpi tienda",
   "it_outlets": "Rantina kitikuna",
   "it_owed_to_me": "Manuwanku",
+  "it_own_apps": "Kikinchikpa aplicacionkuna",
   "it_parcels": "Suyachkaq q'ipikuna",
   "it_pay_links": "Paga tinkiykuna",
   "it_pay_on_collection": "Hap'iypi pagay",

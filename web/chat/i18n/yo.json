@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "09b2163e25c7f70c5358dbd3e823d4cf17de3f4da922529563677053fb196d31",
+ "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
  "texts": {
   "ch_answered": "A ti dáhùn",
   "ch_assist_first": "LynkAssist ló ń dáhùn kọ́kọ́. Ènìyàn wà ní ìfọwọ́kàn kan.",
@@ -42,8 +42,8 @@
   "ch_id_assistant": "Olùrànlọ́wọ́",
   "ch_id_business": "{name} · {business}",
   "ch_id_business_assistant": "{business} · Olùrànlọ́wọ́",
-  "ch_id_live": "{name} · Ìtàkùrọ̀sọ ojúkoojú",
-  "ch_id_live_supervisor": "{name} · Alábòójútó · Ìtàkùrọ̀sọ ojúkoojú",
+  "ch_id_live": "{name} · Lórí ayélujára",
+  "ch_id_live_supervisor": "{name} · Alábòójútó · Lórí ayélujára",
   "ch_id_not_person": "Olùrànlọ́wọ́, kì í ṣe ènìyàn",
   "ch_id_not_person_short": "Kì í ṣe ènìyàn",
   "ch_id_suggest_only": "Àbá láti ọ̀dọ̀ LynkAssist. Ẹ̀yin nìkan ló rí èyí.",
@@ -111,6 +111,18 @@
   "ch_what_order": "ọjà tí ẹ béèrè",
   "ch_who_helps": "Ta ló ń ràn mí lọ́wọ́?",
   "ch_why_got_chat": "Kí ló dé tí ìjíròrò yìí fi wá sọ́dọ̀ mi?",
-  "ch_write": "Ìfiránṣẹ́"
+  "ch_write": "Ìfiránṣẹ́",
+  "ch_find_back": "{name} ń tún so pọ̀",
+  "ch_find_closed": "Ìdáhùn láti {when}",
+  "ch_find_looking": "A ń wá ẹnìkan",
+  "ch_find_lost": "Ìsopọ̀ {name} ti já. A ń wá ẹnìkan",
+  "ch_find_next": "Ìwọ ló kàn",
+  "ch_find_offline": "A ń dúró de íńtánẹ́ẹ̀tì rẹ",
+  "ch_find_reading": "{name} ń ka ìbéèrè rẹ",
+  "ch_find_solved": "Ó ti yanjú",
+  "ch_find_team": "A ń wá ẹnìkan nínú {team}",
+  "ch_line_reopened": "A ti tún ṣí tíkẹ́ẹ̀tì yìí",
+  "ch_line_solved": "A ti sàmì pé ó yanjú",
+  "ch_line_supervisor_left": "{name} ti kúrò nínú ìtàkùrọ̀sọ. {next} ṣì wà pẹ̀lú rẹ."
  }
 }

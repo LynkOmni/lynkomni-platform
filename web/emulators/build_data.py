@@ -33,7 +33,7 @@ def uses_shell(emulator):
 
 # Word folders a page carries when it uses the module anywhere, even through another shared part (the footer and the
 # shell use ts/src/names.ts): every Lynk name a page shows must carry its plain word (catalog/names.v1.json).
-DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("alertcard", os.path.join("web", "alerts")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")), ("savedposts", os.path.join("web", "blog")), ("marketview", os.path.join("web", "market")), ("mapview", os.path.join("web", "map")), ("mapphone", os.path.join("web", "map")), ("docsview", os.path.join("web", "devdocs")), ("hwview", os.path.join("web", "hardware")), ("gateview", os.path.join("web", "gate")))
+DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("alertcard", os.path.join("web", "alerts")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("passview", os.path.join("web", "passes")), ("workapps", os.path.join("web", "permissions")), ("workapps", os.path.join("web", "waysin")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")), ("savedposts", os.path.join("web", "blog")), ("marketview", os.path.join("web", "market")), ("mapview", os.path.join("web", "map")), ("mapphone", os.path.join("web", "map")), ("docsview", os.path.join("web", "devdocs")), ("hwview", os.path.join("web", "hardware")), ("gateview", os.path.join("web", "gate")))
 
 
 def imported_modules(emulator):
@@ -81,7 +81,8 @@ def _packs(base):
 
 # The MASTER UPDATE section 1 parts (the bell, sign-in parts, LynkAssist, breadcrumbs): their words travel only in a file that
 # shows them, so a device that does not import them never carries their words (size budget).
-PART_MODULES = ("legaldeskview.ts", "lookreviewview.ts", "checktrustview.ts", "checkreport.ts", "explain.ts", "supportmail.ts", "sentme.ts", "devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts")   # ads and hints: their words travel only with pages that import them
+PART_MODULES = ("legaldeskview.ts", "lookreviewview.ts", "checktrustview.ts", "checkreport.ts", "explain.ts", "supportmail.ts", "sentme.ts", "devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts",
+                "queryauto.ts", "querycheck.ts", "querycontent.ts", "querylinks.ts", "querylive.ts", "queryrank.ts", "queryrivals.ts", "querysample.ts", "queryview.ts", "queryweb.ts", "querywords.ts")   # ads and hints: their words travel only with pages that import them
 PART_WORDS = {"explain.ts": ("ex_",), "learn.ts": ("ln_",), "checkreport.ts": ("ctr_",), "supportmail.ts": ("spm_",), "sentme.ts": ("sme_",), "signin.ts": ("pin_", "match_"), "notify.ts": ("ntf_", "msg_"), "assist.ts": ("as_",), "breadcrumbs.ts": ("crumbs",), "peopleparts.ts": ("ppl_",),
               "attenddesk.ts": ("ppl_at_",), "queuedesk.ts": ("ppl_qu_",), "surveydesk.ts": ("ppl_sv_",),   # build section 3B: each desk's own words travel only with that desk
               "emkit.ts": ("emk_",), "emulatorpanel.ts": ("emp_",),
@@ -185,7 +186,7 @@ def market_words(emulator, texts):
     named, desk = imported_literals(emulator), set()
     with open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8") as f:
         if "ts/src/deskdemo.js" in f.read():                      # reached through the page's later part (ts/src/later.ts)
-            for m in ("marketdesk.ts", "deskdemo.ts", "marketpublic.ts"):
+            for m in ("marketdesk.ts", "deskdemo.ts", "outsideview.ts", "marketpublic.ts"):
                 with open(os.path.join(ROOT, "ts", "src", m), encoding="utf-8") as g:
                     desk |= set(re.findall(r"[\"'`](mkd?_[a-z0-9_]+)[\"'`]", g.read()))
     buyer = "marketview" in imported_modules(emulator)
@@ -264,6 +265,8 @@ def language_packs(emulator):
             for m in ("myvotes.ts", "votehost.generated.ts"):
                 with open(os.path.join(ROOT, "ts", "src", m), encoding="utf-8") as f: named |= set(re.findall(r'"(vt_[a-z0-9_]+)"', f.read()))
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in named}} for lang, v in shared.items()}
+        if folder.endswith("permissions") and not imports_part(emulator, "workapps.ts"):   # the owner's Work apps page: its words travel only with pages that have it
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if not k.startswith("pm_wa_")}} for lang, v in shared.items()}
         if folder.endswith("market"):   # LynkMarket's words: the shop page carries the buyer's, the seller's desk (ts/src/marketdesk.ts) its own and the ones it borrows
             keep = market_words(emulator, shared.get("en", {}).get("texts", {}))
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}

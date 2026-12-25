@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
+ "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
  "texts": {
   "account": "Account",
   "active": "Aktibo",
@@ -302,6 +302,7 @@
   "it_online_shop": "Online shop",
   "it_outlets": "Mga sangay",
   "it_owed_to_me": "Utang sa akin",
+  "it_own_apps": "Sariling app",
   "it_parcels": "Mga parselang naghihintay",
   "it_pay_links": "Mga pay link",
   "it_pay_on_collection": "Bayad sa pagkuha",

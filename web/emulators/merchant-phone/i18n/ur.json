@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
+ "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
  "texts": {
   "account": "اکاؤنٹ",
   "active": "فعال",
@@ -302,6 +302,7 @@
   "it_online_shop": "آن لائن دکان",
   "it_outlets": "آؤٹ لیٹس",
   "it_owed_to_me": "مجھ پر واجب الادا",
+  "it_own_apps": "اپنی ایپس",
   "it_parcels": "انتظار میں پارسل",
   "it_pay_links": "ادائیگی لنکس",
   "it_pay_on_collection": "وصولی پر ادائیگی",

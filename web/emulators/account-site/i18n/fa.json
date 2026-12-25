@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "نشست‌های فعال",
   "add_passkey": "افزودن کلید عبور",
@@ -203,6 +203,7 @@
   "page_orders": "سفارش‌ها و رزروها",
   "page_overview": "حساب شما",
   "page_panel": "پنل LynkSurvey",
+  "page_passes": "کارت‌ها و گواهی‌ها",
   "page_payments": "پرداخت‌های دائمی",
   "page_payslips": "فیش‌های حقوقی",
   "page_permissions": "مجوزها",

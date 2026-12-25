@@ -1,5 +1,6 @@
 """tools/ci/together.sh runs test modules side by side for the screen checks (v0.404.1): every module's result is shown, and one failure
 fails the whole part, whichever ends first."""
+import ast
 import os
 import re
 import subprocess
@@ -43,5 +44,26 @@ class SharedOut(unittest.TestCase):
         for i in (0, 1): self.assertEqual(sorted(x for part in shared for x in part[i]), sorted(whole[i]))
 
 
-if __name__ == "__main__":
-    unittest.main()
+class Libraries(unittest.TestCase):
+    """v0.433.0: two tests needed a library the reference job never installs, so they only ran on machines that happened to have it."""
+    NAMES = {"pillow": "PIL", "argon2-cffi": "argon2", "fonttools": "fontTools"}
+
+    def test_the_reference_job_installs_what_the_tests_import(self):
+        root = TOOL.parents[2]
+        jobs = (root / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        line = next(x for x in jobs.splitlines() if "unittest discover -s tests" in x)
+        have = {self.NAMES.get(p.split("==")[0], p.split("==")[0]) for p in re.search(r"pip install ([^}]+)}", line).group(1).split()}
+        ours = {p.stem if p.is_file() else p.name for p in root.iterdir()} | {p.stem for p in (root / "tests").glob("*.py")}
+        ours |= {p.stem for d in ("web/emulators", "tools", "contract/tools", "visuals", "design/fonts", "brand", "providers", "tools/translation", "tools/assist", "tools/security") for p in (root / d).glob("*.py")}
+        missing = {}
+        for f in sorted((root / "tests").glob("test_*.py")):
+            tree = ast.parse(f.read_text(encoding="utf-8"))
+            optional = {n for t in ast.walk(tree) if isinstance(t, ast.Try) for n in ast.walk(t)}   # a try with its own way out
+            for n in ast.walk(tree):
+                if n in optional: continue
+                names = [a.name for a in n.names] if isinstance(n, ast.Import) else [n.module] if isinstance(n, ast.ImportFrom) and n.module and not n.level else []
+                for name in names:
+                    top = name.split(".")[0]
+                    if top not in sys.stdlib_module_names and top not in ours and top not in have: missing.setdefault(top, set()).add(f.name)
+        missing.pop("playwright", None)   # the screen checks have their own job, and skip themselves everywhere else
+        self.assertEqual(missing, {}, "add the library to the python-reference job's pip install, or import it inside a try")

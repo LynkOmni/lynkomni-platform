@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "ئاكتىپ سۆھبەتلەر",
   "add_passkey": "ئۆتۈش ئاچقۇچى قوشۇش",
@@ -203,6 +203,7 @@
   "page_orders": "زاكازلار ۋە ئالدىن ئېلىشلار",
   "page_overview": "ھېساباتىڭىز",
   "page_panel": "LynkSurvey گۇرۇپپىسى",
+  "page_passes": "كارتا ۋە گۇۋاھنامىلەر",
   "page_payments": "مۇقىم تۆلەملەر",
   "page_payslips": "مائاش تالونلىرى",
   "page_permissions": "ئىجازەتلەر",

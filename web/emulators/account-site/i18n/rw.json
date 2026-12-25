@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "Ibihe byo kwinjira birimo",
   "add_passkey": "Ongeraho urufunguzo rwo kwinjira",
@@ -203,6 +203,7 @@
   "page_orders": "Ibyatumijwe n'ibyafashwe",
   "page_overview": "Konti yawe",
   "page_panel": "Itsinda rya LynkSurvey",
+  "page_passes": "Impushya n'impamyabumenyi",
   "page_payments": "Kwishyura bihoraho",
   "page_payslips": "Impapuro z'umushahara",
   "page_permissions": "Uburenganzira",

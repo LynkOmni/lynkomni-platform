@@ -1284,6 +1284,47 @@
     "member"
    ],
    "note": "A member who chose it got this year's birthday reward. Never the birthday or who."
+  },
+  "OutsideOrderPlaced": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "order_id",
+    "way",
+    "total",
+    "currency",
+    "lines"
+   ],
+   "note": "An order from another sales channel reached the shop. Never the channel's customer, a contact or an address."
+  },
+  "OutsideOrderMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "order_id",
+    "to",
+    "reason"
+   ],
+   "note": "An order from another sales channel took its next step or ended, with the shop's reason where it gave one."
+  },
+  "OwnRecordChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "record_id",
+    "app_id",
+    "table",
+    "change",
+    "step"
+   ],
+   "note": "A record of a business's own app was added, changed, moved, removed or brought back. Never what is written in it, or by whom."
+  },
+  "OwnAppWentLive": {
+   "written_by": "cloud",
+   "payload": [
+    "app_id",
+    "version"
+   ],
+   "note": "A version of a business's own app went live, after it was tried and approved by someone who did not make it."
   }
  }
 }

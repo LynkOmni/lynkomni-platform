@@ -145,11 +145,11 @@ export class LiveDev {
         const q = devAsked(scope, method, path); if (!q.want) return no("wrong_method"); record = q.id;
         if (!devWrites(scope)) {
           if (record) { const r = devFind(spot.doc, record); if (r?.kind !== kind) return no("not_found"); shown = look(r); }
-          else { const w = new URLSearchParams(path.split("?")[1] ?? ""), day = (r: DevRecord): string => devDay(r.at), pg = devPage(spot.doc, kind, w.get("after"), look, (r) => ["state", "project"].every((f) => !w.has(f) || !(f in look(r)) || look(r)[f] === w.get(f)) && (kind !== "pos.sales" || (day(r) >= (w.get("from") ?? "") && day(r) <= (w.get("to") ?? "9")))); if (!pg) return no("not_found"); shown = pg; }
+          else { const w = new URLSearchParams(path.split("?")[1] ?? ""), day = (r: DevRecord): string => devDay(r.at), pg = devPage(spot.doc, kind, w.get("after"), look, (r) => ["state", "project", "app", "table", "step"].every((f) => !w.has(f) || !(f in look(r)) || look(r)[f] === w.get(f)) && (kind !== "pos.sales" || (day(r) >= (w.get("from") ?? "") && day(r) <= (w.get("to") ?? "9")))); if (!pg) return no("not_found"); shown = pg; }
         } else {
           const bad = devWrong(scope, body, !!record); if (record && bad === null && devTakes(scope)) return no(devKindRule(kind).fixed ? "never_changes" : "wrong_method");
           let f = (body ?? {}) as DevFields; if (devFieldsProblem(scope === "documents:files.write" ? { ...f, data: "" } : f) === "practice_only") return no("practice_only"); if (bad?.length) return no("wrong_fields", bad);
-          if (bad) { if (record && devFind(doc, record)?.kind !== kind) return no("not_found"); const r = devRefuses(doc, scope, f, record); if (r) { const a = done(r.status, { error: { code: "refused", message: r.why, request_id: id } }, "refused"); if (repeat) this.repeats.set(rk, { mark: rm, answer: a, at: t }); return a; } f = devKept(scope, f); }
+          if (bad) { if (record && devFind(doc, record)?.kind !== kind) return no("not_found"); const r = devRefuses(doc, scope, f, record); if (r) { const a = done(r.status, { error: { code: "refused", message: r.why, request_id: id } }, "refused"); if (repeat) this.repeats.set(rk, { mark: rm, answer: a, at: t }); return a; } f = devKept(scope, f, record ? devFind(doc, record) : undefined); }
           const w = record ? devChange(spot.doc, record, kind, f, k.id, t) : devMake(spot.doc, kind, f, k.id, t); if (!w.ok) return no(w.why);
           const did = record ? "changed" : "made"; record = w.record.id; shown = devReply(doc, scope, w.record, now) ?? devShown(w.record); if (w.names.length) this.told(app, spot, kind, w.record, did);
         }

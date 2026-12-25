@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "เซสชันที่ใช้งานอยู่",
   "add_passkey": "เพิ่มพาสคีย์",
@@ -203,6 +203,7 @@
   "page_orders": "คำสั่งซื้อและการจอง",
   "page_overview": "บัญชีของคุณ",
   "page_panel": "กลุ่มผู้ตอบ LynkSurvey",
+  "page_passes": "บัตรผ่านและใบรับรอง",
   "page_payments": "การชำระเงินประจำ",
   "page_payslips": "สลิปเงินเดือน",
   "page_permissions": "สิทธิ์การเข้าถึง",

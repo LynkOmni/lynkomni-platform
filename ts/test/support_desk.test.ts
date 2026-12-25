@@ -13,7 +13,7 @@ import type { SudLook } from "../src/supportdesk.js";
 
 const MON = Date.UTC(2026, 11, 21) / 60_000, at = (h: number, m = 0): number => MON + h * 60 + m;       // Monday 21 December 2026
 const t = (k: string, v: Record<string, string | number> = {}): string => [k, ...Object.values(v)].join(" "), esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const L: SudLook = { t, esc, reg: CHAT, name: (id) => `<${id}>`, when: (n) => `@${n - MON}`, chat: { t, icon: () => "", chip: (s) => s, clock: (n) => `@${n - MON}`, reducedMotion: true } };
+const L: SudLook = { lang: "en", t, esc, reg: CHAT, name: (id) => `<${id}>`, when: (n) => `@${n - MON}`, chat: { t, icon: () => "", chip: (s) => s, clock: (n) => `@${n - MON}`, reducedMotion: true } };
 const ask = (x: Partial<SuAsk> = {}): SuAsk => ({ account: "ama", topic: "technical", side: "internal", asks: "business", service: "lynkpos", level: "help", lang: "en", country: "GH", text: "The printer stopped", at: at(9), ...x });
 /** A person asks, and asks to talk to someone (the fast lane does that by itself). */
 function put(H: LiveSupport, x: SuAsk): string { const id = H.open(x).id!; if (H.find(id)!.step === "assistant") H.person(id, x.at); return id; }

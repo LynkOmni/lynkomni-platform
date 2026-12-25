@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
+ "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -302,6 +302,7 @@
   "it_online_shop": "فروشگاه آنلاین",
   "it_outlets": "شعبه‌های فروش",
   "it_owed_to_me": "طلب من",
+  "it_own_apps": "برنامه‌های خودمان",
   "it_parcels": "بسته‌های در انتظار",
   "it_pay_links": "پیوندهای پرداخت",
   "it_pay_on_collection": "پرداخت هنگام تحویل",

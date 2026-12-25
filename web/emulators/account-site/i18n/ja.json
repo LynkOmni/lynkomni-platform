@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "有効なセッション",
   "add_passkey": "パスキーを追加",
@@ -203,6 +203,7 @@
   "page_orders": "注文と予約",
   "page_overview": "あなたのアカウント",
   "page_panel": "LynkSurvey パネル",
+  "page_passes": "パスと証明書",
   "page_payments": "定額自動払い",
   "page_payslips": "給与明細",
   "page_permissions": "アクセス許可",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
+ "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
  "texts": {
   "bp_agree": "{n}. Acepto",
   "bp_alert": "Alerta de seguridad pendiente. Abra Mensajes para leerla.",
@@ -87,6 +87,13 @@
   "ch_text": "Enviar un SMS",
   "ch_voice": "Llamar al menú de voz",
   "ch_working": "Un momento, estamos en ello.",
-  "title": "LynkPOS en un teléfono de teclas"
+  "title": "LynkPOS en un teléfono de teclas",
+  "bp_app_asks": "{app} pide iniciar tu sesión.",
+  "bp_app_done": "Mira la otra pantalla. Si no se abrió, empieza allí de nuevo.",
+  "bp_app_gets": "Recibe: {facts}",
+  "bp_app_line": "{n}. Entrar en una app ({count})",
+  "bp_app_no": "{n}. Ese no soy yo",
+  "bp_app_number": "Escribe el número de esa pantalla: {numbers}",
+  "bp_app_x_fact": "Tu nombre visible"
  }
 }

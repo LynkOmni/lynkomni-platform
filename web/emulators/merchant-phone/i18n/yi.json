@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
+ "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
  "texts": {
   "account": "חשבון",
   "active": "אַקטיוו",
@@ -302,6 +302,7 @@
   "it_online_shop": "אָנליין־געשעפֿט",
   "it_outlets": "פֿאַרקויף־פּונקטן",
   "it_owed_to_me": "וואָס מען איז מיר שולדיק",
+  "it_own_apps": "אייגענע אַפּן",
   "it_parcels": "פּעקלעך וואָס וואַרטן",
   "it_pay_links": "צאָל־לינקען",
   "it_pay_on_collection": "באַצאָלן ביים אָפּנעמען",

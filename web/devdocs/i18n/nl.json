@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "1236adfd8992a1d64f32f059698294e23c8b0004e6707cb6ea8ed18199bd930c",
+ "source_sha256": "aa2276732176057890142b681a6670c40e791f06824ff37dfb8529872af9bf6e",
  "texts": {
   "dc_all": "Alle pagina’s in één bestand, voor AI-tools",
   "dc_answer": "Antwoord",
@@ -151,6 +151,13 @@
   "dc_x_wrong_fields": "Sommige velden ontbreken, kloppen niet of zijn hier niet bekend. Bekijk de lijst met velden van deze toestemming.",
   "dc_x_wrong_method": "Op dit adres leest GET, maakt POST en wijzigt PATCH een record.",
   "dc_x_wrong_network": "De sleutel mag niet vanaf dit netwerk. Voeg het adres toe aan de sleutel.",
-  "dc_yes": "Ja"
+  "dc_yes": "Ja",
+  "dc_g_signin": "Doorgaan met LynkOmni",
+  "dc_si_1": "Bewaar de adressen van uw app in LynkDev en oefen één login.",
+  "dc_si_2": "Elke OpenID Connect-bibliotheek werkt. Die vindt alles op {url}.",
+  "dc_si_3": "Maak voor elke login een nieuwe state, nonce en code challenge. Weiger een antwoord met een andere state.",
+  "dc_si_4": "Wissel de code op uw eigen server in voor het antwoord.",
+  "dc_si_5": "Bewaar het nummer met de naam sub bij het account. Een e-mailadres kan veranderen, sub nooit.",
+  "dc_si_6": "Hebt u al accounts? Laat mensen eerst op de oude manier inloggen en voeg dan LynkOmni toe. Hetzelfde e-mailadres is nooit genoeg."
  }
 }

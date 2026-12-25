@@ -114,6 +114,8 @@ class Platform(_Base):
         from services.legal_desk import LegalDesk
         s.legal_desk = LegalDesk(s)                           # legal requests, and a legal name with the person's own yes (build section 12, table 103.9)
         s.look_review = LookReview(s)                         # the staff review of display names and pictures (build section 12, tables 103.9 and 106.9)
+        from services.notify_settings import Settings as NotifySettings
+        s.notify_settings = NotifySettings(s.notifier)        # each person's own choices, asked by every message
         s.attendance = Attendance(s.cloud, s, s.notifier, SandboxPeopleMessages())   # LynkAttend in full (build section 3B)
         from people.queue import Queue
         s.queue = Queue(s.cloud, s, s.notifier, SandboxPeopleMessages())             # LynkQueue in full (build section 3B)
@@ -163,6 +165,16 @@ class Platform(_Base):
         s.track_links = TrackLinks(s)                         # private tracking links and requests from the tracker (catalog/track-links.v1.json)
         from services.person_chats import PersonChats
         s.person_chats = PersonChats(s)                       # a person's controls over a business in LynkChat (catalog/person-chats.v1.json)
+        s.flow.on_tick.append(lambda kind, subjects, now: s.account.elsewhere.tell(now) and [] if kind == "minutely" else [])      # apps signed in to with LynkOmni hear of a sign-out
+        from services.contact_centre import ContactCentre, register as register_contact_11
+        s.contact = ContactCentre(s)                          # LynkChat's contact centre: queues, people, reply times (build section 11)
+        register_contact_11(s.flow, s)
+        from services.studio import OwnApps
+        from services.outside_goods import OutsideGoods
+        s.outside_goods = OutsideGoods(s)                     # products and stock holds from other sales channels (build section 11)
+        from services.outside_orders import OutsideOrders
+        s.outside_orders = OutsideOrders(s)                   # orders from other sales channels, on LynkMarket's steps (build section 11)
+        s.own_apps = OwnApps(s)                               # own apps and spaces of LynkOps and LynkSuite (build section 11)
         from services.track_automations import register as register_tracking_7
         register_tracking_7(s.flow, s)                        # the tracking automations of build section 7 (blueprint 72.4)
         from services.checkout import Checkout
@@ -181,6 +193,7 @@ class Platform(_Base):
         s.account.take.join("orders", lambda person: [{"order_id": o["id"], "shop": s.market.shop_name(o["merchant"]), "total": o["total"], "paid": o["paid"], "currency": o["currency"], "step": o["step"]} for o in s.market.orders.values() if o["buyer"] == person] + s.person_side.wallet(person) + s.rewards.mine(person))      # the file a person takes away (LynkID)
         from services.market_pages import MarketPages
         s.market_pages = MarketPages(s)                       # a Storefront's public side: addresses, search, the feed and AI readers (110.9)
+        from services.outside_orders import register as register_outside_orders
         from services.market_automations import register as register_market_7
         register_market_7(s.flow, s)
         from services.person_side import PersonSide
@@ -189,6 +202,7 @@ class Platform(_Base):
         from services.rewards import Rewards
         s.rewards = Rewards(s)                                # LynkRewards for its members (SERVICES UPDATE 67.4; section 7)
         register_person_7(s.flow, s)
+        register_outside_orders(s.flow, s)
         from services.location import PositionStore
         s.location = PositionStore(s)                         # the one encrypted, time-limited place a position is kept (LOCATION UPDATE, section 7B)
         from services.safe_checks import SafeChecks
@@ -203,6 +217,9 @@ class Platform(_Base):
         from services.map_cloud import MapCloud, register as register_map_7b
         s.map_cloud = MapCloud(s)                             # LynkMap in the cloud and its automations (MAP, section 7B)
         register_map_7b(s.flow, s)
+        from services.message_care import MessageCare, register as register_messages_13
+        s.message_care = MessageCare(s)                       # what keeps messages arriving: one door, emails that come back, leaving the news, the providers' reports (71.7; section 13)
+        register_messages_13(s.flow, s)
         from services.site_automations import register as register_site_5
         register_site_5(s.flow, s)                            # the website's plan finder and sales questions (build section 5)
         from services.public_check import FakeReports, register as register_check_5
@@ -211,6 +228,7 @@ class Platform(_Base):
         from services.developers import Developers, register as register_dev_11
         from services.docs import Docs, register as register_docs
         s.docs = Docs(s.c)                                    # LynkDoc: the open door for AI tools and the answers about the APIs (section 11)
+        s.translator = None                                   # the translation engine of texts people type; set where its server runs (ledger later item translation_server)
         s.developers = Developers(s)                          # LynkDev: the one front door of every API (blueprint 50 and 92; section 11)
         register_dev_11(s.flow, s); register_docs(s.flow, s)
         from services.api_routes import register as register_apis

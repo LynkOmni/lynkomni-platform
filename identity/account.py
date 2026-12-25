@@ -26,7 +26,7 @@ CONSENT_SCOPES = {"health-pack": "business health pack (LynkStat Score and trend
 MAX_CONSENT_DAYS = {"health-pack": 90, "accountant": 365, "lender": 30, "developer-app": 365, "support": 1, "supplier-sell-through": 365, "location-share": 30}
 REGISTRATION_STEPS = ("profile", "registration", "tax_number", "bank_account")
 PAGES = ("overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "permissions", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "storefront", "trips", "collect",
-         "attendance", "tickets", "answers", "panel", "scan", "me", "saved", "checks", "votes", "learning")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
+         "attendance", "tickets", "answers", "panel", "scan", "me", "saved", "passes", "checks", "votes", "learning")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
 def _now(n): return time.time() if n is None else n
 
 
@@ -99,6 +99,8 @@ class Account:
         from identity.take_data import TakeData
         s.follow, s.take = Follow(s), TakeData(s)      # LynkID: choices that follow the person, and the file they take away
         s.outside = OutsideSignIn(s)    # OUTSIDE SIGN-IN UPDATE: Continue with Google, Microsoft and Apple (blueprint 101)
+        from identity.elsewhere import SignInElsewhere
+        s.elsewhere = SignInElsewhere(s)    # Continue with LynkOmni: signing in to other companies' apps (build section 11)
     # ---- events
     def _lynkid(s, person):
         r = s.db.execute("select lynkid from acct_people where person=?", (person,)).fetchone(); return r[0] if r else None
@@ -110,6 +112,7 @@ class Account:
         eid = uuid.uuid4().hex
         s.c.store.append(person, "server", type_, payload, id_=eid)
         if s.flow: s.flow.on_event(person, {"id": eid, "type": type_, "payload": payload}, now=now)
+        if type_ == "PasswordChanged": s.elsewhere.plus.changed(person, now)      # apps signed in to with LynkOmni hear that a way in changed, never which or why
         return eid
     # ---- sign-up: username, contact check, passkey, recovery code shown once
     def username_status(s, value): return s.usernames.status(value)
@@ -500,7 +503,7 @@ class Account:
         return False
     def sign_out_everywhere(s, person, now=None):
         for r in s.sessions(person): s.revoke_session(person, r["token_tail"], "self", now)
-        s.idp.revoke_sessions(person, now)
+        s.idp.revoke_sessions(person, now); s.elsewhere.end_all(person, now)
     # ---- Security Center (blueprint 22)
     def security_center(s, person, now=None):
         lid = s._lynkid(person)
@@ -612,7 +615,7 @@ class Account:
         n = _now(now)
         return [{"request_id": r[0], "person": r[1], "due_at": r[2]} for r in s.db.execute("select id,person,due from acct_requests where ready is null").fetchall() if r[2] - n <= within_days * DAY]
     def request_close(s, person, stepup_token, now=None):
-        if not s.auth.stepup_valid(stepup_token, now=now): raise PermissionError("closing an account needs a fresh step-up")
+        if not s.auth.stepup_valid(stepup_token, now=now): raise PermissionError("closing an account needs a fresh step-up")          # the page first shows elsewhere.apps: the sign-ins that end with it
         closes = _now(now) + CLOSE_GRACE_DAYS * DAY
         s.db.execute("update acct_people set status='closing', closes_at=? where person=?", (closes, person)); s.db.commit()
         s.emit(person, "AccountCloseRequested", {"lynkid": s._lynkid(person), "closes_at": closes}, now); return closes
@@ -620,7 +623,7 @@ class Account:
     def close_if_due(s, person, now=None):
         r = s.db.execute("select status,closes_at,lynkid from acct_people where person=?", (person,)).fetchone()
         if r[0] != "closing" or _now(now) < r[1]: return False
-        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.idp.close_person(person); s.p.vault.delete_subject(person); s.my_data.gone(person); s.p.person_side.gone(person); s.p.rewards.gone(person); s.follow.gone(person); s.take.gone(person)
+        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.elsewhere.end_all(person, now, stop=True); s.idp.close_person(person); s.p.vault.delete_subject(person); s.my_data.gone(person); s.p.person_side.gone(person); s.p.rewards.gone(person); s.follow.gone(person); s.take.gone(person)
         s.db.execute("update acct_people set status='closed' where person=?", (person,)); s.db.commit()
         s.emit(person, "AccountClosed", {"lynkid": r[2]}, now); return True                      # the LynkID and the username stay reserved for ever
     # ---- businesses and the accountant's client switcher

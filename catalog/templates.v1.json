@@ -489,6 +489,15 @@
   },
   "checks": {
    "template": "list"
+  },
+  "own_apps": {
+   "template": "list"
+  },
+  "work_apps": {
+   "template": "settings"
+  },
+  "passes": {
+   "template": "settings"
   }
  },
  "places": {
@@ -544,7 +553,8 @@
   "vote-page": "page",
   "gate-lane-booth": "device",
   "gate-guard": "device",
-  "health-ward": "device"
+  "health-ward": "device",
+  "support-own": "page"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

@@ -20,7 +20,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/voting/votes | voting:votes.read |
 | GET /v1/voting/votes/{record} | voting:votes.read |
 | POST /v1/voting/votes | voting:votes.write |
-| PATCH /v1/voting/votes/{record} | voting:votes.write |
 | POST /v1/voting/rolls | voting:rolls.write |
 | PATCH /v1/voting/rolls/{record} | voting:rolls.write |
 | GET /v1/voting/results | voting:results.read |
@@ -32,6 +31,30 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/voting/votes" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/voting/votes" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"kind":"resolution","method":"yes_no","choices":["Yes","No"]}'
+```
+
+## voting:votes.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| state | text | No |
+
+## voting:votes.write
+
+| Field | Type | Optional |
+|---|---|---|
+| kind | text | No |
+| method | text | No |
+| choices | list | No |
 
 ## What your server can hear about
 

@@ -94,6 +94,17 @@ curl -X POST "https://api.lynkomni.com/v1/projects/projects" \
 | due_day | whole | Yes |
 | days | whole | Yes |
 
+## projects:time.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| project | text | No |
+| minutes | whole | No |
+| billable | yesno | No |
+| approved | yesno | No |
+| billed | yesno | No |
+
 ## What your server can hear about
 
 | Notice | Record |

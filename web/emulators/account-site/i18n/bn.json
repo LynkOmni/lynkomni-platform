@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "সক্রিয় সেশন",
   "add_passkey": "পাসকি যোগ করুন",
@@ -203,6 +203,7 @@
   "page_orders": "অর্ডার ও বুকিং",
   "page_overview": "আপনার অ্যাকাউন্ট",
   "page_panel": "LynkSurvey প্যানেল",
+  "page_passes": "পাস ও সনদ",
   "page_payments": "নিয়মিত পেমেন্ট",
   "page_payslips": "বেতন স্লিপ",
   "page_permissions": "অনুমতি",

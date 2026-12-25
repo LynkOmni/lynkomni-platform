@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "Active sessions",
   "add_passkey": "Add a passkey",
@@ -203,6 +203,7 @@
   "page_orders": "Orders and bookings",
   "page_overview": "Your account",
   "page_panel": "LynkSurvey Panel",
+  "page_passes": "Passes and certificates",
   "page_payments": "Standing payments",
   "page_payslips": "Payslips",
   "page_permissions": "Permissions",

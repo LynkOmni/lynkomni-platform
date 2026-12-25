@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "Sesiuni active",
   "add_passkey": "Adăugați o cheie de acces",
@@ -203,6 +203,7 @@
   "page_orders": "Comenzi și rezervări",
   "page_overview": "Contul dvs.",
   "page_panel": "Panelul LynkSurvey",
+  "page_passes": "Permise și certificate",
   "page_payments": "Plăți permanente",
   "page_payslips": "Fluturași de salariu",
   "page_permissions": "Permisiuni",
