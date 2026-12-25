@@ -89,7 +89,8 @@ PART_WORDS = {"explain.ts": ("ex_",), "learn.ts": ("ln_",), "supportmail.ts": ("
 
 def part_words_left_out(emulator):
     """The word prefixes of the parts this emulator does not import (true for every emulator, the full-shell ones included)."""
-    return tuple(p for m, prefixes in PART_WORDS.items() if not imports_part(emulator, m) for p in prefixes)
+    # the hardware line's words are the device kit's own (emk_): a page that shows hardware without the whole kit needs them too
+    return tuple(p for m, prefixes in PART_WORDS.items() if not (imports_part(emulator, m) or (m == "emkit.ts" and imports_part(emulator, "hardware.ts"))) for p in prefixes)
 
 
 def imported_sources(emulator):
