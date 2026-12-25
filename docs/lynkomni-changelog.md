@@ -2,6 +2,10 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.433.1 (2026-12-25)
+The checks have everything the tests need.
+- GitHub's machine now installs the small library that two tests of outside orders use. A new check names any library a test needs and the machine lacks, before anything is merged.
+
 ## v0.433.0 (2026-12-25)
 LynkQuery's engine (its own session, #480).
 - 351 checks of a website, a polite crawler, keywords, rankings and proof that a fix worked, on LynkOmni's own data. No public page or advert before the lawyer clears the name.
