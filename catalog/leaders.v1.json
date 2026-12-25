@@ -1474,15 +1474,15 @@
      "id": "customer_search",
      "leader": "One search with filters, photos and a map",
      "lynkomni": "One search for every kind of service with the real free places and the full price first, and a map",
-     "built": true,
-     "where": "ts/src/bookfind.ts LiveFind.find, ts/src/bookcust.ts, web/emulators/booking-page (the map joins with LynkMap)"
+     "built": false,
+     "build_in": "8"
     },
     {
      "id": "ai_help",
      "leader": "AI trip planning, Smart Messenger and Auto-Reply",
      "lynkomni": "LynkAssist suggests a trip or a reply from the business's own records; a person confirms before anything is booked or sent",
-     "built": true,
-     "where": "ts/src/bookfind.ts plan, services/assist_booking.py"
+     "built": false,
+     "build_in": "8"
     },
     {
      "id": "disruption",
