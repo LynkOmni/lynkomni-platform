@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-5rFq3RXEJFOorNzO0MuIOUPbEu4NYx8w3LVENRskO9M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Z0QXxg8ZUaBpWBDJXZIzQpCEp2mm61giqUPu1fVBDrw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ward on LynkTab</title>
 <meta name="description" content="Interactive emulator of a hospital ward's tablet: beds, medicine rounds with the wristband read first, signs that are due, shift handover and leaving.">
@@ -1520,8 +1520,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .nx-card p { margin: 0; overflow-wrap: anywhere; }
 .nx-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .nx-checks { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.nx-checks li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 0; border-block-end: 1px solid var(--border-subtle); }
-.nx-checks span { min-inline-size: 0; overflow-wrap: anywhere; }
+.nx-checks li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; padding: 8px 0; border-block-end: 1px solid var(--border-subtle); }
+.nx-checks span { flex: 1 1 10rem; min-inline-size: 0; overflow-wrap: anywhere; }
 .nx-checks strong { font-weight: 600; }
 .nx-steps { display: grid; gap: 6px; margin: 0; padding-inline-start: 1.4em; }
 .nx-qr { inline-size: 160px; max-inline-size: 100%; }
@@ -2652,7 +2652,74 @@ function alike(a, b) {
     return Math.round(Math.max(0, 1 - d * 2) * (Math.min(ba, bb) / Math.max(ba, bb, 1e-9)) * 100);
 }
 
+// ---- ts/src/soundmove.js
+
+
+const SV_MARK = "lynkomni-sounds", SV_MOST = 80 * 1024 * 1024;
+const svOut = (b) => { const x = new Uint8Array(b); let s = ""; for (let i = 0; i < x.length; i += 8192)
+    s += String.fromCharCode(...x.subarray(i, i + 8192)); return btoa(s); };
+const svIn = (s) => { if (typeof s !== "string")
+    return null; try {
+    const b = atob(s), x = new Uint8Array(b.length);
+    for (let i = 0; i < b.length; i++)
+        x[i] = b.charCodeAt(i);
+    return x.buffer;
+}
+catch {
+    return null;
+} };
+const svObj = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : null);
+function soundsFile(prefs, files) {
+    return JSON.stringify({ is: SV_MARK, v: 1, prefs, files: Object.fromEntries(Object.entries(files).map(([k, f]) => [k, { original: svOut(f.original), ready: svOut(f.ready), recipe: f.recipe, vibration: f.vibration }])) });
+}
+function readSoundsFile(text) {
+    let j;
+    try {
+        j = text.length > SV_MOST ? null : svObj(JSON.parse(text));
+    }
+    catch {
+        return null;
+    }
+    if (!j || j["is"] !== SV_MARK || j["v"] !== 1)
+        return null;
+    const files = {};
+    for (const [k, raw] of Object.entries(svObj(j["files"]) ?? {})) {
+        const f = svObj(raw), original = svIn(f?.["original"]), ready = svIn(f?.["ready"]), recipe = svObj(f?.["recipe"]), vib = f?.["vibration"];
+        if (!/^[\w-]{1,60}$/.test(k) || !original || !ready || !recipe || original.byteLength > SOUND_EDIT.file_most_bytes || ready.byteLength > SOUND_EDIT.file_most_bytes || recipeProblems(recipe, 10 * 60_000).some((w) => w !== "too_long"))
+            continue;
+        files[k] = { original, ready, recipe, vibration: Array.isArray(vib) ? vib.filter((n) => Number.isInteger(n) && n >= 0 && n <= 5000).slice(0, 40) : [] };
+    }
+    const pick = (c, group) => {
+        const x = svObj(c);
+        if (!x || !(String(x["source"]) in SOUND_CHOICE.sources))
+            return null;
+        const p = { source: x["source"] };
+        if (typeof x["id"] === "string")
+            p.id = x["id"];
+        if (Number.isInteger(x["volume"]))
+            p.volume = Math.min(100, Math.max(0, x["volume"]));
+        if (SOUND_CHOICE.repeat.includes(x["repeat"]))
+            p.repeat = x["repeat"];
+        for (const k of ["length_ms", "loudness_db"])
+            if (Number.isInteger(x[k]))
+                p[k] = x[k];
+        return (p.source === "file" || p.source === "recording") && !(p.id !== undefined && p.id in files) || soundProblem(p, group) !== null ? null : p;
+    };
+    const from = svObj(j["prefs"]) ?? {}, prefs = {}, all = pick(from["all"], "other");
+    if (all)
+        prefs.all = all;
+    if (from["night"] === true)
+        prefs.night = true;
+    for (const level of ["person", "kind", "service", "group"]) {
+        const got = Object.entries(svObj(from[level]) ?? {}).slice(0, 200).flatMap(([k, c]) => { const p = /^[\w.:-]{1,60}$/.test(k) && k !== "__proto__" ? pick(c, level === "group" ? k : "other") : null; return p ? [[k, p]] : []; });
+        if (got.length)
+            prefs[level] = Object.fromEntries(got);
+    }
+    return { prefs, files };
+}
+
 // ---- ts/src/soundview.js
+
 
 
 
@@ -2702,6 +2769,35 @@ class SoundHost {
             this.prefs.group = g;
         }
         this.keep();
+    }
+    moved = "";
+    async takeOut() {
+        const files = {};
+        for (const n of await keptFileNames(SY_FILES)) {
+            const f = await keptFile(SY_FILES, n);
+            if (f)
+                files[n] = f;
+        }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([soundsFile(this.prefs, files)], { type: "application/json" }));
+        a.download = "lynkomni-sounds.json";
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }
+    async bringIn(f) {
+        const got = readSoundsFile(await f.text());
+        this.shut();
+        this.moved = got ? "in" : "bad";
+        if (got) {
+            for (const [k, x] of Object.entries(got.files))
+                await keepFile(SY_FILES, k, x, x.original.byteLength + x.ready.byteLength);
+            this.have = await keptFileNames(SY_FILES);
+            this.prefs = got.prefs;
+            this.keep();
+        }
+        this.o.redraw();
     }
     game = null;
     play() {
@@ -2928,6 +3024,11 @@ class SoundHost {
         if (!this.may)
             return true;
         const [, what = "", v = ""] = a.split(":"), d = this.draft;
+        this.moved = "";
+        if (what === "out") {
+            void this.takeOut();
+            return true;
+        }
         if (what === "set" && v in SOUND_CHOICE.sets) {
             this.shut();
             this.prefs = withSet(this.prefs, v);
@@ -3009,6 +3110,12 @@ class SoundHost {
         const k = el.dataset["sy"];
         if (!k)
             return false;
+        if (k === "move") {
+            const f = el.files?.[0];
+            if (f && final && this.may)
+                void this.bringIn(f);
+            return true;
+        }
         const d = this.draft;
         if (!d || !this.may)
             return true;
@@ -3088,7 +3195,8 @@ function soundChoiceHtml(h, t, icon, lang = "en") {
     return `<section class="sy" aria-labelledby="syT"><h2 id="syT">${E("sy_title")}</h2><p class="sy-note">${E("sy_intro")}</p>${h.saved ? noticeHtml(t, { level: h.saved === "device" ? "success" : "warning", text: t(h.saved === "device" ? "sy_saved" : "sy_this_visit") }) : ""}${near}
     <div class="sy-row" role="group" aria-label="${E("sy_sets")}"><span class="sy-lead">${E("sy_sets")}</span>${[["calm", E("sy_s_calm")], ["shop", E("sy_s_shop")], ["kitchen", E("sy_s_kitchen")], ["night_shift", E("sy_s_night_shift")], ["hearing", E("sy_s_hearing")]].map(([k, w]) => `<button type="button" class="sy-btn" data-act="sy:set:${k}"${h.may ? "" : " disabled"}>${w}</button>`).join("")}</div><p class="sy-note">${E("sy_sets_note")}</p>
     <div class="sy-row"><button type="button" class="sy-btn" data-act="sy:night:" aria-pressed="${h.prefs.night === true}"${h.may ? "" : " disabled"}>${E("sy_night")}</button></div><p class="sy-note">${E("sy_night_note")}</p>
-    <ul class="sy-list">${rows}</ul>${game}<p class="sy-note">${E("sy_browser")}</p></section>`;
+    <ul class="sy-list">${rows}</ul>${game}
+    ${h.may ? `<div class="sy-row"><button type="button" class="sy-btn" data-act="sy:out:">${E("sy_take_out")}</button><label class="sy-btn sy-file">${icon("ui-plus")}<span>${E("sy_take_in")}</span><input type="file" accept="application/json,.json" data-sy="move"></label></div>` : ""}${h.moved ? noticeHtml(t, h.moved === "in" ? { level: "success", text: t("sy_take_done") } : { level: "error", text: t("sy_take_bad"), how: t("sy_take_in") }) : ""}<p class="sy-note">${E("sy_browser")}</p></section>`;
 }
 
 // ---- ts/src/placeholder.js
