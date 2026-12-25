@@ -26,7 +26,7 @@ def start(pages, lang_name):
 
 
 def _part(job):
-    return job["passages"][job["at"]:job["at"] + rian.D["chunk_passages"]]
+    return job["passages"][job["at"]:job["at"] + DIGEST["part_passages"]]
 
 
 def ask_model(job):
@@ -52,7 +52,7 @@ def take(job, reply):
             job["dropped"] += 1
         elif len(job["points"]) < DIGEST["points_max"] and all(q["quote"] != p["quote"] for q in job["points"]):
             job["points"].append(p)
-    job["at"] += rian.D["chunk_passages"]
+    job["at"] += DIGEST["part_passages"]
     job["tried"] = 0
     if job["at"] >= len(job["passages"]):
         job["state"] = "done"

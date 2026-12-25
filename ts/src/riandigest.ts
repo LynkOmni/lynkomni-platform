@@ -7,7 +7,7 @@ import { riJson, riMarks, riNamed, riNumbersIn, riOrdersIn, riOwnDecimal, riPass
 export interface RgPassage { n: number; page: number; text: string }
 export interface RgPoint { point: string; page: number; quote: string; passage: number }
 export interface RgJob { ok: true; state: "reading" | "done" | "stopped"; lang: string; decimal: string; passages: RgPassage[]; at: number; tried: number; points: RgPoint[]; dropped: number; left_out: number }
-const RGD = RIAN_DIGEST, RG_CHUNK = RIAN.crux.chunk_passages;
+const RGD = RIAN_DIGEST, RG_CHUNK = RGD.part_passages;
 /** pages: the text of each page, or of each part where a file has no pages. Passages that try to give orders are left out. */
 export function rgStart(pages: readonly string[], langName: string): RgJob | { ok: false; why: "empty" | "too_long" } {
   const ps: RgPassage[] = [], texts: string[] = []; let held = 0;

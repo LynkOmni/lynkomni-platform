@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["lynkomni-rian-**"]
-    paths: [core/rian_chat.py, catalog/rian-chat.v1.json, services/rian_chat_runner.py, "tools/assist/chat_*", .github/workflows/lynkrian-chat.yml]
+    paths: [core/rian_chat.py, core/rian_digest.py, core/rian_trades.py, catalog/rian-chat.v1.json, services/rian_chat_runner.py, "tools/assist/chat_*", .github/workflows/lynkrian-chat.yml]
 permissions: {contents: read}
 concurrency: {group: "lynkrian-chat-${{ github.ref }}", cancel-in-progress: true}
 jobs:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
       - name: fetch the model (licence checked, version written down)
-        run: pip install huggingface_hub && python tools/assist/install_model.py ${{ matrix.model }} "$MODEL_DIR"
+        run: pip install huggingface_hub && for i in 1 2 3 4 5; do python tools/assist/install_model.py ${{ matrix.model }} "$MODEL_DIR" && break; sleep $((RANDOM % 60 + i * 60)); done; test -f "$MODEL_DIR/model.gguf"
       - name: the open source program that runs it (llama.cpp, MIT)
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
@@ -35,6 +35,9 @@ jobs:
           curl -sf http://127.0.0.1:8080/health || (tail -50 /tmp/llama.log; exit 1)
       - name: the open chat questions
         run: python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-report.json
+      - name: a long document summed up, and the words of a trade
+        if: always()
+        run: python tools/assist/chat_digest_try.py 8080
       - if: always()
         run: tail -n 5 /tmp/llama.log || true; free -g
       - name: upload the report

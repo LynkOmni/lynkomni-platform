@@ -12,7 +12,7 @@ CASES = [
     (LEASE, [PT(("It runs for 36 months.", 1, "runs for 36 months"), ("Either side may end it with 90 days' notice.", 2, "with 90 days\u2019 written notice"), ("Notice is 60 days.", 2, "with 90 days' written notice"), ("Keys are lost.", 3, "keys are never kept"), ("Too short.", 1, "36 months"))]),
     (LEASE, ["Notes only.", "Notes only."]), (LEASE, ["no list", PT(("It begins on 1 March 2027.", 9, "begins on 1 March 2027"))]), (LEASE, ['{"points":[1,null,{"point":5}]}']),
     (["美方每月支付租金 2,400,000 卢旺达法郎。"], [PT(("The rent is 2,400,000 a month.", 1, "每月支付租金 2,400,000"))]),
-    ([f"Page {i} says that part {i} costs {i * 100} RWF each year. " * 14 for i in range(1, 9)], [PT(("Part 1 costs 100 RWF.", 1, "part 1 costs 100 RWF")), PT(("Part 8 costs 800 RWF.", 15, "part 8 costs 800 RWF"))]),
+    ([f"Page {i} says that part {i} costs {i * 100} RWF each year. " * 14 for i in range(1, 9)], [PT(("Part 1 costs 100 RWF.", 1, "part 1 costs 100 RWF")), "{}", "{}", "{}", "{}", PT(("Part 8 costs 800 RWF.", 15, "part 8 costs 800 RWF"))]),
     ([" "], []), ([], []),
 ]
 
