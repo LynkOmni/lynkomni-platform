@@ -128,6 +128,21 @@ class Screens(unittest.TestCase):
                 self.assertNotEqual(words[f"al_{w}"], app["fd_error"], f"{lang} {w}")
         self.assertGreaterEqual(n, 51)
 
+    def test_every_page_that_draws_an_alert_carries_its_words(self):
+        """A page that draws alerts only in its later part once showed "al_overdue" instead of the word."""
+        sys.path.insert(0, os.path.join(ROOT, "web", "emulators"))
+        import build_data
+        dist, n = os.path.join(ROOT, "web", "emulators", "dist"), 0
+        for f in sorted(os.listdir(dist)):
+            if not f.endswith(".html"):
+                continue
+            with open(os.path.join(dist, f), encoding="utf-8") as page:
+                if "alertTagHtml" in page.read():
+                    n += 1
+                    self.assertIn(os.path.join("web", "alerts"), build_data.shared_folders(f[len("lynkomni-"):-len(".html")]), f)
+        self.assertGreater(n, 20)
+
+
 
 if __name__ == "__main__":
     unittest.main()
