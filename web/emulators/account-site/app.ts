@@ -13,7 +13,8 @@ import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
-import { AccessGate, ACCESS_KINDS, accessState, openCamera, permissionsPageHtml } from "../../../ts/src/permissions.js";
+import { AccessGate, ACCESS_KINDS, accessState, openCamera, openMicrophone, permissionsPageHtml } from "../../../ts/src/permissions.js";
+import { SoundHost, soundChoiceHtml } from "../../../ts/src/soundview.js";
 import type { Access, AccessState } from "../../../ts/src/permissions.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, securityHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
@@ -369,6 +370,7 @@ function notificationSettings(): string {
     <div class="card"><h2>${esc(t("your_businesses"))}</h2>${rows(biz)}</div>
     <div class="card"><h2>${esc(t("quiet_hours"))}</h2>${rows([sw("pause", S.nset.paused, t("nset_pause")), sw("dnd", S.nset.dnd, t("nset_dnd")), sw("summary", S.nset.summary, t("nset_summary"))])}${S.nset.paused ? `<p class="muted">${esc(t("nset_paused"))}</p>` : ""}<p class="muted">${esc(t("quiet_hours_line", { start: clock(Date.UTC(2026, 0, 1, 22)), end: clock(Date.UTC(2026, 0, 1, 7)) }))}</p></div>
     ${sounds}
+    <div class="card wide">${soundChoiceHtml(SOUND_HOST, t, icon, S.lang)}</div>
     <div class="card"><h2>${esc(t("nset_lock"))}</h2><div class="nfilters" role="group" aria-label="${esc(t("nset_lock"))}">${lockChoice}</div></div>
     <div class="card"><h2>${esc(t("nset_deputy"))}</h2><p class="muted">${esc(t("nset_deputy_body"))}</p>${deputy}</div>
     <div class="card"><h2>${esc(t("nset_test"))}</h2><div class="actions"><button class="secondary" data-act="nset:test">${esc(t("nset_test"))}</button><button class="secondary" data-act="nset:health">${esc(t("nset_health"))}</button></div>${S.nset.tested ? ok(t("nset_test_sent")) : ""}${S.nset.health ? ok(t("nset_health_ok")) : ""}</div>
@@ -931,6 +933,8 @@ function pmLoad(): void {
 }
 const PM_GATE = new AccessGate({ root: () => document.getElementById("device"),   // the whole device, so the card stays in view however far the page is scrolled
   t: () => t, device: "own", screen: () => null, icon: (id) => DATA.icons[id] ?? "" });
+/** Choose your sounds (NOTICE): the person's own sound for each group, chosen and edited on this device. */
+const SOUND_HOST = new SoundHost({ redraw: () => { if (S.screen === "notifications") draw(); }, mic: async () => ((await PM_GATE.need("microphone")) === "use" ? openMicrophone() : null) });
 async function pmAsk(kind: Access): Promise<void> {
   const d = await PM_GATE.need(kind);
   PM_STATES[kind] = d === "use" ? "allowed" : await accessState(kind);
@@ -951,6 +955,7 @@ const stepAction = (then: string): string => then.startsWith("lock:start") ? "si
   : then.startsWith("recovery:") ? "new_recovery_code" : then.startsWith("merge:") ? "account_merge" : "close_account";
 const stepUp = (then: string): void => { S.stepup = { ok: false, then }; stepUpOpen(WY, stepAction(then), "go:stepok", "sheet"); S.overlay = "stepup"; draw(); };
 function act(a: string): void {
+  if (SOUND_HOST.act(plain(a))) return;                          // Choose your sounds
   if (namesAct(plain(a), "nmc", "person")) { draw(); return; }   // the person's own choice of how names show, on every device
   if (renameAct(plain(a), "nmr")) { draw(); return; }             // a one-time "has a new name" notice, closed
   const nf = namesFocusOf(plain(a));                              // Names A to Z and "Which one do I need?" from search and help
@@ -1268,6 +1273,7 @@ function init(): void {
     act(el.dataset["act"]!);
   });
   $("#display").addEventListener("input", (e) => {
+    if (SOUND_HOST.input(e.target as HTMLInputElement, false)) return;
     const el = e.target as HTMLInputElement;
     if (el.dataset["filter"] === "regions") { const list = $("#regionList"); if (list) filterRegions(list, el.value); return; }
     if (el.id === "cmdIn") { S.query = plain(el.value); const list = $("#cmdList"); const index = overlay(); const m = /<ul id="cmdList"[^>]*>([\s\S]*?)<\/ul>/.exec(index); if (list && m) list.innerHTML = m[1]!; }
@@ -1286,7 +1292,7 @@ function init(): void {
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });
-  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] === "el:as") { EL.as = el.value; draw(); return; } if (/^(toggle|mc|md|td):/.test(el.dataset["act"] ?? "") || el.dataset["act"]?.startsWith("ps:") || el.dataset["act"]?.startsWith("el:pick:") || el.dataset["act"] === "el:hide") act(el.dataset["act"]!); else if (LV.redraws(el.dataset["in"] ?? "")) { LV.input(el.dataset["in"]!, el.value); draw(); } else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "td:label") TKD.label = el.value; else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
+  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (SOUND_HOST.input(el, true)) return; if (el.dataset["in"] === "el:as") { EL.as = el.value; draw(); return; } if (/^(toggle|mc|md|td):/.test(el.dataset["act"] ?? "") || el.dataset["act"]?.startsWith("ps:") || el.dataset["act"]?.startsWith("el:pick:") || el.dataset["act"] === "el:hide") act(el.dataset["act"]!); else if (LV.redraws(el.dataset["in"] ?? "")) { LV.input(el.dataset["in"]!, el.value); draw(); } else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "td:label") TKD.label = el.value; else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
     if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }

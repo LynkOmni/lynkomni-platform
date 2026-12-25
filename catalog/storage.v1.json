@@ -391,6 +391,36 @@
     "lynkomni.com"
    ],
    "status": "in_use"
+  },
+  {
+   "id": "sound_picks",
+   "place": "local_storage",
+   "key": "lynkomni.soundpicks.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/soundview.ts",
+   "keep": "until_cleared",
+   "max_bytes": 6144,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "sound_files",
+   "place": "indexed_db",
+   "key": "lynkomni-sounds",
+   "kind": "your_choice",
+   "owner": "ts/src/soundview.ts",
+   "keep": "until_cleared",
+   "max_bytes": 62914560,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
   }
  ],
  "keeps": {
