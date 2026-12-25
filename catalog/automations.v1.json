@@ -5548,6 +5548,23 @@
    "implemented_by": "services/own_help.py"
   },
   {
+   "id": "own-look-planned",
+   "area": "LynkSupport",
+   "build_section": 12,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "Show the look a business planned for its own help desk from the moment it chose",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/own_look.py"
+  },
+  {
    "id": "own-help-report",
    "area": "LynkSupport",
    "build_section": 12,

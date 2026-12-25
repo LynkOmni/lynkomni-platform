@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-yOMG7LmtNC31im2TTBRE7M12meI2DdUwrk8Kl+r9L84='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-zwr6Y76TSENpuBrvegcWt/xW7nwnD+n0Zzos+LkGVSY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business Help Desk</title>
 <meta name="description" content="Interactive emulator of a business's own help desk: its name and colours, its plan, and the page its customers see.">
@@ -13547,13 +13547,7 @@ function olMany(tier, what) {
     const max = what === "ready" ? spLimit(tier, "ready_looks") : what === "footer" ? spLimit(tier, "footer_presets") : what === "chat" ? OP.button_limit[tier] : what === "letters" ? spLimit(tier, "fonts") : spLimit(tier, "sound_sets");
     return max === null ? all : Math.min(max, all);
 }
-function olLink(x) { try {
-    const u = new URL(x.trim());
-    return u.protocol === "https:" && u.hostname.includes(".") && !u.username && !u.password;
-}
-catch {
-    return false;
-} }
+function olLink(x) { const m = /^https:\/\/(?=[^/?#:]*\.)[^\s/?#@\\:%[\]]+(?::([0-9]{1,5}))?(?:[/?#]\S*)?$/i.exec(x.trim()); return !!m && Number(m[1] ?? 0) <= 65_535; }
 function olCheck(tier, m) {
     const bad = [], no = (part, why, box) => { bad.push({ part, why, box }); };
     if (!olWithin(olMany(tier, "ready"), OP.ready.length, m.ready))
@@ -13750,6 +13744,10 @@ function olDown(tier, m) {
         x.footer.preset = 0;
     return x;
 }
+function olLower(tier, w) {
+    return { look: { ...w.look, ...(spHas(tier, "any_colour") || SUPPORT_PLANS.look.ready_colours.includes(w.look.colour.toUpperCase()) ? {} : { colour: SUPPORT_PLANS.look.ready_colours[0] }), ...(spHas(tier, "remove_powered_by") ? {} : { powered: true }), ...(spHas(tier, "own_address") ? {} : { address: "" }), ...(spHas(tier, "assistant_name") ? {} : { assistant: "" }) }, more: olDown(tier, w.more) };
+}
+const OL_PAST = 20; // how many changes of one brand can be undone
 class OwnLooks {
     tier;
     now = new Map();
@@ -13763,8 +13761,14 @@ class OwnLooks {
         for (const x of first)
             this.now.set(x.look.brand, structuredClone(x));
     }
+    state() { return structuredClone({ tier: this.tier, n: this.n, gone: [...this.gone].sort(), now: [...this.now.values()], planned: this.planned, past: Object.fromEntries(this.past), kept: Object.fromEntries(this.kept), trials: Object.fromEntries(this.trials) }); }
+    static opened(x) { const y = structuredClone(x), L = new OwnLooks(y.tier, y.now); L.n = y.n; for (const g of y.gone)
+        L.gone.add(g); L.planned.push(...y.planned); for (const [k, v] of Object.entries(y.past))
+        L.past.set(k, v); for (const [k, v] of Object.entries(y.kept))
+        L.kept.set(k, v); for (const [k, v] of Object.entries(y.trials))
+        L.trials.set(k, v); return L; }
     put(brand, w) { const was = this.now.get(brand); if (was)
-        this.past.set(brand, [...(this.past.get(brand) ?? []), was]); this.now.set(brand, structuredClone(w)); }
+        this.past.set(brand, [...(this.past.get(brand) ?? []), was].slice(-OL_PAST)); this.now.set(brand, structuredClone(w)); }
     save(w) { const bad = olCheck(this.tier, w.more); if (!bad.length)
         this.put(w.look.brand, w); return bad; }
     addBrand(from, name) {
@@ -13787,7 +13791,7 @@ class OwnLooks {
         return false; this.gone.add(brand); this.past.delete(brand); for (const p of this.planned.filter((x) => x.brand === brand))
         this.unplan(p.id); return true; }
     undo(brand) { const p = this.past.get(brand)?.pop(); if (!p)
-        return false; this.now.set(brand, p); return true; }
+        return false; this.now.set(brand, olLower(this.tier, p)); return true; }
     canUndo(brand) { return (this.past.get(brand)?.length ?? 0) > 0; }
     plan(w, at, now) { if (at <= now || at - now > OP.plan_ahead_days * 1440)
         return { ok: false, why: "time" }; if (olCheck(this.tier, w.more).length)
@@ -13796,10 +13800,8 @@ class OwnLooks {
         this.planned.splice(i, 1); }
     tick(now) { const out = []; while (this.planned[0] && this.planned[0].at <= now) {
         const p = this.planned.shift();
-        if (!olCheck(this.tier, p.whole.more).length) {
-            this.put(p.brand, p.whole);
-            out.push(p.brand);
-        }
+        this.put(p.brand, olLower(this.tier, p.whole));
+        out.push(p.brand);
     } return out; }
     copy(from, to) { const a = this.now.get(from), b = this.now.get(to); if (!a || !b || from === to)
         return false; const m = structuredClone(a.more); m.words = b.more.words; m.welcomes = b.more.welcomes; m.greets = b.more.greets; m.footer = { ...b.more.footer, preset: a.more.footer.preset }; m.questions = b.more.questions; m.chat.words = b.more.chat.words; m.rating.ask = b.more.rating.ask; if (olCheck(this.tier, m).some((x) => x.part === "footer"))
@@ -13820,11 +13822,11 @@ class OwnLooks {
             this.met.delete(k); return true; }
     move(tier, now) { const down = OL_TIERS.indexOf(tier) < OL_TIERS.indexOf(this.tier); this.tier = tier; for (const [brand, w] of this.now) {
         if (down) {
-            const m = olDown(tier, w.more), look = { ...w.look, ...(spHas(tier, "any_colour") || SUPPORT_PLANS.look.ready_colours.includes(w.look.colour.toUpperCase()) ? {} : { colour: SUPPORT_PLANS.look.ready_colours[0] }), ...(spHas(tier, "remove_powered_by") ? {} : { powered: true }), ...(spHas(tier, "own_address") ? {} : { address: "" }), ...(spHas(tier, "assistant_name") ? {} : { assistant: "" }) };
-            if (JSON.stringify({ look, more: m }) !== JSON.stringify(w)) {
+            const x = olLower(tier, w);
+            if (JSON.stringify(x) !== JSON.stringify(w)) {
                 if (!this.kept.has(brand))
                     this.kept.set(brand, { whole: w, until: now + SUPPORT_PLANS.look.kept_months * 30 * 1440 });
-                this.now.set(brand, { look, more: m });
+                this.now.set(brand, x);
             }
         }
         else {

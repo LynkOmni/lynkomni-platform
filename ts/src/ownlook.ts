@@ -43,7 +43,7 @@ export function olMany(tier: SpTier, what: "ready" | "footer" | "chat" | "letter
   return max === null ? all : Math.min(max, all);
 }
 /** A web address a customer may be sent to: https only, a real host, nothing hidden in it. */
-export function olLink(x: string): boolean { try { const u = new URL(x.trim()); return u.protocol === "https:" && u.hostname.includes(".") && !u.username && !u.password; } catch { return false; } }
+export function olLink(x: string): boolean { const m = /^https:\/\/(?=[^/?#:]*\.)[^\s/?#@\\:%[\]]+(?::([0-9]{1,5}))?(?:[/?#]\S*)?$/i.exec(x.trim()); return !!m && Number(m[1] ?? 0) <= 65_535; }
 /** Every reason this look cannot be saved, each with the box to correct. */
 export function olCheck(tier: SpTier, m: OlMore): OlBad[] {
   const bad: OlBad[] = [], no = (part: OlPart, why: OlBad["why"], box: string): void => { bad.push({ part, why, box }); };
@@ -135,11 +135,20 @@ export function olDown(tier: SpTier, m: OlMore): OlMore {
   return x;
 }
 export interface OlWhole { look: SpLook; more: OlMore }
+/** The nearest whole look a plan holds; one it already holds stays exactly as it is. */
+export function olLower(tier: SpTier, w: OlWhole): OlWhole {
+  return { look: { ...w.look, ...(spHas(tier, "any_colour") || (SUPPORT_PLANS.look.ready_colours as readonly string[]).includes(w.look.colour.toUpperCase()) ? {} : { colour: SUPPORT_PLANS.look.ready_colours[0]! }), ...(spHas(tier, "remove_powered_by") ? {} : { powered: true }), ...(spHas(tier, "own_address") ? {} : { address: "" }), ...(spHas(tier, "assistant_name") ? {} : { assistant: "" }) }, more: olDown(tier, w.more) };
+}
+/** Everything about the looks as it is kept, the same in the cloud (core/own_look.py). */
+export interface OlState { tier: SpTier; n: number; gone: string[]; now: OlWhole[]; planned: { id: string; brand: string; at: number; whole: OlWhole }[]; past: Record<string, OlWhole[]>; kept: Record<string, { whole: OlWhole; until: number }>; trials: Record<string, OlTrial> }
+const OL_PAST = 20;                                                                      // how many changes of one brand can be undone
 /** The looks of a business's brands: what customers see now, what is planned for a day, and what can be undone or taken back. */
 export class OwnLooks {
   readonly now = new Map<string, OlWhole>(); readonly planned: { id: string; brand: string; at: number; whole: OlWhole }[] = []; private readonly past = new Map<string, OlWhole[]>(); private readonly kept = new Map<string, { whole: OlWhole; until: number }>(); private n = 0; private readonly gone = new Set<string>();
   constructor(public tier: SpTier, first: readonly OlWhole[]) { for (const x of first) this.now.set(x.look.brand, structuredClone(x)); }
-  private put(brand: string, w: OlWhole): void { const was = this.now.get(brand); if (was) this.past.set(brand, [...(this.past.get(brand) ?? []), was]); this.now.set(brand, structuredClone(w)); }
+  state(): OlState { return structuredClone({ tier: this.tier, n: this.n, gone: [...this.gone].sort(), now: [...this.now.values()], planned: this.planned, past: Object.fromEntries(this.past), kept: Object.fromEntries(this.kept), trials: Object.fromEntries(this.trials) }); }
+  static opened(x: OlState): OwnLooks { const y = structuredClone(x), L = new OwnLooks(y.tier, y.now); L.n = y.n; for (const g of y.gone) L.gone.add(g); L.planned.push(...y.planned); for (const [k, v] of Object.entries(y.past)) L.past.set(k, v); for (const [k, v] of Object.entries(y.kept)) L.kept.set(k, v); for (const [k, v] of Object.entries(y.trials)) L.trials.set(k, v); return L; }
+  private put(brand: string, w: OlWhole): void { const was = this.now.get(brand); if (was) this.past.set(brand, [...(this.past.get(brand) ?? []), was].slice(-OL_PAST)); this.now.set(brand, structuredClone(w)); }
   save(w: OlWhole): OlBad[] { const bad = olCheck(this.tier, w.more); if (!bad.length) this.put(w.look.brand, w); return bad; }
   /** Another brand with its own name, page and words, starting from the look of one that is there; the plan says how many there may be. */
   addBrand(from: string, name: string): { ok: boolean; why?: "empty" | "limit" | "same"; id?: string; limit?: number } {
@@ -148,12 +157,12 @@ export class OwnLooks {
   }
   /** A brand leaves with what was planned for it; the last one stays, and its tickets stay readable. A number is never given out again. */
   removeBrand(brand: string): boolean { if (this.now.size < 2 || !this.now.delete(brand)) return false; this.gone.add(brand); this.past.delete(brand); for (const p of this.planned.filter((x) => x.brand === brand)) this.unplan(p.id); return true; }
-  undo(brand: string): boolean { const p = this.past.get(brand)?.pop(); if (!p) return false; this.now.set(brand, p); return true; }
+  undo(brand: string): boolean { const p = this.past.get(brand)?.pop(); if (!p) return false; this.now.set(brand, olLower(this.tier, p)); return true; }
   canUndo(brand: string): boolean { return (this.past.get(brand)?.length ?? 0) > 0; }
-  /** The look changes by itself at that moment; it is checked now, so nothing broken waits. */
+  /** The look changes by itself at that moment; it is checked now, so nothing broken waits. On a lower plan by then, the nearest look comes. */
   plan(w: OlWhole, at: number, now: number): { ok: boolean; why?: "time" | "look" } { if (at <= now || at - now > OP.plan_ahead_days * 1440) return { ok: false, why: "time" }; if (olCheck(this.tier, w.more).length) return { ok: false, why: "look" }; this.planned.push({ id: `l${++this.n}`, brand: w.look.brand, at, whole: structuredClone(w) }); this.planned.sort((a, b) => a.at - b.at); return { ok: true }; }
   unplan(id: string): void { const i = this.planned.findIndex((p) => p.id === id); if (i >= 0) this.planned.splice(i, 1); }
-  tick(now: number): string[] { const out: string[] = []; while (this.planned[0] && this.planned[0].at <= now) { const p = this.planned.shift()!; if (!olCheck(this.tier, p.whole.more).length) { this.put(p.brand, p.whole); out.push(p.brand); } } return out; }
+  tick(now: number): string[] { const out: string[] = []; while (this.planned[0] && this.planned[0].at <= now) { const p = this.planned.shift()!; this.put(p.brand, olLower(this.tier, p.whole)); out.push(p.brand); } return out; }
   /** The same look for another brand of the business; its name, words and address stay its own. */
   copy(from: string, to: string): boolean { const a = this.now.get(from), b = this.now.get(to); if (!a || !b || from === to) return false; const m = structuredClone(a.more); m.words = b.more.words; m.welcomes = b.more.welcomes; m.greets = b.more.greets; m.footer = { ...b.more.footer, preset: a.more.footer.preset }; m.questions = b.more.questions; m.chat.words = b.more.chat.words; m.rating.ask = b.more.rating.ask; if (olCheck(this.tier, m).some((x) => x.part === "footer")) m.footer.preset = b.more.footer.preset; this.put(to, { look: { ...b.look, colour: a.look.colour }, more: m }); return true; }
   /** Trials of two versions: totals by brand and welcome. Each visitor counts once, and asking counts only after that person saw it. */
@@ -165,5 +174,5 @@ export class OwnLooks {
   /** A version is kept: it becomes the welcome, and the trial starts again from nothing. */
   keepVersion(brand: string, id: string, version: "a" | "b"): boolean { const w = this.now.get(brand); if (!w) return false; const x = structuredClone(w), g = x.more.greets.find((y) => y.id === id); if (!g || !olAny(g.second)) return false; if (version === "b") g.words = g.second; g.second = {}; this.put(brand, x); this.trials.delete(`${brand}:${id}`); for (const k of [...this.met]) if (k.startsWith(`${brand}:${id}:`)) this.met.delete(k); return true; }
   /** Another plan: at a lower one each brand takes the nearest look, and the old one waits for the months the plan promises. */
-  move(tier: SpTier, now: number): void { const down = OL_TIERS.indexOf(tier) < OL_TIERS.indexOf(this.tier); this.tier = tier; for (const [brand, w] of this.now) { if (down) { const m = olDown(tier, w.more), look = { ...w.look, ...(spHas(tier, "any_colour") || (SUPPORT_PLANS.look.ready_colours as readonly string[]).includes(w.look.colour.toUpperCase()) ? {} : { colour: SUPPORT_PLANS.look.ready_colours[0]! }), ...(spHas(tier, "remove_powered_by") ? {} : { powered: true }), ...(spHas(tier, "own_address") ? {} : { address: "" }), ...(spHas(tier, "assistant_name") ? {} : { assistant: "" }) }; if (JSON.stringify({ look, more: m }) !== JSON.stringify(w)) { if (!this.kept.has(brand)) this.kept.set(brand, { whole: w, until: now + SUPPORT_PLANS.look.kept_months * 30 * 1440 }); this.now.set(brand, { look, more: m }); } } else { const k = this.kept.get(brand); if (k && now <= k.until && !olCheck(tier, k.whole.more).length) { this.put(brand, k.whole); this.kept.delete(brand); } } } }
+  move(tier: SpTier, now: number): void { const down = OL_TIERS.indexOf(tier) < OL_TIERS.indexOf(this.tier); this.tier = tier; for (const [brand, w] of this.now) { if (down) { const x = olLower(tier, w); if (JSON.stringify(x) !== JSON.stringify(w)) { if (!this.kept.has(brand)) this.kept.set(brand, { whole: w, until: now + SUPPORT_PLANS.look.kept_months * 30 * 1440 }); this.now.set(brand, x); } } else { const k = this.kept.get(brand); if (k && now <= k.until && !olCheck(tier, k.whole.more).length) { this.put(brand, k.whole); this.kept.delete(brand); } } } }
 }

@@ -1,0 +1,58 @@
+"""Your look in the cloud (SUPPORT): services/own_look.py on core/own_look.py, the same engine as the app's (contract/vectors/own-look.v1.json,
+replayed by ts/test/ownlook_vectors.test.ts)."""
+import copy, json, unittest
+from core import own_look as O
+from services.platform import Platform
+from tools import own_look_vectors as V
+from tools.own_help_vectors import MON as M
+
+MON, DAY = M * 60, 86400                                # Tuesday 5 January 2027, 09:00 UTC, in seconds
+
+
+class OwnLookTest(unittest.TestCase):
+    def setUp(self):
+        self.p = Platform(); self.k, self.h = self.p.own_look, self.p.own_help; self.p.shared.set_role("kivu", "ama", "owner", "platform"); self.h.start("kivu", "ama", "Ama", ["en"], "Help", "Shop", 0, MON); self.plan("max")
+    def plan(self, tier): self.h.tier = lambda business: tier
+    def now(self, brand="main"): return copy.deepcopy(self.k.of("kivu", MON).now[brand])
+    def save(self, at=MON, brand="main", **x):
+        w = self.now(brand); w["look"].update(x.pop("look", {})); w["more"].update(x); return self.k.save("kivu", "ama", w, at)
+    def page(self, page="/", at=MON, **x): return self.k.page("kivu", page=page, now=at, **x)
+
+    def test_the_shared_examples_are_fresh(self):
+        with open(V.OUT, encoding="utf-8") as f: self.assertEqual(f.read(), V.text(), "run python3 tools/own_look_vectors.py")
+
+    def test_what_is_saved_is_what_a_customer_sees_also_after_a_new_start_and_can_be_undone(self):
+        self.assertEqual(self.save(look={"name": "Kivu Fresh", "colour": "#FFEE00", "welcome": {"en": "Hello", "fr": "Bonjour"}}, footer={**O.new_more()["footer"], "preset": 5, "contact": "help@kivu.example"}), []); self.k.looks.clear(); x = self.page(lang="fr", hours="9 to 6")
+        self.assertEqual((x["title"], x["welcome"], x["behind"], x["not_a_person"], x["open"]), ("Kivu Fresh", "Bonjour", "Kivu Fresh", True, True)); self.assertEqual([f["part"] for f in x["foot"]], ["name", "contact", "hours"]); self.assertNotEqual(x["colours"]["light"]["main"]["fill"], "#FFEE00")          # too light to read: moved
+        log = json.dumps([e["payload"] for e in self.p.c.store.of("_own_help", "own_help.step")]); [self.assertNotIn(w, log) for w in ("Kivu Fresh", "Bonjour", "kivu.example")]; self.assertTrue(self.k.change("kivu", "ama", "undo", "main", now=MON)); self.assertEqual(self.page()["title"], "Help")
+
+    def test_only_who_sets_the_desk_up_changes_it_and_nothing_an_app_sends_is_trusted(self):
+        self.h.do("kivu", "ama", "add_person", {"id": "ben", "name": "Ben", "role": "helper", "teams": ["t1"], "langs": ["en"]}, now=MON); w = self.now()
+        for by in ("ben", "kofi"):
+            with self.assertRaises(PermissionError): self.k.save("kivu", by, w, MON)
+        for bad in ({}, None, {"look": {}, "more": {}}, {**w, "look": {**w["look"], "powered": 1}}, {**w, "look": {**w["look"], "name": "x" * 81}}, {**w, "more": {**w["more"], "ready": -1}}, {**w, "more": {**w["more"], "ready": True}}, {**w, "more": {**w["more"], "code": "other"}}, {**w, "more": {**w["more"], "words": {"spam": {}}}}, {**w, "look": {**w["look"], "name": "a\x00b"}}):
+            with self.assertRaises(ValueError): self.k.save("kivu", "ama", bad, MON)
+        with self.assertRaises(KeyError): self.k.save("kivu", "ama", {**w, "look": {**w["look"], "brand": "b7"}}, MON)
+        self.assertNotIn("extra", O.whole({**w, "extra": 1, "look": {**w["look"], "extra": 1}})["look"]); self.assertEqual([b["why"] for b in self.save(look={"name": "LynkSupport"})], ["name_taken"]); self.k.proven = lambda b: ("Equity Bank",); self.assertEqual([b["why"] for b in self.save(look={"name": "EQU1TY BANK"})], ["name_taken"]); self.assertEqual(self.k.change("kivu", "ama", "add_brand", "main", "Equity bank", now=MON)["why"], "name_taken")
+
+    def test_a_planned_look_comes_on_its_day_and_a_lower_plan_keeps_the_old_one(self):
+        w = self.now(); w["look"]["name"] = "Summer"; w["more"]["second"] = "#1D4ED8"; self.assertTrue(self.k.plan("kivu", "ama", w, MON + DAY, MON)["ok"]); self.k.looks.clear(); self.assertEqual(self.k.tick("kivu", MON + DAY - 60), []); self.assertEqual(self.k.tick("kivu", MON + DAY), ["main"]); self.assertEqual(self.page()["title"], "Summer")
+        self.plan("free"); x = self.page(at=MON + 2 * DAY); self.assertEqual((x["title"], x["powered"]), ("Summer", True)); self.assertEqual(self.k.of("kivu").now["main"]["more"]["second"], ""); self.k.looks.clear(); self.plan("pro"); self.page(at=MON + 3 * DAY); self.assertEqual(self.k.of("kivu").now["main"]["more"]["second"], "#1D4ED8")
+
+    def test_a_welcome_for_its_page_and_two_versions_counted_once_for_each_visitor(self):
+        g = {"id": "g1", "page": "/prices", "who": "", "lang": "", "open": "", "days": [], "words": {"en": "Need a price?"}, "second": {"en": "Ask us"}}; self.assertEqual(self.save(look={"welcome": {"en": "Hello"}}, greets=[g, {**g, "id": "g2", "page": "", "who": "back", "words": {"en": "Again!"}, "second": {}}]), [])
+        self.assertEqual(self.page("/about")["welcome"], "Hello"); seen = {v: self.page("/prices?x=1", visitor=v) for v in ("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8")}; self.page("/prices", visitor="v1"); self.k.looks.clear(); self.page("/prices", visitor="v2"); self.assertEqual({x["welcome"] for x in seen.values()}, {"Need a price?", "Ask us"})
+        t = self.k.of("kivu").trial("main", "g1"); self.assertEqual(t["a"]["saw"] + t["b"]["saw"], 8); r = self.k.ask("kivu", "jean", "Jean", "How much?", "en", visitor="v1", greet=seen["v1"]["greet"], now=MON); self.assertTrue(r["ok"]); t = self.k.of("kivu").trial("main", "g1"); self.assertEqual((t["a"]["asked"] + t["b"]["asked"], t[seen["v1"]["greet"]["version"]]["asked"]), (1, 1))
+        self.assertEqual(self.page("/about", customer="jean")["welcome"], "Again!"); self.assertEqual(self.page("/about", customer="kofi")["welcome"], "Hello"); self.assertNotIn("v1", json.dumps([list(x) for x in self.p.c.store.db.execute("select mark from own_look_met")]))
+
+    def test_the_questions_before_the_chat_are_checked_here_and_only_helpers_read_the_answers(self):
+        self.assertEqual(self.save(questions=[{"id": "q1", "ask": {"en": "Order number?"}, "kind": "number", "choices": [], "must": True}]), []); ask = lambda said: self.k.ask("kivu", "jean", "Jean", "Late", "en", said=said, now=MON); self.assertEqual(ask({})["bad"], ["q1"]); self.assertEqual(ask({"q1": "abc"})["bad"], ["q1"]); self.assertEqual(self.h.of("kivu").tickets, [])
+        t = ask({"q1": "2101", "zz": "x"})["id"]; self.assertEqual([m["text"] for m in self.h.of("kivu").find(t)["messages"] if m["from"] == "note"], ["Order number? 2101"]); self.assertNotIn("2101", json.dumps(self.h.seen_by_customer("kivu", "jean")))
+
+    def test_brands_never_mix_and_the_data_goes_with_the_business(self):
+        self.save(look={"name": "Sea", "welcome": {"en": "Sea hello"}}); b = self.k.change("kivu", "ama", "add_brand", "main", "Hill", now=MON)["id"]; self.assertEqual(self.save(brand=b, look={"welcome": {"en": "Hill hello"}}), []); self.assertNotIn("Sea hello", json.dumps(self.page(brand=b))); self.assertIsNone(self.page(brand="b9"))
+        self.assertEqual({w["look"]["name"] for w in self.h.take_data("kivu", "ama", MON)["look"]}, {"Sea", "Hill"}); self.assertIsNone(self.k.page("nobody"))
+
+
+if __name__ == "__main__":
+    unittest.main()

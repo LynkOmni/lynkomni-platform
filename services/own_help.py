@@ -134,7 +134,7 @@ class OwnHelpDesks:
         s._inside(business, by, now)
         d = s._desk(business); x = d.take_data(by, minute(time.time() if now is None else now))
         if x is None: raise PermissionError("only an owner takes the desk's data, and with the stricter rule only after a second person said yes")
-        s._keep(business, "data_taken", "", now); return x
+        s._keep(business, "data_taken", "", now); L = s.p.own_look.of(business, now); return {**x, "look": L.state()["now"] if L else []}
 
     # ---- files on a ticket, sent and checked by the one attachment engine (services/attachments.py); the conversation is the ticket's number
     def of_ticket(s, ref):
@@ -164,6 +164,10 @@ class OwnHelpDesks:
         d, at = s._desk(business), minute(time.time() if now is None else now); had = len(d.tickets); r = d.open(customer, name, how, text, lang, at, brand, kind, origin)
         if r["ok"] and len(d.tickets) > had: d.assign(at); s._keep(business, "opened", s._number(d, r["id"]), now)
         return {**r, "promise": d.find(r["id"])["promise"] * 60} if r["ok"] else r
+    def first_note(s, business, ticket, text, now=None):
+        """What a customer answered before the chat, for the helpers only; said once, by the page."""
+        t = s._desk(business).find(ticket); origin = f"page:{ticket}"
+        if t and not any(m["origin"] == origin for m in t["messages"]): t["messages"].append({"from": "note", "who": "page", "text": s.of(business).clean(text), "at": minute(time.time() if now is None else now), "origin": origin}); s._keep(business, "noted", t["ref"], now)
     def write(s, business, customer, ticket, text, origin=None, now=None):
         d, at = s._desk(business), minute(time.time() if now is None else now); had = origin in d.seen; r = d.write(customer, ticket, text, at, origin)
         if r["ok"] and not had: d.assign(at); s._keep(business, "customer_wrote", s._number(d, r["id"]), now)
