@@ -44,6 +44,10 @@ def problems(r):
     return out
 
 
+def T(rank, full=4000, small=400):
+    return dict(full=full, small=small, rank=rank)
+
+
 def build():
     rnd = random.Random(89)
     shapes = [SQUARE, BENT, [[0, 0], [1, 1]], [[0, 0], [5, 5], [9, 9]], [[0, 0], [10001, 0], [5, 5]]]
@@ -63,7 +67,8 @@ def build():
                 bytes=[dict(kbps=k, minutes=m, share_bp=s, out=C.bytes_a_day(k, m, s)) for k in (0, 512, 2048, 4001) for m in (0, 601, 1440) for s in (1, 3333, 10000)],
                 days=[dict(disk=d, daily=y, days=C.days_on_disk(d, y)) for d in (0, 10**12, 2 * 10**12) for y in (0, 22_118_400_000, 10**12)],
                 keep=[dict(site=s, country=c, days=C.keep_days(s, c)) for s in (7, 30, 400) for c in (None, 14, 400)],
-                key="k", chains=[dict(pieces=c, at=C.chain_break("k", c)) for c in chains], gaps=[dict(pieces=p, start=a, end=b, out=C.gaps(p, a, b)) for p, a, b in rows], scores=[dict(problems=p, cameras=n, score=C.score(p, n)) for p, n in probs])
+                key="k", chains=[dict(pieces=c, at=C.chain_break("k", c)) for c in chains], gaps=[dict(pieces=p, start=a, end=b, out=C.gaps(p, a, b)) for p, a, b in rows], scores=[dict(problems=p, cameras=n, score=C.score(p, n)) for p, n in probs],
+                live=[dict(line=k, tiles=x, out=C.live_plan(k, x)) for k in (0, 20, 1000, 2500, 10_000, 100_000) for x in ([], [T(2), T(1), T(0), T(2)], [T(2)] * 16, [T(0), T(1), T(2, 6000, 6000)])])
 
 
 def main(argv):

@@ -52,3 +52,15 @@ export function cvGaps(pieces: readonly (readonly [number, number])[], start: nu
 export type CvProblem = keyof typeof CCTV_RULES.health.cost;
 /** One number for a site, 100 when all is well: what each problem costs, shared over its cameras, never below 0. */
 export const cvScore = (problems: readonly CvProblem[], cameras: number): number => (cameras ? Math.max(0, 100 - Math.ceil(problems.reduce((n, p) => n + CCTV_RULES.health.cost[p], 0) / cameras)) : 100);
+/** How each open camera is shown on this line: an alarm first, then the chosen one, then the others small; what does not fit is a still picture now and then. */
+export type CvShown = readonly ["full" | "small" | "still" | "off", number | null];
+export function cvLivePlan(line: number, tiles: readonly { full: number; small: number; rank: number }[]): CvShown[] {
+  const L = CCTV_RULES.live, least = Math.ceil(L.still_kbit / L.still_max_s), order = tiles.map((_, i) => i).sort((a, b) => tiles[a]!.rank - tiles[b]!.rank || a - b), out: CvShown[0][] = tiles.map(() => "still");
+  let room = Math.floor((line * L.share_bp) / 10_000);
+  if (room < least * tiles.length) { const fit = new Set(order.slice(0, Math.floor(room / least))); return tiles.map((_, i) => (fit.has(i) ? ["still", L.still_max_s] : ["off", null])); }
+  room -= least * tiles.length;
+  for (const i of order) { const more = tiles[i]!.small - least; if (more <= room) { out[i] = "small"; room -= more; } }
+  for (const i of order) { const t = tiles[i]!, more = t.full - t.small; if (t.rank < 2 && out[i] === "small" && more <= room) { out[i] = "full"; room -= more; } }
+  const n = out.filter((k) => k === "still").length, every = n ? Math.min(L.still_max_s, Math.max(L.still_min_s, Math.ceil((L.still_kbit * n) / (room + least * n)))) : null;
+  return out.map((k) => [k, k === "still" ? every : null]);
+}
