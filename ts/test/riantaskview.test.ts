@@ -46,3 +46,10 @@ test("any answer: read aloud with the device's voice, one sentence to a line, an
   v.act("rn:easy"); assert.match(v.html(), /<li>It is the till\.<\/li><li>It works offline\.<\/li>/); v.act("rn:easy");
   v.act("rn:simpler"); await new Promise((r) => setTimeout(r, 1500)); assert.equal(v.chat.turns.length, 4); assert.match(v.html(), /It is the till[\s\S]*simpler words/); assert.equal(v.chat.turns[3]!.who, "assistant");
 });
+test("a question saved as a quick start: by name, shared only when ticked, within the plan, removed by its owner", async () => {
+  const { RianView } = await import("../src/rianview.js"), d = new RianDemo({ t, icon: () => "", picture: () => "", day: "2026-12-25", number: String, dayText: (x) => x, lang: () => "en", langName: () => "English", country: () => "RW", online: () => true, redraw: () => undefined, run: () => undefined, ready: () => [{ id: "p", q: "How do I close the till?", a: "Count and close.", source: "help" }] }), saved: never[] = [];
+  const make = (id: string, role: string, plan = "free"): InstanceType<typeof RianView> => new RianView({ ...d.view.h, saved, plan: plan as "free", me: { id, adult: true, role, branch: "main", today: 0 } } as never), a = make("ama", "manager");
+  await a.send("How do I close the till?"); a.act("rn:save:0"); assert.match(a.html(), /Save as a quick start/); a.input("rn:typed", "Closing time"); a.act("rn:saveit"); a.act("rn:save:0"); a.input("rn:typed", "closing TIME"); a.act("rn:saveit"); assert.match(a.html(), /already have one/); a.input("rn:typed", "For all"); a.act("rn:share"); a.act("rn:saveit"); a.act("rn:new");
+  assert.match(a.html(), /Closing time[\s\S]*For all/); const b = make("joe", "cashier"); assert.ok(!/Closing time/.test(b.html()) && /For all/.test(b.html()) && !/rn:unsave/.test(b.html())); b.act("rn:unsave:1"); b.act("rn:mine:0"); assert.equal(b.chat.turns.length, 0); assert.equal(saved.length, 2);
+  b.act("rn:mine:1"); await new Promise((r) => setTimeout(r, 5)); assert.match(b.html(), /Count and close/); a.act("rn:unsave:0"); assert.equal(saved.length, 1);
+});
