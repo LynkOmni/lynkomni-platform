@@ -130,6 +130,14 @@ class RianServer(unittest.TestCase):
         self.assertGreater(sum(r["ok"] for r in out.values()), 900)
         self.assertEqual((0, [], {}), (s.running, s.line, s.held))
 
+    def test_the_load_test_counts_by_hand(self):
+        from tools.assist import load_try as T
+        self.assertEqual((3, 4, None), (T.part([1, 2, 3, 4], 5000), T.part([4, 3, 2, 1], 9500), T.part([], 5000)))
+        r = T.run(Model(wait=0.05), 10, 5, 3600)                              # two rounds of five: at least 0.1 s, at 1 cent a second
+        self.assertEqual((10, 10, {}), (r["people"], r["answered"], r["not_answered"]))
+        self.assertTrue(0.05 <= r["first_words_half"] <= r["whole_half"] <= 1)
+        self.assertTrue(10 <= r["cents_for_1000"] <= 100)                     # 0.1 s for ten answers is 0.01 s, so 0.01 cents each: 10 for a thousand
+
     def test_a_full_line_says_so_at_once_and_nothing_is_counted(self):
         s = server(Model(wait=0.3), rules={"at_once": 1, "line": {**SERVER["line"], "most": 1, "wait_most_s": 0.05}})
         first = threading.Thread(target=go, args=(s, "a", "plus", "q"))
