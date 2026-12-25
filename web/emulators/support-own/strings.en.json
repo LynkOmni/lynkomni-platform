@@ -466,5 +466,10 @@
  "oho_rule": "They see only what you ask them, never the customer's name, your notes or other tickets.",
  "oho_show": "Let them read the conversation, without names and long numbers",
  "oho_yours": "You see only what you are asked. It closes when you have answered.",
- "oho_none": "Nothing is asked of you now."
+ "oho_none": "Nothing is asked of you now.",
+ "olv_print": "Print",
+ "olv_hello": "Greeting beside the button",
+ "olv_columns": "Foot in two columns",
+ "olv_poster": "Poster",
+ "olv_labels": "Sheet of labels"
 }

@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SUPPORT_PLANS } from "../src/supportplans.generated.js";
-import { newOlMore, olAnswers, olAsk, olBetter, olGreet, olCheck, olColours, olDown, olFooter, olLink, olMany, olReady, olWelcome, OwnLooks } from "../src/ownlook.js";
+import { newOlMore, olAnswers, olAsk, olBetter, olGreet, olCheck, olColours, olDown, olFooter, olLink, olLogoColour, olMany, olNearest, olReady, olWelcome, OwnLooks } from "../src/ownlook.js";
 import type { OlGreet, OlMore, OlNow } from "../src/ownlook.js";
 import type { SpLook, SpTier } from "../src/supportplan.js";
 import { contrastX100, parseColour } from "../src/branding.js";
@@ -59,4 +59,9 @@ test("two versions: a visitor always meets the same one and counts once, and bet
   const t = (a: number, x: number, c: number, y: number): string => olBetter({ a: { saw: a, asked: x }, b: { saw: c, asked: y } }); assert.deepEqual([t(200, 20, 99, 40), t(200, 20, 200, 40), t(200, 40, 200, 20), t(200, 20, 200, 35), t(200, 0, 200, 0), t(150, 150, 150, 150)], ["early", "b", "a", "same", "same", "same"]);     // 20 of 200 against 40 of 200 gives 7.84, above 6.63; against 35 it gives 4.74
   const L = new OwnLooks("max", [{ look: look(), more: m }]), g = { id: "a", version: "b" as const }; L.asked("sea", g, "ann"); L.saw("sea", g, "ann"); L.saw("sea", g, "ann"); L.asked("sea", g, "ann"); L.asked("sea", g, "ann"); assert.deepEqual(L.trial("sea", "a"), { a: { saw: 0, asked: 0 }, b: { saw: 1, asked: 1 } });
   assert.equal(L.keepVersion("sea", "a", "b"), true); assert.deepEqual(L.now.get("sea")!.more.greets[0], greet("a", { page: "/a", words: { en: "Two" } })); assert.deepEqual(L.trial("sea", "a").b, { saw: 0, asked: 0 }); assert.equal(L.keepVersion("sea", "a", "a"), false); assert.equal(L.undo("sea"), true);
+});
+test("the main colour comes from the logo: never white, grey or what cannot be seen", () => {
+  const px = (...rows: [number, number, number, number, number][]): number[] => rows.flatMap(([n, ...c]) => Array.from({ length: n }, () => c).flat());
+  assert.equal(olLogoColour(px([90, 255, 255, 255, 255], [40, 120, 120, 122, 255], [50, 255, 0, 0, 10], [20, 0, 128, 0, 255], [5, 200, 20, 20, 255])), "#008000"); assert.equal(olLogoColour(px([9, 0, 0, 0, 255])), null);
+  assert.ok((SUPPORT_PLANS.look.ready_colours as readonly string[]).includes(olNearest("#008000"))); assert.equal(olNearest("#0F766E"), "#0F766E");
 });

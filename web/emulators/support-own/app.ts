@@ -30,6 +30,9 @@ import { attachLimitMb, judgeFile } from "../../../ts/src/attachments.js";
 import type { AttachmentRegister } from "../../../ts/src/attachments.js";
 import { chatToEnd, prepareSend, setChatPictures } from "../../../ts/src/chatview.js";
 import { visitorAct } from "../../../ts/src/supportvisit.js";
+import { olLogoColour, olNearest } from "../../../ts/src/ownlook.js";
+import { olvPrintHtml } from "../../../ts/src/ownlookview.js";
+import { printPage } from "../../../ts/src/outputs.js";
 import { wireEmails } from "../../../ts/src/emailfield.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
@@ -37,7 +40,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "own_report", "own_report_form", "days_and_advice", "plan_without_reports", "trying_changes", "a_copy_tried", "a_copy_went_live", "own_roles", "company_sign_in", "stricter_rules", "second_person", "why_you_open_it", "finding_tickets", "a_view_for_the_team", "asking_an_expert", "outside_partners", "asking_a_partner", "what_a_partner_sees", "what_your_lead_wrote", "times_by_customer", "a_contract", "look_free", "look_plus", "look_logo", "look_logo_refused", "look_ready", "look_colours", "look_words", "look_welcomes", "look_two_versions", "look_footer", "look_button", "look_letters", "look_sounds", "look_layout", "look_saved_looks", "look_dark_and_feet", "look_own_icon", "look_own_email", "look_own_email_on", "look_questions", "look_rating", "look_code", "own_web_address", "own_web_address_on", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_trying_pro", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "visitor_answered", "visitor_account"] as const;
+const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "own_report", "own_report_form", "days_and_advice", "plan_without_reports", "trying_changes", "a_copy_tried", "a_copy_went_live", "own_roles", "company_sign_in", "stricter_rules", "second_person", "why_you_open_it", "finding_tickets", "a_view_for_the_team", "asking_an_expert", "outside_partners", "asking_a_partner", "what_a_partner_sees", "what_your_lead_wrote", "times_by_customer", "a_contract", "look_free", "look_plus", "look_logo", "look_logo_refused", "look_ready", "look_colours", "look_words", "look_welcomes", "look_two_versions", "look_footer", "look_button", "look_letters", "look_sounds", "look_layout", "look_saved_looks", "look_dark_and_feet", "look_own_icon", "look_own_email", "look_own_email_on", "look_poster", "look_questions", "look_rating", "look_code", "own_web_address", "own_web_address_on", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_trying_pro", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "visitor_answered", "visitor_account"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "desk", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -99,7 +102,12 @@ function logoCame(r: PfRead): void {
   const b = sowPicKey(V), had = V.logos.get(b); PIC = r; if (r.problems.length) { V.logos.set(b, { src: had?.src ?? "", wait: false, problems: r.problems, held: r.src, name: r.name }); draw(); return; }
   const v = V; v.logos.set(b, { src: r.src, wait: true, problems: [], held: "", name: r.name }); draw(); const go = (): void => { if (!S.online) { window.setTimeout(go, 1000); return; } const x = v.logos.get(b); if (x?.src === r.src) { x.wait = false; if (V === v) drawSoon(); } }; window.setTimeout(go, 1500);
 }
+/** The colour that stands out in the logo becomes the main colour: exactly on Plus and up, the nearest ready one on Free. Read on this device only. */
+function logoColour(): void {
+  const src = V.logos.get(V.now.brand)?.src, im = new Image(); if (!src) return; im.onload = () => { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d", { willReadFrequently: true }); if (!x) return; x.drawImage(im, 0, 0, 64, 64); const got = olLogoColour(x.getImageData(0, 0, 64, 64).data); if (got) supportOwnAct(V, `sow:colour:${V.tier === "free" ? olNearest(got) : got}`); draw(); }; im.src = src;
+}
 function logoAct(a: string): void {
+  if (a === "colour") { logoColour(); return; }
   if (a === "pick") document.getElementById("sowLogo")?.click(); else if (a === "drop") { V.logos.delete(sowPicKey(V)); draw(); }
   else if (a === "ask" && PIC) { const b = sowPicKey(V); V.logos.set(b, { src: V.logos.get(b)?.src ?? "", wait: true, problems: [], held: "", name: PIC.name }); draw(); } else if (PIC) pfFix("logo", a, PIC, [], logoCame);
 }
@@ -158,7 +166,7 @@ function lookStage(k: Stage): void {
   const L = sview(), say = (box: string, x: string): void => { supportLookInput(L, V, `olv:${box}`, x); }, part = (x: string): void => say("part", x), press = (a: string): void => { supportLookAct(L, V, a); };
   if (k === "look_layout") { V.tier = V.looks.tier = V.more.tier = "pro"; part("layout"); press("olv:layout:3"); }
   else if (k === "look_saved_looks") { V.tier = V.looks.tier = V.more.tier = "max"; part("ready"); press("olv:ready:4"); part("looks"); for (const n of [t("ohr_month"), t("ohr_week")]) { V.lookName = n; supportOwnAct(V, "sow:keeplook"); V.now.colour = "#B45309"; } V.lookName = t("ohr_month"); supportOwnAct(V, "sow:keeplook"); }
-  else if (k === "look_dark_and_feet") { V.tier = V.looks.tier = V.more.tier = "max"; V.mode = "dark"; part("colours"); say("dark_main", "#B45309"); say("dark_button", "#1D4ED8"); part("footer"); press("olv:footer:7"); say("contact", "help@example.com"); say("links", "https://example.com/returns"); press("olv:foot"); say("fpage0", "/shop*"); say("fpreset0", "1"); }
+  else if (k === "look_dark_and_feet") { V.tier = V.looks.tier = V.more.tier = "max"; V.mode = "dark"; part("colours"); say("dark_main", "#B45309"); say("dark_button", "#1D4ED8"); part("footer"); press("olv:footer:7"); say("contact", "help@example.com"); say("links", "https://example.com/returns"); supportLookInput(L, V, "olv:columns", "", true); press("olv:foot"); say("fpage0", "/shop*"); say("fpreset0", "1"); }
   else if (k === "look_own_icon") { V.tier = V.looks.tier = V.more.tier = "pro"; part("chat"); press("olv:chat:3"); press("olv:size:large"); V.logos.set(sowPicKey(V), { src: sampleLogo(), wait: false, problems: [], held: "", name: "icon.png" }); }
   else if (k === "look_own_email" || k === "look_own_email_on") { V.tier = V.looks.tier = V.more.tier = "pro"; V.mailText = "help@kivufresh.example"; for (const x of ["ask", "check", ...(k === "look_own_email_on" ? ["check"] : [])]) { supportOwnAct(V, `sow:mail:${x}`); mailCloud(); } }
   else if (k === "look_ready") { part("ready"); press("olv:ready:3"); }
@@ -170,7 +178,8 @@ function lookStage(k: Stage): void {
   }
   else if (k === "look_words") { part("words"); say("w_waiting", t("ohv_ready_hint", { name: "Jean", number: "2101" })); }
   else if (k === "look_footer") { part("footer"); press("olv:footer:7"); say("contact", "help@example.com"); say("links", "https://example.com/returns\nhttps://example.com/delivery"); }
-  else if (k === "look_button") { V.tier = "pro"; part("chat"); press("olv:chat:3"); press("olv:size:large"); say("btnwords", t("olv_btn_hint")); }
+  else if (k === "look_poster") { V.tier = V.looks.tier = V.more.tier = "max"; V.logos.set("main", { src: sampleLogo(), wait: false, problems: [], held: "", name: "logo.png" }); part("code"); press("olv:code:framed"); }
+  else if (k === "look_button") { V.tier = "pro"; part("chat"); press("olv:chat:3"); press("olv:size:large"); say("btnwords", t("olv_btn_hint")); say("hello", t("sow_welcome_hint")); }
   else if (k === "look_letters") { part("letters"); press("olv:letters:1"); }
   else if (k === "look_sounds") part("sounds");
   else if (k === "look_questions" || k === "look_mistakes") { V.tier = "pro"; part("questions"); press("olv:ask"); say("ask0", t("sud_t_orders")); say("kind0", "choice"); say("choices0", `${t("sup_is_delivery_late")}\n${t("sup_is_order_wrong")}`); press("olv:ask"); say("ask1", t("olv_q_hint")); say("kind1", "number"); say("after1", JSON.stringify(["q1", t("sup_is_delivery_late")])); if (k === "look_mistakes") { press("olv:ask"); say("links", "example.com"); press("olv:footer:6"); supportOwnAct(V, "sow:save"); } }
@@ -284,6 +293,7 @@ function act(a: string): void {
   if (a.startsWith("ch:details:")) { const id = a.slice(11); O.details = O.details === id ? "" : id; draw(); return; }
   if (a === "ch:closedetails") { O.details = ""; draw(); return; }
   const look = supportLookAct(sview(), V, a); if (look) { if (look.listen !== undefined) listen(look.listen); draw(); return; }
+  if (a.startsWith("sow:print:")) { printPage(olvPrintHtml(sview(), V.now, V.more.more, V.page, V.logos.get(V.now.brand)?.src ?? "", a.slice(10) as "code" | "poster" | "labels")); return; }
   if (a.startsWith("sow:logo:")) { logoAct(a.slice(9)); return; }
   if (visitorAct(V.ask, a) || supportOwnAct(V, a) || ownDeskAct(olook(), O, a)) { siteCloud(); mailCloud(); trialCloud(); if (O.tab) { V.tab = O.tab; O.tab = ""; } draw(); }
 }

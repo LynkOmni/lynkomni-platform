@@ -63,6 +63,9 @@
    "codes": {"standard": "free", "colour": "plus", "framed": "pro"},
    "button_words_from": "plus",
    "button_size_from": "pro",
+   "hello_from": "pro",
+   "columns_from": "pro",
+   "poster_from": "max",
    "plan_ahead_days": 366
   }
  },

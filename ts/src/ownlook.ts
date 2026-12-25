@@ -26,13 +26,13 @@ export type OlCode = keyof typeof OP.codes;
 export interface OlMore {
   ready: number; second: string; message: string; button: string;
   words: Partial<Record<OlMoment, OlWords>>; welcomes: Partial<Record<OlWhen, OlWords>>; greets: OlGreet[];
-  footer: { preset: number; contact: string; links: string[]; social: string[]; legal: string };
-  chat: { shape: number; side: "start" | "end"; words: OlWords; size: "small" | "medium" | "large" };
+  footer: { preset: number; contact: string; links: string[]; social: string[]; legal: string; /** The foot in one or two columns (Pro). */ columns?: number };
+  chat: { shape: number; side: "start" | "end"; words: OlWords; size: "small" | "medium" | "large"; /** A few words that come in beside the button once (Pro). */ hello?: OlWords };
   letters: number; sounds: number; /** The order of the page's parts and how its head looks. */ layout: number; questions: OlQuestion[]; rating: { style: OlRating; ask: OlWords }; code: OlCode;
   /** The colours while the screen is dark, apart from the others (Max); empty: as the light page. */ dark: { main: string; second: string; message: string; button: string };
   /** Another foot for some pages of the website (Max). */ feet: { page: string; preset: number }[];
 }
-export const newOlMore = (): OlMore => ({ ready: 0, second: "", message: "", button: "", words: {}, welcomes: {}, greets: [], footer: { preset: 0, contact: "", links: [], social: [], legal: "" }, chat: { shape: 0, side: "end", words: {}, size: "medium" }, letters: 0, sounds: 0, layout: 0, questions: [], rating: { style: "stars", ask: {} }, code: "standard", dark: { main: "", second: "", message: "", button: "" }, feet: [] });
+export const newOlMore = (): OlMore => ({ ready: 0, second: "", message: "", button: "", words: {}, welcomes: {}, greets: [], footer: { preset: 0, contact: "", links: [], social: [], legal: "", columns: 1 }, chat: { shape: 0, side: "end", words: {}, size: "medium", hello: {} }, letters: 0, sounds: 0, layout: 0, questions: [], rating: { style: "stars", ask: {} }, code: "standard", dark: { main: "", second: "", message: "", button: "" }, feet: [] });
 export type OlPart = "ready" | "colours" | "words" | "footer" | "chat" | "letters" | "sounds" | "layout" | "questions" | "rating" | "code" | "greets";
 export interface OlBad { part: OlPart; why: "plan" | "colour" | "empty" | "link" | "choices" | "after" | "limit" | "page" | "when" | "foot"; box: string }
 
@@ -68,6 +68,7 @@ export function olCheck(tier: SpTier, m: OlMore): OlBad[] {
   if ((m.feet?.length ?? 0) > OP.feet.max) no("footer", "limit", "feet");
   (m.feet ?? []).forEach((f, i) => { const own = OP.footers[f.preset] as readonly string[] | undefined; if (!olFrom(tier, OP.feet.from) || !own) no("footer", "plan", `fpage${i}`); else { if (!olPagePart(f.page)) no("footer", "page", `fpage${i}`); if ((["contact", "legal"] as const).some((k) => own.includes(k) && !m.footer[k].trim()) || (["links", "social"] as const).some((k) => own.includes(k) && !(m.footer[k].length && m.footer[k].every(olLink)))) no("footer", "foot", `fpage${i}`); } });
   if (!olWithin(olMany(tier, "chat"), OP.button_shapes.length, m.chat.shape)) no("chat", "plan", "shape"); if (olAny(m.chat.words) && !olFrom(tier, OP.button_words_from)) no("chat", "plan", "words"); if (m.chat.size !== "medium" && !olFrom(tier, OP.button_size_from)) no("chat", "plan", "size");
+  if (olAny(m.chat.hello) && !olFrom(tier, OP.hello_from)) no("chat", "plan", "hello"); if ((m.footer.columns ?? 1) !== 1 && !olFrom(tier, OP.columns_from)) no("footer", "plan", "columns");
   if (!olWithin(olMany(tier, "letters"), OP.letters.length, m.letters)) no("letters", "plan", "letters"); if (!olWithin(olMany(tier, "sounds"), OP.sounds.length, m.sounds)) no("sounds", "plan", "sounds"); if (!olWithin(olMany(tier, "layout"), OP.layouts.length, m.layout ?? 0)) no("layout", "plan", "layout");
   const max = spLimit(tier, "questions_before"); if (max !== null && m.questions.length > max) no("questions", "limit", "questions");
   m.questions.forEach((q, i) => {
@@ -135,6 +136,7 @@ export function olDown(tier: SpTier, m: OlMore): OlMore {
   for (const k of OP.words as readonly OlMoment[]) if (!olFrom(tier, OP.words_from[k])) delete x.words[k]; for (const k of Object.keys(OP.welcome_when) as OlWhen[]) if (!olFrom(tier, OP.welcome_when[k])) delete x.welcomes[k];
   x.greets = !olFrom(tier, OP.greets.from) ? [] : olFrom(tier, OP.greets.more_from) ? x.greets : x.greets.filter((g) => !g.lang && !g.open && !g.days.length).map((g) => ({ ...g, second: {} }));
   if (!olFrom(tier, OP.button_words_from)) x.chat.words = {}; if (!olFrom(tier, OP.button_size_from)) x.chat.size = "medium"; if (!olFrom(tier, OP.ratings[x.rating.style])) x.rating.style = "stars"; if (!olFrom(tier, OP.rating_question_from)) x.rating.ask = {}; if (!olFrom(tier, OP.codes[x.code])) x.code = "standard";
+  if (!olFrom(tier, OP.hello_from) || !x.chat.hello) x.chat.hello = {}; if (!olFrom(tier, OP.columns_from) || !x.footer.columns) x.footer.columns = 1;
   if (!olFrom(tier, OP.dark.from) || !x.dark) x.dark = { main: "", second: "", message: "", button: "" }; if (!olFrom(tier, OP.feet.from) || !x.feet) x.feet = [];
   const max = spLimit(tier, "questions_before"), links = spLimit(tier, "footer_links"); if (!olFrom(tier, OP.question_after_from)) x.questions = x.questions.filter((q) => !q.after); if (max !== null) x.questions = x.questions.slice(0, max);
   if (links !== null) { x.footer.links = x.footer.links.slice(0, links); x.footer.social = x.footer.social.slice(0, Math.max(0, links - x.footer.links.length)); } if (olCheck(tier, x).some((b) => b.part === "footer")) x.footer.preset = 0;
@@ -174,13 +176,13 @@ export class OwnLooks {
   /** The same look for another brand of the business; its name, words and address stay its own. */
   copy(from: string, to: string): boolean { const a = this.now.get(from); return !!a && from !== to && this.dress(a, to); }
   /** The looks of `a` on the words of `to`; a foot that needs something this brand has not written stays as it was. */
-  private dress(a: OlWhole, to: string): boolean { const b = this.now.get(to); if (!b) return false; const m = structuredClone(a.more), o = b.more; m.words = o.words; m.welcomes = o.welcomes; m.greets = o.greets; m.feet = o.feet ?? []; m.footer = { ...o.footer, preset: a.more.footer.preset }; m.questions = o.questions; m.chat.words = o.chat.words; m.rating.ask = o.rating.ask; if (olCheck(this.tier, m).some((x) => x.part === "footer")) m.footer.preset = o.footer.preset; this.put(to, { look: { ...b.look, colour: a.look.colour }, more: m }); return true; }
+  private dress(a: OlWhole, to: string): boolean { const b = this.now.get(to); if (!b) return false; const m = structuredClone(a.more), o = b.more; m.words = o.words; m.welcomes = o.welcomes; m.greets = o.greets; m.feet = o.feet ?? []; m.footer = { ...o.footer, preset: a.more.footer.preset, columns: a.more.footer.columns ?? 1 }; m.questions = o.questions; m.chat.words = o.chat.words; m.chat.hello = o.chat.hello ?? {}; m.rating.ask = o.rating.ask; if (olCheck(this.tier, m).some((x) => x.part === "footer")) m.footer.preset = o.footer.preset; this.put(to, { look: { ...b.look, colour: a.look.colour }, more: m }); return true; }
   /** Looks saved under a name. Only how things look is kept: no words, contacts or links. */
   readonly own: OlOwn[] = [];
   ownFor(brand: string): OlOwn[] { return olFrom(this.tier, OP.own.from) ? this.own.filter((x) => x.brand === brand || olFrom(this.tier, OP.own.shared_from)) : []; }
   keepLook(w: OlWhole, name: string): { ok: boolean; why?: "plan" | "empty" | "limit" | "same" | "look"; id?: string } {
     const n = name.trim(), same = (x: string): string => x.normalize("NFKC").trim().toLowerCase(); if (!olFrom(this.tier, OP.own.from)) return { ok: false, why: "plan" }; if (!n || [...n].length > OP.own.name) return { ok: false, why: "empty" }; if (this.own.length >= OP.own.max) return { ok: false, why: "limit" }; if (this.own.some((x) => same(x.name) === same(n))) return { ok: false, why: "same" }; if (olCheck(this.tier, w.more).length) return { ok: false, why: "look" };
-    const e = newOlMore(), m = structuredClone(w.more), id = `o${++this.n}`; this.own.push({ id, name: n, brand: w.look.brand, whole: { look: { brand: w.look.brand, name: "", colour: w.look.colour, welcome: {}, footer: [], address: "", powered: true, assistant: "" }, more: { ...m, words: {}, welcomes: {}, greets: [], feet: [], questions: [], footer: { ...e.footer, preset: m.footer.preset }, chat: { ...m.chat, words: {} }, rating: { ...m.rating, ask: {} } } } }); return { ok: true, id };
+    const e = newOlMore(), m = structuredClone(w.more), id = `o${++this.n}`; this.own.push({ id, name: n, brand: w.look.brand, whole: { look: { brand: w.look.brand, name: "", colour: w.look.colour, welcome: {}, footer: [], address: "", powered: true, assistant: "" }, more: { ...m, words: {}, welcomes: {}, greets: [], feet: [], questions: [], footer: { ...e.footer, preset: m.footer.preset, columns: m.footer.columns ?? 1 }, chat: { ...m.chat, words: {}, hello: {} }, rating: { ...m.rating, ask: {} } } } }); return { ok: true, id };
   }
   useLook(id: string, brand: string): boolean { const x = this.ownFor(brand).find((y) => y.id === id); return !!x && this.dress(olLower(this.tier, x.whole), brand); }
   dropLook(id: string): boolean { const i = this.own.findIndex((x) => x.id === id); if (i < 0) return false; this.own.splice(i, 1); return true; }
@@ -195,3 +197,10 @@ export class OwnLooks {
   /** Another plan: at a lower one each brand takes the nearest look, and the old one waits for the months the plan promises. */
   move(tier: SpTier, now: number): void { const down = OL_TIERS.indexOf(tier) < OL_TIERS.indexOf(this.tier); this.tier = tier; for (const [brand, w] of this.now) { if (down) { const x = olLower(tier, w); if (JSON.stringify(x) !== JSON.stringify(w)) { if (!this.kept.has(brand)) this.kept.set(brand, { whole: w, until: now + SUPPORT_PLANS.look.kept_months * 30 * 1440 }); this.now.set(brand, x); } } else { const k = this.kept.get(brand); if (k && now <= k.until && !olCheck(tier, k.whole.more).length) { this.put(brand, k.whole); this.kept.delete(brand); } } } }
 }
+/** The colour that stands out most in a logo, from its pixels (red, green, blue, see-through): never white, black, grey or what cannot be seen; null when there is none. */
+export function olLogoColour(px: ArrayLike<number>): string | null {
+  const bins = new Map<number, [number, number, number, number]>(); for (let i = 0; i + 3 < px.length; i += 4) { const r = px[i]!, g = px[i + 1]!, b = px[i + 2]!, hi = Math.max(r, g, b), lo = Math.min(r, g, b); if (px[i + 3]! < 200 || hi - lo < 40) continue; const k = (r >> 4) * 256 + (g >> 4) * 16 + (b >> 4), x = bins.get(k) ?? [0, 0, 0, 0]; x[0]++; x[1] += r; x[2] += g; x[3] += b; bins.set(k, x); }
+  const best = [...bins].sort((a, b) => b[1][0] - a[1][0] || a[0] - b[0])[0]; return best ? `#${best[1].slice(1).map((x) => Math.round(x / best[1][0]).toString(16).padStart(2, "0")).join("").toUpperCase()}` : null;
+}
+/** The nearest of the ready colours, for a plan without a colour of one's own. */
+export function olNearest(colour: string): string { const c = parseColour(colour)!, far = (x: string): number => { const y = parseColour(x)!; return y.reduce((n, v, i) => n + (v - c[i]!) ** 2, 0); }; return [...SUPPORT_PLANS.look.ready_colours].sort((a, b) => far(a) - far(b))[0]!; }

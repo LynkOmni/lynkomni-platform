@@ -167,3 +167,7 @@
 .olv-icon { display: inline-flex; flex: none; }
 .sow-set > .olv-q { margin-block-end: 12px; }
 .twait p { overflow-wrap: anywhere; }
+/* a greeting that comes in beside the button once, and the foot in two columns */
+.olv-hello { max-inline-size: 200px; padding: 8px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); animation: olv-in .4s ease-out 1; } @keyframes olv-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .olv-hello { animation: none; } }
+.olv-place { gap: 8px; align-items: center; flex-wrap: wrap; } .olv-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 4px 12px; } .olv-code .sow-mark { align-self: center; }
