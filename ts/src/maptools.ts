@@ -7,7 +7,7 @@ import { msCut, msDays, msMiddle, msOld } from "./mapsave.js";
 import type { MsArea, MsBox } from "./mapsave.js";
 import { mpReplay } from "./mapwork.js";
 import type { MpSeen } from "./mapwork.js";
-import type { MpNet } from "./mapnet.js";
+import type { MpNet, MpReportKind } from "./mapnet.js";
 import { locDistanceM } from "./location.js";
 import type { LocPlace } from "./location.js";
 
@@ -59,17 +59,19 @@ export class MapTools {
   }
 }
 
+export interface MtNews { at: LocPlace; kind: MpReportKind; t: number; /** Two people, or a checker, say so. */ sure: boolean }
 /** What a service's map may offer besides its marks. Each one shows only when the service gives it. */
 export interface MtOffer {
   /** Where many things are, for a heat map; `n` is how many one place stands for. */ heat?: readonly { at: LocPlace; n?: number }[];
   /** Parts of the map a person may switch off and on; marks, zones and ways name theirs. */ layers?: readonly { id: string; name: string }[];
   /** The marks may be listed by their distance from the person. */ near?: boolean;
+  /** What people reported on the road (mapnet.ts mpNews keeps and ends it), each at its place. */ news?: readonly MtNews[];
   /** A trip to play again; `say` adds the service's own words for a moment. */ replay?: { track: readonly MpSeen[]; gap_s?: number; say?: (seen: MpSeen) => string };
 }
 /** What is switched on, and the panel's words for it. Its presses begin with "x-" like the tools above. */
 export class MapOffer {
-  heat = false; near = false; off = new Set<string>(); at: number | null = null;
-  constructor(private h: Pick<MtToolsHost, "t" | "esc" | "locale" | "km" | "btn"> & { me: () => LocPlace | null; clock: (t: number) => string }) {}
+  heat = false; near = false; road = true; off = new Set<string>(); at: number | null = null;
+  constructor(private h: Pick<MtToolsHost, "t" | "esc" | "locale" | "km" | "btn"> & { me: () => LocPlace | null; clock: (t: number) => string; when: (t: number) => string }) {}
   private X = (k: string, v?: Record<string, string | number>): string => this.h.esc(this.h.t(k, v));
   shows(layer?: string): boolean { return !layer || !this.off.has(layer); }
   /** The heat squares over the picture. */
@@ -82,10 +84,12 @@ export class MapOffer {
     const heat = o.heat ? `<div class="mp-row">${this.h.btn("x-heat", this.h.t("mp_heat"), { on: this.heat })}</div>${this.heat ? `<p class="mp-sub">${this.X("mp_heat_s", { n: MT_LEAST })}</p>` : ""}` : "";
     const layers = o.layers?.length ? `<h3>${this.X("mp_layers")}</h3><div class="mp-row">${o.layers.map((l) => this.h.btn(`x-layer:${l.id}`, l.name, { on: !this.off.has(l.id) })).join("")}</div>` : "";
     const list = this.near ? this.nearest(near) : [], by = o.near ? `<div class="mp-row">${this.h.btn("x-near", this.h.t("mp_near_me"), { on: this.near })}</div>${list.map(({ mark, m }) => `<button type="button" class="mp-opt" data-near="${mark.at[0]},${mark.at[1]}" data-act="${this.h.esc(mark.act)}"><span>${this.h.esc(mark.name)}</span><span class="mp-sub">${this.h.esc(this.h.km(m))}</span></button>`).join("")}` : "";
-    return `${by}${heat}${layers}${this.replayHtml(o)}`;
+    return `${by}${heat}${this.newsHtml(o)}${layers}${this.replayHtml(o)}`;
   }
+  /** Road news, the newest first: what it is, who says so and since when. A press goes there. */
+  private newsHtml(o: MtOffer): string { return !o.news ? "" : `<div class="mp-row">${this.h.btn("x-news", this.h.t("mp_news"), { on: this.road })}</div>${this.road ? [...o.news].sort((a, b) => b.t - a.t).map((n) => `<button type="button" class="mp-opt" data-near="${n.at[0]},${n.at[1]}"><span>${this.X(`mp_r_${n.kind}`)}</span><span class="mp-sub">${this.X(n.sure ? "mp_news_sure" : "mp_news_one", { time: this.h.when(n.t) })}</span></button>`).join("") : ""}`; }
   private replayHtml(o: MtOffer): string { const t = o.replay?.track; if (!t?.length) return ""; const a = t[0]!.t, b = t[t.length - 1]!.t; return `<h3>${this.X("mp_replay")}</h3><input type="range" data-in="map:x-at" min="${a}" max="${b}" value="${this.at ?? a}" aria-label="${this.X("mp_replay")}"><p class="mp-said" data-replay>${this.saysHtml(o)}</p>`; }
   /** The line under the slider; it alone is written again while the slider moves. */
   saysHtml(o: MtOffer): string { const at = this.at ?? o.replay!.track[0]!.t, m = mpReplay(o.replay!.track, [], at, o.replay!.gap_s), more = m.at && m.seen && !m.between ? o.replay!.say?.(m.seen) : ""; return this.h.esc([this.h.clock(at), m.at === null ? this.h.t("mp_unknown") : m.between ? this.h.t("mp_worked") : more ?? ""].filter(Boolean).join(" · ")); }
-  act(k: string, v: string): boolean { if (k === "heat") this.heat = !this.heat; else if (k === "near") this.near = !this.near; else if (k === "layer") { if (this.off.has(v)) this.off.delete(v); else this.off.add(v); } else return false; return true; }
+  act(k: string, v: string): boolean { if (k === "heat") this.heat = !this.heat; else if (k === "near") this.near = !this.near; else if (k === "news") this.road = !this.road; else if (k === "layer") { if (this.off.has(v)) this.off.delete(v); else this.off.add(v); } else return false; return true; }
 }

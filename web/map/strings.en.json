@@ -478,5 +478,13 @@
  "mp_layers": "Layers",
  "mp_near_me": "Near me",
  "mp_unknown": "Not known at this moment.",
- "mp_worked": "Worked out between two positions."
+ "mp_worked": "Worked out between two positions.",
+ "mp_news": "Road news",
+ "mp_news_one": "One person reported it, {time}",
+ "mp_news_sure": "Confirmed, {time}",
+ "mp_r_bridge_out": "Bridge out",
+ "mp_r_mud": "Mud",
+ "mp_r_checkpoint": "Checkpoint",
+ "mp_r_lights_out": "Traffic lights out",
+ "mp_r_jam": "Traffic jam"
 }
