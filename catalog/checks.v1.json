@@ -654,6 +654,63 @@
    "billed": "inside_own_plan",
    "status": "built",
    "code": "ts/src/schoolchecks.ts skMealCheck"
+  },
+  {
+   "id": "property.agreement",
+   "service": "lynkproperty",
+   "group": "results",
+   "what": "A code for a rental agreement: signed by everybody and running, not begun yet, over, or not real. Never a name, the rent or the address",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "needs_internet",
+   "native": {
+    "running": "passed",
+    "not_yet": "waiting",
+    "over": "not_passed",
+    "not_real": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/propertychecks.ts pkAgreement"
+  },
+  {
+   "id": "property.move_out",
+   "service": "lynkproperty",
+   "group": "things",
+   "what": "Moving out beside moving in, room by room: the same, something to look at, or not looked round yet. Wear is never held against anybody",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "same": "passed",
+    "differs": "please_check",
+    "not_done": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/propertychecks.ts pkMoveOut"
+  },
+  {
+   "id": "property.applicant",
+   "service": "lynkproperty",
+   "group": "people",
+   "what": "What a licensed partner answered about somebody who wants to rent, with their yes. A person decides, never the answer",
+   "how": "partner",
+   "partner": "six_tenant_screening",
+   "consent": "person",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "asked": "waiting",
+    "answered": "please_check"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/propertychecks.ts pkApplicant"
   }
  ],
  "planned": [

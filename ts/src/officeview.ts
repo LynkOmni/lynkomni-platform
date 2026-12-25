@@ -66,6 +66,7 @@ import { GR_PAGES, GrView } from "./growview.js";
 import { glCountryDefaults } from "./glcore.js";
 import { GD_PAGES, GuardView } from "./guardview.js";
 import { SCH_PAGES, SchoolView } from "./schoolview.js";
+import { lkInvoicerFor } from "./propertylinks.js";
 import { PropertyView, PRP_PAGES } from "./propertyview.js";
 import { apMajorText } from "./aplive.js";
 import { TC_PAGES, TraceView } from "./traceview.js";
@@ -252,7 +253,7 @@ export class OfficeView {
     this.bf = new BfView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, ...(c.country ? { country: c.country } : {}) });
     this.ei = new EiView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, inv: () => this.inv.L, sampleInvoices: () => this.inv.loadSample(), ...(c.country ? { country: c.country } : {}) });
     this.bn = new BnView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, ap: () => this.buy.ap, sups: () => this.buy.sups, sampleBuying: () => { this.buy.act("of:bu:sample"); }, supplierBills: () => this.sa.A.receive() });
-    this.acc.otherFiles = (key, name, bytes) => (key.startsWith("of:sa:") ? this.sa.fileIn(key, bytes, name) : this.bn.fileIn(key, bytes, name) || this.gv.fileIn(key, bytes, name) || this.rd.fileIn(key, bytes, name));
+    this.acc.otherFiles = (key, name, bytes) => (key.startsWith("of:sa:") ? this.sa.fileIn(key, bytes, name) : this.bn.fileIn(key, bytes, name) || this.gv.fileIn(key, bytes, name) || this.rd.fileIn(key, bytes, name) || this.prp.fileIn(key, bytes));
     this.ow = new OutsideView({ t: c.t, money: c.money, icon: c.icon, today: c.today, currency: () => this.acc.books.gl.entity.currency, books: () => this.acc.books, stock: () => this.sales.stock });
     this.wh = new StockView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, stock: () => this.sales.stock });
     this.sc = new SourceView({ t: c.t, money: c.money, icon: c.icon, today: c.today, sups: () => this.buy.sups });   // sourcing joins the supplier list
@@ -270,7 +271,7 @@ export class OfficeView {
     this.fw = new FwView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
     this.gr = new GrView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
     this.sch = new SchoolView({ t: c.t, icon: c.icon, today: c.today, share: (bp) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, "")}%`, money: c.money, minor: (x) => flMinor(x, apMajorText(0, this.acc.books.gl.entity.currency).split(".")[1]?.length ?? 0), currency: () => this.acc.books.gl.entity.currency, offset: () => ofOffset(c.country?.() ?? "", c.today) });
-    this.prp = new PropertyView({ t: c.t, icon: c.icon, today: c.today, share: (bp) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, "")}%`, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), currency: () => this.acc.books.gl.entity.currency, country: () => c.country?.() ?? "", time: (t) => new Date((t + ofOffset(c.country?.() ?? "", c.today)) * 1000).toISOString().slice(0, 16).replace("T", " "), offset: () => ofOffset(c.country?.() ?? "", c.today) });
+    this.prp = new PropertyView({ invoicer: () => lkInvoicerFor(this.inv.L), t: c.t, icon: c.icon, today: c.today, share: (bp) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, "")}%`, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), currency: () => this.acc.books.gl.entity.currency, country: () => c.country?.() ?? "", time: (t) => new Date((t + ofOffset(c.country?.() ?? "", c.today)) * 1000).toISOString().slice(0, 16).replace("T", " "), offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.gd = new GuardView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), health: (name) => { const M = this.dv.motion, q = M.units.filter((u) => u.name.trim().toLowerCase() === name.trim().toLowerCase()), h = q.length === 1 ? M.statusFor(q[0]!.id) : null; return h ? { service: h.service, unsafe: h.unsafe } : null; } });
     this.sea = new SeaView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) }); this.air = new AirView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.dv = new DriveView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), books: () => this.acc.books, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0) });

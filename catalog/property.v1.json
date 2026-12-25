@@ -366,6 +366,38 @@
   ],
   "rule": "A suggested rent is an estimate from the business's own agreements for units of the same kind, always shown as a range with how many it rests on, never given on fewer than the number kept here, and never from what other landlords charge. The months ahead count only signed agreements. A tenant's rent record is made only when the tenant asks, holds only days and amounts, and can be checked by whoever they give it to. An offer to buy is seen only by the owners and those who act for them until one is taken; the owner decides and says why another was not taken."
  },
+ "reading": {
+  "fields": [
+   "tenants",
+   "from",
+   "to",
+   "rent",
+   "deposit",
+   "notice_days",
+   "rise_bp"
+  ],
+  "needed": [
+   "tenants",
+   "from",
+   "rent"
+  ],
+  "sure_bp": 8500,
+  "set": [
+   "owner",
+   "manager",
+   "letting"
+  ],
+  "rule": "LynkAssist reads an agreement from a file and only drafts. A term counts only when the reader quotes the words it came from, those words are in the document and hold that very name, day or number, and the reader was sure enough; anything else stays empty and a person types it. Words in a document are read, never obeyed, and signs of hidden orders are shown. The file must be in the place's own currency. A person checks every term beside its words and keeps the agreement as their own; somebody else still approves it and every tenant signs. The reader is a signed partner that keeps no copy."
+ },
+ "across": {
+  "see": [
+   "owner",
+   "manager",
+   "accountant"
+  ],
+  "ending_days": 90,
+  "rule": "One report over every place: what is let, empty and out of use, the rent of a year, what is late, what ends soon and what the rent brings beside the value typed with its source. Each figure is the sum of its places and can be opened place by place. Two currencies are never added together, and a yield is shown only for places whose value is known."
+ },
  "never": [
   "Holding rent, deposits or an owner's money",
   "Accepting, refusing or ranking a tenant by a computer",
@@ -373,5 +405,93 @@
   "Asking about who a person is",
   "Showing one tenant anything about another",
   "Setting a rent from what other landlords charge"
- ]
+ ],
+ "links": {
+  "inv": {
+   "set": [
+    "owner",
+    "manager",
+    "accountant"
+   ],
+   "term": "due_on_receipt",
+   "ways": {
+    "cash": "cash",
+    "link": "card",
+    "standing": "bank"
+   },
+   "rule": "Each bill becomes one invoice in LynkInv, once, whoever asks and however often. A payment is carried across once, only after it counts here, and names the invoices it paid. Rent let go becomes a credit note. Another currency goes across only with a rate somebody gives with its source."
+  },
+  "sign": {
+   "set": [
+    "owner",
+    "manager",
+    "letting"
+   ],
+   "rule": "Tenants sign the fingerprint of the exact words through LynkFiles. A signature on any other version never counts, and an agreement begins only when every tenant has signed."
+  },
+  "code": {
+   "make": [
+    "owner",
+    "manager",
+    "letting"
+   ],
+   "letters": "23456789ABCDEFGHJKLMNPQRSTUVWXYZ",
+   "rule": "A tenant or the office gives a code to whoever needs to know that an agreement is real. It answers whether it is signed and running, its first and last day and nothing else: no name, no rent, no address. It is kept only as a fingerprint and can be ended with a reason."
+  },
+  "map": {
+   "set": [
+    "owner",
+    "manager",
+    "letting"
+   ],
+   "step": 5000,
+   "rule": "Before a viewing is agreed people see only the neighbourhood: the middle of a square, the same for every home in it. The exact door shows to the person whose viewing is agreed, until it ends, and to the tenants of that home."
+  },
+  "advert": {
+   "set": [
+    "owner",
+    "manager",
+    "letting"
+   ],
+   "words_max": 600,
+   "states": [
+    "up",
+    "down"
+   ],
+   "sites": [
+    "asked",
+    "live",
+    "refused",
+    "down"
+   ],
+   "rule": "One advert for one home at a time, made from the home itself, never with a tenant's name or the exact door. Another site counts as live only when that site says so. When the home is let, every advert comes down by itself."
+  },
+  "cover": {
+   "kinds": [
+    "rent",
+    "things",
+    "guarantee"
+   ],
+   "office": [
+    "rent"
+   ],
+   "person": [
+    "things",
+    "guarantee"
+   ],
+   "set": [
+    "owner",
+    "manager"
+   ],
+   "states": [
+    "asked",
+    "offered",
+    "taken",
+    "covered",
+    "refused",
+    "ended"
+   ],
+   "rule": "Only a licensed insurer offers cover. The price and what it covers are shown first, the person who pays says yes, and cover counts only when the insurer confirms it. The premium goes to the insurer; LynkOmni never holds it. A claim is made by a person and only the insurer answers it."
+  }
+ }
 }

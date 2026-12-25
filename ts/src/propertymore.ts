@@ -57,7 +57,7 @@ export class PropertyMore {
     return `${v.top("prp_apply")}<div class="acl-form">${pick}</div>${asks ? `<p>${pqEsc(this.t("prp_everybody_asked", { list: asks.map((x) => this.t(PQ_ASKS[x]!)).join(", ") || "–" }))}</p>` : ""}${v.table(["gl_col_person", "prp_what_they_gave", "of_col_state", "of_col_action"], rows)}
       ${rows.some((r) => r[3]) ? `<div class="acl-form">${v.select("areason", "prp_why_not_this_time", (["let_to_another", "asks_not_met", "partner_answer"] as const).map((x) => [x, this.t(PQ_NOT[x]!)]))}</div>` : ""}
       ${v.section(this.t("prp_what_ask"), v.form(PROPERTY.applying.asks.map((x) => `<label class="of-check"><input type="checkbox" data-in="of:prp:f:ask_${x}"${v.f[`ask_${x}`] === "true" || v.f[`ask_${x}`] === "on" ? " checked" : ""}><span>${pqEsc(this.t(PQ_ASKS[x]!))}</span></label>`).join(""), v.btn("asks", "acl_save")))}
-      ${v.section(this.t("prp_viewings"), `${v.table(["prp_date_time", "of_col_who"], views)}${v.form(v.field("vday", "sc_f_day", letAdd(day, 2), "numeric") + v.field("vhour", "prp_hour_0_23", "17", "numeric"), v.btn("vadd", "prp_offer_time"))}`)}`;
+      ${v.section(this.t("prp_viewings"), `${v.table(["prp_date_time", "of_col_who"], views)}${v.form(v.field("vday", "sc_f_day", letAdd(day, 2), "numeric") + v.field("vhour", "prp_hour_0_23", "17", "numeric"), v.btn("vadd", "prp_offer_time"))}`)}${v.join.advertBox()}`;
   }
 
   private costsPage(): string {

@@ -3774,29 +3774,29 @@
      "id": "lease_reading",
      "leader": "AI that reads an agreement and fills in its terms",
      "lynkomni": "LynkAssist drafts the terms from a file, each beside its own words, and a person confirms",
-     "built": false,
-     "build_in": "9B"
+     "built": true,
+     "where": "ts/src/propertyread.ts and ts/src/propertywide.ts"
     },
     {
      "id": "group_reports",
      "leader": "Investor and portfolio reports",
-     "lynkomni": "Rent roll, let, late, yield and ending agreements across all places, each currency apart, through LynkStat",
-     "built": false,
-     "build_in": "9B"
+     "lynkomni": "Rent, let, late, yield and ending agreements across all places, each currency apart",
+     "built": true,
+     "where": "ts/src/propertyacross.ts and ts/src/propertywide.ts"
     },
     {
      "id": "adverts_out",
      "leader": "Adverts sent to property sites",
-     "lynkomni": "Storefront and shop pages first; outside sites through partners",
-     "built": false,
-     "build_in": "9B"
+     "lynkomni": "One advert for each home, sent to outside sites through partners, live only when the site says so, and taken down everywhere when the home is let",
+     "built": true,
+     "where": "ts/src/propertylinks.ts and ts/src/propertyjoin.ts"
     },
     {
      "id": "cover",
      "leader": "Renters' insurance and guarantees",
-     "lynkomni": "Through a licensed insurer, the price shown first",
-     "built": false,
-     "build_in": "9B"
+     "lynkomni": "Through a licensed insurer: the price shown first, cover only when the insurer confirms it, a claim never above the late rent",
+     "built": true,
+     "where": "ts/src/propertylinks.ts and ts/src/propertyjoin.ts"
     }
    ],
    "tasks_target": 20,

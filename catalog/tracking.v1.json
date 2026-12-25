@@ -3725,7 +3725,7 @@
   },
   {
    "id": "home_repair",
-   "contract_since": 27,
+   "contract_since": 28,
    "record": null,
    "key": "job_id",
    "family": "lynkproperty",
