@@ -64,7 +64,7 @@
    "name": "Je n'arrive pas à me connecter. Que puis-je faire ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Choisissez Impossible de se connecter ? sur l'écran de connexion. Il montre les moyens de revenir que vous avez configurés, le plus sûr en premier."
+    "text": "Choisissez « Impossible de vous connecter ? » sur l'écran de connexion. Il montre les moyens de revenir que vous avez configurés, le plus sûr en premier."
    }
   },
   {
@@ -72,7 +72,7 @@
    "name": "Qu'est-ce que LynkOmni Lite ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "La même application, livrée plus légère pour les téléphones ayant peu d'espace ou une connexion faible."
+    "text": "La même application, plus légère, pour les téléphones ayant peu d'espace ou une connexion faible."
    }
   },
   {
@@ -104,7 +104,7 @@
    "name": "Comment joindre une personne ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Ouvrez une question ici et choisissez Toujours bloqué. Ce que vous avez demandé et ce que vous avez lu vous accompagnent."
+    "text": "Ouvrez une question ici et choisissez Toujours bloqué. Ce que vous avez demandé et ce que vous avez lu sont transmis avec vous."
    }
   },
   {
@@ -136,7 +136,7 @@
    "name": "Comment garder le contrôle de mes paris ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Décidez avant de commencer combien d’argent et de temps vous pouvez perdre, et arrêtez-vous à cette limite."
+    "text": "Décidez avant de commencer combien d’argent et de temps vous pouvez vous permettre de perdre, et arrêtez-vous à cette limite."
    }
   },
   {
@@ -213,10 +213,10 @@
   },
   {
    "@type": "Question",
-   "name": "Une vérification me concernant n’est pas passée. Que faire ?",
+   "name": "Une vérification me concernant n’a pas réussi. Que faire ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Vous voyez ce qui n’est pas passé, pourquoi, et comment le corriger."
+    "text": "Vous voyez ce qui n’a pas réussi, pourquoi, et comment le corriger."
    }
   },
   {

@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Me ya sa za mu canza ta?",
   "sfr_ask_online": "Za ka iya aika shi idan ka dawo kan layi.",
   "sfr_attached": "Kana kai rahoto a kan: {what}",
+  "sfr_call": "Kira {number}",
+  "sfr_call_in": "Lambar gaggawa a {country}:",
   "sfr_check": "Bi diddigin rahoto",
   "sfr_check_go": "Nuna",
   "sfr_check_hint": "Lambar da muka ba ka",
@@ -88,6 +90,7 @@
   "sfr_send": "Aika rahoto",
   "sfr_sent": "Mun gode. Lambar rahotonka ita ce {id}.",
   "sfr_sent_next": "Ajiye wannan lamba don tambaya game da rahotonka.",
+  "sfr_stay": "Zama cikin aminci",
   "sfr_text": "Ƙara yi mana bayani, idan kana so",
   "sfr_text_hint": "Sun ce in biya da katin kyauta",
   "sfr_thing": "Me kake so ka kai rahoto a kai?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "Mai yin jakar ya gaya mana cewa ta jabu ce.",
   "sfr_x_item": "Jakar fata",
   "sfr_x_restored": "Rasit ya nuna cewa jakar ta gaske ce.",
-  "title": "Shafin Tsaro",
-  "sfr_call": "Kira {number}",
-  "sfr_call_in": "Lambar gaggawa a {country}:",
-  "sfr_stay": "Zama cikin aminci"
+  "title": "Shafin Tsaro"
  }
 }

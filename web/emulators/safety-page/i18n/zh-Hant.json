@@ -16,6 +16,8 @@
   "sfr_appeal_why": "為什麼我們應該更改決定？",
   "sfr_ask_online": "您重新連線後可以傳送。",
   "sfr_attached": "您正在檢舉：{what}",
+  "sfr_call": "撥打 {number}",
+  "sfr_call_in": "{country}的緊急電話：",
   "sfr_check": "查詢檢舉",
   "sfr_check_go": "顯示",
   "sfr_check_hint": "我們給您的編號",
@@ -88,6 +90,7 @@
   "sfr_send": "傳送檢舉",
   "sfr_sent": "謝謝。您的檢舉編號是 {id}。",
   "sfr_sent_next": "請保留此編號，以便查詢您的檢舉。",
+  "sfr_stay": "保持安全",
   "sfr_text": "如果願意，請多說一些",
   "sfr_text_hint": "對方要我用禮物卡付款",
   "sfr_thing": "您要檢舉什麼？",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "製造商告訴我們這個包是仿冒品。",
   "sfr_x_item": "皮包",
   "sfr_x_restored": "收據顯示這個包是正品。",
-  "title": "安全頁面",
-  "sfr_call": "撥打 {number}",
-  "sfr_call_in": "{country}的緊急電話：",
-  "sfr_stay": "保持安全"
+  "title": "安全頁面"
  }
 }

@@ -9,7 +9,7 @@ from services.control import COMPANY
 
 class CheckDesk:
     def __init__(self, platform):
-        self.c, self.desk, self.back = platform.c, CD.Desk({}), {}
+        self.c, self.desk, self.back, self.where = platform.c, CD.Desk({}), {}, {}
 
     def staff(self, person, role):
         """Who works at the desk; an empty role takes them off, and a case they hold goes back."""
@@ -24,17 +24,19 @@ class CheckDesk:
         if topic not in CD.D["topics"]: raise ValueError("unknown kind of case")
         self.back[topic] = fn
 
-    def hand_over(self, case_id, topic, service, signs, at, not_for=()):
-        """at: whole minutes since 1970."""
+    def hand_over(self, case_id, topic, service, signs, at, not_for=(), country=""):
+        """at: whole minutes since 1970. country: where the case belongs; without it no regulator's view ever shows it."""
         if any(isinstance(n, bool) or not isinstance(n, int) or n < 1 for n in signs.values()): raise ValueError("a sign is a code and a whole number")
         r = self.desk.open(case_id, topic, service, signs, at, not_for)
-        if not r: self._log("check.desk_opened", case_id, topic=topic, service=service, signs=dict(signs))
+        if not r:
+            self.where[case_id] = country
+            self._log("check.desk_opened", case_id, topic=topic, service=service, signs=dict(signs), country=country)
         return r
 
-    def result_is_wrong(self, case_id, kind, service, at, not_for=()):
+    def result_is_wrong(self, case_id, kind, service, at, not_for=(), country=""):
         """A person says a result about them is wrong; the sensitive kinds need two people."""
         two = CK.kind(kind)["id"] in CK.REGISTER["help"]["dispute"]["two_people"]
-        return self.hand_over(case_id, "result_sensitive" if two else "result", service, {"says_wrong": 1}, at, not_for)
+        return self.hand_over(case_id, "result_sensitive" if two else "result", service, {"says_wrong": 1}, at, not_for, country)
 
     def next(self, who, at):
         held = {k for k, x in self.desk.cases.items() if x["holder"] == who and x["state"] == "held"}

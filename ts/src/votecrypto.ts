@@ -116,7 +116,7 @@ export function checkBallot(h: bigint, voteId: string, contests: readonly Contes
   if (ballot.length !== contests.length) return false;
   return contests.every((con, i) => {
     const c = ballot[i]!, ctx = `${voteId}:${con.id}`;
-    if (c.contest !== con.id || c.cts.length !== con.options) return false;
+    if (c.contest !== con.id || c.cts.length !== con.options || c.proofs.length !== con.options || c.cts.some((ct) => ct.length !== 2)) return false;   // one proof for every option: a missing one would hide a value outside the rules
     if (!c.cts.every((ct) => ct.every((x) => x > 0n && x < P && modPow(x, Q, P) === 1n))) return false;
     if (!c.cts.every((ct, k) => checkIn(h, ct, con.values, c.proofs[k]!, `${ctx}:${k}`))) return false;
     return checkIn(h, multiply(c.cts), con.totals, c.total_proof, `${ctx}:total`);
@@ -140,6 +140,7 @@ export function partialOpen(j: number, xj: bigint, ct: Ct, rng: Rng, ctx: string
   return { index: j, d, proof: { a, b, z: md(w + c * xj, Q) } };
 }
 export function checkPartial(pubs: readonly PublicPart[], part: Partial, ct: Ct, ctx: string): boolean {
+  if (![part.d, part.proof.a, part.proof.b].every((x) => x > 0n && x < P && modPow(x, Q, P) === 1n)) return false;   // outside the group a false part could pass one time in two
   const A = ct[0], y = publicShare(pubs, part.index), c = challenge("open", ctx, part.index, A, part.d, part.proof.a, part.proof.b);
   return modPow(G, part.proof.z, P) === (part.proof.a * modPow(y, c, P)) % P && modPow(A, part.proof.z, P) === (part.proof.b * modPow(part.d, c, P)) % P;
 }
@@ -148,10 +149,14 @@ export function lagrangeAtZero(j: number, indices: readonly number[]): bigint {
   for (const k of indices) if (k !== j) { num = md(num * BigInt(-k), Q); den = md(den * BigInt(j - k), Q); }
   return md(num * modPow(den, Q - 2n, Q), Q);
 }
-export function combine(ct: Ct, parts: readonly Partial[], limit: number): number {
+/** What a threshold of parts opens: g to the power of the locked number. */
+export function combineValue(ct: Ct, parts: readonly Partial[]): bigint {
   const idx = parts.map((p) => p.index);
   let D = 1n; for (const p of parts) D = (D * modPow(p.d, lagrangeAtZero(p.index, idx), P)) % P;
-  const gm = (ct[1] * inv(D)) % P;
+  return (ct[1] * inv(D)) % P;
+}
+export function combine(ct: Ct, parts: readonly Partial[], limit: number): number {
+  const gm = combineValue(ct, parts);
   let acc = 1n;
   for (let m = 0; m <= limit; m++) { if (acc === gm) return m; acc = (acc * G) % P; }
   throw new Error("the opened value is out of range");
@@ -190,8 +195,8 @@ export function shuffle(h: bigint, rows: readonly Ct[][], rng: Rng, ctx: string,
   return { rows: out, proof };
 }
 const sameRows = (a: readonly Ct[][], b: readonly Ct[][]): boolean => a.length === b.length && a.every((row, i) => row.length === b[i]!.length && row.every((ct, k) => ct[0] === b[i]![k]![0] && ct[1] === b[i]![k]![1]));
-export function checkShuffle(h: bigint, rows: readonly Ct[][], s: Shuffled, ctx: string): boolean {
-  if (s.rows.length !== rows.length || s.proof.length > 256) return false;
+export function checkShuffle(h: bigint, rows: readonly Ct[][], s: Shuffled, ctx: string, least: number = VOTE.shuffle.rounds): boolean {   // least: the fewest rounds a proof may have; a proof with none proves nothing
+  if (s.rows.length !== rows.length || s.proof.length < least || s.proof.length > 256 || s.rows.some((r, i) => r.length !== rows[i]!.length)) return false;
   const bits = challenge("shuffle", ctx, ...flat(s.rows), ...s.proof.flatMap((p) => flat(p.shadow)));
   return s.proof.every((p, t) => {
     const want = ((bits >> BigInt(t)) & 1n) === 0n ? "in" : "out";

@@ -75,7 +75,11 @@
    "panel",
    "scan",
    "me",
-   "saved"
+   "saved",
+   "passes",
+   "checks",
+   "votes",
+   "learning"
   ]
  },
  "recovery": [

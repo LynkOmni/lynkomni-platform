@@ -1,0 +1,57 @@
+/* The vote page in a phone browser: an original LynkOmni phone body. Every colour is a design token. */
+.phone { width: 380px; height: 780px; border-radius: 52px; padding: 16px; position: relative; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 30%, var(--device-glass)); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); } /* hardware shape */
+.notch { position: absolute; top: 24px; left: 50%; width: 90px; height: 22px; margin-left: -45px; border-radius: var(--radius-control); background: var(--device-glass); z-index: 2; }
+.homebar { position: absolute; bottom: 24px; left: 50%; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px; background: var(--on-device-key); opacity: .5; } /* hardware shape */
+.pscreen { height: 100%; border-radius: 38px; overflow: hidden; background: var(--bg-base); color: var(--text-primary); display: flex; flex-direction: column; font-family: var(--font-body); font-size: 14px; } /* hardware shape */
+.pscreen.dark { color-scheme: dark; }
+.ic { display: inline-block; width: 16px; height: 16px; vertical-align: middle; }
+.ic svg { width: 100%; height: 100%; display: block; }
+.urlbar { display: flex; align-items: center; gap: 6px; margin: 48px 12px 0; padding: 6px 10px; border-radius: var(--radius-pill); background: var(--bg-subtle); color: var(--text-primary); font: 12px var(--font-body); min-width: 0; }
+.urlbar .u { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.pbody { flex: 1; overflow: auto; padding: 14px 16px 40px; display: flex; flex-direction: column; gap: 12px; }
+.plogo { display: inline-flex; inline-size: 96px; } .plogo svg { inline-size: 100%; block-size: auto; display: block; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-pill); font: 600 11px var(--font-body); align-self: flex-start; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-primary); }
+.chip .ic { width: 12px; height: 12px; }
+.primary, .secondary { min-height: 48px; padding: 0 16px; border-radius: var(--radius-control); font: 600 15px var(--font-body); cursor: pointer; }
+.primary { border: 1px solid var(--brand-primary); background: var(--brand-primary); color: var(--on-brand); }
+.secondary { border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); }
+.primary:disabled, .secondary:disabled { opacity: .55; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
+.muted { margin: 0 0 4px; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; }
+.card { padding: 12px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+.state.coming-soon { padding: 12px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
+.state.coming-soon h2 { margin: 0; font: 600 15px var(--font-heading); } .state.coming-soon p { margin: 0; overflow-wrap: anywhere; }
+
+/* the pages themselves (ts/src/voteview.ts) */
+.vt-card { padding: 14px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; }
+.vt-card h1 { margin: 0; font: 700 22px var(--font-heading); overflow-wrap: anywhere; } .vt-card h2 { margin: 0; font: 600 16px var(--font-heading); overflow-wrap: anywhere; } .vt-card p { margin: 0; overflow-wrap: anywhere; }
+.vt-head { display: flex; flex-direction: column; gap: 4px; } .vt-from { color: var(--text-secondary); font-size: 13px; }
+.vt-note { display: flex; gap: 8px; align-items: flex-start; color: var(--text-secondary); font-size: 13px; } .vt-note .ic { flex: none; margin-block-start: 2px; } .vt-note span:last-child { min-inline-size: 0; overflow-wrap: anywhere; }
+.vt-lead { font-weight: 600; font-size: 15px; }
+.vt-acts { display: flex; flex-direction: column; gap: 8px; } .vt-acts button { inline-size: 100%; padding-block: 8px; overflow-wrap: anywhere; }
+.vt-links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.vt-link { min-height: 44px; padding: 8px 4px; border: 0; background: none; color: var(--brand-ink); font: 600 14px var(--font-body); text-align: start; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; overflow-wrap: anywhere; }
+.vt-back { align-self: flex-start; }
+.vt-list, .vt-picked, .vt-res, .vt-side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.vt-row { display: flex; align-items: center; gap: 10px; inline-size: 100%; min-height: 56px; padding: 10px 12px; box-sizing: border-box; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 15px var(--font-body); text-align: start; cursor: pointer; }
+div.vt-row { cursor: default; flex-wrap: wrap; } .vt-row.on { border-color: var(--brand-primary); box-shadow: inset 0 0 0 1px var(--brand-primary); background: var(--brand-subtle); }
+.vt-row input { inline-size: 22px; block-size: 22px; flex: none; accent-color: var(--brand-primary); margin: 0; }
+.vt-who { flex: 1 1 120px; min-inline-size: 0; display: flex; flex-direction: column; gap: 2px; } .vt-name { font-weight: 600; overflow-wrap: anywhere; } .vt-about { font-size: 13px; overflow-wrap: anywhere; }
+.vt-place { flex: none; min-inline-size: 28px; block-size: 28px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-pill); border: 1px solid var(--border-input); font-weight: 700; background: var(--bg-surface); color: var(--text-primary); }
+.vt-step { display: inline-flex; align-items: center; gap: 8px; } .vt-step button { inline-size: 48px; padding: 0; font-size: 20px; } .vt-step output { min-inline-size: 28px; text-align: center; font-weight: 700; }
+.vt-tools { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; } .vt-large { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; } .vt-large input { inline-size: 20px; block-size: 20px; flex: none; accent-color: var(--brand-primary); }
+.vt-picked li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); }
+.vt-code { padding: 12px; border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font: 600 15px/1.6 var(--font-mono, monospace); overflow-wrap: anywhere; }
+.vt-qr { align-self: center; box-sizing: border-box; inline-size: 216px; max-inline-size: 100%; padding: 8px; border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); } .vt-qr .qr-code { display: block; inline-size: 100%; block-size: auto; } .vt-qr .qr-bg { fill: var(--bg-surface); }
+.vt-field { display: flex; flex-direction: column; gap: 6px; } .vt-field label { font-weight: 600; font-size: 14px; } .vt-field input, .vt-field select { min-height: 48px; inline-size: 100%; box-sizing: border-box; padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); }
+.vt-press summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; } .vt-press[open] { display: flex; flex-direction: column; gap: 10px; } .vt-press > * + * { margin-block-start: 10px; }
+.vt-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 12px; } .vt-side { display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; } .vt-side li .vt-link { margin-block-start: 6px; } .vt-side li { padding: 10px; border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); }
+.vt-seg { display: flex; flex-wrap: wrap; gap: 8px; } .vt-seg > * { flex: 1 1 8rem; min-inline-size: min-content; } .vt-seg [aria-pressed="true"], .vt-seg [aria-pressed="true"]:hover { border-color: var(--brand-primary); box-shadow: inset 0 0 0 1px var(--brand-primary); }
+.vt-res li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; } .vt-bar { display: block; grid-column: 1 / -1; block-size: 8px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; } .vt-bar i { display: block; block-size: 100%; background: var(--brand-primary); }
+.vt-facts { margin: 0; display: flex; flex-direction: column; gap: 6px; } .vt-facts div { display: flex; justify-content: space-between; gap: 12px; } .vt-facts dd { margin: 0; font-weight: 600; }
+.vt-big { font-size: 18px; } .vt-big h1 { font-size: 26px; } .vt-big .vt-row, .vt-big .vt-lead { font-size: 20px; } .vt-big .vt-about, .vt-big .vt-note { font-size: 16px; }
+
+/* TURN UPDATE 76.8: the phone turned sideways keeps every screen; only the shape changes */
+.phone[data-turn="sideways"] { width: 780px; height: 380px; }
+.phone[data-turn="sideways"] .notch, .phone[data-turn="sideways"] .homebar { display: none; }
+.pwait { display: flex; flex-direction: column; gap: 12px; }

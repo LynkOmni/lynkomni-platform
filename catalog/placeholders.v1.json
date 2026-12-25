@@ -96,6 +96,9 @@
    "atId",
    "atFull"
   ],
+  "web/emulators/trace-rider-phone/app.ts": [
+   "code"
+  ],
   "web/emulators/motion-driver-phone/app.ts": [
    "code"
   ]
@@ -151,13 +154,16 @@
  "fields": {
   "built": "v0.95.0: counters on fields with a limit (never on sensitive ones), the reason beside a disabled field (data-why, shown once per card), recent searches and suggestions in an empty search box (data-recents, data-suggest), drafts kept on the device (data-draft; long digit runs masked first) and offered back after a crash, a timeout or going offline; all added by ts/src/placeholder.ts enhanceFields after every draw.",
   "no_upload": {
-   "ts/src/marketlook.ts": "The picture a person searches with is read on their own device and never sent, so there is no upload to show (catalog/market.v1.json picture)."
+   "ts/src/marketlook.ts": "The picture a person searches with is read on their own device and never sent, so there is no upload to show (catalog/market.v1.json picture).",
+   "ts/src/takedata.ts": "The person's own earlier file is opened on their device and only its settings are used, so there is no upload to show (catalog/my-data.v1.json download)."
   },
   "no_draft": {
    "sv:${who === \"k\" ? \"ktext\" : \"ptext\"}": "A customer's own answer, typed on a kiosk or a shared screen: a draft could reach the next person, so none is kept (and an anonymous answer carries nobody).",
    "data-in=\"mk:${key}\"": "What a person asks LynkAssist while shopping is kept nowhere, not even as a draft on their own device (catalog/market.v1.json helper).",
    "site:real:text": "The Is It Real? page says of a pasted message only what it finds in it: the message can be private, so nothing of it is kept on the device; it stays on the page while it is open.",
-   "site:tpl:v:": "The free templates of the website say that nothing typed is kept (names and addresses of other people), so no draft is stored on the device; what is typed stays on the page while it is open."
+   "site:tpl:v:": "The free templates of the website say that nothing typed is kept (names and addresses of other people), so no draft is stored on the device; what is typed stays on the page while it is open.",
+   "of:vf:${this.hand}:f:heard": "What a receiver heard about other people's ships and aircraft: it is shown live and never kept, so no draft is kept either.",
+   "class=\"dg-long\"": "A cell of an editable table: rows move and are filled by a paste or by LynkAssist, so a draft kept for a cell could come back in the wrong row. Like every other cell, its typing stays while the table is open and Leave without saving? asks before it is lost."
   }
  }
 }

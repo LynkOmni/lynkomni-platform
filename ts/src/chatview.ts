@@ -14,7 +14,7 @@
  *  No DOM here: parts return HTML strings and the host binds data-act. Words come from web/chat (prefix ch_) through the host's
  *  t(). Chat is customer-and-business and support only; it is never called end-to-end encrypted. */
 import type { ChatRegister, ChatState, SoundMoment } from "./chat.js";
-import { liveSign, mask, ownConnection, shownState, chatSoundFor, identityPicture, identityLabel, identityHeader, identityLine } from "./chat.js";
+import { liveSign, mask, ownConnection, shownState, chatSoundFor, identityPicture, identityLabel, identityFinding, identityHeader, identityLine } from "./chat.js";
 import { identityPictureSvg, type IdentityPictures } from "./brand.js";
 import { setIdentityPictures } from "./identitymark.js";
 import type { SoundSet, Sound } from "./keytones.js";
@@ -96,8 +96,11 @@ export interface ThreadView {
   /** the host's own tools just above the composer (a business's card buttons, saved replies) */
   beforeCompose?: string;
   act?: string;
+  /** LynkAssist answers on the reader's own device and nothing is sent (the website's chat): no states, files, voice or sending note */
+  local?: boolean;
   /** the chat header (CHAT IDENTITY 119): LynkAssist ('Assistant, not a person') or LynkSupport with who is on now */
-  identity?: { who: "assistant" | "support"; name?: string; supervisor?: boolean };
+  identity?: { who: "assistant" | "support"; name?: string; supervisor?: boolean;
+    /** How the search for a person stands (chat register, identity.finding); the ring turns only while someone is really looked for. */ state?: string; values?: Record<string, string> };
 }
 
 /** The words a code may hide behind in the reader's language (ch_code_words, comma separated). */
@@ -119,6 +122,7 @@ export function signHtml(reg: ChatRegister, look: ChatLook, v: Pick<ThreadView, 
 }
 
 function chMeta(reg: ChatRegister, look: ChatLook, m: ChatMsg, v: ThreadView, act: string): string {
+  if (v.local) return `<span class="ch-meta">${chEsc(look.clock(m.at))}</span>`;
   const st = m.out ? shownState(m.state, v.reader ?? "customer", v.readerShowsSeen !== false) : null;
   return `<span class="ch-meta">${chEsc(look.clock(m.at))}${m.edited ? ` · <span>${chEsc(look.t("ch_edited"))}</span>` : ""}${st ? look.chip(st) : ""}
     <button class="ch-more" data-act="${act}:details:${chEsc(m.id)}" aria-label="${chEsc(look.t("ch_details"))}">${look.icon("ui-info")}</button></span>${st === "failed" ? `<button class="ch-retry" data-act="${act}:retry:${chEsc(m.id)}">${chEsc(look.t("ch_try_again"))}</button>` : ""}`;
@@ -210,7 +214,11 @@ export function messageHtml(reg: ChatRegister, look: ChatLook, m: ChatMsg, v: Th
 export function chatHeaderHtml(reg: ChatRegister, look: ChatLook, id: NonNullable<ThreadView["identity"]>): string {
   const h = identityHeader(reg, id.who, id.name, id.supervisor);
   if (!h) return "";
+  const f = id.who === "support" && id.state ? identityFinding(reg, id.state, { ...(id.name ? { name: id.name } : {}), ...id.values }) : null;
   const verified = h.verified ? `<span class="ch-verified" role="img" aria-label="${chEsc(look.t("ch_id_verified"))}">${look.icon("ui-check")}</span>` : "";
+  if (f) {
+    return `<div class="ch-head" data-who="support" data-state="${chEsc(f.state)}" data-names="off"><span class="ch-ring ring-${f.ring}">${chatPictureHtml(reg, "support", "header")}${f.dot === "none" ? "" : `<span class="ch-dot dot-${f.dot}" aria-hidden="true"></span>`}</span><span class="ch-head-main"><span class="ch-head-name"><span>${chEsc(h.title)}</span>${verified}</span><span class="ch-head-sub" role="status">${chEsc(look.t(f.words, f.vars))}</span></span></div>`;
+  }
   return `<div class="ch-head" data-who="${id.who}" data-names="off">${chatPictureHtml(reg, id.who, "header")}<span class="ch-head-main"><span class="ch-head-name"><span>${chEsc(h.title)}</span>${verified}</span>${h.under ? `<span class="ch-head-sub">${chEsc(look.t(h.under, h.vars))}</span>` : ""}</span></div>`;
 }
 
@@ -229,12 +237,12 @@ export function warningHtml(look: ChatLook, found: readonly string[], act = "ch"
 }
 
 /** The composer: a visible label, an example as its hint, Send, a voice message and a photo or file. */
-export function composerHtml(look: ChatLook, v: Pick<ThreadView, "draft" | "draftHint" | "act">): string {
+export function composerHtml(look: ChatLook, v: Pick<ThreadView, "draft" | "draftHint" | "act" | "local">): string {
   const act = v.act ?? "ch";
-  return `<div class="ch-compose"><label class="ch-label" for="chIn">${chEsc(look.t("ch_write"))}</label>
-    <button class="iconbtn" data-act="${act}:attach" aria-label="${chEsc(look.t("ch_attach"))}">${look.icon("ui-doc")}</button>
+  return `<div class="ch-compose"${v.local ? ' data-local' : ""}><label class="ch-label" for="chIn">${chEsc(look.t("ch_write"))}</label>
+    ${v.local ? "" : `<button class="iconbtn" data-act="${act}:attach" aria-label="${chEsc(look.t("ch_attach"))}">${look.icon("ui-doc")}</button>`}
     <input id="chIn" data-in="chat" data-draft="chat:${chEsc(v.act ?? "thread")}" value="${chEsc(v.draft)}" placeholder="${chEsc(v.draftHint)}" autocomplete="off" enterkeyhint="send">
-    <button class="iconbtn" data-act="${act}:record" aria-label="${chEsc(look.t("ch_record"))}">${look.icon("ui-mic")}</button>
+    ${v.local ? "" : `<button class="iconbtn" data-act="${act}:record" aria-label="${chEsc(look.t("ch_record"))}">${look.icon("ui-mic")}</button>`}
     <button class="iconbtn primary" data-act="${act}:send" aria-label="${chEsc(look.t("ch_send"))}">${look.icon("ui-chevron-right", "ic fwd")}</button></div>`;
 }
 
@@ -255,7 +263,7 @@ export function threadHtml(reg: ChatRegister, look: ChatLook, v: ThreadView): st
     <div class="ch-msgs" role="log" aria-label="${chEsc(v.title)}">${v.msgs.map((m) => `${m.id === v.unreadFrom ? `<p class="ch-unread"><span>${chEsc(look.t("ch_unread_line"))}</span></p>` : ""}${messageHtml(reg, look, m, v, m.replyTo ? byId.get(m.replyTo) : undefined)}`).join("")}</div>
     ${signHtml(reg, look, v)}${conn ? `<p class="ch-conn" role="status">${look.icon(v.online ? "ui-sync" : "ui-offline")}<span>${chEsc(look.t(conn.words, { n: conn.n }))}</span></p>` : ""}
     ${details ? detailsHtml(reg, look, details, act) : ""}${warningHtml(look, v.warning ?? [], act)}${v.beforeCompose ?? ""}${composerHtml(look, v)}
-    <p class="ch-protect">${chEsc(look.t("ch_protected_note"))}</p></div>`;
+    ${v.local ? "" : `<p class="ch-protect">${chEsc(look.t("ch_protected_note"))}</p>`}</div>`;
 }
 
 export interface InboxRow { id: string; name: string; last: string; at: number | null; unread: number; support?: boolean; /** a chat with LynkAssist */ assistant?: boolean; side?: "internal" | "external"; sign?: { sign: string; author: string }; muted?: boolean }

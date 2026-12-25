@@ -369,6 +369,15 @@ class TestIcons(Base):
         for bad in ("pending", "shield", "delivered", "success"):
             with self.assertRaises(ValueError): brand.status_icon(bad, **self.kw)
 
+    def test_every_icon_named_in_the_code_exists(self):
+        """A name the release does not hold draws nothing: an empty space beside the words."""
+        import glob, re
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ids, bad = {i["id"] if isinstance(i, dict) else i for i in brand.manifest()["icons"]}, []
+        with open(os.path.join(root, "web", "build.mjs"), encoding="utf-8") as fh: pages = fh.read()
+        for f in sorted(x for x in glob.glob(os.path.join(root, "ts", "src", "*.ts")) if f"ts/src/{os.path.basename(x)[:-3]}.js" in pages) + sorted(glob.glob(os.path.join(root, "web", "emulators", "*", "app.ts"))):
+            with open(f, encoding="utf-8") as fh: bad += [f"{os.path.relpath(f, root)}: {x}" for x in sorted(set(re.findall(r"""["'`](ui-[a-z0-9-]+)["'`]""", fh.read())) - ids)]
+        self.assertEqual(bad, [], "use an icon of the brand release, or add it there first")          # a register no page carries yet (the attachment menu) is checked in the change that puts it on a page
+
     def test_a_changed_icon_is_refused(self):
         with open(os.path.join(self.vendor, "icons", "lynkomni-icon-ui-home.svg"), "ab") as f: f.write(b" ")
         with self.assertRaises(brand.BrandTampered): brand.icon("ui-home", **self.kw)

@@ -1,7 +1,7 @@
 {
  "version": 1,
- "agreed": "2026-12-23 (build section 6, lane M2; leaders register entry support; blueprint 74.9, 79.10 and 91.9)",
- "rule": "LynkSupport is one system for every desk. LynkAssist answers first and a person is always one tap away; safety, security and fraud go straight to a person. Nothing is ever dropped: outside a desk's hours, or when the person chooses not to wait, the conversation becomes a case with a promised time. A promise is shown before the person writes and is only ever moved earlier, never later. Waiting times are worked from real waits and are said to be unknown when there are too few. Support never changes a sign-in detail and sees a person's data only through a consent record that ends by itself.",
+ "agreed": "2026-12-23 (build section 6, lane M2; leaders register entry support; blueprint 74.9, 79.10 and 91.9); SUPPORT, owner locked 2026-12-25: right person first time, tickets, places and linked tickets",
+ "rule": "LynkSupport is one system for every desk. LynkAssist answers first and a person is always one tap away; safety, security and fraud go straight to a person. Nothing is ever dropped: outside a desk's hours, or when the person chooses not to wait, the conversation becomes a case with a promised time. A promise is shown before the person writes and is only ever moved earlier, never later. Waiting times are worked from real waits and are said to be unknown when there are too few. Support never changes a sign-in detail and sees a person's data only through a consent record that ends by itself. A ticket goes only to someone who can solve that issue, keeps one helper to the end and is passed on at most once; after that the team's lead keeps it.",
  "levels": [
   "help",
   "priority",
@@ -15,14 +15,18 @@
   "billing",
   "payments",
   "technical",
+  "orders",
   "privacy",
   "ads",
+  "complaint",
   "safety",
+  "access",
   "security",
   "fraud"
  ],
  "fast_topics": [
   "safety",
+  "access",
   "security",
   "fraud"
  ],
@@ -97,7 +101,9 @@
   },
   {
    "id": "storefront",
-   "topics": [],
+   "topics": [
+    "orders"
+   ],
    "side": "external",
    "calendar": "office"
   },
@@ -155,6 +161,34 @@
    "calendar": "office"
   },
   {
+   "id": "health",
+   "topics": [],
+   "services": [
+    "lynkmedix"
+   ],
+   "calendar": "office"
+  },
+  {
+   "id": "developers",
+   "topics": [],
+   "services": [
+    "lynkdev",
+    "hub",
+    "doc",
+    "api",
+    "sdk"
+   ],
+   "calendar": "office"
+  },
+  {
+   "id": "complaints",
+   "topics": [
+    "complaint"
+   ],
+   "calendar": "office",
+   "restricted": true
+  },
+  {
    "id": "safety",
    "topics": [
     "safety"
@@ -165,6 +199,7 @@
   {
    "id": "security",
    "topics": [
+    "access",
     "security",
     "fraud"
    ],
@@ -172,7 +207,7 @@
    "restricted": true
   }
  ],
- "desks_rule": "A fast topic always goes to its own desk. Then who is asking (an advertiser, a large organisation), then the Storefront side, then a service with its own desk when the topic is general or technical, then the topic. A restricted desk's cases are seen only by its own people.",
+ "desks_rule": "A fast topic always goes to its own desk. A complaint goes to the complaints desk, closed to the people it is about. Then who is asking (an advertiser, a large organisation), then the Storefront side, then a service with its own desk when the topic is general or technical, then the topic. A restricted desk's cases are seen only by its own people.",
  "asks": [
   "person",
   "business",
@@ -356,12 +391,687 @@
  },
  "desk_team": {
   "agreed": "2026-12-24 (build section 12, lane M2; master blueprint 74, build table 74.9 and 119.10)",
-  "rule": "Passing on: the helper who has a conversation keeps it until someone accepts; a reason and a note always go with it; after accept_minutes it comes back and can be passed again. Fast-lane requests stay with the restricted desks. A lead sees only their own desk. A lead who joins a conversation shows as a line and stays until it ends, so nobody joins or leaves silently. A learner's answers go out only while their lead is in the conversation. When a shift ends, every open conversation goes to a colleague with a note, or back in line at its old place. A quieter desk helps only when a reply is at risk and nobody at its own desk is free, never with the restricted desks. The forecast is an estimate and is always called one. All figures here are working values.",
-  "pass_reasons": ["outside_desk", "needs_skill", "needs_rights", "higher_help", "other_team", "not_solved"],
+  "rule": "Passing on: the helper who has a conversation keeps it until someone accepts; a reason and a note always go with it; after accept_minutes it comes back and can be passed again. Fast-lane requests stay with the restricted desks. A lead sees only their own desk. A lead who joins a conversation shows as a line and stays until it ends, so nobody joins or leaves silently. A learner's answers go out only while their lead is in the conversation. When a shift ends, every open conversation goes to a colleague with a note, or back in line at its old place. A ticket is passed on at most once (routing.passes); a shift end does not count. A quieter desk helps only with someone who has the skill, and only when a reply is at risk and nobody at its own desk is free, never with the restricted desks. The forecast is an estimate and is always called one. All figures here are working values.",
+  "pass_reasons": [
+   "outside_desk",
+   "needs_skill",
+   "needs_rights",
+   "higher_help",
+   "other_team",
+   "not_solved"
+  ],
   "accept_minutes": 10,
-  "no_owner_minutes": {"fast": 2, "other": 15},
-  "hard": {"levels": ["higher", "dedicated"], "days": 7, "rule": "Hard: the fast lane, a higher or dedicated level, or a request that came back. Among equally busy helpers it goes to the one who had the fewest hard ones in the last 7 days."},
-  "overflow": {"general": ["account", "technical"], "account": ["general"], "billing": ["payments", "account"], "payments": ["billing"], "technical": ["general"], "storefront": ["general"], "ads_report": ["advertisers"], "advertisers": ["ads_report"], "motion": ["trace", "technical"], "trace": ["motion", "technical"], "guard": ["sentry"], "sentry": ["guard"]},
-  "forecast": {"weeks": 4, "min_weeks": 2, "minutes_each": 15, "full_bp": 8000}
+  "no_owner_minutes": {
+   "fast": 2,
+   "other": 15
+  },
+  "hard": {
+   "levels": [
+    "higher",
+    "dedicated"
+   ],
+   "days": 7,
+   "rule": "Hard: the fast lane, a higher or dedicated level, or a request that came back. Among equally busy helpers it goes to the one who had the fewest hard ones in the last 7 days."
+  },
+  "overflow": {
+   "general": [
+    "account",
+    "technical"
+   ],
+   "account": [
+    "general"
+   ],
+   "billing": [
+    "payments",
+    "account"
+   ],
+   "payments": [
+    "billing"
+   ],
+   "technical": [
+    "general"
+   ],
+   "storefront": [
+    "general"
+   ],
+   "ads_report": [
+    "advertisers"
+   ],
+   "advertisers": [
+    "ads_report"
+   ],
+   "motion": [
+    "trace",
+    "technical"
+   ],
+   "trace": [
+    "motion",
+    "technical"
+   ],
+   "guard": [
+    "sentry"
+   ],
+   "sentry": [
+    "guard"
+   ],
+   "health": [
+    "technical"
+   ],
+   "developers": [
+    "technical"
+   ]
+  },
+  "forecast": {
+   "weeks": 4,
+   "min_weeks": 2,
+   "minutes_each": 15,
+   "full_bp": 8000
+  }
+ },
+ "planned_services": {
+  "lynkmedix": "waits for the lawyer's name check (ledger medix_name_clearance)",
+  "lynkads": "registered by Lynk Build M",
+  "lynkquery": "registered by Lynk Build M",
+  "lynkstation": "registered by Lynk Build M"
+ },
+ "routing": {
+  "agreed": "Owner, 25 December 2026, locked as SUPPORT (claude/lynkomni-support-update.md sections 2 to 15). Working values: grace, idle days, look-back, goals.",
+  "rule": "Right person, first time. The issue names its desk, the skill that solves it and the right it needs. A ticket is offered only to someone with that skill and right; being free is never enough. The search widens from the person's country to its region, to any country, to translation and then to the team's lead; the skill is never widened and closed desks are never opened. Nobody gets their own ticket, one from someone they know, or a complaint about themselves. The place is the country of the account or shop, never a position.",
+  "families": {
+   "selling": [
+    "lynkpos",
+    "lynkcheckout",
+    "lynkstock",
+    "lynkrewards",
+    "market"
+   ],
+   "office": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat",
+    "lynkfiles",
+    "flow",
+    "lynkproject",
+    "lynkops",
+    "lynksuite"
+   ],
+   "people": [
+    "lynkhr",
+    "lynkattend",
+    "lynkqueue",
+    "lynksurvey",
+    "lynkjobs"
+   ],
+   "reach": [
+    "lynkchat",
+    "lynkgrow",
+    "letter",
+    "blog",
+    "lynkads"
+   ],
+   "money": [
+    "lynkmpay",
+    "lynkvcard",
+    "lynkrecover",
+    "lynkessential",
+    "lynkexchange"
+   ],
+   "location": [
+    "lynkmotion_land",
+    "lynkmotion_sea",
+    "lynkmotion_air",
+    "lynktrace",
+    "lynkguard",
+    "lynksentry",
+    "lynkmap",
+    "mesh"
+   ],
+   "sites": [
+    "lynkcctv",
+    "lynkgate",
+    "lynkstation",
+    "lynkbet"
+   ],
+   "life": [
+    "lynkbooking",
+    "lynkschool",
+    "lynkacademy",
+    "lynkproperty"
+   ],
+   "identity": [
+    "id",
+    "lynkcheck",
+    "lynkvote"
+   ],
+   "help": [
+    "lynkassist",
+    "faq",
+    "support",
+    "status",
+    "feedback",
+    "safety",
+    "lynkquery"
+   ],
+   "devices": [
+    "driver"
+   ],
+   "health": [
+    "lynkmedix"
+   ],
+   "developers": [
+    "lynkdev",
+    "hub",
+    "doc",
+    "api",
+    "sdk"
+   ]
+  },
+  "topic_skill": {
+   "general": "",
+   "account": "account",
+   "billing": "billing",
+   "payments": "payments",
+   "technical": "",
+   "orders": "orders",
+   "privacy": "privacy",
+   "ads": "adverts",
+   "complaint": "complaints",
+   "safety": "safety",
+   "access": "access",
+   "security": "security",
+   "fraud": "scams"
+  },
+  "issues": [
+   {
+    "id": "payout_missing",
+    "topic": "payments",
+    "skill": "payouts",
+    "right": "payout_view",
+    "needs": [
+     "payout",
+     "date"
+    ]
+   },
+   {
+    "id": "paid_not_received",
+    "topic": "payments",
+    "skill": "payments",
+    "right": "payment_view",
+    "needs": [
+     "payment",
+     "time"
+    ]
+   },
+   {
+    "id": "customer_paid_twice",
+    "topic": "payments",
+    "skill": "payments",
+    "right": "payment_view",
+    "needs": [
+     "payment"
+    ]
+   },
+   {
+    "id": "card_dispute",
+    "topic": "payments",
+    "skill": "disputes",
+    "right": "payment_view",
+    "needs": [
+     "payment",
+     "evidence"
+    ]
+   },
+   {
+    "id": "refund_waiting",
+    "topic": "payments",
+    "skill": "payments",
+    "right": "payment_view",
+    "needs": [
+     "payment"
+    ]
+   },
+   {
+    "id": "card_problem",
+    "topic": "payments",
+    "skill": "cards",
+    "service": "lynkvcard",
+    "right": "payment_view",
+    "needs": [
+     "card_last4"
+    ]
+   },
+   {
+    "id": "plan_charged_twice",
+    "topic": "billing",
+    "skill": "billing",
+    "right": "billing_view",
+    "needs": [
+     "bill"
+    ]
+   },
+   {
+    "id": "plan_change",
+    "topic": "billing",
+    "skill": "billing",
+    "right": "billing_view"
+   },
+   {
+    "id": "bill_wrong",
+    "topic": "billing",
+    "skill": "billing",
+    "right": "billing_view",
+    "needs": [
+     "bill"
+    ]
+   },
+   {
+    "id": "printer",
+    "topic": "technical",
+    "skill": "devices",
+    "needs": [
+     "printer_model",
+     "device_facts"
+    ]
+   },
+   {
+    "id": "scanner",
+    "topic": "technical",
+    "skill": "devices",
+    "needs": [
+     "scanner_model",
+     "device_facts"
+    ]
+   },
+   {
+    "id": "device_other",
+    "topic": "technical",
+    "skill": "devices",
+    "needs": [
+     "device_model",
+     "device_facts"
+    ]
+   },
+   {
+    "id": "sync_stuck",
+    "topic": "technical",
+    "skill": "devices",
+    "needs": [
+     "device_facts"
+    ]
+   },
+   {
+    "id": "app_error",
+    "topic": "technical",
+    "skill": "",
+    "needs": [
+     "screenshot",
+     "device_facts"
+    ]
+   },
+   {
+    "id": "figures_wrong",
+    "topic": "technical",
+    "skill": "",
+    "needs": [
+     "record"
+    ]
+   },
+   {
+    "id": "how_to",
+    "topic": "general",
+    "skill": ""
+   },
+   {
+    "id": "order_missing",
+    "topic": "orders",
+    "skill": "orders",
+    "needs": [
+     "order"
+    ]
+   },
+   {
+    "id": "order_wrong",
+    "topic": "orders",
+    "skill": "orders",
+    "needs": [
+     "order",
+     "photo"
+    ]
+   },
+   {
+    "id": "delivery_late",
+    "topic": "orders",
+    "skill": "orders",
+    "needs": [
+     "order"
+    ]
+   },
+   {
+    "id": "change_details",
+    "topic": "account",
+    "skill": "account"
+   },
+   {
+    "id": "staff_access",
+    "topic": "account",
+    "skill": "account"
+   },
+   {
+    "id": "close_account",
+    "topic": "account",
+    "skill": "account"
+   },
+   {
+    "id": "my_data",
+    "topic": "privacy",
+    "skill": "privacy"
+   },
+   {
+    "id": "delete_data",
+    "topic": "privacy",
+    "skill": "privacy"
+   },
+   {
+    "id": "advert_wrong",
+    "topic": "ads",
+    "skill": "adverts",
+    "needs": [
+     "advert"
+    ]
+   },
+   {
+    "id": "locked_out",
+    "topic": "access",
+    "skill": "access"
+   },
+   {
+    "id": "phone_lost",
+    "topic": "access",
+    "skill": "access"
+   },
+   {
+    "id": "account_taken",
+    "topic": "security",
+    "skill": "security"
+   },
+   {
+    "id": "scam_message",
+    "topic": "fraud",
+    "skill": "scams",
+    "needs": [
+     "screenshot"
+    ]
+   },
+   {
+    "id": "fake_shop",
+    "topic": "fraud",
+    "skill": "scams",
+    "needs": [
+     "address"
+    ]
+   },
+   {
+    "id": "in_danger",
+    "topic": "safety",
+    "skill": "safety"
+   },
+   {
+    "id": "complaint_helper",
+    "topic": "complaint",
+    "skill": "complaints"
+   },
+   {
+    "id": "complaint_service",
+    "topic": "complaint",
+    "skill": "complaints"
+   },
+   {
+    "id": "complaint_decision",
+    "topic": "complaint",
+    "skill": "complaints"
+   }
+  ],
+  "steps": [
+   "same_helper",
+   "country",
+   "region",
+   "any_country",
+   "translation",
+   "lead"
+  ],
+  "stops": [
+   "all",
+   "part",
+   "trouble",
+   "question"
+  ],
+  "passes": 1,
+  "grace_minutes": 1,
+  "shift_end_minutes": 30,
+  "idle": {
+   "remind_days": [
+    3,
+    7
+   ],
+   "solve_days": 10,
+   "never": [
+    "payments",
+    "billing",
+    "complaint",
+    "safety",
+    "access",
+    "security",
+    "fraud"
+   ]
+  },
+  "goals_bp": {
+   "first_team": 9500,
+   "first_person": 8500
+  },
+  "message_me_after_minutes": 2,
+  "review_one_in": 20,
+  "expert_minutes": [
+   30,
+   60,
+   120
+  ],
+  "money": {
+   "states": [
+    "asked",
+    "sent_to_partner",
+    "confirmed",
+    "refused"
+   ],
+   "rule": "The person sees the partner's own state. Nobody, a helper or LynkAssist, says that money is on its way before the partner has confirmed it.",
+   "phrases": {
+    "en": [
+     "on its way",
+     "has been sent",
+     "have refunded",
+     "was refunded",
+     "has been refunded"
+    ],
+    "fr": [
+     "est en route",
+     "a été envoyé",
+     "avons remboursé",
+     "a été remboursé"
+    ],
+    "es": [
+     "está en camino",
+     "ha sido enviado",
+     "hemos reembolsado"
+    ],
+    "pt": [
+     "está a caminho",
+     "foi enviado",
+     "reembolsámos",
+     "reembolsamos"
+    ],
+    "de": [
+     "ist unterwegs",
+     "wurde gesendet",
+     "haben erstattet",
+     "wurde erstattet"
+    ],
+    "sw": [
+     "ziko njiani",
+     "zimetumwa",
+     "zimerudishwa"
+    ]
+   }
+  },
+  "regions": {
+   "rule": "From each country pack's time zone; the zones below are the ones whose name does not say the region.",
+   "ids": [
+    "africa",
+    "europe",
+    "middle_east",
+    "americas",
+    "asia_pacific"
+   ],
+   "areas": {
+    "Africa": "africa",
+    "Europe": "europe",
+    "America": "americas",
+    "Asia": "asia_pacific",
+    "Australia": "asia_pacific",
+    "Pacific": "asia_pacific",
+    "Indian": "africa",
+    "Antarctica": "asia_pacific",
+    "Arctic": "europe",
+    "Atlantic": "europe"
+   },
+   "zones": {
+    "middle_east": [
+     "Asia/Riyadh",
+     "Asia/Dubai",
+     "Asia/Qatar",
+     "Asia/Bahrain",
+     "Asia/Kuwait",
+     "Asia/Muscat",
+     "Asia/Aden",
+     "Asia/Baghdad",
+     "Asia/Amman",
+     "Asia/Beirut",
+     "Asia/Damascus",
+     "Asia/Jerusalem",
+     "Asia/Gaza",
+     "Asia/Hebron",
+     "Asia/Tehran"
+    ],
+    "europe": [
+     "Asia/Nicosia",
+     "Asia/Famagusta"
+    ],
+    "africa": [
+     "Atlantic/Cape_Verde",
+     "Atlantic/St_Helena"
+    ],
+    "americas": [
+     "Atlantic/Bermuda",
+     "Atlantic/Stanley",
+     "Atlantic/South_Georgia"
+    ],
+    "asia_pacific": [
+     "Indian/Maldives",
+     "Indian/Chagos",
+     "Indian/Christmas",
+     "Indian/Cocos",
+     "Indian/Kerguelen"
+    ]
+   }
+  },
+  "word_risk_minutes": 60,
+  "best": {
+   "min_solved": 20,
+   "share_bp": 12000,
+   "rule": "Among people equally free with the skill, the one who solves this skill's tickets alone most often is preferred, only from 20 solved tickets on and only until they had 1.2 times the average of their desk that day. Never shown to the person and never used to judge a helper."
+  },
+  "watch": {
+   "min_solved": 20,
+   "fall_bp": 500,
+   "rule": "When the first-time figure of a country, language or service falls more than 5 in 100 under its goal on a day with 20 solved tickets or more, the lead is told the same day, with the issue behind most of it."
+  },
+  "automations": [
+   "ticket-fill-in",
+   "ticket-similar",
+   "ticket-new-problem",
+   "ticket-silence",
+   "ticket-widen",
+   "ticket-day-end",
+   "ticket-article-draft",
+   "ticket-fix-out"
+  ],
+  "needs": {
+   "list": [
+    "more_time",
+    "simple_words",
+    "voice",
+    "writing_only"
+   ],
+   "slower": 2,
+   "rule": "A person says once what helps them. It is kept only with their yes, seen only by whoever has their ticket, and taken away at any time. More time makes every reminder and closing twice as late."
+  },
+  "with_you": {
+   "max": 5,
+   "never": [
+    "account",
+    "privacy",
+    "safety",
+    "access",
+    "security",
+    "fraud"
+   ],
+   "rule": "A colleague or someone who helps for the person may see a ticket and write in it, only after both said yes, until either ends it. Never on a personal, safety or security ticket. An invitation never says whether a username exists. Only the person themselves allows a look, says it is solved or invites someone."
+  },
+  "procedures": {
+   "printer": [
+    {
+     "id": "check_link",
+     "yes": false
+    },
+    {
+     "id": "connect_again",
+     "yes": true
+    },
+    {
+     "id": "test_page",
+     "yes": true
+    }
+   ],
+   "scanner": [
+    {
+     "id": "check_link",
+     "yes": false
+    },
+    {
+     "id": "connect_again",
+     "yes": true
+    }
+   ],
+   "sync_stuck": [
+    {
+     "id": "check_internet",
+     "yes": false
+    },
+    {
+     "id": "send_again",
+     "yes": true
+    }
+   ]
+  },
+  "practice": {
+   "good": 5,
+   "rule": "A skill is earned: the helper answers sample tickets made from well-solved ones with nothing personal in them, a lead who is not the helper reads each answer, and after this many good ones real tickets come. A sample is never one the helper solved."
+  },
+  "rest": {
+   "minutes": 10,
+   "within": 30,
+   "a_day": 4,
+   "rule": "After a hard ticket or a covered message a helper may rest: nobody new is given to them. A covered message stays in the ticket, hidden until someone at the desk opens it, and the lead is told. The person is still helped."
+  },
+  "refs": "LOCASE-"
  }
 }

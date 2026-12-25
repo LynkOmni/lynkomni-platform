@@ -200,6 +200,12 @@
       "receiver": "authority",
       "reason": "law",
       "section": "12"
+    },
+    {
+      "id": "support_case",
+      "receiver": "support",
+      "reason": "consent",
+      "section": "12"
     }
   ],
   "basic_phone_sign_up": {
@@ -373,6 +379,9 @@
       "account_merge",
       "assist_sensitive_action",
       "card_details",
+      "storefront_delete",
+      "elsewhere_sign_in",
+      "work_apps",
       "exchange_money"
     ]
   },

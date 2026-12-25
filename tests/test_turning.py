@@ -77,8 +77,8 @@ class BothDirections(unittest.TestCase):
     so the fit guard tries every screen both ways. Fixed devices that may be held to one direction (catalog/devices.v1.json lockable)
     and devices that cannot turn (a card, a button phone, a computer window) are not listed."""
     TURNABLE = {"merchant-phone": ('value="phone"', 'value="side"'), "account-site": ('value="phone"', 'value="phone_side"'),
-                "counter-tablet": ('value="sideways"', 'value="upright"'), "rider-phone": ('"turn"',), "motion-driver-phone": ('"turn"',), "guard-patrol-phone": ('"turn"',), "gate-guard": ('"turn"',), "motion-tracker-phone": ('"turn"',), "track-page": ('"turn"',),
-                "queue-page": ('"turn"',), "gate-pass": ('"turn"',), "exchange-phone": ('"turn"',), "survey-page": ('"turn"',), "status-page": ('"turn"',), "help-center": ('"turn"',), "map-app": ('"turn"',), "pay-page": ('"turn"',), "shop-page": ('"turn"',), "stock-scanner": ('"turn"',), "support-page": ('"turn"',), "safety-page": ('"turn"',), "website": ('"turn"',)}
+                "counter-tablet": ('value="sideways"', 'value="upright"'), "rider-phone": ('"turn"',), "motion-driver-phone": ('"turn"',), "trace-rider-phone": ('"turn"',), "motion-drone-pilot": ('"turn"',), "motion-crew-phone": ('"turn"',), "guard-patrol-phone": ('"turn"',), "gate-guard": ('"turn"',), "motion-tracker-phone": ('"turn"',), "track-page": ('"turn"',),
+                "queue-page": ('"turn"',), "gate-pass": ('"turn"',), "exchange-phone": ('"turn"',), "survey-page": ('"turn"',), "status-page": ('"turn"',), "help-center": ('"turn"',), "map-app": ('"turn"',), "pay-page": ('"turn"',), "vote-page": ('"turn"',), "shop-page": ('"turn"',), "health-my": ('"turn"',), "stock-scanner": ('"turn"',), "support-page": ('"turn"',), "safety-page": ('"turn"',), "support-own": ('"turn"',), "website": ('"turn"',)}
 
     def test_every_turnable_emulator_offers_both_directions(self):
         for emu, marks in self.TURNABLE.items():

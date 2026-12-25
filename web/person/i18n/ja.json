@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "コードの下のアドレス",
   "pn_camera_on": "コードを探しています。",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "この端末をお店や会社に接続する",
   "pn_k_join_queue": "列に並ぶ",
   "pn_k_open": "LynkOmni のページを開く",
+  "pn_k_open_ballot": "投票用紙を開く",
   "pn_k_pay": "支払う",
   "pn_needs_net": "続けるにはインターネットに接続してください。コードはここに残ります。",
   "pn_no_camera": "ここではカメラでコードを読み取れません。コードの下のアドレスを入力してください。",

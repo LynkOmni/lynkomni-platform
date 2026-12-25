@@ -28,11 +28,24 @@ import type { AqTotals } from "../../../ts/src/assistquality.js";
 import { newAqView, qualityAct, qualityDeskHtml, qualityInput } from "../../../ts/src/qualityview.js";
 import type { AqLook } from "../../../ts/src/qualityview.js";
 import { CheckDesk } from "../../../ts/src/checkdesk.js";
-import { checkDeskAct, checkDeskHtml, checkDeskInput, newCrView } from "../../../ts/src/checkdeskview.js";
+import { checkDeskAct, checkDeskHtml, checkDeskInput, crReasonWord, crTopicWord, newCrView } from "../../../ts/src/checkdeskview.js";
 import type { CrLook, CrTraining } from "../../../ts/src/checkdeskview.js";
+import { CheckReports, FairnessFile, RegulatorViews, ctReport } from "../../../ts/src/checktrust.js";
+import type { CtCase, CtRow, CtYear } from "../../../ts/src/checktrust.js";
+import { checkTrustAct, checkTrustHtml, checkTrustInput, newCtvView } from "../../../ts/src/checktrustview.js";
+import type { CtvData, CtvLook } from "../../../ts/src/checktrustview.js";
+
+import { LookDesk } from "../../../ts/src/lookreview.js";
+import { lookReviewAct, lookReviewHtml, lookReviewInput, newLrvView } from "../../../ts/src/lookreviewview.js";
+import type { LrvLook, LrvSeen } from "../../../ts/src/lookreviewview.js";
+import { LegalNames, LegalRequests } from "../../../ts/src/legaldesk.js";
+import { legalDeskAct, legalDeskHtml, legalDeskInput, newLdvView } from "../../../ts/src/legaldeskview.js";
+import type { LdvData, LdvLook } from "../../../ts/src/legaldeskview.js";
+import { tokens } from "../../../ts/src/tokens.js";
+import { SignInDesk, newSiView, signInDeskAct, signInDeskHtml, signInDeskInput, siSample } from "../../../ts/src/signindesk.js";
 
 declare const DATA: Build;
-const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board"] as const;
+const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board", "apps_waiting", "app_open", "app_reported", "app_stopped", "fairness", "regulator_view", "report_draft", "report_public", "picture_reported", "name_reported", "another_look", "looks_waiting", "legal_new", "legal_second", "legal_answer", "legal_name"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "ideas_to_check" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -53,8 +66,12 @@ const STAFF = new StaffLock([
   { person: "sami", name: "Sami", role: "check_reviewer", pin: "9035" },
   { person: "lin", name: "Lin", role: "check_reviewer", pin: "7418" },
   { person: "eva", name: "Eva", role: "check_reviewer", pin: "5812" },
+  { person: "lea", name: "Lea", role: "legal_reviewer", pin: "6350" },
+  { person: "femi", name: "Femi", role: "fairness_reviewer", pin: "7206" },
+  { person: "max", name: "Max", role: "signin_staff", pin: "3479" },
+  { person: "ivy", name: "Ivy", role: "signin_lead", pin: "8150" },
 ]);
-const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "control-center", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); }, onLock: () => TRAIL?.clear("staff_lock") });
+const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "control-center", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); }, onLock: () => { LGV.shown = ""; TRAIL?.clear("staff_lock"); } });
 const DM = new DeviceMode(DEVICES, "computer", "non_touch");
 const NOW = Math.floor(Date.now() / 3_600_000) * 3_600_000, HOUR = 3_600_000, DAYMS = 24 * HOUR;
 const team = (): LiveIdeas => { const L = new LiveIdeas(); L.staff.set("noor", "feedback_lead"); L.staff.set("ben", "feedback_staff"); L.staff.set("ola", "owner"); return L; };
@@ -108,10 +125,59 @@ function checks(k: Stage): CheckDesk {
   d.open("c4", "issuer", "lynkacademy", { new_issuer: 1 }, AT - 100); d.open("c5", "not_me", "lynkhr", { not_started: 1 }, AT - (k === "checks_board" ? 1_500 : 30));
   if (k === "check_open") d.next("sami", AT); return d;
 }
+/** LynkCheck's fairness file, regulators' views and yearly report (samples; services/check_trust.py in real use). */
+const TRUST_STAGE: Partial<Record<Stage, string>> = { fairness: "femi", regulator_view: "lea", report_draft: "ada", report_public: "ada" };
+let TR: CtvData = { file: new FairnessFile("", []), views: new RegulatorViews(), reports: new CheckReports(), cases: [] }, TRV = newCtvView();
+const trlook = (): CtvLook => ({ t, esc, lang: C.locale(), country: look().country, countries: DATA.packOrder, language: plook().language, service: clook().service, group: () => "people", topic: (x) => t(crTopicWord(x)), reason: (x) => t(crReasonWord(x)) });
+function trust(k: Stage): CtvData {
+  const row = (by: CtRow["by"], group: string, all: number, passed: number, not_passed: number, look: number, asked: number, changed: number): CtRow => ({ kind: "account.identity", by, group, all, passed, not_passed, look, left: all - passed - not_passed - look, asked, changed });
+  const d: CtvData = { file: new FairnessFile("2026-Q4", [row("way", "phone", 9_200, 8_300, 420, 180, 60, 9), row("way", "basic", 1_100, 610, 230, 40, 30, 5), row("way", "desk", 74, 66, 4, 1, 2, 0), row("language", "en", 4_900, 4_440, 200, 100, 40, 5), row("language", "sw", 3_300, 2_890, 180, 70, 30, 6), row("language", "rw", 2_174, 1_646, 274, 51, 22, 9)]), views: new RegulatorViews(), reports: new CheckReports(), cases: [] };
+  const one = (id: string, topic: string, service: string, ago: number, outcome: string, reason: string): CtCase => ({ id, topic, service, country: "RW", at: AT - ago * 1440 - 900, closed: AT - ago * 1440, outcome, changed: false, looks: [{ reason }] });
+  d.cases = [one("C-1048", "result", "lynkhr", 40, "fine", "match"), one("C-1077", "fake", "lynkfiles", 21, "not_fine", "copied"), one("C-1102", "connected", "lynkid", 6, "fine", "shared")];
+  d.views.ask("legal_reviewer", "ola", "view-1", t("ctv_body_hint"), "LODOC-4820-5137-3967", "RW", ["result", "fake", "connected"], Math.floor(AT / 1440) - 365, Math.floor(AT / 1440), 7);
+  if (k !== "regulator_view") d.views.approve("legal_reviewer", "lea", "view-1", AT - 1440);
+  const x: CtYear = { checks: { people: { passed: 41_200, not_passed: 2_310, look: 640 }, businesses: { passed: 5_120, not_passed: 402, look: 88 }, documents: { passed: 18_900, not_passed: 1_204, look: 3 } }, wrong: { asked: 212, changed: 31, in_time: 205 }, stolen: 9, authority: { RW: { received: 7, answered: 5, refused: 2 }, KE: { received: 3, answered: 1, refused: 2 } }, fairness: { looked: 6, mended: 4 } };
+  // the first report comes in January 2027: until then the page shows a sample of it
+  if (k === "report_public") d.reports.public.push({ report: ctReport(2026, x), edition: 1, reason: "", day: Math.floor(AT / 1440) }); else d.reports.drafts[2026] = { report: ctReport(2026, x), edition: 1, reason: "", yes: [] };
+  return d;
+}
+/** Names and pictures people reported (samples; services/look_review.py in real use). The picture is drawn here from the design tokens. */
+const LOOK_STAGE: Partial<Record<Stage, string>> = { picture_reported: "sami", name_reported: "sami", another_look: "eva", looks_waiting: "ada" };
+let LK = new LookDesk({}), LKV = newLrvView();
+function samplePicture(): string {
+  const c = document.createElement("canvas"); c.width = c.height = 480; const g = c.getContext("2d"); if (!g) return "";
+  const k = tokens.light; g.fillStyle = k["accent-booking"]; g.fillRect(0, 0, 480, 480); g.fillStyle = k["accent-exchange"]; g.beginPath(); g.arc(240, 210, 130, 0, Math.PI * 2); g.fill();
+  g.fillStyle = k["bg-surface"]; g.fillRect(60, 372, 360, 60); g.fillStyle = k["text-primary"]; g.font = "700 40px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("-50%", 240, 404); return c.toDataURL("image/png");
+}
+const seen = (id: string): LrvSeen => (id.startsWith("name:") ? { name: "Kivu Bank", username: "kivu.bank.help", earlier: ["Eric K", "Kivu Bank Team"] } : { of: "product_photo", src: samplePicture(), found: ["text"] });
+const lklook = (): LrvLook => ({ t, esc, lang: C.locale(), when: clook().when, seen });
+function looks(k: Stage): LookDesk {
+  const d = new LookDesk({ ada: "check_lead", sami: "check_reviewer", lin: "check_reviewer", eva: "check_reviewer", ola: "owner" });
+  if (k !== "name_reported") d.tell("P-3301", "picture", "asked", AT - 700, "", "m1"), d.tell("P-3301", "picture", "copies", AT - 600, "z", "m1");
+  d.tell("name:p7", "name", "copies", AT - 300, "a", "p7"); d.tell("name:p7", "name", "copies", AT - 200, "b", "p7"); d.tell("P-3318", "picture", "not_theirs", AT - 100, "c", "m2");
+  if (k === "another_look") { d.next("sami", AT - 60); d.decide("sami", "P-3301", "not_fine", "rules", "ok", AT - 50); d.again("P-3301", "m1", AT - 3_000); }
+  if (k === "another_look") for (const id of ["name:p7", "P-3318"]) d.drop(id);
+  const who = LOOK_STAGE[k]; if (who && who !== "ada") d.next(who, AT); return d;
+}
+/** Legal requests and names seen with a yes (samples; services/legal_desk.py in real use). */
+const LEGAL_STAGE: Partial<Record<Stage, string>> = { legal_new: "lea", legal_second: "ola", legal_answer: "lea", legal_name: "lea" };
+let LG: LdvData = { requests: new LegalRequests(), names: new LegalNames() }, LGV = newLdvView();
+const lglook = (): LdvLook => ({ t, esc, lang: C.locale(), country: look().country, countries: DATA.packOrder, when: clook().when, name: () => "Grace Uwase", answer: () => ({ username: "grace.k", opened: look().day(NOW - 400 * DAYMS), country: look().country("RW"), display_names: "Grace", contact: "grace@example.com", legal_name: "Grace Uwase" }) });
+function legal(k: Stage): LdvData {
+  const d: LdvData = { requests: new LegalRequests(), names: new LegalNames() }, r = d.requests, L1 = "legal_reviewer", who = "LOID-4821-9035-7715", court = t("ldv_body_hint");
+  if (k === "legal_name") { d.names.ask(L1, "lea", "name-1", "LOCASE-1001", who, "papers_differ", AT - 300); d.names.says("name-1", who, true, AT - 200); d.names.ask(L1, "lea", "name-2", "LOCASE-1002", "LOID-1100-2200-3302", "payout_name", AT - 60); return d; }
+  r.open(L1, "lea", "legal-1", court, "RW", "LODOC-4820-5137-3967", "court_order", who, ["username", "opened", "legal_name", "activity"], AT - 1_500);
+  if (k !== "legal_new") { r.confirm(L1, "legal-1", "official_number"); r.propose(L1, "lea", "legal-1", ["username", "opened", "legal_name"], "", t("ldv_words_hint"), 30); }
+  if (k === "legal_answer") r.approve("owner", "ola", "legal-1", AT - 60); else r.open(L1, "lea", "legal-2", court, "KE", "LODOC-4820-5137-3967", "life_in_danger", who, ["contact"], AT - 40), r.confirm(L1, "legal-2", "in_person");
+  return d;
+}
+/** The review desk for Continue with LynkOmni (samples; identity/elsewhere_more.py desk and reported in real use). */
+let SI = new SignInDesk([]), SIV = newSiView(); const SIGNIN_STAGE: Partial<Record<Stage, string>> = { apps_waiting: "max", app_open: "max", app_reported: "max", app_stopped: "max" };
 const ASSIST_STAGE: Partial<Record<Stage, true>> = { answers_to_read: true, answer_could_harm: true, scores_got_worse: true, switched_off: true };
 /** Sample ideas and ratings up to a stage, made by the engine's own steps. */
 function stage(k: Stage): void {
-  S.stage = k; D = team(); Object.assign(V, newCcView(V.me)); CASES = null; DATA2 = totals(k); PART = k === "names" ? "names" : k === "searches" ? "finds" : k === "all_is_fine" || k === "something_fell" ? "health" : k in ASSIST_STAGE ? "assist" : k in CHECK_STAGE ? "checks" : "feedback"; AQ = quality(k); CD = checks(k); CDV = newCrView(); AQV = newAqView(DATA.packOrder); if (k === "nothing_yet") { DATA2 = { names: [], finds: [], rows: [], min: 5 }; return; }
+  S.stage = k; D = team(); Object.assign(V, newCcView(V.me)); CASES = null; DATA2 = totals(k); SI = new SignInDesk(siSample(t("si_x_why"), t("si_x_stop"))); SIV = newSiView(); SIV.open = k === "app_open" ? "wait/night-bus" : k === "app_reported" ? "rep/prize-club" : k === "app_stopped" ? "off/fast-gifts" : "";
+  PART = k in SIGNIN_STAGE ? "apps" : k === "names" ? "names" : k === "searches" ? "finds" : k === "all_is_fine" || k === "something_fell" ? "health" : k in ASSIST_STAGE ? "assist" : k in CHECK_STAGE ? "checks" : k in LEGAL_STAGE ? "legal" : k in LOOK_STAGE ? "looks" : k in TRUST_STAGE ? "trust" : "feedback"; AQ = quality(k); CD = checks(k); CDV = newCrView(); LG = legal(k); LGV = newLdvView(); LK = looks(k); LKV = newLrvView(); TR = trust(k); TRV = newCtvView(); AQV = newAqView(DATA.packOrder); if (k === "nothing_yet") { DATA2 = { names: [], finds: [], rows: [], min: 5 }; return; }
   CASES = { n: 38, average100: 442 };
   const idea = (key: string, service: string, kind: IdKind, country: string, daysAgo: number, votes: number, path: IdStatus[] = [], check = false): string => {
     const at = NOW - daysAgo * DAYMS, r = D.suggest(`p-${key}`, { kind, service, title: t(key), text: "", lang: S.lang, country, public: true }, at), id = r.ok && "id" in r.value ? r.value.id : "";
@@ -140,6 +206,10 @@ function act(a: string): void {
   const p = cpAct(role(), a); if (p) { PART = p; V.msg = null; draw(); return; }
   if (PART === "assist" && !GATE.limited && qualityAct(AQ, AQV, qlook(), GATE.me()?.person ?? "", role(), S.online, NOW, a, (answer, reason) => { TOLD.push({ answer, reason }); LOG.emit("assist.answer_read", { answer, verdict: reason }, "server"); })) { if (/^aq:o/.test(a) && AQV.msg?.level === "success") LOG.emit("assist.switched", { on: a.startsWith("aq:on") }, "server"); draw(); return; }
   if (PART === "checks" && !GATE.limited && checkDeskAct(CD, CDV, t, GATE.me()?.person ?? "", S.online, AT, LESSONS, a)) { if (a === "crv:decide" && CDV.msg?.level === "success") LOG.emit("check.desk_decided", {}, "server"); draw(); return; }
+  if (PART === "legal" && !GATE.limited && legalDeskAct(LG, LGV, t, { person: GATE.me()?.person ?? "", role: role() }, S.online, AT, a, (type, payload) => LOG.emit(type, payload, "server"))) { draw(); return; }
+  if (PART === "looks" && !GATE.limited && lookReviewAct(LK, LKV, t, GATE.me()?.person ?? "", S.online, AT, a, (type, payload) => LOG.emit(type, payload, "server"))) { draw(); return; }
+  if (PART === "trust" && !GATE.limited && checkTrustAct(TR, TRV, t, { person: GATE.me()?.person ?? "", role: role() }, S.online, AT, a, (type, payload) => LOG.emit(type, payload, "server"))) { draw(); return; }
+  if (PART === "apps" && !GATE.limited && signInDeskAct(SI, SIV, t, GATE.me()?.person ?? "", S.online, a, (type, app) => LOG.emit(type, { app_id: app }, "server"))) { draw(); return; }
   const n = D.events.length;
   if (!ccDeskAct(D, V, t, S.online, NOW, a)) return;
   for (const e of D.events.slice(n)) LOG.emit(e.type, { idea: e.ref, ...(e.to ? { to: e.to } : {}) }, "server");
@@ -151,7 +221,7 @@ function screen(): string {
   const wrap = (body: string): string => `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list" class="cc-desk">${body}</div></main>`;
   if (GATE.limited) return wrap(ccDeskHtml(QUIET, look(), newCcView("ben"), NOW, null));
   signedIn(); { const mine = cpParts(role()); if (!mine.includes(PART)) PART = mine[0] ?? "feedback"; }
-  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role()) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
+  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "apps" ? signInDeskHtml(SI, { t, esc, lang: C.locale(), person: qlook().person }, SIV, GATE.me()?.person ?? "") : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "legal" ? legalDeskHtml(lglook(), LG, LGV, GATE.me()?.person ?? "", role(), AT) : PART === "looks" ? lookReviewHtml(LK, lklook(), LKV, GATE.me()?.person ?? "", role(), AT) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role()) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
 }
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
@@ -168,7 +238,7 @@ function panel(): void {
   stateButtons($("#stateButtons"), STAGES, (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }
     // a part that belongs to one role asks for that person's PIN; any other page asks for Noor's again
-    const whose = (x: string): string => (x === "all_is_fine" || x === "something_fell" ? "ola" : x in ASSIST_STAGE ? "mina" : CHECK_STAGE[x as Stage] ?? "noor"), swap = k !== "signed_in" && whose(k) !== (GATE.me()?.person ?? GATE.who) && (whose(k) !== "noor" || whose(S.stage) !== "noor"); if (swap) GATE.lockNow();
+    const whose = (x: string): string => (x === "all_is_fine" || x === "something_fell" ? "ola" : x in ASSIST_STAGE ? "mina" : CHECK_STAGE[x as Stage] ?? SIGNIN_STAGE[x as Stage] ?? TRUST_STAGE[x as Stage] ?? LOOK_STAGE[x as Stage] ?? LEGAL_STAGE[x as Stage] ?? "noor"), swap = k !== "signed_in" && whose(k) !== (GATE.me()?.person ?? GATE.who) && (whose(k) !== "noor" || whose(S.stage) !== "noor"); if (swap) GATE.lockNow();
     if (k !== "signed_in") stage(k as Stage);
     if (swap) { GATE.open = false; GATE.who = whose(k); }
     GATE.goAfterPin(() => draw()); draw();                                            // the PIN is never skipped
@@ -194,9 +264,9 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; stage("ideas_to_check"); panel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k && i.tagName === "INPUT" && !qualityInput(AQV, k, i.value) && !checkDeskInput(CDV, k, i.value, i.checked)) ccDeskInput(D, V, NOW, k, i.value); });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k && i.tagName === "INPUT" && !signInDeskInput(SIV, k, i.value) && !qualityInput(AQV, k, i.value) && !lookReviewInput(LKV, k, i.value) && !legalDeskInput(LGV, k, i.value, i.checked) && !checkDeskInput(CDV, k, i.value, i.checked) && !checkTrustInput(TRV, k, i.value)) ccDeskInput(D, V, NOW, k, i.value); });
   document.addEventListener("keydown", (e) => { GATE.key(e); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k && i.tagName === "SELECT" && (qualityInput(AQV, k, i.value) || checkDeskInput(CDV, k, i.value) || ccDeskInput(D, V, NOW, k, i.value)) === "chosen") draw(); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k && i.tagName === "SELECT" && !checkTrustInput(TRV, k, i.value) && !legalDeskInput(LGV, k, i.value) && (lookReviewInput(LKV, k, i.value) || qualityInput(AQV, k, i.value) || checkDeskInput(CDV, k, i.value) || ccDeskInput(D, V, NOW, k, i.value)) === "chosen") draw(); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } const lang = S.lang; if (panelChange(el as unknown as HTMLSelectElement, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); draw(); });
   window.setInterval(() => { if (GATE.tick()) draw(); }, 1000);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 1180);

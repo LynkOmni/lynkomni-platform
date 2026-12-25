@@ -282,7 +282,7 @@
   "su_grid_last": "Una tabla conserva al menos una fila.",
   "su_grid_paste": "Pegar filas de una hoja de cálculo",
   "su_grid_paste_hint": "DOCK-1, Base de conexión, unidad, 120.00, 5, 1",
-  "su_grid_paste_how": "Copia las filas en tu hoja de cálculo y pégalas aquí, una fila por línea, en el orden de las columnas.",
+  "su_grid_paste_how": "Copie las filas en su hoja de cálculo y péguelas aquí, una fila por línea, en el orden de las columnas.",
   "su_grid_remove": "Quitar la fila {n}",
   "su_grid_remove_short": "Quitar",
   "su_grid_row": "Fila {n}",

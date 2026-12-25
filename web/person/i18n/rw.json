@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Aderesi iri munsi ya kode",
   "pn_camera_on": "Turimo gushaka kode.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Huza iki gikoresho n'ubucuruzi",
   "pn_k_join_queue": "Injira ku murongo",
   "pn_k_open": "Fungura urupapuro rwa LynkOmni",
+  "pn_k_open_ballot": "Fungura urupapuro rw’itora",
   "pn_k_pay": "Ishyura",
   "pn_needs_net": "Huza interineti kugira ngo ukomeze. Kode iguma hano.",
   "pn_no_camera": "Kamera ntishobora gusoma kode hano. Andika aderesi yanditse munsi ya kode.",

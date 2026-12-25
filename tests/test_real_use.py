@@ -23,7 +23,13 @@ WORKING = {"lynkexchange": ("ts/src/xclive.ts", "ts/src/xcdesk.ts", "XD_PAGES", 
            "lynkgrow": ("ts/src/growlive.ts", "ts/src/growview.ts", "GR_PAGES", "LiveGrow"),
            "lynksurvey": ("ts/src/feedlive.ts", "ts/src/feedview.ts", "FB_PAGES", "LiveFeedback"),
            "lynkassist": ("ts/src/agentlive.ts", "ts/src/agentview.ts", "AG_PAGES", "LiveAgents"),
-           "lynkstat": ("ts/src/boardlive.ts", "ts/src/boardview.ts", "BD_PAGES", "LiveBoard")}
+           "lynkstat": ("ts/src/boardlive.ts", "ts/src/boardview.ts", "BD_PAGES", "LiveBoard"),
+           "lynkacademy": ("ts/src/academylive.ts", "ts/src/academyview.ts", "AC_PAGES", "LiveAcademy"),
+           "lynkguard": ("ts/src/guardcare.ts", "ts/src/guardview.ts", "GD_PAGES", "LiveGuardCare"),
+           "lynktrace": ("ts/src/tracewide.ts", "ts/src/traceview.ts", "TC_PAGES", "LiveTraceWide"),
+           "lynkmotion_land": ("ts/src/coachlive.ts", "ts/src/coachview.ts", "DV_PAGES", "LiveCoach"),
+           "lynkmotion_sea": ("ts/src/sealive.ts", "ts/src/seaairview.ts", "SEA_PAGES", "LiveSea"),
+           "lynkmotion_air": ("ts/src/airlive.ts", "ts/src/seaairview.ts", "AIR_PAGES", "LiveAir")}
 
 
 def read(rel):

@@ -6,9 +6,9 @@
  "native": "Español",
  "source_sha256": "c895432f01b12b965aa8cfc9117ec5dd98dd5bb7d64d0f37ca47e8cd5971710a",
  "texts": {
-  "mdp_all_ok": "Nada que informar. Puedes conducir.",
+  "mdp_all_ok": "Nada que informar. Puede conducir.",
   "mdp_arrive": "He llegado",
-  "mdp_blocked": "No puedes salir: el vehículo está marcado como inseguro.",
+  "mdp_blocked": "No puede salir: el vehículo está marcado como inseguro.",
   "mdp_check": "Comprobación antes del viaje",
   "mdp_checked": "Comprobado hoy",
   "mdp_code": "Código del cliente",
@@ -26,7 +26,7 @@
   "mdp_jobs": "Trabajos",
   "mdp_km": "{n} km en el cuentakilómetros",
   "mdp_minor": "Fallo pequeño",
-  "mdp_minor_note": "Los fallos pequeños están en la lista de reparaciones. Puedes conducir.",
+  "mdp_minor_note": "Los fallos pequeños están en la lista de reparaciones. Puede conducir.",
   "mdp_no_jobs": "No hay trabajos ahora.",
   "mdp_photo": "Foto del paquete",
   "mdp_r_address_problem": "Problema con la dirección",
@@ -36,7 +36,7 @@
   "mdp_r_unit_problem": "Problema con el vehículo",
   "mdp_r_unsafe_place": "Lugar inseguro",
   "mdp_s_arrived": "Llegado",
-  "mdp_s_offered": "Ofrecido a ti",
+  "mdp_s_offered": "Ofrecido a usted",
   "mdp_s_on_the_way": "En camino",
   "mdp_save_check": "Guardar la comprobación",
   "mdp_service_due": "Toca la revisión",
@@ -44,8 +44,8 @@
   "mdp_service_soon": "La revisión toca pronto",
   "mdp_today": "Hoy",
   "mdp_unsafe": "Inseguro",
-  "mdp_unsafe_note": "No conduzcas este vehículo. Se queda parado hasta que se repare y un responsable lo autorice.",
-  "mdp_vehicle": "Tu vehículo",
+  "mdp_unsafe_note": "No conduzca este vehículo. Se queda parado hasta que se repare y un responsable lo autorice.",
+  "mdp_vehicle": "Su vehículo",
   "title": "Teléfono del conductor de LynkMotion"
  }
 }

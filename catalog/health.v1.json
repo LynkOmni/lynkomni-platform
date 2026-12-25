@@ -167,6 +167,30 @@
    "nurse",
    "doctor",
    "clinical_lead"
+  ],
+  "question": [
+   "pharmacist"
+  ],
+  "answer": [
+   "doctor",
+   "clinical_lead"
+  ],
+  "sample": [
+   "nurse",
+   "doctor",
+   "clinical_lead",
+   "community",
+   "laboratory"
+  ],
+  "ward": [
+   "nurse",
+   "doctor",
+   "clinical_lead"
+  ],
+  "clean": [
+   "nurse",
+   "clinical_lead",
+   "reception"
   ]
  },
  "always_together": [
@@ -206,7 +230,8 @@
   "first_call_minutes": 0,
   "again_minutes": 5,
   "move_up_after_calls": 2,
-  "note": "the place may set shorter waits, never longer"
+  "quiet_minutes": 10,
+  "note": "the place may set shorter waits, never longer; quiet_minutes: how long someone who is on the way may say nothing before they are called again, and twice as long before everybody is (LIVE ALERTS, a sample until the clinical safety officer sets it)"
  },
  "counts": {
   "smallest_group": 5
@@ -918,5 +943,102 @@
   "needs": "the person's yes before it starts; stops at once when they say stop",
   "kept": "the recording and its words are deleted when the note is signed, refused or after the hours below; the signed note keeps only which line each fact came from",
   "hours": 24
+ },
+ "pharmacy": {
+  "note": "Everything the pharmacy decides about a medicine (section 121.12). The person who asks, holds, counts or throws away never settles it alone where two people are needed. LynkOmni never sells a medicine and never says one is safe: it shows what the licensed list says and a pharmacist decides.",
+  "states": [
+   "to_do",
+   "asked",
+   "stopped",
+   "part",
+   "ready",
+   "on_the_way",
+   "handed"
+  ],
+  "soon_days": 60,
+  "hold_whys": [
+   "looks_wrong",
+   "damaged",
+   "too_warm",
+   "notice"
+  ],
+  "count_whys": [
+   "broken",
+   "lost",
+   "typed_wrong",
+   "not_known"
+  ],
+  "two_people_for": [
+   "dispense",
+   "count",
+   "write_off"
+  ],
+  "message_never_says": [
+   "item",
+   "qty",
+   "how",
+   "reason"
+  ],
+  "door_needs_a_yes": true
+ },
+ "laboratory": {
+  "note": "Everything the laboratory decides about a sample and a result (section 121.12). Usual ranges, possible ranges, danger limits, control ranges and times are the laboratory lead's own, handed in; none is written here. LynkOmni never says what a result means.",
+  "states": [
+   "to_take",
+   "taken",
+   "here",
+   "to_check",
+   "away",
+   "released"
+  ],
+  "refuse_whys": [
+   "no_label",
+   "too_little",
+   "broken",
+   "too_old"
+  ],
+  "from": [
+   "hand",
+   "machine",
+   "away"
+  ],
+  "control_before_a_result": true,
+  "never_guess_a_sample": true,
+  "correction_needs_a_reason": true,
+  "parcel_never_says": [
+   "patient",
+   "test",
+   "reason"
+  ]
+ },
+ "ward": {
+  "note": "Everything the ward decides (section 121.12). How early and late a dose may be, and how often signs are taken, are the clinical lead's and the doctor's own, never written here.",
+  "bed_states": [
+   "free",
+   "taken",
+   "to_clean",
+   "closed"
+  ],
+  "flags": [
+   "no_food",
+   "isolate",
+   "may_fall"
+  ],
+  "missed_whys": [
+   "refused",
+   "asleep",
+   "not_here",
+   "no_stock"
+  ],
+  "leave_steps": [
+   "medicines",
+   "papers",
+   "follow_up",
+   "bill"
+  ],
+  "wristband_before_a_dose": true,
+  "fluid_most_ml": 5000,
+  "shift_ends_when_taken_over": true,
+  "doctor_before_leaving": true
  }
 }

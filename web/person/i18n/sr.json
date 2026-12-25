@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Адреса испод кода",
   "pn_camera_on": "Тражи се код.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Повежи овај уређај са фирмом",
   "pn_k_join_queue": "Стани у ред",
   "pn_k_open": "Отвори LynkOmni страницу",
+  "pn_k_open_ballot": "Отвори гласачки листић",
   "pn_k_pay": "Плати",
   "pn_needs_net": "Повежите се на интернет да бисте наставили. Код остаје овде.",
   "pn_no_camera": "Камера овде не може да чита кодове. Унесите адресу написану испод кода.",

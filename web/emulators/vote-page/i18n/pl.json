@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pl",
+ "native": "Polski",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Strona głosowania",
+  "vp_chair": "Wybierz nowe przewodnictwo",
+  "vp_con": "Najlepsze stoisko targowe",
+  "vp_motion": "Otwarcie w niedziele",
+  "vp_no": "Nie",
+  "vp_order": "Który projekt najpierw?",
+  "vp_pet": "Bezpieczne przejście przy szkole",
+  "vp_pet_text": "Dzieci codziennie rano przechodzą przez ruchliwą ulicę.",
+  "vp_r_against": "Pracownicy potrzebują dnia odpoczynku.",
+  "vp_r_for": "Rodziny mają wtedy wolne.",
+  "vp_s1": "Więcej zajęć wieczornych",
+  "vp_s2": "Niższe składki roczne",
+  "vp_s3": "Nowy plac zabaw",
+  "vp_yes": "Tak"
+ }
+}

@@ -9,6 +9,7 @@ import time
 
 from contract.tools.validate_contract import uuid7
 from core import project as P
+from core import calendar_file as CF
 from core.regions import country
 from services.improvements import Table
 
@@ -77,6 +78,23 @@ class Projects:
             ev["owner"] = owner
         s._emit(m, "TaskCreated", ev)
         return tid
+
+    def from_calendar(s, m, pid, by, text):
+        """The entries of another tool's calendar file as tasks of this project: each one once, however often the file is brought in. What is already here is
+        never changed by a file. Returns how many were added, were here already (or finished) and could not be used."""
+        s._project(m, pid); items, left = CF.read(text); new = 0
+        s.p.c.store.db.execute("create table if not exists pj_brought(project text, uid text, task text, primary key(project, uid))"); db = s.p.c.store.db
+        for x in items:
+            if x["state"] in P.PJ["finished"] or db.execute("select 1 from pj_brought where project=? and uid=?", (pid, x["uid"])).fetchone(): continue          # finished elsewhere is not work here
+            tid = s.add_task(m, pid, by, x["title"], due=x["day"])
+            if x["state"] != "todo": s.move(m, tid, x["state"], by)
+            db.execute("insert into pj_brought values(?,?,?)", (pid, x["uid"], tid)); new += 1
+        db.commit(); return {"added": new, "already": len(items) - new, "unused": left}
+
+    def calendar(s, m, pid=None, now=None):
+        """This organisation's dated tasks as a calendar file for any other tool."""
+        l = [{"ref": k, "title": t["title"], "day": t["due"], "state": t["state"]} for k, t in s.tasks.items() if t["merchant"] == m and pid in (None, t["project"]) and t["due"] is not None]
+        return CF.write(sorted(l, key=lambda x: (x["day"], x["ref"])), time.time() if now is None else now)
 
     def _as_task(s, tid, t):
         return {"id": tid, "state": t["state"], "waits_on": list(t["waits_on"]), "days": t["days"], "due": t["due"], "owner": t["owner"]}

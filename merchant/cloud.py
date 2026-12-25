@@ -53,6 +53,9 @@ class Cloud:
         s.c.store.append(merchant, "server" if by == "cloud" else by, type_, payload, id_=eid, ts=_ts(_now(now)))
         if s.flow: s.flow.on_event(merchant, {"id": eid, "type": type_, "payload": payload}, now=now)
         return eid
+    def write(s, merchant, type_, payload, now=None):
+        """A contract event, or a signal when the name is a Business app signal: each checked against its own register."""
+        return (s.signal if type_ in SIGNALS else s.event)(merchant, type_, payload, now=now)
     def fact(s, merchant, type_, payload, now=None):
         """A contract event the cloud itself writes (contract/event-payloads), kept for projections and fed to LynkFlow."""
         if type_ in SIGNALS: raise ValueError(f"{type_} is a Business app signal, not a contract fact")
