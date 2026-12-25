@@ -4,6 +4,7 @@
 
 | New |
 |---|
+| devices |
 | analytics:exports.read:every |
 | analytics:exports.read:format |
 | analytics:exports.read:id |
@@ -37,6 +38,16 @@
 | developer:apps.read:name |
 | developer:apps.read:on |
 | developer:apps.read:permissions |
+| devices:connections.read:device |
+| devices:connections.read:id |
+| devices:connections.read:screen |
+| devices:connections.read:state |
+| devices:connections.write:device |
+| devices:connections.write:screen |
+| devices:devices.read:id |
+| devices:devices.read:kind |
+| devices:devices.read:online |
+| devices:devices.read:waiting_records |
 | documents:documents.read:document |
 | documents:documents.read:due_day |
 | documents:documents.read:id |
@@ -239,6 +250,9 @@
 | OutsideOrderMoved |
 | OutsideOrderPlaced |
 | OwnRecordChanged |
+| devices:connections.read |
+| devices:connections.write |
+| devices:devices.read |
 | ops:apps.read |
 | ops:records.read |
 | ops:records.write |

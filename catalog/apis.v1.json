@@ -539,6 +539,20 @@
    "own_account": true
   },
   {
+   "id": "devices",
+   "family": "platform",
+   "name": "Devices API",
+   "can": "A business's own devices and the LynkOmni screens on each: see them, connect a screen and disconnect it, for the company's device management; never who uses a device",
+   "usage": "free",
+   "build_section": 11,
+   "scopes": [
+    "devices.read",
+    "connections.read",
+    "connections.write"
+   ],
+   "own_account": true
+  },
+  {
    "id": "identity",
    "family": "platform",
    "name": "Identity check API",

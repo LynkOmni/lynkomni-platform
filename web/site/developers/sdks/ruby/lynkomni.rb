@@ -51,6 +51,7 @@ module LynkOmni
     "ops" => { "apps" => "lg", "records" => "lgmc" }.freeze,
     "storefront" => { "listings" => "lgmc", "orders" => "lg", "reviews" => "lg", "returns" => "lg", "problems" => "lg" }.freeze,
     "translation" => { "texts" => "m" }.freeze,
+    "devices" => { "devices" => "lg", "connections" => "lgmc" }.freeze,
     "identity" => { "identity" => "lgmc" }.freeze,
     "usernames" => { "shops" => "lg" }.freeze,
     "documents" => { "files" => "lgm", "documents" => "lgmc", "signatures" => "mc" }.freeze,

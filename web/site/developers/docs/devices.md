@@ -12,7 +12,7 @@ Describe a device you make or sell, test it here, then send it to be checked. Af
 | label_printer | zpl, epl, pdf | usb, bluetooth, network |
 | number_board | led_sign_protocols, browser | usb, network, serial |
 | pager_base | serial, lynkdriver_profile | usb, network, serial |
-| receipt_printer | esc_pos, system_print | usb, bluetooth, network, serial |
+| receipt_printer | esc_pos | usb, bluetooth, network, serial |
 | scale | scale_output | usb, serial, bluetooth |
 | speaker | audio, sip | usb, bluetooth, audio_jack, network |
 

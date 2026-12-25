@@ -191,12 +191,36 @@ class EmulatorPanel:
         for d in devices:
             s._need(merchant, by, s._dev(d)["branch"]); out.append(s._connect(merchant, d, emulator, by, practice=practice, now=now))
         return out
+    # ---- a company's own device management, through the Devices API (section 11, 70.16): the owner's yes to the app stands for the role; it
+    # never buys a slot, never says who uses a device, and a device of another business is simply not there
+    def app_devices(s, merchant):
+        out = []
+        for d, kind in s.db.execute("select device_id, lynk_name from em_devices where merchant=? and removed=0 and lost=0 order by rowid", (merchant,)).fetchall():
+            h = s._health_of(d); out.append({"id": d, "kind": kind, "online": bool(h["online"]), "waiting_records": h["unsent"] or 0})
+        return out
+    def app_connections(s, merchant):
+        return [{"id": f"{d}.{em}", "device": d, "screen": em, "state": "disconnect_sent" if pending else "connected" if on else "disconnected"}
+                for d, em, on, pending in s.db.execute("select device_id, emulator, connected, pending from em_conn where merchant=? and practice=0 order by rowid", (merchant,)).fetchall()]
+    def app_connect(s, merchant, device, emulator, now=None):
+        if not any(x["id"] == device for x in s.app_devices(merchant)): raise KeyError("there is no such record")
+        got = s._connect(merchant, device, emulator, "api", now=now)
+        if got["state"] != "confirmed": raise ValueError({"device_lost_or_removed": "this device is lost or removed", "reapproval_needed": "a person approves this device again first"}.get(got["reason"], "every place in the plan is taken"))
+        return next(x for x in s.app_connections(merchant) if x["device"] == device and x["screen"] == emulator)
+    def app_disconnect(s, merchant, connection, now=None):
+        """The device finishes what it is doing and sends its unsent records first, as when a manager does it."""
+        c = next((x for x in s.app_connections(merchant) if x["id"] == connection), None)
+        if not c: raise KeyError("there is no such record")
+        if c["state"] == "connected": s._let_go(merchant, [c["device"]], "api", c["screen"], "manager", now)
+        return next(x for x in s.app_connections(merchant) if x["id"] == connection)
     def disconnect(s, merchant, devices, by, emulator=None, reason="manager", now=None):
         """Safe disconnect: the device finishes what it is doing and first sends its unsent records. Online, it is done at once;
         offline, it is "sent" until the device next reaches the cloud. The panel shows how many records are still to come."""
+        if reason == "manager":
+            for d in devices: s._need(merchant, by, s._dev(d)["branch"])
+        return s._let_go(merchant, devices, by, emulator, reason, now)
+    def _let_go(s, merchant, devices, by, emulator, reason, now):
         out = []
         for d in devices:
-            if reason == "manager": s._need(merchant, by, s._dev(d)["branch"])
             h = s._health_of(d)
             for (em,) in s.db.execute("select emulator from em_conn where device_id=? and connected=1" + (" and emulator=?" if emulator else ""), (d, emulator) if emulator else (d,)).fetchall():
                 if h["online"]: out.append(s._disconnected(merchant, d, em, reason, h["unsent"], by, now))
