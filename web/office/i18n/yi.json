@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} חשבונות צוגעלייגט.",
   "acl_accounts_how": "לייגט צו אַזוי פֿיל חשבונות ווי איר דאַרפֿט: שרײַבט איינעם אין יעדער שורה, לייגט צו שורות, אָדער קלעפּט זיי אַרײַן פֿון אַ טאַבעלע.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "רוימען",
   "of_page_ow_use": "אייגענע אַפּן",
   "of_page_rw_members": "מיטגלידער",
+  "of_page_rw_offers": "אָנבאָטן און אַרויסרופֿן",
   "of_page_rw_programme": "געטרײַשאַפֿט",
+  "of_page_rw_results": "קאָסטן און רעזולטאַטן",
   "of_page_rw_till": "געטרײַשאַפֿט בײַ דער קאַסע",
   "of_page_so_cpq": "פּרײַז־ליסטעס און פּעקלעך",
   "of_page_so_credit": "קרעדיט און באַדינגונגען",

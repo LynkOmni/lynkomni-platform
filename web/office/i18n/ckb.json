@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} هەژمار زیادکران.",
   "acl_accounts_how": "هەر ئەوەندە هەژمار کە پێویستتە زیاد بکە: هەر یەکێک لە ڕیزێکدا بنووسە، ڕیز زیاد بکە، یان لە خشتەیەکەوە بیلکێنە.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "شوێنەکان",
   "of_page_ow_use": "ئەپە تایبەتەکان",
   "of_page_rw_members": "ئەندامان",
+  "of_page_rw_offers": "پێشکەش و ئاستەنگەکان",
   "of_page_rw_programme": "دڵسۆزی",
+  "of_page_rw_results": "تێچوون و ئەنجامەکان",
   "of_page_rw_till": "دڵسۆزی لە شوێنی پارەدان",
   "of_page_so_cpq": "لیستی نرخ و کۆمەڵە",
   "of_page_so_credit": "قەرز و مەرجەکان",

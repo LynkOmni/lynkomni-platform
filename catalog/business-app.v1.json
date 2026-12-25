@@ -448,6 +448,8 @@
     "rw_programme",
     "rw_till",
     "rw_members",
+    "rw_offers",
+    "rw_results",
     "points",
     "coupons",
     "campaigns",

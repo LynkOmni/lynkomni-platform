@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "空間",
   "of_page_ow_use": "自有應用程式",
   "of_page_rw_members": "會員",
+  "of_page_rw_offers": "優惠和挑戰",
   "of_page_rw_programme": "會員點數",
+  "of_page_rw_results": "成本和效果",
   "of_page_rw_till": "收銀台集點",
   "of_page_so_cpq": "價目表和套裝",
   "of_page_so_credit": "信用與條款",

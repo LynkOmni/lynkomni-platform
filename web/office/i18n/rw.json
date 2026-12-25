@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Imyanya",
   "of_page_ow_use": "Porogaramu zacu bwite",
   "of_page_rw_members": "Abanyamuryango",
+  "of_page_rw_offers": "Impano n'imihigo",
   "of_page_rw_programme": "Ubudahemuka",
+  "of_page_rw_results": "Ikiguzi n'umusaruro",
   "of_page_rw_till": "Ubudahemuka ku kwishyurira",
   "of_page_so_cpq": "Urutonde rw'ibiciro n'amapaki",
   "of_page_so_credit": "Inguzanyo n'amabwiriza",

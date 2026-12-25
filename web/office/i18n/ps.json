@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} حسابونه ورزیات شول.",
   "acl_accounts_how": "څومره حسابونه چې اړتیا لرئ ورزیات کړئ: هر یو په یوه کرښه کې ولیکئ، کرښې ورزیاتې کړئ، یا یې له سپریډشیټ څخه پېست کړئ.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "ځایونه",
   "of_page_ow_use": "خپل اپلېکېشنونه",
   "of_page_rw_members": "غړي",
+  "of_page_rw_offers": "وړاندیزونه او ننګونې",
   "of_page_rw_programme": "وفاداري",
+  "of_page_rw_results": "لګښتونه او پایلې",
   "of_page_rw_till": "په کاونټر کې وفاداري",
   "of_page_so_cpq": "د بیو لیستونه او بنډلونه",
   "of_page_so_credit": "کریډیټ او شرطونه",

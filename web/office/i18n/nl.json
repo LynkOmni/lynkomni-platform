@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als u nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Ruimtes",
   "of_page_ow_use": "Eigen apps",
   "of_page_rw_members": "Leden",
+  "of_page_rw_offers": "Aanbiedingen en uitdagingen",
   "of_page_rw_programme": "Loyaliteit",
+  "of_page_rw_results": "Kosten en resultaten",
   "of_page_rw_till": "Loyaliteit aan de kassa",
   "of_page_so_cpq": "Prijslijsten en bundels",
   "of_page_so_credit": "Krediet en voorwaarden",

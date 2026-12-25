@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "Προστέθηκαν {n} λογαριασμοί.",
   "acl_accounts_how": "Προσθέστε όσους λογαριασμούς χρειάζεστε: πληκτρολογήστε τον καθένα σε μια γραμμή, προσθέστε γραμμές ή επικολλήστε τους από υπολογιστικό φύλλο.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Χώροι",
   "of_page_ow_use": "Δικές μας εφαρμογές",
   "of_page_rw_members": "Μέλη",
+  "of_page_rw_offers": "Προσφορές και προκλήσεις",
   "of_page_rw_programme": "Επιβράβευση",
+  "of_page_rw_results": "Κόστος και αποτελέσματα",
   "of_page_rw_till": "Επιβράβευση στο ταμείο",
   "of_page_so_cpq": "Τιμοκατάλογοι και πακέτα",
   "of_page_so_credit": "Πίστωση και όροι",

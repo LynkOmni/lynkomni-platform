@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} ھېسابات قوشۇلدى.",
   "acl_accounts_how": "قانچە ھېسابات كېرەك بولسا قوشۇڭ: ھەر بىرىنى بىر قۇرغا يېزىڭ، قۇر قوشۇڭ ياكى ئېلېكترونلۇق جەدۋەلدىن چاپلاڭ.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "بوشلۇقلار",
   "of_page_ow_use": "ئۆز ئەپلىرىمىز",
   "of_page_rw_members": "ئەزالار",
+  "of_page_rw_offers": "تەكلىپلەر ۋە خىرىسلار",
   "of_page_rw_programme": "سادىقلىق",
+  "of_page_rw_results": "تەننەرخ ۋە نەتىجىلەر",
   "of_page_rw_till": "پۇل تاپشۇرۇش ئورنىدىكى ساداقەت",
   "of_page_so_cpq": "باھا تىزىملىكى ۋە توپلاملار",
   "of_page_so_credit": "ئىناۋەت ۋە شەرتلەر",

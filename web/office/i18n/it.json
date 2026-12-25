@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiunga tutti i conti che le servono: ne scriva uno per riga, aggiunga righe o li incolli da un foglio di calcolo.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Spazi",
   "of_page_ow_use": "App proprie",
   "of_page_rw_members": "Membri",
+  "of_page_rw_offers": "Offerte e sfide",
   "of_page_rw_programme": "Fedeltà",
+  "of_page_rw_results": "Costi e risultati",
   "of_page_rw_till": "Fedeltà alla cassa",
   "of_page_so_cpq": "Listini prezzi e pacchetti",
   "of_page_so_credit": "Credito e condizioni",

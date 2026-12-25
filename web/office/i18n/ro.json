@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Spații",
   "of_page_ow_use": "Aplicații proprii",
   "of_page_rw_members": "Membri",
+  "of_page_rw_offers": "Oferte și provocări",
   "of_page_rw_programme": "Fidelizare",
+  "of_page_rw_results": "Costuri și rezultate",
   "of_page_rw_till": "Fidelitate la casă",
   "of_page_so_cpq": "Liste de prețuri și pachete",
   "of_page_so_credit": "Credit și condiții",

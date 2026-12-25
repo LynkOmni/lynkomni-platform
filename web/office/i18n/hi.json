@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} खाते जोड़े गए।",
   "acl_accounts_how": "जितने खाते चाहिए जोड़ें: हर एक को एक पंक्ति में लिखें, पंक्तियाँ जोड़ें, या स्प्रेडशीट से चिपकाएँ।",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "स्पेस",
   "of_page_ow_use": "अपने ऐप",
   "of_page_rw_members": "सदस्य",
+  "of_page_rw_offers": "ऑफ़र और चुनौतियाँ",
   "of_page_rw_programme": "लॉयल्टी",
+  "of_page_rw_results": "लागत और नतीजे",
   "of_page_rw_till": "काउंटर पर लॉयल्टी",
   "of_page_so_cpq": "मूल्य सूचियाँ और बंडल",
   "of_page_so_credit": "क्रेडिट और शर्तें",

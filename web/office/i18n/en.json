@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Spaces",
   "of_page_ow_use": "Own apps",
   "of_page_rw_members": "Members",
+  "of_page_rw_offers": "Offers and challenges",
   "of_page_rw_programme": "Loyalty",
+  "of_page_rw_results": "Costs and results",
   "of_page_rw_till": "Loyalty at the till",
   "of_page_so_cpq": "Price books and bundles",
   "of_page_so_credit": "Credit and terms",

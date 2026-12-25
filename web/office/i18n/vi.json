@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Không gian",
   "of_page_ow_use": "Ứng dụng riêng",
   "of_page_rw_members": "Thành viên",
+  "of_page_rw_offers": "Ưu đãi và thử thách",
   "of_page_rw_programme": "Khách hàng thân thiết",
+  "of_page_rw_results": "Chi phí và kết quả",
   "of_page_rw_till": "Tích điểm tại quầy",
   "of_page_so_cpq": "Bảng giá và gói sản phẩm",
   "of_page_so_credit": "Tín dụng và điều khoản",

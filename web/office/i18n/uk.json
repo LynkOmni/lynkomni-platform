@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "Додано рахунків: {n}.",
   "acl_accounts_how": "Додайте стільки рахунків, скільки потрібно: вводьте по одному в рядок, додавайте рядки або вставляйте їх із таблиці.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Простори",
   "of_page_ow_use": "Власні застосунки",
   "of_page_rw_members": "Учасники",
+  "of_page_rw_offers": "Пропозиції та виклики",
   "of_page_rw_programme": "Лояльність",
+  "of_page_rw_results": "Витрати та результати",
   "of_page_rw_till": "Лояльність на касі",
   "of_page_so_cpq": "Прайс-листи та комплекти",
   "of_page_so_credit": "Кредит і умови",

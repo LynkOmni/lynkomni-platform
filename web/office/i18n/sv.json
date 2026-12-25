@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Ytor",
   "of_page_ow_use": "Egna appar",
   "of_page_rw_members": "Medlemmar",
+  "of_page_rw_offers": "Erbjudanden och utmaningar",
   "of_page_rw_programme": "Lojalitet",
+  "of_page_rw_results": "Kostnader och resultat",
   "of_page_rw_till": "Lojalitet vid kassan",
   "of_page_so_cpq": "Prislistor och paket",
   "of_page_so_credit": "Kredit och villkor",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "Дададзена рахункаў: {n}.",
   "acl_accounts_how": "Дадайце колькі трэба рахункаў: увядзіце кожны ў радок, дадайце радкі або ўстаўце іх з электроннай табліцы.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Прасторы",
   "of_page_ow_use": "Уласныя праграмы",
   "of_page_rw_members": "Удзельнікі",
+  "of_page_rw_offers": "Прапановы і заданні",
   "of_page_rw_programme": "Лаяльнасць",
+  "of_page_rw_results": "Выдаткі і вынікі",
   "of_page_rw_till": "Лаяльнасць на касе",
   "of_page_so_cpq": "Прайс-лісты і камплекты",
   "of_page_so_credit": "Крэдыт і ўмовы",

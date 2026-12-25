@@ -13,7 +13,7 @@ export interface RoChallenge { id: string; name: string; kind: "sales" | "spend"
 export interface RoSale { id: string; member: string; day: string; hour: number; total: number; items: Record<string, number>; place: string; back: number; offer: string | null; extra: number; taken: number }
 export interface RoCare { id: string; member: string; points: number; reason: string; by: string; second: string | null; day: string; state: "waiting" | "done" }
 export interface RoFriend { by: string; sale: string | null; day: string; state: "joined" | "waiting" | "given" | "please_check"; paid: string }
-export interface RoClose { member: string; what: "level" | "reward" | "challenge"; name: string; left: number }
+export interface RoClose { member: string; what: "level" | "reward" | "challenge"; name: string; left: number; need: number }
 const roNo = (why: string): RwRes => ({ ok: false, why }), roYes = (x: Partial<RwRes> = {}): RwRes => ({ ok: true, ...x }), roMul = (a: number, b: number, c: number): number => Number((BigInt(a) * BigInt(b)) / BigInt(c));
 const roDay = (x: unknown): x is string => typeof x === "string" && /^\d{4}-\d\d-\d\d$/.test(x) && new Date(`${x}T00:00:00Z`).getTime() > 0 && new Date(`${x}T00:00:00Z`).toISOString().slice(0, 10) === x;
 /** Monday is 0, as in the register. */
@@ -140,11 +140,11 @@ export class LiveOffers {
   trial(role: string, p: RwProgramme, days: number, day: string): ReturnType<typeof roTrial> | null { if (!this.leads(role) || rwProblem(p) || days < 1 || days > RW.trial.most_days) return null; const since = rwAddDays(day, -days); return roTrial(this.R.programme, p, [...this.sales.values()].filter((r) => r.day > since), this.worth); }
   proof(role: string, id: string): ReturnType<typeof roProof> { const o = this.offers.get(id); if (!this.leads(role) || !o) return null; const spent = new Map([...this.R.members.values()].filter((m) => m.since <= o.from).map((m) => [m.id, 0] as [string, number])); for (const r of this.sales.values()) if (r.day >= o.from && r.day <= o.to && spent.has(r.member)) spent.set(r.member, spent.get(r.member)! + r.total - r.back); return roProof(o, spent); }
   /** Members really close to something, each at most once in thirty days. */
-  closeBy(day: string): RoClose[] {
+  closeBy(day: string, tell = true): RoClose[] {
     const q = RW.nudges, p = this.R.programme, out: RoClose[] = [];
     for (const m of this.R.members.values()) {
       if (day < (this.nudged.get(m.id) ?? "")) continue; const e = rwEarned(m.lots, day), have = rwBalance(m.lots, day), near = (a: number, b: number): boolean => a < b && a * RO_FULL >= b * q.near_bp, up = p.levels?.find((l) => l.from > e), rw = [...(p.rewards ?? [])].sort((a, b) => a.cost - b.cost).find((r) => near(have, r.cost)), ch = this.standing(m.person, day).find((c) => c.in && !c.won && near(c.have, c.need));
-      const best: RoClose | null = up && near(e, up.from) ? { member: m.id, what: "level", name: up.name, left: up.from - e } : rw ? { member: m.id, what: "reward", name: rw.name, left: rw.cost - have } : ch ? { member: m.id, what: "challenge", name: ch.name, left: ch.need - ch.have } : null; if (best) { this.nudged.set(m.id, rwAddDays(day, q.again_days)); out.push(best); }
+      const best: RoClose | null = up && near(e, up.from) ? { member: m.id, what: "level", name: up.name, left: up.from - e, need: up.from } : rw ? { member: m.id, what: "reward", name: rw.name, left: rw.cost - have, need: rw.cost } : ch ? { member: m.id, what: "challenge", name: ch.name, left: ch.need - ch.have, need: ch.need } : null; if (best) { if (tell) this.nudged.set(m.id, rwAddDays(day, q.again_days)); out.push(best); }
     } return out;
   }
 }

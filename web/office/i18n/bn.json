@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n}টি অ্যাকাউন্ট যোগ হয়েছে।",
   "acl_accounts_how": "যত অ্যাকাউন্ট দরকার যোগ করুন: প্রতিটি এক সারিতে লিখুন, সারি যোগ করুন, বা স্প্রেডশিট থেকে পেস্ট করুন।",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "স্পেস",
   "of_page_ow_use": "নিজস্ব অ্যাপ",
   "of_page_rw_members": "সদস্য",
+  "of_page_rw_offers": "অফার ও চ্যালেঞ্জ",
   "of_page_rw_programme": "লয়্যালটি",
+  "of_page_rw_results": "খরচ ও ফলাফল",
   "of_page_rw_till": "কাউন্টারে লয়্যালটি",
   "of_page_so_cpq": "মূল্য তালিকা ও বান্ডেল",
   "of_page_so_credit": "ঋণ ও শর্ত",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} اکاؤنٹ شامل ہو گئے۔",
   "acl_accounts_how": "جتنے اکاؤنٹ چاہییں شامل کریں: ہر ایک کو ایک قطار میں لکھیں، قطاریں شامل کریں، یا اسپریڈشیٹ سے چسپاں کریں۔",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "اسپیس",
   "of_page_ow_use": "اپنی ایپس",
   "of_page_rw_members": "ارکان",
+  "of_page_rw_offers": "پیشکشیں اور چیلنج",
   "of_page_rw_programme": "وفاداری",
+  "of_page_rw_results": "لاگت اور نتائج",
   "of_page_rw_till": "کاؤنٹر پر وفاداری",
   "of_page_so_cpq": "قیمتوں کی فہرستیں اور بنڈل",
   "of_page_so_credit": "کریڈٹ اور شرائط",

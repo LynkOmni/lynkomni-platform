@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u red, dodajte redove ili ih zalijepite iz tabele.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Prostori",
   "of_page_ow_use": "Vlastite aplikacije",
   "of_page_rw_members": "Članovi",
+  "of_page_rw_offers": "Ponude i izazovi",
   "of_page_rw_programme": "Vjernost",
+  "of_page_rw_results": "Troškovi i rezultati",
   "of_page_rw_till": "Vjernost na blagajni",
   "of_page_so_cpq": "Cjenovnici i paketi",
   "of_page_so_credit": "Kredit i uslovi",

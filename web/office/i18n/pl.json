@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Przestrzenie",
   "of_page_ow_use": "Własne aplikacje",
   "of_page_rw_members": "Członkowie",
+  "of_page_rw_offers": "Oferty i wyzwania",
   "of_page_rw_programme": "Lojalność",
+  "of_page_rw_results": "Koszty i wyniki",
   "of_page_rw_till": "Lojalność przy kasie",
   "of_page_so_cpq": "Cenniki i pakiety",
   "of_page_so_credit": "Kredyt i warunki",

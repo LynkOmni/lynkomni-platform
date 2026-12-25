@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "空间",
   "of_page_ow_use": "自有应用",
   "of_page_rw_members": "会员",
+  "of_page_rw_offers": "优惠和挑战",
   "of_page_rw_programme": "会员积分",
+  "of_page_rw_results": "成本和效果",
   "of_page_rw_till": "收银台积分",
   "of_page_so_cpq": "价目表和套装",
   "of_page_so_credit": "信用与条款",

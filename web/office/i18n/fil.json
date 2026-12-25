@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Mga espasyo",
   "of_page_ow_use": "Sariling app",
   "of_page_rw_members": "Mga miyembro",
+  "of_page_rw_offers": "Mga alok at hamon",
   "of_page_rw_programme": "Loyalty",
+  "of_page_rw_results": "Gastos at resulta",
   "of_page_rw_till": "Loyalty sa kahera",
   "of_page_so_cpq": "Mga listahan ng presyo at bundle",
   "of_page_so_credit": "Credit at mga tuntunin",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "ቦታዎች",
   "of_page_ow_use": "የራስ መተግበሪያዎች",
   "of_page_rw_members": "አባላት",
+  "of_page_rw_offers": "ቅናሾችና ፈተናዎች",
   "of_page_rw_programme": "ታማኝነት",
+  "of_page_rw_results": "ወጪዎችና ውጤቶች",
   "of_page_rw_till": "በክፍያ ቦታ ታማኝነት",
   "of_page_so_cpq": "የዋጋ ዝርዝሮችና ጥቅሎች",
   "of_page_so_credit": "ብድር እና ውሎች",

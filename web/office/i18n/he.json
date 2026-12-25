@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "מרחבים",
   "of_page_ow_use": "אפליקציות משלנו",
   "of_page_rw_members": "חברים",
+  "of_page_rw_offers": "הצעות ואתגרים",
   "of_page_rw_programme": "נאמנות",
+  "of_page_rw_results": "עלויות ותוצאות",
   "of_page_rw_till": "מועדון לקוחות בקופה",
   "of_page_so_cpq": "מחירונים וחבילות",
   "of_page_so_credit": "אשראי ותנאים",

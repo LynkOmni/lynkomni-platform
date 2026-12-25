@@ -37,7 +37,7 @@ export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: st
   // LynkAcademy (section 7, Johnny's ACA-01 to ACA-20): works on its own
   lynkacademy: [{ id: "ac_courses", slot: "overview" }, { id: "ac_build", slot: "list" }, { id: "ac_give", slot: "list" }, { id: "ac_mark", slot: "list" }, { id: "ac_live", slot: "list" }, { id: "ac_people", slot: "list" }, { id: "ac_figures", slot: "reports" }, { id: "ac_sell", slot: "list" }, { id: "ac_learn", slot: "list" }],
   // LynkRewards (section 7, SERVICES UPDATE 67.4): works on its own
-  lynkrewards: [{ id: "rw_programme", slot: "overview" }, { id: "rw_till", slot: "list" }, { id: "rw_members", slot: "list" }],
+  lynkrewards: [{ id: "rw_programme", slot: "overview" }, { id: "rw_till", slot: "list" }, { id: "rw_members", slot: "list" }, { id: "rw_offers", slot: "list" }, { id: "rw_results", slot: "list" }],
   // LynkEssential (blueprint 85.4): buying for many people at once, approved by someone else
   lynkessential: [{ id: "es_many", slot: "overview" }],
   // LynkBet (blueprint 86): the shop's day, its bets, the operators' statements, a network's shops and the shop's own rules

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Wurare",
   "of_page_ow_use": "Manhajojin kanmu",
   "of_page_rw_members": "Mambobi",
+  "of_page_rw_offers": "Tayi da ƙalubale",
   "of_page_rw_programme": "Aminci",
+  "of_page_rw_results": "Kuɗaɗe da sakamako",
   "of_page_rw_till": "Aminci a wurin biya",
   "of_page_so_cpq": "Jerin farashi da fakitoci",
   "of_page_so_credit": "Bashi da sharuɗɗa",

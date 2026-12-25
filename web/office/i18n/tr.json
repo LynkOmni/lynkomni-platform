@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Alanlar",
   "of_page_ow_use": "Kendi uygulamalarımız",
   "of_page_rw_members": "Üyeler",
+  "of_page_rw_offers": "Teklifler ve görevler",
   "of_page_rw_programme": "Sadakat",
+  "of_page_rw_results": "Maliyetler ve sonuçlar",
   "of_page_rw_till": "Kasada sadakat",
   "of_page_so_cpq": "Fiyat listeleri ve paketler",
   "of_page_so_credit": "Kredi ve koşullar",

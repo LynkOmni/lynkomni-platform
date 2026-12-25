@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añada todas las cuentas que necesite: escriba una por fila, añada filas o péguelas desde una hoja de cálculo.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Espacios",
   "of_page_ow_use": "Aplicaciones propias",
   "of_page_rw_members": "Miembros",
+  "of_page_rw_offers": "Ofertas y retos",
   "of_page_rw_programme": "Fidelización",
+  "of_page_rw_results": "Costes y resultados",
   "of_page_rw_till": "Fidelidad en la caja",
   "of_page_so_cpq": "Listas de precios y paquetes",
   "of_page_so_credit": "Crédito y condiciones",

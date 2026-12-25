@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "0b9f913018042f4788015455c8e2cb170833a624880081fc48932162dd6dd7db",
+ "source_sha256": "27e05c5cb1bbcc1f0814017305500c9262e02939b2c45e5cc06b1af6ea0ddc05",
  "texts": {
   "acl_accounts_added": "Добавлено счетов: {n}.",
   "acl_accounts_how": "Добавьте столько счетов, сколько нужно: вводите по одному в строку, добавляйте строки или вставляйте их из таблицы.",
@@ -7386,7 +7386,9 @@
   "of_page_ow_spaces": "Пространства",
   "of_page_ow_use": "Свои приложения",
   "of_page_rw_members": "Участники",
+  "of_page_rw_offers": "Предложения и задания",
   "of_page_rw_programme": "Лояльность",
+  "of_page_rw_results": "Расходы и результаты",
   "of_page_rw_till": "Лояльность на кассе",
   "of_page_so_cpq": "Прайс-листы и комплекты",
   "of_page_so_credit": "Кредит и условия",
