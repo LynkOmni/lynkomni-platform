@@ -59,7 +59,7 @@ function stage(k: Stage): void {
   if (k === "plan_near_limit") Object.assign(V.used, { helpers: 5, tickets_a_month: 1720 });
   if (k === "plan_over") Object.assign(V.used, { helpers: 5, tickets_a_month: 2140 });
   if (k === "plan_moving_down") { Object.assign(V.used, { helpers: 80, tickets_a_month: 2500, teams: 12, brands: 3 }); V.open = 900; V.other = "plus"; }
-  if (k === "visitor_answered" || k === "visitor_account") { V.ask.text = k === "visitor_account" ? "LOCASE-1234-5678-9012" : t("sup_text_hint"); V.ask.email = { text: "name@example.com", valid: true }; visitorAct(V.ask, "sv:send"); }
+  if (k === "visitor_answered" || k === "visitor_account") { V.ask.text = k === "visitor_account" ? "LOCASE-2101-7710-0042" : t("sup_text_hint"); V.ask.email = { text: "name@example.com", valid: true }; visitorAct(V.ask, "sv:send"); }
   draw();
 }
 function panel(): void {

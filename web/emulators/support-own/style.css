@@ -82,7 +82,7 @@
 .sow-dot:focus-visible, .sow-tab:focus-visible, .sow-tick input:focus-visible, .sup-field input:focus-visible { outline: 3px solid var(--focus-ring); }
 .sow-from { display: inline-block; font: 600 12px var(--font-body); color: var(--brand-ink); }
 .sow-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 400 14px/1.4 var(--font-body); } .sow-tick input { flex: none; inline-size: 24px; block-size: 24px; }
-.sow-pv { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; background: var(--bg-surface); display: flex; flex-direction: column; gap: 8px; padding-block-end: 12px; }
+.sow-pv { --sow-fill: var(--brand-primary); --sow-on: var(--on-brand); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; background: var(--bg-surface); display: flex; flex-direction: column; gap: 8px; padding-block-end: 12px; }
 .sow-pv p { margin: 0; padding-inline: 12px; overflow-wrap: anywhere; }
 .sow-bar { display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--sow-fill, var(--bg-subtle)); color: var(--sow-on, var(--text-primary)); font: 700 16px var(--font-heading); min-width: 0; } .sow-bar strong { overflow-wrap: anywhere; min-width: 0; }
 .sow-says { font: 600 16px/1.4 var(--font-body); color: var(--text-primary); } .sow-who { font-size: 13px; color: var(--text-primary); } .sow-foot { font-size: 13px; color: var(--text-secondary); }

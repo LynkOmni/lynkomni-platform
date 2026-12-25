@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-BQS2C1dsyAud+kWEga+oyDfZaliWRZej/dUnWA3142A='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-TRuPUCJRRS4Vz15g5EUq0ww8hcSpZNN25EV4SwtAms4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business Help Desk</title>
 <meta name="description" content="Interactive emulator of a business's own help desk: its name and colours, its plan, and the page its customers see.">
@@ -1496,7 +1496,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .sow-dot:focus-visible, .sow-tab:focus-visible, .sow-tick input:focus-visible, .sup-field input:focus-visible { outline: 3px solid var(--focus-ring); }
 .sow-from { display: inline-block; font: 600 12px var(--font-body); color: var(--brand-ink); }
 .sow-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 400 14px/1.4 var(--font-body); } .sow-tick input { flex: none; inline-size: 24px; block-size: 24px; }
-.sow-pv { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; background: var(--bg-surface); display: flex; flex-direction: column; gap: 8px; padding-block-end: 12px; }
+.sow-pv { --sow-fill: var(--brand-primary); --sow-on: var(--on-brand); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; background: var(--bg-surface); display: flex; flex-direction: column; gap: 8px; padding-block-end: 12px; }
 .sow-pv p { margin: 0; padding-inline: 12px; overflow-wrap: anywhere; }
 .sow-bar { display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--sow-fill, var(--bg-subtle)); color: var(--sow-on, var(--text-primary)); font: 700 16px var(--font-heading); min-width: 0; } .sow-bar strong { overflow-wrap: anywhere; min-width: 0; }
 .sow-says { font: 600 16px/1.4 var(--font-body); color: var(--text-primary); } .sow-who { font-size: 13px; color: var(--text-primary); } .sow-foot { font-size: 13px; color: var(--text-secondary); }
@@ -10312,7 +10312,7 @@ function stage(k) {
         V.other = "plus";
     }
     if (k === "visitor_answered" || k === "visitor_account") {
-        V.ask.text = k === "visitor_account" ? "LOCASE-1234-5678-9012" : t("sup_text_hint");
+        V.ask.text = k === "visitor_account" ? "LOCASE-2101-7710-0042" : t("sup_text_hint");
         V.ask.email = { text: "name@example.com", valid: true };
         visitorAct(V.ask, "sv:send");
     }
