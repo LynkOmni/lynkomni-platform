@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
+ "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
  "texts": {
   "adp_title": "Àwọn ìpolówó yín",
   "adp_new": "Ìpolówó tuntun",
@@ -487,6 +487,7 @@
   "adp_b_why_kind": "Ó dára fún àfojúsùn yín torí ó ń fi èyí hàn: {kind}",
   "adp_b_why_own": "Ó dára fún àfojúsùn yín: àbájáde kan kò wọ́n níbí",
   "adp_b_until": "Àwọn ojú ìbòjú tí kò ní íńtánẹ́ẹ̀tì lè máa fi hàn títí di {n}.",
-  "adp_b_unspent": "{n} kò ní jẹ́ níná, torí ibi kọ̀ọ̀kan ti dé òpin rẹ̀."
+  "adp_b_unspent": "{n} kò ní jẹ́ níná, torí ibi kọ̀ọ̀kan ti dé òpin rẹ̀.",
+  "adp_w_link": "Ó ń sinmi: ìjápọ̀ náà ń ṣí ojú ìwé mìíràn báyìí. LynkOmni yóò kọ́kọ́ wò ó."
  }
 }

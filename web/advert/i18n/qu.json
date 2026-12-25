@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
+ "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
  "texts": {
   "adp_title": "Willayniykikuna",
   "adp_new": "Musuq willay",
@@ -487,6 +487,7 @@
   "adp_b_why_kind": "Munasqaykipaq allin, kayta rikuchiptin: {kind}",
   "adp_b_why_own": "Munasqaykipaq allin: kaypi huk ruwasqa aswan pisi qullqiwan karqan",
   "adp_b_until": "Mana internetniyuq pantallakuna {n} kama rikuchinman.",
-  "adp_b_unspent": "{n} mana gastasqachu kanqa, sapa kiti tukukuyninman chayasqanrayku."
+  "adp_b_unspent": "{n} mana gastasqachu kanqa, sapa kiti tukukuyninman chayasqanrayku.",
+  "adp_w_link": "Samachkan: tinkiqa kunan huk pankata kichan. LynkOmni ñawpaqta qhawanqa."
  }
 }

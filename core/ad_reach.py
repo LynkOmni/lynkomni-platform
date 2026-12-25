@@ -21,6 +21,17 @@ def abroad(cents, rate):
     return cents * rate[0] // rate[1]
 
 
+def lately(days, k):
+    """What the latest results of a platform cost: [spent, results] of its last days, going back until there are judge_results of them (all days
+    when there are fewer). days: {day: {platform: [spent, results] since the start}}. A platform that was cheap at first and is full now shows
+    it here long before its average does."""
+    at = [days[d][k] for d in sorted(days) if k in days[d]]
+    if not at: return [0, 0]
+    for was in [*reversed(at[:-1]), [0, 0]]:
+        if at[-1][1] - was[1] >= RULE["judge_results"]: return [at[-1][0] - was[0], at[-1][1] - was[1]]
+    return list(at[-1])
+
+
 class Reach:
     """Limits asked of and confirmed by each platform. An unanswered question counts at its highest: that is what keeps the promise."""
     def __init__(s, total, wanted):
@@ -143,14 +154,15 @@ class Reach:
         if s.kept is not None: s.kept[k] = s.held(k)
         s._level()
 
-    def move(s, results):
-        """A day's move from the dearest to the cheapest result, or None: [from, to, cents]. It changes only what is wanted; ask() makes it safe."""
+    def move(s, results, late=None):
+        """A day's move from the dearest to the cheapest result, or None: [from, to, cents]. It changes only what is wanted; ask() makes it safe.
+        late: {platform: [spent, results]} of its latest results (lately()), which say what the next one costs better than the average does."""
         judged = []
         if s.kept is not None: return None
         for k, x in s.p.items():
             n = results.get(k, 0)
             if x["state"] != "confirmed" or x["asked"] is not None or not x["spent"] or k in s.off: continue
-            if n >= RULE["judge_results"] or x["spent"] * 100 >= x["has"] * RULE["judge_spent_pct"]: judged.append((k, x["spent"], n))
+            if n >= RULE["judge_results"] or x["spent"] * 100 >= x["has"] * RULE["judge_spent_pct"]: judged.append((k, *(late or {}).get(k, (x["spent"], n))))
         if len(judged) < 2: return None
         def dear(a, b): return (a[1] * max(1, b[2]) > b[1] * max(1, a[2])) - (a[1] * max(1, b[2]) < b[1] * max(1, a[2]))
         import functools

@@ -3,6 +3,7 @@ run by LynkFlow. They read what the other services say (stock, the queue, the sh
 their records. None raises a total budget, publishes an advert or pays a bill: making is a draft for a person, resting can be undone with
 one press (AdOutside.run_anyway), and the rest only tells. A campaign follows only what its owner chose in AdOutside.watch."""
 import time
+from urllib.parse import urlsplit
 
 from core import ad_campaign as K, ad_formats as F, ad_plan as P, ad_prepaid as AP
 from services.billing import PRICE_CURRENCY
@@ -17,9 +18,16 @@ OFF = ("cancelled", "refused", "lapsed", "payment_failed", "returned", "failed")
 def _day(now): return int(now) // DAY
 
 
+def _site(address):
+    """The site and the page of an address: what follows "?" or "#" may change with every visit."""
+    if not address: return ""
+    u = urlsplit(address); return (u.hostname or "").removeprefix("www.") + u.path.rstrip("/")
+
+
 class AdAutomations:
     def __init__(self, flow, platform):
         self.f, self.p, self.x, self.done, self.page = flow, platform, platform.ad_outside, set(), None
+        self.lands = None                                        # link -> the address it ends at after every forward, or None when it could not be read
         for k, fn in self.handlers().items(): flow.handle(k, fn)
 
     def _once(self, *key):
@@ -89,7 +97,10 @@ class AdAutomations:
             return self._rest(shop, "busy", wrong, "the wait is longer than you allow, so the advert rests until it is shorter")
 
         def page_broken(f, shop, pl, now):
-            return self._rest(shop, "page", lambda c: None if not (c["watch"].get("page") and self.page) else not self.page(c["link"]), "the page the advert opens does not work, so no money is spent on it")
+            r = self._rest(shop, "page", lambda c: None if not (c["watch"].get("page") and self.page) else not self.page(c["link"]), "the page the ad opens does not work, so no money is spent on it")
+            moved = [i for i, c in self.running(shop) if c["link"] and self.lands and (w := _site(self.lands(c["link"]))) and x.link_moved(i, w)]
+            if not moved: return r
+            return {"rested": (r or {}).get("rested", []) + moved, "awake": (r or {}).get("awake", []), "undo": "run_anyway", "why": "the link of the ad now opens another page, so it rests until a person at LynkOmni has looked at it"}
 
         def wrong_price(f, shop, pl, now):
             def wrong(c):

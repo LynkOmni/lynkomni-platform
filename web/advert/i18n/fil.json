@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
+ "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
  "texts": {
   "adp_title": "Ang iyong mga patalastas",
   "adp_new": "Bagong patalastas",
@@ -487,6 +487,7 @@
   "adp_b_why_kind": "Maganda para sa layunin mo dahil ipinapakita nito: {kind}",
   "adp_b_why_own": "Maganda para sa layunin mo: pinakamura rito ang isang resulta",
   "adp_b_until": "Maaaring ipakita ito ng mga screen na walang internet hanggang {n}.",
-  "adp_b_unspent": "{n} ang hindi magagastos, dahil naabot na ng bawat lugar ang pinakamataas nito."
+  "adp_b_unspent": "{n} ang hindi magagastos, dahil naabot na ng bawat lugar ang pinakamataas nito.",
+  "adp_w_link": "Nagpapahinga: ibang pahina na ang binubuksan ng link. Titingnan muna ito ng LynkOmni."
  }
 }

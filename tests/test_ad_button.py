@@ -46,6 +46,15 @@ class Rules(unittest.TestCase):
         self.assertEqual(B.capped(three, {"google": 1_000, "lynkomni": 500}), {"google": 1_000, "lynkomni": 500, "meta": 7_500}); self.assertEqual(B.capped(three, {k: 1_000 for k in three}), {k: 1_000 for k in three})
         self.assertEqual(B.people([[100, 300], [250, 400], None]), [250, 700]); self.assertIsNone(B.people([[100, 300], None]))                                   # all of the first may be among the second, or nobody
 
+    def test_money_follows_the_next_result_not_the_average(self):
+        # Meta: 20 results for $20, then 10 more for $30: $1.67 on average, but $3.00 each lately. Google: 10 for $20, $2.00 each.
+        days = {1: {"meta": [2_000, 20], "google": [1_000, 5]}, 2: {"meta": [5_000, 30], "google": [2_000, 10]}}; self.assertEqual((Q.lately(days, "meta"), Q.lately(days, "google"), Q.lately(days, "x")), ([3_000, 10], [2_000, 10], [0, 0]))
+        self.assertEqual(Q.lately({1: {"meta": [700, 4]}, 2: {"meta": [900, 9]}}, "meta"), [900, 9])                                                                # fewer than ten in all: everything counts
+        def new():
+            r = Q.Reach(20_000, {"meta": 10_000, "google": 10_000}); [r.answer(k, True) for k, _ in r.ask()]; r.spent("meta", 5_000); r.spent("google", 2_000); return r
+        self.assertIsNone(new().move({"meta": 30, "google": 10})); late = {k: Q.lately(days, k) for k in ("meta", "google")}
+        self.assertEqual(new().move({"meta": 30, "google": 10}, late), ["meta", "google", 1_000])                                                                    # 300 against 200: a fifth of Meta's $50 left
+
     def test_what_money_brings_on_lynkomni(self):
         # $30 over receipts (80 cents for 1,000), screens (150) and listings (10 cents a click), $10 each: 12,500 + 6,666 times seen, 100 clicks; the low one at twice the price
         self.assertEqual(B.own_estimate(3_000, ["screens", "receipts", "listings"], [100]), {"seen": [6_250 + 3_333, 12_500 + 6_666], "clicks": [50, 100]})

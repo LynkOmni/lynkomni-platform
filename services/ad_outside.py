@@ -285,9 +285,10 @@ class AdOutside:
         c["reach"].rest(bool(c["why"])); self._log("adreach.resting" if on else "adreach.awake", campaign=i, why=why); self.turn(i); return True
 
     def run_anyway(self, who, i, why):
-        """The person's undo: this reason no longer rests this campaign. A freeze for safety is lifted only by thaw()."""
+        """The person's undo: this reason no longer rests this campaign. A freeze for safety is lifted only by thaw(),
+        a link that leads somewhere else only by link_look()."""
         c = self._mine(who, i)
-        if why == "security": return "security"
+        if why in ("security", "link"): return why
         if why not in c["why"]: return "nothing"
         c["anyway"].append(why); self.rest(i, why, False); return ""
 
@@ -308,6 +309,29 @@ class AdOutside:
         """A strange sign-in with a new card and a big budget: everything of this business rests until its owner has proved who they are."""
         self._row(org)["frozen"] = True; self._log("adreach.frozen", why=why)
         return [i for i, c in self.camps.items() if c["org"] == org and self.rest(i, why)]
+
+    def link_moved(self, i, where):
+        """Where the link of an ad ends now (its site and page). The first answer is kept; another one later rests the ad everywhere until a person
+        at LynkOmni has looked, also when it changes back meanwhile. True when it rests for this now."""
+        c = self.camps[i]
+        if c.get("lands") is None: c["lands"] = where; return False
+        if where == c["lands"]: return False
+        c["moved"] = where; return self.rest(i, "link")
+
+    def link_waiting(self): return [{"campaign": i, "was": c["lands"], "now": c["moved"]} for i, c in self.camps.items() if "link" in c["why"] and not c["over"]]
+
+    def link_look(self, who, i, ok, why=""):
+        """A person at LynkOmni looked at the new page: the ad goes on with it, or stops everywhere for good."""
+        if self.p.ad_sales.desk.teams.get(who) != "staff": return "role"
+        c = self.camps[i]
+        if "link" not in c["why"]: return "nothing"
+        if not ok and not why.strip(): return "why"
+        self._log("adreach.link_looked", campaign=i, by=who, ok=bool(ok))
+        if ok: c["lands"] = c.pop("moved"); self.rest(i, "link", False)
+        else:
+            c["stop_at"] = int(time.time()) if c["stop_at"] is None else c["stop_at"]; c["reach"].stop()
+            for _ in range(2): self.turn(i)
+        return ""
 
     def thaw(self, who, step_up, now=None):
         """step_up: the pass of the step-up card (unlock everything), checked by identity for this very person; without it nothing is lifted."""
@@ -336,7 +360,7 @@ class AdOutside:
         if not c["days"] or list(c["days"].values())[-1] != x or day is not None: c["days"][len(c["days"]) if day is None else day] = x
         c["by_day"][int(time.time()) // 86400 if day is None else day] = {k: [x["spent"], c["seen"].get(k, {}).get("results", 0)] for k, x in c["reach"].p.items() if k in c["refs"]}
         self.button.day(i)
-        m = None if c.get("test") and not self.tests[c["test"]]["chosen"] and not c["over"] else c["reach"].move({k: v.get("results", 0) for k, v in c["seen"].items() if not v.get("late")})
+        m = None if c.get("test") and not self.tests[c["test"]]["chosen"] and not c["over"] else c["reach"].move({k: v.get("results", 0) for k, v in c["seen"].items() if not v.get("late")}, {k: Q.lately(c["by_day"], k) for k in c["refs"] if any(k in v for v in c["by_day"].values())})
         self.advance(c["org"], day)
         if m: self._log("adreach.moved", campaign=i, source=m[0], to=m[1], cents=m[2])
         self.turn(i); return m

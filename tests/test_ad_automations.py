@@ -35,6 +35,19 @@ class World(unittest.TestCase):
         self.assertEqual(built, set(self.a.handlers())); self.assertEqual(len(REG), 49)                       # 44 here, with the two that were there before
         self.assertFalse([a["id"] for a in REG if a["implemented_by"].startswith("planned") and bs.status(a["build_section"]) == "locked"])
 
+    def test_a_link_that_leads_elsewhere_waits_for_a_person(self):
+        there = {"a": "https://www.bakery.example/bread/?visit=1"}; self.a.lands = lambda link: there["a"]; self.tick(); self.assertEqual(self.why(), [])
+        there["a"] = "https://bakery.example/bread?visit=2#top"; self.tick(at=T0 + 3600); self.assertEqual(self.why(), [])                                  # the same page: only what follows "?" changed
+        there["a"] = None; self.tick(at=T0 + 7200); self.assertEqual(self.why(), [])                                                                           # it could not be read: nobody is accused
+        there["a"] = "https://prizes.example/win"; r = ran(self.tick(at=T0 + 10800), "ads-page-broken"); self.assertEqual((r["rested"], self.why()), ([self.i], ["link"]))
+        there["a"] = "https://bakery.example/bread"; self.tick(at=T0 + 14400); self.assertEqual(self.why(), ["link"]); self.assertEqual(self.x.run_anyway("una", self.i, "link"), "link")       # changed back, and still a person looks
+        self.assertEqual(self.x.link_waiting(), [{"campaign": self.i, "was": "bakery.example/bread", "now": "prizes.example/win"}]); self.assertEqual(self.x.link_look("una", self.i, True), "role")
+        self.assertEqual(self.x.link_look("nia", self.i, False), "why"); self.assertEqual(self.x.link_look("nia", self.i, False, "a prize page"), ""); self.assertTrue(self.x.camps[self.i]["reach"].stopping); self.assertEqual(self.x.not_stopped(self.i), [])
+
+    def test_a_new_page_that_is_fine_goes_on(self):
+        there = ["https://bakery.example/a"]; self.a.lands = lambda link: there[0]; self.tick(); there[0] = "https://bakery.example/b"; self.tick(at=T0 + 3600); self.assertEqual(self.why(), ["link"])
+        self.assertEqual(self.x.link_look("nia", self.i, True), ""); self.tick(at=T0 + 7200); self.assertEqual(self.why(), []); self.assertEqual(self.x.link_look("nia", self.i, True), "nothing")
+
     def test_sold_out_and_back(self):
         l = self.item(); self.tick(); self.assertEqual(self.why(), [])
         l["on_hand_milli"] = 0; r = ran(self.tick(at=T0 + 3600), "ads-sold-out"); self.assertEqual((r["rested"], self.why()), ([self.i], ["sold_out"]))

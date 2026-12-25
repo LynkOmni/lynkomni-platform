@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
+ "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
  "texts": {
   "adp_title": "Amatangazo yawe",
   "adp_new": "Itangazo rishya",
@@ -487,6 +487,7 @@
   "adp_b_why_kind": "Birakwiriye intego yawe kuko byerekana: {kind}",
   "adp_b_why_own": "Birakwiriye intego yawe: igisubizo kimwe cyahenze gake hano",
   "adp_b_until": "Ecran zidafite interineti zishobora kuryerekana kugeza ku wa {n}.",
-  "adp_b_unspent": "{n} ntibizakoreshwa, kuko buri hantu hageze ku ntarengwa yaho."
+  "adp_b_unspent": "{n} ntibizakoreshwa, kuko buri hantu hageze ku ntarengwa yaho.",
+  "adp_w_link": "Kiraruhuka: umurongo ubu ufungura urundi rupapuro. LynkOmni ibanza kurureba."
  }
 }

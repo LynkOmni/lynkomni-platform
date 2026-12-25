@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
+ "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
  "texts": {
   "adp_title": "Reklamlarınız",
   "adp_new": "Yeni reklam",
@@ -487,6 +487,7 @@
   "adp_b_why_kind": "Hedefiniz için iyi, çünkü şunu gösterir: {kind}",
   "adp_b_why_own": "Hedefiniz için iyi: bir sonuç en ucuza burada geldi",
   "adp_b_until": "İnternetsiz ekranlar bunu şu zamana kadar gösterebilir: {n}.",
-  "adp_b_unspent": "{n} harcanmadan kalır, çünkü her yer kendi üst sınırına ulaştı."
+  "adp_b_unspent": "{n} harcanmadan kalır, çünkü her yer kendi üst sınırına ulaştı.",
+  "adp_w_link": "Dinleniyor: bağlantı artık başka bir sayfa açıyor. Önce LynkOmni bakar."
  }
 }

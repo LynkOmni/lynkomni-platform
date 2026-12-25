@@ -21,6 +21,12 @@ export function adSplit(total: number, weights: Record<string, number>): Record<
 /** The limit in a platform's own currency, rounded down so it is never above the budget. */
 export const adAbroad = (cents: number, rate: readonly [number, number]): number => Number((BigInt(cents) * BigInt(rate[0])) / BigInt(rate[1]));
 
+/** What the latest results of a platform cost: its last days, going back until there are enough of them. days: running totals by day. */
+export function adLately(days: Readonly<Record<string, Readonly<Record<string, readonly [number, number]>>>>, k: string): [number, number] {
+  const at = Object.keys(days).sort((a, b) => Number(a) - Number(b)).flatMap((d) => (days[d]![k] ? [days[d]![k]!] : [])), z = at[at.length - 1]; if (!z) return [0, 0];
+  for (const was of [...at.slice(0, -1).reverse(), [0, 0] as const]) if (z[1] - was[1] >= AR.judge_results) return [z[0] - was[0], z[1] - was[1]];
+  return [z[0], z[1]];
+}
 /** Limits asked of and confirmed by each platform; an unanswered question counts at its highest. */
 export class AdReach {
   readonly p: Record<string, AdReachRow> = {}; stopping = false; kept: Record<string, number> | null = null; goal: number | null = null; readonly off = new Set<string>(); readonly top: Record<string, number> = {};
@@ -104,11 +110,12 @@ export class AdReach {
     if (this.kept) this.kept[k] = this.held(k);
     this.level();
   }
-  move(results: Record<string, number>): [string, string, number] | null {
+  /** late: what the latest results cost by platform (adLately), which says more about the next one than the average does. */
+  move(results: Record<string, number>, late: Record<string, readonly [number, number]> = {}): [string, string, number] | null {
     const judged: [string, bigint, number][] = []; if (this.kept) return null;
     for (const [k, x] of Object.entries(this.p)) {
       const n = results[k] ?? 0; if (x.state !== "confirmed" || x.asked !== null || !x.spent || this.off.has(k)) continue;
-      if (n >= AR.judge_results || x.spent * 100 >= x.has * AR.judge_spent_pct) judged.push([k, BigInt(x.spent), n]);
+      if (n >= AR.judge_results || x.spent * 100 >= x.has * AR.judge_spent_pct) { const [spent, got] = late[k] ?? [x.spent, n]; judged.push([k, BigInt(spent), got]); }
     }
     if (judged.length < 2) return null;
     const one = (n: number): bigint => BigInt(Math.max(1, n));

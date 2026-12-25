@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
+ "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
  "texts": {
   "adp_title": "Tallace-tallacenka",
   "adp_new": "Sabuwar talla",
@@ -487,6 +487,7 @@
   "adp_b_why_kind": "Ya dace da burinka domin yana nuna: {kind}",
   "adp_b_why_own": "Ya dace da burinka: sakamako ya fi arha a nan",
   "adp_b_until": "Allo marasa intanet za su iya nuna shi har zuwa {n}.",
-  "adp_b_unspent": "{n} ba za a kashe ba, domin kowane wuri ya kai iyakarsa."
+  "adp_b_unspent": "{n} ba za a kashe ba, domin kowane wuri ya kai iyakarsa.",
+  "adp_w_link": "Yana hutawa: hanyar haɗin yanzu tana buɗe wani shafi. LynkOmni zai fara dubawa."
  }
 }

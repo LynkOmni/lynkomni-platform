@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
+ "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
  "texts": {
   "adp_title": "Uw advertenties",
   "adp_new": "Nieuwe advertentie",
@@ -487,6 +487,7 @@
   "adp_b_why_kind": "Goed voor uw doel, want hier verschijnt: {kind}",
   "adp_b_why_own": "Goed voor uw doel: een resultaat kostte hier het minst",
   "adp_b_until": "Schermen zonder internet kunnen de advertentie nog tonen tot {n}.",
-  "adp_b_unspent": "{n} wordt niet uitgegeven, omdat elke plaats op haar maximum zit."
+  "adp_b_unspent": "{n} wordt niet uitgegeven, omdat elke plaats op haar maximum zit.",
+  "adp_w_link": "In rust: de link opent nu een andere pagina. LynkOmni bekijkt die eerst."
  }
 }

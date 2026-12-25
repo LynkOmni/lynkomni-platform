@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
+ "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
  "texts": {
   "adp_title": "Your ads",
   "adp_new": "New ad",
@@ -487,6 +487,7 @@
   "adp_b_why_kind": "Good for your goal, because it shows: {kind}",
   "adp_b_why_own": "Good for your goal: a result cost you least here",
   "adp_b_until": "Screens without internet may show it until {n}.",
-  "adp_b_unspent": "{n} stays unspent, because every place is at its most."
+  "adp_b_unspent": "{n} stays unspent, because every place is at its most.",
+  "adp_w_link": "Resting: the link now opens another page. LynkOmni looks at it first."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
+ "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
  "texts": {
   "adp_title": "Iklan anda",
   "adp_new": "Iklan baharu",
@@ -487,6 +487,7 @@
   "adp_b_why_kind": "Sesuai untuk matlamat anda kerana ia menunjukkan: {kind}",
   "adp_b_why_own": "Sesuai untuk matlamat anda: satu hasil paling murah di sini",
   "adp_b_until": "Skrin tanpa internet mungkin menunjukkannya hingga {n}.",
-  "adp_b_unspent": "{n} tidak dibelanjakan, kerana setiap tempat sudah mencapai hadnya."
+  "adp_b_unspent": "{n} tidak dibelanjakan, kerana setiap tempat sudah mencapai hadnya.",
+  "adp_w_link": "Berehat: pautan kini membuka halaman lain. LynkOmni melihatnya dahulu."
  }
 }

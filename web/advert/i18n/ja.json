@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
+ "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
  "texts": {
   "adp_title": "あなたの広告",
   "adp_new": "新しい広告",
@@ -487,6 +487,7 @@
   "adp_b_why_kind": "目的に合っています。表示できるもの: {kind}",
   "adp_b_why_own": "目的に合っています。1件の成果の費用がここで最も低くなりました",
   "adp_b_until": "インターネットのない画面では {n} まで表示されることがあります。",
-  "adp_b_unspent": "どの場所も上限に達しているため、{n} は使われずに残ります。"
+  "adp_b_unspent": "どの場所も上限に達しているため、{n} は使われずに残ります。",
+  "adp_w_link": "休止中: リンクが別のページを開くようになりました。まず LynkOmni が確認します。"
  }
 }

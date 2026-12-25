@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
+ "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
  "texts": {
   "adp_title": "Ihre Anzeigen",
   "adp_new": "Neue Anzeige",
@@ -487,6 +487,7 @@
   "adp_b_why_kind": "Gut für Ihr Ziel, denn hier erscheint: {kind}",
   "adp_b_why_own": "Gut für Ihr Ziel: Ein Ergebnis kostete hier am wenigsten",
   "adp_b_until": "Bildschirme ohne Internet zeigen die Anzeige vielleicht noch bis {n}.",
-  "adp_b_unspent": "{n} werden nicht ausgegeben, weil jeder Ort sein Maximum erreicht hat."
+  "adp_b_unspent": "{n} werden nicht ausgegeben, weil jeder Ort sein Maximum erreicht hat.",
+  "adp_w_link": "Ruht: Der Link öffnet jetzt eine andere Seite. LynkOmni sieht sie sich zuerst an."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
+ "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -487,6 +487,7 @@
   "adp_b_why_kind": "Hợp với mục tiêu của bạn vì hiển thị: {kind}",
   "adp_b_why_own": "Hợp với mục tiêu của bạn: một kết quả ở đây tốn ít nhất",
   "adp_b_until": "Màn hình không có internet có thể còn hiển thị đến {n}.",
-  "adp_b_unspent": "{n} sẽ không được chi, vì mỗi nơi đã đạt mức tối đa của nó."
+  "adp_b_unspent": "{n} sẽ không được chi, vì mỗi nơi đã đạt mức tối đa của nó.",
+  "adp_w_link": "Đang nghỉ: liên kết nay mở một trang khác. LynkOmni sẽ xem trước."
  }
 }

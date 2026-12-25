@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
+ "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
  "texts": {
   "adp_title": "Vaši oglasi",
   "adp_new": "Novi oglas",
@@ -487,6 +487,7 @@
   "adp_b_why_kind": "Dobro za vaš cilj jer prikazuje: {kind}",
   "adp_b_why_own": "Dobro za vaš cilj: rezultat je ovdje koštao najmanje",
   "adp_b_until": "Ekrani bez interneta mogu ga prikazivati do {n}.",
-  "adp_b_unspent": "{n} ostaje nepotrošeno jer je svako mjesto na svom maksimumu."
+  "adp_b_unspent": "{n} ostaje nepotrošeno jer je svako mjesto na svom maksimumu.",
+  "adp_w_link": "Miruje: link sada otvara drugu stranicu. LynkOmni je prvo pregleda."
  }
 }

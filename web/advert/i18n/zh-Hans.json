@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
+ "source_sha256": "e16493fb38c528ea5903d653fe1a6ead08612e50fba68c0ab1f18b314b596ae1",
  "texts": {
   "adp_title": "你的广告",
   "adp_new": "新广告",
@@ -487,6 +487,7 @@
   "adp_b_why_kind": "适合您的目标，因为它展示：{kind}",
   "adp_b_why_own": "适合您的目标：在这里每个结果花费最少",
   "adp_b_until": "没有网络的屏幕最晚可能展示到 {n}。",
-  "adp_b_unspent": "{n} 不会花掉，因为每个地方都已达到上限。"
+  "adp_b_unspent": "{n} 不会花掉，因为每个地方都已达到上限。",
+  "adp_w_link": "已暂停：链接现在打开了另一个页面。LynkOmni 会先查看。"
  }
 }

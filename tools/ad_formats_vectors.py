@@ -41,7 +41,7 @@ def reach(seed):
         if do == "ask": res = q.ask()
         elif do == "answer": a = [k, r.random() < 0.85, "" if r.random() < 0.5 else "words"]; res = q.answer(*a)
         elif do == "spent": a = [k, min(q.p[k]["has"], q.p[k]["spent"] + r.randrange(max(1, q.p[k]["has"] // 6 + 1)))]; q.spent(*a)
-        elif do == "move": a = [{x: r.choice([0, 3, 10, 40]) for x in ks}]; res = q.move(*a)
+        elif do == "move": a = [{x: r.choice([0, 3, 10, 40]) for x in ks}, {x: [r.randrange(1, 900), r.choice([0, 2, 11])] for x in ks if r.random() < 0.3}]; res = q.move(*a)
         elif do == "lose":
             if r.random() < 0.7: continue
             a = [k, "down"]; q.lose(*a)
