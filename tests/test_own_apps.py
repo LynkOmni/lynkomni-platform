@@ -78,7 +78,7 @@ class Api(Shop):
     def test_an_app_hears_of_a_change_by_its_id_only(self):
         h = self.d.add_endpoint(self.app, "dev", "live", "https://hooks.example.com/x", ["OwnRecordChanged"], now=T); i = self.job(); self.d.follow("m1", now=T + 5); s = [json.loads(b) for (b,) in self.d.db.execute("select body from dv_sends where hook=?", (h["hook"],))]; self.assertEqual(len(s), 1); self.assertIn(i, json.dumps(s)); self.assertNotIn("Pump", json.dumps(s))
     def test_a_practice_place_answers_the_same(self):
-        place = self.d.places.make(self.app, "dev", "Same", "shop", now=T); key = self.d.new_key(self.app, "dev", "test", now=T, place=place)["key"]; n = [0]; plan = {"tables": self.d.places._place(place)["doc"]["records"][-1]["fields"]["tables"]}; real = self.live("Sample repair desk", plan)
+        place = self.d.places.make(self.app, "dev", "Same", "shop", now=T); key = self.d.new_key(self.app, "dev", "test", now=T, place=place)["key"]; n = [0]; plan = {"tables": self.d.places._place(place)["doc"]["records"][10]["fields"]["tables"]}; real = self.live("Sample repair desk", plan)
         def both(method, tail, body):
             n[0] += 1; ask = lambda k, m, t, b: self.d.call(k, "ops:records.write", m, method, "/v1/ops/records" + t, b, f"b{n[0]}{m}", now=T + 100 + n[0]); a, p = ask(self.key, "m1", tail and "/" + ids[0], {**body, "app": real} if "app" in body else body), ask(key, "", tail and "/" + ids[1], body)
             self.assertEqual(a["status"], p["status"], (body, a["body"], p["body"])); x, y = ({k: v for k, v in q["body"].items() if k not in ("id", "app", "made_at", "changed_at")} for q in (a, p))
