@@ -195,6 +195,64 @@
     "site": "ama-cafe.example",
     "of": "Rival"
    }
+  },
+  {
+   "seq": 18,
+   "at": 1798156800,
+   "kind": "question",
+   "data": {
+    "site": "ama-cafe.example",
+    "question": "How much is rye?",
+    "fact": "Price of rye"
+   }
+  },
+  {
+   "seq": 19,
+   "at": 1798156800,
+   "kind": "question",
+   "data": {
+    "site": "ama-cafe.example",
+    "question": "Who bakes?",
+    "fact": null
+   }
+  },
+  {
+   "seq": 20,
+   "at": 1798156800,
+   "kind": "question_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "question": "Who bakes?"
+   }
+  },
+  {
+   "seq": 21,
+   "at": 1798156800,
+   "kind": "name",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Ama Cafe",
+    "mine": true
+   }
+  },
+  {
+   "seq": 22,
+   "at": 1798156800,
+   "kind": "name",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Oven",
+    "mine": false
+   }
+  },
+  {
+   "seq": 23,
+   "at": 1798156800,
+   "kind": "name_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Oven"
+   }
   }
  ]
 }

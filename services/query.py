@@ -185,6 +185,8 @@ class QueryCloud:
         s.check = QueryCheck(s)
         from services.query_desk import QueryDesk
         s.desk = QueryDesk(s)
+        from services.query_ask import QueryAsk
+        s.asks = QueryAsk(s)
 
     # ---- websites
     def tier(s, owner):
@@ -428,7 +430,7 @@ class QueryCloud:
         """Everything of a business that leaves."""
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
         for t in ("qy_site", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
-        s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.db.commit()
+        s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.asks.forget(owner); s.db.commit()
 
 
 class QueryAutomations:
@@ -478,7 +480,10 @@ class QueryAutomations:
         for x in l: s._tell(subject, "query_wrong_answer", x["id"], "query-wrong-answer")
         return {"ask_again": len(l)} if l else None
 
-    def handlers(s): return {"query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
+    def ask_answers(s, subject, payload, now=None):
+        n = s.q.asks.step(subject, now, 5); return {"asked": n} if n else None
+
+    def handlers(s): return {"query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
 
 
 def register(flow, platform, cloud):
