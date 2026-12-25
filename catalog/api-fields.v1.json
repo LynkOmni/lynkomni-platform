@@ -43,7 +43,7 @@
   "attendance:visitors.read": {"id": "text", "place": "text", "in_at": "time"},
   "queue:places.read": {"id": "text", "sections": "list"},
   "queue:waits.read": {"id": "text", "sections": "list"},
-  "queue:tickets.read": {"id": "text", "number": "text", "section": "text", "state": "text", "place": "whole?", "about_minutes": "whole?", "counter": "text?"},
+  "queue:tickets.read": {"id": "text", "number": "text", "section": "text", "state": "text", "position": "whole?", "about_minutes": "whole?", "counter": "text?"},
   "survey:surveys.read": {"id": "text", "kind": "text", "state": "text"},
   "voting:votes.read": {"id": "text", "kind": "text", "state": "text"},
   "check:checks.read": {"id": "text", "service": "text", "kind": "text", "result": "text", "reasons": "list"},
@@ -70,6 +70,7 @@
   "storefront:listings.write": {"name": "text", "category": "text", "price_minor": "money", "text": "text?", "ways": "list?", "unit": "text?", "product": "text?", "barcode": "text?", "on_hand_thousandths": "whole?"},
   "hr:staff.write": {"kind": "text", "start_day": "day", "name": "text", "role": "text?", "branch": "text?", "department": "text?"},
   "documents:documents.write": {"wanted": "text", "due_day": "day", "record_kind": "text?", "record": "text?"},
+  "queue:tickets.write": {"place": "text", "section": "text", "contact": "text", "language": "text?"},
   "voting:votes.write": {"kind": "text", "method": "text", "choices": "list"}
  },
  "changes": {
@@ -156,6 +157,7 @@
   "hr:staff.write": {"kind": "part_time", "start_day": "2027-02-01", "name": "Sample person", "role": "cashier"},
   "documents:documents.write": {"wanted": "contract", "due_day": "2027-02-01"},
   "documents:documents.write change": {"state": "closed"},
+  "queue:tickets.write": {"place": "sample-12", "section": "GEN", "contact": "person@example.com"},
   "voting:votes.write": {"kind": "resolution", "method": "yes_no", "choices": ["Yes", "No"]}
  },
  "inside": {

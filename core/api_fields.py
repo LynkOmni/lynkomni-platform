@@ -78,6 +78,7 @@ def _project(place, r, now): return {"method": r["fields"].get("method") or "lis
 def _product(place, r, now): return {"unit": r["fields"].get("unit") or "each", "tracks_stock": r["fields"].get("tracks_stock", True)}
 def _listing(place, r, now): f = r["fields"]; return {"live": f.get("live") is not False, "ways": listed_ways(f)}
 def _vote(place, r, now): return {"state": "set_up"}
+def _ticket(place, r, now): return {"number": "", "state": "asked"}
 def _paper(place, r, now): return {"what": "document_request", "state": r["fields"].get("state") or "asked"}
 def _spot(place, r, now): return {"version": len(r["history"])}
 def _area(place, r, now): f = r["fields"]; return {"state": f.get("state") or "on", "version": len(r["history"]), "currency": f.get("currency")}
@@ -105,7 +106,7 @@ def _own_row(place, r, now): x = own_apps(place); y = ST.find(x.rows, r["id"]); 
 _SV = D._read("service.v1.json")
 CHAT = {"targets": {k: v["first_reply"] for k, v in _SV["contact_centre"]["targets"].items()}, "at_risk_bp": _SV["sla"]["at_risk_bp"],
         "says": {"empty": "write something first", "placeholder": "a word in brackets is still open", "closed": "the conversation is closed: a new message from the customer opens a new one", "solve_first": "a conversation is solved before it is closed", "note": "say in a note why it moves to another group", "group": "nobody is in that group", "custom": "that status is not one of the business's own, or it does not go with away"}}
-WORKS = {"storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+WORKS = {"queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -135,6 +136,12 @@ def refused(place, scope, body, id_=None):
     if scope == "storefront:listings.write":
         why = listing_says({**(r("storefront.listings", id_)["fields"] if id_ else {}), **{k: v for k, v in body.items() if v is not None}})
         if why: return 422, why
+    if scope == "queue:tickets.write":
+        at = r("queue.places", body["place"]); same = lambda f: all(f.get(k) == body[k] for k in ("place", "section", "contact"))
+        if not at: return 404, "there is no such place"
+        why = "section" if body["section"] not in at["fields"].get("sections", []) else "one_waiting_ticket_per_phone" if any(x["kind"] == "queue.tickets" and same(x["fields"]) for x in place["records"]) else None
+        if not why and "@" not in body["contact"] and sum(c.isdigit() for c in body["contact"]) < 6: why = "contact"
+        if why: return 422, QUEUE_SAYS[why]
     if scope == "voting:votes.write" and choices_say(body["choices"]): return 422, choices_say(body["choices"])
     if scope == "documents:documents.write" and id_:
         was = r("documents.documents", id_)["fields"].get("state")
@@ -177,6 +184,11 @@ def refused(place, scope, body, id_=None):
 CALENDAR = re.compile(r"\ufeff?BEGIN:VCALENDAR\r?\n")
 PASS_PRACTICE = "a practice place makes its own passes: send the goods, then one step after another"
 SEAL_SAYS = {"sha256": "sha256 is the file's fingerprint: 64 characters, 0 to 9 and a to f"}
+
+
+# Why a queue gives no ticket, for real and practice alike.
+QUEUE_SAYS = {"section": "there is no such section at this place", "section_closed": "this section is closed now", "after_last_ticket_time": "the last ticket of the day was given", "free_limit_reached": "the plan's tickets for today are used up",
+              "only_at_the_place": "this place gives tickets only at the door", "one_waiting_ticket_per_phone": "this person waits in this section already", "contact": "a ticket needs an email address or a phone number"}
 
 
 # What LynkMap says when a place or an area cannot be kept, for real and practice alike.

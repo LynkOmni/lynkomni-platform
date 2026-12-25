@@ -95,9 +95,13 @@
 | queue:tickets.read:counter |
 | queue:tickets.read:id |
 | queue:tickets.read:number |
-| queue:tickets.read:place |
+| queue:tickets.read:position |
 | queue:tickets.read:section |
 | queue:tickets.read:state |
+| queue:tickets.write:contact |
+| queue:tickets.write:language |
+| queue:tickets.write:place |
+| queue:tickets.write:section |
 | queue:waits.read sections:longest_wait_minutes |
 | queue:waits.read sections:open_counters |
 | queue:waits.read sections:section |

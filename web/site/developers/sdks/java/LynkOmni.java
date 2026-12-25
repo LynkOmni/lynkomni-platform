@@ -99,7 +99,7 @@ public final class LynkOmni {
   public final DocumentsApi documents = new DocumentsApi();
   public final class AttendanceApi { public final Records people = new Records("attendance", "people", "lgmc"); public final Records checkins = new Records("attendance", "checkins", "lg"); public final Records visitors = new Records("attendance", "visitors", "lg"); public final Records hours = new Records("attendance", "hours", "lg"); }
   public final AttendanceApi attendance = new AttendanceApi();
-  public final class QueueApi { public final Records places = new Records("queue", "places", "lg"); public final Records tickets = new Records("queue", "tickets", "lgmc"); public final Records waits = new Records("queue", "waits", "lg"); }
+  public final class QueueApi { public final Records places = new Records("queue", "places", "lg"); public final Records tickets = new Records("queue", "tickets", "lgm"); public final Records waits = new Records("queue", "waits", "lg"); }
   public final QueueApi queue = new QueueApi();
   public final class SurveyApi { public final Records surveys = new Records("survey", "surveys", "lgmc"); public final Records answers = new Records("survey", "answers", "lg"); public final Records results = new Records("survey", "results", "lg"); }
   public final SurveyApi survey = new SurveyApi();

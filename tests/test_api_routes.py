@@ -50,7 +50,7 @@ class Base(unittest.TestCase):
 class Answers(Base):
     def test_every_answer_is_a_list_a_record_or_a_report_and_empty_at_first(self):
         for s in self.scopes:
-            if D.is_write(s) or s in ("usernames:usernames.check", "accounting:reports.read", "analytics:reports.read", "usernames:shops.read"): continue
+            if D.is_write(s) or s in ("usernames:usernames.check", "accounting:reports.read", "analytics:reports.read", "usernames:shops.read", "developer:usage.read"): continue
             self.assertEqual(self.ok(s), {"records": [], "next": None}, s)
     def test_the_till_and_the_stock(self):
         a = lambda t, x, ts="2026-12-24T09:00:00Z": self.p.c.store.append("m1", "till", t, x, ts=ts)
@@ -83,6 +83,15 @@ class Answers(Base):
             if not b["next"]: break
             after = f"?after={b['next']}"
         self.assertEqual((n, total), ([50, 50, 20], 7140))                        # 0 + 1 + ... + 119 = 119 x 120 / 2
+    def test_a_ticket_from_another_system_waits_for_its_number(self):
+        q = self.p.queue; q.add_manager("m1", "boss"); at = q.add_place("m1", "boss", country="RW", tz="UTC", now=T); q.set_hours("m1", at, "GEN", "boss", 0, 1440, 0, now=T); b = {"place": at, "section": "GEN", "contact": NAMES[1]}
+        r = self.ok("queue:tickets.write", "POST", body=b); self.assertEqual((r["state"], r["number"]), ("asked", "")); self.assertEqual(self.ok("queue:tickets.read")["records"], [r]); self.assertNotIn(NAMES[1], json.dumps(r))
+        for x, s in ((b, 422), ({**b, "section": "LAB"}, 422), ({**b, "place": "none"}, 404), ({**b, "contact": "me"}, 422)): self.assertEqual(self.ask("queue:tickets.write", "POST", body=x)[0], s, x)
+    def test_what_the_businesss_own_apps_used(self):
+        own = self.d.create_app("m1", "Own", ["pos:sales.read"], own_business="m1", now=T); k = self.d.new_key(own, "m1", "live", token="y", now=T)["key"]; self.d.allow("m1", own, ["pos:sales.read"], "m1", now=T); self.ok("pos:sales.read")
+        for n in range(3): self.assertEqual(self.d.call(k, "pos:sales.read", "m1", "GET", "/v1/pos/sales", now=T + n)["status"], 200)
+        self.d.call(k, "pos:sales.read", "m1", "GET", "/v1/pos/sales/none", now=T + 5); u = self.ok("developer:usage.read", tail="?month=2027-01"); self.assertEqual(u, {"month": "2027-01", "days": {"2027-01-15": {"calls": 4, "refused": 1}}, "calls": 4})            # three answers and one that found nothing; the other app's calls are not its own
+        self.assertEqual(self.ok("developer:usage.read", tail="?month=2026-12")["calls"], 0); self.assertEqual(self.ask("developer:usage.read", tail="?month=x")[0], 422)
     def test_a_new_person_and_a_new_vote(self):
         r = self.ok("hr:staff.write", "POST", body={"kind": "part_time", "start_day": "2027-02-01", "name": NAMES[0], "department": "Shop"}); self.assertEqual((r["kind"], r["start_date"], r["department"], r["left"]), ("part_time", "2027-02-01", "Shop", False)); self.assertNotIn("Ama", json.dumps(r))
         v = self.ok("voting:votes.write", "POST", body={"kind": "resolution", "method": "yes_no", "choices": ["Yes", "No"]}); self.assertEqual(v["state"], "set_up"); self.assertEqual(self.ask("voting:votes.write", "POST", body={"kind": "resolution", "method": "yes_no", "choices": ["Yes", "Yes"]})[0], 422); self.assertEqual(self.ok("voting:votes.read")["records"], [v])

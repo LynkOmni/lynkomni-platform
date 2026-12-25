@@ -54,7 +54,7 @@ module LynkOmni
     "usernames" => { "shops" => "lg" }.freeze,
     "documents" => { "files" => "lgm", "documents" => "lgmc", "signatures" => "mc" }.freeze,
     "attendance" => { "people" => "lgmc", "checkins" => "lg", "visitors" => "lg", "hours" => "lg" }.freeze,
-    "queue" => { "places" => "lg", "tickets" => "lgmc", "waits" => "lg" }.freeze,
+    "queue" => { "places" => "lg", "tickets" => "lgm", "waits" => "lg" }.freeze,
     "survey" => { "surveys" => "lgmc", "answers" => "lg", "results" => "lg" }.freeze,
     "exchange" => { "rates" => "lg", "quotes" => "mc", "transfers" => "lgmc", "recipients" => "lg" }.freeze,
     "bet" => { "shops" => "lg", "bets" => "lg", "tickets" => "lg", "payouts" => "lg", "referrals" => "lg", "settlements" => "lg" }.freeze,

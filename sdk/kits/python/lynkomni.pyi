@@ -362,7 +362,7 @@ class QueueTickets(TypedDict):
     number: str
     section: str
     state: str
-    place: int | None
+    position: int | None
     about_minutes: int | None
     counter: str | None
 class SurveySurveys(TypedDict):
@@ -492,6 +492,11 @@ class DocumentsDocumentsNew(TypedDict):
     due_day: str
     record_kind: NotRequired[Literal["customer", "invoice", "bill", "expense", "staff", "project", "property", "school", "deal", "other"] | None]
     record: NotRequired[str | None]
+class QueueTicketsNew(TypedDict):
+    place: str
+    section: str
+    contact: str
+    language: NotRequired[str | None]
 class VotingVotesNew(TypedDict):
     kind: Literal["election_one_seat", "election_many_seats", "party_list", "slate", "primary", "run_off", "by_election", "staged", "multi_ballot", "yes_no", "motion", "amendment", "resolution", "bylaw", "referendum", "confidence", "recall", "written_resolution", "consent", "consensus_round", "text_amendments", "meeting", "roll_call", "delegated", "double_majority", "reserved_seats", "nomination", "consultation", "budget", "petition", "initiative", "deliberation", "lots", "poll", "contest", "recurring", "conflict_of_interest"]
     method: Literal["plurality", "two_round", "approval", "yes_no", "cumulative", "score", "weighted", "quadratic", "star", "majority_judgment", "irv", "stv", "borda", "bucklin", "ranked_pairs", "schulze", "dhondt", "sainte_lague", "modified_sainte_lague", "largest_remainder_hare", "largest_remainder_droop", "largest_remainder_imperiali"]
@@ -1026,8 +1031,7 @@ class _QueueTickets:
     def list(self, **query: Any) -> Page[QueueTickets]: ...
     def each(self, **query: Any) -> Iterator[QueueTickets]: ...
     def get(self, id: str, **query: Any) -> QueueTickets: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> QueueTickets: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> QueueTickets: ...
+    def make(self, fields: QueueTicketsNew, repeat_key: str | None = None) -> QueueTickets: ...
 class _QueueWaits:
     def list(self, **query: Any) -> Page[QueueWaits]: ...
     def each(self, **query: Any) -> Iterator[QueueWaits]: ...

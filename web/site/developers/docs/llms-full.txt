@@ -467,9 +467,13 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | queue:tickets.read:counter |
 | queue:tickets.read:id |
 | queue:tickets.read:number |
-| queue:tickets.read:place |
+| queue:tickets.read:position |
 | queue:tickets.read:section |
 | queue:tickets.read:state |
+| queue:tickets.write:contact |
+| queue:tickets.write:language |
+| queue:tickets.write:place |
+| queue:tickets.write:section |
 | queue:waits.read sections:longest_wait_minutes |
 | queue:waits.read sections:open_counters |
 | queue:waits.read sections:section |
@@ -2557,13 +2561,36 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/queue/tickets | queue:tickets.read |
 | GET /v1/queue/tickets/{record} | queue:tickets.read |
 | POST /v1/queue/tickets | queue:tickets.write |
-| PATCH /v1/queue/tickets/{record} | queue:tickets.write |
 | GET /v1/queue/waits | queue:waits.read |
 | GET /v1/queue/waits/{record} | queue:waits.read |
 
 ```
 curl "https://api.lynkomni.com/v1/queue/places" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+## Answer
+
+```json
+{
+  "records": [
+    {
+      "id": "sample-12",
+      "sections": [
+        "GEN"
+      ]
+    }
+  ],
+  "next": null
+}
+```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/queue/tickets" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"place":"sample-12","section":"GEN","contact":"person@example.com"}'
 ```
 
 ## queue:places.read
@@ -2581,9 +2608,18 @@ curl "https://api.lynkomni.com/v1/queue/places" \
 | number | text | No |
 | section | text | No |
 | state | text | No |
-| place | whole | Yes |
+| position | whole | Yes |
 | about_minutes | whole | Yes |
 | counter | text | Yes |
+
+## queue:tickets.write
+
+| Field | Type | Optional |
+|---|---|---|
+| place | text | No |
+| section | text | No |
+| contact | text | No |
+| language | text | Yes |
 
 ## queue:waits.read
 

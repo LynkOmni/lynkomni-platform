@@ -116,7 +116,7 @@ class Johnny(unittest.TestCase):
         for lang, k in self.each(): type(self).c.now += 40; said[lang] = [(a, n, *((e := k.do("list", api=a, rec=n)).get("error") or {"status": 200, "code": "fine"}).values())[:4] for a, n in kinds]
         said = {l: [(a, n) + (("fine",) if 200 in x else ("no",)) for a, n, *x in v] for l, v in said.items()}; first = said[LANGS[0]]
         for lang, v in said.items(): self.assertEqual(v, first, lang)
-        self.assertEqual(sum(x[2] == "fine" for x in first), sum(1 for s in self.t.scopes if not D.is_write(s) and s.split(":")[1] not in ("reports.read", "tracking.read", "usernames.check", "shops.read")))
+        self.assertEqual(sum(x[2] == "fine" for x in first), sum(1 for s in self.t.scopes if not D.is_write(s) and s.split(":")[1] not in ("reports.read", "tracking.read", "usernames.check", "shops.read", "usage.read")))
     def test_sdk_20_mistakes_found_before_the_program_runs(self):
         from shutil import which
         d = tempfile.mkdtemp(dir=OUT); K = os.path.join(ROOT, "sdk", "kits"); [open(os.path.join(d, f), "w").write(open(os.path.join(K, l, f), encoding="utf-8").read()) for l, f in (("javascript", "lynkomni.mjs"), ("javascript", "lynkomni.d.mts"), ("python", "lynkomni.py"), ("python", "lynkomni.pyi"))]

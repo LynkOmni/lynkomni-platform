@@ -178,8 +178,18 @@ def register(p):
     db = store.db
     reads("queue:places.read", lambda m, q: [{"id": x, "sections": [r[0] for r in db.execute("select code from qu_sections where place=? order by code", (x,))]} for x in p.queue.places(m)])
     reads("queue:waits.read", lambda m, q: [{"id": x, "sections": [{k: s[k] for k in ("section", "waiting", "longest_wait_minutes", "open_counters")} for s in p.queue.live(m, x)["sections"]]} for x in p.queue.places(m)])
-    def ticket(i): v = p.queue.ticket(i); return {"id": i, "number": v["number"], "section": v["section"], "state": v["state"], "place": v.get("place"), "about_minutes": v.get("about_minutes"), "counter": v.get("counter_id")}
-    reads("queue:tickets.read", lambda m, q: [ticket(r[0]) for r in db.execute("select ticket_id from qu_tickets where merchant=? order by rowid", (m,)).fetchall()])
+    def asked(i, section): return {"id": i, "number": "", "section": section, "state": "asked", "position": None, "about_minutes": None, "counter": None}
+    def take_ticket(m, b):
+        """A request from another system. The place's own queue gives the number a moment later; until then the ticket is asked for, never made up."""
+        if b["place"] not in p.queue.places(m): raise KeyError("there is no such place")
+        if b["section"] not in {r[0] for r in db.execute("select code from qu_sections where place=?", (b["place"],))}: raise ValueError(F.QUEUE_SAYS["section"])
+        if "@" not in b["contact"] and sum(c.isdigit() for c in b["contact"]) < 6: raise ValueError(F.QUEUE_SAYS["contact"])
+        r = p.queue.join(m, b["place"], b["section"], "link", b["contact"].strip(), b.get("language") or "en")
+        if r["state"] != "sent": raise ValueError(F.QUEUE_SAYS.get(r.get("reason"), "the queue gives no ticket now"))
+        return asked(r["join_id"], b["section"])
+    def ticket(i): v = p.queue.ticket(i); return {"id": i, "number": v["number"], "section": v["section"], "state": v["state"], "position": v.get("place"), "about_minutes": v.get("about_minutes"), "counter": v.get("counter_id")}
+    reads("queue:tickets.read", lambda m, q: [ticket(r[0]) for r in db.execute("select ticket_id from qu_tickets where merchant=? order by rowid", (m,)).fetchall()] + [asked(x["join_id"], x["section"]) for at in p.queue.places(m) for x in p.queue.pending(at)])
+    writes("queue:tickets.write", take_ticket)
     reads("attendance:people.read", lambda m, q: [{"id": x["member_id"], "place": x["place_id"], "state": x["state"]} for x in p.attendance.live(m)["people"]])
     reads("attendance:checkins.read", lambda m, q: [dict(zip(("id", "person", "place", "in_at", "out_at", "minutes"), (*r[:3], int(r[3]), r[4] and int(r[4]), r[5]))) for r in db.execute("select record_id,member,place,in_at,out_at,minutes from at_records where merchant=? order by rowid", (m,)).fetchall()])
     reads("attendance:visitors.read", lambda m, q: [{"id": x["visitor_id"], "place": x["place_id"], "in_at": int(x["in_at"])} for x in p.attendance.inside(m)["visitors"]])
@@ -337,6 +347,16 @@ def register(p):
         i = p.vote.create(m, "api", b["kind"], b["method"], b["choices"]); return {"id": i, "kind": b["kind"], "state": p.vote.votes[i]["state"]}
     writes("hr:staff.write", join_staff); writes("voting:votes.write", make_vote)
     reads("developer:apps.read", lambda m, q: [{"id": i, "name": n, "on": o == "on", "permissions": json.loads(sc), "made_at": int(at)} for i, n, sc, o, at in d.db.execute("select app,name,scopes,state,at from dv_apps where own=? order by at", (m,)).fetchall()])
+    def used(m, method, path, body):
+        """How many calls the business's own apps made on each day of a month, those that were refused among them."""
+        if method != "GET": raise D.ApiError("wrong_method")
+        _, q = _ask(path); month = q.get("month") or time.strftime("%Y-%m", time.gmtime())
+        try: a = dt.date.fromisoformat(month + "-01")
+        except ValueError: raise ValueError("month is a month such as 2027-01") from None
+        z = (a.replace(day=28) + dt.timedelta(days=4)).replace(day=1); at = lambda x: calendar.timegm(x.timetuple()); days = {}
+        for day_, n, no in d.db.execute("select cast(l.at/86400 as integer), count(*), sum(l.status>=400) from dv_log l join dv_apps x on x.app=l.app where x.own=? and l.env='live' and l.at>=? and l.at<? group by 1 order by 1", (m, at(a), at(z))): days[time.strftime("%Y-%m-%d", time.gmtime(day_ * 86400))] = {"calls": n, "refused": no}
+        return {"month": month, "days": days, "calls": sum(x["calls"] for x in days.values())}
+    d.route("developer:usage.read", used)
     def shop(m, method, path, body):
         """What everyone sees of a shop: its name, how much it sells and its stars; one that is closed or deleted is not here."""
         one, _ = _ask(path)

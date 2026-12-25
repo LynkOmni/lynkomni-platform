@@ -19306,7 +19306,7 @@
              "state": {
               "type": "string"
              },
-             "place": {
+             "position": {
               "type": [
                "integer",
                "null"
@@ -19330,7 +19330,7 @@
              "number",
              "section",
              "state",
-             "place",
+             "position",
              "about_minutes",
              "counter"
             ]
@@ -19398,17 +19398,26 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "place": {
+          "type": "string"
+         },
+         "section": {
+          "type": "string"
+         },
+         "contact": {
+          "type": "string"
+         },
+         "language": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "place",
+         "section",
+         "contact"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -19504,7 +19513,7 @@
           "state": {
            "type": "string"
           },
-          "place": {
+          "position": {
            "type": [
             "integer",
             "null"
@@ -19528,86 +19537,10 @@
           "number",
           "section",
           "state",
-          "place",
+          "position",
           "about_minutes",
           "counter"
          ]
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
-   "patch": {
-    "operationId": "queue_tickets_change",
-    "tags": [
-     "LynkQueue"
-    ],
-    "security": [
-     {
-      "key": [
-       "queue:tickets.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
         }
        }
       }

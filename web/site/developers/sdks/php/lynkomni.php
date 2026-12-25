@@ -53,7 +53,7 @@ const APIS = [
   "usernames" => ["shops" => "lg"],
   "documents" => ["files" => "lgm", "documents" => "lgmc", "signatures" => "mc"],
   "attendance" => ["people" => "lgmc", "checkins" => "lg", "visitors" => "lg", "hours" => "lg"],
-  "queue" => ["places" => "lg", "tickets" => "lgmc", "waits" => "lg"],
+  "queue" => ["places" => "lg", "tickets" => "lgm", "waits" => "lg"],
   "survey" => ["surveys" => "lgmc", "answers" => "lg", "results" => "lg"],
   "exchange" => ["rates" => "lg", "quotes" => "mc", "transfers" => "lgmc", "recipients" => "lg"],
   "bet" => ["shops" => "lg", "bets" => "lg", "tickets" => "lg", "payouts" => "lg", "referrals" => "lg", "settlements" => "lg"],

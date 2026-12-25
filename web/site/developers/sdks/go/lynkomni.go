@@ -329,7 +329,7 @@ func apis(c *Client) Apis {
 		Usernames:  UsernamesAPI{Shops: r("usernames", "shops", "lg")},
 		Documents:  DocumentsAPI{Files: r("documents", "files", "lgm"), Documents: r("documents", "documents", "lgmc"), Signatures: r("documents", "signatures", "mc")},
 		Attendance: AttendanceAPI{People: r("attendance", "people", "lgmc"), Checkins: r("attendance", "checkins", "lg"), Visitors: r("attendance", "visitors", "lg"), Hours: r("attendance", "hours", "lg")},
-		Queue:      QueueAPI{Places: r("queue", "places", "lg"), Tickets: r("queue", "tickets", "lgmc"), Waits: r("queue", "waits", "lg")},
+		Queue:      QueueAPI{Places: r("queue", "places", "lg"), Tickets: r("queue", "tickets", "lgm"), Waits: r("queue", "waits", "lg")},
 		Survey:     SurveyAPI{Surveys: r("survey", "surveys", "lgmc"), Answers: r("survey", "answers", "lg"), Results: r("survey", "results", "lg")},
 		Exchange:   ExchangeAPI{Rates: r("exchange", "rates", "lg"), Quotes: r("exchange", "quotes", "mc"), Transfers: r("exchange", "transfers", "lgmc"), Recipients: r("exchange", "recipients", "lg")},
 		Bet:        BetAPI{Shops: r("bet", "shops", "lg"), Bets: r("bet", "bets", "lg"), Tickets: r("bet", "tickets", "lg"), Payouts: r("bet", "payouts", "lg"), Referrals: r("bet", "referrals", "lg"), Settlements: r("bet", "settlements", "lg")},
@@ -756,7 +756,7 @@ type QueueTickets struct {
 	Number       string  `json:"number"`
 	Section      string  `json:"section"`
 	State        string  `json:"state"`
-	Place        *int64  `json:"place,omitempty"`
+	Position     *int64  `json:"position,omitempty"`
 	AboutMinutes *int64  `json:"about_minutes,omitempty"`
 	Counter      *string `json:"counter,omitempty"`
 }
@@ -910,6 +910,12 @@ type DocumentsDocumentsNew struct {
 	DueDay     string  `json:"due_day"`
 	RecordKind *string `json:"record_kind,omitempty"`
 	Record     *string `json:"record,omitempty"`
+}
+type QueueTicketsNew struct {
+	Place    string  `json:"place"`
+	Section  string  `json:"section"`
+	Contact  string  `json:"contact"`
+	Language *string `json:"language,omitempty"`
 }
 type VotingVotesNew struct {
 	Kind    string `json:"kind"`
