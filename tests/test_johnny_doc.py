@@ -14,7 +14,7 @@ T = 1_800_000_000
 class Johnny(unittest.TestCase):
     def setUp(self): self.p = Platform(); self.d = self.p.docs
     def test_doc_13_a_permission_disappears_by_mistake(self):
-        now = R.facts(); old = {k: "2026-12-23" for k in now}; gone = [k for k in now if k.startswith("permission:stock:")]; self.assertEqual(len(gone), 6)                                    # LynkStock's six permissions
+        now = R.facts(); old = {k: "2026-12-23" for k in now}; gone = [k for k in now if k.startswith("permission:stock:")]; self.assertEqual(len(gone), 7)                                    # LynkStock's seven permissions
         self.assertEqual(len(R.merge(old, [k for k in now if k not in gone], {}, "2026-12-24")[1]), 6); self.assertEqual(len(R.merge(old, [k for k in now if k not in gone], {k: "2027-12-24" for k in gone}, "2026-12-24")[1]), 6)      # announced, but its day has not come
         self.assertEqual(R.merge(old, [k for k in now if k not in gone], {k: "2027-12-24" for k in gone}, "2027-12-24")[1], []); self.assertEqual(R.ended_problems({gone[0]: "2027-06-24"}, {gone[0]: "2026-12-24"}), [f"{gone[0]} ends sooner than 12 months after it was announced"])
     def test_doc_14_a_new_notice_tells_every_reader_by_itself(self):
