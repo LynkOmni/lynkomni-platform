@@ -380,7 +380,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
             pg.click(f'[data-act="wy:su:next:{stp}"]'); check(f"signup after {stp}")
         # PASSWORD UPDATE 107: the password step with its meter and every problem shown, then the optional passkey
         pg.fill("#wyPwsu", "password123"); check("signup password typing"); pg.click('[data-act="wy:su:next:password"]'); check("signup password errors")
-        pg.fill("#wyPwsu", "copper kettle on a windy hill"); pg.fill("#wyPwsu2", "copper kettle on a windy hill"); pg.click('[data-act="wy:pw:show"]'); check("signup password shown")
+        pg.fill("#wyPwsu", "copper kettle on a windy hill"); pg.fill("#wyPwsu2", "copper kettle on a windy hill"); pg.click('[data-eye="wyPwsu"]'); check("signup password shown")
         pg.click('[data-act="wy:su:next:password"]'); check("signup passkey optional")
         pg.click('[data-act="wy:su:next:passkey"]'); check("signup recovery codes")
         pg.click('[data-act="wy:su:next:recovery"]'); check("signup done")

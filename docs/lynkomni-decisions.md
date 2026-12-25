@@ -4,6 +4,7 @@ Every decision the owner made, newest first. Lines are never deleted: a changed 
 
 | Date | Decision | Applied in |
 |---|---|---|
+| 2026-12-25 | Owner, EYE locked: no Show or Hide button on a field; one LynkOmni eye inside it, at its end, drawn by one shared part, everywhere in LynkOmni. It covers every sensitive thing and everything else that has a Show feature, never has a square behind it, and follows the dark theme. No eye on staff PINs of shared devices, duress PINs, card PINs, one-time codes and basic button phones. It replaces the Show button of the PASSWORD UPDATE (section 107). (v0.461.0) | "Build EYE. Approved and locked by the owner" (25 December 2026, 22:45), "this also applies to all sensitive stuffs and everything else that has the Show feature" (22:47), "Why do we have the square background? It should not be there" (22:58); claude/lynkomni-eye.md, blueprint section 130 |
 | 2026-12-25 | LynkBooking: a passed task means passed on samples; nine tasks still need their place, two belong to section 12, so the service does not count as proven. (v0.452.0) | the LynkBooking session |
 | 2026-12-25 | Health in the cloud stays practice only until the country's health lawyer and the clinical safety officer say yes. (v0.458.0) | MED |
 | 2026-12-25 | Lynk Build M: contract version 28 holds the events LynkBooking, LynkCCTV, LynkExchange and LynkChat asked for; the next free number is 29. (v0.450.0) | claude/lynkomni-lynkbooking-events-v28.md, lane M5's and CHAT's lists |

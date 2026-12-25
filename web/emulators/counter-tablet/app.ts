@@ -15,7 +15,7 @@ import { BUSINESS_TYPES, HANDHELD_TILES, IDLE_LOCK_S, TABS, mayShowConfirmed, pr
 import type { BusinessType, PosEntitlement } from "../../../ts/src/business.js";
 import { chargedWhen, deliveryEntitlement, groupOutcome, kitchenOutput, mayAddRider, mayOpenGroup, mayOpenTable, mayRequestPartnerDelivery, pickQuotes, restaurantLimits, splitNeedsAtLeast } from "../../../ts/src/restaurant.js";
 import { SETUP_STEPS, nextSetupStep, parseVoice } from "../../../ts/src/business.js";
-import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, pick, plain, reducedMotion, appShortFooter } from "../../../ts/src/emulator.js";
+import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, pick, plain, reducedMotion, appShortFooter, toastGone } from "../../../ts/src/emulator.js";
 import type { Build } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { designedState, panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
@@ -94,7 +94,7 @@ function startTrail(): void {
 function goBack(): void { if (!S.unlocked || S.view === "waiting") return; TRAIL?.back(); }
 const named = (p: Product): Product => ({ ...p, name: t(p.name) });
 const money = (n: number): string => C.money(n);
-const toast = (m: string): void => { S.flash = m; draw(); window.setTimeout(() => { S.flash = ""; draw(); }, 1500); };
+const toast = (m: string): void => { S.flash = m; draw(); window.setTimeout(() => { S.flash = ""; toastGone(); }, 1500); };
 
 // ---- the sandbox cloud: stock flags and provider answers
 function onAccepted(e: { type: string; payload: unknown; n: number }): void {

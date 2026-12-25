@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "ce9e95e1a166c4511d07e0b8c015818096c55a6d47f7499abb570dc22c0c8c43",
  "texts": {
   "seo_desc_www-about": "LynkOmni hilft Ihnen, Ihr Geschäft, Ihr Geld und Ihr Leben zu führen, alles in einer App, online oder offline. Von CruxOmni Group.",
   "seo_desc_www-about-facts": "Jede Zahl auf dieser Seite stammt aus unseren eigenen Aufzeichnungen. Sie dürfen diese Seite zitieren.",
@@ -321,6 +321,7 @@
   "ws_ck_device_only": "Nur auf diesem Gerät",
   "ws_ck_draft": "Bewahrt Getipptes, das noch nicht gesendet ist",
   "ws_ck_easy_reading": "Ob die Hilfe Satz für Satz angezeigt wird",
+  "ws_ck_eye_money": "Welche Beträge Sie verborgen haben",
   "ws_ck_eyebrow": "Datenschutz",
   "ws_ck_follows": "Begleitet Sie",
   "ws_ck_gpc": "Sendet Ihr Browser Global Privacy Control, behandelt LynkOmni das als Nein.",

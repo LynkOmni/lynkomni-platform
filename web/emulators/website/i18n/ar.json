@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "ce9e95e1a166c4511d07e0b8c015818096c55a6d47f7499abb570dc22c0c8c43",
  "texts": {
   "seo_desc_www-about": "يساعدك LynkOmni على إدارة عملك وأموالك وحياتك، كلها من تطبيق واحد، متصلًا بالإنترنت أو بدونه. من صنع CruxOmni Group.",
   "seo_desc_www-about-facts": "كل رقم في هذه الصفحة مأخوذ من سجلاتنا. يمكنك الاقتباس من هذه الصفحة.",
@@ -321,6 +321,7 @@
   "ws_ck_device_only": "على هذا الجهاز فقط",
   "ws_ck_draft": "يحفظ ما كتبته ولم ترسله بعد",
   "ws_ck_easy_reading": "ما إذا كانت المساعدة تعرض جملة واحدة في كل مرة",
+  "ws_ck_eye_money": "المبالغ التي أخفيتها",
   "ws_ck_eyebrow": "الخصوصية",
   "ws_ck_follows": "يتبعك",
   "ws_ck_gpc": "إذا أرسل متصفحك Global Privacy Control، تعدّه LynkOmni رفضًا.",

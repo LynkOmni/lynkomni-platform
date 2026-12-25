@@ -41,6 +41,7 @@ import type { PayStep } from "../../../ts/src/personscan.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { eyeOpen } from "../../../ts/src/eye.js";
 import { PageWait, clearDraft } from "../../../ts/src/placeholder.js";
 import { ckPageHtml, ktIssuersHtml, ktReportHtml } from "../../../ts/src/checkpage.js";
 import type { KtLook } from "../../../ts/src/checkpage.js";
@@ -258,7 +259,7 @@ function act(a: string): void {
       if (p?.problem?.step === "open") later(() => { if (p.problem?.step === "open") p.problem = { ...p.problem, step: "offered", offer: { outcome: "refund", amount: Math.floor((p.lines[0]?.price ?? 0) / 2) } }; });
     }
     if (asked === "code" || asked === "cancel") {
-      const o = M.place.at === "order" ? CLOUD.all.get(M.place.order) : undefined; if (o && S.online) { if (asked === "code") CLOUD.showCode(o); else { CLOUD.move(o, "cancelled", "buyer", secs()); if (CLOUD.refund(o)) later(() => CLOUD.refunded(o, !S.fail)); } }
+      const o = M.place.at === "order" ? CLOUD.all.get(M.place.order) : undefined; if (o && S.online) { if (asked === "code") { CLOUD.showCode(o); eyeOpen(`mk-${o.id}`); } else { CLOUD.move(o, "cancelled", "buyer", secs()); if (CLOUD.refund(o)) later(() => CLOUD.refunded(o, !S.fail)); } }
     }
     if (asked === "yes" || asked === "no" || asked === "gotback") {
       const p = M.past.find((x) => M.place.at === "order" && x.order === M.place.order);

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Спачатку дадайце тавар у кошык.",
   "fd_ask_manager": "Менеджар або ўладальнік можа дапамагчы.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Увядзіце ўсю суму, якую даў кліент.",
   "fd_error": "Памылка",
   "fd_example": "Прыклад: {sample}",
+  "fd_eye_caps": "Уключаны вялікія літары.",
+  "fd_eye_hide": "Схаваць",
+  "fd_eye_show": "Паказаць",
   "fd_find": "Знайсці",
   "fd_find_none": "Нічога не знойдзена. Паспрабуйце менш літар.",
   "fd_go_online": "Падключыцеся да інтэрнэту і паспрабуйце зноў.",

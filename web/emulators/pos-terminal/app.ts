@@ -13,7 +13,7 @@ import type { PaymentMethod, PaymentPayload, PaymentStatus, Product, SalePayload
 import { HANDHELD_TILES } from "../../../ts/src/business.js";
 import { AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, combinedLimits, commission, limitCheck, mayHandOverCash } from "../../../ts/src/agent.js";
 import type { AgentState, Limits } from "../../../ts/src/agent.js";
-import { TEST_LANGS, esc, newId, pseudo, publicId, randomBelow } from "../../../ts/src/emulator.js";
+import { TEST_LANGS, esc, newId, pseudo, publicId, randomBelow, toastGone } from "../../../ts/src/emulator.js";
 import { turnFixedHtml } from "../../../ts/src/devicenote.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { shortFooterHtml } from "../../../ts/src/footer.js";
@@ -311,7 +311,7 @@ function scan(): void {
   if (S.screen === "lock") return;
   if (!["sell", "cart"].includes(S.screen)) return;
   S.cart.add(p); S.flash = `${t("scan_added")}: ${p.name}`; draw();
-  window.setTimeout(() => { S.flash = ""; draw(); }, 1600);
+  window.setTimeout(() => { S.flash = ""; toastGone(); }, 1600);
 }
 
 // ---- agent point, collection point, partner finance, credit book --------------------------------------------------
@@ -356,7 +356,7 @@ function redeem(): void {
   if (S.service === "voucher") emit("VoucherRedeemed", { redemption_id: newId(), voucher_id: newId(), amount: 1000, currency: pack().currency });
   else emit("PickupHandedOver", { pickup_id: newId(), order_id: newId(), code_hash: "0".repeat(64) });
   S.flash = t(S.service === "voucher" ? "redeemed" : "handed_over"); S.input = ""; draw();
-  window.setTimeout(() => { S.flash = ""; draw(); }, 1600);
+  window.setTimeout(() => { S.flash = ""; toastGone(); }, 1600);
 }
 
 

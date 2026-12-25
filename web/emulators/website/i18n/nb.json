@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "ce9e95e1a166c4511d07e0b8c015818096c55a6d47f7499abb570dc22c0c8c43",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjelper deg å drive bedriften din, styre pengene dine og livet ditt, alt i én app, på nett eller uten nett. Fra CruxOmni Group.",
   "seo_desc_www-about-facts": "Hvert tall på denne siden kommer fra våre egne registre. Du kan gjerne sitere siden.",
@@ -321,6 +321,7 @@
   "ws_ck_device_only": "Bare på denne enheten",
   "ws_ck_draft": "Tar vare på det du skrev og ikke har sendt ennå",
   "ws_ck_easy_reading": "Om hjelpen vises én setning om gangen",
+  "ws_ck_eye_money": "Hvilke beløp du har skjult",
   "ws_ck_eyebrow": "Personvern",
   "ws_ck_follows": "Følger deg",
   "ws_ck_gpc": "Hvis nettleseren din sender Global Privacy Control, behandler LynkOmni det som Nei.",

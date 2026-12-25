@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "ce9e95e1a166c4511d07e0b8c015818096c55a6d47f7499abb570dc22c0c8c43",
  "texts": {
   "seo_desc_www-about": "LynkOmni vous aide à gérer votre entreprise, votre argent et votre vie, depuis une seule application, en ligne ou hors ligne. Créé par CruxOmni Group.",
   "seo_desc_www-about-facts": "Chaque chiffre de cette page vient de nos propres registres. Vous pouvez citer cette page.",
@@ -321,6 +321,7 @@
   "ws_ck_device_only": "Seulement sur cet appareil",
   "ws_ck_draft": "Garde ce que vous avez tapé et pas encore envoyé",
   "ws_ck_easy_reading": "Si l'aide s'affiche une phrase à la fois",
+  "ws_ck_eye_money": "Quels montants vous avez masqués",
   "ws_ck_eyebrow": "Confidentialité",
   "ws_ck_follows": "Vous suit",
   "ws_ck_gpc": "Si votre navigateur envoie Global Privacy Control, LynkOmni le traite comme un refus.",

@@ -69,7 +69,7 @@
 .pm-tick span { min-inline-size: 0; overflow-wrap: anywhere; }
 .pm-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; align-items: end; }
 .pm-field { display: grid; gap: 6px; min-inline-size: 0; }
-.pm-field > span { font-weight: 600; }
+.pm-field > :is(span:not(.lo-eyebox, .lo-caps), label) { font-weight: 600; }
 .pm-field input, .pm-field select { box-sizing: border-box; inline-size: 100%; min-block-size: 48px; padding-inline: 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 400 16px var(--font-body); }
 .pm-chosen { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .pm-chosen li { display: flex; align-items: center; gap: 8px; padding-inline: 12px 4px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }

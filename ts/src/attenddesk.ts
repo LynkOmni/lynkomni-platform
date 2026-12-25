@@ -13,6 +13,7 @@ import { ATTEND_SETS, IDCN_LENGTH, IDCN_TRIES, PIN_GROUP_SIZE, PIN_LENGTH, PIN_P
 import type { AttendSet, DoorOut, Means } from "./attendance.js";
 import { idcnEntry } from "./peopleparts.js";
 import { noticeHtml, type Notice } from "./errorbox.js";
+import { EYE_DOTS, eyeOnlyHtml, eyeWords } from "./eye.js";
 
 export type AtEmit = (type: string, payload: Record<string, unknown>, origin?: "device" | "server") => void;
 type St = "queued" | "sent" | "accepted" | "confirmed" | "failed";
@@ -372,9 +373,8 @@ export function peopleView(d: AttendDesk, L: AtLook): string {
   const rows = d.people.map((p) => {
     const open = d.open === p.id, req = d.requests.find((r) => r.person === p.id && !r.closed);
     const detail = !open ? "" : `<div class="ph-detail"><p class="sub">${esc(L.t("ppl_at_set"))}: ${esc(L.t(`ppl_set_${p.set}`))} · ${esc(L.t(`ppl_at_doc_${p.idDoc}`))}</p>
-      <p>${esc(L.t("ppl_at_pin"))}: <strong dir="ltr">${d.shown.has(p.id) ? esc(p.pin) : "••••••"}</strong> · IDCN: <strong dir="ltr">${d.shown.has(p.id) ? esc(p.idcn) : "••••••"}</strong></p>
-      <div class="ph-row"><button type="button" class="ghost small" data-act="at:show:${p.id}" ${atOn(d.shown.has(p.id))} ${atOff(!L.mayManage || !L.online || !p.pin)}>${esc(L.t(d.shown.has(p.id) ? "ppl_at_hide" : "ppl_at_show"))}</button>
-        ${p.pinState === "blocked" ? `<button type="button" class="primary small" data-act="at:recreate:${p.id}" ${atOff(!L.mayManage || !L.online)}>${esc(L.t("ppl_at_recreate"))}</button>` : ""}
+      <div class="ph-secret"><span>${esc(L.t("ppl_at_pin"))}: <strong dir="ltr">${d.shown.has(p.id) ? esc(p.pin) : EYE_DOTS}</strong> · IDCN: <strong dir="ltr">${d.shown.has(p.id) ? esc(p.idcn) : EYE_DOTS}</strong></span>${eyeOnlyHtml({ id: `at-${p.id}`, act: `at:show:${p.id}`, on: d.shown.has(p.id), words: eyeWords(L.t, `${L.t("ppl_at_pin")} · IDCN, ${p.name}`), ...(!L.mayManage || !L.online || !p.pin ? { off: L.t(!L.online ? "ppl_at_needs_online" : !p.pin ? "ppl_at_no_pin" : "ppl_at_show_note") } : {}) })}</div>
+      <div class="ph-row">${p.pinState === "blocked" ? `<button type="button" class="primary small" data-act="at:recreate:${p.id}" ${atOff(!L.mayManage || !L.online)}>${esc(L.t("ppl_at_recreate"))}</button>` : ""}
         ${p.pinState === "live" ? SEND_WAYS.map((w) => `<button type="button" class="ghost small" data-act="at:send:${p.id}:${w}" ${atOff(!L.mayManage || !L.online)}>${esc(L.t(`ppl_at_way_${w}`))}</button>`).join("") : ""}</div>
       ${p.sent ? `<p class="sub">${esc(L.t("ppl_at_sent_by", { way: L.t(`ppl_at_way_${p.sent}`) }))}</p>` : ""}${d.note === "coming_soon" ? `<p class="info" role="status">${esc(L.t("coming_soon"))}</p>` : ""}${atOffline(L)}
       <p class="sub">${esc(L.t("ppl_at_show_note"))}</p>

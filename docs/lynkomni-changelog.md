@@ -2,6 +2,21 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.461.1 (2026-12-25)
+Repairs found by the checks.
+- When a short message on the business phone, the counter tablet or the POS terminal ends, only the message goes. The page no longer jumps to the top.
+- LynkExchange, Add a person: the two reasons now show in words.
+- The screen checks run in 32 parts instead of 28, so no part comes close to its time limit.
+
+## v0.461.0 (2026-12-25)
+EYE: the LynkOmni eye shows and hides, inside the field.
+- The Show button under password fields is gone. The eye sits at the end of the field: the open eye means hidden, the eye with the bar means showing. In right-to-left languages it is at the left end. There is never a square behind it, in the light or the dark theme.
+- Each eye shows only its own field, and hides again after 30 seconds without typing, on Continue and when you leave the app.
+- While you type a password you see "7 of 15 characters", its strength right under the box, whether both passwords match, and a Caps Lock note. A short password says exactly how many characters to add.
+- The same eye is on the LynkAttend PIN and IDCN, LynkVCard details, amounts of money (your choice is remembered on that device), gate passes, hand-over codes, what LynkOmni keeps about you, a partner's keys, a work app's secret, and names our staff must ask for. Every look that was recorded is still recorded.
+- No eye on staff PINs, duress PINs, card PINs, one-time codes and phones with buttons only.
+- A new check refuses a Show or Hide button on such a field, and an eye drawn by a screen itself.
+
 ## v0.460.0 (2026-12-25)
 LynkChat in the cloud, second half (CHAT).
 - Shared chats for up to 20 people, one basket with two hands, a request to several shops, refunds as the payment partner tells them, and chat paths.

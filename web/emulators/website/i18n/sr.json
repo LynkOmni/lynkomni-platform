@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "ce9e95e1a166c4511d07e0b8c015818096c55a6d47f7499abb570dc22c0c8c43",
  "texts": {
   "seo_desc_www-about": "LynkOmni вам помаже да водите посао, новац и живот, све из једне апликације, на мрежи или ван ње. Прави га CruxOmni Group.",
   "seo_desc_www-about-facts": "Свака бројка на овој страници долази из наших сопствених евиденција. Ову страницу смете да цитирате.",
@@ -321,6 +321,7 @@
   "ws_ck_device_only": "Само на овом уређају",
   "ws_ck_draft": "Чува оно што сте укуцали, а још нисте послали",
   "ws_ck_easy_reading": "Да ли се помоћ приказује реченицу по реченицу",
+  "ws_ck_eye_money": "Које сте износе сакрили",
   "ws_ck_eyebrow": "Приватност",
   "ws_ck_follows": "Иде са вама",
   "ws_ck_gpc": "Ако ваш прегледач шаље Global Privacy Control, LynkOmni то сматра одговором Не.",

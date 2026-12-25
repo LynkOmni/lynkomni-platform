@@ -29,6 +29,7 @@ import { tokens } from "../../../ts/src/tokens.js";
 import { palette } from "../../../ts/src/branding.js";
 import { emailFieldHtml } from "../../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { eyeMoneyHtml } from "../../../ts/src/eye.js";
 import { Cart, PosError, change, formatMoney, lineTotal, paymentPayload, paymentState, qtyText, quickCash, salePayload, uuid7 } from "../../../ts/src/pos.js";
 import type { PaymentMethod, PaymentPayload, PaymentStatus, Product, SalePayload, UserState } from "../../../ts/src/pos.js";
 import { adjust, afterSale, canChangeSettings, canSeeProfit, counted, daySummary, homeBlocks, insight, maySync, mode, pending, stockAlerts, stockState } from "../../../ts/src/merchant.js";
@@ -43,7 +44,7 @@ import { REGISTER } from "../../../ts/src/tracking.generated.js";
 import { trackerHtml, trackerLine } from "../../../ts/src/trackview.js";
 import { AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, combinedLimits, commission, floatForecastDays, limitCheck, lowFloat, mayHandOverCash } from "../../../ts/src/agent.js";
 import type { AgentState, Limits } from "../../../ts/src/agent.js";
-import { TEST_LANGS, esc, newId, pick, pseudo, publicId, randomBelow, randomBytes } from "../../../ts/src/emulator.js";
+import { TEST_LANGS, esc, newId, pick, pseudo, publicId, randomBelow, randomBytes, toastGone } from "../../../ts/src/emulator.js";
 import { ADS } from "../../../ts/src/ads.generated.js";
 import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { shortFooterHtml } from "../../../ts/src/footer.js";
@@ -300,7 +301,7 @@ const level = (id: string): number => S.levels[id] ?? 0;
 const unread = (): number => S.threads.reduce((a, th) => a + th.unread, 0);
 const unreadNotices = (): number => S.notices.filter((n) => !n.read).length;
 const shop = (): string => S.shopName || BUSINESSES[S.business] || "";
-const toast = (msg: string): void => { S.flash = msg; draw(); window.setTimeout(() => { S.flash = ""; draw(); }, 1600); };
+const toast = (msg: string): void => { S.flash = msg; draw(); window.setTimeout(() => { S.flash = ""; toastGone(); }, 1600); };
 const notice = (key: string, vars: Record<string, string | number> = {}, extra: Partial<Notice> = {}): void => { S.notices.unshift({ id: newId(), key, vars, at: Date.now(), read: false, ...extra }); };
 /** Every automation run is shown in history with "Why did this happen?" (45 D); ids come from catalog/automations.v1.json. */
 const run = (auto: string): void => { if (!S.autoOff.has(auto)) S.runs.unshift({ auto, at: Date.now() }); };
@@ -950,7 +951,7 @@ function bookDelivery(): void {
 function home(): string {
   if (office()) return officeHome();
   const blocks = homeBlocks(S.role, S.perms), sm = summary(), out: string[] = [`<p class="greet">${esc(t("hello", { shop: shop() }))}</p>`, DSH.searchField()];
-  const kpis = blocks.filter((b) => b === "sales" || b === "profit").map((b) => `<div class="card kpi" data-item="${b === "sales" ? "today_sales" : "today_profit"}"${b === "sales" ? ' data-ask="number:today_sales"' : ""}><span>${esc(t(b === "sales" ? "today_sales" : "today_profit"))}</span><strong>${esc(money(b === "sales" ? sm.total : sm.profit))}</strong>${b === "sales" ? `<small>${esc(t("sales_count", { n: sm.count }))}</small>` : ""}</div>`);
+  const kpis = blocks.filter((b) => b === "sales" || b === "profit").map((b) => `<div class="card kpi" data-item="${b === "sales" ? "today_sales" : "today_profit"}"${b === "sales" ? ' data-ask="number:today_sales"' : ""}><span>${esc(t(b === "sales" ? "today_sales" : "today_profit"))}</span><strong>${eyeMoneyHtml(t, { id: b === "sales" ? "today_sales" : "today_profit", value: money(b === "sales" ? sm.total : sm.profit), name: t(b === "sales" ? "today_sales" : "today_profit") })}</strong>${b === "sales" ? `<small>${esc(t("sales_count", { n: sm.count }))}</small>` : ""}</div>`);
   if (kpis.length) out.push(kpis.length === 2 ? `<div class="duo">${kpis.join("")}</div>` : kpis.join(""));
   if (blocks.includes("sales")) out.push(LA.answer === "number:today_sales" ? laSalesAnswer() : `<div data-item="ask_about">${askButtonHtml(laLook(), "number", "today_sales")}</div>`);
   for (const b of blocks) {
@@ -990,7 +991,7 @@ function sgpLook(): SgLook {
 function officeHome(): string {
   const paid = S.invoices.filter((v) => v.state === "confirmed").reduce((a, v) => a + v.amount, 0), waiting = S.invoices.filter((v) => v.state !== "confirmed").length;
   return `${topBar(t("tab_home"))}<div class="body">${practiceBanner()}<p class="greet">${esc(t("hello", { shop: shop() }))}</p>${DSH.searchField()}
-    <div class="duo"><div class="card kpi" data-item="today_sales"><span>${esc(t("money_in"))}</span><strong>${esc(money(paid))}</strong></div><div class="card kpi" data-item="today_profit"><span>${esc(t("money_out"))}</span><strong>${esc(money(0))}</strong></div></div>
+    <div class="duo"><div class="card kpi" data-item="today_sales"><span>${esc(t("money_in"))}</span><strong>${eyeMoneyHtml(t, { id: "money_in", value: money(paid), name: t("money_in") })}</strong></div><div class="card kpi" data-item="today_profit"><span>${esc(t("money_out"))}</span><strong>${eyeMoneyHtml(t, { id: "money_out", value: money(0), name: t("money_out") })}</strong></div></div>
     <button class="big" data-act="newinvoice" data-item="new_sale">${icon("ui-plus")}<span>${esc(t("new_invoice"))}</span></button>
     <button class="card rowbtn" data-act="tab:invoices" data-item="stock_alerts">${icon("ui-receipt")}<span class="main"><span class="nm">${esc(t("tab_invoices"))}</span><span class="sub">${esc(waiting ? t("waiting_send", { n: waiting }) : t("no_invoices"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>
     <button class="card rowbtn" data-act="tab:books" data-item="insight">${icon("ui-doc")}<span class="main"><span class="nm">${esc(t("tab_books"))}</span><span class="sub">${esc(t("office_note"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>

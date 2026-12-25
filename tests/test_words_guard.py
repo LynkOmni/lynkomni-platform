@@ -41,6 +41,20 @@ def word_names(emulator):
 
 
 class WordsGuard(unittest.TestCase):
+    def test_every_reason_the_exchange_phone_gives_has_its_words(self):
+        """A reason is written as a pair of word names in a table, so it is checked by itself (owner's rule: no raw word name)."""
+        with open(os.path.join(ROOT, "ts", "src", "xcphone.ts"), encoding="utf-8") as f:
+            table = re.search(r"const XV_WHY[^\n]*", f.read()).group(0)
+        keys = set(re.findall(r'"([a-z]+_[a-z_]+)"', table)); self.assertGreater(len(keys), 10)
+        import json
+        have = set()
+        for folder in ("exchange", "fields", "pos", os.path.join("emulators", "exchange-phone")):
+            path = os.path.join(ROOT, "web", folder, "strings.en.json")
+            if os.path.isfile(path):
+                with open(path, encoding="utf-8") as f:
+                    have |= set(json.load(f))
+        self.assertEqual(sorted(keys - have), [])
+
     def test_every_word_a_page_uses_is_packed_into_it(self):
         missing = {}
         for emu in EMULATORS:
