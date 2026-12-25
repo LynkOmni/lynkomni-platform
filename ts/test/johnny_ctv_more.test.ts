@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { LiveCameras } from "../src/camlive.js";
 import { LiveCameraAlarms } from "../src/camalarmlive.js";
 import { LiveCameraWatch } from "../src/camwatchlive.js";
+import { LiveMonitoring } from "../src/cammonitor.js";
 import { LiveCameraCases } from "../src/camcaselive.js";
 import { sha256, shaHex, shaUtf8 } from "../src/sha256.js";
 
@@ -165,4 +166,28 @@ test("a camera signs its own video: a change, a swapped camera and a stop are to
   // ten pieces: one before it signed, three in the stop, five right... and one that does not fit
   const p = C.pack({ cameras: [cam], start: T0, end: t, reason: "Till" }, "o"); assert.ok(p.ok); assert.deepEqual(C.packs[0]!.signed, { right: 5, wrong: 1, none: 4 }); assert.equal(C.packs[0]!.pieces.length, 10);
   t += D; assert.equal(C.signature(cam).state, "none");                    // a day later nothing is left to complain about
+});
+
+test("CTV-39: a monitoring company handles 200 alarms in one night and sends nobody for a cat", () => {
+  let t = T0; const now = (): number => t, told: string[] = [];
+  const clients = Array.from({ length: 20 }, (_, i) => {
+    const C = new LiveCameras([{ id: "o", role: "owner" }], "k", now, "Max"), site = C.addSite({ name: `Yard ${i}` }, "o").id!, cams = Array.from({ length: 5 }, (_, k) => C.addCamera({ site, name: `C${k}`, place: "public", kbps: 1000 }, "o").id!), A = new LiveCameraAlarms(C), W = new LiveCameraWatch(A, "k"); C.setMode(site, "closed", "o");
+    for (const camera of cams) A.addZone({ camera, kind: "intrusion", points: [[0, 0], [10_000, 0], [10_000, 10_000], [0, 10_000]] }, "o"); assert.ok(W.open({ who: "watchers", kind: "monitoring", cameras: cams, alarms: true, until: T0 + D }, "o").ok);
+    return { id: `k${i}`, name: `Yard ${i}`, watch: W, call: ["Grace"], guard: true, cams, A };
+  });
+  const M = new LiveMonitoring("watchers", [{ id: "a", role: "operator" }, { id: "b", role: "operator" }, { id: "l", role: "lead" }], clients, now, (c) => { told.push(c.done!.what); });
+  // Every three minutes somebody or something is seen, 200 times: ten hours. Each time a cat crosses another camera of the same client first.
+  // Ten of the 200 are thieves (every twentieth). The other 190 the recognition took for a person: a bush, a coat on a line, 40 times a big cat.
+  let cats = 0;
+  for (let i = 0; i < 200; i += 1) {
+    t = T0 + i * 180; const k = clients[i % 20]!, cam = k.cams[Math.floor(i / 20) % 5]!, thief = i % 20 === 7, who = i % 2 ? "b" : "a";
+    k.A.sight({ id: `cat${i}`, camera: k.cams[(Math.floor(i / 20) + 1) % 5]!, t, track: `cat${i}`, kind: "animal", at: [5000, 5000], sure: 95 }); cats += 1;
+    k.A.sight({ id: `s${i}`, camera: cam, t, track: `s${i}`, kind: "person", at: [5000, 5000], sure: 85 }); assert.equal(M.open().length, 1, `alarm ${i}`);
+    const o = M.open()[0]!, c = M.take(o.client.id, o.alarm.id, who).id!; assert.equal(M.take(o.client.id, o.alarm.id, who === "a" ? "b" : "a").why, "somebody_has_it"); assert.equal(M.send(c, who).why, "look_first");
+    t += 20; assert.ok(M.look(c, who).ok);
+    if (thief) { assert.ok(M.called(c, i === 7 ? false : true, who).ok); assert.ok(M.send(c, who).ok); assert.ok(M.finish(c, "real", "Somebody at the gate", who).ok); } else { if (i === 0) assert.equal(M.finish(c, "false", "", who).why, "reason_missing"); assert.ok(M.finish(c, "false", i % 5 === 0 ? "A cat" : "A bush", who).ok); }
+  }
+  assert.equal(cats, 200); assert.equal(M.cases.length, 200); assert.equal(M.open().length, 0); assert.equal(told.filter((x) => x === "real").length, 10);
+  assert.equal(M.cases.filter((c) => c.sent !== null).length, 10); assert.ok(M.cases.every((c) => c.sent === null || c.done!.what === "real")); assert.equal(M.cases.filter((c) => c.done!.note === "A cat").length, 40);      // 0, 5, 10 ... 195
+  assert.deepEqual(M.report("k7", T0, T0 + D), { alarms: 10, wait_s: 20, nothing: 0 }); assert.deepEqual(M.report("k5", T0, T0 + D), { alarms: 10, wait_s: 20, nothing: 10 });
 });

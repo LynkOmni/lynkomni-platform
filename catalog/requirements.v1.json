@@ -14508,6 +14508,19 @@
    "report": "ts/test/johnny_ctv.test.ts; project doc claude/lynkomni-lynkcctv-tasks.md"
   },
   {
+   "id": "CTV-23",
+   "title": "An ordinary computer says it can watch 12 cameras, not 16",
+   "does": "A computer with four cores measures its own looking and says how many cameras it can watch",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "It says 12; with 12 no look is ever late, with 16 it falls behind by 19.5 seconds in the first minute (a worked queue, not a real computer yet)",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_cctv_site.py"
+  },
+  {
    "id": "CTV-24",
    "title": "An alert in the owner's own words",
    "does": "An owner writes an alert in Kinyarwanda, tries it on last week, sees that a car calls every day, and changes it to a van before switching it on",
@@ -14584,6 +14597,19 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-30",
+   "title": "Twelve cameras with the habits of six makers",
+   "does": "A shop owner connects twelve simulated cameras with only an address and the password on the sticker, and misreads one sticker",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "All twelve show a real picture, the one mistake is named, no camera locks itself and none leads LynkCCTV off the site",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_cctv_site.py"
   },
   {
    "id": "CTV-31",
@@ -14671,6 +14697,19 @@
     "lynkcctv"
    ],
    "passes": "The guard is refused, only the manager sees clearly, and the owner reads who, when and why",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-39",
+   "title": "200 alarms in one night, and nobody sent for a cat",
+   "does": "A monitoring company with two operators handles 200 alarms of 20 clients in ten hours",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "Every alarm is looked at within 20 seconds by one operator, a guard goes to the ten real ones only, and each client reads the right report",
    "step": 10,
    "proves": [],
    "status": "passed",
