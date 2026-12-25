@@ -36,6 +36,8 @@ import type { fpOpen } from "../../../ts/src/flightpage.js";
 import type { StayPart, hsOpen } from "../../../ts/src/bookstay.js";
 import type { CabPart, tpOpen } from "../../../ts/src/bookcab.js";
 import type { CbRide } from "../../../ts/src/cablive.js";
+import type { mpOpen } from "../../../ts/src/bookhub.js";
+import type { MoreHub } from "../../../ts/src/bookmore.js";
 import type { CarPart, cpOpen } from "../../../ts/src/bookcar.js";
 import type { LrSvc, RidePart, lrOpen } from "../../../ts/src/bookride.js";
 import type { FlightView } from "../../../ts/src/flightview.js";
@@ -50,11 +52,11 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const SAMPLES = ["home", "home_next", "results", "typed", "none", "choices", "soon", "nights", "seats", "table", "class", "full", "pay_review", "pay_waiting", "pay_done", "pay_failed", "held", "ticket", "ticket_place", "check_in", "checked_in", "chat", "own_page", "changing", "cancelling", "cancelled", "refunded", "cheaper", "mine", "mine_empty", "late", "late_breaks", "part_gone", "alerts", "alerts_empty", "alert_told", "plan", "plan_out", "plan_over", "plan_kept", "map", "way", "way_booking", "way_none", "share_ask", "share", "share_part", "share_paid", "other_pays", "flights", "flight_problem", "flight_list", "flight_offer", "flight_risks", "flight_who", "flight_name", "flight_held", "flight_price", "flight_pay", "flight_making", "flight_ticket", "flight_moved", "flight_dropped", "flight_cancel", "flight_refund", "flight_late", "flight_back", "flight_fixed", "flight_less", "flight_help_ask", "flight_help", "flight_help_no", "flight_split", "flight_two", "stay_home", "stay_there", "stay_longer", "stay_taken", "stay_early", "stay_wrong", "stay_found", "stay_moved", "stay_outage", "stay_host_moved", "ride", "ride_none", "ride_trip", "ride_pay", "ride_ticket", "ride_bag", "ride_cancel", "ride_late", "ride_closed", "ride_left", "ride_moved", "ride_train", "ride_ferry", "ride_first", "ride_bed", "ride_platform", "ride_delay", "ride_help", "ride_help_no", "ride_car", "ride_car_ticket", "rent", "rent_young", "rent_none", "rent_offer", "rent_bike", "rent_pay", "rent_booked", "rent_cancel", "rent_out", "rent_longer", "rent_promised", "rent_accident", "rent_report", "rent_helped", "rent_bill", "rent_paid", "message", "message_bad", "message_good", "cab", "cab_place", "cab_none", "cab_offer", "cab_pay", "cab_comes", "cab_other", "cab_here", "cab_way", "cab_new_price", "cab_quiet", "cab_card", "cab_cancel", "cab_done", "cab_lost", "cab_wrong", "cab_credit", "xfer", "xfer_wrong", "xfer_bags", "xfer_offer", "xfer_early", "xfer_booked", "xfer_old", "xfer_moved", "xfer_night", "xfer_cancelled"] as const;
+const SAMPLES = ["home", "home_next", "results", "typed", "none", "choices", "soon", "nights", "seats", "table", "class", "full", "pay_review", "pay_waiting", "pay_done", "pay_failed", "held", "ticket", "ticket_place", "check_in", "checked_in", "chat", "own_page", "changing", "cancelling", "cancelled", "refunded", "cheaper", "mine", "mine_empty", "late", "late_breaks", "part_gone", "alerts", "alerts_empty", "alert_told", "plan", "plan_out", "plan_over", "plan_kept", "map", "way", "way_booking", "way_none", "share_ask", "share", "share_part", "share_paid", "other_pays", "flights", "flight_problem", "flight_list", "flight_offer", "flight_risks", "flight_who", "flight_name", "flight_held", "flight_price", "flight_pay", "flight_making", "flight_ticket", "flight_moved", "flight_dropped", "flight_cancel", "flight_refund", "flight_late", "flight_back", "flight_fixed", "flight_less", "flight_help_ask", "flight_help", "flight_help_no", "flight_split", "flight_two", "stay_home", "stay_there", "stay_longer", "stay_taken", "stay_early", "stay_wrong", "stay_found", "stay_moved", "stay_outage", "stay_host_moved", "ride", "ride_none", "ride_trip", "ride_pay", "ride_ticket", "ride_bag", "ride_cancel", "ride_late", "ride_closed", "ride_left", "ride_moved", "ride_train", "ride_ferry", "ride_first", "ride_bed", "ride_platform", "ride_delay", "ride_help", "ride_help_no", "ride_car", "ride_car_ticket", "rent", "rent_young", "rent_none", "rent_offer", "rent_bike", "rent_pay", "rent_booked", "rent_cancel", "rent_out", "rent_longer", "rent_promised", "rent_accident", "rent_report", "rent_helped", "rent_bill", "rent_paid", "message", "message_bad", "message_good", "cab", "cab_place", "cab_none", "cab_offer", "cab_pay", "cab_comes", "cab_other", "cab_here", "cab_way", "cab_new_price", "cab_quiet", "cab_card", "cab_cancel", "cab_done", "cab_lost", "cab_wrong", "cab_credit", "xfer", "xfer_wrong", "xfer_bags", "xfer_offer", "xfer_early", "xfer_booked", "xfer_old", "xfer_moved", "xfer_night", "xfer_cancelled", "show", "show_one", "show_pay", "show_ticket", "show_pass", "show_link", "show_passed", "show_moved", "show_off", "show_back", "show_line", "show_place", "show_adult", "film", "film_one", "film_lonely", "film_young", "film_basket", "film_pay", "film_ticket", "film_eaten", "film_bring", "film_stopped", "film_again", "film_cancel", "film_friends", "film_fvote", "film_fpart", "film_fpaid"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 let B: BcState = bcStart();
-const P = { step: null as PayStep | null, way: "", id: "", at: 0, booking: "", notified: false, due: 0, flight: "", ride: "", car: "", cab: "" };
+const P = { step: null as PayStep | null, way: "", id: "", at: 0, booking: "", notified: false, due: 0, flight: "", ride: "", car: "", cab: "", more: "" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -162,6 +164,21 @@ function cabPay(): void {
 }
 function cabBack(id: string, n: number): void { const V = cabs(); window.setTimeout(() => { if (S.fail || !V) return; V.refunded(id); LOG.emit("BookingRefunded", { booking_id: id, amount: n, currency: cur() }, "server"); draw(); }, 6000); }
 
+// ---- events, cinema and what follows (ts/src/bookhub.ts): one later part and one way to pay for all of them
+export const MORE_WORDS = ["co_unit_tickets", "hm_o_water", "bo_why_full", "bo_why_past", "bo_cancel_booking", "bo_s_confirmed", "bo_s_cancelled"] as const;
+let MV: MoreHub | null = null, MORE = false;
+const more = (): MoreHub | null => { if (MV || !lateReady()) return MV; MV = late<typeof mpOpen>("mpOpen")({ look, me: WHO, by: BY, online: () => S.online, now, zone: () => C.pack().tz, currency: cur, unit: () => unit(1), code: () => ticketCode().slice(0, 6) }); return MV; };
+const MORE_SVCS = ["event", "cinema"], MORE_STATES = ["show", "film"];
+function morePay(): void {
+  const V = more(), id = P.more, due = P.due, o = V?.order(id); if (P.step !== "review" || !S.online || !V || !o) return; const first = !o.paid; P.step = payMove("review", "waiting"); P.id = newId(); const ref = P.id;
+  LOG.emit("CheckoutPaymentAsked", { payment_id: ref, amount: due, currency: cur() }, "server");
+  window.setTimeout(() => {
+    if (!S.fail) { const ok = V.of(id)!.paid(id, due, ref); if (ok && first && o.state === "booked") LOG.emit("BookingConfirmed", { booking_id: id, kind: o.svc, starts_at: new Date(o.at * 1000).toISOString(), guests: Math.max(1, o.codes.length), source: "lynkbooking", total: o.total, currency: cur() }, "server"); if (!ok) window.setTimeout(() => { LOG.emit("BookingRefunded", { booking_id: id, amount: due, currency: cur() }, "server"); draw(); }, 6000); }
+    LOG.emit("PaymentStatusChanged", { payment_id: ref, from_status: "pending_confirmation", to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server"); if (P.id === ref && P.step === "waiting") { P.step = payMove("waiting", S.fail ? "failed" : "done"); P.at = Date.now(); } draw();
+  }, 1200);
+}
+function moreBack(id: string, n: number): void { const V = more(); window.setTimeout(() => { if (S.fail || !V) return; V.of(id)?.refunded(id); LOG.emit("BookingRefunded", { booking_id: id, amount: n, currency: cur() }, "server"); draw(); }, 6000); }
+
 // ---- LynkMap (ts/src/bookway.ts): it arrives after the first screen and is opened when a map is first shown
 let WAY: BookWay | null = null, HERE: LocPlace | null = null, SITE: AccessState = "ask";
 const mapHost: FmHost = { t: { in: () => t("bc_map_in"), out: () => t("bc_map_out"), all: () => t("bc_map_all") }, dark: () => S.dark, locale: () => C.locale(), font: "Inter, sans-serif", still: () => matchMedia("(prefers-reduced-motion: reduce)").matches };
@@ -228,13 +245,13 @@ function town(): void {
 }
 /** How far each place is, from where the person starts; until then from the middle of the sample town. */
 function far(): void { const from = start()?.at ?? CORNER; for (const l of F.listings) if (l.at) l.metres = locDistanceM(from, l.at); }
-const view = (): BcWorld => ({ F, stay: stays(), trips: (RV?.trips() ?? "") + (XV?.trips() ?? "") + (CV?.trips() ?? "") + (FV?.trips() ?? ""), linkCode: () => shaHex(sha256(shaUtf8(newId()))).slice(0, 32), map: needsMap() && mapOpen() ? { from: start(), streets: () => mapOpen()!.streets().map((x) => x.name).filter(Boolean), way: (to, mode, at) => { const f = start(); return f ? mapOpen()!.way(f.at, to, mode, at) : null; } } : null, me: WHO, online: S.online, decimals: decimals(), currency: cur(), codes: CODES, alerts: S.tier !== "free", open: (svc) => { const p = bfService(svc)!; return !S.realUser || !p.partner || (C.pack().ready[p.partner]?.ok ?? false); } });
+const view = (): BcWorld => ({ F, stay: stays(), trips: (RV?.trips() ?? "") + (XV?.trips() ?? "") + (MV?.trips() ?? "") + (CV?.trips() ?? "") + (FV?.trips() ?? ""), linkCode: () => shaHex(sha256(shaUtf8(newId()))).slice(0, 32), map: needsMap() && mapOpen() ? { from: start(), streets: () => mapOpen()!.streets().map((x) => x.name).filter(Boolean), way: (to, mode, at) => { const f = start(); return f ? mapOpen()!.way(f.at, to, mode, at) : null; } } : null, me: WHO, online: S.online, decimals: decimals(), currency: cur(), codes: CODES, alerts: S.tier !== "free", open: (svc) => { const p = bfService(svc)!; return !S.realUser || !p.partner || (C.pack().ready[p.partner]?.ok ?? false); } });
 const look = (): BcLook => ({ t, esc, icon: (id) => icon(id), lang: W.htmlLang(), locale: C.locale(), money: (n, c) => C.money(n, c), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), amountHint: hintFor("amount", t, W.htmlLang()), reg: CHAT, logo: (name) => avatarHtml({ name, shape: "square", size: "s" }),
   chat: { t, icon, chip, clock: (at: number) => C.clock(at), ...(matchMedia("(prefers-reduced-motion: reduce)").matches ? { reducedMotion: true } : {}) } });
 const amount = (s: string): number | null => bfAmount(bfDigits(s).replace(/٫/g, ".").replace(/٬/g, ","), decimals());
 const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
 const ways = () => paymentOptions(C.pack(), C.pack().sample).filter((m) => m.id !== "cash").map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
-const address = (): string => (P.step ? "/booking?step=pay" : RIDING && RV ? RV.address() : GOING && XV ? XV.address() : RENTING && CV ? CV.address() : FLYING && FV ? FV.address() : FLYING ? "/booking/flight" : bcAddress(B));
+const address = (): string => (P.step ? "/booking?step=pay" : RIDING && RV ? RV.address() : GOING && XV ? XV.address() : MORE && MV ? MV.address() : RENTING && CV ? CV.address() : FLYING && FV ? FV.address() : FLYING ? "/booking/flight" : bcAddress(B));
 const site = (): string => (B.place.at === "shop" && !P.step ? "shop.lynkomni.com" : "lynkomni.com");
 
 /** Money that waits to go back: only the provider's own answer, a little later here, says that it did. */
@@ -287,12 +304,17 @@ function body(): string {
     const o = cabs()?.paying(P.cab), pl = { t, icon, lang: W.htmlLang() }, list = ways(); if (!o) { P.step = null; P.cab = ""; return cabs()?.html() ?? ""; } if (!ready()) return noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:pay" } });
     return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: o.name, handle: "neighbour.taxi", what: o.what, amount: C.money(P.due, cur()), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
   }
+  if (P.step && P.more) {
+    const o = more()?.order(P.more), pl = { t, icon, lang: W.htmlLang() }, list = ways(); if (!o) { P.step = null; P.more = ""; return more()?.html() ?? ""; } if (!ready()) return noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:pay" } });
+    return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: o.by.name, handle: o.by.handle, what: `${o.title}, ${C.date(o.at * 1000)}`, amount: C.money(P.due, cur()), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
+  }
   if (P.step && P.car) {
     const o = cars()?.paying(P.car), pl = { t, icon, lang: W.htmlLang() }, list = ways(); if (!o) { P.step = null; P.car = ""; return cars()?.html() ?? ""; } if (!ready()) return noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:pay" } });
     return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: o.name, handle: "city.cars", what: o.what, amount: C.money(P.due, cur()), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
   }
   if (RIDING) return rides()?.html() ?? "";
   if (GOING) return cabs()?.html() ?? "";
+  if (MORE) return more()?.html() ?? "";
   if (RENTING) return cars()?.html() ?? "";
   if (FLYING) return flyOpen() ? flights()?.html() ?? "" : bcHtml({ ...B, place: { at: "results" }, ask: { ...B.ask, svc: "flight" } }, view(), look());
   if (P.step) {
@@ -308,7 +330,7 @@ function page(): string {
   return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`${site()}${address()}`)}</span></div><div class="pbody"><div>${brandMark(DATA.brand.places, "web-header", S.dark, "plogo", 96)}</div>
     <div class="pwait" data-wait-area data-shape="cards">${body()}</div>${appShortFooter(C)}</div>`;
 }
-type Copy = { B: BcState; P: typeof P; fly: FlightView["S"] | null; ride: RidePart["S"] | null; car: CarPart["S"] | null; cab: CabPart["S"] | null };
+type Copy = { B: BcState; P: typeof P; fly: FlightView["S"] | null; ride: RidePart["S"] | null; car: CarPart["S"] | null; cab: CabPart["S"] | null; more: { now: string; S: object } | null };
 let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "";
 function draw(): void {
   const el = $("#screen"), was = el.querySelector(".pbody")?.scrollTop ?? 0; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
@@ -328,6 +350,8 @@ function act(a: string): void {
   if (k === "lr") { const V = rides(), r = V?.act(v); if (r?.do === "pay") { P.ride = r.order; P.due = r.amount; P.step = "review"; P.at = 0; } else if (r?.do === "back") rideBack(r.order); else if (r) { RIDING = false; B.place = r.do === "mine" ? { at: "mine" } : { at: "home" }; } else RIDING = true; draw(); return; }
   if (k === "tp") { const V = cabs(), r = V?.act(v); if (r?.do === "pay") { P.cab = r.order; P.due = r.amount; P.step = "review"; P.at = 0; } else if (r?.do === "back") cabBack(r.order, r.amount); else if (r) { GOING = false; B.place = r.do === "mine" ? { at: "mine" } : { at: "home" }; } else GOING = true; draw(); return; }
   if (k === "bc" && cabs()) { const svc = v.startsWith("svc:") ? v.slice(4) : v.startsWith("item:") ? F.listing(v.slice(5).split("~")[0]!)?.svc : ""; if (svc === "local" || svc === "transfer") { cabs()!.act(`start:${svc}`); const d = v.split("~")[1]; if (d) cabs()!.input("day", d); GOING = true; draw(); return; } }
+  if (k === "mp") { const V = more(), r = V?.act(v); if (r?.do === "pay") { P.more = r.order; P.due = r.amount; P.step = "review"; P.at = 0; } else if (r?.do === "back") moreBack(r.order, r.amount); else if (!r && V && V.part().waits.includes(v)) { MORE = true; const p = V.part(), id = p.S.id; window.setTimeout(() => { if (S.fail || !S.online) return; const x = p.later(v, id); if (x?.do === "back") moreBack(x.order, x.amount); draw(); }, 5000); } else if (r) { MORE = false; B.place = r.do === "mine" ? { at: "mine" } : { at: "home" }; } else MORE = true; draw(); return; }
+  if (k === "bc" && more()) { const svc = v.startsWith("svc:") ? v.slice(4) : v.startsWith("item:") ? F.listing(v.slice(5).split("~")[0]!)?.svc ?? "" : ""; if (MORE_SVCS.includes(svc)) { more()!.start(svc, v.split("~")[1] ?? ""); MORE = true; draw(); return; } }
   if (k === "cp") { const V = cars(), r = V?.act(v); if (r?.do === "pay") { P.car = r.order; P.due = r.amount; P.step = "review"; P.at = 0; } else if (r?.do === "back") carBack(r.order); else if (r) { RENTING = false; B.place = r.do === "mine" ? { at: "mine" } : { at: "home" }; } else RENTING = true; draw(); return; }
   if (k === "bc" && (v === "svc:car" || /^item:car[a-z]*~/.test(v)) && cars()) { const V = cars()!, d = v.split("~")[1]; V.act("start"); if (d) V.input("day", d); RENTING = true; draw(); return; }
   const line = k === "bc" ? RIDES[v.replace(/^svc:/, "")] && v.startsWith("svc:") ? RIDES[v.slice(4)] : RIDE_OF[/^item:([a-z]+)~/.exec(v)?.[1] ?? ""] : undefined;
@@ -343,6 +367,7 @@ function act(a: string): void {
     window.setTimeout(() => { if (S.online && (B.chats[id] ?? []).some((m) => m.waits)) { for (const m of B.chats[id]!) m.waits = false; if (B.place.at === "chat" && !(document.activeElement instanceof HTMLInputElement)) draw(); } }, 1200);   // the cloud alone accepts
   }
   if (k === "pay" && P.ride) { if (v === "send") ridePay(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { P.step = null; RIDING = true; rides()!.act(`order:${P.ride}`); P.ride = ""; } draw(); return; }
+  if (k === "pay" && P.more) { if (v === "send") morePay(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { P.step = null; MORE = true; more()!.act(`order:${P.more}`); P.more = ""; } draw(); return; }
   if (k === "pay" && P.cab) { if (v === "send") cabPay(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { P.step = null; GOING = true; cabs()!.act(`trip:${cabs()!.C.rides.has(P.cab) ? "local" : "transfer"}:${P.cab}`); P.cab = ""; } draw(); return; }
   if (k === "pay" && P.car) { if (v === "send") carPay(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { P.step = null; RENTING = true; cars()!.act(`rental:${P.car}`); P.car = ""; } draw(); return; }
   if (k === "pay" && P.flight) { if (v === "send") fly(); if (v === "again") { P.step = payMove("failed", "review"); FV!.F.pay(P.flight); } if (v === "close") { if (P.step === "review") FV!.F.notPaid(P.flight); P.step = null; FLYING = true; FV!.act(`order:${P.flight}`); P.flight = ""; } draw(); return; }
@@ -417,7 +442,7 @@ function sampleCar(k: Sample): void {
   OUT_S = R.ask.to - now() + 2 * 3600; V.takeBack(r.order, 940, 6, { left: ["mark"] }); V.W.damage(r.order, "left", "mark", 60 * unit(1)); V.C.released(r.order, R.deposits[0]!.ref, bkDay(R.ask.to ? bkDate(R.ask.to, C.pack().tz) : day, 3)); if (k === "rent_paid") V.paid(r.order, V.C.bill(r.order).open, "prov-rest");
 }
 function load(k: Sample): void {
-  RV = null; RIDING = k.startsWith("ride"); P.ride = ""; CV = null; XV = null; GOING = k.startsWith("cab") || k.startsWith("xfer"); P.cab = ""; GO_S = 0; RENTING = k.startsWith("rent"); P.car = ""; OUT_S = 0; FV = null; FLYING = k.startsWith("flight"); DEARER = LESS = false; ANSWERS.length = 0; LATER_S = AHEAD_S = 0; P.flight = ""; HERE = null; SITE = "ask"; town(); B = bcStart(); Object.assign(P, { step: null, way: "", id: "", at: 0, booking: "", notified: false }); S.realUser = k === "soon";
+  RV = null; RIDING = k.startsWith("ride"); P.ride = ""; CV = null; XV = null; GOING = k.startsWith("cab") || k.startsWith("xfer"); P.cab = ""; MV = null; MORE = MORE_STATES.some((x) => k === x || k.startsWith(`${x}_`)); P.more = ""; GO_S = 0; RENTING = k.startsWith("rent"); P.car = ""; OUT_S = 0; FV = null; FLYING = k.startsWith("flight"); DEARER = LESS = false; ANSWERS.length = 0; LATER_S = AHEAD_S = 0; P.flight = ""; HERE = null; SITE = "ask"; town(); B = bcStart(); Object.assign(P, { step: null, way: "", id: "", at: 0, booking: "", notified: false }); S.realUser = k === "soon";
   const L = look(), w = view(), tomorrow = bkDay(bkDate(now(), C.pack().tz), 1), step = (a: string): void => { bcAct(B, w, a, L, CODES, amount); };
   B.ask.guests = 2;
   if (k === "home_next") mine("lakeview", 1, true);
@@ -439,7 +464,7 @@ function load(k: Sample): void {
   if (k === "mine") { mine("lakeview", 1, true); mine("walk", 2, false); mine("coach", 5, true); step(`cancel:${mine("concert", 6, true)}`); step("go:mine"); }
   if (k === "mine_empty") step("go:mine");
   if (k === "late" || k === "late_breaks" || k === "part_gone") { const id = mine("coach", 1, true, 10 * 60); mine("walk", 1, false, 14 * 60); mine("grill", 1, false, 19 * 60); if (k === "part_gone") F.book.cancel(id, "business", BY); step(`late:${id}`); if (k === "late_breaks") step("latemin:120"); }
-  if (FLYING) sampleFlight(k); if (RIDING) sampleRide(k); if (RENTING) sampleCar(k); if (GOING) sampleCab(k);
+  if (FLYING) sampleFlight(k); if (RIDING) sampleRide(k); if (RENTING) sampleCar(k); if (GOING) sampleCab(k); if (MORE) { const V = more(), svc = MORE_SVCS[MORE_STATES.findIndex((x) => k === x || k.startsWith(`${x}_`))]!; if (V) { V.now = svc; const r = V.part().sample(k); if (r?.do === "pay") { P.more = r.order; P.due = r.amount; P.step = "review"; } } }
   if (k === "map") { B.ask.date = tomorrow; step("say"); step("map"); }
   if (k.startsWith("way")) { const id = mine("grill", 1, false, 19 * 60); if (k !== "way") { HERE = CORNER; SITE = "allowed"; B.from = "me"; } if (k === "way_none") F.listing("grill")!.at = [-1_100_000, 36_900_000]; step(k === "way" ? "way:grill~" : `way:grill~${id}`); }
   if (k.startsWith("share") || k === "other_pays") {
@@ -463,12 +488,12 @@ function main(): void {
   setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
   S.country = DATA.packOrder[0] ?? ""; load("home_next"); panel(); draw();
   TRAIL = new ScreenTrail<Copy>(HISTORY_RULES, {
-    address: () => `${address()}${RIDING && !P.step && RV && RV.S.at !== "search" ? `&of=${RV.S.at === "order" ? RV.S.order : RV.S.trip}` : ""}${RENTING && !P.step && CV && CV.S.at !== "search" ? `&of=${CV.S.at === "rental" ? CV.S.rental : CV.S.cls}` : ""}${GOING && !P.step && XV && XV.S.at !== "search" ? `&of=${XV.S.at === "trip" ? XV.S.id : XV.S.kind}` : ""}${"id" in B.place && !RIDING && !GOING && !RENTING && !FLYING && !P.step ? `${address().includes("?") ? "&" : "?"}of=${B.place.id}` : ""}`, snapshot: () => structuredClone({ B, P, fly: FLYING && FV ? { ...FV.S, who: [], tried: false } : null, ride: RIDING && RV ? RV.S : null, car: RENTING && CV ? CV.S : null, cab: GOING && XV ? XV.S : null }), restore: (c) => { const { chats, notified, shares } = B; B = { ...c.B, chats, notified, shares, told: null }; Object.assign(P, c.P); FLYING = !!c.fly; const V = c.fly ? flights() : null; if (c.fly && V) V.S = { ...structuredClone(c.fly), who: V.S.who }; RIDING = !!c.ride; const T = c.ride ? rides() : null; if (c.ride && T) T.S = structuredClone(c.ride); RENTING = !!c.car; const Q = c.car ? cars() : null; if (c.car && Q) Q.S = { ...structuredClone(c.car), open: "" }; GOING = !!c.cab; const G = c.cab ? cabs() : null; if (c.cab && G) G.S = { ...structuredClone(c.cab), open: "", did: "" }; draw(); },   // Back changes the place, never a booking
+    address: () => `${address()}${RIDING && !P.step && RV && RV.S.at !== "search" ? `&of=${RV.S.at === "order" ? RV.S.order : RV.S.trip}` : ""}${RENTING && !P.step && CV && CV.S.at !== "search" ? `&of=${CV.S.at === "rental" ? CV.S.rental : CV.S.cls}` : ""}${GOING && !P.step && XV && XV.S.at !== "search" ? `&of=${XV.S.at === "trip" ? XV.S.id : XV.S.kind}` : ""}${MORE && !P.step && MV && MV.part().S.at !== "list" ? `&of=${MV.part().S.id}` : ""}${"id" in B.place && !RIDING && !GOING && !MORE && !RENTING && !FLYING && !P.step ? `${address().includes("?") ? "&" : "?"}of=${B.place.id}` : ""}`, snapshot: () => structuredClone({ B, P, fly: FLYING && FV ? { ...FV.S, who: [], tried: false } : null, ride: RIDING && RV ? RV.S : null, car: RENTING && CV ? CV.S : null, cab: GOING && XV ? XV.S : null, more: MORE && MV ? { now: MV.now, S: MV.part().S } : null }), restore: (c) => { const { chats, notified, shares } = B; B = { ...c.B, chats, notified, shares, told: null }; Object.assign(P, c.P); FLYING = !!c.fly; const V = c.fly ? flights() : null; if (c.fly && V) V.S = { ...structuredClone(c.fly), who: V.S.who }; RIDING = !!c.ride; const T = c.ride ? rides() : null; if (c.ride && T) T.S = structuredClone(c.ride); RENTING = !!c.car; const Q = c.car ? cars() : null; if (c.car && Q) Q.S = { ...structuredClone(c.car), open: "" }; GOING = !!c.cab; const G = c.cab ? cabs() : null; if (c.cab && G) G.S = { ...structuredClone(c.cab), open: "", did: "" }; MORE = !!c.more; const N = c.more ? more() : null; if (c.more && N) { N.now = c.more.now; Object.assign(N.part().S, structuredClone(c.more.S), { open: "", did: "" }); } draw(); },   // Back changes the place, never a booking
     view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
     flowOf: (a) => (/step=pay$/.test(a) ? "payment" : null),
   }, { device: "phone", keys: true });
   BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
-  whenLate(() => { if (needsMap() || FLYING || RIDING || GOING || RENTING || "id" in B.place) draw(); });
+  whenLate(() => { if (needsMap() || FLYING || RIDING || GOING || MORE || RENTING || "id" in B.place) draw(); });
   draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
   $("#screen").addEventListener("change", (e) => {
@@ -476,6 +501,7 @@ function main(): void {
     if (el.dataset["photo"] === "hs" && el.files?.[0]) { void el.files[0].arrayBuffer().then((x) => { stays()?.photo(new Uint8Array(x), (y) => shaHex(sha256(y))); B.told = null; draw(); }); return; }
     if (f.startsWith("hs:")) { stays()?.input(f.slice(3), el.value); draw(); return; }
     if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
+    else if (f.startsWith("mp:")) { more()?.input(f.slice(3), el.value, el.checked); draw(); }
     else if (f.startsWith("tp:")) { cabs()?.input(f.slice(3), el.value, el.checked); draw(); }
     else if (f.startsWith("cp:")) { cars()?.input(f.slice(3), el.value, el.checked); draw(); }
     else if (f.startsWith("lr:")) { rides()?.input(f.slice(3), el.value); draw(); }
