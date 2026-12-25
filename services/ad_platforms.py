@@ -7,6 +7,7 @@ LynkOmni pays nothing and holds nothing; every request carries a key and the sam
 answer counts; a refusal comes back as a reason code; nothing about a customer is sent; keys are kept only as references."""
 
 from core.ad_campaign import C
+from services.billing import PRICE_CURRENCY
 
 
 class AdPlatformDown(Exception):
@@ -39,7 +40,7 @@ class LynkOmniPlaces(AdPlatform):
     STREAM = C["own"]                                                                # format -> stream of catalog/ad-sales.v1.json
 
     def __init__(self, sales): self.sales, self.camps, self.done, self.per_cent = sales, {}, {}, [1, 1]
-    def join(self, org, account_ref): return {"ok": True, "currency": "USD", "per_cent": [1, 1]}
+    def join(self, org, account_ref): return {"ok": True, "currency": PRICE_CURRENCY, "per_cent": [1, 1]}
 
     def _days(self, x): return max(1, x["end"] - x["start"] + 1)
 

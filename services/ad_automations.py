@@ -5,6 +5,7 @@ one press (AdOutside.run_anyway), and the rest only tells. A campaign follows on
 import time
 
 from core import ad_campaign as K, ad_formats as F
+from services.billing import PRICE_CURRENCY
 
 DAY = 86400
 TIRED = {"days": 3, "times": 2}                                                       # the last days' cost for one result against the first days'
@@ -152,8 +153,8 @@ class AdAutomations:
             for o, k, n in out: total[(o, k)] = total.get((o, k), 0) + n
             rows = []
             for (o, k), n in sorted(total.items()):
-                bill = p.books.record_bill(shop, "server", n, account="6000", supplier=k, bill_id=f"ads:{shop}:{month}:{k}")["bill"] if p.c.store.of(shop, "merchant.registered") and p.c.profile(shop)["currency"] == "USD" else None
-                rows.append({"platform": k, "cents": n, "currency": "USD", "bill": bill})
+                bill = p.books.record_bill(shop, "server", n, account="6000", supplier=k, bill_id=f"ads:{shop}:{month}:{k}")["bill"] if p.c.store.of(shop, "merchant.registered") and p.c.profile(shop)["currency"] == PRICE_CURRENCY else None
+                rows.append({"platform": k, "cents": n, "currency": PRICE_CURRENCY, "bill": bill})
             return {"drafts": rows, "why": "the month's advert costs by platform, ready to approve against each platform's own bill"} if rows else None
 
         def agency(f, shop, pl, now):
