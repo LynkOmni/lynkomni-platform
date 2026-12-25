@@ -3,13 +3,13 @@
  *  degrees only; money in whole minor units. It brings in no other engine. */
 export type PpKind = "rows" | "table" | "area" | "thing";
 export type PpMark = "wheelchair" | "sofa" | "closed" | "gone";
-export type PpThing = "stage" | "screen" | "dance" | "field" | "bar" | "food" | "cake" | "music" | "door" | "exit" | "toilet" | "walkway" | "wall";
+export type PpThing = "stage" | "screen" | "dance" | "field" | "bar" | "food" | "cake" | "music" | "door" | "exit" | "toilet" | "walkway" | "wall" | "front";
 export type PpReady = "cinema" | "concert" | "theatre" | "wedding" | "birthday" | "conference" | "restaurant" | "stadium" | "class" | "bus" | "boat" | "empty";
 export interface PpSection { id: string; name: string; colour: number; price: number }
 export interface PpPart {
   id: string; kind: PpKind; name: string; x: number; y: number; turn: number; lock: boolean; section: string;
   /** Rows: seats in each row, a walkway after which seat, the bend of the outer seats, the space between, names by letter or number. */
-  seats: number[]; walks: number[]; bend: number; gap: number; row_gap: number; by: "letter" | "number";
+  seats: number[]; walks: number[]; bend: number; gap: number; row_gap: number; by: "letter" | "number" | "vehicle"; /** The name the first row starts at: 0 is A or 1. */ from: number;
   /** Tables: how many chairs, which shape, and its own size in percent. */
   chairs: number; shape: "round" | "long" | "bar"; size: number; /** Sold as one table, never by the chair. */ whole: boolean;
   /** Open areas: only a number of places. Things and areas have a width and a depth. */
@@ -70,7 +70,7 @@ export class PlacePlan {
   again(): PlacePlan { const p = new PlacePlan(this.now); p.b = { ...(JSON.parse(JSON.stringify(this.b)) as PpBook), guests: [], at_table: {} }; p.n = this.n; return p; }
 
   // ---- parts
-  private blank(kind: PpKind, x: number, y: number): PpPart { return { id: `p${++this.n}`, kind, name: "", x: ppSnap(x), y: ppSnap(y), turn: 0, lock: false, section: this.b.sections[0]!.id, seats: [], walks: [], bend: 0, gap: 55, row_gap: 95, by: "letter", chairs: 0, shape: "round", size: 100, whole: false, room: 0, w: 200, h: 200, what: "", marks: {} }; }
+  private blank(kind: PpKind, x: number, y: number): PpPart { return { id: `p${++this.n}`, kind, name: "", x: ppSnap(x), y: ppSnap(y), turn: 0, lock: false, section: this.b.sections[0]!.id, seats: [], walks: [], bend: 0, gap: 55, row_gap: 95, by: "letter", from: 0, chairs: 0, shape: "round", size: 100, whole: false, room: 0, w: 200, h: 200, what: "", marks: {} }; }
   add(kind: PpKind, x: number, y: number, more: Partial<PpPart> = {}): string { let id = ""; this.step(() => { const p = { ...this.blank(kind, x, y), ...(kind === "rows" && !more.seats ? { seats: [10, 10, 10] } : {}), ...(kind === "table" && !more.chairs ? { chairs: 8 } : {}), ...(kind === "area" ? { room: 50, w: 400, h: 300 } : {}), ...(kind === "thing" && !more.what ? { what: "stage" as const } : {}), ...more }; if (!p.name && kind === "table") p.name = this.free_name(); id = p.id; this.b.parts.push(p); return "ok"; }); return id; }
   private free_name(): string { const has = new Set(this.b.parts.filter((p) => p.kind === "table").map((p) => p.name)); for (let i = 1; ; i++) if (!has.has(String(i))) return String(i); }
   private change(id: string, f: (p: PpPart) => PpDone, even_locked = false): PpDone { return this.step(() => { const p = this.part(id); return !p ? "none" : p.lock && !even_locked ? "locked" : f(p); }); }
@@ -108,13 +108,13 @@ export class PlacePlan {
   limit(most: number): PpDone { return this.step(() => { if (!ppWhole(most, 0, 1000000)) return "number"; this.b.most = most; return "ok"; }); }
 
   // ---- places
-  private row_name(p: PpPart, r: number): string { return p.by === "letter" ? ppLetter(r) : String(r + 1); }
+  private row_name(p: PpPart, r: number): string { return p.by === "letter" ? ppLetter(r + (p.from || 0)) : String(r + 1 + (p.from || 0)); }
   /** Every place with its name and where it stands; places that were taken out are not there. */
   places(): PpPlace[] {
     const price = new Map(this.b.sections.map((s) => [s.id, s.price])), out: PpPlace[] = [];
     for (const p of this.b.parts) {
       const put = (k: string, dx: number, dy: number, label: string, row: string, no: number): void => { const m = p.marks[k] ?? ""; if (m === "gone") return; const [x, y] = ppAt(p, dx, dy); out.push({ id: `${p.id}:${k}`, part: p.id, label, x, y, section: p.section, price: price.get(p.section) ?? 0, mark: m, row, no }); };
-      if (p.kind === "rows") { const deep = ((p.seats.length - 1) * p.row_gap) / 2, wide = Math.max(1, ppBox(p).w / 2); p.seats.forEach((n, r) => { const name = this.row_name(p, r); ppRow(p, n).forEach((x, i) => put(`${r}-${i + 1}`, x, r * p.row_gap - deep - p.bend * (x / wide) * (x / wide), `${name}${p.by === "number" ? "-" : ""}${i + 1}`, name, i + 1)); }); }
+      if (p.kind === "rows") { const deep = ((p.seats.length - 1) * p.row_gap) / 2, wide = Math.max(1, ppBox(p).w / 2); p.seats.forEach((n, r) => { const name = this.row_name(p, r); ppRow(p, n).forEach((x, i) => put(`${r}-${i + 1}`, x, r * p.row_gap - deep - p.bend * (x / wide) * (x / wide), p.by === "vehicle" ? `${name}${ppLetter(i)}` : `${name}${p.by === "number" ? "-" : ""}${i + 1}`, name, i + 1)); }); }
       if (p.kind === "table") ppChairs(p).forEach(([x, y], i) => put(String(i + 1), x, y, `${p.name}-${i + 1}`, p.name, i + 1));
     }
     return out;
@@ -172,7 +172,7 @@ export class PlacePlan {
       const tables = (n: number, each: number, y: number, m: Partial<PpPart> = {}): void => { const t = Math.ceil(n / each), per = Math.max(1, Math.ceil(Math.sqrt(t * 1.4))), one = ppBox({ ...this.blank("table", 0, 0), chairs: each, ...m }), dx = one.w + 100, dy = one.h + 100; this.n--; let left = n; for (let i = 0; i < t; i++) { const in_row = Math.min(per, t - Math.floor(i / per) * per), c = Math.min(each, left); left -= c; put("table", (i % per - (in_row - 1) / 2) * dx, y + dy / 2 + Math.floor(i / per) * dy, { chairs: Math.max(c, 1), ...m }); } };
       const doors = (n = 2): void => { const e = this.edges(), mid = (e.x0 + e.x1) / 2, w = Math.max(e.x1 - e.x0, (n + 1) * 200); for (let i = 0; i < n; i++) thing(i ? "exit" : "door", mid - w / 2 + (w * (i + 1)) / (n + 1), e.y1 + 100, 160, 40); };
       if (kind === "empty") return "ok";
-      if (kind === "bus") { thing("door", 160, 0, 80, 40); const p = block(people, 4, 80, { walks: [2], gap: 50, row_gap: 80, by: "number" }); p.marks["0-1"] = "wheelchair"; return "ok"; }
+      if (kind === "bus") { thing("front", 0, -20, 220, 40); thing("door", 160, 0, 80, 40); const p = block(people, 4, 80, { walks: [2], gap: 50, row_gap: 80, by: "vehicle" }); p.marks["0-1"] = "wheelchair"; return "ok"; }
       if (kind === "boat") { const p = block(people, 8, 100, { walks: [4], by: "number" }); end(p, 0, "wheelchair"); thing("door", 0, 20, 160, 40); return "ok"; }
       if (kind === "cinema" || kind === "theatre" || kind === "conference" || kind === "class") { const w = width(people), p = block(people, w, 300, { walks: w >= 12 ? [Math.floor(w / 2)] : [], bend: kind === "theatre" ? 60 : 0, ...(kind === "class" ? { gap: 100, row_gap: 130 } : {}) }); thing(kind === "cinema" ? "screen" : "stage", 0, 60, Math.max(300, Math.round((ppBox(p).w * 7) / 10)), kind === "cinema" ? 30 : 160); end(p, p.seats.length - 1, "wheelchair"); doors(); return "ok"; }
       if (kind === "concert") { const stand = Math.floor(people / 2), sit = people - stand; thing("stage", 0, 100, 1000, 300); if (stand) put("area", 0, 620, { room: stand, w: 1200, h: 600 }); const p = block(sit, width(sit), 1000); end(p, p.seats.length - 1, "wheelchair"); doors(3); return "ok"; }
@@ -180,4 +180,11 @@ export class PlacePlan {
       const each = at_each ?? (kind === "wedding" ? 10 : kind === "birthday" ? 8 : 4), top = kind === "restaurant" ? 100 : 560; if (kind !== "restaurant") { thing(kind === "wedding" ? "stage" : "cake", 0, 80, kind === "wedding" ? 500 : 120, kind === "wedding" ? 160 : 120); thing("dance", 0, 360, 500, 300); thing("music", 420, 80, 160, 120); thing("food", -480, 80, 300, 100); } else thing("bar", 0, 0, 400, 80); tables(people, each, top); const last = this.b.parts.filter((p) => p.kind === "table").at(-1)!; last.marks[String(last.chairs)] = "wheelchair"; doors(); return "ok";
     });
   }
+}
+/** The plan of a hall or a vehicle whose seats are already known (rows of seats, one below the other, with what stands in front), for the services that keep their own seats. */
+export function ppHall(front: PpThing, rows: readonly { n: number; price: number; by?: PpPart["by"]; from?: number; count?: number; mark?: PpMark; name?: string }[], walks: readonly number[] = [], areas: readonly { room: number; price: number; name: string }[] = []): PlacePlan {
+  const P = new PlacePlan(), widest = Math.max(4, ...rows.map((r) => r.n)), wide = widest * 55 + walks.length * PP_WALK; P.add("thing", 0, 0, { what: front, w: Math.max(220, ppSnap(wide * 0.7)), h: front === "stage" ? 120 : 40 }); let y = front === "stage" ? 200 : 130;
+  const section = (price: number, name = ""): string => { if (P.parts.some((p) => p.kind !== "thing")) return P.section(name, price); const id = P.sections[0]!.id; P.set_section(id, { price, name }); return id; };
+  for (const r of rows) { const c = r.count ?? 1, id = section(r.price, r.name), at = P.add("rows", 0, y + ((c - 1) * 95) / 2, { seats: Array<number>(c).fill(r.n), walks: walks.filter((w) => w < r.n), by: r.by ?? "letter", from: r.from ?? 0, section: id }); if (r.mark) P.mark(P.places().filter((x) => x.part === at).map((x) => x.id), r.mark); y += c * 95 + 60; }
+  for (const a of areas) { P.add("area", 0, y + 90, { room: a.room, w: Math.max(400, wide), h: 180, name: a.name, section: section(a.price, a.name) }); y += 250; } return P;
 }

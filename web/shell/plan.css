@@ -11,6 +11,8 @@
 .pp-ic { flex: none; fill: none; stroke: var(--brand-ink); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .pp-hold { position: relative; min-inline-size: 0; }
 .pp-box { overflow: auto; max-block-size: 560px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-base); direction: ltr; touch-action: pan-x pan-y; -webkit-touch-callout: none; overscroll-behavior: contain; }
+.pp-pick .pp-svg { min-inline-size: var(--pp-least, 0); margin-inline: auto; } .pp-pick .pp-box { max-block-size: 480px; }
+.pp-pick h2 { margin: 0; font-size: var(--text-18, 18px); }
 .pp-tall .pp-box { max-block-size: 1100px; }
 .pp-empty { text-align: center; padding: 0 16px 16px; }
 .pp-svg { display: block; block-size: auto; min-block-size: 120px; user-select: none; -webkit-user-select: none; }

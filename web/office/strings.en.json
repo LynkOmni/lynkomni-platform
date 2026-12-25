@@ -11048,5 +11048,6 @@
  "pp_k_clear": "Start again",
  "pp_k_free": "Free: {n}",
  "pp_k_free_list": "Free places",
- "pp_k_count": "Places: {n}"
+ "pp_front": "Front",
+ "pp_k_open": "Free place"
 }
