@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-iEfDcQsveuHIwFCCDgl5g1wcxTSWYPYaFvJuz7+tT3o='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4tlBzDuKZLEB32QmfsQgmiMrnZZi+dhZJq9vmgD4yFs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Support Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own support desk at staff.lynkomni.com/support: each request with its two clocks, the conversation, notes, joining a person's requests and requests that open again.">
@@ -1612,6 +1612,33 @@ function clearMySettings() {
             for (let i = 0; i < s.length; i++) {
                 const k = s.key(i);
                 if (k && mine(k))
+                    keys.push(k);
+            }
+            for (const k of keys) {
+                s.removeItem(k);
+                n++;
+            }
+        }
+    }
+    catch { /* blocked store: nothing kept there */ }
+    return n;
+}
+function forgetVisit(own) {
+    const s = stLocal(), theirs = (k) => !own.includes(storageItemFor("local_storage", k)?.id ?? ""), known = (k) => storageItemFor("local_storage", k) !== null;
+    let n = 0;
+    for (const k of [...stMemory.keys()])
+        if (theirs(k)) {
+            if (stMemory.get(k) !== null)
+                n++;
+            stMemory.delete(k);
+            stPending.delete(k);
+        }
+    try {
+        if (s) {
+            const keys = [];
+            for (let i = 0; i < s.length; i++) {
+                const k = s.key(i);
+                if (k && known(k) && theirs(k))
                     keys.push(k);
             }
             for (const k of keys) {

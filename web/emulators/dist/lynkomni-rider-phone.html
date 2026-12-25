@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-sglBo/4xRh61S3uijrs2k7HwrIug/+mc0aF08eEBPZg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-tTkt0AYlpeSRWukjN8YAa5xMf7MomJ+T0tPFXG/Pb9I='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Rider App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the staff phone an own rider uses (N8): the deliveries assigned to them, pickup at the shop, the customer's code or a photo of the parcel at the door, all offline with the code and sent when a link exists.">
@@ -1695,6 +1695,33 @@ function clearMySettings() {
             for (let i = 0; i < s.length; i++) {
                 const k = s.key(i);
                 if (k && mine(k))
+                    keys.push(k);
+            }
+            for (const k of keys) {
+                s.removeItem(k);
+                n++;
+            }
+        }
+    }
+    catch { /* blocked store: nothing kept there */ }
+    return n;
+}
+function forgetVisit(own) {
+    const s = stLocal(), theirs = (k) => !own.includes(storageItemFor("local_storage", k)?.id ?? ""), known = (k) => storageItemFor("local_storage", k) !== null;
+    let n = 0;
+    for (const k of [...stMemory.keys()])
+        if (theirs(k)) {
+            if (stMemory.get(k) !== null)
+                n++;
+            stMemory.delete(k);
+            stPending.delete(k);
+        }
+    try {
+        if (s) {
+            const keys = [];
+            for (let i = 0; i < s.length; i++) {
+                const k = s.key(i);
+                if (k && known(k) && theirs(k))
                     keys.push(k);
             }
             for (const k of keys) {

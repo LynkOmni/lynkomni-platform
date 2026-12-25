@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "agreed": "2026-12-25 (build section 13; blueprint 83, 99 and 102: one visit on a shared screen)",
+ "rule": "A screen that many people use, one after another, belongs to one person only during that person's visit. When nobody has touched it for ask_after_seconds during a visit, it hides what is on the screen and asks whether the person is still there; without an answer in answer_within_seconds the visit ends. The person can ask for more time (more_time_seconds, as often as they want). A finished screen goes back to the start by itself after finished_after_seconds. Ending a visit clears everything the person typed, chose or saw, the way back, their language and what the device kept for them; the device's own settings stay. A visit never ends by itself while a payment waits for the provider. At the start, after welcome_after_seconds without a touch, the screen shows its welcome; the first touch only opens the start and never presses what lies under it. The welcome changes every welcome_step_seconds, and stands still under reduced motion and in Lite. The seconds are placeholders until the owner changes them.",
+ "ask_after_seconds": 60,
+ "answer_within_seconds": 30,
+ "more_time_seconds": 300,
+ "finished_after_seconds": 20,
+ "welcome_after_seconds": 45,
+ "welcome_step_seconds": 8,
+ "device_keeps": ["signin", "queue", "app_files", "books", "names_device", "names_welcomed", "names_renamed", "sounds", "map_areas", "menu_seen", "site_choices"]
+}

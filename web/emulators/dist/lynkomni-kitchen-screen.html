@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ZTkYBM0uXSg5hcc8rh7R0p5sxY7/ZXgVZ/JbrMjINXw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-LO2e8yiD6t+nBAJycxb36nQTP24cS2IPnfnModsYr54='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Kitchen Screen</title>
 <meta name="description" content="Interactive emulator of the kitchen screen for restaurant mode (N1): a wall-mounted display that shows every table order as it is sent from the till, with a bump bar to mark items ready. Works offline over the shop's network or LynkMesh.">
@@ -1591,6 +1591,33 @@ function clearMySettings() {
             for (let i = 0; i < s.length; i++) {
                 const k = s.key(i);
                 if (k && mine(k))
+                    keys.push(k);
+            }
+            for (const k of keys) {
+                s.removeItem(k);
+                n++;
+            }
+        }
+    }
+    catch { /* blocked store: nothing kept there */ }
+    return n;
+}
+function forgetVisit(own) {
+    const s = stLocal(), theirs = (k) => !own.includes(storageItemFor("local_storage", k)?.id ?? ""), known = (k) => storageItemFor("local_storage", k) !== null;
+    let n = 0;
+    for (const k of [...stMemory.keys()])
+        if (theirs(k)) {
+            if (stMemory.get(k) !== null)
+                n++;
+            stMemory.delete(k);
+            stPending.delete(k);
+        }
+    try {
+        if (s) {
+            const keys = [];
+            for (let i = 0; i < s.length; i++) {
+                const k = s.key(i);
+                if (k && known(k) && theirs(k))
                     keys.push(k);
             }
             for (const k of keys) {

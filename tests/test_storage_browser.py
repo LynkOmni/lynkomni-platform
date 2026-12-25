@@ -55,6 +55,23 @@ class WhatPagesReallyKeep(unittest.TestCase):
             ctx.close()
         self.assertEqual(bad, {}, "kept on the device but not in catalog/storage.v1.json")
 
+    def test_nothing_of_a_person_stays_on_the_kiosk(self):
+        """Build section 13, one visit on a shared screen (ts/src/visitend.ts): a visitor types a name, chooses a language and walks away. The
+        kiosk hides it, asks, ends the visit, and the next person finds nothing: not on the screen, in a box, on the device or by going back."""
+        ctx = self.browser.new_context(viewport={"width": 1280, "height": 1000}); pg = ctx.new_page(); pg.clock.install()
+        pg.goto("file://" + os.path.join(DIST, "lynkomni-lynk-kiosk.html")); pg.wait_for_selector("html[data-ready]", state="attached")
+        find = lambda: pg.evaluate("() => { const k = JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }); return document.querySelector('#screen').innerText + [...document.querySelectorAll('#screen input, #screen textarea')].map((x) => x.value).join() + k; }")
+        pg.evaluate("() => { const s = document.querySelector('#screen [data-klang]'); s.value = 'fr'; s.dispatchEvent(new Event('change', { bubbles: true })); }")
+        pg.evaluate("() => document.querySelector('[data-state=\"visitor-paper\"], #stateButtons button:nth-child(3)').click()"); pg.wait_for_selector("#screen #vp-sign")
+        pg.click("#screen #vp-sign"); pg.evaluate("() => { const i = document.querySelector('#screen #vp-sign'); i.value = 'Zenobia Q'; i.dispatchEvent(new Event('input', { bubbles: true })); }"); self.assertIn("Zenobia", find()); self.assertEqual(pg.evaluate("() => document.querySelector('#screen').lang"), "fr")
+        pg.clock.run_for(62_000); self.assertTrue(pg.locator("#screen .ve-ask").count()); self.assertNotIn("Zenobia", find(), "the question hides what was typed")
+        pg.click("#screen [data-act='ve:go']"); self.assertIn("Zenobia", find(), "still here: nothing is lost")
+        pg.clock.run_for(95_000); self.assertTrue(pg.locator("#screen .khome").count()); self.assertNotIn("Zenobia", find()); self.assertEqual(pg.evaluate("() => document.querySelector('#screen').lang"), "en", "the language was for that visit only")
+        pg.evaluate("() => document.querySelector('#screen [data-act=\"go:visitor\"]').click()"); self.assertNotIn("Zenobia", find())
+        pg.click("#screen .kback"); pg.clock.run_for(47_000); self.assertTrue(pg.locator("#screen .ve-welcome").count(), "the welcome when nobody is here")
+        pg.click("#screen .ve-start"); self.assertTrue(pg.locator("#screen .khome").count(), "the first touch only wakes the screen")
+        pg.go_back(); self.assertNotIn("Zenobia", pg.content(), "going back never opens someone else's visit"); ctx.close()
+
     def test_clear_my_settings_keeps_drafts(self):
         ctx = self.browser.new_context(viewport={"width": 1280, "height": 900})
         pg = ctx.new_page()
