@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "手順を変える",
+  "sc_code": "お客様のコード",
+  "sc_count": "{n}件を記録しました",
+  "sc_how": "手順を一度選び、続けて次々に読み取ります。",
+  "sc_same": "{item}はすでに「{step}」です。",
+  "sc_stop": "間違いが多すぎます。責任者に聞いてください。",
+  "sc_unknown": "このコードは、ここで記録できるものではありません。",
+  "sc_wrong": "コードが違います。もう一度お試しください。"
+ }
+}

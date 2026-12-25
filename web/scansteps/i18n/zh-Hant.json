@@ -1,0 +1,18 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hant",
+ "native": "繁體中文",
+ "source_sha256": "a1dc84c9157229e45ed074f99718fc35221def79ea3f93097b367dda2befebbd",
+ "texts": {
+  "sc_change": "更換步驟",
+  "sc_code": "顧客的代碼",
+  "sc_count": "已標記{n}個",
+  "sc_how": "選擇一次步驟，然後逐個掃描。",
+  "sc_same": "{item}已標記為{step}。",
+  "sc_stop": "錯誤代碼過多，請詢問經理。",
+  "sc_unknown": "此代碼不屬於您可以在這裡標記的項目。",
+  "sc_wrong": "此代碼不正確，請重試。"
+ }
+}

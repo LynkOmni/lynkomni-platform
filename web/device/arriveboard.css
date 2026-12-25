@@ -12,3 +12,4 @@
 .ab-form { display: grid; gap: 12px; margin-block-start: 16px; }
 .tv[data-turn="sideways"] .ab-table td, .tv[data-turn="sideways"] .ab-table tbody th { padding-inline: 5px; font-size: 15px; } .tv[data-turn="sideways"] .ab-table .ab-state { min-inline-size: 0; } .tv[data-turn="sideways"] .ab-table .ab-time { min-inline-size: 58px; }
 .ab-table thead td { border: 0; padding: 0; } .ab-table .ab-time { white-space: nowrap; }
+.ab-table tr[data-state="here"] .ab-line, .ab-table tr[data-state="here"] .ab-place small { color: var(--text-primary); }

@@ -593,6 +593,7 @@ body { margin: 0; min-height: 100vh; }
 .ab-form { display: grid; gap: 12px; margin-block-start: 16px; }
 .tv[data-turn="sideways"] .ab-table td, .tv[data-turn="sideways"] .ab-table tbody th { padding-inline: 5px; font-size: 15px; } .tv[data-turn="sideways"] .ab-table .ab-state { min-inline-size: 0; } .tv[data-turn="sideways"] .ab-table .ab-time { min-inline-size: 58px; }
 .ab-table thead td { border: 0; padding: 0; } .ab-table .ab-time { white-space: nowrap; }
+.ab-table tr[data-state="here"] .ab-line, .ab-table tr[data-state="here"] .ab-place small { color: var(--text-primary); }
 
 /* The code to LynkOmni's suggestion form on shared screens (ts/src/ideasqr.ts): always dark on white, so every camera reads it; never on somebody's own phone. */
 .fk-qr { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); text-align: start; } .fk-qr svg { flex: none; inline-size: 88px; block-size: 88px; display: block; color: black; background: white; border-radius: var(--radius-small); } .fk-qr path { fill: currentColor; } .fk-qr p { margin: 0; flex: 1; min-inline-size: 0; overflow-wrap: anywhere; color: var(--text-primary); }
