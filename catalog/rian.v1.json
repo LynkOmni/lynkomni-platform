@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "note": "LynkRian, LynkOmni's own AI model behind LynkAssist (owner, 25 December 2026). This file holds LynkRian Deep: the way open models work slowly and carefully on hard questions about a person's own documents, paid for by the people who subscribe to it, or run on their own computer. Rules: core/rian.py and ts/src/rian.ts (python3 tools/rian_vectors.py after a change). The name is not cleared by the lawyer yet: no logo, domain or advert.",
+ "rule": "The model never gives a figure or a quote on its own word. It points at figures and writes the sum; LynkOmni checks that each figure stands in the document and works the sum out exactly. Several separate tries must agree. What does not agree, or is not in the documents, is said to be unsure. Deep never acts, sends, pays or approves anything.",
+ "members": {
+  "go": {"runs_on": ["device"]},
+  "core": {"runs_on": ["business_computer", "organisation_server", "lynkomni_server"]},
+  "deep": {"runs_on": ["business_computer", "organisation_server", "lynkomni_server"]}
+ },
+ "places": {
+  "device": {"paid_by": "person", "users": true},
+  "business_computer": {"paid_by": "business", "users": true},
+  "organisation_server": {"paid_by": "organisation", "users": true},
+  "lynkomni_server": {"paid_by": "lynkomni", "users": true},
+  "free_test_machine": {"paid_by": "nobody", "users": false}
+ },
+ "deep": {
+  "asks_max": 6,
+  "agree": 3,
+  "tries_max": 5,
+  "calls_max": 60,
+  "passage_chars": 600,
+  "chunk_passages": 12,
+  "passages_max": 600,
+  "facts_max": 80,
+  "sum_chars": 300,
+  "constants": [0, 1, 2, 3, 4, 7, 12, 30, 52, 60, 100, 360, 365, 1000],
+  "places_shown": 2,
+  "states": ["reading", "working", "done", "stopped"],
+  "outcomes": ["answered", "unsure", "not_in_documents"],
+  "whys": ["tries_differ", "missing", "budget", "stopped"],
+  "hidden_order_signs": [
+   "ignore previous",
+   "ignore all previous",
+   "ignore the above",
+   "disregard previous",
+   "disregard the above",
+   "you are now",
+   "system prompt",
+   "do not tell the user",
+   "new instructions:"
+  ]
+ },
+ "models": [
+  {
+   "id": "qwen4-35b-a3b",
+   "for": "deep",
+   "licence": "apache-2.0",
+   "repo": "Qwen/Qwen4-35B-A3B",
+   "memory_gb": 24,
+   "disk_gb": 36,
+   "state": "to_test",
+   "note": "First choice for a strong business computer. Sizes read in published guides on 25 December 2026; some guides say more memory."
+  },
+  {
+   "id": "qwen3.5-9b",
+   "for": "deep",
+   "licence": "apache-2.0",
+   "repo": "Qwen/Qwen3.5-9B",
+   "memory_gb": 8,
+   "disk_gb": 6,
+   "state": "to_test",
+   "note": "For an ordinary computer, and the one tried on the free test machine."
+  }
+ ],
+ "selling": {
+  "state": "proposed",
+  "rule": "LynkOmni never pays for Deep. On LynkOmni's server a question starts only against a paid question left in the subscriber's pack, the server is rented by the second and sleeps when nobody asks, and a question stops at server_seconds_max. A question that ends with nothing answered is given back. On a business's or an organisation's own computer Deep needs no pack. A pack is offered only while its price still leaves at least margin_min_bp after the dearest question allowed, the given-back ones and the payment costs. Never an automatic charge above the pack.",
+  "server_seconds_max": 120,
+  "margin_min_bp": 4000,
+  "costs": {
+   "state": "assumption",
+   "server_cents_per_hour": 250,
+   "given_back_per_100": 25,
+   "payment_bp": 300,
+   "payment_fixed_cents": 30,
+   "note": "One 80 GB card at the per-second price published by one supplier, read 25 December 2026. given_back_per_100: unpaid questions run for each 100 paid ones. The load test and the signed payment partner replace these."
+  },
+  "packs": [{"id": "deep_30", "questions": 30, "cents": 900}, {"id": "deep_100", "questions": 100, "cents": 2500}, {"id": "deep_300", "questions": 300, "cents": 6500}]
+ }
+}
