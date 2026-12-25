@@ -7,7 +7,7 @@ float), and wants several separate tries to agree. What fails is dropped; what d
 give orders is left out and reported. A job is plain data, saved after every step, so it goes on after a stop.
 
 The Python reference; ts/src/rian.ts must agree on every case of contract/vectors/rian.v1.json (python3 tools/rian_vectors.py)."""
-import json, os, re, time, unicodedata
+import hashlib, json, os, re, time, unicodedata
 from fractions import Fraction
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -217,8 +217,8 @@ def shown(value, places=None):
 
 
 # ---- the job ----
-def start(question, docs, place, member="crux", decimal=".", testing=False, pack=None):
-    """A new job as plain data, or {"ok": False, "why"}."""
+def start(question, docs, place, member="crux", decimal=".", testing=False, pack=None, kept=None):
+    """A new job as plain data (kept: what keep() gave for the same documents, so they are not read again), or {"ok": False, "why"}."""
     ok, why = may_run(member, place, testing, pack)
     if not ok:
         return {"ok": False, "why": why}
@@ -232,8 +232,25 @@ def start(question, docs, place, member="crux", decimal=".", testing=False, pack
     if place == "lynkomni_server" and member == "crux":
         pack["running"] += 1
     left_out = [p["n"] for p in ps if orders_in(p["text"])]
-    return {"ok": True, "state": "reading", "question": question.strip(), "decimal": decimal, "passages": ps, "left_out": left_out,
-            "place": place, "read_to": 0, "calls": 0, "ms": 0, "facts": [], "asks": None}
+    job = {"ok": True, "state": "reading", "question": question.strip(), "decimal": decimal, "passages": ps, "left_out": left_out,
+            "place": place, "kept": bool(kept and kept["facts"] and kept["print"] == _print(ps, decimal)), "read_to": 0, "calls": 0, "ms": 0, "facts": [], "asks": None}
+    if job["kept"]:
+        job["facts"] = [dict(f) for f in kept["facts"]]
+    return job
+
+
+def _print(ps, decimal):
+    """The fingerprint of documents: one changed letter gives another."""
+    return hashlib.sha256("\x00".join([decimal] + [p["doc"] + "\n" + p["text"] for p in ps]).encode("utf-8")).hexdigest()
+
+
+def keep(job, kept=None):
+    """Read once: the checked figures of these documents, to hand to start() for the next question about them. Kept with the document,
+    encrypted like it and deleted with it."""
+    mark = _print(job["passages"], job["decimal"])
+    facts = list(kept["facts"]) if kept and kept["print"] == mark else []
+    facts += [f for f in job["facts"] if f not in facts]
+    return {"print": mark, "facts": facts[:D["facts_max"]]}
 
 
 def _json(text):
@@ -310,7 +327,7 @@ def take(job, reply, ms=0):
         asks = [x for x in r.get("asks", []) if isinstance(x, dict) and isinstance(x.get("ask"), str) and x["ask"].strip()] if isinstance(r.get("asks"), list) else []
         asks = asks[:D["asks_max"]] or [{"ask": job["question"], "kind": "words"}]
         job["asks"] = [{"ask": x["ask"].strip(), "kind": "number" if x.get("kind") == "number" else "words", "tries": [], "outcome": None} for x in asks]
-        if not any(a["kind"] == "number" for a in job["asks"]) or not _open(job):
+        if job["kept"] or not any(a["kind"] == "number" for a in job["asks"]) or not _open(job):
             job["state"] = "working"
     elif want["kind"] == "read":
         chunk = _open(job)[job["read_to"]:job["read_to"] + D["chunk_passages"]]
@@ -331,6 +348,9 @@ def take(job, reply, ms=0):
         a = next(a for a in job["asks"] if a["outcome"] is None)
         a["tries"].append(_try_sum(job, r) if a["kind"] == "number" else _try_words(job, r))
         _settle(a)
+        if job["kept"] and a["kind"] == "number" and a["outcome"] in ("unsure", "not_in_documents"):
+            job.update(kept=False, state="reading", read_to=0)              # the kept figures were not enough: read again for this question
+            a.update(outcome=None, why=None, tries=[])
     if job["calls"] >= D["calls_max"] or job["place"] == "lynkomni_server" and job["ms"] >= RIAN["selling"]["server_seconds_max"] * 1000:
         job["asks"] = job["asks"] or [{"ask": job["question"], "kind": "words", "tries": [], "outcome": None}]
         for a in job["asks"]:

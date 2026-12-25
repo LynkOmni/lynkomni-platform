@@ -42,6 +42,14 @@ class Rian(unittest.TestCase):
             rest = iter(replies[i + 1:])
             self.assertEqual(R.answer(R.run(json.loads(s), lambda p: next(rest))), R.answer(whole))
 
+    def test_read_once(self):
+        first = self.go([PLAN, READ] + ['{"sum":"F1 - F2"}'] * 3)
+        kept, again = R.keep(first), iter([PLAN] + ['{"sum":"F1 - F2"}'] * 3)
+        second = R.run(R.start("And the margin?", DOCS, "business_computer", kept=kept), lambda p: next(again))
+        self.assertEqual((first["calls"], second["calls"], R.answer(second)["asks"][0]["value"]), (5, 4, "1697500"))
+        changed = [dict(DOCS[0], text=DOCS[0]["text"].replace("4,850,000", "4,850,001")), DOCS[1]]
+        self.assertFalse(R.start("Q", changed, "business_computer", kept=kept)["kept"])                     # another document: read afresh
+
     def test_who_pays(self):
         self.assertEqual(R.start("Q", DOCS, "lynkomni_server"), {"ok": False, "why": "pack_needed"})
         self.assertEqual(R.may_run("crux", "free_test_machine"), (False, "tests_only")); self.assertEqual(R.may_run("crux", "device"), (False, "too_weak"))

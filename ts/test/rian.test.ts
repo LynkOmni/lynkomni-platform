@@ -24,3 +24,6 @@ test("the preview counts nothing", () => {
   const docs = V.jobs[0].docs;
   for (const [q, place, id, want] of V.previews) { const pack = id ? R.riNewPack(id) : null; assert.deepEqual(R.riPreview(q, docs, place, pack), want); if (pack) assert.equal(R.riLeft(pack), pack.questions); }
 });
+test("read once: kept figures are used, and read again only when they are not enough", () => {
+  for (const n of V.kept.next) { const j = R.riStart("Another question?", n.docs, "business_computer", { kept: V.kept.kept }); assert.ok(j.ok); for (const r of n.replies) R.riTake(j, r); assert.deepEqual(plain(j), n.job); assert.deepEqual(plain(R.riKeep(j, V.kept.kept)), n.keep); }
+});

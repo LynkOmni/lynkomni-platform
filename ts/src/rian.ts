@@ -2,6 +2,7 @@
  *  checks that each one stands there, works the sum out exactly and wants several separate tries to agree. A job is plain data, saved after
  *  every step. Rules: catalog/rian.v1.json; cases: contract/vectors/rian.v1.json (python3 tools/rian_vectors.py). */
 import { RIAN } from "./rian.generated.js";
+import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import { mqDigits } from "./mapask.js";
 
 const RD = RIAN.crux, RN = /[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?/g;
@@ -10,7 +11,8 @@ export interface RiPassage { n: number; doc: string; text: string }
 export interface RiTry { key: string; sum?: string; quote?: string; say?: string }
 export interface RiAsk { ask: string; kind: "number" | "words"; tries: RiTry[]; outcome: string | null; why?: string | null }
 export interface RiFact { name: string; value: string; passage: number }
-export interface RiJob { ok: true; state: string; question: string; decimal: string; passages: RiPassage[]; left_out: number[]; place: string; read_to: number; calls: number; ms: number; facts: RiFact[]; asks: RiAsk[] | null; settled?: boolean }
+export interface RiJob { ok: true; state: string; question: string; decimal: string; passages: RiPassage[]; left_out: number[]; place: string; kept: boolean; read_to: number; calls: number; ms: number; facts: RiFact[]; asks: RiAsk[] | null; settled?: boolean }
+export interface RiKept { print: string; facts: RiFact[] }
 export interface RiPack { id: string; questions: number; used: number; running: number }
 export interface RiPrompt { kind: string; try: number; system: string; user: string }
 export interface RiRow { ask: string; outcome: string; why: string | null; agreed: number; tries: number; value?: string; rounded?: boolean; sum?: string; facts?: (RiFact & { id: string })[]; passages?: number[]; quote?: string; say?: string }
@@ -106,13 +108,22 @@ export function riShown(v: RiFrac, places: number = RD.places_shown): { text: st
   const text = v.d === 1n || !places ? String(whole) : `${whole}.${String(q % p).padStart(places, "0")}`;
   return { text: (v.n < 0n && q ? "-" : "") + text, rounded: q * v.d !== a * p };
 }
+/** The fingerprint of documents: one changed letter gives another. */
+const riPrint = (ps: readonly RiPassage[], decimal: string): string => shaHex(sha256(shaUtf8([decimal, ...ps.map((p) => p.doc + "\n" + p.text)].join("\x00"))));
+/** Read once: the checked figures of these documents, to hand to riStart for the next question about them. */
+export function riKeep(job: RiJob, kept: RiKept | null = null): RiKept {
+  const print = riPrint(job.passages, job.decimal), facts = kept && kept.print === print ? [...kept.facts] : [];
+  for (const f of job.facts) if (!facts.some((x) => x.name === f.name && x.value === f.value && x.passage === f.passage)) facts.push(f);
+  return { print, facts: facts.slice(0, RD.facts_max) };
+}
 // ---- the job ----
-export function riStart(question: string, docs: readonly { name: string; text: string }[], place: string, o: { member?: string; decimal?: string; testing?: boolean; pack?: RiPack | null } = {}): RiJob | { ok: false; why: string } {
+export function riStart(question: string, docs: readonly { name: string; text: string }[], place: string, o: { member?: string; decimal?: string; testing?: boolean; pack?: RiPack | null; kept?: RiKept | null } = {}): RiJob | { ok: false; why: string } {
   const member = o.member ?? "crux", may = riMayRun(member, place, o.testing, o.pack ?? null); if (!may.ok) return { ok: false, why: may.why! };
   if (!question.trim()) return { ok: false, why: "question_needed" };
   const ps = riPassages(docs); if (!ps.length) return { ok: false, why: "documents_needed" }; if (ps.length > RD.passages_max) return { ok: false, why: "too_long" };
   if (place === "lynkomni_server" && member === "crux") o.pack!.running++;
-  return { ok: true, state: "reading", question: question.trim(), decimal: o.decimal ?? ".", passages: ps, left_out: ps.filter((p) => riOrdersIn(p.text)).map((p) => p.n), place, read_to: 0, calls: 0, ms: 0, facts: [], asks: null };
+  const decimal = o.decimal ?? ".", kept = !!o.kept?.facts.length && o.kept.print === riPrint(ps, decimal);
+  return { ok: true, state: "reading", question: question.trim(), decimal, passages: ps, left_out: ps.filter((p) => riOrdersIn(p.text)).map((p) => p.n), place, kept, read_to: 0, calls: 0, ms: 0, facts: kept ? o.kept!.facts.map((f) => ({ ...f })) : [], asks: null };
 }
 function riJson(text: string): Record<string, unknown> { const i = text.indexOf("{"), j = text.lastIndexOf("}"); try { const v: unknown = i >= 0 ? JSON.parse(text.slice(i, j + 1)) : {}; return v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : {}; } catch { return {}; } }
 /** See before you use: what Crux would do, before anything starts or counts. */
@@ -171,7 +182,7 @@ export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
     let asks = (Array.isArray(r.asks) ? r.asks : []).filter((x): x is { ask: string; kind?: unknown } => !!x && typeof x === "object" && typeof (x as { ask?: unknown }).ask === "string" && !!(x as { ask: string }).ask.trim()).slice(0, RD.asks_max);
     if (!asks.length) asks = [{ ask: job.question, kind: "words" }];
     job.asks = asks.map((x) => ({ ask: x.ask.trim(), kind: x.kind === "number" ? "number" : "words", tries: [], outcome: null }));
-    if (!job.asks.some((a) => a.kind === "number") || !riOpen(job).length) job.state = "working";
+    if (job.kept || !job.asks.some((a) => a.kind === "number") || !riOpen(job).length) job.state = "working";
   } else if (want.kind === "read") {
     const chunk = riOpen(job).slice(job.read_to, job.read_to + RD.chunk_passages);
     for (const f of (Array.isArray(r.facts) ? r.facts : []) as { name?: unknown; value?: unknown; passage?: unknown }[]) {
@@ -182,7 +193,9 @@ export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
       if (!job.facts.some((x) => x.name === fact.name && x.value === fact.value && x.passage === fact.passage)) job.facts.push(fact);
     }
     job.read_to += RD.chunk_passages; if (job.read_to >= riOpen(job).length) job.state = "working";
-  } else { const a = job.asks!.find((x) => x.outcome === null)!; a.tries.push(a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r)); riSettle(a); }
+  } else { const a = job.asks!.find((x) => x.outcome === null)!; a.tries.push(a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r)); riSettle(a);
+    if (job.kept && a.kind === "number" && (a.outcome === "unsure" || a.outcome === "not_in_documents")) { job.kept = false; job.state = "reading"; job.read_to = 0; a.outcome = null; a.why = null; a.tries = []; }
+  }
   if (job.calls >= RD.calls_max || job.place === "lynkomni_server" && job.ms >= RIAN.selling.server_seconds_max * 1000) {
     job.asks ??= [{ ask: job.question, kind: "words", tries: [], outcome: null }];
     for (const a of job.asks) if (a.outcome === null) { a.outcome = "unsure"; a.why = "budget"; }
