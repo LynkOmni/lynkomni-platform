@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+m+wQQyKwh2xUxZPbz3u0esGRVW4dTzKHhR0RUpi8A0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Z528f13zt0e0c3IsnFo4luwak3MI/sy35lheFL7yHyg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business Help Desk</title>
 <meta name="description" content="Interactive emulator of a business's own help desk: its name and colours, its plan, and the page its customers see.">
@@ -1735,6 +1735,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .owp .sup-card h2, .owp .sup-card h3 { color: var(--olv-line); } .owp .sup-ref bdi { white-space: nowrap; }
 .owp-rate { display: flex; flex-wrap: wrap; gap: 6px; } .owp-rate button { inline-size: 44px; block-size: 44px; display: grid; place-items: center; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--olv-line); cursor: pointer; } .owp-rate svg { inline-size: 30px; block-size: 30px; }
 .owp button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.owp .ch-msgs { min-height: 260px; }
 /* script cover */
 :is([lang|="ar"], [lang|="fa"], [lang|="ur"], [lang|="ps"], [lang|="ckb"], [lang|="sd"], [lang|="ug"], [lang|="hi"], [lang|="bn"], [lang|="ta"], [lang|="th"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-transform: none !important; }
 :is([lang|="zh-Hans"], [lang|="zh-Hant"], [lang|="ja"], [lang|="ko"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-spacing-trim: space-all; }
@@ -15126,7 +15127,7 @@ function helpPage() { if (!P || P.D !== O.D || P.looks !== V.looks) {
     P.me = { id: "jean", name: "Jean" };
 } if (!V.looks.now.has(P.brand))
     P.brand = "main"; Object.assign(P, { now: O.now, mode: V.mode, online: S.online, hours: V.hours, ask: V.ask }); return P; }
-const pageAddress = () => `shop.lynkomni.com/kivufreshmarket/help${P && P.brand !== "main" ? `/${P.brand}` : ""}`;
+const pageAddress = (brand = P?.brand ?? "main") => `shop.lynkomni.com/kivufreshmarket/help${brand === "main" ? "" : `/${brand}`}`;
 function pageTab() {
     const p = helpPage(), way = (act, label, on) => `<button type="button" class="ohv-day" data-act="${act}" aria-pressed="${on}" dir="auto">${esc(label)}</button>`, brands = [...V.looks.now.values()];
     return `<section class="sup-card"><p><strong>${esc(t("owp_as"))}</strong></p><div class="ohv-days ohr-wide" role="group" aria-label="${esc(t("owp_as"))}">${way("pg:me:1", "Jean", p.me !== null)}${way("pg:me:0", t("owp_visitor"), p.me === null)}</div>${brands.length > 1 ? `<div class="ohv-days ohr-wide" role="group" aria-label="${esc(t("ohv_brand"))}">${brands.map((b) => way(`pg:brand:${b.look.brand}`, b.look.name, b.look.brand === p.brand)).join("")}</div>` : ""}<div class="ohv-days ohr-wide" role="group">${way("sow:mode:light", t("sow_light"), V.mode === "light")}${way("sow:mode:dark", t("sow_dark"), V.mode === "dark")}</div></section>${ownPageHtml(plook(), p)}`;
@@ -15138,7 +15139,7 @@ function page() {
     V.warn = O.D.strict.warn;
     V.looks.tick(O.now);
     V.hours = `${fmt(DAY + cal.open, { hour: "numeric", minute: "2-digit" })} – ${fmt(DAY + cal.close, { hour: "numeric", minute: "2-digit" })}`;
-    V.page = `https://${pageAddress()}`;
+    V.page = `https://${pageAddress(V.now.brand)}`;
     V.online = S.online;
     O.online = S.online;
     O.brands = [...V.looks.now.values()].map((w) => ({ id: w.look.brand, name: w.look.name }));
