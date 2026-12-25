@@ -6,7 +6,11 @@ Rules every connection keeps: the business's own account at the platform is used
 LynkOmni pays nothing and holds nothing; every request carries a key and the same key never does a thing twice; only the platform's own
 answer counts; a refusal comes back as a reason code; nothing about a customer is sent; keys are kept only as references."""
 
+import time
+
+from core import ad_areas as AREAS
 from core.ad_campaign import C
+from services.ads import REPORT_MIN
 from services.billing import PRICE_CURRENCY
 
 
@@ -28,8 +32,18 @@ class AdPlatform:
         """A new limit; 0 stops it. {"ok": True} or {"refused": code}."""
         raise NotImplementedError
 
+    def areas(self, ref, key, adverts):
+        """Other areas for a running campaign: adverts as in put(), each with "without", the areas it must not use. Unticked means zero there: a platform's
+        offer to spend a little in left-out places is never asked for. {"ok": True} or {"refused": code}."""
+        raise NotImplementedError
+
+    def guess(self, account_ref, adverts, limit):
+        """The platform's own estimate for this money: {"seen": [low, high], "clicks": [low, high]}, or None where its connection gives none."""
+        return None
+
     def look(self, ref):
-        """What the platform says now: {"limit", "spent", "results", "claimed", "seen" and "clicks" where the platform says them, "state": "checking"|"running"|"refused"|"stopped"|"blocked", "why", "adverts": {format: reason code}}."""
+        """What the platform says now: {"limit", "spent", "results", "claimed", "seen" and "clicks" where the platform says them, "state": "checking"|"running"|"refused"|"stopped"|"blocked", "why", "adverts": {format: reason code}};
+        "without", "limited" (true when it spends a little in left-out places) and "areas": {area: {"seen", "clicks", "results", "spent"}} where the platform says them."""
         raise NotImplementedError
 
     # ---- what people write under the adverts; a platform without this simply has nothing to say
@@ -55,6 +69,7 @@ class LynkOmniPlaces(AdPlatform):
     """LynkOmni's own places in the same campaign: the shared budget covers search results, screens, receipts and the rest beside the outside
     platforms. It asks services/ad_sales.py, which keeps every rule of its own: a person looks first, only seen adverts cost, never one cent
     over. extra: what LynkOmni's places need beside the words: {category, countries, start, end, lang, media, licensed}."""
+    WHOLE = 9_500                                                                      # the part of an advert that did not begin small
     STREAM = C["own"]                                                                # format -> stream of catalog/ad-sales.v1.json
 
     def __init__(self, sales): self.sales, self.camps, self.done, self.per_cent = sales, {}, {}, [1, 1]
@@ -68,11 +83,13 @@ class LynkOmniPlaces(AdPlatform):
         from core.ad_reach import split
         extra, who = adverts[0]["extra"], account_ref
         streams = sorted({self.STREAM[a["format"]] for a in adverts if a["format"] in self.STREAM})
+        at = extra.get("at") or {}
+        if at: streams = sorted({at[p] for p in extra["places"]})                        # the one button names the places themselves
         streams = streams[:max(1, limit // A.P["day_min"])]
         ids, c = [], self.sales.countries(extra["countries"])
         for st, share in split(limit, {s: 1 for s in streams}).items():
             m = extra.get("media") if extra.get("media") and extra["media"]["format"] in AM.M["streams"][st]["formats"] else None
-            how = A.S[st]["how"][0]; ad = {"name": extra["name"], "stream": st, "how": how, "places": list(A.S[st]["places"]), "countries": extra["countries"], "category": extra["category"], "licensed": extra.get("licensed", []),
+            how = A.S[st]["how"][0]; ad = {"name": extra["name"], "stream": st, "how": how, "places": [p for p in extra["places"] if at[p] == st] if at else list(A.S[st]["places"]), "countries": extra["countries"], "category": extra["category"], "licensed": extra.get("licensed", []),
                                            "price": A.floor(st, how, [x["index"] for x in c.values()] or [100]), "day": min(share, max(A.P["day_min"], -(-share // self._days(extra)))), "total": share, "start": extra["start"], "end": extra["end"], "words": extra["words"], "managed": False, "media": m}
             i = self.sales.draft(who, ad); r = self.sales.send(who, i, extra.get("now"))
             if r:
@@ -82,7 +99,7 @@ class LynkOmniPlaces(AdPlatform):
             ids.append(i)
         if extra.get("hours"):
             for i in ids: self.sales.hours[i] = extra["hours"]
-        ref = f"lynkomni-{len(self.camps) + 1}"; self.camps[ref] = {"ads": ids, "who": who, "limit": limit}; self.sales.shared |= set(ids)
+        ref = f"lynkomni-{len(self.camps) + 1}"; self.camps[ref] = {"ads": ids, "who": who, "limit": limit, "w": {}, "extra": extra}; self.sales.shared |= set(ids)
         self.done[key] = {"ref": ref}; return self.done[key]
 
     def _spent(self, i): return -(-self.sales.milli(i)[1] // 1000)
@@ -96,13 +113,59 @@ class LynkOmniPlaces(AdPlatform):
         spent = {i: self._spent(i) for i in c["ads"]}; left = limit - sum(spent.values())
         if limit and left < 0: return {"refused": "spent"}                             # not kept under the key: asked again with the newer figure
         live = [i for i in c["ads"] if x.desk.ads[i]["state"] in ("approved", "paused", "checking")]
-        more = split(max(0, left), {i: 1 for i in live}) if live else {}
+        more = split(max(0, left), {i: c["w"].get(i, self.WHOLE) for i in live}) if live else {}
         for i in live:
             if not more[i]: x.held.add(i); continue
             x.held.discard(i); a = x.desk.ads[i]; a["total"] = spent[i] + more[i]
             a["day"] = min(a["total"], max(1, -(-a["total"] // self._days(a)))); a["told"] = [k for k in a["told"] if k != "low"]
             if i in x.camp: x._sync(i)
         c["limit"] = limit; self.done[key] = {"ok": True}; return self.done[key]
+
+    def areas(self, ref, key, adverts):
+        """Other places for a running campaign. A place whose advert is approved for the same kind joins it at once; a new one (extra "small") gets an
+        advert of its own with a small part of the money, looked at by a person like every other."""
+        if key in self.done: return self.done[key]
+        from core import ad_sales as A
+        from core.ad_reach import split
+        c, x, extra = self.camps[ref], self.sales, adverts[0]["extra"]; at = extra["at"]; want = [p for p in extra["places"] if p in at]
+        alone = c.setdefault("alone", {}); small = [p for p in extra.get("small", ()) if p in want and not any(p in x.desk.ads[i]["places"] for i in c["ads"])]
+        for i in c["ads"]:
+            a = x.desk.ads[i]
+            if a["state"] in ("ended", "refused"): continue
+            now = [p for p in want if p == alone[i]] if i in alone else [p for p in want if at[p] == a["stream"] and p not in small and p not in alone.values()]
+            w = c["w"].get(i, self.WHOLE)
+            if not now and w: c.setdefault("was", {})[i] = w
+            c["w"][i] = 0 if not now else w or c["was"][i]
+            if now and now != a["places"]:
+                a["places"] = now
+                if i in x.camp: x._sync(i)
+        left = max(0, c["limit"] - sum(self._spent(i) for i in c["ads"])); mine = {at[p] for p in want if any(p in x.desk.ads[i]["places"] and c["w"].get(i, self.WHOLE) for i in c["ads"])}
+        fresh = [[p] for p in small] + [ps for st in sorted({at[p] for p in want if p not in small} - mine) if (ps := [p for p in want if at[p] == st and p not in small])]
+        for ps in fresh:
+            st, share = at[ps[0]], AREAS.newcomer(left, A.P["day_min"])
+            if not share: continue                                                      # too little is left for one more place; it waits (state "money")
+            how = A.S[st]["how"][0]; cs = x.countries(extra["countries"]); today = max(extra["start"], (extra.get("now") or int(time.time())) // 86400)
+            i = x.draft(c["who"], {"name": extra["name"], "stream": st, "how": how, "places": ps, "countries": extra["countries"], "category": extra["category"], "licensed": extra.get("licensed", []), "price": A.floor(st, how, [y["index"] for y in cs.values()] or [100]),
+                                   "day": share, "total": share, "start": today, "end": extra["end"], "words": extra["words"], "managed": False, "media": None})
+            if x.send(c["who"], i, extra.get("now")): x.end(c["who"], i); continue
+            live = sum(c["w"].get(k, self.WHOLE) for k in c["ads"]) or self.WHOLE; c["ads"].append(i); c["w"][i] = max(1, live * AREAS.A["start_pct"] // (100 - AREAS.A["start_pct"])); x.shared.add(i)
+            if ps[0] in small: alone[i] = ps[0]
+        self._again(ref); self.done[key] = {"ok": True}; return self.done[key]
+
+    def _again(self, ref):
+        """The same limit, shared anew over the adverts here: one without a place keeps only what it has spent."""
+        c = self.camps[ref]; self._k = getattr(self, "_k", 0) + 1
+        if c["limit"]: self.set_limit(ref, f"again:{ref}:{self._k}", c["limit"])
+
+    def learn(self, ref):
+        """A place that began small gets more only by its own results: twice its part when a click costs no more there than in the others."""
+        c = self.camps[ref]; cost = {i: (self._spent(i), sum(e["type"] == "ad.click" for e in self.sales._events(i)) if i in self.sales.camp else 0) for i in c["ads"]}
+        top = max([c["w"].get(i, self.WHOLE) for i in c["ads"]], default=100); grown = []
+        for i in c["ads"]:
+            w = c["w"].get(i, self.WHOLE); others = [cost[k] for k in c["ads"] if k != i and c["w"].get(k, self.WHOLE) and cost[k][1]]; s, n = cost[i]
+            if 0 < w < top and n >= 5 and others and s * sum(o[1] for o in others) <= sum(o[0] for o in others) * n: c["w"][i] = min(top, 2 * w); grown.append(i)
+        if grown: self._again(ref)
+        return grown
 
     def close(self, ref):
         for i in self.camps[ref]["ads"]: self.sales.end(self.camps[ref]["who"], i); self.sales.held.discard(i)
@@ -113,7 +176,17 @@ class LynkOmniPlaces(AdPlatform):
             if i in self.sales.camp: seen["clicks"] += sum(e["type"] == "ad.click" for e in self.sales._events(i))
         no = [a for a in ads if a["state"] in ("refused", "change")]
         state = "refused" if len(no) == len(ads) else "checking" if any(a["state"] == "checking" for a in ads) else "stopped" if all(a["state"] == "ended" for a in ads) else "resting" if all(i in self.sales.held for i in c["ads"]) else "running"
-        return {"limit": c["limit"], "spent": sum(self._spent(i) for i in c["ads"]), "results": seen["clicks"], "claimed": 0, "state": state, "why": no[0]["rule"] if state == "refused" else "", "adverts": {}}
+        return {"limit": c["limit"], "spent": sum(self._spent(i) for i in c["ads"]), "results": seen["clicks"], "claimed": 0, "state": state, "why": no[0]["rule"] if state == "refused" else "", "adverts": {}, "limited": False, "areas": self._by_place(c),
+                "places": {p: [a["state"], a["rule"]] for i, a in zip(c["ads"], ads) if c["w"].get(i, self.WHOLE) for p in a["places"]}}
+
+    def _by_place(self, c):
+        """Seen and clicks by place, nothing under the smallest number that may be shown."""
+        out = {}
+        for i in c["ads"]:
+            for e in self.sales._events(i) if i in self.sales.camp else ():
+                n = {"ad.impression": "seen", "ad.click": "clicks"}.get(e["type"])
+                if n: r = out.setdefault(e["payload"]["surface"], {"seen": 0, "clicks": 0}); r[n] += 1
+        return {p: {k: n if n >= REPORT_MIN else None for k, n in r.items()} for p, r in out.items()}
 
 
 class SandboxAdPlatform(AdPlatform):
@@ -138,7 +211,7 @@ class SandboxAdPlatform(AdPlatform):
         def do():
             if self.refuse: return {"refused": self.refuse}
             ref = f"{self.name}-{len(self.camps) + 1}"
-            self.camps[ref] = {"limit": limit, "spent": 0, "results": 0, "claimed": 0, "state": "running", "why": "", "talk": {}, "adverts": {a["format"]: self.no_words.get(a["format"], "") for a in adverts}, "sent": adverts}
+            self.camps[ref] = {"limit": limit, "spent": 0, "results": 0, "claimed": 0, "state": "running", "why": "", "talk": {}, "without": list(adverts[0].get("without", [])), "limited": False, "areas": {}, "adverts": {a["format"]: self.no_words.get(a["format"], "") for a in adverts}, "sent": adverts}
             return {"ref": ref}
         return self._once(key, do)
 
@@ -149,6 +222,13 @@ class SandboxAdPlatform(AdPlatform):
             c["limit"] = limit; c["state"] = "stopped" if not limit else "running"
             return {"ok": True}
         return self._once(key, do)
+
+    def areas(self, ref, key, adverts):
+        def do(): self.camps[ref].update(without=list(adverts[0].get("without", [])), limited=False, sent=adverts); return {"ok": True}
+        return self._once(key, do)
+
+    says = None                                                                       # a test may give it an estimate: (low, high) seen and clicks for each dollar
+    def guess(self, account_ref, adverts, limit): return {k: [n * limit // 100 for n in v] for k, v in self.says.items()} if self.says else None
 
     def look(self, ref):
         if self.down: raise AdPlatformDown(self.name)

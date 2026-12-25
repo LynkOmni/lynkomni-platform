@@ -11,6 +11,8 @@ import { adLifted, adLuck, adSpread4 } from "../src/adlift.js";
 import { adOwed, adShareBills, adShareWrong } from "../src/adshare.js";
 import { adBestLeft, adLeft, adOfTenThousand, adPath, adWhy, adWhySays } from "../src/adinsight.js";
 import { adInboxOrder } from "../src/adinboxview.js";
+import * as AA from "../src/adareas.js";
+import { AdLent } from "../src/adlent.js";
 import { adDiffers, adGuess, adGuessCheck, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
 import { adResultTable, adResultTotal } from "../src/adresults.js";
 import { AdReach, adAbroad, adSplit, adTruth } from "../src/adreach.js";
@@ -94,4 +96,21 @@ test("one advert paid by several, and whether adverts really helped, agree with 
   const v = load("ad-share"), x = load("ad-lift"), n = (p: [bigint, bigint] | null): number[] | null => p && p.map(Number);
   for (const [p, parts, most, out] of v.wrong) assert.deepEqual(adShareWrong(p, parts, most), out); for (const [cuts, p, most, out] of v.owed) assert.deepEqual(adOwed(cuts, p, most), out); for (const [due, was, p, last, out] of v.bills) assert.deepEqual(adShareBills(due, was, p, last), out);
   for (const [d, out] of x.luck) assert.deepEqual(n(adLuck(d)), out); for (const [d, sure, out] of x.spread) assert.deepEqual(adSpread4(d, sure), out); for (const [rows, b, d, c, out] of x.result) { const r = adLifted(rows, b, d, c); assert.deepEqual({ ...r, luck: n(r.luck) }, out); }
+});
+
+test("the one button agrees with the Python reference", () => {
+  const v = load("ad-areas"), full = AA.adAreas(); assert.deepEqual(full, v.listed); const some = full.filter((a) => ["lynkomni", "meta", "google", "tiktok", "linkedin", "x"].includes(a.platform)), by = (l: string[]) => l.map((i) => some.find((a) => a.id === i)!);
+  for (const [b, c, off, rows, side, ids] of v.rows) { const r = AA.adAreaRows(some, b, c, off); assert.deepEqual(r, rows); assert.deepEqual(AA.adAreasOn(r, side), ids); }
+  for (const [ids, fs, out] of v.sent) assert.deepEqual(AA.adSent(some, ids, fs), out);
+  for (const [off, what, on, out] of v.turn) assert.deepEqual(AA.adAreaTurn(some, off, what, on), out);
+  for (const [a, z, off, out] of v.changed) assert.deepEqual(AA.adChanged(by(a), by(z), off), out);
+  for (const [t, w, paid, out] of v.payers) assert.deepEqual(AA.adPayers(t, w, paid), out);
+  for (const [ks, known, fit, o, t, begin, start] of v.order) { assert.deepEqual(AA.adBestFirst(ks, known, fit), o); assert.deepEqual(AA.adBegin(t, o), begin); assert.equal(AA.adNewcomer(t, 100), start); }
+  for (const [t, st, ix, room, out] of v.own) assert.deepEqual(AA.adOwnEstimate(t, st, ix, room), out);
+  for (const [known, mine, out] of v.advice) assert.deepEqual(AA.adAdvice(known, mine), out);
+  assert.deepEqual(AA.adTogetherSays(v.together[0]), v.together[1]);
+});
+
+test("a screen without internet holds only what is paid, as the Python reference does", () => {
+  for (const [budget, price, steps] of load("ad-lent")) { const q = new AdLent(budget, price); for (const [what, a, res, paid, free, held] of steps) { const got = (q as any)[what](...a); if (what !== "untick") assert.equal(got, res, what); assert.deepEqual([q.paid, q.free, q.held()], [paid, free, held], what); } }
 });

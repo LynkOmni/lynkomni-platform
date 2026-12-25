@@ -46,6 +46,7 @@ def counts(visible_pct, visible_ms):
     return (visible_pct or 0) >= VIEW["min_visible_pct"] and (visible_ms or 0) >= VIEW["min_visible_ms"]
 BILLABLE = {"cpm": "ad.impression", "cpc": "ad.click", "cpa": "ad.conversion", "share": "ad.conversion", "month": None}   # share: a part of a confirmed sale's value; month: a sponsor's fixed fee
 def _id(): return uuid.uuid4().hex
+def _when(e): return e["payload"].get("at") or e["ts"]
 
 
 class Ads:
@@ -223,8 +224,9 @@ class Ads:
     def bundle(s, m, surfaces, lang="en", **kw):
         """Ads a device caches so it can show them offline (no network call while a screen draws). One per place."""
         return [a for sf in surfaces if (a := s.select(m, sf, lang=lang, **kw))]
-    def impression(s, m, device, cid, surface, visible_pct=None, visible_ms=None):
-        s.c.store.append(m, device, "ad.impression", {"campaign_id": cid, "surface": surface, "visible_pct": visible_pct, "visible_ms": visible_ms})
+    def impression(s, m, device, cid, surface, visible_pct=None, visible_ms=None, at=None):
+        """at: when a screen without internet showed it, told once it is back; the caps and the day count by that time."""
+        s.c.store.append(m, device, "ad.impression", {"campaign_id": cid, "surface": surface, "visible_pct": visible_pct, "visible_ms": visible_ms, **({"at": at} if at else {})})
     def click(s, m, device, cid, surface): s.c.store.append(m, device, "ad.click", {"campaign_id": cid, "surface": surface})
     def conversion(s, m, cid, surface, value_minor=0): s.c.store.append(m, "server", "ad.conversion", {"campaign_id": cid, "surface": surface, **({"value_minor": value_minor} if value_minor else {})})
     def take_off(s, cid, events, by, why, at):
@@ -248,8 +250,8 @@ class Ads:
             if e["type"] == "ad.impression":
                 if not s._seen(e["payload"]):
                     continue  # not really seen: not billable
-                k = (e["merchant"], e["ts"][:10]); seen[k] = seen.get(k, 0) + 1
-                h = (e["merchant"], e.get("device"), e["ts"][:13]); per_hour[h] = per_hour.get(h, 0) + 1
+                ts = _when(e); k = (e["merchant"], ts[:10]); seen[k] = seen.get(k, 0) + 1
+                h = (e["merchant"], e.get("device"), ts[:13]); per_hour[h] = per_hour.get(h, 0) + 1
                 if seen[k] > DAILY_CAP or per_hour[h] > CAPS["per_device_per_hour"]:
                     continue  # beyond a cap: not billable
                 imp_merchants.add(e["merchant"])
@@ -270,7 +272,7 @@ class Ads:
         out = {}
         for e in ev:
             if e["type"] == BILLABLE[c["model"]]:
-                d = out.setdefault(date.fromisoformat(e["ts"][:10]).toordinal() - 719163, [0, 0]); d[0] += 1; d[1] += int(e["payload"].get("value_minor", 0))
+                d = out.setdefault(date.fromisoformat(_when(e)[:10]).toordinal() - 719163, [0, 0]); d[0] += 1; d[1] += int(e["payload"].get("value_minor", 0))
         return out
     def report(s, cid):
         """Totals only. Below the report minimum the counts are withheld, so no single shop or person can be picked out."""

@@ -5,7 +5,7 @@ import copy, json, os, random, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_control as O, ad_manage as M, ad_insight as N, ad_plan as P, ad_world as W, ad_share as S, ad_lift as X, ad_formats as F, ad_reach as Q  # noqa: E402
+from core import ad_areas as B, ad_lent as E, ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_control as O, ad_manage as M, ad_insight as N, ad_plan as P, ad_world as W, ad_share as S, ad_lift as X, ad_formats as F, ad_reach as Q  # noqa: E402
 
 PL = [p for p in F.PLATFORM if p != "lynkomni"]
 
@@ -37,7 +37,7 @@ def reach(seed):
     r = random.Random(seed); ks = r.sample(["meta", "google", "tiktok", "lynkomni", "x"], r.randrange(2, 6)); total = r.choice([1, 999, 100_000, 10_000_000_01])
     w = {k: r.randrange(1, 9) for k in ks}; q, steps = Q.Reach(total, Q.split(total, w)), []
     for n in range(60):
-        do, k = r.choice(["ask", "ask", "ask", "answer", "answer", "answer", "spent", "spent", "move", "move", "lose", "back", "rest", "resize", "resize"] + (["stop"] if n > 40 else [])), r.choice(ks); a, res = [], None
+        do, k = r.choice(["ask", "ask", "ask", "answer", "answer", "answer", "spent", "spent", "move", "move", "lose", "back", "rest", "resize", "resize", "drop", "add", "add", "most"] + (["stop"] if n > 40 else [])), r.choice(ks); a, res = [], None
         if do == "ask": res = q.ask()
         elif do == "answer": a = [k, r.random() < 0.85, "" if r.random() < 0.5 else "words"]; res = q.answer(*a)
         elif do == "spent": a = [k, min(q.p[k]["has"], q.p[k]["spent"] + r.randrange(max(1, q.p[k]["has"] // 6 + 1)))]; q.spent(*a)
@@ -48,7 +48,11 @@ def reach(seed):
         elif do == "back": a = [k]; q.back(*a)
         elif do == "rest": a = [r.random() < 0.5]; q.rest(*a)
         elif do == "resize": a = [r.choice([q.total // 2, q.total * 2, q.total * 3 // 4 + 1])]; res = q.resize(*a)
+        elif do == "drop": a = [k]; res = q.drop(*a)
+        elif do == "add": a = [r.choice([k, k, "radio"]), r.choice([100, total // 20, total])]; res = q.add(*a)
+        elif do == "most": a = [k, r.choice([None, total // 5, total // 2])]; q.most(*a)
         else: q.stop()
+        assert sum(map(q.held, q.p)) <= q.total, (do, a)
         steps.append({"do": do, "a": a, "res": res, "p": copy.deepcopy(q.p), "total": q.total})
     return {"total": total, "weights": w, "steps": steps}
 
@@ -227,12 +231,42 @@ def lifts():
 def some_(r): return None if r.random() < 0.2 else r.randrange(5000)
 
 
+def areas():
+    r, out = random.Random(151), {k: [] for k in ("rows", "turn", "sent", "payers", "order", "changed", "own", "advice")}; full = B.listed(); pl = ["meta", "google", "tiktok", "linkedin", "x"]; now = lambda: [a for a in full if a["platform"] in ("lynkomni", *pl)]  # noqa: E731
+    out["listed"] = full; groups = sorted({a["group"] for a in full})
+    for _ in range(60):
+        live = r.sample(pl, r.randrange(6)); c = {"plan": r.choice(F.R["tiers"]), "live": live, "mine": r.sample(live, r.randrange(len(live) + 1)), "refused": r.sample(["video", "search"], r.randrange(2)), "on": r.random() < 0.8, "locked": r.sample(["meta:threads", "group:screens", "tiktok"], r.randrange(2))}
+        b = {"files": r.choice([[], [{"w": 1080, "h": 1080}], [{"w": 1080, "h": 1920, "ms": 9000}], [{"w": 200, "h": 200}]]), "words": r.choice([{}, {"text": ["Fresh bread"], "headline": ["Bread"], "description": ["At six"]}, {"text": ["x" * 91]}]), "products": r.choice([[], ["p1"]])}
+        off = r.sample([a["id"] for a in now()], r.randrange(5)) + [f"group:{g}" for g in r.sample(groups, r.randrange(3))]
+        x = B.rows(now(), b, c, off); side = r.choice(B.SIDES); ids = B.chosen(x, side); fs = r.sample(list(F.FORMAT), 60); out["rows"].append([b, c, off, x, side, ids]); out["sent"].append([ids, fs, B.sent(now(), ids, fs)])
+        what, on = r.choice([a["id"] for a in now()] + [f"group:{g}" for g in groups]), r.random() < 0.5; out["turn"].append([off, what, on, B.turn(now(), off, what, on)])
+        a, z = [r.sample(now(), len(now()) - r.randrange(4)) for _ in "ab"]; out["changed"].append([[q["id"] for q in a], [q["id"] for q in z], off, B.changed(a, z, off)])
+    for _ in range(80):
+        w = {k: r.randrange(0, 5) for k in r.sample(["lynkomni", *pl], r.randrange(1, 6))}; t, paid = r.choice([1, 500, 10_000, 99_999]), r.choice([0, 300, 5_000, 10**6]); out["payers"].append([t, w, paid, B.payers(t, w, paid)])
+        ks = list(w); known = {k: [r.randrange(1, 9000), r.choice([0, 3, 9, 27])] for k in ks if r.random() < 0.7}; fit = {k: r.randrange(3) for k in ks if r.random() < 0.8}; o = B.best_first(ks, known, fit); out["order"].append([ks, known, fit, o, t, B.begin(t, o), B.newcomer(t, 100)])
+        st = r.sample(list(B.S), r.randrange(1, 6)); ix = [r.choice([30, 55, 100, 120]) for _ in range(r.randrange(3))]; room = r.choice([None, {"places": 900, "screens": 50}]); out["own"].append([t, st, ix, room, B.own_estimate(t, st, ix, room)]); out["advice"].append([known, [k for k in ks if k != "lynkomni"], B.advice(known, [k for k in ks if k != "lynkomni"])])
+    x = [e[4] for e in out["own"][:9]]; out["together"] = [x, B.together(x)]
+    return out
+
+
+def lent():
+    r, out = random.Random(152), []
+    for _ in range(25):
+        price = r.choice([200, 330, 700]); q, now, steps = E.Lent(r.choice([5_000, 90_000, 400_000]), price), 1000, []
+        for n in range(60):
+            now += r.choice([0, 30, 400, 3000]); do = r.choice(["lend", "lend", "seen", "seen", "seen", "untick", "until"]); k, p = f"l{r.randrange(12)}", r.choice(["stop_board", "pos_idle"])
+            a = [now, k, f"s{r.randrange(6)}", p, r.choice([None, 5])] if do == "lend" else [now, k, r.randrange(5), r.randrange(80), r.random() < 0.3] if do == "seen" else [p, r.random() < 0.5] if do == "untick" else [p, now]
+            res = getattr(q, do)(*a); assert q.paid + q.held() <= q.budget; steps.append([do, a, res, q.paid, q.free, q.held()])
+        out.append([q.budget, price, steps])
+    return out
+
+
 def files():
     d = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n"  # noqa: E731
     keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}
-    keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}; keep["plan"] = {k: v for k, v in keep["plan"].items() if k != "rule"}; keep["share"] = {k: v for k, v in keep["share"].items() if k != "rule"}; keep["lift"] = {k: v for k, v in keep["lift"].items() if k != "rule"}; keep["world"] = {k: v for k, v in keep["world"].items() if k != "rule"}; keep["learn"] = {k: v for k, v in keep["learn"].items() if k != "rule"}; keep["inbox"], keep["lists"] = ({k: v for k, v in keep[x].items() if k != "rule"} for x in ("inbox", "lists")); keep["control"] = {k: v for k, v in keep["control"].items() if k != "rule"}
+    keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["areas"] = {k: v for k, v in keep["areas"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}; keep["plan"] = {k: v for k, v in keep["plan"].items() if k != "rule"}; keep["share"] = {k: v for k, v in keep["share"].items() if k != "rule"}; keep["lift"] = {k: v for k, v in keep["lift"].items() if k != "rule"}; keep["world"] = {k: v for k, v in keep["world"].items() if k != "rule"}; keep["learn"] = {k: v for k, v in keep["learn"].items() if k != "rule"}; keep["inbox"], keep["lists"] = ({k: v for k, v in keep[x].items() if k != "rule"} for x in ("inbox", "lists")); keep["control"] = {k: v for k, v in keep["control"].items() if k != "rule"}
     return {"ts/src/adformats.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-formats.v1.json; never edit by hand. */\nexport const AD_FORMATS = " + d(keep)[:-1] + " as const;\n",
-            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-plan.v1.json": d(plans()), "contract/vectors/ad-world.v1.json": d(world()), "contract/vectors/ad-share.v1.json": d(shared()), "contract/vectors/ad-lift.v1.json": d(lifts()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-insight.v1.json": d(insight()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
+            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-areas.v1.json": d(areas()), "contract/vectors/ad-lent.v1.json": d(lent()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-plan.v1.json": d(plans()), "contract/vectors/ad-world.v1.json": d(world()), "contract/vectors/ad-share.v1.json": d(shared()), "contract/vectors/ad-lift.v1.json": d(lifts()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-insight.v1.json": d(insight()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
 
 
 if __name__ == "__main__":

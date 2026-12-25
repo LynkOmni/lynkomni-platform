@@ -7,6 +7,7 @@ from contract.tools.validate_contract import uuid7
 from core import ad_campaign as K, ad_formats as F, ad_insight as N, ad_learn as L, ad_manage as M, ad_plan as P, ad_reach as Q, ad_results as T
 from core.regions import enabled
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
+from services.ad_button import AdButton
 from services.ad_control import AdControl
 from services.ad_inbox import AdInbox
 from services.ad_lists import AdLists
@@ -19,7 +20,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -74,7 +75,7 @@ class AdOutside:
         return M.state({"start": days[0], "end": days[1], "total": c["whole"], "spent": sum(x["spent"] for x in r.p.values()), **({"out": self._now(c)} if self._now(c) < c["whole"] else {}), "stopping": r.stopping, "why": c["why"], "rows": [{"state": x["state"], "hours": c["of"][k]["hours"]} for k, x in r.p.items()]}, day, (now + 3 * 1440) % K.WEEK)
 
     # ---- a campaign
-    def start(self, who, name, brief, formats, total, weights=None, link="", refused=(), inside=None, groups=None, days=None, pace=False, busy=(), today=None):
+    def start(self, who, name, brief, formats, total, weights=None, link="", refused=(), inside=None, groups=None, days=None, pace=False, busy=(), today=None, shared=None, button=None):
         """Send one campaign. Returns (its id, {format: what it misses}); a format that misses something is left out and named.
         inside: what LynkOmni's own places need (services/ad_platforms.py LynkOmniPlaces); without it the campaign is outside only.
         pace: the money goes day by day, more of it on busy days (core/ad_plan.py); without it, and without a ceiling, all of it is usable at once."""
@@ -93,7 +94,8 @@ class AdOutside:
         for n, g in enumerate(groups or [{"formats": good, "hours": [], "who": {}}]):
             for f in g["formats"]:
                 if f in good: by.setdefault(q := K.key(F.FORMAT[f]["platform"], n), []).append(f); of[q] = {"hours": g["hours"], "who": g["who"], "days": days}
-        if groups: first = K.shares(total, [{**g, "formats": [f for f in g["formats"] if f in good]} for g in groups]); by = {k: by[k] for k in first}
+        if shared: first = {k: n for k, n in shared.items() if k in by}                # the one button has shared it already (services/ad_button.py)
+        elif groups: first = K.shares(total, [{**g, "formats": [f for f in g["formats"] if f in good]} for g in groups]); by = {k: by[k] for k in first}
         else: first = Q.split(total, {k: (weights or {}).get(k, 1) for k in by})
         least = K.C["least"] * len(first); out = min(total, P.released(total, *days, busy, today, least) if pace and days else total)
         if any(n is not None for n in o["caps"].values()):
@@ -101,11 +103,11 @@ class AdOutside:
             if (out := P.grant(rows, o["caps"])[""]) < min(total, least): raise ValueError("ceiling")
         if out < total: first = Q.split(out, first)
         i = uuid7()
-        self.camps[i] = {"whole": total, "pace": bool(pace and days), "opened": {int(time.time()) // 86400 if today is None else today: 0}, "busy": [list(b) for b in busy], "org": org, "name": name, "brief": brief, "by": by, "link": link, "of": of, "reach": Q.Reach(out, first), "refs": {}, "keys": {}, "n": 0, "seen": {}, "over": False, "diff": {}, "stop_at": None, "inside": inside, "who": self.control.hand(who), "why": [], "anyway": [], "watch": {}, "days": {}, "by_day": {}, "notes": []}
+        self.camps[i] = {"whole": total, "pace": bool(pace and days), "opened": {int(time.time()) // 86400 if today is None else today: 0}, "busy": [list(b) for b in busy], "org": org, "name": name, "brief": brief, "by": by, "link": link, "of": of, "reach": Q.Reach(out, first), "refs": {}, "keys": {}, "n": 0, "seen": {}, "over": False, "diff": {}, "stop_at": None, "inside": inside, "who": self.control.hand(who), "why": [], "anyway": [], "watch": {}, "days": {}, "by_day": {}, "notes": [], "button": button, "due": {}}
         self._log("adreach.started", campaign=i, platforms=sorted(by), total=total)
         self.turn(i); return i, left
 
-    def campaign(self, who, c, brief, link="", refused=(), inside=None, today=None):
+    def campaign(self, who, c, brief, link="", refused=(), inside=None, today=None, shared=None, button=None):
         """A whole campaign: one goal, one budget, its days and its groups (core/ad_campaign.py). Returns (its id, what is wrong, {format: what
         it misses}); nothing starts while anything is wrong."""
         bad = K.problems(c, int(time.time()) // 86400 if today is None else today)
@@ -113,7 +115,7 @@ class AdOutside:
         lands = list(dict.fromkeys(k for g in c["groups"] for k in g["who"].get("countries", []))); bad += self.waves.wrong(self._org(who), brief, link, lands, c["total"]) + ([] if self.waves.covers(who, self._org(who), lands) else [[-1, "who", "country"]])
         if bad: return None, bad, {}
         inside = inside and {"category": "other", "countries": c["groups"][0]["who"]["countries"], **inside, "start": c["start"], "end": c["end"]}
-        i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), today=today)
+        i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], shared=shared, button=button, pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), today=today)
         if i:
             x = self.camps[i]; known = L.base(self._runs(x["org"]), today_ := int(time.time()) // 86400 if today is None else today)
             x.update(goal=c["goal"], end=c["end"], known=known, guess=L.guess(known, Q.split(c["total"], {k: r["has"] or r["asked"] or 0 for k, r in x["reach"].p.items()}), c["end"] - today_ + 1))
@@ -227,8 +229,8 @@ class AdOutside:
     def _adverts(self, i, k):
         c = self.camps[i]
         g = c["of"][k]; when = {"hours": g["hours"], "who": {**g["who"], "lists": [{"ref": (l := self.lists.lists[n])["ref"], "kind": l["kind"]} for n in g["who"]["lists"]]} if g["who"].get("lists") else g["who"], "days": g["days"]}
-        if K.platform_of(k) == "lynkomni": return [{"format": f, "extra": {**c["inside"], **({"countries": g["who"]["countries"]} if g["who"].get("countries") else {}), "hours": g["hours"]}} for f in c["by"][k]]
-        return [{"format": f, "words": F.words(f, c["brief"]), "files": [a.get("id") for a in c["brief"]["files"]], "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **when} for f in c["by"][k]]
+        if K.platform_of(k) == "lynkomni": return [{"format": f, "extra": {**c["inside"], **self.button.asks(c, k), **({"countries": g["who"]["countries"]} if g["who"].get("countries") else {}), "hours": g["hours"]}} for f in c["by"][k]]
+        return [{"format": f, "words": F.words(f, c["brief"]), "files": [a.get("id") for a in c["brief"]["files"]], "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **when, **self.button.asks(c, k)} for f in c["by"][k]]
 
     def _rate(self, c, k): return [1, 1] if (p := K.platform_of(k)) == "lynkomni" else self._row(c["org"])["accounts"][p]["rate"]
     def _units(self, c, k, cents): return Q.abroad(cents, self._rate(c, k))
@@ -250,6 +252,11 @@ class AdOutside:
             if a.get("ref"): c["refs"][k] = a["ref"]
             r.answer(k, "refused" not in a, a.get("refused", ""))
             self._log("adreach.answered", campaign=i, platform=k, ok="refused" not in a, why=a.get("refused", ""))
+        for k in list(c["due"]):                                                         # areas ticked or unticked while it runs
+            if k not in c["refs"] or r.stopping: del c["due"][k]; continue
+            try: a = self.world[K.platform_of(k)].areas(c["refs"][k], c["due"][k], self._adverts(i, k))
+            except AdPlatformDown: continue
+            del c["due"][k]; self._log("adreach.areas", campaign=i, platform=k, ok="refused" not in a, why=a.get("refused", ""))
         if r.stopping and not c["keys"] and all(x["state"] in ("stopped", "failed") for x in r.p.values()):
             c["over"] = True
             for k, ref in c["refs"].items():
@@ -266,6 +273,7 @@ class AdOutside:
             c["seen"][k] = {**a, "late": False}; r.spent(k, self._cents(c, k, a["spent"]))
             if a["state"] in ("blocked", "refused") and r.p[k]["state"] not in ("failed", "stopped"): c["keys"].pop(k, None); r.lose(k, a["why"]); self._log("adreach.lost", campaign=i, platform=k, why=a["why"])
             elif r.p[k]["asked"] is None and a["limit"] != self._units(c, k, r.p[k]["has"]) and a["state"] != "blocked": c["diff"][k] = {"agreed": self._units(c, k, r.p[k]["has"]), "there": a["limit"]}
+            if k not in c["due"] and (w := self.button.differs(c, k, a)): c["diff"].setdefault(k, {}).update(w)
 
         self.inbox.gather(i)
 
@@ -327,6 +335,7 @@ class AdOutside:
         x = [sum(r["spent"] for r in c["reach"].p.values()), sum(v.get("results", 0) for v in c["seen"].values())]
         if not c["days"] or list(c["days"].values())[-1] != x or day is not None: c["days"][len(c["days"]) if day is None else day] = x
         c["by_day"][int(time.time()) // 86400 if day is None else day] = {k: [x["spent"], c["seen"].get(k, {}).get("results", 0)] for k, x in c["reach"].p.items() if k in c["refs"]}
+        self.button.day(i)
         m = None if c.get("test") and not self.tests[c["test"]]["chosen"] and not c["over"] else c["reach"].move({k: v.get("results", 0) for k, v in c["seen"].items() if not v.get("late")})
         self.advance(c["org"], day)
         if m: self._log("adreach.moved", campaign=i, source=m[0], to=m[1], cents=m[2])
@@ -336,6 +345,8 @@ class AdOutside:
         """The one button for a difference: the limit LynkAds agreed is asked for again."""
         c = self._mine(who, i); 
         if k not in c["diff"]: return "nothing"
+        if "areas" in c["diff"][k]: c["n"] += 1; c["due"][k] = f"{i}:{c['n']}"
+        if "agreed" not in c["diff"][k]: self.turn(i); return ""
         c["n"] += 1; c["reach"].p[k]["asked"] = c["reach"].p[k]["has"]; c["keys"][k] = (f"{i}:{c['n']}", c["reach"].p[k]["has"]); self.turn(i); return ""
 
     def _mine(self, who, i):
