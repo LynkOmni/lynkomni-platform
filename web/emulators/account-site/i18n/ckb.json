@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "de2079490d324ea0c8ca9e26f74e026b776e24371329271015900983675d8122",
  "texts": {
   "active_sessions": "دانیشتنە چالاکەکان",
   "add_passkey": "کلیلی تێپەڕ زیاد بکە",
@@ -198,6 +198,7 @@
   "page_orders": "داواکاری و حیجزکردنەکان",
   "page_overview": "هەژمارەکەت",
   "page_panel": "پانێڵی LynkSurvey",
+  "page_passes": "کارت و بڕوانامەکان",
   "page_payments": "پارەدانی بەردەوام",
   "page_payslips": "پسوولەی مووچە",
   "page_permissions": "مۆڵەتەکان",

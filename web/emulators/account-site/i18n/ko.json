@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "de2079490d324ea0c8ca9e26f74e026b776e24371329271015900983675d8122",
  "texts": {
   "active_sessions": "활성 세션",
   "add_passkey": "패스키 추가",
@@ -198,6 +198,7 @@
   "page_orders": "주문 및 예약",
   "page_overview": "내 계정",
   "page_panel": "LynkSurvey 패널",
+  "page_passes": "패스와 증명서",
   "page_payments": "정기 자동 결제",
   "page_payslips": "급여 명세서",
   "page_permissions": "권한",

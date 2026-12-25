@@ -4515,9 +4515,9 @@
    "name": "Memberships, tickets and certificates as signed cards in a person's own wallet",
    "blocks": [],
    "status": "pending",
-   "why_not_now": "Built and closed (core/credentials.py, identity/elsewhere_cards.py; cards.open is false): offering, keeping, showing only chosen facts, taking back. It waits for the outside security review and for the first service that gives such a card; its pages come with that service.",
+   "why_not_now": "Built and closed (core/credentials.py, identity/elsewhere_cards.py; cards.open is false): offering, keeping, showing only chosen facts, taking back. The pages are built too (ts/src/passview.ts): a person keeps, shows and takes off a pass; a business gives, cancels with a reason and checks one at the door. It waits for the outside security review and for the first service that gives such a card.",
    "placeholders": [],
-   "done_when": "The security review has agreed it, a service joined with its own facts (Cards.source), the page to add, show and take back a card is built with it, and cards.open is set."
+   "done_when": "The security review has agreed it, a service joined with its own facts (Cards.source), LynkOmni's phone app keeps the card's key in the phone's own safe store, and cards.open is set."
   },
   {
    "id": "website_going_live",

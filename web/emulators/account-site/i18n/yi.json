@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "de2079490d324ea0c8ca9e26f74e026b776e24371329271015900983675d8122",
  "texts": {
   "active_sessions": "אַקטיווע סעסיעס",
   "add_passkey": "צולייגן אַ פּאַסשליסל",
@@ -198,6 +198,7 @@
   "page_orders": "באַשטעלונגען און רעזערווירונגען",
   "page_overview": "אײַער קאָנטע",
   "page_panel": "LynkSurvey־פּאַנעל",
+  "page_passes": "פּעסער און צערטיפֿיקאַטן",
   "page_payments": "שטענדיקע צאָלונגען",
   "page_payslips": "געהאַלט צעטלען",
   "page_permissions": "דערלויבענישן",

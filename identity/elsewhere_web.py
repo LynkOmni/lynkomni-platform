@@ -121,6 +121,14 @@ class Web:
     def cards_keys(s, now, **_): s._cards(); return s._say(200, {"issuer": E.ISSUER, "jwks": s.e.cards.keys(now)}, OPEN)
     def card(s, h, body, now, **_):
         s._cards(); proof = (json.loads(body or "{}").get("proofs") or {}).get("jwt") or [""]; return s._say(200, {"credentials": [{"credential": s.e.cards.card(h.get("authorization", "").partition(" ")[2], proof[0], now)}]})
+    def card_ask(s, h, q, f, now, **_):
+        """An app asks (POST, proving itself); the wallet reads the question by its number (GET), without a word about the person."""
+        s._cards()
+        if not f: return s._say(200, s.e.cards.question(q.get("id"), now))
+        app, secret = s._app(h, f); return s._say(201, s.e.cards.ask(app, secret, f.get("kind"), f.get("needs", "").split(), now, f.get("wants", "").split()))
+    def card_answer(s, f, now, **_):
+        s._cards(); vp = json.loads(f.get("vp_token") or "{}"); one = next(iter(vp.values()), "") if isinstance(vp, dict) else vp; s.e.cards.answer(f.get("state"), one[0] if isinstance(one, list) and one else one, now); return s._say(200, {})
+    def card_result(s, h, f, now, **_): s._cards(); app, secret = s._app(h, f); return s._say(200, s.e.cards.result(app, secret, f.get("id"), now))
     def card_status(s, u, now, **_):
         s._cards(); n = u.path.rsplit("/", 1)[1]
         if not n.isdigit() or len(n) > 6: raise LookupError("list")
@@ -129,4 +137,4 @@ class Web:
 
 ROUTES = {"/.well-known/openid-configuration": (("GET",), "discovery"), "/.well-known/oauth-authorization-server": (("GET",), "discovery"), "/keys": (("GET",), "keys"), "/authorize": (("GET", "POST"), "authorize"), "/par": (("POST",), "pushed"), "/token": (("POST",), "token"),
           "/userinfo": (("GET", "POST"), "userinfo"), "/revoke": (("POST",), "revoke"), "/device": (("POST",), "device"), "/.well-known/web-identity": (("GET",), "window_root"), "/window/config.json": (("GET",), "window_config"), "/window/accounts": (("GET",), "window_accounts"),
-          "/window/app": (("GET",), "window_app"), "/window/answer": (("POST",), "window_answer"), "/window/stop": (("POST",), "window_stop"), "/.well-known/openid-credential-issuer": (("GET",), "cards_issuer"), "/.well-known/jwt-vc-issuer": (("GET",), "cards_keys"), "/cards/card": (("POST",), "card"), "/cards/status/": (("GET",), "card_status")}
+          "/window/app": (("GET",), "window_app"), "/window/answer": (("POST",), "window_answer"), "/window/stop": (("POST",), "window_stop"), "/.well-known/openid-credential-issuer": (("GET",), "cards_issuer"), "/.well-known/jwt-vc-issuer": (("GET",), "cards_keys"), "/cards/card": (("POST",), "card"), "/cards/ask": (("GET", "POST"), "card_ask"), "/cards/answer": (("POST",), "card_answer"), "/cards/result": (("POST",), "card_result"), "/cards/status/": (("GET",), "card_status")}

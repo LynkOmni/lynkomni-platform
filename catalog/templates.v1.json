@@ -469,6 +469,9 @@
   "work_apps": {
    "template": "settings"
   },
+  "passes": {
+   "template": "settings"
+  },
   "developers": {
    "template": "list"
   }

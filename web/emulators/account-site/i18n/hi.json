@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "de2079490d324ea0c8ca9e26f74e026b776e24371329271015900983675d8122",
  "texts": {
   "active_sessions": "सक्रिय सत्र",
   "add_passkey": "पासकी जोड़ें",
@@ -198,6 +198,7 @@
   "page_orders": "ऑर्डर और बुकिंग",
   "page_overview": "आपका खाता",
   "page_panel": "LynkSurvey पैनल",
+  "page_passes": "पास और प्रमाणपत्र",
   "page_payments": "स्थायी भुगतान",
   "page_payslips": "वेतन पर्चियाँ",
   "page_permissions": "अनुमतियाँ",

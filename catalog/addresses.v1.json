@@ -548,6 +548,8 @@
   "/external/business/settings/suggestions",
   "/business/settings/work-apps",
   "/external/business/settings/work-apps",
+  "/business/settings/passes",
+  "/external/business/settings/passes",
   "/business/team-inbox",
   "/external/business/team-inbox",
   "/business/urgent-messages",
@@ -645,7 +647,9 @@
   "/scan",
   "/checks",
   "/authorize",
-  "/code"
+  "/code",
+  "/passes",
+  "/passes/show"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -808,6 +812,7 @@
    "/business/settings/test-copy",
    "/business/settings/suggestions",
    "/business/settings/work-apps",
+   "/business/settings/passes",
    "/business/team-inbox",
    "/business/urgent-messages",
    "/business/message-results",

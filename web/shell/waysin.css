@@ -94,3 +94,27 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .wy-suopt .ic { flex: none; }
 .wy-suopt[aria-checked="true"] { border-color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand-ink); }
 .wy-step { gap: 10px; }
+/* Passes and certificates (ts/src/passview.ts) */
+.ps-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; align-items: start; }
+.wy:has(> .ps-grid), .wy:has(> .ps-two) { max-inline-size: none; }
+.ps-pass { border-block-start: 4px solid var(--brand-ink); }
+.ps-pass.ps-over { border-block-start-color: var(--border-subtle); }
+.ps-kind { margin: 0; font: 600 13px var(--font-body); color: var(--text-secondary); }
+.ps-pass p, .ps-add p, .ps-two p { margin: 0; overflow-wrap: anywhere; }
+.ps-facts { display: grid; gap: 6px; margin: 0; }
+.ps-facts > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.ps-facts dt { color: var(--text-secondary); min-inline-size: 0; overflow-wrap: anywhere; }
+.ps-facts dd { margin: 0; font-weight: 600; min-inline-size: 0; overflow-wrap: anywhere; }
+.ps-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding-block-start: 10px; border-block-start: 1px solid var(--border-subtle); }
+.ps-row > span { flex: 1 1 9em; min-inline-size: 0; overflow-wrap: anywhere; }
+.ps-add { display: flex; flex-direction: column; gap: 10px; padding-block-start: 10px; border-block-start: 1px solid var(--border-subtle); }
+.ps-qr { color: black; }   /* always dark on light, in the dark theme too: many cameras read nothing else */
+.ps-qr .qr-code { display: block; inline-size: min(100%, 200px); block-size: auto; border-radius: var(--radius-small); }
+.ps-qr .qr-bg { fill: white; }
+.ps-add > .wy-code { align-self: flex-start; }
+.ps-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
+.ps-col { display: grid; gap: 16px; min-inline-size: 0; }
+.ps-two h3 { margin: 0; font: 600 17px var(--font-heading); overflow-wrap: anywhere; }
+.ps-set { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.ps-set legend { padding: 0; font-weight: 600; }
+.ps-why { flex: 1 1 100%; }

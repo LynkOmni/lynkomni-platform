@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "de2079490d324ea0c8ca9e26f74e026b776e24371329271015900983675d8122",
  "texts": {
   "active_sessions": "Taimi ulufale o loʻo faʻagaoioia",
   "add_passkey": "Faʻaopoopo se ki ulufale",
@@ -198,6 +198,7 @@
   "page_orders": "Oka ma tusi o taimi",
   "page_overview": "Lau teugatupe",
   "page_panel": "Vaega LynkSurvey",
+  "page_passes": "Pasi ma tusi faamaonia",
   "page_payments": "Totogi tumau",
   "page_payslips": "Pepa totogi",
   "page_permissions": "Faʻatagaga",

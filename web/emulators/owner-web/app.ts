@@ -53,6 +53,8 @@ import { stepUpHtml, stepUpOpen, waysAct, waysInput, waysStart, waysTyped } from
 import type { WaysLook } from "../../../ts/src/waysview.js";
 import { codeFieldHtml, wireCodes } from "../../../ts/src/codefield.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { passDeskHtml, psDesk } from "../../../ts/src/passview.js";
+import type { PsLook } from "../../../ts/src/passview.js";
 import { WorkApps, waSample, workAppsHtml } from "../../../ts/src/workapps.js";
 import { countryNamer, type FieldPack } from "../../../ts/src/fields.js";
 import { SuggestHost, sgCardHtml, sgCentreHtml, sgFirstHtml, sgPanelHtml } from "../../../ts/src/suggestview.js";
@@ -62,11 +64,11 @@ const SIDE_W = 200;   // px of room the 220 px sidebar gives its brand place (si
 
 interface Auto { id: string; level: string; assist: string | null; trigger: string; min_tier: string | null; default: string }
 declare const DATA: Build & { automations: Auto[]; autoSystem: { days: number; maxPerDay: number; afterHours: number }; planLimits: Record<string, Record<string, Record<string, number | null>>>; consentLinks: ConsentLink[]; launcher: { family: string; name: string; app: string }[]; taxBp: Record<string, number>; sgFamilies: Record<string, { name: string; from_cents: number }> };
-type Page = "today" | "sales" | "devices" | "staff" | "commissions" | "automations" | "sharing" | "tracking" | SharedPage | "plans" | "suggestions" | "work_apps";
-const PAGES: Page[] = ["today", "sales", "devices", "staff", "commissions", "automations", "sharing", "tracking", ...SHARED_PAGES, "plans", "suggestions", "work_apps"];
+type Page = "today" | "sales" | "devices" | "staff" | "commissions" | "automations" | "sharing" | "tracking" | SharedPage | "plans" | "suggestions" | "work_apps" | "passes";
+const PAGES: Page[] = ["today", "sales", "devices", "staff", "commissions", "automations", "sharing", "tracking", ...SHARED_PAGES, "plans", "suggestions", "work_apps", "passes"];
 const PATH: Record<Page, string> = { today: "/business", sales: "/pos/sales", devices: "/business/devices", staff: "/business/team", commissions: "/business/agent-earnings", automations: "/business/automations", sharing: "/business/settings/data-sharing", tracking: "/tracking",
   calendar: "/business/calendar", contacts: "/business/contacts", recycle_bin: "/business/recycle-bin", audit: "/business/audit", consents: "/business/settings/consents", test_copy: "/business/settings/test-copy", plans: "/business/plans",
-  role_inbox: "/business/team-inbox", broadcast: "/business/urgent-messages", message_results: "/business/message-results", email_in: "/business/settings/forward-by-email", message_wording: "/business/settings/message-wording", suggestions: "/business/settings/suggestions", work_apps: "/business/settings/work-apps" };
+  role_inbox: "/business/team-inbox", broadcast: "/business/urgent-messages", message_results: "/business/message-results", email_in: "/business/settings/forward-by-email", message_wording: "/business/settings/message-wording", suggestions: "/business/settings/suggestions", work_apps: "/business/settings/work-apps", passes: "/business/settings/passes" };
 const TIERS = ["free", "plus", "pro", "max"] as const;
 const S: PanelState & { page: Page; off: Set<string>; why: string; sharing: Set<string>; notice: string; launcher: boolean; place: string; office: string } =
   { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", page: "today", off: new Set(), why: "", sharing: new Set(), notice: "", launcher: false, place: "", office: "" };
@@ -151,6 +153,11 @@ function pmTeam(): string {
   const step = PM.pending && WY.step?.action === "staff_role_change" ? stepUpHtml(wyLook(), WY) : "";
   return `<div class="pm-two">${permissionsPageHtml(t, PM_STATES)}<div>${PM.done ? noticeHtml(t, { level: "success", text: PM.done }) : ""}${teamRolesHtml(t, pmPeople(), pmPeople()[0]!, PM.open, PM_AREAS)}${step}</div></div>`;
 }
+/** Passes for customers (ts/src/passview.ts): closed for real users until the security review; here everything is a sample. */
+const PD = psDesk();
+const psLook = (): PsLook => ({ t, esc, num: (n) => new Intl.NumberFormat(S.lang).format(n), date: (iso) => { try { return new Intl.DateTimeFormat(S.lang, { dateStyle: "medium", ...(iso.length > 10 ? { timeStyle: "short" as const } : {}) }).format(new Date(iso.replace(" ", "T"))); } catch { return iso; } }, btn: { primary: "primary", secondary: "secondary" } });
+const psPage = (): string => passDeskHtml(PD, psLook(), true);
+function psAct(k: string): void { const e = PD.act(k, t, { name: pmPeople()[0]!.name, leads: true }, C.date(Date.now()), S.online); if (e === null) return; if (e) LOG.emit(e, { by: pmPeople()[0]!.id }, "server"); draw(); }
 const WA = new WorkApps(waSample(), 3);
 /** Work apps (ts/src/workapps.ts): every change waits for the step-up card, then the cloud writes it down. */
 function waPage(): string {
@@ -307,7 +314,7 @@ function plansOwner(): string {
 }
 const LABEL: Record<Page, string> = { today: "home", sales: "sales", devices: "devices", staff: "staff_shifts", commissions: "agent_commissions", automations: "automations", sharing: "data_sharing", tracking: "trk_tower",
   calendar: "sv_calendar", contacts: "sv_contacts", recycle_bin: "sv_recycle_bin", audit: "sv_audit", consents: "sv_consents", test_copy: "sv_test_copy", plans: "sv_plans_limits",
-  role_inbox: "sv_role_inbox", broadcast: "sv_broadcast", message_results: "sv_message_results", email_in: "sv_email_in", message_wording: "sv_message_wording", suggestions: "cx_title", work_apps: "pm_wa_title" };
+  role_inbox: "sv_role_inbox", broadcast: "sv_broadcast", message_results: "sv_message_results", email_in: "sv_email_in", message_wording: "sv_message_wording", suggestions: "cx_title", work_apps: "pm_wa_title", passes: "ps_b_title" };
 const DSH = panelShell({
   st: S, t, icon, clock: (ms) => C.clock(ms),
   native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
@@ -330,7 +337,7 @@ const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkVi
 const work = (): WorkService | null => (WORK_SERVICES as readonly string[]).includes(S.place) ? (S.place as WorkService) : null;
 const office = (): OfficeService | null => (OFFICE_SERVICES as readonly string[]).includes(S.place) ? (S.place as OfficeService) : null;
 function page(): string { const o = office(), w0 = work(); if ((o || w0) && !lateReady()) { whenLate(() => draw()); return `<div class="of-room">${skeletonHtml("list", t("loading"))}</div>`; }   // the later part is still arriving
-  if (o) return `<div class="of-room">${sgRoom(o, OV.draw(o, S.office || OV.pages(o)[0]!.id))}</div>`; const w = work(); if (w) return `<div class="of-room">${sgRoom(w, WV.draw(w, S.office || WV.pages(w)[0]!.id))}</div>`; return S.place ? placePage() : (SHARED_PAGES as readonly string[]).includes(S.page) ? sharedOwner(S.page as SharedPage) : S.page === "plans" ? plansOwner() : ({ today, sales, devices, staff, commissions, automations, sharing, tracking, suggestions: sgPage, work_apps: waPage } as Record<string, () => string>)[S.page]!(); }
+  if (o) return `<div class="of-room">${sgRoom(o, OV.draw(o, S.office || OV.pages(o)[0]!.id))}</div>`; const w = work(); if (w) return `<div class="of-room">${sgRoom(w, WV.draw(w, S.office || WV.pages(w)[0]!.id))}</div>`; return S.place ? placePage() : (SHARED_PAGES as readonly string[]).includes(S.page) ? sharedOwner(S.page as SharedPage) : S.page === "plans" ? plansOwner() : ({ today, sales, devices, staff, commissions, automations, sharing, tracking, suggestions: sgPage, work_apps: waPage, passes: psPage } as Record<string, () => string>)[S.page]!(); }
 
 // ---- the app shell on a computer: the two-level side bar (INTERFACE UPDATE 73.3, ts/src/appshell.ts) ---------------------------
 const look: BarLook = { t, icon: (id) => icon(id) };
@@ -340,7 +347,7 @@ const RAIL_CURRENT: Partial<Record<Page, string>> = { today: "home", tracking: "
 /** This view's pages in the register's fixed order: Overview, the lists, Automations, Settings. */
 const SLOT: Record<Page, string> = { today: "overview", sales: "list", devices: "list", staff: "list", commissions: "list", automations: "automations", sharing: "settings", tracking: "list",
   calendar: "list", contacts: "list", recycle_bin: "settings", audit: "reports", consents: "settings", test_copy: "settings", plans: "settings",
-  role_inbox: "list", broadcast: "list", message_results: "reports", email_in: "settings", message_wording: "settings", suggestions: "settings", work_apps: "settings" };
+  role_inbox: "list", broadcast: "list", message_results: "reports", email_in: "settings", message_wording: "settings", suggestions: "settings", work_apps: "settings", passes: "settings" };
 const MINE = MINE_ON();
 const nameOf = (f: string): string => DATA.launcher.find((x) => x.family === f)?.name ?? f;
 const appOf = (f: string): string => DATA.launcher.find((x) => x.family === f)?.app ?? "";
@@ -469,15 +476,19 @@ function main(): void {
     const waK = tg.closest<HTMLElement>("[data-wa]")?.dataset["wa"]; if (waK) { waAct(waK); return; }
     if (pm.startsWith("rights:")) { const id = pm.slice(7); PM.open = PM.open === id ? null : id; draw(); return; }
     const b = tg.closest<HTMLElement>("[data-act]"); if (!b) return; const a = b.dataset["act"] ?? "";
+    if (a.startsWith("ps:")) { if (b.tagName !== "INPUT") psAct(a.slice(3)); return; }
     if (a.startsWith("wy:")) { wyAct(a); return; }
     if (b.classList.contains("dsh-scrim") && tg.closest("[data-stop]")) return; if (!DSH.act(a)) act(a); });
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement;
     if (el.dataset["waIn"]) { if (el.type !== "checkbox" && el.tagName !== "SELECT") WA.input(el.dataset["waIn"], el.value, el.checked); return; }
+    if ((el.dataset["in"] ?? "").startsWith("ps:")) { if (el.tagName !== "SELECT") PD.input((el.dataset["in"] ?? "").slice(3), el.value); return; }
     if ((el.dataset["in"] ?? "").startsWith("wy:")) { WY_TYPED[el.id] = el.value; waysInput(WY, el.dataset["in"] ?? "", el.value, el.checked); waysTyped(document, WY, el.dataset["in"] ?? "", t); return; }
     if (el.id === "ofSearch" && lateReady()) { OV.search(el.value); keepFocus(el.id); return; }
     const k = el.dataset["in"] ?? ""; if (k.startsWith("shv:")) { if (sharedInput(SHV, k, el.value)) draw(); return; } if (trkInput(k, el.value)) { keepFocus(el.id); return; } if (lateReady() && WV.input(k, el.value)) { keepFocus(el.id); return; } if (OV.input(k, el.value)) { keepFocus(el.id); return; } DSH.input(el); });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement;
     if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el.value); return; }
+    if (el.dataset["act"]?.startsWith("ps:")) { psAct(el.dataset["act"].slice(3)); return; }
+    if (el.dataset["in"]?.startsWith("ps:")) { if (PD.input(el.dataset["in"].slice(3), el.value)) draw(); return; }
     if (el.dataset["waIn"]) { if (WA.input(el.dataset["waIn"], el.value, (el as unknown as HTMLInputElement).checked)) draw(); return; }
     if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as unknown as HTMLInputElement, f = inp.files?.[0]; if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
     if (el.tagName === "SELECT" && (el.dataset["in"] ?? "").startsWith("shv:")) { if (sharedInput(SHV, el.dataset["in"] ?? "", el.value)) draw(); return; } if (el.closest("#screen") && el.tagName === "SELECT" && (trkInput(el.dataset["in"] ?? "", el.value) || (lateReady() && (WV.input(el.dataset["in"] ?? "", el.value) || OV.input(el.dataset["in"] ?? "", el.value))))) draw(); });

@@ -1347,6 +1347,17 @@
    "path": "/business/settings/work-apps"
   },
   {
+   "id": "passes",
+   "blueprint": "101",
+   "items": [
+    "check",
+    "give",
+    "out",
+    "history"
+   ],
+   "path": "/business/settings/passes"
+  },
+  {
    "id": "role_inbox",
    "blueprint": "71.7",
    "items": [

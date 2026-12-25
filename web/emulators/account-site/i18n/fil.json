@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "de2079490d324ea0c8ca9e26f74e026b776e24371329271015900983675d8122",
  "texts": {
   "active_sessions": "Mga aktibong session",
   "add_passkey": "Magdagdag ng passkey",
@@ -198,6 +198,7 @@
   "page_orders": "Mga order at booking",
   "page_overview": "Iyong account",
   "page_panel": "Panel ng LynkSurvey",
+  "page_passes": "Mga pass at sertipiko",
   "page_payments": "Mga nakatakdang bayad",
   "page_payslips": "Mga payslip",
   "page_permissions": "Mga pahintulot",

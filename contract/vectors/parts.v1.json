@@ -9156,6 +9156,7 @@
     "/business/settings/test-copy",
     "/business/settings/suggestions",
     "/business/settings/work-apps",
+    "/business/settings/passes",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording"
    ]
@@ -9177,6 +9178,7 @@
     "/business/settings/test-copy",
     "/business/settings/suggestions",
     "/business/settings/work-apps",
+    "/business/settings/passes",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording"
    ]
@@ -9198,6 +9200,7 @@
     "/business/settings/test-copy",
     "/business/settings/suggestions",
     "/business/settings/work-apps",
+    "/business/settings/passes",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording"
    ]
@@ -11690,6 +11693,7 @@
     "/external/business/settings/test-copy",
     "/external/business/settings/suggestions",
     "/external/business/settings/work-apps",
+    "/external/business/settings/passes",
     "/external/business/settings/forward-by-email",
     "/external/business/settings/message-wording"
    ]
@@ -15732,6 +15736,7 @@
     "/business/settings/test-copy",
     "/business/settings/suggestions",
     "/business/settings/work-apps",
+    "/business/settings/passes",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording"
    ]
@@ -15751,6 +15756,7 @@
     "/external/business/settings/test-copy",
     "/external/business/settings/suggestions",
     "/external/business/settings/work-apps",
+    "/external/business/settings/passes",
     "/external/business/settings/forward-by-email",
     "/external/business/settings/message-wording"
    ]
@@ -15772,6 +15778,7 @@
     "/business/settings/consents",
     "/business/settings/suggestions",
     "/business/settings/work-apps",
+    "/business/settings/passes",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording"
    ]
@@ -15791,6 +15798,7 @@
     "/external/business/settings/consents",
     "/external/business/settings/suggestions",
     "/external/business/settings/work-apps",
+    "/external/business/settings/passes",
     "/external/business/settings/forward-by-email",
     "/external/business/settings/message-wording"
    ]
@@ -15812,6 +15820,7 @@
     "/business/settings/consents",
     "/business/settings/test-copy",
     "/business/settings/work-apps",
+    "/business/settings/passes",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording"
    ]
@@ -15831,6 +15840,7 @@
     "/external/business/settings/consents",
     "/external/business/settings/test-copy",
     "/external/business/settings/work-apps",
+    "/external/business/settings/passes",
     "/external/business/settings/forward-by-email",
     "/external/business/settings/message-wording"
    ]
@@ -15852,6 +15862,7 @@
     "/business/settings/consents",
     "/business/settings/test-copy",
     "/business/settings/suggestions",
+    "/business/settings/passes",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording"
    ]
@@ -15871,6 +15882,49 @@
     "/external/business/settings/consents",
     "/external/business/settings/test-copy",
     "/external/business/settings/suggestions",
+    "/external/business/settings/passes",
+    "/external/business/settings/forward-by-email",
+    "/external/business/settings/message-wording"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/settings/passes",
+   "trail": [
+    "/",
+    "/business",
+    "/business/settings",
+    "/business/settings/passes"
+   ],
+   "up": "/business/settings",
+   "siblings": [
+    "/business/settings/data-sharing",
+    "/business/settings/tips",
+    "/business/settings/brand",
+    "/business/settings/consents",
+    "/business/settings/test-copy",
+    "/business/settings/suggestions",
+    "/business/settings/work-apps",
+    "/business/settings/forward-by-email",
+    "/business/settings/message-wording"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/settings/passes",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/settings",
+    "/external/business/settings/passes"
+   ],
+   "up": "/external/business/settings",
+   "siblings": [
+    "/external/business/settings/data-sharing",
+    "/external/business/settings/consents",
+    "/external/business/settings/test-copy",
+    "/external/business/settings/suggestions",
+    "/external/business/settings/work-apps",
     "/external/business/settings/forward-by-email",
     "/external/business/settings/message-wording"
    ]
@@ -16067,6 +16121,7 @@
     "/business/settings/test-copy",
     "/business/settings/suggestions",
     "/business/settings/work-apps",
+    "/business/settings/passes",
     "/business/settings/message-wording"
    ]
   },
@@ -16086,6 +16141,7 @@
     "/external/business/settings/test-copy",
     "/external/business/settings/suggestions",
     "/external/business/settings/work-apps",
+    "/external/business/settings/passes",
     "/external/business/settings/message-wording"
    ]
   },
@@ -16107,6 +16163,7 @@
     "/business/settings/test-copy",
     "/business/settings/suggestions",
     "/business/settings/work-apps",
+    "/business/settings/passes",
     "/business/settings/forward-by-email"
    ]
   },
@@ -16126,6 +16183,7 @@
     "/external/business/settings/test-copy",
     "/external/business/settings/suggestions",
     "/external/business/settings/work-apps",
+    "/external/business/settings/passes",
     "/external/business/settings/forward-by-email"
    ]
   },
@@ -16907,7 +16965,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -16959,7 +17018,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17011,7 +17071,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17063,7 +17124,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17115,7 +17177,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17167,7 +17230,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17219,7 +17283,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17282,7 +17347,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17334,7 +17400,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17386,7 +17453,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17438,7 +17506,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17490,7 +17559,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17542,7 +17612,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17594,7 +17665,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17646,7 +17718,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17698,7 +17771,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17761,7 +17835,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17813,7 +17888,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17865,7 +17941,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17917,7 +17994,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -17969,7 +18047,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18021,7 +18100,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18073,7 +18153,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18125,7 +18206,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18177,7 +18259,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18229,7 +18312,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18281,7 +18365,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18333,7 +18418,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18385,7 +18471,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18437,7 +18524,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18489,7 +18577,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18541,7 +18630,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18593,7 +18683,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18645,7 +18736,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18697,7 +18789,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18749,7 +18842,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18801,7 +18895,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18853,7 +18948,8 @@
     "/scan",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18905,7 +19001,8 @@
     "/pay",
     "/checks",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -18957,7 +19054,8 @@
     "/pay",
     "/scan",
     "/authorize",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -19009,7 +19107,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/code"
+    "/code",
+    "/passes"
    ]
   },
   {
@@ -19061,8 +19160,73 @@
     "/pay",
     "/scan",
     "/checks",
-    "/authorize"
+    "/authorize",
+    "/passes"
    ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/passes",
+   "trail": [
+    "/",
+    "/passes"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/work",
+    "/saved",
+    "/school",
+    "/home",
+    "/bets",
+    "/me",
+    "/pay",
+    "/scan",
+    "/checks",
+    "/authorize",
+    "/code"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/passes/show",
+   "trail": [
+    "/",
+    "/passes",
+    "/passes/show"
+   ],
+   "up": "/passes",
+   "siblings": []
   },
   {
    "host": "shop.lynkomni.com",

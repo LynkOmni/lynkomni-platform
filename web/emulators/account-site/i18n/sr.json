@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "de2079490d324ea0c8ca9e26f74e026b776e24371329271015900983675d8122",
  "texts": {
   "active_sessions": "Активне сесије",
   "add_passkey": "Додај приступни кључ",
@@ -198,6 +198,7 @@
   "page_orders": "Поруџбине и резервације",
   "page_overview": "Ваш налог",
   "page_panel": "LynkSurvey панел",
+  "page_passes": "Пропуснице и потврде",
   "page_payments": "Трајни налози",
   "page_payslips": "Платне листе",
   "page_permissions": "Дозволе",

@@ -100,6 +100,40 @@ class Cards(Base):
         late = T + 9 * 365 * DAY; self.assertEqual(C.read(C.show(card, {"course"}, self.k, "a", "n", late), self.c.keys(late)["keys"], "a", "n", late)["facts"], {"course": "Food Safety"})
 
 
+
+class Passes(Cards):
+    """The business that gives passes, whoever checks one at a door, and the person who chooses what is seen."""
+    def setUp(self):
+        super().setUp(); q = "insert into members(org,person,role,status) values(?,?,?,'active')"; self.org = self.a.idp.db.execute("select internal from orgs limit 1").fetchone(); self.org = self.org[0] if self.org else "o1"
+        if not self.a.idp.db.execute("select 1 from orgs where internal=?", (self.org,)).fetchone(): self.a.idp.db.execute("insert into orgs values(?,?,?,?,?,?,?)", (self.org, "LOOID-X", "Lake Hall", "company", "RW", None, "active"))
+        for who, role in (("boss", "owner"), ("mia", "manager"), ("sam", "staff")): self.a.idp.db.execute(q, (self.org, who, role))
+        self.c.source("ticket", lambda who, ref: self.F if (ref, who) in self.live else None, of=lambda ref: self.org if ref.startswith("tk") else "other"); self.c.give(self.org, "boss", "ticket", True, T)
+    def test_nothing_is_given_before_the_business_says_so(self):
+        self.assertRaises(PermissionError, self.c.give, self.org, "sam", "ticket", False, T); self.assertRaises(ValueError, self.c.give, self.org, "boss", "membership", True, T); card = self.get()
+        self.c.give(self.org, "mia", "ticket", False, T + 1); self.refused("access_denied", self.get, T + 2); self.assertEqual([x["what"] for x in self.c.history(self.org, "boss")], ["off", "on"])
+        q = self.c.check(self.org, "sam", "ticket", ["seat"], T + 3); self.c.answer(q["id"], C.show(card, {"seat"}, self.k, q["client_id"], q["nonce"], T + 4), T + 4); self.assertEqual(self.c.checked(self.org, "sam", q["id"], T + 5)["state"], "real")      # those already out go on
+    def test_a_cancelled_ticket_stops_everywhere_with_a_reason_and_no_name(self):
+        card = self.get(); self.get(T + 1, E.new_key()); out = self.c.out(self.org, "mia"); self.assertEqual([(x["ref"], x["phones"]) for x in out], [("tk1", 2)]); self.assertNotIn(self.jo, json.dumps(out)); self.assertRaises(PermissionError, self.c.out, self.org, "sam")
+        self.assertRaises(ValueError, self.c.cancel, self.org, "mia", "ticket", "tk1", " ", T); self.assertRaises(KeyError, self.c.cancel, self.org, "mia", "ticket", "x9", "Moved", T); self.assertRaises(PermissionError, self.c.cancel, self.org, "sam", "ticket", "tk1", "Moved", T); self.assertEqual(self.c.cancel(self.org, "mia", "ticket", "tk1", "Moved", T + 2), 2); self.assertEqual(self.c.out(self.org, "mia"), [])
+        q = self.c.check(self.org, "sam", "ticket", ["seat"], T + 3); self.refused("access_denied", self.c.answer, q["id"], C.show(card, {"seat"}, self.k, q["client_id"], q["nonce"], T + 4), T + 4); self.assertEqual(self.c.checked(self.org, "sam", q["id"], T + 5), {"state": "no"})
+    def test_the_person_sees_who_asks_and_leaves_out_what_is_only_wished_for(self):
+        card = self.get(); q = self.c.check(self.org, "sam", "ticket", ["event", "seat"], T, wants=("starts",)); name = self.a.idp.db.execute("select name from orgs where internal=?", (self.org,)).fetchone()[0]
+        self.assertEqual(self.c.question(q["id"], T + 1), {"who": name, "business": True, "kind": "ticket", "needs": ["event", "seat"], "wants": ["starts"]}); self.assertEqual(q["dcql_query"]["credentials"][0]["claim_sets"], [["event", "seat", "starts"], ["event", "seat"]]); self.assertEqual(self.c.checked(self.org, "sam", q["id"], T + 1), {"state": "waiting"})
+        self.c.answer(q["id"], C.show(card, {"event", "seat"}, self.k, q["client_id"], q["nonce"], T + 2), T + 2); self.assertNotIn("C14", str(self.a.db.execute("select * from el_card_asks").fetchall())); self.assertRaises(PermissionError, self.c.checked, self.org, "stranger", q["id"], T + 3)
+        self.assertEqual(self.c.checked(self.org, "sam", q["id"], T + 3), {"state": "real", "facts": {"event": "Lake Concert", "seat": "C14"}}); self.refused("access_denied", self.c.checked, self.org, "sam", q["id"], T + 4); self.refused("access_denied", self.c.question, q["id"], T + 4)      # read once, then gone
+        for need, may, show in ((["event", "seat"], ("starts",), {"event", "seat", "starts"}),): q = self.c.check(self.org, "sam", "ticket", need, T, wants=may); self.assertEqual(set(self.c.shown(q["id"], C.show(card, show, self.k, q["client_id"], q["nonce"], T), T)), show)
+        q = self.c.check(self.org, "sam", "ticket", ["event", "seat"], T, wants=("starts",)); self.refused("access_denied", self.c.shown, q["id"], C.show(card, {"event", "seat", "place"}, self.k, q["client_id"], q["nonce"], T), T)
+        q = self.c.check(self.org, "sam", "ticket", ["seat"], T); self.c.answer(q["id"], C.show(card, {"seat"}, self.k, q["client_id"], q["nonce"], T), T); self.refused("access_denied", self.c.checked, self.org, "sam", q["id"], T + 300); self.c.tick(T + 301); self.assertEqual(self.a.db.execute("select count(*) from el_card_asks").fetchone()[0], 0)
+    def test_an_app_asks_and_reads_the_answer_at_the_standard_addresses(self):
+        import base64
+        card = self.get(); post = lambda path, form, app=True: self.e.web.handle("POST", E.ISSUER + path, {"content-type": "application/x-www-form-urlencoded", **({"authorization": "Basic " + base64.b64encode(f"{self.app}:{self.secret}".encode()).decode()} if app else {})}, urlencode(form), now=T)
+        with mock.patch.dict(E.REG["cards"], {"open": False}): self.assertEqual(post("/cards/ask", {"kind": "ticket", "needs": "seat"})[0], 404)      # closed for real users
+        with mock.patch.dict(E.REG["cards"], {"open": True}):
+            s, _, b = post("/cards/ask", {"kind": "ticket", "needs": "seat", "wants": "starts"}); q = json.loads(b); self.assertEqual((s, q["response_mode"], q["response_uri"]), (201, "direct_post", E.ISSUER + "/cards/answer"))
+            self.assertEqual(json.loads(self.e.web.handle("GET", f"{E.ISSUER}/cards/ask?id={q['id']}", now=T)[2])["who"], "Book Club"); self.assertEqual(json.loads(post("/cards/result", {"id": q["id"]})[2]), {"state": "waiting"})
+            self.assertEqual(post("/cards/answer", {"state": q["state"], "vp_token": json.dumps({"ticket": [C.show(card, {"seat"}, self.k, self.app, q["nonce"], T)]})}, False)[0], 200); self.assertEqual(json.loads(post("/cards/result", {"id": q["id"]})[2]), {"state": "real", "facts": {"seat": "C14"}}); self.assertNotEqual(post("/cards/result", {"id": q["id"]}, False)[0], 200)
+
+
 class Desk(Base):
     def test_only_what_waits_and_never_who_reported(self):
         d = self.e.plus.desk; self.assertRaises(PermissionError, d, "dev"); self.assertEqual(d("staff1"), []); app, _ = self.make("dev", "Garden", ("name", "email")); (x,) = d("staff1"); self.assertEqual((x["name"], x["looks"], x["of"], x["blocks"], x["needs"]), ("Garden", 0, 2, [], ["name", "email"]))

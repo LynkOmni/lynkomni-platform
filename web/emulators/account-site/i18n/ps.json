@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "de2079490d324ea0c8ca9e26f74e026b776e24371329271015900983675d8122",
  "texts": {
   "active_sessions": "فعال ناستې",
   "add_passkey": "پاس کیلي ور زیاته کړئ",
@@ -198,6 +198,7 @@
   "page_orders": "فرمایشونه او بکنګونه",
   "page_overview": "ستاسو حساب",
   "page_panel": "د LynkSurvey پینل",
+  "page_passes": "کارتونه او سندونه",
   "page_payments": "دایمي تادیات",
   "page_payslips": "د معاش پاڼې",
   "page_permissions": "اجازې",

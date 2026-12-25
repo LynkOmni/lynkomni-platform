@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "de2079490d324ea0c8ca9e26f74e026b776e24371329271015900983675d8122",
  "texts": {
   "active_sessions": "Sessões ativas",
   "add_passkey": "Adicionar uma chave de acesso",
@@ -198,6 +198,7 @@
   "page_orders": "Pedidos e reservas",
   "page_overview": "A sua conta",
   "page_panel": "Painel LynkSurvey",
+  "page_passes": "Passes e certificados",
   "page_payments": "Pagamentos permanentes",
   "page_payslips": "Recibos de vencimento",
   "page_permissions": "Permissões",

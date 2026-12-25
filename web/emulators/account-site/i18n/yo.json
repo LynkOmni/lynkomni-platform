@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "de2079490d324ea0c8ca9e26f74e026b776e24371329271015900983675d8122",
  "texts": {
   "active_sessions": "Àwọn ìgbà tó ń ṣiṣẹ́",
   "add_passkey": "Ṣàfikún kọ́kọ́rọ́ ìwọlé",
@@ -198,6 +198,7 @@
   "page_orders": "Ìbéèrè ọjà àti ìfipamọ́ ààyè",
   "page_overview": "Àkọọ́lẹ̀ rẹ",
   "page_panel": "Ẹgbẹ́ LynkSurvey",
+  "page_passes": "Àwọn káàdì ìwọlé àti ìwé ẹ̀rí",
   "page_payments": "Ìsanwó àtìgbàdégbà",
   "page_payslips": "Ìwé owó oṣù",
   "page_permissions": "Àwọn ìyọ̀ǹda",
