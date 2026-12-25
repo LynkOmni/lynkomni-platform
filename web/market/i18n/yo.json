@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "d6d8a3941c1460f452aa6c964cbaf0202036a0cd1089947df8fbe74257d3553f",
+ "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
  "texts": {
   "mk_accept": "Gbà á",
   "mk_add": "Fi sínú apẹ̀rẹ̀",
@@ -351,6 +351,8 @@
   "mkd_up": "{n}% ju ti tẹ́lẹ̀ lọ",
   "mkd_visits": "Ìbẹ̀wò: {n}",
   "mkd_wants": "Olùrà fẹ́: {what}",
-  "mkd_words_few": "Ọ̀rọ̀ kan máa ń hàn lẹ́yìn ìbẹ̀wò {n} nìkan."
+  "mkd_words_few": "Ọ̀rọ̀ kan máa ń hàn lẹ́yìn ìbẹ̀wò {n} nìkan.",
+  "mk_v_named": "Fi orúkọ mi hàn pẹ̀lú rẹ̀",
+  "mk_v_unnamed": "Kò sí ẹni tó ń rí ẹni tó kọ ọ́."
  }
 }

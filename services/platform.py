@@ -37,6 +37,10 @@ class Platform(_Base):
         s.ads.billing = s.billing
         s.identity = StepUp()
         s.services.identity = s.identity
+        from services.ad_sales import AdSales
+        from services.ad_outside import AdOutside
+        s.ad_outside = AdOutside(s)                            # LynkAds on outside platforms: one campaign, one budget, one honest count (build section 12)
+        s.ad_sales = AdSales(s)                                # selling adverts: portal, looks, odd clicks and invoices (build section 12, 67.14 and 93.6)
         s.dev = DevPlatform(s.c, s.billing, s.rights)
         s.ids, s.vault, s.caps = IdAllocator(s.c.store.db), PiiVault(s.c.store.db), Capabilities(s.c.store.db)
         s.idp = IdentityPlatform(s.c, s.ids)
@@ -151,6 +155,8 @@ class Platform(_Base):
         register_section_3b(s.flow, s)
         from services.panel_automations import register as register_section_3a
         register_section_3a(s.flow, s)
+        from services.chat_world import ChatWorld
+        s.chat_world = ChatWorld(s)                           # LynkChat's CHAT additions in the cloud (catalog/chat-world.v1.json)
         from services.office_automations import register as register_section_4
         register_section_4(s.flow, s)                         # the automations of build section 4 (catch-up 10)
         from services.shared import Shared
@@ -181,6 +187,14 @@ class Platform(_Base):
         from services.checkout_automations import register as register_checkout_7
         s.checkout = Checkout(s)                              # LynkCart in the cloud and Fix my payment (blueprint 67.9, 67.10; section 7)
         register_checkout_7(s.flow, s)
+        from services.booking_links import BookingLinks
+        s.booking_links = BookingLinks(s)                     # one held booking paid by several people or by someone else (LynkBooking with LynkCart, section 8)
+        from services.booking_automations import register as register_booking_8
+        register_booking_8(s.flow, s)                         # LynkBooking's automations of build section 8 (blueprint 64.11, 64.12, 63.4)
+        s.flow.on_tick.append(lambda kind, subjects, now: s.booking_links.tick(now) and [])  # a link whose place is no longer kept stops by itself
+        from services.travel import Travel
+        s.travel = Travel(s)                                  # LynkBooking's flights in the cloud (blueprint 64.12, section 8); no supplier is signed
+        s.flow.on_tick.append(lambda kind, subjects, now: s.travel.tick(now) and [])  # paid with no ticket in time is owed back; a hold that ran out ends
         from services.cold_goods import ColdGoods, register as register_cold
         s.cold = ColdGoods(s)                                 # cold goods in LynkStock: limits, readings and the alert (67.3; section 7B)
         register_cold(s.flow, s)
@@ -190,7 +204,9 @@ class Platform(_Base):
         s.cart = Cart(s)                                      # LynkCart's basket before paying (section 7)
         from services.market import Market
         s.market = Market(s)                                  # LynkMarket's orders, saved lists and buying again (blueprint 104; section 7)
-        s.account.take.join("orders", lambda person: [{"order_id": o["id"], "shop": s.market.shop_name(o["merchant"]), "total": o["total"], "paid": o["paid"], "currency": o["currency"], "step": o["step"]} for o in s.market.orders.values() if o["buyer"] == person] + s.person_side.wallet(person) + s.rewards.mine(person))      # the file a person takes away (LynkID)
+        s.account.take.join("orders", lambda person: [{"order_id": o["id"], "shop": s.market.shop_name(o["merchant"]), "total": o["total"], "paid": o["paid"], "currency": o["currency"], "step": o["step"]} for o in s.market.orders.values() if o["buyer"] == person] + s.person_side.wallet(person) + s.rewards.mine(person) + [s.wallet.mine(person)])      # the file a person takes away (LynkID)
+        from services.ad_automations import register as register_ads_12
+        register_ads_12(s.flow, s)                            # LynkAds' automations and its links with stock, the queue, orders and the books (build section 12)
         from services.market_pages import MarketPages
         s.market_pages = MarketPages(s)                       # a Storefront's public side: addresses, search, the feed and AI readers (110.9)
         from services.outside_orders import register as register_outside_orders
@@ -201,6 +217,10 @@ class Platform(_Base):
         s.person_side = PersonSide(s)                         # a person's side of dealing with a business: hours, wallet, pre-orders, payslips told, payouts, cards (section 7)
         from services.rewards import Rewards
         s.rewards = Rewards(s)                                # LynkRewards for its members (SERVICES UPDATE 67.4; section 7)
+        from services.wallet import Wallet
+        s.wallet = Wallet(s)                                  # gift cards, store credit, scan and pay yourself, orders waiting (SERVICES UPDATE 67.2; section 7)
+        from services.card_side import CardSide
+        s.card_side = CardSide(s)                             # a cardholder's own side of LynkVCard (SERVICES UPDATE 67.11; section 7)
         register_person_7(s.flow, s)
         register_outside_orders(s.flow, s)
         from services.location import PositionStore
@@ -212,14 +232,22 @@ class Platform(_Base):
         register_moves_7b(s.flow, s)                          # the automations of the location services (section 7B)
         from services.move_watch import register as register_watch_7b
         register_watch_7b(s.flow, s)                          # late flights and voyages, and the state LynkMotion reports (section 7B)
+        from services.gate_cloud import register as register_gate_9
+        register_gate_9(s.flow, s)                            # LynkGate in the cloud: its trackers, messages and automations (GATE UPDATE 90, section 9)
         from services.location_send import LocationSending
         s.sending = LocationSending(s)                        # how records reach it when there is no network (blueprint section 49)
+        from services.school import register as register_school_9b
+        register_school_9b(s.flow, s)                         # LynkSchool: telling guardians of an absence, and draft comments (section 9B)
+        from services.property import register as register_property_9b
+        register_property_9b(s.flow, s)                       # LynkProperty: repair reports reach whoever looks after a place, and rent due soon (section 9B)
         from services.map_cloud import MapCloud, register as register_map_7b
         s.map_cloud = MapCloud(s)                             # LynkMap in the cloud and its automations (MAP, section 7B)
         register_map_7b(s.flow, s)
         from services.message_care import MessageCare, register as register_messages_13
         s.message_care = MessageCare(s)                       # what keeps messages arriving: one door, emails that come back, leaving the news, the providers' reports (71.7; section 13)
         register_messages_13(s.flow, s)
+        from services.health import HealthCloud
+        s.health = HealthCloud(s)                             # LynkMedix in the cloud: one safe record per place, and letters to insurers and suppliers (MED, section 9C)
         from services.site_automations import register as register_site_5
         register_site_5(s.flow, s)                            # the website's plan finder and sales questions (build section 5)
         from services.public_check import FakeReports, register as register_check_5

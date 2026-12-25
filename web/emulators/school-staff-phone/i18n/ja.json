@@ -1,0 +1,12 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "f62ae67b7198f62f7fa4a730988b449ed6e9e33ccc58dae3059b5dac914e2c1d",
+ "texts": {
+  "role_staff": "スタッフ",
+  "title": "LynkSchool 職員用"
+ }
+}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
+ "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
  "texts": {
   "agr_batches": "Achkaman apachisqakuna",
   "agr_bulk": "Achkaman apachiy",
@@ -1280,7 +1280,6 @@
   "wk_hint_person": "Rikch'aypaq: Grace",
   "wk_hours": "{n} h",
   "wk_joining": "Yaykuy: {total} nisqamanta {done} tukusqa",
-  "wk_late": "Qhipa",
   "wk_leave_annual": "Wata samay",
   "wk_leave_approved_note": "Samay chaskisqa. Runamanqa kikin siminpim willakun.",
   "wk_leave_compassionate": "Ayllu imaraykumanta samariy",

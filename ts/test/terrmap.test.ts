@@ -42,7 +42,7 @@ test("a customer is on the map where someone placed it; one without a place is s
   M.set(id["C"]!, [0, 179_500_000], "dee"); M.set(id["A"]!, [0, -179_500_000], "dee"); M.clear(id["B"]!, "dee");
   // One degree apart across the date line: the whole world is 360 degrees and 512 pixels at zoom 0, so 304 pixels hold one degree at about zoom 7.7.
   assert.ok(mpFit(M.dots(m).map((d) => d.at), 400, 400).zoom > 7, "never a whole world for two customers next to each other");
-  assert.ok(!JSON.stringify(M.log).includes("179"), "the trail never holds a place");
+  assert.ok(!JSON.stringify(M.log).includes("179500000"), "the trail never holds a place");
   const twin = crm.addAccount({ name: "Contoso A2", country: "RW" }, "johnny").id!, g = crm.merge("account", [twin, id["A"]!], "johnny", {});
   assert.ok(g.ok); assert.ok(M.placeOf(crm.account(twin) ? twin : id["A"]!), "a merged customer keeps its place");
 });

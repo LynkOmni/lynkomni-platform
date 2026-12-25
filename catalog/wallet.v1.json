@@ -1,0 +1,9 @@
+{
+ "version": 1,
+ "agreed": "SERVICES UPDATE 67.2 and 67.17 (owner, 18 November 2026); the customer's side built in section 7, lane M3, 25 December 2026",
+ "rule": "Every rule of a person's gift cards, store credit, scan and pay yourself and orders waiting for goods (core/wallet.py, services/wallet.py). Balances are read only from the shop's own office money and never kept twice; LynkOmni holds none of it. No event carries a person, a contact or a code.",
+ "gift": {"code_bytes": 24, "open_days": 90, "most_waiting": 20, "words_most": 200, "rule": "A card is kept by one person at a time. Sending gives one code, shown once; the sender may take the card back until it is taken, and a code not used in 90 days ends by itself while the card stays the sender's. A sent card is the other person's from the moment they take it."},
+ "show": {"window_s": 60, "digits": 6, "rule": "At the till a kept card shows a code that changes every minute. The till can ask the cloud whose card it is; offline a sale is never blocked, and a card spent below nothing is flagged for the owner."},
+ "scan_pay": {"most_lines": 100, "most_each_milli": 99000, "trip_hours": 6, "check_one_in": [5, 10, 20, 50], "check_one_in_default": 20, "exit_minutes": 30, "staff_items": ["age", "weigh", "no_price"], "rule": "Only where the owner or a manager switched it on. The price is the shop's own at that moment, and one that changed is asked again before paying. An item that needs an age check or a scale waits for staff. Paying is through LynkCart or in cash at the till. The way out opens once, with a code; some trips are drawn by chance for a look at the bag, chosen by nobody, and a look is never an accusation."},
+ "waiting": {"rule": "An order waiting for goods shows how many are still to come; the person cancels it until the goods are ready, and a deposit is settled only in the shop's own office money."}
+}

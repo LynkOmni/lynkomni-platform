@@ -90,10 +90,10 @@ export class LiveShared {
     return ps.map((person) => ({ person, owes: c.items.filter((i) => i.by === person).reduce((s, i) => s + i.quantity * i.price, 0) + base + (over-- > 0 ? 1 : 0) }));
   }
   /** The order is agreed: from here nobody's part changes, whoever leaves. */
-  agree(chat: string, by: string, shared = 0): CwRes { const c = this.chats.get(chat); if (!c || c.opener !== by || c.frozen || c.ended !== null) return { ok: false, why: "chat" }; const o = this.owe(chat, shared); if (!o.some((x) => x.owes)) return { ok: false, why: "empty" }; c.frozen = o; return { ok: true }; }
+  agree(chat: string, by: string, shared = 0): CwRes { const c = this.chats.get(chat); if (!c || c.opener !== by || c.frozen || c.ended !== null) return { ok: false, why: "chat" }; if (!Number.isInteger(shared) || shared < 0) return { ok: false, why: "number" }; const o = this.owe(chat, shared); if (!o.some((x) => x.owes)) return { ok: false, why: "empty" }; c.frozen = o; return { ok: true }; }
   /** Only the payment partner's own confirmation counts, once for each of its references. */
   paid(chat: string, person: string, amount: number, partnerRef: string): CwRes {
-    const c = this.chats.get(chat); if (!c?.frozen) return { ok: false, why: "chat" }; if (c.asked.has(partnerRef)) return { ok: true };
+    const c = this.chats.get(chat); if (!c?.frozen) return { ok: false, why: "chat" }; if (c.asked.has(partnerRef)) return { ok: true }; if (!Number.isInteger(amount) || amount <= 0) return { ok: false, why: "number" };
     const owes = c.frozen.find((x) => x.person === person)?.owes; if (owes === undefined) return { ok: false, why: "person" };
     c.asked.add(partnerRef); c.paid.set(person, (c.paid.get(person) ?? 0) + amount); return { ok: true };
   }

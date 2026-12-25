@@ -1,0 +1,470 @@
+{
+ "version": 1,
+ "agreed": "Owner, 25 December 2026: \"The full exact Map build on LynkMap should be used everywhere applicable and not different with color change setting and any other setting that is applicable to the services. Apply this to the entire LynkOmni ecosystem across all the build sessions and services concerned both now and in the future.\"",
+ "rule": "Every map on every screen of every service is the full LynkMap: the same part, the same streets and names, the same five colours and the same controls. No service draws a plain map, a grid or a smaller map of its own. A service adds the settings that fit it and leaves out only what does not apply, with the reason written here. A colour or a setting a person chose in one place holds in every other place.",
+ "part": {
+  "file": "ts/src/mapframe.ts",
+  "names": [
+   "MapFrame",
+   "FleetMap",
+   "PageMap",
+   "PlaceMap"
+  ],
+  "built": true,
+  "session": "E",
+  "what": "One frame round ts/src/mapui.ts with every setting of every_map in it (MapFrame). LynkMap's own screen (ts/src/mapview.ts) and every service's map are this class, so the two can never differ. A device's own page uses FleetMap (ts/src/fleetmap.ts); a page of the office uses PlaceMap (ts/src/placemap.ts, on PageMap) with the shared place book (ts/src/placebook.ts). A service hands in only its marks, ways, areas and its own settings."
+ },
+ "every_map": {
+  "colours": [
+   "standard",
+   "light",
+   "dark",
+   "satellite",
+   "terrain"
+  ],
+  "automatic": "Follows the device, light or dark, until the person chooses a colour.",
+  "easier_to_see": [
+   "contrast",
+   "sun",
+   "data"
+  ],
+  "settings": [
+   "colours",
+   "easier_to_see",
+   "globe",
+   "tilt",
+   "north",
+   "grid",
+   "night",
+   "zoom",
+   "whole",
+   "full_screen",
+   "search",
+   "position",
+   "units",
+   "names_language",
+   "credit",
+   "remembered"
+  ],
+  "without_internet": "A colour whose pictures are not on the device shows Standard with one line that says so; the map itself never goes away.",
+  "remembered": "Once in the account for a person, on the device for a shared one, through ts/src/storage.ts."
+ },
+ "own_settings": {
+  "route": "The way with its start, its end, its turns and other ways",
+  "units": "Vehicles, vessels, aircraft, parcels or people on shift, live, with follow",
+  "zones": "Zones and their edges, on and off",
+  "areas": "Areas drawn by hand, saved by a person",
+  "groups": "Marks close together as one, that come apart as the map comes nearer",
+  "heat": "A heat map, never from fewer than five",
+  "layers": "The service's own layers, on and off",
+  "replay": "The way it went, with its times",
+  "measure": "Distance and area",
+  "near_me": "Places near the person, asked only by a tap",
+  "road_news": "Road news and how old it is",
+  "offline": "This area kept on the device"
+ },
+ "left_out": {
+  "plans": {
+   "files": [
+    "ts/src/bookcust.ts"
+   ],
+   "why": "A plan of seats, tables or rooms is a drawing of a building, not a map of places."
+  },
+  "floors": {
+   "files": [],
+   "why": "A floor plan of a site with its cameras or doors is a drawing of a building; it opens from its site on LynkMap."
+  },
+  "public_steps": {
+   "files": [
+    "ts/src/trackview.ts"
+   ],
+   "why": "A customer sees a share of the trip, never a position; the line of steps is no map. Where a map is shown to a customer it is LynkMap."
+  }
+ },
+ "places": {
+  "motion-map": {
+   "service": "lynkmotion_land",
+   "section": "7B",
+   "session": "M4",
+   "own": [
+    "route",
+    "units",
+    "zones",
+    "replay",
+    "road_news",
+    "measure",
+    "offline"
+   ],
+   "state": "due",
+   "screens": [
+    "web/emulators/motion-map/app.ts",
+    "web/emulators/motion-dispatch-desk/app.ts"
+   ]
+  },
+  "sea-map": {
+   "service": "lynkmotion_sea",
+   "section": "7B",
+   "session": "M4",
+   "own": [
+    "route",
+    "units",
+    "zones",
+    "replay",
+    "measure",
+    "offline"
+   ],
+   "state": "due"
+  },
+  "air-map": {
+   "service": "lynkmotion_air",
+   "section": "7B",
+   "session": "M4",
+   "own": [
+    "route",
+    "units",
+    "zones",
+    "replay",
+    "measure",
+    "offline"
+   ],
+   "state": "due"
+  },
+  "trace-map": {
+   "service": "lynktrace",
+   "section": "7B",
+   "session": "M4",
+   "own": [
+    "route",
+    "units",
+    "offline"
+   ],
+   "state": "due",
+   "screens": [
+    "ts/src/traceview.ts"
+   ]
+  },
+  "guard-map": {
+   "service": "lynkguard",
+   "section": "7B",
+   "session": "M4",
+   "own": [
+    "zones",
+    "units",
+    "replay",
+    "offline"
+   ],
+   "state": "due"
+  },
+  "sentry-map": {
+   "service": "lynksentry",
+   "section": "7B",
+   "session": "M4",
+   "own": [
+    "zones",
+    "units",
+    "replay",
+    "layers",
+    "measure",
+    "offline"
+   ],
+   "state": "due"
+  },
+  "crm-map": {
+   "service": "lynkcrm",
+   "section": "7B",
+   "session": "M5",
+   "own": [
+    "groups",
+    "areas",
+    "near_me"
+   ],
+   "state": "due",
+   "screens": [
+    "ts/src/forecastview.ts",
+    "ts/src/serviceview.ts"
+   ]
+  },
+  "stock-map": {
+   "service": "lynkstock",
+   "section": "7B",
+   "session": "M5",
+   "own": [
+    "groups",
+    "route"
+   ],
+   "state": "due",
+   "screens": [
+    "ts/src/stockview.ts"
+   ]
+  },
+  "stat-map": {
+   "service": "lynkstat",
+   "section": "7B",
+   "session": "M5",
+   "own": [
+    "heat",
+    "areas"
+   ],
+   "state": "due"
+  },
+  "chat-map": {
+   "service": "lynkchat",
+   "section": "7B",
+   "session": "CHAT",
+   "own": [
+    "route",
+    "near_me"
+   ],
+   "state": "due"
+  },
+  "assist-map": {
+   "service": "lynkassist",
+   "section": "7B",
+   "session": "M5",
+   "own": [
+    "route",
+    "areas"
+   ],
+   "state": "due"
+  },
+  "survey-map": {
+   "service": "lynksurvey",
+   "section": "7B",
+   "session": "M5",
+   "own": [
+    "groups",
+    "heat"
+   ],
+   "state": "due",
+   "screens": [
+    "ts/src/feedview.ts"
+   ]
+  },
+  "attend-map": {
+   "service": "lynkattend",
+   "section": "7B",
+   "session": "M2",
+   "own": [
+    "zones"
+   ],
+   "state": "due"
+  },
+  "queue-map": {
+   "service": "lynkqueue",
+   "section": "7B",
+   "session": "M2",
+   "own": [
+    "route",
+    "near_me"
+   ],
+   "state": "due"
+  },
+  "booking-map": {
+   "service": "lynkbooking",
+   "section": "8",
+   "session": "BOOK",
+   "own": [
+    "route",
+    "groups",
+    "near_me",
+    "offline"
+   ],
+   "state": "due",
+   "screens": [
+    "ts/src/bookway.ts"
+   ]
+  },
+  "jobs-map": {
+   "service": "lynkjobs",
+   "section": "8B",
+   "session": "M2",
+   "own": [
+    "route",
+    "groups",
+    "near_me"
+   ],
+   "state": "due"
+  },
+  "essential-map": {
+   "service": "lynkessential",
+   "section": "9",
+   "session": "M3",
+   "own": [
+    "route",
+    "groups",
+    "near_me",
+    "offline"
+   ],
+   "state": "due"
+  },
+  "cctv-map": {
+   "service": "lynkcctv",
+   "section": "9",
+   "session": "M5",
+   "own": [
+    "groups",
+    "zones",
+    "layers"
+   ],
+   "state": "due"
+  },
+  "gate-map": {
+   "service": "lynkgate",
+   "section": "9",
+   "session": "M5",
+   "own": [
+    "route",
+    "groups",
+    "layers"
+   ],
+   "state": "due"
+  },
+  "school-map": {
+   "service": "lynkschool",
+   "section": "9B",
+   "session": "M4",
+   "own": [
+    "route",
+    "units",
+    "zones"
+   ],
+   "state": "due"
+  },
+  "property-map": {
+   "service": "lynkproperty",
+   "section": "9B",
+   "session": "M4",
+   "own": [
+    "groups",
+    "areas",
+    "near_me",
+    "layers"
+   ],
+   "state": "due"
+  },
+  "check-map": {
+   "service": "lynkcheck",
+   "section": "7",
+   "session": "M3",
+   "own": [
+    "near_me"
+   ],
+   "state": "due"
+  },
+  "inv-map": {
+   "service": "lynkinv",
+   "section": "7B",
+   "session": "M5",
+   "own": [
+    "route"
+   ],
+   "state": "due"
+  },
+  "hr-map": {
+   "service": "lynkhr",
+   "section": "7B",
+   "session": "M2",
+   "own": [
+    "route",
+    "groups"
+   ],
+   "state": "due"
+  },
+  "proj-map": {
+   "service": "lynkproject",
+   "section": "7B",
+   "session": "M2",
+   "own": [
+    "zones",
+    "areas",
+    "measure",
+    "offline"
+   ],
+   "state": "due"
+  },
+  "vote-map": {
+   "service": "lynkvote",
+   "section": "7",
+   "session": "M3",
+   "own": [
+    "route",
+    "groups",
+    "near_me",
+    "offline"
+   ],
+   "state": "due"
+  }
+ },
+ "to_link": [
+  {
+   "id": "market-map",
+   "service": "lynkmarket",
+   "session": "M3",
+   "section": "7",
+   "own": [
+    "groups",
+    "route",
+    "near_me"
+   ],
+   "what": "Shops and pickup points near a buyer, and the way there"
+  },
+  {
+   "id": "share-map",
+   "service": "account",
+   "session": "M3",
+   "section": "7",
+   "own": [
+    "units",
+    "route"
+   ],
+   "what": "A shared trip or a delivery followed by the person it was shared with, until it ends"
+  },
+  {
+   "id": "medix-map",
+   "service": "lynkmedix",
+   "session": "MED",
+   "section": "9C",
+   "own": [
+    "groups",
+    "route",
+    "near_me",
+    "offline"
+   ],
+   "what": "Clinics, pharmacies and home visits, never who is ill"
+  },
+  {
+   "id": "ads-map",
+   "service": "lynkads",
+   "session": "M2",
+   "section": "12",
+   "own": [
+    "areas"
+   ],
+   "what": "Where an ad shows, drawn as areas"
+  },
+  {
+   "id": "station-map",
+   "service": "lynkstation",
+   "session": "M5",
+   "section": "9",
+   "own": [
+    "groups",
+    "route",
+    "near_me"
+   ],
+   "what": "Fuel and charging nearby, open now"
+  },
+  {
+   "id": "bet-map",
+   "service": "lynkbet",
+   "session": "M3",
+   "section": "9",
+   "own": [
+    "groups",
+    "near_me"
+   ],
+   "what": "A licensed shop and its opening hours, information only"
+  }
+ ],
+ "to_link_note": "Services that show places and have no link to LynkMap yet. The session adds its link to catalog/connections.v1.json first and moves the line to places in the same change."
+}

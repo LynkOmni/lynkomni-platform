@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "Minarkahang lumiban si {name} ngayon.",
+  "fam_absent_how": "Tawagan ang paaralan kung mali ito.",
+  "fam_agree": "Ang sinang-ayunan mo",
+  "fam_best": "Pinakamahusay na asignatura: {subject}",
+  "fam_down": "Bumaba ang {subject} nang {share}",
+  "fam_eve": "Ang araw bago ang pagsusulit",
+  "fam_fetch": "Sino ang maaaring sumundo kay {name}",
+  "fam_grow": "Pinakamalaking puwang sa paglago: {subject}",
+  "fam_no_card": "Wala pang report card na makikita.",
+  "fam_no_exams": "Walang nakaplanong pagsusulit.",
+  "fam_no_place": "Hindi kailanman ipinapakita ng paaralan kung nasaan ang bata.",
+  "fam_nothing": "Walang makikita rito.",
+  "fam_pay_wait": "Hinihintay ang tagabigay ng bayad. Bibilangin ito kapag kinumpirma nila.",
+  "fam_plan": "Plano ng pag-aaral",
+  "fam_plan_note": "Mungkahi mula sa mga araw ng pagsusulit at mga marka hanggang ngayon. Ilipat ang mga araw ayon sa gusto mo.",
+  "fam_rest": "Mga araw na walang aral",
+  "fam_sample": "Halimbawang pamilya. Walang totoo rito.",
+  "fam_stop": "Bawiin",
+  "fam_title": "Mga anak ko sa paaralan",
+  "fam_up": "Tumaas ang {subject} nang {share}",
+  "fam_yes": "Sumasang-ayon ako"
+ }
+}

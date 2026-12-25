@@ -319,7 +319,7 @@ class ShellLayout(DarkPass, unittest.TestCase):
 class AccountLayout(DarkPass, unittest.TestCase):
     """LynkOmni Account (build section 2): sign-in, the ten sign-up steps, the Can't sign in? hub, every account page, the
     step-up sheet and the shell's overlays, at computer, tablet and phone size, in every language."""
-    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay", "saved"]
+    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay", "saved", "names", "ideas", "cards", "expenses", "device", "work", "documents", "learning", "shopping"]
 
     def walk(self, pg, lang="en"):
         found = {}
@@ -475,17 +475,35 @@ DEVICES = {
     "trace-rider-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-drone-pilot": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-crew-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "property-care-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "school-staff-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-bridge": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-monitoring-wall": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-gate-post": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "gate-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-lane-booth": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "exchange-phone": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "gate-pass": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "gate-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "gate-sign": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-guard": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "booking-front-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "booking-ticket-checker": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "booking-check-in-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "booking-arrivals-board": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-patrol-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-clinic": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # MED (blueprint 121)
     "health-laboratory": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-pharmacy": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "health-cover": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "health-supply": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-ward": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "health-community": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "health-checkin": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "health-board": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-my": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "school-family": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "property-home": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-map": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-tracker-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "sentry-control-room": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
@@ -503,6 +521,7 @@ DEVICES = {
     "vote-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),           # build section 7 (blueprint 68.14)
     "pay-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 7 (blueprint 67.9, 67.10)
     "status-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
+    "booking-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 8 (blueprint 64.4)
     "shop-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 7 (blueprint 104)
     "help-center": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
     "map-app": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),              # MAP
@@ -512,6 +531,7 @@ DEVICES = {
     "support-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # build section 6: the support team's desk
     "control-center": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # build section 12: LynkOmni's Control Center
     "lynk-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 3B
+    "order-board": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 13
     "lynk-dscreen": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "lynk-cdisplay": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "queue-page": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

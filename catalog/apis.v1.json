@@ -208,6 +208,21 @@
    "own_account": true
   },
   {
+   "id": "support",
+   "family": "lynksupport",
+   "name": "LynkSupport API",
+   "can": "Tickets, their steps, help articles, teams, answer times and ratings of the account's own help desk, with webhooks; never a customer's words, name or contact in any event",
+   "usage": "plan_limits",
+   "build_section": 11,
+   "scopes": [
+    "tickets.read",
+    "tickets.write",
+    "articles.read",
+    "articles.write"
+   ],
+   "own_account": true
+  },
+  {
    "id": "payments",
    "family": "lynkmpay",
    "name": "LynkMPay API",
@@ -869,9 +884,19 @@
     "lanes.read",
     "passages.read",
     "passes.write",
-    "passes.read"
+    "passes.read",
+    "tracking.read",
+    "tracking.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "tracks": [
+    "gate_pass",
+    "gate_permit",
+    "gate_dispute",
+    "gate_bill",
+    "gate_topup",
+    "gate_tag"
+   ]
   },
   {
    "id": "ops",
@@ -1238,9 +1263,14 @@
     "leases.read",
     "repairs.read",
     "repairs.write",
-    "webhooks"
+    "webhooks",
+    "tracking.read",
+    "tracking.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "tracks": [
+    "home_repair"
+   ]
   },
   {
    "id": "jobs",

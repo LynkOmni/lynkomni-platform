@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
+ "source_sha256": "29b844142c28fe11e993038303c45bc79e18bc49665faf4f59ba8248ba74c719",
  "texts": {
   "pn_address": "Adresa de sub cod",
   "pn_camera_on": "Se caută un cod.",
@@ -35,6 +35,8 @@
   "pn_scan_help": "Țineți telefonul deasupra codului sau scrieți adresa de sub el.",
   "pn_stop_camera": "Închideți camera",
   "pn_unknown": "Acesta nu este un cod LynkOmni sau este deteriorat.",
-  "pn_unknown_fix": "Scanați-l din nou într-o lumină mai bună sau cereți un cod nou."
+  "pn_unknown_fix": "Scanați-l din nou într-o lumină mai bună sau cereți un cod nou.",
+  "pn_k_gift": "Deschideți un card cadou",
+  "pn_k_shop_trip": "Scanați și plătiți singur"
  }
 }

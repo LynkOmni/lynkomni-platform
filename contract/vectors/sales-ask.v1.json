@@ -653,6 +653,13 @@
      "LynkGate",
      "Gate"
     ]
+   },
+   {
+    "family": "lynksupport",
+    "words": [
+     "LynkSupport",
+     "Help"
+    ]
    }
   ],
   "fr": [
@@ -906,6 +913,13 @@
     "words": [
      "LynkGate",
      "Barrière"
+    ]
+   },
+   {
+    "family": "lynksupport",
+    "words": [
+     "LynkSupport",
+     "Aide"
     ]
    }
   ]

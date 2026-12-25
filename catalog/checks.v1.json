@@ -731,6 +731,178 @@
    "billed": "helper_proofs",
    "status": "built",
    "code": "services/check_watch.py CheckWatch.helper_may"
+  },
+  {
+   "id": "school.fetch",
+   "service": "lynkschool",
+   "group": "people",
+   "what": "Whether a person may take a learner home: named by a guardian and not kept away, answered with yes or no only",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "named": "passed",
+    "not_named": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/schoolchecks.ts skFetchCheck"
+  },
+  {
+   "id": "school.roll_call",
+   "service": "lynkschool",
+   "group": "people",
+   "what": "An emergency roll call at a school: everyone seen, still looking, or ended with someone nobody saw",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "all_found": "passed",
+    "looking": "waiting",
+    "ended_missing": "please_check"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/schoolchecks.ts skRollCheck"
+  },
+  {
+   "id": "school.meal",
+   "service": "lynkschool",
+   "group": "people",
+   "what": "A school meal against what a learner must not eat",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "fine": "passed",
+    "must_not_eat": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/schoolchecks.ts skMealCheck"
+  },
+  {
+   "id": "booking.business",
+   "service": "lynkbooking",
+   "group": "businesses",
+   "what": "A business shown to people who book is verified; one that is not, or whose check has not ended, never shows in the search",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "verified": "passed",
+    "refused": "not_passed",
+    "look": "please_check",
+    "waiting": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/bookfind.ts LiveFind.find"
+  },
+  {
+   "id": "booking.ticket",
+   "service": "lynkbooking",
+   "group": "tickets",
+   "what": "A booking's ticket at the door: real, for this place, this time and not used yet, or Not valid here",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "ok": "passed",
+    "used": "not_passed",
+    "early": "not_passed",
+    "over": "not_passed",
+    "elsewhere": "not_passed",
+    "not_valid": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/booklive.ts LiveBooking door answers"
+  },
+  {
+   "id": "booking.message",
+   "service": "lynkbooking",
+   "group": "things",
+   "what": "A message about a booking checked on the person's own device: no warning sign found, or a person should look because it asks for money, a card or a code, or leads outside LynkOmni",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "no_sign": "passed",
+    "signs": "please_check"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/bookfind.ts bfMessage"
+  },
+  {
+   "id": "property.agreement",
+   "service": "lynkproperty",
+   "group": "results",
+   "what": "A code for a rental agreement: signed by everybody and running, not begun yet, over, or not real. Never a name, the rent or the address",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "needs_internet",
+   "native": {
+    "running": "passed",
+    "not_yet": "waiting",
+    "over": "not_passed",
+    "not_real": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/propertychecks.ts pkAgreement"
+  },
+  {
+   "id": "property.move_out",
+   "service": "lynkproperty",
+   "group": "things",
+   "what": "Moving out beside moving in, room by room: the same, something to look at, or not looked round yet. Wear is never held against anybody",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "same": "passed",
+    "differs": "please_check",
+    "not_done": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/propertychecks.ts pkMoveOut"
+  },
+  {
+   "id": "property.applicant",
+   "service": "lynkproperty",
+   "group": "people",
+   "what": "What a licensed partner answered about somebody who wants to rent, with their yes. A person decides, never the answer",
+   "how": "partner",
+   "partner": "six_tenant_screening",
+   "consent": "person",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "asked": "waiting",
+    "answered": "please_check"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/propertychecks.ts pkApplicant"
   }
  ],
  "planned": [

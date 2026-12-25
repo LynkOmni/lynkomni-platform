@@ -32,6 +32,14 @@ class PermissionRules(unittest.TestCase):
         self.assertEqual(PM.decide("location", "button_phone"), "instead")
         with self.assertRaises(ValueError): PM.decide("face", "own")
 
+    def test_a_position_at_work_needs_all_four(self):
+        self.assertEqual(PM.work_says(False, True, True), "device_off")
+        self.assertEqual(PM.work_says(True, False, True), "no_consent")
+        self.assertEqual(PM.work_says(True, True, False), "off_shift")
+        self.assertEqual(PM.work_says(True, True, True, "while_using", False), "phone_refused")
+        self.assertEqual([PM.work_says(True, True, True, x) for x in ("always", "while_using", "none")], ["yes", "only_while_open", "phone_refused"])
+        self.assertTrue(set(PM.REG["at_work"]["keeps"]) < set(PM.REG["at_work"]["says"]))
+
     def test_role_changes(self):
         self.assertEqual(PM.role_change("a", "owner", "a", "owner", "staff"), "own_role")
         self.assertEqual(PM.role_change("m", "manager", "o", "owner", "staff"), "owner_only")

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
+ "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
  "texts": {
   "agr_batches": "Àwọn ìfiránṣẹ́ sí ọ̀pọ̀",
   "agr_bulk": "Fi ránṣẹ́ sí ọ̀pọ̀",
@@ -1280,7 +1280,6 @@
   "wk_hint_person": "Fún àpẹẹrẹ: Grace",
   "wk_hours": "Wákàtí {n}",
   "wk_joining": "Wíwọṣẹ́: {done} nínú {total} ti parí",
-  "wk_late": "Ó ti pẹ́",
   "wk_leave_annual": "Ìsinmi ọdún",
   "wk_leave_approved_note": "A ti fọwọ́ sí ìsinmi. A máa sọ fún ẹni náà ní èdè rẹ̀.",
   "wk_leave_compassionate": "Ìsinmi ìbànújẹ́",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
+ "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
  "texts": {
   "agr_batches": "Mga maramihang padala",
   "agr_bulk": "Ipadala sa marami",
@@ -1280,7 +1280,6 @@
   "wk_hint_person": "Halimbawa: Grace",
   "wk_hours": "{n} oras",
   "wk_joining": "Pagpasok: {done} sa {total} ang tapos",
-  "wk_late": "Huli na",
   "wk_leave_annual": "Taunang bakasyon",
   "wk_leave_approved_note": "Naaprubahan ang bakasyon. Sasabihan ang tao sa sarili niyang wika.",
   "wk_leave_compassionate": "Compassionate leave",

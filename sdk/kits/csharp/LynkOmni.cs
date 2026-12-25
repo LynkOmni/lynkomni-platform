@@ -42,6 +42,7 @@ public sealed class RewardsApi { public Records Points { get; } internal Rewards
 public sealed class AnalyticsApi { public Records Reports { get; } public Records Exports { get; } internal AnalyticsApi(LynkOmniClient k) { Reports = new(k, "analytics", "reports", "r"); Exports = new(k, "analytics", "exports", "lg"); } }
 public sealed class GrowthApi { public Records Campaigns { get; } public Records Audiences { get; } internal GrowthApi(LynkOmniClient k) { Campaigns = new(k, "growth", "campaigns", "lg"); Audiences = new(k, "growth", "audiences", "lg"); } }
 public sealed class ChatApi { public Records Conversations { get; } public Records Messages { get; } public Records Queues { get; } public Records Statuses { get; } internal ChatApi(LynkOmniClient k) { Conversations = new(k, "chat", "conversations", "lgmc"); Messages = new(k, "chat", "messages", "m"); Queues = new(k, "chat", "queues", "lg"); Statuses = new(k, "chat", "statuses", "lgm"); } }
+public sealed class SupportApi { public Records Tickets { get; } public Records Articles { get; } internal SupportApi(LynkOmniClient k) { Tickets = new(k, "support", "tickets", "lgmc"); Articles = new(k, "support", "articles", "lgmc"); } }
 public sealed class PaymentsApi { public Records Payments { get; } public Records Refunds { get; } internal PaymentsApi(LynkOmniClient k) { Payments = new(k, "payments", "payments", "lgmc"); Refunds = new(k, "payments", "refunds", "mc"); } }
 public sealed class RecoveryApi { public Records Retries { get; } internal RecoveryApi(LynkOmniClient k) { Retries = new(k, "recovery", "retries", "lgmc"); } }
 public sealed class CheckoutApi { public Records Paylinks { get; } internal CheckoutApi(LynkOmniClient k) { Paylinks = new(k, "checkout", "paylinks", "lgmc"); } }
@@ -88,6 +89,7 @@ public sealed partial class LynkOmniClient {
   public AnalyticsApi Analytics { get; private set; } = null!;
   public GrowthApi Growth { get; private set; } = null!;
   public ChatApi Chat { get; private set; } = null!;
+  public SupportApi Support { get; private set; } = null!;
   public PaymentsApi Payments { get; private set; } = null!;
   public RecoveryApi Recovery { get; private set; } = null!;
   public CheckoutApi Checkout { get; private set; } = null!;
@@ -124,7 +126,7 @@ public sealed partial class LynkOmniClient {
   public AcademyApi Academy { get; private set; } = null!;
   public PropertyApi Property { get; private set; } = null!;
   public JobsApi Jobs { get; private set; } = null!;
-  void Fill() { Pos = new(this); Accounting = new(this); Invoicing = new(this); Crm = new(this); Stock = new(this); Rewards = new(this); Analytics = new(this); Growth = new(this); Chat = new(this); Payments = new(this); Recovery = new(this); Checkout = new(this); Assistant = new(this); Cards = new(this); Developer = new(this); Bookings = new(this); Essentials = new(this); MotionLand = new(this); MotionSea = new(this); MotionAir = new(this); Map = new(this); Trace = new(this); Guard = new(this); Sentry = new(this); Cctv = new(this); Gate = new(this); Ops = new(this); Storefront = new(this); Translation = new(this); Identity = new(this); Usernames = new(this); Documents = new(this); Attendance = new(this); Queue = new(this); Survey = new(this); Exchange = new(this); Bet = new(this); Voting = new(this); Check = new(this); Hr = new(this); Projects = new(this); School = new(this); Academy = new(this); Property = new(this); Jobs = new(this); }
+  void Fill() { Pos = new(this); Accounting = new(this); Invoicing = new(this); Crm = new(this); Stock = new(this); Rewards = new(this); Analytics = new(this); Growth = new(this); Chat = new(this); Support = new(this); Payments = new(this); Recovery = new(this); Checkout = new(this); Assistant = new(this); Cards = new(this); Developer = new(this); Bookings = new(this); Essentials = new(this); MotionLand = new(this); MotionSea = new(this); MotionAir = new(this); Map = new(this); Trace = new(this); Guard = new(this); Sentry = new(this); Cctv = new(this); Gate = new(this); Ops = new(this); Storefront = new(this); Translation = new(this); Identity = new(this); Usernames = new(this); Documents = new(this); Attendance = new(this); Queue = new(this); Survey = new(this); Exchange = new(this); Bet = new(this); Voting = new(this); Check = new(this); Hr = new(this); Projects = new(this); School = new(this); Academy = new(this); Property = new(this); Jobs = new(this); }
 }
 // </register>
 

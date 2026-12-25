@@ -126,13 +126,22 @@
    ]
   },
   {
+   "id": "lynksupport",
+   "slots": [
+    "svc_chat_channels",
+    "svc_call_partner",
+    "content_safety"
+   ]
+  },
+  {
    "id": "lynkgrow",
    "slots": [
     "svc_listing_connectors",
     "svc_chat_channels",
     "ads_network",
     "campaign_email",
-    "campaign_text"
+    "campaign_text",
+    "ad_platforms"
    ]
   },
   {
@@ -208,7 +217,9 @@
   {
    "id": "lynkgate",
    "slots": [
-    "svc_transport_billers"
+    "svc_transport_billers",
+    "toll_network",
+    "emission_register"
    ]
   },
   {

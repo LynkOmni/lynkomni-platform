@@ -1,0 +1,53 @@
+/* The LynkGate pay kiosk: a floor-standing kiosk with a card reader, a note slot and a receipt slot. An original LynkOmni design; every colour is a design token. */
+.kiosk { display: flex; flex-direction: column; align-items: center; inline-size: 380px; }
+.khead { inline-size: 100%; block-size: 34px; border-radius: 20px 20px 0 0; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell)); display: flex; align-items: center; justify-content: center; gap: 14px; }
+.kcam { inline-size: 14px; block-size: 14px; border-radius: 50%; border: 2px solid var(--device-shell-edge); background: var(--device-glass); padding: 0; }
+.kspk { inline-size: 54px; block-size: 5px; border-radius: 3px; background: var(--device-glass); opacity: .7; }
+.kscreen { inline-size: 100%; block-size: 540px; border-inline: 14px solid var(--device-shell); background: var(--bg-base); color: var(--text-primary); font-family: var(--font-body); overflow: hidden; display: flex; flex-direction: column; min-inline-size: 0; }
+.kbody { flex: 1; min-block-size: 0; overflow-y: auto; overflow-x: hidden; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.kfoot { flex: none; display: grid; gap: 8px; padding: 10px 12px; border-block-start: 1px solid var(--border-subtle); }
+.kscreen.dark { color-scheme: dark; }
+.kscreen h2 { margin: 0; font: 700 20px/1.25 var(--font-heading); overflow-wrap: anywhere; }
+.kscreen p { margin: 0; overflow-wrap: anywhere; } .kscreen .sub { color: var(--text-secondary); font-size: 13px; }
+.kscreen button { font: inherit; } .kscreen .primary { min-block-size: var(--touch-target); padding: 8px 16px; border-radius: var(--radius-control); border: 0; background: var(--brand-primary); color: var(--on-brand); font-weight: 700; cursor: pointer; }
+.kscreen .primary:disabled { opacity: .5; cursor: not-allowed; } .kscreen .ghost { min-block-size: var(--touch-target); padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); cursor: pointer; }
+.kscreen :focus-visible, .kcam:focus-visible, .kreader:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.kbody > * { flex: none; } .kbody > .khome { flex: 1 0 auto; }
+.khome { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+.khome .kmark { inline-size: 150px; display: block; } .khome .kmark svg { inline-size: 100%; block-size: auto; display: block; }
+.kchoice { display: flex; gap: 12px; align-items: center; inline-size: 100%; min-block-size: 64px; padding: 10px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-primary); text-align: start; cursor: pointer; overflow-wrap: anywhere; }
+.kchoice .ic { inline-size: 28px; block-size: 28px; flex: none; color: var(--brand-ink); } .kchoice strong { display: block; } .kchoice span span { color: var(--text-secondary); font-size: 13px; }
+.kbar { display: flex; align-items: center; gap: 8px; } .kbar h2 { flex: 1; font-size: 16px; min-inline-size: 0; }
+.kback { inline-size: var(--touch-target); block-size: var(--touch-target); border-radius: 50%; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-primary); display: inline-grid; place-items: center; cursor: pointer; flex: none; }
+.ic { display: inline-flex; inline-size: 20px; block-size: 20px; } .ic svg, .bigcheck svg { inline-size: 100%; block-size: 100%; display: block; }
+.bigcheck { inline-size: 52px; block-size: 52px; padding: 12px; border-radius: 50%; background: var(--status-success-bg); color: var(--status-success-text); display: inline-flex; }
+.kshelf { inline-size: 100%; block-size: 74px; background: linear-gradient(180deg, var(--device-shell), var(--device-shell-edge)); display: flex; align-items: center; justify-content: space-between; padding: 0 26px; position: relative; }
+.kreader { inline-size: 46px; block-size: 46px; border-radius: 50%; border: 3px solid var(--device-shell-edge); background: var(--device-glass); padding: 0; cursor: pointer; display: grid; place-items: center; }
+.kreader span { inline-size: 18px; block-size: 24px; border-radius: var(--radius-control); border: 2px solid var(--on-device-key); opacity: .7; }
+.kslot { inline-size: 150px; block-size: 8px; border-radius: 4px; background: var(--device-glass); position: relative; }
+.kpaper { position: absolute; inset-inline: 8px; inset-block-start: 4px; background: var(--bg-surface); color: var(--text-primary); border-radius: 0 0 4px 4px; padding: 8px; font: 12px/1.3 var(--font-mono); text-align: center; box-shadow: 0 6px 14px -8px var(--device-glass); z-index: 2; overflow-wrap: anywhere; }
+.kpaper strong { display: block; font: 700 18px/1.2 var(--font-heading); letter-spacing: .04em; }
+.kshelf .mark { position: absolute; inset-block-end: 4px; inset-inline-start: 50%; inline-size: 14px; margin-inline-start: -7px; color: var(--on-device-key); opacity: .6; } .mark svg { inline-size: 100%; block-size: auto; display: block; }
+.kpad { inline-size: 100%; background: var(--device-shell-edge); display: flex; justify-content: center; } .kpad:empty { display: none; }
+.kneck { inline-size: 120px; block-size: 70px; background: linear-gradient(90deg, var(--device-glass), var(--device-shell), var(--device-glass)); }
+.kbase { inline-size: 260px; block-size: 18px; border-radius: var(--radius-control); background: var(--device-shell); }
+.khint { max-inline-size: 380px; margin: 12px 0 0; color: var(--text-secondary); font-size: 13px; text-align: center; overflow-wrap: anywhere; }
+.card { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 10px; background: var(--bg-surface); }
+.ctl-extra label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+/* Turned sideways from the panel (owner, 2026-11-26): the same device held the other way; ts/src/turn.ts turnDevice sets data-turn. */
+.kiosk[data-turn="sideways"] { inline-size: 660px; } .kiosk[data-turn="sideways"] .kscreen { block-size: 370px; }
+.kscreen h3 { margin: 0; font: 700 15px/1.3 var(--font-heading); }
+.kscreen .field { display: grid; gap: 4px; } .kscreen .field span { font-weight: 600; font-size: 14px; } .kscreen .field input { min-block-size: 52px; padding: 8px 12px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font: 700 18px var(--font-body); inline-size: 100%; }
+.kscreen .card { display: grid; gap: 6px; } .kdue { font: 700 24px/1.25 var(--font-heading); }
+.kscreen .khelp { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .kbig { inline-size: 64px; block-size: 64px; color: var(--brand-ink); }
+.kreader { cursor: default; border-radius: var(--radius-small); } .kreader span { inline-size: 26px; block-size: 16px; border-radius: 3px; }
+.knotes { inline-size: 70px; block-size: 6px; border-radius: 3px; background: var(--device-glass); }
+.kslot { inline-size: 110px; } .kpaper { display: grid; gap: 4px; z-index: 1; min-inline-size: 150px; inset-inline-end: 0; inset-inline-start: auto; } .kpaper[hidden] { display: none; }
+.khint .notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-block-start: 8px; } .khint .notes button { min-block-size: 44px; padding: 6px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.khint .notes button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.chip { display: inline-flex; gap: 4px; align-items: center; padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); font-size: 13px; } .chip .ic { inline-size: 12px; block-size: 12px; }
+.krow { display: flex; gap: 8px; inline-size: 100%; } .krow button { flex: 1; min-inline-size: 0; min-block-size: 48px; padding: 8px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font: 600 14px/1.25 var(--font-body); cursor: pointer; }
+.klang { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; } .khome .field { inline-size: 100%; text-align: start; } .kscreen .field select { inline-size: 100%; min-block-size: 48px; }
+.kamounts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .kamounts .kchoice { justify-content: center; }
+.kscreen[dir="rtl"] .kback .ic svg { transform: scaleX(-1); }   /* Back points the way the language reads */
+.kwait { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; min-block-size: 48px; }

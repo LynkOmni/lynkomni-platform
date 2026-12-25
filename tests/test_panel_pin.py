@@ -21,15 +21,23 @@ DEVICES = {
     "trace-rider-phone": ("1357", "pin:{}"),
     "motion-drone-pilot": ("1357", "pin:{}"),
     "motion-crew-phone": ("1357", "pin:{}"),
+    "school-staff-phone": ("1357", "pin:{}"),
+    "property-care-phone": ("1357", "pin:{}"),
     "motion-bridge": ("1357", "pin:{}"),
     "guard-gate-post": ("1357", "pin:{}"),
+    "gate-desk": ("2580", "pin:{}"),
     "gate-lane-booth": ("1357", "pin:{}"),
     "gate-guard": ("1357", "pin:{}"),
     "guard-patrol-phone": ("1357", "pin:{}"),
     "health-clinic": ("2580", "pin:{}"),
     "health-pharmacy": ("3691", "pin:{}"),
+    "health-cover": ("2580", "pin:{}"),
+    "health-supply": ("2580", "pin:{}"),
     "health-ward": ("1357", "pin:{}"),
+    "health-community": ("1357", "pin:{}"),
     "health-laboratory": ("4719", "pin:{}"),
+    "booking-front-desk": ("1357", "pin:{}"),
+    "booking-ticket-checker": ("1357", "pin:{}"),
     "motion-map": ("2580", "pin:{}"),
     "motion-tracker-phone": ("1357", "pin:{}"),
     "sentry-control-room": ("2580", "pin:{}"),
@@ -76,7 +84,7 @@ class PanelNeverSkipsThePin(unittest.TestCase):
             b.close()
 
 
-LOCKS = {"stock-scanner": "lock_screen", "rider-phone": "lock_screen", "motion-driver-phone": "lock_screen", "trace-rider-phone": "lock_screen", "motion-drone-pilot": "lock_screen", "motion-crew-phone": "lock_screen", "motion-bridge": "lock_screen", "guard-gate-post": "lock_screen", "gate-lane-booth": "lock_screen", "gate-guard": "lock_screen", "guard-patrol-phone": "lock_screen", "health-clinic": "lock_screen", "health-pharmacy": "lock_screen", "health-ward": "lock_screen", "health-laboratory": "lock_screen", "motion-map": "lock_screen", "motion-tracker-phone": "lock_screen", "sentry-control-room": "lock_screen", "motion-dispatch-desk": "lock_screen", "motion-hangar": "lock_screen", "motion-flight-ops": "lock_screen", "motion-cockpit": "lock_screen", "motion-shore-office": "lock_screen", "kitchen-screen": "lock_screen", "bet-counter": "lock_screen", "counter-tablet": "locked"}
+LOCKS = {"stock-scanner": "lock_screen", "rider-phone": "lock_screen", "motion-driver-phone": "lock_screen", "trace-rider-phone": "lock_screen", "motion-drone-pilot": "lock_screen", "motion-crew-phone": "lock_screen", "school-staff-phone": "lock_screen", "property-care-phone": "lock_screen", "motion-bridge": "lock_screen", "guard-gate-post": "lock_screen", "gate-desk": "lock_screen", "gate-lane-booth": "lock_screen", "gate-guard": "lock_screen", "guard-patrol-phone": "lock_screen", "booking-front-desk": "lock_screen", "booking-ticket-checker": "lock_screen", "health-clinic": "lock_screen", "health-pharmacy": "lock_screen", "health-cover": "lock_screen", "health-supply": "lock_screen", "health-ward": "lock_screen", "health-community": "lock_screen", "health-laboratory": "lock_screen", "motion-map": "lock_screen", "motion-tracker-phone": "lock_screen", "sentry-control-room": "lock_screen", "motion-dispatch-desk": "lock_screen", "motion-hangar": "lock_screen", "motion-flight-ops": "lock_screen", "motion-cockpit": "lock_screen", "motion-shore-office": "lock_screen", "kitchen-screen": "lock_screen", "bet-counter": "lock_screen", "counter-tablet": "locked"}
 DOTS = ".pinpad .pdot, .lock .dots i"
 LANG = '#cLang, select[data-ctl="lang"]'
 KEYS_FIT = """() => { const k = document.querySelector('.pinpad .pkeys') || document.querySelector('.lock .soft');

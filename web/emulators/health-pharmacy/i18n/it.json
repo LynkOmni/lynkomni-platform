@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "8aba6b113a0c4d8d8f192ce2f74c04efb9dcaf3ad7eb4a0722a343c99a305b53",
+ "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
  "texts": {
   "ma_again": "Prescrivi di nuovo",
   "ma_answer": "La sua risposta",
@@ -46,7 +46,7 @@
   "rx_fridge_warm": "Il frigorifero è stato troppo caldo per {n} minuti.",
   "rx_given": "Consegnata",
   "rx_hand": "Consegna",
-  "rx_held": "Trattenute",
+  "rx_held": "Trattenuti",
   "rx_hold": "Metti da parte",
   "rx_how_many": "Quante",
   "rx_in_a_bag": "Ancora qui, in un sacchetto",
@@ -119,6 +119,16 @@
   "rx_wrong_pack": "È un'altra confezione. Non la usi.",
   "rx_yes_door": "Ha accettato la consegna",
   "rx_your_question": "La sua domanda",
-  "title": "Farmacia"
+  "title": "Farmacia",
+  "rx_from_supplier": "Il fornitore richiama questo lotto.",
+  "rx_n_sent": "Inviato: {n}",
+  "rx_s_ordered": "Inviati",
+  "rx_s_promised": "Promesso per il {day}",
+  "rx_s_refused": "Rifiutato",
+  "rx_s_short": "Arrivato in meno",
+  "rx_s_waits": "In attesa di Internet",
+  "rx_supplier": "Fornitore di esempio",
+  "rx_unpack": "Conta la consegna",
+  "rx_unpack_how": "Conti ogni lotto. Ciò che manca o è rotto viene detto al fornitore."
  }
 }

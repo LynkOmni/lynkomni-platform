@@ -1,0 +1,10 @@
+{
+ "version": 1,
+ "agreed": "SERVICES UPDATE 67.11 and 67.17 (owner, 18 November 2026); built in section 7, lane M3, 25 December 2026",
+ "rule": "A cardholder's own side of a LynkVCard card (core/card_side.py, services/card_side.py): what takes money from it regularly, stopping one shop, telling the issuer of a trip, the person's own spending rules and disputing a payment. Everything is online only. A rule that is made stricter applies at once; a looser one needs the step-up card. A trip and a dispute are never shown as confirmed before the issuer's answer, written by the cloud. LynkOmni never says a dispute will be won. No event names a shop, a country or an amount.",
+ "ways": ["online", "shop", "cash", "abroad"],
+ "trip": {"most_days": 90, "most_countries": 20, "ahead_days": 180},
+ "dispute": {"within_days": 120, "reasons": ["not_me", "not_received", "wrong_amount", "twice", "cancelled", "not_as_said"], "words_most": 500, "outcomes": ["refund", "no_refund"], "freeze_first": ["not_me"]},
+ "price_rise": "said when a subscription took more than the time before",
+ "shops_most": 200
+}

@@ -150,7 +150,7 @@ class Market:
         picked = None
         if way == "delivery":
             goods = sum(M.half_up(x["price"] * q, 1000) for x, q in lines)
-            d = M.delivery_choices(s.shops.get(m) or {}, goods, metres, area, offers, regions_share())
+            d = M.delivery_choices(s.shops.get(m) or {}, goods, metres, area, s.p.deliverers.offers(offers, now), regions_share())   # who is checked is said by the checks alone (services/deliverers.py), never by the caller
             picked = next((c for c in d["choices"] if c["id"] == choice), None) if choice else (d["choices"] or [None])[0]
             if not picked: return {"why": "no_delivery", "closed": d["closed"]}
         t_ = M.totals([{"price": x["price"], "qty_milli": q} for x, q in lines], way, picked)
@@ -268,6 +268,7 @@ class Market:
         t, o = _now(now), s._shops_order(m, oid); s._at = t
         if to in ("refused", "failed") and reason not in O["refuse_reasons" if to == "refused" else "fail_reasons"]: raise ValueError("choose a reason")
         if to == "on_the_way" and o["way"] != "delivery": raise ValueError("not_now")
+        if to == "on_the_way" and (o["choice"] or {}).get("by") == "matched" and not s.p.deliverers.may_deliver(o["choice"]["id"], t): raise ValueError("deliverer_not_checked")   # a check may have ended since the order
         s._move(o, to, "shop", reason, t)
         return o["step"]
 
@@ -449,19 +450,26 @@ class Market:
         return s._give(o, min(M.line_value(line) - o["given"].get(r["listing"], 0), o["total"] - o["back"]), "return", t, {r["listing"]})      # the item's price, less what already went back for it; the delivery was done
 
     # ---- reviews, only from people who received the item
-    def review(s, buyer, oid, listing, stars, text="", now=None):
+    def review(s, buyer, oid, listing, stars, text="", now=None, show_name=False):
+        """One review for each item received. Nobody sees who wrote it unless the writer chooses to show the name others know them by."""
         t, o = _now(now), s._own(buyer, oid); text = str(text).strip()
         if buyer == o["merchant"] or not any(l["listing"] == listing for l in o["lines"]) or not M.may_review(o["step"], o["received_at"], t): raise ValueError("not_now")
         no = M.review_problem(stars, text)
         if no: raise ValueError(no)
         if any(r["order"] == oid and r["listing"] == listing for r in s.reviews.values()): raise ValueError("one review for each order")
         i = uuid7(); rid = s.p.ids.assign("REV", i)
-        s.reviews[rid] = {"order": oid, "listing": listing, "merchant": o["merchant"], "stars": stars, "text": text, "at": t, "answer": None, "removed": None}
+        s.reviews[rid] = {"order": oid, "listing": listing, "merchant": o["merchant"], "stars": stars, "text": text, "at": t, "answer": None, "removed": None, "named": bool(show_name)}
         s._count(listing, stars, 1); s._signal(o["merchant"], "MarketReviewPublished", {"review_id": rid, "listing": listing, "stars": stars}, t)
         return rid
 
     def _count(s, listing, stars, n):
         x = s.listings[listing]; x["stars_sum"], x["reviews"] = x.get("stars_sum", 0) + n * stars, x.get("reviews", 0) + n
+
+    def name_review(s, buyer, rid, show, now=None):
+        """The writer shows or hides their name on it, at any time."""
+        r = s.reviews.get(rid)
+        if not r or r["removed"] or s.orders[r["order"]]["buyer"] != buyer: raise ValueError("not_now")
+        r["named"] = bool(show)
 
     def answer_review(s, m, rid, text, now=None):
         r = s.reviews.get(rid); text = str(text).strip()
@@ -503,9 +511,13 @@ class Market:
         if reason not in M.REVIEWS["pictures"]["report_reasons"]: raise ValueError("unknown reason")
         x = s.p.images.report(pid, reason); s._signal(r["merchant"], "MarketReviewPictureReported", {"review_id": rid, "picture_id": pid, "reason": reason}, _now(now)); return x
 
+    def _by(s, r):
+        who = s.p.account.shown_as(s.orders[r["order"]]["buyer"]) if r.get("named") else None; return {"by": who} if who else {}
+
     def reviews_of(s, listing):
-        """What everyone sees, newest first: never who wrote it or which order it was."""
-        return [{"id": k, "stars": r["stars"], "text": r["text"], "at": r["at"], "answer": r["answer"], "pictures": s._shown_pics(k)} for k, r in sorted(s.reviews.items(), key=lambda x: -x[1]["at"]) if r["listing"] == listing and not r["removed"]]
+        """What everyone sees, newest first: never which order it was, and who wrote it only when the writer chose to show their name
+        (read from their account each time, so a changed name, or a closed account, shows here too)."""
+        return [{"id": k,  "stars": r["stars"], "text": r["text"], "at": r["at"], "answer": r["answer"], "pictures": s._shown_pics(k), **s._by(r)} for k, r in sorted(s.reviews.items(), key=lambda x: -x[1]["at"]) if r["listing"] == listing and not r["removed"]]
 
     # ---- reading
     def _own(s, buyer, oid):

@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "es",
+ "native": "Español",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "Hoy se marcó una ausencia: {name}.",
+  "fam_absent_how": "Llame al colegio si no es correcto.",
+  "fam_agree": "Lo que ha aceptado",
+  "fam_best": "Mejor asignatura: {subject}",
+  "fam_down": "{subject} bajó un {share}",
+  "fam_eve": "El día antes del examen",
+  "fam_fetch": "Quién puede recoger a {name}",
+  "fam_grow": "Donde más puede mejorar: {subject}",
+  "fam_no_card": "Aún no hay boletín para ver.",
+  "fam_no_exams": "No hay exámenes previstos.",
+  "fam_no_place": "El colegio nunca muestra dónde está un niño.",
+  "fam_nothing": "Aquí no hay nada que ver.",
+  "fam_pay_wait": "Esperando al proveedor de pagos. Cuenta cuando lo confirme.",
+  "fam_plan": "Plan de estudio",
+  "fam_plan_note": "Una propuesta según los días de examen y las notas hasta ahora. Mueva los días como quiera.",
+  "fam_rest": "Días sin estudio",
+  "fam_sample": "Familia de muestra. Nada aquí es real.",
+  "fam_stop": "Retirar",
+  "fam_title": "Mis hijos en el colegio",
+  "fam_up": "{subject} subió un {share}",
+  "fam_yes": "Acepto"
+ }
+}

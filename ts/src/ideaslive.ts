@@ -241,6 +241,11 @@ export class LiveIdeas {
     const m = this.mine(person), rec = this.recs.get(person);
     return { suggestions: m.ideas.map((i) => ({ id: i.id, kind: i.kind, service: i.service, title: i.title, text: i.text, status: i.status })), ratings: m.ratings.map((r) => ({ service: r.service, stars: r.stars, at: r.at })), ...(rec ? { recommend: { ...rec } } : {}) };
   }
+  /** Why people leave, as totals only: never who, never their words; the closing never waits for it. */
+  private left = new Map<string, number>();
+  leaving(about: string, reason: string): IdResult { if (!(IDR.leaving.about as readonly string[]).includes(about) || !(IDR.leaving.reasons as readonly string[]).includes(reason)) return idNo("not_found"); const k = `${about}:${reason}`; this.left.set(k, (this.left.get(k) ?? 0) + 1); return idOk(undefined); }
+  /** What staff see: each reason with its total, hidden under the smallest group. */
+  leavingTotals(staff: string, at: number): IdResult<Record<string, number>> { const allowed = this.staff.has(staff); this.views.push({ by: staff, what: "leaving", at, allowed }); return allowed ? idOk(Object.fromEntries([...this.left].filter(([, n]) => n >= IDR.staff.min_group))) : idNo("staff_only"); }
   leave(person: string): void { this.ratings = this.ratings.filter((r) => r.person !== person); this.recs.delete(person); this.ideas = this.ideas.filter((i) => i.author !== person); this.ideas.forEach((i) => { i.votes.delete(person); i.followers.delete(person); }); }
   /** Keeping: closed ideas leave two years after closing; ratings older than two years stay only in the totals already worked out. */
   keep(now: number): void {

@@ -9,6 +9,7 @@ import { scMissing } from "./supportcare.js";
 import { sfOpen, sfStep } from "./supportfind.js";
 import { sortedOptions } from "./menuorder.js";
 import type { SudLook, SudState } from "./supportdesk.js";
+import { supMarkHtml, supUrgentHtml } from "./supportmark.js";
 import { noticeHtml } from "./errorbox.js";
 import type { Notice } from "./errorbox.js";
 
@@ -33,7 +34,7 @@ export function ticketBoardHtml(H: LiveSupport, L: SudLook, st: SudState): strin
   const { t, esc } = L, B = st.board2, all = { value: "", label: t("sup_all") }, own = tbRows(H, st.me, TB_ALL), rows = tbRows(H, st.me, B.f), some = (g: (c: SuCase) => string): string[] => [...new Set(own.map(g))].filter(Boolean);
   const names = (kind: "region" | "language", list: string[]): { value: string; label: string }[] => { const d = new Intl.DisplayNames([L.lang], { type: kind, fallback: "code" }); return sortedOptions(list.map((x) => { let label = x; try { label = d.of(x) ?? x; } catch { /* a code the browser does not know stays a code */ } return { value: x, label }; }), L.lang).rest; };
   const row = (c: SuCase): string => { const k = H.clocks(c.id, st.now), n = k ? (c.answered === null ? k.reply : k.resolve) : null;
-    return `<li><button type="button" class="sud-item" data-act="sud:open:${esc(c.id)}"><span class="tb-top"><strong>${esc(c.text)}</strong>${n ? `<span class="sud-chip sud-${n.state}">${esc(t(`sud_c_${n.state}`))}</span>` : ""}${c.fast ? `<span class="sud-chip sud-missed">${esc(t("sud_urgent"))}</span>` : ""}</span>
+    return `<li><button type="button" class="sud-item" data-act="sud:open:${esc(c.id)}"><span class="tb-top"><strong>${esc(c.text)}</strong>${n ? supMarkHtml(t, esc, n.state, !sfOpen(c)) : ""}${c.fast && sfOpen(c) ? supUrgentHtml(t) : ""}</span>
       <span class="sud-meta"><span data-names="off">${esc(c.ref)}</span><span>${esc(t(`sud_t_${c.topic}`))}</span><span>${esc(t(tbStep(c)))}</span>${c.helper ? `<span>${esc(L.name(c.helper))}</span>` : ""}</span></button></li>`; };
   return `<section class="sud-block tb-board"><h2>${esc(t("sud_board"))} <span class="sud-n">${rows.length}</span></h2>
     <div class="sul-form tb-filters">${tbSel(L, "tbTopic", "sud:f:topic", "sud_area", B.f.topic, [all, ...tbTopics(L, some((c) => c.topic))])}${tbSel(L, "tbStep", "sud:f:step", "sud_step", B.f.step, [all, ...some(tbStep).map((x) => ({ value: x, label: t(x) }))])}${tbSel(L, "tbCountry", "sud:f:country", "sud_country", B.f.country, [all, ...names("region", some((c) => c.country))])}${tbSel(L, "tbLang", "sud:f:lang", "sud_lang", B.f.lang, [all, ...names("language", some((c) => c.lang))])}</div>

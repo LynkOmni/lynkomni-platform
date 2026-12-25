@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
+ "source_sha256": "85b961726058f7114f3215baa7da0cb309fdbcd6daecaf078ec6fbe1d14aef04",
  "texts": {
   "mtp_agree": "Ik ga akkoord",
   "mtp_agree_1": "Alleen tijdens uw dienst.",
@@ -46,6 +46,23 @@
   "mtp_still": "Staat stil",
   "mtp_stop": "Stoppen met delen",
   "mtp_why_shift": "U bent niet in dienst. Er wordt niets bewaard.",
-  "title": "LynkMotion-trackertelefoon"
+  "title": "LynkMotion-trackertelefoon",
+  "mtp_dev_off": "Locatie staat uit op deze telefoon. De eigenaar of een manager kan die aanzetten.",
+  "mtp_open_only": "Uw telefoon deelt uw positie alleen zolang deze pagina open is. Wilt u die de hele dienst delen, sta locatie dan altijd toe in de instellingen van de telefoon.",
+  "mtp_refused": "Uw telefoon staat locatie niet toe voor deze pagina. Sta die toe in de instellingen van de telefoon.",
+  "mtp_te_ask": "{shop} vraagt u om met {name} hierheen te gaan: {place}.",
+  "mtp_te_back": "Ik ben terug",
+  "mtp_te_by": "Meld vóór {time} dat het goed gaat",
+  "mtp_te_done": "U bent terug. De verantwoordelijken kunnen het zien.",
+  "mtp_te_due": "Het is tijd om te melden dat het goed gaat.",
+  "mtp_te_eg": "Stembureau 12",
+  "mtp_te_fine": "Het gaat goed met mij",
+  "mtp_te_late": "Sinds {time} heeft niemand iets van u gehoord. De verantwoordelijken zijn ingelicht.",
+  "mtp_te_longer": "Hier nog bezig: een uur langer",
+  "mtp_te_out": "U bent op pad: {place}",
+  "mtp_te_rule": "U meldt op vaste tijden dat het goed gaat. Alleen de tijd wordt bewaard, nooit waar u bent.",
+  "mtp_te_said": "U meldde om {time} dat het goed gaat.",
+  "mtp_te_wait": "Geen internet: uw melding gaat weg zodra er verbinding is, met de tijd waarop u drukte.",
+  "mtp_te_yes": "Ja, ik ga"
  }
 }

@@ -15,6 +15,7 @@ import type { TbState } from "./ticketboard.js";
 import { coverHtml, coveredText, mayPractise, newStcState, practiceHtml, restHtml, supportTeamAct, ticketNeedsHtml } from "./supportteam.js";
 import type { StcState } from "./supportteam.js";
 import { noticeHtml } from "./errorbox.js";
+import { supDangerHtml, supMarkHtml } from "./supportmark.js";
 import type { Notice } from "./errorbox.js";
 
 export interface SudLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; chat: ChatLook; reg: ChatRegister;
@@ -31,7 +32,6 @@ const sudOpen = (c: SuCase): boolean => c.step === "waiting" || c.step === "assi
 /** The desk of the person signed in: a restricted desk's requests never reach anyone else's list. */
 const sudDesk = (H: LiveSupport, me: string): SuDeskId | undefined => H.helpers.find((h) => h.id === me)?.desk;
 export const sudMine = (H: LiveSupport, me: string): SuCase[] => H.cases.filter((c) => c.helper === me && sudOpen(c)).sort((a, b) => (a.promise ?? 0) - (b.promise ?? 0));
-const sudRow = (state: SuClock["state"]): string => `sud_c_${state}`;
 
 /** The words of a suggested answer: no sentence twice, and nothing when the person was already told exactly this. */
 export function sudDraft(sentences: string[], said: string[]): string {
@@ -40,15 +40,15 @@ export function sudDraft(sentences: string[], said: string[]): string {
 }
 
 /** A clock in words: how it stands, how many of its minutes are used and when it ends. The bar is only beside the words. */
-function sudClock(L: SudLook, key: string, k: SuClock): string {
+function sudClock(L: SudLook, key: string, k: SuClock, over: boolean): string {
   const pct = Math.min(100, Math.floor((k.elapsed * 100) / k.target));
-  return `<div class="sud-clock"><p class="sud-ch"><strong>${L.esc(L.t(key))}</strong> <span class="sud-chip sud-${k.state}">${L.esc(L.t(sudRow(k.state)))}</span></p>
+  return `<div class="sud-clock"><p class="sud-ch"><strong>${L.esc(L.t(key))}</strong> ${supMarkHtml(L.t, L.esc, k.state, over)}</p>
     <div class="sud-track" aria-hidden="true"><i class="sud-fill sud-${k.state}" style="inline-size:${pct}%"></i></div><p>${L.esc(L.t("sud_used", { used: k.elapsed, target: k.target }))}${k.due !== null ? ` · ${L.esc(L.t("sud_due", { time: L.when(k.due) }))}` : ""}</p></div>`;
 }
 function sudItem(H: LiveSupport, L: SudLook, st: SudState, c: SuCase): string {
   const k = H.clocks(c.id, st.now)!, now = k.reply.state === "met" || k.reply.state === "missed" && c.answered !== null ? k.resolve : k.reply, on = st.open === c.id;
   return `<li><button type="button" class="sud-item${on ? " on" : ""}" data-act="sud:open:${L.esc(c.id)}" aria-current="${on ? "true" : "false"}"><strong>${L.esc(L.name(c.account))}</strong><span>${L.esc(c.text)}</span>
-    <span class="sud-meta"><span class="sud-chip sud-${now.state}">${L.esc(L.t(sudRow(now.state)))}</span><span>${L.esc(now.due !== null ? L.t("sud_due", { time: L.when(now.due) }) : L.t(`sud_t_${c.topic}`))}</span></span></button></li>`;
+    <span class="sud-meta">${supMarkHtml(L.t, L.esc, now.state, !sudOpen(c))}<span>${L.esc(now.due !== null ? L.t("sud_due", { time: L.when(now.due) }) : L.t(`sud_t_${c.topic}`))}</span></span></button></li>`;
 }
 function sudList(H: LiveSupport, L: SudLook, st: SudState): string {
   const desk = sudDesk(H, st.me), mine = sudMine(H, st.me), line = desk ? H.line(desk) : [];
@@ -76,8 +76,8 @@ function sudCase(H: LiveSupport, A: SupportAutomations, L: SudLook, st: SudState
   const talk = inIt ? threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: L.name(c.account), side: c.side, msgs, online: st.online, teamView: true, draft: st.draft, draftHint: L.t("sud_hint_answer"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch" })
     : `<ul class="sud-log">${msgs.filter((m) => !m.line).map((m) => `<li><span>${L.esc(L.when(m.at))}</span><span>${L.esc(m.text)}</span></li>`).join("")}</ul>`;
   const acts = mine ? `<div class="sud-acts">${sudBtn(L, "sud:wait", "sud_wait", "ghost")}${sudBtn(L, "sud:solve", "sud_solve", "", c.answered === null ? L.t("sud_answer_first") : "")}${coverHtml(L, c)}</div>` : "";
-  return `<div class="sud-main"><h2>${L.esc(L.name(c.account))} · ${L.esc(L.t(`sud_t_${c.topic}`))}</h2>${ticketFactsHtml(L, c)}${c.after ? `<p>${L.esc(L.t("sud_linked", { id: H.find(c.after)?.ref ?? "" }))}</p>` : ""}
-    <div class="sud-clocks">${sudClock(L, "sud_first", k.reply)}${sudClock(L, "sud_resolve", k.resolve)}</div>${ticketNeedsHtml(H, L, c)}${tried}
+  return `<div class="sud-main"><h2>${L.esc(L.name(c.account))} · ${L.esc(L.t(`sud_t_${c.topic}`))}</h2>${supDangerHtml(L.t, c)}${ticketFactsHtml(L, c)}${c.after ? `<p>${L.esc(L.t("sud_linked", { id: H.find(c.after)?.ref ?? "" }))}</p>` : ""}
+    <div class="sud-clocks">${sudClock(L, "sud_first", k.reply, c.answered !== null || !sudOpen(c))}${sudClock(L, "sud_resolve", k.resolve, !sudOpen(c))}</div>${ticketNeedsHtml(H, L, c)}${tried}
     <article class="sud-block sud-talk">${talk}${acts}</article>
     ${mine ? ticketToolsHtml(H, L, st, c) + supportPassHtml(H, L, st, c) : ""}
     <article class="sud-block"><h3>${L.esc(L.t("sud_add_note"))}</h3><p class="sud-only">${L.esc(L.t("sud_note_only"))}</p>${notes.map((m) => `<p class="sud-noted"><strong>${L.esc(L.name(m.who))}</strong> ${L.esc(m.text)}</p>`).join("")}
