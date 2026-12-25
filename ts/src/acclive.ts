@@ -331,7 +331,7 @@ export class LiveBooks {
     return r;
   }
   /** A customer's credit balance (paid on account, not yet used). */
-  creditOf = (customer: string): number => (this.partyMoves("2510", -1).get(customer) ?? []).reduce((s, x) => s + x.amount, 0);
+  creditOf = (customer: string): number => (this.partyMoves("2510", -1, customer).get(customer) ?? []).reduce((s, x) => s + x.amount, 0);
   /** Uses a customer's credit balance against what they owe (oldest first), as far as both go. */
   applyCredit(customer: string, o: { date: string; by: string }): Result {
     const n = Math.min(this.creditOf(customer), this.owedBy(customer));
@@ -1238,33 +1238,34 @@ export class LiveBooks {
   }
 
   // ---- customers and suppliers: the lists behind the control accounts -----------------------------------------------------
-  private partyMoves(account: string, sign: 1 | -1): Map<string, { date: string; due: string; amount: number }[]> {
+  /** `only` reads one customer or supplier, so a large business does not wait for the lists of all the others. */
+  private partyMoves(account: string, sign: 1 | -1, only?: string): Map<string, { date: string; due: string; amount: number }[]> {
     const m = new Map<string, { date: string; due: string; amount: number }[]>();
     for (const e of this.entries) e.lines.forEach(([a, d, c], i) => {
       const who = e.lp?.[i] || e.party;
-      if (a !== account || !who) return;
+      if (a !== account || !who || (only !== undefined && who !== only)) return;
       const list = m.get(who) ?? []; list.push({ date: e.date, due: e.due, amount: sign * (d - c) }); m.set(who, list);
     });
     return m;
   }
-  owedBy = (customer: string): number => (this.partyMoves("1100", 1).get(customer) ?? []).reduce((s, x) => s + x.amount, 0);
-  owedTo = (supplier: string): number => (this.partyMoves("2000", -1).get(supplier) ?? []).reduce((s, x) => s + x.amount, 0);
+  owedBy = (customer: string): number => (this.partyMoves("1100", 1, customer).get(customer) ?? []).reduce((s, x) => s + x.amount, 0);
+  owedTo = (supplier: string): number => (this.partyMoves("2000", -1, supplier).get(supplier) ?? []).reduce((s, x) => s + x.amount, 0);
   private base = (a: string): string => this.own.find((o) => o.code === a)?.parent ?? a;
   /** Every invoice or bill on a customer or supplier account as at a day, with what is still open on it: receipts, payments and
    *  credit notes settle the items they were allocated to; anything left unallocated settles the oldest (and is counted). */
-  openItems(side: "customers" | "suppliers", asOf = "9999-12-31"): { items: OpenItem[]; unallocated: Record<string, number>; onAccount: Record<string, number> } {
+  openItems(side: "customers" | "suppliers", asOf = "9999-12-31", only?: string): { items: OpenItem[]; unallocated: Record<string, number>; onAccount: Record<string, number> } {
     const acct = side === "customers" ? "1100" : "2000", sign = side === "customers" ? 1 : -1;
     const items = new Map<string, OpenItem>(), credits: { party: string; amount: number; alloc: Alloc[]; date: string }[] = [];
     for (const e of this.entries) {
       if (e.date > asOf) continue;
       let credit = 0; const who = (i: number) => e.lp?.[i] || e.party;
       e.lines.forEach(([a, d, c], i) => {
-        if (this.base(a) !== acct || !who(i)) return;
+        if (!who(i) || (only !== undefined && who(i) !== only) || this.base(a) !== acct) return;
         const v = sign * (d - c);
         if (v > 0) { const inv = e.inv?.[i]; items.set(`${e.id}#${i}`, { item: `${e.id}#${i}`, party: who(i), no: inv?.no || e.ref || String(e.no), date: inv?.date || e.date, due: inv?.due || e.due || e.date, amount: v, open: v, late: 0, bucket: 0, disputed: 0 }); }
         else if (v < 0) credit += -v;
       });
-      if (credit) credits.push({ party: e.lp?.find(Boolean) || e.party, amount: credit, alloc: e.alloc ?? [], date: e.date });
+      if (credit && (only === undefined || (e.lp?.find(Boolean) || e.party) === only)) credits.push({ party: e.lp?.find(Boolean) || e.party, amount: credit, alloc: e.alloc ?? [], date: e.date });
     }
     const unallocated: Record<string, number> = {}, onAccount: Record<string, number> = {};
     for (const c of credits) {
@@ -1287,11 +1288,11 @@ export class LiveBooks {
   /** An open item found by its invoice or bill number (or its key) for one customer or supplier. */
   findItem(acct: string, party: string, no: string): OpenItem | null {
     const n = no.trim().toLowerCase();
-    return this.openItems(acct === "1100" ? "customers" : "suppliers").items.find((it) => it.party === party && (it.item === no || it.no.toLowerCase() === n)) ?? null;
+    return this.openItems(acct === "1100" ? "customers" : "suppliers", undefined, party).items.find((it) => it.party === party && (it.item === no || it.no.toLowerCase() === n)) ?? null;
   }
   /** How an amount settles one customer's or supplier's open items: the named invoices first, then the oldest due. */
   private allocate(acct: string, party: string, amount: number, named: readonly string[], asOf: string): Alloc[] {
-    const items = this.openItems(acct === "1100" ? "customers" : "suppliers", asOf).items.filter((it) => it.party === party);
+    const items = this.openItems(acct === "1100" ? "customers" : "suppliers", asOf, party).items.filter((it) => it.party === party);
     const order = [...named.map((n) => items.find((it) => it.item === n || it.no.toLowerCase() === n.trim().toLowerCase())).filter((x): x is OpenItem => !!x), ...items];
     const out: Alloc[] = [], seen = new Set<string>(); let left = amount;
     for (const it of order) { if (seen.has(it.item) || left <= 0) continue; seen.add(it.item); const n = Math.min(it.open, left); if (n > 0) { out.push({ item: it.item, amount: n }); left -= n; } }

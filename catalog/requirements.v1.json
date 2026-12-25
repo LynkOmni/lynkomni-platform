@@ -11476,6 +11476,326 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "OPS-01",
+   "title": "One sale, four services, one figure",
+   "does": "Three deals, two won and billed, one part paid, read in LynkCRM, LynkInv, LynkAcc and LynkStat",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Billed, earned, owed, cash and pipeline are the same in all four and every board figure agrees with its report; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ops.test.ts; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-02",
+   "title": "Six thousand invoices agree to the cent",
+   "does": "300 customers, 6,000 invoices, a third paid in cash",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "What is owed is the same in LynkInv, in the books and in the customer's status, and the books balance; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ops.test.ts; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-03",
+   "title": "Costs that come late",
+   "does": "A taxi and a late rent after November closed and its pack was issued",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "The issued pack never changes; running it again names exactly what moved; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ops.test.ts; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-04",
+   "title": "A figure changed behind the report",
+   "does": "A report that shows 7.00 more than the records",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "The difference is named with both figures; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ops.test.ts; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-05",
+   "title": "Four hundred returns in an own app",
+   "does": "A returns desk with wear, sums and an approval",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Only another person approves; the total is right to the cent and paid records are closed; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ops.test.ts; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-06",
+   "title": "The hidden margin",
+   "does": "Staff look for a cost through lists, history, search, totals and a new sum",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "No figure of it is found anywhere, and a sum that gives it away is refused; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ops.test.ts; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-07",
+   "title": "A new rule over five thousand records",
+   "does": "A lower limit on a live app",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "The 37 records that do not fit are named and work goes on meanwhile; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ops.test.ts; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-08",
+   "title": "One app for three companies",
+   "does": "A plan carried from one company of the group to three others",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Tables and rules only: no record, name or person crosses; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ops.test.ts; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-09",
+   "title": "Two people offline on one record",
+   "does": "Different fields and the same field changed at once",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Nothing is lost, both values are kept and a third person chooses; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ops.test.ts; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-10",
+   "title": "An automation over two hundred records",
+   "does": "Big returns go to the check by themselves",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Exactly the 100 big ones move, as the person, and no automation gives the yes; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ops.test.ts; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-11",
+   "title": "A disputed invoice",
+   "does": "A dispute on one of two late invoices",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Its reminders stop, the other's go on, and it stands once in LynkInv and LynkAcc; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ops.test.ts; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-12",
+   "title": "A space for each team",
+   "does": "The four services and an own app in one space, for four roles",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Each person sees only what their role opens, also after the role changes; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ops.test.ts; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-13",
+   "title": "A year of changing plans",
+   "does": "The four alone, the bundle, a higher LynkCRM, a higher bundle, then LynkSuite",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Every month's bill is right to the cent and nothing is paid twice; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ops.py; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-14",
+   "title": "Two hundred companies move to the bundle",
+   "does": "160 stay on the four plans, 40 move",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Each is counted and billed once; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ops.py; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-15",
+   "title": "An outside app across five services",
+   "does": "It bills, writes a job, repeats itself and loses one permission",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "One record for a repeat, the figures agree, and only the permission taken back is closed; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ops.py; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-16",
+   "title": "An AI agent asks for twelve records",
+   "does": "The person says yes to four",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Nothing is made before the yes, and only the four are made; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ops.py; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-17",
+   "title": "Three phones offline for three weeks",
+   "does": "780 steps sent three times over a bad line",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Everything is taken in once and in its order; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ops.py; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-18",
+   "title": "The cloud stops after every step",
+   "does": "150 steps with a restart before each",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Every record, change and event is there; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ops.py; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-19",
+   "title": "Another business looks for the records",
+   "does": "Every door is tried with the right ids",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Nothing is found and nothing changes; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ops.py; project doc claude/lynkomni-lynkops-tasks.md"
+  },
+  {
+   "id": "OPS-20",
+   "title": "A manager becomes staff at noon",
+   "does": "The role changes while work is open",
+   "products": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Every right changes at once, on every door, and past work keeps its name; the four services joined, each also working alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ops.py; project doc claude/lynkomni-lynkops-tasks.md"
   }
  ]
 }
