@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "4616c6db243ed559777c1c1cb3701497115f5c859aca6963623bca9e166c3f24",
+ "source_sha256": "24222593225ff020314f873d9414fa315109952c13b01d4bff3f985cf255836c",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "4616c6db243ed559777c1c1cb3701497115f5c859aca6963623bca9e166c3f24",
+ "source_sha256": "24222593225ff020314f873d9414fa315109952c13b01d4bff3f985cf255836c",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
