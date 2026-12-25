@@ -1343,6 +1343,10 @@
    "side": "internal"
   },
   {
+   "address": "/health/check-in",
+   "side": "internal"
+  },
+  {
    "address": "/external/business/orders",
    "side": "external"
   },
@@ -2766,6 +2770,10 @@
   },
   {
    "path": "/health/homes/team",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/check-in",
    "kind": "workspace_only"
   },
   {

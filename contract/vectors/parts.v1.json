@@ -8269,7 +8269,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -8353,7 +8354,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -8437,7 +8439,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -8495,7 +8498,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -8553,7 +8557,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -8673,7 +8678,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -8774,7 +8780,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -8894,7 +8901,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -8978,7 +8986,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -9313,7 +9322,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -9382,7 +9392,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -9440,7 +9451,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -9624,7 +9636,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -9693,7 +9706,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -9751,7 +9765,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -9835,7 +9850,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -9893,7 +9909,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -10140,7 +10157,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -10198,7 +10216,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -12089,7 +12108,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -12251,7 +12271,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -12519,7 +12540,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -12577,7 +12599,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -13275,7 +13298,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -13613,7 +13637,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -13948,7 +13973,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -14702,7 +14728,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -14864,7 +14891,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -14974,7 +15002,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -15084,7 +15113,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -15194,7 +15224,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -15304,7 +15335,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -15414,7 +15446,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -15524,7 +15557,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -15634,7 +15668,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -16340,7 +16375,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -16398,7 +16434,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -16560,7 +16597,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -16618,7 +16656,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -16840,7 +16879,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -16950,7 +16990,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -17075,7 +17116,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -17133,7 +17175,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -17191,7 +17234,8 @@
     "/health/medicines",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -17309,7 +17353,8 @@
     "/health/tests",
     "/health/open",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -17519,7 +17564,8 @@
     "/health/tests",
     "/health/medicines",
     "/health/ward",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -17577,7 +17623,8 @@
     "/health/tests",
     "/health/medicines",
     "/health/open",
-    "/health/homes"
+    "/health/homes",
+    "/health/check-in"
    ]
   },
   {
@@ -17695,7 +17742,8 @@
     "/health/tests",
     "/health/medicines",
     "/health/open",
-    "/health/ward"
+    "/health/ward",
+    "/health/check-in"
    ]
   },
   {
@@ -17776,6 +17824,65 @@
     "/health/homes/home",
     "/health/homes/person",
     "/health/homes/box"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/check-in",
+   "trail": [
+    "/",
+    "/health/check-in"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open",
+    "/health/ward",
+    "/health/homes"
    ]
   },
   {

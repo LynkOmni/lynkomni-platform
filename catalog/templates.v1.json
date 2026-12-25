@@ -510,6 +510,7 @@
   "health-pharmacy": "device",
   "health-ward": "device",
   "health-community": "device",
+  "health-checkin": "device",
   "health-laboratory": "device",
   "health-my": "page",
   "shop-page": "page"

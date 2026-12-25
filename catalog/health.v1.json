@@ -71,7 +71,8 @@
   ],
   "privacy": [
    "looks"
-  ]
+  ],
+  "kiosk": []
  },
  "can": {
   "register": [
@@ -79,7 +80,8 @@
    "nurse",
    "doctor",
    "clinical_lead",
-   "community"
+   "community",
+   "kiosk"
   ],
   "join": [
    "clinical_lead",
@@ -97,7 +99,8 @@
    "nurse",
    "doctor",
    "clinical_lead",
-   "community"
+   "community",
+   "kiosk"
   ],
   "settle": [
    "doctor",
@@ -199,6 +202,12 @@
   ],
   "assign": [
    "nurse",
+   "clinical_lead"
+  ],
+  "arrivals": [
+   "reception",
+   "nurse",
+   "doctor",
    "clinical_lead"
   ]
  },
@@ -1067,5 +1076,20 @@
   "every_sign_is_asked": true,
   "danger_needs_an_answer": true,
   "position_is_never_kept": true
+ },
+ "check_in": {
+  "note": "Check-in by the person who arrives (section 121.12). The clinic's rooms, minutes and codes are its own and handed in.",
+  "needs": [
+   "wheelchair",
+   "sign_language",
+   "reading",
+   "quiet"
+  ],
+  "code_tries": 5,
+  "clear_after_seconds": 60,
+  "ask_seconds": 15,
+  "never_says_who_is_known": true,
+  "never_shows_a_name": true,
+  "never_gives_a_colour": true
  }
 }

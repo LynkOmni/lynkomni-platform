@@ -599,6 +599,7 @@
   "/health/homes/person",
   "/health/homes/box",
   "/health/homes/team",
+  "/health/check-in",
   "/external/business/orders"
  ],
  "redirects": {
@@ -946,6 +947,7 @@
    "/health/homes/person",
    "/health/homes/box",
    "/health/homes/team",
+   "/health/check-in",
    "/protection/alerts",
    "/protection/incidents",
    "/protection/incidents/{LOSNT}",

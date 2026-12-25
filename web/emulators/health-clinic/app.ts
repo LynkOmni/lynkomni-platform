@@ -23,6 +23,8 @@ import { LiveMed } from "../../../ts/src/medcare.js";
 import type { MedColour, MedList, MedOp, MedOrder, MedRole, MedRx } from "../../../ts/src/medcare.js";
 import { medEvent } from "../../../ts/src/medreach.js";
 import { LivePharmacy } from "../../../ts/src/medpharm.js";
+import { LiveCheckIn } from "../../../ts/src/medcheckin.js";
+import type { MedNeed } from "../../../ts/src/medcheckin.js";
 import { medAskAct, medAskHtml } from "../../../ts/src/medask.js";
 
 import { medKeepOrder, medValueRead, medValueText } from "../../../ts/src/medlab.js";
@@ -54,15 +56,16 @@ const CLINIC_DAY = 1440, now = (): number => Math.floor(Date.now() / 60_000);
 const ITEMS = ["Amoxicillin", "Ibuprofen", "Paracetamol", "Warfarin"], TESTS = MED_SAMPLE_TESTS.map((x) => x.id);
 /** The list and limits a licensed partner and the laboratory lead hand in; here a sample of them. */
 const LIST = (): MedList => ({ day: now() - 3 * CLINIC_DAY, of: { Amoxicillin: ["penicillin"], Ibuprofen: ["anti-inflammatory"], Paracetamol: ["paracetamol"], Warfarin: ["thinner"] }, clash: [["thinner", "anti-inflammatory"]] });
-let M: LiveMed, P: LivePharmacy, NAMES: Record<string, string> = {}, sent = 0, TRACK: Record<string, string> = {};
+let M: LiveMed, P: LivePharmacy, KIOSK: LiveCheckIn, NAMES: Record<string, string> = {}, sent = 0, TRACK: Record<string, string> = {};
 function seed(): void {
   let at = now() - 60; const c = () => at;
-  M = new LiveMed("tab", TEAM.map((x) => ({ id: x.id, role: x.role })), () => (at ? c() : now()), { list: LIST(), limits: MED_SAMPLE_LIMITS }); P = new LivePharmacy(M); NAMES = {}; TRACK = {}; sent = 0;
+  M = new LiveMed("tab", [...TEAM.map((x) => ({ id: x.id, role: x.role })), { id: "kiosk", role: "kiosk" as const }], () => (at ? c() : now()), { list: LIST(), limits: MED_SAMPLE_LIMITS }); P = new LivePharmacy(M); NAMES = {}; TRACK = {}; sent = 0;
   const add = (name: string, colour: MedColour | null, pulse: number): string => { const r = M.register("rosa", { ref: `vault-${name}` }); if (!r.ok) return ""; NAMES[r.p] = name; M.arrive("rosa", r.p); if (colour) M.signs("nia", r.p, { pulse }, colour); at += 6; return r.p; };
   for (const [item, batch, qty, days] of [["Amoxicillin", "A-114", 300, 200], ["Paracetamol", "P-220", 500, 90], ["Paracetamol", "P-198", 40, 20], ["Ibuprofen", "I-031", 200, 300], ["Warfarin", "W-007", 60, 150]] as const) M.receive("paul", item, batch, qty, now() + days * CLINIC_DAY);
   const alma = add("Alma", "yellow", 96), jean = add("Jean", "red", 128); add("Bea", null, 0); const omar = add("Omar", "green", 74), lina = add("Lina", "green", 80);
   { const old = M.prescribe("ama", omar, "Amoxicillin", 21, undefined, t("hc_take_hint")); if (old.ok) { M.allergy("nia", omar, "penicillin"); P.ask("paul", old.id, t("ma_question_hint")); } }
   M.allergy("nia", alma, "penicillin"); M.prescribe("ama", jean, "Warfarin", 10, undefined, t("hc_take_hint")); M.order("ama", omar, "glucose"); M.seen("ama", omar); M.seen("ama", lina); M.prescribe("ama", lina, "Paracetamol", 20, undefined, t("hc_take_hint")); M.bill("rosa", lina, [{ code: "C1", cents: VISIT }, { code: "M1", cents: 1_500 }]); M.refer("ama", omar, "eye_clinic");
+  KIOSK = new LiveCheckIn(M, "kiosk", { section: "CLN", after: "A2K9P2", minutes: 12, rooms: () => 2, midnight: (x) => { const d = new Date(x * 60_000); d.setHours(0, 0, 0, 0); return Math.floor(d.getTime() / 60_000); } }); at = now(); KIOSK.withoutName({ lang: "sw", needs: ["wheelchair", "sign_language"] }); KIOSK.help("fr");
   at = 0; sent = M.log.size;
 }
 /** What leaves the device: a kind, a time and a tracking number, never who with what (ts/src/medreach.ts medEvent). */
@@ -76,7 +79,7 @@ const CLINIC_TABS: Partial<Record<MedRole, View[]>> = { doctor: ["waiting", "ope
 const tabs = (): View[] => CLINIC_TABS[role()] ?? ["waiting"];
 const PATH: Record<View, string> = { waiting: "/health/waiting", patient: "/health/visit", tests: "/health/tests", medicines: "/health/medicines", open: "/health/open" };
 const tabWord = (v: View): string => t(v === "waiting" ? "hc_waiting" : v === "tests" ? "hc_tests" : v === "medicines" ? "hc_medicines" : "hc_open");
-const name = (p: string): string => NAMES[p] ?? NAMES[M.id(p)] ?? "";
+const name = (p: string): string => NAMES[p] ?? NAMES[M.id(p)] ?? String(M.of(p, "patient")[0]?.d["tag"] ?? "");
 const testWord = (x: string): string => t(x === "potassium" ? "hc_t_potassium" : x === "haemoglobin" ? "hc_t_haemoglobin" : "hc_t_glucose");
 /** A value with its unit, in the reader's own way of writing numbers. */
 const val = (x: string, v: number): string => { const m = medSampleTest(x), n = new Intl.NumberFormat(C.locale(), { minimumFractionDigits: m.places, maximumFractionDigits: m.places }).format(v / 10 ** m.places); return medKeepOrder(`${n} ${m.unit}`, W.dir()); };
@@ -109,12 +112,16 @@ const allergyBar = (p: string): string => { const a = M.allergies(p); return a.l
 /** A critical result calls the clinicians, on whatever page they are, until one of them has seen it. */
 const calls = (): string => (["doctor", "nurse"].includes(role()) && !hidden() ? M.chase(["ama", "nia"]).map((x) => { const o = M.orders().find((y) => y.id === x.order)!; return noticeHtml(t, { level: "error", text: t("hc_critical", { name: name(x.p), test: testWord(o.test), n: val(o.test, o.result ?? 0) }), how: t("hc_critical_wait", { n: num(x.waited), name: who(x.call) }), fix: { label: t("hc_seen_it"), act: `seen:${x.order}` } }); }).join("") : "");
 
+const kioskNeed = (n: MedNeed): string => t(n === "wheelchair" ? "hc_n_chair" : n === "sign_language" ? "hc_n_sign" : n === "reading" ? "hc_n_read" : "hc_n_quiet");
+/** Who checked in alone on the kiosk: the number, the language and what the person needs, and a call for help that stays until somebody went. */
+const came = (p: string): string => { const a = KIOSK.arrivals().find((x) => x.p === p); return a ? `<span>${esc([name(p) === a.number ? "" : a.number, DATA.i18n[a.lang]?.native ?? "", ...a.needs.map(kioskNeed)].filter(Boolean).join(" · "))}</span>` : ""; };
+const helpCalls = (): string => (hidden() || !M.can(me(), "arrivals") ? "" : KIOSK.calls().map((a) => `<section class="card" aria-label="${esc(t("hc_asked_help"))}"><p class="acts"><span class="tri tri-red">${icon("ui-warning")}${esc(t("hc_asked_help"))}</span></p><p>${esc([a.number, t("hc_minutes", { n: num(Math.max(0, now() - a.at)) }), DATA.i18n[a.lang]?.native ?? ""].filter(Boolean).join(" · "))}</p><div class="acts"><button class="primary" data-act="went:${esc(a.number)}">${esc(t("hc_looked"))}</button></div></section>`).join(""));
 function waiting(): string {
-  const l = hidden() ? [] : M.line();
-  const rows = l.map((x) => { const signed = M.of(x.p, "signs").length > 0; return `<li><button class="jb" data-act="open:${esc(x.p)}">${signed ? colourTag(x.colour) : `<span class="tri">${esc(t("hc_not_checked"))}</span>`}<strong>${esc(name(x.p))}</strong><span>${esc(t("hc_minutes", { n: num(Math.max(0, now() - x.at)) }))}${M.allergies(x.p).length && role() !== "reception" ? ` · ${esc(t("hc_allergies"))}` : ""}</span></button></li>`; });
+  const by = new Map(M.line().map((x) => [x.p, x])), l = hidden() ? [] : KIOSK.order().map((p) => by.get(p)!);
+  const rows = l.map((x) => { const signed = M.of(x.p, "signs").length > 0; return `<li><button class="jb" data-act="open:${esc(x.p)}">${signed ? colourTag(x.colour) : `<span class="tri">${esc(t("hc_not_checked"))}</span>`}<strong>${esc(name(x.p))}</strong><span>${esc(t("hc_minutes", { n: num(Math.max(0, now() - x.at)) }))}${M.allergies(x.p).length && role() !== "reception" ? ` · ${esc(t("hc_allergies"))}` : ""}</span>${came(x.p)}</button></li>`; });
   const others = hidden() ? [] : M.patients().filter((p) => !l.some((x) => x.p === p));
   const un = l.filter((x) => !M.of(x.p, "signs").length).length;
-  return `<h2>${esc(t("hc_waiting"))} <span class="count">${esc(num(l.length))}</span></h2><p class="sub">${esc(t("hc_waiting_note"))}</p>${un ? noticeHtml(t, { level: "warning", text: `${t("hc_not_checked")}: ${num(un)}`, how: t("hc_unchecked_how") }) : ""}
+  return `<h2>${esc(t("hc_waiting"))} <span class="count">${esc(num(l.length))}</span></h2><p class="sub">${esc(t("hc_waiting_note"))}</p>${helpCalls()}${un ? noticeHtml(t, { level: "warning", text: `${t("hc_not_checked")}: ${num(un)}`, how: t("hc_unchecked_how") }) : ""}
     ${rows.length ? `<ul class="line" data-order="fixed" data-why="safety">${rows.join("")}</ul>` : `<p class="sub">${esc(t("hc_nobody"))}</p>`}
     ${M.can(me(), "register") && !hidden() ? card("new", t("hc_new"), `${field("name", t("hc_name"), t("hc_name_hint"), { max: 60 })}<div class="acts">${btn("register", t("hc_add"), true)}</div>`) : ""}
     ${others.length ? card("seen", t("hc_seen_today"), list(others.map((p) => line(name(p), "", `<button class="secondary" data-act="open:${esc(p)}">${esc(t("hc_open_visit"))}</button>`)), "")) : ""}`;
@@ -192,6 +199,7 @@ function act(a: string): void {
   if (k !== "prescribe") WARN = null;
   if (k === "view") { S.view = v as View; S.p = ""; S.msg = null; S.f = {}; }
   else if (k === "open") { if (M.patients().includes(v) && tabs().includes("waiting")) { S.view = "patient"; S.p = v; S.msg = null; S.f = {}; look(); } }
+  else if (k === "went") { KIOSK.answer(u, v); }
   else if (k === "register") { if (!f("name")) need("name"); else { const r = M.register(u, { ref: `vault-${M.patients().length + 1}` }); if (r.ok) { NAMES[r.p] = f("name"); M.arrive(u, r.p); done("name"); } } }
   else if (k === "allergy") { if (!f("allergy")) need("allergy"); else if (M.allergy(u, p, f("allergy").toLowerCase()).ok) done("allergy"); }
   else if (k === "colour") { const s: Record<string, number> = {}; for (const x of ["pulse", "breaths"]) { const n = whole(x); if (n === null && f(x)) { need(x, t("hc_need_whole")); draw(); return; } if (n !== null) s[x] = n; } if (M.signs(u, p, s, v as MedColour).ok) done("pulse", "breaths"); }

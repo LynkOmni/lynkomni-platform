@@ -30,7 +30,7 @@ CONTROLS = {
     "touch or buttons": '[data-ctl="version"], [data-ctl="version-only"], .vonly',
     "hardware": '[data-ctl="hardware"], [data-ctl="hardware-none"]',
 }
-TURNS = ["customer-display", "kitchen-screen", "lynk-cdisplay", "lynk-dscreen", "lynk-kiosk", "files-signing", "guard-gate-post", "motion-map", "health-clinic", "health-pharmacy", "health-ward", "health-laboratory", "sentry-control-room", "motion-dispatch-desk"]
+TURNS = ["customer-display", "kitchen-screen", "lynk-cdisplay", "lynk-dscreen", "lynk-kiosk", "files-signing", "guard-gate-post", "motion-map", "health-clinic", "health-pharmacy", "health-ward", "health-checkin", "health-laboratory", "sentry-control-room", "motion-dispatch-desk"]
 
 
 def open_page(b, name, width=1280):

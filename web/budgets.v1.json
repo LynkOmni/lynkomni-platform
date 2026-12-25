@@ -239,6 +239,12 @@
    "file_kb": 1950,
    "file_kb_reason": "New (MED, build section 9C), 24 December 2026: the laboratory's staff tablet with the clinic and laboratory engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
+  "health-checkin": {
+   "first_tap": "[data-act=\"way:name\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "New (MED, build section 9C), 25 December 2026: the check-in kiosk with its engine, the device's own keyboard, the ticket printer and scanner stand-ins and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "health-community": {
    "first_tap": "[data-act=\"pin:3\"]",
    "root": "#screen",

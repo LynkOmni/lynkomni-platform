@@ -27,7 +27,7 @@ class NameWaits(unittest.TestCase):
         with open(os.path.join(ROOT, "providers", "registry.v1.json"), encoding="utf-8") as f:
             waiting = "medix_name_clearance" in f.read()
         if waiting:
-            for emu in ("health-clinic", "health-my", "health-pharmacy", "health-laboratory", "health-ward", "health-community"):
+            for emu in ("health-clinic", "health-my", "health-pharmacy", "health-laboratory", "health-ward", "health-community", "health-checkin"):
                 self.assertNotIn("medix", json.dumps(words(emu)).lower(), emu)
 
 
@@ -256,6 +256,47 @@ class HealthScreens(unittest.TestCase):
         self.sign(pg, "ada", "8642")
         self.assertEqual(pg.locator("#screen .jb").count(), 0)                     # the duress PIN shows no home
         self.assertNotIn("Alma", pg.inner_text("#screen"))
+        self.assertEqual(self.errors, [])
+
+    def test_check_in_never_says_who_is_known_and_help_is_one_touch(self):
+        w, pg = words("health-checkin"), self.page("health-checkin")
+        screen = lambda: pg.inner_text("#screen")
+        shape = lambda: (pg.inner_text("#screen h2"), pg.locator("#screen .kbody p").count())
+        answers = []
+        for who, born in (("Alma", "1996-03-14"), ("Nobody", "1970")):              # one known here, one not
+            self.tap(pg, "way:name"); pg.fill("#f_name", who); pg.fill("#f_born", born); self.tap(pg, "nameok")
+            self.tap(pg, "sign:0"); self.tap(pg, "finish")
+            self.assertRegex(screen(), r"CLN-[2-9A-HJ-NP-Z]{6}")
+            self.assertNotIn(who, screen())                                        # the name is never shown again
+            answers.append(shape()); self.tap(pg, "clear")
+        self.assertEqual(answers[0], answers[1])
+        self.tap(pg, "way:code"); pg.fill("#f_code", "k7p2m9"); self.tap(pg, "codeok")
+        self.assertIn(w["ci_signs_q"], screen())
+        self.tap(pg, "back"); self.tap(pg, "back")
+        self.assertIn(w["ci_welcome"], screen())
+        self.tap(pg, "way:code")
+        for _ in range(5):
+            if pg.locator("#f_code").count():
+                pg.fill("#f_code", "AAAAAA"); self.tap(pg, "codeok")
+        self.assertIn(w["ci_desk"], screen())                                      # a few wrong codes send the person to the desk
+        self.assertEqual(pg.locator('#screen [data-act="way:code"]').count(), 0)
+        self.tap(pg, "help")
+        self.assertIn(w["ci_coming"], screen())
+        self.tap(pg, "clear")
+        pg.evaluate("""() => { const s = document.querySelector('#f_lang'); s.value = 'sw'; s.dispatchEvent(new Event('change', { bubbles: true })); }""")
+        pg.locator("#screen h2", has_text="Karibu").wait_for()
+        self.tap(pg, "way:none"); self.tap(pg, "sign:1"); self.tap(pg, "clear")    # a sign of danger calls too
+        self.assertIn(w["ci_welcome"], screen())                                   # the next person gets the kiosk's own language
+        self.assertEqual(self.errors, [])
+
+    def test_the_clinic_sees_who_asked_for_help_on_the_kiosk_first(self):
+        w, pg = words("health-clinic"), self.page("health-clinic")
+        self.sign(pg, "rosa")
+        self.assertIn(w["hc_asked_help"], pg.inner_text("#screen"))
+        self.assertIn("CLN-", pg.locator("#screen .jb").first.inner_text())
+        pg.locator('#screen [data-act^="went:"]').first.click()
+        self.assertNotIn(w["hc_asked_help"], pg.inner_text("#screen"))
+        self.assertIn("Jean", pg.locator("#screen .jb").first.inner_text())        # then danger first, as before
         self.assertEqual(self.errors, [])
 
     def test_the_wards_duress_pin_shows_nobody(self):

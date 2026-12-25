@@ -102,5 +102,11 @@
  "ma_stopped": "Stopped by the doctor",
  "hc_days": "For how many days",
  "hc_t_haemoglobin": "Haemoglobin",
- "hc_not_possible": "This value is not possible."
+ "hc_not_possible": "This value is not possible.",
+ "hc_asked_help": "Asked for help",
+ "hc_looked": "I have looked",
+ "hc_n_chair": "Wheelchair",
+ "hc_n_sign": "Sign language",
+ "hc_n_read": "Reading and writing",
+ "hc_n_quiet": "A quiet place"
 }
