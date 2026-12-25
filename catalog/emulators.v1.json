@@ -1528,7 +1528,7 @@
     "LynkPC"
    ],
    "built_in": "gate-lane-booth",
-   "build_section": "9",
+   "build_section": 9,
    "planned": false,
    "counted": true,
    "customer_facing": false,
@@ -1561,7 +1561,7 @@
     "LynkMobile"
    ],
    "built_in": "gate-guard",
-   "build_section": "9",
+   "build_section": 9,
    "planned": false,
    "counted": true,
    "customer_facing": false,
@@ -1592,7 +1592,7 @@
     "LynkTab"
    ],
    "built_in": "gate-kiosk",
-   "build_section": "9",
+   "build_section": 9,
    "planned": false,
    "counted": false,
    "customer_facing": true,
@@ -1624,7 +1624,7 @@
     "LynkDScreen"
    ],
    "built_in": "gate-sign",
-   "build_section": "9",
+   "build_section": 9,
    "planned": false,
    "counted": false,
    "customer_facing": true,
