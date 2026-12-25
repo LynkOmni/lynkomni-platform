@@ -26,6 +26,23 @@ class World(unittest.TestCase):
         c = self.x.camps[i]; return sum(Fr(self.w[k].camps[ref]["limit"] * self.w[k].per_cent[1], self.w[k].per_cent[0]) for k, ref in c["refs"].items())
     def log(self, what): return [e["payload"] for e in self.p.c.store.of(COMPANY, what)]
 
+    def test_ads_01_every_family_at_twelve_platforms_and_lynkomni(self):
+        # one brief, 8 countries, all 15 families, twelve platforms and LynkOmni's own places in one go. By hand: every campaign is there once, every ad inside its format's own limits, and the one kind that needs a shorter video is named with its number (6 seconds)
+        from core import ad_formats as F
+        from core.regions import COUNTRIES
+        twelve = ["meta", "google", "tiktok", "microsoft", "linkedin", "snapchat", "openai", "spotify", "open_market", "streets", "apple", "x"]; self.world(twelve); long = {k: ["Fresh"] for f in F.FORMAT.values() for k in f["words"]}
+        b = {"files": [{"w": 2160, "h": 2160}] * 3 + [{"w": 2160, "h": 3840, "ms": 15_000}], "words": long, "products": ["L1", "L2", "L3"]}; ready = self.x.plan("una", b)["ready"]; good = [f for f, m in ready.items() if not m]; lands = sorted(COUNTRIES)[:8]
+        self.assertEqual({F.FORMAT[f]["family"] for f in good}, {f["id"] for f in F.R["families"]}); self.assertEqual({f: m for f, m in ready.items() if m}, {"youtube_bumper": [["files", "long", 6]]}); self.w["snapchat"].refuse = "age_label"
+        s = self.p.ad_sales; s.add_money("una", "k", 20_000); s.money_answer("m1", "k", True); allow = lambda codes: {k: {"index": 100, "blocked": [], "allowed": [], "on": True} for k in codes}                                    # noqa: E731
+        c = {"name": "All", "goal": "visits", "total": 130_000, "start": 40_000, "end": 40_009, "groups": [{"formats": good + ["youtube_bumper", "lynk_words", "lynk_receipt", "lynk_screen"], "weight": 1, "hours": [], "who": {"countries": lands}}]}
+        with mock.patch.object(s, "countries", allow): i, bad, left = self.x.campaign("una", c, b, "https://b.example/", inside={"category": "food", "words": {"en": "Fresh"}}, today=39_000)
+        self.assertEqual((bad, left), ([], {"youtube_bumper": [["files", "long", 6]]})); [self.x.turn(i) for _ in range(3)]; self.assertEqual({k: len(w.camps) for k, w in self.w.items() if k != "lynkomni"}, {**{k: 1 for k in twelve}, "snapchat": 0})
+        r = self.x.report("una", i)["platforms"]; self.assertEqual((r["snapchat"]["state"], r["snapchat"]["why"]), ("failed", "age_label")); self.assertEqual(len(r), 13); sent = [a for k in twelve for q in self.w[k].camps.values() for a in q["sent"]]; self.assertEqual(len(sent), len({a["format"] for a in sent}))
+        for a in sent:
+            x = F.FORMAT[a["format"]]; self.assertFalse(F.misses(a["format"], b)); self.assertTrue(all(len(a["words"][p]) <= n and all(len(t) <= z for t in a["words"][p]) for p, (n, z) in x["words"].items())); self.assertEqual(a["who"]["countries"], lands)
+        self.assertGreater(len(sent), 80); self.assertLessEqual(self.there_(i), 130_000)
+    def there_(self, i): c = self.x.camps[i]; return sum(self.w[k].camps[ref]["limit"] for k, ref in c["refs"].items() if k != "lynkomni")
+
     def test_ads_02_one_budget_over_twelve_platforms(self):
         # $100,000 for 30 days: 10,000,000 cents, 833,333 or 833,334 for each of the twelve. Two answer late and one counts in francs, 13 for a cent.
         names = list(FORMAT); self.world(names, {"linkedin": ("RWF", (13, 1))}); i = self.start(names, 10_000_000); r = random.Random(2); moves = 0
@@ -103,6 +120,19 @@ class World(unittest.TestCase):
         self.assertEqual(sum(r["searches"] for r in out["keep"] + out["brand"]), 240 * (len(out["keep"]) + 1_000)); self.assertFalse([r for r in out["keep"] if "free" in r["text"] or "kivu" in r["text"].lower()])
         self.assertEqual(clean([{"text": "Freeze dryer", "searches": 1}], never=["free"])["keep"][0]["text"], "Freeze dryer")                                                                                        # "free" inside another word is not "free"
 
+    def test_ads_08_ads_in_ai_answers_beside_search(self):
+        # two groups: search (Google, Microsoft) and answers (ChatGPT, Microsoft's Copilot). Microsoft is in both, with results of its own for each: 40 from search, 9 from answers. 60 orders: 30, 12, 7 and 6 by their codes, 5 without; three of them are told by two of them at once
+        self.world(["google", "microsoft", "openai"]); g = lambda fs: {"formats": fs, "weight": 1, "hours": [], "who": {"countries": ["RW"]}}                                                                                         # noqa: E731
+        i, bad, left = self.x.campaign("una", {"name": "S", "goal": "visits", "total": 40_000, "start": 40_000, "end": 40_009, "groups": [g(["google_search", "microsoft_search"]), g(["chatgpt_card", "microsoft_copilot"])]}, BRIEF, "https://b.example/", today=39_000); self.assertEqual((bad, left), ([], {}))
+        refs = self.x.camps[i]["refs"]; self.assertEqual(sorted(refs), ["google", "microsoft", "microsoft.2", "openai.2"]); w = self.w["microsoft"]; self.assertEqual([[a["format"] for a in w.camps[refs[k]]["sent"]] for k in ("microsoft", "microsoft.2")], [["microsoft_search"], ["microsoft_copilot"]])
+        w.camps[refs["microsoft"]].update(spent=4_000, results=40, claimed=40); w.camps[refs["microsoft.2"]].update(spent=900, results=9, claimed=9); self.x.look(i); p = self.x.report("una", i)["platforms"]; self.assertEqual((p["microsoft"]["results"], p["microsoft.2"]["results"]), (40, 9))
+        n = 0
+        for k, m in (("google", 30), ("microsoft", 12), ("openai.2", 7), ("microsoft.2", 6)):
+            for _ in range(m): self.x.order("m1", f"o{n}", f"{i}.{k}"); n += 1
+        for q in range(5): self.x.order("m1", f"free{q}", "")
+        for q in (0, 1, 2): self.x.order("m1", f"o{q}", f"{i}.openai.2")                                                                                 # the last word before the order counts, and it stays one order
+        t = self.x.truth("una", i); self.assertEqual((t["orders"], t["not_from_adverts"]), (60, 5)); self.assertEqual({k: v["counted"] for k, v in t["platforms"].items()}, {"google": 27, "microsoft": 12, "openai.2": 10, "microsoft.2": 6})
+
     def test_ads_09_seven_platforms_claim_1900_of_1000(self):
         # 1,000 orders: 90 from each of seven (630) and 370 that came without an ad. The seven say 1,900: 630 of it is true, 1,270 is not
         seven = list(FORMAT)[:7]; self.world(seven); i = self.start(seven, 700_000); says = [400, 350, 300, 300, 250, 200, 100]; self.assertEqual(sum(says), 1_900)
@@ -142,6 +172,51 @@ class World(unittest.TestCase):
             return L.verdict(rows, over)
         for _ in range(1_000): v = one(1); wrong += v in ("a", "b"); early += one(3, False) != "running"
         self.assertEqual(early, 0); self.assertLess(wrong, 70); self.assertGreater(sum(one(2) == "b" for _ in range(200)), 150)                                                     # and a really better one is found
+
+    def test_ads_13_all_channels_and_a_hidden_answer(self):
+        # two years of weeks made from an answer that is known here: $20,000 a week without ads, a season of $4,000, and for each $100: search $300, video $150 (half of it still works a week later), photos $80, letters $500, radio nothing at all;
+        # and chance of about $600 a week. The margin written beforehand: every true figure inside its range, the likely one within 25 of 100, and radio not called a success
+        import math
+        from core.ad_mix import mix
+        r = random.Random(13); true = {"search": (3.0, 0), "video": (0.75, 0.5), "photo": (0.8, 0), "letters": (5.0, 0), "radio": (0.0, 0)}; spent = {k: [r.randrange(0, 300_000 if k != "letters" else 60_000) for _ in range(104)] for k in true}; sold, last = [], 0.0
+        for t in range(104):
+            last = spent["video"][t] + 0.5 * last; sold.append(int(2_000_000 + 400_000 * math.sin(2 * math.pi * t / 52) + sum(b * spent[k][t] for k, (b, _) in true.items() if k != "video") + 0.75 * last + r.gauss(0, 60_000)))
+        m = mix(spent, sold); back = {"search": 300, "video": 150, "photo": 80, "letters": 500, "radio": 0}; self.assertEqual((m["state"], m["alike"]), ("ok", []))
+        for k, b in back.items(): lo, mid, hi = m["channels"][k]["back"]; self.assertTrue(lo <= b <= hi, (k, m["channels"][k])); self.assertLessEqual(abs(mid - b), max(25 * b // 100, 25), k)
+        self.assertEqual(m["channels"]["video"]["keep"], 50); self.assertEqual(m["channels"]["radio"]["state"], "unsure"); self.assertEqual({m["channels"][k]["state"] for k in ("search", "video", "letters")}, {"ok"})
+        twins = mix({"a": spent["search"], "b": [v * 2 + r.randrange(900) for v in spent["search"]]}, sold); self.assertEqual((twins["alike"], {c["state"] for c in twins["channels"].values()}), ([["a", "b"]], {"unsure"})); self.assertEqual(mix(spent, sold[:50])["state"], "few")      # two that always move together: not sure, and no winner
+
+    def test_ads_14_till_online_calls_and_bookings(self):
+        # 40 online orders, 25 at the till, 12 bookings and 30 calls. 10 online orders are fetched at the till with a receipt of their own; 6 callers also order (their order is one of the 40). Everything told twice. 77 orders in all, 30 calls beside them
+        self.world(["google"]); i = self.start(["google"], 20_000); code = f"{i}.google"
+        for _ in range(2):
+            for n in range(40): self.x.order("m1", f"online{n}", code)
+            for n in range(25): self.x.order("m1", f"till{n}", code)
+            for n in range(10): self.x.order("m1", f"fetch{n}", code, of=f"online{n}")
+            for n in range(12): self.x.order("m1", f"book{n}", code, kind="booking")
+            for n in range(30): self.x.order("m1", f"call{n}", code, kind="call")
+        self.assertEqual(self.x.kinds("una", i), {"sale": 65, "booking": 12, "call": 30}); self.assertEqual(self.x.truth("una", i)["orders"], 77); self.x.order("m1", "book3", code, "cancelled", kind="booking"); self.assertEqual(self.x.kinds("una", i)["booking"], 11)
+        self.assertEqual({k for o in self.x.orders["m1"].values() for k in o}, {"id", "code", "state", "kind"})                                                                    # no name, number or face of anybody
+
+    def test_ads_15_a_contract_seven_months_and_five_ads_later(self):
+        # $120,000.01 signed on day 210 after ads on days 0, 40, 100, 160 and 205. last: all to the fifth. even: 5 x 2,400,000 and the odd cent. ends: 40, 20/3 three times, 40 of 100.
+        # near: 210, 170, 110, 50 and 5 days away are 7, 5, 3, 1 and 0 times 30 days: parts 1, 4, 16, 64 and 128 of 213
+        self.world(["google"]); d = 30_000; days = [0, 40, 100, 160, 205]; codes = [f"ad{n}.google" for n in range(5)]; got = {}
+        for rule in ("last", "even", "ends", "near", "first"):
+            self.x.rule_of_credit("una", rule); self.x.lead("m1", rule, "ad0.google", agreed=True); [self.assertTrue(self.x.touched("m1", rule, c, d + n)) for c, n in zip(codes, days)]
+            r = self.x.signed("m1", rule, 12_000_001, d + 210); self.assertEqual(r["rule"], rule); self.assertEqual(sum(r["credit"].values()), 12_000_001); got[rule] = [r["credit"].get(c, 0) for c in codes]; self.assertIsNone(self.x.signed("m1", rule, 5, d + 211))
+        self.assertEqual(got["last"], [0, 0, 0, 0, 12_000_001]); self.assertEqual(got["first"], [12_000_001, 0, 0, 0, 0]); self.assertEqual(sorted(got["even"]), [2_400_000] * 4 + [2_400_001]); near = lambda rs, w: self.assertTrue(all(abs(x - Fr(12_000_001 * p, sum(w))) < 1 for x, p in zip(rs, w)), rs)      # noqa: E731
+        near(got["ends"], [6, 1, 1, 1, 6]); near(got["near"], [1, 4, 16, 64, 128]); self.assertFalse(self.x.touched("m1", "nobody", "x", d))                                             # somebody who never agreed is not kept
+
+    def test_ads_16_profit_in_six_currencies(self):
+        # six campaigns, one currency each (units for 100 cents). A sells most: 100 x $90.00 but keeps $3.00 of each. F sells 60 x $40.00 and keeps $22.00: F is the best. Ads cost $100 each. By hand, in cents: A 100 x 300 - 10,000 = 20,000; F 60 x 2,200 - 10,000 = 122,000
+        self.world(["google"]); rates = {"A": (100, 100), "B": (130_000, 100), "C": (92, 100), "D": (15_500, 100), "E": (1_840, 100), "F": (60_000, 100)}; ids = {k: self.start(["google"], 10_000, name=k) for k in rates}; self.w["google"].spend(10_000); [self.x.look(i) for i in ids.values()]
+        plan = {"A": (100, 9_000, 7_700, 500, 200, 300), "B": (80, 5_000, 3_000, 300, 100, 600), "C": (70, 6_000, 4_000, 400, 100, 700), "D": (50, 3_000, 1_500, 200, 50, 250), "E": (90, 4_500, 3_300, 300, 100, 400), "F": (60, 4_000, 1_300, 200, 100, 200)}; units = lambda c, k: c * rates[k][0] // 100      # noqa: E731
+        for k, (n, *v) in plan.items():
+            for q in range(n): self.x.order("m1", f"{k}{q}", f"{ids[k]}.google", money=dict(zip(("value", "goods", "delivery", "fees", "tax"), (units(c, k) for c in v))), rate=rates[k])
+        rows = {k: next(r for r in self.x.left("una") if r[0] == i) for k, i in ids.items()}; self.assertEqual(self.x.left("una")[0][0], ids["F"]); self.assertEqual(max(rows, key=lambda k: rows[k][2]), "A")
+        for k, (n, value, *cost) in plan.items(): true = n * (value - sum(cost)) - 10_000; self.assertTrue(0 <= true - rows[k][4] <= n * 5, (k, true, rows[k]))                                      # never better than it was, and at most a cent for each figure below it
+        self.assertEqual((rows["A"][4], rows["F"][4]), (20_000, 122_000))
 
     def test_ads_17_a_platform_down_on_the_busiest_day(self):
         # $3,000 over three. Meta is away for six hours while the owner doubles the budget; it did one thing and lost the answer. Nothing may be there twice, never more than $6,000

@@ -4,7 +4,7 @@ joined, and otherwise from the business's own shop through order(). The log hold
 import time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_plan as P, ad_reach as Q, ad_results as T
+from core import ad_campaign as K, ad_credit as CREDIT, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_plan as P, ad_reach as Q, ad_results as T
 from core.regions import country, enabled
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
 from services.ad_button import AdButton
@@ -517,20 +517,47 @@ class AdOutside:
         return out
 
     # ---- orders and one honest count
-    def order(self, org, order_id, code, state="confirmed", money=None, first=None):
+    def order(self, org, order_id, code, state="confirmed", money=None, first=None, kind="sale", of=None, rate=None):
         """A confirmed sale, or its return. code: the ad code of the link the order began from ("" for none). The same order counts once.
         money: {value, goods, delivery, fees, tax} in US cents, what is not known yet left out; a later call adds to it.
-        first: whether the shop's own records say this is this customer's first order here; only that yes or no is kept, never who."""
+        first: whether the shop's own records say this is this customer's first order here; only that yes or no is kept, never who.
+        kind: sale (till or online), booking or call; a call is counted beside the orders, never as one. of: the order this belongs to (a till that hands over an
+        online order), so it is no second one. rate: [units, US cents] of that day when money is in another currency's smallest units."""
+        if kind not in ("sale", "booking", "call"): raise ValueError("kind")
+        if of is not None and of in self.orders.get(org, {}): return
         if set(money or ()) - {"value", *N.COSTS} or any(not isinstance(v, int) or v < 0 for v in (money or {}).values()): raise ValueError("money")
         was = self.orders.setdefault(org, {}).get(order_id, {})
-        self.orders[org][order_id] = {**was, **(money or {}), **({} if first is None else {"first": bool(first)}), "id": order_id, "code": code, "state": state}
+        self.orders[org][order_id] = {**was, **({k: CREDIT.worth(v, rate, k != "value") for k, v in (money or {}).items()} if rate else money or {}), "kind": kind, **({} if first is None else {"first": bool(first)}), "id": order_id, "code": code, "state": state}
+
+    def kinds(self, who, i):
+        """What came of one campaign, each once: {sale, booking, call}."""
+        c = self._mine(who, i); out = {"sale": 0, "booking": 0, "call": 0}
+        for o in self.orders.get(c["org"], {}).values():
+            if o["state"] == "confirmed" and o["code"].startswith(i + "."): out[o.get("kind", "sale")] += 1
+        return out
+
+    # ---- a sale long after the ads that led to it
+    def rule_of_credit(self, who, rule):
+        org = self._org(who); self.control._may(who, "settings")
+        if rule not in CREDIT.RULES: raise ValueError("rule")
+        self.control._keep(org, who, "credit", "", self._row(org).get("credit", "last"), rule); self._row(org)["credit"] = rule
+    def touched(self, org, lead_id, code, day):
+        """An ad that somebody came through who has agreed to be written to: kept with their contact, by its number only."""
+        x = self.leads.get(lead_id)
+        if not x or x["org"] != org: return False
+        x.setdefault("touches", []).append([code, day]); return True
+    def signed(self, org, lead_id, cents, day):
+        """The contract with this contact is signed. {rule, credit: {ad code: cents}}, by the rule the business chose."""
+        x = self.leads.get(lead_id); rule = self._row(org).get("credit", "last")
+        if not x or x["org"] != org or x.get("signed"): return None
+        x["signed"] = {"rule": rule, "credit": CREDIT.credit(x.get("touches", []), rule, cents, day)}; self._log("adcredit.signed", rule=rule, ads=len(x["signed"]["credit"])); return x["signed"]
 
     def truth(self, who, i):
         self._mine(who, i); return self.truth_of(i)
 
     def truth_of(self, i):
         c = self.camps[i]; org = c["org"]
-        rows = [{"id": o["id"], "by": o["code"].split(".", 1)[1] if o["code"].startswith(i + ".") else "", "state": o["state"]} for o in self.orders.get(org, {}).values()]
+        rows = [{"id": o["id"], "by": o["code"].split(".", 1)[1] if o["code"].startswith(i + ".") else "", "state": o["state"]} for o in self.orders.get(org, {}).values() if o.get("kind") != "call"]
         return Q.truth(rows, {k: v.get("claimed", 0) for k, v in c["seen"].items()})
 
     def customers(self, who): return N.customers([{"by": o["code"], "state": o["state"], "first": o.get("first")} for o in self.orders.get(self._org(who), {}).values()])
