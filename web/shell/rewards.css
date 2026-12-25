@@ -15,6 +15,7 @@
 .rw-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .rw-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 0; border-block-start: 1px solid var(--border-subtle); }
 .rw-list li > strong { flex: 1 1 10rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.rw-list li > .note { flex: 1 1 9rem; }
 .rw-code { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rw-more { border-block-start: 1px solid var(--border-subtle); }
 .rw-more > summary { display: flex; align-items: center; min-block-size: 44px; font-weight: 600; cursor: pointer; }

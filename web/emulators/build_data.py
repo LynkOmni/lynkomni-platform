@@ -250,7 +250,7 @@ def language_packs(emulator):
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in named or k.startswith(begins)}} for lang, v in shared.items()}
         if folder.endswith("rewards") and emulator == "account-site":   # a member's page carries only the member's words (size budget)
             import re
-            with open(os.path.join(ROOT, "ts", "src", "myrewards.ts"), encoding="utf-8") as f: named = set(re.findall(r'"(rw_[a-z0-9_]+)"', f.read()))
+            with open(os.path.join(ROOT, "ts", "src", "myrewards.ts"), encoding="utf-8") as f: named = set(re.findall(r'"(rw_[a-z0-9_]+)"', f.read())) | imported_literals(emulator)
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in named or k.startswith(("rw_why_", "rw_club_"))}} for lang, v in shared.items()}
         if folder.endswith("vote") and "voteview" not in imported_modules(emulator):   # My votes carries only its own words (size budget)
             import re
