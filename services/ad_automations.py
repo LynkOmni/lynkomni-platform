@@ -118,6 +118,8 @@ class AdAutomations:
             return self._rest(shop, "gone", lambda c: None if not c["watch"].get("listing") else not (self._listing(c) or {}).get("live"), "what the advert shows is no longer offered")
 
         def rights(f, shop, pl, now):
+            made = [i for o in self.orgs(shop) for i in x.creators.hourly(o, now)]              # a creator's right ends to the minute, by each country's clock
+            if made: return {"rested": made, "why": "the creator's agreement ends within the hour, so the ad stops before it"}
             return self._rest(shop, "rights", lambda c: None if c["watch"].get("rights") is None else _day(now) >= c["watch"]["rights"], "the right to use a photo, song or creator ends today")   # rests the day before nobody may show it
 
         def loss(f, shop, pl, now):

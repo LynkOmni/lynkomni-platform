@@ -42,6 +42,20 @@ class World(unittest.TestCase):
         spent = sum(Fr(c["spent"] * w.per_cent[1], w.per_cent[0]) for w in self.w.values() for c in w.camps.values()); self.assertLessEqual(spent, 10_000_000); self.assertTrue(all(len(w.camps) == 1 for w in self.w.values()))
         told = self.log("adreach.moved"); self.assertGreater(moves, 5); self.assertEqual(len(told), moves); self.assertTrue(all(t["source"] != t["to"] and t["cents"] > 0 for t in told))         # every move is written down with from, to and how much
 
+    def test_ads_03_a_million_products_and_fifty_thousand_changes(self):
+        # 1,000,000 products in 200 requests of 5,000. Then in one hour 50,000 changes, 20,000 of them sold out, 833 or 834 a minute, and the platform is away for ten minutes of it. The time agreed beforehand: gone within a minute of the
+        # platform answering; every sold-out one is said before any price, and at the end shop and platform are the same, line by line
+        self.world(["google"]); g, w, r = self.x.stock("m1", "google"), self.w["google"], random.Random(3); shop = {f"p{n}": (r.randrange(100, 90_000), 5) for n in range(1_000_000)}
+        for i, (p, n) in shop.items(): g.set(i, p, n)
+        self.assertEqual(self.x.send_goods("m1", "google", 1_000), 0); self.assertEqual((w.asked - 1 + 1, len(w.shelf)), (200, 1_000_000)); picks = r.sample(sorted(shop), 50_000); order = {}; put = w.products
+        w.products = lambda a, k, rows: (order.__setitem__(k, [v is None or not v[1] for v in rows.values()]), put(a, k, rows))[1]
+        for m in range(60):
+            for n in range(m * 50_000 // 60, (m + 1) * 50_000 // 60):
+                i = picks[n]; p = shop[i][0]; shop[i] = (p, 0) if n % 5 < 2 else (p + 7, 5); g.set(i, *shop[i])
+            w.down = 20 <= m < 30; left = self.x.send_goods("m1", "google")
+            if not w.down: self.assertEqual(left, 0); self.assertFalse([i for i in picks[:(m + 1) * 50_000 // 60] if w.shelf[i] != (shop[i][0], shop[i][1] > 0)])
+        self.assertTrue(all(o == sorted(o, reverse=True) for o in order.values())); self.assertEqual(sum(map(len, order.values())), 50_000); self.assertEqual(w.shelf, {i: (p, n > 0) for i, (p, n) in shop.items()}); self.assertEqual(sum(not v[1] for v in w.shelf.values()), 20_000)
+
     def test_ads_05_a_hundred_countries_by_their_own_clocks(self):
         # one ad in 100 countries from 27 to 30 March 2027, 06:00 to 10:00 every day; the clocks change in Europe on the 28th. It shows by the clock on the wall where the screen stands: at 06:00 and 09:59, not at 05:59 or 10:00, not on the 26th or 31st
         import datetime as dt
@@ -298,6 +312,39 @@ class World(unittest.TestCase):
         self.w["meta"].down = False; li.follow("m1", t0 + 3_660); self.assertEqual(len(self.w["meta"].lists["people-1"]), 5_000); self.assertEqual(len(li.off), 50_000); self.assertLess(max(o["done"] - o["asked"] for o in li.off), 86_400); self.assertFalse(any("rid" in o for o in li.off))
         self.assertEqual(sorted((p["platform"], p["people"], p["minutes"]) for p in self.log("adlist.off")), [("google", 25_000, 0), ("meta", 25_000, 60)]); self.assertEqual(li.make("una", "Again", "meta", "show", ids[:9], now=t0)[1], {"on": 0, "no_yes": 9})
 
+
+    def test_ads_34_twelve_countries_twelve_rules(self):
+        # one wine ad to 12 countries for $1,200: 3 want "18+" (from 18), 2 want "21+ only" (from 21), 2 forbid it, 1 forbids the word "best", 1 wants a line too long for its kinds of ads, 3 have no rule that a lawyer confirmed.
+        # So 5 run and 7 are held, each with its reason; $1,200 over 5 countries is $240 each: $720 and $480
+        from core.regions import COUNTRIES
+        self.world(["google", "meta"]); k = sorted(COUNTRIES)[:12]; long = "Drink slowly. " * 12; ok = lambda **x: {"confirmed": True, **x}                                                                           # noqa: E731
+        rules = {**{c: ok(must={"alcohol": "18+"}, age={"alcohol": 18}) for c in k[:3]}, **{c: ok(must={"alcohol": "21+ only"}, age={"alcohol": 21}) for c in k[3:5]}, **{c: ok(off=["alcohol"]) for c in k[5:7]}, k[7]: ok(never={"alcohol": ["best"]}), k[8]: ok(must={"alcohol": long}), k[9]: {"confirmed": False}, k[10]: {}}
+        c = {"name": "Wine", "goal": "visits", "total": 120_000, "start": 30_000, "end": 30_009, "groups": [{"formats": ["meta_feed", "google_search"], "weight": 1, "hours": [], "who": {"countries": k}}]}; b = {**BRIEF, "words": {**BRIEF["words"], "text": ["Our best wine"]}}
+        out, held, bad = self.x.by_law("una", c, b, "alcohol", today=29_990, rules=rules); self.assertEqual(bad, []); self.assertEqual(sorted(out.values()), [k[:3], k[3:5]]); self.assertEqual({h[0]: h[1] for h in held}, {k[5]: "off", k[6]: "off", k[7]: "words", k[8]: "no_room", k[9]: "unknown", k[10]: "unknown", k[11]: "unknown"})
+        for i, lands in out.items():
+            line, x = ("18+", 72_000) if lands == k[:3] else ("21+ only", 48_000), self.x.camps[i]; self.assertEqual(x["whole"], line[1]); sent = [a for w in self.w.values() for q in w.camps.values() for a in q["sent"] if a["who"]["countries"] == lands]
+            self.assertTrue(sent and all(line[0] in t for a in sent for t in a["words"]["text"])); self.assertTrue(all(a["who"]["adults"] for a in sent)); self.assertNotIn("google_search", [a["format"] for a in sent])          # a search ad has no text part, so the line would be lost there: not used
+        self.assertEqual(len(self.x.by_law("una", c, b, "food", today=29_990, rules={})[0]), 1)                                                                                                             # bread needs no such rule
+
+    def test_ads_35_creators_in_ten_countries(self):
+        # ten countries from Kiribati (UTC+14) to American Samoa or the next in the west; the right ends with 30 March 2027 everywhere, so at ten different moments. A look every hour: at the last minute of the right no ad may still be running, and none stops more than an hour early
+        import datetime as dt
+        from core.regions import COUNTRIES, country
+        from zoneinfo import ZoneInfo
+        self.world(["tiktok"]); m = self.x.creators; off = lambda k: dt.datetime(2027, 3, 30, 12, tzinfo=ZoneInfo(country(k)["tz"])).utcoffset(); by = {}                                                               # noqa: E731
+        for k in sorted(COUNTRIES): by.setdefault(off(k), k)
+        z = sorted(by); lands = [by[z[n * (len(z) - 1) // 9]] for n in range(10)]; self.assertEqual(len(set(lands)), 10); last = (dt.date(2027, 3, 30) - dt.date(1970, 1, 1)).days; t0 = (last - 5) * 86_400
+        b = {**BRIEF, "files": [{**f, "id": f"f{n}"} for n, f in enumerate(BRIEF["files"])], "words": {**BRIEF["words"], "text": ["Paid ad. Fresh bread"]}}; c = {"name": "Ana", "goal": "seen", "total": 100_003, "start": last - 4, "end": last, "groups": [{"formats": ["tiktok_feed"], "weight": 1, "hours": [], "who": {"countries": lands}}]}
+        d = m.ask("una", "ana", lands, last, 40_000, "Paid ad", "v1", b); go = lambda c=c, b=b: m.start("una", d, c, b, now=t0); self.assertEqual(go(), ({}, ["consent"]))                                                                        # noqa: E731
+        with self.assertRaises(PermissionError): m.say("somebody", d, True)
+        m.say("ana", d, True); self.assertEqual(go(b={**b, "words": {**b["words"], "text": ["Fresh bread"]}})[1], ["label"]); self.assertEqual(go(b={**b, "files": b["files"][:1]})[1], ["files"]); self.assertEqual(go({**c, "end": last + 1})[1], ["days"])
+        out, bad = go(); self.assertEqual((len(out), bad), (10, [])); self.assertEqual(sum(self.x.camps[i]["whole"] for i in out.values()), 100_003); self.assertEqual(m.due("una"), [{"deal": d, "creator": "ana", "cents": 40_000}]); stopped = {}
+        for h in range(4 * 24, 8 * 24):
+            self.p.flow.tick("hourly", ["m1"], now=t0 + h * 3_600)
+            for k, i in out.items():
+                if self.w["tiktok"].camps[self.x.camps[i]["refs"]["tiktok"]]["state"] == "stopped": stopped.setdefault(k, t0 + h * 3_600)
+        for k in lands: end = dt.datetime(2027, 3, 31, tzinfo=ZoneInfo(country(k)["tz"])).timestamp(); self.assertTrue(0 <= end - stopped[k] <= 3_600, (k, end - stopped[k]))
+        self.assertEqual(m.deals[d]["state"], "ended"); self.x.run_anyway("una", out[lands[0]], "rights"); self.p.flow.tick("hourly", ["m1"], now=t0 + 200 * 3_600); self.assertEqual(self.x.camps[out[lands[0]]]["why"], ["rights"]); m.paid("una", d); self.assertEqual(m.due("una"), [])
 
     def test_ads_39_a_month_of_money_over_ten_thousand_accounts(self):
         # every account pays 1 to 4 times in 30 days: 1 in 8 payments fails, 1 in 10 is answered days later, 1 in 15 is taken back by the bank, 1 in 4 of those is won again, partners tell many answers twice, and unused money is asked back.

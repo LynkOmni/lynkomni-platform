@@ -75,7 +75,7 @@ class World(unittest.TestCase):
 
     def test_gone_rights_loss_and_the_page(self):
         l = self.item(); l["live"] = False; self.tick(); self.assertIn("gone", self.why()); l["live"] = True; self.tick(at=T0 + 3600); self.assertEqual(self.why(), [])
-        self.x.watch("una", self.i, rights=T0 // DAY + 1); self.tick("daily"); self.assertNotIn("rights", self.why()); self.tick("daily", T0 + DAY); self.assertIn("rights", self.why())
+        self.x.watch("una", self.i, rights=T0 // DAY + 1); self.tick("hourly"); self.assertNotIn("rights", self.why()); self.tick("hourly", T0 + DAY); self.assertIn("rights", self.why())
         self.x.run_anyway("una", self.i, "rights"); self.x.watch("una", self.i, loss=300, page=True); self.a.page = lambda link: False
         self.x.camps[self.i]["reach"].spent("google", 299); self.tick(at=T0 + 2 * DAY); self.assertEqual(self.why(), ["page"]); self.a.page = lambda link: True
         self.x.camps[self.i]["reach"].spent("google", 300); self.tick(at=T0 + 3 * DAY); self.assertEqual(self.why(), ["loss"])

@@ -6356,7 +6356,7 @@
    "build_section": 12,
    "family": "platform",
    "min_tier": "free",
-   "trigger": "schedule:daily",
+   "trigger": "schedule:hourly",
    "action": "Rest an ad before the right to use its photo, song or creator ends",
    "level": "auto_undo",
    "assist": null,

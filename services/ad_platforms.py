@@ -37,6 +37,10 @@ class AdPlatform:
         can take them over as they are; nothing is made again and nothing stops."""
         return []
 
+    def products(self, account_ref, key, rows):
+        """The shop's products there: {id: [price in the shop's smallest units, in stock] or None when it is gone}. {"ok": True}."""
+        raise NotImplementedError
+
     def areas(self, ref, key, adverts):
         """Other areas for a running campaign: adverts as in put(), each with "without", the areas it must not use. Unticked means zero there: a platform's
         offer to spend a little in left-out places is never asked for. {"ok": True} or {"refused": code}."""
@@ -230,6 +234,15 @@ class SandboxAdPlatform(AdPlatform):
 
     def areas(self, ref, key, adverts):
         def do(): self.camps[ref].update(without=list(adverts[0].get("without", [])), limited=False, sent=adverts); return {"ok": True}
+        return self._once(key, do)
+
+    def products(self, account_ref, key, rows):
+        def do():
+            g = self.__dict__.setdefault("shelf", {})
+            for i, v in rows.items():
+                if v is None: g.pop(i, None)
+                else: g[i] = tuple(v)
+            return {"ok": True}
         return self._once(key, do)
 
     def running(self, account_ref):

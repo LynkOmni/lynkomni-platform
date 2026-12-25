@@ -4,10 +4,11 @@ joined, and otherwise from the business's own shop through order(). The log hold
 import time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_formats as F, ad_insight as N, ad_learn as L, ad_manage as M, ad_plan as P, ad_reach as Q, ad_results as T
-from core.regions import enabled
+from core import ad_campaign as K, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_plan as P, ad_reach as Q, ad_results as T
+from core.regions import country, enabled
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
 from services.ad_button import AdButton
+from services.ad_creators import AdCreators
 from services.ad_control import AdControl
 from services.ad_inbox import AdInbox
 from services.ad_lists import AdLists
@@ -20,7 +21,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -234,6 +235,33 @@ class AdOutside:
         g = c["of"][k]; when = {"hours": g["hours"], "who": {**g["who"], "lists": [{"ref": (l := self.lists.lists[n])["ref"], "kind": l["kind"]} for n in g["who"]["lists"]]} if g["who"].get("lists") else g["who"], "days": g["days"]}
         if K.platform_of(k) == "lynkomni": return [{"format": f, "extra": {**c["inside"], **self.button.asks(c, k), **({"countries": g["who"]["countries"]} if g["who"].get("countries") else {}), "hours": g["hours"]}} for f in c["by"][k]]
         return [{"format": f, "words": F.words(f, c["brief"]), "files": [a.get("id") for a in c["brief"]["files"]], "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **when, **self.button.asks(c, k)} for f in c["by"][k]]
+
+    # ---- one campaign under each country's own rules, and a long list of products
+    def by_law(self, who, c, brief, category, link="", today=None, rules=None):
+        """The campaign once for each group of countries that need the same words and age, its budget shared by their number. Countries where it may
+        not run are named with the reason and get nothing. rules: from the country packs (ads_rules). Returns ({campaign: countries}, held, wrong)."""
+        lands = list(dict.fromkeys(k for g in c["groups"] for k in g["who"].get("countries", []))); formats = list(dict.fromkeys(f for g in c["groups"] for f in g["formats"]))
+        rules = {k: country(k).get("ads_rules") for k in lands} if rules is None else rules; r = LAW.split(lands, category, brief, formats, rules); out, bad = {}, []
+        money = Q.split(c["total"], {n: len(g["lands"]) for n, g in enumerate(r["go"])}) if r["go"] else {}
+        for n, g in enumerate(r["go"]):
+            one = {**c, "name": f"{c['name']} {n + 1}" if len(r["go"]) > 1 else c["name"], "total": money[n], "groups": [{**x, "formats": [f for f in x["formats"] if f in g["formats"]], "who": {**x["who"], "countries": [k for k in x["who"]["countries"] if k in g["lands"]], **({"adults": True} if g["age"] else {})}} for x in c["groups"]]}
+            one["groups"] = [x for x in one["groups"] if x["formats"] and x["who"]["countries"]]; i, wrong, _ = self.campaign(who, one, g["brief"], link, today=today)
+            if i: out[i] = g["lands"]
+            else: bad += wrong
+        self._log("adlaw.split", campaigns=len(out), held=len(r["held"])); return out, r["held"], bad
+
+    def stock(self, who_org, k):
+        """The product list of a business at one platform (core/ad_goods.py)."""
+        return self.goods.setdefault((who_org, k), GOODS.Goods())
+    def send_goods(self, org, k, most=100):
+        """Says every change to the platform, the most urgent first; what gets no answer is asked again with the same key. Returns how many are still to be said."""
+        g = self.stock(org, k); a = self._row(org)["accounts"][k]
+        for _ in range(most):
+            if (n := g.next()) is None: return 0
+            try: self.world[k].products(a["ref"], *n)
+            except AdPlatformDown: break
+            g.answered(n[0])
+        return g.left()
 
     # ---- moving in from another tool
     def adopt(self, who, k):
