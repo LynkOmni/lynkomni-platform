@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Magdagdag",
   "bc_a_alone": "Kung kanselahin mo ang isang bahagi, mananatili ang iba.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Ihinto nang {n} araw",
   "bc_v_paused": "Nakahinto nang {n} araw. Hahaba ito nang ganoon ding araw.",
   "bc_v_pay_more": "Magbayad pa ng {amount}",
+  "bc_v_pick_table": "Pindutin ang bakanteng mesa, o hayaang pumili ang restawran.",
   "bc_v_pregnant": "May buntis sa amin",
   "bc_v_r_hall": "Bulwagan para sa event",
   "bc_v_r_meeting": "Silid-pulungan",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "بىر نەرسە قوشۇڭ",
   "bc_a_alone": "بىر بۆلەكنى بىكار قىلسىڭىز، باشقىلىرى قالىدۇ.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "{n} كۈن توختىتىڭ",
   "bc_v_paused": "{n} كۈن توختىتىلدى. شۇنچىلىك كۈن ئۇزىرايدۇ.",
   "bc_v_pay_more": "يەنە {amount} تۆلەڭ",
+  "bc_v_pick_table": "بوش ئۈستەلنى بېسىڭ، ياكى تاللاشنى رېستورانغا قالدۇرۇڭ.",
   "bc_v_pregnant": "بىرى ھامىلىدار",
   "bc_v_r_hall": "پائالىيەت زالى",
   "bc_v_r_meeting": "يىغىن ئۆيى",

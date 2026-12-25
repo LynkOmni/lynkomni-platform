@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Lägg till något",
   "bc_a_alone": "Om du avbokar en del finns de andra kvar.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Pausa i {n} dagar",
   "bc_v_paused": "Pausat i {n} dagar. Det gäller lika många dagar längre.",
   "bc_v_pay_more": "Betala {amount} mer",
+  "bc_v_pick_table": "Tryck på ett ledigt bord, eller låt restaurangen välja.",
   "bc_v_pregnant": "Någon är gravid",
   "bc_v_r_hall": "Sal för fester",
   "bc_v_r_meeting": "Mötesrum",

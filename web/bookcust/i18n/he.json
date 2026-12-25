@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "להוסיף משהו",
   "bc_a_alone": "אם מבטלים חלק אחד, האחרים נשארים.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "להשהות ל-{n} ימים",
   "bc_v_paused": "מושהית ל-{n} ימים. התוקף מתארך באותו מספר ימים.",
   "bc_v_pay_more": "לשלם עוד {amount}",
+  "bc_v_pick_table": "לחצו על שולחן פנוי, או תנו למסעדה לבחור.",
   "bc_v_pregnant": "מישהי בהיריון",
   "bc_v_r_hall": "אולם אירועים",
   "bc_v_r_meeting": "חדר ישיבות",

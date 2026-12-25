@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Adjon hozzá valamit",
   "bc_a_alone": "Ha egy részt lemond, a többi megmarad.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Szünet {n} napra",
   "bc_v_paused": "{n} napig szünetel. Ugyanennyi nappal tovább érvényes.",
   "bc_v_pay_more": "Még {amount} fizetése",
+  "bc_v_pick_table": "Nyomjon meg egy szabad asztalt, vagy bízza a választást az étteremre.",
   "bc_v_pregnant": "Valaki várandós",
   "bc_v_r_hall": "Rendezvényterem",
   "bc_v_r_meeting": "Tárgyaló",

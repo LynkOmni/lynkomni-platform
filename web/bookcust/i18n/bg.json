@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Добавете нещо",
   "bc_a_alone": "Ако отмените една част, другите остават.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Пауза за {n} дни",
   "bc_v_paused": "На пауза за {n} дни. Важи с толкова дни повече.",
   "bc_v_pay_more": "Платете още {amount}",
+  "bc_v_pick_table": "Натиснете свободна маса или оставете ресторанта да избере.",
   "bc_v_pregnant": "Някоя е бременна",
   "bc_v_r_hall": "Зала за събития",
   "bc_v_r_meeting": "Заседателна зала",

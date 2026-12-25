@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Legg til noe",
   "bc_a_alone": "Hvis du avbestiller én del, blir de andre stående.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Sett på pause i {n} dager",
   "bc_v_paused": "På pause i {n} dager. Det varer like mange dager lenger.",
   "bc_v_pay_more": "Betal {amount} mer",
+  "bc_v_pick_table": "Trykk på et ledig bord, eller la restauranten velge.",
   "bc_v_pregnant": "Noen er gravid",
   "bc_v_r_hall": "Sal til arrangementer",
   "bc_v_r_meeting": "Møterom",

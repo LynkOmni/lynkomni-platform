@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "新增其他",
   "bc_a_alone": "取消其中一項，其他的仍然保留。",
@@ -630,6 +630,7 @@
   "bc_v_pause": "暫停 {n} 天",
   "bc_v_paused": "已暫停 {n} 天。有效期順延同樣天數。",
   "bc_v_pay_more": "再付 {amount}",
+  "bc_v_pick_table": "按一張空桌，或讓餐廳為您選擇。",
   "bc_v_pregnant": "有人懷孕",
   "bc_v_r_hall": "活動大廳",
   "bc_v_r_meeting": "會議室",

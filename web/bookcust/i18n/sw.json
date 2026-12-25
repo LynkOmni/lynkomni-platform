@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Ongeza kitu",
   "bc_a_alone": "Ukighairi sehemu moja, nyingine zinabaki.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Isimamishe kwa siku {n}",
   "bc_v_paused": "Imesimamishwa kwa siku {n}. Muda wake unaongezeka kwa siku hizohizo.",
   "bc_v_pay_more": "Lipa {amount} zaidi",
+  "bc_v_pick_table": "Bonyeza meza iliyo wazi, au uache mkahawa uchague.",
   "bc_v_pregnant": "Kuna mjamzito",
   "bc_v_r_hall": "Ukumbi wa hafla",
   "bc_v_r_meeting": "Chumba cha mikutano",

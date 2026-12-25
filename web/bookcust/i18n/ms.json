@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Tambah sesuatu",
   "bc_a_alone": "Jika satu bahagian dibatalkan, yang lain kekal.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Jeda {n} hari",
   "bc_v_paused": "Dijeda {n} hari. Tempohnya bertambah sebanyak itu.",
   "bc_v_pay_more": "Bayar {amount} lagi",
+  "bc_v_pick_table": "Tekan meja kosong, atau biar restoran yang memilih.",
   "bc_v_pregnant": "Ada yang hamil",
   "bc_v_r_hall": "Dewan acara",
   "bc_v_r_meeting": "Bilik mesyuarat",

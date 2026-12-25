@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "다른 것 추가",
   "bc_a_alone": "한 부분을 취소해도 나머지는 그대로입니다.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "{n}일 멈추기",
   "bc_v_paused": "{n}일 동안 멈춤. 같은 날수만큼 더 쓸 수 있습니다.",
   "bc_v_pay_more": "{amount} 더 내기",
+  "bc_v_pick_table": "빈 테이블을 누르거나 식당에 맡기세요.",
   "bc_v_pregnant": "임신한 사람이 있습니다",
   "bc_v_r_hall": "행사장",
   "bc_v_r_meeting": "회의실",

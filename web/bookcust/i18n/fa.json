@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "چیزی اضافه کن",
   "bc_a_alone": "اگر یک بخش را لغو کنید، بقیه می‌مانند.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "{n} روز متوقفش کن",
   "bc_v_paused": "{n} روز متوقف است. به همان اندازه بیشتر اعتبار دارد.",
   "bc_v_pay_more": "{amount} بیشتر بپرداز",
+  "bc_v_pick_table": "یک میز خالی را بزنید، یا بگذارید رستوران انتخاب کند.",
   "bc_v_pregnant": "یکی از ما باردار است",
   "bc_v_r_hall": "سالن مراسم",
   "bc_v_r_meeting": "اتاق جلسه",

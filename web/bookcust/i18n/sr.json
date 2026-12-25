@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Додај нешто",
   "bc_a_alone": "Ако откажете један део, остали остају.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Паузирајте {n} дана",
   "bc_v_paused": "Паузирано {n} дана. Важи исто толико дана дуже.",
   "bc_v_pay_more": "Платите још {amount}",
+  "bc_v_pick_table": "Притисните слободан сто или пустите ресторан да изабере.",
   "bc_v_pregnant": "Нека је трудна",
   "bc_v_r_hall": "Сала за догађаје",
   "bc_v_r_meeting": "Сала за састанке",

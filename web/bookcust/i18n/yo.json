@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Fi nǹkan kún un",
   "bc_a_alone": "Tí o bá fagi lé apá kan, àwọn yòókù yóò wà.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Dá a dúró fún ọjọ́ {n}",
   "bc_v_paused": "A dá a dúró fún ọjọ́ {n}. Yóò gùn sí i ní iye ọjọ́ náà.",
   "bc_v_pay_more": "San {amount} sí i",
+  "bc_v_pick_table": "Tẹ tábìlì tó ṣófo, tàbí jẹ́ kí ilé oúnjẹ yàn fún ọ.",
   "bc_v_pregnant": "Ẹnì kan wà nínú oyún",
   "bc_v_r_hall": "Gbọ̀ngàn ayẹyẹ",
   "bc_v_r_meeting": "Yàrá ìpàdé",

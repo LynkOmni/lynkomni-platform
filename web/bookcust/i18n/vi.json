@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Thêm dịch vụ",
   "bc_a_alone": "Nếu bạn hủy một phần, các phần khác vẫn giữ.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Tạm dừng {n} ngày",
   "bc_v_paused": "Đã tạm dừng {n} ngày. Thẻ dài thêm đúng số ngày đó.",
   "bc_v_pay_more": "Trả thêm {amount}",
+  "bc_v_pick_table": "Bấm một bàn trống, hoặc để nhà hàng chọn.",
   "bc_v_pregnant": "Có người đang mang thai",
   "bc_v_r_hall": "Sảnh sự kiện",
   "bc_v_r_meeting": "Phòng họp",

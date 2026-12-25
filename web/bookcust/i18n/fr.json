@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Ajouter quelque chose",
   "bc_a_alone": "Si vous annulez une partie, les autres restent.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Suspendre {n} jours",
   "bc_v_paused": "Suspendu {n} jours. Il dure d’autant plus longtemps.",
   "bc_v_pay_more": "Payer {amount} de plus",
+  "bc_v_pick_table": "Appuyez sur une table libre, ou laissez le restaurant choisir.",
   "bc_v_pregnant": "Quelqu’un est enceinte",
   "bc_v_r_hall": "Salle de fête",
   "bc_v_r_meeting": "Salle de réunion",

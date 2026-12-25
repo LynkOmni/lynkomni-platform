@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Acrescentar algo",
   "bc_a_alone": "Se cancelar uma parte, as outras ficam.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Pausar por {n} dias",
   "bc_v_paused": "Em pausa por {n} dias. Dura esses mesmos dias a mais.",
   "bc_v_pay_more": "Pagar mais {amount}",
+  "bc_v_pick_table": "Prima uma mesa livre, ou deixe o restaurante escolher.",
   "bc_v_pregnant": "Alguém está grávida",
   "bc_v_r_hall": "Salão para eventos",
   "bc_v_r_meeting": "Sala de reuniões",

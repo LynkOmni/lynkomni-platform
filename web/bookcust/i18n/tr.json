@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Bir şey ekle",
   "bc_a_alone": "Bir bölümü iptal ederseniz diğerleri kalır.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "{n} gün durdur",
   "bc_v_paused": "{n} gün durduruldu. Aynı sayıda gün daha uzun sürer.",
   "bc_v_pay_more": "{amount} daha öde",
+  "bc_v_pick_table": "Boş bir masaya basın ya da seçimi restorana bırakın.",
   "bc_v_pregnant": "Biri hamile",
   "bc_v_r_hall": "Etkinlik salonu",
   "bc_v_r_meeting": "Toplantı odası",

@@ -590,6 +590,7 @@
  "bc_v_next_group": "The next group comes at {time}.",
  "bc_v_no_larger": "No larger table is free. You keep your table.",
  "bc_v_no_table": "No table is free then. Choose another time.",
+ "bc_v_pick_table": "Press a free table, or let the restaurant choose.",
  "bc_v_nobody": "The teacher did not come. You get your money back.",
  "bc_v_nobody_pass": "The teacher did not come. The class is back on your pass.",
  "bc_v_not_free_how": "Choose another day or hour.",

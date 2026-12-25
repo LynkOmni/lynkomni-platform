@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "ሌላ ነገር ያክሉ",
   "bc_a_alone": "አንዱን ክፍል ከሰረዙ ሌሎቹ ይቀራሉ።",
@@ -630,6 +630,7 @@
   "bc_v_pause": "ለ{n} ቀናት ያቁሙት",
   "bc_v_paused": "ለ{n} ቀናት ቆሟል። በዚያው ቀናት ልክ ይራዘማል።",
   "bc_v_pay_more": "{amount} ተጨማሪ ይክፈሉ",
+  "bc_v_pick_table": "ነፃ ጠረጴዛ ይጫኑ፣ ወይም ምግብ ቤቱ እንዲመርጥ ይተዉት።",
   "bc_v_pregnant": "ነፍሰ ጡር የሆነች ሰው አለች",
   "bc_v_r_hall": "የዝግጅት አዳራሽ",
   "bc_v_r_meeting": "የስብሰባ ክፍል",

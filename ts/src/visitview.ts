@@ -9,6 +9,9 @@ import { KlHome, klCover, klPay } from "./courselive.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { noticeHtml } from "./errorbox.js";
+import { llBuilt } from "./layoutlive.js";
+import { PlacePlan } from "./placeplan.js";
+import { pdSvg } from "./plandraw.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import { sqDamage, sqDesks, sqFire, sqMarket } from "./spacelive.js";
 import { RsAllergy, rsEvening } from "./tablelive.js";
@@ -50,9 +53,20 @@ export class VisitPages {
   }
 
   // ---- an evening
+  // ---- the tables as they stand, from the business's own layout
+  /** The room as it was laid out, and which of the two sittings the picture shows. */
+  room: PlacePlan | null = null; private sitting = "1";
+  private rooms(): { name: string; plan: PlacePlan }[] { return this.v.planner.mine.map((m) => ({ name: m.name, plan: this.v.planner.kept(m) })).filter((m) => m.plan.ok && !llBuilt(m.plan) && m.plan.parts.some((p) => p.kind === "table")); }
+  /** The tables of a layout by their names, each with the places that can be used. */
+  private fromRoom(P: PlacePlan): void { this.room = P; this.tables = P.parts.filter((p) => p.kind === "table").map((p) => ({ id: p.name, seats: P.places().filter((x) => x.part === p.id && x.mark !== "closed").length })).filter((x) => x.seats); this.seated = null; }
+  private roomHtml(): string {
+    const v = this.v, l = this.rooms(), S = this.seated, P = this.room, by = new Map([...(S?.seat ?? [])].filter(([, x]) => x.sitting === this.sitting).map(([who, x]) => [x.table, who])), pick = l.length ? `<div class="acl-form">${v.select("vt_vr", "pp_u_layout", l.map((m, i): [string, string] => [String(i), m.name]))}</div>${v.acts(v.btn("vtroom", "pp_u_use"))}` : `<p class="note">${vtEsc(this.t("pp_u_first"))}</p>`;
+    if (!P) return v.section(this.t("pp_u_layout"), pick); const list = P.parts.filter((p) => p.kind === "table" && by.has(p.name)).map((p) => `${p.name}: ${by.get(p.name)!}`);
+    return v.section(this.t("pp_u_layout"), `<div class="pp">${S ? `<div class="pp-tabs" role="tablist" aria-label="${vtEsc(this.t("vt_sitting"))}">${["1", "2"].map((x) => `<button type="button" role="tab" aria-selected="${this.sitting === x}" data-act="of:bo:vtsit:${x}">${vtEsc(`${this.t("vt_sitting")} ${v.digits(Number(x))}`)}</button>`).join("")}</div>` : ""}<div class="pp-box pp-see" tabindex="0" role="region" aria-label="${vtEsc(this.t("pp_plan"))}">${pdSvg(P, { t: this.t, esc: vtEsc, num: (n) => v.digits(n), see: true, state: (x) => (by.has(P.part(x.part)!.name) ? "yours" : "") }, 100, this.t("pp_plan"))}</div>${list.length ? `<p class="note" data-names="off">${vtEsc(list.join(" · "))}</p>` : ""}</div>${pick}`);
+  }
   private tablesPage(): string {
     const v = this.v, S = this.seated, al = this.parties.filter((p) => p.allergy), plan = S ? `<h2>${vtEsc(this.t("vt_seated", { n: S.guests }))}</h2>${v.table(["bd_kind_table", "ho_guest"], [...S.seat].sort(([, a], [, b]) => a.sitting.localeCompare(b.sitting) || a.table.localeCompare(b.table)).map(([p, x]) => [vtEsc(`${x.table} · ${this.t("vt_sitting")} ${x.sitting}`), vtEsc(p)]))}${S.wait.length ? noticeHtml(this.t, { level: "warning", text: this.t("vt_no_table", { list: S.wait.join(", ") }) }) : ""}` : "";
-    return `${plan}${al.length ? v.section(this.t("vt_allergies"), this.rows(al.map((p) => { const o = p.allergy!.open(), i = this.parties.indexOf(p); return { name: `${p.name}: ${p.allergy!.what}`, note: o.length ? this.t("vt_not_read", { list: o.map((w) => this.t(VT_WHERE[w as "kitchen"])).join(", ") }) : this.t("vt_all_read"), ...(o.length ? { end: v.btn(`vtread:${i}:${o[0]}`, "vt_read") } : {}) }; })), "vt_allergy_rule") : ""}${this.tables.length && this.parties.length ? `<div class="acl-form">${v.num("vt_vs", "vt_stay", "120")}</div>${v.acts(v.btn("vtseat", "vt_plan", S ? "secondary" : "primary"))}` : ""}${v.section(this.t("vt_parties"), `${this.rows(this.parties.map((p) => ({ name: p.name, note: `${this.t("bo_guests_n", { n: p.n })} · ${this.t("vt_sitting")} ${p.sit.join(", ")}` })))}${this.gridHtml("parties")}`)}${v.section(this.t("vt_tables"), `${this.rows(this.tables.map((x) => ({ name: x.id, note: `${this.t("cs_f_seats")}: ${x.seats}` })))}${this.gridHtml("tables")}${this.sampleBtn(!!this.tables.length)}`)}`;
+    return `${plan}${this.roomHtml()}${al.length ? v.section(this.t("vt_allergies"), this.rows(al.map((p) => { const o = p.allergy!.open(), i = this.parties.indexOf(p); return { name: `${p.name}: ${p.allergy!.what}`, note: o.length ? this.t("vt_not_read", { list: o.map((w) => this.t(VT_WHERE[w as "kitchen"])).join(", ") }) : this.t("vt_all_read"), ...(o.length ? { end: v.btn(`vtread:${i}:${o[0]}`, "vt_read") } : {}) }; })), "vt_allergy_rule") : ""}${this.tables.length && this.parties.length ? `<div class="acl-form">${v.num("vt_vs", "vt_stay", "120")}</div>${v.acts(v.btn("vtseat", "vt_plan", S ? "secondary" : "primary"))}` : ""}${v.section(this.t("vt_parties"), `${this.rows(this.parties.map((p) => ({ name: p.name, note: `${this.t("bo_guests_n", { n: p.n })} · ${this.t("vt_sitting")} ${p.sit.join(", ")}` })))}${this.gridHtml("parties")}`)}${v.section(this.t("vt_tables"), `${this.rows(this.tables.map((x) => ({ name: x.id, note: `${this.t("cs_f_seats")}: ${x.seats}` })))}${this.gridHtml("tables")}${this.sampleBtn(!!this.tables.length)}`)}`;
   }
 
   // ---- the queue
@@ -101,6 +115,7 @@ export class VisitPages {
       e.off = true; for (const y of g) { const d = r.to.get(y.id); if (d === undefined) y.back = y.paid; else y.tour = others.find((o) => day(bkDate(o.at, v.zone())) === d)!.id; } const owed = r.back.reduce((n, y) => n + y.amount, 0); v.said({ ok: true }); this.told = [this.t("vt_moved", { n: r.to.size }), ...(owed ? [`${this.t("sh_told_back", { amount: this.money(owed) })}.`] : [])]; return true;
     }
     if (k === "vtmissing") { const d = vtTime(f["vt_vd"]), dark = vtTime(f["vt_vk"]); if (Number.isNaN(d) || Number.isNaN(dark)) return this.bad("bo_why_time"); const z = v.zone(), r = tuMissing(bkAt(v.day, d, z), v.now, bkAt(v.day, dark, z), null), at = v.hm(r.search_at); if (r.step === "wait") this.told = [this.t("vt_m_wait", { time: at })]; else this.warn = [this.t(r.step === "call" ? "vt_m_call" : "vt_m_search", { time: at })]; return true; }
+    if (k === "vtsit") { this.sitting = x[0] ?? "1"; return true; } if (k === "vtroom") { if (!v.manages()) return this.no(); const l = this.rooms(), m = l[Number(v.sel("vt_vr", l.map((_, i) => String(i))))]; if (!m) return this.bad("pp_u_first"); this.fromRoom(m.plan); v.said({ ok: true }); return true; }
     if (k === "vtseat") { const m = (f["vt_vs"] ?? "").trim() ? vtInt(f["vt_vs"]) : 120; if (!(m > 0)) return this.bad("bo_why_number"); this.seated = rsEvening(this.tables, [{ id: "1", at: 0, min: m }, { id: "2", at: 0, min: m }], this.parties.map((p) => ({ id: p.name, n: p.n, ok: p.sit })), m); return true; }
     if (k === "vtread") { const p = this.parties[Number(x[0])]; p?.allergy?.read(x[1] ?? "", v.who); return true; }
     if (k === "vtnext") { const l = this.queue.filter((y) => !y.done), id = this.moved.size ? [...l].sort((a, b) => (this.moved.get(a.id) ?? Infinity) - (this.moved.get(b.id) ?? Infinity))[0]?.id ?? null : amNext(l.map((y) => ({ id: y.id, came: Math.min(y.came, v.now), at: y.at })), v.now); if (!id) { this.told = [this.t("vt_nobody_yet")]; return true; } this.queue.find((y) => y.id === id)!.done = true; this.now1 = id; return true; }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Engeza okuthile",
   "bc_a_alone": "Uma ukhansela ingxenye eyodwa, ezinye ziyasala.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Limise izinsuku ezingu-{n}",
   "bc_v_paused": "Limisiwe izinsuku ezingu-{n}. Lengezwa ngazo lezo zinsuku.",
   "bc_v_pay_more": "Khokha u-{amount} owengeziwe",
+  "bc_v_pick_table": "Cindezela itafula elivulekile, noma vumela indawo yokudlela ikhethe.",
   "bc_v_pregnant": "Kukhona okhulelwe",
   "bc_v_r_hall": "Ihholo lemicimbi",
   "bc_v_r_meeting": "Igumbi lemihlangano",

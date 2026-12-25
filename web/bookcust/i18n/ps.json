@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "یو څه زیات کړئ",
   "bc_a_alone": "که یوه برخه لغوه کړئ، نورې پاتې کېږي.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "{n} ورځې یې ودروئ",
   "bc_v_paused": "{n} ورځې درېدلی. همدومره ورځې زیات چلېږي.",
   "bc_v_pay_more": "{amount} نور ورکړئ",
+  "bc_v_pick_table": "یو خالي مېز کېکاږئ، یا رستورانت ته یې پرېږدئ چې وټاکي.",
   "bc_v_pregnant": "یوه مېرمن امېندواره ده",
   "bc_v_r_hall": "د غونډو تالار",
   "bc_v_r_meeting": "د ناستې خونه",

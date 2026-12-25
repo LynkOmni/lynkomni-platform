@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "कुछ जोड़ें",
   "bc_a_alone": "एक हिस्सा रद्द करें तो बाकी बने रहते हैं।",
@@ -630,6 +630,7 @@
   "bc_v_pause": "{n} दिन के लिए रोकें",
   "bc_v_paused": "{n} दिन के लिए रुका है। यह उतने ही दिन ज़्यादा चलता है।",
   "bc_v_pay_more": "{amount} और दें",
+  "bc_v_pick_table": "कोई ख़ाली मेज़ दबाएँ, या रेस्तराँ को चुनने दें।",
   "bc_v_pregnant": "कोई गर्भवती है",
   "bc_v_r_hall": "कार्यक्रम का हॉल",
   "bc_v_r_meeting": "मीटिंग रूम",

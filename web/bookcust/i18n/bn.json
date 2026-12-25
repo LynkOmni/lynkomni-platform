@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "কিছু যোগ করুন",
   "bc_a_alone": "একটি অংশ বাতিল করলে বাকিগুলো থাকে।",
@@ -630,6 +630,7 @@
   "bc_v_pause": "{n} দিন থামান",
   "bc_v_paused": "{n} দিন থামানো আছে। তত দিনই বেশি চলে।",
   "bc_v_pay_more": "আরও {amount} দিন",
+  "bc_v_pick_table": "একটি খালি টেবিলে চাপুন, অথবা রেস্তোরাঁকে বেছে নিতে দিন।",
   "bc_v_pregnant": "কেউ গর্ভবতী",
   "bc_v_r_hall": "অনুষ্ঠানের হল",
   "bc_v_r_meeting": "মিটিং রুম",

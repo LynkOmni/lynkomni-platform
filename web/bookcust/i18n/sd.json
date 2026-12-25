@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "ڪجهه شامل ڪريو",
   "bc_a_alone": "هڪ حصو منسوخ ڪريو ته باقي رهن ٿا.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "{n} ڏينهن لاءِ روڪيو",
   "bc_v_paused": "{n} ڏينهن لاءِ رڪيل. اهو اوترا ئي ڏينهن وڌيڪ هلي ٿو.",
   "bc_v_pay_more": "{amount} وڌيڪ ادا ڪريو",
+  "bc_v_pick_table": "خالي ميز دٻايو، يا ريسٽورنٽ کي چونڊڻ ڏيو.",
   "bc_v_pregnant": "ڪا عورت ڳورهاري آهي",
   "bc_v_r_hall": "تقريبن جو هال",
   "bc_v_r_meeting": "گڏجاڻيءَ جو ڪمرو",

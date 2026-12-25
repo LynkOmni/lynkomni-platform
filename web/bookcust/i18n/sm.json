@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Faʻaopoopo se mea",
   "bc_a_alone": "Afai e te faʻaleaogā se vaega, e tumau isi.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Taofi mo le {n} aso",
   "bc_v_paused": "Ua taofia mo le {n} aso. E umi atu i na aso foʻi.",
   "bc_v_pay_more": "Totogi le {amount} faʻaopoopo",
+  "bc_v_pick_table": "Oomi se laulau avanoa, pe tuʻu i le faleʻaiga e filifili.",
   "bc_v_pregnant": "E iai se tasi e maʻitaga",
   "bc_v_r_hall": "Fale mo faʻafiafiaga",
   "bc_v_r_meeting": "Potu fono",

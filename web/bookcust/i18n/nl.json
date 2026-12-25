@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "0eba290667e414af4a010531af0ea945502ce5f4c77d9863b09024fa15e96fb4",
+ "source_sha256": "365ce069b802b2c0499ab72ab442fb05a24f0e757e4b73a9dcf6e9d0abdc5ac0",
  "texts": {
   "bc_a_add": "Iets toevoegen",
   "bc_a_alone": "Als u een deel annuleert, blijven de andere.",
@@ -630,6 +630,7 @@
   "bc_v_pause": "Pauzeren voor {n} dagen",
   "bc_v_paused": "Gepauzeerd voor {n} dagen. De pas geldt even veel dagen langer.",
   "bc_v_pay_more": "{amount} meer betalen",
+  "bc_v_pick_table": "Druk op een vrije tafel, of laat het restaurant kiezen.",
   "bc_v_pregnant": "Iemand is zwanger",
   "bc_v_r_hall": "Zaal voor feesten",
   "bc_v_r_meeting": "Vergaderruimte",
