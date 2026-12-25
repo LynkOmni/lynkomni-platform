@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "Votre compte sera fermé",
   "em_account_created": "Votre compte LynkOmni est prêt",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Votre journée en chiffres",
   "em_passkey_added": "Une clé d'accès a été ajoutée à votre compte",
   "em_passkey_removed": "Une clé d'accès a été retirée de votre compte",
-  "em_payout_change_requested": "Un changement du lieu où vous êtes payé est en attente",
+  "em_payout_change_requested": "Un changement du compte qui reçoit votre argent est en attente",
   "em_please_sign": "Un document attend votre signature",
   "em_receipt": "Votre reçu",
   "em_recovery_attempts_blocked": "Nous avons bloqué des tentatives d'accès à votre compte",

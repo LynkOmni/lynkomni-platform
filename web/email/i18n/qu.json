@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "Cuentayki wichqasqa kanqa",
   "em_account_created": "LynkOmni cuentayki listoña",
@@ -59,7 +59,7 @@
   "em_owner_summary": "P'unchawniyki yupaykunapi",
   "em_passkey_added": "Yaykuna llave cuentaykiman yapasqa",
   "em_passkey_removed": "Yaykuna llave cuentaykimanta qichusqa",
-  "em_payout_change_requested": "Maypi pagasqa kasqaykita tikray suyachkan",
+  "em_payout_change_requested": "Qullqiyki chayana cuenta tikrayqa suyachkanmi",
   "em_please_sign": "Huk qillqa rurukayniykita suyachkan",
   "em_receipt": "Reciboyki",
   "em_recovery_attempts_blocked": "Cuentaykiman yaykuy munasqankuta hark'arqayku",

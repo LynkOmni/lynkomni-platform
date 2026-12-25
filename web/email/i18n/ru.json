@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "Ваш аккаунт будет закрыт",
   "em_account_created": "Ваш аккаунт LynkOmni готов",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Ваш день в цифрах",
   "em_passkey_added": "В ваш аккаунт добавлен ключ доступа",
   "em_passkey_removed": "Из вашего аккаунта удалён ключ доступа",
-  "em_payout_change_requested": "Изменение места выплат ожидает",
+  "em_payout_change_requested": "Изменение счёта, на который поступают ваши деньги, ожидает",
   "em_please_sign": "Документ ждёт вашей подписи",
   "em_receipt": "Ваш чек",
   "em_recovery_attempts_blocked": "Мы заблокировали попытки войти в ваш аккаунт",

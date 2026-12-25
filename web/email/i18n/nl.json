@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "Uw account wordt gesloten",
   "em_account_created": "Uw LynkOmni-account is klaar",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Uw dag in cijfers",
   "em_passkey_added": "Er is een passkey aan uw account toegevoegd",
   "em_passkey_removed": "Er is een passkey van uw account verwijderd",
-  "em_payout_change_requested": "Een wijziging van waar u wordt uitbetaald wacht",
+  "em_payout_change_requested": "Een wijziging van de rekening waarop u uw geld ontvangt wacht",
   "em_please_sign": "Een document wacht op uw handtekening",
   "em_receipt": "Uw bon",
   "em_recovery_attempts_blocked": "We hebben pogingen om in uw account te komen geblokkeerd",

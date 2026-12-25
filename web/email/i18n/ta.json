@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "உங்கள் கணக்கு மூடப்படும்",
   "em_account_created": "உங்கள் LynkOmni கணக்கு தயார்",
@@ -59,7 +59,7 @@
   "em_owner_summary": "எண்களில் உங்கள் நாள்",
   "em_passkey_added": "உங்கள் கணக்கில் ஒரு கடவுச்சாவி சேர்க்கப்பட்டது",
   "em_passkey_removed": "உங்கள் கணக்கிலிருந்து ஒரு கடவுச்சாவி நீக்கப்பட்டது",
-  "em_payout_change_requested": "நீங்கள் பணம் பெறும் இடத்தின் மாற்றம் காத்திருக்கிறது",
+  "em_payout_change_requested": "உங்கள் பணம் வரும் கணக்கின் மாற்றம் காத்திருக்கிறது",
   "em_please_sign": "ஒரு ஆவணம் உங்கள் கையொப்பத்திற்குக் காத்திருக்கிறது",
   "em_receipt": "உங்கள் ரசீது",
   "em_recovery_attempts_blocked": "உங்கள் கணக்கில் நுழையும் முயற்சிகளைத் தடுத்தோம்",

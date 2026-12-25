@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "Ваш уліковы запіс будзе закрыты",
   "em_account_created": "Ваш уліковы запіс LynkOmni гатовы",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Ваш дзень у лічбах",
   "em_passkey_added": "Ва ўліковы запіс дададзены ключ доступу",
   "em_passkey_removed": "З уліковага запісу выдалены ключ доступу",
-  "em_payout_change_requested": "Змена месца выплат чакае",
+  "em_payout_change_requested": "Чакае змена рахунку, на які паступаюць вашы грошы",
   "em_please_sign": "Дакумент чакае вашага подпісу",
   "em_receipt": "Ваш чэк",
   "em_recovery_attempts_blocked": "Мы заблакавалі спробы ўвайсці ў ваш уліковы запіс",

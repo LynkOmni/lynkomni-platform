@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "ستاسو حساب به وتړل شي",
   "em_account_created": "ستاسو د LynkOmni حساب چمتو دی",
@@ -59,7 +59,7 @@
   "em_owner_summary": "ستاسو ورځ په شمېرو کې",
   "em_passkey_added": "ستاسو حساب ته د ننوتلو کیلي زیاته شوه",
   "em_passkey_removed": "ستاسو له حسابه د ننوتلو کیلي لرې شوه",
-  "em_payout_change_requested": "ستاسو د تادیې د ځای بدلون په تمه دی",
+  "em_payout_change_requested": "د هغه حساب بدلون چې ستاسو پیسې ورته ځي په تمه دی",
   "em_please_sign": "یو سند ستاسو لاسلیک ته انتظار باسي",
   "em_receipt": "ستاسو رسید",
   "em_recovery_attempts_blocked": "موږ ستاسو حساب ته د ننوتلو هڅې بندې کړې",

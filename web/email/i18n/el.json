@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "Ο λογαριασμός σας θα κλείσει",
   "em_account_created": "Ο λογαριασμός σας στο LynkOmni είναι έτοιμος",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Η μέρα σας σε αριθμούς",
   "em_passkey_added": "Προστέθηκε κλειδί πρόσβασης στον λογαριασμό σας",
   "em_passkey_removed": "Αφαιρέθηκε κλειδί πρόσβασης από τον λογαριασμό σας",
-  "em_payout_change_requested": "Μια αλλαγή στο πού πληρώνεστε περιμένει",
+  "em_payout_change_requested": "Εκκρεμεί αλλαγή του λογαριασμού στον οποίο πληρώνεστε",
   "em_please_sign": "Ένα έγγραφο περιμένει την υπογραφή σας",
   "em_receipt": "Η απόδειξή σας",
   "em_recovery_attempts_blocked": "Αποκλείσαμε προσπάθειες εισόδου στον λογαριασμό σας",

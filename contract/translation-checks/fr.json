@@ -210,20 +210,6 @@
    "retranslated": 0,
    "texts": 68
   },
-  "ideas": {
-   "checks": [
-    "counts",
-    "crucial",
-    "glossary",
-    "meaning",
-    "two_passes",
-    "voice"
-   ],
-   "date": "2026-12-22",
-   "fingerprint": "d65e4940bfa3669ade5d548d8ae08d221e2032305c77c9073dd674aefb25543d",
-   "retranslated": 1,
-   "texts": 83
-  },
   "kitchen-screen": {
    "checks": [
     "counts",
@@ -560,20 +546,6 @@
    "retranslated": 1,
    "texts": 151
   },
-  "shell": {
-   "checks": [
-    "counts",
-    "crucial",
-    "glossary",
-    "meaning",
-    "two_passes",
-    "voice"
-   ],
-   "date": "2026-12-24",
-   "fingerprint": "be274087c87ea173f3bc7020abf3dfadaeeabb3226b84b4fd19386f26fc91cef",
-   "retranslated": 28,
-   "texts": 1571
-  },
   "status-page": {
    "checks": [
     "counts",
@@ -699,20 +671,6 @@
    "fingerprint": "a4856214e02edf7383ebf42a58d5d3b08182a731ccbc9997569c1f167afc60f0",
    "retranslated": 3,
    "texts": 323
-  },
-  "work": {
-   "checks": [
-    "counts",
-    "crucial",
-    "glossary",
-    "meaning",
-    "two_passes",
-    "voice"
-   ],
-   "date": "2026-12-24",
-   "fingerprint": "947ae3310d145e524a3e75bdf8b87069ff5c5f9fca1e8165d54882b71f147274",
-   "retranslated": 0,
-   "texts": 1485
   }
  },
  "voice": "vous (polite form)"

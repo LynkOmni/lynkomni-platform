@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "Akaunti yako itafungwa",
   "em_account_created": "Akaunti yako ya LynkOmni iko tayari",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Siku yako kwa takwimu",
   "em_passkey_added": "Ufunguo wa siri umeongezwa kwenye akaunti yako",
   "em_passkey_removed": "Ufunguo wa siri umeondolewa kwenye akaunti yako",
-  "em_payout_change_requested": "Badiliko la mahali unapolipwa linasubiri",
+  "em_payout_change_requested": "Badiliko la akaunti inayopokea pesa zako linasubiri",
   "em_please_sign": "Hati inasubiri sahihi yako",
   "em_receipt": "Risiti yako",
   "em_recovery_attempts_blocked": "Tumezuia majaribio ya kuingia kwenye akaunti yako",

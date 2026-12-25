@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "A fiókja be fog zárulni",
   "em_account_created": "A LynkOmni fiókja elkészült",
@@ -59,7 +59,7 @@
   "em_owner_summary": "A napja számokban",
   "em_passkey_added": "Hozzáférési kulcs került a fiókjába",
   "em_passkey_removed": "Eltávolítottak egy hozzáférési kulcsot a fiókjából",
-  "em_payout_change_requested": "Várakozik egy kifizetési hely módosítása",
+  "em_payout_change_requested": "Várakozik annak a számlának a módosítása, amelyre a pénze érkezik",
   "em_please_sign": "Egy dokumentum az aláírására vár",
   "em_receipt": "A nyugtája",
   "em_recovery_attempts_blocked": "Megakadályoztuk, hogy belépjenek a fiókjába",

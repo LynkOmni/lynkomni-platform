@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "A máa ti àkántì yín",
   "em_account_created": "Àkántì LynkOmni yín ti ṣetán",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Ọjọ́ yín nínú nọ́ńbà",
   "em_passkey_added": "A fi kọ́kọ́rọ́ ìwọlé kún àkántì yín",
   "em_passkey_removed": "A yọ kọ́kọ́rọ́ ìwọlé kúrò nínú àkántì yín",
-  "em_payout_change_requested": "Ìyípadà ibi tí a ti ń san owó fún yín ń dúró",
+  "em_payout_change_requested": "Ìyípadà àkáǹtì tí owó yín ń wọlé sí ń dúró",
   "em_please_sign": "Ìwé kan ń dúró de ìbuwọ́lù yín",
   "em_receipt": "Rìsíìtì yín",
   "em_recovery_attempts_blocked": "A dí àwọn ìgbìyànjú láti wọ àkántì yín",

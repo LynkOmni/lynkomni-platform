@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "سيُغلق حسابك",
   "em_account_created": "حسابك في LynkOmni جاهز",
@@ -59,7 +59,7 @@
   "em_owner_summary": "يومك بالأرقام",
   "em_passkey_added": "أُضيف مفتاح مرور إلى حسابك",
   "em_passkey_removed": "أُزيل مفتاح مرور من حسابك",
-  "em_payout_change_requested": "تغيير مكان استلام مدفوعاتك في الانتظار",
+  "em_payout_change_requested": "طلب تغيير الحساب الذي تُدفع إليه أموالك قيد الانتظار",
   "em_please_sign": "مستند ينتظر توقيعك",
   "em_receipt": "إيصالك",
   "em_recovery_attempts_blocked": "حظرنا محاولات للدخول إلى حسابك",
