@@ -1,6 +1,6 @@
 """ADS-01 to ADS-40, the difficult enterprise tasks of LynkAds (project doc claude/lynkomni-ads-manager.md, BEAT THE MARKET; build section 12), on
 practice platforms. The expected figures are worked by hand first and stand beside each check. What is not here has not been run."""
-import os, random, unittest
+import os, random, time, unittest
 from fractions import Fraction as Fr
 from unittest import mock
 
@@ -446,6 +446,130 @@ class World(unittest.TestCase):
         self.world(["google"]); s = self.p.ad_sales; s.add_money("una", "k1", 5_000); s.money_answer("m1", "k1", True); s.purse("m1").held["x"] = 500
         with mock.patch.object(s, "used", lambda org: {"x": 300}):
             self.assertEqual(s.money_disputed("m1", "k1"), ""); self.assertEqual((s.balance("m1")["owed"], s.balance("m1")["free"]), (300, -300)); s.add_money("una", "k2", 2_000); s.money_answer("m1", "k2", True); self.assertEqual((s.balance("m1")["owed"], s.balance("m1")["left"]), (0, 1_700))
+
+    def test_ads_04_one_photo_and_one_video_for_every_size(self):
+        # a 3840 x 2160 photo with a face, a loaf and words in the middle third, and one with a face at the left edge and words at the right edge. Every shape of every format of all 15 families: nothing marked is cut anywhere.
+        # By hand, square: 2160 wide, the marks run from 1400 to 2440, their middle is 1920, so it starts at 840. The wide-apart one cannot be cut to a tall shape: whole on 1080 x 1920, 607 high, between 269 and 1248: from 455
+        from core import ad_cut as C, ad_formats as F
+        near = [[1400, 700, 300, 400], [1800, 900, 400, 400], [1700, 1350, 740, 90]]; far = [[60, 300, 400, 500], [3300, 900, 480, 200]]; shapes = {(f, s) for f, x in F.FORMAT.items() for s in x["shapes"]}; self.assertEqual(len({s for _, s in shapes}), len(F.R["ratios"])); n = 0
+        for f, s in shapes:
+            for keep in (near, far):
+                p = C.place(s, 3840, 2160, keep); n += 1; self.assertTrue(p["fine"], (f, s)); self.assertTrue(all(C.seen(p, k) for k in keep), (f, s, p)); a, b = F.R["ratios"][s]; w, h = p["box"][2:] if p["how"] == "cut" else p["on"]; self.assertLess(abs(w * b - h * a), max(a, b) + max(w, h) // 100)
+        self.assertEqual(C.place("sq", 3840, 2160, near), {"how": "cut", "box": [840, 0, 2160, 2160], "fine": True}); self.assertEqual(C.place("v", 3840, 2160, far), {"how": "whole", "on": [1080, 1920], "box": [0, 455, 1080, 607], "fine": True}); self.assertGreater(n, 100)
+        r = random.Random(4)                                                             # and 5,000 photos with marks anywhere: never one cut mark, and in a tall place none under the platform's own buttons
+        for _ in range(5_000):
+            w, h = r.randrange(700, 5_000), r.randrange(700, 5_000); keep = [[x := r.randrange(w - 60), y := r.randrange(h - 60), r.randrange(20, w - x + 1), r.randrange(20, h - y + 1)] for _ in range(r.randrange(1, 4))]
+            for s in F.R["ratios"]:
+                p = C.place(s, w, h, keep); self.assertTrue(all(C.seen(p, k) for k in keep)); x, y, bw, bh = p["box"]; W, H = (w, h) if p["how"] == "cut" else p["on"]; self.assertTrue(x >= 0 and y >= 0 and x + bw <= W and y + bh <= H)
+                if s == "v" and p["how"] == "cut": self.assertTrue(all((k[1] - y) * 100 >= 14 * bh and (k[1] + k[3] - y) * 100 <= 65 * bh for k in keep))
+        lines = [[0, 4_000, "Up at four"], [4_500, 9_000, "Hands in the dough"], [9_000, 13_000, "Out at six"], [14_000, 19_000, "Today two for one"], [20_000, 27_000, "Come by"], [27_500, 30_000, "Bakery"]]; must = [14_000, 19_000]       # one video of 30 seconds
+        for f, x in F.FORMAT.items():
+            if "seconds" not in x: continue
+            lo, hi = x["seconds"][0] * 1000, x["seconds"][1] * 1000; q = C.shorter(30_000, lo, hi, lines, must)
+            if lo > 30_000: self.assertIsNone(q); continue
+            self.assertIsNotNone(q, f); a, z = q["piece"]; self.assertTrue(lo <= z - a <= hi and a <= 14_000 and z >= 19_000, f); self.assertEqual([t for _, _, t in q["lines"]], [t for u, v, t in lines if u >= a and v <= z]); self.assertFalse([1 for u, v, _ in lines if u < a < v or u < z < v])      # no caption cut in two or out of time
+            self.assertTrue(all(0 <= u < v <= z - a for u, v, _ in q["lines"]))
+
+    def test_ads_32_tv_sound_and_street_screens_beside_social(self):
+        # TV $24.00, radio $6.50 and street $9.00 for 1,000 times. Nothing starts without a yes to each price; a price that changed or is too old needs a new yes. Seen by: TV people 0 to 59,999, sound 40,000 to 79,999, social 70,000 to 129,999: 160,000 added up, 130,000 different.
+        # The street partner does not allow it: 500,000 times shown stands beside
+        import hashlib
+        names = ["meta", "open_market", "radio", "streets"]; self.world(names); t0 = 1_800_000_000; self.w["open_market"].offer = {"id": "p1", "cents": 2_400, "least": 50_000, "until": t0 + 86_400}; self.w["radio"].offer = {"id": "r1", "cents": 650, "least": 10_000, "until": t0 + 86_400}; self.w["streets"].offer = {"id": "s1", "cents": 900, "least": 5_000, "until": t0 + 60}
+        fs = ["meta_feed", "market_tv", "radio_spot", "street_screen"]; b = {**BRIEF, "files": [{"w": 3840, "h": 2160, "ms": 15_000}]}; c = {"name": "Big", "goal": "seen", "total": 4_000_000, "start": 40_000, "end": 40_029, "groups": [{"formats": fs, "weight": 1, "hours": [], "who": {"countries": ["RW"]}}]}
+        go = lambda yes, now=t0: self.x.campaign("una", c, b, today=39_990, prices=yes, now=now); seen = self.x.offers("una", fs, ["RW"], 4_000_000); self.assertEqual({k: v["cents"] for k, v in seen.items()}, {"open_market": 2_400, "radio": 650, "streets": 900})                      # noqa: E731
+        yes = {k: v["id"] for k, v in seen.items()}; self.assertEqual(go({})[1], [[-1, "price", k, "none"] for k in ("open_market", "radio", "streets")]); self.assertEqual(go(yes, t0 + 61)[1], [[-1, "price", "streets", "late"]]); self.w["open_market"].offer = {**self.w["open_market"].offer, "id": "p2", "cents": 2_600}
+        self.assertEqual(go(yes)[1], [[-1, "price", "open_market", "changed"]]); self.assertFalse(any(w.camps for w in self.w.values())); i, bad, left = go({**yes, "open_market": "p2"}); self.assertEqual((bad, left), ([], {})); self.assertTrue(all(len(w.camps) == 1 for w in self.w.values())); self.assertLessEqual(self.there(i), 4_000_000)
+        from core.ad_meet import sample
+        words = []; crowd = lambda a, z: lambda word: (words.append(word), {"seen": (z - a) * 3, "marks": sample(int.from_bytes(hashlib.blake2b(f"{word}{n}".encode(), digest_size=8).digest(), "big") >> 4 for n in range(a, z))})[1]                                                    # noqa: E731
+        self.w["open_market"].crowd, self.w["radio"].crowd, self.w["meta"].crowd, self.w["streets"].crowd = crowd(0, 60_000), crowd(40_000, 80_000), crowd(70_000, 130_000), lambda word: {"seen": 500_000, "marks": None}
+        m = self.x.people_met("una", i); self.assertEqual(m["beside"], {"streets": 500_000}); self.assertFalse(m["exact"]); self.assertLess(abs(m["people"] - 130_000), 6_500); self.assertLess(abs(m["added"] - 160_000), 8_000); self.assertEqual(len(set(words)), 1)      # within 5 of 100, agreed beforehand
+        self.w["open_market"].crowd, self.w["radio"].crowd, self.w["meta"].crowd = crowd(0, 600), crowd(400, 800), crowd(700, 1_300); m = self.x.people_met("una", i); self.assertEqual((m["people"], m["added"], m["exact"]), (1_300, 1_600, True)); j = go({**yes, "open_market": "p2"})[0]; self.x.people_met("una", j); self.assertEqual(len(set(words)), 2)      # another campaign, another word: marks cannot be joined
+
+    def test_ads_36_emails_and_texts_to_two_million_people(self):
+        # 2,000,000 people in four countries: 1 of 5 has no yes at all, 2 of 5 an email yes, 1 of 5 a text yes, 1 of 5 both. Texts cost $2.00 for 100; $6,000 is agreed, enough for 300,000 texts of the 400,000 people who only get texts.
+        # One look an hour for ten days, the partner away at times and answers lost, 1,000 people say no on day 2 and 50,000 buy. By hand: at most 2 for one offer, 3 in a week, none at night, none after a no
+        from core.locale import in_quiet_hours
+        from core.regions import COUNTRIES
+        from services.ad_letters import CrmPeople, SandboxLetterPartner
+        self.world([]); N = 2_000_000; lands = [k for k in ("RW", "BR", "JP", "US") if k in COUNTRIES] + sorted(COUNTRIES)[:4]; lands = lands[:4]; YES = ({}, {"email"}, {"email"}, {"text"}, {"email", "text"}); gone = set(); test = self
+        class Book:
+            now = 0
+            at = ""
+            def rows(self): return ((n, lands[n % 4]) for n in range(N))
+            def yes(self, n): return {} if n in gone else {w: n for w in YES[n % 5]}
+        class Partner(SandboxLetterPartner):
+            got, texts, first, late = bytearray(N), 0, {}, 0
+            def send(self, key, way, words, refs):
+                new = key not in self.seen
+                try: return super().send(key, way, words, refs)
+                finally:
+                    if new and key in self.seen:
+                        self.out.clear(); self.texts += len(refs) if way == "text" else 0; test.assertFalse([k for k in lands if in_quiet_hours(book.at, k) and any(n % 4 == lands.index(k) for n in refs)])
+                        for n in refs: self.got[n] += 1; self.late += n in gone; test.assertIn(way, YES[n % 5])
+        book, w = Book(), Partner(); clock = lambda t: setattr(book, "at", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))) or t; li = self.x.letters; li.partner = w; t0 = 1_800_000_000 // 86_400 * 86_400; i = li.start("una", "easter", book, {"email": "Two for one", "text": "Two for one"}, 600_000); tot = {}
+        for h in range(0, 240, 3):
+            book.now = t0 + h * 3_600; book.at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(book.now)); w.down = {5: "before", 7: True, 26: True}.get(h // 3, False)
+            if h == 48: gone.update(range(1, 10_000, 10))
+            if h == 30: li.runs[i]["bought"].update(range(0, N, 40))
+            for k, v in li.tick(i, book.now).items(): tot[k] = tot.get(k, 0) + v
+        only, both = N // 5, 3 * N // 5; self.assertEqual((w.late, max(w.got)), (0, 2)); self.assertEqual(sum(map(bool, (w.got[n] for n in range(0, N, 5)))), 0); self.assertEqual(w.texts, 300_000); self.assertEqual(li.runs[i]["used"], 60_000_000); self.assertEqual(li.runs[i]["sent"]["text"], 300_000)
+        mail = sum(w.got[n] for n in range(N) if n % 5 in (1, 2, 4)); self.assertLessEqual(mail, 2 * both); self.assertGreater(mail, 2 * both - 60_000); self.assertEqual(li.runs[i]["sent"]["email"], mail); self.assertGreater(tot["asleep"], 0)
+        j = li.start("una", "summer", book, {"email": "New"}, 0); li.runs[i]["over"] = True; r = li.tick(j, clock(t0 + 13 * 3_600 + 8 * 86_400)); self.assertEqual(sum(w.got) - mail - 300_000, r["sent"])
+        for d in (9, 12): li.tick(j, clock(t0 + 13 * 3_600 + d * 86_400))
+        self.assertLessEqual(max(w.got), 4)                                              # two offers, each at most twice
+        crm = self.p.crm; crm.recs.put("r1", {"merchant": "m1", "email_ref": "v1", "consents": [{"channel": "email", "basis": "asked", "withdrawn": False}]}); crm.recs.put("r2", {"merchant": "m1", "email_ref": "v2", "consents": []}); people = CrmPeople(crm, "m1"); self.assertEqual([people.yes(r) for r in ("r1", "r2")], [{"email": "v1"}, {}])
+        self.assertEqual({k: li.quote("una", people)[k] for k in ("email", "text", "none", "cents")}, {"email": 1, "text": 0, "none": 1, "cents": 0})
+
+    def test_ads_38_start_follow_and_stop_from_a_phone_with_buttons(self):
+        # Mama Ana: 1, her second product, $2.00 a day, 7 days: the most is $14.00 and it stands on the page before the PIN. Two wrong PINs start nothing. Later $3.10 spent; 2, the ad, 1: stopped
+        from core import ad_phone as A
+        self.world(["google"]); pins = iter(["wrong", "wrong", "ok"]); runs = {}; usd = lambda c: f"${c // 100}.{c % 100:02d}"                                                                                     # noqa: E731
+        def one(i): r = self.x.report("una", i); return {"spent": r["spent"], "most": r["total"], "people": 0, "state": "off" if r["over"] or not self.x.not_stopped(i) else "on"}
+        ctx = {"items": [(f"L{n}", f"Bread {n}") for n in range(6)], "money": usd, "pin": lambda t: next(pins), "one": one, "ads": []}; s, said = A.start(), []
+        def key(t):
+            nonlocal s
+            s, end, act = A.step(s, t, ctx); lines = A.page(s, ctx); said.append(lines); self.assertLessEqual(len(lines), 7)
+            if act and "start" in act:
+                self.assertIn(("ap_most", {"money": "$14.00", "days": 7}), said[-2]); item, cents, days = act["start"]; i = self.start(["google"], cents * days, name=item); runs[i] = item; ctx["ads"].append((i, item))
+            if act and "stop" in act: self.x.stop("una", act["stop"])
+            if end: s = A.start()
+            return end
+        for t in ("1", "9", "0", "1", "2", "2", "2"): self.assertFalse(key(t))
+        self.assertEqual(s["item"], "L1"); self.assertEqual([key(t) for t in ("1111", "2222")], [False, False]); self.assertEqual(runs, {}); self.assertTrue(key("4321")); self.assertEqual(list(runs.values()), ["L1"]); i = list(runs)[0]; self.assertEqual(self.there(i), 1_400)
+        self.w["google"].spend(310); self.x.look(i); [key(t) for t in ("2", "1")]; self.assertIn(("ap_spent", {"money": "$3.10", "most": "$14.00", "people": 0}), said[-1]); self.assertTrue(key("1")); self.assertEqual(self.x.not_stopped(i), []); [key(t) for t in ("2", "1")]; self.assertEqual(said[-1][0], ("ap_off", {}))
+        self.assertFalse([k for k, _ in said[-1] if k == "ap_stop"]); r = random.Random(38)
+        for _ in range(20_000): q = A.step(s, r.choice("0123456789*#x") + r.choice(["", "", "0", "9"]), {**ctx, "pin": lambda t: "wrong"}); self.assertIsNone(q[2]); s = A.start() if q[1] else q[0]; A.page(s, ctx)      # any keys at all: no ad without the right PIN, no dead end
+
+    def test_ads_40_the_grand_test(self):
+        # $20,000,000 over 40 countries and 12 platforms for a week, 1,000,000 products. Day 2: one platform away for 20 hours. Day 3: one account blocked. Day 4: five countries want a line, two forbid it. By hand: 37 countries without a rule stay together, so 40 x $500,000;
+        # after the change 33 without a line, 5 with it, 2 held; never a cent over $20,000,000, whatever is spent before
+        from core.regions import COUNTRIES
+        names = list(FORMAT); self.world(names, {"linkedin": ("RWF", (13, 1))}); lands = sorted(COUNTRIES)[:40]; total = 2_000_000_000; d = 40_000; ok = {k: {"confirmed": True} for k in lands}; r = random.Random(40)
+        self.assertEqual(len(lands), 40)
+        for k in ("google", "meta"):
+            g = self.x.stock("m1", k)
+            for n in range(1_000_000): g.set(f"p{n}", 100 + n % 900, 5)
+            self.assertEqual(self.x.send_goods("m1", k, 1_000), 0)
+        c = {"name": "World", "goal": "visits", "total": total, "start": d, "end": d + 6, "groups": [{"formats": [FORMAT[k] for k in names], "weight": 1, "hours": [], "who": {"countries": lands}}]}
+        out, held, bad = self.x.by_law("una", c, BRIEF, "alcohol", today=d - 1, rules=ok); self.assertEqual((len(out), held, bad), (1, [], [])); i = next(iter(out)); ours = [i]; whole = lambda: sum(max(Fr(q["limit"]), Fr(q["spent"])) * w.per_cent[1] / w.per_cent[0] for w in self.w.values() for q in w.camps.values())            # noqa: E731
+        spent = lambda: sum(Fr(q["spent"] * w.per_cent[1], w.per_cent[0]) for w in self.w.values() for q in w.camps.values()); new = None                                                                                    # noqa: E731
+        rules = {**ok, **{k: {"confirmed": True, "must": {"alcohol": "18+"}, "age": {"alcohol": 18}} for k in lands[:5]}, **{k: {"confirmed": True, "off": ["alcohol"]} for k in lands[5:7]}}; b = {**BRIEF, "words": {**BRIEF["words"]}}
+        for h in range(7 * 24):
+            self.w["tiktok"].down = 24 <= h < 44 or 72 <= h < 75
+            if h == 48: q = next(iter(self.w["snapchat"].camps.values())); self.x.look(i); q.update(state="blocked", why="policy", limit=q["spent"])
+            if h >= 72 and i in self.x.laws:
+                a = self.x.law_look("una", i, rules, today=d + h // 24)
+                if a["stopped"]: new = a; ours += list(a["new"]); at = h
+                else: self.assertFalse(any(q["state"] == "running" and k not in ("tiktok",) for k, w in self.w.items() for q in w.camps.values()))
+            for k in names: n = r.randrange(200_000, 700_000); self.w[k].spend(n * self.w[k].per_cent[0], n // 30)
+            for z in ours: self.x.turn(z); self.x.look(z)
+            if h % 24 == 23: [self.x.day(z, d + h // 24) for z in ours]
+            for k in ("google", "meta"): g = self.x.stock("m1", k); [g.set(f"p{r.randrange(1_000_000)}", 50, r.randrange(2)) for _ in range(300)]; self.x.send_goods("m1", k)
+            self.assertLessEqual(spent(), total); self.assertLessEqual(whole(), total)
+        self.assertIsNotNone(new); self.assertEqual(at, 75); self.assertEqual(sorted(map(len, new["new"].values())), [5, 33]); self.assertEqual([x[:2] for x in new["held"]], [[k, "off"] for k in lands[5:7]]); self.assertNotIn("wrong", new)
+        for z in new["new"]:
+            for k, ref in self.x.camps[z]["refs"].items(): self.assertFalse({x for a in self.w[k].camps[ref]["sent"] for x in a["who"]["countries"]} & set(lands[5:7]))
+        self.assertTrue(all(len(w.camps) <= 3 for w in self.w.values())); shop = self.x.stock("m1", "google"); self.assertEqual(len(self.w["google"].shelf), 1_000_000); self.assertEqual(shop.left(), 0); self.assertGreater(spent(), total // 2)
 
 
 if __name__ == "__main__": unittest.main()

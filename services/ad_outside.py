@@ -1,16 +1,17 @@
 """One campaign on every platform, in the cloud (LynkAds; build section 12), on core/ad_formats.py and core/ad_reach.py and the platforms of
 services/ad_platforms.py. It works for a business that uses nothing else of LynkOmni: orders come from LynkCart and LynkPOS when those are
 joined, and otherwise from the business's own shop through order(). The log holds codes and whole numbers, never an advert's words."""
-import time
+import secrets, time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_credit as CREDIT, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_plan as P, ad_reach as Q, ad_results as T
+from core import ad_campaign as K, ad_credit as CREDIT, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_meet as MEET, ad_plan as P, ad_reach as Q, ad_results as T
 from core.regions import country, enabled
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
 from services.ad_button import AdButton
 from services.ad_creators import AdCreators
 from services.ad_control import AdControl
 from services.ad_inbox import AdInbox
+from services.ad_letters import AdLetters
 from services.ad_lists import AdLists
 from services.ad_share import AdLift, AdShare
 from services.ad_world import AdWorld
@@ -21,7 +22,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -76,11 +77,12 @@ class AdOutside:
         return M.state({"start": days[0], "end": days[1], "total": c["whole"], "spent": sum(x["spent"] for x in r.p.values()), **({"out": self._now(c)} if self._now(c) < c["whole"] else {}), "stopping": r.stopping, "why": c["why"], "rows": [{"state": x["state"], "hours": c["of"][k]["hours"]} for k, x in r.p.items()]}, day, (now + 3 * 1440) % K.WEEK)
 
     # ---- a campaign
-    def start(self, who, name, brief, formats, total, weights=None, link="", refused=(), inside=None, groups=None, days=None, pace=False, busy=(), today=None, shared=None, button=None):
+    def start(self, who, name, brief, formats, total, weights=None, link="", refused=(), inside=None, groups=None, days=None, pace=False, busy=(), today=None, shared=None, button=None, booked=()):
         """Send one campaign. Returns (its id, {format: what it misses}); a format that misses something is left out and named.
         inside: what LynkOmni's own places need (services/ad_platforms.py LynkOmniPlaces); without it the campaign is outside only.
         pace: the money goes day by day, more of it on busy days (core/ad_plan.py); without it, and without a ceiling, all of it is usable at once."""
         org = self._org(who); o = self._row(org); ready = self.plan(who, brief, refused)["ready"]
+        ready.update({f: F.misses(f, brief) for f in formats if F.FORMAT[f]["platform"] in booked and f not in ready and F.status(f, o["plan"], self.live(o["country"]), list(o["accounts"]), refused) == "booking"})       # booked places open once their price was seen and said yes to
         left = {f: ready.get(f, [["format", "closed", 0]]) for f in formats if ready.get(f, 1)}
         now_ = int(time.time()) // 86400 if today is None else today; left.update({f: [["format", "ended", 0]] for f in formats if self.leaving.get(f, now_ + 1) <= now_})
         if inside:
@@ -109,19 +111,55 @@ class AdOutside:
         self._log("adreach.started", campaign=i, platforms=sorted(by), total=total)
         self.turn(i); return i, left
 
-    def campaign(self, who, c, brief, link="", refused=(), inside=None, today=None, shared=None, button=None):
+    def campaign(self, who, c, brief, link="", refused=(), inside=None, today=None, shared=None, button=None, prices=None, now=None):
         """A whole campaign: one goal, one budget, its days and its groups (core/ad_campaign.py). Returns (its id, what is wrong, {format: what
-        it misses}); nothing starts while anything is wrong."""
+        it misses}); nothing starts while anything is wrong. prices: {platform: the id of the booked price that was seen and said yes to}."""
         bad = K.problems(c, int(time.time()) // 86400 if today is None else today)
         bad += self.lists.wrong(who, c) + [[-1, "busy", x] for x in P.busy_wrong(c.get("busy", []), c["start"], c["end"])]
         lands = list(dict.fromkeys(k for g in c["groups"] for k in g["who"].get("countries", []))); bad += self.waves.wrong(self._org(who), brief, link, lands, c["total"]) + ([] if self.waves.covers(who, self._org(who), lands) else [[-1, "who", "country"]])
+        if not bad and (seen := self.offers(who, [f for g in c["groups"] for f in g["formats"]], lands, c["total"])):
+            part = {}
+            for k, n in K.shares(c["total"], c["groups"]).items(): part[K.platform_of(k)] = part.get(K.platform_of(k), 0) + n
+            bad = [[-1, "price", k, why] for k, why in MEET.agreed(seen, prices or {}, time.time() if now is None else now)] or [[-1, "price", k, "least"] for k, x in seen.items() if part.get(k, 0) < x["least"]]
         if bad: return None, bad, {}
         inside = inside and {"category": "other", "countries": c["groups"][0]["who"]["countries"], **inside, "start": c["start"], "end": c["end"]}
-        i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], shared=shared, button=button, pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), today=today)
+        i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], shared=shared, button=button, pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), booked=tuple(prices or ()), today=today)
         if i:
             x = self.camps[i]; known = L.base(self._runs(x["org"]), today_ := int(time.time()) // 86400 if today is None else today)
             x.update(goal=c["goal"], end=c["end"], known=known, guess=L.guess(known, Q.split(c["total"], {k: r["has"] or r["asked"] or 0 for k, r in x["reach"].p.items()}), c["end"] - today_ + 1))
         return i, [], left
+
+    def offers(self, who, formats, countries, total):
+        """The price of every booked place in it, before the yes: {platform: {id, cents, least, until}}."""
+        o, out = self._row(self._org(who)), {}
+        for k in sorted({F.FORMAT[f]["platform"] for f in formats} & set(o["accounts"])):
+            x = self.world[k].price(o["accounts"][k]["ref"], [f for f in formats if F.FORMAT[f]["platform"] == k], countries, total)
+            if x: out[k] = x
+        return out
+    def people_met(self, who, i):
+        """Different people over all partners that allow counting them, the others beside it (core/ad_meet.py)."""
+        c = self._mine(who, i); word = c.setdefault("word", secrets.token_hex(16)); rows = {}
+        for k, ref in c["refs"].items():
+            if ref and K.platform_of(k) in self.world and (r := self.world[K.platform_of(k)].met(ref, word)): rows[k] = r
+        return MEET.together(rows)
+
+    # ---- a law that changes while the ads run
+    def law_look(self, who, i, rules, today=None):
+        """Asked whenever a country's rules change: a campaign of by_law() whose countries would now be treated differently stops everywhere at once, and only when no platform can spend
+        any more the rest begins again under the new rules with exactly what was not spent. None when nothing changed, else {stopped, new, held}."""
+        z = self.laws.get(i); c = self._mine(who, i)
+        if not z or c["over"] and not z.get("late"): return None
+        r = LAW.split(z["lands"], z["category"], z["brief"], z["formats"], rules)
+        if not z.get("late"):
+            if not r["held"] and len(r["go"]) == 1 and [r["go"][0][k] for k in ("brief", "formats", "age")] == z["now"]: return None
+            z["late"] = True; self.stop(who, i); self._log("adlaw.changed", campaign=i)
+        if self.not_stopped(i): self.turn(i)
+        self.look(i); shut = [k for k in self.not_stopped(i) if c["seen"].get(k, {}).get("state") == "blocked"]                                    # an account the platform itself closed runs nothing: what it still holds is set aside
+        if set(self.not_stopped(i)) - set(shut): return {"stopped": False, "new": {}, "held": r["held"]}
+        left = z["c"]["total"] - sum(c["reach"].held(k) if k in shut else x["spent"] for k, x in c["reach"].p.items()); del self.laws[i]
+        if not r["go"] or left <= 0: return {"stopped": True, "new": {}, "held": r["held"]}
+        day = int(time.time()) // 86400 if today is None else today; new, held, bad = self.by_law(who, {**z["c"], "total": left, "start": max(day, z["c"]["start"])}, z["brief"], z["category"], z["link"], today, rules)
+        return {"stopped": True, "new": new, "held": held, **({"wrong": bad} if bad else {})}
 
     def _runs(self, org): return [{"id": i, "days": c["by_day"]} for i, c in self.camps.items() if c["org"] == org]
     def guess(self, who, money, days, today=None):
@@ -246,7 +284,7 @@ class AdOutside:
         for n, g in enumerate(r["go"]):
             one = {**c, "name": f"{c['name']} {n + 1}" if len(r["go"]) > 1 else c["name"], "total": money[n], "groups": [{**x, "formats": [f for f in x["formats"] if f in g["formats"]], "who": {**x["who"], "countries": [k for k in x["who"]["countries"] if k in g["lands"]], **({"adults": True} if g["age"] else {})}} for x in c["groups"]]}
             one["groups"] = [x for x in one["groups"] if x["formats"] and x["who"]["countries"]]; i, wrong, _ = self.campaign(who, one, g["brief"], link, today=today)
-            if i: out[i] = g["lands"]
+            if i: out[i] = g["lands"]; self.laws[i] = {"c": {**c, "total": money[n], "groups": [{**x, "who": {**x["who"], "countries": [k for k in x["who"]["countries"] if k in g["lands"]]}} for x in c["groups"]]}, "lands": g["lands"], "brief": brief, "category": category, "link": link, "formats": formats, "now": [g[k] for k in ("brief", "formats", "age")]}
             else: bad += wrong
         self._log("adlaw.split", campaigns=len(out), held=len(r["held"])); return out, r["held"], bad
 

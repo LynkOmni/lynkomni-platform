@@ -41,6 +41,15 @@ class AdPlatform:
         """The shop's products there: {id: [price in the shop's smallest units, in stock] or None when it is gone}. {"ok": True}."""
         raise NotImplementedError
 
+    def price(self, account_ref, formats, countries, limit):
+        """What booked places (TV, radio, street screens, cinema) cost before anybody says yes: {"id", "cents": for 1,000 times shown, "least": the smallest order, "until": seconds}. None
+        where the platform sells by its own auction."""
+        return None
+
+    def met(self, ref, word):
+        """How many times it was shown and, where the partner allows it, its sample of scrambled viewers for this campaign's own word (core/ad_meet.py): {"seen", "marks" or None}."""
+        return None
+
     def areas(self, ref, key, adverts):
         """Other areas for a running campaign: adverts as in put(), each with "without", the areas it must not use. Unticked means zero there: a platform's
         offer to spend a little in left-out places is never asked for. {"ok": True} or {"refused": code}."""
@@ -203,7 +212,10 @@ class SandboxAdPlatform(AdPlatform):
     refuse or block, so every hard day can be practised."""
     def __init__(self, name, currency="USD", per_cent=(1, 1)):
         self.name, self.currency, self.per_cent = name, currency, list(per_cent)
-        self.camps, self.done, self.down, self.refuse, self.no_words, self.lose_answers, self.asked, self.lists = {}, {}, False, "", {}, 0, 0, {}
+        self.camps, self.done, self.down, self.refuse, self.no_words, self.lose_answers, self.asked, self.lists = {}, {}, False, "", {}, 0, 0, {}; self.offer, self.crowd = None, None
+
+    def price(self, account_ref, formats, countries, limit): return self.offer
+    def met(self, ref, word): return self.crowd and self.crowd(word)
 
     def _once(self, key, do):
         if self.down: raise AdPlatformDown(self.name)
