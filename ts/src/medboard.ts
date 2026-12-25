@@ -66,7 +66,7 @@ export class LiveBoard {
   /** Sent for a test: the room is free, and the person comes back in front of the others. */
   later(by: string, room: string): MedR { const x = this.mine(by, room, "in"); if (typeof x === "string") return boNo(x); this.say(by, x.p, { number: x.number, room: "", how: "later" }); return { ok: true }; }
   /** A member of staff walks to the person and brings them to the room. */
-  fetch(by: string, room: string, number: string): MedR { if (!this.M.can(by, "call")) return boNo("role"); if (!this.rule.rooms.includes(room)) return boNo("unknown"); if (this.at(room)) return boNo("somebody_here"); const x = this.one(number); if (!x || x.state === "in" || x.state === "fetched") return boNo("unknown"); this.say(by, x.p, { number, room, how: "fetched" }); return { ok: true }; }
+  bring(by: string, room: string, number: string): MedR { if (!this.M.can(by, "call")) return boNo("role"); if (!this.rule.rooms.includes(room)) return boNo("unknown"); if (this.at(room)) return boNo("somebody_here"); const x = this.one(number); if (!x || x.state === "in" || x.state === "fetched") return boNo("unknown"); this.say(by, x.p, { number, room, how: "fetched" }); return { ok: true }; }
   private mine(by: string, room: string, ...s: MedCallState[]): MedCalled | string { if (!this.M.can(by, "call")) return "role"; const x = this.at(room); return x && s.includes(x.state) ? x : "nobody"; }
 
   // ---- nobody is dropped

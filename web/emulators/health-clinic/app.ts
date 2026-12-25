@@ -240,7 +240,7 @@ function act(a: string): void {
   if (k !== "prescribe") WARN = null;
   if (k === "view") { S.view = v as View; S.p = ""; S.msg = null; S.f = {}; }
   else if (k === "open") { if (M.patients().includes(v) && tabs().includes("waiting")) { S.view = "patient"; S.p = v; S.msg = null; S.f = {}; look(); } }
-  else if (k.startsWith("c_")) { const R = myRoom(); S.msg = null; if (k === "c_next") BOARD.next(u, R); else if (k === "c_again") BOARD.again(u, R); else if (k === "c_came") BOARD.came(u, R); else if (k === "c_missed") BOARD.missed(u, R); else if (k === "c_later") BOARD.later(u, R); else if (k === "c_fetch") BOARD.fetch(u, R, v); else if (k === "c_back") BOARD.back(u, v); else BOARD.setRoom(u, R, k === "c_open" ? "open" : k === "c_soon" ? "soon" : "closed"); }
+  else if (k.startsWith("c_")) { const R = myRoom(); S.msg = null; if (k === "c_next") BOARD.next(u, R); else if (k === "c_again") BOARD.again(u, R); else if (k === "c_came") BOARD.came(u, R); else if (k === "c_missed") BOARD.missed(u, R); else if (k === "c_later") BOARD.later(u, R); else if (k === "c_fetch") BOARD.bring(u, R, v); else if (k === "c_back") BOARD.back(u, v); else BOARD.setRoom(u, R, k === "c_open" ? "open" : k === "c_soon" ? "soon" : "closed"); }
   else if (k === "register") { if (!f("name")) need("name"); else { const r = M.register(u, { ref: `vault-${M.patients().length + 1}` }); if (r.ok) { NAMES[r.p] = f("name"); const n = KIOSK.atDesk(u, r.p, { lang: S.lang }); done("name"); if (n.ok) S.msg = { level: "success", text: `${t("hc_saved")} ${n.ticket.number}` }; } } }
   else if (k === "allergy") { if (!f("allergy")) need("allergy"); else if (M.allergy(u, p, f("allergy").toLowerCase()).ok) done("allergy"); }
   else if (k === "colour") { const s: Record<string, number> = {}; for (const x of ["pulse", "breaths"]) { const n = whole(x); if (n === null && f(x)) { need(x, t("hc_need_whole")); draw(); return; } if (n !== null) s[x] = n; } if (M.signs(u, p, s, v as MedColour).ok) done("pulse", "breaths"); }
@@ -267,7 +267,7 @@ function panel(): void {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "waiting"; S.p = ""; draw(); return; }
     GATE.goAfterPin(() => { seed(); S.msg = null; S.f = {}; WARN = null; S.p = ""; S.view = (k === "medicines" || k === "tests" || k === "open") ? k : "waiting"; const [alma, , , omar] = M.patients();
       if (k === "visit" || k === "allergy_warning") { S.view = "patient"; S.p = alma!; look(); if (k === "allergy_warning") { S.f = { item: "Amoxicillin", qty: "20", take: t("hc_take_hint") }; WARN = M.check(alma!, "Amoxicillin").warnings; } }
-      if (k === "calling" || k === "look_for") { const g = BOARD.waiting()[0]!; KIOSK.answer("rosa", g.number, "going"); const j = BOARD.waiting()[0]!; if (BOARD.danger(j.p)) BOARD.fetch("nia", "2", j.number); BOARD.next("ama", "1"); if (k === "look_for") { BOARD.again("ama", "1"); BOARD.again("ama", "1"); BOARD.missed("ama", "1"); BOARD.next("ama", "1"); } }
+      if (k === "calling" || k === "look_for") { const g = BOARD.waiting()[0]!; KIOSK.answer("rosa", g.number, "going"); const j = BOARD.waiting()[0]!; if (BOARD.danger(j.p)) BOARD.bring("nia", "2", j.number); BOARD.next("ama", "1"); if (k === "look_for") { BOARD.again("ama", "1"); BOARD.again("ama", "1"); BOARD.missed("ama", "1"); BOARD.next("ama", "1"); } }
       if (k === "critical") { M.order("ama", omar!, "potassium"); M.result("leo", M.orders(omar!).at(-1)!.id, 68); }
       tell(); draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }

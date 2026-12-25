@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-x/irpOz01XsLB+YcjnmbOjxByfkZ0qYB8BkV5s3E7pE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-xQFfTbAU5K8vIXuJtl6z2a42pEJk8uzSlCQhjRGasYo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Waiting Room Screen on LynkDScreen</title>
 <meta name="description" content="Interactive emulator of a clinic's waiting room screen: which number goes to which room, how many wait and about how long, read aloud in up to two languages.">
@@ -10676,7 +10676,7 @@ class LiveBoard {
         return boNo("call_again"); this.say(by, x.p, { number: x.number, room: "", how: "missed" }); return { ok: true }; }
     later(by, room) { const x = this.mine(by, room, "in"); if (typeof x === "string")
         return boNo(x); this.say(by, x.p, { number: x.number, room: "", how: "later" }); return { ok: true }; }
-    fetch(by, room, number) { if (!this.M.can(by, "call"))
+    bring(by, room, number) { if (!this.M.can(by, "call"))
         return boNo("role"); if (!this.rule.rooms.includes(room))
         return boNo("unknown"); if (this.at(room))
         return boNo("somebody_here"); const x = this.one(number); if (!x || x.state === "in" || x.state === "fetched")
@@ -10698,6 +10698,8 @@ const medBoardOld = (heard, nowSeconds) => nowSeconds - heard > BO.old_after_sec
 const medVoices = (place, person) => [...new Set([place[0] ?? "en", person, ...place.slice(1)].filter(Boolean))].slice(0, BO.voices);
 
 // ---- web/emulators/health-board/app.js
+
+
 
 
 
@@ -10756,12 +10758,12 @@ function chime(all) {
         const AC = window.AudioContext;
         if (!AC)
             return;
-        const ac = new AC(), start = ac.currentTime;
+        const ac = new AC(), start = ac.currentTime, vol = loadPrefs().volume, loud = 3 * (EMULATOR_REGISTER.sounds.volume_gain[vol] ?? 0.06);
         for (const [i, f] of [660, 880].entries()) {
             const o = ac.createOscillator(), g = ac.createGain(), at = start + i * 0.22;
             o.frequency.value = f;
             g.gain.setValueAtTime(0.0001, at);
-            g.gain.exponentialRampToValueAtTime(0.2, at + 0.02);
+            g.gain.exponentialRampToValueAtTime(loud, at + 0.02);
             g.gain.exponentialRampToValueAtTime(0.0001, at + 0.2);
             o.connect(g).connect(ac.destination);
             o.start(at);
@@ -10772,6 +10774,7 @@ function chime(all) {
                 const u = new SpeechSynthesisUtterance(x.text);
                 u.lang = x.lang;
                 u.rate = 0.85;
+                u.volume = vol === "low" ? 0.4 : vol === "medium" ? 0.7 : 1;
                 window.speechSynthesis.speak(u);
             }
     }
@@ -10837,7 +10840,7 @@ function act(a) {
     else if (k === "missed")
         BOARD.missed(by, r);
     else if (k === "fetch")
-        BOARD.fetch(by, r, n);
+        BOARD.bring(by, r, n);
     else if (k === "open")
         BOARD.setRoom(by, r, "open");
     else if (k === "soon")

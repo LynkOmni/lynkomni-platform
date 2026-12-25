@@ -35,7 +35,7 @@ test("put back when fewer than three wait: called as soon as nobody else is left
 
 test("a screen never calls somebody in danger: staff go, and no room calls anybody before that", () => {
   const { M, B, C, call, p } = room(3); ok(M.signs("nia", p(N("5")), { pulse: 140 }, "red")); assert.deepEqual(B.next("ama", "1"), { ok: false, why: "go_to", number: N("5") }); assert.deepEqual(B.next("nia", "2"), { ok: false, why: "go_to", number: N("5") }); assert.equal(B.board().calls.length, 0);
-  ok(B.fetch("nia", "2", N("5"))); assert.equal(B.board().calls.length, 0, "fetched, not called on the wall"); assert.equal(call("ama", "1"), N("3")); ok(B.came("nia", "2"));
+  ok(B.bring("nia", "2", N("5"))); assert.equal(B.board().calls.length, 0, "fetched, not called on the wall"); assert.equal(call("ama", "1"), N("3")); ok(B.came("nia", "2"));
   const h = ok(C.help("fr")).ticket.number; ok(M.seen("ama", p(N("3")))); assert.deepEqual(B.next("ama", "1"), { ok: false, why: "go_to", number: h }); ok(C.answer("rex", h, "going")); assert.equal(call("ama", "1"), N("4"), "somebody is with them: the others go on"); assert.equal(B.waiting().length, 0);
   ok(C.answer("rex", h, "done", { text: "Sat down, water" })); assert.deepEqual(B.waiting().map((x) => x.number), [h], "helped, and still to be seen");
 });

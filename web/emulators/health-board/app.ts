@@ -18,6 +18,8 @@ import { medEvent } from "../../../ts/src/medreach.js";
 import { LiveCheckIn } from "../../../ts/src/medcheckin.js";
 import { LiveBoard, medBoardOld, medVoices } from "../../../ts/src/medboard.js";
 import { hardwareNoneHtml } from "../../../ts/src/devicenote.js";
+import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { loadPrefs } from "../../../ts/src/soundprefs.js";
 import { watchNames } from "../../../ts/src/names.js";
 
 declare const DATA: Build & { brand: { body: string } };
@@ -56,9 +58,9 @@ function chime(all: { lang: string; text: string }[]): void {
   if (!S.sound) return;
   try {
     const AC = (window as unknown as { AudioContext?: typeof AudioContext }).AudioContext; if (!AC) return;
-    const ac = new AC(), start = ac.currentTime;
-    for (const [i, f] of [660, 880].entries()) { const o = ac.createOscillator(), g = ac.createGain(), at = start + i * 0.22; o.frequency.value = f; g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.2, at + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.2); o.connect(g).connect(ac.destination); o.start(at); o.stop(at + 0.21); }
-    if ("speechSynthesis" in window) for (const x of all) { const u = new SpeechSynthesisUtterance(x.text); u.lang = x.lang; u.rate = 0.85; window.speechSynthesis.speak(u); }
+    const ac = new AC(), start = ac.currentTime, vol = loadPrefs().volume, loud = 3 * (EMULATOR_REGISTER.sounds.volume_gain[vol] ?? 0.06);
+    for (const [i, f] of [660, 880].entries()) { const o = ac.createOscillator(), g = ac.createGain(), at = start + i * 0.22; o.frequency.value = f; g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(loud, at + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.2); o.connect(g).connect(ac.destination); o.start(at); o.stop(at + 0.21); }
+    if ("speechSynthesis" in window) for (const x of all) { const u = new SpeechSynthesisUtterance(x.text); u.lang = x.lang; u.rate = 0.85; u.volume = vol === "low" ? 0.4 : vol === "medium" ? 0.7 : 1; window.speechSynthesis.speak(u); }
   } catch { /* no sound on this device: the screen still shows and says the call in words */ }
 }
 
@@ -97,7 +99,7 @@ function draw(): void {
 function act(a: string): void {
   const [k, r = "", n = ""] = a.slice(3).split(":"), by = STAFF[r] ?? "rosa";
   if (k === "sound") { S.sound = !S.sound; draw(); return; }
-  if (k === "next") BOARD.next(by, r); else if (k === "again") BOARD.again(by, r); else if (k === "came") BOARD.came(by, r); else if (k === "missed") BOARD.missed(by, r); else if (k === "fetch") BOARD.fetch(by, r, n);
+  if (k === "next") BOARD.next(by, r); else if (k === "again") BOARD.again(by, r); else if (k === "came") BOARD.came(by, r); else if (k === "missed") BOARD.missed(by, r); else if (k === "fetch") BOARD.bring(by, r, n);
   else if (k === "open") BOARD.setRoom(by, r, "open"); else if (k === "soon") BOARD.setRoom(by, r, "soon"); else if (k === "back") BOARD.back("rosa", r);
   else if (k === "finish") { const x = BOARD.rooms().find((y) => y.room === r)?.now; if (x) M.seen("ama", x.p); } else if (k === "arrive") arrive(); else if (k === "red") danger();
   tell(); draw();

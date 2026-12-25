@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-a9FKQvTzgyzXIv0GyJa9orDiSpl0LYbOodnShwKpsI0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-C1CeXuw92GSeNWe7/n2b0B2N7Ez7glkm2V3LPNmTrAY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinic on LynkTab</title>
 <meta name="description" content="Interactive emulator of a clinic's tablet: reception, nurse, doctor, pharmacist and laboratory, each with their own PIN and their own part.">
@@ -10857,7 +10857,7 @@ class LiveBoard {
         return boNo("call_again"); this.say(by, x.p, { number: x.number, room: "", how: "missed" }); return { ok: true }; }
     later(by, room) { const x = this.mine(by, room, "in"); if (typeof x === "string")
         return boNo(x); this.say(by, x.p, { number: x.number, room: "", how: "later" }); return { ok: true }; }
-    fetch(by, room, number) { if (!this.M.can(by, "call"))
+    bring(by, room, number) { if (!this.M.can(by, "call"))
         return boNo("role"); if (!this.rule.rooms.includes(room))
         return boNo("unknown"); if (this.at(room))
         return boNo("somebody_here"); const x = this.one(number); if (!x || x.state === "in" || x.state === "fetched")
@@ -12293,7 +12293,7 @@ function act(a) {
         else if (k === "c_later")
             BOARD.later(u, R);
         else if (k === "c_fetch")
-            BOARD.fetch(u, R, v);
+            BOARD.bring(u, R, v);
         else if (k === "c_back")
             BOARD.back(u, v);
         else
@@ -12474,7 +12474,7 @@ function panel() {
                 KIOSK.answer("rosa", g.number, "going");
                 const j = BOARD.waiting()[0];
                 if (BOARD.danger(j.p))
-                    BOARD.fetch("nia", "2", j.number);
+                    BOARD.bring("nia", "2", j.number);
                 BOARD.next("ama", "1");
                 if (k === "look_for") {
                     BOARD.again("ama", "1");
