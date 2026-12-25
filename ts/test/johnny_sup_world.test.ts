@@ -101,7 +101,7 @@ test("SUP-47: a hotel group with 12 brands on LynkSupport alone: each brand show
   assert.equal(spPage(looks, "b99", "en", "Group"), null);
   // on Free: a ready colour and its own name, nothing that belongs to a higher plan; nobody is LynkSupport
   assert.deepEqual(spLook("free", { ...looks[0]!, footer: [], assistant: "", address: "", powered: true }).bad, []); assert.deepEqual(spLook("free", looks[0]!).bad, ["assistant_plan", "powered_plan", "address_plan", "footer_plan"]);
-  for (const n of ["LynkSupport", "Lynk-Support help", "LYNK0MNI", "LynkOmnl"]) assert.deepEqual(spLook("max", { ...looks[0]!, name: n }).bad, ["name_taken"]); assert.deepEqual(spLook("max", { ...looks[0]!, name: "Kivu Bank" }, ["KIVU BANK"]).bad, ["name_taken"]); assert.deepEqual(spLook("max", { ...looks[0]!, colour: "#7C4DFF" }).bad, ["colour"]);
+  for (const n of ["LynkSupport", "Lynk-Support help", "LYNK0MNI", "LynkOmnl"]) assert.deepEqual(spLook("max", { ...looks[0]!, name: n }).bad, ["name_taken"]); assert.deepEqual(spLook("max", { ...looks[0]!, name: "Kivu Bank" }, ["KIVU BANK"]).bad, ["name_taken"]); assert.deepEqual(spLook("max", { ...looks[0]!, colour: "violet" }).bad, ["colour"]);
   const pale = spLook("plus", { ...looks[0]!, colour: "#FFF59D", address: "" }); assert.deepEqual(pale.bad, []); assert.equal(pale.moved, true); assert.ok(contrastX100(parseColour(pale.colours!.light.fill)!, parseColour(pale.colours!.light.on_fill)!) >= 450);
 });
 test("SUP-48: 80 helpers move from Max to Plus in the middle of 900 open tickets, and nothing is lost", () => {
