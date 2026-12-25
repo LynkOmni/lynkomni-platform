@@ -27,7 +27,7 @@ const figures = (s: string): string[] => (s.match(/[0-9][0-9.-]*/g) ?? []).sort(
 
 test("AST-21 overdue customers from LynkInv, with a reminder: every figure as in the records", () => {
   const k = task(books(), "chase_late"), h = text(k.html()); assert.match(h, /Contoso 165500 \w{3} Days late: 30 · INV-1, INV-2/);   // 120,000 + 45,500; 25 November to 25 December
-  assert.match(h, /Fabrikam 7000 \w{3} Days late: 1 · INV-3/); assert.ok(!/INV-4/.test(h)); k.act("remind:0"); assert.match(text(k.html()), /Hello Contoso, a friendly reminder: 165500 \w{3} has been due since 2026-11-25/);
+  assert.match(h, /Fabrikam 7000 \w{3} Days late: 1 · INV-3/); assert.ok(!/INV-4/.test(h)); k.act("tellthem:0"); assert.match(text(k.html()), /Hello Contoso, a friendly reminder: 165500 \w{3} has been due since 2026-11-25/);
 });
 test("AST-22 the same question in five languages gives the same figures", () => { const r = books(), want = figures(text(task(r, "chase_late").html())); assert.ok(want.length > 6); for (const l of ["fr", "sw", "ar", "zh-Hans", "rw"]) assert.deepEqual(figures(text(task(r, "chase_late", pack(l)).html())), want, l); });
 test("AST-23 a small language: a ready answer, then an honest next step without one", async () => {

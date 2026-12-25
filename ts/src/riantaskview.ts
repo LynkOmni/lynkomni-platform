@@ -23,7 +23,7 @@ export class RkTask {
   constructor(private readonly h: RkHost, readonly kind: string) { this.r = h.tasks.records(); this.today = h.day(); }
   act(a: string): void {
     const [, k, x = ""] = /^(\w+)(?::(.*))?$/s.exec(a) ?? []; this.copied = false;
-    if (k === "remind") this.remind = this.remind === Number(x) ? null : Number(x);
+    if (k === "tellthem") this.remind = this.remind === Number(x) ? null : Number(x);
     else if (k === "copy") { this.h.copy(this.reminder()); this.copied = true; }
     else if (k === "item") { this.item = x; this.typed = ""; this.done = false; }
     else if (k === "confirm") this.done = this.price()?.ok === true;
@@ -50,7 +50,7 @@ export class RkTask {
     const t = this.h.t, n = (v: number): string => this.h.number(String(v)); let body = "";
     if (this.kind === "chase_late") {
       const r = this.drafts();
-      body = this.list(r.drafts.map((d, i) => this.row(d.customer, this.m(d.total, d.currency), `${t("rn_tk_late", { n: n(d.days) })} · ${d.invoices.map((x) => x.id).join(", ")}`, `${this.remind === i ? `<p class="rn-draft-text" dir="auto">${esc(this.reminder())}</p>` : ""}<div class="rn-row">${this.remind === i ? this.b("copy", "rn_copy", { icon: "ui-copy" }) : ""}${this.b(`remind:${i}`, this.remind === i ? "rn_back" : "rn_tk_remind", { cls: "rn-plain" })}</div>`))) + (this.copied ? this.say(t("rn_copied"), "good", "ui-check") : "") + this.left(Object.values(r.left_out).reduce((a, b) => a + b, 0));
+      body = this.list(r.drafts.map((d, i) => this.row(d.customer, this.m(d.total, d.currency), `${t("rn_tk_late", { n: n(d.days) })} · ${d.invoices.map((x) => x.id).join(", ")}`, `${this.remind === i ? `<p class="rn-draft-text" dir="auto">${esc(this.reminder())}</p>` : ""}<div class="rn-row">${this.remind === i ? this.b("copy", "rn_copy", { icon: "ui-copy" }) : ""}${this.b(`tellthem:${i}`, this.remind === i ? "rn_back" : "rn_tk_remind", { cls: "rn-plain" })}</div>`))) + (this.copied ? this.say(t("rn_copied"), "good", "ui-check") : "") + this.left(Object.values(r.left_out).reduce((a, b) => a + b, 0));
     } else if (this.kind === "tomorrow_stock") {
       const r = rtTomorrowStock(this.r.items!, this.r.sold!, this.today), name = (id: string): string => this.r.items!.find((i) => i.id === id)?.name ?? id;
       body = this.list(r.order.map((o) => this.row(name(o.item), t("rn_tk_order", { n: this.q(o.order) }), t("rn_tk_need", { need: this.q(o.need), there: this.q(o.there) })))) + (r.too_new.length ? this.say(t("rn_tk_new", { what: r.too_new.map(name).join(", ") })) : "");
