@@ -83,7 +83,7 @@ class RewardOffers:
     def join_challenge(s, person, m, cid, now=None):
         x, h, day = s._member(person, m), s.w.home(m), _day(_now(now)); c = s.challenges[h][cid]
         if day > c["to"]: raise ValueError("over")
-        s.joined.setdefault((h, cid), set()).add(x["id"]); return s.standing(person, m, now)
+        s.joined.setdefault((h, cid), set()).add(x["id"]); s._challenges(x, day); return s.standing(person, m, now)
     def _net(s, x): return [{**r, "total": r["total"] - r["back"]} for r in s.sales if r["member"] == x["id"] and r["back"] < r["total"]]
     def _challenges(s, x, day):
         for cid, c in s.challenges.get(x["m"], {}).items():
@@ -224,6 +224,6 @@ class RewardOffers:
             for r in sorted(p.get("rewards", []), key=lambda r: r["cost"]):
                 if best is None and r["cost"] > have and have * W.FULL >= r["cost"] * q["near_bp"]: best = {"what": "reward", "name": r["name"], "left": r["cost"] - have}
             for c in s.standing(x["person"], m, t):
-                if best is None and c["in"] and not c["won"] and c["have"] * W.FULL >= c["need"] * q["near_bp"]: best = {"what": "challenge", "name": c["name"], "left": c["need"] - c["have"]}
+                if best is None and c["in"] and not c["won"] and c["have"] < c["need"] and c["have"] * W.FULL >= c["need"] * q["near_bp"]: best = {"what": "challenge", "name": c["name"], "left": c["need"] - c["have"]}
             if best: s.nudged[x["id"]] = t + q["again_days"] * DAY; out.append({"member": x["id"], **best})
         return out
