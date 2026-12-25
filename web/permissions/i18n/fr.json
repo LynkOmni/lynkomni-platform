@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "Demander maintenant",
   "pm_card_next": "Votre téléphone ou navigateur vous demande ensuite. Vous pouvez le changer à tout moment dans Autorisations.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "Durée d'une connexion",
   "pm_wa_min": "{n} min",
   "pm_wa_no_limit": "Sans limite",
+  "pm_wa_none": "Rien pour l'instant.",
   "pm_wa_owner": "Seul le propriétaire modifie cette page.",
   "pm_wa_rules": "Règles pour toutes les applications de travail",
   "pm_wa_save": "Enregistrer les règles",

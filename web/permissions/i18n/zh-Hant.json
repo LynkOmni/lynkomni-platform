@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "現在詢問",
   "pm_card_next": "接著手機或瀏覽器會詢問你。你可以隨時在權限中變更。",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "一次登入的有效時間",
   "pm_wa_min": "{n} 分鐘",
   "pm_wa_no_limit": "不限",
+  "pm_wa_none": "暫無。",
   "pm_wa_owner": "只有擁有者可以變更此頁面。",
   "pm_wa_rules": "所有工作應用程式的規則",
   "pm_wa_save": "儲存規則",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "Ask now",
   "pm_card_next": "Your phone or browser asks you next. You can change it at any time in Permissions.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "One sign-in lasts",
   "pm_wa_min": "{n} min",
   "pm_wa_no_limit": "No limit",
+  "pm_wa_none": "Nothing yet.",
   "pm_wa_owner": "Only the owner changes this page.",
   "pm_wa_rules": "Rules for every work app",
   "pm_wa_save": "Save the rules",

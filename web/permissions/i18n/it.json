@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "Chiedi ora",
   "pm_card_next": "Poi te lo chiede il telefono o il browser. Puoi cambiarlo quando vuoi in Autorizzazioni.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "Un accesso dura",
   "pm_wa_min": "{n} min",
   "pm_wa_no_limit": "Senza limiti",
+  "pm_wa_none": "Ancora niente.",
   "pm_wa_owner": "Solo il proprietario cambia questa pagina.",
   "pm_wa_rules": "Regole per tutte le app di lavoro",
   "pm_wa_save": "Salva le regole",

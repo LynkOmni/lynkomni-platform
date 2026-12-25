@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "지금 묻기",
   "pm_card_next": "다음으로 휴대폰이나 브라우저가 물어봅니다. 권한에서 언제든 바꿀 수 있습니다.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "로그인 한 번의 유지 시간",
   "pm_wa_min": "{n}분",
   "pm_wa_no_limit": "제한 없음",
+  "pm_wa_none": "아직 없습니다.",
   "pm_wa_owner": "이 페이지는 소유자만 바꿉니다.",
   "pm_wa_rules": "모든 업무용 앱의 규칙",
   "pm_wa_save": "규칙 저장",

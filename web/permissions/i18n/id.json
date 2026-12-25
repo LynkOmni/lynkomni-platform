@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "Tanya sekarang",
   "pm_card_next": "Setelah itu ponsel atau browser Anda yang bertanya. Anda bisa mengubahnya kapan saja di Izin.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "Satu kali masuk berlaku",
   "pm_wa_min": "{n} mnt",
   "pm_wa_no_limit": "Tanpa batas",
+  "pm_wa_none": "Belum ada.",
   "pm_wa_owner": "Hanya pemilik yang mengubah halaman ini.",
   "pm_wa_rules": "Aturan untuk semua aplikasi kerja",
   "pm_wa_save": "Simpan aturan",
