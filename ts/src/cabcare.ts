@@ -15,7 +15,7 @@ export class CabCare {
 
   // ---- one car, several riders
   /** The shortest order of stops in which nobody comes later than their own limit, or none at all. */
-  shared(at: string, start: number, seats: number, l: readonly CdRider[]): { order: { who: string; what: "in" | "out"; at: number }[]; m: number } | null {
+  pool(at: string, start: number, seats: number, l: readonly CdRider[]): { order: { who: string; what: "in" | "out"; at: number }[]; m: number } | null {
     let best: { order: { who: string; what: "in" | "out"; at: number }[]; m: number } | null = null; const go = (place: string, t: number, m: number, inside: ReadonlySet<number>, left: ReadonlySet<number>, order: { who: string; what: "in" | "out"; at: number }[]): void => { if (best && m >= best.m) return; if (!left.size && !inside.size) { best = { order, m }; return; } for (const i of inside) { const w = this.way(place, l[i]!.to); if (!w || t + w.s > l[i]!.by) continue; const n = new Set(inside); n.delete(i); go(l[i]!.to, t + w.s, m + w.m, n, left, [...order, { who: l[i]!.who, what: "out", at: t + w.s }]); } if (inside.size < seats) for (const i of left) { const w = this.way(place, l[i]!.from); if (!w) continue; const n = new Set(left); n.delete(i); go(l[i]!.from, t + w.s, m + w.m, new Set([...inside, i]), n, [...order, { who: l[i]!.who, what: "in", at: t + w.s }]); } }; go(at, start, 0, new Set(), new Set(l.map((_, i) => i)), []); return best;
   }
 

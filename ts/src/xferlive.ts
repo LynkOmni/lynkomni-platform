@@ -7,7 +7,7 @@ import type { CbRes, CbWay } from "./cablive.js";
 import { CABS } from "./rides.generated.js";
 
 export interface XfCar { id: string; driver: string; seats: number; bags: number; at: string; free_at: number; has: string[]; papers: { driver: string[]; car: string[] } }
-export interface XfTrip { id: string; guest: string; people: number; bags: number; needs: string[]; from: string; to: string; flight: string | null; at: number; price: number; car: string | null; code: string; state: "planned" | "waiting" | "on_way" | "done" | "off"; free_min: number; step_price: number; asks: { to: string; at: number; more: number } | null; paid: boolean }
+export interface XfTrip { id: string; guest: string; people: number; bags: number; needs: string[]; from: string; to: string; flight: string | null; at: number; price: number; car: string | null; code: string; state: "planned" | "waiting" | "on_way" | "done" | "off"; free_min: number; step_price: number; asks: { to: string; at: number; more: number } | null; paid: boolean; /** Unpaid, it is kept until here. */ until: number }
 export interface XfGuest { who: string; hotel: string; ready: number; people?: number }
 export interface XfRun { car: string; guests: string[]; leaves: number; stops: string[] }
 const XF = CABS.transfer, xfUp = (n: number, step: number): number => Math.ceil(n / step);
@@ -18,9 +18,15 @@ export class LiveTransfers {
   private fits(c: XfCar, t: Pick<XfTrip, "people" | "bags" | "needs">): string | null { return t.people > c.seats ? "seats" : t.bags > c.bags ? "bags" : t.needs.find((n) => !c.has.includes(n)) ?? null; }
   addCar(x: Partial<XfCar> & { id: string; at: string }): void { this.cars.set(x.id, { driver: `driver ${x.id}`, seats: 4, bags: 4, free_at: 0, has: [], papers: { driver: [], car: [] }, ...x }); }
   /** Seen at booking: seats, bags, and every need in one car, or no at once with the reason. */
-  book(x: Pick<XfTrip, "guest" | "from" | "to" | "at" | "price"> & Partial<XfTrip>): CbRes & { missing?: string } { const t: XfTrip = { people: 1, bags: 1, needs: [], flight: null, car: null, code: this.code(), state: "planned", free_min: XF.free_wait_min, step_price: 0, asks: null, paid: true, ...x, id: `x${++this.n}` }, why: (string | null)[] = [], c = [...this.cars.values()].find((k) => { const w = this.fits(k, t); if (w) { why.push(w); return false; } return !this.busy(k.id, t); }); if (!c) return { ...cbNo(why.length === this.cars.size ? "no_car_fits" : "full"), ...(why[0] ? { missing: why[0] } : {}) }; t.car = c.id; this.trips.set(t.id, t); return { ok: true, id: t.id }; }
+  book(x: Pick<XfTrip, "guest" | "from" | "to" | "at" | "price"> & Partial<XfTrip>): CbRes & { missing?: string } { const t: XfTrip = { people: 1, bags: 1, needs: [], flight: null, car: null, code: this.code(), state: "planned", free_min: XF.free_wait_min, step_price: 0, asks: null, paid: true, until: this.now() + XF.hold_min * 60, ...x, id: `x${++this.n}` }, why: (string | null)[] = [], c = [...this.cars.values()].find((k) => { const w = this.fits(k, t); if (w) { why.push(w); return false; } return !this.busy(k.id, t); }); if (!c) return { ...cbNo(why.length === this.cars.size ? "no_car_fits" : "full"), ...(why[0] ? { missing: why[0] } : {}) }; t.car = c.id; this.trips.set(t.id, t); return { ok: true, id: t.id }; }
   private span(t: XfTrip): [number, number] { return [t.at, t.at + (this.way(t.from, t.to)?.s ?? 0)]; }
-  private busy(car: string, t: XfTrip, but = ""): boolean { const [a, b] = this.span(t); return [...this.trips.values()].some((o) => { if (o.car !== car || o.id === t.id || o.id === but || o.state === "off" || o.state === "done") return false; const [c, d] = this.span(o), after = this.way(o.to, t.from)?.s ?? Infinity, before = this.way(t.to, o.from)?.s ?? Infinity; return !(d + after <= a || b + before <= c); }); }
+  private busy(car: string, t: XfTrip, but = ""): boolean { const [a, b] = this.span(t); return [...this.trips.values()].some((o) => { if (o.car !== car || o.id === t.id || o.id === but || o.state === "off" || o.state === "done" || (!o.paid && o.until < this.now())) return false; const [c, d] = this.span(o), after = this.way(o.to, t.from)?.s ?? Infinity, before = this.way(t.to, o.from)?.s ?? Infinity; return !(d + after <= a || b + before <= c); }); }
+
+  /** The provider's answer. Too late, and the car may be gone: then nothing stands and the money goes back. */
+  paid(id: string): CbRes { const t = this.trips.get(id); if (!t || t.paid || t.state === "off") return cbNo("state"); if (t.until < this.now() && this.busy(t.car!, t)) { const o = this.other(t); if (!o) { t.state = "off"; return cbNo("full"); } t.car = o; } t.paid = true; return { ok: true }; }
+  /** Free until the time that was shown, then a part. Never anything for a trip the business could not make. */
+  cancelFee(id: string): number { const t = this.trips.get(id)!; return !t.paid || this.now() <= t.at - XF.cancel_free_h * 3600 ? 0 : bkShare(t.price, XF.late_fee_bp); }
+  cancel(id: string, who: string): CbRes & { fee?: number } { const t = this.trips.get(id); if (!t || who !== t.guest || t.state !== "planned") return cbNo("state"); const fee = this.cancelFee(id); t.state = "off"; t.asks = null; return { ok: true, fee }; }
 
   // ---- the flight moves
   /** Later is free. Another airport costs what the longer way costs, and only after the guest's yes. */
@@ -39,8 +45,8 @@ export class LiveTransfers {
   // ---- the right driver and the right guest
   /** Both sides prove it: the driver shows the guest's code, and the guest's own phone or paper says the driver's name and plate. */
   proves(id: string, car: string, code: string): boolean { const t = this.trips.get(id); return !!t && t.car === car && t.code === code; }
-  /** What stands on the sign: initials and the code, never a full name in a hall. Two guests never have the same sign. */
-  sign(id: string, name: string): string { const t = this.trips.get(id)!; return `${name.split(/\s+/).map((x) => [...x][0] ?? "").join("")} ${t.code}`; }
+  /** What stands on the sign: initials and a number, never a full name in a hall and never the code. Two guests never have the same sign. */
+  sign(id: string, name: string): string { const t = this.trips.get(id)!; return `${name.split(/\s+/).map((x) => [...x][0] ?? "").join("")} ${t.id.slice(1)}`; }
   /** All that is needed without data or local money: it is on the phone since the booking, and on paper. */
   card(id: string, point: string): { point: string; code: string; car: string; driver: string; paid: boolean; at: number } { const t = this.trips.get(id)!, c = this.cars.get(t.car!)!; return { point, code: t.code, car: c.id, driver: c.driver, paid: t.paid, at: t.at }; }
   /** Over a border by land: papers of the driver, the car and the guest, checked before the day. */
