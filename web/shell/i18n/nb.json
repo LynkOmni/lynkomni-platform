@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "Besøksmottak",
   "emk_em_attend_visitor_kiosk": "Besøkskiosk",
   "emk_em_essential_agent_counter": "Agentdisk",
+  "emk_em_gate_guard": "App for portvakten",
+  "emk_em_gate_lane_booth": "App for feltboden",
   "emk_em_guard_gate_post": "Portpostapp",
   "emk_em_guard_monitoring_wall": "Overvåkingsvegg",
   "emk_em_guard_patrol_phone": "Rundeapp",
@@ -1576,8 +1578,6 @@
   "your_handle_business": "Bedriftens identifikator",
   "your_handle_partner": "Partnerens identifikator",
   "your_handle_shop": "Butikkens identifikator",
-  "your_handle_user": "Brukernavnet ditt",
-  "emk_em_gate_guard": "App for portvakten",
-  "emk_em_gate_lane_booth": "App for feltboden"
+  "your_handle_user": "Brukernavnet ditt"
  }
 }

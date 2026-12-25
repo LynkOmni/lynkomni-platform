@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "Anahtarlar eklendi",
   "hub_act_add_provider": "Sağlayıcı eklendi",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "TV ve yayın abonelikleri",
   "hub_slot_catalog_utility_bills": "Elektrik, su ve doğalgaz faturaları",
   "hub_slot_catalog_vouchers": "Kuponlar ve hediye kartları",
+  "hub_slot_check_bank_account": "Banka hesabı sahipliği kontrolleri",
+  "hub_slot_check_identity": "Kimlik kontrolleri",
+  "hub_slot_check_registry": "Ticaret sicili kontrolleri",
   "hub_slot_cloud_events": "Bulut hizmetlerine bildirimler",
   "hub_slot_collection_partners": "Tahsilat ortakları",
   "hub_slot_content_safety": "İçerik güvenliği denetimi",
   "hub_slot_content_store": "Vitrin dosyalarının teslimi",
+  "hub_slot_data_copy": "Kişinin kendi bulut depolaması",
   "hub_slot_delivery_partners": "Teslimat ortakları",
   "hub_slot_dispute_provider": "LynkProof için itiraz kanıtları",
   "hub_slot_document_reading": "Belge okuma",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "Avukat",
   "role_partner_manager": "Ortak yöneticisi",
   "role_security_reviewer": "Güvenlik denetçisi",
-  "role_support": "Destek",
-  "hub_slot_check_bank_account": "Banka hesabı sahipliği kontrolleri",
-  "hub_slot_check_identity": "Kimlik kontrolleri",
-  "hub_slot_check_registry": "Ticaret sicili kontrolleri",
-  "hub_slot_data_copy": "Kişinin kendi bulut depolaması"
+  "role_support": "Destek"
  }
 }

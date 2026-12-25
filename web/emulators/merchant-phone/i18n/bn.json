@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -246,6 +246,7 @@
   "it_cards": "কার্ড",
   "it_cash_book": "নগদ খাতা",
   "it_cash_expected": "যে নগদ থাকা উচিত",
+  "it_checks": "যাচাই",
   "it_collect_code": "পার্সেল কোড বা সংগ্রহ কোড",
   "it_commissions": "কমিশন",
   "it_confirmed": "নিশ্চিত",
@@ -804,7 +805,6 @@
   "write_message": "বার্তা লিখুন",
   "wrong_code": "কোড ভুল। আবার চেষ্টা করুন।",
   "your_data_yours": "আপনার তথ্য আপনার। যেকোনো সময় রপ্তানি করুন।",
-  "your_phone": "আপনার ফোন নম্বর",
-  "it_checks": "যাচাই"
+  "your_phone": "আপনার ফোন নম্বর"
  }
 }

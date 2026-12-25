@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "مہمانوں کا استقبال",
   "emk_em_attend_visitor_kiosk": "مہمانوں کا کیوسک",
   "emk_em_essential_agent_counter": "ایجنٹ کاؤنٹر",
+  "emk_em_gate_guard": "گیٹ محافظ ایپ",
+  "emk_em_gate_lane_booth": "لین بوتھ ایپ",
   "emk_em_guard_gate_post": "گیٹ پوسٹ ایپ",
   "emk_em_guard_monitoring_wall": "نگرانی دیوار",
   "emk_em_guard_patrol_phone": "گشت ایپ",
@@ -1576,8 +1578,6 @@
   "your_handle_business": "آپ کے کاروبار کا ہینڈل",
   "your_handle_partner": "آپ کا پارٹنر ہینڈل",
   "your_handle_shop": "آپ کی دکان کا ہینڈل",
-  "your_handle_user": "آپ کا صارف نام",
-  "emk_em_gate_guard": "گیٹ محافظ ایپ",
-  "emk_em_gate_lane_booth": "لین بوتھ ایپ"
+  "your_handle_user": "آپ کا صارف نام"
  }
 }

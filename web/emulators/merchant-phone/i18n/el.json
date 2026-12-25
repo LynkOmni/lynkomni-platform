@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
  "texts": {
   "account": "Λογαριασμός",
   "active": "Ενεργό",
@@ -246,6 +246,7 @@
   "it_cards": "Κάρτες",
   "it_cash_book": "Βιβλίο ταμείου",
   "it_cash_expected": "Μετρητά που πρέπει να έχετε",
+  "it_checks": "Έλεγχοι",
   "it_collect_code": "Κωδικός δέματος ή κωδικός παραλαβής",
   "it_commissions": "Προμήθειες",
   "it_confirmed": "Επιβεβαιώθηκε",
@@ -804,7 +805,6 @@
   "write_message": "Γράψτε ένα μήνυμα",
   "wrong_code": "Λάθος κωδικός. Δοκιμάστε ξανά.",
   "your_data_yours": "Τα δεδομένα σας είναι δικά σας. Εξαγάγετέ τα οποτεδήποτε.",
-  "your_phone": "Ο αριθμός τηλεφώνου σας",
-  "it_checks": "Έλεγχοι"
+  "your_phone": "Ο αριθμός τηλεφώνου σας"
  }
 }

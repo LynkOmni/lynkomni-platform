@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "Налог",
   "action_add": "Додај први",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "Рецепција за посетиоце",
   "emk_em_attend_visitor_kiosk": "Киоск за посетиоце",
   "emk_em_essential_agent_counter": "Шалтер агента",
+  "emk_em_gate_guard": "Апликација за чувара капије",
+  "emk_em_gate_lane_booth": "Апликација за кабину траке",
   "emk_em_guard_gate_post": "Апликација за капију",
   "emk_em_guard_monitoring_wall": "Зид за надзор",
   "emk_em_guard_patrol_phone": "Апликација за обилазак",
@@ -1576,8 +1578,6 @@
   "your_handle_business": "Идентификатор ваше фирме",
   "your_handle_partner": "Ваш партнерски идентификатор",
   "your_handle_shop": "Идентификатор ваше продавнице",
-  "your_handle_user": "Ваше корисничко име",
-  "emk_em_gate_guard": "Апликација за чувара капије",
-  "emk_em_gate_lane_booth": "Апликација за кабину траке"
+  "your_handle_user": "Ваше корисничко име"
  }
 }

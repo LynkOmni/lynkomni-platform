@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
  "texts": {
   "account": "Аккаунт",
   "active": "Активно",
@@ -246,6 +246,7 @@
   "it_cards": "Карты",
   "it_cash_book": "Кассовая книга",
   "it_cash_expected": "Сколько наличных должно быть",
+  "it_checks": "Проверки",
   "it_collect_code": "Код посылки или код получения",
   "it_commissions": "Комиссии",
   "it_confirmed": "Подтверждено",
@@ -804,7 +805,6 @@
   "write_message": "Написать сообщение",
   "wrong_code": "Неверный код. Попробуйте ещё раз.",
   "your_data_yours": "Ваши данные принадлежат вам. Экспортируйте их в любое время.",
-  "your_phone": "Ваш номер телефона",
-  "it_checks": "Проверки"
+  "your_phone": "Ваш номер телефона"
  }
 }

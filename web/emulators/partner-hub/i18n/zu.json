@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "Okhiye bangeziwe",
   "hub_act_add_provider": "Umhlinzeki wengeziwe",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "Ukubhalisela i-TV nokusakaza",
   "hub_slot_catalog_utility_bills": "Izikweletu zikagesi namanzi",
   "hub_slot_catalog_vouchers": "Amavawusha namakhadi esipho",
+  "hub_slot_check_bank_account": "Ukuhlola umnikazi we-akhawunti yasebhange",
+  "hub_slot_check_identity": "Ukuhlola ubunikazi",
+  "hub_slot_check_registry": "Ukuhlola irejista yamabhizinisi",
   "hub_slot_cloud_events": "Izaziso eziya kumasevisi efu",
   "hub_slot_collection_partners": "Ozakwethu bokuqoqa",
   "hub_slot_content_safety": "Ukuhlolwa kokuphepha kokuqukethwe",
   "hub_slot_content_store": "Ukulethwa kwamafayela esitolo",
+  "hub_slot_data_copy": "Indawo yokugcina yefu yomuntu siqu",
   "hub_slot_delivery_partners": "Ozakwethu bokulethwa",
   "hub_slot_dispute_provider": "Ubufakazi bezingxabano ze-LynkProof",
   "hub_slot_document_reading": "Ukufundwa kwamadokhumenti",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "Ummeli",
   "role_partner_manager": "Umphathi wabalingani",
   "role_security_reviewer": "Umhloli wezokuphepha",
-  "role_support": "Usizo",
-  "hub_slot_check_bank_account": "Ukuhlola umnikazi we-akhawunti yasebhange",
-  "hub_slot_check_identity": "Ukuhlola ubunikazi",
-  "hub_slot_check_registry": "Ukuhlola irejista yamabhizinisi",
-  "hub_slot_data_copy": "Indawo yokugcina yefu yomuntu siqu"
+  "role_support": "Usizo"
  }
 }

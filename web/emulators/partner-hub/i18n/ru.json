@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "Ключи добавлены",
   "hub_act_add_provider": "Поставщик добавлен",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "Подписки на ТВ и стриминг",
   "hub_slot_catalog_utility_bills": "Коммунальные платежи",
   "hub_slot_catalog_vouchers": "Ваучеры и подарочные карты",
+  "hub_slot_check_bank_account": "Проверки владельца банковского счёта",
+  "hub_slot_check_identity": "Проверки личности",
+  "hub_slot_check_registry": "Проверки в реестре компаний",
   "hub_slot_cloud_events": "Уведомления в облачные сервисы",
   "hub_slot_collection_partners": "Партнёры по сбору платежей",
   "hub_slot_content_safety": "Проверка безопасности содержимого",
   "hub_slot_content_store": "Доставка файлов витрины",
+  "hub_slot_data_copy": "Личное облачное хранилище",
   "hub_slot_delivery_partners": "Партнёры по доставке",
   "hub_slot_dispute_provider": "Доказательства по спорам для LynkProof",
   "hub_slot_document_reading": "Чтение документов",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "Юрист",
   "role_partner_manager": "Менеджер партнёров",
   "role_security_reviewer": "Специалист по безопасности",
-  "role_support": "Поддержка",
-  "hub_slot_check_bank_account": "Проверки владельца банковского счёта",
-  "hub_slot_check_identity": "Проверки личности",
-  "hub_slot_check_registry": "Проверки в реестре компаний",
-  "hub_slot_data_copy": "Личное облачное хранилище"
+  "role_support": "Поддержка"
  }
 }

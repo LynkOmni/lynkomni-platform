@@ -1331,6 +1331,38 @@
    "side": "internal"
   },
   {
+   "address": "/external/business/public-page",
+   "side": "external"
+  },
+  {
+   "address": "/gate/booth",
+   "side": "internal"
+  },
+  {
+   "address": "/gate/guard",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/patient",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/round",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/dose",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/shift",
+   "side": "internal"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -1408,38 +1440,6 @@
   },
   {
    "address": "app.lynkomni.com/business",
-   "side": "internal"
-  },
-  {
-   "address": "/external/business/public-page",
-   "side": "external"
-  },
-  {
-   "address": "/gate/booth",
-   "side": "internal"
-  },
-  {
-   "address": "/gate/guard",
-   "side": "internal"
-  },
-  {
-   "address": "/health/ward",
-   "side": "internal"
-  },
-  {
-   "address": "/health/ward/patient",
-   "side": "internal"
-  },
-  {
-   "address": "/health/ward/round",
-   "side": "internal"
-  },
-  {
-   "address": "/health/ward/dose",
-   "side": "internal"
-  },
-  {
-   "address": "/health/ward/shift",
    "side": "internal"
   }
  ],

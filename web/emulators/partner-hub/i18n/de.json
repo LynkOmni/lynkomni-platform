@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "Schlüssel hinzugefügt",
   "hub_act_add_provider": "Anbieter hinzugefügt",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "TV- und Streaming-Abos",
   "hub_slot_catalog_utility_bills": "Rechnungen für Strom, Wasser und Gas",
   "hub_slot_catalog_vouchers": "Gutscheine und Geschenkkarten",
+  "hub_slot_check_bank_account": "Prüfungen des Bankkontoinhabers",
+  "hub_slot_check_identity": "Identitätsprüfungen",
+  "hub_slot_check_registry": "Prüfungen im Unternehmensregister",
   "hub_slot_cloud_events": "Meldungen an Cloud-Dienste",
   "hub_slot_collection_partners": "Inkassopartner",
   "hub_slot_content_safety": "Prüfung der Inhaltssicherheit",
   "hub_slot_content_store": "Dateiauslieferung des Schaufensters",
+  "hub_slot_data_copy": "Eigener Cloud-Speicher",
   "hub_slot_delivery_partners": "Lieferpartner",
   "hub_slot_dispute_provider": "Belege bei Streitfällen für LynkProof",
   "hub_slot_document_reading": "Dokumentenerkennung",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "Anwalt",
   "role_partner_manager": "Partnermanager",
   "role_security_reviewer": "Sicherheitsprüfer",
-  "role_support": "Support",
-  "hub_slot_check_bank_account": "Prüfungen des Bankkontoinhabers",
-  "hub_slot_check_identity": "Identitätsprüfungen",
-  "hub_slot_check_registry": "Prüfungen im Unternehmensregister",
-  "hub_slot_data_copy": "Eigener Cloud-Speicher"
+  "role_support": "Support"
  }
 }

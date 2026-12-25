@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "An ƙara maɓallai",
   "hub_act_add_provider": "An ƙara mai bayarwa",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "Biyan kuɗin talabijin da kallo ta intanet",
   "hub_slot_catalog_utility_bills": "Kuɗin wuta da ruwa",
   "hub_slot_catalog_vouchers": "Takardun kyauta da katin kyauta",
+  "hub_slot_check_bank_account": "Binciken mai asusun banki",
+  "hub_slot_check_identity": "Binciken ainihin mutum",
+  "hub_slot_check_registry": "Binciken rajistar kasuwanci",
   "hub_slot_cloud_events": "Sanarwa zuwa ayyukan girgije",
   "hub_slot_collection_partners": "Abokan hulɗa na karɓar kuɗi",
   "hub_slot_content_safety": "Binciken tsaron abun ciki",
   "hub_slot_content_store": "Isar da fayilolin shago",
+  "hub_slot_data_copy": "Ma’ajiyar gajimare ta kai",
   "hub_slot_delivery_partners": "Abokan hulɗa na isar da kaya",
   "hub_slot_dispute_provider": "Shaidar takaddama don LynkProof",
   "hub_slot_document_reading": "Karanta takardu",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "Lauya",
   "role_partner_manager": "Manajan abokan hulɗa",
   "role_security_reviewer": "Mai duba tsaro",
-  "role_support": "Taimako",
-  "hub_slot_check_bank_account": "Binciken mai asusun banki",
-  "hub_slot_check_identity": "Binciken ainihin mutum",
-  "hub_slot_check_registry": "Binciken rajistar kasuwanci",
-  "hub_slot_data_copy": "Ma’ajiyar gajimare ta kai"
+  "role_support": "Taimako"
  }
 }

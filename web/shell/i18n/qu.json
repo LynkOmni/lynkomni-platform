@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "Watukuqkunapa chaskinan",
   "emk_em_attend_visitor_kiosk": "Watukuqkunapa kioskon",
   "emk_em_essential_agent_counter": "Agentepa mesan",
+  "emk_em_gate_guard": "Punku qhawaqpaq app",
+  "emk_em_gate_lane_booth": "Ñanpa wasichanpaq app",
   "emk_em_guard_gate_post": "Punku aplicación",
   "emk_em_guard_monitoring_wall": "Qhawana pirqa",
   "emk_em_guard_patrol_phone": "Qhawaq aplicación",
@@ -1576,8 +1578,6 @@
   "your_handle_business": "Ruranaykipa riqsichiq sutin",
   "your_handle_partner": "Yanapakuq riqsichiq sutiyki",
   "your_handle_shop": "Tiendaykipa riqsichiq sutin",
-  "your_handle_user": "Usuario sutiyki",
-  "emk_em_gate_guard": "Punku qhawaqpaq app",
-  "emk_em_gate_lane_booth": "Ñanpa wasichanpaq app"
+  "your_handle_user": "Usuario sutiyki"
  }
 }

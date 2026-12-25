@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "የጎብኚዎች መቀበያ",
   "emk_em_attend_visitor_kiosk": "የጎብኚዎች ኪዮስክ",
   "emk_em_essential_agent_counter": "የወኪል ቆጣሪ",
+  "emk_em_gate_guard": "የበር ጠባቂ መተግበሪያ",
+  "emk_em_gate_lane_booth": "የመስመር ዳስ መተግበሪያ",
   "emk_em_guard_gate_post": "የበር ጥበቃ መተግበሪያ",
   "emk_em_guard_monitoring_wall": "የመከታተያ ግድግዳ",
   "emk_em_guard_patrol_phone": "የጥበቃ መተግበሪያ",
@@ -1576,8 +1578,6 @@
   "your_handle_business": "የንግድዎ መለያ ስም",
   "your_handle_partner": "የአጋርነት መለያ ስምዎ",
   "your_handle_shop": "የሱቅዎ መለያ ስም",
-  "your_handle_user": "የእርስዎ የተጠቃሚ ስም",
-  "emk_em_gate_guard": "የበር ጠባቂ መተግበሪያ",
-  "emk_em_gate_lane_booth": "የመስመር ዳስ መተግበሪያ"
+  "your_handle_user": "የእርስዎ የተጠቃሚ ስም"
  }
 }

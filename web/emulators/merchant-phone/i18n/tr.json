@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
  "texts": {
   "account": "Hesap",
   "active": "Etkin",
@@ -246,6 +246,7 @@
   "it_cards": "Kartlar",
   "it_cash_book": "Kasa defteri",
   "it_cash_expected": "Olması gereken nakit",
+  "it_checks": "Kontroller",
   "it_collect_code": "Paket kodu veya Collect Pass",
   "it_commissions": "Komisyonlar",
   "it_confirmed": "Onaylandı",
@@ -804,7 +805,6 @@
   "write_message": "Mesaj yazın",
   "wrong_code": "Yanlış kod. Tekrar deneyin.",
   "your_data_yours": "Verileriniz sizindir. İstediğiniz zaman dışa aktarın.",
-  "your_phone": "Telefon numaranız",
-  "it_checks": "Kontroller"
+  "your_phone": "Telefon numaranız"
  }
 }

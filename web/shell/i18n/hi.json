@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "आगंतुक स्वागत",
   "emk_em_attend_visitor_kiosk": "आगंतुक कियोस्क",
   "emk_em_essential_agent_counter": "एजेंट काउंटर",
+  "emk_em_gate_guard": "गेट गार्ड ऐप",
+  "emk_em_gate_lane_booth": "लेन बूथ ऐप",
   "emk_em_guard_gate_post": "गेट चौकी ऐप",
   "emk_em_guard_monitoring_wall": "निगरानी दीवार",
   "emk_em_guard_patrol_phone": "गश्त ऐप",
@@ -1576,8 +1578,6 @@
   "your_handle_business": "आपके व्यवसाय का हैंडल",
   "your_handle_partner": "आपका पार्टनर हैंडल",
   "your_handle_shop": "आपकी दुकान का हैंडल",
-  "your_handle_user": "आपका यूज़रनेम",
-  "emk_em_gate_guard": "गेट गार्ड ऐप",
-  "emk_em_gate_lane_booth": "लेन बूथ ऐप"
+  "your_handle_user": "आपका यूज़रनेम"
  }
 }

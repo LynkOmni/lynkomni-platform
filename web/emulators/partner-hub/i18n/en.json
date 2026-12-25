@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "Keys added",
   "hub_act_add_provider": "Provider added",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "TV and streaming subscriptions",
   "hub_slot_catalog_utility_bills": "Utility bills",
   "hub_slot_catalog_vouchers": "Vouchers and gift cards",
+  "hub_slot_check_bank_account": "Bank account ownership checks",
+  "hub_slot_check_identity": "Identity checks",
+  "hub_slot_check_registry": "Business registry checks",
   "hub_slot_cloud_events": "Notices to cloud services",
   "hub_slot_collection_partners": "Collection partners",
   "hub_slot_content_safety": "Content safety check",
   "hub_slot_content_store": "Storefront file delivery",
+  "hub_slot_data_copy": "Own cloud storage",
   "hub_slot_delivery_partners": "Delivery partners",
   "hub_slot_dispute_provider": "Dispute evidence for LynkProof",
   "hub_slot_document_reading": "Document reading",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "Lawyer",
   "role_partner_manager": "Partner manager",
   "role_security_reviewer": "Security reviewer",
-  "role_support": "Support",
-  "hub_slot_check_bank_account": "Bank account ownership checks",
-  "hub_slot_check_identity": "Identity checks",
-  "hub_slot_check_registry": "Business registry checks",
-  "hub_slot_data_copy": "Own cloud storage"
+  "role_support": "Support"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
  "texts": {
   "account": "Konto",
   "active": "Aktywne",
@@ -246,6 +246,7 @@
   "it_cards": "Karty",
   "it_cash_book": "Książka kasowa",
   "it_cash_expected": "Gotówka, którą powinieneś mieć",
+  "it_checks": "Sprawdzenia",
   "it_collect_code": "Kod paczki lub Collect Pass",
   "it_commissions": "Prowizje",
   "it_confirmed": "Potwierdzone",
@@ -804,7 +805,6 @@
   "write_message": "Napisz wiadomość",
   "wrong_code": "Błędny kod. Spróbuj ponownie.",
   "your_data_yours": "Twoje dane należą do Ciebie. Eksportuj je w każdej chwili.",
-  "your_phone": "Twój numer telefonu",
-  "it_checks": "Sprawdzenia"
+  "your_phone": "Twój numer telefonu"
  }
 }

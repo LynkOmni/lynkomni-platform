@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "Penyambut tetamu",
   "emk_em_attend_visitor_kiosk": "Kiosk tetamu",
   "emk_em_essential_agent_counter": "Kaunter ejen",
+  "emk_em_gate_guard": "Aplikasi pengawal pintu pagar",
+  "emk_em_gate_lane_booth": "Aplikasi pondok lorong",
   "emk_em_guard_gate_post": "Aplikasi pos pintu",
   "emk_em_guard_monitoring_wall": "Dinding pemantauan",
   "emk_em_guard_patrol_phone": "Aplikasi rondaan",
@@ -1576,8 +1578,6 @@
   "your_handle_business": "Pengendali perniagaan anda",
   "your_handle_partner": "Pengendali rakan kongsi anda",
   "your_handle_shop": "Pengendali kedai anda",
-  "your_handle_user": "Nama pengguna anda",
-  "emk_em_gate_guard": "Aplikasi pengawal pintu pagar",
-  "emk_em_gate_lane_booth": "Aplikasi pondok lorong"
+  "your_handle_user": "Nama pengguna anda"
  }
 }

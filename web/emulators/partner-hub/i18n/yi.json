@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "שליסלען צוגעגעבן",
   "hub_act_add_provider": "צושטעלער צוגעגעבן",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "אַבאָנעמענטן פֿאַר טעלעוויזיע און סטרימינג",
   "hub_slot_catalog_utility_bills": "חשבונות פֿאַר עלעקטרע און וואַסער",
   "hub_slot_catalog_vouchers": "וואַוטשערס און מתנה קאַרטלעך",
+  "hub_slot_check_bank_account": "קאָנטראָלן פֿון באַנק־קאָנטע אייגנטום",
+  "hub_slot_check_identity": "קאָנטראָלן פֿון אידענטיטעט",
+  "hub_slot_check_registry": "קאָנטראָלן אינעם געשעפֿט־רעגיסטער",
   "hub_slot_cloud_events": "מעלדונגען צו וואָלקן־סערוויסעס",
   "hub_slot_collection_partners": "אײַנזאַמל שותפים",
   "hub_slot_content_safety": "קאָנטראָל פֿון זיכערקייט פֿון אינהאַלט",
   "hub_slot_content_store": "צושטעלן טעקעס פֿון דער ווײַזשויב",
+  "hub_slot_data_copy": "אייגענער וואָלקן־לאַגער",
   "hub_slot_delivery_partners": "צושטעל שותפים",
   "hub_slot_dispute_provider": "באַווײַזן פֿאַר סכסוכים פֿאַר LynkProof",
   "hub_slot_document_reading": "לייענען דאָקומענטן",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "אַדוואָקאַט",
   "role_partner_manager": "שותפֿים־פֿאַרוואַלטער",
   "role_security_reviewer": "זיכערהייט־קאָנטראָלירער",
-  "role_support": "הילף",
-  "hub_slot_check_bank_account": "קאָנטראָלן פֿון באַנק־קאָנטע אייגנטום",
-  "hub_slot_check_identity": "קאָנטראָלן פֿון אידענטיטעט",
-  "hub_slot_check_registry": "קאָנטראָלן אינעם געשעפֿט־רעגיסטער",
-  "hub_slot_data_copy": "אייגענער וואָלקן־לאַגער"
+  "role_support": "הילף"
  }
 }

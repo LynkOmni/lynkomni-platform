@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "Ključevi dodati",
   "hub_act_add_provider": "Pružalac dodat",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "TV i pretplate na striming",
   "hub_slot_catalog_utility_bills": "Komunalni računi",
   "hub_slot_catalog_vouchers": "Vaučeri i poklon kartice",
+  "hub_slot_check_bank_account": "Provere vlasništva bankovnog računa",
+  "hub_slot_check_identity": "Provere identiteta",
+  "hub_slot_check_registry": "Provere u registru privrednih društava",
   "hub_slot_cloud_events": "Obaveštenja uslugama u oblaku",
   "hub_slot_collection_partners": "Partneri za naplatu",
   "hub_slot_content_safety": "Provera bezbednosti sadržaja",
   "hub_slot_content_store": "Isporuka datoteka iz izloga",
+  "hub_slot_data_copy": "Sopstveno skladište u oblaku",
   "hub_slot_delivery_partners": "Partneri za dostavu",
   "hub_slot_dispute_provider": "Dokazi za sporove za LynkProof",
   "hub_slot_document_reading": "Čitanje dokumenata",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "Advokat",
   "role_partner_manager": "Menadžer partnera",
   "role_security_reviewer": "Bezbednosni recenzent",
-  "role_support": "Podrška",
-  "hub_slot_check_bank_account": "Provere vlasništva bankovnog računa",
-  "hub_slot_check_identity": "Provere identiteta",
-  "hub_slot_check_registry": "Provere u registru privrednih društava",
-  "hub_slot_data_copy": "Sopstveno skladište u oblaku"
+  "role_support": "Podrška"
  }
 }

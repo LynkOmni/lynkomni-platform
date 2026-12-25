@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "சாவிகள் சேர்க்கப்பட்டன",
   "hub_act_add_provider": "வழங்குநர் சேர்க்கப்பட்டார்",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "TV மற்றும் ஒளிபரப்புச் சந்தாக்கள்",
   "hub_slot_catalog_utility_bills": "மின்சாரம் மற்றும் நீர்க் கட்டணங்கள்",
   "hub_slot_catalog_vouchers": "பற்றுச்சீட்டுகளும் பரிசு அட்டைகளும்",
+  "hub_slot_check_bank_account": "வங்கிக் கணக்கு உரிமைச் சோதனைகள்",
+  "hub_slot_check_identity": "அடையாளச் சோதனைகள்",
+  "hub_slot_check_registry": "வணிகப் பதிவுச் சோதனைகள்",
   "hub_slot_cloud_events": "கிளவுட் சேவைகளுக்கு அறிவிப்புகள்",
   "hub_slot_collection_partners": "வசூல் கூட்டாளர்கள்",
   "hub_slot_content_safety": "உள்ளடக்கப் பாதுகாப்புச் சரிபார்ப்பு",
   "hub_slot_content_store": "கடைமுகக் கோப்பு விநியோகம்",
+  "hub_slot_data_copy": "சொந்த மேகச் சேமிப்பகம்",
   "hub_slot_delivery_partners": "விநியோகக் கூட்டாளர்கள்",
   "hub_slot_dispute_provider": "LynkProof க்கான தகராறு சான்றுகள்",
   "hub_slot_document_reading": "ஆவண வாசிப்பு",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "வழக்கறிஞர்",
   "role_partner_manager": "கூட்டாளர் மேலாளர்",
   "role_security_reviewer": "பாதுகாப்பு மதிப்பாய்வாளர்",
-  "role_support": "உதவி",
-  "hub_slot_check_bank_account": "வங்கிக் கணக்கு உரிமைச் சோதனைகள்",
-  "hub_slot_check_identity": "அடையாளச் சோதனைகள்",
-  "hub_slot_check_registry": "வணிகப் பதிவுச் சோதனைகள்",
-  "hub_slot_data_copy": "சொந்த மேகச் சேமிப்பகம்"
+  "role_support": "உதவி"
  }
 }

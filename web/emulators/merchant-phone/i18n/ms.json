@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
  "texts": {
   "account": "Akaun",
   "active": "Aktif",
@@ -246,6 +246,7 @@
   "it_cards": "Kad",
   "it_cash_book": "Buku tunai",
   "it_cash_expected": "Tunai yang sepatutnya ada",
+  "it_checks": "Semakan",
   "it_collect_code": "Kod bungkusan atau Collect Pass",
   "it_commissions": "Komisen",
   "it_confirmed": "Disahkan",
@@ -804,7 +805,6 @@
   "write_message": "Tulis mesej",
   "wrong_code": "Kod salah. Cuba lagi.",
   "your_data_yours": "Data anda milik anda. Eksport pada sebarang masa.",
-  "your_phone": "Nombor telefon anda",
-  "it_checks": "Semakan"
+  "your_phone": "Nombor telefon anda"
  }
 }

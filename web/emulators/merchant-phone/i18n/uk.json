@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
  "texts": {
   "account": "Обліковий запис",
   "active": "Активний",
@@ -246,6 +246,7 @@
   "it_cards": "Картки",
   "it_cash_book": "Касова книга",
   "it_cash_expected": "Готівка, яка має бути",
+  "it_checks": "Перевірки",
   "it_collect_code": "Код посилки або код отримання",
   "it_commissions": "Комісії",
   "it_confirmed": "Підтверджено",
@@ -804,7 +805,6 @@
   "write_message": "Напишіть повідомлення",
   "wrong_code": "Неправильний код. Спробуйте ще раз.",
   "your_data_yours": "Ваші дані належать вам. Експортуйте їх будь-коли.",
-  "your_phone": "Ваш номер телефону",
-  "it_checks": "Перевірки"
+  "your_phone": "Ваш номер телефону"
  }
 }

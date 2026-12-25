@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "נוספו מפתחות",
   "hub_act_add_provider": "הספק נוסף",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "מנויי טלוויזיה וסטרימינג",
   "hub_slot_catalog_utility_bills": "חשבונות חשמל ומים",
   "hub_slot_catalog_vouchers": "שוברים וכרטיסי מתנה",
+  "hub_slot_check_bank_account": "בדיקות בעלות על חשבון בנק",
+  "hub_slot_check_identity": "בדיקות זהות",
+  "hub_slot_check_registry": "בדיקות במרשם העסקים",
   "hub_slot_cloud_events": "התראות לשירותי ענן",
   "hub_slot_collection_partners": "שותפי גבייה",
   "hub_slot_content_safety": "בדיקת בטיחות תוכן",
   "hub_slot_content_store": "מסירת קבצי חלון הראווה",
+  "hub_slot_data_copy": "אחסון ענן אישי",
   "hub_slot_delivery_partners": "שותפי משלוחים",
   "hub_slot_dispute_provider": "ראיות למחלוקות עבור LynkProof",
   "hub_slot_document_reading": "קריאת מסמכים",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "עורך דין",
   "role_partner_manager": "מנהל שותפים",
   "role_security_reviewer": "בודק אבטחה",
-  "role_support": "תמיכה",
-  "hub_slot_check_bank_account": "בדיקות בעלות על חשבון בנק",
-  "hub_slot_check_identity": "בדיקות זהות",
-  "hub_slot_check_registry": "בדיקות במרשם העסקים",
-  "hub_slot_data_copy": "אחסון ענן אישי"
+  "role_support": "תמיכה"
  }
 }

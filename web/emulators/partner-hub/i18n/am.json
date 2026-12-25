@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "ቁልፎች ታክለዋል",
   "hub_act_add_provider": "አቅራቢ ተጨምሯል",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "የTV እና የስርጭት ምዝገባዎች",
   "hub_slot_catalog_utility_bills": "የመብራት እና የውሃ ሂሳቦች",
   "hub_slot_catalog_vouchers": "ቫውቸሮች እና የስጦታ ካርዶች",
+  "hub_slot_check_bank_account": "የባንክ ሂሳብ ባለቤትነት ማረጋገጫዎች",
+  "hub_slot_check_identity": "የማንነት ማረጋገጫዎች",
+  "hub_slot_check_registry": "የንግድ መዝገብ ማረጋገጫዎች",
   "hub_slot_cloud_events": "ወደ ደመና አገልግሎቶች የሚላኩ ማሳወቂያዎች",
   "hub_slot_collection_partners": "የክፍያ ሰብሳቢ አጋሮች",
   "hub_slot_content_safety": "የይዘት ደህንነት ፍተሻ",
   "hub_slot_content_store": "የሱቅ ፋይሎች ማድረስ",
+  "hub_slot_data_copy": "የግል የደመና ማከማቻ",
   "hub_slot_delivery_partners": "የማድረሻ አጋሮች",
   "hub_slot_dispute_provider": "ለLynkProof የክርክር ማስረጃ",
   "hub_slot_document_reading": "የሰነድ ንባብ",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "ጠበቃ",
   "role_partner_manager": "የአጋር አስተዳዳሪ",
   "role_security_reviewer": "የደኅንነት ገምጋሚ",
-  "role_support": "ድጋፍ",
-  "hub_slot_check_bank_account": "የባንክ ሂሳብ ባለቤትነት ማረጋገጫዎች",
-  "hub_slot_check_identity": "የማንነት ማረጋገጫዎች",
-  "hub_slot_check_registry": "የንግድ መዝገብ ማረጋገጫዎች",
-  "hub_slot_data_copy": "የግል የደመና ማከማቻ"
+  "role_support": "ድጋፍ"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "A ti fi kọ́kọ́rọ́ kún un",
   "hub_act_add_provider": "A ti fi olùpèsè kún un",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "Àsansílẹ̀ tẹlifíṣọ̀n àti ìwòran orí ayélujára",
   "hub_slot_catalog_utility_bills": "Owó iná àti omi",
   "hub_slot_catalog_vouchers": "Ìwé ẹ̀bùn àti káàdì ẹ̀bùn",
+  "hub_slot_check_bank_account": "Àyẹ̀wò ẹni tó ni àkọọ́lẹ̀ báǹkì",
+  "hub_slot_check_identity": "Àyẹ̀wò ìdánimọ̀",
+  "hub_slot_check_registry": "Àyẹ̀wò ìforúkọsílẹ̀ òwò",
   "hub_slot_cloud_events": "Ìfitónilétí sí àwọn iṣẹ́ àwọsánmà",
   "hub_slot_collection_partners": "Àwọn alábàáṣiṣẹ́ ìgbowó",
   "hub_slot_content_safety": "Àyẹ̀wò ààbò àkóónú",
   "hub_slot_content_store": "Ìfijíṣẹ́ fáìlì ilé-ìtajà",
+  "hub_slot_data_copy": "Ibi ìpamọ́ kíláòdù ti ara ẹni",
   "hub_slot_delivery_partners": "Àwọn alábàáṣiṣẹ́ ìfijíṣẹ́",
   "hub_slot_dispute_provider": "Ẹ̀rí àríyànjiyàn fún LynkProof",
   "hub_slot_document_reading": "Kíka ìwé",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "Agbẹjọ́rò",
   "role_partner_manager": "Alákòóso alábàáṣiṣẹ́",
   "role_security_reviewer": "Olùyẹ̀wò ààbò",
-  "role_support": "Ìrànlọ́wọ́",
-  "hub_slot_check_bank_account": "Àyẹ̀wò ẹni tó ni àkọọ́lẹ̀ báǹkì",
-  "hub_slot_check_identity": "Àyẹ̀wò ìdánimọ̀",
-  "hub_slot_check_registry": "Àyẹ̀wò ìforúkọsílẹ̀ òwò",
-  "hub_slot_data_copy": "Ibi ìpamọ́ kíláòdù ti ara ẹni"
+  "role_support": "Ìrànlọ́wọ́"
  }
 }

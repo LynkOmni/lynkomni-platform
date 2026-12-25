@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "Račun",
   "action_add": "Dodaj prvi",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "Recepcija za posjetitelje",
   "emk_em_attend_visitor_kiosk": "Kiosk za posjetitelje",
   "emk_em_essential_agent_counter": "Šalter agenta",
+  "emk_em_gate_guard": "Aplikacija za čuvara ulaza",
+  "emk_em_gate_lane_booth": "Aplikacija za kabinu trake",
   "emk_em_guard_gate_post": "Aplikacija za ulaz",
   "emk_em_guard_monitoring_wall": "Nadzorni zid",
   "emk_em_guard_patrol_phone": "Aplikacija za obilazak",
@@ -1576,8 +1578,6 @@
   "your_handle_business": "Identifikator vaše tvrtke",
   "your_handle_partner": "Vaš partnerski identifikator",
   "your_handle_shop": "Identifikator vaše trgovine",
-  "your_handle_user": "Vaše korisničko ime",
-  "emk_em_gate_guard": "Aplikacija za čuvara ulaza",
-  "emk_em_gate_lane_booth": "Aplikacija za kabinu trake"
+  "your_handle_user": "Vaše korisničko ime"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "أُضيفت المفاتيح",
   "hub_act_add_provider": "أُضيف المزوّد",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "اشتراكات التلفاز والبث",
   "hub_slot_catalog_utility_bills": "فواتير الخدمات",
   "hub_slot_catalog_vouchers": "القسائم وبطاقات الهدايا",
+  "hub_slot_check_bank_account": "عمليات التحقق من ملكية الحساب المصرفي",
+  "hub_slot_check_identity": "عمليات التحقق من الهوية",
+  "hub_slot_check_registry": "عمليات التحقق من السجل التجاري",
   "hub_slot_cloud_events": "إشعارات إلى الخدمات السحابية",
   "hub_slot_collection_partners": "شركاء التحصيل",
   "hub_slot_content_safety": "فحص سلامة المحتوى",
   "hub_slot_content_store": "تسليم ملفات الواجهة",
+  "hub_slot_data_copy": "تخزين سحابي شخصي",
   "hub_slot_delivery_partners": "شركاء التوصيل",
   "hub_slot_dispute_provider": "أدلة النزاعات لـ LynkProof",
   "hub_slot_document_reading": "قراءة المستندات",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "المحامي",
   "role_partner_manager": "مدير الشركاء",
   "role_security_reviewer": "مراجع الأمن",
-  "role_support": "الدعم",
-  "hub_slot_check_bank_account": "عمليات التحقق من ملكية الحساب المصرفي",
-  "hub_slot_check_identity": "عمليات التحقق من الهوية",
-  "hub_slot_check_registry": "عمليات التحقق من السجل التجاري",
-  "hub_slot_data_copy": "تخزين سحابي شخصي"
+  "role_support": "الدعم"
  }
 }

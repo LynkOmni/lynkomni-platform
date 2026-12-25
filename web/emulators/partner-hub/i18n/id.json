@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "Kunci ditambahkan",
   "hub_act_add_provider": "Penyedia ditambahkan",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "Langganan TV dan streaming",
   "hub_slot_catalog_utility_bills": "Tagihan utilitas",
   "hub_slot_catalog_vouchers": "Voucer dan kartu hadiah",
+  "hub_slot_check_bank_account": "Pemeriksaan kepemilikan rekening bank",
+  "hub_slot_check_identity": "Pemeriksaan identitas",
+  "hub_slot_check_registry": "Pemeriksaan registrasi bisnis",
   "hub_slot_cloud_events": "Pemberitahuan ke layanan cloud",
   "hub_slot_collection_partners": "Mitra penagihan",
   "hub_slot_content_safety": "Pemeriksaan keamanan konten",
   "hub_slot_content_store": "Pengiriman berkas etalase",
+  "hub_slot_data_copy": "Penyimpanan cloud milik sendiri",
   "hub_slot_delivery_partners": "Mitra pengiriman",
   "hub_slot_dispute_provider": "Bukti sengketa untuk LynkProof",
   "hub_slot_document_reading": "Pembacaan dokumen",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "Pengacara",
   "role_partner_manager": "Manajer mitra",
   "role_security_reviewer": "Peninjau keamanan",
-  "role_support": "Bantuan",
-  "hub_slot_check_bank_account": "Pemeriksaan kepemilikan rekening bank",
-  "hub_slot_check_identity": "Pemeriksaan identitas",
-  "hub_slot_check_registry": "Pemeriksaan registrasi bisnis",
-  "hub_slot_data_copy": "Penyimpanan cloud milik sendiri"
+  "role_support": "Bantuan"
  }
 }

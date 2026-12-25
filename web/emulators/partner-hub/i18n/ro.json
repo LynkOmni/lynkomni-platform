@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "2a85af2962d42dd3932de5605118fd7b79eacf51610985ad5c442d9772dda429",
  "texts": {
   "hub_act_add_keys": "Chei adăugate",
   "hub_act_add_provider": "Furnizor adăugat",
@@ -187,10 +187,14 @@
   "hub_slot_catalog_tv_streaming": "Abonamente TV și streaming",
   "hub_slot_catalog_utility_bills": "Facturi de utilități",
   "hub_slot_catalog_vouchers": "Vouchere și carduri cadou",
+  "hub_slot_check_bank_account": "Verificări ale titularului contului bancar",
+  "hub_slot_check_identity": "Verificări de identitate",
+  "hub_slot_check_registry": "Verificări în registrul comerțului",
   "hub_slot_cloud_events": "Notificări către servicii cloud",
   "hub_slot_collection_partners": "Parteneri de colectare",
   "hub_slot_content_safety": "Verificarea siguranței conținutului",
   "hub_slot_content_store": "Livrarea fișierelor din vitrină",
+  "hub_slot_data_copy": "Spațiu propriu în cloud",
   "hub_slot_delivery_partners": "Parteneri de livrare",
   "hub_slot_dispute_provider": "Dovezi pentru dispute pentru LynkProof",
   "hub_slot_document_reading": "Citirea documentelor",
@@ -303,10 +307,6 @@
   "role_legal_reviewer": "Avocat",
   "role_partner_manager": "Manager de parteneri",
   "role_security_reviewer": "Evaluator de securitate",
-  "role_support": "Asistență",
-  "hub_slot_check_bank_account": "Verificări ale titularului contului bancar",
-  "hub_slot_check_identity": "Verificări de identitate",
-  "hub_slot_check_registry": "Verificări în registrul comerțului",
-  "hub_slot_data_copy": "Spațiu propriu în cloud"
+  "role_support": "Asistență"
  }
 }

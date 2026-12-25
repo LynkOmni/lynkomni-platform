@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
  "texts": {
   "account": "Налог",
   "active": "Активно",
@@ -246,6 +246,7 @@
   "it_cards": "Картице",
   "it_cash_book": "Благајнички дневник",
   "it_cash_expected": "Готовина коју би требало да имате",
+  "it_checks": "Провере",
   "it_collect_code": "Код пакета или код за преузимање",
   "it_commissions": "Провизије",
   "it_confirmed": "Потврђено",
@@ -804,7 +805,6 @@
   "write_message": "Напишите поруку",
   "wrong_code": "Погрешан код. Покушајте поново.",
   "your_data_yours": "Ваши подаци су ваши. Извезите их било када.",
-  "your_phone": "Ваш број телефона",
-  "it_checks": "Провере"
+  "your_phone": "Ваш број телефона"
  }
 }

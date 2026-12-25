@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "Fiók",
   "action_add": "Az első hozzáadása",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "Látogatói recepció",
   "emk_em_attend_visitor_kiosk": "Látogatói kioszk",
   "emk_em_essential_agent_counter": "Ügynöki pult",
+  "emk_em_gate_guard": "Kapuőr alkalmazás",
+  "emk_em_gate_lane_booth": "Sávfülke alkalmazás",
   "emk_em_guard_gate_post": "Kapuőr alkalmazás",
   "emk_em_guard_monitoring_wall": "Megfigyelőfal",
   "emk_em_guard_patrol_phone": "Járőr alkalmazás",
@@ -1576,8 +1578,6 @@
   "your_handle_business": "A vállalkozása azonosítója",
   "your_handle_partner": "A partnerazonosítója",
   "your_handle_shop": "Az üzlete azonosítója",
-  "your_handle_user": "Felhasználóneve",
-  "emk_em_gate_guard": "Kapuőr alkalmazás",
-  "emk_em_gate_lane_booth": "Sávfülke alkalmazás"
+  "your_handle_user": "Felhasználóneve"
  }
 }

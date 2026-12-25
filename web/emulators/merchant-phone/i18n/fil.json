@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
  "texts": {
   "account": "Account",
   "active": "Aktibo",
@@ -246,6 +246,7 @@
   "it_cards": "Mga card",
   "it_cash_book": "Cash book",
   "it_cash_expected": "Cash na dapat ay hawak mo",
+  "it_checks": "Mga pagsusuri",
   "it_collect_code": "Code ng parsela o Collect Pass",
   "it_commissions": "Mga komisyon",
   "it_confirmed": "Kumpirmado",
@@ -804,7 +805,6 @@
   "write_message": "Sumulat ng mensahe",
   "wrong_code": "Maling code. Subukang muli.",
   "your_data_yours": "Sa iyo ang iyong datos. I-export ito anumang oras.",
-  "your_phone": "Numero ng iyong telepono",
-  "it_checks": "Mga pagsusuri"
+  "your_phone": "Numero ng iyong telepono"
  }
 }

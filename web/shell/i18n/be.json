@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "Уліковы запіс",
   "action_add": "Дадаць першы",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "Рэцэпцыя для наведвальнікаў",
   "emk_em_attend_visitor_kiosk": "Кіёск для наведвальнікаў",
   "emk_em_essential_agent_counter": "Акенца агента",
+  "emk_em_gate_guard": "Праграма ахоўніка варот",
+  "emk_em_gate_lane_booth": "Праграма для будкі каля паласы",
   "emk_em_guard_gate_post": "Праграма паста",
   "emk_em_guard_monitoring_wall": "Сцяна назірання",
   "emk_em_guard_patrol_phone": "Праграма абходу",
@@ -1576,8 +1578,6 @@
   "your_handle_business": "Ідэнтыфікатар вашага бізнесу",
   "your_handle_partner": "Ваш партнёрскі ідэнтыфікатар",
   "your_handle_shop": "Ідэнтыфікатар вашай крамы",
-  "your_handle_user": "Ваша імя карыстальніка",
-  "emk_em_gate_guard": "Праграма ахоўніка варот",
-  "emk_em_gate_lane_booth": "Праграма для будкі каля паласы"
+  "your_handle_user": "Ваша імя карыстальніка"
  }
 }

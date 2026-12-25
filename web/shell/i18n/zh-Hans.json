@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "访客接待",
   "emk_em_attend_visitor_kiosk": "访客自助机",
   "emk_em_essential_agent_counter": "代理柜台",
+  "emk_em_gate_guard": "大门保安应用",
+  "emk_em_gate_lane_booth": "车道岗亭应用",
   "emk_em_guard_gate_post": "门岗应用",
   "emk_em_guard_monitoring_wall": "监控墙",
   "emk_em_guard_patrol_phone": "巡逻应用",
@@ -1576,8 +1578,6 @@
   "your_handle_business": "你的企业账号名",
   "your_handle_partner": "你的合作伙伴账号名",
   "your_handle_shop": "你的店铺账号名",
-  "your_handle_user": "你的用户名",
-  "emk_em_gate_guard": "大门保安应用",
-  "emk_em_gate_lane_booth": "车道岗亭应用"
+  "your_handle_user": "你的用户名"
  }
 }

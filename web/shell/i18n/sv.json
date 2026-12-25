@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "Besöksmottagning",
   "emk_em_attend_visitor_kiosk": "Besökskiosk",
   "emk_em_essential_agent_counter": "Ombudsdisk",
+  "emk_em_gate_guard": "App för grindvakten",
+  "emk_em_gate_lane_booth": "App för körfältsbåset",
   "emk_em_guard_gate_post": "Grindpostapp",
   "emk_em_guard_monitoring_wall": "Övervakningsvägg",
   "emk_em_guard_patrol_phone": "Rondapp",
@@ -1576,8 +1578,6 @@
   "your_handle_business": "Ditt företags identifierare",
   "your_handle_partner": "Din partneridentifierare",
   "your_handle_shop": "Din butiks identifierare",
-  "your_handle_user": "Ditt användarnamn",
-  "emk_em_gate_guard": "App för grindvakten",
-  "emk_em_gate_lane_booth": "App för körfältsbåset"
+  "your_handle_user": "Ditt användarnamn"
  }
 }
