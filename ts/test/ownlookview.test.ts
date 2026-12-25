@@ -43,3 +43,9 @@ test("a welcome for each page on screen: added, filled in, refused with its reas
   st.looks.save({ look: st.now, more: st.more.more }); act("olv:gkeep:g1-b"); assert.equal(st.more.more.greets[0]!.words["en"], "Need a price?"); assert.deepEqual(st.looks.now.get(st.now.brand)!.more.greets, st.more.more.greets); act("olv:gremove:0"); assert.equal(st.more.more.greets.length, 0);
   const low = newSowState("plus", look); supportLookAct(V, low, "olv:part:greets"); supportLookAct(V, low, "olv:greet"); assert.equal(low.more.more.greets.length, 0); assert.match(supportOwnHtml(V, low), /data-act="olv:greet" disabled/);
 });
+test("a picture in the foot says what it shows, and own signs are drawn safely", () => {
+  const st = newSowState("pro", look), pic = { src: "data:image/png;base64,AAAA", wait: false, problems: [], held: "", name: "b.png" }; supportLookInput(V, st, "olv:part", "footer"); supportOwnAct(st, "sow:foot:1"); st.logos.set("main:foot2", pic);
+  let h = supportOwnHtml(V, st); assert.ok(h.includes("olv_e_shows")); assert.ok(h.includes("olv-shows")); supportOwnInput(st, "en", "sow:shows", "Fair trade"); assert.deepEqual(st.more.more.footer.shows, ["", "Fair trade"]);
+  h = supportOwnHtml(V, st); assert.equal(h.includes("olv_e_shows"), false); assert.ok(h.includes('"Fair trade"')); st.tier = "plus"; assert.equal(supportOwnHtml(V, st).includes("olv-shows"), false);
+  const m = newSowState("max", look); supportLookInput(V, m, "olv:part", "rating"); supportLookAct(V, m, "olv:style:own"); supportLookInput(V, m, "olv:marks", "<b>\nGood"); h = supportOwnHtml(V, m); assert.ok(h.includes('<b class="olv-mark" dir="auto">&lt;b></b>')); assert.equal(olCheck("max", m.more.more).length, 0);
+});

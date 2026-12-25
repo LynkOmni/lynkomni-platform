@@ -44,12 +44,12 @@ def random_whole(r, loud):
     for k in m["dark"]:
         if some(): m["dark"][k] = pick(["#1D4ED8", "blue", "#FFEE00", "#101010"])
     if some(): m["feet"] = [{"page": pick(PAGES), "preset": r.randrange(26)} for _ in range(pick([1, 2, 5]))]
-    if some(): m["footer"] = {"preset": r.randrange(26), "contact": pick(["", "+250 788"]), "legal": pick(["", "No 12"]), "links": [pick(LINKS) for _ in range(pick([0, 1, 1, 11]))], "social": [pick(LINKS[:3]) for _ in range(pick([0, 1, 25]))], **pick([{}, {"columns": 2}, {"columns": 1}])}
+    if some(): m["footer"] = {"preset": r.randrange(26), "contact": pick(["", "+250 788"]), "legal": pick(["", "No 12"]), "links": [pick(LINKS) for _ in range(pick([0, 1, 1, 11]))], "social": [pick(LINKS[:3]) for _ in range(pick([0, 1, 25]))], **pick([{}, {"columns": 2}, {"columns": 1}, {"shows": ["", pick(["A badge", " "])]}])}
     if some(): m["chat"] = {"shape": r.randrange(11), "side": pick(["start", "end"]), "words": words(), "size": pick(["small", "medium", "large"]), **pick([{}, {"hello": words()}])}
     if some(): m["letters"] = r.randrange(8)
     if some(): m["sounds"] = r.randrange(22)
     if some(): m["layout"] = r.randrange(19)
-    if some(): m["rating"] = {"style": pick(list(O.P["ratings"])), "ask": words()}
+    if some(): m["rating"] = {"style": pick(list(O.P["ratings"])), "ask": words(), **pick([{}, {"marks": {"en": pick(["Bad\nGood", "🙁\n🙂\n😀", "One", "a\nb\nc\nd\ne\nf", " "])}}])}
     if some(): m["code"] = pick(list(O.P["codes"]))
     if some():
         for i in range(pick([1, 2, 4])):

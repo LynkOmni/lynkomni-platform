@@ -130,6 +130,15 @@ class OwnLookTest(unittest.TestCase):
         for f in (lambda: self.k.ask_site("kivu", "ben", "main", "a.example", MON), lambda: self.k.check_site("kivu", "ben", "main", MON), lambda: self.k.drop_site("kivu", "ben", "main", MON)): self.assertRaises(PermissionError, f)
         self.assertNotIn("kivu.example", json.dumps([e["payload"] for e in self.p.c.store.of("_own_help", "own_help.step")]))
 
+    def test_pictures_in_the_foot_and_own_signs_reach_the_customers_by_plan(self):
+        from tools import picture_samples as PS
+        f = self.now()["more"]["footer"]; f["shows"] = ["Fair trade"]; self.assertEqual(self.save(footer=f, rating={"style": "own", "ask": {}, "marks": {"en": "Bad\nOkay\nGood"}}), [])
+        self.assertEqual([(x["text"], x["stars"]) for x in self.page()["marks"]], [("Bad", 1), ("Okay", 3), ("Good", 5)]); self.assertEqual(self.page()["foot_pictures"], [])
+        import io; b = io.BytesIO(); PS.logo().save(b, "PNG"); self.k.set_logo("kivu", "ama", "main", b.getvalue(), now=MON, icon="foot1")
+        self.assertEqual([x["shows"] for x in self.page()["foot_pictures"]], ["Fair trade"])
+        self.assertRaises(ValueError, self.k.set_logo, "kivu", "ama", "main", b"x", False, MON, "foot4")
+        self.plan("plus"); self.assertEqual(self.page()["foot_pictures"], []); self.assertEqual(self.page()["marks"], []); self.assertRaises(PermissionError, self.k.set_logo, "kivu", "ama", "main", b"x", False, MON, "foot1")
+
 
 if __name__ == "__main__":
     unittest.main()

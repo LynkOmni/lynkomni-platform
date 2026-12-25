@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SUPPORT_PLANS } from "../src/supportplans.generated.js";
-import { newOlMore, olAnswers, olAsk, olBetter, olGreet, olCheck, olColours, olDown, olFooter, olLink, olLogoColour, olMany, olNearest, olReady, olWelcome, OwnLooks } from "../src/ownlook.js";
+import { newOlMore, olAnswers, olAsk, olBetter, olGreet, olCheck, olColours, olDown, olFooter, olLink, olLogoColour, olMany, olMarkStars, olMarks, olNearest, olReady, olWelcome, OwnLooks } from "../src/ownlook.js";
 import type { OlGreet, OlMore, OlNow } from "../src/ownlook.js";
 import type { SpLook, SpTier } from "../src/supportplan.js";
 import { contrastX100, parseColour } from "../src/branding.js";
@@ -64,4 +64,11 @@ test("the main colour comes from the logo: never white, grey or what cannot be s
   const px = (...rows: [number, number, number, number, number][]): number[] => rows.flatMap(([n, ...c]) => Array.from({ length: n }, () => c).flat());
   assert.equal(olLogoColour(px([90, 255, 255, 255, 255], [40, 120, 120, 122, 255], [50, 255, 0, 0, 10], [20, 0, 128, 0, 255], [5, 200, 20, 20, 255])), "#008000"); assert.equal(olLogoColour(px([9, 0, 0, 0, 255])), null);
   assert.ok((SUPPORT_PLANS.look.ready_colours as readonly string[]).includes(olNearest("#008000"))); assert.equal(olNearest("#0F766E"), "#0F766E");
+});
+test("own signs for the rating: two to five, worst first, from Max; pictures in the foot from Pro", () => {
+  assert.deepEqual(olMarks(" Bad \n\nGood\nGood\n"), ["Bad", "Good"]); assert.deepEqual([2, 3, 4, 5].map(olMarkStars), [[1, 5], [1, 3, 5], [1, 2, 4, 5], [1, 2, 3, 4, 5]]);
+  const own = (en: string): OlMore => with_((m) => { m.rating = { style: "own", ask: {}, marks: { en } }; });
+  assert.deepEqual(T.map((t) => why(t, own("Bad\nGood"))), ["style:plan", "style:plan", "style:plan", ""]); for (const x of ["", "Good", "a\nb\nc\nd\ne\nf"]) assert.equal(why("max", own(x)), "marks:marks", x);
+  const d = olDown("pro", own("Bad\nGood")).rating; assert.equal(d.style, "stars"); assert.deepEqual(d.marks, {});
+  const pics = with_((m) => { m.footer.shows = ["", "A badge"]; }); assert.deepEqual(T.map((t) => why(t, pics)), ["shows0:plan", "shows0:plan", "", ""]); assert.deepEqual(olDown("plus", pics).footer.shows, []);
 });

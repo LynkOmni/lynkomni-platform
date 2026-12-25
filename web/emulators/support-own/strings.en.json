@@ -473,5 +473,16 @@
  "olv_poster": "Poster",
  "olv_labels": "Sheet of labels",
  "olv_p_assistant": "Assistant",
- "olv_two_people": "Another person reads new words before customers see them"
+ "olv_two_people": "Another person reads new words before customers see them",
+ "olv_pic": "Picture",
+ "olv_show_hint": "Certificate",
+ "olv_m_bad": "Bad",
+ "olv_m_ok": "Okay",
+ "olv_m_good": "Good",
+ "olv_shows": "Pictures in the foot",
+ "olv_show_what": "What the picture shows",
+ "olv_r_own": "Your own signs",
+ "olv_r_marks": "Your signs or words, one on each line, from the worst to the best",
+ "olv_e_marks": "Write two to five, one on each line.",
+ "olv_e_shows": "Write what this picture shows, for people who cannot see it."
 }

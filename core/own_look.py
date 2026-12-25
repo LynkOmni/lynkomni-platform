@@ -22,8 +22,8 @@ PAGE = re.compile(r"/(?!/)[^\s*?#]*\*?")
 
 
 def new_more():
-    return {"ready": 0, "second": "", "message": "", "button": "", "words": {}, "welcomes": {}, "greets": [], "footer": {"preset": 0, "contact": "", "links": [], "social": [], "legal": "", "columns": 1},
-            "chat": {"shape": 0, "side": "end", "words": {}, "size": "medium", "hello": {}}, "letters": 0, "sounds": 0, "layout": 0, "questions": [], "rating": {"style": "stars", "ask": {}}, "code": "standard", "dark": no_dark(), "feet": []}
+    return {"ready": 0, "second": "", "message": "", "button": "", "words": {}, "welcomes": {}, "greets": [], "footer": {"preset": 0, "contact": "", "links": [], "social": [], "legal": "", "columns": 1, "shows": []},
+            "chat": {"shape": 0, "side": "end", "words": {}, "size": "medium", "hello": {}}, "letters": 0, "sounds": 0, "layout": 0, "questions": [], "rating": {"style": "stars", "ask": {}, "marks": {}}, "code": "standard", "dark": no_dark(), "feet": []}
 
 
 def new_look(name, colour=None):
@@ -57,10 +57,10 @@ def whole(x):
         f, c, r = m["footer"], m["chat"], m["rating"]
         more = {"ready": number(m["ready"]), **{k: text(m[k], 12) for k in ("second", "message", "button")}, "words": {one(k, P["words"]): words(v) for k, v in m["words"].items()}, "welcomes": {one(k, WHEN): words(v) for k, v in m["welcomes"].items()},
                 "greets": rows(m["greets"], P["greets"]["max"], lambda g: {"id": text(g["id"], 12), "page": text(g["page"], 300), "who": one(g["who"], ("", "new", "back")), "lang": text(g["lang"], 3), "open": one(g["open"], ("", "open", "closed")), "days": sorted(set(rows(g["days"], 7, lambda d: one(d, (1, 2, 3, 4, 5, 6, 7))))), "words": words(g["words"]), "second": words(g["second"])}),
-                "footer": {"preset": number(f["preset"]), "contact": text(f["contact"]), "links": rows(f["links"], 60, lambda v: text(v, 2000)), "social": rows(f["social"], 60, lambda v: text(v, 2000)), "legal": text(f["legal"]), "columns": one(f.get("columns", 1), (1, 2))},
+                "footer": {"preset": number(f["preset"]), "contact": text(f["contact"]), "links": rows(f["links"], 60, lambda v: text(v, 2000)), "social": rows(f["social"], 60, lambda v: text(v, 2000)), "legal": text(f["legal"]), "columns": one(f.get("columns", 1), (1, 2)), "shows": rows(f.get("shows", []), P["foot_pictures"]["max"], lambda v: text(v, 120))},
                 "chat": {"shape": number(c["shape"]), "side": one(c["side"], ("start", "end")), "words": words(c["words"]), "size": one(c["size"], P["button_sizes"]), "hello": words(c.get("hello", {}))}, "letters": number(m["letters"]), "sounds": number(m["sounds"]), "layout": number(m.get("layout", 0)),
                 "questions": rows(m["questions"], 100, lambda q: {"id": text(q["id"], 12), "ask": words(q["ask"]), "kind": one(q["kind"], ("text", "choice", "number")), "choices": rows(q["choices"], 100, text), "must": yes(q["must"]), **({"after": {"id": text(q["after"]["id"], 12), "is": text(q["after"]["is"])}} if q.get("after") else {})}),
-                "rating": {"style": one(r["style"], tuple(P["ratings"])), "ask": words(r["ask"])}, "code": one(m["code"], tuple(P["codes"])),
+                "rating": {"style": one(r["style"], tuple(P["ratings"])), "ask": words(r["ask"]), "marks": words(r.get("marks", {}))}, "code": one(m["code"], tuple(P["codes"])),
                 "dark": {k: text(m.get("dark", {}).get(k, ""), 12) for k in no_dark()}, "feet": rows(m.get("feet", []), P["feet"]["max"], lambda v: {"page": text(v["page"], 300), "preset": number(v["preset"])})}
     except (KeyError, TypeError, AttributeError):
         raise ValueError("this is not a look") from None
@@ -125,6 +125,14 @@ def mail_address(x):
     return f"{m[1]}@{host}" if host and host not in P["mail"]["free_mail"] else None
 
 
+def marks_of(text):
+    """The business's own marks for a rating, one on each line, from the worst to the best."""
+    return list(dict.fromkeys(x.strip()[:20].strip() for x in text.split("\n") if x.strip()))
+def mark_stars(n):
+    """How many stars each of n marks counts for: the first 1, the last 5, the others evenly between."""
+    return [(8 * i + n - 1) // (2 * (n - 1)) + 1 for i in range(n)]
+
+
 def page_part(x): return PAGE.fullmatch(x.strip()) is not None
 
 
@@ -186,6 +194,8 @@ def check(tier, m):
                 b = next((j for j, y in enumerate(qs) if y["id"] == q["after"]["id"]), -1)
                 if b < 0 or b >= i or qs[b]["kind"] != "choice" or q["after"]["is"] not in qs[b]["choices"]: no("questions", "after", f"after{i}")
     if not may(P["ratings"][m["rating"]["style"]]): no("rating", "plan", "style")
+    if m["rating"]["style"] == "own" and may(P["ratings"]["own"]) and (not said(m["rating"].get("marks")) or any(not P["own_marks"][0] <= len(marks_of(v)) <= P["own_marks"][1] for v in m["rating"]["marks"].values() if v.strip())): no("rating", "marks", "marks")
+    if any(x.strip() for x in m["footer"].get("shows", [])) and not may(P["foot_pictures"]["from"]): no("footer", "plan", "shows0")
     if said(m["rating"]["ask"]) and not may(P["rating_question_from"]): no("rating", "plan", "ask")
     if not may(P["codes"][m["code"]]): no("code", "plan", "code")
     return bad
@@ -294,6 +304,8 @@ def down(tier, m):
     if not may(P["button_words_from"]): x["chat"]["words"] = {}
     if not may(P["button_size_from"]): x["chat"]["size"] = "medium"
     if not may(P["ratings"][x["rating"]["style"]]): x["rating"]["style"] = "stars"
+    if not may(P["ratings"]["own"]) or not x["rating"].get("marks"): x["rating"]["marks"] = {}
+    if not may(P["foot_pictures"]["from"]) or not x["footer"].get("shows"): x["footer"]["shows"] = []
     if not may(P["rating_question_from"]): x["rating"]["ask"] = {}
     if not may(P["codes"][x["code"]]): x["code"] = "standard"
     if not may(P["question_after_from"]): x["questions"] = [q for q in x["questions"] if "after" not in q]
@@ -324,7 +336,7 @@ def lower(tier, w):
 def spoken(w):
     """All the words a customer reads in a look; an empty one counts as none."""
     m, l = w["more"], w["look"]; some = lambda x: sorted([k, v.strip()] for k, v in (x or {}).items() if v.strip())
-    return [some(l["welcome"]), l["name"], l["assistant"], l.get("team") or "", *([k, some(m["words"].get(k))] for k in P["words"]), *([k, some(m["welcomes"].get(k))] for k in WHEN), [[some(g["words"]), some(g["second"])] for g in m["greets"]], some(m["chat"]["words"]), some(m["chat"].get("hello")), [[some(q["ask"]), [c.strip() for c in q["choices"]]] for q in m["questions"]], some(m["rating"]["ask"]), m["footer"]["contact"].strip(), m["footer"]["legal"].strip()]
+    return [some(l["welcome"]), l["name"], l["assistant"], l.get("team") or "", *([k, some(m["words"].get(k))] for k in P["words"]), *([k, some(m["welcomes"].get(k))] for k in WHEN), [[some(g["words"]), some(g["second"])] for g in m["greets"]], some(m["chat"]["words"]), some(m["chat"].get("hello")), [[some(q["ask"]), [c.strip() for c in q["choices"]]] for q in m["questions"]], some(m["rating"]["ask"]), some(m["rating"].get("marks")), [x.strip() for x in m["footer"].get("shows", [])], m["footer"]["contact"].strip(), m["footer"]["legal"].strip()]
 
 
 class Looks:
@@ -386,7 +398,8 @@ class Looks:
         if not b: return False
         m = copy.deepcopy(a["more"]); o = b["more"]; m["feet"] = o.get("feet", [])
         m["words"], m["welcomes"], m["greets"], m["questions"], m["footer"] = o["words"], o["welcomes"], o["greets"], o["questions"], {**o["footer"], "preset": m["footer"]["preset"], "columns": m["footer"].get("columns", 1)}
-        m["chat"]["words"], m["chat"]["hello"], m["rating"]["ask"] = o["chat"]["words"], o["chat"].get("hello", {}), o["rating"]["ask"]
+        m["chat"]["words"], m["chat"]["hello"], m["rating"]["ask"] = o["chat"]["words"], o["chat"].get("hello", {}), o["rating"]["ask"]; m["rating"]["marks"] = o["rating"].get("marks", {})
+        if m["rating"]["style"] == "own" and not said(m["rating"]["marks"]): m["rating"]["style"] = o["rating"]["style"]
         if any(x["part"] == "footer" for x in check(s.tier, m)): m["footer"]["preset"] = o["footer"]["preset"]
         s._put(to, {"look": {**b["look"], "colour": a["look"]["colour"]}, "more": m}); return True
 
@@ -415,7 +428,7 @@ class Looks:
         why = "plan" if not at_least(s.tier, P["own"]["from"]) else "empty" if not n or len(n) > P["own"]["name"] else "limit" if len(s.own) >= P["own"]["max"] else "same" if any(same(x["name"]) == same(n) for x in s.own) else "look" if check(s.tier, w["more"]) else None
         if why: return {"ok": False, "why": why}
         m, e = copy.deepcopy(w["more"]), new_more(); s.n += 1; brand = w["look"]["brand"]
-        m.update(words={}, welcomes={}, greets=[], feet=[], questions=[], footer={**e["footer"], "preset": m["footer"]["preset"], "columns": m["footer"].get("columns", 1)}); m["chat"]["words"], m["chat"]["hello"] = {}, {}; m["rating"]["ask"] = {}
+        m.update(words={}, welcomes={}, greets=[], feet=[], questions=[], footer={**e["footer"], "preset": m["footer"]["preset"], "columns": m["footer"].get("columns", 1)}); m["chat"]["words"], m["chat"]["hello"] = {}, {}; m["rating"]["ask"], m["rating"]["marks"] = {}, {}; m["rating"]["style"] = "stars" if m["rating"]["style"] == "own" else m["rating"]["style"]
         s.own.append({"id": f"o{s.n}", "name": n, "brand": brand, "whole": {"look": {"brand": brand, "name": "", "colour": w["look"]["colour"], "welcome": {}, "footer": [], "address": "", "powered": True, "assistant": ""}, "more": m}}); return {"ok": True, "id": f"o{s.n}"}
     def use_look(s, id_, brand):
         x = next((y for y in s.own_for(brand) if y["id"] == id_), None); return bool(x) and s._dress(lower(s.tier, x["whole"]), brand)

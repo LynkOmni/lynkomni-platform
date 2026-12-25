@@ -105,7 +105,7 @@ class OwnLooks:
         if step == "add_brand" and O.taken(args[1], s.proven(business)): return {"ok": False, "why": "name_taken"}
         r = getattr(L, step)(*args)
         if step == "remove_brand" and r:
-            for what in ("", ":icon", ":assistant"):
+            for what in ("", ":icon", ":assistant", *(f":foot{i}" for i in range(1, O.P["foot_pictures"]["max"] + 1))):
                 for x in s.p.images.shown(business, "logo", s._logo_id(business, args[0], what)): s.p.images.remove(business, x)
         if r is None or r is True or (isinstance(r, dict) and r["ok"]): s._keep(business, step, now)
         return r
@@ -118,11 +118,15 @@ class OwnLooks:
     def logo(s, business, brand="main"):
         """The number of the picture customers see on this page, or None; nothing shows before its check."""
         own = s.p.images.shown(business, "logo", s._logo_id(business, brand)); return own[0] if own else next(iter(s.p.images.shown(business, "logo")), None) if brand == "main" else None
+    def foot_pictures(s, business, brand="main"):
+        """The pictures in the foot, such as a member's badge, each with what it shows; from Pro."""
+        shows = s.of(business).now[brand]["more"]["footer"].get("shows", []); got = [(i, s.icon(business, brand, f"foot{i + 1}")) for i in range(O.P["foot_pictures"]["max"])]
+        return [{"picture": p, "shows": shows[i].strip() if i < len(shows) else ""} for i, p in got if p]
     def set_logo(s, business, by, brand, data, ask_for_check=False, now=None, icon=""):
         """icon: "icon" for the chat button, "assistant" for the assistant. A new logo for one brand. A picture that breaks a rule raises PictureRefused with every reason, and the old one stays."""
         L = s._may(business, by, now)
         if brand not in L.now: raise KeyError("there is no such brand")
-        if icon not in ("", "icon", "assistant"): raise ValueError("there is no such picture")
+        if icon not in ("", "icon", "assistant", *(f"foot{i}" for i in range(1, O.P["foot_pictures"]["max"] + 1))): raise ValueError("there is no such picture")
         if icon and not O.at_least(L.tier, O.P["icon"]["from"]): raise PermissionError("a picture on the button comes with a higher plan")
         r = s.p.images.add(business, "logo", data, for_id=s._logo_id(business, brand, f":{icon}" if icon else ""), ask_for_check=ask_for_check); s._keep(business, icon or "logo", now); return r
     def drop_logo(s, business, by, brand, now=None, icon=""):
@@ -247,7 +251,8 @@ class OwnLooks:
         if g and visitor and O.said(next(x for x in more["greets"] if x["id"] == g["id"])["second"]): L.saw(brand, g, visitor); s._keep(business, "", now)
         return {"brand": brand, "title": look["name"], "behind": L.now["main"]["look"]["name"] if "main" in L.now else look["name"], "powered": look["powered"], "assistant": look["assistant"], "team": look.get("team") or look["name"], "logo": s.logo(business, brand), "not_a_person": True, "open": when["open"], "welcome": O.welcome(look, more, lang, when), "greet": g and {"id": g["id"], "version": g["version"]},
                 "words": {k: O.say(more["words"].get(k), lang) for k in O.P["words"]}, "colours": {m: O.colours(look, more, m) for m in ("light", "dark")}, "letters": more["letters"], "sounds": more["sounds"], "layout": O.P["layouts"][more.get("layout", 0)], "chat": {**more["chat"], "words": O.say(more["chat"]["words"], lang), "hello": O.say(more["chat"].get("hello"), lang)}, "foot": O.foot(look["name"], more, hours, when["page"]), "foot_columns": more["footer"].get("columns", 1), "icon": s.icon(business, brand), "assistant_picture": s.icon(business, brand, "assistant"),
-                "questions": [{**{k: v for k, v in q.items() if k != "ask"}, "ask": O.say(q["ask"], lang)} for q in more["questions"]], "rating": {"style": more["rating"]["style"], "ask": O.say(more["rating"]["ask"], lang)}, "warn": d.strict["warn"], "address": s.address(business, brand)}
+                "questions": [{**{k: v for k, v in q.items() if k != "ask"}, "ask": O.say(q["ask"], lang)} for q in more["questions"]], "marks": [{"text": x, "stars": n} for ms in [O.marks_of(O.say(more["rating"].get("marks"), lang) or "")] if more["rating"]["style"] == "own" and len(ms) > 1 for x, n in zip(ms, O.mark_stars(len(ms)))], "foot_pictures": s.foot_pictures(business, brand),
+                "rating": {"style": more["rating"]["style"], "ask": O.say(more["rating"]["ask"], lang)}, "warn": d.strict["warn"], "address": s.address(business, brand)}
     def ask(s, business, customer, name, text, lang, brand="main", said=None, page="", visitor=None, greet=None, now=None, **more):
         """A customer asks on that page: the answers to the questions before the chat are checked here, and join the ticket as its first note."""
         L = s.of(business, now)
