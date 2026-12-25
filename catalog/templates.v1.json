@@ -481,6 +481,9 @@
   "sailing": {
    "template": "list"
   },
+  "till_office": {
+   "template": "list"
+  },
   "flying": {
    "template": "list"
   },

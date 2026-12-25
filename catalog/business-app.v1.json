@@ -1513,6 +1513,20 @@
    "path": "/motion/sea"
   },
   {
+   "id": "till_office",
+   "blueprint": "14 (LynkPOS, POS-01 to POS-20)",
+   "service_section": 14,
+   "items": [
+    "tl_day",
+    "tl_items",
+    "tl_offers",
+    "tl_rules",
+    "tl_tables",
+    "tl_try"
+   ],
+   "path": "/pos/office"
+  },
+  {
    "id": "flying",
    "blueprint": "91 (LOCATION UPDATE)",
    "service_section": "7B",

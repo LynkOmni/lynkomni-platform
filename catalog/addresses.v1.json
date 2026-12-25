@@ -322,6 +322,7 @@
   "/pos/basket",
   "/pos/betting",
   "/pos/kitchen",
+  "/pos/office",
   "/pos/payment",
   "/pos/practice",
   "/pos/receipt",
@@ -979,6 +980,7 @@
   ],
   "workspace_only": [
    "/pos/basket",
+   "/pos/office",
    "/pos/payment",
    "/pos/receipt",
    "/pos/betting",
