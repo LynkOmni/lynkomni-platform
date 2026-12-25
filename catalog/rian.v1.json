@@ -320,6 +320,7 @@
   ],
   "sides": 2,
   "rest_max": 12,
+  "told_twice_from": 20,
   "constants": [
    0,
    1,

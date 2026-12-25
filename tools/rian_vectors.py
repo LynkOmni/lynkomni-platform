@@ -99,6 +99,9 @@ JOBS = [
     *(("How many RWF for 30,000 yen?", [{"name": "Rates", "text": "Yen: buying 8 RWF, selling 9.5 RWF."}], "business_computer", None,
        [PLAN1, '{"facts":[{"name":"buying","value":"8","passage":1},{"name":"selling","value":"9.5","passage":1}]}', '{"gives":"30,000 yen","gets":"RWF"}', '{"gives":"money","gets":"yen"}', third] + [json.dumps({"sum": s}) for s in ss])
       for third, ss in (('@{"gives":"money","gets":"yen"}', ("30000 * F2",) * 3), ('@{"gives":"yen","gets":"money"}', ("30000 * F2",) * 3), ('@{"gives":"money","gets":"yen"}', ("30000 * F2", "30000 * F1", "30000 * F2", "30000 * F2")), ("@{}", ("30000 * F2",) * 3))),
+    *(("What did the stand gain?", [{"name": "Note", "text": "The stand bought 200 roses at 300 RWF each. 25 withered. The other 175 were sold at 550 RWF each. The bus cost 1,200 RWF."[:n]}], "business_computer", None,
+       [PLAN1, '{"facts":[{"name":"bought","value":"200","passage":1},{"name":"cost of one","value":"300","passage":1},{"name":"sold","value":"175","passage":1},{"name":"price of one","value":"550","passage":1}]}'] + ['{"sum":"F3 * F4 - F1 * F2"}'] * 3 + ['@{"sum":"F3 * F4 - (F1 - 25) * F2"}'])
+      for n in (97, 200)),
     ("STOP", DOCS, "lynkomni_server", "crux_100", [PLAN, READ, M]),
 ]
 

@@ -309,10 +309,17 @@ function riGain(job: RiJob, a: RiAsk, tries: readonly RiTry[]): boolean {
   return tries.every((t) => [...t.sum!.replace(/\s/g, "").matchAll(/(F[0-9]+|[0-9]+(?:\.[0-9]+)?)-\(?(F[0-9]+|[0-9]+(?:\.[0-9]+)?)/g)].some((m) => lines.some((l) => riPlain(l.sell) === value(m[1]!) && riPlain(l.buy) === value(m[2]!))));
 }
 const riBestTries = (a: RiAsk): RiTry[] => { const b = riBest(riCount(a)); return a.tries.filter((t) => t.key === b); };
-/** The numbers of the passages that an agreed sum leaves out, each with its line. A price known not to count is not one of them. */
+/** 200 bought, 25 withered, 175 sold: a sum that uses 200 and 175 has the 25 in it already. held: the numbers of the passage every sum uses. */
+function riToldTwice(v: string, held: readonly string[]): boolean {
+  const whole = held.filter((x) => /^[0-9]+$/.test(x)).map(BigInt), n = /^[0-9]+$/.test(v) ? BigInt(v) : 0n;
+  return n > 1n && whole.some((a) => a >= BigInt(RIR.told_twice_from) && whole.some((b) => a > b && (n === a - b || n === a + b)));
+}
+/** The numbers of the passages that an agreed sum leaves out, each with its line. A price known not to count is not one of them, nor a count the
+ *  used ones tell already. */
 function riRest(job: RiJob, a: RiAsk): [string, string][] {
   const tries = riBestTries(a); if (tries[0]!.key === "missing") return []; const sets = tries.map((t) => riUsed(job, [t])), out: [string, string][] = [], seen = new Set<string>();
-  for (const p of riNear(job, a)) for (const line of p.text.split("\n")) for (const v of riNumbersIn(line, job.decimal).map(riPlain)) if (!sets.every((s) => s.has(v)) && !seen.has(v) && !riOtherPrice(job, a, { name: "", value: v, passage: p.n })) { seen.add(v); out.push([v, Array.from(line.trim()).slice(0, 120).join("")]); }
+  for (const p of riNear(job, a)) { const held = riNumbersIn(p.text, job.decimal).map(riPlain).filter((v) => sets.every((s) => s.has(v)));
+    for (const line of p.text.split("\n")) for (const v of riNumbersIn(line, job.decimal).map(riPlain)) if (!sets.every((s) => s.has(v)) && !seen.has(v) && !riToldTwice(v, held) && !riOtherPrice(job, a, { name: "", value: v, passage: p.n })) { seen.add(v); out.push([v, Array.from(line.trim()).slice(0, 120).join("")]); } }
   return out.slice(0, RIR.rest_max);
 }
 function riRightPrices(job: RiJob, a: RiAsk): boolean {
