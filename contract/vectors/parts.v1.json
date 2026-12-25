@@ -36525,6 +36525,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-layout",
+    "topic": "how_to",
+    "q": "What is LynkLayout?",
+    "a": "LynkLayout (Seat & table layouts): Lay out seats, tables, beds, stalls and parking your way.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "compare-move",
     "topic": "how_to",
     "q": "Which one do I need? LynkMotion, LynkTrace, LynkGuard, LynkSentry",
@@ -37896,6 +37903,13 @@
     "topic": "how_to",
     "q": "ما هو LynkCrest؟",
     "a": "LynkCrest (بطاقة ائتمان): حد ائتماني من جهة إقراض مرخّصة.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-layout",
+    "topic": "how_to",
+    "q": "ما هو LynkLayout؟",
+    "a": "LynkLayout (مخططات المقاعد والطاولات): رتّب المقاعد والطاولات والأسرّة والأكشاك ومواقف السيارات كما تريد.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -39273,6 +39287,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-layout",
+    "topic": "how_to",
+    "q": "LynkLayoutとは何ですか？",
+    "a": "LynkLayout（座席とテーブルの配置図）：座席、テーブル、ベッド、屋台、駐車場を思いどおりに配置できます。",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "compare-move",
     "topic": "how_to",
     "q": "どれが必要ですか？ LynkMotion, LynkTrace, LynkGuard, LynkSentry",
@@ -40644,6 +40665,13 @@
     "topic": "how_to",
     "q": "Qu'est-ce que LynkCrest ?",
     "a": "LynkCrest (Carte de crédit) : Une ligne de crédit d'un prêteur agréé.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-layout",
+    "topic": "how_to",
+    "q": "Qu'est-ce que LynkLayout ?",
+    "a": "LynkLayout (Dispositions de sièges et tables) : Disposez sièges, tables, lits, stands et parking à votre façon.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -42021,6 +42049,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-layout",
+    "topic": "how_to",
+    "q": "LynkLayout ni nini?",
+    "a": "LynkLayout (Mpangilio wa viti na meza): Panga viti, meza, vitanda, vibanda na maegesho utakavyo.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "compare-move",
     "topic": "how_to",
     "q": "Ninahitaji ipi? LynkMotion, LynkTrace, LynkGuard, LynkSentry",
@@ -43395,6 +43430,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-layout",
+    "topic": "how_to",
+    "q": "LynkLayout是什么？",
+    "a": "LynkLayout（座位与桌子布局图）：按您的想法布置座位、桌子、床位、摊位和停车位。",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "compare-move",
     "topic": "how_to",
     "q": "我需要哪一个？ LynkMotion, LynkTrace, LynkGuard, LynkSentry",
@@ -44766,6 +44808,13 @@
     "topic": "how_to",
     "q": "LynkCrest क्या है?",
     "a": "LynkCrest (क्रेडिट कार्ड): लाइसेंसधारी ऋणदाता से क्रेडिट सीमा।",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-layout",
+    "topic": "how_to",
+    "q": "LynkLayout क्या है?",
+    "a": "LynkLayout (सीटों और मेज़ों का नक्शा): सीटें, मेज़ें, बिस्तर, दुकानें और पार्किंग अपने ढंग से लगाएँ।",
     "source": "catalog/names.v1.json"
    },
    {

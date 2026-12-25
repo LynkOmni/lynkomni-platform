@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XL+4ryeXBCelhQ1EHNM6FvEL6W+I9+kN5OHNY984cM0=' 'sha256-z2bFO7DAuMU1xLvXMZ+8qOy37De72ABypE6efM5FLcU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XL+4ryeXBCelhQ1EHNM6FvEL6W+I9+kN5OHNY984cM0=' 'sha256-7gmRO9nePpuAZJ5ryDnMpIlbZlgRVdY6HFYYcBesYas='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -80020,6 +80020,8 @@ const sqDay = SQ_DAY;
 
 
 
+
+
 const VISITDESK_PAGES = ["bk_tours", "bk_tables", "bk_visits", "bk_classes", "bk_spaces"];
 const vtEsc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), vtInt = (s) => (/^\d{1,7}$/.test((s ?? "").trim()) ? Number(s) : NaN), vtTime = (s) => { const m = /^(\d{1,2}):(\d\d)$/.exec((s ?? "").trim()); return m && Number(m[1]) <= 24 && Number(m[2]) < 60 ? Number(m[1]) * 60 + Number(m[2]) : NaN; }, vtDay = (s) => /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(Date.parse(s)).toISOString().slice(0, 10) === s, vtHm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 const VT_READ = ["kitchen", "waiter", "bill", "table"], VT_WHERE = { kitchen: "of_dept_kitchen", waiter: "vt_waiter", bill: "bu_f_bill", table: "vt_at_table" };
@@ -80072,9 +80074,20 @@ class VisitPages {
         const v = this.v, l = [...this.tours].sort((a, b) => a.at - b.at), on = l.filter((x) => !x.off && x.at > v.now), opts = on.map((x) => [x.id, `${x.name} · ${v.when(x.at)}`]);
         return `${l.length ? this.rows(l.map((x) => ({ name: x.name, note: `${v.when(x.at)} · ${x.off ? this.t("bo_s_cancelled") : this.t("bo_left_n", { n: this.left(x) })} · ${this.money(x.price)}` }))) : v.none()}${on.length ? v.section(this.t("vt_weather"), `<div class="acl-form">${v.select("vt_vw", "bo_k_tour", opts)}</div>${v.acts(v.btn("vtweather", "vt_call_off", "primary"))}`, "vt_weather_rule") : ""}${v.section(this.t("vt_missing"), `<div class="acl-form">${v.field("vt_vd", "vt_due", "16:00")}${v.field("vt_vk", "vt_dark", "18:30")}</div>${v.acts(v.btn("vtmissing", "of_col_check", "primary"))}`)}${on.length ? v.section(this.t("vt_guests"), `<div class="acl-form">${v.select("vt_vg", "bo_k_tour", opts)}</div>${this.gridHtml("guests")}`) : ""}${v.section(this.t("vt_tour_add"), `${this.gridHtml("tours")}${this.sampleBtn(!!l.length)}`)}${v.section(this.t("vt_guides"), `<div class="acl-form">${v.field("vt_vt", "vt_tip", "50")}</div>${this.gridHtml("guides", "ho_work_out")}`, "vt_guides_rule")}`;
     }
+    room = null;
+    sitting = "1";
+    rooms() { return this.v.planner.mine.map((m) => ({ name: m.name, plan: this.v.planner.kept(m) })).filter((m) => m.plan.ok && !llBuilt(m.plan) && m.plan.parts.some((p) => p.kind === "table")); }
+    fromRoom(P) { this.room = P; this.tables = P.parts.filter((p) => p.kind === "table").map((p) => ({ id: p.name, seats: P.places().filter((x) => x.part === p.id && x.mark !== "closed").length })).filter((x) => x.seats); this.seated = null; }
+    roomHtml() {
+        const v = this.v, l = this.rooms(), S = this.seated, P = this.room, by = new Map([...(S?.seat ?? [])].filter(([, x]) => x.sitting === this.sitting).map(([who, x]) => [x.table, who])), pick = l.length ? `<div class="acl-form">${v.select("vt_vr", "pp_u_layout", l.map((m, i) => [String(i), m.name]))}</div>${v.acts(v.btn("vtroom", "pp_u_use"))}` : `<p class="note">${vtEsc(this.t("pp_u_first"))}</p>`;
+        if (!P)
+            return v.section(this.t("pp_u_layout"), pick);
+        const list = P.parts.filter((p) => p.kind === "table" && by.has(p.name)).map((p) => `${p.name}: ${by.get(p.name)}`);
+        return v.section(this.t("pp_u_layout"), `<div class="pp">${S ? `<div class="pp-tabs" role="tablist" aria-label="${vtEsc(this.t("vt_sitting"))}">${["1", "2"].map((x) => `<button type="button" role="tab" aria-selected="${this.sitting === x}" data-act="of:bo:vtsit:${x}">${vtEsc(`${this.t("vt_sitting")} ${v.digits(Number(x))}`)}</button>`).join("")}</div>` : ""}<div class="pp-box pp-see" tabindex="0" role="region" aria-label="${vtEsc(this.t("pp_plan"))}">${pdSvg(P, { t: this.t, esc: vtEsc, num: (n) => v.digits(n), see: true, state: (x) => (by.has(P.part(x.part).name) ? "yours" : "") }, 100, this.t("pp_plan"))}</div>${list.length ? `<p class="note" data-names="off">${vtEsc(list.join(" · "))}</p>` : ""}</div>${pick}`);
+    }
     tablesPage() {
         const v = this.v, S = this.seated, al = this.parties.filter((p) => p.allergy), plan = S ? `<h2>${vtEsc(this.t("vt_seated", { n: S.guests }))}</h2>${v.table(["bd_kind_table", "ho_guest"], [...S.seat].sort(([, a], [, b]) => a.sitting.localeCompare(b.sitting) || a.table.localeCompare(b.table)).map(([p, x]) => [vtEsc(`${x.table} · ${this.t("vt_sitting")} ${x.sitting}`), vtEsc(p)]))}${S.wait.length ? noticeHtml(this.t, { level: "warning", text: this.t("vt_no_table", { list: S.wait.join(", ") }) }) : ""}` : "";
-        return `${plan}${al.length ? v.section(this.t("vt_allergies"), this.rows(al.map((p) => { const o = p.allergy.open(), i = this.parties.indexOf(p); return { name: `${p.name}: ${p.allergy.what}`, note: o.length ? this.t("vt_not_read", { list: o.map((w) => this.t(VT_WHERE[w])).join(", ") }) : this.t("vt_all_read"), ...(o.length ? { end: v.btn(`vtread:${i}:${o[0]}`, "vt_read") } : {}) }; })), "vt_allergy_rule") : ""}${this.tables.length && this.parties.length ? `<div class="acl-form">${v.num("vt_vs", "vt_stay", "120")}</div>${v.acts(v.btn("vtseat", "vt_plan", S ? "secondary" : "primary"))}` : ""}${v.section(this.t("vt_parties"), `${this.rows(this.parties.map((p) => ({ name: p.name, note: `${this.t("bo_guests_n", { n: p.n })} · ${this.t("vt_sitting")} ${p.sit.join(", ")}` })))}${this.gridHtml("parties")}`)}${v.section(this.t("vt_tables"), `${this.rows(this.tables.map((x) => ({ name: x.id, note: `${this.t("cs_f_seats")}: ${x.seats}` })))}${this.gridHtml("tables")}${this.sampleBtn(!!this.tables.length)}`)}`;
+        return `${plan}${this.roomHtml()}${al.length ? v.section(this.t("vt_allergies"), this.rows(al.map((p) => { const o = p.allergy.open(), i = this.parties.indexOf(p); return { name: `${p.name}: ${p.allergy.what}`, note: o.length ? this.t("vt_not_read", { list: o.map((w) => this.t(VT_WHERE[w])).join(", ") }) : this.t("vt_all_read"), ...(o.length ? { end: v.btn(`vtread:${i}:${o[0]}`, "vt_read") } : {}) }; })), "vt_allergy_rule") : ""}${this.tables.length && this.parties.length ? `<div class="acl-form">${v.num("vt_vs", "vt_stay", "120")}</div>${v.acts(v.btn("vtseat", "vt_plan", S ? "secondary" : "primary"))}` : ""}${v.section(this.t("vt_parties"), `${this.rows(this.parties.map((p) => ({ name: p.name, note: `${this.t("bo_guests_n", { n: p.n })} · ${this.t("vt_sitting")} ${p.sit.join(", ")}` })))}${this.gridHtml("parties")}`)}${v.section(this.t("vt_tables"), `${this.rows(this.tables.map((x) => ({ name: x.id, note: `${this.t("cs_f_seats")}: ${x.seats}` })))}${this.gridHtml("tables")}${this.sampleBtn(!!this.tables.length)}`)}`;
     }
     queuePage() {
         const v = this.v, l = this.queue.filter((x) => !x.done), next = this.queue.find((x) => x.id === this.now1), at = (x) => this.moved.get(x.id) ?? x.at ?? x.came;
@@ -80292,6 +80305,20 @@ class VisitPages {
                 this.told = [this.t("vt_m_wait", { time: at })];
             else
                 this.warn = [this.t(r.step === "call" ? "vt_m_call" : "vt_m_search", { time: at })];
+            return true;
+        }
+        if (k === "vtsit") {
+            this.sitting = x[0] ?? "1";
+            return true;
+        }
+        if (k === "vtroom") {
+            if (!v.manages())
+                return this.no();
+            const l = this.rooms(), m = l[Number(v.sel("vt_vr", l.map((_, i) => String(i))))];
+            if (!m)
+                return this.bad("pp_u_first");
+            this.fromRoom(m.plan);
+            v.said({ ok: true });
             return true;
         }
         if (k === "vtseat") {
