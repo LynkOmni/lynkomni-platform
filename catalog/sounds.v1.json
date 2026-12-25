@@ -275,6 +275,7 @@
       "area": "safety",
       "status": "built",
       "build_section": "9C"
-    }
+    },
+  {"id": "support_look_listen", "what": "Listen in Your look of a business's help desk: the chosen set of tones once, so its owner can choose", "emulators": ["support-own"], "switch": "Silent until the person presses Listen or chooses a set, at the volume of Sounds and vibration", "controls": "the person", "can_turn_off": true, "status": "built", "build_section": "6"}
   ]
 }

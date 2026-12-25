@@ -1,0 +1,113 @@
+/** The rest of "Your look" on screen (SUPPORT, owner locked 2026-12-25; claude/lynkomni-support-chat-plans.md section 4): one part at a
+ *  time, from the engine ts/src/ownlook.ts, with what comes with a higher plan shown and named, never hidden. Drawn only here, inside the
+ *  page of ts/src/supportownview.ts, which keeps the preview. Words: prefix olv_. Acts are olv:<what>:<id>; boxes are olv:<box>. */
+import { SUPPORT_PLANS } from "./supportplans.generated.js";
+import { olCheck, olColours, olFooter, olMany, olReady, olWelcome, olWord } from "./ownlook.js";
+import type { OlBad, OlKind, OlMoment, OlMore, OlPart, OlQuestion, OlWhen } from "./ownlook.js";
+import type { SpLook, SpTier } from "./supportplan.js";
+import { noticeHtml } from "./errorbox.js";
+import { qrSvg } from "./qr.js";
+import { contrastX100, parseColour } from "./branding.js";
+import type { Mode } from "./branding.js";
+
+const OV = SUPPORT_PLANS.look.parts;
+type OvT = (k: string, v?: Record<string, string | number>) => string;
+export interface OlvLook { t: OvT; esc: (s: string) => string; lang: string; num: (n: number) => string; /** Read from right to left: the start of a line is then its right side. */ rtl?: boolean; /** A day (2027-02-01) as this person reads it. */ day?: (iso: string) => string }
+export type OlvPart = "main" | OlPart;
+export const OLV_PARTS: readonly OlvPart[] = ["main", "ready", "colours", "words", "footer", "chat", "letters", "sounds", "questions", "rating", "code"];
+export interface OlvState { tier: SpTier; part: OlvPart; more: OlMore; tried: boolean; day: string; planned: string }
+
+const olvOff = (L: OlvLook, st: OlvState, from: string): string => (["free", "plus", "pro", "max"].indexOf(st.tier) >= ["free", "plus", "pro", "max"].indexOf(from) ? "" : ` disabled data-why="${L.esc(L.t("sow_e_plan"))}"`);
+const olvFrom = (L: OlvLook, st: OlvState, from: string): string => (olvOff(L, st, from) ? ` <span class="sow-from">${L.esc(L.t("sow_from", { plan: L.t(`pv_${from}`) }))}</span>` : "");
+function olvBox(L: OlvLook, st: OlvState, box: string, label: string, value: string, hint: string, o: { from?: string; long?: boolean; ltr?: boolean; n?: number } = {}): string {
+  const from = o.from ?? "free", id = `olv_${box.replace(/\W/g, "_")}`, more = ` data-in="olv:${box}"${o.ltr ? ' dir="ltr"' : ""}${olvOff(L, st, from)}`;
+  return `<label class="sup-field" for="${id}"><span>${L.esc(L.t(label))}${o.n ? ` ${L.esc(L.num(o.n))}` : ""}${olvFrom(L, st, from)}</span>${o.long ? `<textarea id="${id}" class="sow-long" rows="2" data-draft="support:look" placeholder="${L.esc(hint)}"${more}>${L.esc(value)}</textarea>` : `<input id="${id}" autocomplete="off" value="${L.esc(value)}" placeholder="${L.esc(hint)}"${more}>`}</label>`;
+}
+const olvPick = (L: OlvLook, box: string, label: string, now: string, list: readonly { value: string; label: string }[]): string => { const id = `olv_${box.replace(/\W/g, "_")}`; return `<label class="sup-field" for="${id}"><span>${L.esc(L.t(label))}</span><select id="${id}" data-in="olv:${box}">${list.map((o) => `<option value="${L.esc(o.value)}"${o.value === now ? " selected" : ""}>${L.esc(o.label)}</option>`).join("")}</select></label>`; };
+/** Numbered choices, each drawn as it will look; those of a higher plan stand after them in one line. */
+function olvChoices(L: OlvLook, st: OlvState, what: "ready" | "footer" | "chat" | "letters" | "sounds", now: number, draw: (i: number) => string): string {
+  const have = olMany(st.tier, what), next = (["plus", "pro"] as const).find((x) => olMany(x, what) > have);
+  return `<div class="olv-grid" role="group" aria-label="${L.esc(L.t(`olv_p_${what}`))}">${Array.from({ length: have }, (_, i) => `<button type="button" class="olv-card" data-act="olv:${what}:${i}" aria-pressed="${i === now}">${draw(i)}<span>${L.esc(L.t("olv_choice", { n: L.num(i + 1) }))}</span></button>`).join("")}</div>${next && !(["plus", "pro", "max"] as string[]).slice(0, ["plus", "pro", "max"].indexOf(st.tier) + 1).includes(next) ? `<p><span class="sow-from">${L.esc(L.t("sow_from", { plan: L.t(`pv_${next}`) }))}: ${L.esc(L.num(olMany(next, what)))}</span></p>` : ""}`;
+}
+/** An example that fits the moment. */
+const olvEg = (L: OlvLook, k: OlMoment | OlWhen): string => (k === "waiting" ? L.t("ohv_ready_hint", { name: "Jean", number: "2101" }) : k === "solved" ? L.t("sup_i_resolved") : k === "thanks" ? L.t("olv_eg_thanks") : k === "away" ? L.t("sow_v_ok") : k === "closed" ? L.t("olv_eg_closed") : L.t("sow_welcome_hint"));
+const olvLang = (w: Record<string, string> | undefined, lang: string): string => w?.[lang] ?? "";
+const olvLines = (s: string): string[] => s.split("\n").map((x) => x.trim()).filter(Boolean);
+const OLV_WHEN: readonly OlWhen[] = ["open", "closed", "new", "back"];
+const OLV_BAD: Readonly<Record<OlBad["why"], string>> = { plan: "sow_e_plan", colour: "sow_e_colour", empty: "sud_empty", link: "olv_e_link", choices: "olv_e_choices", after: "olv_e_after", limit: "sow_e_plan" };
+/** What this person must correct, each with the way to its box, also when the box is in another part. */
+export const olvBadHtml = (L: OlvLook, st: OlvState): string => olCheck(st.tier, st.more).map((b) => noticeHtml(L.t, { level: "error", text: L.t(OLV_BAD[b.why]), fix: st.part === b.part && !["preset", "style", "code", "size", "shape", "ready", "letters", "sounds"].includes(b.box) ? { label: L.t("fd_go_to", { field: L.t(`olv_p_${b.part}`) }), focus: `olv_${b.box.replace(/\W/g, "_")}` } : { label: L.t(`olv_p_${b.part}`), act: `olv:part:${b.part}` } })).join("");
+
+function olvQuestion(L: OlvLook, st: OlvState, q: OlQuestion, i: number): string {
+  const { t } = L, before = st.more.questions.slice(0, i).filter((x) => x.kind === "choice"), opts = [{ value: "", label: t("olv_always") }, ...before.flatMap((b) => b.choices.map((c) => ({ value: JSON.stringify([b.id, c]), label: `${olvLang(b.ask, L.lang)} ${c}` })))];
+  return `<fieldset class="sow-set olv-q" aria-label="${L.esc(t("olv_q"))} ${L.esc(L.num(i + 1))}">${olvBox(L, st, `ask${i}`, "olv_q", olvLang(q.ask, L.lang), t("olv_q_hint"), { n: i + 1, long: true })}${olvPick(L, `kind${i}`, "olv_q_kind", q.kind, (["text", "choice", "number"] as const).map((k) => ({ value: k, label: t(`olv_k_${k}`) })))}${q.kind === "choice" ? olvBox(L, st, `choices${i}`, "olv_choices", q.choices.join("\n"), t("sud_t_orders"), { long: true }) : ""}
+    <label class="sow-tick" for="olv_must${i}"><input type="checkbox" id="olv_must${i}" data-in="olv:must${i}"${q.must ? " checked" : ""}><span>${L.esc(t("olv_must"))}</span></label>${before.length && !olvOff(L, st, OV.question_after_from) ? olvPick(L, `after${i}`, "olv_after", q.after ? JSON.stringify([q.after.id, q.after.is]) : "", opts) : ""}<div class="sup-btns"><button type="button" data-act="olv:remove:${i}">${L.esc(t("olv_remove"))}</button></div></fieldset>`;
+}
+/** One part, ready to change. */
+export function olvPartHtml(L: OlvLook, st: OlvState, look: SpLook): string {
+  const m = st.more, { t, esc } = L, colour = (i: number): string => SUPPORT_PLANS.look.ready_colours[OV.ready[i]!.colour]!, ways = (list: readonly string[], now: string, box: string, froms: Readonly<Record<string, string>>, word: (x: string) => string): string => `<div class="sup-btns" role="group" aria-label="${esc(t(`olv_p_${st.part}`))}">${list.map((x) => `<button type="button" data-act="olv:${box}:${x}" aria-pressed="${x === now}"${olvOff(L, st, froms[x] ?? "free")}>${esc(t(word(x)))}${olvFrom(L, st, froms[x] ?? "free")}</button>`).join("")}</div>`;
+  switch (st.part) {
+    case "ready": return olvChoices(L, st, "ready", m.ready, (i) => `<i class="olv-swatch" style="background:${colour(i)}"></i><b class="olv-letters" style="${olvFont(OV.ready[i]!.letters, true)}">Aa</b>`);
+    case "colours": return `<p>${esc(t("olv_as_main"))}</p>${(["second", "message", "button"] as const).map((k) => olvBox(L, st, k, `olv_${k}`, m[k], "#1D4ED8", { from: OV.colours_from[k], ltr: true })).join("")}`;
+    case "words": return `${(OV.words as readonly OlMoment[]).map((k) => olvBox(L, st, `w_${k}`, `olv_w_${k}`, olvLang(m.words[k], L.lang), olvEg(L, k), { from: OV.words_from[k], long: true })).join("")}${OLV_WHEN.map((k) => olvBox(L, st, `v_${k}`, `olv_w_${k}`, olvLang(m.welcomes[k], L.lang), olvEg(L, k), { from: OV.welcome_when[k], long: true })).join("")}`;
+    case "footer": { const p = OV.footers[m.footer.preset] as readonly string[]; return `${olvChoices(L, st, "footer", m.footer.preset, (i) => `<span class="olv-foot" aria-hidden="true">${(OV.footers[i] as readonly string[]).map(() => "<i></i>").join("")}</span>`)}${p.includes("contact") ? olvBox(L, st, "contact", "olv_contact", m.footer.contact, "help@example.com") : ""}${p.includes("links") ? olvBox(L, st, "links", "olv_links", m.footer.links.join("\n"), "https://example.com", { long: true, ltr: true }) : ""}${p.includes("social") ? olvBox(L, st, "social", "olv_social", m.footer.social.join("\n"), "https://example.com", { long: true, ltr: true }) : ""}${p.includes("legal") ? olvBox(L, st, "legal", "olv_legal", m.footer.legal, t("olv_legal_hint")) : ""}`; }
+    case "chat": return `${olvChoices(L, st, "chat", m.chat.shape, (i) => olvButtonHtml(L, m, i, true))}<p><strong>${esc(t("olv_side"))}</strong></p>${ways(["start", "end"], m.chat.side, "side", {}, (x) => ((x === "start") !== (L.rtl === true) ? "olv_left" : "olv_right"))}${olvBox(L, st, "btnwords", "olv_btn_words", olvLang(m.chat.words, L.lang), t("olv_btn_hint"), { from: OV.button_words_from })}<p><strong>${esc(t("olv_size"))}</strong></p>${ways(OV.button_sizes, m.chat.size, "size", { small: OV.button_size_from, large: OV.button_size_from }, (x) => `olv_${x}`)}`;
+    case "letters": return olvChoices(L, st, "letters", m.letters, (i) => `<b class="olv-letters" style="${olvFont(i, true)}">${esc(look.name.slice(0, 12) || "Aa")}</b>`);
+    case "sounds": return `${olvChoices(L, st, "sounds", m.sounds, () => "")}<div class="sup-btns"><button type="button" data-act="olv:listen">${esc(t("olv_listen"))}</button></div>`;
+    case "questions": return `${m.questions.map((q, i) => olvQuestion(L, st, q, i)).join("")}<div class="sup-btns"><button type="button" data-act="olv:ask">${esc(t("ohv_add"))}</button></div>`;
+    case "rating": return `${ways(["stars", "faces", "thumbs"], m.rating.style, "style", OV.ratings, (x) => `olv_r_${x}`)}${olvRatingHtml(L, m)}${olvBox(L, st, "rask", "olv_r_ask", olvLang(m.rating.ask, L.lang), t("olv_r_hint"), { from: OV.rating_question_from, long: true })}`;
+    case "code": return `${ways(["standard", "colour", "framed"], m.code, "code", OV.codes, (x) => `olv_c_${x}`)}`;
+    default: return "";
+  }
+}
+/** The letters of a style, from the page's own and those every device already has. */
+export const olvFont = (i: number, head = false): string => { const f = OV.letters[i] ?? OV.letters[0]!; return `font-family:${head ? f.head : f.body}${head ? `;font-weight:${f.weight}` : ""}`; };
+/** The chat button; in the picker only its shape. */
+export function olvButtonHtml(L: OlvLook, m: OlMore, shape = m.chat.shape, small = false): string {
+  const words = small ? "" : olvLang(m.chat.words, L.lang), kind = OV.button_shapes[shape] ?? "round"; return `<span class="olv-btn olv-${kind} olv-size-${small ? "small" : m.chat.size}"${small ? ' aria-hidden="true"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>${words ? `<span dir="auto">${L.esc(words)}</span>` : ""}</span>`;
+}
+const OLV_FACE = (mouth: string): string => `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.5M15 9.5v.5"/><path d="${mouth}"/></g></svg>`;
+const OLV_THUMB = (down: boolean): string => `<svg viewBox="0 0 24 24" aria-hidden="true"><path ${down ? 'transform="rotate(180 12 12)" ' : ""}d="M7 11v9H4v-9zM7 11l4-7c1.500 0 2.500 1 2.200 2.600L12.600 10H19c1.200 0 2 1 1.700 2.200l-1.500 6.300c-.2.900-1 1.500-1.900 1.500H7" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg>`;
+const OLV_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900-4.300-4.100 5.900-.8z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg>';
+/** The rating as the customer will meet it; a picture of it here, so it cannot be pressed. */
+export function olvRatingHtml(L: OlvLook, m: OlMore): string {
+  const set = m.rating.style === "faces" ? [OLV_FACE("M8.500 16.500c1.500-2 5.500-2 7 0"), OLV_FACE("M8.500 15.500h7"), OLV_FACE("M8.500 14.500c1.500 2.500 5.500 2.500 7 0")] : m.rating.style === "thumbs" ? [OLV_THUMB(true), OLV_THUMB(false)] : Array.from({ length: 5 }, () => OLV_STAR);
+  return `<div class="olv-rate" role="img" aria-label="${L.esc(L.t(`olv_r_${m.rating.style}`))}"><p dir="auto">${L.esc(olvLang(m.rating.ask, L.lang) || L.t("olv_r_hint"))}</p><span>${set.join("")}</span></div>`;
+}
+/** The printed code: black on white for reading, or the business's own readable colour, as long as a phone can read it. */
+export function olvCodeHtml(L: OlvLook, look: SpLook, m: OlMore, address: string): string {
+  const c = olColours(look, m, "light"), dark = !!c && contrastX100(parseColour(c.main.fill)!, [255, 255, 255]) >= 450, style = m.code === "standard" || !dark ? "" : ` style="--olv-code:${c!.main.fill}"`; return `<figure class="olv-code olv-code-${m.code}"${style}>${qrSvg(address, L.t("olv_code_alt"), L.esc)}${m.code === "framed" ? `<figcaption dir="auto">${L.esc(look.name)}</figcaption>` : ""}</figure><p class="sup-ref" data-names="off"><bdi>${L.esc(address.replace("https://", ""))}</bdi></p>`;
+}
+/** The customer page with everything chosen: the first words, the questions, the foot and the button. */
+export function olvPreviewHtml(L: OlvLook, look: SpLook, m: OlMore, mode: Mode, business: string, hours: string): string {
+  const c = olColours(look, m, mode); if (!c) return ""; const f = olFooter(look.name || business, m, hours), waits = olWord(m, "waiting", L.lang);
+  return `<div class="olv-pv ${mode}" data-names="off" style="--sow-fill:${c.main.fill};--sow-on:${c.main.on};--olv-second:${c.second.fill};--olv-msg:${c.message.fill};--olv-on-msg:${c.message.on};--olv-main:${c.button.fill};--olv-on-main:${c.button.on};--olv-line:${c.button.ink};${olvFont(m.letters)}">
+    <div class="sow-bar" style="${olvFont(m.letters, true)}"><strong dir="auto">${L.esc(look.name || business)}</strong></div><p class="olv-msg" dir="auto">${L.esc(olWelcome(look, m, L.lang, { open: true, back: false }))}</p>${waits ? `<p class="olv-msg" dir="auto">${L.esc(waits)}</p>` : ""}
+    ${m.questions.filter((q) => !q.after).map((q) => `<p class="olv-ask" dir="auto">${L.esc(olvLang(q.ask, L.lang))}</p>`).join("")}<p class="sow-who">${look.assistant ? `<strong dir="auto">${L.esc(look.assistant)}</strong> · ` : ""}${L.esc(L.t("sow_np"))}</p>
+    <div class="olv-feet">${f.map((x) => x.text.map((y) => `<p class="sow-foot"><bdi>${L.esc(y.replace(/^https:\/\//, ""))}</bdi></p>`).join("")).join("")}<p class="sow-foot">${L.esc(L.t("sow_behind", { name: business }))}</p>${look.powered ? `<p class="sow-foot">${L.esc(L.t("sow_powered_by"))}</p>` : ""}</div><div class="olv-place olv-${m.chat.side}">${olvButtonHtml(L, m)}</div></div>`;
+}
+/** One press; the look and the rest change together when a ready look is taken. Null: not this part's. */
+export function olvAct(L: OlvLook, st: OlvState, look: SpLook, act: string): { look?: SpLook; listen?: number } | null {
+  const [area, what = "", a = ""] = act.split(":"), m = st.more, n = Number(a); if (area !== "olv") return null;
+  if (what === "part") st.part = a as OlvPart;
+  else if (what === "ready") { const r = olReady(n, look, m); if (r && n < olMany(st.tier, "ready")) { st.more = r.more; return { look: r.look }; } }
+  else if (what === "footer") m.footer.preset = n; else if (what === "chat") m.chat.shape = n; else if (what === "letters") m.letters = n; else if (what === "sounds") { m.sounds = n; return { listen: n }; }
+  else if (what === "listen") return { listen: m.sounds };
+  else if (what === "side") m.chat.side = a as OlMore["chat"]["side"]; else if (what === "size") m.chat.size = a as OlMore["chat"]["size"]; else if (what === "style") m.rating.style = a as OlMore["rating"]["style"]; else if (what === "code") m.code = a as OlMore["code"];
+  else if (what === "ask") m.questions.push({ id: `q${m.questions.reduce((x, q) => Math.max(x, Number(q.id.slice(1)) || 0), 0) + 1}`, ask: {}, kind: "text", choices: [], must: false });
+  else if (what === "remove") { const gone = m.questions.splice(n, 1)[0]; for (const q of m.questions) if (q.after && q.after.id === gone?.id) delete q.after; }
+  return {};
+}
+/** Typing and choosing; "chosen" draws again. */
+export function olvInput(L: OlvLook, st: OlvState, box: string, value: string, on = false): "typed" | "chosen" | "" {
+  const [area, k = ""] = box.split(":"), m = st.more; if (area !== "olv") return ""; const say = (w: Record<string, string>): void => { if (value.trim()) w[L.lang] = value; else delete w[L.lang]; };
+  if (k === "part") { st.part = value as OlvPart; return "chosen"; } if (k === "day") { st.day = value; return "typed"; }
+  if (k === "second" || k === "message" || k === "button") { m[k] = value.trim(); return "typed"; }
+  const w = /^([wv])_(\w+)$/.exec(k); if (w) { if (w[1] === "w") say(m.words[w[2] as OlMoment] ??= {}); else say(m.welcomes[w[2] as OlWhen] ??= {}); return "typed"; }
+  if (k === "contact" || k === "legal") { m.footer[k] = value; return "typed"; } if (k === "links" || k === "social") { m.footer[k] = olvLines(value); return "typed"; }
+  if (k === "btnwords") { say(m.chat.words); return "typed"; } if (k === "rask") { say(m.rating.ask); return "typed"; }
+  const q = /^(ask|kind|choices|must|after)(\d+)$/.exec(k), x = q ? m.questions[Number(q[2])] : undefined; if (!q || !x) return "";
+  if (q[1] === "ask") { say(x.ask); return "typed"; } if (q[1] === "choices") { x.choices = olvLines(value); return "typed"; }
+  if (q[1] === "kind") x.kind = value as OlKind; else if (q[1] === "must") x.must = on; else if (value) { const [id, is] = JSON.parse(value) as [string, string]; x.after = { id, is }; } else delete x.after;
+  return "chosen";
+}

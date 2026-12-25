@@ -10,8 +10,12 @@ import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, pane
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import type { SpLook, SpTier } from "../../../ts/src/supportplan.js";
-import { newSowState, supportOwnAct, supportOwnHtml, supportOwnInput } from "../../../ts/src/supportownview.js";
-import type { SowTab } from "../../../ts/src/supportownview.js";
+import { newSowState, supportLookAct, supportLookInput, supportOwnAct, supportOwnHtml, supportOwnInput } from "../../../ts/src/supportownview.js";
+import type { SowTab, SowView } from "../../../ts/src/supportownview.js";
+import { SUPPORT_PLANS } from "../../../ts/src/supportplans.generated.js";
+import { alertRing } from "../../../ts/src/alertcard.js";
+import { SOUNDS } from "../../../ts/src/sounds.generated.js";
+import { loadPrefs } from "../../../ts/src/soundprefs.js";
 import { OwnHelpDesk } from "../../../ts/src/ownhelp.js";
 import { newOhvState, ownDeskAct, ownDeskHtml, ownDeskInput, ownDeskSay, ownDeskTabs } from "../../../ts/src/ownhelpview.js";
 import type { OhvLook } from "../../../ts/src/ownhelpview.js";
@@ -26,7 +30,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "report", "look_free", "look_plus", "name_taken", "unreadable_colour", "plan_free", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "visitor_answered", "visitor_account"] as const;
+const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "report", "look_free", "look_plus", "look_ready", "look_colours", "look_words", "look_footer", "look_button", "look_letters", "look_sounds", "look_questions", "look_rating", "look_code", "look_mistakes", "look_planned", "name_taken", "unreadable_colour", "plan_free", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "visitor_answered", "visitor_account"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "desk", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -60,11 +64,14 @@ let O = working("plus");
 const DESK_WORDS: Readonly<Record<string, string>> = { work: "ohv_work", setup: "ohv_setup", report: "ohv_report" };
 const deskTabs = (): { id: SowTab; label: string }[] => ownDeskTabs(O).map((id) => ({ id, label: DESK_WORDS[id]! }));
 
+/** What the page's parts are drawn with. */
+const sview = (): SowView => { const num = new Intl.NumberFormat(C.locale()); return { t, esc, lang: W.htmlLang(), num: (n) => num.format(n), rtl: W.dir() === "rtl", day: (x) => fmt(Date.parse(`${x}T00:00:00Z`) / 60_000, { day: "numeric", month: "long", year: "numeric" }) }; };
 function page(): string {
-  V.online = S.online; O.online = S.online; const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96), num = new Intl.NumberFormat(C.locale());
+  const cal = O.D.hours[0]!.cal; V.clock = O.now; V.looks.tick(O.now); V.hours = `${fmt(DAY + cal.open, { hour: "numeric", minute: "2-digit" })} – ${fmt(DAY + cal.close, { hour: "numeric", minute: "2-digit" })}`; V.page = "https://shop.lynkomni.com/kivufreshmarket/chat";
+  V.online = S.online; O.online = S.online; const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">app.lynkomni.com/support</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("sow_heading"))}</h1>
-    <div class="twait" data-wait-area data-shape="form">${supportOwnHtml({ t, esc, lang: W.htmlLang(), num: (n) => num.format(n) }, V, { tabs: deskTabs(), html: (id) => ownDeskHtml(olook(), O, id as "work" | "setup" | "report") })}</div>${appShortFooter(C)}</div>`;
+    <div class="twait" data-wait-area data-shape="form">${supportOwnHtml(sview(), V, { tabs: deskTabs(), html: (id) => ownDeskHtml(olook(), O, id as "work" | "setup" | "report") })}</div>${appShortFooter(C)}</div>`;
 }
 /** The page, ticket and message shown last: another one, or a new message, starts at its top. */
 let SHOWN = "";
@@ -85,13 +92,29 @@ function stage(k: Stage): void {
   if (k.startsWith("look") || k === "name_taken" || k === "unreadable_colour") {
     if (k === "name_taken") { V.now.name = "LynkSupport"; supportOwnAct(V, "sow:save"); }
     if (k === "unreadable_colour") V.now.colour = "#FFF59D";
-    if (k === "look_plus") { V.now.powered = false; V.now.footer = [t("sow_footer_hint")]; V.now.assistant = "Kivu Guide"; supportOwnAct(V, "sow:save"); }
+    if (k === "look_plus") { V.now.powered = false; V.now.assistant = "Kivu Guide"; supportOwnAct(V, "sow:save"); }
+    if (k !== "look_free" && k !== "look_plus") lookStage(k);
   } else if (deskStage(k)) { /* one of the desk's own pages */ } else V.tab = k.startsWith("plan") ? "plan" : "page";
   if (k === "plan_near_limit") Object.assign(V.used, { helpers: 5, tickets_a_month: 1720 });
   if (k === "plan_over") Object.assign(V.used, { helpers: 5, tickets_a_month: 2140 });
   if (k === "plan_moving_down") { Object.assign(V.used, { helpers: 80, tickets_a_month: 2500, teams: 12, brands: 3 }); V.open = 900; V.other = "plus"; }
   if (k === "visitor_answered" || k === "visitor_account") { V.ask.text = k === "visitor_account" ? "LOCASE-2101-7710-0042" : t("sup_text_hint"); V.ask.email = { text: "name@example.com", valid: true }; visitorAct(V.ask, "sv:send"); }
   draw();
+}
+/** Every part of Your look, filled in the way a person fills it. */
+function lookStage(k: Stage): void {
+  const L = sview(), say = (box: string, x: string): void => { supportLookInput(L, V, `olv:${box}`, x); }, part = (x: string): void => say("part", x), press = (a: string): void => { supportLookAct(L, V, a); };
+  if (k === "look_ready") { part("ready"); press("olv:ready:3"); }
+  else if (k === "look_colours") { V.tier = "pro"; part("colours"); say("second", "#1D4ED8"); say("message", "#B45309"); }
+  else if (k === "look_words") { part("words"); say("w_waiting", t("ohv_ready_hint", { name: "Jean", number: "2101" })); }
+  else if (k === "look_footer") { part("footer"); press("olv:footer:7"); say("contact", "help@example.com"); say("links", "https://example.com/returns\nhttps://example.com/delivery"); }
+  else if (k === "look_button") { V.tier = "pro"; part("chat"); press("olv:chat:3"); press("olv:size:large"); say("btnwords", t("olv_btn_hint")); }
+  else if (k === "look_letters") { part("letters"); press("olv:letters:1"); }
+  else if (k === "look_sounds") part("sounds");
+  else if (k === "look_questions" || k === "look_mistakes") { V.tier = "pro"; part("questions"); press("olv:ask"); say("ask0", t("sud_t_orders")); say("kind0", "choice"); say("choices0", `${t("sup_is_delivery_late")}\n${t("sup_is_order_wrong")}`); press("olv:ask"); say("ask1", t("olv_q_hint")); say("kind1", "number"); say("after1", JSON.stringify(["q1", t("sup_is_delivery_late")])); if (k === "look_mistakes") { press("olv:ask"); say("links", "example.com"); press("olv:footer:6"); supportOwnAct(V, "sow:save"); } }
+  else if (k === "look_rating") { V.tier = "pro"; part("rating"); press("olv:style:faces"); say("rask", t("olv_r_hint")); }
+  else if (k === "look_code") { V.tier = "pro"; part("code"); press("olv:code:framed"); }
+  else if (k === "look_planned") { V.now.colour = "#1D4ED8"; say("day", "2027-02-01"); V.clock = O.now; supportOwnAct(V, "sow:plan"); }
 }
 /** The pages of the working desk, each reached by the presses a person makes. */
 function deskStage(k: Stage): boolean {
@@ -113,11 +136,20 @@ function deskStage(k: Stage): boolean {
 }
 /** An answer: what masking found is shown first, then the engine keeps it, or holds it when someone else wrote meanwhile. */
 function send(sure: boolean): void { const r = prepareSend(CHAT, t, O.draft); if (r.text === "") return; if (r.found.length && !sure) O.warn = r.found; else if (ownDeskSay(olook(), O, r.text)) LOG.emit("ConversationReplied", { conversation: O.open }, "server"); draw(); }
+/** Plays one set of tones, only because the person asked to hear it, at their own volume. */
+function listen(i: number): void { alertRing((SUPPORT_PLANS.look.parts.sounds[i] ?? []) as [number, number][], (SOUNDS.volume_gain as Readonly<Record<string, number>>)[loadPrefs().volume] ?? 0.06); }
+/** A change made by leaving a box is drawn once the press that left it is over, so that press is never lost, and the place typed in stays. */
+let DOWN = false, WAITS = false;
+function drawSoon(): void {
+  if (DOWN) { WAITS = true; return; }
+  window.setTimeout(() => { WAITS = false; const a = document.activeElement as HTMLElement | null, id = a?.id ?? "", go = a?.dataset?.["act"]; draw(); const again = id ? document.getElementById(id) : go ? $("#screen").querySelector<HTMLElement>(`[data-act="${CSS.escape(go)}"]`) : null; again?.focus({ preventScroll: true }); }, 0);
+}
 function act(a: string): void {
   if (a === "ch:send" || a === "ch:sendmasked") { send(a === "ch:sendmasked"); return; }
   if (a === "ch:edit") { O.warn = []; draw(); document.getElementById("chIn")?.focus(); return; }
   if (a.startsWith("ch:details:")) { const id = a.slice(11); O.details = O.details === id ? "" : id; draw(); return; }
   if (a === "ch:closedetails") { O.details = ""; draw(); return; }
+  const look = supportLookAct(sview(), V, a); if (look) { if (look.listen !== undefined) listen(look.listen); draw(); return; }
   if (visitorAct(V.ask, a) || supportOwnAct(V, a) || ownDeskAct(olook(), O, a)) draw();
 }
 function panel(): void {
@@ -129,8 +161,10 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; panel(); stage("desk");
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (i.dataset["in"] === "sv:text") V.ask.text = i.value; else if (i.dataset["in"] === "chat") O.draft = i.value; else if ((i.dataset["in"] ?? "").startsWith("ohv:") && i.matches("input, textarea")) ownDeskInput(olook(), O, i.dataset["in"]!, i.value); else if (i.matches("input:not([type=checkbox]), textarea")) supportOwnInput(V, W.htmlLang(), i.dataset["in"] ?? "", i.value); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k.startsWith("ohv:")) { if (i.matches("select") ? ownDeskInput(olook(), O, k, i.value) === "chosen" : k === "ohv:words") draw(); return; } if (i.matches("select, input[type=checkbox]") ? supportOwnInput(V, W.htmlLang(), k, i.value, i.checked) === "chosen" : /^sow:(name|code|welcome|footer|assist)$/.test(k)) draw(); });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (i.dataset["in"] === "sv:text") V.ask.text = i.value; else if (i.dataset["in"] === "chat") O.draft = i.value; else if ((i.dataset["in"] ?? "").startsWith("ohv:") && i.matches("input, textarea")) ownDeskInput(olook(), O, i.dataset["in"]!, i.value); else if ((i.dataset["in"] ?? "").startsWith("olv:") && i.matches("input:not([type=checkbox]), textarea")) supportLookInput(sview(), V, i.dataset["in"]!, i.value); else if (i.matches("input:not([type=checkbox]), textarea")) supportOwnInput(V, W.htmlLang(), i.dataset["in"] ?? "", i.value); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k.startsWith("ohv:")) { if (i.matches("select") ? ownDeskInput(olook(), O, k, i.value) === "chosen" : k === "ohv:words") drawSoon(); return; }
+    if (k.startsWith("olv:")) { supportLookInput(sview(), V, k, i.value, i.checked); if (i.matches("select, input[type=checkbox]")) draw(); else if (k !== "olv:day") drawSoon(); return; } if (i.matches("select, input[type=checkbox]") ? supportOwnInput(V, W.htmlLang(), k, i.value, i.checked) === "chosen" : /^sow:(name|code|welcome|assist)$/.test(k)) drawSoon(); });
+  document.addEventListener("pointerdown", () => { DOWN = true; }, true); for (const e of ["pointerup", "pointercancel"]) document.addEventListener(e, () => { DOWN = false; if (WAITS) drawSoon(); }, true);
   $("#panel").addEventListener("change", (e) => {
     const lang = S.lang; if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel();
     if (S.lang !== lang) stage(S.stage); else draw();                               // the sample is made again in the new language

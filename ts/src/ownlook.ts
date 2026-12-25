@@ -63,10 +63,11 @@ export function olCheck(tier: SpTier, m: OlMore): OlBad[] {
   if (!olFrom(tier, OP.ratings[m.rating.style])) no("rating", "plan", "style"); if (olAny(m.rating.ask) && !olFrom(tier, OP.rating_question_from)) no("rating", "plan", "ask"); if (!olFrom(tier, OP.codes[m.code])) no("code", "plan", "code");
   return bad;
 }
-/** A ready look: its main colour and the letters, foot and button that go with it; the business's own words stay. */
+/** A ready look: its main colour and the letters, foot and button that go with it; the business's own words stay. A foot that needs
+ *  something the business has not written yet waits, so a ready look can always be saved at once. */
 export function olReady(i: number, look: SpLook, m: OlMore): { look: SpLook; more: OlMore } | null {
   const r = OP.ready[i]; if (!r) return null; const colour = SUPPORT_PLANS.look.ready_colours[r.colour]!;
-  return { look: { ...look, colour }, more: { ...structuredClone(m), ready: i, letters: r.letters, chat: { ...structuredClone(m.chat), shape: r.shape }, footer: { ...structuredClone(m.footer), preset: r.footer } } };
+  return { look: { ...look, colour }, more: { ...structuredClone(m), ready: i, letters: r.letters, chat: { ...structuredClone(m.chat), shape: r.shape }, footer: { ...structuredClone(m.footer), preset: (OP.footers[r.footer] as readonly string[]).every((p) => p === "name" || p === "hours" || String(m.footer[p as "contact"]).trim() !== "") ? r.footer : m.footer.preset } } };
 }
 const olSay = (w: OlWords | undefined, lang: string): string => { if (!olAny(w)) return ""; return w![lang]?.trim() || w!["en"]?.trim() || Object.values(w!).find((x) => x.trim())!.trim(); };
 /** The first words a customer reads: closed before anything else, then a customer the business knows or a new one, then open; else the usual welcome. */
@@ -90,9 +91,9 @@ export function olFooter(name: string, m: OlMore, hours: string): { part: string
 }
 /** The colours of the page, each moved until its text can be read; a colour not chosen follows the main one. */
 export function olColours(look: SpLook, m: OlMore, mode: Mode): { main: OlPair; second: OlPair; message: OlPair; button: OlPair } | null {
-  const main = palette(look.colour); if (!main) return null; const of = (x: string): OlPair => { const p = (x && palette(x)) || main; return { fill: p[mode].fill, on: p[mode].on_fill }; }; return { main: of(""), second: of(m.second), message: of(m.message), button: of(m.button) };
+  const main = palette(look.colour); if (!main) return null; const of = (x: string): OlPair => { const p = (x && palette(x)) || main; return { fill: p[mode].fill, on: p[mode].on_fill, ink: p[mode].ink }; }; return { main: of(""), second: of(m.second), message: of(m.message), button: of(m.button) };
 }
-export interface OlPair { fill: string; on: string }
+export interface OlPair { fill: string; on: string; /** The same colour as text or a line on the page. */ ink: string }
 /** Moving to a lower plan: the nearest look it holds. Nothing of the business's own words is deleted; the old look is kept by whoever calls. */
 export function olDown(tier: SpTier, m: OlMore): OlMore {
   const x = structuredClone(m), near = (i: number, what: Parameters<typeof olMany>[1]): number => (i < olMany(tier, what) ? i : 0);
