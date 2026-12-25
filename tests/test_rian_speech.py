@@ -56,5 +56,16 @@ class RianSpeech(unittest.TestCase):
             self.assertFalse(os.path.exists(f.read().strip()))
 
 
+class Recordings(unittest.TestCase):
+    def test_the_trial_reads_whole_and_fractional_sound(self):
+        import struct
+        from tools.assist.speech_try import samples
+        wav = lambda code, bits, body, ch=1: b"RIFF" + struct.pack("<I", 36 + len(body)) + b"WAVEfmt " + struct.pack("<IHHIIHH", 16, code, ch, 16000, 16000 * bits // 8, bits // 8, bits) + b"data" + struct.pack("<I", len(body)) + body
+        self.assertEqual([0, 16384, -32767, 32767], list(samples(wav(3, 32, struct.pack("<4f", 0, 0.5, -1, 2)))))
+        self.assertEqual([5, -5], list(samples(wav(1, 16, struct.pack("<2h", 5, -5)))))
+        self.assertIsNone(samples(wav(1, 16, b"\0" * 8, 2)))
+        self.assertIsNone(samples(b"not sound"))
+
+
 if __name__ == "__main__":
     unittest.main()

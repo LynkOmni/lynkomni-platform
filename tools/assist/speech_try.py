@@ -2,7 +2,7 @@
 """Measures Whisper on real voices, a few recordings for each language, from FLEURS (Google, CC BY 4.0), which people read aloud. Testing only: the
 recordings are read while they stream in and never kept.
   python3 tools/assist/speech_try.py MODEL_FILE CLIPS LANG[,LANG...]"""
-import array, io, os, sys, tarfile, time, urllib.request, wave
+import array, os, struct, sys, tarfile, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
@@ -26,10 +26,26 @@ def fetch(url):
 
 
 def samples(data):
-    with wave.open(io.BytesIO(data)) as f:
-        if f.getnchannels() != 1 or f.getframerate() != S.SPEECH["rate"] or f.getsampwidth() != 2:
-            return None
-        return array.array("h", f.readframes(f.getnframes()))
+    """The sound of a WAV file as 16-bit whole samples, or None: these recordings hold 32-bit fractions, which Python's own reader refuses."""
+    if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        return None
+    at, kind = 12, None
+    while at + 8 <= len(data):
+        name, size = data[at:at + 4], struct.unpack_from("<I", data, at + 4)[0]
+        if name == b"fmt ":
+            code, channels, rate, _, _, bits = struct.unpack_from("<HHIIHH", data, at + 8)
+            kind = (code, bits) if channels == 1 and rate == S.SPEECH["rate"] else None
+        elif name == b"data":
+            body = data[at + 8:at + 8 + size]
+            form = {(1, 16): "h", (3, 32): "f", (3, 64): "d"}.get(kind)
+            if form is None:
+                return None
+            x = array.array(form, body[:len(body) // array.array(form).itemsize * array.array(form).itemsize])
+            if sys.byteorder == "big":
+                x.byteswap()
+            return x if form == "h" else array.array("h", (max(-32768, min(32767, round(v * 32767))) for v in x))
+        at += 8 + size + size % 2
+    return None
 
 
 def main(model, clips, langs):
