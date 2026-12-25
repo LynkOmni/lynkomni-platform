@@ -23,9 +23,9 @@ export class QyPut {
     if (next) next.focus({ preventScroll: true }); else if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
   }
   put(el: HTMLElement, v: QueryView): void {
-    const menu = el.querySelector(".qv-nav")?.scrollLeft ?? 0, fresh = this.shown !== v.page, down = fresh ? 0 : el.querySelector(".qscroll")?.scrollTop ?? 0, w = this.where(el), first = !this.shown;
+    const menu = el.querySelector(".qv-nav")?.scrollLeft ?? 0, fresh = this.shown !== v.page, down = fresh ? 0 : el.querySelector(".qscroll")?.scrollTop ?? 0, w = this.where(el), told = !fresh && !!el.querySelector<HTMLDetailsElement>(".qv-how")?.open, first = !this.shown;
     el.innerHTML = `<div class="qscroll" data-wait-area data-shape="list">${v.draw()}</div>`; this.shown = v.page;
-    const nav = el.querySelector<HTMLElement>(".qv-nav"), now = nav?.querySelector<HTMLElement>("[aria-current]"), box = el.querySelector<HTMLElement>(".qscroll");
+    const how = el.querySelector<HTMLDetailsElement>(".qv-how"); if (how && told) how.open = true; const nav = el.querySelector<HTMLElement>(".qv-nav"), now = nav?.querySelector<HTMLElement>("[aria-current]"), box = el.querySelector<HTMLElement>(".qscroll");
     if (nav && now) { nav.scrollLeft = menu; const n = nav.getBoundingClientRect(), x = now.getBoundingClientRect(); if (x.left < n.left) nav.scrollLeft += x.left - n.left - 12; else if (x.right > n.right) nav.scrollLeft += x.right - n.right + 12; }
     if (box) box.scrollTop = down; if (w) this.back(el, w);
     const text = v.note?.text ?? "", what = text || (fresh && !first ? now?.textContent ?? "" : ""), place = this.say(); if (place && what && (what !== this.said || w)) place.textContent = what === place.textContent ? `${what}\u00a0` : what; this.said = text;
