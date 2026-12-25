@@ -30,7 +30,7 @@ export interface LnDoors { code: () => string; digest: (code: string) => string 
 /** One look at a ticket at the door, also from a phone without a network. */
 export interface LnLook { digest: string; trip: string; stop: number; by: string; t: number }
 
-const no = <X extends object = object>(why: string, x?: X): LnRes & Partial<X> => ({ ok: false, why, ...(x ?? {}) }) as LnRes & Partial<X>, whole = (n: number, least = 0): boolean => Number.isSafeInteger(n) && n >= least;
+const lnNo = <X extends object = object>(why: string, x?: X): LnRes & Partial<X> => ({ ok: false, why, ...(x ?? {}) }) as LnRes & Partial<X>, lnWhole = (n: number, least = 0): boolean => Number.isSafeInteger(n) && n >= least;
 /** Shares of a price that meet, multiplied exactly and rounded once, half up: the same on every device. */
 export function lnShares(amount: number, bps: readonly number[]): number { let n = BigInt(amount), d = 1n; for (const b of bps) { n *= BigInt(b); d *= 10000n; } return Number((n * 2n + d) / (2n * d)); }
 export const lnAge = (age: number): LnAge => (age < LINES.ages.lap_under ? "baby" : age < LINES.ages.child_under ? "child" : age >= LINES.ages.senior_from ? "senior" : "adult");
@@ -45,16 +45,16 @@ export class LiveLine {
 
   // ---- what the operator sets up
   addRoute(r: Omit<LnRoute, "id">, by: string): LnRes {
-    if (!this.may(by, "set_up")) return no("not_allowed"); if (r.stops.length < 2 || r.stops.some((s, i) => i > 0 && s.min <= r.stops[i - 1]!.min)) return no("stops"); if (!r.fares.length || r.fares.some((f) => !this.fareOk(r.stops.length, f.upto))) return no("fare");
+    if (!this.may(by, "set_up")) return lnNo("not_allowed"); if (r.stops.length < 2 || r.stops.some((s, i) => i > 0 && s.min <= r.stops[i - 1]!.min)) return lnNo("stops"); if (!r.fares.length || r.fares.some((f) => !this.fareOk(r.stops.length, f.upto))) return lnNo("fare");
     const id = this.id("rt"); this.routes.set(id, { ...r, id, fares: [...r.fares].sort((a, b) => a.from - b.from) }); return { ok: true, id };
   }
-  private fareOk(n: number, upto: readonly number[]): boolean { return upto.length === n && upto[0] === 0 && upto.every((x, i) => whole(x) && (!i || x >= upto[i - 1]!)); }
+  private fareOk(n: number, upto: readonly number[]): boolean { return upto.length === n && upto[0] === 0 && upto.every((x, i) => lnWhole(x) && (!i || x >= upto[i - 1]!)); }
   /** New fares from a moment on. Tickets sold and holds still running keep the price they were shown. */
-  setFares(route: string, from: number, upto: readonly number[], by: string): LnRes { const r = this.routes.get(route); if (!this.may(by, "set_up")) return no("not_allowed"); if (!r || !this.fareOk(r.stops.length, upto) || from < this.now()) return no("fare"); r.fares = [...r.fares.filter((f) => f.from !== from), { from, upto: [...upto] }].sort((a, b) => a.from - b.from); return { ok: true }; }
-  addVehicle(v: Omit<LnVehicle, "id">, by: string): LnRes { if (!this.may(by, "set_up")) return no("not_allowed"); if (!v.seats.length || new Set(v.seats.map((s) => s.no)).size !== v.seats.length) return no("seats"); if (!v.lift && v.seats.some((s) => s.kind === "wheelchair")) return no("no_lift"); const id = this.id("ve"); this.vehicles.set(id, { ...v, id }); return { ok: true, id }; }
+  setFares(route: string, from: number, upto: readonly number[], by: string): LnRes { const r = this.routes.get(route); if (!this.may(by, "set_up")) return lnNo("not_allowed"); if (!r || !this.fareOk(r.stops.length, upto) || from < this.now()) return lnNo("fare"); r.fares = [...r.fares.filter((f) => f.from !== from), { from, upto: [...upto] }].sort((a, b) => a.from - b.from); return { ok: true }; }
+  addVehicle(v: Omit<LnVehicle, "id">, by: string): LnRes { if (!this.may(by, "set_up")) return lnNo("not_allowed"); if (!v.seats.length || new Set(v.seats.map((s) => s.no)).size !== v.seats.length) return lnNo("seats"); if (!v.lift && v.seats.some((s) => s.kind === "wheelchair")) return lnNo("no_lift"); const id = this.id("ve"); this.vehicles.set(id, { ...v, id }); return { ok: true, id }; }
   addTrip(x: { route: string; vehicle: string; driver: string; date: string; minute: number }, by: string): LnRes {
-    const r = this.routes.get(x.route); if (!this.may(by, "set_up")) return no("not_allowed"); if (!r || !this.vehicles.has(x.vehicle)) return no("no_route"); const start = bkAt(x.date, x.minute, r.stops[0]!.zone), id = this.id("tr"), t: LnTrip = { id, route: r.id, vehicle: x.vehicle, driver: x.driver, start, state: "planned", closed: new Set(), late_s: 0, left: new Map() };
-    const end = start + r.stops.at(-1)!.min * 60; for (const o of this.trips.values()) if (o.vehicle === x.vehicle && o.state === "planned" && o.start < end && this.end(o) > start) return no("vehicle_busy"); if (this.wheel(x.driver, x.date, t) > r.rules.drive_max_min) return no("driver_hours");
+    const r = this.routes.get(x.route); if (!this.may(by, "set_up")) return lnNo("not_allowed"); if (!r || !this.vehicles.has(x.vehicle)) return lnNo("no_route"); const start = bkAt(x.date, x.minute, r.stops[0]!.zone), id = this.id("tr"), t: LnTrip = { id, route: r.id, vehicle: x.vehicle, driver: x.driver, start, state: "planned", closed: new Set(), late_s: 0, left: new Map() };
+    const end = start + r.stops.at(-1)!.min * 60; for (const o of this.trips.values()) if (o.vehicle === x.vehicle && o.state === "planned" && o.start < end && this.end(o) > start) return lnNo("vehicle_busy"); if (this.wheel(x.driver, x.date, t) > r.rules.drive_max_min) return lnNo("driver_hours");
     this.trips.set(id, t); this.on.set(id, new Map()); return { ok: true, id };
   }
   route(trip: LnTrip): LnRoute { return this.routes.get(trip.route)!; }
@@ -97,13 +97,13 @@ export class LiveLine {
   // ---- holding, paying, being booked
   /** Everyone of a booking gets a seat, or nobody. The same key again gives the same booking: a lost network never makes two. */
   hold(trip: string, from: number, to: number, people: readonly LnPerson[], x: { customer: string; payer?: string; key: string; source: LnOrder["source"]; code?: string; t?: number }): LnRes & { total?: number; who?: string; missing?: string[] } {
-    const again = this.keys.get(x.key); if (again) return { ok: true, id: again, total: this.orders.get(again)!.total }; this.sweep(); const t = this.trips.get(trip), r = t && this.route(t); if (!t || !r || t.state !== "planned") return no("no_trip"); if (!(from >= 0 && to > from && to < r.stops.length)) return no("stops"); if (t.closed.has(from) || t.closed.has(to)) return no("stop_closed"); if (this.now() > this.at(trip, from, true)) return no("past"); if (!people.length) return no("people");
-    if (r.rules.per_person !== null) { let had = 0; for (const o of this.by_customer.get(x.customer) ?? []) if (o.state !== "released") had += o.tickets.filter((k) => { const y = this.tickets.get(k)!; return y.trip === trip && this.live(y) && y.seat; }).length; if (had + people.filter((p) => !p.lap).length > r.rules.per_person) return no("too_many"); }
-    if (people.filter((p) => p.lap).length > people.filter((p) => lnAge(p.age) === "adult" || lnAge(p.age) === "senior").length || people.some((p) => p.lap && p.age >= LINES.ages.lap_under)) return no("lap");
-    for (const p of people) { const missing = this.papersMissing(trip, from, to, p); if (missing.length) return no("papers", { who: p.who, missing }); }
+    const again = this.keys.get(x.key); if (again) return { ok: true, id: again, total: this.orders.get(again)!.total }; this.sweep(); const t = this.trips.get(trip), r = t && this.route(t); if (!t || !r || t.state !== "planned") return lnNo("no_trip"); if (!(from >= 0 && to > from && to < r.stops.length)) return lnNo("stops"); if (t.closed.has(from) || t.closed.has(to)) return lnNo("stop_closed"); if (this.now() > this.at(trip, from, true)) return lnNo("past"); if (!people.length) return lnNo("people");
+    if (r.rules.per_person !== null) { let had = 0; for (const o of this.by_customer.get(x.customer) ?? []) if (o.state !== "released") had += o.tickets.filter((k) => { const y = this.tickets.get(k)!; return y.trip === trip && this.live(y) && y.seat; }).length; if (had + people.filter((p) => !p.lap).length > r.rules.per_person) return lnNo("too_many"); }
+    if (people.filter((p) => p.lap).length > people.filter((p) => lnAge(p.age) === "adult" || lnAge(p.age) === "senior").length || people.some((p) => p.lap && p.age >= LINES.ages.lap_under)) return lnNo("lap");
+    for (const p of people) { const missing = this.papersMissing(trip, from, to, p); if (missing.length) return lnNo("papers", { who: p.who, missing }); }
     const taken = new Set<string>(), got: { p: LnPerson; seat: LnSeat | null }[] = []; for (const p of [...people].sort((a, b) => Number(!!b.seat) - Number(!!a.seat) || Number(!!b.chair) - Number(!!a.chair))) {
-      if (p.lap) { got.push({ p, seat: null }); continue; } let seat: LnSeat | undefined; if (p.seat) { seat = this.vehicles.get(t.vehicle)!.seats.find((s) => s.no === p.seat); if (!seat || taken.has(p.seat) || !this.seatFree(trip, p.seat, from, to)) return no("taken", { who: p.who }); const why = this.seatNo(t, seat, p); if (why) return no(why, { who: p.who }); } else seat = this.free(trip, from, to, p, taken)[0];
-      if (!seat) return no(p.chair ? "needs_place" : "full", { who: p.who }); taken.add(seat.no); got.push({ p, seat });
+      if (p.lap) { got.push({ p, seat: null }); continue; } let seat: LnSeat | undefined; if (p.seat) { seat = this.vehicles.get(t.vehicle)!.seats.find((s) => s.no === p.seat); if (!seat || taken.has(p.seat) || !this.seatFree(trip, p.seat, from, to)) return lnNo("taken", { who: p.who }); const why = this.seatNo(t, seat, p); if (why) return lnNo(why, { who: p.who }); } else seat = this.free(trip, from, to, p, taken)[0];
+      if (!seat) return lnNo(p.chair ? "needs_place" : "full", { who: p.who }); taken.add(seat.no); got.push({ p, seat });
     }
     const id = this.id("or"), made = x.t ?? this.now(), tickets: string[] = []; let total = 0; for (const g of got) { const k = this.id("tk"), price = this.price(trip, from, to, g.p, g.seat?.add ?? 0, x.code, made).total, tk: LnTicket = { id: k, order: id, trip, from, to, seat: g.seat?.no ?? null, who: g.p.who, age: lnAge(g.p.age), woman: !!g.p.woman, chair: !!g.p.chair, nation: g.p.nation ?? "", price, state: "live", digest: "", seen: null, seen_by: null, pass: null, moved: null, fee: 0 }; this.add(tk); tickets.push(k); total += price; }
     const until = BOOKINGS.cancel[r.rules.cancel].free_until_s, o: LnOrder = { id, key: x.key, company: r.company, customer: x.customer, payer: x.payer ?? x.customer, source: x.source, tickets, total, currency: r.currency, rule: r.rules.cancel, free_until: until === null ? null : this.at(trip, from) - until, late_bp: r.rules.cancel === "fixed" ? 10000 : r.rules.late_bp, state: "held", until: this.now() + BOOKINGS.hold.pay_s, made, paid: [], back: [], owed_back: 0, extra: 0 }; this.orders.set(id, o); const own = this.by_customer.get(o.customer); if (own) own.push(o); else this.by_customer.set(o.customer, [o]); this.held.add(id); this.keys.set(x.key, id); return { ok: true, id, total };
@@ -117,12 +117,12 @@ export class LiveLine {
   newCode(t: LnTicket): string { if (t.digest) this.codes.delete(t.digest); const c = this.d.code(); t.digest = this.d.digest(c); this.codes.set(t.digest, t.id); return c; }
   /** Only the provider's answer, written by the cloud, or cash taken by the desk or an agent. The same answer twice changes nothing. */
   paid(order: string, amount: number, ref: string): LnRes & { codes?: Record<string, string>; owed_back?: number } {
-    const o = this.orders.get(order); if (!o || !ref) return no("no_order"); if (o.paid.some((p) => p.ref === ref)) return { ok: true, id: order }; if (!whole(amount, 1)) return no("not_whole"); this.sweep(); o.paid.push({ amount, ref });
-    if (o.state === "released") { this.settle(o); return no("hold_over", { owed_back: o.owed_back }); } if (o.state === "held" && this.paidIn(o) >= o.total) { const codes = this.confirm(o); this.settle(o); return { ok: true, id: order, codes }; } this.settle(o); return { ok: true, id: order };
+    const o = this.orders.get(order); if (!o || !ref) return lnNo("no_order"); if (o.paid.some((p) => p.ref === ref)) return { ok: true, id: order }; if (!lnWhole(amount, 1)) return lnNo("not_whole"); this.sweep(); o.paid.push({ amount, ref });
+    if (o.state === "released") { this.settle(o); return lnNo("hold_over", { owed_back: o.owed_back }); } if (o.state === "held" && this.paidIn(o) >= o.total) { const codes = this.confirm(o); this.settle(o); return { ok: true, id: order, codes }; } this.settle(o); return { ok: true, id: order };
   }
   /** Paid by a contract, a pass or later at the desk: the operator agreed, so it is booked. */
-  agree(order: string, by: string): LnRes & { codes?: Record<string, string> } { const o = this.orders.get(order); if (!this.may(by, "desk")) return no("not_allowed"); this.sweep(); if (!o || o.state !== "held") return no("hold_over"); return { ok: true, id: order, codes: this.confirm(o) }; }
-  refunded(order: string, amount: number, ref: string): LnRes { const o = this.orders.get(order); if (!o || !whole(amount, 1)) return no("not_whole"); if (o.back.some((b) => b.ref === ref)) return { ok: true }; if (amount > o.owed_back) return no("too_much"); o.back.push({ amount, ref }); this.settle(o); return { ok: true }; }
+  agree(order: string, by: string): LnRes & { codes?: Record<string, string> } { const o = this.orders.get(order); if (!this.may(by, "desk")) return lnNo("not_allowed"); this.sweep(); if (!o || o.state !== "held") return lnNo("hold_over"); return { ok: true, id: order, codes: this.confirm(o) }; }
+  refunded(order: string, amount: number, ref: string): LnRes { const o = this.orders.get(order); if (!o || !lnWhole(amount, 1)) return lnNo("not_whole"); if (o.back.some((b) => b.ref === ref)) return { ok: true }; if (amount > o.owed_back) return lnNo("too_much"); o.back.push({ amount, ref }); this.settle(o); return { ok: true }; }
   /** Holds that ended free their seats. */
   sweep(): string[] { const out: string[] = []; for (const id of this.held) { const o = this.orders.get(id)!; if (o.until > this.now()) continue; o.state = "released"; this.held.delete(id); for (const k of o.tickets) this.rise(this.tickets.get(k)!); this.settle(o); out.push(id); } return out; }
   letGo(order: string): void { const o = this.orders.get(order); if (o?.state === "held") { o.until = this.now(); this.sweep(); } }
@@ -130,10 +130,12 @@ export class LiveLine {
   // ---- cancelling and moving
   /** By the traveller the rule shown is kept; by the operator everything comes back. */
   cancel(ticket: string, by: "customer" | "operator", who: string): LnRes & { fee?: number; owed_back?: number } {
-    const t = this.tickets.get(ticket), o = t && this.orders.get(t.order); if (!t || !o || t.state !== "live" || o.state !== "confirmed") return no("state"); if (by === "operator" ? !this.may(who, "desk") : who !== o.customer && who !== t.who) return no("not_allowed"); if (by === "customer" && this.now() >= this.at(t.trip, t.from, true)) return no("past");
+    const t = this.tickets.get(ticket), o = t && this.orders.get(t.order); if (!t || !o || t.state !== "live" || o.state !== "confirmed") return lnNo("state"); if (by === "operator" ? !this.may(who, "desk") : who !== o.customer && who !== t.who) return lnNo("not_allowed"); if (by === "customer" && this.now() >= this.at(t.trip, t.from, true)) return lnNo("past");
     t.fee = by === "operator" || (o.free_until !== null && this.now() <= o.free_until) ? 0 : bkShare(t.price, o.late_bp); this.rise(t); t.state = "cancelled"; this.stop(t); this.note(`cancelled_${by}`, ticket, who); return { ok: true, fee: t.fee, owed_back: this.settle(o) };
   }
   private stop(t: LnTicket): void { if (t.digest) this.codes.delete(t.digest); t.digest = ""; }
+  /** Someone who was booked for later is never sent on an earlier trip. */
+  due_at(t: LnTicket): number { return Math.max(this.now(), this.at(t.trip, this.resume.get(t.id) ?? t.from)); }
   /** Trips from the same stop to the same stop, with a seat, after a moment: the soonest first. Another company's only when asked. */
   next(ticket: LnTicket, after: number, any = false, need = 1): { trip: string; from: number; to: number; at: number }[] {
     const t = this.trips.get(ticket.trip)!, r = this.route(t), a = r.stops[this.resume.get(ticket.id) ?? ticket.from]!.name, z = r.stops[ticket.to]!.name, out: { trip: string; from: number; to: number; at: number }[] = [];
@@ -141,7 +143,7 @@ export class LiveLine {
   }
   /** Another trip at no cost, when the operator changed the first one. The old code stops and a new one is made. */
   moveTo(ticket: string, to: { trip: string; from: number; to: number; seat?: string }, by: string): LnRes & { code?: string } {
-    const t = this.tickets.get(ticket); if (!t || !this.may(by, "desk") || !["live", "boarded"].includes(t.state)) return no("state"); const open = t.seat ? this.free(to.trip, to.from, to.to, t) : [], seat = t.seat ? open.find((s) => s.no === to.seat) ?? open[0] : null; if (seat === undefined) return no("full");
+    const t = this.tickets.get(ticket); if (!t || !this.may(by, "desk") || !["live", "boarded"].includes(t.state)) return lnNo("state"); const open = t.seat ? this.free(to.trip, to.from, to.to, t) : [], seat = t.seat ? open.find((s) => s.no === to.seat) ?? open[0] : null; if (seat === undefined) return lnNo("full");
     this.rise(t); t.state = "moved"; this.stop(t); const id = this.id("tk"), n: LnTicket = { ...t, id, trip: to.trip, from: to.from, to: to.to, seat: seat?.no ?? null, state: "live", digest: "", seen: null, seen_by: null, moved: null }; t.moved = id; this.add(n); this.orders.get(t.order)!.tickets.push(id); this.note("moved", ticket, by); return { ok: true, id, code: this.newCode(n) };
   }
   /** What the operator's rule pays on top when it changes someone's trip. */
@@ -151,8 +153,8 @@ export class LiveLine {
   /** Another bus on a trip. Someone who needs a lift never loses it: then the change is refused before it is made. With fewer seats, places go in the
    *  order of the register, a booking stays together, and everyone left is named with their next trips. */
   swap(trip: string, vehicle: string, by: string, from = 0): LnRes & { kept?: string[]; left?: { ticket: string; next: string | null; on_top: number }[]; who?: string[] } {
-    const t = this.trips.get(trip), v = this.vehicles.get(vehicle); if (!this.may(by, "desk")) return no("not_allowed"); if (!t || !v || t.state !== "planned") return no("no_trip"); const all = this.aboard(trip).filter((x) => x.to > from), seated = all.filter((x) => x.seat), chairs = seated.filter((x) => x.chair), spots = v.seats.filter((s) => s.kind === "wheelchair").length;
-    let most = 0; for (let i = from; i < this.route(t).stops.length; i++) most = Math.max(most, chairs.filter((x) => x.from <= i && x.to > i).length); if (most > spots || (most && !v.lift)) return no("no_lift", { who: chairs.map((x) => x.id) });
+    const t = this.trips.get(trip), v = this.vehicles.get(vehicle); if (!this.may(by, "desk")) return lnNo("not_allowed"); if (!t || !v || t.state !== "planned") return lnNo("no_trip"); const all = this.aboard(trip).filter((x) => x.to > from), seated = all.filter((x) => x.seat), chairs = seated.filter((x) => x.chair), spots = v.seats.filter((s) => s.kind === "wheelchair").length;
+    let most = 0; for (let i = from; i < this.route(t).stops.length; i++) most = Math.max(most, chairs.filter((x) => x.from <= i && x.to > i).length); if (most > spots || (most && !v.lift)) return lnNo("no_lift", { who: chairs.map((x) => x.id) });
     for (const [s, l] of this.on.get(trip)!) this.on.get(trip)!.set(s, l.filter((x) => x.to <= from)); t.vehicle = vehicle; const parties = new Map<string, LnTicket[]>(); for (const x of seated) parties.set(x.order, [...(parties.get(x.order) ?? []), x]);
     const rank = (l: LnTicket[]): number => (l.some((x) => x.chair) ? 0 : l.some((x) => x.age === "child") || all.some((x) => !x.seat && x.order === l[0]!.order) ? 1 : l.some((x) => x.state === "boarded") ? 2 : 3), kept: string[] = [], out: LnTicket[] = [];
     for (const l of [...parties.values()].map((x) => ({ x, r: rank(x), m: this.orders.get(x[0]!.order)!.made })).sort((a, b) => a.r - b.r || a.m - b.m).map((y) => y.x)) {
@@ -160,39 +162,39 @@ export class LiveLine {
       if (put.length === l.length) kept.push(...l.map((x) => x.id)); else { for (const x of put) this.rise(x); l.forEach((x, i) => { x.seat = was[i]!; if (from > x.from) this.resume.set(x.id, from); }); out.push(...l); }
     }
     // people left out have no seat here any more; each is offered the next trip
-    this.note("vehicle", trip, by); return { ok: true, kept, left: out.map((x) => ({ ticket: x.id, next: this.next(x, this.now(), true, out.filter((y) => y.order === x.order).length)[0]?.trip ?? null, on_top: this.onTop(x.id) })) };
+    this.note("vehicle", trip, by); return { ok: true, kept, left: out.map((x) => ({ ticket: x.id, next: this.next(x, this.due_at(x), true, out.filter((y) => y.order === x.order).length)[0]?.trip ?? null, on_top: this.onTop(x.id) })) };
   }
   /** Someone left out of a smaller bus chose: the next trip, or all the money back. */
   leftOut(ticket: string, how: "next" | "back", by: string): LnRes & { code?: string; owed_back?: number; on_top?: number } {
-    const t = this.tickets.get(ticket); if (!t || this.onSeat(t.trip, t.seat ?? "").includes(t)) return no("state"); const on_top = this.onTop(ticket); if (how === "back") { if (t.state === "boarded") t.state = "live"; return { ...this.cancel(ticket, "operator", by), on_top }; } const n = this.next(t, this.now(), true)[0]; return n ? { ...this.moveTo(ticket, n, by), on_top } : no("full");
+    const t = this.tickets.get(ticket); if (!t || this.onSeat(t.trip, t.seat ?? "").includes(t)) return lnNo("state"); const on_top = this.onTop(ticket); if (how === "back") { if (t.state === "boarded") t.state = "live"; return { ...this.cancel(ticket, "operator", by), on_top }; } const n = this.next(t, this.due_at(t), true)[0]; return n ? { ...this.moveTo(ticket, n, by), on_top } : lnNo("full");
   }
 
   // ---- a stop that is closed, a trip that does not run
   /** Nobody new books the stop; everyone who had it is named with the nearest stop that is open. */
   closeStop(route: string, stop: number, from: number, to: number, by: string): LnRes & { told?: { ticket: string; end: "from" | "to"; other: number | null }[] } {
-    const r = this.routes.get(route); if (!this.may(by, "desk")) return no("not_allowed"); if (!r || !r.stops[stop]) return no("stops"); const told: { ticket: string; end: "from" | "to"; other: number | null }[] = [];
+    const r = this.routes.get(route); if (!this.may(by, "desk")) return lnNo("not_allowed"); if (!r || !r.stops[stop]) return lnNo("stops"); const told: { ticket: string; end: "from" | "to"; other: number | null }[] = [];
     for (const t of this.trips.values()) { if (t.route !== route || t.state !== "planned" || this.at(t.id, stop) < from || this.at(t.id, stop) > to) continue; t.closed.add(stop); for (const x of this.aboard(t.id)) { if (x.from !== stop && x.to !== stop) continue; const end = x.from === stop ? "from" : "to", near = [stop + 1, stop - 1].filter((i) => r.stops[i] && !t.closed.has(i) && (end === "from" ? i < x.to : i > x.from)); told.push({ ticket: x.id, end, other: near[0] ?? null }); } } this.note("stop_closed", route, by); return { ok: true, told };
   }
   /** The answer of someone whose stop is closed: the other stop, never at a higher price, or the money back. */
   otherStop(ticket: string, other: number | null, by: string): LnRes & { owed_back?: number } {
-    const t = this.tickets.get(ticket); if (!t || t.state !== "live") return no("state"); if (other === null) return this.cancel(ticket, "operator", by); const x = this.trips.get(t.trip)!, from = x.closed.has(t.from) ? other : t.from, to = x.closed.has(t.to) ? other : t.to, o = this.orders.get(t.order)!; if (to <= from) return no("stops");
-    const f = this.route(x).fares.filter((y) => y.from <= o.made).at(-1) ?? this.route(x).fares[0]!, was = f.upto[t.to]! - f.upto[t.from]!, now = f.upto[to]! - f.upto[from]!; this.rise(t); const seat = !t.seat ? null : this.seatFree(t.trip, t.seat, from, to) ? t.seat : this.free(t.trip, from, to, t)[0]?.no; if (seat === undefined) { this.sit(t); return no("full"); }
+    const t = this.tickets.get(ticket); if (!t || t.state !== "live") return lnNo("state"); if (other === null) return this.cancel(ticket, "operator", by); const x = this.trips.get(t.trip)!, from = x.closed.has(t.from) ? other : t.from, to = x.closed.has(t.to) ? other : t.to, o = this.orders.get(t.order)!; if (to <= from) return lnNo("stops");
+    const f = this.route(x).fares.filter((y) => y.from <= o.made).at(-1) ?? this.route(x).fares[0]!, was = f.upto[t.to]! - f.upto[t.from]!, now = f.upto[to]! - f.upto[from]!; this.rise(t); const seat = !t.seat ? null : this.seatFree(t.trip, t.seat, from, to) ? t.seat : this.free(t.trip, from, to, t)[0]?.no; if (seat === undefined) { this.sit(t); return lnNo("full"); }
     t.seat = seat; t.from = from; t.to = to; if (now < was && was) t.price = Math.floor((t.price * now) / was); this.sit(t); return { ok: true, id: ticket, owed_back: this.settle(o) };
   }
-  cancelTrip(trip: string, by: string): LnRes & { people?: string[] } { const t = this.trips.get(trip); if (!this.may(by, "decide")) return no("not_allowed"); if (!t || t.state !== "planned") return no("no_trip"); const people = this.aboard(trip).map((x) => x.id); t.state = "cancelled"; this.note("trip_cancelled", trip, by); return { ok: true, people }; }
+  cancelTrip(trip: string, by: string): LnRes & { people?: string[] } { const t = this.trips.get(trip); if (!this.may(by, "decide")) return lnNo("not_allowed"); if (!t || t.state !== "planned") return lnNo("no_trip"); const people = this.aboard(trip).map((x) => x.id); t.state = "cancelled"; this.note("trip_cancelled", trip, by); return { ok: true, people }; }
   /** Seats of any company for people whose trips do not run: those who must travel today first, then who booked first. A booking travels together. */
-  rescue(tickets: readonly string[], must: ReadonlySet<string>, until: number, by: string): { placed: { ticket: string; to: string }[]; waiting: string[] } {
-    const by_order = new Map<string, LnTicket[]>(); for (const k of tickets) { const t = this.tickets.get(k)!; by_order.set(t.order, [...(by_order.get(t.order) ?? []), t]); } const placed: { ticket: string; to: string }[] = [], waiting: string[] = [];
-    for (const l of [...by_order.values()].map((x) => ({ x, r: x.some((y) => must.has(y.id)) ? 0 : 1, m: this.orders.get(x[0]!.order)!.made })).sort((a, b) => a.r - b.r || a.m - b.m).map((x) => x.x)) { const n = this.next(l[0]!, this.now(), true, l.filter((x) => x.seat).length).find((x) => x.at <= until); if (!n) { waiting.push(...l.map((x) => x.id)); continue; } for (const x of l) { this.moveTo(x.id, n, by); placed.push({ ticket: x.id, to: n.trip }); } } return { placed, waiting };
+  rescue(tickets: readonly string[], must: ReadonlySet<string>, until: number, by: string): { placed: { ticket: string; to: string; code: string }[]; waiting: string[] } {
+    const by_order = new Map<string, LnTicket[]>(); for (const k of tickets) { const t = this.tickets.get(k)!; by_order.set(t.order, [...(by_order.get(t.order) ?? []), t]); } const placed: { ticket: string; to: string; code: string }[] = [], waiting: string[] = [];
+    for (const l of [...by_order.values()].map((x) => ({ x, r: x.some((y) => must.has(y.id)) ? 0 : 1, m: this.orders.get(x[0]!.order)!.made })).sort((a, b) => a.r - b.r || a.m - b.m).map((x) => x.x)) { const n = this.next(l[0]!, this.due_at(l[0]!), true, l.filter((x) => x.seat).length).find((x) => x.at <= until); if (!n) { waiting.push(...l.map((x) => x.id)); continue; } for (const x of l) { const r = this.moveTo(x.id, n, by); placed.push({ ticket: x.id, to: n.trip, code: r.code! }); } } return { placed, waiting };
   }
 
   // ---- connections
   /** Two trips sold as one: if the first is late, the next seat on the second is free. */
-  oneTicket(first: string, second: string): LnRes { const a = this.tickets.get(first), b = this.tickets.get(second); if (!a || !b || this.at(a.trip, a.to) > this.at(b.trip, b.from)) return no("order"); this.linked.set(second, first); return { ok: true }; }
+  oneTicket(first: string, second: string): LnRes { const a = this.tickets.get(first), b = this.tickets.get(second); if (!a || !b || this.at(a.trip, a.to) > this.at(b.trip, b.from)) return lnNo("order"); this.linked.set(second, first); return { ok: true }; }
   /** Whether coming this much later would lose the next trip of the same ticket. */
   breaks(ticket: string, later_s: number): boolean { const a = this.tickets.get(ticket)!; for (const [second, first] of this.linked) { if (first !== ticket) continue; const b = this.tickets.get(second)!; if (b.state === "live" && this.at(a.trip, a.to) + later_s > this.at(b.trip, b.from)) return true; } return false; }
   missed(ticket: string, by: string): LnRes & { code?: string; own?: boolean } {
-    const t = this.tickets.get(ticket); if (!t || t.state !== "live") return no("state"); const f = this.tickets.get(this.linked.get(ticket) ?? ""); if (this.now() < this.at(t.trip, t.from, true)) return no("not_gone"); if (!f || this.at(f.trip, f.to, true) <= this.at(t.trip, t.from, true)) return no("not_ours", { own: true }); const n = this.next(t, Math.max(this.now(), this.at(f.trip, f.to, true)))[0]; return n ? this.moveTo(ticket, n, by) : no("full");
+    const t = this.tickets.get(ticket); if (!t || t.state !== "live") return lnNo("state"); const f = this.tickets.get(this.linked.get(ticket) ?? ""); if (this.now() < this.at(t.trip, t.from, true)) return lnNo("not_gone"); if (!f || this.at(f.trip, f.to, true) <= this.at(t.trip, t.from, true)) return lnNo("not_ours", { own: true }); const n = this.next(t, Math.max(this.now(), this.at(f.trip, f.to, true)))[0]; return n ? this.moveTo(ticket, n, by) : lnNo("full");
   }
 
   // ---- the door
@@ -211,9 +213,9 @@ export class LiveLine {
   }
 
   // ---- passes for many trips
-  sellPass(holder: string, trips: number, price: number, by: string): LnRes { if (!this.may(by, "desk")) return no("not_allowed"); if (!whole(trips, 1) || !whole(price)) return no("not_whole"); const id = this.id("pa"); this.passes.set(id, { id, holder, trips, left: trips, price, uses: [], over: [] }); return { ok: true, id }; }
+  sellPass(holder: string, trips: number, price: number, by: string): LnRes { if (!this.may(by, "desk")) return lnNo("not_allowed"); if (!lnWhole(trips, 1) || !lnWhole(price)) return lnNo("not_whole"); const id = this.id("pa"); this.passes.set(id, { id, holder, trips, left: trips, price, uses: [], over: [] }); return { ok: true, id }; }
   /** One trip for one person. The same person on the same trip counts once; a pass never goes below nothing, a use too many is kept for a person to look at. */
-  usePass(pass: string, trip: string, who: string, t = this.now()): LnRes & { left?: number } { const p = this.passes.get(pass); if (!p || !this.trips.has(trip)) return no("not_valid"); if ([...p.uses, ...p.over].some((u) => u.trip === trip && u.who === who)) return { ok: true, left: p.left }; if (!p.left) { p.over.push({ trip, who, t }); return no("empty", { left: 0 }); } p.left -= 1; p.uses.push({ trip, who, t }); return { ok: true, left: p.left }; }
+  usePass(pass: string, trip: string, who: string, t = this.now()): LnRes & { left?: number } { const p = this.passes.get(pass); if (!p || !this.trips.has(trip)) return lnNo("not_valid"); if ([...p.uses, ...p.over].some((u) => u.trip === trip && u.who === who)) return { ok: true, left: p.left }; if (!p.left) { p.over.push({ trip, who, t }); return lnNo("empty", { left: 0 }); } p.left -= 1; p.uses.push({ trip, who, t }); return { ok: true, left: p.left }; }
 }
 
 /** A fair waiting room for a day when everyone wants a seat. */

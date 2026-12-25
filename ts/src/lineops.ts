@@ -17,12 +17,18 @@ export class LineOps {
   private rules(t: LnTicket) { return this.L.route(this.L.trips.get(t.trip)!).rules; }
 
   // ---- luggage
+  /** A ticket cancelled with its luggage: a piece that was never handed in costs nothing. */
+  cancel(ticket: string, by: "customer" | "operator", who: string): LnRes & { fee?: number; owed_back?: number } {
+    this.follow(); const r = this.L.cancel(ticket, by, who); if (!r.ok) return r; const o = this.L.orders.get(this.L.tickets.get(ticket)!.order)!; for (const b of [...this.bags.values()]) if (b.ticket === ticket && !b.steps.length) { this.bags.delete(b.id); o.extra -= b.price; } return { ...r, owed_back: this.L.settle(o) };
+  }
+  /** The luggage of someone who was given another trip goes with them. */
+  follow(): void { for (const b of this.bags.values()) for (let t = this.L.tickets.get(b.ticket)!; t.moved; t = this.L.tickets.get(t.moved)!) b.ticket = t.moved; }
   /** The heaviest load on any part of the way between two stops. */
-  load(trip: string, from: number, to: number): number { let most = 0; for (let i = from; i < to; i++) { let kg = 0; for (const b of this.bags.values()) { const t = this.L.tickets.get(b.ticket)!; if (t.trip === trip && t.state !== "cancelled" && t.from <= i && t.to > i) kg += b.kg; } most = Math.max(most, kg); } return most; }
+  load(trip: string, from: number, to: number): number { this.follow(); let most = 0; for (let i = from; i < to; i++) { let kg = 0; for (const b of this.bags.values()) { const t = this.L.tickets.get(b.ticket)!; if (t.trip === trip && t.state !== "cancelled" && t.from <= i && t.to > i) kg += b.kg; } most = Math.max(most, kg); } return most; }
   addBag(ticket: string, kind: LnBagKind, kg: number, by: string): LnRes & { price?: number; tag?: string } {
     const t = this.L.tickets.get(ticket); if (!t || !["live", "boarded"].includes(t.state)) return lno("state"); if (!this.L.may(by, "crew") && by !== t.who) return lno("not_allowed"); const r = this.rules(t).bags, most = r.most_kg[kind]; if (!lwhole(kg, 1)) return lno("not_whole"); if (most !== undefined && kg > most) return lno("too_heavy");
     if (this.load(t.trip, t.from, t.to) + kg > this.L.vehicles.get(this.L.trips.get(t.trip)!.vehicle)!.hold_kg) return lno("no_room"); const had = [...this.bags.values()].filter((b) => b.ticket === ticket && b.kind === "bag" && !b.price).length, free = kind === "bag" && had < r.free && kg <= r.free_kg, price = free ? 0 : r.price[kind]; if (price === undefined) return lno("not_taken");
-    const id = this.L.id("bg"), tag = `${ticket}-${id}`; this.bags.set(id, { id, tag, ticket, kind, kg, price, steps: [], claim: null }); if (price) { const o = this.L.orders.get(t.order)!; o.extra += price; this.L.settle(o); } return { ok: true, id, price, tag };
+    const id = this.L.id("bg"), tag = id.slice(2).padStart(6, "0"); this.bags.set(id, { id, tag, ticket, kind, kg, price, steps: [], claim: null }); if (price) { const o = this.L.orders.get(t.order)!; o.extra += price; this.L.settle(o); } return { ok: true, id, price, tag };
   }
   /** Each hand the bag goes through. Steps only go forward; between two buses it may be loaded and moved again. */
   hand(bag: string, step: LnBag["steps"][number]["step"], by: string, place: string): LnRes { const b = this.bags.get(bag); if (!this.L.may(by, "crew")) return lno("not_allowed"); if (!b) return lno("no_bag"); const n = (s: string): number => (LINES.bags.steps as readonly string[]).indexOf(s), last = b.steps.at(-1); if (last?.step === "given" || (!last && step !== "taken") || (last && n(step) <= n(last.step) && !(last.step === "moved" && step === "loaded"))) return lno("step"); b.steps.push({ step, by, place, t: this.L.now() }); return { ok: true }; }

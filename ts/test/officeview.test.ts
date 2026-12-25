@@ -1088,7 +1088,7 @@ test("LynkTrace: packing against the order, seals, a border paper, a claim and a
 
 test("LynkBooking's pages: set up, book at the desk, check the ticket, answer, passes, gifts and shared calendars (section 8)", () => {
   const v = view(), B = v.bo, clean = (p: string): string => { const h = v.draw("lynkbooking", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{30}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:bo:${a}`), put = (k: string, x: string) => v.input(`of:bo:f:${k}`, x), g = (r: number, k: string, x: string) => v.input(`of:bo:grid:bo:${r}:${k}`, x);
-  const pages = ["bk_day", "bk_calendar", "bk_waiting", "bk_prices", "bk_passes", "bk_reviews", "bk_setup"], homes = ["bk_bills", "bk_rooms", "bk_groups", "bk_close", "bk_house", "bk_homes", "bk_owners", "bk_moves", "bk_helpers"]; for (const p of [...pages, ...homes]) clean(p);
+  const pages = ["bk_day", "bk_calendar", "bk_waiting", "bk_prices", "bk_passes", "bk_reviews", "bk_setup"], homes = ["bk_bills", "bk_rooms", "bk_groups", "bk_close", "bk_house", "bk_homes", "bk_owners", "bk_moves", "bk_helpers", "bk_trips", "bk_lines", "bk_bags", "bk_night"]; for (const p of [...pages, ...homes]) clean(p);
   // from nothing: a chair and a room in one save, a row without a name stays with its reason
   g(0, "name", "Chair"); g(0, "kind", "person"); g(1, "kind", "room"); g(1, "fits", "2"); act("units"); assert.deepEqual(B.booking.units.map((u) => [u.name, u.kind, u.fits]), [["Chair", "person", 1]]); assert.ok(clean("bk_setup").includes(EN["bo_why_name"]!));
   g(0, "name", "Room 9"); act("units"); assert.equal(B.booking.units.length, 2);
@@ -1103,6 +1103,24 @@ test("LynkBooking's pages: set up, book at the desk, check the ticket, answer, p
   const offered = B.booking.waits[0]!.offer!; act(`take:${offered.booking}`); assert.equal(B.booking.get(offered.booking)!.state, "asked");
   put("ga", "50"); put("gd", "365"); act("gift"); assert.match(clean("bk_passes"), /<code[^>]*>[A-Z0-9]{10}</); act(`giftcash:${B.more.gifts.at(-1)!.id}`); assert.ok(B.more.gifts.at(-1)!.paid);
   act("write"); assert.ok(clean("bk_calendar").includes("BEGIN:VCALENDAR")); act("tick:86400"); for (const p of pages) clean(p);
+});
+test("LynkBooking's line pages: seats sold by the stretch, a smaller bus, a closed stop, luggage and the day's money", () => {
+  const v = view(), B = v.bo, clean = (p: string): string => { const h = v.draw("lynkbooking", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{30}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:bo:${a}`), put = (k: string, x: string) => v.input(`of:bo:f:${k}`, x), note = (): string => B.note?.text ?? "", g = (r: number, k: string, x: string) => v.input(`of:bo:lgrid:ln:${r}:${k}`, x);
+  // from nothing: a line with its stops, a bus, a week of trips
+  assert.ok(clean("bk_trips").includes(EN["ln_first"]!)); clean("bk_lines"); put("rn", "Coast Road"); g(0, "stop", "North"); g(0, "min", "0"); g(1, "stop", "Middle"); g(1, "min", "60"); g(1, "upto", "4"); g(2, "stop", "South"); g(2, "min", "50"); g(2, "upto", "9"); act("addline"); assert.equal(note(), EN["ln_why_stops"]); g(2, "min", "150"); act("addline"); assert.equal(B.line.routes.size, 1);
+  put("bn", "Bus A"); put("bs", "3"); put("bw", "1"); act("addbus"); put("bn", "Bus B"); put("bs", "2"); put("bw", ""); act("addbus"); assert.equal(B.line.vehicles.size, 2); clean("bk_lines"); put("td", "Eric"); put("tt", "18:00"); put("tn", "7"); act("addtrip"); assert.equal(B.line.trips.size, 7); assert.equal(note(), "7 of 7 trips added."); put("tt", "18:30"); put("tn", "1"); act("addtrip"); assert.equal(note(), EN["ln_why_busy"]);
+  // seat 2 is sold to Middle, and again from Middle to South: 4.00 and 5.00
+  const h = clean("bk_trips"); assert.ok(h.includes('data-act="of:bo:seat:2"')); put("la", "0"); put("lb", "1"); put("ln", "Lea"); act("seat:2"); act("sell"); assert.equal(note(), EN["bo_ok_booked"]); assert.match(clean("bk_trips"), /<code[^>]*>[A-Z0-9]{8}</); put("la", "1"); put("lb", "2"); put("ln", "Paul"); act("seat:2"); act("sell"); assert.deepEqual([...B.line.tickets.values()].map((x) => [x.who, x.seat, x.price]), [["Lea", "2", 400], ["Paul", "2", 500]]);
+  put("la", "0"); put("lb", "2"); put("ln", "Mia"); put("lw", "chair"); act("sell"); assert.equal([...B.line.tickets.values()].at(-1)!.seat, "1");
+  // Bus B has no lift, so Mia's place is never taken away
+  const bus = (n: number): string => [...B.line.vehicles.values()][n]!.id; put("lv", bus(1)); act("swapbus"); assert.equal(note(), EN["ln_why_lift"]);
+  // Middle closes: Lea and Paul are told and choose
+  put("lx", "1"); act("closestop"); assert.equal(note(), EN["ln_closed_told"]!.replace("{n}", "2")); assert.ok(clean("bk_trips").includes("of:bo:otherstop:")); const lea = [...B.line.tickets.values()][0]!; act(`otherstop:${lea.id}:back`); assert.equal(B.line.tickets.get(lea.id)!.state, "cancelled");
+  // a bus with only the wheelchair place: Paul is left out and gets his money back
+  put("bn", "Bus C"); put("bs", "1"); put("bw", "1"); act("addbus"); put("lv", bus(2)); act("swapbus"); assert.ok(clean("bk_trips").includes(EN["ln_left_out"]!)); const paul = [...B.line.tickets.values()][1]!; act(`leftback:${paul.id}`); assert.equal(paul.state, "cancelled"); assert.ok(!clean("bk_trips").includes(EN["ln_left_out"]!));
+  // luggage, costs, the count and a cancelled trip
+  put("gn", "bicycle"); put("gk", "15"); act("addbag"); const bag = [...B.lineOps.bags.values()][0]!; assert.equal(bag.price, 800); act(`bagstep:${bag.id}:taken`); put("cv", "50"); act("lostbag"); assert.ok(bag.claim); act(`bagyes:${bag.id}`); assert.equal(bag.claim!.yes, null); clean("bk_bags");
+  put("cf", "2"); act("tripcosts"); put("cn0", "0"); put("cn1", "2"); put("cc", "1"); act("counttrip"); clean("bk_night"); put("lm", "25"); act("runlate"); assert.ok(clean("bk_trips").includes("25 min late")); act("canceltrip"); for (const p of ["bk_trips", "bk_bags", "bk_night", "bk_lines"]) clean(p);
 });
 test("a business says yes to an app's automation by name and sees what it did", () => {
   const v = view(); v.act("of:dp:sample"); const X = v.dp.X, a = v.dp.app!, r = a.rules.find((x) => a.keys.find((k) => k.id === x.key)?.env === "live")!; v.draw("lynkdev", "dev_connected"); v.act(`of:dp:ruleyes:${a.id}:${r.id}`); assert.equal(r.yes.length, 0);
