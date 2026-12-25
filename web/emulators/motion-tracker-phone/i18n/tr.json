@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
+ "source_sha256": "decbf8fc64374ca59f447514098e4ede39a16df905fdc4fdfaae12fb9e1e0bad",
  "texts": {
   "mtp_agree": "Kabul ediyorum",
   "mtp_agree_1": "Yalnızca vardiyanız sırasında.",
@@ -13,6 +13,7 @@
   "mtp_agree_4": "İstediğiniz zaman durdurabilirsiniz.",
   "mtp_agree_title": "İşte konumunuzu paylaşın",
   "mtp_batt": "Pil: %{n}",
+  "mtp_dev_off": "Bu telefonda konum kapalı. Sahibi ya da bir yönetici açabilir.",
   "mtp_end": "Vardiyamı bitir",
   "mtp_kept": "Bu telefonda saklanan konumlar: {n}. Bağlantı olduğunda gönderilir.",
   "mtp_last": "Pil bitmek üzere: son bir mesaj gönderildi.",
@@ -22,7 +23,9 @@
   "mtp_moving": "Hareket halinde",
   "mtp_off": "Konumunuz paylaşılmıyor",
   "mtp_on": "Konumunuz {shop} ile paylaşılıyor",
+  "mtp_open_only": "Telefonunuz konumunuzu yalnızca bu sayfa açıkken paylaşır. Tüm vardiya boyunca paylaşmak için telefon ayarlarında konuma her zaman izin verin.",
   "mtp_pace": "Bildirim sıklığı: her {n} sn",
+  "mtp_refused": "Telefonunuz bu sayfa için konuma izin vermiyor. Telefon ayarlarından izin verin.",
   "mtp_sc_change": "Cevabınızı değiştirebilirsiniz.",
   "mtp_sc_help": "Yardıma ihtiyacım var",
   "mtp_sc_safe": "Güvendeyim",
@@ -32,11 +35,6 @@
   "mtp_sc_title": "Güvende misiniz?",
   "mtp_sc_wait": "İnternet yok: cevabınız bağlantı kurulur kurulmaz gider. Şimdi yardıma ihtiyacınız varsa birini arayın.",
   "mtp_sent": "Gönderilen konumlar: {n}",
-  "mtp_start": "Vardiyamı başlat",
-  "mtp_still": "Duruyor",
-  "mtp_stop": "Paylaşmayı durdur",
-  "mtp_why_shift": "Vardiyada değilsiniz. Hiçbir şey saklanmıyor.",
-  "title": "LynkMotion takip telefonu",
   "mtp_so_ask": "Şimdi yardım iste",
   "mtp_so_call": "Tehlikedeyseniz yerel acil numarayı arayın.",
   "mtp_so_count": "Yardım çağrınız {n} sn içinde gidiyor",
@@ -46,6 +44,11 @@
   "mtp_so_quiet": "Sessizce gönder",
   "mtp_so_quiet_how": "Sessizce: bu telefonda hiçbir şey görünmez ve kimse sizi aramaz ya da size yazmaz.",
   "mtp_so_sent": "Yardım çağrınız gönderildi. Haber verilen kişiler: {n}.",
-  "mtp_so_wait": "İnternet yok: yardım çağrınız bağlantı olur olmaz gider. Yapabiliyorsanız birini arayın."
+  "mtp_so_wait": "İnternet yok: yardım çağrınız bağlantı olur olmaz gider. Yapabiliyorsanız birini arayın.",
+  "mtp_start": "Vardiyamı başlat",
+  "mtp_still": "Duruyor",
+  "mtp_stop": "Paylaşmayı durdur",
+  "mtp_why_shift": "Vardiyada değilsiniz. Hiçbir şey saklanmıyor.",
+  "title": "LynkMotion takip telefonu"
  }
 }

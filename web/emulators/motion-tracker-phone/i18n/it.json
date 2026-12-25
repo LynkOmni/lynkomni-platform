@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
+ "source_sha256": "decbf8fc64374ca59f447514098e4ede39a16df905fdc4fdfaae12fb9e1e0bad",
  "texts": {
   "mtp_agree": "Accetto",
   "mtp_agree_1": "Solo durante il tuo turno.",
@@ -13,6 +13,7 @@
   "mtp_agree_4": "Puoi smettere in qualsiasi momento.",
   "mtp_agree_title": "Condividi la tua posizione al lavoro",
   "mtp_batt": "Batteria: {n}%",
+  "mtp_dev_off": "La posizione è spenta su questo telefono. Il proprietario o un responsabile può accenderla.",
   "mtp_end": "Termina il mio turno",
   "mtp_kept": "Posizioni conservate su questo telefono: {n}. Vengono inviate quando c'è una connessione.",
   "mtp_last": "Batteria quasi esaurita: è stato inviato un ultimo messaggio.",
@@ -22,7 +23,9 @@
   "mtp_moving": "In movimento",
   "mtp_off": "La tua posizione non è condivisa",
   "mtp_on": "La tua posizione è condivisa con {shop}",
+  "mtp_open_only": "Il telefono condivide la sua posizione solo mentre questa pagina è aperta. Per condividerla per tutto il turno, consenta sempre la posizione nelle impostazioni del telefono.",
   "mtp_pace": "Ritmo di invio: ogni {n} s",
+  "mtp_refused": "Il telefono non consente la posizione per questa pagina. La consenta nelle impostazioni del telefono.",
   "mtp_sc_change": "Può cambiare la sua risposta.",
   "mtp_sc_help": "Ho bisogno di aiuto",
   "mtp_sc_safe": "Sono al sicuro",
@@ -32,11 +35,6 @@
   "mtp_sc_title": "È al sicuro?",
   "mtp_sc_wait": "Niente internet: la risposta parte appena c'è una connessione. Se ha bisogno di aiuto ora, chiami qualcuno.",
   "mtp_sent": "Posizioni inviate: {n}",
-  "mtp_start": "Inizia il mio turno",
-  "mtp_still": "Fermo",
-  "mtp_stop": "Interrompi la condivisione",
-  "mtp_why_shift": "Sei fuori turno. Non viene conservato nulla.",
-  "title": "Telefono localizzatore LynkMotion",
   "mtp_so_ask": "Chiedi aiuto ora",
   "mtp_so_call": "Se è in pericolo, chiami il numero di emergenza locale.",
   "mtp_so_count": "La Sua richiesta di aiuto parte tra {n} s",
@@ -46,6 +44,11 @@
   "mtp_so_quiet": "Inviala in silenzio",
   "mtp_so_quiet_how": "In silenzio: su questo telefono non si vede nulla e nessuno La richiama o Le scrive.",
   "mtp_so_sent": "La Sua richiesta di aiuto è inviata. Persone avvisate: {n}.",
-  "mtp_so_wait": "Niente Internet: la Sua richiesta di aiuto parte appena c'è una connessione. Se può, chiami qualcuno."
+  "mtp_so_wait": "Niente Internet: la Sua richiesta di aiuto parte appena c'è una connessione. Se può, chiami qualcuno.",
+  "mtp_start": "Inizia il mio turno",
+  "mtp_still": "Fermo",
+  "mtp_stop": "Interrompi la condivisione",
+  "mtp_why_shift": "Sei fuori turno. Non viene conservato nulla.",
+  "title": "Telefono localizzatore LynkMotion"
  }
 }

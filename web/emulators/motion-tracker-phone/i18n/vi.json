@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
+ "source_sha256": "decbf8fc64374ca59f447514098e4ede39a16df905fdc4fdfaae12fb9e1e0bad",
  "texts": {
   "mtp_agree": "Tôi đồng ý",
   "mtp_agree_1": "Chỉ trong ca của bạn.",
@@ -13,6 +13,7 @@
   "mtp_agree_4": "Bạn có thể dừng bất cứ lúc nào.",
   "mtp_agree_title": "Chia sẻ vị trí của bạn khi làm việc",
   "mtp_batt": "Pin: {n}%",
+  "mtp_dev_off": "Vị trí đang tắt trên điện thoại này. Chủ hoặc quản lý có thể bật.",
   "mtp_end": "Kết thúc ca của tôi",
   "mtp_kept": "Vị trí lưu trên điện thoại này: {n}. Sẽ được gửi khi có kết nối.",
   "mtp_last": "Pin sắp hết: đã gửi một tin nhắn cuối.",
@@ -22,7 +23,9 @@
   "mtp_moving": "Đang di chuyển",
   "mtp_off": "Vị trí của bạn không được chia sẻ",
   "mtp_on": "Vị trí của bạn đang được chia sẻ với {shop}",
+  "mtp_open_only": "Điện thoại chỉ chia sẻ vị trí của bạn khi trang này đang mở. Để chia sẻ suốt ca, hãy luôn cho phép vị trí trong cài đặt điện thoại.",
   "mtp_pace": "Nhịp báo cáo: mỗi {n} giây",
+  "mtp_refused": "Điện thoại không cho phép vị trí với trang này. Hãy cho phép trong cài đặt điện thoại.",
   "mtp_sc_change": "Bạn có thể đổi câu trả lời.",
   "mtp_sc_help": "Tôi cần giúp đỡ",
   "mtp_sc_safe": "Tôi an toàn",
@@ -32,11 +35,6 @@
   "mtp_sc_title": "Bạn có an toàn không?",
   "mtp_sc_wait": "Không có internet: câu trả lời sẽ được gửi ngay khi có kết nối. Nếu cần giúp đỡ ngay, hãy gọi cho ai đó.",
   "mtp_sent": "Vị trí đã gửi: {n}",
-  "mtp_start": "Bắt đầu ca của tôi",
-  "mtp_still": "Đứng yên",
-  "mtp_stop": "Dừng chia sẻ",
-  "mtp_why_shift": "Bạn không trong ca. Không có gì được lưu.",
-  "title": "Điện thoại định vị LynkMotion",
   "mtp_so_ask": "Xin giúp đỡ ngay",
   "mtp_so_call": "Nếu bạn gặp nguy hiểm, hãy gọi số khẩn cấp tại địa phương.",
   "mtp_so_count": "Lời kêu cứu của bạn sẽ gửi sau {n} giây",
@@ -46,6 +44,11 @@
   "mtp_so_quiet": "Gửi âm thầm",
   "mtp_so_quiet_how": "Âm thầm: không có gì hiện trên điện thoại này và không ai gọi hay nhắn lại.",
   "mtp_so_sent": "Lời kêu cứu của bạn đã được gửi. Số người được báo: {n}.",
-  "mtp_so_wait": "Không có Internet: lời kêu cứu sẽ gửi ngay khi có kết nối. Nếu có thể, hãy gọi cho ai đó."
+  "mtp_so_wait": "Không có Internet: lời kêu cứu sẽ gửi ngay khi có kết nối. Nếu có thể, hãy gọi cho ai đó.",
+  "mtp_start": "Bắt đầu ca của tôi",
+  "mtp_still": "Đứng yên",
+  "mtp_stop": "Dừng chia sẻ",
+  "mtp_why_shift": "Bạn không trong ca. Không có gì được lưu.",
+  "title": "Điện thoại định vị LynkMotion"
  }
 }

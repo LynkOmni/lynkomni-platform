@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
+ "source_sha256": "decbf8fc64374ca59f447514098e4ede39a16df905fdc4fdfaae12fb9e1e0bad",
  "texts": {
   "mtp_agree": "Ou te malie",
   "mtp_agree_1": "Na o le taimi o lau sifi.",
@@ -13,6 +13,7 @@
   "mtp_agree_4": "E mafai ona e taofi i soʻo se taimi.",
   "mtp_agree_title": "Faʻasoa lou tulaga i le galuega",
   "mtp_batt": "Maa: {n}%",
+  "mtp_dev_off": "Ua tapē le nofoaga i lenei telefoni. E mafai e lē e ana poʻo se pule ona toe kī.",
   "mtp_end": "Faʻauma laʻu sifi",
   "mtp_kept": "Tulaga o loʻo teuina i lenei telefoni: {n}. E lafo pe a iai se fesoʻotaʻiga.",
   "mtp_last": "Ua toeitiiti uma le maa: ua lafo le feʻau mulimuli.",
@@ -22,7 +23,9 @@
   "mtp_moving": "O loʻo gaioi",
   "mtp_off": "E lē o faʻasoaina lou tulaga",
   "mtp_on": "O loʻo faʻasoa lou tulaga ma {shop}",
+  "mtp_open_only": "E faʻasoa e le telefoni le mea o e iai pe a tatala lenei itulau. Ina ia faʻasoa mo le sifi atoa, faʻataga pea le nofoaga i faʻatulagaga o le telefoni.",
   "mtp_pace": "Saoasaoa o lipoti: i le {n} sekone uma",
+  "mtp_refused": "E lē faʻatagaina e le telefoni le nofoaga mo lenei itulau. Faʻataga i faʻatulagaga o le telefoni.",
   "mtp_sc_change": "E mafai ona e suia lau tali.",
   "mtp_sc_help": "Ou te manaʻomia se fesoasoani",
   "mtp_sc_safe": "Ou te saogalemu",
@@ -32,11 +35,6 @@
   "mtp_sc_title": "O e saogalemu?",
   "mtp_sc_wait": "Leai se initaneti: e alu lau tali pe a iai loa se fesoʻotaʻiga. Afai e te manaʻomia le fesoasoani nei, valaʻau i se tasi.",
   "mtp_sent": "Tulaga ua lafo: {n}",
-  "mtp_start": "Amata laʻu sifi",
-  "mtp_still": "O loʻo tu",
-  "mtp_stop": "Taofi le faʻasoa",
-  "mtp_why_shift": "E te lē o galue. E leai se mea e teuina.",
-  "title": "Telefoni tulituliloa a le LynkMotion",
   "mtp_so_ask": "Ole atu mo se fesoasoani nei",
   "mtp_so_call": "Afai o e i se tulaga lamatia, valaau le numera o faalavelave faafuaseʻi i lou nuʻu.",
   "mtp_so_count": "E alu atu lau valaau mo se fesoasoani i le {n} sekone",
@@ -46,6 +44,11 @@
   "mtp_so_quiet": "Auina lemu atu",
   "mtp_so_quiet_how": "Lemu: e leai se mea e faʻaalia i lenei telefoni, ma e leai se tasi e toe valaau pe tusi mai.",
   "mtp_so_sent": "Ua auina atu lau valaau mo se fesoasoani. Tagata ua logoina: {n}.",
-  "mtp_so_wait": "E leai se initaneti: e alu atu lau valaau mo se fesoasoani pe a maua loa se fesoʻotaiga. A mafai, valaau i se tasi."
+  "mtp_so_wait": "E leai se initaneti: e alu atu lau valaau mo se fesoasoani pe a maua loa se fesoʻotaiga. A mafai, valaau i se tasi.",
+  "mtp_start": "Amata laʻu sifi",
+  "mtp_still": "O loʻo tu",
+  "mtp_stop": "Taofi le faʻasoa",
+  "mtp_why_shift": "E te lē o galue. E leai se mea e teuina.",
+  "title": "Telefoni tulituliloa a le LynkMotion"
  }
 }

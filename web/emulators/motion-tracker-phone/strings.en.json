@@ -39,5 +39,8 @@
  "mtp_so_has": "Someone is dealing with it.",
  "mtp_so_call": "If you are in danger, call your local emergency number.",
  "mtp_so_pin": "To say you are safe, you type your PIN again.",
- "mtp_so_wait": "No internet: your call for help goes as soon as there is a link. If you can, call someone."
+ "mtp_so_wait": "No internet: your call for help goes as soon as there is a link. If you can, call someone.",
+ "mtp_dev_off": "Location is switched off for this phone. The owner or a manager can switch it on.",
+ "mtp_open_only": "Your phone shares your position only while this page is open. To share it for the whole shift, always allow location in the phone's settings.",
+ "mtp_refused": "Your phone does not allow location for this page. Allow it in the phone's settings."
 }

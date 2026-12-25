@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
+ "source_sha256": "decbf8fc64374ca59f447514098e4ede39a16df905fdc4fdfaae12fb9e1e0bad",
  "texts": {
   "mtp_agree": "Jeg godtar",
   "mtp_agree_1": "Bare mens du er på vakt.",
@@ -13,6 +13,7 @@
   "mtp_agree_4": "Du kan stoppe når som helst.",
   "mtp_agree_title": "Del posisjonen din på jobb",
   "mtp_batt": "Batteri: {n} %",
+  "mtp_dev_off": "Posisjon er slått av på denne telefonen. Eieren eller en leder kan slå den på.",
   "mtp_end": "Avslutt vakten min",
   "mtp_kept": "Posisjoner lagret på denne telefonen: {n}. De sendes når det finnes en forbindelse.",
   "mtp_last": "Batteriet nesten tomt: en siste melding ble sendt.",
@@ -22,7 +23,9 @@
   "mtp_moving": "I bevegelse",
   "mtp_off": "Posisjonen din deles ikke",
   "mtp_on": "Posisjonen din deles med {shop}",
+  "mtp_open_only": "Telefonen deler posisjonen din bare mens denne siden er åpen. For å dele den hele skiftet, tillat alltid posisjon i telefonens innstillinger.",
   "mtp_pace": "Rapporttakt: hvert {n}. s",
+  "mtp_refused": "Telefonen tillater ikke posisjon for denne siden. Tillat det i telefonens innstillinger.",
   "mtp_sc_change": "Du kan endre svaret ditt.",
   "mtp_sc_help": "Jeg trenger hjelp",
   "mtp_sc_safe": "Jeg er trygg",
@@ -32,11 +35,6 @@
   "mtp_sc_title": "Er du trygg?",
   "mtp_sc_wait": "Ikke internett: svaret sendes så snart det er forbindelse. Ring noen hvis du trenger hjelp nå.",
   "mtp_sent": "Sendte posisjoner: {n}",
-  "mtp_start": "Start vakten min",
-  "mtp_still": "Står stille",
-  "mtp_stop": "Stopp deling",
-  "mtp_why_shift": "Du er ikke på vakt. Ingenting lagres.",
-  "title": "LynkMotion sporingstelefon",
   "mtp_so_ask": "Be om hjelp nå",
   "mtp_so_call": "Er du i fare, ring det lokale nødnummeret.",
   "mtp_so_count": "Nødropet ditt sendes om {n} s",
@@ -46,6 +44,11 @@
   "mtp_so_quiet": "Send det stille",
   "mtp_so_quiet_how": "Stille: ingenting vises på denne telefonen, og ingen ringer eller skriver tilbake.",
   "mtp_so_sent": "Nødropet ditt er sendt. Personer som har fått beskjed: {n}.",
-  "mtp_so_wait": "Ikke noe internett: nødropet sendes så snart det er forbindelse. Ring noen hvis du kan."
+  "mtp_so_wait": "Ikke noe internett: nødropet sendes så snart det er forbindelse. Ring noen hvis du kan.",
+  "mtp_start": "Start vakten min",
+  "mtp_still": "Står stille",
+  "mtp_stop": "Stopp deling",
+  "mtp_why_shift": "Du er ikke på vakt. Ingenting lagres.",
+  "title": "LynkMotion sporingstelefon"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
+ "source_sha256": "decbf8fc64374ca59f447514098e4ede39a16df905fdc4fdfaae12fb9e1e0bad",
  "texts": {
   "mtp_agree": "Na yarda",
   "mtp_agree_1": "Lokacin da kake bakin aiki kawai.",
@@ -13,6 +13,7 @@
   "mtp_agree_4": "Za ka iya dakatarwa a kowane lokaci.",
   "mtp_agree_title": "Raba wurin da kake a wurin aiki",
   "mtp_batt": "Batir: {n}%",
+  "mtp_dev_off": "An kashe wuri a wannan wayar. Mai shi ko manaja zai iya kunna shi.",
   "mtp_end": "Gama aikina",
   "mtp_kept": "Wuraren da aka adana a wannan wayar: {n}. Ana aika su idan an sami haɗi.",
   "mtp_last": "Batir ya kusa ƙarewa: an aika saƙon ƙarshe.",
@@ -22,7 +23,9 @@
   "mtp_moving": "Yana tafiya",
   "mtp_off": "Ba a raba wurin da kake",
   "mtp_on": "Ana raba wurin da kake da {shop}",
+  "mtp_open_only": "Wayar tana raba wurin da kake ne kawai yayin da wannan shafin yake buɗe. Don raba shi a duk lokacin aiki, ka yarda da wuri koyaushe a saitunan waya.",
   "mtp_pace": "Saurin ba da rahoto: kowane daƙiƙa {n}",
+  "mtp_refused": "Wayar ba ta yarda da wuri ga wannan shafin ba. Ka yarda da shi a saitunan waya.",
   "mtp_sc_change": "Za ka iya canza amsarka.",
   "mtp_sc_help": "Ina buƙatar taimako",
   "mtp_sc_safe": "Ina lafiya",
@@ -32,11 +35,6 @@
   "mtp_sc_title": "Kana lafiya?",
   "mtp_sc_wait": "Babu intanet: amsarka za ta tafi da zarar an sami haɗi. Idan kana buƙatar taimako yanzu, kira wani.",
   "mtp_sent": "Wuraren da aka aika: {n}",
-  "mtp_start": "Fara aikina",
-  "mtp_still": "Yana tsaye",
-  "mtp_stop": "Daina rabawa",
-  "mtp_why_shift": "Ba ka bakin aiki. Ba a adana komai.",
-  "title": "Wayar bibiya ta LynkMotion",
   "mtp_so_ask": "Nemi taimako yanzu",
   "mtp_so_call": "Idan kuna cikin haɗari, ku kira lambar gaggawa ta yankinku.",
   "mtp_so_count": "Kiran neman agajinku zai tafi cikin daƙiƙa {n}",
@@ -46,6 +44,11 @@
   "mtp_so_quiet": "Aika a asirce",
   "mtp_so_quiet_how": "A asirce: babu abin da zai bayyana a wannan waya, kuma ba wanda zai kira ko ya rubuto muku.",
   "mtp_so_sent": "An aika kiran neman agajinku. Mutanen da aka sanar: {n}.",
-  "mtp_so_wait": "Babu intanet: kiran neman agaji zai tafi da zarar an sami haɗi. Idan za ku iya, ku kira wani."
+  "mtp_so_wait": "Babu intanet: kiran neman agaji zai tafi da zarar an sami haɗi. Idan za ku iya, ku kira wani.",
+  "mtp_start": "Fara aikina",
+  "mtp_still": "Yana tsaye",
+  "mtp_stop": "Daina rabawa",
+  "mtp_why_shift": "Ba ka bakin aiki. Ba a adana komai.",
+  "title": "Wayar bibiya ta LynkMotion"
  }
 }

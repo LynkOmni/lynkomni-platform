@@ -21,6 +21,7 @@ import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
+import { pmWorkSays } from "../../../ts/src/permissions.js";
 import { locBatterySays, locJoin, locMayStore, locReportEvery } from "../../../ts/src/location.js";
 import type { LocFix } from "../../../ts/src/location.js";
 import { LiveSentry } from "../../../ts/src/sentrylive.js";
@@ -61,7 +62,11 @@ function seed(): void {
   FIXES.push({ device: "p1", seq: 13, t: t0 + 9000, lat: 0, lon: 3900, acc_m: 12 });            // from the future: refused
   FIXES.push({ device: "p1", seq: 14, t: t0 - 5, lat: 0, lon: 4200, acc_m: 900 });              // very rough: kept and marked as uncertain
 }
-const may = (): string => locMayStore("worker", { consent: AGREED.has(me()), on_shift: ON_SHIFT.has(me()) });
+/** What the phone itself allows, the choice in the panel's samples: always, only while the page is open, or not at all. */
+let SCOPE: "always" | "while_using" | "none" = "always";
+/** The first thing that is missing before a position may be kept (PERMISSIONS UPDATE 109, at work), and the location core's own say. */
+const says = () => pmWorkSays(KIT.access.location === true, AGREED.has(me()), ON_SHIFT.has(me()), SCOPE);
+const may = (): boolean => ["yes", "only_while_open"].includes(says()) && locMayStore("worker", { consent: AGREED.has(me()), on_shift: ON_SHIFT.has(me()) }) === "yes";
 const every = (): number => locReportEvery("plus", S.moving, S.battery);
 const PATH = "/motion";
 
@@ -122,17 +127,18 @@ function home(): string {
   if (!AGREED.has(me())) return `<h2>${esc(t("mtp_agree_title"))}</h2><section class="mcard" aria-label="${esc(t("mtp_agree_title"))}"><ul class="facts" data-order="fixed" data-why="steps">
       <li>${icon("ui-check")}<span>${esc(t("mtp_agree_1"))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_2", { shop }))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_3"))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_4"))}</span></li></ul></section>
     <div class="mgrid"><button class="primary" data-act="agree">${esc(t("mtp_agree"))}</button></div>${appShortFooter(C)}`;
-  const on = may() === "yes", joined = locJoin(me() === WORKER ? FIXES : [], "vehicle", now(), KEEP_S), marked = joined.kept.filter((k) => k.state !== "ok").length;
+  const on = may(), why = says(), joined = locJoin(me() === WORKER ? FIXES : [], "vehicle", now(), KEEP_S), marked = joined.kept.filter((k) => k.state !== "ok").length;
   const figures = on && !GATE.limited ? `<section class="mcard" aria-label="${esc(t("mtp_on", { shop }))}"><p>${esc(t(S.moving ? "mtp_moving" : "mtp_still"))} · ${esc(t("mtp_pace", { n: every() }))}</p><p>${esc(t("mtp_batt", { n: S.battery }))}</p>
       <p>${esc(S.online ? t("mtp_sent", { n: joined.kept.length }) : t("mtp_kept", { n: joined.kept.length }))}</p>${marked ? `<p>${esc(t("mtp_marked", { n: marked }))}</p>` : ""}${joined.refused.length ? `<p>${esc(t("mtp_left", { n: joined.refused.length }))}</p>` : ""}</section>` : "";
   const batt = !on ? "" : S.said === "last_message" ? noticeHtml(t, { level: "warning", text: t("mtp_last") }) : S.said ? noticeHtml(t, { level: "warning", text: t("mtp_low") }) : "";
-  return `<h2>${esc(t(on ? "mtp_on" : "mtp_off", { shop }))}</h2>${on ? "" : `<p>${esc(t("mtp_why_shift"))}</p>`}${batt}${figures}
+  return `<h2>${esc(t(on ? "mtp_on" : "mtp_off", { shop }))}</h2>${why === "off_shift" ? `<p>${esc(t("mtp_why_shift"))}</p>` : why === "device_off" ? noticeHtml(t, { level: "info", text: t("mtp_dev_off") }) : why === "phone_refused" ? noticeHtml(t, { level: "warning", text: t("mtp_refused") }) : why === "only_while_open" ? noticeHtml(t, { level: "info", text: t("mtp_open_only") }) : ""}${batt}${figures}
     <div class="mgrid"><button class="primary" data-act="${ON_SHIFT.has(me()) ? "end" : "start"}">${esc(t(ON_SHIFT.has(me()) ? "mtp_end" : "mtp_start"))}</button><button class="secondary" data-act="stop">${esc(t("mtp_stop"))}</button></div>
     <p class="hint">${esc(t("mtp_agree_2", { shop }))}</p>${appShortFooter(C)}`;
 }
 
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "motion.tracker_phone", "Tracker phone", { short_side: 390, touch: true, camera: true, speaker: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
+KIT.access.location = true;                // the sample: a manager switched location on for this phone (This device's access)
 KIT.role = () => GATE.role() || null;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id) => icon(id), online: () => S.online, redraw: () => draw() });
 /** A worker's phone has a touch screen or a keypad with no touch (catalog/devices.v1.json: the staff phone); the panel chooses. */
@@ -177,9 +183,9 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message", "safe_ask", "safe_said", "safe_help", "safe_waiting", "sos_count", "sos_sent", "sos_has_it", "sos_waiting"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message", "device_off", "only_open", "phone_refused", "safe_ask", "safe_said", "safe_help", "safe_waiting", "sos_count", "sos_sent", "sos_has_it", "sos_waiting"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); freshSos(); const who = me(); AGREED.delete(who); ON_SHIFT.delete(who); if (k !== "ask") AGREED.add(who); if (k !== "ask" && k !== "off_shift") ON_SHIFT.add(who); S.moving = k !== "still"; const was = S.battery = 80;
+    GATE.goAfterPin(() => { seed(); freshSos(); const who = me(); AGREED.delete(who); ON_SHIFT.delete(who); if (k !== "ask") AGREED.add(who); if (k !== "ask" && k !== "off_shift") ON_SHIFT.add(who); S.moving = k !== "still"; KIT.access.location = k !== "device_off"; SCOPE = k === "only_open" ? "while_using" : k === "phone_refused" ? "none" : "always"; const was = S.battery = 80;
       S.battery = k === "low_battery" ? 15 : k === "last_message" ? 4 : 80; S.said = locBatterySays(was, S.battery) ?? "";
       S.asked = k.startsWith("safe_"); S.safe = k === "safe_said" ? "safe" : k === "safe_help" || k === "safe_waiting" ? "need_help" : ""; S.went = k !== "safe_waiting"; const off = k === "safe_waiting" || k === "sos_waiting"; if (off || !S.online) { S.online = !off; panel(); }
       if (k.startsWith("sos_")) { S.sos = "count"; S.sosAt = now(); if (k !== "sos_count") sendSos(false); if (k === "sos_has_it") DESK.hasIt(DESK.incidents[0]!.id, "m1"); }

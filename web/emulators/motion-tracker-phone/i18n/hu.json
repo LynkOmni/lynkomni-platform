@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
+ "source_sha256": "decbf8fc64374ca59f447514098e4ede39a16df905fdc4fdfaae12fb9e1e0bad",
  "texts": {
   "mtp_agree": "Elfogadom",
   "mtp_agree_1": "Csak a műszakja alatt.",
@@ -13,6 +13,7 @@
   "mtp_agree_4": "Bármikor leállíthatja.",
   "mtp_agree_title": "Helyzete megosztása munka közben",
   "mtp_batt": "Akkumulátor: {n}%",
+  "mtp_dev_off": "A helymeghatározás ki van kapcsolva ezen a telefonon. A tulajdonos vagy egy vezető kapcsolhatja be.",
   "mtp_end": "Műszakom befejezése",
   "mtp_kept": "A telefonon tárolt helyzetek: {n}. Elküldjük őket, amint van kapcsolat.",
   "mtp_last": "Az akkumulátor majdnem lemerült: elment egy utolsó üzenet.",
@@ -22,7 +23,9 @@
   "mtp_moving": "Mozgásban",
   "mtp_off": "A helyzetét nem osztjuk meg",
   "mtp_on": "A helyzetét megosztjuk vele: {shop}",
+  "mtp_open_only": "A telefon csak addig osztja meg a helyzetét, amíg ez az oldal nyitva van. Ha a teljes műszakban meg szeretné osztani, engedélyezze mindig a helymeghatározást a telefon beállításaiban.",
   "mtp_pace": "Jelentési ütem: {n} mp-enként",
+  "mtp_refused": "A telefon nem engedélyezi a helymeghatározást ennek az oldalnak. Engedélyezze a telefon beállításaiban.",
   "mtp_sc_change": "Módosíthatja a válaszát.",
   "mtp_sc_help": "Segítségre van szükségem",
   "mtp_sc_safe": "Biztonságban vagyok",
@@ -32,11 +35,6 @@
   "mtp_sc_title": "Biztonságban van?",
   "mtp_sc_wait": "Nincs internet: a válasz elindul, amint van kapcsolat. Ha most kell segítség, hívjon fel valakit.",
   "mtp_sent": "Elküldött helyzetek: {n}",
-  "mtp_start": "Műszakom indítása",
-  "mtp_still": "Áll",
-  "mtp_stop": "Megosztás leállítása",
-  "mtp_why_shift": "Nincs műszakban. Semmit sem őrzünk meg.",
-  "title": "LynkMotion nyomkövető telefon",
   "mtp_so_ask": "Segítséget kérek most",
   "mtp_so_call": "Ha veszélyben van, hívja a helyi segélyhívót.",
   "mtp_so_count": "A segélykérés {n} mp múlva elmegy",
@@ -46,6 +44,11 @@
   "mtp_so_quiet": "Küldés csendben",
   "mtp_so_quiet_how": "Csendben: ezen a telefonon semmi sem látszik, és senki sem hívja vagy írja vissza.",
   "mtp_so_sent": "A segélykérés elment. Értesített emberek: {n}.",
-  "mtp_so_wait": "Nincs internet: a segélykérés azonnal elmegy, amint van kapcsolat. Ha tudja, hívjon fel valakit."
+  "mtp_so_wait": "Nincs internet: a segélykérés azonnal elmegy, amint van kapcsolat. Ha tudja, hívjon fel valakit.",
+  "mtp_start": "Műszakom indítása",
+  "mtp_still": "Áll",
+  "mtp_stop": "Megosztás leállítása",
+  "mtp_why_shift": "Nincs műszakban. Semmit sem őrzünk meg.",
+  "title": "LynkMotion nyomkövető telefon"
  }
 }
