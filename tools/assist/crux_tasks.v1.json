@@ -2245,6 +2245,180 @@
    ],
    "working": "260 - 5 x 35 + 80",
    "set": "twelfth"
+  },
+  {
+   "id": "bread",
+   "question": "How much did the bakery gain on the loaves in all?",
+   "docs": [
+    {
+     "name": "Note",
+     "text": "The bakery bought 90 loaves at 800 RWF each. 12 went stale and were thrown away. The other 78 were sold at 1,300 RWF each."
+    }
+   ],
+   "expect": [
+    "29400"
+   ],
+   "working": "78 x 1,300 - 90 x 800 = 101,400 - 72,000",
+   "set": "thirteenth"
+  },
+  {
+   "id": "copies",
+   "question": "What does the student pay for the copies?",
+   "docs": [
+    {
+     "name": "Prices",
+     "text": "The first 50 pages cost 100 RWF each. Every further page costs 60 RWF."
+    },
+    {
+     "name": "Order",
+     "text": "The student copies 80 pages. A cover costs 500 RWF and he takes one."
+    }
+   ],
+   "expect": [
+    "7300"
+   ],
+   "working": "50 x 100 + 30 x 60 + 500",
+   "set": "thirteenth"
+  },
+  {
+   "id": "won",
+   "question": "How many RWF does the traveller get?",
+   "docs": [
+    {
+     "name": "Board",
+     "text": "South Korean won: we buy at 0.95 RWF and sell at 1.05 RWF.\nJapanese yen: we buy at 9 RWF and sell at 10 RWF."
+    },
+    {
+     "name": "Counter",
+     "text": "The traveller hands over 200,000 won. The service costs 1,500 RWF."
+    }
+   ],
+   "expect": [
+    "188500"
+   ],
+   "working": "200,000 x 0.95 - 1,500",
+   "set": "thirteenth"
+  },
+  {
+   "id": "loyer_deux",
+   "question": "Combien de loyer paie Marc de février à juillet en tout, les deux mois compris ?",
+   "docs": [
+    {
+     "name": "Bail",
+     "text": "Le loyer est de 120 000 FCFA par mois. À partir de mai il augmente de 10 pour cent."
+    }
+   ],
+   "expect": [
+    "756000"
+   ],
+   "working": "3 x 120,000 + 3 x 132,000",
+   "set": "thirteenth"
+  },
+  {
+   "id": "kisten_zwei",
+   "question": "Wie viele Kisten werden gebraucht?",
+   "docs": [
+    {
+     "name": "Lager",
+     "text": "Es gibt 220 Gläser Honig und 95 Gläser Marmelade. 15 Gläser Honig sind zerbrochen und werden nicht verpackt."
+    },
+    {
+     "name": "Kiste",
+     "text": "In eine Kiste passen 24 Gläser."
+    }
+   ],
+   "expect": [
+    "13"
+   ],
+   "working": "(220 - 15 + 95) / 24 = 12.5",
+   "set": "thirteenth"
+  },
+  {
+   "id": "path",
+   "question": "How many paving stones are needed?",
+   "docs": [
+    {
+     "name": "Path",
+     "text": "The path is 15 m long and 2 m wide. A flower bed of 3 square metres in it gets no stones."
+    },
+    {
+     "name": "Stones",
+     "text": "Four stones cover one square metre. Stones are sold one by one."
+    }
+   ],
+   "expect": [
+    "108"
+   ],
+   "working": "(30 - 3) x 4",
+   "set": "thirteenth"
+  },
+  {
+   "id": "nurse",
+   "question": "How much does Nadia earn for the week?",
+   "docs": [
+    {
+     "name": "Contract",
+     "text": "Nadia earns 3,500 RWF an hour. A night hour is paid 40 percent more. The bus costs her 800 RWF a day."
+    },
+    {
+     "name": "Week",
+     "text": "She worked 28 day hours and 10 night hours. Her colleague worked 12 night hours."
+    }
+   ],
+   "expect": [
+    "147000"
+   ],
+   "working": "28 x 3,500 + 10 x 4,900",
+   "set": "thirteenth"
+  },
+  {
+   "id": "descuento",
+   "question": "¿Cuánto paga la escuela por los cuadernos?",
+   "docs": [
+    {
+     "name": "Precios",
+     "text": "Un cuaderno cuesta 900 RWF. A partir de 100 cuadernos hay un descuento del 15 por ciento."
+    },
+    {
+     "name": "Pedido",
+     "text": "La escuela pide 140 cuadernos. El año pasado pidió 90."
+    }
+   ],
+   "expect": [
+    "107100"
+   ],
+   "working": "140 x 900 x 0.85",
+   "set": "thirteenth"
+  },
+  {
+   "id": "visa_end",
+   "question": "Until when is Samuel's work permit valid?",
+   "docs": [
+    {
+     "name": "File",
+     "text": "Samuel's bank card is valid until March 2028. His wife's work permit ends on 1 June 2027. Samuel started work on 4 January 2026."
+    }
+   ],
+   "expect": [
+    null
+   ],
+   "working": "the end of Samuel's own permit is not named",
+   "set": "thirteenth"
+  },
+  {
+   "id": "water_tank",
+   "question": "How many litres are in the tank on Sunday evening?",
+   "docs": [
+    {
+     "name": "Tank",
+     "text": "On Friday morning the tank held 4,000 litres. Every day from Friday to Sunday 650 litres were used. On Saturday a truck brought 1,200 litres."
+    }
+   ],
+   "expect": [
+    "3250"
+   ],
+   "working": "4,000 - 3 x 650 + 1,200",
+   "set": "thirteenth"
   }
  ]
 }
