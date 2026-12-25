@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "Hinzufügen",
   "sp_always": "Immer",
@@ -15,8 +15,10 @@
   "sp_free": "Dreht sich mit dem Gerät",
   "sp_in": "Ankunft",
   "sp_locked": "Das Geschäft hat diese Ausrichtung gesperrt",
+  "sp_map": "Karte dieses Ortes",
   "sp_other": "Anderer Inhalt zu einer Zeit",
   "sp_out": "Abfahrt",
+  "sp_private": "Kein Kunde kann diesen Bildschirm sehen",
   "sp_remove": "Entfernen",
   "sp_rest": "Ruht nachts",
   "sp_rest_help": "Der Bildschirm wird dunkel und zeigt nur die Uhrzeit.",
@@ -25,6 +27,8 @@
   "sp_title": "Was dieser Bildschirm zeigt",
   "sp_upright": "Immer hochkant",
   "sp_v_calls": "Ticketaufrufe",
+  "sp_vehicles": "Fahrzeuge",
+  "sp_vehicles_rule": "Zeigt, wo Ihre Fahrzeuge sind. Nur dort verwenden, wo kein Kunde den Bildschirm sehen kann.",
   "sp_when": "Von {from} bis {until}"
  }
 }

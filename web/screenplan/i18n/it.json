@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "Aggiungi",
   "sp_always": "Sempre",
@@ -15,8 +15,10 @@
   "sp_free": "Ruota con il dispositivo",
   "sp_in": "Arrivi",
   "sp_locked": "L'attività ha bloccato questo orientamento",
+  "sp_map": "Mappa del posto",
   "sp_other": "Altro contenuto a un'ora",
   "sp_out": "Partenze",
+  "sp_private": "Nessun cliente può vedere questo schermo",
   "sp_remove": "Rimuovi",
   "sp_rest": "Riposa di notte",
   "sp_rest_help": "Lo schermo si scurisce e mostra solo l'ora.",
@@ -25,6 +27,8 @@
   "sp_title": "Che cosa mostra questo schermo",
   "sp_upright": "Sempre in verticale",
   "sp_v_calls": "Chiamate dei biglietti",
+  "sp_vehicles": "Veicoli",
+  "sp_vehicles_rule": "Mostra dove sono i suoi veicoli. Da usare solo dove nessun cliente può vedere lo schermo.",
   "sp_when": "Dalle {from} alle {until}"
  }
 }

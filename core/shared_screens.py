@@ -71,7 +71,7 @@ def _minute(m): return isinstance(m, int) and not isinstance(m, bool) and 0 <= m
 
 
 def plan_problems(p):
-    """Every problem at once: direction, view, slots, end, full, rest."""
+    """Every problem at once: direction, view, slots, end, full, rest, private."""
     P, out = R["plan"], []
     if p.get("direction") not in P["direction"]: out.append("direction")
     if p.get("view") not in P["views"]: out.append("view")
@@ -81,6 +81,7 @@ def plan_problems(p):
     if len(slots) > P["most"]: out.append("full")
     rest = p.get("rest")
     if rest is not None and not (len(rest) == 2 and _minute(rest[0]) and _minute(rest[1]) and rest[0] != rest[1]): out.append("rest")
+    if "vehicles" in [p.get("view")] + [x.get("view") for x in slots] and p.get("private") is not True: out.append("private")
     return out
 
 
@@ -88,4 +89,5 @@ def plan_now(p, minute, busy=False):
     """The view at this minute of the place's own day, or "rest". busy: a ticket is being called or something is due soon."""
     rest = p.get("rest")
     if rest and not busy and (rest[0] <= minute < rest[1] if rest[0] < rest[1] else minute >= rest[0] or minute < rest[1]): return "rest"
-    return next((x["view"] for x in p.get("slots") or [] if x["from"] <= minute < x["until"]), p["view"])
+    v = next((x["view"] for x in p.get("slots") or [] if x["from"] <= minute < x["until"]), p["view"])
+    return "calls" if v == "vehicles" and p.get("private") is not True else v       # nobody said that no customer sees this screen

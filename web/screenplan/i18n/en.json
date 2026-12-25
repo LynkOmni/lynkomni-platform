@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "Add",
   "sp_always": "Always",
@@ -15,8 +15,10 @@
   "sp_free": "Turns with the device",
   "sp_in": "Arrivals",
   "sp_locked": "The business locked this direction",
+  "sp_map": "Map of this place",
   "sp_other": "Something else at a time",
   "sp_out": "Departures",
+  "sp_private": "No customer can see this screen",
   "sp_remove": "Remove",
   "sp_rest": "Rests at night",
   "sp_rest_help": "The screen dims and shows only the time.",
@@ -25,6 +27,8 @@
   "sp_title": "What this screen shows",
   "sp_upright": "Always upright",
   "sp_v_calls": "Ticket calls",
+  "sp_vehicles": "Vehicles",
+  "sp_vehicles_rule": "This shows where your vehicles are. Use it only where no customer can see the screen.",
   "sp_when": "From {from} to {until}"
  }
 }

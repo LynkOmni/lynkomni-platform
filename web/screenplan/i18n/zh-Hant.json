@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "新增",
   "sp_always": "一律",
@@ -15,8 +15,10 @@
   "sp_free": "隨裝置旋轉",
   "sp_in": "抵達",
   "sp_locked": "商家已鎖定此方向",
+  "sp_map": "此處地圖",
   "sp_other": "在某個時間顯示其他內容",
   "sp_out": "出發",
+  "sp_private": "沒有顧客能看到此螢幕",
   "sp_remove": "移除",
   "sp_rest": "夜間休息",
   "sp_rest_help": "螢幕變暗，只顯示時間。",
@@ -25,6 +27,8 @@
   "sp_title": "此螢幕顯示什麼",
   "sp_upright": "一律直向",
   "sp_v_calls": "叫號",
+  "sp_vehicles": "車輛",
+  "sp_vehicles_rule": "顯示您的車輛位置。請只在顧客看不到螢幕的地方使用。",
   "sp_when": "{from}至{until}"
  }
 }

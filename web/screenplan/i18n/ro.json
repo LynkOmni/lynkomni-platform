@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "Adăugați",
   "sp_always": "Mereu",
@@ -15,8 +15,10 @@
   "sp_free": "Se rotește cu dispozitivul",
   "sp_in": "Sosiri",
   "sp_locked": "Firma a blocat această orientare",
+  "sp_map": "Harta locului",
   "sp_other": "Alt conținut la o anumită oră",
   "sp_out": "Plecări",
+  "sp_private": "Niciun client nu poate vedea acest ecran",
   "sp_remove": "Elimină",
   "sp_rest": "Se odihnește noaptea",
   "sp_rest_help": "Ecranul se întunecă și arată doar ora.",
@@ -25,6 +27,8 @@
   "sp_title": "Ce arată acest ecran",
   "sp_upright": "Mereu în picioare",
   "sp_v_calls": "Apeluri de bilete",
+  "sp_vehicles": "Vehicule",
+  "sp_vehicles_rule": "Arată unde sunt vehiculele dvs. Folosiți doar acolo unde niciun client nu poate vedea ecranul.",
   "sp_when": "De la {from} la {until}"
  }
 }

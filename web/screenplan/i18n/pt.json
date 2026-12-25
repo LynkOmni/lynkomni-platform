@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "Adicionar",
   "sp_always": "Sempre",
@@ -15,8 +15,10 @@
   "sp_free": "Roda com o dispositivo",
   "sp_in": "Chegadas",
   "sp_locked": "O negócio fixou esta orientação",
+  "sp_map": "Mapa do local",
   "sp_other": "Outro conteúdo a uma hora",
   "sp_out": "Partidas",
+  "sp_private": "Nenhum cliente pode ver este ecrã",
   "sp_remove": "Remover",
   "sp_rest": "Descansa à noite",
   "sp_rest_help": "O ecrã escurece e mostra só a hora.",
@@ -25,6 +27,8 @@
   "sp_title": "O que este ecrã mostra",
   "sp_upright": "Sempre ao alto",
   "sp_v_calls": "Chamadas de senhas",
+  "sp_vehicles": "Veículos",
+  "sp_vehicles_rule": "Mostra onde estão os seus veículos. Use-o só onde nenhum cliente possa ver o ecrã.",
   "sp_when": "Das {from} às {until}"
  }
 }

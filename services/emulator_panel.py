@@ -351,7 +351,7 @@ class EmulatorPanel:
         if d["staff_own"]: raise ValueError("a person's own device is never held to one direction")
         bad = SCREENS.plan_problems(plan)
         if bad: raise ValueError("plan: " + ", ".join(bad))
-        keep = {k: plan.get(k) for k in ("direction", "view", "slots", "rest")}
+        keep = {k: plan.get(k) for k in ("direction", "view", "slots", "rest")} | ({"private": True} if plan.get("private") is True else {})
         s._log(merchant, by, "screen_plan", device=device, now=now); s.db.commit(); return s.cloud.signal(merchant, "ScreenPlanSet", {"device_id": device, "plan": keep, "by": by}, now=now)
     def plan_of(s, merchant, device):
         """The plan the device follows; without one it turns with its device and shows its own calls."""

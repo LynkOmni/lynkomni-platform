@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "Yapay",
   "sp_always": "Sapa kuti",
@@ -15,8 +15,10 @@
   "sp_free": "Aparatowan kuska muyun",
   "sp_in": "Chayamuqkuna",
   "sp_locked": "Qhatuqa kay ladota wichqarqun",
+  "sp_map": "Kay kitipa mapan",
   "sp_other": "Huk pachapi huk ima",
   "sp_out": "Lluqsiqkuna",
+  "sp_private": "Manam mayqin rantiqpas kay pantallata qawanchu",
   "sp_remove": "Hurquy",
   "sp_rest": "Tuta samaykun",
   "sp_rest_help": "Pantallaqa tutayan, pachallata qawachin.",
@@ -25,6 +27,8 @@
   "sp_title": "Kay pantalla ima qawachisqan",
   "sp_upright": "Sapa kuti sayaq",
   "sp_v_calls": "Ticket waqyaykuna",
+  "sp_vehicles": "Carrokuna",
+  "sp_vehicles_rule": "Carroykikunapa maypi kasqanta qawachin. Mana ima rantiqpa pantallata qawananpi hinallata churay.",
   "sp_when": "{from} manta {until} kama"
  }
 }

@@ -27,6 +27,17 @@ class Plan(unittest.TestCase):
         self.assertEqual(S.plan_problems({**p, "slots": [{"view": "in", "from": 720, "until": 480}]}), ["end"])
 
 
+class VehiclesOnAWall(unittest.TestCase):
+    def test_only_where_no_customer_sees_the_screen(self):
+        p = {"direction": "free", "view": "vehicles", "slots": [], "rest": None}
+        self.assertEqual((S.plan_problems(p), S.plan_now(p, 600)), (["private"], "calls")); self.assertEqual((S.plan_problems({**p, "private": True}), S.plan_now({**p, "private": True}, 600)), ([], "vehicles"))
+        self.assertEqual(S.plan_problems({**p, "view": "calls", "slots": [{"view": "vehicles", "from": 0, "until": 60}], "private": "yes"}), ["private"], "only a clear yes")
+    def test_the_wall_rules_and_streets_are_fresh(self):
+        from tools import map_wall_register as M
+        self.assertEqual(read("ts/src/mapwall.generated.ts"), M.rules()); self.assertEqual(read("ts/src/mapwallsample.generated.ts"), M.streets())
+        self.assertEqual(json.loads(read("catalog/map-wall.v1.json"))["vehicles"]["subjects"], ["asset"], "never a worker, a person or a child")
+
+
 class EveryScreen(unittest.TestCase):
     def test_every_customer_screen_ends_its_visit_or_says_why_not(self):
         reg = json.loads(read("catalog/emulators.v1.json"))["emulators"]

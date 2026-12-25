@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "追加",
   "sp_always": "常時",
@@ -15,8 +15,10 @@
   "sp_free": "端末に合わせて回転",
   "sp_in": "到着",
   "sp_locked": "店舗がこの向きに固定しています",
+  "sp_map": "この場所の地図",
   "sp_other": "決まった時刻に別の内容",
   "sp_out": "出発",
+  "sp_private": "この画面はお客様から見えません",
   "sp_remove": "削除",
   "sp_rest": "夜は休止",
   "sp_rest_help": "画面が暗くなり、時刻だけを表示します。",
@@ -25,6 +27,8 @@
   "sp_title": "この画面に表示するもの",
   "sp_upright": "常に縦向き",
   "sp_v_calls": "番号の呼び出し",
+  "sp_vehicles": "車両",
+  "sp_vehicles_rule": "車両の現在地を表示します。お客様から画面が見えない場所でのみ使ってください。",
   "sp_when": "{from}から{until}まで"
  }
 }

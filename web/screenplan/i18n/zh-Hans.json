@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "添加",
   "sp_always": "始终",
@@ -15,8 +15,10 @@
   "sp_free": "随设备旋转",
   "sp_in": "到达",
   "sp_locked": "商家已锁定此方向",
+  "sp_map": "此处地图",
   "sp_other": "在某个时间显示其他内容",
   "sp_out": "出发",
+  "sp_private": "没有顾客能看到此屏幕",
   "sp_remove": "移除",
   "sp_rest": "夜间休息",
   "sp_rest_help": "屏幕变暗，只显示时间。",
@@ -25,6 +27,8 @@
   "sp_title": "此屏幕显示什么",
   "sp_upright": "始终竖向",
   "sp_v_calls": "叫号",
+  "sp_vehicles": "车辆",
+  "sp_vehicles_rule": "显示您的车辆位置。请只在顾客看不到屏幕的地方使用。",
   "sp_when": "{from}至{until}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "Legg til",
   "sp_always": "Alltid",
@@ -15,8 +15,10 @@
   "sp_free": "Dreier med enheten",
   "sp_in": "Ankomster",
   "sp_locked": "Bedriften har låst denne retningen",
+  "sp_map": "Kart over stedet",
   "sp_other": "Annet innhold på et tidspunkt",
   "sp_out": "Avganger",
+  "sp_private": "Ingen kunde kan se denne skjermen",
   "sp_remove": "Fjern",
   "sp_rest": "Hviler om natten",
   "sp_rest_help": "Skjermen dempes og viser bare klokken.",
@@ -25,6 +27,8 @@
   "sp_title": "Hva denne skjermen viser",
   "sp_upright": "Alltid stående",
   "sp_v_calls": "Billettopprop",
+  "sp_vehicles": "Kjøretøy",
+  "sp_vehicles_rule": "Viser hvor kjøretøyene dine er. Bruk det bare der ingen kunde kan se skjermen.",
   "sp_when": "Fra {from} til {until}"
  }
 }

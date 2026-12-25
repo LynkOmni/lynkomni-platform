@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "Dodaj",
   "sp_always": "Zawsze",
@@ -15,8 +15,10 @@
   "sp_free": "Obraca się z urządzeniem",
   "sp_in": "Przyjazdy",
   "sp_locked": "Firma zablokowała ten kierunek",
+  "sp_map": "Mapa tego miejsca",
   "sp_other": "Inna treść o określonej porze",
   "sp_out": "Odjazdy",
+  "sp_private": "Żaden klient nie widzi tego ekranu",
   "sp_remove": "Usuń",
   "sp_rest": "Odpoczywa w nocy",
   "sp_rest_help": "Ekran przygasa i pokazuje tylko godzinę.",
@@ -25,6 +27,8 @@
   "sp_title": "Co pokazuje ten ekran",
   "sp_upright": "Zawsze pionowo",
   "sp_v_calls": "Wywołania biletów",
+  "sp_vehicles": "Pojazdy",
+  "sp_vehicles_rule": "Pokazuje, gdzie są Twoje pojazdy. Używaj tylko tam, gdzie żaden klient nie widzi ekranu.",
   "sp_when": "Od {from} do {until}"
  }
 }

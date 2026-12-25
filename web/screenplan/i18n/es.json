@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "Añadir",
   "sp_always": "Siempre",
@@ -15,8 +15,10 @@
   "sp_free": "Gira con el dispositivo",
   "sp_in": "Llegadas",
   "sp_locked": "El negocio fijó esta orientación",
+  "sp_map": "Mapa del lugar",
   "sp_other": "Otro contenido a una hora",
   "sp_out": "Salidas",
+  "sp_private": "Ningún cliente puede ver esta pantalla",
   "sp_remove": "Quitar",
   "sp_rest": "Descansa por la noche",
   "sp_rest_help": "La pantalla se oscurece y solo muestra la hora.",
@@ -25,6 +27,8 @@
   "sp_title": "Qué muestra esta pantalla",
   "sp_upright": "Siempre vertical",
   "sp_v_calls": "Llamadas de turnos",
+  "sp_vehicles": "Vehículos",
+  "sp_vehicles_rule": "Muestra dónde están sus vehículos. Úselo solo donde ningún cliente pueda ver la pantalla.",
   "sp_when": "De {from} a {until}"
  }
 }

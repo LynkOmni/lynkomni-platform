@@ -22,11 +22,17 @@ import type { AbFact, AbWay } from "../../../ts/src/arriveboard.js";
 import { qrSvg } from "../../../ts/src/qr.js";
 import { SignAds } from "../../../ts/src/signads.js";
 import { spMinuteAt, spNew, spNow, spRestHtml, spTurn } from "../../../ts/src/screenplan.js";
+import { MpScene } from "../../../ts/src/mapdraw.js";
+import type { MpRoadClass } from "../../../ts/src/mapdraw.js";
+import type { LocPlace } from "../../../ts/src/location.js";
+import { LiveMapWall, MapWallCanvas, mwPlaceHtml, mwPrivateHtml, mwUnitsHtml } from "../../../ts/src/mapwall.js";
+import type { MwLook, MwUnit } from "../../../ts/src/mapwall.js";
+import { MAP_WALL_SAMPLE } from "../../../ts/src/mapwallsample.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 
 declare const DATA: Build & { people: { queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
 const TIERS = ["free", "plus", "pro", "max"] as const;
-const S: PanelState & { ticks: number; sound: boolean; said: string; second: string; poll?: boolean; many?: boolean; board: "" | AbWay | "notices"; calls: string } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: true, lang: "en", ticks: 0, sound: false, said: "", second: "", board: "", calls: "" };
+const S: PanelState & { ticks: number; sound: boolean; said: string; second: string; poll?: boolean; many?: boolean; board: "" | AbWay | "notices" | "map" | "vehicles"; calls: string } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: true, lang: "en", ticks: 0, sound: false, said: "", second: "", board: "", calls: "" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <E extends HTMLElement>(sel: string): E => document.querySelector(sel) as E;
@@ -100,13 +106,30 @@ function notices(): void {
   el.innerHTML = ssBoardHtml(NOTES.board(now, today()), { t, day: showDay, icon, place: t("ds_place"), clock: clock(now), jobs: qrSvg("https://shop.lynkomni.com/sample.shop/jobs", "shop.lynkomni.com/sample.shop/jobs", esc), digits: (n) => new Intl.NumberFormat(C.locale()).format(n), footer: look().powered });
   const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<p>${esc(t("ss_board_help"))}</p>`;
 }
+/** Map walls (ts/src/mapwall.ts): the place for everyone, or the vehicles where no customer sees the screen. Sample streets and sample places. */
+let WALL = new LiveMapWall(), SCENE: MpScene | null = null; const WCAN = new MapWallCanvas();
+const near = (y: number, x: number): LocPlace => [MAP_WALL_SAMPLE.at[0] + y, MAP_WALL_SAMPLE.at[1] + x];
+function scene(): MpScene { return (SCENE ??= new MpScene({ areas: [{ c: "land", rings: [[near(-900_000, -900_000), near(-900_000, 900_000), near(900_000, 900_000), near(900_000, -900_000)]] }], lines: MAP_WALL_SAMPLE.lines.map(([c, n, a, b, d, e]) => ({ c: c as MpRoadClass, pts: [near(a * 10, b * 10), near(d * 10, e * 10)], ...(n < 0 ? {} : { name: MAP_WALL_SAMPLE.names[n]! }) })) })); }
+function wallSample(kind: string): void {
+  WALL = new LiveMapWall(); const now = Date.now(), MIN = 60_000; WALL.here = near(0, 0);
+  if (kind.startsWith("map")) { for (const [i, [k, y, x]] of ([["sample_shop", 900, 2100], ["ab_bay", -1700, -900], ["ss_board", 2500, -3200]] as const).entries()) WALL.place({ id: `s${i}`, name: t(k), at: near(y, x) }); return; }
+  if (kind === "vehicles-locked") return; WALL.setPrivate(true, "owner"); if (kind === "vehicles-none") return;
+  const u = (n: number, y: number, x: number, ago: number, moving: boolean, more: Partial<MwUnit> = {}): void => { WALL.take({ id: `v${n}`, subject: "asset", kind: "vehicle", name: `V${n}`, at: near(y, x), at_ms: now - ago * MIN, moving, ...more }, now); };
+  u(1, 1200, 2500, 0, true); u(2, -2100, -1500, 1, true); u(3, 3000, -4200, 1, false, { since: now - 42 * MIN }); u(4, -3600, 5200, 25, true); u(5, 400, -2600, 0, true, kind === "vehicles-help" ? { help: true } : {});
+  if (kind === "vehicles-many") for (let i = 6; i < 15; i++) u(i, 5200 - i * 640, i * 910 - 7600, 1, i % 2 === 0);
+}
+function wall(what: "map" | "vehicles"): void {
+  const el = $("#screen"), now = Date.now(), L: MwLook = { t, icon: (id) => icon(id), clock, far: (m) => (m < 1000 ? new Intl.NumberFormat(C.locale(), { style: "unit", unit: "meter" }).format(Math.round(m / 10) * 10) : new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilometer", maximumFractionDigits: 1 }).format(m / 1000)), digits: (n) => new Intl.NumberFormat(C.locale()).format(n), place: t("ds_place"), now, online: S.online, footer: look().powered };
+  el.innerHTML = what === "map" ? mwPlaceHtml(WALL, L) : mwUnitsHtml(WALL, L); WCAN.draw(el, scene(), S.dark ? "dark" : "standard", WALL, what === "map" ? "place" : "vehicles", now, L.digits);
+  const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = what === "map" ? `<p>${esc(t("mw_map"))}</p>` : mwPrivateHtml(WALL.private, true, t);
+}
 /** What the owner decided for this screen (ts/src/screenplan.ts): kept on the device, followed without internet. */
 let PLAN = spNew();
 const minuteNow = (): number => spMinuteAt(Date.now(), C.pack().tz);
 /** The plan leads only once the owner made one; the review panel's own choice of a screen stays otherwise. */
 function planLeads(): boolean {
   const called = Q.tickets.some((x) => x.state === "called"), due = S.board === "in" || S.board === "out" ? AR.rows(Date.now(), S.board).some((r) => r.time - Date.now() < 3_600_000 && r.state !== "cancelled") : false, v = spNow(PLAN, minuteNow(), called || due);
-  if (v === "rest") return true; if (PLAN.slots.length) S.board = v === "calls" ? "" : v === "board" ? "notices" : v; return false;
+  if (v === "rest") return true; if (PLAN.slots.length) S.board = v === "calls" ? "" : v === "board" ? "notices" : v; if ((S.board === "map" || S.board === "vehicles") && !WALL.here) wallSample(S.board); return false;
 }
 let REFIT: (() => void) | undefined;
 /** Turning (owner, 2026-11-26): Upright or Sideways from the panel; the body takes its turned shape and the screen its layout. */
@@ -119,6 +142,7 @@ function drawScreen(): void {
   SV.tier = S.tier as AtTier;
   if (planLeads()) { el.innerHTML = spRestHtml(clock(Date.now()), minuteNow()); return; }
   if (S.board === "notices") { notices(); return; }
+  if (S.board === "map" || S.board === "vehicles") { wall(S.board); return; }
   if (S.board) { arrivals(S.board); return; }
   if (S.poll) { el.innerHTML = svScreenView(SV, look()); const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns"><button type="button" data-act="ds:vote:5">5</button><button type="button" data-act="ds:vote:2">2</button></div>`; return; }
   el.innerHTML = quScreenView(Q, look(), speakIn, pairCodeAt(Math.floor(Date.now() / 180_000)))
@@ -144,8 +168,9 @@ function panel(): void {
     + `<div class="ctl-extra"><label class="center"><span>${esc(t("ds_second_language"))}</span> <select data-kctl="second"><option value="">–</option>${langs.map((l) => `<option value="${esc(l)}" ${S.second === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>
       <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label><label><input type="checkbox" data-kctl="ads" ${ADV.on ? "checked" : ""}> <span>${esc(t("ad_sponsored"))}</span></label></div>` + (PLAN.direction === "free" ? "" : `<p class="help">${esc(t("sp_locked"))}</p>`) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock"], (k) => {
+  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked"], (k) => {
     PLAN = spNew(); if (["resting", "locked-upright", "by-the-clock"].includes(k)) { const m = minuteNow(); S.poll = false; S.board = ""; for (const c of Q.counters) if (c.serving) Q.finish(c.id, "served"); if (k === "resting") PLAN.rest = [m, (m + 60) % 1440]; if (k === "locked-upright") PLAN.direction = "upright"; if (k === "by-the-clock") { PLAN.slots = [{ view: "board", from: 0, until: 1440 }]; NOTES.items = []; } panel(); draw(); return; }
+    if (k === "map" || k.startsWith("vehicles")) { ADV.on = false; SIGN.stop(); STOP.stop(); S.poll = false; S.board = k === "map" ? "map" : "vehicles"; wallSample(k); draw(); return; }
     ADV.on = k.endsWith("advert"); SIGN.stop(); STOP.stop(); if (ADV.on) { S.tier = "free"; SIGN.show(); STOP.show(); panel(); }
     if (k === "advert") k = "waiting"; if (k === "arrivals-advert") { S.poll = false; S.board = "in"; arrivalsSample("arrivals-few"); draw(); return; }
     if (k.startsWith("notices")) { S.poll = false; S.board = "notices"; S.many = k === "notices-many"; noticesSample(S.many); if (k === "notices-none") { NOTES.items = []; NOTES.add({ kind: "news", title: "-", text: "", from: today(), until: "" }, OWNER, Date.now(), today()); NOTES.items[0]!.off = true; } draw(); return; }
@@ -172,6 +197,7 @@ function main(): void {
     if (DEV.change(el)) return;
     if (panelChange(el, S, DATA, { tiers: TIERS })) panel(); NOTES.items = []; draw();
   });
+  $("#till").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] !== "mw:private") return; if (el.checked) wallSample("vehicles"); else WALL.setPrivate(false, "owner"); draw(); });
   document.addEventListener("keydown", (e) => { if (DEV.key(e)) return; });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (!reducedMotion() && S.ticks % 15 === 0 && document.querySelector("#screen .flash") || S.ticks % (S.board ? 10 : 30) === 0 && !S.poll && !document.activeElement?.closest("#screen, #till")) draw(); }, 400);
   REFIT = fitRig($("#rig"), 724); turnNow();

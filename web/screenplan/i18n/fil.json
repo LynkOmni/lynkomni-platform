@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "Idagdag",
   "sp_always": "Palagi",
@@ -15,8 +15,10 @@
   "sp_free": "Umiikot kasama ng device",
   "sp_in": "Mga darating",
   "sp_locked": "Ini-lock ng negosyo ang direksyong ito",
+  "sp_map": "Mapa ng lugar na ito",
   "sp_other": "Ibang nilalaman sa isang oras",
   "sp_out": "Mga aalis",
+  "sp_private": "Walang customer na makakakita sa screen na ito",
   "sp_remove": "Alisin",
   "sp_rest": "Nagpapahinga sa gabi",
   "sp_rest_help": "Dumidilim ang screen at oras lang ang ipinapakita.",
@@ -25,6 +27,8 @@
   "sp_title": "Ang ipinapakita ng screen na ito",
   "sp_upright": "Laging patayo",
   "sp_v_calls": "Pagtawag ng tiket",
+  "sp_vehicles": "Mga sasakyan",
+  "sp_vehicles_rule": "Ipinapakita kung nasaan ang inyong mga sasakyan. Gamitin lang kung saan walang customer na makakakita sa screen.",
   "sp_when": "Mula {from} hanggang {until}"
  }
 }

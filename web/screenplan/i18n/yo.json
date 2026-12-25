@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "Fi kún un",
   "sp_always": "Nígbà gbogbo",
@@ -15,8 +15,10 @@
   "sp_free": "Ó ń yí pẹ̀lú ẹ̀rọ",
   "sp_in": "Àwọn tó ń dé",
   "sp_locked": "Ilé iṣẹ́ náà ló yan ìdojúkọ yìí",
+  "sp_map": "Máàpù ibí yìí",
   "sp_other": "Ohun mìíràn ní àkókò kan",
   "sp_out": "Àwọn tó ń lọ",
+  "sp_private": "Kò sí oníbàárà tó lè rí ojú ẹ̀rọ yìí",
   "sp_remove": "Yọ ọ́ kúrò",
   "sp_rest": "Ó ń sinmi lóru",
   "sp_rest_help": "Ojú ẹ̀rọ yóò ṣú díẹ̀, àkókò nìkan ni yóò fi hàn.",
@@ -25,6 +27,8 @@
   "sp_title": "Ohun tí ojú ẹ̀rọ yìí ń fi hàn",
   "sp_upright": "Ní òró nígbà gbogbo",
   "sp_v_calls": "Ìpè tíkẹ́ẹ̀tì",
+  "sp_vehicles": "Àwọn ọkọ̀",
+  "sp_vehicles_rule": "Ó ń fi ibi tí àwọn ọkọ̀ yín wà hàn. Ẹ lò ó níbi tí oníbàárà kankan kò ti lè rí ojú ẹ̀rọ nìkan.",
   "sp_when": "Láti {from} sí {until}"
  }
 }

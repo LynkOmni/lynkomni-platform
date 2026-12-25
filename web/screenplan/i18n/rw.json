@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "Ongeraho",
   "sp_always": "Buri gihe",
@@ -15,8 +15,10 @@
   "sp_free": "Ihindukana n'igikoresho",
   "sp_in": "Ibigera",
   "sp_locked": "Ubucuruzi bwafunze iki cyerekezo",
+  "sp_map": "Ikarita y'aha hantu",
   "sp_other": "Ibindi ku isaha runaka",
   "sp_out": "Ibigenda",
+  "sp_private": "Nta mukiriya ushobora kubona iyi ekara",
   "sp_remove": "Kuraho",
   "sp_rest": "Iruhuka nijoro",
   "sp_rest_help": "Ekara igabanya urumuri ikagaragaza isaha gusa.",
@@ -25,6 +27,8 @@
   "sp_title": "Icyo iyi ekara igaragaza",
   "sp_upright": "Ihagaze buri gihe",
   "sp_v_calls": "Guhamagara amatike",
+  "sp_vehicles": "Ibinyabiziga",
+  "sp_vehicles_rule": "Yerekana aho ibinyabiziga byawe biri. Uyikoreshe gusa aho umukiriya adashobora kubona ekara.",
   "sp_when": "Kuva {from} kugeza {until}"
  }
 }

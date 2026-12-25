@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "source_sha256": "a5bb032ecf33343f3ed6916146e9599defcfd7896b096488868e067f342e2f2b",
  "texts": {
   "sp_add": "Faʻaopoopo",
   "sp_always": "I taimi uma",
@@ -15,8 +15,10 @@
   "sp_free": "E liliu faʻatasi ma le masini",
   "sp_in": "Taunuʻu mai",
   "sp_locked": "Ua loka e le pisinisi lenei itu",
+  "sp_map": "Faʻafanua o lenei nofoaga",
   "sp_other": "Isi mea i se taimi",
   "sp_out": "O ese atu",
+  "sp_private": "E leai se tagata faʻatau e mafai ona vaʻai i lenei lau",
   "sp_remove": "Aveese",
   "sp_rest": "E malolo i le pō",
   "sp_rest_help": "E pogisa le lau ma faʻaalia naʻo le taimi.",
@@ -25,6 +27,8 @@
   "sp_title": "Mea e faʻaalia e lenei lau",
   "sp_upright": "Tū i taimi uma",
   "sp_v_calls": "Valaʻau o pepa",
+  "sp_vehicles": "Taʻavale",
+  "sp_vehicles_rule": "E faʻaalia ai le mea o i ai au taʻavale. Faʻaaogā naʻo le mea e lē vaʻaia ai e se tagata faʻatau le lau.",
   "sp_when": "Mai le {from} i le {until}"
  }
 }

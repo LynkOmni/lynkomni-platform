@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Cishe {d} ukusuka lapha",
+  "mw_help": "{name} idinga usizo",
+  "mw_here": "Ulapha",
+  "mw_map": "Imephu yale ndawo",
+  "mw_moving": "Isendleleni",
+  "mw_needs": "Ukucela usizo",
+  "mw_none": "Ayikho imoto esibikile okwamanje.",
+  "mw_offline": "Awukho ku-inthanethi. Lezi yizindawo zokugcina ezaziwayo.",
+  "mw_parked": "Imile kusukela ngo-{time}",
+  "mw_private": "Alikho ikhasimende elingabona lesi sikrini",
+  "mw_rule": "Kubonisa ukuthi izimoto zakho zikuphi. Kusebenzise kuphela lapho ikhasimende lingasiboni isikrini.",
+  "mw_silent": "Akukho mbiko kusukela ngo-{time}",
+  "mw_vehicles": "Izimoto"
+ }
+}

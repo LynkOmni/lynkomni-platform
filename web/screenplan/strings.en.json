@@ -18,5 +18,9 @@
  "sp_board": "Notice board",
  "sp_remove": "Remove",
  "sp_starts": "Starts",
- "sp_ends": "Ends"
+ "sp_ends": "Ends",
+ "sp_vehicles": "Vehicles",
+ "sp_vehicles_rule": "This shows where your vehicles are. Use it only where no customer can see the screen.",
+ "sp_private": "No customer can see this screen",
+ "sp_map": "Map of this place"
 }
