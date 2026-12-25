@@ -492,5 +492,14 @@
  "mp_d_all": "Choose all here",
  "mp_d_name": "Give the area a name first.",
  "mp_d_many": "You can keep {n} areas on this device. Remove one first.",
- "mp_d_cross": "The sides of this area cross. Undo the last point."
+ "mp_d_cross": "The sides of this area cross. Undo the last point.",
+ "mp_w_h": "Best time to leave",
+ "mp_w_now": "If you leave now: about {time}.",
+ "mp_w_best": "Quietest: leave at {at}, about {time}.",
+ "mp_w_same": "Later today is not quicker.",
+ "mp_w_few": "Not enough finished trips on this way yet: {n} of {all}.",
+ "mp_w_from": "Finished trips on days like this: {n}.",
+ "mp_w_market": "Market day today",
+ "mp_w_wait": "Usual wait here: {time}. Vehicles counted: {n}.",
+ "mp_w_sample": "Sample trips."
 }

@@ -494,6 +494,31 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_the_best_time_to_leave_and_the_usual_wait(self):
+        """MAP 45, 46 and 58: learned from finished trips on the same way and kind of day, never from too few, and said to be a sample on this page."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            at = lambda k: (pg.evaluate("k=>document.querySelector(`#stateButtons [data-state='${k}']`).click()", k), pg.wait_for_timeout(1200))
+            at("route")
+            pg.click("#mpWhen > summary")
+            self.assertIn("Not enough finished trips on this way yet: 0 of 5.", pg.inner_text("#mpWhen"))
+            at("when")
+            said = pg.inner_text("#mpWhen")
+            self.assertRegex(said, r"If you leave now: about \d+ min\.")
+            self.assertIn("Sample trips.", said)
+            pg.click('#mpWhen [data-act="map:market"]')
+            pg.wait_for_timeout(300)
+            self.assertIn("0 of 5", pg.inner_text("#mpWhen"), "a market day knows only market days")
+            at("border")
+            self.assertRegex(pg.locator(".mp-steps small").first.inner_text(), r"Usual wait here: 53 min\. Vehicles counted: 6\. Sample trips\.")
+            b.close()
+        self.assertEqual(errs, [])
+
 
 if __name__ == "__main__":
     unittest.main()

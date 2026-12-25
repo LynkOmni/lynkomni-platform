@@ -329,6 +329,28 @@
   "tell_late_s": 600,
   "rule": "A range, with its reasons. A customer is told once when it will be late, before the promised time, and again only when it changes by as much."
  },
+ "times": {
+  "min_trips": 5,
+  "band_min": 60,
+  "step_min": 30,
+  "ahead_min": 720,
+  "worth_s": 300,
+  "worth_bp": 1000,
+  "least_bp": 3000,
+  "most_bp": 50000,
+  "near_udeg": 5000,
+  "keep": 2000,
+  "min_vehicles": 5,
+  "wait_window_s": 86400,
+  "wait_max_s": 604800,
+  "days": [
+   "work",
+   "weekend",
+   "holiday",
+   "market"
+  ],
+  "rule": "Best time to leave comes only from at least five finished trips on the same way, near the same hour, on the same kind of day. A usual wait comes only from five different vehicles in the last day. A person's own trips are kept only after they ask, on their device. Said as usual, never as a promise."
+ },
  "screen": {
   "cell_px": 64,
   "max_marks": 2000,
