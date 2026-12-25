@@ -42,7 +42,7 @@ export type SuNeed = (typeof SR.routing.needs.list)[number];
 /** A colleague, or someone who helps for the person: sees the ticket and writes in it after their own yes. */
 export interface SuMate { who: string; as: "colleague" | "for_me"; yes: boolean; at: number }
 /** A sample ticket a helper answers to earn a skill, and what the lead said about it. */
-export interface SuPractice { id: string; who: string; skill: string; case: string; text: string; answer: string; state: "open" | "sent" | "good" | "again" }
+export interface SuPractice { id: string; who: string; skill: string; case: string; text: string; answer: string; state: "open" | "sent" | "good" | "again"; /** A new or changed problem: one good answer is enough. */ issue?: string }
 export interface SuCase extends SuAsk {
   id: string; /** The number people see (LOCASE-); the id is the engine's own key. */ ref: string; desk: SuDeskId; fast: boolean;
   /** Since when the helper has the ticket open and is in the conversation; before that they are still reading. */ on: number | null; step: SuStep; helper: string | null; messages: SuMessage[]; tried: string[];
@@ -569,11 +569,25 @@ export class LiveSupport {
     const id = `p${this.practice.length + 1}`; this.practice.push({ id, who, skill, case: c.id, text: blank(c.text), answer: "", state: "open" }); return { ok: true, id };
   }
   sendSample(who: string, id: string, answer: string): SuRes { const p = this.practice.find((x) => x.id === id); if (!p || p.who !== who) return { ok: false, why: "not_yours" }; if (p.state !== "open") return { ok: false, why: "step" }; if (answer.trim() === "") return { ok: false, why: "empty" }; p.answer = answer.trim(); p.state = "sent"; return { ok: true, id }; }
+  // ---- a new or changed problem: nobody gets its tickets before one good practice answer on a sample the lead wrote ----
+  private readonly briefs = new Map<string, string>();
+  private freshDesk(issue: string): SuDeskId | undefined { const i = this.book?.get(issue); return i && this.fresh.has(issue) ? SU_DESKS.find((d) => d.topics.includes(i.topic))?.id : undefined; }
+  /** New or changed problems of this person's team that they have not practised, and whether a sample waits. */
+  freshFor(who: string): { issue: string; sample: boolean }[] {
+    const h = this.helper(who); return !h ? [] : [...this.fresh].filter((i) => this.freshDesk(i) === h.desk && !h.refreshed?.includes(i) && (h.skills === undefined || h.skills.includes(this.needs(this.book!.get(i)!.topic, this.book!.get(i)!.service ?? "", i).skill))).map((issue) => ({ issue, sample: this.briefs.has(issue) }));
+  }
+  /** The team's lead writes the sample; whoever explains a problem to the team knows it. */
+  writeSample(lead: string, issue: string, text: string): SuRes { const l = this.helper(lead); if (!l?.lead || this.freshDesk(issue) !== l.desk) return { ok: false, why: "desk" }; if (text.trim() === "") return { ok: false, why: "empty" }; this.briefs.set(issue, text.trim()); if (!l.refreshed?.includes(issue)) l.refreshed = [...(l.refreshed ?? []), issue]; return { ok: true }; }
+  sampleFresh(who: string, issue: string): SuRes {
+    if (!this.freshFor(who).some((x) => x.issue === issue)) return { ok: false, why: "has" }; const text = this.briefs.get(issue); if (!text) return { ok: false, why: "none" };
+    const now = this.practice.find((p) => p.who === who && p.issue === issue && (p.state === "open" || p.state === "sent")); if (now) return { ok: true, id: now.id };
+    const id = `p${this.practice.length + 1}`; this.practice.push({ id, who, skill: "", case: "", text, answer: "", state: "open", issue }); return { ok: true, id };
+  }
   goodSamples(who: string, skill: string): number { return this.practice.filter((p) => p.who === who && p.skill === skill && p.state === "good").length; }
   /** A lead of the helper's desk reads it, never their own; enough good ones and the skill is theirs. */
   judge(lead: string, id: string, good: boolean): SuRes & { won?: boolean } {
     const p = this.practice.find((x) => x.id === id), l = this.helper(lead), h = p && this.helper(p.who); if (!p || !h || !l?.lead || l.id === h.id || l.desk !== h.desk) return { ok: false, why: "desk" }; if (p.state !== "sent") return { ok: false, why: "step" };
-    p.state = good ? "good" : "again"; const won = good && this.goodSamples(h.id, p.skill) >= SR.routing.practice.good; if (won && !h.skills!.includes(p.skill)) h.skills = [...h.skills!, p.skill]; return { ok: true, id, won };
+    p.state = good ? "good" : "again"; if (p.issue) { if (good) h.refreshed = [...(h.refreshed ?? []), p.issue]; return { ok: true, id, won: good }; } const won = good && this.goodSamples(h.id, p.skill) >= SR.routing.practice.good; if (won && !h.skills!.includes(p.skill)) h.skills = [...h.skills!, p.skill]; return { ok: true, id, won };
   }
 
   /** Covers a message that hurts: it stays in the ticket and the lead sees that it happened. */

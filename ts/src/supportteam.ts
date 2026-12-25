@@ -13,8 +13,8 @@ import type { SudLook, SudState } from "./supportdesk.js";
 import { noticeHtml } from "./errorbox.js";
 import type { Notice } from "./errorbox.js";
 
-export interface StcState { practice: boolean; issue: string; answer: string; shown: string[]; tryIssue: string; tryTo: string; tried: boolean; run: ScTrialRun | null }
-export const newStcState = (): StcState => ({ practice: false, issue: "", answer: "", shown: [], tryIssue: "", tryTo: "", tried: false, run: null });
+export interface StcState { practice: boolean; issue: string; answer: string; shown: string[]; tryIssue: string; tryTo: string; tried: boolean; /** The lead's samples for new or changed problems, while typing. */ briefs: Record<string, string>; run: ScTrialRun | null }
+export const newStcState = (): StcState => ({ practice: false, issue: "", answer: "", shown: [], tryIssue: "", tryTo: "", tried: false, briefs: {}, run: null });
 const STC = SUPPORT_RULES.routing;
 const stcBtn = (L: SudLook, act: string, key: string, cls = "ghost"): string => `<button type="button" class="btn${cls ? ` ${cls}` : ""}" data-act="${L.esc(act)}">${L.esc(L.t(key))}</button>`;
 const stcSel = (L: SudLook, id: string, box: string, label: string, now: string, rows: { value: string; label: string }[]): string => `<label class="field" for="${id}"><span>${L.esc(L.t(label))}</span><select id="${id}" data-in="${box}">${[{ value: "", label: L.t("sud_pick") }, ...sortedOptions(rows, L.lang).rest].map((r) => `<option value="${L.esc(r.value)}"${r.value === now ? " selected" : ""}>${L.esc(r.label)}</option>`).join("")}</select></label>`;
@@ -38,12 +38,16 @@ export function restHtml(H: LiveSupport, L: SudLook, st: SudState): string {
   return H.mayRest(st.me, st.now) ? `<div class="sud-block stc-rest" role="status"><p>${L.esc(L.t("sud_rest_why"))}</p>${stcBtn(L, "stc:rest", "sud_rest")}</div>` : "";
 }
 /** Only someone whose skills are earned one by one has something to practise. */
-export const mayPractise = (H: LiveSupport, st: SudState): boolean => stcMe(H, st)?.skills !== undefined;
+export const mayPractise = (H: LiveSupport, st: SudState): boolean => stcMe(H, st)?.skills !== undefined || H.freshFor(st.me).length > 0;
+/** One sample and the box for the answer. */
+const stcSample = (L: SudLook, C: StcState, p: { id: string; text: string }): string => `<p class="sud-noted" dir="auto">${L.esc(p.text)}</p><label class="field" for="stcAnswer"><span>${L.esc(L.t("sud_pr_answer"))}</span><textarea id="stcAnswer" rows="3" data-in="stc:answer" data-draft="support:practice" placeholder="${L.esc(L.t("sud_hint_answer"))}">${L.esc(C.answer)}</textarea></label>${stcBtn(L, `stc:send:${p.id}`, "sud_pr_send", "")}`;
 export function practiceHtml(H: LiveSupport, L: SudLook, st: SudState): string {
-  const { t, esc } = L, C = st.care, h = stcMe(H, st)!, desk = SUPPORT_RULES.desks.find((d) => d.id === h.desk)!, skill = stcSkill(C.issue), mine = H.practice.filter((p) => p.who === st.me && p.skill === skill), open = mine.find((p) => p.state === "open"), wait = mine.filter((p) => p.state === "sent").length;
+  const { t, esc } = L, C = st.care, h = stcMe(H, st)!, news = H.freshFor(st.me), now = H.practice.find((p) => p.who === st.me && p.state === "open");
+  const fresh = news.length ? `<section class="sud-block"><h2>${esc(t("sud_fr"))}</h2><p>${esc(t("sud_fr_rule"))}</p>${news.map((n) => { const p = H.practice.find((x) => x.who === st.me && x.issue === n.issue && (x.state === "open" || x.state === "sent")); return `<div class="sud-other"><p><strong>${esc(t(`sup_is_${n.issue}`))}</strong></p>${p === now && p ? stcSample(L, C, p) : p ? `<p>${esc(t("sud_pr_sent"))}</p>` : n.sample ? (now ? "" : stcBtn(L, `stc:fresh:${n.issue}`, "sud_pr_start", "")) : `<p>${esc(t("sud_pr_none"))}</p>`}</div>`; }).join("")}</section>` : "";
+  if (h.skills === undefined) return fresh; const desk = SUPPORT_RULES.desks.find((d) => d.id === h.desk)!, skill = stcSkill(C.issue), mine = H.practice.filter((p) => p.who === st.me && p.skill === skill), open = mine.find((p) => p.state === "open"), wait = mine.filter((p) => p.state === "sent").length;
   const issues = STC.issues.filter((i) => (desk.topics as readonly string[]).includes(i.topic)).map((i) => ({ value: i.id as string, label: t(`sup_is_${i.id}`) })), good = H.goodSamples(st.me, skill), has = !!skill && h.skills!.includes(skill);
-  const body = !skill ? "" : has ? noticeHtml(t, { level: "success", text: t("sud_pr_won") }) : `<p><strong>${esc(t("sud_pr_count", { n: good, max: STC.practice.good }))}</strong></p>${wait ? `<p>${esc(t("sud_pr_sent"))}</p>` : ""}${open ? `<p class="sud-noted" dir="auto">${esc(open.text)}</p><label class="field" for="stcAnswer"><span>${esc(t("sud_pr_answer"))}</span><textarea id="stcAnswer" rows="3" data-in="stc:answer" data-draft="support:practice" placeholder="${esc(t("sud_hint_answer"))}">${esc(C.answer)}</textarea></label>${stcBtn(L, `stc:send:${open.id}`, "sud_pr_send", "")}` : stcBtn(L, "stc:sample", "sud_pr_start", "")}`;
-  return `<section class="sud-block"><h2>${esc(t("sud_pr"))}</h2><p>${esc(t("sud_pr_rule", { n: STC.practice.good }))}</p>${stcSel(L, "stcIssue", "stc:issue", "sud_pr_skill", C.issue, issues)}${body}</section>`;
+  const body = !skill ? "" : has ? noticeHtml(t, { level: "success", text: t("sud_pr_won") }) : `<p><strong>${esc(t("sud_pr_count", { n: good, max: STC.practice.good }))}</strong></p>${wait ? `<p>${esc(t("sud_pr_sent"))}</p>` : ""}${open ? stcSample(L, C, open) : now ? "" : stcBtn(L, "stc:sample", "sud_pr_start", "")}`;
+  return `${fresh}<section class="sud-block"><h2>${esc(t("sud_pr"))}</h2><p>${esc(t("sud_pr_rule", { n: STC.practice.good }))}</p>${stcSel(L, "stcIssue", "stc:issue", "sud_pr_skill", C.issue, issues)}${body}</section>`;
 }
 /** The lead's part: practice to read, messages that were covered, a change tried first, LynkAssist's practice. */
 export function teamCareHtml(H: LiveSupport, L: SudLook, st: SudState): string {
@@ -53,6 +57,7 @@ export function teamCareHtml(H: LiveSupport, L: SudLook, st: SudState): string {
   const name = (x: string): string => { try { return new Intl.DisplayNames([L.lang], { type: "language" }).of(x) ?? x; } catch { return x; } };
   return `${rough.length ? `<section class="sud-block"><h3>${esc(t("sud_rough"))}</h3><ul class="sud-log sul-rows">${rough.map((c) => `<li><span>${esc(c.helper ? L.name(c.helper) : "")}</span><span data-names="off">${esc(c.ref)}</span></li>`).join("")}</ul></section>` : ""}
     ${read.length ? `<section class="sud-block"><h3>${esc(t("sud_pr_read"))}</h3>${read.map((p) => `<div class="sud-other"><p><strong>${esc(L.name(p.who))}</strong></p><p dir="auto">${esc(p.text)}</p><p class="sud-noted" dir="auto">${esc(p.answer)}</p><div class="sud-acts">${stcBtn(L, `stc:good:${p.id}`, "sud_good")}${stcBtn(L, `stc:again:${p.id}`, "sud_better")}</div></div>`).join("")}</section>` : ""}
+    ${H.freshFor(st.me).length ? `<section class="sud-block"><h3>${esc(t("sud_fr"))}</h3>${H.freshFor(st.me).map((n) => `<label class="field" for="stcBrief_${esc(n.issue)}"><span>${esc(t(`sup_is_${n.issue}`))}: ${esc(t("sud_fr_write"))}</span><textarea id="stcBrief_${esc(n.issue)}" rows="2" data-in="stc:brief:${esc(n.issue)}" data-draft="support:brief" placeholder="${esc(t("sud_x_printer"))}">${esc(C.briefs[n.issue] ?? "")}</textarea></label>${stcBtn(L, `stc:brief:${n.issue}`, "sud_fr_give", "")}`).join("")}</section>` : ""}
     <section class="sud-block"><h3>${esc(t("sud_tr"))}</h3>${stcSel(L, "stcTry", "stc:try", "sup_issue", C.tryIssue, all)}${stcSel(L, "stcTo", "stc:to", "sud_tr_to", C.tryTo, topics)}${stcBtn(L, "stc:trial", "sud_tr_go")}${res}</section>
     <section class="sud-block"><h3>${esc(t("sud_rh"))}</h3><p>${esc(t("sud_rh_rule"))}</p>${stcBtn(L, "stc:run", "sud_rh_go")}${C.run ? `<p><strong>${esc(t("sud_rh_res", { ok: C.run.right, n: C.run.n }))}</strong></p>${noticeHtml(t, C.run.ready ? { level: "success", text: t("sud_rh_good") } : { level: "warning", text: t("sud_rh_bad"), how: [...new Set(C.run.wrong.map((w) => name(w.lang)))].join(", ") })}` : ""}</section>`;
 }
@@ -69,6 +74,8 @@ export function supportTeamAct(H: LiveSupport, st: SudState, t: SudLook["t"], ac
   if (what === "cover") { const c = H.find(st.open); if (c) { const n = c.messages.map((m) => m.from).lastIndexOf("person"); H.cover(st.me, c.id, n, st.now); } }
   else if (what === "rest") H.rest(st.me, st.now); else if (what === "ready") H.ready(st.me);
   else if (what === "sample") { if (H.sample(st.me, stcSkill(C.issue), scBlank).why === "none") st.msg = { level: "info", text: t("sud_pr_none") }; }
+  else if (what === "fresh") H.sampleFresh(st.me, a);
+  else if (what === "brief") { if (H.writeSample(st.me, a, C.briefs[a] ?? "").why === "empty") st.msg = need("sud_empty", "sud_fr_write", `stcBrief_${a}`); else { delete C.briefs[a]; st.msg = ok("sud_ok_note"); } }
   else if (what === "send") { if (H.sendSample(st.me, a, C.answer).ok) { C.answer = ""; st.msg = ok("sud_pr_sent"); } else st.msg = need("sud_empty", "sud_pr_answer", "stcAnswer"); }
   else if (what === "good" || what === "again") { if (H.judge(st.me, a, what === "good").ok) st.msg = ok("sud_ok_note"); }
   else if (what === "trial") { C.tried = !!C.tryIssue && !!C.tryTo; if (!C.tried) st.msg = C.tryIssue ? need("sud_pick", "sud_tr_to", "stcTo") : need("sud_pick", "sup_issue", "stcTry"); }
@@ -79,6 +86,7 @@ export function supportTeamAct(H: LiveSupport, st: SudState, t: SudLook["t"], ac
 /** Typing and choosing; "chosen" draws again. */
 export function supportTeamInput(st: SudState, box: string, value: string): "typed" | "chosen" | "" {
   const [area, k] = box.split(":"), C = st.care; if (area !== "stc") return "";
+  if (k === "brief") { C.briefs[box.split(":")[2] ?? ""] = value; return "typed"; }
   if (k === "answer") { C.answer = value; return "typed"; }
   if (k === "issue") C.issue = value; else if (k === "try") { C.tryIssue = value; C.tried = false; } else if (k === "to") { C.tryTo = value; C.tried = false; } else return "";
   return "chosen";

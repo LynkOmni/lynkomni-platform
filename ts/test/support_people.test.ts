@@ -39,3 +39,9 @@ test("the person's own copy holds what was said and done, never a note", () => {
   const S = team(), id = ask(S); S.assign(T0); S.note("ana", id, "secret note", T0); S.say("ana", id, "Hello", T0 + 1); S.resolve("ana", id, T0 + 2);
   const d = scHistory(S.find(id)!, { t: (k) => k, when: String, name: (x) => x, lang: "en", dir: "ltr", me: "ama" }), all = JSON.stringify(d); assert.equal(all.includes("secret note"), false); assert.ok(all.includes("Hello")); assert.ok(all.includes("sud_h_solved"));
 });
+test("a changed problem: its tickets wait until someone gave one good answer to the lead's sample", () => {
+  const S = team(); assert.deepEqual(S.freshFor("ana"), []); assert.equal(S.release({ change: [{ id: "printer" }] }).ok, true); assert.deepEqual(S.freshFor("ana"), [{ issue: "printer", sample: false }]);
+  const id = ask(S, "technical", "ama", T0, "printer"); assert.equal(S.assign(T0).length, 0); assert.equal(S.sampleFresh("ana", "printer").why, "none"); assert.equal(S.writeSample("ana", "printer", "x").why, "desk"); assert.equal(S.writeSample("lea", "printer", " ").why, "empty");
+  S.helpers[1]!.online = false; assert.equal(S.writeSample("lea", "printer", "The printer stopped after the update").ok, true); const p = S.sampleFresh("ana", "printer").id!; S.sendSample("ana", p, "Turn it off"); S.judge("lea", p, false); assert.equal(S.assign(T0).length, 0);
+  const q = S.sampleFresh("ana", "printer").id!; assert.notEqual(q, p); S.sendSample("ana", q, "Update the driver, then print a test page"); assert.equal(S.judge("lea", q, true).won, true); assert.deepEqual(S.freshFor("ana"), []); assert.equal(S.assign(T0)[0]!.case, id);
+});
