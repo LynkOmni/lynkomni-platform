@@ -42,10 +42,10 @@ class LaterParts(unittest.TestCase):
             self.assertLess(len(first), len(html) // 4, f"{app}: the first part should stay small")
 
     def test_the_website_carries_the_documentation_as_its_later_part(self):
-        src = read("web", "emulators", WEBSITE, "app.ts"); self.assertEqual(re.findall(r'^import (?!type )[^;]*from "[^"]*/docs(?:live|view)\.js";', src, re.M), [])
+        src = read("web", "emulators", WEBSITE, "app.ts"); self.assertEqual(re.findall(r'^import (?!type )[^;]*from "[^"]*/(?:docs(?:live|view)|votedemo)\.js";', src, re.M), [])
         for page in (("lynkomni-website.html",), ("full", "lynkomni-website.html")):
             scripts = re.findall(r"<script\b[^>]*>(.*?)</script\b[^>]*>", read("web", "emulators", "dist", *page), re.S | re.I); first = next(s for s in scripts if s.startswith("const DATA")); later = next(s for s in scripts if "globalThis.__lynkLateRun = " in s)
-            for name in ("class DocsView", "const DEVDOCS"): self.assertNotIn(name, first); self.assertIn(name, later)
+            for name in ("class DocsView", "const DEVDOCS", "class DemoVote", "const VOTE = "): self.assertNotIn(name, first); self.assertIn(name, later)
 
     def test_a_page_with_its_own_later_part_keeps_it_out_of_the_first_screen(self):
         for app, (names, held) in OTHERS.items():
