@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "8aba6b113a0c4d8d8f192ce2f74c04efb9dcaf3ad7eb4a0722a343c99a305b53",
+ "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
  "texts": {
   "ma_again": "Újra felírom",
   "ma_answer": "Az Ön válasza",
@@ -119,6 +119,16 @@
   "rx_wrong_pack": "Ez egy másik csomag. Ne használja.",
   "rx_yes_door": "Beleegyezett a kiszállításba",
   "rx_your_question": "A kérdése",
-  "title": "Gyógyszertár"
+  "title": "Gyógyszertár",
+  "rx_from_supplier": "A beszállító visszahívja ezt a tételt.",
+  "rx_n_sent": "Elküldve: {n}",
+  "rx_s_ordered": "Elküldve",
+  "rx_s_promised": "Ígért nap: {day}",
+  "rx_s_refused": "Elutasítva",
+  "rx_s_short": "Túl kevés érkezett",
+  "rx_s_waits": "Internetre vár",
+  "rx_supplier": "Mintabeszállító",
+  "rx_unpack": "Szállítmány megszámolása",
+  "rx_unpack_how": "Számoljon meg minden tételt. A beszállító megtudja, mi hiányzik vagy törött."
  }
 }

@@ -53,6 +53,7 @@
    "orders",
    "transactions",
    "wallet",
+   "addresses",
    "billing",
    "memberships",
    "privacy",
@@ -83,7 +84,11 @@
    "shopping",
    "cards",
    "names",
-   "ideas"
+   "ideas",
+   "expenses",
+   "device",
+   "work",
+   "documents"
   ]
  },
  "recovery": [

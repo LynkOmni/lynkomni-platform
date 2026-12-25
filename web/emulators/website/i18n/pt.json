@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "2ba7a913fcecbbfa45c3728b7b7e9117ec0a3de731b50f586202e29e55680037",
+ "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
  "texts": {
   "seo_desc_www-about": "A LynkOmni ajuda-o a gerir o seu negócio, o seu dinheiro e a sua vida, tudo numa só aplicação, com ou sem ligação. Criada pelo CruxOmni Group.",
   "seo_desc_www-about-facts": "Cada número desta página vem dos nossos próprios registos. Pode citar esta página.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Limpar minhas configurações",
   "ws_ck_clear_keeps": "Sua entrada, o que você digitou sem enviar e os registros à espera de envio continuam.",
   "ws_ck_cleared": "Configurações limpas neste dispositivo: {n}.",
+  "ws_ck_data_meter": "Os seus dados móveis deste mês e o seu limite",
   "ws_ck_device_key": "Uma chave que protege as suas respostas em espera, para que mais ninguém as leia",
   "ws_ck_device_only": "Só neste dispositivo",
   "ws_ck_draft": "Guarda o que você digitou e ainda não enviou",

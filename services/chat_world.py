@@ -30,6 +30,15 @@ def _own(i):
     return i.split("-", 1)[1]
 
 
+def _key(x):
+    """A reference the contract takes as it is, or a short fingerprint of one that is written another way."""
+    return x if re.fullmatch(r"[A-Za-z0-9_-]{1,64}", x) else hashlib.sha256(x.encode()).hexdigest()[:32]
+
+
+def _terms_sha(t):
+    return hashlib.sha256(json.dumps(t, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
 class ChatWorld:
     def __init__(s, platform):
         s.p, s.db = platform, platform.c.store.db
@@ -80,11 +89,14 @@ class ChatWorld:
         if most is not None and s._one("select count(*) from cw_link where business=? and is_on=1", business)[0] >= most: return {"ok": False, "why": "plan"}
         link = f"ln-{s._one('select count(*) from cw_link where business=?', business)[0] + 1}"
         with s.db: s.db.execute("insert into cw_link(business, link, place, name) values(?,?,?,?)", (business, link, place, name.strip()))
+        s.p.cloud.fact(business, "ChatLinkAdded", {"link": link, "place": place})
         return {"ok": True, "id": link}
 
     def switch_link(s, business, link, on):
         """A code that was switched off still opens the business's chat; it only stops counting towards the plan."""
-        with s.db: return {"ok": s.db.execute("update cw_link set is_on=? where business=? and link=?", (int(on), business, link)).rowcount == 1}
+        with s.db: done = s.db.execute("update cw_link set is_on=? where business=? and link=? and is_on<>?", (int(on), business, link, int(on))).rowcount == 1
+        if done: s.p.cloud.fact(business, "ChatLinkSwitched", {"link": link, "on": bool(on)})
+        return {"ok": done or bool(s._one("select 1 from cw_link where business=? and link=?", business, link))}
 
     def scan(s, business, link, device, lang, at):
         """device is the phone's own random number, never a serial number. The same phone on the same link goes on with the same chat."""
@@ -98,10 +110,10 @@ class ChatWorld:
         return {"ok": True, "guest": guest}
 
     def guest_write(s, guest, ref, text, at):
-        g = s._one("select business, conv from cw_guest where guest=?", guest)
+        g = s._one("select business, conv, link, lang from cw_guest where guest=?", guest)
         if not g: return {"ok": False, "why": "guest"}
         if not text.strip(): return {"ok": False, "why": "empty"}
-        business, conv = g; key = f"{guest}|{ref}"
+        business, conv, link, lang = g; key = f"{guest}|{ref}"
         if s._one("select 1 from cw_msg where business=? and ref=?", business, key): return {"ok": True, "conv": conv, "again": True}
         if s._one("select count(*) from cw_write where guest=? and at>?", guest, at - 1)[0] >= W.REACH["guest_writes_per_minute"]: return {"ok": False, "why": "slow_down"}
         new = conv is None; conv = conv or uuid7()
@@ -110,6 +122,7 @@ class ChatWorld:
             s.db.execute("insert into cw_write values(?,?)", (guest, at))
             s.db.execute("update cw_guest set conv=?, last=? where guest=?", (conv, at, guest))
         s._keep(business, conv, key, guest, True, text, at)
+        if new: s.p.cloud.fact(business, "GuestChatOpened", {"conversation_id": conv, "link": link, "language": lang})
         return {"ok": True, "conv": conv, **({"use": s.conversation(business, at)} if new else {})}
 
     def leave_contact(s, guest, ref):
@@ -141,6 +154,7 @@ class ChatWorld:
             if not s._one("select 1 from cw_held where business=? and ref=?", business, ref):
                 words = s.p.vault.put(conv, "chat_words", text)
                 with s.db: s.db.execute("insert into cw_held values(?,?,?,?,?,?)", (business, ref, conv, person, words, why))
+                s.p.cloud.fact(business, "OfflineAnswerHeld", {"conversation_id": conv, "answer": _key(ref), "reason": why})
             return {"ok": False, "why": why, "held": True}
         s._keep(business, conv, ref, person, False, text, at)
         with s.db:
@@ -155,6 +169,7 @@ class ChatWorld:
         text = s.p.vault.get(h[1])
         with s.db:
             s.db.execute("delete from cw_held where business=? and ref=?", (business, ref)); s.db.execute("delete from pii_vault where ref=?", (h[1],))
+        s.p.cloud.fact(business, "HeldAnswerSettled", {"conversation_id": h[0], "answer": _key(ref), "how": "sent" if send else "dropped"})
         return s.answer(business, h[0], ref, person, text, at, anyway=True) if send else {"ok": True}
 
     def read(s, business, conv):
@@ -214,6 +229,7 @@ class ChatWorld:
         m = s._month(at); u = s._use(business, m); used = u["used"] + 1; tell = W.use_tell(used, u["limit"], u["told"])
         told = u["told"] + {"near": [f"near:{u['limit']}"], "reached": [f"near:{u['limit']}", f"reached:{u['limit']}"], None: []}[tell]
         with s.db: s.db.execute("update cw_use set used=?, told=? where business=? and month=?", (used, json.dumps(sorted(set(told))), business, m))
+        if tell: s.p.cloud.fact(business, "ChatUseReached", {"month": m, "at": "80" if tell == "near" else "limit"})
         return {"taken": True, "tell": tell, "over_by": max(0, used - u["limit"])}
 
     def add_thousand(s, business, role, yes, at):
@@ -223,6 +239,7 @@ class ChatWorld:
         if role not in OWNER_ROLES or yes is not True: return {"ok": False, "why": "yes"}
         m = s._month(at); s._use(business, m)
         with s.db: s.db.execute("update cw_use set extra=extra+1, charged=charged+? where business=? and month=?", (cents, business, m))
+        s.p.cloud.fact(business, "ChatUseAdded", {"month": m, "cents": cents})
         return {"ok": True, "cents": cents}
 
     # ---- what we agreed ----------------------------------------------------------------------------------------------------------------
@@ -232,13 +249,19 @@ class ChatWorld:
         if why: return {"ok": False, "why": why}
         aid = "ag-" + secrets.token_hex(8)
         with s.db: s.db.execute("insert into cw_agree values(?,?,?,?,?,?)", (aid, a["state"], json.dumps(a), json.dumps([s.p.vault.put(aid, "chat_terms", json.dumps({**terms, "at": at}))]), business, conv))
+        s._offered(business, "AgreementProposed", aid, 1, terms)
         return {"ok": True, "id": aid}
 
+    def _offered(s, business, kind, aid, version, terms):
+        """A proposal inside a business's own conversation goes into its record: the fingerprint of the words, the price and its currency."""
+        if business: s.p.cloud.fact(business, kind, {"agreement": _own(aid), "version": version, "terms_sha256": _terms_sha(terms), "amount": terms["price"], "currency": terms["currency"]})
+
     def _agree(s, aid, act):
-        r = s._one("select a from cw_agree where id=?", aid)
+        r = s._one("select a, state, business from cw_agree where id=?", aid)
         if not r: return {"ok": False, "why": "missing"}
         a = json.loads(r[0]); why = act(a)
         with s.db: s.db.execute("update cw_agree set state=?, a=? where id=?", (a["state"], json.dumps(a), aid))
+        if r[2] and a["state"] != r[1]: s.p.cloud.fact(r[2], "AgreementSettled", {"agreement": _own(aid), "version": len(a["by"]), "how": a["state"]})
         return {"ok": not why, **({"why": why} if why else {}), "state": a["state"]} if why != "missing" else {"ok": False, "why": why}
 
     def counter(s, aid, by, terms, at):
@@ -246,6 +269,7 @@ class ChatWorld:
         if r["ok"]:
             refs = json.loads(s._one("select words from cw_agree where id=?", aid)[0]) + [s.p.vault.put(aid, "chat_terms", json.dumps({**terms, "at": at}))]
             with s.db: s.db.execute("update cw_agree set words=? where id=?", (json.dumps(refs), aid))
+            s._offered(s._one("select business from cw_agree where id=?", aid)[0], "AgreementCountered", aid, len(refs), terms)
         return r
 
     def say_yes(s, aid, who, version, at):
@@ -259,7 +283,7 @@ class ChatWorld:
         if not (business and conv): return
         t = json.loads(s.p.vault.get(json.loads(refs)[-1])); t.pop("at")
         s.p.cloud.fact(business, "ChatAgreementMade", {"conversation_id": conv, "agreement": _own(aid), "amount": t["price"], "currency": t["currency"],
-                       "terms_sha256": hashlib.sha256(json.dumps(t, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()})
+                       "terms_sha256": _terms_sha(t)})
 
     def refuse(s, aid, who, at): return s._agree(aid, lambda a: W.refuse(a, who, at))
 
@@ -320,14 +344,18 @@ class ChatWorld:
     def report(s, business):
         r = s._one("select bad, sent, state from cw_sender where id=?", business)
         if not r: return
-        with s.db: s.db.execute("update cw_sender set bad=?, state=? where id=?", (r[0] + 1, "held" if r[2] == "ok" and W.hold_after_report(r[0] + 1, r[1]) else r[2], business))
+        held = r[2] == "ok" and W.hold_after_report(r[0] + 1, r[1])
+        with s.db: s.db.execute("update cw_sender set bad=?, state=? where id=?", (r[0] + 1, "held" if held else r[2], business))
+        if held: s.p.cloud.fact(business, "SenderHeld", {"sender": _key(business), "reason": "reports"})
 
     def decide(s, business, staff, limit):
         """Only a person at LynkOmni decides what follows a hold, for every linked account together."""
         r = s._one("select state from cw_sender where id=?", business)
         if not r or r[0] != "held": return {"ok": False, "why": "state"}
-        with s.db:
-            for x in s.linked(business): s.db.execute("update cw_sender set state=?, decided_by=?, bad=case when ? then bad else 0 end where id=? and state='held'", ("limited" if limit else "ok", staff, int(limit), x))
+        to = "limited" if limit else "ok"
+        for x in s.linked(business):
+            with s.db: done = s.db.execute("update cw_sender set state=?, decided_by=?, bad=case when ? then bad else 0 end where id=? and state='held'", (to, staff, int(limit), x)).rowcount
+            if done: s.p.cloud.fact(x, "SenderDecided", {"sender": _key(x), "decision": to})
         return {"ok": True}
 
     def sender_cases(s, at):
@@ -350,6 +378,7 @@ class ChatWorld:
         if not r or r[0] != "open": return {"ok": False, "why": "state"}
         if r[1] == staff: return {"ok": False, "why": "same_person"}
         with s.db: s.db.execute("update cw_sender set appeal=?, state=case when ? then 'ok' else state end, bad=case when ? then 0 else bad end where id=?", ("lifted" if lift else "kept", int(lift), int(lift), business))
+        s.p.cloud.fact(business, "SenderAppealHeard", {"sender": _key(business), "decision": "ok" if lift else "limited"})
         return {"ok": True}
 
     def offer(s, business, offer, at):
@@ -371,6 +400,8 @@ class ChatWorld:
             # someone left out quietly is counted once like the others (or a second try would give it away), and their week stays free
             with s.db: s.db.execute("insert into cw_got values(?,?,?,?)", (person, offer, business, when if reaches else 0))
             (send if reaches else quiet).append({"person": person, "at": when})
+        # the count takes in those left out quietly, so the record never says that somebody stopped the business
+        if send or quiet: s.p.cloud.fact(business, "ChatOfferSent", {"offer": _key(offer), "sent": len(send) + len(quiet)})
         return {"send": send, "why": why, "counted": len(send) + len(quiet)}
 
     # ---- the jobs inside a chat --------------------------------------------------------------------------------------------------------

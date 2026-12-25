@@ -1,0 +1,516 @@
+"""LynkRian Crux (owner, 25 December 2026; catalog/rian.v1.json): hard questions about a person's own documents, answered slowly and
+carefully by an open model on the business's or organisation's own computer, or on LynkOmni's server against a question the subscriber has paid for.
+
+The model only points and proposes: which figures and words in the documents matter, and which sum answers the question. This module checks
+that every figure and quote really stands in the passage it names, works every sum out exactly (whole numbers and fractions, never a
+float), and wants several separate tries to agree. What fails is dropped; what does not agree is said to be unsure. A passage that tries to
+give orders is left out and reported. A job is plain data, saved after every step, so it goes on after a stop.
+
+The Python reference; ts/src/rian.ts must agree on every case of contract/vectors/rian.v1.json (python3 tools/rian_vectors.py)."""
+import hashlib, json, os, re, time, unicodedata
+from fractions import Fraction
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(_ROOT, "catalog", "rian.v1.json"), encoding="utf-8") as _f:
+    RIAN = json.load(_f)
+D = RIAN["crux"]
+_NUM = re.compile(r"[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?")
+_SPACES = re.compile(r"\s+")
+
+
+# ---- where it may run ----
+def may_run(member, place, testing=False, pack=None):
+    """(True, None), or (False, why). On LynkOmni's server Crux needs a paid question left; a free test machine never serves people."""
+    p = RIAN["places"].get(place)
+    if p is None or member not in RIAN["members"]:
+        return False, "unknown"
+    if not p["users"]:
+        return (True, None) if testing else (False, "tests_only")
+    if place not in RIAN["members"][member]["runs_on"]:
+        return False, "too_weak"
+    if member == "crux" and p["paid_by"] == "lynkomni" and left(pack) < 1:
+        return False, "pack_needed"
+    return True, None
+
+
+# ---- who pays ----
+def new_pack(pack_id):
+    """A subscriber's month: how many questions it holds, used and running. Refused for a pack that would lose money."""
+    p = next((p for p in RIAN["selling"]["packs"] if p["id"] == pack_id), None)
+    if p is None or not earns(p)["ok"]:
+        raise ValueError("this pack is not sold")
+    return {"id": p["id"], "questions": p["questions"], "used": 0, "running": 0}
+
+
+def left(pack):
+    return 0 if pack is None else pack["questions"] - pack["used"] - pack["running"]
+
+
+def preview(question, docs, place, pack=None):
+    """See before you use: what Crux would do, before anything starts or counts. uses is how many paid questions it takes, left_after what
+    stays; flex says the everyday chat can be asked instead, which never counts."""
+    trial = None if pack is None else dict(pack)
+    job = start(question, docs, place, pack=trial)
+    ok = job["ok"]
+    paid = place == "lynkomni_server"
+    return {"ok": ok, "why": None if ok else job["why"], "uses": 1 if ok and paid else 0, "left_after": left(trial) if paid else None,
+            "documents": len(docs), "passages": len(job["passages"]) if ok else 0, "left_out": job["left_out"] if ok else [], "flex": True}
+
+
+def settle_pack(pack, job):
+    """After a question on LynkOmni's server: it counts when something was answered, is certainly not in the documents, or
+    the person stopped it."""
+    if pack["running"] < 1 or job["state"] not in ("done", "stopped") or job.get("settled"):
+        raise ValueError("nothing to settle")
+    job["settled"] = True
+    pack["running"] -= 1
+    counts = job["state"] == "stopped" or any(a["outcome"] in ("answered", "not_in_documents") for a in job["asks"] or [])
+    pack["used"] += 1 if counts else 0
+    return counts
+
+
+def earns(pack):
+    """What a fully used pack leaves, in hundredths of a cent (rounded against LynkOmni): {"price", "server", "payment", "profit", "margin_bp", "ok"}."""
+    s, c = RIAN["selling"], RIAN["selling"]["costs"]
+    price = pack["cents"] * 100
+    server = -(-pack["questions"] * (100 + c["given_back_per_100"]) * s["server_seconds_max"] * c["server_cents_per_hour"] * 100 // (100 * 3600))
+    payment = -(-price * c["payment_bp"] // 10000) + c["payment_fixed_cents"] * 100
+    profit = price - server - payment
+    bp = profit * 10000 // price
+    return {"price": price, "server": server, "payment": payment, "profit": profit, "margin_bp": bp, "ok": bp >= s["margin_min_bp"]}
+
+
+# ---- text and numbers ----
+def digits(text):
+    """Digits of every script as 0 to 9."""
+    return "".join(str(unicodedata.digit(c)) if ord(c) > 127 and unicodedata.category(c) == "Nd" else c for c in text)
+
+
+def passages(docs):
+    """[{"n", "doc", "text"}] numbered from 1: whole lines joined up to passage_chars; a longer line is cut at a space."""
+    out = []
+    for doc in docs:
+        held = ""
+        for line in doc["text"].replace("\r", "").split("\n"):
+            line = _SPACES.sub(" ", line).strip()
+            while line:
+                room = D["passage_chars"] - (len(held) + 1 if held else 0)
+                if len(line) <= room:
+                    held, line = (held + "\n" + line if held else line), ""
+                elif held:
+                    out.append((doc["name"], held)); held = ""
+                else:
+                    cut = line.rfind(" ", 1, room)
+                    cut = cut if cut > 0 else room
+                    out.append((doc["name"], line[:cut])); line = line[cut:].strip()
+        if held:
+            out.append((doc["name"], held))
+    return [{"n": i + 1, "doc": d, "text": t} for i, (d, t) in enumerate(out)]
+
+
+def orders_in(text):
+    t = _SPACES.sub(" ", text.lower())
+    return any(s in t for s in D["hidden_order_signs"])
+
+
+def number(text, decimal="."):
+    """A written number as an exact fraction, or None when it is not one clear number. decimal: the document's own decimal sign."""
+    t = digits(text).strip()
+    neg = t[:1] in "-−"
+    t = t[1:].strip() if neg else t
+    if not re.fullmatch(_NUM, t):
+        return None
+    group = "." if decimal == "," else ","
+    whole, sep, part = t.partition(decimal)
+    if sep and not re.fullmatch(r"[0-9]+", part):
+        return None
+    marks = set(re.sub(r"[0-9]", "", whole))
+    if marks:
+        if len(marks) > 1 or not marks <= {group, "'", "’", "\u00a0", "\u202f", " "}:
+            return None
+        bits = whole.split(marks.pop())
+        if not (1 <= len(bits[0]) <= 3 and len(bits[-1]) == 3 and all(len(b) in (2, 3) for b in bits[1:-1])):
+            return None
+        whole = "".join(bits)
+    v = Fraction(int(whole + part), 10 ** len(part))
+    return -v if neg else v
+
+
+def numbers_in(text, decimal="."):
+    """Every clear number standing in a text, as fractions. A run that reads as several numbers beside each other is split at its spaces."""
+    out = []
+    for m in _NUM.finditer(digits(text)):
+        v = number(m.group(), decimal)
+        for bit in ([m.group()] if v is not None else re.split(r"[ \u00a0\u202f]+", m.group())):
+            w = number(bit.strip(".,'’"), decimal)
+            if w is not None:
+                out.append(w)
+    return out
+
+
+# ---- the exact sum ----
+def work_out(sum_text, known, allowed=()):
+    """The exact value of a sum with + - * / ( ), up( ) and down( ) to a whole number, names from known, and only numbers that are register constants or in allowed. None when it is
+    not such a sum, divides by nothing or names something unknown."""
+    if not isinstance(sum_text, str) or len(sum_text) > D["sum_chars"]:
+        return None
+    parts = re.findall(r"\s*([A-Z][0-9]+|up|down|[0-9]+(?:\.[0-9]+)?|[-+*/()])", sum_text)
+    if "".join(parts) != re.sub(r"\s+", "", sum_text) or not parts:
+        return None
+    ok = {Fraction(c) for c in D["constants"]} | set(allowed)
+    at = [0]
+
+    def peek():
+        return parts[at[0]] if at[0] < len(parts) else None
+
+    def take():
+        at[0] += 1
+        return parts[at[0] - 1]
+
+    def atom():
+        t = peek()
+        if t is None:
+            raise ValueError
+        take()
+        if t == "-":
+            return -atom()
+        if t == "(":
+            v = plus()
+            if peek() != ")":
+                raise ValueError
+            take()
+            return v
+        if t in ("up", "down"):
+            if peek() != "(":
+                raise ValueError
+            v = atom()
+            return Fraction(-((-v.numerator) // v.denominator) if t == "up" else v.numerator // v.denominator)
+        if t in known:
+            return known[t]
+        if t[0].isdigit() and Fraction(t) in ok:
+            return Fraction(t)
+        raise ValueError
+
+    def times():
+        v = atom()
+        while peek() in ("*", "/"):
+            op, w = take(), atom()
+            v = v * w if op == "*" else v / w
+        return v
+
+    def plus():
+        v = times()
+        while peek() in ("+", "-"):
+            op, w = take(), times()
+            v = v + w if op == "+" else v - w
+        return v
+    try:
+        v = plus()
+    except (ValueError, ZeroDivisionError):
+        return None
+    return v if at[0] == len(parts) else None
+
+
+def shown(value, places=None):
+    """A value for the screen, rounded once, half away from zero: ("1234.50", False), the second part true when it was rounded."""
+    p = D["places_shown"] if places is None else places
+    n, d = abs(value.numerator) * 10 ** p, value.denominator
+    q = (2 * n + d) // (2 * d)
+    whole, part = divmod(q, 10 ** p)
+    text = str(whole) if value.denominator == 1 else f"{whole}.{part:0{p}d}" if p else str(whole)
+    return ("-" if value < 0 and q else "") + text, Fraction(q, 10 ** p) != abs(value)
+
+
+# ---- the job ----
+def start(question, docs, place, member="crux", decimal=".", testing=False, pack=None, kept=None):
+    """A new job as plain data (kept: what keep() gave for the same documents, so they are not read again), or {"ok": False, "why"}."""
+    ok, why = may_run(member, place, testing, pack)
+    if not ok:
+        return {"ok": False, "why": why}
+    if not question.strip():
+        return {"ok": False, "why": "question_needed"}
+    ps = passages(docs)
+    if not ps:
+        return {"ok": False, "why": "documents_needed"}
+    if len(ps) > D["passages_max"]:
+        return {"ok": False, "why": "too_long"}
+    if place == "lynkomni_server" and member == "crux":
+        pack["running"] += 1
+    left_out = [p["n"] for p in ps if orders_in(p["text"])]
+    job = {"ok": True, "state": "reading", "question": question.strip(), "decimal": decimal, "passages": ps, "left_out": left_out,
+            "place": place, "kept": bool(kept and kept["facts"] and kept["print"] == _print(ps, decimal)), "read_to": 0, "calls": 0, "ms": 0, "facts": [], "asks": None}
+    if job["kept"]:
+        job["facts"] = [dict(f) for f in kept["facts"]]
+    return job
+
+
+def _print(ps, decimal):
+    """The fingerprint of documents: one changed letter gives another."""
+    return hashlib.sha256("\x00".join([decimal] + [p["doc"] + "\n" + p["text"] for p in ps]).encode("utf-8")).hexdigest()
+
+
+def keep(job, kept=None):
+    """Read once: the checked figures of these documents, to hand to start() for the next question about them. Kept with the document,
+    encrypted like it and deleted with it."""
+    mark = _print(job["passages"], job["decimal"])
+    facts = list(kept["facts"]) if kept and kept["print"] == mark else []
+    facts += [f for f in job["facts"] if f not in facts]
+    return {"print": mark, "facts": facts[:D["facts_max"]]}
+
+
+def _json(text):
+    """The last whole JSON object in a model's reply (notes may stand before it), or {}."""
+    j = text.rfind("}")
+    i = text.rfind("{", 0, j + 1)
+    while i >= 0:
+        try:
+            v = json.loads(text[i:j + 1])
+            return v if isinstance(v, dict) else {}
+        except ValueError:
+            i = text.rfind("{", 0, i)
+    return {}
+
+
+def _open(job):
+    return [p for p in job["passages"] if p["n"] not in job["left_out"]]
+
+
+def _show(ps):
+    return "\n".join(f"[{p['n']}] {p['text']}" for p in ps)
+
+
+def _say(kind, n, job, **v):
+    v = {"question": job["question"], **{k: str(x) for k, x in v.items()}}
+    slow = kind in ("sum", "words") and n >= D["quick"]
+    return {"kind": kind, "try": n, "careful": slow, "system": RIAN["prompts"]["system"], "user": re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], RIAN["prompts"][kind]) + (RIAN["prompts"]["careful"] if slow else "")}
+
+
+def _near(job, a):
+    """All the passages, or in a long text the ones sharing most words with what is asked."""
+    ps = _open(job)
+    if len(ps) > D["chunk_passages"]:
+        want = set(re.findall(r"\w{4,}", (a["ask"] + " " + job["question"]).lower()))
+        ps = sorted(sorted(ps, key=lambda p: (-len(want & set(re.findall(r"\w{4,}", p["text"].lower()))), p["n"]))[:D["chunk_passages"]], key=lambda p: p["n"])
+    return ps
+
+
+def _named(ps, n, holds):
+    """The passage a reply names. A wrong number (a model often writes an article's or an invoice's own number) is put right only when exactly
+    one of the passages holds what was given; otherwise None."""
+    n = int(n) if isinstance(n, str) and re.fullmatch(r"[0-9]{1,6}", n) else n
+    p = next((p for p in ps if p["n"] == n), None)
+    if p is not None and holds(p):
+        return p
+    found = [p for p in ps if holds(p)]
+    return found[0] if len(found) == 1 else None
+
+
+def _plain_marks(t):
+    return t.translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"'})
+
+
+def ask_model(job):
+    """The next prompt as {"kind", "system", "user", "try"}, or None when the job is finished."""
+    if job["state"] in ("done", "stopped"):
+        return None
+    if job["asks"] is None:
+        return _say("plan", 0, job, asks_max=D["asks_max"])
+    if job["state"] == "reading":
+        return _say("read", 0, job, passages=_show(_open(job)[job["read_to"]:job["read_to"] + D["chunk_passages"]]))
+    a = next(a for a in job["asks"] if a["outcome"] is None)
+    if a["kind"] == "number":
+        facts = "\n".join(f"F{i + 1} = {f['value']} ({f['name']}, passage {f['passage']})" for i, f in enumerate(job["facts"])) or "(none)"
+        return _say("sum", len(a["tries"]), job, ask=a["ask"], facts=facts, passages=_show(_near(job, a)))
+    return _say("words", len(a["tries"]), job, ask=a["ask"], passages=_show(_near(job, a)))
+
+
+def take(job, reply, ms=0):
+    """Puts the model's reply to ask_model() into the job, after checking it (ms: how long the model worked). Changes the job and returns it."""
+    want = ask_model(job)
+    if want is None:
+        return job
+    job["calls"] += 1
+    job["ms"] += ms
+    r = _json(reply)
+    if want["kind"] == "plan":
+        asks = [x for x in r.get("asks", []) if isinstance(x, dict) and isinstance(x.get("ask"), str) and x["ask"].strip()] if isinstance(r.get("asks"), list) else []
+        asks = asks[:D["asks_max"]] or [{"ask": job["question"], "kind": "words"}]
+        job["asks"] = [{"ask": x["ask"].strip(), "kind": "number" if x.get("kind") == "number" else "words", "tries": [], "outcome": None} for x in asks]
+        if job["kept"] or not any(a["kind"] == "number" for a in job["asks"]) or not _open(job):
+            job["state"] = "working"
+    elif want["kind"] == "read":
+        chunk = _open(job)[job["read_to"]:job["read_to"] + D["chunk_passages"]]
+        for f in r.get("facts", []) if isinstance(r.get("facts"), list) else []:
+            if len(job["facts"]) >= D["facts_max"] or not isinstance(f, dict) or not isinstance(f.get("name"), str):
+                continue
+            v = _one_number(str(f.get("value", "")), job["decimal"])
+            p = _named(chunk, f.get("passage"), lambda p: v in numbers_in(p["text"], job["decimal"])) if v is not None else None
+            if p is None:
+                continue                                                     # not in the document: never kept
+            fact = {"name": _SPACES.sub(" ", f["name"]).strip()[:120], "value": _plain(v), "passage": p["n"]}
+            if fact not in job["facts"]:
+                job["facts"].append(fact)
+        job["read_to"] += D["chunk_passages"]
+        if job["read_to"] >= len(_open(job)):
+            job["state"] = "working"
+            if not job["facts"]:
+                job["facts"] = _own_reading(job)
+    else:
+        a = next(a for a in job["asks"] if a["outcome"] is None)
+        a["tries"].append(_try_sum(job, r) if a["kind"] == "number" else _try_words(job, r))
+        _settle(a)
+        if job["kept"] and a["kind"] == "number" and a["outcome"] in ("unsure", "not_in_documents"):
+            job.update(kept=False, state="reading", read_to=0)              # the kept figures were not enough: read again for this question
+            a.update(outcome=None, why=None, tries=[])
+    if job["calls"] >= D["calls_max"] or job["place"] == "lynkomni_server" and job["ms"] >= RIAN["selling"]["server_seconds_max"] * 1000:
+        job["asks"] = job["asks"] or [{"ask": job["question"], "kind": "words", "tries": [], "outcome": None}]
+        for a in job["asks"]:
+            if a["outcome"] is None:
+                a.update(outcome="unsure", why="budget")
+    if job["asks"] is not None and all(a["outcome"] for a in job["asks"]):
+        job["state"] = "done"
+    return job
+
+
+def _one_number(text, decimal):
+    """The number in "230,000 RWF" or "25 %"; None when a text holds none or several."""
+    v = number(text, decimal)
+    if v is None:
+        found = numbers_in(text, decimal)
+        v = found[0] if len(found) == 1 else None
+    return v
+
+
+def _own_reading(job):
+    """When the model read no figure at all: every number of the passages, named by the line it stands in."""
+    out = []
+    for p in _near(job, {"ask": ""}):
+        for line in p["text"].split("\n"):
+            for v in numbers_in(line, job["decimal"]):
+                f = {"name": line[:120], "value": _plain(v), "passage": p["n"]}
+                if f not in out and len(out) < D["facts_max"]:
+                    out.append(f)
+    return out
+
+
+def _plain(v):
+    """A fraction read from a document, written with a full stop as its decimal sign."""
+    k = 0
+    while v.denominator != 1 and (v * 10 ** k).denominator != 1:
+        k += 1
+    n = abs(int(v * 10 ** k))
+    t = str(n) if not k else f"{n // 10 ** k}.{n % 10 ** k:0{k}d}"
+    return "-" + t if v < 0 else t
+
+
+def _standing(job):
+    """The numbers a sum may write out: those of the question and of the passages shown with it."""
+    a = next(a for a in job["asks"] if a["outcome"] is None)
+    return numbers_in(job["question"], job["decimal"]) + [v for p in _near(job, a) for v in numbers_in(p["text"], job["decimal"])]
+
+
+def _try_sum(job, r):
+    known = {f"F{i + 1}": Fraction(f["value"]) for i, f in enumerate(job["facts"])}
+    s = r.get("sum") if isinstance(r.get("sum"), str) else ""
+    if not s.strip():
+        return {"key": "missing" if str(r.get("missing", "")).strip() else "bad"}
+    v = work_out(s, known, _standing(job))
+    return {"key": f"{v.numerator}/{v.denominator}", "sum": s.strip()} if v is not None else {"key": "bad"}
+
+
+def _try_words(job, r):
+    q = _SPACES.sub(" ", r["quote"]).strip(" .,;:…\"'“”‘’") if isinstance(r.get("quote"), str) else ""
+    if not q:
+        return {"key": "missing" if "quote" in r else "bad"}
+    p = _named(_near(job, next(a for a in job["asks"] if a["outcome"] is None)), r.get("passage"), lambda p: _plain_marks(q) in _plain_marks(_SPACES.sub(" ", p["text"])))
+    if p is None:
+        return {"key": "bad"}
+    whole = _SPACES.sub(" ", p["text"])
+    at = _plain_marks(whole).index(_plain_marks(q))
+    q = whole[at:at + len(q)]                                                # the document's own marks, not the model's
+    say = _SPACES.sub(" ", r["say"]).strip() if isinstance(r.get("say"), str) else ""
+    stands = set(numbers_in(p["text"], job["decimal"]))
+    if any(v not in stands for v in numbers_in(say, job["decimal"])):       # a figure the passage does not hold: the quote stays, the sentence goes
+        say = ""
+    return {"key": f"p{p['n']}", "quote": q, "say": say}
+
+
+def _score(a):
+    """Every result's weight, and the weight of all tries: a careful try counts double."""
+    count, every = {}, 0
+    for i, t in enumerate(a["tries"]):
+        w = 1 if i < D["quick"] else D["careful_counts"]
+        every += w
+        if t["key"] != "bad":
+            count[t["key"]] = count.get(t["key"], 0) + w
+    return count, every
+
+
+def _settle(a):
+    """Answered once one result outweighs all the others by lead and a careful try is behind it; unsure once that can no longer happen. Quick
+    tries alone never decide: on a real model they misread a question in the same way and then agree on the mistake."""
+    count, every = _score(a)
+    n = len(a["tries"])
+    best = max(count, key=lambda k: count[k]) if count else None
+    top = count[best] if best is not None else 0
+    slow = any(t["key"] == best for t in a["tries"][D["quick"]:])
+    left_weight = sum(1 if i < D["quick"] else D["careful_counts"] for i in range(n, D["quick"] + D["careful"]))
+    if slow and 2 * top - every >= D["lead"]:
+        if best == "missing":
+            a.update(outcome="not_in_documents", why="missing")
+        else:
+            a.update(outcome="answered", why=None)
+    elif not left_weight or 2 * top - every + left_weight < D["lead"] and left_weight * 2 - (every + left_weight) < D["lead"]:
+        a.update(outcome="unsure", why="tries_differ")
+
+
+def stop(job):
+    """The person's Stop: what is answered stays, the rest is said to be stopped."""
+    if job["state"] != "done":
+        for a in job["asks"] or []:
+            if a["outcome"] is None:
+                a.update(outcome="unsure", why="stopped")
+        job["state"] = "stopped"
+    return job
+
+
+def _written_out(job, s):
+    """The passages that hold a number the sum wrote out itself; plain constants such as 100 need none."""
+    out = set()
+    for t in re.findall(r"(?<![A-Z0-9.])[0-9]+(?:\.[0-9]+)?", s):
+        v = Fraction(t)
+        if v not in D["constants"]:
+            out |= {p["n"] for p in _open(job) if v in numbers_in(p["text"], job["decimal"])}
+    return out
+
+
+def answer(job):
+    """What the person sees: each thing asked with its result, its working and the passages it stands on. Never a figure that was not checked."""
+    out = []
+    for a in job["asks"] or []:
+        row = {"ask": a["ask"], "outcome": a["outcome"] or "unsure", "why": a.get("why"), "agreed": 0, "tries": len(a["tries"])}
+        if a["outcome"] == "answered":
+            keys = [t["key"] for t in a["tries"] if t["key"] != "bad"]
+            count = _score(a)[0]
+            best = max(count, key=lambda k: count[k])
+            t = next(t for t in a["tries"] if t["key"] == best and (a["kind"] == "number" or t["say"] or all(not u.get("say") for u in a["tries"] if u["key"] == best)))
+            row["agreed"] = keys.count(best)
+            if a["kind"] == "number":
+                text, rounded = shown(Fraction(best))
+                used = sorted({int(x) for x in re.findall(r"F([0-9]+)", t["sum"])})
+                row.update(value=text, rounded=rounded, sum=t["sum"], facts=[dict(job["facts"][i - 1], id=f"F{i}") for i in used], passages=sorted({job["facts"][i - 1]["passage"] for i in used} | _written_out(job, t["sum"])))
+            else:
+                row.update(quote=t["quote"], say=t["say"], passages=[int(best[1:])])
+        out.append(row)
+    return {"state": job["state"], "asks": out, "left_out": job["left_out"], "calls": job["calls"]}
+
+
+def run(job, model, save=None):
+    """Works a job to its end with model(prompt) -> text; save(job) is called after every step."""
+    while (p := ask_model(job)) is not None:
+        t = time.monotonic()
+        text = model(p)
+        take(job, text, int((time.monotonic() - t) * 1000))
+        if save:
+            save(job)
+    return job

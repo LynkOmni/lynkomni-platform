@@ -445,7 +445,7 @@
      "sections": [
       "12"
      ],
-     "part": "Partner Hub connectors for the new channels, social pages, listings, call partner, lenders and warehouses. The advertiser portal, advert review and advertiser invoices (67.14). The disputes desk and risk signals on the staff side (67.8)",
+     "part": "Partner Hub connectors for the new channels, social pages, listings, call partner, lenders and warehouses. The advertiser portal, ad review and advertiser invoices (67.14). The disputes desk and risk signals on the staff side (67.8)",
      "done": {}
     },
     {
@@ -616,7 +616,7 @@
      "sections": [
       "6"
      ],
-     "part": "Help and LynkAssist answers in 38 languages; safety reports for job and property adverts; the human-review request path",
+     "part": "Help and LynkAssist answers in 38 languages; safety reports for job and property ads; the human-review request path",
      "done": {}
     },
     {
@@ -679,7 +679,7 @@
      "sections": [
       "12"
      ],
-     "part": "Partner Hub entries; employer, recruiter, school and landlord verification; advert screening and takedowns; the bias-review files; public job-centre onboarding",
+     "part": "Partner Hub entries; employer, recruiter, school and landlord verification; ad screening and takedowns; the bias-review files; public job-centre onboarding",
      "done": {}
     },
     {
@@ -951,7 +951,7 @@
      },
      "progress": {
       "4": [
-       "v0.55.0: 21 new tracker kinds registered with their build sections (bill to pay, expense claim, message delivery, signature request, approval, document request, verification, plan change, vote, dispute, held payment, pre-order, return, card request, journey, advert review, deposit return, report card, app review, purchase order, stock transfer), named in 38 languages; kinds whose identifier is chosen in their own section wait for it",
+       "v0.55.0: 21 new tracker kinds registered with their build sections (bill to pay, expense claim, message delivery, signature request, approval, document request, verification, plan change, vote, dispute, held payment, pre-order, return, card request, journey, ad review, deposit return, report card, app review, purchase order, stock transfer), named in 38 languages; kinds whose identifier is chosen in their own section wait for it",
        "v0.83.0: the trackers planned for section 4 (bills to pay, expense claims, message delivery) and services that keep their own state feeding the tracker (from_service_events), which also fixes the invoice tracker"
       ]
      }
@@ -1009,7 +1009,7 @@
       "9B",
       "10"
      ],
-     "part": "Booking and journey; application, advert review and freelance milestone; top-up and bill payment; admission, fees, report cards, rental application, lease, deposit return; exchange and transfer",
+     "part": "Booking and journey; application, ad review and freelance milestone; top-up and bill payment; admission, fees, report cards, rental application, lease, deposit return; exchange and transfer",
      "done": {}
     },
     {
@@ -1640,7 +1640,7 @@
      "sections": [
       "12"
      ],
-     "part": "The advertiser portal, the advert review screen and advertiser invoices (with 67.17); the invalid-traffic desk; pacing, budget and earnings automations in the register; ad events in the next contract version; ad totals in the Control Center; agencies and verification partners through the Partner Hub; the ad streams in the revenue model as assumptions",
+     "part": "The advertiser portal, the ad review screen and advertiser invoices (with 67.17); the invalid-traffic desk; pacing, budget and earnings automations in the register; ad events in the next contract version; ad totals in the Control Center; agencies and verification partners through the Partner Hub; the ad streams in the revenue model as assumptions",
      "done": {}
     },
     {
@@ -3755,7 +3755,7 @@
      "sections": [
       "7"
      ],
-     "part": "MAP: The customer's live page and saved addresses; a business claims its place through LynkCheck (61); the promise with a remedy (55).",
+     "part": "MAP: The customer's live page and saved addresses; a business claims its place through LynkCheck (61); the promise with a remedy (55). One map everywhere: every section 7 map of catalog/map-places.v1.json is the full LynkMap with the settings that fit the service.",
      "done": {},
      "progress": {}
     },
@@ -3763,7 +3763,7 @@
      "sections": [
       "7B"
      ],
-     "part": "MAP: The map engine, the drawing in five styles, names that change, arriving, LynkMap's own screens and team side, the online part, when location is off, its 20 Johnny tasks and task 21; then LynkOmni's own street map, navigation in full, tracking improvements 26 to 38 and the tracking products' maps moved onto the one map part.",
+     "part": "MAP: The map engine, the drawing in five styles, names that change, arriving, LynkMap's own screens and team side, the online part, when location is off, its 20 Johnny tasks and task 21; then LynkOmni's own street map, navigation in full, tracking improvements 26 to 38 and the tracking products' maps moved onto the one map part. One map everywhere (25 December 2026): the full map frame ts/src/mapframe.ts, taken from LynkMap's own screen, with every colour and control; every 7B map of catalog/map-places.v1.json on it.",
      "done": {},
      "progress": {}
     },
@@ -3771,7 +3771,7 @@
      "sections": [
       "8"
      ],
-     "part": "MAP: Bookings on the map; informal transport with bookings and fares (44).",
+     "part": "MAP: Bookings on the map; informal transport with bookings and fares (44). One map everywhere: every section 8 map of catalog/map-places.v1.json is the full LynkMap with the settings that fit the service.",
      "done": {},
      "progress": {}
     },
@@ -3779,7 +3779,7 @@
      "sections": [
       "8B"
      ],
-     "part": "MAP: Jobs near home on the map.",
+     "part": "MAP: Jobs near home on the map. One map everywhere: every section 8B map of catalog/map-places.v1.json is the full LynkMap with the settings that fit the service.",
      "done": {},
      "progress": {}
     },
@@ -3787,7 +3787,7 @@
      "sections": [
       "9"
      ],
-     "part": "MAP: Fuel, chargers, cameras and gates on the map; inside maps with LynkStock (51).",
+     "part": "MAP: Fuel, chargers, cameras and gates on the map; inside maps with LynkStock (51). One map everywhere: every section 9 map of catalog/map-places.v1.json is the full LynkMap with the settings that fit the service.",
      "done": {},
      "progress": {}
     },
@@ -3795,7 +3795,7 @@
      "sections": [
       "9B"
      ],
-     "part": "MAP: School buses and properties on the map.",
+     "part": "MAP: School buses and properties on the map. One map everywhere: every section 9B map of catalog/map-places.v1.json is the full LynkMap with the settings that fit the service.",
      "done": {},
      "progress": {}
     },
@@ -3811,7 +3811,7 @@
      "sections": [
       "12"
      ],
-     "part": "MAP: Checking map corrections and name changes on the staff side; map safety (62); protected places and homes (63).",
+     "part": "MAP: Checking map corrections and name changes on the staff side; map safety (62); protected places and homes (63). One map everywhere: every section 12 map of catalog/map-places.v1.json is the full LynkMap with the settings that fit the service.",
      "done": {},
      "progress": {}
     },
@@ -3828,6 +3828,14 @@
       "14"
      ],
      "part": "MAP: Phone sensors and background use, car screens and the watch; safe while driving (59); street photos (40), road news from phone to phone (42), say where you are (48), camera view (50) and fake position detection (53) finished on real phones; the button to the device's location setting.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9C"
+     ],
+     "part": "MAP: LynkMedix's clinics, pharmacies and home visits on the full LynkMap (catalog/map-places.v1.json), never who is ill.",
      "done": {},
      "progress": {}
     }

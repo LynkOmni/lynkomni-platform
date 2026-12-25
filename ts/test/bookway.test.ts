@@ -7,7 +7,7 @@ import { bwLeave } from "../src/bookleave.js";
 import { BookWay } from "../src/bookway.js";
 import { LiveBooking } from "../src/booklive.js";
 import { LiveFind } from "../src/bookfind.js";
-import { bcAct, bcDue, bcNumbers, bcPartPaid, bcShareLink, bcStart } from "../src/bookcust.js";
+import { bcAct, bcDue, bcNumbers, bcPartPaid, bcShareLink, bcStart, bcInput } from "../src/bookcust.js";
 import type { BcLook, BcWorld } from "../src/bookcust.js";
 import { checkResult } from "../src/checks.js";
 import { bfMessage } from "../src/bookfind.js";
@@ -34,7 +34,7 @@ function town(long_hold_s: number) {
   const E = new LiveBooking([{ id: "o", role: "owner" }], () => now, { code: () => `CODE${++n}`, digest: (x) => `#${x}` }), place = E.addPlace("P", "UTC", "o").id!, room = E.addUnit({ place, name: "1", kind: "room", fits: 4, hours: null, by: "o" }).id!;
   const id = E.addService({ place, name: "H", way: "nights", kind: "stay", price: 6500, currency: "USD", needs: [[room]], rule: "flexible", long_hold_s, by: "o" } as unknown as Parameters<LiveBooking["addService"]>[0]).id!;
   const F = new LiveFind(E); F.listings.push({ id: "h", svc: "hotel", service: id, name: "H", handle: "h", metres: null, stars: { n: 0, tenths: null }, source: "direct", checked: true, needs: [] });
-  const w: BcWorld = { F, me: "me", online: true, decimals: 2, currency: "USD", codes: new Map(), alerts: true, open: () => true, map: null, trips: "", linkCode: () => "secret" };
+  const w: BcWorld = { F, me: "me", online: true, decimals: 2, currency: "USD", codes: new Map(), alerts: true, open: () => true, map: null, stay: null, trips: "", linkCode: () => "secret" };
   const L = { t: (k: string) => k, lang: "en", locale: "en" } as unknown as BcLook, S = bcStart(), codes = new Map<string, string>(), act = (a: string) => bcAct(S, w, a, L, codes, Number);
   act("item:h~2026-12-10"); const r = act("pay") as { booking: string };
   return { S, w, E, act, id: r.booking, pass: (s: number) => { now += s; } };
@@ -67,4 +67,12 @@ test("what one business offers at one spot shares a number on the map", () => {
 test("LynkCheck says what an outcome means, and a sign in a message is only please check", () => {
   assert.equal(checkResult("booking.business", "waiting"), "waiting"); assert.equal(checkResult("booking.ticket", "used"), "not_passed");
   assert.equal(checkResult("booking.message", bfMessage("Pay at pay.example/x now").length ? "signs" : "no_sign"), "please_check");
+});
+
+test("a chooser takes only what it offers: nothing else a page says goes back into it (code scan, 25 December 2026)", () => {
+  const { S, w } = town(86_400), bad = '2026-12-10"><b id="in">x</b>', L = { t: (k: string) => k, lang: "en", locale: "en" } as unknown as BcLook;
+  bcInput(S, w, "date", "2026-12-11"); assert.equal(S.ask.date, "2026-12-11"); bcInput(S, w, "date", bad); assert.equal(S.ask.date, "");
+  bcInput(S, w, "svc", "hotel"); assert.equal(S.ask.svc, "hotel"); bcInput(S, w, "svc", bad); assert.equal(S.ask.svc, "");
+  const was = S.ask.sort; bcInput(S, w, "sort", bad); assert.equal(S.ask.sort, was);
+  bcAct(S, w, `item:h~${bad}`, L, new Map(), Number); assert.equal(String(S.ask.date).includes("<"), false);
 });

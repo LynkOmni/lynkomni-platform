@@ -807,6 +807,232 @@
    "expect": "secret"
   }
  ],
+ "address_full": [
+  {
+   "label": "home",
+   "text": "12 Market Street",
+   "more": {},
+   "held": 0,
+   "expect": []
+  },
+  {
+   "label": "home",
+   "text": "",
+   "more": {},
+   "held": 0,
+   "expect": [
+    "where"
+   ]
+  },
+  {
+   "label": "home",
+   "text": "",
+   "more": {
+    "pin": [
+     1950000,
+     30060000
+    ]
+   },
+   "held": 0,
+   "expect": [
+    "look_for"
+   ]
+  },
+  {
+   "label": "home",
+   "text": "",
+   "more": {
+    "pin": [
+     1950000,
+     30060000
+    ],
+    "look_for": "blue gate"
+   },
+   "held": 9,
+   "expect": []
+  },
+  {
+   "label": "home",
+   "text": "",
+   "more": {
+    "pin": [
+     1950000,
+     30060000
+    ],
+    "note": "ring twice"
+   },
+   "held": 10,
+   "expect": [
+    "full"
+   ]
+  },
+  {
+   "label": "moon",
+   "text": "x",
+   "more": {
+    "pin": [
+     1.5,
+     2
+    ],
+    "look_for": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "held": 0,
+   "expect": [
+    "label",
+    "pin",
+    "long_look_for"
+   ]
+  },
+  {
+   "label": "work",
+   "text": "x",
+   "more": {
+    "wishes": [
+     "no_ring",
+     "ring"
+    ],
+    "floor": "4111 1111 1111 1111"
+   },
+   "held": 0,
+   "expect": [
+    "wishes",
+    "secret"
+   ]
+  },
+  {
+   "label": "other",
+   "text": "x",
+   "more": {
+    "pin": [
+     90000001,
+     0
+    ]
+   },
+   "held": 0,
+   "expect": [
+    "pin"
+   ]
+  }
+ ],
+ "address_kept": [
+  {
+   "more": {},
+   "expect": {
+    "look_for": "",
+    "floor": "",
+    "note": "",
+    "pin": null,
+    "wishes": []
+   }
+  },
+  {
+   "more": {
+    "look_for": "  a   b ",
+    "wishes": [
+     "reception",
+     "call",
+     "call",
+     "fly"
+    ],
+    "pin": [
+     1950000,
+     30060000
+    ],
+    "other": 1
+   },
+   "expect": {
+    "look_for": "a b",
+    "floor": "",
+    "note": "",
+    "pin": [
+     1950000,
+     30060000
+    ],
+    "wishes": [
+     "call",
+     "reception"
+    ]
+   }
+  }
+ ],
+ "address_seen": [
+  {
+   "who": "buyer",
+   "step": "placed",
+   "expect": [
+    "text",
+    "look_for",
+    "floor",
+    "note",
+    "pin",
+    "wishes",
+    "label"
+   ]
+  },
+  {
+   "who": "buyer",
+   "step": "on_the_way",
+   "expect": [
+    "text",
+    "look_for",
+    "floor",
+    "note",
+    "pin",
+    "wishes",
+    "label"
+   ]
+  },
+  {
+   "who": "buyer",
+   "step": "received",
+   "expect": [
+    "text",
+    "look_for",
+    "floor",
+    "note",
+    "pin",
+    "wishes",
+    "label"
+   ]
+  },
+  {
+   "who": "deliverer",
+   "step": "placed",
+   "expect": []
+  },
+  {
+   "who": "deliverer",
+   "step": "on_the_way",
+   "expect": [
+    "text",
+    "look_for",
+    "floor",
+    "note",
+    "pin",
+    "wishes"
+   ]
+  },
+  {
+   "who": "deliverer",
+   "step": "received",
+   "expect": []
+  },
+  {
+   "who": "shop",
+   "step": "placed",
+   "expect": []
+  },
+  {
+   "who": "shop",
+   "step": "on_the_way",
+   "expect": []
+  },
+  {
+   "who": "shop",
+   "step": "received",
+   "expect": []
+  }
+ ],
  "parts": [
   {
    "parts": [],

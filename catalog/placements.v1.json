@@ -3456,7 +3456,7 @@
   {
    "id": "ads_advertiser_portal",
    "kind": "feature",
-   "what": "The advertiser's own portal, advert review and advertiser invoices",
+   "what": "The advertiser's own portal, ad review and advertiser invoices",
    "places": [
     "help",
     "search",

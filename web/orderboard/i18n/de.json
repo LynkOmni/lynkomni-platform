@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "de",
+ "native": "Deutsch",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Erneut aufrufen",
+  "ob_cancel": "Bestellung stornieren",
+  "ob_collected": "Abgeholt",
+  "ob_look": "Ihre Nummer steht auf Ihrem Beleg",
+  "ob_mark_ready": "Fertig",
+  "ob_missed": "Bitte an der Theke fragen",
+  "ob_new": "Neue Bestellung",
+  "ob_not_ready": "Noch nicht fertig",
+  "ob_page": "{n} von {total}",
+  "ob_prep_none": "Keine Bestellungen in Arbeit",
+  "ob_preparing": "Wird zubereitet",
+  "ob_ready": "Abholbereit",
+  "ob_ready_none": "Noch nichts fertig",
+  "ob_say": "Bestellung {n} ist fertig. Bitte abholen.",
+  "ob_stale": "Dieser Bildschirm ist nicht aktuell. Bitte an der Theke fragen.",
+  "ob_undo": "Rückgängig",
+  "ob_wait": "Etwa {n} Min."
+ }
+}

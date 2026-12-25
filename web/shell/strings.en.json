@@ -1583,5 +1583,10 @@
  "ntf_al_sos": "SOS",
  "emk_em_gate_kiosk": "Parking pay kiosk",
  "emk_em_gate_sign": "Lane sign",
- "emk_em_school_staff_phone": "School staff app"
+ "emk_em_school_staff_phone": "School staff app",
+ "who_checked": "Identity checked",
+ "who_was": "Was called {name}",
+ "who_from": "From",
+ "emk_keep_how": "The customer scans this with LynkOmni. It works once, for one hour.",
+ "emk_keep_wait": "This device is offline. The paper reaches the customer when it is back online."
 }

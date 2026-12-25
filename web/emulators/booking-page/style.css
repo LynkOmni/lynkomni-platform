@@ -68,6 +68,7 @@
 .bc-has { display: flex; flex-wrap: wrap; gap: 6px 16px; } .bc-has li { display: inline-flex; align-items: center; gap: 6px; } .bc-has .ic { color: var(--brand-ink); }
 .bc-times, .bc-seats { margin: 0; padding: 0; border: 0; min-inline-size: 0; display: flex; flex-wrap: wrap; gap: 8px; } .bc-times legend, .bc-seats legend { font-weight: 600; padding: 0; margin-block-end: 8px; }
 .bc-time { min-block-size: 48px; flex: 1 1 88px; max-inline-size: 160px; display: grid; place-items: center; padding: 6px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: inherit; font: 600 15px var(--font-body); cursor: pointer; }
+#screen .bc-times button.bc-time { min-inline-size: min-content; }   /* more weight than the 44 px touch rule: a long word keeps its room */
 .bc-time[aria-pressed="true"], .bc-seat[aria-pressed="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); } .bc-time[aria-pressed="true"] .bc-sub { color: inherit; }
 .bc-plan { inline-size: 100%; display: grid; gap: 8px; justify-content: center; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); box-sizing: border-box; } .bc-seatrow { display: flex; gap: 8px; justify-content: center; } .bc-aisle { inline-size: 18px; }
 .bc-seat { inline-size: 46px; block-size: 46px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: inherit; font: 600 13px var(--font-body); cursor: pointer; } .bc-seat:disabled { background: var(--bg-subtle); color: var(--text-secondary); text-decoration: line-through; cursor: default; }
@@ -99,3 +100,5 @@
 .fv-top .bc-price { max-inline-size: none; } .fv-top .bc-price strong { white-space: nowrap; }
 .bc textarea[dir="ltr"] { overflow-wrap: anywhere; word-break: break-all; }
 .fv-help { display: grid; gap: 6px; } .fv-help ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; } .fv-help li { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .fv-asks { display: grid; gap: 8px; }
+.bc-file { position: relative; } .bc-file input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; cursor: pointer; } .bc-file label { min-block-size: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px dashed var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); font-weight: 600; font-size: 14px; text-align: center; }
+.bc-file input:focus-visible + label { outline: 3px solid var(--focus-ring, currentColor); outline-offset: 2px; }

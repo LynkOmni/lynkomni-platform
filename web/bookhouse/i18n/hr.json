@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Nema interneta. Ovaj telefon zna samo ulaznice koje je sam provjerio.",
   "bh_already": "Ova je ulaznica već prijavljena.",
@@ -40,6 +40,15 @@
   "bh_room": "Vaša soba: {name}",
   "bh_scan": "Skeniraj ulaznicu",
   "bh_started": "Počelo je",
+  "bh_tr_alone": "Nema interneta. Ovaj telefon ima popis ove vožnje.",
+  "bh_tr_at": "Nalazimo se na",
+  "bh_tr_off": "Izlaze ovdje: {n}",
+  "bh_tr_on": "U vozilu: {n}",
+  "bh_tr_open": "Karte za vožnju",
+  "bh_tr_other": "Ova je karta za drugu vožnju.",
+  "bh_tr_seat": "Mjesto {seat}, do {stop}",
+  "bh_tr_stop": "Ova karta nije za ovaj dio puta.",
+  "bh_tr_wait": "Još trebaju ući ovdje: {n}",
   "bh_wait": "Previše pogrešnih kodova. Pričekajte {n} sekundi.",
   "bh_wait_how": "Zatim provjerite kod i pokušajte ponovno."
  }

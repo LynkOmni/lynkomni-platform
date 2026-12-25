@@ -781,7 +781,8 @@
    "blueprint": "63 (NEW UPDATE 4, LynkQueue in full; build section 3B)",
    "items": [
     "calling_screen",
-    "counter_displays"
+    "counter_displays",
+    "screen_show"
    ],
    "path": "/queue/screen"
   },
@@ -896,6 +897,7 @@
     "gr_audience",
     "gr_email",
     "gr_results",
+    "gr_found",
     "gr_pages",
     "gr_forms",
     "gr_abm",
@@ -1633,6 +1635,24 @@
     "bk_rooms",
     "bk_groups",
     "bk_close",
+    "bk_homes",
+    "bk_owners",
+    "bk_moves",
+    "bk_helpers",
+    "bk_trips",
+    "bk_bags",
+    "bk_onway",
+    "bk_boats",
+    "bk_cars",
+    "bk_fleet",
+    "bk_carbills",
+    "bk_rides",
+    "bk_drive",
+    "bk_transfers",
+    "bk_shuttle",
+    "bk_drivers",
+    "bk_night",
+    "bk_lines",
     "bk_passes",
     "bk_reviews",
     "bk_prices",
@@ -1640,6 +1660,37 @@
     "bk_setup"
    ],
    "path": "/booking"
+  },
+  {
+   "id": "property",
+   "blueprint": "69.6 (SIX SERVICES UPDATE)",
+   "service_section": "9B",
+   "items": [
+    "prp_places",
+    "prp_leases",
+    "prp_rent",
+    "prp_deposits",
+    "prp_owners",
+    "prp_repairs",
+    "prp_upkeep",
+    "prp_apply",
+    "prp_costs",
+    "prp_group",
+    "prp_ahead",
+    "prp_all"
+   ],
+   "path": "/property"
+  },
+  {
+   "id": "adverts",
+   "blueprint": "79.10 and 93.6 (build section 12)",
+   "items": [
+    "write",
+    "budget",
+    "results",
+    "invoices"
+   ],
+   "path": "/business/adverts"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

@@ -13,6 +13,8 @@ T = 30_000_000   # a weekday, 08:00 UTC at 480 minutes past a day's start
 SHOP = "m-shop"
 RICE = {"what": "Rice, ten bags (sample)", "price": 4500, "currency": "USD", "quantity": 2, "date": None, "notes": "At the back door (sample)"}
 
+NEW_28 = ("ChatLinkAdded", "ChatLinkSwitched", "GuestChatOpened", "OfflineAnswerHeld", "HeldAnswerSettled", "ChatUseReached", "ChatUseAdded", "AgreementProposed", "AgreementCountered", "AgreementSettled", "ChatOfferSent", "SenderHeld", "SenderDecided", "SenderAppealHeard")
+
 
 def mark(x):
     return hashlib.sha256(x.encode()).hexdigest()
@@ -234,6 +236,30 @@ class Cloud(unittest.TestCase):
         got = [(e["type"], e["payload"]) for e in self.p.cloud.of(SHOP, "ChatAgreementMade", "SharedChatOpened", "SharedChatEnded")]; self.assertEqual([(t, p.get("why") or p.get("about") or p.get("amount")) for t, p in got], [("ChatAgreementMade", 4500), ("SharedChatOpened", "trip"), ("SharedChatEnded", "matter_ended"), ("SharedChatOpened", "bill"), ("SharedChatEnded", "everyone_left")])
         self.assertNotIn("Kingfisher", json.dumps(self.p.c.store.since(SHOP), default=str)); root = json.load(open(os.path.join(os.path.dirname(V.__file__), "..", "event-payloads.v27.json"), encoding="utf-8"))
         for t, p in got: self.assertEqual(V.validate(p, root["events"][t]["payload"], root), [], t)
+
+    def test_the_rest_of_the_log_fits_contract_28_and_names_nobody(self):
+        import sys, os
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "contract", "tools"))
+        import validate_contract as V
+        c = self.c; ln = c.add_link(SHOP, "window", "Kingfisher window")["id"]; c.switch_link(SHOP, ln, False); c.switch_link(SHOP, ln, False); c.switch_link(SHOP, ln, True); self.assertFalse(c.switch_link(SHOP, "ln-9", True)["ok"])
+        g = c.scan(SHOP, ln, "phone-9", "fr", T)["guest"]; conv = c.guest_write(g, "1", "Kingfisher", T)["conv"]; c.guest_write(g, "2", "Again", T)
+        c.answer(SHOP, conv, "a1", "ana", "Yes", T); seen = c.read(SHOP, conv)[1]["ref"]
+        for r in ("b|1", "b2"): self.assertTrue(c.answer(SHOP, conv, r, "ben", "Kingfisher too", T, seen=seen)["held"]); c.answer(SHOP, conv, r, "ben", "Kingfisher too", T, seen=seen)
+        c.release(SHOP, "b|1", "ben", True, T); c.release(SHOP, "b2", "ben", False, T)
+        for _ in range(c.use(SHOP, T)["limit"] + 2): c.conversation(SHOP, T)
+        a = c.propose("Aline", "ana", RICE, "2027-01-20", "Africa/Kigali", T, SHOP, conv)["id"]; c.counter(a, "ana", {**RICE, "price": 4200}, T); c.refuse(a, "Aline", T); c.refuse(a, "Aline", T)
+        b = c.propose("Aline", "ana", RICE, "2027-01-20", "Africa/Kigali", T, SHOP, conv)["id"]; c.agreement(b, "ana", T + 60 * 24 * 400); c.agreement(b, "ana", T + 60 * 24 * 401)
+        c.sender(SHOP, [mark("Kingfisher")], T); c.person("p-king", "Africa/Kigali"); c.follow("p-king", SHOP, "offers", True); c.offer(SHOP, "of|1", T); c.offer(SHOP, "of|1", T)
+        for _ in range(W.TRUST["bad_min"] + 1): c.report(SHOP)
+        c.decide(SHOP, "staff-1", True); c.ask_again(SHOP); c.hear(SHOP, "staff-2", True)
+        self.p.billing.set_plan(SHOP, "lynkchat", "plus"); c.add_thousand(SHOP, "manager", True, T); c.add_thousand(SHOP, "owner", True, T)
+        got = [(e["type"], e["payload"]) for e in self.p.cloud.of(SHOP, *NEW_28)]; root = json.load(open(os.path.join(os.path.dirname(V.__file__), "..", "event-payloads.v28.json"), encoding="utf-8"))
+        for t, p in got: self.assertEqual(V.validate(p, root["events"][t]["payload"], root), [], t)
+        n = {t: sum(x == t for x, _ in got) for t in NEW_28}
+        self.assertEqual(n, {"ChatLinkAdded": 1, "ChatLinkSwitched": 2, "GuestChatOpened": 1, "OfflineAnswerHeld": 2, "HeldAnswerSettled": 2, "ChatUseReached": 2, "ChatUseAdded": 1, "AgreementProposed": 2, "AgreementCountered": 1,
+                             "AgreementSettled": 2, "ChatOfferSent": 1, "SenderHeld": 1, "SenderDecided": 1, "SenderAppealHeard": 1})
+        self.assertEqual([p["how"] for t, p in got if t == "AgreementSettled"], ["refused", "ended"]); self.assertEqual([p["how"] for t, p in got if t == "HeldAnswerSettled"], ["sent", "dropped"])
+        for word in ("Kingfisher", "p-king", "staff-1", "phone-9", "Aline"): self.assertNotIn(word, json.dumps(got), word)
 
     def test_the_plan_limits_come_from_one_place(self):
         self.assertEqual(self.c.use(SHOP, T)["limit"], CHAT_LIMITS["free"]["conversations"])

@@ -202,6 +202,102 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_places_that_ended_and_money_of_another_country(self):
+        """A country that ended is found and leads to what it became; a person reports a split and nothing changes yet; an amount shows in the reader's own money only with a rate of today."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1100, "height": 900})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(1200)
+            pg.context.set_offline(True)
+            act = lambda a, w=500: (pg.evaluate("a=>{const e=document.querySelector(`#screen [data-act=\"${a}\"]`);if(!e)throw Error('no '+a);e.click()}", a), pg.wait_for_timeout(w))
+            txt = lambda q: pg.evaluate("q=>[...document.querySelectorAll('#screen '+q)].map(e=>e.innerText).join(' | ')", q).replace("\u00a0", " ")
+            home = pg.evaluate("()=>{const s=[...document.querySelectorAll('select')].find(x=>[...x.options].some(o=>o.value==='RW'));s.value='RW';s.dispatchEvent(new Event('change',{bubbles:true}));return s.value}")
+            self.assertEqual(home, "RW")
+
+            def find(q):
+                pg.fill("#mp-q", q)
+                pg.wait_for_timeout(300)
+                return txt(".mp-res")
+            got = find("Czechoslovakia")
+            self.assertIn("Czechoslovakia became Czechia, Slovakia (1 January 1993).", got)
+            self.assertEqual(got.count("became"), 2, f"one answer for each country it became: {got}")
+            self.assertIn("Budapest", find("Pest"))
+            self.assertIn("East Germany joined Germany (3 October 1990).", find("East Germany"))
+            self.assertIn("Ruanda-Urundi became Rwanda, Burundi (1 July 1962).", find("ruanda urundi"))
+            pg.evaluate("()=>[...document.querySelectorAll('#screen .mp-res button')].find(e=>/^Burundi/.test(e.innerText)).click()")
+            pg.wait_for_timeout(1200)
+            self.assertIn("Ruanda-Urundi became Rwanda, Burundi", txt(".mp-became"), "the card says what stood here before")
+            # money: Nairobi in Rwandan francs. The sample table has 129 KES and 1,450 RWF for one dollar: 1,000 KES x 1450 / 129 = 11,240 RWF.
+            find("Nairobi")
+            pg.evaluate("()=>[...document.querySelectorAll('#screen .mp-res button')].find(e=>/^Nairobi/.test(e.innerText)).click()")
+            pg.wait_for_timeout(1200)
+            pg.evaluate("()=>{document.querySelector('#mpCash').open=true}")
+            pg.fill("#mp-money", "abc")
+            act("map:money")
+            self.assertIn("amount above zero", txt("#mpCash .mp-said"))
+            pg.fill("#mp-money", "1000")
+            act("map:money")
+            said = txt("#mpCash .mp-said")
+            self.assertRegex(said, r"KES 1,000\.00.*11,240")
+            self.assertIn("Sample rate", said)
+            # a report changes nothing by itself
+            pg.evaluate("()=>{document.querySelector('#mpName').open=true;const s=document.querySelector('#mp-which');s.value=[...s.options].find(o=>o.value[0]!=='K').value;s.dispatchEvent(new Event('change',{bubbles:true}));const w=document.querySelector('#mp-what');w.value='split';w.dispatchEvent(new Event('change',{bubbles:true}))}")
+            pg.wait_for_timeout(400)
+            self.assertTrue(pg.evaluate("()=>document.querySelector('#mpName').open"), "the form stays open")
+            pg.fill("#mp-now", "Only One")
+            act("map:rename")
+            self.assertIn("comma", txt(".mp-said"))
+            pg.fill("#mp-now", "North Place, South Place")
+            act("map:rename")
+            self.assertIn("A person checks it", txt(".mp-said"))
+            self.assertIn("Nairobi", find("Nairobi"))
+            b.close()
+        self.assertEqual(errs, [])
+
+    def test_lynkcrm_shows_its_customers_on_the_same_map(self):
+        """LynkCRM's territories: customers are buttons on LynkMap, a group splits as the map comes nearer, and a choice becomes a territory's list."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1400, "height": 1000})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE.replace("map-app", "owner-web"))
+            pg.wait_for_function("()=>globalThis.__lynkLate")   # the office pages are the page's later part
+            pg.wait_for_timeout(500)
+            pg.context.set_offline(True)
+            pg.evaluate("()=>document.querySelector('#stateButtons [data-state=\"fcm:map\"]').click()")
+            pg.wait_for_timeout(1500)
+            marks = lambda: pg.evaluate("()=>[...document.querySelectorAll('#fcmMap button.fm-mark')].filter(e=>e.style.visibility!=='hidden').map(e=>[e.textContent,e.getAttribute('aria-label'),e.getAttribute('aria-pressed')])")
+            said = lambda: pg.evaluate("()=>document.querySelector('#screen [aria-live=polite] strong')?.textContent??''")
+            far = marks()
+            group = next(m for m in far if m[0].startswith("×"))
+            self.assertGreater(sum(int(m[0][1:]) if m[0].startswith("×") else 1 for m in far), 9, f"every placed customer is there: {far}")
+            self.assertIn("1", said())
+            pg.evaluate("n=>[...document.querySelectorAll('#fcmMap button.fm-mark')].find(e=>e.getAttribute('aria-label')===n).click()", group[1])
+            pg.wait_for_timeout(500)
+            self.assertEqual(pg.evaluate("()=>document.activeElement.getAttribute('aria-label')"), group[1], "the keyboard stays on the mark")
+            for _ in range(8):
+                pg.click('#fcmMap [data-fm="in"]')
+                pg.wait_for_timeout(400)
+                near = marks()
+                if not any(m[1] == group[1] for m in near):
+                    break
+            self.assertTrue(near and not any(m[1] == group[1] for m in near), f"the group came apart: {near}")
+            self.assertTrue(all(m[2] == "true" for m in near if any(n in group[1] for n in m[1].split(" · ")[0].split(", "))), f"each of them is chosen: {near}")
+            pg.click('#fcmMap [data-fm="all"]')
+            pg.wait_for_timeout(900)
+            pg.evaluate("()=>document.querySelector('[data-act=\"of:fc:view\"]').click()")
+            pg.wait_for_timeout(300)
+            self.assertTrue(all(m[2] == "true" for m in marks()), "all shown are chosen")
+            pg.evaluate("()=>document.querySelector('[data-act=\"of:fc:none\"]').click()")
+            pg.wait_for_timeout(300)
+            self.assertTrue(all(m[2] == "false" for m in marks()), "none is chosen")
+            b.close()
+        self.assertEqual(errs, [])
+
 
 if __name__ == "__main__":
     unittest.main()

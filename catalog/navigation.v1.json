@@ -230,6 +230,7 @@
    "open_ballot",
    "gift",
    "shop_trip",
+   "keep_paper",
    "connect_emulator"
   ]
  },
@@ -462,7 +463,8 @@
     "driver",
     "brand_settings",
     "checks",
-    "own_apps"
+    "own_apps",
+    "property"
    ],
    "reports": "reports",
    "automations": "automations",
@@ -615,6 +617,10 @@
    },
    {
     "screen": "message_results",
+    "via": "tap"
+   },
+   {
+    "screen": "adverts",
     "via": "tap"
    }
   ],
@@ -887,7 +893,11 @@
     "booking-front-desk",
     "booking-ticket-checker",
     "booking-check-in-kiosk",
-    "booking-page"
+    "booking-page",
+    "health-supply",
+    "property-home",
+    "property-care-phone",
+    "check-phone"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
@@ -908,7 +918,8 @@
     "exchange-phone": "One page of the person's own money (lynkomni.com/exchange); its four tabs replace each other, every step has its own Cancel, and nothing about money stays behind for Back.",
     "gate-pass": "One page of the person's account (account.lynkomni.com/passes); its three tabs replace each other, so nothing is behind it but the browser's own Back.",
     "gate-sign": "A display screen over a lane; nobody taps it.",
-    "booking-arrivals-board": "A display screen showing what starts today; nobody taps it."
+    "booking-arrivals-board": "A display screen showing what starts today; nobody taps it.",
+    "order-board": "A display screen showing order numbers; nobody taps it."
    },
    "own_way": {
     "button-phone": "Menus by numbers: 0 is Back and 00 the Main menu on every menu with a Back line, and on a voice call the spoken word back is 0 (core/channels.py, identity/basic_phone.py and their TypeScript ports, contract vectors)."

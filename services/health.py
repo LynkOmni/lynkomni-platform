@@ -1,0 +1,638 @@
+"""LynkMedix in the cloud (MED, blueprint section 121; rules in catalog/health-cloud.v1.json, read through core/health_cloud.py).
+
+One safe record for a place's reception, doctors, nurses, pharmacy, laboratory, ward and home visits, and letters between a place and
+an insurer or a supplier.
+
+- What comes in: entries from a place's own devices, made with or without internet. The cloud checks who wrote each one and whether that
+  person had the right at that moment, adds it once, and never changes it. What does not fit is set aside for a person, never dropped.
+- How it is kept: encrypted (AES-256-GCM), each person's entries under a key of their own, itself locked by the store's master key. The
+  table shows a place and a count, never who or what. Every entry is chained to the one before, so a change is found.
+- Who gets it: the place's own staff devices, so they work with no internet; another place only while the person lets it; the person
+  themself; in an emergency only what saves a life. Kiosks and waiting-room screens get nothing. Every look is written down.
+- Letters: an insurer or a supplier gets a letter with listed fields only, never the record. Each side writes only its own answers, and
+  only the payment partner says that a claim is paid.
+- The cloud never decides about care, and no event carries a name, an illness, a medicine or a result.
+- Real patients wait for the ledger's later item medix_first_patient and the country's own yes; until then every place is for practice."""
+import hashlib
+import json
+import os
+import secrets
+import time
+
+from contract.tools.validate_contract import uuid7
+from core import health_cloud as H
+from core.secrethash import lookup_digest
+
+DAY = 86_400
+
+
+def master_key():
+    """The store's master key. PLACEHOLDER: from the environment, or new for this run; the real one is held by a key service
+    (ledger later item health_store_keys)."""
+    k = os.environ.get("LYNK_HEALTH_KEY")
+    return bytes.fromhex(k) if k else secrets.token_bytes(32)
+
+
+class Rail:
+    """Pays a clinic from the insurer's own account through a licensed payment partner (ledger bank_transfer)."""
+    def pay(self, ref, insurer, place, cents):
+        raise NotImplementedError
+
+
+class SandboxRail(Rail):
+    """SANDBOX: takes the payment and answers "pending"; the partner's answer comes only through HealthCloud.partner_paid."""
+    def pay(self, ref, insurer, place, cents):
+        return {"ok": bool(ref) and cents > 0, "state": "pending", "status": "sandbox"}
+
+
+def _h(x):
+    return hashlib.sha256(x if isinstance(x, bytes) else x.encode()).hexdigest()
+
+
+class HealthCloud:
+    def __init__(s, p, key=None, now=time.time, rail=None, countries=None, first_patient=None):
+        s.p, s.db, s.now, s._key, s._cipher, s.rail = p, p.c.store.db, now, key, None, rail or SandboxRail()
+        s.countries = countries or {}                      # country -> {"keep_years": n} once its health lawyer has said yes
+        s._first = first_patient
+        s.db.executescript("""
+        create table if not exists hc_places(place text primary key, merchant text, country text, practice integer, code text unique);
+        create table if not exists hc_staff(place text, person text, role text, starts integer, ends integer);
+        create table if not exists hc_devices(device text primary key, place text, kind text, code text unique, starts integer, ends integer);
+        create table if not exists hc_keys(owner text primary key, locked blob);
+        create table if not exists hc_rows(place text, n integer, oid text, owner text, box blob, bh text, chain text, primary key(place, n), unique(place, oid));
+        create table if not exists hc_joined(place text, gone text, keep text, primary key(place, gone));
+        create table if not exists hc_aside(id text primary key, place text, device text, at integer, why text, box blob, settled text);
+        create table if not exists hc_codes(code text primary key, place text, p text, ends integer);
+        create table if not exists hc_links(account text, place text, p text, primary key(account, place, p));
+        create table if not exists hc_shares(account text, place text, ends integer, topics text, primary key(account, place));
+        create table if not exists hc_cards(code text primary key, account text);
+        create table if not exists hc_looks(place text, person text, role text, owner text, account text, at integer, what text, why blob);
+        create table if not exists hc_orgs(org text primary key, kind text, country text, licence_to integer, yes text);
+        create table if not exists hc_letters(kind text, id text, sender text, receiver text, state text, box blob, bh text, changed integer, primary key(kind, id, sender, receiver));
+        create table if not exists hc_runs(ref text primary key, insurer text, place text, ids text, cents integer, prepared text, released text, state text);
+        create table if not exists hc_count(what text primary key, n integer);
+        create index if not exists hc_rows_owner on hc_rows(place, owner);
+        create index if not exists hc_letters_to on hc_letters(receiver, changed);""")
+
+    # ---- keys and boxes
+    def _aes(s, key):
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+        return AESGCM(key)
+
+    def _master(s):
+        if s._cipher is None:
+            s._cipher = s._aes(s._key or master_key())
+        return s._cipher
+
+    def _owner_key(s, owner, make=False):
+        r = s.db.execute("select locked from hc_keys where owner=?", (owner,)).fetchone()
+        if r:
+            return s._master().decrypt(r[0][:12], r[0][12:], owner.encode())
+        if not make:
+            return None
+        k, n = secrets.token_bytes(32), secrets.token_bytes(12)
+        s.db.execute("insert into hc_keys values(?,?)", (owner, n + s._master().encrypt(n, k, owner.encode())))
+        return k
+
+    def _lock(s, owner, text):
+        n = secrets.token_bytes(12)
+        return n + s._aes(s._owner_key(owner, True)).encrypt(n, text.encode(), owner.encode())
+
+    def _open(s, owner, box):
+        k = s._owner_key(owner) if box else None
+        return None if k is None else s._aes(k).decrypt(box[:12], box[12:], owner.encode()).decode()
+
+    def _next(s, what):
+        s.db.execute("insert into hc_count values(?,1) on conflict(what) do update set n=n+1", (what,))
+        return s.db.execute("select n from hc_count where what=?", (what,)).fetchone()[0]
+
+    def _t(s, now):
+        return int(s.now() if now is None else now)
+
+    def _say(s, org, what, **d):
+        s.p.c.store.append(org, "server", f"health.{what}", d)
+
+    # ---- places, people and devices
+    def real_ok(s, country):
+        """A real patient's record waits for every named person and yes of the ledger's medix_first_patient, and for the country."""
+        if s._first is None:
+            import providers
+            s._first = any(x["id"] == "medix_first_patient" and x["status"] == "done" for x in providers.registry()["later"])
+        return s._first and country in s.countries
+
+    def open_place(s, merchant, country, practice=True):
+        if not practice and not s.real_ok(country):
+            raise PermissionError("Coming to your country soon.")
+        place = uuid7()
+        s.db.execute("insert into hc_places values(?,?,?,?,?)", (place, merchant, country, int(practice), f"k{s._next('place')}"))
+        s.db.commit()
+        s._say(merchant, "place_opened", place=place, practice=practice)
+        return place
+
+    def _place(s, place):
+        r = s.db.execute("select merchant, country, practice, code from hc_places where place=?", (place,)).fetchone()
+        if not r:
+            raise KeyError("no such place")
+        return {"merchant": r[0], "country": r[1], "practice": bool(r[2]), "code": r[3]}
+
+    def add_staff(s, place, person, role, by, now=None):
+        """Only the owner of the place gives a role, and never to themself; the first owner comes with the place."""
+        t = s._t(now)
+        s._place(place)
+        if role not in H.CARE["roles"]:
+            raise ValueError("unknown role")
+        first = s.db.execute("select 1 from hc_staff where place=?", (place,)).fetchone() is None
+        if not (first and role == "owner") and (s.role_at(place, by, t) != "owner" or by == person):
+            raise PermissionError("the owner gives roles, and never to themself")
+        s.db.execute("update hc_staff set ends=? where place=? and person=? and ends is null", (t, place, person))
+        s.db.execute("insert into hc_staff values(?,?,?,?,null)", (place, person, role, t))
+        s.db.commit()
+        s._say(s._place(place)["merchant"], "role_given", place=place, role=role)
+
+    def end_staff(s, place, person, by, now=None):
+        t = s._t(now)
+        if s.role_at(place, by, t) != "owner" or by == person:
+            raise PermissionError("another owner does this")
+        s.db.execute("update hc_staff set ends=? where place=? and person=? and ends is null", (t, place, person))
+        s.db.commit()
+
+    def role_at(s, place, person, t):
+        r = s.db.execute("select role from hc_staff where place=? and person=? and starts<=? and (ends is null or ends>?) order by rowid desc", (place, person, t, t)).fetchone()
+        return r[0] if r else None
+
+    def add_device(s, place, device, kind, by, now=None):
+        """Gives the device its own short code: every entry it writes carries it, so two devices never make the same number."""
+        t = s._t(now)
+        s._place(place)
+        if kind not in H.REG["device_kinds"]:
+            raise ValueError("unknown kind of device")
+        if s.role_at(place, by, t) not in ("owner", "clinical_lead"):
+            raise PermissionError("role")
+        if s.db.execute("select 1 from hc_devices where device=?", (device,)).fetchone():
+            raise ValueError("this device already belongs to a place")
+        code = f"d{s._next('device')}"
+        s.db.execute("insert into hc_devices values(?,?,?,?,?,null)", (device, place, kind, code, t))
+        s.db.commit()
+        return code
+
+    def end_device(s, place, device, by, now=None):
+        """A lost or sold device gets nothing more. What it wrote before stays."""
+        t = s._t(now)
+        if s.role_at(place, by, t) not in ("owner", "clinical_lead"):
+            raise PermissionError("role")
+        s.db.execute("update hc_devices set ends=? where place=? and device=? and ends is null", (t, place, device))
+        s.db.commit()
+
+    def _device(s, device, t):
+        r = s.db.execute("select place, kind, code from hc_devices where device=? and (ends is null or ends>?)", (device, t)).fetchone()
+        if not r:
+            raise PermissionError("this device is not connected")
+        return {"place": r[0], "kind": r[1], "code": r[2]}
+
+    # ---- entries in
+    def _owner(s, place, p):
+        return f"{place}/{p}"
+
+    def _add(s, place, op):
+        owner, text = s._owner(place, op["p"]), H.text(op)
+        box = s._lock(owner, text)
+        last = s.db.execute("select n, chain from hc_rows where place=? order by n desc limit 1", (place,)).fetchone() or (0, "")
+        n, bh = last[0] + 1, _h(box)
+        s.db.execute("insert into hc_rows values(?,?,?,?,?,?,?)", (place, n, op["id"], owner, box, bh, _h(f"{last[1]}|{n}|{op['id']}|{bh}")))
+        if op["kind"] == "joined":
+            s.db.execute("insert or replace into hc_joined values(?,?,?)", (place, op["d"].get("gone"), op["p"]))
+        return n
+
+    def _aside(s, place, device, op, why, t):
+        text = json.dumps(op, ensure_ascii=False, sort_keys=True, default=str)[: 2 * H.ENTRY["most_bytes"]]
+        ref = _h(f"{place}|{why}|{text}")[:32]
+        if not s.db.execute("select 1 from hc_aside where id=?", (ref,)).fetchone():
+            s.db.execute("insert into hc_aside values(?,?,?,?,?,?,null)", (ref, place, device, t, why, s._lock(f"aside/{place}", text)))
+
+    def take(s, device, entries, now=None):
+        """What a device brings. The answer names every entry the cloud has, so the device can let its own copy of the queue go; one that
+        was set aside is named with its reason and is never lost."""
+        t = s._t(now)
+        dev = s._device(device, t)
+        place = dev["place"]
+        if not isinstance(entries, list) or len(entries) > H.ENTRY["most_in_a_batch"]:
+            raise ValueError("too many at once")
+        got, aside, added = [], [], 0
+        known = {r[0] for r in s.db.execute("select distinct owner from hc_rows where place=?", (place,))}
+        for op in entries:
+            why = H.shape(op) or s._why(place, dev, op, known)
+            if why == "same":
+                got.append(op["id"])
+            elif why:
+                s._aside(place, device, op, why, t)
+                aside.append({"id": op.get("id") if isinstance(op, dict) else None, "why": why})
+            else:
+                s._add(place, op)
+                known.add(s._owner(place, op["p"]))
+                got.append(op["id"])
+                added += 1
+        if added and s.db.execute("select 1 from hc_aside where place=? and why='person_unknown' and settled is null", (place,)).fetchone():
+            added += s._found(place, known)
+        s.db.commit()
+        if added or aside:
+            s._say(s._place(place)["merchant"], "entries_taken", place=place, added=added, set_aside=len(aside))
+        ahead = max((op["at"] for op in entries if isinstance(op, dict) and isinstance(op.get("at"), int)), default=0) - t // 60
+        return {"got": got, "aside": aside, "clock_ahead": ahead > H.ENTRY["clock_ahead_minutes"]}
+
+    def _found(s, place, known):
+        """Entries that came before the person they belong to are taken in by themselves once that person is here."""
+        n = 0
+        for ref, box in s.db.execute("select id, box from hc_aside where place=? and why='person_unknown' and settled is null order by rowid", (place,)).fetchall():
+            op = json.loads(s._open(f"aside/{place}", box))
+            if s._owner(place, op["p"]) in known:
+                why = s._why(place, {"kind": "staff"}, op, known)
+                if why is None:
+                    s._add(place, op)
+                    n += 1
+                if why in (None, "same"):
+                    s.db.execute("update hc_aside set settled='by itself' where id=?", (ref,))
+        return n
+
+    def _why(s, place, dev, op, known):
+        r = s.db.execute("select owner, box from hc_rows where place=? and oid=?", (place, op["id"])).fetchone()
+        if r:
+            return "same" if s._open(r[0], r[1]) in (H.text(op), None) else "changed"
+        # the writing device must be, or have been, one of this place; a colleague's tablet may carry its entries here
+        w = s.db.execute("select kind from hc_devices where place=? and code=?", (place, op["id"].rsplit(":", 1)[0])).fetchone()
+        if not w or (dev["kind"] != "staff" and op["id"].rsplit(":", 1)[0] != dev["code"]):
+            return "device"
+        if op["p"] and op["kind"] != "patient" and s._owner(place, op["p"]) not in known:
+            return "person_unknown"
+        if H.KINDS[op["kind"]].get("by") == "person":
+            return "not_the_person"
+        return None if H.may_write(op, w[0], s.role_at(place, op["by"], op["at"] * 60)) else "role"
+
+    def set_aside(s, place, by, now=None):
+        """For the clinical lead: what did not fit, and why. The oldest first."""
+        if s.role_at(place, by, s._t(now)) not in ("owner", "clinical_lead"):
+            raise PermissionError("role")
+        return [{"ref": r[0], "at": r[1], "why": r[2], "entry": json.loads(s._open(f"aside/{place}", r[3]))}
+                for r in s.db.execute("select id, at, why, box from hc_aside where place=? and settled is null order by at, rowid", (place,))]
+
+    def settle_aside(s, place, by, ref, take_in, now=None):
+        """A named clinical lead takes it in as it is, or leaves it out. A changed entry is never taken in over the first one."""
+        t = s._t(now)
+        if s.role_at(place, by, t) != "clinical_lead":
+            raise PermissionError("role")
+        r = s.db.execute("select why, box from hc_aside where id=? and place=? and settled is null", (ref, place)).fetchone()
+        if not r:
+            raise KeyError("unknown")
+        if take_in:
+            if r[0] not in ("role", "person_unknown"):
+                raise ValueError("this one cannot be taken in")
+            op = json.loads(s._open(f"aside/{place}", r[1]))
+            if not s.db.execute("select 1 from hc_rows where place=? and oid=?", (place, op["id"])).fetchone():
+                s._add(place, op)
+        s.db.execute("update hc_aside set settled=? where id=?", (f"{by}:{'in' if take_in else 'out'}", ref))
+        s.db.commit()
+
+    # ---- entries out
+    def _rows(s, place, after=0, most=None, owner=None):
+        q, a = "select n, owner, box from hc_rows where place=? and n>?", [place, after]
+        if owner:
+            q, a = q + " and owner=?", a + [owner]
+        q += " order by n" + (f" limit {int(most)}" if most else "")
+        return [(n, json.loads(x)) for n, o, b in s.db.execute(q, a).fetchall() if (x := s._open(o, b)) is not None]
+
+    def give(s, device, after=0, now=None):
+        """Everything of its own place that the device does not have yet, in the cloud's order. Kiosks and screens get nothing."""
+        dev = s._device(device, s._t(now))
+        if dev["kind"] != "staff":
+            return {"entries": [], "at": after, "more": False}
+        most = H.ENTRY["most_in_an_answer"]
+        rows = s._rows(dev["place"], after, most)
+        end = s.db.execute("select max(n) from hc_rows where place=?", (dev["place"],)).fetchone()[0] or 0
+        at = s.db.execute("select max(n) from (select n from hc_rows where place=? and n>? order by n limit ?)", (dev["place"], after, most)).fetchone()[0] or after
+        return {"entries": [op for _, op in rows], "at": at, "more": at < end}
+
+    def verify(s, place):
+        """True while nothing in the place's log was changed, taken out or put in between."""
+        last = ""
+        for i, (n, oid, box, bh, chain) in enumerate(s.db.execute("select n, oid, box, bh, chain from hc_rows where place=? order by n", (place,)), 1):
+            if n != i or chain != _h(f"{last}|{n}|{oid}|{bh}") or (box is not None and _h(box) != bh):
+                return False
+            last = chain
+        return True
+
+    def _record(s, place, p):
+        """Everything of one person here. Records that a named person joined are one record."""
+        up = dict(s.db.execute("select gone, keep from hc_joined where place=?", (place,)).fetchall())
+
+        def root(x):
+            seen = set()
+            while x in up and x not in seen:
+                seen.add(x)
+                x = up[x]
+            return x
+        same = {p} | {x for x in set(up) | set(up.values()) if root(x) == root(p)}
+        return [op for _, op in sorted((r for x in same for r in s._rows(place, owner=s._owner(place, x))), key=lambda r: r[0])]
+
+    # ---- the person
+    def person_code(s, place, by, p, now=None):
+        """Reception hands the person a code, on paper or on their own phone. It works once and not for long."""
+        t = s._t(now)
+        role = s.role_at(place, by, t)
+        if role not in H.CARE["can"]["register"]:
+            raise PermissionError("role")
+        if not s.db.execute("select 1 from hc_rows where place=? and owner=?", (place, s._owner(place, p))).fetchone():
+            raise KeyError("unknown")
+        code = "".join(secrets.choice("23456789ABCDEFGHJKMNPQRSTVWXYZ") for _ in range(10))
+        s.db.execute("insert into hc_codes values(?,?,?,?)", (lookup_digest(code), place, p, t + 60 * H.REG["person"]["code_minutes"]))
+        s.db.commit()
+        return code
+
+    def link(s, account, code, now=None):
+        """The person's own LynkOmni account and this place's record of them belong together from now on."""
+        d = lookup_digest(str(code).strip().upper())
+        r = s.db.execute("select place, p, ends from hc_codes where code=?", (d,)).fetchone()
+        s.db.execute("delete from hc_codes where code=?", (d,))
+        if not r or r[2] < s._t(now):
+            s.db.commit()
+            raise PermissionError("this code does not work")
+        s.db.execute("insert or ignore into hc_links values(?,?,?)", (account, r[0], r[1]))
+        s.db.commit()
+        return r[0]
+
+    def _links(s, account):
+        return s.db.execute("select place, p from hc_links where account=? order by rowid", (account,)).fetchall()
+
+    def mine(s, account):
+        """The person's own record from every place that is linked. A dangerous result says that a person will call, until one has."""
+        out = []
+        for place, p in s._links(account):
+            ops = s._record(place, p)
+            wait = H.not_told(ops)
+            out.append({"place": place, "p": p, "entries": [x for op in ops if (x := H.for_person(op, wait)) is not None]})
+        return out
+
+    def _own(s, place, by, p, kind, d, t):
+        op = {"id": f"{s._place(place)['code']}:{s._next('own/' + place)}", "at": t // 60, "by": by, "p": p, "kind": kind, "d": d}
+        s._add(place, op)
+        return op
+
+    def share(s, account, to, until, topics=(), now=None):
+        """Only the person lets another place read, until a day, and may stop it at any time. Extra-locked notes need their own yes."""
+        t = s._t(now)
+        s._place(to)
+        if not t < until <= t + H.REG["other_place"]["most_days"] * DAY:
+            raise ValueError("needs_an_end")
+        if set(topics) - set(H.CARE["locked_topics"]):
+            raise ValueError("unknown topic")
+        if not s._links(account):
+            raise KeyError("no record is linked")
+        s.db.execute("insert or replace into hc_shares values(?,?,?,?)", (account, to, int(until), json.dumps(sorted(topics))))
+        for place, p in s._links(account):
+            if place != to:
+                s._own(place, f"person:{p}", p, "share", {"place": to, "until": int(until) // 60}, t)
+        s.db.commit()
+        s._say(s._place(to)["merchant"], "shared_with", place=to)
+
+    def stop(s, account, to, now=None):
+        t = s._t(now)
+        if s.db.execute("delete from hc_shares where account=? and place=?", (account, to)).rowcount:
+            for place, p in s._links(account):
+                if place != to:
+                    s._own(place, f"person:{p}", p, "unshare", {"place": to}, t)
+        s.db.commit()
+
+    def _look(s, place, by, role, p, account, t, what, why=None):
+        s.db.execute("insert into hc_looks values(?,?,?,?,?,?,?,?)", (place, by, role, s._owner(place, p) if p else None, account, t, what,
+                                                                     s._lock(f"look/{account}", why) if why else None))
+
+    def from_elsewhere(s, place, by, p, now=None):
+        """What the person's other places wrote, for one member of staff, while the person lets this place read. Only the parts that
+        person's role may see, and the look is written down. After the share ends there is nothing new to read."""
+        t = s._t(now)
+        role = s.role_at(place, by, t)
+        parts = set(H.CARE["roles"].get(role, []))
+        r = s.db.execute("select l.account, h.topics from hc_links l join hc_shares h on h.account=l.account and h.place=l.place where l.place=? and l.p=? and h.ends>?", (place, p, t)).fetchone()
+        if not parts - {"admin"} or not r:
+            raise PermissionError("not_shared" if parts else "role")
+        topics, out = json.loads(r[1]), []
+        for other, q in s._links(r[0]):
+            if other != place:
+                out.append({"place": other, "p": q, "entries": [op for op in s._record(other, q) if H.for_other_place(op, topics) and
+                                                               ("locked" if H.locked(op) else H.KINDS[op["kind"]]["part"]) in parts]})
+        s._look(place, by, role, p, r[0], t, "elsewhere")
+        s.db.commit()
+        return out
+
+    def emergency_code(s, account):
+        """Printed on the person's emergency card. A new one ends the old one."""
+        code = "".join(secrets.choice("23456789ABCDEFGHJKMNPQRSTVWXYZ") for _ in range(16))
+        s.db.execute("delete from hc_cards where account=?", (account,))
+        s.db.execute("insert into hc_cards values(?,?)", (lookup_digest(code), account))
+        s.db.commit()
+        return code
+
+    def emergency(s, place, by, code, why, now=None):
+        """A life is at risk and the person cannot say yes: only allergies, medicines and the card's own facts, with a reason, and the
+        person sees who looked and why."""
+        t = s._t(now)
+        role = s.role_at(place, by, t)
+        if role not in H.CARE["can"]["break_glass"]:
+            raise PermissionError("role")
+        if not str(why or "").strip():
+            raise ValueError("reason")
+        r = s.db.execute("select account from hc_cards where code=?", (lookup_digest(str(code).strip().upper()),)).fetchone()
+        if not r:
+            raise KeyError("unknown")
+        E, allergies, medicines, facts = H.REG["emergency"], set(), set(), {}
+        for other, q in s._links(r[0]):
+            for op in s._record(other, q):
+                if op["kind"] == "allergy":
+                    allergies.add(op["d"]["to"])
+                elif op["kind"] == "rx":
+                    medicines.add(op["d"]["item"])
+                elif op["kind"] == "field" and op["d"]["field"] in E["fields"]:
+                    facts.setdefault(op["d"]["field"], set()).add(op["d"]["value"])
+        s._look(place, by, role, None, r[0], t, "emergency", str(why).strip())
+        s.db.commit()
+        s._say(s._place(place)["merchant"], "emergency_look", place=place)
+        return {"allergies": sorted(allergies), "medicines": sorted(medicines), **{k: sorted(v) for k, v in facts.items()}}
+
+    def looks(s, account):
+        """Everybody who looked: in the person's own places, from another place, and in an emergency with its reason. The newest first."""
+        out = []
+        for place, p in s._links(account):
+            out += [{"place": place, "by": op["by"], "at": op["at"] * 60, "what": "emergency" if op["d"].get("glass") else "record", "why": op["d"].get("glass")} for op in s._record(place, p) if op["kind"] == "look"]
+        out += [{"place": r[0], "by": r[1], "at": r[2], "what": r[3], "why": s._open(f"look/{account}", r[4]) if r[4] else None}
+                for r in s.db.execute("select place, person, at, what, why from hc_looks where account=?", (account,))]
+        return sorted(out, key=lambda x: -x["at"])
+
+    # ---- keeping and erasing
+    def erase(s, place, p, asked, approved, now=None):
+        """Two different people. A practice record goes at once. A real one is kept as long as the country's law says, and while that law
+        is not confirmed it is not deleted. The person's key goes, so nothing readable is left, and the chain still proves the rest."""
+        t, pl = s._t(now), s._place(place)
+        for x in (asked, approved):
+            if s.role_at(place, x, t) not in ("owner", "privacy", "clinical_lead"):
+                raise PermissionError("role")
+        if asked == approved:
+            raise PermissionError("another_person")
+        if not pl["practice"]:
+            years = (s.countries.get(pl["country"]) or {}).get("keep_years")
+            last = max((op["at"] for op in s._record(place, p)), default=0) * 60
+            if not years or t < last + years * 366 * DAY:
+                raise PermissionError("kept_by_law")
+        owners = {s._owner(place, op["p"]) for op in s._record(place, p)}
+        for o in owners:
+            s.db.execute("update hc_rows set box=null where owner=?", (o,))
+            s.db.execute("delete from hc_keys where owner=?", (o,))
+        s.db.execute("delete from hc_links where place=? and p=?", (place, p))
+        s.db.commit()
+        s._say(pl["merchant"], "record_erased", place=place)
+        return len(owners)
+
+    # ---- insurers and suppliers
+    def org_asks(s, org, kind, country, licence_to):
+        if kind not in H.REG["organisations"] or kind == "approve_people":
+            raise ValueError("unknown kind")
+        s.db.execute("insert or replace into hc_orgs values(?,?,?,?,'[]')", (org, kind, country, int(licence_to)))
+        s.db.commit()
+
+    def org_yes(s, org, staff):
+        """Two different people at LynkOmni read the licence before any letter goes to or from it."""
+        r = s.db.execute("select yes from hc_orgs where org=?", (org,)).fetchone()
+        if not r:
+            raise KeyError("unknown")
+        yes = sorted(set(json.loads(r[0])) | {staff})
+        s.db.execute("update hc_orgs set yes=? where org=?", (json.dumps(yes), org))
+        s.db.commit()
+        return len(yes) >= H.REG["organisations"]["approve_people"]
+
+    def _org(s, org, kind, t):
+        r = s.db.execute("select kind, licence_to, yes from hc_orgs where org=?", (org,)).fetchone()
+        if not r or r[0] != kind or len(json.loads(r[2])) < H.REG["organisations"]["approve_people"]:
+            raise PermissionError(f"this {kind} is not connected")
+        if r[1] < t:
+            raise PermissionError("licence")
+
+    def _side(s, org, what, t):
+        if what == "place":
+            s._place(org)
+        else:
+            s._org(org, what, t)
+
+    def _letter(s, kind, lid, sender, receiver):
+        r = s.db.execute("select state, box from hc_letters where kind=? and id=? and sender=? and receiver=?", (kind, lid, sender, receiver)).fetchone()
+        return None if not r else {"state": r[0], **json.loads(s._open(f"letter/{sender}", r[1]))}
+
+    def _write(s, kind, lid, sender, receiver, state, x, t):
+        text = H.text({"body": x["body"], "history": x["history"]})
+        s.db.execute("insert or replace into hc_letters values(?,?,?,?,?,?,?,?)", (kind, lid, sender, receiver, state, s._lock(f"letter/{sender}", text), _h(text), s._next("letter")))
+        s._say(sender, "letter_moved", kind=kind, state=state)
+
+    def send(s, sender, kind, receiver, body, now=None):
+        """A letter goes once. Sent again by a device that was offline it changes nothing; with other words it is refused."""
+        t = s._t(now)
+        why = H.letter_problem(kind, body)
+        if why:
+            raise ValueError(why)
+        L = H.LETTERS[kind]
+        s._side(sender, L["from"], t)
+        s._side(receiver, L["to"], t)
+        old = s._letter(kind, body["id"], sender, receiver)
+        if old:
+            if old["body"] != body:
+                raise ValueError("changed")
+            return {"state": old["state"], "again": True}
+        s._write(kind, body["id"], sender, receiver, L["start"], {"body": body, "history": [{"state": L["start"], "at": t, "by": None, "d": {}}]}, t)
+        s.db.commit()
+        return {"state": L["start"], "again": False}
+
+    def answer(s, org, kind, lid, other, to, d, now=None):
+        """The next step of a letter, by the side whose step it is. The payment partner's step is never written here."""
+        t, L = s._t(now), H.LETTERS[kind]
+        for sender, receiver, side in ((org, other, "from"), (other, org, "to")):
+            x = s._letter(kind, lid, sender, receiver)
+            if x:
+                break
+        else:
+            raise KeyError("unknown")
+        s._side(org, L["from"] if side == "from" else L["to"], t)
+        last = x["history"][-1]
+        if x["state"] == to and last["d"] == d:
+            return {"state": to, "again": True}
+        why = H.answer_problem(kind, x["state"], to, side, d, x["body"], [(h["state"], h["by"]) for h in x["history"]])
+        if why:
+            raise ValueError(why)
+        x["history"].append({"state": to, "at": t, "by": d.get("by"), "d": d})
+        s._write(kind, lid, sender, receiver, to, x, t)
+        s.db.commit()
+        return {"state": to, "again": False}
+
+    def inbox(s, org, after=0, now=None):
+        """Every letter to or from this organisation that changed since, each once, as it stands now."""
+        out = []
+        for kind, lid, a, b, state, box, n in s.db.execute("select kind, id, sender, receiver, state, box, changed from hc_letters where (sender=? or receiver=?) and changed>? order by changed", (org, org, after)).fetchall():
+            x = json.loads(s._open(f"letter/{a}", box))
+            out.append({"n": n, "kind": kind, "id": lid, "from": a, "to": b, "state": state, "body": x["body"], "history": x["history"]})
+        return {"letters": out, "at": out[-1]["n"] if out else after}
+
+    def recall(s, supplier, batch, item, why, now=None):
+        """A letter to every place this supplier sent the batch to, from the cloud's own list of what was sent."""
+        t = s._t(now)
+        s._org(supplier, "supplier", t)
+        places = set()
+        for place, lid, box in s.db.execute("select sender, id, box from hc_letters where kind='supply' and receiver=?", (supplier,)).fetchall():
+            for h in json.loads(s._open(f"letter/{place}", box))["history"]:
+                if any(b.get("batch") == batch for b in h["d"].get("batches", [])):
+                    places.add(place)
+        for place in sorted(places):
+            s.send(supplier, "recall", place, {"id": f"{batch}", "batch": batch, "item": item, "why": why}, now=t)
+        return sorted(places)
+
+    def recall_open(s, supplier, batch):
+        """The places that have not answered yet. A recall is never finished while there is one."""
+        return [r[0] for r in s.db.execute("select receiver from hc_letters where kind='recall' and sender=? and id=? and state<>'kept' order by receiver", (supplier, batch))]
+
+    def prepare_pay(s, insurer, place, by, now=None):
+        """Every approved claim of one place that is in no other run, as one payment."""
+        s._org(insurer, "insurer", s._t(now))
+        busy = {i for r in s.db.execute("select ids from hc_runs where insurer=? and place=? and state<>'failed'", (insurer, place)) for i in json.loads(r[0])}
+        ids, cents = [], 0
+        for lid, box in s.db.execute("select id, box from hc_letters where kind='claim' and sender=? and receiver=? and state in ('approved','part_approved') order by id", (place, insurer)).fetchall():
+            if lid not in busy:
+                ids.append(lid)
+                cents += json.loads(s._open(f"letter/{place}", box))["history"][-1]["d"]["pays"]
+        if not ids or not by:
+            raise ValueError("nothing")
+        ref = f"HP-{s._next('run')}"
+        s.db.execute("insert into hc_runs values(?,?,?,?,?,?,null,'prepared')", (ref, insurer, place, json.dumps(ids), cents, by))
+        s.db.commit()
+        return {"ref": ref, "claims": ids, "cents": cents}
+
+    def release_pay(s, insurer, ref, by, now=None):
+        s._org(insurer, "insurer", s._t(now))
+        r = s.db.execute("select place, cents, prepared, state from hc_runs where ref=? and insurer=?", (ref, insurer)).fetchone()
+        if not r or r[3] != "prepared":
+            raise KeyError("unknown")
+        if not by or by == r[2]:
+            raise PermissionError("another_person")
+        if not s.rail.pay(ref, insurer, r[0], r[1])["ok"]:
+            raise RuntimeError("the payment partner did not take it")
+        s.db.execute("update hc_runs set released=?, state='released' where ref=?", (by, ref))
+        s.db.commit()
+
+    def partner_paid(s, ref, ok, now=None):
+        """The payment partner's own answer, once. Only this makes a claim paid; a failed payment frees its claims."""
+        t = s._t(now)
+        r = s.db.execute("select insurer, place, ids, state from hc_runs where ref=?", (ref,)).fetchone()
+        if not r or r[3] == "prepared":
+            raise KeyError("unknown")
+        if r[3] != "released":
+            return r[3]
+        state = "paid" if ok else "failed"
+        s.db.execute("update hc_runs set state=? where ref=?", (state, ref))
+        for lid in json.loads(r[2]) if ok else []:
+            x = s._letter("claim", lid, r[1], r[0])
+            x["history"].append({"state": "paid", "at": t, "by": None, "d": {}})
+            s._write("claim", lid, r[1], r[0], "paid", x, t)
+        s.db.commit()
+        return state

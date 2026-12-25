@@ -2,7 +2,8 @@
  *  /ideas). The picture: every rule checked on the device (ts/src/picturefile.ts) and again by the cloud (services/images.py), moved and
  *  zoomed before it is kept, shown to nobody else before the safety scan, and seen only by whom the person chose. The ideas come from the
  *  shared LynkFeedback part (ts/src/ideasview.ts). Words: web/shell (bd_me_) and web/ideas (fk_); styles web/shell/rewards.css. */
-import { avatarHtml, markedPictureHtml, pictureProblemsHtml, pictureRulesHtml, type PicProblem } from "./brandview.js";
+import { markedPictureHtml, pictureProblemsHtml, pictureRulesHtml, type PicProblem } from "./brandview.js";
+import { avatarHtml } from "./avatar.js";
 import { IDEAS, IDEA_SERVICES } from "./ideas.generated.js";
 import { ideasSheetHtml, type IdeasHost } from "./ideasview.js";
 import { menuRecentOn, setMenuRecentOn } from "./menuorder.js";

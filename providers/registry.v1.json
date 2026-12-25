@@ -207,6 +207,10 @@
     {
      "file": "ts/src/explive.ts",
      "token": "SandboxPayoutRail"
+    },
+    {
+     "file": "services/health.py",
+     "token": "SandboxRail"
     }
    ],
    "when_off": {
@@ -2394,6 +2398,10 @@
     {
      "file": "services/six_partners.py",
      "token": "SandboxRentInsurance"
+    },
+    {
+     "file": "ts/src/propertylinks.ts",
+     "token": "LkSandboxInsurer"
     }
    ],
    "when_off": {
@@ -2429,13 +2437,17 @@
     {
      "file": "services/six_partners.py",
      "token": "SandboxPropertyListings"
+    },
+    {
+     "file": "ts/src/propertylinks.ts",
+     "token": "LkSandboxSites"
     }
    ],
    "when_off": {
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "SIX SERVICES UPDATE 69.6: LynkProperty adverts on other sites.",
+   "notes": "SIX SERVICES UPDATE 69.6: LynkProperty ads on other sites.",
    "integrate": [
     "Sign the agreement through the Partner Hub and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",
@@ -3490,6 +3502,10 @@
     {
      "file": "ts/src/billsinlive.ts",
      "token": "SandboxDocReader"
+    },
+    {
+     "file": "ts/src/propertyread.ts",
+     "token": "LqSandboxReader"
     }
    ],
    "when_off": {
@@ -3921,6 +3937,115 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "none"
+  },
+  {
+   "id": "toll_network",
+   "name": "Toll networks (one tag on other operators' roads)",
+   "kind": "toll_network",
+   "used_by": [
+    "toll_network"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.gate_partners:TollNetwork",
+   "sandbox": "services.gate_partners:SandboxTollNetwork",
+   "needed_from_provider": [
+    "agreement as a toll operator in the country's toll network",
+    "list of accepted and refused tags, and how often it is refreshed",
+    "format for sending trips and reading the answers",
+    "settlement terms and fees, shown to the operator first",
+    "sandbox and live access"
+   ],
+   "placeholders": [
+    {
+     "file": "services/gate_partners.py",
+     "token": "SandboxTollNetwork"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "GATE UPDATE (blueprint 90): private gates and car parks need none. LynkOmni never holds the toll; only the network's own answer pays a trip.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed after the lawyer's check of the country's toll or zone rules, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "emission_register",
+   "name": "Official emission classes of vehicles",
+   "kind": "emission_register",
+   "used_by": [
+    "emission_register"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.gate_partners:EmissionRegister",
+   "sandbox": "services.gate_partners:SandboxEmissionRegister",
+   "needed_from_provider": [
+    "access agreement or open data terms of the vehicle register",
+    "the emission class for one vehicle, and never its owner",
+    "how often the data is refreshed, and its attribution rules",
+    "price inside the plan or shown first"
+   ],
+   "placeholders": [
+    {
+     "file": "services/gate_partners.py",
+     "token": "SandboxEmissionRegister"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "GATE UPDATE (blueprint 90): for zones that charge or allow by emission class. A class nobody can give is unknown and is never guessed; without a partner the site keeps its own list.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed after the lawyer's check of the country's toll or zone rules, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "ad_platforms",
+   "name": "Outside advertising platforms (Facebook and Instagram, Google and YouTube, TikTok and the others)",
+   "kind": "ad_platform",
+   "used_by": [
+    "ads_outside"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.ad_platforms:AdPlatform",
+   "sandbox": "services.ad_platforms:SandboxAdPlatform",
+   "needed_from_provider": [
+    "app review and company verification at each platform",
+    "permission to manage a business's own ad account",
+    "campaign, limit, result and refusal-reason API",
+    "sandbox and live API keys"
+   ],
+   "placeholders": [
+    {
+     "file": "services/ad_platforms.py",
+     "token": "SandboxAdPlatform"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkAds (owner, 2026-12-25): the business uses its own account and the platform charges it directly; LynkOmni pays and holds nothing. Each platform joins on its own through the Partner Hub. Never betting ads.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
   }
  ],
  "later": [
@@ -4642,27 +4767,27 @@
    "name": "The lawyer clears the LynkAds names",
    "blocks": [],
    "status": "pending",
-   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or advert until the lawyer clears LynkAds and its parts Manager, Campaign, Spot, Studio, Earn, Social, Search, Video, Direct, Network and Insights.",
+   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or ad until the lawyer clears LynkAds and its parts Manager, Campaign, Spot, Studio, Earn, Social, Search, Video, Direct, Network and Insights.",
    "placeholders": [],
    "done_when": "The lawyer's written yes is kept; then the product mark and picture are made, the plan of services/billing.py APPROVED_PLANS moves into FAMILIES, and the product page may be built.",
-   "blocks_note": "LynkAds' product mark, picture, billing family, product page, domain and adverts"
+   "blocks_note": "LynkAds' product mark, picture, billing family, product page, domain and ads"
   },
   {
    "id": "lynkquery_name_clearance",
    "name": "The lawyer clears the name LynkQuery",
    "blocks": [],
    "status": "pending",
-   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or advert until the lawyer clears LynkQuery.",
+   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or ad until the lawyer clears LynkQuery.",
    "placeholders": [],
    "done_when": "The lawyer's written yes is kept; then the product mark and picture are made, the plan of services/billing.py APPROVED_PLANS moves into FAMILIES, and the product page may be built.",
-   "blocks_note": "LynkQuery's product mark, picture, billing family, product page, domain and adverts"
+   "blocks_note": "LynkQuery's product mark, picture, billing family, product page, domain and ads"
   },
   {
    "id": "lynkrian_name_clearance",
    "name": "The lawyer clears the LynkRian names",
    "blocks": [],
    "status": "pending",
-   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or advert until the lawyer clears LynkRian, LynkRian Zap, Flex, Volt and Crux, and every model licence.",
+   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or ad until the lawyer clears LynkRian, LynkRian Zap, Flex, Volt and Crux, and every model licence.",
    "placeholders": [],
    "done_when": "The lawyer's written yes is kept; then the name joins catalog/names.v1.json, its page /assistant/lynkrian is built and LynkAssist may say Powered by LynkRian.",
    "blocks_note": "LynkRian's name on any screen, its page and its mark"
@@ -4672,10 +4797,10 @@
    "name": "The lawyer clears the LynkMedix names",
    "blocks": [],
    "status": "pending",
-   "why_not_now": "The owner's locked rule (24 December 2026): no logo, domain or advert until the lawyer clears the names LynkMedix Care, Cover, Supply, Bundle, Sponsor, Enterprise and Study, and Works with LynkMedix.",
+   "why_not_now": "The owner's locked rule (24 December 2026): no logo, domain or ad until the lawyer clears the names LynkMedix Care, Cover, Supply, Bundle, Sponsor, Enterprise and Study, and Works with LynkMedix.",
    "placeholders": [],
    "done_when": "The lawyer's written yes for each name is kept; then the product mark and picture are made, the billing families join the registers and the product page may be built.",
-   "blocks_note": "LynkMedix's product mark, picture, billing families, product page, domain and adverts"
+   "blocks_note": "LynkMedix's product mark, picture, billing families, product page, domain and ads"
   },
   {
    "id": "medix_first_patient",
@@ -4806,6 +4931,50 @@
    "why_not_now": "Each store (npm, PyPI, RubyGems, Packagist, Maven Central, NuGet) needs an account in CruxOmni Group's name (owner action). The kits work today as files with their marks.",
    "placeholders": [],
    "done_when": "Each kit is published from the build by the store's own signed way, without a key kept in the repository, and the documentation shows the one command for each language."
+  },
+  {
+   "id": "health_store_keys",
+   "name": "LynkMedix's record store: the master key in a key service",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "There is no cloud account yet (owner action, Google Cloud account); until then the key comes from the environment or is new for each run, and no real patient's record is kept (medix_first_patient).",
+   "placeholders": [
+    {
+     "file": "services/health.py",
+     "token": "PLACEHOLDER"
+    }
+   ],
+   "done_when": "The master key is made, held and turned over inside the cloud's key service, never leaves it, every use is logged, and tests prove that an old day still opens after a turn-over and that no day opens with a wrong key."
+  },
+  {
+   "id": "video_processing",
+   "name": "Making ads' videos smaller and taking their sound out",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Shrinking a video needs LynkOmni's own media workers in the cloud; the sandbox keeps the video as it came and the pages play it muted.",
+   "placeholders": [
+    {
+     "file": "services/ad_files.py",
+     "token": "SandboxVideoWork"
+    }
+   ],
+   "done_when": "Every ad video is kept without sound, in the sizes each place needs, small enough for a slow network, with no location or camera data.",
+   "blocks_note": "showing real advertisers' videos"
+  },
+  {
+   "id": "video_safety_scan",
+   "name": "LynkOmni's own safety scan for videos",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The scan runs on LynkOmni's own servers in production; the sandbox answers clean so the screens can be tried.",
+   "placeholders": [
+    {
+     "file": "services/ad_files.py",
+     "token": "SandboxVideoSafety"
+    }
+   ],
+   "done_when": "Every video is scanned picture by picture on LynkOmni's own servers before anyone else sees it, and anything doubtful waits for a person.",
+   "blocks_note": "showing real advertisers' videos"
   }
  ],
  "user_actions": [
