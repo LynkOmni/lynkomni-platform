@@ -290,3 +290,6 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .hf-days { display: flex; align-items: flex-end; gap: 2px; block-size: 120px; border-block-end: 1px solid var(--border-strong); } .hf-day { flex: 1 1 0; min-inline-size: 0; block-size: 100%; display: flex; align-items: flex-end; }
 .hf-day i { inline-size: 100%; background: var(--brand-primary); border-start-start-radius: 2px; border-start-end-radius: 2px; } .hf-day i[data-few] { background: transparent; border: 1px dashed var(--border-strong); }
 .hf-ends { display: flex; justify-content: space-between; margin: 0; color: var(--text-secondary); font-size: 13px; }
+
+/* a supplier's questions (ts/src/fairpage.ts): every row takes the whole width, so its boxes line up */
+.rows li > .fr-line { flex: 1; min-inline-size: 0; }

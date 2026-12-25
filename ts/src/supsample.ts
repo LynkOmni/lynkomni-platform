@@ -39,7 +39,7 @@ export function suSample(): { today: string; role: "supplier_admin"; view: SuVie
   const au = A.createAuction({ title: "Pallets 2027", lines: [{ sku: "PAL-1", qty: 200_000, unit: "each" }], starts: "2026-12-01T10:00", ends: "2026-12-01T11:00", ceiling: 300_000, step: 5_000, target: 250_000, shows: "rank_and_best", near: 5, extend: 5, maxExtensions: 3, invited: [reg, "Northgate Supplies"] }, "u-staff").id!;
   time = "2026-12-01T10:20"; A.auctionBid(me, reg, au, [1_400]); A.auctionBid(other, S.reg("Northgate Supplies")!.id, au, [1_350]);
   // The questions about people and planet: answered in part, one with a plan.
-  const F = new LiveFair(S); F.ask(reg, "u-buyer"); for (const { id } of FAIR.questions) if (id !== "energy" && id !== "water") F.answer(reg, id, { answer: id === "waste" ? "no" : "yes", ref: id === "waste" ? "" : "LODOC-2001-0001-5006" }, me);
+  const F = new LiveFair(S); F.ask(reg, "u-buyer"); for (const { id } of FAIR.questions) if (id !== "energy" && id !== "water") F.answer(reg, id, { answer: id === "waste" ? "no" : "yes", ref: id === "waste" ? "" : "LODOC-2001-0001-5003" }, me);
   F.plan(reg, "waste", "Separate cardboard and film", "2027-02-01", "u-buyer");
   return { today: clock.day, role: "supplier_admin", view: P.view(me, reg) as SuView, account: A.viewFor(me, reg) as AcSupplierView, fair: F.forSupplier(reg) };
 }

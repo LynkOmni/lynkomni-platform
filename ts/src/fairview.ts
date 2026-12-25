@@ -11,6 +11,8 @@ import { dayNumber, fromDayNumber } from "./books.js";
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export const FR_PAGES = ["st_fair"] as const;
 export interface FrCtx { t: Tf; icon: (id: string) => string; today: string; src: () => LiveSourcing; sample: () => void; sampleOn: () => boolean }
+/** Sample document references, one for each question. */
+const FR_DOCS = ["LODOC-2001-0001-5003", "LODOC-2001-0001-5011", "LODOC-2001-0001-5029", "LODOC-2001-0001-5037", "LODOC-2001-0001-5045", "LODOC-2001-0001-5052", "LODOC-2001-0001-5060", "LODOC-2001-0001-5078", "LODOC-2001-0001-5086", "LODOC-2001-0001-5094", "LODOC-2001-0001-5102", "LODOC-2001-0001-5110", "LODOC-2001-0001-5128"];
 const frPct = (bp: number | null): string => (bp === null ? "–" : `${Math.trunc(bp / 100)}%`);
 
 export class FrView {
@@ -52,12 +54,12 @@ export class FrView {
     const rate = E.rating(reg).map((x) => `<li><span><strong>${frEsc(x.org)}</strong> · ${frEsc(x.words)}<br><span class="note">${frEsc(this.t("fr_until", { day: x.until }))}</span></span></li>`).join("");
     return `<section class="of-form"><h2>${frEsc(r.name)}</h2>${held.length ? noticeHtml(this.t, { level: "warning", text: this.t("fr_held"), how: this.t("fr_held_how") }) : ""}${this.table(["fr_question", "fr_answer", "su_col_state", "sa_col_action"], lines)}<div class="acl-form">${this.field("why", "sa_f_why", this.t("sa_hint_why"))}</div></section>
       ${planForm}${plans.length ? `<section class="of-form"><h3>${frEsc(this.t("fr_plan"))}</h3>${this.table(["fr_todo", "su_col_state", "sa_col_action"], plans)}</section>` : ""}
-      <section class="of-form"><h3>${frEsc(this.t("fr_rating"))}</h3><p class="note">${frEsc(this.t("fr_rating_how"))}</p>${rate ? `<ul class="rows">${rate}</ul>` : ""}<div class="acl-form">${this.field("org", "fr_org", "Fabrikam")}${this.field("words", "fr_words", this.t("fr_words_hint"))}${this.field("ref", "su_f_ref", "LODOC-1001-0001-3003")}${this.field("until", "gl_f_until", fromDayNumber(dayNumber(this.c.today) + 365), "numeric")}</div><div class="acl-acts">${this.btn("rate", "fr_save")}</div></section>`;
+      <section class="of-form"><h3>${frEsc(this.t("fr_rating"))}</h3><p class="note">${frEsc(this.t("fr_rating_how"))}</p>${rate ? `<ul class="rows">${rate}</ul>` : ""}<div class="acl-form">${this.field("org", "fr_org", "Fabrikam")}${this.field("words", "fr_words", this.t("fr_words_hint"))}${this.field("ref", "su_f_ref", "LODOC-1001-0001-3000")}${this.field("until", "gl_f_until", fromDayNumber(dayNumber(this.c.today) + 365), "numeric")}</div><div class="acl-acts">${this.btn("rate", "fr_save")}</div></section>`;
   }
   /** The labelled sample: one supplier looked at, one held by its own answer. */
   private loadSample(): void {
     this.c.sample(); this.sampled = true; const S = this.c.src(), E = this.fair, R = S.regs.filter((r) => r.state === "approved").slice(0, 2);
-    R.forEach((r, i) => { E.ask(r.id, "u-owner"); for (const { id } of FAIR.questions) E.answer(r.id, id, i && id === "forced_labour" ? { answer: "no" } : id === "chemicals" ? { answer: "not_us", why: this.t("fr_why_hint") } : { answer: "yes", ref: id === "own_suppliers" ? "" : `LODOC-2001-0001-${5000 + FAIR.questions.findIndex((x) => x.id === id)}` }, `portal:${r.id}`); E.send(r.id, `portal:${r.id}`);
+    R.forEach((r, i) => { E.ask(r.id, "u-owner"); for (const { id } of FAIR.questions) E.answer(r.id, id, i && id === "forced_labour" ? { answer: "no" } : id === "chemicals" ? { answer: "not_us", why: this.t("fr_why_hint") } : { answer: "yes", ref: id === "own_suppliers" ? "" : FR_DOCS[FAIR.questions.findIndex((x) => x.id === id)]! }, `portal:${r.id}`); E.send(r.id, `portal:${r.id}`);
       if (!i) for (const { id } of FAIR.questions) if (id !== "own_suppliers") E.look(r.id, id, true, "", "u-owner"); });
     if (R[0]) this.open = R[0].id; if (R[1]) this.open = R[1].id;
   }
