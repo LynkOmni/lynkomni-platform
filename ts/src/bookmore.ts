@@ -52,6 +52,13 @@ export abstract class MpPart<S extends { at: string; id: string; why: string; di
   refunded(id: string): void { const o = this.orders.get(id); if (o) o.back_done = true; }
   /** Steps that wait for somebody else, whom the sandbox plays a little later. */
   waits: readonly string[] = []; later(_act: string, _id: string): MpAsked { return null; }
+  /** Booked without paying online now; the page writes these down. */
+  made: string[] = []; protected free(o: MpOrder): void { if (this.booked(o, 0, "")) { o.state = "booked"; this.made.push(o.id); } }
+  protected choice(text: string, more: string, back = true): string { return `<section class="bc-ask">${this.info(text, "warning")}${this.acts(more, back ? this.btn("choose:money", this.t("bc_l_back")) : "")}</section>`; }
+  protected chips(act: string, label: string, l: readonly (readonly [string, string, string?])[], on: string): string { return `<fieldset class="bc-times" data-order="fixed" data-why="time_size"><legend>${this.e(label)}</legend>${l.map(([v, w, sub]) => `<button type="button" class="bc-time" aria-pressed="${v === on}" data-act="mp:${this.e(act)}:${this.e(v)}">${this.e(w)}${sub ? `<span class="bc-sub">${this.e(sub)}</span>` : ""}</button>`).join("")}</fieldset>`; }
+  protected days(id: string, value: string, n = 7, from = 0): string { return this.pick(id, this.t("bc_day"), value, Array.from({ length: n }, (_, i): [string, string] => { const d = bkDay(this.today(), i + from); return [d, this.date(d)]; })); }
+  protected at(day: string, minute: number): number { return bkAt(day, minute, this.h.zone()); }
+  protected askCancel(o: MpOrder, back: number): string { return this.box(this.t("bc_cancel"), this.info(this.t(back || !o.paid ? "bc_cancel_nothing" : "bc_too_late"), "info", back ? { how: this.t("bc_cancel_free", { amount: this.money(back) }) } : {}), this.btn("cancel", this.t("bo_cancel_booking"), "primary")); }
   coming(): MpOrder[] { return [...this.orders.values()].filter((o) => o.state === "booked"); }
   abstract start(svc: string, day: string): void; abstract html(): string; abstract act(a: string): MpAsked; abstract input(f: string, v: string, on: boolean): void; abstract sample(k: string): MpAsked;
 }
@@ -67,5 +74,7 @@ export class MoreHub {
   input(f: string, v: string, on = false): void { this.part().input(f, v, on); }
   html(): string { const L = this.h.look(); return `<div class="bc">${this.h.online() ? "" : noticeHtml(L.t, { level: "info", text: L.t("bc_offline") })}${this.part().html()}</div>`; }
   address(): string { const S = this.part().S; return `/booking/${this.now}${S.at === "list" ? "" : `?step=${S.at === "order" ? "order" : "offer"}`}`; }
+  /** Bookings made since the last look that needed no payment. */
+  made(): MpOrder[] { return this.parts.flatMap((p) => p.made.splice(0).map((i) => p.orders.get(i)!)); }
   trips(): string { const L = this.h.look(), l = this.parts.flatMap((p) => p.coming()).sort((a, b) => a.at - b.at); return l.length ? `<section><h2 class="bc-g">${L.esc(L.t("bc_e_mine"))}</h2>${l.map((o) => `<div class="bc-card"><button type="button" class="bc-open" data-act="mp:order:${L.esc(o.id)}"><span class="bc-ic">${L.icon("ui-clock")}</span><span class="bc-txt"><strong data-names="off">${L.esc(o.title)}</strong><span class="bc-sub">${L.esc(L.t(`bc_s_${o.svc}`))}</span></span><span class="bc-go">${L.icon("ui-chevron-right")}</span></button></div>`).join("")}</section>` : ""; }
 }

@@ -82,7 +82,6 @@ export class ShowPart extends MpPart<SwState> {
     const snacks = S.open === "snacks" ? this.box(this.t("bc_m_bring"), this.form(this.count("popcorn", this.t("bc_m_popcorn"), S.popcorn, 6), this.count("water", this.t("hm_o_water"), S.water, 6)) + this.big(this.money((3 * S.popcorn + S.water) * this.h.unit())), this.btn("snacks", this.t("bc_pay_now"), "primary")) : "", cancel = S.open === "cancel" ? this.box(this.t("bc_cancel"), this.info(this.t("bc_cancel_nothing"), "info", o.paid ? { how: this.t("bc_cancel_free", { amount: this.money(this.own(o)) }) } : {}), this.btn("cancel", this.t("bo_cancel_booking"), "primary")) : "";
     return `${this.head(this.t("bc_ticket"))}${this.say()}${ask}${m.changed === "passed" ? this.big(`${o.title}, ${this.when(o.at)}`) : this.card(o, lines)}${m.brought ? this.info(this.t("bc_m_brought", { seat: m.brought }), "success") : ""}${this.paidLine(o)}${link}${pass}${snacks}${cancel}${this.acts(...b)}`;
   }
-  private choice(text: string, more: string): string { return `<section class="bc-ask">${this.info(text, "warning")}${this.acts(more, this.btn("choose:money", this.t("bc_l_back")))}</section>`; }
 
   /** What this guest paid: with friends only the own part, because each one gets their own back. */
   private own(o: MpOrder): number { return this.friends?.order === o.id ? this.friends.F.parts.get(this.h.me)!.n : o.paid; }
