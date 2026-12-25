@@ -164,7 +164,7 @@ export function bfSeats(plan: readonly string[], free: readonly string[], n: num
 
 /** Reads a typed or spoken sentence on the device: which service, which day, how many people and nights, and the most to pay. What it did
  *  not understand stays empty and is asked; it never guesses. `names` gives each service's words in the reader's language. */
-export function bfRead(text: string, x: { names: Readonly<Record<string, readonly string[]>>; lang: string; today: string; currency: string; decimals: number; nights: readonly string[] }): { svc: BfSvc | ""; date: string; guests: number | null; nights: number | null; max: number | null } {
+export function bfRead(text: string, x: { names: Readonly<Record<string, readonly string[]>>; lang: string; today: string; currency: string; decimals: number; nights: readonly string[]; /** Words for tomorrow, for a language the browser has no calendar words for. */ tomorrow?: readonly string[] }): { svc: BfSvc | ""; date: string; guests: number | null; nights: number | null; max: number | null } {
   const low = ` ${bfDigits(text).toLocaleLowerCase(x.lang).replace(/[!?;:()"“”„«»¿¡؟،]/g, " ").replace(/\s+/g, " ")} `, has = (w: string): number => { const k = w.toLocaleLowerCase(x.lang).trim(); return k ? low.indexOf(k) : -1; };
   let svc: BfSvc | "" = "", at = Infinity, len = 0;
   for (const s of BF.services) for (const w of x.names[s.id] ?? []) { const i = has(w); if (i >= 0 && (i < at || (i === at && w.length > len))) { svc = s.id; at = i; len = w.length; } }
@@ -177,6 +177,7 @@ export function bfRead(text: string, x: { names: Readonly<Record<string, readonl
     for (const d of [2, 1, 0]) { const w = near.format(d, "day"); if (!/\d/.test(bfDigits(w)) && has(w) >= 0) { date = bkDay(x.today, d); break; } }
     for (const style of ["long", "short"] as const) for (let i = 0; !date && i < 7; i++) { const day = bkDay(x.today, i || 7), w = new Intl.DateTimeFormat(x.lang, { weekday: style, timeZone: "UTC" }).format(new Date(`${day}T00:00:00Z`)); if (w.length > (style === "long" ? 1 : 2) && new RegExp(`(^|\\s)${bfSafe(w.toLocaleLowerCase(x.lang))}(\\s|$|[.,])`, "u").test(low)) date = bkDay(x.today, i || 7); }
   } catch { /* a language the browser has no calendar words for: the day is asked */ }
+  if (!date && (x.tomorrow ?? []).some((w) => has(w) >= 0)) date = bkDay(x.today, 1);
   // money: a number beside a currency sign or code
   let max: number | null = null, sign = x.currency;
   try { sign = new Intl.NumberFormat(x.lang, { style: "currency", currency: x.currency, currencyDisplay: "narrowSymbol" }).formatToParts(1).find((p) => p.type === "currency")!.value; } catch { /* the code is enough */ }
@@ -186,7 +187,7 @@ export function bfRead(text: string, x: { names: Readonly<Record<string, readonl
   // nights: a number just before the word for nights; people: the other small number
   let nights: number | null = null;
   for (const w of x.nights) { const k = new RegExp(`(\\d{1,2})\\s?${bfSafe(w.toLocaleLowerCase(x.lang))}`, "u").exec(rest); if (k) { nights = Math.min(Number(k[1]), BF.find.nights_max) || null; rest = rest.replace(k[0], " "); break; } }
-  const g = /(?:^|\s)(\d{1,2})(?=\s|$|[.,](?:\s|$))/.exec(rest), guests = g && Number(g[1]) >= 1 && Number(g[1]) <= BF.find.guests_max ? Number(g[1]) : null;
+  const g = /(?<!\d|\d[.,:/-])(\d{1,2})(?!\d|[.,:/-]\d)/.exec(rest), guests = g && Number(g[1]) >= 1 && Number(g[1]) <= BF.find.guests_max ? Number(g[1]) : null;
   return { svc, date, guests, nights, max };
 }
 const bfSafe = (w: string): string => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

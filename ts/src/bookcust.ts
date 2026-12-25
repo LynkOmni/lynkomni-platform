@@ -125,7 +125,7 @@ function itemHtml(S: BcState, w: BcWorld, L: BcLook, id: string): string {
     ${l.needs.length ? `<ul class="bc-has">${menuOrder(l.needs.map((n) => ({ id: n as string, label: t(`bc_n_${n}`) })), L.lang).map((n) => `<li>${L.icon("ui-check")}<span>${esc(n.label)}</span></li>`).join("")}</ul>` : ""}
     <div class="bc-grid">${bcPick(L, "date", isNights(l) ? t("bo_first_night") : t("bc_day"), S.ask.date, days, "time_size")}${isNights(l) ? bcPick(L, "nights", t("bc_nights"), String(S.ask.nights), bcCount(L, BOOKFIND.find.nights_max), "time_size") : ""}${bcPick(L, "guests", t("bc_people"), String(S.ask.guests), bcCount(L, BOOKFIND.find.guests_max), "time_size")}</div>
     ${isNights(l) ? "" : timesHtml(S, w, L, l, "time", S.pick)}${seatsHtml(S, w, L)}${go}
-    ${q && typeof q !== "string" && !q.total ? "" : `<div class="bc-alert">${w.alerts ? `<label class="bc-f" for="alertAt"><span>${esc(t("bc_alert"))}</span><span class="bc-sayrow"><input id="alertAt" type="text" inputmode="decimal" autocomplete="off" data-in="bc:alertAt" aria-label="${esc(t("bc_alert_at"))}" placeholder="${esc(L.amountHint)}" value="${esc(S.alertAt)}">${btn(L, `follow:${l.id}`, t("bc_alert_set"))}</span></label>${S.alertWhy ? noticeHtml(t, { level: "info", text: S.alertWhy, field: "alertAt" }) : ""}` : `<p class="bc-f"><span>${esc(t("bc_alert"))}</span><span>${esc(t("bc_alert_pass"))}</span></p>`}</div>`}`;
+    ${q && typeof q !== "string" && !q.total ? "" : `<div class="bc-alert">${w.alerts ? `<label class="bc-f" for="alertAt"><span>${esc(t("bc_alert_at"))}</span><span class="bc-sayrow"><input id="alertAt" type="text" inputmode="decimal" autocomplete="off" data-in="bc:alertAt" placeholder="${esc(L.amountHint)}" value="${esc(S.alertAt)}">${btn(L, `follow:${l.id}`, t("bc_alert"))}</span></label>${S.alertWhy ? noticeHtml(t, { level: "info", text: S.alertWhy, field: "alertAt" }) : ""}` : `<p class="bc-f"><span>${esc(t("bc_alert"))}</span><span>${esc(t("bc_alert_pass"))}</span></p>`}</div>`}`;
 }
 
 // ---- the ticket and My bookings
@@ -241,8 +241,8 @@ export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<s
   if (k === "say") {
     S.ask.max = S.most.trim() ? amount(S.most) : null;
     if (S.text.trim()) {
-      const names = Object.fromEntries(BOOKFIND.services.map((s) => [s.id, [...L.t(`bc_w_${s.id}`).split(/[,،、，]/).map((x) => x.trim()).filter(Boolean), L.t(`bc_s_${s.id}`)]]));
-      const r = bfRead(S.text, { names, lang: L.lang, today: today(w), currency: w.currency, decimals: w.decimals, nights: L.t("bc_w_nights").split(/[,،、，]/).map((x) => x.trim()).filter(Boolean) });
+      const names = Object.fromEntries(BOOKFIND.services.map((s) => [s.id, [...L.t(`bc_w_${s.id}`).split(/[,،、，፣]/).map((x) => x.trim()).filter(Boolean), L.t(`bc_s_${s.id}`)]]));
+      const r = bfRead(S.text, { names, lang: L.lang, today: today(w), currency: w.currency, decimals: w.decimals, nights: L.t("bc_w_nights").split(/[,،、，፣]/).map((x) => x.trim()).filter(Boolean), tomorrow: [L.t("bc_w_tomorrow")] });
       S.ask = { ...S.ask, svc: r.svc || S.ask.svc, date: r.date || S.ask.date, guests: r.guests ?? S.ask.guests, nights: r.nights ?? S.ask.nights, max: r.max ?? S.ask.max };
     }
     S.again = false; return go({ at: "results" });

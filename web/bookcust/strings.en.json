@@ -60,7 +60,7 @@
  "bc_cancel_free": "You get {amount} back.",
  "bc_cancel_nothing": "It costs nothing now.",
  "bc_cancel_fee": "The business keeps {fee}, as shown when you booked.",
- "bc_keep": "Keep it",
+ "bc_keep": "Keep the booking",
  "bc_back_waits": "{amount} is coming back to you.",
  "bc_back_who": "{name} pays it back through the payment provider. You see it here when it is confirmed.",
  "bc_back_done": "{amount} came back to you.",
@@ -84,7 +84,6 @@
  "bc_alert": "Follow the price",
  "bc_alert_pass": "Comes with LynkBooking Pass Plus.",
  "bc_alert_at": "Tell me when it costs this or less",
- "bc_alert_set": "Tell me",
  "bc_alert_on": "We tell you at {price} or less.",
  "bc_alert_cheap": "It already costs that or less. You can book it now.",
  "bc_alert_told": "It costs {price} now.",
@@ -102,9 +101,9 @@
  "bc_plan_kept": "All kept until {time}. Pay for each one below.",
  "bc_msg": "Is this message real?",
  "bc_msg_how": "Paste a message about a booking. It is checked on this device and not kept.",
- "bc_msg_it": "The message",
+ "bc_msg_it": "Message",
  "bc_msg_eg": "Your booking is not paid. Pay here now.",
- "bc_msg_check": "Check it",
+ "bc_msg_check": "Check",
  "bc_msg_bad": "Be careful. This does not look like LynkBooking.",
  "bc_msg_good": "We found no warning sign. Only trust it if you also see it in LynkChat.",
  "bc_m_link": "This message leads outside LynkOmni.",
@@ -161,5 +160,6 @@
  "bc_in": "Check me in",
  "bc_in_done": "You are checked in.",
  "bc_all_of": "Everything from {name}",
- "bc_order_rule": "Only what is really free, with the full price. Nobody can pay to come first."
+ "bc_order_rule": "Only what is really free, with the full price. Nobody can pay to come first.",
+ "bc_w_tomorrow": "tomorrow"
 }

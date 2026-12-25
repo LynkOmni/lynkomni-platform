@@ -296,8 +296,8 @@
   "booking-page": {
    "first_tap": "[data-act=\"bc:go:mine\"]",
    "root": "#screen",
-   "file_kb": 1950,
-   "file_kb_reason": "New in build section 8: LynkBooking for customers, one search over 16 services with the booking engine itself, seats, tickets, a planner, price alerts and the message check, the one shared pay step (and the parts it brings) and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2090,
+   "file_kb_reason": "New in build section 8: LynkBooking for customers, one search over 16 services with the booking engine itself, seats, tickets, a planner, price alerts and the message check, the one shared pay step (and the parts it brings) the messages about a booking (the shared chat part and its register) and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "booking-front-desk": {
    "first_tap": "[data-act=\"pin:1\"]",
