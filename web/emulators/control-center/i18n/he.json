@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "86a3e9efddff5d41f4700a3c683404d9fc00f3cb140bac1cb7e7b7c4956eda58",
  "texts": {
   "cc_alert_drop": "{service}, {group}: השבוע מ-{before} ל-{now}.",
   "cc_alert_many": "{service}: {n} דיווחים ב-{minutes} דקות.",
@@ -339,6 +339,17 @@
   "ldv_st_waiting": "ממתין לאדם",
   "ldv_st_yes": "האדם הסכים, עד {when}",
   "ldv_st_no": "האדם סירב",
-  "ldv_see": "לראות את השם"
+  "ldv_see": "לראות את השם",
+  "rd_done": "התקרה נשמרה.",
+  "rd_model": "מודל בינה מלאכותית",
+  "rd_most": "העלות הגבוהה ביותר בחודש ({currency})",
+  "rd_near": "כמעט כל התקרה נוצלה.",
+  "rd_none": "לא נקבעה תקרה. צ'אטים חינם בשרת נשארים סגורים.",
+  "rd_owner": "רק הבעלים קובע את התקרה.",
+  "rd_reached": "הגענו לתקרה. צ'אטים חינם בשרת מחכים לחודש הבא; תוכניות בתשלום ממשיכות.",
+  "rd_set": "קביעת התקרה",
+  "rd_title": "השרת של LynkRian החודש",
+  "rd_used": "נוצלו {used} מתוך {limit}",
+  "rd_whole": "יש לכתוב סכום שלם."
  }
 }

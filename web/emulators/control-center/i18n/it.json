@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "86a3e9efddff5d41f4700a3c683404d9fc00f3cb140bac1cb7e7b7c4956eda58",
  "texts": {
   "cc_alert_drop": "{service}, {group}: da {before} a {now} questa settimana.",
   "cc_alert_many": "{service}: {n} segnalazioni in {minutes} minuti.",
@@ -339,6 +339,17 @@
   "ldv_st_waiting": "In attesa della persona",
   "ldv_st_yes": "La persona ha detto sì, fino a {when}",
   "ldv_st_no": "La persona ha detto no",
-  "ldv_see": "Vedi il nome"
+  "ldv_see": "Vedi il nome",
+  "rd_done": "Il limite è salvato.",
+  "rd_model": "Modello di IA",
+  "rd_most": "Costo massimo al mese ({currency})",
+  "rd_near": "Quasi tutto il limite è usato.",
+  "rd_none": "Nessun limite è impostato. Le chat gratuite sul server restano chiuse.",
+  "rd_owner": "Solo il proprietario imposta il limite.",
+  "rd_reached": "Il limite è raggiunto. Le chat gratuite sul server aspettano il mese prossimo; i piani a pagamento continuano.",
+  "rd_set": "Imposta il limite",
+  "rd_title": "Il server di LynkRian questo mese",
+  "rd_used": "{used} usati su {limit}",
+  "rd_whole": "Scriva un importo intero."
  }
 }

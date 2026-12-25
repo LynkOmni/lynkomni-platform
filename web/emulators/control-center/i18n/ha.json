@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "86a3e9efddff5d41f4700a3c683404d9fc00f3cb140bac1cb7e7b7c4956eda58",
  "texts": {
   "cc_alert_drop": "{service}, {group}: daga {before} zuwa {now} a wannan makon.",
   "cc_alert_many": "{service}: rahotanni {n} cikin minti {minutes}.",
@@ -339,6 +339,17 @@
   "ldv_st_waiting": "Ana jiran mutumin",
   "ldv_st_yes": "Mutumin ya yarda, har {when}",
   "ldv_st_no": "Mutumin ya ƙi",
-  "ldv_see": "Duba sunan"
+  "ldv_see": "Duba sunan",
+  "rd_done": "An adana iyakar.",
+  "rd_model": "Samfurin AI",
+  "rd_most": "Mafi yawan kuɗi a wata ({currency})",
+  "rd_near": "Kusan an gama iyakar.",
+  "rd_none": "Ba a sa iyaka ba. Tattaunawar kyauta a kan sabar tana nan a rufe.",
+  "rd_owner": "Mai shi kaɗai ke sa iyaka.",
+  "rd_reached": "An kai iyaka. Tattaunawar kyauta a kan sabar tana jiran wata mai zuwa; tsare-tsaren da ake biya suna ci gaba.",
+  "rd_set": "Sa iyakar",
+  "rd_title": "Sabar LynkRian a wannan watan",
+  "rd_used": "An yi amfani da {used} cikin {limit}",
+  "rd_whole": "Rubuta cikakken adadi."
  }
 }

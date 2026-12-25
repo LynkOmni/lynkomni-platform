@@ -242,8 +242,8 @@
   "control-center": {
    "first_tap": "[data-act=\"pin:2\"]",
    "root": "#screen",
-   "file_kb": 1890,
-   "file_kb_reason": "Raised from 1830 to 1890 KB on 24 December 2026 (build section 12, table 103.9): the desk for legal requests and legal names seen with a yes, with its 53 words in all 51 language packs. A real page downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 1800 to 1830 KB on 24 December 2026 (build section 12, tables 103.9 and 106.9): the review of display names and pictures, with its 38 words in all 51 language packs. A real page downloads one language at a time. First-screen and tap budgets are unchanged. New in build section 12 (lane M2): LynkOmni's own Control Center with the feedback engine and desk, the staff PIN and Back and Forward, in all 51 languages; a real page downloads one language at a time."
+   "file_kb": 1920,
+   "file_kb_reason": "Raised from 1890 to 1920 KB on 25 December 2026 (LynkRian): its server's monthly limit and the switch for each AI model, with 11 words in all 51 language packs. Raised from 1830 to 1890 KB on 24 December 2026 (build section 12, table 103.9): the desk for legal requests and legal names seen with a yes, with its 53 words in all 51 language packs. A real page downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 1800 to 1830 KB on 24 December 2026 (build section 12, tables 103.9 and 106.9): the review of display names and pictures, with its 38 words in all 51 language packs. A real page downloads one language at a time. First-screen and tap budgets are unchanged. New in build section 12 (lane M2): LynkOmni's own Control Center with the feedback engine and desk, the staff PIN and Back and Forward, in all 51 languages; a real page downloads one language at a time."
   },
   "guard-gate-post": {
    "first_tap": "[data-act=\"pin:1\"]",

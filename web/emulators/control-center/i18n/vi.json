@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "86a3e9efddff5d41f4700a3c683404d9fc00f3cb140bac1cb7e7b7c4956eda58",
  "texts": {
   "cc_alert_drop": "{service}, {group}: tuần này từ {before} thành {now}.",
   "cc_alert_many": "{service}: {n} báo cáo trong {minutes} phút.",
@@ -339,6 +339,17 @@
   "ldv_st_waiting": "Đang chờ người đó",
   "ldv_st_yes": "Người đó đã đồng ý, đến {when}",
   "ldv_st_no": "Người đó đã từ chối",
-  "ldv_see": "Xem tên"
+  "ldv_see": "Xem tên",
+  "rd_done": "Đã lưu giới hạn.",
+  "rd_model": "Mô hình AI",
+  "rd_most": "Chi phí cao nhất mỗi tháng ({currency})",
+  "rd_near": "Gần hết giới hạn.",
+  "rd_none": "Chưa đặt giới hạn. Trò chuyện miễn phí trên máy chủ vẫn đóng.",
+  "rd_owner": "Chỉ chủ sở hữu đặt giới hạn.",
+  "rd_reached": "Đã đến giới hạn. Trò chuyện miễn phí trên máy chủ chờ sang tháng sau; các gói trả phí vẫn chạy.",
+  "rd_set": "Đặt giới hạn",
+  "rd_title": "Máy chủ LynkRian tháng này",
+  "rd_used": "Đã dùng {used} trên {limit}",
+  "rd_whole": "Hãy viết một số tiền nguyên."
  }
 }
