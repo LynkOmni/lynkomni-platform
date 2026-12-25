@@ -215,13 +215,18 @@ export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
   return job;
 }
 export function riStop(job: RiJob): RiJob { if (job.state !== "done") { for (const a of job.asks ?? []) if (a.outcome === null) { a.outcome = "unsure"; a.why = "stopped"; } job.state = "stopped"; } return job; }
+/** The passages that hold a number the sum wrote out itself; plain constants such as 100 need none. */
+function riWrittenOut(job: RiJob, s: string): number[] {
+  const own = [...s.matchAll(/(?<![A-Z0-9.])[0-9]+(?:\.[0-9]+)?/g)].map((m) => riParse(m[0])).filter((v) => !(v.d === 1n && (RD.constants as readonly number[]).includes(Number(v.n))));
+  return riOpen(job).filter((p) => { const has = riNumbersIn(p.text, job.decimal); return own.some((v) => has.some((h) => riSame(h, v))); }).map((p) => p.n);
+}
 export function riAnswer(job: RiJob): { state: string; asks: RiRow[]; left_out: number[]; calls: number } {
   const asks = (job.asks ?? []).map((a): RiRow => {
     const row: RiRow = { ask: a.ask, outcome: a.outcome ?? "unsure", why: a.why ?? null, agreed: 0, tries: a.tries.length }; if (a.outcome !== "answered") return row;
     const c = riCount(a), b = riBest(c)!, same = a.tries.filter((t) => t.key === b); row.agreed = c.get(b)!;
     if (a.kind === "number") {
       const t = same[0]!, s = riShown(riParse(b)), used = [...new Set([...t.sum!.matchAll(/F([0-9]+)/g)].map((m) => Number(m[1])))].sort((x, y) => x - y), facts = used.map((i) => ({ ...job.facts[i - 1]!, id: `F${i}` }));
-      return { ...row, value: s.text, rounded: s.rounded, sum: t.sum!, facts, passages: [...new Set(facts.map((f) => f.passage))].sort((x, y) => x - y) };
+      return { ...row, value: s.text, rounded: s.rounded, sum: t.sum!, facts, passages: [...new Set([...facts.map((f) => f.passage), ...riWrittenOut(job, t.sum!)])].sort((x, y) => x - y) };
     }
     const t = same.find((x) => x.say) ?? same[0]!; return { ...row, quote: t.quote!, say: t.say!, passages: [Number(b.slice(1))] };
   });

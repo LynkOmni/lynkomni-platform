@@ -459,6 +459,16 @@ def stop(job):
     return job
 
 
+def _written_out(job, s):
+    """The passages that hold a number the sum wrote out itself; plain constants such as 100 need none."""
+    out = set()
+    for t in re.findall(r"(?<![A-Z0-9.])[0-9]+(?:\.[0-9]+)?", s):
+        v = Fraction(t)
+        if v not in D["constants"]:
+            out |= {p["n"] for p in _open(job) if v in numbers_in(p["text"], job["decimal"])}
+    return out
+
+
 def answer(job):
     """What the person sees: each thing asked with its result, its working and the passages it stands on. Never a figure that was not checked."""
     out = []
@@ -472,7 +482,7 @@ def answer(job):
             if a["kind"] == "number":
                 text, rounded = shown(Fraction(best))
                 used = sorted({int(x) for x in re.findall(r"F([0-9]+)", t["sum"])})
-                row.update(value=text, rounded=rounded, sum=t["sum"], facts=[dict(job["facts"][i - 1], id=f"F{i}") for i in used], passages=sorted({job["facts"][i - 1]["passage"] for i in used}))
+                row.update(value=text, rounded=rounded, sum=t["sum"], facts=[dict(job["facts"][i - 1], id=f"F{i}") for i in used], passages=sorted({job["facts"][i - 1]["passage"] for i in used} | _written_out(job, t["sum"])))
             else:
                 row.update(quote=t["quote"], say=t["say"], passages=[int(best[1:])])
         out.append(row)
