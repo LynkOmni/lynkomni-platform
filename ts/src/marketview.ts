@@ -15,10 +15,11 @@ import { noticeHtml } from "./errorbox.js";
 import { personNameHtml, type ShownName } from "./personname.js";
 import { pictureHtml } from "./placeholder.js";
 
-export interface MkShopInfo extends MkShop { id: string; name: string; handle: string; metres: number | null; avatarHtml: string; returns?: MkReturnRule | null }
+export interface MkShopInfo extends MkShop { id: string; name: string; handle: string; metres: number | null; avatarHtml: string; /** The business's own website, if it gave one: always opened through the leaving notice. */ site?: string; returns?: MkReturnRule | null }
 export interface MkLook {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string;
   money: (minor: number, currency: string) => string; num: (n: number, digits?: number) => string; btn: { primary: string; secondary: string }; searchHint: string; listHint: string; amountHint: string;
+  /** Draws a link: inside LynkOmni plain, outside through the leaving notice (ts/src/outlink.ts outLinkHtml). */ link?: (href: string, label: string) => string;
 }
 export type MkPlace = { at: "home" } | { at: "category"; id: string } | { at: "item"; id: string } | { at: "picture"; item: string; pic: string } | { at: "shop"; id: string } | { at: "compare" } | { at: "basket" } | { at: "saved"; list: string } | { at: "again" } | { at: "ask" } | { at: "look" } | { at: "order" | "report" | "return" | "review"; order: string } | { at: "list"; name: string; items: string[] } | { at: "receive"; shop: string };
 /** A saved list: the price on the day an item was saved, so a lower one can be shown. `share` is the address of the link, or "". */
@@ -131,7 +132,7 @@ function browseHtml(s: MkState, w: MkWorld, o: MkLook): string {
   const labels = Object.fromEntries(Object.keys(here).map((c) => [c, t(`mk_c_${c}`)]));
   const named = list.map((x) => ({ ...x, shop: shopOf(w, x.shop)?.name ?? "" })), f: MkFilters = { ...s.filters, currency: w.currency, ...(cat ? { category: cat } : {}) };
   const r = mkFind(named, s.query, f, s.sort, labels), found = r.ids.map((id) => list.find((x) => x.id === id)!);
-  const head = shop ? `<header class="mk-shop">${shop.avatarHtml}<div><h1>${esc(shop.name)}</h1><p class="mk-sub" dir="ltr">@${esc(shop.handle)}</p><button type="button" class="${o.btn.secondary}" data-act="ck:page:${esc(shop.id)}">${o.icon("ui-check")}<span>${esc(t("kt_here"))}</span></button></div></header>` : `<h1>${esc(cat ? t(`mk_c_${cat}`) : "LynkMarket")}</h1>`;
+  const head = shop ? `<header class="mk-shop">${shop.avatarHtml}<div><h1>${esc(shop.name)}</h1><p class="mk-sub" dir="ltr">@${esc(shop.handle)}</p><button type="button" class="${o.btn.secondary}" data-act="ck:page:${esc(shop.id)}">${o.icon("ui-check")}<span>${esc(t("kt_here"))}</span></button>${o.link ? `<p class="mk-links">${o.link(`https://shop.lynkomni.com/${shop.handle}/map`, t("mk_directions"))}${shop.site ? o.link(shop.site, shop.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) : ""}</p>` : ""}</div></header>` : `<h1>${esc(cat ? t(`mk_c_${cat}`) : "LynkMarket")}</h1>`;
   const find = `<div class="mk-find"><label for="mkQ">${esc(t("mk_find"))}</label><div class="mk-findrow"><input id="mkQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="${esc(o.searchHint)}" value="${esc(s.query)}" data-in="mk:query" data-recents="market"><button type="button" class="${o.btn.primary}" data-act="mk:search">${o.icon("ui-search")}<span>${esc(t("mk_search"))}</span></button></div></div><div class="mk-acts"><button type="button" class="${o.btn.secondary}" data-act="mk:ask">${o.icon("product-assist")}<span>${esc(t("ask_assist_short"))}</span></button><button type="button" class="${o.btn.secondary}" data-act="mk:look">${o.icon("ui-qr")}<span>${esc(t("mk_q_title"))}</span></button></div>`;
   const cats = cat || shop || s.query ? "" : `<nav aria-labelledby="mkCats"><h2 id="mkCats">${esc(t("mk_categories"))}</h2>${MARKET.groups.map((g) => {
     const items = menuOrder(Object.keys(here).filter((c) => (MARKET.categories as Record<string, { group: string }>)[c]!.group === g).map((c) => ({ id: c, label: labels[c]! })), o.lang);

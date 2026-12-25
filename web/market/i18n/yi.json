@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "אָננעמען",
   "mk_add": "לייגן אין קאָרב",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "נעמט אַוועק איינעם, דערנאָך לייגט צו דעם.",
   "mk_compare_two": "קלייַבט צוויי ביז פֿיר אַרטיקלען צו פֿאַרגלייַכן.",
   "mk_continue": "ווייַטער",
+  "mk_directions": "ווי צו קומען אַהין",
   "mk_disagree": "איך בין נישט מסכּים",
   "mk_empty": "אייַער קאָרב איז ליידיק.",
   "mk_every_month": "יעדן חודש",

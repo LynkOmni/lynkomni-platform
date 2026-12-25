@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "Terima",
   "mk_add": "Masukkan ke keranjang",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "Keluarkan satu, lalu tambahkan yang ini.",
   "mk_compare_two": "Pilih dua sampai empat barang untuk dibandingkan.",
   "mk_continue": "Lanjutkan",
+  "mk_directions": "Cara ke sana",
   "mk_disagree": "Saya tidak setuju",
   "mk_empty": "Keranjang Anda kosong.",
   "mk_every_month": "Setiap bulan",

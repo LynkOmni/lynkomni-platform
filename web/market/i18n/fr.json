@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "Accepter",
   "mk_add": "Ajouter au panier",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "Retirez-en un, puis ajoutez celui-ci.",
   "mk_compare_two": "Choisissez deux à quatre articles à comparer.",
   "mk_continue": "Continuer",
+  "mk_directions": "Comment s'y rendre",
   "mk_disagree": "Je ne suis pas d'accord",
   "mk_empty": "Votre panier est vide.",
   "mk_every_month": "Chaque mois",

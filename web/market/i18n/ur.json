@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "قبول ہے",
   "mk_add": "ٹوکری میں ڈالیں",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "ایک ہٹائیں، پھر اسے شامل کریں۔",
   "mk_compare_two": "موازنے کے لیے دو سے چار اشیا چنیں۔",
   "mk_continue": "جاری رکھیں",
+  "mk_directions": "وہاں کیسے پہنچیں",
   "mk_disagree": "میں متفق نہیں",
   "mk_empty": "آپ کی ٹوکری خالی ہے۔",
   "mk_every_month": "ہر مہینے",

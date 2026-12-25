@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "Gbà á",
   "mk_add": "Fi sínú apẹ̀rẹ̀",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "Ẹ yọ ọ̀kan kúrò, lẹ́yìn náà ẹ fi èyí kún un.",
   "mk_compare_two": "Ẹ yan ọjà méjì sí mẹ́rin láti fi wéra.",
   "mk_continue": "Tẹ̀síwájú",
+  "mk_directions": "Bí ẹ ṣe máa débẹ̀",
   "mk_disagree": "N kò gbà",
   "mk_empty": "Apẹ̀rẹ̀ yín ṣófo.",
   "mk_every_month": "Oṣooṣù",

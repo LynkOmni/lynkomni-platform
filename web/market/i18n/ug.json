@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "قوبۇل قىلىش",
   "mk_add": "سېۋەتكە سېلىش",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "بىرىنى چىقىرىپ، ئاندىن بۇنى قوشۇڭ.",
   "mk_compare_two": "سېلىشتۇرۇشقا ئىككىدىن تۆتكىچە تاۋار تاللاڭ.",
   "mk_continue": "داۋاملاشتۇرۇش",
+  "mk_directions": "ئۇ يەرگە قانداق بېرىش",
   "mk_disagree": "مەن قوشۇلمايمەن",
   "mk_empty": "سېۋىتىڭىز قۇرۇق.",
   "mk_every_month": "ھەر ئاي",

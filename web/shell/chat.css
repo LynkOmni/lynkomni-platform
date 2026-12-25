@@ -123,3 +123,5 @@
 .ch-mute button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
 .ch-row-sign { color: var(--brand-ink); }
 .ch-about { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; }
+.ch-text a { color: inherit; font-weight: 600; text-decoration: underline; overflow-wrap: anywhere; }
+.pc .lf-msg + .lf-msg { margin-block-start: 8px; }

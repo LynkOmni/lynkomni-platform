@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "स्वीकार है",
   "mk_add": "टोकरी में डालें",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "एक हटाएँ, फिर इसे जोड़ें।",
   "mk_compare_two": "तुलना के लिए दो से चार वस्तुएँ चुनें।",
   "mk_continue": "जारी रखें",
+  "mk_directions": "वहाँ कैसे पहुँचें",
   "mk_disagree": "मैं सहमत नहीं हूँ",
   "mk_empty": "आपकी टोकरी खाली है।",
   "mk_every_month": "हर महीने",

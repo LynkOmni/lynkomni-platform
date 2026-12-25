@@ -25,3 +25,9 @@ test("Recent: newest first, never this place, nothing without a name, gone at si
   assert.deepEqual(wayRecent(look, T.nav.trail.recent(), "/wallet").map((r) => r.name), ["Orders & bookings", "Home"]);
   T.clear("sign_out"); assert.deepEqual(wayRecent(look, T.nav.trail.recent(), "/pay"), []);
 });
+test("an address typed in a chat becomes a link only where the page may draw one, without the sentence's own marks", async () => {
+  const { chatWords } = await import("../src/chatlinks.js"), out = (href: string): string => `[${href}]`;
+  assert.match(chatWords("See https://a.example/x."), /^See <a href="https:\/\/a\.example\/x" target="_blank".*data-outlink>.*<\/a>\.$/);
+  assert.equal(chatWords("See (https://a.example/x?b=1&c=2), <b> or https://b.example/y_(z)!", "", out), "See ([https://a.example/x?b=1&c=2]), &lt;b&gt; or [https://b.example/y_(z)]!");
+  assert.equal(chatWords("javascript:alert(1) www.a.example", "", out), "javascript:alert(1) www.a.example");
+});

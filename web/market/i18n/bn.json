@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "মেনে নিচ্ছি",
   "mk_add": "ঝুড়িতে রাখুন",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "একটি সরান, তারপর এটি যোগ করুন।",
   "mk_compare_two": "তুলনার জন্য দুই থেকে চারটি পণ্য বেছে নিন।",
   "mk_continue": "এগিয়ে যান",
+  "mk_directions": "কীভাবে যাবেন",
   "mk_disagree": "আমি একমত নই",
   "mk_empty": "আপনার ঝুড়ি খালি।",
   "mk_every_month": "প্রতি মাসে",

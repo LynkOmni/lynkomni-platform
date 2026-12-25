@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "Annehmen",
   "mk_add": "In den Warenkorb",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "Entfernen Sie einen und fügen Sie dann diesen hinzu.",
   "mk_compare_two": "Wählen Sie zwei bis vier Artikel zum Vergleichen.",
   "mk_continue": "Weiter",
+  "mk_directions": "So kommen Sie hin",
   "mk_disagree": "Ich bin nicht einverstanden",
   "mk_empty": "Ihr Warenkorb ist leer.",
   "mk_every_month": "Jeden Monat",

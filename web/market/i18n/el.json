@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "Αποδοχή",
   "mk_add": "Προσθήκη στο καλάθι",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "Αφαιρέστε ένα και μετά προσθέστε αυτό.",
   "mk_compare_two": "Επιλέξτε δύο έως τέσσερα είδη για σύγκριση.",
   "mk_continue": "Συνέχεια",
+  "mk_directions": "Πώς να φτάσετε",
   "mk_disagree": "Δεν συμφωνώ",
   "mk_empty": "Το καλάθι σας είναι άδειο.",
   "mk_every_month": "Κάθε μήνα",

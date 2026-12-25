@@ -15,7 +15,7 @@ import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
-import { AccessGate, ACCESS_KINDS, accessState, openCamera, permissionsPageHtml } from "../../../ts/src/permissions.js";
+import { AccessGate, ACCESS_KINDS, accessRowHtml, accessState, openCamera, permissionsPageHtml, takeContactEmail } from "../../../ts/src/permissions.js";
 import type { Access, AccessState } from "../../../ts/src/permissions.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, securityHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
@@ -75,6 +75,7 @@ import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
 import { chatDigest, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
+import { chatWords } from "../../../ts/src/chatlinks.js";
 import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
 import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
 import type { PcLook } from "../../../ts/src/personchats.js";
@@ -166,7 +167,7 @@ const S = {
   testSize: "auto", override: null as string | null, choice: null as Choice | null,
   idCheck: null as null | "sent" | "confirmed", cases: [] as { side: "internal" | "external"; ref: string }[],
   // Arrive Safe and Collect Pass (NEW UPDATE 1): shares end by themselves; a trip plan is watched by the cloud
-  shares: [] as { id: string; scope: "live" | "trips" | "zones"; until: number }[], plan: null as null | { due: number; checked: boolean }, trusted: "none" as "none" | "invited" | "accepted", passWindow: 0,
+  shareNo: "", shares: [] as { id: string; scope: "live" | "trips" | "zones"; until: number }[], plan: null as null | { due: number; checked: boolean }, trusted: "none" as "none" | "asking" | "invited" | "accepted", passWindow: 0,
   // NEW UPDATE 4 section 2: My details (LynkAttend), My tickets (LynkQueue), My answers and the Panel (LynkSurvey)
   att: "closed" as "closed" | "code_sent" | "open", attShow: "" as "" | "pin" | "idcn", attRequest: null as null | { kind: "delete_my_details" | "dispute"; at: number }, wasThisYou: true,
   tkLate: false, tkLeft: false, answers: ["sv1", "sv2"] as string[], optOut: [] as string[], panel: false, ptCompany: "", ptF: {} as Record<string, string>, ptNote: "", suF: {} as Record<string, string>, suNote: "", suAcct: madeLater(() => late<typeof skTyped>("skTyped")()),
@@ -196,7 +197,7 @@ const pack = (): CountryPack => DATA.packs[S.country] ?? (DATA.packs[DATA.packOr
 /** The footer's newsletter email (section 4C point 1): drawn by the shared email part, its text kept across redraws. */
 const NEWS = { text: "" };
 const newsBox = (label: string): string => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: NEWS.text });
-const newsWire = (root: ParentNode): void => wireEmails(root, { t, onEmail: (id, v) => { if (id === "smeFrom") WY_FIELDS[id] = v.text; else NEWS.text = v.text; } });
+const newsWire = (root: ParentNode): void => wireEmails(root, { t, onEmail: (id, v) => { if (id === "smeFrom" || id === "tcEmail") WY_FIELDS[id] = v.text; else NEWS.text = v.text; } });
 const appFooter = (): string => {
   const p = pack();
   return mainFooterHtml(buildFooter({ now: new Date(), lang: S.lang, words: (k) => (k in EN ? t(k) : undefined),
@@ -366,6 +367,7 @@ function arrived(page: Page): void {
 }
 function crumbs(): string {
   if (!signedIn()) return "";
+  if (S.screen === "messages" && S.pcThread) return "";   // an open chat has its own way back to all chats
   if (S.size === "phone") { const back = wayBackHtml(wayLook(), TRAIL?.backTo() ?? null); if (back) return back; }   // no browser bar here: the arrow says where it goes
   let steps: string[] = []; try { steps = trail("account.lynkomni.com", screenPath()); } catch { return ""; }
   const label = (p: string) => (p === "/" ? t("page_overview") : t(`page_${PAGES.find((x) => pagePath(x) === p) ?? "overview"}`));
@@ -385,6 +387,11 @@ function securityCenter(now: number): string {
   const succ = `<div class="card">${comingSoon(t("successor_title"), t, null, S.notified.has(t("successor_title")))}<p class="muted">${esc(t("successor_note"))}</p></div>`;
   return `${checkup}${cool}${two}${lock}${adv}${staff}${succ}`;
 }
+/** Why a trip is not shared: this browser may not tell where it is. */
+function shareNoHtml(): string {
+  const text = `${t("pm_k_location")}: ${t(`pm_st_${S.shareNo}`)}`;
+  return S.shareNo === "ask" ? noticeHtml(t, { level: "info", text, how: t("pm_change_ask"), cls: "gap" }) : noticeHtml(t, { level: "error", text, how: t("pm_change_blocked"), cls: "gap" });
+}
 function notificationSettings(): string {
   const sw = (act: string, on: boolean, label: string, locked = false) => `<label class="switch"><input type="checkbox" data-act="toggle:${act}"${on ? " checked" : ""}${locked ? ' disabled data-why="shown"' : ""}><span>${esc(label)}</span></label>`;
   const chans: Sent["channel"][] = ["push", "email", "text", "bell"];
@@ -396,7 +403,9 @@ function notificationSettings(): string {
   const me = loadPrefs();   // Sounds and vibration: one choice for every device and page (catalog/sounds.v1.json)
   const vol = (["low", "medium", "high"] as const).map((v) => `<button type="button" class="chipbtn${me.volume === v ? " on" : ""}" aria-pressed="${me.volume === v}" data-act="nset:vol:${v}">${esc(t(`snd_vol_${v}`))}</button>`).join("");
   const sounds = `<div class="card"><h2>${esc(t("snd_title"))}</h2>${rows([sw("snd:tones", me.tones, t("snd_tones")), sw("snd:vibration", me.vibration, t("snd_vibration")), sw("snd:notification_sounds", me.notification_sounds, t("snd_notifications"))])}<div class="nfilters" role="group" aria-label="${esc(t("snd_volume"))}">${vol}</div><p class="muted">${esc(t("snd_note"))}</p></div>`;
+  pmLoad();
   return `${pageTitle("notifications")}<div class="cards">
+    <div class="card wide"><ul class="pm-list" role="list">${accessRowHtml(t, "notifications", PM_STATES["notifications"] ?? "ask")}</ul></div>
     <div class="card wide"><h2>${esc(t("nset_grid"))}</h2>${rows(grid)}<p class="muted">${esc(t("security_always"))}</p></div>
     <div class="card"><h2>${esc(t("your_businesses"))}</h2>${rows(biz)}</div>
     <div class="card"><h2>${esc(t("quiet_hours"))}</h2>${rows([sw("pause", S.nset.paused, t("nset_pause")), sw("dnd", S.nset.dnd, t("nset_dnd")), sw("summary", S.nset.summary, t("nset_summary"))])}${S.nset.paused ? `<p class="muted">${esc(t("nset_paused"))}</p>` : ""}<p class="muted">${esc(t("quiet_hours_line", { start: clock(Date.UTC(2026, 0, 1, 22)), end: clock(Date.UTC(2026, 0, 1, 7)) }))}</p></div>
@@ -584,16 +593,16 @@ setChatPictures(DATA.brand.identity);   // LynkAssist's and LynkSupport's profil
 const PC = {
   threads: [
     { id: "support", business: "lynksupport", name: "LynkSupport", support: true, startedBy: "me", orders: 0, unread: 0, msgs: [pcSample("s1", true, "customer", "ch_c_order", 4320), pcSample("s2", false, "assistant", "ch_assist_order", 4319)] },
-    { id: "kitchen", business: "mamas.kitchen", name: "Mama's Kitchen", verified: true, startedBy: "me", orders: 2, unread: 1, msgs: [pcSample("k1", true, "customer", "ch_hint_message", 95), pcSample("k2", false, "business", "ch_sample_reply", 90)] },
+    { id: "kitchen", business: "mamas.kitchen", name: "Mama's Kitchen", verified: true, startedBy: "me", orders: 2, unread: 1, msgs: [pcSample("k1", true, "customer", "ch_hint_message", 95), pcSample("k2", false, "business", "ch_sample_reply", 90), pcSample("k3", false, "business", "https://mamas-kitchen.example/menu", 89)] },
     { id: "coop", business: "hillside.coop", name: "Hillside Cooperative", startedBy: "business", orders: 1, unread: 1, msgs: [{ ...pcSample("h1", false, "business", "", 40), card: { kind: "vote_invitation", label: "v1" } }] },
-    { id: "copy", business: "mamas_kitchen", name: "Mamas Kitchen", startedBy: "business", orders: 0, unread: 1, msgs: [pcSample("c1", false, "business", "pc_sample_open", 30)] },
+    { id: "copy", business: "mamas_kitchen", name: "Mamas Kitchen", startedBy: "business", orders: 0, unread: 1, msgs: [pcSample("c1", false, "business", "pc_sample_open", 30), pcSample("c2", false, "business", "https://lynk-omni.example/pay", 29)] },
   ] as PcThread[],
   muted: {} as Record<string, string | null>, stopped: new Set<string>(), blocked: new Set<string>(), reported: new Set<string>(), seq: 0,
 };
 const pcText = (x: string): string => (/^(ch|pc)_[a-z_]+$/.test(x) ? t(x) : x);
 const pcOnline = (): boolean => S.link !== "offline";
 const pcChip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
-const pcLook = (): PcLook => ({ t, icon: (id, cls) => icon(id, cls), chip: pcChip, clock: (at) => whenOf(at / 1000), esc, btn: { primary: "primary", secondary: "secondary" }, online: pcOnline(),
+const pcLook = (): PcLook => ({ words: (x) => chatWords(x, t("ol_new_tab")), t, icon: (id, cls) => icon(id, cls), chip: pcChip, clock: (at) => whenOf(at / 1000), esc, btn: { primary: "primary", secondary: "secondary" }, online: pcOnline(),
   card: (kind, label) => kind === "vote_invitation" && MV.list.some((x) => x.id === label) ? `<span class="pc-card">${icon("product-vote")}${voteCardHtml(mvIn(MV.list.find((x) => x.id === label)!), mvLook())}</span>` : `<span class="pc-card">${icon(kind === "photo" ? "ui-doc" : "ui-mic")}<span>${esc(t(`pc_card_${kind}`))}</span></span>`,
   reducedMotion: S.mode === "lite" || matchMedia("(prefers-reduced-motion: reduce)").matches });
 const pcOpen = (): PcThread | undefined => PC.threads.find((x) => x.id === S.pcThread);
@@ -873,11 +882,12 @@ function page(): string {
         : `<p class="muted">${esc(t("share_none"))}</p>`;
       const plan = S.plan ? (S.plan.checked ? ok(t("plan_done")) : `${wait(t("plan_due", { time: clock(S.plan.due * 1000) }))}<p>${esc(t("plan_contacts", { count: n(1) }))}</p><div class="actions"><button class="primary" data-act="plan:checkin">${icon("ui-check")}<span>${esc(t("plan_check_in"))}</span></button></div>`)
         : `<div class="actions"><button class="primary" data-act="plan:set"${S.trusted === "accepted" ? "" : ` disabled data-why="${esc(t("plan_needs_contact"))}"`}>${icon("ui-bolt")}<span>${esc(t("plan_set"))}</span></button></div>`;
-      const tc = S.trusted === "none" ? `<div class="actions"><button class="secondary" data-act="tc:invite">${esc(t("tc_invite"))}</button></div>`
+      const tc = S.trusted === "none" ? `<div class="actions"><button class="secondary" data-act="tc:ask">${esc(t("tc_invite"))}</button></div>`
+        : S.trusted === "asking" ? `${emailFieldHtml({ t }, { id: "tcEmail", label: t("profile_email"), text: WY_FIELDS["tcEmail"] ?? "" })}<div class="actions"><button class="primary" data-act="tc:invite" data-needs-email="tcEmail">${esc(t("tc_invite"))}</button>${PM_STATES["contacts"] === "not_on_device" ? "" : `<button class="secondary" data-act="tc:pick">${icon("ui-user")}<span>${esc(t("pm_k_contacts"))}</span></button>`}<button class="secondary" data-act="tc:remove">${esc(t("cancel"))}</button></div>`
         : S.trusted === "invited" ? `${wait(t("tc_invited"))}<p class="muted">${esc(t("share_with_sample"))}</p><div class="actions"><button class="secondary" data-act="tc:accept">${esc(t("tc_sample_accept"))}</button><button class="secondary" data-act="tc:remove">${esc(t("tc_remove"))}</button></div>`
         : `${ok(t("tc_accepted"))}<p class="muted">${esc(t("share_with_sample"))}</p><div class="actions"><button class="secondary" data-act="tc:remove">${esc(t("tc_remove"))}</button></div>`;
       return `${pageTitle("trips")}<div class="cards">
-        <div class="card wide"><p class="muted">${esc(t("trips_intro"))}</p>${list}<div class="actions">${scopes.map((sc) => `<button class="secondary" data-act="share:start:${sc}">${esc(t(`share_scope_${sc}`))}</button>`).join("")}</div><p class="muted">${esc(t("share_visible"))}</p></div>
+        <div class="card wide"><p class="muted">${esc(t("trips_intro"))}</p>${S.shareNo ? shareNoHtml() : ""}${list}<div class="actions">${scopes.map((sc) => `<button class="secondary" data-act="share:start:${sc}">${esc(t(`share_scope_${sc}`))}</button>`).join("")}</div><p class="muted">${esc(t("share_visible"))}</p></div>
         <div class="card"><h2>${esc(t("tc_title"))}</h2><p class="muted">${esc(t("tc_note"))}</p>${tc}</div>
         <div class="card"><h2>${esc(t("plan_title"))}</h2><p class="muted">${esc(t("plan_intro"))}</p>${S.trusted === "accepted" || S.plan ? "" : `<p class="muted">${esc(t("plan_needs_contact"))}</p>`}${plan}</div></div>`;
     }
@@ -1003,6 +1013,7 @@ function draw(): void { if (S.screen === "showpass" && !PASSES.ask) S.screen = "
   const toasts = S.undo.openToasts(Date.now()).map((u) => undoToast(u, Date.now(), t, icon)).join("");
   const shellHtml = `<div class="shell">${head}<div class="shell-body">${beside ? nav : "<i hidden></i>"}${column || "<i hidden></i>"}<main class="shell-main" id="main"><div data-wait-area data-wrap>${paying ? "" : crumbs()}${row}${page()}</div>${paying ? "" : `<div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div>`}</main></div>${beside ? "" : nav}${overlay()}<div class="toasts">${toasts}</div></div>`;
   if (!patchShell(d, shellHtml)) { d.innerHTML = shellHtml; placeFooter(d); }
+  if (drawnAt !== screenPath()) { if (scrolled) { const m = document.getElementById("main"); if (m) m.scrollTop = 0; scrolled = false; } drawnAt = screenPath(); }   // another page starts at its top; Back puts the kept scroll back after this
   const dc = `device ${S.size}${turned() ? " side" : ""}`; if ($("#device").className !== dc) $("#device").className = dc;
   if (S.testSize !== "auto") applyLayout(d, layout);
   if ($("#tab").className !== `tab ${S.theme}`) $("#tab").className = `tab ${S.theme}`;                       // the tab and its icon follow the page theme (brand surface "favicon")
@@ -1023,7 +1034,7 @@ let pmLoaded = false;
 function pmLoad(): void {
   if (pmLoaded) return;
   pmLoaded = true;
-  void Promise.all(ACCESS_KINDS.map(async (k) => { PM_STATES[k] = await accessState(k); })).then(() => { if (S.screen === "permissions") draw(); });
+  void Promise.all(ACCESS_KINDS.map(async (k) => { PM_STATES[k] = await accessState(k); })).then(() => { if (S.screen === "permissions" || S.screen === "notifications") draw(); });
 }
 const PM_GATE = new AccessGate({ root: () => document.getElementById("device"),   // the whole device, so the card stays in view however far the page is scrolled
   t: () => t, device: "own", screen: () => null, icon: (id) => DATA.icons[id] ?? "" });
@@ -1193,7 +1204,9 @@ function act(a: string): void {
     }
     case "share": {
       const [what, x] = [v.split(":")[0], v.split(":").slice(1).join(":")];
-      if (what === "start" && (x === "live" || x === "trips" || x === "zones")) { const id = `share-${S.shares.length + 1}`; S.shares.push({ id, scope: x, until: now + 3 * 3600 }); record("LocationShareStarted", "device", { share_id: id, scope: x, ends_at: now + 3 * 3600 }); }
+      if (what === "start" && (x === "live" || x === "trips" || x === "zones")) { void PM_GATE.need("location").then(async (d) => {   // a trip is shared only once this device may tell where it is
+        const said = await accessState("location"); PM_STATES["location"] = said; S.shareNo = d === "use" ? "" : said === "allowed" ? "blocked" : said; if (d !== "use") { draw(); return; }
+        const at = T_NOW(), id = `share-${S.shares.length + 1}`; S.shares.push({ id, scope: x, until: at + 3 * 3600 }); record("LocationShareStarted", "device", { share_id: id, scope: x, ends_at: at + 3 * 3600 }); draw(); }); return; }
       if (what === "stop") { S.shares = S.shares.filter((y) => y.id !== x); record("LocationShareEnded", "device", { share_id: x, reason: "stopped" }); }
       draw(); return;
     }
@@ -1204,8 +1217,11 @@ function act(a: string): void {
       draw(); return;
     }
     case "tc":   // trusted contacts: invited first; safety alerts go only to a contact who accepted (free, in the app or by email)
-      if (v === "invite") { S.trusted = "invited"; record("TrustedContactInvited", "server", {}); draw(); return; }
+      if (v === "ask") { S.trusted = "asking"; pmLoad(); draw(); return; }
+      if (v === "pick") { void PM_GATE.need("contacts").then((d) => { const got = d === "use" ? takeContactEmail() : ""; if (got) WY_FIELDS["tcEmail"] = got; draw(); }); return; }   // one contact, picked in the device's own list
+      if (v === "invite") { S.trusted = "invited"; delete WY_FIELDS["tcEmail"]; record("TrustedContactInvited", "server", {}); draw(); return; }
       if (v === "accept" && S.trusted === "invited") { S.trusted = "accepted"; record("TrustedContactAccepted", "server", {}); draw(); return; }
+      if (v === "remove" && S.trusted === "asking") { S.trusted = "none"; delete WY_FIELDS["tcEmail"]; draw(); return; }
       if (v === "remove") { S.trusted = "none"; S.plan = null; record("TrustedContactRemoved", "server", { by: "person" }); draw(); return; }
       return;
     case "plan": if (v === "set" && S.trusted !== "accepted") return;
@@ -1441,6 +1457,8 @@ function init(): void {
  *  closes on Back first on a phone; a finished sign-in or sign-up leaves history, and signing out clears it. */
 const PLACE_KEYS = ["screen", "pcThread", "learn"] as const;
 type Place = { [K in (typeof PLACE_KEYS)[number]]: (typeof S)[K] };
+let drawnAt = "", scrolled = false;
+document.addEventListener("scroll", (e) => { if ((e.target as HTMLElement).id === "main") scrolled = true; }, { capture: true, passive: true });
 let TRAIL: ScreenTrail<Place> | null = null;
 let BAR: (() => void) | null = null;
 const FLOWS: Record<string, string> = { "/sign-in": "sign_in", "/sign-up": "sign_up", "/recover": "recovery", "/pay": "payment" };

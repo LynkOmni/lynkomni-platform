@@ -9,3 +9,4 @@
 /* The Back arrow that names where it goes (ts/src/wayback.ts). */
 nav.crumbs.compact.way-back { margin: 0 0 4px; padding: 0; }
 .crumbs.way-back button { display: inline-flex; align-items: center; gap: 4px; max-inline-size: 100%; min-block-size: var(--touch-target); margin: 0; padding: 0; border: 0; background: none; color: var(--brand-ink); font-family: inherit; font-size: 14px; font-weight: 500; text-align: start; overflow-wrap: anywhere; cursor: pointer; }
+.lf-msg.gap { margin-block: 12px; }

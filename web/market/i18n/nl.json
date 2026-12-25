@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "Accepteren",
   "mk_add": "In winkelmand leggen",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "Verwijder er een en voeg dan deze toe.",
   "mk_compare_two": "Kies twee tot vier artikelen om te vergelijken.",
   "mk_continue": "Doorgaan",
+  "mk_directions": "Hoe komt u er",
   "mk_disagree": "Ik ben het er niet mee eens",
   "mk_empty": "Uw winkelmand is leeg.",
   "mk_every_month": "Elke maand",

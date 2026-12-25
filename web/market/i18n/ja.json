@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "承諾する",
   "mk_add": "かごに入れる",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "1点外してから、これを追加してください。",
   "mk_compare_two": "比べる商品を2～4点選んでください。",
   "mk_continue": "続ける",
+  "mk_directions": "行き方",
   "mk_disagree": "同意しない",
   "mk_empty": "かごは空です。",
   "mk_every_month": "毎月",

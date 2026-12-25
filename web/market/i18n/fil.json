@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "Tanggapin",
   "mk_add": "Idagdag sa basket",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "Mag-alis ng isa, saka idagdag ito.",
   "mk_compare_two": "Pumili ng dalawa hanggang apat na bagay na ihahambing.",
   "mk_continue": "Magpatuloy",
+  "mk_directions": "Paano pumunta roon",
   "mk_disagree": "Hindi ako sang-ayon",
   "mk_empty": "Walang laman ang iyong basket.",
   "mk_every_month": "Bawat buwan",

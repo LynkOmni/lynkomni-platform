@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "Принять",
   "mk_add": "Добавить в корзину",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "Уберите один, затем добавьте этот.",
   "mk_compare_two": "Выберите от двух до четырёх товаров для сравнения.",
   "mk_continue": "Продолжить",
+  "mk_directions": "Как добраться",
   "mk_disagree": "Я не согласен",
   "mk_empty": "Ваша корзина пуста.",
   "mk_every_month": "Каждый месяц",

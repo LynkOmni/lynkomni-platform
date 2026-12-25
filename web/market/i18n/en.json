@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "Accept",
   "mk_add": "Add to basket",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "Remove one, then add this one.",
   "mk_compare_two": "Choose two to four items to compare.",
   "mk_continue": "Continue",
+  "mk_directions": "How to get there",
   "mk_disagree": "I do not agree",
   "mk_empty": "Your basket is empty.",
   "mk_every_month": "Every month",

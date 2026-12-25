@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "ஏற்கிறேன்",
   "mk_add": "கூடையில் சேர்",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "ஒன்றை நீக்கி, பிறகு இதைச் சேர்க்கவும்.",
   "mk_compare_two": "ஒப்பிட இரண்டு முதல் நான்கு பொருட்களைத் தேர்ந்தெடுக்கவும்.",
   "mk_continue": "தொடர்",
+  "mk_directions": "அங்கு எப்படிச் செல்வது",
   "mk_disagree": "நான் உடன்படவில்லை",
   "mk_empty": "உங்கள் கூடை காலியாக உள்ளது.",
   "mk_every_month": "ஒவ்வொரு மாதமும்",

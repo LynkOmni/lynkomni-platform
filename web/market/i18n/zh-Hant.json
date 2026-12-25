@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "接受",
   "mk_add": "加入購物籃",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "先移除一件，再加入這件。",
   "mk_compare_two": "請選擇兩到四件商品進行比較。",
   "mk_continue": "繼續",
+  "mk_directions": "如何前往",
   "mk_disagree": "我不同意",
   "mk_empty": "您的購物籃是空的。",
   "mk_every_month": "每月",

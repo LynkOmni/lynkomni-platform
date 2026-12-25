@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "Aceitar",
   "mk_add": "Adicionar à cesta",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "Remova um e depois adicione este.",
   "mk_compare_two": "Escolha de dois a quatro itens para comparar.",
   "mk_continue": "Continuar",
+  "mk_directions": "Como chegar",
   "mk_disagree": "Não concordo",
   "mk_empty": "Sua cesta está vazia.",
   "mk_every_month": "Todo mês",

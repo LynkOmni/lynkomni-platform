@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "474d7c631e60af130c7c93be239e4b7bae73d9d40ed1d26fa8fb458578f033b2",
  "texts": {
   "mk_accept": "수락",
   "mk_add": "바구니에 담기",
@@ -54,6 +54,7 @@
   "mk_compare_full_how": "하나를 빼고 이것을 추가하세요.",
   "mk_compare_two": "비교할 상품을 두 개에서 네 개 고르세요.",
   "mk_continue": "계속",
+  "mk_directions": "찾아가는 길",
   "mk_disagree": "동의하지 않음",
   "mk_empty": "바구니가 비어 있습니다.",
   "mk_every_month": "매달",
