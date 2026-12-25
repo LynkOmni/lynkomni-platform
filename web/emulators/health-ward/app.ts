@@ -1,6 +1,6 @@
 /** The ward's own tablet (MED, build section 9C; catalog/health.v1.json "ward"). A nurse sees every bed, reads the wristband before every
  *  dose, takes the signs that are due and hands the shift over patient by patient; a doctor plans medicines and says who may leave. Danger
- *  calls until somebody has looked, a controlled medicine needs a second person's own PIN, and nobody leaves with a result left unseen.
+ *  calls until somebody goes and says what was done, a controlled medicine needs a second person's own PIN, and nobody leaves with a result left unseen.
  *  Everything runs on the real engine (ts/src/medcare.ts and medward.ts) with no internet. Sample people, medicines and times only, never
  *  medical advice. The product's name and mark wait for the lawyer (ledger item medix_name_clearance), so neither is shown here. */
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";

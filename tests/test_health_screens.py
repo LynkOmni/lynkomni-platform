@@ -1,7 +1,7 @@
 """MED (blueprint section 121): the clinic tablet and My health do in the browser what the engine promises.
 
 Reception never sees an allergy; an allergy stops a prescription until the doctor writes why; a dangerous result calls the
-clinicians until one of them has seen it; patients nobody has checked yet are counted in a warning; the duress PIN shows nobody;
+clinicians until one of them says what was done; patients nobody has checked yet are counted in a warning; the duress PIN shows nobody;
 the emergency card's code carries plain words; a person stops a place in one tap, offline too; and no page shows the product's
 name before its clearance (ledger item medix_name_clearance). Needs Playwright with Chromium (CI's layout job)."""
 import json, os, unittest

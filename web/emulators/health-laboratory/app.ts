@@ -1,6 +1,6 @@
 /** The laboratory's own tablet (MED, build section 9C; catalog/health.v1.json "laboratory"). A nurse takes the sample and the tube gets its
  *  number; the laboratory knows a tube only by that number, measures its control first, types a value or takes it from the machine, looks
- *  again at one that is dangerous or very different, and releases it. A dangerous result calls the clinicians until one has seen it. A
+ *  again at one that is dangerous or very different, and releases it. A dangerous result calls the clinicians until one says what was done. A
  *  message that fits no tube waits for a person. Everything runs on the real engine (ts/src/medcare.ts and medlab.ts) with no internet.
  *  Sample people, ranges and limits only, never medical advice. The product's name and mark wait for the lawyer (ledger item
  *  medix_name_clearance), so neither is shown here. */
