@@ -212,9 +212,9 @@ export function qyFirst(fs: QyFinding[], visits: (page: string) => number): QyFi
   return [...fs].sort((a, b) => worth(b) - worth(a) || b.count - a.count || (a.id < b.id ? -1 : 1));
 }
 /** A website's health from 0 to 100: the share of asked checks that passed, high ones weighing most. */
-export const qyLost = (l: readonly QyFinding[]): number => l.reduce((t, x) => t + ({ high: 5, medium: 2, low: 1 } as const)[x.level], 0);
+export const qyWeighed = (l: readonly QyFinding[]): number => l.reduce((t, x) => t + ({ high: 5, medium: 2, low: 1 } as const)[x.level], 0);
 export function qyHealth(pages: { findings: QyFinding[]; asked: number }[]): number | null {
   const asked = pages.reduce((s, p) => s + p.asked, 0); if (!asked) return null;
-  const lost = pages.reduce((s, p) => s + qyLost(p.findings), 0);
+  const lost = pages.reduce((s, p) => s + qyWeighed(p.findings), 0);
   return Math.max(0, Math.floor(((asked - Math.min(asked, lost)) * 100) / asked));
 }

@@ -855,15 +855,15 @@ function qyFirst(fs, visits) {
     return [...fs].sort((a, b) => worth(b) - worth(a) || b.count - a.count || (a.id < b.id ? -1 : 1));
 }
 /** A website's health from 0 to 100: the share of asked checks that passed, high ones weighing most. */
-const qyLost = (l) => l.reduce((t, x) => t + { high: 5, medium: 2, low: 1 }[x.level], 0);
+const qyWeighed = (l) => l.reduce((t, x) => t + { high: 5, medium: 2, low: 1 }[x.level], 0);
 function qyHealth(pages) {
     const asked = pages.reduce((s, p) => s + p.asked, 0);
     if (!asked)
         return null;
-    const lost = pages.reduce((s, p) => s + qyLost(p.findings), 0);
+    const lost = pages.reduce((s, p) => s + qyWeighed(p.findings), 0);
     return Math.max(0, Math.floor(((asked - Math.min(asked, lost)) * 100) / asked));
 }
-return { qyMark, qyApart, qyFacts, qyReturns, qyWhole, qyCheck, qyChecksTotal, qyFirst, qyLost, qyHealth };
+return { qyMark, qyApart, qyFacts, qyReturns, qyWhole, qyCheck, qyChecksTotal, qyFirst, qyWeighed, qyHealth };
 })();
 
 // ---- querysite.js
@@ -1943,7 +1943,7 @@ PART["queryrun.js"] = (() => {
 /** LynkQuery's website check as the cloud runs it (services/query_check.py): pages are read one after another over hours or days, so each
  *  page is boiled down as soon as it arrives and the whole website is judged from what was kept. The same checks as on every screen
  *  (querycheck.ts); a page's text is not kept, only a mark that tells whether two pages say the same. */
-const { qyCheck, qyFacts, qyFirst, qyHealth, qyWhole, qyLost } = PART["querycheck.js"];
+const { qyCheck, qyFacts, qyFirst, qyHealth, qyWhole, qyWeighed } = PART["querycheck.js"];
 const { qyFrontCheck } = PART["querysite.js"];
 const { qyChanges } = PART["queryrivals.js"];
 const { qyNorm } = PART["querywords.js"];
@@ -2000,7 +2000,7 @@ function qyAcross(pages, site, front, base) {
     for (const [f, a] of [...all.map((p) => [p.facts, p.address]), [whole, front]]) {
         const r = qyCheck(f, a);
         asked += r.asked;
-        lost += qyLost(r.findings);
+        lost += qyWeighed(r.findings);
         for (const x of r.findings)
             findings.push(x);
     }
@@ -2038,7 +2038,7 @@ function qyJob(j) {
             if (!j.names)
                 return p;
             const c = qyCheck(p.facts, p.address, p.data);
-            return { ...p, inside: qyInsidePage(r, j.names), found: { findings: c.findings, asked: c.asked, lost: qyLost(c.findings) }, ...later };
+            return { ...p, inside: qyInsidePage(r, j.names), found: { findings: c.findings, asked: c.asked, lost: qyWeighed(c.findings) }, ...later };
         }
         catch {
             return null;
