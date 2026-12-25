@@ -193,6 +193,24 @@
    "offline": true,
    "build_section": 7,
    "status": "planned"
+  },
+  {
+   "id": "gate_lane",
+   "what": "Parking or a toll paid in cash at a lane's booth or a pay kiosk, into the drawer of the person serving",
+   "service": "lynkgate",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": 9,
+   "status": "planned"
+  },
+  {
+   "id": "gate_desk",
+   "what": "A pass, a season permit or valet parking sold for cash at an operator's desk, and cash given back from a manager's own drawer",
+   "service": "lynkgate",
+   "whose_cash": "own",
+   "offline": true,
+   "build_section": 9,
+   "status": "planned"
   }
  ],
  "not_applicable": [
