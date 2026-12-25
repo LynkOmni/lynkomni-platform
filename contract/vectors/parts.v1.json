@@ -42175,6 +42175,538 @@
    "run": true,
    "needs": "none",
    "class": "A"
+  },
+  {
+   "action": "booking_find",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "booking_find",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "booking_find",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "booking_find",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "booking_find",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_find",
+   "ask": {
+    "role": "person",
+    "done_today": 100
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "booking_find",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "booking_find"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_find",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "booking"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_find",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_find",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "booking_find",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "booking_find"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "booking_find",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "booking_find"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "booking_plan",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "booking_plan",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "booking_plan",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "booking_plan",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "booking_plan",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_plan",
+   "ask": {
+    "role": "person",
+    "done_today": 100
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "booking_plan",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "booking_plan"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_plan",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "booking"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_plan",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_plan",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "booking_plan",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "booking_plan"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "booking_plan",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "booking_plan"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "booking_move",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "booking_move",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "booking_move",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "booking_move",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "booking_move",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_move",
+   "ask": {
+    "role": "person",
+    "done_today": 20
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "booking_move",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "booking_move"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_move",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "booking"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_move",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_move",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "booking_move",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "booking_move"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "booking_move",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "booking_move"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "booking_cancel",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "booking_cancel",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "booking_cancel",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "booking_cancel",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "booking_cancel",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_cancel",
+   "ask": {
+    "role": "person",
+    "done_today": 20
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "booking_cancel",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "booking_cancel"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_cancel",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "booking"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_cancel",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "booking_cancel",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "booking_cancel",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "booking_cancel"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "booking_cancel",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "booking_cancel"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
   }
  ],
  "answers": [
@@ -56379,6 +56911,86 @@
    "run": true,
    "needs": "none",
    "offline": "device"
+  },
+  {
+   "action": "booking_find",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "booking_find",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "booking_plan",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "booking_plan",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "booking_move",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "booking_move",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "booking_cancel",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "booking_cancel",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
   }
  ]
 }

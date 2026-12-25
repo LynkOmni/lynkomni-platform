@@ -33,7 +33,7 @@ def uses_shell(emulator):
 
 # Word folders a page carries when it uses the module anywhere, even through another shared part (the footer and the
 # shell use ts/src/names.ts): every Lynk name a page shows must carry its plain word (catalog/names.v1.json).
-DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("alertcard", os.path.join("web", "alerts")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("passview", os.path.join("web", "passes")), ("workapps", os.path.join("web", "permissions")), ("workapps", os.path.join("web", "waysin")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")), ("savedposts", os.path.join("web", "blog")), ("marketview", os.path.join("web", "market")), ("mapview", os.path.join("web", "map")), ("mapphone", os.path.join("web", "map")), ("docsview", os.path.join("web", "devdocs")), ("hwview", os.path.join("web", "hardware")), ("gateview", os.path.join("web", "gate")), ("gatepass", os.path.join("web", "gate")), ("gatephone", os.path.join("web", "gate")), ("xcphone", os.path.join("web", "exchange")), ("exchangephone", os.path.join("web", "exchange")), ("xcboard", os.path.join("web", "exchange")))
+DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("alertcard", os.path.join("web", "alerts")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("passview", os.path.join("web", "passes")), ("workapps", os.path.join("web", "permissions")), ("workapps", os.path.join("web", "waysin")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")), ("savedposts", os.path.join("web", "blog")), ("marketview", os.path.join("web", "market")), ("mapview", os.path.join("web", "map")), ("mapphone", os.path.join("web", "map")), ("bookhouse", os.path.join("web", "bookhouse")), ("bookhouse", os.path.join("web", "office")), ("bookcust", os.path.join("web", "bookcust")), ("bookcust", os.path.join("web", "office")), ("docsview", os.path.join("web", "devdocs")), ("hwview", os.path.join("web", "hardware")), ("gateview", os.path.join("web", "gate")), ("gatepass", os.path.join("web", "gate")), ("gatephone", os.path.join("web", "gate")), ("xcphone", os.path.join("web", "exchange")), ("exchangephone", os.path.join("web", "exchange")), ("xcboard", os.path.join("web", "exchange")))
 
 
 def imported_modules(emulator):
@@ -243,6 +243,12 @@ def language_packs(emulator):
         if folder.endswith("tracking") and emulator in ONE_TRACKER:
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in tracker_words(ONE_TRACKER[emulator])}} for lang, v in shared.items()}
         if folder.endswith(os.path.join("web", "map")) and not imports_part(emulator, "mapview.ts"):   # a page with only LynkMap's help near you carries only those words
+            keep = imported_literals(emulator)
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
+        if "bookcust" in imported_modules(emulator) and folder.endswith("office"):   # LynkBooking's customer page: only the booking words its own code names (size budget)
+            keep = imported_literals(emulator) | {f"bo_s_{x}" for x in ("held", "asked", "confirmed", "checked_in", "cancelled", "no_show")}
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
+        if "bookhouse" in imported_modules(emulator) and folder.endswith(("office", "bookhouse")) and not imports_part(emulator, "officeview.ts"):   # LynkBooking's devices carry only the booking words their own code names (size budget)
             keep = imported_literals(emulator)
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder.endswith("blog"):   # LynkBlog's pages carry the blog's words, Saved posts (ts/src/savedposts.ts) only its own: neither carries the other's (size budget)
@@ -491,6 +497,9 @@ def icons_used(emulator):
     if imports_part(emulator, "chatview.ts"):   # the join, transfer, waiting and exit lines take their icons from the chat register, which no source file names
         with open(os.path.join(ROOT, "catalog", "chat.v1.json"), encoding="utf-8") as f:
             text += "".join(f'"{x["icon"]}"' for x in json.load(f)["identity"]["lines"].values())
+    if "bookcust" in imported_modules(emulator):   # LynkBooking's 16 services name their icons in catalog/booking-find.v1.json
+        with open(os.path.join(ROOT, "ts", "src", "bookfind.generated.ts"), encoding="utf-8") as f:
+            text += f.read()
     all_ids = [i["id"] if isinstance(i, dict) else i for i in brand.manifest()["icons"]]
     return sorted(i for i in all_ids if i.startswith(("status-", "product-")) or re.search(r"[\"'`/:]" + re.escape(i) + r"[\"'`@]", text))
 

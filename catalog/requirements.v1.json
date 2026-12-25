@@ -15026,6 +15026,1293 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "BKG-01",
+   "title": "A wedding party's 18 rooms over a weekend: all of them or none, at the weekend's price",
+   "does": "A wedding party's 18 rooms over a weekend: all of them or none, at the weekend's price",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-02",
+   "title": "A clinic: doctor, room and machine at once, with cleaning after and a doctor who falls ill",
+   "does": "A clinic: doctor, room and machine at once, with cleaning after and a doctor who falls ill",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-03",
+   "title": "The night the clocks change: a day of 23 hours has 23 starts, one of 25 has 25, and nights still count as nights",
+   "does": "The night the clocks change: a day of 23 hours has 23 starts, one of 25 has 25, and nights still count as nights",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-04",
+   "title": "Two desks without a network sell the last room twice: the first keeps it, the other is moved, nothing is lost",
+   "does": "Two desks without a network sell the last room twice: the first keeps it, the other is moved, nothing is lost",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-05",
+   "title": "A full Saturday: silent guests are freed, and the place goes down the waiting list one by one",
+   "does": "A full Saturday: silent guests are freed, and the place goes down the waiting list one by one",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-06",
+   "title": "A sold-out concert: a limit for each person, honest resale, and a chain of tickets where only the last one works",
+   "does": "A sold-out concert: a limit for each person, honest resale, and a chain of tickets where only the last one works",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-07",
+   "title": "A company's month: what is inside the rules goes, what is above waits, and the bill holds only what is owed",
+   "does": "A company's month: what is inside the rules goes, what is above waits, and the bill holds only what is owed",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-08",
+   "title": "A restaurant's evening: the smallest table that fits, two put together, and a kitchen that takes 12 guests at a time",
+   "does": "A restaurant's evening: the smallest table that fits, two put together, and a kitchen that takes 12 guests at a time",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-09",
+   "title": "Seven friends share a house: parts add up exactly, and when one pays too late everybody's money is owed back",
+   "does": "Seven friends share a house: parts add up exactly, and when one pays too late everybody's money is owed back",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-10",
+   "title": "One price with everything in it: groups, season, last minute and a code, rounded the same way every time",
+   "does": "One price with everything in it: groups, season, last minute and a code, rounded the same way every time",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-11",
+   "title": "The business makes its rules harder: nobody who booked before pays more than was shown",
+   "does": "The business makes its rules harder: nobody who booked before pays more than was shown",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-12",
+   "title": "A journey in four parts: one timeline, the tight change named, and what breaks when the first part falls",
+   "does": "A journey in four parts: one timeline, the tight change named, and what breaks when the first part falls",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-13",
+   "title": "A pass of ten through a busy month: used, given back, lost to a no-show, and over on its last day",
+   "does": "A pass of ten through a busy month: used, given back, lost to a no-show, and over on its last day",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-14",
+   "title": "A gift of 100.00 spent over three visits and given back once, to the last cent",
+   "does": "A gift of 100.00 spent over three visits and given back once, to the last cent",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-15",
+   "title": "One company, places in three time zones: each keeps its own day and its own opening hours",
+   "does": "One company, places in three time zones: each keeps its own day and its own opening hours",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-16",
+   "title": "One flat on three sites: every calendar is read once, nothing echoes, and no name ever leaves",
+   "does": "One flat on three sites: every calendar is read once, nothing echoes, and no name ever leaves",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-17",
+   "title": "At the door of a stadium: copies, guesses, wrong gates and cancelled tickets all stay outside",
+   "does": "At the door of a stadium: copies, guesses, wrong gates and cancelled tickets all stay outside",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-18",
+   "title": "Every Tuesday at 18:00 for a year: the hour stays 18:00 through both clock changes",
+   "does": "Every Tuesday at 18:00 for a year: the hour stays 18:00 through both clock changes",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-19",
+   "title": "A no-show that was not one: disputed, settled by someone else, and paid back exactly once",
+   "does": "A no-show that was not one: disputed, settled by someone else, and paid back exactly once",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-20",
+   "title": "A chain's 500 rooms and 10,000 requests: no room is ever sold twice in one night, and it stays fast",
+   "does": "A chain's 500 rooms and 10,000 requests: no room is ever sold twice in one night, and it stays fast",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "FLY-01",
+   "title": "A family of five with an infant and bags: the first price is the price paid",
+   "does": "A family of five with an infant and bags: the first price is the price paid",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-02",
+   "title": "Paid and no ticket comes: owed back in full, never confirmed",
+   "does": "Paid and no ticket comes: owed back in full, never confirmed",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-03",
+   "title": "Every answer comes twice: one payment, one ticket",
+   "does": "Every answer comes twice: one payment, one ticket",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-04",
+   "title": "The price rises during checkout: nothing is charged without a new yes",
+   "does": "The price rises during checkout: nothing is charged without a new yes",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-05",
+   "title": "A hold keeps the seat, and the price only where the airline says so",
+   "does": "A hold keeps the seat, and the price only where the airline says so",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-06",
+   "title": "A trip across the date line and a clock change: every local time is right",
+   "does": "A trip across the date line and a clock change: every local time is right",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-08",
+   "title": "Separate tickets with a short connection: the risk is shown, then the missed flight handled",
+   "does": "Separate tickets with a short connection: the risk is shown, then the missed flight handled",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-09",
+   "title": "A transit visa is needed: the traveller learns it before paying",
+   "does": "A transit visa is needed: the traveller learns it before paying",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-10",
+   "title": "The passport name does not match: stopped before the ticket",
+   "does": "The passport name does not match: stopped before the ticket",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-11",
+   "title": "Six friends split the cost and one does not pay: no ticket, all money goes back",
+   "does": "Six friends split the cost and one does not pay: no ticket, all money goes back",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-12",
+   "title": "A partly used return ticket is cancelled: the refund is right to the last cent",
+   "does": "A partly used return ticket is cancelled: the refund is right to the last cent",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-22",
+   "title": "An airline moves a flight, moves it back, then cancels it: one clear story and the right to a refund stays",
+   "does": "An airline moves a flight, moves it back, then cancels it: one clear story and the right to a refund stays",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-23",
+   "title": "The same flight from two suppliers with different bags and refund rules: the truly cheaper one, with the reason",
+   "does": "The same flight from two suppliers with different bags and refund rules: the truly cheaper one, with the reason",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-24",
+   "title": "A child of 11 flies alone: only where the airline accepts it, with both adults named",
+   "does": "A child of 11 flies alone: only where the airline accepts it, with both adults named",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-25",
+   "title": "A child turns 2 during the trip: the right fare for each flight",
+   "does": "A child turns 2 during the trip: the right fare for each flight",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-26",
+   "title": "An airline credit and a card pay one ticket, which is cancelled: each gets back what the rule says",
+   "does": "An airline credit and a card pay one ticket, which is cancelled: each gets back what the rule says",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-07",
+   "title": "Four cities on three airlines, one flight cancelled: the whole trip is put right",
+   "does": "Four cities on three airlines, one flight cancelled: the whole trip is put right",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-13",
+   "title": "The price drops after booking: a change is offered only when it saves money after fees",
+   "does": "The price drops after booking: a change is offered only when it saves money after fees",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-14",
+   "title": "300 passengers disrupted at once: each is told once and offered only seats that are there",
+   "does": "300 passengers disrupted at once: each is told once and offered only seats that are there",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-15",
+   "title": "A mobile money payment on a weak phone loses its connection: paid once, ticket once",
+   "does": "A mobile money payment on a weak phone loses its connection: paid once, ticket once",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-17",
+   "title": "A stolen card is stopped with nothing charged, and an honest traveller is not",
+   "does": "A stolen card is stopped with nothing charged, and an honest traveller is not",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-19",
+   "title": "Help for a wheelchair user on a connection: confirmed on every flight, or clearly not yet",
+   "does": "Help for a wheelchair user on a connection: confirmed on every flight, or clearly not yet",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-20",
+   "title": "An airline stops flying: every affected traveller, amount owed and next step is found",
+   "does": "An airline stops flying: every affected traveller, amount owed and next step is found",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-21",
+   "title": "Nine on one booking, three take another date and one cancels: every fare, bag and ticket stays right",
+   "does": "Nine on one booking, three take another date and one cancels: every fare, bag and ticket stays right",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-27",
+   "title": "An agency's fee, LynkOmni's fee and the fare never mix on any paper over 3,000 tickets",
+   "does": "An agency's fee, LynkOmni's fee and the fare never mix on any paper over 3,000 tickets",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-28",
+   "title": "A currency falls 18% before payment: nothing is asked before a yes to the new amount",
+   "does": "A currency falls 18% before payment: nothing is asked before a yes to the new amount",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-29",
+   "title": "A wrong fare sold to 600 people: each airline answer is kept and everyone is told the truth",
+   "does": "A wrong fare sold to 600 people: each airline answer is kept and everyone is told the truth",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-30",
+   "title": "A sanctioned name nearly matches an honest traveller: a trained person clears it before the hold ends",
+   "does": "A sanctioned name nearly matches an honest traveller: a trained person clears it before the hold ends",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "HTL-01",
+   "title": "A fake hotel with stolen photos never reaches a guest",
+   "does": "A fake hotel with stolen photos never reaches a guest",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-02",
+   "title": "A stolen hotel sign-in: no guest gets a payment link, and no money moves elsewhere",
+   "does": "A stolen hotel sign-in: no guest gets a payment link, and no money moves elsewhere",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-03",
+   "title": "Five taxes and fees over two tax years: the first price is the bill",
+   "does": "Five taxes and fees over two tax years: the first price is the bill",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-04",
+   "title": "The guest is at the desk and no room is left",
+   "does": "The guest is at the desk and no room is left",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-05",
+   "title": "The flight is cancelled at night: the hotel, the transfer and dinner follow",
+   "does": "The flight is cancelled at night: the hotel, the transfer and dinner follow",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-07",
+   "title": "A week without internet: desk, bills and housekeeping go on, and all agrees afterwards",
+   "does": "A week without internet: desk, bills and housekeeping go on, and all agrees afterwards",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-08",
+   "title": "A conference of 400: rooms for all or none, 30 late changes, and two bills that never mix",
+   "does": "A conference of 400: rooms for all or none, 30 late changes, and two bills that never mix",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-10",
+   "title": "A guest leaves two nights early: right to the last cent",
+   "does": "A guest leaves two nights early: right to the last cent",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-11",
+   "title": "Damage without proof is refused, with proof it is settled",
+   "does": "Damage without proof is refused, with proof it is settled",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-14",
+   "title": "Moving in with 3,000 coming bookings: none lost, none twice",
+   "does": "Moving in with 3,000 coming bookings: none lost, none twice",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-15",
+   "title": "The night closing finds a missing cash payment and names it",
+   "does": "The night closing finds a missing cash payment and names it",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-16",
+   "title": "The same room costs less: the guest hears of it only when changing saves money",
+   "does": "The same room costs less: the guest hears of it only when changing saves money",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-17",
+   "title": "A review that was paid for and a rival's false one are both stopped",
+   "does": "A review that was paid for and a rival's false one are both stopped",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-19",
+   "title": "A month's stay with weekly payment, one of them late",
+   "does": "A month's stay with weekly payment, one of them late",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-20",
+   "title": "A storm closes a town: 5,000 guests in the right order",
+   "does": "A storm closes a town: 5,000 guests in the right order",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-21",
+   "title": "Two hotels become one in the high season",
+   "does": "Two hotels become one in the high season",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-22",
+   "title": "One bill: 14 nights, 63 items, a new price on night 6, a company's share and cash",
+   "does": "One bill: 14 nights, 63 items, a new price on night 6, a company's share and cash",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-23",
+   "title": "280 stranded passengers at 23:30 and 190 free places",
+   "does": "280 stranded passengers at 23:30 and 190 free places",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-24",
+   "title": "22 cleaners, 310 rooms, 40 late departures and 55 early arrivals",
+   "does": "22 cleaners, 310 rooms, 40 late departures and 55 early arrivals",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-25",
+   "title": "A burst pipe closes 36 rooms for 9 days: every booking is moved or named",
+   "does": "A burst pipe closes 36 rooms for 9 days: every booking is moved or named",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-26",
+   "title": "Three weeks of price suggestions never leave 60.00 to 140.00, each with its reason",
+   "does": "Three weeks of price suggestions never leave 60.00 to 140.00, each with its reason",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-27",
+   "title": "A tourist tax that changes at midnight, children free, seven nights at most",
+   "does": "A tourist tax that changes at midnight, children free, seven nights at most",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-28",
+   "title": "An agent's 50 rooms: unused ones return to sale at the right minute",
+   "does": "An agent's 50 rooms: unused ones return to sale at the right minute",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HTL-29",
+   "title": "A guest asks to see and delete their data in a dispute and a tax year",
+   "does": "A guest asks to see and delete their data in a dispute and a tax year",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented houses",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_htl.test.ts; project doc claude/lynkomni-lynkbooking-htl-tasks.md"
+  },
+  {
+   "id": "HOM-01",
+   "title": "Someone lists a home that is not theirs: it never opens",
+   "does": "Someone lists a home that is not theirs: it never opens",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-02",
+   "title": "One flat listed twice under two names is found and stopped",
+   "does": "One flat listed twice under two names is found and stopped",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-03",
+   "title": "Twelve friends, one house, one late payer: all paid, or all owed back",
+   "does": "Twelve friends, one house, one late payer: all paid, or all owed back",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-04",
+   "title": "A hostel of 60 beds, women-only rooms and a group of 14",
+   "does": "A hostel of 60 beds, women-only rooms and a group of 14",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-05",
+   "title": "A host cancels at 22:00 and the guest sleeps somewhere equal that night",
+   "does": "A host cancels at 22:00 and the guest sleeps somewhere equal that night",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-06",
+   "title": "Damage of 700.00: deposit, insurer and guest each pay the right part",
+   "does": "Damage of 700.00: deposit, insurer and guest each pay the right part",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-07",
+   "title": "A false damage claim with an old photo is refused",
+   "does": "A false damage claim with an old photo is refused",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-08",
+   "title": "Three months with electricity read each month",
+   "does": "Three months with electricity read each month",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-09",
+   "title": "The guest stays longer, but the next booking takes two nights: honest choices",
+   "does": "The guest stays longer, but the next booking takes two nights: honest choices",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-10",
+   "title": "200 homes of 80 owners: every statement right to the last cent",
+   "does": "200 homes of 80 owners: every statement right to the last cent",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-12",
+   "title": "A town's 90 nights are reached in the middle of a stay",
+   "does": "A town's 90 nights are reached in the middle of a stay",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-13",
+   "title": "A host refuses unfairly again and again: found, heard, and a person decides",
+   "does": "A host refuses unfairly again and again: found, heard, and a person decides",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-14",
+   "title": "A hidden camera is reported: guest moved, listing gone, proof kept",
+   "does": "A hidden camera is reported: guest moved, listing gone, proof kept",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-15",
+   "title": "500 workers housed for six months, with people coming and going",
+   "does": "500 workers housed for six months, with people coming and going",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-16",
+   "title": "A student's room paid by a sponsor abroad, by term",
+   "does": "A student's room paid by a sponsor abroad, by term",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-17",
+   "title": "A neighbour complains at 02:00: answered, solved, recorded",
+   "does": "A neighbour complains at 02:00: answered, solved, recorded",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-18",
+   "title": "A host without internet for three days: nothing lost, nothing sold twice",
+   "does": "A host without internet for three days: nothing lost, nothing sold twice",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-20",
+   "title": "A flood: homes for 1,000 people by need",
+   "does": "A flood: homes for 1,000 people by need",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-21",
+   "title": "A manager loses 45 homes in the middle of a month",
+   "does": "A manager loses 45 homes in the middle of a month",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-22",
+   "title": "Two co-hosts and a cleaner share one stay, and part of it is refunded later",
+   "does": "Two co-hosts and a cleaner share one stay, and part of it is refunded later",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-23",
+   "title": "A house booked for 16 holds 22 people",
+   "does": "A house booked for 16 holds 22 people",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-24",
+   "title": "Twelve homes of one gang, twelve names, one account and altered photos",
+   "does": "Twelve homes of one gang, twelve names, one account and altered photos",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-25",
+   "title": "A guest is ill and must stay nine more days while the next guest is coming",
+   "does": "A guest is ill and must stay nine more days while the next guest is coming",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-26",
+   "title": "A 30-day guest leaves on day 11 with a month's price already given",
+   "does": "A 30-day guest leaves on day 11 with a month's price already given",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-27",
+   "title": "Water is gone for 26 hours in a building of 18 homes: one event",
+   "does": "Water is gone for 26 hours in a building of 18 homes: one event",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-29",
+   "title": "A host without a smartphone, a nephew who helps, and the payout account",
+   "does": "A host without a smartphone, a nephew who helps, and the payout account",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "HOM-30",
+   "title": "A country stops short stays in some streets: 1,400 homes sorted",
+   "does": "A country stops short stays in some streets: 1,400 homes sorted",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented homes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
   }
  ]
 }

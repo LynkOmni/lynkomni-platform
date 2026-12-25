@@ -15,7 +15,7 @@ from core import chat as CH, track_links as TL
 from core.vote_voter import RULES as VOTER
 from services.improvements import Table
 
-OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkvote", "lynktrace", "lynksentry")}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B, LynkTrace's shipment card in 7B
+OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkvote", "lynktrace", "lynksentry", "lynkbooking")}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B, LynkTrace's shipment card in 7B, LynkBooking's in 8
 ALERT_KINDS = ("theft", "tamper", "custody")   # an alert card is only ever about a thing: a crash or a call for help is about a person
 SHIPMENT_ASKS = {"reschedule": "new_time", "leave_with": "place"}   # a card's action -> the request the tracker takes (catalog/track-links.v1.json)
 OPEN_CHATS_ROLES = ("owner", "manager")          # who may open the chats behind a figure (74.5: by role)
@@ -87,6 +87,11 @@ class OfficeChat:
                 raise ValueError("no delivery with that id")
             v = s.p.tracking.view("delivery", rec, "customer", s.now())
             return {k: v[k] for k in ("state", "step", "steps", "eta", "late", "progress", "ended")}
+        if kind == "booking":                                           # when, how it stands and what is still to pay; never who else comes
+            b = s.p.booking_auto.bk.get(f"{m}|{rec}")
+            if not b:
+                raise ValueError("no booking with that id")
+            return {"kind": b["kind"], "starts": b["from"], "ends": b["to"], "state": b["state"], "to_pay_minor": max(b["total"] - b["paid"], 0) if b["state"] == "confirmed" else 0, "currency": b["currency"], "coming": b["coming"]}
         if kind == "alert":                                             # the thing's own customer: what kind and whether it is over, never where or who
             i = s._incident(m, rec)
             return {"kind": i["kind"], "opened": i["opened"], "ended": i["ended"]}
@@ -134,6 +139,11 @@ class OfficeChat:
         actions = [a for a in OFFICE_CARDS[kind]["actions"] if CH.card_action(kind, a, online)]
         if kind == "invoice" and "pay" in actions and body["to_pay_minor"] <= 0:
             actions.remove("pay")                                     # nothing to pay: the Pay button is not shown
+        if kind == "booking":
+            if c["customer"] and s.p.booking_auto.bk[f"{m}|{record}"]["record"] not in (None, c["customer"]):
+                raise PermissionError("a booking card is only for the customer who booked")
+            if body["state"] != "confirmed":
+                actions = []                                          # a booking that is over or cancelled is only shown
         if kind == "shipment":
             actions = [a for a in actions if online and a in s._asks(m, record)]   # the parcel may have moved on, so never offline
         c["cards"] = c["cards"] + [{"kind": kind, "record": record}]
@@ -158,6 +168,10 @@ class OfficeChat:
             link = s.p.track_links.make(m, "delivery", record, "buyer", now=s.now())
             c["links"] = {**(c.get("links") or {}), record: link["link_id"]}
             return {"opens": "lynktrace", "request": SHIPMENT_ASKS[action], "url": link["url"]}
+        if kind == "booking":                                           # move and cancel open the booking's own page, where the cost shows first
+            if s._body(m, kind, record)["state"] != "confirmed":
+                raise PermissionError("this booking is over or cancelled")
+            return {"opens": "lynkbooking", "booking": record, "step": action}
         if action == "accept" and kind == "project_update":
             return {"opens": "lynkproject", "project": record}
         if action == "accept":

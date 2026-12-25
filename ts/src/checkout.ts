@@ -7,7 +7,7 @@ import { CHECKOUT } from "./checkout.generated.js";
 export type CkKind = keyof typeof CHECKOUT.kinds;
 export type CkState = (typeof CHECKOUT.states)[number];
 export type CkShown = "queued" | "sent" | "accepted" | "confirmed" | "failed";
-const CK_LINK_KINDS = CHECKOUT.kinds as Record<string, { amount: string; parts: boolean; payers: string }>;
+const CKO_KINDS = CHECKOUT.kinds as Record<string, { amount: string; parts: boolean; payers: string }>;
 export const CK_DAY = 86400, CK_HOUR = 3600;
 
 /** A whole number of minor units (never a fraction), at least `least`. */
@@ -44,7 +44,7 @@ export function ckState(kind: string, total: number | null, paid: number, endsAt
   if (total !== null && paid >= total) return "paid";
   if (stopped) return "stopped";
   if (now >= endsAt) return "ended";
-  return paid > 0 && CK_LINK_KINDS[kind]!.parts ? "part_paid" : "open";
+  return paid > 0 && CKO_KINDS[kind]!.parts ? "part_paid" : "open";
 }
 /** Why a payment may not be asked, or null. `due` is what is still owed (null for an open amount). */
 export function ckMayAsk(kind: string, linkState: string, amount: unknown, due: number | null): string | null {
@@ -53,7 +53,7 @@ export function ckMayAsk(kind: string, linkState: string, amount: unknown, due: 
   if (!ckWhole(amount)) return "bad_amount";
   if (due === null) return null;
   if (amount > due) return "more_than_due";
-  if (amount < due && !CK_LINK_KINDS[kind]!.parts) return "parts_not_allowed";
+  if (amount < due && !CKO_KINDS[kind]!.parts) return "parts_not_allowed";
   return null;
 }
 export function ckReminderDue(kind: string, madeAt: number, reminded: number, hasConsent: boolean, now: number): boolean {

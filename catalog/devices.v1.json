@@ -591,7 +591,8 @@
    "health-board": "LynkDScreen",
    "gate-pass": "LynkMobile",
    "exchange-phone": "LynkMobile",
-   "school-family": "LynkMobile"
+   "school-family": "LynkMobile",
+   "booking-page": "LynkMobile"
   }
  },
  "shapes": {

@@ -1,0 +1,11 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "af7b8ac3a38095089c7379e6be5d5daf0db76794e52cce08ea4379d8eefb8542",
+ "texts": {
+  "title": "LynkBooking érkezési tábla"
+ }
+}

@@ -504,6 +504,9 @@
   },
   "school": {
    "template": "list"
+  },
+  "bookings": {
+   "template": "list"
   }
  },
  "places": {
@@ -571,7 +574,12 @@
   "gate-desk": "device",
   "gate-sign": "device",
   "school-staff-phone": "device",
-  "school-family": "page"
+  "school-family": "page",
+  "booking-front-desk": "device",
+  "booking-ticket-checker": "device",
+  "booking-check-in-kiosk": "device",
+  "booking-arrivals-board": "device",
+  "booking-page": "page"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

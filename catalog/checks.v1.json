@@ -786,6 +786,66 @@
    "billed": "inside_own_plan",
    "status": "built",
    "code": "ts/src/schoolchecks.ts skMealCheck"
+  },
+  {
+   "id": "booking.business",
+   "service": "lynkbooking",
+   "group": "businesses",
+   "what": "A business shown to people who book is verified; one that is not, or whose check has not ended, never shows in the search",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "verified": "passed",
+    "refused": "not_passed",
+    "look": "please_check",
+    "waiting": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/bookfind.ts LiveFind.find"
+  },
+  {
+   "id": "booking.ticket",
+   "service": "lynkbooking",
+   "group": "tickets",
+   "what": "A booking's ticket at the door: real, for this place, this time and not used yet, or Not valid here",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "ok": "passed",
+    "used": "not_passed",
+    "early": "not_passed",
+    "over": "not_passed",
+    "elsewhere": "not_passed",
+    "not_valid": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/booklive.ts LiveBooking door answers"
+  },
+  {
+   "id": "booking.message",
+   "service": "lynkbooking",
+   "group": "things",
+   "what": "A message about a booking checked on the person's own device: no warning sign found, or a person should look because it asks for money, a card or a code, or leads outside LynkOmni",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "no_sign": "passed",
+    "signs": "please_check"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/bookfind.ts bfMessage"
   }
  ],
  "planned": [

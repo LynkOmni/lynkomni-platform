@@ -50,7 +50,8 @@
   "health-board": "The waiting room screen of a clinic; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "exchange-phone": "A person's own exchanges on their own phone; nothing to connect or count.",
   "gate-pass": "A person's own gate passes, parked car and trips on their own phone; nothing to connect or count.",
-  "school-family": "LynkSchool on a guardian's own phone, in their own account."
+  "school-family": "LynkSchool on a guardian's own phone, in their own account.",
+  "booking-page": "LynkBooking, opened by a person on their own phone."
  },
  "no_panel_services": [
   "lynkacc",
@@ -877,9 +878,9 @@
     "LynkTab",
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "booking-front-desk",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -893,7 +894,9 @@
      "external"
     ]
    },
-   "hardware": [],
+   "hardware": [
+    "scanner"
+   ],
    "needs": {
     "min_short_side_px": 320,
     "outputs": []
@@ -906,9 +909,9 @@
     "LynkKiosk",
     "LynkTab"
    ],
-   "built_in": null,
+   "built_in": "booking-check-in-kiosk",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",
@@ -922,7 +925,9 @@
      "external"
     ]
    },
-   "hardware": [],
+   "hardware": [
+    "scanner"
+   ],
    "needs": {
     "min_short_side_px": 320,
     "outputs": []
@@ -934,9 +939,9 @@
    "devices": [
     "LynkMobile"
    ],
-   "built_in": null,
+   "built_in": "booking-ticket-checker",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -950,7 +955,9 @@
      "external"
     ]
    },
-   "hardware": [],
+   "hardware": [
+    "scanner"
+   ],
    "needs": {
     "min_short_side_px": 320,
     "outputs": [
@@ -964,9 +971,9 @@
    "devices": [
     "LynkDScreen"
    ],
-   "built_in": null,
+   "built_in": "booking-arrivals-board",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",

@@ -1598,6 +1598,25 @@
     "sch_returns"
    ],
    "path": "/school"
+  },
+  {
+   "id": "bookings",
+   "blueprint": "64 (BOOKING UPDATE)",
+   "service_section": "8",
+   "items": [
+    "bk_calendar",
+    "bk_waiting",
+    "bk_bills",
+    "bk_rooms",
+    "bk_groups",
+    "bk_close",
+    "bk_passes",
+    "bk_reviews",
+    "bk_prices",
+    "bk_house",
+    "bk_setup"
+   ],
+   "path": "/booking"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

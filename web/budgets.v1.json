@@ -424,6 +424,36 @@
    "root": "#screen",
    "file_kb": 1985,
    "file_kb_reason": "New on 25 December 2026 (section 9B, lane M4): LynkSchool's staff phone with its register, gate, roll call, bus and meals engines and the 90 school words it names in all 51 language packs."
+  },
+  "booking-page": {
+   "first_tap": "[data-act=\"bc:go:mine\"]",
+   "root": "#screen",
+   "file_kb": 2620,
+   "file_kb_reason": "New in build section 8: LynkBooking for customers, one search over 16 services with the booking engine itself, seats, tickets, a planner, price alerts and the message check, the one shared pay step (and the parts it brings) the messages about a booking (the shared chat part and its register) and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones. Raised from 2090 to 2620 KB on 25 December 2026: flights in full (a later part too) with their words in all languages, the map, the way there and one sample area of streets (LynkMap, 78 KB of streets; a real app gets the area from LynkMap's store), sharing the cost (LynkCart) and their words in all languages; the map is a later part that runs after the first screen."
+  },
+  "booking-front-desk": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 24 December 2026 (build section 8, lane M4): the front desk is a staff tablet with the same shared parts and words in all 51 language packs as the other devices, plus the booking engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "booking-ticket-checker": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 24 December 2026 (build section 8, lane M4): the ticket checker is a staff phone with the same shared parts and words in all 51 language packs as the other devices, plus the booking engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "booking-check-in-kiosk": {
+   "first_tap": "[data-act=\"scan\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 24 December 2026 (build section 8, lane M4): the check-in kiosk is a customer kiosk with the same shared parts and words in all 51 language packs as the other devices, plus the booking engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "booking-arrivals-board": {
+   "first_tap": "[data-state=\"nothing_more\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 24 December 2026 (build section 8, lane M4): the arrivals board is a wall screen with the same shared parts and words in all 51 language packs as the other devices, plus the booking engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   }
  }
 }
