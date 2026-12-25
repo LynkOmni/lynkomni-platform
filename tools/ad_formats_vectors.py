@@ -5,7 +5,7 @@ import copy, json, os, random, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_control as O, ad_manage as M, ad_insight as N, ad_plan as P, ad_world as W, ad_formats as F, ad_reach as Q  # noqa: E402
+from core import ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_control as O, ad_manage as M, ad_insight as N, ad_plan as P, ad_world as W, ad_share as S, ad_lift as X, ad_formats as F, ad_reach as Q  # noqa: E402
 
 PL = [p for p in F.PLATFORM if p != "lynkomni"]
 
@@ -204,15 +204,35 @@ def world():
     return out
 
 
+def shared():
+    r, out = random.Random(154), {"wrong": [], "owed": [], "bills": []}
+    for _ in range(80):
+        ks = [f"s{n}" for n in range(r.randrange(1, 9))]; parts = {k: r.choice([1, 1, 2, 40, 60, 0] if r.random() < 0.2 else [1, 2, 60]) for k in ks}; most = {k: r.choice([1, 500, 3_000]) for k in r.sample(ks, r.randrange(len(ks)))}; p = r.choice([*ks, "s0", "x"])
+        out["wrong"].append([p, parts, dict(most), S.wrong(p, parts, most)]); good = {k: max(1, n) for k, n in parts.items()}; cuts = [[r.randrange(20_000), {k: good[k] for k in r.sample(ks, r.randrange(1, len(ks) + 1))}] for _ in range(r.randrange(1, 4))]
+        most.pop("s0", None); o = S.owed(cuts, "s0", most); out["owed"].append([cuts, "s0", most, o]); b = {k: max(0, n + r.choice([0, -200, 3, -n])) for k, n in o.items() if r.random() < 0.8}; e = r.random() < 0.3; out["bills"].append([o, b, "s0", e, S.bills(o, b, "s0", e)])
+    return out
+
+
+def lifts():
+    r, out = random.Random(115), {"pairs": [], "wrong": [], "luck": [], "spread": [], "result": []}
+    for _ in range(40):
+        u = {f"p{n}": r.randrange(60) for n in range(r.randrange(2, 24))}; out["pairs"].append([u, "seed1", X.pairs(u, "seed1")]); out["wrong"].append([u, r.choice([7, 28, 200]), r.choice([7, 14, 91]), None]); a = out["wrong"][-1]; a[3] = X.wrong(*a[:3])
+        d = [r.choice([-1, 1]) * r.randrange(1, 9) for _ in range(r.randrange(1, 14))]; out["luck"].append([d, X.luck(d)]); out["spread"].append([d, 500, X.spread(d, 500)])
+        k = r.choice([5, 8, 12, 20]); up = r.choice([0, 0, 6, -5]); rows = []
+        for _ in range(k): b = r.randrange(10, 40); rows.append([b + r.randrange(3), max(0, b // 2 + up + r.randrange(6)), b, b // 2 + r.randrange(6)])
+        out["result"].append([rows, 28, 14, 50_000, X.result(rows, 28, 14, 50_000)])
+    return out
+
+
 def some_(r): return None if r.random() < 0.2 else r.randrange(5000)
 
 
 def files():
     d = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n"  # noqa: E731
     keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}
-    keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}; keep["plan"] = {k: v for k, v in keep["plan"].items() if k != "rule"}; keep["world"] = {k: v for k, v in keep["world"].items() if k != "rule"}; keep["learn"] = {k: v for k, v in keep["learn"].items() if k != "rule"}; keep["inbox"], keep["lists"] = ({k: v for k, v in keep[x].items() if k != "rule"} for x in ("inbox", "lists")); keep["control"] = {k: v for k, v in keep["control"].items() if k != "rule"}
+    keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}; keep["plan"] = {k: v for k, v in keep["plan"].items() if k != "rule"}; keep["share"] = {k: v for k, v in keep["share"].items() if k != "rule"}; keep["lift"] = {k: v for k, v in keep["lift"].items() if k != "rule"}; keep["world"] = {k: v for k, v in keep["world"].items() if k != "rule"}; keep["learn"] = {k: v for k, v in keep["learn"].items() if k != "rule"}; keep["inbox"], keep["lists"] = ({k: v for k, v in keep[x].items() if k != "rule"} for x in ("inbox", "lists")); keep["control"] = {k: v for k, v in keep["control"].items() if k != "rule"}
     return {"ts/src/adformats.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-formats.v1.json; never edit by hand. */\nexport const AD_FORMATS = " + d(keep)[:-1] + " as const;\n",
-            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-plan.v1.json": d(plans()), "contract/vectors/ad-world.v1.json": d(world()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-insight.v1.json": d(insight()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
+            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-plan.v1.json": d(plans()), "contract/vectors/ad-world.v1.json": d(world()), "contract/vectors/ad-share.v1.json": d(shared()), "contract/vectors/ad-lift.v1.json": d(lifts()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-insight.v1.json": d(insight()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
 
 
 if __name__ == "__main__":

@@ -7,6 +7,8 @@ import { adLowered, adMay, adNeeds, adRuleHits } from "../src/adcontrol.js";
 import { adCells, adRows, adStateNow, adTooDear } from "../src/admanage.js";
 import { adAhead, adBase, adBusyWrong, adClashes, adDayShares, adFirstOf, adGrant, adReleased, adTogether } from "../src/adplan.js";
 import { adBrandWords, adBrandWrong, adHost, adStep, adWaveMoney, adWavesWrong, adWent } from "../src/adworld.js";
+import { adLifted, adLuck, adSpread4 } from "../src/adlift.js";
+import { adOwed, adShareBills, adShareWrong } from "../src/adshare.js";
 import { adBestLeft, adLeft, adOfTenThousand, adPath, adWhy, adWhySays } from "../src/adinsight.js";
 import { adInboxOrder } from "../src/adinboxview.js";
 import { adDiffers, adGuess, adGuessCheck, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
@@ -86,4 +88,10 @@ test("waves of countries and the head office's locks agree with Python", () => {
   for (const [w, t, d, bad, cents] of v.waves) { assert.deepEqual(adWavesWrong(w, t, d), bad); assert.deepEqual(adWaveMoney(t, w), cents); } for (const [x, m, out] of v.went) assert.equal(adWent(x, m), out);
   for (const [w, n, s, d, last, go, out] of v.step) assert.deepEqual(adStep(w, n, s, d, last, go), out); for (const [u, out] of v.host) assert.equal(adHost(u), out); for (const [u, out] of v.words) assert.deepEqual(adBrandWords(u), out);
   for (const [b, t, l, c, n, r, out] of v.brand) assert.deepEqual(adBrandWrong(b, t, l, c, n, r), out);
+});
+
+test("one advert paid by several, and whether adverts really helped, agree with Python", () => {
+  const v = load("ad-share"), x = load("ad-lift"), n = (p: [bigint, bigint] | null): number[] | null => p && p.map(Number);
+  for (const [p, parts, most, out] of v.wrong) assert.deepEqual(adShareWrong(p, parts, most), out); for (const [cuts, p, most, out] of v.owed) assert.deepEqual(adOwed(cuts, p, most), out); for (const [due, was, p, last, out] of v.bills) assert.deepEqual(adShareBills(due, was, p, last), out);
+  for (const [d, out] of x.luck) assert.deepEqual(n(adLuck(d)), out); for (const [d, sure, out] of x.spread) assert.deepEqual(adSpread4(d, sure), out); for (const [rows, b, d, c, out] of x.result) { const r = adLifted(rows, b, d, c); assert.deepEqual({ ...r, luck: n(r.luck) }, out); }
 });
