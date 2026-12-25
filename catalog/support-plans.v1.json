@@ -34,5 +34,15 @@
   "ready_colours": ["#0F766E", "#1D4ED8", "#B91C1C", "#C2410C", "#A16207", "#15803D", "#0E7490", "#BE185D", "#334155", "#7C2D12", "#065F46", "#1E3A8A"],
   "never_names": ["LynkOmni", "LynkSupport", "LynkAssist", "CruxOmni"],
   "fixed": ["not_a_person", "block", "report", "stop", "what_is_known", "message_states", "scam_warnings", "who_is_behind"]
+ },
+ "desk": {
+  "rule": "The desk a business's own helpers work on. Every ticket has a number, a team, one helper to the end and a promised time inside the business's own opening hours; it is passed on once at most and then the lead keeps it. A customer is never refused because of a plan: a limit stops only what the business adds. An answer written while somebody else answered is held until the writer has read it, and the same message sent twice after a time without internet joins once. What a plan no longer holds stays readable. A business's customers never see another customer's ticket, and a helper who is a ticket's own customer never works on it.",
+  "roles": {"owner": ["people", "set_up", "answer", "review", "reports", "take_data"], "lead": ["set_up", "answer", "review", "reports"], "helper": ["answer"]},
+  "ways": {"chat": "free", "email": "free", "help_page": "free", "kiosk": "plus", "record": "plus", "text": "pro", "call": "pro", "api": "max"},
+  "ways_from_a_partner": ["text", "call"],
+  "first": {"open": 540, "close": 1080, "days": [1, 2, 3, 4, 5, 6], "answer_minutes": 240, "solve_minutes": 1440},
+  "at_risk_bp": 7500, "max_open": 5, "same_helper_minutes": 4320, "reopen_minutes": 20160, "passes": 1,
+  "rules": {"when": ["opened", "late", "solved"], "then": ["team", "urgent", "ready_answer", "tell_lead"], "words_max": 10},
+  "stars": [1, 5], "report_days": {"free": 7, "plus": 366, "pro": null, "max": null}, "review_one_in": 20
  }
 }
