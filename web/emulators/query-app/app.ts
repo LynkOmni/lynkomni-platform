@@ -30,7 +30,7 @@ const BODY = {
 const STAGES: readonly [string, Body, QyPageId, string][] = [...QY_PAGES.map((p): [string, Body, QyPageId, string] => [p, "phone", p, "Ama"]),
   ["approve_manager", "phone", "approve", "Joel"], ["approve_staff", "phone", "approve", "Keza"],
   ["tablet_home", "tablet", "home", "Ama"], ["tablet_words", "tablet", "words", "Ama"], ["tablet_approve", "tablet", "approve", "Ama"], ["tablet_setup", "tablet", "setup", "Ama"], ["computer_tools", "computer", "tools", "Ama"],
-  ["computer_home", "computer", "home", "Ama"], ["computer_site", "computer", "site", "Ama"], ["computer_visitors", "computer", "visitors", "Ama"]];
+  ["computer_home", "computer", "home", "Ama"], ["computer_site", "computer", "site", "Ama"], ["computer_visitors", "computer", "visitors", "Ama"], ["computer_answers", "computer", "answers", "Ama"], ["shop", "phone", "shop", "Ama"], ["computer_shop", "computer", "shop", "Ama"]];
 const S: PanelState & { body: Body; ticks: number } = { online: true, fail: false, type: "shop", tier: "pro", country: "", realUser: false, practice: false, dark: false, lang: "en", body: "phone", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);

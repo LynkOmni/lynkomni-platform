@@ -2,6 +2,8 @@
  *  consent to connect Google, fixes that go from draft to approved to live and back, an agency's clients kept apart, the visitor counter
  *  and search box that keep nobody, LynkOmni's own searches and the Fair Compare club as totals only, outside sources that may stop, work
  *  that waits while offline, and the doors to other services. It works alone; every other service is only a door handed in. */
+import { qyWrongDesk } from "./querydesk.js";
+import type { QyFact, QyNoted } from "./querydesk.js";
 import { QUERY_REG } from "./query.generated.js";
 import { qyCheck, qyFirst, qyHealth } from "./querycheck.js";
 import type { QyFinding, QyPage } from "./querycheck.js";
@@ -14,7 +16,7 @@ import type { QyAdDraft } from "./querycontent.js";
 export type QyPlan = keyof typeof QUERY_REG.plans;
 export type QyRole = "owner" | "manager" | "staff" | "viewer" | "client";
 export type QyRight = keyof typeof QUERY_REG.roles;
-export type QyWhy = "not_a_member" | "not_allowed" | "plan_limit" | "not_found" | "already_done" | "no_consent" | "bad_address" | "not_yours" | "wrong_state" | "needs_reason" | "offline" | "same_person" | "stopped" | "too_few" | "no_door" | "private";
+export type QyWhy = "not_a_member" | "not_allowed" | "plan_limit" | "not_found" | "already_done" | "no_consent" | "bad_address" | "not_yours" | "wrong_state" | "needs_reason" | "offline" | "same_person" | "stopped" | "too_few" | "no_door" | "private" | "fields";
 export type QyDo<T = object> = ({ ok: true } & T) | { ok: false; why: QyWhy };
 const qyNo = (why: QyWhy): { ok: false; why: QyWhy } => ({ ok: false, why });
 
@@ -36,6 +38,8 @@ export interface QyDoors {
   sales?: (address: string, from: string, to: string) => { orders: number; money: number; currency: string } | null;
   /** The cloud checks the whole website (services/query_check.py); false when it cannot begin, because the month's pages are used. */
   check?: (site: string) => boolean;
+  /** The cloud reads the pages a person listed for a page plan, by their robots files and at their pace; false when the month's pages are used. */
+  outline?: (site: string, word: string, addresses: string[]) => boolean;
   /** LynkProj: a task from a finding; null when that person may not plan there. */
   task?: (title: string, by: string, about?: string) => string | null;
   /** LynkProj: whether that task is still to be done. */
@@ -44,11 +48,13 @@ export interface QyDoors {
 }
 export type QyNews = "query_site_down" | "query_site_hidden" | "query_fall" | "query_links_attack" | "query_report_ready" | "query_wrong_answer" | "query_fix_waiting" | "query_source_stopped";
 /** A change made on this device, in its own order. The device writes queued and sent; accepted and failed come from the cloud alone (services/query_keep.py). */
-export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
+export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
 /** The same name gives the same number on every device. */
 const qyClientId = (name: string): string => { let h = 0x811c9dc5, k = 0x9e3779b9; for (const c of name.toLowerCase().replace(/\s+/g, " ")) { h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193); k = Math.imul(k ^ h, 0x5bd1e995); } return `c${(h >>> 0).toString(36)}${(k >>> 0).toString(36)}`; };
 export interface QyLogLine { at: number; who: string; what: string; about: string }
 
+/** One line of typing, trimmed and short. */
+const qlLine = (s: string): string => s.replace(/\s+/g, " ").trim().slice(0, 200);
 export class LiveQuery {
   readonly sites = new Map<string, QyWebsite>(); readonly clients = new Map<string, QyClient>(); readonly fixes = new Map<string, QyFix>(); readonly log: QyLogLine[] = []; readonly ranks = new QyRankBook();
   private people = new Map<string, QyRole>(); private words = new Map<string, Set<string>>(); private used = new Map<string, { reports: number; pages: number }>(); private waiting: { id: number; what: string; about: string; run: () => void }[] = []; private stopped = new Map<QySource, string>(); private n = 0;
@@ -114,6 +120,21 @@ export class LiveQuery {
   setGoal(by: string, g: Omit<QyGoal, "id">): QyDo<{ id: string }> { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(g.site)) return qyNo("not_found"); if (g.kind === "place" && (!g.word || !this.followed(g.site).includes(qyNorm(g.word)))) return qyNo("not_found"); if (!Number.isSafeInteger(g.target) || g.target < 1 || (g.kind === "place" && g.target > 100) || g.by_day <= new Date(this.now() * 1000).toISOString().slice(0, 10)) return qyNo("wrong_state"); const word = g.kind === "place" ? qyNorm(g.word!) : null; for (const [k, o] of this.goals) if (o.site === g.site && o.kind === g.kind && o.word === word) this.goals.delete(k); const id = `g${++this.n}`; this.goals.set(id, { ...g, word, id }); this.note(by, "goal_set", id); this.change("goal", { site: g.site, kind: g.kind, word, target: g.target, by_day: g.by_day }); return { ok: true, id }; }
   removeGoal(by: string, id: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); const g = this.goals.get(id); if (!g) return qyNo("not_found"); this.goals.delete(id); this.change("goal_out", { site: g.site, kind: g.kind, word: g.word }); this.note(by, "goal_removed", id); return { ok: true }; }
 
+  // ---- facts of the business, and what AI assistants said (rules: querydesk.ts)
+  private factList = new Map<string, QyFact[]>(); private notes = new Map<string, QyNoted[]>(); private lawful = new Map<string, Set<string>>();
+  facts(site: string): readonly QyFact[] { return this.factList.get(site) ?? []; }
+  noted(site: string): readonly QyNoted[] { return this.notes.get(site) ?? []; }
+  law(site: string): ReadonlySet<string> { return this.lawful.get(site) ?? new Set(); }
+  setFact(by: string, site: string, name: string, value: string, source: string): QyDo { const w = this.may(by, "draft"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const n = qlLine(name), v = qlLine(value), typed = source.trim(), a = typed ? qyAddress(/^https?:/i.test(typed) ? typed : ["https", typed].join("://")) : null; if (!n || !v) return qyNo("fields"); if (typed && !a) return qyNo("bad_address"); if (a && qySite(a) !== site) return qyNo("not_yours"); const l = this.facts(site).filter((f) => f.name !== n); if (l.length >= QUERY_REG.answers.facts_max) return qyNo("plan_limit"); this.factList.set(site, [...l, { name: n, value: v, source: a }]); this.note(by, "fact_set", n); this.change("fact", { site, name: n, value: v, source: a }); return { ok: true }; }
+  dropFact(by: string, site: string, name: string): QyDo { const w = this.may(by, "draft"); if (w) return qyNo(w); const l = this.facts(site); if (!l.some((f) => f.name === name)) return qyNo("not_found"); this.factList.set(site, l.filter((f) => f.name !== name)); this.note(by, "fact_removed", name); this.change("fact_out", { site, name }); return { ok: true }; }
+  /** What a person noted of one answer. Nothing is asked in the business's name. */
+  noteAnswer(by: string, site: string, x: { assistant: string; question: string; named: boolean; fact: string | null; said: string | null }): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const assistant = qlLine(x.assistant), question = qlLine(x.question), said = x.fact === null ? null : qlLine(x.said ?? ""); if (!assistant || !question || said === "") return qyNo("fields"); if (x.fact !== null && !this.facts(site).some((f) => f.name === x.fact)) return qyNo("not_found"); if (this.noted(site).length >= QUERY_REG.answers.noted_max) return qyNo("plan_limit"); const n: QyNoted = { kind: "answer", assistant, question, day: this.day(), named: x.named, fact: x.fact, said }; this.notes.set(site, [...this.noted(site), n]); this.note(by, "answer_noted", assistant); this.change("answer", { site, assistant, question, day: n.day, named: x.named, fact: x.fact, said }); return { ok: true }; }
+  corrected(by: string, site: string, assistant: string, fact: string): QyDo { const w = this.may(by, "draft"); if (w) return qyNo(w); const x = qyWrongDesk(this.noted(site), this.facts(site)).find((r) => r.assistant === assistant && r.fact === fact); if (!x) return qyNo("not_found"); if (x.state !== "draft" && x.state !== "still_wrong") return qyNo("wrong_state"); this.notes.set(site, [...this.noted(site), { kind: "corrected", assistant, fact, day: this.day() }]); this.note(by, "answer_corrected", fact); this.change("corrected", { site, assistant, fact, day: this.day() }); return { ok: true }; }
+  /** A page the law asks for is never removed or joined away. */
+  setLaw(by: string, page: string, on: boolean): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); const site = qySite(page); if (!this.sites.has(site)) return qyNo("not_yours"); const l = new Set(this.law(site)); if (on) l.add(page); else l.delete(page); this.lawful.set(site, l); this.note(by, on ? "law_page" : "law_page_out", page); this.change("law", { site, page, on }); return { ok: true }; }
+  private day(): string { return new Date(this.now() * 1000).toISOString().slice(0, 10); }
+  /** Asks the cloud to read the listed pages for a page plan; offline it waits. */
+  outline(by: string, site: string, word: string, typed: readonly string[]): QyDo<{ waits: boolean }> { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const l = [...new Set(typed.map((x) => x.trim()).filter(Boolean).map((x) => qyAddress(/^https?:/i.test(x) ? x : ["https", x].join("://"))))]; if (!qyNorm(word) || !l.length) return qyNo("fields"); if (l.includes(null)) return qyNo("bad_address"); if (l.length < 3 || l.length > QUERY_REG.answers.outline_max) return qyNo("too_few"); if (!this.doors.outline) return qyNo("no_door"); const go = (): boolean => this.doors.outline!(site, qyNorm(word), l as string[]); if (!this.online) { this.later("research", `${site} ${qyNorm(word)}`, go); return { ok: true, waits: true }; } return go() ? { ok: true, waits: false } : qyNo("plan_limit"); }
   // ---- checking a website
   /** Asks the cloud to check a website now; offline it waits and begins by itself. */
   checkNow(by: string, site: string): QyDo<{ waits: boolean }> { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); if (!this.doors.check) return qyNo("no_door"); const go = (): boolean => this.doors.check!(site); if (!this.online) { this.later("crawl", site, go); return { ok: true, waits: true }; } return go() ? { ok: true, waits: false } : qyNo("plan_limit"); }

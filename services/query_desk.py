@@ -1,0 +1,188 @@
+"""LynkQuery's desk in the cloud (owner, 25 December 2026; rules: catalog/query.v1.json, screens: ts/src/querydesk.ts and querycontent.ts):
+the facts of a business, what a person noted of AI assistants' answers, the pages the law asks for, the pages read for a page plan, and the
+figures of old pages. A plan reads only the pages a person listed, by their robots files, and keeps their headings and length, never their text."""
+import calendar
+import json
+import re
+import time
+import unicodedata
+import urllib.parse
+
+from services import query as Q
+from services.query_keep import Refused, _day, _today, _whole, norm
+
+R = Q.REG["answers"]
+
+
+def plain(v):
+    """One form of a value: 3,500 and 3500 are the same (qdPlain in ts/src/querydesk.ts)."""
+    t = re.sub(r"(\d)[\s,.'\u066c\u202f]+(?=\d{3}(?!\d))", r"\1", unicodedata.normalize("NFKC", v).lower(), flags=re.A)
+    return " ".join(t.split())
+
+
+def carries(value, text):
+    v, t = plain(value), plain(text)
+    if not v: return False
+    return bool(re.search(rf"(?<![\d.,]){v}(?!\d)", t, re.A)) if re.fullmatch(r"\d+", v, re.A) else v in t
+
+
+def _ago(day): return calendar.timegm(time.strptime(day, "%Y-%m-%d"))
+
+
+def _line(x):
+    x = " ".join(x.split()) if isinstance(x, str) else ""
+    if not 0 < len(x) <= 200: raise Refused("fields")
+    return x
+
+
+class QueryDesk:
+    TABLES = ("qy_fact", "qy_noted", "qy_law", "qy_where", "qy_outline", "qy_shown", "qy_changed")
+
+    def __init__(s, cloud):
+        s.q, s.db = cloud, cloud.db
+        s.db.executescript("""
+        create table if not exists qy_fact(owner text, site text, name text, value text, source text, at integer, primary key(owner, site, name));
+        create table if not exists qy_noted(id integer primary key, owner text, site text, kind text, assistant text, question text, day text, named integer, fact text, said text, told integer default 0);
+        create table if not exists qy_law(owner text, site text, page text, primary key(owner, site, page));
+        create table if not exists qy_where(owner text, site text, page text, said text, primary key(owner, site, page, said));
+        create table if not exists qy_outline(owner text, site text, word text, place integer, address text, asked integer, state text, lang text, heads text, words integer, primary key(owner, site, word, address));
+        create index if not exists qy_outline_at on qy_outline(owner, address, state);
+        create table if not exists qy_shown(owner text, site text, page text, word text, day text, shows integer, clicks integer, primary key(owner, site, page, word, day));
+        create table if not exists qy_changed(owner text, site text, page text, day text, primary key(owner, site, page));""")
+        cloud.desk = s
+
+    # ---- changes from a device (called by query_keep.apply, which checks the person's right)
+    def _fact(s, owner, d, at, now):
+        site, name, value, src = s.q.keep._own(owner, d["site"]), _line(d["name"]), _line(d["value"]), d.get("source")
+        if src is not None and s.q.host_of(src) != site: raise Refused("not_yours")
+        if s.db.execute("select count(*) from qy_fact where owner=? and site=? and name<>?", (owner, site, name)).fetchone()[0] >= R["facts_max"]: raise Refused("plan_limit")
+        s._newest("select at from qy_fact where owner=? and site=? and name=?", (owner, site, name), at)
+        s.db.execute("insert or replace into qy_fact values(?,?,?,?,?,?)", (owner, site, name, value, src, at))
+        return site
+
+    def _newest(s, sql, key, at):
+        r = s.db.execute(sql, key).fetchone()
+        if r and r[0] > at: raise Refused("newer_kept")
+
+    def _fact_out(s, owner, d, at, now):
+        site = s.q.keep._own(owner, d["site"]); key = (owner, site, d["name"])
+        s._newest("select at from qy_fact where owner=? and site=? and name=?", key, at)
+        if not s.db.execute("delete from qy_fact where owner=? and site=? and name=?", key).rowcount: raise Refused("not_found")
+        return site
+
+    def _answer(s, owner, d, at, now):
+        site, fact = s.q.keep._own(owner, d["site"]), d["fact"]
+        if not _day(d["day"]) or d["day"] > _today(now) or type(d["named"]) is not bool: raise Refused("fields")
+        if fact is not None and not s.db.execute("select 1 from qy_fact where owner=? and site=? and name=?", (owner, site, fact)).fetchone(): raise Refused("not_found")
+        if s.db.execute("select count(*) from qy_noted where owner=? and site=?", (owner, site)).fetchone()[0] >= R["noted_max"]: raise Refused("plan_limit")
+        s.db.execute("insert into qy_noted(owner, site, kind, assistant, question, day, named, fact, said) values(?,?,'answer',?,?,?,?,?,?)", (owner, site, _line(d["assistant"]), _line(d["question"]), d["day"], int(d["named"]), fact, None if fact is None else _line(d["said"])))
+        return site
+
+    def _corrected(s, owner, d, at, now):
+        site = s.q.keep._own(owner, d["site"])
+        if not _day(d["day"]) or d["day"] > _today(now): raise Refused("fields")
+        if not any(r["assistant"] == d["assistant"] and r["fact"] == d["fact"] and r["state"] in ("draft", "still_wrong") for r in s.wrong(owner, site)): raise Refused("wrong_state")
+        s.db.execute("insert into qy_noted(owner, site, kind, assistant, day, fact) values(?,?,'corrected',?,?,?)", (owner, site, d["assistant"], d["day"], d["fact"]))
+        return site
+
+    def _law(s, owner, d, at, now):
+        site, page = s.q.keep._own(owner, d["site"]), d["page"]
+        if s.q.host_of(page) != site or len(page) > Q.ROBOT["address_max"]: raise Refused("not_yours")
+        s.db.execute("insert or ignore into qy_law values(?,?,?)" if d["on"] else "delete from qy_law where owner=? and site=? and page=?", (owner, site, page))
+        return site
+
+    # ---- answers of AI assistants
+    def facts(s, owner, site): return [dict(zip(("name", "value", "source"), r)) for r in s.db.execute("select name, value, source from qy_fact where owner=? and site=? order by name", (owner, site))]
+
+    def noted(s, owner, site):
+        """In the order they were noted, in the shape the screens use."""
+        return [{"kind": k, "assistant": a, "question": q, "day": d, "named": bool(n), "fact": f, "said": x} if k == "answer" else {"kind": k, "assistant": a, "fact": f, "day": d} for k, a, q, d, n, f, x in s.db.execute("select kind, assistant, question, day, named, fact, said from qy_noted where owner=? and site=? order by id", (owner, site))]
+
+    def wrong(s, owner, site):
+        """The same as qyWrongDesk: each assistant and fact once, with the own pages that carried the wrong value at the last check."""
+        right, at = {f["name"]: f["value"] for f in s.facts(owner, site)}, {}
+        for x in s.noted(owner, site):
+            k = (x["assistant"].lower(), x["fact"]); was = at.get(k)
+            if x["kind"] == "corrected":
+                if was and was["state"] != "right_now": was.update(state="sent", again=_today(_ago(x["day"]) + R["again_days"] * Q.DAY))
+                continue
+            r = right.get(x["fact"])
+            if r is None or x["said"] is None: continue
+            if plain(x["said"]) == plain(r):
+                if was: was.update(right=r, state="right_now", again=None)
+            else: at[k] = {"assistant": x["assistant"], "fact": x["fact"], "question": x["question"], "said": x["said"], "right": r, "state": "still_wrong" if was and was["state"] in ("sent", "still_wrong") else "draft", "again": None}
+        order = ("still_wrong", "draft", "sent", "right_now")
+        return [{**r, "found_on": [p for p, in s.db.execute("select page from qy_where where owner=? and site=? and said=? order by page", (owner, site, plain(r["said"])))]} for r in sorted(at.values(), key=lambda r: order.index(r["state"]))]
+
+    def scan(s, owner, site, page, text):
+        """While the website is checked: does this page carry a value an assistant got wrong? Only the page's address is kept."""
+        s.db.execute("delete from qy_where where owner=? and site=? and page=?", (owner, site, page))
+        for r in s.wrong(owner, site):
+            if r["state"] != "right_now" and carries(r["said"], text): s.db.execute("insert or ignore into qy_where values(?,?,?,?)", (owner, site, page, plain(r["said"])))
+
+    def ask_again(s, owner, now=None):
+        """Corrected answers whose two weeks are over, each told once."""
+        today, out = _today(Q._now(now)), []
+        for site in s.q.sites(owner):
+            for r in s.wrong(owner, site):
+                if r["state"] != "sent" or r["again"] > today: continue
+                i = s.db.execute("select max(id) from qy_noted where owner=? and site=? and kind='corrected' and lower(assistant)=lower(?) and fact=?", (owner, site, r["assistant"], r["fact"])).fetchone()[0]
+                if s.db.execute("update qy_noted set told=1 where id=? and told=0", (i,)).rowcount: out.append({"id": str(i), "website": site, "fact": r["fact"]})
+        s.db.commit()
+        return out
+
+    # ---- page plans: pages a person listed, read by their own rules
+    def outline(s, owner, role, site, word, addresses, now=None):
+        if role not in Q.REG["roles"]["research"]: raise PermissionError("not_allowed")
+        t, w, l = Q._now(now), norm(word), list(dict.fromkeys(addresses)); s.q._site(owner, site)
+        if not w or not 3 <= len(l) <= R["outline_max"]: raise ValueError("too_few")
+        if any(not isinstance(a, str) or len(a) > Q.ROBOT["address_max"] or "." not in (s.q.host_of(a) or "") or Q.search_engine(a) for a in l): raise ValueError("bad_address")
+        if s.q.left(owner, t) < len(l): raise ValueError("plan_limit")
+        s.db.execute("delete from qy_outline where owner=? and site=? and word=?", (owner, site, w))
+        for i, a in enumerate(l):
+            s.db.execute("insert into qy_outline values(?,?,?,?,?,?,'waiting',null,null,null)", (owner, site, w, i, a, t))
+            s.db.execute("insert or ignore into qy_wait(owner, site, address, why, tries, due) values(?,?,?,'outline',0,?)", (owner, s.q.host_of(a), a, t))
+        s.db.commit()
+
+    def closed(s, owner, address): s.db.execute("update qy_outline set state='closed' where owner=? and address=? and state='waiting'", (owner, address))
+
+    def take(s, x, text):
+        """One read page. Its headings and length are kept, never its text."""
+        if not s.db.execute("select 1 from qy_outline where owner=? and address=? and state='waiting'", (x["owner"], x["address"])).fetchone(): return
+        got = s.q.check.reader({"do": "outline", "html": text}) if x["answer"]["status"] == 200 else None
+        s.db.execute("update qy_outline set state=?, lang=?, heads=?, words=? where owner=? and address=? and state='waiting'", ("read" if got else "not_read", got and got["lang"], json.dumps(got["headings"]) if got else None, got and got["words"], x["owner"], x["address"]))
+
+    def outlines(s, owner, site):
+        out = {}
+        for w, a, st, lang, heads, n in s.db.execute("select word, address, state, lang, heads, words from qy_outline where owner=? and site=? order by asked desc, word, place", (owner, site)):
+            o = out.setdefault(w, {"word": w, "waiting": 0, "closed": 0, "results": []})
+            if st == "waiting": o["waiting"] += 1
+            elif st == "read": o["results"].append({"address": a, "lang": lang, "headings": json.loads(heads), "words": n})
+            else: o["closed"] += 1
+        return list(out.values())
+
+    # ---- old pages
+    def shown(s, owner, site, rows):
+        """How often each page was shown and opened in search, from the business's own connected account; a second reading of a day replaces the first."""
+        if not s.q._site(owner, site)["google_ref"]: raise PermissionError("no_consent")
+        s.db.executemany("insert or replace into qy_shown values(?,?,?,?,?,?,?)", [(owner, site, p, norm(w), day, a, b) for p, w, day, a, b in rows if s.q.host_of(p) == site and _day(day) and _whole(a) and _whole(b)]); s.db.commit()
+
+    def old_pages(s, owner, site, now=None):
+        """Every page that answers, in the shape of QyOldPage. Sales and links from others are not known here and are said to be unknown (null)."""
+        t = Q._now(now); since = _today(t - 365 * Q.DAY); s.q._site(owner, site)
+        seen = dict(s.db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day>=? group by page", (owner, site, since)))
+        changed, law, out = dict(s.db.execute("select page, day from qy_changed where owner=? and site=?", (owner, site))), {p for p, in s.db.execute("select page from qy_law where owner=? and site=?", (owner, site))}, []
+        for a, ans in s.db.execute("select address, answer from qy_page where owner=? and site=? order by address", (owner, site)).fetchall():
+            x = json.loads(ans)
+            if x.get("status") != 200 or x.get("hops") or x.get("file"): continue
+            w = s.db.execute("select word, sum(shows), sum(clicks) from qy_shown where owner=? and site=? and page=? and day>=? group by word order by 3 desc, 2 desc, 1", (owner, site, a, since)).fetchall()
+            out.append({"address": a, "word": w[0][0] if w else "", "clicks": max(seen.get(urllib.parse.urlsplit(a).path or "/", 0), sum(r[2] for r in w)), "shows": sum(r[1] for r in w), "sales": None, "linking": None, "changed_days": (t // Q.DAY - _ago(changed[a]) // Q.DAY) if a in changed else None, "law": a in law})
+        return out
+
+    def changed(s, owner, site, rows):
+        s.db.executemany("insert or replace into qy_changed values(?,?,?,?)", [(owner, site, a, d[:10]) for a, d in rows if d and _day(d[:10])])
+
+    def end_google(s, owner, site): s.db.execute("delete from qy_shown where owner=? and site=?", (owner, site)); s.db.commit()
+
+    def forget(s, owner):
+        for t in s.TABLES: s.db.execute(f"delete from {t} where owner=?", (owner,))

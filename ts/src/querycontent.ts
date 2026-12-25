@@ -5,19 +5,19 @@ import { QUERY_REG } from "./query.generated.js";
 import { qyFault, qyJoin, qyNorm, qyRound } from "./querywords.js";
 import type { QyFigure, QyJoined } from "./querywords.js";
 
-export interface QyOldPage { address: string; word: string; clicks: number; shows: number; sales: number; linking: number; changed_days: number; law: boolean }
+export interface QyOldPage { address: string; word: string; clicks: number; shows: number; /** null: not known. What is not known is never a reason to remove or join a page. */ sales: number | null; linking: number | null; changed_days: number | null; law: boolean }
 export type QyOldDo = "keep" | "improve" | "join" | "remove";
 /** Old pages in four groups. A page that sells, or that the law asks for, is never removed or joined away. */
 export function qyOldPages(pages: QyOldPage[]): { group: Record<QyOldDo, string[]>; into: Record<string, string> } {
-  const R = QUERY_REG.old_pages, group: Record<QyOldDo, string[]> = { keep: [], improve: [], join: [], remove: [] }, into: Record<string, string> = {}, best = new Map<string, QyOldPage>(), worth = (p: QyOldPage): number => p.sales * 1_000 + p.clicks * 10 + p.linking;
+  const R = QUERY_REG.old_pages, group: Record<QyOldDo, string[]> = { keep: [], improve: [], join: [], remove: [] }, into: Record<string, string> = {}, best = new Map<string, QyOldPage>(), worth = (p: QyOldPage): number => (p.sales ?? 0) * 1_000 + p.clicks * 10 + (p.linking ?? 0);
   for (const p of pages) { const w = qyNorm(p.word); if (!w) continue; const b = best.get(w); if (!b || worth(p) > worth(b) || (worth(p) === worth(b) && p.address < b.address)) best.set(w, p); }
-  const nothing = (p: QyOldPage): boolean => p.clicks === 0 && p.linking === 0 && p.shows < R.min_shows && p.changed_days > R.quiet_days, safe = (p: QyOldPage): boolean => p.sales > 0 || p.law, takes = new Set<QyOldPage>();
+  const nothing = (p: QyOldPage): boolean => p.clicks === 0 && p.linking === 0 && p.shows < R.min_shows && p.changed_days !== null && p.changed_days > R.quiet_days, safe = (p: QyOldPage): boolean => p.sales === null || p.sales > 0 || p.law, takes = new Set<QyOldPage>();
   const joins = (p: QyOldPage): QyOldPage | null => { const h = best.get(qyNorm(p.word)); return !safe(p) && !nothing(p) && h && h !== p ? h : null; };
   for (const p of pages) { const h = joins(p); if (h) takes.add(h); }
   for (const p of pages) {
     const h = joins(p);
     if (h) { group.join.push(p.address); into[p.address] = h.address; } else if (!safe(p) && nothing(p) && !takes.has(p)) group.remove.push(p.address);
-    else if (!p.law && (takes.has(p) || p.changed_days > R.quiet_days || (p.shows >= R.min_shows && p.clicks * 100 < p.shows))) group.improve.push(p.address); else group.keep.push(p.address);
+    else if (!p.law && (takes.has(p) || (p.changed_days ?? 0) > R.quiet_days || (p.shows >= R.min_shows && p.clicks * 100 < p.shows))) group.improve.push(p.address); else group.keep.push(p.address);
   }
   return { group, into };
 }

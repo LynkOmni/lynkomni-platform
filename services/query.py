@@ -183,6 +183,8 @@ class QueryCloud:
         s.keep = QueryKeep(s)
         from services.query_check import QueryCheck
         s.check = QueryCheck(s)
+        from services.query_desk import QueryDesk
+        s.desk = QueryDesk(s)
 
     # ---- websites
     def tier(s, owner):
@@ -226,7 +228,7 @@ class QueryCloud:
 
     def end_google(s, owner, site, role):
         if role != "owner": raise PermissionError("only the owner ends it")
-        s.db.execute("update qy_site set google_ref=null where owner=? and site=?", (owner, site)); s.keep.end_google(owner, site)
+        s.db.execute("update qy_site set google_ref=null where owner=? and site=?", (owner, site)); s.keep.end_google(owner, site); s.desk.end_google(owner, site)
 
     def _site(s, owner, site):
         r = s.db.execute("select front, client, proven, google_ref, ill from qy_site where owner=? and site=?", (owner, site)).fetchone()
@@ -273,6 +275,7 @@ class QueryCloud:
         rows = s.db.execute("select w.id, w.owner, w.site, w.address, w.why, w.tries, coalesce(p.pace_ms, ?) from qy_wait w left join qy_pace p on p.site=w.site where w.due<=? and coalesce(p.next_at, 0)<=? group by w.site order by min(w.id) limit ?", (ROBOT["pace_ms"], t, t, most)).fetchall()
         for i, owner, site, address, why, tries, pace in rows:
             probe = why.startswith("probe:")          # the robots file, the page list and the like: never a page of the plan
+            mine = why != "outline"                    # a page listed for a page plan is somebody else's: only its headings are kept (query_desk.py)
             if not s.left(owner, t):
                 s.db.execute("update qy_wait set due=? where owner=?", (t + DAY, owner)); continue
             try:
@@ -283,12 +286,13 @@ class QueryCloud:
                     s.db.execute("update qy_wait set due=? where owner=? and site=?", (t + 3600, owner, site)); continue
                 if why != "probe:robots" and not allowed(rob, address):
                     s.db.execute("delete from qy_wait where id=?", (i,))
-                    if not probe: s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"closed_by_robots": True})))
+                    s.desk.closed(owner, address)
+                    if mine and not probe: s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"closed_by_robots": True})))
                     continue
                 least = max(ROBOT["pace_ms"], min(ROBOT["pace_max_ms"], rob["delay_s"] * 1000))
                 a = s.visit(address)
             except PermissionError:
-                s.db.execute("delete from qy_wait where id=?", (i,)); continue
+                s.db.execute("delete from qy_wait where id=?", (i,)); s.desk.closed(owner, address); continue
             busy = a["status"] in (0, 429, 503)
             try: asked = int(a["headers"].get("retry-after", 0)) * 1000
             except ValueError: asked = 0
@@ -297,7 +301,8 @@ class QueryCloud:
             if busy and tries + 1 < ROBOT["tries"]:
                 s.db.execute("update qy_wait set tries=tries+1, due=? where id=?", (t + -(-pace // 1000), i)); continue
             s.db.execute("delete from qy_wait where id=?", (i,))
-            if not probe: s._use(owner, t); s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "ms": a["ms"], "bytes": len(a["body"])})))
+            if not probe: s._use(owner, t)
+            if mine and not probe: s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "ms": a["ms"], "bytes": len(a["body"]), "file": a["headers"].get("content-type", "text/html").split(";")[0].strip().lower() not in ("text/html", "application/xhtml+xml", "")})))
             done.append({"owner": owner, "site": site, "address": address, "why": why, "status": a["status"], "answer": a})
         s.db.commit()
         return done
@@ -423,7 +428,7 @@ class QueryCloud:
         """Everything of a business that leaves."""
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
         for t in ("qy_site", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
-        s.keep.forget(owner); s.check.forget(owner); s.db.commit()
+        s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.db.commit()
 
 
 class QueryAutomations:
@@ -468,7 +473,12 @@ class QueryAutomations:
     def client_reports(s, subject, payload, now=None):
         l = s.q.keep.client_reports(subject, now); return {"drafts": l} if l else None
 
-    def handlers(s): return {"query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
+    def wrong_answer(s, subject, payload, now=None):
+        l = s.q.desk.ask_again(subject, now)
+        for x in l: s._tell(subject, "query_wrong_answer", x["id"], "query-wrong-answer")
+        return {"ask_again": len(l)} if l else None
+
+    def handlers(s): return {"query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
 
 
 def register(flow, platform, cloud):

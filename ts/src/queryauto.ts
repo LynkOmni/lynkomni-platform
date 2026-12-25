@@ -7,8 +7,8 @@ import type { QyFinding, QyRead } from "./querycheck.js";
 import { qySeason } from "./querywords.js";
 import { qyAttack, qyRescue } from "./querylinks.js";
 import type { QyArrived, QyHome, QyRedirect, QyRejection } from "./querylinks.js";
-import { qyCheckAgain, qyDrop, qyProve } from "./queryrank.js";
-import type { QyAnswer, QyDropRow, QyPair, QyProof, QyWrong } from "./queryrank.js";
+import { qyDrop, qyProve } from "./queryrank.js";
+import type { QyDropRow, QyPair, QyProof } from "./queryrank.js";
 import { qyThree } from "./querycontent.js";
 import type { QyThing } from "./querycontent.js";
 import type { LiveQuery, QyFix } from "./querylive.js";
@@ -22,7 +22,6 @@ export const QY_AUTO = {
   lost_links: (broken: { address: string; linking: number; visits: number; title?: string }[], live: QyHome[]): { state: "draft"; redirects: QyRedirect[]; ask: string[] } | null => { const x = broken.filter((b) => b.linking > 0); if (!x.length) return null; const r = qyRescue(x, live); return { state: "draft", redirects: r.redirects, ask: r.ask.map((a) => a.from) }; },
   before_publish: (r: QyRead): QyFinding[] | null => { const p = qyFacts(r), f = qyFirst(qyCheck(p.facts, p.address, p.data).findings, () => 0).filter((x) => x.level !== "low"); return f.length ? f : null; },
   fix_proof: (f: QyFix, now: number, changed: QyPair[], same: QyPair[]): QyProof | null => (f.state === "live" && f.live_at !== null && now - f.live_at >= QY_WAIT_DAYS * 86_400 ? qyProve(changed, same) : null),
-  wrong_answer: (w: QyWrong, today: string, again: QyAnswer): QyWrong | null => { if (w.state !== "sent" && w.state !== "still_wrong") return null; if (today < w.check_again) return null; const n = qyCheckAgain(w, again); return n.state === w.state ? null : n; },
   /** Paid clicks on words where your own page is already first, for a person to look at in LynkAds. */
   free_and_paid: (paid: { word: string; spend: number }[], own: { word: string; position_x10: number }[]): { state: "draft"; words: { word: string; spend: number }[]; spend: number } | null => { const first = new Set(own.filter((o) => o.position_x10 <= 15).map((o) => o.word)), words = paid.filter((p) => p.spend > 0 && first.has(p.word)).sort((a, b) => b.spend - a.spend || (a.word < b.word ? -1 : 1)); return words.length ? { state: "draft", words, spend: words.reduce((s, w) => s + w.spend, 0) } : null; },
   /** On the 1st, for the month that ended, and only to clients whose people exist. */

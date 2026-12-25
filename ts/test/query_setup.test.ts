@@ -3,6 +3,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { QY_ASKS, qyAsk } from "../src/queryask.js";
+import { qyCarries, qyNamed, qyWrongDesk } from "../src/querydesk.js";
+import { qyOldPages } from "../src/querycontent.js";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { qyFinish, qyJob, qyKeep } from "../src/queryrun.js";
@@ -62,13 +64,13 @@ test("goals: this month's 1,260 visits against 1,500, place 2.1 against 3, and f
   const g = { id: "g", site: "s", kind: "place" as const, word: "x", target: 3, by_day: "2026-12-31" }; assert.deepEqual([[3, "2027-01-01"], [3.1, "2026-12-31"], [3.1, "2027-01-01"], [null, "2026-12-01"]].map(([n, d]) => qyGoalState(g, n as number | null, d as string)), ["reached", "going", "missed", "no_data"]);
 });
 test("tools: a move in one step, a change proven or not, and the best months, worked by hand", () => {
-  const { v } = make(), say = (act: string): string => { v.act(act); return v.note?.text ?? ""; }; v.act("go:tools"); for (const a of ["mv", "pv", "ss"]) assert.equal(say(a), W["qy_why_tool"]); assert.equal(v.doc("en", "ltr"), null);
+  const { v } = make(), say = (act: string): string => { v.act(act); return v.note?.text ?? ""; }; v.act("go:tools"); for (const a of ["mv", "pv", "ss"]) assert.equal(say(a), W["qy_why_tool"]); assert.deepEqual(v.doc("en", "ltr")!.sections.map((x) => x.heading), [W["qy_old"]]);
   v.f["mvold"] = "shop.example/old/birthday-cakes\nhttps://shop.example/xyz\nnot an address"; v.f["mvnew"] = "shop.example/birthday-cakes\nshop.example/bread"; v.act("mv"); let h = v.draw();
   assert.ok(h.includes("Matched: 1. You choose: 1.")); assert.ok(h.includes("https://shop.example/old/birthday-cakes → https://shop.example/birthday-cakes")); assert.ok(h.includes(W["qy_ask_you"]!));
   const rows = (a: (i: number) => string, n = 12): string => Array.from({ length: n }, (_, i) => a(i)).join("\n"); v.f["pva"] = rows((i) => `100; ${128 + (i % 5)}`); v.f["pvb"] = rows((i) => `1,000; ${998 + (i % 5)}`); v.act("pv"); h = v.draw(); assert.ok(h.includes(W["qy_pv_worked"]!), "about 30% more against no change");
   v.f["pva"] = rows(() => "100; 130", 3); v.act("pv"); h = v.draw(); assert.ok(h.includes(W["qy_pv_not_sure"]!) && h.includes("At least 10 pages"));
   v.f["ssin"] = rows((i) => `${2025 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}; ${i % 12 === 11 ? 900 : 100}`, 24); v.act("ss"); h = v.draw(); assert.ok(h.includes("Highest in: 12. Prepare your page in: 10."));
-  v.f["ssin"] = "2026-12; 500"; v.act("ss"); assert.ok(v.draw().includes(W["qy_ss_no_data"]!)); assert.equal(v.doc("en", "ltr")!.sections.length, 3);
+  v.f["ssin"] = "2026-12; 500"; v.act("ss"); assert.ok(v.draw().includes(W["qy_ss_no_data"]!)); assert.equal(v.doc("en", "ltr")!.sections.length, 4);
 });
 test("a result goes in a chat only to one of the business's clients", () => {
   const { v, w } = make(); v.f["sendway"] = "chat"; v.act("sendopen"); v.f["sendto"] = "a@b.example"; v.act("send"); assert.equal(v.sends.items[0]!.way, "email");   // no client yet, so only email
@@ -86,6 +88,7 @@ test("each change on the device goes to the cloud once, in order, and waits whil
 test("what a device sends is what the cloud takes (contract/vectors/query-changes.v1.json, also read by tests/test_query_keep.py)", () => {
   const at = Date.UTC(2026, 11, 25) / 1000, q = new LiveQuery("Ama", "pro", () => at); q.addSite("Ama", "ama-cafe.example"); q.follow("Ama", "ama-cafe.example", ["Mandazi", "rye bread"]); q.addClient("Ama", "Hill Bread", ""); q.addSite("Ama", "hill.example", [...q.clients.keys()][0]!); q.bring("Ama", [["mandazi", 1300]], "2026-12-25");
   const g = q.setGoal("Ama", { site: "ama-cafe.example", kind: "place", word: "Mandazi", target: 3, by_day: "2027-03-31" }); q.setGoal("Ama", { site: "ama-cafe.example", kind: "visits", word: null, target: 500, by_day: "2027-03-31" }); assert.ok(g.ok); q.removeGoal("Ama", g.id);
+  const S = "ama-cafe.example"; for (const r of [q.setFact("Ama", S, "Price of rye", "3,500", `${S}/rye`), q.setFact("Ama", S, "Opens", "07:00", ""), q.noteAnswer("Ama", S, { assistant: "Assistant A", question: "How much is rye?", named: true, fact: "Price of rye", said: "3,000" }), q.corrected("Ama", S, "Assistant A", "Price of rye"), q.dropFact("Ama", S, "Opens"), q.setLaw("Ama", `https://${S}/terms`, true)]) assert.ok(r.ok);
   assert.deepEqual(q.send().map(({ seq, at: t, kind, data }) => ({ seq, at: t, kind, data })), JSON.parse(readFileSync(new URL("../../../contract/vectors/query-changes.v1.json", import.meta.url), "utf8")).changes);
 });
 test("the program the cloud runs is the one these checks make", () => {
@@ -103,3 +106,21 @@ test("answers come from the screens' own figures; a check now runs once, and wai
   const { v, w } = make(); v.f["ask"] = "How many visits this month?"; v.act("ask"); assert.ok(v.draw().includes("Visits in one month: 1260")); v.act("ask:places"); assert.ok(v.draw().includes("bread kigali: 2.1")); v.f["ask"] = "tell me about rye bread"; v.act("ask"); assert.ok(v.draw().includes(`${W["qy_searches"]}: 900 – 1000`)); v.f["ask"] = "football"; v.act("ask"); assert.equal(v.note!.text, W["qy_ask_no"]);
   v.act("go:site"); assert.ok(v.draw().includes("New: 3. Fixed: 5. Came back: 1.")); v.act("line"); v.act("check"); assert.equal(v.note!.text, W["qy_waits"]); assert.equal(w.report.running, false); v.act("line"); assert.equal(w.report.running, true); const h = v.draw(); assert.ok(h.includes(W["qy_ck_run"]!) && !h.includes('data-qy="check"')); w.report.running = false; v.act("who:Lina"); v.act("check"); assert.equal(v.note!.text, W["qy_why_not_allowed"]);
 });
+test("a wrong answer stays open until it was corrected and asked again; ranges need three days", () => {
+  let d = 1; const q = new LiveQuery("Ama", "pro", () => Date.UTC(2026, 10, d) / 1000), S = "a.example"; q.addSite("Ama", S); const f = (v: string) => q.setFact("Ama", S, "Price", v, `${S}/rye`), say = (said: string | null, named = true) => q.noteAnswer("Ama", S, { assistant: "Helper", question: "How much?", named, fact: said === null ? null : "Price", said }), st = () => qyWrongDesk(q.noted(S), q.facts(S)).map((r) => `${r.state} ${r.again}`);
+  assert.equal((q.setFact("Ama", S, " ", "x", "") as { why: string }).why, "fields"); assert.equal((q.setFact("Ama", S, "P", "x", "b.example/x") as { why: string }).why, "not_yours"); f("3,500"); assert.deepEqual(q.facts(S)[0], { name: "Price", value: "3,500", source: `https://${S}/rye` });
+  say("3 500"); assert.deepEqual(st(), []); say("3,000", false); assert.deepEqual(st(), ["draft null"]); assert.deepEqual(qyNamed(q.noted(S)).map((x) => x.low_bp), [null]); assert.ok(q.corrected("Ama", S, "Helper", "Price").ok); assert.deepEqual(st(), ["sent 2026-11-15"]); assert.equal((q.corrected("Ama", S, "Helper", "Price") as { why: string }).why, "wrong_state");
+  d = 15; say("3000"); assert.deepEqual(st(), ["still_wrong null"]); d = 16; say("3500"); assert.deepEqual(st(), ["right_now null"]); say("2,900"); assert.deepEqual(st(), ["draft null"]); f("2,900"); assert.deepEqual(qyNamed(q.noted(S)).map((x) => [x.low_bp, x.high_bp]), [[5_000, 10_000]]);
+  assert.deepEqual(qyCarries("3,000", [{ address: "a", text: "costs 3000" }, { address: "b", text: "13,000" }, { address: "c", text: "3 000 francs" }, { address: "d", text: "3,000,000" }]), ["a", "c"]);
+});
+test("what is not known never removes a page, and a page the law asks for stays", () => {
+  const p = { address: "https://a.example/old", word: "", clicks: 0, shows: 0, sales: 0, linking: 0, changed_days: 900, law: false }; const g = (x: object): string => Object.entries(qyOldPages([{ ...p, ...x }]).group).find(([, l]) => l.length)![0];
+  assert.deepEqual([g({}), g({ linking: null }), g({ sales: null }), g({ changed_days: null }), g({ law: true })], ["remove", "improve", "improve", "keep", "keep"]);
+});
+test("the desk, the page plan and old pages on the screen", () => {
+  const { v, w } = make(); v.act("go:answers"); let h = v.draw(); assert.ok(h.includes("It said: \u20663,000\u2069. Right: \u20663,500\u2069.") && h.includes(W["qy_wr_right_now"]!) && h.includes("your own page \u2066/rye\u2069")); v.act("corrected:0"); assert.equal(v.note!.text, W["qy_said_corrected"]); assert.ok(v.draw().includes("Ask again on 2027-01-08"));
+  v.act("note"); assert.equal(v.note!.text, W["qy_why_fields"]); Object.assign(v.f, { anwho: "Assistant C", anq: "Who bakes?", anfact: "Opening hours", ansaid: "never" }); v.act("note"); assert.equal(v.note!.text, W["qy_said_kept"]); assert.ok(v.draw().includes("It said: \u2066never\u2069")); v.act("who:Lina"); v.act("factout:0"); assert.equal(v.note!.text, W["qy_why_not_allowed"]); v.act("who:Ama");
+  v.act("go:words"); v.f["ppword"] = "bread kigali"; v.f["ppfrom"] = "x.example/a\ny.example/b"; v.act("plan"); assert.equal(v.note!.text, W["qy_why_pages"]); v.f["ppfrom"] += "\nz.example/c"; v.act("plan"); h = v.draw(); assert.ok(h.includes("prices · on 3 pages") && !h.includes("our story") && h.includes("Length: 420 to 600 words") && h.includes("Price of rye bread: 3,500") && h.includes(W["qy_pp_left"]!));
+  v.act("go:tools"); h = v.draw(); assert.ok(h.includes("\u2066/easter-2020\u2069: Remove") && h.includes("\u2066/rye-2021\u2069: Join with \u2066/rye\u2069") && h.includes("\u2066/terms\u2069: Keep")); v.act("law:https://amas-bread.example/easter-2020"); assert.ok(v.draw().includes("\u2066/easter-2020\u2069: Keep")); assert.equal(w.live.law(w.site).size, 2);
+});
+test("the shop's plain view shows the same figures", () => { const { v } = make(); v.page = "shop"; const h = v.draw(); assert.ok(h.includes(W["qy_sf"]!) && h.includes("Visits in one month: 1260") && h.includes("opening hours") && !/\bqy_|undefined/.test(h)); });

@@ -3,7 +3,7 @@
  *  (querycheck.ts); a page's text is not kept, only a mark that tells whether two pages say the same. */
 import { qyCheck, qyFacts, qyFirst, qyHealth, qyWhole } from "./querycheck.js";
 import type { QyFacts, QyFinding, QyPage, QyRead, QySiteFacts } from "./querycheck.js";
-import { qyPageList, qyRobots } from "./queryweb.js";
+import { qyPageList, qyParts, qyRobots } from "./queryweb.js";
 
 const QN_MOVED = /^(url_|https$|status|hops$|loop$|temp_redirect$|redirect_to_http$)/;
 const qnMark = (words: string[]): string => { const s = words.join(" ").toLowerCase(); let a = 0xdeadbeef, b = 0x41c6ce57, c = 0x811c9dc5, d = 0x9e3779b9; for (let i = 0; i < s.length; i++) { const x = s.charCodeAt(i); a = Math.imul(a ^ x, 2654435761); b = Math.imul(b ^ x, 1597334677); c = Math.imul(c ^ x, 0x01000193); d = Math.imul(d ^ x, 0x5bd1e995); d ^= d >>> 13; } return [s.length, a, b, c, d].map((x) => (x >>> 0).toString(36)).join("-"); };
@@ -20,10 +20,15 @@ export function qyFinish(pages: QyPage[], site: QySiteFacts, front: string, visi
   const all = pages.map((p) => ({ ...p, facts: { ...p.facts } })), whole = qyWhole(all, site, front), r = [...all.map((p) => qyCheck(p.facts, p.address, p.data)), qyCheck(whole, front)];
   return { health: qyHealth(r), asked: r.reduce((n, x) => n + x.asked, 0), pages: pages.length, findings: qyFirst(r.flatMap((x) => x.findings), (a) => { try { return visits[new URL(a).pathname] ?? 0; } catch { return 0; } }) };
 }
-export type QyJob = { do: "pages"; reads: QyRead[]; robots_text: string | null } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: QyPage[]; site: QySiteFacts; front: string; visits: Record<string, number> };
+/** What a page plan keeps of a page: its language, headings and length. */
+export function qyOutline(html: string): { lang: string; headings: string[]; words: number } {
+  const p = qyParts(html), h = p.tags.filter((t) => /^h[1-6]$/.test(t.name) && t.text).map((t) => t.text.slice(0, 200)); return { lang: (p.tags.find((t) => t.name === "html")?.attrs["lang"] ?? "").toLowerCase().split("-")[0]!, headings: [...new Set(h)].slice(0, 60), words: p.words.length };
+}
+export type QyJob = { do: "outline"; html: string } | { do: "pages"; reads: QyRead[]; robots_text: string | null } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: QyPage[]; site: QySiteFacts; front: string; visits: Record<string, number> };
 /** One job in, one answer out. A page that breaks the reader gives null and never stops the others. */
 export function qyJob(j: QyJob): unknown {
   if (j.do === "pages") return j.reads.map((r) => { try { return qyKeep(r, j.robots_text); } catch { return null; } });
+  if (j.do === "outline") return qyOutline(j.html);
   if (j.do === "list") return qyPageList(j.xml);
   if (j.do === "robots") return { lists: qyRobots(j.text).lists };
   return qyFinish(j.pages, j.site, j.front, j.visits);

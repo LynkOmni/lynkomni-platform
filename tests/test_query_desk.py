@@ -1,0 +1,65 @@
+"""LynkQuery's desk in the cloud: facts, noted answers, wrong answers with the own page that carries them, page plans and old pages."""
+import json
+import os
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from services import query as Q, query_desk as D  # noqa: E402
+from tests.test_query import answer, platform  # noqa: E402
+from tests.test_query_check import AT, LONG, SITE, T, Site, html  # noqa: E402
+
+
+class Web(Site):
+    """The bakery, and other websites a person listed for a page plan."""
+    OTHER = {f"https://{n}.example/bread": f'<html lang="en-GB"><h1>Bread</h1><h2>Prices</h2><h2>{x}</h2><p>{LONG}</p></html>'.encode() for n, x in (("one", "Our story"), ("two", "Opening hours"), ("three", "Opening hours"))}
+
+    def __call__(self, a):
+        host = a.split("/", 3)[2]
+        if host == SITE: return super().__call__(a)
+        self.asked.append(a)
+        if a.endswith("/robots.txt"): return {**answer(200, b"User-agent: *\nDisallow: /" if host == "shut.example" else b""), "address": a}
+        return {**(answer(200, self.OTHER[a], headers={"content-type": "text/html"}) if a in self.OTHER else answer(404, b"no")), "address": a}
+
+
+class Desk(unittest.TestCase):
+    def setUp(self):
+        self.w, self.p = Web(), platform("plus"); self.q = Q.QueryCloud(self.p, self.w); self.d = self.q.desk; self.q.add_site("m", AT); self.t, self.n = T, 0
+        self.w.pages["/rye"] = html("Rye bread every morning", "Rye costs 3,000. " + LONG)
+
+    def go(self, kind, data, role="owner", at=None):
+        self.n += 1; r = self.q.keep.apply("m", "Ama", role, "phone", [{"seq": self.n, "at": at or self.t, "kind": kind, "data": {"site": SITE, **data}}], self.t)[0]; return r["why"] or r["state"]
+
+    def note(self, said, day="2026-12-20"): return self.go("answer", {"assistant": "Helper", "question": "How much?", "day": day, "named": True, "fact": "Price", "said": said})
+
+    def run_all(self):
+        for _ in range(60): self.t += 60; self.q.check.step(self.t)
+
+    def test_a_wrong_answer_is_found_on_the_own_page_and_asked_again(self):
+        self.assertEqual(self.note("3000"), "not_found"); self.assertEqual(self.go("fact", {"name": "Price", "value": "3,500", "source": AT + "/rye"}), "accepted"); self.assertEqual(self.note("3 500"), "accepted"); self.assertEqual(self.d.wrong("m", SITE), [])
+        self.assertEqual(self.note("3000"), "accepted"); self.q.check.start("m", "staff", SITE, self.t); self.run_all(); w = self.d.wrong("m", SITE)[0]
+        self.assertEqual((w["state"], w["found_on"]), ("draft", [AT + "/rye"])); c = {"assistant": "Helper", "fact": "Price", "day": "2026-12-25"}
+        self.assertEqual(self.go("corrected", c, "viewer"), "not_allowed"); self.assertEqual(self.go("corrected", c), "accepted"); self.assertEqual(self.go("corrected", c), "wrong_state"); self.assertEqual(self.d.wrong("m", SITE)[0]["again"], "2027-01-08")
+        a = Q.QueryAutomations(self.p, self.q); self.assertIsNone(a.wrong_answer("m", {}, T + 13 * Q.DAY)); self.assertEqual(a.wrong_answer("m", {}, T + 14 * Q.DAY), {"ask_again": 1}); self.assertIsNone(a.wrong_answer("m", {}, T + 15 * Q.DAY), "told once")
+        self.assertEqual(self.note("3,000", "2026-12-25"), "accepted"); self.assertEqual(self.d.wrong("m", SITE)[0]["state"], "still_wrong"); self.assertEqual(self.note("3.500", "2026-12-25"), "accepted"); self.assertEqual(self.d.wrong("m", SITE)[0]["state"], "right_now")
+        self.assertEqual(self.go("fact", {"name": "X", "value": "1", "source": "https://other.example/"}), "not_yours"); self.assertEqual(self.go("fact", {"name": "Price", "value": "1", "source": None}, at=T - 99999), "newer_kept"); self.assertEqual(self.note("1", "2027-05-01"), "fields")
+
+    def test_a_page_plan_reads_only_what_is_open_and_keeps_no_text(self):
+        l = [*Web.OTHER, "https://shut.example/x", "https://gone.example/y"]
+        for bad, why in ((l[:2], ValueError), ([*l, "https://www.google.com/search?q=x"], ValueError)):
+            with self.assertRaises(why): self.d.outline("m", "staff", SITE, "Bread", bad, T)
+        with self.assertRaises(PermissionError): self.d.outline("m", "viewer", SITE, "Bread", l, T)
+        self.d.outline("m", "staff", SITE, "Bread", l, T); self.assertEqual(self.d.outlines("m", SITE)[0]["waiting"], 5); left = self.q.left("m", T); self.run_all(); o = self.d.outlines("m", SITE)[0]
+        self.assertEqual((o["word"], o["waiting"], o["closed"], [r["lang"] for r in o["results"]]), ("bread", 0, 2, ["en"] * 3)); self.assertEqual(o["results"][0]["headings"], ["Bread", "Prices", "Our story"]); self.assertGreater(o["results"][0]["words"], 90)
+        self.assertNotIn("https://shut.example/x", self.w.asked); self.assertEqual(left - self.q.left("m", T), 4, "a closed page costs nothing"); self.assertEqual(self.q.page_rows("m"), [], "other people's pages are not the business's pages"); self.assertFalse([x for x in self.q.db.iterdump() if "We bake every morning" in x])
+
+    def test_old_pages_say_what_is_not_known(self):
+        self.q.check.start("m", "staff", SITE, self.t); self.run_all(); self.assertEqual(self.go("law", {"page": AT + "/cakes", "on": True}), "accepted"); self.assertEqual(self.go("law", {"page": "https://other.example/", "on": True}), "not_yours"); r = {x["address"][len(AT):]: x for x in self.d.old_pages("m", SITE, self.t)}
+        self.assertEqual(set(r), {"/", "/rye", "/cakes"}); self.assertEqual((r["/"]["changed_days"], r["/rye"]["changed_days"], r["/rye"]["linking"], r["/rye"]["sales"]), (24, None, None, None)); self.assertEqual([p for p, x in r.items() if x["law"]], ["/cakes"])
+        with self.assertRaises(PermissionError): self.d.shown("m", SITE, [])
+        self.q.db.execute("update qy_site set google_ref='secret://x' where owner='m'"); self.d.shown("m", SITE, [(AT + "/rye", "Rye bread", "2026-12-01", 300, 12), (AT + "/rye", "rye bread", "2026-12-01", 310, 14), ("https://other.example/", "x", "2026-12-01", 1, 1)]); x = [p for p in self.d.old_pages("m", SITE, self.t) if p["address"] == AT + "/rye"][0]; self.assertEqual((x["word"], x["shows"], x["clicks"]), ("rye bread", 310, 14))
+        self.q.end_google("m", SITE, "owner"); self.assertEqual(self.q.db.execute("select count(*) from qy_shown").fetchone()[0], 0); self.q.forget("m"); self.assertFalse([t for t in D.QueryDesk.TABLES if self.q.db.execute(f"select 1 from {t} where owner='m'").fetchone()])
+
+
+if __name__ == "__main__": unittest.main()

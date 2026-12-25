@@ -91,6 +91,9 @@ class QueryCheck:
         return l
 
     def _take(s, x, t):
+        a = x["answer"]
+        if not x["why"].startswith("probe:"): s.q.desk.take(x, text_of(a["body"], a["headers"]))
+        if x["why"] == "outline": return
         r = s.running(x["owner"], x["site"])
         if not r: return
         run, most, facts = r[0], r[1], json.loads(r[2]); a, why = x["answer"], x["why"]
@@ -122,6 +125,7 @@ class QueryCheck:
             s.db.execute("update qy_run set facts=? where id=?", (json.dumps(facts), run)); return
         kind = a["headers"].get("content-type", "text/html").split(";")[0].strip().lower()
         if kind not in ("text/html", "application/xhtml+xml", "") and a["status"] < 400: s.db.execute("delete from qy_part where run=? and address=?", (run, x["address"])); return   # a picture or a file is not a page
+        if a["status"] == 200 and not a["hops"]: s.q.desk.scan(x["owner"], x["site"], x["address"], text_of(a["body"], a["headers"]))
         got = s.reader({"do": "pages", "robots_text": facts.get("robots_text"), "reads": [{"address": x["address"], "status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "temporary": any(h["status"] in (302, 303, 307) for h in a["hops"]), "html": text_of(a["body"], a["headers"]), "headers": a["headers"], "ms": a["ms"]}]})
         page = got[0] if got else None
         s.db.execute("insert or replace into qy_part values(?,?,?,?)", (run, x["owner"], x["address"], json.dumps(page) if page else None))
@@ -137,6 +141,7 @@ class QueryCheck:
             s.db.execute("update qy_run set ended=?, pages=0 where id=?", (t, run)); return
         read, n = {p["address"] for p in pages} | {front}, {"new": 0, "fixed": 0, "back": 0}
         old = {(p, i): st for p, i, st in s.db.execute("select page, id, state from qy_found where owner=? and site=?", (owner, site))}
+        s.q.desk.changed(owner, site, [(p["address"], p.get("changed")) for p in facts.get("list") or []])
         here = set()
         for place, f in enumerate(res["findings"]):
             key = (f["page"], f["id"]); here.add(key); was = old.get(key)

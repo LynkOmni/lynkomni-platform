@@ -88,6 +88,72 @@
     "kind": "place",
     "word": "mandazi"
    }
+  },
+  {
+   "seq": 9,
+   "at": 1798156800,
+   "kind": "fact",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Price of rye",
+    "value": "3,500",
+    "source": "https://ama-cafe.example/rye"
+   }
+  },
+  {
+   "seq": 10,
+   "at": 1798156800,
+   "kind": "fact",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Opens",
+    "value": "07:00",
+    "source": null
+   }
+  },
+  {
+   "seq": 11,
+   "at": 1798156800,
+   "kind": "answer",
+   "data": {
+    "site": "ama-cafe.example",
+    "assistant": "Assistant A",
+    "question": "How much is rye?",
+    "day": "2026-12-25",
+    "named": true,
+    "fact": "Price of rye",
+    "said": "3,000"
+   }
+  },
+  {
+   "seq": 12,
+   "at": 1798156800,
+   "kind": "corrected",
+   "data": {
+    "site": "ama-cafe.example",
+    "assistant": "Assistant A",
+    "fact": "Price of rye",
+    "day": "2026-12-25"
+   }
+  },
+  {
+   "seq": 13,
+   "at": 1798156800,
+   "kind": "fact_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "name": "Opens"
+   }
+  },
+  {
+   "seq": 14,
+   "at": 1798156800,
+   "kind": "law",
+   "data": {
+    "site": "ama-cafe.example",
+    "page": "https://ama-cafe.example/terms",
+    "on": true
+   }
   }
  ]
 }
