@@ -30,6 +30,12 @@ class Zap(unittest.TestCase):
                 sure += m["kind"] == "sure"
             self.assertGreaterEqual(100 * sure, 90 * len(ix["entries"]), lang)
 
+    def test_a_telling_word_that_is_missing_is_offered_never_asserted(self):
+        from tools.assist import knowledge_pack as K
+        pack = K.build("2026-12-25", "en")
+        for q, not_sure in (("is my money safe", "help-where_money"), ("why was my payment stopped", "help-ad_stopped"), ("how do i rent a car safely", "help-rent_home")):
+            self.assertNotEqual(Z.match(Z.index([{"id": e["id"], "qs": [e["q"]], "a": e["a"], "source": ""} for e in pack["entries"]]), q)["kind"], "sure", (q, not_sure))
+
     def test_other_words_for_the_same_question(self):
         for q, want in {"how do i reach a real person": "help-reach_person", "i can't sign in": "help-cant_sign_in", "how to spot fake jobs": "help-fake_job", "how much does LynkPOS cost": "price-lynkpos", "how to free space on phone": "help-free_space", "is this email from lynkomni real": "help-fake_email"}.items():
             self.assertEqual(Z.match(EN, q), {**Z.match(EN, q), "kind": "sure", "ids": [want]}, q)

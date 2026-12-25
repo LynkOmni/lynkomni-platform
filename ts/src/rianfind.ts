@@ -50,17 +50,19 @@ function rzTelling(question: string, ready: string, plain: ReadonlySet<string> |
   const a = rzWords(question), b = rzWords(ready), all = (one: string[], other: string[]): boolean => one.every((w) => !(RZ_NUMBER.test(w) || plain !== null && !plain.has(w)) || other.some((x) => rzSame(w, x)));
   return all(a, b) && all(b, a);
 }
+/** Whether a telling word of the question stands nowhere in the ready one. */
+function rzMissing(question: string, ready: string, usual: ReadonlySet<string>): boolean { const has = rzWords(ready); return rzWords(question).some((w) => (Array.from(w).length > 1 || RZ_NUMBER.test(w)) && !usual.has(w) && !has.some((x) => rzSame(w, x))); }
 /** plain: rzCommon() of the pack, for a business's own answers and records, where every telling word must match. */
 export function rzMatch(ix: RzIndex, question: string, plain: ReadonlySet<string> | null = null): RzMatch {
   const asked = rzMarks(Array.from(question).slice(0, RZ.question_chars).join("")), none: RzMatch = { kind: "none", ids: [], score: 0 };
   if (!asked.size || !ix.size) return none;
   const weight = (k: string, c: number): number => c * rzBits(Math.floor(ix.size / (ix.seen.get(k) ?? 1)));
   let whole = 0; for (const [k, c] of asked) whole += weight(k, c);
-  const names = rzNames(question), best = new Map<number, number>();
+  const names = rzNames(question), usual = rzCommon(ix), best = new Map<number, number>();
   for (const r of ix.rows) {
     let both = 0, its = 0; for (const [k, c] of asked) if (r.marks.has(k)) both += weight(k, c); for (const [k, c] of r.marks) its += weight(k, c);
     let score = Math.floor((2 * Math.floor(10000 * both / whole) + Math.floor(10000 * both / its)) / 3);
-    if (r.names.size !== names.size || [...r.names].some((x) => !names.has(x)) || score >= RZ.sure && !rzTelling(question, r.ready, plain)) score = Math.min(score, RZ.sure - 1);
+    if (r.names.size !== names.size || [...r.names].some((x) => !names.has(x)) || score >= RZ.sure && !rzTelling(question, r.ready, plain) || score >= RZ.sure && score < RZ.sure_missing && rzMissing(question, r.ready, usual)) score = Math.min(score, RZ.sure - 1);
     if (score > (best.get(r.n) ?? 0)) best.set(r.n, score);
   }
   const order = [...best.keys()].sort((a, b) => best.get(b)! - best.get(a)! || a - b), first = order[0];

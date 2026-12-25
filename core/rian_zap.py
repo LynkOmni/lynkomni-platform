@@ -85,6 +85,12 @@ def _telling(question, ready, plain):
     return True
 
 
+def _missing(question, ready, usual):
+    """Whether a telling word of the question stands nowhere in the ready one."""
+    has = words(ready)
+    return any((len(w) > 1 or _number(w)) and w not in usual and not any(_same(w, x) for x in has) for w in words(question))
+
+
 def match(ix, question, plain=None):
     """{"kind": "sure" | "close" | "none", "ids", "score"}: the best entries for a question, best first. plain: common() of the pack, for a
     business's own answers and records, where every telling word must match."""
@@ -97,12 +103,13 @@ def match(ix, question, plain=None):
         return count * (ix["size"] // ix["seen"].get(k, 1)).bit_length()
     whole = sum(weight(k, c) for k, c in asked.items())
     names = _names(question)
+    usual = common(ix)
     best = {}
     for n, marks, own, ready in ix["rows"]:
         both = sum(weight(k, c) for k, c in asked.items() if k in marks)
         its = sum(weight(k, c) for k, c in marks.items())
         score = (2 * (10000 * both // whole) + 10000 * both // its) // 3
-        if own != names or score >= Z["sure"] and not _telling(question, ready, plain):
+        if own != names or score >= Z["sure"] and not _telling(question, ready, plain) or Z["sure"] <= score < Z["sure_missing"] and _missing(question, ready, usual):
             score = min(score, Z["sure"] - 1)                               # another product's name, another number, or a telling word that does not match: never sure
         if score > best.get(n, 0):
             best[n] = score
