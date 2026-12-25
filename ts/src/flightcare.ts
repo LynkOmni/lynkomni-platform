@@ -3,9 +3,9 @@
  *  travellers, and help on every flight. The device works out what is shown; only the airline's own answer changes a ticket. */
 import type { LiveFlights, TvLeg, TvOffer, TvOrder, TvRes, TvSlice } from "./flightlive.js";
 import { tvPrice } from "./flightlive.js";
-import { TRAVEL as TV_CARE } from "./travel.generated.js";
+import { TRAVEL } from "./travel.generated.js";
 
-const KEEP = { all: 2, fee: 1, taxes: 0 } as const, GAP = TV_CARE.care.gap_min * 60, careNo = (why: string): TvRes => ({ ok: false, why });
+const KEEP = { all: 2, fee: 1, taxes: 0 } as const, GAP = TRAVEL.care.gap_min * 60, careNo = (why: string): TvRes => ({ ok: false, why });
 const careSame = (o: TvOffer): string => o.slices.flatMap((s) => s.legs.map((l) => `${l.airline}${l.number}@${l.dep}`)).join("|");
 
 /** The very same flights cost less today: what changing would really save after everything the first booking keeps, or null. Never fewer bags
@@ -37,12 +37,17 @@ export function tvRepaired(F: LiveFlights, o: TvOrder, slice: number, x: TvOther
 }
 
 // ---- one booking becomes two
+/** Why these travellers cannot leave the booking on their own, or "". */
+export function tvMaySplit(o: TvOrder, who: readonly string[]): "" | "not_now" | "people" | "infants" | "alone_no" {
+  const go = o.people.map((p, i) => (who.includes(p) ? i : -1)).filter((i) => i >= 0), stay = o.people.map((_, i) => i).filter((i) => !go.includes(i)), each = (l: readonly number[], s: number, k: string): number => l.filter((i) => o.ages[i]![s] === k).length;
+  if (o.state !== "ticketed" || o.paid.length !== 1) return "not_now"; if (!go.length || !stay.length || go.length !== who.length) return "people";
+  for (let s = 0; s < o.offer.slices.length; s++) for (const l of [go, stay]) { if (each(l, s, "infant") > each(l, s, "adult")) return "infants"; if (each(l, s, "child") && !each(l, s, "adult")) return "alone_no"; }
+  return "";
+}
 /** Some travellers leave a shared booking. Everyone keeps their own fare, seat, ticket and bags; the extra bags are named by who has them.
  *  Every cent stays: the two prices and the two payments add up to the first ones. LynkOmni's fee stays where it was. */
 export function tvSplit(F: LiveFlights, id: string, who: readonly string[], bags: number, at: number): TvRes {
-  const o = F.get(id); if (!o || o.state !== "ticketed" || o.paid.length !== 1) return careNo("not_now"); const go = o.people.map((p, i) => (who.includes(p) ? i : -1)).filter((i) => i >= 0), stay = o.people.map((_, i) => i).filter((i) => !go.includes(i));
-  if (!go.length || !stay.length || go.length !== who.length) return careNo("people"); const each = (l: readonly number[], s: number, k: string): number => l.filter((i) => o.ages[i]![s] === k).length;
-  for (let s = 0; s < o.offer.slices.length; s++) for (const l of [go, stay]) { if (each(l, s, "infant") > each(l, s, "adult")) return careNo("infants"); if (each(l, s, "child") && !each(l, s, "adult")) return careNo("alone_no"); }
+  const o = F.get(id), no = o ? tvMaySplit(o, who) : "not_now"; if (!o || no) return careNo(no); const go = o.people.map((_, i) => i).filter((i) => who.includes(o.people[i]!)), stay = o.people.map((_, i) => i).filter((i) => !go.includes(i));
   const own = (l: readonly number[]): number => o.offer.bags * l.filter((i) => o.ages[i]![0] !== "infant").length, more = Math.max(0, o.bags - own([...go, ...stay])); if (!Number.isSafeInteger(bags) || bags < 0 || bags > more) return careNo("bags");
   const pick = <T,>(l: readonly number[], x: readonly T[]): T[] => l.map((i) => x[i]!), b1 = own(go) + bags, b2 = own(stay) + more - bags, p1 = tvPrice(o.offer, pick(go, o.ages), b1, 0), p2 = tvPrice(o.offer, pick(stay, o.ages), b2, o.price.fee);
   if (p1.total + p2.total !== o.price.total) return careNo("not_whole");
@@ -58,8 +63,8 @@ export function tvNewDate(o: TvOrder, now: TvOffer): { fare: number; fee: number
 }
 
 // ---- help on the way
-export type TvHelpKind = (typeof TV_CARE.help.kinds)[number];
-export interface TvHelp { who: string; kind: TvHelpKind; slice: number; leg: number; state: (typeof TV_CARE.help.states)[number]; airline: string }
+export type TvHelpKind = (typeof TRAVEL.help.kinds)[number];
+export interface TvHelp { who: string; kind: TvHelpKind; slice: number; leg: number; state: (typeof TRAVEL.help.states)[number]; airline: string }
 /** Asks each airline of the trip, flight by flight. */
 export const tvAskHelp = (o: TvOrder, who: string, kind: TvHelpKind): TvHelp[] => o.offer.slices.flatMap((s, slice) => s.legs.map((l, leg): TvHelp => ({ who, kind, slice, leg, state: "sent", airline: l.airline })));
 /** One airline's own answer for one flight. The first answer stays until that airline sends another one. */
@@ -68,5 +73,5 @@ export function tvHelpAnswer(h: TvHelp[], slice: number, leg: number, ok: boolea
  *  airline said no or two days before leaving a flight has no answer. */
 export function tvHelpState(F: LiveFlights, o: TvOrder, h: readonly TvHelp[], now: number): { state: "sent" | "confirmed" | "failed"; open: TvHelp[]; person: boolean } {
   const open = h.filter((x) => x.state !== "confirmed" && !o.flown.includes(x.slice)), no = open.some((x) => x.state === "failed");
-  return { state: no ? "failed" : open.length ? "sent" : "confirmed", open, person: open.some((x) => x.state === "failed" || (F.times(o, x.slice, x.leg).dep ?? 0) - now <= TV_CARE.help.person_from_s) };
+  return { state: no ? "failed" : open.length ? "sent" : "confirmed", open, person: open.some((x) => x.state === "failed" || (F.times(o, x.slice, x.leg).dep ?? 0) - now <= TRAVEL.help.person_from_s) };
 }

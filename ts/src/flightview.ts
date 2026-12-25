@@ -5,6 +5,8 @@
 import type { BcLook } from "./bookcust.js";
 import { bkDay } from "./booklive.js";
 import { noticeHtml } from "./errorbox.js";
+import { tvAskHelp, tvCheaper, tvHelpAnswer, tvHelpState, tvMaySplit, tvRepair, tvRepaired, tvSplit } from "./flightcare.js";
+import type { TvHelp, TvHelpKind, TvOther } from "./flightcare.js";
 import { LiveFlights, tvAges, tvDays, tvMinutes, tvNameFits, tvPrice, tvWarns } from "./flightlive.js";
 import type { TvAsk, TvDoors, TvLeg, TvOffer, TvOrder, TvPerson, TvPrice, TvRow, TvSlice, TvSort, TvTerms } from "./flightlive.js";
 import { menuOrder } from "./navigation.js";
@@ -13,12 +15,13 @@ import { TRAVEL } from "./travel.generated.js";
 const FV_NAME = { given: "Amina", family: "Uwase" } as const;
 
 export interface FvPerson { given: string; family: string; y: string; m: string; d: string; line: string }
-export interface FvState { at: "search" | "list" | "offer" | "who" | "order"; from: string; to: string; out: string; back: string; adults: number; children: number; babies: number; bags: number; sort: TvSort; again: boolean; offer: string; who: FvPerson[]; tried: boolean; order: string; cancelling: boolean; told: string }
+export interface FvState { at: "search" | "list" | "offer" | "who" | "order"; from: string; to: string; out: string; back: string; adults: number; children: number; babies: number; bags: number; sort: TvSort; again: boolean; offer: string; who: FvPerson[]; tried: boolean; order: string; cancelling: boolean; told: string; /** Which part of looking after a trip is open: help, or a separate booking for those ticked. */ care: "" | "help" | "split"; tick: string[]; /** The flight asked of the airline. */ asked: { order: string; other: string } | null; /** The first booking a cheaper one takes the place of. */ swap: string }
 export interface FvHost {
   look: () => BcLook; airports: readonly { code: string; city: string }[]; /** The suppliers' offers for a trip. */ offers: (from: string, to: string, out: string, back: string) => TvOffer[]; doors: TvDoors; online: () => boolean; /** The day today where the person is. */ today: () => string;
+  /** The airline's other flights in place of one that is gone or moved. */ others: (o: TvOrder, slice: number) => TvOther[]; /** The same flights as the suppliers sell them now. */ again: (o: TvOrder) => TvOffer | null; /** The airline's own answer, when it comes. */ answer: (then: (ok: boolean) => void) => void;
 }
 const kinds = ["adults", "children", "babies"] as const, blank = (): FvPerson => ({ given: "", family: "", y: "", m: "", d: "", line: "" });
-export const fvStart = (): FvState => ({ at: "search", from: "", to: "", out: "", back: "", adults: 1, children: 0, babies: 0, bags: 0, sort: "best", again: false, offer: "", who: [], tried: false, order: "", cancelling: false, told: "" });
+export const fvStart = (): FvState => ({ at: "search", from: "", to: "", out: "", back: "", adults: 1, children: 0, babies: 0, bags: 0, sort: "best", again: false, offer: "", who: [], tried: false, order: "", cancelling: false, told: "", care: "", tick: [], asked: null, swap: "" });
 
 export class FlightView {
   S: FvState = fvStart(); readonly F: LiveFlights;
@@ -102,6 +105,34 @@ export class FlightView {
     const n = tvNameFits(p.given, p.family, p.line); return n === "fits" ? "" : ({ family: "bc_f_name_family", given: "bc_f_name_given", cut: "bc_f_name_cut", unreadable: "bc_f_name_unreadable" } as const)[n];
   }
 
+  // ---- looking after a booked trip (ts/src/flightcare.ts)
+  helps = new Map<string, TvHelp[]>(); /** A cheaper booking and the one it takes the place of. */ swaps = new Map<string, string>();
+  private people(o: TvOrder): string[] { return o.people.map((_, i) => this.names.get(o.id)?.[i] ?? this.t("bc_person", { n: this.L.num(i + 1) })); }
+  /** Another flight in place of the one that is gone: only those that keep the whole trip whole and have seats for everyone. */
+  private repair(o: TvOrder, slice: number): string {
+    const r = tvRepair(this.F, o, slice, this.h.others(o, slice)), free = r.fits.filter((x) => !x.extra), { esc } = this.L; if (!free.length) return `<p>${esc(this.t("bc_f_no_other"))}</p>`;
+    return `<section><h2 class="bc-g">${esc(this.t("bc_f_others"))}</h2>${free.map((x) => { const a = x.legs[0]!, z = x.legs.at(-1)!; return `<div class="bc-card"><p><strong>${esc(this.when(a.dep, a.from.zone))}</strong> ${esc(this.city(a.from.code))}</p><p class="bc-sub">${esc(`${a.airline} ${a.number}`)}</p><p><strong>${esc(this.when(z.arr, z.to.zone))}</strong> ${esc(this.city(z.to.code))}</p><div class="bc-acts">${this.btn(`other:${slice}:${x.id}`, this.t("bc_f_choose"), "primary", this.net())}</div></div>`; }).join("")}</section>`;
+  }
+  private cheaper(o: TvOrder): string {
+    const old = this.swaps.get(o.id), was = old ? this.F.get(old) : undefined, c = was && this.F.cancelling(was.id); if (was && c) return noticeHtml(this.t, { level: "info", text: `${this.t("bc_f_ref")}: ${was.reference}. ${this.t("bc_cancel_free", { amount: this.money(c.back, was.price.currency) })}`, fix: { label: this.t("bo_cancel_booking"), act: `fv:drop:${was.id}` } });
+    if (o.right || o.changes.length || [...this.swaps.values()].includes(o.id)) return ""; const now = this.h.again(o), x = now && tvCheaper(this.F, o, now, this.h.doors.fee(now)); return x ? noticeHtml(this.t, { level: "info", text: this.t("bc_cheaper", { amount: this.money(x.saves, o.price.currency) }), fix: { label: this.t("bc_cheaper_yes"), act: "fv:swap" } }) : "";
+  }
+  /** Help on every flight, and each airline's own answer beside it. */
+  private help(o: TvOrder): string {
+    const { esc } = this.L, h = this.helps.get(o.id) ?? [], names = this.people(o), open = this.S.care === "help"; if (!h.length && !open) return "";
+    const each = [...new Set(h.map((x) => `${x.who}|${x.kind}`))].map((k) => { const mine = h.filter((x) => `${x.who}|${x.kind}` === k), s = tvHelpState(this.F, o, mine, this.h.doors.now()), one = mine[0]!; return `<div class="fv-help"><p><strong data-names="off">${esc(names[o.people.indexOf(one.who)] ?? "")}</strong> ${esc(this.t(`bc_f_h_${one.kind}`))}</p><ul>${mine.map((x) => { const l = o.offer.slices[x.slice]!.legs[x.leg]!; return `<li><span>${esc(`${this.city(l.from.code)} – ${this.city(l.to.code)}`)}</span>${this.L.chat.chip(x.state)}</li>`; }).join("")}</ul>${s.state === "confirmed" ? `<p class="bc-sub">${esc(this.t("bc_f_help_yes"))}</p>` : s.person ? `<p class="bc-sub">${esc(this.t("bc_f_help_person"))}</p>` : ""}</div>`; }).join("");
+    const ask = open ? `<div class="fv-asks">${o.people.length > 1 ? this.pick("helpwho", this.t("bc_f_who"), this.S.tick[0] ?? o.people[0]!, o.people.map((v, i) => ({ v, w: names[i]! })), 'data-order="fixed" data-why="numbered"') : ""}${this.HELP().map((k) => this.btn(`help:${k.id}`, k.label, "secondary", this.net())).join("")}${this.btn("care:", this.t("bc_not_now"))}</div>` : "";
+    return `<section class="bc-card" aria-live="polite"><h2 class="bc-g">${esc(this.t("bc_f_help"))}</h2>${each}${ask}</section>`;
+  }
+  private HELP(): { id: string; label: string }[] { return menuOrder(TRAVEL.help.kinds.map((id) => ({ id: id as string, label: this.t(`bc_f_h_${id}`) })), this.L.lang); }
+  private split(o: TvOrder): string {
+    const { esc } = this.L, names = this.people(o), n = this.S.tick.length; if (this.S.care !== "split" || o.people.length < 2) return "";
+    return `<section class="bc-card"><h2 class="bc-g">${esc(this.t("bc_f_split"))}</h2><p>${esc(this.t("bc_f_split_how"))}</p><div class="bc-needs">${o.people.map((p, i) => `<label><input type="checkbox" data-in="fv:tick.${esc(p)}"${this.S.tick.includes(p) ? " checked" : ""}> <span data-names="off">${esc(names[i]!)}</span></label>`).join("")}</div>${this.S.told ? noticeHtml(this.t, { level: "error", text: this.t(this.S.told === "alone_no" ? "bc_f_why_alone" : "bc_f_why_infants"), how: "" }) : ""}<div class="bc-acts">${this.btn("split", this.t("bc_f_split"), "primary", n && n < o.people.length ? this.net() : ` disabled data-why="${esc(this.t("bc_f_split_how"))}"`)}${this.btn("care:", this.t("bc_not_now"))}</div></section>`;
+  }
+  private care(o: TvOrder): string {
+    const near = !o.flown.length; return `${this.help(o)}${this.split(o)}<div class="bc-acts">${near && this.S.care !== "help" ? this.btn("care:help", this.t("bc_f_help")) : ""}${near && o.people.length > 1 && this.S.care !== "split" && !this.helps.get(o.id)?.length ? this.btn("care:split", this.t("bc_f_split")) : ""}${this.btn("cancelling", this.t("bo_cancel_booking"))}</div>`;
+  }
+
   // ---- the order, its ticket, its changes and its money
   private owed(o: TvOrder): string {
     const x = o.owed; if (!x || o.state !== "refund_due") return ""; const amount = this.money(x.card + x.credit, o.price.currency), late = x.by < this.h.doors.now();
@@ -120,13 +151,15 @@ export class FlightView {
     if (o.state === "ticketed") {
       const st = this.F.story(o.id), miss = this.F.missed(o.id), told = st.map((x) => { const l = o.offer.slices[x.slice]!.legs[x.leg]!; return x.now === null ? this.t("bc_f_dropped", { n: `${l.airline} ${l.number}` }) : this.t("bc_f_moved", { now: this.when(x.now, l.from.zone), was: this.when(x.was, l.from.zone) }); });
       if (told.length) parts.push(noticeHtml(this.t, { level: "warning", text: told.join(" "), how: [...miss.map((x) => this.t(x.who === "airline" ? "bc_f_missed_airline" : "bc_f_missed_own")), ...(o.right ? [this.t("bc_f_right")] : [])].join(" ") }));
+      else parts.push(this.cheaper(o));
+      if (S.asked?.order === o.id) parts.push(noticeHtml(this.t, { level: "info", text: this.t("bc_f_asked"), how: "" })); else if (st.length) parts.push(this.repair(o, st[0]!.slice));
       if (o.right && !st.some((x) => x.now === null)) parts.push(`<div class="bc-acts">${this.btn("keepnew", this.t("bc_f_keep_new"))}</div>`);
     }
     parts.push(this.trip(o.offer.slices, o));
     if (before) parts.push(`<div class="bc-buy">${this.price(o.price)}<p class="bc-sub">${esc(`${this.t("bc_f_kept", { time: this.when(o.until, zone) })}${o.offer.hold?.price_kept ? "" : ` ${this.t("bc_f_price_not")}`}`)}</p>${o.state === "asks_yes" ? "" : `<div class="bc-acts">${this.btn("pay", this.t("bc_pay_now"), "primary", this.net())}</div>`}</div>`);
     const c = S.cancelling ? this.F.cancelling(o.id) : null;
     if (c) parts.push(`<div class="bc-ask"><h2 class="bc-g">${esc(this.t("bc_cancel"))}</h2><dl class="bc-sums">${[[this.t("bo_total"), this.F.paidIn(o)], [this.t("bc_f_airline_keeps"), -(c.kept - (c.free ? 0 : o.price.fee))], [this.t("bc_f_fee"), c.free ? 0 : -o.price.fee]].filter((x) => x[1]).map(([a, n]) => `<div><dt>${esc(String(a))}</dt><dd>${esc(m(Number(n)))}</dd></div>`).join("")}</dl>${noticeHtml(this.t, { level: "info", text: this.t("bc_cancel_free", { amount: m(c.back) }) })}<div class="bc-acts">${this.btn(`cancel:${c.back}`, this.t("bo_cancel_booking"), "primary", this.net())}${this.btn("keep", this.t("bc_keep"))}</div></div>`);
-    else if (o.state === "ticketed") parts.push(`<div class="bc-acts">${this.btn("cancelling", this.t("bo_cancel_booking"))}</div>`);
+    else if (o.state === "ticketed") parts.push(this.care(o));
     return parts.join("");
   }
   /** The names as typed, for this device's own screen only. */
@@ -142,17 +175,37 @@ export class FlightView {
   // ---- the person's steps
   /** One step. "leave" goes back to LynkBooking's first page; "pay" is the host's one pay step. */
   act(a: string): { do: "leave" } | { do: "mine" } | { do: "pay"; order: string; amount: number } | null {
-    const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), S = this.S, go = (at: FvState["at"]): null => { S.at = at; S.tried = S.cancelling = S.again = false; return null; };
+    const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), S = this.S, go = (at: FvState["at"]): null => { S.at = at; S.tried = S.cancelling = S.again = false; S.care = S.told = ""; S.tick = []; return null; };
+    if (k !== "make" && k !== "split" && k !== "back") S.told = "";
     if (k === "back") { if (S.at === "search") return { do: "leave" }; if (S.at === "order") return { do: "mine" }; return go(S.at === "who" ? "offer" : S.at === "offer" ? "list" : "search"); }
     if (k === "search") return go("search"); if (k === "again") { S.again = !S.again; return null; }
     if (k === "find") { S.out ||= bkDay(this.h.today(), 1); if (S.back && S.back < S.out) S.back = S.out; S.tried = true; if (this.problem() || S.adults + S.children + S.babies < 1) return null; this.F.offers = this.h.offers(S.from, S.to, S.out, S.back); return go("list"); }
-    if (k === "offer") { S.offer = v; return go("offer"); }
+    if (k === "offer") { S.offer = v; S.swap = ""; return go("offer"); }
     if (k === "who") { const n = S.adults + S.children + S.babies; S.who = Array.from({ length: n }, (_, j) => S.who[j] ?? blank()); return go("who"); }
     if (k === "make") {
       const o = this.offer(); if (!o || !this.h.online()) return null; S.tried = true; if (S.who.some((p) => this.wrong(p, o))) return null;
-      const r = this.F.start(o.id, this.real(o), "me"); if (!r.ok) { S.told = r.why!; return null; } S.order = r.id!; this.names.set(r.id!, S.who.map((p) => `${p.given} ${p.family}`.trim())); for (const p of S.who) p.line = ""; return go("order");
+      const r = this.F.start(o.id, this.real(o), "me"); if (!r.ok) { S.told = r.why!; return null; } S.order = r.id!; this.names.set(r.id!, S.who.map((p) => `${p.given} ${p.family}`.trim())); if (S.swap) this.swaps.set(r.id!, S.swap); S.swap = ""; for (const p of S.who) p.line = ""; return go("order");
     }
     if (k === "order") { S.order = v; return go("order"); }
+    const o = this.F.get(S.order);
+    if (k === "care") { S.care = v === "help" || v === "split" ? v : ""; S.tick = []; return null; }
+    if (k === "other" && o && this.h.online()) {
+      const j = v.indexOf(":"), slice = Number(v.slice(0, j)), x = this.h.others(o, slice).find((y) => y.id === v.slice(j + 1)); if (!x || S.asked) return null; S.asked = { order: o.id, other: x.id };
+      this.h.answer((ok) => { S.asked = null; if (ok) tvRepaired(this.F, o, slice, x, this.h.doors.now()); }); return null;
+    }
+    if (k === "help" && o && this.h.online()) {
+      const who = S.tick[0] ?? o.people[0]!, had = this.helps.get(o.id) ?? []; S.care = ""; S.tick = []; if (had.some((x) => x.who === who && x.kind === v)) return null; const mine = tvAskHelp(o, who, v as TvHelpKind); this.helps.set(o.id, [...had, ...mine]);
+      mine.forEach((m) => this.h.answer((ok) => { const all = this.helps.get(o.id)!, own = all.filter((x) => x.who === who && x.kind === v); this.helps.set(o.id, [...all.filter((x) => !own.includes(x)), ...tvHelpAnswer(own, m.slice, m.leg, ok)]); })); return null;
+    }
+    if (k === "split" && o && this.h.online()) {
+      if (S.asked) return null; const leave = [...S.tick], no = tvMaySplit(o, leave); if (no) { S.told = no; return null; } S.asked = { order: o.id, other: "split" }; S.care = ""; S.tick = [];
+      this.h.answer((ok) => {
+        S.asked = null; const was = new Map(o.people.map((p, n) => [p, this.names.get(o.id)?.[n]])), r = ok ? tvSplit(this.F, o.id, leave, 0, this.h.doors.now()) : null; if (!r?.ok) return;
+        if (this.names.has(o.id)) for (const x of [this.F.get(r.id!)!, o]) this.names.set(x.id, x.people.map((p) => was.get(p) ?? "")); if (S.at === "order" && S.order === o.id) { S.order = r.id!; go("order"); }
+      }); return null;
+    }
+    if (k === "swap" && o) { const now = this.h.again(o); if (!now) return null; this.F.offers = [now]; S.offer = now.id; S.bags = o.bags; S.swap = o.id; const n = (a: string): number => o.ages.filter((x) => x[0] === a).length; S.adults = n("adult"); S.children = n("child"); S.babies = n("infant"); if (S.who.length !== o.people.length) S.who = o.people.map(() => blank()); go("who"); S.swap = o.id; return null; }
+    if (k === "drop") { S.order = v; go("order"); S.cancelling = true; return null; }
     if (k === "yes") { this.F.accept(S.order, Number(v)); return null; }
     if (k === "pay") { const r = this.F.pay(S.order); return r.ok ? { do: "pay", order: S.order, amount: r.ask! } : null; }
     if (k === "keepnew") { this.F.keep(S.order); return null; } if (k === "cancelling") { S.cancelling = true; return null; } if (k === "keep") { S.cancelling = false; return null; }
@@ -161,7 +214,7 @@ export class FlightView {
   }
   /** True when the page has to be drawn again. */
   input(f: string, v: string): boolean {
-    const S = this.S, [a, i, k] = f.split("."); if (a === "p") { (S.who[Number(i)] as unknown as Record<string, string>)[k!] = v; return false; }
+    const S = this.S, [a, i, k] = f.split("."); if (a === "tick") { S.tick = S.tick.includes(i!) ? S.tick.filter((x) => x !== i) : [...S.tick, i!]; return true; } if (a === "helpwho") { S.tick = [v]; return false; } if (a === "p") { (S.who[Number(i)] as unknown as Record<string, string>)[k!] = v; return false; }
     if (f === "adults" || f === "children" || f === "babies" || f === "bags") S[f] = Number(v) || 0; else if (f === "from" || f === "to" || f === "out" || f === "back") S[f] = v; else if (f === "sort") S.sort = v as TvSort; else return false;
     return true;
   }

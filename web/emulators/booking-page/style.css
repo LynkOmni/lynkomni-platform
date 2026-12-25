@@ -98,3 +98,4 @@
 .fv-p { margin: 0; min-inline-size: 0; } .fv-p legend { float: inline-start; inline-size: 100%; } .fv-lab { font-weight: 600; font-size: 13px; } .fv-born { display: grid; gap: 8px; grid-template-columns: 1fr 1.5fr 1.2fr; } .fv-born .bc-f > span:first-child:empty { display: none; } .fv-nums { inline-size: 100%; }
 .fv-top .bc-price { max-inline-size: none; } .fv-top .bc-price strong { white-space: nowrap; }
 .bc textarea[dir="ltr"] { overflow-wrap: anywhere; word-break: break-all; }
+.fv-help { display: grid; gap: 6px; } .fv-help ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; } .fv-help li { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .fv-asks { display: grid; gap: 8px; }

@@ -45,7 +45,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const SAMPLES = ["home", "home_next", "results", "typed", "none", "choices", "soon", "nights", "seats", "table", "class", "full", "pay_review", "pay_waiting", "pay_done", "pay_failed", "held", "ticket", "ticket_place", "check_in", "checked_in", "chat", "own_page", "changing", "cancelling", "cancelled", "refunded", "cheaper", "mine", "mine_empty", "late", "late_breaks", "part_gone", "alerts", "alerts_empty", "alert_told", "plan", "plan_out", "plan_over", "plan_kept", "map", "way", "way_booking", "way_none", "share_ask", "share", "share_part", "share_paid", "other_pays", "flights", "flight_problem", "flight_list", "flight_offer", "flight_risks", "flight_who", "flight_name", "flight_held", "flight_price", "flight_pay", "flight_making", "flight_ticket", "flight_moved", "flight_dropped", "flight_cancel", "flight_refund", "flight_late", "flight_back", "message", "message_bad", "message_good"] as const;
+const SAMPLES = ["home", "home_next", "results", "typed", "none", "choices", "soon", "nights", "seats", "table", "class", "full", "pay_review", "pay_waiting", "pay_done", "pay_failed", "held", "ticket", "ticket_place", "check_in", "checked_in", "chat", "own_page", "changing", "cancelling", "cancelled", "refunded", "cheaper", "mine", "mine_empty", "late", "late_breaks", "part_gone", "alerts", "alerts_empty", "alert_told", "plan", "plan_out", "plan_over", "plan_kept", "map", "way", "way_booking", "way_none", "share_ask", "share", "share_part", "share_paid", "other_pays", "flights", "flight_problem", "flight_list", "flight_offer", "flight_risks", "flight_who", "flight_name", "flight_held", "flight_price", "flight_pay", "flight_making", "flight_ticket", "flight_moved", "flight_dropped", "flight_cancel", "flight_refund", "flight_late", "flight_back", "flight_fixed", "flight_less", "flight_help_ask", "flight_help", "flight_help_no", "flight_split", "flight_two", "message", "message_bad", "message_good"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 let B: BcState = bcStart();
@@ -70,8 +70,12 @@ const now = (): number => Math.floor(Date.now() / 1000);
 // ---- flights (ts/src/flightview.ts): a later part too, on the sample suppliers
 /** Words the flights part shows, named here so the page carries them (web/emulators/build_data.py reads this file). */
 export const FLIGHT_WORDS = ["bo_why_name", "bo_why_time", "bo_total", "bo_cancel_booking", "fd_type_again"] as const;
+/** The sample airline's answers on their way and whether the same flights cost less now. */
+const ANSWERS: ((ok: boolean) => void)[] = []; let LESS = false;
 let FV: FlightView | null = null, FLYING = false, DEARER = false, LATER_S = 0;
 const flights = (): FlightView | null => (FV ??= lateReady() ? late<typeof fpOpen>("fpOpen")({ look, online: () => S.online, today: () => bkDate(now(), C.pack().tz),
+  answer: (then) => { ANSWERS.push(then); window.setTimeout(() => { if (!ANSWERS.includes(then)) return; ANSWERS.splice(ANSWERS.indexOf(then), 1); then(true); draw(); }, 1500 + ANSWERS.length * 1000); },
+  again: (o) => { const s0 = o.offer.slices[0]!; return LESS ? { ...o.offer, id: `${o.offer.id}~`, ends: now() + LATER_S + 1800, hold: null, slices: [{ ...s0, fare: { ...s0.fare, adult: { ...s0.fare.adult, base: Math.round(s0.fare.adult.base * 0.7) } } }, ...o.offer.slices.slice(1)] } : null; },
   doors: { now: () => now() + LATER_S, partner_pay: true, fee: () => unit(5), visa: (_p, place) => (place.country === "FR" ? "unknown" : "not_needed"),
     reprice: (id) => { const o = FV!.F.offers.find((x) => x.id === id) ?? FV!.F.orders.find((x) => x.offer.id === id)?.offer ?? null; if (!o || !DEARER) return o; DEARER = false; const s0 = o.slices[0]!; return { ...o, slices: [{ ...s0, fare: { ...s0.fare, adult: { ...s0.fare.adult, base: s0.fare.adult.base + unit(31) } } }, ...o.slices.slice(1)] }; } } }, cur, () => unit(1)) : null);
 const flyOpen = (): boolean => !S.realUser || (C.pack().ready["travel_flights"]?.ok ?? false);
@@ -254,10 +258,14 @@ function sampleFlight(k: Sample): void {
   V.F.paid(x.id, r.amount, "prov"); if (k === "flight_making") return; if (k === "flight_late") { V.F.noTicket(x.id, "sold_out"); LATER_S = 9 * 86400; return; }
   V.F.ticketed(x.id, "K7M2QX", x.people.map((who, i) => ({ who, number: `000-140022913${i}` }))); const l = x.offer.slices[0]!.legs[0]!; LATER_S = 2 * 86400;
   if (k === "flight_moved") V.F.moved(x.id, 0, 0, l.dep + 225 * 60, l.arr + 225 * 60); if (k === "flight_dropped") V.F.moved(x.id, 0, 0, null, null);
+  const said = (): void => { for (const f of ANSWERS.splice(0)) f(true); };
+  if (k === "flight_fixed") { V.F.moved(x.id, 0, 0, null, null); steps("other:0:212"); said(); } if (k === "flight_less") LESS = true; if (k === "flight_help_ask") steps("care:help");
+  if (k === "flight_help" || k === "flight_help_no") { steps("care:help", "help:wheelchair"); if (k === "flight_help") said(); else { const f = ANSWERS.splice(0); f[0]!(true); f[1]!(false); } }
+  if (k === "flight_split" || k === "flight_two") { steps("care:split"); V.input("tick.traveller2", ""); if (k === "flight_two") { steps("split"); said(); } }
   if (k === "flight_cancel" || k === "flight_refund" || k === "flight_back") steps("cancelling"); if (k === "flight_refund" || k === "flight_back") { steps(`cancel:${V.F.cancelling(x.id)!.back}`); if (k === "flight_back") V.F.refunded(x.id, x.owed!.card, "back"); }
 }
 function load(k: Sample): void {
-  FV = null; FLYING = k.startsWith("flight"); DEARER = false; LATER_S = 0; P.flight = ""; HERE = null; SITE = "ask"; town(); B = bcStart(); Object.assign(P, { step: null, way: "", id: "", at: 0, booking: "", notified: false }); S.realUser = k === "soon";
+  FV = null; FLYING = k.startsWith("flight"); DEARER = LESS = false; ANSWERS.length = 0; LATER_S = 0; P.flight = ""; HERE = null; SITE = "ask"; town(); B = bcStart(); Object.assign(P, { step: null, way: "", id: "", at: 0, booking: "", notified: false }); S.realUser = k === "soon";
   const L = look(), w = view(), tomorrow = bkDay(bkDate(now(), C.pack().tz), 1), step = (a: string): void => { bcAct(B, w, a, L, CODES, amount); };
   B.ask.guests = 2;
   if (k === "home_next") mine("lakeview", 1, true);

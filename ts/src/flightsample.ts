@@ -1,7 +1,8 @@
 /** Sample flights for LynkBooking's preview (section 8): invented airlines, times and prices between real airports, made for the day asked.
  *  A real page gets its offers from the signed supplier. No page shows them as real. */
 import { bkAt } from "./booklive.js";
-import type { TvAirport, TvLeg, TvOffer, TvSlice, TvTerms } from "./flightlive.js";
+import type { TvOther } from "./flightcare.js";
+import type { TvAirport, TvLeg, TvOffer, TvOrder, TvSlice, TvTerms } from "./flightlive.js";
 import { locDistanceM } from "./location.js";
 
 export interface FsAirport extends TvAirport { city: string; at: readonly [number, number] }
@@ -21,4 +22,9 @@ export function fsOffers(from: string, to: string, out: string, back: string, cu
   const list = [one("s1", "Sample Tickets", straight("Sample Air", 204, 550, 1), { hold: { until: now + 7200, price_kept: false }, ends: now + 9000, alone_age: 8 }), one("s2", "Sample Fares", straight("Sample Air", 204, 550, 0.97), { bags: 0 }), one("s3", "Sample Tickets", straight("Sample Crane", 71, 1140, 1.2), { terms: terms("all"), bags: 2 }), one("s4", "Sample Tickets", via("Sample Wings", 510, 420, 95, 0.78), { needs_passport: true }), one("s5", "Sample Fares", via("Sample Night", 33, 1080, 260, 0.62), { terms: terms("taxes"), bags: 0 })];
   if (!back) { const l = leg("Sample Air", 640, A, H, bkAt(out, 480, A.zone)); list.push(one("s6", "Sample Fares", [{ legs: [l], fare: base(A, H, 0.5), separate: true }, { legs: [leg("Sample Crane", 88, H, B, l.arr + 110 * 60)], fare: base(H, B, 0.5), separate: true }], { terms: terms("taxes") })); }
   return list.filter((o) => o.slices[0]!.legs[0]!.dep > now + 3600);
+}
+/** The sample airline's other flights for one direction: one with too few seats, two that fit and one that costs more. */
+export function fsOthers(o: TvOrder, slice: number): TvOther[] {
+  const L = o.offer.slices[slice]!.legs, a = L[0]!, z = L.at(-1)!, at = (id: string, hours: number, seats: number, extra = 0): TvOther => ({ id, seats, extra, legs: [{ airline: a.airline, number: id, from: a.from, to: z.to, dep: a.dep + hours * 3600, arr: a.dep + hours * 3600 + (z.arr - a.dep) }] });
+  return [at("210", 4, 2), at("212", 9, 9), at("214", 24, 6), at("216", 2, 9, 100)];
 }

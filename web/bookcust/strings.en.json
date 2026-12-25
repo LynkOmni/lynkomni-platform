@@ -260,5 +260,19 @@
  "bc_f_missed_airline": "You would miss the next flight. The airline must find you another way at no cost.",
  "bc_f_missed_own": "You would miss the next flight. It is a separate ticket, so that airline does not have to help.",
  "bc_f_airline_keeps": "The airline keeps",
- "bc_f_continue": "Continue"
+ "bc_f_continue": "Continue",
+ "bc_f_others": "Other flights",
+ "bc_f_asked": "We asked the airline. It has not answered yet.",
+ "bc_f_no_other": "No other flight fits your trip.",
+ "bc_f_help": "Help at the airport",
+ "bc_f_h_wheelchair": "Wheelchair",
+ "bc_f_h_walking": "Help with long walks",
+ "bc_f_h_blind": "Help for a blind traveller",
+ "bc_f_h_deaf": "Help for a deaf traveller",
+ "bc_f_h_medical": "Medical help",
+ "bc_f_h_infant": "Help with a baby",
+ "bc_f_help_yes": "Every flight confirmed this help.",
+ "bc_f_help_person": "LynkSupport is asking the airline.",
+ "bc_f_split": "Make a separate booking",
+ "bc_f_split_how": "Tick who leaves this booking. Everyone keeps their ticket."
 }
