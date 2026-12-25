@@ -15,6 +15,7 @@ import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { uploadHtml } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { camGridHtml, cvBad, type CvLook, type CvPicture } from "../../../ts/src/camview.js";
@@ -91,7 +92,7 @@ function softwareHtml(id: string): string {
   const x = LINK.soft?.camera === id ? LINK.soft : null; if (x?.said?.ok) return noticeHtml(t, { level: "success", text: t("cv_f_ok", { version: x.said.after }) }); if (!boss()) return "";
   if (!x) return CAMS.camera(id)!.old_software ? `${noticeHtml(t, { level: "warning", text: t("cv_e_old") })}<div class="acts">${btn(`soft:${id}`, "cv_f_new", true)}</div>` : "";
   const w = x.said && !x.said.ok ? CC_SOFT_WORDS[x.said.why] : null;
-  return `<div class="card" role="group" aria-labelledby="r_sw"><h3 id="r_sw">${esc(t("cv_f_new"))}</h3><p>${esc(t("cv_f_how"))}</p>${w ? noticeHtml(t, { level: "error", text: t(w[0]), how: t(w[1]), field: "rCode" }) : ""}<div class="cv-pick"><input id="rFile" type="file" data-file="soft"><label class="secondary" for="rFile">${esc(t("cv_f_file"))}</label></div>${x.file ? `<p class="sub"><bdi>${esc(x.file.name)}</bdi></p>` : ""}<label class="field" for="rCode"><span>${esc(t("cv_f_code"))}</span><input id="rCode" data-field="code" value="${esc(F.code)}" placeholder="${esc(t("cv_f_hint"))}" dir="ltr" autocomplete="off" spellcheck="false"></label><p class="sub">${esc(t("cv_f_quiet"))}</p><div class="acts">${btn("soft_go", "cv_f_go", true)}${btn("soft_no", "cancel")}</div></div>`;
+  return `<div class="card" role="group" aria-labelledby="r_sw"><h3 id="r_sw">${esc(t("cv_f_new"))}</h3><p>${esc(t("cv_f_how"))}</p>${w ? noticeHtml(t, { level: "error", text: t(w[0]), how: t(w[1]), field: "rCode" }) : ""}<div class="cv-pick"><input id="rFile" type="file" data-file="soft"><label class="secondary" for="rFile">${esc(t("cv_f_file"))}</label></div>${x.file ? uploadHtml(x.file.name, 100, "queued", t) : ""}<label class="field" for="rCode"><span>${esc(t("cv_f_code"))}</span><input id="rCode" data-field="code" value="${esc(F.code)}" placeholder="${esc(t("cv_f_hint"))}" dir="ltr" autocomplete="off" spellcheck="false"></label><p class="sub">${esc(t("cv_f_quiet"))}</p><div class="acts">${btn("soft_go", "cv_f_go", true)}${btn("soft_no", "cancel")}</div></div>`;
 }
 /** What the recorder needs from a person, the most pressing first; nothing when all is well. */
 const CARE = { disk_full: "cv_n_h_disk_full", disk_failing: "cv_n_h_disk_failing", too_hot: "cv_n_h_too_hot", too_busy: "cv_n_h_too_busy", pictures_late: "cv_n_h_late", pictures_lost: "cv_n_h_late", spare_quiet: "cv_n_h_spare", clock_off: "cv_n_h_clock", no_spare: "cv_n_h_none" } as const;
