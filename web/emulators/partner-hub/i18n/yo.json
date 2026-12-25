@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "b7a8c3de1114fc8460ba98269f32bb82a8e02140399a93a1a9a9ec074890a027",
  "texts": {
   "hub_act_add_keys": "A ti fi kọ́kọ́rọ́ kún un",
   "hub_act_add_provider": "A ti fi olùpèsè kún un",
@@ -303,6 +303,7 @@
   "role_legal_reviewer": "Agbẹjọ́rò",
   "role_partner_manager": "Alákòóso alábàáṣiṣẹ́",
   "role_security_reviewer": "Olùyẹ̀wò ààbò",
-  "role_support": "Ìrànlọ́wọ́"
+  "role_support": "Ìrànlọ́wọ́",
+  "hub_slot_ad_platforms": "Àwọn pèpéle ìpolówó"
  }
 }

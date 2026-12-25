@@ -1,0 +1,219 @@
+/** A business's own adverts: the page writes, sends, follows and pays by the real rules of ts/src/adsales.ts. */
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { adMediaHtml } from "../src/admediaview.js";
+import { adpCents, sampleAdverts } from "../src/adpagesview.js";
+import { AdStudio } from "../src/adstudio.js";
+import { toCsv } from "../src/outputs.js";
+import { keepValue } from "../src/storage.js";
+import type { AdpHost, AdpLook } from "../src/adpagesview.js";
+
+const AT = 29_900_000, T = (k: string, v?: Record<string, string | number>): string => (v && Object.keys(v).length ? `${k}(${Object.values(v).join(",")})` : k), E = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const money = (c: number): string => `$${(c / 100).toFixed(2)}`;
+const L: AdpLook = { t: T, esc: E, icon: () => "", lang: "en", locale: "en", btn: { primary: "p", secondary: "s" }, money, day: (d) => `d${d}`, country: (c) => c, language: "English" };
+const make = (tests = false): { p: ReturnType<typeof sampleAdverts>; log: string[]; act: (a: string) => boolean; net: { on: boolean } } => {
+  const log: string[] = [], net = { on: true }, c = { index: 100, blocked: [], allowed: [], on: true };
+  const h: AdpHost = { me: "una", org: "acme", at: () => AT, online: () => net.on, home: () => "RW", sample: true, countries: () => ({ RW: c, KE: { ...c, index: 50 }, FR: { ...c, on: false } }), later: (fn: () => void) => fn(), log: (t) => { log.push(t); } };
+  const p = sampleAdverts(h, "en", { bread: "Bread", beds: "Beds", why: "Wrong price" }); if (!tests && p.outside) { p.outside.tests = []; p.outside.camps = p.outside.camps.filter((c) => !c.id.startsWith("test")); } return { p, log, net, act: (a) => p.act(a, T, money, "en") };
+};
+/** Presses the tick of every area of these platforms. */
+const press = (o: any, act: (a: string) => unknown, ...ks: string[]): void => { for (const a of o.button.areas) if (ks.includes(a.platform)) act(`adp:o_b_tick:${a.id}`); };
+
+test("an amount is read as typed, in any script's digits, and nothing else is", () => {
+  assert.deepEqual(["5", "5.5", "5,50", " $12.05 ", "٥٫٢٥", "५०", "5.555", "", "-3", "1e3"].map(adpCents), [500, 550, 550, 1205, 525, 5000, -1, -1, -1, -1]);
+});
+test("writing: everything wrong at once, a closed country is never offered, then it waits for a person", () => {
+  const { p, log, act, net } = make(); act("adp:new"); assert.doesNotMatch(p.html(L), /value="FR"/); act("adp:send");
+  assert.deepEqual(p.wrong, [["name", "name"], ["category", "category"], ["words", "words"]]);
+  p.input("adp:name", "Six"); p.input("adp:words", "Hot <b>bread</b>"); assert.equal(p.input("adp:about", "special"), "redraw"); assert.match(p.html(L), /adp_special/); act("adp:send"); assert.deepEqual(p.wrong, [["category", "category"]]);
+  p.input("adp:about", "food"); p.input("adp:price", "0.09"); act("adp:send"); assert.deepEqual(p.wrong, [["price", "price"]]); assert.match(p.html(L), /adp_e_price\(\$0\.10\)/);
+  p.input("adp:price", "0,10"); net.on = false; act("adp:send"); assert.equal(p.msg?.text, "offline"); assert.ok(p.form); net.on = true; act("adp:send");
+  const a = p.D.ads.get(p.open)!; assert.equal(a.state, "checking"); assert.deepEqual([a.price, a.day, a.total, a.words], [10, 500, 5000, { en: "Hot <b>bread</b>" }]); assert.match(p.html(L), /Hot &lt;b>bread/); assert.deepEqual(log, ["adsale.sent"]);
+});
+test("a sponsor's price follows its days and countries; a share has no price to type", () => {
+  const { p, act } = make(); act("adp:new"); assert.equal(p.input("adp:stream", "sponsor"), "redraw"); p.input("adp:country", "KE"); assert.match(p.html(L), /\$400\.00/); assert.doesNotMatch(p.html(L), /adpDay/);
+  p.input("adp:stream", "bookings"); assert.doesNotMatch(p.html(L), /id="adpPrice"/); assert.match(p.html(L), /adp_h_share\(1,000,5%\)/);
+});
+test("following: what it cost, a change asked with its reason, a budget never under what is spent, and new words wait", () => {
+  const { p, act } = make(); const spent = Math.floor(Object.values(p.counts["ad1"]!.days).reduce((n, d) => n + d[0], 0) * 12); act("adp:open:ad1"); assert.match(p.html(L), new RegExp(`\\$${(spent / 100).toFixed(2)} / \\$50\\.00`.replace(".", "\\.")));
+  act("adp:budget"); p.input("adp:b_total", "6"); act("adp:budget_save"); assert.equal(p.msg?.text, "adp_e_spent"); p.input("adp:b_day", "0.50"); act("adp:budget_save"); assert.equal(p.msg?.text, "adp_e_day($1.00)");
+  p.input("adp:b_day", "8"); p.input("adp:b_total", "80"); act("adp:budget_save"); assert.deepEqual([p.D.ads.get("ad1")!.day, p.D.ads.get("ad1")!.total], [800, 8000]);
+  act("adp:words"); p.input("adp:new_words", "x".repeat(91)); act("adp:words_save"); assert.equal(p.msg?.text, "adp_e_long(90)"); p.input("adp:new_words", "New bread"); act("adp:words_save"); assert.deepEqual([p.D.ads.get("ad1")!.words["en"], p.D.ads.get("ad1")!.new], ["Bread", { en: "New bread" }]);
+  act("adp:pause"); assert.equal(p.D.ads.get("ad1")!.state, "paused"); act("adp:resume"); act("adp:end"); assert.equal(p.D.ads.get("ad1")!.state, "ended");
+  act("adp:back"); act("adp:open:ad2"); assert.match(p.html(L), /adp_r_untrue\. Wrong price/); act("adp:edit"); p.input("adp:words", "Beds, half price"); act("adp:send"); assert.equal(p.D.ads.get("ad2")!.state, "checking");
+});
+
+test("every platform: what fits, what is missing, one budget, stopped everywhere", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; let h = p.html(L);
+  assert.match(h, /adp_o_count\(3,15\)/);                                                    // three accounts on the Pro plan's fifteen
+  act("adp:o_open:out0"); h = p.html(L); assert.match(h, /adp_o_truth\(56,104\)/);              // 58 orders, 2 returned; the platforms say 47 + 33 + 24
+  assert.match(h, /\$185\.50 \/ \$300\.00/);                                                  // 84.50 + 51.20 + 49.80
+  act("adp:o_stop"); assert.ok(Object.values(o.camps[0]!.reach.p).every((x) => x.state === "stopped")); act("adp:o_back");
+  p.input("adp:o_join", "x"); assert.deepEqual(o.accounts, ["meta", "google", "tiktok", "x"]);
+  act("adp:o_new"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoText", "adoName"]);
+  p.input("adp:o_name", "Bread"); p.input("adp:o_text", "Fresh bread every morning");
+  assert.deepEqual(o.fit("google").ready.includes("google_search"), true); assert.deepEqual(o.fit("tiktok").ready, []);
+ 
+  p.desk.act("stu_kind", "photo"); p.desk.m.files = [{ type: "jpeg", w: 1600, h: 1600, bytes: 9, alt: "Bread", crop: {}, src: "data:," }];
+  assert.ok(o.fit("meta").ready.includes("meta_feed")); assert.deepEqual(o.fit("tiktok").more, ["adp_video", "adp_cards", "adp_products"]);
+  p.input("adp:o_total", "0.99"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoTotal"]);
+  p.input("adp:o_total", "100"); act("adp:o_send"); const c = o.camps[0]!;
+  assert.deepEqual(Object.fromEntries(Object.entries(c.reach.p).map(([k, x]) => [k, x.has])), { lynkomni: 2500, meta: 2500, google: 2500, x: 2500 });   // LynkOmni's own places are in the same budget
+  assert.equal(o.camps.length, 3);
+});
+test("a campaign: its goal, hours, area and days are said back, and what is wrong is named with its box", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_new"); p.input("adp:o_name", "Bread"); p.input("adp:o_text", "Fresh bread every morning");
+  p.input("adp:o_goal", "place"); p.input("adp:o_near", "Huye"); p.input("adp:o_km", "81"); act("adp:o_timed:1"); for (const d of [0, 1, 2, 3, 4]) act(`adp:o_day:${d}`);
+  p.input("adp:o_last", "2020-01-01"); p.input("adp:o_loss", "x"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoLast", "adoFrom", "adoNear", "adoLoss"]);
+  p.input("adp:o_km", "12"); act("adp:o_day:5"); p.input("adp:o_from", "22:00"); p.input("adp:o_to", "02:00"); p.input("adp:o_last", o.first); p.input("adp:o_loss", "15"); act("adp:o_send"); assert.deepEqual(o.wrong, []);
+  const c = o.camps[0]!; assert.deepEqual([c.c!.goal, c.c!.groups[0]!.hours, c.c!.groups[0]!.who.near, c.loss], ["place", [[[5], 1320, 120]], { place: "Huye", km: 12 }, 1500]);
+  assert.match(p.html(L), /Huye, 12/); assert.match(p.html(L), /22:00 – 02:00/);
+});
+test("the quick advert begins where a result costs least, and a resting advert says why and goes on when its owner says so", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_quick"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoText"]);
+  p.input("adp:o_text", "Fresh bread every morning"); p.input("adp:o_long", "0"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.text), ["adp_e_number"]);
+  p.input("adp:o_long", "3"); p.input("adp:o_total", "5"); act("adp:o_send"); const c = o.camps[0]!; assert.deepEqual(Object.entries(c.reach.p).map(([k, x]) => [k, x.has]), [["google", 500]]); assert.deepEqual(c.areas!.later, ["lynkomni"]); assert.equal(c.c!.end - c.c!.start, 2);
+  act("adp:o_back"); act("adp:o_open:out1"); assert.match(p.html(L), /adp_w_sold_out/); const r = o.camps.find((x) => x.id === "out1")!; assert.equal(r.reach.p["meta"]!.has, 1240);
+  act("adp:o_anyway:sold_out"); assert.deepEqual([r.why, r.reach.p["meta"]!.has], [[], 5000]); assert.doesNotMatch(p.html(L), /adp_w_sold_out/);
+});
+test("the studio: a photo is cut for each place, and only what is wrong is said", () => {
+  const { p, act } = make(); act("adp:new"); p.input("adp:stream", "screens"); act("adp:stu_kind:photo"); assert.deepEqual(p.studio.problems(), [["files", "file"]]);
+  p.studio.m.files = [{ type: "jpeg", w: 1920, h: 1080, bytes: 9, alt: "", crop: {}, src: "data:," }]; assert.deepEqual(p.studio.problems(), [["file0", "description"]]);
+  p.input("adp:stu_alt", "Bread"); assert.deepEqual(p.studio.problems(), []);
+  p.input("adp:stu_zoom", "200"); assert.match(p.html(L), /viewBox="480 270 960 540"/); assert.match(p.html(L), /adp_e_small\(adp_sh_wide\)/);   // 960 x 540 is under 1280 x 720
+  p.input("adp:stream", "receipts"); assert.equal(p.studio.media(), null); assert.doesNotMatch(p.html(L), /ad-studio/);                          // receipts show words only
+});
+test("products from the shop: 3 or 4 in stock, their own prices, a sold-out one leaves, and shopping places open", () => {
+  const goods = [{ id: "a", name: "Rice", price: "$1", left: 24 }, { id: "b", name: "Bread", price: "$2", left: 3 }, { id: "c", name: "Milk", price: "$3", left: null }, { id: "d", name: "Tea", price: "$4", left: 5 }, { id: "e", name: "Soap", price: "$5", left: 0 }];
+  const s = new AdStudio("places", () => goods), look = { ...L } as any; s.act("stu_kind", "collection"); s.m.files = [{ type: "jpeg", w: 1600, h: 1600, bytes: 9, alt: "Shop", crop: {}, src: "data:," }];
+  for (const x of ["a", "b"]) s.act("stu_good", x); assert.deepEqual(s.problems(), [["products", "products"]]); s.act("stu_good", "c"); assert.deepEqual(s.problems(), []); s.act("stu_good", "d"); s.act("stu_good", "e"); assert.deepEqual(s.media()!.products, ["a", "b", "c", "d"]);
+  assert.match(s.html(look), /id="adpG_e"[^>]* disabled/); assert.match(adMediaHtml(look, s.media(), "square", goods), /Rice.*\$1.*Tea/s);
+  goods[1]!.left = 0; assert.doesNotMatch(adMediaHtml(look, s.media(), "square", goods), /Bread/); goods[0]!.left = 0; assert.doesNotMatch(adMediaHtml(look, s.media(), "square", goods), /ad-goods/);   // two left: the photo alone
+  assert.doesNotMatch(new AdStudio("places").html(look), /stu_kind:collection/);
+});
+test("several groups share one budget by their parts, and the group with something wrong comes to the screen", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_new"); p.input("adp:o_name", "Bread"); p.input("adp:o_text", "Fresh bread every morning"); p.input("adp:o_total", "20");
+  press(o, act, "google"); act("adp:o_group:new"); press(o, act, "lynkomni", "google"); p.input("adp:o_near", "Huye"); p.input("adp:o_km", "99"); act("adp:o_group:0"); assert.equal(o.near, ""); p.input("adp:o_share", "3");
+  act("adp:o_send"); assert.equal(o.at, 1); assert.deepEqual(o.wrong.map((x) => x.field), ["adoNear"]); p.input("adp:o_km", "9"); act("adp:o_send"); assert.deepEqual(o.wrong, []);
+  const c = o.camps[0]!; assert.deepEqual(Object.fromEntries(Object.entries(c.reach.p).map(([k, x]) => [k, x.has])), { lynkomni: 1500, "google.2": 500 });    // 3 parts and 1 part of $20
+  assert.match(p.html(L), /adp_group\(2\)/); assert.match(p.html(L), /Huye, 9/);
+  act("adp:o_copy"); assert.deepEqual([o.groups.length, o.name, o.total, o.share], [2, "Bread", "20.00", "3"]); act("adp:o_send"); assert.equal(o.camps.length, 4); assert.deepEqual(Object.keys(o.camps[0]!.by), ["lynkomni", "google.2"]);
+});
+test("many campaigns: found by name, shown by state, paused, shown again and stopped together", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; assert.match(p.html(L), /adp_f_all \(2\)/); act("adp:o_show:rest"); assert.deepEqual(o.shown().map((c) => c.id), ["out1"]); act("adp:o_show:all");
+  p.input("adp:o_find", "bre"); assert.deepEqual(o.shown().map((c) => c.id), ["out0"]); act("adp:o_tick:out0"); act("adp:o_tick:out1"); act("adp:o_many:pause"); assert.deepEqual(o.camps.map((c) => c.why), [["paused"], ["sold_out"]]);   // only what is on the screen
+  assert.equal(o.camps[0]!.reach.p["meta"]!.has, 8450); p.input("adp:o_find", ""); act("adp:o_tick:out0"); act("adp:o_tick:out1"); act("adp:o_many:go"); assert.deepEqual(o.camps.map((c) => c.why), [[], ["sold_out"]]); assert.equal(o.camps[0]!.reach.p["meta"]!.has, 13_000);
+  act("adp:o_tick:out0"); act("adp:o_tick:out1"); act("adp:o_many:stop"); assert.ok(o.camps.every((c) => c.reach.stopping)); act("adp:o_show:on"); assert.match(p.html(L), /adp_no_match/);
+});
+test("money paid ahead: what is left, more of it, and back when nothing runs", () => {
+  const { p, act } = make(); const left = 5_000 - Math.floor(Object.values(p.counts["ad1"]!.days).reduce((n, d) => n + d[0], 0) * 12); assert.match(p.html(L), new RegExp(`adp_m_left\\(\\$${(left / 100).toFixed(2)}\\)`)); assert.doesNotMatch(p.html(L), /money_back/);
+  p.input("adp:pay", "4.99"); act("adp:money_add"); assert.equal(p.msg?.text, "adp_e_least($5.00)"); p.input("adp:pay", "5"); act("adp:money_add"); assert.equal(p.purse.added, 5_500); act("adp:open:ad1"); act("adp:end"); act("adp:back");
+  assert.match(p.html(L), /money_back/); act("adp:money_back"); assert.match(p.html(L), /adp_m_left\(\$0\.00\)/); assert.equal(Object.values(p.purse.backs)[0]![0], left + 500);
+});
+test("a draft stays on the device with its groups, goes on without its photo, and is gone once sent", () => {
+  const { p, act, net } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_new"); p.input("adp:o_name", "Bread"); p.input("adp:o_text", "Fresh bread, card 4111 1111 1111 1111"); act("adp:o_group:new"); p.input("adp:o_near", "Huye"); p.input("adp:o_km", "9");
+  p.desk.act("stu_kind", "photo"); p.desk.m.files = [{ type: "jpeg", w: 1600, h: 1600, bytes: 9, alt: "Bread", crop: {}, src: "data:," }]; net.on = false; act("adp:o_send"); assert.equal(p.outside!.msg!.how, "adp_o_kept"); act("adp:o_keep"); net.on = true;
+  assert.equal(o.drafts().length, 1); assert.doesNotMatch(JSON.stringify(o.drafts()), /4111|data:/); assert.match(p.html(L), /adp_d_go/);
+  act("adp:o_new"); assert.equal(o.name, ""); act("adp:o_back"); act(`adp:o_go:${o.drafts()[0]!.id}`); assert.deepEqual([o.name, o.groups.length, o.groups[1]!.near, o.msg!.text], ["Bread", 2, "Huye", "adp_d_photo"]);
+  p.input("adp:o_total", "20");                                                         // its headline is too long for Google, so all of it is for LynkOmni, where $27.56 are paid ahead
+  act("adp:o_send"); assert.deepEqual(o.wrong, []); assert.equal(o.msg!.text, "adp_o_sent"); assert.equal(o.drafts().length, 0);
+});
+test("one result page: platforms, campaigns and days add up to the same, and the files carry the same figures", () => {
+  const { p, act } = make(); act("adp:tab:out"); act("adp:o_page:results"); act("adp:o_span:14"); const h = p.html(L), d = (p.outside as any).doc; assert.match(h, /\$197\.90/);          // 84.50 + 51.20 + 49.80 + 12.40, all of it in 14 days
+  const sum = (n: number, col: number): number => d.sections[n].table.rows.reduce((s: number, r: any) => s + (typeof r[col] === "string" ? Number(r[col].replace(/\D/g, "")) : r[col].minor), 0);
+  assert.deepEqual([sum(0, 1), sum(3, 1), sum(4, 1)], [19_790, 19_790, 19_790]); assert.deepEqual([sum(0, 2), sum(3, 2), sum(4, 2)], [115, 115, 115]); assert.equal(d.sections[4].table.rows.length, 14); assert.match(toCsv(d), /adp_r_by_day/);
+});
+test("a test of two adverts: named only when it is over and hardly luck, and a person chooses", () => {
+  const { p, act, log } = make(true); act("adp:tab:out"); const o = p.outside!; assert.match(p.html(L), /adp_t_win\(Bread B\)/);          // 21 against 48 for about the same money: 34.5 expected, 13 x 13 = 169 over 3.8415 x 17.2 = 66
+  act("adp:o_use:s.1"); assert.ok(o.camps.find((c) => c.id === "test0")!.reach.stopping); assert.ok(!o.camps.find((c) => c.id === "test1")!.reach.stopping); assert.doesNotMatch(p.html(L), /o_use/); assert.ok(log.includes("adtest.chosen"));
+  act("adp:o_open:test0"); assert.match(p.html(L), /adp_h_check\(30/);                                                                 // $30.10 at 200 results for $200: 30.1
+});
+test("starting a test: the same advert twice, too few days or no room is refused, and both get half", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!, was = o.camps.length; act("adp:o_new"); p.input("adp:o_name", "Rolls"); p.input("adp:o_text", "Warm rolls"); p.input("adp:o_total", "50.01"); assert.match(p.html(L), /adp_h_guess/);
+  act("adp:o_test"); p.input("adp:o_other", "Warm rolls "); act("adp:o_send"); assert.deepEqual(o.wrong.map((w) => w.text), ["adp_e_tsame", "adp_e_tdays(7,7)"]);          // the advert runs 7 days, and 14 were asked
+  p.input("adp:o_other", "Rolls, still warm"); p.input("adp:o_tdays", "7"); act("adp:o_send"); assert.deepEqual(o.wrong, []); assert.equal(o.camps.length, was + 2);
+  assert.deepEqual(o.camps.slice(0, 2).map((c) => [c.name, c.text, c.reach.total]), [["Rolls A", "Warm rolls", 2_501], ["Rolls B", "Rolls, still warm", 2_500]]); assert.match(p.html(L), /adp_t_wait/); act(`adp:o_use:${o.tests[0]!.id}.0`); assert.ok(!o.camps[1]!.reach.stopping);
+  (o as any).h.plan = "free"; act("adp:o_new"); p.input("adp:o_name", "More"); p.input("adp:o_text", "More"); act("adp:o_send"); assert.equal(o.msg!.text, "adp_e_room"); assert.equal(o.camps.length, was + 2);
+});
+test("one inbox: what needs a person first, hidden only after the platform's yes, no card number in an answer", () => {
+  const { p, act, net } = make(); act("adp:tab:out"); const o = p.outside!, b = o.inbox; assert.match(p.html(L), /adp_i_title \(3\)/); act("adp:o_page:inbox"); let h = p.html(L); assert.ok(h.indexOf("Zed") < h.indexOf("Ana") && h.indexOf("Ana") < h.indexOf("Ben") && h.indexOf("Ben") < h.indexOf("Mia")); assert.match(h, /adp_i_link/);
+  const wait: (() => void)[] = []; (o as any).h.later = (fn: () => void) => wait.push(fn); act("adp:o_i_show:k2"); assert.ok(b.items[1]!.hidden); assert.match(p.html(L), /adp_o_wait\(TikTok\)/); wait.pop()!(); assert.ok(!b.items[1]!.hidden);
+  act("adp:o_i_open:k1"); p.input("adp:o_i_text", "Pay 4111 1111 1111 1111"); act("adp:o_i_send:k1"); assert.equal(o.wrong[0]!.text, "adp_e_card"); p.input("adp:o_i_text", "Sorry, we look now."); net.on = false; act("adp:o_i_send:k1"); assert.equal(b.text, "Sorry, we look now."); net.on = true;
+  act("adp:o_i_send:k1"); assert.ok(!b.items[0]!.answered); wait.pop()!(); assert.ok(b.items[0]!.answered); act("adp:o_i_done:k3"); assert.equal(b.need(), 1); act("adp:o_i_on"); act("adp:o_i_keepset"); assert.equal(o.wrong[0]!.field, "adiFirst"); p.input("adp:o_i_first", "Thank you!"); act("adp:o_i_keepset"); assert.equal(o.msg!.text, "adp_ok_kept");
+});
+test("a list of people who said yes: numbers only, only on its own platform, and only when it is big enough", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; assert.match(p.html(L), /adp_l_few\(100\)/); act("adp:o_new"); assert.doesNotMatch(p.html(L), /value="l2"/); p.input("adp:o_name", "Again"); p.input("adp:o_text", "Again"); p.desk.act("stu_kind", "photo"); p.desk.m.files = [{ type: "jpeg", w: 1600, h: 1600, bytes: 9, alt: "Bread", crop: {}, src: "data:," }];
+  p.input("adp:o_list", "l1"); assert.match(p.html(L), /adp_l_only/); act("adp:o_pick:google"); act("adp:o_send"); assert.deepEqual(o.wrong, []); assert.deepEqual([Object.keys(o.camps[0]!.by), o.camps[0]!.c!.groups[0]!.who.lists], [["meta"], ["l1"]]);
+});
+test("rules and team: a second person above the line, who changed what, and undo", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!, c = o.control; assert.match(p.html(L), /adp_c_waits/); act(`adp:o_c_yes:${c.asks[0]!.n}`); assert.equal(o.camps[0]!.reach.total, 35_000); assert.equal(c.past[0]!.who, "kim");
+  act("adp:o_open:out0"); act(`adp:o_c_undo:${c.past[0]!.n}`); assert.equal(o.camps[0]!.reach.total, 30_000); p.input("adp:o_c_budget", "100"); act("adp:o_c_set:out0"); assert.equal(o.wrong[0]!.text, "adp_c_spent"); p.input("adp:o_c_budget", "800.01"); act("adp:o_c_set:out0"); assert.equal(o.msg!.text, "adp_c_asked"); assert.equal(o.camps[0]!.reach.total, 30_000);
+  act("adp:o_back"); assert.doesNotMatch(p.html(L), /o_c_yes/); act("adp:o_page:control"); p.input("adp:o_c_second", ""); act("adp:o_c_line"); assert.equal(c.line, 50_000); p.input("adp:o_c_second", "20"); act("adp:o_c_line"); assert.equal(c.line, 2_000);
+  act("adp:o_c_add"); assert.equal(o.wrong[0]!.field, "adcOver"); p.input("adp:o_c_over", "3"); act("adp:o_c_add"); assert.equal(c.rules.length, 2); act(`adp:o_c_drop:${c.rules[1]!.n}`); assert.equal(c.rules.length, 1); p.input("adp:o_c_role_max", "reader"); p.input("adp:o_c_role_kim", "reader"); p.input("adp:o_c_second", ""); act("adp:o_c_line"); assert.equal(c.line, null);
+});
+test("rows from a spreadsheet are checked and kept as drafts, and a client's adverts stay its own", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!, day = new Date((Math.floor(AT / 1440) + 1) * 86_400_000).toISOString().slice(0, 10); act("adp:o_page:bring"); act("adp:o_check"); assert.equal(o.wrong[0]!.field, "adoBring");
+  p.input("adp:o_bring", `Rolls;Warm rolls;TikTok;50;${day};${day}\nMilk;Cold milk;Mars;50;${day};1.2.2027`); act("adp:o_check"); assert.match(p.html(L), /adp_m_ready\(1\)/); assert.match(p.html(L), /adp_e_known/); assert.match(p.html(L), /adp_e_date/); const n = o.drafts().length; act("adp:o_takein"); assert.equal(o.drafts().length, n + 1); assert.deepEqual(o.drafts()[0]!.groups[0]!.chosen, ["tiktok"]);
+  assert.match(p.html(L), /adp_a_wait/); p.input("adp:o_client", "mira"); assert.equal(p.out, o.clients!.list[1]!.role ? null : o); p.input("adp:o_client", "luna"); assert.equal(p.out!.id, "luna"); assert.match(p.html(L), /\$31\.20/); assert.equal(p.out!.drafts().length, 0); assert.doesNotMatch(p.html(L), /adp_c_waits/);
+  act("adp:o_open:luna0"); act("adp:o_pause"); assert.deepEqual(p.out!.camps[0]!.why, ["paused"]); act("adp:o_back"); p.input("adp:o_client", ""); assert.equal(p.out, o); assert.deepEqual(o.camps[0]!.why, []); act(`adp:o_throw:${o.drafts()[0]!.id}`); assert.equal(o.drafts().length, n);
+});
+test("one reason why it does not show, and a result dearer than the business wants", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!, c = o.camps[0]!; c.c = { ...c.c!, groups: [{ ...c.c!.groups[0]!, hours: [] }], end: c.c!.start }; act("adp:o_open:out0"); assert.match(p.html(L), /adp_s_ended/); c.c.end += 99; c.c.start += 90; assert.match(p.html(L), /adp_n_later/); c.c.start -= 90; assert.match(p.html(L), /adp_s_approved/);
+  assert.doesNotMatch(p.html(L), /adp_g_over/); c.most = 178; assert.match(p.html(L), /adp_g_over\(\$1\.78\)/); c.most = 179; assert.doesNotMatch(p.html(L), /adp_g_over/);              // $185.50 for 104 results is a little over $1.78
+});
+test("what is left after every cost, why the period differs, and the way to an order", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_page:results"); const h = p.html(L), n = o.money.filter((x) => x.state === "confirmed").length, b = o.money.length - n;
+  // each kept order: $25.00 less $14.25; a returned one still costs $2.75; two orders have no price of goods yet; the adverts cost $185.50
+  const left = n * 2_500 - (n * 1_425 - o.money.filter((x) => x.state === "confirmed" && x.goods === null).length * 1_150) - b * 275 - 18_550; assert.ok(h.includes(money(left)), money(left)); assert.match(h, /adp_p_unknown\(2\)/); assert.match(h, /adp_y_mu/); assert.match(h, /adp_w_none\(TikTok\)/); assert.match(h, /1\.98%/);          // 1,012 of 51,000
+});
+test("money day by day, busy days, a ceiling for the month, more headlines, and the calendar", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!, d = Math.floor(AT / 1440), iso = (n: number): string => new Date((d + n) * 86_400_000).toISOString().slice(0, 10);
+  act("adp:o_new"); press(o, act, "google", "tiktok", "lynkomni"); p.input("adp:o_name", "Again"); p.input("adp:o_text", "Again"); p.desk.act("stu_kind", "photo"); p.desk.m.files = [{ type: "jpeg", w: 1600, h: 1600, bytes: 9, alt: "Bread", crop: {}, src: "data:," }];
+  p.input("adp:o_total", "100"); p.input("adp:o_last", iso(9)); p.input("adp:o_heads", "One\n\nTwo\nOne\nThree\nFour\nFive"); act("adp:o_pace"); assert.match(p.html(L), /adp_pl_pace_h/); act("adp:o_busy"); const at = (): string[] => o.wrong.map((x) => x.field); assert.deepEqual(at(), ["adoB1"]);
+  p.input("adp:o_b1", iso(5)); p.input("adp:o_b2", iso(4)); act("adp:o_busy"); assert.deepEqual(at(), ["adoB2"]); p.input("adp:o_b2", iso(10)); act("adp:o_busy"); assert.equal(o.wrong[0]!.text, "adp_e_outside"); p.input("adp:o_b2", iso(6)); act("adp:o_busy"); assert.deepEqual(o.busy, [[d + 5, d + 6, 3]]);
+  act("adp:o_send"); assert.deepEqual(at(), []); const c = o.camps[0]!; assert.deepEqual([c.reach.total, c.whole, c.reach.p["meta"]!.has], [715, 10_000, 715]); assert.deepEqual(c.more!["headline"], ["One", "Two", "Three", "Four"]);          // the first of 14 parts, a cent up
+  assert.match(p.html(L), /\$0\.00 \/ \$100\.00/); assert.match(p.html(L), /adp_pl_now\(\$7\.15\)/); p.input("adp:o_c_budget", "200"); act(`adp:o_c_set:${c.id}`); assert.deepEqual([c.reach.total, c.whole], [1_429, 20_000]);          // 20,000 / 14 = 1,428.57
+  act("adp:o_back"); act("adp:o_page:calendar"); const h = p.html(L); assert.match(h, /Again/); assert.match(h, new RegExp(`d${d + 28 - 1}<`)); assert.match(h, /adp_pl_clash\(Again,Bread,Facebook/); assert.doesNotMatch(h, /adp_pl_earlier/); act("adp:o_cal:on"); assert.match(p.html(L), /adp_pl_earlier/); assert.match(p.html(L), /adp_none/);
+  act("adp:o_page:list"); act("adp:o_page:control"); p.input("adp:o_c_mmonth", "0.50"); act("adp:o_c_caps"); assert.deepEqual(at(), ["adcMmonth"]); p.input("adp:o_c_mmonth", "220"); act("adp:o_c_caps"); assert.equal(o.msg!.text, "adp_ok_kept");
+  const used = Object.values((o as unknown as { holds: () => Record<string, { now: number; base: { month: number } }> }).holds()).reduce((s, x) => s + x.now - Math.min(x.base.month, x.now), 0); assert.ok(used <= 22_000, String(used)); act("adp:o_page:list"); act("adp:o_new"); press(o, act, "lynkomni"); p.input("adp:o_name", "More"); p.input("adp:o_text", "More"); p.desk.act("stu_kind", "photo"); p.desk.m.files = [{ type: "jpeg", w: 1600, h: 1600, bytes: 9, alt: "Bread", crop: {}, src: "data:," }];
+  act("adp:o_send"); assert.match(o.msg!.text, /adp_e_ceiling/); assert.ok(o.drafts().some((x) => x.name === "More"));
+});
+test("a shape or a kind that is not one of ours never reaches the page", () => {
+  const s = new AdStudio("places"); s.act("stu_kind", '"><i>'); assert.equal(s.kind, "words"); s.act("stu_kind", "photo"); s.act("stu_shape", '"><i>'); assert.equal(s.shape, "square");
+});
+test("a kept draft whose number is not a number is never drawn", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; keepValue("lynk.draft.adverts", JSON.stringify([{ id: '1"><i>', name: "Odd", text: "", total: "1", groups: [] }, null])); assert.equal(o.drafts().length, 0); assert.doesNotMatch(p.html(L), /Odd|<i>/); keepValue("lynk.draft.adverts", null);
+});
+test("country by country: the next waits after one that went wrong, and the fixed words hold for every advert", () => {
+  const { p, act } = make(); act("adp:tab:out"); act("adp:o_page:list"); const o = p.outside!, d = Math.floor(AT / 1440), iso = (n: number): string => new Date((d + n) * 86_400_000).toISOString().slice(0, 10), at = (): string[] => o.wrong.map((x) => x.field);
+  assert.match(p.html(L), /adp_wd_dear/); const before = o.camps.length; act("adp:o_wd_go:l0"); assert.equal(o.camps.length, before + 1); assert.deepEqual([o.camps[0]!.whole, o.camps[0]!.c!.groups[0]!.who.countries], [10_000, ["KE"]]); act("adp:o_wd_off:l0"); assert.doesNotMatch(p.html(L), /o_wd_go/);
+  act("adp:o_page:control"); p.input("adp:o_c_must", "Bakery Ltd"); p.input("adp:o_c_never", "best\ncheap"); act("adp:o_c_lock"); act("adp:o_page:list"); act("adp:o_new"); press(o, act, "google", "tiktok", "lynkomni");
+  p.input("adp:o_name", "Launch"); p.input("adp:o_text", "The best bread"); p.desk.act("stu_kind", "photo"); p.desk.m.files = [{ type: "jpeg", w: 1600, h: 1600, bytes: 9, alt: "Bread", crop: {}, src: "data:," }]; p.input("adp:o_last", iso(9)); p.input("adp:o_total", "90"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.text), ["adp_e_must(Bakery Ltd)", "adp_e_never(best)"]);
+  p.input("adp:o_text", "Bread by bakery ltd"); act("adp:o_waves"); p.input("adp:o_wa", "10"); act("adp:o_wave"); assert.deepEqual(at(), ["adoWa"]); p.input("adp:o_wc", "KE"); p.input("adp:o_wa", "3"); act("adp:o_wave"); assert.deepEqual(o.waves, [{ where: "KE", after: 3 }]);
+  act("adp:o_send"); assert.deepEqual(at(), []); const l = o.launches[0]!; assert.deepEqual([l.cents, l.camps.length, o.camps[0]!.name, o.camps[0]!.whole], [[4_500, 4_500], 1, "Launch 1", 4_500]); assert.match(p.html(L), new RegExp(`adp_n_later\\(d${d + 3}\\)`));
+  o.camps[0]!.results = { meta: 9 }; l.start -= 3; act("adp:o_page:list"); assert.equal(l.camps.length, 2); assert.deepEqual([o.camps[0]!.name, o.camps[0]!.reach.p["meta"]!.has, o.camps[0]!.c!.groups[0]!.who.countries], ["Launch 2", 4_500, ["KE"]]);
+});
+test("sharing the costs, each after its own yes, and an honest word on whether adverts helped", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!, at = (): string[] => o.wrong.map((x) => x.field); act("adp:o_page:share"); let h = p.html(L);
+  // $185.50 spent: corner.bread has not said yes, so it is 60 to 20 of 80: 46.375 for the other, $18.00 sent already
+  assert.match(h, /adp_sc_owes\(\$28\.3[78]\)/); assert.match(h, /adp_c_waits/); act("adp:o_s_bill"); assert.doesNotMatch(p.html(L), /o_s_bill/); act("adp:o_s_ask"); assert.deepEqual(at(), ["adtWho"]);
+  p.input("adp:o_s_who", "@Third.Shop"); p.input("adp:o_s_part", "60"); act("adp:o_s_ask"); assert.deepEqual(at(), ["adtPart"]); p.input("adp:o_s_part", "10"); p.input("adp:o_s_most", "5"); act("adp:o_s_ask"); assert.deepEqual(at(), []); h = p.html(L); assert.match(h, /@third\.shop/); assert.equal(o.together.deal!.parts["me"], 50); assert.ok(o.together.deal!.said.includes("third.shop"));
+  act("adp:o_page:lift"); h = p.html(L); assert.match(h, /adp_lf_helped\(/); assert.match(h, /adp_lf_each/); p.input("adp:o_s_places", "A\nB"); act("adp:o_s_lift"); assert.deepEqual(at(), ["adtPlaces"]); p.input("adp:o_s_places", Array.from({ length: 17 }, (_, n) => `Town ${n}`).join("\n")); act("adp:o_s_lift");
+  assert.deepEqual([o.together.tests[0]!.on.length, new Set([...o.together.tests[0]!.on, ...o.together.tests[0]!.off]).size], [8, 16]); assert.match(p.html(L), /adp_lf_wait/);
+});
+
+test("the one button: three choices with their estimates, one tap for a group, words, sets, and a running advert that changes its areas", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!, many = o.camps.length; act("adp:o_quick"); p.input("adp:o_text", "Fresh bread every morning"); p.input("adp:o_total", "30");
+  // by hand: 17 places of LynkOmni take words, and words alone open Google itself and Maps: 19 in all, 2 outside
+  const h = p.html(L), sides = [...h.matchAll(/ad-side"[^>]*aria-pressed="(\w+)"[^>]*o_b_side:(\w+)".*?adp_b_places\((\d+)\)/g)].map((m) => m.slice(1)); const n = o.button.rows().filter((r) => r.on), own = n.filter((r) => r.side === "in").length, out = n.length - own; assert.deepEqual(sides, [["true", "all", String(n.length)], ["false", "in", String(own)], ["false", "out", String(out)]]); assert.equal(out, 2);
+  assert.match(h, /adp_b_est_seen/); assert.match(h, /adp_b_silent\(Google/); assert.doesNotMatch(h, /WhatsApp|payment|betting/i);
+  assert.match(h, new RegExp(`adp_b_go_all \\(adp_b_places\\(${n.length}\\)\\)`)); act("adp:o_b_side:in"); assert.match(p.html(L), /adp_b_go_in/); act("adp:o_b_side:all"); assert.equal([...p.html(L).matchAll(/adp:o_send/g)].length, 1);      // one button, never three
+  act("adp:o_b_tick:group:receipts"); assert.deepEqual(o.button.off, ["group:receipts"]); assert.equal(o.button.rows().filter((r) => r.on).length, n.length - 2); act("adp:o_b_tick:group:receipts"); assert.deepEqual(o.button.off, []);
+  p.input("adp:o_b_words", "adp_b_out adp_a_receipt"); act("adp:o_b_say"); assert.equal(o.button.side, "out"); assert.equal(o.button.saying, "check"); p.input("adp:o_b_words", "good morning"); act("adp:o_b_say"); assert.equal(o.button.saying, "none"); assert.equal(o.camps.length, many);      // words fill ticks and never send
+  o.button.off = ["google:maps"]; p.input("adp:o_b_name", "Usual"); act("adp:o_b_keep"); act("adp:o_b_side:all"); p.input("adp:o_b_set", "Usual"); assert.deepEqual([o.button.side, o.button.off], ["out", ["google:maps"]]);
+  act("adp:o_b_side:in"); p.input("adp:o_total", "80"); act("adp:o_send"); assert.match(o.msg!.text, /adp_b_pay/); assert.equal(o.camps.length, many);                       // more than is paid ahead: nothing is sent
+  p.input("adp:o_total", "20"); act("adp:o_b_side:all"); act("adp:o_send"); const c = o.camps[0]!; assert.deepEqual(Object.values(c.reach.p).reduce((s, x) => s + x.has, 0), 2_000); assert.deepEqual(Object.keys(c.reach.p).sort(), ["google", "lynkomni"]);
+  act("adp:o_b_tick:google:google"); assert.deepEqual(c.areas!.off, ["google:google", "google:maps"]); assert.deepEqual([c.reach.p["google"]!.has, c.reach.p["lynkomni"]!.has], [0, 2_000]); assert.match(p.html(L), /adp_c_undo/);
+  act("adp:o_b_undo"); assert.deepEqual([c.reach.p["google"]!.has, c.reach.p["lynkomni"]!.has], [1_000, 1_000]); assert.deepEqual(c.areas!.off, ["google:maps"]);
+  for (const g of ["apps", "tills", "receipts", "screens"]) act(`adp:o_b_tick:group:${g}`); act("adp:o_b_tick:google:google"); assert.equal(o.msg!.text, "adp_b_last"); assert.ok(!c.areas!.off.includes("google:google"));
+});

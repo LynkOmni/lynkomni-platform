@@ -542,6 +542,13 @@ SUPPORT_LEVELS = ("help", "priority", "higher", "dedicated")
 for _tiers in FEATURES.values():
     for _i, _d in enumerate(_tiers):
         _d.setdefault("support", SUPPORT_LEVELS[min(_i, len(SUPPORT_LEVELS) - 1)])
+# The ad price list (owner, 2026-11-26, blueprint 93.6), LOCKED (tests/test_price_lock.py): the lowest price of each stream in US cents,
+# times the country's regional price index; cpm = 1,000 adverts really seen, cpc = a real click, month = a sponsored category in one
+# country, share = hundredths of a percent of a confirmed order, booking or funded offer (the same in every country). An assumption
+# in the revenue model until advertisers sign.
+AD_PRICES = {"places": {"cpm": 100}, "receipts": {"cpm": 80}, "till": {"cpm": 100}, "dashboard": {"cpm": 200}, "screens": {"cpm": 150},
+             "listings": {"cpc": 10}, "suppliers": {"cpc": 25, "share": 300}, "offers": {"share": 1000}, "sponsor": {"month": 20_000},
+             "bookings": {"share": 500}, "day_min": 100, "managed_bps": 1500}
 ADS_PRODUCT = {"pos": "lynkpos", "dash": "lynkstat", "stock": "lynkstock"}
 
 # BOOKING UPDATE (owner locked 2026-11-18, master blueprint section 64): the business side of LynkBooking. One price per

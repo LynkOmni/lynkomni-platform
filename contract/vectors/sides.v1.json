@@ -1143,6 +1143,14 @@
    "side": "external"
   },
   {
+   "address": "/business/adverts",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/adverts",
+   "side": "external"
+  },
+  {
    "address": "/business/settings/forward-by-email",
    "side": "internal"
   },
@@ -2553,6 +2561,14 @@
    "kind": "mirrored"
   },
   {
+   "path": "/business/adverts",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/adverts",
+   "kind": "mirrored"
+  },
+  {
    "path": "/business/settings/forward-by-email",
    "kind": "mirrored"
   },
@@ -3133,6 +3149,10 @@
   {
    "workspace": "/business/message-results",
    "storefront": "/external/business/message-results"
+  },
+  {
+   "workspace": "/business/adverts",
+   "storefront": "/external/business/adverts"
   },
   {
    "workspace": "/business/settings/forward-by-email",

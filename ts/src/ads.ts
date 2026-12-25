@@ -19,7 +19,8 @@ export function mayShow(place: string, c: AdContext = {}): boolean {
 /** An impression counts only when at least half the ad was on screen for at least a second. */
 export const counts = (pct: number | null, ms: number | null): boolean => (pct ?? 0) >= ADS.min_visible_pct && (ms ?? 0) >= ADS.min_visible_ms;
 
-export interface Ad { id: string; text: string; sample: boolean }
+/** art: the advert's photo, cover or cards as ts/src/admediaview.ts adMediaHtml drew it, only after a person approved it; a line (a receipt) never has one. */
+export interface Ad { id: string; text: string; sample: boolean; art?: string }
 export interface AdLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string }
 
 /** The labelled ad slot, or "" (no gap) when there is none. The buttons carry data-act="ad:why:<id>" and "ad:report:<id>". */
@@ -27,7 +28,7 @@ export function slotHtml(place: string, ad: Ad | null, L: AdLook, kind: "card" |
   if (!ad) return "";
   const label = `<span class="ad-label">${L.esc(L.t("ad_sponsored"))}${ad.sample ? ` · ${L.esc(L.t("ad_sample"))}` : ""}</span>`;
   if (kind === "line") return `<p class="ad-line" data-ad="${L.esc(place)}">${label} ${L.esc(ad.text)}</p>`;
-  return `<aside class="ad-slot" data-ad="${L.esc(place)}" aria-label="${L.esc(L.t("ad_sponsored"))}">${label}<p class="ad-text">${L.esc(ad.text)}</p>`
+  return `<aside class="ad-slot" data-ad="${L.esc(place)}" aria-label="${L.esc(L.t("ad_sponsored"))}">${label}${ad.art ?? ""}<p class="ad-text">${L.esc(ad.text)}</p>`
     + `<p class="ad-acts"><button type="button" class="linkbtn" data-act="ad:why:${L.esc(ad.id)}">${L.esc(L.t("ad_why"))}</button>`
     + `<button type="button" class="linkbtn" data-act="ad:report:${L.esc(ad.id)}">${L.esc(L.t("ad_report"))}</button></p></aside>`;
 }

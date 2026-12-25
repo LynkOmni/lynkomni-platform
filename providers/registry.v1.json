@@ -1425,6 +1425,42 @@
    "who_pays": "user"
   },
   {
+   "id": "ad_platforms",
+   "name": "Outside advertising platforms (Facebook and Instagram, Google and YouTube, TikTok and the others)",
+   "kind": "ad_platform",
+   "used_by": [
+    "ads_outside"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.ad_platforms:AdPlatform",
+   "sandbox": "services.ad_platforms:SandboxAdPlatform",
+   "needed_from_provider": [
+    "app review and company verification at each platform",
+    "permission to manage a business's own advert account",
+    "campaign, limit, result and refusal-reason API",
+    "sandbox and live API keys"
+   ],
+   "placeholders": [
+    {
+     "file": "services/ad_platforms.py",
+     "token": "SandboxAdPlatform"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkAds (owner, 2026-12-25): the business uses its own account and the platform charges it directly; LynkOmni pays and holds nothing. Each platform joins on its own through the Partner Hub. Never betting adverts.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
    "id": "monitoring_centre",
    "name": "24/7 monitoring centre",
    "kind": "monitoring",
@@ -4348,6 +4384,36 @@
    "placeholders": [],
    "done_when": "Each country's delivery rules are confirmed in writing and kept in its pack; where individuals may not deliver for pay only verified companies sign up.",
    "blocks_note": "individual riders and food delivery in any country"
+  },
+  {
+   "id": "video_processing",
+   "name": "Making adverts' videos smaller and taking their sound out",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Shrinking a video needs LynkOmni's own media workers in the cloud; the sandbox keeps the video as it came and the pages play it muted.",
+   "placeholders": [
+    {
+     "file": "services/ad_files.py",
+     "token": "SandboxVideoWork"
+    }
+   ],
+   "done_when": "Every advert video is kept without sound, in the sizes each place needs, small enough for a slow network, with no location or camera data.",
+   "blocks_note": "showing real advertisers' videos"
+  },
+  {
+   "id": "video_safety_scan",
+   "name": "LynkOmni's own safety scan for videos",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The scan runs on LynkOmni's own servers in production; the sandbox answers clean so the screens can be tried.",
+   "placeholders": [
+    {
+     "file": "services/ad_files.py",
+     "token": "SandboxVideoSafety"
+    }
+   ],
+   "done_when": "Every video is scanned picture by picture on LynkOmni's own servers before anyone else sees it, and anything doubtful waits for a person.",
+   "blocks_note": "showing real advertisers' videos"
   },
   {
    "id": "picture_processing",

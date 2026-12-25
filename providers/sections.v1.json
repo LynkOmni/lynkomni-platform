@@ -131,7 +131,8 @@
     "svc_chat_channels",
     "ads_network",
     "campaign_email",
-    "campaign_text"
+    "campaign_text",
+    "ad_platforms"
    ]
   },
   {
