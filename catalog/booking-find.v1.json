@@ -1,0 +1,39 @@
+{
+ "version": 1,
+ "agreed": "2026-12-25",
+ "blueprint": "64.3, 64.4, 64.9 and 64.12",
+ "rule": "What a person uses to find and keep bookings: one search over all 16 services, showing only what is really free with the full price first, a typed sentence read on the device, a trip suggested inside a budget, price alerts, what a late or cancelled part breaks, and a check of a message about a booking. It works on LynkBooking's engine alone. Nothing here books, pays, moves or sends by itself: the person confirms every step. Money never moves a result, and a paid place is marked and kept apart.",
+ "groups": ["stays", "travel", "going_out", "everyday"],
+ "services": [
+  {"id": "hotel", "group": "stays", "path": "/hotel", "way": "nights", "icon": "ui-home", "partner": "travel_stays"},
+  {"id": "accommodation", "group": "stays", "path": "/accommodation", "way": "nights", "icon": "ui-lock", "partner": "travel_stays"},
+  {"id": "flight", "group": "travel", "path": "/flight", "way": "seats", "icon": "ui-go-straight", "partner": "travel_flights", "partner_only": true},
+  {"id": "bus", "group": "travel", "path": "/ticket/bus", "way": "seats", "icon": "ui-route", "partner": "travel_rail"},
+  {"id": "train", "group": "travel", "path": "/ticket/train", "way": "seats", "icon": "ui-layers", "partner": "travel_rail"},
+  {"id": "ferry", "group": "travel", "path": "/ticket/ferry", "way": "seats", "icon": "ui-float", "partner": null},
+  {"id": "car", "group": "travel", "path": "/car-rental", "way": "thing", "icon": "ui-roundabout", "partner": "travel_cars"},
+  {"id": "local", "group": "travel", "path": "/local-transport", "way": "thing", "icon": "ui-locate", "partner": null},
+  {"id": "transfer", "group": "travel", "path": "/transfer", "way": "thing", "icon": "ui-transfer", "partner": null},
+  {"id": "event", "group": "going_out", "path": "/ticket/event", "way": "tickets", "icon": "ui-bolt", "partner": null},
+  {"id": "cinema", "group": "going_out", "path": "/ticket/cinema", "way": "seats", "icon": "ui-grid", "partner": null},
+  {"id": "tour", "group": "going_out", "path": "/tour", "way": "tickets", "icon": "ui-compass", "partner": "travel_activities"},
+  {"id": "table", "group": "going_out", "path": "/table", "way": "table", "icon": "ui-receipt", "partner": null},
+  {"id": "appointment", "group": "everyday", "path": "/appointment", "way": "time", "icon": "ui-clock", "partner": null},
+  {"id": "class", "group": "everyday", "path": "/class", "way": "class", "icon": "ui-doc", "partner": null},
+  {"id": "space", "group": "everyday", "path": "/space", "way": "thing", "icon": "ui-chart", "partner": null}
+ ],
+ "needs": ["step_free", "power", "wifi", "parking", "family", "women", "quiet", "pay_there"],
+ "find": {
+  "look_days": 14,
+  "guests_max": 20,
+  "nights_max": 30,
+  "sorts": ["best", "price", "near", "stars"],
+  "near_m": [1000, 3000, 10000, 50000],
+  "stars_from": 5,
+  "rule": "The best order is the same for everyone and is shown on the page: first what is free on the day you asked for, then nearer, then better reviews from at least five guests, then the lower full price. What a business pays LynkOmni never changes its place."
+ },
+ "alerts": {"most": 20, "rule": "A person sets their own price. They are told once when the full price is at or under it, and the alert ends on the day itself."},
+ "trip": {"gap_min": 30, "options": 3, "rule": "When one part of a trip is late or gone, only the parts it breaks are named, each with up to three other times that are really free. Nothing moves before the person says yes. A part whose free changing time is over says what it would cost, never that it is free."},
+ "plan": {"parts_max": 6, "rule": "LynkAssist suggests one real, free choice for each part, one after the other and inside the budget. It is a suggestion: nothing is held until the person says yes, and amounts in two currencies are never added together."},
+ "message": {"signs": ["link", "card", "account", "phone", "email"], "rule": "A real message about a booking comes inside LynkChat and never asks for a payment, a card or a code outside the pay step. The words are checked on the device and never kept."}
+}
