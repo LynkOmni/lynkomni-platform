@@ -188,6 +188,8 @@ export class LiveInbox {
     const all = this.of(conv), i = all.findIndex((m) => m.id === seenId);
     return all.some((m, j) => j > i && !m.fromCustomer && m.kind === "public" && m.author !== person);
   }
+  /** A person asks for their words to go (CHAT 51): every text, subject and name of theirs in these conversations is emptied, on both sides; that a conversation took place stays as a number. */
+  forget(convs: readonly string[]): number { let n = 0; for (const id of convs) { const c = this.conv(id); if (!c || !c.customer) continue; for (const m of this.of(id)) { m.text = ""; if (m.fromCustomer) m.author = ""; } if (c.state !== "solved" && c.state !== "closed") c.state = "closed"; for (const m of this.of(id)) if (m.fromCustomer && !m.answeredBy) m.answeredBy = m.id; for (const h of c.history) if (h.by === c.customer) h.by = ""; c.customer = ""; c.subject = ""; n++; } return n; }
   /** What the organisation's people see: every message, notes marked. */
   staffView(conv: string): InMessage[] { return [...this.of(conv)]; }
   /** What the customer sees on any channel or the portal: never a note. */
