@@ -11,10 +11,11 @@ from tests.test_query import platform  # noqa: E402
 from tests.test_query_screen import web  # noqa: E402
 
 T = 1798156800
-extra = {}
+extra, pages = {}, {}
 
 
 def visit(a):
+    if a in pages: return {"address": a, "status": 200, "hops": [], "headers": {"content-type": "text/html"}, "body": pages[a].encode(), "ms": 20, "loop": False}
     x = web(a)
     return {**x, "body": x["body"].replace(b"<head>", b"<head>" + extra["line"].encode())} if extra.get("line") and x["body"].startswith(b"<!doctype") else x
 
@@ -26,6 +27,12 @@ def main():
         if "tick" in x:
             for _ in range(x["tick"]): now[0] += 20; q.check.step(now[0])
             out = {"now": now[0]}
+        elif "pages" in x: pages.update(x["pages"]); out = {}
+        elif "run" in x:                       # what the cloud does by itself: the business's own connected account and the like
+            at, name = q, x["run"].split(".")
+            for n in name: at = getattr(at, n)
+            out = {"done": at(*x["args"]) is None}
+        elif "sql" in x: q.db.execute(x["sql"]); q.db.commit(); out = {}
         elif "line" in x: extra["line"] = x["line"]; out = {}
         else: out = door.call(types.SimpleNamespace(owner="m", name=x["me"], role=x["role"], device=x["device"], team=[("Ama", "owner"), ("Joel", "manager"), ("Keza", "staff")], client=x.get("client")), x["body"], now[0])
         print(json.dumps(out), flush=True)

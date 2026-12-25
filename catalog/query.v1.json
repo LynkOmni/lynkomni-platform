@@ -3306,6 +3306,8 @@
   "days": 62,
   "pages": 500,
   "log": 100,
+  "words": 1000,
+  "words_more": 500,
   "drafts": 5
  }
 }

@@ -43,7 +43,8 @@ export function qyGroups(rows: QyResults[]): QyGroup[] {
   for (const r of sorted) {
     const n = new Map<number, number>(), pages = new Set(r.results.slice(0, QY_WORDS.results_read));
     for (const p of pages) for (const g of at.get(p) ?? []) n.set(g, (n.get(g) ?? 0) + 1);
-    let best = -1, top: number = QY_WORDS.group_share - 1; for (const [g, c] of n) if (c > top || (c === top && best >= 0 && g < best)) { best = g; top = c; }
+    const need = Math.max(2, Math.ceil((QY_WORDS.group_share * pages.size) / QY_WORDS.results_read));   // fewer pages listed: the same share of them
+    let best = -1, top: number = need - 1; for (const [g, c] of n) if (c > top || (c === top && best >= 0 && g < best)) { best = g; top = c; }
     if (best >= 0) { out[best]!.words.push(r.word); out[best]!.shared[r.word] = top; continue; }
     out.push({ head: r.word, words: [r.word], shared: {} }); for (const p of pages) { const l = at.get(p); if (l) l.push(out.length - 1); else at.set(p, [out.length - 1]); }
   }
@@ -63,7 +64,7 @@ export function qyMeaning(results: { address: string; words: string[] }[], meani
   return { main: a ? parts[0]!.id : null, sure: a > 0 && a * 10 >= b * 12, parts: parts.map(({ id, pages }) => ({ id, pages })) };
 }
 
-export interface QyFigure { source: QySource; value: number; day: string; country?: string }
+export interface QyFigure { source: QySource; value: number; day: string; country?: string; /** What one click cost by the same file, in cents. */ price?: number }
 export type QyJoined = { state: "no_data" } | { state: "one" | "agree" | "range"; low: number; high: number; parts: QyFigure[]; oldest: string };
 export function qyJoin(figs: QyFigure[]): QyJoined {
   const ok = figs.filter((f) => Number.isSafeInteger(f.value) && f.value >= 0); if (!ok.length) return { state: "no_data" };

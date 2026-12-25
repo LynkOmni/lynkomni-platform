@@ -116,7 +116,7 @@ export class LiveQuery {
   send(): QyChange[] { const l = this.online ? this.changes.filter((c) => c.state === "queued" || c.state === "sent") : []; for (const c of l) c.state = "sent"; return l.map((c) => ({ ...c })); }
   answered(l: { seq: number; state: "accepted" | "failed"; why: string | null }[]): void { for (const a of l) { const c = this.changes.find((x) => x.seq === a.seq); if (c && c.state === "sent") { c.state = a.state; c.why = a.why; } } }
   /** The words and whole numbers of the business's own file; they serve this business only. */
-  bring(by: string, rows: [string, number][], day: string, country = ""): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!rows.length) return qyNo("needs_reason"); this.change("figures", { source: "planner_file", ...(country ? { country } : {}), rows: rows.map(([word, n]) => [word, n, day]) }); this.note(by, "figures", String(rows.length)); return { ok: true }; }
+  bring(by: string, rows: [string, number][], day: string, country = "", prices: ReadonlyMap<string, number> = new Map()): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!rows.length) return qyNo("needs_reason"); this.change("figures", { source: "planner_file", ...(country ? { country } : {}), rows: rows.map(([word, n]) => { const c = prices.get(word); return c ? [word, n, day, c] : [word, n, day]; }) }); this.note(by, "figures", String(rows.length)); return { ok: true }; }
 
   // ---- people and plan
   role(who: string): QyRole | null { return this.people.get(who) ?? null; }

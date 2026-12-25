@@ -75,13 +75,14 @@ class Refused(ValueError): pass
 
 
 class QueryKeep:
-    TABLES = ("qy_word", "qy_tag", "qy_limit", "qy_seat", "qy_fig", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log")
+    TABLES = ("qy_word", "qy_tag", "qy_limit", "qy_seat", "qy_fig", "qy_price", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
         s.db.executescript("""
         create table if not exists qy_word(owner text, site text, word text, at integer, primary key(owner, site, word));
         create table if not exists qy_fig(owner text, word text, source text, day text, value integer, country text, primary key(owner, word, source, day, country));
+        create table if not exists qy_price(owner text, word text, country text, day text, cents integer, primary key(owner, word, country));
         create table if not exists qy_place(owner text, site text, word text, device text, day text, place_x10 integer, shows integer, clicks integer, primary key(owner, site, word, device, day));
         create table if not exists qy_tag(owner text, site text, word text, tag text, primary key(owner, site, word, tag));
         create table if not exists qy_limit(owner text, site text, places integer, primary key(owner, site));
@@ -202,8 +203,9 @@ class QueryKeep:
         if not re.fullmatch(r"([A-Z]{2})?", land): raise Refused("not_complete")
         if src not in ("planner_file", "by_hand"): raise Refused("not_allowed")
         if not isinstance(rows, list) or not 0 < len(rows) <= MOST_ROWS: raise Refused("too_many")
-        if any(fault(w) or not _whole(n) or not _day(day) for w, n, day in rows): raise Refused("not_complete")
-        s.db.executemany("insert into qy_fig values(?,?,?,?,?,?) on conflict do update set value=excluded.value", [(owner, norm(w), src, day, n, land) for w, n, day in rows])
+        if any(not isinstance(r, list) or len(r) not in (3, 4) or fault(r[0]) or not _whole(r[1]) or not _day(r[2]) or (len(r) == 4 and not (_whole(r[3]) and 0 < r[3] <= 10_000_000)) for r in rows): raise Refused("not_complete")
+        s.db.executemany("insert into qy_fig values(?,?,?,?,?,?) on conflict do update set value=excluded.value", [(owner, norm(r[0]), src, r[2], r[1], land) for r in rows])
+        s.db.executemany("insert into qy_price values(?,?,?,?,?) on conflict do update set cents=excluded.cents, day=excluded.day where excluded.day>=day", [(owner, norm(r[0]), land, r[2], r[3]) for r in rows if len(r) == 4])
         return src
 
     def _goal(s, owner, d, at, now):
@@ -251,7 +253,8 @@ class QueryKeep:
 
     def figures(s, owner, word):
         """The latest figure of each source with its day; sources that disagree are both shown."""
-        return [{"source": a, "day": b, "value": c, **({"country": k} if k else {})} for a, b, c, k in s.db.execute("select source, max(day), value, country from qy_fig where owner=? and word=? group by source, country order by source, country", (owner, norm(word)))]
+        cost = dict(s.db.execute("select country, cents from qy_price where owner=? and word=?", (owner, norm(word))))
+        return [{"source": a, "day": b, "value": c, **({"country": k} if k else {}), **({"price": cost[k]} if a == "planner_file" and k in cost else {})} for a, b, c, k in s.db.execute("select source, max(day), value, country from qy_fig where owner=? and word=? group by source, country order by source, country", (owner, norm(word)))]
 
     def _place(s, owner, site, word, until="9999"):
         """The latest day's place, up to a day: over all devices, weighed by how often the page was shown."""

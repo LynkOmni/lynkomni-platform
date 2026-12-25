@@ -65,25 +65,28 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         if p["address"] in face: p["title"], p["desc"], p["h1"], p["lang"] = face[p["address"]]
         p["hidden"] = p["address"] in shut
     status, outlines = {p["address"]: p["status"] for p in pages}, desk.outlines(owner, site)
-    rows = []
-    for w in words.get(site, []):
-        r = db.execute("select sum(shows), sum(clicks) from qy_place where owner=? and site=? and word=? and day>?", (owner, site, w, day(28))).fetchone()
-        rows.append({"word": w, "figs": c.keep.figures(owner, w), "click_bp": (2 * r[1] * 10_000 + r[0]) // (2 * r[0]) if r[0] else 0, "price": 0, "now": c.keep._place(owner, site, w) or 0, "before": c.keep._place(owner, site, w, day(28)) or 0,
-                     "results": next(([x["address"] for x in o["results"]] for o in outlines if o["word"] == w), []), "clicks": r[1] or 0})
+    mine = words.get(site, []); had = {w: (a or 0, b or 0) for w, a, b in db.execute("select word, sum(shows), sum(clicks) from qy_place where owner=? and site=? and day>? group by word", (owner, site, day(28)))}
+    most = dict(db.execute("select word, max(value) from (select word, value, max(day) from qy_fig where owner=? group by word, source, country) group by word", (owner,)))
+    use = lambda w: (-had.get(w, (0, 0))[0], -most.get(w, 0)); top_words = set(sorted(mine, key=use)[:S["words"]]); own = set(mine)
+    more = [] if me else sorted((w for w in most if w not in own), key=lambda w: (-most[w], w))[:S["words_more"]]          # brought in from a file, not followed yet
+    asked, rows = {o["word"]: [x["address"] for x in o["results"]] for o in outlines}, []
+    for w in [w for w in mine if w in top_words] + more:
+        a, b = had.get(w, (0, 0)); rows.append({"word": w, "figs": c.keep.figures(owner, w), "click_bp": (2 * b * 10_000 + a) // (2 * a) if a else 0, "price": 0, "now": c.keep._place(owner, site, w) or 0, "before": c.keep._place(owner, site, w, day(28)) or 0, "results": asked.get(w, [])})
     seen = lambda a, b: {p: (x, y) for p, x, y in db.execute("select page, sum(shows), sum(clicks) from qy_shown where owner=? and site=? and day between ? and ? group by page", (owner, site, a, b))}
     counted = lambda a, b: dict(db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day between ? and ? and source='search' group by page", (owner, site, a, b)))
     old, new, cold, cnew = seen(day(56), day(29)), seen(day(28), day(1)), counted(day(56), day(29)), counted(day(28), day(1)); drop = []
     for p, (x, y) in sorted(old.items()) if new else ():                      # a connection that stopped is not a fall
         path = Q.urllib.parse.urlsplit(p).path or "/"; a = new.get(p, (0, 0))
         drop.append({"page": path, "before": _side(x, y, cold.get(path)), "after": _side(*a, cnew.get(path, 0) if path in cold else None), "status": status.get(p, 200), "hidden": p in shut})
-    voice = [{"word": x["word"], "mine": x["clicks"], "all": max(f["value"] for f in x["figs"])} for x in rows if x["figs"] and x["clicks"] and max(f["value"] for f in x["figs"]) >= x["clicks"]]
+    # a searched word without own visits counts in the whole; without any own figures nothing is known
+    voice = [{"word": w, "mine": had.get(w, (0, 0))[1], "all": most[w]} for w in mine if had and w in most and most[w] >= had.get(w, (0, 0))[1]]
     texts = {}
     for p, said in db.execute("select page, said from qy_where where owner=? and site=? order by page, said", (owner, site)): texts.setdefault(p, []).append(said)
     last = found["last"]
     world = {
         "site": site, "today": today, "pages": pages, "health": last["health"] if last else None, "findings": found["findings"], "asked": last["asked"] if last else 0,
         "report": {"running": found["running"], "last": {k: last[k] for k in ("ended", "new", "fixed", "back")} if last else None, "history": found["history"]},
-        "words": [{k: x[k] for k in x if k != "clicks"} for x in rows], "drop": drop, "voice": voice, "texts": [{"address": a, "text": " \n ".join(x)} for a, x in texts.items()],
+        "words": rows, "drop": drop, "voice": voice, "texts": [{"address": a, "text": " \n ".join(x)} for a, x in texts.items()],
         "old": desk.old_pages(owner, site, t), "gone": [a for a, x in status.items() if x == 0 or x >= 400], "outlines": outlines,
         "rivals": [{k: r[k] for k in ("rival", "band", "visits", "pages", "changes")} for r in rv["rivals"]], "band": rv["mine"]["band"] if rv["mine"] else None,
         "rising": c.begin.risen(owner, site), "inside": c.check.inside(owner, site), "open": c.begin.report(owner, site), "link_facts": see.link_facts(owner, site),
