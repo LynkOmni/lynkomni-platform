@@ -36,3 +36,9 @@ test("snacks later, a film that stops, and friends who choose and pay together",
   const { H, P, buy } = make(); H.start("cinema"); H.act("one:river-900"); H.act("seat:A1"); H.act("seat:A2"); const a = buy(); H.act("open:snacks"); H.input("water", "2"); const s = H.act("snacks"); assert.deepEqual(s, { do: "pay", order: a, amount: 500 }); assert.ok(P.paid(a, 500, "p2")); assert.equal(H.order(a)!.paid, 1900); P.more.get(a)!.changed = "stopped"; H.act("choose:again"); assert.equal(P.S.did, "bc_m_again_ok()"); assert.equal(H.order(a)!.state, "booked");   // 14.00 and 3.00 + 2.00
   H.start("cinema"); H.act("friends"); assert.ok(!H.html().includes("mp:together")); H.act("vote:mask"); H.act("vote:river"); H.act("together"); const o = P.friends!.order; assert.equal(H.order(o)!.total, 2800); P.later("together", o); assert.deepEqual(H.act("part"), { do: "pay", order: o, amount: 700 }); assert.ok(P.paid(o, 700, "me")); assert.equal(H.order(o)!.state, "booked"); H.html(); assert.equal(P.S.at, "order"); assert.deepEqual(H.act("cancel"), { do: "back", order: o, amount: 700 });   // each one gets their own part back
 });
+
+test("friends choose their own places on the hall's layout; the best place is beside them, and all are held together", () => {
+  const { H, P } = make(); H.start("cinema"); H.act("friends"); H.act("vote:river"); let h = H.html(); assert.equal((h.match(/class="pp-friend"/g) ?? []).length, 2); const T = P.friends!.T!, ama = T.picks.get("ama")!;
+  H.act(`pk:place:${ama}`); assert.equal(T.picks.get("me"), undefined); assert.ok(H.html().includes("pp_k_friend")); H.act("pk:best"); const mine = T.picks.get("me")!; assert.ok(mine && mine !== ama); assert.equal(mine.split("-")[0], ama.split("-")[0]);
+  H.act("together"); const o = H.order(P.friends!.order)!; assert.equal(o.what.split(", ").length, 4); assert.equal(o.total, 2800);
+});
