@@ -28,13 +28,16 @@ REPORT_MIN = REGISTER["report_minimum"]
 HOSTED_BY_CHOICE = {k for k, p in PLACES.items() if p["owner"] == "merchant" and p["audience"] in ("customer", "public")}
 
 
-def may_show(place, screen=None, audience=None, workspace=None, ad_free=False, hosting=False, lite=False, country_on=False):
+def may_show(place, screen=None, audience=None, workspace=None, ad_free=False, hosting=False, lite=False, country_on=False, held=None, at=0):
     """The device-side rule a screen asks before it draws an ad slot (ts/src/ads.ts agrees on contract/vectors/ads.v1.json):
     only a registered place; never on a blocked screen, for children or in a household or school workspace; never in lite mode,
-    on an ad-free (paid) plan or in a country whose ads are still off; a customer-facing place the merchant owns only once switched on."""
+    on an ad-free (paid) plan or in a country whose ads are still off; a customer-facing place the merchant owns only once switched on.
+    held: without internet, the paid allowance of core/ad_lent.py this screen holds, {left, until}; at: the minute now. Used up or over, nothing shows."""
     if place not in SURFACES:
         raise ValueError(f"unknown ad place {place}")
     if screen in BLOCKED_SCREENS or audience in NEVER_AUDIENCES or workspace in NEVER_AUDIENCES or workspace == "school":
+        return False
+    if held is not None and (held["left"] <= 0 or at > held["until"]):
         return False
     if lite or ad_free or not country_on:
         return False

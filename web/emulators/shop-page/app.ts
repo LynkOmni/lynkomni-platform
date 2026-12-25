@@ -39,15 +39,20 @@ import { paymentOptions } from "../../../ts/src/payments.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait, clearDraft } from "../../../ts/src/placeholder.js";
+import { ckPageHtml, ktIssuersHtml, ktReportHtml } from "../../../ts/src/checkpage.js";
+import type { KtLook } from "../../../ts/src/checkpage.js";
+import { CkScan } from "../../../ts/src/scanview.js";
+import type { KtIssuer, KtPage } from "../../../ts/src/checktrustlive.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number; slugs: Record<string, Record<string, string>> };
-const SAMPLES = ["home", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
-const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", notified: false, far: false };
+/** `check`: LynkCheck's public pages (blueprint 117.8), a shop's check page or the list of checked issuers; null is the market. */
+const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", notified: false, far: false, check: null as null | "issuers" | { shop: string }, find: "", kind: "", tell: false };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -89,7 +94,7 @@ function world(): MkWorld {
   const now = Math.floor(Date.now() / 1000), at = (n: number): number => now - n * 86_400;
   const L = (k: string, shop: string, name: string, category: string, price: number, n: number, more: Partial<MkListing> = {}): MkListing => ({ id: ID[k]!, shop, name: t("pn_sample", { what: t(name) }), category, price: unit(price), currency: cur(), live: true, in_stock: true, listed: at(n), slug: DATA.slugs[S.lang]?.[name] ?? "", ...(ITEM_PICS[k] ? { pic: ITEM_PICS[k] } : {}), ...(ITEM_LOOKS[k] ? { looks: [ITEM_LOOKS[k]] } : {}), ...more });
   const shop = (id: string, word: string, handle: string, metres: number, more: Partial<MkShopInfo>): MkShopInfo => ({ id, name: t(word), handle, returns: RULES[id] ?? null, metres: P.far ? 90_000 : metres, avatarHtml: avatarHtml({ name: t(word), shape: "square", size: "m" }), ...more });
-  return { currency: cur(), tracker, decimals: decimals(), online: S.online, said: { [ID["rice"]!]: [{ stars: 5, text: t("hint_answer"), answer: null, pics: SAMPLE_PICS }, { stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
+  return { currency: cur(), tracker, decimals: decimals(), online: S.online, me: { name: "Grace K.", username: "grace.k" }, said: { [ID["rice"]!]: [{ stars: 5, text: t("hint_answer"), answer: null, pics: SAMPLE_PICS, by: { name: "Amina B.", username: "amina.b", checked: true } }, { stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
     listings: [
       L("chicken", "kitchen", "p_chicken", "restaurants", 8, 1, { stars_sum: 92, reviews: 20, metres: 900 }), L("juice", "kitchen", "p_juice", "drinks", 2, 5, { stars_sum: 13, reviews: 3, metres: 900 }),
       L("rice", "corner", "p_rice", "pantry", 3, 9, { text: t("mk_h_sample"), code: "4006381333931", unit: { qty_milli: 1000, per: "kg" }, stars_sum: 45, reviews: 10, metres: 2400 }), L("rice5", "kitchen", "p_rice_plate", "restaurants", 5, 3, { metres: 900 }),
@@ -114,7 +119,7 @@ function parse(text: string): number | null {
 const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
 const ways = () => paymentOptions(C.pack(), C.pack().sample).map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
 const shopId = (): string => (M.place.at === "receive" ? M.place.shop : "kitchen");
-const address = (): string => { const w = world(), a = mkAddress(M.place, w); return P.step ? a.replace("step=receive", "step=pay") : a; };
+const address = (): string => { if (P.check) return P.check === "issuers" ? "/explore/issuers" : `/${world().shops.find((x) => x.id === (P.check as { shop: string }).shop)?.handle ?? ""}/check`; const w = world(), a = mkAddress(M.place, w); return P.step ? a.replace("step=receive", "step=pay") : a; };
 
 /** A list's link: its code is made by the cloud and kept there only as a digest (services/market.py share_list). */
 const shareLink = (): string => `shop.lynkomni.com/?step=list#${newId()}`;
@@ -174,7 +179,20 @@ function send(): void {
     draw();
   }, 1200);
 }
+/** Each sample shop's own marks; in use services/check_trust_page.py works them out when the page is opened. */
+const ktDay = (days: number): string => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+const TRUST: Record<string, Omit<KtPage, "business" | "handle">> = { kitchen: { marks: [{ what: "registry", checked: ktDay(-40), until: ktDay(325) }, { what: "insurance", checked: ktDay(-200), until: ktDay(165) }], issuer: null }, music: { marks: [{ what: "registry", checked: ktDay(-90), until: ktDay(275) }], issuer: { kind: "training_centre", since: ktDay(-60) } } };
+const ISSUERS = (): KtIssuer[] => [["Hill University", "university", 300], ["Lake Exam Board", "exam_board", 210], ["Blue Bird School", "school", 120], ["Riverside Health Council", "licensing_body", 95], [world().shops.find((x) => x.id === "music")!.name, "training_centre", 60]].map(([business, kind, d]) => ({ business: String(business), kind: String(kind), since: ktDay(-Number(d)) }));
+const CKS = new CkScan({ t, icon: (id) => icon(id), now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => S.online, lang: () => W.htmlLang(), redraw: () => draw() }, undefined, "ck:scan:", false);
+const ktLook = (): KtLook => ({ t, icon: (id) => icon(id), date: (iso) => new Intl.DateTimeFormat(W.htmlLang(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`)), prefix: "ck:", btn: { primary: "primary", secondary: "secondary" } });
+function checkBody(): string {
+  const l = ktLook(), told = P.tell ? ktReportHtml(l) : "";
+  if (P.check === "issuers") return told + ktIssuersHtml(l, ISSUERS(), P.find, P.kind);
+  const s = world().shops.find((x) => x.id === (P.check as { shop: string }).shop)!;
+  return `${told}${ckPageHtml(l, { business: s.name, handle: s.handle, ...(TRUST[s.id] ?? { marks: [], issuer: null }) }, CKS, s.avatarHtml)}<div class="kt-acts"><button type="button" class="secondary" data-act="mk:shop:${esc(s.id)}">${icon("ui-cart")}<span>${esc(s.name)}</span></button></div>`;
+}
 function body(): string {
+  if (P.check) return checkBody();
   const w = world();
   if (P.step) {
     const r = mkReceive(M, w, shopId()), pl = { t, icon, lang: W.htmlLang() }, list = ways();
@@ -206,6 +224,12 @@ function draw(): void {
 function act(a: string): void {
   const [k = "", ...rest] = a.split(":"), v = rest.join(":");
   if (k === "notify") P.notified = true;
+  if (k === "ck") {
+    P.tell = v === "report" && !P.tell; const [w = "", id = ""] = v.split(":");
+    if (w === "page") { P.check = { shop: id }; CKS.reset(); } else if (w === "issuers") P.check = "issuers"; else if (w === "scan") { CKS.act(v.slice(5)); }
+    draw(); return;
+  }
+  if (k === "mk") P.check = null;
   if (k === "mk" && /^pic:(fit|shrink|trim)$/.test(v)) { if (LAST) pfFix("review_photo", v.slice(4), LAST, prints(), chosen); return; }
   if (k === "mk" && v === "pic:ask") { if (LAST) { M.care.pics = [...M.care.pics, { id: newId(), src: LAST.src, state: "held", print: LAST.print, name: LAST.name }]; M.care.why = null; LAST = null; } draw(); return; }
   if (k === "mk") {
@@ -233,14 +257,17 @@ function act(a: string): void {
   if (k === "pay") { if (v === "send") send(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { if (P.step === "done") seeOrder(); else P.step = null; } }
   draw();
 }
+/** While someone types a name only the list changes, so the box keeps what is typed. */
+function ktList(): void { const box = document.createElement("div"); box.innerHTML = checkBody(); const now = document.querySelector("#screen .kt-list, #screen .kt > p.kt-card"), next = box.querySelector(".kt-list, .kt > p.kt-card"); if (now && next) now.replaceWith(next); }
 function load(k: Sample): void {
-  Object.assign(M, mkStart()); Object.assign(P, { step: null, way: "", id: "", at: 0, order: "", notified: false, far: k === "too_far" });
+  Object.assign(M, mkStart()); Object.assign(P, { step: null, way: "", id: "", at: 0, order: "", notified: false, far: k === "too_far", check: null, find: "", kind: "", tell: false }); CKS.reset();
   const go = (p: MkPlace): void => { M.place = p; }, put = (...ids: string[]): void => ids.forEach((i) => mkAct(M, world(), `add:${ID[i]}`));
   if (k === "search") M.query = t("p_rice").split(" ")[0] ?? "";
   if (k === "nothing_found") M.query = "zzzz";
   if (k === "category") go({ at: "category", id: "pantry" });
   if (k === "item" || k === "out_of_stock") go({ at: "item", id: ID[k === "item" ? "rice" : "soap"]! });
   if (k === "shop") go({ at: "shop", id: "kitchen" });
+  if (k.startsWith("check")) { P.check = k === "check_issuers" || k === "check_no_issuer" ? "issuers" : { shop: k === "check_empty" ? "corner" : k === "check_issuer" ? "music" : "kitchen" }; if (k === "check_no_issuer") P.find = "zzzz"; if (k === "check_answer") CKS.act("try:real"); if (k === "check_name") CKS.act("try:name"); if (k === "check_bad") CKS.act("try:recalled"); if (k === "check_tell") P.tell = true; }
   if (k === "compare") { M.compare = [ID["rice"]!, ID["oil"]!, ID["headphones"]!]; go({ at: "compare" }); }
   if (k === "compare_full") { M.compare = [ID["rice"]!, ID["oil"]!, ID["headphones"]!, ID["chicken"]!]; mkAct(M, world(), `compare:${ID["book"]}`); }
   if (k === "basket") { put("chicken", "chicken", "rice"); go({ at: "basket" }); }
@@ -319,9 +346,10 @@ function main(): void {
     if ((e.target as HTMLElement).dataset["file"] === "mk:pic") { const i = e.target as HTMLInputElement, f = i.files?.[0]; if (f) pfRead("review_photo", f, f.name, prints(), chosen); i.value = ""; return; }
     const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";
     if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
+    else if (f === "ck:kind") { P.kind = el.value; draw(); }
     else if (f.startsWith("mk:") && el.tagName === "SELECT" && mkInput(M, f.slice(3), el.value, parse)) draw();
   });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, parse); });   // typing never redraws: nothing typed is lost
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("ck:scan:")) CKS.input(f.slice(8), el.value); if (f === "ck:find") { P.find = el.value; ktList(); } if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, parse); });   // typing never redraws: nothing typed is lost
   $("#screen").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter" && (e.target as HTMLElement).tagName !== "TEXTAREA" && ["mk:query", "mk:price"].includes((e.target as HTMLElement).dataset["in"] ?? "")) act("mk:search"); });
   $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? ""; if ((e as KeyboardEvent).key !== "Enter" || !/^mk:h_(text$|q:)/.test(f)) return; e.preventDefault(); act(f === "mk:h_text" ? "mk:h_ask" : f.replace("mk:h_q:", "mk:h_item:")); });   // Enter asks; it never adds a line
   $("#panel").addEventListener("change", (e) => { panelChange(e.target as HTMLSelectElement, S, DATA) && panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });

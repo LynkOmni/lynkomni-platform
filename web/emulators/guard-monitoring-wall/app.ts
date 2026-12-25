@@ -4,6 +4,7 @@
  *  needed. When no news has come for a minute it says so, because a wall that stands still must never look calm. An urgent alarm
  *  nobody has sounds when it comes and again every two minutes; only the volume changes. The real rules are ts/src/sentrywall.ts on
  *  the real incidents of ts/src/sentrylive.ts. Sample data only. */
+import { alertRing, alertTagHtml } from "../../../ts/src/alertcard.js";
 import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { turnDevice } from "../../../ts/src/turn.js";
@@ -57,18 +58,10 @@ const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.g
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "guard.monitoring_wall", "Monitoring wall", { short_side: 1080, keys: true, speaker: true }, "tv"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => S.online, redraw: () => draw() });
 /** The alarm tone of the shared critical alert (ts/src/notify.ts). A browser with no sound still shows everything in words. */
-function ring(): void {
-  try {
-    const AC = (window as unknown as { AudioContext?: typeof AudioContext }).AudioContext; if (!AC) return;
-    const ac = new AC(), out = ac.createGain(); out.gain.value = EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06; out.connect(ac.destination);
-    let at = ac.currentTime;
-    for (const [f, ms] of feelFor("critical", { quiet: false, silent: false, lowData: false }).tones) { if (f) { const o = ac.createOscillator(); o.frequency.value = f; o.connect(out); o.start(at); o.stop(at + ms / 1000); } at += ms / 1000; }
-    window.setTimeout(() => { void ac.close(); }, (at - ac.currentTime) * 1000 + 200);
-  } catch { /* no sound on this device */ }
-}
+function ring(): void { alertRing(feelFor("critical", { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06); }
 let REFIT: (() => void) | undefined, SHOWN = "", ROOM: number = GUARDING.wall.rows_max;
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tv"), screens: [$("#screen")], turn: S.turn, width: 724, sidewaysWidth: 460, shape: { width: 1920, height: 1080, device: "queue-display" } }, REFIT);
-const row = (r: WlRow): string => `<li class="wrow ${r.has ? "" : r.level}">${icon(r.has ? "ui-check" : "ui-warning")}<div><strong>${esc(kind(r.kind))}</strong>${r.about ? `<span>${esc(thing(r.about))}</span>` : ""}</div><div class="wt"><span>${esc(t(r.has ? "gwl_taken" : "gwl_nobody"))}</span><span>${esc(t("gwl_since", { time: clock(r.since) }))}</span></div></li>`;
+const row = (r: WlRow): string => `<li class="wrow ${r.has ? "" : r.level}">${icon(r.has ? "ui-check" : "ui-warning")}<div><strong>${alertTagHtml(t, r.level === "urgent" ? "urgent" : "please_check")} ${esc(kind(r.kind))}</strong>${r.about ? `<span>${esc(thing(r.about))}</span>` : ""}</div><div class="wt"><span>${esc(t(r.has ? "gwl_taken" : "gwl_nobody"))}</span><span>${esc(t("gwl_since", { time: clock(r.since) }))}</span></div></li>`;
 /** What the wall says now; drawn again only when it changes, so nothing flickers in the room. */
 function face(room: number): string {
   const v = wlView(I.incidents, room), old = wlStale(LAST, now());

@@ -1147,7 +1147,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "closed-hours-reply",
@@ -1164,7 +1165,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "back-in-stock",
@@ -1213,8 +1215,8 @@
    "build_section": 7,
    "family": "lynkgrow",
    "min_tier": "plus",
-   "trigger": "event:SaleRecorded",
-   "action": "Ask for a verified review once after a sale, with consent",
+   "trigger": "schedule:daily",
+   "action": "Ask for a verified review once, the day after a sale, with consent",
    "level": "auto",
    "assist": null,
    "touches": [],
@@ -1222,7 +1224,9 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "opt_in"
+   "consent": "opt_in",
+   "implemented_by": "services/person_automations.py register (services/person_side.py)",
+   "note": "Moved from event:SaleRecorded to the daily clock on 24 December 2026, so a buyer never gets the receipt and the question at the same moment."
   },
   {
    "id": "receipt-wallet",
@@ -1238,7 +1242,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "chat-translation",
@@ -1254,7 +1259,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "chat-suggested-replies",
@@ -1314,14 +1320,15 @@
    "family": "lynkbooking",
    "min_tier": "plus",
    "trigger": "schedule:hourly",
-   "action": "Alert when a watched fare or stay drops",
+   "action": "Tell a person once when a stay or a trip they follow reaches the price they set; another currency is never converted and nothing is booked",
    "level": "inform",
    "assist": null,
    "touches": [],
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/booking_automations.py _price"
   },
   {
    "id": "disruption-rebook",
@@ -1330,7 +1337,7 @@
    "family": "customer",
    "min_tier": "free",
    "trigger": "event:BookingDisrupted",
-   "action": "Draft the rebooking or refund; the customer chooses; paid but undelivered becomes refund_due",
+   "action": "A late or cancelled part finds the person's own bookings it breaks and drafts other times; the person chooses each one; what was paid and will not be given is refund_due",
    "level": "draft",
    "assist": "draft",
    "touches": [
@@ -1339,7 +1346,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/booking_automations.py _disrupted"
   },
   {
    "id": "bill-due-reminder",
@@ -1479,7 +1487,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/docs.py docs_assistant"
   },
   {
    "id": "licence-expiry",
@@ -1634,7 +1643,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/message_care.py deliver"
   },
   {
    "id": "bounce-handling",
@@ -1650,7 +1660,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/message_care.py stop"
   },
   {
    "id": "unsubscribe-within-a-day",
@@ -1666,7 +1677,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/message_care.py remove"
   },
   {
    "id": "dmarc-reading",
@@ -1682,7 +1694,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/message_care.py read"
   },
   {
    "id": "autoscale",
@@ -1957,7 +1970,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "storefront-first-paid-listing",
@@ -2174,6 +2188,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
+   "never_pause": "An alarm about a theft is never held back because there are many. The owner is told that it is a lot.",
    "implemented_by": "services/move_automations.py theft"
   },
   {
@@ -2226,6 +2241,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
+   "never_pause": "A person who may be followed is always told. The owner is told that it is a lot.",
    "implemented_by": "services/move_automations.py tag",
    "consent": "transactional"
   },
@@ -2368,7 +2384,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7 (NEW UPDATE 4, blueprint 63.4) on LynkFlow"
+   "implemented_by": "ts/src/academyattend.ts checkIn (checkOut, close; catalog/academy.v1.json live)"
   },
   {
    "id": "attend-field-shift",
@@ -2404,6 +2420,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
+   "never_pause": "Who is still inside is never held back. The owner is told that it is a lot.",
    "implemented_by": "services/move_automations.py fire_list"
   },
   {
@@ -2575,7 +2592,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 8 (NEW UPDATE 4, blueprint 63.4) on LynkFlow"
+   "implemented_by": "services/booking_automations.py _queue"
   },
   {
    "id": "queue-visits-to-crm",
@@ -2683,7 +2700,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7 (NEW UPDATE 4, blueprint 63.4) on LynkFlow",
+   "implemented_by": "services/person_automations.py register (services/person_side.py)",
    "consent": "transactional"
   },
   {
@@ -2701,7 +2718,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 8 (NEW UPDATE 4, blueprint 63.4) on LynkFlow",
+   "implemented_by": "services/booking_automations.py _survey",
    "consent": "transactional"
   },
   {
@@ -2964,7 +2981,9 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/property.py repair_told",
+   "never_pause": "A burst main or a storm brings many reports at once: each one still reaches the owner or manager. The owner is told that it is a lot."
   },
   {
    "id": "vote-invite-on-open",
@@ -3287,7 +3306,9 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "never_pause": "A child who is away is told to the guardians however many are away: a storm or a first day never holds a word back. The owner is told that it is a lot.",
+   "implemented_by": "services/school.py absence"
   },
   {
    "id": "school-report-comment-drafts",
@@ -3303,7 +3324,8 @@
    "customer_message": false,
    "offline": false,
    "default": "off",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/school.py comments"
   },
   {
    "id": "property-rent-due-reminder",
@@ -3320,7 +3342,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/property.py rent_due"
   },
   {
    "id": "jobs-application-update",
@@ -3354,7 +3377,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "note": "Moved from 4B to 7 on 2026-11-25 with the person's own side (account.lynkomni.com/work), where payslips are shown; LynkHR in 4B sends payroll figures only."
+   "note": "Moved from 4B to 7 on 2026-11-25 with the person's own side (account.lynkomni.com/work), where payslips are shown; LynkHR in 4B sends payroll figures only.",
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "settlement-match",
@@ -3442,7 +3466,11 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/person_automations.py register (services/person_side.py)",
+   "never_doubles_with": [
+    "back-in-stock"
+   ]
   },
   {
    "id": "hold-balance-reminder",
@@ -3573,7 +3601,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/person_automations.py register (services/rewards.py)"
   },
   {
    "id": "birthday-reward",
@@ -3590,7 +3619,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "opt_in"
+   "consent": "opt_in",
+   "implemented_by": "services/person_automations.py register (services/rewards.py)"
   },
   {
    "id": "level-change",
@@ -3607,7 +3637,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/person_automations.py register (services/rewards.py)"
   },
   {
    "id": "rewards-cheating-check",
@@ -3759,7 +3790,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/booking_automations.py _capture_draft"
   },
   {
    "id": "risk-signal",
@@ -3945,7 +3977,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "card-spending-reason",
@@ -3961,7 +3994,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "webhook-resend",
@@ -4746,7 +4780,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/check_automations.py paper_expiry"
   },
   {
    "id": "check-passed-next-step",
@@ -4762,7 +4797,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py passed_next"
   },
   {
    "id": "check-failed-how-to-fix",
@@ -4779,7 +4815,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/check_automations.py failed_fix"
   },
   {
    "id": "check-please-check-escalate",
@@ -4795,7 +4832,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py escalate"
   },
   {
    "id": "check-recheck",
@@ -4813,7 +4851,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py recheck"
   },
   {
    "id": "check-partner-down",
@@ -4831,7 +4870,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py partner_down"
   },
   {
    "id": "check-document-changed",
@@ -4847,7 +4887,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py changed"
   },
   {
    "id": "check-ticket-used-twice",
@@ -4863,7 +4904,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py used_twice"
   },
   {
    "id": "check-consent-withdrawn",
@@ -4881,7 +4923,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py withdrawn"
   },
   {
    "id": "check-dispute-opened",
@@ -4898,7 +4941,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/check_automations.py dispute"
   },
   {
    "id": "check-unusual-pattern",
@@ -4914,7 +4958,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py unusual"
   },
   {
    "id": "check-partner-fee",
@@ -4922,8 +4967,8 @@
    "build_section": 7,
    "family": "lynkcheck",
    "min_tier": "plus",
-   "trigger": "event:CheckFeeRecorded",
-   "action": "A partner check's fee is shown and agreed before the check, then drafted into LynkAcc with LynkOmni's share; nothing is drafted for a check the partner does not charge",
+   "trigger": "schedule:daily",
+   "action": "The partners' fees that were shown, agreed and really charged are drafted into LynkAcc once a day with LynkOmni's share; a person approves the bill, and nothing is drafted for a check the partner does not charge",
    "level": "draft",
    "assist": null,
    "touches": [
@@ -4932,7 +4977,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py fees"
   },
   {
    "id": "check-plan-limit",
@@ -4948,7 +4994,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py plan_limit"
   },
   {
    "id": "check-weekly-summary",
@@ -4964,7 +5011,8 @@
    "customer_message": false,
    "offline": false,
    "default": "off",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py weekly"
   },
   {
    "id": "check-inactive-close",
@@ -4980,7 +5028,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py quiet"
   },
   {
    "id": "check-registry-change",
@@ -4998,7 +5047,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py registry"
   },
   {
    "id": "check-update-once",
@@ -5017,7 +5067,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py update_once"
   },
   {
    "id": "check-spending-cap",
@@ -5033,7 +5084,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py cap"
   },
   {
    "id": "check-id-pictures-deleted",
@@ -5049,7 +5101,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py pictures"
   },
   {
    "id": "check-not-me",
@@ -5067,7 +5120,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py not_me"
   },
   {
    "id": "check-label-scanned-too-often",
@@ -5083,7 +5137,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py label"
   },
   {
    "id": "check-yearly-round",
@@ -5101,7 +5156,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py yearly"
   },
   {
    "id": "check-inspection-due",
@@ -5119,7 +5175,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py inspection_due"
   },
   {
    "id": "check-staff-leaves",
@@ -5135,7 +5192,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py staff_leaves"
   },
   {
    "id": "check-access-review",
@@ -5151,7 +5209,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py access_review"
   },
   {
    "id": "check-helper-past-permission",
@@ -5167,7 +5226,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py helper"
   },
   {
    "id": "check-report-fake",
@@ -5424,13 +5484,574 @@
    "implemented_by": "merchant/automations.py"
   },
   {
+   "id": "flight-late-told",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmotion_air",
+   "min_tier": "free",
+   "trigger": "event:FlightOverdue",
+   "action": "Tell the operations desk, then the contacts in the plan, that a flight has not landed by its deadline, and that a person must call the rescue service",
+   "level": "inform",
+   "assist": "watch",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/move_watch.py told_flight"
+  },
+  {
+   "id": "voyage-late-told",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmotion_sea",
+   "min_tier": "free",
+   "trigger": "event:VoyageLate",
+   "action": "Tell the shore office, then the contacts in the plan, that a vessel has not arrived by its deadline, and that a person must call the rescue service",
+   "level": "inform",
+   "assist": "watch",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/move_watch.py told_voyage"
+  },
+  {
+   "id": "history-auto-delete",
+   "area": "Account and sign-in",
+   "build_section": 7,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "What LynkOmni keeps about a person deletes itself after the time they chose (LynkAssist's history, messages already read), and sign-ins that ended more than a year ago; a safety message not read yet always stays",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "identity/automations.py history_auto_delete (daily): identity/my_data.py tick"
+  },
+  {
+   "id": "chat-reply-due",
+   "area": "LynkChat",
+   "build_section": 11,
+   "family": "lynkchat",
+   "min_tier": "pro",
+   "trigger": "schedule:minutely",
+   "action": "Tell the person who has a conversation, or the leads when nobody has it, once when its reply is nearly late and once when it is late",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/contact_centre.py"
+  },
+  {
+   "id": "chat-quiet-reminder",
+   "area": "LynkChat",
+   "build_section": 11,
+   "family": "lynkchat",
+   "min_tier": "pro",
+   "trigger": "schedule:hourly",
+   "action": "Send the business's own reminder once when a conversation waits on a customer who stays quiet",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "off",
+   "standing_instruction": false,
+   "implemented_by": "services/contact_centre.py",
+   "consent": "transactional"
+  },
+  {
+   "id": "new-app-sign-in",
+   "area": "Account and sign-in",
+   "build_section": 11,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "event:SignedInElsewhere",
+   "action": "Tell the person the first time an app is signed in to with their LynkOmni account",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "credentials"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "identity/automations.py new_app_sign_in"
+  },
+  {
+   "id": "unused-apps",
+   "area": "Account and sign-in",
+   "build_section": 11,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "An app not used for six months: remind once; after a year its access ends, unless the person keeps it",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "consent"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "identity/automations.py unused_apps on identity/elsewhere.py"
+  },
+  {
+   "id": "ticket-fill-in",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "event:ConversationOpened",
+   "action": "Fill in the issue and the service of a support ticket before a person has it; the person and staff can correct it",
+   "level": "auto",
+   "assist": "summarize",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts fillIn"
+  },
+  {
+   "id": "ticket-similar",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "event:ConversationOpened",
+   "action": "Show the person their open support ticket about the same thing before a new one opens",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts similar"
+  },
+  {
+   "id": "ticket-new-problem",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "Group tickets that look like one new problem, for a person to confirm",
+   "level": "draft",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts newProblem"
+  },
+  {
+   "id": "ticket-silence",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Remind the person who has not answered after 3 and 7 days and mark it solved after 10; money, complaints and urgent tickets go to a person",
+   "level": "auto_undo",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts silence",
+   "consent": "transactional"
+  },
+  {
+   "id": "ticket-widen",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "Look for a helper step by step, from the person's country outward, and keep the reason; never to someone who cannot solve it",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts widen"
+  },
+  {
+   "id": "ticket-day-end",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "At the end of a helper's day pass on only urgent tickets and live chats",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts dayEnd"
+  },
+  {
+   "id": "ticket-article-draft",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "event:CaseResolved",
+   "action": "Draft a help article from a well solved ticket, with nothing personal in it",
+   "level": "draft",
+   "assist": "summarize",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts articleDraft"
+  },
+  {
+   "id": "ticket-fix-out",
+   "area": "Support",
+   "build_section": 6,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "event:CaseResolved",
+   "action": "Tell each person once when the fix they waited for is out",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportcare.ts fixOut",
+   "consent": "transactional"
+  },
+  {
+   "id": "booking-reminder",
+   "area": "Bookings",
+   "build_section": 8,
+   "family": "lynkbooking",
+   "min_tier": "free",
+   "trigger": "schedule:hourly",
+   "action": "Remind a guest once, the day before a booking; a reply of YES tells the business they are coming",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/booking_automations.py _remind",
+   "consent": "transactional"
+  },
+  {
+   "id": "gate-pass-sent",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "free",
+   "trigger": "event:GatePassShared",
+   "action": "Tell a visitor that a pass was made for them and where it is; its code is only in their own account",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py pass_sent",
+   "consent": "transactional"
+  },
+  {
+   "id": "gate-visitor-came",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "free",
+   "trigger": "event:GateVisitorCame",
+   "action": "Tell the host that the visitor they invited came in",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py visitor_came"
+  },
+  {
+   "id": "gate-arriving-soon",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "plus",
+   "trigger": "event:GateArrivingSoon",
+   "action": "Tell the host how many minutes the visitor still needs, as the visitor's own phone says; never where they are",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py arriving_told"
+  },
+  {
+   "id": "gate-please-check",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "free",
+   "trigger": "event:GatePassageRecorded",
+   "action": "Show the business a passage where something does not fit, for a person to look at; never an accusation and never a block",
+   "level": "inform",
+   "assist": "watch",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py please_check"
+  },
+  {
+   "id": "gate-balance-low",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "plus",
+   "trigger": "event:GateBalanceLow",
+   "action": "Tell a driver once that their balance is under the line they chose",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py balance_low",
+   "consent": "transactional"
+  },
+  {
+   "id": "gate-bill-ready",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "plus",
+   "trigger": "event:GateBillReady",
+   "action": "Tell a driver what there is to pay and until which day nothing is added",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py bill_ready",
+   "consent": "transactional"
+  },
+  {
+   "id": "gate-bill-reminder",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "plus",
+   "trigger": "schedule:hourly",
+   "action": "Remind a driver before a charge is due; no late fee is possible without this reminder and time to pay after it",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py bill_reminder",
+   "consent": "transactional"
+  },
+  {
+   "id": "gate-month-draft",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "plus",
+   "trigger": "schedule:daily",
+   "action": "Add up each account's month of passages as a draft; the owner, a manager or the accountant sends it as one invoice",
+   "level": "draft",
+   "assist": "draft",
+   "touches": [
+    "books"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py month_draft"
+  },
+  {
+   "id": "gate-dispute-steps",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "pro",
+   "trigger": "event:GateDisputeMoved",
+   "action": "Tell a driver the site's answer about a charge they said is wrong, with its reason",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py dispute_steps",
+   "consent": "transactional"
+  },
+  {
+   "id": "gate-dispute-waiting",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "pro",
+   "trigger": "schedule:daily",
+   "action": "Show the business how many drivers have waited three days for an answer; waiting never decides",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py dispute_waiting"
+  },
+  {
+   "id": "gate-permit-offered",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "plus",
+   "trigger": "event:GatePermitOffered",
+   "action": "Tell the next in line that a season permit is free, and until when they can say yes",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py permit_offered",
+   "consent": "transactional"
+  },
+  {
+   "id": "gate-permit-ending",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "plus",
+   "trigger": "schedule:daily",
+   "action": "Remind a permit's holder 14, 3 and 1 days before it ends",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py permit_ending",
+   "consent": "transactional"
+  },
+  {
+   "id": "gate-emergency-told",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "free",
+   "trigger": "event:EmergencyOpenUsed",
+   "action": "Tell the business that lanes were opened for an emergency, or that it was ended; opening needs no PIN",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py emergency_told"
+  },
+  {
+   "id": "gate-remote-told",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "free",
+   "trigger": "event:GateOpenedRemotely",
+   "action": "Tell the business that a lane was opened from the control room; the reason stays with the passage",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py remote_told"
+  },
+  {
+   "id": "gate-site-quiet",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "plus",
+   "trigger": "schedule:minutely",
+   "action": "Tell a site's desk when the site has not been heard from; its gates keep working by themselves",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py site_quiet"
+  },
+  {
+   "id": "gate-day-summary",
+   "area": "Gates",
+   "build_section": 9,
+   "family": "lynkgate",
+   "min_tier": "pro",
+   "trigger": "schedule:daily",
+   "action": "Yesterday at the gates in numbers only: in, out, what opened them, what to look at and what was charged in each currency",
+   "level": "inform",
+   "assist": "summarize",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/gate_cloud.py day_summary"
+  },
+  {
    "id": "ads-new-product",
    "area": "Ads",
    "build_section": 12,
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:daily",
-   "action": "Draft an advert when something new is on sale; nothing is sent before a person presses Send",
+   "action": "Draft an ad when something new is on sale; nothing is sent before a person presses Send",
    "level": "draft",
    "assist": "draft",
    "touches": [],
@@ -5447,7 +6068,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "event:PromotionStarted",
-   "action": "Draft an advert from a promotion that starts",
+   "action": "Draft an ad from a promotion that starts",
    "level": "draft",
    "assist": "draft",
    "touches": [],
@@ -5464,7 +6085,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:daily",
-   "action": "Draft an advert from the business's own post that does well",
+   "action": "Draft an ad from the business's own post that does well",
    "level": "draft",
    "assist": "draft",
    "touches": [],
@@ -5481,7 +6102,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:daily",
-   "action": "Draft an advert for booking places that are still free in the next days",
+   "action": "Draft an ad for booking places that are still free in the next days",
    "level": "draft",
    "assist": "draft",
    "touches": [],
@@ -5498,7 +6119,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:daily",
-   "action": "Draft an advert for stock that is near its last day of sale",
+   "action": "Draft an ad for stock that is near its last day of sale",
    "level": "draft",
    "assist": "draft",
    "touches": [],
@@ -5515,7 +6136,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "event:OfferOpened",
-   "action": "Draft an advert for a new job, home or course",
+   "action": "Draft an ad for a new job, home or course",
    "level": "draft",
    "assist": "draft",
    "touches": [],
@@ -5532,7 +6153,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:daily",
-   "action": "Name the places that could show an advert too with one more size, photo or line",
+   "action": "Name the places that could show an ad too with one more size, photo or line",
    "level": "draft",
    "assist": "draft",
    "touches": [],
@@ -5566,7 +6187,7 @@
    "family": "platform",
    "min_tier": "plus",
    "trigger": "schedule:daily",
-   "action": "Follow the business's own rules for adverts: tell, lower or pause, never raise",
+   "action": "Follow the business's own rules for ads: tell, lower or pause, never raise",
    "level": "auto_undo",
    "assist": null,
    "touches": [],
@@ -5600,7 +6221,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:daily",
-   "action": "Tell each business which places joined or left its running adverts; a new one starts with a small part of the money, and one tap takes it off",
+   "action": "Tell each business which places joined or left its running ads; a new one starts with a small part of the money, and one tap takes it off",
    "level": "auto_undo",
    "assist": null,
    "touches": [],
@@ -5634,7 +6255,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:weekly",
-   "action": "Draft advert words from what people search, by LynkQuery",
+   "action": "Draft ad words from what people search, by LynkQuery",
    "level": "draft",
    "assist": "draft",
    "touches": [],
@@ -5651,7 +6272,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:hourly",
-   "action": "Rest an advert while its product is sold out and wake it with the stock",
+   "action": "Rest an ad while its product is sold out and wake it with the stock",
    "level": "auto_undo",
    "assist": null,
    "touches": [],
@@ -5668,7 +6289,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:hourly",
-   "action": "Rest an advert while the wait in LynkQueue is longer than the owner allows",
+   "action": "Rest an ad while the wait in LynkQueue is longer than the owner allows",
    "level": "auto_undo",
    "assist": null,
    "touches": [],
@@ -5685,7 +6306,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:hourly",
-   "action": "Rest an advert while the page it opens does not work",
+   "action": "Rest an ad while the page it opens does not work",
    "level": "auto_undo",
    "assist": null,
    "touches": [],
@@ -5702,7 +6323,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:hourly",
-   "action": "Rest an advert that names a price which is not the shop's price now",
+   "action": "Rest an ad that names a price which is not the shop's price now",
    "level": "auto_undo",
    "assist": null,
    "touches": [],
@@ -5719,7 +6340,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:hourly",
-   "action": "Rest an advert for something that is no longer offered",
+   "action": "Rest an ad for something that is no longer offered",
    "level": "auto_undo",
    "assist": null,
    "touches": [],
@@ -5736,7 +6357,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:daily",
-   "action": "Rest an advert before the right to use its photo, song or creator ends",
+   "action": "Rest an ad before the right to use its photo, song or creator ends",
    "level": "auto_undo",
    "assist": null,
    "touches": [],
@@ -5753,7 +6374,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:hourly",
-   "action": "Rest an advert that spent what the owner allows without one order",
+   "action": "Rest an ad that spent what the owner allows without one order",
    "level": "auto_undo",
    "assist": null,
    "touches": [],
@@ -5874,7 +6495,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:month_end",
-   "action": "Draft each client's advert costs and the agency's fee for the month",
+   "action": "Draft each client's ad costs and the agency's fee for the month",
    "level": "draft",
    "assist": null,
    "touches": [],
@@ -5891,7 +6512,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:month_end",
-   "action": "Draft what each business that shares an advert owes for its part",
+   "action": "Draft what each business that shares an ad owes for its part",
    "level": "draft",
    "assist": null,
    "touches": [],
@@ -5908,7 +6529,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:daily",
-   "action": "Tell the owner when the balance paid before the adverts is nearly used",
+   "action": "Tell the owner when the balance paid before the ads is nearly used",
    "level": "inform",
    "assist": null,
    "touches": [],
@@ -5963,7 +6584,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "event:AdLeadReceived",
-   "action": "Keep a contact from an advert in LynkCRM with the advert it came from, only with the person's own yes",
+   "action": "Keep a contact from an ad in LynkCRM with the ad it came from, only with the person's own yes",
    "level": "inform",
    "assist": null,
    "touches": [
@@ -6000,7 +6621,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "event:AdCommentReceived",
-   "action": "Bring comments on adverts to one inbox and hide a harmful one until a person has looked",
+   "action": "Bring comments on ads to one inbox and hide a harmful one until a person has looked",
    "level": "auto_undo",
    "assist": null,
    "touches": [],
@@ -6017,7 +6638,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "event:MarketOrderPlaced",
-   "action": "Stop showing an advert to a customer who just bought the same thing, only where they said yes",
+   "action": "Stop showing an ad to a customer who just bought the same thing, only where they said yes",
    "level": "auto_undo",
    "assist": null,
    "touches": [],
@@ -6051,7 +6672,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "event:MarketOrderMoved",
-   "action": "Count an advert's order when LynkOmni's own books say it is received, and take it off when it is returned",
+   "action": "Count an ad's order when LynkOmni's own books say it is received, and take it off when it is returned",
    "level": "auto",
    "assist": null,
    "touches": [],
@@ -6068,7 +6689,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "event:MarketOrderPlaced",
-   "action": "Count an advert's order when it is paid online",
+   "action": "Count an ad's order when it is paid online",
    "level": "auto",
    "assist": null,
    "touches": [],
@@ -6102,7 +6723,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:daily",
-   "action": "Propose the winner when a fair test of two adverts has ended",
+   "action": "Propose the winner when a fair test of two ads has ended",
    "level": "draft",
    "assist": "draft",
    "touches": [],
@@ -6136,7 +6757,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:hourly",
-   "action": "Draft the fix when a platform or a person refuses an advert",
+   "action": "Draft the fix when a platform or a person refuses an ad",
    "level": "draft",
    "assist": "draft",
    "touches": [],
@@ -6187,7 +6808,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "metric:ads_sign_in_risk",
-   "action": "Rest every advert when a new device, a new way to pay and a big budget come together, until the owner proves it is them",
+   "action": "Rest every ad when a new device, a new way to pay and a big budget come together, until the owner proves it is them",
    "level": "auto_undo",
    "assist": null,
    "touches": [],
@@ -6204,7 +6825,7 @@
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:daily",
-   "action": "Send the owner a short summary of the adverts each morning",
+   "action": "Send the owner a short summary of the ads each morning",
    "level": "inform",
    "assist": null,
    "touches": [],
@@ -6230,40 +6851,6 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/ad_automations.py AdAutomations"
-  },
-  {
-   "id": "flight-late-told",
-   "area": "Movement",
-   "build_section": "7B",
-   "family": "lynkmotion_air",
-   "min_tier": "free",
-   "trigger": "event:FlightOverdue",
-   "action": "Tell the operations desk, then the contacts in the plan, that a flight has not landed by its deadline, and that a person must call the rescue service",
-   "level": "inform",
-   "assist": "watch",
-   "touches": [],
-   "customer_message": false,
-   "offline": false,
-   "default": "on",
-   "standing_instruction": false,
-   "implemented_by": "services/move_watch.py told_flight"
-  },
-  {
-   "id": "voyage-late-told",
-   "area": "Movement",
-   "build_section": "7B",
-   "family": "lynkmotion_sea",
-   "min_tier": "free",
-   "trigger": "event:VoyageLate",
-   "action": "Tell the shore office, then the contacts in the plan, that a vessel has not arrived by its deadline, and that a person must call the rescue service",
-   "level": "inform",
-   "assist": "watch",
-   "touches": [],
-   "customer_message": false,
-   "offline": false,
-   "default": "on",
-   "standing_instruction": false,
-   "implemented_by": "services/move_watch.py told_voyage"
   }
  ],
  "careful": [

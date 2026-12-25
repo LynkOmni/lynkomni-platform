@@ -188,6 +188,9 @@ class RecoveryHub:
     def restricted(self, person, act, now=None):
         return WI.restricted(act, self._recovered_at(person), _now(now))
 
+    def restricted_until(self, person):
+        done = self._recovered_at(person); return None if done is None else done + WI.RECOVERY["restricted_h"] * HOUR
+
     def paused(self, person, what, now=None):
         """Payouts, cards and keys pause while a recovery waits and during its restricted time."""
         if what not in WI.RECOVERY["paused_during"]:

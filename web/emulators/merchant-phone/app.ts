@@ -27,7 +27,7 @@ import { tokens } from "../../../ts/src/tokens.js";
 import { palette } from "../../../ts/src/branding.js";
 import { emailFieldHtml } from "../../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
-import { Cart, PosError, change, formatMoney, paymentPayload, paymentState, qtyText, quickCash, salePayload, uuid7 } from "../../../ts/src/pos.js";
+import { Cart, PosError, change, formatMoney, lineTotal, paymentPayload, paymentState, qtyText, quickCash, salePayload, uuid7 } from "../../../ts/src/pos.js";
 import type { PaymentMethod, PaymentPayload, PaymentStatus, Product, SalePayload, UserState } from "../../../ts/src/pos.js";
 import { adjust, afterSale, canChangeSettings, canSeeProfit, counted, daySummary, homeBlocks, insight, maySync, mode, pending, stockAlerts, stockState } from "../../../ts/src/merchant.js";
 import type { DaySale, Levels, Link, Role, StockItem } from "../../../ts/src/merchant.js";
@@ -73,6 +73,9 @@ import type { AtLook, AtPlan, AtTier } from "../../../ts/src/attenddesk.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { LeaveGuard, ScreenTrail, wireSystemBack } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { passDeskHtml, psDesk } from "../../../ts/src/passview.js";
+import type { PsLook } from "../../../ts/src/passview.js";
+import { WorkApps, waSample, workAppsHtml } from "../../../ts/src/workapps.js";
 import { SuggestHost, sgCardHtml, sgCentreHtml } from "../../../ts/src/suggestview.js";
 import { sgLinksFor } from "../../../ts/src/suggest.js";
 import type { SgLook } from "../../../ts/src/suggestview.js";
@@ -102,8 +105,11 @@ import type { WorkView } from "../../../ts/src/workview.js";
 import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 import type { DdLook, DeskDemo } from "../../../ts/src/deskdemo.js";
+import type { OtOrder, OutsideDesk, otSample } from "../../../ts/src/outsideview.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import type { CartDemo, CpLook } from "../../../ts/src/cartdemo.js";
+import type { PublicDemo } from "../../../ts/src/marketpublic.js";
+import { ScreenShow, ssAct, ssInput, ssManageHtml, ssNewForm, ssToday } from "../../../ts/src/screenshow.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
 interface BuildData {
@@ -351,6 +357,12 @@ const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
 /** LynkQueue in full (ts/src/queuedesk.ts): each sub-page of app.lynkomni.com/queue. The kiosk and the calling screen also run here,
  *  on a tablet on a stand or any screen with a browser; LynkKiosk, LynkDScreen and LynkCDisplay have their own emulators. */
 const quLook = (): QuLook => ({ ...atLook(), place: shop(), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, journeys: (d) => quJourneysHtml(d, quLook()) });
+/** The business's own news and offers on its calling screen and order board (ts/src/screenshow.ts). */
+const SHOW = new ScreenShow(), showToday = (): string => ssToday(Date.now(), pack().tz), showWho = (): { id: string; role: string } => ({ id: "me", role: S.role }); let SHOW_FORM = ssNewForm(new Date().toISOString().slice(0, 10));
+function showCard(): string {
+  const d = showToday(); if (!SHOW.log.length) { SHOW.add({ kind: "news", title: t("ss_h_title"), text: t("ss_h_text"), from: d, until: "" }, { id: "c1", role: "cashier" }, Date.now(), d); SHOW_FORM = ssNewForm(d); }
+  return `<div class="card">${ssManageHtml(SHOW, SHOW_FORM, S.role, d, { t, icon: (id) => icon(id), day: (x) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", day: "numeric", month: "long" }).format(Date.parse(x)) })}</div>`;
+}
 const quQr = (): string => pairCodeAt(Math.floor(Date.now() / 180_000));
 const QU_PAGES: Record<string, { title: string; draw: () => string }> = {
   queue_places: { title: "ppl_qu_place", draw: () => quSetupView(PH.q, quLook()) + `<div class="card" data-item="q_public_preview"><h2>${esc(t("ppl_qu_public"))}</h2>${quPublicView(PH.q, quLook())}</div>` },
@@ -359,7 +371,7 @@ const QU_PAGES: Record<string, { title: string; draw: () => string }> = {
   queue_reports: { title: "ppl_reports", draw: () => quReportsView(PH.q, quLook()) }, queue_reception: { title: "ppl_reception_title", draw: () => quReceptionView(PH.q, quLook()) },
   queue_counter: { title: "ppl_counter_title", draw: () => quCounterView(PH.q, quLook()) },
   queue_kiosk: { title: "ppl_qu_kiosk", draw: () => `<div class="card" data-item="kiosk_tickets">${quKioskView(PH.q, quLook())}</div>` },
-  queue_screen: { title: "ppl_qu_screen", draw: () => `<div class="card" data-item="calling_screen">${quScreenView(PH.q, quLook(), SPEAK.t, quQr())}</div><div class="card ph-cds" data-item="counter_displays"><h2>LynkCDisplay</h2>${PH.q.counters.map((c) => quCDisplayView(PH.q, c.id, quLook())).join("")}</div>` },
+  queue_screen: { title: "ppl_qu_screen", draw: () => `<div class="card" data-item="calling_screen">${quScreenView(PH.q, quLook(), SPEAK.t, quQr())}</div><div class="card ph-cds" data-item="counter_displays"><h2>LynkCDisplay</h2>${PH.q.counters.map((c) => quCDisplayView(PH.q, c.id, quLook())).join("")}</div>${showCard()}` },
 };
 /** LynkSurvey in full (ts/src/surveydesk.ts): each sub-page of app.lynkomni.com/survey. LynkKiosk, LynkDScreen, LynkCDisplay and the
  *  person's phone have their own emulators; their screens are shown here too, as a tablet on a stand or any screen would show them. */
@@ -839,12 +851,14 @@ const DSH = new DeviceShell({
   locale: () => ({ language: PACKS[S.lang]?.native ?? S.lang, region: pack().sample ? t("sample_country") : pack().name, currency: pack().currency, english: S.lang === "en" }),
   run: (a) => { if (a === "pictures") { if (DSH.pictures) S.toggles.add("low_literacy"); else S.toggles.delete("low_literacy"); return; } S.screen = "app"; act(a); }, redraw: () => draw(),
   lines: () => bellLines(), knowledge: () => knowledgeFor(PACKS, S.lang), packMade: () => packDay(locale()),
-  crumbLabel: (p) => { const reg = DATA.screens.find((x) => x.path === p); if (reg && EM_PAGES[reg.id]) return t(reg.id === "emulators" ? "emp_title" : "emp_bar"); if (reg && AT_PAGES[reg.id]) return t(AT_PAGES[reg.id]!.title); if (reg && QU_PAGES[reg.id]) return t(QU_PAGES[reg.id]!.title); if (reg && SV_PAGES[reg.id]) return t(SV_PAGES[reg.id]!.title); return reg ? t("it_" + reg.id) === "it_" + reg.id ? t("tab_" + reg.id) : t("it_" + reg.id) : p === "/" ? t("tab_home") : t("tab_" + (p.split("/")[1] ?? "home")); },
+  crumbLabel: (at) => { const own = (s: string): string => s.replace(/^[a-z.]+(?=\/)/, "").split("?")[0]!, p = own(at), bare = (x: { path: string }): string => own(x.path); if (p === "/external/business") return t("sf_title"); if (TITLE && p === own(address())) return TITLE;   // the trail hands over the whole address; a part with no screen of its own takes the first screen below it
+    const reg = DATA.screens.find((x) => bare(x) === p) ?? DATA.screens.find((x) => bare(x).startsWith(`${p}/`)); if (reg && EM_PAGES[reg.id]) return t(reg.id === "emulators" ? "emp_title" : "emp_bar"); if (reg && AT_PAGES[reg.id]) return t(AT_PAGES[reg.id]!.title); if (reg && QU_PAGES[reg.id]) return t(QU_PAGES[reg.id]!.title); if (reg && SV_PAGES[reg.id]) return t(SV_PAGES[reg.id]!.title); if (reg?.id === "work_apps") return t("pm_wa_title"); if (reg?.id === "suggestions") return t("cx_title"); return reg ? t("it_" + reg.id) === "it_" + reg.id ? t("tab_" + reg.id) : t("it_" + reg.id) : p === "/" ? t("tab_home") : t("tab_" + (p.split("/")[1] ?? "home")); },
 }, { firstRun: false });
 
 // ---- chrome ---------------------------------------------------------------------------------------------------------
 /** The top bar (41 E): emblem, screen title, connection chip, notifications, account. A back arrow takes the emblem's place
  *  inside a flow. */
+let TITLE = "";   // the title of the screen being drawn: its own place in the path says the same
 function topBar(title: string, back?: string): string {
   const p = pending(S.events.map((e) => e.sync)), off = !online(), n = unreadNotices();
   const initials = (S.staff.find((x) => x.role === S.role)?.name ?? "O").slice(0, 1);
@@ -852,7 +866,7 @@ function topBar(title: string, back?: string): string {
   return `<div class="top${focus ? " focus" : ""}">${back ? `<button class="iconbtn back" data-act="${back}" aria-label="${esc(t("back"))}">${icon("ui-arrow-left")}</button>` : `${brandMark(DATA.brand.places, "app-top-bar", S.theme === "dark", "logo")}`}
     <h1>${esc(title)}</h1>${focus ? "" : DSH.helpButton() + quickCreateButton(NAV, barLook(), { role: S.role, screen: screenId(), act: "qc" })}<button class="netchip${off ? " off" : ""}" data-act="sheet" aria-label="${esc(t(off ? "offline" : "online"))}. ${esc(t("sync"))}${p.count ? ` · ${p.count}` : ""}">${icon(off ? "ui-offline" : "ui-sync")}${p.count ? `<span class="count">${p.count}</span>` : ""}</button>
     ${focus ? "" : `<button class="iconbtn bell" data-act="view:notifications" aria-label="${esc(t("notifications"))}${n ? ` (${n})` : ""}">${icon("ui-bell")}${n ? `<span class="dot">${n}</span>` : ""}</button>
-    <button class="iconbtn avatarbtn" data-act="view:account" aria-label="${esc(t("account"))}">${avatarHtml({ name: initials, size: "s", kind: "person", label: t("account") })}</button>`}</div>${focus ? "" : DSH.crumbs(S.size === "phone" || S.size === "side")}`;
+    <button class="iconbtn avatarbtn" data-act="view:account" aria-label="${esc(t("account"))}">${avatarHtml({ name: initials, size: "s", kind: "person", label: t("account") })}</button>`}</div>${focus ? "" : ((TITLE = title), DSH.crumbs(S.size === "phone" || S.size === "side"))}`;
 }
 const TAB_ICON: Record<string, string> = { home: "ui-home", sell: "ui-cart", stock: "product-stock", chats: "product-chat", business: "product-dash", services: "ui-grid", float: "ui-float",
   invoices: "ui-receipt", customers: "ui-user", tables: "ui-grid", kitchen: "ui-receipt", books: "ui-doc" };
@@ -1316,7 +1330,7 @@ const DRV = { installed: "1.4.0" as string | null, days: 0, attached: ["receipt_
 const HWL = practiceShop(nowS), HWS = dvState();
 const drvNow = (): number => DRIVERS.pack.released_at + DRV.days * 86400;
 const drv = () => driverState(DRIVERS, DRV.installed, drvNow());
-const SF_VIEW: Record<string, string> = { storefront: "storefront", storefront_listings: "sflistings", storefront_new_listing: "sfnew", storefront_orders: "sforders", storefront_pay_links: "sfcart", storefront_stock: "sfstock", storefront_chats: "sfchats", storefront_payouts: "sfpayouts", driver: "driver", brand_settings: "brand" };
+const SF_VIEW: Record<string, string> = { storefront: "storefront", storefront_listings: "sflistings", storefront_new_listing: "sfnew", storefront_orders: "sforders", storefront_pay_links: "sfcart", storefront_public_page: "sfpublic", storefront_stock: "sfstock", storefront_chats: "sfchats", storefront_payouts: "sfpayouts", driver: "driver", brand_settings: "brand" };
 const sfBar = (title: string, back: string): string => `${topBar(title, back)}<p class="sidechip sf" data-side="external">${icon("ui-cart")}<span>${esc(t("sf_title"))}</span></p>`;
 const sfPlanLine = (): string => t("sf_plan_line", { plan: t("tier_free"), share: new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: 2 }).format((DATA.storefront?.share_bps.free ?? 0) / 10000) });
 function heldList(): string {
@@ -1330,12 +1344,26 @@ function mdDesk(): DeskDemo {
   if (MD?.key !== key) MD = { key, desk: new (late<typeof DeskDemo>("DeskDemo"))(CATALOG.map((p) => ({ name: p.name, price: p.price })), pack().currency, nowS(), t("mk_tell_hint"), () => draw()) };
   return MD.desk;
 }
+/** Orders from other sales channels (ts/src/outsideview.ts): handed over as an ordinary sale on this device. */
+let OTD: { key: string; desk: OutsideDesk } | null = null;
+function otDesk(): OutsideDesk {
+  const key = S.country;
+  if (OTD?.key !== key) OTD = { key, desk: new (late<typeof OutsideDesk>("OutsideDesk"))(late<typeof otSample>("otSample")(CATALOG.map((p) => ({ id: p.id, name: p.name, price: p.price })), nowS()), otSell) };
+  return OTD.desk;
+}
+function otSell(o: OtOrder, total: number): void {
+  S.receiptNo += 1; const cur = pack().currency, sale: SalePayload = { sale_id: newId(), receipt_number_local: `${DEVICE}-${S.receiptNo}`, subtotal: total, discount_total: 0, tax_total: 0, tax_mode: "none", total, currency: cur,
+    lines: o.lines.map((l, i) => ({ line_no: i + 1, product_id: l.product, product_name: l.name, quantity_milli: l.qtyMilli, unit_price: l.price, discount: 0, line_total: otLineOf(l) })) };
+  const p = paymentPayload(newId(), sale.sale_id, o.cash ? "cash" : "credit", total); emit("SaleRecorded", sale); emit("PaymentRecorded", { ...p, currency: cur });
+  S.levels = afterSale(S.levels, sale); S.sales.unshift({ sale, payments: [p], voided: false, at: Date.now(), returned: 0 }); toast(t("saved"));
+}
+const otLineOf = (l: OtOrder["lines"][number]): number => lineTotal(l.qtyMilli, l.price, 0);
 const mdDecimals = (): number => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2;
 const mdLook = (): DdLook => ({ t, esc, icon: (id) => icon(id, "ic fwd"), lang: locale(), dir: $("#display").dir === "rtl" ? "rtl" : "ltr", money: (n, c) => formatMoney(n, c, locale()), online: online(), now: nowS(), decimals: mdDecimals(),
   num: (n, d = 0) => new Intl.NumberFormat(locale(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), clock: (s) => new Intl.DateTimeFormat(locale(), { timeZone: pack().tz, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(s * 1000) });
 function storefrontOrders(): string {
   if (!lateReady()) { whenLate(() => draw()); return `${sfBar(t("sf_orders"), "view:storefront")}<div class="body">${skeletonHtml("list", t("loading"))}</div>`; }
-  return `${sfBar(t("sf_orders"), "view:storefront")}<div class="body">${mdDesk().html(mdLook())}<p class="sub">${esc(t("code_hint"))}</p></div>`;
+  return `${sfBar(t("sf_orders"), "view:storefront")}<div class="body">${mdDesk().html(mdLook())}<p class="sub">${esc(t("code_hint"))}</p>${mdDesk().desk.tab === "orders" && !mdDesk().desk.open ? `<div class="ms">${otDesk().html({ ...mdLook(), currency: pack().currency })}</div>` : ""}</div>`;
 }
 /** LynkCart for the seller (ts/src/cartdesk.ts), from the page's later part; the answers here are the sandbox's. */
 let CARTD: { key: string; desk: CartDemo } | null = null;
@@ -1350,13 +1378,25 @@ function storefrontCart(): string {
   if (!lateReady()) { whenLate(() => draw()); return `${sfBar(t("it_pay_links"), "view:storefront")}<div class="body">${skeletonHtml("list", t("loading"))}</div>`; }
   return `${sfBar(t("it_pay_links"), "view:storefront")}<div class="body">${cdDesk().html(cdLook())}</div>`;
 }
+/** Who can find the shop, its own web address and deleting the Storefront (ts/src/marketpublic.ts), from the page's later part. */
+let PUBD: { key: string; page: PublicDemo } | null = null;
+function pbDesk(): PublicDemo {
+  const key = `${S.country}|${S.tier}|${S.role}|${S.username}`;
+  if (PUBD?.key !== key) PUBD = { key, page: new (late<typeof PublicDemo>("PublicDemo"))(S.username, CATALOG.map((p) => p.name), 0, S.role, S.tier === "max") };
+  return PUBD.page;
+}
+function storefrontPublic(): string {
+  if (!lateReady()) { whenLate(() => draw()); return `${sfBar(t("mkd_pb_title"), "view:storefront")}<div class="body">${skeletonHtml("list", t("loading"))}</div>`; }
+  return `${sfBar(t("mkd_pb_title"), "view:storefront")}<div class="body">${pbDesk().page.html({ t, esc, num: (n) => mdLook().num(n), online: online(), handle: t(HANDLE_LABEL.shop), step: WY.step?.action === "storefront_delete" ? stepUpHtml(wyLook(), wySync()) : "" })}</div>`;
+}
 function storefrontHome(): string {
   return `${sfBar(t("tab_home"), "side:internal")}<div class="body">
     <div class="card" data-item="side_switch"><p class="sub">${esc(t("sf_side_note"))}</p><button class="ghost inline" data-act="side:internal">${icon("ui-home")}<span>${esc(t("sf_switch_to", { side: t("sf_business") }))}</span></button></div>
     <div class="card" data-item="storefront_plan"><h2>${esc(t("sf_plan"))}</h2><p>${esc(sfPlanLine())}</p></div>
     <ul class="list card"><li data-item="offers"><button class="rowbtn" data-act="view:sflistings">${icon("product-pos", "prod")}<span class="main"><span class="nm">${esc(t("sf_offers"))}</span><span class="sub">${esc(t("sf_n_offers", { n: SF.listings.filter((l) => l.published).length }))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
-      <li data-item="market_orders"><button class="rowbtn" data-act="view:sforders">${icon("ui-cart", "prod")}<span class="main"><span class="nm">${esc(t("sf_orders"))}</span></span>${lateReady() && mdDesk().waiting ? `<span class="ms-n">${esc(mdLook().num(mdDesk().waiting))}</span>` : ""}${icon("ui-chevron-right", "ic fwd")}</button></li>
+      <li data-item="market_orders"><button class="rowbtn" data-act="view:sforders">${icon("ui-cart", "prod")}<span class="main"><span class="nm">${esc(t("sf_orders"))}</span></span>${lateReady() && mdDesk().waiting + otDesk().waiting ? `<span class="ms-n">${esc(mdLook().num(mdDesk().waiting + otDesk().waiting))}</span>` : ""}${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li data-item="cart_desk"><button class="rowbtn" data-act="view:sfcart">${icon("product-checkout", "prod")}<span class="main"><span class="nm">${esc(t("it_pay_links"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
+      <li data-item="public_page"><button class="rowbtn" data-act="view:sfpublic">${icon("ui-search", "prod")}<span class="main"><span class="nm">${esc(t("mkd_pb_title"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li data-item="orders"><button class="rowbtn" data-act="view:sfstock">${icon("product-stock", "prod")}<span class="main"><span class="nm">${esc(t("sf_stock"))}</span><span class="sub">${esc(t("sf_n_orders", { n: SF.orders.length }))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li data-item="payouts"><button class="rowbtn" data-act="view:sfpayouts">${icon("product-mpay", "prod")}<span class="main"><span class="nm">${esc(t("sf_payouts"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li><button class="rowbtn" data-act="view:sfchats">${icon("product-chat", "prod")}<span class="main"><span class="nm">${esc(t("sf_buyer_chats"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
@@ -1515,7 +1555,7 @@ function bdFix(kind: "logo" | "cover", how: string): void {
   g.drawImage(last.img, box[0], box[1], box[2], box[3], 0, 0, ow, oh);
   c.toBlob((b) => { if (b) void b.arrayBuffer().then((buf) => bdCheck(kind, new Uint8Array(buf), last.name, b.type)); }, "image/webp", 0.9);
 }
-const SF_SCREENS: Record<string, () => string> = { storefront: storefrontHome, sflistings: storefrontListings, sfnew: storefrontNew, sforders: storefrontOrders, sfcart: storefrontCart, sfstock: storefrontStock, sfchats: storefrontChats, sfpayouts: storefrontPayouts, driver: driverScreen, brand: brandScreen };
+const SF_SCREENS: Record<string, () => string> = { storefront: storefrontHome, sflistings: storefrontListings, sfnew: storefrontNew, sforders: storefrontOrders, sfcart: storefrontCart, sfpublic: storefrontPublic, sfstock: storefrontStock, sfchats: storefrontChats, sfpayouts: storefrontPayouts, driver: driverScreen, brand: brandScreen };
 function business(): string {
   if (S.view === "hub" && S.hub) return hubSection(S.hub);
   if (S.view === "setting" && S.setting) return settingScreen(S.setting);
@@ -1668,15 +1708,16 @@ function shvPlans(): string {
   return plansLimitsHtml(rows, shvLook());
 }
 // ---- LynkAcc, LynkInv, LynkCRM and LynkStat in the Business app (section 4 row 66.10): the same office pages as the browser, drawn by ts/src/officeview.ts ----
-const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat", contact_centre: "lynkchat", feedback_programme: "lynksurvey", agents: "lynkassist", flows: "lynkflow", campaigns: "lynkgrow", protect: "lynkguard", shipments: "lynktrace", driving: "lynkmotion_land", sailing: "lynkmotion_sea", flying: "lynkmotion_air", developers: "lynkdev" };
+const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat", contact_centre: "lynkchat", feedback_programme: "lynksurvey", agents: "lynkassist", flows: "lynkflow", campaigns: "lynkgrow", protect: "lynkguard", shipments: "lynktrace", bookings: "lynkbooking", driving: "lynkmotion_land", sailing: "lynkmotion_sea", flying: "lynkmotion_air", developers: "lynkdev", school: "lynkschool", property: "lynkproperty", exchange: "lynkexchange", own_apps: "lynkops", checks: "lynkcheck", academy: "lynkacademy", loyalty: "lynkrewards" };
 // the office views are made from the later part the first time they are used (ts/src/later.ts): the first screen never waits for them
-const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ out: (href, label) => `<h3>${esc(label)}</h3>${outAddressHtml(t, href)}`, projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", business: () => shop(), today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.theme === "dark", country: () => S.country, online: () => online() }));
+const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ out: (href, label) => `<h3>${esc(label)}</h3>${outAddressHtml(t, href)}`, projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, openAct: (f) => { const h = Object.keys(OF_HUB).find((x) => OF_HUB[x] === f) ?? Object.keys(WK_HUB).find((x) => WK_HUB[x] === f); return h ? `hub:${h}` : ""; }, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", business: () => shop(), today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.theme === "dark", country: () => S.country, online: () => online(), lang: () => S.lang, redraw: () => draw(), gate: () => PM_GATE, tier: () => S.tier }));
 let OFP = "";                                       // the office page open inside its hub
 const ofCurrent = (svc: OfficeService): string => (OFFICE_PAGES[svc].some((p) => p.id === OFP) ? OFP : OFFICE_PAGES[svc][0]!.id);
 function officeHub(id: string, svc: OfficeService): string {
   const cur = ofCurrent(svc);
   const menu = `<div class="pk-chips of-pages" role="group" aria-label="${esc(t("it_" + id))}">${OFFICE_PAGES[svc].map((p) => `<button class="pk-chip" data-act="page:${esc(p.id)}" aria-pressed="${p.id === cur}">${esc(t(`of_page_${p.id}`))}</button>`).join("")}</div>`;
   if (!lateReady()) { whenLate(() => draw()); return `${menu}<div class="of-phone">${skeletonHtml("list", t("loading"))}</div>`; }   // the later part is still arriving
+  if (svc === "lynkexchange" && OV.xd.pending && WY.step?.action === "exchange_money") return `<div class="xd-step">${stepUpHtml(wyLook(), wySync())}</div>`;   // paying abroad asks for the shared card first
   return `${menu}<div class="of-phone">${OV.draw(svc, cur)}</div>`;
 }
 // ---- LynkHR, LynkProj and LynkFiles in the Business app (build section 4B step 4): the same pages as the browser, drawn by ts/src/workview.ts ----
@@ -1693,10 +1734,14 @@ function workHub(id: string, svc: WorkService): string {
   if (!lateReady()) { whenLate(() => draw()); return `${menu}<div class="of-phone">${skeletonHtml("list", t("loading"))}</div>`; }
   return `${menu}<div class="of-phone">${WV.draw(svc, cur)}</div>`;
 }
+/** A page of a hub is drawn under the hub's own list, so a tap on a row brings the page into view; without this the tap looks dead. */
+function hubPageInView(): void { document.querySelector(".of-phone")?.scrollIntoView({ block: "start" }); }
 function hubBody(id: string): string {
   const reg = DATA.screens.find((s) => s.id === id); if (!reg) return "";
   if ((SHARED_PAGES as readonly string[]).includes(id)) { SHV.role = S.role === "owner" ? "owner" : S.role === "manager" ? "manager" : "staff";
     return `${topBar(t(sharedTitle(id as SharedPage)), SHV_BACK[id as SharedPage])}<div class="body">${webNote()}${sharedPage(id as SharedPage, SHV, shvLook(), { links: DATA.consentLinks, built: shvBuilt })}${flash()}</div>`; }
+  if (id === "passes") return `${topBar(t("ps_b_title"), "hub:settings")}<div class="body">${webNote()}${passDeskHtml(PD, psLook(), psLeads())}${flash()}</div>`;
+  if (id === "work_apps") return `${topBar(t("pm_wa_title"), "hub:settings")}<div class="body">${webNote()}${waPage()}${flash()}</div>`;
   if (id === "adverts") return `${topBar(t("adp_title"), "hub:growth")}<div class="body">${webNote()}${adp().html(adpLook())}${flash()}</div>`;   // the business's own adverts (build section 12)
   if (id === "suggestions") return `${topBar(t("cx_title"), "hub:settings")}<div class="body">${webNote()}${sgCentreHtml(SGP, [...SGP.on], sgpLook())}${flash()}</div>`;   // the owner's control centre (suggested connections)
   const page = AT_PAGES[id];
@@ -1711,7 +1756,7 @@ function hubBody(id: string): string {
   let extra = "";
   switch (id) {
     case "daily_close": extra = `<p class="sub">${esc(t("daily_close_help"))}</p><button class="primary inline" data-act="closeday">${esc(t("close_day"))}</button>`; break;
-    case "reports": case "invoicing": case "customers": case "books": case "contact_centre": case "feedback_programme": case "agents": case "flows": case "campaigns": case "protect": case "shipments": case "driving": case "sailing": case "flying": case "developers": extra = officeHub(id, OF_HUB[id]!); break;
+    case "reports": case "invoicing": case "customers": case "books": case "contact_centre": case "feedback_programme": case "agents": case "flows": case "campaigns": case "protect": case "shipments": case "bookings": case "driving": case "sailing": case "flying": case "developers": case "checks": case "own_apps": case "loyalty": case "exchange": case "school": case "property": extra = officeHub(id, OF_HUB[id]!); break;
     case "people": case "projects": case "documents": extra = workHub(id, WK_HUB[id]!); break;
     case "assistant": extra = `<label class="field"><span>${esc(t("it_ask"))}</span><input id="askIn" data-in="ask" value="${esc(S.ask)}" autocomplete="off" placeholder="${esc(t("hint_ask"))}" aria-label="${esc(t("it_ask"))}"></label><button class="ghost inline" data-act="ask">${esc(t("send"))}</button>
       ${S.answer ? laSalesAnswer() : ""}<p class="sub">${esc(t("assist_never"))}</p>${laPreview()}${m3Assistant()}${laControls()}`; break;
@@ -1728,7 +1773,7 @@ function hubBody(id: string): string {
       <div class="card" data-item="storefront_plans"><h2>${esc(t("sf_plan"))}</h2><ul class="list">${(DATA.storefront?.tiers ?? []).filter((k) => k in (DATA.storefront?.prices_usd ?? {})).map((k) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("tier_" + k))}</span><span class="sub">${esc(t("per_month", { amount: formatMoney((DATA.storefront?.prices_usd[k] ?? 0) * 100, "USD", locale()) }))} · ${esc(new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: 2 }).format((DATA.storefront?.share_bps[k] ?? 0) / 10000))}</span></span></div></li>`).join("")}</ul></div>`; break;
     case "automations": extra = `<ul class="list card">${DATA.automations.map((a) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("auto_" + key(a.id)))}</span><span class="sub">${esc(t("level_" + a.level))}</span></span><label class="switch mini"><span class="sr">${esc(t("it_off_switch"))}</span><input type="checkbox" data-in="auto:${a.id}" ${S.autoOff.has(a.id) ? "" : "checked"}></label></div></li>`).join("")}</ul>
       ${S.runs.slice(0, 3).map((r) => `<div class="card"><p class="nm">${esc(t("auto_" + key(r.auto)))} · ${esc(clock(r.at))}</p><p class="sub">${esc(t("why_" + key(r.auto)))}</p></div>`).join("")}`; break;
-    case "academy": extra = `<ul class="list card">${ACADEMY.map((l) => row(t(l), t("minutes_n", { n: 2 }))).join("")}</ul>`; break;
+    case "academy": extra = `${officeHub(id, OF_HUB[id]!)}<h2>${esc(t("it_lessons"))}</h2><ul class="list card">${ACADEMY.map((l) => row(t(l), t("minutes_n", { n: 2 }))).join("")}</ul>`; break;
     case "pickup_point": extra = pickupPoint(); break;
     // NEW UPDATE 4 (section 3): LynkAttend, LynkQueue and LynkSurvey on the phone; the door, reception and counter also run on LynkPOS
     case "attendance": extra = setupCard(PH, "attendance", t) + doorWhere(DEVICES, t); break;
@@ -1737,6 +1782,7 @@ function hubBody(id: string): string {
     case "growth": extra = `<label class="switch"><span>${esc(t("passport_share"))}</span><input type="checkbox" data-in="passport" ${S.passport ? "checked" : ""}></label><p class="sub">${esc(t("passport_help"))}</p><button class="rowbtn card" data-item="adverts_link" data-act="hub:adverts">${icon("product-grow", "prod")}<span class="main"><span class="nm">${esc(t("adp_title"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; break;
   }
   if (id === "settings") extra += m3Settings();
+  if (id === "settings") extra += [["work_apps", "pm_wa_title", "ui-lock"], ["passes", "ps_b_title", "ui-qr"], ["suggestions", "cx_title", "ui-grid"]].map(([i, w, ic]) => `<button class="rowbtn card" data-item="${i}_link" data-act="hub:${i}">${icon(ic!, "prod")}<span class="main"><span class="nm">${esc(t(w!))}</span></span></button>`).join("");
   if (id === "settings") extra += `<button class="rowbtn card" data-item="brand_link" data-act="view:brand">${avatarHtml({ name: shop(), src: BS.logo?.src ?? null, size: "s", shape: "square", label: t("bd_title") })}<span class="main"><span class="nm">${esc(t("bd_title"))}</span><span class="sub">${esc(t("bd_link_sub"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`;
   if (id === "settings") extra += `<button class="rowbtn card" data-item="driver_link" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-item="storefront_plans_link" data-act="hub:plans_billing">${icon("ui-cart", "prod")}<span class="main"><span class="nm">${esc(t("sf_plan"))}</span><span class="sub">${esc(sfPlanLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`;
   const act = (i: string): string => AT_HOME[i] ? `hub:${AT_HOME[i]}` : QU_HOME[i] ? `hub:${QU_HOME[i]}` : SV_HOME[i] ? `hub:${SV_HOME[i]}` : id === "settings" ? `setting:${i}` : WK_IDS.has(i) || OF_IDS.has(i) ? `page:${i}` : i === "statement_match" ? "matchstatement" : i === "wipe" ? "" : "";
@@ -1955,6 +2001,21 @@ async function pmAsk(kind: Access): Promise<void> {
   PM_STATES[kind] = d === "use" ? "allowed" : await accessState(kind);
   draw();
 }
+const WA = new WorkApps(waSample(), 3);
+/** Passes for customers (ts/src/passview.ts), the same page as on a computer: anyone on the team checks one, only the owner or a manager gives and cancels. */
+const PD = psDesk();
+const psLeads = (): boolean => S.role === "owner" || S.role === "manager";
+const psLook = (): PsLook => ({ t, esc, num: (n) => new Intl.NumberFormat(locale()).format(n), date: (iso) => { try { return new Intl.DateTimeFormat(locale(), { dateStyle: "medium", ...(iso.length > 10 ? { timeStyle: "short" as const } : {}) }).format(new Date(iso.replace(" ", "T"))); } catch { return iso; } }, btn: { primary: "primary", secondary: "secondary" } });
+function psAct(k: string): void {
+  const me = S.staff.find((x) => x.role === S.role), e = PD.act(k, t, { name: me?.name ?? "", leads: psLeads() }, new Intl.DateTimeFormat(locale(), { dateStyle: "medium" }).format(Date.now()), online());
+  if (e === null) return; if (e) emit(e, { by: me?.id ?? "" }, "server"); draw();
+}
+/** Work apps (ts/src/workapps.ts), the same page as on a computer: every change waits for the step-up card, then the cloud writes it down. */
+function waPage(): string {
+  const f = fieldCtx();
+  return `${workAppsHtml(WA, { t, owner: S.role === "owner" && online(), country: f.countryName, countries: DATA.packOrder.filter((c) => c !== "XX"), num: (n) => new Intl.NumberFormat(locale()).format(n), notice: (level, text) => noticeHtml(t, level === "error" ? { level, text, how: t("fd_type_again") } : { level, text }) })}${WA.wait && WY.step?.action === "work_apps" ? stepUpHtml(wyLook(), wySync()) : ""}`;
+}
+function waAct(k: string): void { if (WA.act(k, t)) { if (WA.wait) stepUpOpen(WY, "work_apps", "go:workapps"); draw(); } }
 function pmChange(k: string, el: HTMLInputElement & HTMLSelectElement): void {
   if (k.startsWith("device:")) { KIT.setAccess(k.slice(7), el.checked); draw(); return; }
   if (!k.startsWith("role:")) return;
@@ -1978,6 +2039,11 @@ function wyAct(a: string): void {
   for (const e of r.also ?? []) emit(e, {}, "server");
   if (r.go === "signup" || r.go === "recover") { S.screen = r.go; if (r.go === "signup") { WY.su.done = []; if (!WY.out.provider) WY.su.start = null; } }
   if (r.go === "signin") S.screen = "phone";
+  if (r.go === "sfdelete" && lateReady()) pbDesk().deleted();   // the step-up card passed for storefront_delete
+  if (r.go === "workapps") { const me = S.staff.find((x) => x.role === "owner"), x = WA.proved(t, me?.name ?? "", new Intl.DateTimeFormat(locale(), { dateStyle: "medium" }).format(Date.now())); if (x) emit(x.event, { app: x.app, by: me?.id ?? "" }, "server"); }
+  if (!WY.step) WA.wait = null;
+  if (r.go === "exchange" && online() && lateReady()) { WY.step = null; OV.xd.passed(); }   // LynkExchange for the business: what waited for the card goes on
+  if (!WY.step && lateReady()) OV.xd.pending = null;
   if (r.go === "pmrole") pmRoleDone();   // the step-up card passed for staff_role_change
   // account events are written by the cloud only (identity/events.v1.json), so the log shows them as the cloud's
   if (r.event === "SessionStarted" || r.event === "AccountCreated") { emit(r.event, { site: "merchant" }, "server"); S.screen = "choose"; }
@@ -2045,7 +2111,7 @@ const VIEW_SCREEN: Record<string, string> = { basket: "basket", pay: "pay", cash
   sales: "sales_today", sale: "sales_today", shift: "shift", practice: "practice", item: "product", add: "add_product", received: "stock_received", count: "stock_count", remove: "stock_remove",
   move: "stock_move", suppliers: "suppliers", reorder: "reorder", marketplace: "marketplace", labels: "labels", import: "import_export", thread: "thread", notifications: "notifications",
   account: "account", setting: "settings", cashcheck: "shift", deliveries: "deliveries", delivery: "delivery",
-  storefront: "storefront", sflistings: "storefront_listings", sfnew: "storefront_new_listing", sforders: "storefront_orders", sfcart: "storefront_pay_links", sfstock: "storefront_stock", sfchats: "storefront_chats", sfpayouts: "storefront_payouts", driver: "driver", brand: "brand_settings" };
+  storefront: "storefront", sflistings: "storefront_listings", sfnew: "storefront_new_listing", sforders: "storefront_orders", sfcart: "storefront_pay_links", sfpublic: "storefront_public_page", sfstock: "storefront_stock", sfchats: "storefront_chats", sfpayouts: "storefront_payouts", driver: "driver", brand: "brand_settings" };
 function screenId(): string {
   if (S.view === "hub") return S.hub || "business";
   if (S.view === "svc") return "services";
@@ -2106,7 +2172,13 @@ const DM = new DeviceMode(DEVICES, "smartphone");
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.merchant_phone", "Phone", { short_side: 390, touch: true, camera: true, speaker: true, device_print: true }, "android"), (type, payload, origin) => { emit(type, payload, origin); });
 KIT.role = () => staffTill() ? (GATE.role() || null) : S.role;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => online(), redraw: () => draw() });
-function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
+/** The part of the screen that scrolls. A tap on a page keeps the reader where they were; only another place starts at its top. */
+const scroller = (): HTMLElement => document.querySelector<HTMLElement>("#app .body") ?? $("#app");
+let LAST_PLACE = "";
+/** What the page's message says; a new message is always brought into view, so nobody misses that something was saved or went wrong. */
+const pageSays = (): string => document.querySelector(".of-phone .ebx")?.textContent ?? "";
+const placeKey = (): string => JSON.stringify([PLACE_KEYS.map((k) => S[k]), OFP, WKP]);
+function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ const at = scroller().scrollTop, here = placeKey(), said = pageSays(); drawScreen(); if (here === LAST_PLACE && at) { scroller().scrollTop = at; const n = pageSays(); if (n && n !== said) document.querySelector(".of-phone .ebx")?.scrollIntoView({ block: "center" }); } LAST_PLACE = here; chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
 /** Back and Forward (NAVIGATION UPDATE 102): every place of the app has its address from the screen register; the shared
  *  history part watches after each draw, and Back (the phone's edge swipe, Alt with the Left arrow, the panel's Back) puts the
  *  earlier place back. Finished sales and sign-up leave no step to go back into; signing out or locking clears the trail. */
@@ -2127,8 +2199,8 @@ function startTrail(): void {
     address: placeAddress,
     snapshot: () => Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])) as Place,
     restore: (c) => { Object.assign(S, c); draw(); },
-    view: () => ({ scroll: $("#app").scrollTop }),
-    putView: (v) => { const el = $("#app"); requestAnimationFrame(() => { el.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
+    view: () => ({ scroll: scroller().scrollTop }),
+    putView: (v) => { requestAnimationFrame(() => { scroller().scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
     flowOf: (a) => FLOWS[a.split("?")[0] ?? a] ?? null,
     popup: () => (S.sheet ? "sheet" : null),
     closePopup: () => { S.sheet = false; draw(); },
@@ -2216,12 +2288,14 @@ function act(a: string): void {
   if (a.startsWith("adp:") && a !== "adp:support" && adp().act(a, t, adpMoney, S.lang)) { draw(); return; }
   if (sharedAct(SHV, a)) { draw(); return; }                      // the shared pages (CONNECT UPDATE 71.3)
   if (SGP.act(a, online())) { draw(); return; }                   // a suggestion card's choice (suggested connections)
-  if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; if (lateReady()) WV.reset(); draw(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
+  if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; if (lateReady()) WV.reset(); draw(); hubPageInView(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
   if (k === "wk" && lateReady() && WV.act(a)) { draw(); return; }
   if ((k === "cd" || a.startsWith("toggle:cd:")) && lateReady()) { const text = cdDesk().act(a.slice(a.indexOf("cd:") + 3), cdLook()); if (text) { void navigator.clipboard?.writeText(text).catch(() => undefined); toast(t("copied")); } draw(); return; }   // LynkCart for the seller
+  if ((k === "pb" || a.startsWith("toggle:pb:")) && lateReady()) { const r = pbDesk().act(a.slice(a.indexOf("pb:") + 3), online()); if (r.copy) { void navigator.clipboard?.writeText(r.copy).catch(() => undefined); toast(t("copied")); } if (r.ask === "delete") stepUpOpen(WY, "storefront_delete", "go:sfdelete"); draw(); return; }   // the Storefront's public page
+  if (k === "ot" && lateReady()) { otDesk().act(a.slice(3), { online: online(), now: nowS() }); draw(); return; }                 // an order from another sales channel
   if ((k === "ms" || a.startsWith("toggle:ms:")) && lateReady()) { mdDesk().act(a.slice(a.indexOf("ms:") + 3), mdLook()); draw(); return; }   // the shop's side of LynkMarket
-  if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); return; }   // an office page inside its hub
-  if (k === "of" && lateReady() && OV.act(a)) { if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
+  if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); hubPageInView(); return; }   // an office page inside its hub
+  if (k === "of" && lateReady() && OV.act(a)) { if (OV.xd.pending) stepUpOpen(WY, "exchange_money", "go:exchange"); if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
   if (namesAct(a, "nmc", "device")) { draw(); return; }   // the owner's choice of how names show on this device
   if (welcomeAct(a, "nmw")) { draw(); return; }           // the first-time welcome card closed: never again on this device
   if (k === "wy") { wyAct(a); return; }
@@ -2244,6 +2318,7 @@ function act(a: string): void {
     if (a === "at:new") S.hub = "attendance_new"; else if (a === "at:donenew") S.hub = "attendance_people";
     draw(); return;
   }
+  if (ssAct(a, SHOW, SHOW_FORM, showWho(), Date.now(), showToday())) { draw(); return; }
   if (a.startsWith("qu:")) { PH.q.act(a, { online: online(), partner: !S.realUser, pairCode, redraw: draw }); draw(); return; }
   if (a.startsWith("sv:")) { PH.s.act(a, { online: online(), partner: !S.realUser, redraw: draw }); if (a === "sv:new" || a.startsWith("sv:edit:")) S.hub = "survey_new"; draw(); return; }
   if (a.startsWith("ch:")) { chatAct(a.slice(3)); return; }
@@ -2418,17 +2493,21 @@ function act(a: string): void {
 function keepOf(id: string): void { if (!id) return; const el = document.getElementById(id) as HTMLInputElement | null; if (el) { const n = el.value.length; el.focus(); try { el.setSelectionRange(n, n); } catch { /* not a text field */ } } }
 function onInput(el: HTMLInputElement): void {
   const k = el.dataset["in"] ?? "", digits = (n: number): string => asciiDigits(el.value).replace(/[^0-9]/g, "").slice(0, n);
+  if (k.startsWith("ps:")) { if (el.tagName !== "SELECT") PD.input(k.slice(3), el.value); return; }
+  if (el.dataset["waIn"]) { if (el.type !== "checkbox" && el.tagName !== "SELECT") WA.input(el.dataset["waIn"], el.value, el.checked); return; }
   if (el.id.startsWith("wy") && !k && !el.closest("[data-phone]")) WY_TYPED[el.id] = el.value;   // sign-up email and code boxes keep their text
   if (k === "la:remember") { LA.draft = el.value.slice(0, 200); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, k, t); return; }
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); if (el.type === "color") draw(); return; }
   if (el.id === "ofSearch" && lateReady()) { OV.search(el.value); draw(); keepOf(el.id); return; }
   if (k.startsWith("of:")) { if (el.tagName !== "SELECT" && lateReady() && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }
+  if (k.startsWith("pb:")) { if (lateReady()) pbDesk().page.input(k.slice(3), el.value); return; }
   if (k.startsWith("cd:")) { if (lateReady()) cdDesk().input(k.slice(3), el.value); return; }
   if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
   if (k.startsWith("adp:")) { if (el.tagName !== "SELECT" && adp().input(k, el.value) === "redraw") draw(); else { adp().left(document, { t }); if (/^adp:stu_(x|y|zoom)$/.test(k)) adp().desk.moved(document, esc); } return; }
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }
+  if (ssInput(k, el.value, SHOW_FORM)) return;
   if (k.startsWith("qu:")) { if (el.tagName !== "SELECT" && PH.q.input(k, el.value)) draw(); return; }
   if (k.startsWith("sv:")) { if (el.tagName !== "SELECT" && PH.s.input(k, el.value)) draw(); return; }
   if (k === "emp_filter") { EMP.filter = el.value.slice(0, 40); draw(); return; }
@@ -2462,13 +2541,16 @@ function m3Change(k: string, el: HTMLInputElement & HTMLSelectElement): void {
 }
 function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   const k = el.dataset["in"] ?? "";
+  if ((el.dataset["act"] ?? "").startsWith("ps:")) { psAct((el.dataset["act"] ?? "").slice(3)); return; }
+  if (k.startsWith("ps:")) { if (PD.input(k.slice(3), el.value)) draw(); return; }
+  if (el.dataset["waIn"]) { if (WA.input(el.dataset["waIn"], el.value, (el as HTMLInputElement).checked)) draw(); return; }
   if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el); return; }   // PERMISSIONS UPDATE: this device's access, a team member's role
   if ((el.dataset["act"] ?? "") === "ppl:checker") { PH.pickChecker(el.value); draw(); return; }
   if (k === "la:brief") { AX.brief = (el as HTMLInputElement).checked; draw(); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, (el as HTMLInputElement).checked); if ((el as HTMLInputElement).type === "checkbox" || el.tagName === "SELECT") draw(); return; }   // typing already updated in place
   if ((el.dataset["file"] ?? "").startsWith("adp:")) { studioFile(el as HTMLInputElement, adp().desk, () => draw()); return; }
   if ((el.dataset["file"] ?? "").startsWith("bd:")) { bdFile(el as HTMLInputElement); return; }
-  if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as HTMLInputElement, f = inp.files?.[0]; if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
+  if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as HTMLInputElement, f = inp.files?.[0]; if (f && inp.dataset["file"]!.startsWith("of:kd:")) { void f.arrayBuffer().then((b) => { OV.kd.file(inp.dataset["file"]!, new Uint8Array(b), f.name); draw(); }); return; } if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); draw(); return; }   // a colour typed in full, or the zoom let go
   if (k.startsWith("adp:")) { if (el.tagName === "SELECT" && adp().input(k, el.value) === "redraw") draw(); return; }
   if (k.startsWith("shv:")) { if (el.tagName === "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }
@@ -2542,6 +2624,8 @@ function wire(): void {
     const pmAskB = target.closest<HTMLElement>('[data-pm^="ask:"]');
     const pmK = ACCESS_KINDS.find((x) => `ask:${x}` === pmAskB?.dataset["pm"]);
     if (pmK) { void pmAsk(pmK); return; }
+    const psB = target.closest<HTMLElement>('[data-act^="ps:"]'); if (psB) { if (psB.tagName !== "INPUT") psAct((psB.dataset["act"] ?? "").slice(3)); return; }
+    const waK = target.closest<HTMLElement>("[data-wa]")?.dataset["wa"]; if (waK) { waAct(waK); return; }
     const pmB = target.closest<HTMLElement>('[data-pm^="rights:"]');
     if (pmB) { const id = (pmB.dataset["pm"] ?? "").slice(7); PM.open = PM.open === id ? null : id; draw(); return; }
     const el = target.closest<HTMLElement>("[data-act]");

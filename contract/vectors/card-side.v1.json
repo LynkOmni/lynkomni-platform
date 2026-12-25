@@ -1,0 +1,4055 @@
+{
+ "looser": [
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "new": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": false,
+    "each": null,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "is": false
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "new": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": null
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": null
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "new": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "is": false
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "new": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 5000
+   },
+   "is": false
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "new": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "is": false
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "is": false
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": null,
+    "month": null
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": null
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "new": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "new": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "new": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "is": false
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": null,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": null,
+    "month": 5000
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "new": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": false,
+    "each": null,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "new": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "new": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "new": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "is": false
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "new": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "new": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": 5000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 5000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": 5000
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "new": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "is": true
+  },
+  {
+   "old": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "new": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "is": true
+  }
+ ],
+ "refused": [
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": null,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": null,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": null,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": null
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 500,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": true,
+    "each": null,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": false,
+    "each": null,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": false,
+    "abroad": false,
+    "each": 500,
+    "month": 5000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "month"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": false,
+    "cash": true,
+    "abroad": true,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": "online"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "abroad"
+  },
+  {
+   "rules": {
+    "online": false,
+    "shop": true,
+    "cash": true,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 100,
+   "spent": 0,
+   "how": "online",
+   "abroad": false,
+   "is": null
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 501,
+   "spent": 500,
+   "how": "shop",
+   "abroad": true,
+   "is": "shop"
+  },
+  {
+   "rules": {
+    "online": true,
+    "shop": false,
+    "cash": false,
+    "abroad": false,
+    "each": 100,
+    "month": 1000
+   },
+   "amount": 500,
+   "spent": 4600,
+   "how": null,
+   "abroad": false,
+   "is": "each"
+  }
+ ],
+ "trips": [
+  {
+   "countries": [
+    "KE"
+   ],
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "today": "2027-01-10",
+   "known": [
+    "KE",
+    "UG",
+    "RW",
+    "FR"
+   ],
+   "is": null
+  },
+  {
+   "countries": [
+    "KE",
+    "UG"
+   ],
+   "start": "2027-01-20",
+   "end": "2027-04-19",
+   "today": "2027-01-10",
+   "known": [
+    "KE",
+    "UG",
+    "RW",
+    "FR"
+   ],
+   "is": null
+  },
+  {
+   "countries": [
+    "KE"
+   ],
+   "start": "2027-01-20",
+   "end": "2027-04-20",
+   "today": "2027-01-10",
+   "known": [
+    "KE",
+    "UG",
+    "RW",
+    "FR"
+   ],
+   "is": "long"
+  },
+  {
+   "countries": [],
+   "start": "2027-01-20",
+   "end": "2027-01-21",
+   "today": "2027-01-10",
+   "known": [
+    "KE",
+    "UG",
+    "RW",
+    "FR"
+   ],
+   "is": "countries"
+  },
+  {
+   "countries": [
+    "KE",
+    "KE"
+   ],
+   "start": "2027-01-20",
+   "end": "2027-01-21",
+   "today": "2027-01-10",
+   "known": [
+    "KE",
+    "UG",
+    "RW",
+    "FR"
+   ],
+   "is": "countries"
+  },
+  {
+   "countries": [
+    "ZZ"
+   ],
+   "start": "2027-01-20",
+   "end": "2027-01-21",
+   "today": "2027-01-10",
+   "known": [
+    "KE",
+    "UG",
+    "RW",
+    "FR"
+   ],
+   "is": "countries"
+  },
+  {
+   "countries": [
+    "KE"
+   ],
+   "start": "2027-01-20",
+   "end": "2027-01-19",
+   "today": "2027-01-10",
+   "known": [
+    "KE",
+    "UG",
+    "RW",
+    "FR"
+   ],
+   "is": "days"
+  },
+  {
+   "countries": [
+    "KE"
+   ],
+   "start": "2027-01-01",
+   "end": "2027-01-09",
+   "today": "2027-01-10",
+   "known": [
+    "KE",
+    "UG",
+    "RW",
+    "FR"
+   ],
+   "is": "days"
+  },
+  {
+   "countries": [
+    "KE"
+   ],
+   "start": "2027-02-30",
+   "end": "2027-03-01",
+   "today": "2027-01-10",
+   "known": [
+    "KE",
+    "UG",
+    "RW",
+    "FR"
+   ],
+   "is": "days"
+  },
+  {
+   "countries": [
+    "KE"
+   ],
+   "start": "2027-07-09",
+   "end": "2027-07-11",
+   "today": "2027-01-10",
+   "known": [
+    "KE",
+    "UG",
+    "RW",
+    "FR"
+   ],
+   "is": null
+  },
+  {
+   "countries": [
+    "KE"
+   ],
+   "start": "2027-07-10",
+   "end": "2027-07-11",
+   "today": "2027-01-10",
+   "known": [
+    "KE",
+    "UG",
+    "RW",
+    "FR"
+   ],
+   "is": "days"
+  },
+  {
+   "countries": [
+    "KE"
+   ],
+   "start": "",
+   "end": "",
+   "today": "2027-01-10",
+   "known": [
+    "KE",
+    "UG",
+    "RW",
+    "FR"
+   ],
+   "is": "days"
+  }
+ ],
+ "disputes": [
+  [
+   "settled",
+   "2026-09-12",
+   true
+  ],
+  [
+   "settled",
+   "2026-09-11",
+   false
+  ],
+  [
+   "authorized",
+   "2027-01-10",
+   true
+  ],
+  [
+   "disputed",
+   "2027-01-09",
+   false
+  ],
+  [
+   "settled",
+   "2027-01-11",
+   false
+  ]
+ ]
+}

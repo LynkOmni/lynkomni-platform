@@ -24,9 +24,12 @@ class Leaders(unittest.TestCase):
         self.assertTrue(REG["must_cover"][0].startswith("standalone"))
         self.assertIn("standalone", REG["rule"])
 
+    # More than twenty only where the owner asked for more (25 December 2026).
+    MORE_TASKS = {"lynksupport": 48, "lynkchat": 50, "lynkbooking": 510}
+
     def test_twenty_tasks_each(self):
         for e in REG["entries"]:
-            self.assertEqual(e["tasks_target"], 20, e["id"])
+            self.assertEqual(e["tasks_target"], self.MORE_TASKS.get(e["id"], 20), e["id"])
 
     def test_must_cover(self):
         text = " ".join(REG["must_cover"])
@@ -42,7 +45,7 @@ class Leaders(unittest.TestCase):
                 self.assertTrue(e["leader"] and e["sources"], f"{e['id']}: a leader is recorded only with its sources")
             if e["status"] == "passed":
                 passed = [t for t in e["johnny_tasks"] if TASKS[t].get("status") == "passed" and TASKS[t].get("report")]
-                self.assertGreaterEqual(len(passed), 20, f"{e['id']} passes only when 20 tasks have passed with reports")
+                self.assertGreaterEqual(len(passed), e["tasks_target"], f"{e['id']} passes only when all its tasks have passed with reports")
                 self.assertTrue(all(g.get("built") for g in e["gaps"]), f"{e['id']}: every gap is built first")
 
     def test_rule_everywhere(self):

@@ -78,6 +78,8 @@
 .acl-form > .of-field:only-child { grid-column: 1 / -1; }   /* a field alone in its row takes the whole row, so its hint is never cut */
 .acl-jl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: end; grid-column: 1 / -1; }
 .acl-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-inline-size: 0; }
+.sch-who { display: inline-block; min-inline-size: 5.5em; }   /* a short name in a busy table never breaks inside a word */
+td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .pl-score + .pl-acts { margin-block-start: 8px; }
 .acl-acts > button, .acl-acts > a, .of-sample > button { max-inline-size: 100%; min-inline-size: 0; white-space: normal; overflow-wrap: anywhere; text-align: center; height: auto; }
 .acl-who { max-inline-size: 320px; }
@@ -108,6 +110,7 @@
 .dg-act { inline-size: 1%; white-space: nowrap; }
 .dg-paste summary { cursor: pointer; color: var(--brand-ink); font-weight: 600; min-block-size: 44px; display: flex; align-items: center; }
 .dg-paste textarea { inline-size: 100%; }
+.dg textarea.dg-long { inline-size: 100%; min-inline-size: 12ch; field-sizing: content; min-block-size: 44px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 15px var(--font-body); resize: vertical; }
 .out-row .out-label { color: var(--text-secondary); font-size: 13px; inline-size: 100%; }
 .dg input::placeholder { color: var(--text-secondary); font-style: italic; opacity: 1; }   /* a hint, never mistaken for a typed value */
 .of-table button.link, .of-table a.link { overflow-wrap: normal; word-break: keep-all; white-space: nowrap; }   /* an action word never splits inside itself */
@@ -118,7 +121,7 @@
 .dg input[data-in$=":jno"] { min-inline-size: 3.5em; inline-size: 4em; }
 .dg input[data-in^="of:vr:grid:"][data-in$=":name"], .dg input[data-in$=":party"], .dg input[data-in$=":desc"] { min-inline-size: 10em; }
 .dg input[data-in^="of:vr:grid:"][data-in$=":name"] { min-inline-size: 14em; }   /* the names of a return's totals, up to the longest language */
-/* A grid with five or more columns needs more room to stay one row per line: below 760 px of its own space it becomes cards too. */
+/* A grid with five or more columns, or four with two of them for long text, needs more room to stay one row per line: below 760 px of its own space it becomes cards too. */
 @container (max-width: 760px) {
   .dg-many > .dg, .dg-many > .dg > tbody, .dg-many > .dg > tbody > tr, .dg-many > .dg > tbody > tr > td { display: block; inline-size: 100%; }
   .dg-many > .dg > thead { display: none; }
@@ -225,13 +228,9 @@
 .ag-doc p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .of-field > .note + button { margin-block-start: 6px; align-self: flex-start; }   /* a button under a field note never touches it (found on Bills in: It is right) */
 /* LynkCRM's customer map: 6 by 5 squares to scale; the numbers are the territories of the table below. It never turns round in a right-to-left language. */
-.fcm-map { position: relative; flex: none; direction: ltr; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding: 4px; inline-size: 100%; max-inline-size: 760px; border: 1px solid var(--border-strong); border-radius: var(--radius-small); overflow: hidden; background: var(--bg-base); }
-.fcm-c { aspect-ratio: 1; min-inline-size: 0; padding: 0; margin: 0; border: 0; border-radius: 0; box-shadow: inset 0 0 0 1px var(--border-subtle); background: none; }
-button.fcm-c { cursor: pointer; background: var(--bg-subtle); } button.fcm-c[aria-pressed="true"] { background: var(--brand-subtle); box-shadow: inset 0 0 0 3px var(--brand-primary); }
-button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
-.fcm-d { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
+.fcm-map { inline-size: 100%; }
 .fcm-n { vertical-align: middle; }
-.fcm-d, .fcm-n { box-sizing: border-box; min-inline-size: 22px; block-size: 22px; padding: 0 4px; display: inline-grid; place-items: center; border-radius: var(--radius-pill); border: 2px solid var(--bg-surface); background: var(--brand-primary); color: var(--on-brand); font: 700 13px/1 var(--font-body); }
+.fcm-n { box-sizing: border-box; min-inline-size: 22px; block-size: 22px; padding: 0 4px; display: inline-grid; place-items: center; border-radius: var(--radius-pill); border: 2px solid var(--bg-surface); background: var(--brand-primary); color: var(--on-brand); font: 700 13px/1 var(--font-body); }
 .sn-label { display: flex; gap: 16px; align-items: center; padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); max-inline-size: 360px; }
 .sn-label .qr-code { flex: 0 0 120px; inline-size: 120px; block-size: 120px; }
 .sn-label p { margin: 4px 0 0; }
@@ -247,3 +246,37 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .dp-list { list-style: none; margin: 0; padding: 0; } .dp-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); } .dp-list li:last-child { border-block-end: 0; } .dp-end { margin-inline-start: auto; }
 .dp-once { border-color: var(--status-warning-border); background: var(--status-warning-bg); }
 .hv-p { margin: 0 0 8px; }   /* the lines about an app on LynkHub */
+/* Continue with LynkOmni on the developer's page: what is still to do, one line each */
+.dp-todo { list-style: none; margin: 0; padding: 0; }
+.dp-todo > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); }
+.dp-todo > li > span { flex: 1 1 12em; min-inline-size: 0; }
+.dp-tick input { accent-color: var(--brand-ink); }
+.of-form > .of-field:has(> textarea) { max-inline-size: none; }
+/* LynkChat's CHAT pages (ts/src/cwview.ts): a printed chat code and the preview of a business's own look */
+.cw-qr { display: inline-block; inline-size: 132px; max-inline-size: 100%; color: var(--on-device-paper); }   /* a code is printed: dark on white paper in both themes, or a phone cannot read it */
+.cw-qr svg { display: block; inline-size: 100%; block-size: auto; }
+.cw-qr .qr-bg { fill: var(--device-paper); }
+.cw-look { flex: none; display: flex; flex-direction: column; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; max-inline-size: 420px; }
+.cw-look p { margin: 0; padding: 12px; overflow-wrap: anywhere; }
+.cw-look-top { font-weight: 700; }
+.cw-look-foot { border-block-start: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.cw-table td { overflow-wrap: anywhere; } .of-table.cw-table td button.link { white-space: normal; word-break: normal; overflow-wrap: anywhere; text-align: start; max-inline-size: 100%; min-inline-size: 0; block-size: auto; }   /* long words in a cell turn onto a new line on a phone */
+.cw-table .acl-acts { flex-wrap: wrap; min-inline-size: 0; }
+.cw-list { inline-size: 100%; padding: 12px 14px; font: inherit; font-weight: 400; line-height: 1.5; resize: vertical; }   /* a list typed or pasted line by line, in the same letters as every other box */
+.cw-listbox { max-inline-size: none; }
+.cw-key { overflow-wrap: anywhere; }
+.cw-phone { max-inline-size: 420px; } .cw-presses { display: flex; flex-direction: column; gap: 8px; margin-block: 12px; }
+.cw-press { display: flex; align-items: center; gap: 12px; min-block-size: 52px; padding: 8px 14px; border: 2px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; text-align: start; overflow-wrap: anywhere; }
+.cw-press .cw-digit { flex: none; min-inline-size: 28px; font-size: 1.25em; font-weight: 700; text-align: center; }   /* each number keeps its own colour, beside the number and the word, never alone */
+.cw-c1 { border-color: var(--status-success-border); background: var(--status-success-bg); color: var(--status-success-text); } .cw-c2 { border-color: var(--status-warning-border); background: var(--status-warning-bg); color: var(--status-warning-text); } .cw-c3 { border-color: var(--status-info-border); background: var(--status-info-bg); color: var(--status-info-text); }
+#cwDesk { display: contents; }
+/* LynkExchange for a business (ts/src/xcdesk.ts): a code that reads left to right, a second line under a name, and the card before a payment. */
+.of-sub { display: block; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; } .xd-code { padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+.xp { margin: 8px 0; display: grid; gap: 8px; } .xp div { display: grid; gap: 2px; } .xp dt { font-weight: 600; } .xp dd { margin: 0; overflow-wrap: anywhere; } .xp-note { display: block; color: var(--text-secondary); font-size: 13px; }
+.xd-step { max-inline-size: 440px; margin-inline: auto; } .xd-list { margin: 0; padding-inline-start: 20px; }
+/* LynkExchange: a money changer sees its own wall board as customers do (ts/src/xcboard.ts) */
+.xb { display: grid; gap: 6px; } .xb h2 { margin: 0; font: 700 16px/1.3 var(--font-heading); } .xb-top { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; justify-content: space-between; } .xb-t { inline-size: 100%; border-collapse: collapse; } .xb-t th, .xb-t td { padding: 6px 4px; text-align: end; border-block-end: 1px solid var(--border-subtle); } .xb-t th:first-child { text-align: start; } .xb-t thead th { font-size: 12px; font-weight: 600; color: var(--text-secondary); } .xb-t td { font-feature-settings: var(--font-feature-tabular); white-space: nowrap; } .xb-foot { overflow-wrap: anywhere; } .xb .notice { display: flex; gap: 8px; align-items: center; margin: 0; }
+.xd-wall { max-inline-size: 560px; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-surface); } .xd-wall .sub { color: var(--text-secondary); font-size: 13px; margin: 0; }
+.ln-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; margin-block: 10px 6px; } .ln-seat { min-block-size: 44px; padding: 0; border: 1px solid var(--border-input); border-radius: var(--radius-small); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }   /* the seats of a bus, by their numbers */
+.ln-seat[aria-pressed="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); } .ln-seat:disabled { background: var(--bg-subtle); color: var(--text-secondary); text-decoration: line-through; cursor: default; } .ln-women, .ln-wheelchair { border-width: 2px; border-style: double; }
+.of-table:not(.of-stack) td:last-child:has(> button) { min-inline-size: 164px; }   /* a button beside a name never breaks inside a word */

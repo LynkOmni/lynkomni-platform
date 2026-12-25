@@ -1,0 +1,1237 @@
+{
+ "version": 1,
+ "agreed": "Owner, 24 December 2026, 23:28: \"Apply all through out LynkOmni ecosystem where applicable\"; 23:31: \"Build LIVE ALERTS here and let M merge\"",
+ "rule": "A live alert is about real life: a person, a place, a vehicle, goods or a machine needs attention. It never says Error or Warning; those words belong to the app's own messages (ts/src/errorbox.ts). Four levels: urgent (red), due (orange), care (yellow), note (grey). Red is an edge and a label, never a full box, and only for now. Seen never closes an alert; done needs a note of what was done. An alert nobody answers calls the next person, and one that somebody took and then left calls again. An urgent alert is never switched off, only answered. A silent alert leaves no sign on the device that sent it. LynkAssist may summarise alerts, never lower, close or decide one. Every kind is here first; screens draw alerts only with ts/src/alertcard.ts on ts/src/alerts.ts (core/alerts.py is the reference).",
+ "levels": {
+  "urgent": {
+   "rank": 0,
+   "answer": true,
+   "priority": "critical",
+   "colour": "red"
+  },
+  "due": {
+   "rank": 1,
+   "answer": true,
+   "priority": "high",
+   "colour": "orange"
+  },
+  "care": {
+   "rank": 2,
+   "answer": false,
+   "priority": "normal",
+   "colour": "yellow"
+  },
+  "note": {
+   "rank": 3,
+   "answer": false,
+   "priority": "low",
+   "colour": "grey"
+  }
+ },
+ "words": {
+  "sos": "urgent",
+  "urgent": "urgent",
+  "overdue": "due",
+  "check_due": "due",
+  "please_check": "due",
+  "allergy": "care",
+  "take_care": "care",
+  "note": "note"
+ },
+ "calling": {
+  "note": "Seconds. The same times as LynkSentry's incidents (catalog/protection.v1.json; tests/test_alerts.py). A place may set shorter times, never longer. A service with its own agreed times, such as LynkMedix, hands them in.",
+  "urgent": {
+   "step": 120,
+   "each": 1,
+   "round": true,
+   "quiet": 600
+  },
+  "due": {
+   "step": 600,
+   "each": 1,
+   "round": true,
+   "quiet": 3600
+  }
+ },
+ "often": {
+  "at_least": 3,
+  "share_percent": 50,
+  "note": "A kind is listed when it came this often and at least this share was not answered at the first call"
+ },
+ "public": {
+  "shows": [
+   "level",
+   "place"
+  ],
+  "never": [
+   "name",
+   "illness",
+   "result",
+   "medicine",
+   "plate",
+   "position"
+  ]
+ },
+ "assist": {
+  "may": [
+   "summarise"
+  ],
+  "never": [
+   "lower",
+   "close",
+   "decide",
+   "answer"
+  ]
+ },
+ "kinds": [
+  {
+   "id": "patient_now",
+   "service": "lynkmedix",
+   "what": "A patient needs someone now",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "health-ward"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "dangerous_result",
+   "service": "lynkmedix",
+   "what": "A test result is past the laboratory lead's limits",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "health-clinic",
+    "health-laboratory"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "medicine_overdue",
+   "service": "lynkmedix",
+   "what": "A medicine was not given in time",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "health-ward"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "signs_due",
+   "service": "lynkmedix",
+   "what": "A patient's signs or care are due",
+   "word": "check_due",
+   "private": true,
+   "shown_in": [
+    "health-ward"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "not_checked_yet",
+   "service": "lynkmedix",
+   "what": "People are waiting whom nobody has checked",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "sample_late",
+   "service": "lynkmedix",
+   "what": "A sample waits longer than the laboratory allows",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "health-laboratory"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "sample_unusable",
+   "service": "lynkmedix",
+   "what": "A sample cannot be used",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-laboratory"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "allergy",
+   "service": "lynkmedix",
+   "what": "The person is allergic to something",
+   "word": "allergy",
+   "private": true,
+   "shown_in": [
+    "health-ward",
+    "health-clinic",
+    "health-pharmacy",
+    "health-my",
+    "health-community"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "medicine_changed",
+   "service": "lynkmedix",
+   "what": "Something changed after the doctor wrote the medicine, or it does not fit the person",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-ward",
+    "health-clinic",
+    "health-pharmacy"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "patient_soon",
+   "service": "lynkmedix",
+   "what": "A patient needs someone very soon",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-ward"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "result_unseen",
+   "service": "lynkmedix",
+   "what": "A result nobody has seen",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-ward"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "ward_care",
+   "service": "lynkmedix",
+   "what": "Everyone must know: no food or drink, keep apart, may fall",
+   "word": "take_care",
+   "private": true,
+   "shown_in": [
+    "health-ward"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "medicine_stopped",
+   "service": "lynkmedix",
+   "what": "A pack is expired, recalled or wrong and must not leave",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-pharmacy"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "not_enough_medicine",
+   "service": "lynkmedix",
+   "what": "There is not enough of a medicine that may be used",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "health-pharmacy"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "fridge_warm",
+   "service": "lynkmedix",
+   "what": "A medicine fridge left its range",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "health-pharmacy"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "sos",
+   "service": "lynksentry",
+   "what": "A person asks for help",
+   "word": "sos",
+   "private": true,
+   "shown_in": [
+    "sentry-control-room",
+    "guard-patrol-phone",
+    "motion-tracker-phone"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "moved_without_owner",
+   "service": "lynksentry",
+   "what": "A vehicle moved while it was watched",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "sentry-control-room",
+    "guard-monitoring-wall"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "towed",
+   "service": "lynksentry",
+   "what": "A vehicle moved with its engine off",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "sentry-control-room",
+    "guard-monitoring-wall"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "tamper",
+   "service": "lynksentry",
+   "what": "A tracker was opened or taken off",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "sentry-control-room",
+    "guard-monitoring-wall"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "jamming",
+   "service": "lynksentry",
+   "what": "A tracker's positions stopped making sense",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "sentry-control-room",
+    "guard-monitoring-wall"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "crash",
+   "service": "lynksentry",
+   "what": "A crash was sensed and nobody answered",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "sentry-control-room",
+    "guard-monitoring-wall"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "zone_breach",
+   "service": "lynksentry",
+   "what": "It left its zone",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "sentry-control-room",
+    "guard-monitoring-wall"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "after_hours",
+   "service": "lynksentry",
+   "what": "It moved outside its hours",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "sentry-control-room",
+    "guard-monitoring-wall"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "power_cut",
+   "service": "lynksentry",
+   "what": "A tracker lost the vehicle's power",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "sentry-control-room",
+    "guard-monitoring-wall"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "gone_silent",
+   "service": "lynksentry",
+   "what": "A tracker stopped reporting",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "sentry-control-room",
+    "guard-monitoring-wall"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "shock",
+   "service": "lynksentry",
+   "what": "It was knocked",
+   "word": "note",
+   "private": false,
+   "shown_in": [
+    "sentry-control-room"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "seal_broken",
+   "service": "lynkguard",
+   "what": "A seal was broken",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "sentry-control-room",
+    "guard-monitoring-wall",
+    "guard-patrol-phone"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "door_opened",
+   "service": "lynkguard",
+   "what": "A door was opened",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "sentry-control-room",
+    "guard-monitoring-wall",
+    "guard-patrol-phone"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "points_missed",
+   "service": "lynkguard",
+   "what": "A patrol missed points",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "guard-patrol-phone"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "pass_differs",
+   "service": "lynkguard",
+   "what": "A vehicle at the gate does not match its pass",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "guard-gate-post"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "vehicle_unsafe",
+   "service": "lynkmotion_land",
+   "what": "A vehicle is marked unsafe",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "motion-driver-phone"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "job_clash",
+   "service": "lynkmotion_land",
+   "what": "Two people marked one job differently",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "motion-dispatch-desk"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "seats_unchecked",
+   "service": "lynkmotion_land",
+   "what": "A bus was closed without every seat checked",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "man_overboard",
+   "service": "lynkmotion_sea",
+   "what": "A person is in the water",
+   "word": "sos",
+   "private": true,
+   "shown_in": [
+    "motion-bridge",
+    "motion-crew-phone",
+    "motion-shore-office"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "anchor_dragged",
+   "service": "lynkmotion_sea",
+   "what": "The boat left the circle around its anchor",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "motion-bridge",
+    "motion-crew-phone",
+    "motion-shore-office"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "no_position",
+   "service": "lynkmotion_sea",
+   "what": "The anchor watch has no good position",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "motion-bridge",
+    "motion-crew-phone",
+    "motion-shore-office"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "too_many_people",
+   "service": "lynkmotion_sea",
+   "what": "More people than the boat may carry",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "motion-bridge",
+    "motion-crew-phone",
+    "motion-shore-office"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "off_route",
+   "service": "lynkmotion_sea",
+   "what": "The boat left its planned way",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "motion-bridge",
+    "motion-crew-phone",
+    "motion-shore-office"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "arrives_late",
+   "service": "lynkmotion_sea",
+   "what": "The boat is later than planned",
+   "word": "overdue",
+   "private": false,
+   "shown_in": [
+    "motion-bridge"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "flight_silent",
+   "service": "lynkmotion_air",
+   "what": "Nobody has heard from a flight past its time",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "motion-flight-ops"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "flight_late",
+   "service": "lynkmotion_air",
+   "what": "A flight is past its time",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "motion-cockpit"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "drone_zone",
+   "service": "lynkmotion_air",
+   "what": "A drone in the air touches a zone it may not",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "motion-drone-pilot"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "drone_late",
+   "service": "lynkmotion_air",
+   "what": "A drone is past its time in the air",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "motion-drone-pilot"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "aircraft_grounded",
+   "service": "lynkmotion_air",
+   "what": "A serious fault is not repaired",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "motion-hangar"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "not_ready_to_fly",
+   "service": "lynkmotion_air",
+   "what": "Something stands against leaving: rest, a certificate or an inspection",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "motion-cockpit",
+    "motion-flight-ops",
+    "motion-drone-pilot",
+    "motion-hangar"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "not_ready_to_sail",
+   "service": "lynkmotion_sea",
+   "what": "Something stands against leaving: rest or a certificate",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "motion-bridge",
+    "motion-crew-phone",
+    "motion-shore-office"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "sea_distress",
+   "service": "lynkmotion_sea",
+   "what": "A boat sent a distress signal",
+   "word": "sos",
+   "private": true,
+   "shown_in": [
+    "owner-web",
+    "merchant-phone"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "boat_silent",
+   "service": "lynkmotion_sea",
+   "what": "Nobody has heard from a boat past its time",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "motion-shore-office"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "parcel_held",
+   "service": "lynktrace",
+   "what": "A parcel is held and must not leave",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "trace-rider-phone"
+   ],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "delivery_late",
+   "service": "lynktrace",
+   "what": "A delivery is past its promised time",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [],
+   "section": "7B",
+   "session": "M4"
+  },
+  {
+   "id": "guest_needs_help",
+   "service": "lynkbooking",
+   "what": "A guest asks for help",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [],
+   "section": "8",
+   "session": "M4"
+  },
+  {
+   "id": "safeguarding",
+   "service": "lynkschool",
+   "what": "A child may be in danger",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [],
+   "section": "9B",
+   "session": "M4"
+  },
+  {
+   "id": "pickup_problem",
+   "service": "lynkschool",
+   "what": "Someone not on the list came for a child",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [],
+   "section": "9B",
+   "session": "M4"
+  },
+  {
+   "id": "home_danger",
+   "service": "lynkproperty",
+   "what": "A leak, gas or fire at a property",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "property-home",
+    "property-care-phone"
+   ],
+   "section": "9B",
+   "session": "M4"
+  },
+  {
+   "id": "intrusion",
+   "service": "lynkcctv",
+   "what": "Someone is in a closed place",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "smoke_seen",
+   "service": "lynkcctv",
+   "what": "A camera may see smoke or fire",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "person_fell",
+   "service": "lynkcctv",
+   "what": "A camera may see a person who fell",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "too_crowded",
+   "service": "lynkcctv",
+   "what": "More people than the place may hold",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "gate_forced",
+   "service": "lynkgate",
+   "what": "A gate was forced",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "gate_stuck",
+   "service": "lynkgate",
+   "what": "A gate does not open or close",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "fuel_leak",
+   "service": "lynkstation",
+   "what": "A leak at a pump or tank",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "tank_low",
+   "service": "lynkstation",
+   "what": "A tank runs low",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "silent_help",
+   "service": "lynkpos",
+   "what": "A person signed in under threat",
+   "word": "sos",
+   "private": true,
+   "shown_in": [],
+   "section": "14",
+   "session": "M5"
+  },
+  {
+   "id": "goods_expired",
+   "service": "lynkstock",
+   "what": "Goods are past their date",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "merchant-phone",
+    "owner-web"
+   ],
+   "section": "14",
+   "session": "M5"
+  },
+  {
+   "id": "nobody_on_request",
+   "service": "lynksupport",
+   "what": "Requests wait with nobody on them",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "support-desk"
+   ],
+   "section": "6",
+   "session": "M2"
+  },
+  {
+   "id": "person_in_danger",
+   "service": "safety",
+   "what": "A report says a person is in danger",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "support-desk"
+   ],
+   "section": "6",
+   "session": "M2"
+  },
+  {
+   "id": "service_down",
+   "service": "status",
+   "what": "A LynkOmni service is down",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [],
+   "section": "6",
+   "session": "M2"
+  },
+  {
+   "id": "not_on_shift",
+   "service": "lynkattend",
+   "what": "A person did not come on shift",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [],
+   "section": "4",
+   "session": "M2"
+  },
+  {
+   "id": "line_too_long",
+   "service": "lynkqueue",
+   "what": "A line is over its limit",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [],
+   "section": "4",
+   "session": "M2"
+  },
+  {
+   "id": "task_late",
+   "service": "lynkproject",
+   "what": "A task is past its day",
+   "word": "overdue",
+   "private": false,
+   "shown_in": [
+    "merchant-phone",
+    "owner-web"
+   ],
+   "section": "4B",
+   "session": "M2"
+  },
+  {
+   "id": "player_needs_help",
+   "service": "lynkbet",
+   "what": "A person asks for help with betting",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [],
+   "section": "9",
+   "session": "M3"
+  },
+  {
+   "id": "order_late",
+   "service": "market",
+   "what": "An order is past its promised time",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [],
+   "section": "7",
+   "session": "M3"
+  },
+  {
+   "id": "ticket_late",
+   "service": "lynksupport",
+   "what": "An answer or a solution on an open ticket is late",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "support-desk"
+   ],
+   "section": "6",
+   "session": "SUPPORT"
+  },
+  {
+   "id": "ticket_near_time",
+   "service": "lynksupport",
+   "what": "An open ticket is close to its promised time",
+   "word": "check_due",
+   "private": true,
+   "shown_in": [
+    "support-desk"
+   ],
+   "section": "6",
+   "session": "SUPPORT"
+  },
+  {
+   "id": "ticket_to_a_person",
+   "service": "lynksupport",
+   "what": "A ticket on a topic that goes straight to a person",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "support-desk"
+   ],
+   "section": "6",
+   "session": "SUPPORT"
+  },
+  {
+   "id": "danger_first",
+   "service": "lynksupport",
+   "what": "Before someone writes: call the emergency services first when a person is in danger",
+   "word": "take_care",
+   "private": false,
+   "shown_in": [
+    "support-page",
+    "support-own"
+   ],
+   "section": "6",
+   "session": "SUPPORT"
+  },
+  {
+   "id": "arrival_help",
+   "service": "lynkmedix",
+   "what": "Somebody at the check-in screen asked for help",
+   "word": "sos",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "arrival_sign",
+   "service": "lynkmedix",
+   "what": "Somebody at the check-in screen has a sign of danger",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "arrival_not_there",
+   "service": "lynkmedix",
+   "what": "Somebody who waits did not come when called",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "next_in_danger",
+   "service": "lynkmedix",
+   "what": "The next person is in danger: staff go to them, a screen never calls them",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "visit_danger",
+   "service": "lynkmedix",
+   "what": "A person at home has a sign of danger",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "health-community"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "visit_not_arrived",
+   "service": "lynkmedix",
+   "what": "A person sent to the clinic did not arrive",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "health-community"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "claim_to_look_at",
+   "service": "lynkmedix",
+   "what": "A claim has something a person at the insurer should look at",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-cover"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "contribution_late",
+   "service": "lynkmedix",
+   "what": "A member's payment to the insurer is late",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "health-cover"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "school_not_found",
+   "service": "lynkschool",
+   "what": "Someone was not found in the emergency roll call",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "owner-web",
+    "merchant-phone",
+    "school-staff-phone"
+   ],
+   "section": "9B",
+   "session": "M4"
+  },
+  {
+   "id": "school_may_not_fetch",
+   "service": "lynkschool",
+   "what": "Someone who may not fetch a learner asked for them at the gate",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "owner-web",
+    "merchant-phone",
+    "school-staff-phone"
+   ],
+   "section": "9B",
+   "session": "M4"
+  },
+  {
+   "id": "school_child_absent",
+   "service": "lynkschool",
+   "what": "A child was marked absent and the guardian is told",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "school-family"
+   ],
+   "section": "9B",
+   "session": "M4"
+  },
+  {
+   "id": "order_to_look_at",
+   "service": "lynkmedix",
+   "what": "An order has something the supplier should look at before answering",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-supply"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "supply_late",
+   "service": "lynkmedix",
+   "what": "An order is later than the supplier promised",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "health-supply"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "arrival_problem",
+   "service": "lynkmedix",
+   "what": "Medicines arrived short, broken, warm or too many",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-supply"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "recall_no_answer",
+   "service": "lynkmedix",
+   "what": "A place has not yet answered a recall",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-supply"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "batch_called_back",
+   "service": "lynkmedix",
+   "what": "The supplier calls a batch back that this place received",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-pharmacy"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "gate_emergency",
+   "service": "lynkgate",
+   "what": "Lanes are open for an emergency",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "gate-lane-booth"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "gate_look",
+   "service": "lynkgate",
+   "what": "Something at a lane does not fit; a person looks before it opens",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "gate-lane-booth",
+    "gate-guard"
+   ],
+   "section": "9",
+   "session": "M5"
+  },
+  {
+   "id": "gate_child_not_listed",
+   "service": "lynkgate",
+   "what": "Someone who is not on the list came for a child",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "gate-guard"
+   ],
+   "section": "9",
+   "session": "M5"
+  }
+ ]
+}

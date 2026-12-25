@@ -23,7 +23,7 @@ test("the bar marks the place of the open page and is gone during a payment", ()
 test("a place's pages are A to Z after its start page; a place with one page has no menu", () => {
   const ids = [...placeMenuHtml(look, { page: "trips", look: "row", of }).matchAll(/nav:([a-z]+)/g)].map((m) => m[1]);
   assert.deepEqual(ids, ["orders", "collect", "tickets", "transactions", "trips"]);
-  assert.equal(placeMenuHtml(look, { page: "scan", look: "row", of }), "");
+  assert.equal(placeMenuHtml(look, { page: "overview", look: "row", of }), "");
   assert.ok(!placeMenuHtml(look, { page: "me", look: "list", of }).includes('nav:me"'), "the Me page does not list itself");
 });
 test("a scan only offers the next step; outside goes through the leaving notice and offline waits", () => {

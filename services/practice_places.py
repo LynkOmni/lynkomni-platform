@@ -77,7 +77,7 @@ class PracticePlaces:
                 if not r or r["kind"] != kind: raise D.ApiError("not_found")
                 return look(r)
             q = {k: v[0] for k, v in parse_qs(urlsplit(path).query).items()}; day = lambda r: time.strftime("%Y-%m-%d", time.gmtime(r["at"]))
-            keep = lambda r: all(look(r).get(k) == q[k] for k in ("state", "project") if k in q and k in F.F["gives"].get(F.reads(kind), {})) and (kind != "pos.sales" or q.get("from", "") <= day(r) <= q.get("to", "9"))
+            keep = lambda r: all(look(r).get(k) == q[k] for k in ("state", "project", "app", "table", "step") if k in q and k in F.F["gives"].get(F.reads(kind), {})) and (kind != "pos.sales" or q.get("from", "") <= day(r) <= q.get("to", "9"))
             why, out = P.page(doc, kind, q.get("after"), look, keep)
             if why: raise D.ApiError(why)
             return out
@@ -89,7 +89,7 @@ class PracticePlaces:
             if id_ and (P.find(doc, id_) or {}).get("kind") != kind: raise D.ApiError("not_found")
             no = F.refused(doc, scope, body, id_)
             if no: raise (KeyError if no[0] == 404 else ValueError)(no[1])
-            body = F.kept(scope, body)
+            body = F.kept(scope, body, P.find(doc, id_) if id_ else None)
         if id_:
             why, r, names = P.change(doc, id_, kind, body or {}, by, int(t)); did = "changed"
             if why: raise D.ApiError(why)

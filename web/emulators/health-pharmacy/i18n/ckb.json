@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "8aba6b113a0c4d8d8f192ce2f74c04efb9dcaf3ad7eb4a0722a343c99a305b53",
+ "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
  "texts": {
   "ma_again": "دووبارە بینووسە",
   "ma_answer": "وەڵامەکەت",
@@ -31,7 +31,7 @@
   "rx_broken": "شکاوە",
   "rx_cancel": "هەڵوەشاندنەوە",
   "rx_changed": "ئەمە گۆڕاوە.",
-  "rx_check": "پشکنین",
+  "rx_check": "بپشکنە",
   "rx_children": "لە منداڵان دوور بێت.",
   "rx_code": "کۆدی سەر پاکەت",
   "rx_coming": "لە ڕێگادایە: {n}",
@@ -46,7 +46,7 @@
   "rx_fridge_warm": "سەلاجەکە {n} خولەک زۆر گەرم بوو.",
   "rx_given": "درا",
   "rx_hand": "ڕادەستی بکە",
-  "rx_held": "ڕاگیراوەکان",
+  "rx_held": "ڕاگیراو",
   "rx_hold": "بیخە لاوە",
   "rx_how_many": "چەند دانە",
   "rx_in_a_bag": "هێشتا لێرەیە، لە کیسەدا",
@@ -119,6 +119,16 @@
   "rx_wrong_pack": "ئەمە پاکەتێکی ترە. بەکاری مەهێنە.",
   "rx_yes_door": "ڕازی بوو بە گەیاندن",
   "rx_your_question": "پرسیارەکەت",
-  "title": "دەرمانخانە"
+  "title": "دەرمانخانە",
+  "rx_from_supplier": "دابینکەر ئەم وەجبەیە دەگەڕێنێتەوە.",
+  "rx_n_sent": "نێردراو: {n}",
+  "rx_s_ordered": "نێردراوەکان",
+  "rx_s_promised": "بەڵێن بۆ {day}",
+  "rx_s_refused": "ڕەتکرایەوە",
+  "rx_s_short": "کەم گەیشت",
+  "rx_s_waits": "چاوەڕێی ئینتەرنێتە",
+  "rx_supplier": "دابینکەری نموونە",
+  "rx_unpack": "گەیشتووەکە بژمێرە",
+  "rx_unpack_how": "هەموو وەجبەیەک بژمێرە. ئەوەی کەمە یان شکاوە بە دابینکەر دەوترێت."
  }
 }

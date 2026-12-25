@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "8aba6b113a0c4d8d8f192ce2f74c04efb9dcaf3ad7eb4a0722a343c99a305b53",
+ "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
  "texts": {
   "ma_again": "もう一度処方する",
   "ma_answer": "あなたの返答",
@@ -31,7 +31,7 @@
   "rx_broken": "破損",
   "rx_cancel": "キャンセル",
   "rx_changed": "内容が変わりました。",
-  "rx_check": "確認",
+  "rx_check": "確認する",
   "rx_children": "子どもの手の届かない所に置いてください。",
   "rx_code": "箱のコード",
   "rx_coming": "入荷予定: {n}",
@@ -46,7 +46,7 @@
   "rx_fridge_warm": "冷蔵庫が{n}分間、温かすぎました。",
   "rx_given": "渡しました",
   "rx_hand": "引き渡す",
-  "rx_held": "保留中",
+  "rx_held": "止めている荷物",
   "rx_hold": "よけておく",
   "rx_how_many": "いくつ",
   "rx_in_a_bag": "まだここにあります（袋の中）",
@@ -119,6 +119,16 @@
   "rx_wrong_pack": "これは別の箱です。使わないでください。",
   "rx_yes_door": "配達に同意済み",
   "rx_your_question": "質問内容",
-  "title": "薬局"
+  "title": "薬局",
+  "rx_from_supplier": "仕入先がこのロットを回収しています。",
+  "rx_n_sent": "送った数：{n}",
+  "rx_s_ordered": "送信済み",
+  "rx_s_promised": "約束の日：{day}",
+  "rx_s_refused": "断られました",
+  "rx_s_short": "届いた数が少ない",
+  "rx_s_waits": "インターネット待ち",
+  "rx_supplier": "見本の仕入先",
+  "rx_unpack": "届いた薬を数える",
+  "rx_unpack_how": "ロットごとに数えてください。足りない数や壊れた数は仕入先に伝わります。"
  }
 }

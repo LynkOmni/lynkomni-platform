@@ -25,9 +25,9 @@ const AB_WHY: Readonly<Record<string, string>> = { locked: "adp_b_locked", own: 
 const AB_NEED: Readonly<Record<string, string>> = { words: "adp_words", photo: "adp_photo", cards: "adp_cards", video: "adp_video", products: "adp_products" };
 
 export class AdButtonPage {
-  side: AdSide = "all"; off: string[] = []; open = ""; find = ""; sets: AdButtonSet[] = []; locked: string[] = []; locking = false; say = ""; saying: "" | "check" | "none" = ""; name = ""; how = false; much: Record<string, string> = {};
+  side: AdSide = "all"; off: string[] = []; open = ""; find = ""; sets: AdButtonSet[] = []; locked: string[] = []; locking = false; say = ""; saying: "" | "check" | "none" = ""; name = ""; how = false; much: Record<string, string> = {}; private before = ""; private now = "";
   constructor(private h: AdButtonHost, readonly areas: readonly AdArea[] = adAreas()) {}
-  fresh(): void { this.side = "all"; this.off = []; this.open = this.find = this.say = this.saying = this.name = ""; this.locking = this.how = false; }
+  fresh(): void { this.side = "all"; this.off = []; this.open = this.find = this.say = this.saying = this.name = ""; this.locking = this.how = false; this.much = {}; this.before = this.now = ""; }
   held(): { side: AdSide; off: string[] } { return { side: this.side, off: [...this.off] }; }
   take(x: { side?: AdSide; off?: string[] }): void { this.side = AB_SIDES.includes(x.side ?? "all") ? x.side ?? "all" : "all"; this.off = (x.off ?? []).filter((a) => typeof a === "string"); }
   rows(): AdAreaRow[] { return adAreaRows(this.areas, this.h.brief(), { ...this.h.ctx(), locked: this.locked }, this.off); }
@@ -43,13 +43,14 @@ export class AdButtonPage {
   private names(t: AdButtonLook["t"]): Record<string, string> { return { ...Object.fromEntries(Object.entries(AB_GROUP).map(([g, w]) => [`group:${g}`, t(w)])), ...Object.fromEntries(this.areas.map((a) => [a.id, this.placeName(t, a.id)])) }; }
   /** Keys on both sides of the button; true when something changed on the page. */
   act(w: string, v: string, t: AdButtonLook["t"]): boolean {
-    if (w === "o_b_side" && v in AB_SIDE) { this.side = v as AdSide; return true; }
+    if (w === "o_b_side" && v in AB_SIDE) { this.side = v as AdSide; this.before = ""; return true; }
+    if (w === "o_b_much") { const [k, m] = v.split("."); if (k && m && m in AD_AREAS.much) this.much[k] = m; return true; }
     if (w === "o_b_open") { this.open = this.open === v ? "" : v; return true; }
     if (w === "o_b_how") { this.how = !this.how; return true; }
     if (w === "o_b_locking") { this.locking = !this.locking && this.h.owner(); return true; }
     if (w === "o_b_tick") {
       if (this.locking) { this.locked = this.locked.includes(v) ? this.locked.filter((x) => x !== v) : [...this.locked, v]; return true; }
-      const a = v.startsWith("group:") ? !this.off.includes(v) && this.rows().some((r) => `group:${r.group}` === v && r.on) : !(this.off.includes(v) || this.off.includes(`group:${this.areas.find((x) => x.id === v)?.group}`)); this.off = adAreaTurn(this.areas, this.off, v, !a); return true;
+      this.before = this.now; const a = v.startsWith("group:") ? !this.off.includes(v) && this.rows().some((r) => `group:${r.group}` === v && r.on) : !(this.off.includes(v) || this.off.includes(`group:${this.areas.find((x) => x.id === v)?.group}`)); this.off = adAreaTurn(this.areas, this.off, v, !a); return true;
     }
     if (w === "o_b_keep") { const n = this.name.trim(); if (n && (this.sets.length < AD_AREAS.sets || this.sets.some((s) => s.name === n))) { this.sets = [...this.sets.filter((s) => s.name !== n), { name: n, ...this.held() }]; this.name = ""; } return true; }
     if (w === "o_b_say") {
@@ -74,13 +75,20 @@ export class AdButtonPage {
     const { t, esc } = L, num = (n: number): string => new Intl.NumberFormat(L.locale).format(n), rows = this.rows(), at = new Map(this.areas.map((a) => [a.id, a.stream])), line = (s: string): string => `<span class="sv-sub">${esc(s)}</span>`;
     const one = (side: AdSide): string => {
       const s = this.share(total, side, least), own = s.cents["lynkomni"] ? adOwnEstimate(s.cents["lynkomni"], [...new Set(s.sent["lynkomni"]!.places.map((p) => at.get(p)!))], [this.h.index()]) : null, g = this.h.guess(s.cents, days), quiet = Object.keys(s.cents).filter((k) => k !== "lynkomni"), says: AdSays = own ?? { seen: null, clicks: null };
-      return `<button type="button" class="${L.btn.secondary} ad-side" aria-pressed="${side === this.side}" data-act="adp:o_b_side:${side}"><strong>${esc(t(AB_SIDE[side]))}</strong>${line(t("adp_b_places", { n: num(adAreasOn(rows, side).length) }))}${s.pay && !Object.keys(s.cents).length ? line(t("adp_b_pay", { n: L.money(s.pay) })) : ""}${says.seen ? line(t("adp_b_est_seen", { a: num(says.seen[0]), b: num(says.seen[1]) })) : ""}${says.clicks ? line(t("adp_b_est_visits", { a: num(says.clicks[0]), b: num(says.clicks[1]) })) : ""}${Object.keys(s.cents).length ? line(g ? t("adp_b_est_got", { a: num(g.low), b: num(g.high) }) : t("adp_b_est_none")) : ""}${quiet.length ? line(t("adp_b_silent", { name: this.short(quiet) })) : ""}</button>`;
+      const sum = says.seen ? `${num(says.seen[0])} – ${num(says.seen[1])}` : says.clicks ? `${num(says.clicks[0])} – ${num(says.clicks[1])}` : ""; if (side === this.side) this.now = sum;      // what a tick changed stands beside the new number
+      return `<button type="button" class="${L.btn.secondary} ad-side" aria-pressed="${side === this.side}" data-act="adp:o_b_side:${side}"><strong>${esc(t(AB_SIDE[side]))}</strong>${line(t("adp_b_places", { n: num(adAreasOn(rows, side).length) }))}${s.pay && !Object.keys(s.cents).length ? line(t("adp_b_pay", { n: L.money(s.pay) })) : ""}${says.seen ? line(t("adp_b_est_seen", { a: num(says.seen[0]), b: num(says.seen[1]) })) : ""}${side === this.side && this.before && this.before !== sum ? line(t("adp_c_was", { n: this.before })) : ""}${says.clicks ? line(t("adp_b_est_visits", { a: num(says.clicks[0]), b: num(says.clicks[1]) })) : ""}${Object.keys(s.cents).length ? line(g ? t("adp_b_est_got", { a: num(g.low), b: num(g.high) }) : t("adp_b_est_none")) : ""}${quiet.length ? line(t("adp_b_silent", { name: this.short(quiet) })) : ""}</button>`;
     };
     const known = this.h.known(), [best, reason] = adAdvice(known, this.h.ctx().mine), s = this.share(total, this.side, least), [good, all] = this.h.right();
-    return `<div class="ad-sides" role="group" aria-label="${esc(t("adp_where"))}">${AB_SIDES.map(one).join("")}</div><p class="sv-note">${esc(reason === "cheaper" ? t("adp_b_cheaper", { name: t(AB_SIDE[best]) }) : t(reason === "begin" ? "adp_b_begin" : "adp_b_learn"))}</p>${s.later.length ? `<p class="sv-note">${esc(t("adp_b_small"))}</p>` : ""}${Object.keys(s.cents).length > 2 ? `<p class="sv-note">${esc(t("adp_b_twice"))}</p>` : ""}${all ? `<p class="sv-note">${esc(t("adp_b_right", { n: num(good), m: num(all) }))}</p>` : ""}`;
+    const alone = Object.values(s.sent).some((x) => x.without.some((a) => this.areas.find((y) => y.id === a && AD_AREAS.itself.some((f) => f.startsWith(y.platform)))));
+    return `<div class="ad-sides" role="group" aria-label="${esc(t("adp_where"))}">${AB_SIDES.map(one).join("")}</div><p class="sv-note">${esc(reason === "cheaper" ? t("adp_b_cheaper", { name: t(AB_SIDE[best]) }) : t(reason === "begin" ? "adp_b_begin" : "adp_b_learn"))}</p>${s.later.length ? `<p class="sv-note">${esc(t("adp_b_small"))}</p>` : ""}${Object.keys(s.cents).length > 2 ? `<p class="sv-note">${esc(t("adp_b_twice"))}</p>` : ""}${alone ? `<p class="sv-note">${esc(t("adp_b_itself"))}</p>` : ""}${this.muchHtml(L, [...Object.keys(s.cents), ...s.later])}${all ? `<p class="sv-note">${esc(t("adp_b_right", { n: num(good), m: num(all) }))}</p>` : ""}`;
   }
   /** The words of the one button (owner, 25 December 2026, 16:19): it follows the choice and says how many places it means. */
   goWord(L: AdButtonLook): string { return `${L.t(AB_GO[this.side])} (${L.t("adp_b_places", { n: new Intl.NumberFormat(L.locale).format(adAreasOn(this.rows(), this.side).length) })})`; }
+  /** Less, normal or more of the budget for each platform chosen; with one platform there is nothing to share. */
+  private muchHtml(L: AdButtonLook, ks: string[]): string {
+    if (ks.length < 2) return ""; const { t, esc } = L, words: Readonly<Record<string, string>> = { less: "adp_b_less", normal: "adp_b_normal", more: "adp_b_most" };
+    return `<h4>${esc(t("adp_b_much"))}</h4><ul class="sv-rows">${ks.map((k) => { const n = k === "lynkomni" ? "LynkOmni" : this.short([k]); return `<li><span class="sv-main"><span class="sv-nm" data-names="off">${esc(n)}</span></span><div class="sv-chips" role="group" aria-label="${esc(n)}">${Object.entries(words).map(([m, w]) => `<button type="button" class="${L.btn.secondary}" aria-pressed="${(this.much[k] ?? "normal") === m}" data-act="adp:o_b_much:${esc(k)}.${m}">${esc(t(w))}</button>`).join("")}</div></li>`; }).join("")}</ul>`;
+  }
   private short(ks: string[]): string { return ks.map((k) => this.areas.filter((a) => a.platform === k).map((a) => a.name)[0]!).join(", "); }
   /** The list under the choice: groups that open, every area with its tick or the reason why it cannot be used. */
   listHtml(L: AdButtonLook, state?: (id: string) => string): string {

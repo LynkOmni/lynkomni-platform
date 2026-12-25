@@ -33,6 +33,42 @@ curl "https://api.lynkomni.com/v1/attendance/people" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## attendance:people.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| place | text | No |
+| state | text | No |
+
+## attendance:checkins.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| person | text | No |
+| place | text | No |
+| in_at | time | No |
+| out_at | time | Yes |
+| minutes | whole | Yes |
+
+## attendance:visitors.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| place | text | No |
+| in_at | time | No |
+
+## attendance:hours.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| from_day | day | No |
+| to_day | day | No |
+| minutes | whole | No |
+
 ## What your server can hear about
 
 | Notice | Record |

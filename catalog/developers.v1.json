@@ -180,7 +180,7 @@
   "fields": 40,
   "longest_text": 500,
   "values": 400,
-  "deep": 4,
+  "deep": 6,
   "page": 50,
   "longest_step_days": 366,
   "unused_days": 90,
@@ -225,12 +225,22 @@
    "chat.messages": {
     "new": "MessagePosted",
     "fixed": true
+   },
+   "chat.conversations": {
+    "new": "ConversationOpened"
+   },
+   "pos.orders": {
+    "new": "OutsideOrderPlaced",
+    "change": "OutsideOrderMoved"
+   },
+   "ops.records": {
+    "new": "OwnRecordChanged",
+    "change": "OwnRecordChanged"
    }
   },
   "not_records": [
    "tracking",
    "reports",
-   "exports",
    "usage",
    "webhooks"
   ],
@@ -301,7 +311,19 @@
       "kind": "permanent",
       "role": "cashier"
      }
-    ]
+    ],
+    [
+     "chat.conversations",
+     {
+      "channel": "chat",
+      "customer": "sample-4",
+      "text": "Where is my order?"
+     }
+    ],
+    ["ops.apps", {"name": "Sample repair desk", "tables": [{"id": "jobs", "name": "Jobs", "fields": [{"id": "what", "name": "What is broken", "kind": "text", "required": true}, {"id": "hours", "name": "Hours", "kind": "number", "places": 1}, {"id": "urgent", "name": "Urgent", "kind": "yes_no"}],
+     "steps": [{"id": "new", "name": "New", "to": ["check"], "who": ["owner", "manager", "staff"], "needs": ["hours"]}, {"id": "check", "name": "Check", "to": ["done", "new"], "who": ["owner", "manager"], "approve": true}, {"id": "done", "name": "Done", "to": [], "who": []}],
+     "see": {"owner": "all", "manager": "all", "accountant": "all", "staff": "all"}, "edit": ["owner", "manager", "staff"]}]}],
+    ["queue.places", {"sections": ["GEN"]}]
    ]
   }
  },
@@ -658,6 +680,24 @@
    "api": "chat",
    "scope": "conversations.read",
    "record": "conversation_id"
+  },
+  {
+   "type": "OwnRecordChanged",
+   "api": "ops",
+   "scope": "records.read",
+   "record": "record_id"
+  },
+  {
+   "type": "OutsideOrderPlaced",
+   "api": "pos",
+   "scope": "orders.read",
+   "record": "order_id"
+  },
+  {
+   "type": "OutsideOrderMoved",
+   "api": "pos",
+   "scope": "orders.read",
+   "record": "order_id"
   },
   {
    "type": "DocumentSigned",

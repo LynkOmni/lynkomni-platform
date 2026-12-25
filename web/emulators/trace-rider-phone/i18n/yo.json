@@ -28,14 +28,14 @@
   "trr_n_wait": "Tọ́jú rẹ̀ fún ìsinsìnyí",
   "trr_next": "Kí ló kàn?",
   "trr_not_loaded": "A kò tíì dì í",
-  "trr_not_yours": "Ẹrù yìí kò sí nínú ìrìn rẹ. Fi í sílẹ̀ ní ṣọ́ọ̀bù.",
+  "trr_not_yours": "Ẹrù yìí kò sí nínú ìrìn yín. Ẹ fi í sílẹ̀ ní ṣọ́ọ̀bù.",
   "trr_out": "Ó ti jáde fún ìfijíṣẹ́",
   "trr_p_address_problem": "Ìṣòro àdírẹ́sì",
   "trr_p_damaged": "Ó ti bàjẹ́",
   "trr_p_nobody_home": "Kò sí ẹnikẹ́ni nílé",
   "trr_p_refused": "A kò gbà á",
   "trr_paid": "Owó ọwọ́ tí a gbà",
-  "trr_pay_first": "Gba owó náà kọ́kọ́, lẹ́yìn náà fi ẹrù lé wọn lọ́wọ́.",
+  "trr_pay_first": "Ẹ gba owó náà kọ́kọ́, lẹ́yìn náà ẹ fi ẹrù lé wọn lọ́wọ́.",
   "trr_piece": "Àpò {n}",
   "trr_round": "Àwọn ẹrù láti fi jíṣẹ́: {n}",
   "trr_s_held": "Àwọn tí a dá dúró",
@@ -44,7 +44,7 @@
   "trr_stops": "Ìdúró",
   "trr_today": "Òní",
   "trr_why_code": "Kóòdù yẹn kò tọ́. Ìgbìyànjú tó kù: {n}",
-  "trr_why_locked": "Kóòdù márùn-ún kò tọ́. Kọ́kọ́ fi kóòdù tuntun ránṣẹ́ sí olùgbà.",
-  "trr_why_seal": "Tẹ èdìdì gbogbo àpò tí a fi èdìdì dì. A kì í lo èdìdì lẹ́ẹ̀mejì."
+  "trr_why_locked": "Kóòdù márùn-ún kò tọ́. Ẹ kọ́kọ́ fi kóòdù tuntun ránṣẹ́ sí olùgbà.",
+  "trr_why_seal": "Ẹ tẹ èdìdì gbogbo àpò tí a fi èdìdì dì. A kì í lo èdìdì lẹ́ẹ̀mejì."
  }
 }

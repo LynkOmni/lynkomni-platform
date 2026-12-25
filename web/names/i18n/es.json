@@ -34,7 +34,7 @@
   "nm_essential": "Facturas y conectividad",
   "nm_exchange": "Cambio de divisas",
   "nm_familiar": "Mantener las palabras sencillas entre paréntesis",
-  "nm_familiar_note": "Cuando usas mucho un servicio, sus paréntesis se retiran. Su nota se queda.",
+  "nm_familiar_note": "Cuando usa mucho un servicio, sus paréntesis se retiran. Su nota se queda.",
   "nm_faq": "Preguntas y respuestas",
   "nm_feedback": "Opiniones del producto",
   "nm_files": "Documentos y firma",
@@ -90,7 +90,7 @@
   "nm_trace": "Seguimiento de pedidos y entregas",
   "nm_vcard": "Tarjetas virtuales",
   "nm_vote": "Votación",
-  "nm_welcome_start": "Empieza aquí",
-  "nm_welcome_title": "Te damos la bienvenida a {name}"
+  "nm_welcome_start": "Empiece aquí",
+  "nm_welcome_title": "Le damos la bienvenida a {name}"
  }
 }

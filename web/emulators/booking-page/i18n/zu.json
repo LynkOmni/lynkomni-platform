@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "texts": {
+  "bc_m_bad": "Ithikithi lakho alikhokhelwe. Khokha futhi ku-{address}",
+  "bc_m_hello": "Siyakwamukela! Iminyango ivulwa ngo-14:00.",
+  "bc_m_thanks": "Ngiyabonga, sobonana.",
+  "title": "LynkBooking"
+ }
+}

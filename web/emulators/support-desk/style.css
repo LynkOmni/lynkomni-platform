@@ -37,15 +37,13 @@
 .sud-item.on { background: var(--brand-subtle); }
 .sud-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; }
 .sud-chip { display: inline-block; padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font: 600 12px var(--font-body); }
-.sud-chip.sud-at_risk { background: var(--status-warning-bg); border-color: var(--status-warning-border); }
-.sud-chip.sud-missed { background: var(--status-danger-bg); border-color: var(--status-danger-border); }
 .sud-chip.sud-met { background: var(--status-success-bg); border-color: var(--status-success-border); }
 .sud-clocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .sud-clock, .sud-block { padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .sud-clock p { font-size: 13px; } .sud-clock .sud-ch { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; }
 .sud-track { block-size: 8px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; }
 .sud-fill { display: block; block-size: 8px; border-radius: var(--radius-pill); background: var(--brand-primary); }
-.sud-fill.sud-at_risk { background: var(--status-warning-text); } .sud-fill.sud-missed { background: var(--status-danger-text); } .sud-fill.sud-met { background: var(--status-success-text); }
+.sud-fill.sud-at_risk, .sud-fill.sud-missed { background: var(--status-warning-text); } .sud-fill.sud-met { background: var(--status-success-text); }
 .sud-block h3 { margin: 0; font: 700 15px var(--font-heading); color: var(--text-primary); }
 .sud-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .sud-only { font-size: 13px; }
@@ -77,3 +75,14 @@
 .sul-rows li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 .sul-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; } .sul-bars li { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) 2em; align-items: center; gap: 8px; }
 [aria-pressed="true"].btn { background: var(--brand-subtle); border-color: var(--brand-ink); }
+/* the ticket board and the tools of one ticket (SUPPORT, 2026-12-25) */
+.tb-board { display: flex; flex-direction: column; gap: 12px; }
+.tb-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.tb-filters { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.tb-facts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; color: var(--text-primary); }
+.tb-plan { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 8px; }
+
+/* care for the team: a rest, practice and what the person asked for */
+.stc-rest { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-block-end: 12px; } .stc-rest p { margin: 0; flex: 1 1 200px; text-align: start; color: var(--text-primary); }
+.stc-list { margin: 0; padding-inline-start: 20px; color: var(--text-primary); } .stc-list li { overflow-wrap: anywhere; }
+.field textarea { min-block-size: 84px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 14px/1.4 var(--font-body); resize: vertical; }

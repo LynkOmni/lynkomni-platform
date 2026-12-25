@@ -269,6 +269,17 @@ def _check(p):
     return wrap(p, doc + seal + phone, 2)
 
 
+@scene("support")
+def _support(p):
+    """LynkSupport: a ticket with its steps, one done, one under way and one to come, beside an answer bubble inside a headset."""
+    ticket = path("M58 74h118v26a12 12 0 0 0 0 24v52h-118v-52a12 12 0 0 0 0-24z", fill=p.surface) + path("M76 92h58", stroke=p.ink, stroke_width=5, stroke_linecap="round")
+    steps = circ(84, 124, 8, p.accent, stroke="none") + check(84, 125, 8, p.on_accent) + circ(84, 154, 8, p.accent_soft) + path("M104 124h46M104 154h34", stroke=p.ink2, stroke_width=4, stroke_linecap="round")
+    band = path("M198 128a42 42 0 0 1 84 0", stroke=p.ink, stroke_width=6, stroke_linecap="round")
+    ears = rr(188, 122, 18, 32, 7, p.accent) + rr(274, 122, 18, 32, 7, p.accent) + path("M283 156v6q0 16-18 16h-14", stroke=p.ink, stroke_width=4, stroke_linecap="round") + circ(246, 178, 5, p.ink, stroke="none")
+    bubble = path("M216 112h48q6 0 6 6v26q0 6-6 6h-30l-10 10v-10h-8q-6 0-6-6v-26q0-6 6-6z", fill=p.accent_soft) + path("M222 126h36M222 138h22", stroke=p.accent_ink, stroke_width=3.5, stroke_linecap="round")
+    return wrap(p, ticket + steps + band + ears + bubble, 4)
+
+
 @scene("attendance")
 def _attendance(p):
     """LynkAttend: a door device with a PIN keypad and a fingerprint, a clock for the time in, and a check mark."""

@@ -2,11 +2,16 @@
 service's own functions and rules. The front door (services/developers.py) has already checked the key, the business's yes, the plan, the speed and
 the repeat; here nothing is decided again and nothing is copied. An answer never holds a name, a contact, a PIN, a face, pay or a position; money is
 whole minor units with its currency; lists come 50 at a time. A permission without a function here says "coming soon", never a made-up answer."""
-import base64, calendar, itertools, time
+import base64, calendar, datetime as dt, itertools, json, time
 from urllib.parse import parse_qs, unquote, urlsplit
-from core import api_fields as F, developers as D
+from services import translation as TR
+from services.assist_connect import ConnectAssist
+from uuid import uuid4
+from core import api_fields as F, developers as D, market as MK, surveys as SV
+from people import common
 
 from core.tracking_pass import to_epcis
+from services.contact_centre import APP, SAYS as CHAT_SAYS
 from services.sealed_codes import SAYS as SEAL_SAYS
 from services.track_passes import SAYS as PASS_SAYS
 PAGE = D.REG["practice"]["page"]
@@ -63,16 +68,11 @@ def register(p):
             out.append({"id": x["sale_id"], "made_at": _epoch(e["ts"]), "currency": x["currency"], "total_minor": x["total"], "tax_minor": x["tax_total"], "discount_minor": x["discount_total"], "returned_minor": back.get(x["sale_id"], 0), "voided": x["sale_id"] in gone,
                         "lines": [{"product": l["product_id"], "quantity_thousandths": l["quantity_milli"], "unit_minor": l["unit_price"], "total_minor": l["line_total"]} for l in x["lines"]]})
         return out
-    def products(m, q):
-        out = {}
-        for e in store.of(m, "ProductCreated", "ProductUpdated", "ProductArchived"):
-            x = e["payload"]; r = out.get(x["product_id"])
-            if e["type"] == "ProductCreated": out[x["product_id"]] = {"id": x["product_id"], "name": x["name"], "unit": x["unit"], "price_minor": x["price"], "currency": x["currency"], "barcode": x.get("barcode"), "sku": x.get("sku"), "tracks_stock": x["track_stock"], "archived": False, "changed_at": _epoch(e["ts"])}
-            elif r and e["type"] == "ProductArchived": r.update(archived=True, changed_at=_epoch(e["ts"]))
-            elif r:
-                for a, b in x["changes"].items(): r.update({{"price": "price_minor", "track_stock": "tracks_stock"}.get(a, a): b} if a != "tax_code" else {})
-                r["changed_at"] = _epoch(e["ts"])
-        return list(out.values())
+    goods = p.outside_goods
+    def product(i, r): return {"id": i, "name": r["name"], "unit": r["unit"], "price_minor": r["price"], "currency": r["currency"], "barcode": r["barcode"], "sku": r["sku"], "tracks_stock": bool(r["track_stock"]), "archived": r["archived"], "waiting": r["waiting"], "changed_at": _epoch(r["at"])}
+    def products(m, q): return [product(i, r) for i, r in goods.known(m).items()]
+    def send_product(m, b, i=None): i = goods.send(m, {{"price_minor": "price", "tracks_stock": "track_stock"}.get(k, k): v for k, v in b.items()}, i); return product(i, goods.known(m)[i])
+    writes("pos:catalog.write", send_product, lambda m, i, b: send_product(m, b, i))
     def shifts(m, q):
         out = {}
         for e in store.of(m, "ShiftOpened", "ShiftClosed"):
@@ -94,6 +94,14 @@ def register(p):
             elif t == "ReturnRecorded": [move(e, l["product_id"], l["quantity_milli"]) for l in x["lines"] if l["restock"]]
         return [{"id": k, "quantity_thousandths": v, "below_nothing": v < 0, "changed_at": at[k]} for k, v in level.items()]
     reads("pos:sales.read", sales); reads("pos:catalog.read", products); reads("pos:shifts.read", shifts); reads("stock:stock.read", stock)
+    def hold(m, b):
+        if b["product"] not in goods.known(m): raise KeyError("there is no such product")
+        return goods.hold(m, b["product"], b["quantity_thousandths"], b["order"], next((x["quantity_thousandths"] for x in stock(m, {}) if x["id"] == b["product"]), 0))
+    outside = p.outside_orders
+    def outside_order(o): return {"id": o["id"], "channel": o["channel"], "number": o["ref"], "state": o["step"], "way": o["way"], "paid": o["paid"], "total_minor": o["total_minor"], "currency": o["currency"], "reason": o["why"], "answer_by": o["at"] + MK.ANSWER_S if o["step"] == "placed" else None, "sale": o["sale"], "made_at": o["at"], "changed_at": o["changed"], "lines": o["lines"]}
+    reads("pos:orders.read", lambda m, q: [outside_order(o) for o in outside.of(m) if q.get("state") in (None, o["step"])])
+    writes("pos:orders.write", lambda m, b: outside_order(outside.place(m, b["channel"], b["number"], b["way"], b["paid"], b["lines"])), lambda m, i, b: outside_order(outside.cancel(m, i)))
+    reads("stock:holds.read", lambda m, q: goods.holds(m)); writes("stock:holds.write", hold, lambda m, i, b: goods.let_go(m, i))
 
     # ---- LynkInv
     def invoice(i, v): return {"id": i, "number": f"{v['series']}{v['number']}", "customer": v["customer"], "state": p.invoicing.state(i), "currency": v["currency"], "net_minor": v["net_minor"], "tax_minor": v["tax_minor"], "total_minor": v["total_minor"], "paid_minor": v["paid_minor"], "credited_minor": v["credited_minor"], "owed_minor": p.invoicing.outstanding(i), "issued_at": int(v["issued_at"]), "due_at": int(v["due_at"])}
@@ -176,10 +184,21 @@ def register(p):
     db = store.db
     reads("queue:places.read", lambda m, q: [{"id": x, "sections": [r[0] for r in db.execute("select code from qu_sections where place=? order by code", (x,))]} for x in p.queue.places(m)])
     reads("queue:waits.read", lambda m, q: [{"id": x, "sections": [{k: s[k] for k in ("section", "waiting", "longest_wait_minutes", "open_counters")} for s in p.queue.live(m, x)["sections"]]} for x in p.queue.places(m)])
-    reads("queue:tickets.read", lambda m, q: [{"id": r[0], **p.queue.ticket(r[0])} for r in db.execute("select ticket_id from qu_tickets where merchant=? order by rowid", (m,)).fetchall()])
+    def asked(i, section): return {"id": i, "number": "", "section": section, "state": "asked", "position": None, "about_minutes": None, "counter": None}
+    def take_ticket(m, b):
+        """A request from another system. The place's own queue gives the number a moment later; until then the ticket is asked for, never made up."""
+        if b["place"] not in p.queue.places(m): raise KeyError("there is no such place")
+        if b["section"] not in {r[0] for r in db.execute("select code from qu_sections where place=?", (b["place"],))}: raise ValueError(F.QUEUE_SAYS["section"])
+        if "@" not in b["contact"] and sum(c.isdigit() for c in b["contact"]) < 6: raise ValueError(F.QUEUE_SAYS["contact"])
+        r = p.queue.join(m, b["place"], b["section"], "link", b["contact"].strip(), b.get("language") or "en")
+        if r["state"] != "sent": raise ValueError(F.QUEUE_SAYS.get(r.get("reason"), "the queue gives no ticket now"))
+        return asked(r["join_id"], b["section"])
+    def ticket(i): v = p.queue.ticket(i); return {"id": i, "number": v["number"], "section": v["section"], "state": v["state"], "position": v.get("place"), "about_minutes": v.get("about_minutes"), "counter": v.get("counter_id")}
+    reads("queue:tickets.read", lambda m, q: [ticket(r[0]) for r in db.execute("select ticket_id from qu_tickets where merchant=? order by rowid", (m,)).fetchall()] + [asked(x["join_id"], x["section"]) for at in p.queue.places(m) for x in p.queue.pending(at)])
+    writes("queue:tickets.write", take_ticket)
     reads("attendance:people.read", lambda m, q: [{"id": x["member_id"], "place": x["place_id"], "state": x["state"]} for x in p.attendance.live(m)["people"]])
-    reads("attendance:checkins.read", lambda m, q: [dict(zip(("id", "person", "place", "in_at", "out_at", "minutes"), r)) for r in db.execute("select record_id,member,place,in_at,out_at,minutes from at_records where merchant=? order by rowid", (m,)).fetchall()])
-    reads("attendance:visitors.read", lambda m, q: [{"id": x["visitor_id"], "place": x["place_id"], "in_at": x["in_at"]} for x in p.attendance.inside(m)["visitors"]])
+    reads("attendance:checkins.read", lambda m, q: [dict(zip(("id", "person", "place", "in_at", "out_at", "minutes"), (*r[:3], int(r[3]), r[4] and int(r[4]), r[5]))) for r in db.execute("select record_id,member,place,in_at,out_at,minutes from at_records where merchant=? order by rowid", (m,)).fetchall()])
+    reads("attendance:visitors.read", lambda m, q: [{"id": x["visitor_id"], "place": x["place_id"], "in_at": int(x["in_at"])} for x in p.attendance.inside(m)["visitors"]])
     def surveys(m): return db.execute("select survey_id,kind,state,by from sv_surveys where merchant=? order by rowid", (m,)).fetchall()
     reads("survey:surveys.read", lambda m, q: [{"id": i, "kind": k, "state": st} for i, k, st, _ in surveys(m)]); reads("survey:results.read", lambda m, q: [{"id": i, **p.survey.results(m, i, by)} for i, _, _, by in surveys(m)])
     votes = lambda m: own(p.vote.votes, m)
@@ -244,6 +263,28 @@ def register(p):
         return passing(p.track_passes.add, m, i, b["step"], at=b.get("at"), **{k: b.get(k) for k in ("country", "place", "to")})
     d.route("trace:passes.read", passes); writes("trace:passes.write", make_pass, grow_pass)
 
+    # ---- LynkChat: conversations, queues, people's statuses and reply times; never a note, a contact or a card number
+    def said(fn, *a, **k):
+        try: return fn(*a, **k)
+        except ValueError as e: raise ValueError(CHAT_SAYS.get(e.args[0], str(e.args[0])))
+    chat = p.contact
+    def talks(m, q):
+        words = q.get("with") == "messages"; l = [c for c in chat.of(m).convs.values() if q.get("state") in (None, c["state"]) and q.get("customer") in (None, c["customer"])]
+        return [chat.shown(m, c, words=words) for c in reversed(l)]
+    def begin(m, b):
+        mark = p.chat_world.helper_for(d.agents._agent(d.via), b["customer"]) if d.via else None
+        r = said(chat.receive, m, b["channel"], b["customer"], b["text"], b.get("lang") or "en", b.get("subject") or "", b.get("priority"), b.get("ref")); p.chat_world.marked(chat.of(m), r, mark); return chat.shown(m, chat.of(m).convs[r["conv"]])
+    def tell(m, b):
+        mark = p.chat_world.helper_for(d.agents._agent(d.via)) if d.via else None
+        r = said(chat.answer, m, b["conversation"], APP, b["text"], b.get("kind") or "public"); p.chat_world.marked(chat.of(m), {**r, "conv": b["conversation"]}, mark); return {"id": r["id"], "conversation": b["conversation"], "answered": r["answered"], "hidden": r.get("masked", [])}
+    reads("chat:conversations.read", talks); reads("chat:queues.read", lambda m, q: chat.queues(m)); reads("chat:statuses.read", lambda m, q: chat.people(m)); writes("chat:messages.write", tell)
+    writes("chat:conversations.write", begin, lambda m, i, b: chat.shown(m, said(chat.move, m, i, APP, b.get("state"), b.get("tags"), b.get("group"), b.get("note"))))
+    writes("chat:statuses.write", lambda m, b: said(chat.status, m, b["person"], b["status"], b.get("custom")))
+
+    # ---- a business's own apps: their plans and records, with the rights of a member of staff
+    own_apps = p.own_apps
+    reads("ops:apps.read", lambda m, q: own_apps.apps(m)); reads("ops:records.read", lambda m, q: own_apps.records(m, q.get("app"), q.get("table"), q.get("step"))); writes("ops:records.write", own_apps.write, lambda m, i, b: own_apps.write(m, b, i))
+
     # ---- LynkCheck: the results a business may act on, each with its reasons, never as an accusation
     reads("check:checks.read", lambda m, q: [{"id": x["record"], "service": x["service"], "kind": x["kind"], "result": x["check"]["result"] if isinstance(x["check"], dict) else x["check"], "reasons": x["reasons"]} for x in p.checks.please_check(m)])
     def sealed(fn, *a):
@@ -253,6 +294,129 @@ def register(p):
         if "code" not in q: return p.sealed_codes.of(m)
         r = sealed(p.sealed_codes.check, q["code"]); return [r] if r else []
     reads("check:codes.read", codes); writes("check:codes.write", lambda m, b: sealed(p.sealed_codes.seal, m, b["sha256"]), lambda m, i, b: p.sealed_codes.withdraw(m, i))
+
+    # ---- the shop on LynkMarket: its items, orders, returns, problems and reviews; never who bought, an address or a hand-over code
+    k = p.market
+    def item(x): shop = p.business.db.execute("select username from biz where lynkoid=?", (x["merchant"],)).fetchone(); return {"id": x["id"], "name": x["name"], "text": x["text"] or None, "category": x["category"], "price_minor": x["price"], "currency": x["currency"], "live": x["live"], "ways": F.listed_ways(x), "unit": x["unit"], "product": x["product"], "barcode": x["code"], "on_hand_thousandths": x["on_hand_milli"]}
+    def list_item(m, b, i=None):
+        x = {a: v for a, v in b.items() if v is not None}; old = {}
+        if i is not None:
+            if (k.listings.get(i) or {}).get("merchant") != m: raise KeyError("there is no such record")
+            old = item(k.listings[i])
+        n = {**old, **x}; why = F.listing_says(n)
+        if why: raise ValueError(why)
+        i = k.put(m, n["name"], n["category"], n["price_minor"], n.get("text") or "", x.get("ways") or (k.listings[i]["ways"] if i else None), n.get("unit"), n.get("on_hand_thousandths"), i, n.get("product"), n.get("barcode"))
+        if n.get("live") is False: k.take_down(m, i)
+        return item(k.listings[i])
+    def orders(m, q): return [{"id": o["id"], "code": o["code"], "state": o["step"], "way": o["way"], "pay": o["pay"], "total_minor": o["total"], "currency": o["currency"], "refund": None if o["refund"] == "none" else o["refund"], "placed_at": int(o["placed_at"]), "lines": [{"listing": l["listing"], "name": l["name"], "quantity_thousandths": l["qty_milli"], "price_minor": l["price"]} for l in o["lines"]]} for o in k.orders.values() if o["merchant"] == m and o["placed_at"] and q.get("state") in (None, o["step"])]
+    reads("storefront:listings.read", lambda m, q: [item(x) for _, x in own(k.listings, m)]); writes("storefront:listings.write", list_item, lambda m, i, b: list_item(m, b, i)); reads("storefront:orders.read", orders)
+    reads("storefront:returns.read", lambda m, q: [{"id": i, "order": r["order"], "listing": r["listing"], "state": r["step"], "who_pays": r["who_pays"]} for i, r in own(k.returns, m)])
+    reads("storefront:problems.read", lambda m, q: [{"id": i, "order": r["order"], "kind": r["kind"], "wants": r["want"], "state": r["step"], "listings": sorted(r["picked"]), "answer_by": int(r["at"] + 3600 * MK.PROBLEMS["answer_hours"]) if r["step"] == "open" else None} for i, r in own(k.problems, m)])
+    reads("storefront:reviews.read", lambda m, q: [{"id": i, "listing": r["listing"], "stars": r["stars"], "text": r["text"] or None, "answer": r["answer"]} for i, r in own(k.reviews, m) if not r["removed"]])
+
+    # ---- time, hours, documents, exports, answers, exchanges: figures and states, never who
+    reads("projects:time.read", lambda m, q: [{"id": i, "project": v["project"], "minutes": v["minutes"], "billable": v["billable"], "approved": v["approved"], "billed": v["billed"]} for i, v in own(p.projects.time, m) if q.get("project") in (None, v["project"])])
+    def day(q, name, usual):
+        try: return dt.date.fromisoformat(q[name]) if name in q else usual
+        except ValueError: raise ValueError(f"{name} is a day such as 2027-01-31") from None
+    def hours(m, q):
+        """The minutes each person worked between two days, both included; this month so far when none are named."""
+        today = dt.datetime.fromtimestamp(time.time(), dt.timezone.utc).date(); b = day(q, "to", today); a = day(q, "from", b.replace(day=1))
+        if not 0 <= (b - a).days <= 366: raise ValueError("from comes before to, and at most 366 days are asked at once")
+        n = lambda x: x.toordinal() - common.EPOCH_DAY; return [{"id": x["member_id"], "from_day": a.isoformat(), "to_day": b.isoformat(), "minutes": p.attendance.hours(m, x["member_id"], n(a), n(b))} for x in p.attendance.live(m)["people"]]
+    reads("attendance:hours.read", hours)
+    def paper(i, v): return {"id": i, "what": "document_request", "state": v["state"], "document": v["doc"], "wanted": v["kind"], "due_day": v["due"], "signers": None, "signed": None}
+    def papers(m, q):
+        asked = [{"id": i, "what": "signature_request", "state": p.files.state(i), "document": v["document"], "wanted": None, "due_day": time.strftime("%Y-%m-%d", time.gmtime(v["until"])), "signers": len(v["signers"]), "signed": len(v["signed"])} for i, v in own(p.files.requests, m)]
+        return asked + [paper(i, v) for i, v in own(p.files.doc_requests, m)]
+    def want_paper(m, b): i = p.files.request_document(m, "api", b["wanted"], b["due_day"], b.get("record_kind") or "other", b.get("record")); return paper(i, p.files.doc_requests.get(i))
+    def end_paper(m, i, b):
+        if (p.files.doc_requests.get(i) or {}).get("merchant") != m: raise KeyError("there is no such record")
+        try: p.files.answer_request(m, i, "api", result=b["state"])
+        except PermissionError as e: raise ValueError(str(e)) from None          # nobody is stopped: the request is simply past this
+        return paper(i, p.files.doc_requests.get(i))
+    reads("documents:documents.read", papers); writes("documents:documents.write", want_paper, end_paper)
+    reads("analytics:exports.read", lambda m, q: [{"id": i, "every": x["every"], "format": x["format"], "next_days": p.stats.next_exports(i)} for i, x in own(p.stats.exports, m)])
+    def answers(m, q):
+        """Single answers of a survey with at least the smallest group: numbers and choices; typed words stay with the business, and an anonymous answer has only its day."""
+        out = []
+        for i, _, _, by in surveys(m):
+            if q.get("survey") not in (None, i) or not SV.can_show(len(rows := p.survey._rows(m, i, by))): continue
+            hidden = p.survey._sv(i)["anonymous"]; out += [{"id": r["answer_id"], "survey": i, "way": r["way"], "at": int(r["at"] // 86400 * 86400 if hidden else r["at"]), "answers": [{"question": a, "number": v.get("number"), "choice": v.get("choice"), "written": bool(v.get("text"))} for a, v in r["answers"].items()]} for r in rows]
+        return out
+    reads("survey:answers.read", answers)
+    reads("exchange:transfers.read", lambda m, q: [{"id": o["public_id"], "kind": o["kind"], "state": o["state"], "amount_minor": o["amount"], "currency": o["from"], "to_amount_minor": o.get("to_amount", o["to_amount_quoted"]), "to_currency": o["to"], "part_minor": o["part"], "practice": o["practice"]} for _, o in own(p.exchange_office.orders, m)])
+    reads("exchange:recipients.read", lambda m, q: [{"id": a.split("|", 1)[1]} for a, _ in p.exchange_office.payees.items() if a.startswith(m + "|")])
+
+    # ---- LynkHR's new person (the name goes to the vault and never comes back) and LynkVote's new vote (set up only: people lock its roll and open it)
+    def join_staff(m, b): i = p.hr.add(m, "api", b["kind"], b["start_day"], b["name"], b.get("role") or "staff", branch=b.get("branch"), department=b.get("department")); return next(x for x in staff(m, {}) if x["id"] == i)
+    def make_vote(m, b):
+        if F.choices_say(b["choices"]): raise ValueError(F.choices_say(b["choices"]))
+        i = p.vote.create(m, "api", b["kind"], b["method"], b["choices"]); return {"id": i, "kind": b["kind"], "state": p.vote.votes[i]["state"]}
+    writes("hr:staff.write", join_staff); writes("voting:votes.write", make_vote)
+    reads("developer:apps.read", lambda m, q: [{"id": i, "name": n, "on": o == "on", "permissions": json.loads(sc), "made_at": int(at)} for i, n, sc, o, at in d.db.execute("select app,name,scopes,state,at from dv_apps where own=? order by at", (m,)).fetchall()])
+    def used(m, method, path, body):
+        """How many calls the business's own apps made on each day of a month, those that were refused among them."""
+        if method != "GET": raise D.ApiError("wrong_method")
+        _, q = _ask(path); month = q.get("month") or time.strftime("%Y-%m", time.gmtime())
+        try: a = dt.date.fromisoformat(month + "-01")
+        except ValueError: raise ValueError("month is a month such as 2027-01") from None
+        z = (a.replace(day=28) + dt.timedelta(days=4)).replace(day=1); at = lambda x: calendar.timegm(x.timetuple()); days = {}
+        for day_, n, no in d.db.execute("select cast(l.at/86400 as integer), count(*), sum(l.status>=400) from dv_log l join dv_apps x on x.app=l.app where x.own=? and l.env='live' and l.at>=? and l.at<? group by 1 order by 1", (m, at(a), at(z))): days[time.strftime("%Y-%m-%d", time.gmtime(day_ * 86400))] = {"calls": n, "refused": no}
+        return {"month": month, "days": days, "calls": sum(x["calls"] for x in days.values())}
+    d.route("developer:usage.read", used)
+    def shop(m, method, path, body):
+        """What everyone sees of a shop: its name, how much it sells and its stars; one that is closed or deleted is not here."""
+        one, _ = _ask(path)
+        if method != "GET" or one is None: raise D.ApiError("wrong_method")
+        who = p.market_pages.answer("/" + one.lstrip("@").lower())
+        if who.get("status") != 200 or "shop" not in who: raise KeyError("there is no such shop")
+        l = [x for x in k.listings.values() if x["merchant"] == who["shop"] and MK.shown(x)]; return {"id": one.lstrip("@").lower(), "name": k.shop_name(who["shop"]), "url": p.market_pages.home(who["shop"]), "listings": len(l), "reviews": sum(x.get("reviews", 0) for x in l)}
+    d.route("usernames:shops.read", shop)
+
+    # ---- payments as the tills and the provider wrote them: an electronic one counts only as confirmed when the provider said so
+    def payments(m, q):
+        out = {}
+        for e in store.of(m, "PaymentRecorded", "PaymentStatusChanged"):
+            x = e["payload"]
+            if e["type"] == "PaymentRecorded": out[x["payment_id"]] = {"id": x["payment_id"], "sale": x["sale_id"], "method": x["method"], "amount_minor": x["amount"], "currency": x["currency"], "state": x["status"], "made_at": _epoch(e["ts"]), "changed_at": _epoch(e["ts"])}
+            elif x["payment_id"] in out: out[x["payment_id"]].update(state=x["to_status"], changed_at=_epoch(e["ts"]))
+        return [r for r in out.values() if q.get("state") in (None, r["state"])]
+    reads("payments:payments.read", payments)
+
+    # ---- LynkOmni's own translation engine: every text passes services/translation.run or comes back as it was, and only translated ones are charged
+    def translate(m, b):
+        if F.texts_say(b): raise ValueError(F.texts_say(b))
+        src, l, eng = b.get("source") or "en", b["texts"], p.translator
+        if eng is None: raise D.ApiError("coming_soon")                                    # it opens with the engine's own server (ledger later item translation_server)
+        d.spend(m, "translated_characters", sum(map(len, l)), only_ask=True)
+        got = TR.run(eng, l, src, b["to"]); done = [x is not None for x, _, _ in got]; n = sum(len(t) for t, ok in zip(l, done) if ok)
+        if n: d.spend(m, "translated_characters", n)
+        return {"source": src, "to": b["to"], "texts": [{"text": x if ok else t, "translated": ok, "why": None if ok else "the engine was not sure enough, so your own words came back"} for t, (x, _, _), ok in zip(l, got, done)], "characters": n}
+    writes("translation:texts.write", translate)
+
+    # ---- LynkAssist's questions across services: figures from the records with their source; what a manager may not see is left out and said so
+    def ask(m, b):
+        d.spend(m, "assistant_questions", 1, p.billing.entitlement(m, "lynkassist").get("ai_questions"))
+        r = ConnectAssist(p, m, "api", "api").do("api", "api", "manager", "ask_across", kind=b["question"])["result"]
+        return {"question": b["question"], "parts": [{"part": k, **v} for k, v in r["parts"].items()], "left_out": r["hidden"], "label": r["label"]}
+    writes("assistant:assist.ask", ask)
+    def draft_plan(m, b):
+        """A plan for an invoice that is late: only a suggestion. Nobody is told and nothing is kept until a person agrees it with the customer."""
+        v = p.invoicing.inv.get(b["invoice"])
+        if v is None or v["merchant"] != m: raise KeyError("there is no such invoice")
+        if F.instalments_say(b.get("instalments")): raise ValueError(F.instalments_say(b["instalments"]))
+        o = p.invoicing.outstanding(b["invoice"])
+        if o <= 0: raise ValueError("nothing is owed on this invoice")
+        return {"invoice": b["invoice"], "owed_minor": o, "instalments": F.in_parts(o, b.get("instalments") or 3), "state": "suggestion"}
+    writes("assistant:drafts.write", draft_plan)
+    def send_survey(m, b):
+        """The business's open survey for this moment, for one customer of another system: a code that works once. Its address and sending stay with LynkSurvey."""
+        if not F.reachable(b["contact"]): raise ValueError("a survey goes to an email address or a phone number")
+        r = p.survey.ask_after(m, "api", contact_ref=p.survey.vault.put(uuid4().hex, "contact", b["contact"].strip()))
+        if not r: raise ValueError("no open survey is set to follow another system")
+        return {"survey": r["survey_id"], "code": r["code"]}
+    writes("survey:surveys.write", send_survey)
 
     # ---- the trackers of each service: the steps a customer may see, by the public id or the record's own
     def trackers(kinds):

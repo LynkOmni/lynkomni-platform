@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "de",
+ "native": "Deutsch",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Abstimmungsseite",
+  "vp_chair": "Den neuen Vorsitz wählen",
+  "vp_con": "Bester Marktstand",
+  "vp_motion": "Sonntags öffnen",
+  "vp_no": "Nein",
+  "vp_order": "Welches Projekt zuerst?",
+  "vp_pet": "Ein sicherer Überweg an der Schule",
+  "vp_pet_text": "Kinder überqueren jeden Morgen eine viel befahrene Straße.",
+  "vp_r_against": "Das Personal braucht einen Ruhetag.",
+  "vp_r_for": "Familien haben an dem Tag frei.",
+  "vp_s1": "Mehr Abendkurse",
+  "vp_s2": "Niedrigere Jahresbeiträge",
+  "vp_s3": "Ein neuer Spielplatz",
+  "vp_yes": "Ja"
+ }
+}

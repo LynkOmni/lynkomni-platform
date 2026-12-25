@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "Beslut om dig",
   "sfr_again": "Anmäl något annat",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Varför ska vi ändra det?",
   "sfr_ask_online": "Du kan skicka detta när du är online igen.",
   "sfr_attached": "Du anmäler: {what}",
+  "sfr_call": "Ring {number}",
+  "sfr_call_in": "Nödnummer i {country}:",
   "sfr_check": "Följ en anmälan",
   "sfr_check_go": "Visa",
   "sfr_check_hint": "Numret vi gav dig",
@@ -88,6 +90,7 @@
   "sfr_send": "Skicka anmälan",
   "sfr_sent": "Tack. Ditt anmälningsnummer är {id}.",
   "sfr_sent_next": "Spara numret om du vill fråga om din anmälan.",
+  "sfr_stay": "Var trygg",
   "sfr_text": "Berätta mer, om du vill",
   "sfr_text_hint": "De bad mig betala med ett presentkort",
   "sfr_thing": "Vad vill du anmäla?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "Tillverkaren sa till oss att väskan är en kopia.",
   "sfr_x_item": "Läderväska",
   "sfr_x_restored": "Kvittot visar att väskan är äkta.",
-  "title": "Säkerhetssida",
-  "sfr_call": "Ring {number}",
-  "sfr_call_in": "Nödnummer i {country}:",
-  "sfr_stay": "Var trygg"
+  "title": "Säkerhetssida"
  }
 }

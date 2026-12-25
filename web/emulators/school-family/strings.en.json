@@ -1,0 +1,23 @@
+{
+ "fam_title": "My children at school",
+ "fam_plan": "Study plan",
+ "fam_best": "Best subject: {subject}",
+ "fam_grow": "Most room to grow: {subject}",
+ "fam_up": "{subject} went up by {share}",
+ "fam_down": "{subject} went down by {share}",
+ "fam_absent": "{name} was marked absent today.",
+ "fam_absent_how": "Call the school if this is not right.",
+ "fam_eve": "The day before the exam",
+ "fam_rest": "Days without study",
+ "fam_plan_note": "A suggestion from the exam days and the marks so far. Move the days as you like.",
+ "fam_no_exams": "No exams are planned.",
+ "fam_no_card": "There is no report card to see yet.",
+ "fam_fetch": "Who may fetch {name}",
+ "fam_sample": "Sample family. Nothing here is real.",
+ "fam_no_place": "The school never shows where a child is.",
+ "fam_pay_wait": "Waiting for the payment provider. It counts once they confirm.",
+ "fam_agree": "What you agreed to",
+ "fam_yes": "I agree",
+ "fam_stop": "Take it back",
+ "fam_nothing": "There is nothing to see here."
+}

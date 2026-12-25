@@ -19,7 +19,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/hr/staff | hr:staff.read |
 | GET /v1/hr/staff/{record} | hr:staff.read |
 | POST /v1/hr/staff | hr:staff.write |
-| PATCH /v1/hr/staff/{record} | hr:staff.write |
 | GET /v1/hr/leave | hr:leave.read |
 | GET /v1/hr/leave/{record} | hr:leave.read |
 | POST /v1/hr/leave | hr:leave.write |
@@ -49,11 +48,11 @@ curl "https://api.lynkomni.com/v1/hr/staff" \
 ```
 
 ```
-curl -X POST "https://api.lynkomni.com/v1/hr/leave" \
+curl -X POST "https://api.lynkomni.com/v1/hr/staff" \
   -H "Authorization: Bearer $LYNKOMNI_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
-  -d '{"staff":"sample-9","kind":"annual","half_days":2,"first_day":"2027-03-01","last_day":"2027-03-01"}'
+  -d '{"kind":"part_time","start_day":"2027-02-01","name":"Sample person","role":"cashier"}'
 ```
 
 ## hr:staff.read
@@ -67,6 +66,17 @@ curl -X POST "https://api.lynkomni.com/v1/hr/leave" \
 | branch | text | Yes |
 | department | text | Yes |
 | left | yesno | No |
+
+## hr:staff.write
+
+| Field | Type | Optional |
+|---|---|---|
+| kind | text | No |
+| start_day | day | No |
+| name | text | No |
+| role | text | Yes |
+| branch | text | Yes |
+| department | text | Yes |
 
 ## hr:leave.read
 

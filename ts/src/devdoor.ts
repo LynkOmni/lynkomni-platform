@@ -19,7 +19,7 @@ export interface DoorNote { at: number; tool: string; outcome: "done" | "refused
 export interface DevAgent { id: string; name: string; person: string; level: DoorLevel; perDay: number; on: boolean; place: string; waits: DoorWait[]; log: DoorNote[] }
 
 const DOOR_FIELDS = { type: "object", description: "Fields of the record. Whole numbers only: money in its smallest unit.", additionalProperties: { type: ["string", "integer", "boolean", "null", "array", "object"] }, minProperties: 1, maxProperties: DEVELOPERS.practice.fields }, DOOR_RECORD = { type: "string", description: "The record's number." };
-const DOOR_KIND: Record<string, string> = { text: "string", day: "string", whole: "integer", money: "integer", list: "array", object: "object" };
+const DOOR_KIND: Record<string, string> = { text: "string", day: "string", whole: "integer", money: "integer", yesno: "boolean", list: "array", object: "object" };
 /** The fields a permission takes, named one by one so an agent knows what to send; free when no list is published yet. */
 function doorFields(scope: string, changing = false): { type: string } {
   const schema = (w: Record<string, string>, name: string): { type: string } & Record<string, unknown> => ({ type: "object", properties: Object.fromEntries(Object.entries(w).map(([k, t]) => { const pick = devChoices(`${name} ${k}`), inside = devLines(`${name} ${k}`); return [k, { type: DOOR_KIND[t.replace("?", "")], ...(pick ? { enum: pick } : {}), ...(inside ? { items: schema(inside, `${name} ${k}`) } : {}) }]; })), required: Object.keys(w).filter((k) => !w[k]!.endsWith("?")), additionalProperties: false });

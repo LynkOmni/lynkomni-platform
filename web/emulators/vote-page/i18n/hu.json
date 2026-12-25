@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Szavazóoldal",
+  "vp_chair": "Az új elnök megválasztása",
+  "vp_con": "A legjobb piaci stand",
+  "vp_motion": "Nyitva vasárnap",
+  "vp_no": "Nem",
+  "vp_order": "Melyik projekt legyen az első?",
+  "vp_pet": "Biztonságos átkelő az iskolánál",
+  "vp_pet_text": "A gyerekek minden reggel forgalmas úton kelnek át.",
+  "vp_r_against": "A dolgozóknak kell egy pihenőnap.",
+  "vp_r_for": "A családok aznap ráérnek.",
+  "vp_s1": "Több esti tanfolyam",
+  "vp_s2": "Alacsonyabb éves díj",
+  "vp_s3": "Új játszótér",
+  "vp_yes": "Igen"
+ }
+}

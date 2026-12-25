@@ -1,0 +1,176 @@
+{
+ "cases": [
+  {
+   "in": [
+    [
+     {
+      "subject": "Maths",
+      "bp": 7500,
+      "missing": []
+     },
+     {
+      "subject": "Art",
+      "bp": 9100,
+      "missing": []
+     },
+     {
+      "subject": "Music",
+      "bp": 7499,
+      "missing": []
+     },
+     {
+      "subject": "French",
+      "bp": 4999,
+      "missing": []
+     },
+     {
+      "subject": "Sport",
+      "bp": 5000,
+      "missing": []
+     },
+     {
+      "subject": "Science",
+      "bp": null,
+      "missing": [
+       "Lab"
+      ]
+     }
+    ],
+    20,
+    9500
+   ],
+   "out": {
+    "strong": [
+     "Art",
+     "Maths"
+    ],
+    "grow": [
+     "French"
+    ],
+    "here_bp": 9500,
+    "missing": 1
+   }
+  },
+  {
+   "in": [
+    [
+     {
+      "subject": "S0",
+      "bp": 9000,
+      "missing": []
+     },
+     {
+      "subject": "S1",
+      "bp": 9000,
+      "missing": []
+     },
+     {
+      "subject": "S2",
+      "bp": 9000,
+      "missing": []
+     },
+     {
+      "subject": "S3",
+      "bp": 9000,
+      "missing": []
+     },
+     {
+      "subject": "S4",
+      "bp": 9000,
+      "missing": []
+     }
+    ],
+    3,
+    0
+   ],
+   "out": {
+    "strong": [
+     "S0",
+     "S1",
+     "S2"
+    ],
+    "grow": [],
+    "here_bp": 0,
+    "missing": 0
+   }
+  },
+  {
+   "in": [
+    [
+     {
+      "subject": "S0",
+      "bp": 0,
+      "missing": []
+     },
+     {
+      "subject": "S1",
+      "bp": 100,
+      "missing": []
+     },
+     {
+      "subject": "S2",
+      "bp": 200,
+      "missing": []
+     },
+     {
+      "subject": "S3",
+      "bp": 300,
+      "missing": []
+     },
+     {
+      "subject": "S4",
+      "bp": 400,
+      "missing": []
+     }
+    ],
+    1,
+    10000
+   ],
+   "out": {
+    "strong": [],
+    "grow": [
+     "S0",
+     "S1",
+     "S2"
+    ],
+    "here_bp": 10000,
+    "missing": 0
+   }
+  },
+  {
+   "in": [
+    [
+     {
+      "subject": "A",
+      "bp": null,
+      "missing": [
+       "x",
+       "y"
+      ]
+     }
+    ],
+    0,
+    null
+   ],
+   "out": {
+    "strong": [],
+    "grow": [],
+    "here_bp": null,
+    "missing": 2
+   }
+  },
+  {
+   "in": [
+    [],
+    0,
+    null
+   ],
+   "out": {
+    "strong": [],
+    "grow": [],
+    "here_bp": null,
+    "missing": 0
+   }
+  }
+ ]
+}

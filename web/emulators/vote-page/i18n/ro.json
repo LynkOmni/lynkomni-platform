@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Pagina de vot",
+  "vp_chair": "Alegeți noua conducere",
+  "vp_con": "Cea mai bună tarabă",
+  "vp_motion": "Deschis duminica",
+  "vp_no": "Nu",
+  "vp_order": "Care proiect întâi?",
+  "vp_pet": "O trecere sigură lângă școală",
+  "vp_pet_text": "Copiii traversează în fiecare dimineață un drum aglomerat.",
+  "vp_r_against": "Personalul are nevoie de o zi de odihnă.",
+  "vp_r_for": "Familiile sunt libere în acea zi.",
+  "vp_s1": "Mai multe cursuri seara",
+  "vp_s2": "Cotizații anuale mai mici",
+  "vp_s3": "Un loc de joacă nou",
+  "vp_yes": "Da"
+ }
+}

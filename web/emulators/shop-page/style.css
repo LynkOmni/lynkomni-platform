@@ -98,3 +98,5 @@
 .mk-mine { max-inline-size: 180px; } .mk-mine .ph-pic, .mk-pic .ph-pic { display: block; inline-size: 100%; } .mk-pic { overflow: hidden; }
 /* The buyer's own hand-over code (ts/src/marketcare.ts) */
 .mk-hand { display: grid; gap: 10px; justify-items: start; } .mk-hand p { margin: 0; } .mk-code { font: 700 32px/1.2 var(--font-body); letter-spacing: 6px; }
+.mk-shop button { display: inline-flex; align-items: center; gap: 6px; margin-block-start: 8px; }
+.mk-tick { display: flex; align-items: center; gap: 10px; min-block-size: 44px; } .mk-tick input { inline-size: 22px; block-size: 22px; flex: none; accent-color: var(--brand-ink); } .mk-card > .who { grid-column: 1 / -1; }

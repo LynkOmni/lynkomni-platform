@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "Qammanta kamachisqakuna",
   "sfr_again": "Hukta willay",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Imaraykutaq tikraykuman?",
   "sfr_ask_online": "Hukmanta internetpi kaspa kachayta atinki.",
   "sfr_attached": "Kaymanta willachkanki: {what}",
+  "sfr_call": "{number} man waqyay",
+  "sfr_call_in": "{country} suyupi usqay yanapay yupay:",
   "sfr_check": "Willakuyta qatipay",
   "sfr_check_go": "Rikuchiy",
   "sfr_check_hint": "Qusqayku yupay",
@@ -88,6 +90,7 @@
   "sfr_send": "Willakuyta kachay",
   "sfr_sent": "Añay. Willakuyniykip yupaynin {id}.",
   "sfr_sent_next": "Kay yupayta waqaychay willakuyniykimanta tapunaykipaq.",
+  "sfr_stay": "Allin waqaychasqa kay",
   "sfr_text": "Munaspaqa astawan willawayku",
   "sfr_text_hint": "Suñay tarjetawan pagay niwarqanku",
   "sfr_thing": "Imamantataq willayta munanki?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "Ruraqmi niwarqanku kay wayaqa yanqa rikchakuq kasqanta.",
   "sfr_x_item": "Qara wayaqa",
   "sfr_x_restored": "Recibom rikuchin wayaqa chiqap kasqanta.",
-  "title": "Allin kaypaq p'anqa",
-  "sfr_call": "{number} man waqyay",
-  "sfr_call_in": "{country} suyupi usqay yanapay yupay:",
-  "sfr_stay": "Allin waqaychasqa kay"
+  "title": "Allin kaypaq p'anqa"
  }
 }

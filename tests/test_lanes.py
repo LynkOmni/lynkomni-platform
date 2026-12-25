@@ -30,6 +30,7 @@ class Lanes(unittest.TestCase):
 
     def test_every_session_named_exists(self):
         named = set(lanes.SERVICES.values()) | set(lanes.REG["across"].values()) | {w["session"] for w in lanes.WAITING}
+        named |= {x for k in ("services", "tables", "features") for x in lanes.OWN[k].values()}
         for s in lanes.SECTIONS.values():
             named |= {s["lead"], *s.get("services", {}).values(), *s.get("tables", {}).values()}
         self.assertEqual(named - set(lanes.SESSIONS), set())
@@ -37,6 +38,12 @@ class Lanes(unittest.TestCase):
         for n, s in lanes.SECTIONS.items():
             self.assertEqual(set(s.get("tables", {})) - tables, set(), f"section {n} names a build table that does not exist")
             self.assertEqual(set(s.get("services", {})) - set(lanes.SERVICES), set(), n)
+
+    def test_a_session_of_its_own_comes_before_the_section(self):
+        for n in ("7", "8", "9", "14"):
+            self.assertEqual([lanes.session_for(n, x) for x in ("lynkbooking", "lynksupport", "lynkchat")], ["BOOK", "SUP", "CHAT"], n)
+            self.assertEqual([lanes.session_for_table(n, t) for t in ("64.11", "64.12")], ["BOOK", "BOOK"], n)
+        self.assertEqual({x: lanes.SERVICES[x] for x in lanes.OWN["services"]}, lanes.OWN["services"])
 
     def test_an_approved_service_is_registered_or_waiting(self):
         """A service named in a build table is in the names register, or listed under waiting with its session, tasks and leader."""

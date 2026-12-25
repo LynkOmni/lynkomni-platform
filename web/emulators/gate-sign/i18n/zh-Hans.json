@@ -1,0 +1,11 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "64c17431bd9ac6dc24eb491a65603bf7b22f834f01fe9a1879be3ab63d86d631",
+ "texts": {
+  "title": "LynkGate: 车道指示牌"
+ }
+}

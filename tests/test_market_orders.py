@@ -28,6 +28,7 @@ class Orders(unittest.TestCase):
         from services.platform import Platform
         self.p = Platform(); self.k = self.p.market; self.m, self.other = str(uuid.uuid4()), str(uuid.uuid4())
         self.p.business.create(self.m, "Shop", "shop", "XX", "USD", now=T0); self.p.business.create(self.other, "Other", "shop", "XX", "USD", now=T0)
+        from services.deliverers import verify_in_sandbox; verify_in_sandbox(self.p.deliverers, "rider", now=T0)
         self.k.set_shop(self.m, own={"rule": "fixed", "fee": 1500, "by": "own_rider"}, show_offers=True, pays_up_to=5000)
         self.rice = self.k.put(self.m, "Rice", "pantry", 30000, on_hand_milli=5000, now=T0); self.oil = self.k.put(self.m, "Oil", "pantry", 50000, now=T0)
         self.n = 0
@@ -43,6 +44,15 @@ class Orders(unittest.TestCase):
         self.k.provider_answer(v["payment"], True, now=T0 + 9); self.k.provider_answer(v["payment"], False, now=T0 + 10)      # a repeat changes nothing
         v = self.k.view("b1", v["order"]); self.assertEqual((v["step"], v["paid"]), ("placed", 60000)); self.assertRegex(v["code"], r"^LOORD-")
         self.assertEqual(self.k.listings[self.rice]["on_hand_milli"], 3000); self.assertEqual(len(self.of("MarketOrderPlaced")), 1)
+
+    def test_only_a_deliverer_who_passed_every_check_is_offered_whatever_the_caller_says(self):
+        d = self.p.deliverers; items = [{"listing": self.rice, "qty_milli": 1000}]; ask = lambda **k: self.k.quote(self.m, items, "delivery", choice="rider", offers=[{"id": "rider", "verified": False, "fee": 1000}], now=T0, **k)
+        self.assertEqual(ask()["choice"]["by"], "matched")                                     # the checks say yes, not the caller
+        self.assertEqual(self.k.quote(self.m, items, "delivery", choice="new", offers=[{"id": "new", "verified": True, "fee": 1}], now=T0)["why"], "no_delivery")
+        v = self.buy(37000, pay="cash", way="delivery", offers=OFFER, choice="rider", items=items)   # 300.00 + 70.00
+        o = v["order"]; self.k.shop_moves(self.m, o, "accepted", now=T0); self.k.shop_moves(self.m, o, "ready", now=T0); d.remove("rider", "v1", "verifier", "licence ended", now=T0)
+        with self.assertRaises(ValueError): self.k.shop_moves(self.m, o, "on_the_way", now=T0)  # a check that ended since the order holds it
+        self.assertEqual(ask()["why"], "no_delivery")
 
     def steps(self, kind, rec): return [x["step"] for x in self.p.c.store.of(self.m, "TrackingStepReached") for x in [x["payload"]] if (x["kind"], x["record"]) == (kind, rec)]
 

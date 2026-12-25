@@ -1,0 +1,645 @@
+"""LynkChat's CHAT additions in the cloud (locked 25 December 2026; rules core/chat_world.py, catalog/chat-world.v1.json).
+
+The cloud judges for itself what a device already showed: chat links and guests, the month's conversations, answers written without
+internet (each once, a second answer held for its writer), what two sides agreed, who may be written to first, and offers to people
+who said yes. Words are kept only sealed away in the vault, never in a table here, an event or a log. The owner is told at 80 of 100
+and when the limit is reached; nobody is refused and nothing is charged without the owner's own yes. A business is never told that a
+person stopped or blocked it. Times are whole minutes since 1970 (UTC)."""
+import hashlib
+import json
+import re
+import secrets
+import time
+
+from core import chat_jobs as J
+from core import chat_world as W
+from core.secrethash import lookup_digest
+from identity.arrive_safe import uuid7
+from services.billing import CHAT_LIMITS
+
+OWNER_ROLES = ("owner",)
+
+
+def _own(i):
+    """A record's own reference in an event: it opens nothing by itself."""
+    return i.split("-", 1)[1]
+
+
+class ChatWorld:
+    def __init__(s, platform):
+        s.p, s.db = platform, platform.c.store.db
+        s.db.executescript("""
+        create table if not exists cw_link(business text, link text, place text, name text, is_on int default 1, uses int default 0, primary key(business, link));
+        create table if not exists cw_guest(guest text primary key, business text, link text, device text, lang text, conv text, contact text, last int);
+        create table if not exists cw_write(guest text, at int);
+        create table if not exists cw_msg(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, customer int, words text, at int, answered text, unique(business, ref));
+        create table if not exists cw_held(business text, ref text, conv text, by_whom text, words text, why text, primary key(business, ref));
+        create table if not exists cw_use(business text, month text, used int default 0, extra int default 0, charged int default 0, told text default '[]', primary key(business, month));
+        create table if not exists cw_agree(id text primary key, state text, a text, words text, business text, conv text);
+        create table if not exists cw_sender(id text primary key, since int, sent int default 0, bad int default 0, state text default 'ok', decided_by text, appeal text default 'none');
+        create table if not exists cw_mark(id text, mark text, primary key(id, mark));
+        create table if not exists cw_person(person text primary key, zone text, child int);
+        create table if not exists cw_yes(person text, business text, what text, primary key(person, business, what));
+        create table if not exists cw_reached(id text, day int, person text, primary key(id, day, person));
+        create table if not exists cw_got(person text, offer text, business text, at int, primary key(person, offer, business));
+        create table if not exists cw_job(id text primary key, kind text, business text, about text, sealed text, open int default 1, link text);
+        create table if not exists cw_side(id text primary key, business text, conv text, with_kind text, with_id text);
+        create table if not exists cw_side_line(n integer primary key autoincrement, side text, by_whom text, words text, file text, at int);
+        create table if not exists cw_path(id text primary key, business text, name text, draft text, made_by text, tried text, running text, approved_by text);
+        create table if not exists cw_look(business text primary key, full text, kept_until int);
+        create table if not exists cw_name(business text primary key, name text);
+        create table if not exists cw_branch(business text, branch text, spec text, taken int default 0, primary key(business, branch));
+        create table if not exists cw_device(device text primary key, who text, at int, lost int default 0);
+        create table if not exists cw_step(conv text primary key, who text, step text, at int);
+        create table if not exists cw_staff(id text, business text, ended int, primary key(id, business));
+        create table if not exists cw_moved(business text, ref text, name text, primary key(business, ref));
+        create table if not exists cw_closed(business text primary key, at int);
+        create table if not exists cw_helper(agent text, day int, n int, primary key(agent, day));
+        create index if not exists cw_job_link on cw_job(link); create index if not exists cw_msg_conv on cw_msg(business, conv, n); create index if not exists cw_write_guest on cw_write(guest, at);
+        """)
+
+    def _one(s, q, *a):
+        return s.db.execute(q, a).fetchone()
+
+    def _plan(s, business):
+        return s.p.billing.tier(business, "lynkchat")
+
+    # ---- links and guests ------------------------------------------------------------------------------------------------------------
+    def add_link(s, business, place, name):
+        if place not in W.REACH["link_places"]: return {"ok": False, "why": "place"}
+        if not name.strip(): return {"ok": False, "why": "empty"}
+        most = CHAT_LIMITS[s._plan(business)]["links"]
+        if most is not None and s._one("select count(*) from cw_link where business=? and is_on=1", business)[0] >= most: return {"ok": False, "why": "plan"}
+        link = f"ln-{s._one('select count(*) from cw_link where business=?', business)[0] + 1}"
+        with s.db: s.db.execute("insert into cw_link(business, link, place, name) values(?,?,?,?)", (business, link, place, name.strip()))
+        return {"ok": True, "id": link}
+
+    def switch_link(s, business, link, on):
+        """A code that was switched off still opens the business's chat; it only stops counting towards the plan."""
+        with s.db: return {"ok": s.db.execute("update cw_link set is_on=? where business=? and link=?", (int(on), business, link)).rowcount == 1}
+
+    def scan(s, business, link, device, lang, at):
+        """device is the phone's own random number, never a serial number. The same phone on the same link goes on with the same chat."""
+        if not s._one("select 1 from cw_link where business=? and link=?", business, link): return {"ok": False, "why": "link"}
+        g = s._one("select guest from cw_guest where business=? and link=? and device=? and ?-last<=?", business, link, device, at, W.REACH["guest_days"] * W.DAY)
+        if g: return {"ok": True, "guest": g[0]}
+        guest = "gu-" + secrets.token_hex(8)
+        with s.db:
+            s.db.execute("insert into cw_guest values(?,?,?,?,?,?,?,?)", (guest, business, link, device, lang, None, None, at))
+            s.db.execute("update cw_link set uses=uses+1 where business=? and link=?", (business, link))
+        return {"ok": True, "guest": guest}
+
+    def guest_write(s, guest, ref, text, at):
+        g = s._one("select business, conv from cw_guest where guest=?", guest)
+        if not g: return {"ok": False, "why": "guest"}
+        if not text.strip(): return {"ok": False, "why": "empty"}
+        business, conv = g; key = f"{guest}|{ref}"
+        if s._one("select 1 from cw_msg where business=? and ref=?", business, key): return {"ok": True, "conv": conv, "again": True}
+        if s._one("select count(*) from cw_write where guest=? and at>?", guest, at - 1)[0] >= W.REACH["guest_writes_per_minute"]: return {"ok": False, "why": "slow_down"}
+        new = conv is None; conv = conv or uuid7()
+        with s.db:
+            s.db.execute("delete from cw_write where guest=? and at<=?", (guest, at - 1))
+            s.db.execute("insert into cw_write values(?,?)", (guest, at))
+            s.db.execute("update cw_guest set conv=?, last=? where guest=?", (conv, at, guest))
+        s._keep(business, conv, key, guest, True, text, at)
+        return {"ok": True, "conv": conv, **({"use": s.conversation(business, at)} if new else {})}
+
+    def leave_contact(s, guest, ref):
+        """Only the vault's reference, never the address or the number."""
+        if not re.fullmatch(r"pii_[0-9a-f]+", ref): return {"ok": False, "why": "vault"}
+        with s.db: return {"ok": s.db.execute("update cw_guest set contact=? where guest=?", (ref, guest)).rowcount == 1}
+
+    def seen_by(s, guest):
+        """What a business sees of a guest: whether an answer can reach them, never how."""
+        g = s._one("select contact from cw_guest where guest=?", guest)
+        return {"name": "guest" if g else "", "reach": bool(g and g[0]), "contact": None}
+
+    # ---- messages and answers written offline ----------------------------------------------------------------------------------------
+    def _keep(s, business, conv, ref, by, customer, text, at):
+        words = s.p.vault.put(conv, "chat_words", text)
+        with s.db: s.db.execute("insert into cw_msg(business, conv, ref, by_whom, customer, words, at) values(?,?,?,?,?,?,?)", (business, conv, ref, by, int(customer), words, at))
+
+    def _thread(s, business, conv):
+        return [{"ref": r, "customer": bool(c), "answered": a} for r, c, a in s.db.execute("select ref, customer, answered from cw_msg where business=? and conv=? order by n", (business, conv))]
+
+    def answer(s, business, conv, ref, person, text, at, seen=None, anyway=False):
+        """One answer from a device, written online or not, delivered once or many times. ref is the answer's own number."""
+        if s._one("select 1 from cw_msg where business=? and ref=?", business, ref): return {"ok": True, "again": True}
+        if not text.strip(): return {"ok": False, "why": "empty"}
+        thread = s._thread(business, conv)
+        if not thread: return {"ok": False, "why": "conversation"}
+        why, answers = W.offline_answer(thread, seen)
+        if why and not anyway:
+            if not s._one("select 1 from cw_held where business=? and ref=?", business, ref):
+                words = s.p.vault.put(conv, "chat_words", text)
+                with s.db: s.db.execute("insert into cw_held values(?,?,?,?,?,?)", (business, ref, conv, person, words, why))
+            return {"ok": False, "why": why, "held": True}
+        s._keep(business, conv, ref, person, False, text, at)
+        with s.db:
+            s.db.executemany("update cw_msg set answered=? where business=? and ref=?", [(ref, business, r) for r in answers])
+            s.db.execute("delete from cw_held where business=? and ref=?", (business, ref))
+        return {"ok": True, "answered": len(answers)}
+
+    def release(s, business, ref, person, send, at):
+        """The writer sends the held answer anyway, or throws it away; nobody else can."""
+        h = s._one("select conv, words from cw_held where business=? and ref=? and by_whom=?", business, ref, person)
+        if not h: return {"ok": False, "why": "missing"}
+        text = s.p.vault.get(h[1])
+        with s.db:
+            s.db.execute("delete from cw_held where business=? and ref=?", (business, ref)); s.db.execute("delete from pii_vault where ref=?", (h[1],))
+        return s.answer(business, h[0], ref, person, text, at, anyway=True) if send else {"ok": True}
+
+    def read(s, business, conv):
+        return [{"ref": r, "customer": bool(c), "text": s.p.vault.get(w) or "", "at": t, "answered": bool(a)} for r, c, w, t, a in
+                s.db.execute("select ref, customer, words, at, answered from cw_msg where business=? and conv=? order by n", (business, conv))]
+
+    def forget(s, business, conv):
+        """A person asked for the chat to be deleted: the words go for good, the counts stay."""
+        if not s._one("select 1 from cw_msg where business=? and conv=?", business, conv): return {"ok": False, "why": "conversation"}
+        n = s.p.vault.delete_subject(conv)
+        with s.db: s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
+        return {"ok": True, "words": n}
+
+    # ---- the month's conversations ---------------------------------------------------------------------------------------------------
+    @staticmethod
+    def _month(at):
+        return (W._EPOCH + W.datetime.timedelta(minutes=at)).strftime("%Y-%m")
+
+    def _use(s, business, month):
+        with s.db: s.db.execute("insert or ignore into cw_use(business, month) values(?,?)", (business, month))
+        used, extra, charged, told = s._one("select used, extra, charged, told from cw_use where business=? and month=?", business, month)
+        return {"used": used, "extra": extra, "charged": charged, "told": json.loads(told), "limit": CHAT_LIMITS[s._plan(business)]["conversations"] + extra * 1000}
+
+    def use(s, business, at):
+        return s._use(business, s._month(at))
+
+    def conversation(s, business, at):
+        """Counts one conversation. Never refuses: a customer over the limit is taken like any other."""
+        m = s._month(at); u = s._use(business, m); used = u["used"] + 1; tell = W.use_tell(used, u["limit"], u["told"])
+        told = u["told"] + {"near": [f"near:{u['limit']}"], "reached": [f"near:{u['limit']}", f"reached:{u['limit']}"], None: []}[tell]
+        with s.db: s.db.execute("update cw_use set used=?, told=? where business=? and month=?", (used, json.dumps(sorted(set(told))), business, m))
+        return {"taken": True, "tell": tell, "over_by": max(0, used - u["limit"])}
+
+    def add_thousand(s, business, role, yes, at):
+        """Only the owner's own yes adds a thousand and charges it."""
+        cents = CHAT_LIMITS[s._plan(business)]["extra_1000_cents"]
+        if cents is None: return {"ok": False, "why": "plan"}
+        if role not in OWNER_ROLES or yes is not True: return {"ok": False, "why": "yes"}
+        m = s._month(at); s._use(business, m)
+        with s.db: s.db.execute("update cw_use set extra=extra+1, charged=charged+? where business=? and month=?", (cents, business, m))
+        return {"ok": True, "cents": cents}
+
+    # ---- what we agreed ----------------------------------------------------------------------------------------------------------------
+    def propose(s, by, to, terms, day, zone, at, business=None, conv=None):
+        """business and conv: the conversation the card was made in, so the business's own record can say that something was agreed."""
+        a, why = W.propose(by, to, terms, day, zone, at)
+        if why: return {"ok": False, "why": why}
+        aid = "ag-" + secrets.token_hex(8)
+        with s.db: s.db.execute("insert into cw_agree values(?,?,?,?,?,?)", (aid, a["state"], json.dumps(a), json.dumps([s.p.vault.put(aid, "chat_terms", json.dumps({**terms, "at": at}))]), business, conv))
+        return {"ok": True, "id": aid}
+
+    def _agree(s, aid, act):
+        r = s._one("select a from cw_agree where id=?", aid)
+        if not r: return {"ok": False, "why": "missing"}
+        a = json.loads(r[0]); why = act(a)
+        with s.db: s.db.execute("update cw_agree set state=?, a=? where id=?", (a["state"], json.dumps(a), aid))
+        return {"ok": not why, **({"why": why} if why else {}), "state": a["state"]} if why != "missing" else {"ok": False, "why": why}
+
+    def counter(s, aid, by, terms, at):
+        r = s._agree(aid, lambda a: W.counter(a, by, terms, at))
+        if r["ok"]:
+            refs = json.loads(s._one("select words from cw_agree where id=?", aid)[0]) + [s.p.vault.put(aid, "chat_terms", json.dumps({**terms, "at": at}))]
+            with s.db: s.db.execute("update cw_agree set words=? where id=?", (json.dumps(refs), aid))
+        return r
+
+    def say_yes(s, aid, who, version, at):
+        was = s._one("select state from cw_agree where id=?", aid); r = s._agree(aid, lambda a: W.say_yes(a, who, version, at))
+        if r["ok"] and r["state"] == "agreed" and was[0] != "agreed": s._agreed(aid)
+        return r
+
+    def _agreed(s, aid):
+        """Written once, when both said yes to the same words: only their fingerprint, the price and its currency."""
+        refs, business, conv = s._one("select words, business, conv from cw_agree where id=?", aid)
+        if not (business and conv): return
+        t = json.loads(s.p.vault.get(json.loads(refs)[-1])); t.pop("at")
+        s.p.cloud.fact(business, "ChatAgreementMade", {"conversation_id": conv, "agreement": _own(aid), "amount": t["price"], "currency": t["currency"],
+                       "terms_sha256": hashlib.sha256(json.dumps(t, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()})
+
+    def refuse(s, aid, who, at): return s._agree(aid, lambda a: W.refuse(a, who, at))
+
+    def agreement(s, aid, who, at):
+        """Both sides read the same history; nobody else reads any of it. The price counts only once both said yes to the same words."""
+        r = s._agree(aid, lambda a: "" if W._live(a, who, at) else "missing")
+        if not r["ok"]: return None
+        a, refs = s._one("select a, words from cw_agree where id=?", aid); a = json.loads(a); v = [json.loads(s.p.vault.get(x)) for x in json.loads(refs)]
+        return {"state": a["state"], "versions": [{"by": b, "terms": {k: x for k, x in t.items() if k != "at"}, "at": t["at"]} for b, t in zip(a["by"], v)], "price": v[-1]["price"] if a["state"] == "agreed" else None}
+
+    # ---- who may be written to -------------------------------------------------------------------------------------------------------
+    def sender(s, business, marks, at):
+        """marks are fingerprints of the owner, the device and the payout place, never the things themselves."""
+        if any(not re.fullmatch(r"[0-9a-f]{64}", m) for m in marks): raise ValueError("a mark is a fingerprint, never the thing itself")
+        with s.db:
+            s.db.execute("insert or ignore into cw_sender(id, since) values(?,?)", (business, at))
+            s.db.executemany("insert or ignore into cw_mark values(?,?)", [(business, m) for m in marks])
+
+    def linked(s, business):
+        marks = {i: [] for (i,) in s.db.execute("select id from cw_sender")}
+        for i, m in s.db.execute("select id, mark from cw_mark"): marks[i].append(m)
+        return W.linked(marks, business)
+
+    def _held(s, business):
+        g = s.linked(business)
+        return any(s._one("select state from cw_sender where id=?", x)[0] != "ok" for x in g), g
+
+    def person(s, person, zone, child=False):
+        with s.db: s.db.execute("insert into cw_person values(?,?,?) on conflict(person) do update set zone=excluded.zone, child=excluded.child", (person, zone, int(child)))
+
+    def follow(s, person, business, what, yes):
+        """A yes to news and a yes to offers are two separate yeses, both the person's own, both ended in one tap."""
+        p = s._one("select child from cw_person where person=?", person)
+        if not p: return {"ok": False, "why": "person"}
+        if what not in ("news", "offers"): return {"ok": False, "why": "choice"}
+        if yes and p[0]: return {"ok": False, "why": "child"}
+        with s.db: s.db.execute("insert or ignore into cw_yes values(?,?,?)" if yes else "delete from cw_yes where person=? and business=? and what=?", (person, business, what))
+        return {"ok": True}
+
+    def wrote(s, person, business):
+        """Someone wrote first: the business may answer, which is never a yes to offers."""
+        with s.db: s.db.execute("insert or ignore into cw_yes values(?,?,'wrote')", (person, business))
+
+    def may_start(s, business, person, at):
+        r = s._one("select since from cw_sender where id=?", business)
+        if not r: return {"ok": False, "why": "sender"}
+        held, group = s._held(business)
+        if held: return {"ok": False, "why": "held"}
+        if not s._one("select 1 from cw_yes where person=? and business=?", person, business): return {"ok": False, "why": "no_yes"}
+        day, most = at // W.DAY, W.daily(r[0], at); marks = ",".join("?" * len(group))
+        used = {x for (x,) in s.db.execute(f"select person from cw_reached where day=? and id in ({marks})", (day, *group))}
+        if person not in used and most is not None and len(used) >= most: return {"ok": False, "why": "limit"}
+        with s.db:
+            s.db.execute("insert or ignore into cw_reached values(?,?,?)", (business, day, person)); s.db.execute("update cw_sender set sent=sent+1 where id=?", (business,))
+        # the business hears only that the message was sent; whether it arrives is the person's own choice (services/person_chats.py)
+        return {"ok": True}
+
+    def report(s, business):
+        r = s._one("select bad, sent, state from cw_sender where id=?", business)
+        if not r: return
+        with s.db: s.db.execute("update cw_sender set bad=?, state=? where id=?", (r[0] + 1, "held" if r[2] == "ok" and W.hold_after_report(r[0] + 1, r[1]) else r[2], business))
+
+    def decide(s, business, staff, limit):
+        """Only a person at LynkOmni decides what follows a hold, for every linked account together."""
+        r = s._one("select state from cw_sender where id=?", business)
+        if not r or r[0] != "held": return {"ok": False, "why": "state"}
+        with s.db:
+            for x in s.linked(business): s.db.execute("update cw_sender set state=?, decided_by=?, bad=case when ? then bad else 0 end where id=? and state='held'", ("limited" if limit else "ok", staff, int(limit), x))
+        return {"ok": True}
+
+    def ask_again(s, business):
+        with s.db: return {"ok": s.db.execute("update cw_sender set appeal='open' where id=? and state='limited' and appeal='none'", (business,)).rowcount == 1}
+
+    def hear(s, business, staff, lift):
+        """Someone else hears the appeal, never the person who decided."""
+        r = s._one("select appeal, decided_by from cw_sender where id=?", business)
+        if not r or r[0] != "open": return {"ok": False, "why": "state"}
+        if r[1] == staff: return {"ok": False, "why": "same_person"}
+        with s.db: s.db.execute("update cw_sender set appeal=?, state=case when ? then 'ok' else state end, bad=case when ? then 0 else bad end where id=?", ("lifted" if lift else "kept", int(lift), int(lift), business))
+        return {"ok": True}
+
+    def offer(s, business, offer, at):
+        """An offer to many: each person at most once, only with their yes, within their week's limit from every business together, at a
+        fair hour of their own. Someone who stopped or blocked the business is left out quietly, and the business is not told."""
+        if not s._one("select 1 from cw_sender where id=?", business): return {"send": [], "why": {"sender": 1}}
+        if s._held(business)[0]: return {"send": [], "why": {"held": 1}}
+        most, send, why, hours, quiet = CHAT_LIMITS[s._plan(business)]["offer_people"], [], {}, {}, []
+
+        def no(k): why[k] = why.get(k, 0) + 1
+        for person, zone, child in s.db.execute("select p.person, p.zone, p.child from cw_person p join cw_yes y on y.person=p.person and y.business=? and y.what='offers' order by p.rowid", (business,)).fetchall():
+            if child: no("child"); continue
+            if s._one("select 1 from cw_got where person=? and offer=? and business=?", person, offer, business): no("once"); continue
+            if zone not in hours: hours[zone] = W.fair_hour(at, zone)
+            when = hours[zone]
+            if s._one("select count(*) from cw_got where person=? and ?-at<?", person, when, 7 * W.DAY)[0] >= W.TRUST["offers_per_week"]: no("weekly"); continue
+            if len(send) + len(quiet) >= most: no("plan"); continue
+            reaches = s.p.person_chats.delivers(person, business, "optional")
+            # someone left out quietly is counted once like the others (or a second try would give it away), and their week stays free
+            with s.db: s.db.execute("insert into cw_got values(?,?,?,?)", (person, offer, business, when if reaches else 0))
+            (send if reaches else quiet).append({"person": person, "at": when})
+        return {"send": send, "why": why, "counted": len(send) + len(quiet)}
+
+    # ---- the jobs inside a chat --------------------------------------------------------------------------------------------------------
+    # Each is one record, sealed whole in the vault; the table holds only its kind, its business and whether it is still open.
+    def _new(s, kind, business, about, state):
+        i = {"shared": "sh-", "basket": "bk-", "request": "rq-", "refund": "rf-"}[kind] + secrets.token_hex(8)
+        with s.db: s.db.execute("insert into cw_job(id, kind, business, about, sealed) values(?,?,?,?,?)", (i, kind, business, about, s.p.vault.put(i, "chat_job", json.dumps(state))))
+        return i
+
+    def _job(s, i, kind):
+        r = s._one("select sealed from cw_job where id=? and kind=?", i, kind)
+        return (r[0], json.loads(s.p.vault.get(r[0]))) if r else (None, None)
+
+    def _do(s, i, kind, cls, act, missing="missing"):
+        ref, d = s._job(i, kind)
+        if d is None: return {"ok": False, "why": missing}
+        x = cls(d); why = act(x)
+        if not why: s.p.vault.replace(ref, json.dumps(x.d))
+        return {"ok": not why, **({"why": why} if why else {})}
+
+    # ---- shared chats ------------------------------------------------------------------------------------------------------------------
+    def shared_open(s, business, about, record, by, name, at, staff=False, currency=""):
+        most = CHAT_LIMITS[s._plan(business)]["shared_open"]
+        if most is not None and s._one("select count(*) from cw_job where kind='shared' and business=? and open=1", business)[0] >= most: return {"ok": False, "why": "plan"}
+        x, why = J.Shared.open(about, record, by, name, staff, currency, at)
+        if why: return {"ok": False, "why": why}
+        i = s._new("shared", business, about, x.d); s.p.cloud.fact(business, "SharedChatOpened", {"chat": _own(i), "about": about})
+        return {"ok": True, "id": i}
+
+    def _shared_over(s, i, why):
+        with s.db: done = s.db.execute("update cw_job set open=0, link=null where id=? and open=1", (i,)).rowcount
+        if done: s.p.cloud.fact(s._one("select business from cw_job where id=?", i)[0], "SharedChatEnded", {"chat": _own(i), "why": why})
+
+    def shared(s, i, step, *a):
+        """One step of a shared chat: leave, write, order, agree, ask, vote, bring, stop_link."""
+        if step not in ("leave", "write", "order", "agree", "ask", "vote", "bring", "stop_link"): raise ValueError(step)
+        r = s._do(i, "shared", J.Shared, lambda x: getattr(x, step)(*a), "chat")
+        if step == "stop_link" and r["ok"]:
+            with s.db: s.db.execute("update cw_job set link=null where id=?", (i,))
+        if step == "leave" and r["ok"]:                              # the last person left: it ends, and money still owed stays written down
+            ref, d = s._job(i, "shared")
+            if not J.Shared(d)._now() and d["ended"] is None: s.p.vault.replace(ref, json.dumps({**d, "ended": a[1], "link": None})); s._shared_over(i, "everyone_left")
+        return r
+
+    def shared_invite(s, i, by, at):
+        code = secrets.token_urlsafe(16); d = lookup_digest(code); r = s._do(i, "shared", J.Shared, lambda x: x.invite(by, d, at), "chat")
+        if r["ok"]:
+            with s.db: s.db.execute("update cw_job set link=? where id=?", (d, i))
+            r["code"] = code
+        return r
+
+    def shared_peek(s, code, at):
+        """What a link shows before joining: what it is about and who opened it. Every link that does not work gives the same nothing."""
+        r = s._one("select id from cw_job where link=?", lookup_digest(code)); x = J.Shared(s._job(r[0], "shared")[1]) if r else None
+        return {"about": x.d["about"], "from": x.d["people"][0]["name"]} if x and x.link_works(lookup_digest(code), at) else None
+
+    def shared_join(s, code, who, name, yes, at, staff=False):
+        d = lookup_digest(code); r = s._one("select id from cw_job where link=?", d)
+        if not r: return {"ok": False, "why": "link"}
+        out = s._do(r[0], "shared", J.Shared, lambda x: x.join(d, who, name, staff, yes is True, at))
+        return {**out, **({"id": r[0]} if out["ok"] else {})}
+
+    def shared_paid(s, i, person, amount, partner_ref):
+        """Called only with the payment partner's own confirmation."""
+        return s._do(i, "shared", J.Shared, lambda x: x.paid(person, amount, partner_ref), "chat")
+
+    def shared_end(s, i, by, at, why="closed_by_opener"):
+        """why is matter_ended when the order or trip itself is over."""
+        if why not in ("closed_by_opener", "matter_ended"): raise ValueError(why)
+        r = s._do(i, "shared", J.Shared, lambda x: x.end(by, at), "chat")
+        if r["ok"]:
+            s._shared_over(i, why); r["summary"] = J.Shared(s._job(i, "shared")[1]).summary()
+        return r
+
+    def shared_view(s, i, who, at):
+        """For someone who was never in it, the same nothing as for a chat that does not exist."""
+        d = s._job(i, "shared")[1]; x = J.Shared(d) if d else None; lines = x.view(who, at) if x else []
+        return {"lines": lines, **({"basket": x.basket(), "owe": x.owe(), "still_owed": x.still_owed()} if x and x._here(who) and lines else {})}
+
+    def tidy_ended(s, at):
+        """Ended shared chats are deleted once nobody may read them any more."""
+        n = 0
+        for i, ref in s.db.execute("select id, sealed from cw_job where kind='shared' and open=0").fetchall():
+            ended = json.loads(s.p.vault.get(ref))["ended"]
+            if at - ended > J.SHARED["ended_read_days"] * W.DAY:
+                s.p.vault.delete_subject(i); n += 1
+                with s.db: s.db.execute("delete from cw_job where id=?", (i,))
+        return n
+
+    # ---- one basket, two hands (stock is the shop's own door: price, free, take, give) ---------------------------------------------------
+    def basket_open(s, business):
+        if not CHAT_LIMITS[s._plan(business)]["basket"]: return {"ok": False, "why": "plan"}
+        return {"ok": True, "id": s._new("basket", business, "", J.Basket().d)}
+
+    def basket_change(s, i, by, ref, stock, sku, add=None, set_=None, rev=None):
+        if by not in ("customer", "seller"): return {"ok": False, "why": "choice"}
+        return s._do(i, "basket", J.Basket, lambda x: x.change(by, ref, stock, sku, add, set_, rev))
+
+    def basket_see(s, i, stock):
+        d = s._job(i, "basket")[1]; return J.Basket(d).see(stock) if d else None
+
+    def basket_agree(s, i, rev, stock):
+        short = []
+
+        def act(x):
+            why, sh = x.agree(i, rev, stock); short.extend(sh); return why
+        r = s._do(i, "basket", J.Basket, act); return {**r, **({"short": short} if short else {})}
+
+    def basket_cancel(s, i, stock): return s._do(i, "basket", J.Basket, lambda x: x.cancel(i, stock) or "")
+
+    # ---- one request to several shops --------------------------------------------------------------------------------------------------
+    def request(s, by, items, shops, currency, at):
+        x, why = J.Request.ask(by, items, shops, currency, at)
+        return {"ok": False, "why": why} if why else {"ok": True, "id": s._new("request", "", "", x.d)}
+
+    def request_offer(s, i, shop, lines, at): return s._do(i, "request", J.Request, lambda x: x.offer(shop, lines, at))
+    def request_choose(s, i, who, shop): return s._do(i, "request", J.Request, lambda x: x.choose(who, shop))
+
+    def request_view(s, i, shop, at):
+        d = s._job(i, "request")[1]; return J.Request(d).shop_view(shop, at) if d else None
+
+    def request_compare(s, i, who):
+        d = s._job(i, "request")[1]; return J.Request(d).compare(who) if d else None
+
+    # ---- refunds, as the payment partner tells them ------------------------------------------------------------------------------------
+    def refund_ask(s, business, order, amount, currency, at):
+        """One refund for one order: asking again is the same refund."""
+        had = s._one("select id from cw_job where kind='refund' and business=? and about=?", business, order)
+        if had: return {"ok": True, "id": had[0], "again": True}
+        x, why = J.Refund.ask(amount, currency, at)
+        return {"ok": False, "why": why} if why else {"ok": True, "id": s._new("refund", business, order, x.d)}
+
+    def refund_notice(s, i, ref, step, amount, at): return s._do(i, "refund", J.Refund, lambda x: x.partner(ref, step, amount, at))
+
+    def refund(s, i):
+        d = s._job(i, "refund")[1]
+        return {"state": J.Refund(d).state(), "steps": d["steps"], "asked": d["asked"], "returned": d["returned"], "currency": d["currency"]} if d else None
+
+    # ---- side threads: beside the customer's chat, never in it -------------------------------------------------------------------------
+    def side_open(s, business, conv, kind, other):
+        k = CHAT_LIMITS[s._plan(business)]
+        if kind not in ("team", "supplier"): return {"ok": False, "why": "choice"}
+        if not k["side_threads"] or (kind == "supplier" and not k["suppliers"]): return {"ok": False, "why": "plan"}
+        i = "sd-" + secrets.token_hex(8)
+        with s.db: s.db.execute("insert into cw_side values(?,?,?,?,?)", (i, business, conv, kind, other))
+        return {"ok": True, "id": i}
+
+    def side_write(s, i, side, by, text, at, file=None):
+        """side: ('staff', the business), ('team', id) or ('supplier', id): only the business itself or the other side of this very thread."""
+        r = s._one("select business, with_kind, with_id from cw_side where id=?", i)
+        if not r or tuple(side) not in (("staff", r[0]), (r[1], r[2])): return {"ok": False, "why": "missing"}
+        if not text.strip() and not file: return {"ok": False, "why": "empty"}
+        with s.db: s.db.execute("insert into cw_side_line(side, by_whom, words, file, at) values(?,?,?,?,?)", (i, by, s.p.vault.put(i, "chat_words", text), file, at))
+        return {"ok": True}
+
+    def _lines(s, i): return [{"by": b, "text": s.p.vault.get(w) or "", "file": f, "at": t} for b, w, f, t in s.db.execute("select by_whom, words, file, at from cw_side_line where side=? order by n", (i,))]
+
+    def side_for_staff(s, business, conv):
+        return [{"id": i, "with": [k, o], "lines": s._lines(i)} for i, k, o in s.db.execute("select id, with_kind, with_id from cw_side where business=? and conv=?", (business, conv)).fetchall()]
+
+    def side_for_supplier(s, supplier):
+        """Everything a supplier can ever reach: its own threads, without the customer's chat, and nobody else's."""
+        return [{"id": i, "lines": s._lines(i)} for (i,) in s.db.execute("select id from cw_side where with_kind='supplier' and with_id=?", (supplier,)).fetchall()]
+
+    # ---- chat paths --------------------------------------------------------------------------------------------------------------------
+    def path_save(s, business, by, name, start, steps, path=None):
+        old = s._one("select id from cw_path where id=? and business=?", path, business) if path else None
+        if path and not old: return {"ok": False, "why": "missing"}
+        if not old:
+            most = CHAT_LIMITS[s._plan(business)]["paths"]
+            if most is not None and s._one("select count(*) from cw_path where business=?", business)[0] >= most: return {"ok": False, "why": "plan"}
+        if not name.strip() or not 0 < len(steps) <= J.TEAM["path_steps_max"] or any(x["kind"] not in J.TEAM["path_kinds"] for x in steps): return {"ok": False, "why": "steps"}
+        i, draft = path or "pa-" + secrets.token_hex(8), json.dumps([start, steps])
+        with s.db:
+            if old: s.db.execute("update cw_path set name=?, draft=?, made_by=?, tried=null where id=?", (name.strip(), draft, by, i))
+            else: s.db.execute("insert into cw_path(id, business, name, draft, made_by) values(?,?,?,?,?)", (i, business, name.strip(), draft, by))
+        return {"ok": True, "id": i}
+
+    def path_try(s, business, path, answers=()):
+        r = s._one("select draft from cw_path where id=? and business=?", path, business)
+        if not r: return {"ok": False, "why": "missing"}
+        start, steps = json.loads(r[0]); bad = J.path_problems(start, steps)
+        if bad: return {"ok": False, "why": bad[0][1], "problems": bad}
+        with s.db: s.db.execute("update cw_path set tried=? where id=?", (J.path_print(start, steps), path))
+        return {"ok": True, **J.path_walk(start, steps, answers)}
+
+    def path_on(s, business, path, by):
+        """Someone other than its maker switches it on, only as it was tried. Until then customers go on with the approved one."""
+        r = s._one("select draft, made_by, tried from cw_path where id=? and business=?", path, business)
+        if not r: return {"ok": False, "why": "missing"}
+        if by == r[1]: return {"ok": False, "why": "own"}
+        if r[2] != J.path_print(*json.loads(r[0])): return {"ok": False, "why": "try_first"}
+        with s.db: s.db.execute("update cw_path set running=draft, approved_by=? where id=?", (by, path))
+        return {"ok": True}
+
+    def path_go(s, business, path, answers):
+        """A customer on the path: always the approved version; with none, a person answers."""
+        r = s._one("select running from cw_path where id=? and business=?", path, business)
+        return J.path_walk(*json.loads(r[0]), answers) if r and r[0] else {"steps": [], "ends": "person"}
+
+    # ---- the business's own look ---------------------------------------------------------------------------------------------------------
+    def look_save(s, business, look, at):
+        """Saved only without a problem; every reason comes back at once. A name belongs to the first business that uses it."""
+        known = [{"name": n, "business": b} for b, n in s.db.execute("select business, name from cw_name")]
+        r = J.check_look(look, CHAT_LIMITS[s._plan(business)]["look"], known, business)
+        if r["problems"]: return {"ok": False, "why": r["problems"][0]["why"], "problems": r["problems"]}
+        with s.db:
+            s.db.execute("insert or replace into cw_look values(?,?,null)", (business, json.dumps(r["look"]))); s.db.execute("insert or replace into cw_name values(?,?)", (business, look["name"]))
+        return {"ok": True, "moved": r["moved"], "words": r["words"]}
+
+    def look(s, business, at):
+        """What people see: the nearest look the plan allows. The full one waits twelve months for the plan to come back."""
+        r = s._one("select full, kept_until from cw_look where business=?", business)
+        if not r: return None
+        full, limits = json.loads(r[0]), CHAT_LIMITS[s._plan(business)]["look"]; shown = J.nearest_look(full, limits); same = shown == J.nearest_look(full, CHAT_LIMITS["max"]["look"])
+        until = None if same else r[1] or at + J.LOOK["keep_look_months"] * 30 * W.DAY
+        if until and at > until: full, until = shown, None
+        with s.db: s.db.execute("update cw_look set full=?, kept_until=? where business=?", (json.dumps(full), until, business))
+        return {"look": shown, "kept_until": until, "always": list(J.LOOK["never_changed"])}
+
+    # ---- outside assistants --------------------------------------------------------------------------------------------------------------
+    # They come only through LynkDev's agents' door (services/agent_door.py), where every message waits for the person's own yes.
+    def helper_for(s, agent, customer=None, now=None):
+        """The mark of an assistant that writes now, or a refusal: it writes as a customer only for the person it works for, within the day's limit."""
+        if customer is not None and customer != agent["person"]: raise PermissionError("an assistant writes only for the person it works for")
+        day = int((time.time() if now is None else now) // 86400); n = (s._one("select n from cw_helper where agent=? and day=?", agent["agent"], day) or (0,))[0]
+        if n >= W.TRUST["helper_a_day"]: raise ValueError(f"an assistant writes at most {W.TRUST['helper_a_day']} messages a day")
+        with s.db: s.db.execute("insert into cw_helper values(?,?,1) on conflict(agent, day) do update set n=n+1", (agent["agent"], day)); s.db.execute("delete from cw_helper where day<?", (day - 1,))
+        return agent["name"]
+
+    @staticmethod
+    def marked(box, r, mark):
+        """The message carries the assistant's name for good, and the conversation says that an outside assistant wrote in it."""
+        if mark is None or not r.get("ok", True): return
+        box.by_msg[r["id"]]["helper"] = mark; box.tag(r["conv"], ["outside_assistant"])
+
+    @staticmethod
+    def helper_may(act):
+        why = W.helper_act(act); return {"ok": not why, **({"why": why} if why else {})}
+
+    # ---- branches --------------------------------------------------------------------------------------------------------------------------
+    def branch(s, business, branch, brand, langs, cal, people):
+        """A branch or a brand of the business: its languages, its opening hours and how many are at work now."""
+        if not branch.strip() or not brand.strip() or not langs: return {"ok": False, "why": "empty"}
+        if W.bizcal.problems(cal): return {"ok": False, "why": "hours"}
+        if not J.whole(people): return {"ok": False, "why": "number"}
+        most = CHAT_LIMITS[s._plan(business)]["brands"]; brands = {json.loads(x)["brand"] for (x,) in s.db.execute("select spec from cw_branch where business=?", (business,))}
+        if most is not None and brand not in brands and len(brands) >= most: return {"ok": False, "why": "plan"}
+        with s.db: s.db.execute("insert into cw_branch(business, branch, spec) values(?,?,?) on conflict(business, branch) do update set spec=excluded.spec", (business, branch, json.dumps({"brand": brand, "langs": list(langs), "cal": cal, "people": people})))
+        return {"ok": True}
+
+    def branch_for(s, business, brand, lang, at, branch=None):
+        rows = s.db.execute("select branch, spec, taken from cw_branch where business=?", (business,)).fetchall()
+        r = W.branch_for({b: json.loads(x) for b, x, _ in rows}, {b: n for b, _, n in rows}, branch, brand, lang, at)
+        if not r: return None
+        with s.db: s.db.execute("update cw_branch set taken=taken+1 where business=? and branch=?", (business, r[0]))
+        return {"branch": r[0], "why": r[1]}
+
+    # ---- devices and staff -------------------------------------------------------------------------------------------------------------------
+    def device_in(s, who, device, at):
+        """A device signed in through LynkOmni's own sign-in (identity/device_session.py); a lost one never comes back by itself."""
+        r = s._one("select who, lost from cw_device where device=?", device)
+        if r and r[1]: return {"ok": False, "why": "lost"}
+        with s.db: s.db.execute("insert or replace into cw_device values(?,?,?,0)", (device, who, at))
+        return {"ok": True}
+
+    def _on(s, device):
+        r = s._one("select who from cw_device where device=? and lost=0", device); return r[0] if r else None
+
+    def device_lost(s, using, lost):
+        """From another device of the same person, everything on the lost one closes in one step."""
+        a, b = s._on(using), s._on(lost)
+        if not a or a != b or using == lost: return {"ok": False, "why": "device"}
+        with s.db: s.db.execute("update cw_device set lost=1 where device=?", (lost,))
+        return {"ok": True}
+
+    def step(s, device, conv, step, at):
+        """The step of a sale is kept with the chat, so another device of the same person goes on from it."""
+        who = s._on(device)
+        if not who: return {"ok": False, "why": "lost"}
+        had = s._one("select who from cw_step where conv=?", conv)
+        if had and had[0] != who: return {"ok": False, "why": "person"}
+        with s.db: s.db.execute("insert or replace into cw_step values(?,?,?,?)", (conv, who, step, at))
+        return {"ok": True}
+
+    def go_on(s, device, conv):
+        who, r = s._on(device), s._one("select who, step from cw_step where conv=?", conv); return r[1] if who and r and r[0] == who else None
+
+    def staff(s, business, person, works, at):
+        with s.db: s.db.execute("insert or replace into cw_staff values(?,?,?)", (person, business, None if works else at))
+
+    def is_staff(s, business, person):
+        """"Is this person really from the shop?" One plain yes or no, the same no for someone who left and someone unknown."""
+        r = s._one("select ended from cw_staff where id=? and business=?", person, business); return bool(r) and r[0] is None
+
+    # ---- moving in, the day, the week, and closing for good ------------------------------------------------------------------------------------
+    def move_in(s, business, rows):
+        """People from another tool: rows of {ref (the vault's), name}. Doubles join, and nobody on the list has said yes to offers here."""
+        n, doubles, bad = 0, 0, 0
+        for r in rows:
+            if not re.fullmatch(r"pii_[0-9a-f]+", r["ref"]) or not r["name"].strip(): bad += 1; continue
+            if s._one("select 1 from cw_moved where business=? and ref=?", business, r["ref"]): doubles += 1; continue
+            with s.db: s.db.execute("insert into cw_moved values(?,?,?)", (business, r["ref"], s.p.vault.put(r["ref"], "name", r["name"].strip())))
+            n += 1
+        return {"kept": n, "doubles": doubles, "bad": bad}
+
+    def unanswered(s, business, frm, to):
+        """The owner's day: chats where the customer's last words still wait, the longest wait first."""
+        out = [{"id": c, "last": t, "waiting": True, "state": "open"} for c, t in s.db.execute("select conv, max(at) from cw_msg where business=? and customer=1 and answered is null group by conv", (business,))]
+        return W.open_at_close(out, frm, to)
+
+    def close_business(s, business, role, chats, goes, at):
+        """Only the owner. Every open order and payment has a place to go first; then the links end, and each customer is told once by the caller."""
+        if role not in OWNER_ROLES: return {"ok": False, "why": "yes", "told": [], "moved": [], "stuck": []}
+        if s._one("select 1 from cw_closed where business=?", business): return {"ok": True, "again": True, "told": [], "moved": [], "stuck": []}
+        r = W.close_business(chats, goes)
+        if r["ok"]:
+            with s.db: s.db.execute("insert into cw_closed values(?,?)", (business, at)); s.db.execute("update cw_link set is_on=0 where business=?", (business,))
+        return r

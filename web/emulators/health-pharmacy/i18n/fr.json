@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "8aba6b113a0c4d8d8f192ce2f74c04efb9dcaf3ad7eb4a0722a343c99a305b53",
+ "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
  "texts": {
   "ma_again": "Prescrire à nouveau",
   "ma_answer": "Votre réponse",
@@ -31,7 +31,7 @@
   "rx_broken": "Cassé",
   "rx_cancel": "Annuler",
   "rx_changed": "Ceci a changé.",
-  "rx_check": "Contrôle",
+  "rx_check": "Vérifier",
   "rx_children": "Tenir hors de portée des enfants.",
   "rx_code": "Code sur la boîte",
   "rx_coming": "En route : {n}",
@@ -46,7 +46,7 @@
   "rx_fridge_warm": "Le réfrigérateur a été trop chaud pendant {n} minutes.",
   "rx_given": "Donné",
   "rx_hand": "Remettre",
-  "rx_held": "Retenues",
+  "rx_held": "Retenus",
   "rx_hold": "Mettre de côté",
   "rx_how_many": "Combien",
   "rx_in_a_bag": "Encore ici, dans un sac",
@@ -86,7 +86,7 @@
   "rx_put_back": "Remettre dans le rayon",
   "rx_questions": "Questions",
   "rx_read_again": "Lisez à nouveau le code sur la boîte.",
-  "rx_reason": "Motif",
+  "rx_reason": "Raison",
   "rx_recalls": "Rappels",
   "rx_received": "Reçu",
   "rx_right": "Bonne boîte",
@@ -119,6 +119,16 @@
   "rx_wrong_pack": "C’est une autre boîte. Ne l’utilisez pas.",
   "rx_yes_door": "La personne a accepté la livraison",
   "rx_your_question": "Votre question",
-  "title": "Pharmacie"
+  "title": "Pharmacie",
+  "rx_from_supplier": "Le fournisseur rappelle ce lot.",
+  "rx_n_sent": "Envoyé : {n}",
+  "rx_s_ordered": "Envoyés",
+  "rx_s_promised": "Promis pour le {day}",
+  "rx_s_refused": "Refusé",
+  "rx_s_short": "Trop peu reçu",
+  "rx_s_waits": "En attente d’Internet",
+  "rx_supplier": "Fournisseur d’exemple",
+  "rx_unpack": "Compter la livraison",
+  "rx_unpack_how": "Comptez chaque lot. Ce qui manque ou est cassé est signalé au fournisseur."
  }
 }

@@ -428,6 +428,86 @@
   "disputed",
   "settled",
   "cash_counted",
-  "glass_used"
- ]
+  "glass_used",
+  "cash_back",
+  "class_set",
+  "looked_for_car"
+ ],
+ "desk": {
+  "kinds": [
+   "pass",
+   "valet"
+  ],
+  "max_days": 366,
+  "sale_states": [
+   "waiting",
+   "sold",
+   "failed",
+   "refund_due",
+   "going_back",
+   "given_back"
+  ],
+  "rule": "An operator sells passes, season permits and valet at a desk. Nothing is handed over before it is paid, and a sale that was paid but could not be made is money due back. Money goes back only through a manager who did not sell it, with a reason; an owner who works alone may. A month is shared only once it is over, from what really came in, and someone who did not prepare it approves it."
+ },
+ "sorting": {
+  "sure": 90,
+  "heavy_mm": 1300,
+  "motorbike_mm": 2600,
+  "car_mm": 5300,
+  "axles_max": 5,
+  "whys": [
+   "class_unsure",
+   "class_differs"
+  ],
+  "rule": "The kind of vehicle comes from the camera and from the lane's own sensor. The sensor counts the axles of a heavy vehicle, the camera tells a car, a van, a motorbike and a bus apart. When the camera is not sure and nothing else tells, or when the two do not agree, a person at the lane says what it is; nobody is charged on a guess. Lengths and heights are working values each site may change."
+ },
+ "road_phone": {
+  "reach_m": 500,
+  "gap_s": 180,
+  "same_s": 1800,
+  "keep_days": 60,
+  "readers": [
+   "phone",
+   "tracker"
+  ],
+  "rule": "With the driver's consent, their own phone or tracker works out which toll stretches were driven and sends only the stretch and the time, never a position. A stretch counts only when it was driven from its start to its end; a stretch the device is not sure of is shown and never charged. The same stretch read by a gantry counts once. The driver may stop at any time, and only the driver sees the single stretches; when the time to ask about a charge is over only the month's total is kept."
+ },
+ "spots": {
+  "kinds": [
+   "any",
+   "wide",
+   "family",
+   "charging",
+   "motorbike",
+   "bicycle"
+  ],
+  "early_s": 900,
+  "grace_s": 1800,
+  "hold_s": 1800,
+  "stale_s": 600,
+  "find_s": 3600,
+  "tries": 3,
+  "tries_s": 600,
+  "rule": "No more spaces are booked for a time than there are. A booked space is kept free until the driver comes or the waiting time is over. A sensor that went quiet is never shown as a free space. A charging bay is paid for only after the charging is done and the time to come back is over, as the site set. A parked car is found with its own ticket, or with its plate and about when it came, so nobody can look for another person's car."
+ },
+ "cloud": {
+  "arriving_max_min": 180,
+  "site_quiet_s": 900,
+  "forget_people_days": 30,
+  "bill": {
+   "reminder_before_s": 172800,
+   "reminder_first_s": 86400
+  },
+  "dispute": {
+   "wait_s": 259200
+  },
+  "permit": {
+   "remind_days": [
+    14,
+    3,
+    1
+   ]
+  },
+  "rule": "Working values. The cloud tells, reminds, counts and prepares; the gate on the site decides by itself. A late fee may be added only after the driver was reminded and had time to pay. Money counts as cash in the hand or on the provider's own confirmation. A site that is quiet keeps working and sends what it wrote down when it is back. Who a pass, a permit, a bill or a wrong charge was about is forgotten 30 days after it ended."
+ }
 }

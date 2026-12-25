@@ -320,6 +320,16 @@ def identity_header(who, name="", supervisor=False):
     return {"title": h["title"], "under": h["under_supervisor"] if supervisor else h["under"], "vars": {"name": name}, "verified": True}
 
 
+def identity_finding(state, values=None):
+    """What stands under LynkSupport while a person is looked for or is on (SUPPORT, section 2): the ring, the dot and the words.
+    None when a value is missing, so nobody is ever shown as online without being named."""
+    x = IDENTITY["finding"]["states"].get(state)
+    values = values or {}
+    if not x or any(str(values.get(v, "")).strip() == "" for v in x["vars"]):
+        return None
+    return {"state": state, "ring": x["ring"], "dot": x["dot"], "words": x["words"], "vars": {v: values[v] for v in x["vars"]}}
+
+
 def identity_line(kind, values=None):
     """A join, transfer, waiting, shift-end or exit line: its icon, its words and exactly the values it needs. None when a
     value is missing, so nobody ever joins or leaves without being named."""

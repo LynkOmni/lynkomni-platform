@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "agreed": "Owner, 25 December 2026, 03:10, locked under SUPPORT (claude/lynkomni-support-chat-plans.md sections 1, 2, 4, 5 and 6). LynkSupport as a business's own help desk. LynkOmni's own help for its users has no plan. Prices live only in services/billing.py. null means no limit.",
+ "limits": {
+  "helpers": {"free": 2, "plus": 5, "pro": 20, "max": 75},
+  "tickets_a_month": {"free": 100, "plus": 2000, "pro": 20000, "max": null},
+  "assistant_solves_a_month": {"free": 25, "plus": 100, "pro": 500, "max": 2500},
+  "history_months": {"free": 6, "plus": 24, "pro": 60, "max": null},
+  "help_pages": {"free": 1, "plus": 1, "pro": 5, "max": null},
+  "articles": {"free": 20, "plus": 200, "pro": null, "max": null},
+  "teams": {"free": 1, "plus": 5, "pro": 25, "max": null},
+  "calendars": {"free": 1, "plus": 3, "pro": null, "max": null},
+  "ready_answers": {"free": 20, "plus": 200, "pro": null, "max": null},
+  "rules": {"free": 3, "plus": 20, "pro": 200, "max": null},
+  "brands": {"free": 1, "plus": 1, "pro": 5, "max": null},
+  "own_addresses": {"free": 0, "plus": 0, "pro": 1, "max": null},
+  "ready_looks": {"free": 3, "plus": 12, "pro": 30, "max": null},
+  "footer_presets": {"free": 3, "plus": 10, "pro": 25, "max": null},
+  "footer_links": {"free": 0, "plus": 10, "pro": 30, "max": null},
+  "fonts": {"free": 1, "plus": 6, "pro": 30, "max": null},
+  "sound_sets": {"free": 1, "plus": 5, "pro": 20, "max": null},
+  "questions_before": {"free": 1, "plus": 3, "pro": 10, "max": null}
+ },
+ "features": {
+  "saved_views": "plus", "linked_tickets": "plus", "side_tasks": "plus", "answer_times_by_team": "plus", "year_of_reports": "plus", "own_team_name": "plus", "any_colour": "plus", "remove_powered_by": "plus", "assistant_name": "plus",
+  "ask_an_expert": "pro", "reviews": "pro", "forecast": "pro", "read_api": "pro", "action_log": "pro", "own_address": "pro", "message_colours": "pro", "own_reports": "pro", "answer_times_by_customer": "pro",
+  "routing_advice": "max", "try_changes": "max", "full_api": "max", "custom_roles": "max", "company_sign_in": "max", "answer_approval": "max", "stricter_rules": "max"
+ },
+ "every_plan": ["right_person_first_time", "ring", "every_language", "offline", "every_device", "accessibility", "scam_shield", "masking", "take_your_data", "honest_waits"],
+ "tell_owner_pct": 80,
+ "trial": {"tier": "pro", "days": 14, "once_per_business": true},
+ "look": {
+  "kept_months": 12,
+  "ready_colours": ["#0F766E", "#1D4ED8", "#B91C1C", "#C2410C", "#A16207", "#15803D", "#0E7490", "#BE185D", "#334155", "#7C2D12", "#065F46", "#1E3A8A"],
+  "never_names": ["LynkOmni", "LynkSupport", "LynkAssist", "CruxOmni"],
+  "fixed": ["not_a_person", "block", "report", "stop", "what_is_known", "message_states", "scam_warnings", "who_is_behind"]
+ }
+}

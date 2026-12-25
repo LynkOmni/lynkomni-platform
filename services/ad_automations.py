@@ -53,7 +53,7 @@ class AdAutomations:
             out = []
             for l in p.market.listings.values():
                 if l["merchant"] == shop and l["live"] and int(now) - l["listed"] < DAY and self._once("new", l["id"]): out.append({"listing": l["id"], "name": l["name"], "goal": "sales"})
-            return {"drafts": out, "why": "something new is on sale: an advert for it is ready to look at, and nothing is sent before you press Send"} if out and self.orgs(shop) else None
+            return {"drafts": out, "why": "something new is on sale: an ad for it is ready to look at, and nothing is sent before you press Send"} if out and self.orgs(shop) else None
 
         def missing(f, shop, pl, now):
             out = []
@@ -61,7 +61,7 @@ class AdAutomations:
                 o = x._row(c["org"]); ready = F.spread(c["brief"], o["plan"], x.live(o["country"]), list(o["accounts"]))
                 need = {k: v[0][:2] for k, v in ready.items() if v and F.FORMAT[k]["platform"] in {K.platform_of(q) for q in c["by"]} and all(m[1] in ("small", "few", "none") for m in v)}
                 if need and self._once("missing", i): out.append({"campaign": i, "formats": sorted(need)})
-            return {"drafts": out, "why": "these places could show the advert too with one more size, photo or line"} if out else None
+            return {"drafts": out, "why": "these places could show the ad too with one more size, photo or line"} if out else None
 
         def tired(f, shop, pl, now):
             out = []
@@ -71,7 +71,7 @@ class AdAutomations:
                 a, b, z = d[0], d[n - 1], d[-1]; y = d[-n]
                 early, late = (b[0] - a[0], b[1] - a[1]), (z[0] - y[0], z[1] - y[1])
                 if early[1] > 0 and late[0] > 0 and late[0] * early[1] > TIRED["times"] * early[0] * max(1, late[1]) and self._once("tired", i): out.append({"campaign": i, "was": early, "now": late})
-            return {"drafts": out, "why": "one result now costs more than twice what it did at the start: people have seen this advert; a fresh one is ready to look at"} if out else None
+            return {"drafts": out, "why": "one result now costs more than twice what it did at the start: people have seen this ad; a fresh one is ready to look at"} if out else None
 
         # ---- resting and waking
         def sold_out(f, shop, pl, now):
@@ -155,7 +155,7 @@ class AdAutomations:
             for (o, k), n in sorted(total.items()):
                 bill = p.books.record_bill(shop, "server", n, account="6000", supplier=k, bill_id=f"ads:{shop}:{month}:{k}")["bill"] if p.c.store.of(shop, "merchant.registered") and p.c.profile(shop)["currency"] == PRICE_CURRENCY else None
                 rows.append({"platform": k, "cents": n, "currency": PRICE_CURRENCY, "bill": bill})
-            return {"drafts": rows, "why": "the month's advert costs by platform, ready to approve against each platform's own bill"} if rows else None
+            return {"drafts": rows, "why": "the month's ad costs by platform, ready to approve against each platform's own bill"} if rows else None
 
         def balance_low(f, shop, pl, now):
             out = []
@@ -163,7 +163,7 @@ class AdAutomations:
                 if o in p.ad_sales.terms or not any(a["advertiser"] == o and a["state"] == "approved" for a in p.ad_sales.desk.ads.values()): continue
                 b = p.ad_sales.balance(o)
                 if (b["low"] or not b["left"]) and self._once("purse", o, p.ad_sales.purse(o).added): out.append({"left": b["left"]})
-            return {"balances": out, "why": "the money paid ahead is nearly used: adverts in LynkOmni's own places rest when it is"} if out else None
+            return {"balances": out, "why": "the money paid ahead is nearly used: ads in LynkOmni's own places rest when it is"} if out else None
 
         def balance_back(f, shop, pl, now):
             out = []
@@ -172,7 +172,7 @@ class AdAutomations:
                 if o not in p.ad_sales.purses or any(a["state"] in ("approved", "paused", "checking") for a in mine) or any(_day(now) - a["end"] < AP.RULE["idle_days"] for a in mine): continue
                 n = p.ad_sales.balance(o)["free"]
                 if n > 0: out.append({"cents": n})
-            return {"drafts": out, "why": "no advert has used this money for 30 days: it can go back the way it came, once you say yes"} if out else None
+            return {"drafts": out, "why": "no ad has used this money for 30 days: it can go back the way it came, once you say yes"} if out else None
 
         def agency(f, shop, pl, now):
             out = []
@@ -180,11 +180,11 @@ class AdAutomations:
                 for client, bps in x._row(o)["clients"].items():
                     n = sum(r["spent"] for c in x.camps.values() if c["org"] == client for r in c["reach"].p.values()); done = x._row(o).setdefault("client_billed", {}); new = n - done.get(client, 0)
                     if new > 0: done[client] = n; out.append({"client": client, "spent": new, "fee": new * bps // 10_000})
-            return {"drafts": out, "why": "each client's advert costs and your fee for the month, ready to send as an invoice"} if out else None
+            return {"drafts": out, "why": "each client's ad costs and your fee for the month, ready to send as an invoice"} if out else None
 
         def shared(f, shop, pl, now):
             out = x.shares.bills(shop)
-            return {"drafts": out, "why": "what each business that shares an advert owes for its part, ready for you to send as an invoice"} if out else None
+            return {"drafts": out, "why": "what each business that shares an ad owes for its part, ready for you to send as an invoice"} if out else None
 
         def waves(f, shop, pl, now):
             out = x.waves.run(shop, _day(now))
@@ -192,11 +192,11 @@ class AdAutomations:
 
         def areas(f, shop, pl, now):
             out = x.button.told(shop)
-            return {"areas": out, "undo": "untick the place", "why": "places where adverts can show joined or left LynkAds, and your adverts follow the places you chose"} if out else None
+            return {"areas": out, "undo": "untick the place", "why": "places where ads can show joined or left LynkAds, and your ads follow the places you chose"} if out else None
 
         def own_rules(f, shop, pl, now):
             did = x.control.run(shop, _day(now), now)
-            return {"did": did, "undo": "undo in the history", "why": "one of your own rules for adverts spoke"} if did else None
+            return {"did": did, "undo": "undo in the history", "why": "one of your own rules for ads spoke"} if did else None
 
         # ---- people
         def lead(f, shop, pl, now):
@@ -205,7 +205,7 @@ class AdAutomations:
             l["record"] = p.crm.create(shop, "server", "customer", name=l["name"], email=l["email"], phone=l["phone"], tags=("advert",), source="advert")
             l.update(name=None, phone=None, email=None)                                   # LynkCRM and its vault have them now; no second copy stays here
             f.on_event(shop, {"id": f"kept:{pl['lead']}", "type": "AdLeadKept", "payload": {"lead": pl["lead"]}}, now=now, depth=1)
-            return {"record": l["record"], "advert": l["code"], "why": "a person asked to be contacted from this advert, with their own yes"}
+            return {"record": l["record"], "advert": l["code"], "why": "a person asked to be contacted from this ad, with their own yes"}
 
         def answered(f, shop, pl, now):
             l = x.leads.get(pl.get("lead"))
@@ -225,7 +225,7 @@ class AdAutomations:
         def just_bought(f, shop, pl, now):
             o = p.market.orders.get(pl.get("order_id"))
             out = [i for l in (o or {}).get("lines", ()) for i in x.lists.bought(shop, o["buyer"], l["listing"])]
-            return {"lists": out, "why": "a customer who said yes just bought this, so its advert no longer goes to them"} if out else None
+            return {"lists": out, "why": "a customer who said yes just bought this, so its ad no longer goes to them"} if out else None
 
         # ---- truth
         def orders(f, shop, pl, now):
@@ -272,11 +272,11 @@ class AdAutomations:
                     for fm, w in v.get("adverts", {}).items():
                         if w and self._once("refused", i, k, fm, w): out.append({"campaign": i, "platform": k, "format": fm, "reason": w})
                 if c["reach"].p.get("lynkomni", {}).get("state") == "failed" and self._once("refused", i, "lynkomni"): out.append({"campaign": i, "platform": "lynkomni", "format": "", "reason": c["reach"].p["lynkomni"]["why"]})
-            return {"drafts": out, "why": "an advert was refused: the reason and what to change are ready to look at"} if out else None
+            return {"drafts": out, "why": "an ad was refused: the reason and what to change are ready to look at"} if out else None
 
         def ends_soon(f, shop, pl, now):
             out = [{"platform": k, "in_days": a["until"] - _day(now)} for o in self.orgs(shop) for k, a in x._row(o)["accounts"].items() if a.get("until") is not None and a["until"] - _day(now) <= ENDS_IN and self._once("ends", o, k, a["until"])]
-            return {"connections": out, "why": "this connection ends soon: renew it so that no advert stops"} if out else None
+            return {"connections": out, "why": "this connection ends soon: renew it so that no ad stops"} if out else None
 
         def down(f, shop, pl, now):
             out = [{"campaign": i, "platform": k} for i, c in self.running(shop) for k, v in c["seen"].items() if v.get("late") and self._once("down", i, k, _day(now))]

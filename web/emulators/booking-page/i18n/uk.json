@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "uk",
+ "native": "Українська",
+ "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "texts": {
+  "bc_m_bad": "Ваш квиток не оплачено. Оплатіть ще раз на {address}",
+  "bc_m_hello": "Вітаємо! Двері відчиняються о 14:00.",
+  "bc_m_thanks": "Дякую, до зустрічі.",
+  "title": "LynkBooking"
+ }
+}

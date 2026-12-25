@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "8aba6b113a0c4d8d8f192ce2f74c04efb9dcaf3ad7eb4a0722a343c99a305b53",
+ "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
  "texts": {
   "ma_again": "Preskripsikan semula",
   "ma_answer": "Jawapan anda",
@@ -31,7 +31,7 @@
   "rx_broken": "Pecah",
   "rx_cancel": "Batal",
   "rx_changed": "Ini telah berubah.",
-  "rx_check": "Semak",
+  "rx_check": "Periksa",
   "rx_children": "Jauhkan daripada capaian budak.",
   "rx_code": "Kod pada pek",
   "rx_coming": "Dalam perjalanan: {n}",
@@ -119,6 +119,16 @@
   "rx_wrong_pack": "Ini pek lain. Jangan gunakannya.",
   "rx_yes_door": "Bersetuju dengan penghantaran",
   "rx_your_question": "Soalan anda",
-  "title": "Farmasi"
+  "title": "Farmasi",
+  "rx_from_supplier": "Pembekal memanggil balik kelompok ini.",
+  "rx_n_sent": "Dihantar: {n}",
+  "rx_s_ordered": "Dihantar",
+  "rx_s_promised": "Dijanjikan untuk {day}",
+  "rx_s_refused": "Ditolak",
+  "rx_s_short": "Yang tiba kurang",
+  "rx_s_waits": "Menunggu internet",
+  "rx_supplier": "Contoh pembekal",
+  "rx_unpack": "Kira penghantaran",
+  "rx_unpack_how": "Kira setiap kelompok. Yang kurang atau rosak diberitahu kepada pembekal."
  }
 }

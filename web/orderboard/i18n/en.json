@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Call again",
+  "ob_cancel": "Cancel the order",
+  "ob_collected": "Collected",
+  "ob_look": "Your number is on your receipt",
+  "ob_mark_ready": "Ready",
+  "ob_missed": "Please ask at the counter",
+  "ob_new": "New order",
+  "ob_not_ready": "Not ready yet",
+  "ob_page": "{n} of {total}",
+  "ob_prep_none": "No orders are waiting",
+  "ob_preparing": "Being prepared",
+  "ob_ready": "Ready to collect",
+  "ob_ready_none": "Nothing is ready yet",
+  "ob_say": "Order {n} is ready. Please collect it.",
+  "ob_stale": "This screen is not up to date. Please ask at the counter.",
+  "ob_undo": "Undo",
+  "ob_wait": "About {n} min"
+ }
+}

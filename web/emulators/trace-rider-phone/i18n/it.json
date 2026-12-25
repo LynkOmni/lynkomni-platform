@@ -28,7 +28,7 @@
   "trr_n_wait": "Tenerlo per ora",
   "trr_next": "Cosa succede ora?",
   "trr_not_loaded": "Non ancora caricato",
-  "trr_not_yours": "Questo pacco non è nel tuo giro. Lascialo in negozio.",
+  "trr_not_yours": "Questo pacco non è nel suo giro. Lo lasci in negozio.",
   "trr_out": "In consegna",
   "trr_p_address_problem": "Problema con l'indirizzo",
   "trr_p_damaged": "Danneggiato",
@@ -45,6 +45,6 @@
   "trr_today": "Oggi",
   "trr_why_code": "Quel codice non è giusto. Tentativi rimasti: {n}",
   "trr_why_locked": "Cinque codici sbagliati. Invii prima un nuovo codice al destinatario.",
-  "trr_why_seal": "Scrivi il sigillo di ogni collo sigillato. Nessun sigillo si usa due volte."
+  "trr_why_seal": "Scriva il sigillo di ogni collo sigillato. Nessun sigillo si usa due volte."
  }
 }

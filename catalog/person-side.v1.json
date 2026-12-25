@@ -1,0 +1,85 @@
+{
+ "version": 1,
+ "agreed": "24 December 2026 (build section 7, lane M3): the automations that serve a person who deals with a business (blueprint 45, 67.4, 67.11, 69.3, 104)",
+ "rule": "Every number of the person side lives here and is used only through core/person_side.py and services/person_side.py. No event carries a name, a contact, anybody's words or a figure from a payslip.",
+ "hours": {
+  "days": [
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat",
+   "sun"
+  ],
+  "most_a_day": 4,
+  "look_ahead_days": 14,
+  "note": "A business sets its own opening hours, special days included; a time that ends before it starts runs past midnight. Without hours set, nothing is said about being closed."
+ },
+ "shop_questions": {
+  "topics": [
+   "hours",
+   "item"
+  ],
+  "most_items": 5,
+  "note": "The person taps what they want to know; typed words only find an item in the shop's own list. Anything else goes to the shop's staff, and nothing the shop did not write is ever said."
+ },
+ "closed_reply": {
+  "note": "Once for each conversation and each time the shop is closed, with the time it opens again when that is known."
+ },
+ "review": {
+  "after_hours": 20,
+  "rest_days": 90,
+  "note": "Only to a person who said yes to this business, once for a sale and never twice within the rest."
+ },
+ "wallet": {
+  "kinds": [
+   "receipt",
+   "warranty",
+   "ticket"
+  ],
+  "most_warranty_months": 120,
+  "note": "The person's own copies; a business never sees who keeps what, and the person deletes any of them."
+ },
+ "pre_order": {
+  "most_days": 365,
+  "note": "Goods that arrive go to the longest waiting orders first; an order is told once, when all of it is there."
+ },
+ "payslip": {
+  "note": "The message says a payslip is ready and never a figure. The payslip opens only in the staff member's own account."
+ },
+ "delivery_question": {
+  "note": "One question after a delivery, only to a person who followed it, within the business's own rest days."
+ },
+ "payout": {
+  "note": "What the provider paid must be exactly the price, less the provider's charges and LynkOmni's share; anything else is refused and never told."
+ },
+ "card_renewal": {
+  "tell_days": 3,
+  "least_payments": 3,
+  "periods": {
+   "week": [
+    6,
+    8
+   ],
+   "month": [
+    27,
+    32
+   ],
+   "year": [
+    360,
+    370
+   ]
+  },
+  "note": "A subscription is recognised when the same shop took money at least three times at an even distance; the next day is an estimate and said to be one."
+ },
+ "card_reason": {
+  "most_letters": 200,
+  "rules": [
+   "over_amount",
+   "weekend",
+   "kind_of_shop"
+  ],
+  "note": "The organisation's own rules. A question, never an accusation; the payment itself is not stopped."
+ }
+}

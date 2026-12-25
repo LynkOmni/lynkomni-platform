@@ -1,10 +1,12 @@
 {
  "clearable": [
+  "data_meter",
   "easy_reading",
   "map",
   "map_areas",
   "map_mine",
   "menu_pins",
+  "menu_recent",
   "menu_seen",
   "names_brackets",
   "names_device",

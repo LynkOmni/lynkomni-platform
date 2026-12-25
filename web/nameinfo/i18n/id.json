@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac086b2677fed909a2af5657b5bad189b10043ab89a49f418093d23a03732748",
  "texts": {
   "nma_academy": "Buat dan ikuti kursus, dengan pelajaran dan sertifikat.",
   "nma_acc": "Jaga pembukuan, pengeluaran dan laporan Anda tetap rapi.",
@@ -64,7 +64,7 @@
   "nma_status": "Lihat apakah setiap layanan berjalan normal.",
   "nma_stock": "Ketahui apa yang Anda punya, apa yang laku dan apa yang perlu dipesan lagi.",
   "nma_suite": "Semua layanan inti dalam satu paket dengan satu harga.",
-  "nma_support": "Dapatkan bantuan dari tim dukungan LynkOmni.",
+  "nma_support": "Dapatkan bantuan dari LynkOmni, atau jalankan meja bantuan untuk pelanggan Anda sendiri.",
   "nma_survey": "Ajukan pertanyaan dan kumpulkan jawaban jujur, online atau offline.",
   "nma_trace": "Ikuti setiap pesanan, pengiriman dan permintaan langkah demi langkah.",
   "nma_vcard": "Kartu untuk belanja, diterbitkan oleh mitra berizin.",

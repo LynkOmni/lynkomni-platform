@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
+ "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
  "texts": {
   "adp_title": "Jouw advertenties",
   "adp_new": "Nieuwe advertentie",
@@ -476,6 +476,12 @@
   "adp_a_route": "Diensten langs een route",
   "adp_b_go_in": "Tonen op LynkOmni",
   "adp_b_go_out": "Tonen buiten LynkOmni",
-  "adp_b_go_all": "Overal tonen"
+  "adp_b_go_all": "Overal tonen",
+  "adp_b_itself": "Deze soort kiest zelf zijn plekken. Er is een plek uitgezet, dus gebruiken we een andere soort.",
+  "adp_b_much": "Hoeveel voor elk",
+  "adp_b_less": "Minder",
+  "adp_b_normal": "Normaal",
+  "adp_b_most": "Meer",
+  "adp_b_asof": "Prijzen van {n}. Bij het versturen worden ze opnieuw gecontroleerd."
  }
 }

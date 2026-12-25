@@ -445,6 +445,9 @@
    "id": "loyalty",
    "blueprint": "41 E",
    "items": [
+    "rw_programme",
+    "rw_till",
+    "rw_members",
     "points",
     "coupons",
     "campaigns",
@@ -778,7 +781,8 @@
    "blueprint": "63 (NEW UPDATE 4, LynkQueue in full; build section 3B)",
    "items": [
     "calling_screen",
-    "counter_displays"
+    "counter_displays",
+    "screen_show"
    ],
    "path": "/queue/screen"
   },
@@ -907,8 +911,37 @@
    "items": [
     "cht_inbox",
     "cht_assistant",
+    "cht_deals",
+    "cht_shared",
+    "cht_reach",
     "cht_people",
     "cht_queues",
+    "cht_look",
+    "cht_side",
+    "cht_paths",
+    "cht_news",
+    "cht_day",
+    "cht_ask",
+    "cht_basket",
+    "cht_offline",
+    "cht_branches",
+    "cht_about",
+    "cht_devices",
+    "cht_closing",
+    "cht_movein",
+    "cht_find",
+    "cht_gift",
+    "cht_mine",
+    "cht_practice",
+    "cht_coach",
+    "cht_words",
+    "cht_doing",
+    "cht_strict",
+    "cht_tools",
+    "cht_card",
+    "cht_own",
+    "cht_simple",
+    "cht_safe",
     "cht_levels"
    ],
    "path": "/chat"
@@ -956,11 +989,21 @@
   },
   {
    "id": "academy",
-   "blueprint": "44 I N13",
+   "blueprint": "78 (section 7, ACA-01 to ACA-20); 44 I N13",
    "items": [
+    "ac_courses",
+    "ac_build",
+    "ac_give",
+    "ac_mark",
+    "ac_live",
+    "ac_people",
+    "ac_figures",
+    "ac_sell",
+    "ac_learn",
     "lessons"
    ],
-   "path": "/academy"
+   "path": "/academy",
+   "service_section": 7
   },
   {
    "id": "automations",
@@ -1365,17 +1408,6 @@
    "path": "/business/message-results"
   },
   {
-   "id": "adverts",
-   "blueprint": "79.10 and 93.6 (build section 12)",
-   "items": [
-    "write",
-    "budget",
-    "results",
-    "invoices"
-   ],
-   "path": "/business/adverts"
-  },
-  {
    "id": "email_in",
    "blueprint": "71.7",
    "items": [
@@ -1420,6 +1452,7 @@
     "dev_agents",
     "dev_rules",
     "dev_file",
+    "dev_signin",
     "dev_places",
     "dev_record",
     "dev_notices",
@@ -1486,6 +1519,174 @@
     "vf_planes"
    ],
    "path": "/motion/air"
+  },
+  {
+   "id": "checks",
+   "blueprint": "117 (section 7, CHK-01 to CHK-20)",
+   "service_section": 7,
+   "items": [
+    "ck_desk",
+    "ck_all",
+    "ck_scan",
+    "ck_inspect",
+    "ck_yesno",
+    "ck_flows",
+    "ck_owners",
+    "ck_links",
+    "ck_figures",
+    "ck_trust"
+   ],
+   "path": "/check"
+  },
+  {
+   "id": "storefront_public_page",
+   "path": "/external/business/public-page",
+   "items": [
+    "public_page",
+    "public_address",
+    "public_choices",
+    "public_items",
+    "public_delete"
+   ]
+  },
+  {
+   "id": "own_apps",
+   "blueprint": "112 (build section 11, LynkOps and LynkSuite)",
+   "service_section": 11,
+   "items": [
+    "ow_use",
+    "ow_build",
+    "ow_people"
+   ],
+   "path": "/business/apps"
+  },
+  {
+   "id": "work_apps",
+   "blueprint": "101",
+   "items": [
+    "allow",
+    "people",
+    "rules",
+    "history"
+   ],
+   "path": "/business/settings/work-apps"
+  },
+  {
+   "id": "passes",
+   "blueprint": "101",
+   "items": [
+    "check",
+    "give",
+    "out",
+    "history"
+   ],
+   "path": "/business/settings/passes"
+  },
+  {
+   "id": "exchange",
+   "blueprint": "65 (EXCHANGE UPDATE, build section 10)",
+   "service_section": 10,
+   "items": [
+    "xd_approve",
+    "xd_lists",
+    "xd_people",
+    "xd_later",
+    "xd_asks",
+    "xd_month",
+    "xd_shop",
+    "xd_rules"
+   ],
+   "path": "/exchange"
+  },
+  {
+   "id": "school",
+   "blueprint": "69.5, 78.18 and 80 (SCHOOL UPDATE)",
+   "service_section": "9B",
+   "items": [
+    "sch_learners",
+    "sch_register",
+    "sch_marks",
+    "sch_cards",
+    "sch_admit",
+    "sch_fees",
+    "sch_times",
+    "sch_exams",
+    "sch_health",
+    "sch_gate",
+    "sch_bus",
+    "sch_meals",
+    "sch_records",
+    "sch_returns"
+   ],
+   "path": "/school"
+  },
+  {
+   "id": "bookings",
+   "blueprint": "64 (BOOKING UPDATE)",
+   "service_section": "8",
+   "items": [
+    "bk_calendar",
+    "bk_waiting",
+    "bk_bills",
+    "bk_rooms",
+    "bk_groups",
+    "bk_close",
+    "bk_homes",
+    "bk_owners",
+    "bk_moves",
+    "bk_helpers",
+    "bk_trips",
+    "bk_bags",
+    "bk_onway",
+    "bk_boats",
+    "bk_cars",
+    "bk_fleet",
+    "bk_carbills",
+    "bk_rides",
+    "bk_drive",
+    "bk_transfers",
+    "bk_shuttle",
+    "bk_drivers",
+    "bk_night",
+    "bk_lines",
+    "bk_passes",
+    "bk_reviews",
+    "bk_prices",
+    "bk_house",
+    "bk_setup"
+   ],
+   "path": "/booking"
+  },
+  {
+   "id": "property",
+   "blueprint": "69.6 (SIX SERVICES UPDATE)",
+   "service_section": "9B",
+   "items": [
+    "prp_places",
+    "prp_leases",
+    "prp_rent",
+    "prp_deposits",
+    "prp_owners",
+    "prp_repairs",
+    "prp_upkeep",
+    "prp_apply",
+    "prp_costs",
+    "prp_group",
+    "prp_ahead",
+    "prp_all"
+   ],
+   "path": "/property"
+  },
+  {
+   "id": "adverts",
+   "blueprint": "79.10 and 93.6 (build section 12)",
+   "items": [
+    "write",
+    "budget",
+    "results",
+    "invoices"
+   ],
+   "path": "/business/adverts"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

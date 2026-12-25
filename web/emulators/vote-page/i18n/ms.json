@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Halaman undi",
+  "vp_chair": "Pilih pengerusi baharu",
+  "vp_con": "Gerai pasar terbaik",
+  "vp_motion": "Buka pada hari Ahad",
+  "vp_no": "Tidak",
+  "vp_order": "Projek mana dahulu?",
+  "vp_pet": "Lintasan selamat dekat sekolah",
+  "vp_pet_text": "Murid melintas jalan sibuk setiap pagi.",
+  "vp_r_against": "Pekerja perlukan hari rehat.",
+  "vp_r_for": "Keluarga lapang pada hari itu.",
+  "vp_s1": "Lebih banyak kelas malam",
+  "vp_s2": "Yuran tahunan lebih rendah",
+  "vp_s3": "Taman permainan baharu",
+  "vp_yes": "Ya"
+ }
+}

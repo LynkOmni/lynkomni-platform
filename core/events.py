@@ -20,6 +20,7 @@ class EventStore:
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.execute("create table if not exists events(seq integer primary key autoincrement, "
                         "id text unique, merchant text, device text, type text, ts text, payload text, chain text)")
+        self.db.execute("create index if not exists events_of on events(merchant, type, seq)")   # reads by business and type stay fast as the log grows; the log itself is unchanged
         cols = [r[1] for r in self.db.execute("pragma table_info(events)")]
         if "chain" not in cols:                                   # a log made before the chain existed: add it and seal what is there
             self.db.execute("alter table events add column chain text")

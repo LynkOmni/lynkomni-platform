@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
+ "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
  "texts": {
   "adp_title": "आपके विज्ञापन",
   "adp_new": "नया विज्ञापन",
@@ -476,6 +476,12 @@
   "adp_a_route": "रास्ते की सेवाएँ",
   "adp_b_go_in": "LynkOmni पर दिखाएँ",
   "adp_b_go_out": "LynkOmni के बाहर दिखाएँ",
-  "adp_b_go_all": "हर जगह दिखाएँ"
+  "adp_b_go_all": "हर जगह दिखाएँ",
+  "adp_b_itself": "यह प्रकार अपनी जगहें खुद चुनता है। एक जगह हटाई गई है, इसलिए हम दूसरा प्रकार लेते हैं।",
+  "adp_b_much": "किसे कितना",
+  "adp_b_less": "कम",
+  "adp_b_normal": "सामान्य",
+  "adp_b_most": "ज़्यादा",
+  "adp_b_asof": "{n} की कीमतें। भेजते समय फिर से जाँची जाती हैं।"
  }
 }

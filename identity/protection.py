@@ -28,6 +28,7 @@ ADVANCED_CONTACT_WAIT_S = 7 * DAY
 SUCCESSOR_WAIT_S = 30 * DAY
 SUCCESSOR_INACTIVE_DAYS = (30, 365)                       # the owner chooses within these bounds
 HELD_ACTS = ("payout_change", "data_export", "remove_passkey", "contact_change")
+AFTER_RECOVERY = {"payout_change": "payout_change", "data_export": "downloads", "contact_change": "contact_changes"}   # held for the hours after a recovery (catalog/ways-in.v1.json recovery.restricted)
 TERMS = {"terms": "2026-11-10", "privacy": "2026-11-10"}  # the versions in force; a change here asks everyone again
 
 
@@ -108,13 +109,18 @@ class Protection:
         r = self.db.execute("select max(until) from prot_cooloff where person=?", (person,)).fetchone()
         return r[0] if r and r[0] and r[0] > _now(now) else None
 
+    def after_recovery(self, person, act, now=None):
+        """Until when this act waits because the account was just recovered; None when it does not."""
+        hub = getattr(self.a, "recover", None); name = AFTER_RECOVERY.get(act)
+        return hub.restricted_until(person) if hub and name and hub.restricted(person, name, now) else None
+
     def may(self, person, act, now=None):
         """Whether a sensitive act may run now. Held acts wait out the cool-off; a locked account does nothing sensitive."""
         if act not in HELD_ACTS:
             raise ValueError(f"{act} is not a held act")
         if self.locked(person):
             return {"ok": False, "why": "locked"}
-        until = self.held_until(person, now)
+        until = max(self.held_until(person, now) or 0, self.after_recovery(person, act, now) or 0) or None
         if until:
             self.a.emit(person, "SensitiveActHeld", {"lynkid": self._lid(person), "act": act, "until": int(until)}, now)
             return {"ok": False, "why": "cool_off", "until": until}
@@ -149,7 +155,7 @@ class Protection:
         """Runs on a schedule: a change whose wait is over and that nobody cancelled is applied, then a cool-off starts."""
         done = []
         for cid, person, kind, ref in self.db.execute("select change_id,person,kind,new_ref from prot_contact where status='waiting' and ready_at<=?", (_now(now),)).fetchall():
-            if self.a.on_hold(cid):
+            if self.a.on_hold(cid) or self.locked(person) or self.after_recovery(person, "contact_change", now):
                 continue                                  # held until the alert reached the person (never a text instead)
             col = "email" if kind == "email" else "phone"
             self.a.auth.db.execute(f"update identities set {col}=? where person=?", (ref, person))

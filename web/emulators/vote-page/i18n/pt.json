@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pt",
+ "native": "Português",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Página de votação",
+  "vp_chair": "Escolher a nova presidência",
+  "vp_con": "Melhor banca do mercado",
+  "vp_motion": "Abrir ao domingo",
+  "vp_no": "Não",
+  "vp_order": "Que projeto primeiro?",
+  "vp_pet": "Uma passadeira segura junto à escola",
+  "vp_pet_text": "As crianças atravessam uma estrada movimentada todas as manhãs.",
+  "vp_r_against": "O pessoal precisa de um dia de descanso.",
+  "vp_r_for": "As famílias estão livres nesse dia.",
+  "vp_s1": "Mais aulas à noite",
+  "vp_s2": "Quotas anuais mais baixas",
+  "vp_s3": "Um parque infantil novo",
+  "vp_yes": "Sim"
+ }
+}

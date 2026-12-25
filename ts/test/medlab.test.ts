@@ -51,7 +51,9 @@ test("a dangerous or very different value is looked at again, then calls until s
   const b = here(p, "k"); assert.deepEqual(L.before(b.o)!.value, 40); ok(L.enter("leo", b.o, 55)); assert.equal(L.lookAgain(b.o), false); // 55 - 40 = 15, not more than 15
   ok(L.enter("leo", b.o, 56)); assert.equal(why(L.release("leo", b.o)), "look_again"); assert.equal(ok(L.release("leo", b.o, true)).critical, false); // 16 is more than 15, and 56 is under 60
   const d = here(person(), "k"); ok(L.enter("leo", d.o, 68)); assert.equal(L.before(d.o), null, "somebody else's value never counts"); assert.equal(why(L.release("leo", d.o)), "look_again"); assert.equal(ok(L.release("leo", d.o, true)).critical, true);
-  c.t += 1; assert.equal(M.chase(["ama"]).length, 1); ok(M.confirm("nia", d.o)); assert.equal(M.chase(["ama"]).length, 0);
+  c.t += 1; assert.equal(M.chase(["ama"]).length, 1); ok(M.confirm("nia", d.o)); assert.equal(M.chase(["ama"]).length, 1, "seen is not done"); ok(M.answer("nia", d.o, "going")); assert.equal(M.chase(["ama"]).length, 0);
+  c.t += 10; assert.deepEqual(M.dangerous(["ama"])[0]!.st.call, ["nia"], "on the way and then nothing: she is called again"); c.t += 10; assert.equal(M.chase(["ama"])[0]!.call, "ama", "still nothing: everybody again");
+  ok(M.answer("ama", d.o, "going")); assert.equal(why(M.answer("ama", d.o, "pass", { to: "leo" })), "no_person"); ok(M.answer("ama", d.o, "pass", { to: "nia" })); assert.equal(M.dangerous([])[0]!.st.who, "ama", "stays with her until the other accepts"); ok(M.answer("nia", d.o, "accept")); ok(M.answer("nia", d.o, "done", { text: "Treated" })); assert.equal(M.dangerous([]).length, 0);
 });
 
 test("a correction keeps the old value and its reason, and must be seen again", () => {

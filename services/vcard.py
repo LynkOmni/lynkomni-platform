@@ -72,7 +72,7 @@ class VCRBox:
 
 class VCard:
     def __init__(s, p, issuer=None):
-        s.p, s.db, s.issuer = p, p.c.store.db, issuer or SandboxIssuer(); s.risk = VCRBox(s)
+        s.p, s.db, s.issuer = p, p.c.store.db, issuer or SandboxIssuer(); s.risk = VCRBox(s); s.guards = []          # the cardholder's own rules (services/card_side.py): each says why a payment is refused, or None
         s.db.executescript("""
         create table if not exists vcards(card text primary key, account text, internal text, token text, last4 text, type text, state text, lock text, expiry real, auto_renew int, rotation text,
                                           balance integer default 0, created real, physical text);
@@ -245,7 +245,8 @@ class VCard:
         if not stepup or not s.p.identity.stepup_valid(stepup, account): raise PermissionError("extra verification is required to view card details")
         return s.issuer.display_session(s._row(card)["token"])        # an ephemeral issuer-hosted view. LynkOmni never receives the number.
     # card use
-    def authorize(s, card, merchant, mcc, amount, currency, supplier=None, now=None):
+    def authorize(s, card, merchant, mcc, amount, currency, supplier=None, now=None, how=None, place=None):
+        """`how` (online, shop or cash) and `place` (the shop's country) are what the issuer says of the payment; without them only the other rules are checked."""
         now = now or time.time(); c = s._row(card); a = c["account"]; pr = s.p.c.profile(a); pack = country(pr["country"]); deny = None
         if c["state"] != "active": deny = f"card is {c['state']}"
         elif c["expiry"] < now: deny = "card expired"
@@ -259,6 +260,7 @@ class VCard:
         hold = amount * 2 // 100 if currency != pr["currency"] else 0   # 2% temporary buffer on foreign-currency spend, released at settlement
         if not deny and c["balance"] < amount + hold: deny = "insufficient balance"
         if not deny and s._ent(a)["monthly_cap_usd"] is not None and s._month_spend_usd(a, now) + s._usd(a, amount) > s._ent(a)["monthly_cap_usd"] * 100: deny = "monthly cap reached"
+        for guard in s.guards: deny = deny or guard(card, merchant, amount, how, place, now)
         if deny: s.ev(a, "VirtualCardAuthDeclined", {"card": card, "reason": deny}); return {"approved": False, "reason": deny}
         txn = s.p.ids.assign("TXN", _id()); s._set(card, balance=c["balance"] - amount - hold)
         s.db.execute("insert into vtxns values(?,?,?,?,?,?,?,?,?,?)", (txn, card, a, "authorized", amount, hold, currency, merchant, supplier, now)); s.db.commit()

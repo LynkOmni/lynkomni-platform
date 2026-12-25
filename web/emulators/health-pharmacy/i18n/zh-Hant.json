@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "8aba6b113a0c4d8d8f192ce2f74c04efb9dcaf3ad7eb4a0722a343c99a305b53",
+ "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
  "texts": {
   "ma_again": "再次開藥",
   "ma_answer": "您的回覆",
@@ -31,7 +31,7 @@
   "rx_broken": "破損",
   "rx_cancel": "取消",
   "rx_changed": "內容已改變。",
-  "rx_check": "核對",
+  "rx_check": "檢查",
   "rx_children": "請放在兒童接觸不到的地方。",
   "rx_code": "包裝上的編碼",
   "rx_coming": "在途：{n}",
@@ -46,7 +46,7 @@
   "rx_fridge_warm": "冰箱過熱 {n} 分鐘。",
   "rx_given": "已給藥",
   "rx_hand": "交付",
-  "rx_held": "暫緩的明細",
+  "rx_held": "已扣留",
   "rx_hold": "暫停使用",
   "rx_how_many": "數量",
   "rx_in_a_bag": "還在這裡，在袋中",
@@ -119,6 +119,16 @@
   "rx_wrong_pack": "這是另一種包裝。請勿使用。",
   "rx_yes_door": "已同意送貨",
   "rx_your_question": "你的問題",
-  "title": "藥局"
+  "title": "藥局",
+  "rx_from_supplier": "供應商正在召回此批次。",
+  "rx_n_sent": "已寄送：{n}",
+  "rx_s_ordered": "已寄出",
+  "rx_s_promised": "承諾日期：{day}",
+  "rx_s_refused": "已拒絕",
+  "rx_s_short": "到貨不足",
+  "rx_s_waits": "等待網路",
+  "rx_supplier": "範例供應商",
+  "rx_unpack": "清點到貨",
+  "rx_unpack_how": "請清點每個批次。缺少或破損的會告知供應商。"
  }
 }

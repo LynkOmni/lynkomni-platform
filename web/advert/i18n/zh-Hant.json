@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
+ "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
  "texts": {
   "adp_title": "你的廣告",
   "adp_new": "新廣告",
@@ -476,6 +476,12 @@
   "adp_a_route": "路線沿途的服務",
   "adp_b_go_in": "在 LynkOmni 內展示",
   "adp_b_go_out": "在 LynkOmni 外展示",
-  "adp_b_go_all": "在所有地方展示"
+  "adp_b_go_all": "在所有地方展示",
+  "adp_b_itself": "此類型自行選擇位置。有位置被取消，因此我們使用其他類型。",
+  "adp_b_much": "各分多少",
+  "adp_b_less": "較少",
+  "adp_b_normal": "正常",
+  "adp_b_most": "較多",
+  "adp_b_asof": "{n} 的價格。傳送時會再次核對。"
  }
 }

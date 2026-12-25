@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "Besluiten over u",
   "sfr_again": "Iets anders melden",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Waarom moeten wij het veranderen?",
   "sfr_ask_online": "U kunt dit verzenden zodra u weer online bent.",
   "sfr_attached": "U meldt: {what}",
+  "sfr_call": "Bel {number}",
+  "sfr_call_in": "Alarmnummer in {country}:",
   "sfr_check": "Een melding volgen",
   "sfr_check_go": "Tonen",
   "sfr_check_hint": "Het nummer dat wij u gaven",
@@ -88,6 +90,7 @@
   "sfr_send": "Melding verzenden",
   "sfr_sent": "Bedankt. Uw meldingsnummer is {id}.",
   "sfr_sent_next": "Bewaar dit nummer voor vragen over uw melding.",
+  "sfr_stay": "Veilig blijven",
   "sfr_text": "Vertel ons meer, als u wilt",
   "sfr_text_hint": "Ik moest met een cadeaukaart betalen",
   "sfr_thing": "Wat wilt u melden?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "De maker vertelde ons dat deze tas namaak is.",
   "sfr_x_item": "Leren tas",
   "sfr_x_restored": "De bon laat zien dat de tas echt is.",
-  "title": "Veiligheidspagina",
-  "sfr_call": "Bel {number}",
-  "sfr_call_in": "Alarmnummer in {country}:",
-  "sfr_stay": "Veilig blijven"
+  "title": "Veiligheidspagina"
  }
 }

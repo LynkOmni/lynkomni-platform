@@ -82,7 +82,7 @@ export class AdOut {
   share = "1"; at = 0; groups: AdoGroup[] = []; show: (typeof ADO_SHOW)[number] = "all"; find = ""; picked: string[] = []; heads = ""; texts = ""; pace = false; busy: [number, number, number][] = []; b1 = ""; b2 = ""; bx = "3"; cal = 0; wave = false; waves: { where: string; after: number }[] = []; wc = ""; wa = "7"; launches: AdoLaunch[] = []; page: "share" | "lift" | "calendar" | "list" | "results" | "inbox" | "control" | "bring" = "list"; span = 7; private doc: OutDoc | null = null; private from_ = 0; private look: AdoLook | null = null;
   money: AdMoneyOrder[] = []; clients: AdoClients | null = null; id = ""; label = ""; most = ""; bring = ""; report: AdRow[] | null = null;
   lists: AdoList[] = []; list = ""; tests: AdoTest[] = []; test = false; other = ""; tdays = "14";
-  inbox: AdInboxPage; control: AdControlPage; together: AdTogether; button: AdButtonPage; private runs1: AdButtonPage;
+  inbox: AdInboxPage; control: AdControlPage; together: AdTogether; button: AdButtonPage; private seenAt = 0; private runs1: AdButtonPage;
   constructor(private h: AdoHost, private cents: (v: string) => number) {
     const ctx = { ctx: () => ({ plan: h.plan, live: adPlatforms().map((p) => p.id), mine: this.accounts, refused: [], on: true, locked: [] }), own: () => [...AD_OWN], paid: () => this.paidFree(), known: () => adKnown(this.runs(), h.today()) as unknown as Record<string, number[]>, owner: () => this.control.team.find((x) => x.id === "me")?.role !== "reader",
       guess: (cents: Record<string, number>, days: number) => adGuess(adKnown(this.runs(), h.today()), cents, days), index: () => h.index?.(this.where) ?? 100, right: (): [number, number] => { const g = this.camps.filter((c) => c.known && this.is(c) === "off").map((c) => adGuessCheck(c.known!, Object.fromEntries(Object.entries(c.reach.p).map(([k, x]) => [k, x.spent])), c.results)).filter((x) => x !== null); return [g.filter((x) => x!.low <= x!.got && x!.got <= x!.high).length, g.length]; } };
@@ -200,7 +200,8 @@ export class AdOut {
     return `<p class="sv-btns">${this.btn(L, "o_page:list", "adp_back")}</p><h2>${L.esc(L.t("adp_o_results"))}</h2>${this.h.practice ? `<p class="sv-note sv-sample">${L.esc(L.t("adp_o_practice"))}</p>` : ""}${r.html}`;
   }
   private sidesHtml(L: AdoLook): string {
-    const n = this.quick ? (/^\d+$/.test(this.long.trim()) ? Number(this.long) : 1) : adoDay(this.last) - adoDay(this.first) + 1; return this.button.sidesHtml(L, Math.max(0, this.cents(this.total)), Math.max(1, n), AD_LEAST);
+    const n = this.quick ? (/^\d+$/.test(this.long.trim()) ? Number(this.long) : 1) : adoDay(this.last) - adoDay(this.first) + 1; if (this.h.online()) this.seenAt = Date.now();
+    return `${this.button.sidesHtml(L, Math.max(0, this.cents(this.total)), Math.max(1, n), AD_LEAST)}${this.h.online() || !this.seenAt ? "" : `<p class="sv-note">${L.esc(L.t("adp_b_asof", { n: new Intl.DateTimeFormat(L.locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(this.seenAt)) }))}</p>`}`;
   }
   /** The one button. An advert with several groups has several choices, so there it only sends. */
   private sendBtn(L: AdoLook): string { return `<button type="button" id="adoSend" class="${L.btn.primary}" data-act="adp:o_send">${L.esc(!this.quick && this.groups.length > 1 ? L.t("adp_send") : this.button.goWord(L))}</button>`; }
@@ -224,7 +225,7 @@ export class AdOut {
   }
   private areasHtml(L: AdoLook, c: AdoCamp): string {
     const a = c.areas, r = c.reach; if (!a || r.stopping) return ""; this.runs1.take(a); this.spread(c);
-    const at = new Map(this.runs1.areas.map((x) => [x.id, x])), say = (id: string): string => { const x = at.get(id)!, p = r.p[x.platform], on = a.sent[x.platform] && !a.sent[x.platform]!.without.includes(id); return L.t(!on ? (r.off.has(x.platform) && (p?.asked !== null || p.has > 0) ? "adp_b_stopping" : "adp_o_stopped") : !p ? "adp_b_later" : ADO_STATE[p.state]!); };
+    const at = new Map(this.runs1.areas.map((x) => [x.id, x])), say = (id: string): string => { const x = at.get(id)!, p = r.p[x.platform], on = a.sent[x.platform] && !a.sent[x.platform]!.without.includes(id); return L.t(!on ? (r.off.has(x.platform) && (p?.asked !== null || p.has > 0) ? "adp_b_stopping" : "adp_o_stopped") : !p ? "adp_b_later" : ADO_STATE[p.state]!) + (on && p && c.results[x.platform] !== undefined && this.runs1.areas.filter((y) => y.platform === x.platform && !a.sent[x.platform]!.without.includes(y.id)).length === 1 ? ` · ${L.t("adp_o_results")}: ${new Intl.NumberFormat(L.locale).format(c.results[x.platform]!)}` : ""); };
     return `<h3>${L.esc(L.t("adp_where"))}</h3>${this.runs1.listHtml(L, say)}${a.past.length ? `<p class="sv-btns">${this.btn(L, "o_b_undo", "adp_c_undo")}</p>` : ""}`;
   }
   /** What this money could bring, from this business's own last days only, or the plain word that they say too little. */

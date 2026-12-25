@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
+ "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
  "texts": {
   "adp_title": "ማስታወቂያዎችዎ",
   "adp_new": "አዲስ ማስታወቂያ",
@@ -476,6 +476,12 @@
   "adp_a_route": "በመንገድ ላይ ያሉ አገልግሎቶች",
   "adp_b_go_in": "በLynkOmni ላይ አሳይ",
   "adp_b_go_out": "ከLynkOmni ውጭ አሳይ",
-  "adp_b_go_all": "በሁሉም ቦታ አሳይ"
+  "adp_b_go_all": "በሁሉም ቦታ አሳይ",
+  "adp_b_itself": "ይህ ዓይነት ቦታዎቹን ራሱ ይመርጣል። አንድ ቦታ ስለተዘጋ ሌላ ዓይነት እንጠቀማለን።",
+  "adp_b_much": "ለእያንዳንዱ ምን ያህል",
+  "adp_b_less": "ያነሰ",
+  "adp_b_normal": "መደበኛ",
+  "adp_b_most": "የበለጠ",
+  "adp_b_asof": "ዋጋዎች ከ{n}። ሲልኩት እንደገና ይፈተሻሉ።"
  }
 }

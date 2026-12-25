@@ -348,6 +348,49 @@
   "theft_recovery": [
    "started",
    "closed"
+  ],
+  "home_repair": [
+   "received",
+   "repair_given",
+   "repair_time_agreed",
+   "repair_done",
+   "completed"
+  ],
+  "gate_pass": [
+   "sent",
+   "arrived",
+   "closed",
+   "cancelled"
+  ],
+  "gate_permit": [
+   "waiting",
+   "offered",
+   "active",
+   "closed",
+   "declined"
+  ],
+  "gate_dispute": [
+   "received",
+   "corrected",
+   "report_decided"
+  ],
+  "gate_bill": [
+   "due",
+   "overdue",
+   "paid",
+   "cancelled"
+  ],
+  "gate_topup": [
+   "waiting_provider",
+   "confirmed",
+   "failed"
+  ],
+  "gate_tag": [
+   "requested",
+   "preparing",
+   "ready",
+   "handed_over",
+   "cancelled"
   ]
  }
 }

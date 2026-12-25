@@ -158,7 +158,7 @@ export class FixView {
     const next = ahead.slice(0, 12).map((x) => [`<span dir="ltr">${faEsc(x.month)}</span>`, this.m(x.amount), this.m(x.left)]);
     const reviews = a.reviews.filter((r) => r.method).map((r) => [`<span dir="ltr">${faEsc(r.date)}</span>`, faEsc(this.t(`fa_m_${r.method}`)), faEsc(r.reason)]);
     return this.section("fa_asset_details", `<p><strong>${faEsc(a.name)}</strong> ${this.code(a.code)}</p>${this.section("fa_schedule_ahead", next.length ? `${this.table(["fa_col_month", "fa_col_charge", "fa_col_left"], next, [1, 2])}<p class="note">${faEsc(this.t("fa_ahead_total", { n: ahead.length, amount: this.c.money(ahead.reduce((s, x) => s + x.amount, 0)) }))}</p>` : this.none(), "fa_schedule_rule")}
-      ${this.section("fa_transfers", `${moves.length ? this.table(["fa_f_date", "fa_col_field", "fa_col_from", "fa_col_to"], moves) : this.none()}${move}`, "fa_transfer_rule")}${reviews.length ? this.table(["fa_f_date", "fa_col_method", "wf_f_reason"], reviews) : ""}${reval}${method}`);
+      ${this.section("fa_transfers", `${moves.length ? this.table(["fa_f_date", "fa_col_field", "cs_col_before", "cs_col_after"], moves) : this.none()}${move}`, "fa_transfer_rule")}${reviews.length ? this.table(["fa_f_date", "fa_col_method", "wf_f_reason"], reviews) : ""}${reval}${method}`);
   }
 
   // counts, insurance, maintenance

@@ -176,7 +176,7 @@ def check_ballot(h, vote_id, contests, ballot):
         return False
     for con, c in zip(contests, ballot):
         ctx = f"{vote_id}:{con['id']}"
-        if c["contest"] != con["id"] or len(c["cts"]) != con["options"]:
+        if c["contest"] != con["id"] or len(c["cts"]) != con["options"] or len(c["proofs"]) != con["options"] or any(len(ct) != 2 for ct in c["cts"]):   # one proof for every option: a missing one would hide a value outside the rules
             return False
         if not all(0 < x < P and pow(x, Q, P) == 1 for ct in c["cts"] for x in ct):
             return False
@@ -218,6 +218,8 @@ def partial_open(publics, j, x_j, ct, rng, ctx):
 
 def check_partial(publics, part, ct, ctx):
     A, j, d, pr = ct[0], part["index"], part["d"], part["proof"]
+    if not all(0 < x < P and pow(x, Q, P) == 1 for x in (d, pr["a"], pr["b"])):          # outside the group a false part could pass one time in two
+        return False
     y = public_share(publics, j)
     c = challenge("open", ctx, j, A, d, pr["a"], pr["b"])
     return pow(G, pr["z"], P) == pr["a"] * pow(y, c, P) % P and pow(A, pr["z"], P) == pr["b"] * pow(d, c, P) % P
@@ -294,9 +296,10 @@ def shuffle(h, rows, rng, ctx, rounds=None):
     return {"rows": out, "proof": proof}
 
 
-def check_shuffle(h, rows, shuffled, ctx):
+def check_shuffle(h, rows, shuffled, ctx, least=None):
+    """least: the fewest rounds a proof may have; a proof with none proves nothing."""
     out, proof = shuffled["rows"], shuffled["proof"]
-    if len(out) != len(rows) or len(proof) > 256:
+    if len(out) != len(rows) or not (VOTE["shuffle"]["rounds"] if least is None else least) <= len(proof) <= 256 or any(len(a) != len(b) for a, b in zip(rows, out)):
         return False
     bits = challenge("shuffle", ctx, *[x for row in out for ct in row for x in ct], *[x for p in proof for row in p["shadow"] for ct in row for x in ct])
     for t, p in enumerate(proof):

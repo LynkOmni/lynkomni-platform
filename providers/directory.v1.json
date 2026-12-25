@@ -4495,7 +4495,8 @@
     "age_id_check",
     "files_signer_identity",
     "vote_identity_connectors",
-    "six_background_checks"
+    "six_background_checks",
+    "check_identity"
    ],
    "covers": [
     "@ALL"
@@ -4528,7 +4529,8 @@
    "slots": [
     "age_id_check",
     "files_signer_identity",
-    "vote_identity_connectors"
+    "vote_identity_connectors",
+    "check_identity"
    ],
    "covers": [
     "@ALL"
@@ -4559,7 +4561,9 @@
    "slots": [
     "age_id_check",
     "files_signer_identity",
-    "registration_gateway"
+    "registration_gateway",
+    "check_identity",
+    "check_registry"
    ],
    "covers": [
     "@ALL"
@@ -4590,7 +4594,8 @@
    "name": "Jumio",
    "slots": [
     "age_id_check",
-    "files_signer_identity"
+    "files_signer_identity",
+    "check_identity"
    ],
    "covers": [
     "@ALL"
@@ -4620,7 +4625,8 @@
    "slots": [
     "age_id_check",
     "files_signer_identity",
-    "registration_gateway"
+    "registration_gateway",
+    "check_identity"
    ],
    "covers": [
     "@ALL"
@@ -4652,7 +4658,8 @@
    "slots": [
     "age_id_check",
     "files_signer_identity",
-    "files_qualified_signature"
+    "files_qualified_signature",
+    "check_identity"
    ],
    "covers": [
     "@ALL"
@@ -4684,7 +4691,8 @@
     "age_id_check",
     "files_signer_identity",
     "vote_identity_connectors",
-    "files_qualified_signature"
+    "files_qualified_signature",
+    "check_identity"
    ],
    "covers": [
     "@EEA",
@@ -4713,7 +4721,8 @@
     "files_signer_identity",
     "vote_identity_connectors",
     "registration_gateway",
-    "six_background_checks"
+    "six_background_checks",
+    "check_identity"
    ],
    "covers": [
     "NG",
@@ -4767,7 +4776,8 @@
     "age_id_check",
     "registration_gateway",
     "six_background_checks",
-    "six_tenant_screening"
+    "six_tenant_screening",
+    "check_identity"
    ],
    "covers": [
     "NG",
@@ -4797,7 +4807,8 @@
    "slots": [
     "age_id_check",
     "registration_gateway",
-    "six_background_checks"
+    "six_background_checks",
+    "check_identity"
    ],
    "covers": [
     "NG",
@@ -4828,7 +4839,8 @@
     "files_signer_identity",
     "files_qualified_signature",
     "vote_trust_seal",
-    "age_id_check"
+    "age_id_check",
+    "check_identity"
    ],
    "covers": [
     "@EEA",
@@ -4883,7 +4895,8 @@
    "id": "kyckr",
    "name": "Kyckr",
    "slots": [
-    "registration_gateway"
+    "registration_gateway",
+    "check_registry"
    ],
    "covers": [
     "@ALL"
@@ -11220,6 +11233,395 @@
    "cost": "free"
   },
   {
+   "id": "vincario",
+   "name": "Vincario (stolen vehicle check)",
+   "slots": [
+    "vehicle_register"
+   ],
+   "covers": [
+    "CZ",
+    "HU",
+    "IT",
+    "RO",
+    "SI",
+    "SK"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_path",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://vincario.com/",
+   "docs": "https://vincario.com/api-docs/",
+   "ask_for": [
+    "API key and secret",
+    "which police registers answer today",
+    "written confirmation that only yes, no or not known is returned"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "carvertical",
+   "name": "carVertical (vehicle history API)",
+   "slots": [
+    "vehicle_register"
+   ],
+   "covers": [
+    "LT",
+    "US"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.carvertical.com/business/api",
+   "docs": "https://www.carvertical.com/business/api",
+   "ask_for": [
+    "API contract and keys",
+    "the full list of countries with theft and register data",
+    "written confirmation that no owner's name is sent"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "wmo_swic",
+   "name": "WMO Severe Weather Information Centre",
+   "slots": [
+    "official_warnings"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "xml_feed",
+    "open_standard"
+   ],
+   "auth": "none",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "cost": "free",
+   "except_": [
+    "@SANCTIONED"
+   ],
+   "signup": "https://severeweather.wmo.int/note.html",
+   "docs": "https://severeweather.wmo.int/feeds.html",
+   "ask_for": [
+    "permission to show the national services' warnings in LynkOmni, and the attribution text",
+    "how often the feeds may be read"
+   ]
+  },
+  {
+   "id": "ifrc_alert_hub",
+   "name": "IFRC Alert Hub",
+   "slots": [
+    "official_warnings"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "xml_feed",
+    "open_standard"
+   ],
+   "auth": "none",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "cost": "free",
+   "except_": [
+    "@SANCTIONED"
+   ],
+   "signup": "https://alerthub.ifrc.org/",
+   "docs": "https://alerthub.ifrc.org/",
+   "ask_for": [
+    "permission to use the aggregated warnings, and the attribution text",
+    "how often the feeds may be read"
+   ]
+  },
+  {
+   "id": "sumsub_bank",
+   "name": "Sumsub bank account check",
+   "slots": [
+    "check_bank_account"
+   ],
+   "covers": [
+    "@EEA",
+    "ZA"
+   ],
+   "how": [
+    "rest_api",
+    "webhooks"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "self_serve",
+   "route": "sales",
+   "signup": "https://sumsub.com/",
+   "docs": "https://docs.sumsub.com/reference/south-africa-bank-check-details",
+   "ask_for": [
+    "app token and secret key"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "paystack_accounts",
+   "name": "Paystack account check",
+   "slots": [
+    "check_bank_account"
+   ],
+   "covers": [
+    "NG",
+    "GH",
+    "ZA"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://paystack.com/",
+   "docs": "https://paystack.com/docs/identity-verification/verify-account-number/",
+   "ask_for": [
+    "secret API key"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "lean",
+   "name": "Lean Technologies",
+   "slots": [
+    "check_bank_account"
+   ],
+   "covers": [
+    "AE"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.leantech.me/",
+   "docs": "https://docs.leantech.me/docs/how-to-use-international-account-verification",
+   "ask_for": [
+    "application token",
+    "the list of countries beyond the United Arab Emirates"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "google_drive_copy",
+   "name": "Google Drive API",
+   "slots": [
+    "data_copy"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "signup": "https://console.cloud.google.com/",
+   "docs": "https://developers.google.com/workspace/drive/api/guides/about-sdk",
+   "ask_for": [
+    "OAuth client ID and secret, kept only in the secret store",
+    "consent for files made by this application only (drive.file)"
+   ],
+   "except_": [
+    "CN"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "microsoft_onedrive_copy",
+   "name": "Microsoft Graph (OneDrive)",
+   "slots": [
+    "data_copy"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://entra.microsoft.com/",
+   "docs": "https://learn.microsoft.com/graph/onedrive-concept-overview",
+   "ask_for": [
+    "application (client) ID and secret, kept only in the secret store",
+    "consent for the application's own folder only"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "dropbox_copy",
+   "name": "Dropbox API",
+   "slots": [
+    "data_copy"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "signup": "https://www.dropbox.com/developers/apps",
+   "docs": "https://www.dropbox.com/developers/documentation/http/documentation",
+   "ask_for": [
+    "app key and secret, kept only in the secret store",
+    "access to the application's own folder only"
+   ],
+   "except_": [
+    "CN"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "telepass",
+   "name": "Telepass (European Electronic Toll Service)",
+   "slots": [
+    "toll_network"
+   ],
+   "covers": [
+    "AT",
+    "BE",
+    "CH",
+    "DE",
+    "ES",
+    "FR",
+    "IT",
+    "NL",
+    "PL",
+    "PT"
+   ],
+   "how": [
+    "sftp_files"
+   ],
+   "auth": "mtls",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.telepass.com/en/truck",
+   "docs": "https://www.balm.bund.de/EN/Topics/HGVTolls/EuropeanElectronicTollService/EETSprovider/eets_provider.html",
+   "ask_for": [
+    "agreement as a toll charger",
+    "interface description and test access",
+    "which of these countries its service covers today"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "toll4europe",
+   "name": "Toll4Europe (European Electronic Toll Service)",
+   "slots": [
+    "toll_network"
+   ],
+   "covers": [
+    "AT",
+    "BE",
+    "CH",
+    "DE",
+    "ES",
+    "FR",
+    "IT",
+    "NL",
+    "PL",
+    "PT"
+   ],
+   "how": [
+    "sftp_files"
+   ],
+   "auth": "mtls",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.toll4europe.eu/en/",
+   "docs": "https://www.balm.bund.de/EN/Topics/HGVTolls/EuropeanElectronicTollService/EETSprovider/eets_provider.html",
+   "ask_for": [
+    "agreement as a toll charger",
+    "interface description and test access",
+    "which of these countries its service covers today"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "npci_netc",
+   "name": "NPCI National Electronic Toll Collection (FASTag), through an acquiring bank",
+   "slots": [
+    "toll_network"
+   ],
+   "covers": [
+    "IN"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "mtls",
+   "sandbox": "on_request",
+   "route": "apply",
+   "signup": "https://www.npci.org.in/PDF/netc/NETC_FASTag_Parking.pdf",
+   "docs": "https://ihmcl.co.in/wp-content/uploads/2025/12/NETC_PG_V2.1.pdf",
+   "ask_for": [
+    "an acquiring bank that takes on each plaza or car park",
+    "certification of the plaza software",
+    "test access from the bank"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "dvla_ves",
+   "name": "DVLA Vehicle Enquiry Service",
+   "slots": [
+    "emission_register"
+   ],
+   "covers": [
+    "GB"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "on_request",
+   "route": "apply",
+   "signup": "https://register-for-ves.driver-vehicle-licensing.api.gov.uk/",
+   "docs": "https://developer-portal.driver-vehicle-licensing.api.gov.uk/apis/vehicle-enquiry-service/vehicle-enquiry-service-description.html",
+   "ask_for": [
+    "API key for the expected number of questions a month",
+    "written yes to use the emission class for a zone"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "rdw_open_data",
+   "name": "RDW open data (vehicles and fuel)",
+   "slots": [
+    "emission_register"
+   ],
+   "covers": [
+    "NL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "none",
+   "sandbox": "not_needed",
+   "route": "open",
+   "signup": "https://opendata.rdw.nl/d/8ys7-d773",
+   "docs": "https://dev.socrata.com/foundry/opendata.rdw.nl/8ys7-d773",
+   "ask_for": [
+    "an app token for many questions"
+   ],
+   "cost": "free"
+  },
+  {
    "id": "meta_marketing_api",
    "name": "Meta Marketing API (Facebook, Instagram, Messenger, Threads)",
    "slots": [
@@ -11238,7 +11640,7 @@
    "docs": "https://developers.facebook.com/docs/marketing-apis",
    "ask_for": [
     "business verification of CruxOmni Group",
-    "app review for managing a business's own advert account"
+    "app review for managing a business's own ad account"
    ],
    "cost": "free"
   },
@@ -11352,114 +11754,6 @@
     "API access for managing sellers' and vendors' own accounts"
    ],
    "cost": "free"
-  },
-  {
-   "id": "vincario",
-   "name": "Vincario (stolen vehicle check)",
-   "slots": [
-    "vehicle_register"
-   ],
-   "covers": [
-    "CZ",
-    "HU",
-    "IT",
-    "RO",
-    "SI",
-    "SK"
-   ],
-   "how": [
-    "rest_api"
-   ],
-   "auth": "api_key_path",
-   "sandbox": "self_serve",
-   "route": "self_serve",
-   "signup": "https://vincario.com/",
-   "docs": "https://vincario.com/api-docs/",
-   "ask_for": [
-    "API key and secret",
-    "which police registers answer today",
-    "written confirmation that only yes, no or not known is returned"
-   ],
-   "cost": "paid"
-  },
-  {
-   "id": "carvertical",
-   "name": "carVertical (vehicle history API)",
-   "slots": [
-    "vehicle_register"
-   ],
-   "covers": [
-    "LT",
-    "US"
-   ],
-   "how": [
-    "rest_api"
-   ],
-   "auth": "api_key_header",
-   "sandbox": "on_request",
-   "route": "sales",
-   "signup": "https://www.carvertical.com/business/api",
-   "docs": "https://www.carvertical.com/business/api",
-   "ask_for": [
-    "API contract and keys",
-    "the full list of countries with theft and register data",
-    "written confirmation that no owner's name is sent"
-   ],
-   "cost": "paid"
-  },
-  {
-   "id": "wmo_swic",
-   "name": "WMO Severe Weather Information Centre",
-   "slots": [
-    "official_warnings"
-   ],
-   "covers": [
-    "@ALL"
-   ],
-   "how": [
-    "xml_feed",
-    "open_standard"
-   ],
-   "auth": "none",
-   "sandbox": "self_serve",
-   "route": "apply",
-   "cost": "free",
-   "except_": [
-    "@SANCTIONED"
-   ],
-   "signup": "https://severeweather.wmo.int/note.html",
-   "docs": "https://severeweather.wmo.int/feeds.html",
-   "ask_for": [
-    "permission to show the national services' warnings in LynkOmni, and the attribution text",
-    "how often the feeds may be read"
-   ]
-  },
-  {
-   "id": "ifrc_alert_hub",
-   "name": "IFRC Alert Hub",
-   "slots": [
-    "official_warnings"
-   ],
-   "covers": [
-    "@ALL"
-   ],
-   "how": [
-    "xml_feed",
-    "open_standard"
-   ],
-   "auth": "none",
-   "sandbox": "self_serve",
-   "route": "apply",
-   "cost": "free",
-   "except_": [
-    "@SANCTIONED"
-   ],
-   "signup": "https://alerthub.ifrc.org/",
-   "docs": "https://alerthub.ifrc.org/",
-   "ask_for": [
-    "permission to use the aggregated warnings, and the attribution text",
-    "how often the feeds may be read"
-   ]
   }
  ],
  "authorities": {
