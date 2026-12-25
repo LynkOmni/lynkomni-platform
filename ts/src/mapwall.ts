@@ -64,6 +64,11 @@ export function mwUnitsHtml(w: LiveMapWall, L: MwLook): string {
   return `${mwHead(t("mw_vehicles"), L, L.place)}${L.online ? "" : `<p class="notice" role="status">${mwE(t("mw_offline"))}</p>`}${alarm}<div class="mw" data-wait-area data-shape="media">${mwMap(t("mw_vehicles"))}${v.rows.length ? `<ul class="mw-list" data-order="fixed" data-why="time_size">${v.rows.map((r) => `<li data-unit="${r.state}"><b class="mw-n">${L.digits(r.n)}</b><span><strong><bdi>${mwE(r.name)}</bdi></strong><small>${mwE(mwSay(r, L))}</small></span></li>`).join("")}</ul>` : `<p class="ab-none">${mwE(t("mw_none"))}</p>`}</div>
     <footer class="ab-foot">${v.pages > 1 ? `<span><bdi dir="ltr">${L.digits(v.page + 1)} / ${L.digits(v.pages)}</bdi></span>` : ""}${L.footer}</footer>`;
 }
+export interface MwMark { n: number; x: number; y: number; state: string; more: number }
+/** Marks that would touch stand together as one: the first number and how many more are there. One that needs help is never hidden. */
+export function mwTogether(marks: readonly Omit<MwMark, "more">[], w = 52, h = 34): MwMark[] {
+  const out: MwMark[] = []; for (const m of [...marks].sort((a, b) => a.n - b.n)) { const near = out.find((o) => Math.abs(o.x - m.x) < w && Math.abs(o.y - m.y) < h); if (near) near.more += 1; else out.push({ ...m, more: 0 }); } return out;
+}
 /** Draws the map into the page just written: every mark in view, the nearest that holds them all. The canvas is kept between draws, so the map never blinks. */
 export class MapWallCanvas {
   private canvas: HTMLCanvasElement | null = null; cam: MpCam | null = null;
@@ -72,7 +77,7 @@ export class MapWallCanvas {
     const pts = what === "place" ? w.places().map((p) => ({ n: p.n, at: p.at, state: "" })) : w.view(now).all, g = c.getContext("2d"); if (!g) return;
     const all = [...pts.map((p) => p.at), ...(what === "place" && w.here ? [w.here] : [])], f = all.length ? mpFit(all, W, H, 40, 16.5) : { at: w.here ?? ([0, 0] as LocPlace), zoom: 14 }, r = Math.min(2, window.devicePixelRatio || 1); this.cam = { at: f.at, zoom: f.zoom, turn: 0, tilt: 0, w: W, h: H, globe: false };
     c.width = Math.round(W * r); c.height = Math.round(H * r); g.setTransform(r, 0, 0, r, 0, 0); mpDraw(g, scene, this.cam, style, what === "place" && w.here ? { me: { at: w.here, turn: null, acc_m: 0 } } : {});
-    marks.innerHTML = pts.map((p) => { const q = mpProject(this.cam!, p.at); return q ? `<b class="mw-n" data-unit="${p.state}" style="left:${Math.round(q.x)}px;top:${Math.round(q.y)}px">${digits(p.n)}</b>` : ""; }).join("");
+    marks.innerHTML = mwTogether(pts.flatMap((p) => { const q = mpProject(this.cam!, p.at); return q ? [{ n: p.n, x: Math.round(q.x), y: Math.round(q.y), state: p.state }] : []; })).map((m) => `<b class="mw-n" dir="ltr" data-unit="${m.state}" style="left:${m.x}px;top:${m.y}px">${digits(m.n)}${m.more ? ` +${digits(m.more)}` : ""}</b>`).join("");
   }
 }
 /** The word an owner or a manager gives before the vehicles may show. */

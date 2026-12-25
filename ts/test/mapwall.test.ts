@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { LiveMapWall, mwPlaceHtml, mwUnitsHtml } from "../src/mapwall.js";
+import { LiveMapWall, mwTogether, mwPlaceHtml, mwUnitsHtml } from "../src/mapwall.js";
 import type { MwLook, MwUnit } from "../src/mapwall.js";
 import { MAP_WALL } from "../src/mapwall.generated.js";
 
@@ -30,4 +30,8 @@ test("the map of the place: nearest first, straight-line distances by hand, eigh
   const w = wall(); w.here = [0, 0]; w.take(car("1"), now); w.place({ id: "b", name: "Clinic", at: [0, 2_000] }); w.place({ id: "a", name: "Gate", at: [1_000, 0] });
   assert.deepEqual(w.places().map((p) => [p.n, p.name, p.m]), [[1, "Gate", 111], [2, "Clinic", 223]]);   // a thousandth of a degree is about 111 m at the equator
   const h = mwPlaceHtml(w, L); assert.match(h, /mw_here/); assert.match(h, /mw_away\(111 m\)/); assert.ok(!h.includes("V1")); for (let i = 0; i < 9; i++) w.place({ id: `x${i}`, name: "Hall", at: [i, 0] }); assert.equal(w.places().length, 8);
+});
+test("marks that would touch stand together, and help stays in front", () => {
+  const at = (n: number, x: number, y: number, state = "moving"): { n: number; x: number; y: number; state: string } => ({ n, x, y, state });
+  assert.deepEqual(mwTogether([at(2, 110, 100), at(1, 100, 100, "help"), at(3, 152, 100), at(4, 100, 133), at(5, 100, 134)]).map((m) => [m.n, m.more, m.state]), [[1, 2, "help"], [3, 0, "moving"], [5, 0, "moving"]]);
 });
