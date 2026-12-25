@@ -126,11 +126,11 @@ export class PhDevice {
   /** The answer to a request. A no is never told to the other side. */
   answer(from: string, yes: boolean): Promise<PhRes> { return this.alone(async () => { const c = this.chats.get(from); if (c?.state !== "asks_me") return { ok: false, why: "nothing" }; const r = this.post.answer(this.user, from, yes, this.now()); if (!yes) this.chats.delete(from); else if (r.ok) { c.state = "open"; await this.say(from, { k: "yes" }); await this.receipts(c, "got", c.lines.map((l) => l.id)); } return r; }); }
   // ---- doing things together (ts/src/peopletogether.ts) ---------------------------------------------------------------------------------
-  private everyone = (c: PhChat): string[] => (c.kind === "group" ? c.members.map((m) => m.who) : [this.user, c.id]);
+  everyone = (c: PhChat): string[] => (c.kind === "group" ? c.members.map((m) => m.who) : [this.user, c.id]);
   /** Puts a card in an open chat, sealed like a message. What moves money or orders never waits offline. */
-  put(chat: string, x: Omit<TgrCard, "id" | "by">): Promise<PhRes> { return this.alone(async () => {
+  put(chat: string, x: Omit<TgrCard, "id" | "by">, id = this.fresh()): Promise<PhRes> { return this.alone(async () => {
     const c = this.chats.get(chat); if (!c || c.state !== "open" || c.blocked) return { ok: false, why: "chat" }; if (!this.online && (PHR.doing.online_only as readonly string[]).includes(x.kind)) return { ok: false, why: "offline" };
-    const id = this.fresh(), card: TgrCard = { ...x, what: x.what.trim(), id, by: this.user }, bad = tgrCardProblem(card, this.everyone(c)); if (bad) return { ok: false, why: bad };
+    const card: TgrCard = { ...x, what: x.what.trim(), id, by: this.user }, bad = tgrCardProblem(card, this.everyone(c)); if (bad) return { ok: false, why: bad };
     const l = this.line(c, this.user, "card", card.what, id, undefined, "queued"); l.card = card; l.deeds = []; l.gone = null; return this.go(c, l);
   }); }
   /** Does something on a card; the card's own rules say who may do what. */
@@ -139,6 +139,11 @@ export class PhDevice {
     if (!this.online && (d.do === "paid" || d.do === "ordered" || d.do === "booked")) return { ok: false, why: "offline" };
     const deed = { ...d, id: this.fresh(), who: this.user, n: 1 + Math.max(0, ...l.deeds!.filter((x) => x.who === this.user).map((x) => x.n)) } as TgrDeed; l.deeds!.push(deed); if (!this.online) { this.queue.push({ chat, id: card, deed }); return { ok: true, id: deed.id }; } return { ...(await this.pass(c, card, deed)), id: deed.id };
   }); }
+  /** Sends money to one person: the partner first, then the card that shows it. Everything is checked before anything is paid. */
+  async sendMoney(chat: string, x: { what: string; currency: string; total: number; to: string }, door: TgrDoor): Promise<PhRes> {
+    const c = this.chats.get(chat); if (!c || c.state !== "open" || c.blocked) return { ok: false, why: "chat" }; if (!this.online) return { ok: false, why: "offline" }; const id = this.fresh(), bad = tgrCardProblem({ ...x, kind: "money", ref: "-", id, by: this.user }, this.everyone(c)); if (bad) return { ok: false, why: bad };
+    const r = await door.pay({ key: id, card: id, from: this.user, to: x.to, minor: x.total, currency: x.currency }); return r.ok && r.ref ? this.put(chat, { ...x, kind: "money", ref: r.ref }, id) : { ok: false, why: r.why ?? "refused" };
+  }
   /** Pays this person's part of a split through the payment partner: one key for one part, so pressing twice is one payment. */
   async payPart(chat: string, card: string, door: TgrDoor): Promise<PhRes> {
     const c = this.chats.get(chat), l = c?.lines.find((x) => x.id === card); if (!c || !l?.card || l.card.kind !== "split") return { ok: false, why: "chat" }; if (!this.online) return { ok: false, why: "offline" };

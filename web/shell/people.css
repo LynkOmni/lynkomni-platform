@@ -3,7 +3,7 @@
 .pp-list + .pp-list, .pp h3 { margin-block-start: 16px; }
 .pp-ask { border: 1px solid var(--brand-ink); border-radius: var(--radius-card); padding: 12px; display: grid; gap: 8px; }
 .pp-ask p, .pp-row strong { margin: 0; overflow-wrap: anywhere; }
-.pp-row { display: flex; align-items: center; gap: 12px; inline-size: 100%; min-block-size: 56px; padding: 8px 12px; text-align: start; background: var(--bg-subtle); color: var(--text-primary); border: 1px solid var(--border-default); border-radius: var(--radius-card); cursor: pointer; }
+.pp-row { display: flex; align-items: center; gap: 12px; inline-size: 100%; min-block-size: 56px; padding: 8px 12px; text-align: start; background: var(--bg-subtle); color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: var(--radius-card); cursor: pointer; }
 .pp-pic { flex: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--brand-subtle); color: var(--brand-ink); }
 .pp-pic svg, .pp-pic .ic { inline-size: 22px; block-size: 22px; }
 .pp-who { display: grid; gap: 4px; min-inline-size: 0; overflow-wrap: anywhere; }
@@ -19,3 +19,10 @@
 .pp .field input { inline-size: 100%; min-block-size: 48px; padding: 0 12px; }
 .pp-safe { margin-block: 12px; }
 .pp-safe p { margin: 0 0 8px; }
+.pp-card { display: grid; gap: 12px; margin-block: 12px; padding: 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-surface); overflow-wrap: anywhere; }
+.pp-card header { display: grid; gap: 4px; justify-items: start; } .pp-card h3 { margin: 0; }
+.pp-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; } .pp-sum { font-weight: 700; } .pp-good { color: var(--brand-ink); font-weight: 700; }
+.pp-card .actions, .pp-card p { margin: 0; } .pp-ask-line { flex: 1 1 100%; font-weight: 600; }
+.pp-item { flex: 1 1 100%; display: grid; gap: 0 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); }
+.pp .ch-thread { block-size: auto; max-block-size: none; } .pp .ch-msgs { flex: 0 0 auto; min-block-size: 160px; max-block-size: 440px; }
+.pp-item .field { align-content: start; }

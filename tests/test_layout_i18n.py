@@ -341,6 +341,9 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.click('#stateButtons button[data-state="messages"]'); pg.wait_for_selector('[data-act="pp:open:mum.w"]'); check("friends and family")
         pg.click('[data-act^="pp:yes:"] >> nth=0'); pg.wait_for_selector('[data-act="pp:all"]'); check("friend said yes")
         pg.click('[data-act="pp:all"]'); pg.click('[data-act="pp:open:aline.m"]'); pg.fill("#chIn", "See you there"); pg.click('[data-act="pp:send"]'); pg.wait_for_selector('[data-act^="pp:back:"] >> nth=1'); check("friend sent")
+        pg.click('[data-act="pp:do"]'); check("together form"); pg.fill("#pp-what", "Dinner"); pg.fill("#pp-amount", "45"); pg.click('[data-act="pp:make"]'); pg.wait_for_selector(".pp-card"); check("together split")
+        for kind in ("order", "plan"):
+            pg.click('[data-act="pp:do"]'); pg.evaluate("(k) => { const e = document.getElementById('pp-kind'); e.value = k; e.dispatchEvent(new Event('input', { bubbles: true })); }", kind); pg.fill("#pp-what", "Lunch"); pg.click('[data-act="pp:make"]'); pg.wait_for_selector('[data-act^="pp:item:"]' if kind == "order" else '[data-act^="pp:book:"]'); check(f"together {kind}")
         pg.click('[data-act="pp:safety"]'); pg.wait_for_selector(".pp-digits"); check("friend numbers"); pg.click('[data-act="pp:report"]'); check("friend report why")
         pg.click('[data-act="pp:send_report"]'); check("friend reported and blocked")
         pg.fill("#pp-to", "nobody.here"); pg.fill("#pp-first", "Hello"); pg.click('[data-act="pp:write"]'); pg.wait_for_selector(".pp .notice, .pp [role=alert]"); check("friend nobody")
