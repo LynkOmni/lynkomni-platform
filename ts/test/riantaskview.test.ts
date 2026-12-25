@@ -53,3 +53,11 @@ test("a question saved as a quick start: by name, shared only when ticked, withi
   assert.match(a.html(), /Closing time[\s\S]*For all/); const b = make("joe", "cashier"); assert.ok(!/Closing time/.test(b.html()) && /For all/.test(b.html()) && !/rn:unsave/.test(b.html())); b.act("rn:unsave:1"); b.act("rn:mine:0"); assert.equal(b.chat.turns.length, 0); assert.equal(saved.length, 2);
   b.act("rn:mine:1"); await new Promise((r) => setTimeout(r, 5)); assert.match(b.html(), /Count and close/); a.act("rn:unsave:0"); assert.equal(saved.length, 1);
 });
+test("a photo: doubtful figures are typed by the person before anything is used; what stays empty is not used", async () => {
+  const { RianView } = await import("../src/rianview.js"), d = new RianDemo({ t, icon: () => "", picture: () => "", day: "2026-12-25", number: String, dayText: (x) => x, lang: () => "en", langName: () => "English", country: () => "RW", online: () => true, redraw: () => undefined, run: () => undefined, ready: () => [] });
+  const photo = [[{ text: "Rice", why: "both" }, { text: "62,900", why: "check" }], [{ text: "Tax", why: "word" }, { text: "79,749", why: "check" }]] as never;
+  const v = new RianView({ ...d.view.h, pickFile: (got: (n: string, f: unknown) => void) => got("bill.jpg", { ok: true, text: "", pages: 1, left_out: 0, photo }) } as never);
+  v.act("rn:go:crux"); v.crux.docs = ""; v.act("rn:cruxfile"); assert.equal(v.crux.docs, ""); assert.match(v.html(), /Check these figures[\s\S]*<mark>62,900<\/mark>[\s\S]*Tax <mark>79,749/);
+  v.input("rn:ph:0.1", "62,000"); v.act("rn:photouse"); assert.equal(v.crux.docs, "bill.jpg\nRice 62,000\nTax [?]");
+  v.act("rn:cruxfile"); v.act("rn:photono"); assert.equal(v.crux.docs, "bill.jpg\nRice 62,000\nTax [?]"); assert.ok(!/62,900/.test(v.html()));
+});

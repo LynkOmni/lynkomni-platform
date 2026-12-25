@@ -316,11 +316,19 @@ def _named(ps, n, holds):
     return found[0] if len(found) == 1 else None
 
 
+_UNSPACED = re.compile("[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+
+
+def _start(w):
+    """A word starts there; in writing without spaces it may stand anywhere."""
+    return ("" if _UNSPACED.search(w) else r"(?<!\w)") + re.escape(w)
+
+
 def _two_prices(job, a):
     """The passages shown with a thing asked that hold both a buying and a selling price."""
     def has(p, words):
         t = p["text"].lower()
-        return any(re.search(r"(?<!\w)" + re.escape(w), t) for w in words)
+        return any(re.search(_start(w), t) for w in words)
     return [p for p in _near(job, a) if has(p, D["buy_words"]) and has(p, D["sell_words"]) and len(set(numbers_in(p["text"], job["decimal"]))) > 1]
 
 
@@ -401,6 +409,7 @@ def take(job, reply, ms=0):
             if "sum" in t and not set(_agreed_prices(a)) <= _used(job, [t]):
                 t = {"key": "side", "sum": t["sum"], "unit": ""}              # not the price that counts here: said to be so and left out of the vote
             a["tries"].append(t)
+            _same_but_rounded(a)
             _settle(a)
             if a["outcome"] == "answered" and a.get("sides") and not _right_prices(job, a):
                 a.update(outcome="unsure", why="rate_side")
@@ -505,11 +514,60 @@ def _bare_percent(job, s):
     return "*" in s and not re.search(r"(?<![A-Z0-9.])100(?![0-9.])", s) and any(w in n for n in names for w in D["percent_words"])
 
 
+_CLOCK = [re.compile(x, re.S) for x in (
+    r"(?<![0-9.,])([0-9]{1,3})\s*(?:%s)(?![^\W\d_])\.?\s*(?:[^\W\d_]{1,6}\s*|[,\u060c]\s*)?([0-9]{1,2})\s*(?:%s)(?![^\W\d_])",
+    r"(?<![0-9.,])([0-9]{1,3})\s*(?:%s)([0-9]{1,2})\s*(?:%s)",
+    r"(?<![^\W\d_])(?:%s)\s*([0-9]{1,3})\s*(?:[^\W\d_]{1,6}['\u2019\s]\s*|[,\u060c]\s*)?(?:%s)\s*([0-9]{1,2})(?![0-9])")]
+_CLOCK = [re.compile(x.pattern % tuple("|".join(map(re.escape, D[k])) for k in ("hour_words", "minute_words")), re.S) for x in _CLOCK]
+
+
+def _minutes_beside(text):
+    """{hours: minutes} for each time written as hours and minutes ("7 hours and 20 minutes", "7小时20分钟", "saa 7 na dakika 20"), when that number of
+    hours stands only once in the text."""
+    t = digits(text).lower()
+    out = {}
+    for c in _CLOCK:
+        for m in c.finditer(t):
+            hours, minutes = int(m[1]), int(m[2])
+            if 0 < minutes < 60 and len(re.findall(r"(?<![0-9.,])0*%d(?![0-9]|[.,][0-9])" % hours, t)) == 1:
+                out[str(hours)] = minutes
+    return out
+
+
+def _with_minutes(job, s):
+    """The sum with the minutes beside its hours: a time of 7 hours and 20 minutes is never counted as 7 hours. A sum that uses the minutes stays."""
+    used = _used(job, [{"sum": s}])
+
+    def put(m):
+        f = job["facts"][int(m[1]) - 1] if 0 < int(m[1]) <= len(job["facts"]) else None
+        minutes = _minutes_beside(next(p["text"] for p in job["passages"] if p["n"] == f["passage"])).get(f["value"]) if f else None
+        return m.group() if minutes is None or str(minutes) in used else f"({m.group()} + {minutes}/60)"
+    return re.sub(r"F([0-9]+)", put, s)
+
+
+def _same_but_rounded(a):
+    """7.9 days and 7 full days are one answer: a try that forgot to round joins the rounded result, once a quick and a careful try both rounded it
+    and none rounded the other way."""
+    parts = a["tries"][:D["quick"]], a["tries"][D["quick"]:]
+    for t in a["tries"]:
+        if "sum" not in t or t["key"] == "side":
+            continue
+        v = Fraction(t["key"]) if "/" in t["key"] else None
+        if v is None or v.denominator == 1:
+            continue
+        whole = [f"{x}/1" for x in (v.__floor__(), v.__ceil__())]
+        found = [k for k in whole if all(any(u["key"] == k and re.search(r"up\(|down\(|ceil\(|floor\(", u["sum"]) for u in part if "sum" in u) for part in parts)]
+        if len(found) == 1 and not any(u["key"] in whole and u["key"] != found[0] for u in a["tries"]):
+            t.update(next({"key": u["key"], "sum": u["sum"]} for u in a["tries"] if u["key"] == found[0]))
+
+
 def _try_sum(job, r):
     known = {f"F{i + 1}": Fraction(f["value"]) for i, f in enumerate(job["facts"])}
     s = _tidy(r["sum"]) if isinstance(r.get("sum"), str) else ""
     if not s:
         return {"key": "missing" if str(r.get("missing", "")).strip() else "bad"}
+    if re.fullmatch(r"[^F]*(?:F[0-9]+[^F]*)*", s) and all(0 < int(x) <= len(job["facts"]) for x in re.findall(r"F([0-9]+)", s)) and work_out(s, known, _standing(job)) is not None:
+        s = _with_minutes(job, s)
     v = None if _bare_percent(job, s) else work_out(s, known, _standing(job))
     return {"key": f"{v.numerator}/{v.denominator}", "sum": s.strip(), "unit": _unit(job, r)} if v is not None and v >= 0 else {"key": "bad"}
 
@@ -563,7 +621,13 @@ def _settle(a):
 
 def _things(text):
     """The words that name a thing, without endings: "240 euros" and "Euro:" share euro."""
-    return {w.lower() for w in re.findall(r"[^\W\d_]{3,}", text)} - set(D["plain_words"])
+    return {w.lower() for w in re.findall(r"[^\W\d_]{3,}|[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]{2}", text)} - set(D["plain_words"])
+
+
+def _short_name(text):
+    """The one thing a price line is about when its name has only two letters: "Or : achat 52 000" is about "or"."""
+    names = re.findall(r"[^\W\d_]{2,}", text.split(":")[0]) if ":" in text else []
+    return {names[0].lower()} if len(names) == 1 and len(names[0]) == 2 else set()
 
 
 def _shares(one, other):
@@ -578,14 +642,14 @@ def _price_lines(job, a):
         for line in re.split(r"\n|(?<=[.;])\s", p["text"]):
             t, found, units = line.lower(), [], set()
             for words in (D["buy_words"], D["sell_words"]):
-                at = min((m.end() for w in words for m in re.finditer(r"(?<!\w)" + re.escape(w), t)), default=None)
+                at = min((m.end() for w in words for m in re.finditer(_start(w), t)), default=None)
                 m = _NUM.search(digits(line), at) if at is not None else None
                 v = number(m.group().rstrip(".,'’"), job["decimal"]) if m else None
                 found.append(v)
                 if m:
                     units |= _things(" ".join(line[m.end():].split()[:1]))
             if None not in found and found[0] != found[1]:
-                out.append(({w for w in _things(line) if w not in units and not any(w.startswith(x) for x in D["buy_words"] + D["sell_words"])}, *found))
+                out.append((_short_name(line) | {w for w in _things(line) if w not in units and not any(w.startswith(x) for x in D["buy_words"] + D["sell_words"])}, *found))
     return out
 
 
@@ -600,14 +664,15 @@ def _side(job, a, r):
         a["sides"].append([])
     else:
         lines = _price_lines(job, a)
+        gives, gets = (one | {w.lower() for w in re.findall(r"(?<![^\W\d_])[^\W\d_]{2}(?![^\W\d_])", r[k]) if any(w.lower() in x for x, _, _ in lines)} for one, k in ((gives, "gives"), (gets, "gets")))
         a["sides"].append([_plain(v) for v in dict.fromkeys([b for w, b, _ in lines if _shares(gives, w)] + [s for w, _, s in lines if _shares(gets, w)])] or None)
 
 
 def _agreed_prices(a):
-    """The prices the first replies both lead to, or [] when they differ or none does. Only these are told to the sum: once a third reply had to
-    decide, the sums must find the price by themselves."""
-    s = a.get("sides", [])
-    return s[0] if len(s) >= D["sides"] and s[0] and s[0] == s[1] else []
+    """The prices that two replies lead to while none leads to others, or []. Only these are told to the sum: when two replies contradict each other,
+    the sums must find the price by themselves."""
+    s = [x for x in a.get("sides", []) if x]
+    return s[0] if len(s) >= D["sides"] and all(x == s[0] for x in s) else []
 
 
 def _other_price(job, a, fact):
@@ -665,7 +730,8 @@ def _right_prices(job, a):
     s = a["sides"]
     if len(s) > D["sides"]:                                                   # two differed: what the third one says too, when it sides with one of them
         s = [s[2]] if s[2] in s[:2] and len(a["tries"]) == sum(t["key"] == best for t in a["tries"]) else s
-    return all(gain if x is None else set(x) <= used for x in s)
+    named = [x for x in s if x]                                              # a reply that names nothing of the list says nothing against the others
+    return all(set(x) <= used for x in named) if named else gain or None not in s
 
 
 def _twice(job, a):

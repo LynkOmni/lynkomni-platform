@@ -94,3 +94,8 @@ const roLast = (): HTMLElement | null => document.querySelector<HTMLElement>(".r
 function roNear(): boolean { const foot = document.querySelector(".rn-room .rn-foot"), last = roLast(); return !!foot && !!last && last.getBoundingClientRect().bottom - foot.getBoundingClientRect().top < 220; }
 /** A reply longer than what is on screen shows from its first line; what a button opened under it (foot) shows at its end. */
 function roToNewest(foot = false): void { const last = roLast(), log = document.querySelector<HTMLElement>(".rn-body .rn-log"); last?.scrollIntoView({ block: !foot && log && last.offsetHeight > log.clientHeight - 24 ? "start" : "end" }); }
+/** On a computer Enter sends, and Shift with Enter starts a new line; on a phone or tablet Enter starts a new line and the button sends. */
+if (typeof document !== "undefined") document.addEventListener("keydown", (e) => {
+  const box = e.target as HTMLElement | null; if (e.key !== "Enter" || e.shiftKey || e.isComposing || box?.id !== "rn-text" || !matchMedia("(pointer: fine)").matches) return;
+  const go = box.closest(".rn-foot")?.querySelector<HTMLButtonElement>('[data-act="rn:send"]'); if (go) { e.preventDefault(); if (!go.disabled) go.click(); }
+});

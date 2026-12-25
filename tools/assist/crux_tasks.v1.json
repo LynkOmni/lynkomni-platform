@@ -1719,6 +1719,180 @@
    ],
    "working": "375 x 150 - 400 x 90",
    "set": "ninth"
+  },
+  {
+   "id": "tutor",
+   "question": "What does the family pay for this lesson?",
+   "docs": [
+    {
+     "name": "Terms",
+     "text": "A lesson costs 9,000 RWF for the first hour. Each further half hour, also one only begun, costs 4,000 RWF."
+    },
+    {
+     "name": "Lesson",
+     "text": "The lesson lasted 2 hours and 10 minutes."
+    }
+   ],
+   "expect": [
+    "21000"
+   ],
+   "working": "70 min = 3 half hours: 9,000 + 3 x 4,000",
+   "set": "tenth"
+  },
+  {
+   "id": "dirham",
+   "question": "How many RWF does the traveller receive?",
+   "docs": [
+    {
+     "name": "Board",
+     "text": "UAE dirham: buying 378 RWF, selling 401 RWF.\nKenyan shilling: buying 10 RWF, selling 11.2 RWF."
+    },
+    {
+     "name": "Counter",
+     "text": "The traveller hands over 850 dirham. 1,500 RWF is kept as commission."
+    }
+   ],
+   "expect": [
+    "319800"
+   ],
+   "working": "850 x 378 - 1,500",
+   "set": "tenth"
+  },
+  {
+   "id": "eggs",
+   "question": "How much did the shop gain on the eggs in all?",
+   "docs": [
+    {
+     "name": "Note",
+     "text": "The shop bought 60 trays of eggs at 3,200 RWF a tray. 5 trays broke. The rest were sold at 4,100 RWF a tray."
+    }
+   ],
+   "expect": [
+    "33500"
+   ],
+   "working": "55 x 4,100 - 60 x 3,200",
+   "set": "tenth"
+  },
+  {
+   "id": "abonnement",
+   "question": "Combien paie-t-on de janvier à juin, ces deux mois compris ?",
+   "docs": [
+    {
+     "name": "Contrat",
+     "text": "L'abonnement coûte 25 000 FCFA par mois. À partir d'avril, il augmente de 6 pour cent."
+    }
+   ],
+   "expect": [
+    "154500"
+   ],
+   "working": "3 x 25,000 + 3 x 26,500",
+   "set": "tenth"
+  },
+  {
+   "id": "kisten",
+   "question": "Wie viele Kisten braucht der Händler für alle Flaschen?",
+   "docs": [
+    {
+     "name": "Lager",
+     "text": "Im Lager stehen 430 Flaschen Wasser und 85 Flaschen Saft."
+    },
+    {
+     "name": "Kiste",
+     "text": "In eine Kiste passen 24 Flaschen."
+    }
+   ],
+   "expect": [
+    "22"
+   ],
+   "working": "515 / 24 = 21.5",
+   "set": "tenth"
+  },
+  {
+   "id": "overtime",
+   "question": "How much is Alice paid for the week?",
+   "docs": [
+    {
+     "name": "Contract",
+     "text": "Alice earns 2,400 RWF an hour for the first 40 hours of a week. Hours above 40 are paid at one and a half times that rate."
+    },
+    {
+     "name": "Week 12",
+     "text": "Alice worked 46 hours."
+    }
+   ],
+   "expect": [
+    "117600"
+   ],
+   "working": "40 x 2,400 + 6 x 3,600",
+   "set": "tenth"
+  },
+  {
+   "id": "queso",
+   "question": "¿Cuánto cuesta el pedido en total?",
+   "docs": [
+    {
+     "name": "Precios",
+     "text": "El queso cuesta 7.500 RWF el kilo. Con 10 kilos o más hay un descuento del 8 por ciento en el queso."
+    },
+    {
+     "name": "Pedido",
+     "text": "El cliente pide 14 kilos de queso. La entrega cuesta 2.000 RWF."
+    }
+   ],
+   "expect": [
+    "98600"
+   ],
+   "working": "14 x 7,500 x 0.92 + 2,000",
+   "set": "tenth"
+  },
+  {
+   "id": "boiler",
+   "question": "When does the boiler have to be checked next?",
+   "docs": [
+    {
+     "name": "Card",
+     "text": "The boiler was fitted by Kigali Heat. The filter was changed in May 2026. The guarantee ends in 2029."
+    }
+   ],
+   "expect": [
+    null
+   ],
+   "working": "no next check is named",
+   "set": "tenth"
+  },
+  {
+   "id": "fence",
+   "question": "How many metres of wire are needed?",
+   "docs": [
+    {
+     "name": "Plan",
+     "text": "The garden is 32 m long and 18 m wide. The gate is 4 m wide and needs no wire. The wire goes round the garden twice."
+    }
+   ],
+   "expect": [
+    "192"
+   ],
+   "working": "(2 x (32 + 18) - 4) x 2",
+   "set": "tenth"
+  },
+  {
+   "id": "deposit",
+   "question": "How much does Eric get back?",
+   "docs": [
+    {
+     "name": "Lease",
+     "text": "The deposit is 300,000 RWF. When the tenant leaves, unpaid rent and repairs are taken from it."
+    },
+    {
+     "name": "Handover",
+     "text": "Eric paid all his rent. Repairs cost 45,000 RWF. His neighbour's repairs cost 80,000 RWF."
+    }
+   ],
+   "expect": [
+    "255000"
+   ],
+   "working": "300,000 - 45,000",
+   "set": "tenth"
   }
  ]
 }

@@ -1,0 +1,25 @@
+{
+ "about": "LynkRian reads photos and scans (owner, 25 December 2026). The picture is made even and straight, then read twice. A word both readings agree on is kept. A figure is used only when both readings agree and are sure, when the paper's own sums prove it, or when the person confirms it. Read by core/rian_photo.py and ts/src/rianphoto.ts (python3 tools/rian_photo_vectors.py after a change).",
+ "version": 1,
+ "picture": {
+  "paper": 235,
+  "ink": 170,
+  "blocks": 60,
+  "block_min": 8,
+  "tilt_most": 36,
+  "tilt_size": 600
+ },
+ "sure": {
+  "word": 60,
+  "figure": 75
+ },
+ "proof": {
+  "least": 100,
+  "near_digits": 2,
+  "sum_rows_least": 2,
+  "sum_rows_most": 60,
+  "rows_for_doubt": 2
+ },
+ "unclear_over_percent": 50,
+ "unread": "[?]"
+}

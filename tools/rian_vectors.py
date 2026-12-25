@@ -19,6 +19,29 @@ PLAN = '{"asks":[{"ask":"margin","kind":"number"},{"ask":"notice","kind":"words"
 READ = 'Sure: {"facts":[{"name":"sales  now","value":"4,850,000","passage":1},{"name":"cost","value":3152500,"passage":1},{"name":"made up","value":"999","passage":1},{"name":"wrong place","value":"60","passage":1},{"name":"flagged","value":"1","passage":2},{"name":"days","value":"60","passage":3},{"name":"cost","value":"3,152,500","passage":1},7,{"value":"60"}]}'
 M, W = '{"sum":"(F1 - F2) / F1 * 100"}', '{"quote":"may end this lease with 60 days\' written notice","passage":3,"say":"60 days."}'
 PLAN1 = '{"asks":[{"ask":"margin","kind":"number"}]}'
+MINUTES = ["The wedding lasts 7 hours and 20 minutes.", "5h20min", "7小时20分钟", "saa 7 na dakika 20", "amasaha 7 n'iminota 20", "7 heures 20 minutes", "۷ ساعت و ۲۰ دقیقه", "7 часов 20 минут", "7 時間 20 分", "first 7 hours; 7 hours and 20 minutes", "7 hours, 20 people", "7 hours 75 minutes", "17.5 hours 20 minutes", ""]
+
+
+def _case(question, docs, facts, sides, sums):
+    """One question with the figures a model read, what it said changes hands, and its sums one after the other."""
+    return (question, [{"name": f"P{i}", "text": t} for i, t in enumerate(docs)], "business_computer", None,
+            [PLAN1, json.dumps({"facts": [{"name": n, "value": v, "passage": p} for n, v, p in facts]})] + [json.dumps(dict(zip(("gives", "gets"), x))) for x in sides] + [json.dumps({"sum": x}) for x in sums])
+
+
+HALL = (["The hall costs 400,000 RWF for the first 5 hours. Every further hour, also one only started, costs 60,000 RWF.", "The wedding lasts 7 hours and 20 minutes."],
+        [("hall", "400,000", 1), ("first hours", "5", 1), ("further hour", "60,000", 1), ("lasts, hours", "7", 2)], [])
+RICE = (["The kitchen has 95 kg of rice. It cooks 12 kg a day."], [("rice", "95", 1), ("a day", "12", 1)], [])
+GOLD = ["Or : achat 52 000 FCFA le gramme, vente 58 000 FCFA le gramme.", "La cliente repart avec 6 grammes d'or."], [("achat", "52 000", 1), ("vente", "58 000", 1), ("grammes", "6", 2)]
+COPPER = ["Cuivre : achat 3 200 FCFA le kilo, vente 3 900 FCFA le kilo.", "Le vendeur apporte 25 kilos de cuivre."], [("achat", "3 200", 1), ("vente", "3 900", 1), ("kilos", "25", 2)]
+SURER = [
+    _case("What does the hall cost?", *HALL, ["F1 + (up(F4) - F2) * F3"] * 5), _case("What does the hall cost?", *HALL, ["F1 + (F4 - F2) * F3", "F1 + (up(F4) - F2) * F3"] * 3), _case("What does the hall cost?", *HALL, ["F1 + (up(F4 + 20/60) - F2) * F3"] * 5),
+    _case("How many full days?", *RICE, ["down(F1 / F2)", "down(F1 / F2)", "F1 / F2", "F1 / F2", "down(F1 / F2)"]), _case("How many days?", *RICE, ["down(F1 / F2)", "F1 / F2", "F1 / F2", "F1 / F2", "F1 / F2"]), _case("How many full days?", *RICE, ["down(F1 / F2)", "up(F1 / F2)", "F1 / F2", "down(F1 / F2)", "up(F1 / F2)"]),
+    _case("Combien paie-t-elle ?", *GOLD, [("money", "6 grammes d'or"), ("money", "or")], ["F2 * F3"] * 5), _case("Combien paie-t-elle ?", *GOLD, [("money", "or"), ("money", "or")], ["F1 * F3"] * 5),
+    _case("Combien reçoit-il ?", *COPPER, [("cuivre", "FCFA"), ("money", ""), ("cuivre", "")], ["F1 * F3"] * 5), _case("Combien reçoit-il ?", *COPPER, [("cuivre", ""), ("money", "cuivre"), ("money", "FCFA")], ["F1 * F3"] * 5), _case("Combien reçoit-il ?", *COPPER, [("cuivre", ""), ("money", "FCFA"), ("money", "FCFA")], ["F1 * F3"] * 5),
+    _case("換算は？", ["米ドルの買取1,395円、販売1,450円。", "客は300ドルを渡す。"], [("a", "1,395", 1), ("b", "1,450", 1), ("c", "300", 2)], [("米ドル", ""), ("米ドル", "")], ["F2 * F3"] * 5),
+    _case("Сколько получит клиент?", ["Доллар: покупка 1 395, продажа 1 450.", "Клиент сдаёт 300 долларов."], [("a", "1 395", 1), ("b", "1 450", 1), ("c", "300", 2)], [("доллары", ""), ("доллары", "")], ["F1 * F3"] * 5),
+    _case("兑换多少？", ["美元：买入 1,395，卖出 1,450。", "客人交出 300 美元。"], [("a", "1,395", 1), ("b", "1,450", 1), ("c", "300", 2)], [("美元", ""), ("300 美元", "")], ["F1 * F3"] * 5),
+]
 JOBS = [
     ("What is the margin, and the notice?", DOCS, "business_computer", None, [PLAN, READ, M, "nonsense", '{"sum":"100 * (F1-F2)/F1"}', M, W, W.replace("60 days.", "90 days."), W]),
     ("What is the margin, and the notice?", DOCS, "organisation_server", None, [PLAN, READ, M, '{"sum":"F1-F2"}', '{"sum":"F1/F2"}', M, '{"sum":"F1 + 999"}', '{"quote":"","passage":1}', '{"quote":""}', '{"quote":""}']),
@@ -116,9 +139,9 @@ def files():
     known = {k: R.Fraction(v) for k, v in KNOWN.items()}
     text = lambda v: None if v is None else f"{v.numerator}/{v.denominator}"  # noqa: E731
     cases = {"numbers": [[t, d, text(R.number(t, d))] for t, d in NUMBERS], "texts": [[t, d, [text(v) for v in R.numbers_in(t, d)]] for t in TEXTS for d in (".", ",")],
-             "decimals": [[t, R.own_decimal(t)] for t in DECIMALS],
+             "minutes": [[t, R._minutes_beside(t)] for t in MINUTES], "decimals": [[t, R.own_decimal(t)] for t in DECIMALS],
              "known": KNOWN, "sums": [[s, text(R.work_out(s, known, [R.Fraction(5)]))] for s in SUMS], "shown": [[s, *R.shown(R.Fraction(s))] for s in SHOWN],
-             "earns": [[p, R.earns(p)] for p in R.RIAN["selling"]["packs"] + [{"questions": 100, "cents": 1000}]], "jobs": [job(*x) for x in JOBS],
+             "earns": [[p, R.earns(p)] for p in R.RIAN["selling"]["packs"] + [{"questions": 100, "cents": 1000}]], "jobs": [job(*x) for x in JOBS + SURER],
              "kept": kept_jobs(), "previews": [[q, place, pack, R.preview(q, DOCS, place, R.new_pack(pack) if pack else None)] for q, place, pack in (("Notice?", "lynkomni_server", "crux_30"), ("Notice?", "lynkomni_server", None), ("Notice?", "business_computer", None), ("", "business_computer", None), ("Notice?", "device", None))]}
     return {os.path.join("ts", "src", "rian.generated.ts"): "// GENERATED by tools/rian_vectors.py from catalog/rian.v1.json. Do not edit by hand.\nexport const RIAN = " + json.dumps(R.RIAN, ensure_ascii=False) + " as const;\n",
             os.path.join("contract", "vectors", "rian.v1.json"): json.dumps(cases, ensure_ascii=False, indent=1) + "\n"}

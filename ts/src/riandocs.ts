@@ -3,8 +3,9 @@
  *  a locked file, a scan (pictures of pages), a kind it does not know. It never guesses a word. */
 import { readXlsx, stUnzip, stXml } from "./statements.js";
 
-export type RfWhy = "kind" | "locked" | "scan" | "too_big" | "broken";
-export type RfResult = { ok: true; text: string; pages: number; left_out: number } | { ok: false; why: RfWhy };
+export type RfWhy = "kind" | "locked" | "scan" | "too_big" | "broken" | "unclear";
+import type { RpPiece } from "./rianphoto.js";
+export type RfResult = { ok: true; text: string; pages: number; left_out: number; photo?: RpPiece[][] } | { ok: false; why: RfWhy };
 const RF_BYTES = 40_000_000, RF_PAGES = 500, RF_OPEN = 120_000_000;
 
 export async function rfRead(bytes: Uint8Array): Promise<RfResult> {
