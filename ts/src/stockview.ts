@@ -145,7 +145,7 @@ export class StockView {
     const recv = rt ? `<section class="of-form"><h2>${whEsc(this.t("bu_receive_title", { no: rno }))}</h2><div class="acl-form">${this.select("whRcLine", "rcline", "so_f_item", rt.lines.map((l, i) => [String(i), l.sku] as [string, string]))}${this.field("whRcQty", "rcqty", "so_f_qty", "of_hint_qty", "decimal")}</div><div class="acl-acts">${this.btn(`receivetr:${rno}`, "bu_receive", "primary")}${this.btn("close", "crl_cancel")}</div></section>` : "";
     const whs = this.whOpts();
     return `${this.top("st_transfers")}<p class="note">${whEsc(this.t("wh_transfer_rule"))}</p>${recv}
-      <section class="of-form"><h2>${whEsc(this.t("wh_new_transfer"))}</h2><div class="acl-form">${this.select("whTrFrom", "trfrom", "wh_f_from", whs)}${this.select("whTrTo", "trto", "wh_f_to", whs.length > 1 ? [whs[1]!, whs[0]!, ...whs.slice(2)] : whs)}</div>${this.grid("tr", this.trCols()).html(this.c.t, whEsc, "of:wh:grid")}<div class="acl-acts">${this.btn("ship", "wh_ship", "primary")}</div></section>
+      <section class="of-form"><h2>${whEsc(this.t("wh_new_transfer"))}</h2><div class="acl-form">${this.select("whTrFrom", "trfrom", "wh_f_place_from", whs)}${this.select("whTrTo", "trto", "wh_f_place_to", whs.length > 1 ? [whs[1]!, whs[0]!, ...whs.slice(2)] : whs)}</div>${this.grid("tr", this.trCols()).html(this.c.t, whEsc, "of:wh:grid")}<div class="acl-acts">${this.btn("ship", "wh_ship", "primary")}</div></section>
       <h2>${whEsc(this.t("wh_transfers"))}</h2>${list.length ? this.table(["so_col_no", "wh_col_route", "bu_col_lines", "of_col_amount", "wh_col_in_transit", "of_col_state", "of_col_action"], list, [3, 4]) : `<p class="note">${whEsc(this.t("so_none"))}</p>`}`;
   }
 
