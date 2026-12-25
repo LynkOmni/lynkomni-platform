@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "使用中的工作階段",
   "add_passkey": "新增密碼金鑰",
@@ -203,6 +203,7 @@
   "page_orders": "訂單與預約",
   "page_overview": "您的帳戶",
   "page_panel": "LynkSurvey 樣本庫",
+  "page_passes": "通行證和證書",
   "page_payments": "定額委託付款",
   "page_payslips": "薪資單",
   "page_permissions": "權限",
@@ -532,7 +533,6 @@
   "ws_title": "打理你的事務",
   "yes": "有",
   "your_businesses": "您的企業",
-  "your_lynkid": "您的 LynkID",
-  "page_passes": "通行證和證書"
+  "your_lynkid": "您的 LynkID"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
+ "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
  "texts": {
   "account": "Akaun",
   "active": "Aktif",
@@ -302,6 +302,7 @@
   "it_online_shop": "Kedai dalam talian",
   "it_outlets": "Cawangan jualan",
   "it_owed_to_me": "Terhutang kepada saya",
+  "it_own_apps": "Aplikasi sendiri",
   "it_parcels": "Bungkusan menunggu",
   "it_pay_links": "Pautan bayaran",
   "it_pay_on_collection": "Bayar semasa ambil",
@@ -805,7 +806,6 @@
   "write_message": "Tulis mesej",
   "wrong_code": "Kod salah. Cuba lagi.",
   "your_data_yours": "Data anda milik anda. Eksport pada sebarang masa.",
-  "your_phone": "Nombor telefon anda",
-  "it_own_apps": "Aplikasi sendiri"
+  "your_phone": "Nombor telefon anda"
  }
 }

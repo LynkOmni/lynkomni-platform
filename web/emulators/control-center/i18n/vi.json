@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "Có thể thực hiện sau khi người đó đồng ý.",
   "aq_all": "Mọi việc LynkAssist làm",
@@ -126,6 +126,7 @@
   "cp_a_how": "Kiểm tra điều gì đã thay đổi tuần này.",
   "cp_a_low": "{what}: tuần này {now}, tuần trước đó {before}.",
   "cp_a_now": "{what}: tuần này chỉ {now}.",
+  "cp_apps": "Ứng dụng đăng nhập",
   "cp_asked": "Lượt hỏi: {n}",
   "cp_assist": "Chất lượng câu trả lời",
   "cp_before": "Tuần trước đó: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Trưởng nhóm góp ý",
   "role_feedback_staff": "Nhóm góp ý",
   "role_legal_reviewer": "Luật sư",
-  "title": "Trung tâm điều khiển",
-  "cp_apps": "Ứng dụng đăng nhập",
   "role_signin_lead": "Trưởng nhóm ứng dụng đăng nhập",
   "role_signin_staff": "Nhóm ứng dụng đăng nhập",
   "si_addr": "Mọi người quay về",
@@ -375,6 +374,7 @@
   "si_why_asks": "Vì sao ứng dụng hỏi",
   "si_x_stop": "Ba người nói họ đã bị lừa",
   "si_x_why": "Để đơn hàng sẵn sàng khi bạn đến",
-  "si_yes": "Có, mọi người đều dùng được"
+  "si_yes": "Có, mọi người đều dùng được",
+  "title": "Trung tâm điều khiển"
  }
 }

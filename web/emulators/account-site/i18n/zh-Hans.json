@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "活动会话",
   "add_passkey": "添加通行密钥",
@@ -203,6 +203,7 @@
   "page_orders": "订单与预订",
   "page_overview": "您的账户",
   "page_panel": "LynkSurvey 样本库",
+  "page_passes": "通行证和证书",
   "page_payments": "定额委托付款",
   "page_payslips": "工资单",
   "page_permissions": "权限",
@@ -532,7 +533,6 @@
   "ws_title": "打理你的事务",
   "yes": "有",
   "your_businesses": "您的企业",
-  "your_lynkid": "您的 LynkID",
-  "page_passes": "通行证和证书"
+  "your_lynkid": "您的 LynkID"
  }
 }

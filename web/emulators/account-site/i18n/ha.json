@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "Zaman da ke aiki",
   "add_passkey": "Ƙara maɓallin shiga",
@@ -203,6 +203,7 @@
   "page_orders": "Oda da ajiyar wuri",
   "page_overview": "Asusunku",
   "page_panel": "Ƙungiyar LynkSurvey",
+  "page_passes": "Katunan shiga da takardun shaida",
   "page_payments": "Biyan da aka tsara",
   "page_payslips": "Takardun albashi",
   "page_permissions": "Izini",
@@ -532,7 +533,6 @@
   "ws_title": "Gudanar da al'amuranka",
   "yes": "I",
   "your_businesses": "Kasuwancinku",
-  "your_lynkid": "LynkID ɗinku",
-  "page_passes": "Katunan shiga da takardun shaida"
+  "your_lynkid": "LynkID ɗinku"
  }
 }

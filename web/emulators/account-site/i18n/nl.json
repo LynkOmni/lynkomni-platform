@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "Actieve sessies",
   "add_passkey": "Toegangssleutel toevoegen",
@@ -203,6 +203,7 @@
   "page_orders": "Bestellingen en boekingen",
   "page_overview": "Uw account",
   "page_panel": "LynkSurvey-panel",
+  "page_passes": "Passen en certificaten",
   "page_payments": "Vaste betalingen",
   "page_payslips": "Loonstroken",
   "page_permissions": "Toestemmingen",
@@ -532,7 +533,6 @@
   "ws_title": "Regel uw zaken",
   "yes": "Ja",
   "your_businesses": "Uw bedrijven",
-  "your_lynkid": "Uw LynkID",
-  "page_passes": "Passen en certificaten"
+  "your_lynkid": "Uw LynkID"
  }
 }

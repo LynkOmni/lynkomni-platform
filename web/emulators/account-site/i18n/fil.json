@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "Mga aktibong session",
   "add_passkey": "Magdagdag ng passkey",
@@ -203,6 +203,7 @@
   "page_orders": "Mga order at booking",
   "page_overview": "Iyong account",
   "page_panel": "Panel ng LynkSurvey",
+  "page_passes": "Mga pass at sertipiko",
   "page_payments": "Mga nakatakdang bayad",
   "page_payslips": "Mga payslip",
   "page_permissions": "Mga pahintulot",
@@ -532,7 +533,6 @@
   "ws_title": "Pamahalaan ang iyong gawain",
   "yes": "Oo",
   "your_businesses": "Iyong mga negosyo",
-  "your_lynkid": "Iyong LynkID",
-  "page_passes": "Mga pass at sertipiko"
+  "your_lynkid": "Iyong LynkID"
  }
 }

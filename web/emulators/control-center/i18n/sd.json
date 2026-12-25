@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "ماڻهوءَ جي ها چوڻ کان پوءِ ڪم ڪري سگهي ٿو.",
   "aq_all": "سڀ ڪجهه جيڪو LynkAssist ڪري ٿو",
@@ -126,6 +126,7 @@
   "cp_a_how": "جاچيو ته هن هفتي ڇا بدليو.",
   "cp_a_low": "{what}: هن هفتي {now}، اڳئين هفتي {before}.",
   "cp_a_now": "{what}: هن هفتي صرف {now}.",
+  "cp_apps": "سائن ان ايپون",
   "cp_asked": "پڇيو ويو: {n}",
   "cp_assist": "جوابن جو معيار",
   "cp_before": "اڳيون هفتو: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "راءِ جو اڳواڻ",
   "role_feedback_staff": "راءِ ٽيم",
   "role_legal_reviewer": "وڪيل",
-  "title": "ڪنٽرول سينٽر",
-  "cp_apps": "سائن ان ايپون",
   "role_signin_lead": "سائن ان ايپن جو اڳواڻ",
   "role_signin_staff": "سائن ان ايپن جي ٽيم",
   "si_addr": "ماڻهو هتي موٽن ٿا",
@@ -375,6 +374,7 @@
   "si_why_asks": "ڇو گهري ٿي",
   "si_x_stop": "ٽن ماڻهن چيو ته هن کين ٺڳيو",
   "si_x_why": "ته جيئن توهان جي پهچڻ تي آرڊر تيار هجن",
-  "si_yes": "ها، سڀ استعمال ڪري سگهن ٿا"
+  "si_yes": "ها، سڀ استعمال ڪري سگهن ٿا",
+  "title": "ڪنٽرول سينٽر"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "ሰውየው አዎ ካለ በኋላ ሊሠራ ይችላል።",
   "aq_all": "LynkAssist የሚሠራው ሁሉ",
@@ -126,6 +126,7 @@
   "cp_a_how": "በዚህ ሳምንት የተለወጠውን ይፈትሹ።",
   "cp_a_low": "{what}፦ በዚህ ሳምንት {now}፣ ባለፈው ሳምንት {before}።",
   "cp_a_now": "{what}፦ በዚህ ሳምንት {now} ብቻ።",
+  "cp_apps": "የመግቢያ መተግበሪያዎች",
   "cp_asked": "የተጠየቀው፦ {n}",
   "cp_assist": "የመልሶች ጥራት",
   "cp_before": "ያለፈው ሳምንት፦ {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "የአስተያየት ኃላፊ",
   "role_feedback_staff": "የአስተያየት ቡድን",
   "role_legal_reviewer": "የሕግ ባለሙያ",
-  "title": "የቁጥጥር ማዕከል",
-  "cp_apps": "የመግቢያ መተግበሪያዎች",
   "role_signin_lead": "የመግቢያ መተግበሪያዎች ኃላፊ",
   "role_signin_staff": "የመግቢያ መተግበሪያዎች ቡድን",
   "si_addr": "ሰዎች የሚመለሱበት",
@@ -375,6 +374,7 @@
   "si_why_asks": "ለምን እንደሚጠይቅ",
   "si_x_stop": "ሦስት ሰዎች እንዳታለላቸው ተናግረዋል",
   "si_x_why": "ሲደርሱ ትዕዛዝዎ ዝግጁ እንዲሆን",
-  "si_yes": "አዎ፣ ሁሉም ሊጠቀሙበት ይችላሉ"
+  "si_yes": "አዎ፣ ሁሉም ሊጠቀሙበት ይችላሉ",
+  "title": "የቁጥጥር ማዕከል"
  }
 }

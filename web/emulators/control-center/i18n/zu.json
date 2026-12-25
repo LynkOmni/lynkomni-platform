@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "Ingenza ngemva kokuba umuntu ethi yebo.",
   "aq_all": "Konke okwenziwa yi-LynkAssist",
@@ -126,6 +126,7 @@
   "cp_a_how": "Hlola okushintshile kuleli sonto.",
   "cp_a_low": "{what}: {now} kuleli sonto, {before} ngesonto elandulele.",
   "cp_a_now": "{what}: {now} kuphela kuleli sonto.",
+  "cp_apps": "Izinhlelo zokungena",
   "cp_asked": "Okubuziwe: {n}",
   "cp_assist": "Ikhwalithi yezimpendulo",
   "cp_before": "Isonto elandulele: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Umholi wemibono",
   "role_feedback_staff": "Iqembu lemibono",
   "role_legal_reviewer": "Ummeli",
-  "title": "Isikhungo sokulawula",
-  "cp_apps": "Izinhlelo zokungena",
   "role_signin_lead": "Umholi wezinhlelo zokungena",
   "role_signin_staff": "Ithimba lezinhlelo zokungena",
   "si_addr": "Abantu babuyela ku-",
@@ -375,6 +374,7 @@
   "si_why_asks": "Kungani icela",
   "si_x_stop": "Abantu abathathu bathi lubakhohlisile",
   "si_x_why": "Ukuze ama-oda akho alunge uma ufika",
-  "si_yes": "Yebo, wonke umuntu angalusebenzisa"
+  "si_yes": "Yebo, wonke umuntu angalusebenzisa",
+  "title": "Isikhungo sokulawula"
  }
 }

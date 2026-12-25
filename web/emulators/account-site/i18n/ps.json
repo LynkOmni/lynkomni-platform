@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "فعال ناستې",
   "add_passkey": "پاس کیلي ور زیاته کړئ",
@@ -203,6 +203,7 @@
   "page_orders": "فرمایشونه او بکنګونه",
   "page_overview": "ستاسو حساب",
   "page_panel": "د LynkSurvey پینل",
+  "page_passes": "کارتونه او سندونه",
   "page_payments": "دایمي تادیات",
   "page_payslips": "د معاش پاڼې",
   "page_permissions": "اجازې",
@@ -532,7 +533,6 @@
   "ws_title": "خپلې چارې اداره کړئ",
   "yes": "هو",
   "your_businesses": "ستاسو سوداګرۍ",
-  "your_lynkid": "ستاسو LynkID",
-  "page_passes": "کارتونه او سندونه"
+  "your_lynkid": "ستاسو LynkID"
  }
 }

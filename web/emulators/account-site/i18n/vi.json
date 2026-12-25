@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "Phiên đang hoạt động",
   "add_passkey": "Thêm khóa truy cập",
@@ -203,6 +203,7 @@
   "page_orders": "Đơn hàng và đặt chỗ",
   "page_overview": "Tài khoản của bạn",
   "page_panel": "Nhóm khảo sát LynkSurvey",
+  "page_passes": "Thẻ và chứng nhận",
   "page_payments": "Thanh toán định kỳ",
   "page_payslips": "Phiếu lương",
   "page_permissions": "Quyền truy cập",
@@ -532,7 +533,6 @@
   "ws_title": "Quản lý việc của bạn",
   "yes": "Có",
   "your_businesses": "Doanh nghiệp của bạn",
-  "your_lynkid": "LynkID của bạn",
-  "page_passes": "Thẻ và chứng nhận"
+  "your_lynkid": "LynkID của bạn"
  }
 }

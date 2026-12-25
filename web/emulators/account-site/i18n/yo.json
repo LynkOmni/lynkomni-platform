@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "Àwọn ìgbà tó ń ṣiṣẹ́",
   "add_passkey": "Ṣàfikún kọ́kọ́rọ́ ìwọlé",
@@ -203,6 +203,7 @@
   "page_orders": "Ìbéèrè ọjà àti ìfipamọ́ ààyè",
   "page_overview": "Àkọọ́lẹ̀ yín",
   "page_panel": "Ẹgbẹ́ LynkSurvey",
+  "page_passes": "Àwọn káàdì ìwọlé àti ìwé ẹ̀rí",
   "page_payments": "Ìsanwó àtìgbàdégbà",
   "page_payslips": "Ìwé owó oṣù",
   "page_permissions": "Àwọn ìyọ̀ǹda",
@@ -532,7 +533,6 @@
   "ws_title": "Ẹ ṣàkóso ọ̀rọ̀ yín",
   "yes": "Bẹ́ẹ̀ ni",
   "your_businesses": "Iṣẹ́ òwò yín",
-  "your_lynkid": "LynkID yín",
-  "page_passes": "Àwọn káàdì ìwọlé àti ìwé ẹ̀rí"
+  "your_lynkid": "LynkID yín"
  }
 }

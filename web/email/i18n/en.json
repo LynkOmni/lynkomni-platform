@@ -4,10 +4,12 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
+ "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
  "texts": {
   "em_account_close_requested": "Your account will be closed",
   "em_account_created": "Your LynkOmni account is ready",
+  "em_app_leaving": "An app you sign in to will stop using LynkOmni",
+  "em_app_unused": "An app you no longer use ends soon",
   "em_approval_waiting": "A document is waiting for your approval",
   "em_assist_morning_brief": "Your morning summary",
   "em_assist_saved_answer": "An answer you asked for",
@@ -36,6 +38,7 @@
   "em_document": "Your document",
   "em_document_requested": "Someone asked you for a document",
   "em_duress_alert": "Someone who trusts you may need help",
+  "em_elsewhere_asked_too_often": "Another app keeps asking you to sign in",
   "em_email_in_arrived": "A document arrived by email",
   "em_everything_locked": "Your account is locked on every device",
   "em_exchange_completed": "Your exchange is done",
@@ -51,6 +54,7 @@
   "em_leave_request_answered": "Your leave request was answered",
   "em_message_correction": "A correction to our earlier message",
   "em_message_wording_test": "A test message for you to approve",
+  "em_new_app_sign_in": "You signed in to another app with LynkOmni",
   "em_new_sign_in": "A new device signed in to your account",
   "em_not_me_result": "We have protected your account",
   "em_number_removed_reassigned": "Your phone number was removed",
@@ -83,10 +87,6 @@
   "em_vote_reminder": "The vote closes soon",
   "em_vote_results": "The results of the vote are out",
   "em_vote_rules_changed": "A rule of the vote has changed",
-  "em_word": "Your secret word: {word}",
-  "em_app_leaving": "An app you sign in to will stop using LynkOmni",
-  "em_app_unused": "An app you no longer use ends soon",
-  "em_elsewhere_asked_too_often": "Another app keeps asking you to sign in",
-  "em_new_app_sign_in": "You signed in to another app with LynkOmni"
+  "em_word": "Your secret word: {word}"
  }
 }

@@ -4,10 +4,12 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
+ "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
  "texts": {
   "em_account_close_requested": "אײַער קאָנטע וועט ווערן פֿאַרמאַכט",
   "em_account_created": "אײַער LynkOmni קאָנטע איז גרייט",
+  "em_app_leaving": "אַן אַפּ וואָס איר ניצט הערט אויף צו ניצן LynkOmni",
+  "em_app_unused": "אַן אַפּ וואָס איר ניצט מער נישט ענדיקט זיך באַלד",
   "em_approval_waiting": "אַ דאָקומענט וואַרט אויף אײַער הסכּמה",
   "em_assist_morning_brief": "אײַער אינדערפֿרי־סיכום",
   "em_assist_saved_answer": "אַן ענטפֿער וואָס איר האָט געבעטן",
@@ -36,6 +38,7 @@
   "em_document": "אײַער דאָקומענט",
   "em_document_requested": "עמעצער האָט אײַך געבעטן אַ דאָקומענט",
   "em_duress_alert": "עמעצער וואָס געטרויט אײַך דאַרף אפֿשר הילף",
+  "em_elsewhere_asked_too_often": "אַן אַנדער אַפּ בעט אײַך כּסדר זיך אײַנצולאָגירן",
   "em_email_in_arrived": "אַ דאָקומענט איז אָנגעקומען דורך בליצפּאָסט",
   "em_everything_locked": "אײַער קאָנטע איז פֿאַרשלאָסן אויף אַלע מכשירים",
   "em_exchange_completed": "אײַער אויסטויש איז פֿאַרטיק",
@@ -51,6 +54,7 @@
   "em_leave_request_answered": "מען האָט געענטפֿערט אויף אײַער בקשה פֿאַר אורלויב",
   "em_message_correction": "אַ פֿאַרריכטונג פֿון אונדזער פֿריִערדיקער מעלדונג",
   "em_message_wording_test": "אַ פּרוּוו־מעלדונג פֿאַר אײַער הסכּמה",
+  "em_new_app_sign_in": "איר האָט זיך אײַנלאָגירט אין אַן אַנדער אַפּ מיט LynkOmni",
   "em_new_sign_in": "אַ נײַער מכשיר איז אַרײַן אין אײַער קאָנטע",
   "em_not_me_result": "מיר האָבן באַשיצט אײַער קאָנטע",
   "em_number_removed_reassigned": "אײַער טעלעפֿאָן־נומער איז אַוועקגענומען",
@@ -83,10 +87,6 @@
   "em_vote_reminder": "די אָפּשטימונג פֿאַרמאַכט זיך באַלד",
   "em_vote_results": "די רעזולטאַטן פֿון דער אָפּשטימונג זענען אַרויס",
   "em_vote_rules_changed": "אַ כּלל פֿון דער אָפּשטימונג האָט זיך געענדערט",
-  "em_word": "אײַער סוד־וואָרט: {word}",
-  "em_app_leaving": "אַן אַפּ וואָס איר ניצט הערט אויף צו ניצן LynkOmni",
-  "em_app_unused": "אַן אַפּ וואָס איר ניצט מער נישט ענדיקט זיך באַלד",
-  "em_elsewhere_asked_too_often": "אַן אַנדער אַפּ בעט אײַך כּסדר זיך אײַנצולאָגירן",
-  "em_new_app_sign_in": "איר האָט זיך אײַנלאָגירט אין אַן אַנדער אַפּ מיט LynkOmni"
+  "em_word": "אײַער סוד־וואָרט: {word}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "Får agera när personen har sagt ja.",
   "aq_all": "Allt som LynkAssist gör",
@@ -126,6 +126,7 @@
   "cp_a_how": "Kontrollera vad som har ändrats den här veckan.",
   "cp_a_low": "{what}: {now} den här veckan, {before} veckan före.",
   "cp_a_now": "{what}: bara {now} den här veckan.",
+  "cp_apps": "Inloggningsappar",
   "cp_asked": "Frågor: {n}",
   "cp_assist": "Svarens kvalitet",
   "cp_before": "Veckan före: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Återkopplingsledare",
   "role_feedback_staff": "Återkopplingsteam",
   "role_legal_reviewer": "Jurist",
-  "title": "Kontrollcenter",
-  "cp_apps": "Inloggningsappar",
   "role_signin_lead": "Ansvarig för inloggningsappar",
   "role_signin_staff": "Team för inloggningsappar",
   "si_addr": "Personer går tillbaka till",
@@ -375,6 +374,7 @@
   "si_why_asks": "Varför den frågar",
   "si_x_stop": "Tre personer sa att de blev lurade",
   "si_x_why": "Så att dina beställningar är klara när du kommer",
-  "si_yes": "Ja, alla får använda den"
+  "si_yes": "Ja, alla får använda den",
+  "title": "Kontrollcenter"
  }
 }

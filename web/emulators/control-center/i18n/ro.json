@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "Poate acționa după ce persoana spune da.",
   "aq_all": "Tot ce face LynkAssist",
@@ -126,6 +126,7 @@
   "cp_a_how": "Verificați ce s-a schimbat săptămâna aceasta.",
   "cp_a_low": "{what}: {now} săptămâna aceasta, {before} cu o săptămână înainte.",
   "cp_a_now": "{what}: doar {now} săptămâna aceasta.",
+  "cp_apps": "Aplicații de conectare",
   "cp_asked": "Întrebări: {n}",
   "cp_assist": "Calitatea răspunsurilor",
   "cp_before": "Săptămâna dinainte: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Responsabil de păreri",
   "role_feedback_staff": "Echipa de păreri",
   "role_legal_reviewer": "Avocat",
-  "title": "Centru de control",
-  "cp_apps": "Aplicații de conectare",
   "role_signin_lead": "Responsabil aplicații de conectare",
   "role_signin_staff": "Echipa aplicațiilor de conectare",
   "si_addr": "Oamenii se întorc la",
@@ -375,6 +374,7 @@
   "si_why_asks": "De ce cere",
   "si_x_stop": "Trei persoane spun că au fost înșelate",
   "si_x_why": "Ca să ai comenzile gata când ajungi",
-  "si_yes": "Da, o poate folosi oricine"
+  "si_yes": "Da, o poate folosi oricine",
+  "title": "Centru de control"
  }
 }

@@ -4,10 +4,12 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
+ "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
  "texts": {
   "em_account_close_requested": "Vaš račun će biti zatvoren",
   "em_account_created": "Vaš LynkOmni račun je spreman",
+  "em_app_leaving": "Aplikacija u koju se prijavljujete prestat će koristiti LynkOmni",
+  "em_app_unused": "Aplikacija koju više ne koristite uskoro prestaje",
   "em_approval_waiting": "Dokument čeka vaše odobrenje",
   "em_assist_morning_brief": "Vaš jutarnji sažetak",
   "em_assist_saved_answer": "Odgovor koji ste tražili",
@@ -36,6 +38,7 @@
   "em_document": "Vaš dokument",
   "em_document_requested": "Netko vas je zamolio za dokument",
   "em_duress_alert": "Netko tko vam vjeruje možda treba pomoć",
+  "em_elsewhere_asked_too_often": "Druga aplikacija stalno traži da se prijavite",
   "em_email_in_arrived": "Dokument je stigao e-poštom",
   "em_everything_locked": "Vaš račun je zaključan na svim uređajima",
   "em_exchange_completed": "Vaša mjenjačka narudžba je gotova",
@@ -51,6 +54,7 @@
   "em_leave_request_answered": "Odgovoreno je na vaš zahtjev za dopust",
   "em_message_correction": "Ispravak naše ranije poruke",
   "em_message_wording_test": "Probna poruka za odobrenje",
+  "em_new_app_sign_in": "Prijavili ste se u drugu aplikaciju putem LynkOmni",
   "em_new_sign_in": "Novi uređaj prijavio se na vaš račun",
   "em_not_me_result": "Zaštitili smo vaš račun",
   "em_number_removed_reassigned": "Vaš telefonski broj je uklonjen",
@@ -83,10 +87,6 @@
   "em_vote_reminder": "Glasovanje se uskoro zatvara",
   "em_vote_results": "Objavljeni su rezultati glasovanja",
   "em_vote_rules_changed": "Promijenjeno je pravilo glasovanja",
-  "em_word": "Vaša tajna riječ: {word}",
-  "em_app_leaving": "Aplikacija u koju se prijavljujete prestat će koristiti LynkOmni",
-  "em_app_unused": "Aplikacija koju više ne koristite uskoro prestaje",
-  "em_elsewhere_asked_too_often": "Druga aplikacija stalno traži da se prijavite",
-  "em_new_app_sign_in": "Prijavili ste se u drugu aplikaciju putem LynkOmni"
+  "em_word": "Vaša tajna riječ: {word}"
  }
 }

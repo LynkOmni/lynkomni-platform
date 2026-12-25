@@ -1363,6 +1363,30 @@
    "side": "internal"
   },
   {
+   "address": "/business/apps",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/apps",
+   "side": "external"
+  },
+  {
+   "address": "/business/settings/work-apps",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/settings/work-apps",
+   "side": "external"
+  },
+  {
+   "address": "/business/settings/passes",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/settings/passes",
+   "side": "external"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -1441,30 +1465,6 @@
   {
    "address": "app.lynkomni.com/business",
    "side": "internal"
-  },
-  {
-   "address": "/business/apps",
-   "side": "internal"
-  },
-  {
-   "address": "/external/business/apps",
-   "side": "external"
-  },
-  {
-   "address": "/business/settings/work-apps",
-   "side": "internal"
-  },
-  {
-   "address": "/external/business/settings/work-apps",
-   "side": "external"
-  },
-  {
-   "address": "/business/settings/passes",
-   "side": "internal"
-  },
-  {
-   "address": "/external/business/settings/passes",
-   "side": "external"
   }
  ],
  "kinds": [

@@ -4,10 +4,12 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
+ "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
  "texts": {
   "em_account_close_requested": "您的賬戶將被關閉",
   "em_account_created": "您的 LynkOmni 賬戶已就緒",
+  "em_app_leaving": "您登入的一個應用程式將停止使用 LynkOmni",
+  "em_app_unused": "你不再使用的一個應用程式即將結束",
   "em_approval_waiting": "有檔案等待您批准",
   "em_assist_morning_brief": "您的早間摘要",
   "em_assist_saved_answer": "您要的答案",
@@ -36,6 +38,7 @@
   "em_document": "您的檔案",
   "em_document_requested": "有人向您索取檔案",
   "em_duress_alert": "信任您的人可能需要幫助",
+  "em_elsewhere_asked_too_often": "另一個應用程式不斷要求你登入",
   "em_email_in_arrived": "有檔案透過郵件送達",
   "em_everything_locked": "您的賬戶已在所有裝置上鎖定",
   "em_exchange_completed": "您的兌換已完成",
@@ -51,6 +54,7 @@
   "em_leave_request_answered": "您的請假申請已有答覆",
   "em_message_correction": "對我們先前訊息的更正",
   "em_message_wording_test": "一條測試訊息等您批准",
+  "em_new_app_sign_in": "你使用 LynkOmni 登入了另一個應用程式",
   "em_new_sign_in": "有新裝置登入了您的賬戶",
   "em_not_me_result": "我們已保護您的賬戶",
   "em_number_removed_reassigned": "您的電話號碼已移除",
@@ -83,10 +87,6 @@
   "em_vote_reminder": "投票即將截止",
   "em_vote_results": "投票結果已公佈",
   "em_vote_rules_changed": "投票的一條規則已更改",
-  "em_word": "您的暗語：{word}",
-  "em_app_leaving": "您登入的一個應用程式將停止使用 LynkOmni",
-  "em_app_unused": "你不再使用的一個應用程式即將結束",
-  "em_elsewhere_asked_too_often": "另一個應用程式不斷要求你登入",
-  "em_new_app_sign_in": "你使用 LynkOmni 登入了另一個應用程式"
+  "em_word": "您的暗語：{word}"
  }
 }

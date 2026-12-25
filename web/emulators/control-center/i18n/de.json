@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "Darf handeln, nachdem die Person zugestimmt hat.",
   "aq_all": "Alles, was LynkAssist tut",
@@ -126,6 +126,7 @@
   "cp_a_how": "Prüfen Sie, was sich diese Woche geändert hat.",
   "cp_a_low": "{what}: {now} diese Woche, {before} in der Woche davor.",
   "cp_a_now": "{what}: nur {now} diese Woche.",
+  "cp_apps": "Anmelde-Apps",
   "cp_asked": "Gefragt: {n}",
   "cp_assist": "Antwortqualität",
   "cp_before": "Woche davor: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Feedback-Leitung",
   "role_feedback_staff": "Feedback-Team",
   "role_legal_reviewer": "Rechtsanwalt",
-  "title": "Kontrollzentrum",
-  "cp_apps": "Anmelde-Apps",
   "role_signin_lead": "Leitung Anmelde-Apps",
   "role_signin_staff": "Team Anmelde-Apps",
   "si_addr": "Personen kehren zurück zu",
@@ -375,6 +374,7 @@
   "si_why_asks": "Warum gefragt wird",
   "si_x_stop": "Drei Personen sagten, sie seien getäuscht worden",
   "si_x_why": "Damit Ihre Bestellungen bei Ankunft bereit sind",
-  "si_yes": "Ja, alle dürfen sie nutzen"
+  "si_yes": "Ja, alle dürfen sie nutzen",
+  "title": "Kontrollzentrum"
  }
 }

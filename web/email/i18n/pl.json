@@ -4,10 +4,12 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
+ "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
  "texts": {
   "em_account_close_requested": "Twoje konto zostanie zamknięte",
   "em_account_created": "Twoje konto LynkOmni jest gotowe",
+  "em_app_leaving": "Aplikacja, do której się logujesz, przestanie używać LynkOmni",
+  "em_app_unused": "Aplikacja, której już nie używasz, wkrótce się zakończy",
   "em_approval_waiting": "Dokument czeka na Twoją zgodę",
   "em_assist_morning_brief": "Twoje poranne podsumowanie",
   "em_assist_saved_answer": "Odpowiedź, o którą prosisz",
@@ -36,6 +38,7 @@
   "em_document": "Twój dokument",
   "em_document_requested": "Ktoś prosi Cię o dokument",
   "em_duress_alert": "Ktoś, kto Ci ufa, może potrzebować pomocy",
+  "em_elsewhere_asked_too_often": "Inna aplikacja wciąż prosi cię o zalogowanie",
   "em_email_in_arrived": "Dokument przyszedł e-mailem",
   "em_everything_locked": "Twoje konto jest zablokowane na wszystkich urządzeniach",
   "em_exchange_completed": "Twoja wymiana jest gotowa",
@@ -51,6 +54,7 @@
   "em_leave_request_answered": "Jest odpowiedź na Twój wniosek o urlop",
   "em_message_correction": "Poprawka naszej wcześniejszej wiadomości",
   "em_message_wording_test": "Wiadomość próbna do zatwierdzenia",
+  "em_new_app_sign_in": "Zalogowano do innej aplikacji przez LynkOmni",
   "em_new_sign_in": "Nowe urządzenie zalogowało się na Twoje konto",
   "em_not_me_result": "Zabezpieczyliśmy Twoje konto",
   "em_number_removed_reassigned": "Twój numer telefonu został usunięty",
@@ -83,10 +87,6 @@
   "em_vote_reminder": "Głosowanie wkrótce się kończy",
   "em_vote_results": "Są już wyniki głosowania",
   "em_vote_rules_changed": "Zmieniła się zasada głosowania",
-  "em_word": "Twoje tajne słowo: {word}",
-  "em_app_leaving": "Aplikacja, do której się logujesz, przestanie używać LynkOmni",
-  "em_app_unused": "Aplikacja, której już nie używasz, wkrótce się zakończy",
-  "em_elsewhere_asked_too_often": "Inna aplikacja wciąż prosi cię o zalogowanie",
-  "em_new_app_sign_in": "Zalogowano do innej aplikacji przez LynkOmni"
+  "em_word": "Twoje tajne słowo: {word}"
  }
 }

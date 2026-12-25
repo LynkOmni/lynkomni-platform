@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "Yana iya yin aiki bayan mutum ya ce eh.",
   "aq_all": "Duk abin da LynkAssist ke yi",
@@ -126,6 +126,7 @@
   "cp_a_how": "Duba abin da ya canza a wannan makon.",
   "cp_a_low": "{what}: {now} a wannan makon, {before} a makon baya.",
   "cp_a_now": "{what}: {now} kaɗai a wannan makon.",
+  "cp_apps": "Manhajojin shiga",
   "cp_asked": "An tambaya: {n}",
   "cp_assist": "Ingancin amsoshi",
   "cp_before": "Makon da ya gabata: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Shugaban ra’ayoyi",
   "role_feedback_staff": "Ƙungiyar ra’ayoyi",
   "role_legal_reviewer": "Lauya",
-  "title": "Cibiyar sarrafawa",
-  "cp_apps": "Manhajojin shiga",
   "role_signin_lead": "Shugaban manhajojin shiga",
   "role_signin_staff": "Tawagar manhajojin shiga",
   "si_addr": "Mutane suna komawa",
@@ -375,6 +374,7 @@
   "si_why_asks": "Dalilin tambaya",
   "si_x_stop": "Mutane uku sun ce ta yaudare su",
   "si_x_why": "Don odarka ta kasance a shirye idan ka iso",
-  "si_yes": "I, kowa zai iya amfani da ita"
+  "si_yes": "I, kowa zai iya amfani da ita",
+  "title": "Cibiyar sarrafawa"
  }
 }

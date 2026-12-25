@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "본인이 예라고 한 뒤에 실행할 수 있습니다.",
   "aq_all": "LynkAssist가 하는 모든 일",
@@ -126,6 +126,7 @@
   "cp_a_how": "이번 주에 무엇이 달라졌는지 확인하세요.",
   "cp_a_low": "{what}: 이번 주 {now}, 이전 주 {before}.",
   "cp_a_now": "{what}: 이번 주 {now}뿐입니다.",
+  "cp_apps": "로그인 앱",
   "cp_asked": "질문: {n}",
   "cp_assist": "답변 품질",
   "cp_before": "이전 주: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "의견 책임자",
   "role_feedback_staff": "의견 팀",
   "role_legal_reviewer": "변호사",
-  "title": "관리 센터",
-  "cp_apps": "로그인 앱",
   "role_signin_lead": "로그인 앱 책임자",
   "role_signin_staff": "로그인 앱 팀",
   "si_addr": "사람들이 돌아가는 주소",
@@ -375,6 +374,7 @@
   "si_why_asks": "요청하는 이유",
   "si_x_stop": "세 사람이 속았다고 말함",
   "si_x_why": "도착했을 때 주문이 준비되도록",
-  "si_yes": "예, 모두 사용할 수 있음"
+  "si_yes": "예, 모두 사용할 수 있음",
+  "title": "관리 센터"
  }
 }

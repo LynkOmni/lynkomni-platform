@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "Boleh bertindak selepas orang itu berkata ya.",
   "aq_all": "Semua yang LynkAssist lakukan",
@@ -126,6 +126,7 @@
   "cp_a_how": "Semak apa yang berubah minggu ini.",
   "cp_a_low": "{what}: {now} minggu ini, {before} minggu sebelumnya.",
   "cp_a_now": "{what}: hanya {now} minggu ini.",
+  "cp_apps": "Aplikasi log masuk",
   "cp_asked": "Ditanya: {n}",
   "cp_assist": "Kualiti jawapan",
   "cp_before": "Minggu sebelumnya: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Ketua maklum balas",
   "role_feedback_staff": "Pasukan maklum balas",
   "role_legal_reviewer": "Peguam",
-  "title": "Pusat kawalan",
-  "cp_apps": "Aplikasi log masuk",
   "role_signin_lead": "Ketua aplikasi log masuk",
   "role_signin_staff": "Pasukan aplikasi log masuk",
   "si_addr": "Orang kembali ke",
@@ -375,6 +374,7 @@
   "si_why_asks": "Sebab ia meminta",
   "si_x_stop": "Tiga orang berkata ia menipu mereka",
   "si_x_why": "Supaya pesanan anda siap apabila anda tiba",
-  "si_yes": "Ya, semua orang boleh menggunakannya"
+  "si_yes": "Ya, semua orang boleh menggunakannya",
+  "title": "Pusat kawalan"
  }
 }

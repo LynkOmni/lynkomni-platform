@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "செயலில் உள்ள அமர்வுகள்",
   "add_passkey": "கடவுச்சாவியைச் சேர்க்கவும்",
@@ -203,6 +203,7 @@
   "page_orders": "ஆர்டர்களும் முன்பதிவுகளும்",
   "page_overview": "உங்கள் கணக்கு",
   "page_panel": "LynkSurvey குழு",
+  "page_passes": "அனுமதிச் சீட்டுகளும் சான்றிதழ்களும்",
   "page_payments": "நிலையான கட்டணங்கள்",
   "page_payslips": "சம்பளச் சீட்டுகள்",
   "page_permissions": "அனுமதிகள்",
@@ -532,7 +533,6 @@
   "ws_title": "உங்கள் விவகாரங்கள்",
   "yes": "ஆம்",
   "your_businesses": "உங்கள் வணிகங்கள்",
-  "your_lynkid": "உங்கள் LynkID",
-  "page_passes": "அனுமதிச் சீட்டுகளும் சான்றிதழ்களும்"
+  "your_lynkid": "உங்கள் LynkID"
  }
 }

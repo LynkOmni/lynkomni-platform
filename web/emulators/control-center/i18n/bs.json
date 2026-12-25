@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "Može djelovati nakon što osoba kaže da.",
   "aq_all": "Sve što LynkAssist radi",
@@ -126,6 +126,7 @@
   "cp_a_how": "Provjerite šta se promijenilo ove sedmice.",
   "cp_a_low": "{what}: {now} ove sedmice, {before} sedmicu prije.",
   "cp_a_now": "{what}: samo {now} ove sedmice.",
+  "cp_apps": "Aplikacije za prijavu",
   "cp_asked": "Pitanja: {n}",
   "cp_assist": "Kvalitet odgovora",
   "cp_before": "Sedmica prije: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Voditelj povratnih informacija",
   "role_feedback_staff": "Tim za povratne informacije",
   "role_legal_reviewer": "Pravnik",
-  "title": "Kontrolni centar",
-  "cp_apps": "Aplikacije za prijavu",
   "role_signin_lead": "Voditelj aplikacija za prijavu",
   "role_signin_staff": "Tim za aplikacije za prijavu",
   "si_addr": "Ljudi se vraćaju na",
@@ -375,6 +374,7 @@
   "si_why_asks": "Zašto traži",
   "si_x_stop": "Tri osobe kažu da ih je prevarila",
   "si_x_why": "Da vaše narudžbe budu spremne kad stignete",
-  "si_yes": "Da, svi je mogu koristiti"
+  "si_yes": "Da, svi je mogu koristiti",
+  "title": "Kontrolni centar"
  }
 }

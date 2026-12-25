@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "Può agire, dopo che la persona dice di sì.",
   "aq_all": "Tutto ciò che fa LynkAssist",
@@ -126,6 +126,7 @@
   "cp_a_how": "Controlli cosa è cambiato questa settimana.",
   "cp_a_low": "{what}: {now} questa settimana, {before} la settimana prima.",
   "cp_a_now": "{what}: solo {now} questa settimana.",
+  "cp_apps": "App di accesso",
   "cp_asked": "Domande: {n}",
   "cp_assist": "Qualità delle risposte",
   "cp_before": "Settimana prima: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Responsabile dei pareri",
   "role_feedback_staff": "Team dei pareri",
   "role_legal_reviewer": "Avvocato",
-  "title": "Centro di controllo",
-  "cp_apps": "App di accesso",
   "role_signin_lead": "Responsabile delle app di accesso",
   "role_signin_staff": "Team delle app di accesso",
   "si_addr": "Le persone tornano a",
@@ -375,6 +374,7 @@
   "si_why_asks": "Perché lo chiede",
   "si_x_stop": "Tre persone dicono di essere state ingannate",
   "si_x_why": "Così i tuoi ordini sono pronti quando arrivi",
-  "si_yes": "Sì, possono usarla tutti"
+  "si_yes": "Sì, possono usarla tutti",
+  "title": "Centro di controllo"
  }
 }

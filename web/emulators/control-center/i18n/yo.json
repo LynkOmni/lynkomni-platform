@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "Ó lè ṣiṣẹ́ lẹ́yìn tí ẹni náà bá sọ bẹ́ẹ̀ ni.",
   "aq_all": "Gbogbo ohun tí LynkAssist ń ṣe",
@@ -126,6 +126,7 @@
   "cp_a_how": "Ẹ yẹ ohun tó yí padà ní ọ̀sẹ̀ yìí wò.",
   "cp_a_low": "{what}: {now} ní ọ̀sẹ̀ yìí, {before} ní ọ̀sẹ̀ tó ṣáájú.",
   "cp_a_now": "{what}: {now} nìkan ní ọ̀sẹ̀ yìí.",
+  "cp_apps": "Àwọn áàpù ìwọlé",
   "cp_asked": "Ìbéèrè: {n}",
   "cp_assist": "Ìdára àwọn ìdáhùn",
   "cp_before": "Ọ̀sẹ̀ tó ṣáájú: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Olórí èrò",
   "role_feedback_staff": "Ẹgbẹ́ èrò",
   "role_legal_reviewer": "Agbẹjọ́rò",
-  "title": "Ibùdó ìṣàkóso",
-  "cp_apps": "Àwọn áàpù ìwọlé",
   "role_signin_lead": "Olórí àwọn áàpù ìwọlé",
   "role_signin_staff": "Ẹgbẹ́ àwọn áàpù ìwọlé",
   "si_addr": "Àwọn ènìyàn ń padà sí",
@@ -375,6 +374,7 @@
   "si_why_asks": "Ìdí tí ó fi ń béèrè",
   "si_x_stop": "Ènìyàn mẹ́ta sọ pé ó tan àwọn jẹ",
   "si_x_why": "Kí àwọn ọjà tí o béèrè lè wà ní sẹpẹ́ nígbà tí o bá dé",
-  "si_yes": "Bẹ́ẹ̀ni, gbogbo ènìyàn lè lò ó"
+  "si_yes": "Bẹ́ẹ̀ni, gbogbo ènìyàn lè lò ó",
+  "title": "Ibùdó ìṣàkóso"
  }
 }

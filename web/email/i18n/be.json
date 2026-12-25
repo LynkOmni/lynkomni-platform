@@ -4,10 +4,12 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
+ "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
  "texts": {
   "em_account_close_requested": "Ваш уліковы запіс будзе закрыты",
   "em_account_created": "Ваш уліковы запіс LynkOmni гатовы",
+  "em_app_leaving": "Праграма, у якую вы ўваходзіце, перастане выкарыстоўваць LynkOmni",
+  "em_app_unused": "Праграма, якой вы больш не карыстаецеся, хутка спыніцца",
   "em_approval_waiting": "Дакумент чакае вашага ўхвалення",
   "em_assist_morning_brief": "Ваш ранішні агляд",
   "em_assist_saved_answer": "Адказ, які вы прасілі",
@@ -36,6 +38,7 @@
   "em_document": "Ваш дакумент",
   "em_document_requested": "Вас папрасілі даслаць дакумент",
   "em_duress_alert": "Чалавеку, які вам давярае, можа патрэбна дапамога",
+  "em_elsewhere_asked_too_often": "Іншая праграма зноў і зноў просіць вас увайсці",
   "em_email_in_arrived": "Поштай прыйшоў дакумент",
   "em_everything_locked": "Ваш уліковы запіс заблакаваны на ўсіх прыладах",
   "em_exchange_completed": "Ваш абмен завершаны",
@@ -51,6 +54,7 @@
   "em_leave_request_answered": "На ваш запыт пра адпачынак адказалі",
   "em_message_correction": "Выпраўленне нашага папярэдняга паведамлення",
   "em_message_wording_test": "Пробнае паведамленне на ўхваленне",
+  "em_new_app_sign_in": "Вы ўвайшлі ў іншую праграму праз LynkOmni",
   "em_new_sign_in": "У ваш уліковы запіс увайшла новая прылада",
   "em_not_me_result": "Мы абаранілі ваш уліковы запіс",
   "em_number_removed_reassigned": "Ваш нумар тэлефона выдалены",
@@ -83,10 +87,6 @@
   "em_vote_reminder": "Галасаванне хутка закрыецца",
   "em_vote_results": "Вынікі галасавання апублікаваны",
   "em_vote_rules_changed": "Змянілася правіла галасавання",
-  "em_word": "Ваша сакрэтнае слова: {word}",
-  "em_app_leaving": "Праграма, у якую вы ўваходзіце, перастане выкарыстоўваць LynkOmni",
-  "em_app_unused": "Праграма, якой вы больш не карыстаецеся, хутка спыніцца",
-  "em_elsewhere_asked_too_often": "Іншая праграма зноў і зноў просіць вас увайсці",
-  "em_new_app_sign_in": "Вы ўвайшлі ў іншую праграму праз LynkOmni"
+  "em_word": "Ваша сакрэтнае слова: {word}"
  }
 }

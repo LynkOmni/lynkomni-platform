@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "Kişi evet dedikten sonra işlem yapabilir.",
   "aq_all": "LynkAssist’in yaptığı her şey",
@@ -126,6 +126,7 @@
   "cp_a_how": "Bu hafta neyin değiştiğini kontrol edin.",
   "cp_a_low": "{what}: bu hafta {now}, önceki hafta {before}.",
   "cp_a_now": "{what}: bu hafta yalnızca {now}.",
+  "cp_apps": "Oturum açma uygulamaları",
   "cp_asked": "Soruldu: {n}",
   "cp_assist": "Yanıt kalitesi",
   "cp_before": "Önceki hafta: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Geri bildirim lideri",
   "role_feedback_staff": "Geri bildirim ekibi",
   "role_legal_reviewer": "Avukat",
-  "title": "Kontrol merkezi",
-  "cp_apps": "Oturum açma uygulamaları",
   "role_signin_lead": "Oturum açma uygulamaları sorumlusu",
   "role_signin_staff": "Oturum açma uygulamaları ekibi",
   "si_addr": "Kişilerin döndüğü yer",
@@ -375,6 +374,7 @@
   "si_why_asks": "Neden istediği",
   "si_x_stop": "Üç kişi kandırıldığını söyledi",
   "si_x_why": "Geldiğinizde siparişleriniz hazır olsun diye",
-  "si_yes": "Evet, herkes kullanabilir"
+  "si_yes": "Evet, herkes kullanabilir",
+  "title": "Kontrol merkezi"
  }
 }

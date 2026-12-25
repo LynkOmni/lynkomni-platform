@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "E mafai ona galue pe a uma ona fai mai le tagata ioe.",
   "aq_all": "Mea uma e fai e LynkAssist",
@@ -126,6 +126,7 @@
   "cp_a_how": "Siaki po o le ā ua suia i lenei vaiaso.",
   "cp_a_low": "{what}: {now} i lenei vaiaso, {before} i le vaiaso na muamua.",
   "cp_a_now": "{what}: na o le {now} i lenei vaiaso.",
+  "cp_apps": "Polokalama saini",
   "cp_asked": "Fesili: {n}",
   "cp_assist": "Tulaga lelei o tali",
   "cp_before": "Vaiaso na muamua: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Taʻitaʻi o manatu",
   "role_feedback_staff": "Au o manatu",
   "role_legal_reviewer": "Loia",
-  "title": "Nofoaga autu o le pulea",
-  "cp_apps": "Polokalama saini",
   "role_signin_lead": "Taʻitaʻi o polokalama saini",
   "role_signin_staff": "ʻAu o polokalama saini",
   "si_addr": "E toe foʻi tagata i",
@@ -375,6 +374,7 @@
   "si_why_asks": "Pe aisea e fesili ai",
   "si_x_stop": "Fai mai tagata e toʻatolu na faʻaseseina i latou",
   "si_x_why": "Ina ia sauni au oka pe a e taunuʻu",
-  "si_yes": "Ioe, e mafai ona faʻaaogā e tagata uma"
+  "si_yes": "Ioe, e mafai ona faʻaaogā e tagata uma",
+  "title": "Nofoaga autu o le pulea"
  }
 }

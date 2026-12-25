@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
+ "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
  "texts": {
   "account": "Cont",
   "active": "Activ",
@@ -302,6 +302,7 @@
   "it_online_shop": "Magazin online",
   "it_outlets": "Puncte de vânzare",
   "it_owed_to_me": "Mi se datorează",
+  "it_own_apps": "Aplicații proprii",
   "it_parcels": "Colete în așteptare",
   "it_pay_links": "Linkuri de plată",
   "it_pay_on_collection": "Plată la ridicare",
@@ -805,7 +806,6 @@
   "write_message": "Scrieți un mesaj",
   "wrong_code": "Cod greșit. Încercați din nou.",
   "your_data_yours": "Datele sunt ale dumneavoastră. Exportați-le oricând.",
-  "your_phone": "Numărul dvs. de telefon",
-  "it_own_apps": "Aplicații proprii"
+  "your_phone": "Numărul dvs. de telefon"
  }
 }

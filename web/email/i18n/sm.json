@@ -4,10 +4,12 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
+ "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
  "texts": {
   "em_account_close_requested": "O le a tapunia lau teugatupe",
   "em_account_created": "Ua sauni lau teugatupe LynkOmni",
+  "em_app_leaving": "O se polokalama e te saini i ai o le a lē toe faʻaaogāina le LynkOmni",
+  "em_app_unused": "O se polokalama ua e lē toe faʻaaogaina o le a vave muta",
   "em_approval_waiting": "O loʻo faʻatali se pepa i lau faʻatagaga",
   "em_assist_morning_brief": "Lau aotelega o le taeao",
   "em_assist_saved_answer": "O se tali na e talosagaina",
@@ -36,6 +38,7 @@
   "em_document": "Lau pepa",
   "em_document_requested": "Ua talosaga atu se tasi mo se pepa",
   "em_duress_alert": "Atonu e manaʻomia e se tagata e faʻatuatua ia te oe le fesoasoani",
+  "em_elsewhere_asked_too_often": "O loʻo talosaga soo mai se isi polokalama ia e saini i totonu",
   "em_email_in_arrived": "Ua taunuu mai se pepa i le imeli",
   "em_everything_locked": "Ua lokaina lau teugatupe i masini uma",
   "em_exchange_completed": "Ua maeʻa lau faʻafesuiaiga",
@@ -51,6 +54,7 @@
   "em_leave_request_answered": "Ua tali lau talosaga mo le malologa",
   "em_message_correction": "O le faʻasaʻoga o la matou feʻau muamua",
   "em_message_wording_test": "O se feʻau faʻataʻitaʻi e te faʻamaonia",
+  "em_new_app_sign_in": "Ua e saini i se isi polokalama ma le LynkOmni",
   "em_new_sign_in": "Ua ulufale se masini fou i lau teugatupe",
   "em_not_me_result": "Ua matou puipuia lau teugatupe",
   "em_number_removed_reassigned": "Ua aveese lau numera telefoni",
@@ -83,10 +87,6 @@
   "em_vote_reminder": "O le a lata ona tapunia le palota",
   "em_vote_results": "Ua oʻo mai iʻuga o le palota",
   "em_vote_rules_changed": "Ua suia se tulafono o le palota",
-  "em_word": "Lau upu faalilolilo: {word}",
-  "em_app_leaving": "O se polokalama e te saini i ai o le a lē toe faʻaaogāina le LynkOmni",
-  "em_app_unused": "O se polokalama ua e lē toe faʻaaogaina o le a vave muta",
-  "em_elsewhere_asked_too_often": "O loʻo talosaga soo mai se isi polokalama ia e saini i totonu",
-  "em_new_app_sign_in": "Ua e saini i se isi polokalama ma le LynkOmni"
+  "em_word": "Lau upu faalilolilo: {word}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
+ "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
  "texts": {
   "account": "Налог",
   "active": "Активно",
@@ -302,6 +302,7 @@
   "it_online_shop": "Онлајн продавница",
   "it_outlets": "Продајна места",
   "it_owed_to_me": "Дугују ми",
+  "it_own_apps": "Сопствене апликације",
   "it_parcels": "Пакети на чекању",
   "it_pay_links": "Линкови за плаћање",
   "it_pay_on_collection": "Плаћање при преузимању",
@@ -805,7 +806,6 @@
   "write_message": "Напишите поруку",
   "wrong_code": "Погрешан код. Покушајте поново.",
   "your_data_yours": "Ваши подаци су ваши. Извезите их било када.",
-  "your_phone": "Ваш број телефона",
-  "it_own_apps": "Сопствене апликације"
+  "your_phone": "Ваш број телефона"
  }
 }

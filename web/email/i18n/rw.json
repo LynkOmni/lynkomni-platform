@@ -4,10 +4,12 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
+ "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
  "texts": {
   "em_account_close_requested": "Konti yawe izafungwa",
   "em_account_created": "Konti yawe ya LynkOmni iriteguye",
+  "em_app_leaving": "Porogaramu winjiramo igiye guhagarika gukoresha LynkOmni",
+  "em_app_unused": "Porogaramu utagikoresha igiye kurangira",
   "em_approval_waiting": "Inyandiko itegereje ko uyemeza",
   "em_assist_morning_brief": "Incamake yawe ya mu gitondo",
   "em_assist_saved_answer": "Igisubizo wasabye",
@@ -36,6 +38,7 @@
   "em_document": "Inyandiko yawe",
   "em_document_requested": "Hari uwagusabye inyandiko",
   "em_duress_alert": "Umuntu ukwizera ashobora gukenera ubufasha",
+  "em_elsewhere_asked_too_often": "Indi porogaramu ikomeza kugusaba kwinjira",
   "em_email_in_arrived": "Inyandiko yageze hano kuri imeyili",
   "em_everything_locked": "Konti yawe irafunze ku bikoresho byose",
   "em_exchange_completed": "Ivunjisha ryawe ryarangiye",
@@ -51,6 +54,7 @@
   "em_leave_request_answered": "Icyifuzo cyawe cy'ikiruhuko cyasubijwe",
   "em_message_correction": "Ikosorwa ry'ubutumwa bwacu bwabanje",
   "em_message_wording_test": "Ubutumwa bwo kugerageza ngo ubwemeze",
+  "em_new_app_sign_in": "Winjiye mu yindi porogaramu ukoresheje LynkOmni",
   "em_new_sign_in": "Igikoresho gishya cyinjiye muri konti yawe",
   "em_not_me_result": "Twarinze konti yawe",
   "em_number_removed_reassigned": "Nimero yawe ya telefone yakuweho",
@@ -83,10 +87,6 @@
   "em_vote_reminder": "Itora riri hafi gufungwa",
   "em_vote_results": "Ibyavuye mu itora byatangajwe",
   "em_vote_rules_changed": "Itegeko rimwe ry'itora ryahindutse",
-  "em_word": "Ijambo ryawe ry'ibanga: {word}",
-  "em_app_leaving": "Porogaramu winjiramo igiye guhagarika gukoresha LynkOmni",
-  "em_app_unused": "Porogaramu utagikoresha igiye kurangira",
-  "em_elsewhere_asked_too_often": "Indi porogaramu ikomeza kugusaba kwinjira",
-  "em_new_app_sign_in": "Winjiye mu yindi porogaramu ukoresheje LynkOmni"
+  "em_word": "Ijambo ryawe ry'ibanga: {word}"
  }
 }

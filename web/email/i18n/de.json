@@ -4,10 +4,12 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
+ "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
  "texts": {
   "em_account_close_requested": "Ihr Konto wird geschlossen",
   "em_account_created": "Ihr LynkOmni-Konto ist bereit",
+  "em_app_leaving": "Eine App, bei der Sie sich anmelden, nutzt LynkOmni bald nicht mehr",
+  "em_app_unused": "Eine App, die Sie nicht mehr nutzen, endet bald",
   "em_approval_waiting": "Ein Dokument wartet auf Ihre Freigabe",
   "em_assist_morning_brief": "Ihre Zusammenfassung am Morgen",
   "em_assist_saved_answer": "Eine Antwort, um die Sie gebeten haben",
@@ -36,6 +38,7 @@
   "em_document": "Ihr Dokument",
   "em_document_requested": "Jemand bittet Sie um ein Dokument",
   "em_duress_alert": "Jemand, der Ihnen vertraut, braucht vielleicht Hilfe",
+  "em_elsewhere_asked_too_often": "Eine andere App fordert Sie immer wieder zur Anmeldung auf",
   "em_email_in_arrived": "Ein Dokument kam per E-Mail an",
   "em_everything_locked": "Ihr Konto ist auf allen Geräten gesperrt",
   "em_exchange_completed": "Ihr Umtausch ist abgeschlossen",
@@ -51,6 +54,7 @@
   "em_leave_request_answered": "Ihr Urlaubsantrag wurde beantwortet",
   "em_message_correction": "Eine Korrektur unserer früheren Nachricht",
   "em_message_wording_test": "Eine Testnachricht zur Freigabe",
+  "em_new_app_sign_in": "Sie haben sich mit LynkOmni bei einer anderen App angemeldet",
   "em_new_sign_in": "Ein neues Gerät hat sich in Ihrem Konto angemeldet",
   "em_not_me_result": "Wir haben Ihr Konto geschützt",
   "em_number_removed_reassigned": "Ihre Telefonnummer wurde entfernt",
@@ -83,10 +87,6 @@
   "em_vote_reminder": "Die Abstimmung endet bald",
   "em_vote_results": "Die Ergebnisse der Abstimmung sind da",
   "em_vote_rules_changed": "Eine Regel der Abstimmung wurde geändert",
-  "em_word": "Ihr geheimes Wort: {word}",
-  "em_app_leaving": "Eine App, bei der Sie sich anmelden, nutzt LynkOmni bald nicht mehr",
-  "em_app_unused": "Eine App, die Sie nicht mehr nutzen, endet bald",
-  "em_elsewhere_asked_too_often": "Eine andere App fordert Sie immer wieder zur Anmeldung auf",
-  "em_new_app_sign_in": "Sie haben sich mit LynkOmni bei einer anderen App angemeldet"
+  "em_word": "Ihr geheimes Wort: {word}"
  }
 }

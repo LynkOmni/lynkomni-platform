@@ -4,10 +4,12 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
+ "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
  "texts": {
   "em_account_close_requested": "Cuentayki wichqasqa kanqa",
   "em_account_created": "LynkOmni cuentayki listoña",
+  "em_app_leaving": "Yaykusqayki app manaña LynkOmnita llamkachinqachu",
+  "em_app_unused": "Manaña servichikusqayki aplicacion pisillamanta tukunqa",
   "em_approval_waiting": "Huk qillqa arí nisqaykita suyachkan",
   "em_assist_morning_brief": "Tutamanta pisillapi willakuyniyki",
   "em_assist_saved_answer": "Mañakusqayki kutichiy",
@@ -36,6 +38,7 @@
   "em_document": "Qillqayki",
   "em_document_requested": "Pipas huk qillqata mañasurqanki",
   "em_duress_alert": "Qampi hap'ipakuq runa yanapayta munanman",
+  "em_elsewhere_asked_too_often": "Huk aplicacion mana samaspa yaykunaykita mañasunki",
   "em_email_in_arrived": "Huk qillqa correonta chayamurqa",
   "em_everything_locked": "Cuentayki llapan aparatopi wichqasqa",
   "em_exchange_completed": "Qullqi tikrayniyki tukusqaña",
@@ -51,6 +54,7 @@
   "em_leave_request_answered": "Samay mañakuyniyki kutichisqaña",
   "em_message_correction": "Ñawpaq willakuyniykuta allinchay",
   "em_message_wording_test": "Yachanapaq willakuy, qam arí ninaykipaq",
+  "em_new_app_sign_in": "LynkOmniwan huk aplicacionman yaykurqanki",
   "em_new_sign_in": "Musuq aparato cuentaykiman yaykurqa",
   "em_not_me_result": "Cuentaykita amachaniku",
   "em_number_removed_reassigned": "Telefono yupayniyki qichusqa",
@@ -83,10 +87,6 @@
   "em_vote_reminder": "Akllay pisi p'unchawllapi wichqakunqa",
   "em_vote_results": "Akllaypa tukuynin lluqsimurqaña",
   "em_vote_rules_changed": "Akllaypa huk kamachiynin tikrakurqa",
-  "em_word": "Pakasqa simiyki: {word}",
-  "em_app_leaving": "Yaykusqayki app manaña LynkOmnita llamkachinqachu",
-  "em_app_unused": "Manaña servichikusqayki aplicacion pisillamanta tukunqa",
-  "em_elsewhere_asked_too_often": "Huk aplicacion mana samaspa yaykunaykita mañasunki",
-  "em_new_app_sign_in": "LynkOmniwan huk aplicacionman yaykurqanki"
+  "em_word": "Pakasqa simiyki: {word}"
  }
 }

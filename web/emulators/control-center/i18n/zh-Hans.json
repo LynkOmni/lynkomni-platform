@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "对方同意后可以执行操作。",
   "aq_all": "LynkAssist 所做的一切",
@@ -126,6 +126,7 @@
   "cp_a_how": "请检查本周有什么变化。",
   "cp_a_low": "{what}：本周 {now}，前一周 {before}。",
   "cp_a_now": "{what}：本周仅 {now}。",
+  "cp_apps": "登录应用",
   "cp_asked": "询问次数：{n}",
   "cp_assist": "回答质量",
   "cp_before": "前一周：{n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "反馈负责人",
   "role_feedback_staff": "反馈团队",
   "role_legal_reviewer": "律师",
-  "title": "控制中心",
-  "cp_apps": "登录应用",
   "role_signin_lead": "登录应用负责人",
   "role_signin_staff": "登录应用团队",
   "si_addr": "人们返回到",
@@ -375,6 +374,7 @@
   "si_why_asks": "索取原因",
   "si_x_stop": "三个人说自己受骗了",
   "si_x_why": "让您到达时订单已准备好",
-  "si_yes": "是,所有人都可以使用"
+  "si_yes": "是,所有人都可以使用",
+  "title": "控制中心"
  }
 }

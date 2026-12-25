@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "Inaweza kutenda baada ya mtu kusema ndiyo.",
   "aq_all": "Kila kitu LynkAssist inachofanya",
@@ -126,6 +126,7 @@
   "cp_a_how": "Kagua kilichobadilika wiki hii.",
   "cp_a_low": "{what}: {now} wiki hii, {before} wiki iliyotangulia.",
   "cp_a_now": "{what}: {now} tu wiki hii.",
+  "cp_apps": "Programu za kuingia",
   "cp_asked": "Yaliyoulizwa: {n}",
   "cp_assist": "Ubora wa majibu",
   "cp_before": "Wiki iliyotangulia: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Kiongozi wa maoni",
   "role_feedback_staff": "Timu ya maoni",
   "role_legal_reviewer": "Mwanasheria",
-  "title": "Kituo cha udhibiti",
-  "cp_apps": "Programu za kuingia",
   "role_signin_lead": "Kiongozi wa programu za kuingia",
   "role_signin_staff": "Timu ya programu za kuingia",
   "si_addr": "Watu hurudi kwa",
@@ -375,6 +374,7 @@
   "si_why_asks": "Kwa nini inauliza",
   "si_x_stop": "Watu watatu walisema iliwadanganya",
   "si_x_why": "Ili oda zako ziwe tayari unapofika",
-  "si_yes": "Ndiyo, kila mtu anaweza kuitumia"
+  "si_yes": "Ndiyo, kila mtu anaweza kuitumia",
+  "title": "Kituo cha udhibiti"
  }
 }

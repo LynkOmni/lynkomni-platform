@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "Cselekedhet, miután az illető igent mond.",
   "aq_all": "Minden, amit a LynkAssist tesz",
@@ -126,6 +126,7 @@
   "cp_a_how": "Ellenőrizze, mi változott ezen a héten.",
   "cp_a_low": "{what}: ezen a héten {now}, az előzőn {before}.",
   "cp_a_now": "{what}: ezen a héten csak {now}.",
+  "cp_apps": "Bejelentkezési alkalmazások",
   "cp_asked": "Kérdezték: {n}",
   "cp_assist": "Válaszok minősége",
   "cp_before": "Előző hét: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Visszajelzési vezető",
   "role_feedback_staff": "Visszajelzési csapat",
   "role_legal_reviewer": "Jogász",
-  "title": "Irányítóközpont",
-  "cp_apps": "Bejelentkezési alkalmazások",
   "role_signin_lead": "Bejelentkezési alkalmazások vezetője",
   "role_signin_staff": "Bejelentkezési alkalmazások csapata",
   "si_addr": "Ide térnek vissza",
@@ -375,6 +374,7 @@
   "si_why_asks": "Miért kéri",
   "si_x_stop": "Hárman mondták, hogy becsapta őket",
   "si_x_why": "Hogy a rendelései készen várják",
-  "si_yes": "Igen, mindenki használhatja"
+  "si_yes": "Igen, mindenki használhatja",
+  "title": "Irányítóközpont"
  }
 }

@@ -4,10 +4,12 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
+ "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
  "texts": {
   "em_account_close_requested": "החשבון שלך ייסגר",
   "em_account_created": "חשבון LynkOmni שלך מוכן",
+  "em_app_leaving": "אפליקציה שאתם נכנסים אליה תפסיק להשתמש ב-LynkOmni",
+  "em_app_unused": "אפליקציה שאינה בשימוש שלך מסתיימת בקרוב",
   "em_approval_waiting": "מסמך ממתין לאישורך",
   "em_assist_morning_brief": "סיכום הבוקר שלך",
   "em_assist_saved_answer": "תשובה שביקשת",
@@ -36,6 +38,7 @@
   "em_document": "המסמך שלך",
   "em_document_requested": "מישהו ביקש ממך מסמך",
   "em_duress_alert": "ייתכן שמישהו שסומך עליך צריך עזרה",
+  "em_elsewhere_asked_too_often": "אפליקציה אחרת מבקשת ממך שוב ושוב להיכנס",
   "em_email_in_arrived": "מסמך הגיע בדוא\"ל",
   "em_everything_locked": "החשבון שלך נעול בכל המכשירים",
   "em_exchange_completed": "ההמרה שלך הושלמה",
@@ -51,6 +54,7 @@
   "em_leave_request_answered": "בקשת החופשה שלך נענתה",
   "em_message_correction": "תיקון להודעה הקודמת שלנו",
   "em_message_wording_test": "הודעת ניסיון לאישורך",
+  "em_new_app_sign_in": "נכנסת לאפליקציה אחרת עם LynkOmni",
   "em_new_sign_in": "מכשיר חדש נכנס לחשבון שלך",
   "em_not_me_result": "הגנו על החשבון שלך",
   "em_number_removed_reassigned": "מספר הטלפון שלך הוסר",
@@ -83,10 +87,6 @@
   "em_vote_reminder": "ההצבעה נסגרת בקרוב",
   "em_vote_results": "תוצאות ההצבעה פורסמו",
   "em_vote_rules_changed": "כלל בהצבעה השתנה",
-  "em_word": "מילת הסוד שלך: {word}",
-  "em_app_leaving": "אפליקציה שאתם נכנסים אליה תפסיק להשתמש ב-LynkOmni",
-  "em_app_unused": "אפליקציה שאינה בשימוש שלך מסתיימת בקרוב",
-  "em_elsewhere_asked_too_often": "אפליקציה אחרת מבקשת ממך שוב ושוב להיכנס",
-  "em_new_app_sign_in": "נכנסת לאפליקציה אחרת עם LynkOmni"
+  "em_word": "מילת הסוד שלך: {word}"
  }
 }

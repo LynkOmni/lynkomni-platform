@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "Puwede itong kumilos matapos umoo ang tao.",
   "aq_all": "Lahat ng ginagawa ng LynkAssist",
@@ -126,6 +126,7 @@
   "cp_a_how": "Suriin kung ano ang nagbago ngayong linggo.",
   "cp_a_low": "{what}: {now} ngayong linggo, {before} noong nakaraang linggo.",
   "cp_a_now": "{what}: {now} lang ngayong linggo.",
+  "cp_apps": "Mga app sa pag-sign in",
   "cp_asked": "Itinanong: {n}",
   "cp_assist": "Kalidad ng mga sagot",
   "cp_before": "Nakaraang linggo: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Pinuno ng feedback",
   "role_feedback_staff": "Team ng feedback",
   "role_legal_reviewer": "Abogado",
-  "title": "Sentro ng kontrol",
-  "cp_apps": "Mga app sa pag-sign in",
   "role_signin_lead": "Pinuno ng mga app sa pag-sign in",
   "role_signin_staff": "Team ng mga app sa pag-sign in",
   "si_addr": "Bumabalik ang mga tao sa",
@@ -375,6 +374,7 @@
   "si_why_asks": "Bakit ito humihingi",
   "si_x_stop": "Tatlong tao ang nagsabing nilinlang sila nito",
   "si_x_why": "Para handa na ang mga order mo pagdating mo",
-  "si_yes": "Oo, puwedeng gamitin ng lahat"
+  "si_yes": "Oo, puwedeng gamitin ng lahat",
+  "title": "Sentro ng kontrol"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "활성 세션",
   "add_passkey": "패스키 추가",
@@ -203,6 +203,7 @@
   "page_orders": "주문 및 예약",
   "page_overview": "내 계정",
   "page_panel": "LynkSurvey 패널",
+  "page_passes": "패스와 증명서",
   "page_payments": "정기 자동 결제",
   "page_payslips": "급여 명세서",
   "page_permissions": "권한",
@@ -532,7 +533,6 @@
   "ws_title": "내 일을 관리하세요",
   "yes": "예",
   "your_businesses": "내 비즈니스",
-  "your_lynkid": "내 LynkID",
-  "page_passes": "패스와 증명서"
+  "your_lynkid": "내 LynkID"
  }
 }

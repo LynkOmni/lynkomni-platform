@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "सक्रिय सत्र",
   "add_passkey": "पासकी जोड़ें",
@@ -203,6 +203,7 @@
   "page_orders": "ऑर्डर और बुकिंग",
   "page_overview": "आपका खाता",
   "page_panel": "LynkSurvey पैनल",
+  "page_passes": "पास और प्रमाणपत्र",
   "page_payments": "स्थायी भुगतान",
   "page_payslips": "वेतन पर्चियाँ",
   "page_permissions": "अनुमतियाँ",
@@ -532,7 +533,6 @@
   "ws_title": "अपने काम संभालें",
   "yes": "हाँ",
   "your_businesses": "आपके व्यवसाय",
-  "your_lynkid": "आपकी LynkID",
-  "page_passes": "पास और प्रमाणपत्र"
+  "your_lynkid": "आपकी LynkID"
  }
 }

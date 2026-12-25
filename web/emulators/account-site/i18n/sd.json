@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "10891856082c6e94d63ff3de47db82251864b92090f38107cd1305e648eba723",
+ "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
  "texts": {
   "active_sessions": "فعال سيشن",
   "add_passkey": "پاس ڪي شامل ڪريو",
@@ -203,6 +203,7 @@
   "page_orders": "آرڊر ۽ بڪنگ",
   "page_overview": "توهان جو اڪائونٽ",
   "page_panel": "LynkSurvey پينل",
+  "page_passes": "پاس ۽ سرٽيفڪيٽ",
   "page_payments": "مستقل ادائگيون",
   "page_payslips": "پگهار جون پرچيون",
   "page_permissions": "اجازتون",
@@ -532,7 +533,6 @@
   "ws_title": "پنهنجا معاملا سنڀاليو",
   "yes": "ها",
   "your_businesses": "توهان جا ڪاروبار",
-  "your_lynkid": "توهان جي LynkID",
-  "page_passes": "پاس ۽ سرٽيفڪيٽ"
+  "your_lynkid": "توهان جي LynkID"
  }
 }

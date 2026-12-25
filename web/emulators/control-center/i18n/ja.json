@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "本人が「はい」と言った後に実行できます。",
   "aq_all": "LynkAssistのすべての動作",
@@ -126,6 +126,7 @@
   "cp_a_how": "今週何が変わったか確認してください。",
   "cp_a_low": "{what}：今週は{now}、前の週は{before}。",
   "cp_a_now": "{what}：今週は{now}のみ。",
+  "cp_apps": "ログイン用アプリ",
   "cp_asked": "質問：{n}",
   "cp_assist": "回答の品質",
   "cp_before": "前の週：{n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "フィードバック責任者",
   "role_feedback_staff": "フィードバック担当",
   "role_legal_reviewer": "弁護士",
-  "title": "コントロールセンター",
-  "cp_apps": "ログイン用アプリ",
   "role_signin_lead": "ログイン用アプリの責任者",
   "role_signin_staff": "ログイン用アプリのチーム",
   "si_addr": "戻り先",
@@ -375,6 +374,7 @@
   "si_why_asks": "求める理由",
   "si_x_stop": "3人がだまされたと言っています",
   "si_x_why": "到着時に注文が用意されているように",
-  "si_yes": "はい、全員が利用できます"
+  "si_yes": "はい、全員が利用できます",
+  "title": "コントロールセンター"
  }
 }

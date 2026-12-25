@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "It may act, after the person says yes.",
   "aq_all": "Everything LynkAssist does",
@@ -126,6 +126,7 @@
   "cp_a_how": "Check what changed this week.",
   "cp_a_low": "{what}: {now} this week, {before} the week before.",
   "cp_a_now": "{what}: only {now} this week.",
+  "cp_apps": "Sign-in apps",
   "cp_asked": "Asked: {n}",
   "cp_assist": "Answer quality",
   "cp_before": "Week before: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "Feedback lead",
   "role_feedback_staff": "Feedback team",
   "role_legal_reviewer": "Lawyer",
-  "title": "Control Center",
-  "cp_apps": "Sign-in apps",
   "role_signin_lead": "Sign-in apps lead",
   "role_signin_staff": "Sign-in apps team",
   "si_addr": "People go back to",
@@ -375,6 +374,7 @@
   "si_why_asks": "Why it asks",
   "si_x_stop": "Three people said it tricked them",
   "si_x_why": "So your orders are ready when you arrive",
-  "si_yes": "Yes, everyone may use it"
+  "si_yes": "Yes, everyone may use it",
+  "title": "Control Center"
  }
 }

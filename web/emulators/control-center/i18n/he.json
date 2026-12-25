@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "202d16c195458d031e50ae2e5a827122b5e1a313d21a8569876ef2a43729a08c",
+ "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
  "texts": {
   "aq_acts": "יכול לפעול אחרי שהאדם אומר כן.",
   "aq_all": "כל מה ש-LynkAssist עושה",
@@ -126,6 +126,7 @@
   "cp_a_how": "יש לבדוק מה השתנה השבוע.",
   "cp_a_low": "{what}: {now} השבוע, {before} בשבוע הקודם.",
   "cp_a_now": "{what}: רק {now} השבוע.",
+  "cp_apps": "אפליקציות כניסה",
   "cp_asked": "שאלות: {n}",
   "cp_assist": "איכות התשובות",
   "cp_before": "השבוע הקודם: {n}",
@@ -339,8 +340,6 @@
   "role_feedback_lead": "ראש המשוב",
   "role_feedback_staff": "צוות המשוב",
   "role_legal_reviewer": "עורך דין",
-  "title": "מרכז הבקרה",
-  "cp_apps": "אפליקציות כניסה",
   "role_signin_lead": "אחראי אפליקציות כניסה",
   "role_signin_staff": "צוות אפליקציות כניסה",
   "si_addr": "אנשים חוזרים אל",
@@ -375,6 +374,7 @@
   "si_why_asks": "למה היא מבקשת",
   "si_x_stop": "שלושה אנשים אמרו שהיא רימתה אותם",
   "si_x_why": "כדי שההזמנות יהיו מוכנות כשתגיעו",
-  "si_yes": "כן, כולם יכולים להשתמש"
+  "si_yes": "כן, כולם יכולים להשתמש",
+  "title": "מרכז הבקרה"
  }
 }

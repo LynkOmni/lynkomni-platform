@@ -4,10 +4,12 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
+ "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
  "texts": {
   "em_account_close_requested": "アカウントは閉鎖されます",
   "em_account_created": "LynkOmniアカウントの準備ができました",
+  "em_app_leaving": "ログインしているアプリが LynkOmni の利用をやめます",
+  "em_app_unused": "使わなくなったアプリがまもなく終了します",
   "em_approval_waiting": "承認を待っている書類があります",
   "em_assist_morning_brief": "朝のまとめ",
   "em_assist_saved_answer": "ご依頼の回答",
@@ -36,6 +38,7 @@
   "em_document": "あなたの書類",
   "em_document_requested": "書類の提出を求められています",
   "em_duress_alert": "あなたを信頼する人が助けを必要としているかもしれません",
+  "em_elsewhere_asked_too_often": "別のアプリが何度もサインインを求めています",
   "em_email_in_arrived": "メールで書類が届きました",
   "em_everything_locked": "アカウントはすべての機器でロックされています",
   "em_exchange_completed": "両替が完了しました",
@@ -51,6 +54,7 @@
   "em_leave_request_answered": "休暇の申請に回答がありました",
   "em_message_correction": "前回のメッセージの訂正",
   "em_message_wording_test": "承認待ちのテストメッセージ",
+  "em_new_app_sign_in": "LynkOmniでほかのアプリにサインインしました",
   "em_new_sign_in": "新しい機器がアカウントにサインインしました",
   "em_not_me_result": "アカウントを保護しました",
   "em_number_removed_reassigned": "電話番号が削除されました",
@@ -83,10 +87,6 @@
   "em_vote_reminder": "投票はまもなく終了します",
   "em_vote_results": "投票の結果が出ました",
   "em_vote_rules_changed": "投票のルールが変わりました",
-  "em_word": "あなたの合言葉: {word}",
-  "em_app_leaving": "ログインしているアプリが LynkOmni の利用をやめます",
-  "em_app_unused": "使わなくなったアプリがまもなく終了します",
-  "em_elsewhere_asked_too_often": "別のアプリが何度もサインインを求めています",
-  "em_new_app_sign_in": "LynkOmniでほかのアプリにサインインしました"
+  "em_word": "あなたの合言葉: {word}"
  }
 }

@@ -76,10 +76,10 @@
    "scan",
    "me",
    "saved",
+   "passes",
    "checks",
    "votes",
-   "learning",
-   "passes"
+   "learning"
   ]
  },
  "recovery": [

@@ -4,10 +4,12 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
+ "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
  "texts": {
   "em_account_close_requested": "आपका खाता बंद कर दिया जाएगा",
   "em_account_created": "आपका LynkOmni खाता तैयार है",
+  "em_app_leaving": "जिस ऐप में आप साइन इन करते हैं वह LynkOmni का उपयोग बंद कर देगा",
+  "em_app_unused": "जिस ऐप का आप अब उपयोग नहीं करते, वह जल्द समाप्त होगा",
   "em_approval_waiting": "एक दस्तावेज़ आपकी मंज़ूरी के इंतज़ार में है",
   "em_assist_morning_brief": "आपका सुबह का सारांश",
   "em_assist_saved_answer": "आपका माँगा हुआ जवाब",
@@ -36,6 +38,7 @@
   "em_document": "आपका दस्तावेज़",
   "em_document_requested": "किसी ने आपसे दस्तावेज़ माँगा",
   "em_duress_alert": "आप पर भरोसा करने वाले को मदद चाहिए हो सकती है",
+  "em_elsewhere_asked_too_often": "कोई दूसरा ऐप आपसे लगातार साइन इन करने को कह रहा है",
   "em_email_in_arrived": "ईमेल से एक दस्तावेज़ आया",
   "em_everything_locked": "आपका खाता सभी डिवाइस पर लॉक है",
   "em_exchange_completed": "आपका मुद्रा विनिमय पूरा हुआ",
@@ -51,6 +54,7 @@
   "em_leave_request_answered": "आपके छुट्टी के अनुरोध का जवाब आया",
   "em_message_correction": "हमारे पिछले संदेश का सुधार",
   "em_message_wording_test": "आपकी मंज़ूरी के लिए परीक्षण संदेश",
+  "em_new_app_sign_in": "आपने LynkOmni से किसी दूसरे ऐप में साइन इन किया",
   "em_new_sign_in": "एक नया डिवाइस आपके खाते में आया",
   "em_not_me_result": "हमने आपके खाते को सुरक्षित किया",
   "em_number_removed_reassigned": "आपका फ़ोन नंबर हटा दिया गया",
@@ -83,10 +87,6 @@
   "em_vote_reminder": "मतदान जल्द बंद होगा",
   "em_vote_results": "मतदान के नतीजे आ गए",
   "em_vote_rules_changed": "मतदान का एक नियम बदला",
-  "em_word": "आपका गुप्त शब्द: {word}",
-  "em_app_leaving": "जिस ऐप में आप साइन इन करते हैं वह LynkOmni का उपयोग बंद कर देगा",
-  "em_app_unused": "जिस ऐप का आप अब उपयोग नहीं करते, वह जल्द समाप्त होगा",
-  "em_elsewhere_asked_too_often": "कोई दूसरा ऐप आपसे लगातार साइन इन करने को कह रहा है",
-  "em_new_app_sign_in": "आपने LynkOmni से किसी दूसरे ऐप में साइन इन किया"
+  "em_word": "आपका गुप्त शब्द: {word}"
  }
 }
