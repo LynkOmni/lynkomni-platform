@@ -508,5 +508,19 @@
  "adp_mx_back": "About {n} in sales for each {m} spent, between {a} and {b}",
  "adp_mx_alike": "It always moves together with another one, so nobody can tell them apart.",
  "adp_kd_calls": "Calls",
- "adp_fx_go": "Send again"
+ "adp_fx_go": "Send again",
+ "adp_le_note": "Only to people who said yes, never at night, and at most {n} times for one offer.",
+ "adp_le_none": "Said no or were never asked",
+ "adp_le_ew": "Words of the email",
+ "adp_le_tw": "Words of the text message",
+ "adp_le_most": "The most the texts may cost",
+ "adp_le_cost": "All the texts together cost at most {n}.",
+ "adp_le_night": "Night there, they get it later",
+ "adp_le_often": "Heard enough for now",
+ "adp_le_money": "No money left for texts",
+ "adp_ad_found": "Ads that already run there: {n}",
+ "adp_ad_take": "Take them over",
+ "adp_ad_note": "They run on as they are. Nothing is made twice.",
+ "adp_le_email": "By email",
+ "adp_le_text": "Text message"
 }

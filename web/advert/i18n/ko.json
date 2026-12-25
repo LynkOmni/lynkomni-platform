@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "내 광고",
   "adp_new": "새 광고",
@@ -515,6 +515,20 @@
   "adp_mx_back": "{m} 쓸 때마다 약 {n} 매출, {a}에서 {b} 사이",
   "adp_mx_alike": "항상 다른 채널과 함께 바뀌므로 아무도 구별할 수 없습니다.",
   "adp_kd_calls": "통화",
-  "adp_fx_go": "다시 보내기"
+  "adp_fx_go": "다시 보내기",
+  "adp_le_note": "동의한 사람에게만, 밤에는 절대 보내지 않고, 한 가지 혜택에 최대 {n}번까지.",
+  "adp_le_none": "거절했거나 묻지 않은 사람",
+  "adp_le_ew": "이메일 문구",
+  "adp_le_tw": "문자 메시지 문구",
+  "adp_le_most": "문자 메시지 최대 비용",
+  "adp_le_cost": "모든 문자 메시지를 합쳐 최대 {n}입니다.",
+  "adp_le_night": "그곳은 밤이라 나중에 받습니다",
+  "adp_le_often": "지금은 충분히 받았습니다",
+  "adp_le_money": "문자 메시지에 쓸 돈이 남지 않았습니다",
+  "adp_ad_found": "그곳에서 이미 게재 중인 광고: {n}",
+  "adp_ad_take": "넘겨받기",
+  "adp_ad_note": "지금 그대로 계속됩니다. 두 번 만들어지는 것은 없습니다.",
+  "adp_le_email": "이메일로",
+  "adp_le_text": "문자 메시지"
  }
 }

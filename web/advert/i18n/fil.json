@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Ang iyong mga patalastas",
   "adp_new": "Bagong patalastas",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Mga {n} na benta sa bawat {m} na ginastos, sa pagitan ng {a} at {b}",
   "adp_mx_alike": "Lagi itong sumasabay sa iba, kaya walang makapagsasabi kung alin ang alin.",
   "adp_kd_calls": "Tawag",
-  "adp_fx_go": "Ipadala ulit"
+  "adp_fx_go": "Ipadala ulit",
+  "adp_le_note": "Para lang sa mga pumayag, hindi kailanman sa gabi, at hanggang {n} beses para sa isang alok.",
+  "adp_le_none": "Tumanggi o hindi natanong",
+  "adp_le_ew": "Mga salita ng email",
+  "adp_le_tw": "Mga salita ng text message",
+  "adp_le_most": "Pinakamataas na gastos ng mga text",
+  "adp_le_cost": "Ang lahat ng text ay hanggang {n} lang ang halaga.",
+  "adp_le_night": "Gabi roon, matatanggap nila mamaya",
+  "adp_le_often": "Sapat na ang narinig sa ngayon",
+  "adp_le_money": "Wala nang pera para sa mga text",
+  "adp_ad_found": "Mga ad na tumatakbo na roon: {n}",
+  "adp_ad_take": "Akuin ang mga ito",
+  "adp_ad_note": "Tuloy lang sila gaya ng dati. Walang ginagawa nang dalawang beses.",
+  "adp_le_email": "Sa email",
+  "adp_le_text": "Text message"
  }
 }

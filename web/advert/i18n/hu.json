@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Az ön hirdetései",
   "adp_new": "Új hirdetés",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Körülbelül {n} eladás minden elköltött {m} után, {a} és {b} között",
   "adp_mx_alike": "Mindig egy másikkal együtt változik, ezért senki sem tudja megkülönböztetni őket.",
   "adp_kd_calls": "Hívások",
-  "adp_fx_go": "Küldés újra"
+  "adp_fx_go": "Küldés újra",
+  "adp_le_note": "Csak azoknak, akik igent mondtak, éjjel soha, és egy ajánlatról legfeljebb {n} alkalommal.",
+  "adp_le_none": "Nemet mondtak, vagy nem kérdezték őket",
+  "adp_le_ew": "Az e-mail szavai",
+  "adp_le_tw": "A szöveges üzenet szavai",
+  "adp_le_most": "A szöveges üzenetek legnagyobb költsége",
+  "adp_le_cost": "Az összes szöveges üzenet együtt legfeljebb {n}.",
+  "adp_le_night": "Ott éjszaka van, később kapják meg",
+  "adp_le_often": "Egyelőre eleget hallottak",
+  "adp_le_money": "Nem maradt pénz szöveges üzenetekre",
+  "adp_ad_found": "Ott már futó hirdetések: {n}",
+  "adp_ad_take": "Vegye át őket",
+  "adp_ad_note": "Úgy futnak tovább, ahogy vannak. Semmi sem készül el kétszer.",
+  "adp_le_email": "E-mailben",
+  "adp_le_text": "SMS"
  }
 }

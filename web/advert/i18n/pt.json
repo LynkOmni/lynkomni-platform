@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Os seus anúncios",
   "adp_new": "Novo anúncio",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Cerca de {n} em vendas por cada {m} gastos, entre {a} e {b}",
   "adp_mx_alike": "Muda sempre junto com outro, por isso ninguém consegue distingui-los.",
   "adp_kd_calls": "Chamadas",
-  "adp_fx_go": "Enviar novamente"
+  "adp_fx_go": "Enviar novamente",
+  "adp_le_note": "Só a quem disse que sim, nunca à noite e no máximo {n} vezes para uma oferta.",
+  "adp_le_none": "Disseram que não ou não foram perguntados",
+  "adp_le_ew": "Palavras do e-mail",
+  "adp_le_tw": "Palavras da mensagem de texto",
+  "adp_le_most": "O máximo que as mensagens de texto podem custar",
+  "adp_le_cost": "Todas as mensagens de texto juntas custam no máximo {n}.",
+  "adp_le_night": "Lá é noite, recebem mais tarde",
+  "adp_le_often": "Já ouviram o bastante por agora",
+  "adp_le_money": "Não há mais dinheiro para mensagens de texto",
+  "adp_ad_found": "Anúncios que já estão ativos lá: {n}",
+  "adp_ad_take": "Assumir a gestão",
+  "adp_ad_note": "Continuam como estão. Nada é feito duas vezes.",
+  "adp_le_email": "Por email",
+  "adp_le_text": "SMS"
  }
 }

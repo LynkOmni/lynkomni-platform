@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Dine annonser",
   "adp_new": "Ny annonse",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Omtrent {n} i salg for hver {m} brukt, mellom {a} og {b}",
   "adp_mx_alike": "Den endrer seg alltid sammen med en annen, så ingen kan skille dem.",
   "adp_kd_calls": "Samtaler",
-  "adp_fx_go": "Send på nytt"
+  "adp_fx_go": "Send på nytt",
+  "adp_le_note": "Bare til folk som har sagt ja, aldri om natten, og høyst {n} ganger for ett tilbud.",
+  "adp_le_none": "Sa nei eller ble ikke spurt",
+  "adp_le_ew": "Ordene i e-posten",
+  "adp_le_tw": "Ordene i tekstmeldingen",
+  "adp_le_most": "Det meste tekstmeldingene kan koste",
+  "adp_le_cost": "Alle tekstmeldingene til sammen koster høyst {n}.",
+  "adp_le_night": "Det er natt der, de får den senere",
+  "adp_le_often": "Har hørt nok for nå",
+  "adp_le_money": "Ingen penger igjen til tekstmeldinger",
+  "adp_ad_found": "Annonser som allerede går der: {n}",
+  "adp_ad_take": "Ta dem over",
+  "adp_ad_note": "De går videre som de er. Ingenting lages to ganger.",
+  "adp_le_email": "På e-post",
+  "adp_le_text": "Tekstmelding"
  }
 }

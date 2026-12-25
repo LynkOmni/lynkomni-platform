@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Iklan anda",
   "adp_new": "Iklan baharu",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Lebih kurang {n} jualan bagi setiap {m} yang dibelanjakan, antara {a} dan {b}",
   "adp_mx_alike": "Ia sentiasa berubah bersama yang lain, jadi tiada sesiapa dapat membezakannya.",
   "adp_kd_calls": "Panggilan",
-  "adp_fx_go": "Hantar semula"
+  "adp_fx_go": "Hantar semula",
+  "adp_le_note": "Hanya kepada orang yang bersetuju, tidak sekali-kali pada waktu malam, dan paling banyak {n} kali untuk satu tawaran.",
+  "adp_le_none": "Menolak atau belum ditanya",
+  "adp_le_ew": "Perkataan e-mel",
+  "adp_le_tw": "Perkataan mesej teks",
+  "adp_le_most": "Kos tertinggi mesej teks",
+  "adp_le_cost": "Semua mesej teks bersama paling banyak {n}.",
+  "adp_le_night": "Di sana malam, mereka menerimanya nanti",
+  "adp_le_often": "Sudah cukup mendengar buat masa ini",
+  "adp_le_money": "Tiada wang lagi untuk mesej teks",
+  "adp_ad_found": "Iklan yang sudah berjalan di sana: {n}",
+  "adp_ad_take": "Ambil alih",
+  "adp_ad_note": "Iklan itu berjalan seperti sedia ada. Tiada apa dibuat dua kali.",
+  "adp_le_email": "Melalui e-mel",
+  "adp_le_text": "SMS"
  }
 }

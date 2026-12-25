@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Au faʻasalalauga",
   "adp_new": "Faʻasalalauga fou",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Pe tusa ma le {n} fa'atauga mo {m} ta'itasi e fa'aalu, i le va o {a} ma {b}",
   "adp_mx_alike": "E suia pea fa'atasi ma se isi, o lea e leai se tasi e mafai ona iloa le eseesega.",
   "adp_kd_calls": "Vili",
-  "adp_fx_go": "Toe auina atu"
+  "adp_fx_go": "Toe auina atu",
+  "adp_le_note": "Na o tagata na ioe, e leai lava i le po, ma e le sili atu i le {n} taimi mo se ofo e tasi.",
+  "adp_le_none": "Na musu pe e le'i fesiligia",
+  "adp_le_ew": "Upu o le imeli",
+  "adp_le_tw": "Upu o le fe'au tusitusi",
+  "adp_le_most": "Tau maualuga o fe'au tusitusi",
+  "adp_le_cost": "O fe'au tusitusi uma fa'atasi e le sili atu i le {n}.",
+  "adp_le_night": "Ua po iina, latou te maua mulimuli ane",
+  "adp_le_often": "Ua lava le mea ua fa'alogo ai i le taimi nei",
+  "adp_le_money": "Ua leai se tupe mo fe'au tusitusi",
+  "adp_ad_found": "Fa'asalalauga ua uma ona fa'agasolo iina: {n}",
+  "adp_ad_take": "Ave i lau pulega",
+  "adp_ad_note": "E fa'aauau e pei ona i ai. E leai se mea e faia fa'alua.",
+  "adp_le_email": "I le imeli",
+  "adp_le_text": "Savali tusitusia"
  }
 }

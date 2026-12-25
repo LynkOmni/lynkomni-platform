@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Reklamlarınız",
   "adp_new": "Yeni reklam",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Harcanan her {m} için yaklaşık {n} satış, {a} ile {b} arasında",
   "adp_mx_alike": "Hep bir başkasıyla birlikte değişiyor, bu yüzden kimse ayırt edemez.",
   "adp_kd_calls": "Aramalar",
-  "adp_fx_go": "Yeniden gönder"
+  "adp_fx_go": "Yeniden gönder",
+  "adp_le_note": "Yalnızca evet diyenlere, asla gece değil ve bir teklif için en çok {n} kez.",
+  "adp_le_none": "Hayır diyenler veya hiç sorulmayanlar",
+  "adp_le_ew": "E-postanın sözleri",
+  "adp_le_tw": "Kısa mesajın sözleri",
+  "adp_le_most": "Kısa mesajların en yüksek maliyeti",
+  "adp_le_cost": "Tüm kısa mesajlar birlikte en çok {n} tutar.",
+  "adp_le_night": "Orada gece, sonra alacaklar",
+  "adp_le_often": "Şimdilik yeterince duydular",
+  "adp_le_money": "Kısa mesajlar için para kalmadı",
+  "adp_ad_found": "Orada zaten yayında olan reklamlar: {n}",
+  "adp_ad_take": "Devralın",
+  "adp_ad_note": "Oldukları gibi sürerler. Hiçbir şey iki kez yapılmaz.",
+  "adp_le_email": "E-postayla",
+  "adp_le_text": "SMS"
  }
 }

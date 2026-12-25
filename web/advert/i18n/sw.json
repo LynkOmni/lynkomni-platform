@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Matangazo yako",
   "adp_new": "Tangazo jipya",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Karibu {n} ya mauzo kwa kila {m} iliyotumika, kati ya {a} na {b}",
   "adp_mx_alike": "Hubadilika kila mara pamoja na nyingine, kwa hiyo hakuna anayeweza kuzitofautisha.",
   "adp_kd_calls": "Simu",
-  "adp_fx_go": "Tuma tena"
+  "adp_fx_go": "Tuma tena",
+  "adp_le_note": "Kwa waliokubali pekee, kamwe si usiku, na si zaidi ya mara {n} kwa ofa moja.",
+  "adp_le_none": "Walikataa au hawakuulizwa",
+  "adp_le_ew": "Maneno ya barua pepe",
+  "adp_le_tw": "Maneno ya ujumbe wa maandishi",
+  "adp_le_most": "Gharama ya juu ya ujumbe wa maandishi",
+  "adp_le_cost": "Ujumbe wote wa maandishi pamoja hauzidi {n}.",
+  "adp_le_night": "Huko ni usiku, wataupata baadaye",
+  "adp_le_often": "Wamesikia vya kutosha kwa sasa",
+  "adp_le_money": "Hakuna pesa iliyobaki ya ujumbe wa maandishi",
+  "adp_ad_found": "Matangazo yanayoendelea huko tayari: {n}",
+  "adp_ad_take": "Yachukue",
+  "adp_ad_note": "Yanaendelea kama yalivyo. Hakuna kinachofanywa mara mbili.",
+  "adp_le_email": "Kwa barua pepe",
+  "adp_le_text": "SMS"
  }
 }

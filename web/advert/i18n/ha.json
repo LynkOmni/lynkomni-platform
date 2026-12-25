@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Tallace-tallacenka",
   "adp_new": "Sabuwar talla",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Kusan {n} na ciniki ga kowane {m} da aka kashe, tsakanin {a} da {b}",
   "adp_mx_alike": "Kullum yana canzawa tare da wani, don haka babu wanda zai iya bambanta su.",
   "adp_kd_calls": "Kiran waya",
-  "adp_fx_go": "Sake aikawa"
+  "adp_fx_go": "Sake aikawa",
+  "adp_le_note": "Ga waɗanda suka yarda kaɗai, ba da dare ba, kuma bai wuce sau {n} ba ga tayi ɗaya.",
+  "adp_le_none": "Sun ƙi ko ba a tambaye su ba",
+  "adp_le_ew": "Kalmomin imel",
+  "adp_le_tw": "Kalmomin saƙon rubutu",
+  "adp_le_most": "Mafi yawan kuɗin saƙonnin rubutu",
+  "adp_le_cost": "Duk saƙonnin rubutu tare ba za su wuce {n} ba.",
+  "adp_le_night": "Dare ne a can, za su samu daga baya",
+  "adp_le_often": "Sun ji abin da ya isa a yanzu",
+  "adp_le_money": "Babu sauran kuɗin saƙonnin rubutu",
+  "adp_ad_found": "Tallan da ke gudana a can tuni: {n}",
+  "adp_ad_take": "Karɓe su",
+  "adp_ad_note": "Suna ci gaba yadda suke. Ba a yin komai sau biyu.",
+  "adp_le_email": "Ta imel",
+  "adp_le_text": "Saƙon tes"
  }
 }

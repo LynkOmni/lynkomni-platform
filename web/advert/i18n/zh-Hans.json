@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "你的广告",
   "adp_new": "新广告",
@@ -515,6 +515,20 @@
   "adp_mx_back": "每花费{m}约带来{n}销售额，介于{a}和{b}之间",
   "adp_mx_alike": "它总是和另一个一起变化，所以无人能区分。",
   "adp_kd_calls": "通话",
-  "adp_fx_go": "重新发送"
+  "adp_fx_go": "重新发送",
+  "adp_le_note": "只发给同意的人，夜间绝不发送，同一优惠最多{n}次。",
+  "adp_le_none": "已拒绝或未被询问",
+  "adp_le_ew": "邮件文字",
+  "adp_le_tw": "短信文字",
+  "adp_le_most": "短信费用上限",
+  "adp_le_cost": "所有短信合计最多{n}。",
+  "adp_le_night": "当地是夜间，稍后收到",
+  "adp_le_often": "目前已收到足够多",
+  "adp_le_money": "没有余额用于短信",
+  "adp_ad_found": "那里已在投放的广告：{n}",
+  "adp_ad_take": "接管",
+  "adp_ad_note": "它们照原样继续运行。不会重复创建任何内容。",
+  "adp_le_email": "通过电子邮件",
+  "adp_le_text": "短信"
  }
 }

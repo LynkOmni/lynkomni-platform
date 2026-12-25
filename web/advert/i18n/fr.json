@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Vos annonces",
   "adp_new": "Nouvelle annonce",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Environ {n} de ventes pour chaque {m} dépensés, entre {a} et {b}",
   "adp_mx_alike": "Il change toujours en même temps qu’un autre, donc personne ne peut les distinguer.",
   "adp_kd_calls": "Appels",
-  "adp_fx_go": "Renvoyer"
+  "adp_fx_go": "Renvoyer",
+  "adp_le_note": "Seulement aux personnes qui ont dit oui, jamais la nuit, et au plus {n} fois pour une offre.",
+  "adp_le_none": "Ont refusé ou n’ont pas été interrogées",
+  "adp_le_ew": "Mots de l’e-mail",
+  "adp_le_tw": "Mots du SMS",
+  "adp_le_most": "Coût maximal des SMS",
+  "adp_le_cost": "Tous les SMS ensemble coûtent au plus {n}.",
+  "adp_le_night": "C’est la nuit là-bas, elles le reçoivent plus tard",
+  "adp_le_often": "En ont assez entendu pour l’instant",
+  "adp_le_money": "Plus d’argent pour les SMS",
+  "adp_ad_found": "Publicités déjà en cours là-bas : {n}",
+  "adp_ad_take": "Reprenez-les",
+  "adp_ad_note": "Elles continuent telles quelles. Rien n’est créé deux fois.",
+  "adp_le_email": "Par e-mail",
+  "adp_le_text": "SMS"
  }
 }

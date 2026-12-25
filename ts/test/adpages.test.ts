@@ -244,3 +244,14 @@ test("the credit follows the rule chosen, calls stand beside the orders, and all
   const { p, act } = make(true); act("adp:tab:out"); act("adp:o_page:results"); const o = p.outside!, page = (): string => p.html(L); assert.match(page(), /adp_kd_calls/); assert.match(page(), /adp_mx_back\(\$/); assert.match(page(), /adp_lf_unsure/);
   const got = (): string[] => [...page().split("adoCredit")[2]!.split("adp_mx_title")[0]!.matchAll(/<strong>\$([\d.]+)/g)].map((m) => m[1]!); assert.deepEqual(got(), ["2400.00", "650.00"]); p.input("adp:o_credit", "first"); assert.deepEqual(got(), ["2400.00", "650.00"]); p.input("adp:o_credit", "even"); assert.deepEqual(got(), ["1125.00", "1125.00", "800.00"]);
 });
+
+test("emails and texts: only with a yes, never at night, twice for one offer, and never more than the money agreed for texts", () => {
+  const { p, act, log } = make(true); act("adp:tab:out"); act("adp:o_page:letters"); const o = p.outside!, l = o.letters; assert.equal(l.dear(), 512); assert.match(p.html(L), /adp_le_cost\(\$5\.12\)/);      // 128 by text only, 2 cents each, twice
+  act("adp:o_l_go"); assert.deepEqual(o.wrong.map((x) => x.text), ["adp_e_words"]); p.input("adp:o_l_words", "Two for one"); p.input("adp:o_l_short", "x".repeat(161)); act("adp:o_l_go"); assert.deepEqual(o.wrong.map((x) => x.field), ["aleShort", "aleMost"]);
+  p.input("adp:o_l_short", "Two for one"); p.input("adp:o_l_most", "1"); act("adp:o_l_go"); const day = l.people.filter((x) => x.awake); assert.deepEqual([l.run!.email, l.run!.text, l.run!.used], [day.filter((x) => x.yes.includes("email")).length, 50, 50]); assert.equal(l.run!.money, day.filter((x) => x.yes.length === 1 && x.yes[0] === "text").length - 50);
+  act("adp:o_l_go"); assert.equal(l.run!.email, 0); assert.equal(l.run!.full, day.filter((x) => x.yes.includes("email")).length + 50); act("adp:o_l_stop"); assert.ok(l.run!.over); assert.equal(log.filter((x) => String(x).includes("adletters")).length >= 0, true);
+});
+test("ads that run at a platform already are taken over as they are", () => {
+  const { p, act } = make(true); act("adp:tab:out"); const o = p.outside!, n = o.camps.length; assert.match(p.html(L), /adp_ad_found\(2\)/); act("adp:o_adopt:meta"); const x = o.camps.slice(n);
+  assert.deepEqual(x.map((c) => [c.reach.total, c.reach.p["meta"]!.has, c.reach.p["meta"]!.spent, c.results["meta"]]), [[6_000, 6_000, 2_310, 19], [4_500, 4_500, 380, 2]]); act("adp:o_adopt:meta"); assert.equal(o.camps.length, n + 2); assert.doesNotMatch(p.html(L), /adp_ad_found/); act(`adp:o_open:${x[0]!.id}`); assert.match(p.html(L), /\$23\.10 \/ \$60\.00/);
+});

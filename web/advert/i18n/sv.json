@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Dina annonser",
   "adp_new": "Ny annons",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Ungefär {n} i försäljning för varje {m} som lagts ut, mellan {a} och {b}",
   "adp_mx_alike": "Den ändras alltid tillsammans med en annan, så ingen kan skilja dem åt.",
   "adp_kd_calls": "Samtal",
-  "adp_fx_go": "Skicka igen"
+  "adp_fx_go": "Skicka igen",
+  "adp_le_note": "Bara till personer som sagt ja, aldrig på natten och högst {n} gånger för ett erbjudande.",
+  "adp_le_none": "Sa nej eller tillfrågades aldrig",
+  "adp_le_ew": "Orden i mejlet",
+  "adp_le_tw": "Orden i sms:et",
+  "adp_le_most": "Det mesta sms:en får kosta",
+  "adp_le_cost": "Alla sms tillsammans kostar högst {n}.",
+  "adp_le_night": "Där är det natt, de får det senare",
+  "adp_le_often": "Har hört nog för tillfället",
+  "adp_le_money": "Inga pengar kvar till sms",
+  "adp_ad_found": "Annonser som redan visas där: {n}",
+  "adp_ad_take": "Ta över dem",
+  "adp_ad_note": "De fortsätter som de är. Inget görs två gånger.",
+  "adp_le_email": "Via e-post",
+  "adp_le_text": "Sms"
  }
 }

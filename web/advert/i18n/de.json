@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Ihre Anzeigen",
   "adp_new": "Neue Anzeige",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Etwa {n} Umsatz für je {m} Ausgaben, zwischen {a} und {b}",
   "adp_mx_alike": "Er ändert sich immer zusammen mit einem anderen, daher kann sie niemand unterscheiden.",
   "adp_kd_calls": "Anrufe",
-  "adp_fx_go": "Erneut senden"
+  "adp_fx_go": "Erneut senden",
+  "adp_le_note": "Nur an Menschen, die zugestimmt haben, nie nachts und höchstens {n} Mal für ein Angebot.",
+  "adp_le_none": "Abgelehnt oder nie gefragt",
+  "adp_le_ew": "Worte der E-Mail",
+  "adp_le_tw": "Worte der Textnachricht",
+  "adp_le_most": "Höchstkosten für Textnachrichten",
+  "adp_le_cost": "Alle Textnachrichten zusammen kosten höchstens {n}.",
+  "adp_le_night": "Dort ist Nacht, sie bekommen es später",
+  "adp_le_often": "Haben vorerst genug gehört",
+  "adp_le_money": "Kein Geld mehr für Textnachrichten",
+  "adp_ad_found": "Anzeigen, die dort schon laufen: {n}",
+  "adp_ad_take": "Anzeigen übernehmen",
+  "adp_ad_note": "Sie laufen weiter, wie sie sind. Nichts wird doppelt angelegt.",
+  "adp_le_email": "Per E-Mail",
+  "adp_le_text": "SMS"
  }
 }

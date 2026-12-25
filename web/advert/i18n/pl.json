@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Twoje reklamy",
   "adp_new": "Nowa reklama",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Około {n} sprzedaży na każde wydane {m}, od {a} do {b}",
   "adp_mx_alike": "Zawsze zmienia się razem z innym, więc nikt nie potrafi ich odróżnić.",
   "adp_kd_calls": "Połączenia",
-  "adp_fx_go": "Wyślij ponownie"
+  "adp_fx_go": "Wyślij ponownie",
+  "adp_le_note": "Tylko do osób, które się zgodziły, nigdy w nocy i najwyżej {n} razy dla jednej oferty.",
+  "adp_le_none": "Odmówili lub nie byli pytani",
+  "adp_le_ew": "Słowa e-maila",
+  "adp_le_tw": "Słowa wiadomości tekstowej",
+  "adp_le_most": "Najwyższy koszt wiadomości tekstowych",
+  "adp_le_cost": "Wszystkie wiadomości tekstowe razem kosztują najwyżej {n}.",
+  "adp_le_night": "Tam jest noc, dostaną później",
+  "adp_le_often": "Na razie usłyszeli dość",
+  "adp_le_money": "Brak pieniędzy na wiadomości tekstowe",
+  "adp_ad_found": "Reklamy, które już tam działają: {n}",
+  "adp_ad_take": "Przejmij je",
+  "adp_ad_note": "Działają dalej tak, jak są. Nic nie powstaje dwa razy.",
+  "adp_le_email": "E-mailem",
+  "adp_le_text": "SMS"
  }
 }

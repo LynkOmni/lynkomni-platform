@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Uw advertenties",
   "adp_new": "Nieuwe advertentie",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Ongeveer {n} omzet voor elke {m} die is uitgegeven, tussen {a} en {b}",
   "adp_mx_alike": "Het verandert altijd samen met een ander, dus niemand kan ze uit elkaar houden.",
   "adp_kd_calls": "Gesprekken",
-  "adp_fx_go": "Opnieuw verzenden"
+  "adp_fx_go": "Opnieuw verzenden",
+  "adp_le_note": "Alleen aan mensen die ja zeiden, nooit ’s nachts en hoogstens {n} keer voor één aanbieding.",
+  "adp_le_none": "Weigerden of zijn niet gevraagd",
+  "adp_le_ew": "Woorden van de e-mail",
+  "adp_le_tw": "Woorden van het tekstbericht",
+  "adp_le_most": "Hoogste kosten voor de tekstberichten",
+  "adp_le_cost": "Alle tekstberichten samen kosten hoogstens {n}.",
+  "adp_le_night": "Daar is het nacht, ze krijgen het later",
+  "adp_le_often": "Hebben voorlopig genoeg gehoord",
+  "adp_le_money": "Geen geld meer voor tekstberichten",
+  "adp_ad_found": "Advertenties die daar al lopen: {n}",
+  "adp_ad_take": "Neem ze over",
+  "adp_ad_note": "Ze lopen door zoals ze zijn. Niets wordt dubbel gemaakt.",
+  "adp_le_email": "Per e-mail",
+  "adp_le_text": "Sms"
  }
 }

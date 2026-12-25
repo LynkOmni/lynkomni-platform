@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Izikhangiso zakho",
   "adp_new": "Isikhangiso esisha",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Cishe u-{n} wokuthengisa ngakho konke u-{m} osetshenzisiwe, phakathi kuka-{a} no-{b}",
   "adp_mx_alike": "Sihlale sishintsha kanye nesinye, ngakho akekho ongazihlukanisa.",
   "adp_kd_calls": "Amakholi",
-  "adp_fx_go": "Thumela futhi"
+  "adp_fx_go": "Thumela futhi",
+  "adp_le_note": "Kubantu abavumile kuphela, hhayi ebusuku nanini, futhi izikhathi ezingadluli ku-{n} ngesiphakamiso esisodwa.",
+  "adp_le_none": "Benqabile noma abazange babuzwe",
+  "adp_le_ew": "Amagama e-imeyili",
+  "adp_le_tw": "Amagama omyalezo wombhalo",
+  "adp_le_most": "Izindleko eziphezulu zemiyalezo yombhalo",
+  "adp_le_cost": "Yonke imiyalezo yombhalo ndawonye ayidluli ku-{n}.",
+  "adp_le_night": "Kusebusuku lapho, bazowuthola kamuva",
+  "adp_le_often": "Sebezwe okwanele okwamanje",
+  "adp_le_money": "Ayisekho imali yemiyalezo yombhalo",
+  "adp_ad_found": "Izikhangiso esezivele zisebenza lapho: {n}",
+  "adp_ad_take": "Zithathe uziphathe",
+  "adp_ad_note": "Ziyaqhubeka njengoba zinjalo. Akukho okwenziwa kabili.",
+  "adp_le_email": "Nge-imeyili",
+  "adp_le_text": "Umlayezo obhaliwe"
  }
 }

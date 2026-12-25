@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Khoảng {n} doanh số cho mỗi {m} đã chi, từ {a} đến {b}",
   "adp_mx_alike": "Nó luôn thay đổi cùng một kênh khác, nên không ai phân biệt được.",
   "adp_kd_calls": "Cuộc gọi",
-  "adp_fx_go": "Gửi lại"
+  "adp_fx_go": "Gửi lại",
+  "adp_le_note": "Chỉ gửi cho người đã đồng ý, không bao giờ vào ban đêm và nhiều nhất {n} lần cho một ưu đãi.",
+  "adp_le_none": "Đã từ chối hoặc chưa được hỏi",
+  "adp_le_ew": "Lời của email",
+  "adp_le_tw": "Lời của tin nhắn văn bản",
+  "adp_le_most": "Chi phí cao nhất cho tin nhắn văn bản",
+  "adp_le_cost": "Tất cả tin nhắn văn bản cộng lại nhiều nhất là {n}.",
+  "adp_le_night": "Ở đó đang là đêm, họ nhận sau",
+  "adp_le_often": "Hiện đã nghe đủ",
+  "adp_le_money": "Không còn tiền cho tin nhắn văn bản",
+  "adp_ad_found": "Quảng cáo đang chạy sẵn ở đó: {n}",
+  "adp_ad_take": "Tiếp quản",
+  "adp_ad_note": "Chúng tiếp tục chạy như cũ. Không có gì được tạo hai lần.",
+  "adp_le_email": "Qua email",
+  "adp_le_text": "Tin nhắn SMS"
  }
 }

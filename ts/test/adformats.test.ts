@@ -18,6 +18,7 @@ import { adResultTable, adResultTotal } from "../src/adresults.js";
 import { adCredit } from "../src/adcredit.js";
 import type { AdCredit } from "../src/adcredit.js";
 import { adMix } from "../src/admix.js";
+import { AdPost, adLetterWay } from "../src/adletters.js";
 import { AdReach, adAbroad, adSplit, adTruth } from "../src/adreach.js";
 const load = (n: string): any => JSON.parse(readFileSync(new URL(`../../../contract/vectors/${n}.v1.json`, import.meta.url), "utf8"));
 
@@ -124,4 +125,10 @@ test("a screen without internet holds only what is paid, as the Python reference
 test("the credit rule and all channels together are the same in both languages", () => {
   for (const [t, c, d, by] of load("ad-credit")) for (const [k, x] of Object.entries(by)) assert.deepEqual(adCredit(t, k as AdCredit, c, d), x);
   for (const [s, y, m] of load("ad-mix")) assert.deepEqual(adMix(s, y), m);
+});
+
+test("emails and texts: who may hear what is the same in both languages", () => {
+  const v = load("ad-letters"), p = new AdPost();
+  for (const [o, w, d, why, did] of v.steps) { assert.equal(p.why(o, w, d), why); if (did) { const was = p.got(o, w, d); if (did === "back") p.back(o, w, was); } }
+  for (const [y, m, x] of v.ways) assert.equal(adLetterWay(y, m), x);
 });

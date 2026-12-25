@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Àwọn ìpolówó yín",
   "adp_new": "Ìpolówó tuntun",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Nǹkan bíi {n} títà fún {m} kọ̀ọ̀kan tí a ná, láàárín {a} àti {b}",
   "adp_mx_alike": "Ó máa ń yí padà pẹ̀lú òmíràn nígbà gbogbo, nítorí náà kò sẹ́ni tó lè yà wọ́n sọ́tọ̀.",
   "adp_kd_calls": "Ìpè",
-  "adp_fx_go": "Tún fi ránṣẹ́"
+  "adp_fx_go": "Tún fi ránṣẹ́",
+  "adp_le_note": "Fún àwọn tó gbà nìkan, kì í ṣe ní alẹ́ láé, kò sì ju ìgbà {n} lọ fún ẹ̀bùn kan.",
+  "adp_le_none": "Wọ́n kọ̀ tàbí a kò bi wọ́n",
+  "adp_le_ew": "Ọ̀rọ̀ ímeèlì náà",
+  "adp_le_tw": "Ọ̀rọ̀ àtẹ̀jíṣẹ́ náà",
+  "adp_le_most": "Iye tó pọ̀ jù lọ fún àtẹ̀jíṣẹ́",
+  "adp_le_cost": "Gbogbo àtẹ̀jíṣẹ́ lápapọ̀ kò ju {n} lọ.",
+  "adp_le_night": "Alẹ́ ni níbẹ̀, wọn yóò rí i gbà nígbà tó bá yá",
+  "adp_le_often": "Wọ́n ti gbọ́ tó fún báyìí",
+  "adp_le_money": "Kò sí owó mọ́ fún àtẹ̀jíṣẹ́",
+  "adp_ad_found": "Ìpolówó tó ti ń ṣiṣẹ́ níbẹ̀: {n}",
+  "adp_ad_take": "Ẹ gbà wọ́n",
+  "adp_ad_note": "Wọ́n ń bá a lọ bí wọ́n ṣe wà. A kì í ṣe ohunkóhun lẹ́ẹ̀mejì.",
+  "adp_le_email": "Nípasẹ̀ ímeèlì",
+  "adp_le_text": "Ìfiránṣẹ́ kúkúrú"
  }
 }

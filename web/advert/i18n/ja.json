@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "あなたの広告",
   "adp_new": "新しい広告",
@@ -515,6 +515,20 @@
   "adp_mx_back": "{m}使うごとに約{n}の売上、{a}から{b}の間",
   "adp_mx_alike": "いつも別の経路と一緒に変わるため、誰にも区別できません。",
   "adp_kd_calls": "通話",
-  "adp_fx_go": "再送信"
+  "adp_fx_go": "再送信",
+  "adp_le_note": "同意した人だけに、夜は決して送らず、一つの特典につき最大{n}回まで。",
+  "adp_le_none": "断った、または未確認の人",
+  "adp_le_ew": "メールの文面",
+  "adp_le_tw": "テキストメッセージの文面",
+  "adp_le_most": "テキストメッセージの費用の上限",
+  "adp_le_cost": "テキストメッセージは合計で最大{n}です。",
+  "adp_le_night": "現地は夜、あとで届きます",
+  "adp_le_often": "今は十分に受け取っています",
+  "adp_le_money": "テキストメッセージの予算が残っていません",
+  "adp_ad_found": "そこですでに掲載中の広告：{n}",
+  "adp_ad_take": "引き継ぐ",
+  "adp_ad_note": "今のまま続きます。二重に作られるものはありません。",
+  "adp_le_email": "メールで",
+  "adp_le_text": "ショートメッセージ"
  }
 }

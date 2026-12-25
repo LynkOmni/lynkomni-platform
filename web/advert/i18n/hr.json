@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "Vaši oglasi",
   "adp_new": "Novi oglas",
@@ -515,6 +515,20 @@
   "adp_mx_back": "Oko {n} prodaje na svakih {m} potrošenih, između {a} i {b}",
   "adp_mx_alike": "Uvijek se mijenja zajedno s drugim, pa ih nitko ne može razlikovati.",
   "adp_kd_calls": "Pozivi",
-  "adp_fx_go": "Pošalji ponovno"
+  "adp_fx_go": "Pošalji ponovno",
+  "adp_le_note": "Samo ljudima koji su pristali, nikad noću i najviše {n} puta za jednu ponudu.",
+  "adp_le_none": "Odbili ili nisu upitani",
+  "adp_le_ew": "Riječi e-pošte",
+  "adp_le_tw": "Riječi tekstualne poruke",
+  "adp_le_most": "Najviše što tekstualne poruke smiju stajati",
+  "adp_le_cost": "Sve tekstualne poruke zajedno stoje najviše {n}.",
+  "adp_le_night": "Ondje je noć, dobit će kasnije",
+  "adp_le_often": "Zasad su čuli dovoljno",
+  "adp_le_money": "Nema više novca za tekstualne poruke",
+  "adp_ad_found": "Oglasi koji ondje već idu: {n}",
+  "adp_ad_take": "Preuzmite ih",
+  "adp_ad_note": "Nastavljaju kakvi jesu. Ništa se ne radi dvaput.",
+  "adp_le_email": "E-poštom",
+  "adp_le_text": "SMS poruka"
  }
 }

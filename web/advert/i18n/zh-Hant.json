@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "67b7079c3c556e35610d525d6cfd2876b0db7c977c03f7858415abef06b0c3e4",
+ "source_sha256": "477a18612223a4787b720f14867f437a49039ebba5ed9e6a1c22eff9a189078b",
  "texts": {
   "adp_title": "你的廣告",
   "adp_new": "新廣告",
@@ -515,6 +515,20 @@
   "adp_mx_back": "每花費{m}約帶來{n}銷售額，介於{a}和{b}之間",
   "adp_mx_alike": "它總是和另一個一起變化，所以無人能區分。",
   "adp_kd_calls": "通話",
-  "adp_fx_go": "重新傳送"
+  "adp_fx_go": "重新傳送",
+  "adp_le_note": "只傳給同意的人，夜間絕不傳送，同一優惠最多{n}次。",
+  "adp_le_none": "已拒絕或未被詢問",
+  "adp_le_ew": "郵件文字",
+  "adp_le_tw": "簡訊文字",
+  "adp_le_most": "簡訊費用上限",
+  "adp_le_cost": "所有簡訊合計最多{n}。",
+  "adp_le_night": "當地是夜間，稍後收到",
+  "adp_le_often": "目前已收到足夠多",
+  "adp_le_money": "沒有餘額用於簡訊",
+  "adp_ad_found": "那裡已在投放的廣告：{n}",
+  "adp_ad_take": "接管",
+  "adp_ad_note": "它們照原樣繼續執行。不會重複建立任何內容。",
+  "adp_le_email": "透過電子郵件",
+  "adp_le_text": "簡訊"
  }
 }
