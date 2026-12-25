@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
+ "source_sha256": "7fe3518ebcc36f1650ad54f05e4d91ec78442c5a1025d7f6239446225b62efa8",
  "texts": {
   "bc_about": "Körülbelül {min} perc, {far}",
   "bc_advert": "Hirdetés",
@@ -252,8 +252,6 @@
   "bc_m_phone": "Ez az üzenet azt akarja, hogy máshol folytassa.",
   "bc_map": "Térkép",
   "bc_map_all": "Összes megjelenítése",
-  "bc_map_in": "Nagyítás",
-  "bc_map_out": "Kicsinyítés",
   "bc_mine": "Foglalásaim",
   "bc_mine_none": "Még nincs foglalása",
   "bc_more": "További választás",

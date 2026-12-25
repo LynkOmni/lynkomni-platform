@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
+ "source_sha256": "7fe3518ebcc36f1650ad54f05e4d91ec78442c5a1025d7f6239446225b62efa8",
  "texts": {
   "bc_about": "Около {min} мин, {far}",
   "bc_advert": "Реклама",
@@ -252,8 +252,6 @@
   "bc_m_phone": "Това съобщение иска да продължите другаде.",
   "bc_map": "Карта",
   "bc_map_all": "Показване на всичко",
-  "bc_map_in": "Увеличи",
-  "bc_map_out": "Намали",
   "bc_mine": "Моите резервации",
   "bc_mine_none": "Още нямате резервации",
   "bc_more": "Още условия",

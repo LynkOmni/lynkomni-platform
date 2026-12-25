@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
+ "source_sha256": "7fe3518ebcc36f1650ad54f05e4d91ec78442c5a1025d7f6239446225b62efa8",
  "texts": {
   "bc_about": "ወደ {min} ደቂቃ፣ {far}",
   "bc_advert": "ማስታወቂያ",
@@ -252,8 +252,6 @@
   "bc_m_phone": "ይህ መልእክት ሌላ ቦታ እንዲቀጥሉ ይፈልጋል።",
   "bc_map": "ካርታ",
   "bc_map_all": "ሁሉንም አሳይ",
-  "bc_map_in": "አጉላ",
-  "bc_map_out": "አሳንስ",
   "bc_mine": "የያዝኳቸው",
   "bc_mine_none": "እስካሁን የያዙት የለም",
   "bc_more": "ተጨማሪ ምርጫዎች",

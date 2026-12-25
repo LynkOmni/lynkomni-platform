@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
+ "source_sha256": "7fe3518ebcc36f1650ad54f05e4d91ec78442c5a1025d7f6239446225b62efa8",
  "texts": {
   "bc_about": "About {min} min, {far}",
   "bc_advert": "Ad",
@@ -252,8 +252,6 @@
   "bc_m_phone": "This message wants you to go on somewhere else.",
   "bc_map": "Map",
   "bc_map_all": "Show all",
-  "bc_map_in": "Zoom in",
-  "bc_map_out": "Zoom out",
   "bc_mine": "My bookings",
   "bc_mine_none": "You have no bookings yet",
   "bc_more": "More choices",

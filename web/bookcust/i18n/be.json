@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
+ "source_sha256": "7fe3518ebcc36f1650ad54f05e4d91ec78442c5a1025d7f6239446225b62efa8",
  "texts": {
   "bc_about": "Каля {min} хв, {far}",
   "bc_advert": "Рэклама",
@@ -252,8 +252,6 @@
   "bc_m_phone": "У гэтым паведамленні вас просяць працягнуць у іншым месцы.",
   "bc_map": "Карта",
   "bc_map_all": "Паказаць усё",
-  "bc_map_in": "Наблізіць",
-  "bc_map_out": "Аддаліць",
   "bc_mine": "Мае браніраванні",
   "bc_mine_none": "У вас пакуль няма браніраванняў",
   "bc_more": "Больш умоў",

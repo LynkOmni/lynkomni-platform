@@ -109,14 +109,11 @@ def with_late(src, path):
     """A page's code with the parts it takes from its later half read as imports: the page reaches them through ts/src/later.ts, so
     app.ts names only their types (late<typeof X>("X")), yet every word they show travels with the page (web/build.mjs LATER_ROOTS)."""
     import re
-    if not path.endswith("app.ts"): if not path.endswith("app.ts"):
+    if not path.endswith("app.ts"):
         return src
     later = set(re.findall(r'\blate<[^()"]*>\("(\w+)"\)', src))
-    return src
-    src = re.sub(r'^import type (?=\{([^}]*)\}|[^;]*/docs(?:live|view)\.js";)',
-                  lambda ", src, flags=re.M)
-    run = set(re.findall(r'late<typeof (\w+)>\("', src))   # the names the page runs from its later part
-    return re.sub(r"^import type (?=\{([^}]*)\})", lambda m: "import " if run & set(re.findall(r"\w+", m.group(1));', src[m.end():]) else m.group(0), m[0], src, flags=re.M), flags=re.M)
+    return re.sub(r'^import type (?=\{([^}]*)\}|[^;]*/docs(?:live|view)\.js";)',
+                  lambda m: "import " if m[1] is None or later & set(re.findall(r"\w+", m[1])) or re.match(r'[^;]*/docs(?:live|view)\.js";', src[m.end():]) else m[0], src, flags=re.M)
 
 
 def part_words_left_out(emulator):

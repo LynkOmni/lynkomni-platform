@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "41c5385334bbeb971d39e962b581704d3bd6befa0d1468a1f2b597aa0c1461dc",
+ "source_sha256": "7fe3518ebcc36f1650ad54f05e4d91ec78442c5a1025d7f6239446225b62efa8",
  "texts": {
   "bc_about": "約{min}分、{far}",
   "bc_advert": "広告",
@@ -252,8 +252,6 @@
   "bc_m_phone": "このメッセージは別の場所で続けるよう求めています。",
   "bc_map": "地図",
   "bc_map_all": "すべて表示",
-  "bc_map_in": "拡大",
-  "bc_map_out": "縮小",
   "bc_mine": "自分の予約",
   "bc_mine_none": "まだ予約がありません",
   "bc_more": "その他の条件",
