@@ -11,9 +11,8 @@
 .cv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 10px; }
 .cv-tile { display: block; inline-size: 100%; padding: 0; border: 0; background: none; border-radius: var(--radius-small); cursor: pointer; color: inherit; font: inherit; text-align: start; min-inline-size: 0; }
 .cv-big, .cv-mid { margin: 0; } .cv-big .cv-pic { font-size: 16px; } .cv-mid { max-inline-size: 320px; }
-.cv-hit { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 12px; align-items: start; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); } .cv-hit:last-child { border-block-end: 0; } .cv-hit > div { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-inline-size: 0; overflow-wrap: anywhere; }
+.cv-hit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; align-items: start; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); } .cv-hit:last-child { border-block-end: 0; } .cv-hit > div { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-inline-size: 0; overflow-wrap: anywhere; }
 .cv-day { display: grid; gap: 8px; } .cv-bar { position: relative; block-size: 14px; border-radius: var(--radius-small); background: var(--bg-subtle); border: 1px solid var(--border-subtle); overflow: hidden; }
 .cv-bar span { position: absolute; inset-block: 0; } .cv-rec { background: var(--brand-primary); } .cv-gap { background: repeating-linear-gradient(45deg, var(--bg-surface), var(--bg-surface) 4px, var(--border-strong) 4px, var(--border-strong) 6px); } .cv-tick { inline-size: 4px; margin-inline-start: -2px; background: var(--status-danger-text); }
 .cv-day input[type="range"] { inline-size: 100%; min-block-size: var(--touch-target); accent-color: var(--brand-primary); margin: 0; padding: 0; border: 0; }
-@media (max-width: 480px) { .cv-hit { grid-template-columns: minmax(0, 1fr); } }
 .cv-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; align-items: start; } .cv-tools p { grid-column: 1 / -1; }
