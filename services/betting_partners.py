@@ -21,6 +21,10 @@ class BettingOperator:
     def lock_payout(self, ticket_code, shop_ref): raise NotImplementedError
     def refer(self, ticket_code, shop_ref, evidence_ref): raise NotImplementedError
     def cancel(self, ticket_code, shop_ref): raise NotImplementedError
+    def early(self, ticket_code):
+        """What the operator pays now for a ticket still in play, or None when it offers nothing. Only its own figure, for this moment."""
+        raise NotImplementedError
+    def take_early(self, ticket_code, shop_ref, amount): raise NotImplementedError
     def safer(self, customer, what, value=None):
         """The customer's own limit, break or self-exclusion, kept by the operator; None for `value` reads it."""
         raise NotImplementedError
@@ -93,6 +97,19 @@ class SandboxBettingOperator(BettingOperator):
         t = self.tickets.get(ticket_code)
         if not t or t["paid"] or t["result"] != "pending": return {"state": "failed", "reason": "not_open"}
         t.update(paid=True, result="cancelled"); return {"state": "confirmed", "refund": t["stake"]}
+
+    def offer_early(self, ticket_code, amount):
+        """Sandbox only: the operator's offer of the moment (None ends it)."""
+        self.tickets[ticket_code]["early"] = amount
+
+    def early(self, ticket_code):
+        t = self.tickets.get(ticket_code); return t.get("early") if t and not t["paid"] and t["result"] == "pending" else None
+
+    def take_early(self, ticket_code, shop_ref, amount):
+        now = self.early(ticket_code)
+        if now is None: return {"state": "failed", "reason": "not_payable"}
+        if now != amount: return {"state": "failed", "reason": "changed", "amount": now}
+        t = self.tickets[ticket_code]; t.update(paid=True, payable=amount); return {"state": "confirmed", "payable": amount}
 
     def safer(self, customer, what, value=None):
         p = self.people.setdefault(customer, {})

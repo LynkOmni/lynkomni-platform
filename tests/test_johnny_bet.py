@@ -36,10 +36,12 @@ class Bet(unittest.TestCase):
         self.assertEqual(self.cash(), 430_000); r = self.k.report(self.m, T0, T0 + D, T0 + D); self.assertEqual((r["bets"], r["stakes"], r["payouts"], r["kept_for_operators"]), (600, 600_000, 270_000, 330_000)); self.assertEqual(self.k.close_till(self.m, "c1", 429_500, "bob")["difference"], -500)
 
     def test_bet_02_one_ticket_shown_at_three_counters(self):
-        """The winner and two copies arrive together: the first is paid, the others hear already paid."""
+        """The winner and two copies arrive together: the first is paid, the others hear already paid. A ticket still in play is paid early only at the operator's offer of that moment, once."""
         c = self.won(3000); self.k.open_till(self.m, "c2", "ben", 100_000, T0); self.k.open_till(self.m, "c3", "cy", 100_000, T0)
         self.assertEqual([self.k.pay(self.m, x, s, c, now=T0 + n).get("paid", "no") for n, (x, s) in enumerate((("c1", "ann"), ("c2", "ben"), ("c3", "cy")))], [3000, "no", "no"])
-        self.assertEqual(self.k.check(self.m, "c2", c, T0 + 9)["answer"], "already_paid"); d = self.won(3000); self.assertEqual(self.k.check(self.m, "c1", d, T0, copy=True)["answer"], "not_valid"); self.assertEqual(len(self.of("BetPaidOut")), 1)
+        e = self.bet()["ticket"]; self.assertEqual(self.k.pay_early(self.m, "c1", "ann", e, 1500, now=T0)["refused"], "not_payable"); self.op.offer_early(e, 1500); self.assertEqual(self.k.early(self.m, e)["amount"], 1500); self.op.offer_early(e, 1400)      # the match turned before the yes
+        self.assertEqual(self.k.pay_early(self.m, "c1", "ann", e, 1500, now=T0), {"refused": "changed", "amount": 1400}); self.assertEqual((self.k.pay_early(self.m, "c1", "ann", e, 1400, now=T0)["paid"], self.k.pay_early(self.m, "c1", "ann", e, 1400, now=T0)["refused"]), (1400, "not_payable"))
+        self.assertEqual(self.k.check(self.m, "c2", c, T0 + 9)["answer"], "already_paid"); d = self.won(3000); self.assertEqual(self.k.check(self.m, "c1", d, T0, copy=True)["answer"], "not_valid"); self.assertEqual(len(self.of("BetPaidOut")), 2)
 
     def test_bet_03_the_link_drops_with_the_money_on_the_counter(self):
         """The operator does not answer. The same bet sent four times is one bet; it is asked about, and the late yes prints one ticket."""

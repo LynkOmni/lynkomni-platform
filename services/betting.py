@@ -177,14 +177,34 @@ class Betting:
         t = _now(now); c = s.check(m, counter, code, t)
         if c["answer"] != "pay": return {"refused": c["answer"]}
         if B.two_person_needed(c["payable"], s.shops[m]["owner_amount"]) and (not second or second[0] == staff or second[1] not in MANAGERS): return {"refused": "second_person"}
-        s.p.cloud.fact(m, "BetPayoutLockAsked", {"ticket_ref": code, "operator_id": c["operator"]}, now=t); a = s.operators[c["operator"]]["adapter"].lock_payout(code, m); cur = s.p.c.profile(m)["currency"]
+        return s._pay_locked(m, counter, staff, code, c["operator"], lambda op: op.lock_payout(code, m), second, t)
+
+    def _pay_locked(s, m, counter, staff, code, oid, lock, second, t):
+        s.p.cloud.fact(m, "BetPayoutLockAsked", {"ticket_ref": code, "operator_id": oid}, now=t); a = lock(s.operators[oid]["adapter"]); cur = s.p.c.profile(m)["currency"]
         if not B.may_hand_over_cash(a["state"]):
-            why = a.get("reason") if a.get("reason") in ("already_paid", "not_payable", "timeout") else "other"; s.p.cloud.event(m, "BetPayoutLockFailed", {"ticket_ref": code, "reason": why}, now=t); return {"refused": why}
+            why = a.get("reason") if a.get("reason") in ("already_paid", "not_payable", "timeout") else "other"; s.p.cloud.event(m, "BetPayoutLockFailed", {"ticket_ref": code, "reason": why}, now=t)
+            return {"refused": a.get("reason", why), **({"amount": a["amount"]} if "amount" in a else {})}
         s.p.cloud.event(m, "BetPayoutLocked", {"ticket_ref": code, "payable": a["payable"], "currency": cur}, now=t)
         s._cash(m, counter, -a["payable"], "payout", code, t, staff); s.p.cloud.fact(m, "BetPaidOut", {"ticket_ref": code, "paid": a["payable"], "currency": cur, "from": "shop_cash"}, now=t)
-        s.moves[m][-1]["operator"] = c["operator"]; s._till(m, counter)["paid"].append(a["payable"]); s._watch(m, counter, c["operator"], t); b = s.bets.get(s.tickets.get(code))
+        s.moves[m][-1]["operator"] = oid; s._till(m, counter)["paid"].append(a["payable"]); s._watch(m, counter, oid, t); b = s.bets.get(s.tickets.get(code))
         if b: b["paid"] = a["payable"]
         return {"paid": a["payable"], "second": second[0] if second else None}
+
+    def early(s, m, code):
+        """The operator's offer to pay a ticket still in play, shown only when the customer asks; never suggested, never on a screen by itself."""
+        for oid, have in s.shops[m]["operators"].items():
+            n = None if have["status"] == "ended" else s.operators[oid]["adapter"].early(code)
+            if n is not None: return {"operator": oid, "amount": n}
+        return None
+
+    def pay_early(s, m, counter, staff, code, amount, second=None, now=None):
+        """The customer said yes to exactly this amount. If the operator's offer moved meanwhile, the new one is shown and nothing is paid."""
+        t = _now(now); o = s.early(m, code); till = s._till(m, counter)
+        if not o: return {"refused": "not_payable"}
+        if amount > s.shops[m]["operators"][o["operator"]]["shop_max"]: return {"refused": "refer"}
+        if amount > till["cash"]: return {"refused": "short_of_cash"}
+        if B.two_person_needed(amount, s.shops[m]["owner_amount"]) and (not second or second[0] == staff or second[1] not in MANAGERS): return {"refused": "second_person"}
+        return s._pay_locked(m, counter, staff, code, o["operator"], lambda op: op.take_early(code, m, amount), second, t)
 
     def refer(s, m, counter, staff, code, way, evidence_ref, now=None):
         """A win above the shop's limit, or above its cash: the operator's head office checks and pays. The photos went to the operator alone."""

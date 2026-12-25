@@ -4022,12 +4022,166 @@
    "name": "LynkBet",
    "kind": "product",
    "home_section": "9",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Playtech BGT Sports (over 26,000 self-service betting terminals supplied to betting shops, by its own figure)",
+   "sources": [
+    "https://www.gamblinginsider.com/press/4257/downloads-double-for-playtech-bgt-sports-bettracker",
+    "https://igamingbusiness.com/tech-innovation/playtech-bgt-sports-extends-with-betfred/",
+    "https://europeangaming.eu/portal/latest-news/2018/03/21/17471/playtech-bgt-sports-unveils-retail-cash-out-improvements/",
+    "https://altenar.com/blog/from-ssbt-terminals-to-agent-networks-how-altenar-adapts-retail-betting-to-regional-markets/"
+   ],
+   "gaps": [
+    {
+     "id": "several_operators",
+     "leader": "One supplier's own betting system in a shop",
+     "lynkomni": "Several licensed operators on one counter, each with its own limits, tickets and statement",
+     "built": true,
+     "where": "services/betting.py shop_status, check"
+    },
+    {
+     "id": "paid_once",
+     "leader": "Tickets paid at the till or the terminal",
+     "lynkomni": "The operator locks a ticket before any cash moves, so copies and three counters at once still pay it one time",
+     "built": true,
+     "where": "services/betting.py pay"
+    },
+    {
+     "id": "early_payout",
+     "leader": "Cash out on terminals and in its phone app",
+     "lynkomni": "The operator's own early offer, shown only when the customer asks, paid only at exactly the amount they said yes to",
+     "built": true,
+     "where": "services/betting.py early, pay_early"
+    },
+    {
+     "id": "own_tickets",
+     "leader": "A phone app that follows a shop ticket",
+     "lynkomni": "The ticket in the customer's own account, its result told once when they asked, never an offer",
+     "built": true,
+     "where": "services/betting.py keep_ticket, results"
+    },
+    {
+     "id": "booking_codes",
+     "leader": "Bets prepared before the counter",
+     "lynkomni": "Picks prepared at home as a code, with no account, stake or odds in it",
+     "built": true,
+     "where": "services/betting.py booking_code"
+    },
+    {
+     "id": "bet_types",
+     "leader": "Accumulators, builders and pools",
+     "lynkomni": "Singles, multiples, systems, each way, builders and pools, with the number of lines and the full stake before the yes",
+     "built": true,
+     "where": "core/betting.py lines, system_win"
+    },
+    {
+     "id": "no_internet",
+     "leader": "None found on its public pages",
+     "lynkomni": "Queued slips where the operator allows them, inside its limits, never called a ticket and refunded in full when refused",
+     "built": true,
+     "where": "services/betting.py slip"
+    },
+    {
+     "id": "unclear_answers",
+     "leader": "None found on its public pages",
+     "lynkomni": "A bet with no clear answer is asked about again with its own number and never sent twice",
+     "built": true,
+     "where": "services/betting.py tick"
+    },
+    {
+     "id": "second_person",
+     "leader": "None found on its public pages",
+     "lynkomni": "Large payouts, cancelling and cash taken out need a manager who is not serving",
+     "built": true,
+     "where": "services/betting.py pay, cancel, bring_cash"
+    },
+    {
+     "id": "safer_betting",
+     "leader": "Tools of each operator",
+     "lynkomni": "Limits, breaks and self-exclusion passed to the operator at once and followed in every shop before any cash moves",
+     "built": true,
+     "where": "services/betting.py safer, bet"
+    },
+    {
+     "id": "please_check",
+     "leader": "None found on its public pages",
+     "lynkomni": "Split stakes, repeated scans and many large payouts are pointed out to the owner; never an accusation, never a block",
+     "built": true,
+     "where": "services/betting.py _watch"
+    },
+    {
+     "id": "statement_checked",
+     "leader": "None found on its public pages",
+     "lynkomni": "The operator's statement compared with the shop's own records, every difference said, and posted to the books once",
+     "built": true,
+     "where": "services/betting.py statement, to_books"
+    },
+    {
+     "id": "head_office",
+     "leader": "Tools for a whole estate",
+     "lynkomni": "Every shop of a network side by side, figures only",
+     "built": true,
+     "where": "services/betting.py head_office"
+    },
+    {
+     "id": "inspector",
+     "leader": "None found on its public pages",
+     "lynkomni": "A read-only look for an inspector that ends by itself, and the regulator's list without names",
+     "built": true,
+     "where": "services/betting.py let_inspector_in, export"
+    },
+    {
+     "id": "counter",
+     "leader": "Counter and terminal",
+     "lynkomni": "The betting counter with staff PINs, odds in four formats and every language",
+     "built": true,
+     "where": "web/emulators/bet-counter"
+    },
+    {
+     "id": "self_service",
+     "leader": "Self-service terminals",
+     "lynkomni": "Not yet: the same flow on LynkKiosk with an age check by staff and a reminder every 30 minutes",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "boards",
+     "leader": "Screens with odds and results",
+     "lynkomni": "Not yet: the operator's odds and results on LynkDScreen, inside the shop only",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "operator_network",
+     "leader": "Contracts with large operators",
+     "lynkomni": "Not yet: waits for signed licensed operators and each country's law check; never claimed before",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "BET-01",
+    "BET-02",
+    "BET-03",
+    "BET-04",
+    "BET-05",
+    "BET-06",
+    "BET-07",
+    "BET-08",
+    "BET-09",
+    "BET-10",
+    "BET-11",
+    "BET-12",
+    "BET-13",
+    "BET-14",
+    "BET-15",
+    "BET-16",
+    "BET-17",
+    "BET-18",
+    "BET-19",
+    "BET-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-25"
   },
   {
    "id": "lynkops",

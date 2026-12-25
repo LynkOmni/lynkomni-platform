@@ -14506,6 +14506,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "BET-01",
+   "title": "A derby Saturday",
+   "does": "600 bets of 10.00 at odds of 2.00 × 1.50; 90 win 30.00 and are paid. The drawer: 1,000.00 + 6,000.00 − 2,700.00 = 4,300.00.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-02",
+   "title": "One ticket shown at three counters",
+   "does": "The winner and two copies arrive together: the first is paid, the others hear already paid. A ticket still in play is paid early only at the operator's offer of that moment, once.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-03",
+   "title": "The link drops with the money on the counter",
+   "does": "The operator does not answer. The same bet sent four times is one bet; it is asked about, and the late yes prints one ticket.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-04",
+   "title": "An evening without internet",
+   "does": "Slips of 50.00 (the operator's cap) for games in two hours: four fit the shop's 200.00, a live one never. When the link is back two are taken, two refused: 100.00 back.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-05",
+   "title": "A win larger than the drawer",
+   "does": "12,000.00 won, the shop may pay 2,000.00: referred with photos only the operator sees, moved step by step, never skipped, paid by the operator.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-06",
+   "title": "The cashier and a friend",
+   "does": "From 500.00 a second person is needed: never the cashier, never another cashier. Below it the cashier pays alone.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-07",
+   "title": "A system on a long slip",
+   "does": "Six picks at 2.00 in doubles and trebles: 15 + 20 = 35 lines of 1.00. Doubles pay 4.00 and trebles 8.00: 60.00 + 160.00 = 220.00. Each way doubles the lines.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-08",
+   "title": "Somebody who asked not to bet",
+   "does": "Self-excluded with the operator: refused at the counter before any cash moves, in every shop. A daily limit of 25.00 lets two bets of 10.00 through, not three.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-09",
+   "title": "A boy with his father's money",
+   "does": "No proof of age, no bet; credit is never a way to pay; a country without a signed operator is closed.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-10",
+   "title": "The odds move while the customer counts coins",
+   "does": "2.00 became 1.80: nothing is taken, the cash goes back, and the new odds need a new yes.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-11",
+   "title": "A bet on the wrong team",
+   "does": "Within 10 minutes, before the game, with a manager who is not serving: 10.00 back. The 11th minute, a started game, the cashier alone or a second time: no.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-12",
+   "title": "A man with bags of cash",
+   "does": "The law's reporting amount is 1,000.00. Three stakes of 950.00 on one day are 90 to 100% of it: the owner is told to check, and nothing is blocked.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-13",
+   "title": "The same ticket scanned all day",
+   "does": "A pending ticket scanned three times is one Please check, not three; many payouts at 80% of the shop's limit are another.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-14",
+   "title": "The operator's statement does not match",
+   "does": "The shop took 100 × 10.00 and paid 300.00. The operator says 990.00, 300.00 and 5% commission (49.50): net 640.50 owed. The 10.00 missing is said, and the books are posted once.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-15",
+   "title": "Forty shops and one head office",
+   "does": "Forty shops take 5 bets of 10.00 each: 2,000.00 in all. The head sees figures only; a Pro shop has no head office.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-16",
+   "title": "The regulator at the door",
+   "does": "An inspector gets a read-only look for two hours: licence, age and figures. The regulator's list has every bet and nobody's name.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-17",
+   "title": "A ticket kept on the phone",
+   "does": "Grace keeps her ticket in her account and asks for the result: told once, only won or lost. Ben did not ask and is not told.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-18",
+   "title": "Picks prepared at home",
+   "does": "A booking code holds picks for seven days: no stake, no odds, no name, and it opens in small letters with spaces too.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-19",
+   "title": "The operator closes the shop",
+   "does": "Paused on Friday evening: no new bets, but Thursday's winners are still paid. On Free one operator and one counter, not two.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-20",
+   "title": "Nothing private in a month of events",
+   "does": "Bets, refusals, payouts, cancellations, a referral and a dispute: no customer reference, no staff name and no booking code in any event.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
   }
  ]
 }
