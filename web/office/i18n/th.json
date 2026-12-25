@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "มีวันหมดอายุ",
   "wh_write_off_rule": "การตัดจำหน่ายรอผู้จัดการหรือเจ้าของ ไม่ใช่ผู้ขอเลย",
   "wh_write_offs": "การตัดจำหน่าย",
-  "wh_yes": "ใช่"
+  "wh_yes": "ใช่",
+  "of_page_rw_members": "สมาชิก",
+  "of_page_rw_programme": "สะสมแต้ม",
+  "of_page_rw_till": "สะสมแต้มที่จุดชำระเงิน"
  }
 }

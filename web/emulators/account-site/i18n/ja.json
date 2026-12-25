@@ -369,7 +369,6 @@
   "plan_pro": "プロ",
   "plan_set": "移動プランを作る",
   "plan_title": "移動プラン",
-  "points_at": "{shop} の {n} ポイント",
   "profile_email": "メール",
   "profile_language": "言語",
   "profile_name": "名前",
@@ -513,10 +512,7 @@
   "username_change_note": "以前のユーザー名はそのままあなたを指し、他の人に渡ることはありません。",
   "username_or_lynkid": "ユーザー名または LynkID",
   "verified": "確認済み",
-  "voucher_at": "{shop} の {amount} クーポン",
-  "wallet_empty": "ウォレットは空です。各店舗のチケット、クーポン、eSIM コード、ポイントがここに表示されます。",
   "wallet_points": "ポイント",
-  "wallet_tickets": "チケット",
   "wallet_vouchers": "クーポン",
   "way_phone": "電話番号",
   "ws_company": "会社",
@@ -533,6 +529,10 @@
   "ws_title": "暮らしと仕事を管理",
   "yes": "はい",
   "your_businesses": "あなたのビジネス",
-  "your_lynkid": "あなたの LynkID"
+  "your_lynkid": "あなたの LynkID",
+  "page_cards": "カード",
+  "page_ideas": "アイデアと評価",
+  "page_names": "あなたの名前",
+  "page_shopping": "スキャンして支払う"
  }
 }

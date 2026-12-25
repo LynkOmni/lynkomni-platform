@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "有到期日",
   "wh_write_off_rule": "報廢等待經理或所有者批准，絕不由申請人批准。",
   "wh_write_offs": "報廢",
-  "wh_yes": "是"
+  "wh_yes": "是",
+  "of_page_rw_members": "會員",
+  "of_page_rw_programme": "會員點數",
+  "of_page_rw_till": "收銀台集點"
  }
 }

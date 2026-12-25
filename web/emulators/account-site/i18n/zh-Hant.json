@@ -369,7 +369,6 @@
   "plan_pro": "專業版",
   "plan_set": "設定行程計畫",
   "plan_title": "行程計畫",
-  "points_at": "{shop}的 {n} 點",
   "profile_email": "電子郵件",
   "profile_language": "語言",
   "profile_name": "姓名",
@@ -513,10 +512,7 @@
   "username_change_note": "舊的使用者名稱仍然指向您，永遠不會分配給他人。",
   "username_or_lynkid": "使用者名稱或 LynkID",
   "verified": "已驗證",
-  "voucher_at": "{shop}的 {amount} 優惠券",
-  "wallet_empty": "您的錢包是空的。各商店的票券、優惠券、eSIM 碼和點數會顯示在這裡。",
   "wallet_points": "點數",
-  "wallet_tickets": "票券",
   "wallet_vouchers": "優惠券",
   "way_phone": "電話號碼",
   "ws_company": "一家公司",
@@ -533,6 +529,10 @@
   "ws_title": "打理你的事務",
   "yes": "有",
   "your_businesses": "您的企業",
-  "your_lynkid": "您的 LynkID"
+  "your_lynkid": "您的 LynkID",
+  "page_cards": "卡片",
+  "page_ideas": "想法和評分",
+  "page_names": "您的姓名",
+  "page_shopping": "掃描付款"
  }
 }

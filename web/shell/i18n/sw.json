@@ -1578,6 +1578,13 @@
   "your_handle_business": "Utambulisho wa biashara yako",
   "your_handle_partner": "Utambulisho wako wa mshirika",
   "your_handle_shop": "Utambulisho wa duka lako",
-  "your_handle_user": "Jina lako la mtumiaji"
+  "your_handle_user": "Jina lako la mtumiaji",
+  "bd_me": "Picha ya wasifu",
+  "bd_me_nobody": "Hakuna mtu",
+  "bd_me_note": "Wengine wote huona picha rahisi badala yake.",
+  "bd_me_see": "Nani anaweza kuiona",
+  "bd_me_wait": "Hakuna mwingine anayeiona hadi ukaguzi wa usalama ukamilike.",
+  "bd_me_x": "Sogeza kushoto au kulia",
+  "bd_me_y": "Sogeza juu au chini"
  }
 }

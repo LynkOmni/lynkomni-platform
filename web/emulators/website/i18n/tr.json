@@ -1226,6 +1226,7 @@
   "ws_wo_title": "LynkOmni ile çalışan donanım",
   "ws_wo_used": "Kullanan ürünler",
   "ws_year": "Yılda {price}",
-  "ws_yearly": "Yıllık"
+  "ws_yearly": "Yıllık",
+  "ws_ck_menu_recent": "Menülerin son açtıklarınızı gösterip göstermeyeceği"
  }
 }

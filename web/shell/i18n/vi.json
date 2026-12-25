@@ -1578,6 +1578,13 @@
   "your_handle_business": "Tên định danh doanh nghiệp của bạn",
   "your_handle_partner": "Tên định danh đối tác của bạn",
   "your_handle_shop": "Tên định danh cửa hàng của bạn",
-  "your_handle_user": "Tên người dùng của bạn"
+  "your_handle_user": "Tên người dùng của bạn",
+  "bd_me": "Ảnh hồ sơ",
+  "bd_me_nobody": "Không ai cả",
+  "bd_me_note": "Những người khác thấy một hình đơn giản thay vào đó.",
+  "bd_me_see": "Ai có thể xem",
+  "bd_me_wait": "Không ai khác thấy ảnh cho đến khi kiểm tra an toàn xong.",
+  "bd_me_x": "Dời sang trái hoặc phải",
+  "bd_me_y": "Dời lên hoặc xuống"
  }
 }

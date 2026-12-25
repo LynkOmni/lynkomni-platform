@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Setha uhlelo lohambo",
   "plan_title": "Uhlelo lohambo",
-  "points_at": "Amaphuzu angu-{n} e-{shop}",
   "profile_email": "I-imeyili",
   "profile_language": "Ulimi",
   "profile_name": "Igama",
@@ -513,10 +512,7 @@
   "username_change_note": "Igama lakho lomsebenzisi elidala liyaqhubeka likhomba kuwe futhi alisoze laya komunye umuntu.",
   "username_or_lynkid": "Igama lomsebenzisi noma i-LynkID",
   "verified": "Kuqinisekisiwe",
-  "voucher_at": "Ivawusha ka-{amount} e-{shop}",
-  "wallet_empty": "Isikhwama sakho asinalutho. Amathikithi, amavawusha, amakhodi e-eSIM namaphuzu avela kuzo zonke izitolo azovela lapha.",
   "wallet_points": "Amaphuzu okwethembeka",
-  "wallet_tickets": "Amathikithi",
   "wallet_vouchers": "Amavawusha",
   "way_phone": "Inombolo yocingo",
   "ws_company": "Inkampani",
@@ -533,6 +529,10 @@
   "ws_title": "Phatha izindaba zakho",
   "yes": "Yebo",
   "your_businesses": "Amabhizinisi akho",
-  "your_lynkid": "I-LynkID yakho"
+  "your_lynkid": "I-LynkID yakho",
+  "page_cards": "Amakhadi",
+  "page_ideas": "Imibono nezilinganiso",
+  "page_names": "Amagama akho",
+  "page_shopping": "Skena ukhokhe"
  }
 }

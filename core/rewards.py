@@ -41,7 +41,7 @@ def earned_in(lots, day):
     return sum(x["base"] for x in lots if since < x["day"] <= day)
 
 
-def usable(lots, day): return [x for x in sorted(lots, key=lambda x: (x["until"] or "9999", x["day"], x["id"])) if x["left"] and (x["until"] is None or day <= x["until"])]
+def usable(lots, day): return [x for x in sorted(lots, key=lambda x: (x["until"] or "9999", x["day"])) if x["left"] and (x["until"] is None or day <= x["until"])]
 def balance(lots, day): return sum(x["left"] for x in usable(lots, day))
 
 

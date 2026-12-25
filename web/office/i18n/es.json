@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Con fecha de caducidad",
   "wh_write_off_rule": "Una baja espera a un responsable o al propietario, nunca a quien la pide.",
   "wh_write_offs": "Bajas",
-  "wh_yes": "Sí"
+  "wh_yes": "Sí",
+  "of_page_rw_members": "Miembros",
+  "of_page_rw_programme": "Fidelización",
+  "of_page_rw_till": "Fidelidad en la caja"
  }
 }

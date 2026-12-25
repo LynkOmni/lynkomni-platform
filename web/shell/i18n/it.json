@@ -1578,6 +1578,13 @@
   "your_handle_business": "L'handle della sua attività",
   "your_handle_partner": "Il suo handle da partner",
   "your_handle_shop": "L'handle del suo negozio",
-  "your_handle_user": "Il suo nome utente"
+  "your_handle_user": "Il suo nome utente",
+  "bd_me": "Foto del profilo",
+  "bd_me_nobody": "Nessuno",
+  "bd_me_note": "Gli altri vedono al suo posto un'immagine semplice.",
+  "bd_me_see": "Chi può vederla",
+  "bd_me_wait": "Nessun altro la vede finché il controllo di sicurezza non è finito.",
+  "bd_me_x": "Sposta a sinistra o a destra",
+  "bd_me_y": "Sposta in alto o in basso"
  }
 }

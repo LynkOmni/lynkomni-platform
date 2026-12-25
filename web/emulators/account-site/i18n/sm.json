@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Seti se fuafuaga malaga",
   "plan_title": "Fuafuaga malaga",
-  "points_at": "{n} togi i le {shop}",
   "profile_email": "Imeli",
   "profile_language": "Gagana",
   "profile_name": "Igoa",
@@ -513,10 +512,7 @@
   "username_change_note": "O lou igoa faʻaaoga tuai e faʻasino pea ia te oe ma e le alu lava i se isi.",
   "username_or_lynkid": "Igoa faʻaaoga poʻo LynkID",
   "verified": "Ua faʻamaonia",
-  "voucher_at": "Vaucher {amount} i le {shop}",
-  "wallet_empty": "E gaogao lau atotupe. E aliali mai iinei pepa, vaucher, koti eSIM ma togi mai faleoloa uma.",
   "wallet_points": "Togi faʻamaoni",
-  "wallet_tickets": "Pepa ulufale",
   "wallet_vouchers": "Vaucher",
   "way_phone": "Numera telefoni",
   "ws_company": "Se kamupani",
@@ -533,6 +529,10 @@
   "ws_title": "Faʻatautaia au mataupu",
   "yes": "Ioe",
   "your_businesses": "Au pisinisi",
-  "your_lynkid": "Lau LynkID"
+  "your_lynkid": "Lau LynkID",
+  "page_cards": "Kata",
+  "page_ideas": "Manatu ma fua",
+  "page_names": "Ou igoa",
+  "page_shopping": "Siaki ma totogi"
  }
 }

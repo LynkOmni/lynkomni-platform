@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Shyiraho gahunda y'urugendo",
   "plan_title": "Gahunda y'urugendo",
-  "points_at": "Amanota {n} kuri {shop}",
   "profile_email": "Imeyili",
   "profile_language": "Ururimi",
   "profile_name": "Izina",
@@ -513,10 +512,7 @@
   "username_change_note": "Izina ryawe rya kera rikomeza kukwerekana kandi ntirizigera rihabwa undi.",
   "username_or_lynkid": "Izina ry'ukoresha cyangwa LynkID",
   "verified": "Byemejwe",
-  "voucher_at": "Urupapuro rw'agaciro rwa {amount} kuri {shop}",
-  "wallet_empty": "Ikofi yawe irimo ubusa. Amatike, impapuro z'agaciro, kode za eSIM n'amanota yo muri buri iduka bigaragara hano.",
   "wallet_points": "Amanota y'ubudahemuka",
-  "wallet_tickets": "Amatike",
   "wallet_vouchers": "Impapuro z'agaciro",
   "way_phone": "Nimero ya telefoni",
   "ws_company": "Ikigo",
@@ -533,6 +529,10 @@
   "ws_title": "Cunga ibikorwa byawe",
   "yes": "Yego",
   "your_businesses": "Ubucuruzi bwawe",
-  "your_lynkid": "LynkID yawe"
+  "your_lynkid": "LynkID yawe",
+  "page_cards": "Amakarita",
+  "page_ideas": "Ibitekerezo n'amanota",
+  "page_names": "Amazina yawe",
+  "page_shopping": "Sikana wishyure"
  }
 }

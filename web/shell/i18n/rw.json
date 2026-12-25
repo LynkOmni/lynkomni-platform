@@ -1578,6 +1578,13 @@
   "your_handle_business": "Irangamuntu y'ubucuruzi bwawe",
   "your_handle_partner": "Irangamuntu yawe y'umufatanyabikorwa",
   "your_handle_shop": "Irangamuntu y'iduka ryawe",
-  "your_handle_user": "Izina ukoresha"
+  "your_handle_user": "Izina ukoresha",
+  "bd_me": "Ifoto y'umwirondoro",
+  "bd_me_nobody": "Nta n'umwe",
+  "bd_me_note": "Abandi bose babona ishusho yoroheje mu mwanya wayo.",
+  "bd_me_see": "Ni nde ushobora kuyibona",
+  "bd_me_wait": "Nta wundi uyibona kugeza igenzura ry'umutekano rirangiye.",
+  "bd_me_x": "Yimurire ibumoso cyangwa iburyo",
+  "bd_me_y": "Yimurire hejuru cyangwa hasi"
  }
 }

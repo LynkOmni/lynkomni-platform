@@ -1578,6 +1578,13 @@
   "your_handle_business": "İşletmenizin kullanıcı adı",
   "your_handle_partner": "Ortak kullanıcı adınız",
   "your_handle_shop": "Mağazanızın kullanıcı adı",
-  "your_handle_user": "Kullanıcı adınız"
+  "your_handle_user": "Kullanıcı adınız",
+  "bd_me": "Profil fotoğrafı",
+  "bd_me_nobody": "Hiç kimse",
+  "bd_me_note": "Diğer herkes bunun yerine sade bir resim görür.",
+  "bd_me_see": "Kim görebilir",
+  "bd_me_wait": "Güvenlik kontrolü bitene kadar başka kimse görmez.",
+  "bd_me_x": "Sola veya sağa kaydırın",
+  "bd_me_y": "Yukarı veya aşağı kaydırın"
  }
 }

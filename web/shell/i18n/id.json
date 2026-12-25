@@ -1578,6 +1578,13 @@
   "your_handle_business": "Handle bisnis Anda",
   "your_handle_partner": "Handle mitra Anda",
   "your_handle_shop": "Handle toko Anda",
-  "your_handle_user": "Nama pengguna Anda"
+  "your_handle_user": "Nama pengguna Anda",
+  "bd_me": "Foto profil",
+  "bd_me_nobody": "Tidak seorang pun",
+  "bd_me_note": "Yang lain melihat gambar sederhana sebagai gantinya.",
+  "bd_me_see": "Siapa yang bisa melihatnya",
+  "bd_me_wait": "Orang lain tidak melihatnya sampai pemeriksaan keamanan selesai.",
+  "bd_me_x": "Geser ke kiri atau kanan",
+  "bd_me_y": "Geser ke atas atau bawah"
  }
 }

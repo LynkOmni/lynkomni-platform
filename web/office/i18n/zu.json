@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Inosuku lokuphelelwa",
   "wh_write_off_rule": "Ukususa isitoko kulinda umphathi noma umnikazi, hhayi lowo ocelayo.",
   "wh_write_offs": "Isitoko esisusiwe",
-  "wh_yes": "Yebo"
+  "wh_yes": "Yebo",
+  "of_page_rw_members": "Amalungu",
+  "of_page_rw_programme": "Ukwethembeka",
+  "of_page_rw_till": "Ukwethembeka endaweni yokukhokha"
  }
 }

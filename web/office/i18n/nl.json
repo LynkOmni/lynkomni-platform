@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Met houdbaarheidsdatum",
   "wh_write_off_rule": "Een afboeking wacht op een manager of de eigenaar, nooit op de aanvrager.",
   "wh_write_offs": "Afboekingen",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "of_page_rw_members": "Leden",
+  "of_page_rw_programme": "Loyaliteit",
+  "of_page_rw_till": "Loyaliteit aan de kassa"
  }
 }

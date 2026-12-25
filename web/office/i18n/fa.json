@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "با تاریخ انقضا",
   "wh_write_off_rule": "حذف منتظر مدیر یا مالک است، هرگز خود درخواست‌کننده.",
   "wh_write_offs": "حذف‌ها",
-  "wh_yes": "بله"
+  "wh_yes": "بله",
+  "of_page_rw_members": "اعضا",
+  "of_page_rw_programme": "وفاداری",
+  "of_page_rw_till": "وفاداری در صندوق"
  }
 }

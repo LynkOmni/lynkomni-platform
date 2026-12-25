@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "د پای نېټې سره",
   "wh_write_off_rule": "لرې کول د مدیر یا مالک په تمه وي، هېڅکله د غوښتونکي نه.",
   "wh_write_offs": "لرې شوي توکي",
-  "wh_yes": "هو"
+  "wh_yes": "هو",
+  "of_page_rw_members": "غړي",
+  "of_page_rw_programme": "وفاداري",
+  "of_page_rw_till": "په کاونټر کې وفاداري"
  }
 }

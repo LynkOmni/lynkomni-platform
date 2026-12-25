@@ -1578,6 +1578,13 @@
   "your_handle_business": "Your business handle",
   "your_handle_partner": "Your partner handle",
   "your_handle_shop": "Your shop handle",
-  "your_handle_user": "Your username"
+  "your_handle_user": "Your username",
+  "bd_me": "Profile picture",
+  "bd_me_nobody": "Nobody",
+  "bd_me_note": "Everyone else sees a plain picture instead.",
+  "bd_me_see": "Who can see it",
+  "bd_me_wait": "Nobody else sees it until the safety check is done.",
+  "bd_me_x": "Move it left or right",
+  "bd_me_y": "Move it up or down"
  }
 }

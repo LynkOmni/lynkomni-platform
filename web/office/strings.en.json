@@ -10156,5 +10156,8 @@
  "cw_answer_title": "When a new customer is answered",
  "cw_answer_at": "About {time}",
  "cw_ask_week": "What customers ask this week",
- "cw_under5": "A topic shows once 5 people ask about it."
+ "cw_under5": "A topic shows once 5 people ask about it.",
+ "of_page_rw_programme": "Loyalty",
+ "of_page_rw_till": "Loyalty at the till",
+ "of_page_rw_members": "Members"
 }

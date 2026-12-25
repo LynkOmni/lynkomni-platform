@@ -369,7 +369,6 @@
   "plan_pro": "پرو",
   "plan_set": "د سفر پلان جوړ کړئ",
   "plan_title": "د سفر پلان",
-  "points_at": "{n} پوائنټونه په {shop} کې",
   "profile_email": "بریښنالیک",
   "profile_language": "ژبه",
   "profile_name": "نوم",
@@ -513,10 +512,7 @@
   "username_change_note": "ستاسو زوړ کارن نوم لا هم تاسو ته اشاره کوي او هیڅکله بل چا ته نه ورکول کېږي.",
   "username_or_lynkid": "کارن نوم یا LynkID",
   "verified": "تایید شوی",
-  "voucher_at": "د {amount} واوچر په {shop} کې",
-  "wallet_empty": "ستاسو بټوه خالي ده. د هر پلورنځي ټکټونه، واوچرونه، د eSIM کوډونه او پوائنټونه دلته ښکاري.",
   "wallet_points": "د وفادارۍ پوائنټونه",
-  "wallet_tickets": "ټکټونه",
   "wallet_vouchers": "واوچرونه",
   "way_phone": "د تلیفون شمېره",
   "ws_company": "یو شرکت",
@@ -533,6 +529,10 @@
   "ws_title": "خپلې چارې اداره کړئ",
   "yes": "هو",
   "your_businesses": "ستاسو سوداګرۍ",
-  "your_lynkid": "ستاسو LynkID"
+  "your_lynkid": "ستاسو LynkID",
+  "page_cards": "کارتونه",
+  "page_ideas": "نظرونه او ارزونې",
+  "page_names": "ستاسو نومونه",
+  "page_shopping": "سکن او پیسې ورکړئ"
  }
 }

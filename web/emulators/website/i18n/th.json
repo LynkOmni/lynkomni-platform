@@ -1226,6 +1226,7 @@
   "ws_wo_title": "อุปกรณ์ที่ใช้ได้กับ LynkOmni",
   "ws_wo_used": "ใช้โดย",
   "ws_year": "ปีละ {price}",
-  "ws_yearly": "รายปี"
+  "ws_yearly": "รายปี",
+  "ws_ck_menu_recent": "เมนูจะแสดงสิ่งที่คุณเพิ่งเปิดหรือไม่"
  }
 }

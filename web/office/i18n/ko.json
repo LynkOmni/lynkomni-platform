@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "만료일 있음",
   "wh_write_off_rule": "폐기는 요청한 사람이 아닌 관리자나 소유자의 승인을 기다립니다.",
   "wh_write_offs": "폐기",
-  "wh_yes": "예"
+  "wh_yes": "예",
+  "of_page_rw_members": "회원",
+  "of_page_rw_programme": "적립",
+  "of_page_rw_till": "계산대 적립"
  }
 }

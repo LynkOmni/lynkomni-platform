@@ -6971,7 +6971,7 @@
   "of_field_birthday": "Paqarisqa p'unchaw",
   "of_field_deposit": "Ñawpaq paga",
   "of_field_email": "Correo",
-  "of_field_members": "Kuskakuna",
+  "of_field_members": "Miembrokuna",
   "of_field_ok": "Chaskirqan",
   "of_field_phone": "Telefono",
   "of_field_size": "Sayay",
@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Tukukuy p'unchawniyuq",
   "wh_write_off_rule": "Qulluyqa huk kamachiqta utaq dueñota suyan, manam hayk'appas mañakuqtachu.",
   "wh_write_offs": "Manukunata pichay",
-  "wh_yes": "Arí"
+  "wh_yes": "Arí",
+  "of_page_rw_members": "Miembrokuna",
+  "of_page_rw_programme": "Hunt'aq kay",
+  "of_page_rw_till": "Cajapi hunt'aq rantiq"
  }
 }

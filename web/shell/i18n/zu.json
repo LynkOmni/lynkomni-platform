@@ -1578,6 +1578,13 @@
   "your_handle_business": "Igama lebhizinisi lakho",
   "your_handle_partner": "Igama lakho lozakwethu",
   "your_handle_shop": "Igama lesitolo sakho",
-  "your_handle_user": "Igama lakho lomsebenzisi"
+  "your_handle_user": "Igama lakho lomsebenzisi",
+  "bd_me": "Isithombe sephrofayela",
+  "bd_me_nobody": "Akekho",
+  "bd_me_note": "Bonke abanye babona isithombe esilula esikhundleni saso.",
+  "bd_me_see": "Ubani ongasibona",
+  "bd_me_wait": "Akekho omunye osibonayo kuze kuphele ukuhlolwa kokuphepha.",
+  "bd_me_x": "Hambisa kwesokunxele noma kwesokudla",
+  "bd_me_y": "Hambisa phezulu noma phansi"
  }
 }

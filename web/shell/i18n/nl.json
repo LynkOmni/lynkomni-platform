@@ -1578,6 +1578,13 @@
   "your_handle_business": "De handle van uw bedrijf",
   "your_handle_partner": "Uw partnerhandle",
   "your_handle_shop": "De handle van uw winkel",
-  "your_handle_user": "Uw gebruikersnaam"
+  "your_handle_user": "Uw gebruikersnaam",
+  "bd_me": "Profielfoto",
+  "bd_me_nobody": "Niemand",
+  "bd_me_note": "Anderen zien in plaats daarvan een eenvoudig plaatje.",
+  "bd_me_see": "Wie de foto kan zien",
+  "bd_me_wait": "Niemand anders ziet de foto tot de veiligheidscontrole klaar is.",
+  "bd_me_x": "Naar links of rechts schuiven",
+  "bd_me_y": "Omhoog of omlaag schuiven"
  }
 }

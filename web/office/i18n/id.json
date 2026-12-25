@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Dengan tanggal kedaluwarsa",
   "wh_write_off_rule": "Penghapusan menunggu manajer atau pemilik, tidak pernah peminta.",
   "wh_write_offs": "Penghapusan",
-  "wh_yes": "Ya"
+  "wh_yes": "Ya",
+  "of_page_rw_members": "Anggota",
+  "of_page_rw_programme": "Loyalitas",
+  "of_page_rw_till": "Loyalitas di kasir"
  }
 }

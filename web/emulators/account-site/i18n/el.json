@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Ορισμός σχεδίου ταξιδιού",
   "plan_title": "Σχέδιο ταξιδιού",
-  "points_at": "{n} πόντοι στο {shop}",
   "profile_email": "Email",
   "profile_language": "Γλώσσα",
   "profile_name": "Όνομα",
@@ -513,10 +512,7 @@
   "username_change_note": "Το παλιό σας όνομα χρήστη εξακολουθεί να οδηγεί σε εσάς και δεν περνά ποτέ σε άλλον.",
   "username_or_lynkid": "Όνομα χρήστη ή LynkID",
   "verified": "Επαληθευμένο",
-  "voucher_at": "Κουπόνι {amount} στο {shop}",
-  "wallet_empty": "Το πορτοφόλι σας είναι άδειο. Εισιτήρια, κουπόνια, κωδικοί eSIM και πόντοι από κάθε κατάστημα εμφανίζονται εδώ.",
   "wallet_points": "Πόντοι επιβράβευσης",
-  "wallet_tickets": "Εισιτήρια",
   "wallet_vouchers": "Κουπόνια",
   "way_phone": "Αριθμός τηλεφώνου",
   "ws_company": "Μια εταιρεία",
@@ -533,6 +529,10 @@
   "ws_title": "Τακτοποιήστε τις υποθέσεις σας",
   "yes": "Ναι",
   "your_businesses": "Οι επιχειρήσεις σας",
-  "your_lynkid": "Το LynkID σας"
+  "your_lynkid": "Το LynkID σας",
+  "page_cards": "Κάρτες",
+  "page_ideas": "Ιδέες και βαθμολογίες",
+  "page_names": "Τα ονόματά σας",
+  "page_shopping": "Σάρωση και πληρωμή"
  }
 }

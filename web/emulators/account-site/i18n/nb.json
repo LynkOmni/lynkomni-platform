@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Lag en reiseplan",
   "plan_title": "Reiseplan",
-  "points_at": "{n} poeng hos {shop}",
   "profile_email": "E-post",
   "profile_language": "Språk",
   "profile_name": "Navn",
@@ -513,10 +512,7 @@
   "username_change_note": "Det gamle brukernavnet ditt fortsetter å peke til deg og går aldri til noen andre.",
   "username_or_lynkid": "Brukernavn eller LynkID",
   "verified": "Bekreftet",
-  "voucher_at": "Verdikupong på {amount} hos {shop}",
-  "wallet_empty": "Lommeboken din er tom. Billetter, verdikuponger, eSIM-koder og poeng fra alle butikker vises her.",
   "wallet_points": "Lojalitetspoeng",
-  "wallet_tickets": "Billetter",
   "wallet_vouchers": "Verdikuponger",
   "way_phone": "Telefonnummer",
   "ws_company": "Et selskap",
@@ -533,6 +529,10 @@
   "ws_title": "Ordne sakene dine",
   "yes": "Ja",
   "your_businesses": "Bedriftene dine",
-  "your_lynkid": "Din LynkID"
+  "your_lynkid": "Din LynkID",
+  "page_cards": "Kort",
+  "page_ideas": "Ideer og vurderinger",
+  "page_names": "Navnene dine",
+  "page_shopping": "Skann og betal"
  }
 }

@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Gumawa ng plano ng biyahe",
   "plan_title": "Plano ng biyahe",
-  "points_at": "{n} points sa {shop}",
   "profile_email": "Email",
   "profile_language": "Wika",
   "profile_name": "Pangalan",
@@ -513,10 +512,7 @@
   "username_change_note": "Patuloy na tumuturo sa iyo ang lumang username mo at hindi kailanman mapupunta sa iba.",
   "username_or_lynkid": "Username o LynkID",
   "verified": "Beripikado",
-  "voucher_at": "{amount} na voucher sa {shop}",
-  "wallet_empty": "Walang laman ang iyong wallet. Lalabas dito ang mga tiket, voucher, eSIM code at points mula sa bawat tindahan.",
   "wallet_points": "Loyalty points",
-  "wallet_tickets": "Mga tiket",
   "wallet_vouchers": "Mga voucher",
   "way_phone": "Numero ng telepono",
   "ws_company": "Isang kumpanya",
@@ -533,6 +529,10 @@
   "ws_title": "Pamahalaan ang iyong gawain",
   "yes": "Oo",
   "your_businesses": "Iyong mga negosyo",
-  "your_lynkid": "Iyong LynkID"
+  "your_lynkid": "Iyong LynkID",
+  "page_cards": "Mga card",
+  "page_ideas": "Mga ideya at rating",
+  "page_names": "Ang mga pangalan mo",
+  "page_shopping": "Mag-scan at magbayad"
  }
 }

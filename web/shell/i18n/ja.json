@@ -1578,6 +1578,13 @@
   "your_handle_business": "あなたのビジネスのハンドル",
   "your_handle_partner": "あなたのパートナーハンドル",
   "your_handle_shop": "あなたのショップのハンドル",
-  "your_handle_user": "あなたのユーザー名"
+  "your_handle_user": "あなたのユーザー名",
+  "bd_me": "プロフィール写真",
+  "bd_me_nobody": "だれも見られない",
+  "bd_me_note": "ほかの人には代わりにシンプルな画像が表示されます。",
+  "bd_me_see": "見られる人",
+  "bd_me_wait": "安全確認が終わるまで、ほかの人には表示されません。",
+  "bd_me_x": "左右に動かす",
+  "bd_me_y": "上下に動かす"
  }
 }

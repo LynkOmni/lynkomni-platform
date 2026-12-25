@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Criar um plano de viagem",
   "plan_title": "Plano de viagem",
-  "points_at": "{n} pontos em {shop}",
   "profile_email": "E-mail",
   "profile_language": "Idioma",
   "profile_name": "Nome",
@@ -513,10 +512,7 @@
   "username_change_note": "O seu nome de utilizador antigo continua a apontar para si e nunca passa para outra pessoa.",
   "username_or_lynkid": "Nome de utilizador ou LynkID",
   "verified": "Verificado",
-  "voucher_at": "Vale de {amount} em {shop}",
-  "wallet_empty": "A sua carteira está vazia. Bilhetes, vales, códigos eSIM e pontos de todas as lojas aparecem aqui.",
   "wallet_points": "Pontos de fidelidade",
-  "wallet_tickets": "Bilhetes",
   "wallet_vouchers": "Vales",
   "way_phone": "Número de telefone",
   "ws_company": "Uma empresa",
@@ -533,6 +529,10 @@
   "ws_title": "Cuide dos seus assuntos",
   "yes": "Sim",
   "your_businesses": "Os seus negócios",
-  "your_lynkid": "O seu LynkID"
+  "your_lynkid": "O seu LynkID",
+  "page_cards": "Cartões",
+  "page_ideas": "Ideias e avaliações",
+  "page_names": "Os seus nomes",
+  "page_shopping": "Escanear e pagar"
  }
 }

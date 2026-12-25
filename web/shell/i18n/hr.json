@@ -1578,6 +1578,13 @@
   "your_handle_business": "Identifikator vaše tvrtke",
   "your_handle_partner": "Vaš partnerski identifikator",
   "your_handle_shop": "Identifikator vaše trgovine",
-  "your_handle_user": "Vaše korisničko ime"
+  "your_handle_user": "Vaše korisničko ime",
+  "bd_me": "Profilna slika",
+  "bd_me_nobody": "Nitko",
+  "bd_me_note": "Ostali umjesto nje vide jednostavnu sliku.",
+  "bd_me_see": "Tko je može vidjeti",
+  "bd_me_wait": "Nitko drugi je ne vidi dok sigurnosna provjera ne završi.",
+  "bd_me_x": "Pomakni lijevo ili desno",
+  "bd_me_y": "Pomakni gore ili dolje"
  }
 }

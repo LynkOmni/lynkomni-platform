@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Com data de validade",
   "wh_write_off_rule": "Um abate espera por um responsável ou pelo proprietário, nunca por quem o pede.",
   "wh_write_offs": "Abates",
-  "wh_yes": "Sim"
+  "wh_yes": "Sim",
+  "of_page_rw_members": "Membros",
+  "of_page_rw_programme": "Fidelidade",
+  "of_page_rw_till": "Fidelização no caixa"
  }
 }

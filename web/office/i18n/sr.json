@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Са датумом истека",
   "wh_write_off_rule": "Отпис чека менаџера или власника, никад особу која га тражи.",
   "wh_write_offs": "Отписи",
-  "wh_yes": "Да"
+  "wh_yes": "Да",
+  "of_page_rw_members": "Чланови",
+  "of_page_rw_programme": "Лојалност",
+  "of_page_rw_till": "Лојалност на каси"
  }
 }

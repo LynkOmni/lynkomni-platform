@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Sa datumom isteka",
   "wh_write_off_rule": "Otpis čeka menadžera ili vlasnika, nikad osobu koja ga traži.",
   "wh_write_offs": "Otpisi",
-  "wh_yes": "Da"
+  "wh_yes": "Da",
+  "of_page_rw_members": "Članovi",
+  "of_page_rw_programme": "Lojalnost",
+  "of_page_rw_till": "Lojalnost na kasi"
  }
 }

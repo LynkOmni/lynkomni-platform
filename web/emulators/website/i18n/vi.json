@@ -1226,6 +1226,7 @@
   "ws_wo_title": "Thiết bị dùng được với LynkOmni",
   "ws_wo_used": "Được dùng bởi",
   "ws_year": "{price} mỗi năm",
-  "ws_yearly": "Hằng năm"
+  "ws_yearly": "Hằng năm",
+  "ws_ck_menu_recent": "Trình đơn có hiện những gì bạn vừa mở gần đây hay không"
  }
 }

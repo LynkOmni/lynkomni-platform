@@ -369,7 +369,6 @@
   "plan_pro": "প্রো",
   "plan_set": "যাত্রার পরিকল্পনা করুন",
   "plan_title": "যাত্রার পরিকল্পনা",
-  "points_at": "{shop}-এ {n} পয়েন্ট",
   "profile_email": "ইমেইল",
   "profile_language": "ভাষা",
   "profile_name": "নাম",
@@ -513,10 +512,7 @@
   "username_change_note": "আপনার পুরোনো ব্যবহারকারীর নাম আপনার দিকেই নির্দেশ করে এবং কখনো অন্য কারও কাছে যায় না।",
   "username_or_lynkid": "ব্যবহারকারীর নাম বা LynkID",
   "verified": "যাচাইকৃত",
-  "voucher_at": "{shop}-এ {amount}-এর ভাউচার",
-  "wallet_empty": "আপনার ওয়ালেট খালি। প্রতিটি দোকানের টিকিট, ভাউচার, eSIM কোড ও পয়েন্ট এখানে দেখা যাবে।",
   "wallet_points": "লয়্যালটি পয়েন্ট",
-  "wallet_tickets": "টিকিট",
   "wallet_vouchers": "ভাউচার",
   "way_phone": "ফোন নম্বর",
   "ws_company": "একটি কোম্পানি",
@@ -533,6 +529,10 @@
   "ws_title": "নিজের কাজ সামলান",
   "yes": "হ্যাঁ",
   "your_businesses": "আপনার ব্যবসা",
-  "your_lynkid": "আপনার LynkID"
+  "your_lynkid": "আপনার LynkID",
+  "page_cards": "কার্ড",
+  "page_ideas": "ধারণা ও রেটিং",
+  "page_names": "আপনার নামগুলো",
+  "page_shopping": "স্ক্যান করে টাকা দিন"
  }
 }

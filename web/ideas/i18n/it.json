@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
  "texts": {
   "fk_anon": "Senza il mio nome",
   "fk_back": "Torna alla mia idea",
@@ -88,6 +88,24 @@
   "fk_votes": "Voti: {n}",
   "fk_what": "Di cosa si tratta?",
   "fk_wrong": "Qualcosa non va?",
-  "fk_wrong_note": "Un guasto apre una richiesta di assistenza, così non si perde mai tra le idee. Una questione di sicurezza va in una segnalazione di sicurezza."
+  "fk_wrong_note": "Un guasto apre una richiesta di assistenza, così non si perde mai tra le idee. Una questione di sicurezza va in una segnalazione di sicurezza.",
+  "fk_early": "Novità in anticipo",
+  "fk_early_note": "Alcune novità le arrivano prima che agli altri, e lei ci dice cosa correggere. Può smettere quando vuole.",
+  "fk_early_on": "Fammi provare per primo le novità",
+  "fk_leave_cost": "Costa troppo",
+  "fk_leave_missing": "Manca qualcosa che mi serve",
+  "fk_leave_not_needed": "Non mi serve più",
+  "fk_leave_note": "La sua risposta non ritarda mai la chiusura.",
+  "fk_leave_other": "Un altro motivo",
+  "fk_leave_q": "Perché se ne va? (facoltativo)",
+  "fk_leave_something_else": "Uso qualcos'altro",
+  "fk_leave_thanks": "Grazie. Il personale di LynkOmni vede solo un totale, mai chi ha risposto.",
+  "fk_menus": "Menu",
+  "fk_menus_note": "I suoi elementi fissati e questa scelta la seguono su ogni dispositivo.",
+  "fk_menus_recent": "Mostra ciò che ho aperto di recente",
+  "fk_my_none": "Non ha ancora inviato un'idea.",
+  "fk_my_ratings": "Le mie valutazioni",
+  "fk_my_sure": "Elimina questa idea per sempre",
+  "fk_my_unrated": "Non ha ancora valutato un servizio."
  }
 }

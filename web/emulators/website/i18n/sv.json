@@ -1226,6 +1226,7 @@
   "ws_wo_title": "Utrustning som fungerar med LynkOmni",
   "ws_wo_used": "Används av",
   "ws_year": "{price} om året",
-  "ws_yearly": "Årsvis"
+  "ws_yearly": "Årsvis",
+  "ws_ck_menu_recent": "Om menyer visar vad du nyligen har öppnat"
  }
 }

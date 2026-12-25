@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "May petsa ng pag-expire",
   "wh_write_off_rule": "Ang pag-alis sa stock ay naghihintay ng manager o may-ari, hindi kailanman ng humiling.",
   "wh_write_offs": "Mga pag-alis sa stock",
-  "wh_yes": "Oo"
+  "wh_yes": "Oo",
+  "of_page_rw_members": "Mga miyembro",
+  "of_page_rw_programme": "Loyalty",
+  "of_page_rw_till": "Loyalty sa kahera"
  }
 }

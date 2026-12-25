@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Postavi plan putovanja",
   "plan_title": "Plan putovanja",
-  "points_at": "{n} bodova u {shop}",
   "profile_email": "E-pošta",
   "profile_language": "Jezik",
   "profile_name": "Ime",
@@ -513,10 +512,7 @@
   "username_change_note": "Vaše staro korisničko ime i dalje upućuje na vas i nikad ne prelazi nekom drugom.",
   "username_or_lynkid": "Korisničko ime ili LynkID",
   "verified": "Provjereno",
-  "voucher_at": "Bon od {amount} u {shop}",
-  "wallet_empty": "Vaš je novčanik prazan. Ovdje se pojavljuju karte, bonovi, eSIM kodovi i bodovi iz svih trgovina.",
   "wallet_points": "Bodovi vjernosti",
-  "wallet_tickets": "Karte",
   "wallet_vouchers": "Bonovi",
   "way_phone": "Broj telefona",
   "ws_company": "Tvrtka",
@@ -533,6 +529,10 @@
   "ws_title": "Vodite svoje poslove",
   "yes": "Da",
   "your_businesses": "Vaše tvrtke",
-  "your_lynkid": "Vaš LynkID"
+  "your_lynkid": "Vaš LynkID",
+  "page_cards": "Kartice",
+  "page_ideas": "Ideje i ocjene",
+  "page_names": "Vaša imena",
+  "page_shopping": "Skeniraj i plati"
  }
 }

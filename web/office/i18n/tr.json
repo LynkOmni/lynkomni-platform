@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Son kullanma tarihli",
   "wh_write_off_rule": "Bir imha, isteyen kişiyi değil, bir yöneticiyi ya da sahibi bekler.",
   "wh_write_offs": "İmhalar",
-  "wh_yes": "Evet"
+  "wh_yes": "Evet",
+  "of_page_rw_members": "Üyeler",
+  "of_page_rw_programme": "Sadakat",
+  "of_page_rw_till": "Kasada sadakat"
  }
 }

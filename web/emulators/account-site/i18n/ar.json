@@ -369,7 +369,6 @@
   "plan_pro": "برو",
   "plan_set": "إنشاء خطة رحلة",
   "plan_title": "خطة الرحلة",
-  "points_at": "{n} نقطة لدى {shop}",
   "profile_email": "البريد الإلكتروني",
   "profile_language": "اللغة",
   "profile_name": "الاسم",
@@ -513,10 +512,7 @@
   "username_change_note": "اسم المستخدم القديم يظل يشير إليك ولا يُمنح لأي شخص آخر أبدًا.",
   "username_or_lynkid": "اسم المستخدم أو LynkID",
   "verified": "مُتحقق منه",
-  "voucher_at": "قسيمة بقيمة {amount} لدى {shop}",
-  "wallet_empty": "محفظتك فارغة. تظهر هنا التذاكر والقسائم ورموز eSIM والنقاط من كل متجر.",
   "wallet_points": "نقاط الولاء",
-  "wallet_tickets": "التذاكر",
   "wallet_vouchers": "القسائم",
   "way_phone": "رقم الهاتف",
   "ws_company": "شركة",
@@ -533,6 +529,10 @@
   "ws_title": "أدر شؤونك",
   "yes": "نعم",
   "your_businesses": "أعمالك",
-  "your_lynkid": "LynkID الخاص بك"
+  "your_lynkid": "LynkID الخاص بك",
+  "page_cards": "البطاقات",
+  "page_ideas": "الأفكار والتقييمات",
+  "page_names": "أسماؤك",
+  "page_shopping": "امسح وادفع"
  }
 }

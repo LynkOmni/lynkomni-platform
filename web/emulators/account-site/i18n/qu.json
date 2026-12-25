@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Puriy planta churay",
   "plan_title": "Puriy plan",
-  "points_at": "{shop} nisqapi {n} puntokuna",
   "profile_email": "Correo",
   "profile_language": "Simi",
   "profile_name": "Suti",
@@ -513,10 +512,7 @@
   "username_change_note": "Ñawpaq usuario sutiykiqa qammanpuni rin, manataq hayk'aqpas huk runamanqa rinchu.",
   "username_or_lynkid": "Usuario suti utaq LynkID",
   "verified": "Chiqaqchasqa",
-  "voucher_at": "{shop} nisqapi {amount} vale",
-  "wallet_empty": "Qullqi wayaqaykiqa ch'usaqmi. Llapan rantinakunamanta boletokuna, valekuna, eSIM codigokuna, puntokunapas kaypi rikhurinku.",
   "wallet_points": "Hunt'aq kaypa puntonkuna",
-  "wallet_tickets": "Boletokuna",
   "wallet_vouchers": "Valekuna",
   "way_phone": "Telefono yupay",
   "ws_company": "Huk empresa",
@@ -533,6 +529,10 @@
   "ws_title": "Ruwanaykikunata kamachiy",
   "yes": "Ari",
   "your_businesses": "Negocioykikuna",
-  "your_lynkid": "LynkIDniyki"
+  "your_lynkid": "LynkIDniyki",
+  "page_cards": "Tarjetakuna",
+  "page_ideas": "Yuyaykuna chaninchaykunapas",
+  "page_names": "Sutiykikuna",
+  "page_shopping": "Escaneay, pagay"
  }
 }

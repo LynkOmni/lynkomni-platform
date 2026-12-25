@@ -369,7 +369,6 @@
   "plan_pro": "ፕሮ",
   "plan_set": "የጉዞ እቅድ ያስቀምጡ",
   "plan_title": "የጉዞ እቅድ",
-  "points_at": "በ{shop} {n} ነጥቦች",
   "profile_email": "ኢሜይል",
   "profile_language": "ቋንቋ",
   "profile_name": "ስም",
@@ -513,10 +512,7 @@
   "username_change_note": "የቀድሞ የተጠቃሚ ስምዎ ወደ እርስዎ መጠቆሙን ይቀጥላል፤ ለሌላ ሰው ፈጽሞ አይሰጥም።",
   "username_or_lynkid": "የተጠቃሚ ስም ወይም LynkID",
   "verified": "ተረጋግጧል",
-  "voucher_at": "በ{shop} የ{amount} ቫውቸር",
-  "wallet_empty": "ቦርሳዎ ባዶ ነው። ከሁሉም ሱቆች ቲኬቶች፣ ቫውቸሮች፣ የeSIM ኮዶችና ነጥቦች እዚህ ይታያሉ።",
   "wallet_points": "የታማኝነት ነጥቦች",
-  "wallet_tickets": "ቲኬቶች",
   "wallet_vouchers": "ቫውቸሮች",
   "way_phone": "ስልክ ቁጥር",
   "ws_company": "ኩባንያ",
@@ -533,6 +529,10 @@
   "ws_title": "ጉዳዮችዎን ይምሩ",
   "yes": "አዎ",
   "your_businesses": "የእርስዎ ንግዶች",
-  "your_lynkid": "የእርስዎ LynkID"
+  "your_lynkid": "የእርስዎ LynkID",
+  "page_cards": "ካርዶች",
+  "page_ideas": "ሐሳቦችና ደረጃዎች",
+  "page_names": "ስሞችዎ",
+  "page_shopping": "ይቃኙ እና ይክፈሉ"
  }
 }

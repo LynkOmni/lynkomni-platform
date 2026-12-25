@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "مدت پوري ٿيڻ جي تاريخ سان",
   "wh_write_off_rule": "ختم ڪرڻ مينيجر يا مالڪ جو انتظار ڪري ٿو، درخواست ڪندڙ جو ڪڏهن به نه.",
   "wh_write_offs": "ختم ڪيل اسٽاڪ",
-  "wh_yes": "ها"
+  "wh_yes": "ها",
+  "of_page_rw_members": "ميمبر",
+  "of_page_rw_programme": "وفاداري",
+  "of_page_rw_till": "ڪائونٽر تي وفاداري"
  }
 }

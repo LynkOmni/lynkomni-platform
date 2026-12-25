@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Lejárati dátummal",
   "wh_write_off_rule": "A leírás vezetőre vagy a tulajdonosra vár, soha nem a kérőre.",
   "wh_write_offs": "Leírások",
-  "wh_yes": "Igen"
+  "wh_yes": "Igen",
+  "of_page_rw_members": "Tagok",
+  "of_page_rw_programme": "Hűségprogram",
+  "of_page_rw_till": "Hűségprogram a pénztárnál"
  }
 }

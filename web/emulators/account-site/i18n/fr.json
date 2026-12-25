@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Créer un plan de trajet",
   "plan_title": "Plan de trajet",
-  "points_at": "{n} points chez {shop}",
   "profile_email": "E-mail",
   "profile_language": "Langue",
   "profile_name": "Nom",
@@ -513,10 +512,7 @@
   "username_change_note": "Votre ancien nom d'utilisateur continue de pointer vers vous et n'ira jamais à quelqu'un d'autre.",
   "username_or_lynkid": "Nom d'utilisateur ou LynkID",
   "verified": "Vérifié",
-  "voucher_at": "Bon de {amount} chez {shop}",
-  "wallet_empty": "Votre portefeuille est vide. Les billets, bons, codes eSIM et points de toutes les boutiques apparaissent ici.",
   "wallet_points": "Points de fidélité",
-  "wallet_tickets": "Billets",
   "wallet_vouchers": "Bons",
   "way_phone": "Numéro de téléphone",
   "ws_company": "Une entreprise",
@@ -533,6 +529,10 @@
   "ws_title": "Gérez vos affaires",
   "yes": "Oui",
   "your_businesses": "Vos entreprises",
-  "your_lynkid": "Votre LynkID"
+  "your_lynkid": "Votre LynkID",
+  "page_cards": "Cartes",
+  "page_ideas": "Idées et notes",
+  "page_names": "Vos noms",
+  "page_shopping": "Scanner et payer"
  }
 }

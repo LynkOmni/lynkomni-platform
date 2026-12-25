@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Avec date de péremption",
   "wh_write_off_rule": "Une mise au rebut attend un responsable ou le propriétaire, jamais la personne qui la demande.",
   "wh_write_offs": "Mises au rebut",
-  "wh_yes": "Oui"
+  "wh_yes": "Oui",
+  "of_page_rw_members": "Membres",
+  "of_page_rw_programme": "Fidélité",
+  "of_page_rw_till": "Fidélité en caisse"
  }
 }

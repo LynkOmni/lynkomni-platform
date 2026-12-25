@@ -693,7 +693,11 @@
   "/authorize",
   "/code",
   "/passes",
-  "/passes/show"
+  "/passes/show",
+  "/shopping",
+  "/cards",
+  "/names",
+  "/ideas"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -715,6 +719,7 @@
   "/track/{LOSHP}",
   "/track/{LOSHP}/custody",
   "/{username}/queue",
+  "/{username}/scan-and-pay",
   "/track/{LOTKT}",
   "/{username}/surveys/{LOSRV}",
   "/{username}/surveys/{LOSRV}/verified",

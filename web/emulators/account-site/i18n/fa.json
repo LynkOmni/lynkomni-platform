@@ -369,7 +369,6 @@
   "plan_pro": "پرو",
   "plan_set": "ساخت برنامه سفر",
   "plan_title": "برنامه سفر",
-  "points_at": "{n} امتیاز در {shop}",
   "profile_email": "ایمیل",
   "profile_language": "زبان",
   "profile_name": "نام",
@@ -513,10 +512,7 @@
   "username_change_note": "نام کاربری قدیمی شما همچنان به شما اشاره می‌کند و هرگز به کس دیگری داده نمی‌شود.",
   "username_or_lynkid": "نام کاربری یا LynkID",
   "verified": "تأییدشده",
-  "voucher_at": "کوپن {amount} در {shop}",
-  "wallet_empty": "کیف پول شما خالی است. بلیت‌ها، کوپن‌ها، کدهای eSIM و امتیازهای همه فروشگاه‌ها اینجا نمایش داده می‌شوند.",
   "wallet_points": "امتیازهای وفاداری",
-  "wallet_tickets": "بلیت‌ها",
   "wallet_vouchers": "کوپن‌ها",
   "way_phone": "شمارهٔ تلفن",
   "ws_company": "یک شرکت",
@@ -533,6 +529,10 @@
   "ws_title": "کارهایتان را اداره کنید",
   "yes": "بله",
   "your_businesses": "کسب‌وکارهای شما",
-  "your_lynkid": "LynkID شما"
+  "your_lynkid": "LynkID شما",
+  "page_cards": "کارت‌ها",
+  "page_ideas": "ایده‌ها و امتیازها",
+  "page_names": "نام‌های شما",
+  "page_shopping": "اسکن و پرداخت"
  }
 }

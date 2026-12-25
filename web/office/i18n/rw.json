@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Gifite itariki yo kurangira",
   "wh_write_off_rule": "Gukura mu bubiko bitegereza umuyobozi cyangwa nyiri ubucuruzi, ntibitegereza uwabisabye.",
   "wh_write_offs": "Ibyakuwe mu bubiko",
-  "wh_yes": "Yego"
+  "wh_yes": "Yego",
+  "of_page_rw_members": "Abanyamuryango",
+  "of_page_rw_programme": "Ubudahemuka",
+  "of_page_rw_till": "Ubudahemuka ku kwishyurira"
  }
 }

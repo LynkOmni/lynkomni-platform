@@ -6971,7 +6971,7 @@
   "of_field_birthday": "Compleanno",
   "of_field_deposit": "Acconto",
   "of_field_email": "Email",
-  "of_field_members": "Soci",
+  "of_field_members": "Membri",
   "of_field_ok": "Ha accettato",
   "of_field_phone": "Telefono",
   "of_field_size": "Taglia",
@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Con data di scadenza",
   "wh_write_off_rule": "Una svalutazione attende un responsabile o il titolare, mai chi la chiede.",
   "wh_write_offs": "Svalutazioni",
-  "wh_yes": "Sì"
+  "wh_yes": "Sì",
+  "of_page_rw_members": "Membri",
+  "of_page_rw_programme": "Fedeltà",
+  "of_page_rw_till": "Fedeltà alla cassa"
  }
 }

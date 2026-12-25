@@ -369,7 +369,6 @@
   "plan_pro": "Про",
   "plan_set": "Створити план поїздки",
   "plan_title": "План поїздки",
-  "points_at": "{n} балів у: {shop}",
   "profile_email": "Електронна пошта",
   "profile_language": "Мова",
   "profile_name": "Ім'я",
@@ -513,10 +512,7 @@
   "username_change_note": "Ваше старе ім'я користувача і далі вказує на вас і ніколи не перейде до когось іншого.",
   "username_or_lynkid": "Ім'я користувача або LynkID",
   "verified": "Підтверджено",
-  "voucher_at": "Ваучер на {amount} у: {shop}",
-  "wallet_empty": "Ваш гаманець порожній. Тут з'являться квитки, ваучери, коди eSIM і бали з кожного магазину.",
   "wallet_points": "Бонусні бали",
-  "wallet_tickets": "Квитки",
   "wallet_vouchers": "Ваучери",
   "way_phone": "Номер телефону",
   "ws_company": "Компанія",
@@ -533,6 +529,10 @@
   "ws_title": "Ведіть свої справи",
   "yes": "Так",
   "your_businesses": "Ваші бізнеси",
-  "your_lynkid": "Ваш LynkID"
+  "your_lynkid": "Ваш LynkID",
+  "page_cards": "Картки",
+  "page_ideas": "Ідеї та оцінки",
+  "page_names": "Ваші імена",
+  "page_shopping": "Сканувати й платити"
  }
 }

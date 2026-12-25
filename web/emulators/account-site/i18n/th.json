@@ -369,7 +369,6 @@
   "plan_pro": "โปร",
   "plan_set": "ตั้งแผนการเดินทาง",
   "plan_title": "แผนการเดินทาง",
-  "points_at": "{n} คะแนนที่ {shop}",
   "profile_email": "อีเมล",
   "profile_language": "ภาษา",
   "profile_name": "ชื่อ",
@@ -513,10 +512,7 @@
   "username_change_note": "ชื่อผู้ใช้เดิมยังชี้มาที่คุณ และไม่มีวันตกเป็นของผู้อื่น",
   "username_or_lynkid": "ชื่อผู้ใช้หรือ LynkID",
   "verified": "ยืนยันแล้ว",
-  "voucher_at": "บัตรกำนัล {amount} ที่ {shop}",
-  "wallet_empty": "กระเป๋าเงินของคุณว่าง ตั๋ว บัตรกำนัล รหัส eSIM และคะแนนจากทุกร้านจะแสดงที่นี่",
   "wallet_points": "คะแนนสะสม",
-  "wallet_tickets": "ตั๋ว",
   "wallet_vouchers": "บัตรกำนัล",
   "way_phone": "หมายเลขโทรศัพท์",
   "ws_company": "บริษัท",
@@ -533,6 +529,10 @@
   "ws_title": "ดูแลเรื่องของคุณ",
   "yes": "มี",
   "your_businesses": "ธุรกิจของคุณ",
-  "your_lynkid": "LynkID ของคุณ"
+  "your_lynkid": "LynkID ของคุณ",
+  "page_cards": "บัตร",
+  "page_ideas": "ไอเดียและคะแนน",
+  "page_names": "ชื่อของคุณ",
+  "page_shopping": "สแกนและจ่าย"
  }
 }

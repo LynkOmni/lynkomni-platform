@@ -1226,6 +1226,7 @@
   "ws_wo_title": "A LynkOmni rendszerrel működő eszközök",
   "ws_wo_used": "Ki használja",
   "ws_year": "{price} évente",
-  "ws_yearly": "Éves"
+  "ws_yearly": "Éves",
+  "ws_ck_menu_recent": "Mutassák-e a menük, mit nyitott meg nemrég"
  }
 }

@@ -1578,6 +1578,13 @@
   "your_handle_business": "내 비즈니스 핸들",
   "your_handle_partner": "내 파트너 핸들",
   "your_handle_shop": "내 가게 핸들",
-  "your_handle_user": "내 사용자 이름"
+  "your_handle_user": "내 사용자 이름",
+  "bd_me": "프로필 사진",
+  "bd_me_nobody": "아무도 없음",
+  "bd_me_note": "다른 사람에게는 대신 단순한 그림이 보입니다.",
+  "bd_me_see": "볼 수 있는 사람",
+  "bd_me_wait": "안전 검사가 끝날 때까지 다른 사람에게 보이지 않습니다.",
+  "bd_me_x": "왼쪽 또는 오른쪽으로 이동",
+  "bd_me_y": "위 또는 아래로 이동"
  }
 }

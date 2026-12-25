@@ -369,7 +369,6 @@
   "plan_pro": "专业版",
   "plan_set": "设定行程计划",
   "plan_title": "行程计划",
-  "points_at": "{shop}的 {n} 积分",
   "profile_email": "邮箱",
   "profile_language": "语言",
   "profile_name": "姓名",
@@ -513,10 +512,7 @@
   "username_change_note": "旧用户名仍然指向您，永远不会分配给他人。",
   "username_or_lynkid": "用户名或 LynkID",
   "verified": "已验证",
-  "voucher_at": "{shop}的 {amount} 代金券",
-  "wallet_empty": "您的钱包是空的。各商店的票券、代金券、eSIM 码和积分会显示在这里。",
   "wallet_points": "积分",
-  "wallet_tickets": "票券",
   "wallet_vouchers": "代金券",
   "way_phone": "电话号码",
   "ws_company": "一家公司",
@@ -533,6 +529,10 @@
   "ws_title": "打理你的事务",
   "yes": "有",
   "your_businesses": "您的企业",
-  "your_lynkid": "您的 LynkID"
+  "your_lynkid": "您的 LynkID",
+  "page_cards": "卡片",
+  "page_ideas": "想法和评分",
+  "page_names": "您的姓名",
+  "page_shopping": "扫描付款"
  }
 }

@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "S datumom isteka",
   "wh_write_off_rule": "Otpis čeka voditelja ili vlasnika, nikad osobu koja ga traži.",
   "wh_write_offs": "Otpisi",
-  "wh_yes": "Da"
+  "wh_yes": "Da",
+  "of_page_rw_members": "Članovi",
+  "of_page_rw_programme": "Vjernost",
+  "of_page_rw_till": "Vjernost na blagajni"
  }
 }

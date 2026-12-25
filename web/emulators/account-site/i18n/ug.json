@@ -369,7 +369,6 @@
   "plan_pro": "پىرو",
   "plan_set": "سەپەر پىلانى تۈزۈش",
   "plan_title": "سەپەر پىلانى",
-  "points_at": "{shop} دا {n} نومۇر",
   "profile_email": "ئېلخەت",
   "profile_language": "تىل",
   "profile_name": "ئىسىم",
@@ -513,10 +512,7 @@
   "username_change_note": "كونا ئىشلەتكۈچى نامىڭىز يەنىلا سىزنى كۆرسىتىدۇ ۋە ھەرگىز باشقىلارغا بېرىلمەيدۇ.",
   "username_or_lynkid": "ئىشلەتكۈچى نامى ياكى LynkID",
   "verified": "دەلىللەندى",
-  "voucher_at": "{shop} دا {amount} لىق تالون",
-  "wallet_empty": "ھەميانىڭىز قۇرۇق. ھەر بىر دۇكاننىڭ بېلەتلىرى، تالونلىرى، eSIM كودلىرى ۋە نومۇرلىرى بۇ يەردە كۆرۈنىدۇ.",
   "wallet_points": "سادىقلىق نومۇرلىرى",
-  "wallet_tickets": "بېلەتلەر",
   "wallet_vouchers": "تالونلار",
   "way_phone": "تېلېفون نومۇرى",
   "ws_company": "بىر شىركەت",
@@ -533,6 +529,10 @@
   "ws_title": "ئىشلىرىڭىزنى باشقۇرۇڭ",
   "yes": "ھەئە",
   "your_businesses": "كارخانىلىرىڭىز",
-  "your_lynkid": "سىزنىڭ LynkID ىڭىز"
+  "your_lynkid": "سىزنىڭ LynkID ىڭىز",
+  "page_cards": "كارتىلار",
+  "page_ideas": "پىكىرلەر ۋە باھالار",
+  "page_names": "ئىسىملىرىڭىز",
+  "page_shopping": "سكانېرلاش ۋە تۆلەش"
  }
 }

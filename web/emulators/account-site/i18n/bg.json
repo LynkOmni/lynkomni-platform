@@ -369,7 +369,6 @@
   "plan_pro": "Про",
   "plan_set": "Задаване на план за пътуване",
   "plan_title": "План за пътуване",
-  "points_at": "{n} точки в {shop}",
   "profile_email": "Имейл",
   "profile_language": "Език",
   "profile_name": "Име",
@@ -513,10 +512,7 @@
   "username_change_note": "Старото ви потребителско име продължава да сочи към вас и никога не отива при друг.",
   "username_or_lynkid": "Потребителско име или LynkID",
   "verified": "Проверено",
-  "voucher_at": "Ваучер за {amount} в {shop}",
-  "wallet_empty": "Портфейлът ви е празен. Билетите, ваучерите, eSIM кодовете и точките от всички магазини се появяват тук.",
   "wallet_points": "Точки за лоялност",
-  "wallet_tickets": "Билети",
   "wallet_vouchers": "Ваучери",
   "way_phone": "Телефонен номер",
   "ws_company": "Компания",
@@ -533,6 +529,10 @@
   "ws_title": "Управлявайте делата си",
   "yes": "Да",
   "your_businesses": "Вашите бизнеси",
-  "your_lynkid": "Вашият LynkID"
+  "your_lynkid": "Вашият LynkID",
+  "page_cards": "Карти",
+  "page_ideas": "Идеи и оценки",
+  "page_names": "Вашите имена",
+  "page_shopping": "Сканиране и плащане"
  }
 }

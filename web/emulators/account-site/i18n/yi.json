@@ -369,7 +369,6 @@
   "plan_pro": "פּראָ",
   "plan_set": "שאַפֿן אַ רייזע־פּלאַן",
   "plan_title": "רייזע־פּלאַן",
-  "points_at": "{n} פּונקטן בײַ {shop}",
   "profile_email": "בליצפּאָסט",
   "profile_language": "שפּראַך",
   "profile_name": "נאָמען",
@@ -513,10 +512,7 @@
   "username_change_note": "אײַער אַלטער באַניצער נאָמען ווײַזט ווײַטער אויף אײַך און גייט קיינמאָל נישט צו עמעצן אַנדערש.",
   "username_or_lynkid": "באַניצער נאָמען אָדער LynkID",
   "verified": "באַשטעטיקט",
-  "voucher_at": "{amount} וואַוטשער בײַ {shop}",
-  "wallet_empty": "אײַער בײַטל איז ליידיק. בילעטן, וואַוטשערס, eSIM קאָדן און פּונקטן פֿון יעדער קראָם באַווײַזן זיך דאָ.",
   "wallet_points": "געטרײַשאַפֿט פּונקטן",
-  "wallet_tickets": "בילעטן",
   "wallet_vouchers": "וואַוטשערס",
   "way_phone": "טעלעפֿאָן־נומער",
   "ws_company": "אַ פֿירמע",
@@ -533,6 +529,10 @@
   "ws_title": "פֿירט אײַערע ענינים",
   "yes": "יאָ",
   "your_businesses": "אײַערע געשעפֿטן",
-  "your_lynkid": "אײַער LynkID"
+  "your_lynkid": "אײַער LynkID",
+  "page_cards": "קאַרטלעך",
+  "page_ideas": "געדאַנקען און אָפּשאַצונגען",
+  "page_names": "אײַערע נעמען",
+  "page_shopping": "סקאַנירן און צאָלן"
  }
 }

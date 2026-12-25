@@ -1578,6 +1578,13 @@
   "your_handle_business": "Ditt företags identifierare",
   "your_handle_partner": "Din partneridentifierare",
   "your_handle_shop": "Din butiks identifierare",
-  "your_handle_user": "Ditt användarnamn"
+  "your_handle_user": "Ditt användarnamn",
+  "bd_me": "Profilbild",
+  "bd_me_nobody": "Ingen",
+  "bd_me_note": "Alla andra ser en enkel bild i stället.",
+  "bd_me_see": "Vem som kan se den",
+  "bd_me_wait": "Ingen annan ser den förrän säkerhetskontrollen är klar.",
+  "bd_me_x": "Flytta åt vänster eller höger",
+  "bd_me_y": "Flytta uppåt eller nedåt"
  }
 }

@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Gör en reseplan",
   "plan_title": "Reseplan",
-  "points_at": "{n} poäng hos {shop}",
   "profile_email": "E-post",
   "profile_language": "Språk",
   "profile_name": "Namn",
@@ -513,10 +512,7 @@
   "username_change_note": "Ditt gamla användarnamn fortsätter att peka på dig och går aldrig till någon annan.",
   "username_or_lynkid": "Användarnamn eller LynkID",
   "verified": "Verifierad",
-  "voucher_at": "Värdebevis på {amount} hos {shop}",
-  "wallet_empty": "Din plånbok är tom. Biljetter, värdebevis, eSIM-koder och poäng från alla butiker visas här.",
   "wallet_points": "Lojalitetspoäng",
-  "wallet_tickets": "Biljetter",
   "wallet_vouchers": "Värdebevis",
   "way_phone": "Telefonnummer",
   "ws_company": "Ett företag",
@@ -533,6 +529,10 @@
   "ws_title": "Sköt dina affärer",
   "yes": "Ja",
   "your_businesses": "Dina företag",
-  "your_lynkid": "Ditt LynkID"
+  "your_lynkid": "Ditt LynkID",
+  "page_cards": "Kort",
+  "page_ideas": "Idéer och betyg",
+  "page_names": "Dina namn",
+  "page_shopping": "Skanna och betala"
  }
 }

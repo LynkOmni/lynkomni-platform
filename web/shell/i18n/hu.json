@@ -1578,6 +1578,13 @@
   "your_handle_business": "A vállalkozása azonosítója",
   "your_handle_partner": "A partnerazonosítója",
   "your_handle_shop": "Az üzlete azonosítója",
-  "your_handle_user": "Felhasználóneve"
+  "your_handle_user": "Felhasználóneve",
+  "bd_me": "Profilkép",
+  "bd_me_nobody": "Senki",
+  "bd_me_note": "Mindenki más egy egyszerű képet lát helyette.",
+  "bd_me_see": "Ki láthatja",
+  "bd_me_wait": "Senki más nem látja, amíg a biztonsági ellenőrzés be nem fejeződik.",
+  "bd_me_x": "Mozgatás balra vagy jobbra",
+  "bd_me_y": "Mozgatás felfelé vagy lefelé"
  }
 }

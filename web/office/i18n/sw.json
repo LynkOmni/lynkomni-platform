@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Ina tarehe ya kuisha muda",
   "wh_write_off_rule": "Kufuta bidhaa husubiri meneja au mmiliki, kamwe si aliyeomba.",
   "wh_write_offs": "Bidhaa zilizofutwa",
-  "wh_yes": "Ndiyo"
+  "wh_yes": "Ndiyo",
+  "of_page_rw_members": "Wanachama",
+  "of_page_rw_programme": "Uaminifu",
+  "of_page_rw_till": "Uaminifu kwenye kaunta"
  }
 }

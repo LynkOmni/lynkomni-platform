@@ -6971,7 +6971,7 @@
   "of_field_birthday": "سالگرہ",
   "of_field_deposit": "پیشگی رقم",
   "of_field_email": "ای میل",
-  "of_field_members": "اراکین",
+  "of_field_members": "ارکان",
   "of_field_ok": "قبول کیا",
   "of_field_phone": "فون",
   "of_field_size": "سائز",
@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "میعاد کی تاریخ کے ساتھ",
   "wh_write_off_rule": "تلفی مینیجر یا مالک کا انتظار کرتی ہے، درخواست کرنے والے کا کبھی نہیں۔",
   "wh_write_offs": "تلفیاں",
-  "wh_yes": "ہاں"
+  "wh_yes": "ہاں",
+  "of_page_rw_members": "ارکان",
+  "of_page_rw_programme": "وفاداری",
+  "of_page_rw_till": "کاؤنٹر پر وفاداری"
  }
 }

@@ -1226,6 +1226,7 @@
   "ws_wo_title": "Hardware that works with LynkOmni",
   "ws_wo_used": "Used by",
   "ws_year": "{price} a year",
-  "ws_yearly": "Yearly"
+  "ws_yearly": "Yearly",
+  "ws_ck_menu_recent": "Whether menus show what you opened recently"
  }
 }

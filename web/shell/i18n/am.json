@@ -1578,6 +1578,13 @@
   "your_handle_business": "የንግድዎ መለያ ስም",
   "your_handle_partner": "የአጋርነት መለያ ስምዎ",
   "your_handle_shop": "የሱቅዎ መለያ ስም",
-  "your_handle_user": "የእርስዎ የተጠቃሚ ስም"
+  "your_handle_user": "የእርስዎ የተጠቃሚ ስም",
+  "bd_me": "የመገለጫ ምስል",
+  "bd_me_nobody": "ማንም",
+  "bd_me_note": "ሌሎች ሁሉ በምትኩ ቀላል ሥዕል ያያሉ።",
+  "bd_me_see": "ማን ሊያየው ይችላል",
+  "bd_me_wait": "የደህንነት ምርመራው እስኪያበቃ ድረስ ሌላ ማንም አያየውም።",
+  "bd_me_x": "ወደ ግራ ወይም ቀኝ ያንቀሳቅሱ",
+  "bd_me_y": "ወደ ላይ ወይም ታች ያንቀሳቅሱ"
  }
 }

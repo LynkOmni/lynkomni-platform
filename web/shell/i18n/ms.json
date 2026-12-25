@@ -1578,6 +1578,13 @@
   "your_handle_business": "Pengendali perniagaan anda",
   "your_handle_partner": "Pengendali rakan kongsi anda",
   "your_handle_shop": "Pengendali kedai anda",
-  "your_handle_user": "Nama pengguna anda"
+  "your_handle_user": "Nama pengguna anda",
+  "bd_me": "Gambar profil",
+  "bd_me_nobody": "Tiada sesiapa",
+  "bd_me_note": "Orang lain melihat gambar ringkas sebagai ganti.",
+  "bd_me_see": "Siapa yang boleh melihatnya",
+  "bd_me_wait": "Orang lain tidak melihatnya sehingga semakan keselamatan selesai.",
+  "bd_me_x": "Alih ke kiri atau kanan",
+  "bd_me_y": "Alih ke atas atau bawah"
  }
 }

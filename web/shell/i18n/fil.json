@@ -1578,6 +1578,13 @@
   "your_handle_business": "Ang handle ng negosyo mo",
   "your_handle_partner": "Ang partner handle mo",
   "your_handle_shop": "Ang handle ng tindahan mo",
-  "your_handle_user": "Ang username mo"
+  "your_handle_user": "Ang username mo",
+  "bd_me": "Larawan sa profile",
+  "bd_me_nobody": "Walang sinuman",
+  "bd_me_note": "Payak na larawan ang nakikita ng iba sa halip nito.",
+  "bd_me_see": "Sino ang makakakita nito",
+  "bd_me_wait": "Walang ibang makakakita nito hangga't hindi tapos ang pagsusuri sa kaligtasan.",
+  "bd_me_x": "Igalaw pakaliwa o pakanan",
+  "bd_me_y": "Igalaw pataas o pababa"
  }
 }

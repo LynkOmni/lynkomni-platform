@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Buat pelan perjalanan",
   "plan_title": "Pelan perjalanan",
-  "points_at": "{n} mata di {shop}",
   "profile_email": "E-mel",
   "profile_language": "Bahasa",
   "profile_name": "Nama",
@@ -513,10 +512,7 @@
   "username_change_note": "Nama pengguna lama anda terus menunjuk kepada anda dan tidak akan diberikan kepada orang lain.",
   "username_or_lynkid": "Nama pengguna atau LynkID",
   "verified": "Disahkan",
-  "voucher_at": "Baucar {amount} di {shop}",
-  "wallet_empty": "Dompet anda kosong. Tiket, baucar, kod eSIM dan mata dari setiap kedai muncul di sini.",
   "wallet_points": "Mata ganjaran",
-  "wallet_tickets": "Tiket",
   "wallet_vouchers": "Baucar",
   "way_phone": "Nombor telefon",
   "ws_company": "Syarikat",
@@ -533,6 +529,10 @@
   "ws_title": "Urus hal ehwal anda",
   "yes": "Ya",
   "your_businesses": "Perniagaan anda",
-  "your_lynkid": "LynkID anda"
+  "your_lynkid": "LynkID anda",
+  "page_cards": "Kad",
+  "page_ideas": "Idea dan penilaian",
+  "page_names": "Nama anda",
+  "page_shopping": "Imbas dan bayar"
  }
 }

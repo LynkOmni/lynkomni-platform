@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "With expiry date",
   "wh_write_off_rule": "A write-off waits for a manager or the owner, never the person asking.",
   "wh_write_offs": "Write-offs",
-  "wh_yes": "Yes"
+  "wh_yes": "Yes",
+  "of_page_rw_members": "Members",
+  "of_page_rw_programme": "Loyalty",
+  "of_page_rw_till": "Loyalty at the till"
  }
 }

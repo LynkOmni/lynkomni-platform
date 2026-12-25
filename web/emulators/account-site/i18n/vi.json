@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Tạo kế hoạch chuyến đi",
   "plan_title": "Kế hoạch chuyến đi",
-  "points_at": "{n} điểm tại {shop}",
   "profile_email": "Email",
   "profile_language": "Ngôn ngữ",
   "profile_name": "Tên",
@@ -513,10 +512,7 @@
   "username_change_note": "Tên người dùng cũ vẫn trỏ về bạn và không bao giờ được giao cho người khác.",
   "username_or_lynkid": "Tên người dùng hoặc LynkID",
   "verified": "Đã xác minh",
-  "voucher_at": "Phiếu {amount} tại {shop}",
-  "wallet_empty": "Ví của bạn trống. Vé, phiếu quà tặng, mã eSIM và điểm từ mọi cửa hàng sẽ hiện ở đây.",
   "wallet_points": "Điểm thưởng",
-  "wallet_tickets": "Vé",
   "wallet_vouchers": "Phiếu quà tặng",
   "way_phone": "Số điện thoại",
   "ws_company": "Một công ty",
@@ -533,6 +529,10 @@
   "ws_title": "Quản lý việc của bạn",
   "yes": "Có",
   "your_businesses": "Doanh nghiệp của bạn",
-  "your_lynkid": "LynkID của bạn"
+  "your_lynkid": "LynkID của bạn",
+  "page_cards": "Thẻ",
+  "page_ideas": "Ý tưởng và đánh giá",
+  "page_names": "Các tên của bạn",
+  "page_shopping": "Quét và thanh toán"
  }
 }

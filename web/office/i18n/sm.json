@@ -6971,7 +6971,7 @@
   "of_field_birthday": "Aso fanau",
   "of_field_deposit": "Tupe muamua",
   "of_field_email": "Imeli",
-  "of_field_members": "Sui auai",
+  "of_field_members": "Sui",
   "of_field_ok": "Na talia",
   "of_field_phone": "Telefoni",
   "of_field_size": "Lapoa",
@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "E i ai le aso e uma ai",
   "wh_write_off_rule": "O le tapeina e faʻatali i se pule poʻo le pule autu, ae le o le tagata na fesili.",
   "wh_write_offs": "Aitalafu ua soloia",
-  "wh_yes": "Ioe"
+  "wh_yes": "Ioe",
+  "of_page_rw_members": "Sui",
+  "of_page_rw_programme": "Faʻamaoni",
+  "of_page_rw_till": "Faamaoni i le teutupe"
  }
 }

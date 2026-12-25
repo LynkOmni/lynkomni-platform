@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Med utgångsdatum",
   "wh_write_off_rule": "En avskrivning väntar på en chef eller ägaren, aldrig den som frågar.",
   "wh_write_offs": "Avskrivningar av fordringar",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "of_page_rw_members": "Medlemmar",
+  "of_page_rw_programme": "Lojalitet",
+  "of_page_rw_till": "Lojalitet vid kassan"
  }
 }

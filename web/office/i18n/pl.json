@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Z datą ważności",
   "wh_write_off_rule": "Odpis czeka na kierownika lub właściciela, nigdy na osobę, która o niego prosi.",
   "wh_write_offs": "Odpisy",
-  "wh_yes": "Tak"
+  "wh_yes": "Tak",
+  "of_page_rw_members": "Członkowie",
+  "of_page_rw_programme": "Lojalność",
+  "of_page_rw_till": "Lojalność przy kasie"
  }
 }

@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "עם תאריך תפוגה",
   "wh_write_off_rule": "מחיקה ממתינה למנהל או לבעלים, לעולם לא למבקש.",
   "wh_write_offs": "מחיקות",
-  "wh_yes": "כן"
+  "wh_yes": "כן",
+  "of_page_rw_members": "חברים",
+  "of_page_rw_programme": "נאמנות",
+  "of_page_rw_till": "מועדון לקוחות בקופה"
  }
 }

@@ -369,7 +369,6 @@
   "plan_pro": "פרו",
   "plan_set": "יצירת תוכנית נסיעה",
   "plan_title": "תוכנית נסיעה",
-  "points_at": "{n} נקודות ב-{shop}",
   "profile_email": "אימייל",
   "profile_language": "שפה",
   "profile_name": "שם",
@@ -513,10 +512,7 @@
   "username_change_note": "שם המשתמש הישן שלך ממשיך להצביע עליך ולעולם לא יעבור לאדם אחר.",
   "username_or_lynkid": "שם משתמש או LynkID",
   "verified": "מאומת",
-  "voucher_at": "שובר של {amount} ב-{shop}",
-  "wallet_empty": "הארנק שלך ריק. כרטיסים, שוברים, קודי eSIM ונקודות מכל חנות מופיעים כאן.",
   "wallet_points": "נקודות נאמנות",
-  "wallet_tickets": "כרטיסים",
   "wallet_vouchers": "שוברים",
   "way_phone": "מספר טלפון",
   "ws_company": "חברה",
@@ -533,6 +529,10 @@
   "ws_title": "נהלו את העניינים שלכם",
   "yes": "כן",
   "your_businesses": "העסקים שלך",
-  "your_lynkid": "ה-LynkID שלך"
+  "your_lynkid": "ה-LynkID שלך",
+  "page_cards": "כרטיסים",
+  "page_ideas": "רעיונות ודירוגים",
+  "page_names": "השמות שלך",
+  "page_shopping": "סריקה ותשלום"
  }
 }

@@ -6971,7 +6971,7 @@
   "of_field_birthday": "誕生日",
   "of_field_deposit": "前受金",
   "of_field_email": "メール",
-  "of_field_members": "会員",
+  "of_field_members": "メンバー",
   "of_field_ok": "受け入れた",
   "of_field_phone": "電話",
   "of_field_size": "サイズ",
@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "有効期限あり",
   "wh_write_off_rule": "評価損はマネージャーかオーナーを待ちます。申請者が承認することはありません。",
   "wh_write_offs": "評価損",
-  "wh_yes": "はい"
+  "wh_yes": "はい",
+  "of_page_rw_members": "メンバー",
+  "of_page_rw_programme": "ポイント",
+  "of_page_rw_till": "レジでのポイント"
  }
 }

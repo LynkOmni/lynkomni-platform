@@ -1578,6 +1578,13 @@
   "your_handle_business": "L'identifiant de votre entreprise",
   "your_handle_partner": "Votre identifiant de partenaire",
   "your_handle_shop": "L'identifiant de votre boutique",
-  "your_handle_user": "Votre nom d'utilisateur"
+  "your_handle_user": "Votre nom d'utilisateur",
+  "bd_me": "Photo de profil",
+  "bd_me_nobody": "Personne",
+  "bd_me_note": "Les autres voient une image simple à la place.",
+  "bd_me_see": "Qui peut la voir",
+  "bd_me_wait": "Personne d'autre ne la voit avant la fin du contrôle de sécurité.",
+  "bd_me_x": "Déplacer à gauche ou à droite",
+  "bd_me_y": "Déplacer vers le haut ou le bas"
  }
 }

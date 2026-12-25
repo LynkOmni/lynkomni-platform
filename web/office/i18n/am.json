@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "የማብቂያ ቀን ያለው",
   "wh_write_off_rule": "ስረዛ ሥራ አስኪያጅን ወይም ባለቤቱን ይጠብቃል፣ ጠያቂውን ፈጽሞ አይደለም።",
   "wh_write_offs": "ስረዛዎች",
-  "wh_yes": "አዎ"
+  "wh_yes": "አዎ",
+  "of_page_rw_members": "አባላት",
+  "of_page_rw_programme": "ታማኝነት",
+  "of_page_rw_till": "በክፍያ ቦታ ታማኝነት"
  }
 }

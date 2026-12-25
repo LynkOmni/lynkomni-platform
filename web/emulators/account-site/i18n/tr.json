@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Yolculuk planı oluştur",
   "plan_title": "Yolculuk planı",
-  "points_at": "{shop} için {n} puan",
   "profile_email": "E-posta",
   "profile_language": "Dil",
   "profile_name": "Ad",
@@ -513,10 +512,7 @@
   "username_change_note": "Eski kullanıcı adınız size yönlendirmeye devam eder ve asla başkasına verilmez.",
   "username_or_lynkid": "Kullanıcı adı veya LynkID",
   "verified": "Doğrulandı",
-  "voucher_at": "{shop} için {amount} kupon",
-  "wallet_empty": "Cüzdanınız boş. Her mağazadan biletler, kuponlar, eSIM kodları ve puanlar burada görünür.",
   "wallet_points": "Sadakat puanları",
-  "wallet_tickets": "Biletler",
   "wallet_vouchers": "Kuponlar",
   "way_phone": "Telefon numarası",
   "ws_company": "Bir şirket",
@@ -533,6 +529,10 @@
   "ws_title": "İşlerinizi yönetin",
   "yes": "Evet",
   "your_businesses": "İşletmeleriniz",
-  "your_lynkid": "LynkID'niz"
+  "your_lynkid": "LynkID'niz",
+  "page_cards": "Kartlar",
+  "page_ideas": "Fikirler ve puanlar",
+  "page_names": "Adlarınız",
+  "page_shopping": "Tara ve öde"
  }
 }

@@ -1578,6 +1578,13 @@
   "your_handle_business": "Ruranaykipa riqsichiq sutin",
   "your_handle_partner": "Yanapakuq riqsichiq sutiyki",
   "your_handle_shop": "Tiendaykipa riqsichiq sutin",
-  "your_handle_user": "Usuario sutiyki"
+  "your_handle_user": "Usuario sutiyki",
+  "bd_me": "Perfil rikch'a",
+  "bd_me_nobody": "Mana pipas",
+  "bd_me_note": "Wakinkunaqa rantinpi huk ch'uya rikch'ata rikunku.",
+  "bd_me_see": "Pi rikuyta atin",
+  "bd_me_wait": "Mana hukpas rikunchu qhali kay qhaway tukukunankama.",
+  "bd_me_x": "Lluq'iman utaq pañaman kuyuchiy",
+  "bd_me_y": "Hanaqman utaq uraman kuyuchiy"
  }
 }

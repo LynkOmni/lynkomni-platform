@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Buat rencana perjalanan",
   "plan_title": "Rencana perjalanan",
-  "points_at": "{n} poin di {shop}",
   "profile_email": "Email",
   "profile_language": "Bahasa",
   "profile_name": "Nama",
@@ -513,10 +512,7 @@
   "username_change_note": "Nama pengguna lama Anda tetap mengarah ke Anda dan tidak pernah diberikan kepada orang lain.",
   "username_or_lynkid": "Nama pengguna atau LynkID",
   "verified": "Terverifikasi",
-  "voucher_at": "Voucher {amount} di {shop}",
-  "wallet_empty": "Dompet Anda kosong. Tiket, voucher, kode eSIM, dan poin dari setiap toko muncul di sini.",
   "wallet_points": "Poin loyalitas",
-  "wallet_tickets": "Tiket",
   "wallet_vouchers": "Voucher",
   "way_phone": "Nomor telepon",
   "ws_company": "Perusahaan",
@@ -533,6 +529,10 @@
   "ws_title": "Kelola urusan Anda",
   "yes": "Ya",
   "your_businesses": "Bisnis Anda",
-  "your_lynkid": "LynkID Anda"
+  "your_lynkid": "LynkID Anda",
+  "page_cards": "Kartu",
+  "page_ideas": "Ide dan penilaian",
+  "page_names": "Nama Anda",
+  "page_shopping": "Pindai dan bayar"
  }
 }

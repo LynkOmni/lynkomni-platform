@@ -1578,6 +1578,13 @@
   "your_handle_business": "Le faailoa o lau pisinisi",
   "your_handle_partner": "Lou faailoa paaga",
   "your_handle_shop": "Le faailoa o lau faleoloa",
-  "your_handle_user": "Lou igoa faʻaaoga"
+  "your_handle_user": "Lou igoa faʻaaoga",
+  "bd_me": "Ata o le talaaga",
+  "bd_me_nobody": "Leai se tasi",
+  "bd_me_note": "E vaʻaia e isi uma se ata faigofie na lo lena.",
+  "bd_me_see": "O ai e mafai ona vaʻai i ai",
+  "bd_me_wait": "E leai se isi e vaʻai i ai seʻia uma le siaki o le saogalemu.",
+  "bd_me_x": "Faʻagaoioi i le agavale poʻo le taumatau",
+  "bd_me_y": "Faʻagaoioi i luga poʻo lalo"
  }
 }

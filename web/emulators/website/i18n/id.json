@@ -1226,6 +1226,7 @@
   "ws_wo_title": "Perangkat yang cocok dengan LynkOmni",
   "ws_wo_used": "Dipakai oleh",
   "ws_year": "{price} per tahun",
-  "ws_yearly": "Tahunan"
+  "ws_yearly": "Tahunan",
+  "ws_ck_menu_recent": "Apakah menu menampilkan yang baru saja Anda buka"
  }
 }

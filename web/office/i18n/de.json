@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Mit Ablaufdatum",
   "wh_write_off_rule": "Eine Abschreibung wartet auf eine Führungskraft oder den Inhaber, nie auf die beantragende Person.",
   "wh_write_offs": "Abschreibungen",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "of_page_rw_members": "Mitglieder",
+  "of_page_rw_programme": "Treue",
+  "of_page_rw_till": "Treuepunkte an der Kasse"
  }
 }

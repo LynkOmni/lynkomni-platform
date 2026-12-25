@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Cu dată de expirare",
   "wh_write_off_rule": "O scoatere din evidență așteaptă un manager sau proprietarul, niciodată persoana care cere.",
   "wh_write_offs": "Anulări de creanțe",
-  "wh_yes": "Da"
+  "wh_yes": "Da",
+  "of_page_rw_members": "Membri",
+  "of_page_rw_programme": "Fidelizare",
+  "of_page_rw_till": "Fidelitate la casă"
  }
 }

@@ -369,7 +369,6 @@
   "plan_pro": "پرو",
   "plan_set": "سفر جو منصوبو ٺاهيو",
   "plan_title": "سفر جو منصوبو",
-  "points_at": "{shop} تي {n} پوائنٽ",
   "profile_email": "اي ميل",
   "profile_language": "ٻولي",
   "profile_name": "نالو",
@@ -513,10 +512,7 @@
   "username_change_note": "توهان جو پراڻو يوزرنيم اڃا به توهان ڏانهن اشارو ڪري ٿو ۽ ڪڏهن به ڪنهن ٻئي کي نه ڏنو ويندو.",
   "username_or_lynkid": "يوزرنيم يا LynkID",
   "verified": "تصديق ٿيل",
-  "voucher_at": "{shop} تي {amount} جو واؤچر",
-  "wallet_empty": "توهان جو والٽ خالي آهي. هر دڪان جون ٽڪيٽون، واؤچر، eSIM ڪوڊ ۽ پوائنٽ هتي نظر اچن ٿا.",
   "wallet_points": "وفاداري پوائنٽ",
-  "wallet_tickets": "ٽڪيٽون",
   "wallet_vouchers": "واؤچر",
   "way_phone": "فون نمبر",
   "ws_company": "هڪ ڪمپني",
@@ -533,6 +529,10 @@
   "ws_title": "پنهنجا معاملا سنڀاليو",
   "yes": "ها",
   "your_businesses": "توهان جا ڪاروبار",
-  "your_lynkid": "توهان جي LynkID"
+  "your_lynkid": "توهان جي LynkID",
+  "page_cards": "ڪارڊ",
+  "page_ideas": "خيال ۽ درجه بنديون",
+  "page_names": "توهان جا نالا",
+  "page_shopping": "اسڪين ڪريو ۽ ادا ڪريو"
  }
 }

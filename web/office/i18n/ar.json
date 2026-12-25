@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "بتاريخ انتهاء",
   "wh_write_off_rule": "الشطب ينتظر مديرًا أو المالك، لا من طلبه أبدًا.",
   "wh_write_offs": "الشطب",
-  "wh_yes": "نعم"
+  "wh_yes": "نعم",
+  "of_page_rw_members": "الأعضاء",
+  "of_page_rw_programme": "الولاء",
+  "of_page_rw_till": "الولاء عند الدفع"
  }
 }

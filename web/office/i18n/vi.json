@@ -10163,6 +10163,9 @@
   "wh_with_expiry": "Có hạn sử dụng",
   "wh_write_off_rule": "Hủy hàng chờ quản lý hoặc chủ sở hữu, không bao giờ là người đề nghị.",
   "wh_write_offs": "Hủy hàng",
-  "wh_yes": "Có"
+  "wh_yes": "Có",
+  "of_page_rw_members": "Thành viên",
+  "of_page_rw_programme": "Khách hàng thân thiết",
+  "of_page_rw_till": "Tích điểm tại quầy"
  }
 }

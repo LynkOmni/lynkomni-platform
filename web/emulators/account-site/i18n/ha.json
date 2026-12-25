@@ -369,7 +369,6 @@
   "plan_pro": "Pro",
   "plan_set": "Saita shirin tafiya",
   "plan_title": "Shirin tafiya",
-  "points_at": "Maki {n} a {shop}",
   "profile_email": "Imel",
   "profile_language": "Harshe",
   "profile_name": "Suna",
@@ -513,10 +512,7 @@
   "username_change_note": "Tsohon sunan mai amfaninku yana ci gaba da nuna ku kuma ba zai taɓa zuwa ga wani ba.",
   "username_or_lynkid": "Sunan mai amfani ko LynkID",
   "verified": "An tabbatar",
-  "voucher_at": "Takardar rangwame ta {amount} a {shop}",
-  "wallet_empty": "Walat ɗinku babu komai. Tikiti, takardun rangwame, lambobin eSIM da maki daga kowane shago suna bayyana a nan.",
   "wallet_points": "Maki na aminci",
-  "wallet_tickets": "Tikiti",
   "wallet_vouchers": "Takardun rangwame",
   "way_phone": "Lambar waya",
   "ws_company": "Kamfani",
@@ -533,6 +529,10 @@
   "ws_title": "Gudanar da al'amuranka",
   "yes": "I",
   "your_businesses": "Kasuwancinku",
-  "your_lynkid": "LynkID ɗinku"
+  "your_lynkid": "LynkID ɗinku",
+  "page_cards": "Katuna",
+  "page_ideas": "Shawarwari da ƙima",
+  "page_names": "Sunayenka",
+  "page_shopping": "Duba ka biya"
  }
 }

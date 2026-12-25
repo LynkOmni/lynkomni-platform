@@ -369,7 +369,6 @@
   "plan_pro": "ப்ரோ",
   "plan_set": "பயணத் திட்டம் அமை",
   "plan_title": "பயணத் திட்டம்",
-  "points_at": "{shop}-இல் {n} புள்ளிகள்",
   "profile_email": "மின்னஞ்சல்",
   "profile_language": "மொழி",
   "profile_name": "பெயர்",
@@ -513,10 +512,7 @@
   "username_change_note": "உங்கள் பழைய பயனர்பெயர் தொடர்ந்து உங்களையே குறிக்கும், வேறு யாருக்கும் ஒருபோதும் போகாது.",
   "username_or_lynkid": "பயனர்பெயர் அல்லது LynkID",
   "verified": "சரிபார்க்கப்பட்டது",
-  "voucher_at": "{shop}-இல் {amount} வவுச்சர்",
-  "wallet_empty": "உங்கள் பணப்பை காலியாக உள்ளது. ஒவ்வொரு கடையின் டிக்கெட்டுகள், வவுச்சர்கள், eSIM குறியீடுகள், புள்ளிகள் இங்கே தோன்றும்.",
   "wallet_points": "விசுவாசப் புள்ளிகள்",
-  "wallet_tickets": "டிக்கெட்டுகள்",
   "wallet_vouchers": "வவுச்சர்கள்",
   "way_phone": "தொலைபேசி எண்",
   "ws_company": "நிறுவனம்",
@@ -533,6 +529,10 @@
   "ws_title": "உங்கள் விவகாரங்கள்",
   "yes": "ஆம்",
   "your_businesses": "உங்கள் வணிகங்கள்",
-  "your_lynkid": "உங்கள் LynkID"
+  "your_lynkid": "உங்கள் LynkID",
+  "page_cards": "அட்டைகள்",
+  "page_ideas": "யோசனைகளும் மதிப்பீடுகளும்",
+  "page_names": "உங்கள் பெயர்கள்",
+  "page_shopping": "ஸ்கேன் செய்து செலுத்து"
  }
 }

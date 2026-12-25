@@ -369,7 +369,6 @@
   "plan_pro": "پرۆ",
   "plan_set": "پلانی گەشت دابنێ",
   "plan_title": "پلانی گەشت",
-  "points_at": "{n} خاڵ لە {shop}",
   "profile_email": "ئیمەیڵ",
   "profile_language": "زمان",
   "profile_name": "ناو",
@@ -513,10 +512,7 @@
   "username_change_note": "ناوی بەکارهێنەری کۆنەکەت هەر ئاماژە بە تۆ دەکات و هەرگیز نادرێت بە کەسێکی تر.",
   "username_or_lynkid": "ناوی بەکارهێنەر یان LynkID",
   "verified": "سەلمێنراو",
-  "voucher_at": "ڤاوچەری {amount} لە {shop}",
-  "wallet_empty": "جزدانەکەت بەتاڵە. بلیت، ڤاوچەر، کۆدی eSIM و خاڵەکانی هەموو دوکانێک لێرە دەردەکەون.",
   "wallet_points": "خاڵەکانی دڵسۆزی",
-  "wallet_tickets": "بلیتەکان",
   "wallet_vouchers": "ڤاوچەرەکان",
   "way_phone": "ژمارەی تەلەفۆن",
   "ws_company": "کۆمپانیایەک",
@@ -533,6 +529,10 @@
   "ws_title": "کاروبارەکانت بەڕێوەببە",
   "yes": "بەڵێ",
   "your_businesses": "بازرگانییەکانت",
-  "your_lynkid": "LynkID ـەکەت"
+  "your_lynkid": "LynkID ـەکەت",
+  "page_cards": "کارتەکان",
+  "page_ideas": "بیرۆکە و هەڵسەنگاندن",
+  "page_names": "ناوەکانت",
+  "page_shopping": "سکان بکە و پارە بدە"
  }
 }
