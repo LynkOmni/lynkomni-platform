@@ -4,12 +4,14 @@ day through LynkFlow (ads-own-rules) and only tell, lower or pause."""
 import time
 from bisect import bisect_left
 
-from core import ad_control as C, ad_formats as F
+from core import ad_control as C, ad_formats as F, enterprise as ENT
 from core.ad_campaign import C as CAMP
 
 
 class AdControl:
-    def __init__(self, outside): self.x, self.roles, self.lines, self.asks, self.past, self.rules, self.n = outside, {}, {}, {}, [], {}, 0; self.clients, self.at = {}, {}
+    def __init__(self, outside):
+        self.x, self.roles, self.lines, self.asks, self.past, self.rules, self.n = outside, {}, {}, {}, [], {}, 0; self.clients, self.at = {}, {}
+        self.flows, self.titles, self.gone = {}, {}, {}
 
     def role(self, who):
         """The first person of a business is its owner; anybody added later only looks until the owner gives them a role. Working for a client,
@@ -111,8 +113,39 @@ class AdControl:
 
     def _others(self, org, who): return [p for p, o in self.x.p.ad_sales.desk.teams.items() if o == org and C.may_decide(self.role(p), who, p)]
     def _ask(self, org, who, what, camp, was, now, run=None):
-        self.n += 1; self.asks[self.n] = {"n": self.n, "org": org, "who": who, "what": what, "campaign": camp, "was": was, "now": now, "at": time.time(), "run": run}
+        self.n += 1; self.asks[self.n] = {"n": self.n, "org": org, "who": who, "what": what, "campaign": camp, "was": was, "now": now, "at": time.time(), "run": run, "yes": [], "steps": self._steps(org, now) if what in ("start", "budget") else []}
         self.x._log("adcontrol.asked", n=self.n, who=who, what=what, campaign=camp); return "asked"
+
+    # ---- several steps for a large budget, on the rules of core/enterprise.py (a large organisation's own approval flow)
+    def flow(self, who, steps):
+        """steps: [{role: a title, from_minor: the total in cents it starts from, stand_in: the title that may step in}], in order. It comes on top
+        of the second person and never replaces it. Changing one that stands needs a second person too, when there is one."""
+        org = self.x._org(who); self._may(who, "settings"); was = self.flows.get(org, [])
+        if self.x._row(org)["plan"] != "max": raise PermissionError("plan")
+        if any(not s.get("role") or type(s.get("from_minor", 0)) is not int or s.get("from_minor", 0) < 0 for s in steps): raise ValueError("steps")
+        ENT.flow_steps(steps, 0); steps = [dict(s) for s in steps]                         # not more steps than the register allows
+        if was and self._others(org, who): return self._ask(org, who, "flow", "", len(was), len(steps), lambda: self._set_flow(org, steps))
+        self._set_flow(org, steps); self._keep(org, who, "flow", "", len(was), len(steps)); return ""
+    def _set_flow(self, org, steps): self.flows[org] = steps; return org, None
+
+    def title(self, who, person, title):
+        org = self.x._org(who); self._may(who, "settings")
+        if self.x._org(person) != org: raise PermissionError("not_yours")
+        self._keep(org, who, "title", "", self.titles.get((org, person), ""), title, person=person); self.titles[(org, person)] = title
+
+    def away(self, who, until, person=None):
+        """A person is away until a moment (0: back again), said by themselves or by the owner."""
+        org = self.x._org(who); p = person or who
+        if p != who: self._may(who, "settings")
+        if self.x._org(p) != org: raise PermissionError("not_yours")
+        self._keep(org, who, "away", "", int(self.gone.get((org, p), 0)), int(until), person=p); self.gone[(org, p)] = until
+
+    def _steps(self, org, total): return ENT.flow_steps(self.flows.get(org, []), total)
+    def _step(self, who, a, now):
+        """Whether this person may give the next yes: "" or why not."""
+        org = a["org"]; n = len(a["yes"]); t = a["steps"][n]["role"] if n < len(a["steps"]) else ""; mine = [p for (o, p), x in self.titles.items() if o == org and x == t and self.x.p.ad_sales.desk.teams.get(p) == org]
+        r = ENT.may_approve(a["steps"], a["yes"], a["who"], who, self.titles.get((org, who), ""), bool(mine) and all(self.gone.get((org, p), 0) > now for p in mine))
+        return "" if r["ok"] else {"preparer": "own", "already_approved": "twice"}.get(r["why"], "role")
 
     def open(self, who, now=None):
         org, now = self.x._org(who), time.time() if now is None else now
@@ -123,9 +156,13 @@ class AdControl:
         """The second person's word. Returns "" when done, "own" for the asker, "gone" when it is over or something changed since."""
         org = self.x._org(who); self.open(who, now); a = self.asks.get(n)
         if not a or a["org"] != org: return "gone"
-        if not C.may_decide(self.role(who), a["who"], who): return "own" if who == a["who"] else "role"
+        if a.get("steps"):
+            if (why := self._step(who, a, time.time() if now is None else now)): return why
+            if yes and len(a["yes"]) + 1 < len(a["steps"]): a["yes"].append({"who": who, "at": time.time() if now is None else now}); self.x._log("adcontrol.step", n=n, who=who, step=len(a["yes"])); return "next"
+        elif not C.may_decide(self.role(who), a["who"], who): return "own" if who == a["who"] else "role"
         del self.asks[n]; self.x._log("adcontrol.decided", n=n, who=who, yes=yes)
         if not yes: return ""
+        if a["what"] == "flow": a["run"](); self._keep(org, a["who"], "flow", "", a["was"], a["now"], second=who); return ""
         if a["what"] == "line": self._keep(org, a["who"], "line", "", a["was"], a["now"], second=who); self.lines[org] = a["now"]; return ""
         if a["what"] == "budget": return self._budget(a["who"], a["campaign"], a["now"], who) if self._goal(a["campaign"]) == a["was"] else "gone"
         i, left = a["run"](); self._keep(org, a["who"], "start", i or "", 0, a["now"], second=who); return "" if i else "gone"
@@ -134,7 +171,7 @@ class AdControl:
     def start(self, who, total, run):
         """run(): starts the campaign and returns (id, ...). Runs now, or waits for the second person ("asked")."""
         org = self.x._org(who); self._may(who, "start")
-        if C.needs(self.role(who), total, self.lines.get(org)): return self._ask(org, who, "start", "", 0, total, run), None
+        if C.needs(self.role(who), total, self.lines.get(org)) or self._steps(org, total): return self._ask(org, who, "start", "", 0, total, run), None
         r = run()
         if r[0]: self._keep(org, who, "start", r[0], 0, total)
         return "", r
@@ -151,7 +188,7 @@ class AdControl:
     def budget(self, who, i, total):
         c = self._here(who, i); self._may(who, "budget"); was = self._goal(i)
         if total < CAMP["least"] or total == was: return "least" if total < CAMP["least"] else "same"
-        if C.needs(self.role(who), total - was, self.lines.get(c["org"])): return self._ask(c["org"], who, "budget", i, was, total)
+        if C.needs(self.role(who), total - was, self.lines.get(c["org"])) or (total > was and self._steps(c["org"], total)): return self._ask(c["org"], who, "budget", i, was, total)
         return self._budget(who, i, total)
 
     def caps(self, who, day=None, month=None, today=None):

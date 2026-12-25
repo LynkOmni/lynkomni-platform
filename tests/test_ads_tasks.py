@@ -2,6 +2,7 @@
 practice platforms. The expected figures are worked by hand first and stand beside each check. What is not here has not been run."""
 import os, random, unittest
 from fractions import Fraction as Fr
+from unittest import mock
 
 from core import ad_learn as L, ad_lift as H, ad_reach as Q, ad_share as S
 from services.ad_platforms import SandboxAdPlatform
@@ -180,6 +181,21 @@ class World(unittest.TestCase):
         with self.assertRaises(PermissionError): self.x._mine("p1", camp["c1"])
         self.assertEqual((len(c.overview("boss")), c.overview("spy")), (500, []))
         with self.assertRaises(PermissionError): c.assign("spy", "c1", [])
+
+    def test_ads_27_five_million_four_steps_and_one_away(self):
+        # from $10,000 the team lead, from $100,000 marketing, from $1,000,000 finance (its deputy when away), from $3,000,000 the board. Ana prepares $5,000,000: four different people, in this order
+        self.world(["google"]); c, t = self.x.control, self.p.ad_sales.team; now = 1_800_000_000; who = {"ana": "marketing", "lea": "lead", "mia": "marketing", "fin": "finance", "dep": "deputy", "bo": "board"}
+        for p, title in who.items(): t(p, "m1"); c.give("una", p, "manager"); c.title("una", p, title)
+        steps = [{"role": "lead", "from_minor": 1_000_000}, {"role": "marketing", "from_minor": 10_000_000}, {"role": "finance", "from_minor": 100_000_000, "stand_in": "deputy"}, {"role": "board", "from_minor": 300_000_000}]; self.assertEqual(c.flow("una", steps), "")
+        go = lambda p, n: c.start(p, n, lambda: self.x.start(p, "Plan", BRIEF, ["google_search"], n)); self.assertEqual(go("ana", 999_999)[0], ""); say = lambda p, n, yes=True, at=now: c.decide(p, n, yes, at)              # noqa: E731
+        with mock.patch("time.time", return_value=now): self.assertEqual(go("ana", 500_000_000)[0], "asked"); n = c.open("lea", now)[0]["n"]
+        self.assertEqual(say("mia", n), "role"); self.assertEqual(say("lea", n), "next"); self.assertEqual(say("ana", n), "own"); self.assertEqual(say("lea", n), "twice"); self.assertEqual(say("mia", n), "next")                # Ana is marketing too, but never for her own
+        self.assertEqual(say("dep", n), "role"); c.away("fin", now + 86_400); self.assertEqual(say("bo", n), "role"); self.assertEqual(say("dep", n), "next"); self.assertEqual(sum(w["whole"] for w in self.x.camps.values()), 999_999)      # the deputy only while finance is away; nothing runs before the last yes
+        self.assertEqual(say("bo", n), ""); i = next(k for k, v in self.x.camps.items() if v["whole"] == 500_000_000); self.assertEqual([p["step"] for p in self.log("adcontrol.step")], [1, 2, 3]); self.assertEqual(c.history("una", i)[0]["who"], "ana")
+        c.away("fin", 0)
+        with mock.patch("time.time", return_value=now): self.assertEqual(c.budget("ana", i, 600_000_000), "asked"); n = c.open("lea", now)[0]["n"]
+        say("lea", n); say("mia", n); self.assertEqual(say("dep", n), "role"); self.assertEqual(say("fin", n, False), ""); self.assertEqual(self.x.camps[i]["whole"], 500_000_000)      # back again: only finance, and one no ends it
+        self.assertEqual(c.budget("ana", i, 400_000_000), ""); self.assertEqual(c.flow("una", []), "asked"); self.assertEqual(len(c.flows["m1"]), 4)                                                                       # less money needs nobody; taking the steps away does
 
     def test_ads_28_twelve_hundred_shops_share_60_to_40(self):
         # three months of $100,000.01, $77,777.77 and $1.99 = $177,779.77. The head office has 800 of 2,000 parts. Every month's drafts and what was sent before must add up, to the cent
