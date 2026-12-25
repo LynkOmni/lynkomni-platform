@@ -121,6 +121,31 @@ class Cloud(unittest.TestCase):
         q.connect_google("m", "a.example", "owner", True, "secret://x"); q.end_google("m", "a.example", "owner"); self.assertIsNone(q._site("m", "a.example")["google_ref"])
         with self.assertRaises(LookupError): q._site("other", "a.example")
 
+    def test_counter_keeps_totals_and_nobody(self):
+        v = json.loads(Path(ROOT, "contract", "vectors", "query.v1.json").read_text(encoding="utf-8"))
+        for a, b in v["pages"]: self.assertEqual(Q.clean_page(a), b)
+        for a, b in v["typed"]: self.assertEqual(Q.clean_word(a), b, a)
+        q = Q.QueryCloud(platform(), visit=lambda a: answer(body=b"lynkquery-abc123xyz")); q.add_site("m", "https://a.example/")
+        with self.assertRaises(PermissionError): q.switch_on("m", "a.example", "owner")
+        q.prove("m", "a.example", "lynkquery-abc123xyz")
+        with self.assertRaises(PermissionError): q.switch_on("m", "a.example", "manager")
+        k = q.switch_on("m", "a.example", "owner"); self.assertEqual(k, q.switch_on("m", "a.example", "owner"))
+        ok = {"page": "/rye?x=1", "kind_of_source": "search", "kind_of_device": "phone", "first": True}; T = 1798156800
+        send = lambda b=ok, o="https://www.a.example", ua="Mozilla/5.0", key=k: q.count(key, o, ua, json.dumps(b).encode() if isinstance(b, dict) else b, now=T)
+        send(); send({**ok, "first": False}); before = q.visits("m", "a.example", "2026-12-01", "2026-12-31")
+        self.assertEqual(before, {"/rye": {"visits": 1, "views": 2}}); self.assertEqual(q.visits("m", "a.example", "2026-12-01", "2026-12-31", "source"), {"inside": {"visits": 0, "views": 1}, "search": {"visits": 1, "views": 1}})
+        for bad in (dict(o="https://b.example"), dict(o=None), dict(o="https://a.example.evil.example"), dict(ua="Googlebot/2.1"), dict(key="x"), dict(b={**ok, "email": "x"}), dict(b={**ok, "kind_of_source": "Google"}), dict(b={**ok, "first": 1}), dict(b={**ok, "page": 5}), dict(b=b"[1]"), dict(b=b"{"), dict(b=b"[" * 1500), dict(b=b" " * 3000)): self.assertIsNone(send(**bad))
+        self.assertEqual(q.visits("m", "a.example", "2026-12-01", "2026-12-31"), before)
+        for i in range(5): q.found(k, "https://a.example", "", json.dumps({"word": "Rye Bread", "found": i < 9}).encode(), now=T)
+        q.found(k, "https://a.example", "", json.dumps({"word": "rare", "found": True}).encode(), now=T); q.found(k, "https://a.example", "", json.dumps({"word": "0788 000 000", "found": False}).encode(), now=T)
+        self.assertEqual(q.searches("m", "a.example", "2026-12-01", "2026-12-31", True), [("rye bread", 5)]); self.assertEqual(q.db.execute("select count(*) from qy_find").fetchone()[0], 2)
+        q.db.execute("update qy_minute set n=?", (REG["counter"]["a_minute"],)); send(); self.assertEqual(q.visits("m", "a.example", "2026-12-01", "2026-12-31"), before, "a flood is not counted")
+        cols = {c[1] for t in ("qy_visit", "qy_find") for c in q.db.execute(f"pragma table_info({t})")}; self.assertFalse(cols & set(REG["privacy"]["never_kept"]))
+        self.assertEqual(q.tidy(now=T + 24 * 31 * 86400), 0); self.assertGreater(q.tidy(now=T + 27 * 31 * 86400), 0)
+        q.keep_page("m", "https://a.example/rye", "Rye", "", "Dark", False); q.keep_page("m", "https://a.example/secret", "No", "", "x", True); self.assertEqual([p["address"] for p in q.pages(k)], ["https://a.example/rye"])
+        with self.assertRaises(LookupError): q.keep_page("m", "https://b.example/", "x", "", "", False)
+        q.switch_off("m", "a.example", "owner"); self.assertIsNone(q.pages(k))
+
     def test_watch_and_automations(self):
         now = [answer(503)]; p = platform(); q = Q.QueryCloud(p, visit=site(lambda a: now[0])); q.add_site("m", "https://a.example/"); a = Q.QueryAutomations(p, q)
         self.assertEqual(a.watch("m", {})[0]["kind"], "query_site_down"); self.assertIsNone(a.watch("m", {}), "told once"); now[0] = answer(); self.assertIsNone(a.watch("m", {}))
@@ -131,7 +156,7 @@ class Cloud(unittest.TestCase):
             with self.assertRaises(PermissionError): q.decide("m", d["id"], who, role, True)
         self.assertTrue(q.decide("m", d["id"], "ama", "manager", True)); self.assertEqual(q.drafts("m"), [])
         with self.assertRaises(LookupError): q.decide("m", d["id"], "ama", "manager", True)
-        q.forget("m"); self.assertEqual(q.sites("m"), [])
+        self.assertEqual(q.sites("m"), ["a.example"]); q.forget("m"); self.assertEqual(q.sites("m"), [])
         ids = {x["id"] for x in REG["automations"]}; self.assertTrue(set(a.handlers()) <= ids)
 
 

@@ -8,10 +8,10 @@ import type { QyFinding } from "./querycheck.js";
 import { QyClean, qyForecast, qyGroups, qyJoin } from "./querywords.js";
 import { qyDrop, qyVoice } from "./queryrank.js";
 import { qyLinkGap, qyRescue } from "./querylinks.js";
-import { qyShares } from "./queryrivals.js";
+import { qyParts100, qyShares } from "./queryrivals.js";
 import type { QsWorld } from "./querysample.js";
 
-export const QY_PAGES = ["home", "site", "words", "ranks", "links", "answers", "approve"] as const;
+export const QY_PAGES = ["home", "site", "words", "ranks", "links", "answers", "visitors", "approve"] as const;
 export type QyPageId = typeof QY_PAGES[number];
 export interface QyCtx { t: (k: string, v?: Record<string, string | number>) => string; num: (n: number) => string; money: (n: number) => string; day: (d: string) => string }
 const qvEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -30,7 +30,9 @@ export class QueryView {
   }
   private btn(act: string, label: string, kind = "soft", more = ""): string { return `<button type="button" class="qv-btn ${kind}" data-qy="${qvEsc(act)}"${more}>${qvEsc(label)}</button>`; }
   private card(title: string, body: string, sub = ""): string { return `<section class="qv-card"><h2>${qvEsc(title)}</h2>${sub ? `<p class="qv-sub">${qvEsc(sub)}</p>` : ""}${body}</section>`; }
-  private finding(f: QyFinding): string { const t = this.c.t, p = f.page.startsWith("https://your-page") ? "" : new URL(f.page).pathname; return `<li class="qv-row"><span class="qv-lvl ${f.level}">${qvEsc(t(`qy_l_${f.level}`))}</span><span class="qv-main"><b>${qvEsc(f.say)}${f.count > 1 ? ` (${this.c.num(f.count)})` : ""}</b><span>${qvEsc(f.fix)}</span></span>${p ? `<code>${qvEsc(p)}</code>` : ""}</li>`; }
+  /** A check's own words, or the shared words for page data and AI readers. */
+  private said(f: QyFinding): [string, string] { const t = this.c.t; return f.type ? [t("qy_d_s", { type: f.type, part: f.part! }), t("qy_d_f", { part: f.part! })] : f.part ? [t("qy_ai_s", { part: f.part }), t("qy_ai_f")] : [t(`qc_${f.id}_s`), t(`qc_${f.id}_f`)]; }
+  private finding(f: QyFinding): string { const t = this.c.t, [say, fix] = this.said(f), p = f.page.startsWith("https://your-page") ? "" : new URL(f.page).pathname; return `<li class="qv-row"><span class="qv-lvl ${f.level}">${qvEsc(t(`qy_l_${f.level}`))}</span><span class="qv-main"><b>${qvEsc(say)}${f.count > 1 ? ` (${this.c.num(f.count)})` : ""}</b><span>${qvEsc(fix)}</span></span>${p ? `<code>${qvEsc(p)}</code>` : ""}</li>`; }
   private bars(l: { name: string; bp: number; text: string }[]): string { return `<ul class="qv-bars">${l.map((x) => `<li><span>${qvEsc(x.name)}</span><b>${qvEsc(x.text)}</b><i style="inline-size:${Math.max(1, Math.round(x.bp / 100))}%"></i></li>`).join("")}</ul>`; }
   private pct(bp: number): string { const h = Math.trunc(bp / 100), r = bp % 100; return `${h}${r ? `.${String(r).padStart(2, "0").replace(/0$/, "")}` : ""}%`; }
   draw(): string {
@@ -69,6 +71,12 @@ ${this.card(t("qy_clean"), `<label class="qv-field"><span>${qvEsc(t("qy_clean_la
   }
   private answers(): string {
     const t = this.c.t; return `<div class="qv-cols">${this.card(t("qy_wrong"), `<ul class="qv-list"><li class="qv-row"><span class="qv-main"><b>${qvEsc(t("qy_wrong_1"))}</b><span>${qvEsc(t("qy_wrong_2"))}</span><span>${qvEsc(t("qy_wrong_3"))}</span></span></li></ul>`, t("qy_wrong_sub"))}${this.card(t("qy_named"), this.bars([{ name: t("qy_low"), bp: 2_000, text: "20%" }, { name: t("qy_high"), bp: 5_000, text: "50%" }]), t("qy_named_sub"))}</div>`;
+  }
+  private visitors(): string {
+    const t = this.c.t, q = this.w.live, s = this.w.site, bars = (by: "source" | "device"): { name: string; bp: number; text: string }[] => { const l = Object.entries(q.visitsOf(s, by)).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)), all = l.reduce((n, x) => n + x[1], 0), p = qyParts100(l.map((x) => x[1])); return all ? l.map(([k, n], i) => ({ name: t(`qy_v_${k}`), bp: p[i]!, text: `${this.pct(p[i]!)} · ${this.c.num(n)}` })) : []; };
+    const list = (found: boolean): string => { const l = q.searches(s, found); return l.length ? `<ul class="qv-list">${l.map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.word)}</b></span><strong>${this.c.num(x.n)}</strong></li>`).join("")}</ul>` : `<p>${qvEsc(t("qy_no_data"))}</p>`; };
+    const code = `<script defer src="https://${t("qy_your_address")}/lynk.js" data-to="https://${t("qy_your_address")}" data-count></script>\n<lynk-search></lynk-search>`;
+    return `<div class="qv-cols">${this.card(t("qy_came"), this.bars(bars("source")), t("qy_came_sub"))}${this.card(t("qy_nothing_found"), list(false), t("qy_nothing_found_sub"))}${this.card(t("qy_typed"), list(true), t("qy_typed_sub"))}${this.card(t("qy_devices"), this.bars(bars("device")))}${this.card(t("qy_add"), `<pre class="qv-code" tabindex="0" aria-label="${qvEsc(t("qy_add_code"))}">${qvEsc(code)}</pre>`, t("qy_add_sub"))}</div>`;
   }
   private approve(): string {
     const t = this.c.t, q = this.w.live;

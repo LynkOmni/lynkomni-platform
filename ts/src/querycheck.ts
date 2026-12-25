@@ -13,7 +13,7 @@ export interface QyRead {
   files?: Record<string, { status: number; bytes: number }>;
 }
 export interface QyPage { address: string; facts: QyFacts; title: string; desc: string; h1: string; words: string[]; mark: string; main: string | null; own: string[]; hl: { lang: string; address: string }[]; hidden: boolean; status: number; hops: number; data: { type: string; missing: string[] }[]; lang: string }
-export interface QyFinding { id: string; group: string; level: QyLevel; say: string; fix: string; page: string; count: number }
+export interface QyFinding { id: string; group: string; level: QyLevel; page: string; count: number; type?: string; part?: string }
 
 const QY_LANG = /^[a-z]{2,3}(-[a-z]{4})?(-([a-z]{2}|[0-9]{3}))?$/i;
 const QY_ROLES = new Set("alert alertdialog application article banner button cell checkbox columnheader combobox complementary contentinfo definition dialog directory document feed figure form grid gridcell group heading img link list listbox listitem log main marquee math menu menubar menuitem menuitemcheckbox menuitemradio meter navigation none note option presentation progressbar radio radiogroup region row rowgroup rowheader scrollbar search searchbox separator slider spinbutton status switch tab table tablist tabpanel term textbox timer toolbar tooltip tree treegrid treeitem".split(" "));
@@ -199,10 +199,10 @@ export function qyCheck(facts: QyFacts, page: string, data: QyPage["data"] = [])
   const out: QyFinding[] = []; let asked = 0, not = 0;
   for (const c of QUERY_REG.checks) {
     const v = facts[c.fact]; if (v === undefined) { not++; continue; } asked++;
-    if (qyHit(c.op, v, c.value as number | readonly number[])) out.push({ id: c.id, group: c.group, level: c.level, say: c.say, fix: c.fix, page, count: c.op === "gt" && c.value === 0 ? v : 1 });
+    if (qyHit(c.op, v, c.value as number | readonly number[])) out.push({ id: c.id, group: c.group, level: c.level, page, count: c.op === "gt" && c.value === 0 ? v : 1 });
   }
-  for (const d of data) { const need = (QUERY_REG.page_data as Record<string, Record<string, QyLevel>>)[d.type]!; asked += Object.keys(need).length; for (const m of d.missing) out.push({ id: ["data_", d.type, "_", m].join(""), group: "page_data", level: need[m]!, say: `The page data for ${d.type} has no ${m}`, fix: `Add ${m}`, page, count: 1 }); }
-  for (const b of QUERY_REG.answers_robots) { const v = facts[["ai_", b].join("")]; if (v === undefined) continue; asked++; if (v) out.push({ id: ["reader_", b].join(""), group: "assistants", level: b === "Googlebot" || b === "Bingbot" ? "high" : "low", say: `${b} may not read the website`, fix: "Let it in, unless you have a reason", page, count: 1 }); }
+  for (const d of data) { const need = (QUERY_REG.page_data as Record<string, Record<string, QyLevel>>)[d.type]!; asked += Object.keys(need).length; for (const m of d.missing) out.push({ id: ["data_", d.type, "_", m].join(""), group: "page_data", level: need[m]!, page, count: 1, type: d.type, part: m }); }
+  for (const b of QUERY_REG.answers_robots) { const v = facts[["ai_", b].join("")]; if (v === undefined) continue; asked++; if (v) out.push({ id: ["reader_", b].join(""), group: "assistants", level: b === "Googlebot" || b === "Bingbot" ? "high" : "low", page, count: 1, part: b }); }
   return { findings: out, asked, not_asked: not };
 }
 export const qyChecksTotal = (): number => QUERY_REG.checks.length + Object.values(QUERY_REG.page_data).reduce((s, v) => s + Object.keys(v).length, 0) + QUERY_REG.answers_robots.length;

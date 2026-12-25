@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { QY_PAGES, QueryView } from "../src/queryview.js";
 import { qsWorld } from "../src/querysample.js";
 
-const root = new URL("../../../", import.meta.url), W = JSON.parse(readFileSync(new URL("web/query/strings.en.json", root), "utf8")) as Record<string, string>, used = new Set<string>();
+const root = new URL("../../../", import.meta.url), pack = (n: string): Record<string, string> => JSON.parse(readFileSync(new URL(`web/${n}/strings.en.json`, root), "utf8")), W = { ...pack("query"), ...pack("querychecks") }, used = new Set<string>();
 const make = (): QueryView => new QueryView({ t: (k, v = {}) => { assert.ok(k in W, `no words for ${k}`); used.add(k); return W[k]!.replace(/\{(\w+)\}/g, (_, x: string) => { assert.ok(x in v, `${k} needs ${x}`); return String(v[x]); }); }, num: String, money: (n) => `$${n}`, day: (d) => d }, qsWorld(Date.UTC(2026, 11, 25) / 1000));
 
 test("every page draws, and typed text stays text", () => {

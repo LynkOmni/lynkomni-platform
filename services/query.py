@@ -9,9 +9,11 @@ import http.client
 import json
 import os
 import re
+import secrets
 import socket
 import ssl
 import time
+import unicodedata
 import urllib.parse
 import zlib
 
@@ -22,6 +24,7 @@ with open(os.path.join(ROOT, "catalog", "query.v1.json"), encoding="utf-8") as _
     REG = json.load(_f)
 ROBOT = REG["robot"]
 AGENT = f"Mozilla/5.0 (compatible; {ROBOT['name']}/1.0; +https://lynkomni.com/robot)"
+COUNTER = REG["counter"]
 HOPS = 5
 DAY = 86400
 
@@ -80,6 +83,32 @@ def allowed(r, url):
     if path == "/robots.txt": return True
     hit = max(((len(p), a) for a, p in r["rules"] if _fits(p, path)), default=None)
     return hit is None or hit[1]
+
+
+def _small(body):
+    """What a visitor's browser sent: a small set of plain values, or None."""
+    if len(body or b"") > 2048: return None
+    try:
+        b = json.loads(body)
+    except (ValueError, UnicodeDecodeError, RecursionError):
+        return None
+    return b if isinstance(b, dict) else None
+
+
+def clean_page(path):
+    """The same as qePage in ts/src/queryembed.ts: no question part, and no part that could name a person or hold a key."""
+    p = urllib.parse.unquote(re.split(r"[?#]", path)[0])
+    p = "".join(c for c in p if unicodedata.category(c)[0] != "C")
+    out = ["*" if re.search(r"@|\d{6,}", re.sub(r"[\s().+-]", "", x)) or (len(x) >= 20 and re.search(r"\d", x) and not re.search(r"[-_ ]", x)) or re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F-]{27}", x) else x for x in p.split("/") if x]
+    return ("/" + "/".join(out))[:COUNTER["page_max"]]
+
+
+def clean_word(typed):
+    """The same as qeTyped in ts/src/queryembed.ts. None: it is not counted."""
+    if not isinstance(typed, str): return None
+    w = " ".join(unicodedata.normalize("NFKC", typed).lower().split())
+    if not any(c.isalnum() for c in w) or re.search(r"@|\d{6,}", re.sub(r"[\s().+-]", "", w)) or len(w) > REG["keywords"]["max_letters"] or len(w.split(" ")) > REG["keywords"]["max_words"] or any(unicodedata.category(c) == "Cc" for c in w): return None
+    return w
 
 
 def _unpack(body, how, most):
@@ -144,6 +173,11 @@ class QueryCloud:
         create table if not exists qy_wait(id integer primary key, owner text, site text, address text, why text, tries integer, due integer, unique(owner, address));
         create table if not exists qy_page(owner text, site text, address text, seen_at integer, answer text, primary key(owner, address));
         create table if not exists qy_used(owner text, month text, pages integer, primary key(owner, month));
+        create table if not exists qy_visit(owner text, site text, day text, page text, source text, device text, views integer, visits integer, primary key(owner, site, day, page, source, device));
+        create table if not exists qy_find(owner text, site text, day text, word text, found integer, n integer, primary key(owner, site, day, word, found));
+        create table if not exists qy_minute(site_key text primary key, minute integer, n integer);
+        create table if not exists qy_key(site_key text primary key, owner text, site text, on_since integer);
+        create table if not exists qy_list(owner text, address text, site text, title text, heads text, words text, read_at integer, primary key(owner, address));
         create table if not exists qy_draft(id integer primary key, owner text, kind text, about text, made integer, state text, by_who text);""")
 
     # ---- websites
@@ -265,6 +299,82 @@ class QueryCloud:
         s.db.execute("update qy_site set ill=? where owner=? and site=?", (ill, owner, site)); s.db.commit()
         return ill
 
+    # ---- the counter and search box on a customer's own website
+    def switch_on(s, owner, site, role, now=None):
+        """The owner switches the counter on for a website proven to be theirs. Returns the code its script carries; it is no secret and opens nothing."""
+        if role != "owner": raise PermissionError("only the owner switches it on")
+        if not s._site(owner, site)["proven"]: raise PermissionError("not_yours")
+        r = s.db.execute("select site_key from qy_key where owner=? and site=?", (owner, site)).fetchone()
+        if r: return r[0]
+        k = secrets.token_urlsafe(12)
+        s.db.execute("insert into qy_key values(?,?,?,?)", (k, owner, site, _now(now))); s.db.commit()
+        return k
+
+    def switch_off(s, owner, site, role):
+        if role != "owner": raise PermissionError("only the owner switches it off")
+        s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=? and site=?)", (owner, site))
+        s.db.execute("delete from qy_key where owner=? and site=?", (owner, site)); s.db.commit()
+
+    def _from(s, key, origin, agent, now):
+        """Whose website this came from; None when it is not that website, a robot, or far too many at once."""
+        r = s.db.execute("select owner, site from qy_key where site_key=?", (key,)).fetchone()
+        host = (urllib.parse.urlsplit(origin or "").hostname or "").removeprefix("www.")
+        if not r or host != r[1] or re.search(r"bot|crawl|spider|headless|preview", agent or "", re.I): return None
+        s.db.execute("insert into qy_minute values(?,?,1) on conflict(site_key) do update set n=case when minute=excluded.minute then n+1 else 1 end, minute=excluded.minute", (key, now // 60))
+        n = s.db.execute("select n from qy_minute where site_key=?", (key,)).fetchone()[0]
+        return r if n <= COUNTER["a_minute"] else None
+
+    def count(s, key, origin, agent, body, now=None):
+        """One visit, as a total. Only the listed parts are read; nothing about the visitor, their address or their device's name is kept. The answer is always the same, so nobody learns anything from it."""
+        t = _now(now)
+        who = s._from(key, origin, agent, t)
+        b = _small(body)
+        if who and b and set(b) <= {"page", "kind_of_source", "kind_of_device", "first"} and b.get("kind_of_source") in COUNTER["sources"] and b.get("kind_of_device") in COUNTER["devices"] and isinstance(b.get("first"), bool) and isinstance(b.get("page"), str) and b["page"].startswith("/"):
+            owner, site = who
+            day, page = time.strftime("%Y-%m-%d", time.gmtime(t)), clean_page(b["page"])
+            if not s.db.execute("select 1 from qy_visit where owner=? and site=? and day=? and page=? limit 1", (owner, site, day, page)).fetchone() and s.db.execute("select count(distinct page) from qy_visit where owner=? and site=? and day=?", (owner, site, day)).fetchone()[0] >= COUNTER["pages_a_day"]:
+                page = "/*"
+            s.db.execute("insert into qy_visit values(?,?,?,?,?,?,1,?) on conflict do update set views=views+1, visits=visits+excluded.visits", (owner, site, day, page, b["kind_of_source"] if b["first"] else "inside", b["kind_of_device"], int(b["first"])))
+        s.db.commit()
+
+    def found(s, key, origin, agent, body, now=None):
+        """One search in the website's box, as a total. What looks like a person's contact is thrown away, also when a browser sends it."""
+        t = _now(now)
+        who = s._from(key, origin, agent, t)
+        b = _small(body)
+        w = clean_word(b.get("word")) if who and b and set(b) == {"word", "found"} and isinstance(b["found"], bool) else None
+        if w: s.db.execute("insert into qy_find values(?,?,?,?,?,1) on conflict do update set n=n+1", (*who, time.strftime("%Y-%m-%d", time.gmtime(t)), w, int(b["found"])))
+        s.db.commit()
+
+    def visits(s, owner, site, since, until, by="page"):
+        col = {"page": "page", "source": "source", "device": "device", "day": "day"}[by]
+        return {k: {"visits": v, "views": n} for k, v, n in s.db.execute(f"select {col}, sum(visits), sum(views) from qy_visit where owner=? and site=? and day between ? and ? group by {col} order by sum(views) desc, {col}", (owner, site, since, until))}
+
+    def searches(s, owner, site, since, until, found):
+        """Words typed in the box, from five times up; fewer could point at one person."""
+        return s.db.execute("select word, sum(n) from qy_find where owner=? and site=? and day between ? and ? and found=? group by word having sum(n)>=? order by sum(n) desc, word", (owner, site, since, until, int(found), REG["privacy"]["min_group"])).fetchall()
+
+    def keep_page(s, owner, address, title, heads, words, hidden, now=None):
+        """A page of the owner's own website for its search box. A page hidden from search is not in it."""
+        site = (urllib.parse.urlsplit(address).hostname or "").lower().removeprefix("www.")
+        s._site(owner, site)
+        s.db.execute("delete from qy_list where owner=? and address=?", (owner, address))
+        if not hidden and title.strip(): s.db.execute("insert into qy_list values(?,?,?,?,?,?,?)", (owner, address, site, title.strip()[:300], heads.strip()[:1000], words.strip()[:REG["search_box"]["text_max"]], _now(now)))
+        s.db.commit()
+
+    def pages(s, key):
+        """The list the search box reads: public pages only, already on the customer's website."""
+        r = s.db.execute("select owner, site from qy_key where site_key=?", (key,)).fetchone()
+        return [dict(zip(("address", "title", "heads", "text"), x)) for x in s.db.execute("select address, title, heads, words from qy_list where owner=? and site=? order by address limit ?", (*r, REG["search_box"]["pages"]))] if r else None
+
+    def tidy(s, now=None):
+        """Totals older than the register's months go."""
+        y, m = (int(x) for x in time.strftime("%Y %m", time.gmtime(_now(now))).split())
+        n = y * 12 + m - 1 - COUNTER["keep_months"]
+        day = f"{n // 12:04d}-{n % 12 + 1:02d}-01"
+        gone = sum(s.db.execute(f"delete from {x} where day<?", (day,)).rowcount for x in ("qy_visit", "qy_find")); s.db.commit()
+        return gone
+
     # ---- drafts wait for a person
     def draft(s, owner, kind, about, now=None):
         i = s.db.execute("insert into qy_draft(owner, kind, about, made, state) values(?,?,?,?,'draft')", (owner, kind, json.dumps(about, sort_keys=True), _now(now))).lastrowid; s.db.commit()
@@ -280,7 +390,8 @@ class QueryCloud:
 
     def forget(s, owner):
         """Everything of a business that leaves."""
-        for t in ("qy_site", "qy_wait", "qy_page", "qy_used", "qy_draft"): s.db.execute(f"delete from {t} where owner=?", (owner,))
+        s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
+        for t in ("qy_site", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
         s.db.commit()
 
 
