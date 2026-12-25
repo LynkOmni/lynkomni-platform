@@ -195,6 +195,13 @@ class QueryCloud:
         s.db.execute("insert into qy_site values(?,?,?,?,0,null,null)", (owner, site, f"{u.scheme}://{host}/", client)); s.db.commit()
         return site
 
+    @staticmethod
+    def host_of(address):
+        """The website an address belongs to, or None when it is no web address."""
+        try: u = urllib.parse.urlsplit(address)
+        except ValueError: return None
+        return (u.hostname or "").lower().removeprefix("www.") if u.scheme in ("http", "https") else None
+
     def sites(s, owner): return [r[0] for r in s.db.execute("select site from qy_site where owner=? order by site", (owner,))]
 
     def prove(s, owner, site, mark):
@@ -387,6 +394,22 @@ class QueryCloud:
         n = s.db.execute("update qy_draft set state=?, by_who=? where id=? and owner=? and state='draft'", ("approved" if yes else "refused", who, draft_id, owner)).rowcount; s.db.commit()
         if not n: raise LookupError("not_found")
         return True
+
+    # ---- what a business's own app may read (services/query_api.py)
+    def site_rows(s, owner, now=None):
+        left = s.left(owner, now)
+        return [{"id": site, "address": front, "proven": bool(proven), "counter": bool(on), "state": {"query_site_down": "down", "query_site_hidden": "hidden"}.get(ill, "well"), "pages_waiting": n, "pages_left_this_month": left}
+                for site, front, proven, ill, on, n in s.db.execute("select q.site, q.front, q.proven, q.ill, exists(select 1 from qy_key k where k.owner=q.owner and k.site=q.site), (select count(*) from qy_wait w where w.owner=q.owner and w.site=q.site) from qy_site q where q.owner=? order by q.site", (owner,))]
+
+    def page_rows(s, owner, site=None):
+        out = []
+        for address, w, t, a in s.db.execute("select address, site, seen_at, answer from qy_page where owner=? order by site, address", (owner,)):
+            x = json.loads(a)
+            if site in (None, w): out.append({"id": address, "website": w, "read_at": t, "closed_by_robots": bool(x.get("closed_by_robots")), "status": x.get("status"), "sent_on_times": x.get("hops"), "milliseconds": x.get("ms"), "bytes": x.get("bytes")})
+        return out
+
+    def draft_rows(s, owner):
+        return [{"id": str(i), "kind": k, "state": st, "made_at": t, "from": json.loads(a).get("from"), "to": json.loads(a).get("to")} for i, k, a, t, st in s.db.execute("select id, kind, about, made, state from qy_draft where owner=? order by id", (owner,))]
 
     def forget(s, owner):
         """Everything of a business that leaves."""

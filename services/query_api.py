@@ -1,0 +1,95 @@
+"""LynkQuery's part of LynkAPI (catalog/query-api.v1.json): what each permission answers, from LynkQuery's own cloud side (services/query.py).
+The front door (services/developers.py) has already checked the key, the business's yes, the plan, the speed and the repeat. An app reads and
+asks for pages to be read; approving a fix, putting it live, connecting Google and switching the counter on stay a person's."""
+import datetime as dt
+import json
+import os
+import time
+
+from core import developers as D
+from services.api_routes import _ask, _fit, _show
+
+MINE = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "query-api.v1.json"), encoding="utf-8"))
+MOST = MINE["limits"]
+SAYS = {"bad_address": "this is not a public website's address", "plan_limit": "the plan holds no more websites"}
+PARTS = ("day", "page", "source", "device")
+
+
+def _days(q, now):
+    """The days asked for, the last 30 when none are named; both ends count."""
+    try:
+        last = dt.date.fromisoformat(q["to"]) if q.get("to") else dt.datetime.fromtimestamp(now(), dt.timezone.utc).date()
+        first = dt.date.fromisoformat(q["from"]) if q.get("from") else last - dt.timedelta(days=MOST["days_usual"] - 1)
+    except ValueError:
+        raise ValueError("from and to are days such as 2027-01-31") from None
+    if not 0 <= (last - first).days < MOST["days_most"]:
+        raise ValueError(f"ask for 1 to {MOST['days_most']} days, the first one first")
+    return first.isoformat(), last.isoformat()
+
+
+def register(p, now=time.time):
+    """Joins the front door once catalog/apis.v1.json carries LynkQuery's row; before that nothing answers. Gives the permissions joined."""
+    d, c = p.developers, p.query
+    if "query" not in D.APIS:
+        return []
+
+    def of(m, q):
+        """The website asked for, or all of the business's own."""
+        w, mine = q.get("website"), c.sites(m)
+        if w is not None and w not in mine:
+            raise KeyError("there is no such website")
+        return [w] if w is not None else mine
+
+    def websites(m, q):
+        return c.site_rows(m, now())
+
+    def pages(m, q):
+        of(m, q)
+        return c.page_rows(m, q.get("website"))
+
+    def visits(m, q):
+        by = q.get("by", "day")
+        if by not in PARTS:
+            raise ValueError("by is one of " + ", ".join(PARTS))
+        a, b = _days(q, now)
+        rows = [{"id": f"{w} {part}", "website": w, "by": by, "part": part, **n} for w in of(m, q) for part, n in c.visits(m, w, a, b, by).items()]
+        return sorted(rows, key=lambda r: (r["website"], r["part"])) if by == "day" else rows
+
+    def searches(m, q):
+        a, b = _days(q, now)
+        return [{"id": f"{w} {'found' if found else 'nothing'} {word}", "website": w, "word": word, "found": found, "times": n}
+                for w in of(m, q) for found in (True, False) for word, n in c.searches(m, w, a, b, found)]
+
+    def reads(rows):
+        def fn(m, method, path, body):
+            if method != "GET":
+                raise D.ApiError("wrong_method")
+            one, q = _ask(path)
+            return _show(rows(m, q), one, q)
+        return fn
+
+    def writes(m, method, path, body):
+        one, _ = _ask(path)
+        if method == "POST" and one is None:
+            _fit("query:websites.write", body)
+            try:
+                one = c.add_site(m, body["address"])
+            except ValueError as e:
+                raise ValueError(SAYS.get(str(e), str(e))) from None
+        elif method == "PATCH" and one is not None:
+            _fit("query:websites.write", body, True)
+            want = body["pages"]
+            if one not in c.sites(m):
+                raise KeyError("there is no such record")
+            if not 0 < len(want) <= MOST["pages_at_once"] or not all(isinstance(x, str) and c.host_of(x) == one for x in want):
+                raise ValueError(f"pages are 1 to {MOST['pages_at_once']} addresses of this website")
+            c.ask(m, want, "api", now())
+        else:
+            raise D.ApiError("wrong_method")
+        return next(r for r in c.site_rows(m, now()) if r["id"] == one)
+
+    ways = {"websites.read": reads(websites), "websites.write": writes, "pages.read": reads(pages), "visits.read": reads(visits),
+            "searches.read": reads(searches), "fixes.read": reads(lambda m, q: c.draft_rows(m))}
+    for scope, fn in ways.items():
+        d.route(f"query:{scope}", fn)
+    return sorted(ways)
