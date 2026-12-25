@@ -4,9 +4,12 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { llGone } from "../src/layoutlive.js";
 import { PlacePlan } from "../src/placeplan.js";
+import { ppMerge } from "../src/planmerge.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
 const V = JSON.parse(readFileSync(`${root}/contract/vectors/layouts.v1.json`, "utf8")) as { now: number; cases: { book: object; names: Record<string, string>; sellable: string[]; capacity: number; gone: string[] }[] };
 test("names, free places, how many and what would be gone are the same as core/layouts.py", () => {
   for (const c of V.cases) { const P = PlacePlan.from(JSON.stringify(c.book), () => V.now); assert.deepEqual(Object.fromEntries(P.names()), c.names); assert.deepEqual(P.places().filter((x) => x.mark !== "closed").map((x) => x.id).sort(), c.sellable); assert.equal(P.totals().places, c.capacity); assert.deepEqual(llGone(P, ["A1", "Stalls A1", "Nowhere 9"]), c.gone); }
 });
+
+test("two changes of one layout become the same one as in core/layouts.py, with the same questions", () => { const l = (V as unknown as { merges: { base: never; mine: never; theirs: never; keep: Record<string, "mine" | "theirs">; out: object }[] }).merges; assert.ok(l.length >= 7); for (const m of l) assert.deepEqual(ppMerge(m.base, m.mine, m.theirs, m.keep), m.out); });

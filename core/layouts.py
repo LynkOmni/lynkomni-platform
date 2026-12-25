@@ -3,6 +3,7 @@ ts/src/placeplan.ts keeps them (contract/vectors/layouts.v1.json, `python3 tools
 wrong in a book somebody sent, and what everybody may see of it. The cloud never draws and never moves a part."""
 import datetime
 import json
+import re
 import os
 
 LAYOUTS = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "layouts.v1.json"), encoding="utf-8"))
@@ -103,3 +104,63 @@ def offers(book, section, n, taken=(), now=0):
 def public(book):
     """What everybody may see: no guest, no table of a guest, no answer and no note of its maker."""
     b = {**json.loads(json.dumps(book)), **json.loads(json.dumps(PRIVATE))}; b.pop("kept", None); return b
+
+
+# ---- two people, or one person without internet, changed the same layout (ts/src/planmerge.ts is the port; catalog/shared.v1.json offline_clash "layout")
+WHOLE = ("name", "kind", "answers", "priv", "most", "floors", "kept", "feet")
+
+
+def _number(i): return int(re.search(r"\d*$", i)[0] or 0)
+
+
+def _apart(base, mine, theirs):
+    """Both added something under the same id: mine gets the next free number, everywhere it is named."""
+    m, to, lists = json.loads(json.dumps(mine)), {}, ("parts", "sections", "guests")
+    n = max([0, *(_number(x["id"]) for b in (base, mine, theirs) for k in lists for x in b.get(k) or [])])
+    for k in lists:
+        b, t = {x["id"] for x in base.get(k) or []}, {x["id"]: x for x in theirs.get(k) or []}
+        for x in m.get(k) or []:
+            if x["id"] not in b and x["id"] in t and t[x["id"]] != x: n += 1; to[x["id"]] = re.sub(r"\d+$", "", x["id"]) + str(n)
+    def w(i): return to.get(i, i)
+    if to:
+        for x in m["parts"]: x["id"], x["section"] = w(x["id"]), w(x["section"])
+        for x in m["sections"]: x["id"] = w(x["id"])
+        for x in m.get("guests") or []:
+            x["id"] = w(x["id"])
+            for k in ("near", "apart"):
+                if k in x: x[k] = [w(i) for i in x[k]]
+        m["at_table"] = {w(a): w(b) for a, b in (m.get("at_table") or {}).items()}
+    return m
+
+
+def merge(base, mine, theirs, keep=None):
+    """One layout from two changes of the same version. What one side changed stays, both new parts stay, and what both changed is a clash for a
+    person ({what, id, gone}); keep holds what a person decided: {"part:p2": "mine"}. Until then theirs shows, and the layout is not confirmed."""
+    mine, out, clashes = _apart(base, mine, theirs), json.loads(json.dumps(theirs)), []
+    def one(what, i, b, m, t):
+        if m == t or m == b: return t
+        if t == b: return m
+        said = (keep or {}).get(f"{what}:{i}")
+        if said: return m if said == "mine" else t
+        clashes.append({"what": what, "id": i, "gone": "mine" if m is None else "theirs" if t is None else ""}); return m if t is None else t
+    def each(what, k):
+        B, M, T = ({x["id"]: x for x in b.get(k) or []} for b in (base, mine, theirs))
+        return [json.loads(json.dumps(v)) for i in dict.fromkeys([*T, *M]) if (v := one(what, i, B.get(i), M.get(i), T.get(i))) is not None]
+    out["parts"], out["sections"], out["guests"] = each("part", "parts"), each("section", "sections"), each("guest", "guests")
+    here = {x["id"] for x in out["sections"]}
+    for p in out["parts"]:
+        if p["kind"] != "thing" and p["section"] not in here:
+            s = next((x for x in [*mine["sections"], *theirs["sections"], *base["sections"]] if x["id"] == p["section"]), None)
+            if s: out["sections"].append(dict(s)); here.add(s["id"])
+    ids, who, seats = {p["id"] for p in out["parts"]}, {g["id"] for g in out["guests"]}, {}
+    B, M, T = (b.get("at_table") or {} for b in (base, mine, theirs))
+    for g in dict.fromkeys([*T, *M]):
+        v = one("seat", g, B.get(g), M.get(g), T.get(g))
+        if v is not None and v in ids and g in who: seats[g] = v
+    out["at_table"] = seats
+    for k in WHOLE:
+        v = one(k, "", base.get(k), mine.get(k), theirs.get(k))
+        if v is None: out.pop(k, None)
+        else: out[k] = json.loads(json.dumps(v))
+    out["ok"] = bool(mine.get("ok") and theirs.get("ok") and not clashes)
+    return {"book": out, "clashes": clashes}

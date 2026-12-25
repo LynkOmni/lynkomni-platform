@@ -55,11 +55,19 @@ class Layouts:
         if bad: raise Refused(bad[0])
         if not book.get("ok"): raise Refused("not_confirmed")
 
-    def use(s, m, service, ref, book, by, sold=(), why="", now=None):
-        """The business's own layout, from now on. `sold`: the names of the places somebody has. Gives back the number of this version."""
+    def use(s, m, service, ref, book, by, sold=(), why="", now=None, base=None, keep=None):
+        """The business's own layout, from now on. `sold`: the names of the places somebody has. `base`: the number of the version this person began
+        with; when somebody else saved one since, or this device had no internet, both changes become one, and what both changed is asked first
+        (Refused "both" with each question; `keep` holds the answers). Gives back the number of this version."""
         t = time.time() if now is None else now; was = s.t.get(s._key(m, service, ref))
         if was and was["provider"]: raise Refused("fixed")
         s._may(m, by, was); s._checked(book)
+        if was and base is not None and base != was["n"]:
+            old = s.v.get(f"{s._key(m, service, ref)}|{base}")
+            if old is None or not old["book"]: raise Refused("too_old")
+            r = LY.merge(old["book"], book, was["book"], keep)
+            if r["clashes"]: raise Refused("both", r["clashes"])
+            book = r["book"]; s._checked(book)
         if was and was["set_by"] and not why.strip(): raise Refused("reason")
         lost = LY.gone(book, sold, t)
         if lost: raise Refused("sold", lost)

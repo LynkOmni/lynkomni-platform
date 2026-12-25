@@ -84,6 +84,12 @@ class Cloud(unittest.TestCase):
         self.assertEqual(L.pick(c, "ama", "A1", now=NOW), {"leo": "A3"})
         with self.assertRaises(KeyError): L.pick(c, "ama", "A1", now=NOW + 600)
 
+    def test_two_people_and_a_device_without_internet(self):
+        L, h = self.L, self.hall; L.use(M, "event", "e1", h, "own", now=NOW); a, b = copy.deepcopy(h), copy.deepcopy(h); a["parts"][0]["x"] = 50; b["name"] = "Big hall"
+        self.assertEqual(L.use(M, "event", "e1", a, "man", base=1, now=NOW), 2); self.assertEqual(L.use(M, "event", "e1", b, "own", base=1, now=NOW), 3); x = L.t.get(L._key(M, "event", "e1"))["book"]; self.assertEqual((x["parts"][0]["x"], x["name"]), (50, "Big hall"))
+        c = copy.deepcopy(h); c["parts"][0]["x"] = 90; e = self.refused("both", L.use, M, "event", "e1", c, "man", base=1, now=NOW); self.assertEqual(e.places, [{"what": "part", "id": h["parts"][0]["id"], "gone": ""}])
+        self.assertEqual(L.use(M, "event", "e1", c, "man", base=1, keep={f"part:{h['parts'][0]['id']}": "mine"}, now=NOW), 4); self.assertEqual(L.t.get(L._key(M, "event", "e1"))["book"]["parts"][0]["x"], 90); self.refused("too_old", L.use, M, "event", "e1", c, "man", base=99, now=NOW)
+
     def test_the_businesss_own_website_shows_the_same_layout_without_guests(self):
         self.L.use(M, "event", "e1", {**self.hall, "guests": [{"id": "g1", "name": "Ama Osei"}]}, "own", now=NOW); self.L.use("m2", "event", "e9", self.hall, "own", now=NOW) if self.p.shared.set_role("m2", "own", "owner", "x") else None
         l = self.p.developers.routes["bookings:layouts.read"](M, "GET", "/v1/bookings/layouts", None); self.assertEqual([(r["id"], r["places"], r["set_by"]) for r in l["records"]], [("event.e1", 7, None)]); self.assertNotIn("Ama", str(l))

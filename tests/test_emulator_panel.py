@@ -206,7 +206,7 @@ class Panel(unittest.TestCase):
         self.assertIn("emulator_device_alert", [l["kind"] for l in self.p.notifier.lines.values() if l["person"] == self.boss])
         setup = self.e.guided_setup(self.m, "lynkqueue", self.boss, now=T0)
         self.assertEqual([x["emulator"] for x in setup], ["queue.kiosk", "queue.reception", "queue.counter", "queue.counter_screen", "queue.board"])
-        with self.assertRaisesRegex(PermissionError, "later_section"): self.e.offer(self.m, "booking.front_desk", self.boss)
+        with self.assertRaisesRegex(PermissionError, "later_section"): self.e.offer(self.m, "rewards.stand", self.boss)
         with self.assertRaisesRegex(PermissionError, "not_on_this_side"): self.e.offer(self.m, "pos.rider_phone", self.boss, side="external")
         self.assertEqual(self.e.carry_on(uuid4(), self.phone, self.tv), {"state": "confirmed"})
 

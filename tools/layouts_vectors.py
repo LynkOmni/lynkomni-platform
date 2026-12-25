@@ -31,9 +31,27 @@ BOOKS = [
 ]
 
 
+def changed(b, **x):
+    return {**json.loads(json.dumps(b)), **json.loads(json.dumps(x))}
+
+
+def merges():
+    """Two changes of one version: apart, the same part, one removed what the other changed, both added, a guest's table that went away, and a decision."""
+    base = book([part("p2", "rows", seats=[3, 4]), part("p3", "table", name="Table 1", chairs=4), part("p4", "table", name="Table 2", chairs=4)], [("s1", "Stalls")], guests=[{"id": "g1", "name": "One"}, {"id": "g5", "name": "Two"}], at_table={"g1": "p3"})
+    P = base["parts"]; new = lambda i, **x: part(i, "table", name="New", chairs=2, **x)
+    l = [(base, changed(base, parts=[{**P[0], "x": 50}, *P[1:]]), changed(base, parts=[P[0], {**P[1], "chairs": 6}, P[2]], name="Big hall"), {}),
+         (base, changed(base, parts=[{**P[0], "x": 50}, *P[1:]]), changed(base, parts=[{**P[0], "x": 90}, *P[1:]]), {}),
+         (base, changed(base, parts=[{**P[0], "x": 50}, *P[1:]]), changed(base, parts=[{**P[0], "x": 90}, *P[1:]]), {"part:p2": "mine"}),
+         (base, changed(base, parts=P[:2]), changed(base, parts=[*P[:2], {**P[2], "chairs": 8}]), {}),
+         (base, changed(base, parts=[*P, new("p6", section="s2")], sections=[*base["sections"], {"id": "s2", "name": "Balcony", "colour": 1, "price": 900}], at_table={"g1": "p3", "g5": "p6"}), changed(base, parts=[*P, new("p6", x=70)]), {}),
+         (base, changed(base, at_table={"g1": "p4"}), changed(base, parts=P[:2]), {}),
+         (base, changed(base, at_table={"g1": "p4"}, ok=False), changed(base, at_table={}, guests=[{"id": "g1", "name": "Uno"}]), {})]
+    return [{"base": b, "mine": m, "theirs": t, "keep": k, "out": LY.merge(b, m, t, k)} for b, m, t, k in l]
+
+
 def build():
     return {"$comment": "Made by tools/layouts_vectors.py from core/layouts.py; ts/test/layoutvectors.test.ts holds ts/src/placeplan.ts against it.", "now": NOW, "cases": [
-        {"book": b, "names": LY.names(b, NOW), "sellable": sorted(x["id"] for x in LY.places(b, NOW) if x["mark"] != "closed"), "capacity": LY.capacity(b, NOW), "gone": LY.gone(b, ["A1", "Stalls A1", "Nowhere 9"], NOW)} for b in BOOKS]}
+        {"book": b, "names": LY.names(b, NOW), "sellable": sorted(x["id"] for x in LY.places(b, NOW) if x["mark"] != "closed"), "capacity": LY.capacity(b, NOW), "gone": LY.gone(b, ["A1", "Stalls A1", "Nowhere 9"], NOW)} for b in BOOKS], "merges": merges()}
 
 
 if __name__ == "__main__":
