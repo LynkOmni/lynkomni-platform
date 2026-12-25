@@ -17,12 +17,12 @@ export const adFamilies = (): readonly { id: string; tier: string; needs: string
 export function adFormatTier(f: string): number { const x = adFormatRow(f); return ADF.tiers.indexOf(x.tier ?? ADF_FAM.get(x.family)!.tier); }
 export const adPlanLimit = (plan: string, what: string): number => ADF.plans[what]![ADF.tiers.indexOf(plan)]!;
 
-export function adFormatStatus(f: string, plan: string, live: readonly string[], chosen: readonly string[], refused: readonly string[] = []): AdFormatStatus {
+export function adFormatStatus(f: string, plan: string, live: readonly string[], chosen: readonly string[], refused: readonly string[] = [], booked: readonly string[] = [], ask: readonly string[] = []): AdFormatStatus {
   const x = adFormatRow(f);
   if (refused.includes(x.family)) return "law";
   if (adFormatTier(f) > ADF.tiers.indexOf(plan)) return "plan";
   if (x.platform !== "lynkomni") { if (!live.includes(x.platform)) return "coming"; if (!chosen.includes(x.platform)) return "join"; }
-  return x.buy === "booked" ? "booking" : "open";
+  return ask.includes(x.platform) || (x.buy === "booked" && !booked.includes(x.platform)) ? "booking" : "open";
 }
 export function adMayJoin(plan: string, chosen: readonly string[]): boolean { const n = adPlanLimit(plan, "platforms"); return n < 0 || chosen.length < n; }
 

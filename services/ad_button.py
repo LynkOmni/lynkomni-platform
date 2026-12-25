@@ -13,7 +13,7 @@ class AdButton:
 
     # ---- the list
     def _ctx(self, org, country):
-        o = self.x._row(org); return {"plan": o["plan"], "live": self.x.live(o["country"]), "mine": list(o["accounts"]), "refused": [], "on": enabled(country, "ads"), "locked": sorted(self.locks.get(org, set()))}
+        o = self.x._row(org); booked, ask = self.x.agreed(org); return {"booked": booked, "ask": ask, "plan": o["plan"], "live": self.x.live(o["country"]), "mine": list(o["accounts"]), "refused": [], "on": enabled(country, "ads"), "locked": sorted(self.locks.get(org, set()))}
 
     def areas(self, who, brief, off=(), country=None):
         """Every area with its reason when it cannot be used, and whether it is ticked."""
@@ -55,7 +55,7 @@ class AdButton:
     def known(self, org, today): return {k: v[:2] for k, v in L.base(self.x._runs(org), today).items()}
 
     def _best(self, ids, brief, goal, c):
-        return B.best(self.list, ids, [f for f, m in F.spread(brief, c["plan"], c["live"], c["mine"], c["refused"]).items() if not m], CAMP["own"], goal)
+        return B.best(self.list, ids, [f for f, m in F.spread(brief, c["plan"], c["live"], c["mine"], c["refused"], c["booked"], c["ask"]).items() if not m], CAMP["own"], goal)
 
     def _share(self, org, ids, brief, goal, total, country, today, much=(), known=None, but=None, tops=()):
         """({platform: cents}, platforms that wait for results, what each is sent, cents that need a payment ahead first)."""

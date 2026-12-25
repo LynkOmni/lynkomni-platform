@@ -14,7 +14,7 @@ const L: AdpLook = { t: T, esc: E, icon: () => "", lang: "en", locale: "en", btn
 const make = (tests = false): { p: ReturnType<typeof sampleAdverts>; log: string[]; act: (a: string) => boolean; net: { on: boolean } } => {
   const log: string[] = [], net = { on: true }, c = { index: 100, blocked: [], allowed: [], on: true };
   const h: AdpHost = { me: "una", org: "acme", at: () => AT, online: () => net.on, home: () => "RW", sample: true, countries: () => ({ RW: c, KE: { ...c, index: 50 }, FR: { ...c, on: false } }), later: (fn: () => void) => fn(), log: (t) => { log.push(t); } };
-  const p = sampleAdverts(h, "en", { bread: "Bread", beds: "Beds", why: "Wrong price" }); if (!tests && p.outside) { p.outside.tests = []; p.outside.camps = p.outside.camps.filter((c) => !/^(test|no)/.test(c.id)); } return { p, log, net, act: (a) => p.act(a, T, money, "en") };
+  const p = sampleAdverts(h, "en", { bread: "Bread", beds: "Beds", why: "Wrong price" }); if (!tests && p.outside) { p.outside.tests = []; p.outside.camps = p.outside.camps.filter((c) => !/^(test|no)/.test(c.id)); p.outside.accounts = p.outside.accounts.filter((k) => !p.outside!.offers[k]); p.outside.offers = {}; p.outside.control.steps = []; (p.outside as any).h.plan = "pro"; } return { p, log, net, act: (a) => p.act(a, T, money, "en") };
 };
 /** Presses the tick of every area of these platforms. */
 const press = (o: any, act: (a: string) => unknown, ...ks: string[]): void => { for (const a of o.button.areas) if (ks.includes(a.platform)) act(`adp:o_b_tick:${a.id}`); };
@@ -254,4 +254,23 @@ test("emails and texts: only with a yes, never at night, twice for one offer, an
 test("ads that run at a platform already are taken over as they are", () => {
   const { p, act } = make(true); act("adp:tab:out"); const o = p.outside!, n = o.camps.length; assert.match(p.html(L), /adp_ad_found\(2\)/); act("adp:o_adopt:meta"); const x = o.camps.slice(n);
   assert.deepEqual(x.map((c) => [c.reach.total, c.reach.p["meta"]!.has, c.reach.p["meta"]!.spent, c.results["meta"]]), [[6_000, 6_000, 2_310, 19], [4_500, 4_500, 380, 2]]); act("adp:o_adopt:meta"); assert.equal(o.camps.length, n + 2); assert.doesNotMatch(p.html(L), /adp_ad_found/); act(`adp:o_open:${x[0]!.id}`); assert.match(p.html(L), /\$23\.10 \/ \$60\.00/);
+});
+
+test("booked places start only at the price that was seen, and never under their smallest order", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!, soon = Math.floor(Date.now() / 1000) + 86_400; o.accounts.push("radio", "streets"); (o as any).h.plan = "max"; o.offers = { radio: { id: "r1", cents: 650, least: 5_000, until: soon }, streets: { id: "s1", cents: 900, least: 1_000, until: soon - 90_000 } };
+  act("adp:o_quick"); p.input("adp:o_text", "Fresh bread"); const why = (id: string): string => o.button.rows().find((r) => r.id === id)!.why; assert.deepEqual([why("radio"), why("streets")], ["booking", "booking"]); assert.match(p.html(L), /adp_bk_price\(\$6\.50,1,000,\$50\.00\)/); assert.match(p.html(L), /adp_bk_late/);
+  act("adp:o_bk:radio"); assert.notEqual(why("radio"), "booking"); act("adp:o_bk:streets"); assert.equal(why("streets"), "booking"); act("adp:o_bk_ask:streets"); assert.equal(why("streets"), "booking"); act("adp:o_bk:streets"); assert.notEqual(why("streets"), "booking"); act("adp:o_bk:radio"); assert.equal(why("radio"), "booking");
+});
+test("a creator's ad: only after their own yes, with the words that say it is paid, and not a day longer", () => {
+  const { p, act } = make(true); act("adp:tab:out"); act("adp:o_page:creators"); const o = p.outside!, c = o.creators, iso = (d: number): string => new Date(d * 86_400_000).toISOString().slice(0, 10), day = Math.floor(AT / 1440); c.deals = [];
+  act("adp:o_q_ask"); assert.deepEqual(o.wrong.map((x) => x.field), ["acpLast", "acpLabel"]); p.input("adp:o_q_who", "Leo"); p.input("adp:o_q_last", iso(day + 3)); p.input("adp:o_q_pay", "40"); p.input("adp:o_q_label", "Paid ad"); act("adp:o_q_ask"); const d = c.deals[0]!; assert.deepEqual([d.name, d.fee, d.state], ["Leo", 4_000, "yes"]);
+  act(`adp:o_q_make:${d.n}`); assert.equal(o.text, "Paid ad. "); assert.equal(o.last, iso(day + 3)); p.input("adp:o_text", "Fresh bread"); p.input("adp:o_last", iso(day + 4)); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.text.split("(")[0]), ["adp_cp_e_label", "adp_cp_e_end"]); assert.equal(d.used, false);
+  p.input("adp:o_text", "Paid ad. Fresh bread"); p.input("adp:o_last", iso(day + 3)); act("adp:o_send"); assert.deepEqual(o.wrong, []); assert.equal(d.used, true); act("adp:o_back"); act("adp:o_page:creators"); assert.match(p.html(L), /adp_cp_due\(\$40\.00,Leo\)/); act(`adp:o_q_paid:${d.n}`); assert.doesNotMatch(p.html(L), /adp_cp_due\(\$40/);
+});
+test("approval steps: each by its own person, the stand-in only while that one is away, nobody for their own", () => {
+  const { p, act } = make(); act("adp:tab:out"); act("adp:o_page:control"); const c = p.outside!.control; let done = 0; const ask = (who: string, n: number): string => { c.ask(who, "start", "", "Big", 0, n, () => { done++; }); return String(c.asks.at(-1)!.n); };
+  c.steps = [{ role: "max", from_minor: 10_000, stand_in: "me" }, { role: "me", from_minor: 90_000, stand_in: null }]; let n = ask("kim", 20_000); act(`adp:o_c_yes:${n}`); assert.equal(done, 0); act("adp:o_page:list"); assert.match(p.html(L), /adp_st_waits\(Max\)/); act("adp:o_c_away:max"); act(`adp:o_c_yes:${n}`); assert.equal(done, 1);
+  act("adp:o_c_away:max"); n = ask("max", 20_000); act(`adp:o_c_yes:${n}`); assert.equal(done, 2);                                     // the asker's own step goes to the stand-in
+  c.steps = [{ role: "me", from_minor: 0, stand_in: null }, { role: "max", from_minor: 50_000, stand_in: null }]; n = ask("kim", 60_000); act(`adp:o_c_yes:${n}`); assert.equal(done, 2); act(`adp:o_c_yes:${n}`); assert.equal(done, 2);      // one person never gives two of the steps
+  n = ask("me", 9_000); act(`adp:o_c_yes:${n}`); assert.equal(done, 2); const was = c.steps.length; act("adp:o_c_stepoff:0"); assert.equal(c.steps.length, was); assert.equal(c.asks.at(-1)!.name, "flow");
 });

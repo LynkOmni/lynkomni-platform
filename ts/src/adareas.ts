@@ -12,7 +12,7 @@ import { AD_SALES } from "./adsales.generated.js";
 export type AdSide = "in" | "out" | "all";
 export interface AdArea { id: string; side: "in" | "out"; group: string; name: string; platform: string; stream: string }
 export interface AdAreaRow { id: string; side: "in" | "out"; group: string; why: string; on: boolean }
-export interface AdAreaCtx { plan: string; live: readonly string[]; mine: readonly string[]; refused: readonly string[]; on: boolean; locked: readonly string[] }
+export interface AdAreaCtx { plan: string; live: readonly string[]; mine: readonly string[]; refused: readonly string[]; on: boolean; locked: readonly string[]; /** platforms whose price was agreed, and those whose price must be agreed first */ booked?: readonly string[]; ask?: readonly string[] }
 export interface AdSent { formats: string[]; places: string[]; without: string[] }
 export interface AdSays { seen: [number, number] | null; clicks: [number, number] | null }
 type AdPart = { id: string; name: string; group?: string };
@@ -47,7 +47,7 @@ export function adAreaWhy(a: AdArea, brief: AdBrief, c: AdAreaCtx): string {
     if (!AD_AREAS.sold.includes(a.stream)) return "own"; if (!c.on) return "country";
     return (brief.words["text"] ?? []).some((x) => { const n = [...x.trim()].length; return n > 0 && n <= AD_SALES.words.max; }) ? "" : "words";
   }
-  const st = adFeeds(a).map((f) => [f, adFormatStatus(f, c.plan, c.live, c.mine, c.refused)] as const), ok = st.filter(([, s]) => s === "open");
+  const st = adFeeds(a).map((f) => [f, adFormatStatus(f, c.plan, c.live, c.mine, c.refused, c.booked, c.ask)] as const), ok = st.filter(([, s]) => s === "open");
   if (!ok.length) return ["coming", "join", "plan", "law", "booking"].find((k) => st.some(([, s]) => s === k)) ?? "own";
   const left = ok.map(([f]) => [f, adFormatMisses(f, brief)] as const); if (left.some(([, m]) => !m.length)) return "";
   const few = Math.min(...left.map(([, m]) => m.length)), need = new Set(left.filter(([, m]) => m.length === few).flatMap(([f, m]) => m.map(([p]) => aaNeed(adFormatRow(f).family, p))));

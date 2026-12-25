@@ -22,7 +22,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -59,10 +59,10 @@ class AdOutside:
         self._row(org)["accounts"].pop(k, None); self._log("adplatform.left", platform=k); return ""
 
     # ---- before sending: what fits where
-    def plan(self, who, brief, refused=()):
+    def plan(self, who, brief, refused=(), booked=None):
         """{format: what the brief misses} for every format open to this business, and what is not open yet and why."""
-        o = self._row(self._org(who)); live, mine = self.live(o["country"]), list(o["accounts"])
-        return {"ready": F.spread(brief, o["plan"], live, mine, refused), "closed": {f: s for f in F.FORMAT if (s := F.status(f, o["plan"], live, mine, refused)) != "open"}}
+        org = self._org(who); o = self._row(org); live, mine = self.live(o["country"]), list(o["accounts"]); ok, ask = self.agreed(org); ask = [k for k in ask if k not in (booked or ())]; ok = [*ok, *(booked or ())]
+        return {"ready": F.spread(brief, o["plan"], live, mine, refused, ok, ask), "closed": {f: s for f in F.FORMAT if (s := F.status(f, o["plan"], live, mine, refused, ok, ask)) != "open"}}
 
     def bring_in(self, who, text, today=None):
         """Rows pasted from a spreadsheet, as a check report: nothing starts here; each good row can then be started with campaign()."""
@@ -81,8 +81,7 @@ class AdOutside:
         """Send one campaign. Returns (its id, {format: what it misses}); a format that misses something is left out and named.
         inside: what LynkOmni's own places need (services/ad_platforms.py LynkOmniPlaces); without it the campaign is outside only.
         pace: the money goes day by day, more of it on busy days (core/ad_plan.py); without it, and without a ceiling, all of it is usable at once."""
-        org = self._org(who); o = self._row(org); ready = self.plan(who, brief, refused)["ready"]
-        ready.update({f: F.misses(f, brief) for f in formats if F.FORMAT[f]["platform"] in booked and f not in ready and F.status(f, o["plan"], self.live(o["country"]), list(o["accounts"]), refused) == "booking"})       # booked places open once their price was seen and said yes to
+        org = self._org(who); o = self._row(org); ready = self.plan(who, brief, refused, booked)["ready"]
         left = {f: ready.get(f, [["format", "closed", 0]]) for f in formats if ready.get(f, 1)}
         now_ = int(time.time()) // 86400 if today is None else today; left.update({f: [["format", "ended", 0]] for f in formats if self.leaving.get(f, now_ + 1) <= now_})
         if inside:
@@ -120,7 +119,7 @@ class AdOutside:
         if not bad and (seen := self.offers(who, [f for g in c["groups"] for f in g["formats"]], lands, c["total"])):
             part = {}
             for k, n in K.shares(c["total"], c["groups"]).items(): part[K.platform_of(k)] = part.get(K.platform_of(k), 0) + n
-            bad = [[-1, "price", k, why] for k, why in MEET.agreed(seen, prices or {}, time.time() if now is None else now)] or [[-1, "price", k, "least"] for k, x in seen.items() if part.get(k, 0) < x["least"]]
+            prices = {**self.prices.get(self._org(who), {}), **(prices or {})}; bad = [[-1, "price", k, why] for k, why in MEET.agreed(seen, prices or {}, time.time() if now is None else now)] or [[-1, "price", k, "least"] for k, x in seen.items() if part.get(k, 0) < x["least"]]
         if bad: return None, bad, {}
         inside = inside and {"category": "other", "countries": c["groups"][0]["who"]["countries"], **inside, "start": c["start"], "end": c["end"]}
         i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], shared=shared, button=button, pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), booked=tuple(prices or ()), today=today)
@@ -136,6 +135,17 @@ class AdOutside:
             x = self.world[k].price(o["accounts"][k]["ref"], [f for f in formats if F.FORMAT[f]["platform"] == k], countries, total)
             if x: out[k] = x
         return out
+    def agree(self, who, k, price):
+        """Yes to the price of a booked place that was seen, by its id: "" or "changed" when it is another one by now."""
+        org = self._org(who); self.control._may(who, "budget"); a = self._row(org)["accounts"].get(k); x = a and self.world[k].price(a["ref"], [], [], 0)
+        if not x or x["id"] != price: return "changed"
+        self.prices.setdefault(org, {})[k] = price; self._log("adprice.agreed", platform=k, cents=x["cents"]); return ""
+    def agreed(self, org, now=None):
+        """(platforms whose price was agreed and still holds, those whose price has to be agreed first)."""
+        yes, now, ok, ask = self.prices.get(org, {}), time.time() if now is None else now, [], []
+        for k, a in self._row(org)["accounts"].items():
+            if k in self.world and (x := self.world[k].price(a["ref"], [], [], 0)): (ok if yes.get(k) == x["id"] and now <= x["until"] else ask).append(k)
+        return ok, ask
     def people_met(self, who, i):
         """Different people over all partners that allow counting them, the others beside it (core/ad_meet.py)."""
         c = self._mine(who, i); word = c.setdefault("word", secrets.token_hex(16)); rows = {}

@@ -18,16 +18,17 @@ def tier(f): return R["tiers"].index(FORMAT[f].get("tier") or FAMILY[FORMAT[f]["
 def limit(plan, what): return R["plans"][what][R["tiers"].index(plan)]
 
 
-def status(f, plan, live, chosen, refused=()):
+def status(f, plan, live, chosen, refused=(), booked=(), ask=()):
     """"open", "booking" (sold by the platform's own people), "plan" (a higher plan has it), "law" (this country does not allow the
-    family), "coming" (its platform is not connected in this country yet) or "join" (connected, but not one of the business's platforms)."""
+    family), "coming" (its platform is not connected in this country yet) or "join" (connected, but not one of the business's platforms).
+    ask: platforms whose price has to be agreed first, and has not been; booked: those whose price was agreed, open like any other."""
     x = FORMAT[f]
     if x["family"] in refused: return "law"
     if tier(f) > R["tiers"].index(plan): return "plan"
     if x["platform"] != "lynkomni":
         if x["platform"] not in live: return "coming"
         if x["platform"] not in chosen: return "join"
-    return "booking" if x["buy"] == "booked" else "open"
+    return "booking" if x["platform"] in ask or (x["buy"] == "booked" and x["platform"] not in booked) else "open"
 
 
 def may_join(plan, chosen):
@@ -83,9 +84,9 @@ def words(f, brief):
     return out
 
 
-def spread(brief, plan, live, chosen, refused=()):
+def spread(brief, plan, live, chosen, refused=(), booked=(), ask=()):
     """One brief over every format it may use now: {format: what it misses}."""
-    return {f: misses(f, brief) for f in FORMAT if status(f, plan, live, chosen, refused) == "open"}
+    return {f: misses(f, brief) for f in FORMAT if status(f, plan, live, chosen, refused, booked, ask) == "open"}
 
 
 def find(goal, have, plan, live, chosen, refused=()):

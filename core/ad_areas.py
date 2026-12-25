@@ -43,7 +43,7 @@ def why(a, brief, c):
         if a["stream"] not in A["sold"]: return "own"
         if not c["on"]: return "country"
         w = brief["words"].get("text") or []; return "" if any(0 < len(x.strip()) <= SALES["words"]["max"] for x in w) else "words"
-    fs = feeds(a); st = {f: status(f, c["plan"], c["live"], c["mine"], c["refused"]) for f in fs}; ok = [f for f in fs if st[f] == "open"]
+    fs = feeds(a); st = {f: status(f, c["plan"], c["live"], c["mine"], c["refused"], c.get("booked", ()), c.get("ask", ())) for f in fs}; ok = [f for f in fs if st[f] == "open"]
     if not ok: return next((k for k in ("coming", "join", "plan", "law", "booking") if k in st.values()), "own")
     left = [(f, misses(f, brief)) for f in ok]
     if not all(m for _, m in left): return ""

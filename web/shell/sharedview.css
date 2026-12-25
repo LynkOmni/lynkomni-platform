@@ -38,6 +38,7 @@
 .ad-thumbs button { padding: 4px; min-inline-size: 64px; min-block-size: 64px; }
 .adp .ad-thumbs button[aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-subtle); }
 .ad-thumbs .ad-pic { inline-size: 54px; block-size: 54px; }
+.ad-tick:not(:has(.sv-main)) { align-items: center; }
 .ad-tick { display: flex; align-items: flex-start; gap: 10px; min-block-size: 44px; inline-size: 100%; font: 400 14px var(--font-body); color: var(--text-primary); }
 .adp input[type="range"], .ad-tick input { accent-color: var(--brand-primary); }
 .adp input[type="range"] { box-sizing: border-box; margin: 0; inline-size: 100%; min-block-size: 44px; padding: 0; border: 0; background: transparent; }

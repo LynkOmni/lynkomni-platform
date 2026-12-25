@@ -144,7 +144,7 @@ class AdControl:
     def _step(self, who, a, now):
         """Whether this person may give the next yes: "" or why not."""
         org = a["org"]; n = len(a["yes"]); t = a["steps"][n]["role"] if n < len(a["steps"]) else ""; mine = [p for (o, p), x in self.titles.items() if o == org and x == t and self.x.p.ad_sales.desk.teams.get(p) == org]
-        r = ENT.may_approve(a["steps"], a["yes"], a["who"], who, self.titles.get((org, who), ""), bool(mine) and all(self.gone.get((org, p), 0) > now for p in mine))
+        r = ENT.may_approve(a["steps"], a["yes"], a["who"], who, self.titles.get((org, who), ""), bool(mine) and all(p == a["who"] or self.gone.get((org, p), 0) > now for p in mine))
         return "" if r["ok"] else {"preparer": "own", "already_approved": "twice"}.get(r["why"], "role")
 
     def open(self, who, now=None):

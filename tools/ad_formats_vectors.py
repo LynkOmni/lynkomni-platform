@@ -234,10 +234,11 @@ def some_(r): return None if r.random() < 0.2 else r.randrange(5000)
 
 
 def areas():
-    r, out = random.Random(151), {k: [] for k in ("rows", "turn", "sent", "payers", "order", "changed", "own", "advice")}; full = B.listed(); pl = ["meta", "google", "tiktok", "linkedin", "x"]; now = lambda: [a for a in full if a["platform"] in ("lynkomni", *pl)]  # noqa: E731
+    r2, r, out = random.Random(320), random.Random(151), {k: [] for k in ("rows", "turn", "sent", "payers", "order", "changed", "own", "advice")}; full = B.listed(); pl = ["meta", "google", "tiktok", "linkedin", "x"]; now = lambda: [a for a in full if a["platform"] in ("lynkomni", *pl)]  # noqa: E731
     out["listed"] = full; groups = sorted({a["group"] for a in full})
     for _ in range(60):
         live = r.sample(pl, r.randrange(6)); c = {"plan": r.choice(F.R["tiers"]), "live": live, "mine": r.sample(live, r.randrange(len(live) + 1)), "refused": r.sample(["video", "search"], r.randrange(2)), "on": r.random() < 0.8, "locked": r.sample(["meta:threads", "group:screens", "tiktok"], r.randrange(2))}
+        c["ask"] = r2.sample(c["mine"], r2.randrange(len(c["mine"]) + 1)); c["booked"] = [k for k in c["mine"] if k not in c["ask"] and r2.random() < 0.5]
         b = {"files": r.choice([[], [{"w": 1080, "h": 1080}], [{"w": 1080, "h": 1920, "ms": 9000}], [{"w": 200, "h": 200}]]), "words": r.choice([{}, {"text": ["Fresh bread"], "headline": ["Bread"], "description": ["At six"]}, {"text": ["x" * 91]}]), "products": r.choice([[], ["p1"]])}
         off = r.sample([a["id"] for a in now()], r.randrange(5)) + [f"group:{g}" for g in r.sample(groups, r.randrange(3))]
         x = B.rows(now(), b, c, off); side = r.choice(B.SIDES); ids = B.chosen(x, side); fs = r.sample(list(F.FORMAT), 60); out["rows"].append([b, c, off, x, side, ids]); out["sent"].append([ids, fs, B.sent(now(), ids, fs)])
