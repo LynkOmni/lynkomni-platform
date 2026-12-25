@@ -5,6 +5,7 @@ import { adMediaHtml } from "../src/admediaview.js";
 import { adpCents, sampleAdverts } from "../src/adpagesview.js";
 import { AdStudio } from "../src/adstudio.js";
 import { toCsv } from "../src/outputs.js";
+import { keepValue } from "../src/storage.js";
 import type { AdpHost, AdpLook } from "../src/adpagesview.js";
 
 const AT = 29_900_000, T = (k: string, v?: Record<string, string | number>): string => (v && Object.keys(v).length ? `${k}(${Object.values(v).join(",")})` : k), E = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -175,4 +176,7 @@ test("money day by day, busy days, a ceiling for the month, more headlines, and 
 });
 test("a shape or a kind that is not one of ours never reaches the page", () => {
   const s = new AdStudio("places"); s.act("stu_kind", '"><i>'); assert.equal(s.kind, "words"); s.act("stu_kind", "photo"); s.act("stu_shape", '"><i>'); assert.equal(s.shape, "square");
+});
+test("a kept draft whose number is not a number is never drawn", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; keepValue("lynk.draft.adverts", JSON.stringify([{ id: '1"><i>', name: "Odd", text: "", total: "1", groups: [] }, null])); assert.equal(o.drafts().length, 0); assert.doesNotMatch(p.html(L), /Odd|<i>/); keepValue("lynk.draft.adverts", null);
 });
