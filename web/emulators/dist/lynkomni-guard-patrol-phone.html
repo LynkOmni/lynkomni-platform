@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NVfhrxLICVAnEL5U6qPpQRiIX79FEAQ6NSpZY+YGKts='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-gqNqoDpipf6yj/Qn2O/S4bh/z/Xm/Gj3CUWMqWmkMrc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGuard Patrol App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the phone a guard carries with LynkGuard: sign in with your own PIN, walk the round and scan each point, mark a point by hand with a reason when its code cannot be read, report a problem, take an alarm and call for help. The round works with no connection, and no position is kept.">
@@ -9092,6 +9092,9 @@ class DeviceKeyboard {
             s.dataset["kbStyle"] = s.getAttribute("style") ?? ""; // (kept on the element, so a redraw that resets its class never measures the shrunk size)
             s.dataset["kbH"] = String(s.offsetHeight);
             s.dataset["kbFixed"] = "1";
+            host.dataset["kbStyle"] = host.getAttribute("style") ?? "";
+            host.style.minBlockSize = `${host.offsetHeight}px`;
+            host.style.boxSizing = "border-box"; // the device's own case never shrinks with the screen, so the keys stay inside it
         }
         s.style.overflowY = "auto";
         s.classList.add("kb-open");
@@ -9152,6 +9155,15 @@ class DeviceKeyboard {
             delete s.dataset["kbStyle"];
             delete s.dataset["kbH"];
             delete s.dataset["kbFixed"];
+            const h = s.parentElement;
+            if (h && h.dataset["kbStyle"] !== undefined) {
+                const hs = h.dataset["kbStyle"];
+                if (hs)
+                    h.setAttribute("style", hs);
+                else
+                    h.removeAttribute("style");
+                delete h.dataset["kbStyle"];
+            }
         }
     }
     rows() {

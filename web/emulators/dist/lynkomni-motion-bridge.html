@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-MbbhZuS+uuUDFd/h8VLksOzrVCRyZWtCKDA3zFSXNz0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-MGZVO4VL17IYTz6hNpDfCGhM3hOQt+15lYQTv8TALjE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Sea Bridge on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet in the wheelhouse with LynkMotion Sea: sign in with your own PIN, check what stands against leaving, follow the voyage and the arrival time, keep the anchor watch and the logbook, and confirm the daily report. The red Man overboard button works at once, even on the lock screen. It is advisory: it does not replace the radio, charts or an emergency beacon.">
@@ -9056,6 +9056,9 @@ class DeviceKeyboard {
             s.dataset["kbStyle"] = s.getAttribute("style") ?? ""; // (kept on the element, so a redraw that resets its class never measures the shrunk size)
             s.dataset["kbH"] = String(s.offsetHeight);
             s.dataset["kbFixed"] = "1";
+            host.dataset["kbStyle"] = host.getAttribute("style") ?? "";
+            host.style.minBlockSize = `${host.offsetHeight}px`;
+            host.style.boxSizing = "border-box"; // the device's own case never shrinks with the screen, so the keys stay inside it
         }
         s.style.overflowY = "auto";
         s.classList.add("kb-open");
@@ -9116,6 +9119,15 @@ class DeviceKeyboard {
             delete s.dataset["kbStyle"];
             delete s.dataset["kbH"];
             delete s.dataset["kbFixed"];
+            const h = s.parentElement;
+            if (h && h.dataset["kbStyle"] !== undefined) {
+                const hs = h.dataset["kbStyle"];
+                if (hs)
+                    h.setAttribute("style", hs);
+                else
+                    h.removeAttribute("style");
+                delete h.dataset["kbStyle"];
+            }
         }
     }
     rows() {

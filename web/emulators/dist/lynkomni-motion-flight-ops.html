@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8ZdYXeYJGffVoS+tdFoiGdiazfzgVDpkT6FZYr7PuyM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-R6f7+K/hhubEZkihPRbZObeZ7KIEuO+3/8uSH/K+Agg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Air Flight Operations on LynkPC</title>
 <meta name="description" content="Interactive emulator of the flight operations computer with LynkMotion Air: sign in with your own PIN and see every flight, the ones that need you first. A flight that is late, silent or may not leave comes to the top with what to do next. Keep who you called, set a new time with a reason, plan flights, check pilots and read or print the flight logs. LynkOmni never calls a rescue service by itself: it says when you must call.">
@@ -9319,6 +9319,9 @@ class DeviceKeyboard {
             s.dataset["kbStyle"] = s.getAttribute("style") ?? ""; // (kept on the element, so a redraw that resets its class never measures the shrunk size)
             s.dataset["kbH"] = String(s.offsetHeight);
             s.dataset["kbFixed"] = "1";
+            host.dataset["kbStyle"] = host.getAttribute("style") ?? "";
+            host.style.minBlockSize = `${host.offsetHeight}px`;
+            host.style.boxSizing = "border-box"; // the device's own case never shrinks with the screen, so the keys stay inside it
         }
         s.style.overflowY = "auto";
         s.classList.add("kb-open");
@@ -9379,6 +9382,15 @@ class DeviceKeyboard {
             delete s.dataset["kbStyle"];
             delete s.dataset["kbH"];
             delete s.dataset["kbFixed"];
+            const h = s.parentElement;
+            if (h && h.dataset["kbStyle"] !== undefined) {
+                const hs = h.dataset["kbStyle"];
+                if (hs)
+                    h.setAttribute("style", hs);
+                else
+                    h.removeAttribute("style");
+                delete h.dataset["kbStyle"];
+            }
         }
     }
     rows() {

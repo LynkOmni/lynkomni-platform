@@ -145,6 +145,7 @@ export class DeviceKeyboard {
       s.dataset["kbStyle"] = s.getAttribute("style") ?? "";              // (kept on the element, so a redraw that resets its class never measures the shrunk size)
       s.dataset["kbH"] = String(s.offsetHeight);
       s.dataset["kbFixed"] = "1";
+      host.dataset["kbStyle"] = host.getAttribute("style") ?? ""; host.style.minBlockSize = `${host.offsetHeight}px`; host.style.boxSizing = "border-box";   // the device's own case never shrinks with the screen, so the keys stay inside it
     }
     s.style.overflowY = "auto"; s.classList.add("kb-open");
     this.draw();
@@ -176,7 +177,7 @@ export class DeviceKeyboard {
   hide(): void {
     this.el?.remove(); this.el = null; this.key = ""; this.target = null;
     const s = this.screen();
-    if (s && s.dataset["kbH"] !== undefined) { s.classList.remove("kb-open"); const st = s.dataset["kbStyle"] ?? ""; if (st) s.setAttribute("style", st); else s.removeAttribute("style"); delete s.dataset["kbStyle"]; delete s.dataset["kbH"]; delete s.dataset["kbFixed"]; }
+    if (s && s.dataset["kbH"] !== undefined) { s.classList.remove("kb-open"); const st = s.dataset["kbStyle"] ?? ""; if (st) s.setAttribute("style", st); else s.removeAttribute("style"); delete s.dataset["kbStyle"]; delete s.dataset["kbH"]; delete s.dataset["kbFixed"]; const h = s.parentElement; if (h && h.dataset["kbStyle"] !== undefined) { const hs = h.dataset["kbStyle"]; if (hs) h.setAttribute("style", hs); else h.removeAttribute("style"); delete h.dataset["kbStyle"]; } }
   }
   private rows(): string[][] {
     const k = this.kind();

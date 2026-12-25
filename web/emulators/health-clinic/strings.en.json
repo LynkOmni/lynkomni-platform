@@ -151,5 +151,11 @@
  "hc_cv_scan": "X-ray or scan",
  "hc_cv_ask_scan": "Ask the insurer first",
  "hc_cv_urgent": "Urgent care never waits for the insurer.",
- "hc_cv_decides": "Only the insurer decides and pays."
+ "hc_cv_decides": "Only the insurer decides and pays.",
+ "hc_known": "{name} may already be here.",
+ "hc_other_person": "This is another person",
+ "hc_last_visit": "Last visit: {day}",
+ "hc_born": "Born (day, or only the year)",
+ "hc_need_born": "Write the day like 1994-05-30, or only the year.",
+ "hc_to_line": "Add to the line"
 }

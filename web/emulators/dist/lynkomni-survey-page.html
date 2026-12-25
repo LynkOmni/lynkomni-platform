@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Px+qFUNJ9YOd3OBfyBWV2PUY6JMuF5ZQR59M0XI+t4Y='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Heu6QmHIhAQJP+lYlmZY6pNnWWUaXDgBPoBnUOxjGVU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkSurvey on Your Phone</title>
 <meta name="description" content="Interactive emulator of the LynkSurvey page a person opens on their own phone, with no app and no account: who is asking and why, the code for one answer per phone, one question a page, and thank you with Don't ask me again.">
@@ -2059,6 +2059,9 @@ class DeviceKeyboard {
             s.dataset["kbStyle"] = s.getAttribute("style") ?? ""; // (kept on the element, so a redraw that resets its class never measures the shrunk size)
             s.dataset["kbH"] = String(s.offsetHeight);
             s.dataset["kbFixed"] = "1";
+            host.dataset["kbStyle"] = host.getAttribute("style") ?? "";
+            host.style.minBlockSize = `${host.offsetHeight}px`;
+            host.style.boxSizing = "border-box"; // the device's own case never shrinks with the screen, so the keys stay inside it
         }
         s.style.overflowY = "auto";
         s.classList.add("kb-open");
@@ -2119,6 +2122,15 @@ class DeviceKeyboard {
             delete s.dataset["kbStyle"];
             delete s.dataset["kbH"];
             delete s.dataset["kbFixed"];
+            const h = s.parentElement;
+            if (h && h.dataset["kbStyle"] !== undefined) {
+                const hs = h.dataset["kbStyle"];
+                if (hs)
+                    h.setAttribute("style", hs);
+                else
+                    h.removeAttribute("style");
+                delete h.dataset["kbStyle"];
+            }
         }
     }
     rows() {

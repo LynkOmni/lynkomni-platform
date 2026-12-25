@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-AcW1qhEVRwmqhJJmEUJq6dpwTVJfn9ta/fuu5ttAlhI=' 'sha256-2rAKSHHbQNGRh3LAXU0uRKwgeE7MYx5XAwAHf6sfOcM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1f3ZH/RrW21iH7BLhKKm5T5La8QAvxTnTcYbqliSHm8=' 'sha256-2rAKSHHbQNGRh3LAXU0uRKwgeE7MYx5XAwAHf6sfOcM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -14761,6 +14761,9 @@ class DeviceKeyboard {
             s.dataset["kbStyle"] = s.getAttribute("style") ?? ""; // (kept on the element, so a redraw that resets its class never measures the shrunk size)
             s.dataset["kbH"] = String(s.offsetHeight);
             s.dataset["kbFixed"] = "1";
+            host.dataset["kbStyle"] = host.getAttribute("style") ?? "";
+            host.style.minBlockSize = `${host.offsetHeight}px`;
+            host.style.boxSizing = "border-box"; // the device's own case never shrinks with the screen, so the keys stay inside it
         }
         s.style.overflowY = "auto";
         s.classList.add("kb-open");
@@ -14821,6 +14824,15 @@ class DeviceKeyboard {
             delete s.dataset["kbStyle"];
             delete s.dataset["kbH"];
             delete s.dataset["kbFixed"];
+            const h = s.parentElement;
+            if (h && h.dataset["kbStyle"] !== undefined) {
+                const hs = h.dataset["kbStyle"];
+                if (hs)
+                    h.setAttribute("style", hs);
+                else
+                    h.removeAttribute("style");
+                delete h.dataset["kbStyle"];
+            }
         }
     }
     rows() {
