@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "فایل CSV",
   "of_out_docx": "سند Word",
@@ -12,6 +12,16 @@
   "of_out_pdf": "فایل PDF",
   "of_out_print": "چاپ",
   "of_out_xlsx": "کارپوشه Excel",
+  "of_send_email_note": "ایمیل پیوندی امن به فایل دارد که پس از مدتی منقضی می‌شود؛ فایل در LynkFiles نگه داشته می‌شود.",
+  "of_send_file": "فایل",
+  "of_send_line_email": "{file} به {to}",
+  "of_send_now": "همین حالا ارسال کن",
+  "of_send_open": "فرستادن",
+  "of_send_queued": "آماده ارسال است. به محض آنلاین شدن شما فرستاده می‌شود.",
+  "of_send_sent": "ارسال شد. وقتی سرورهای LynkOmni آن را بگیرند پذیرفته‌شده نشان داده می‌شود.",
+  "of_send_to": "ارسال به",
+  "of_send_why_email": "نشانی ایمیل را کامل بنویسید، مانند name@example.com.",
+  "of_send_why_file": "نوع فایل را انتخاب کنید.",
   "title": "پژوهش کلیدواژه و رتبهٔ جستجو"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "Fayil na CSV",
   "of_out_docx": "Takardar Word",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF",
   "of_out_print": "Buga",
   "of_out_xlsx": "Littafin Excel",
+  "of_send_email_note": "Imel ɗin yana ɗauke da hanyar haɗi mai tsaro zuwa fayil da ke ƙarewa bayan ɗan lokaci; ana ajiye fayil a LynkFiles.",
+  "of_send_file": "Fayil",
+  "of_send_line_email": "{file} zuwa {to}",
+  "of_send_now": "Aika yanzu",
+  "of_send_open": "Aika",
+  "of_send_queued": "A shirye don aikawa. Zai tafi da zarar kana kan layi.",
+  "of_send_sent": "An aika. Zai nuna an karɓa da zarar sabobin LynkOmni sun karɓe shi.",
+  "of_send_to": "Aika zuwa",
+  "of_send_why_email": "Rubuta cikakken adireshin imel, kamar name@example.com.",
+  "of_send_why_file": "Zaɓi irin fayil.",
   "title": "Binciken manyan kalmomi da matsayi a bincike"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV file",
   "of_out_docx": "Word document",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF",
   "of_out_print": "Print",
   "of_out_xlsx": "Excel workbook",
+  "of_send_email_note": "The email carries a secure link to the file that ends after a while; the file is kept in LynkFiles.",
+  "of_send_file": "File",
+  "of_send_line_email": "{file} to {to}",
+  "of_send_now": "Send now",
+  "of_send_open": "Send",
+  "of_send_queued": "Saved to send. It goes as soon as you are online.",
+  "of_send_sent": "Sent. It shows as accepted once LynkOmni's servers take it.",
+  "of_send_to": "Send to",
+  "of_send_why_email": "Type the whole email address, like name@example.com.",
+  "of_send_why_file": "Choose a file type.",
   "title": "Keyword & search ranking research"
  }
 }

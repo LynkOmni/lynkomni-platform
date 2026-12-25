@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV archivo",
   "of_out_docx": "Word qillqa",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF",
   "of_out_print": "Imprimiy",
   "of_out_xlsx": "Excel yupana",
+  "of_send_email_note": "Correoqa willañiqiman huk allin waqaychasqa t'inkitam apan, chay t'inkiqa unaymantam tukukun; willañiqitaq LynkFilespi waqaychakun.",
+  "of_send_file": "Archivo",
+  "of_send_line_email": "{file}, {to} nisqaman",
+  "of_send_now": "Kunan kachay",
+  "of_send_open": "Kachay",
+  "of_send_queued": "Apachinapaq waqaychasqa. Internetman tinkikuptiykim rinqa.",
+  "of_send_sent": "Apachisqa. LynkOmnipa servidorninkuna chaskiptinmi chaskisqa hina rikhurinqa.",
+  "of_send_to": "Kayman kachay",
+  "of_send_why_email": "Llapan correo electrónico chaskinata qillqay, kayhina suti@example.com.",
+  "of_send_why_file": "Willañiqipa rikchayninta akllay.",
   "title": "Hatun simikunamanta maskaypi maypi kasqaykimantapas k'uskiy"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV ھۆججىتى",
   "of_out_docx": "Word ھۆججىتى",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF ھۆججىتى",
   "of_out_print": "بېسىش",
   "of_out_xlsx": "Excel خىزمەت دەپتىرى",
+  "of_send_email_note": "ئېلخەتتە ھۆججەتكە بارىدىغان ۋە بىر مەزگىلدىن كېيىن ئاخىرلىشىدىغان بىخەتەر ئۇلانما بار؛ ھۆججەت LynkFiles تا ساقلىنىدۇ.",
+  "of_send_file": "ھۆججەت",
+  "of_send_line_email": "{file} → {to}",
+  "of_send_now": "ھازىر ئەۋەتىش",
+  "of_send_open": "ئەۋەتىش",
+  "of_send_queued": "ئەۋەتىشكە تەييار. توردا بولۇشىڭىز بىلەن ماڭىدۇ.",
+  "of_send_sent": "ئەۋەتىلدى. LynkOmni مۇلازىمېتىرلىرى قوبۇل قىلغاندا قوبۇل قىلىندى دەپ كۆرۈنىدۇ.",
+  "of_send_to": "تاپشۇرۇۋالغۇچى",
+  "of_send_why_email": "ئېلخەت ئادرېسىنى تولۇق يېزىڭ، مەسىلەن name@example.com.",
+  "of_send_why_file": "ھۆججەت تۈرىنى تاللاڭ.",
   "title": "ئاچقۇچلۇق سۆز ۋە ئىزدەش تەرتىپى تەتقىقاتى"
  }
 }

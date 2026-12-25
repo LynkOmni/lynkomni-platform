@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV கோப்பு",
   "of_out_docx": "Word ஆவணம்",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF கோப்பு",
   "of_out_print": "அச்சிடு",
   "of_out_xlsx": "Excel பணிப்புத்தகம்",
+  "of_send_email_note": "மின்னஞ்சலில் சிறிது நேரத்தில் முடிவடையும் கோப்புக்கான பாதுகாப்பான இணைப்பு இருக்கும்; கோப்பு LynkFiles இல் வைக்கப்படும்.",
+  "of_send_file": "கோப்பு",
+  "of_send_line_email": "{file} → {to}",
+  "of_send_now": "இப்போது அனுப்பு",
+  "of_send_open": "அனுப்பு",
+  "of_send_queued": "அனுப்பத் தயார். நீங்கள் இணையத்தில் வந்ததும் போகும்.",
+  "of_send_sent": "அனுப்பப்பட்டது. LynkOmni சேவையகங்கள் பெற்றதும் ஏற்கப்பட்டது எனக் காட்டும்.",
+  "of_send_to": "யாருக்கு அனுப்புவது",
+  "of_send_why_email": "முழு மின்னஞ்சல் முகவரியை உள்ளிடுக, எ.கா name@example.com.",
+  "of_send_why_file": "கோப்பு வகையைத் தேர்ந்தெடுங்கள்.",
   "title": "முக்கியச் சொல் மற்றும் தேடல் தரவரிசை ஆய்வு"
  }
 }

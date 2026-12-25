@@ -49,6 +49,8 @@ export class LiveQuery {
   private may(who: string, right: QyRight): QyWhy | null { const r = this.people.get(who); return !r ? "not_a_member" : (QUERY_REG.roles[right] as readonly string[]).includes(r) ? null : "not_allowed"; }
   private note(who: string, what: string, about: string): void { this.log.push({ at: this.now(), who, what, about }); }
   addPerson(by: string, who: string, role: QyRole): QyDo { const w = this.may(by, "people"); if (w) return qyNo(w); if (role === "owner" || this.people.get(who) === "owner" || who === by) return qyNo("not_allowed"); const most = QUERY_REG.plans[this.plan].people; if (!this.people.has(who) && most !== null && this.people.size >= most) return qyNo("plan_limit"); this.people.set(who, role); this.note(by, ["person_", role].join(""), who); return { ok: true }; }
+  /** Everyone who may open LynkQuery, the owner first. */
+  get team(): { who: string; role: QyRole }[] { return [...this.people].filter(([, r]) => r !== "client").map(([who, role]) => ({ who, role })); }
   removePerson(by: string, who: string): QyDo { const w = this.may(by, "people"); if (w) return qyNo(w); if (!this.people.has(who)) return qyNo("not_found"); if (this.people.get(who) === "owner") return qyNo("not_allowed"); this.people.delete(who); for (const c of this.clients.values()) c.people.delete(who); this.note(by, "person_removed", who); return { ok: true }; }
   setPlan(p: QyPlan): void { this.plan = p; }
   get limits(): (typeof QUERY_REG.plans)[QyPlan] { return QUERY_REG.plans[this.plan]; }
@@ -78,7 +80,7 @@ export class LiveQuery {
   /** A client's person sees that client's websites only; every refusal is written down. */
   see(who: string, site: string): QyDo<{ site: QyWebsite }> { const w = this.may(who, "read"), s = this.sites.get(site); if (w) return qyNo(w); const c = s?.client ? this.clients.get(s.client) : null; if (this.role(who) === "client" && !c?.people.has(who)) { this.note(who, "refused", site); return qyNo("not_found"); } return s ? { ok: true, site: { ...s } } : qyNo("not_found"); }
   mySites(who: string): string[] { return [...this.sites.keys()].filter((s) => { if (this.may(who, "read")) return false; const c = this.sites.get(s)!.client; return this.role(who) !== "client" || (c !== null && this.clients.get(c)!.people.has(who)); }).sort(); }
-  addClient(by: string, name: string, logo: string): QyDo<{ id: string }> { const w = this.may(by, "clients"); if (w) return qyNo(w); const id = `c${++this.n}`; this.clients.set(id, { id, name, logo, people: new Set(), send: true }); return { ok: true, id }; }
+  addClient(by: string, name: string, logo: string): QyDo<{ id: string }> { const w = this.may(by, "clients"); if (w) return qyNo(w); const said = name.trim(); if (!said) return qyNo("needs_reason"); if ([...this.clients.values()].some((c) => c.name.toLowerCase() === said.toLowerCase())) return qyNo("already_done"); const id = `c${++this.n}`; this.clients.set(id, { id, name: said, logo, people: new Set(), send: true }); return { ok: true, id }; }
   letIn(by: string, client: string, who: string): QyDo { const w = this.may(by, "clients"); if (w) return qyNo(w); const c = this.clients.get(client); if (!c) return qyNo("not_found"); if (this.people.has(who) && this.people.get(who) !== "client") return qyNo("not_allowed"); this.people.set(who, "client"); c.people.add(who); return { ok: true }; }
   /** The month's reports: one for each client, with its own logo and its own websites only, each sent once. */
   private sent = new Set<string>();

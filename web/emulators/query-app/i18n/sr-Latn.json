@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV datoteka",
   "of_out_docx": "Word dokument",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF fajl",
   "of_out_print": "Štampa",
   "of_out_xlsx": "Excel radna sveska",
+  "of_send_email_note": "Imejl sadrži bezbedan link do fajla koji posle nekog vremena ističe; fajl se čuva u LynkFiles.",
+  "of_send_file": "Datoteka",
+  "of_send_line_email": "{file} za {to}",
+  "of_send_now": "Pošalji sada",
+  "of_send_open": "Pošalji",
+  "of_send_queued": "Sačuvano za slanje. Šalje se čim budete na mreži.",
+  "of_send_sent": "Poslato. Prikazuje se kao prihvaćeno kada ga LynkOmni serveri prime.",
+  "of_send_to": "Pošalji kome",
+  "of_send_why_email": "Unesite celu imejl adresu, na primer ime@example.com.",
+  "of_send_why_file": "Izaberite vrstu fajla.",
   "title": "Istraživanje ključnih reči i pozicija"
  }
 }

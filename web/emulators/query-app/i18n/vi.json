@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "Tệp CSV",
   "of_out_docx": "Tài liệu Word",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF",
   "of_out_print": "In",
   "of_out_xlsx": "Sổ làm việc Excel",
+  "of_send_email_note": "Email kèm một đường liên kết an toàn tới tệp, sẽ hết hạn sau một thời gian; tệp được lưu trong LynkFiles.",
+  "of_send_file": "Tệp",
+  "of_send_line_email": "{file} tới {to}",
+  "of_send_now": "Gửi ngay",
+  "of_send_open": "Gửi",
+  "of_send_queued": "Sẵn sàng để gửi. Sẽ gửi ngay khi bạn trực tuyến.",
+  "of_send_sent": "Đã gửi. Sẽ hiện là đã nhận khi máy chủ LynkOmni tiếp nhận.",
+  "of_send_to": "Gửi đến",
+  "of_send_why_email": "Hãy nhập đầy đủ địa chỉ email, ví dụ name@example.com.",
+  "of_send_why_file": "Hãy chọn loại tệp.",
   "title": "Nghiên cứu từ khóa và thứ hạng tìm kiếm"
  }
 }

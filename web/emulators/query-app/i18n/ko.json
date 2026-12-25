@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV 파일",
   "of_out_docx": "Word 문서",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF 파일",
   "of_out_print": "인쇄",
   "of_out_xlsx": "Excel 통합 문서",
+  "of_send_email_note": "이메일에는 일정 시간 후 만료되는 파일 보안 링크가 들어가며, 파일은 LynkFiles에 보관됩니다.",
+  "of_send_file": "파일",
+  "of_send_line_email": "{file} → {to}",
+  "of_send_now": "지금 보내기",
+  "of_send_open": "제출",
+  "of_send_queued": "보낼 준비가 됐습니다. 온라인이 되면 바로 보내집니다.",
+  "of_send_sent": "보냈습니다. LynkOmni 서버가 받으면 접수됨으로 표시됩니다.",
+  "of_send_to": "받는 사람",
+  "of_send_why_email": "name@example.com처럼 이메일 주소를 끝까지 입력하세요.",
+  "of_send_why_file": "파일 형식을 선택하세요.",
   "title": "키워드와 검색 순위 조사"
  }
 }

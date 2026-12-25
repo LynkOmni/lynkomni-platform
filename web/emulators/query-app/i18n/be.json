@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "Файл CSV",
   "of_out_docx": "Дакумент Word",
@@ -12,6 +12,16 @@
   "of_out_pdf": "Файл PDF",
   "of_out_print": "Друк",
   "of_out_xlsx": "Кніга Excel",
+  "of_send_email_note": "Ліст мае абароненую спасылку на файл, якая праз пэўны час перастае дзейнічаць; файл захоўваецца ў LynkFiles.",
+  "of_send_file": "Файл",
+  "of_send_line_email": "{file} для {to}",
+  "of_send_now": "Адправіць зараз",
+  "of_send_open": "Адправіць",
+  "of_send_queued": "Захавана для адпраўкі. Адправіцца, як толькі вы будзеце ў сетцы.",
+  "of_send_sent": "Адпраўлена. Будзе паказана як прынятае, калі серверы LynkOmni яго атрымаюць.",
+  "of_send_to": "Адправіць каму",
+  "of_send_why_email": "Увядзіце поўны адрас электроннай пошты, напрыклад imia@example.com.",
+  "of_send_why_file": "Выберыце тып файла.",
   "title": "Даследаванне ключавых слоў і пазіцый"
  }
 }

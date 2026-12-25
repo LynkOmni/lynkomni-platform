@@ -15,6 +15,7 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { QY_PAGES, QueryView } from "../../../ts/src/queryview.js";
 import type { QyPageId } from "../../../ts/src/queryview.js";
+import { wireEmails } from "../../../ts/src/emailfield.js";
 import { qsWorld } from "../../../ts/src/querysample.js";
 
 declare const DATA: Build;
@@ -38,7 +39,7 @@ const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA
 const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const V = new QueryView({
-  t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true,
+  t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, chip: (s) => chip(s),
   money: (cents) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD" }).format(cents / 100),   // the sample bakery's figures are in dollars
   day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)),
 }, qsWorld(Math.floor(Date.now() / 1000)));
@@ -64,6 +65,7 @@ function draw(): void {
   if (nav && now) { nav.scrollLeft = menu; const n = nav.getBoundingClientRect(), x = now.getBoundingClientRect(); if (x.left < n.left) nav.scrollLeft += x.left - n.left - 12; else if (x.right > n.right) nav.scrollLeft += x.right - n.right + 12; }
   if (box) box.scrollTop = down;
   if (used) [...el.querySelectorAll<HTMLElement>("[data-qy]")].find((x) => x.dataset["qy"] === used)?.focus({ preventScroll: true });
+  wireEmails(el, { t, onEmail: (_id, v) => { V.f["sendto"] = v.text; } });
   pageWaiting(WAIT, S, el, t, draw); seen();
 }
 const width = (): number => (S.turn === "sideways" ? BODY[S.body].sideways : BODY[S.body].width);
@@ -80,9 +82,12 @@ function main(): void {
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, n = i.dataset?.["qin"]; if (n) V.f[n] = i.value; });
   document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement & HTMLSelectElement;
     if (i.dataset?.["qcol"]) { V.column(i.dataset["qcol"] as "word" | "count", Number(i.value)); draw(); }
+    else if (i.dataset?.["qpick"]) { V.f[i.dataset["qpick"]] = i.value; }
     else if (i.hasAttribute?.("data-qfile") && i.files?.[0]) void i.files[0].arrayBuffer().then((b) => V.file(new Uint8Array(b))).then(draw); });
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); refit(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined);
+    // the sandbox cloud answers what was sent a moment ago; never in the middle of typing
+    const sent = V.sends.items.find((x) => x.state === "sent"); if (sent && S.online && S.ticks % 5 === 0) { V.sends.cloudAnswer(sent.id, "accepted"); if (!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "")) draw(); } }, 400);
   refit(); window.addEventListener("resize", refit);
 }
 /** The device's own on-screen keyboard on the phone and the tablet; a computer types with its own keys. */

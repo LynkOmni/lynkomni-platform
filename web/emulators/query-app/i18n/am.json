@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "የCSV ፋይል",
   "of_out_docx": "የWord ሰነድ",
@@ -12,6 +12,16 @@
   "of_out_pdf": "የPDF ፋይል",
   "of_out_print": "አትም",
   "of_out_xlsx": "የExcel የሥራ መጽሐፍ",
+  "of_send_email_note": "ኢሜይሉ ከጊዜ በኋላ የሚያበቃ ወደ ፋይሉ የሚወስድ ደህንነቱ የተጠበቀ ማገናኛ ይይዛል፤ ፋይሉ በLynkFiles ውስጥ ይቀመጣል።",
+  "of_send_file": "ፋይል",
+  "of_send_line_email": "{file} ለ{to}",
+  "of_send_now": "አሁን ላክ",
+  "of_send_open": "ላክ",
+  "of_send_queued": "ለመላክ ዝግጁ ነው። መስመር ላይ እንደገቡ ይሄዳል።",
+  "of_send_sent": "ተልኳል። የLynkOmni አገልጋዮች ሲቀበሉት ተቀባይነት አግኝቷል ተብሎ ይታያል።",
+  "of_send_to": "ተቀባይ",
+  "of_send_why_email": "ሙሉውን የኢሜይል አድራሻ ይጻፉ፣ ለምሳሌ name@example.com።",
+  "of_send_why_file": "የፋይል ዓይነት ይምረጡ።",
   "title": "የቁልፍ ቃል እና የፍለጋ ደረጃ ጥናት"
  }
 }

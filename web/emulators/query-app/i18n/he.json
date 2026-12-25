@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "קובץ CSV",
   "of_out_docx": "מסמך Word",
@@ -12,6 +12,16 @@
   "of_out_pdf": "קובץ PDF",
   "of_out_print": "הדפסה",
   "of_out_xlsx": "חוברת Excel",
+  "of_send_email_note": "הדוא״ל כולל קישור מאובטח לקובץ שפג אחרי זמן; הקובץ נשמר ב-LynkFiles.",
+  "of_send_file": "קובץ",
+  "of_send_line_email": "{file} אל {to}",
+  "of_send_now": "שליחה עכשיו",
+  "of_send_open": "שליחה",
+  "of_send_queued": "מוכן לשליחה. הוא יישלח ברגע שתהיו מחוברים.",
+  "of_send_sent": "נשלח. הוא יוצג כהתקבל כשהשרתים של LynkOmni יקבלו אותו.",
+  "of_send_to": "שליחה אל",
+  "of_send_why_email": "הקלידו את כתובת הדוא״ל המלאה, למשל name@example.com.",
+  "of_send_why_file": "בחרו סוג קובץ.",
   "title": "מחקר מילות מפתח ודירוג בחיפוש"
  }
 }

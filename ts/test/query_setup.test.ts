@@ -40,3 +40,13 @@ test("a finding becomes one task; offline it waits and is made once back online"
   const { v, w } = make(); v.act("go:site"); const id = /data-qy="task:(\d+)"/.exec(v.draw())![1]!; v.act(`task:${id}`); v.act(`task:${id}`); assert.equal(v.note!.text, W["qy_said_task"]); assert.equal(w.told.filter((x) => x.startsWith("task ")).length, 1); assert.ok(v.draw().includes(W["qy_in_task"]!)); assert.ok(!v.draw().includes(`"task:${id}"`));
   const next = /data-qy="task:(\d+)"/.exec(v.draw())![1]!; v.act("line"); v.act(`task:${next}`); v.act(`task:${next}`); assert.equal(v.note!.text, W["qy_waits"]); assert.equal(w.told.filter((x) => x.startsWith("task ")).length, 1); v.act("line"); assert.equal(w.told.filter((x) => x.startsWith("task ")).length, 2);
 });
+test("people and clients: only an owner or a manager, never the owner removed, each client's website carries its name", () => {
+  const { v, w } = make(), say = (act: string): string => { v.act(act); return v.note!.text; }; v.act("go:setup");
+  v.f["person"] = "Lina"; v.f["role"] = "viewer"; assert.equal(say("person"), W["qy_said_person"]); assert.equal(w.live.role("Lina"), "viewer");
+  v.f["person"] = ""; v.act("person"); assert.equal(w.live.role("Musa"), "viewer"); assert.ok(v.draw().includes(W["qy_all_in"]!));   // the first free person when none is chosen
+  v.f["person"] = "Nobody"; v.act("person"); assert.equal(w.live.role("Nobody"), null);
+  assert.equal(say("out:Ama"), W["qy_why_not_allowed"]); assert.equal(say("out:Lina"), W["qy_said_out"]); assert.equal(w.live.role("Lina"), null);
+  assert.equal(say("client"), W["qy_why_client"]); v.f["client"] = " Hill Bread "; assert.equal(say("client"), W["qy_said_client"]); v.f["client"] = "hill bread"; assert.equal(say("client"), W["qy_why_client_twice"]);
+  v.f["of"] = [...w.live.clients.keys()][0]!; v.f["site"] = "hill-bread.example"; assert.equal(say("site"), W["qy_said_site"]); assert.equal(w.live.sites.get("hill-bread.example")!.client, v.f["of"]);
+  v.act("who:Keza"); const h = v.draw(); assert.ok(!h.includes('data-qy="person"') && !h.includes('data-qy="out:')); v.f["person"] = "Lina"; assert.equal(say("person"), W["qy_why_not_allowed"]);
+});

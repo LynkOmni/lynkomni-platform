@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "Αρχείο CSV",
   "of_out_docx": "Έγγραφο Word",
@@ -12,6 +12,16 @@
   "of_out_pdf": "Αρχείο PDF",
   "of_out_print": "Εκτύπωση",
   "of_out_xlsx": "Βιβλίο εργασίας Excel",
+  "of_send_email_note": "Το email έχει ασφαλή σύνδεσμο προς το αρχείο που λήγει μετά από λίγο· το αρχείο φυλάσσεται στο LynkFiles.",
+  "of_send_file": "Αρχείο",
+  "of_send_line_email": "{file} προς {to}",
+  "of_send_now": "Αποστολή τώρα",
+  "of_send_open": "Αποστολή",
+  "of_send_queued": "Αποθηκεύτηκε για αποστολή. Φεύγει μόλις συνδεθείτε.",
+  "of_send_sent": "Στάλθηκε. Εμφανίζεται ως αποδεκτό μόλις το παραλάβουν οι διακομιστές του LynkOmni.",
+  "of_send_to": "Αποστολή σε",
+  "of_send_why_email": "Πληκτρολογήστε ολόκληρη τη διεύθυνση email, όπως onoma@example.com.",
+  "of_send_why_file": "Επιλέξτε τύπο αρχείου.",
   "title": "Έρευνα λέξεων-κλειδιών και κατάταξης"
  }
 }

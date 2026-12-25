@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV-fil",
   "of_out_docx": "Word-dokument",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF",
   "of_out_print": "Utskrift",
   "of_out_xlsx": "Excel-arbetsbok",
+  "of_send_email_note": "E-postmeddelandet har en säker länk till filen som slutar gälla efter en tid; filen sparas i LynkFiles.",
+  "of_send_file": "Fil",
+  "of_send_line_email": "{file} till {to}",
+  "of_send_now": "Skicka nu",
+  "of_send_open": "Skicka",
+  "of_send_queued": "Sparat för att skickas. Det går iväg så snart du är online.",
+  "of_send_sent": "Skickat. Det visas som mottaget när LynkOmnis servrar tar emot det.",
+  "of_send_to": "Skicka till",
+  "of_send_why_email": "Ange hela e-postadressen, till exempel namn@example.com.",
+  "of_send_why_file": "Välj en filtyp.",
   "title": "Forskning om sökord och placeringar"
  }
 }

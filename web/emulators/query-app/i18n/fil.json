@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "File na CSV",
   "of_out_docx": "Dokumentong Word",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF",
   "of_out_print": "I-print",
   "of_out_xlsx": "Workbook ng Excel",
+  "of_send_email_note": "May ligtas na link sa file ang email na nag-e-expire pagkalipas ng ilang panahon; nakatago ang file sa LynkFiles.",
+  "of_send_file": "File",
+  "of_send_line_email": "{file} kay {to}",
+  "of_send_now": "Ipadala ngayon",
+  "of_send_open": "Ipadala",
+  "of_send_queued": "Handa nang ipadala. Aalis ito kapag online ka na.",
+  "of_send_sent": "Naipadala. Lalabas itong tinanggap kapag kinuha na ng mga server ng LynkOmni.",
+  "of_send_to": "Ipadala kay",
+  "of_send_why_email": "I-type ang buong email address, tulad ng name@example.com.",
+  "of_send_why_file": "Pumili ng uri ng file.",
   "title": "Pananaliksik sa keyword at ranggo sa paghahanap"
  }
 }

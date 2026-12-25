@@ -59,3 +59,4 @@
 .qv-pick input { position: absolute; inset: 0; inline-size: 100%; opacity: 0; cursor: pointer; }
 .qv-pick .qv-btn { display: grid; align-items: center; }
 .qv-pick input:focus-visible + .qv-btn { outline: 3px solid var(--brand-ink); outline-offset: 2px; }
+.qv-send { display: grid; gap: 12px; }

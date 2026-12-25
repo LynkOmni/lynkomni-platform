@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "File CSV",
   "of_out_docx": "Documento Word",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF",
   "of_out_print": "Stampa",
   "of_out_xlsx": "Cartella Excel",
+  "of_send_email_note": "L'email contiene un link sicuro al file che scade dopo un po'; il file resta in LynkFiles.",
+  "of_send_file": "File",
+  "of_send_line_email": "{file} a {to}",
+  "of_send_now": "Invia ora",
+  "of_send_open": "Invia",
+  "of_send_queued": "Pronto da inviare. Parte appena sei online.",
+  "of_send_sent": "Inviato. Risulta accettato quando i server di LynkOmni lo ricevono.",
+  "of_send_to": "Invia a",
+  "of_send_why_email": "Scrivi l'indirizzo email completo, per esempio name@example.com.",
+  "of_send_why_file": "Scegli un tipo di file.",
   "title": "Ricerca di parole chiave e posizioni"
  }
 }

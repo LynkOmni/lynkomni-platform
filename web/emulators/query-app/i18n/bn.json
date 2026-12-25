@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV ফাইল",
   "of_out_docx": "Word নথি",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF ফাইল",
   "of_out_print": "প্রিন্ট",
   "of_out_xlsx": "Excel ওয়ার্কবুক",
+  "of_send_email_note": "ইমেলে ফাইলের একটি নিরাপদ লিঙ্ক থাকে যা কিছু সময় পরে শেষ হয়; ফাইলটি LynkFiles-এ রাখা হয়।",
+  "of_send_file": "ফাইল",
+  "of_send_line_email": "{file} {to}-কে",
+  "of_send_now": "এখনই পাঠান",
+  "of_send_open": "পাঠান",
+  "of_send_queued": "পাঠানোর জন্য প্রস্তুত। আপনি অনলাইন হলেই চলে যাবে।",
+  "of_send_sent": "পাঠানো হয়েছে। LynkOmni-এর সার্ভার নিলে এটি গৃহীত দেখাবে।",
+  "of_send_to": "যাকে পাঠাবেন",
+  "of_send_why_email": "পুরো ইমেল ঠিকানা লিখুন, যেমন name@example.com।",
+  "of_send_why_file": "ফাইলের ধরন বেছে নিন।",
   "title": "কীওয়ার্ড ও অনুসন্ধানে অবস্থানের গবেষণা"
  }
 }

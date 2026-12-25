@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "Fichier CSV",
   "of_out_docx": "Document Word",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF",
   "of_out_print": "Imprimer",
   "of_out_xlsx": "Classeur Excel",
+  "of_send_email_note": "L'e-mail contient un lien sécurisé vers le fichier qui expire après un temps ; le fichier est conservé dans LynkFiles.",
+  "of_send_file": "Fichier",
+  "of_send_line_email": "{file} à {to}",
+  "of_send_now": "Envoyer maintenant",
+  "of_send_open": "Envoyer",
+  "of_send_queued": "Prêt à envoyer. Il part dès que vous êtes en ligne.",
+  "of_send_sent": "Envoyé. Il passe à accepté dès que les serveurs de LynkOmni le prennent.",
+  "of_send_to": "Envoyer à",
+  "of_send_why_email": "Saisissez l'adresse e-mail complète, par exemple name@example.com.",
+  "of_send_why_file": "Choisissez un type de fichier.",
   "title": "Recherche de mots-clés et de classement"
  }
 }

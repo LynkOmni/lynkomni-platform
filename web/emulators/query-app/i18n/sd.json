@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV فائل",
   "of_out_docx": "Word دستاويز",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF فائل",
   "of_out_print": "پرنٽ",
   "of_out_xlsx": "Excel ورڪ بڪ",
+  "of_send_email_note": "اي ميل ۾ فائل جو محفوظ لنڪ هوندو آهي جيڪو ڪجهه وقت کان پوءِ ختم ٿي وڃي ٿو؛ فائل LynkFiles ۾ رکي وڃي ٿي.",
+  "of_send_file": "فائل",
+  "of_send_line_email": "{file} {to} ڏانهن",
+  "of_send_now": "هاڻي موڪليو",
+  "of_send_open": "موڪليو",
+  "of_send_queued": "موڪلڻ لاءِ تيار. آن لائن ٿيندي ئي هليو ويندو.",
+  "of_send_sent": "موڪليو ويو. جڏهن LynkOmni جا سرور ان کي وٺندا ته قبول ٿيل ڏيکاربو.",
+  "of_send_to": "ڏانهن موڪليو",
+  "of_send_why_email": "پورو اي ميل پتو لکو، جهڙوڪ name@example.com.",
+  "of_send_why_file": "فائل جو قسم چونڊيو.",
   "title": "اهم لفظن ۽ ڳولا جي درجن جي تحقيق"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV файл",
   "of_out_docx": "Документ на Word",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF файл",
   "of_out_print": "Печат",
   "of_out_xlsx": "Работна книга на Excel",
+  "of_send_email_note": "Имейлът съдържа защитена връзка към файла, която изтича след известно време; файлът се пази в LynkFiles.",
+  "of_send_file": "Файл",
+  "of_send_line_email": "{file} до {to}",
+  "of_send_now": "Изпращане сега",
+  "of_send_open": "Изпрати",
+  "of_send_queued": "Запазено за изпращане. Тръгва веднага щом сте онлайн.",
+  "of_send_sent": "Изпратено. Показва се като прието, когато сървърите на LynkOmni го получат.",
+  "of_send_to": "Изпращане до",
+  "of_send_why_email": "Въведете целия имейл адрес, например ime@example.com.",
+  "of_send_why_file": "Изберете вид файл.",
   "title": "Проучване на ключови думи и позиции"
  }
 }

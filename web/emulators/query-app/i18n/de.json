@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV-Datei",
   "of_out_docx": "Word-Dokument",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF",
   "of_out_print": "Drucken",
   "of_out_xlsx": "Excel-Arbeitsmappe",
+  "of_send_email_note": "Die E-Mail enthält einen sicheren Link zur Datei, der nach einer Weile abläuft; die Datei bleibt in LynkFiles.",
+  "of_send_file": "Datei",
+  "of_send_line_email": "{file} an {to}",
+  "of_send_now": "Jetzt senden",
+  "of_send_open": "Senden",
+  "of_send_queued": "Zum Senden bereit. Es geht los, sobald Sie online sind.",
+  "of_send_sent": "Gesendet. Es zeigt angenommen, sobald die Server von LynkOmni es übernehmen.",
+  "of_send_to": "Senden an",
+  "of_send_why_email": "Geben Sie die ganze E-Mail-Adresse ein, etwa name@example.com.",
+  "of_send_why_file": "Wählen Sie einen Dateityp.",
   "title": "Suchwörter und Platzierungen erforschen"
  }
 }

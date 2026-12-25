@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV 檔案",
   "of_out_docx": "Word 文件",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF 檔案",
   "of_out_print": "列印",
   "of_out_xlsx": "Excel 活頁簿",
+  "of_send_email_note": "郵件中附有一個安全連結，指向檔案，一段時間後失效；檔案保存在 LynkFiles 中。",
+  "of_send_file": "檔案",
+  "of_send_line_email": "{file} 傳送給 {to}",
+  "of_send_now": "立即傳送",
+  "of_send_open": "送出",
+  "of_send_queued": "已準備傳送。你一連線就會送出。",
+  "of_send_sent": "已傳送。LynkOmni 伺服器接收後會顯示為已接受。",
+  "of_send_to": "傳送給",
+  "of_send_why_email": "請輸入完整的電子郵件地址，例如 name@example.com。",
+  "of_send_why_file": "請選擇檔案類型。",
   "title": "關鍵詞與搜尋排名研究"
  }
 }

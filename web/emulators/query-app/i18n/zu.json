@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "Ifayela le-CSV",
   "of_out_docx": "Idokhumenti ye-Word",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF",
   "of_out_print": "Phrinta",
   "of_out_xlsx": "Incwadi yokusebenza ye-Excel",
+  "of_send_email_note": "I-imeyili inesixhumanisi esiphephile sefayela esiphelelwa yisikhathi ngemva kwesikhashana; ifayela ligcinwa ku-LynkFiles.",
+  "of_send_file": "Ifayela",
+  "of_send_line_email": "{file} ku-{to}",
+  "of_send_now": "Thumela manje",
+  "of_send_open": "Thumela",
+  "of_send_queued": "Kulungele ukuthunyelwa. Kuzohamba uma usuku-inthanethi.",
+  "of_send_sent": "Kuthunyelwe. Kuzovela njengokwamukelwe uma amaseva e-LynkOmni ekuthatha.",
+  "of_send_to": "Thumela ku",
+  "of_send_why_email": "Thayipha ikheli le-imeyili eliphelele, njenge-name@example.com.",
+  "of_send_why_file": "Khetha uhlobo lwefayela.",
   "title": "Ucwaningo lwamagama angukhiye nezikhundla zosesho"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV-fil",
   "of_out_docx": "Word-dokument",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF",
   "of_out_print": "Utskrift",
   "of_out_xlsx": "Excel-arbeidsbok",
+  "of_send_email_note": "E-posten har en sikker lenke til filen som slutter å virke etter en stund; filen lagres i LynkFiles.",
+  "of_send_file": "Fil",
+  "of_send_line_email": "{file} til {to}",
+  "of_send_now": "Send nå",
+  "of_send_open": "Send",
+  "of_send_queued": "Lagret for sending. Det sendes så snart du er tilkoblet.",
+  "of_send_sent": "Sendt. Det vises som mottatt når LynkOmnis servere tar imot det.",
+  "of_send_to": "Send til",
+  "of_send_why_email": "Skriv inn hele e-postadressen, for eksempel navn@example.com.",
+  "of_send_why_file": "Velg en filtype.",
   "title": "Undersøk søkeord og plasseringer"
  }
 }

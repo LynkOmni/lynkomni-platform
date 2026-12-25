@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV-fájl",
   "of_out_docx": "Word-dokumentum",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF",
   "of_out_print": "Nyomtatás",
   "of_out_xlsx": "Excel-munkafüzet",
+  "of_send_email_note": "Az e-mail egy idővel lejáró biztonságos hivatkozást tartalmaz a fájlhoz; a fájl a LynkFilesban marad.",
+  "of_send_file": "Fájl",
+  "of_send_line_email": "{file} címzett: {to}",
+  "of_send_now": "Küldés most",
+  "of_send_open": "Küldés",
+  "of_send_queued": "Küldésre mentve. Amint online lesz, elmegy.",
+  "of_send_sent": "Elküldve. Elfogadottként jelenik meg, amint a LynkOmni szerverei átveszik.",
+  "of_send_to": "Címzett",
+  "of_send_why_email": "Írja be a teljes e-mail-címet, például nev@example.com.",
+  "of_send_why_file": "Válasszon fájltípust.",
   "title": "Kulcsszavak és helyezések kutatása"
  }
 }

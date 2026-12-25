@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "د CSV فایل",
   "of_out_docx": "د Word سند",
@@ -12,6 +12,16 @@
   "of_out_pdf": "د PDF فایل",
   "of_out_print": "چاپ",
   "of_out_xlsx": "د Excel کاري کتاب",
+  "of_send_email_note": "برېښنالیک فایل ته یو خوندي لینک لري چې له یوې مودې وروسته پای ته رسېږي؛ فایل په LynkFiles کې ساتل کېږي.",
+  "of_send_file": "فایل",
+  "of_send_line_email": "{file} ته {to}",
+  "of_send_now": "اوس یې ولېږئ",
+  "of_send_open": "ولېږئ",
+  "of_send_queued": "د لېږلو لپاره چمتو دی. څنګه چې آنلاین شئ ځي.",
+  "of_send_sent": "ولېږل شو. کله چې د LynkOmni سرورونه یې واخلي منل شوی ښکاري.",
+  "of_send_to": "لېږل ته",
+  "of_send_why_email": "بشپړ برېښنالیک پته ولیکئ، لکه name@example.com.",
+  "of_send_why_file": "د فایل ډول وټاکئ.",
   "title": "د کلیدي کلمو او د لټون د درجې څېړنه"
  }
 }

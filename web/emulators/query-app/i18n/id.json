@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "File CSV",
   "of_out_docx": "Dokumen Word",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF",
   "of_out_print": "Cetak",
   "of_out_xlsx": "Buku kerja Excel",
+  "of_send_email_note": "Email berisi tautan aman ke file yang berakhir setelah beberapa waktu; file disimpan di LynkFiles.",
+  "of_send_file": "File",
+  "of_send_line_email": "{file} ke {to}",
+  "of_send_now": "Kirim sekarang",
+  "of_send_open": "Kirim",
+  "of_send_queued": "Siap dikirim. Terkirim begitu Anda online.",
+  "of_send_sent": "Terkirim. Statusnya menjadi diterima setelah server LynkOmni menerimanya.",
+  "of_send_to": "Kirim ke",
+  "of_send_why_email": "Ketik alamat email lengkap, misalnya name@example.com.",
+  "of_send_why_file": "Pilih jenis file.",
   "title": "Riset kata kunci dan peringkat pencarian"
  }
 }

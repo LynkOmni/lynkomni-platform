@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV फ़ाइल",
   "of_out_docx": "Word दस्तावेज़",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF फ़ाइल",
   "of_out_print": "प्रिंट",
   "of_out_xlsx": "Excel वर्कबुक",
+  "of_send_email_note": "ईमेल में फ़ाइल का सुरक्षित लिंक होता है जो कुछ समय बाद खत्म हो जाता है; फ़ाइल LynkFiles में रखी जाती है।",
+  "of_send_file": "फ़ाइल",
+  "of_send_line_email": "{file} {to} को",
+  "of_send_now": "अभी भेजें",
+  "of_send_open": "भेजें",
+  "of_send_queued": "भेजने के लिए तैयार। ऑनलाइन होते ही चला जाएगा।",
+  "of_send_sent": "भेज दिया। LynkOmni के सर्वर इसे ले लें तो यह स्वीकृत दिखेगा।",
+  "of_send_to": "किसे भेजें",
+  "of_send_why_email": "पूरा ईमेल पता लिखें, जैसे name@example.com।",
+  "of_send_why_file": "फ़ाइल का प्रकार चुनें।",
   "title": "कीवर्ड और खोज रैंकिंग की पड़ताल"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV فائل",
   "of_out_docx": "Word دستاویز",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF فائل",
   "of_out_print": "پرنٹ",
   "of_out_xlsx": "Excel ورک بک",
+  "of_send_email_note": "ای میل میں فائل کا محفوظ لنک ہوتا ہے جو کچھ وقت بعد ختم ہو جاتا ہے؛ فائل LynkFiles میں رکھی جاتی ہے۔",
+  "of_send_file": "فائل",
+  "of_send_line_email": "{file} بنام {to}",
+  "of_send_now": "ابھی بھیجیں",
+  "of_send_open": "بھیجیں",
+  "of_send_queued": "بھیجنے کے لیے تیار۔ آن لائن ہوتے ہی چلا جائے گا۔",
+  "of_send_sent": "بھیج دیا گیا۔ LynkOmni کے سرور اسے لے لیں تو یہ قبول شدہ دکھے گا۔",
+  "of_send_to": "کس کو بھیجیں",
+  "of_send_why_email": "پورا ای میل پتا لکھیں، جیسے name@example.com۔",
+  "of_send_why_file": "فائل کی قسم چنیں۔",
   "title": "کلیدی الفاظ اور تلاش کی درجہ بندی کی تحقیق"
  }
 }

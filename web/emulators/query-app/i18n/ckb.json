@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "فایلی CSV",
   "of_out_docx": "بەڵگەنامەی Word",
@@ -12,6 +12,16 @@
   "of_out_pdf": "فایلی PDF",
   "of_out_print": "چاپکردن",
   "of_out_xlsx": "پەڕاوی Excel",
+  "of_send_email_note": "ئیمەیڵەکە بەستەرێکی پارێزراوی فایلەکەی تێدایە کە دوای ماوەیەک بەسەردەچێت؛ فایلەکە لە LynkFiles هەڵدەگیرێت.",
+  "of_send_file": "فایل",
+  "of_send_line_email": "{file} بۆ {to}",
+  "of_send_now": "ئێستا بنێرە",
+  "of_send_open": "بنێرە",
+  "of_send_queued": "ئامادەیە بۆ ناردن. هەر کە سەرهێڵ بوویت دەڕوات.",
+  "of_send_sent": "نێردرا. کاتێک ڕاژەکارەکانی LynkOmni وەریانگرت وەک پەسەندکراو دەردەکەوێت.",
+  "of_send_to": "ناردن بۆ",
+  "of_send_why_email": "ناونیشانی ئیمەیڵ بە تەواوی بنووسە، وەک name@example.com.",
+  "of_send_why_file": "جۆری فایل هەڵبژێرە.",
   "title": "توێژینەوەی وشەی سەرەکی و پلەی گەڕان"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
+ "source_sha256": "2341332dce88632890d09883b8317c775104f562d4be9696a70487fddde656e7",
  "texts": {
   "of_out_csv": "CSV dosyası",
   "of_out_docx": "Word belgesi",
@@ -12,6 +12,16 @@
   "of_out_pdf": "PDF",
   "of_out_print": "Yazdır",
   "of_out_xlsx": "Excel çalışma kitabı",
+  "of_send_email_note": "E-postada dosyaya giden ve bir süre sonra kapanan güvenli bir bağlantı bulunur; dosya LynkFiles'ta saklanır.",
+  "of_send_file": "Dosya",
+  "of_send_line_email": "{file}, {to} adresine",
+  "of_send_now": "Şimdi gönder",
+  "of_send_open": "Gönder",
+  "of_send_queued": "Göndermeye hazır. Çevrimiçi olunca gider.",
+  "of_send_sent": "Gönderildi. LynkOmni sunucuları aldığında kabul edildi olarak görünür.",
+  "of_send_to": "Alıcı",
+  "of_send_why_email": "E-posta adresini tam yazın, örneğin name@example.com.",
+  "of_send_why_file": "Bir dosya türü seçin.",
   "title": "Anahtar sözcük ve arama sırası araştırması"
  }
 }
