@@ -166,3 +166,73 @@ def text(rows, answers):
     for r, row in enumerate(rows):
         out.append(" ".join(w["text"] if w["why"] != "check" else (answers.get(f"{r}.{i}", "").strip() or PHOTO["unread"]) for i, w in enumerate(row)))
     return "\n".join(out)
+
+
+def _day(word):
+    """(yyyy-mm-dd, sure) from 2026-12-14, 14.12.2026 or 14/12/2026; sure is False when day and month could be changed round."""
+    t = "".join(str(unicodedata.digit(c)) if c.isdecimal() else c for c in word).strip("()[],;:")
+    m = re.fullmatch(r"(20\d\d)[-/.](\d{1,2})[-/.](\d{1,2})", t)
+    if m:
+        y, a, b, two = int(m[1]), int(m[2]), int(m[3]), False
+    else:
+        m = re.fullmatch(r"(\d{1,2})([-/.])(\d{1,2})\2(20\d\d)", t)
+        if not m:
+            return None
+        y, one, other = int(m[4]), int(m[1]), int(m[3])
+        a, b = (one, other) if other > 12 else (other, one)
+        two = one <= 12 and other <= 12 and one != other
+    long = [31, 29 if y % 4 == 0 and (y % 100 or y % 400 == 0) else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    return (f"{y}-{a:02d}-{b:02d}", not two) if 1 <= a <= 12 and 1 <= b <= long[a - 1] else None
+
+
+def bill(rows, currencies):
+    """The fields of a bill and how sure each is, in basis points, for LynkAcc's draft: {"fields", "sure"}. currencies: {"RWF": 0, "EUR": 2, ...}, the
+    decimal places of each. Amounts are whole minor units; what is not there is left out."""
+    b = PHOTO["bill"]
+    fields, sure = {}, {}
+    said = [" " + " ".join(w["text"] for w in r).lower() + " " for r in rows]
+
+    def holds(line, words):
+        return any((w in line) if not w.isascii() or " " in w else re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", line) for w in words)
+
+    def put(name, v, bp):
+        if name not in fields:
+            fields[name], sure[name] = v, bp
+    bp = lambda w: b["sum_bp"] if w["why"] == "sum" else b["both_bp"] if w["why"] == "both" else b["look_bp"]  # noqa: E731
+    for r in rows:
+        for w in r:
+            code = w["text"].strip("()[].,:;").upper()
+            if code in currencies and w["text"].strip("()[].,:;").isupper():
+                put("currency", code, bp(w))
+    places = currencies.get(fields.get("currency", ""), None)
+
+    def amount(r):
+        f = [w for w in r if not re.search("[%\u066a\uff05]", w["text"]) and value(w["text"]) is not None]
+        if not f or places is None:
+            return None
+        v = value(f[-1]["text"])
+        return (v * 10 ** places // 100, bp(f[-1])) if v * 10 ** places % 100 == 0 else None
+    if rows:
+        name = " ".join(w["text"] for w in rows[0]).strip()
+        if re.search(r"[^\W\d_]", name):
+            put("supplier", name, b["look_bp"])
+    for r, line in zip(rows, said):
+        for i, w in enumerate(r):
+            day = _day(w["text"])
+            if day:
+                put("date", day[0], min(bp(w), b["both_bp"] if day[1] else b["look_bp"]))
+            if i and _FIGURE.search(w["text"]) and not day and r[i - 1]["text"].lower().strip(":") in b["number"]:
+                put("number", w["text"].strip(".,:;"), b["look_bp"])
+    for i in range(len(rows) - 1, -1, -1):                                     # from the foot: the last total is the one to pay
+        net, tax = holds(said[i], b["net"]), holds(said[i], b["tax"])
+        a = amount(rows[i])
+        if net and a:
+            put("net", *a)
+        elif a and holds(said[i], b["total"]) and not net:
+            put("total", *a)
+        if tax and not net:
+            for w in rows[i]:
+                m = re.fullmatch(r"\(?(\d{1,2})(?:[.,](\d{1,2}))?[%\u066a\uff05]\)?", w["text"].strip(":;,"))
+                if m:
+                    put("tax_bp", int(m[1]) * 100 + int((m[2] or "0").ljust(2, "0")), bp(w))
+    return {"fields": fields, "sure": sure}

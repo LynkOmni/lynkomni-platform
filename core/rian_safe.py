@@ -39,3 +39,14 @@ def act(text):
     """What happens to a message: "help" (never refused), "refuse" or None."""
     kinds = [SAFE["acts"][k] for k in found(text)]
     return "help" if "help" in kinds else "refuse" if kinds else None
+
+
+def topic(text, lang):
+    """"tax" when a question is about tax, in the chat's language or in English; otherwise None."""
+    t = flat(text)
+    close = t.replace(" ", "")
+    for w in SAFE["topics"]["tax"].get(lang, []) + SAFE["topics"]["tax"]["en"]:
+        f = _find(w.rstrip("*"))
+        if (f[:-1] if w.endswith("*") and f[0] == " " else f) in (t if f[0] == " " else close):
+            return "tax"
+    return None

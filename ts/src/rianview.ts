@@ -10,6 +10,7 @@ import type { RcKind, RcMeter, RcNow, RcPerson, RcPlan, RcRules } from "./rianch
 import { rhAgain, rhChange, rhDelete, rhFile, rhFinish, rhHistory, rhNew, rhPrompt, rhRename, rhSay, rhStop, rhTurnInto, rhWrite, rhWriting } from "./rianchat.js";
 import type { RhAnswer, RhChat, RhSource, RhStores } from "./rianchat.js";
 import { rzAsk, rzOwnDecide, rzOwnEntries, rzOwnPropose, rzTasksFor, rzTaskSave } from "./rianzap.js";
+import { rsTopic } from "./riansafe.js";
 import { rwTell } from "./riantrades.js";
 import { rpText, rpToCheck } from "./rianphoto.js";
 import type { RpPiece } from "./rianphoto.js";
@@ -41,6 +42,8 @@ export interface RnHost {
   tasks?: RkHost["tasks"];
   /** The voice that reads aloud; the device's own when not given. */
   voice?: RaVoice;
+  /** Whether this country's tax rules are confirmed by its lawyer and accountant; until then an answer about tax says so. */
+  ruleKnown?: () => boolean;
   /** The quick starts people saved here, their own and those shared with the team. */
   saved?: RzTask[];
 }
@@ -250,6 +253,7 @@ export class RianView {
       const from = z ? (z.from === "own" ? "rn_from_own" : z.from === "business" ? "rn_from_records" : "rn_from_pack") : `rn_from_${x.place ?? "device"}`, fig = !z && /\p{N}/u.test(x.text);
       out.push(`<div class="rn-src">${old ? "" : `<span>${esc(t(from))}</span>`}${!old && fig && x.check === "checked" ? `<span class="rn-ok">${this.ic("ui-check")}${esc(t("rn_checked"))}</span>` : !old && fig && x.check === "not_checked" ? `<span>${this.ic("ui-warning")}${esc(t("rn_not_checked"))}</span>` : ""}${versions.length > 1 ? `<span>${esc(t("rn_version", { n: v + 1, all: versions.length }))}</span>` : ""}</div>`);
     }
+    if (x.state !== "writing" && !z && versions[v] && !this.h.ruleKnown?.() && rsTopic(this.chat.turns[i - 1]?.text ?? "", this.h.lang)) out.push(this.say(t("at_unconfirmed"), "warn", "ui-warning"));
     if (x.state !== "writing" && last && (versions[v] || x.state === "held" || x.state === "stopped")) out.push(`<div class="rn-acts">${versions.length > 1 && v > 0 ? this.iconB(`version:${i}.${v - 1}`, "ui-arrow-left", "rn_back") : ""}${old ? this.iconB(`version:${i}.${v + 1}`, "ui-chevron-right", "rn_try_again") : ""}${this.iconB(`copy:${i}`, "ui-copy", "rn_copy")}${versions[v] ? this.b("ask:read", "rn_reading", { cls: "rn-plain", pressed: this.ask === "read" }) : ""}${z ? "" : this.iconB("again", "ui-sync", "rn_try_again")}${x.model === "flex" ? this.b("bigger", "rn_try_bigger", { icon: "ui-bolt", cls: "rn-plain" }) : ""}${this.alone ? "" : this.b("ask:into", "rn_turn_into", { icon: "ui-doc", cls: "rn-plain" }) + this.b("ask:wrong", "rn_wrong", { icon: "ui-edit", cls: "rn-plain" })}</div>`);
     if (last && x.state !== "writing" && versions[v] && (this.ask === "read" || reading)) out.push(`<div class="rn-chips">${this.b(`read:${key}`, reading ? "ra_stop" : "ra_read", { pressed: reading }) + this.b("easy", "ra_easy", { pressed: easyReading() }) + (old ? "" : this.b("simpler", "rn_simpler"))}</div>`);
     if (last && this.ask === "into") out.push(`<div class="rn-chips" data-order="alpha">${["booking", "invoice", "order", "task"].map((k) => this.b(`into:${k}`, `rn_into_${k}`)).join("")}</div>`);

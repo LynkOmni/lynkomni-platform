@@ -35,9 +35,11 @@ export function rpStraight(w: number, h: number, grey: ArrayLike<number>, s: num
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const yy = y + (((x - rpFl(w / 2)) * s) >> 8); out[y * w + x] = yy >= 0 && yy < h ? grey[yy * w + x]! : RP_PIC.paper; }
   return out;
 }
+/** Digits of any script as 0 to 9. */
+const rpDigits = (word: string): string => Array.from(word).map((c) => { if (!/\p{Nd}/u.test(c)) return c; let z = c.codePointAt(0)!, n = 0; while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(z - 1))) { z--; n++; } return String(n); }).join("");
 /** A figure in hundredths, or null: 12,500 and 12.500 are thousands, 12.50 has cents. */
 export function rpValue(word: string): number | null {
-  const t = Array.from(word).map((c) => { if (!/\p{Nd}/u.test(c)) return c; let z = c.codePointAt(0)!, n = 0; while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(z - 1))) { z--; n++; } return String(n); }).join("").replace(/\u066c/g, ",").replace(/\u066b/g, ".").replace(/^[()[\]:;*=|]+|[()[\]:;*=|]+$/g, "");
+  const t = rpDigits(word).replace(/\u066c/g, ",").replace(/\u066b/g, ".").replace(/^[()[\]:;*=|]+|[()[\]:;*=|]+$/g, "");
   if (/^[0-9]{1,12}$/.test(t)) return Number(t) * 100;
   if (/^[0-9]{1,3}(?:,[0-9]{3}){1,4}$/.test(t) || /^[0-9]{1,3}(?:\.[0-9]{3}){1,4}$/.test(t) || /^[0-9]{1,3}(?:'[0-9]{3}){1,4}$/.test(t)) return Number(t.replace(/[^0-9]/g, "")) * 100;
   const m = /^([0-9]{1,12}|[0-9]{1,3}(?:,[0-9]{3}){1,4})\.([0-9]{2})$/.exec(t) ?? /^([0-9]{1,12}|[0-9]{1,3}(?:\.[0-9]{3}){1,4}),([0-9]{2})$/.exec(t);
@@ -87,3 +89,26 @@ export function rpRead(first: readonly RpWord[], second: readonly RpWord[]): RpR
 export const rpToCheck = (rows: readonly (readonly RpPiece[])[]): [number, number][] => rows.flatMap((row, r) => row.flatMap((w, i): [number, number][] => w.why === "check" ? [[r, i]] : []));
 /** The text that may be used. An unconfirmed figure is never in it: [?] stands in its place. */
 export const rpText = (rows: readonly (readonly RpPiece[])[], answers: Readonly<Record<string, string>>): string => rows.map((row, r) => row.map((w, i) => w.why !== "check" ? w.text : (answers[`${r}.${i}`] ?? "").trim() || RP.unread).join(" ")).join("\n");
+
+/** The day a word names, and whether it can be read only one way. */
+function rpDay(word: string): [string, boolean] | null {
+  const t = rpDigits(word).replace(/^[()[\],;:]+|[()[\],;:]+$/g, ""), m = /^(20[0-9]{2})[-/.]([0-9]{1,2})[-/.]([0-9]{1,2})$/.exec(t), n = m ? null : /^([0-9]{1,2})([-/.])([0-9]{1,2})\2(20[0-9]{2})$/.exec(t); if (!m && !n) return null;
+  const y = Number(m ? m[1] : n![4]), one = Number(n?.[1]), other = Number(n?.[3]), [a, b] = m ? [Number(m[2]), Number(m[3])] : other > 12 ? [one, other] : [other, one], two = !m && one <= 12 && other <= 12 && one !== other;
+  if (a < 1 || a > 12 || b < 1 || b > new Date(Date.UTC(y, a, 0)).getUTCDate()) return null; return [`${y}-${String(a).padStart(2, "0")}-${String(b).padStart(2, "0")}`, !two];
+}
+export type RpBillField = "supplier" | "number" | "date" | "currency" | "net" | "tax_bp" | "total";
+/** The fields of a bill and how sure each is, in basis points, for LynkAcc's draft. currencies: the decimal places of each. What is not there is left out. */
+export function rpBill(rows: readonly (readonly RpPiece[])[], currencies: Readonly<Record<string, number>>): { fields: Partial<Record<RpBillField, string | number>>; sure: Partial<Record<RpBillField, number>> } {
+  const b = RP.bill, fields: Partial<Record<RpBillField, string | number>> = {}, sure: Partial<Record<RpBillField, number>> = {}, put = (k: RpBillField, v: string | number, bp: number): void => { if (fields[k] === undefined) { fields[k] = v; sure[k] = bp; } };
+  const said = rows.map((r) => ` ${r.map((w) => w.text).join(" ")} `.toLowerCase()), edge = (w: string): string => w.replace(/^[()[\].,:;]+|[()[\].,:;]+$/g, ""), bpOf = (w: RpPiece): number => (w.why === "sum" ? b.sum_bp : w.why === "both" ? b.both_bp : b.look_bp);
+  const holds = (line: string, words: readonly string[]): boolean => words.some((w) => { if (/[^\u0000-\u007f]/.test(w) || w.includes(" ")) return line.includes(w); for (let at = line.indexOf(w); at >= 0; at = line.indexOf(w, at + 1)) if (!/[a-z0-9]/.test(line[at - 1] ?? "") && !/[a-z0-9]/.test(line[at + w.length] ?? "")) return true; return false; });
+  for (const w of rows.flat()) { const c = edge(w.text); if (/^[A-Z]{3}$/.test(c) && Object.hasOwn(currencies, c)) put("currency", c, bpOf(w)); }
+  const places = currencies[String(fields.currency ?? "")], amount = (r: readonly RpPiece[]): [number, number] | null => { const f = r.filter((w) => !/[%\u066a\uff05]/.test(w.text) && rpValue(w.text) !== null), l = f[f.length - 1]; if (!l || places === undefined) return null; const v = rpValue(l.text)! * 10 ** places; return v % 100 === 0 ? [v / 100, bpOf(l)] : null; };
+  const name = (rows[0] ?? []).map((w) => w.text).join(" ").trim(); if (/\p{L}/u.test(name)) put("supplier", name, b.look_bp);
+  for (const r of rows) r.forEach((w, i) => { const day = rpDay(w.text); if (day) put("date", day[0], Math.min(bpOf(w), day[1] ? b.both_bp : b.look_bp)); if (i && rpHasDigit(w.text) && !day && (b.number as readonly string[]).includes(r[i - 1]!.text.toLowerCase().replace(/^:+|:+$/g, ""))) put("number", w.text.replace(/^[.,:;]+|[.,:;]+$/g, ""), b.look_bp); });
+  for (let i = rows.length - 1; i >= 0; i--) {   // from the foot: the last total is the one to pay
+    const net = holds(said[i]!, b.net), a = amount(rows[i]!); if (net && a) put("net", ...a); else if (a && !net && holds(said[i]!, b.total)) put("total", ...a);
+    if (!net && holds(said[i]!, b.tax)) for (const w of rows[i]!) { const m = /^\(?([0-9]{1,2})(?:[.,]([0-9]{1,2}))?[%\u066a\uff05]\)?$/.exec(w.text.replace(/^[:;,]+|[:;,]+$/g, "")); if (m) put("tax_bp", Number(m[1]) * 100 + Number((m[2] ?? "0").padEnd(2, "0")), bpOf(w)); }
+  }
+  return { fields, sure };
+}

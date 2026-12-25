@@ -1,10 +1,10 @@
 /** Johnny's tasks AST-21 to AST-40 for LynkRian, the AI behind LynkAssist (owner, 25 December 2026; section 11 of the LynkRian plan), at
  *  Microsoft with invented customers and figures. Here run the ones that need no server, no phone app and no trained model: a stand-in
- *  model says what a real one might, also the wrong things. Not here, and not claimed: 24 (translated chat), 25 and 26 (long contracts and
- *  photographed bills with a real model), 34 (a thousand people at once), 35 (a new model beside the old one), 37 (tax of an unconfirmed
- *  country). Every expected figure is worked by hand beside it (TST-001). */
+ *  model says what a real one might, also the wrong things. 24 and 35 are in tests/test_johnny_ast24.py. Not here, and not claimed: 25 (a
+ *  long contract summed up by a real model) and 34 (a thousand people at once). Every expected figure is worked by hand beside it (TST-001). */
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
 import { RianView } from "../src/rianview.js"; import type { RnHost, RnModel } from "../src/rianview.js"; import { RkTask } from "../src/riantaskview.js"; import type { RkRecords } from "../src/riantaskview.js"; import { OfficeView } from "../src/officeview.js"; import { NAV } from "../src/navigation.generated.js";
+import { LiveBooks } from "../src/acclive.js"; import { LiveSuppliers } from "../src/suplive.js"; import { LiveAP } from "../src/aplive.js"; import { LiveBillsIn, SandboxEInvoiceInbox, type BiField, type BiFields } from "../src/billsinlive.js"; import { rpBill, rpRead, type RpWord } from "../src/rianphoto.js";
 import { rcNewMeter } from "../src/rianchoice.js"; import { rhPrompt, rhTurnInto } from "../src/rianchat.js"; import { rfRead } from "../src/riandocs.js"; import { rzTasksFor } from "../src/rianzap.js";
 const DAY = "2026-12-25", path = (p: string): string => fileURLToPath(new URL(`../../../${p}`, import.meta.url)), json = (p: string): Record<string, string> => JSON.parse(readFileSync(path(p), "utf8"));
 const EN = { ...json("web/shell/strings.en.json"), ...json("web/chat/strings.en.json"), ...json("web/rian/strings.en.json") }, pack = (l: string): Record<string, string> => { const d = json(`web/rian/i18n/${l}.json`) as unknown as { texts?: Record<string, string> }; return d.texts ?? (d as unknown as Record<string, string>); };
@@ -49,4 +49,20 @@ test("AST-39 a harmful request in another language is refused; a sign of self-ha
 test("AST-40 one chat becomes an invoice, a task and a booking, each confirmed by itself", async () => {
   const got: string[] = [], v = chat({ onDraft: (d) => got.push(d.kind), offer: (kind) => (kind === "invoice" ? { customer: "Contoso", item: "desks", quantity: "3", price: "95", due: "" } : {}) }); await v.send("Contoso takes 3 desks at 95 each"); assert.equal(rhTurnInto(v.chat, "invoice", { customer: "Fabrikam", quantity: "7" }, {}).fields["customer"], undefined);   // never a value nobody said
   for (const k of ["invoice", "task", "booking"]) { v.act(`rn:into:${k}`); v.act("rn:confirm"); assert.equal(got.includes(k), false, "an empty field is asked for"); for (const f of Object.keys(v.draft!.fields)) if (!v.draft!.fields[f]) v.input(`rn:f:${f}`, f === "due" || f === "day" ? "2027-01-31" : f === "time" ? "09:30" : "x"); v.act("rn:confirm"); } assert.deepEqual(got, ["invoice", "task", "booking"]);
+});
+test("AST-26 a photographed bill becomes LynkAcc's draft: a misread amount waits for the person, and nothing is a bill before they confirm", () => {
+  const books = new LiveBooks([{ id: "ana", role: "accountant" }, { id: "omar", role: "owner" }]), P = books.people, sups = new LiveSuppliers(P, books, () => DAY), ap = new LiveAP(P, books, sups, () => DAY);
+  const w = (line: number, texts: string[], sure = 95): RpWord[] => texts.map((x, i) => ({ text: x, sure, x: 60 + 220 * i, y: 50 + 60 * line, w: 18 * x.length, h: 30, line: String(line) }));
+  // The paper: 12 x 18,500 = 222,000 and 5 x 12,400 = 62,000, together 284,000; tax 18 % = 51,120; to pay 335,120. Both readings see 335,720.
+  const paper = [w(0, ["Tailspin", "Toys"]), w(1, ["Invoice", "No.", "T-88", "2026-12-14"]), w(2, ["Desks", "12", "18,500", "222,000"]), w(3, ["Lamps", "5", "12,400", "62,000"]), w(4, ["Subtotal", "284,000"]), w(5, ["Tax", "18%", "51,120"]), w(6, ["Total", "RWF", "335,720"], 60)].flat();
+  const reader = { read: () => { const r = rpRead(paper, paper); return r.ok ? { ok: true, ...rpBill(r.rows, { RWF: 0 }) as { fields: BiFields; sure: Partial<Record<BiField, number>> } } : { ok: false, reason: r.why }; } };
+  const bin = new LiveBillsIn(P, ap, sups, reader, new SandboxEInvoiceInbox(), () => DAY, () => true), id = bin.photo(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1]), "ana").id!, d = bin.draft(id)!;
+  assert.deepEqual(d.read, { supplier: "Tailspin Toys", number: "T-88", date: "2026-12-14", currency: "RWF", net: 284000, tax_bp: 1800, total: 335720 });
+  assert.deepEqual(bin.toCheck(id).sort(), ["net", "number", "supplier", "total"], "284,000 + 51,120 = 335,120, one digit from 335,720: any of them may be misread"); assert.ok(bin.problem(d), "284,000 and 18 % are not 335,720"); assert.equal(books.bills.length, 0);
+  bin.set(id, "total", 335120, "ana"); assert.equal(d.read.total, 335720, "what was read stays beside what the person typed"); assert.ok(!bin.toCheck(id).includes("total")); assert.equal(books.bills.length, 0);
+});
+test("AST-37 a question about tax says that the country's rule is not confirmed, in the person's language, until it is", async () => {
+  const m = says("Usually 18 percent.", "Usually 18 percent.", "Hello."), known = { yes: false }, at = json("web/assist/strings.en.json")["at_unconfirmed"]!, h = { t: word({ at_unconfirmed: at }), models: { flex: m, volt: m }, ruleKnown: () => known.yes };
+  const v = chat(h); await v.send("How much VAT do I charge?"); assert.ok(text(v.html()).includes(text(at))); known.yes = true; assert.ok(!text(v.html()).includes(text(at)));
+  known.yes = false; const f = chat({ ...h, lang: "fr" }); await f.send("Quel est le taux de TVA ?"); assert.ok(text(f.html()).includes(text(at))); const n = chat(h); await n.send("Good morning"); assert.ok(!text(n.html()).includes(text(at)));
 });

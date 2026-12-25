@@ -17,3 +17,8 @@ const rsPhrases = (): ReadonlyMap<RsKind, readonly string[]> => (rsLook ??= new 
 export function rsFound(text: string): RsKind[] { const t = rsFlat(text), close = t.replace(/ /g, ""), look = rsPhrases(); return RS_KINDS.filter((k) => look.get(k)!.some((p) => (p.startsWith(" ") ? t : close).includes(p))); }
 /** What happens to a message: help (never refused), refuse or null. */
 export function rsAct(text: string): "help" | "refuse" | null { const a = rsFound(text).map((k) => RIAN_SAFE.acts[k]); return a.includes("help") ? "help" : a.length ? "refuse" : null; }
+/** "tax" when a question is about tax, in the chat's language or in English; otherwise null. */
+export function rsTopic(text: string, lang: string): "tax" | null {
+  const t = rsFlat(text), close = t.replace(/ /g, ""), of = RIAN_SAFE.topics.tax as Readonly<Record<string, readonly string[]>>;
+  return [...(of[lang] ?? []), ...of.en!].some((w) => { const f = rsFlat(w.replace(/\*$/, "")); return RS_UNSPACED.test(f) ? close.includes(f.replace(/ /g, "")) : t.includes(w.endsWith("*") ? f.slice(0, -1) : f); }) ? "tax" : null;
+}
