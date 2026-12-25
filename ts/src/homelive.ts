@@ -29,6 +29,8 @@ export class LiveHomes {
   long = new Map<string, { week_bp: number; month_bp: number }>(); meters = new Map<string, Partial<Record<HmMeter, { unit: number; free: number }>>>(); reads: { booking: string; what: HmMeter; n: number; print: string; t: number }[] = []; deposits = new Map<string, { amount: number; ref: string; asks: string }>();
   helpers: { host: string; who: string; rights: readonly HmRight[] }[] = []; payouts: { id: string; owner: string; to: string; by: string; t: number; state: "waits_for_host" | "agreed" | "refused" }[] = []; refusals: { host: string; service: string; reason: HmReason; untrue: boolean; t: number }[] = []; looks: { host: string; t: number; heard: string | null; settled: "fair" | "stopped" | null; by: string | null }[] = [];
   reports: { id: string; service: string; t: number; print: string; seal: string; state: "open" | "found" | "nothing"; by: string | null }[] = []; outages: { id: string; what: HmOut; from: number; to: number; rows: { booking: string; back: number; here: boolean; answer: "stay" | "move" | "leave" | null }[] }[] = []; terms = new Map<string, { payer: string; parts: { due: string; amount: number; ref: string | null }[] }>();
+  /** Bookings that went on in an equal place: what the guest pays there and what the host pays on top. */
+  moves = new Map<string, { new_id: string; service: string; guest_pays: number; extra: number }>();
   private paidOut = new Map<string, number>(); private n = 0;
   constructor(public book: LiveBooking, public hotel: LiveHotel, private x: { digest: (s: string) => string; /** LynkBooking's locked commission on what a booking brought in. */ commission: (b: Bk, income: number) => number }) {
     book.guards.push((s, a, _f, _t, but) => this.closed(s.id, a.date ?? "", a.nights ?? 0, but));
@@ -75,7 +77,17 @@ export class LiveHomes {
   }
   private moveTo(b: Bk, p: HmPlace, by: string): BkRes & { move?: HmMove; new_id?: string; owed_back?: number } {
     const h = this.book.hold(p.service, p.ask, { customer: b.customer, source: b.source }); if (!h.ok) return h; const c = this.book.cancel(b.id, "business", by); if (!c.ok) return c; const k = this.book.book(h.id!); if (!k.ok && k.why !== "pay_first") return k;
-    const guest_pays = Math.min(b.quote.total, p.quote.total), must = this.musts.get(b.id); if (must) this.musts.set(h.id!, must); return { ok: true, new_id: h.id!, owed_back: c.owed_back ?? 0, move: { booking: b.id, to: p, guest_pays, extra: p.quote.total - guest_pays } };
+    const guest_pays = Math.min(b.quote.total, p.quote.total); this.follow(b.id, h.id!, p, guest_pays); return { ok: true, new_id: h.id!, owed_back: c.owed_back ?? 0, move: { booking: b.id, to: p, guest_pays, extra: p.quote.total - guest_pays } };
+  }
+
+  private follow(from: string, to: string, p: HmPlace, guest_pays: number): void { const must = this.musts.get(from); if (must) this.musts.set(to, must); this.moves.set(from, { new_id: to, service: p.service, guest_pays, extra: p.quote.total - guest_pays }); const n = this.book.get(to)!; n.quote = { ...n.quote, free_until: Math.max(n.from, this.book.now()), late_fee: 0 }; }   // the guest did not choose this place, so saying no to it is free
+  /** A guest who is already there and has to go at once (a hidden camera, no water): the best equal place for the nights left. The nights slept keep
+   *  their price, the others come back, and the guest never pays more than those cost. Without an equal place nothing changes. */
+  moveNow(booking: string, by: string): BkRes & { move?: HmMove; new_id?: string; host_pays?: number; owed_back?: number } {
+    const b = this.book.get(booking); if (!b || b.state !== "checked_in") return hmNo("state"); const date = bkDate(this.book.now(), this.zone(b.service)), p = this.instead(booking, date)[0]; if (!p) return hmNo("none_equal"); if (this.book.now() <= b.from) return hmNo("state");
+    const n = this.nights(b).filter((d) => d < date).length, all = b.quote.lines.filter((l) => l.what === "night"), whole = hmSum(b.quote.lines.filter((l) => ["night", "offer"].includes(l.what))), gross = hmSum(all), slept = hmSum(all.filter((l) => l.tag < date)), stayed = gross ? Math.floor((whole * slept) / gross) : 0, q = this.shorter(b, date, n, stayed, 0, ""), rest = b.quote.total - q.total;
+    const h = this.book.hold(p.service, p.ask, { customer: b.customer, source: b.source }); if (!h.ok) return h; const e = this.book.endsAt(booking, this.book.now(), q, by); if (!e.ok) { this.book.cancel(h.id!, "customer", b.customer); return e; } const k = this.book.book(h.id!); if (!k.ok && k.why !== "pay_first") return k;
+    const guest_pays = Math.min(rest, p.quote.total); this.follow(booking, h.id!, p, guest_pays); return { ok: true, new_id: h.id!, owed_back: e.owed_back ?? 0, host_pays: p.quote.total - guest_pays, move: { booking, to: p, guest_pays, extra: p.quote.total - guest_pays } };
   }
 
   // ---- staying longer
@@ -120,10 +132,15 @@ export class LiveHomes {
   private tier(service: string, nights: number): { tag: string; bp: number } | null { const l = this.long.get(service); if (!l) return null; const t = nights >= HOMES.long.month_nights ? { tag: "month", bp: l.month_bp } : nights >= HOMES.long.week_nights ? { tag: "week", bp: l.week_bp } : null; return t && t.bp ? t : null; }
   /** Leaving a long stay early: the nights stayed at the price of a stay that long, plus the share of the rest the house keeps, never above the whole. */
   leaveLong(booking: string, date: string): { quote: BkQuote; stayed: number; keeps: number; back: number } | null {
-    const b = this.book.get(booking); if (!b || b.state !== "checked_in" || b.quote.lines.some((l) => l.what === "code")) return null; const all = this.nights(b), n = all.filter((d) => d < date).length; if (!n || n >= all.length) return null; const s = this.book.service(b.service)!, room = (l: BkQuote["lines"]): number => hmSum(l.filter((x) => ["night", "offer"].includes(x.what)));
+    const b = this.book.get(booking); if (!b || b.state !== "checked_in" || b.quote.lines.some((l) => l.what === "code" || l.tag === "outage")) return null; const all = this.nights(b), n = all.filter((d) => d < date).length; if (!n || n >= all.length) return null; const s = this.book.service(b.service)!, room = (l: BkQuote["lines"]): number => hmSum(l.filter((x) => ["night", "offer"].includes(x.what)));
     const kept = b.quote.lines.filter((l) => l.what === "night" && l.tag < date), gross = hmSum(kept), t = this.tier(b.service, n), off = t ? bkShare(gross, t.bp) : 0, whole = room(b.quote.lines), stayed = Math.min(whole, gross - off), bp = (this.hotel.early.get(s.place) ?? []).filter((e) => e.t <= b.made).at(-1)?.bp ?? 0, keeps = bkShare(whole - stayed, bp);
-    let left = stayed; const net = kept.map((l, i) => { const amount = i === kept.length - 1 ? left : Math.floor((l.amount * stayed) / Math.max(1, gross)); left -= amount; return { date: l.tag, amount }; }), tax = this.hotel.taxLines(s.place, { ...b.ask, nights: n }, net).flatMap((x) => { const w = b.quote.lines.find((l) => l.what === "tax" && l.tag === x.tag); return w ? [{ what: "tax" as const, ...x, amount: Math.min(x.amount, w.amount) }] : []; });
-    const cut = gross - stayed, lines: BkQuote["lines"] = [...kept, ...(cut ? [{ what: "offer" as const, n: 1, each: -cut, amount: -cut, tag: t?.tag ?? "" }] : []), ...(keeps ? [{ what: "price" as const, n: 1, each: keeps, amount: keeps, tag: "leaves_early" }] : []), ...tax], total = hmSum(lines); return { quote: { ...b.quote, lines, total }, stayed, keeps, back: b.quote.total - total };
+    const quote = this.shorter(b, date, n, stayed, keeps, t?.tag ?? ""); return { quote, stayed, keeps, back: b.quote.total - quote.total };
+  }
+  /** The price of a stay that ends before this date: the nights stayed for this much in all, what the house keeps, and only the taxes of those nights. */
+  private shorter(b: Bk, date: string, n: number, stayed: number, keeps: number, tag: string): BkQuote {
+    const s = this.book.service(b.service)!, kept = b.quote.lines.filter((l) => l.what === "night" && l.tag < date), gross = hmSum(kept); let left = stayed; const net = kept.map((l, i) => { const amount = i === kept.length - 1 ? left : Math.floor((l.amount * stayed) / Math.max(1, gross)); left -= amount; return { date: l.tag, amount }; });
+    const tax = n ? this.hotel.taxLines(s.place, { ...b.ask, nights: n }, net).flatMap((x) => { const w = b.quote.lines.find((l) => l.what === "tax" && l.tag === x.tag); return w ? [{ what: "tax" as const, ...x, amount: Math.min(x.amount, w.amount) }] : []; }) : [];
+    const cut = gross - stayed, lines: BkQuote["lines"] = [...kept, ...(cut ? [{ what: "offer" as const, n: 1, each: -cut, amount: -cut, tag }] : []), ...(keeps ? [{ what: "price" as const, n: 1, each: keeps, amount: keeps, tag: "leaves_early" }] : []), ...tax]; return { ...b.quote, lines, total: hmSum(lines) };
   }
   leftLong(booking: string, date: string, back: number, by: string): BkRes & { owed_back?: number } { const p = this.leaveLong(booking, date), b = this.book.get(booking); if (!p || !b || p.back !== back) return hmNo("changed"); return this.book.endsAt(booking, bkAt(date, this.book.service(b.service)!.leave, this.zone(b.service)), p.quote, by); }
 
@@ -206,7 +223,7 @@ export class LiveHomes {
   /** Each guest answers once: stay with the share back, move to an equal place, or leave free of charge. */
   outageAnswer(id: string, booking: string, how: "stay" | "move" | "leave", by: string): BkRes & { back?: number; place?: HmPlace | null; owed_back?: number } {
     const o = this.outages.find((x) => x.id === id), r = o?.rows.find((x) => x.booking === booking), b = this.book.get(booking); if (!o || !r || !b || by !== b.customer) return hmNo("not_allowed"); if (r.answer) return hmNo("already"); const desk = this.book.people.find((p) => (HOMES.roles.desk as readonly string[]).includes(p.role))!.id;
-    if (how === "move") { const p = this.instead(booking, r.here ? bkDate(this.book.now(), this.zone(b.service)) : undefined)[0] ?? null; if (!p) return hmNo("none_equal"); r.answer = how; return { ok: true, back: r.back, place: p }; } if (how === "leave" && !r.here) { const c = this.book.cancel(booking, "business", desk); if (!c.ok) return c; r.answer = how; return { ok: true, back: 0, owed_back: c.owed_back ?? 0 }; } r.answer = how; return { ok: true, back: r.back };
+    if (how === "move") { const p = this.instead(booking, r.here ? bkDate(this.book.now(), this.zone(b.service)) : undefined)[0] ?? null; if (!p) return hmNo("none_equal"); r.answer = how; return { ok: true, back: r.back, place: p }; } if (how === "leave" && !r.here) { const c = this.book.cancel(booking, "business", desk); if (!c.ok) return c; r.answer = how; return { ok: true, back: 0, owed_back: c.owed_back ?? 0 }; } if (r.back) { const g = this.book.less(booking, r.back, "outage", desk); if (!g.ok) return g; } r.answer = how; return { ok: true, back: r.back };
   }
 
   // ---- a town that stops short stays

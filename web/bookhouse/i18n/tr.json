@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "İnternet yok. Bu telefon yalnızca kendi kontrol ettiği biletleri bilir.",
   "bh_already": "Bu biletle giriş zaten yapıldı.",
@@ -40,6 +40,15 @@
   "bh_room": "Odanız: {name}",
   "bh_scan": "Bilet tara",
   "bh_started": "Başladı",
+  "bh_tr_alone": "İnternet yok. Bu telefonda bu seferin listesi var.",
+  "bh_tr_at": "Bulunduğumuz yer",
+  "bh_tr_off": "Burada inecekler: {n}",
+  "bh_tr_on": "Araçta: {n}",
+  "bh_tr_open": "Bir seferin biletleri",
+  "bh_tr_other": "Bu bilet başka bir sefer için.",
+  "bh_tr_seat": "Koltuk {seat}, {stop} durağına kadar",
+  "bh_tr_stop": "Bu bilet yolun bu bölümü için değil.",
+  "bh_tr_wait": "Burada daha binecekler: {n}",
   "bh_wait": "Çok fazla yanlış kod. {n} saniye bekleyin.",
   "bh_wait_how": "Sonra kodu kontrol edip yeniden deneyin."
  }
