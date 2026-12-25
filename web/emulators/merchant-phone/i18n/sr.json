@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "Налог",
   "active": "Активно",
@@ -236,6 +236,7 @@
   "it_attendance": "Присуство",
   "it_audit_export": "Извоз за ревизију",
   "it_automations": "Аутоматизације",
+  "it_bookings": "Резервације",
   "it_books": "Књиге",
   "it_branches": "Филијале",
   "it_branches_devices": "Пословнице и уређаји",
@@ -266,6 +267,7 @@
   "it_drafts": "Нацрти",
   "it_driving": "Возила",
   "it_evidence_packs": "Пакети доказа",
+  "it_exchange": "Плати у иностранство",
   "it_expenses": "Трошкови",
   "it_export": "Извоз",
   "it_failed": "Неуспело",
@@ -340,6 +342,7 @@
   "it_running_low": "При крају",
   "it_sailing": "Путовања",
   "it_sales": "Продаја",
+  "it_school": "Школа",
   "it_seats": "Места",
   "it_settings": "Подешавања",
   "it_shipments": "Пошиљке",
@@ -806,9 +809,6 @@
   "write_message": "Напишите поруку",
   "wrong_code": "Погрешан код. Покушајте поново.",
   "your_data_yours": "Ваши подаци су ваши. Извезите их било када.",
-  "your_phone": "Ваш број телефона",
-  "it_exchange": "Плати у иностранство",
-  "it_school": "Школа",
-  "it_bookings": "Резервације"
+  "your_phone": "Ваш број телефона"
  }
 }

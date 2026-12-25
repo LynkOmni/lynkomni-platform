@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "הפעלות פעילות",
   "add_passkey": "הוסף מפתח גישה",
@@ -192,13 +192,16 @@
   "page_billing": "מינויים וחיוב",
   "page_businesses": "עסקים וארגונים",
   "page_buyers": "חברות שאתה מספק להן",
+  "page_cards": "כרטיסים",
   "page_checks": "הבדיקות שלי",
   "page_collect": "קוד איסוף",
+  "page_ideas": "רעיונות ודירוגים",
   "page_invoices": "מהספקים שלך",
   "page_learning": "הלמידה שלי",
   "page_me": "אני",
   "page_memberships": "חברויות",
   "page_messages": "הודעות",
+  "page_names": "השמות שלך",
   "page_notifications": "התראות",
   "page_orders": "הזמנות והזמנות מקום",
   "page_overview": "החשבון שלך",
@@ -212,6 +215,7 @@
   "page_saved": "פוסטים שמורים",
   "page_scan": "סריקה",
   "page_security": "מרכז האבטחה",
+  "page_shopping": "סריקה ותשלום",
   "page_start": "פתיחת עסק",
   "page_storefront": "חלון הראווה שלי",
   "page_support": "פניות תמיכה",
@@ -244,6 +248,7 @@
   "pc_blocked": "חסומים",
   "pc_blocked_note": "הודעות הצ'אט שלו כבר לא יגיעו אליכם. הודעות על הזמנות שכבר ביצעתם ימשיכו להגיע.",
   "pc_card_photo": "תמונה",
+  "pc_card_product": "מוצר",
   "pc_card_voice_note": "הודעה קולית",
   "pc_card_vote_invitation": "הזמנה להצביע",
   "pc_chats": "צ׳אטים",
@@ -529,10 +534,6 @@
   "ws_title": "נהלו את העניינים שלכם",
   "yes": "כן",
   "your_businesses": "העסקים שלך",
-  "your_lynkid": "ה-LynkID שלך",
-  "page_cards": "כרטיסים",
-  "page_ideas": "רעיונות ודירוגים",
-  "page_names": "השמות שלך",
-  "page_shopping": "סריקה ותשלום"
+  "your_lynkid": "ה-LynkID שלך"
  }
 }

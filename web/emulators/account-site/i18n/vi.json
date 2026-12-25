@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "Phiên đang hoạt động",
   "add_passkey": "Thêm khóa truy cập",
@@ -192,13 +192,16 @@
   "page_billing": "Gói đăng ký và thanh toán",
   "page_businesses": "Doanh nghiệp và tổ chức",
   "page_buyers": "Công ty bạn cung cấp hàng",
+  "page_cards": "Thẻ",
   "page_checks": "Các lần kiểm tra của tôi",
   "page_collect": "Collect Pass",
+  "page_ideas": "Ý tưởng và đánh giá",
   "page_invoices": "Từ nhà cung cấp của bạn",
   "page_learning": "Việc học của tôi",
   "page_me": "Tôi",
   "page_memberships": "Thành viên",
   "page_messages": "Tin nhắn",
+  "page_names": "Các tên của bạn",
   "page_notifications": "Thông báo",
   "page_orders": "Đơn hàng và đặt chỗ",
   "page_overview": "Tài khoản của bạn",
@@ -212,6 +215,7 @@
   "page_saved": "Bài viết đã lưu",
   "page_scan": "Quét",
   "page_security": "Trung tâm Bảo mật",
+  "page_shopping": "Quét và thanh toán",
   "page_start": "Khởi nghiệp",
   "page_storefront": "Cửa hàng trực tuyến của tôi",
   "page_support": "Yêu cầu hỗ trợ",
@@ -244,6 +248,7 @@
   "pc_blocked": "Đã chặn",
   "pc_blocked_note": "Tin nhắn trò chuyện của doanh nghiệp này không còn đến được bạn. Tin nhắn về các đơn hàng bạn đã đặt vẫn được gửi đến.",
   "pc_card_photo": "Ảnh",
+  "pc_card_product": "Sản phẩm",
   "pc_card_voice_note": "Tin nhắn thoại",
   "pc_card_vote_invitation": "Lời mời bỏ phiếu",
   "pc_chats": "Trò chuyện",
@@ -529,10 +534,6 @@
   "ws_title": "Quản lý việc của bạn",
   "yes": "Có",
   "your_businesses": "Doanh nghiệp của bạn",
-  "your_lynkid": "LynkID của bạn",
-  "page_cards": "Thẻ",
-  "page_ideas": "Ý tưởng và đánh giá",
-  "page_names": "Các tên của bạn",
-  "page_shopping": "Quét và thanh toán"
+  "your_lynkid": "LynkID của bạn"
  }
 }

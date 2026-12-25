@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "Cuenta",
   "active": "Activo",
@@ -236,6 +236,7 @@
   "it_attendance": "Asistencia",
   "it_audit_export": "Exportación de auditoría",
   "it_automations": "Automatizaciones",
+  "it_bookings": "Reservas",
   "it_books": "Cuentas",
   "it_branches": "Sucursales",
   "it_branches_devices": "Sucursales y dispositivos",
@@ -266,6 +267,7 @@
   "it_drafts": "Borradores",
   "it_driving": "Vehículos",
   "it_evidence_packs": "Paquetes de pruebas",
+  "it_exchange": "Pagar al extranjero",
   "it_expenses": "Gastos",
   "it_export": "Exportar",
   "it_failed": "Fallido",
@@ -340,6 +342,7 @@
   "it_running_low": "Se está acabando",
   "it_sailing": "Viajes",
   "it_sales": "Ventas",
+  "it_school": "Escuela",
   "it_seats": "Puestos",
   "it_settings": "Ajustes",
   "it_shipments": "Envíos",
@@ -806,9 +809,6 @@
   "write_message": "Escriba un mensaje",
   "wrong_code": "Código incorrecto. Inténtelo de nuevo.",
   "your_data_yours": "Sus datos son suyos. Expórtelos cuando quiera.",
-  "your_phone": "Su número de teléfono",
-  "it_exchange": "Pagar al extranjero",
-  "it_school": "Escuela",
-  "it_bookings": "Reservas"
+  "your_phone": "Su número de teléfono"
  }
 }

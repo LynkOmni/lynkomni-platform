@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "Ibihe byo kwinjira birimo",
   "add_passkey": "Ongeraho urufunguzo rwo kwinjira",
@@ -192,13 +192,16 @@
   "page_billing": "Ubufatabuguzi no kwishyurwa",
   "page_businesses": "Ubucuruzi n'imiryango",
   "page_buyers": "Ibigo ugemurira",
+  "page_cards": "Amakarita",
   "page_checks": "Amagenzura yanjye",
   "page_collect": "Collect Pass",
+  "page_ideas": "Ibitekerezo n'amanota",
   "page_invoices": "Biva ku baguhaye ibicuruzwa",
   "page_learning": "Imyigire yanjye",
   "page_me": "Njye",
   "page_memberships": "Ubunyamuryango",
   "page_messages": "Ubutumwa",
+  "page_names": "Amazina yawe",
   "page_notifications": "Imenyesha",
   "page_orders": "Ibyatumijwe n'ibyafashwe",
   "page_overview": "Konti yawe",
@@ -212,6 +215,7 @@
   "page_saved": "Inyandiko zabitswe",
   "page_scan": "Sikana",
   "page_security": "Ikigo cy'Umutekano",
+  "page_shopping": "Sikana wishyure",
   "page_start": "Tangira ubucuruzi",
   "page_storefront": "Iduka ryanjye ryo kuri murandasi",
   "page_support": "Ibibazo by'ubufasha",
@@ -244,6 +248,7 @@
   "pc_blocked": "Abafunzwe",
   "pc_blocked_note": "Ubutumwa bwabwo bwo mu kiganiro ntibuzongera kukugeraho. Ubutumwa bujyanye n'ibyo wamaze gutumiza buzakomeza kukugeraho.",
   "pc_card_photo": "Ifoto",
+  "pc_card_product": "Igicuruzwa",
   "pc_card_voice_note": "Ubutumwa bw'ijwi",
   "pc_card_vote_invitation": "Ubutumire bwo gutora",
   "pc_chats": "Ibiganiro",
@@ -529,10 +534,6 @@
   "ws_title": "Cunga ibikorwa byawe",
   "yes": "Yego",
   "your_businesses": "Ubucuruzi bwawe",
-  "your_lynkid": "LynkID yawe",
-  "page_cards": "Amakarita",
-  "page_ideas": "Ibitekerezo n'amanota",
-  "page_names": "Amazina yawe",
-  "page_shopping": "Sikana wishyure"
+  "your_lynkid": "LynkID yawe"
  }
 }

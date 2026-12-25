@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -236,6 +236,7 @@
   "it_attendance": "Närvaro",
   "it_audit_export": "Revisionsexport",
   "it_automations": "Automatiseringar",
+  "it_bookings": "Bokningar",
   "it_books": "Böcker",
   "it_branches": "Filialer",
   "it_branches_devices": "Filialer och enheter",
@@ -266,6 +267,7 @@
   "it_drafts": "Utkast",
   "it_driving": "Fordon",
   "it_evidence_packs": "Bevispaket",
+  "it_exchange": "Betala utomlands",
   "it_expenses": "Utgifter",
   "it_export": "Exportera",
   "it_failed": "Misslyckad",
@@ -340,6 +342,7 @@
   "it_running_low": "Håller på att ta slut",
   "it_sailing": "Resor",
   "it_sales": "Försäljning",
+  "it_school": "Skola",
   "it_seats": "Platser",
   "it_settings": "Inställningar",
   "it_shipments": "Försändelser",
@@ -806,9 +809,6 @@
   "write_message": "Skriv ett meddelande",
   "wrong_code": "Fel kod. Försök igen.",
   "your_data_yours": "Dina data är dina. Exportera dem när som helst.",
-  "your_phone": "Ditt telefonnummer",
-  "it_exchange": "Betala utomlands",
-  "it_school": "Skola",
-  "it_bookings": "Bokningar"
+  "your_phone": "Ditt telefonnummer"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "e19bca3427fc05a63b3ac784c93cc21134a08996e012f3d88644654fcb4dc748",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "Sesiuni active",
   "add_passkey": "Adăugați o cheie de acces",
@@ -248,6 +248,7 @@
   "pc_blocked": "Blocate",
   "pc_blocked_note": "Mesajele ei din conversație nu mai ajung la dvs. Mesajele despre comenzile deja făcute sosesc în continuare.",
   "pc_card_photo": "Fotografie",
+  "pc_card_product": "Produs",
   "pc_card_voice_note": "Mesaj vocal",
   "pc_card_vote_invitation": "Invitație la vot",
   "pc_chats": "Conversații",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "ھېسابات",
   "active": "ئاكتىپ",
@@ -236,6 +236,7 @@
   "it_attendance": "ئىشقا كېلىش",
   "it_audit_export": "تەپتىش چىقىرىش",
   "it_automations": "ئاپتوماتلاشتۇرۇش",
+  "it_bookings": "زاكازلار",
   "it_books": "دەپتەرلەر",
   "it_branches": "شۆبىلەر",
   "it_branches_devices": "شۆبىلەر ۋە ئۈسكۈنىلەر",
@@ -266,6 +267,7 @@
   "it_drafts": "لايىھەلەر",
   "it_driving": "ماشىنىلار",
   "it_evidence_packs": "ئىسپات بوغچىلىرى",
+  "it_exchange": "چەت ئەلگە تۆلەش",
   "it_expenses": "چىقىملار",
   "it_export": "چىقىرىش",
   "it_failed": "مەغلۇپ",
@@ -340,6 +342,7 @@
   "it_running_low": "تۈگەي دەپ قالدى",
   "it_sailing": "سەپەرلەر",
   "it_sales": "سېتىش",
+  "it_school": "مەكتەپ",
   "it_seats": "ئورۇنلار",
   "it_settings": "تەڭشەكلەر",
   "it_shipments": "يوللانمىلار",
@@ -806,9 +809,6 @@
   "write_message": "ئۇچۇر يېزىڭ",
   "wrong_code": "كود خاتا. قايتا سىناڭ.",
   "your_data_yours": "سانلىق مەلۇماتىڭىز ئۆزىڭىزنىڭ. خالىغان ۋاقىتتا چىقىرىڭ.",
-  "your_phone": "تېلېفون نومۇرىڭىز",
-  "it_exchange": "چەت ئەلگە تۆلەش",
-  "it_school": "مەكتەپ",
-  "it_bookings": "زاكازلار"
+  "your_phone": "تېلېفون نومۇرىڭىز"
  }
 }

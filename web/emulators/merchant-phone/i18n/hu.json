@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "Fiók",
   "active": "Aktív",
@@ -236,6 +236,7 @@
   "it_attendance": "Jelenlét",
   "it_audit_export": "Exportálás audithoz",
   "it_automations": "Automatizálások",
+  "it_bookings": "Foglalások",
   "it_books": "Könyvelés",
   "it_branches": "Fióktelepek",
   "it_branches_devices": "Fiókok és eszközök",
@@ -266,6 +267,7 @@
   "it_drafts": "Piszkozatok",
   "it_driving": "Járművek",
   "it_evidence_packs": "Bizonyítékcsomagok",
+  "it_exchange": "Fizetés külföldre",
   "it_expenses": "Kiadások",
   "it_export": "Exportálás",
   "it_failed": "Sikertelen",
@@ -340,6 +342,7 @@
   "it_running_low": "Fogyóban",
   "it_sailing": "Utak",
   "it_sales": "Eladások",
+  "it_school": "Iskola",
   "it_seats": "Helyek",
   "it_settings": "Beállítások",
   "it_shipments": "Küldemények",
@@ -806,9 +809,6 @@
   "write_message": "Üzenet írása",
   "wrong_code": "Hibás kód. Próbálja újra.",
   "your_data_yours": "Az adatai az Önéi. Bármikor exportálhatja őket.",
-  "your_phone": "Telefonszáma",
-  "it_exchange": "Fizetés külföldre",
-  "it_school": "Iskola",
-  "it_bookings": "Foglalások"
+  "your_phone": "Telefonszáma"
  }
 }

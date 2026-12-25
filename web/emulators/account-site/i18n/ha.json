@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "Zaman da ke aiki",
   "add_passkey": "Ƙara maɓallin shiga",
@@ -192,13 +192,16 @@
   "page_billing": "Rajista da biyan kuɗi",
   "page_businesses": "Kasuwanci da ƙungiyoyi",
   "page_buyers": "Kamfanonin da kake kai wa kaya",
+  "page_cards": "Katuna",
   "page_checks": "Bincikena",
   "page_collect": "Collect Pass",
+  "page_ideas": "Shawarwari da ƙima",
   "page_invoices": "Daga masu kawo maka kaya",
   "page_learning": "Koyona",
   "page_me": "Ni",
   "page_memberships": "Zama memba",
   "page_messages": "Saƙonni",
+  "page_names": "Sunayenka",
   "page_notifications": "Sanarwa",
   "page_orders": "Oda da ajiyar wuri",
   "page_overview": "Asusunku",
@@ -212,6 +215,7 @@
   "page_saved": "Rubuce-rubucen da aka ajiye",
   "page_scan": "Duba",
   "page_security": "Cibiyar Tsaro",
+  "page_shopping": "Duba ka biya",
   "page_start": "Fara kasuwanci",
   "page_storefront": "Kantin intanet ɗina",
   "page_support": "Ƙorafin taimako",
@@ -244,6 +248,7 @@
   "pc_blocked": "Waɗanda aka toshe",
   "pc_blocked_note": "Saƙonnin hirarsa ba za su ƙara isa gare ka ba. Saƙonni game da odar da ka riga ka yi za su ci gaba da zuwa.",
   "pc_card_photo": "Hoto",
+  "pc_card_product": "Kaya",
   "pc_card_voice_note": "Saƙon murya",
   "pc_card_vote_invitation": "Gayyatar zaɓe",
   "pc_chats": "Hira",
@@ -529,10 +534,6 @@
   "ws_title": "Gudanar da al'amuranka",
   "yes": "I",
   "your_businesses": "Kasuwancinku",
-  "your_lynkid": "LynkID ɗinku",
-  "page_cards": "Katuna",
-  "page_ideas": "Shawarwari da ƙima",
-  "page_names": "Sunayenka",
-  "page_shopping": "Duba ka biya"
+  "your_lynkid": "LynkID ɗinku"
  }
 }

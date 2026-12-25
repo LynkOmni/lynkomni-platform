@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "Aktive økter",
   "add_passkey": "Legg til en passnøkkel",
@@ -192,13 +192,16 @@
   "page_billing": "Abonnementer og fakturering",
   "page_businesses": "Bedrifter og organisasjoner",
   "page_buyers": "Bedrifter du leverer til",
+  "page_cards": "Kort",
   "page_checks": "Mine kontroller",
   "page_collect": "Hentekode",
+  "page_ideas": "Ideer og vurderinger",
   "page_invoices": "Fra leverandørene dine",
   "page_learning": "Læringen min",
   "page_me": "Meg",
   "page_memberships": "Medlemskap",
   "page_messages": "Meldinger",
+  "page_names": "Navnene dine",
   "page_notifications": "Varsler",
   "page_orders": "Bestillinger og avtaler",
   "page_overview": "Kontoen din",
@@ -212,6 +215,7 @@
   "page_saved": "Lagrede innlegg",
   "page_scan": "Skann",
   "page_security": "Sikkerhetssenter",
+  "page_shopping": "Skann og betal",
   "page_start": "Start en bedrift",
   "page_storefront": "Mitt utstillingsvindu",
   "page_support": "Kundestøttesaker",
@@ -244,6 +248,7 @@
   "pc_blocked": "Blokkert",
   "pc_blocked_note": "Chatmeldingene fra den når deg ikke lenger. Meldinger om bestillinger du allerede har lagt inn, kommer fortsatt.",
   "pc_card_photo": "Bilde",
+  "pc_card_product": "Produkt",
   "pc_card_voice_note": "Talemelding",
   "pc_card_vote_invitation": "Invitasjon til å stemme",
   "pc_chats": "Samtaler",
@@ -529,10 +534,6 @@
   "ws_title": "Ordne sakene dine",
   "yes": "Ja",
   "your_businesses": "Bedriftene dine",
-  "your_lynkid": "Din LynkID",
-  "page_cards": "Kort",
-  "page_ideas": "Ideer og vurderinger",
-  "page_names": "Navnene dine",
-  "page_shopping": "Skann og betal"
+  "your_lynkid": "Din LynkID"
  }
 }

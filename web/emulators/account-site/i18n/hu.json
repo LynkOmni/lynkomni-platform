@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "e19bca3427fc05a63b3ac784c93cc21134a08996e012f3d88644654fcb4dc748",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "Aktív munkamenetek",
   "add_passkey": "Jelkulcs hozzáadása",
@@ -248,6 +248,7 @@
   "pc_blocked": "Letiltottak",
   "pc_blocked_note": "A csevegőüzenetei többé nem jutnak el Önhöz. A már leadott rendelésekről szóló üzenetek továbbra is megérkeznek.",
   "pc_card_photo": "Fénykép",
+  "pc_card_product": "Termék",
   "pc_card_voice_note": "Hangüzenet",
   "pc_card_vote_invitation": "Meghívó szavazásra",
   "pc_chats": "Csevegések",

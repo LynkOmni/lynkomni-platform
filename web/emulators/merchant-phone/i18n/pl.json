@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "Konto",
   "active": "Aktywne",
@@ -236,6 +236,7 @@
   "it_attendance": "Obecność",
   "it_audit_export": "Eksport do audytu",
   "it_automations": "Automatyzacje",
+  "it_bookings": "Rezerwacje",
   "it_books": "Księgi",
   "it_branches": "Oddziały",
   "it_branches_devices": "Oddziały i urządzenia",
@@ -266,6 +267,7 @@
   "it_drafts": "Szkice",
   "it_driving": "Pojazdy",
   "it_evidence_packs": "Pakiety dowodów",
+  "it_exchange": "Zapłać za granicę",
   "it_expenses": "Wydatki",
   "it_export": "Eksport",
   "it_failed": "Nieudane",
@@ -340,6 +342,7 @@
   "it_running_low": "Kończy się",
   "it_sailing": "Rejsy",
   "it_sales": "Sprzedaż",
+  "it_school": "Szkoła",
   "it_seats": "Stanowiska",
   "it_settings": "Ustawienia",
   "it_shipments": "Przesyłki",
@@ -806,9 +809,6 @@
   "write_message": "Napisz wiadomość",
   "wrong_code": "Błędny kod. Spróbuj ponownie.",
   "your_data_yours": "Twoje dane należą do Ciebie. Eksportuj je w każdej chwili.",
-  "your_phone": "Twój numer telefonu",
-  "it_exchange": "Zapłać za granicę",
-  "it_school": "Szkoła",
-  "it_bookings": "Rezerwacje"
+  "your_phone": "Twój numer telefonu"
  }
 }

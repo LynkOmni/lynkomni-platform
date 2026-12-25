@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "Уліковы запіс",
   "active": "Актыўна",
@@ -236,6 +236,7 @@
   "it_attendance": "Наведванне",
   "it_audit_export": "Экспарт для аўдыту",
   "it_automations": "Аўтаматызацыі",
+  "it_bookings": "Браніраванні",
   "it_books": "Бухгалтэрыя",
   "it_branches": "Філіялы",
   "it_branches_devices": "Філіялы і прылады",
@@ -266,6 +267,7 @@
   "it_drafts": "Чарнавікі",
   "it_driving": "Транспарт",
   "it_evidence_packs": "Пакеты доказаў",
+  "it_exchange": "Аплата за мяжу",
   "it_expenses": "Выдаткі",
   "it_export": "Экспарт",
   "it_failed": "Не ўдалося",
@@ -340,6 +342,7 @@
   "it_running_low": "Заканчваецца",
   "it_sailing": "Рэйсы",
   "it_sales": "Продажы",
+  "it_school": "Школа",
   "it_seats": "Месцы",
   "it_settings": "Налады",
   "it_shipments": "Адпраўленні",
@@ -806,9 +809,6 @@
   "write_message": "Напішыце паведамленне",
   "wrong_code": "Няправільны код. Паспрабуйце яшчэ раз.",
   "your_data_yours": "Вашы даныя належаць вам. Экспартуйце іх у любы час.",
-  "your_phone": "Ваш нумар тэлефона",
-  "it_exchange": "Аплата за мяжу",
-  "it_school": "Школа",
-  "it_bookings": "Браніраванні"
+  "your_phone": "Ваш нумар тэлефона"
  }
 }

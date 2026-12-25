@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "e19bca3427fc05a63b3ac784c93cc21134a08996e012f3d88644654fcb4dc748",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "Sesiones activas",
   "add_passkey": "Agregar una llave de acceso",
@@ -248,6 +248,7 @@
   "pc_blocked": "Bloqueados",
   "pc_blocked_note": "Sus mensajes de chat ya no le llegan. Los mensajes sobre pedidos que ya hizo siguen llegando.",
   "pc_card_photo": "Foto",
+  "pc_card_product": "Producto",
   "pc_card_voice_note": "Nota de voz",
   "pc_card_vote_invitation": "Invitación a votar",
   "pc_chats": "Chats",

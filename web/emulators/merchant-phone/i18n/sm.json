@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "Teugatupe",
   "active": "Ola",
@@ -236,6 +236,7 @@
   "it_attendance": "Auai",
   "it_audit_export": "Auina atu mo le suʻetusi",
   "it_automations": "Mea e faʻaaoga otometi",
+  "it_bookings": "Tusiga",
   "it_books": "Tusi tupe",
   "it_branches": "Lala",
   "it_branches_devices": "Lala ma masini",
@@ -266,6 +267,7 @@
   "it_drafts": "Ata faataitai",
   "it_driving": "Taʻavale",
   "it_evidence_packs": "Afifi o faamaoniga",
+  "it_exchange": "Totogi i fafo",
   "it_expenses": "Tupe alu",
   "it_export": "Auina atu i fafo",
   "it_failed": "Ua le manuia",
@@ -340,6 +342,7 @@
   "it_running_low": "Ua toe itiiti",
   "it_sailing": "Malaga uma",
   "it_sales": "Faʻatauga",
+  "it_school": "Aoga",
   "it_seats": "Nofoa",
   "it_settings": "Faʻatulagaga",
   "it_shipments": "Uta auina atu",
@@ -806,9 +809,6 @@
   "write_message": "Tusi se savali",
   "wrong_code": "Sese le numera. Toe taumafai.",
   "your_data_yours": "O au faamatalaga e ou lava. Auina atu i soo se taimi.",
-  "your_phone": "Lou numera telefoni",
-  "it_exchange": "Totogi i fafo",
-  "it_school": "Aoga",
-  "it_bookings": "Tusiga"
+  "your_phone": "Lou numera telefoni"
  }
 }

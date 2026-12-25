@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -236,6 +236,7 @@
   "it_attendance": "출결",
   "it_audit_export": "감사용 내보내기",
   "it_automations": "자동화",
+  "it_bookings": "예약 목록",
   "it_books": "장부",
   "it_branches": "지점",
   "it_branches_devices": "지점 및 기기",
@@ -266,6 +267,7 @@
   "it_drafts": "초안",
   "it_driving": "차량",
   "it_evidence_packs": "증빙 묶음",
+  "it_exchange": "해외로 결제",
   "it_expenses": "지출",
   "it_export": "내보내기",
   "it_failed": "실패",
@@ -340,6 +342,7 @@
   "it_running_low": "품절 임박",
   "it_sailing": "항해 목록",
   "it_sales": "매출",
+  "it_school": "학교",
   "it_seats": "좌석",
   "it_settings": "설정",
   "it_shipments": "배송 목록",
@@ -806,9 +809,6 @@
   "write_message": "메시지 쓰기",
   "wrong_code": "코드가 틀렸습니다. 다시 시도하세요.",
   "your_data_yours": "데이터는 사용자의 것입니다. 언제든 내보낼 수 있습니다.",
-  "your_phone": "전화번호",
-  "it_exchange": "해외로 결제",
-  "it_school": "학교",
-  "it_bookings": "예약 목록"
+  "your_phone": "전화번호"
  }
 }

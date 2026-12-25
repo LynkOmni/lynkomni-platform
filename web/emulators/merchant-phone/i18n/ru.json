@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "Аккаунт",
   "active": "Активно",
@@ -236,6 +236,7 @@
   "it_attendance": "Посещаемость",
   "it_audit_export": "Экспорт для аудита",
   "it_automations": "Автоматизации",
+  "it_bookings": "Брони",
   "it_books": "Учёт",
   "it_branches": "Филиалы",
   "it_branches_devices": "Филиалы и устройства",
@@ -266,6 +267,7 @@
   "it_drafts": "Черновики",
   "it_driving": "Транспорт",
   "it_evidence_packs": "Пакеты доказательств",
+  "it_exchange": "Оплата за границу",
   "it_expenses": "Расходы",
   "it_export": "Экспорт",
   "it_failed": "Не удалось",
@@ -340,6 +342,7 @@
   "it_running_low": "Заканчивается",
   "it_sailing": "Рейсы",
   "it_sales": "Продажи",
+  "it_school": "Школа",
   "it_seats": "Места",
   "it_settings": "Настройки",
   "it_shipments": "Отправления",
@@ -806,9 +809,6 @@
   "write_message": "Написать сообщение",
   "wrong_code": "Неверный код. Попробуйте ещё раз.",
   "your_data_yours": "Ваши данные принадлежат вам. Экспортируйте их в любое время.",
-  "your_phone": "Ваш номер телефона",
-  "it_exchange": "Оплата за границу",
-  "it_school": "Школа",
-  "it_bookings": "Брони"
+  "your_phone": "Ваш номер телефона"
  }
 }

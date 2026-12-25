@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "6ef99d54f9503de83dbdd96fa4fd415c54711fb20b1af4b7efb5dc60722f7d64",
  "texts": {
   "seo_desc_www-about": "LynkOmni는 하나의 앱으로 사업, 돈, 생활을 온라인이든 오프라인이든 관리하도록 돕습니다. CruxOmni Group이 만듭니다.",
   "seo_desc_www-about-facts": "이 페이지의 모든 숫자는 저희 기록에서 나옵니다. 이 페이지를 인용하셔도 됩니다.",
@@ -339,6 +339,7 @@
   "ws_ck_map_areas": "인터넷이 없을 때 쓰려고 저장한 지도 지역",
   "ws_ck_map_mine": "지도에 있는 나의 장소와 목록",
   "ws_ck_menu_pins": "긴 메뉴에서 고정한 항목",
+  "ws_ck_menu_recent": "최근에 연 항목을 메뉴에 표시할지 여부",
   "ws_ck_menu_seen": "가나다순 메뉴 안내와 점을 닫았는지 여부",
   "ws_ck_names_brackets": "쉬운 말을 제품 이름 옆에 계속 둘지",
   "ws_ck_names_device": "같은 선택을 사업장 기기에 맞게 소유자가 정한 것",
@@ -1226,7 +1227,6 @@
   "ws_wo_title": "LynkOmni와 함께 작동하는 기기",
   "ws_wo_used": "사용하는 곳",
   "ws_year": "연 {price}",
-  "ws_yearly": "연간",
-  "ws_ck_menu_recent": "최근에 연 항목을 메뉴에 표시할지 여부"
+  "ws_yearly": "연간"
  }
 }

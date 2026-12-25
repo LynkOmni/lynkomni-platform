@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "חשבון",
   "active": "אַקטיוו",
@@ -236,6 +236,7 @@
   "it_attendance": "אָנוועזנהייט",
   "it_audit_export": "עקספּאָרט פֿאַר רעוויזיע",
   "it_automations": "אויטאָמאַטיזאַציעס",
+  "it_bookings": "באַשטעלונגען",
   "it_books": "ביכער",
   "it_branches": "צווײַגן",
   "it_branches_devices": "צווײַגן און מכשירים",
@@ -266,6 +267,7 @@
   "it_drafts": "פּראָיעקטן",
   "it_driving": "פֿאָרמיטלען",
   "it_evidence_packs": "באַווײַז־פּעקלעך",
+  "it_exchange": "צאָלן אויסלאַנד",
   "it_expenses": "הוצאות",
   "it_export": "עקספּאָרטירן",
   "it_failed": "דורכגעפֿאַלן",
@@ -340,6 +342,7 @@
   "it_running_low": "גייט אויס",
   "it_sailing": "נסיעות",
   "it_sales": "פֿאַרקויפֿן",
+  "it_school": "שול",
   "it_seats": "זיצערטער",
   "it_settings": "אײַנשטעלונגען",
   "it_shipments": "שיקונגען",
@@ -806,9 +809,6 @@
   "write_message": "שרײַבט אַ מעלדונג",
   "wrong_code": "פֿאַלשער קאָד. פּרובירט נאָכאַמאָל.",
   "your_data_yours": "אײַערע דאַטן געהערן צו אײַך. עקספּאָרטירט זיי ווען איר ווילט.",
-  "your_phone": "אײַער טעלעפֿאָן־נומער",
-  "it_exchange": "צאָלן אויסלאַנד",
-  "it_school": "שול",
-  "it_bookings": "באַשטעלונגען"
+  "your_phone": "אײַער טעלעפֿאָן־נומער"
  }
 }

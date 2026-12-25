@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "Akaunti",
   "active": "Inatumika",
@@ -236,6 +236,7 @@
   "it_attendance": "Mahudhurio",
   "it_audit_export": "Uhamishaji wa ukaguzi",
   "it_automations": "Mitambo otomatiki",
+  "it_bookings": "Nafasi zilizowekwa",
   "it_books": "Hesabu",
   "it_branches": "Matawi",
   "it_branches_devices": "Matawi na vifaa",
@@ -266,6 +267,7 @@
   "it_drafts": "Rasimu",
   "it_driving": "Magari",
   "it_evidence_packs": "Vifurushi vya ushahidi",
+  "it_exchange": "Lipa nje ya nchi",
   "it_expenses": "Matumizi",
   "it_export": "Hamisha",
   "it_failed": "Imeshindikana",
@@ -340,6 +342,7 @@
   "it_running_low": "Zinakaribia kuisha",
   "it_sailing": "Safari",
   "it_sales": "Mauzo",
+  "it_school": "Shule",
   "it_seats": "Nafasi",
   "it_settings": "Mipangilio",
   "it_shipments": "Mizigo",
@@ -806,9 +809,6 @@
   "write_message": "Andika ujumbe",
   "wrong_code": "Msimbo si sahihi. Jaribu tena.",
   "your_data_yours": "Data yako ni yako. Ihamishe wakati wowote.",
-  "your_phone": "Namba yako ya simu",
-  "it_exchange": "Lipa nje ya nchi",
-  "it_school": "Shule",
-  "it_bookings": "Nafasi zilizowekwa"
+  "your_phone": "Namba yako ya simu"
  }
 }

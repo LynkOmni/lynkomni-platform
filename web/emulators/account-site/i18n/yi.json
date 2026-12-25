@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "אַקטיווע סעסיעס",
   "add_passkey": "צולייגן אַ פּאַסשליסל",
@@ -192,13 +192,16 @@
   "page_billing": "אַבאָנעמענטן און רעכענונגען",
   "page_businesses": "געשעפֿטן און אָרגאַניזאַציעס",
   "page_buyers": "פֿירמעס וואָס איר באַליפֿערט",
+  "page_cards": "קאַרטלעך",
   "page_checks": "מײַנע קאָנטראָלן",
   "page_collect": "אָפּנעם־קאָד",
+  "page_ideas": "געדאַנקען און אָפּשאַצונגען",
   "page_invoices": "פֿון אײַערע סאַפּלײַערס",
   "page_learning": "מײַן לערנען",
   "page_me": "איך",
   "page_memberships": "מיטגלידערשאַפֿטן",
   "page_messages": "מעלדונגען",
+  "page_names": "אײַערע נעמען",
   "page_notifications": "מעלדונגען",
   "page_orders": "באַשטעלונגען און רעזערווירונגען",
   "page_overview": "אײַער קאָנטע",
@@ -212,6 +215,7 @@
   "page_saved": "אָפּגעהיטע אַרטיקלען",
   "page_scan": "סקאַנירן",
   "page_security": "זיכערהייט צענטער",
+  "page_shopping": "סקאַנירן און צאָלן",
   "page_start": "אָנהייבן אַ געשעפֿט",
   "page_storefront": "מײַן שױפֿענצטער",
   "page_support": "שטיץ פֿאַלן",
@@ -244,6 +248,7 @@
   "pc_blocked": "בלאָקירטע",
   "pc_blocked_note": "זײַנע שמועס־מעלדונגען דערגרייכן אײַך מער נישט. מעלדונגען וועגן באַשטעלונגען וואָס איר האָט שוין געמאַכט קומען ווײַטער אָן.",
   "pc_card_photo": "בילד",
+  "pc_card_product": "פּראָדוקט",
   "pc_card_voice_note": "קול־מעלדונג",
   "pc_card_vote_invitation": "אַ פֿאַרבעטונג צו שטימען",
   "pc_chats": "שמועסן",
@@ -529,10 +534,6 @@
   "ws_title": "פֿירט אײַערע ענינים",
   "yes": "יאָ",
   "your_businesses": "אײַערע געשעפֿטן",
-  "your_lynkid": "אײַער LynkID",
-  "page_cards": "קאַרטלעך",
-  "page_ideas": "געדאַנקען און אָפּשאַצונגען",
-  "page_names": "אײַערע נעמען",
-  "page_shopping": "סקאַנירן און צאָלן"
+  "your_lynkid": "אײַער LynkID"
  }
 }

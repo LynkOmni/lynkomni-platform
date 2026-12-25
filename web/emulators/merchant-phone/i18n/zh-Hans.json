@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "账户",
   "active": "使用中",
@@ -236,6 +236,7 @@
   "it_attendance": "考勤",
   "it_audit_export": "审计导出",
   "it_automations": "自动化",
+  "it_bookings": "预订列表",
   "it_books": "账本",
   "it_branches": "门店",
   "it_branches_devices": "门店和设备",
@@ -266,6 +267,7 @@
   "it_drafts": "草稿",
   "it_driving": "车辆",
   "it_evidence_packs": "证据包",
+  "it_exchange": "向境外付款",
   "it_expenses": "支出",
   "it_export": "导出",
   "it_failed": "失败",
@@ -340,6 +342,7 @@
   "it_running_low": "即将售罄",
   "it_sailing": "航次列表",
   "it_sales": "销售",
+  "it_school": "学校",
   "it_seats": "席位",
   "it_settings": "设置",
   "it_shipments": "货件",
@@ -806,9 +809,6 @@
   "write_message": "写消息",
   "wrong_code": "验证码错误，请重试。",
   "your_data_yours": "你的数据属于你，随时可以导出。",
-  "your_phone": "您的手机号码",
-  "it_exchange": "向境外付款",
-  "it_school": "学校",
-  "it_bookings": "预订列表"
+  "your_phone": "您的手机号码"
  }
 }

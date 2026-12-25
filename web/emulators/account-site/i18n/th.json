@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "เซสชันที่ใช้งานอยู่",
   "add_passkey": "เพิ่มพาสคีย์",
@@ -192,13 +192,16 @@
   "page_billing": "การสมัครสมาชิกและการเรียกเก็บเงิน",
   "page_businesses": "ธุรกิจและองค์กร",
   "page_buyers": "บริษัทที่คุณส่งสินค้าให้",
+  "page_cards": "บัตร",
   "page_checks": "การตรวจสอบของฉัน",
   "page_collect": "รหัสรับพัสดุ",
+  "page_ideas": "ไอเดียและคะแนน",
   "page_invoices": "จากซัพพลายเออร์ของคุณ",
   "page_learning": "การเรียนของฉัน",
   "page_me": "ฉัน",
   "page_memberships": "สมาชิกภาพ",
   "page_messages": "ข้อความ",
+  "page_names": "ชื่อของคุณ",
   "page_notifications": "การแจ้งเตือน",
   "page_orders": "คำสั่งซื้อและการจอง",
   "page_overview": "บัญชีของคุณ",
@@ -212,6 +215,7 @@
   "page_saved": "โพสต์ที่บันทึกไว้",
   "page_scan": "สแกน",
   "page_security": "ศูนย์ความปลอดภัย",
+  "page_shopping": "สแกนและจ่าย",
   "page_start": "เริ่มธุรกิจ",
   "page_storefront": "หน้าร้านของฉัน",
   "page_support": "เรื่องขอความช่วยเหลือ",
@@ -244,6 +248,7 @@
   "pc_blocked": "ที่บล็อกไว้",
   "pc_blocked_note": "ข้อความแชตของธุรกิจนี้จะไม่ถึงคุณอีก ข้อความเกี่ยวกับคำสั่งซื้อที่คุณสั่งไปแล้วยังคงส่งถึงคุณ",
   "pc_card_photo": "รูปภาพ",
+  "pc_card_product": "สินค้า",
   "pc_card_voice_note": "ข้อความเสียง",
   "pc_card_vote_invitation": "คำเชิญให้ลงคะแนน",
   "pc_chats": "แชท",
@@ -529,10 +534,6 @@
   "ws_title": "ดูแลเรื่องของคุณ",
   "yes": "มี",
   "your_businesses": "ธุรกิจของคุณ",
-  "your_lynkid": "LynkID ของคุณ",
-  "page_cards": "บัตร",
-  "page_ideas": "ไอเดียและคะแนน",
-  "page_names": "ชื่อของคุณ",
-  "page_shopping": "สแกนและจ่าย"
+  "your_lynkid": "LynkID ของคุณ"
  }
 }

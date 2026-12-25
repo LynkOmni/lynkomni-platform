@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "اکاؤنٹ",
   "active": "فعال",
@@ -236,6 +236,7 @@
   "it_attendance": "حاضری",
   "it_audit_export": "آڈٹ ایکسپورٹ",
   "it_automations": "خودکار کام",
+  "it_bookings": "بکنگز",
   "it_books": "کھاتے",
   "it_branches": "شاخیں",
   "it_branches_devices": "شاخیں اور ڈیوائسز",
@@ -266,6 +267,7 @@
   "it_drafts": "مسودے",
   "it_driving": "گاڑیاں",
   "it_evidence_packs": "ثبوت کے پیکٹ",
+  "it_exchange": "بیرونِ ملک ادائیگی",
   "it_expenses": "اخراجات",
   "it_export": "ایکسپورٹ",
   "it_failed": "ناکام",
@@ -340,6 +342,7 @@
   "it_running_low": "ختم ہونے کو",
   "it_sailing": "سفر",
   "it_sales": "فروخت",
+  "it_school": "اسکول",
   "it_seats": "نشستیں",
   "it_settings": "ترتیبات",
   "it_shipments": "کھیپیں",
@@ -806,9 +809,6 @@
   "write_message": "پیغام لکھیں",
   "wrong_code": "غلط کوڈ۔ دوبارہ کوشش کریں۔",
   "your_data_yours": "آپ کا ڈیٹا آپ کا ہے۔ اسے کبھی بھی ایکسپورٹ کریں۔",
-  "your_phone": "آپ کا فون نمبر",
-  "it_exchange": "بیرونِ ملک ادائیگی",
-  "it_school": "اسکول",
-  "it_bookings": "بکنگز"
+  "your_phone": "آپ کا فون نمبر"
  }
 }

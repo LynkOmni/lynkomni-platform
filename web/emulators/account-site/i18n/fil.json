@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "Mga aktibong session",
   "add_passkey": "Magdagdag ng passkey",
@@ -192,13 +192,16 @@
   "page_billing": "Mga subscription at singil",
   "page_businesses": "Mga negosyo at organisasyon",
   "page_buyers": "Mga kumpanyang sinusuplayan mo",
+  "page_cards": "Mga card",
   "page_checks": "Mga pagsusuri ko",
   "page_collect": "Collect Pass",
+  "page_ideas": "Mga ideya at rating",
   "page_invoices": "Mula sa iyong mga supplier",
   "page_learning": "Ang pag-aaral ko",
   "page_me": "Ako",
   "page_memberships": "Mga membership",
   "page_messages": "Mga mensahe",
+  "page_names": "Ang mga pangalan mo",
   "page_notifications": "Mga abiso",
   "page_orders": "Mga order at booking",
   "page_overview": "Iyong account",
@@ -212,6 +215,7 @@
   "page_saved": "Mga naka-save na post",
   "page_scan": "I-scan",
   "page_security": "Security Center",
+  "page_shopping": "Mag-scan at magbayad",
   "page_start": "Magsimula ng negosyo",
   "page_storefront": "Aking tindahan",
   "page_support": "Mga support case",
@@ -244,6 +248,7 @@
   "pc_blocked": "Mga naka-block",
   "pc_blocked_note": "Hindi na makakarating sa iyo ang mga chat nito. Darating pa rin ang mga mensahe tungkol sa mga order na nagawa mo na.",
   "pc_card_photo": "Larawan",
+  "pc_card_product": "Produkto",
   "pc_card_voice_note": "Voice note",
   "pc_card_vote_invitation": "Imbitasyon para bumoto",
   "pc_chats": "Chats",
@@ -529,10 +534,6 @@
   "ws_title": "Pamahalaan ang iyong gawain",
   "yes": "Oo",
   "your_businesses": "Iyong mga negosyo",
-  "your_lynkid": "Iyong LynkID",
-  "page_cards": "Mga card",
-  "page_ideas": "Mga ideya at rating",
-  "page_names": "Ang mga pangalan mo",
-  "page_shopping": "Mag-scan at magbayad"
+  "your_lynkid": "Iyong LynkID"
  }
 }

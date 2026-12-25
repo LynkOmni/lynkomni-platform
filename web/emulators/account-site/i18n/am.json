@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "ንቁ ክፍለ ጊዜዎች",
   "add_passkey": "ፓስኪ ያክሉ",
@@ -192,13 +192,16 @@
   "page_billing": "የደንበኝነት ምዝገባዎችና ክፍያ",
   "page_businesses": "ንግዶችና ድርጅቶች",
   "page_buyers": "የሚያቀርቡላቸው ድርጅቶች",
+  "page_cards": "ካርዶች",
   "page_checks": "ማረጋገጫዎቼ",
   "page_collect": "የመቀበያ ኮድ",
+  "page_ideas": "ሐሳቦችና ደረጃዎች",
   "page_invoices": "ከአቅራቢዎችዎ",
   "page_learning": "ትምህርቴ",
   "page_me": "እኔ",
   "page_memberships": "አባልነቶች",
   "page_messages": "መልእክቶች",
+  "page_names": "ስሞችዎ",
   "page_notifications": "ማሳወቂያዎች",
   "page_orders": "ትዕዛዞችና ቦታ ማስያዣዎች",
   "page_overview": "የእርስዎ መለያ",
@@ -212,6 +215,7 @@
   "page_saved": "የተቀመጡ ጽሑፎች",
   "page_scan": "ቃኝ",
   "page_security": "የደህንነት ማዕከል",
+  "page_shopping": "ይቃኙ እና ይክፈሉ",
   "page_start": "ንግድ ይጀምሩ",
   "page_storefront": "የእኔ የመሸጫ መደብር",
   "page_support": "የድጋፍ ጉዳዮች",
@@ -244,6 +248,7 @@
   "pc_blocked": "የታገዱ",
   "pc_blocked_note": "የውይይት መልእክቶቹ ከእንግዲህ አይደርሱዎትም። አስቀድመው ስላዘዟቸው ትዕዛዞች የሚላኩ መልእክቶች አሁንም ይደርሳሉ።",
   "pc_card_photo": "ፎቶ",
+  "pc_card_product": "ምርት",
   "pc_card_voice_note": "የድምፅ መልእክት",
   "pc_card_vote_invitation": "የምርጫ ግብዣ",
   "pc_chats": "ውይይቶች",
@@ -529,10 +534,6 @@
   "ws_title": "ጉዳዮችዎን ይምሩ",
   "yes": "አዎ",
   "your_businesses": "የእርስዎ ንግዶች",
-  "your_lynkid": "የእርስዎ LynkID",
-  "page_cards": "ካርዶች",
-  "page_ideas": "ሐሳቦችና ደረጃዎች",
-  "page_names": "ስሞችዎ",
-  "page_shopping": "ይቃኙ እና ይክፈሉ"
+  "your_lynkid": "የእርስዎ LynkID"
  }
 }

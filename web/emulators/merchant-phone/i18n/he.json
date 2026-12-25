@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "חשבון",
   "active": "פעיל",
@@ -236,6 +236,7 @@
   "it_attendance": "נוכחות",
   "it_audit_export": "ייצוא לביקורת",
   "it_automations": "אוטומציות",
+  "it_bookings": "הזמנות",
   "it_books": "ספרים",
   "it_branches": "סניפים",
   "it_branches_devices": "סניפים ומכשירים",
@@ -266,6 +267,7 @@
   "it_drafts": "טיוטות",
   "it_driving": "כלי רכב",
   "it_evidence_packs": "חבילות ראיות",
+  "it_exchange": "תשלום לחו״ל",
   "it_expenses": "הוצאות",
   "it_export": "ייצוא",
   "it_failed": "נכשל",
@@ -340,6 +342,7 @@
   "it_running_low": "עומד להיגמר",
   "it_sailing": "הפלגות",
   "it_sales": "מכירות",
+  "it_school": "בית ספר",
   "it_seats": "מושבים",
   "it_settings": "הגדרות",
   "it_shipments": "משלוחים",
@@ -806,9 +809,6 @@
   "write_message": "כתיבת הודעה",
   "wrong_code": "קוד שגוי. נסו שוב.",
   "your_data_yours": "הנתונים שלכם שייכים לכם. אפשר לייצא אותם בכל עת.",
-  "your_phone": "מספר הטלפון שלך",
-  "it_exchange": "תשלום לחו״ל",
-  "it_school": "בית ספר",
-  "it_bookings": "הזמנות"
+  "your_phone": "מספר הטלפון שלך"
  }
 }

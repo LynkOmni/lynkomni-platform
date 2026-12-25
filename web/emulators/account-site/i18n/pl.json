@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "Aktywne sesje",
   "add_passkey": "Dodaj klucz dostępu",
@@ -192,13 +192,16 @@
   "page_billing": "Subskrypcje i płatności",
   "page_businesses": "Firmy i organizacje",
   "page_buyers": "Firmy, którym dostarczasz",
+  "page_cards": "Karty",
   "page_checks": "Moje sprawdzenia",
   "page_collect": "Collect Pass",
+  "page_ideas": "Pomysły i oceny",
   "page_invoices": "Od Twoich dostawców",
   "page_learning": "Moja nauka",
   "page_me": "Ja",
   "page_memberships": "Członkostwa",
   "page_messages": "Wiadomości",
+  "page_names": "Twoje nazwy",
   "page_notifications": "Powiadomienia",
   "page_orders": "Zamówienia i rezerwacje",
   "page_overview": "Twoje konto",
@@ -212,6 +215,7 @@
   "page_saved": "Zapisane wpisy",
   "page_scan": "Skanuj",
   "page_security": "Centrum bezpieczeństwa",
+  "page_shopping": "Skanuj i płać",
   "page_start": "Załóż firmę",
   "page_storefront": "Moja witryna",
   "page_support": "Zgłoszenia do pomocy",
@@ -244,6 +248,7 @@
   "pc_blocked": "Zablokowane",
   "pc_blocked_note": "Jej wiadomości na czacie już do Ciebie nie docierają. Wiadomości o złożonych już zamówieniach nadal przychodzą.",
   "pc_card_photo": "Zdjęcie",
+  "pc_card_product": "Produkt",
   "pc_card_voice_note": "Notatka głosowa",
   "pc_card_vote_invitation": "Zaproszenie do głosowania",
   "pc_chats": "Czaty",
@@ -529,10 +534,6 @@
   "ws_title": "Prowadź swoje sprawy",
   "yes": "Tak",
   "your_businesses": "Twoje firmy",
-  "your_lynkid": "Twój LynkID",
-  "page_cards": "Karty",
-  "page_ideas": "Pomysły i oceny",
-  "page_names": "Twoje nazwy",
-  "page_shopping": "Skanuj i płać"
+  "your_lynkid": "Twój LynkID"
  }
 }

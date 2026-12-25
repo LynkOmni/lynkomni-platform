@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "செயலில் உள்ள அமர்வுகள்",
   "add_passkey": "கடவுச்சாவியைச் சேர்க்கவும்",
@@ -192,13 +192,16 @@
   "page_billing": "சந்தாக்களும் கட்டணமும்",
   "page_businesses": "வணிகங்களும் அமைப்புகளும்",
   "page_buyers": "நீங்கள் பொருள் வழங்கும் நிறுவனங்கள்",
+  "page_cards": "அட்டைகள்",
   "page_checks": "என் சரிபார்ப்புகள்",
   "page_collect": "பெறும் குறியீடு",
+  "page_ideas": "யோசனைகளும் மதிப்பீடுகளும்",
   "page_invoices": "சப்ளையர்கள் அனுப்பியவை",
   "page_learning": "என் கற்றல்",
   "page_me": "நான்",
   "page_memberships": "உறுப்பினர் சேர்க்கைகள்",
   "page_messages": "செய்திகள்",
+  "page_names": "உங்கள் பெயர்கள்",
   "page_notifications": "அறிவிப்புகள்",
   "page_orders": "ஆர்டர்களும் முன்பதிவுகளும்",
   "page_overview": "உங்கள் கணக்கு",
@@ -212,6 +215,7 @@
   "page_saved": "சேமித்த பதிவுகள்",
   "page_scan": "ஸ்கேன் செய்",
   "page_security": "பாதுகாப்பு மையம்",
+  "page_shopping": "ஸ்கேன் செய்து செலுத்து",
   "page_start": "வணிகம் தொடங்குங்கள்",
   "page_storefront": "என் கடைமுகப்பு",
   "page_support": "உதவிக் கோரிக்கைகள்",
@@ -244,6 +248,7 @@
   "pc_blocked": "தடுக்கப்பட்டவை",
   "pc_blocked_note": "இதன் அரட்டைச் செய்திகள் இனி உங்களை வந்தடையாது. ஏற்கனவே செய்த ஆர்டர்கள் பற்றிய செய்திகள் தொடர்ந்து வரும்.",
   "pc_card_photo": "புகைப்படம்",
+  "pc_card_product": "பொருள்",
   "pc_card_voice_note": "குரல் குறிப்பு",
   "pc_card_vote_invitation": "வாக்களிக்க அழைப்பு",
   "pc_chats": "அரட்டைகள்",
@@ -529,10 +534,6 @@
   "ws_title": "உங்கள் விவகாரங்கள்",
   "yes": "ஆம்",
   "your_businesses": "உங்கள் வணிகங்கள்",
-  "your_lynkid": "உங்கள் LynkID",
-  "page_cards": "அட்டைகள்",
-  "page_ideas": "யோசனைகளும் மதிப்பீடுகளும்",
-  "page_names": "உங்கள் பெயர்கள்",
-  "page_shopping": "ஸ்கேன் செய்து செலுத்து"
+  "your_lynkid": "உங்கள் LynkID"
  }
 }

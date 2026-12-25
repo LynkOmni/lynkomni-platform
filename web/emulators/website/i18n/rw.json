@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "6ef99d54f9503de83dbdd96fa4fd415c54711fb20b1af4b7efb5dc60722f7d64",
  "texts": {
   "seo_desc_www-about": "LynkOmni igufasha gucunga ubucuruzi bwawe, amafaranga yawe n’ubuzima bwawe, byose muri porogaramu imwe, ufite murandasi cyangwa utayifite. Ikorwa na CruxOmni Group.",
   "seo_desc_www-about-facts": "Umubare wose uri kuri uru rupapuro uva mu nyandiko zacu bwite. Ushobora gusubiramo ibiri kuri uru rupapuro.",
@@ -339,6 +339,7 @@
   "ws_ck_map_areas": "Uduce tw'ikarita wabitse ngo ukoreshe nta interineti",
   "ws_ck_map_mine": "Ahantu hawe n'intonde zawe ku ikarita",
   "ws_ck_menu_pins": "Ibintu wafashe muri menu ndende",
+  "ws_ck_menu_recent": "Niba ibikubiyemo byerekana ibyo uherutse gufungura",
   "ws_ck_menu_seen": "Niba warafunze itangazo rya menu kuva kuri A kugeza kuri Z n’udomo twaryo",
   "ws_ck_names_brackets": "Niba amagambo yoroshye aguma iruhande rw'amazina y'ibicuruzwa",
   "ws_ck_names_device": "Ihitamo rimwe, ryashyizweho na nyir'ubucuruzi ku gikoresho cy'ubucuruzi",
@@ -1226,7 +1227,6 @@
   "ws_wo_title": "Ibikoresho bikorana na LynkOmni",
   "ws_wo_used": "Gikoreshwa na",
   "ws_year": "{price} ku mwaka",
-  "ws_yearly": "Buri mwaka",
-  "ws_ck_menu_recent": "Niba ibikubiyemo byerekana ibyo uherutse gufungura"
+  "ws_yearly": "Buri mwaka"
  }
 }

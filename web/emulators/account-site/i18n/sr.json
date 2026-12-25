@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "Активне сесије",
   "add_passkey": "Додај приступни кључ",
@@ -192,13 +192,16 @@
   "page_billing": "Претплате и наплата",
   "page_businesses": "Фирме и организације",
   "page_buyers": "Фирме које снабдевате",
+  "page_cards": "Картице",
   "page_checks": "Моје провере",
   "page_collect": "Код за преузимање",
+  "page_ideas": "Идеје и оцене",
   "page_invoices": "Од ваших добављача",
   "page_learning": "Моје учење",
   "page_me": "Ја",
   "page_memberships": "Чланства",
   "page_messages": "Поруке",
+  "page_names": "Ваша имена",
   "page_notifications": "Обавештења",
   "page_orders": "Поруџбине и резервације",
   "page_overview": "Ваш налог",
@@ -212,6 +215,7 @@
   "page_saved": "Сачуване објаве",
   "page_scan": "Скенирај",
   "page_security": "Безбедносни центар",
+  "page_shopping": "Скенирај и плати",
   "page_start": "Покрени посао",
   "page_storefront": "Мој излог",
   "page_support": "Предмети подршке",
@@ -244,6 +248,7 @@
   "pc_blocked": "Блокиране",
   "pc_blocked_note": "Њене поруке у разговору више не стижу до вас. Поруке о поруџбинама које сте већ направили и даље стижу.",
   "pc_card_photo": "Фотографија",
+  "pc_card_product": "Производ",
   "pc_card_voice_note": "Гласовна порука",
   "pc_card_vote_invitation": "Позив на гласање",
   "pc_chats": "Разговори",
@@ -529,10 +534,6 @@
   "ws_title": "Водите своје послове",
   "yes": "Да",
   "your_businesses": "Ваше фирме",
-  "your_lynkid": "Ваш LynkID",
-  "page_cards": "Картице",
-  "page_ideas": "Идеје и оцене",
-  "page_names": "Ваша имена",
-  "page_shopping": "Скенирај и плати"
+  "your_lynkid": "Ваш LynkID"
  }
 }

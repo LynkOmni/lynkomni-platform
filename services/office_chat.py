@@ -15,7 +15,7 @@ from core import chat as CH, track_links as TL
 from core.vote_voter import RULES as VOTER
 from services.improvements import Table
 
-OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkvote", "lynktrace", "lynksentry", "lynkbooking")}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B, LynkTrace's shipment card in 7B, LynkBooking's in 8
+OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkvote", "lynktrace", "lynksentry", "lynkbooking") or k == "product"}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B, LynkTrace's shipment card in 7B, LynkBooking's in 8
 ALERT_KINDS = ("theft", "tamper", "custody")   # an alert card is only ever about a thing: a crash or a call for help is about a person
 SHIPMENT_ASKS = {"reschedule": "new_time", "leave_with": "place"}   # a card's action -> the request the tracker takes (catalog/track-links.v1.json)
 OPEN_CHATS_ROLES = ("owner", "manager")          # who may open the chats behind a figure (74.5: by role)
@@ -100,6 +100,11 @@ class OfficeChat:
             if not v or v["merchant"] != m or v["state"] != "open":
                 raise ValueError("no open vote with that id")
             return {"vote": v["public_id"], "kind": v["rules"]["kind"], "closes_at": v["rules"].get("closes_at")}
+        if kind == "product":                                           # one of the shop's own listed products, with today's price
+            x = s.p.market.listings.get(rec)
+            if not x or x["merchant"] != m or not x["live"]:
+                raise ValueError("no listed product with that id")
+            return {"name": x["name"], "price_minor": x["price"], "currency": x["currency"], "can_order": x["on_hand_milli"] is None or x["on_hand_milli"] > 0}
         raise ValueError("not an office card")
 
     def _incident(s, m, rec):
@@ -181,6 +186,9 @@ class OfficeChat:
         if action == "open_vote":                                       # the person's own ballot, after their own sign-in; never inside the chat
             a = VOTER["address"]
             return {"opens": "lynkvote", "address": f"https://{a['host']}{a['my_ballot']}"}
+        if action == "open_product":                                    # the product's own page on the shop, where it is chosen and paid
+            s._body(m, kind, record)
+            return {"opens": "market", "address": "https://shop.lynkomni.com" + s.p.market.address(record)}
         if action == "upload":
             return {"opens": "lynkfiles", "request": record, "step": "upload"}
         if action == "chat_about":

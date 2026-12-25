@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "Izikhathi ezisebenzayo",
   "add_passkey": "Engeza ukhiye wokungena",
@@ -192,13 +192,16 @@
   "page_billing": "Okubhaliselwe nokukhokha",
   "page_businesses": "Amabhizinisi nezinhlangano",
   "page_buyers": "Izinkampani ozihlinzekayo",
+  "page_cards": "Amakhadi",
   "page_checks": "Ukuhlolwa kwami",
   "page_collect": "Collect Pass",
+  "page_ideas": "Imibono nezilinganiso",
   "page_invoices": "Kusuka kubahlinzeki bakho",
   "page_learning": "Ukufunda kwami",
   "page_me": "Mina",
   "page_memberships": "Ubulungu",
   "page_messages": "Imilayezo",
+  "page_names": "Amagama akho",
   "page_notifications": "Izaziso",
   "page_orders": "Ama-oda nokubhuka",
   "page_overview": "I-akhawunti yakho",
@@ -212,6 +215,7 @@
   "page_saved": "Okuthunyelwe okulondoloziwe",
   "page_scan": "Skena",
   "page_security": "Isikhungo Sokuphepha",
+  "page_shopping": "Skena ukhokhe",
   "page_start": "Qala ibhizinisi",
   "page_storefront": "Isitolo sami se-inthanethi",
   "page_support": "Amacala osizo",
@@ -244,6 +248,7 @@
   "pc_blocked": "Avinjiwe",
   "pc_blocked_note": "Imilayezo yalo yengxoxo ngeke isafika kuwe. Imilayezo emayelana nama-oda osuwenzile isazofika.",
   "pc_card_photo": "Isithombe",
+  "pc_card_product": "Umkhiqizo",
   "pc_card_voice_note": "Inothi lezwi",
   "pc_card_vote_invitation": "Isimemo sokuvota",
   "pc_chats": "Izingxoxo",
@@ -529,10 +534,6 @@
   "ws_title": "Phatha izindaba zakho",
   "yes": "Yebo",
   "your_businesses": "Amabhizinisi akho",
-  "your_lynkid": "I-LynkID yakho",
-  "page_cards": "Amakhadi",
-  "page_ideas": "Imibono nezilinganiso",
-  "page_names": "Amagama akho",
-  "page_shopping": "Skena ukhokhe"
+  "your_lynkid": "I-LynkID yakho"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "دانیشتنە چالاکەکان",
   "add_passkey": "کلیلی تێپەڕ زیاد بکە",
@@ -192,13 +192,16 @@
   "page_billing": "بەشداریکردن و پسوولە",
   "page_businesses": "بازرگانی و ڕێکخراوەکان",
   "page_buyers": "ئەو کۆمپانیایانەی کاڵایان بۆ دابین دەکەیت",
+  "page_cards": "کارتەکان",
   "page_checks": "پشکنینەکانم",
   "page_collect": "کۆدی وەرگرتن",
+  "page_ideas": "بیرۆکە و هەڵسەنگاندن",
   "page_invoices": "لە دابینکەرەکانتەوە",
   "page_learning": "فێربوونم",
   "page_me": "من",
   "page_memberships": "ئەندامێتییەکان",
   "page_messages": "پەیامەکان",
+  "page_names": "ناوەکانت",
   "page_notifications": "ئاگادارکردنەوەکان",
   "page_orders": "داواکاری و حیجزکردنەکان",
   "page_overview": "هەژمارەکەت",
@@ -212,6 +215,7 @@
   "page_saved": "بابەتە پاشەکەوتکراوەکان",
   "page_scan": "سکان",
   "page_security": "ناوەندی ئاسایش",
+  "page_shopping": "سکان بکە و پارە بدە",
   "page_start": "بازرگانییەک دەست پێ بکە",
   "page_storefront": "دوکانەکەم",
   "page_support": "داواکارییەکانی پشتگیری",
@@ -244,6 +248,7 @@
   "pc_blocked": "بلۆککراوەکان",
   "pc_blocked_note": "نامەکانی چاتی ئیتر پێت ناگەن. نامەکانی تایبەت بەو داواکارییانەی پێشتر کردووتن هەر دەگەن.",
   "pc_card_photo": "وێنە",
+  "pc_card_product": "بەرهەم",
   "pc_card_voice_note": "پەیامی دەنگی",
   "pc_card_vote_invitation": "بانگهێشت بۆ دەنگدان",
   "pc_chats": "گفتوگۆکان",
@@ -529,10 +534,6 @@
   "ws_title": "کاروبارەکانت بەڕێوەببە",
   "yes": "بەڵێ",
   "your_businesses": "بازرگانییەکانت",
-  "your_lynkid": "LynkID ـەکەت",
-  "page_cards": "کارتەکان",
-  "page_ideas": "بیرۆکە و هەڵسەنگاندن",
-  "page_names": "ناوەکانت",
-  "page_shopping": "سکان بکە و پارە بدە"
+  "your_lynkid": "LynkID ـەکەت"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "Account",
   "active": "Active",
@@ -236,6 +236,7 @@
   "it_attendance": "Attendance",
   "it_audit_export": "Audit export",
   "it_automations": "Automations",
+  "it_bookings": "Bookings",
   "it_books": "Books",
   "it_branches": "Branches",
   "it_branches_devices": "Branches and devices",
@@ -266,6 +267,7 @@
   "it_drafts": "Drafts",
   "it_driving": "Vehicles",
   "it_evidence_packs": "Evidence packs",
+  "it_exchange": "Pay abroad",
   "it_expenses": "Expenses",
   "it_export": "Export",
   "it_failed": "Failed",
@@ -340,6 +342,7 @@
   "it_running_low": "Running low",
   "it_sailing": "Voyages",
   "it_sales": "Sales",
+  "it_school": "School",
   "it_seats": "Seats",
   "it_settings": "Settings",
   "it_shipments": "Shipments",
@@ -806,9 +809,6 @@
   "write_message": "Write a message",
   "wrong_code": "Wrong code. Try again.",
   "your_data_yours": "Your data is yours. Export it at any time.",
-  "your_phone": "Your phone number",
-  "it_exchange": "Pay abroad",
-  "it_school": "School",
-  "it_bookings": "Bookings"
+  "your_phone": "Your phone number"
  }
 }

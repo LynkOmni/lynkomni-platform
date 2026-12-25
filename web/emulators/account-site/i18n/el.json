@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "Ενεργές συνεδρίες",
   "add_passkey": "Προσθήκη κλειδιού πρόσβασης",
@@ -192,13 +192,16 @@
   "page_billing": "Συνδρομές και χρεώσεις",
   "page_businesses": "Επιχειρήσεις και οργανισμοί",
   "page_buyers": "Εταιρείες που προμηθεύετε",
+  "page_cards": "Κάρτες",
   "page_checks": "Οι έλεγχοί μου",
   "page_collect": "Κωδικός παραλαβής",
+  "page_ideas": "Ιδέες και βαθμολογίες",
   "page_invoices": "Από τους προμηθευτές σας",
   "page_learning": "Η μάθησή μου",
   "page_me": "Εγώ",
   "page_memberships": "Συνδρομές μέλους",
   "page_messages": "Μηνύματα",
+  "page_names": "Τα ονόματά σας",
   "page_notifications": "Ειδοποιήσεις",
   "page_orders": "Παραγγελίες και κρατήσεις",
   "page_overview": "Ο λογαριασμός σας",
@@ -212,6 +215,7 @@
   "page_saved": "Αποθηκευμένα άρθρα",
   "page_scan": "Σάρωση",
   "page_security": "Κέντρο ασφάλειας",
+  "page_shopping": "Σάρωση και πληρωμή",
   "page_start": "Ξεκινήστε επιχείρηση",
   "page_storefront": "Η βιτρίνα μου",
   "page_support": "Υποθέσεις υποστήριξης",
@@ -244,6 +248,7 @@
   "pc_blocked": "Αποκλεισμένες",
   "pc_blocked_note": "Τα μηνύματα συνομιλίας της δεν φτάνουν πλέον σε εσάς. Τα μηνύματα για παραγγελίες που έχετε ήδη κάνει συνεχίζουν να φτάνουν.",
   "pc_card_photo": "Φωτογραφία",
+  "pc_card_product": "Προϊόν",
   "pc_card_voice_note": "Φωνητικό μήνυμα",
   "pc_card_vote_invitation": "Πρόσκληση για ψηφοφορία",
   "pc_chats": "Συνομιλίες",
@@ -529,10 +534,6 @@
   "ws_title": "Τακτοποιήστε τις υποθέσεις σας",
   "yes": "Ναι",
   "your_businesses": "Οι επιχειρήσεις σας",
-  "your_lynkid": "Το LynkID σας",
-  "page_cards": "Κάρτες",
-  "page_ideas": "Ιδέες και βαθμολογίες",
-  "page_names": "Τα ονόματά σας",
-  "page_shopping": "Σάρωση και πληρωμή"
+  "your_lynkid": "Το LynkID σας"
  }
 }

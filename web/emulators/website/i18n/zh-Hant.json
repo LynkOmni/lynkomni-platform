@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "6ef99d54f9503de83dbdd96fa4fd415c54711fb20b1af4b7efb5dc60722f7d64",
  "texts": {
   "seo_desc_www-about": "LynkOmni 幫您用一個應用管理生意、資金和生活，無論線上還是離線。由 CruxOmni Group 打造。",
   "seo_desc_www-about-facts": "本頁的每個數字都來自我們自己的記錄。您可以引用本頁。",
@@ -339,6 +339,7 @@
   "ws_ck_map_areas": "您為沒有網路時儲存的地圖區域",
   "ws_ck_map_mine": "您在地圖上的地點和清單",
   "ws_ck_menu_pins": "您在長選單中固定的專案",
+  "ws_ck_menu_recent": "選單是否顯示您最近開啟的內容",
   "ws_ck_menu_seen": "您是否已關閉選單按字母順序排列的通知及其圓點",
   "ws_ck_names_brackets": "簡明說法是否一直顯示在產品名稱旁",
   "ws_ck_names_device": "同一選擇，由擁有者為營業裝置設定",
@@ -1226,7 +1227,6 @@
   "ws_wo_title": "適用於 LynkOmni 的硬體",
   "ws_wo_used": "使用者",
   "ws_year": "每年 {price}",
-  "ws_yearly": "按年",
-  "ws_ck_menu_recent": "選單是否顯示您最近開啟的內容"
+  "ws_yearly": "按年"
  }
 }

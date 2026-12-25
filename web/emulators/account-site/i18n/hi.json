@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "सक्रिय सत्र",
   "add_passkey": "पासकी जोड़ें",
@@ -192,13 +192,16 @@
   "page_billing": "सदस्यताएँ और बिलिंग",
   "page_businesses": "व्यवसाय और संगठन",
   "page_buyers": "कंपनियाँ जिन्हें आप माल देते हैं",
+  "page_cards": "कार्ड",
   "page_checks": "मेरी जाँचें",
   "page_collect": "पिकअप कोड",
+  "page_ideas": "सुझाव और रेटिंग",
   "page_invoices": "आपके आपूर्तिकर्ताओं से",
   "page_learning": "मेरी पढ़ाई",
   "page_me": "मैं",
   "page_memberships": "सदस्यताएँ",
   "page_messages": "संदेश",
+  "page_names": "आपके नाम",
   "page_notifications": "सूचनाएँ",
   "page_orders": "ऑर्डर और बुकिंग",
   "page_overview": "आपका खाता",
@@ -212,6 +215,7 @@
   "page_saved": "सहेजे गए लेख",
   "page_scan": "स्कैन",
   "page_security": "सुरक्षा केंद्र",
+  "page_shopping": "स्कैन करें और भुगतान करें",
   "page_start": "व्यवसाय शुरू करें",
   "page_storefront": "मेरा स्टोरफ़्रंट",
   "page_support": "सहायता मामले",
@@ -244,6 +248,7 @@
   "pc_blocked": "ब्लॉक किए गए",
   "pc_blocked_note": "इसके चैट संदेश अब आप तक नहीं पहुँचेंगे। पहले से दिए गए ऑर्डर के संदेश फिर भी आते रहेंगे।",
   "pc_card_photo": "फ़ोटो",
+  "pc_card_product": "उत्पाद",
   "pc_card_voice_note": "वॉइस नोट",
   "pc_card_vote_invitation": "वोट देने का न्योता",
   "pc_chats": "चैट",
@@ -529,10 +534,6 @@
   "ws_title": "अपने काम संभालें",
   "yes": "हाँ",
   "your_businesses": "आपके व्यवसाय",
-  "your_lynkid": "आपकी LynkID",
-  "page_cards": "कार्ड",
-  "page_ideas": "सुझाव और रेटिंग",
-  "page_names": "आपके नाम",
-  "page_shopping": "स्कैन करें और भुगतान करें"
+  "your_lynkid": "आपकी LynkID"
  }
 }

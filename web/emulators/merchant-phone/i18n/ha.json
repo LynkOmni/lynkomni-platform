@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "Asusu",
   "active": "Mai aiki",
@@ -236,6 +236,7 @@
   "it_attendance": "Halartar aiki",
   "it_audit_export": "Fitarwa don bincike",
   "it_automations": "Ayyukan kai tsaye",
+  "it_bookings": "Ajiyoyi",
   "it_books": "Littattafai",
   "it_branches": "Rassa",
   "it_branches_devices": "Rassa da na'urori",
@@ -266,6 +267,7 @@
   "it_drafts": "Daftari",
   "it_driving": "Motoci",
   "it_evidence_packs": "Fakitin shaida",
+  "it_exchange": "Biya zuwa waje",
   "it_expenses": "Kashe kuɗi",
   "it_export": "Fitarwa",
   "it_failed": "Ya kasa",
@@ -340,6 +342,7 @@
   "it_running_low": "Yana ƙarewa",
   "it_sailing": "Duk tafiyar ruwa",
   "it_sales": "Tallace",
+  "it_school": "Makaranta",
   "it_seats": "Kujeru",
   "it_settings": "Saituna",
   "it_shipments": "Kayan da aka aika",
@@ -806,9 +809,6 @@
   "write_message": "Rubuta saƙo",
   "wrong_code": "Lamba ba daidai ba. Sake gwadawa.",
   "your_data_yours": "Bayananku naku ne. Fitar da su kowane lokaci.",
-  "your_phone": "Lambar wayarku",
-  "it_exchange": "Biya zuwa waje",
-  "it_school": "Makaranta",
-  "it_bookings": "Ajiyoyi"
+  "your_phone": "Lambar wayarku"
  }
 }

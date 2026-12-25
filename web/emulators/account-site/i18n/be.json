@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "Актыўныя сеансы",
   "add_passkey": "Дадаць ключ доступу",
@@ -192,13 +192,16 @@
   "page_billing": "Падпіскі і аплата",
   "page_businesses": "Бізнесы і арганізацыі",
   "page_buyers": "Кампаніі, якім вы пастаўляеце",
+  "page_cards": "Карткі",
   "page_checks": "Мае праверкі",
   "page_collect": "Код атрымання",
+  "page_ideas": "Ідэі і ацэнкі",
   "page_invoices": "Ад вашых пастаўшчыкоў",
   "page_learning": "Маё навучанне",
   "page_me": "Я",
   "page_memberships": "Членствы",
   "page_messages": "Паведамленні",
+  "page_names": "Вашы імёны",
   "page_notifications": "Апавяшчэнні",
   "page_orders": "Заказы і браніраванні",
   "page_overview": "Ваш уліковы запіс",
@@ -212,6 +215,7 @@
   "page_saved": "Захаваныя артыкулы",
   "page_scan": "Сканаваць",
   "page_security": "Цэнтр бяспекі",
+  "page_shopping": "Сканаваць і плаціць",
   "page_start": "Пачаць бізнес",
   "page_storefront": "Мая вітрына",
   "page_support": "Звароты ў падтрымку",
@@ -244,6 +248,7 @@
   "pc_blocked": "Заблакіраваныя",
   "pc_blocked_note": "Яго паведамленні ў чаце больш да вас не даходзяць. Паведамленні пра ўжо зробленыя заказы прыходзяць і надалей.",
   "pc_card_photo": "Фота",
+  "pc_card_product": "Тавар",
   "pc_card_voice_note": "Галасавое паведамленне",
   "pc_card_vote_invitation": "Запрашэнне на галасаванне",
   "pc_chats": "Чаты",
@@ -529,10 +534,6 @@
   "ws_title": "Вядзіце свае справы",
   "yes": "Так",
   "your_businesses": "Вашы бізнесы",
-  "your_lynkid": "Ваш LynkID",
-  "page_cards": "Карткі",
-  "page_ideas": "Ідэі і ацэнкі",
-  "page_names": "Вашы імёны",
-  "page_shopping": "Сканаваць і плаціць"
+  "your_lynkid": "Ваш LynkID"
  }
 }

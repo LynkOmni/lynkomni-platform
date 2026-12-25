@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "Àkọọ́lẹ̀",
   "active": "Ó ń ṣiṣẹ́",
@@ -236,6 +236,7 @@
   "it_attendance": "Wíwá síbi iṣẹ́",
   "it_audit_export": "Gbígbé jáde fún àyẹ̀wò",
   "it_automations": "Iṣẹ́ aládàáṣe",
+  "it_bookings": "Àwọn ìfipamọ́",
   "it_books": "Ìwé ìṣirò",
   "it_branches": "Àwọn ẹ̀ka",
   "it_branches_devices": "Ẹ̀ka àti ẹ̀rọ",
@@ -266,6 +267,7 @@
   "it_drafts": "Àwọn àkọsílẹ̀",
   "it_driving": "Àwọn ọkọ̀",
   "it_evidence_packs": "Àpò ẹ̀rí",
+  "it_exchange": "Sanwó sí òkè òkun",
   "it_expenses": "Ìnáwó",
   "it_export": "Gbígbé jáde",
   "it_failed": "Kò ṣeéṣe",
@@ -340,6 +342,7 @@
   "it_running_low": "Ó ń tán",
   "it_sailing": "Àwọn ìrìnàjò",
   "it_sales": "Títà",
+  "it_school": "Ilé ìwé",
   "it_seats": "Ààyè òṣìṣẹ́",
   "it_settings": "Ètò",
   "it_shipments": "Àwọn ẹrù tí a fi ránṣẹ́",
@@ -806,9 +809,6 @@
   "write_message": "Kọ ọ̀rọ̀",
   "wrong_code": "Kóòdù kò tọ̀nà. Ẹ gbìyànjú lẹ́ẹ̀kan sí i.",
   "your_data_yours": "Dátà yín jẹ́ tiyín. Ẹ gbé e jáde nígbàkigbà.",
-  "your_phone": "Nọ́mbà fóònù yín",
-  "it_exchange": "Sanwó sí òkè òkun",
-  "it_school": "Ilé ìwé",
-  "it_bookings": "Àwọn ìfipamọ́"
+  "your_phone": "Nọ́mbà fóònù yín"
  }
 }

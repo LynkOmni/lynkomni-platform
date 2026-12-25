@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -236,6 +236,7 @@
   "it_attendance": "Oppmøte",
   "it_audit_export": "Revisjonseksport",
   "it_automations": "Automatiseringer",
+  "it_bookings": "Bestillinger",
   "it_books": "Regnskap",
   "it_branches": "Filialer",
   "it_branches_devices": "Avdelinger og enheter",
@@ -266,6 +267,7 @@
   "it_drafts": "Utkast",
   "it_driving": "Kjøretøy",
   "it_evidence_packs": "Bevispakker",
+  "it_exchange": "Betal til utlandet",
   "it_expenses": "Utgifter",
   "it_export": "Eksportere",
   "it_failed": "Mislyktes",
@@ -340,6 +342,7 @@
   "it_running_low": "Holder på å gå tom",
   "it_sailing": "Turer",
   "it_sales": "Salg",
+  "it_school": "Skole",
   "it_seats": "Plasser",
   "it_settings": "Innstillinger",
   "it_shipments": "Forsendelser",
@@ -806,9 +809,6 @@
   "write_message": "Skriv en melding",
   "wrong_code": "Feil kode. Prøv igjen.",
   "your_data_yours": "Dataene dine er dine. Eksporter dem når som helst.",
-  "your_phone": "Telefonnummeret ditt",
-  "it_exchange": "Betal til utlandet",
-  "it_school": "Skole",
-  "it_bookings": "Bestillinger"
+  "your_phone": "Telefonnummeret ditt"
  }
 }

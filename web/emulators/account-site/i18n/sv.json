@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "727c033dbad4445c338bc1f91e13594f1a9f2a4bdfa1cb731431f6189ca82faa",
+ "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
  "texts": {
   "active_sessions": "Aktiva sessioner",
   "add_passkey": "Lägg till en passnyckel",
@@ -192,13 +192,16 @@
   "page_billing": "Abonnemang och fakturering",
   "page_businesses": "Företag och organisationer",
   "page_buyers": "Företag du levererar till",
+  "page_cards": "Kort",
   "page_checks": "Mina kontroller",
   "page_collect": "Upphämtningskod",
+  "page_ideas": "Idéer och betyg",
   "page_invoices": "Från dina leverantörer",
   "page_learning": "Mitt lärande",
   "page_me": "Jag",
   "page_memberships": "Medlemskap",
   "page_messages": "Meddelanden",
+  "page_names": "Dina namn",
   "page_notifications": "Aviseringar",
   "page_orders": "Beställningar och bokningar",
   "page_overview": "Ditt konto",
@@ -212,6 +215,7 @@
   "page_saved": "Sparade inlägg",
   "page_scan": "Skanna",
   "page_security": "Säkerhetscenter",
+  "page_shopping": "Skanna och betala",
   "page_start": "Starta ett företag",
   "page_storefront": "Mitt skyltfönster",
   "page_support": "Supportärenden",
@@ -244,6 +248,7 @@
   "pc_blocked": "Blockerade",
   "pc_blocked_note": "Dess chattmeddelanden når dig inte längre. Meddelanden om beställningar du redan har gjort kommer fortfarande fram.",
   "pc_card_photo": "Foto",
+  "pc_card_product": "Produkt",
   "pc_card_voice_note": "Röstmeddelande",
   "pc_card_vote_invitation": "Inbjudan att rösta",
   "pc_chats": "Chattar",
@@ -529,10 +534,6 @@
   "ws_title": "Sköt dina affärer",
   "yes": "Ja",
   "your_businesses": "Dina företag",
-  "your_lynkid": "Ditt LynkID",
-  "page_cards": "Kort",
-  "page_ideas": "Idéer och betyg",
-  "page_names": "Dina namn",
-  "page_shopping": "Skanna och betala"
+  "your_lynkid": "Ditt LynkID"
  }
 }
