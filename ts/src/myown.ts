@@ -8,6 +8,7 @@ import { ideasSheetHtml, type IdeasHost } from "./ideasview.js";
 import { menuRecentOn, setMenuRecentOn } from "./menuorder.js";
 import { rwDay, rwEsc } from "./myrewards.js";
 import { pfCrop, pfFix, pfPreview, pfRead, type PfRead } from "./picturefile.js";
+import { uploadHtml } from "./placeholder.js";
 import type { UserState } from "./pos.js";
 
 export type OwnLook = { t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; lang: () => string; online: () => boolean; chip: (s: UserState) => string; later: (fn: () => void) => void; draw: () => void };
@@ -29,7 +30,7 @@ export class MyPicture {
     const moves = picking ? OWN_MOVES.map(([k, w, lo, hi]) => `<label class="bd-range"><span>${rwEsc(t(w))}</span><input type="range" min="${lo}" max="${hi}" step="1" value="${this.at[k]}" data-in="op:${k}" aria-valuetext="${this.at[k]}%"></label>`).join("") : "";
     const why = this.bad ? (this.asked ? `<p class="note" role="status">${rwEsc(t("bd_asked"))}</p>` : (this.bad.src ? markedPictureHtml(t, this.bad.src, this.bad.problems) : "") + pictureProblemsHtml(t, this.bad.problems, "op:file", "opFile")) : "";
     const file = `<label class="secondary bd-upload" for="opFile">${this.c.icon("ui-plus")}<span>${rwEsc(t(this.src ? "bd_change" : "bd_add"))}</span></label><input class="bd-file" id="opFile" type="file" accept="image/png,image/jpeg,image/webp" data-file="op:pic" aria-describedby="opFile-msg">`;
-    const state = this.state && !picking ? `<p class="rw-line">${this.sample ? `<span>${rwEsc(t("bd_sample"))}</span>` : ""}${this.c.chip(this.state)}</p>${this.state === "confirmed" ? "" : `<p class="note">${rwEsc(t("bd_me_wait"))}</p>`}` : "";
+    const state = this.state && !picking ? `${uploadHtml(this.sample ? t("bd_sample") : t("bd_me"), this.state === "queued" ? 0 : 100, this.state, t)}${this.state === "confirmed" ? "" : `<p class="note">${rwEsc(t("bd_me_wait"))}</p>`}` : "";
     const see = `<fieldset class="ow-see"><legend>${rwEsc(t("bd_me_see"))}</legend>${OWN_SEE.map(([k, w]) => `<label class="kd-switch"><input type="radio" name="opSee" value="${k}" data-act="op:see:${k}"${this.see === k ? " checked" : ""}><span>${rwEsc(t(w))}</span></label>`).join("")}</fieldset><p class="note">${rwEsc(t("bd_me_note"))}</p>`;
     return `<section class="card ow-pic" data-item="picture"><h2>${rwEsc(t("bd_me"))}</h2><div class="ow-row"><div class="ow-now" id="opNow">${avatarHtml({ name: this.name(), src: src || null, size: "l", kind: "person", label: t("bd_me") })}</div><div class="ow-side">${picking ? moves : pictureRulesHtml(t, "avatar")}</div></div>${state}${why}
       <div class="actions">${picking ? `${this.btn("save", "bd_save", "primary")}${this.btn("drop", "cancel")}` : `${file}${this.btn("sample", "bd_use_sample")}${this.src ? this.btn("remove", "bd_remove") : ""}`}</div>${see}</section>`;

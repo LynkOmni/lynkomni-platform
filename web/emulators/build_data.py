@@ -210,6 +210,14 @@ def item_slugs():
     return out
 
 
+def account_leaves(word):
+    """The words of the business's Brand look page and of the public ideas board: the account site shares those parts' code for a
+    person's own picture and ideas, but never draws these pages (size budget; tests/test_words_guard.py reads the same rule)."""
+    mine = ("bd_me", "bd_rule", "bd_why_", "bd_fix_", "bd_ask", "bd_how_ask", "bd_marked", "bd_add", "bd_change", "bd_remove", "bd_sample", "bd_use_sample", "bd_zoom", "bd_save")
+    board = ("fk_board", "fk_lead", "fk_search", "fk_search_hint", "fk_status", "fk_sort", "fk_filter_all", "fk_coming", "fk_none", "fk_sort_most_voted", "fk_sort_newest", "fk_sort_recently_done")
+    return (word.startswith("bd_") and not word.startswith(mine)) or word in board
+
+
 def language_packs(emulator):
     """The emulator's own words, plus the shared shell's or POS devices' words when it uses them (one translation, used everywhere)."""
     own = _packs(os.path.join(ROOT, "web", "emulators", emulator))
@@ -257,9 +265,7 @@ def language_packs(emulator):
         if emulator != "account-site" and folder.endswith("ideas"):   # a person's own Ideas and ratings page (ts/src/myown.ts) is on the account site alone (size budget)
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if not k.startswith(("fk_my_", "fk_early", "fk_menus", "fk_leave"))}} for lang, v in shared.items()}
         if emulator == "account-site" and folder.endswith(("shell", "ideas")):   # a person's own picture and ideas: not the business's Brand look words, nor the public ideas board's (size budget)
-            mine = ("bd_me", "bd_rule", "bd_why_", "bd_fix_", "bd_ask", "bd_how_ask", "bd_marked", "bd_add", "bd_change", "bd_remove", "bd_sample", "bd_use_sample", "bd_zoom", "bd_save")
-            board = {"fk_board", "fk_lead", "fk_search", "fk_search_hint", "fk_status", "fk_sort", "fk_filter_all", "fk_coming", "fk_none", "fk_sort_most_voted", "fk_sort_newest", "fk_sort_recently_done"}
-            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if (not k.startswith("bd_") or k.startswith(mine)) and k not in board}} for lang, v in shared.items()}
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if not account_leaves(k)}} for lang, v in shared.items()}
         if folder.endswith("vote") and "voteview" not in imported_modules(emulator):   # My votes carries only its own words (size budget)
             import re
             named = set()
