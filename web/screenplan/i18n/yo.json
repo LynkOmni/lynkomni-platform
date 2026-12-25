@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Fi kún un",
+  "sp_always": "Nígbà gbogbo",
+  "sp_board": "Pátákó ìkéde",
+  "sp_direction": "Ìdojúkọ",
+  "sp_end": "Òpin gbọ́dọ̀ wà lẹ́yìn ìbẹ̀rẹ̀.",
+  "sp_ends": "Òpin",
+  "sp_free": "Ó ń yí pẹ̀lú ẹ̀rọ",
+  "sp_in": "Àwọn tó ń dé",
+  "sp_locked": "Ilé iṣẹ́ náà ló yan ìdojúkọ yìí",
+  "sp_other": "Ohun mìíràn ní àkókò kan",
+  "sp_out": "Àwọn tó ń lọ",
+  "sp_remove": "Yọ ọ́ kúrò",
+  "sp_rest": "Ó ń sinmi lóru",
+  "sp_rest_help": "Ojú ẹ̀rọ yóò ṣú díẹ̀, àkókò nìkan ni yóò fi hàn.",
+  "sp_sideways": "Ní ìbú nígbà gbogbo",
+  "sp_starts": "Ìbẹ̀rẹ̀",
+  "sp_title": "Ohun tí ojú ẹ̀rọ yìí ń fi hàn",
+  "sp_upright": "Ní òró nígbà gbogbo",
+  "sp_v_calls": "Ìpè tíkẹ́ẹ̀tì",
+  "sp_when": "Láti {from} sí {until}"
+ }
+}

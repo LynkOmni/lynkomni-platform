@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Tambah",
+  "sp_always": "Sentiasa",
+  "sp_board": "Papan kenyataan",
+  "sp_direction": "Arah",
+  "sp_end": "Tamat mesti selepas mula.",
+  "sp_ends": "Tamat",
+  "sp_free": "Berpusing bersama peranti",
+  "sp_in": "Ketibaan",
+  "sp_locked": "Perniagaan mengunci arah ini",
+  "sp_other": "Kandungan lain pada masa tertentu",
+  "sp_out": "Perlepasan",
+  "sp_remove": "Buang",
+  "sp_rest": "Berehat pada waktu malam",
+  "sp_rest_help": "Skrin menjadi malap dan menunjukkan masa sahaja.",
+  "sp_sideways": "Sentiasa melintang",
+  "sp_starts": "Mula",
+  "sp_title": "Apa yang ditunjukkan skrin ini",
+  "sp_upright": "Sentiasa menegak",
+  "sp_v_calls": "Panggilan tiket",
+  "sp_when": "Dari {from} hingga {until}"
+ }
+}

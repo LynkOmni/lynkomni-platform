@@ -1,0 +1,30 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ar",
+ "native": "العربية",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "إضافة",
+  "sp_always": "دائمًا",
+  "sp_board": "لوحة الإعلانات",
+  "sp_direction": "الاتجاه",
+  "sp_end": "يجب أن تكون النهاية بعد البداية.",
+  "sp_ends": "النهاية",
+  "sp_free": "تدور مع الجهاز",
+  "sp_in": "الوصول",
+  "sp_locked": "ثبّت النشاط التجاري هذا الاتجاه",
+  "sp_other": "محتوى آخر في وقت محدد",
+  "sp_out": "المغادرة",
+  "sp_remove": "إزالة",
+  "sp_rest": "ترتاح ليلًا",
+  "sp_rest_help": "تخفت الشاشة وتعرض الوقت فقط.",
+  "sp_sideways": "أفقية دائمًا",
+  "sp_starts": "البداية",
+  "sp_title": "ما تعرضه هذه الشاشة",
+  "sp_upright": "عمودية دائمًا",
+  "sp_v_calls": "نداءات التذاكر",
+  "sp_when": "من {from} إلى {until}"
+ }
+}

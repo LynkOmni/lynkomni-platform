@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Add",
+  "sp_always": "Always",
+  "sp_board": "Notice board",
+  "sp_direction": "Direction",
+  "sp_end": "The end must be after the start.",
+  "sp_ends": "Ends",
+  "sp_free": "Turns with the device",
+  "sp_in": "Arrivals",
+  "sp_locked": "The business locked this direction",
+  "sp_other": "Something else at a time",
+  "sp_out": "Departures",
+  "sp_remove": "Remove",
+  "sp_rest": "Rests at night",
+  "sp_rest_help": "The screen dims and shows only the time.",
+  "sp_sideways": "Always sideways",
+  "sp_starts": "Starts",
+  "sp_title": "What this screen shows",
+  "sp_upright": "Always upright",
+  "sp_v_calls": "Ticket calls",
+  "sp_when": "From {from} to {until}"
+ }
+}

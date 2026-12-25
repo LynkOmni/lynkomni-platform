@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ko",
+ "native": "한국어",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "추가",
+  "sp_always": "항상",
+  "sp_board": "게시판",
+  "sp_direction": "방향",
+  "sp_end": "끝은 시작보다 뒤여야 합니다.",
+  "sp_ends": "종료",
+  "sp_free": "기기와 함께 회전",
+  "sp_in": "도착",
+  "sp_locked": "매장이 이 방향으로 고정했습니다",
+  "sp_other": "정한 시간에 다른 내용",
+  "sp_out": "출발",
+  "sp_remove": "삭제",
+  "sp_rest": "밤에는 쉼",
+  "sp_rest_help": "화면이 어두워지고 시간만 보입니다.",
+  "sp_sideways": "항상 가로",
+  "sp_starts": "시작",
+  "sp_title": "이 화면에 보이는 것",
+  "sp_upright": "항상 세로",
+  "sp_v_calls": "번호표 호출",
+  "sp_when": "{from}부터 {until}까지"
+ }
+}

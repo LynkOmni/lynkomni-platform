@@ -14,7 +14,7 @@ States shown to people are only queued, sent, accepted, confirmed and failed."""
 import hashlib, json, secrets, time
 
 from contract.tools.validate_contract import uuid4
-from core import emulators as R
+from core import emulators as R, shared_screens as SCREENS
 from services import billing
 
 DAY = 86400
@@ -344,6 +344,19 @@ class EmulatorPanel:
         s._save_settings(device, {"tones": tones, "vibration": vibration, "volume": volume, "pin_same_tone": pin_same_tone}, user_may_change)
         s.cloud.event(merchant, "EmulatorSettingsChanged", {"device_id": device, "tones": tones, "vibration": vibration, "volume": volume,
                                                             "pin_same_tone": pin_same_tone, "by": "manager"}, now=now); s.db.commit()
+    def set_plan(s, merchant, device, by, plan, now=None):
+        """What a fixed screen shows, which way and when it rests (core/shared_screens.py; blueprint 73.9 and 76.8). Never on a person's own device."""
+        d = s._dev(device); s._need(merchant, by, d["branch"])
+        if d["merchant"] != merchant: raise PermissionError("other_business")
+        if d["staff_own"]: raise ValueError("a person's own device is never held to one direction")
+        bad = SCREENS.plan_problems(plan)
+        if bad: raise ValueError("plan: " + ", ".join(bad))
+        keep = {k: plan.get(k) for k in ("direction", "view", "slots", "rest")}
+        s._log(merchant, by, "screen_plan", device=device, now=now); s.db.commit(); return s.cloud.signal(merchant, "ScreenPlanSet", {"device_id": device, "plan": keep, "by": by}, now=now)
+    def plan_of(s, merchant, device):
+        """The plan the device follows; without one it turns with its device and shows its own calls."""
+        l = [e["payload"]["plan"] for e in s.p.c.store.of(merchant, "ScreenPlanSet") if e["payload"]["device_id"] == device]
+        return l[-1] if l else {"direction": "free", "view": "calls", "slots": [], "rest": None}
     def _save_settings(s, device, p, user_may_change=None):
         old = s.db.execute("select user_may_change from em_settings where device_id=?", (device,)).fetchone()
         may = int(user_may_change if user_may_change is not None else (old[0] if old else 1))

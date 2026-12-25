@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Engeza",
+  "sp_always": "Njalo",
+  "sp_board": "Ibhodi yezaziso",
+  "sp_direction": "Indlela esibheke ngayo",
+  "sp_end": "Isiphetho kufanele sibe ngemva kwesiqalo.",
+  "sp_ends": "Isiphetho",
+  "sp_free": "Siphenduka nedivayisi",
+  "sp_in": "Okufikayo",
+  "sp_locked": "Ibhizinisi likhiye le ndlela",
+  "sp_other": "Okunye ngesikhathi esithile",
+  "sp_out": "Okuhambayo",
+  "sp_remove": "Susa",
+  "sp_rest": "Siyaphumula ebusuku",
+  "sp_rest_help": "Isikrini siyafiphala sibonise isikhathi kuphela.",
+  "sp_sideways": "Sihlala silele",
+  "sp_starts": "Isiqalo",
+  "sp_title": "Okuboniswa yilesi sikrini",
+  "sp_upright": "Sihlala simile",
+  "sp_v_calls": "Ukubizwa kwamathikithi",
+  "sp_when": "Kusuka ku-{from} kuya ku-{until}"
+ }
+}

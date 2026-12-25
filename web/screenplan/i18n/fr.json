@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fr",
+ "native": "Français",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Ajouter",
+  "sp_always": "Toujours",
+  "sp_board": "Tableau d'affichage",
+  "sp_direction": "Direction",
+  "sp_end": "Fin après le début, s'il vous plaît.",
+  "sp_ends": "Fin",
+  "sp_free": "Tourne avec l'appareil",
+  "sp_in": "Arrivées",
+  "sp_locked": "Écran bloqué dans ce sens par l'établissement",
+  "sp_other": "Autre contenu à une heure",
+  "sp_out": "Départs",
+  "sp_remove": "Retirer",
+  "sp_rest": "Se repose la nuit",
+  "sp_rest_help": "L'écran s'assombrit et montre seulement l'heure.",
+  "sp_sideways": "Toujours couché",
+  "sp_starts": "Début",
+  "sp_title": "Ce que montre cet écran",
+  "sp_upright": "Toujours debout",
+  "sp_v_calls": "Appels de tickets",
+  "sp_when": "De {from} à {until}"
+ }
+}

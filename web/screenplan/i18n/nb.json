@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Legg til",
+  "sp_always": "Alltid",
+  "sp_board": "Oppslagstavle",
+  "sp_direction": "Retning",
+  "sp_end": "Slutten må være etter starten.",
+  "sp_ends": "Slutter",
+  "sp_free": "Dreier med enheten",
+  "sp_in": "Ankomster",
+  "sp_locked": "Bedriften har låst denne retningen",
+  "sp_other": "Annet innhold på et tidspunkt",
+  "sp_out": "Avganger",
+  "sp_remove": "Fjern",
+  "sp_rest": "Hviler om natten",
+  "sp_rest_help": "Skjermen dempes og viser bare klokken.",
+  "sp_sideways": "Alltid liggende",
+  "sp_starts": "Starter",
+  "sp_title": "Hva denne skjermen viser",
+  "sp_upright": "Alltid stående",
+  "sp_v_calls": "Billettopprop",
+  "sp_when": "Fra {from} til {until}"
+ }
+}

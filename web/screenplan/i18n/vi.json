@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Thêm",
+  "sp_always": "Mọi lúc",
+  "sp_board": "Bảng thông báo",
+  "sp_direction": "Hướng",
+  "sp_end": "Giờ kết thúc phải sau giờ bắt đầu.",
+  "sp_ends": "Kết thúc",
+  "sp_free": "Xoay theo thiết bị",
+  "sp_in": "Giờ đến",
+  "sp_locked": "Doanh nghiệp đã khóa hướng này",
+  "sp_other": "Nội dung khác vào một giờ",
+  "sp_out": "Giờ đi",
+  "sp_remove": "Gỡ bỏ",
+  "sp_rest": "Nghỉ vào ban đêm",
+  "sp_rest_help": "Màn hình tối đi và chỉ hiện giờ.",
+  "sp_sideways": "Luôn ngang",
+  "sp_starts": "Bắt đầu",
+  "sp_title": "Màn hình này hiện gì",
+  "sp_upright": "Luôn dọc",
+  "sp_v_calls": "Gọi số",
+  "sp_when": "Từ {from} đến {until}"
+ }
+}

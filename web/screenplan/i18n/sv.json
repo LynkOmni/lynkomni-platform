@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Lägg till",
+  "sp_always": "Alltid",
+  "sp_board": "Anslagstavla",
+  "sp_direction": "Riktning",
+  "sp_end": "Slutet måste vara efter starten.",
+  "sp_ends": "Slutar",
+  "sp_free": "Vrids med enheten",
+  "sp_in": "Ankomster",
+  "sp_locked": "Företaget har låst den här riktningen",
+  "sp_other": "Annat innehåll vid en tid",
+  "sp_out": "Avgångar",
+  "sp_remove": "Ta bort",
+  "sp_rest": "Vilar på natten",
+  "sp_rest_help": "Skärmen tonas ned och visar bara tiden.",
+  "sp_sideways": "Alltid liggande",
+  "sp_starts": "Börjar",
+  "sp_title": "Vad den här skärmen visar",
+  "sp_upright": "Alltid stående",
+  "sp_v_calls": "Biljettupprop",
+  "sp_when": "Från {from} till {until}"
+ }
+}

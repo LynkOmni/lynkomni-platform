@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Ƙara",
+  "sp_always": "Koyaushe",
+  "sp_board": "Allon sanarwa",
+  "sp_direction": "Alkibla",
+  "sp_end": "Ƙarshe ya kasance bayan farko.",
+  "sp_ends": "Ƙarshe",
+  "sp_free": "Yana juyawa tare da na'ura",
+  "sp_in": "Masu isowa",
+  "sp_locked": "Kasuwancin ya kulle wannan alkibla",
+  "sp_other": "Wani abu a wani lokaci",
+  "sp_out": "Masu tashi",
+  "sp_remove": "Cire",
+  "sp_rest": "Yana hutawa da dare",
+  "sp_rest_help": "Allon yana dusashewa ya nuna lokaci kawai.",
+  "sp_sideways": "A kwance koyaushe",
+  "sp_starts": "Farko",
+  "sp_title": "Abin da wannan allon ke nunawa",
+  "sp_upright": "A tsaye koyaushe",
+  "sp_v_calls": "Kiran tikiti",
+  "sp_when": "Daga {from} zuwa {until}"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Ekle",
+  "sp_always": "Her zaman",
+  "sp_board": "İlan panosu",
+  "sp_direction": "Yön",
+  "sp_end": "Bitiş başlangıçtan sonra olmalı.",
+  "sp_ends": "Bitiş",
+  "sp_free": "Cihazla döner",
+  "sp_in": "Gelenler",
+  "sp_locked": "İşletme bu yönü kilitledi",
+  "sp_other": "Belirli saatte başka içerik",
+  "sp_out": "Gidenler",
+  "sp_remove": "Kaldır",
+  "sp_rest": "Gece dinlenir",
+  "sp_rest_help": "Ekran kararır ve yalnızca saati gösterir.",
+  "sp_sideways": "Her zaman yatay",
+  "sp_starts": "Başlangıç",
+  "sp_title": "Bu ekran ne gösterir",
+  "sp_upright": "Her zaman dikey",
+  "sp_v_calls": "Bilet çağrıları",
+  "sp_when": "{from} ile {until} arası"
+ }
+}

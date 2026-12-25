@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "it",
+ "native": "Italiano",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Aggiungi",
+  "sp_always": "Sempre",
+  "sp_board": "Bacheca",
+  "sp_direction": "Orientamento",
+  "sp_end": "La fine deve venire dopo l'inizio.",
+  "sp_ends": "Fine",
+  "sp_free": "Ruota con il dispositivo",
+  "sp_in": "Arrivi",
+  "sp_locked": "L'attività ha bloccato questo orientamento",
+  "sp_other": "Altro contenuto a un'ora",
+  "sp_out": "Partenze",
+  "sp_remove": "Rimuovi",
+  "sp_rest": "Riposa di notte",
+  "sp_rest_help": "Lo schermo si scurisce e mostra solo l'ora.",
+  "sp_sideways": "Sempre in orizzontale",
+  "sp_starts": "Inizio",
+  "sp_title": "Che cosa mostra questo schermo",
+  "sp_upright": "Sempre in verticale",
+  "sp_v_calls": "Chiamate dei biglietti",
+  "sp_when": "Dalle {from} alle {until}"
+ }
+}

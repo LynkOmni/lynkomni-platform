@@ -1,0 +1,30 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ur",
+ "native": "اردو",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "شامل کریں",
+  "sp_always": "ہمیشہ",
+  "sp_board": "نوٹس بورڈ",
+  "sp_direction": "سمت",
+  "sp_end": "اختتام آغاز کے بعد ہونا چاہیے۔",
+  "sp_ends": "اختتام",
+  "sp_free": "ڈیوائس کے ساتھ گھومتی ہے",
+  "sp_in": "آمد",
+  "sp_locked": "کاروبار نے یہ سمت مقفل کر دی ہے",
+  "sp_other": "کسی وقت دوسرا مواد",
+  "sp_out": "روانگی",
+  "sp_remove": "ہٹائیں",
+  "sp_rest": "رات کو آرام کرتی ہے",
+  "sp_rest_help": "اسکرین مدھم ہو کر صرف وقت دکھاتی ہے۔",
+  "sp_sideways": "ہمیشہ لیٹی",
+  "sp_starts": "آغاز",
+  "sp_title": "یہ اسکرین کیا دکھاتی ہے",
+  "sp_upright": "ہمیشہ کھڑی",
+  "sp_v_calls": "ٹکٹ کی پکار",
+  "sp_when": "{from} سے {until} تک"
+ }
+}

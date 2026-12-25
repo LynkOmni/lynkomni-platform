@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Toevoegen",
+  "sp_always": "Altijd",
+  "sp_board": "Prikbord",
+  "sp_direction": "Stand",
+  "sp_end": "Het einde moet na het begin liggen.",
+  "sp_ends": "Eindigt",
+  "sp_free": "Draait mee met het apparaat",
+  "sp_in": "Aankomst",
+  "sp_locked": "Het bedrijf heeft deze stand vergrendeld",
+  "sp_other": "Andere inhoud op een tijd",
+  "sp_out": "Vertrek",
+  "sp_remove": "Verwijderen",
+  "sp_rest": "Rust 's nachts",
+  "sp_rest_help": "Het scherm dimt en toont alleen de tijd.",
+  "sp_sideways": "Altijd liggend",
+  "sp_starts": "Begint",
+  "sp_title": "Wat dit scherm toont",
+  "sp_upright": "Altijd staand",
+  "sp_v_calls": "Ticketoproepen",
+  "sp_when": "Van {from} tot {until}"
+ }
+}

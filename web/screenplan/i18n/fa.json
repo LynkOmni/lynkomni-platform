@@ -1,0 +1,30 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fa",
+ "native": "فارسی",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "افزودن",
+  "sp_always": "همیشه",
+  "sp_board": "تابلوی اعلانات",
+  "sp_direction": "جهت",
+  "sp_end": "پایان باید بعد از شروع باشد.",
+  "sp_ends": "پایان",
+  "sp_free": "با دستگاه می‌چرخد",
+  "sp_in": "ورودها",
+  "sp_locked": "کسب‌وکار این جهت را قفل کرده است",
+  "sp_other": "محتوای دیگر در ساعتی معین",
+  "sp_out": "خروج‌ها",
+  "sp_remove": "حذف",
+  "sp_rest": "شب استراحت می‌کند",
+  "sp_rest_help": "صفحه کم‌نور می‌شود و فقط ساعت را نشان می‌دهد.",
+  "sp_sideways": "همیشه خوابیده",
+  "sp_starts": "شروع",
+  "sp_title": "این صفحه چه نشان می‌دهد",
+  "sp_upright": "همیشه ایستاده",
+  "sp_v_calls": "فراخوان نوبت‌ها",
+  "sp_when": "از {from} تا {until}"
+ }
+}

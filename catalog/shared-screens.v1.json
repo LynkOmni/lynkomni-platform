@@ -17,6 +17,13 @@
   "lynk-cdisplay": { "visit": false, "why": "It shows the ticket being served and a code to scan; nobody types on it." },
   "lynk-dscreen": { "visit": false, "why": "It shows calls, arrivals and results to everybody; nobody types on it." }
  },
+ "plan": {
+  "rule": "The owner or a manager decides for each fixed screen which way it is held, what it shows and when. Without a plan a screen turns with its device and shows its own calls. Another view may take a time of the day; the first one that fits is shown. At night the screen may rest: it dims and shows only the time, and it never rests while a ticket is being called or something is due within the hour. A direction is locked only on the fixed devices of catalog/devices.v1.json shapes.lockable, never on a person's own device. The plan stays on the device, so it works without internet.",
+  "direction": ["free", "upright", "sideways"],
+  "views": ["calls", "in", "out", "board"],
+  "most": 6,
+  "by": ["owner", "manager"]
+ },
  "names": {
   "rule": "A screen that many people see shows a person only by the display name they chose; without one, only by the first word of the business's own record, or by initials when an owner or manager chooses that. A whole name from a record, a legal name, an email address or a phone number never shows. Two people who would read the same get one more letter, then a number.",
   "how": ["display", "initials"],

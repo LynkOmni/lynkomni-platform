@@ -19,6 +19,14 @@ class SharedScreens(unittest.TestCase):
         self.assertTrue({"draft", "recent_searches", "names_first", "easy_reading", "map_mine", "saved_posts"} <= set(S.forgotten())); self.assertTrue({"signin", "queue", "app_files", "sounds"}.isdisjoint(S.forgotten()))
 
 
+class Plan(unittest.TestCase):
+    def test_by_hand(self):
+        p = {"direction": "free", "view": "calls", "slots": [{"view": "board", "from": 480, "until": 720}], "rest": [1320, 360]}
+        self.assertEqual([S.plan_now(p, m) for m in (359, 360, 480, 719, 720, 1319, 1320, 0)], ["rest", "calls", "board", "board", "calls", "calls", "rest", "rest"])
+        self.assertEqual(S.plan_now(p, 0, busy=True), "calls", "a called ticket wakes the screen")
+        self.assertEqual(S.plan_problems({**p, "slots": [{"view": "in", "from": 720, "until": 480}]}), ["end"])
+
+
 class EveryScreen(unittest.TestCase):
     def test_every_customer_screen_ends_its_visit_or_says_why_not(self):
         reg = json.loads(read("catalog/emulators.v1.json"))["emulators"]

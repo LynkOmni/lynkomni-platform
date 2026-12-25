@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "追加",
+  "sp_always": "常時",
+  "sp_board": "掲示板",
+  "sp_direction": "向き",
+  "sp_end": "終わりは始まりより後にしてください。",
+  "sp_ends": "終了",
+  "sp_free": "端末に合わせて回転",
+  "sp_in": "到着",
+  "sp_locked": "店舗がこの向きに固定しています",
+  "sp_other": "決まった時刻に別の内容",
+  "sp_out": "出発",
+  "sp_remove": "削除",
+  "sp_rest": "夜は休止",
+  "sp_rest_help": "画面が暗くなり、時刻だけを表示します。",
+  "sp_sideways": "常に横向き",
+  "sp_starts": "開始",
+  "sp_title": "この画面に表示するもの",
+  "sp_upright": "常に縦向き",
+  "sp_v_calls": "番号の呼び出し",
+  "sp_when": "{from}から{until}まで"
+ }
+}

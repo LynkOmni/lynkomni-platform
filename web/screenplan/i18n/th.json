@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "th",
+ "native": "ไทย",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "เพิ่ม",
+  "sp_always": "ตลอดเวลา",
+  "sp_board": "กระดานประกาศ",
+  "sp_direction": "ทิศทาง",
+  "sp_end": "เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่ม",
+  "sp_ends": "สิ้นสุด",
+  "sp_free": "หมุนตามอุปกรณ์",
+  "sp_in": "ขาเข้า",
+  "sp_locked": "ธุรกิจล็อกทิศทางนี้ไว้",
+  "sp_other": "เนื้อหาอื่นตามเวลา",
+  "sp_out": "ขาออก",
+  "sp_remove": "นำออก",
+  "sp_rest": "พักตอนกลางคืน",
+  "sp_rest_help": "หน้าจอหรี่ลงและแสดงเฉพาะเวลา",
+  "sp_sideways": "แนวนอนเสมอ",
+  "sp_starts": "เริ่ม",
+  "sp_title": "หน้าจอนี้แสดงอะไร",
+  "sp_upright": "แนวตั้งเสมอ",
+  "sp_v_calls": "เรียกบัตรคิว",
+  "sp_when": "ตั้งแต่ {from} ถึง {until}"
+ }
+}

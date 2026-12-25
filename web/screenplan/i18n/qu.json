@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Yapay",
+  "sp_always": "Sapa kuti",
+  "sp_board": "Willakuy pirqa",
+  "sp_direction": "Maymanmi qawan",
+  "sp_end": "Tukukuyninqa qallariymanta qipapi kanan.",
+  "sp_ends": "Tukukun",
+  "sp_free": "Aparatowan kuska muyun",
+  "sp_in": "Chayamuqkuna",
+  "sp_locked": "Qhatuqa kay ladota wichqarqun",
+  "sp_other": "Huk pachapi huk ima",
+  "sp_out": "Lluqsiqkuna",
+  "sp_remove": "Hurquy",
+  "sp_rest": "Tuta samaykun",
+  "sp_rest_help": "Pantallaqa tutayan, pachallata qawachin.",
+  "sp_sideways": "Sapa kuti wiksu",
+  "sp_starts": "Qallarin",
+  "sp_title": "Kay pantalla ima qawachisqan",
+  "sp_upright": "Sapa kuti sayaq",
+  "sp_v_calls": "Ticket waqyaykuna",
+  "sp_when": "{from} manta {until} kama"
+ }
+}

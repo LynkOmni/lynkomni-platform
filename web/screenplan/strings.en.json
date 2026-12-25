@@ -1,0 +1,22 @@
+{
+ "sp_title": "What this screen shows",
+ "sp_direction": "Direction",
+ "sp_free": "Turns with the device",
+ "sp_upright": "Always upright",
+ "sp_sideways": "Always sideways",
+ "sp_rest": "Rests at night",
+ "sp_rest_help": "The screen dims and shows only the time.",
+ "sp_v_calls": "Ticket calls",
+ "sp_other": "Something else at a time",
+ "sp_always": "Always",
+ "sp_when": "From {from} to {until}",
+ "sp_locked": "The business locked this direction",
+ "sp_end": "The end must be after the start.",
+ "sp_add": "Add",
+ "sp_in": "Arrivals",
+ "sp_out": "Departures",
+ "sp_board": "Notice board",
+ "sp_remove": "Remove",
+ "sp_starts": "Starts",
+ "sp_ends": "Ends"
+}

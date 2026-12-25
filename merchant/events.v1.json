@@ -1133,6 +1133,15 @@
    ],
    "note": "Somebody asked the helper on a shared screen: answered, asked which, or sent to the staff, and why. Never what was asked."
   },
+  "ScreenPlanSet": {
+   "written_by": "cloud",
+   "payload": [
+    "device_id",
+    "plan",
+    "by"
+   ],
+   "note": "The owner or a manager decided what a fixed screen shows, which way it is held and when it rests (catalog/shared-screens.v1.json plan). The device keeps it."
+  },
   "PlaceTrackerLooked": {
    "written_by": "device",
    "payload": [

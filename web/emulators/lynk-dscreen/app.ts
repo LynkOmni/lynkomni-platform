@@ -21,6 +21,7 @@ import { LiveArrivals, abAct, abBoardHtml, abStaffHtml, abVoice } from "../../..
 import type { AbFact, AbWay } from "../../../ts/src/arriveboard.js";
 import { qrSvg } from "../../../ts/src/qr.js";
 import { SignAds } from "../../../ts/src/signads.js";
+import { spMinuteAt, spNew, spNow, spRestHtml, spTurn } from "../../../ts/src/screenplan.js";
 import { watchNames } from "../../../ts/src/names.js";
 
 declare const DATA: Build & { people: { queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
@@ -77,7 +78,7 @@ function arrivalsSample(kind: string): void {
   say(0, { what: "here" }); say(1, { what: "expected", time: now + 6 * MIN }); if (ids.length < 4) return; say(2, { what: "expected", time: now + 18 * MIN }); say(2, { what: "room", room: "few" }); say(3, { what: "cancelled", by: "staff" });
 }
 function arrivals(way: AbWay): void {
-  const el = $("#screen"), now = Date.now(); if (!SILENT) AR.heard(now); const v = AR.view(now, way, S.turn === "sideways" ? "sideways" : "upright"), key = v.call?.key ?? "", L = arLook();
+  const el = $("#screen"), now = Date.now(); if (!SILENT) AR.heard(now); const v = AR.view(now, way, spTurn(PLAN, S.turn, true) === "sideways" ? "sideways" : "upright"), key = v.call?.key ?? "", L = arLook();
   el.innerHTML = abBoardHtml(v, way, { ...L, place: t("ds_place"), now, flash: v.call !== null && now - v.call.row.hereAt! < 20_000, digits: (n) => new Intl.NumberFormat(C.locale()).format(n), footer: look().powered })
     + signHtml(STOP, v.fresh && v.pages === 1 && v.rows.length <= 2) + `<div class="ds-keys"><button type="button" class="ghost" data-act="ds:arsay" ${v.call ? "" : "disabled"}>${esc(t("ds_say_again"))}</button><button type="button" class="ghost" data-act="ds:sound" aria-pressed="${S.sound}">${esc(t("ds_sound"))}: ${esc(t(S.sound ? "ppl_on" : "ppl_off"))}</button></div>`;
   if (v.call && key !== S.calls) for (const l of S.second && S.second !== S.lang ? [S.lang, S.second] : [S.lang]) chime(abVoice(v.call.row, speakIn(l)), W.isTest() ? "en" : l);
@@ -99,15 +100,24 @@ function notices(): void {
   el.innerHTML = ssBoardHtml(NOTES.board(now, today()), { t, day: showDay, icon, place: t("ds_place"), clock: clock(now), jobs: qrSvg("https://shop.lynkomni.com/sample.shop/jobs", "shop.lynkomni.com/sample.shop/jobs", esc), digits: (n) => new Intl.NumberFormat(C.locale()).format(n), footer: look().powered });
   const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<p>${esc(t("ss_board_help"))}</p>`;
 }
+/** What the owner decided for this screen (ts/src/screenplan.ts): kept on the device, followed without internet. */
+let PLAN = spNew();
+const minuteNow = (): number => spMinuteAt(Date.now(), C.pack().tz);
+/** The plan leads only once the owner made one; the review panel's own choice of a screen stays otherwise. */
+function planLeads(): boolean {
+  const called = Q.tickets.some((x) => x.state === "called"), due = S.board === "in" || S.board === "out" ? AR.rows(Date.now(), S.board).some((r) => r.time - Date.now() < 3_600_000 && r.state !== "cancelled") : false, v = spNow(PLAN, minuteNow(), called || due);
+  if (v === "rest") return true; if (PLAN.slots.length) S.board = v === "calls" ? "" : v === "board" ? "notices" : v; return false;
+}
 let REFIT: (() => void) | undefined;
 /** Turning (owner, 2026-11-26): Upright or Sideways from the panel; the body takes its turned shape and the screen its layout. */
-const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tv"), screens: [$("#screen")], turn: S.turn, width: 724, sidewaysWidth: 460, shape: { width: 1920, height: 1080, device: "queue-display" } }, REFIT);
+const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tv"), screens: [$("#screen")], turn: spTurn(PLAN, S.turn, true), width: 724, sidewaysWidth: 460, shape: { width: 1920, height: 1080, device: "queue-display" } }, REFIT);
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); }
 function drawScreen(): void {
   const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   Q.tier = S.tier as AtTier; Q.voice = S.second && S.second !== S.lang ? [S.lang, S.second] : [S.lang];
   const top = Q.tickets.filter((x) => x.state === "called").sort((a, b) => (b.calledAt ?? 0) - (a.calledAt ?? 0))[0];
   SV.tier = S.tier as AtTier;
+  if (planLeads()) { el.innerHTML = spRestHtml(clock(Date.now()), minuteNow()); return; }
   if (S.board === "notices") { notices(); return; }
   if (S.board) { arrivals(S.board); return; }
   if (S.poll) { el.innerHTML = svScreenView(SV, look()); const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns"><button type="button" data-act="ds:vote:5">5</button><button type="button" data-act="ds:vote:2">2</button></div>`; return; }
@@ -132,9 +142,10 @@ function panel(): void {
   const langs = Object.keys(DATA.i18n);
   $("#panel").innerHTML = panelHtml(["online", "plan", "country", "dark", "lang", "turn"], S, W, C, { tiers: TIERS })
     + `<div class="ctl-extra"><label class="center"><span>${esc(t("ds_second_language"))}</span> <select data-kctl="second"><option value="">–</option>${langs.map((l) => `<option value="${esc(l)}" ${S.second === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>
-      <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label><label><input type="checkbox" data-kctl="ads" ${ADV.on ? "checked" : ""}> <span>${esc(t("ad_sponsored"))}</span></label></div>` + DEV.control();
+      <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label><label><input type="checkbox" data-kctl="ads" ${ADV.on ? "checked" : ""}> <span>${esc(t("ad_sponsored"))}</span></label></div>` + (PLAN.direction === "free" ? "" : `<p class="help">${esc(t("sp_locked"))}</p>`) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "notices", "notices-many", "notices-none", "advert", "arrivals-advert"], (k) => {
+  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock"], (k) => {
+    PLAN = spNew(); if (["resting", "locked-upright", "by-the-clock"].includes(k)) { const m = minuteNow(); S.poll = false; S.board = ""; for (const c of Q.counters) if (c.serving) Q.finish(c.id, "served"); if (k === "resting") PLAN.rest = [m, (m + 60) % 1440]; if (k === "locked-upright") PLAN.direction = "upright"; if (k === "by-the-clock") { PLAN.slots = [{ view: "board", from: 0, until: 1440 }]; NOTES.items = []; } panel(); draw(); return; }
     ADV.on = k.endsWith("advert"); SIGN.stop(); STOP.stop(); if (ADV.on) { S.tier = "free"; SIGN.show(); STOP.show(); panel(); }
     if (k === "advert") k = "waiting"; if (k === "arrivals-advert") { S.poll = false; S.board = "in"; arrivalsSample("arrivals-few"); draw(); return; }
     if (k.startsWith("notices")) { S.poll = false; S.board = "notices"; S.many = k === "notices-many"; noticesSample(S.many); if (k === "notices-none") { NOTES.items = []; NOTES.add({ kind: "news", title: "-", text: "", from: today(), until: "" }, OWNER, Date.now(), today()); NOTES.items[0]!.off = true; } draw(); return; }

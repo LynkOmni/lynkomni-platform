@@ -786,6 +786,7 @@
     "calling_screen",
     "arrivals_board",
     "counter_displays",
+    "screen_plan",
     "screen_show"
    ],
    "path": "/queue/screen"

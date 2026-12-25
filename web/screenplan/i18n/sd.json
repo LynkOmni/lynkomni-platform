@@ -1,0 +1,30 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sd",
+ "native": "سنڌي",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "شامل ڪريو",
+  "sp_always": "هميشه",
+  "sp_board": "نوٽيس بورڊ",
+  "sp_direction": "رخ",
+  "sp_end": "پڄاڻي شروعات کان پوءِ هجڻ گهرجي.",
+  "sp_ends": "پڄاڻي",
+  "sp_free": "ڊوائيس سان ڦري ٿي",
+  "sp_in": "آمد",
+  "sp_locked": "ڪاروبار هي رخ بند ڪيو آهي",
+  "sp_other": "ڪنهن وقت ٻيو مواد",
+  "sp_out": "روانگي",
+  "sp_remove": "هٽايو",
+  "sp_rest": "رات جو آرام ڪري ٿي",
+  "sp_rest_help": "اسڪرين جهڪي ٿي صرف وقت ڏيکاري ٿي.",
+  "sp_sideways": "هميشه ليٽيل",
+  "sp_starts": "شروعات",
+  "sp_title": "هيءَ اسڪرين ڇا ڏيکاري ٿي",
+  "sp_upright": "هميشه بيٺل",
+  "sp_v_calls": "ٽڪيٽ جا سڏ",
+  "sp_when": "{from} کان {until} تائين"
+ }
+}

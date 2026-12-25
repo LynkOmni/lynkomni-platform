@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Ongeza",
+  "sp_always": "Kila wakati",
+  "sp_board": "Ubao wa matangazo",
+  "sp_direction": "Mwelekeo",
+  "sp_end": "Mwisho uwe baada ya mwanzo.",
+  "sp_ends": "Mwisho",
+  "sp_free": "Hugeuka na kifaa",
+  "sp_in": "Wanaofika",
+  "sp_locked": "Biashara imefunga mwelekeo huu",
+  "sp_other": "Maudhui mengine kwa saa fulani",
+  "sp_out": "Wanaoondoka",
+  "sp_remove": "Ondoa",
+  "sp_rest": "Hupumzika usiku",
+  "sp_rest_help": "Skrini hufifia na kuonyesha saa tu.",
+  "sp_sideways": "Mlalo kila wakati",
+  "sp_starts": "Mwanzo",
+  "sp_title": "Skrini hii inaonyesha nini",
+  "sp_upright": "Wima kila wakati",
+  "sp_v_calls": "Miito ya tiketi",
+  "sp_when": "Kuanzia {from} hadi {until}"
+ }
+}

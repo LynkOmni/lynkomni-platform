@@ -1,0 +1,30 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pt",
+ "native": "Português",
+ "source_sha256": "fe8069296049ff94950d96d1a6a097f44634b3dcc64d732549bb154bbb2445d9",
+ "texts": {
+  "sp_add": "Adicionar",
+  "sp_always": "Sempre",
+  "sp_board": "Quadro de avisos",
+  "sp_direction": "Orientação",
+  "sp_end": "O fim tem de ser depois do início.",
+  "sp_ends": "Termina",
+  "sp_free": "Roda com o dispositivo",
+  "sp_in": "Chegadas",
+  "sp_locked": "O negócio fixou esta orientação",
+  "sp_other": "Outro conteúdo a uma hora",
+  "sp_out": "Partidas",
+  "sp_remove": "Remover",
+  "sp_rest": "Descansa à noite",
+  "sp_rest_help": "O ecrã escurece e mostra só a hora.",
+  "sp_sideways": "Sempre ao baixo",
+  "sp_starts": "Começa",
+  "sp_title": "O que este ecrã mostra",
+  "sp_upright": "Sempre ao alto",
+  "sp_v_calls": "Chamadas de senhas",
+  "sp_when": "Das {from} às {until}"
+ }
+}
