@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "90e9da379b21d15271af35a9f9787f28796479602f5af0375fa94b0de261ad41",
  "texts": {
   "em_account_close_requested": "آپ کا اکاؤنٹ بند کر دیا جائے گا",
   "em_account_created": "آپ کا LynkOmni اکاؤنٹ تیار ہے",
@@ -72,6 +72,7 @@
   "em_recovery_started": "کسی نے آپ کا اکاؤنٹ واپس لینا شروع کیا",
   "em_renewal_reminder": "آپ کا پلان جلد تجدید ہوگا",
   "em_review_cycle_opened": "کام پر ایک جائزہ شروع ہوا",
+  "em_side_question": "آپ کے لیے ایک سوال: بس اس ای میل کا جواب دیں",
   "em_signature_completed": "سب نے دستخط کر دیے",
   "em_signature_declined": "کسی نے دستخط سے انکار کیا",
   "em_staff_document_expiring": "کام کی ایک دستاویز جلد ختم ہو رہی ہے",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "cd72658ba046e466fae1519617b7bf5127cdb1d537744addddec7a28e4a8adda",
+ "source_sha256": "90e9da379b21d15271af35a9f9787f28796479602f5af0375fa94b0de261ad41",
  "texts": {
   "em_account_close_requested": "Akaunti yako itafungwa",
   "em_account_created": "Akaunti yako ya LynkOmni iko tayari",
@@ -72,6 +72,7 @@
   "em_recovery_started": "Mtu ameanza kurejesha akaunti yako",
   "em_renewal_reminder": "Mpango wako utasasishwa hivi karibuni",
   "em_review_cycle_opened": "Tathmini ya kazi imeanza",
+  "em_side_question": "Swali kwako: jibu tu barua pepe hii",
   "em_signature_completed": "Kila mtu ametia sahihi",
   "em_signature_declined": "Mtu amekataa kutia sahihi",
   "em_staff_document_expiring": "Hati ya kazi inaisha hivi karibuni",

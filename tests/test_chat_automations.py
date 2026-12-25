@@ -1,7 +1,8 @@
 """LynkChat's assistant, news draft and rating in the cloud (services/chat_automations.py, core/chat_answers.py). Sample people only; figures worked by hand."""
-import json, os, unittest
+import json, re, unittest
 
 from core.chat_answers import plain, tokens
+from services.emails import SandboxEmailDoor
 from services.platform import Platform
 from tools import chat_answers_vectors as V
 
@@ -74,6 +75,37 @@ class ChatAutomations(unittest.TestCase):
         c = self.ask("I will kill you"); self.close(c, T + 60); self.assertEqual(self.a.rating_waiting("LOCST-1", M + 2), [])
         self.p.flow.set_on(SHOP, "survey-after-chat"); self.p.survey.open_after = lambda m, w: "sv-1"; self.p.survey.ask_after = lambda *a, **k: None
         d = self.ask("I want a refund", who="LOCST-2"); self.close(d, T + 60); self.assertEqual(self.a.rating_waiting("LOCST-2", M + 2), [])
+
+class SideChatByEmail(unittest.TestCase):
+    """A supplier with no account answers by email (CHT-33 beyond LynkOmni): neither side ever sees the customer."""
+    def setUp(self):
+        self.p = Platform(); self.c = self.p.chat_world; self.p.billing.set_plan(SHOP, "lynkchat", "max"); self.door = SandboxEmailDoor(); self.ref = self.p.vault.put("sup-1", "email", "mill@example.com")
+        self.conv = self.c.guest_write(self.c.scan(SHOP, self.c.add_link(SHOP, "window", "Window")["id"], "phone-1", "en", M)["guest"], "1", "Jane here, is the blue rice in?", M)["conv"]
+        self.i = self.c.side_open(SHOP, self.conv, "email", self.ref, "fr")["id"]
+    def staff(self, text): self.assertTrue(self.c.side_write(self.i, ("staff", SHOP), "ama", text, M)["ok"])
+    def lines(self): return [(x["by"], x["text"]) for x in self.c.side_for_staff(SHOP, self.conv)[0]["lines"]]
+    def token(self, n=-1): return re.search(r"reply\+(.+)@", self.door.sent[n][1]["Reply-To"])[1]
+
+    def test_the_question_goes_once_and_names_no_customer(self):
+        self.assertEqual(self.c.side_mail(self.i, self.door, T), "nothing"); self.staff("Do you have ten bags of rice?\nBefore Friday? PIN 4821"); self.assertEqual(self.c.side_mail(self.i, self.door, T, "Rice Shop"), "sent")
+        self.assertEqual(self.c.side_mail(self.i, self.door, T), "nothing"); m = self.door.sent[0][1]; page = m.get_body(("plain",)).get_content()
+        self.assertEqual((m["To"], m["Subject"]), ("mill@example.com", "Une question pour vous : répondez simplement à cet e-mail")); self.assertIn("Do you have ten bags of rice? Before Friday?", page)
+        for w in ("Jane", "blue", "4821", self.conv): self.assertNotIn(w, m.as_string())
+
+    def test_the_answer_lands_in_its_own_side_chat_once(self):
+        self.staff("Ten bags?"); self.c.side_mail(self.i, self.door, T); t = self.token(); body = "Yes, ten bags.\nOn Friday.\n\nOn Monday Rice Shop wrote:\n> Ten bags?"
+        for _ in range(2): self.assertEqual(self.p.message_desk.reply_email(t, body, T + 60, event_id="mail-1")["lands_in"], "side_thread")
+        self.assertEqual(self.lines(), [("ama", "Ten bags?"), ("supplier", "Yes, ten bags.\nOn Friday.")]); self.assertEqual(len(self.c.read(SHOP, self.conv)), 1)       # the customer's chat has only the customer's words
+        ev = json.dumps([e["payload"] for e in self.p.c.store.of(SHOP, "MessageReplied")]); self.assertNotIn("bags", ev); self.assertNotIn("mill", ev)
+        self.assertEqual(self.c.side_mail(self.i, self.door, T + 120), "nothing")                                                                                         # the answer itself is never sent back
+
+    def test_old_or_wrong_addresses_and_plans_are_refused(self):
+        self.staff("Ten bags?"); self.c.side_mail(self.i, self.door, T); self.assertEqual(self.p.message_desk.reply_email(self.token(), "Yes", T + 91 * 86400)["state"], "refused"); self.assertEqual(self.p.message_desk.reply_email("x", "Yes", T)["state"], "refused")
+        self.assertEqual(self.c.side_open(SHOP, self.conv, "email", "mill@example.com")["why"], "vault"); self.p.billing.set_plan(SHOP, "lynkchat", "free"); self.assertEqual(self.c.side_open(SHOP, self.conv, "email", self.ref)["why"], "plan")
+
+    def test_what_could_not_go_is_tried_again(self):
+        self.staff("Ten bags?"); down = SandboxEmailDoor(down=True); self.assertEqual(self.c.side_mail(self.i, down, T), "not_taken"); self.assertEqual(self.c.side_mail(self.i, SandboxEmailDoor(found={}), T), "no_proof")
+        self.assertEqual(self.c.side_mail(self.i, self.door, T), "sent")
 
 
 if __name__ == "__main__":

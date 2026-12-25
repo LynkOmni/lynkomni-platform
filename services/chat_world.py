@@ -5,6 +5,7 @@ internet (each once, a second answer held for its writer), what two sides agreed
 who said yes. Words are kept only sealed away in the vault, never in a table here, an event or a log. The owner is told at 80 of 100
 and when the limit is reached; nobody is refused and nothing is charged without the owner's own yes. A business is never told that a
 person stopped or blocked it. Times are whole minutes since 1970 (UTC)."""
+import datetime
 import hashlib
 import json
 import re
@@ -13,9 +14,13 @@ import time
 
 from core import chat_jobs as J
 from core import chat_world as W
+from core import emails as E
+from core.chat import mask
+from core.inbox import WORDS
 from core.secrethash import lookup_digest
 from identity.arrive_safe import uuid7
 from services.billing import CHAT_LIMITS
+from services.emails import EmailDesk
 
 OWNER_ROLES = ("owner",)
 
@@ -45,6 +50,8 @@ class ChatWorld:
         create table if not exists cw_job(id text primary key, kind text, business text, about text, sealed text, open int default 1, link text);
         create table if not exists cw_side(id text primary key, business text, conv text, with_kind text, with_id text);
         create table if not exists cw_side_line(n integer primary key autoincrement, side text, by_whom text, words text, file text, at int);
+        create table if not exists cw_side_mail(side text, event text, primary key(side, event));
+        create table if not exists cw_side_to(side text primary key, lang text, upto int default 0);
         create table if not exists cw_path(id text primary key, business text, name text, draft text, made_by text, tried text, running text, approved_by text);
         create table if not exists cw_look(business text primary key, full text, kept_until int);
         create table if not exists cw_name(business text primary key, name text);
@@ -463,13 +470,47 @@ class ChatWorld:
         return {"state": J.Refund(d).state(), "steps": d["steps"], "asked": d["asked"], "returned": d["returned"], "currency": d["currency"]} if d else None
 
     # ---- side threads: beside the customer's chat, never in it -------------------------------------------------------------------------
-    def side_open(s, business, conv, kind, other):
+    def side_open(s, business, conv, kind, other, lang="en"):
+        """kind 'team' or 'supplier'; 'email' is a supplier with no account: other is the vault's reference of the address, never the address."""
         k = CHAT_LIMITS[s._plan(business)]
-        if kind not in ("team", "supplier"): return {"ok": False, "why": "choice"}
-        if not k["side_threads"] or (kind == "supplier" and not k["suppliers"]): return {"ok": False, "why": "plan"}
+        if kind not in ("team", "supplier", "email"): return {"ok": False, "why": "choice"}
+        if not k["side_threads"] or (kind != "team" and not k["suppliers"]): return {"ok": False, "why": "plan"}
+        if kind == "email" and not re.fullmatch(r"pii_[0-9a-f]+", other): return {"ok": False, "why": "vault"}
         i = "sd-" + secrets.token_hex(8)
-        with s.db: s.db.execute("insert into cw_side values(?,?,?,?,?)", (i, business, conv, kind, other))
+        with s.db:
+            s.db.execute("insert into cw_side values(?,?,?,?,?)", (i, business, conv, kind, other))
+            if kind == "email": s.db.execute("insert into cw_side_to(side, lang) values(?,?)", (i, lang))
         return {"ok": True, "id": i}
+
+    def side_mail(s, i, door, now, name=None, stopped=None):
+        """Sends what the staff wrote since the last email. It carries only the staff's own words and an address of its own for the answer; it
+        never names the customer or the chat. Returns 'sent', 'nothing' or why it could not go; what did not go is tried again."""
+        r = s._one("select c.business, c.with_id, t.lang, t.upto from cw_side c join cw_side_to t on t.side=c.id where c.id=?", i)
+        if not r: return "missing"
+        new = s.db.execute("select n, words from cw_side_line where side=? and n>? and by_whom<>'supplier' order by n limit ?", (i, r[3], E.REG["template"]["max_lines"])).fetchall()
+        if not new: return "nothing"
+        said = [" ".join(mask(s.p.vault.get(w) or "", [*WORDS.get(r[2], []), *WORDS["en"]])["text"].split()) for _, w in new]
+        them = {"to": s.p.vault.get(r[1]), "lines": said, "business": name, "reply_to": s.p.message_desk.reply_address(r[0], i, now)}
+        got = EmailDesk(door, lambda _: them, today=lambda: datetime.datetime.fromtimestamp(now, datetime.timezone.utc).date(), stopped=stopped).send(r[1], "side_question", r[2])
+        if got == "sent":
+            with s.db: s.db.execute("update cw_side_to set upto=? where side=?", (new[-1][0], i))
+        return got
+
+    def _side_reply(s, i, business, text, event):
+        """The supplier's answer by email: their own words only, without the earlier emails quoted under them, each email once."""
+        r = s._one("select with_id from cw_side where id=? and business=? and with_kind='email'", i, business)
+        if not r: return False
+        own = []
+        for line in text.splitlines():
+            if line.startswith(">") or re.match(r"-{2,}\s*(Original|Forwarded)", line) or "@reply." in line or "reply+" in line: break
+            own.append(line)
+        while own and (not own[-1].strip() or (len(own) < len(text.splitlines()) and own[-1].rstrip().endswith(":"))): own.pop()     # "On Monday Ama wrote:" goes with the quote
+        words = "\n".join(own).strip()[:4000]
+        if event:
+            with s.db:
+                if not s.db.execute("insert or ignore into cw_side_mail values(?,?)", (i, event)).rowcount: return True
+        if words: s.side_write(i, ("email", r[0]), "supplier", words, int(time.time() // 60))
+        return True
 
     def side_write(s, i, side, by, text, at, file=None):
         """side: ('staff', the business), ('team', id) or ('supplier', id): only the business itself or the other side of this very thread."""

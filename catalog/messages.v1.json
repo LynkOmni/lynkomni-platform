@@ -4222,6 +4222,24 @@
    "actions": [],
    "build_section": 8,
    "note": "A part of the person's journey is late or cancelled: which bookings it breaks and the other times that are free; the person chooses (disruption-rebook)"
+  },
+  {
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 14,
+   "id": "side_question",
+   "area": "people",
+   "trigger": "SideThreadWritten",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "note": "LynkChat: a business's question to a supplier who has no account, beside a customer's chat; the answer comes back by email into the same side chat, and nothing of the customer's chat goes along"
   }
  ],
  "system": {
