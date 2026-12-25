@@ -9,7 +9,9 @@ export function adShareWrong(payer: string, parts: AdCents, most: AdCents): stri
 }
 /** What each one owes so far; what goes over somebody's own most falls to the payer. */
 export function adOwed(cuts: readonly (readonly [number, Readonly<Record<string, number>>])[], payer: string, most: AdCents): Record<string, number> {
-  const out: Record<string, number> = {}; for (const [cents, parts] of cuts) for (const [k, n] of Object.entries(adSplit(cents, { ...parts }))) out[k] = (out[k] ?? 0) + n;
+  const out: Record<string, number> = {}, same = new Map<string, [number, Readonly<Record<string, number>>]>();
+  for (const [cents, parts] of cuts) { const k = JSON.stringify(Object.entries(parts).sort(([a], [b]) => (a < b ? -1 : 1))), x = same.get(k); if (x) x[0] += cents; else same.set(k, [cents, parts]); }      // the same members and parts are split as one sum
+  for (const [cents, parts] of same.values()) for (const [k, n] of Object.entries(adSplit(cents, { ...parts }))) out[k] = (out[k] ?? 0) + n;
   let over = 0; for (const [k, n] of Object.entries(most)) if ((out[k] ?? 0) > n) { over += out[k]! - n; out[k] = n; }
   if (over) out[payer] = (out[payer] ?? 0) + over; return out;
 }

@@ -99,7 +99,7 @@ class AdOutside:
         else: first = Q.split(total, {k: (weights or {}).get(k, 1) for k in by})
         least = K.C["least"] * len(first); out = min(total, P.released(total, *days, busy, today, least) if pace and days else total)
         if any(n is not None for n in o["caps"].values()):
-            rows = self._holds(org, today); rows = {k: {**x, "plan": x["now"]} for k, x in rows.items()}; rows[""] = {"plan": out, "now": 0, "most": 0, "spent": 0, "base": {"day": 0, "month": 0}, "open": True}
+            rows = self._holds(org, today) if self._capped(org) else {}; rows = {k: {**x, "plan": x["now"]} for k, x in rows.items()}; rows[""] = {"plan": out, "now": 0, "most": 0, "spent": 0, "base": {"day": 0, "month": 0}, "open": True}
             if (out := P.grant(rows, o["caps"])[""]) < min(total, least): raise ValueError("ceiling")
         if out < total: first = Q.split(out, first)
         i = uuid7()
@@ -186,19 +186,21 @@ class AdOutside:
     def _now(self, c): r = c["reach"]; return r.goal if r.goal is not None else r.total
 
     # ---- days, ceilings and the calendar
-    def _holds(self, org, today):
-        """What core/ad_plan.py grant() must know of every campaign of this business."""
+    def _holds(self, org, today, only=None):
+        """What core/ad_plan.py grant() must know of every campaign of this business. only: this campaign alone, enough where no ceiling binds them together."""
         today = int(time.time()) // 86400 if today is None else today; out = {}
-        for i, c in self.camps.items():
+        for i, c in (self.camps.items() if only is None else [(only, self.camps[only])]):
             if c["org"] != org: continue
             days = c["of"][next(iter(c["of"]))]["days"]; least = K.C["least"] * len(c["by"]); spent = sum(x["spent"] for x in c["reach"].p.values())
             out[i] = {"plan": P.released(c["whole"], *days, c["busy"], today, least) if c["pace"] else c["whole"], "now": self._most(c) if c["over"] else self._now(c), "most": self._most(c), "spent": spent,
                       "base": {s: P.base(c["opened"], P.first_of(s, today)) for s in P.SPANS}, "open": not c["over"] and not c["reach"].stopping}
         return out
 
-    def advance(self, org, today=None):
+    def _capped(self, org): return any(n is not None for n in self._row(org)["caps"].values())
+
+    def advance(self, org, today=None, only=None):
         """Let go what the days allow by now, and never more than the business's ceilings leave. Returns the campaigns that changed."""
-        rows = self._holds(org, today); new = P.grant(rows, self._row(org)["caps"]); out = []
+        rows = self._holds(org, today, None if self._capped(org) else only); new = P.grant(rows, self._row(org)["caps"]); out = []
         for i, n in new.items():
             if n != rows[i]["now"] and not self.camps[i]["reach"].resize(n): out.append(i); self.turn(i)
         return out
@@ -211,10 +213,10 @@ class AdOutside:
 
     def rebudget(self, i, total, today=None):
         """A new budget for the whole campaign: "" or why not. Its days and the ceilings still hold what is not due yet."""
-        c = self.camps[i]; r = c["reach"]; capped = any(n is not None for n in self._row(c["org"])["caps"].values())
+        c = self.camps[i]; r = c["reach"]; capped = self._capped(c["org"])
         if total < sum(x["spent"] for x in r.p.values()): return "spent"
         if (total < self._now(c) or not (c["pace"] or capped)) and (bad := r.resize(total)): return bad
-        c["whole"] = total; self.advance(c["org"], today); self.turn(i); return ""
+        c["whole"] = total; self.advance(c["org"], today, i); self.turn(i); return ""
 
     def calendar(self, who, first, n):
         """{days: [[day, campaigns, the money of that day]], clashes: [[campaign, campaign, platforms]]}: own adverts that make each other dearer are named."""
@@ -361,7 +363,7 @@ class AdOutside:
         c["by_day"][int(time.time()) // 86400 if day is None else day] = {k: [x["spent"], c["seen"].get(k, {}).get("results", 0)] for k, x in c["reach"].p.items() if k in c["refs"]}
         self.button.day(i)
         m = None if c.get("test") and not self.tests[c["test"]]["chosen"] and not c["over"] else c["reach"].move({k: v.get("results", 0) for k, v in c["seen"].items() if not v.get("late")}, {k: Q.lately(c["by_day"], k) for k in c["refs"] if any(k in v for v in c["by_day"].values())})
-        self.advance(c["org"], day)
+        self.advance(c["org"], day, i)
         if m: self._log("adreach.moved", campaign=i, source=m[0], to=m[1], cents=m[2])
         self.turn(i); return m
 

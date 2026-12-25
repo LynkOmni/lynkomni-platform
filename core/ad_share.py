@@ -20,9 +20,10 @@ def wrong(payer, parts, most):
 
 def owed(cuts, payer, most):
     """What each one owes of everything spent so far, to the last cent. cuts: [[cents spent, {business: part}]], one for each stretch of time with
-    the same members. What goes over somebody's own most falls to the payer: nobody ever owes more than they said yes to."""
-    out = {}
-    for cents, parts in cuts:
+    the same members; stretches with the same members and parts are split as one sum, so equal parts never drift more than a cent apart. What goes over somebody's own most falls to the payer: nobody ever owes more than they said yes to."""
+    out, same = {}, {}
+    for cents, parts in cuts: x = same.setdefault(tuple(sorted(parts.items())), [0, parts]); x[0] += cents
+    for cents, parts in same.values():
         for k, n in split(cents, parts).items(): out[k] = out.get(k, 0) + n
     over = 0
     for k, n in most.items():

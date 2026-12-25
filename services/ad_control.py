@@ -2,6 +2,7 @@
 role, waits for a second person where the business wants that, is kept with who and when, and can be undone. The business's own rules run each
 day through LynkFlow (ads-own-rules) and only tell, lower or pause."""
 import time
+from bisect import bisect_left
 
 from core import ad_control as C, ad_formats as F
 from core.ad_campaign import C as CAMP
@@ -161,8 +162,8 @@ class AdControl:
 
     def undo(self, who, n):
         """Back to what it was, as a change of its own; a stop cannot be undone, and neither can something changed again since."""
-        org = self.x._org(who); h = next((h for h in self.past if h["n"] == n and h["org"] == org), None)
-        if not h or h["undone"]: return "gone"
+        org = self.x._org(who); k = bisect_left(self.past, n, key=lambda h: h["n"]); h = self.past[k] if k < len(self.past) else None      # they stand in the order of their numbers
+        if not h or h["n"] != n or h["org"] != org or h["undone"]: return "gone"
         if h["what"] not in ("budget", "pause"): return "never"
         i = h["campaign"]; now = self._goal(i) if h["what"] == "budget" else "paused" in self.x.camps[i]["why"]
         if now != h["now"]: return "changed"

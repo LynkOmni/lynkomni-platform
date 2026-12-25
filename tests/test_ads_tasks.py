@@ -1,0 +1,133 @@
+"""ADS-01 to ADS-40, the difficult enterprise tasks of LynkAds (project doc claude/lynkomni-ads-manager.md, BEAT THE MARKET; build section 12), on
+practice platforms. The expected figures are worked by hand first and stand beside each check. What is not here has not been run."""
+import os, random, unittest
+from fractions import Fraction as Fr
+from unittest import mock
+
+from core import ad_learn as L, ad_lift as H, ad_reach as Q, ad_share as S
+from services.ad_outside import AdOutside
+from services.ad_platforms import SandboxAdPlatform
+from services.control import COMPANY
+from services.platform import Platform
+
+FORMAT = {"meta": "meta_feed", "google": "google_search", "tiktok": "tiktok_feed", "microsoft": "microsoft_search", "linkedin": "linkedin_photo", "snapchat": "snap_photo", "pinterest": "pin_photo", "reddit": "reddit_photo", "x": "x_photo",
+          "openai": "chatgpt_card", "quora": "quora_photo", "nextdoor": "nextdoor_photo"}
+BRIEF = {"files": [{"w": 2160, "h": 2160}, {"w": 1080, "h": 1920}, {"w": 1080, "h": 1920, "ms": 15_000}], "words": {"name": ["Bakery"], "text": ["Bread"], "headline": ["Bread"], "description": ["At six"], "long_headline": ["Bread"]}, "products": []}
+
+
+class World(unittest.TestCase):
+    def world(self, names, money=None):
+        os.environ["LYNK_MODE"] = "sandbox"; self.addCleanup(os.environ.pop, "LYNK_MODE", None); self.p = Platform(); self.p.register("m1", "RW")
+        self.w = {k: SandboxAdPlatform(k, *(money or {}).get(k, ())) for k in names}; self.x = self.p.ad_outside = AdOutside(self.p, self.w); self.p.ad_sales.team("una", "m1"); self.x.business("m1", "max")
+        for k in names: self.assertEqual(self.x.connect("una", k, f"a-{k}"), "")
+    def start(self, names, total, **kw):
+        i, left = self.x.start("una", kw.pop("name", "Bread"), kw.pop("brief", BRIEF), [FORMAT[k] for k in names], total, **kw); self.assertEqual(left, {}); return i
+    def there(self, i):
+        """What the platforms themselves hold as limits for this campaign, in US cents and never rounded down."""
+        c = self.x.camps[i]; return sum(Fr(self.w[k].camps[ref]["limit"] * self.w[k].per_cent[1], self.w[k].per_cent[0]) for k, ref in c["refs"].items())
+    def log(self, what): return [e["payload"] for e in self.p.c.store.of(COMPANY, what)]
+
+    def test_ads_02_one_budget_over_twelve_platforms(self):
+        # $100,000 for 30 days: 10,000,000 cents, 833,333 or 833,334 for each of the twelve. Two answer late and one counts in francs, 13 for a cent.
+        names = list(FORMAT); self.world(names, {"linkedin": ("RWF", (13, 1))}); i = self.start(names, 10_000_000); r = random.Random(2); moves = 0
+        self.assertEqual({x["want"] for x in self.x.camps[i]["reach"].p.values()}, {833_333, 833_334}); self.assertEqual(self.w["linkedin"].camps["linkedin-1"]["limit"] % 13, 0)
+        good = {k: r.randrange(1, 9) for k in names}
+        for d in range(30):
+            for h in range(4):
+                for k in ("meta", "x"): self.w[k].down = r.random() < 0.6
+                self.x.turn(i); self.assertLessEqual(self.there(i), 10_000_000)
+            for k in names:
+                n = r.randrange(20_000, 60_000); self.w[k].spend(n * self.w[k].per_cent[0], n * good[k] // 40_000)
+            for k in ("meta", "x"): self.w[k].down = False
+            m = self.x.day(i, 20_000 + d); moves += m is not None; self.assertLessEqual(self.there(i), 10_000_000)
+        spent = sum(Fr(c["spent"] * w.per_cent[1], w.per_cent[0]) for w in self.w.values() for c in w.camps.values()); self.assertLessEqual(spent, 10_000_000); self.assertTrue(all(len(w.camps) == 1 for w in self.w.values()))
+        told = self.log("adreach.moved"); self.assertGreater(moves, 5); self.assertEqual(len(told), moves); self.assertTrue(all(t["source"] != t["to"] and t["cents"] > 0 for t in told))         # every move is written down with from, to and how much
+
+    def test_ads_06_ten_thousand_changes_and_all_undone(self):
+        # 5,000 campaigns, each with a new budget ($20.00 to $26.00) and a pause: 10,000 changes, then 10,000 times undo, the last first
+        self.world(["google", "meta"]); ids = [self.start(["google", "meta"], 2_000, name=f"C{n}") for n in range(5_000)]; look = lambda: {k: {r: (c["limit"], c["state"]) for r, c in w.camps.items()} for k, w in self.w.items()}     # noqa: E731
+        was, c = look(), self.x.control; self.assertEqual({v for w in was.values() for v in w.values()}, {(1_000, "running")})
+        for i in ids: self.assertEqual((c.budget("una", i, 2_600), c.pause("una", i)), ("", "")); self.x.turn(i)
+        self.assertEqual({v[1] for w in look().values() for v in w.values()}, {"stopped"}); n = [h["n"] for h in c.past if h["what"] in ("budget", "pause")]; self.assertEqual(len(n), 10_000)
+        for k in reversed(n): self.assertEqual(c.undo("una", k), "")
+        for i in ids: self.x.turn(i); self.x.turn(i)
+        self.assertEqual(look(), was); self.assertTrue(all(self.x.camps[i]["whole"] == 2_000 for i in ids))
+
+    def test_ads_09_seven_platforms_claim_1900_of_1000(self):
+        # 1,000 orders: 90 from each of seven (630) and 370 that came without an ad. The seven say 1,900: 630 of it is true, 1,270 is not
+        seven = list(FORMAT)[:7]; self.world(seven); i = self.start(seven, 700_000); says = [400, 350, 300, 300, 250, 200, 100]; self.assertEqual(sum(says), 1_900)
+        for k, n in zip(seven, says): self.w[k].spend(100, n, n)
+        self.x.look(i)
+        for n in range(1_000): self.x.order("m1", f"o{n}", f"{i}.{seven[n // 90]}" if n < 630 else "")
+        for n in range(1_000): self.x.order("m1", f"o{n}", f"{i}.{seven[n // 90]}" if n < 630 else "")                                     # every order told twice still counts once
+        t = self.x.truth("una", i); self.assertEqual((t["orders"], t["claimed"], t["not_from_adverts"]), (1_000, 1_900, 370)); self.assertEqual([t["platforms"][k]["over"] for k in seven], [310, 260, 210, 210, 160, 110, 10]); self.assertEqual(1_900 - 1_000, 1_270 - 370)
+
+    def test_ads_10_returns_over_sixty_days(self):
+        # 600 orders of $30.00 that cost $10.00 and $2.00 delivery; every 10th comes back, every 15th is cancelled (every 30th is both: one order less, not two).
+        # 60 + 40 - 20 = 80 are gone, 520 stay: sales 1,560,000; costs 520 x 1,200 + 80 x 200 (their delivery was still paid) = 640,000
+        self.world(["google"]); i = self.start(["google"], 100_000); o = lambda n, state="confirmed", **m: self.x.order("m1", f"o{n}", f"{i}.google", state, money=m or None)                        # noqa: E731
+        for n in range(600): o(n, value=3_000, goods=1_000, delivery=200, fees=0, tax=0)
+        self.assertEqual(self.x.left("una"), [[i, 600, 1_800_000, 720_000, 1_080_000, 0]])
+        for d in range(60):
+            for n in range(d * 10, d * 10 + 10):
+                if n % 10 == 0: o(n, "returned")
+                if n % 15 == 0: o(n, "cancelled")
+        self.assertEqual(self.x.left("una"), [[i, 520, 1_560_000, 640_000, 920_000, 0]]); t = self.x.truth("una", i); self.assertEqual((t["orders"], t["taken_off"]), (520, 80))
+
+    def test_ads_11_forty_places_with_and_forty_without(self):
+        # 28 days before and 28 after, 100 orders before everywhere. With ads 110 to 114 (112 on average), without 100: 480 more over 40 pairs
+        rows = [[100, 110 + n % 5, 100, 100] for n in range(40)]; r = H.result(rows, 28, 28, 960_000); self.assertEqual((r["verdict"], r["extra"][1], r["each"]), ("helped", 480, 2_000))
+        # the doubt range, by the slow way: all 820 averages of two in order, and the normal rule for 40 signed ranks (410 - 1.96 x 74.4 = 264.2)
+        d = [10 + n % 5 for n in range(40)]; w = sorted(Fr(d[a] + d[b], 2) for a in range(40) for b in range(a, 40)); self.assertEqual(len(w), 820); low, high = w[264], w[-265]; self.assertEqual([r["extra"][0], r["extra"][2]], [low * 40, high * 40])
+        r = H.result([[100, 100 + (6 if n % 2 else -6), 100, 100] for n in range(40)], 28, 28, 960_000); self.assertEqual((r["verdict"], r["extra"][1], r["each"]), ("unsure", 0, None))              # up here, down there: not sure
+
+    def test_ads_12_no_winner_too_early(self):
+        # three platforms where A gets 80, 50 and 20 of every 100 cents. 1,000 tests of two equal ads: about 50 may look different by luck; a rule that ignored the uneven money would call most of them
+        r = random.Random(12); wrong = early = 0
+        def one(good_b, over=True):
+            rows = {}
+            for k, a, rate in (("meta", 80, 6), ("google", 50, 9), ("tiktok", 20, 2)):
+                sa, sb = 1_000 * a, 1_000 * (100 - a); got = lambda s, m: sum(r.random() < m * rate / 1_000 for _ in range(s // 200))                                                                        # noqa: E731,B023
+                rows[k] = (sa, got(sa, 10), sb, got(sb, 10 * good_b))
+            return L.verdict(rows, over)
+        for _ in range(1_000): v = one(1); wrong += v in ("a", "b"); early += one(3, False) != "running"
+        self.assertEqual(early, 0); self.assertLess(wrong, 70); self.assertGreater(sum(one(2) == "b" for _ in range(200)), 150)                                                     # and a really better one is found
+
+    def test_ads_17_a_platform_down_on_the_busiest_day(self):
+        # $3,000 over three. Meta is away for six hours while the owner doubles the budget; it did one thing and lost the answer. Nothing may be there twice, never more than $6,000
+        three = ["meta", "google", "tiktok"]; self.world(three); i = self.start(three, 300_000); m = self.w["meta"]
+        m.lose_answers = 1; self.assertEqual(self.x.control.budget("una", i, 600_000), "")
+        for h in range(6):
+            m.down = True; self.x.turn(i); self.w["google"].spend(9_000, 3); self.x.look(i); self.assertLessEqual(self.there(i), 600_000)
+        self.assertTrue(self.x.report("una", i)["platforms"]["meta"]["late"]); self.assertEqual(self.w["google"].camps["google-1"]["limit"], 200_000)                                    # the others went on with their new part
+        m.down = False; [self.x.turn(i) for _ in range(3)]; self.x.look(i); self.assertEqual([len(self.w[k].camps) for k in three], [1, 1, 1]); self.assertEqual(self.there(i), 600_000); self.assertFalse(self.x.report("una", i)["platforms"]["meta"]["late"])
+
+    def test_ads_18_an_account_blocked_in_the_middle(self):
+        # $900 over three, Meta had spent $50 when it closed the account: the rest runs on. Its other $250 stay set aside,
+        # because a block that is lifted lets it spend them again at once, and the budget must hold then too: 30,000 each, never 42,500
+        three = ["meta", "google", "tiktok"]; self.world(three); i = self.start(three, 90_000); m = self.w["meta"].camps["meta-1"]; self.w["meta"].spend(5_000); self.x.look(i); m.update(state="blocked", why="policy", limit=5_000)
+        self.x.look(i); self.x.turn(i); r = self.x.report("una", i)["platforms"]; self.assertEqual((r["meta"]["state"], r["meta"]["why"]), ("failed", "policy")); self.assertEqual([self.w[k].camps[f"{k}-1"]["limit"] for k in ("google", "tiktok")], [30_000, 30_000])
+        asked = self.w["meta"].asked; [self.x.turn(i) for _ in range(9)]; self.assertEqual((self.w["meta"].asked, len(self.w["meta"].camps)), (asked, 1)); self.assertLessEqual(self.there(i), 90_000)                  # nothing is tried again behind its back
+
+    def test_ads_22_totals_that_change_three_days_later(self):
+        # 100 results on Monday; on Thursday the platform says it were 88. The report sent on Monday stays as it was, and the correction is written down
+        self.world(["google"]); i = self.start(["google"], 100_000); g = self.w["google"]; g.spend(20_000, 100); self.x.day(i, 100); _, secret, _ = self.x.report_link("una", 100, 100); f = self.p.files; was = f.open_link(secret)["data"]; self.assertIn(b'"100"', was)
+        g.camps["google-1"].update(results=88, claimed=88); self.x.day(i, 103); self.assertEqual(f.open_link(secret)["data"], was); self.assertEqual(self.x.camps[i]["notes"], [{"what": "corrected", "platform": "google", "from": [100, 100], "to": [88, 88]}])
+
+    def test_ads_24_one_product_out_of_sixty_countries(self):
+        # 60 campaigns on two platforms, 40 of them show product L7; Meta does not answer. 40 stop at Google at once, and for each of them Meta is named as not stopped yet
+        self.world(["google", "meta"]); ids = [self.start(["google", "meta"], 2_000, name=f"C{n}", brief={**BRIEF, "products": ["L7"] if n % 3 else ["L8"]}) for n in range(60)]; hit = {i for n, i in enumerate(ids) if n % 3}; self.w["meta"].down = True
+        out = self.x.crisis("una", product="L7"); self.assertEqual(out, {i: ["meta"] for i in hit}); self.assertEqual(sum(c["state"] == "stopped" for c in self.w["google"].camps.values()), 40); self.assertEqual(sum(c["state"] == "running" for c in self.w["google"].camps.values()), 20)
+        self.w["meta"].down = False; [self.x.turn(i) for i in hit]; self.assertEqual({tuple(self.x.not_stopped(i)) for i in hit}, {()}); self.assertEqual(sum(c["state"] == "running" for c in self.w["meta"].camps.values()), 20)
+
+    def test_ads_28_twelve_hundred_shops_share_60_to_40(self):
+        # three months of $100,000.01, $77,777.77 and $1.99 = $177,779.77. The head office has 800 of 2,000 parts. Every month's drafts and what was sent before must add up, to the cent
+        parts = {"head": 800, **{f"s{n:04}": 1 for n in range(1_200)}}; billed, cuts, spent = {}, [], 0
+        for n in (10_000_001, 7_777_777, 199):
+            cuts.append([n, parts]); spent += n; due = S.owed(cuts, "head", {}); self.assertEqual((len(due), sum(due.values())), (1_201, spent))
+            for k, x in S.bills(due, billed, "head", False).items(): self.assertGreater(x, 0); billed[k] = billed.get(k, 0) + x
+        for k, x in S.bills(due, billed, "head", True).items(): billed[k] = billed.get(k, 0) + x                                             # the last month also gives back
+        self.assertEqual(spent, 17_777_977); self.assertEqual(sum(billed.values()) + due["head"], spent); self.assertEqual(len(billed), 1_200); self.assertLessEqual(max(billed.values()) - min(billed.values()), 1); self.assertLess(abs(due["head"] - Fr(spent * 2, 5)), 1)
+
+
+if __name__ == "__main__": unittest.main()
