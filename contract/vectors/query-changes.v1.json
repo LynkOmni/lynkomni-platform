@@ -385,6 +385,55 @@
    "data": {
     "host": "news.example"
    }
+  },
+  {
+   "seq": 35,
+   "at": 1798156800,
+   "kind": "tag",
+   "data": {
+    "site": "ama-cafe.example",
+    "word": "mandazi",
+    "tag": "Breakfast",
+    "on": true
+   }
+  },
+  {
+   "seq": 36,
+   "at": 1798156800,
+   "kind": "tag",
+   "data": {
+    "site": "ama-cafe.example",
+    "word": "mandazi",
+    "tag": "Old",
+    "on": true
+   }
+  },
+  {
+   "seq": 37,
+   "at": 1798156800,
+   "kind": "tag",
+   "data": {
+    "site": "ama-cafe.example",
+    "word": "mandazi",
+    "tag": "Old",
+    "on": false
+   }
+  },
+  {
+   "seq": 38,
+   "at": 1798156800,
+   "kind": "figures",
+   "data": {
+    "source": "planner_file",
+    "country": "KE",
+    "rows": [
+     [
+      "mandazi",
+      700,
+      "2026-12-25"
+     ]
+    ]
+   }
   }
  ]
 }

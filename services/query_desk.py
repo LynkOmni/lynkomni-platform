@@ -45,7 +45,7 @@ class QueryDesk:
         create table if not exists qy_noted(id integer primary key, owner text, site text, kind text, assistant text, question text, day text, named integer, fact text, said text, told integer default 0);
         create table if not exists qy_law(owner text, site text, page text, primary key(owner, site, page));
         create table if not exists qy_where(owner text, site text, page text, said text, primary key(owner, site, page, said));
-        create table if not exists qy_outline(owner text, site text, word text, place integer, address text, asked integer, state text, lang text, heads text, words integer, primary key(owner, site, word, address));
+        create table if not exists qy_outline(owner text, site text, word text, place integer, address text, asked integer, state text, lang text, heads text, words integer, kinds text, primary key(owner, site, word, address));
         create index if not exists qy_outline_at on qy_outline(owner, address, state);
         create table if not exists qy_linklist(owner text, site text, of text, day text, at integer, primary key(owner, site, of));
         create table if not exists qy_link(owner text, site text, of text, address text, target text, last_day text, primary key(owner, site, of, address, target));
@@ -171,7 +171,7 @@ class QueryDesk:
         if s.q.left(owner, t) < len(l): raise ValueError("plan_limit")
         s.db.execute("delete from qy_outline where owner=? and site=? and word=?", (owner, site, w))
         for i, a in enumerate(l):
-            s.db.execute("insert into qy_outline values(?,?,?,?,?,?,'waiting',null,null,null)", (owner, site, w, i, a, t))
+            s.db.execute("insert into qy_outline values(?,?,?,?,?,?,'waiting',null,null,null,null)", (owner, site, w, i, a, t))
             s.db.execute("insert or ignore into qy_wait(owner, site, address, why, tries, due) values(?,?,?,'outline',0,?)", (owner, s.q.host_of(a), a, t))
         s.db.commit()
 
@@ -181,14 +181,14 @@ class QueryDesk:
         """One read page. Its headings and length are kept, never its text."""
         if not s.db.execute("select 1 from qy_outline where owner=? and address=? and state='waiting'", (x["owner"], x["address"])).fetchone(): return
         got = s.q.check.reader({"do": "outline", "html": text}) if x["answer"]["status"] == 200 else None
-        s.db.execute("update qy_outline set state=?, lang=?, heads=?, words=? where owner=? and address=? and state='waiting'", ("read" if got else "not_read", got and got["lang"], json.dumps(got["headings"]) if got else None, got and got["words"], x["owner"], x["address"]))
+        s.db.execute("update qy_outline set state=?, lang=?, heads=?, words=?, kinds=? where owner=? and address=? and state='waiting'", ("read" if got else "not_read", got and got["lang"], json.dumps(got["headings"]) if got else None, got and got["words"], json.dumps(got["kinds"]) if got else None, x["owner"], x["address"]))
 
     def outlines(s, owner, site):
         out = {}
-        for w, a, st, lang, heads, n in s.db.execute("select word, address, state, lang, heads, words from qy_outline where owner=? and site=? order by asked desc, word, place", (owner, site)):
+        for w, a, st, lang, heads, n, kinds in s.db.execute("select word, address, state, lang, heads, words, kinds from qy_outline where owner=? and site=? order by asked desc, word, place", (owner, site)):
             o = out.setdefault(w, {"word": w, "waiting": 0, "closed": 0, "results": []})
             if st == "waiting": o["waiting"] += 1
-            elif st == "read": o["results"].append({"address": a, "lang": lang, "headings": json.loads(heads), "words": n})
+            elif st == "read": o["results"].append({"address": a, "lang": lang, "headings": json.loads(heads), "words": n, "kinds": json.loads(kinds or "[]"), **({"band": b["band"]} if (b := s.q.rivals.band(s.q.host_of(a))) else {})})
             else: o["closed"] += 1
         return list(out.values())
 

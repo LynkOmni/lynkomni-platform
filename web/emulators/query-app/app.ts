@@ -40,7 +40,7 @@ const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`statu
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const W2 = qsWorld(Math.floor(Date.now() / 1000));
 const V = new QueryView({
-  t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, month: (m) => new Intl.DateTimeFormat(C.locale(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1))), chip: (s) => chip(s),
+  t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, month: (m) => new Intl.DateTimeFormat(C.locale(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1))), chip: (s) => chip(s), land: (x) => { try { return new Intl.DisplayNames([C.locale()], { type: "region" }).of(x) ?? x; } catch { return x; } },
   money: (cents) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD" }).format(cents / 100),   // the sample bakery's figures are in dollars
   day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)),
 }, W2);
@@ -84,7 +84,7 @@ function main(): void {
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLElement, a = i.dataset?.["enter"]; if (e.key === "Enter" && a) { e.preventDefault(); KEYS.hide(); V.act(a); draw(); } });
   document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement & HTMLSelectElement;
     if (i.dataset?.["qcol"]) { V.column(i.dataset["qcol"] as "word" | "count", Number(i.value)); draw(); }
-    else if (i.dataset?.["qpick"]) { V.f[i.dataset["qpick"]] = i.value; if (["sendway", "lkof", "anfact", "wwword", "htword", "htkind"].includes(i.dataset["qpick"])) draw(); }
+    else if (i.dataset?.["qpick"]) { V.f[i.dataset["qpick"]] = i.value; if (["sendway", "lkof", "anfact", "wwword", "htword", "htkind", "fiorder", "fitag", "filand", "tgword"].includes(i.dataset["qpick"])) draw(); }
     else if (i.dataset?.["qfile"] === "log" && i.files?.[0]) void V.log(i.files[0]).then(draw);
     else if (i.hasAttribute?.("data-qfile") && i.files?.[0]) { const kind = i.dataset["qfile"] ?? ""; void i.files[0].arrayBuffer().then((b) => V.file(new Uint8Array(b), kind)).then(draw); } });
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); refit(); });

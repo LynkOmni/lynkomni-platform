@@ -104,9 +104,11 @@ class QueryStart:
         return site
 
     def history(s, owner, site):
+        """What was brought in, and first, under no tool name, each day's place from the business's own connected account."""
         s.q._site(owner, site); out = {}
         for t, k, w, c, day, v in s.db.execute("select tool, kind, word, country, day, value from qy_history where owner=? and site=? order by tool, kind, word, country, day", (owner, site)): out.setdefault((t, k), []).append({"word": w, "country": c, "day": day, "value": v})
-        return [{"tool": t, "kind": k, "rows": r} for (t, k), r in out.items()]
+        own = [{"word": w, "country": "", "day": day, "value": v} for w, day, v in s.db.execute("select word, day, (2*sum(place_x10*shows)+sum(shows))/(2*sum(shows)) from qy_place where owner=? and site=? and place_x10 is not null and shows>0 group by word, day order by word, day", (owner, site))]
+        return ([{"tool": "", "kind": "place", "rows": own}] if own else []) + [{"tool": t, "kind": k, "rows": r} for (t, k), r in out.items()]
 
     def months(s, owner, word):
         """How often a word was searched, month by month, one list for each tool and country; tools are never mixed."""

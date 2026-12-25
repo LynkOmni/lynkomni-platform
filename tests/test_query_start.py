@@ -92,6 +92,16 @@ class Start(unittest.TestCase):
             for _ in range(40): t += 60; self.q.check.step(t)
         self.assertEqual(self.q.check.inside("m", S), [{"from": f"https://{S}/cakes", "to": f"https://{S}/rye", "words": "rye bread"}, {"from": f"https://{S}/rye", "to": f"https://{S}/cakes", "words": "birthday cakes"}])
 
+    def test_the_own_account_day_by_day(self):
+        self.q.db.execute("update qy_site set google_ref='secret://x'"); self.q.keep.places("m", S, [("rye", "phone", "2026-12-23", 20, 300, 9), ("rye", "computer", "2026-12-23", 60, 100, 1), ("rye", "phone", "2026-12-24", 25, 10, 1)])
+        self.assertEqual(self.b.history("m", S), [{"tool": "", "kind": "place", "rows": [{"word": "rye", "country": "", "day": "2026-12-23", "value": 30}, {"word": "rye", "country": "", "day": "2026-12-24", "value": 25}]}])
+        self.q.end_google("m", S, "owner"); self.assertEqual(self.b.history("m", S), [], "it goes with the connection")
+
+    def test_labels_and_countries(self):
+        self.go("follow", words=["rye"]); self.assertEqual([self.go("tag", word=w, tag=t, on=o) for w, t, o in (("Rye", "Loaves", True), ("rye", " ", True), ("cake", "x", True), ("rye", "y" * 41, True))], ["accepted", "not_complete", "not_found", "not_complete"]); self.assertEqual(self.q.keep.tags("m", S), {"rye": ["Loaves"]})
+        self.assertEqual([self.go("figures", source="planner_file", country=c, rows=[["rye", n, "2026-12-01"]]) for c, n in (("RW", 90), ("KE", 40), ("rwanda", 1))], ["accepted", "accepted", "not_complete"]); self.go("figures", source="planner_file", rows=[["rye", 500, "2026-12-01"]])
+        self.assertEqual([(f.get("country"), f["value"]) for f in self.q.keep.figures("m", "rye")], [(None, 500), ("KE", 40), ("RW", 90)]); self.go("tag", word="rye", tag="Loaves", on=False); self.assertEqual(self.q.keep.tags("m", S), {})
+
     def test_the_sandbox_and_no_source(self):
         self.assertIsNone(self.b.report("m", S)); self.assertEqual(self.b.step(T), 0); r = self.read(P.SandboxPublicCopy()); self.assertEqual([x["site"] for x in r["sites"]], ["city-news.example"]); self.assertEqual(Q.QueryAutomations(None, self.q).open_copy("m", {}, T), None)
 

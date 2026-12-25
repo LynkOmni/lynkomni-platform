@@ -29,8 +29,8 @@ export function qyFinish(pages: QyPage[], site: QySiteFacts, front: string, visi
   return { health: qyHealth(r), asked: r.reduce((n, x) => n + x.asked, 0), pages: pages.length, findings: qyFirst(r.flatMap((x) => x.findings), (a) => { try { return visits[new URL(a).pathname] ?? 0; } catch { return 0; } }) };
 }
 /** What a page plan keeps of a page: its language, headings and length. */
-export function qyOutline(html: string): { lang: string; headings: string[]; words: number } {
-  const p = qyParts(html), h = p.tags.filter((t) => /^h[1-6]$/.test(t.name) && t.text).map((t) => t.text.slice(0, 200)); return { lang: (p.tags.find((t) => t.name === "html")?.attrs["lang"] ?? "").toLowerCase().split("-")[0]!, headings: [...new Set(h)].slice(0, 60), words: p.words.length };
+export function qyOutline(html: string): { lang: string; headings: string[]; words: number; kinds: string[] } {
+  const p = qyParts(html), h = p.tags.filter((t) => /^h[1-6]$/.test(t.name) && t.text).map((t) => t.text.slice(0, 200)); return { lang: (p.tags.find((t) => t.name === "html")?.attrs["lang"] ?? "").toLowerCase().split("-")[0]!, headings: [...new Set(h)].slice(0, 60), words: p.words.length, kinds: qyFacts({ address: "https://page.example/", status: 200, hops: 0, headers: {}, ms: 0, html }).data.map((d) => d.type).filter((x, i, l) => l.indexOf(x) === i).slice(0, 20) };
 }
 /** What is kept of a rival's page, and what changed since the time before. */
 export function qySeenNow(j: { address: string; status: number; hops: number; html: string; old: (QySeenPage & { heads: string[] }) | null }): { page: QySeenPage & { heads: string[] }; changes: QyChange[] } {

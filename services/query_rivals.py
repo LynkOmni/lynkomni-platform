@@ -100,7 +100,8 @@ class QueryRivals:
     def month(s, now=None):
         """The new month's popularity steps for every website somebody follows here. A website that is not in the list says so."""
         if not s.bands: return 0
-        m = s.bands.month(); hosts = [h for h, in s.db.execute("select rival from qy_rival union select site from qy_site order by 1")]
+        m = s.bands.month(); hosts = {h for h, in s.db.execute("select rival from qy_rival union select site from qy_site")} | {s.q.host_of(a) for a, in s.db.execute("select distinct address from qy_outline where state='read'")}
+        hosts = sorted(h for h in hosts if h)
         hosts = [h for h in hosts if not s.db.execute("select 1 from qy_band where host=? and month=?", (h, m)).fetchone()]
         if not hosts: return 0
         got = s.bands.bands(hosts)

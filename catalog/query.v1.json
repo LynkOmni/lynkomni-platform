@@ -2994,5 +2994,12 @@
   "head_worth": 4,
   "text_worth": 1,
   "near_pct": 40
+ },
+ "hard": {
+  "easy": 35,
+  "hard": 65,
+  "most_pct": 3,
+  "tags_most": 50,
+  "tag_letters": 40
  }
 }

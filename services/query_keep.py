@@ -17,7 +17,7 @@ REG = Q.REG
 WORDS = REG["keywords"]
 OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
-KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft"}
+KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research"}
 
 
 def norm(raw):
@@ -75,14 +75,15 @@ class Refused(ValueError): pass
 
 
 class QueryKeep:
-    TABLES = ("qy_word", "qy_fig", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log")
+    TABLES = ("qy_word", "qy_tag", "qy_fig", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
         s.db.executescript("""
         create table if not exists qy_word(owner text, site text, word text, at integer, primary key(owner, site, word));
-        create table if not exists qy_fig(owner text, word text, source text, day text, value integer, primary key(owner, word, source, day));
+        create table if not exists qy_fig(owner text, word text, source text, day text, value integer, country text, primary key(owner, word, source, day, country));
         create table if not exists qy_place(owner text, site text, word text, device text, day text, place_x10 integer, shows integer, clicks integer, primary key(owner, site, word, device, day));
+        create table if not exists qy_tag(owner text, site text, word text, tag text, primary key(owner, site, word, tag));
         create table if not exists qy_client(owner text, id text, name text, send integer, primary key(owner, id));
         create table if not exists qy_goal(owner text, site text, kind text, word text, target integer, by_day text, at integer, state text, gone integer default 0, primary key(owner, site, kind, word));
         create table if not exists qy_change(owner text, device text, seq integer, state text, why text, primary key(owner, device, seq));
@@ -136,19 +137,37 @@ class QueryKeep:
         s.db.executemany("insert into qy_word values(?,?,?,?)", [(owner, site, w, at) for w in new[:room]])
         return site
 
+    def _tag(s, owner, d, at, now):
+        """A person's own label on a followed word."""
+        site, w, tag = s._own(owner, d["site"]), norm(d["word"]), " ".join(d["tag"].split())
+        if not tag or len(tag) > REG["hard"]["tag_letters"]: raise Refused("not_complete")
+        if not s.db.execute("select 1 from qy_word where owner=? and site=? and word=?", (owner, site, w)).fetchone(): raise Refused("not_found")
+        if not d["on"]: s.db.execute("delete from qy_tag where owner=? and site=? and word=? and tag=?", (owner, site, w, tag)); return site
+        have = {t for t, in s.db.execute("select distinct tag from qy_tag where owner=? and site=?", (owner, site))}
+        if len(have | {tag}) > REG["hard"]["tags_most"]: raise Refused("plan_limit")
+        s.db.execute("insert or ignore into qy_tag values(?,?,?,?)", (owner, site, w, tag))
+        return site
+
+    def tags(s, owner, site):
+        out = {}
+        for w, t in s.db.execute("select word, tag from qy_tag where owner=? and site=? order by word, tag", (owner, site)): out.setdefault(w, []).append(t)
+        return out
+
     def _unfollow(s, owner, d, at, now):
         site, w = s._own(owner, d["site"]), norm(d["word"])
         if not s.db.execute("delete from qy_word where owner=? and site=? and word=?", (owner, site, w)).rowcount: raise Refused("not_found")
+        s.db.execute("delete from qy_tag where owner=? and site=? and word=?", (owner, site, w))
         s.db.execute("update qy_goal set gone=1, at=? where owner=? and site=? and kind='place' and word=?", (at, owner, site, w))
         return site
 
     def _figures(s, owner, d, at, now):
         """Rows of the business's own file: word, whole number, day. A newer reading of the same day replaces the old one."""
-        src, rows = d["source"], d["rows"]
+        src, rows, land = d["source"], d["rows"], d.get("country") or ""
+        if not re.fullmatch(r"([A-Z]{2})?", land): raise Refused("not_complete")
         if src not in ("planner_file", "by_hand"): raise Refused("not_allowed")
         if not isinstance(rows, list) or not 0 < len(rows) <= MOST_ROWS: raise Refused("too_many")
         if any(fault(w) or not _whole(n) or not _day(day) for w, n, day in rows): raise Refused("not_complete")
-        s.db.executemany("insert into qy_fig values(?,?,?,?,?) on conflict do update set value=excluded.value", [(owner, norm(w), src, day, n) for w, n, day in rows])
+        s.db.executemany("insert into qy_fig values(?,?,?,?,?,?) on conflict do update set value=excluded.value", [(owner, norm(w), src, day, n, land) for w, n, day in rows])
         return src
 
     def _goal(s, owner, d, at, now):
@@ -196,7 +215,7 @@ class QueryKeep:
 
     def figures(s, owner, word):
         """The latest figure of each source with its day; sources that disagree are both shown."""
-        return [{"source": a, "day": b, "value": c} for a, b, c in s.db.execute("select source, max(day), value from qy_fig where owner=? and word=? group by source order by source", (owner, norm(word)))]
+        return [{"source": a, "day": b, "value": c, **({"country": k} if k else {})} for a, b, c, k in s.db.execute("select source, max(day), value, country from qy_fig where owner=? and word=? group by source, country order by source, country", (owner, norm(word)))]
 
     def _place(s, owner, site, word):
         """The latest day's place: over all devices, weighed by how often the page was shown."""
@@ -235,7 +254,7 @@ class QueryKeep:
         month, out = int(_today(Q._now(now))[5:7]), []
         for w, in s.db.execute("select distinct word from qy_word where owner=? order by word", (owner,)).fetchall():
             for src in OWN:
-                x = season({d[:7]: v for d, v in s.db.execute("select day, value from qy_fig where owner=? and word=? and source=? order by day", (owner, w, src))})
+                x = season({d[:7]: v for d, v in s.db.execute("select day, value from qy_fig where owner=? and word=? and source=? and country='' order by day", (owner, w, src))})
                 if x and month in x["prepare"]: out.append({"word": w, "peak": x["peaks"][x["prepare"].index(month)]}); break
             else:                                                       # figures brought from an earlier tool, each tool and country by itself
                 for l in s.q.begin.months(owner, w):
