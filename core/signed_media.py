@@ -285,14 +285,25 @@ class Check:
                 return after[0]
         return max(last + 1, min(n, len(names)))
 
+    def take(self):
+        """The answers that will not change any more, once. For a recorder that never ends."""
+        out = [p for p in self.parts if "waits" not in p]
+        self.parts = [p for p in self.parts if "waits" in p]
+        return out
+
     def done(self):
         """The whole answer. Pieces after the last signature are said to be unsigned, never guessed."""
         for p in self.parts:
             if p.pop("waits", None):
                 p["state"] = "changed"
         loose = self.loose + sum(k != "note" for k, _ in self._wait)
-        state = "not_signed" if not self.parts else "changed" if any(p["state"] == "changed" for p in self.parts) else "missing" if any(p["state"] == "missing" for p in self.parts) else "right"
-        return {"state": state, "known": self.known if self.parts else None, "camera": self.camera, "certificates": self.prints, "parts": self.parts, "unsigned_end": loose}
+        return {"state": worst(self.parts) or "not_signed", "known": self.known if self.parts else None, "camera": self.camera, "certificates": self.prints, "parts": self.parts, "unsigned_end": loose}
+
+
+def worst(parts):
+    """The least good of some answers, or None when nothing was signed."""
+    had = {p["state"] for p in parts}
+    return next((s for s in ("changed", "missing", "right") if s in had), None)
 
 
 def check(codec, nals, trusted=None):

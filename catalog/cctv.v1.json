@@ -207,7 +207,8 @@
    "moved": 15,
    "blurred": 10,
    "weak_password": 10,
-   "old_software": 5
+   "old_software": 5,
+   "signature": 30
   }
  },
  "requests": {
@@ -507,6 +508,9 @@
   "mask_removed",
   "blur_set",
   "blur_lifted",
+  "signature_wrong",
+  "signer_changed",
+  "signer_trusted",
   "access_given",
   "access_ended",
   "looked",

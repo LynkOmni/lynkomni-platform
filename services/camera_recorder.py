@@ -10,6 +10,7 @@ import threading
 import time
 
 from core import onvif as O
+from core import signed_media as S
 from core import video as V
 from services.camera_connect import Stream
 
@@ -18,14 +19,15 @@ with open(os.path.join(O.ROOT, "catalog", "cctv.v1.json"), encoding="utf-8") as 
 
 
 class Recorder:
-    """One camera's recording. told(kind, facts): "piece" {camera, start, end, bytes, digest, file, lost}, "ok" and "offline" {camera, why}.
+    """One camera's recording. told(kind, facts): "piece" {camera, start, end, bytes, digest, file, lost,
+    signed: what the camera's own signature says about the groups that ended in it, or None, signer}, "ok" and "offline" {camera, why}.
     Times are the recorder's own clock in whole seconds, the way every other service counts them."""
-    def __init__(self, camera, connection, url, folder, told, now=time.time, piece_s=None):
+    def __init__(self, camera, connection, url, folder, told, now=time.time, piece_s=None, trusted=None):
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", camera):
             raise ValueError("a camera's own id")
         self.camera, self.con, self.url, self.told, self.now = camera, connection, url, told, now
         self.dir, self.piece_s, self.stop_, self.state = os.path.join(folder, camera), piece_s or RECORD["piece_s"], threading.Event(), ""
-        self.on = None
+        self.on, self.trusted, self.signs = None, trusted, None
         os.makedirs(self.dir, exist_ok=True)
         for name in os.listdir(self.dir):                # what was being written when the power went is not a whole piece
             if name.endswith(".part"):
@@ -70,6 +72,7 @@ class Recorder:
     def _pieces(self, s):
         """Writes one file after another, each beginning with a picture that stands by itself, so each plays alone. Gives after each picture."""
         P, part, rate = V.Pictures(s.track["codec"]), None, s.track["rate"]
+        self.signs = S.Check(s.track["codec"], self.trusted)
         try:
             while not self.stop_.is_set():
                 for x in P.feed(s.packet()):
@@ -91,6 +94,8 @@ class Recorder:
                     if part["wait"] and x["t"] - part["wait"][0]["t"] >= rate:
                         self._flush(part, x["t"])             # once a second, so a cut in the power loses a second and no more
                     part["wait"].append(x)
+                    for n in x["parts"]:
+                        self.signs.feed(n)
                     yield x
         finally:
             if part:
@@ -117,4 +122,9 @@ class Recorder:
         part["f"].close()
         os.replace(part["file"] + ".part", part["file"])
         long = max(1, -(-(until - part["first"]) // rate))
-        self.told("piece", {"camera": self.camera, "start": part["begun"], "end": part["begun"] + long, "bytes": part["bytes"], "digest": part["sum"].hexdigest(), "file": part["file"], "lost": part["P"].lost - part["lost"]})
+        self.told("piece", {"camera": self.camera, "start": part["begun"], "end": part["begun"] + long, "bytes": part["bytes"], "digest": part["sum"].hexdigest(), "file": part["file"], "lost": part["P"].lost - part["lost"], **self._signed()})
+
+    def _signed(self):
+        c = self.signs
+        said = S.worst(c.take())
+        return {"signed": said, "signer": {**(c.camera or {"maker": "", "serial": "", "software": ""}), "certificate": c.prints[-1] if c.prints else "", "known": c.known == "trusted"} if said else None}

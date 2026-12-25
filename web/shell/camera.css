@@ -19,3 +19,4 @@
 .cv-story { list-style: none; margin: 0; padding: 0; } .cv-story li { display: flex; flex-direction: column; gap: 4px; padding-block: 8px; border-inline-start: 3px solid var(--brand-ink); padding-inline-start: 12px; overflow-wrap: anywhere; } .cv-line { display: grid; gap: 8px; padding-block: 12px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: anywhere; } .cv-line:last-child { border-block-end: 0; }
 .cv-line p { margin: 0; }
 .cv-pic .cv-blurred { fill: var(--text-secondary); opacity: 0.45; filter: blur(14px); }
+.cv-code { display: block; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; color: var(--text-primary); }
