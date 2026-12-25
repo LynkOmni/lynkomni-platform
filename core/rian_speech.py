@@ -10,7 +10,7 @@ _CLOSE = re.compile("[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]")
 
 def units(text):
     """What is counted: the words without marks and capitals, or the letters where a language writes without spaces."""
-    t = unicodedata.normalize("NFKC", text).lower()
+    t = re.sub("[\u064b-\u0652\u0670]", "", unicodedata.normalize("NFKC", text).lower().replace("\u200c", " "))   # vowel marks are optional in Arabic script, and a half space parts a word like a whole one
     t = "".join(c if unicodedata.category(c)[0] in "LMN" else "" if c in "'\u2019\u02bc\u02bb" or unicodedata.category(c) == "Cf" else " " for c in t)
     return [c for c in t if not c.isspace()] if _CLOSE.search(t) else t.split()
 

@@ -24,6 +24,8 @@ class RianSpeech(unittest.TestCase):
         self.assertEqual((0, 4), S.wrong("The rent is due!", "the RENT is due"))
         self.assertEqual((2, 5), S.wrong("pay 500 francs on Monday", "pay 900 francs Monday"))      # one changed, one left out
         self.assertEqual((1, 6), S.wrong("明天付房租吧", "明天付房租"))                                  # letters, where words are not parted
+        self.assertEqual((0, 2), S.wrong("عاصفة مُسماة", "عاصفة مسماة"))
+        self.assertEqual((0, 2), S.wrong("می\u200cشود", "می شود"))
         self.assertEqual((0, 2), S.wrong("L'été arrive", "l’été arrive"))
         self.assertEqual({"clips": 1, "errors_bp": 4000, "opens": False}, S.score([("pay 500 francs on Monday", "pay 900 francs Monday")]))
 
