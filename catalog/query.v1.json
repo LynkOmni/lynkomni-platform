@@ -2574,7 +2574,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts season"
+   "implemented_by": "services/query.py season"
   },
   {
    "id": "query-free-and-paid",
@@ -2600,15 +2600,15 @@
    "family": "lynkquery",
    "min_tier": "pro",
    "trigger": "schedule:monthly",
-   "action": "Send each client its own report on the 1st, once, with its own logo",
-   "level": "auto",
+   "action": "Prepare each client's own report on the 1st, once, with its websites only, for a person to send",
+   "level": "draft",
    "assist": null,
    "touches": [],
-   "customer_message": true,
+   "customer_message": false,
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts client_reports",
+   "implemented_by": "services/query.py client_reports",
    "consent": "opt_in"
   },
   {
@@ -2627,6 +2627,23 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "ts/src/queryauto.ts source_stopped"
+  },
+  {
+   "id": "query-goals",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Tell the owner once when a goal is reached, or when its day has passed without it",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py goals"
   }
  ],
  "connections": [

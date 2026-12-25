@@ -3,21 +3,126 @@
  "agreed": "2026-12-25 (owner: LynkQuery approved in full; interconnected, internally and externally)",
  "rule": "LynkQuery's part of LynkAPI, ready for the shared lists. Once the family lynkquery is registered, Lynk Build M moves row into catalog/apis.v1.json (apis) and every part of fields into the part of the same name in catalog/api-fields.v1.json, and adds register(p) of services/query_api.py to services/api_routes.py; then this file goes. An app reads and asks; it never approves a fix, puts one live, connects Google or switches the counter on: those are a person's.",
  "row": {
-  "id": "query", "family": "lynkquery", "name": "LynkQuery API",
-  "can": "Your websites and how they are, pages waiting to be read, what each page answered, visits as totals by day, page, source or device, words searched on your website from 5 times up, and the fixes waiting for a person; never who a visitor was, never a rival's private figures",
-  "usage": "plan_limits", "build_section": 12, "scopes": ["websites.read", "websites.write", "pages.read", "visits.read", "searches.read", "fixes.read"], "own_account": true
+  "id": "query",
+  "family": "lynkquery",
+  "name": "LynkQuery API",
+  "can": "Your websites and how they are, pages waiting to be read, what each page answered, visits as totals by day, page, source or device, words searched on your website from 5 times up, the words you follow with your place in search, your goals, and the fixes waiting for a person; never who a visitor was, never a rival's private figures",
+  "usage": "plan_limits",
+  "build_section": 12,
+  "scopes": [
+   "websites.read",
+   "websites.write",
+   "pages.read",
+   "visits.read",
+   "searches.read",
+   "fixes.read",
+   "words.read",
+   "words.write",
+   "goals.read"
+  ],
+  "own_account": true
  },
  "fields": {
   "gives": {
-   "query:websites.read": {"id": "text", "address": "text", "proven": "yesno", "counter": "yesno", "state": "text", "pages_waiting": "whole", "pages_left_this_month": "whole"},
-   "query:pages.read": {"id": "text", "website": "text", "read_at": "time", "closed_by_robots": "yesno", "status": "whole?", "sent_on_times": "whole?", "milliseconds": "whole?", "bytes": "whole?"},
-   "query:visits.read": {"id": "text", "website": "text", "by": "text", "part": "text", "visits": "whole", "views": "whole"},
-   "query:searches.read": {"id": "text", "website": "text", "word": "text", "found": "yesno", "times": "whole"},
-   "query:fixes.read": {"id": "text", "kind": "text", "state": "text", "made_at": "time", "from": "text?", "to": "text?"}
+   "query:websites.read": {
+    "id": "text",
+    "address": "text",
+    "proven": "yesno",
+    "counter": "yesno",
+    "state": "text",
+    "pages_waiting": "whole",
+    "pages_left_this_month": "whole"
+   },
+   "query:pages.read": {
+    "id": "text",
+    "website": "text",
+    "read_at": "time",
+    "closed_by_robots": "yesno",
+    "status": "whole?",
+    "sent_on_times": "whole?",
+    "milliseconds": "whole?",
+    "bytes": "whole?"
+   },
+   "query:visits.read": {
+    "id": "text",
+    "website": "text",
+    "by": "text",
+    "part": "text",
+    "visits": "whole",
+    "views": "whole"
+   },
+   "query:searches.read": {
+    "id": "text",
+    "website": "text",
+    "word": "text",
+    "found": "yesno",
+    "times": "whole"
+   },
+   "query:fixes.read": {
+    "id": "text",
+    "kind": "text",
+    "state": "text",
+    "made_at": "time",
+    "from": "text?",
+    "to": "text?"
+   },
+   "query:words.read": {
+    "id": "text",
+    "website": "text",
+    "word": "text",
+    "followed_since": "time",
+    "place_x10": "whole?"
+   },
+   "query:words.write": {
+    "id": "text",
+    "website": "text",
+    "word": "text",
+    "followed_since": "time",
+    "place_x10": "whole?"
+   },
+   "query:goals.read": {
+    "id": "text",
+    "website": "text",
+    "kind": "text",
+    "word": "text?",
+    "target": "whole",
+    "now_x10": "whole?",
+    "by_day": "text",
+    "state": "text"
+   }
   },
-  "takes": {"query:websites.write": {"address": "text"}},
-  "changes": {"query:websites.write": {"pages": "list"}},
-  "samples": {"query:websites.write": {"address": "https://bakery.example.com"}, "query:websites.write change": {"pages": ["https://bakery.example.com/rye"]}}
+  "takes": {
+   "query:websites.write": {
+    "address": "text"
+   },
+   "query:words.write": {
+    "website": "text",
+    "word": "text"
+   }
+  },
+  "changes": {
+   "query:websites.write": {
+    "pages": "list"
+   }
+  },
+  "samples": {
+   "query:websites.write": {
+    "address": "https://bakery.example.com"
+   },
+   "query:websites.write change": {
+    "pages": [
+     "https://bakery.example.com/rye"
+    ]
+   },
+   "query:words.write": {
+    "website": "bakery.example.com",
+    "word": "rye bread"
+   }
+  }
  },
- "limits": {"pages_at_once": 100, "days_most": 400, "days_usual": 30}
+ "limits": {
+  "pages_at_once": 100,
+  "days_most": 400,
+  "days_usual": 30
+ }
 }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9zar1GlRanwKWapUT196ptnq5dKyiTq1em8f98m++8w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-iouat6+BdHhxuKsUM1S/B54SlsNE1bqleqI2/nSbakE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQuery</title>
 <meta name="description" content="Interactive emulator of LynkQuery on a person's own phone, tablet or computer: three things to do this week, website checks, words people search, rankings, links and rivals, AI answers, visitors and fixes waiting for a yes.">
@@ -632,6 +632,7 @@ body { margin: 0; min-height: 100vh; }
 .qv-pick input:focus-visible + .qv-btn { outline: 3px solid var(--brand-ink); outline-offset: 2px; }
 .qv-send { display: grid; gap: 12px; }
 .qv-lvl.good { background: var(--status-success-bg); color: var(--status-success-text); }
+.qv-state { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
 /* The LynkOmni footer (blueprint section 26): the main footer on websites and web apps, the one-line short footer inside
    apps. Design tokens only; logical properties so right-to-left mirrors; text wraps in every language. */
@@ -10818,6 +10819,10 @@ class QyMoveIn {
 
 const qyNo = (why) => ({ ok: false, why });
 const qyGoalState = (g, now, today) => (now !== null && (g.kind === "place" ? now <= g.target : now >= g.target) ? "reached" : today > g.by_day ? "missed" : now === null ? "no_data" : "going");
+const qyClientId = (name) => { let h = 0x811c9dc5, k = 0x9e3779b9; for (const c of name.toLowerCase().replace(/\s+/g, " ")) {
+    h = Math.imul(h ^ c.codePointAt(0), 0x01000193);
+    k = Math.imul(k ^ h, 0x5bd1e995);
+} return `c${(h >>> 0).toString(36)}${(k >>> 0).toString(36)}`; };
 class LiveQuery {
     plan;
     now;
@@ -10843,6 +10848,20 @@ class LiveQuery {
         this.doors = doors;
         this.people.set(owner, "owner");
     }
+    changes = [];
+    change(kind, data) { this.changes.push({ seq: this.changes.length + 1, at: this.now(), kind, data, state: "queued", why: null }); }
+    send() { const l = this.online ? this.changes.filter((c) => c.state === "queued" || c.state === "sent") : []; for (const c of l)
+        c.state = "sent"; return l.map((c) => ({ ...c })); }
+    answered(l) { for (const a of l) {
+        const c = this.changes.find((x) => x.seq === a.seq);
+        if (c && c.state === "sent") {
+            c.state = a.state;
+            c.why = a.why;
+        }
+    } }
+    bring(by, rows, day) { const w = this.may(by, "research"); if (w)
+        return qyNo(w); if (!rows.length)
+        return qyNo("needs_reason"); this.change("figures", { source: "planner_file", rows: rows.map(([word, n]) => [word, n, day]) }); this.note(by, "figures", String(rows.length)); return { ok: true }; }
     role(who) { return this.people.get(who) ?? null; }
     may(who, right) { const r = this.people.get(who); return !r ? "not_a_member" : QUERY_REG.roles[right].includes(r) ? null : "not_allowed"; }
     note(who, what, about) { this.log.push({ at: this.now(), who, what, about }); }
@@ -10880,6 +10899,7 @@ class LiveQuery {
             return qyNo("plan_limit");
         this.sites.set(id, { id, address: new URL(a).origin + "/", proven: false, client, google: null });
         this.note(by, "website_added", id);
+        this.change("site", { address, client });
         return { ok: true, id };
     }
     static mark(business, site) { let h = 0x811c9dc5, k = 0x9e3779b9; for (const c of `${business}\n${site}`) {
@@ -10911,7 +10931,8 @@ class LiveQuery {
         l.add(k);
         added++;
         room--;
-    } return { ok: true, added, full }; }
+    } if (added)
+        this.change("follow", { site, words }); return { ok: true, added, full }; }
     followed(site) { return [...(this.words.get(site) ?? [])]; }
     see(who, site) { const w = this.may(who, "read"), s = this.sites.get(site); if (w)
         return qyNo(w); const c = s?.client ? this.clients.get(s.client) : null; if (this.role(who) === "client" && !c?.people.has(who)) {
@@ -10923,7 +10944,7 @@ class LiveQuery {
     addClient(by, name, logo) { const w = this.may(by, "clients"); if (w)
         return qyNo(w); const said = name.trim(); if (!said)
         return qyNo("needs_reason"); if ([...this.clients.values()].some((c) => c.name.toLowerCase() === said.toLowerCase()))
-        return qyNo("already_done"); const id = `c${++this.n}`; this.clients.set(id, { id, name: said, logo, people: new Set(), send: true }); return { ok: true, id }; }
+        return qyNo("already_done"); const id = qyClientId(said); this.change("client", { id, name: said }); this.clients.set(id, { id, name: said, logo, people: new Set(), send: true }); return { ok: true, id }; }
     letIn(by, client, who) { const w = this.may(by, "clients"); if (w)
         return qyNo(w); const c = this.clients.get(client); if (!c)
         return qyNo("not_found"); if (this.people.has(who) && this.people.get(who) !== "client")
@@ -10950,10 +10971,10 @@ class LiveQuery {
         return qyNo("not_found"); if (!Number.isSafeInteger(g.target) || g.target < 1 || (g.kind === "place" && g.target > 100) || g.by_day <= new Date(this.now() * 1000).toISOString().slice(0, 10))
         return qyNo("wrong_state"); const word = g.kind === "place" ? qyNorm(g.word) : null; for (const [k, o] of this.goals)
         if (o.site === g.site && o.kind === g.kind && o.word === word)
-            this.goals.delete(k); const id = `g${++this.n}`; this.goals.set(id, { ...g, word, id }); this.note(by, "goal_set", id); return { ok: true, id }; }
+            this.goals.delete(k); const id = `g${++this.n}`; this.goals.set(id, { ...g, word, id }); this.note(by, "goal_set", id); this.change("goal", { site: g.site, kind: g.kind, word, target: g.target, by_day: g.by_day }); return { ok: true, id }; }
     removeGoal(by, id) { const w = this.may(by, "research"); if (w)
-        return qyNo(w); if (!this.goals.delete(id))
-        return qyNo("not_found"); this.note(by, "goal_removed", id); return { ok: true }; }
+        return qyNo(w); const g = this.goals.get(id); if (!g)
+        return qyNo("not_found"); this.goals.delete(id); this.change("goal_out", { site: g.site, kind: g.kind, word: g.word }); this.note(by, "goal_removed", id); return { ok: true }; }
     check(who, site, pages, whole, visits = () => 0) {
         const w = this.may(who, "research");
         if (w)
@@ -11082,7 +11103,6 @@ function qyMonth(rows) {
 
 
 
-
 const QY_WAIT_DAYS = 28;
 const QY_AUTO = {
     three_things: (l) => { const r = qyThree(l); return r.length ? r : null; },
@@ -11095,10 +11115,7 @@ const QY_AUTO = {
     wrong_answer: (w, today, again) => { if (w.state !== "sent" && w.state !== "still_wrong")
         return null; if (today < w.check_again)
         return null; const n = qyCheckAgain(w, again); return n.state === w.state ? null : n; },
-    season: (words, month) => { const r = words.flatMap((w) => { const s = qySeason(w.months), i = s.prepare.indexOf(month); return i < 0 ? [] : [{ word: w.word, peak: s.peaks[i] }]; }); return r.length ? r : null; },
     free_and_paid: (paid, own) => { const first = new Set(own.filter((o) => o.position_x10 <= 15).map((o) => o.word)), words = paid.filter((p) => p.spend > 0 && first.has(p.word)).sort((a, b) => b.spend - a.spend || (a.word < b.word ? -1 : 1)); return words.length ? { state: "draft", words, spend: words.reduce((s, w) => s + w.spend, 0) } : null; },
-    client_reports: (q, today, figures) => { if (!today.endsWith("-01"))
-        return null; const d = new Date(Date.parse(`${today}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 7), r = q.reports(d, figures); return r.length ? r : null; },
     source_stopped: (q, last, today) => { const out = []; for (const [s, d] of Object.entries(last))
         if (Date.parse(today) - Date.parse(d) > 7 * 86_400_000 && q.sourceState(s).state === "working") {
             q.stopSource(s, d);
@@ -11140,6 +11157,8 @@ function qsWorld(now) {
     const side = (shows, clicks, position_x10) => ({ shows, clicks, position_x10, counted: null });
     const drop = [{ page: "/cakes", before: side(4_000, 420, 62), after: side(300, 60, 190), status: 200, hidden: true }, { page: "/rye", before: side(3_000, 400, 12), after: side(2_100, 280, 12), status: 200, hidden: false }, { page: "/order", before: side(900, 80, 45), after: side(900, 74, 46), status: 200, hidden: false }];
     const things = [{ id: "cakes", kind: "fix", worth: 540_000, minutes: 2, what: "qy_thing_cakes" }, { id: "rye", kind: "write", worth: 180_000, minutes: 10, what: "qy_thing_rye" }, { id: "links", kind: "link", worth: 90_000, minutes: 15, what: "qy_thing_links" }, { id: "advert", kind: "advert", worth: 60_000, minutes: 20, what: "qy_thing_advert" }];
+    live.send();
+    live.answered(live.changes.map((c) => ({ seq: c.seq, state: "accepted", why: null }))); // the sample's own start is already with the cloud
     return { today: new Date(now * 1000).toISOString().slice(0, 10), live, site, pages, health: qyHealth(r), findings, asked: r.reduce((n, x) => n + x.asked, 0), things, words, drop, told };
 }
 
@@ -12057,11 +12076,11 @@ class QueryView {
         else if (k === "rows")
             this.found(this.f["rows"] ?? "");
         else if (k === "bring" && this.table) {
-            if (!["owner", "manager", "staff"].includes(q.role(this.who) ?? "")) {
-                said({ ok: false, why: "not_allowed" }, "");
+            const g = qyReadTable(this.table).good, r = q.bring(this.who, [...g], this.w.today);
+            if (!r.ok) {
+                said(r, "");
                 return;
             }
-            const g = qyReadTable(this.table).good;
             this.join([...g]);
             this.table = null;
             this.f["rows"] = "";
@@ -12105,8 +12124,9 @@ class QueryView {
         const t = this.c.t, q = this.w.live, wait = [...q.fixes.values()].filter((x) => x.state === "draft").length;
         return `<div class="qv"><header class="qv-head"><div><p class="qv-name">LynkQuery</p><p class="qv-sub">${qvEsc(t("qy_plain"))}</p></div>${this.c.host ? "" : this.btn("line", t(q.online ? "qy_go_offline" : "qy_go_online"))}</header>
 <nav class="qv-nav tabs" aria-label="${qvEsc(t("qy_menu"))}" data-order="fixed" data-why="most_used">${QY_PAGES.map((p) => `<button type="button" data-qy="go:${p}"${p === this.page ? ` aria-current="page"` : ""}>${qvEsc(t(`qy_p_${p}`))}${p === "approve" && wait ? ` <span class="qv-n">${this.c.num(wait)}</span>` : ""}</button>`).join("")}</nav>
-${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">${qvEsc(this.note.text)}</p>` : ""}<main class="qv-page" id="qv-page">${this[this.page]()}${this.c.host && this.doc("en", "ltr") ? outputsHtml((k) => t(k), qvEsc, "out", "qv-btn soft").replace(/data-act=/g, "data-qy=") + this.sendHtml() : ""}</main></div>`;
+${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">${qvEsc(this.note.text)}</p>` : ""}${this.waiting()}<main class="qv-page" id="qv-page">${this[this.page]()}${this.c.host && this.doc("en", "ltr") ? outputsHtml((k) => t(k), qvEsc, "out", "qv-btn soft").replace(/data-act=/g, "data-qy=") + this.sendHtml() : ""}</main></div>`;
     }
+    waiting() { const l = this.w.live.changes, one = (s) => { const n = l.filter((c) => c.state === s).length; return n && this.c.chip ? `${this.c.chip(s)} <span class="qv-n">${this.c.num(n)}</span>` : ""; }, h = [one("queued"), one("sent"), one("failed")].filter(Boolean).join(" "); return h ? `<p class="qv-state" role="status">${h}</p>` : ""; }
     home() {
         const t = this.c.t, w = this.w, q = w.live, l = QY_AUTO.three_things(w.things) ?? [], go = { fix: "approve", write: "words", link: "links", advert: "words", answer: "answers" };
         return `<div class="qv-cols">${this.card(t("qy_three"), `<ol class="qv-three">${l.map((x) => `<li><b>${qvEsc(t(x.what))}</b><span>${qvEsc(t("qy_worth", { money: this.c.money(x.worth), n: x.minutes }))}</span>${this.btn(`go:${go[x.kind]}`, t("qy_open"), "main")}</li>`).join("")}</ol>`, t("qy_three_sub"))}
@@ -12212,11 +12232,12 @@ const icon = (id) => `<span class="ic" aria-hidden="true">${DATA.icons[id] ?? ""
 const chip = (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el)
     el.innerHTML = LOG.html(esc, chip, t("no_events")); });
+const W2 = qsWorld(Math.floor(Date.now() / 1000));
 const V = new QueryView({
     t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, month: (m) => new Intl.DateTimeFormat(C.locale(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1))), chip: (s) => chip(s),
     money: (cents) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD" }).format(cents / 100), // the sample bakery's figures are in dollars
     day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)),
-}, qsWorld(Math.floor(Date.now() / 1000)));
+}, W2);
 const el = () => $("#screen");
 const WAIT = new PageWait();
 const PATH = "/search-research";
@@ -12300,6 +12321,14 @@ function main() {
     window.setInterval(() => {
         S.ticks += 1;
         LOG.tick(S.online, false, S.ticks, () => undefined);
+        if (S.online && S.ticks % 5 === 0) {
+            const l = W2.live.send();
+            if (l.length) {
+                W2.live.answered(l.map((c) => ({ seq: c.seq, state: "accepted", why: null })));
+                if (!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? ""))
+                    draw();
+            }
+        }
         const sent = V.sends.items.find((x) => x.state === "sent");
         if (sent && S.online && S.ticks % 5 === 0) {
             V.sends.cloudAnswer(sent.id, "accepted");

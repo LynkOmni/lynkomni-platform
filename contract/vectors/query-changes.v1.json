@@ -1,0 +1,93 @@
+{
+ "note": "What a device sends to LynkQuery's cloud, in order. The device (ts/src/querylive.ts) must write exactly this and the cloud (services/query_keep.py) must accept all of it.",
+ "changes": [
+  {
+   "seq": 1,
+   "at": 1798156800,
+   "kind": "site",
+   "data": {
+    "address": "ama-cafe.example",
+    "client": null
+   }
+  },
+  {
+   "seq": 2,
+   "at": 1798156800,
+   "kind": "follow",
+   "data": {
+    "site": "ama-cafe.example",
+    "words": [
+     "Mandazi",
+     "rye bread"
+    ]
+   }
+  },
+  {
+   "seq": 3,
+   "at": 1798156800,
+   "kind": "client",
+   "data": {
+    "id": "c2qnga019jv3t",
+    "name": "Hill Bread"
+   }
+  },
+  {
+   "seq": 4,
+   "at": 1798156800,
+   "kind": "site",
+   "data": {
+    "address": "hill.example",
+    "client": "c2qnga019jv3t"
+   }
+  },
+  {
+   "seq": 5,
+   "at": 1798156800,
+   "kind": "figures",
+   "data": {
+    "source": "planner_file",
+    "rows": [
+     [
+      "mandazi",
+      1300,
+      "2026-12-25"
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 6,
+   "at": 1798156800,
+   "kind": "goal",
+   "data": {
+    "site": "ama-cafe.example",
+    "kind": "place",
+    "word": "mandazi",
+    "target": 3,
+    "by_day": "2027-03-31"
+   }
+  },
+  {
+   "seq": 7,
+   "at": 1798156800,
+   "kind": "goal",
+   "data": {
+    "site": "ama-cafe.example",
+    "kind": "visits",
+    "word": null,
+    "target": 500,
+    "by_day": "2027-03-31"
+   }
+  },
+  {
+   "seq": 8,
+   "at": 1798156800,
+   "kind": "goal_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "kind": "place",
+    "word": "mandazi"
+   }
+  }
+ ]
+}

@@ -179,20 +179,23 @@ class QueryCloud:
         create table if not exists qy_key(site_key text primary key, owner text, site text, on_since integer);
         create table if not exists qy_list(owner text, address text, site text, title text, heads text, words text, read_at integer, primary key(owner, address));
         create table if not exists qy_draft(id integer primary key, owner text, kind text, about text, made integer, state text, by_who text);""")
+        from services.query_keep import QueryKeep
+        s.keep = QueryKeep(s)
 
     # ---- websites
     def tier(s, owner):
         b = getattr(s.p, "billing", None)
         return (b.tier(owner, "lynkquery") if b else None) or "free"
 
-    def add_site(s, owner, front, client=None):
+    def add_site(s, owner, front, client=None, commit=True):
         u = urllib.parse.urlsplit(front)
         host = (u.hostname or "").lower()
         if u.scheme not in ("http", "https") or "." not in host or search_engine(f"https://{host}/"): raise ValueError("bad_address")
         site = host.removeprefix("www.")
         if s.db.execute("select 1 from qy_site where owner=? and site=?", (owner, site)).fetchone(): return site
         if s.db.execute("select count(*) from qy_site where owner=?", (owner,)).fetchone()[0] >= REG["plans"][s.tier(owner)]["sites"]: raise ValueError("plan_limit")
-        s.db.execute("insert into qy_site values(?,?,?,?,0,null,null)", (owner, site, f"{u.scheme}://{host}/", client)); s.db.commit()
+        s.db.execute("insert into qy_site values(?,?,?,?,0,null,null)", (owner, site, f"{u.scheme}://{host}/", client))
+        if commit: s.db.commit()
         return site
 
     @staticmethod
@@ -221,7 +224,7 @@ class QueryCloud:
 
     def end_google(s, owner, site, role):
         if role != "owner": raise PermissionError("only the owner ends it")
-        s.db.execute("update qy_site set google_ref=null where owner=? and site=?", (owner, site)); s.db.commit()
+        s.db.execute("update qy_site set google_ref=null where owner=? and site=?", (owner, site)); s.keep.end_google(owner, site)
 
     def _site(s, owner, site):
         r = s.db.execute("select front, client, proven, google_ref, ill from qy_site where owner=? and site=?", (owner, site)).fetchone()
@@ -415,7 +418,7 @@ class QueryCloud:
         """Everything of a business that leaves."""
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
         for t in ("qy_site", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
-        s.db.commit()
+        s.keep.forget(owner); s.db.commit()
 
 
 class QueryAutomations:
@@ -443,7 +446,20 @@ class QueryAutomations:
         if not old or not new or old == new: return None
         return {"draft": s.q.draft(subject, "redirect", {"from": old, "to": new}, now)}
 
-    def handlers(s): return {"query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
+    def goals(s, subject, payload, now=None):
+        l = s.q.keep.goal_news(subject, now)
+        for g in l: s._tell(subject, "query_goal_" + g["state"], g["id"], "query-goals")
+        return {"goals": [g["id"] for g in l]} if l else None
+
+    def season(s, subject, payload, now=None):
+        l = s.q.keep.seasons(subject, now)
+        for x in l: s._tell(subject, "query_season", x["word"], "query-season")
+        return {"words": [x["word"] for x in l]} if l else None
+
+    def client_reports(s, subject, payload, now=None):
+        l = s.q.keep.client_reports(subject, now); return {"drafts": l} if l else None
+
+    def handlers(s): return {"query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
 
 
 def register(flow, platform, cloud):

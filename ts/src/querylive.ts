@@ -41,6 +41,10 @@ export interface QyDoors {
   tell?: (to: string, kind: QyNews, about: string) => void;
 }
 export type QyNews = "query_site_down" | "query_site_hidden" | "query_fall" | "query_links_attack" | "query_report_ready" | "query_wrong_answer" | "query_fix_waiting" | "query_source_stopped";
+/** A change made on this device, in its own order. The device writes queued and sent; accepted and failed come from the cloud alone (services/query_keep.py). */
+export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
+/** The same name gives the same number on every device. */
+const qyClientId = (name: string): string => { let h = 0x811c9dc5, k = 0x9e3779b9; for (const c of name.toLowerCase().replace(/\s+/g, " ")) { h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193); k = Math.imul(k ^ h, 0x5bd1e995); } return `c${(h >>> 0).toString(36)}${(k >>> 0).toString(36)}`; };
 export interface QyLogLine { at: number; who: string; what: string; about: string }
 
 export class LiveQuery {
@@ -48,6 +52,15 @@ export class LiveQuery {
   private people = new Map<string, QyRole>(); private words = new Map<string, Set<string>>(); private used = new Map<string, { reports: number; pages: number }>(); private waiting: { id: number; what: string; about: string; run: () => void }[] = []; private stopped = new Map<QySource, string>(); private n = 0;
   private visits = new Map<string, number>(); private finds = new Map<string, number>(); online = true; undone = 0;
   constructor(owner: string, private plan: QyPlan, private now: () => number, private doors: QyDoors = {}) { this.people.set(owner, "owner"); }
+
+  // ---- what goes to the cloud
+  readonly changes: QyChange[] = [];
+  private change(kind: QyChange["kind"], data: Record<string, unknown>): void { this.changes.push({ seq: this.changes.length + 1, at: this.now(), kind, data, state: "queued", why: null }); }
+  /** What has no answer yet, to be sent (again): the cloud counts each number once. Nothing is sent without a connection. */
+  send(): QyChange[] { const l = this.online ? this.changes.filter((c) => c.state === "queued" || c.state === "sent") : []; for (const c of l) c.state = "sent"; return l.map((c) => ({ ...c })); }
+  answered(l: { seq: number; state: "accepted" | "failed"; why: string | null }[]): void { for (const a of l) { const c = this.changes.find((x) => x.seq === a.seq); if (c && c.state === "sent") { c.state = a.state; c.why = a.why; } } }
+  /** The words and whole numbers of the business's own file; they serve this business only. */
+  bring(by: string, rows: [string, number][], day: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!rows.length) return qyNo("needs_reason"); this.change("figures", { source: "planner_file", rows: rows.map(([word, n]) => [word, n, day]) }); this.note(by, "figures", String(rows.length)); return { ok: true }; }
 
   // ---- people and plan
   role(who: string): QyRole | null { return this.people.get(who) ?? null; }
@@ -69,7 +82,7 @@ export class LiveQuery {
   addSite(by: string, address: string, client: string | null = null): QyDo<{ id: string }> {
     const w = this.may(by, "draft"); if (w) return qyNo(w); const typed = address.trim(), a = qyAddress(/^[a-z][a-z0-9+.-]*:/i.test(typed) ? typed : ["https", typed].join("://")); if (!a || !qyHost(a).includes(".")) return qyNo("bad_address"); const id = qySite(a);
     if (this.sites.has(id)) return qyNo("already_done"); if (client !== null && !this.clients.has(client)) return qyNo("not_found"); if (!this.left().sites) return qyNo("plan_limit");
-    this.sites.set(id, { id, address: new URL(a).origin + "/", proven: false, client, google: null }); this.note(by, "website_added", id); return { ok: true, id };
+    this.sites.set(id, { id, address: new URL(a).origin + "/", proven: false, client, google: null }); this.note(by, "website_added", id); this.change("site", { address, client }); return { ok: true, id };
   }
   /** The mark the owner puts on the website or in its name settings, to prove it is theirs. */
   static mark(business: string, site: string): string { let h = 0x811c9dc5, k = 0x9e3779b9; for (const c of `${business}\n${site}`) { h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193); k = Math.imul(k ^ h, 0x5bd1e995); } return `lynkquery-${(h >>> 0).toString(36)}${(k >>> 0).toString(36)}`; }
@@ -78,14 +91,14 @@ export class LiveQuery {
   connectGoogle(by: string, site: string, consent: boolean): QyDo { const w = this.may(by, "connect"); if (w) return qyNo(w); const s = this.sites.get(site); if (!s) return qyNo("not_found"); if (!s.proven) return qyNo("not_yours"); if (!consent) return qyNo("no_consent"); s.google = { by, at: this.now() }; this.note(by, "google_connected", site); return { ok: true }; }
   /** Ending it deletes what came through it. */
   endGoogle(by: string, site: string): QyDo<{ deleted: number }> { const w = this.may(by, "connect"); if (w) return qyNo(w); const s = this.sites.get(site); if (!s?.google) return qyNo("not_found"); s.google = null; const deleted = this.ranks.forget(site); this.note(by, "google_ended", site); return { ok: true, deleted }; }
-  follow(by: string, site: string, words: string[]): QyDo<{ added: number; full: number }> { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const l = this.words.get(site) ?? this.words.set(site, new Set()).get(site)!; let added = 0, full = 0, room = this.left().keywords; for (const x of words) { const k = qyNorm(x); if (!k || l.has(k)) continue; if (room <= 0) { full++; continue; } l.add(k); added++; room--; } return { ok: true, added, full }; }
+  follow(by: string, site: string, words: string[]): QyDo<{ added: number; full: number }> { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const l = this.words.get(site) ?? this.words.set(site, new Set()).get(site)!; let added = 0, full = 0, room = this.left().keywords; for (const x of words) { const k = qyNorm(x); if (!k || l.has(k)) continue; if (room <= 0) { full++; continue; } l.add(k); added++; room--; } if (added) this.change("follow", { site, words }); return { ok: true, added, full }; }
   followed(site: string): string[] { return [...(this.words.get(site) ?? [])]; }
 
   // ---- what each person sees
   /** A client's person sees that client's websites only; every refusal is written down. */
   see(who: string, site: string): QyDo<{ site: QyWebsite }> { const w = this.may(who, "read"), s = this.sites.get(site); if (w) return qyNo(w); const c = s?.client ? this.clients.get(s.client) : null; if (this.role(who) === "client" && !c?.people.has(who)) { this.note(who, "refused", site); return qyNo("not_found"); } return s ? { ok: true, site: { ...s } } : qyNo("not_found"); }
   mySites(who: string): string[] { return [...this.sites.keys()].filter((s) => { if (this.may(who, "read")) return false; const c = this.sites.get(s)!.client; return this.role(who) !== "client" || (c !== null && this.clients.get(c)!.people.has(who)); }).sort(); }
-  addClient(by: string, name: string, logo: string): QyDo<{ id: string }> { const w = this.may(by, "clients"); if (w) return qyNo(w); const said = name.trim(); if (!said) return qyNo("needs_reason"); if ([...this.clients.values()].some((c) => c.name.toLowerCase() === said.toLowerCase())) return qyNo("already_done"); const id = `c${++this.n}`; this.clients.set(id, { id, name: said, logo, people: new Set(), send: true }); return { ok: true, id }; }
+  addClient(by: string, name: string, logo: string): QyDo<{ id: string }> { const w = this.may(by, "clients"); if (w) return qyNo(w); const said = name.trim(); if (!said) return qyNo("needs_reason"); if ([...this.clients.values()].some((c) => c.name.toLowerCase() === said.toLowerCase())) return qyNo("already_done"); const id = qyClientId(said); this.change("client", { id, name: said }); this.clients.set(id, { id, name: said, logo, people: new Set(), send: true }); return { ok: true, id }; }
   letIn(by: string, client: string, who: string): QyDo { const w = this.may(by, "clients"); if (w) return qyNo(w); const c = this.clients.get(client); if (!c) return qyNo("not_found"); if (this.people.has(who) && this.people.get(who) !== "client") return qyNo("not_allowed"); this.people.set(who, "client"); c.people.add(who); return { ok: true }; }
   /** The month's reports: one for each client, with its own logo and its own websites only, each sent once. */
   private sent = new Set<string>();
@@ -96,8 +109,8 @@ export class LiveQuery {
   // ---- goals
   readonly goals = new Map<string, QyGoal>();
   /** One goal for visits and one for each followed word; a new one takes the old one's place. */
-  setGoal(by: string, g: Omit<QyGoal, "id">): QyDo<{ id: string }> { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(g.site)) return qyNo("not_found"); if (g.kind === "place" && (!g.word || !this.followed(g.site).includes(qyNorm(g.word)))) return qyNo("not_found"); if (!Number.isSafeInteger(g.target) || g.target < 1 || (g.kind === "place" && g.target > 100) || g.by_day <= new Date(this.now() * 1000).toISOString().slice(0, 10)) return qyNo("wrong_state"); const word = g.kind === "place" ? qyNorm(g.word!) : null; for (const [k, o] of this.goals) if (o.site === g.site && o.kind === g.kind && o.word === word) this.goals.delete(k); const id = `g${++this.n}`; this.goals.set(id, { ...g, word, id }); this.note(by, "goal_set", id); return { ok: true, id }; }
-  removeGoal(by: string, id: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.goals.delete(id)) return qyNo("not_found"); this.note(by, "goal_removed", id); return { ok: true }; }
+  setGoal(by: string, g: Omit<QyGoal, "id">): QyDo<{ id: string }> { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(g.site)) return qyNo("not_found"); if (g.kind === "place" && (!g.word || !this.followed(g.site).includes(qyNorm(g.word)))) return qyNo("not_found"); if (!Number.isSafeInteger(g.target) || g.target < 1 || (g.kind === "place" && g.target > 100) || g.by_day <= new Date(this.now() * 1000).toISOString().slice(0, 10)) return qyNo("wrong_state"); const word = g.kind === "place" ? qyNorm(g.word!) : null; for (const [k, o] of this.goals) if (o.site === g.site && o.kind === g.kind && o.word === word) this.goals.delete(k); const id = `g${++this.n}`; this.goals.set(id, { ...g, word, id }); this.note(by, "goal_set", id); this.change("goal", { site: g.site, kind: g.kind, word, target: g.target, by_day: g.by_day }); return { ok: true, id }; }
+  removeGoal(by: string, id: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); const g = this.goals.get(id); if (!g) return qyNo("not_found"); this.goals.delete(id); this.change("goal_out", { site: g.site, kind: g.kind, word: g.word }); this.note(by, "goal_removed", id); return { ok: true }; }
 
   // ---- checking a website
   check(who: string, site: string, pages: QyPage[], whole: Record<string, number>, visits: (page: string) => number = () => 0): QyDo<{ health: number | null; findings: QyFinding[]; asked: number; pages: number; stopped_at_limit: boolean }> {

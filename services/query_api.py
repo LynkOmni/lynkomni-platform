@@ -8,6 +8,7 @@ import time
 
 from core import developers as D
 from services.api_routes import _ask, _fit, _show
+from services.query_keep import norm
 
 MINE = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "query-api.v1.json"), encoding="utf-8"))
 MOST = MINE["limits"]
@@ -88,7 +89,27 @@ def register(p, now=time.time):
             raise D.ApiError("wrong_method")
         return next(r for r in c.site_rows(m, now()) if r["id"] == one)
 
-    ways = {"websites.read": reads(websites), "websites.write": writes, "pages.read": reads(pages), "visits.read": reads(visits),
+    def follow(m, method, path, body):
+        one, _ = _ask(path)
+        if method != "POST" or one is not None:
+            raise D.ApiError("wrong_method")
+        _fit("query:words.write", body)
+        of(m, {"website": body["website"]})
+        app = [{"seq": c.keep.next_seq(m, "api"), "at": int(now()), "kind": "follow", "data": {"site": body["website"], "words": [body["word"]]}}]
+        got = c.keep.apply(m, "an app", "staff", "api", app, now())[0]
+        if got["state"] == "failed":
+            raise ValueError({"plan_limit": "the plan holds no more words"}.get(got["why"], "this is not a word that can be followed"))
+        return next(r for r in c.keep.words(m, body["website"]) if r["word"] == norm(body["word"]))
+
+    def words(m, q):
+        of(m, q)
+        return c.keep.words(m, q.get("website"))
+
+    def goals(m, q):
+        of(m, q)
+        return [g for g in c.keep.goals(m, now()) if q.get("website") in (None, g["website"])]
+
+    ways = {"words.read": reads(words), "words.write": follow, "goals.read": reads(goals), "websites.read": reads(websites), "websites.write": writes, "pages.read": reads(pages), "visits.read": reads(visits),
             "searches.read": reads(searches), "fixes.read": reads(lambda m, q: c.draft_rows(m))}
     for scope, fn in ways.items():
         d.route(f"query:{scope}", fn)

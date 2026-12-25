@@ -3,8 +3,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { qyFindTable, qyOpenFile, qyReadTable } from "../src/queryfile.js";
+import { qyFault, qyNorm } from "../src/querywords.js";
 import { QueryView } from "../src/queryview.js";
-import { qyGoalState } from "../src/querylive.js";
+import { LiveQuery, qyGoalState } from "../src/querylive.js";
 import { qsWorld } from "../src/querysample.js";
 
 const W = Object.assign({}, ...["query", "querychecks", "emulators/query-app"].map((n) => JSON.parse(readFileSync(new URL(`../../../web/${n}/strings.en.json`, import.meta.url), "utf8")))) as Record<string, string>;
@@ -68,4 +69,18 @@ test("tools: a move in one step, a change proven or not, and the best months, wo
 test("a result goes in a chat only to one of the business's clients", () => {
   const { v, w } = make(); v.f["sendway"] = "chat"; v.act("sendopen"); v.f["sendto"] = "a@b.example"; v.act("send"); assert.equal(v.sends.items[0]!.way, "email");   // no client yet, so only email
   v.f["client"] = "Hill Bread"; v.act("client"); v.act("send"); assert.deepEqual([v.sends.items[0]!.way, v.sends.items[0]!.to, v.sends.items[0]!.card, v.sends.items[0]!.state], ["chat", "Hill Bread", "report", "sent"]); assert.equal(w.live.clients.size, 1);
+});
+test("a word has one form and one fault, the same here and in the cloud (contract/vectors/query-words.v1.json)", () => {
+  for (const [raw, form, why] of JSON.parse(readFileSync(new URL("../../../contract/vectors/query-words.v1.json", import.meta.url), "utf8")).words as [string, string | null, string | null][]) { assert.equal(qyFault(raw), why, raw); if (form !== null) assert.equal(qyNorm(raw), form.normalize("NFKC"), raw); }
+});
+test("each change on the device goes to the cloud once, in order, and waits while offline", () => {
+  const { v, w } = make(), q = w.live, from = q.changes.length; assert.ok(q.changes.every((c) => c.state === "accepted")); q.online = false; v.f["site"] = "ama-cafe.example"; v.act("site"); v.f["follow"] = "mandazi"; v.act("follow"); v.f["client"] = "Hill Bread"; v.act("client"); v.f["target"] = "700"; v.act("goal"); v.f["rows"] = PLANNER; v.act("rows"); v.act("bring");
+  const mine = q.changes.slice(from); assert.deepEqual(mine.map((c) => [c.kind, c.state]), [["site", "queued"], ["follow", "queued"], ["client", "queued"], ["goal", "queued"], ["figures", "queued"]]); assert.deepEqual(q.send(), []);
+  q.online = true; const l = q.send(); assert.deepEqual(l.map((c) => c.seq), mine.map((c) => c.seq)); assert.equal(q.send().length, 5, "sent again until answered"); q.answered(l.map((c, i) => ({ seq: c.seq, state: i ? "accepted" as const : "failed" as const, why: i ? null : "plan_limit" }))); assert.deepEqual(q.send(), []); assert.equal(q.changes[from]!.why, "plan_limit");
+  assert.equal([...q.clients.keys()][0], [...(() => { const o = make(); o.v.f["client"] = "hill  BREAD"; o.v.act("client"); return o.w.live.clients.keys(); })()][0], "the same client on two devices is one");
+});
+test("what a device sends is what the cloud takes (contract/vectors/query-changes.v1.json, also read by tests/test_query_keep.py)", () => {
+  const at = Date.UTC(2026, 11, 25) / 1000, q = new LiveQuery("Ama", "pro", () => at); q.addSite("Ama", "ama-cafe.example"); q.follow("Ama", "ama-cafe.example", ["Mandazi", "rye bread"]); q.addClient("Ama", "Hill Bread", ""); q.addSite("Ama", "hill.example", [...q.clients.keys()][0]!); q.bring("Ama", [["mandazi", 1300]], "2026-12-25");
+  const g = q.setGoal("Ama", { site: "ama-cafe.example", kind: "place", word: "Mandazi", target: 3, by_day: "2027-03-31" }); q.setGoal("Ama", { site: "ama-cafe.example", kind: "visits", word: null, target: 500, by_day: "2027-03-31" }); assert.ok(g.ok); q.removeGoal("Ama", g.id);
+  assert.deepEqual(q.send().map(({ seq, at: t, kind, data }) => ({ seq, at: t, kind, data })), JSON.parse(readFileSync(new URL("../../../contract/vectors/query-changes.v1.json", import.meta.url), "utf8")).changes);
 });

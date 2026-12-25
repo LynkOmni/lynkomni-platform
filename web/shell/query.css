@@ -61,3 +61,4 @@
 .qv-pick input:focus-visible + .qv-btn { outline: 3px solid var(--brand-ink); outline-offset: 2px; }
 .qv-send { display: grid; gap: 12px; }
 .qv-lvl.good { background: var(--status-success-bg); color: var(--status-success-text); }
+.qv-state { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

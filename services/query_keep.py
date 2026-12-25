@@ -1,0 +1,259 @@
+"""What LynkQuery keeps for a business (owner, 25 December 2026; rules: catalog/query.v1.json): followed words, the figures of its own
+files, its places in search, goals, an agency's clients, and who changed what.
+
+A device may work offline. It sends its changes in order, each with its own number; the cloud checks every one again and answers accepted
+or failed with the reason, and a change sent twice counts once. When two devices changed the same goal, the later change stays, and a
+device's clock can never be ahead of the cloud's. Figures of a business's own files and of its own connected account serve that business
+only: nothing here is ever read for anybody else."""
+import datetime as dt
+import json
+import re
+import time
+import unicodedata
+
+from services import query as Q
+
+REG = Q.REG
+WORDS = REG["keywords"]
+OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
+MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
+KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients"}
+
+
+def norm(raw):
+    """One form of a search word, the same as qyNorm in ts/src/querywords.ts."""
+    t = " ".join("".join(" " if unicodedata.category(c)[0] == "Z" else c for c in unicodedata.normalize("NFKC", raw).lower()).split())
+    a = 0
+    while a < len(t) and unicodedata.category(t[a])[0] not in "LN": a += 1
+    b = len(t)
+    while b > a and unicodedata.category(t[b - 1])[0] not in "LNM" and t[b - 1] not in "+#%": b -= 1
+    return t[a:b].strip()
+
+
+def fault(raw):
+    """Why a word cannot be followed, the same as qyFault; None when it can."""
+    if not raw.strip(): return "empty"
+    if re.search(r"[\u0000-\u0008\u000b-\u001f\ufffd]", raw): return "broken"
+    if re.search(r"[^\s@]+@[^\s@]+\.[^\s@]+", raw) or re.fullmatch(r"\+?[0-9\s().-]{9,}", raw.strip()): return "private"
+    if re.match(r"(https?://|www\.)", raw.strip(), re.I): return "an_address"
+    w = norm(raw)
+    if not any(unicodedata.category(c)[0] in "LN" for c in w): return "no_letters"
+    if len(w) > WORDS["max_letters"]: return "too_long"
+    return "too_many_words" if len(w.split(" ")) > WORDS["max_words"] else None
+
+
+def goal_state(kind, target, by_day, now, today):
+    """The same as qyGoalState: a real figure or no data, never a guess."""
+    if now is not None and (now <= target if kind == "place" else now >= target): return "reached"
+    return "missed" if today > by_day else "no_data" if now is None else "going"
+
+
+def season(months):
+    """The same as qySeason: the months a word is at its highest and when to prepare, from two whole years."""
+    n = [[] for _ in range(12)]
+    for m, v in months.items(): n[int(m[5:7]) - 1].append(v)
+    total = sum(months.values())
+    if len(months) < WORDS["season_months"] or not total or not all(n): return None
+    index = [(2 * sum(l) * len(months) * 100 + len(l) * total) // (2 * len(l) * total) for l in n]
+    top = max(index)
+    peaks = [i + 1 for i, x in enumerate(index) if x == top] if top >= WORDS["season_peak_pct"] else []
+    return {"peaks": peaks, "prepare": [(p + 9) % 12 + 1 for p in peaks]}
+
+
+def _day(x): return isinstance(x, str) and bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", x)) and _real(x)
+
+
+def _real(x):
+    try: return bool(dt.date.fromisoformat(x))
+    except ValueError: return False
+
+
+def _whole(x, least=0, most=MOST_VALUE): return type(x) is int and least <= x <= most
+
+
+class Refused(ValueError): pass
+
+
+class QueryKeep:
+    TABLES = ("qy_word", "qy_fig", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log")
+
+    def __init__(s, cloud):
+        s.q, s.db = cloud, cloud.db
+        s.db.executescript("""
+        create table if not exists qy_word(owner text, site text, word text, at integer, primary key(owner, site, word));
+        create table if not exists qy_fig(owner text, word text, source text, day text, value integer, primary key(owner, word, source, day));
+        create table if not exists qy_place(owner text, site text, word text, device text, day text, place_x10 integer, shows integer, clicks integer, primary key(owner, site, word, device, day));
+        create table if not exists qy_client(owner text, id text, name text, send integer, primary key(owner, id));
+        create table if not exists qy_goal(owner text, site text, kind text, word text, target integer, by_day text, at integer, state text, gone integer default 0, primary key(owner, site, kind, word));
+        create table if not exists qy_change(owner text, device text, seq integer, state text, why text, primary key(owner, device, seq));
+        create table if not exists qy_log(id integer primary key, owner text, at integer, who text, what text, about text);""")
+        cloud.keep = s
+
+    # ---- changes from a device
+    def apply(s, owner, who, role, device, changes, now=None):
+        """Each change once, in the device's own order. Answers what happened to each: accepted, or failed with its reason."""
+        t, out = Q._now(now), []
+        if not isinstance(changes, list) or len(changes) > MOST_CHANGES: raise ValueError(f"at most {MOST_CHANGES} changes at once")
+        for c in sorted(changes, key=lambda c: c["seq"]):
+            old = s.db.execute("select state, why from qy_change where owner=? and device=? and seq=?", (owner, device, c["seq"])).fetchone()
+            if old: out.append({"seq": c["seq"], "state": old[0], "why": old[1]}); continue
+            state, why = "accepted", None
+            s.db.execute("savepoint one")
+            try:
+                if c["kind"] not in KINDS: raise Refused("not_known")
+                if who == "LynkAssist" or role not in REG["roles"][KINDS[c["kind"]]]: raise Refused("not_allowed")
+                about = getattr(s, "_" + c["kind"])(owner, c["data"], min(t, c["at"]) if _whole(c.get("at")) else t, t)
+                s.db.execute("insert into qy_log(owner, at, who, what, about) values(?,?,?,?,?)", (owner, t, who, c["kind"], about))
+            except (Refused, KeyError, TypeError, AttributeError) as e:
+                s.db.execute("rollback to one")
+                state, why = "failed", str(e) if isinstance(e, Refused) else "not_complete"
+            s.db.execute("release one")
+            s.db.execute("insert into qy_change values(?,?,?,?,?)", (owner, device, c["seq"], state, why)); s.db.commit()
+            out.append({"seq": c["seq"], "state": state, "why": why})
+        return out
+
+    def next_seq(s, owner, device): return (s.db.execute("select max(seq) from qy_change where owner=? and device=?", (owner, device)).fetchone()[0] or 0) + 1
+
+    def _own(s, owner, site):
+        if site not in s.q.sites(owner): raise Refused("not_found")
+        return site
+
+    def _site(s, owner, d, at, now):
+        a = d["address"].strip(); client = d.get("client")
+        if client is not None and not s.db.execute("select 1 from qy_client where owner=? and id=?", (owner, client)).fetchone(): raise Refused("not_found")
+        a = a if re.match(r"[a-z][a-z0-9+.-]*:", a, re.I) else "https://" + a
+        if s.q.host_of(a) in s.q.sites(owner): raise Refused("already_done")
+        try: return s.q.add_site(owner, a, client, commit=False)
+        except ValueError as e: raise Refused(str(e) if str(e) in ("bad_address", "plan_limit") else "bad_address") from None
+
+    def _follow(s, owner, d, at, now):
+        """As many as the plan still holds, in the order given; nothing of the rest is kept."""
+        site, room = s._own(owner, d["site"]), REG["plans"][s.q.tier(owner)]["keywords"] - s.db.execute("select count(*) from qy_word where owner=?", (owner,)).fetchone()[0]
+        words = list(dict.fromkeys(norm(w) for w in d["words"] if fault(w) is None))
+        new = [w for w in words if not s.db.execute("select 1 from qy_word where owner=? and site=? and word=?", (owner, site, w)).fetchone()]
+        if not words: raise Refused("empty")
+        if new and room <= 0: raise Refused("plan_limit")
+        s.db.executemany("insert into qy_word values(?,?,?,?)", [(owner, site, w, at) for w in new[:room]])
+        return site
+
+    def _unfollow(s, owner, d, at, now):
+        site, w = s._own(owner, d["site"]), norm(d["word"])
+        if not s.db.execute("delete from qy_word where owner=? and site=? and word=?", (owner, site, w)).rowcount: raise Refused("not_found")
+        s.db.execute("update qy_goal set gone=1, at=? where owner=? and site=? and kind='place' and word=?", (at, owner, site, w))
+        return site
+
+    def _figures(s, owner, d, at, now):
+        """Rows of the business's own file: word, whole number, day. A newer reading of the same day replaces the old one."""
+        src, rows = d["source"], d["rows"]
+        if src not in ("planner_file", "by_hand"): raise Refused("not_allowed")
+        if not isinstance(rows, list) or not 0 < len(rows) <= MOST_ROWS: raise Refused("too_many")
+        if any(fault(w) or not _whole(n) or not _day(day) for w, n, day in rows): raise Refused("not_complete")
+        s.db.executemany("insert into qy_fig values(?,?,?,?,?) on conflict do update set value=excluded.value", [(owner, norm(w), src, day, n) for w, n, day in rows])
+        return src
+
+    def _goal(s, owner, d, at, now):
+        site, kind, word = s._own(owner, d["site"]), d["kind"], ""
+        if kind not in ("visits", "place") or not _whole(d["target"], 1, 100 if kind == "place" else MOST_VALUE) or not _day(d["by_day"]) or d["by_day"] <= _today(at): raise Refused("not_complete")
+        if kind == "place":
+            word = norm(d["word"])
+            if not s.db.execute("select 1 from qy_word where owner=? and site=? and word=?", (owner, site, word)).fetchone(): raise Refused("not_found")
+        s._later(owner, site, kind, word, at)
+        s.db.execute("insert or replace into qy_goal values(?,?,?,?,?,?,?,'',0)", (owner, site, kind, word, d["target"], d["by_day"], at))
+        return site
+
+    def _goal_out(s, owner, d, at, now):
+        site, word = s._own(owner, d["site"]), norm(d["word"]) if d["kind"] == "place" else ""
+        s._later(owner, site, d["kind"], word, at)
+        if not s.db.execute("update qy_goal set gone=1, at=? where owner=? and site=? and kind=? and word=? and gone=0", (at, owner, site, d["kind"], word)).rowcount: raise Refused("not_found")
+        return site
+
+    def _later(s, owner, site, kind, word, at):
+        r = s.db.execute("select at from qy_goal where owner=? and site=? and kind=? and word=?", (owner, site, kind, word)).fetchone()
+        if r and r[0] > at: raise Refused("newer_kept")
+
+    def _client(s, owner, d, at, now):
+        cid, name = d["id"], " ".join(d["name"].split())
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", cid) or not 0 < len(name) <= 80: raise Refused("not_complete")
+        if any(n.casefold() == name.casefold() or i == cid for i, n in s.db.execute("select id, name from qy_client where owner=?", (owner,))): raise Refused("already_done")
+        s.db.execute("insert into qy_client values(?,?,?,1)", (owner, cid, name))
+        return cid
+
+    # ---- the business's own connected figures (written by the cloud only, never by a device)
+    def places(s, owner, site, rows):
+        """Places from the business's own connected account; a second reading of the same day replaces the first, never adds."""
+        s._own(owner, site)
+        if not s.q._site(owner, site)["google_ref"]: raise PermissionError("no_consent")
+        s.db.executemany("insert or replace into qy_place values(?,?,?,?,?,?,?,?)", [(owner, site, norm(w), dev, day, x10, shows, clicks) for w, dev, day, x10, shows, clicks in rows if fault(w) is None]); s.db.commit()
+
+    def end_google(s, owner, site):
+        """What came through the connection goes with it."""
+        n = s.db.execute("delete from qy_place where owner=? and site=?", (owner, site)).rowcount; s.db.commit()
+        return n
+
+    # ---- reading
+    def words(s, owner, site=None):
+        return [{"id": f"{x} {w}", "website": x, "word": w, "followed_since": at, "place_x10": s._place(owner, x, w)} for x, w, at in s.db.execute("select site, word, at from qy_word where owner=? and (? is null or site=?) order by site, word", (owner, site, site))]
+
+    def figures(s, owner, word):
+        """The latest figure of each source with its day; sources that disagree are both shown."""
+        return [{"source": a, "day": b, "value": c} for a, b, c in s.db.execute("select source, max(day), value from qy_fig where owner=? and word=? group by source order by source", (owner, norm(word)))]
+
+    def _place(s, owner, site, word):
+        """The latest day's place: over all devices, weighed by how often the page was shown."""
+        r = s.db.execute("select sum(place_x10*shows), sum(shows) from qy_place where owner=? and site=? and word=? and place_x10 is not null and shows>0 and day=(select max(day) from qy_place where owner=? and site=? and word=?)", (owner, site, word, owner, site, word)).fetchone()
+        return (2 * r[0] + r[1]) // (2 * r[1]) if r and r[1] else None
+
+    def clients(s, owner): return [{"id": i, "name": n, "send": bool(x), "websites": [w for w, in s.db.execute("select site from qy_site where owner=? and client=? order by site", (owner, i))]} for i, n, x in s.db.execute("select id, name, send from qy_client where owner=? order by name", (owner,))]
+
+    def goals(s, owner, now=None):
+        today, out = _today(Q._now(now)), []
+        for site, kind, word, target, by in s.db.execute("select site, kind, word, target, by_day from qy_goal where owner=? and gone=0 order by site, kind, word", (owner,)).fetchall():
+            if kind == "visits":
+                r = s.db.execute("select sum(visits) from qy_visit where owner=? and site=? and day between ? and ?", (owner, site, today[:8] + "01", today)).fetchone()[0]
+                here, test = r, r
+            else:
+                x = s._place(owner, site, word); here, test = x, None if x is None else x / 10
+            out.append({"id": " ".join(x for x in (site, kind, word) if x), "website": site, "kind": kind, "word": word or None, "target": target, "now_x10": None if here is None else here * (10 if kind == "visits" else 1), "by_day": by, "state": goal_state(kind, target, by, test, today)})
+        return out
+
+    def history(s, owner, most=100): return [dict(zip(("at", "who", "what", "about"), r)) for r in s.db.execute("select at, who, what, about from qy_log where owner=? order by id desc limit ?", (owner, most))]
+
+    # ---- what the cloud does by itself
+    def goal_news(s, owner, now=None):
+        """Goals that were reached or missed since the last look, each told once."""
+        out = []
+        for g in s.goals(owner, now):
+            key = (owner, g["website"], g["kind"], g["word"] or "")
+            was = s.db.execute("select state from qy_goal where owner=? and site=? and kind=? and word=?", key).fetchone()[0]
+            if g["state"] in ("reached", "missed") and was not in ("reached", "missed"):
+                s.db.execute("update qy_goal set state=? where owner=? and site=? and kind=? and word=?", (g["state"], *key)); out.append(g)
+        s.db.commit()
+        return out
+
+    def seasons(s, owner, now=None):
+        """Followed words whose season is two months away, from two whole years of the business's own figures."""
+        month, out = int(_today(Q._now(now))[5:7]), []
+        for w, in s.db.execute("select distinct word from qy_word where owner=? order by word", (owner,)).fetchall():
+            for src in OWN:
+                x = season({d[:7]: v for d, v in s.db.execute("select day, value from qy_fig where owner=? and word=? and source=? order by day", (owner, w, src))})
+                if x and month in x["prepare"]: out.append({"word": w, "peak": x["peaks"][x["prepare"].index(month)]}); break
+        return out
+
+    def client_reports(s, owner, now=None):
+        """Last month's report of each client: its own websites only, totals only. Each is a draft for a person to send."""
+        today = dt.date.fromisoformat(_today(Q._now(now)))
+        last = today.replace(day=1) - dt.timedelta(days=1); month, out = last.isoformat()[:7], []
+        have = {(d["client"], d["month"]) for d in s._drafts(owner)}
+        for c in s.clients(owner):
+            if not c["send"] or not c["websites"] or (c["id"], month) in have: continue
+            sites = {w: {"visits": s.db.execute("select coalesce(sum(visits),0) from qy_visit where owner=? and site=? and substr(day,1,7)=?", (owner, w, month)).fetchone()[0], "words": s.db.execute("select count(*) from qy_word where owner=? and site=?", (owner, w)).fetchone()[0]} for w in c["websites"]}
+            out.append(s.q.draft(owner, "client_report", {"client": c["id"], "month": month, "websites": sites}, now))
+        return out
+
+    def _drafts(s, owner): return [json.loads(a) for a, in s.db.execute("select about from qy_draft where owner=? and kind='client_report'", (owner,))]
+
+    def forget(s, owner):
+        for t in s.TABLES: s.db.execute(f"delete from {t} where owner=?", (owner,))
+
+
+def _today(t): return time.strftime("%Y-%m-%d", time.gmtime(t))

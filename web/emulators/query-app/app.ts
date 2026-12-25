@@ -38,11 +38,12 @@ const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel)
 const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
 const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
+const W2 = qsWorld(Math.floor(Date.now() / 1000));
 const V = new QueryView({
   t: (k, v) => t(k, v), num: (n) => new Intl.NumberFormat(C.locale()).format(n), host: true, month: (m) => new Intl.DateTimeFormat(C.locale(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m - 1, 1))), chip: (s) => chip(s),
   money: (cents) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD" }).format(cents / 100),   // the sample bakery's figures are in dollars
   day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)),
-}, qsWorld(Math.floor(Date.now() / 1000)));
+}, W2);
 
 const el = (): HTMLElement => $("#screen");
 const WAIT = new PageWait();
@@ -87,6 +88,7 @@ function main(): void {
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); refit(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined);
     // the sandbox cloud answers what was sent a moment ago; never in the middle of typing
+    if (S.online && S.ticks % 5 === 0) { const l = W2.live.send(); if (l.length) { W2.live.answered(l.map((c) => ({ seq: c.seq, state: "accepted" as const, why: null }))); if (!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "")) draw(); } }
     const sent = V.sends.items.find((x) => x.state === "sent"); if (sent && S.online && S.ticks % 5 === 0) { V.sends.cloudAnswer(sent.id, "accepted"); if (!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "")) draw(); } }, 400);
   refit(); window.addEventListener("resize", refit);
 }

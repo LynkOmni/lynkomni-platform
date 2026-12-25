@@ -109,6 +109,13 @@ class Refusals(QueryBase):
             self.add(f"https://shop{i}.example.com")
         self.assertEqual(self.why("query:websites.write", "POST", body={"address": "https://one-more.example.com"}), (422, QA.SAYS["plan_limit"]))
 
+    def test_an_app_follows_a_word_and_never_sets_a_goal(self):
+        site = self.add(); body = {"website": site, "word": " Rye  BREAD "}
+        for _ in range(2): self.assertEqual(self.ask("query:words.write", "POST", body=body)[0], 200)
+        self.assertEqual([w["word"] for w in self.ok("query:words.read")["records"]], ["rye bread"])
+        for bad in ("???", "ama@x.example"): self.assertEqual(self.why("query:words.write", "POST", body={"website": site, "word": bad})[0], 422)
+        self.assertEqual(self.why("query:words.write", "POST", body={"website": "none.example.com", "word": "x"})[0], 404); self.assertNotIn("goals.write", QA.MINE["row"]["scopes"])
+
     def test_nothing_answers_before_the_row_is_registered(self):
         with mock.patch.dict(D.APIS):
             del D.APIS["query"]
@@ -120,8 +127,10 @@ class Fields(QueryBase):
         site, q = self.add(), self.p.query
         q.ask("m1", [f"https://{site}/"], now=T); q.step(T); q.step(T + 60); q.draft("m1", "redirect", {"from": "/a", "to": "/b"}, T)
         q.db.execute("insert into qy_visit values('m1',?,?,'/','search','phone',3,1)", (site, DAY)); q.db.execute("insert into qy_find values('m1',?,?,'rye',1,5)", (site, DAY))
+        self.assertEqual(self.ask("query:words.write", "POST", body={"website": site, "word": "Rye Bread"})[0], 200)
+        q.keep.apply("m1", "Ama", "owner", "phone", [{"seq": 1, "at": T, "kind": "goal", "data": {"site": site, "kind": "visits", "target": 9, "by_day": "2099-01-01"}}], T)
         for scope, want in QA.MINE["fields"]["gives"].items():
-            r = self.ok(scope)["records"]
+            r = self.ok(scope)["records"] if not D.is_write(scope) else [q.keep.words("m1")[0]]
             self.assertTrue(r, scope); self.assertEqual(set(r[0]), set(want), scope)
             for k, kind in want.items():
                 v = r[0][k]
