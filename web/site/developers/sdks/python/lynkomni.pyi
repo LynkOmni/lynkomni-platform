@@ -508,6 +508,10 @@ class ChatStatusesNew(TypedDict):
     person: str
     status: Literal["online", "away", "offline"]
     custom: NotRequired[str | None]
+class ChatNoticesNew(TypedDict):
+    person: str
+    kind: Literal["approval_waiting", "device_health", "task_assigned"]
+    about: str
 class OpsRecordsNew(TypedDict):
     app: str
     table: str
@@ -775,11 +779,14 @@ class _ChatStatuses:
     def each(self, **query: Any) -> Iterator[ChatStatuses]: ...
     def get(self, id: str, **query: Any) -> ChatStatuses: ...
     def make(self, fields: ChatStatusesNew, repeat_key: str | None = None) -> ChatStatuses: ...
+class _ChatNotices:
+    def make(self, fields: ChatNoticesNew, repeat_key: str | None = None) -> dict[str, Any]: ...
 class _Chat:
     conversations: _ChatConversations
     messages: _ChatMessages
     queues: _ChatQueues
     statuses: _ChatStatuses
+    notices: _ChatNotices
 class _PaymentsPayments:
     def list(self, **query: Any) -> Page[PaymentsPayments]: ...
     def each(self, **query: Any) -> Iterator[PaymentsPayments]: ...

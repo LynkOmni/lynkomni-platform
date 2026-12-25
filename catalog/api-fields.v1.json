@@ -69,6 +69,7 @@
   "chat:conversations.write": {"channel": "text", "customer": "text", "text": "text", "lang": "text?", "subject": "text?", "priority": "text?", "ref": "text?"},
   "chat:messages.write": {"conversation": "text", "text": "text", "kind": "text?"},
   "chat:statuses.write": {"person": "text", "status": "text", "custom": "text?"},
+  "chat:notices.write": {"person": "text", "kind": "text", "about": "text"},
   "ops:records.write": {"app": "text", "table": "text", "fields": "object"},
   "storefront:listings.write": {"name": "text", "category": "text", "price_minor": "money", "text": "text?", "ways": "list?", "unit": "text?", "product": "text?", "barcode": "text?", "on_hand_thousandths": "whole?"},
   "hr:staff.write": {"kind": "text", "start_day": "day", "name": "text", "role": "text?", "branch": "text?", "department": "text?"},
@@ -110,7 +111,8 @@
   "checkout:paylinks.write": {"id": "text", "kind": "text", "currency": "text", "total_minor": "money?", "paid_minor": "money", "state": "text", "made_at": "time", "ends_at": "time", "ref": "text?", "url": "text?"},
   "check:codes.write": {"id": "text", "sha256": "text", "issuer": "text", "state": "text", "made_at": "time", "code": "text?"},
   "projects:projects.write": {"id": "text", "name": "text", "method": "text", "added": "whole?", "already": "whole?", "unused": "whole?"},
-  "chat:messages.write": {"id": "text", "conversation": "text", "answered": "whole", "hidden": "list"}
+  "chat:messages.write": {"id": "text", "conversation": "text", "answered": "whole", "hidden": "list"},
+  "chat:notices.write": {"id": "text", "person": "text", "state": "text"}
  },
  "choices": {
   "crm:contacts.write kind": "crm.v1.json kinds",
@@ -133,6 +135,7 @@
   "chat:conversations.write state": ["open", "pending", "on_hold", "solved", "closed"],
   "chat:messages.write kind": "service.v1.json inbox message_kinds",
   "chat:statuses.write status": "service.v1.json contact_centre statuses",
+  "chat:notices.write kind": "notice.v1.json api kinds",
   "storefront:listings.write category": "market.v1.json categories",
   "pos:catalog.write unit": ["piece", "kg", "g", "litre", "ml", "pack", "box", "other"],
   "pos:orders.write way": ["pickup", "delivery"],
@@ -173,6 +176,7 @@
   "chat:conversations.write change": {"state": "pending", "tags": ["delivery"]},
   "chat:messages.write": {"conversation": "sample-10", "text": "Your order leaves today."},
   "chat:statuses.write": {"person": "sample-9", "status": "away"},
+  "chat:notices.write": {"person": "sample-9", "kind": "task_assigned", "about": "job-17"},
   "ops:records.write": {"app": "sample-11", "table": "jobs", "fields": {"what": "Water pump", "hours": 25}},
   "ops:records.write change": {"version": 1, "step": "check"},
   "storefront:listings.write": {"name": "Sample coffee 250 g", "category": "pantry", "price_minor": 4500, "product": "sample-1", "on_hand_thousandths": 40000},

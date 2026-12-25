@@ -95,5 +95,17 @@ class Care(unittest.TestCase):
                 self.c.add_quiet("ama", *bad)
 
 
+class TheApi(unittest.TestCase):
+    def test_a_business_app_tells_its_own_people_only_and_once(self):
+        from tests.test_api_routes import Base
+        t = Base("setUp"); t.setUp(); sid = t.p.hr.add("m1", "boss", "permanent", "2026-01-01", "x"); body = {"person": sid, "kind": "task_assigned", "about": "job-17"}
+        self.assertEqual(t.ok("chat:notices.write", "POST", body=body), {"id": "job-17", "person": sid, "state": "taken"})
+        self.assertEqual(len([l for l in t.p.notifier.lines.values() if l["person"] == sid]), 1)
+        self.assertEqual(t.ok("chat:notices.write", "POST", body=body)["state"], "told_before"); self.assertEqual(len([l for l in t.p.notifier.lines.values() if l["person"] == sid]), 1)
+        t.p.notice_care.set_how_much(sid, "danger"); self.assertEqual(t.ok("chat:notices.write", "POST", body={**body, "about": "job-18"})["state"], "taken")   # their choice is never told to the app
+        other = t.p.hr.add("m2", "boss", "permanent", "2026-01-01", "y"); self.assertEqual(t.ask("chat:notices.write", "POST", body={**body, "person": other})[0], 404)
+        for bad in ("protection_alert", "new_sign_in", "order_step"): self.assertEqual(t.ask("chat:notices.write", "POST", body={**body, "kind": bad})[0], 422, bad)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -793,5 +793,13 @@
    "repair",
    "shipment"
   ]
+ },
+ "api": {
+  "kinds": [
+   "approval_waiting",
+   "device_health",
+   "task_assigned"
+  ],
+  "rule": "A business's own app may tell one of the business's own people that something waits, never a customer and never anybody outside. It says what happened and to whom; how, when and whether it rings is the person's own choice and NOTICE's rules. The app's own reference (about) makes a repeat tell nobody twice. The answer never says whether the person is on shift, asleep or has switched something off: it says taken or already told."
  }
 }
