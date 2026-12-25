@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-DGED2qSLem7JorlGhdJnYss2hSFxRBthhIekI9OT7KQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-f4IxG/X9bzz+Jyhg6CQUO1wwBw9SkCdRjnLWKzY63Zw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -14703,7 +14703,7 @@ class LearnView {
         if (!L.some((l) => this.text(l) && l.kind === "text"))
             return "";
         const out = !h ? "" : h.kind === "found" ? `<blockquote class="al-quote"><p>${alEsc(h.text)}</p><p class="note">${alEsc(where(h.lesson))}</p></blockquote>` : `<p><strong>${alEsc(this.t(`ac_h_${h.kind}`))}</strong>${h.kind === "quiz_open" && h.lesson ? ` ${alEsc(where(h.lesson))}` : ""}</p>${h.kind === "not_covered" ? `<div class="acl-acts">${this.btn("ask", "ac_h_teacher")}</div>` : ""}`;
-        return `<section class="of-form"><h2>${alEsc(this.t("ac_h_title"))}</h2><p class="note">${alEsc(this.t("ac_h_rule"))}</p>${this.box("alAsk", "ask", "ac_h_label", "ac_h_eg")}<div class="acl-acts">${this.btn("help", "ac_h_find", "primary")}</div><div aria-live="polite">${out}</div></section>`;
+        return `<section class="of-form"><h2>${alEsc(this.t("ac_h_title"))}</h2><p class="note">${alEsc(this.t("ac_h_rule"))}</p>${this.box("alAsk", "ask", "ac_h_label", "ac_h_eg", true)}<div class="acl-acts">${this.btn("help", "ac_h_find", "primary")}</div><div aria-live="polite">${out}</div></section>`;
     }
     box(id, key, label, eg, big = false, code = false) {
         const p = this.c.prefix, v = alEsc(this.f[key] ?? ""), ph = alEsc(this.t("ac_eg_is", { x: this.t(eg) }));

@@ -102,7 +102,7 @@ export class LearnView {
   private helper(e: AcEnrol): string {
     const h = this.help, L = this.A.lessonsOf(e), where = (id: string | null): string => (id ? this.t("ac_h_from", { lesson: this.say(L.find((l) => l.id === id)?.title) }) : ""); if (!L.some((l) => this.text(l) && l.kind === "text")) return "";
     const out = !h ? "" : h.kind === "found" ? `<blockquote class="al-quote"><p>${alEsc(h.text)}</p><p class="note">${alEsc(where(h.lesson))}</p></blockquote>` : `<p><strong>${alEsc(this.t(`ac_h_${h.kind}`))}</strong>${h.kind === "quiz_open" && h.lesson ? ` ${alEsc(where(h.lesson))}` : ""}</p>${h.kind === "not_covered" ? `<div class="acl-acts">${this.btn("ask", "ac_h_teacher")}</div>` : ""}`;
-    return `<section class="of-form"><h2>${alEsc(this.t("ac_h_title"))}</h2><p class="note">${alEsc(this.t("ac_h_rule"))}</p>${this.box("alAsk", "ask", "ac_h_label", "ac_h_eg")}<div class="acl-acts">${this.btn("help", "ac_h_find", "primary")}</div><div aria-live="polite">${out}</div></section>`;
+    return `<section class="of-form"><h2>${alEsc(this.t("ac_h_title"))}</h2><p class="note">${alEsc(this.t("ac_h_rule"))}</p>${this.box("alAsk", "ask", "ac_h_label", "ac_h_eg", true)}<div class="acl-acts">${this.btn("help", "ac_h_find", "primary")}</div><div aria-live="polite">${out}</div></section>`;
   }
   private box(id: string, key: string, label: string, eg: string, big = false, code = false): string {
     const p = this.c.prefix, v = alEsc(this.f[key] ?? ""), ph = alEsc(this.t("ac_eg_is", { x: this.t(eg) }));
