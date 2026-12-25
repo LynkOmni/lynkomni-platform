@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "agreed": "Owner, 25 December 2026, locked as CHAT, section 5, step 2: LynkChat for people (claude/lynkomni-lynkchat-world.md). Limits here are working values.",
+ "rule": "Personal chats and groups between people. Only the people's own devices can read them: LynkOmni carries sealed messages, deletes each one once it arrived, and sees who wrote to whom and when, never what. A stranger asks first, a group invitation needs a yes, a child's account is reached only by people a parent approved, and every chat can be reported with only the messages the reporter chooses. Free for people, never an ad. No staff chat.",
+ "opens": { "open": false, "needs": ["crypto_review", "safety_team", "law_checked", "server_cost"], "words_before_review": "Never say end-to-end encrypted on a screen before the outside review (crypto_review) agrees." },
+ "crypto": { "suite": "people-v1", "key_agreement": "X3DH with P-256", "messages": "Double Ratchet with HKDF-SHA-256 and AES-256-GCM", "groups": "Sender keys with ECDSA P-256, made new whenever somebody leaves or is removed", "sources": ["https://signal.org/docs/specifications/x3dh/", "https://signal.org/docs/specifications/doubleratchet/"], "max_skip": 1000, "first_keys": 100, "safety_digits": 60 },
+ "reach": { "ways": ["username", "phone"], "phone_shown": false, "first_message_chars": 300, "messages_before_yes": 1, "new_people_a_day": 20, "asks_again_after_days": 30, "request_days": 30 },
+ "groups": { "people": 256, "invite_days": 7, "roles": ["admin", "member"], "invite_needs_yes": true, "last_admin": "The oldest member becomes admin, so a group is never left without one." },
+ "messages": { "text_chars": 4000, "take_back_minutes": 60, "disappear_days": [0, 1, 7, 90], "waits_days": 30, "devices": 5 },
+ "children": { "who_reaches": "approved", "groups": "Only when a parent said yes to the group and every admin is approved.", "phone_search": false },
+ "report": { "reasons": { "spam": "safety", "scam": "security", "abuse": "safety", "child_safety": "safety", "other": "safety" }, "messages_max": 20, "blocks": true },
+ "calls": { "partner": "svc_call_partner", "state": "waiting" },
+ "together": ["split_bill", "order", "send_money", "parcel", "trip", "group_booking", "nearby"],
+ "assist": { "on": false, "rule": "LynkAssist reads nothing here. A person may hand it the messages they choose, each time by their own tap." },
+ "never": ["ads", "staff_chat", "reading by LynkOmni", "a phone number shown", "a back door", "telling the other side they were blocked or reported"]
+}

@@ -1,0 +1,205 @@
+/** LynkChat for people (CHAT step 2; rules only from catalog/people-chats.v1.json; core/people_chats.py is the cloud's twin). PhDevice is one
+ *  person's device: contacts, requests, chats, groups, take back, disappearing messages, block and report. Everything it writes leaves sealed
+ *  (ts/src/peoplecrypto.ts); PhPost is the post office a test needs, and the real one (services/people_chats.py) keeps the same rules and sees
+ *  just as little: who, to whom and when. The post office can neither add a person to a group nor a device to a person unseen: members count
+ *  only when an admin invited them inside the sealed group, devices only when an older device of the same person signed for them. */
+import { PEOPLE_CHATS } from "./peoplechats.generated.js";
+import { pzAnswer, pzB64, pzBundle, pzBytes, pzOpen, pzOpenGroup, pzSafety, pzSeal, pzSealGroup, pzSelf, pzSender, pzShare, pzStart, pzTake } from "./peoplecrypto.js";
+import type { PzBundle, PzGroupSealed, PzSealed, PzSelf, PzSender, PzSession } from "./peoplecrypto.js";
+
+const PHR = PEOPLE_CHATS, PH_DAY = 1440;
+export type PhReason = keyof typeof PHR.report.reasons;
+export interface PhRes { ok: boolean; why?: string; id?: string }
+export interface PhReachIn { blocked: boolean; friends: boolean; child: boolean; approved: boolean; waiting: number; new_today: number; since_no: number | null }
+/** The one rule of who reaches whom, the same as core/people_chats.py reach. */
+export function phReach(a: PhReachIn): ["pass" | "ask" | "quiet" | "no", string] {
+  const R = PHR.reach; if (a.blocked) return ["quiet", "blocked"]; if (a.child && !a.approved) return ["quiet", "child"]; if (a.friends) return ["pass", ""];
+  if (a.since_no !== null && a.since_no < R.asks_again_after_days) return ["quiet", "said_no"];
+  return a.waiting >= R.messages_before_yes ? ["no", "wait_for_yes"] : a.new_today >= R.new_people_a_day ? ["no", "too_many_new"] : ["ask", ""];
+}
+
+// ---- the post office ------------------------------------------------------------------------------------------------------------------
+export interface PhDevKeys { id: string; keys: PzBundle; /** an older device of the same person, and its signature */ by: string | null; vouch: string | null }
+export interface PhEnvelope { n: number; from: string; device: string; at: number; what: "message" | "request" | "group"; group: string | null; seal: PzSealed | null; gseal: PzGroupSealed | null }
+interface PhBox { user: string; device: string; e: PhEnvelope }
+export interface PhReportSent { from: string; about: string; reason: PhReason; desk: string; texts: string[]; at: number }
+export class PhPost {
+  private users = new Map<string, { child: boolean; approved: Set<string>; devs: Map<string, { k: PhDevKeys; once: { id: number; pub: string }[] }> }>(); private friends = new Set<string>(); private blocks = new Set<string>(); private waits = new Map<string, number>(); private nos = new Map<string, number>(); private asked = new Map<string, number>();
+  boxes: PhBox[] = []; reports: PhReportSent[] = []; private groups = new Map<string, Set<string>>(); private n = 0;
+  private both = (a: string, b: string): string => [a, b].sort().join(" ");
+  person(user: string, child = false, approved: string[] = []): void { if (!this.users.has(user)) this.users.set(user, { child, approved: new Set(approved), devs: new Map() }); }
+  approve(child: string, who: string): void { this.users.get(child)?.approved.add(who); }
+  publish(user: string, k: PhDevKeys, once: { id: number; pub: string }[]): PhRes { const u = this.users.get(user); if (!u) return { ok: false, why: "person" }; if (!u.devs.has(k.id) && u.devs.size >= PHR.messages.devices) return { ok: false, why: "devices" }; u.devs.set(k.id, { k: { ...k, keys: { ...k.keys, opk: null } }, once }); return { ok: true }; }
+  drop(user: string, device: string): void { this.users.get(user)?.devs.delete(device); this.boxes = this.boxes.filter((b) => b.user !== user || b.device !== device); }
+  /** The devices of a person as everyone may see them; with take, each hands out one of its one-time keys. */
+  devices(user: string, take = false): PhDevKeys[] { return [...(this.users.get(user)?.devs.values() ?? [])].map((d) => ({ ...d.k, keys: { ...d.k.keys, opk: take ? d.once.shift() ?? null : null } })); }
+  exists(user: string): boolean { return this.users.has(user); }
+  private judge(from: string, to: string, at: number): ["pass" | "ask" | "quiet" | "no", string] {
+    const u = this.users.get(to)!, no = this.nos.get(`${from}>${to}`);
+    return phReach({ blocked: this.blocks.has(`${to}>${from}`), friends: this.friends.has(this.both(from, to)), child: u.child, approved: u.approved.has(from), waiting: this.waits.get(`${from}>${to}`) ?? 0, new_today: this.asked.get(`${from}|${Math.floor(at / PH_DAY)}`) ?? 0, since_no: no === undefined ? null : Math.floor((at - no) / PH_DAY) });
+  }
+  private drop1(user: string, device: string, e: Omit<PhEnvelope, "n">): void { this.boxes.push({ user, device, e: { ...e, n: ++this.n } }); }
+  /** Sealed messages for a person's devices (or the writer's own others). The writer is told only what the rule lets them know. */
+  put(from: string, device: string, to: string, seals: { device: string; seal: PzSealed }[], at: number, group: string | null = null): PhRes {
+    if (!this.users.has(to)) return { ok: false, why: "person" }; let what: PhEnvelope["what"] = "message";
+    if (from !== to && !(group && this.groups.get(group)?.has(from) && this.groups.get(group)?.has(to))) {
+      const [go, why] = this.judge(from, to, at); if (go === "no") return { ok: false, why }; if (go === "quiet") { if (why !== "blocked") this.waits.set(`${from}>${to}`, 1); return { ok: true }; }
+      if (go === "ask") { what = "request"; const d = `${from}|${Math.floor(at / PH_DAY)}`; this.waits.set(`${from}>${to}`, 1); this.asked.set(d, (this.asked.get(d) ?? 0) + 1); }
+    }
+    for (const s of seals) this.drop1(to, s.device, { from, device, at, what, group: null, seal: s.seal, gseal: null }); return { ok: true };
+  }
+  putGroup(from: string, device: string, group: string, to: string[], gseal: PzGroupSealed, at: number): PhRes { const g = this.groups.get(group); if (!g?.has(from)) return { ok: false, why: "group" }; for (const u of to) if (g.has(u)) for (const d of this.users.get(u)!.devs.keys()) if (u !== from || d !== device) this.drop1(u, d, { from, device, at, what: "group", group, seal: null, gseal }); return { ok: true }; }
+  /** The reader's yes or no. A no is never told; the writer may ask again after a while. */
+  answer(me: string, from: string, yes: boolean, at: number): PhRes { const k = `${from}>${me}`; if (!this.waits.has(k)) return { ok: false, why: "nothing" }; this.waits.delete(k); if (yes) this.friends.add(this.both(me, from)); else this.nos.set(k, at); return { ok: true }; }
+  block(me: string, who: string, on: boolean): void { if (on) { this.blocks.add(`${me}>${who}`); this.boxes = this.boxes.filter((b) => b.user !== me || b.e.from !== who || b.e.what === "group"); } else this.blocks.delete(`${me}>${who}`); }
+  enter(group: string, user: string): void { (this.groups.get(group) ?? this.groups.set(group, new Set()).get(group)!).add(user); }
+  exit(group: string, user: string): void { this.groups.get(group)?.delete(user); }
+  /** Hands over what waits and keeps nothing of it. */
+  take(user: string, device: string): PhEnvelope[] { const mine = this.boxes.filter((b) => b.user === user && b.device === device); this.boxes = this.boxes.filter((b) => b.user !== user || b.device !== device); return mine.map((b) => b.e); }
+  tidy(at: number): number { const n = this.boxes.length; this.boxes = this.boxes.filter((b) => at - b.e.at < PHR.messages.waits_days * PH_DAY); return n - this.boxes.length; }
+  report(r: Omit<PhReportSent, "desk">): PhRes { const desk = (PHR.report.reasons as Record<string, string>)[r.reason]; if (!desk || r.texts.length > PHR.report.messages_max) return { ok: false, why: "reason" }; this.reports.push({ ...r, desk }); return { ok: true }; }
+}
+
+// ---- a person's device ------------------------------------------------------------------------------------------------------------------
+export type PhState = "queued" | "sent" | "accepted" | "confirmed" | "failed";
+export interface PhLine { id: string; by: string; kind: "text" | "joined" | "left" | "removed" | "new_device" | "invited"; text: string; at: number; state: PhState; got: string[]; seen: string[]; gone: number | null; back: boolean }
+export interface PhChat { id: string; kind: "person" | "group"; name: string; state: "asked" | "asks_me" | "invites_me" | "open" | "left"; lines: PhLine[]; days: number; members: { who: string; admin: boolean }[]; invited: Map<string, number>; blocked: boolean; muted: boolean }
+type PhWord = { k: "text"; id: string; text: string; days: number; group?: string } | { k: "got" | "seen"; ids: string[]; group?: string } | { k: "back"; id: string; group?: string } | { k: "yes" } | { k: "days"; days: number; group?: string }
+  | { k: "invite"; group: string; name: string; members: { who: string; admin: boolean }[] } | { k: "invited"; group: string; who: string } | { k: "joined"; group: string; share: string } | { k: "share"; group: string; share: string } | { k: "members"; group: string; members: { who: string; admin: boolean }[]; invited: [string, number][] } | { k: "left"; group: string } | { k: "removed"; group: string; who: string } | { k: "own"; to: string; word: PhWord };
+export interface PhNews { chat: string; line: PhLine }
+
+export class PhDevice {
+  chats = new Map<string, PhChat>(); online = true; showSeen = true;
+  private sessions = new Map<string, PzSession[]>(); private known = new Map<string, Map<string, { ik: string; sign: string }>>(); private mine = new Map<string, PzSender>(); private theirs = new Map<string, PzSender>(); private early: { e: PhEnvelope; tries: number }[] = [];
+  private queue: { chat: string; id: string }[] = []; private turn: Promise<unknown> = Promise.resolve(); private c = 0;
+  private constructor(readonly user: string, readonly id: string, private self: PzSelf, private post: PhPost, private now: () => number) {}
+  /** The first device of a person, or another one that an older device signs for. */
+  static async open(user: string, id: string, post: PhPost, now: () => number, older: PhDevice | null = null): Promise<PhDevice | null> {
+    const d = new PhDevice(user, id, await pzSelf(PHR.crypto.first_keys > 20 ? 20 : PHR.crypto.first_keys), post, now); if (!older && post.devices(user).length) return null;
+    const k = pzBundle(d.self, null), vouch = older ? await older.vouch(user, id, k) : null; if (older && !vouch) return null;
+    return post.publish(user, { id, keys: k, by: older?.id ?? null, vouch }, [...d.self.once].map(([n, p]) => ({ id: n, pub: p.pub }))).ok ? d : null;
+  }
+  private static claim = (user: string, id: string, k: PzBundle): Uint8Array<ArrayBuffer> => new TextEncoder().encode(`lynkomni people-v1 device|${user}|${id}|${k.ik}|${k.sign}`);
+  private async vouch(user: string, id: string, k: PzBundle): Promise<string | null> { return user === this.user ? pzB64(new Uint8Array(await globalThis.crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, this.self.signer, PhDevice.claim(user, id, k)))) : null; }
+  /** One thing after the other on a device, so no key is ever used twice. */
+  private alone<T>(f: () => Promise<T>): Promise<T> { const p = this.turn.then(f, f); this.turn = p.catch(() => undefined); return p; }
+  private fresh = (): string => `${this.id}-${this.now()}-${++this.c}`;
+  private chat(id: string, kind: PhChat["kind"], name: string, state: PhChat["state"]): PhChat { return this.chats.get(id) ?? this.chats.set(id, { id, kind, name, state, lines: [], days: 0, members: [], invited: new Map(), blocked: false, muted: false }).get(id)!; }
+  private line(c: PhChat, by: string, kind: PhLine["kind"], text: string, id = this.fresh(), at = this.now(), state: PhState = "accepted"): PhLine { const l: PhLine = { id, by, kind, text, at, state, got: [], seen: [], gone: c.days && kind === "text" ? at + c.days * PH_DAY : null, back: false }; c.lines.push(l); return l; }
+
+  /** The devices of a person this device trusts: the first set as it was met, afterwards only those an already trusted device signed for. */
+  private async trusted(user: string, take = false): Promise<PhDevKeys[]> {
+    const all = this.post.devices(user, take), was = this.known.get(user), k = new Map(was ?? []), ok: PhDevKeys[] = []; let left = all, grew = true;
+    if (!was && all.length) { const root = all.find((d) => d.by === null); if (root) k.set(root.id, { ik: root.keys.ik, sign: root.keys.sign }); }
+    while (grew) { grew = false; for (const d of [...left]) { const have = k.get(d.id), by = d.by ? k.get(d.by) : undefined; if (!have && by && d.vouch && (await this.signed(by.sign, d.vouch, PhDevice.claim(user, d.id, d.keys)))) { k.set(d.id, { ik: d.keys.ik, sign: d.keys.sign }); if (was && user !== this.user) { const c = this.chats.get(user); if (c) this.line(c, user, "new_device", ""); } } const t = k.get(d.id); if (t && t.ik === d.keys.ik && t.sign === d.keys.sign) { ok.push(d); left = left.filter((x) => x !== d); grew = true; } } }
+    if (k.size) this.known.set(user, k); return ok;
+  }
+  private async signed(pub: string, sig: string, data: Uint8Array<ArrayBuffer>): Promise<boolean> { try { const k = await globalThis.crypto.subtle.importKey("raw", pzBytes(pub), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]); return await globalThis.crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, k, pzBytes(sig), data); } catch { return false; } }
+  private async seals(to: string, w: PhWord): Promise<{ device: string; seal: PzSealed }[]> {
+    const out: { device: string; seal: PzSealed }[] = [], text = JSON.stringify(w), devs = await this.trusted(to), need = devs.filter((d) => !this.sessions.get(`${to}/${d.id}`)?.length), fresh = need.length ? await this.trusted(to, true) : [];
+    for (const d of devs) { if (to === this.user && d.id === this.id) continue; const key = `${to}/${d.id}`; let s = this.sessions.get(key)?.[0]; if (!s) { const b = fresh.find((x) => x.id === d.id), made = b ? await pzStart(this.self, b.keys) : null; if (!made) continue; s = made; this.sessions.set(key, [s]); } out.push({ device: d.id, seal: await pzSeal(s, text) }); }
+    return out;
+  }
+  /** Seals for every device of a person and for this person's own other devices. */
+  private async say(to: string, w: PhWord, group: string | null = null, copy = true): Promise<PhRes> { const s = await this.seals(to, w); if (!s.length) return { ok: false, why: "person" }; const r = this.post.put(this.user, this.id, to, s, this.now(), group); if (r.ok && copy) await this.copy(to, w); return r; }
+  private async copy(to: string, w: PhWord): Promise<void> { const s = await this.seals(this.user, { k: "own", to, word: w }); if (s.length) this.post.put(this.user, this.id, this.user, s, this.now()); }
+
+  // ---- writing --------------------------------------------------------------------------------------------------------------------------
+  /** Writes to a person by @username. Somebody new gets one short request and answers yes or no first. */
+  write(to: string, text: string): Promise<PhRes> { return this.alone(async () => {
+    const t = text.trim(), had = this.chats.get(to); if (!t) return { ok: false, why: "empty" }; if (to === this.user || !this.post.exists(to)) return { ok: false, why: "person" };
+    if (had?.kind === "group") return this.writeGroup(had, t); if (had?.blocked) return { ok: false, why: "blocked" }; if (had?.state === "asks_me") return { ok: false, why: "answer_first" }; if (had?.state === "asked") return { ok: false, why: "wait_for_yes" };
+    if (t.length > (had?.state === "open" ? PHR.messages.text_chars : PHR.reach.first_message_chars)) return { ok: false, why: "long" };
+    const c = this.chat(to, "person", to, "asked"), l = this.line(c, this.user, "text", t, undefined, undefined, "queued"); return this.go(c, l);
+  }); }
+  writeIn(group: string, text: string): Promise<PhRes> { return this.alone(async () => { const c = this.chats.get(group), t = text.trim(); return !c || c.kind !== "group" || c.state !== "open" ? { ok: false, why: "group" } : !t ? { ok: false, why: "empty" } : this.writeGroup(c, t); }); }
+  private async writeGroup(c: PhChat, t: string): Promise<PhRes> { return t.length > PHR.messages.text_chars ? { ok: false, why: "long" } : this.go(c, this.line(c, this.user, "text", t, undefined, undefined, "queued")); }
+  private async go(c: PhChat, l: PhLine): Promise<PhRes> {
+    if (!this.online) { this.queue.push({ chat: c.id, id: l.id }); return { ok: true, id: l.id }; }
+    const w: PhWord = { k: "text", id: l.id, text: l.text, days: c.days, ...(c.kind === "group" ? { group: c.id } : {}) }, r = c.kind === "group" ? await this.toGroup(c, w) : await this.say(c.id, w); l.state = r.ok ? "sent" : "failed";
+    if (!r.ok && c.state === "asked" && c.lines.length === 1) this.chats.delete(c.id); return { ...r, id: l.id };
+  }
+  /** Back on the internet: everything written meanwhile goes, in its order, each once. */
+  back(): Promise<number> { return this.alone(async () => { this.online = true; const q = this.queue; this.queue = []; let n = 0; for (const x of q) { const c = this.chats.get(x.chat), l = c?.lines.find((y) => y.id === x.id); if (c && l && !l.back && l.state === "queued" && (await this.go(c, l)).ok) n += 1; } return n; }); }
+  /** The answer to a request. A no is never told to the other side. */
+  answer(from: string, yes: boolean): Promise<PhRes> { return this.alone(async () => { const c = this.chats.get(from); if (c?.state !== "asks_me") return { ok: false, why: "nothing" }; const r = this.post.answer(this.user, from, yes, this.now()); if (!yes) this.chats.delete(from); else if (r.ok) { c.state = "open"; await this.say(from, { k: "yes" }); await this.receipts(c, "got", c.lines.map((l) => l.id)); } return r; }); }
+  private async receipts(c: PhChat, k: "got" | "seen", ids: string[]): Promise<void> { if (!ids.length) return; if (c.kind === "person") await this.say(c.id, { k, ids }, null, false); else for (const by of new Set(c.lines.filter((l) => ids.includes(l.id)).map((l) => l.by))) if (by !== this.user) await this.say(by, { k, ids: ids.filter((i) => c.lines.find((l) => l.id === i)?.by === by), group: c.id }, c.id, false); }
+  read(chat: string): Promise<number> { return this.alone(async () => { const c = this.chats.get(chat); if (!c || c.state !== "open") return 0; const l = c.lines.filter((x) => x.by !== this.user && x.kind === "text" && !x.seen.includes(this.user)); for (const x of l) x.seen.push(this.user); if (this.showSeen && l.length) await this.receipts(c, "seen", l.map((x) => x.id)); return l.length; }); }
+  /** Takes an own message back on every device, for a short time; the other side sees that one was taken back. */
+  takeBack(chat: string, id: string): Promise<PhRes> { return this.alone(async () => { const c = this.chats.get(chat), l = c?.lines.find((x) => x.id === id); if (!c || !l || l.by !== this.user || l.kind !== "text" || l.back) return { ok: false, why: "message" }; if (this.now() - l.at > PHR.messages.take_back_minutes) return { ok: false, why: "late" }; const was = l.state; l.back = true; l.text = ""; const w: PhWord = { k: "back", id, ...(c.kind === "group" ? { group: chat } : {}) }; return was === "queued" ? { ok: true } : c.kind === "group" ? this.toGroup(c, w) : this.say(chat, w); }); }
+  /** How long new messages of a chat stay, on every device of everyone in it; 0 keeps them. */
+  keepFor(chat: string, days: number): Promise<PhRes> { return this.alone(async () => { const c = this.chats.get(chat); if (!c || c.state !== "open") return { ok: false, why: "chat" }; if (!(PHR.messages.disappear_days as readonly number[]).includes(days)) return { ok: false, why: "days" }; c.days = days; const w: PhWord = { k: "days", days, ...(c.kind === "group" ? { group: chat } : {}) }; return c.kind === "group" ? this.toGroup(c, w) : this.say(chat, w); }); }
+  tidy(): number { let n = 0; for (const c of this.chats.values()) { const k = c.lines.filter((l) => l.gone === null || l.gone > this.now()); n += c.lines.length - k.length; c.lines = k; } return n; }
+  block(who: string, on: boolean): PhRes { const c = this.chats.get(who); this.post.block(this.user, who, on); if (c) { c.blocked = on; if (on && c.state === "asks_me") this.chats.delete(who); } return { ok: true }; }
+  /** Only the messages the person picked are sent to the desk, opened by their own hand; the other side is never told. */
+  report(chat: string, about: string, reason: PhReason, ids: string[]): PhRes { const c = this.chats.get(chat), picked = c?.lines.filter((l) => ids.includes(l.id) && l.by === about && l.kind === "text" && !l.back) ?? []; if (!c || about === this.user) return { ok: false, why: "person" }; const r = this.post.report({ from: this.user, about, reason, texts: picked.map((l) => l.text), at: this.now() }); if (r.ok && PHR.report.blocks) this.block(about, true); return r; }
+  /** Sixty digits to compare with the other person, face to face or on a call. */
+  safety(who: string): Promise<string> { return this.alone(async () => { await this.trusted(who); await this.trusted(this.user); const keys = (u: string): string[] => [...(this.known.get(u)?.values() ?? [])].map((k) => k.ik); return pzSafety({ name: this.user, keys: keys(this.user) }, { name: who, keys: keys(who) }); }); }
+
+  // ---- groups ---------------------------------------------------------------------------------------------------------------------------
+  private admin = (c: PhChat, who: string): boolean => c.members.some((m) => m.who === who && m.admin);
+  group(name: string): Promise<PhRes> { return this.alone(async () => { const t = name.trim(); if (!t) return { ok: false, why: "empty" }; const id = `gr-${pzB64(globalThis.crypto.getRandomValues(new Uint8Array(12))).replace(/[+/=]/g, "x")}`, c = this.chat(id, "group", t, "open"); c.members = [{ who: this.user, admin: true }]; this.post.enter(id, this.user); await this.copy(id, { k: "invite", group: id, name: t, members: c.members }); return { ok: true, id }; }); }
+  invite(group: string, who: string): Promise<PhRes> { return this.alone(async () => {
+    const c = this.chats.get(group); if (!c || c.state !== "open" || !this.admin(c, this.user)) return { ok: false, why: "admin" }; if (c.members.some((m) => m.who === who)) return { ok: false, why: "here" }; if (this.chats.get(who)?.state !== "open") return { ok: false, why: "contact" };
+    if (c.members.length + c.invited.size >= PHR.groups.people) return { ok: false, why: "full" }; c.invited.set(who, this.now()); await this.toGroup(c, { k: "invited", group, who }); return this.say(who, { k: "invite", group, name: c.name, members: c.members });
+  }); }
+  /** Joins with a yes, or lets the invitation go; nobody is ever in a group without having said yes. */
+  join(group: string, yes: boolean): Promise<PhRes> { return this.alone(async () => { const c = this.chats.get(group); if (c?.state !== "invites_me") return { ok: false, why: "nothing" }; if (!yes) { this.chats.delete(group); return { ok: true }; } if (this.now() - (c.invited.get(this.user) ?? 0) > PHR.groups.invite_days * PH_DAY) { this.chats.delete(group); return { ok: false, why: "ended" }; } this.post.enter(group, this.user); c.state = "open"; c.members.push({ who: this.user, admin: false }); c.invited.delete(this.user); this.line(c, this.user, "joined", ""); const k = await this.key(group); for (const m of c.members) if (m.who !== this.user) await this.say(m.who, { k: "joined", group, share: pzShare(k) }, group, false); await this.copy(group, { k: "joined", group, share: pzShare(k) }); return { ok: true }; }); }
+  leave(group: string): Promise<PhRes> { return this.alone(async () => { const c = this.chats.get(group); if (c?.kind !== "group" || c.state !== "open") return { ok: false, why: "group" }; for (const m of c.members) if (m.who !== this.user) await this.say(m.who, { k: "left", group }, group, false); await this.copy(group, { k: "left", group }); this.gone(c, this.user, "left"); this.post.exit(group, this.user); return { ok: true }; }); }
+  remove(group: string, who: string): Promise<PhRes> { return this.alone(async () => { const c = this.chats.get(group); if (!c || !this.admin(c, this.user) || who === this.user || !c.members.some((m) => m.who === who)) return { ok: false, why: "admin" }; for (const m of c.members) if (m.who !== this.user) await this.say(m.who, { k: "removed", group, who }, group, false); await this.copy(group, { k: "removed", group, who }); this.gone(c, who, "removed"); this.post.exit(group, who); return { ok: true }; }); }
+  /** Somebody is out: a new key for everything from now on, and a group never stays without an admin. */
+  private gone(c: PhChat, who: string, kind: "left" | "removed"): void { if (!c.members.some((m) => m.who === who)) return; c.members = c.members.filter((m) => m.who !== who); if (who === this.user) c.state = "left"; else if (c.members.length && !c.members.some((m) => m.admin)) c.members[0]!.admin = true; this.line(c, who, kind, ""); this.mine.delete(c.id); for (const k of [...this.theirs.keys()]) if (k.startsWith(`${c.id}|${who}|`)) this.theirs.delete(k); }
+  private async key(group: string): Promise<PzSender> { return this.mine.get(group) ?? this.mine.set(group, await pzSender()).get(group)!; }
+  private shared = new Map<string, Set<string>>();
+  /** Who is in, said by an admin to everyone in, sealed: people invited on the same day learn of each other, and the post office has no say. */
+  private async list(c: PhChat): Promise<void> { for (const m of c.members) if (m.who !== this.user) await this.say(m.who, { k: "members", group: c.id, members: c.members, invited: [...c.invited] }, c.id, false); }
+  private async toGroup(c: PhChat, w: PhWord): Promise<PhRes> {
+    const k = await this.key(c.id), had = this.shared.get(k.id) ?? this.shared.set(k.id, new Set()).get(k.id)!;
+    for (const m of c.members) { const devs = (await this.trusted(m.who)).map((d) => `${m.who}/${d.id}`).filter((x) => x !== `${this.user}/${this.id}`); if (devs.every((d) => had.has(d))) continue; const s = await this.seals(m.who, { k: "share", group: c.id, share: pzShare(k) }); if (s.length) this.post.put(this.user, this.id, m.who, s, this.now(), c.id); for (const d of devs) had.add(d); }
+    return this.post.putGroup(this.user, this.id, c.id, c.members.map((m) => m.who), await pzSealGroup(k, c.id, JSON.stringify(w)), this.now());
+  }
+
+  // ---- reading --------------------------------------------------------------------------------------------------------------------------
+  /** Opens what waits. What cannot be opened is left out quietly; a group message whose key is still on its way waits for it. */
+  receive(): Promise<PhNews[]> { return this.alone(async () => {
+    if (!this.online) return []; const news: PhNews[] = [], got = new Map<string, string[]>(); let todo = [...this.early, ...this.post.take(this.user, this.id).map((e) => ({ e, tries: 0 }))]; this.early = [];
+    for (let again = true; again; ) { again = false; const later: typeof todo = []; for (const x of todo) { const r = await this.one(x.e, news, got); if (r === "later") later.push(x); else if (r === "key") again = true; } todo = later; if (!later.length) again = false; }
+    this.early = todo.map((x) => ({ e: x.e, tries: x.tries + 1 })).filter((x) => x.tries < 20); for (const [chat, ids] of got) { const c = this.chats.get(chat); if (c?.state === "open") await this.receipts(c, "got", ids); } return news;
+  }); }
+  private async one(e: PhEnvelope, news: PhNews[], got: Map<string, string[]>): Promise<"" | "later" | "key"> {
+    if (e.gseal && e.group) { const c = this.chats.get(e.group), k = this.theirs.get(`${e.group}|${e.from}|${e.device}|${e.gseal.key}`); if (!c || c.state !== "open") return c?.state === "invites_me" ? "later" : ""; if (!k || !c.members.some((m) => m.who === e.from)) return "later"; const t = await pzOpenGroup(k, e.group, e.gseal); return t === null ? "" : this.word(e, JSON.parse(t) as PhWord, news, got, e.group); }
+    if (!e.seal) return ""; const dev = (await this.trusted(e.from)).find((d) => d.id === e.device); if (!dev) return ""; const key = `${e.from}/${e.device}`, all = this.sessions.get(key) ?? []; let text: string | null = null;
+    for (const s of all) if (s.peer === dev.keys.ik && (text = await pzOpen(s, e.seal)) !== null) { this.sessions.set(key, [s, ...all.filter((x) => x !== s)]); break; }
+    if (text === null && e.seal.first && e.seal.first.ik === dev.keys.ik) { const a = await pzAnswer(this.self, e.seal); if (a) { text = a.text; this.sessions.set(key, [a.session, ...all].slice(0, 5)); } }
+    if (text === null) return ""; const w = JSON.parse(text) as PhWord; return w.k === "own" ? (e.from === this.user ? this.own(w.to, w.word, e.at) : "") : this.word(e, w, news, got, null);
+  }
+  private async word(e: PhEnvelope, w: PhWord, news: PhNews[], got: Map<string, string[]>, via: string | null): Promise<"" | "key"> {
+    const from = e.from, group = "group" in w ? w.group : undefined, c = this.chats.get(group ?? from), member = !!group && !!c?.members.some((m) => m.who === from);
+    if ((w.k === "text" || w.k === "back" || w.k === "days" || w.k === "invited") && (group ?? null) !== via) return "";   // what belongs to a group comes sealed to the group, and nothing else does
+    if (from === this.user && w.k !== "share" && w.k !== "joined") return via && c ? this.own(via, w, e.at) : "";
+    switch (w.k) {
+      case "text": { if (c?.blocked) return ""; if (group && !member) return ""; const chat = c ?? this.chat(from, "person", from, "asks_me"); if (chat.lines.some((l) => l.id === w.id) || (!group && chat.state === "asks_me" && chat.lines.length >= PHR.reach.messages_before_yes)) return ""; if (chat.state === "asked") chat.state = "open"; const l = this.line(chat, from, "text", String(w.text).slice(0, PHR.messages.text_chars), w.id, e.at); if (w.days) l.gone = e.at + w.days * PH_DAY; const hidden = !!group && this.chats.get(from)?.blocked; if (hidden) { chat.lines.pop(); return ""; } news.push({ chat: chat.id, line: l }); (got.get(chat.id) ?? got.set(chat.id, []).get(chat.id)!).push(l.id); return ""; }
+      case "yes": if (c?.state === "asked") c.state = "open"; return "";
+      case "got": case "seen": if (c && (!group || member)) for (const l of c.lines) if (l.by === this.user && w.ids.includes(l.id)) { const list = w.k === "got" ? l.got : l.seen; if (!list.includes(from)) list.push(from); if (!l.got.includes(from)) l.got.push(from); const others = c.kind === "group" ? c.members.filter((m) => m.who !== this.user) : [{ who: c.id }]; if (l.state !== "failed") l.state = others.every((m) => l.seen.includes(m.who)) ? "confirmed" : others.every((m) => l.got.includes(m.who)) ? "accepted" : l.state; } return "";
+      case "back": { const l = c?.lines.find((x) => x.id === w.id && x.by === from && x.kind === "text"); if (l && e.at - l.at <= PHR.messages.take_back_minutes) { l.back = true; l.text = ""; } return ""; }
+      case "days": if (c && (PHR.messages.disappear_days as readonly number[]).includes(w.days)) c.days = w.days; return "";
+      case "invite": { const p = this.chats.get(from); if (p?.state !== "open" || p.blocked || this.chats.has(w.group) && this.chats.get(w.group)!.state === "open" || !w.members.some((m) => m.who === from && m.admin)) return ""; this.chats.delete(w.group); const g = this.chat(w.group, "group", String(w.name).slice(0, 80), "invites_me"); g.members = w.members.map((m) => ({ who: String(m.who), admin: !!m.admin })); g.invited.set(this.user, e.at); return ""; }
+      case "invited": if (c && this.admin(c, from)) { c.invited.set(w.who, e.at); this.line(c, from, "invited", w.who, undefined, e.at); } return "";
+      case "joined": { if (!c || c.state !== "open") return ""; const at = c.invited.get(from), own = from === this.user; if (!own && !member) { if (at === undefined || e.at - at > PHR.groups.invite_days * PH_DAY) return ""; c.invited.delete(from); c.members.push({ who: from, admin: false }); this.line(c, from, "joined", "", undefined, e.at); } const s = pzTake(w.share); if (s) this.theirs.set(`${c.id}|${from}|${e.device}|${s.id}`, s); const k = await this.key(c.id); if (!own) { const seals = await this.seals(from, { k: "share", group: c.id, share: pzShare(k) }); if (seals.length) this.post.put(this.user, this.id, from, seals, this.now(), c.id); if (this.admin(c, this.user)) await this.list(c); } return "key"; }
+      case "members": if (c && c.state === "open" && this.admin(c, from) && w.members.some((m) => m.who === this.user) && w.members.some((m) => m.admin) && w.members.length <= PHR.groups.people) { for (const m of c.members) if (!w.members.some((x) => x.who === m.who)) for (const k of [...this.theirs.keys()]) if (k.startsWith(`${c.id}|${m.who}|`)) this.theirs.delete(k); if (c.members.some((m) => !w.members.some((x) => x.who === m.who))) this.mine.delete(c.id); c.members = w.members.map((m) => ({ who: String(m.who), admin: !!m.admin })); for (const [who, at] of w.invited) if (!c.members.some((m) => m.who === who)) c.invited.set(who, at); return "key"; } return "";
+      case "share": { if (!c) return ""; const s = pzTake(w.share); if (!s) return ""; const key = `${c.id}|${from}|${e.device}|${s.id}`; if (!this.theirs.has(key)) this.theirs.set(key, s); return "key"; }
+      case "left": if (c && member) this.gone(c, from, "left"); return "";
+      case "removed": if (c && this.admin(c, from)) { this.gone(c, w.who, "removed"); } return "";
+      default: return "";
+    }
+  }
+  /** What this person did on another of their own devices. */
+  private async own(to: string, w: PhWord, at: number): Promise<"" | "key"> {
+    const c = this.chats.get(to);
+    if (w.k === "invite" && w.members.length === 1 && w.members[0]!.who === this.user) { const g = this.chat(w.group, "group", w.name, "open"); g.members = w.members; return ""; }
+    if (w.k === "text") { const chat = c ?? this.chat(to, "person", to, "asked"); if (!chat.lines.some((l) => l.id === w.id)) { const l = this.line(chat, this.user, "text", w.text, w.id, at, "sent"); if (w.days) l.gone = at + w.days * PH_DAY; } }
+    else if (w.k === "yes") { if (c) c.state = "open"; } else if (w.k === "back") { const l = c?.lines.find((x) => x.id === w.id && x.by === this.user); if (l) { l.back = true; l.text = ""; } }
+    else if (w.k === "days") { if (c) c.days = w.days; } else if (w.k === "invited") c?.invited.set(w.who, at); else if (w.k === "left") { if (c) this.gone(c, this.user, "left"); } else if (w.k === "removed") { if (c) this.gone(c, w.who, "removed"); }
+    return "";
+  }
+}
