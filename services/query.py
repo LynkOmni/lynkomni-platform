@@ -1,0 +1,432 @@
+"""LynkQuery in the cloud (owner, 25 December 2026; rules: catalog/query.v1.json, engines ts/src/query*.ts): the only part that goes out to
+the web, what waits between two visits, the day's watch, and the automations.
+
+One pace for each website, however many customers ask about it. A visit goes only to a public address on the ordinary web ports, every step
+of a redirect is checked again, a page is read up to the register's size, and the crawler always says who it is. A search engine's own
+pages are never read. A customer's Google connection is only a reference in the secret store, given by the owner for a website proven to be
+theirs. No record here carries a visitor, a contact or a key."""
+import http.client
+import json
+import os
+import re
+import secrets
+import socket
+import ssl
+import time
+import unicodedata
+import urllib.parse
+import zlib
+
+from providers.ways import public_address
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(ROOT, "catalog", "query.v1.json"), encoding="utf-8") as _f:
+    REG = json.load(_f)
+ROBOT = REG["robot"]
+AGENT = f"Mozilla/5.0 (compatible; {ROBOT['name']}/1.0; +https://lynkomni.com/robot)"
+COUNTER = REG["counter"]
+HOPS = 5
+DAY = 86400
+
+
+def _now(now): return int(time.time() if now is None else now)
+
+
+def search_engine(url):
+    """A search engine's own front and result pages."""
+    u = urllib.parse.urlsplit(url)
+    parts = (u.hostname or "").split(".")
+    path = u.path or "/"
+    return any(p in ROBOT["never_labels"] for p in parts[:-1]) and (path == "/" or any(path == p or path.startswith(p if p.endswith("/") else p + "/") for p in ROBOT["never_paths"]))
+
+
+def robots(text, robot=ROBOT["name"]):
+    """The robots file's rules for one robot: its own group when it is named, else everyone's (the same as ts/src/queryweb.ts)."""
+    groups, delays, names, reading = {}, {}, [], False
+    for raw in text[:ROBOT["robots_max_bytes"]].replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        key, colon, val = raw.split("#")[0].strip().partition(":")
+        key, val = key.strip().lower(), val.strip()
+        if not colon or not key: continue
+        if key == "user-agent":
+            if reading: names, reading = [], False
+            names.append(val.lower()); groups.setdefault(val.lower(), [])
+        elif names and key in ("allow", "disallow"):
+            reading = True
+            if val:
+                for n in names: groups[n].append((key == "allow", val))
+        elif names and key == "crawl-delay":
+            reading = True
+            m = re.fullmatch(r"(\d{1,6})(?:\.(\d+))?", val)
+            if m:
+                for n in names: delays[n] = int(m[1]) + (1 if (m[2] or "").strip("0") else 0)
+    who = max((n for n in groups if n and n != "*" and robot.lower().startswith(n)), key=len, default="*")
+    return {"rules": groups.get(who, []), "delay_s": delays.get(who, 0)}
+
+
+def _fits(rule, path):
+    end = rule.endswith("$")
+    bits = (rule[:-1] if end else rule).split("*")
+    if not path.startswith(bits[0]): return False
+    at = len(bits[0])
+    for i, b in enumerate(bits[1:], 1):
+        if end and i == len(bits) - 1: return len(path) - len(b) >= at and path.endswith(b)
+        f = path.find(b, at)
+        if f < 0: return False
+        at = f + len(b)
+    return not end or at == len(path)
+
+
+def allowed(r, url):
+    """The longest rule that fits decides; when two are equal, open wins."""
+    u = urllib.parse.urlsplit(url)
+    path = (u.path or "/") + (f"?{u.query}" if u.query else "")
+    if path == "/robots.txt": return True
+    hit = max(((len(p), a) for a, p in r["rules"] if _fits(p, path)), default=None)
+    return hit is None or hit[1]
+
+
+def _small(body):
+    """What a visitor's browser sent: a small set of plain values, or None."""
+    if len(body or b"") > 2048: return None
+    try:
+        b = json.loads(body)
+    except (ValueError, UnicodeDecodeError, RecursionError):
+        return None
+    return b if isinstance(b, dict) else None
+
+
+def clean_page(path):
+    """The same as qePage in ts/src/queryembed.ts: no question part, and no part that could name a person or hold a key."""
+    p = urllib.parse.unquote(re.split(r"[?#]", path)[0])
+    p = "".join(c for c in p if unicodedata.category(c)[0] != "C")
+    out = ["*" if re.search(r"@|\d{6,}", re.sub(r"[\s().+-]", "", x)) or (len(x) >= 20 and re.search(r"\d", x) and not re.search(r"[-_ ]", x)) or re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F-]{27}", x) else x for x in p.split("/") if x]
+    return ("/" + "/".join(out))[:COUNTER["page_max"]]
+
+
+def clean_word(typed):
+    """The same as qeTyped in ts/src/queryembed.ts. None: it is not counted."""
+    if not isinstance(typed, str): return None
+    w = " ".join(unicodedata.normalize("NFKC", typed).lower().split())
+    if not any(c.isalnum() for c in w) or re.search(r"@|\d{6,}", re.sub(r"[\s().+-]", "", w)) or len(w) > REG["keywords"]["max_letters"] or len(w.split(" ")) > REG["keywords"]["max_words"] or any(unicodedata.category(c) == "Cc" for c in w): return None
+    return w
+
+
+def _unpack(body, how, most):
+    """Unpacked up to the size limit, so a small file cannot grow without end."""
+    if how in ("gzip", "x-gzip", "deflate"):
+        d = zlib.decompressobj(47 if how != "deflate" else 15)
+        try:
+            return d.decompress(body, most)
+        except zlib.error:
+            return b""
+    return body[:most]
+
+
+def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_connection, timeout=20, clock=time.monotonic):
+    """One polite visit. Returns the last answer with every step it took; status 0 is no answer. Raises PermissionError for an address we never visit."""
+    most, hops, start = most or ROBOT["page_max_bytes"], [], clock()
+    for _ in range(HOPS + 1):
+        u = urllib.parse.urlsplit(url)
+        port = u.port or (443 if u.scheme == "https" else 80)
+        if u.scheme not in ("http", "https") or not u.hostname or u.username or u.password or port not in (80, 443) or len(url) > ROBOT["address_max"] or search_engine(url):
+            raise PermissionError("not an address we visit")
+        try:
+            sock = connect((public_address(u.hostname, port, resolve), port), timeout)
+        except PermissionError:
+            raise
+        except OSError:
+            return {"address": url, "status": 0, "hops": hops, "headers": {}, "body": b"", "ms": int((clock() - start) * 1000), "loop": False}
+        try:
+            if u.scheme == "https":
+                tls = ssl.create_default_context()
+                tls.minimum_version = ssl.TLSVersion.TLSv1_2
+                sock = tls.wrap_socket(sock, server_hostname=u.hostname)
+            c = http.client.HTTPConnection(u.hostname, port, timeout=timeout)
+            c.sock = sock
+            c.request("GET", urllib.parse.quote(u.path or "/", safe="/%:@!$&'()*+,;=~-._") + (f"?{urllib.parse.quote(u.query, safe=chr(37) + '=&/?:@!$()*+,;~-._')}" if u.query else ""), headers={"User-Agent": AGENT, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.5", "Accept-Encoding": "gzip"})
+            r = c.getresponse()
+            head = {k.lower(): v for k, v in r.getheaders()}
+            body = b"" if r.status in (301, 302, 303, 307, 308) else _unpack(r.read(most), head.get("content-encoding", "").lower(), most)
+        except (OSError, http.client.HTTPException):
+            return {"address": url, "status": 0, "hops": hops, "headers": {}, "body": b"", "ms": int((clock() - start) * 1000), "loop": False}
+        finally:
+            sock.close()
+        if r.status in (301, 302, 303, 307, 308) and head.get("location"):
+            to = urllib.parse.urldefrag(urllib.parse.urljoin(url, head["location"]))[0]
+            hops.append({"from": url, "status": r.status})
+            if any(h["from"] == to for h in hops) or len(hops) > HOPS:
+                return {"address": url, "status": r.status, "hops": hops, "headers": head, "body": b"", "ms": int((clock() - start) * 1000), "loop": True}
+            url = to
+            continue
+        return {"address": url, "status": r.status, "hops": hops, "headers": head, "body": body, "ms": int((clock() - start) * 1000), "loop": False}
+
+
+class QueryCloud:
+    """Websites, whose turn it is, and what waits. visit: how a page is fetched (tests hand in their own)."""
+
+    def __init__(s, platform, visit=fetch):
+        s.p, s.db, s.visit = platform, platform.c.store.db, visit
+        s.db.executescript("""
+        create table if not exists qy_site(owner text, site text, front text, client text, proven integer, google_ref text, ill text, primary key(owner, site));
+        create table if not exists qy_pace(site text primary key, next_at integer, pace_ms integer);
+        create table if not exists qy_robots(origin text primary key, rules text, read_at integer, open integer);
+        create table if not exists qy_wait(id integer primary key, owner text, site text, address text, why text, tries integer, due integer, unique(owner, address));
+        create table if not exists qy_page(owner text, site text, address text, seen_at integer, answer text, primary key(owner, address));
+        create table if not exists qy_used(owner text, month text, pages integer, primary key(owner, month));
+        create table if not exists qy_visit(owner text, site text, day text, page text, source text, device text, views integer, visits integer, primary key(owner, site, day, page, source, device));
+        create table if not exists qy_find(owner text, site text, day text, word text, found integer, n integer, primary key(owner, site, day, word, found));
+        create table if not exists qy_minute(site_key text primary key, minute integer, n integer);
+        create table if not exists qy_key(site_key text primary key, owner text, site text, on_since integer);
+        create table if not exists qy_list(owner text, address text, site text, title text, heads text, words text, read_at integer, primary key(owner, address));
+        create table if not exists qy_draft(id integer primary key, owner text, kind text, about text, made integer, state text, by_who text);""")
+
+    # ---- websites
+    def tier(s, owner):
+        b = getattr(s.p, "billing", None)
+        return (b.tier(owner, "lynkquery") if b else None) or "free"
+
+    def add_site(s, owner, front, client=None):
+        u = urllib.parse.urlsplit(front)
+        host = (u.hostname or "").lower()
+        if u.scheme not in ("http", "https") or "." not in host or search_engine(f"https://{host}/"): raise ValueError("bad_address")
+        site = host.removeprefix("www.")
+        if s.db.execute("select 1 from qy_site where owner=? and site=?", (owner, site)).fetchone(): return site
+        if s.db.execute("select count(*) from qy_site where owner=?", (owner,)).fetchone()[0] >= REG["plans"][s.tier(owner)]["sites"]: raise ValueError("plan_limit")
+        s.db.execute("insert into qy_site values(?,?,?,?,0,null,null)", (owner, site, f"{u.scheme}://{host}/", client)); s.db.commit()
+        return site
+
+    def sites(s, owner): return [r[0] for r in s.db.execute("select site from qy_site where owner=? order by site", (owner,))]
+
+    def prove(s, owner, site, mark):
+        """The owner's mark must be on the front page now; nobody proves a website by saying so."""
+        front = s._site(owner, site)["front"]
+        if len(mark) < 12: raise ValueError("mark")
+        if mark.encode() not in s.visit(front)["body"]: return False
+        s.db.execute("update qy_site set proven=1 where owner=? and site=?", (owner, site)); s.db.commit()
+        return True
+
+    def connect_google(s, owner, site, role, consent, secret_ref):
+        if role != "owner": raise PermissionError("only the owner connects")
+        if not consent: raise PermissionError("no_consent")
+        if not s._site(owner, site)["proven"]: raise PermissionError("not_yours")
+        if not str(secret_ref).startswith("secret://"): raise ValueError("a key is only a reference to the secret store")
+        s.db.execute("update qy_site set google_ref=? where owner=? and site=?", (secret_ref, owner, site)); s.db.commit()
+
+    def end_google(s, owner, site, role):
+        if role != "owner": raise PermissionError("only the owner ends it")
+        s.db.execute("update qy_site set google_ref=null where owner=? and site=?", (owner, site)); s.db.commit()
+
+    def _site(s, owner, site):
+        r = s.db.execute("select front, client, proven, google_ref, ill from qy_site where owner=? and site=?", (owner, site)).fetchone()
+        if not r: raise LookupError("not_found")
+        return dict(zip(("front", "client", "proven", "google_ref", "ill"), r))
+
+    # ---- pages of the plan
+    def left(s, owner, now=None):
+        m = time.strftime("%Y-%m", time.gmtime(_now(now)))
+        r = s.db.execute("select pages from qy_used where owner=? and month=?", (owner, m)).fetchone()
+        return max(0, REG["plans"][s.tier(owner)]["pages"] - (r[0] if r else 0))
+
+    def _use(s, owner, now):
+        m = time.strftime("%Y-%m", time.gmtime(now))
+        s.db.execute("insert into qy_used values(?,?,1) on conflict(owner, month) do update set pages=pages+1", (owner, m))
+
+    # ---- the waiting list and one pace for each website
+    def ask(s, owner, addresses, why="check", now=None):
+        """Puts addresses in line. Each waits once for an owner, and only an owner's own websites are followed."""
+        mine, n = set(s.sites(owner)), 0
+        for a in addresses:
+            host = (urllib.parse.urlsplit(a).hostname or "").lower().removeprefix("www.")
+            if host in mine: n += s.db.execute("insert or ignore into qy_wait(owner, site, address, why, tries, due) values(?,?,?,?,0,?)", (owner, host, a, why, _now(now))).rowcount
+        s.db.commit()
+        return n
+
+    def waiting(s, owner): return s.db.execute("select count(*) from qy_wait where owner=?", (owner,)).fetchone()[0]
+
+    def _robots(s, address, t):
+        """This website's robots file, kept for a day. No answer or a fault keeps the crawler out until it answers. None: it was just asked, so the page waits its turn."""
+        u = urllib.parse.urlsplit(address)
+        origin = f"{u.scheme}://{u.netloc}"
+        k = s.db.execute("select rules, read_at, open from qy_robots where origin=?", (origin,)).fetchone()
+        if k and t - k[1] < (ROBOT["robots_keep_s"] if k[2] else 3600): return json.loads(k[0]) if k[2] else "closed"
+        a = s.visit(origin + "/robots.txt")
+        shut = a["status"] == 0 or a["status"] == 429 or a["status"] >= 500
+        rules = robots(a["body"].decode("utf-8", "replace")) if 200 <= a["status"] < 300 else {"rules": [], "delay_s": 0}
+        s.db.execute("insert or replace into qy_robots values(?,?,?,?)", (origin, json.dumps(rules), t, int(not shut)))
+        return None
+
+    def step(s, now=None, most=50):
+        """Visits whose turn has come: at most one for each website now, whoever asked. The robots file is asked first and always obeyed."""
+        t, done = _now(now), []
+        rows = s.db.execute("select w.id, w.owner, w.site, w.address, w.tries, coalesce(p.pace_ms, ?) from qy_wait w left join qy_pace p on p.site=w.site where w.due<=? and coalesce(p.next_at, 0)<=? group by w.site order by min(w.id) limit ?", (ROBOT["pace_ms"], t, t, most)).fetchall()
+        for i, owner, site, address, tries, pace in rows:
+            if not s.left(owner, t):
+                s.db.execute("update qy_wait set due=? where owner=?", (t + DAY, owner)); continue
+            try:
+                rob = s._robots(address, t)
+                if rob is None:
+                    s.db.execute("insert or replace into qy_pace values(?,?,?)", (site, t + -(-pace // 1000), pace)); continue
+                if rob == "closed":
+                    s.db.execute("update qy_wait set due=? where owner=? and site=?", (t + 3600, owner, site)); continue
+                if not allowed(rob, address):
+                    s.db.execute("delete from qy_wait where id=?", (i,)); s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"closed_by_robots": True}))); continue
+                least = max(ROBOT["pace_ms"], min(ROBOT["pace_max_ms"], rob["delay_s"] * 1000))
+                a = s.visit(address)
+            except PermissionError:
+                s.db.execute("delete from qy_wait where id=?", (i,)); continue
+            busy = a["status"] in (0, 429, 503)
+            try: asked = int(a["headers"].get("retry-after", 0)) * 1000
+            except ValueError: asked = 0
+            pace = min(ROBOT["pace_max_ms"], max(pace * ROBOT["back_off"], asked, least)) if busy or a["ms"] > ROBOT["slow_ms"] else max(least, pace // ROBOT["back_off"])
+            s.db.execute("insert or replace into qy_pace values(?,?,?)", (site, t + -(-pace // 1000), pace))
+            if busy and tries + 1 < ROBOT["tries"]:
+                s.db.execute("update qy_wait set tries=tries+1, due=? where id=?", (t + -(-pace // 1000), i)); continue
+            s.db.execute("delete from qy_wait where id=?", (i,)); s._use(owner, t)
+            s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"status": a["status"], "hops": len(a["hops"]), "loop": a["loop"], "ms": a["ms"], "bytes": len(a["body"])})))
+            done.append({"owner": owner, "site": site, "address": address, "status": a["status"], "answer": a})
+        s.db.commit()
+        return done
+
+    # ---- the day's watch
+    def watch(s, owner, site, now=None):
+        """Down or hidden is told once, and again only after it was well in between."""
+        x = s._site(owner, site)
+        a = s.visit(x["front"])
+        head = a["body"][:200_000].decode("utf-8", "replace").lower()
+        hidden = "noindex" in a["headers"].get("x-robots-tag", "").lower() or any("noindex" in part.split(">")[0] for part in head.split("<meta") if "robots" in part.split(">")[0])
+        ill = "query_site_down" if a["status"] == 0 or a["status"] >= 500 else "query_site_hidden" if hidden else None
+        if ill == x["ill"]: return None
+        s.db.execute("update qy_site set ill=? where owner=? and site=?", (ill, owner, site)); s.db.commit()
+        return ill
+
+    # ---- the counter and search box on a customer's own website
+    def switch_on(s, owner, site, role, now=None):
+        """The owner switches the counter on for a website proven to be theirs. Returns the code its script carries; it is no secret and opens nothing."""
+        if role != "owner": raise PermissionError("only the owner switches it on")
+        if not s._site(owner, site)["proven"]: raise PermissionError("not_yours")
+        r = s.db.execute("select site_key from qy_key where owner=? and site=?", (owner, site)).fetchone()
+        if r: return r[0]
+        k = secrets.token_urlsafe(12)
+        s.db.execute("insert into qy_key values(?,?,?,?)", (k, owner, site, _now(now))); s.db.commit()
+        return k
+
+    def switch_off(s, owner, site, role):
+        if role != "owner": raise PermissionError("only the owner switches it off")
+        s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=? and site=?)", (owner, site))
+        s.db.execute("delete from qy_key where owner=? and site=?", (owner, site)); s.db.commit()
+
+    def _from(s, key, origin, agent, now):
+        """Whose website this came from; None when it is not that website, a robot, or far too many at once."""
+        r = s.db.execute("select owner, site from qy_key where site_key=?", (key,)).fetchone()
+        host = (urllib.parse.urlsplit(origin or "").hostname or "").removeprefix("www.")
+        if not r or host != r[1] or re.search(r"bot|crawl|spider|headless|preview", agent or "", re.I): return None
+        s.db.execute("insert into qy_minute values(?,?,1) on conflict(site_key) do update set n=case when minute=excluded.minute then n+1 else 1 end, minute=excluded.minute", (key, now // 60))
+        n = s.db.execute("select n from qy_minute where site_key=?", (key,)).fetchone()[0]
+        return r if n <= COUNTER["a_minute"] else None
+
+    def count(s, key, origin, agent, body, now=None):
+        """One visit, as a total. Only the listed parts are read; nothing about the visitor, their address or their device's name is kept. The answer is always the same, so nobody learns anything from it."""
+        t = _now(now)
+        who = s._from(key, origin, agent, t)
+        b = _small(body)
+        if who and b and set(b) <= {"page", "kind_of_source", "kind_of_device", "first"} and b.get("kind_of_source") in COUNTER["sources"] and b.get("kind_of_device") in COUNTER["devices"] and isinstance(b.get("first"), bool) and isinstance(b.get("page"), str) and b["page"].startswith("/"):
+            owner, site = who
+            day, page = time.strftime("%Y-%m-%d", time.gmtime(t)), clean_page(b["page"])
+            if not s.db.execute("select 1 from qy_visit where owner=? and site=? and day=? and page=? limit 1", (owner, site, day, page)).fetchone() and s.db.execute("select count(distinct page) from qy_visit where owner=? and site=? and day=?", (owner, site, day)).fetchone()[0] >= COUNTER["pages_a_day"]:
+                page = "/*"
+            s.db.execute("insert into qy_visit values(?,?,?,?,?,?,1,?) on conflict do update set views=views+1, visits=visits+excluded.visits", (owner, site, day, page, b["kind_of_source"] if b["first"] else "inside", b["kind_of_device"], int(b["first"])))
+        s.db.commit()
+
+    def found(s, key, origin, agent, body, now=None):
+        """One search in the website's box, as a total. What looks like a person's contact is thrown away, also when a browser sends it."""
+        t = _now(now)
+        who = s._from(key, origin, agent, t)
+        b = _small(body)
+        w = clean_word(b.get("word")) if who and b and set(b) == {"word", "found"} and isinstance(b["found"], bool) else None
+        if w: s.db.execute("insert into qy_find values(?,?,?,?,?,1) on conflict do update set n=n+1", (*who, time.strftime("%Y-%m-%d", time.gmtime(t)), w, int(b["found"])))
+        s.db.commit()
+
+    def visits(s, owner, site, since, until, by="page"):
+        col = {"page": "page", "source": "source", "device": "device", "day": "day"}[by]
+        return {k: {"visits": v, "views": n} for k, v, n in s.db.execute(f"select {col}, sum(visits), sum(views) from qy_visit where owner=? and site=? and day between ? and ? group by {col} order by sum(views) desc, {col}", (owner, site, since, until))}
+
+    def searches(s, owner, site, since, until, found):
+        """Words typed in the box, from five times up; fewer could point at one person."""
+        return s.db.execute("select word, sum(n) from qy_find where owner=? and site=? and day between ? and ? and found=? group by word having sum(n)>=? order by sum(n) desc, word", (owner, site, since, until, int(found), REG["privacy"]["min_group"])).fetchall()
+
+    def keep_page(s, owner, address, title, heads, words, hidden, now=None):
+        """A page of the owner's own website for its search box. A page hidden from search is not in it."""
+        site = (urllib.parse.urlsplit(address).hostname or "").lower().removeprefix("www.")
+        s._site(owner, site)
+        s.db.execute("delete from qy_list where owner=? and address=?", (owner, address))
+        if not hidden and title.strip(): s.db.execute("insert into qy_list values(?,?,?,?,?,?,?)", (owner, address, site, title.strip()[:300], heads.strip()[:1000], words.strip()[:REG["search_box"]["text_max"]], _now(now)))
+        s.db.commit()
+
+    def pages(s, key):
+        """The list the search box reads: public pages only, already on the customer's website."""
+        r = s.db.execute("select owner, site from qy_key where site_key=?", (key,)).fetchone()
+        return [dict(zip(("address", "title", "heads", "text"), x)) for x in s.db.execute("select address, title, heads, words from qy_list where owner=? and site=? order by address limit ?", (*r, REG["search_box"]["pages"]))] if r else None
+
+    def tidy(s, now=None):
+        """Totals older than the register's months go."""
+        y, m = (int(x) for x in time.strftime("%Y %m", time.gmtime(_now(now))).split())
+        n = y * 12 + m - 1 - COUNTER["keep_months"]
+        day = f"{n // 12:04d}-{n % 12 + 1:02d}-01"
+        gone = sum(s.db.execute(f"delete from {x} where day<?", (day,)).rowcount for x in ("qy_visit", "qy_find")); s.db.commit()
+        return gone
+
+    # ---- drafts wait for a person
+    def draft(s, owner, kind, about, now=None):
+        i = s.db.execute("insert into qy_draft(owner, kind, about, made, state) values(?,?,?,?,'draft')", (owner, kind, json.dumps(about, sort_keys=True), _now(now))).lastrowid; s.db.commit()
+        return i
+
+    def drafts(s, owner): return [{"id": i, "kind": k, **json.loads(a)} for i, k, a in s.db.execute("select id, kind, about from qy_draft where owner=? and state='draft' order by id", (owner,))]
+
+    def decide(s, owner, draft_id, who, role, yes):
+        if role not in REG["roles"]["approve"] or who == "LynkAssist": raise PermissionError("a person who may approve")
+        n = s.db.execute("update qy_draft set state=?, by_who=? where id=? and owner=? and state='draft'", ("approved" if yes else "refused", who, draft_id, owner)).rowcount; s.db.commit()
+        if not n: raise LookupError("not_found")
+        return True
+
+    def forget(s, owner):
+        """Everything of a business that leaves."""
+        s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
+        for t in ("qy_site", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
+        s.db.commit()
+
+
+class QueryAutomations:
+    """The automations the cloud runs by itself. Those that read rankings or links run on the engines' own results, handed in by the desk."""
+
+    def __init__(s, platform, cloud): s.p, s.q = platform, cloud
+
+    def _tell(s, m, kind, ref, aid): s.p.c.store.append(m, "server", "AlertSent", {"kind": kind, "ref": ref, "by_automation": aid})
+
+    def watch(s, subject, payload, now=None):
+        out = []
+        for site in s.q.sites(subject):
+            k = s.q.watch(subject, site, now)
+            if k: s._tell(subject, k, site, "query-watch"); out.append({"site": site, "kind": k})
+        return out or None
+
+    def crawl(s, subject, payload, now=None):
+        n = len(s.q.step(now)); return {"visited": n} if n else None
+
+    def weekly_check(s, subject, payload, now=None):
+        n = s.q.ask(subject, [s.q._site(subject, x)["front"] for x in s.q.sites(subject)], "weekly", now); return {"waiting": n} if n else None
+
+    def page_moved(s, subject, payload, now=None):
+        old, new = payload.get("from"), payload.get("to")
+        if not old or not new or old == new: return None
+        return {"draft": s.q.draft(subject, "redirect", {"from": old, "to": new}, now)}
+
+    def handlers(s): return {"query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
+
+
+def register(flow, platform, cloud):
+    """Joins LynkFlow once catalog/automations.v1.json carries LynkQuery's automations; before that nothing runs."""
+    from services.flow import REGISTER
+    a = QueryAutomations(platform, cloud)
+    for aid, fn in a.handlers().items():
+        if aid in REGISTER: flow.handle(aid, fn)
+    return a

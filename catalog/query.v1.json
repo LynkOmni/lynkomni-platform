@@ -1,0 +1,2848 @@
+{
+ "version": 1,
+ "agreed": "2026-12-25 (owner: LynkQuery approved in full; own data only, no paid data supplier; 72 improvements; 40 tasks; built in its own session and merged by M)",
+ "rule": "LynkQuery makes its own data and pays no data supplier. The crawler says who it is, obeys each website's robots file, never slows a website and never reads a search engine's result pages. A customer's Google data serves that customer only and is never pooled, not even as totals. LynkOmni's own searches and the Fair Compare club are totals only, with nothing under 5, and never mixed with Google data. Every figure carries its source, its day and how sure it is; missing data says no data, never zero and never a guess; an estimate is always called one. A finding becomes a drafted fix, a person approves it, and it can be undone. No link is bought, no review is invented, and nobody who said no is written to. LynkAssist drafts and never sends, publishes, spends or approves. First place is never promised, and beating a leader is proven, never claimed.",
+ "robot": {
+  "name": "LynkQueryBot",
+  "pace_ms": 1000,
+  "pace_max_ms": 60000,
+  "slow_ms": 3000,
+  "back_off": 2,
+  "tries": 3,
+  "robots_keep_s": 86400,
+  "robots_max_bytes": 512000,
+  "page_max_bytes": 5000000,
+  "address_max": 2048,
+  "never_hosts_note": "Result pages of search engines are never read.",
+  "never_paths": [
+   "/search",
+   "/search/",
+   "/webhp"
+  ],
+  "never_labels": [
+   "google",
+   "bing",
+   "yahoo",
+   "baidu",
+   "yandex",
+   "duckduckgo",
+   "naver",
+   "ecosia"
+  ]
+ },
+ "plans": {
+  "free": {
+   "keywords": 100,
+   "reports": 10,
+   "pages": 500,
+   "sites": 1,
+   "people": 1
+  },
+  "plus": {
+   "keywords": 1000,
+   "reports": 500,
+   "pages": 50000,
+   "sites": 3,
+   "people": null
+  },
+  "pro": {
+   "keywords": 10000,
+   "reports": 2500,
+   "pages": 250000,
+   "sites": 15,
+   "people": null
+  },
+  "max": {
+   "keywords": 50000,
+   "reports": 10000,
+   "pages": 1000000,
+   "sites": 40,
+   "people": null
+  }
+ },
+ "roles": {
+  "read": [
+   "owner",
+   "manager",
+   "staff",
+   "viewer",
+   "client"
+  ],
+  "research": [
+   "owner",
+   "manager",
+   "staff"
+  ],
+  "draft": [
+   "owner",
+   "manager",
+   "staff"
+  ],
+  "approve": [
+   "owner",
+   "manager"
+  ],
+  "connect": [
+   "owner"
+  ],
+  "people": [
+   "owner",
+   "manager"
+  ],
+  "clients": [
+   "owner",
+   "manager"
+  ],
+  "spend": [
+   "owner"
+  ]
+ },
+ "sources": {
+  "own_crawl": {
+   "trust": 3,
+   "pool": true
+  },
+  "public_copy": {
+   "trust": 2,
+   "pool": true
+  },
+  "lynkomni_searches": {
+   "trust": 3,
+   "pool": true
+  },
+  "search_box": {
+   "trust": 3,
+   "pool": false
+  },
+  "wikipedia": {
+   "trust": 1,
+   "pool": true
+  },
+  "chrome_bands": {
+   "trust": 2,
+   "pool": true
+  },
+  "club": {
+   "trust": 3,
+   "pool": true
+  },
+  "counter": {
+   "trust": 4,
+   "pool": false
+  },
+  "google_console": {
+   "trust": 4,
+   "pool": false
+  },
+  "google_profile": {
+   "trust": 4,
+   "pool": false
+  },
+  "planner_file": {
+   "trust": 4,
+   "pool": false
+  },
+  "by_hand": {
+   "trust": 2,
+   "pool": false
+  }
+ },
+ "privacy": {
+  "min_group": 5,
+  "counter_keeps": [
+   "day",
+   "page",
+   "kind_of_source",
+   "kind_of_device"
+  ],
+  "never_kept": [
+   "name",
+   "email",
+   "phone",
+   "address",
+   "visitor_id",
+   "cookie",
+   "ip"
+  ]
+ },
+ "keywords": {
+  "max_letters": 80,
+  "max_words": 10,
+  "group_share": 4,
+  "results_read": 10,
+  "rise_ratio_pct": 200,
+  "rise_sources": 2,
+  "rise_weeks": 2,
+  "season_months": 24,
+  "season_peak_pct": 130
+ },
+ "demand": {
+  "weights": {
+   "google_console": 4,
+   "planner_file": 4,
+   "lynkomni_searches": 3,
+   "search_box": 3,
+   "own_crawl": 2,
+   "public_copy": 2,
+   "wikipedia": 1
+  }
+ },
+ "forecast": {
+  "spread_pct": 20
+ },
+ "links": {
+  "attack_share_pct": 60,
+  "attack_days": 7,
+  "attack_min": 500,
+  "gap_rivals": 3,
+  "bad_signs": 2
+ },
+ "proof": {
+  "min_pages": 10,
+  "sure_z100": 196
+ },
+ "grid": {
+  "points": 49,
+  "good": 3,
+  "weak": 10
+ },
+ "answers": {
+  "repeat_min": 3
+ },
+ "logs": {
+  "waste_status": [
+   301,
+   302,
+   307,
+   308,
+   404,
+   410,
+   500,
+   502,
+   503
+  ]
+ },
+ "adverts": {
+  "libraries": [
+   "google_ads_transparency",
+   "meta_ad_library",
+   "tiktok_ad_library",
+   "linkedin_ad_library",
+   "microsoft_ad_library"
+  ]
+ },
+ "visits": {
+  "known_min": 5,
+  "bands": [
+   1000,
+   5000,
+   10000,
+   50000,
+   100000,
+   500000,
+   1000000,
+   5000000,
+   10000000,
+   50000000
+  ]
+ },
+ "drops": {
+  "position_worse": 1,
+  "shows_down_pct": 10,
+  "clicks_down_pct": 10
+ },
+ "old_pages": {
+  "quiet_days": 365,
+  "min_shows": 100
+ },
+ "copies": {
+  "run": 8,
+  "most_pct": 10
+ },
+ "moves": {
+  "least_shared_pct": 30
+ },
+ "fixes": {
+  "states": [
+   "draft",
+   "approved",
+   "live",
+   "undone",
+   "refused"
+  ],
+  "moves": {
+   "draft": [
+    "approved",
+    "refused"
+   ],
+   "approved": [
+    "live"
+   ],
+   "live": [
+    "undone"
+   ],
+   "undone": [],
+   "refused": []
+  },
+  "undo_days": 90
+ },
+ "assist": {
+  "may": [
+   "draft",
+   "explain",
+   "suggest"
+  ],
+  "never": [
+   "send",
+   "publish",
+   "spend",
+   "approve"
+  ]
+ },
+ "offline": {
+  "works": [
+   "open_saved",
+   "edit_draft",
+   "checklist",
+   "notes"
+  ],
+  "waits": [
+   "crawl",
+   "research",
+   "send_fix",
+   "connect"
+  ]
+ },
+ "answers_robots": [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "PerplexityBot",
+  "Google-Extended",
+  "Applebot-Extended",
+  "Bingbot",
+  "Googlebot",
+  "CCBot"
+ ],
+ "levels": [
+  "high",
+  "medium",
+  "low"
+ ],
+ "groups": [
+  "address",
+  "answer",
+  "title",
+  "headings",
+  "words",
+  "main_address",
+  "open_to_search",
+  "basics",
+  "pictures",
+  "links",
+  "languages",
+  "sharing",
+  "speed",
+  "safety",
+  "everyone",
+  "scripts",
+  "trust",
+  "whole_site",
+  "page_data",
+  "assistants"
+ ],
+ "page_data": {
+  "Product": {
+   "name": "medium",
+   "image": "medium",
+   "description": "low",
+   "offers": "medium",
+   "brand": "low",
+   "sku": "low"
+  },
+  "Offer": {
+   "price": "medium",
+   "priceCurrency": "medium",
+   "availability": "medium"
+  },
+  "AggregateRating": {
+   "ratingValue": "medium",
+   "reviewCount": "medium"
+  },
+  "Review": {
+   "author": "medium",
+   "reviewRating": "medium",
+   "itemReviewed": "medium"
+  },
+  "Recipe": {
+   "name": "medium",
+   "image": "medium",
+   "recipeIngredient": "medium",
+   "recipeInstructions": "medium",
+   "totalTime": "low",
+   "recipeYield": "low"
+  },
+  "Event": {
+   "name": "medium",
+   "startDate": "medium",
+   "location": "medium",
+   "endDate": "low",
+   "offers": "medium"
+  },
+  "JobPosting": {
+   "title": "medium",
+   "description": "low",
+   "datePosted": "medium",
+   "hiringOrganization": "medium",
+   "jobLocation": "medium",
+   "validThrough": "low"
+  },
+  "LocalBusiness": {
+   "name": "medium",
+   "address": "medium",
+   "telephone": "medium",
+   "openingHoursSpecification": "medium",
+   "geo": "low",
+   "url": "medium"
+  },
+  "Restaurant": {
+   "name": "medium",
+   "address": "medium",
+   "servesCuisine": "low",
+   "menu": "low",
+   "telephone": "medium"
+  },
+  "Hotel": {
+   "name": "medium",
+   "address": "medium",
+   "telephone": "medium",
+   "image": "medium"
+  },
+  "Organization": {
+   "name": "medium",
+   "url": "medium",
+   "logo": "medium",
+   "contactPoint": "low"
+  },
+  "Article": {
+   "headline": "medium",
+   "image": "medium",
+   "datePublished": "medium",
+   "author": "medium",
+   "publisher": "medium"
+  },
+  "NewsArticle": {
+   "headline": "medium",
+   "image": "medium",
+   "datePublished": "medium",
+   "author": "medium"
+  },
+  "BlogPosting": {
+   "headline": "medium",
+   "image": "medium",
+   "datePublished": "medium",
+   "author": "medium"
+  },
+  "FAQPage": {
+   "mainEntity": "medium"
+  },
+  "QAPage": {
+   "mainEntity": "medium"
+  },
+  "HowTo": {
+   "name": "medium",
+   "step": "medium"
+  },
+  "VideoObject": {
+   "name": "medium",
+   "thumbnailUrl": "medium",
+   "uploadDate": "medium",
+   "description": "low",
+   "duration": "low"
+  },
+  "BreadcrumbList": {
+   "itemListElement": "medium"
+  },
+  "ListItem": {
+   "position": "medium"
+  },
+  "Course": {
+   "name": "medium",
+   "description": "low",
+   "provider": "medium"
+  },
+  "SoftwareApplication": {
+   "name": "medium",
+   "offers": "medium",
+   "applicationCategory": "medium",
+   "operatingSystem": "low"
+  },
+  "Book": {
+   "name": "medium",
+   "author": "medium",
+   "isbn": "low"
+  },
+  "Movie": {
+   "name": "medium",
+   "image": "medium",
+   "director": "low"
+  },
+  "Person": {
+   "name": "medium"
+  },
+  "Place": {
+   "name": "medium",
+   "address": "medium"
+  },
+  "Service": {
+   "name": "medium",
+   "provider": "medium",
+   "areaServed": "low"
+  },
+  "WebSite": {
+   "name": "medium",
+   "url": "medium"
+  },
+  "ImageObject": {
+   "contentUrl": "medium",
+   "creditText": "low"
+  },
+  "Dataset": {
+   "name": "medium",
+   "description": "low",
+   "license": "low"
+  },
+  "Vehicle": {
+   "name": "medium",
+   "offers": "medium",
+   "mileageFromOdometer": "low"
+  },
+  "PostalAddress": {
+   "addressCountry": "medium",
+   "addressLocality": "medium"
+  },
+  "Accommodation": {
+   "name": "medium",
+   "address": "medium",
+   "numberOfRooms": "medium"
+  },
+  "MedicalClinic": {
+   "name": "medium",
+   "address": "medium",
+   "telephone": "medium"
+  },
+  "EducationalOrganization": {
+   "name": "medium",
+   "address": "medium"
+  },
+  "Trip": {
+   "name": "medium",
+   "itinerary": "medium"
+  }
+ },
+ "checks": [
+  {
+   "id": "not_secure",
+   "group": "address",
+   "level": "high",
+   "fact": "https",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "address_long",
+   "group": "address",
+   "level": "low",
+   "fact": "url_len",
+   "op": "gt",
+   "value": 115
+  },
+  {
+   "id": "address_capitals",
+   "group": "address",
+   "level": "low",
+   "fact": "url_upper",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "address_many_parts",
+   "group": "address",
+   "level": "low",
+   "fact": "url_params",
+   "op": "gt",
+   "value": 2
+  },
+  {
+   "id": "address_underscore",
+   "group": "address",
+   "level": "low",
+   "fact": "url_underscore",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "address_space",
+   "group": "address",
+   "level": "medium",
+   "fact": "url_space",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "address_double_slash",
+   "group": "address",
+   "level": "medium",
+   "fact": "url_double_slash",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "address_deep",
+   "group": "address",
+   "level": "low",
+   "fact": "url_depth",
+   "op": "gt",
+   "value": 5
+  },
+  {
+   "id": "address_session",
+   "group": "address",
+   "level": "high",
+   "fact": "url_session",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "address_repeat",
+   "group": "address",
+   "level": "medium",
+   "fact": "url_repeat",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "page_gone",
+   "group": "answer",
+   "level": "high",
+   "fact": "status",
+   "op": "in",
+   "value": [
+    404,
+    410
+   ]
+  },
+  {
+   "id": "server_fault",
+   "group": "answer",
+   "level": "high",
+   "fact": "status_5xx",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "refused",
+   "group": "answer",
+   "level": "medium",
+   "fact": "status",
+   "op": "in",
+   "value": [
+    401,
+    403
+   ]
+  },
+  {
+   "id": "too_busy",
+   "group": "answer",
+   "level": "medium",
+   "fact": "status",
+   "op": "in",
+   "value": [
+    429
+   ]
+  },
+  {
+   "id": "no_answer",
+   "group": "answer",
+   "level": "high",
+   "fact": "status",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "moved_twice",
+   "group": "answer",
+   "level": "medium",
+   "fact": "hops",
+   "op": "gt",
+   "value": 1
+  },
+  {
+   "id": "moved_round",
+   "group": "answer",
+   "level": "high",
+   "fact": "loop",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "moved_short_time",
+   "group": "answer",
+   "level": "low",
+   "fact": "temp_redirect",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "moved_by_page",
+   "group": "answer",
+   "level": "medium",
+   "fact": "meta_refresh",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "moved_to_unsafe",
+   "group": "answer",
+   "level": "high",
+   "fact": "redirect_to_http",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "says_found_but_empty",
+   "group": "answer",
+   "level": "medium",
+   "fact": "soft_404",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "title_missing",
+   "group": "title",
+   "level": "high",
+   "fact": "title_n",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "title_empty",
+   "group": "title",
+   "level": "high",
+   "fact": "title_empty",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "title_many",
+   "group": "title",
+   "level": "medium",
+   "fact": "title_n",
+   "op": "gt",
+   "value": 1
+  },
+  {
+   "id": "title_long",
+   "group": "title",
+   "level": "low",
+   "fact": "title_len",
+   "op": "gt",
+   "value": 60
+  },
+  {
+   "id": "title_short",
+   "group": "title",
+   "level": "low",
+   "fact": "title_len",
+   "op": "between",
+   "value": [
+    1,
+    14
+   ]
+  },
+  {
+   "id": "title_same",
+   "group": "title",
+   "level": "medium",
+   "fact": "title_dup",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "title_shouts",
+   "group": "title",
+   "level": "low",
+   "fact": "title_caps",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "title_repeats",
+   "group": "title",
+   "level": "low",
+   "fact": "title_repeat",
+   "op": "gt",
+   "value": 2
+  },
+  {
+   "id": "title_misplaced",
+   "group": "title",
+   "level": "medium",
+   "fact": "title_in_body",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "description_missing",
+   "group": "title",
+   "level": "medium",
+   "fact": "desc_n",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "description_many",
+   "group": "title",
+   "level": "medium",
+   "fact": "desc_n",
+   "op": "gt",
+   "value": 1
+  },
+  {
+   "id": "description_long",
+   "group": "title",
+   "level": "low",
+   "fact": "desc_len",
+   "op": "gt",
+   "value": 160
+  },
+  {
+   "id": "description_short",
+   "group": "title",
+   "level": "low",
+   "fact": "desc_len",
+   "op": "between",
+   "value": [
+    1,
+    49
+   ]
+  },
+  {
+   "id": "description_same",
+   "group": "title",
+   "level": "low",
+   "fact": "desc_dup",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "main_heading_missing",
+   "group": "headings",
+   "level": "medium",
+   "fact": "h1_n",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "main_heading_many",
+   "group": "headings",
+   "level": "low",
+   "fact": "h1_n",
+   "op": "gt",
+   "value": 1
+  },
+  {
+   "id": "main_heading_long",
+   "group": "headings",
+   "level": "low",
+   "fact": "h1_len",
+   "op": "gt",
+   "value": 90
+  },
+  {
+   "id": "main_heading_same",
+   "group": "headings",
+   "level": "low",
+   "fact": "h1_dup",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "heading_empty",
+   "group": "headings",
+   "level": "low",
+   "fact": "h_empty",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "heading_jump",
+   "group": "headings",
+   "level": "low",
+   "fact": "h_skip",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "sections_missing",
+   "group": "headings",
+   "level": "low",
+   "fact": "no_sections",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "few_words",
+   "group": "words",
+   "level": "medium",
+   "fact": "words",
+   "op": "between",
+   "value": [
+    1,
+    149
+   ]
+  },
+  {
+   "id": "no_words",
+   "group": "words",
+   "level": "high",
+   "fact": "words",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "same_page",
+   "group": "words",
+   "level": "high",
+   "fact": "dup_exact",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "nearly_same_page",
+   "group": "words",
+   "level": "medium",
+   "fact": "dup_near",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "filler_words",
+   "group": "words",
+   "level": "high",
+   "fact": "filler",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "mostly_code",
+   "group": "words",
+   "level": "low",
+   "fact": "text_pct",
+   "op": "lt",
+   "value": 5
+  },
+  {
+   "id": "word_overused",
+   "group": "words",
+   "level": "low",
+   "fact": "stuffing",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "hidden_words",
+   "group": "words",
+   "level": "medium",
+   "fact": "hidden_text",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "old_parts",
+   "group": "words",
+   "level": "medium",
+   "fact": "plugins",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "main_address_missing",
+   "group": "main_address",
+   "level": "low",
+   "fact": "canon_n",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "main_address_many",
+   "group": "main_address",
+   "level": "high",
+   "fact": "canon_n",
+   "op": "gt",
+   "value": 1
+  },
+  {
+   "id": "main_address_short_form",
+   "group": "main_address",
+   "level": "low",
+   "fact": "canon_rel",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "main_address_other_site",
+   "group": "main_address",
+   "level": "medium",
+   "fact": "canon_other_site",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "main_address_broken",
+   "group": "main_address",
+   "level": "high",
+   "fact": "canon_broken",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "main_address_moved",
+   "group": "main_address",
+   "level": "medium",
+   "fact": "canon_redirect",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "main_address_hidden",
+   "group": "main_address",
+   "level": "high",
+   "fact": "canon_noindex",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "main_address_chain",
+   "group": "main_address",
+   "level": "medium",
+   "fact": "canon_chain",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "main_address_part",
+   "group": "main_address",
+   "level": "low",
+   "fact": "canon_fragment",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "main_address_unsafe",
+   "group": "main_address",
+   "level": "medium",
+   "fact": "canon_http",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "main_address_misplaced",
+   "group": "main_address",
+   "level": "medium",
+   "fact": "canon_in_body",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "hidden_from_search",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "noindex",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "links_not_followed",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "nofollow",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "mixed_orders",
+   "group": "open_to_search",
+   "level": "high",
+   "fact": "robots_conflict",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "no_preview",
+   "group": "open_to_search",
+   "level": "low",
+   "fact": "nosnippet",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "closed_by_robots_file",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "robots_blocked",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "hidden_and_closed",
+   "group": "open_to_search",
+   "level": "high",
+   "fact": "noindex_blocked",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "needed_file_closed",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "asset_blocked",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "not_in_page_list",
+   "group": "open_to_search",
+   "level": "low",
+   "fact": "not_in_sitemap",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "listed_but_hidden",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "sitemap_noindex",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "listed_but_closed",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "sitemap_blocked",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "listed_but_broken",
+   "group": "open_to_search",
+   "level": "high",
+   "fact": "sitemap_broken",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "listed_but_moved",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "sitemap_redirect",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "listed_not_main",
+   "group": "open_to_search",
+   "level": "medium",
+   "fact": "sitemap_not_main",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "language_missing",
+   "group": "basics",
+   "level": "medium",
+   "fact": "lang_n",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "language_wrong",
+   "group": "basics",
+   "level": "medium",
+   "fact": "lang_bad",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "letters_unknown",
+   "group": "basics",
+   "level": "medium",
+   "fact": "charset_n",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "letters_late",
+   "group": "basics",
+   "level": "low",
+   "fact": "charset_late",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "not_for_phones",
+   "group": "basics",
+   "level": "high",
+   "fact": "viewport_n",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "phone_setting_twice",
+   "group": "basics",
+   "level": "medium",
+   "fact": "viewport_n",
+   "op": "gt",
+   "value": 1
+  },
+  {
+   "id": "phone_width_fixed",
+   "group": "basics",
+   "level": "medium",
+   "fact": "viewport_fixed",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "old_page_type",
+   "group": "basics",
+   "level": "low",
+   "fact": "doctype_n",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "head_cut",
+   "group": "basics",
+   "level": "medium",
+   "fact": "head_broken",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "icon_missing",
+   "group": "basics",
+   "level": "low",
+   "fact": "favicon_n",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "picture_no_words",
+   "group": "pictures",
+   "level": "medium",
+   "fact": "img_no_alt",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "picture_words_long",
+   "group": "pictures",
+   "level": "low",
+   "fact": "img_alt_long",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "picture_words_file",
+   "group": "pictures",
+   "level": "low",
+   "fact": "img_alt_file",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "picture_no_size",
+   "group": "pictures",
+   "level": "medium",
+   "fact": "img_no_size",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "picture_heavy",
+   "group": "pictures",
+   "level": "medium",
+   "fact": "img_heavy",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "picture_broken",
+   "group": "pictures",
+   "level": "high",
+   "fact": "img_broken",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "picture_unsafe",
+   "group": "pictures",
+   "level": "medium",
+   "fact": "img_http",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "picture_empty",
+   "group": "pictures",
+   "level": "low",
+   "fact": "img_empty",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "picture_inside_page",
+   "group": "pictures",
+   "level": "low",
+   "fact": "img_data_big",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "first_picture_waits",
+   "group": "pictures",
+   "level": "medium",
+   "fact": "img_first_lazy",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "pictures_all_at_once",
+   "group": "pictures",
+   "level": "low",
+   "fact": "img_no_lazy",
+   "op": "gt",
+   "value": 10
+  },
+  {
+   "id": "picture_old_kind",
+   "group": "pictures",
+   "level": "low",
+   "fact": "img_old",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "link_broken",
+   "group": "links",
+   "level": "high",
+   "fact": "link_broken",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "link_out_broken",
+   "group": "links",
+   "level": "medium",
+   "fact": "link_out_broken",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "link_moved",
+   "group": "links",
+   "level": "low",
+   "fact": "link_moved",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "link_empty",
+   "group": "links",
+   "level": "medium",
+   "fact": "link_empty",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "link_vague",
+   "group": "links",
+   "level": "low",
+   "fact": "link_vague",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "link_script",
+   "group": "links",
+   "level": "medium",
+   "fact": "link_script",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "link_unsafe",
+   "group": "links",
+   "level": "medium",
+   "fact": "link_http",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "link_not_trusted",
+   "group": "links",
+   "level": "medium",
+   "fact": "link_nofollow_own",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "link_test_place",
+   "group": "links",
+   "level": "high",
+   "fact": "link_local",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "link_part_missing",
+   "group": "links",
+   "level": "low",
+   "fact": "link_part_missing",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "link_too_many",
+   "group": "links",
+   "level": "low",
+   "fact": "links_out",
+   "op": "gt",
+   "value": 300
+  },
+  {
+   "id": "link_none",
+   "group": "links",
+   "level": "medium",
+   "fact": "links_own",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "link_space",
+   "group": "links",
+   "level": "low",
+   "fact": "link_space",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "link_phone_wrong",
+   "group": "links",
+   "level": "medium",
+   "fact": "link_tel_bad",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "link_mail_wrong",
+   "group": "links",
+   "level": "medium",
+   "fact": "link_mail_bad",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "link_new_window_open",
+   "group": "links",
+   "level": "low",
+   "fact": "link_blank",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "nobody_links_here",
+   "group": "links",
+   "level": "high",
+   "fact": "links_in",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "one_link_here",
+   "group": "links",
+   "level": "low",
+   "fact": "links_in",
+   "op": "eq",
+   "value": 1
+  },
+  {
+   "id": "too_deep",
+   "group": "links",
+   "level": "medium",
+   "fact": "depth",
+   "op": "between",
+   "value": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "far_too_deep",
+   "group": "links",
+   "level": "high",
+   "fact": "depth",
+   "op": "gt",
+   "value": 6
+  },
+  {
+   "id": "other_language_code",
+   "group": "languages",
+   "level": "high",
+   "fact": "hl_bad",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "other_language_no_self",
+   "group": "languages",
+   "level": "medium",
+   "fact": "hl_no_self",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "other_language_no_return",
+   "group": "languages",
+   "level": "high",
+   "fact": "hl_no_return",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "other_language_twice",
+   "group": "languages",
+   "level": "medium",
+   "fact": "hl_dup",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "other_language_short",
+   "group": "languages",
+   "level": "medium",
+   "fact": "hl_rel",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "other_language_default",
+   "group": "languages",
+   "level": "low",
+   "fact": "hl_no_default",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "other_language_broken",
+   "group": "languages",
+   "level": "high",
+   "fact": "hl_broken",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "other_language_moved",
+   "group": "languages",
+   "level": "medium",
+   "fact": "hl_moved",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "other_language_hidden",
+   "group": "languages",
+   "level": "high",
+   "fact": "hl_noindex",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "other_language_not_main",
+   "group": "languages",
+   "level": "medium",
+   "fact": "hl_not_main",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "other_language_mismatch",
+   "group": "languages",
+   "level": "medium",
+   "fact": "hl_lang_differs",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "share_title",
+   "group": "sharing",
+   "level": "low",
+   "fact": "og_title",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "share_description",
+   "group": "sharing",
+   "level": "low",
+   "fact": "og_description",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "share_picture",
+   "group": "sharing",
+   "level": "low",
+   "fact": "og_image",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "share_address",
+   "group": "sharing",
+   "level": "low",
+   "fact": "og_url",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "share_kind",
+   "group": "sharing",
+   "level": "low",
+   "fact": "og_type",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "share_picture_short",
+   "group": "sharing",
+   "level": "medium",
+   "fact": "og_image_rel",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "share_address_differs",
+   "group": "sharing",
+   "level": "medium",
+   "fact": "og_url_differs",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "share_card",
+   "group": "sharing",
+   "level": "low",
+   "fact": "tw_card",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "slow_start",
+   "group": "speed",
+   "level": "high",
+   "fact": "ms_first",
+   "op": "gt",
+   "value": 800
+  },
+  {
+   "id": "page_heavy",
+   "group": "speed",
+   "level": "medium",
+   "fact": "bytes_html",
+   "op": "gt",
+   "value": 150000
+  },
+  {
+   "id": "total_heavy",
+   "group": "speed",
+   "level": "high",
+   "fact": "bytes_total",
+   "op": "gt",
+   "value": 2000000
+  },
+  {
+   "id": "many_styles",
+   "group": "speed",
+   "level": "low",
+   "fact": "css_n",
+   "op": "gt",
+   "value": 6
+  },
+  {
+   "id": "many_scripts",
+   "group": "speed",
+   "level": "medium",
+   "fact": "js_n",
+   "op": "gt",
+   "value": 15
+  },
+  {
+   "id": "scripts_heavy",
+   "group": "speed",
+   "level": "high",
+   "fact": "bytes_js",
+   "op": "gt",
+   "value": 500000
+  },
+  {
+   "id": "styles_heavy",
+   "group": "speed",
+   "level": "medium",
+   "fact": "bytes_css",
+   "op": "gt",
+   "value": 150000
+  },
+  {
+   "id": "scripts_block",
+   "group": "speed",
+   "level": "medium",
+   "fact": "js_blocking",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "not_packed",
+   "group": "speed",
+   "level": "medium",
+   "fact": "not_compressed",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "no_copy_kept",
+   "group": "speed",
+   "level": "low",
+   "fact": "no_cache",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "styles_inside",
+   "group": "speed",
+   "level": "low",
+   "fact": "inline_css",
+   "op": "gt",
+   "value": 50000
+  },
+  {
+   "id": "scripts_inside",
+   "group": "speed",
+   "level": "low",
+   "fact": "inline_js",
+   "op": "gt",
+   "value": 100000
+  },
+  {
+   "id": "page_complex",
+   "group": "speed",
+   "level": "medium",
+   "fact": "dom_n",
+   "op": "gt",
+   "value": 1500
+  },
+  {
+   "id": "page_nested",
+   "group": "speed",
+   "level": "low",
+   "fact": "dom_deep",
+   "op": "gt",
+   "value": 32
+  },
+  {
+   "id": "many_letters_files",
+   "group": "speed",
+   "level": "low",
+   "fact": "font_n",
+   "op": "gt",
+   "value": 4
+  },
+  {
+   "id": "outside_scripts",
+   "group": "speed",
+   "level": "low",
+   "fact": "js_outside",
+   "op": "gt",
+   "value": 5
+  },
+  {
+   "id": "safe_only",
+   "group": "safety",
+   "level": "medium",
+   "fact": "no_hsts",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "no_content_rule",
+   "group": "safety",
+   "level": "low",
+   "fact": "no_csp",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "file_kind_guess",
+   "group": "safety",
+   "level": "low",
+   "fact": "no_nosniff",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "may_be_framed",
+   "group": "safety",
+   "level": "low",
+   "fact": "no_frame_rule",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "sends_full_address",
+   "group": "safety",
+   "level": "low",
+   "fact": "no_referrer",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "no_device_rule",
+   "group": "safety",
+   "level": "low",
+   "fact": "no_permissions",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "unsafe_parts",
+   "group": "safety",
+   "level": "high",
+   "fact": "mixed",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "form_unsafe",
+   "group": "safety",
+   "level": "high",
+   "fact": "form_http",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "password_unsafe",
+   "group": "safety",
+   "level": "high",
+   "fact": "password_http",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "server_tells",
+   "group": "safety",
+   "level": "low",
+   "fact": "server_version",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "cookie_unsafe",
+   "group": "safety",
+   "level": "medium",
+   "fact": "cookie_unsafe",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "outside_script_unchecked",
+   "group": "safety",
+   "level": "low",
+   "fact": "js_no_sri",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "box_no_name",
+   "group": "everyone",
+   "level": "high",
+   "fact": "input_no_label",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "button_no_name",
+   "group": "everyone",
+   "level": "high",
+   "fact": "button_empty",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "frame_no_name",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "iframe_no_title",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "table_no_head",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "table_no_head",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "same_mark_twice",
+   "group": "everyone",
+   "level": "low",
+   "fact": "dup_id",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "key_order_forced",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "tabindex_pos",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "video_no_words",
+   "group": "everyone",
+   "level": "high",
+   "fact": "video_no_track",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "plays_by_itself",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "autoplay",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "no_zoom",
+   "group": "everyone",
+   "level": "high",
+   "fact": "viewport_noscale",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "main_part_missing",
+   "group": "everyone",
+   "level": "low",
+   "fact": "main_n",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "menu_not_marked",
+   "group": "everyone",
+   "level": "low",
+   "fact": "nav_n",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "moving_words",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "moving_text",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "role_unknown",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "role_bad",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "hidden_but_reached",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "hidden_focus",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "box_no_hint",
+   "group": "everyone",
+   "level": "low",
+   "fact": "input_no_autofill",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "words_need_script",
+   "group": "scripts",
+   "level": "high",
+   "fact": "js_words_pct",
+   "op": "gt",
+   "value": 50
+  },
+  {
+   "id": "links_need_script",
+   "group": "scripts",
+   "level": "medium",
+   "fact": "js_links_only",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "title_changed_by_script",
+   "group": "scripts",
+   "level": "medium",
+   "fact": "js_title",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "main_address_changed",
+   "group": "scripts",
+   "level": "high",
+   "fact": "js_canon",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "hidden_by_script",
+   "group": "scripts",
+   "level": "high",
+   "fact": "js_noindex",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "heading_needs_script",
+   "group": "scripts",
+   "level": "low",
+   "fact": "js_h1",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "page_data_needs_script",
+   "group": "scripts",
+   "level": "low",
+   "fact": "js_data",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "no_writer",
+   "group": "trust",
+   "level": "low",
+   "fact": "no_author",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "no_date",
+   "group": "trust",
+   "level": "low",
+   "fact": "no_date",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "no_sources",
+   "group": "trust",
+   "level": "low",
+   "fact": "no_sources",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "page_data_broken",
+   "group": "trust",
+   "level": "high",
+   "fact": "ld_broken",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "page_data_missing",
+   "group": "trust",
+   "level": "low",
+   "fact": "ld_n",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "id": "page_data_unknown",
+   "group": "trust",
+   "level": "medium",
+   "fact": "ld_no_type",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "price_differs",
+   "group": "trust",
+   "level": "high",
+   "fact": "ld_price_differs",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "robots_file_missing",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_no_robots",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "robots_file_fails",
+   "group": "whole_site",
+   "level": "high",
+   "fact": "site_robots_5xx",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "everything_closed",
+   "group": "whole_site",
+   "level": "high",
+   "fact": "site_all_blocked",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "page_list_missing",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_no_sitemap",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "page_list_broken",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_sitemap_bad",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "page_list_too_long",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_sitemap_big",
+   "op": "gt",
+   "value": 50000
+  },
+  {
+   "id": "two_front_doors",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_two_hosts",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "unsafe_door_open",
+   "group": "whole_site",
+   "level": "high",
+   "fact": "site_http_open",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "not_found_says_found",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_soft_404",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "assistants_file_missing",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_no_llms",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "title_is_description",
+   "group": "title",
+   "level": "low",
+   "fact": "title_is_desc",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "same_words_other_place",
+   "group": "links",
+   "level": "low",
+   "fact": "link_same_words",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "phone_not_tappable",
+   "group": "links",
+   "level": "low",
+   "fact": "phone_plain",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "style_broken",
+   "group": "speed",
+   "level": "high",
+   "fact": "css_broken",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "script_broken",
+   "group": "speed",
+   "level": "high",
+   "fact": "js_broken",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "page_two_names_first",
+   "group": "main_address",
+   "level": "medium",
+   "fact": "pager_first",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "data_price_wrong",
+   "group": "trust",
+   "level": "high",
+   "fact": "ld_price_bad",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "data_date_wrong",
+   "group": "trust",
+   "level": "medium",
+   "fact": "ld_date_bad",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "data_rating_wrong",
+   "group": "trust",
+   "level": "high",
+   "fact": "ld_rating_bad",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "data_address_short",
+   "group": "trust",
+   "level": "low",
+   "fact": "ld_url_rel",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "data_money_wrong",
+   "group": "trust",
+   "level": "high",
+   "fact": "ld_currency_bad",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "data_stock_wrong",
+   "group": "trust",
+   "level": "medium",
+   "fact": "ld_avail_bad",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "data_twice",
+   "group": "trust",
+   "level": "medium",
+   "fact": "ld_twice",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "video_no_data",
+   "group": "trust",
+   "level": "low",
+   "fact": "video_no_data",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "contact_missing",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_no_contact",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "privacy_missing",
+   "group": "whole_site",
+   "level": "medium",
+   "fact": "site_no_privacy",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "about_missing",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_no_about",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "certificate_ends",
+   "group": "whole_site",
+   "level": "high",
+   "fact": "site_cert_days",
+   "op": "lt",
+   "value": 21
+  },
+  {
+   "id": "old_security",
+   "group": "whole_site",
+   "level": "high",
+   "fact": "site_old_tls",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "robots_no_page_list",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_robots_no_sitemap",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "page_list_future",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_sitemap_future",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "page_list_no_dates",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_sitemap_undated",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "robots_slow",
+   "group": "whole_site",
+   "level": "low",
+   "fact": "site_robots_delay",
+   "op": "gt",
+   "value": 10
+  }
+ ],
+ "automations": [
+  {
+   "id": "query-watch",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:minute",
+   "action": "Look at each followed website's front page and tell the owner once when it is down or hidden from search",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py watch"
+  },
+  {
+   "id": "query-crawl",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:minute",
+   "action": "Carry on the website checks that are waiting, one visit at a time and never faster than the website allows",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py crawl"
+  },
+  {
+   "id": "query-weekly-check",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "plus",
+   "trigger": "schedule:weekly",
+   "action": "Check each website again within the plan's pages and list only what is new or came back",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py weekly_check"
+  },
+  {
+   "id": "query-three-things",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "Pick the three things worth most this week, with how long each takes",
+   "level": "inform",
+   "assist": "suggest",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/queryauto.ts three_things"
+  },
+  {
+   "id": "query-fall",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "plus",
+   "trigger": "schedule:daily",
+   "action": "When visits fall, name the causes with their share, and say not known where nothing shows why",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/queryauto.ts fall"
+  },
+  {
+   "id": "query-links-attack",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "pro",
+   "trigger": "schedule:daily",
+   "action": "When many harmful links arrive in a few days, draft a rejection file for a person to decide on",
+   "level": "draft",
+   "assist": "draft",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/queryauto.ts links_attack"
+  },
+  {
+   "id": "query-lost-links",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "plus",
+   "trigger": "schedule:weekly",
+   "action": "List broken pages that others still link to, each with a drafted one-step redirect",
+   "level": "draft",
+   "assist": "draft",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/queryauto.ts lost_links"
+  },
+  {
+   "id": "query-page-moved",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "event:StorefrontPageMoved",
+   "action": "Draft the redirect and the changed links when a page's address changes",
+   "level": "draft",
+   "assist": "draft",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py page_moved"
+  },
+  {
+   "id": "query-before-publish",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "event:PageReadyToPublish",
+   "action": "Check a page before it is published and show what to fix first",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/queryauto.ts before_publish"
+  },
+  {
+   "id": "query-fix-proof",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "plus",
+   "trigger": "schedule:daily",
+   "action": "Four weeks after a fix went live, compare it with untouched pages and say worked, made worse or not sure",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/queryauto.ts fix_proof"
+  },
+  {
+   "id": "query-wrong-answer",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "pro",
+   "trigger": "schedule:daily",
+   "action": "Ask again when a correction was sent, and say whether the assistant is right now",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/queryauto.ts wrong_answer"
+  },
+  {
+   "id": "query-season",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "plus",
+   "trigger": "schedule:monthly",
+   "action": "Tell the owner two months before a followed word reaches its season",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/queryauto.ts season"
+  },
+  {
+   "id": "query-free-and-paid",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "pro",
+   "trigger": "schedule:weekly",
+   "action": "Name the adverts paid for words the website already leads for, as a draft for LynkAds",
+   "level": "draft",
+   "assist": "draft",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/queryauto.ts free_and_paid"
+  },
+  {
+   "id": "query-client-reports",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "pro",
+   "trigger": "schedule:monthly",
+   "action": "Send each client its own report on the 1st, once, with its own logo",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "off",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/queryauto.ts client_reports",
+   "consent": "opt_in"
+  },
+  {
+   "id": "query-source-stopped",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Say when a free outside source has stopped, and keep its old figures with their day",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/queryauto.ts source_stopped"
+  }
+ ],
+ "connections": [
+  {
+   "id": "query-ads",
+   "from": "lynkquery",
+   "to": "lynkads",
+   "what": "A word gap becomes a drafted campaign with a fixed budget; a person approves and pays in LynkAds",
+   "events": [],
+   "planned_events": [
+    "QueryAdvertDrafted"
+   ],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
+   "id": "query-grow",
+   "from": "lynkquery",
+   "to": "lynkgrow",
+   "what": "Words, seasons and page plans feed campaigns and landing pages; every page is checked before it is published",
+   "events": [],
+   "planned_events": [
+    "QueryPagePlanned"
+   ],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
+   "id": "query-crm",
+   "from": "lynkquery",
+   "to": "lynkcrm",
+   "what": "Leads and deals that began on a page, as totals by page and never a person",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
+   "id": "query-inv",
+   "from": "lynkquery",
+   "to": "lynkinv",
+   "what": "Paid invoices that began on a page, as totals, so a word's worth is real money",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
+   "id": "query-checkout",
+   "from": "lynkquery",
+   "to": "lynkcheckout",
+   "what": "Orders that began on a page, as totals",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
+   "id": "query-booking",
+   "from": "lynkquery",
+   "to": "lynkbooking",
+   "what": "Bookings that began on a page, as totals",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
+   "id": "query-stock",
+   "from": "lynkquery",
+   "to": "lynkstock",
+   "what": "Products out of stock are not pushed in page plans, and their pages keep the right availability",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
+   "id": "query-stat",
+   "from": "lynkquery",
+   "to": "lynkstat",
+   "what": "LynkQuery's figures in the owner's reports and board pack",
+   "events": [],
+   "planned_events": [
+    "QueryMonthClosed"
+   ],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
+   "id": "query-map",
+   "from": "lynkquery",
+   "to": "lynkmap",
+   "what": "Each branch's rankings drawn on LynkMap, 49 points around it, with the weak areas named",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
+   "id": "query-files",
+   "from": "lynkquery",
+   "to": "lynkfiles",
+   "what": "Reports kept in LynkFiles and shared with links that end",
+   "events": [],
+   "planned_events": [
+    "QueryReportKept"
+   ],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
+   "id": "query-proj",
+   "from": "lynkquery",
+   "to": "lynkproj",
+   "what": "A finding becomes a task with its page, its fix and its day",
+   "events": [],
+   "planned_events": [
+    "QueryTaskAsked"
+   ],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
+   "id": "query-check",
+   "from": "lynkquery",
+   "to": "lynkcheck",
+   "what": "Facts on the true facts page show whether they were checked",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
+   "id": "query-chat",
+   "from": "lynkquery",
+   "to": "lynkchat",
+   "what": "Questions customers ask often become page ideas, as totals of 5 or more",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "12"
+  },
+  {
+   "id": "query-survey",
+   "from": "lynkquery",
+   "to": "lynksurvey",
+   "what": "Review and survey themes become page ideas, as totals of 5 or more",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "12"
+  }
+ ],
+ "counter": {
+  "hosts": {
+   "search": [
+    "google",
+    "bing",
+    "duckduckgo",
+    "yahoo",
+    "yandex",
+    "baidu",
+    "ecosia",
+    "naver",
+    "qwant",
+    "startpage"
+   ],
+   "assistant": [
+    "chatgpt.com",
+    "chat.openai.com",
+    "perplexity.ai",
+    "claude.ai",
+    "gemini.google.com",
+    "copilot.microsoft.com",
+    "meta.ai"
+   ],
+   "social": [
+    "facebook.com",
+    "instagram.com",
+    "t.co",
+    "x.com",
+    "linkedin.com",
+    "tiktok.com",
+    "pinterest",
+    "youtube.com",
+    "reddit.com",
+    "threads.net"
+   ]
+  },
+  "sources": [
+   "search",
+   "assistant",
+   "social",
+   "website",
+   "direct"
+  ],
+  "devices": [
+   "phone",
+   "tablet",
+   "computer"
+  ],
+  "page_max": 200,
+  "pages_a_day": 5000,
+  "a_minute": 3000,
+  "keep_months": 25,
+  "script_max_bytes": 14000
+ },
+ "search_box": {
+  "pages": 2000,
+  "text_max": 4000,
+  "results": 10,
+  "typo_letters": 5,
+  "title_worth": 8,
+  "head_worth": 4,
+  "text_worth": 1,
+  "near_pct": 40
+ }
+}

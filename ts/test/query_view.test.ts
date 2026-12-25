@@ -1,0 +1,33 @@
+/** LynkQuery's screens on the sample: every page draws, every word exists and is used, typed text never becomes code, and roles hold. */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { QY_PAGES, QueryView } from "../src/queryview.js";
+import { qsWorld } from "../src/querysample.js";
+
+const root = new URL("../../../", import.meta.url), pack = (n: string): Record<string, string> => JSON.parse(readFileSync(new URL(`web/${n}/strings.en.json`, root), "utf8")), W = { ...pack("query"), ...pack("querychecks") }, used = new Set<string>();
+const make = (): QueryView => new QueryView({ t: (k, v = {}) => { assert.ok(k in W, `no words for ${k}`); used.add(k); return W[k]!.replace(/\{(\w+)\}/g, (_, x: string) => { assert.ok(x in v, `${k} needs ${x}`); return String(v[x]); }); }, num: String, money: (n) => `$${n}`, day: (d) => d }, qsWorld(Date.UTC(2026, 11, 25) / 1000));
+
+test("every page draws, and typed text stays text", () => {
+  const v = make(); for (const p of QY_PAGES) { v.act(`go:${p}`); assert.ok(v.draw().includes("qv-card"), p); }
+  const evil = `"><script>alert(1)</script>`; v.f["html"] = v.f["words"] = v.f["budget"] = evil; v.act("read"); v.act("clean"); for (const p of ["site", "words"]) { v.act(`go:${p}`); assert.ok(!v.draw().includes("<script>")); }
+});
+test("the forecast counts dollars and cents exactly", () => {
+  const v = make(); v.act("go:words"); for (const [typed, ok] of [["320", true], ["320.5", true], ["0.29", true], ["1e5", false], ["-4", false], ["", false], ["3.999", false]] as const) { v.f["budget"] = typed; assert.equal(v.draw().includes("qv-dl"), ok, typed); }
+});
+test("a fix: staff may not, a reason is needed, offline waits, live and undone", () => {
+  const v = make(), said = (act: string): string => { v.act(act); return v.note!.text; }, id = /yes:(f\d+)/.exec((v.act("go:approve"), v.draw()))![1]!;
+  v.act("who:Keza"); assert.equal(said(`yes:${id}`), W["qy_why_not_allowed"]); v.act("who:Joel"); assert.equal(said(`no:${id}`), W["qy_why_needs_reason"]); assert.equal(said(`yes:${id}`), W["qy_said_yes"]); v.draw(); v.act("line"); assert.equal(said(`live:${id}`), W["qy_why_offline"]); v.act("line"); assert.equal(said(`live:${id}`), W["qy_said_live"]); v.draw(); assert.equal(said(`undo:${id}`), W["qy_said_undone"]); assert.ok(v.draw().includes(W["qy_st_undone"]!));
+});
+
+test("money and page addresses keep their own direction in a right-to-left sentence", () => {
+  const v = make(), h = v.draw(); v.act("go:answers"); assert.ok(v.draw().includes("\u2066/rye\u2069")); v.act("go:links"); assert.match(v.draw(), /\u2066\/old\/rye → /);
+  assert.match(h, /\u2066\$\d+\u2069/); assert.doesNotMatch(h, /[^\u2066]\$\d/);
+});
+
+test("every number is in the reader's own digits, and those digits can be typed", () => {
+  const bn = (x: string): string => x.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]!), T = JSON.parse(readFileSync(new URL("web/query/i18n/bn.json", root), "utf8")).texts as Record<string, string>;
+  const v = new QueryView({ t: (k, x = {}) => (T[k] ?? "").replace(/\{(\w+)\}/g, (_, n: string) => String(x[n])), num: (n) => bn(String(n)), money: (n) => bn(`$${n}`), day: bn }, qsWorld(Date.UTC(2026, 11, 25) / 1000)), left: string[] = [];
+  for (const p of QY_PAGES) { v.act(`go:${p}`); const text = v.draw().replace(/<code[\s\S]*?<\/code>|<textarea[\s\S]*?<\/textarea>|<[^>]*>|&\w+;/g, " "); left.push(...(text.match(/\S*[0-9]\S*/g) ?? []).map((x) => `${p}: ${x}`)); }
+  assert.deepEqual(left, []); v.act("go:words"); v.f["budget"] = "৪৫০"; v.f["sales"] = "৫"; assert.ok(v.draw().includes("qv-dl"));
+});
