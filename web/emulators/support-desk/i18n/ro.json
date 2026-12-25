@@ -67,6 +67,10 @@
   "sud_first": "Primul răspuns",
   "sud_first_person": "Rezolvate de prima persoană",
   "sud_first_team": "Rezolvate de prima echipă",
+  "sud_fr": "Probleme noi sau schimbate",
+  "sud_fr_give": "Dă-l echipei",
+  "sud_fr_rule": "Un răspuns bun de exercițiu și primiți aceste tichete.",
+  "sud_fr_write": "scrieți un tichet de exemplu",
   "sud_goal": "Obiectiv: {n}",
   "sud_good": "Bine",
   "sud_h_back": "Înapoi la rând",
@@ -297,10 +301,6 @@
   "sup_st_part": "O parte nu funcționează",
   "sup_st_question": "Doar o întrebare",
   "sup_st_trouble": "Funcționează cu probleme",
-  "title": "Asistență",
-  "sud_fr": "Probleme noi sau schimbate",
-  "sud_fr_give": "Dă-l echipei",
-  "sud_fr_rule": "Un răspuns bun de exercițiu și primiți aceste tichete.",
-  "sud_fr_write": "scrieți un tichet de exemplu"
+  "title": "Asistență"
  }
 }

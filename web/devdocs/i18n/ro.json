@@ -74,6 +74,7 @@
   "dc_g_repeat": "Trimiteți o modificare o singură dată",
   "dc_g_rules": "Automatizări ale aplicațiilor",
   "dc_g_show": "Arătați aplicația dvs.",
+  "dc_g_signin": "Continuă cu LynkOmni",
   "dc_g_start": "Prima dumneavoastră cerere",
   "dc_g_versions": "Versiuni",
   "dc_guides": "Ghiduri",
@@ -105,6 +106,12 @@
   "dc_requests": "Ce puteți cere",
   "dc_see": "Citiți mai departe",
   "dc_send": "Întrebați",
+  "dc_si_1": "Salvează adresele aplicației în LynkDev și exersează o conectare.",
+  "dc_si_2": "Merge orice bibliotecă OpenID Connect. Găsește totul la {url}.",
+  "dc_si_3": "Creează state, nonce și code challenge noi la fiecare conectare. Refuză un răspuns cu alt state.",
+  "dc_si_4": "Schimbă codul cu răspunsul pe propriul tău server.",
+  "dc_si_5": "Păstrează numărul numit sub împreună cu contul. O adresă de e-mail se poate schimba, sub niciodată.",
+  "dc_si_6": "Ai deja conturi? Lasă oamenii să se conecteze întâi ca înainte, apoi adaugă LynkOmni. Aceeași adresă de e-mail nu este niciodată de ajuns.",
   "dc_start_1": "Creați o aplicație și alegeți ce poate face.",
   "dc_start_2": "Creați un spațiu de exersare. Este o firmă inventată, doar a dumneavoastră.",
   "dc_start_3": "Creați o cheie de exersare pentru acel spațiu și copiați-o.",
@@ -151,13 +158,6 @@
   "dc_x_wrong_fields": "Unele câmpuri lipsesc, sunt greșite sau nu sunt cunoscute aici. Vedeți lista câmpurilor acestei permisiuni.",
   "dc_x_wrong_method": "La această adresă, GET citește, POST creează și PATCH modifică o înregistrare.",
   "dc_x_wrong_network": "Cheia nu este permisă din această rețea. Adăugați adresa la cheie.",
-  "dc_yes": "Da",
-  "dc_g_signin": "Continuă cu LynkOmni",
-  "dc_si_1": "Salvează adresele aplicației în LynkDev și exersează o conectare.",
-  "dc_si_2": "Merge orice bibliotecă OpenID Connect. Găsește totul la {url}.",
-  "dc_si_3": "Creează state, nonce și code challenge noi la fiecare conectare. Refuză un răspuns cu alt state.",
-  "dc_si_4": "Schimbă codul cu răspunsul pe propriul tău server.",
-  "dc_si_5": "Păstrează numărul numit sub împreună cu contul. O adresă de e-mail se poate schimba, sub niciodată.",
-  "dc_si_6": "Ai deja conturi? Lasă oamenii să se conecteze întâi ca înainte, apoi adaugă LynkOmni. Aceeași adresă de e-mail nu este niciodată de ajuns."
+  "dc_yes": "Da"
  }
 }

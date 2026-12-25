@@ -67,6 +67,10 @@
   "sud_first": "Première réponse",
   "sud_first_person": "Résolus par la première personne",
   "sud_first_team": "Résolus par la première équipe",
+  "sud_fr": "Problèmes nouveaux ou modifiés",
+  "sud_fr_give": "Le donner à l'équipe",
+  "sud_fr_rule": "Une bonne réponse d'entraînement, et vous recevez ces tickets.",
+  "sud_fr_write": "écrivez un ticket d'exemple",
   "sud_goal": "Objectif : {n}",
   "sud_good": "Bien",
   "sud_h_back": "De retour dans la file",
@@ -297,10 +301,6 @@
   "sup_st_part": "Une partie ne fonctionne pas",
   "sup_st_question": "Juste une question",
   "sup_st_trouble": "Cela fonctionne avec des difficultés",
-  "title": "Assistance",
-  "sud_fr": "Problèmes nouveaux ou modifiés",
-  "sud_fr_give": "Le donner à l'équipe",
-  "sud_fr_rule": "Une bonne réponse d'entraînement, et vous recevez ces tickets.",
-  "sud_fr_write": "écrivez un ticket d'exemple"
+  "title": "Assistance"
  }
 }

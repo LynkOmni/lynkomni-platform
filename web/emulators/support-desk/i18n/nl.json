@@ -67,6 +67,10 @@
   "sud_first": "Eerste antwoord",
   "sud_first_person": "Opgelost door de eerste persoon",
   "sud_first_team": "Opgelost door het eerste team",
+  "sud_fr": "Nieuwe of gewijzigde problemen",
+  "sud_fr_give": "Geef het aan het team",
+  "sud_fr_rule": "Eén goed oefenantwoord en u krijgt deze tickets.",
+  "sud_fr_write": "schrijf een voorbeeldticket",
   "sud_goal": "Doel: {n}",
   "sud_good": "Goed",
   "sud_h_back": "Terug in de rij",
@@ -297,10 +301,6 @@
   "sup_st_part": "Een deel werkt niet",
   "sup_st_question": "Alleen een vraag",
   "sup_st_trouble": "Het werkt met moeite",
-  "title": "Ondersteuning",
-  "sud_fr": "Nieuwe of gewijzigde problemen",
-  "sud_fr_give": "Geef het aan het team",
-  "sud_fr_rule": "Eén goed oefenantwoord en u krijgt deze tickets.",
-  "sud_fr_write": "schrijf een voorbeeldticket"
+  "title": "Ondersteuning"
  }
 }

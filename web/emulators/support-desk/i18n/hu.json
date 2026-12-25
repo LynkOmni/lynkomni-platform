@@ -67,6 +67,10 @@
   "sud_first": "Első válasz",
   "sud_first_person": "Az első ember oldotta meg",
   "sud_first_team": "Az első csapat oldotta meg",
+  "sud_fr": "Új vagy megváltozott problémák",
+  "sud_fr_give": "Átadás a csapatnak",
+  "sud_fr_rule": "Egy jó gyakorló válasz, és megkapja ezeket a jegyeket.",
+  "sud_fr_write": "írjon egy mintajegyet",
   "sud_goal": "Cél: {n}",
   "sud_good": "Jó",
   "sud_h_back": "Vissza a sorba",
@@ -297,10 +301,6 @@
   "sup_st_part": "Egy része nem működik",
   "sup_st_question": "Csak egy kérdés",
   "sup_st_trouble": "Nehezen működik",
-  "title": "Ügyfélszolgálat",
-  "sud_fr": "Új vagy megváltozott problémák",
-  "sud_fr_give": "Átadás a csapatnak",
-  "sud_fr_rule": "Egy jó gyakorló válasz, és megkapja ezeket a jegyeket.",
-  "sud_fr_write": "írjon egy mintajegyet"
+  "title": "Ügyfélszolgálat"
  }
 }
