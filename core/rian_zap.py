@@ -119,7 +119,7 @@ def match(ix, question, plain=None):
     top = best[order[0]]
     said = ix["entries"]
     rival = next((best[n] for n in order[1:] if said[n]["a"] != said[order[0]]["a"]), 0)
-    if top >= Z["sure"] and top - rival >= Z["lead"]:
+    if top >= Z["sure"] and (top - rival >= Z["lead"] or top == 10000 > rival):   # the very same question is sure
         return {"kind": "sure", "ids": [said[order[0]]["id"]], "score": top}
     ids, answers = [], []
     for n in order:

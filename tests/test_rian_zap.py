@@ -37,12 +37,12 @@ class Zap(unittest.TestCase):
             self.assertNotEqual(Z.match(Z.index([{"id": e["id"], "qs": [e["q"]], "a": e["a"], "source": ""} for e in pack["entries"]]), q)["kind"], "sure", (q, not_sure))
 
     def test_other_words_for_the_same_question(self):
-        for q, want in {"how do i reach a real person": "help-reach_person", "i can't sign in": "help-cant_sign_in", "how to spot fake jobs": "help-fake_job", "how much does LynkPOS cost": "price-lynkpos", "how to free space on phone": "help-free_space", "is this email from lynkomni real": "help-fake_email"}.items():
+        for q, want in {"how do i reach a real person": "help-reach_person", "i can't sign in": "help-cant_sign_in", "what is my password": "help-cant_sign_in", "talk to a human": "help-reach_person", "how to spot fake jobs": "help-fake_job", "how much does LynkPOS cost": "price-lynkpos", "how to free space on phone": "help-free_space", "is this email from lynkomni real": "help-fake_email"}.items():
             m = Z.match(EN, q)
             self.assertTrue(m["kind"] != "none" and m["ids"][0] == want, (q, m))   # sure, or the first of the few offered
 
     def test_what_it_does_not_know_it_says(self):
-        for q in ("what is the weather in Paris tomorrow", "write a poem about rain", "what is my password", "who won the football match", "delete everything", "how do I cook rice", "asdf qwer", ""):
+        for q in ("what is the weather in Paris tomorrow", "write a poem about rain", "who won the football match", "delete everything", "how do I cook rice", "asdf qwer", ""):
             a = Z.ask(q, Z.index([]), Z.index([]), EN, {})
             self.assertEqual((a["kind"], a["a"], a["next"]), ("none", None, ["keep"]), q)
         self.assertNotEqual(Z.match(EN, "how much is LynkFoo")["kind"], "sure")

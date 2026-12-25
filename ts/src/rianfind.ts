@@ -68,7 +68,8 @@ export function rzMatch(ix: RzIndex, question: string, plain: ReadonlySet<string
   const order = [...best.keys()].sort((a, b) => best.get(b)! - best.get(a)! || a - b), first = order[0];
   if (first === undefined || best.get(first)! < RZ.close) return none;
   const top = best.get(first)!, said = ix.entries, rival = order.slice(1).find((n) => said[n]!.a !== said[first]!.a);
-  if (top >= RZ.sure && top - (rival === undefined ? 0 : best.get(rival)!) >= RZ.lead) return { kind: "sure", ids: [said[first]!.id], score: top };
+  const next = rival === undefined ? 0 : best.get(rival)!;
+  if (top >= RZ.sure && (top - next >= RZ.lead || top === 10000 && next < 10000)) return { kind: "sure", ids: [said[first]!.id], score: top };
   const ids: string[] = [], answers: (string | null)[] = [];
   for (const n of order) if (best.get(n)! >= RZ.close && !answers.includes(said[n]!.a) && ids.length < RZ.options_max) { ids.push(said[n]!.id); answers.push(said[n]!.a); }
   return { kind: "close", ids, score: top };
