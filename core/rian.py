@@ -46,6 +46,17 @@ def left(pack):
     return 0 if pack is None else pack["questions"] - pack["used"] - pack["running"]
 
 
+def preview(question, docs, place, pack=None):
+    """See before you use: what Crux would do, before anything starts or counts. uses is how many paid questions it takes, left_after what
+    stays; flex says the everyday chat can be asked instead, which never counts."""
+    trial = None if pack is None else dict(pack)
+    job = start(question, docs, place, pack=trial)
+    ok = job["ok"]
+    paid = place == "lynkomni_server"
+    return {"ok": ok, "why": None if ok else job["why"], "uses": 1 if ok and paid else 0, "left_after": left(trial) if paid else None,
+            "documents": len(docs), "passages": len(job["passages"]) if ok else 0, "left_out": job["left_out"] if ok else [], "flex": True}
+
+
 def settle_pack(pack, job):
     """After a question on LynkOmni's server: it counts when something was answered, is certainly not in the documents, or
     the person stopped it."""

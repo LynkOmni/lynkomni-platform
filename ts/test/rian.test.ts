@@ -20,3 +20,7 @@ test("whole jobs agree step by step", () => {
     if (pack) { assert.equal(R.riSettlePack(pack, j), c.counts); assert.deepEqual(plain(pack), c.pack_after); }
   }
 });
+test("the preview counts nothing", () => {
+  const docs = V.jobs[0].docs;
+  for (const [q, place, id, want] of V.previews) { const pack = id ? R.riNewPack(id) : null; assert.deepEqual(R.riPreview(q, docs, place, pack), want); if (pack) assert.equal(R.riLeft(pack), pack.questions); }
+});

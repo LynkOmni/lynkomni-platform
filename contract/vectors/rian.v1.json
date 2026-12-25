@@ -2885,5 +2885,86 @@
     "running": 0
    }
   }
+ ],
+ "previews": [
+  [
+   "Notice?",
+   "lynkomni_server",
+   "crux_30",
+   {
+    "ok": true,
+    "why": null,
+    "uses": 1,
+    "left_after": 29,
+    "documents": 3,
+    "passages": 3,
+    "left_out": [
+     2
+    ],
+    "flex": true
+   }
+  ],
+  [
+   "Notice?",
+   "lynkomni_server",
+   null,
+   {
+    "ok": false,
+    "why": "pack_needed",
+    "uses": 0,
+    "left_after": 0,
+    "documents": 3,
+    "passages": 0,
+    "left_out": [],
+    "flex": true
+   }
+  ],
+  [
+   "Notice?",
+   "business_computer",
+   null,
+   {
+    "ok": true,
+    "why": null,
+    "uses": 0,
+    "left_after": null,
+    "documents": 3,
+    "passages": 3,
+    "left_out": [
+     2
+    ],
+    "flex": true
+   }
+  ],
+  [
+   "",
+   "business_computer",
+   null,
+   {
+    "ok": false,
+    "why": "question_needed",
+    "uses": 0,
+    "left_after": null,
+    "documents": 3,
+    "passages": 0,
+    "left_out": [],
+    "flex": true
+   }
+  ],
+  [
+   "Notice?",
+   "device",
+   null,
+   {
+    "ok": false,
+    "why": "too_weak",
+    "uses": 0,
+    "left_after": null,
+    "documents": 3,
+    "passages": 0,
+    "left_out": [],
+    "flex": true
+   }
+  ]
  ]
 }

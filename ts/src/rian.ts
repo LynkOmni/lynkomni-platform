@@ -115,6 +115,11 @@ export function riStart(question: string, docs: readonly { name: string; text: s
   return { ok: true, state: "reading", question: question.trim(), decimal: o.decimal ?? ".", passages: ps, left_out: ps.filter((p) => riOrdersIn(p.text)).map((p) => p.n), place, read_to: 0, calls: 0, ms: 0, facts: [], asks: null };
 }
 function riJson(text: string): Record<string, unknown> { const i = text.indexOf("{"), j = text.lastIndexOf("}"); try { const v: unknown = i >= 0 ? JSON.parse(text.slice(i, j + 1)) : {}; return v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : {}; } catch { return {}; } }
+/** See before you use: what Crux would do, before anything starts or counts. */
+export function riPreview(question: string, docs: readonly { name: string; text: string }[], place: string, pack: RiPack | null = null): { ok: boolean; why: string | null; uses: number; left_after: number | null; documents: number; passages: number; left_out: number[]; flex: boolean } {
+  const trial = pack ? { ...pack } : null, job = riStart(question, docs, place, { pack: trial }), paid = place === "lynkomni_server";
+  return { ok: job.ok, why: job.ok ? null : job.why, uses: job.ok && paid ? 1 : 0, left_after: paid ? riLeft(trial) : null, documents: docs.length, passages: job.ok ? job.passages.length : 0, left_out: job.ok ? job.left_out : [], flex: true };
+}
 const riOpen = (job: RiJob): RiPassage[] => job.passages.filter((p) => !job.left_out.includes(p.n));
 const riShow = (ps: readonly RiPassage[]): string => ps.map((p) => `[${p.n}] ${p.text}`).join("\n");
 const riWords = (s: string): Set<string> => new Set(s.toLowerCase().match(/[\p{L}\p{N}_]{4,}/gu) ?? []);

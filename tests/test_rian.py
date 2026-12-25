@@ -52,6 +52,13 @@ class Rian(unittest.TestCase):
         job = self.go([PLAN, READ] + ['{"sum":"F1"}'] * 3, "lynkomni_server", pack=pack)
         self.assertEqual((R.settle_pack(pack, job), R.left(pack)), (True, 29))
 
+    def test_see_before_you_use(self):
+        pack = R.new_pack("crux_30")
+        p = R.preview("What is the margin?", DOCS, "lynkomni_server", pack)
+        self.assertEqual((p["ok"], p["uses"], p["left_after"], p["left_out"], R.left(pack)), (True, 1, 29, [2], 30))
+        self.assertEqual(R.preview("What is the margin?", DOCS, "business_computer")["uses"], 0)
+        self.assertEqual(R.preview("What is the margin?", DOCS, "lynkomni_server")["why"], "pack_needed")
+
     def test_no_pack_is_sold_at_a_loss(self):
         e = R.earns({"questions": 30, "cents": 900})                                                        # 30 x 1.25 x 120 s at $2.50 an hour = $3.125; 27 + 30 cents
         self.assertEqual((e["server"], e["payment"], e["profit"], e["margin_bp"]), (31250, 5700, 53050, 5894))
