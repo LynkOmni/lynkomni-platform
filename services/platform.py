@@ -134,6 +134,8 @@ class Platform(_Base):
         from services.checkout_automations import register as register_checkout_7
         s.checkout = Checkout(s)                              # LynkCart in the cloud and Fix my payment (blueprint 67.9, 67.10; section 7)
         register_checkout_7(s.flow, s)
+        from services.booking_automations import register as register_booking_8
+        register_booking_8(s.flow, s)                         # LynkBooking's automations of build section 8 (blueprint 64.11, 64.12, 63.4)
         from services.cold_goods import ColdGoods, register as register_cold
         s.cold = ColdGoods(s)                                 # cold goods in LynkStock: limits, readings and the alert (67.3; section 7B)
         register_cold(s.flow, s)

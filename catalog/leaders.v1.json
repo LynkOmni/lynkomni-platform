@@ -1474,29 +1474,29 @@
      "id": "customer_search",
      "leader": "One search with filters, photos and a map",
      "lynkomni": "One search for every kind of service with the real free places and the full price first, and a map",
-     "built": false,
-     "build_in": "8"
+     "built": true,
+     "where": "ts/src/bookfind.ts LiveFind.find, ts/src/bookcust.ts, web/emulators/booking-page (the map joins with LynkMap)"
     },
     {
      "id": "ai_help",
      "leader": "AI trip planning, Smart Messenger and Auto-Reply",
      "lynkomni": "LynkAssist suggests a trip or a reply from the business's own records; a person confirms before anything is booked or sent",
-     "built": false,
-     "build_in": "8"
+     "built": true,
+     "where": "ts/src/bookfind.ts plan, services/assist_booking.py"
     },
     {
      "id": "disruption",
      "leader": "Trip support when a flight is late or cancelled",
      "lynkomni": "A late or cancelled part finds the bookings it breaks, tells the traveller and offers other times",
-     "built": false,
-     "build_in": "8"
+     "built": true,
+     "where": "ts/src/bookfind.ts broken and move, services/booking_automations.py disruption-rebook"
     },
     {
      "id": "price_alert",
      "leader": "Price alerts",
      "lynkomni": "A person is told when a price they follow falls, within the limits they set",
-     "built": false,
-     "build_in": "8"
+     "built": true,
+     "where": "ts/src/bookfind.ts follow and tick, services/booking_automations.py price-alert"
     },
     {
      "id": "partner_supply",

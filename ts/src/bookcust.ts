@@ -18,7 +18,7 @@ export interface BcState {
   alertAt: string; alertWhy: string; cancelling: boolean; moving: boolean; lateMin: number; parts: BfSvc[]; plan: BfPlan | null; planned: { ids: string[]; until: number } | null;
   msg: string; signs: BfSign[] | null; told: { level: "success" | "info" | "warning"; text: string } | null; notified: Set<string>;
 }
-export interface BcWorld { F: LiveFind; me: string; online: boolean; decimals: number; currency: string; /** The person's own ticket codes, kept on their device. */ codes: ReadonlyMap<string, string>; /** Whether a partner's service is switched on where the person is. */ open: (svc: BfSvc) => boolean }
+export interface BcWorld { F: LiveFind; me: string; online: boolean; decimals: number; currency: string; /** The person's own ticket codes, kept on their device. */ codes: ReadonlyMap<string, string>; /** Price alerts are in the person's LynkBooking Pass (services/billing.py). */ alerts: boolean; /** Whether a partner's service is switched on where the person is. */ open: (svc: BfSvc) => boolean }
 export interface BcLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string; locale: string; money: (n: number, cur?: string) => string; num: (n: number, d?: number) => string; amountHint: string }
 /** What the host does: ask the provider, or write the event of a step the person took. */
 export type BcAsked = { do: "pay"; booking: string } | { do: "booked" | "cancelled" | "changed"; booking: string } | null;
@@ -110,7 +110,7 @@ function itemHtml(S: BcState, w: BcWorld, L: BcLook, id: string): string {
     ${l.needs.length ? `<ul class="bc-has">${menuOrder(l.needs.map((n) => ({ id: n as string, label: t(`bc_n_${n}`) })), L.lang).map((n) => `<li>${L.icon("ui-check")}<span>${esc(n.label)}</span></li>`).join("")}</ul>` : ""}
     <div class="bc-grid">${bcPick(L, "date", isNights(l) ? t("bo_first_night") : t("bc_day"), S.ask.date, days, "time_size")}${isNights(l) ? bcPick(L, "nights", t("bc_nights"), String(S.ask.nights), bcCount(L, BOOKFIND.find.nights_max), "time_size") : ""}${bcPick(L, "guests", t("bc_people"), String(S.ask.guests), bcCount(L, BOOKFIND.find.guests_max), "time_size")}</div>
     ${isNights(l) ? "" : timesHtml(S, w, L, l, "time", S.pick)}${seatsHtml(S, w, L)}${go}
-    ${q && typeof q !== "string" && !q.total ? "" : `<div class="bc-alert"><label class="bc-f" for="alertAt"><span>${esc(t("bc_alert"))}</span><span class="bc-sayrow"><input id="alertAt" type="text" inputmode="decimal" autocomplete="off" data-in="bc:alertAt" aria-label="${esc(t("bc_alert_at"))}" placeholder="${esc(L.amountHint)}" value="${esc(S.alertAt)}">${btn(L, `follow:${l.id}`, t("bc_alert_set"))}</span></label>${S.alertWhy ? noticeHtml(t, { level: "info", text: S.alertWhy, field: "alertAt" }) : ""}</div>`}`;
+    ${q && typeof q !== "string" && !q.total ? "" : `<div class="bc-alert">${w.alerts ? `<label class="bc-f" for="alertAt"><span>${esc(t("bc_alert"))}</span><span class="bc-sayrow"><input id="alertAt" type="text" inputmode="decimal" autocomplete="off" data-in="bc:alertAt" aria-label="${esc(t("bc_alert_at"))}" placeholder="${esc(L.amountHint)}" value="${esc(S.alertAt)}">${btn(L, `follow:${l.id}`, t("bc_alert_set"))}</span></label>${S.alertWhy ? noticeHtml(t, { level: "info", text: S.alertWhy, field: "alertAt" }) : ""}` : `<p class="bc-f"><span>${esc(t("bc_alert"))}</span><span>${esc(t("bc_alert_pass"))}</span></p>`}</div>`}`;
 }
 
 // ---- the ticket and My bookings
@@ -240,7 +240,7 @@ export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<s
   }
   if (k === "late") { S.lateMin = 0; return go({ at: "late", id: v }); }
   if (k === "latemin") { S.lateMin = Number(v); return null; }
-  if (k === "follow") {
+  if (k === "follow" && w.alerts) {
     const n = amount(S.alertAt); if (n === null) { S.alertWhy = L.t("bo_why_number"); return null; }
     const r = w.F.follow(w.me, v, { ...S.ask, svc: "" }, n), l = w.F.listing(v)!;
     S.alertWhy = r.ok ? L.t("bc_alert_on", { amount: L.money(n, B.service(l.service)!.currency) }) : r.why === "cheap_now" ? L.t("bc_alert_cheap") : L.t("bo_why_number"); return null;

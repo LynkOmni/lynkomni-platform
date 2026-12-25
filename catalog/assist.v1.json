@@ -2032,6 +2032,78 @@
    "offline": "never"
   },
   {
+   "id": "booking_find",
+   "area": "booking",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Finds what is really free in LynkBooking with the full price; nothing is held",
+   "offline": "never"
+  },
+  {
+   "id": "booking_plan",
+   "area": "booking",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Suggests a whole trip from what is free, inside the person's most to pay; nothing is held or booked",
+   "offline": "never"
+  },
+  {
+   "id": "booking_move",
+   "area": "booking",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 20
+   },
+   "verify": "read_back",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Moves the person's own booking to a free time they picked; only while changing is free",
+   "offline": "never"
+  },
+  {
+   "id": "booking_cancel",
+   "area": "booking",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 20
+   },
+   "verify": "read_back",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Cancels the person's own booking; what is kept and what comes back is shown with the question",
+   "offline": "never"
+  },
+  {
    "id": "motion_today",
    "area": "motion",
    "class": "A",

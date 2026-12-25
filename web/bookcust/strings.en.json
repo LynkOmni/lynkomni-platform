@@ -88,6 +88,7 @@
  "bc_move_to": "Move to {time}",
  "bc_moved": "Moved. Here is your new ticket.",
  "bc_alert": "Tell me when it is cheaper",
+ "bc_alert_pass": "Comes with LynkBooking Pass Plus.",
  "bc_alert_at": "Tell me at this price or lower",
  "bc_alert_set": "Tell me",
  "bc_alert_on": "We will tell you once, when it is {amount} or less.",
