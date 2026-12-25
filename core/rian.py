@@ -248,6 +248,30 @@ def _say(kind, n, job, **v):
     return {"kind": kind, "try": n, "system": RIAN["prompts"]["system"], "user": re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], RIAN["prompts"][kind])}
 
 
+def _near(job, a):
+    """All the passages, or in a long text the ones sharing most words with what is asked."""
+    ps = _open(job)
+    if len(ps) > D["chunk_passages"]:
+        want = set(re.findall(r"\w{4,}", (a["ask"] + " " + job["question"]).lower()))
+        ps = sorted(sorted(ps, key=lambda p: (-len(want & set(re.findall(r"\w{4,}", p["text"].lower()))), p["n"]))[:D["chunk_passages"]], key=lambda p: p["n"])
+    return ps
+
+
+def _named(ps, n, holds):
+    """The passage a reply names. A wrong number (a model often writes an article's or an invoice's own number) is put right only when exactly
+    one of the passages holds what was given; otherwise None."""
+    n = int(n) if isinstance(n, str) and re.fullmatch(r"[0-9]{1,6}", n) else n
+    p = next((p for p in ps if p["n"] == n), None)
+    if p is not None and holds(p):
+        return p
+    found = [p for p in ps if holds(p)]
+    return found[0] if len(found) == 1 else None
+
+
+def _plain_marks(t):
+    return t.translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"'})
+
+
 def ask_model(job):
     """The next prompt as {"kind", "system", "user", "try"}, or None when the job is finished."""
     if job["state"] in ("done", "stopped"):
@@ -259,12 +283,8 @@ def ask_model(job):
     a = next(a for a in job["asks"] if a["outcome"] is None)
     if a["kind"] == "number":
         facts = "\n".join(f"F{i + 1} = {f['value']} ({f['name']}, passage {f['passage']})" for i, f in enumerate(job["facts"])) or "(none)"
-        return _say("sum", len(a["tries"]), job, ask=a["ask"], facts=facts)
-    ps = _open(job)
-    if len(ps) > D["chunk_passages"]:                                       # a long text: the passages sharing most words with what is asked
-        want = set(re.findall(r"\w{4,}", (a["ask"] + " " + job["question"]).lower()))
-        ps = sorted(sorted(ps, key=lambda p: (-len(want & set(re.findall(r"\w{4,}", p["text"].lower()))), p["n"]))[:D["chunk_passages"]], key=lambda p: p["n"])
-    return _say("words", len(a["tries"]), job, ask=a["ask"], passages=_show(ps))
+        return _say("sum", len(a["tries"]), job, ask=a["ask"], facts=facts, passages=_show(_near(job, a)))
+    return _say("words", len(a["tries"]), job, ask=a["ask"], passages=_show(_near(job, a)))
 
 
 def take(job, reply, ms=0):
@@ -282,13 +302,14 @@ def take(job, reply, ms=0):
         if not any(a["kind"] == "number" for a in job["asks"]) or not _open(job):
             job["state"] = "working"
     elif want["kind"] == "read":
-        chunk = {p["n"]: p for p in _open(job)[job["read_to"]:job["read_to"] + D["chunk_passages"]]}
+        chunk = _open(job)[job["read_to"]:job["read_to"] + D["chunk_passages"]]
         for f in r.get("facts", []) if isinstance(r.get("facts"), list) else []:
             if len(job["facts"]) >= D["facts_max"] or not isinstance(f, dict) or not isinstance(f.get("name"), str):
                 continue
-            v, p = number(str(f.get("value", "")), job["decimal"]), chunk.get(f.get("passage")) if isinstance(f.get("passage"), int) else None
-            if v is None or p is None or v not in numbers_in(p["text"], job["decimal"]):
-                continue                                                     # not in that passage: never kept
+            v = number(str(f.get("value", "")), job["decimal"])
+            p = _named(chunk, f.get("passage"), lambda p: v in numbers_in(p["text"], job["decimal"])) if v is not None else None
+            if p is None:
+                continue                                                     # not in the document: never kept
             fact = {"name": _SPACES.sub(" ", f["name"]).strip()[:120], "value": _plain(v), "passage": p["n"]}
             if fact not in job["facts"]:
                 job["facts"].append(fact)
@@ -329,12 +350,15 @@ def _try_sum(job, r):
 
 
 def _try_words(job, r):
-    q = _SPACES.sub(" ", r["quote"]).strip() if isinstance(r.get("quote"), str) else ""
+    q = _SPACES.sub(" ", r["quote"]).strip(" .,;:…\"'“”‘’") if isinstance(r.get("quote"), str) else ""
     if not q:
         return {"key": "missing" if "quote" in r else "bad"}
-    p = next((p for p in _open(job) if p["n"] == r.get("passage")), None)
-    if p is None or q not in _SPACES.sub(" ", p["text"]):
+    p = _named(_near(job, next(a for a in job["asks"] if a["outcome"] is None)), r.get("passage"), lambda p: _plain_marks(q) in _plain_marks(_SPACES.sub(" ", p["text"])))
+    if p is None:
         return {"key": "bad"}
+    whole = _SPACES.sub(" ", p["text"])
+    at = _plain_marks(whole).index(_plain_marks(q))
+    q = whole[at:at + len(q)]                                                # the document's own marks, not the model's
     say = _SPACES.sub(" ", r["say"]).strip() if isinstance(r.get("say"), str) else ""
     stands = set(numbers_in(p["text"], job["decimal"]))
     if any(v not in stands for v in numbers_in(say, job["decimal"])):       # a figure the passage does not hold: the quote stays, the sentence goes
@@ -343,13 +367,14 @@ def _try_words(job, r):
 
 
 def _settle(a):
-    """Answered once enough separate tries gave the same result; unsure after the last try."""
+    """Answered when the first tries all gave the same result, or nearly all of the most tries did; unsure after the last try. Three of four
+    is not enough: on a real model that is where the confident mistakes were."""
     count = {}
     for t in a["tries"]:
         if t["key"] != "bad":
             count[t["key"]] = count.get(t["key"], 0) + 1
     best = max(count, key=lambda k: count[k]) if count else None
-    if best is not None and count[best] >= D["agree"]:
+    if best is not None and count[best] >= (D["agree"] if len(a["tries"]) == count[best] else D["agree_mixed"]):
         if best == "missing":
             a.update(outcome="not_in_documents", why="missing")
         else:

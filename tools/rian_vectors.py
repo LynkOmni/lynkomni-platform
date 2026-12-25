@@ -25,6 +25,8 @@ JOBS = [
     ("Notice?", DOCS, "lynkomni_server", "crux_30", ["{}", '{"quote":"made up words","passage":3}', "{}", '{"quote":"60 days","passage":2}', "[]", '{"x":1}']),
     ("Notice?", DOCS, "lynkomni_server", "crux_30", [("{}", 70_000), (W, 50_000)]),
     ("What about penguins, and how many in all?", LONG, "business_computer", None, ['{"asks":[{"ask":"what about penguins","kind":"words"},{"ask":"how many","kind":"number"}]}'] + ["{}"] * 20 + ['{"sum":"","missing":"the total"}'] * 3),
+    ("Notice?", DOCS, "business_computer", None, ['{"asks":[{"ask":"notice","kind":"words"}]}', '{"quote":"\u201cwith 60 days\u2019 written notice.\u201d","passage":"3"}', '{"quote":"60 days","passage":8,"say":"60"}', '{"quote":"60 days","passage":1}']),
+    ("What is the margin?", DOCS, "business_computer", None, ['{"asks":[{"ask":"margin","kind":"number"}]}', READ.replace('"passage":1', '"passage":"9"'), M, '{"sum":"F1"}', M, M, M]),
     ("STOP", DOCS, "lynkomni_server", "crux_100", [PLAN, READ, M]),
 ]
 

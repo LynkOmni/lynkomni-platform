@@ -72,6 +72,10 @@ def main(port, name, path):
         print(t["id"], verdict, secs, "s", tok, "| plain:", plain_right(t, p), p[:100].replace("\n", " "), flush=True)
         for a in ans["asks"]:
             print("   ", {k: a.get(k) for k in ("ask", "outcome", "value", "sum", "quote", "agreed", "tries")}, flush=True)
+        print("    figures:", [(f["value"], f["name"], f["passage"]) for f in job["facts"]], "tries:", rows[-1]["tries"], flush=True)
+    for part in ("first", "new"):
+        ids = {t["id"] for t in tasks if t["set"] == part}
+        print("SET", part, {v: sum(r["verdict"] == v for r in rows if r["id"] in ids) for v in ("right", "unsure", "wrong")}, "plain right", sum(bool(r["plain_right"]) for r in rows if r["id"] in ids))
     total = {v: sum(r["verdict"] == v for r in rows) for v in ("right", "unsure", "wrong")}
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"model": name, "total": total, "rows": rows}, f, ensure_ascii=False, indent=1)

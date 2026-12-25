@@ -26,6 +26,10 @@ class Rian(unittest.TestCase):
     def test_tries_that_differ_are_unsure_and_missing_is_said(self):
         a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1-F2"}', '{"sum":"F1"}', '{"sum":"F2"}']))["asks"][0]
         self.assertEqual((a["outcome"], a["why"]), ("unsure", "tries_differ")); self.assertNotIn("value", a)
+        a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1"}', '{"sum":"F1"}', '{"sum":"F2"}']))["asks"][0]     # three of five: not enough
+        self.assertEqual(a["outcome"], "unsure")
+        a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1"}', '{"sum":"F1"}', '{"sum":"F1"}']))["asks"][0]
+        self.assertEqual((a["outcome"], a["agreed"]), ("answered", 4))
         a = R.answer(self.go([PLAN, READ] + ['{"sum":"","missing":"rent"}'] * 3))["asks"][0]
         self.assertEqual(a["outcome"], "not_in_documents")
 
