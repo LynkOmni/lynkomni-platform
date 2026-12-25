@@ -1,6 +1,6 @@
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
 import { RkTask, rkCan } from "../src/riantaskview.js"; import type { RkHost, RkRecords } from "../src/riantaskview.js"; import { RianDemo } from "../src/riandemo.js";
-const read = (p: string): Record<string, string> => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${p}/strings.en.json`, import.meta.url)), "utf8")), W = { ...read("chat"), ...read("rian") };
+const read = (p: string): Record<string, string> => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${p}/strings.en.json`, import.meta.url)), "utf8")), W = { ...read("shell"), ...read("chat"), ...read("rian") };
 const t = (k: string, v: Record<string, string | number> = {}): string => { assert.ok(k in W, k); return W[k]!.replace(/\{(\w+)\}/g, (_, x: string) => { assert.ok(x in v, `${k} ${x}`); return String(v[x]); }); };
 const text = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const host = (r: RkRecords, copied: string[] = []): RkHost => ({ t, icon: () => "", day: () => "2026-12-25", dayText: (d) => d, number: (x) => x, copy: (x) => void copied.push(x), tasks: { records: () => r, money: (n, c) => `${n} ${c}`, minor: (x) => (/^\d+$/.test(x) ? Number(x) : null) } });
@@ -37,4 +37,12 @@ test("two documents on screen: every difference in words, figures apart, never w
   const { RvCompare } = await import("../src/riancompareview.js"), v = new RvCompare({ t, icon: () => "", number: (x) => x, pickFile: (got) => got("b.txt", "Rent is 165 USD. Water is paid. New <b>line</b>."), change: () => undefined });
   v.act("go"); assert.match(v.html(), /role="status"/); v.input("cmpa", "Rent is 150 USD. Water is paid. Pets are fine."); v.act("fileb"); v.act("go");
   assert.match(v.html(), /Rent is <del>150<\/del> <ins>165<\/ins> USD\./); assert.match(text(v.html()), /Differences: 3 With a number: 1/); assert.match(v.html(), /<ins>New &lt;b&gt;line/); v.act("only"); assert.ok(!/Pets/.test(v.html())); v.input("cmpb", v.a); v.act("go"); assert.match(v.html(), /same words/);
+});
+test("any answer: read aloud with the device's voice, one sentence to a line, and simpler words beside the first answer", async () => {
+  (globalThis as unknown as { document: unknown; requestAnimationFrame: unknown }).document = { querySelector: () => null };
+  const { RianView } = await import("../src/rianview.js"), d = new RianDemo({ t, icon: () => "", picture: () => "", day: "2026-12-25", number: String, dayText: (x) => x, lang: () => "en", langName: () => "English", country: () => "RW", online: () => true, redraw: () => undefined, run: () => undefined, ready: () => [{ id: "p", q: "What is LynkPOS?", a: "It is the till. It works offline.", source: "names" }] }), said: string[] = [];
+  let done = (): void => undefined; const v = new RianView({ ...d.view.h, voice: { speak: (x: string, l: string, end: () => void) => { said.push(`${l}: ${x}`); done = end; return l === "en"; }, stop: () => undefined } });
+  await v.send("What is LynkPOS?"); assert.ok(!/Read this aloud/.test(v.html())); v.act("rn:ask:read"); v.act("rn:read:1.0"); assert.match(said[0]!, /^en: It is the till/); assert.match(v.html(), /Stop reading/); done(); assert.match(v.html(), /Read this aloud/);
+  v.act("rn:easy"); assert.match(v.html(), /<li>It is the till\.<\/li><li>It works offline\.<\/li>/); v.act("rn:easy");
+  v.act("rn:simpler"); await new Promise((r) => setTimeout(r, 1500)); assert.equal(v.chat.turns.length, 4); assert.match(v.html(), /It is the till[\s\S]*simpler words/); assert.equal(v.chat.turns[3]!.who, "assistant");
 });

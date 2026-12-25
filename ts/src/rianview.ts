@@ -11,6 +11,8 @@ import { rhAgain, rhChange, rhDelete, rhFile, rhFinish, rhHistory, rhNew, rhProm
 import type { RhAnswer, RhChat, RhSource, RhStores } from "./rianchat.js";
 import { rzAsk, rzOwnDecide, rzOwnEntries, rzOwnPropose, rzTasksFor } from "./rianzap.js";
 import type { RzAnswer, RzFormKind, RzOwn } from "./rianzap.js";
+import { ReadAloud, easyAct, easyHtml, easyReading, readAloudNote } from "./readaloud.js";
+import type { RaVoice } from "./readaloud.js";
 import { RvCompare } from "./riancompareview.js";
 import { RkTask, rkCan } from "./riantaskview.js";
 import type { RkHost } from "./riantaskview.js";
@@ -32,6 +34,8 @@ export interface RnHost {
   flags: (text: string) => readonly string[]; copy: (text: string) => void; pickFile: (got: (name: string, text: string) => void) => void; person: () => void; help: () => void; cruxPlace: () => string;
   /** The business's own records for the one-tap tasks; without them a task is asked like any question. */
   tasks?: RkHost["tasks"];
+  /** The voice that reads aloud; the device's own when not given. */
+  voice?: RaVoice;
 }
 type RnScreen = "chat" | "history" | "use" | "controls" | "crux" | "compare";
 interface RnBeside { zap: RzAnswer | null; why: string | null; next: string[]; back: boolean; tried: string[] }
@@ -44,11 +48,11 @@ const rnLine = (text: string, value: string): string => { const lines = text.spl
 const RN_HINT: Readonly<Record<string, string>> = { customer: "rn_h_name", who: "rn_h_name", supplier: "rn_h_supplier", what: "rn_task_chase_late" };
 
 export class RianView {
-  screen: RnScreen = "chat"; chat: RhChat; text = ""; search = ""; onlyHere = false; note = ""; ask: "" | "delete" | "title" | "wrong" | "into" = ""; typed = ""; changing: number | null = null; showing: Record<number, number> = {};
-  draft: { kind: RzFormKind; fields: Record<string, string>; saved: boolean } | null = null; later: string[] = []; task: RkTask | null = null; readonly pair: RvCompare;
+  screen: RnScreen = "chat"; chat: RhChat; text = ""; search = ""; onlyHere = false; note = ""; ask: "" | "delete" | "title" | "wrong" | "into" | "read" = ""; typed = ""; changing: number | null = null; showing: Record<number, number> = {};
+  draft: { kind: RzFormKind; fields: Record<string, string>; saved: boolean } | null = null; later: string[] = []; task: RkTask | null = null; readonly pair: RvCompare; readonly aloud: ReadAloud;
   crux: { q: string; docs: string; job: RiJob | null; step: "ask" | "see" | "work" | "done"; why: string | null } = { q: "", docs: "", job: null, step: "ask", why: null };
   private beside = new Map<string, RnBeside>(); private pack: RzIndex; private n = 0; private halt = false; private cruxPack: RiPack = riNewPack("crux_30");
-  constructor(readonly h: RnHost) { this.pack = rzIndex(h.pack); this.pair = new RvCompare(h); this.chat = this.fresh(true); }
+  constructor(readonly h: RnHost) { this.pack = rzIndex(h.pack); this.pair = new RvCompare(h); this.aloud = new ReadAloud(() => h.change(), h.voice); this.chat = this.fresh(true); }
 
   // ---- the talk ----
   private fresh(kept: boolean): RhChat { let id: string; do { id = `chat-${++this.n}`; } while (Object.hasOwn(this.h.stores.chats, id)); return rhNew(id, this.h.me.id, this.h.day(), kept); }
@@ -80,8 +84,13 @@ export class RianView {
     if (chat.turns[chat.turns.length - 1] !== turn) return;
     const r = rhFinish(chat, subject, pick.model!, pick.place!, records); if (pick.counts) rcCount(h.meter, h.plan, `${chat.id}|${at}|${turn.before.length}`, pick.model!, r.answered, h.day()); h.change();
   }
+  /** The last answer once more in simpler words: a question of its own, so the first answer stays beside it and every figure is checked again. */
+  private async simpler(): Promise<void> {
+    if (rhWriting(this.chat) || !this.last()?.text) return; const said = rhSay(this.chat, this.h.t("rn_simpler"), this.h.day(), this.h.me.adult, []); if (!said.ok) { this.note = this.h.t(`rn_why_${said.why}`); return; }
+    this.ask = ""; this.draft = null; this.aloud.stop(); this.h.me.today++; await this.reply([], true, true);
+  }
   open(id: string): void { const c = this.h.stores.chats[id]; if (c && c.by === this.h.me.id) { this.leave(); this.chat = c; this.screen = "chat"; } }
-  private leave(): void { this.halt = true; if (rhWriting(this.chat)) rhStop(this.chat); this.note = ""; this.ask = ""; this.draft = null; this.task = null; this.changing = null; this.showing = {}; }
+  private leave(): void { this.halt = true; this.aloud.stop(); if (rhWriting(this.chat)) rhStop(this.chat); this.note = ""; this.ask = ""; this.draft = null; this.task = null; this.changing = null; this.showing = {}; }
 
   // ---- hard questions ----
   private docs(): { name: string; text: string }[] { return this.crux.docs.trim() ? [{ name: this.h.t("rn_crux_docs"), text: this.crux.docs }] : []; }
@@ -120,6 +129,9 @@ export class RianView {
     else if (k === "file") h.pickFile((name, text) => { const r = rhFile(this.chat, name, text); this.note = r.ok ? t(r.left_out ? "rn_file_part" : "rn_file_added", { name }) : t(r.why === "orders" ? "rn_file_bad" : r.why === "too_many" ? "rn_file_many" : "rn_file_empty", { n: RIAN_CHAT.files.max }); h.change(); });
     else if (k === "into") { const kind = x as RzFormKind, said = this.chat.turns.filter((l) => l.who === "person").map((l) => l.text).join("\n"), d = rhTurnInto(this.chat, kind, h.offer(kind, said), {}); this.draft = { kind, saved: false, fields: Object.fromEntries(Object.keys(RIAN_ZAP.forms.kinds[kind]).map((f) => [f, d.fields[f]?.value ?? ""])) }; this.ask = ""; }
     else if (k === "task") this.startTask(x);
+    else if (k === "read") { const [i, v] = x.split(".").map(Number), l = this.chat.turns[i!]; if (l?.who === "assistant") { this.aloud.press(x, [...l.before, l.text][v!] ?? "", h.lang); return true; } }
+    else if (k === "easy") easyAct("ra-easy");
+    else if (k === "simpler") void this.simpler();
     else if (k === "cmp") this.pair.act(x);
     else if (k === "tk") { if (x === "close") this.task = null; else this.task?.act(x); }
     else if (k === "nodraft") this.draft = null;
@@ -190,7 +202,7 @@ export class RianView {
     const t = this.h.t, b = this.side(i), last = i === this.chat.turns.length - 1, z = b.zap, versions = [...x.before, x.text], v = this.showing[i] ?? versions.length - 1, old = v < versions.length - 1, out: string[] = [];
     if (x.state === "help") return `<div class="rn-it">${this.h.picture("message")}<div class="rn-col"><p class="rn-text">${esc(t("rn_help"))}</p><div class="rn-row">${this.b("help", "rn_help_go", { cls: "rn-go" })}${this.b("person", "rn_person")}</div></div></div>`;
     if (z?.q && (z.kind === "sure" || z.kind === "sign_in")) out.push(`<strong>${esc(z.q)}</strong>`);
-    if (versions[v]) out.push(`<p class="rn-text" dir="auto">${esc(versions[v]!)}</p>`);
+    if (versions[v]) out.push(easyReading() && x.state !== "writing" ? `<div class="rn-easy" dir="auto">${easyHtml(t, esc, versions[v]!.split("\n"))}</div>` : `<p class="rn-text" dir="auto">${esc(versions[v]!)}</p>`); const key = `${i}.${v}`, reading = this.aloud.reading === key; out.push(readAloudNote(t, this.aloud, key));
     if (x.state === "writing") out.push(`<span class="rn-dots" role="img" aria-label="${esc(t("rn_writing"))}"><i></i><i></i><i></i></span>`);
     if (z?.kind === "sign_in") out.push(this.say(t("rn_sign_in"), "", "ui-lock"));
     if (z?.kind === "close") out.push(`<p>${esc(t("rn_mean"))}</p><div class="rn-chips" data-order="fixed" data-why="most_used">${z.options.map((o) => `<button type="button" data-act="rn:pick:${esc(o.id)}">${esc(o.q)}</button>`).join("")}${last ? this.b("ai", "rn_ask_ai", { cls: "rn-plain" }) : ""}</div>`);
@@ -201,7 +213,8 @@ export class RianView {
       const from = z ? (z.from === "own" ? "rn_from_own" : z.from === "business" ? "rn_from_records" : "rn_from_pack") : `rn_from_${x.place ?? "device"}`, fig = !z && /\p{N}/u.test(x.text);
       out.push(`<div class="rn-src">${old ? "" : `<span>${esc(t(from))}</span>`}${!old && fig && x.check === "checked" ? `<span class="rn-ok">${this.ic("ui-check")}${esc(t("rn_checked"))}</span>` : !old && fig && x.check === "not_checked" ? `<span>${this.ic("ui-warning")}${esc(t("rn_not_checked"))}</span>` : ""}${versions.length > 1 ? `<span>${esc(t("rn_version", { n: v + 1, all: versions.length }))}</span>` : ""}</div>`);
     }
-    if (x.state !== "writing" && last && (versions[v] || x.state === "held" || x.state === "stopped")) out.push(`<div class="rn-acts">${versions.length > 1 && v > 0 ? this.iconB(`version:${i}.${v - 1}`, "ui-arrow-left", "rn_back") : ""}${old ? this.iconB(`version:${i}.${v + 1}`, "ui-chevron-right", "rn_try_again") : ""}${this.iconB(`copy:${i}`, "ui-copy", "rn_copy")}${z ? "" : this.iconB("again", "ui-sync", "rn_try_again")}${x.model === "flex" ? this.b("bigger", "rn_try_bigger", { icon: "ui-bolt", cls: "rn-plain" }) : ""}${this.alone ? "" : this.b("ask:into", "rn_turn_into", { icon: "ui-doc", cls: "rn-plain" }) + this.b("ask:wrong", "rn_wrong", { icon: "ui-edit", cls: "rn-plain" })}</div>`);
+    if (x.state !== "writing" && last && (versions[v] || x.state === "held" || x.state === "stopped")) out.push(`<div class="rn-acts">${versions.length > 1 && v > 0 ? this.iconB(`version:${i}.${v - 1}`, "ui-arrow-left", "rn_back") : ""}${old ? this.iconB(`version:${i}.${v + 1}`, "ui-chevron-right", "rn_try_again") : ""}${this.iconB(`copy:${i}`, "ui-copy", "rn_copy")}${versions[v] ? this.b("ask:read", "rn_reading", { cls: "rn-plain", pressed: this.ask === "read" }) : ""}${z ? "" : this.iconB("again", "ui-sync", "rn_try_again")}${x.model === "flex" ? this.b("bigger", "rn_try_bigger", { icon: "ui-bolt", cls: "rn-plain" }) : ""}${this.alone ? "" : this.b("ask:into", "rn_turn_into", { icon: "ui-doc", cls: "rn-plain" }) + this.b("ask:wrong", "rn_wrong", { icon: "ui-edit", cls: "rn-plain" })}</div>`);
+    if (last && x.state !== "writing" && versions[v] && (this.ask === "read" || reading)) out.push(`<div class="rn-chips">${this.b(`read:${key}`, reading ? "ra_stop" : "ra_read", { pressed: reading }) + this.b("easy", "ra_easy", { pressed: easyReading() }) + (old ? "" : this.b("simpler", "rn_simpler"))}</div>`);
     if (last && this.ask === "into") out.push(`<div class="rn-chips" data-order="alpha">${["booking", "invoice", "order", "task"].map((k) => this.b(`into:${k}`, `rn_into_${k}`)).join("")}</div>`);
     if (last && this.ask === "wrong") out.push(`<div class="rn-card">${this.field("typed", t("rn_wrong_what"), t("rn_wrong_hint"), this.typed, { area: 2 })}<div class="rn-row">${this.b("wrong", "rn_wrong_send", { cls: "rn-go" })}${this.b("ask:wrong", "rn_back", { cls: "rn-plain" })}</div></div>`);
     return `<div class="rn-it">${this.h.picture("message")}<div class="rn-col">${out.join("")}</div></div>`;

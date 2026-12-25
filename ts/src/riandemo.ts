@@ -68,7 +68,7 @@ export class RianDemo {
   html(alone = false): string { return `${alone && this.view.screen === "chat" && (this.view.chat.turns.length || this.view.task) ? "" : `<p class="of-sample">${this.c.icon("ui-info")}<span>${esc(this.c.t("rn_sample"))}</span></p>`}<div class="rn-room">${this.view.html()}</div>`; }
   act(a: string): boolean {
     const top = roLog()?.scrollTop ?? 0, was = this.view.screen; if (!a.startsWith("rn:") || !this.view.act(a)) return false;
-    requestAnimationFrame(() => { if (/^rn:(send|task|tk:item|say|again|bigger|ai|open|pick|into|ask:wrong)\b/.test(a)) roToNewest(); else if (this.view.screen === was) roBack(top); }); return true;
+    requestAnimationFrame(() => { if (/^rn:(send|task|tk:item|say|again|bigger|ai|open|pick|into|ask:wrong|ask:read|ask:into)\b/.test(a)) roToNewest(a.startsWith("rn:ask:")); else if (this.view.screen === was) roBack(top); }); return true;
   }
   /** True when the page should draw again. */
   input(name: string, value: string): boolean { return name.startsWith("rn:") && this.view.input(name, value); }
@@ -90,5 +90,5 @@ function roFile(got: (name: string, text: string) => void): void {
 const roLog = (): HTMLElement | null => document.querySelector<HTMLElement>(".rn-room .rn-log, .rn-room .rn-page"), roBack = (top: number): void => { const l = roLog(); if (l) l.scrollTop = top; };
 const roLast = (): HTMLElement | null => document.querySelector<HTMLElement>(".rn-room .rn-log .rn-in > :last-child");
 function roNear(): boolean { const foot = document.querySelector(".rn-room .rn-foot"), last = roLast(); return !!foot && !!last && last.getBoundingClientRect().bottom - foot.getBoundingClientRect().top < 220; }
-/** A reply longer than what is on screen shows from its first line. */
-function roToNewest(): void { const last = roLast(), log = document.querySelector<HTMLElement>(".rn-body .rn-log"); last?.scrollIntoView({ block: log && last.offsetHeight > log.clientHeight - 24 ? "start" : "end" }); }
+/** A reply longer than what is on screen shows from its first line; what a button opened under it (foot) shows at its end. */
+function roToNewest(foot = false): void { const last = roLast(), log = document.querySelector<HTMLElement>(".rn-body .rn-log"); last?.scrollIntoView({ block: !foot && log && last.offsetHeight > log.clientHeight - 24 ? "start" : "end" }); }
