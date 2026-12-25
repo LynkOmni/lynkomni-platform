@@ -66,7 +66,7 @@ A faster account page, and screen checks that always finish.
 - The account page opens faster on slow phones: My learning, From your suppliers and Businesses you supply load right after the first screen, and the long footer is drawn just after it, in its own place.
 - LynkVote's two answers fit on a small phone in every language (Kinyarwanda was too wide).
 - A page always carries every word of the parts it loads later. This also brought back nine words the owner's view was missing.
-- GitHub shares the owner's view out over four of its typing checks, so none runs out of time, and downloads the code a second time when the first download is stuck.
+- GitHub shares the owner's view out over four of its typing checks, so none runs out of time, and downloads the code a second time when the first download is stuck. Three long checks moved to the parts that finish early.
 
 ## v0.433.1 (2026-12-25)
 The checks have everything the tests need.
