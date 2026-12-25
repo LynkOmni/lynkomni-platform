@@ -399,7 +399,10 @@ function laterSecond(split, quiet) {
 const EARLY_FIT = `(() => { const r = document.getElementById("rig"); const w = r ? Number(r.dataset.width) : 0; if (w) document.documentElement.style.setProperty("--fit", String(Math.min(1, (r.clientWidth - 8) / w))); })();`;
 let stale = [];
 let GALLERY_DATA = null;   // the Business app's build data: its icons and product names fill the part gallery
+// Only some pages, quickly, after a change that touches nothing else: LYNK_ONLY=booking-page,queue-page node web/build.mjs (the part gallery is left as it is; --check always looks at every page)
+const ONLY = process.argv.includes("--check") ? [] : (process.env.LYNK_ONLY ?? "").split(",").filter(Boolean);
 for (const e of EMULATORS) {
+  if (ONLY.length && !ONLY.includes(e.id)) continue;
   const D = JSON.parse(execFileSync("python3", [join(WEB, "emulators", "build_data.py"), e.id], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 26 }));
   if (e.id === "merchant-phone") GALLERY_DATA = D;
   const dir = join(WEB, "emulators", e.id);
@@ -429,7 +432,7 @@ for (const e of EMULATORS) {
   }
 }
 // The part gallery of the showcase (INTERFACE UPDATE 73.8): every app-shell and page-template part, drawn by the real parts.
-{
+if (!ONLY.length) {
   const { galleryHtml } = await import(join(WEB, ".build", "ts", "src", "gallery.js"));
   const { NAV } = await import(join(WEB, ".build", "ts", "src", "navigation.generated.js"));
   const { DEVICES } = await import(join(WEB, ".build", "ts", "src", "interfaces.generated.js"));
