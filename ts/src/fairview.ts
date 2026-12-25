@@ -39,7 +39,7 @@ export class FrView {
     const rows = S.regs.filter((r) => r.state !== "rejected").sort((a, b) => at(a.id) - at(b.id) || a.name.localeCompare(b.name)).map((r) => {
       const w = todo[at(r.id)]?.what ?? E.state(r.id); return [`<strong>${frEsc(r.name)}</strong>`, `<strong>${frEsc(this.t(`fr_st_${w}`))}</strong>`, ...FAIR.parts.map((p) => frEsc(frPct(E.score(r.id, p)))), `<span class="acl-acts">${this.btn(`open:${r.id}`, "fr_open", "link")}${E.state(r.id) === "not_asked" || E.state(r.id) === "lapsed" ? this.btn(`ask:${r.id}`, "fr_ask", "primary") : ""}</span>`]; });
     const spend: Record<string, number> = {}; for (const x of S.spend("0000-01-01", "9999-12-31").bySupplier) spend[x.reg] = x.value; const cov = E.covered(spend).bp;
-    return `${this.top()}${cov === null ? "" : `<p><strong>${frEsc(this.t("fr_covered", { p: frPct(cov) }))}</strong></p>`}${this.table(["sa_col_supplier", "su_col_state", ...FAIR.parts.map((p) => `fr_part_${p}`), "sa_col_action"], rows, FAIR.parts.map((_, i) => i + 2))}${S.reg(this.open) ? this.one(this.open) : ""}`;
+    return `${this.top()}${cov === null ? "" : `<p><strong>${frEsc(this.t("fr_covered", { p: frPct(cov) }))}</strong></p>`}${S.reg(this.open) ? this.one(this.open) : ""}${this.table(["sa_col_supplier", "su_col_state", ...FAIR.parts.map((p) => `fr_part_${p}`), "sa_col_action"], rows, FAIR.parts.map((_, i) => i + 2))}`;
   }
   private one(reg: string): string {
     const E = this.fair, r = this.c.src().reg(reg)!, held = E.stopped(reg), sent = !!E.sent[reg], late = E.late(reg);
