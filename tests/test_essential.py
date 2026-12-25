@@ -1,9 +1,11 @@
 """Pay a provider (blueprint 85): the rules and the cloud. Every figure is worked by hand beside it."""
-import json, os, unittest, uuid
+import json, os, re, unittest, uuid
 from core import essential as E
 from services.essential_partners import SandboxEssential
 
 T0, H, D = 1_800_000_000, 3600, 86400
+
+plain = lambda x: re.sub(r"[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}", "", json.dumps(x))      # without the random ids
 
 
 class Rules(unittest.TestCase):
@@ -56,7 +58,7 @@ class Cloud(unittest.TestCase):
         self.k.payment_answer(r["payment"], True, T0); self.assertEqual((self.state(i), self.k.buys[i]["result"]["kind"], self.k.buys[i]["commission"]), ("delivered", "token", 100))    # 2 % of 50.00
         self.k.payment_answer(r["payment"], True, T0); self.assertEqual(self.power.calls, 1); self.assertEqual(self.k.buy("g", q["id"], "k", now=T0), r)
         x = self.k.mine("g")[0]; self.assertEqual((x["shown"], x["detail"]), ("confirmed", "•••• 1111")); self.assertEqual(self.k.mine("somebody"), [])
-        log = json.dumps(self.p.c.store.since("g")); self.assertIn("ProviderPurchaseMoved", log)
+        log = plain(self.p.c.store.since("g")); self.assertIn("ProviderPurchaseMoved", log)
         for secret in ("111111", "SAMPLE", "A. S.", "5025"): self.assertNotIn(secret, log)
 
     def test_the_price_is_the_clouds_and_never_the_devices(self):
@@ -186,7 +188,7 @@ class Cloud(unittest.TestCase):
         i = self.got(); self.p.essential.shares, self.p.essential.buys = self.k.shares, self.k.buys
         self.assertEqual(self.k.split("g", i, ["b", "a", "g", "a"], T0), {"g": 1675, "a": 1675, "b": 1675})          # 50.25 for three
         with self.assertRaises(ValueError): self.k.split("g", i, ["c"], T0)
-        self.assertNotIn("5025", json.dumps(self.p.c.store.since("g")))
+        self.assertNotIn("5025", plain(self.p.c.store.since("g")))
 
 
 if __name__ == "__main__": unittest.main()

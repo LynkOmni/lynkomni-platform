@@ -97,6 +97,7 @@ import type { MW_SAMPLE } from "../../../ts/src/worksample.generated.js";
 import type { MwView } from "../../../ts/src/workdoor.js";
 import type { MyDevice } from "../../../ts/src/mydevice.js";
 import type { LiveEssential, esSample } from "../../../ts/src/essentiallive.js";
+import { sampleQuote } from "../../../ts/src/samplefx.js";
 import type { EssentialView } from "../../../ts/src/essentialview.js";
 import type { MyReceipts, rpDoc, rpSample, RpRow } from "../../../ts/src/myreceipts.js";
 import type { MyExpenses, xpSample } from "../../../ts/src/myexpenses.js";
@@ -510,12 +511,12 @@ let ES_MADE: { country: string; view: EssentialView } | null = null;
 function esView(): EssentialView {
   if (ES_MADE?.country === S.country) return ES_MADE.view;
   const cur = pack().currency, places = (c: string): number => new Intl.NumberFormat("en", { style: "currency", currency: c }).resolvedOptions().maximumFractionDigits ?? 2, unit = 10 ** places(cur) * (places(cur) ? 1 : 100);
-  const k = new (late<typeof LiveEssential>("LiveEssential"))(late<typeof esSample>("esSample")(S.country, cur, unit, Math.floor(T_NOW() / DAY)), "me", T_NOW, () => null, { ready: () => !S.realUser });
+  const k = new (late<typeof LiveEssential>("LiveEssential"))(late<typeof esSample>("esSample")(S.country, cur, unit, Math.floor(T_NOW() / DAY), () => "delivered", DATA.packOrder.filter((c) => c !== S.country && !(DATA.packs[c] as CountryPack).sample)), "me", T_NOW, (from, to, at) => { const num = sampleQuote(from, to, 1_000_000); return num ? { num, den: 1_000_000, source: "sample", at } : null; }, { ready: () => !S.realUser });
   k.save("Home", { service: "power_token", provider: "sp", country: S.country, detail: "79927398713" }); k.save("Home bill", { service: "power_bill", provider: "sp", country: S.country, detail: "20260101" }, true);
   const view = new (late<typeof EssentialView>("EssentialView"))(k, { ...OWN_LOOK, prefix: "es:", country: () => S.country, now: T_NOW, money: (n, c) => new Intl.NumberFormat(locale(), { style: "currency", currency: c }).format(n / 10 ** places(c)), decimals: places,
-    phone: (id, label) => phoneFieldHtml(wyFieldCtx(), { id, label, country: S.country, digits: WY_FIELDS[id] ?? "" }), number: (id) => WY_FIELDS[id] || null, chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`, copy: (x) => { void navigator.clipboard?.writeText(x).catch(() => { /* the code stays on screen */ }); },
+    phone: (id, label, country) => phoneFieldHtml(wyFieldCtx(), { id, label, country, digits: WY_FIELDS[id] ?? "" }), number: (id) => WY_FIELDS[id] || null, chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`, copy: (x) => { void navigator.clipboard?.writeText(x).catch(() => { /* the code stays on screen */ }); },
     receipt: (b, rows) => deliverOutput({ title: t(`es_s_${b.quote.ask.service}`), about: [new Intl.DateTimeFormat(locale(), { dateStyle: "long", timeStyle: "short" }).format(b.delivered_at! * 1000), t("not_tax")], sections: [{ heading: t("receipt"), lines: rows.map((r) => `${r[0]}: ${r[1]}`) }], lang: isTest() ? "en" : S.lang, dir: document.documentElement.dir === "rtl" ? "rtl" : "ltr", file: `${t("receipt")} ${b.id}` }, "pdf"),
-    pay: (_b, answer) => { setTimeout(() => answer(!S.payRefused), 1200); }, stepUp: (then) => then() });
+    pay: (_b, answer) => { setTimeout(() => answer(!S.payRefused), 1200); }, stepUp: (then) => then(), abroad: { countries: () => DATA.packOrder.map((c) => [c, wyFieldCtx().countryName(c)] as const).sort((a, b) => a[1].localeCompare(b[1], locale())), mine: () => pack().currency } });
   ES_MADE = { country: S.country, view }; return view;
 }
 // My receipts (EMULATOR UPDATE 70.16): a sample; in use the cloud answers a scanned code (services/person_side.py keep) and sends the person's own
@@ -1457,7 +1458,7 @@ function init(): void {
     if (el.dataset["in"] === "mc:yncode") { MCK.yes.typed = el.value; return; }
     if (el.dataset["in"] === "mc:words") { MCK.words = el.value; return; }
     if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; return; }
-    if (el.dataset["in"]?.startsWith("es:")) { if (esView().input(el.dataset["in"], el.value)) { const at = (el as HTMLInputElement).selectionStart; draw(); const n = document.getElementById(el.id) as HTMLInputElement | null; n?.focus(); if (at !== null) n?.setSelectionRange(at, at); } return; }
+    if (el.dataset["in"]?.startsWith("es:")) { if (esView().input(el.dataset["in"], el.value)) { const at = (el as HTMLInputElement).selectionStart; draw(); const n = document.getElementById(el.id) as HTMLInputElement | null; n?.focus(); if (typeof at === "number") n?.setSelectionRange(at, at); } return; }
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });

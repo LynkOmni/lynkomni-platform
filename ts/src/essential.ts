@@ -75,7 +75,7 @@ export function esHabit(past: readonly { service: string; detail: string; day: n
     const k = JSON.stringify([x.service, x.detail]); if (seen.has(k)) continue; seen.add(k);
     const days = past.filter((y) => y.service === x.service && y.detail === x.detail).map((y) => y.day).sort((a, b) => a - b).slice(-H.times);
     if (!x.detail || days.length < H.times || regular.some((r) => r[0] === x.service && r[1] === x.detail)) continue;
-    const every = ESSENTIAL.regular.every.find((e) => days.slice(1).every((d, i) => Math.abs(d - days[i]! - spans[e]!) <= H.slack_days)); if (every) out.push({ service: x.service, detail: x.detail, every });
+    const far = (e: EsEvery): number => Math.abs(days.at(-1)! - days[0]! - spans[e]! * (days.length - 1)), every = ESSENTIAL.regular.every.filter((e) => days.slice(1).every((d, i) => Math.abs(d - days[i]! - spans[e]!) <= H.slack_days)).reduce<EsEvery | null>((a, e) => (a === null || far(e) < far(a) ? e : a), null); if (every) out.push({ service: x.service, detail: x.detail, every });
   }
   return out;
 }

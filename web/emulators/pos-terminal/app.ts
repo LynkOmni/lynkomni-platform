@@ -125,7 +125,7 @@ const TILE_ICON: Record<string, string> = { sell: "lit-sell", agent: "lit-agent"
 const TILE_SERVICES: Record<string, readonly string[]> = { agent: ["cash_withdrawal", "cash_deposit", "money_transfer"], collect: COLLECTION_KINDS, partner_finance: FINANCE_PRODUCTS };
 const DIRECT: Record<string, string> = { remittances: "remittance" };
 /** Pay a provider at the counter (PAY A PROVIDER UPDATE 85): these tiles open the one flow, with what each of them sells. */
-const PROVIDER_TILES: Record<string, readonly EsServiceId[]> = { bills: ["power_token", "power_bill", "water", "internet", "tv", "school_fees", "rent_dues"], airtime_data: ["airtime", "data", "voucher", "esim"], tickets: ["tickets", "transport_card"], government: ["government", "toll", "parking"] };
+const PROVIDER_TILES: Record<string, readonly EsServiceId[]> = { bills: ["power_token", "power_bill", "water", "gas", "internet", "tv", "school_fees", "rent_dues", "loan_bill"], airtime_data: ["airtime", "data", "voucher", "esim"], tickets: ["tickets", "transport_card"], government: ["government", "toll", "parking"] };
 
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
 const isTest = (): boolean => (TEST_LANGS as readonly string[]).includes(S.lang);

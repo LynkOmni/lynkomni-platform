@@ -169,7 +169,7 @@ export class LiveEssential {
 }
 
 /** Sample providers for a page's demonstration: their names say Sample, and every offer is invented. `say` answers the next purchases. */
-export function esSample(country: string, currency: string, unit: number, today: number, say: () => EsAnswer["state"] = () => "delivered"): EsProvider[] {
+export function esSample(country: string, currency: string, unit: number, today: number, say: () => EsAnswer["state"] = () => "delivered", abroad: readonly string[] = []): EsProvider[] {
   const o = (id: string, amount: number, size: number, days: number): EsOffer => ({ id, amount: amount * unit, currency, size, days }), plain = (id: string, amount: number, name: string): EsOffer => ({ id, amount: amount * unit, currency, name });
   const happened = new Map<string, EsAnswer>(), code = (n: string): string => [...`${n}${n}`].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 1_000_000_007, 7).toString().padStart(10, "0");
   const make = (id: string, name: string, services: readonly EsServiceId[], offers: Partial<Record<EsServiceId, EsOffer[]>>, rules: Partial<Record<EsServiceId, EsRule>>, holders: Record<string, string> = {}, due: Record<string, [number, number]> = {}): EsProvider => ({
@@ -182,11 +182,13 @@ export function esSample(country: string, currency: string, unit: number, today:
   return [
     make("sa", "Sample Mobile A", ["airtime", "data"], { airtime: [plain("a5", 5, ""), plain("a10", 10, ""), plain("a20", 20, "")], data: [o("d1", 3, 1000, 7), o("d3", 7, 3000, 30), o("d10", 18, 10000, 30)] }, { airtime: { least: unit, most: 200 * unit } }),
     make("sb", "Sample Mobile B", ["airtime", "data"], { data: [o("b2", 4, 2000, 7), o("b5", 10, 5000, 30)] }, { airtime: { least: unit, most: 200 * unit } }),
-    make("sp", "Sample Power", ["power_token", "power_bill"], {}, { power_token: { ...meter, fee: Math.round(unit / 4) }, power_bill: bill }, { "79927398713": "A•• S•••", "20260101": "A•• S•••" }, { "20260101": [42 * unit, today + 2] }),
+    make("sp", "Sample Power", ["power_token", "power_bill", "gas"], {}, { power_token: { ...meter, fee: Math.round(unit / 4) }, power_bill: bill, gas: { ...bill, least: unit, most: 500 * unit } }, { "79927398713": "A•• S•••", "20260101": "A•• S•••" }, { "20260101": [42 * unit, today + 2] }),
     make("sw", "Sample Water", ["water"], {}, { water: bill }, { "30303030": "A•• S•••" }, { "30303030": [16 * unit, today + 9] }),
     make("st", "Sample TV", ["tv", "internet"], { tv: [plain("t1", 9, "Sample Basic"), plain("t2", 19, "Sample Full")], internet: [plain("n1", 25, "Sample Home 20")] }, { tv: { digits: true, lengths: [10] }, internet: bill }, { "1234567890": "A•• S•••", "40404040": "A•• S•••" }),
     make("ss", "Sample School", ["school_fees"], {}, { school_fees: { least: unit, most: 5000 * unit } }, { "S-1042": "J•• S•••" }, { "S-1042": [120 * unit, today + 12] }),
     make("sv", "Sample Vouchers", ["voucher"], { voucher: [plain("v10", 10, "Sample Gift 10"), plain("v25", 25, "Sample Gift 25")] }, {}),
     make("sc", "Sample City Bus", ["tickets", "transport_card"], { tickets: [plain("k1", 2, "Sample Centre to Airport")] }, { transport_card: { digits: true, lengths: [10], least: unit, most: 100 * unit } }, { "5555500000": "A•• S•••" }),
+    make("sl", "Sample Lender", ["loan_bill"], {}, { loan_bill: { least: unit, most: 5000 * unit } }, { "L-7": "A•• S•••" }, { "L-7": [80 * unit, today + 5] }),
+    ...(abroad.length ? [{ ...make("sx", "Sample Mobile Abroad", ["airtime", "data"], { airtime: [5, 10, 20].map((n) => ({ id: `x${n}`, amount: n * 100, currency: "USD", name: "" })), data: [{ id: "xd", amount: 800, currency: "USD", size: 3000, days: 30 }] }, { airtime: { least: 100, most: 10000 } }), countries: [...abroad], currency: "USD" }] : []),
   ];
 }

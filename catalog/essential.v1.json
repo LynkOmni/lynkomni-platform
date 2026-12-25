@@ -11,6 +11,7 @@
   {"id": "power_token", "group": "home", "slot": "catalog_utility_bills", "detail": "meter", "amount": "open", "result": "token"},
   {"id": "power_bill", "group": "home", "slot": "catalog_utility_bills", "detail": "account", "amount": "due", "result": "receipt"},
   {"id": "water", "group": "home", "slot": "catalog_utility_bills", "detail": "account", "amount": "due", "result": "receipt"},
+  {"id": "gas", "group": "home", "slot": "catalog_utility_bills", "detail": "account", "amount": "due_or_open", "result": "receipt"},
   {"id": "internet", "group": "home", "slot": "catalog_internet", "detail": "account", "amount": "offer", "result": "receipt"},
   {"id": "tv", "group": "home", "slot": "catalog_tv_streaming", "detail": "smart_card", "amount": "offer", "result": "receipt"},
   {"id": "rent_dues", "group": "home", "slot": "catalog_utility_bills", "detail": "reference", "amount": "due", "result": "receipt"},
@@ -22,6 +23,7 @@
   {"id": "parking", "group": "travel", "slot": "svc_transport_billers", "detail": "plate", "amount": "offer", "result": "receipt"},
   {"id": "government", "group": "public", "slot": "svc_government_fees", "detail": "reference", "amount": "due", "result": "receipt"},
   {"id": "transfer", "group": "money", "slot": "exchange_currency_partner", "detail": "receiver", "amount": "open", "result": "receipt", "step_up": true},
+  {"id": "loan_bill", "group": "money", "slot": "catalog_utility_bills", "detail": "reference", "amount": "due_or_open", "result": "receipt"},
   {"id": "loan", "group": "money", "slot": "financing_partner", "detail": "none", "partner_decides": true, "step_up": true},
   {"id": "insurance", "group": "money", "slot": "catalog_insurance_payments", "detail": "none", "partner_decides": true},
   {"id": "savings", "group": "money", "slot": "financing_partner", "detail": "none", "partner_decides": true}
@@ -48,7 +50,7 @@
  "problems": {"reasons": ["not_received", "wrong_amount", "wrong_detail", "does_not_work", "charged_twice"], "within_s": 7776000, "answer_s": 259200},
  "health": {"fresh_s": 3600, "last": 20, "least": 10, "slow_bp": 2000, "down_bp": 5000},
  "saved": {"most": 50},
- "regular": {"every": ["week", "two_weeks", "month"], "days": {"week": 7, "two_weeks": 14}, "tell_before_days": 3},
+ "regular": {"every": ["week", "two_weeks", "four_weeks", "month"], "days": {"week": 7, "two_weeks": 14, "four_weeks": 28}, "tell_before_days": 3},
  "offers": {"offline_days": 7},
  "bulk": {"most_rows": 500, "may_prepare": ["owner", "manager", "accountant"], "may_approve": ["owner", "manager"]},
  "household": {"near_bp": 8000}

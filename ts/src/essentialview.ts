@@ -12,27 +12,28 @@ import { noticeHtml } from "./errorbox.js";
 export interface EsLook {
   t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; lang: () => string; prefix: string; online: () => boolean; country: () => string; now: () => number;
   money: (minor: number, currency: string) => string; decimals: (currency: string) => number;
-  /** The shared phone field for a number to top up, and the whole number once it is complete. */ phone: (id: string, label: string) => string; number: (id: string) => string | null;
+  /** The shared phone field for a number to top up, and the whole number once it is complete. */ phone: (id: string, label: string, country: string) => string; number: (id: string) => string | null;
   chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string; copy: (text: string) => void;
   /** The licensed partner's payment: the page only asks for it and hears the answer. */ pay: (b: EsPurchase, answer: (ok: boolean) => void) => void;
   /** At a counter or a kiosk: which services this place sells, whether cash is taken by the person serving, and the partner's commission for one purchase. */ till?: { only: () => readonly EsServiceId[]; cash: boolean; /** The device's own bar has Back. */ ownBack?: boolean; commission?: (b: EsPurchase) => number | null };
   /** A page whose style names differ: this part's class names and the page's own. */ classes?: Record<string, string>;
   /** Saves or prints the receipt of a delivered purchase. */ receipt?: (b: EsPurchase, rows: readonly (readonly [string, string])[]) => void;
+  /** Another country can be chosen: the countries by name, and the person's own currency. */ abroad?: { countries: () => readonly (readonly [string, string])[]; mine: () => string };
   /** The step-up card (password, passkey or 2FA) before money leaves for another person. */ stepUp: (then: () => void) => void; draw: () => void;
 }
 type EsStep = "home" | "offers" | "details" | "review" | "one" | "mine";
 const esEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const ES_SERVICE: Record<EsServiceId, string> = { airtime: "es_s_airtime", data: "es_s_data", esim: "es_s_esim", power_token: "es_s_power_token", power_bill: "es_s_power_bill", water: "es_s_water", internet: "es_s_internet", tv: "es_s_tv", rent_dues: "es_s_rent_dues", voucher: "es_s_voucher", school_fees: "es_s_school_fees", tickets: "es_s_tickets", transport_card: "es_s_transport_card", toll: "es_s_toll", parking: "es_s_parking", government: "es_s_government", transfer: "es_s_transfer", loan: "es_s_loan", insurance: "es_s_insurance", savings: "es_s_savings" };
+const ES_SERVICE: Record<EsServiceId, string> = { airtime: "es_s_airtime", data: "es_s_data", esim: "es_s_esim", power_token: "es_s_power_token", power_bill: "es_s_power_bill", water: "es_s_water", gas: "es_s_gas", internet: "es_s_internet", tv: "es_s_tv", rent_dues: "es_s_rent_dues", voucher: "es_s_voucher", school_fees: "es_s_school_fees", tickets: "es_s_tickets", transport_card: "es_s_transport_card", toll: "es_s_toll", parking: "es_s_parking", government: "es_s_government", transfer: "es_s_transfer", loan_bill: "es_s_loan_bill", loan: "es_s_loan", insurance: "es_s_insurance", savings: "es_s_savings" };
 const ES_GROUP: Record<string, string> = { phone: "es_g_phone", home: "es_g_home", learning: "es_g_learning", travel: "es_g_travel", public: "es_g_public", money: "es_g_money" };
 const ES_GROUP_ICON: Record<string, string> = { phone: "ui-phone", home: "ui-home", learning: "ui-doc", travel: "ui-globe", public: "ui-receipt", money: "ui-pay-wallet" };
 const ES_SAY: Record<string, [("success" | "info" | "warning" | "error"), string]> = { approval: ["info", "es_t_approval"], waiting_payment: ["info", "es_t_waiting"], paid: ["info", "es_t_paid"], asking: ["info", "es_t_asking"], delivered: ["success", "es_t_delivered"], refund_due: ["warning", "es_t_refund"], refund_asked: ["warning", "es_t_refund"], refunded: ["info", "es_t_refunded"], payment_failed: ["warning", "es_t_failed"], stopped: ["info", "es_t_stopped"] };
-const ES_ICON: Record<EsServiceId, string> = { airtime: "ui-phone", data: "lit-airtime-data", esim: "ui-globe", power_token: "ui-bolt", power_bill: "lit-bills", water: "ui-receipt", internet: "ui-layers", tv: "ui-layers", rent_dues: "ui-home", voucher: "ui-commission", school_fees: "ui-doc", tickets: "lit-tickets", transport_card: "ui-pay-card", toll: "ui-route", parking: "ui-locate", government: "lit-government", transfer: "ui-transfer", loan: "lit-partner-finance", insurance: "ui-lock", savings: "ui-pay-wallet" };
+const ES_ICON: Record<EsServiceId, string> = { airtime: "ui-phone", data: "lit-airtime-data", esim: "ui-globe", power_token: "ui-bolt", power_bill: "lit-bills", water: "ui-receipt", gas: "ui-bolt", internet: "ui-layers", tv: "ui-layers", rent_dues: "ui-home", voucher: "ui-commission", school_fees: "ui-doc", tickets: "lit-tickets", transport_card: "ui-pay-card", toll: "ui-route", parking: "ui-locate", government: "lit-government", transfer: "ui-transfer", loan_bill: "lit-bills", loan: "lit-partner-finance", insurance: "ui-lock", savings: "ui-pay-wallet" };
 const ES_DETAIL: Record<string, string> = { phone: "es_d_phone", meter: "es_d_meter", account: "es_d_account", smart_card: "es_d_smart_card", reference: "es_d_reference", plate: "es_d_plate", passengers: "es_d_passengers", receiver: "es_d_receiver", device: "es_d_device" };
 const ES_SIGN: Record<EsSign, string> = { same_again: "es_c_same_again", new_detail: "es_c_new_detail", many_today: "es_c_many_today", larger_than_usual: "es_c_larger_than_usual", name_unknown: "es_c_name_unknown", nobody_asks: "es_c_nobody_asks", moved_network: "es_c_moved_network" };
 const ES_NO: Record<EsRefusal, string> = { coming_soon: "coming_soon", partner_decides: "es_n_partner", provider_down: "es_n_down", offer_gone: "es_n_offer_gone", offer: "es_n_offer", amount: "es_n_amount", missing: "es_n_missing", only_digits: "es_n_digits", length: "es_n_length", check_digit: "es_n_check", not_known: "es_n_not_known", rate_ended: "es_n_rate", ask_again: "es_n_rate", confirm: "es_n_confirm", step_up: "es_n_confirm" };
 const ES_HEALTH: Partial<Record<EsHealth, string>> = { slow: "es_h_slow", down: "es_h_down" };
 const ES_REASON: Record<string, string> = { not_received: "es_r_not_received", wrong_amount: "es_r_wrong_amount", wrong_detail: "es_r_wrong_detail", does_not_work: "es_r_does_not_work", charged_twice: "es_r_charged_twice" };
-const ES_EVERY: Record<EsEvery, string> = { week: "es_e_week", two_weeks: "es_e_two_weeks", month: "es_e_month" };
+const ES_EVERY: Record<EsEvery, string> = { week: "es_e_week", two_weeks: "es_e_two_weeks", four_weeks: "es_e_four_weeks", month: "es_e_month" };
 const ES_DAY_S = 86400;
 
 export class EssentialView {
@@ -62,14 +63,21 @@ export class EssentialView {
   }
   /** A counter shows what this place sells and nothing of anybody's own. */
   private tillHtml(): string {
-    const only = this.c.till!.only(), open = this.k.services(this.c.country());
+    const only = this.c.till!.only(), open = this.k.services(this.land());
     return `<div class="es-tiles" role="group" aria-label="${esEsc(this.t("es_first"))}" data-order="alpha">${only.map((id) => `<button type="button" class="es-tile" data-label="${esEsc(this.t(ES_SERVICE[id]))}" data-act="${esEsc(this.c.prefix)}service:${id}">${this.c.icon(ES_ICON[id])}<span>${esEsc(this.t(ES_SERVICE[id]))}</span>${open.find((s) => s.id === id)?.open ? "" : `<small class="note">${esEsc(this.t("coming_soon"))}</small>`}</button>`).join("")}</div>`;
   }
   /** Starts at the first page for these services; one service alone opens at once. */
   start(): void { this.go("home"); this.need = ""; this.told = null; const only = this.c.till?.only() ?? []; if (only.length === 1) this.doAct(`${this.c.prefix}service:${only[0]}`); }
+  private away = "";
+  /** The country bought in: the person's own unless they chose another. */
+  private land(): string { return this.away || this.c.country(); }
+  private landHtml(): string {
+    const a = this.c.abroad; if (!a) return "";
+    return `<label class="field es-find" for="esLand"><span>${esEsc(this.t("fd_country"))}</span><select id="esLand" data-in="${esEsc(this.c.prefix)}land" data-own-from="country" data-own-word="mo_your_country">${a.countries().map(([c, n]) => `<option value="${esEsc(c)}"${c === this.land() ? " selected" : ""}>${esEsc(n)}</option>`).join("")}</select></label>`;
+  }
   private homeHtml(): string {
     if (this.c.till) return this.tillHtml();
-    const country = this.c.country(), f = this.find.trim().toLocaleLowerCase(this.c.lang()), fits = (s: string): boolean => !f || s.toLocaleLowerCase(this.c.lang()).includes(f);
+    const country = this.land(), f = this.find.trim().toLocaleLowerCase(this.c.lang()), fits = (s: string): boolean => !f || s.toLocaleLowerCase(this.c.lang()).includes(f);
     const waits = this.k.waits().map((b) => this.row(b)).join(""), due = this.k.billsDue().map((d) => `<li><strong data-names="off">${esEsc(d.saved.name)}</strong><span class="note">${esEsc(this.t("es_due", { amount: this.c.money(d.total, d.currency), day: this.day(d.day) }))}</span>${this.act(`saved:${d.saved.id}`, "es_pay_it", { cls: "primary" })}</li>`).join("");
     const saved = this.k.saved.map((s) => `<li data-label="${esEsc(s.name)}"><strong data-names="off">${esEsc(s.name)}</strong><span class="note">${esEsc(this.t(ES_SERVICE[s.service]))} · <bdi>${esEsc(this.who(s.provider))}</bdi></span><span class="es-two">${this.act(`saved:${s.id}`, "es_again")}${esService(s.service).result === "receipt" ? "" : this.act(`low:${s.id}`, this.k.watches.some((w) => w.saved.id === s.id) ? "es_low_change" : "es_low")}${this.act(`forget:${s.id}`, "es_remove", {})}</span>${this.open === "low" && this.low === s.id ? this.lowHtml(s) : ""}</li>`).join("");
     const reg = this.k.regular.filter((r) => r.on).map((r) => `<li><strong>${esEsc(this.t(ES_SERVICE[r.ask.service]))}</strong><span class="note"><bdi>${esEsc(this.who(r.ask.provider))}</bdi> · ${esEsc(this.t(ES_EVERY[r.every]))}</span>${this.act(`stopreg:${r.id}`, "es_stop")}</li>`).join("");
@@ -79,7 +87,7 @@ export class EssentialView {
       const rows = this.k.services(country).filter((s) => s.group === g && (fits(this.t(ES_SERVICE[s.id])) || this.k.find(s.id, country).some((p) => fits(p.name))));
       return rows.length ? `<section class="card rw-card es-group"><h2>${this.c.icon(ES_GROUP_ICON[g]!)}<span>${esEsc(this.t(ES_GROUP[g]!))}</span></h2><div class="es-tiles" role="group" aria-label="${esEsc(this.t(ES_GROUP[g]!))}" data-order="alpha">${rows.map((s) => `<button type="button" class="es-tile" data-label="${esEsc(this.t(ES_SERVICE[s.id]))}" data-act="${esEsc(this.c.prefix)}service:${s.id}">${this.c.icon(ES_ICON[s.id])}<span>${esEsc(this.t(ES_SERVICE[s.id]))}</span>${s.open ? "" : `<small class="note">${esEsc(this.t("coming_soon"))}</small>`}</button>`).join("")}</div></section>` : "";
     }).join("");
-    return `<label class="field es-find" for="esFind"><span>${esEsc(this.t("es_find"))}</span><input id="esFind" type="search" autocomplete="off" data-in="${esEsc(this.c.prefix)}find" data-recents value="${esEsc(this.find)}" placeholder="${esEsc(this.t("es_find_hint"))}"></label>
+    return `<div class="es-top">${this.landHtml()}<label class="field es-find" for="esFind"><span>${esEsc(this.t("es_find"))}</span><input id="esFind" type="search" autocomplete="off" data-in="${esEsc(this.c.prefix)}find" data-recents value="${esEsc(this.find)}" placeholder="${esEsc(this.t("es_find_hint"))}"></label></div>
       <div class="rw-cards">${f ? "" : `${asks ? this.card(this.t("es_home_asks"), this.list(asks, "time_size")) : ""}${waits ? this.card(this.t("es_waits"), this.list(waits, "time_size")) : ""}${due ? this.card(this.t("es_bills"), this.list(due, "time_size")) : ""}${saved ? this.card(this.t("es_saved"), this.list(saved, "alpha")) : ""}${reg ? this.card(this.t("es_regular"), this.list(reg, "time_size")) : ""}${habit ? this.card(this.t("ca_suggest"), this.list(habit, "time_size")) : ""}`}${groups || `<section class="card rw-card"><p>${esEsc(this.t("es_none"))}</p>${this.act("clearfind", "es_show_all")}</section>`}${f ? "" : this.homeCard()}</div>
       <div class="actions">${this.act("mine", "es_mine", { icon: "ui-receipt" })}</div>`;
   }
@@ -100,7 +108,7 @@ export class EssentialView {
   private mineHtml(): string { const rows = this.k.mine().map((b) => this.row(b)).join(""); return this.card(this.t("es_mine"), rows ? this.list(rows, "time_size") : `<p>${esEsc(this.t("es_mine_none"))}</p>${this.act("home", "es_first")}`); }
 
   private offersHtml(): string {
-    const s = esService(this.service), country = this.c.country(), ps = this.k.find(this.service, country), name = this.t(ES_SERVICE[this.service]);
+    const s = esService(this.service), country = this.land(), ps = this.k.find(this.service, country), name = this.t(ES_SERVICE[this.service]);
     if (s.partner_decides || !ps.length) return this.card(name, `<p>${esEsc(this.t(s.partner_decides ? "es_n_partner" : "coming_soon"))}</p>${this.act(`notify:${this.service}`, "notify_me", { icon: "ui-bell" })}`);
     const need = Number(this.need) || null, best = s.size ? this.k.compare(this.service, country, need) : [], pick = (p: string, o: EsOffer, first: boolean): string => `<li><strong><bdi>${esEsc(this.size(o) || this.c.money(o.amount, o.currency))}</bdi></strong><span class="note">${s.size ? `<bdi>${esEsc(this.who(p))}</bdi> · ` : ""}${esEsc(this.c.money(o.amount, o.currency))}${first ? ` · <b class="es-best">${esEsc(this.t("es_best"))}</b>` : ""}</span>${this.act(`offer:${p}:${o.id}`, "es_choose", { cls: first ? "primary" : "secondary" })}</li>`;
     if (s.size) {
@@ -115,7 +123,7 @@ export class EssentialView {
   }
   private detailsHtml(): string {
     const s = esService(this.service), p = this.k.providers.find((x) => x.id === this.provider)!, o = this.offer ? p.offers(this.service).find((x) => x.id === this.offer) : undefined, asks = !o && s.amount !== "due", rule = p.rule(this.service);
-    const field = s.detail === "none" ? "" : s.detail === "phone" ? this.c.phone("esPhone", this.t("es_d_phone")) : this.box("esDetail", ES_DETAIL[s.detail]!, this.detail, "detail", rule.lengths?.[0] ? "0".repeat(rule.lengths[0]).replace(/(\d{4})(?=\d)/g, "$1 ") : s.detail === "passengers" ? "1" : "S-1042", ` ${rule.digits ? 'inputmode="numeric" ' : ""}autocapitalize="off" spellcheck="false" dir="ltr"`);
+    const field = s.detail === "none" ? "" : s.detail === "phone" ? this.c.phone("esPhone", this.t("es_d_phone"), this.land()) : this.box("esDetail", ES_DETAIL[s.detail]!, this.detail, "detail", rule.lengths?.[0] ? "0".repeat(rule.lengths[0]).replace(/(\d{4})(?=\d)/g, "$1 ") : s.detail === "passengers" ? "1" : "S-1042", ` ${rule.digits ? 'inputmode="numeric" ' : ""}autocapitalize="off" spellcheck="false" dir="ltr"`);
     const limits = rule.least && rule.most ? `<p class="note">${esEsc(this.t("es_limits", { least: this.c.money(rule.least, p.currency), most: this.c.money(rule.most, p.currency) }))}</p>` : "";
     const amount = asks ? this.box("esAmount", s.amount === "due_or_open" ? "es_amount_due" : "es_amount", this.amount, "amount", new Intl.NumberFormat(this.c.lang(), { minimumFractionDigits: this.c.decimals(p.currency) }).format(10), ' inputmode="decimal" dir="ltr"') + limits : "";
     const wrong = this.tried && this.problem ? noticeHtml(this.t, { level: "error", text: this.t(ES_NO[this.problem]), how: this.t(this.problem === "amount" ? "es_f_amount" : this.problem === "provider_down" ? "es_f_later" : this.problem === "offer_gone" || this.problem === "offer" ? "es_f_offer" : "es_f_detail") }) : "";
@@ -170,7 +178,7 @@ export class EssentialView {
   private fill(service: EsServiceId, provider: string, detail: string): void { this.service = service; this.provider = provider; this.offer = ""; this.detail = detail; this.whom = ""; this.amount = ""; }
   private ask(): void {
     const dec = this.c.decimals(this.k.providers.find((p) => p.id === this.provider)!.currency), n = this.amount.trim() ? ckParseAmount(this.amount, dec) : null; this.tried = true;
-    const r = this.k.quote({ provider: this.provider, service: this.service, country: this.c.country(), detail: this.typed, offer: this.offer || null, amount: n }); if ("refused" in r) { this.problem = r.refused; this.step = "details"; return; }
+    const r = this.k.quote({ provider: this.provider, service: this.service, country: this.land(), detail: this.typed, offer: this.offer || null, amount: n, ...(this.c.abroad ? { mine: this.c.abroad.mine() } : {}) }); if ("refused" in r) { this.problem = r.refused; this.step = "details"; return; }
     this.quote = r; this.agreed.clear(); this.go("review");
   }
   private buy(steppedUp = false): void {
@@ -185,7 +193,7 @@ export class EssentialView {
     else if (w === "read") this.voice.press("es", this.aloudText(), this.c.lang());
     else if (w === "mine") this.go("mine");
     else if (w === "clearfind") this.find = "";
-    else if (w === "service") { this.fill(x as EsServiceId, "", ""); if (this.c.online()) for (const q of this.k.find(this.service, this.c.country())) this.k.offers(q.id, this.service); this.go("offers"); }
+    else if (w === "service") { this.fill(x as EsServiceId, "", ""); if (this.c.online()) for (const q of this.k.find(this.service, this.land())) this.k.offers(q.id, this.service); this.go("offers"); }
     else if (w === "need") this.need = x;
     else if (w === "offer") { this.provider = x; this.offer = y; this.go("details"); }
     else if (w === "provider") { this.provider = x; this.offer = ""; this.go("details"); }
@@ -194,8 +202,8 @@ export class EssentialView {
     else if (w === "pay") this.buy();
     else if (w === "habit") { this.one = x; this.go("one"); this.open = "regular"; this.every = y as EsEvery; this.field = ""; }
     else if (w === "one") { this.one = x; this.go("one"); }
-    else if (w === "saved") { const s = this.k.saved.find((q) => q.id === x); if (s) { this.fill(s.service, s.provider, s.detail); this.whom = s.name; if (esService(s.service).amount === "due") this.ask(); else this.go("details"); } }
-    else if (w === "again") { const o = this.k.buys.get(x); if (o) { this.fill(o.quote.ask.service, o.quote.ask.provider, o.quote.ask.detail); this.offer = o.quote.ask.offer ?? ""; this.whom = o.for; if (!this.offer) this.amount = String(o.quote.amount / 10 ** this.c.decimals(o.quote.amount_currency)); this.go("details"); } }
+    else if (w === "saved") { const s = this.k.saved.find((q) => q.id === x); if (s) { this.away = s.country === this.c.country() ? "" : s.country; this.fill(s.service, s.provider, s.detail); this.whom = s.name; if (esService(s.service).amount === "due") this.ask(); else this.go("details"); } }
+    else if (w === "again") { const o = this.k.buys.get(x); if (o) { this.away = o.quote.ask.country === this.c.country() ? "" : o.quote.ask.country; this.fill(o.quote.ask.service, o.quote.ask.provider, o.quote.ask.detail); this.offer = o.quote.ask.offer ?? ""; this.whom = o.for; if (!this.offer) this.amount = String(o.quote.amount / 10 ** this.c.decimals(o.quote.amount_currency)); this.go("details"); } }
     else if (w === "homeyes" || w === "homeno") { this.k.homeAnswer(x, w === "homeyes"); const o = this.k.buys.get(x); if (o?.state === "waiting_payment") this.c.pay(o, (ok) => { this.k.paid(o.id, ok); this.c.draw(); }); }
     else if (w === "homeoff") { const m = { ...this.k.home?.members }; delete m[x]; this.k.setHome(m); }
     else if (w === "dohome") { const n = this.money(this.field, this.k.providers[0]!.id), name = this.who2.trim().slice(0, 40).replaceAll(":", " "); if (!name || n === null) this.told = { level: "warning", text: this.t("es_home_how") }; else try { this.k.setHome({ ...this.k.home?.members, [name]: n }); this.open = ""; this.who2 = ""; } catch { this.told = { level: "info", text: this.t("es_plan_home") }; } }
@@ -223,11 +231,11 @@ export class EssentialView {
   private regular(b: EsPurchase): void {
     const most = this.field.trim() ? ckParseAmount(this.field, this.c.decimals(b.quote.currency)) : b.quote.total, today = Math.floor(this.c.now() / ES_DAY_S), q = this.k.quote(b.quote.ask);
     if ("refused" in q || !most || most < q.total) { this.told = { level: "warning", text: this.t("es_most_how", { amount: this.c.money(b.quote.total, b.quote.currency) }) }; return; }
-    try { this.k.startRegular(q.id, this.every, today + (this.every === "week" ? 7 : this.every === "two_weeks" ? 14 : 30), most); this.open = ""; this.told = { level: "success", text: this.t("es_regular_ok") }; } catch { this.told = { level: "info", text: this.t("es_plan") }; }
+    try { this.k.startRegular(q.id, this.every, today + (this.every === "month" ? ESSENTIAL.habit.month_days : ESSENTIAL.regular.days[this.every]), most); this.open = ""; this.told = { level: "success", text: this.t("es_regular_ok") }; } catch { this.told = { level: "info", text: this.t("es_plan") }; }
   }
   /** Typing. True when the page should be drawn again (only the search does that). */
   input(name: string, value: string): boolean {
     const p = this.c.prefix; if (!name.startsWith(p)) return false; const k = name.slice(p.length);
-    if (k === "find") { this.find = value; return true; } if (k === "detail") this.detail = value; else if (k === "amount") this.amount = value; else if (k === "whom") this.whom = value; else if (k === "field") this.field = value; else if (k === "people") this.people = value; else if (k === "who") this.who2 = value; else if (k === "lowmost") this.lowMost = value; return false;
+    if (k === "land") { this.away = value === this.c.country() ? "" : value; return true; } if (k === "find") { this.find = value; return true; } if (k === "detail") this.detail = value; else if (k === "amount") this.amount = value; else if (k === "whom") this.whom = value; else if (k === "field") this.field = value; else if (k === "people") this.people = value; else if (k === "who") this.who2 = value; else if (k === "lowmost") this.lowMost = value; return false;
   }
 }

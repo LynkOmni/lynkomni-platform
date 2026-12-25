@@ -95,7 +95,7 @@ const cyCtx = { find: (x: string) => cyTyped(x, Math.floor(Date.now() / 1000), (
 /** Pay a provider by basic phone (blueprint 85; core/channels.py provider menu, services/essential_phone.py): sample providers whose names
  *  say so; "*" types the sample number. The payment partner's request comes to the phone, and the code is read under My purchases. */
 const VP = { st: pvStart() as PvState, live: null as LiveEssential | null, seen: new Map<string, EsQuote>(), n: 0 };
-const VP_TRY: Partial<Record<string, string>> = { power_token: "79927398713", power_bill: "20260101", water: "30303030", tv: "1234567890", internet: "40404040", school_fees: "S-1042", tickets: "2", transport_card: "5555500000" };
+const VP_TRY: Partial<Record<string, string>> = { power_token: "79927398713", power_bill: "20260101", water: "30303030", gas: "20260101", loan_bill: "L-7", tv: "1234567890", internet: "40404040", school_fees: "S-1042", tickets: "2", transport_card: "5555500000" };
 const VP_NO: Partial<Record<EsRefusal, string>> = { coming_soon: "coming_soon", partner_decides: "es_n_partner", provider_down: "es_n_down", offer_gone: "es_n_offer_gone", offer: "es_n_offer", amount: "es_n_amount", missing: "es_n_missing", only_digits: "es_n_digits", length: "es_n_length", check_digit: "es_n_check" };
 const vpUnit = (): number => 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2);
 const vpNow = (): number => Math.floor(Date.now() / 1000);

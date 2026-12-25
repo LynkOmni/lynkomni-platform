@@ -14246,6 +14246,266 @@
    "proves": [],
    "status": "due",
    "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "ESS-01",
+   "title": "Four thousand purchases on a day the provider stumbles",
+   "does": "4,000 people buy 50.00 of electricity. Of every ten, the provider delivers 9 and says no to 1.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-02",
+   "title": "The network repeats everything and nothing is bought twice",
+   "does": "The phone sends the same purchase five times, the payment partner answers five times, the provider's answer comes twice.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-03",
+   "title": "The provider goes silent after the money was taken",
+   "does": "No answer: asked again after 30 seconds, 2 minutes, 10 minutes, 1 hour and 6 hours, never bought again; the late yes counts.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-04",
+   "title": "Money home to another country while the rate moves",
+   "does": "Johnny in the US tops up in a country whose provider sells for 2,900 francs. 1 franc is 1/14.5 of a cent: 200 cents. The rate is held 10 minutes.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-05",
+   "title": "The best data offer of forty",
+   "does": "Four providers with ten offers each. For 5,000 MB the least money wins, then the least for each MB; what a provider pays LynkOmni never counts.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-06",
+   "title": "A household of three and a very hot month",
+   "does": "Each of two children may spend 120.00 a month. Two purchases of 50.25 fit (100.50); the third (150.75) asks the parent; the new month starts at zero.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-07",
+   "title": "Five hundred staff get airtime and one row is wrong",
+   "does": "A list of 500 rows of 10.00. One meter is unknown: nothing is sent. Corrected, approved by someone else: 5,000.00 and 500 fees of 0.25; 20 fail and come back.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-08",
+   "title": "Cash at an agent point all day",
+   "does": "An agent takes cash 40 times for 50.25: 2,010.00 in the till and owed to the partner, never the shop's income. One goes wrong and its cash is given back.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-09",
+   "title": "A stranger on the phone asks for a voucher code",
+   "does": "The oldest trick: 'buy vouchers and read me the codes'. Every voucher needs its own yes to the warning, however often it is pressed.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-10",
+   "title": "A slip of the finger",
+   "does": "The usual purchase is 50.25; a zero too many makes 500.25, above five times the usual (251.25). The same purchase twice in ten minutes is asked about too.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-11",
+   "title": "A year of regular purchases from the 31st",
+   "does": "Every month from 31 January 2027: the last day where a month is shorter. In May the fee rises after the notice, so May is asked and not bought.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-12",
+   "title": "A prepaid pack of 28 days",
+   "does": "Bought by hand on days 0, 28 and 56: LynkAssist suggests every four weeks, not every month; set up, it stays 28 days apart.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-13",
+   "title": "Electricity that never runs out, but money that does",
+   "does": "Under 5.00 left, buy 50.00, never above 160.00 in a month: three times 50.25 is 150.75; a fourth would be 201.00. The meter reports every hour.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-14",
+   "title": "Splitting a bill that does not divide",
+   "does": "100.00 and a fee of 0.25 for seven friends: 14.32 each is 100.24; the cent over stays with the one who paid.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-15",
+   "title": "A provider that breaks and comes back",
+   "does": "Ten answers, half of them no: the provider is shown as having a problem and sells nothing; an hour later it may try again.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-16",
+   "title": "Bought by the simplest phone",
+   "does": "No smartphone, no internet: 16 screens by USSD, each within 182 characters; the total is read before the yes and the code is read again later.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-17",
+   "title": "Nothing private in the log",
+   "does": "200 purchases, complaints and refunds later: no meter, no holder, no amount and no code in any event.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-18",
+   "title": "The wrong person at every door",
+   "does": "Somebody else's quote, purchase, household, watch and list: every one is refused, and none of it changes anything.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-19",
+   "title": "The price changes under the finger",
+   "does": "Quoted 50.25. The provider raises its fee to 0.75 before the yes: the new 50.75 is shown and nothing is bought until it is accepted. An offer that ended is refused.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-20",
+   "title": "The books of a foundation after a quarter",
+   "does": "Joined with LynkAcc: 90 days of one 20.00 purchase with a fee of 0.25 for the clinic's meter; every tenth fails and comes back. 81 × 20.25 = 1,640.25 spent, 9 × 20.25 = 182.25 returned.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
   }
  ]
 }

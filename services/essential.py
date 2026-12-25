@@ -27,6 +27,7 @@ class Essential:
         s.p = platform; s.ready = ready or s._signed
         s.providers, s.said, s.answers = {}, {}, {}          # provider id -> {name, services, countries, adapter, currency}; id -> "down"; id -> its last answers
         s.quotes = {}                                         # quote id -> what the person was shown, kept until it ends
+        s.of, s.pruned = {}, 0                               # person -> their purchase ids, so a busy day never reads everybody's
         s.buys, s.keys, s.pays = {}, {}, {}                  # purchase id -> purchase; (person, key) -> id; payment id -> {purchase, kind, state}
         s.saved, s.regular, s.homes, s.bulks, s.reports = {}, {}, {}, {}, {}
         s.watches, s.shares = {}, {}                          # watch id -> balance to look at and its instruction; purchase -> each person's share
@@ -84,9 +85,10 @@ class Essential:
         r = p["adapter"].rule(service)
         if not E.whole(amount) or amount <= 0 or (r.get("least") and amount < r["least"]) or (r.get("most") and amount > r["most"]): return {"refused": "amount"}
         cur = p["currency"]; pr = E.price(amount, cur, mine or cur, s._rate(cur, mine or cur, t), r.get("fee", 0), int(t))
-        past = [{"service": b["service"], "detail": b["digest"], "total": b["total"], "currency": b["currency"], "at": b["at"], "state": b["state"]} for b in s.buys.values() if b["person"] == person]
+        past = [{"service": b["service"], "detail": b["digest"], "total": b["total"], "currency": b["currency"], "at": b["at"], "state": b["state"]} for b in s._own(person)]
         found = E.signs({"service": service, "detail": _digest(service, detail), "total": pr["total"], "currency": pr["currency"], "name_known": None if E.SERVICES[service]["detail"] in ("none", "device", "passengers", "plate", "phone") else bool(c.get("holder")), "moved": c.get("moved", False)}, past, int(t))
-        i = uuid7(); s.quotes = {k: v for k, v in s.quotes.items() if t - v["made"] < E.RULES["quote_keep_s"]}
+        i = uuid7()
+        if t - s.pruned >= 60 or t < s.pruned: s.pruned = t; s.quotes = {k: v for k, v in s.quotes.items() if t - v["made"] < E.RULES["quote_keep_s"]}
         s.quotes[i] = {"id": i, "person": person, "made": int(t), "detail": detail, "mine": mine, "provider": pid, "service": service, "country": country, "offer": offer, "amount": amount, "amount_currency": cur, **pr, "holder": c.get("holder"), "signs": found, "must_confirm": E.must_confirm(found), "step_up": bool(E.SERVICES[service].get("step_up"))}
         return dict(s.quotes[i])
 
@@ -115,7 +117,7 @@ class Essential:
         if home and person != home["payer"]:
             left = E.budget(s._month(home, person, t), home["members"][person], q["total"])
             if left["over"]: ask = home["payer"]
-        i = uuid7(); s.keys[(person, key)] = i
+        i = uuid7(); s.keys[(person, key)] = i; s.of.setdefault(person, []).append(i)
         s.buys[i] = {"id": i, "person": person, "merchant": merchant, "service": q["service"], "provider": q["provider"], "country": q["country"], "offer": q["offer"], "detail": detail, "digest": _digest(q["service"], detail), "for": for_whom,
                      "amount": q["amount"], "amount_currency": q["amount_currency"], "pay": q["pay"], "fee": q["fee"], "total": q["total"], "currency": q["currency"], "cash": bool(taken_by), "taken_by": taken_by, "at": int(t), "paid_at": None, "delivered_at": None, "asked": 0,
                      "state": "approval" if ask else "waiting_payment", "result": None, "commission": 0, "payment": None, "lang": lang, "asks": ask, "why": None}
@@ -174,7 +176,7 @@ class Essential:
 
     def habits(s, person, now=None):
         """What LynkAssist may suggest buying regularly (essential_regular_suggest); the person sets it up themselves, with their own limit."""
-        own = [b for b in s.buys.values() if b["person"] == person and b["state"] == "delivered"]; last = {(b["service"], b["digest"]): b for b in own}
+        own = [b for b in s._own(person) if b["state"] == "delivered"]; last = {(b["service"], b["digest"]): b for b in own}
         found = E.habit([{"service": b["service"], "detail": b["digest"], "day": int(b["delivered_at"] // E.DAY)} for b in own], [(r["q"]["service"], _digest(r["q"]["service"], r["detail"])) for r in s.regular.values() if r["person"] == person and r["on"]])
         return [{"purchase": last[(x["service"], x["detail"])]["id"], "service": x["service"], "every": x["every"], "label": "suggestion"} for x in found]
 
@@ -219,6 +221,8 @@ class Essential:
         s.staff.remove(i); s.buys[i]["settled_by"] = by; s._answer(i, {"state": "delivered", "result": {"kind": "receipt", "text": note}} if delivered else {"state": "failed", "why": "staff"}, _now(now))
 
     # ---- what the person sees and keeps
+    def _own(s, person): return [s.buys[i] for i in s.of.get(person, [])]
+
     def _mine(s, person, i):
         b = s.buys.get(i)
         if not b or b["person"] != person: raise ValueError("unknown purchase")
@@ -350,7 +354,7 @@ class Essential:
 
     def _home_of(s, person): return next((h for h, x in s.homes.items() if person == h or person in x["members"]), None)
     def _month(s, home, person, t):
-        m = time.gmtime(t)[:2]; return sum(b["total"] for b in s.buys.values() if b["person"] == person and b["state"] not in ("payment_failed", "stopped", "refunded", "approval") and time.gmtime(b["at"])[:2] == m)
+        m = time.gmtime(t)[:2]; return sum(b["total"] for b in s._own(person) if b["state"] not in ("payment_failed", "stopped", "refunded", "approval") and time.gmtime(b["at"])[:2] == m)
 
     def home_answer(s, payer, i, yes, now=None):
         b = s.buys[i]

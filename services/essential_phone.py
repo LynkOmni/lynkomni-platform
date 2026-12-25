@@ -33,7 +33,7 @@ class PhoneSession:
     def _mine(s):
         says = {"waiting_payment": "waiting", "payment_failed": "failed", "refund_due": "refund", "refund_asked": "refund"}
         return [{"name": f"{s.words('es_s_' + b['service'])}, {s.money(b['total'], b['currency'])}", "says": says.get(b["state"], b["state"]), "code": (b["result"] or {}).get("text") if b["state"] == "delivered" else None}
-                for b in sorted((x for x in s.e.buys.values() if x["person"] == s.person), key=lambda b: b["at"], reverse=True)]
+                for b in sorted(s.e._own(s.person), key=lambda b: b["at"], reverse=True)]
 
     def ctx(s):
         cur = lambda p: s.e.providers[p]["currency"]; rule = lambda v, p: s.e.providers[p]["adapter"].rule(v)

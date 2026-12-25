@@ -134,7 +134,8 @@ def habit(past, regular=()):
     for k in dict.fromkeys((x["service"], x["detail"]) for x in sorted(past, key=lambda x: -x["day"])):
         days = sorted(x["day"] for x in past if (x["service"], x["detail"]) == k)[-H["times"]:]
         if k in regular or not k[1] or len(days) < H["times"]: continue
-        gaps = [b - a for a, b in zip(days, days[1:])]; every = next((e for e in RULES["regular"]["every"] if all(abs(g - spans[e]) <= H["slack_days"] for g in gaps)), None)
+        gaps = [b - a for a, b in zip(days, days[1:])]; fits = [e for e in RULES["regular"]["every"] if all(abs(g - spans[e]) <= H["slack_days"] for g in gaps)]
+        every = min(fits, key=lambda e: abs(sum(gaps) - spans[e] * len(gaps)), default=None)      # 28 days for a prepaid pack or a month: the nearer one
         if every: found.append({"service": k[0], "detail": k[1], "every": every})
     return found
 
