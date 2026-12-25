@@ -19,6 +19,7 @@ class Pictures:
             raise BadVideo("a kind of video LynkCCTV does not record")
         self.codec, self.lost, self.sets = codec, 0, {}
         self._seq = self._t = None
+        self._note = []
         self._parts, self._half, self._bad, self._size, self._add, self._past = [], None, False, 0, 0, None
 
     def feed(self, p):
@@ -101,8 +102,10 @@ class Pictures:
                 keep.append(n)
                 seen = seen or k not in (6, 39, 40)
                 whole = whole or (k == 5 if self.codec == "h264" else 16 <= k <= 21)
-        if not seen:
+        if not seen:                                             # a message by itself goes with the next picture: a camera's own signature is never dropped
+            self._note = (self._note + keep)[-8:]
             return []
+        keep, self._note = self._note + keep, []
         if self._past is not None and t < self._past - 0x80000000:       # the camera's 32-bit clock went round
             self._add += 1 << 32
         self._past = t
