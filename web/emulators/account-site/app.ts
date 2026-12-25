@@ -201,6 +201,8 @@ const FOOT: { key: string; el: HTMLElement | null } = { key: "", el: null };
 const footKey = (): string => `${S.lang}|${S.size}|${pack().code}|${signedIn()}|${S.screen === "pay"}`;
 function placeFooter(root: HTMLElement): void {
   const slot = root.querySelector<HTMLElement>("#footSlot"); if (!slot) return;
+  // Building the whole main footer costs a slow phone about a seventh of its first screen, and it stands below it: it comes two frames later.
+  if (document.documentElement.dataset["shown"] === undefined) { requestAnimationFrame(() => requestAnimationFrame(() => placeFooter(root))); return; }
   if (!FOOT.el || FOOT.key !== footKey()) {
     const box = document.createElement("div"); box.innerHTML = appFooter();
     FOOT.el = box.firstElementChild as HTMLElement | null; FOOT.key = footKey();
