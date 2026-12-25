@@ -71,7 +71,7 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { SavedShelf, spListHtml, spReadHtml } from "../../../ts/src/savedposts.js";
 import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
 import { acSample, LearnView } from "../../../ts/src/academylearn.js";
-import { MyRewards, rwSample } from "../../../ts/src/myrewards.js";
+import { MyPapers, MyRewards, rwPapers, rwSample } from "../../../ts/src/myrewards.js";
 import { MyVotes, myVotesHtml, voteCardHtml } from "../../../ts/src/myvotes.js";
 import type { MvLook, MvVote } from "../../../ts/src/myvotes.js";
 import { MyChecks, mcDoc, myChecksHtml } from "../../../ts/src/mychecks.js";
@@ -436,6 +436,7 @@ const LV = new LearnView({ t, icon: (id) => icon(id), today: lvDay, lang: () => 
 const mrDec = (): number => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2;
 const mrMoney = (n: number): string => new Intl.NumberFormat(locale(), { style: "currency", currency: pack().currency }).format(n / 10 ** mrDec());
 const MR = new MyRewards({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "mr:", online: () => S.link !== "offline", money: mrMoney }, rwSample(lvDay(), mrDec() ? 10 ** mrDec() : 100), "amina");
+const MRP = new MyPapers({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "mrp:", online: () => S.link !== "offline" }, rwPapers(lvDay()));
 // LynkID: what LynkOmni keeps about this person and the privacy checkup (ts/src/mydata.ts); in use the cloud sends it (identity/my_data.py kept and checkup)
 let MD_MEM = [{ id: "1", what: "pd_eg_shop", at: T_NOW() - 30 * DAY }, { id: "2", what: "pd_eg_short", at: T_NOW() - 90 * DAY }];
 const mdSafe = (m: { id: string }): boolean => { const l = S.lines.find((x) => m.id.startsWith(`${x.nid}-`)); return !!l && !l.read && ["security", "safety"].includes(MESSAGES.kinds[l.kind]?.area ?? ""); };   // a safety message not read yet stays
@@ -689,7 +690,7 @@ function page(): string {
     case "wallet": return `${pageTitle("wallet")}<div class="cards">
       <div class="card"><h2>${esc(t("wallet_points"))}</h2>${rows(MR.points().map((x) => kv(esc(x), "")))}<div class="actions"><button class="secondary" data-act="go:memberships">${esc(t("page_memberships"))}</button></div></div>
       <div class="card"><h2>${esc(t("wallet_vouchers"))}</h2>${rows(MR.vouchers().map((x) => kv(esc(x.what), esc(x.until))))}</div>
-      <div class="card"><h2>${esc(t("wallet_tickets"))}</h2><p class="muted">${esc(t("wallet_empty"))}</p></div>${cardsByGroup()}</div>`;
+      <div class="card"><h2>${esc(t("rw_kept_h"))}</h2>${MRP.html()}</div>${cardsByGroup()}</div>`;
     case "billing": return `${pageTitle("billing")}<div class="cards">
       <div class="card"><h2>${esc(t("shop_name"))}</h2>${rows([kv(esc(t("plan_line", { family: "LynkPOS", tier: "Plus" })), esc(t("next_bill", { amount: money(1200), when: dateOf(now + 7 * DAY) })), `<button class="secondary" data-act="plan:change">${esc(t("change_plan"))}</button>`)])}<div class="actions"><button class="secondary" data-act="go:transactions">${esc(t("invoices"))}</button><button class="secondary" data-act="open:methods">${esc(t("payment_methods"))}</button></div></div>
       <div class="card"><h2>${esc(t("movement_plans"))}</h2>${rows([kv(esc(t("plan_line", { family: "LynkMotion", tier: "Free" })), esc(t("plan_free_note"))), kv(esc(t("plan_line", { family: "LynkGuard", tier: "Free" })), esc(t("plan_free_note")))])}<p class="muted">${esc(t("movement_plans_note"))}</p><div class="actions"><button class="secondary" data-act="plan:change">${esc(t("change_plan"))}</button></div></div>
@@ -969,6 +970,7 @@ function act(a: string): void {
       draw(); return;
     }
     case "md": MDP.act(v, S.link !== "offline"); draw(); return;   // LynkID: what is kept, deleted by the person
+    case "mrp": MRP.act(`mrp:${v}`); draw(); return;   // the wallet's own copies
     case "mr": MR.act(`mr:${v}`); draw(); return;   // My points and rewards
     case "al": LV.act(`al:${v}`); draw(); return;   // My learning
     case "mv": { const [what = "", id = ""] = v.split(":"), to = MV.act(what, id, S.link !== "offline"); if (S.screen === "messages") S.screen = "votes"; if (to) record("PageOpened", "device", { address: to }); draw(); return; }   // My votes: the ballot opens at vote.lynkomni.com

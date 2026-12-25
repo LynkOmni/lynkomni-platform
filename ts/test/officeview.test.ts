@@ -1,5 +1,5 @@
 import { CD_PAGES } from "../src/cdpview.js";
-import { MyRewards, rwSample } from "../src/myrewards.js";
+import { MyPapers, MyRewards, rwPapers, rwSample } from "../src/myrewards.js";
 import { RW_PAGES } from "../src/rewardsview.js";
 import { AC_PAGES } from "../src/academyview.js";
 import { KD_PAGES } from "../src/checkview.js";
@@ -980,4 +980,8 @@ test("My rewards: a member's own page, offline nothing changes, leaving asks fir
   M.act("mr:joinfam:cafe"); assert.ok(M.html().includes("2 of 6 people")); M.act("mr:leavefam:cafe"); M.input("mr:cafe:to", "m0002"); M.input("mr:cafe:n", "٢٠"); const ben = A.balance("ben", day); M.act("mr:give:cafe"); assert.equal(A.balance("ben", day), ben + 20);
   M.input("mr:cafe:day", "31"); M.input("mr:cafe:month", "02"); M.act("mr:birthday:cafe"); assert.ok(M.html().includes(RK["rw_why_day"]!)); M.input("mr:cafe:day", "29"); M.act("mr:birthday:cafe"); assert.equal(A.of("amina")!.birthday!.md, "02-29");
   M.act("mr:club:cafe:month"); assert.ok(M.html().includes(RK["rw_club_sent"]!)); assert.equal(A.inClub("amina", day), false); M.act("mr:leave:cafe"); assert.ok(A.of("amina")); M.act("mr:leave:cafe"); assert.equal(A.of("amina"), undefined); assert.equal(M.points().length, 1);
+});
+test("The wallet's papers: a warranty says whether it still runs, and deleting asks once and needs the internet", () => {
+  let on = false, day = "2027-01-10"; const P = new MyPapers({ t, icon: () => "", today: () => day, lang: () => "en", prefix: "mrp:", online: () => on }, rwPapers(day)); assert.ok(!/MISSING:|undefined/.test(P.html())); assert.ok(P.html().includes("Under warranty until June 24, 2027"));   // 165 days after 10 January
+  day = "2027-06-25"; assert.ok(P.html().includes("The warranty ended on June 24, 2027")); P.act("mrp:drop:k2"); assert.equal(P.rows.length, 3); assert.ok(P.html().includes(RK["rw_kept_sure"]!)); P.act("mrp:drop:k2"); assert.equal(P.rows.length, 3); on = true; P.act("mrp:drop:k2"); P.act("mrp:drop:k2"); assert.deepEqual(P.rows.map((r) => r.id), ["k1", "k3"]);
 });

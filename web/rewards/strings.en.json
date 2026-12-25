@@ -173,5 +173,19 @@
  "rw_s_coffee": "Free coffee",
  "rw_s_breakfast": "Free breakfast",
  "rw_s_cake": "Slice of cake",
- "rw_s_pressure": "Free blood pressure check"
+ "rw_s_pressure": "Free blood pressure check",
+ "rw_kept_h": "Receipts, warranties and tickets",
+ "rw_kept_receipt": "Receipt of {day}",
+ "rw_kept_ticket": "Ticket for {day}",
+ "rw_kept_warranty": "Under warranty until {day}",
+ "rw_kept_over": "The warranty ended on {day}",
+ "rw_kept_drop": "Delete",
+ "rw_kept_keep": "Keep it",
+ "rw_kept_sure": "Delete your copy for good?",
+ "rw_kept_none": "Nothing kept yet. Receipts, warranties and tickets you keep show here.",
+ "rw_kept_rule": "These are your own copies. A shop never sees what you keep.",
+ "rw_s_homeshop": "Home Store",
+ "rw_s_kettle": "Electric kettle",
+ "rw_s_hall": "Town Hall",
+ "rw_s_concert": "Evening concert"
 }

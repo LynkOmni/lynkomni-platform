@@ -83,3 +83,21 @@ export class MyRewards {
   }
   input(key: string, value: string): boolean { if (!key.startsWith(this.c.prefix)) return false; this.f[key.slice(this.c.prefix.length)] = value; return true; }
 }
+
+/** The wallet's papers (catalog/person-side.v1.json wallet; services/person_side.py wallet and drop): the person's own copies of receipts,
+ *  warranties and tickets. A shop never sees who keeps what; deleting asks once. */
+export interface RwPaper { id: string; kind: "receipt" | "warranty" | "ticket"; shop: string; what: string; day: string; until?: string }
+export class MyPapers {
+  private sure = ""; private why = "";
+  constructor(private readonly c: Omit<RwLook, "money">, public rows: RwPaper[]) {}
+  act(a: string): boolean {
+    if (!a.startsWith(this.c.prefix)) return false; const [k, id = ""] = a.slice(this.c.prefix.length).split(":"), sure = this.sure === id; this.sure = ""; this.why = "";
+    if (k === "drop") { if (!sure) this.sure = id; else if (!this.c.online()) this.why = "rw_why_offline"; else this.rows = this.rows.filter((r) => r.id !== id); } return true;
+  }
+  html(): string {
+    const { t } = this.c, d = this.c.today(), day = (x: string): string => rwDay(this.c.lang(), x), line = (r: RwPaper): string => (r.kind === "receipt" ? t("rw_kept_receipt", { day: day(r.day) }) : r.kind === "ticket" ? t("rw_kept_ticket", { day: day(r.day) }) : t(r.until! >= d ? "rw_kept_warranty" : "rw_kept_over", { day: day(r.until!) }));
+    const b = (act: string, word: string, r: RwPaper): string => `<button type="button" class="secondary" data-act="${rwEsc(`${this.c.prefix}${act}:${r.id}`)}" aria-label="${rwEsc(`${t(word)}: ${rwSay(t, r.what)}`)}"><span>${rwEsc(t(word))}</span></button>`;
+    return `${this.why ? noticeHtml(t, { level: "error", text: t(this.why), how: t("fd_go_online") }) : ""}${this.rows.length ? `<ul class="rw-list" role="list" data-order="fixed" data-why="time_size">${[...this.rows].sort((x, y) => (x.day < y.day ? 1 : -1)).map((r) => `<li><strong>${rwEsc(`${rwSay(t, r.what)} · ${rwSay(t, r.shop)}`)}</strong><span class="note">${rwEsc(line(r))}</span>${this.sure === r.id ? `<span class="rw-sure">${rwEsc(t("rw_kept_sure"))}</span>${b("drop", "rw_kept_drop", r)}${b("keep", "rw_kept_keep", r)}` : b("drop", "rw_kept_drop", r)}</li>`).join("")}</ul>` : `<p class="muted">${rwEsc(t("rw_kept_none"))}</p>`}<p class="note">${rwEsc(t("rw_kept_rule"))}</p>`;
+  }
+}
+export const rwPapers = (day: string): RwPaper[] => [{ id: "k1", kind: "receipt", shop: "rw_s_shop", what: "R-1103", day: rwAddDays(day, -3) }, { id: "k2", kind: "warranty", shop: "rw_s_homeshop", what: "rw_s_kettle", day: rwAddDays(day, -200), until: rwAddDays(day, 165) }, { id: "k3", kind: "ticket", shop: "rw_s_hall", what: "rw_s_concert", day: rwAddDays(day, 9) }];

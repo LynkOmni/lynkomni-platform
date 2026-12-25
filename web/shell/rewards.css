@@ -22,3 +22,4 @@
 .rw-more[open] > summary::before { content: "–"; }
 .rw-more > :not(summary) { margin-block-end: 10px; }
 .rw-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 10px; }
+.rw-sure { flex: 1 1 100%; }
