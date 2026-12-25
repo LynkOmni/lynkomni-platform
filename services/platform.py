@@ -217,6 +217,8 @@ class Platform(_Base):
         s.rewards = Rewards(s)                                # LynkRewards for its members (SERVICES UPDATE 67.4; section 7)
         from services.reward_offers import RewardOffers
         s.reward_offers = RewardOffers(s)                     # offers, challenges, referrals, care, liability and trials (section 14)
+        from services.rewards_automations import register as register_rewards_14
+        register_rewards_14(s.flow, s)
         from services.wallet import Wallet
         s.wallet = Wallet(s)                                  # gift cards, store credit, scan and pay yourself, orders waiting (SERVICES UPDATE 67.2; section 7)
         from services.card_side import CardSide

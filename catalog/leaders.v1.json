@@ -735,12 +735,173 @@
    "name": "LynkRewards",
    "kind": "product",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Capillary Loyalty+ (its maker reports the highest scores for product and strategy among the 11 companies in The Forrester Wave: Loyalty Platforms, Q4 2025), with Antavo compared for planning, challenges and wallet passes",
+   "sources": [
+    "https://www.capillarytech.com/forrester-wave-2025-loyalty-report/",
+    "https://www.forrester.com/blogs/key-takeaways-from-the-forrester-wave-loyalty-platforms-q4-2025",
+    "https://capillarytech.com/experience-plus",
+    "https://www.trustradius.com/products/antavo/details"
+   ],
+   "gaps": [
+    {
+     "id": "levels",
+     "leader": "Tiers that rise and fall by rules",
+     "lynkomni": "Up to five levels on the points of the last year; a level that was reached stays a year",
+     "built": true,
+     "where": "services/rewards.py _level"
+    },
+    {
+     "id": "bonus_rules",
+     "leader": "A rule engine for promotions, with filters by shop, channel and segment",
+     "lynkomni": "Offers by day, hour, item, place, level and first purchase, each with its own pot; a sale takes the one best offer, never several by accident",
+     "built": true,
+     "where": "services/reward_offers.py set_offer; core/reward_offers.py best_offer"
+    },
+    {
+     "id": "challenges",
+     "leader": "Milestones, multi-level streaks, games and badges",
+     "lynkomni": "Challenges and weekly streaks whose rules never change once a member joined, and never a prize by luck",
+     "built": true,
+     "where": "services/reward_offers.py set_challenge"
+    },
+    {
+     "id": "referrals",
+     "leader": "Referral programmes",
+     "lynkomni": "Both get their points only after the friend's purchase is past its days and was kept; many friends in a month are a please check",
+     "built": true,
+     "where": "services/reward_offers.py referrals_due"
+    },
+    {
+     "id": "other_actions",
+     "leader": "Rewards for check-ins, social shares, reviews and surveys",
+     "lynkomni": "Points only when the service that owns the action says it happened, and a review earns the same whatever its stars",
+     "built": true,
+     "where": "services/reward_offers.py happened"
+    },
+    {
+     "id": "receipts",
+     "leader": "Receipt scanning for purchases made without the card",
+     "lynkomni": "A forgotten purchase is claimed with the receipt's own code; the amount comes from the shop's record, so a changed picture earns nothing",
+     "built": true,
+     "where": "services/reward_offers.py claim"
+    },
+    {
+     "id": "catalogue",
+     "leader": "A rewards catalogue with limits and requirements",
+     "lynkomni": "Rewards with a stock, a level and a number for each member, refused before a point is taken",
+     "built": true,
+     "where": "services/reward_offers.py set_stock, redeem"
+    },
+    {
+     "id": "pooling",
+     "leader": "Clubs where members earn and spend together",
+     "lynkomni": "Families of up to six, each with their own yes, and points kept apart when somebody leaves",
+     "built": true,
+     "where": "services/rewards.py start_family"
+    },
+    {
+     "id": "coalition",
+     "leader": "Group, partner and coalition programmes",
+     "lynkomni": "Up to 50 shops share one programme when each of them says yes",
+     "built": true,
+     "where": "services/rewards.py share"
+    },
+    {
+     "id": "paid_club",
+     "leader": "Paid membership programmes",
+     "lynkomni": "A paid club that counts only from the provider's confirmation and is never cut short",
+     "built": true,
+     "where": "services/rewards.py provider_answer"
+    },
+    {
+     "id": "fraud",
+     "leader": "Fraud scores on behaviour",
+     "lynkomni": "Please check for own sales, many sales and many friends, never a score on a person and nothing taken away by itself",
+     "built": true,
+     "where": "services/rewards.py _check"
+    },
+    {
+     "id": "member_care",
+     "leader": "A screen where staff correct balances",
+     "lynkomni": "Corrections with a reason, a second person above the limit, never one's own membership",
+     "built": true,
+     "where": "services/reward_offers.py care"
+    },
+    {
+     "id": "liability",
+     "leader": "Reports of points outstanding and their cost",
+     "lynkomni": "The points outstanding at the shop's own value with the share history says is never used, and a draft for LynkAcc that a second person posts",
+     "built": true,
+     "where": "services/reward_offers.py liability, draft"
+    },
+    {
+     "id": "planner",
+     "leader": "A planner that helps design a programme before launch",
+     "lynkomni": "A changed programme is tried on the shop's own past sales, with its cost, and nothing is written",
+     "built": true,
+     "where": "services/reward_offers.py trial"
+    },
+    {
+     "id": "fair_test",
+     "leader": "Test and control groups",
+     "lynkomni": "A part chosen by chance goes without the offer and both groups are shown side by side as a view, never for fewer than five",
+     "built": true,
+     "where": "services/reward_offers.py proof"
+    },
+    {
+     "id": "nudges",
+     "leader": "Automated messages near a goal",
+     "lynkomni": "Only to a member who agreed, only when something is really close, once in thirty days",
+     "built": true,
+     "where": "services/reward_offers.py close_by"
+    },
+    {
+     "id": "causes",
+     "leader": "Points given to good causes",
+     "lynkomni": "Points for a cause the shop chose, with what they are worth said beforehand; LynkOmni holds nothing",
+     "built": true,
+     "where": "services/reward_offers.py give_to_cause"
+    },
+    {
+     "id": "wallet_pass",
+     "leader": "Membership passes in the phone's wallet",
+     "lynkomni": "Not yet: the wallet card for LynkRewards comes with the phone wallets' own programmes",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "connectors",
+     "leader": "Ready links to outside tills and online shops",
+     "lynkomni": "Not yet: LynkRewards' published API and its connectors",
+     "built": false,
+     "build_in": "11"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "RWD-01",
+    "RWD-02",
+    "RWD-03",
+    "RWD-04",
+    "RWD-05",
+    "RWD-06",
+    "RWD-07",
+    "RWD-08",
+    "RWD-09",
+    "RWD-10",
+    "RWD-11",
+    "RWD-12",
+    "RWD-13",
+    "RWD-14",
+    "RWD-15",
+    "RWD-16",
+    "RWD-17",
+    "RWD-18",
+    "RWD-19",
+    "RWD-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-25"
   },
   {
    "id": "lynkstat",

@@ -14766,6 +14766,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "RWD-01",
+   "title": "Double points and a bigger offer on one sale",
+   "does": "Double points and 50 extra run together. A 30.00 sale has 30 points: doubled gives 30 more, the other 50 more. She gets the better one, once: 80. At 80.00: 80 + 80 = 160.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-02",
+   "title": "Happy hour on tuesdays for tea in one branch",
+   "does": "Only Tuesday, 15 to 18, tea, at the harbour, from 5.00. Six sales miss by one thing each; the seventh fits: 5 + 10 = 15 points.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-03",
+   "title": "The pot runs dry at noon",
+   "does": "A pot of 100 points, 40 extra a sale: 40, 40, then the last 20, then nothing. A refund of the first sale puts 40 back for the next member.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-04",
+   "title": "Half a basket comes back",
+   "does": "60.00 with double points: 60 + 60. Two refunds of 15.00 each take a quarter: 15 + 15, twice. She had spent 100, so 20 left − 30 leaves 10 owed, never money; the next 30.00 (60 points) pays it.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-05",
+   "title": "A streak of four weeks",
+   "does": "Weeks 1, 2, then a missed week 3, then 4, 5, 6 and 7. The streak starts again after the miss and is won in week 7: 500 points once.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-06",
+   "title": "A challenge won with goods that came back",
+   "does": "Spend 100.00 for a voucher. 60 + 40 wins it; the 40.00 comes back and the unused voucher goes. She buys 40.00 again and wins it once more.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-07",
+   "title": "A friend is brought and waited for",
+   "does": "Both get 100 once ben's purchase is 14 days old and kept. A purchase given back does not count; his next one does.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-08",
+   "title": "Someone farms friends",
+   "does": "Ann cannot bring herself or a member, nor the same person twice. Twenty friends count in a month; the twenty-first is a please check, and nothing is taken away.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-09",
+   "title": "Points for a review never for its stars",
+   "does": "The marketplace says a review happened: 15 points, once for each. What a person claims, a twice sent review and the fourth thing in a day give nothing.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-10",
+   "title": "The receipt in the coat pocket",
+   "does": "A forgotten purchase of 42.00 is claimed on day 29 with the receipt's code: 42 points, dated the day it was made. Ben cannot use the code again; day 30 is too late; a member's own sale is never open.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-11",
+   "title": "A cashier who is generous",
+   "does": "Up to 500 points alone, with a reason. 501 waits for a second person who did not ask; nobody touches their own; taking off never goes below nothing.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-12",
+   "title": "Three hundred queue for twenty bags",
+   "does": "20 bags, one each, for Silver and up. 25 Silver members ask: 20 get one, 5 keep their points. A member without the level and a second bag are refused before a point is taken.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-13",
+   "title": "The auditor asks what the points are worth",
+   "does": "100 points are worth 1.00. 1,000 given: 200 used, 0 ran out, so 800 are left, worth 8.00; used share 200/200 = 100%. A year later the 800 ran out and 600 new ones came: the share is 200/1,000 = 20%, so 6.00 × 20% = 1.20.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-14",
+   "title": "The books get a draft for a second person",
+   "does": "8.00 owed in points goes from sales to what is owed, as a draft the preparer cannot post. Next time only the change goes: 90.00 more gives 90 points and the Silver 10%: 0.99.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-15",
+   "title": "Try the generous programme on last quarter",
+   "does": "Ten sales of 50.00: today 50 points each, 500 in all, worth 5.00, 1% of 500.00. With 3 points a dollar: Silver (500) is reached after four sales, so 4 × 150 + 6 × 165 = 1,590 points, 15.90, 3.18%. Nothing is written.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-16",
+   "title": "Does the offer work or would they have come anyway",
+   "does": "A fifth of 100 members never gets the offer, chosen by chance and always the same ones. Those with it spend 30.00, those without 20.00: 10.00 more, shown as a view. Four members are never shown.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-17",
+   "title": "Only when it is really close",
+   "does": "Silver is 500: at 400 (80%) she hears 100 to go, at 399 nothing. Told once in thirty days, whatever happens.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-18",
+   "title": "Points for the school roof",
+   "does": "The shop promised 0.50 for 100 points. Ann gives 300, ben 101: 401 points are worth 2.00 to the roof (200.5 rounded down once), owed by the shop. LynkOmni holds nothing.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-19",
+   "title": "A family across two countries shops",
+   "does": "Two shops share one programme. Offers of the home shop count in both, a challenge counts places, and the family spends together: 210 + 30 = 240, ben takes the mug with his own 30 and 170 of hers.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-20",
+   "title": "A member leaves and nothing of theirs stays",
+   "does": "Ann leaves on the day of a refund. Her points, vouchers and place in the challenge end; the pot gets its points back; no event ever carried her name, a code or a contact.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
   }
  ]
 }

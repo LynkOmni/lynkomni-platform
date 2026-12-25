@@ -164,6 +164,12 @@ class Rwd(unittest.TestCase):
         self.r.set_offer(self.m, "owner", offer("double")); self.r.set_referral(self.m, "owner", 5, 5); code = self.r.invite("ann", self.m, T0); self.buy(5000); given = dict(self.r.given); self.w.leave("ann", self.m); self.assertEqual(self.r.refund(self.m, "s1", 5000, T0), 0)
         self.assertEqual((sum(given.values()), sum(self.r.given.values())), (50, 0)); self.assertRaises(KeyError, self.r.standing, "ann", self.m, T0); log = json.dumps([e["payload"] for e in self.p.c.store.since(self.m)]); self.assertNotIn('"ann"', log); self.assertNotIn(code, log); self.assertNotIn(code, str(self.r.codes))
 
+    def test_the_automations_tell_only_who_agreed_and_take_nothing(self):
+        """LynkFlow runs them once a day: a friend's points are told to both, a please check reaches the owner once."""
+        self.r.set_referral(self.m, "owner", 10, 20); self.r.brought("ben", self.m, self.r.invite("ann", self.m, T0), True, T0); self.buy(1000, "ben", served_by="ben"); day = lambda n: self.p.flow.tick("daily", [self.m], now=T0 + n * DAY)
+        day(1); day(14); day(15); self.assertEqual((self.bal(t=T0 + 15 * DAY), self.bal("ben", T0 + 15 * DAY)), (10, 30)); self.assertEqual(sorted(x["kind"] for x in self.p.notifier.lines.values() if x["kind"] == "friend_points_given"), ["friend_points_given"] * 2)
+        self.assertEqual([c.get("said") for c in self.w.checks], [True])
+
 
 if __name__ == "__main__":
     unittest.main()

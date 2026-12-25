@@ -2359,6 +2359,44 @@
    "note": "LynkRewards: a birthday or surprise reward, only for members who chose it (67.4)"
   },
   {
+   "id": "friend_points_given",
+   "area": "selling",
+   "trigger": "FriendPointsGiven",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 14,
+   "note": "LynkRewards: both members' points for a friend who was brought and bought"
+  },
+  {
+   "id": "reward_nearly",
+   "area": "marketing",
+   "trigger": "RewardNearlyThere",
+   "audience": "customer",
+   "basis": "opt_in",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "updates@news.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 14,
+   "note": "LynkRewards: a level, a reward or a challenge is really close; only members who agreed, once in thirty days"
+  },
+  {
    "id": "win_back",
    "area": "marketing",
    "trigger": "WinBackDue",
