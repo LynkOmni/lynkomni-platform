@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-KTU0z2mI3lh339P5yHlgeRW0HwqhJEbPQpgA1hHiNG8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4dU84MQ2mMchPiQBepgVVzsWjriDK7DxI0C0RUUtZdE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Map on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkMotion map on a tablet: sign in with your own PIN and see where your vehicles and your workers on shift are, replay a trip, and see who came into or left a zone. Each person sees only what their role allows, and every look at a position is written down.">
@@ -9220,6 +9220,14 @@ async function askDevice(kind) {
 async function openCamera() {
     try {
         return await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    }
+    catch {
+        return null;
+    }
+}
+async function openMicrophone() {
+    try {
+        return await navigator.mediaDevices.getUserMedia({ audio: true });
     }
     catch {
         return null;

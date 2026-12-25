@@ -63,6 +63,9 @@
 .rn-write button { min-block-size: 48px; }
 .rn-write .rn-send { inline-size: 48px; padding: 0; }
 .rn-write .rn-send > .ic { transform: scaleX(-1); }
+.rn-write:not(:has(textarea:placeholder-shown)) .rn-mic:not([aria-pressed="true"]), .rn-write:has(.rn-mic):has(textarea:placeholder-shown) .rn-send { display: none; }   /* an empty box offers speaking, a filled one sending */
+.rn-mic { inline-size: 48px; }
+.rn button.rn-mic[aria-pressed="true"] { background: var(--brand-primary); color: var(--on-brand); border-radius: var(--radius-control); }
 /* Every arrow follows the reading direction: back points to where the line starts, send to where it ends. */
 [dir="rtl"] .rn-head .rn-icon[data-act="rn:go:chat"] > .ic, [dir="rtl"] .rn-acts .rn-icon[data-act^="rn:version"] > .ic { transform: scaleX(-1); }
 [dir="rtl"] .rn-write .rn-send > .ic { transform: none; }

@@ -56,6 +56,12 @@ class RianSpeech(unittest.TestCase):
             self.assertFalse(os.path.exists(f.read().strip()))
 
 
+class Cases(unittest.TestCase):
+    def test_cases_are_current(self):
+        import subprocess
+        self.assertEqual(0, subprocess.run([sys.executable, os.path.join(ROOT, "tools", "rian_speech_vectors.py"), "--check"], cwd=ROOT).returncode)
+
+
 class Recordings(unittest.TestCase):
     def test_the_trial_reads_whole_and_fractional_sound(self):
         import struct

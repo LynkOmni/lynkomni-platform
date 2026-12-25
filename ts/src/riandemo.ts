@@ -8,6 +8,7 @@ import type { RcPlan } from "./rianchoice.js";
 import { riDigits } from "./rian.js";
 import { RIAN_DIGEST } from "./riandigest.generated.js";
 import { rfRead } from "./riandocs.js";
+import { rjListen } from "./rianspeech.js";
 import type { RfResult } from "./riandocs.js";
 import type { RkRecords } from "./riantaskview.js";
 import { esc } from "./shell.js";
@@ -20,6 +21,8 @@ export interface RoCtx {
   ready: () => readonly { id: string; q: string; also?: string[]; a: string; source: string }[];
   /** The business's own currency and, where the page has them, its real records; the rest of the one-tap tasks then show sample records. */
   currency?: () => string; locale?: () => string; records?: () => RkRecords;
+  /** Asks for the microphone on the page's own shared card (ts/src/permissions.ts AccessGate). */
+  mic?: () => Promise<boolean>;
   me?: string; role?: string; plan?: RcPlan; trade?: () => string; canRead?: readonly string[];
 }
 const RO_WAIT = 350, RO_LINES: readonly [string, number, number][] = [["A-1", 6500, 120], ["B-2", 4200, 40]];
@@ -55,6 +58,7 @@ export class RianDemo {
       models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
       records: () => [], offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
       person: () => c.run("support:chat"), help: () => c.run("support:chat"), cruxPlace: () => "lynkomni_server",
+      ...(c.mic ? { ear: { listen: async () => ((await c.mic!()) ? rjListen() : null), hear: async () => { await roWait(RO_WAIT); return { ok: true, text: c.t("rn_crux_hint") }; } } } : {}),   // the sandbox hears a sample question
       ...(c.currency ? { tasks: { records: () => this.records(), money: (n: number, cur: string) => roMoney(n, cur, c.locale?.() ?? lang), minor: roMinor } } : {}),
     };
     const view = new RianView(host); view.crux.q = c.t("rn_crux_hint"); view.crux.docs = this.papers(); this.made = { lang, view }; return view;
@@ -101,6 +105,8 @@ function roNear(): boolean { const foot = document.querySelector(".rn-room .rn-f
 /** A reply longer than what is on screen shows from its first line; what a button opened under it (foot) shows at its end. */
 function roToNewest(foot = false): void { const last = roLast(), log = document.querySelector<HTMLElement>(".rn-body .rn-log"); last?.scrollIntoView({ block: !foot && log && last.offsetHeight > log.clientHeight - 24 ? "start" : "end" }); }
 /** On a computer Enter sends, and Shift with Enter starts a new line; on a phone or tablet Enter starts a new line and the button sends. */
+/* A tap on a button beside the box leaves the cursor in the box: the keyboard stays, and the button does not move away under the finger. */
+if (typeof document !== "undefined") document.addEventListener("mousedown", (e) => { if ((e.target as Element | null)?.closest?.(".rn-foot button")) e.preventDefault(); });
 if (typeof document !== "undefined") document.addEventListener("keydown", (e) => {
   const box = e.target as HTMLElement | null; if (e.key !== "Enter" || e.shiftKey || e.isComposing || box?.id !== "rn-text" || !matchMedia("(pointer: fine)").matches) return;
   const go = box.closest(".rn-foot")?.querySelector<HTMLButtonElement>('[data-act="rn:send"]'); if (go) { e.preventDefault(); if (!go.disabled) go.click(); }

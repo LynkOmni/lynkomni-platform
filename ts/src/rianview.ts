@@ -18,6 +18,8 @@ import { RIAN_PHOTO } from "./rianphoto.generated.js";
 import type { RzAnswer, RzFormKind, RzOwn, RzTask } from "./rianzap.js";
 import { ReadAloud, easyAct, easyHtml, easyReading, readAloudNote } from "./readaloud.js";
 import type { RaVoice } from "./readaloud.js";
+import { RJ_SECONDS, rjLookAt, rjMayHear } from "./rianspeech.js";
+import type { RjListening } from "./rianspeech.js";
 import { RgView } from "./riandigestview.js";
 import { RvCompare } from "./riancompareview.js";
 import { RkTask, rkCan } from "./riantaskview.js";
@@ -43,6 +45,9 @@ export interface RnHost {
   tasks?: RkHost["tasks"];
   /** The voice that reads aloud; the device's own when not given. */
   voice?: RaVoice;
+  /** Speaking instead of typing: listen asks the person first (the shared card) and gives null when there is no microphone; hear turns the sound into words
+   *  on this shop's own computer or on LynkOmni's server. Without it, or in a language that has not passed its trial, no microphone is shown. */
+  ear?: { listen: () => Promise<RjListening | null>; hear: (sound: Int16Array, lang: string) => Promise<{ ok: boolean; text?: string }> };
   /** Whether this country's tax rules are confirmed by its lawyer and accountant; until then an answer about tax says so. */
   ruleKnown?: () => boolean;
   /** The quick starts people saved here, their own and those shared with the team. */
@@ -62,6 +67,7 @@ export class RianView {
   screen: RnScreen = "chat"; chat: RhChat; text = ""; search = ""; onlyHere = false; note = ""; ask: "" | "delete" | "title" | "wrong" | "into" | "read" | "save" = ""; typed = ""; keeping = -1; share = false; changing: number | null = null; showing: Record<number, number> = {};
   draft: { kind: RzFormKind; fields: Record<string, string>; saved: boolean } | null = null; later: string[] = []; task: RkTask | null = null; readonly pair: RvCompare; readonly digest: RgView; readonly aloud: ReadAloud;
   crux: { q: string; docs: string; job: RiJob | null; step: "ask" | "see" | "work" | "done"; why: string | null } = { q: "", docs: "", job: null, step: "ask", why: null };
+  mic: "" | "ask" | "on" | "work" = ""; heard: string[] = []; private sound: RjListening | null = null; private micEnd: ReturnType<typeof setTimeout> | null = null;
   private beside = new Map<string, RnBeside>(); private pack: RzIndex; private n = 0; private halt = false; private cruxPack: RiPack = riNewPack("crux_30");
   constructor(readonly h: RnHost) { this.pack = rzIndex(h.pack); this.pair = new RvCompare({ ...h, pickFile: (got) => this.pick(got) }); this.digest = new RgView({ ...h, pickFile: (got) => this.pick(got), pick: (pages) => this.reader(pages) }); this.aloud = new ReadAloud(() => h.change(), h.voice); this.chat = this.fresh(true); }
 
@@ -74,7 +80,7 @@ export class RianView {
   private question(): string { for (let i = this.chat.turns.length - 1; i >= 0; i--) { const t = this.chat.turns[i]!; if (t.who === "person") return t.text; } return ""; }
   async send(text: string): Promise<void> {
     const said = this.changing === null ? rhSay(this.chat, text, this.h.day(), this.h.me.adult, this.h.flags(text)) : rhChange(this.chat, this.changing, text, this.h.day(), this.h.me.adult, this.h.flags(text));
-    this.note = said.ok ? "" : this.h.t(`rn_why_${said.why}`); if (!said.ok) { this.h.change(); return; }
+    this.heard = []; this.note = said.ok ? "" : this.h.t(`rn_why_${said.why}`); if (!said.ok) { this.h.change(); return; }
     this.text = ""; this.ask = ""; this.draft = null; this.task = null; this.changing = null; this.showing = {}; if (this.chat.kept) this.h.stores.chats[this.chat.id] = this.chat; this.h.me.today++;
     if (said.help) { this.h.change(); return; }
     await this.reply([], false, false);
@@ -101,7 +107,7 @@ export class RianView {
     this.ask = ""; this.draft = null; this.aloud.stop(); this.h.me.today++; await this.reply([], true, true);
   }
   open(id: string): void { const c = this.h.stores.chats[id]; if (c && c.by === this.h.me.id) { this.leave(); this.chat = c; this.screen = "chat"; } }
-  private leave(): void { this.halt = true; this.digest.leave(); this.aloud.stop(); if (rhWriting(this.chat)) rhStop(this.chat); this.note = ""; this.ask = ""; this.draft = null; this.task = null; this.changing = null; this.showing = {}; }
+  private leave(): void { this.halt = true; this.micDrop(); this.heard = []; this.digest.leave(); this.aloud.stop(); if (rhWriting(this.chat)) rhStop(this.chat); this.note = ""; this.ask = ""; this.draft = null; this.task = null; this.changing = null; this.showing = {}; }
 
   // ---- hard questions ----
   private docs(): { name: string; text: string }[] { return this.crux.docs.trim() ? [{ name: this.h.t("rn_crux_docs"), text: this.crux.docs }] : []; }
@@ -157,6 +163,8 @@ export class RianView {
     else if (k === "dg") this.digest.act(x);
     else if (k === "photouse") { const p = this.photo; this.photo = null; if (p) p.got(p.name, { ...p.file, text: rpText(p.rows, p.answers) }); }
     else if (k === "photono") this.photo = null;
+    else if (k === "mic") { if (this.mic === "on") void this.micStop(); else if (!this.mic) void this.micStart(); }
+    else if (k === "micdrop") this.micDrop();
     else if (k === "file") this.pick((name, f) => { if (!f.ok) { this.note = t(`rn_doc_${f.why}`); h.change(); return; } const r = rhFile(this.chat, name, f.text); this.note = r.ok ? t(r.left_out ? "rn_file_part" : "rn_file_added", { name }) : t(r.why === "orders" ? "rn_file_bad" : r.why === "too_many" ? "rn_file_many" : "rn_file_empty", { n: RIAN_CHAT.files.max }) ; if (r.ok && f.left_out) this.note += ` ${t("rn_doc_part", { n: f.pages })}`; h.change(); });
     else if (k === "cruxfile") this.pick((name, f) => { if (f.ok) { const own = this.crux.docs.trim(); this.crux.docs = `${own ? `${own}\n\n` : ""}${name}\n${f.text}`; this.crux.why = null; this.note = f.left_out ? t("rn_doc_part", { n: f.pages }) : ""; } else this.note = t(`rn_doc_${f.why}`); h.change(); });
     else if (k === "into") { const kind = x as RzFormKind, said = this.chat.turns.filter((l) => l.who === "person").map((l) => l.text).join("\n"), d = rhTurnInto(this.chat, kind, h.offer(kind, said), {}); this.draft = { kind, saved: false, fields: Object.fromEntries(Object.keys(RIAN_ZAP.forms.kinds[kind]).map((f) => [f, d.fields[f]?.value ?? ""])) }; this.ask = ""; }
@@ -223,13 +231,30 @@ export class RianView {
     return `<div class="rn-row">${this.b("new", "rn_new", { icon: "ui-plus", cls: "rn-go" })}${this.b("private", "rn_private", { cls: "rn-plain" })}</div>${all.length ? this.field("search", t("rn_search"), t("rn_search_hint"), this.search, { id }) : ""}
       ${found.length ? `<ul class="rn-list" data-order="fixed" data-why="time_size">${found.map((c) => `<li><button type="button" data-act="rn:open:${esc(c.id)}"${c.id === this.chat.id ? ' aria-current="true"' : ""}><span>${esc(c.title)}</span><time datetime="${c.day}">${esc(this.h.dayText(c.day))}</time></button></li>`).join("")}</ul>` : `<p class="rn-dim">${esc(t(all.length ? "rn_none_found" : "rn_no_chats"))}</p>`}`;
   }
+  // ---- speaking instead of typing ----
+  private get micShown(): boolean { return !!this.h.ear && rjMayHear(this.h.lang); }
+  private async micStart(): Promise<void> {
+    this.mic = "ask"; const s = await this.h.ear!.listen(); if (!s) { this.mic = ""; this.note = this.h.t("rn_mic_none"); this.h.change(); return; }
+    this.sound = s; this.mic = "on"; this.note = ""; this.heard = []; this.micEnd = setTimeout(() => void this.micStop(), RJ_SECONDS * 1000); this.h.change();
+  }
+  private micDrop(): void { if (this.micEnd) clearTimeout(this.micEnd); this.sound?.drop(); this.sound = null; this.mic = ""; }
+  /** What was heard goes into the box for the person to read; it is never sent by itself. */
+  private async micStop(): Promise<void> {
+    const s = this.sound; if (!s || this.mic !== "on") return; if (this.micEnd) clearTimeout(this.micEnd); this.sound = null; this.mic = "work"; this.h.change();
+    const r = await this.h.ear!.hear(await s.stop(), this.h.lang).catch(() => ({ ok: false, text: "" })), said = r.ok ? (r.text ?? "").trim() : ""; this.mic = "";
+    if (said) { this.text = this.text.trim() ? `${this.text.trim()} ${said}` : said; this.heard = rjLookAt(said).map(([a, b]) => said.slice(a, b)); } else this.note = this.h.t("rn_mic_no"); this.h.change();
+  }
+  private micHtml(): string {
+    const t = this.h.t; if (this.mic === "on") return `<div class="rn-row">${this.say(t("rn_mic_on"), "", "ui-mic")}${this.b("micdrop", "rn_back", { cls: "rn-plain" })}</div>`; if (this.mic === "work") return this.say(t("rn_mic_work"), "", "ui-mic");
+    return this.heard.length && this.text ? this.say(t("rn_mic_check", { list: this.heard.join(" · ") })) : "";
+  }
   private talkHtml(): string {
     const t = this.h.t, c = this.chat, empty = !c.turns.length, busy = rhWriting(c), tasks = rzTasksFor(this.h.trade, this.h.me.role, this.h.canRead).slice(0, 6);
     const hello = `<div class="rn-hello"><h2>${esc(t("rn_welcome"))}</h2><p class="rn-dim">${esc(t("rn_welcome_note"))}</p></div>${this.alone ? "" : `<div class="rn-field"><span class="rn-lab">${esc(t("rn_tasks"))}</span><div class="rn-chips" data-order="fixed" data-why="most_used">${tasks.map((k) => `<button type="button" class="rn-chip" data-act="rn:task:${k}">${esc(t(`rn_task_${k}`))}</button>`).join("")}${this.b("go:crux", "rn_crux", { cls: "rn-chip", icon: "ui-doc" })}</div></div>`}${this.savedHtml()}<div class="rn-chips">${this.b("go:digest", "rn_dg", { cls: "rn-chip", icon: "ui-doc" })}${this.b("go:compare", "rn_cmp", { cls: "rn-chip", icon: "ui-doc" })}</div>`;
     const top = `${c.kept ? "" : this.say(t("rn_not_kept"), "", "ui-lock")}${this.onlyHere ? this.say(t("rn_only_here_note"), "", "ui-lock") : ""}`;
     return `<section class="rn-talk"><div class="rn-log" id="rn-log" role="log" aria-live="polite"><div class="rn-in">${top}${empty ? (this.task ? "" : hello) : `${this.titleHtml()}${c.turns.map((x, i) => (x.who === "person" ? this.meHtml(x.text, i, busy) : this.itHtml(x, i))).join("")}`}${this.task ? this.task.html() : ""}${this.draft ? this.draftHtml() : ""}</div></div>
-      ${this.task?.kind === "price_change" ? "" : `<div class="rn-foot">${this.note ? this.say(this.note) : ""}${this.changing !== null ? `<div class="rn-row"><span class="rn-dim">${esc(t("rn_change_note"))}</span>${this.b("nochange", "rn_back", { cls: "rn-plain" })}</div>` : ""}${c.files.length ? `<div class="rn-files">${c.files.map((f) => `<span>${this.ic("ui-doc")}${esc(f.name)}</span>`).join("")}</div>` : ""}
-      <div class="rn-write">${this.iconB("file", "ui-plus", "rn_add_file")}<textarea id="rn-text" data-in="rn:text" rows="1" aria-label="${esc(t("rn_text_hint"))}" placeholder="${esc(t(this.alone ? "rn_text_hint" : "rn_hint"))}" data-draft="rn-text">${esc(this.text)}</textarea>${busy ? this.b("stop", "rn_stop") : `<button type="button" class="rn-go rn-send" data-act="rn:send" aria-label="${esc(t("rn_send"))}">${this.ic("ui-arrow-left")}</button>`}</div><p class="rn-tiny">${esc(t("rn_can_be_wrong"))}</p></div>`}</section>`;
+      ${this.task?.kind === "price_change" ? "" : `<div class="rn-foot">${this.note ? this.say(this.note) : ""}${this.micShown ? this.micHtml() : ""}${this.changing !== null ? `<div class="rn-row"><span class="rn-dim">${esc(t("rn_change_note"))}</span>${this.b("nochange", "rn_back", { cls: "rn-plain" })}</div>` : ""}${c.files.length ? `<div class="rn-files">${c.files.map((f) => `<span>${this.ic("ui-doc")}${esc(f.name)}</span>`).join("")}</div>` : ""}
+      <div class="rn-write">${this.iconB("file", "ui-plus", "rn_add_file")}<textarea id="rn-text" data-in="rn:text" rows="1" aria-label="${esc(t("rn_text_hint"))}" placeholder="${esc(t(this.alone ? "rn_text_hint" : "rn_hint"))}" data-draft="rn-text">${esc(this.text)}</textarea>${this.micShown && !busy ? `<button type="button" class="rn-icon rn-mic" data-act="rn:mic" aria-pressed="${this.mic === "on"}" aria-label="${esc(t("rn_mic"))}" title="${esc(t("rn_mic"))}"${this.mic === "work" || this.mic === "ask" ? " disabled" : ""}>${this.ic("ui-mic")}</button>` : ""}${busy ? this.b("stop", "rn_stop") : `<button type="button" class="rn-go rn-send" data-act="rn:send" aria-label="${esc(t("rn_send"))}">${this.ic("ui-arrow-left")}</button>`}</div><p class="rn-tiny">${esc(t("rn_can_be_wrong"))}</p></div>`}</section>`;
   }
   private titleHtml(): string {
     const t = this.h.t; if (!this.chat.kept) return "";

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ERz1eBI5ZOq2hLGSe/tpEUwJ2xWo9fZd0GwUc54mPeA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4qSLJ5BhEilaMwawgajQM0DksIVe22i/HJNAl29LITg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Sea Bridge on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet in the wheelhouse with LynkMotion Sea: sign in with your own PIN, check what stands against leaving, follow the voyage and the arrival time, keep the anchor watch and the logbook, and confirm the daily report. The red Man overboard button works at once, even on the lock screen. It is advisory: it does not replace the radio, charts or an emergency beacon.">
@@ -9207,6 +9207,14 @@ async function askDevice(kind) {
 async function openCamera() {
     try {
         return await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    }
+    catch {
+        return null;
+    }
+}
+async function openMicrophone() {
+    try {
+        return await navigator.mediaDevices.getUserMedia({ audio: true });
     }
     catch {
         return null;
