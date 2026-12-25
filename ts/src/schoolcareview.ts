@@ -8,6 +8,7 @@ import type { SkHealth, SkIncident } from "./schoolcare.js";
 import { LiveSchoolYears } from "./schoolyears.js";
 import type { SyFlag, SyOutcome, SyPack, SyReturn } from "./schoolyears.js";
 import { randomBelow } from "./emulator.js";
+import { alertNoteHtml } from "./alertcard.js";
 import { noticeHtml } from "./errorbox.js";
 import { shAdd, shEsc } from "./schoolview.js";
 import type { SchoolView } from "./schoolview.js";
@@ -66,12 +67,12 @@ export class SchoolCareView {
   private who(id: string, kind: string): string { return kind === "visitor" ? this.C.visits.find((x) => x.id === id)?.name ?? id : this.v.name(id); }
   private gatePage(): string {
     const v = this.v, E = v.E, C = this.C, live = C.rolls.find((r) => !r.ended), last = C.rolls.at(-1), miss = live ? live.list.filter((x) => !x.found) : [];
-    const roll = live ? `${miss.length ? noticeHtml(this.t, { level: "warning", text: this.t("sch_roll_left", { n: miss.length, all: live.list.length }), how: this.t("sch_roll_how") }) : noticeHtml(this.t, { level: "success", text: this.t("sch_roll_all", { n: live.list.length }) })}
+    const roll = live ? `${miss.length ? alertNoteHtml(this.t, { word: "urgent", text: this.t("sch_roll_left", { n: miss.length, all: live.list.length }), how: this.t("sch_roll_how") }) : noticeHtml(this.t, { level: "success", text: this.t("sch_roll_all", { n: live.list.length }) })}
         ${miss.length ? v.table(["crl_f_name", "acl_col_journal_kind", "of_col_action"], miss.map((x) => [this.bold(this.who(x.id, x.kind)), shEsc(this.t(x.kind === "learner" ? "sch_learner" : x.kind === "staff" ? "fw_role_staff" : "sch_visitor")), v.btn(`gate:found:${x.id}`, "sch_seen")])) : ""}${miss.length ? this.area("sqRT", "rtext", "sch_roll_words", this.t("sch_roll_eg")) : ""}<div class="acl-acts">${v.btn("gate:end", "sch_roll_end", miss.length ? "secondary" : "primary")}</div>`
       : `${last ? this.note(this.t("sch_roll_last", { time: this.clock(last.t), n: last.list.filter((x) => x.found).length, all: last.list.length })) : ""}<div class="acl-acts">${v.btn("gate:roll", "sch_roll_start", "primary")}</div>`;
     const inside = C.visits.filter((x) => x.out === null), pairs = E.guardians.filter((g) => g.limit === "none").map((g) => [`${g.learner}|${g.person}`, `${v.name(g.learner)} · ${g.person}`] as [string, string]);
     return `${v.top("sch_gate")}${v.section(this.t("sch_roll"), roll)}
-      ${v.section(this.t("sch_early"), `${this.gate ? noticeHtml(this.t, this.gate.ok ? { level: "success", text: this.gate.text } : { level: "warning", text: this.gate.text, how: this.t("sch_gate_no_how") }) : ""}<div class="acl-form">${this.learner("sqGL", "glearner")}${v.field("sqGP", "gperson", "sch_with_whom", "Nadia")}</div><div class="acl-acts">${v.btn("gate:home", "sch_gate_go", "primary")}</div>
+      ${v.section(this.t("sch_early"), `${this.gate ? (this.gate.ok ? noticeHtml(this.t, { level: "success", text: this.gate.text }) : alertNoteHtml(this.t, { word: "please_check", text: this.gate.text, how: this.t("sch_gate_no_how") })) : ""}<div class="acl-form">${this.learner("sqGL", "glearner")}${v.field("sqGP", "gperson", "sch_with_whom", "Nadia")}</div><div class="acl-acts">${v.btn("gate:home", "sch_gate_go", "primary")}</div>
         ${C.gone.length ? `<ul class="rows">${C.gone.map((g) => `<li><span dir="auto">${shEsc(`${v.name(g.learner)} · ${g.to}`)}</span><span>${shEsc(this.clock(g.t))}</span></li>`).join("")}</ul>` : ""}
         <h3>${shEsc(this.t("sch_may_fetch"))}</h3><div class="acl-form">${v.select("sqGN", "npair", "sch_named_by", pairs)}${v.field("sqGW", "nperson", "crl_f_name", "Marta")}</div><div class="acl-acts">${v.btn("gate:name", "acl_save")}</div>`)}
       ${v.section(this.t("sch_visitors"), `${inside.length ? v.table(["crl_f_name", "sch_comes_to", "sc_col_in", "of_col_action"], inside.map((x) => [this.bold(x.name), shEsc(v.name(x.host)), shEsc(this.clock(x.in)), this.link(`gate:out:${x.id}`, "sch_gone_out")])) : this.none()}<div class="acl-form">${v.field("sqVN", "vname", "crl_f_name", "Lin")}${v.select("sqVH", "vhost", "sch_comes_to", E.staff.map((s) => [s.id, s.name]))}</div><div class="acl-acts">${v.btn("gate:in", "sch_let_in")}${v.btn("gate:me:in", "sch_i_am_in")}${v.btn("gate:me:out", "sch_i_go")}</div>`)}`;

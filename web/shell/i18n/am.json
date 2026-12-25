@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "fe8418249110882b0a5800bcb6582e3dd1a77e2278fc7e71c257026ab9b81d5e",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -233,6 +233,7 @@
   "emk_em_queue_kiosk": "የትኬት ኪዮስክ",
   "emk_em_queue_reception": "የወረፋ መቀበያ",
   "emk_em_rewards_till": "በክፍያ ቦታ ታማኝነት",
+  "emk_em_school_staff_phone": "የትምህርት ቤት ሠራተኞች መተግበሪያ",
   "emk_em_sentry_control_room": "መቆጣጠሪያ ክፍል",
   "emk_em_stock_scanner": "የክምችት ስካነር",
   "emk_em_survey_interviewer": "የቃለ መጠይቅ አድራጊ መተግበሪያ",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "fe8418249110882b0a5800bcb6582e3dd1a77e2278fc7e71c257026ab9b81d5e",
  "texts": {
   "account_menu": "الحساب",
   "action_add": "أضف الأول",
@@ -233,6 +233,7 @@
   "emk_em_queue_kiosk": "كشك التذاكر",
   "emk_em_queue_reception": "استقبال الطابور",
   "emk_em_rewards_till": "الولاء عند الدفع",
+  "emk_em_school_staff_phone": "تطبيق طاقم المدرسة",
   "emk_em_sentry_control_room": "غرفة التحكم",
   "emk_em_stock_scanner": "ماسح المخزون",
   "emk_em_survey_interviewer": "تطبيق المحاوِر",

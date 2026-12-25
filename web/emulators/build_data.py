@@ -278,6 +278,9 @@ def language_packs(emulator):
         keys = tuple(("of_grid_", "of_col_action") if m == "datagrid.ts" else ("of_out_",) for m in typed); keys = tuple(k for x in keys for k in x)
         office = _packs(os.path.join(ROOT, "web", "office"))
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in office.get(lang, {}).get("texts", {}).items() if k.startswith(keys)}, **own[lang]["texts"]}} for lang in own}
+    if imports_part(emulator, "schoolcare.ts") and os.path.join("web", "office") not in shared_folders(emulator):   # LynkSchool's own devices: exactly the school words they name (section 9B)
+        named, office = imported_literals(emulator), _packs(os.path.join(ROOT, "web", "office"))
+        own = {lang: {**own[lang], "texts": {**{k: x for k, x in office.get(lang, {}).get("texts", {}).items() if k in named}, **own[lang]["texts"]}} for lang in own}
     if imports_part(emulator, "hardwarehelp.ts"):                     # the hardware pages' own shared words, exactly those they name (DRIVER UPDATE D77)
         import re
         with open(os.path.join(ROOT, "ts", "src", "hardwarehelp.ts"), encoding="utf-8") as f:

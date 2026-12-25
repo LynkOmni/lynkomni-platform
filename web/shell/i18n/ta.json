@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "fe8418249110882b0a5800bcb6582e3dd1a77e2278fc7e71c257026ab9b81d5e",
  "texts": {
   "account_menu": "கணக்கு",
   "action_add": "முதலாவதைச் சேர்க்கவும்",
@@ -233,6 +233,7 @@
   "emk_em_queue_kiosk": "டிக்கெட் கியோஸ்க்",
   "emk_em_queue_reception": "வரிசை வரவேற்பு",
   "emk_em_rewards_till": "கவுண்டரில் விசுவாசப் புள்ளிகள்",
+  "emk_em_school_staff_phone": "பள்ளிப் பணியாளர் செயலி",
   "emk_em_sentry_control_room": "கட்டுப்பாட்டு அறை",
   "emk_em_stock_scanner": "இருப்பு ஸ்கேனர்",
   "emk_em_survey_interviewer": "நேர்காணல் செய்பவர் செயலி",

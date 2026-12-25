@@ -46,7 +46,7 @@ import { keepValue } from "../src/storage.js";
 import { ACC_KEEP } from "../src/accview.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
-const EN: Record<string, string> = { ...JSON.parse(readFileSync(`${root}/web/devdocs/strings.en.json`, "utf8")), ...JSON.parse(readFileSync(`${root}/web/office/strings.en.json`, "utf8")) };
+const EN: Record<string, string> = { ...JSON.parse(readFileSync(`${root}/web/alerts/strings.en.json`, "utf8")), ...JSON.parse(readFileSync(`${root}/web/devdocs/strings.en.json`, "utf8")), ...JSON.parse(readFileSync(`${root}/web/office/strings.en.json`, "utf8")) };
 const NV: Record<string, string> = JSON.parse(readFileSync(`${root}/web/navigation/strings.en.json`, "utf8"));
 const FD: Record<string, string> = JSON.parse(readFileSync(`${root}/web/fields/strings.en.json`, "utf8"));   // the notice part's level words
 const WK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/work/strings.en.json`, "utf8"));     // the expenses pages share LynkHR's people and sample words

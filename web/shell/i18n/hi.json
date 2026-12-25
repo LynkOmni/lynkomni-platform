@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "fe8418249110882b0a5800bcb6582e3dd1a77e2278fc7e71c257026ab9b81d5e",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -233,6 +233,7 @@
   "emk_em_queue_kiosk": "टिकट कियोस्क",
   "emk_em_queue_reception": "कतार स्वागत",
   "emk_em_rewards_till": "काउंटर पर लॉयल्टी",
+  "emk_em_school_staff_phone": "स्कूल कर्मचारियों का ऐप",
   "emk_em_sentry_control_room": "नियंत्रण कक्ष",
   "emk_em_stock_scanner": "स्टॉक स्कैनर",
   "emk_em_survey_interviewer": "साक्षात्कारकर्ता ऐप",

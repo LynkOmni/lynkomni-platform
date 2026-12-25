@@ -1243,6 +1243,10 @@
    "side": "internal"
   },
   {
+   "address": "/school/staff",
+   "side": "internal"
+  },
+  {
    "address": "/motion/sea/shore",
    "side": "internal"
   },
@@ -2670,6 +2674,10 @@
   },
   {
    "path": "/motion/sea/crew",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/school/staff",
    "kind": "workspace_only"
   },
   {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "fe8418249110882b0a5800bcb6582e3dd1a77e2278fc7e71c257026ab9b81d5e",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Añadir el primero",
@@ -233,6 +233,7 @@
   "emk_em_queue_kiosk": "Quiosco de turnos",
   "emk_em_queue_reception": "Recepción de la fila",
   "emk_em_rewards_till": "Fidelidad en la caja",
+  "emk_em_school_staff_phone": "App del personal del colegio",
   "emk_em_sentry_control_room": "Sala de control",
   "emk_em_stock_scanner": "Escáner de inventario",
   "emk_em_survey_interviewer": "App del encuestador",

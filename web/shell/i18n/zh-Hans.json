@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "fe8418249110882b0a5800bcb6582e3dd1a77e2278fc7e71c257026ab9b81d5e",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -233,6 +233,7 @@
   "emk_em_queue_kiosk": "取号机",
   "emk_em_queue_reception": "排队接待",
   "emk_em_rewards_till": "收银台积分",
+  "emk_em_school_staff_phone": "学校教职工应用",
   "emk_em_sentry_control_room": "控制室",
   "emk_em_stock_scanner": "库存扫描器",
   "emk_em_survey_interviewer": "访问员应用",

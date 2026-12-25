@@ -1551,13 +1551,40 @@
     "outputs": []
    },
    "contract_since": 25
+  },
+  {
+   "id": "school.staff_phone",
+   "service": "lynkschool",
+   "devices": [
+    "LynkMobile"
+   ],
+   "built_in": "school-staff-phone",
+   "build_section": "9B",
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 26
   }
  ],
  "later_services": {
   "note": "These services gain their billing family in build section 4 and register their emulators in the section that builds them (blueprint 70.13 and 70.16).",
   "lynkvote": "13",
   "lynkexchange": "10",
-  "lynkschool": "9B",
   "lynkproperty": "9B",
   "lynkjobs": "8B",
   "lynkcheck": "7"
