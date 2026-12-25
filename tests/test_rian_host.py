@@ -110,6 +110,18 @@ class Own(unittest.TestCase):
         self.assertEqual((0, False, []), (pc.work(self.crux()), pc.ready(), self.h.computers()))
         self.assertEqual(1, self.helper().work(self.crux()))
 
+    def test_a_scanned_code_is_enough_to_join_and_fits_one_qr_code(self):
+        s = H.serve(self.h, "127.0.0.1")
+        try:
+            text = H.ticket(self.h.invite("owner", "Till 1", ["ama"]), "127.0.0.1", s.server_port)
+            self.assertLessEqual(len(text.encode()), 213)                                              # ts/src/qr.ts QR_MAX_BYTES
+            inv, address, port = H.read_ticket(text)
+            self.assertTrue(H.Device(inv, H.over_wifi(address, port)).join(inv["code"])["ok"])
+        finally:
+            s.shutdown(); s.server_close()
+        for bad in ("", "hello", text.replace("LR1", "LR2"), text.replace("127.0.0.1", "8.8.8.8"), text[:60]):
+            self.assertIsNone(H.read_ticket(bad), bad)
+
     def test_the_plan_with_one_computer_has_no_second_one(self):
         self.assertEqual("plan", self.h.invite_computer("owner", "Office PC")["why"])
 
@@ -155,7 +167,7 @@ class Own(unittest.TestCase):
             d = self.device("ama", send=H.over_wifi("127.0.0.1", s.server_port))
             self.assertEqual("no_reader", d.voice("ama", [1, 2], "en")["why"])
             self.h.speech = {"whisper-large-v3-turbo": "/models/speech.bin"}
-            self.assertEqual("language", d.voice("ama", [900, -900], "en")["why"])       # no language is open yet
+            self.assertEqual("language", d.voice("ama", [900, -900], "en")["why"])       # English has not passed its trial
             with mock.patch.object(rian_speech, "hear", hear):
                 self.assertEqual("Two bags", d.voice("ama", noise, "en")["text"])
                 self.assertEqual([(640_000, noise[0], noise[-1], "en", {"whisper-large-v3-turbo": "/models/speech.bin"})], got)

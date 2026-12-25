@@ -35,7 +35,10 @@ class RianSpeech(unittest.TestCase):
         self.assertTrue(S.score(good)["opens"])
         self.assertFalse(S.score(good[:99])["opens"])
         self.assertFalse(S.score([("a b c d e", "a b c d x")] * 100)["opens"])                       # 20 percent
-        self.assertEqual([], S.SPEECH["open"])                                                      # nothing is open before it is measured
+        rule = S.SPEECH["opens"]
+        self.assertEqual(sorted(S.SPEECH["open"]), sorted(S.SPEECH["measured"]))                      # nothing is open before it is measured
+        for lang, m in S.SPEECH["measured"].items():
+            self.assertTrue(m["clips"] >= rule["clips_least"] and m["errors_bp"] <= rule["errors_most_bp"] and m["model"] in [S.SPEECH["model"]["id"]] + [o["id"] for o in S.SPEECH["others"]], lang)
 
     def test_what_is_heard_comes_with_its_figures_marked(self):
         p, m = self.program('echo " Pay 12,500 francs"; echo "by 3 May."\n')

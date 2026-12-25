@@ -11,6 +11,8 @@ import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, panelChang
 import { hardwareNoneHtml, turnFixedHtml } from "../../../ts/src/devicenote.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
+import { RnOwnSample, RnOwnView } from "../../../ts/src/rianownview.js";
+import type { RnHost } from "../../../ts/src/rianview.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
@@ -141,6 +143,13 @@ function pmLoad(): void {
   if (pmLoaded) return;
   pmLoaded = true;
   void Promise.all(ACCESS_KINDS.map(async (k) => { PM_STATES[k] = await accessState(k); })).then(() => { if (S.page === "staff") draw(); });
+}
+/** LynkAssist on this very computer for the shop's own devices: sample data, with the real page and the plan's real limit. */
+let OWN_PLACE: RnOwnSample | null = null;
+function ownShop(): NonNullable<RnHost["shop"]> {
+  const place = (OWN_PLACE ??= new RnOwnSample(() => null, t("rn_own_hint"), ["c1"]));
+  const v = new RnOwnView({ t, icon, place, people: () => PM_PEOPLE.map((p) => ({ id: p.id, name: p.name })) });
+  return { title: v.title, html: (c) => v.html(c), act: (a) => v.act(a), input: (n, x) => v.input(n, x), leave: () => v.leave(), used: () => place.state().used };
 }
 const PM_GATE = new AccessGate({ root: () => document.getElementById("screen"), t: () => t, device: "own", where: "desktop", icon });
 async function pmAsk(kind: Access): Promise<void> { const d = await PM_GATE.need(kind); PM_STATES[kind] = d === "use" ? "allowed" : await accessState(kind); draw(); }
@@ -316,7 +325,7 @@ const adSlot = (): string => !mayShow("dashboard_card", { screen: "dashboard", c
   : slotHtml("dashboard_card", { id: "sample-ad", text: t("ad_sample_text"), sample: true }, { t, esc, icon }) + (AD.why ? whyHtml({ t, esc, icon }) : "") + (AD.reported ? `<p class="ad-why" role="status">${esc(t("ad_reported"))}</p>` : "");
 // the office views are made from the later part the first time they are used (ts/src/later.ts): the first screen never waits for them
 const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ out: (href, label) => `<p>${outLinkHtml({ href, label, newTab: t("ol_new_tab") })}</p>`, projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, t, money: (n) => C.money(n), icon, chip, nav: NAV, role: "owner", user: "u-owner", pictures: DATA.brand.identity, today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.dark, country: () => S.country, ad: adSlot, online: () => S.online,
-  chat: { number: (n) => new Intl.NumberFormat(C.locale()).format(n), dayText: (d) => new Intl.DateTimeFormat(C.locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)), lang: () => S.lang, langName: () => DATA.i18n[S.lang]?.native ?? S.lang, country: () => S.country, online: () => S.online, redraw: () => rnDraw(), run: (a) => act(a), mic: async () => (await PM_GATE.need("microphone")) === "use", ready: () => buildPack({ ...DATA.i18n["en"]?.texts, ...DATA.i18n[S.lang]?.texts }), currency: () => C.pack().currency, locale: () => C.locale() } }));
+  chat: { number: (n) => new Intl.NumberFormat(C.locale()).format(n), dayText: (d) => new Intl.DateTimeFormat(C.locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)), lang: () => S.lang, langName: () => DATA.i18n[S.lang]?.native ?? S.lang, country: () => S.country, online: () => S.online, redraw: () => rnDraw(), run: (a) => act(a), shop: () => ownShop(), mic: async () => (await PM_GATE.need("microphone")) === "use", ready: () => buildPack({ ...DATA.i18n["en"]?.texts, ...DATA.i18n[S.lang]?.texts }), currency: () => C.pack().currency, locale: () => C.locale() } }));
 // ---- LynkHR, LynkProj and LynkFiles in the browser (build section 4B step 4): ts/src/workview.ts on the real rules of hr.ts, project.ts and files.ts
 const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkView>("WorkView"))({ country: () => S.country, invoicer: () => late<typeof pfInvoicerFor>("pfInvoicerFor")(OV.inv.L), t, money: (n) => C.money(n), icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), contractBook: () => OV.ct, books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page), controlling: (page) => OV.co.draw(page), assist: (page) => OV.rd.draw(page), forecast: (page) => OV.fc.draw(page) }));
 const work = (): WorkService | null => (WORK_SERVICES as readonly string[]).includes(S.place) ? (S.place as WorkService) : null;

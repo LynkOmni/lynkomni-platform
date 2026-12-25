@@ -383,6 +383,25 @@ class Helper(Device):
         return finished
 
 
+def ticket(invite, address, port):
+    """What the QR code (or the small file, for a computer without a camera) holds: short enough for one code, and worth nothing once used."""
+    short = [base64.urlsafe_b64encode(bytes.fromhex(invite[k])).decode().rstrip("=") for k in ("seal", "sign")]
+    return "|".join(["LR1", *short, invite["code"], f"{address}:{port}", invite["business"]])
+
+
+def read_ticket(text):
+    """(the invite, the address, the port) of a scanned code, or None when it is something else. Only an address of the shop's own network."""
+    try:
+        mark, seal, sign, code, where, business = text.strip().split("|", 5)
+        address, port = where.rsplit(":", 1)
+        seal, sign = (base64.urlsafe_b64decode(x + "=" * (-len(x) % 4)).hex() for x in (seal, sign))
+        if mark != "LR1" or len(seal) != 64 or len(sign) != 64 or not code or not business or not _home(address) or not 0 < int(port) < 65536:
+            return None
+        return {"ok": True, "code": code, "seal": seal, "sign": sign, "business": business}, address, int(port)
+    except ValueError:
+        return None
+
+
 # ---- the shop's own Wi-Fi ----
 def _home(ip):
     a = ipaddress.ip_address(ip)

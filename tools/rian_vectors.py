@@ -19,6 +19,8 @@ PLAN = '{"asks":[{"ask":"margin","kind":"number"},{"ask":"notice","kind":"words"
 READ = 'Sure: {"facts":[{"name":"sales  now","value":"4,850,000","passage":1},{"name":"cost","value":3152500,"passage":1},{"name":"made up","value":"999","passage":1},{"name":"wrong place","value":"60","passage":1},{"name":"flagged","value":"1","passage":2},{"name":"days","value":"60","passage":3},{"name":"cost","value":"3,152,500","passage":1},7,{"value":"60"}]}'
 M, W = '{"sum":"(F1 - F2) / F1 * 100"}', '{"quote":"may end this lease with 60 days\' written notice","passage":3,"say":"60 days."}'
 PLAN1 = '{"asks":[{"ask":"margin","kind":"number"}]}'
+MONTHS = ["Combien de loyer paie Marc de février à juillet en tout ?", "From November to February", "she may pay from March to June", "from 15 March to 2 June", "January 2025 to March 2026",
+          "January 2026 to March 2026", "2月から7月まで", "十一月到二月", "februártól júliusig", "Şubat ayından Temmuz ayına, İzmir", "tháng 2 đến tháng 11", "A partir de mai.", "od października do marca", "من يناير إلى أبريل"]
 MINUTES = ["The wedding lasts 7 hours and 20 minutes.", "5h20min", "7小时20分钟", "saa 7 na dakika 20", "amasaha 7 n'iminota 20", "7 heures 20 minutes", "۷ ساعت و ۲۰ دقیقه", "7 часов 20 минут", "7 時間 20 分", "first 7 hours; 7 hours and 20 minutes", "7 hours, 20 people", "7 hours 75 minutes", "17.5 hours 20 minutes", ""]
 
 
@@ -106,6 +108,22 @@ JOBS = [
 ]
 
 
+_plan = lambda ask, kind: json.dumps({"asks": [{"ask": ask, "kind": kind}]})  # noqa: E731
+_read = lambda *f: json.dumps({"facts": [{"name": n, "value": v, "passage": p} for n, v, p in f]})  # noqa: E731
+_sums = lambda *x: [json.dumps({"sum": v}) for v in x]  # noqa: E731
+FOUR = [("Combien de loyer paie Marc de février à juillet ?", [{"name": "Bail", "text": "Le loyer est de 120 000 FCFA par mois. À partir de mai il augmente de 10 pour cent."}], "business_computer", None,
+         [_plan("Combien de loyer paie Marc de février à juillet ?", "number"), _read(("loyer", "120 000", 1), ("hausse en pour cent", "10", 1))] + _sums(*["3 * F1 + 3 * F1 * (1 + F2 / 100)"] * 3)),
+        ("¿Cuánto paga la escuela por los cuadernos?", [{"name": "Precios", "text": "Un cuaderno cuesta 900 RWF. A partir de 100 cuadernos hay un descuento del 15 por ciento."}, {"name": "Pedido", "text": "La escuela pide 140 cuadernos. El año pasado pidió 90."}], "business_computer", None,
+         [_plan("¿Cuánto paga la escuela?", "number"), _read(("costo", "900", 1), ("mínimo", "100", 1), ("descuento", "15", 1), ("pedido", "140", 2), ("año pasado", "90", 2))]
+         + _sums("F4 * F1 * (1 - F3 / 100)", "F4 * (F1 - F3/100)", "(F1 * F4) * (1 - (F3 / 100))", "F4", "F4 * F1 * (1 - F3/100)", "F4 * F1 * (1 - F3/100)", "F4 * F1 * (1 - F3/100)")),
+        ("What does the student pay for the copies?", [{"name": "Prices", "text": "The first 50 pages cost 100 RWF each. Every further page costs 60 RWF."}, {"name": "Order", "text": "The student copies 80 pages. A cover costs 500 RWF and he takes one."}], "business_computer", None,
+         [_plan("What does the student pay for the copies?", "words"), "I cannot tell.", "{}", _read(("first pages", "50", 1), ("price", "100", 1), ("further price", "60", 1), ("pages", "80", 2), ("cover", "500", 2))] + _sums(*["F1 * F2 + (F4 - F1) * F3 + F5"] * 4)),
+        # two sums against each other: both models choose the same one; they do not; one writes a third
+        *[("How much does Nadia earn?", [{"name": "Contract", "text": "Nadia earns 3,500 RWF an hour. The bus costs her 800 RWF a day."}, {"name": "Week", "text": "She worked 28 hours on 5 days."}], "business_computer", None,
+           [_plan("How much does Nadia earn?", "number"), _read(("rate", "3,500", 1), ("bus", "800", 1), ("hours", "28", 2), ("days", "5", 2))]
+           + _sums("F1 * F3", "F1 * F3", "F1 * F3 - F2 * F4", "F1 * F3 - F2 * F4", *end)) for end in (("F1 * F3", "F1 * F3", "F1 * F3", "F1 * F3"), ("F1 * F3", "F1 * F3 - F2 * F4"), ("F1 * F3 - F2",))]]
+
+
 def play(j, replies, each=1):
     """The replies in turn; a reply starting with @ answers a second look (the numbers left out, or a third view of what changes hands).
     Where none is given, the second look finds nothing new."""
@@ -156,9 +174,9 @@ def files():
     known = {k: R.Fraction(v) for k, v in KNOWN.items()}
     text = lambda v: None if v is None else f"{v.numerator}/{v.denominator}"  # noqa: E731
     cases = {"numbers": [[t, d, text(R.number(t, d))] for t, d in NUMBERS], "texts": [[t, d, [text(v) for v in R.numbers_in(t, d)]] for t in TEXTS for d in (".", ",")],
-             "minutes": [[t, R._minutes_beside(t)] for t in MINUTES], "decimals": [[t, R.own_decimal(t)] for t in DECIMALS],
+             "months": [[t, [list(x) for x in R.months_between(t)]] for t in MONTHS], "minutes": [[t, R._minutes_beside(t)] for t in MINUTES], "decimals": [[t, R.own_decimal(t)] for t in DECIMALS],
              "known": KNOWN, "sums": [[s, text(R.work_out(s, known, [R.Fraction(5)]))] for s in SUMS], "shown": [[s, *R.shown(R.Fraction(s))] for s in SHOWN],
-             "earns": [[p, R.earns(p)] for p in R.RIAN["selling"]["packs"] + [{"questions": 100, "cents": 1000}]], "jobs": [job(*x) for x in JOBS + SURER],
+             "earns": [[p, R.earns(p)] for p in R.RIAN["selling"]["packs"] + [{"questions": 100, "cents": 1000}]], "jobs": [job(*x) for x in JOBS + SURER + FOUR],
              "kept": kept_jobs(), "previews": [[q, place, pack, R.preview(q, DOCS, place, R.new_pack(pack) if pack else None)] for q, place, pack in (("Notice?", "lynkomni_server", "crux_30"), ("Notice?", "lynkomni_server", None), ("Notice?", "business_computer", None), ("", "business_computer", None), ("Notice?", "device", None))]}
     return {os.path.join("ts", "src", "rian.generated.ts"): "// GENERATED by tools/rian_vectors.py from catalog/rian.v1.json. Do not edit by hand.\nexport const RIAN = " + json.dumps(R.RIAN, ensure_ascii=False) + " as const;\n",
             os.path.join("contract", "vectors", "rian.v1.json"): json.dumps(cases, ensure_ascii=False, indent=1) + "\n"}

@@ -49,7 +49,7 @@ class Rian(unittest.TestCase):
     def test_tries_that_differ_are_unsure_and_missing_is_said(self):
         a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1-F2"}', '{"sum":"F1+F2"}']))["asks"][0]                  # four results: a lead of three can no longer come
         self.assertEqual((a["outcome"], a["why"]), ("unsure", "tries_differ")); self.assertNotIn("value", a)
-        a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1"}']))["asks"][0]     # 5 against 3: too close
+        a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1"}', '{"sum":"F2"}']))["asks"][0]     # 3 against 3, and asked what sets the two apart the models still differ
         self.assertEqual(a["outcome"], "unsure")
         a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1"}', '{"sum":"F1"}', '{"sum":"F1"}']))["asks"][0]
         self.assertEqual((a["outcome"], a["agreed"]), ("answered", 3))
@@ -72,9 +72,9 @@ class Rian(unittest.TestCase):
 
     def test_neither_kind_of_try_decides_alone(self):
         seen = []
-        replies = iter([PLAN, READ, '{"sum":"F1"}', '{"sum":"F1"}'] + ['{"sum":"F1 - F2"}'] * 3)              # the two kinds never meet: a person looks
+        replies = iter([PLAN, READ, '{"sum":"F1"}', '{"sum":"F1"}'] + ['{"sum":"F1 - F2"}'] * 3 + ['{"sum":"F1"}', '{"sum":"F1 - F2"}'])   # the two kinds never meet, nor when asked what sets them apart: a person looks
         job = R.run(R.start("What is the margin?", DOCS, "business_computer"), lambda p: seen.append(p["careful"]) or next(replies))
-        self.assertEqual((R.answer(job)["asks"][0]["outcome"], seen), ("unsure", [False] * 4 + [True] * 3))
+        self.assertEqual((R.answer(job)["asks"][0]["outcome"], seen), ("unsure", [False] * 4 + [True] * 3 + [False, True]))
         a = R.answer(self.go([PLAN, READ, '{"sum":"F1 - F2"}', '{"sum":"F1"}'] + ['{"sum":"F1 - F2"}'] * 2))["asks"][0]
         self.assertEqual((a["value"], a["agreed"]), ("1697500", 3))                                        # one quick try right, then both careful ones
         a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F1"}', "no answer", "no answer", "no answer"]))["asks"][0]
@@ -88,6 +88,30 @@ class Rian(unittest.TestCase):
             it = iter([PLAN, read] + [json.dumps({"sum": text})] * 3)
             R.run(job, lambda p: again(p) or next(it, ""))
             self.assertEqual(R.answer(job)["asks"][0].get("value"), value, text)
+
+    def test_what_the_thirteenth_test_taught(self):
+        from tools import rian_vectors as V
+        got = [V.job(*x) for x in V.FOUR]
+        self.assertEqual([["756000"], ["107100"], ["7300"]], [[a.get("value") for a in g["answer"]["asks"]] for g in got[:3]])
+        self.assertIn("février to juillet, both months included, are 6 months (February, March, April, May, June, July)", got[0]["steps"][2]["prompt"]["user"])
+        self.assertEqual("bad", got[1]["job"]["asks"][0]["tries"][1]["key"])                           # 900 - 15/100 is no price
+        job = R.start("What does it cost?", [{"name": "P", "text": "5 euros and 50 cents."}], "business_computer")
+        for reply in ('{"asks":[{"ask":"cost","kind":"number"}]}', '{"facts":[{"name":"euros","value":"5","passage":1},{"name":"cents","value":"50","passage":1}]}') + ('{"sum":"F1 + F2/100"}',) * 3: R.take(job, reply)
+        self.assertEqual("5.50", R.answer(job)["asks"][0]["value"])                                     # cents beside euros stay
+
+    def test_two_sums_against_each_other_are_settled_only_by_both_models(self):
+        from tools import rian_vectors as V
+        yes, differ, third = [V.job(*x) for x in V.FOUR[3:]]
+        asked = [s["prompt"] for s in yes["steps"] if s["prompt"]["kind"] == "choose"]
+        self.assertEqual([False, True], [p["careful"] for p in asked])                                 # the first model, then the second
+        self.assertIn("Only one of them uses: 5 (days); 800 (bus)", asked[0]["user"])
+        self.assertTrue("A: F1 * F3\n" in asked[1]["user"] or "A: F1 * F3\n" in asked[0]["user"]); self.assertNotEqual(asked[0]["user"], asked[1]["user"])
+        self.assertEqual(("98000", 5), tuple(yes["answer"]["asks"][0][k] for k in ("value", "agreed")))
+        for j in (differ, third): self.assertEqual("unsure", j["answer"]["asks"][0]["outcome"])
+
+    def test_two_agreeing_tries_are_never_enough(self):
+        a = self.go([PLAN, READ, "?", '{"sum":"F1 - F2"}', '{"sum":"F1 - F2"}', "?", "?"])["asks"][0]
+        self.assertEqual("unsure", a["outcome"])
 
     def test_two_models_share_the_work(self):
         said = []

@@ -23,6 +23,8 @@ export interface RoCtx {
   currency?: () => string; locale?: () => string; records?: () => RkRecords;
   /** Asks for the microphone on the page's own shared card (ts/src/permissions.ts AccessGate). */
   mic?: () => Promise<boolean>;
+  /** The owner's page for the business's own computer, on the page that runs there. */
+  shop?: () => RnHost["shop"];
   me?: string; role?: string; plan?: RcPlan; trade?: () => string; canRead?: readonly string[];
 }
 const RO_WAIT = 350, RO_LINES: readonly [string, number, number][] = [["A-1", 6500, 120], ["B-2", 4200, 40]];
@@ -59,6 +61,7 @@ export class RianDemo {
       records: () => [], offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
       person: () => c.run("support:chat"), help: () => c.run("support:chat"), cruxPlace: () => "lynkomni_server",
       ...(c.mic ? { ear: { listen: async () => ((await c.mic!()) ? rjListen() : null), hear: async () => { await roWait(RO_WAIT); return { ok: true, text: c.t("rn_crux_hint") }; } } } : {}),   // the sandbox hears a sample question
+      ...(c.shop ? { shop: c.shop() } : {}),
       ...(c.currency ? { tasks: { records: () => this.records(), money: (n: number, cur: string) => roMoney(n, cur, c.locale?.() ?? lang), minor: roMinor } } : {}),
     };
     const view = new RianView(host); view.crux.q = c.t("rn_crux_hint"); view.crux.docs = this.papers(); this.made = { lang, view }; return view;

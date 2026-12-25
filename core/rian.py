@@ -352,12 +352,18 @@ def ask_model(job):
     if "rest" in a:
         t = _best_tries(a)[0]
         return dict(_say("rest", len(a["rest"]), job, ask=a["ask"], passages=_show(_near(job, a)), facts="\n".join(f"F{i + 1} = {f['value']} ({f['name']})" for i, f in enumerate(job["facts"])), sum=t["sum"], rest="; ".join(f"{v} ({line})" for v, line in _rest(job, a))), careful=not a["rest"])
+    if "choose" in a:
+        one, two_ = _two_sums(a) if not a["choose"] else _two_sums(a)[::-1]  # the second model sees them the other way round
+        apart = sorted(_used(job, [one]) ^ _used(job, [two_]), key=lambda v: (Fraction(v), v))
+        named = [next((f"{v} ({f['name']})" for f in job["facts"] if f["value"] == v), v) for v in apart if v not in ("1", "100")]
+        return dict(_say("choose", len(a["choose"]), job, ask=a["ask"], passages=_show(_near(job, a)), facts="\n".join(f"F{i + 1} = {f['value']} ({f['name']})" for i, f in enumerate(job["facts"])), a=one["sum"], b=two_["sum"], differ="; ".join(named) or "nothing: they put the same figures together in another way"), careful=bool(a["choose"]))
     if a["kind"] == "number":
         facts = "\n".join(f"F{i + 1} = {f['value']} ({f['name']}, passage {f['passage']})" for i, f in enumerate(job["facts"]) if not _other_price(job, a, f)) or "(none)"
         p = _say("sum", len(a["tries"]), job, ask=a["ask"], facts=facts, passages=_show(_near(job, a)))
         if two:
             known = _agreed_prices(a)
             p["user"] += RIAN["prompts"]["counts"].replace("{{prices}}", " and ".join(known)) if known else RIAN["prompts"]["two_prices"]
+        p["user"] += _months_note(job, a)
         return p
     return _say("words", len(a["tries"]), job, ask=a["ask"], passages=_show(_near(job, a)))
 
@@ -397,6 +403,8 @@ def take(job, reply, ms=0):
         a = next(a for a in job["asks"] if a["outcome"] is None)
         if want["kind"] in ("side", "side_shop"):
             _side(job, a, r)
+        elif want["kind"] == "choose":
+            _choose(job, a, _try_sum(job, r)["key"])
         elif want["kind"] == "rest":
             r = r["sum"] if isinstance(r.get("sum"), dict) else r
             keys = {_try_sum(job, x)["key"] for x in ([r] if isinstance(r.get("sum"), str) else [{"sum": v} for v in r.values() if isinstance(v, str) and _is_sum(v)])}
@@ -413,10 +421,9 @@ def take(job, reply, ms=0):
             a["tries"].append(t)
             _same_but_rounded(a)
             _settle(a)
-            if a["outcome"] == "answered" and a.get("sides") and not _right_prices(job, a):
-                a.update(outcome="unsure", why="rate_side")
-            elif a["outcome"] == "answered" and a["kind"] == "number" and _rest(job, a):
-                a.update(outcome=None, why=None, rest=[])                    # agreed, but some numbers were left out: looked at once more before it is shown
+            _look_again(job, a)
+            if a["outcome"] == "unsure" and a["why"] == "tries_differ" and not job["kept"] and _two_sums(a):
+                a.update(outcome=None, why=None, choose=[])
         _rule_first(job, a)
         _words_back(job, a)
         _twice(job, a)
@@ -451,6 +458,50 @@ def _percents(text, decimal):
         v = number(m.group(), decimal)
         if v is not None and v <= 100 and t[m.end():].lstrip(" \u00a0\u202f").startswith(tuple(D["percent_words"])):
             out += [v / 100, 1 + v / 100, 1 - v / 100]
+    return out
+
+
+def _percent_off_a_price(job, s):
+    """900 minus 15 percent written as 900 - 15/100: a share taken from a price as if it were money. Cents beside euros (5 + 50/100) stay."""
+    facts = job["facts"]
+
+    def share(n):
+        f = facts[n - 1]
+        t = digits(next(p["text"] for p in job["passages"] if p["n"] == f["passage"])).lower()
+        ends = [t[m.end():].lstrip(" \u00a0\u202f").startswith(tuple(D["percent_words"])) for m in _NUM.finditer(t) if (v := number(m.group().rstrip(".,'\u2019"), job["decimal"])) is not None and _plain(v) == f["value"]]
+        return bool(ends) and all(ends)
+    return any(share(int(m[2])) and not share(int(m[1])) for m in re.finditer(r"(?<!/)F([0-9]+)[-+]\(?F([0-9]+)/100(?![0-9.*])", re.sub(r"\s", "", s)))
+
+
+_MONTHS = {w: i for i, words in enumerate(D["month_words"]) for w in words}
+_MONTH = re.compile("|".join(_start(w) + ("" if _UNSPACED.search(w) else r"(?![0-9])" if len(w) > 5 else r"(?!\w)") for w in sorted(_MONTHS, key=lambda w: (-len(w), w))))
+
+
+def months_between(text):
+    """[(first name, last name, numbers of the months)] for each two months named one after the other in a sentence, both included ("février à juillet").
+    Not when days or two different years stand beside them: then whole months are not what is meant."""
+    out = []
+    for line in re.split(r"[.!?;\n\u3002\u061f\u0964\u1362]", text):
+        t = line
+        low = "".join(c.lower() if len(c.lower()) == 1 else c for c in t)    # letter for letter, so a place in one is the same place in the other
+        found = [m for m in _MONTH.finditer(low) if not (m.group() in D["month_capital"] and t[m.start()].islower())]
+        for a, b in zip(found, found[1:]):
+            i, j = _MONTHS[a.group()], _MONTHS[b.group()]
+            beside = re.findall(r"[0-9]+", digits(t[max(0, a.start() - 4):a.start()] + " " + t[a.end():b.start()] + " " + t[b.end():b.end() + 6]))
+            if i != j and all(len(x) == 4 for x in beside) and len(set(beside)) <= 1:
+                out.append((t[a.start():a.end()], t[b.start():b.end()], [(i + k) % 12 for k in range((j - i) % 12 + 1)]))
+    return out
+
+
+def _months_note(job, a):
+    seen = {}
+    for t in [job["question"]] + [p["text"] for p in _near(job, a)]:
+        for one, two, m in months_between(t):
+            seen.setdefault((m[0], m[-1]), (one, two, m))
+    out = ""
+    for x, y, m in list(seen.values())[:2]:
+        v = {"from": x, "to": y, "n": str(len(m)), "list": ", ".join(D["months"][k] for k in m)}
+        out += re.sub(r"\{\{(\w+)\}\}", lambda g: v[g.group(1)], RIAN["prompts"]["months"])  # noqa: B023
     return out
 
 
@@ -578,7 +629,7 @@ def _try_sum(job, r):
         return {"key": "missing" if str(r.get("missing", "")).strip() else "bad"}
     if re.fullmatch(r"[^F]*(?:F[0-9]+[^F]*)*", s) and all(0 < int(x) <= len(job["facts"]) for x in re.findall(r"F([0-9]+)", s)) and work_out(s, known, _standing(job)) is not None:
         s = _with_minutes(job, s)
-    v = None if _bare_percent(job, s) else work_out(s, known, _standing(job))
+    v = None if _bare_percent(job, s) or _percent_off_a_price(job, s) else work_out(s, known, _standing(job))
     return {"key": f"{v.numerator}/{v.denominator}", "sum": s.strip(), "unit": _unit(job, r)} if v is not None and v >= 0 else {"key": "bad"}
 
 
@@ -604,10 +655,46 @@ def _score(a):
     count, every = {}, 0
     for i, t in enumerate(a["tries"]):
         w = 1 if i < D["quick"] else D["careful_counts"]
-        every += w if t["key"] != "side" else 0
+        every += w if t["key"] not in ("bad", "side") else 0                 # a reply that cannot be read says nothing for or against a result
         if t["key"] not in ("bad", "side"):
             count[t["key"]] = count.get(t["key"], 0) + w
     return count, every
+
+
+def _best(a):
+    """The result that counts most, or the one both models chose when two sums stood against each other."""
+    count = _score(a)[0]
+    return a.get("chosen") or max(count, key=lambda k: count[k])
+
+
+def _two_sums(a):
+    """The two results that count most when the tries differ, the stronger one first: [try, try], or None when no result was reached at least
+    choose_min times. Then neither has enough behind it to ask about."""
+    count = {k: v for k, v in _score(a)[0].items() if k != "missing"}
+    if a["kind"] != "number" or len(count) < 2 or max(sum(t["key"] == k for t in a["tries"]) for k in count) < D["choose_min"]:
+        return None
+    return [next(t for t in a["tries"] if t["key"] == k) for k in sorted(count, key=lambda k: -count[k])[:2]]
+
+
+def _choose(job, a, key):
+    """Two sums stood against each other and both models were asked what sets them apart: only when both now write the same one of the two, and it was
+    reached at least choose_min times before, is it the answer."""
+    a["choose"].append(key)
+    if len(a["choose"]) < 2 and any(t["key"] == key for t in _two_sums(a)):
+        return
+    if len(a["choose"]) == 2 and a["choose"][0] == key and sum(t["key"] == key for t in a["tries"]) >= D["choose_min"]:
+        a.update(outcome="answered", why=None, chosen=key)
+        _look_again(job, a)
+    else:
+        a.update(outcome="unsure", why="tries_differ")
+
+
+def _look_again(job, a):
+    """What an agreed result still has to pass before it is shown."""
+    if a["outcome"] == "answered" and a.get("sides") and not _right_prices(job, a):
+        a.update(outcome="unsure", why="rate_side")
+    elif a["outcome"] == "answered" and a["kind"] == "number" and _rest(job, a):
+        a.update(outcome=None, why=None, rest=[])                            # agreed, but some numbers were left out: looked at once more before it is shown
 
 
 def _settle(a):
@@ -620,8 +707,9 @@ def _settle(a):
     top = count[best] if best is not None else 0
     both = all(any(t["key"] == best for t in part) for part in (a["tries"][:D["quick"]], [t for t, who in zip(a["tries"][D["quick"]:], D["careful_by"]) if who == "second"]))
     hopeless = n >= D["quick"] and all(t["key"] in ("bad", "side") for t in a["tries"][:D["quick"]])
+    agree = sum(t["key"] == best for t in a["tries"])                        # never fewer than three separate tries behind an answer
     left_weight = sum(1 if i < D["quick"] else D["careful_counts"] for i in range(n, D["quick"] + D["careful"]))
-    if both and 2 * top - every >= D["lead"]:
+    if both and 2 * top - every >= D["lead"] and agree >= D["agree_min"]:
         if best == "missing":
             a.update(outcome="not_in_documents", why="missing")
         else:
@@ -711,8 +799,7 @@ def _gain(job, a, tries):
 
 def _best_tries(a):
     """The tries behind the result that counts most."""
-    count = _score(a)[0]
-    best = max(count, key=lambda k: count[k])
+    best = _best(a)
     return [t for t in a["tries"] if t["key"] == best]
 
 
@@ -742,8 +829,7 @@ def _rest(job, a):
 
 def _right_prices(job, a):
     """Whether the agreed sum uses every price that each reply leads to, or works out what is gained between buying and selling."""
-    count = _score(a)[0]
-    best = max(count, key=lambda k: count[k])
+    best = _best(a)
     tries = [t for t in a["tries"] if t["key"] == best]
     used, gain = _used(job, tries), _gain(job, a, tries)
     s = a["sides"]
@@ -758,7 +844,7 @@ def _twice(job, a):
     if a["kind"] != "number" or a["outcome"] != "answered":
         return
     def end(x):
-        best = max(c := _score(x)[0], key=lambda k: c[k])
+        best = _best(x)
         return best, {f for t in x["tries"] if t["key"] == best for f in re.findall(r"F[0-9]+", t["sum"])}
     for other in job["asks"]:
         if other is not a and "first" in a and other["kind"] == "number" and other["outcome"] == "answered" and end(other) == end(a):
@@ -774,9 +860,14 @@ def _twice(job, a):
 def _rule_first(job, a):
     """A question taken for one about words, answered with a passage that holds a rule of several numbers ("the first 2 hours cost 1,000, each further
     one 700"): it is tried once as a sum. The words are kept and come back when no sum is agreed."""
+    if a["kind"] == "words" and a["outcome"] == "unsure" and "first" not in a and all(t["key"] == "bad" for t in a["tries"]) and len({v for p in _near(job, a) for v in numbers_in(p["text"], job["decimal"])}) >= D["rule_numbers"]:
+        a.update(kind="number", tries=[], outcome=None, why=None)            # no words could be found for it, and the passages hold numbers: perhaps a sum after all
+        if not job["facts"]:
+            job.update(state="reading", read_to=0)
+        return
     if a["kind"] != "words" or a["outcome"] != "answered" or "first" in a:
         return
-    best = max(c := _score(a)[0], key=lambda k: c[k])
+    best = _best(a)
     p = next(p for p in job["passages"] if p["n"] == int(best[1:]))
     if len(set(numbers_in(p["text"], job["decimal"]))) < D["rule_numbers"]:
         return
@@ -825,10 +916,9 @@ def answer(job):
         row = {"ask": a["ask"], "outcome": a["outcome"] or "unsure", "why": a.get("why"), "agreed": 0, "tries": len(a["tries"])}
         if a["outcome"] == "answered":
             keys = [t["key"] for t in a["tries"] if t["key"] != "bad"]
-            count = _score(a)[0]
-            best = max(count, key=lambda k: count[k])
+            best = _best(a)
             t = next(t for t in a["tries"] if t["key"] == best and (a["kind"] == "number" or t["say"] or all(not u.get("say") for u in a["tries"] if u["key"] == best)))
-            row["agreed"] = keys.count(best)
+            row["agreed"] = keys.count(best) + (len(a["choose"]) if a.get("chosen") else 0)
             if a["kind"] == "number":
                 text, rounded = shown(Fraction(best))
                 used = sorted({int(x) for x in re.findall(r"F([0-9]+)", t["sum"])})
