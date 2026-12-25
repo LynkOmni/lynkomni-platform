@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-U8HQ0au0Lj/xSEuD1k5+I3cJjM0Jy5MBtyw2YOQUZwI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-J/wdrsTh5+GDDkfsQRHirIT2Jw7bYN6XLPZPknzG6AU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratory on LynkTab</title>
 <meta name="description" content="Interactive emulator of a laboratory's tablet: tubes known by number, quality checks before results, a second look, corrections and other laboratories.">
@@ -5268,6 +5268,138 @@ if (typeof document !== "undefined" && typeof MutationObserver !== "undefined") 
         addEventListener("DOMContentLoaded", start);
 }
 
+// ---- ts/src/notice.generated.js
+const NOTICE = { "version": 1, "order": ["danger", "security", "call", "waited", "work", "permission", "update", "install", "tip"], "let_through": ["danger", "security"], "asks": ["permission", "update", "install", "tip"], "protected": ["payment", "pin", "cash_count", "void", "refund", "signature", "fiscal", "ballot"], "busy": { "on_call": ["danger", "security"], "filming": ["danger", "security"], "typing": ["danger", "security", "call", "waited"], "driving": ["danger", "security", "call"], "sharing_screen": ["danger", "security"] }, "asking": { "per_visit": 1, "not_now_days": [14, 60], "never_after": 2, "started_by_person_always": true }, "full_screen_for": ["danger", "call"], "areas": { "security": { "family": "security", "sound": "security", "sensitive": true }, "account": { "family": "security", "sound": "other", "sensitive": true }, "safety": { "family": "danger", "sound": "danger", "sensitive": true }, "selling": { "family": "work", "sound": "money", "sensitive": true }, "money": { "family": "waited", "sound": "money", "sensitive": true }, "billing": { "family": "waited", "sound": "money", "sensitive": true }, "proof": { "family": "waited", "sound": "money", "sensitive": true }, "stock": { "family": "work", "sound": "work", "sensitive": false }, "devices": { "family": "work", "sound": "work", "sensitive": false }, "staff": { "family": "work", "sound": "work", "sensitive": true }, "assist": { "family": "work", "sound": "other", "sensitive": true }, "orders": { "family": "waited", "sound": "orders", "sensitive": false }, "agent": { "family": "waited", "sound": "money", "sensitive": true }, "office": { "family": "work", "sound": "work", "sensitive": true }, "support": { "family": "waited", "sound": "messages", "sensitive": true }, "storefront": { "family": "work", "sound": "orders", "sensitive": false }, "marketing": { "family": "tip", "sound": "other", "sensitive": false }, "movement": { "family": "work", "sound": "work", "sensitive": true }, "bookings": { "family": "waited", "sound": "orders", "sensitive": false }, "developers": { "family": "work", "sound": "work", "sensitive": true }, "people": { "family": "waited", "sound": "work", "sensitive": false }, "voting": { "family": "waited", "sound": "other", "sensitive": true }, "files": { "family": "work", "sound": "work", "sensitive": true }, "work": { "family": "waited", "sound": "work", "sensitive": true }, "projects": { "family": "work", "sound": "work", "sensitive": false }, "school": { "family": "waited", "sound": "other", "sensitive": true }, "home": { "family": "waited", "sound": "reminders", "sensitive": false }, "jobs": { "family": "waited", "sound": "other", "sensitive": true }, "betting": { "family": "work", "sound": "work", "sensitive": true }, "tracking": { "family": "waited", "sound": "orders", "sensitive": false }, "blog": { "family": "tip", "sound": "other", "sensitive": false }, "feedback": { "family": "tip", "sound": "other", "sensitive": false }, "customers": { "family": "work", "sound": "messages", "sensitive": true }, "checks": { "family": "waited", "sound": "other", "sensitive": true } }, "family_of": { "fair_use_warning": "work" }, "useful_min": { "critical": null, "high": 1440, "normal": 4320, "low": 1440 }, "short": { "queue_your_turn": { "min": 15, "level": "time_sensitive" }, "queue_next_section": { "min": 15, "level": "time_sensitive" }, "queue_missed": { "min": 60 }, "attend_visitor_arrived": { "min": 60, "level": "time_sensitive" }, "attend_visitor_decision": { "min": 60, "level": "time_sensitive" }, "attend_pin_sent": { "min": 60 }, "staff_request": { "min": 60, "level": "time_sensitive" }, "sale_failed": { "min": 30 }, "agent_confirmed": { "min": 60 }, "agent_failed": { "min": 60 }, "bet_refused": { "min": 60 }, "zone_alert": { "min": 120 }, "fix_my_payment": { "min": 1440 }, "urgent_broadcast": { "min": 720, "level": "time_sensitive" }, "emulator_connect_asked": { "min": 60 }, "emulator_screen_view": { "min": 30 }, "tracking_needs_you": { "min": 720 } }, "actions": { "note": "here: done from the top bar without opening LynkOmni, because it is harmless. unlock: opens LynkOmni after the fingerprint or PIN, shows what will change, then asks. open: opens the exact record. At most two buttons.", "max": 2, "here": ["acknowledge", "snooze", "done", "seen", "undo", "i_need_help"], "unlock": ["approve", "deny", "confirm", "this_was_not_me", "not_me", "cancel_recovery", "cancel_change", "cancel_close", "i_am_here", "i_am_safe", "recreate_pin", "pay", "pay_share", "fix_payment", "approve_wording", "add_number", "confirm_number", "change_number"], "by_kind": { "booking_reminder": { "confirm": "here" } } } };
+const NOTICE_POPUPS = { "live_alert": { "family": "danger", "shape": "banner" }, "bell_banner": { "family": "work", "shape": "banner" }, "bell_list": { "family": "work", "shape": "bottom_sheet" }, "undo_note": { "family": "waited", "shape": "small_note" }, "account_sheets": { "family": "work", "shape": "centre_card" }, "leaving_notice": { "family": "security", "shape": "centre_card" }, "access_card": { "family": "permission", "shape": "centre_card" }, "leave_unsaved": { "family": "work", "shape": "centre_card" }, "name_note": { "family": "tip", "shape": "centre_card" }, "chat_sheets": { "family": "work", "shape": "bottom_sheet" }, "hardware_sheet": { "family": "work", "shape": "bottom_sheet" }, "device_sheets": { "family": "work", "shape": "bottom_sheet" }, "app_menus": { "family": "work", "shape": "bottom_sheet" }, "kit_sheets": { "family": "work", "shape": "bottom_sheet" }, "explain_screen": { "family": "tip", "shape": "bottom_sheet" }, "learn_screen": { "family": "tip", "shape": "bottom_sheet" }, "suggestion": { "family": "tip", "shape": "banner" }, "feedback_sheet": { "family": "tip", "shape": "bottom_sheet" }, "name_welcome": { "family": "tip", "shape": "centre_card" }, "install_card": { "family": "install", "shape": "bottom_sheet" }, "update_ready": { "family": "update", "shape": "small_note" }, "privacy_card": { "family": "permission", "shape": "bottom_sheet" } };
+
+// ---- ts/src/notice.js
+
+
+const NO_ORDER = NOTICE.order;
+const NO_AREA = NOTICE.areas;
+const NO_SHORT = NOTICE.short;
+const NO_DAY = 86400;
+const noKind = (kind) => { const k = MESSAGES.kinds[kind]; if (!k)
+    throw new Error(`${kind} is not in catalog/messages.v1.json`); return k; };
+const noArea = (kind) => { const a = NO_AREA[noKind(kind).area]; if (!a)
+    throw new Error(`${kind}: its area has no place in catalog/notice.v1.json`); return a; };
+function noticeFamily(kind) {
+    const k = noKind(kind), own = NOTICE.family_of[kind];
+    if (own)
+        return own;
+    if (k.alert || (k.basis === "safety" && k.priority === "critical"))
+        return "danger";
+    const f = noArea(kind).family;
+    if (f === "danger")
+        return "security";
+    if (f === "security" && (k.priority === "normal" || k.priority === "low"))
+        return "waited";
+    return f;
+}
+function noticeLevel(kind) {
+    const k = noKind(kind);
+    if (k.alert === "sos")
+        return "critical";
+    if (k.priority === "critical" || k.alert || noticeFamily(kind) === "security")
+        return "time_sensitive";
+    if (k.priority === "low" || k.group === "daily" || k.group === "summary")
+        return "passive";
+    return (NO_SHORT[kind]?.level ?? "active");
+}
+function noticeSound(kind) {
+    if (noticeFamily(kind) === "danger")
+        return "danger";
+    const s = noArea(kind).sound;
+    return s === "danger" ? "security" : s;
+}
+function usefulUntil(kind, at, until = null) {
+    if (noticeFamily(kind) === "danger")
+        return null;
+    const m = NO_SHORT[kind]?.min ?? NOTICE.useful_min[noKind(kind).priority] ?? null;
+    const ends = [m === null ? null : at + m * 60, until].filter((x) => x !== null);
+    return ends.length ? Math.min(...ends) : null;
+}
+const stillUseful = (kind, at, now, until = null) => { const e = usefulUntil(kind, at, until); return e === null || now <= e; };
+function actionWay(kind, action) {
+    const own = NOTICE.actions.by_kind[kind]?.[action];
+    return (own ?? (NOTICE.actions.here.includes(action) ? "here" : NOTICE.actions.unlock.includes(action) ? "unlock" : "open"));
+}
+function lockedWords(kind, chosen = "neutral", shared = false, sharingScreen = false, isPrivate = false) {
+    if (noticeFamily(kind) === "danger" && noKind(kind).alert)
+        return "level";
+    if (shared || chosen === "none")
+        return "none";
+    if (chosen === "full" && !sharingScreen && !isPrivate && !noArea(kind).sensitive)
+        return "full";
+    return "neutral";
+}
+function presentNotice(kind, where = "closed", o = {}) {
+    const level = noticeLevel(kind), family = noticeFamily(kind), k = noKind(kind);
+    const lock = lockedWords(kind, o.chosen, o.shared, o.sharingScreen, o.isPrivate);
+    const shape = where === "open" ? (level !== "passive" && (k.priority === "critical" || k.priority === "high") ? "banner" : "badge")
+        : where === "locked" && lock === "none" ? "badge" : level === "critical" ? "full_screen" : "top_bar";
+    const actions = (k.actions ?? []).slice(0, NOTICE.actions.max).map((id) => { const w = actionWay(kind, id); return { id, way: where === "locked" && w !== "here" ? "unlock" : w }; });
+    return { family, level, shape, sound: level === "passive" ? null : noticeSound(kind), words: where === "locked" ? lock : o.sharingScreen ? (family === "danger" ? "level" : "neutral") : "full", actions };
+}
+function mayShowPopup(family, o = {}) {
+    if (!NO_ORDER.includes(family))
+        throw new Error(`${family} is not in the order of catalog/notice.v1.json`);
+    if (o.screen && NOTICE.protected.includes(o.screen) && !NOTICE.let_through.includes(family))
+        return "wait";
+    if (o.asked)
+        return "show";
+    if (o.busy && !NOTICE.busy[o.busy].includes(family))
+        return "wait";
+    if (NOTICE.asks.includes(family)) {
+        const r = NOTICE.asking, said = o.said ?? [], last = said[said.length - 1];
+        if (said.length >= r.never_after)
+            return "never";
+        if (last !== undefined && (o.now ?? 0) < last + (r.not_now_days[Math.min(said.length, r.not_now_days.length) - 1] ?? 0) * NO_DAY)
+            return "wait";
+        if ((o.askedThisVisit ?? 0) >= r.per_visit)
+            return "wait";
+    }
+    return "show";
+}
+function pickPopup(waiting, o = {}) {
+    const can = waiting.filter((w) => mayShowPopup(w.family, { ...o, ...(w.asked ? { asked: true } : {}), said: w.said ?? [] }) === "show");
+    can.sort((a, b) => NO_ORDER.indexOf(a.family) - NO_ORDER.indexOf(b.family) || a.at - b.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    return can[0]?.id ?? null;
+}
+function bannerNow(lines, o = {}) {
+    const id = pickPopup(lines.filter((l) => presentNotice(l.kind, "open").shape === "banner").map((l) => ({ id: l.nid, family: noticeFamily(l.kind), at: l.at })), o);
+    return lines.find((l) => l.nid === id) ?? null;
+}
+class AskDesk {
+    memory;
+    now;
+    asked = 0;
+    open = null;
+    constructor(memory, now = () => Math.floor(Date.now() / 1000)) {
+        this.memory = memory;
+        this.now = now;
+    }
+    ask(id, o = {}) {
+        const p = NOTICE_POPUPS[id];
+        if (!p)
+            throw new Error(`${id} is not a pop-up of catalog/notice.v1.json`);
+        if (this.open === id)
+            return true;
+        if (this.open !== null)
+            return false;
+        const fam = p.family;
+        if (mayShowPopup(fam, { screen: o.screen ?? null, busy: o.busy ?? null, asked: Boolean(o.opened), askedThisVisit: this.asked, said: this.memory.get(id), now: this.now() }) !== "show")
+            return false;
+        if (!o.opened && NOTICE.asks.includes(fam))
+            this.asked++;
+        this.open = id;
+        return true;
+    }
+    notNow(id) { this.memory.add(id, this.now()); this.closed(id); }
+    closed(id) { if (this.open === id)
+        this.open = null; }
+}
+
 // ---- ts/src/notify.js
 
 
@@ -5626,6 +5758,7 @@ function wireCrumbs(doc) {
 
 
 
+
 const LIMIT_KEY = { void: "void_minor", refund: "refund_minor", discount: "discount_bps" };
 function needsManager(role, act, amount, limits = OFFLINE_LIMITS) {
     const lim = limits[role]?.[LIMIT_KEY[act]];
@@ -5898,9 +6031,9 @@ function decideOffline(actionId, ask, online) {
 }
 const NEVER_INSIDE = ["payment", "cash_count", "void", "signature"];
 const assistAllowedOn = (screen) => !NEVER_INSIDE.includes(screen);
-function deviceBanners(lines, t, icon) {
-    const shown = lines.filter((l) => !l.acknowledged && !l.read && (priorityOf(l.kind) === "critical" || priorityOf(l.kind) === "high")).sort((a, b) => b.at - a.at).slice(0, 2);
-    return shown.length ? `<div class="dk-banners">${shown.map((l) => banner(l, t, icon)).join("")}</div>` : "";
+function deviceBanners(lines, t, icon, screen = null) {
+    const now = bannerNow(lines.filter((l) => !l.acknowledged && !l.read), { screen });
+    return now ? `<div class="dk-banners">${banner(now, t, icon)}</div>` : "";
 }
 function raiseLocal(lines, kind, title, at, record) {
     if (!MESSAGES.kinds[kind])
