@@ -278,8 +278,8 @@
   "health-clinic": {
    "first_tap": "[data-act=\"pin:2\"]",
    "root": "#screen",
-   "file_kb": 1950,
-   "file_kb_reason": "New (MED, build section 9C), 24 December 2026: the clinic's staff tablet with the clinic engine and the staff PIN, with the shared device parts and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 1990,
+   "file_kb_reason": "Raised from 1950 to 1990 KB on 25 December 2026 (MED-26 and MED-27): listening to the visit and finding people who came before, with 21 new texts in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Before: New (MED, build section 9C), 24 December 2026: the clinic's staff tablet with the clinic engine and the staff PIN, with the shared device parts and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "health-my": {
    "first_tap": "[data-act=\"view:card\"]",

@@ -56,16 +56,29 @@ export class LiveJourneys {
 }
 
 // ---- drafting a visit note by listening
-export interface MedLine { id: string; lang: string; who: "person" | "clinician"; fact?: { say: string; value: string } }
+/** One sentence. Two listeners write down the same sound: text is the first one's, other the second one's where the two do not agree. */
+export interface MedLine { id: string; lang: string; who: "person" | "clinician"; fact?: { say: string; value: string }; text?: string; other?: string; fixed?: boolean; kept?: boolean }
 export interface MedListenRun { p: string; by: string; from: number; lines: MedLine[]; state: "on" | "stopped" | "gone"; signed: { facts: MedFact[]; by: string } | null }
-/** The speech partner turns sound into lines; this keeps them only until the note is signed. */
+/** Whether two sentences say the same, whatever their capitals, accents on quotes and full stops. */
+export function medSame(a: string, b: string): boolean { const k = (s: string): string => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); return k(a) === k(b); }
+/** The words in a sentence a mistake would hurt most (a number, a no, a side): the screen marks them. The lists are per language (catalog/speech.v1.json). */
+export function medWatch(text: string, words: readonly string[]): { word: string; watch: boolean }[] { const w = new Set(words.map((x) => x.toLowerCase())); return text.split(/([\p{L}\p{N}]+)/u).filter(Boolean).map((x) => ({ word: x, watch: /\p{N}/u.test(x) || w.has(x.toLowerCase()) })); }
+/** The speech engine turns sound into sentences; this keeps them only until the note is signed. Nothing goes into the note by itself: the
+ *  clinician keeps whole sentences, one by one, and a sentence the two listeners heard differently only after saying which one is right. */
 export class LiveListening {
   readonly runs = new Map<string, MedListenRun>();
   constructor(private readonly med: LiveMed, private readonly now: () => number) {}
   start(id: string, by: string, p: string, said_yes: boolean): MedR { if (!this.med.can(by, "note")) return mjNo("role"); if (!this.med.allows("listening")) return mjNo("not_here_yet"); if (!said_yes) return mjNo("needs_a_yes"); if (this.runs.has(id)) return mjNo("id_taken"); this.runs.set(id, { p, by, from: this.now(), lines: [], state: "on", signed: null }); return { ok: true }; }
-  hear(id: string, l: MedLine): MedR { const r = this.runs.get(id); if (!r || r.state !== "on") return mjNo("not_listening"); r.lines.push(l); return { ok: true }; }
+  hear(id: string, l: MedLine): MedR { const r = this.runs.get(id); if (!r || r.state !== "on") return mjNo("not_listening"); if (l.other !== undefined && l.text !== undefined && medSame(l.text, l.other)) delete l.other; r.lines.push(l); return { ok: true }; }
   /** When the person says stop, what was heard goes at once; when the visit ends it waits for the signature. */
   stop(id: string, person_asked = false): MedR { const r = this.runs.get(id); if (!r || r.state !== "on") return mjNo("not_listening"); if (person_asked) this.drop(r); else r.state = "stopped"; return { ok: true }; }
+  /** The clinician throws away everything that was heard. */
+  forget(id: string, by: string): MedR { const r = this.runs.get(id); if (!r || r.state === "gone") return mjNo("not_listening"); if (by !== r.by) return mjNo("role"); this.drop(r); return { ok: true }; }
+  /** The clinician says which of the two is right, or writes it themselves. */
+  settle(id: string, by: string, line: string, right: "first" | "second" | { text: string }): MedR { const r = this.runs.get(id), l = r?.lines.find((x) => x.id === line); if (!r || !l || l.text === undefined) return mjNo("unknown"); if (by !== r.by) return mjNo("role"); if (typeof right === "object") { if (!right.text.trim()) return mjNo("empty"); l.text = right.text.trim(); l.fixed = true; } else if (right === "second") { if (l.other === undefined) return mjNo("unknown"); l.text = l.other; } delete l.other; return { ok: true }; }
+  keep(id: string, by: string, line: string, on = true): MedR { const r = this.runs.get(id), l = r?.lines.find((x) => x.id === line); if (!r || !l || l.text === undefined) return mjNo("unknown"); if (by !== r.by) return mjNo("role"); if (on && l.other !== undefined) return mjNo("which_one"); l.kept = on; return { ok: true }; }
+  /** The note from the sentences that were kept, word for word, in the order they were said. */
+  signKept(id: string, by: string, own = ""): MedR<{ note: string }> { const r = this.runs.get(id); if (!r) return mjNo("not_ready"); return this.sign(id, by, r.lines.filter((l) => l.kept).map((l) => ({ say: l.who, value: l.text!, source: l.id })), own); }
   draft(id: string, facts: readonly MedFact[]): MedR<ReturnType<typeof medDraft>> { const r = this.runs.get(id); if (!r || r.state === "gone") return mjNo("not_listening"); if (!this.med.allows("assistant_draft")) return mjNo("not_here_yet"); return { ok: true, ...medDraft(facts, this.heard(r)) }; }
   /** Only the clinician of the visit signs, only facts that match what was heard; what they add themselves is their own words. */
   sign(id: string, by: string, facts: readonly MedFact[], own = ""): MedR<{ note: string }> {
@@ -76,7 +89,7 @@ export class LiveListening {
   }
   /** What nobody signed is deleted too. */
   tick(): number { let n = 0; for (const r of this.runs.values()) if (r.state !== "gone" && this.now() - r.from >= HEALTH_REG.listening.hours * 60) { this.drop(r); n++; } return n; }
-  private heard(r: MedListenRun): Record<string, string> { return Object.fromEntries(r.lines.filter((l) => l.fact).map((l) => [l.id, l.fact!.value])); }
+  private heard(r: MedListenRun): Record<string, string> { return Object.fromEntries(r.lines.filter((l) => l.fact || (l.text !== undefined && l.other === undefined)).map((l) => [l.id, l.fact?.value ?? l.text!])); }
   private drop(r: MedListenRun): void { r.lines = []; r.state = "gone"; }
 }
 

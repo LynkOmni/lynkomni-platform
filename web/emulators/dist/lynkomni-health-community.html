@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PgJuEWSaZGDDKjMISo4Opp59SVW6k3G00O1yZgpMf9k='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-FuiyKz654R0xROke8zDskb+hy1vMk0WKgUzSpytZST4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Visits on LynkMobile</title>
 <meta name="description" content="Interactive emulator of a community health worker's phone: the day's homes, danger signs, sending people to the clinic, vaccines from the cool box and the team, all with no internet.">
@@ -10869,6 +10869,10 @@ const MED_SAMPLE_TESTS = [
 const MED_SAMPLE_LIMITS = { potassium: { low: 30, high: 60 }, haemoglobin: { low: 70 } };
 const medSampleTest = (id) => MED_SAMPLE_TESTS.find((x) => x.id === id) ?? MED_SAMPLE_TESTS[0];
 const MED_SAMPLE_HOMES = { signs: [{ id: "wake", who: "all" }, { id: "breath", who: "all" }, { id: "feed", who: "child" }, { id: "fits", who: "child" }, { id: "bleed", who: "pregnant" }, { id: "head", who: "pregnant" }], child_days: 1826, visit_days: 30, retry: 720, look_again: 1440, back_after: 2880, vaccines: [{ vaccine: "Measles", dose: 1, day: 270 }, { vaccine: "Measles", dose: 2, day: 450 }], gap_days: 28 };
+const MED_SAMPLE_TALK = {
+    en: [{ who: "person", text: "I have had a cough for three days." }, { who: "person", text: "I have no fever." }, { who: "person", text: "It gets worse at night.", other: "It gets worse at nine." }, { who: "clinician", text: "Drink a lot of water and rest." }, { who: "clinician", text: "Please come back in two weeks." }],
+    fr: [{ who: "person", text: "Je tousse depuis trois jours." }, { who: "person", text: "Je n'ai pas de fièvre." }, { who: "person", text: "C'est pire la nuit.", other: "C'est pire à midi." }, { who: "clinician", text: "Buvez beaucoup d'eau et reposez-vous." }, { who: "clinician", text: "Revenez dans deux semaines." }],
+};
 
 // ---- ts/src/readaloud.js
 

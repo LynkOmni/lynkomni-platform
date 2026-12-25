@@ -157,5 +157,19 @@
  "hc_last_visit": "Last visit: {day}",
  "hc_born": "Born (day, or only the year)",
  "hc_need_born": "Write the day like 1994-05-30, or only the year.",
- "hc_to_line": "Add to the line"
+ "hc_to_line": "Add to the line",
+ "hc_ls": "Listen to the visit",
+ "hc_ls_yes": "The person said yes",
+ "hc_ls_ask": "Ask the person first.",
+ "hc_ls_start": "Start listening",
+ "hc_ls_on": "Listening. The sound is not kept.",
+ "hc_ls_end": "The visit is over",
+ "hc_ls_stop": "The person says stop",
+ "hc_ls_keep_note": "Keep only what is right. Nothing else goes into the note.",
+ "hc_ls_keep": "Keep",
+ "hc_ls_which": "Heard in two ways. Which one is right?",
+ "hc_ls_drop": "Delete everything heard",
+ "hc_ls_gone": "What was heard is deleted.",
+ "hc_ls_net": "Listening needs the internet. Write the note by hand.",
+ "hc_ls_lang": "Not ready in this language yet. Write the note by hand."
 }

@@ -25,6 +25,7 @@ from contract.tools.validate_contract import uuid7
 from core import health_cloud as H
 from core import health_rules as HR
 from core.secrethash import lookup_digest
+from services import speech
 
 DAY = 86_400
 
@@ -57,9 +58,10 @@ def _h(x):
 
 
 class HealthCloud:
-    def __init__(s, p, key=None, now=time.time, rail=None, countries=None, first_patient=None, stores=()):
+    def __init__(s, p, key=None, now=time.time, rail=None, countries=None, first_patient=None, stores=(), ears=None):
         s.p, s.db, s.now, s._key, s._cipher, s.rail = p, p.c.store.db, now, key, None, rail or SandboxRail()
         s.countries = countries                            # only for tests: country -> its confirmed answers; otherwise the country packs (core/health_rules.py)
+        s.ears = ears or speech.SandboxSpeech()            # LynkOmni's own speech engine once it is installed (ledger later item visit_speech_engine)
         s.stores = frozenset(stores)                       # the countries in which LynkOmni keeps health records; none before the cloud account
         s._first = first_patient
         s.db.executescript("""
@@ -292,6 +294,31 @@ class HealthCloud:
         if H.KINDS[op["kind"]].get("by") == "person":
             return "not_the_person"
         return None if H.may_write(op, w[0], s.role_at(place, op["by"], op["at"] * 60)) else "role"
+
+    def listen(s, device, by, lang, said_yes, sound, now=None):
+        """A piece of a visit's sound becomes sentences for the clinician's own device. The sound and the words are kept nowhere here; only
+        how many seconds were heard is counted, for the plan. The device forgets the words when the note is signed (ts/src/medjourney.ts)."""
+        t = s._t(now)
+        dev = s._device(device, t)
+        if dev["kind"] != "staff" or s.role_at(dev["place"], by, t) not in H.CARE["can"]["note"]:
+            raise PermissionError("role")
+        s._need(dev["place"], "listening")
+        if said_yes is not True:
+            raise PermissionError("needs_a_yes")
+        if not speech.may_listen(lang, s._place(dev["place"])["practice"]):
+            raise PermissionError("language")
+        seconds = -(-len(sound) // (2 * speech.RATE))
+        if not seconds or len(sound) % 2 or seconds > speech.REG["sound"]["most_at_once_s"]:
+            raise ValueError("sound")
+        out = s.ears.sentences(sound, lang)
+        s.db.execute("insert into hc_count values(?,?) on conflict(what) do update set n=n+?", (f"heard/{dev['place']}/{_day(t)[:7]}", seconds, seconds))
+        s.db.commit()
+        return out
+
+    def heard_minutes(s, place, month):
+        """Whole minutes listened to in one month (YYYY-MM), for the plan and its extras."""
+        r = s.db.execute("select n from hc_count where what=?", (f"heard/{place}/{month}",)).fetchone()
+        return -(-(r[0] if r else 0) // 60)
 
     def set_aside(s, place, by, now=None):
         """For the clinical lead: what did not fit, and why. The oldest first."""

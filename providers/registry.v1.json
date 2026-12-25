@@ -4531,6 +4531,21 @@
    "blocks_note": "real patients in that country, and each part whose answer is missing"
   },
   {
+   "id": "visit_speech_engine",
+   "name": "LynkMedix's listening: LynkOmni's own speech engine on its own computer",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The engine works and is measured (catalog/speech.v1.json), but there is no server to run it on yet (owner action, Google Cloud account), and no language has been tried with real people. Until then the cloud answers with SandboxSpeech, and languages are for practice only.",
+   "placeholders": [
+    {
+     "file": "services/speech.py",
+     "token": "SANDBOX"
+    }
+   ],
+   "done_when": "The engine runs on LynkOmni's own server through services/speech.py OwnSpeech; and for each language real people of that language, in real rooms and with their written yes, were heard within the gate of catalog/speech.v1.json, and the clinical safety officer agreed.",
+   "blocks_note": "listening to a real visit"
+  },
+  {
    "id": "chat_file_storage",
    "name": "LynkOmni's own storage for files sent in chats, in each data region",
    "blocks": [],
