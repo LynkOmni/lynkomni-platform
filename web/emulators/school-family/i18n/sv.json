@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "{name} har markerats som frånvarande i dag.",
+  "fam_absent_how": "Ring skolan om det inte stämmer.",
+  "fam_agree": "Det du har godkänt",
+  "fam_best": "Bästa ämne: {subject}",
+  "fam_down": "{subject}: ned {share}",
+  "fam_eve": "Dagen före provet",
+  "fam_fetch": "Vem som får hämta {name}",
+  "fam_grow": "Mest utrymme att växa: {subject}",
+  "fam_no_card": "Det finns inget betygskort att se ännu.",
+  "fam_no_exams": "Inga prov är planerade.",
+  "fam_no_place": "Skolan visar aldrig var ett barn är.",
+  "fam_nothing": "Det finns inget att se här.",
+  "fam_pay_wait": "Väntar på betalningsleverantören. Det räknas när de bekräftar.",
+  "fam_plan": "Studieplan",
+  "fam_plan_note": "Ett förslag utifrån provdagarna och betygen hittills. Flytta dagarna som du vill.",
+  "fam_rest": "Dagar utan plugg",
+  "fam_sample": "Exempelfamilj. Inget här är på riktigt.",
+  "fam_stop": "Ta tillbaka",
+  "fam_title": "Mina barn i skolan",
+  "fam_up": "{subject}: upp {share}",
+  "fam_yes": "Jag godkänner"
+ }
+}

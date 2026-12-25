@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "Ma hiányzást írtak be: {name}.",
+  "fam_absent_how": "Hívja fel az iskolát, ha ez nem helyes.",
+  "fam_agree": "Amihez hozzájárult",
+  "fam_best": "Legjobb tantárgy: {subject}",
+  "fam_down": "{subject}: {share} romlás",
+  "fam_eve": "A vizsga előtti nap",
+  "fam_fetch": "Ki viheti haza: {name}",
+  "fam_grow": "Itt lehet a legtöbbet fejlődni: {subject}",
+  "fam_no_card": "Még nincs megtekinthető bizonyítvány.",
+  "fam_no_exams": "Nincs tervezett vizsga.",
+  "fam_no_place": "Az iskola soha nem mutatja meg, hol van egy gyermek.",
+  "fam_nothing": "Itt nincs mit megnézni.",
+  "fam_pay_wait": "Várunk a fizetési szolgáltatóra. Akkor számít, ha ők megerősítik.",
+  "fam_plan": "Tanulási terv",
+  "fam_plan_note": "Javaslat a vizsganapok és az eddigi jegyek alapján. Helyezze át a napokat, ahogy szeretné.",
+  "fam_rest": "Napok tanulás nélkül",
+  "fam_sample": "Mintacsalád. Itt semmi sem valódi.",
+  "fam_stop": "Visszavonás",
+  "fam_title": "Gyermekeim az iskolában",
+  "fam_up": "{subject}: {share} javulás",
+  "fam_yes": "Beleegyezem"
+ }
+}

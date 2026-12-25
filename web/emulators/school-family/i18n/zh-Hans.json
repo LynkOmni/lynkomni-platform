@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "{name} 今天被记为缺席。",
+  "fam_absent_how": "如果不对，请致电学校。",
+  "fam_agree": "您同意的事项",
+  "fam_best": "最好的科目：{subject}",
+  "fam_down": "{subject}下降了 {share}",
+  "fam_eve": "考试前一天",
+  "fam_fetch": "谁可以接走 {name}",
+  "fam_grow": "进步空间最大的科目：{subject}",
+  "fam_no_card": "还没有可查看的成绩单。",
+  "fam_no_exams": "没有安排考试。",
+  "fam_no_place": "学校绝不显示孩子在哪里。",
+  "fam_nothing": "这里没有可查看的内容。",
+  "fam_pay_wait": "正在等待支付服务商。对方确认后才算已付。",
+  "fam_plan": "学习计划",
+  "fam_plan_note": "根据考试日期和目前的分数给出的建议。日子可以随意调整。",
+  "fam_rest": "不学习的日子",
+  "fam_sample": "示例家庭。这里没有真实信息。",
+  "fam_stop": "撤回",
+  "fam_title": "我在校的孩子",
+  "fam_up": "{subject}上升了 {share}",
+  "fam_yes": "我同意"
+ }
+}

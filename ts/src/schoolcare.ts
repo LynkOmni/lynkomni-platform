@@ -38,6 +38,21 @@ export class LiveSchoolCare {
     if (!l || !(g || (l.adult && who === learner))) return skNo("not_allowed");
     this.agreed.add(`${what}:${learner}`); return { ok: true };
   }
+  agreedTo(learner: string, what: "health" | "bus"): boolean { return this.agreed.has(`${what}:${learner}`); }
+  /** Agreeing can be taken back at any time by whoever may agree: the health notes go, or the learner leaves the bus list. A trip that is
+   *  running is finished first, so nobody is left on a bus without a list. */
+  stopAgree(who: string, learner: string, what: "health" | "bus"): ScRes {
+    const l = this.school.learner(learner), g = this.school.guardians.some((x) => x.learner === learner && x.person === who && x.limit === "none");
+    if (!l || !(g || (l.adult && who === learner))) return skNo("not_allowed");
+    if (what === "bus") { if (this.trips.some((x) => !x.ended && x.on[learner] && !x.off[learner])) return skNo("someone_on_board"); for (const r of this.routes) r.riders = r.riders.filter((y) => y.learner !== learner); }
+    else this.notes = this.notes.filter((x) => x.learner !== learner);
+    this.agreed.delete(`${what}:${learner}`); return { ok: true };
+  }
+  /** Whoever named someone who may fetch a learner takes that back. */
+  unname(guardian: string, learner: string, person: string): ScRes {
+    const n = this.collectors.length; this.collectors = this.collectors.filter((c) => !(c.learner === learner && c.person === person && c.by === guardian));
+    return this.collectors.length < n ? { ok: true } : skNo("not_allowed");
+  }
   addNote(by: string, d: { learner: string; kind: SkHealth; what: string; act: string; foods?: string[] }): ScRes {
     if (!this.school.can(by, SCC.health.write)) return skNo("not_allowed");
     if (!this.school.learner(d.learner)) return skNo("no_learner");

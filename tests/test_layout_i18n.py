@@ -465,6 +465,7 @@ DEVICES = {
     "health-pharmacy": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-ward": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-my": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "school-family": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-map": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-tracker-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "sentry-control-room": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

@@ -249,6 +249,12 @@
    "file_kb": 1950,
    "file_kb_reason": "New (MED, build section 9C), 24 December 2026: the clinic's staff tablet with the clinic engine and the staff PIN, with the shared device parts and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
+  "school-family": {
+   "first_tap": "[data-act=\"view:card\"]",
+   "root": "#screen",
+   "file_kb": 1750,
+   "file_kb_reason": "New on 25 December 2026 (section 9B, lane M4): LynkSchool on a guardian's own phone with the school, care, fees and timetable engines, its 21 words and the school words it names in all 51 language packs."
+  },
   "health-my": {
    "first_tap": "[data-act=\"view:card\"]",
    "root": "#screen",

@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "{name} bugün yok yazıldı.",
+  "fam_absent_how": "Bu doğru değilse okulu arayın.",
+  "fam_agree": "Onay verdikleriniz",
+  "fam_best": "En iyi ders: {subject}",
+  "fam_down": "{subject}: {share} düştü",
+  "fam_eve": "Sınavdan önceki gün",
+  "fam_fetch": "{name} için kimler gelebilir",
+  "fam_grow": "En çok gelişebileceği ders: {subject}",
+  "fam_no_card": "Henüz görülecek karne yok.",
+  "fam_no_exams": "Planlanmış sınav yok.",
+  "fam_no_place": "Okul, çocuğun nerede olduğunu asla göstermez.",
+  "fam_nothing": "Burada görülecek bir şey yok.",
+  "fam_pay_wait": "Ödeme sağlayıcısı bekleniyor. Onayladıklarında sayılır.",
+  "fam_plan": "Çalışma planı",
+  "fam_plan_note": "Sınav günlerine ve bugüne kadarki notlara göre bir öneri. Günleri dilediğiniz gibi değiştirin.",
+  "fam_rest": "Çalışılmayan günler",
+  "fam_sample": "Örnek aile. Buradaki hiçbir şey gerçek değil.",
+  "fam_stop": "Geri al",
+  "fam_title": "Okuldaki çocuklarım",
+  "fam_up": "{subject}: {share} arttı",
+  "fam_yes": "Kabul ediyorum"
+ }
+}

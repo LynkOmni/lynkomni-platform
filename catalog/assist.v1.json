@@ -2199,7 +2199,7 @@
    "verify": "none",
    "undo": null,
    "build_section": "9B",
-   "status": "planned",
+   "status": "built",
    "note": "LynkSchool: explains a report card simply to a guardian who may see it: the best subject, the one with most room, what moved and how often the learner came; never compared with another learner and never why",
    "offline": "device"
   },
@@ -2217,7 +2217,7 @@
    "verify": "none",
    "undo": null,
    "build_section": "9B",
-   "status": "planned",
+   "status": "built",
    "note": "LynkSchool: a revision plan from the exam days and the marks so far; the learner moves days as they like and it promises no mark",
    "offline": "device"
   }

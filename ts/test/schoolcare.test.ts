@@ -83,3 +83,12 @@ test("who eats for free stays private, and a late book keeps nobody from anythin
   c.day = "2026-09-11"; assert.deepEqual(k.late().map((x) => x.id), [l]); assert.ok(k.serve("off", ana, "lunch", ["rice"]).ok);
   k.giveBack("ta", l); assert.equal(k.late().length, 0); assert.ok(k.lend("ta", "Atlas 14", bo, "2026-09-20").ok);
 });
+
+test("a guardian takes an agreement back: the notes go, the bus list too, but never in the middle of a ride", () => {
+  const { k, ana } = make(); k.agree("Ana-mum", ana, "health"); k.agree("Ana-mum", ana, "bus"); k.addNote("nur", { learner: ana, kind: "allergy", what: "Nuts", act: "No nuts", foods: ["nuts"] });
+  const r = k.addRoute("off", "River", ["Market"]).id!; k.addRider("off", r, ana, 0); const x = k.startTrip("dri", r, "to_school").id!; k.getOn(x, "dri", ana);
+  assert.equal(k.stopAgree("Bo-mum", ana, "bus").why, "not_allowed"); assert.equal(k.stopAgree("Ana-mum", ana, "bus").why, "someone_on_board");
+  k.getOff(x, "dri", ana); assert.ok(k.stopAgree("Ana-mum", ana, "bus").ok); assert.equal(k.routes[0]!.riders.length, 0); assert.equal(k.addRider("off", r, ana, 0).why, "not_agreed");
+  assert.ok(k.stopAgree("Ana-mum", ana, "health").ok); assert.equal(k.notes.length, 0);
+  k.name("Ana-mum", ana, "uncle"); assert.equal(k.unname("Bo-mum", ana, "uncle").why, "not_allowed"); assert.ok(k.unname("Ana-mum", ana, "uncle").ok); assert.ok(!k.mayCollect(ana, "uncle"));
+});

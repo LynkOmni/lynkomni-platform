@@ -599,6 +599,61 @@
    "billed": "inside_own_plan",
    "status": "built",
    "code": "services/partner_watch.py PartnerWatch.check"
+  },
+  {
+   "id": "school.fetch",
+   "service": "lynkschool",
+   "group": "people",
+   "what": "Whether a person may take a learner home: named by a guardian and not kept away, answered with yes or no only",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "named": "passed",
+    "not_named": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/schoolchecks.ts skFetchCheck"
+  },
+  {
+   "id": "school.roll_call",
+   "service": "lynkschool",
+   "group": "people",
+   "what": "An emergency roll call at a school: everyone seen, still looking, or ended with someone nobody saw",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "all_found": "passed",
+    "looking": "waiting",
+    "ended_missing": "please_check"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/schoolchecks.ts skRollCheck"
+  },
+  {
+   "id": "school.meal",
+   "service": "lynkschool",
+   "group": "people",
+   "what": "A school meal against what a learner must not eat",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "fine": "passed",
+    "must_not_eat": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/schoolchecks.ts skMealCheck"
   }
  ],
  "planned": [

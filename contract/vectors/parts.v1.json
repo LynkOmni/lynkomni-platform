@@ -19940,6 +19940,48 @@
    ]
   },
   {
+   "host": "account.lynkomni.com",
+   "path": "/school/cards",
+   "trail": [
+    "/",
+    "/school",
+    "/school/cards"
+   ],
+   "up": "/school",
+   "siblings": [
+    "/school/plan",
+    "/school/fees"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/school/plan",
+   "trail": [
+    "/",
+    "/school",
+    "/school/plan"
+   ],
+   "up": "/school",
+   "siblings": [
+    "/school/cards",
+    "/school/fees"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/school/fees",
+   "trail": [
+    "/",
+    "/school",
+    "/school/fees"
+   ],
+   "up": "/school",
+   "siblings": [
+    "/school/cards",
+    "/school/plan"
+   ]
+  },
+  {
    "host": "shop.lynkomni.com",
    "path": "/{username}",
    "trail": [
