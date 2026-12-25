@@ -455,6 +455,8 @@ html { font-size: 100%; }
    column. */
 :is(.dg-wrap, .acl-wrap, .of-table-wrap, .dg-paste, .acl-acts, .rows-wide) { grid-column: 1 / -1; flex-basis: 100%; }
 :is(div, section, form, fieldset) > table { grid-column: 1 / -1; flex-basis: 100%; }
+/* The buttons of one line in a list stand at its end while they fit. */
+.rows li > .acl-acts { flex-basis: auto; }
 
 /* MENU ORDER (owner rule 2026-12-18): the parts of a long list (ts/src/menuorder.ts) and the drop-down letter headings
    (ts/src/chooser.ts). Tokens only; logical sides so right-to-left runs from the start side and the strip sits on the end side. */

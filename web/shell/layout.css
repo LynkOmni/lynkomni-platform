@@ -4,3 +4,5 @@
    column. */
 :is(.dg-wrap, .acl-wrap, .of-table-wrap, .dg-paste, .acl-acts, .rows-wide) { grid-column: 1 / -1; flex-basis: 100%; }
 :is(div, section, form, fieldset) > table { grid-column: 1 / -1; flex-basis: 100%; }
+/* The buttons of one line in a list stand at its end while they fit. */
+.rows li > .acl-acts { flex-basis: auto; }
