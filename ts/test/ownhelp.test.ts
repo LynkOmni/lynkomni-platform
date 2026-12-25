@@ -35,6 +35,10 @@ test("two people never answer at once, and a message sent twice after no interne
   assert.equal(D.say("ama", id, "Yes, five bags are ready", MON + 3, 2, "laptop-1").ok, true); D.say("ama", id, "Yes, five bags are ready", MON + 9, 2, "laptop-1"); D.write("jean", id, "Five bags please", MON + 9, "phone-2");
   assert.equal(D.find(id)!.messages.length, 3);
 });
+test("the same ready words to two customers in the same minute reach both", () => {
+  const D = desk(), a = ask(D, "jean", "Late", MON), b = ask(D, "kofi", "Late", MON); D.assign(MON); for (const id of [a, b]) assert.equal(D.say("ama", id, "It leaves at five", MON + 1, 1).ok, true); assert.deepEqual([a, b].map((id) => D.find(id)!.messages.length), [2, 2]);
+  D.say("ama", a, "It leaves at five", MON + 1, 2); assert.equal(D.find(a)!.messages.length, 2);          // pressed twice: once
+});
 test("the right person first: the kind of question, the language, passed once, then the lead to the end", () => {
   const D = desk(); D.setOnline("ama", false, MON);
   const money = D.addTeam("ama", { name: "Money" }, MON).id!, k = D.addKind("ama", { name: "Refund", team: money, words: ["money back", "remboursement"] }, MON).id!; D.addKind("ama", { name: "Opening hours", team: "t1", words: ["open"] }, MON);

@@ -425,7 +425,7 @@ class OwnHelp:
 
     def say(s, by, id_, text, at, read, origin=None):
         """An answer. read: how many messages the writer had seen; one answered since is held until they read it."""
-        origin = origin if origin is not None else f"{by}:{at}:{text}"; t = s.sees(by, id_)
+        origin = origin if origin is not None else f"{by}:{id_}:{at}:{text}"; t = s.sees(by, id_)
         if not t: mine = s.find(id_); return no("own_ticket" if mine and mine["customer"] == by else "not_found")
         if origin in s.seen: return yes(id_)
         if not text.strip(): return no("empty")
@@ -455,7 +455,7 @@ class OwnHelp:
 
     def write(s, customer, id_, text, at, origin=None):
         """The customer writes again: it goes on with the same helper; a solved ticket opens again within fourteen days, later a new one is tied to it."""
-        origin = origin if origin is not None else f"{customer}:{at}:{text}"; t = s.find(id_)
+        origin = origin if origin is not None else f"{customer}:{id_}:{at}:{text}"; t = s.find(id_)
         if not t or t["customer"] != customer: return no("not_found")
         if origin in s.seen: return yes(id_)
         if not text.strip(): return no("empty")

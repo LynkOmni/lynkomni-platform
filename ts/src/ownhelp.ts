@@ -253,7 +253,7 @@ export class OwnHelpDesk {
   /** The ticket as this helper may see it: their teams and brands; nobody ever reads their own as staff. */
   sees(by: string, id: string): OhTicket | null { const t = this.find(id), p = this.person(by); if (!t || !p || t.customer === by || (p.brands && !p.brands.includes(t.brand))) return null; return this.may(by, "review") || p.teams.includes(t.team) || t.helper === by || t.asks.some((a) => p.teams.includes(a.team)) ? t : null; }
   /** An answer. `read`: how many messages the writer had seen; one answered since is held until they read it. */
-  say(by: string, id: string, text: string, at: number, read: number, origin = `${by}:${at}:${text}`): OhRes {
+  say(by: string, id: string, text: string, at: number, read: number, origin = `${by}:${id}:${at}:${text}`): OhRes {
     const t = this.sees(by, id); if (!t) return { ok: false, why: this.find(id)?.customer === by ? "own_ticket" : "not_found" }; if (this.seen.has(origin)) return { ok: true, id }; if (!text.trim()) return { ok: false, why: "empty" }; if (t.helper !== by) return { ok: false, why: "not_yours" }; if (!this.isOpen(t)) return { ok: false, why: "step" };
     if (t.messages.slice(read).some((m) => m.from === "customer" || (m.from === "helper" && m.who !== by))) return { ok: false, why: "answered_since" };
     this.seen.add(origin); t.messages.push({ from: "helper", who: by, text: this.clean(text.trim()), at, origin }); if (t.answered === null) t.answered = at; return { ok: true, id };
@@ -262,7 +262,7 @@ export class OwnHelpDesk {
   note(by: string, id: string, text: string, at: number): OhRes { const t = this.sees(by, id); if (!t) return { ok: false, why: "not_found" }; if (!text.trim()) return { ok: false, why: "empty" }; t.messages.push({ from: "note", who: by, text: this.clean(text.trim()), at, origin: `${by}:${at}:note` }); return { ok: true, id }; }
   waitFor(by: string, id: string, at: number): OhRes { const t = this.sees(by, id); if (!t) return { ok: false, why: "not_found" }; if (t.helper !== by) return { ok: false, why: "not_yours" }; if (t.step !== "with_helper" || t.answered === null) return { ok: false, why: "step" }; t.step = "for_customer"; t.paused = at; t.steps.push({ at, by, what: "for_customer" }); return { ok: true, id }; }
   /** The customer writes again: it goes on with the same helper; a solved ticket opens again within fourteen days, later a new one is tied to it. */
-  write(customer: string, id: string, text: string, at: number, origin = `${customer}:${at}:${text}`): OhRes {
+  write(customer: string, id: string, text: string, at: number, origin = `${customer}:${id}:${at}:${text}`): OhRes {
     const t = this.find(id); if (!t || t.customer !== customer) return { ok: false, why: "not_found" }; if (this.seen.has(origin)) return { ok: true, id }; if (!text.trim()) return { ok: false, why: "empty" };
     if (t.step === "closed" || (t.solved !== null && at - t.solved > OH.reopen_minutes)) return this.open({ customer, name: t.name, way: t.way, text, lang: t.lang, at, brand: t.brand, kind: t.kind, origin, after: t.id });
     this.seen.add(origin); t.messages.push({ from: "customer", who: customer, text: this.clean(text.trim()), at, origin });
