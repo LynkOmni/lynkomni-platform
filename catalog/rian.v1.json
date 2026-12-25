@@ -593,6 +593,26 @@
    "disk_gb": 4,
    "state": "to_test",
    "note": "For the person's own phone, tablet or computer. Sizes are placeholders until it is measured on real phones."
+  },
+  {
+   "id": "qwen3guard-0.6b",
+   "for": "guard",
+   "licence": "apache-2.0",
+   "repo": "Qwen/Qwen3Guard-Gen-0.6B",
+   "memory_gb": 2,
+   "disk_gb": 1,
+   "state": "to_test",
+   "note": "The second look at harmful words. Its maker names 119 languages."
+  },
+  {
+   "id": "qwen3guard-4b",
+   "for": "guard",
+   "licence": "apache-2.0",
+   "repo": "Qwen/Qwen3Guard-Gen-4B",
+   "memory_gb": 4,
+   "disk_gb": 3,
+   "state": "to_test",
+   "note": "The larger one of the same maker, for a server."
   }
  ],
  "prompts": {

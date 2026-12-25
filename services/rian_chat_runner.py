@@ -19,7 +19,7 @@ class ChatModel:
         self.open = urllib.request.build_opener(urllib.request.ProxyHandler({}))      # never through a proxy
 
     def ask(self, prompt, more=None):
-        body = {"messages": [{"role": "system", "content": prompt["system"]}] + prompt["messages"], "temperature": 0.3, "max_tokens": self.max_tokens, "stream": True, "chat_template_kwargs": {"enable_thinking": False}, **(more or {})}
+        body = {"messages": ([{"role": "system", "content": prompt["system"]}] if prompt["system"] else []) + prompt["messages"], "temperature": 0.3, "max_tokens": self.max_tokens, "stream": True, "chat_template_kwargs": {"enable_thinking": False}, **(more or {})}
         req = urllib.request.Request(self.url, json.dumps(body).encode("utf-8"), {"Content-Type": "application/json"})
         with self.open.open(req, timeout=self.timeout) as r:
             for line in r:

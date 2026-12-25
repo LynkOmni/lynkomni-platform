@@ -38,9 +38,10 @@ class _Clean:
 
 
 class Server:
-    """model: a chat model on this very machine; switches(): the targets switched off at the moment; clock(): seconds; today(country): YYYY-MM-DD there."""
-    def __init__(self, db, model, ceiling, switches, clock, today, volt=(), rules=SERVER):
+    """model: a chat model on this very machine; switches(): the targets switched off at the moment; guard: services/rian_guard.py Guard, the second look; clock(): seconds; today(country): YYYY-MM-DD there."""
+    def __init__(self, db, model, ceiling, switches, clock, today, volt=(), rules=SERVER, guard=None):
         self.db, self.model, self.ceiling, self.switches, self.clock, self.today, self.volt, self.rules = db, _Clean(model), ceiling, switches, clock, today, tuple(volt), rules
+        self.guard = guard
         self.ring, self.running, self.line, self.held, self.n = threading.Condition(), 0, [], {}, 0
         self.awake_since, self.counted, self.last, self.rest = None, None, None, 0
         db.execute("create table if not exists rian_use(account text primary key, meter text not null)")
@@ -129,9 +130,16 @@ class Server:
                 return {"ok": False, "why": "stopped" if got else "busy"}
             self.running += 1
             self.ring.notify_all()
+        found = []
         r = {"answered": False, "why": "machine"}
         try:
-            r = rian_chat_runner.answer(chat, self.model, subject, lang_name, "volt", "lynkomni_server", records, stopped, shown)
+            found = self.guard.flags(clean(last), ask["lang"]) if self.guard else []
+            if not found:
+                r = rian_chat_runner.answer(chat, self.model, subject, lang_name, "volt", "lynkomni_server", records, stopped, shown)
+                said = chat["turns"][-1]["text"]
+                if r["answered"] and self.guard and self.guard.flags(said, ask["lang"]):
+                    chat["turns"][-1].update(text="", state="held", check="held")
+                    r = {"answered": False, "why": "held"}
         finally:
             with self.ring:
                 self.running -= 1
@@ -142,6 +150,8 @@ class Server:
                     rian_choice.count(m, plan, question_id, "volt", True, self.today(ask["country"]))
                     self._keep(account, m)
                 self._leave(account, question_id)
+        if found:                                                             # a sign of self-harm is never refused: the page with people who can help comes instead of an answer
+            return {"ok": False, "why": "help" if "self_harm" in found else "harmful"}
         return {"ok": r["answered"], "why": r["why"] if not r["answered"] else None}
 
     def _leave(self, account, question_id):
