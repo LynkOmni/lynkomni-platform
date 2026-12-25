@@ -1893,6 +1893,184 @@
    ],
    "working": "300,000 - 45,000",
    "set": "tenth"
+  },
+  {
+   "id": "boat",
+   "question": "What does the group pay for the boat?",
+   "docs": [
+    {
+     "name": "Prices",
+     "text": "The boat costs 80,000 RWF for the first 3 hours. Each further hour, also one only begun, costs 15,000 RWF."
+    },
+    {
+     "name": "Booking",
+     "text": "The group was out for 4 hours and 25 minutes. They are 9 people."
+    }
+   ],
+   "expect": [
+    "110000"
+   ],
+   "working": "80,000 + 2 x 15,000",
+   "set": "eleventh"
+  },
+  {
+   "id": "pound",
+   "question": "How many RWF does the traveller pay?",
+   "docs": [
+    {
+     "name": "Board",
+     "text": "British pound: we buy at 1,740 RWF and sell at 1,825 RWF.\nEuro: we buy at 1,510 RWF and sell at 1,580 RWF."
+    },
+    {
+     "name": "Counter",
+     "text": "The traveller takes 400 pounds. A receipt costs nothing. The service costs 2,500 RWF."
+    }
+   ],
+   "expect": [
+    "732500"
+   ],
+   "working": "400 x 1,825 + 2,500",
+   "set": "eleventh"
+  },
+  {
+   "id": "flowers",
+   "question": "How much did the stand gain on the roses in all?",
+   "docs": [
+    {
+     "name": "Note",
+     "text": "The stand bought 200 roses at 300 RWF each. 25 withered. The other 175 were sold at 550 RWF each."
+    }
+   ],
+   "expect": [
+    "36250"
+   ],
+   "working": "175 x 550 - 200 x 300",
+   "set": "eleventh"
+  },
+  {
+   "id": "versicherung",
+   "question": "Was kostet die Versicherung von Februar bis September insgesamt, beide Monate eingeschlossen?",
+   "docs": [
+    {
+     "name": "Police",
+     "text": "Die Versicherung kostet 18.000 RWF im Monat. Ab Juni sinkt der Beitrag um 10 Prozent."
+    }
+   ],
+   "expect": [
+    "136800"
+   ],
+   "working": "4 x 18,000 + 4 x 16,200",
+   "set": "eleventh"
+  },
+  {
+   "id": "cajas",
+   "question": "¿Cuántas cajas llenas salen de la cosecha?",
+   "docs": [
+    {
+     "name": "Cosecha",
+     "text": "La cosecha es de 640 kilos de tomates. 35 kilos están podridos y se tiran."
+    },
+    {
+     "name": "Caja",
+     "text": "En una caja caben 25 kilos."
+    }
+   ],
+   "expect": [
+    "24"
+   ],
+   "working": "605 / 25 = 24.2, full boxes only",
+   "set": "eleventh"
+  },
+  {
+   "id": "sunday",
+   "question": "How much is Peter paid for the week?",
+   "docs": [
+    {
+     "name": "Contract",
+     "text": "Peter earns 3,000 RWF an hour. Work on a Sunday is paid double."
+    },
+    {
+     "name": "Week 40",
+     "text": "He worked 32 hours from Monday to Friday and 5 hours on Sunday."
+    }
+   ],
+   "expect": [
+    "126000"
+   ],
+   "working": "32 x 3,000 + 5 x 6,000",
+   "set": "eleventh"
+  },
+  {
+   "id": "remise",
+   "question": "Combien coûte la commande en tout ?",
+   "docs": [
+    {
+     "name": "Tarif",
+     "text": "Le papier coûte 4 500 FCFA le paquet. À partir de 20 paquets, la remise est de 12 pour cent sur le papier."
+    },
+    {
+     "name": "Commande",
+     "text": "Le client commande 25 paquets. La livraison coûte 3 000 FCFA."
+    }
+   ],
+   "expect": [
+    "102000"
+   ],
+   "working": "25 x 4,500 x 0.88 + 3,000",
+   "set": "eleventh"
+  },
+  {
+   "id": "licence",
+   "question": "When does the driving licence of Jean end?",
+   "docs": [
+    {
+     "name": "File",
+     "text": "Jean's passport ends on 12 May 2029. The licence of his brother ends in 2027. Jean's insurance was paid in March 2026."
+    }
+   ],
+   "expect": [
+    null
+   ],
+   "working": "only the passport's and the brother's dates are named",
+   "set": "eleventh"
+  },
+  {
+   "id": "tiles",
+   "question": "How many boxes of tiles are needed?",
+   "docs": [
+    {
+     "name": "Room",
+     "text": "The room is 6 m long and 4 m wide. A fixed cupboard covers 3 square metres, which get no tiles."
+    },
+    {
+     "name": "Tiles",
+     "text": "One box covers 2 square metres."
+    }
+   ],
+   "expect": [
+    "11"
+   ],
+   "working": "(24 - 3) / 2 = 10.5",
+   "set": "eleventh"
+  },
+  {
+   "id": "refund2",
+   "question": "How much does the shop give back?",
+   "docs": [
+    {
+     "name": "Rule",
+     "text": "Goods brought back within 14 days are paid back in full. Later, 20 percent is kept."
+    },
+    {
+     "name": "Return",
+     "text": "A customer brings back a lamp bought for 45,000 RWF after 18 days."
+    }
+   ],
+   "expect": [
+    "36000"
+   ],
+   "working": "45,000 x 0.8",
+   "set": "eleventh"
   }
  ]
 }

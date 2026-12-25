@@ -42,6 +42,16 @@ SURER = [
     _case("Сколько получит клиент?", ["Доллар: покупка 1 395, продажа 1 450.", "Клиент сдаёт 300 долларов."], [("a", "1 395", 1), ("b", "1 450", 1), ("c", "300", 2)], [("доллары", ""), ("доллары", "")], ["F1 * F3"] * 5),
     _case("兑换多少？", ["美元：买入 1,395，卖出 1,450。", "客人交出 300 美元。"], [("a", "1,395", 1), ("b", "1,450", 1), ("c", "300", 2)], [("美元", ""), ("300 美元", "")], ["F1 * F3"] * 5),
 ]
+WORDS1 = '{"asks":[{"ask":"the fee","kind":"words"}]}'
+PARK = [{"name": "Sign", "text": "The first 2 hours cost 1,000 RWF. Each further hour costs 700 RWF."}, {"name": "Ticket", "text": "The car stood there for 5 hours and 10 minutes."}]
+PARK_READ = '{"facts":[{"name":"first","value":"2","passage":1},{"name":"price","value":"1,000","passage":1},{"name":"further","value":"700","passage":1},{"name":"stood","value":"5","passage":2}]}'
+PARK_QUOTE = '{"quote":"Each further hour costs 700 RWF","passage":1,"say":"It depends."}'
+SURER += [("What is the fee?", PARK, "business_computer", None, [WORDS1] + [PARK_QUOTE] * 3 + [PARK_READ] + [json.dumps({"sum": s}) for s in ss]) for ss in (
+    ["F2 + up(F4 - F1) * F3"] * 5, ["F2", "F3", "F2 + F3", "F1 * F2", "F4"], [""] * 5, ["F2"] * 5)]
+SURER += [
+    ("What is the fee?", PARK, "business_computer", None, ['{"asks":[{"ask":"the fee","kind":"number"},{"ask":"the rule","kind":"words"}]}', PARK_READ] + ['{"sum":"F2 + up(F4 - F1) * F3"}'] * 3 + [PARK_QUOTE] * 3 + ['{"sum":"F2 + up(F4 - F1) * F3"}'] * 3),
+    ("How long is the car there?", PARK, "business_computer", None, [WORDS1] + ['{"quote":"for 5 hours and 10 minutes","passage":2,"say":""}'] * 3 + [PARK_READ] + ['{"sum":"F4"}'] * 5),
+    _case("What is Alice paid?", ["Alice earns 2,400 RWF an hour for the first 40 hours. Hours above 40 are paid at one and a half times that rate.", "She worked 46 hours."], [("rate", "2,400", 1), ("first", "40", 1), ("worked", "46", 2)], [], ["F1 * F2 + (F3 - F2) * F1 * 1.5"] * 5)]
 JOBS = [
     ("What is the margin, and the notice?", DOCS, "business_computer", None, [PLAN, READ, M, "nonsense", '{"sum":"100 * (F1-F2)/F1"}', M, W, W.replace("60 days.", "90 days."), W]),
     ("What is the margin, and the notice?", DOCS, "organisation_server", None, [PLAN, READ, M, '{"sum":"F1-F2"}', '{"sum":"F1/F2"}', M, '{"sum":"F1 + 999"}', '{"quote":"","passage":1}', '{"quote":""}', '{"quote":""}']),

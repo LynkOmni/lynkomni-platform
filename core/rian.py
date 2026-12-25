@@ -167,7 +167,7 @@ def work_out(sum_text, known, allowed=()):
     parts = re.findall(r"\s*([A-Z][0-9]+|up|down|[0-9]+(?:\.[0-9]+)?|[-+*/()])", sum_text)
     if "".join(parts) != re.sub(r"\s+", "", sum_text) or not parts:
         return None
-    ok = {Fraction(c) for c in D["constants"]} | set(allowed)
+    ok = {Fraction(c) for c in D["constants"] + D["halves"]} | set(allowed)
     at = [0]
 
     def peek():
@@ -415,6 +415,8 @@ def take(job, reply, ms=0):
                 a.update(outcome="unsure", why="rate_side")
             elif a["outcome"] == "answered" and a["kind"] == "number" and _rest(job, a):
                 a.update(outcome=None, why=None, rest=[])                    # agreed, but some numbers were left out: looked at once more before it is shown
+        _rule_first(job, a)
+        _words_back(job, a)
         _twice(job, a)
         if job["kept"] and a["kind"] == "number" and a["outcome"] in ("unsure", "not_in_documents"):
             job.update(kept=False, state="reading", read_to=0)              # the kept figures were not enough: read again for this question
@@ -425,6 +427,7 @@ def take(job, reply, ms=0):
         for a in job["asks"]:
             if a["outcome"] is None:
                 a.update(outcome="unsure", why="budget")
+                _words_back(job, a)
     if job["asks"] is not None and all(a["outcome"] for a in job["asks"]):
         job["state"] = "done"
     return job
@@ -742,10 +745,40 @@ def _twice(job, a):
         best = max(c := _score(x)[0], key=lambda k: c[k])
         return best, {f for t in x["tries"] if t["key"] == best for f in re.findall(r"F[0-9]+", t["sum"])}
     for other in job["asks"]:
+        if other is not a and "first" in a and other["kind"] == "number" and other["outcome"] == "answered" and end(other) == end(a):
+            a["outcome"] = "unsure"                                          # the other question already holds this sum: this one keeps its words
+            _words_back(job, a)
+            return
         if other is not a and other["kind"] == "number" and other["outcome"] == "answered" and end(other) == end(a):
             other.update(outcome="unsure", why="same_answer")
             a.update(outcome="unsure", why="same_answer")
             return
+
+
+def _rule_first(job, a):
+    """A question taken for one about words, answered with a passage that holds a rule of several numbers ("the first 2 hours cost 1,000, each further
+    one 700"): it is tried once as a sum. The words are kept and come back when no sum is agreed."""
+    if a["kind"] != "words" or a["outcome"] != "answered" or "first" in a:
+        return
+    best = max(c := _score(a)[0], key=lambda k: c[k])
+    p = next(p for p in job["passages"] if p["n"] == int(best[1:]))
+    if len(set(numbers_in(p["text"], job["decimal"]))) < D["rule_numbers"]:
+        return
+    a["first"] = a["tries"]
+    a.update(kind="number", tries=[], outcome=None, why=None)
+    if not job["facts"]:
+        job.update(state="reading", read_to=0)
+
+
+def _words_back(job, a):
+    """The words again, when the sum was not agreed or works nothing out."""
+    if "first" not in a or a["kind"] != "number" or a["outcome"] is None:
+        return
+    if a["outcome"] == "answered" and all(re.search(r"[-+*/]", s) and len(_used(job, [{"sum": s}])) >= 2 for s in (re.sub(r"\((F[0-9]+) \+ [0-9]+/60\)", r"\1", t["sum"]) for t in _best_tries(a))):
+        return
+    a.update(kind="words", tries=a["first"], outcome="answered", why=None)
+    a.pop("rest", None)
+    a.pop("sides", None)
 
 
 def stop(job):
@@ -754,6 +787,7 @@ def stop(job):
         for a in job["asks"] or []:
             if a["outcome"] is None:
                 a.update(outcome="unsure", why="stopped")
+                _words_back(job, a)
         job["state"] = "stopped"
     return job
 
