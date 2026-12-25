@@ -52,6 +52,12 @@ def problems(r):
     b = r["bank"]
     if "teacher" in b["check"] or not 0 < b["minutes"][0] < b["minutes"][1] or b["look_least"] < 5 or not 0 < b["look_bp"] < 10000:
         out.append("the question bank: a head checks for any subject, minutes are a range, and a question is looked at only from 5 learners up")
+    h = r["teaching"]
+    for part, words in (("curriculum", ("never makes one up",)), ("lessons", ("not taught teaches nothing",)), ("homework", ("never a name", "takes no marks away")), ("catch_up", ("never on it",)),
+                        ("from_home", ("never marked absent",)), ("plans", ("only what to do, never why", "did not write it approved", "never writes")), ("head_report", ("names no learner", "compares no teacher"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in h[part]["rule"]]
+    if "teacher" in h["plans"]["approve"] + h["curriculum"]["write"] + h["head_report"]["read"] or not set(h["homework"]["night_set"]) <= set(c["lead"]):
+        out.append("a head approves a learning plan, keeps the curriculum and sets how much homework an evening holds")
     if r["children"]["no_learner_account_under"] != 18:
         out.append("a learner under 18 has no account of their own")
     return out

@@ -520,5 +520,83 @@
    ]
   },
   "rule": "Every other service is a door handed in, and LynkSchool works in full without any of them. Fees become invoices once each, made out to the family, and who helped is never on them. A payment goes across once, and only after it counts. LynkAcademy gets the same learners and classes, never a reason, a guardian or a health note. A quiz result comes back as a proposed mark and only when it has exactly the points of the piece of work. Somebody who was in a live class or checked in is marked present; somebody who was not is left for the teacher and never marked absent by itself."
+ },
+ "teaching": {
+  "curriculum": {
+   "write": [
+    "owner",
+    "head"
+   ],
+   "rule": "The school types or brings in the points of its own curriculum with their source; LynkSchool never makes one up. A point that a lesson already names is never deleted, only ended."
+  },
+  "lessons": {
+   "minutes": [
+    5,
+    240
+   ],
+   "rule": "The subject's own teacher plans a lesson for a class with the points it teaches, and says afterwards that it was taught. A lesson not taught teaches nothing, whatever the plan said. LynkAssist's drafts are marked as drafts until the teacher keeps them."
+  },
+  "homework": {
+   "minutes": [
+    5,
+    240
+   ],
+   "night_default": 60,
+   "night_set": [
+    "owner",
+    "head"
+   ],
+   "kinds": [
+    "homework",
+    "revision"
+   ],
+   "states": [
+    "open",
+    "handed_in",
+    "late",
+    "excused"
+   ],
+   "ways": [
+    "online",
+    "paper",
+    "basic_phone"
+   ],
+   "rule": "Homework has a day it is due and the minutes it should take. Before it is set the teacher sees what the class already has for that evening, and when it is more than the head allows it goes ahead only with a reason. Revision for the holidays is by choice and nobody is ever late with it. A paper sheet carries a code and never a name. Handing in late is written as late and takes no marks away by itself."
+  },
+  "catch_up": {
+   "rule": "A learner who was away gets the lessons that were taught and the homework set on those days, once each, until the class's teacher ticks them off. The reason they were away is never on it."
+  },
+  "from_home": {
+   "set": [
+    "owner",
+    "head"
+   ],
+   "days_max": 60,
+   "rule": "A head switches learning from home on for a class, for named days and with a reason. The register that day says who took part; a learner without internet gets the same work on paper or by phone and is never marked absent for having none."
+  },
+  "plans": {
+   "write": [
+    "owner",
+    "head",
+    "counsellor"
+   ],
+   "approve": [
+    "owner",
+    "head"
+   ],
+   "review_days": [
+    7,
+    180
+   ],
+   "steps_max": 12,
+   "rule": "A learning plan holds goals, what helps, who does it and a day to look again. It starts only when a guardian, or the grown learner, agreed and a head who did not write it approved. Teachers of the class see only what to do, never why. LynkAssist never writes, judges or ends one."
+  },
+  "head_report": {
+   "read": [
+    "owner",
+    "head"
+   ],
+   "rule": "The head's report is counted from the records and says what is missing: registers not finished, the curriculum taught, evenings with too much homework, catch-up still open and plans past their day. It names no learner and compares no teacher, and it keeps a fingerprint that shows any later change."
+  }
  }
 }
