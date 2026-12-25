@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-/YNobaykVheHEnd8pD4fiPsh5MMjgGGP7Q5EZh3oLJI=' 'sha256-884RjXseJhoxG2sew3XwQ6J7tmJ/kY9M7KmHs5R815o='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-/YNobaykVheHEnd8pD4fiPsh5MMjgGGP7Q5EZh3oLJI=' 'sha256-C34RIy5+CQLUX3kOIwhl2+V6v7g3qKGloxZIGpjqZvk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -55652,9 +55652,10 @@ function week(rows) {
 
 const CW_PAGES = ["cht_reach", "cht_deals", "cht_shared", "cht_safe", "cht_look", "cht_side", "cht_paths", "cht_news", "cht_day", "cht_ask", "cht_basket", "cht_offline", "cht_branches", "cht_about", "cht_devices", "cht_closing", "cht_movein", "cht_find", "cht_gift", "cht_mine"];
 const cwEsc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const cwDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 const CW_PLACE = { window: "cw_at_window", receipt: "of_doc_receipt", parcel: "cw_at_parcel", menu: "cw_at_menu", vehicle: "ex_f_vehicle", website: "cw_at_website", stand: "cw_at_stand" };
 const CW_ABOUT = { order: "bu_k_order", booking: "cw_ab_booking", trip: "cw_ab_trip", repair: "fa_mk_repair", school_trip: "cw_ab_school_trip", bill: "bu_f_bill" };
-const CW_WHY = { plan: "cw_why_plan", empty: "sd_why_empty", money: "cw_why_money", full: "cw_why_full", reserved: "cw_why_reserved", copies: "cw_why_copies", colour: "cw_why_colour", ended: "cw_why_ended", your_turn_done: "cw_why_turn", number: "cw_why_number", terms: "cw_why_number", own: "so_why_own", unreached: "cw_why_next", missing: "cw_why_next", no_person: "cw_why_person", try_first: "cw_why_try", choice: "cw_why_choice", person: "cw_first_rule", short: "cw_why_short", exists: "cw_why_care", hours: "cw_why_hours", device: "cw_why_device", stuck: "cw_why_stuck", too_late: "cw_why_late" };
+const CW_WHY = { plan: "cw_why_plan", empty: "sd_why_empty", money: "cw_why_money", full: "cw_why_full", reserved: "cw_why_reserved", copies: "cw_why_copies", colour: "cw_why_colour", ended: "cw_why_ended", your_turn_done: "cw_why_turn", number: "cw_why_number", terms: "cw_why_number", own: "so_why_own", unreached: "cw_why_next", missing: "cw_why_next", no_person: "cw_why_person", try_first: "cw_why_try", choice: "cw_why_choice", person: "cw_first_rule", short: "cw_why_short", exists: "cw_why_care", hours: "cw_why_hours", device: "cw_why_device", day: "iv_why_date", whole: "cs_why_amount", stuck: "cw_why_stuck", too_late: "cw_why_late" };
 const CW_CUSTOMER = "Aline";
 class CwView {
     c;
@@ -55709,7 +55710,7 @@ class CwView {
             return [`<strong>${cwEsc(v.terms.what)}</strong><br><span class="note">${cwEsc(this.t("cw_versions", { n: a.versions.length }))}</span>`, cwEsc(this.c.money(v.terms.price)), cwEsc(end), cwEsc(this.t(a.state === "open" ? "cw_st_open" : a.state === "agreed" ? "of_agreed" : a.state === "refused" ? "sc_f_refused" : "cw_why_ended")), turn ? `<span class="acl-acts">${this.btn(`yes:${a.id}:${a.versions.length}`, "cw_yes", "link")}${this.btn(`counter:${a.id}`, "cw_counter", "link")}${this.btn(`refuse:${a.id}`, "cw_no", "link")}</span>` : ""];
         });
         const who = `<div class="acl-form">${this.select("side", "acl_working_as", [["shop", this.c.business()], ["customer", `${CW_CUSTOMER} · ${this.t("of_customer")}`]])}</div>`;
-        const form = `<div class="acl-form">${this.field("what", "of_col_what", this.t("cw_hint_what"))}${this.field("price", "of_price", "45.00", "decimal")}<label class="of-field" for="cw_ends"><span>${cwEsc(this.t("cw_f_ends"))}</span><input id="cw_ends" type="date" placeholder="2027-12-31" data-in="of:cw:f:ends" value="${cwEsc(this.f["ends"] ?? this.c.today)}"></label></div><div class="acl-acts">${this.btn("offer", "cw_offer", "primary")}</div>`;
+        const form = `<div class="acl-form">${this.field("what", "of_col_what", this.t("cw_hint_what"))}${this.field("price", "of_price", "45.00", "decimal")}${this.field("ends", "cw_f_ends", "2027-12-31", "numeric")}</div><div class="acl-acts">${this.btn("offer", "cw_offer", "primary")}</div>`;
         return `${this.top("cht_deals")}${who}${this.section("cw_new_offer", form)}${this.section("pt_col_offers", rows.length ? this.table(["of_col_what", "of_price", "cw_f_ends", "of_col_state", "of_col_action"], rows, [1]) : this.none())}`;
     }
     sharedPage() {
@@ -55755,7 +55756,9 @@ class CwView {
                 this.said({ ok: false, why: "number" }, "");
             else if (!(f["what"] ?? "").trim())
                 this.said({ ok: false, why: "empty" }, "");
-            else if (this.said(this.A.propose(side, side === "shop" ? "customer" : "shop", { what: f["what"].trim(), price: p, currency: this.c.currency(), quantity: 1, date: null, notes: "" }, { day: f["ends"] ?? this.c.today, zone: Intl.DateTimeFormat().resolvedOptions().timeZone }, now), "cw_ok_offer")) {
+            else if (!cwDay((f["ends"] ?? "").trim()) || f["ends"].trim() < this.c.today)
+                this.said({ ok: false, why: "day" }, "");
+            else if (this.said(this.A.propose(side, side === "shop" ? "customer" : "shop", { what: f["what"].trim(), price: p, currency: this.c.currency(), quantity: 1, date: null, notes: "" }, { day: f["ends"].trim(), zone: Intl.DateTimeFormat().resolvedOptions().timeZone }, now), "cw_ok_offer")) {
                 f["what"] = "";
                 f["price"] = "";
             }
@@ -56074,8 +56077,7 @@ class CwShop extends CwMore {
     branchPage() {
         const B = this.branches, t = B.totals(), hour = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, all = [...B.all.values()];
         const rows = all.map((b, i) => [cwEsc(b.id), cwEsc(b.langs.join(", ")), `${hour(b.cal.open)}–${hour(b.cal.close)}`, cwEsc(t.branch[b.id] ?? 0), this.btn(`comes:${i}`, "cw_comes", "link")]);
-        const time = (key, label, start) => `<label class="of-field" for="cw_${key}"><span>${cwEsc(this.t(label))}</span><input id="cw_${key}" type="time" placeholder="${start}" data-in="of:cw:f:${key}" value="${cwEsc(this.f[key] ?? start)}"></label>`;
-        const add = `<div class="acl-form">${this.field("bname", "crl_f_name", this.t("cw_hint_place"))}${this.field("blang", "pl_f_langs", "en, fr")}${time("bopen", "cw_f_opens", "08:00")}${time("bclose", "cw_f_closes", "18:00")}</div><div class="acl-acts">${this.btn("branch", "cw_new_branch", "primary")}</div>`;
+        const add = `<div class="acl-form">${this.field("bname", "crl_f_name", this.t("cw_hint_place"))}${this.field("blang", "pl_f_langs", "en, fr")}${this.field("bopen", "cw_f_opens", "08:00", "numeric")}${this.field("bclose", "cw_f_closes", "18:00", "numeric")}</div><div class="acl-acts">${this.btn("branch", "cw_new_branch", "primary")}</div>`;
         const any = all.length ? `<div class="acl-form">${this.field("clang", "crl_f_lang", "fr")}</div><div class="acl-acts">${this.btn("comes", "cw_comes")}</div>` : "";
         return `${this.top("cht_branches")}${this.section("cw_new_branch", add)}${rows.length ? this.section("of_page_cht_branches", this.table(["of_entity_branch", "pl_f_langs", "ca_hint_title", "cc_conversations", "of_col_action"], rows, [3]) + any) : ""}`;
     }
@@ -56093,7 +56095,7 @@ class CwShop extends CwMore {
             if (!s)
                 return no("empty");
             if (n < 1)
-                return no("number");
+                return no("whole");
             const had = this.wish.find((x) => x.sku === s);
             if (had)
                 had.quantity += n;
@@ -56139,8 +56141,10 @@ class CwShop extends CwMore {
             const s = text("good"), p = this.amount("goodp"), n = this.count("goodn");
             if (!s)
                 return no("empty");
-            if (p < 0 || n < 0)
+            if (p < 0)
                 return no("number");
+            if (n < 0)
+                return no("whole");
             this.goods.set(s, { price: p, stock: n });
             f["good"] = "";
             f["goodp"] = "";
@@ -56194,10 +56198,10 @@ class CwShop extends CwMore {
             this.note = { ok: true, text: this.t("cw_ok_settled", { n: r.sent, m: r.held }) };
         }
         else if (k === "branch") {
-            const n = text("bname"), langs = text("blang").toLowerCase().split(/[\s,]+/).filter((x) => /^[a-z]{2,3}(-[a-z]+)?$/.test(x)), min = (key, d) => { const [h = 0, m = 0] = (f[key] || d).split(":").map(Number); return h * 60 + m; }, open = min("bopen", "08:00"), close = min("bclose", "18:00");
+            const n = text("bname"), langs = text("blang").toLowerCase().split(/[\s,]+/).filter((x) => /^[a-z]{2,3}(-[a-z]+)?$/.test(x)), min = (key) => { const m = /^(\d{1,2})(?::?(\d{2}))?$/.exec(text(key)), t = m ? Number(m[1]) * 60 + Number(m[2] ?? 0) : -1; return m && Number(m[2] ?? 0) < 60 && t <= 1440 ? t : -1; }, open = min("bopen"), close = min("bclose");
             if (!n || !langs.length)
                 return no("empty");
-            if (!(close > open))
+            if (open < 0 || !(close > open))
                 return no("hours");
             this.branches.add({ id: n, brand: CW_ME, langs, cal: { id: n, offset: -new Date(now * 60_000).getTimezoneOffset(), days: [1, 2, 3, 4, 5, 6, 7], open, close, holidays: [] }, strict: null, people: 1 });
             f["bname"] = "";

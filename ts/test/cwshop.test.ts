@@ -33,6 +33,6 @@ test("an answer written without internet goes once, or is held when a colleague 
 });
 
 test("a customer reaches their own branch, or an open one that speaks their language", () => {
-  const { v, put, tap } = make(); put("bname", "Lake"); put("blang", "en"); put("bopen", "18:00"); put("bclose", "08:00"); assert.equal(tap("branch"), false); assert.equal(v.note!.text, EN["cw_why_hours"]); put("bopen", "00:00"); put("bclose", "23:59"); assert.ok(tap("branch")); put("bname", "Hill"); put("blang", "fr, en"); assert.ok(tap("branch"));
+  const { v, put, tap } = make(); put("bname", "Lake"); put("blang", "en"); for (const bad of ["", "8:75", "25", "noon"]) { put("bopen", bad); put("bclose", "18:00"); assert.equal(tap("branch"), false, bad); assert.equal(v.note!.text, EN["cw_why_hours"], bad); } put("bopen", "18:00"); put("bclose", "8"); assert.equal(tap("branch"), false); assert.equal(v.note!.text, EN["cw_why_hours"]); put("bopen", "00:00"); put("bclose", "23:59"); assert.ok(tap("branch")); put("bname", "Hill"); put("blang", "fr, en"); assert.ok(tap("branch"));
   put("clang", "fr"); tap("comes"); assert.equal(v.note!.text, "Goes to: Hill"); tap("comes:0"); assert.equal(v.note!.text, "Goes to: Lake"); assert.deepEqual(v.branches.totals().branch, { Hill: 1, Lake: 1 });
 });

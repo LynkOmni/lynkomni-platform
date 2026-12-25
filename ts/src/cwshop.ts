@@ -65,8 +65,7 @@ export class CwShop extends CwMore {
   private branchPage(): string {
     const B = this.branches, t = B.totals(), hour = (m: number): string => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, all = [...B.all.values()];
     const rows = all.map((b, i) => [cwEsc(b.id), cwEsc(b.langs.join(", ")), `${hour(b.cal.open)}–${hour(b.cal.close)}`, cwEsc(t.branch[b.id] ?? 0), this.btn(`comes:${i}`, "cw_comes", "link")]);
-    const time = (key: string, label: string, start: string): string => `<label class="of-field" for="cw_${key}"><span>${cwEsc(this.t(label))}</span><input id="cw_${key}" type="time" placeholder="${start}" data-in="of:cw:f:${key}" value="${cwEsc(this.f[key] ?? start)}"></label>`;
-    const add = `<div class="acl-form">${this.field("bname", "crl_f_name", this.t("cw_hint_place"))}${this.field("blang", "pl_f_langs", "en, fr")}${time("bopen", "cw_f_opens", "08:00")}${time("bclose", "cw_f_closes", "18:00")}</div><div class="acl-acts">${this.btn("branch", "cw_new_branch", "primary")}</div>`;
+    const add = `<div class="acl-form">${this.field("bname", "crl_f_name", this.t("cw_hint_place"))}${this.field("blang", "pl_f_langs", "en, fr")}${this.field("bopen", "cw_f_opens", "08:00", "numeric")}${this.field("bclose", "cw_f_closes", "18:00", "numeric")}</div><div class="acl-acts">${this.btn("branch", "cw_new_branch", "primary")}</div>`;
     const any = all.length ? `<div class="acl-form">${this.field("clang", "crl_f_lang", "fr")}</div><div class="acl-acts">${this.btn("comes", "cw_comes")}</div>` : "";
     return `${this.top("cht_branches")}${this.section("cw_new_branch", add)}${rows.length ? this.section("of_page_cht_branches", this.table(["of_entity_branch", "pl_f_langs", "ca_hint_title", "cc_conversations", "of_col_action"], rows, [3]) + any) : ""}`;
   }
@@ -76,7 +75,7 @@ export class CwShop extends CwMore {
     if (!a.startsWith("of:cw:")) return false; const [, , k = "", v = "", w = ""] = a.split(":"); if (!CW_SHOP_ACTS.includes(k)) return super.act(a);
     const f = this.f, now = this.c.now(), text = (n: string): string => (f[n] ?? "").trim(), no = (why: string): true => { this.said({ ok: false, why }, ""); return true; }; this.note = null;
     const good = (): string => [...this.goods.keys()][Number(v)] ?? "", basket = (): string => (this.open_ ||= this.baskets.open());
-    if (k === "askadd") { const s = text("wish"), n = this.count("wishn"); if (!s) return no("empty"); if (n < 1) return no("number"); const had = this.wish.find((x) => x.sku === s); if (had) had.quantity += n; else this.wish.push({ sku: s, quantity: n }); f["wish"] = ""; f["wishn"] = ""; }
+    if (k === "askadd") { const s = text("wish"), n = this.count("wishn"); if (!s) return no("empty"); if (n < 1) return no("whole"); const had = this.wish.find((x) => x.sku === s); if (had) had.quantity += n; else this.wish.push({ sku: s, quantity: n }); f["wish"] = ""; f["wishn"] = ""; }
     else if (k === "asksend") { const r = this.requests.ask(CW_ASKER, this.wish, [this.c.business(), ...CW_SHOPS], this.c.currency(), now); if (this.said(r, "of_state_issued")) { this.asked = r.id!; this.wish = []; f["seat"] = "person"; } }
     else if (k === "askoffer") {
       const r = this.requests.all.get(this.asked), seat = f["seat"] ?? ""; if (!r) return no("missing"); const lines: { sku: string; price: number; quantity: number }[] = [];
@@ -85,7 +84,7 @@ export class CwShop extends CwMore {
     }
     else if (k === "askchoose") this.said(this.requests.choose(this.asked, CW_ASKER, [this.c.business(), ...CW_SHOPS][Number(v)] ?? ""), "cw_ok_agreed");
     else if (k === "asknew") { this.asked = ""; f["seat"] = "person"; }
-    else if (k === "item") { const s = text("good"), p = this.amount("goodp"), n = this.count("goodn"); if (!s) return no("empty"); if (p < 0 || n < 0) return no("number"); this.goods.set(s, { price: p, stock: n }); f["good"] = ""; f["goodp"] = ""; f["goodn"] = ""; this.said({ ok: true }, "fw_ok_saved"); }
+    else if (k === "item") { const s = text("good"), p = this.amount("goodp"), n = this.count("goodn"); if (!s) return no("empty"); if (p < 0) return no("number"); if (n < 0) return no("whole"); this.goods.set(s, { price: p, stock: n }); f["good"] = ""; f["goodp"] = ""; f["goodn"] = ""; this.said({ ok: true }, "fw_ok_saved"); }
     else if (k === "more" || k === "less") { const r = this.baskets.change(basket(), w === "customer" ? "customer" : "seller", `s-${++this.step}`, { sku: good(), add: k === "more" ? 1 : -1 }); if (!r.ok) return no(r.why!); }
     else if (k === "basket") {
       const id = basket(), b = this.baskets.see(id), r = this.baskets.agree(id, b.rev); if (this.said(r, "cw_ok_basket")) { this.cards.card({ record: id, kind: "order", step: "agreed", at: now, version: 1, amount: b.total, currency: this.c.currency() }); this.orders.push({ id, lines: b.lines.map((l) => ({ sku: l.sku, quantity: l.quantity, price: l.price })), total: b.total }); this.open_ = ""; }
@@ -97,8 +96,8 @@ export class CwShop extends CwMore {
     else if (k === "offother") this.said(this.c.inbox().write(v, "colleague", "public", this.t("cw_hint_welcome"), now, true), "cw_colleague_did");
     else if (k === "offback") { const r = OfflineDesk.settle(this.c.inbox(), [this.desk], now); this.note = { ok: true, text: this.t("cw_ok_settled", { n: r.sent, m: r.held }) }; }
     else if (k === "branch") {
-      const n = text("bname"), langs = text("blang").toLowerCase().split(/[\s,]+/).filter((x) => /^[a-z]{2,3}(-[a-z]+)?$/.test(x)), min = (key: string, d: string): number => { const [h = 0, m = 0] = (f[key] || d).split(":").map(Number); return h * 60 + m; }, open = min("bopen", "08:00"), close = min("bclose", "18:00");
-      if (!n || !langs.length) return no("empty"); if (!(close > open)) return no("hours"); this.branches.add({ id: n, brand: CW_ME, langs, cal: { id: n, offset: -new Date(now * 60_000).getTimezoneOffset(), days: [1, 2, 3, 4, 5, 6, 7], open, close, holidays: [] }, strict: null, people: 1 }); f["bname"] = ""; this.said({ ok: true }, "fw_ok_saved");
+      const n = text("bname"), langs = text("blang").toLowerCase().split(/[\s,]+/).filter((x) => /^[a-z]{2,3}(-[a-z]+)?$/.test(x)), min = (key: string): number => { const m = /^(\d{1,2})(?::?(\d{2}))?$/.exec(text(key)), t = m ? Number(m[1]) * 60 + Number(m[2] ?? 0) : -1; return m && Number(m[2] ?? 0) < 60 && t <= 1440 ? t : -1; }, open = min("bopen"), close = min("bclose");
+      if (!n || !langs.length) return no("empty"); if (open < 0 || !(close > open)) return no("hours"); this.branches.add({ id: n, brand: CW_ME, langs, cal: { id: n, offset: -new Date(now * 60_000).getTimezoneOffset(), days: [1, 2, 3, 4, 5, 6, 7], open, close, holidays: [] }, strict: null, people: 1 }); f["bname"] = ""; this.said({ ok: true }, "fw_ok_saved");
     }
     else { const from = v ? [...this.branches.all.keys()][Number(v)] : undefined, r = this.branches.branchFor({ ...(from ? { branch: from } : {}), brand: CW_ME, lang: text("clang").toLowerCase() || "en" }, now); if (!r) return no("missing"); this.note = { ok: true, text: this.t("cw_ok_branch", { name: r.branch }) }; }
     return true;
