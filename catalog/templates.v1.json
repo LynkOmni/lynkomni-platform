@@ -534,6 +534,7 @@
   "health-clinic": "device",
   "health-pharmacy": "device",
   "health-cover": "device",
+  "health-supply": "device",
   "health-ward": "device",
   "health-community": "device",
   "health-checkin": "device",

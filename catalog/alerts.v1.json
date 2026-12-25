@@ -368,6 +368,66 @@
    "session": "MED"
   },
   {
+   "id": "order_to_look_at",
+   "service": "lynkmedix",
+   "what": "An order has something the supplier should look at before answering",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-supply"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "supply_late",
+   "service": "lynkmedix",
+   "what": "An order is later than the supplier promised",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "health-supply"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "arrival_problem",
+   "service": "lynkmedix",
+   "what": "Medicines arrived short, broken, warm or too many",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-supply"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "recall_no_answer",
+   "service": "lynkmedix",
+   "what": "A place has not yet answered a recall",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-supply"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "batch_called_back",
+   "service": "lynkmedix",
+   "what": "The supplier calls a batch back that this place received",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-pharmacy"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
    "id": "sos",
    "service": "lynksentry",
    "what": "A person asks for help",

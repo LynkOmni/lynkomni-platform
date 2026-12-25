@@ -581,6 +581,7 @@
    "health-clinic": "LynkTab",
    "health-pharmacy": "LynkTab",
    "health-cover": "LynkTab",
+   "health-supply": "LynkTab",
    "health-ward": "LynkTab",
    "health-community": "LynkMobile",
    "health-checkin": "LynkKiosk",

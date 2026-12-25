@@ -463,6 +463,7 @@ DEVICES = {
     "health-laboratory": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-pharmacy": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-cover": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "health-supply": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-ward": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-community": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-checkin": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

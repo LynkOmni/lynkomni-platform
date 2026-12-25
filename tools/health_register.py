@@ -71,6 +71,9 @@ def problems(r):
     bo = r["board"]
     if not all(bo[k] is True for k in ("never_shows_a_name", "never_says_why", "never_calls_somebody_in_danger", "nobody_is_dropped")) or not 1 <= bo["voices"] <= 2:
         out.append("board: numbers only, never a name or a reason, staff go to somebody in danger, nobody is dropped, and at most two languages are read")
+    sd = r["supply_desk"]
+    if not all(sd[x] is True for x in ("licence_stops", "a_flag_is_a_question", "ends_first_leaves_first", "every_batch_read", "two_people_for_controlled", "courier_never_told_what", "less_says_why", "recall_open_until_all_answer")):
+        out.append("supply_desk: an ended licence stops, every batch is read, two people pack a controlled medicine, and a recall stays open until every place has answered")
     cd = r["cover_desk"]
     if not all(cd[x] is True for x in ("flagged_never_by_rule", "a_no_needs_a_person", "appeal_by_another", "two_people_to_pay", "paid_only_by_the_partner", "never_holds_money", "terms_and_money_before_a_card")):
         out.append("cover_desk: a person says no, another one hears the appeal, two people pay, only the partner says paid, and no card before terms and money")

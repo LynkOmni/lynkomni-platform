@@ -57,6 +57,7 @@
         "health-clinic",
         "health-pharmacy",
         "health-cover",
+        "health-supply",
         "health-ward",
         "health-community",
         "health-laboratory"
@@ -94,6 +95,7 @@
         "health-clinic",
         "health-pharmacy",
         "health-cover",
+        "health-supply",
         "health-ward",
         "health-community",
         "health-laboratory"
