@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "Fi kún un",
   "hc_add_visit": "Fi ìbẹ̀wò kún un: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "A ti gba owó lọ́wọ́",
   "hc_choose_colour": "Ìwọ ni o ń yan àwọ̀ náà.",
   "hc_critical": "Èsì tó léwu: {name}, {test} {n}",
-  "hc_critical_wait": "A tú u sílẹ̀ ní ìṣẹ́jú {n} sẹ́yìn. A ń pe {name}.",
   "hc_days": "Fún ọjọ́ mélòó",
   "hc_done": "Ó ti parí",
   "hc_finish": "Ìbẹ̀wò ti parí",

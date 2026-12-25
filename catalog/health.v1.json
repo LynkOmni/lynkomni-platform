@@ -181,6 +181,16 @@
    "clinical_lead",
    "community",
    "laboratory"
+  ],
+  "ward": [
+   "nurse",
+   "doctor",
+   "clinical_lead"
+  ],
+  "clean": [
+   "nurse",
+   "clinical_lead",
+   "reception"
   ]
  },
  "always_together": [
@@ -220,7 +230,8 @@
   "first_call_minutes": 0,
   "again_minutes": 5,
   "move_up_after_calls": 2,
-  "note": "the place may set shorter waits, never longer"
+  "quiet_minutes": 10,
+  "note": "the place may set shorter waits, never longer; quiet_minutes: how long someone who is on the way may say nothing before they are called again, and twice as long before everybody is (LIVE ALERTS, a sample until the clinical safety officer sets it)"
  },
  "counts": {
   "smallest_group": 5
@@ -999,5 +1010,35 @@
    "test",
    "reason"
   ]
+ },
+ "ward": {
+  "note": "Everything the ward decides (section 121.12). How early and late a dose may be, and how often signs are taken, are the clinical lead's and the doctor's own, never written here.",
+  "bed_states": [
+   "free",
+   "taken",
+   "to_clean",
+   "closed"
+  ],
+  "flags": [
+   "no_food",
+   "isolate",
+   "may_fall"
+  ],
+  "missed_whys": [
+   "refused",
+   "asleep",
+   "not_here",
+   "no_stock"
+  ],
+  "leave_steps": [
+   "medicines",
+   "papers",
+   "follow_up",
+   "bill"
+  ],
+  "wristband_before_a_dose": true,
+  "fluid_most_ml": 5000,
+  "shift_ends_when_taken_over": true,
+  "doctor_before_leaving": true
  }
 }

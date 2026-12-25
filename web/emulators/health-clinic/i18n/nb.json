@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "Legg til",
   "hc_add_visit": "Legg til et besøk: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "Kontanter mottatt",
   "hc_choose_colour": "Du velger fargen.",
   "hc_critical": "Farlig prøvesvar: {name}, {test} {n}",
-  "hc_critical_wait": "Frigitt for {n} min siden. Ringer {name}.",
   "hc_days": "For hvor mange dager",
   "hc_done": "Ferdig",
   "hc_finish": "Besøket er ferdig",

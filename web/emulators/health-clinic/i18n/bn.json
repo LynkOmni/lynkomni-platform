@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "যোগ করুন",
   "hc_add_visit": "সাক্ষাৎ যোগ করুন: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "নগদ পাওয়া গেছে",
   "hc_choose_colour": "রং আপনিই বাছাই করেন।",
   "hc_critical": "বিপজ্জনক ফল: {name}, {test} {n}",
-  "hc_critical_wait": "{n} মিনিট আগে প্রকাশিত। {name}-কে ডাকা হচ্ছে।",
   "hc_days": "কত দিনের জন্য",
   "hc_done": "হয়েছে",
   "hc_finish": "সাক্ষাৎ শেষ",

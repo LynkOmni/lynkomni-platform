@@ -1421,6 +1421,26 @@
   {
    "address": "/gate/guard",
    "side": "internal"
+  },
+  {
+   "address": "/health/ward",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/patient",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/round",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/dose",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/shift",
+   "side": "internal"
   }
  ],
  "kinds": [
@@ -2762,6 +2782,26 @@
   },
   {
    "path": "/gate/guard",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/patient",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/round",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/dose",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/shift",
    "kind": "workspace_only"
   }
  ],

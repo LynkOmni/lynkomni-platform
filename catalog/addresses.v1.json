@@ -601,7 +601,12 @@
   "/health/open",
   "/external/business/public-page",
   "/gate/booth",
-  "/gate/guard"
+  "/gate/guard",
+  "/health/ward",
+  "/health/ward/patient",
+  "/health/ward/round",
+  "/health/ward/dose",
+  "/health/ward/shift"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -972,7 +977,12 @@
    "/health/medicines/questions",
    "/health/open",
    "/gate/booth",
-   "/gate/guard"
+   "/gate/guard",
+   "/health/ward",
+   "/health/ward/patient",
+   "/health/ward/round",
+   "/health/ward/dose",
+   "/health/ward/shift"
   ],
   "public": {
    "lists": [

@@ -5,6 +5,7 @@
  *  it took. The screens run on the real engine (ts/src/sentrylive.ts LiveSentry). An alarm is never an accusation and LynkOmni
  *  never contacts the police by itself. Response plans, "are you safe?" checks and the review afterwards run on
  *  ts/src/sentryplans.ts LiveSentryPlans. No position is shown or sent. Sample data only. */
+import { alertNoteHtml, alertTagHtml } from "../../../ts/src/alertcard.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
@@ -22,6 +23,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { LiveSentry } from "../../../ts/src/sentrylive.js";
 import { maHandOver, maReview } from "../../../ts/src/moveassist.js";
+import { alertOften } from "../../../ts/src/alerts.js";
 import { LiveHazards, LiveSos } from "../../../ts/src/sentryin.js";
 import type { HzWarning } from "../../../ts/src/sentryin.js";
 import { LiveSentryPlans } from "../../../ts/src/sentryplans.js";
@@ -85,7 +87,7 @@ const inc = (): SnIncident | undefined => X.incident(S.open);
 const kindWord = (k: SnKind): string => t(k === "theft" ? "scr_k_theft" : k === "tamper" ? "scr_k_tamper" : k === "crash" ? "scr_k_crash" : k === "sos" ? "scr_k_sos" : k === "custody" ? "scr_k_custody" : "scr_k_other");
 const alarmWord = (a: string): string => t(a === "moved_without_owner" ? "scr_a_moved_without_owner" : a === "towed" ? "scr_a_towed" : a === "after_hours" ? "scr_a_after_hours" : a === "zone_breach" ? "scr_a_zone_breach" : a === "tamper" ? "scr_a_tamper" : a === "jamming" ? "scr_a_jamming" : a === "power_cut" ? "scr_a_power_cut" : a === "seal_broken" ? "scr_a_seal_broken" : a === "door_opened" ? "scr_a_door_opened" : a === "shock" ? "scr_a_shock" : a === "gone_silent" ? "scr_a_gone_silent" : a === "crash" ? "scr_a_crash" : "scr_a_sos");
 const outcomeWord = (o: SnOutcome): string => t(o === "found" ? "scr_o_found" : o === "resolved" ? "scr_o_resolved" : o === "false_alarm" ? "scr_o_false_alarm" : "scr_o_handed_to_police");
-const level = (l: string): string => `<span class="lvl ${l === "urgent" ? "urgent" : "warning"}">${esc(t(l === "urgent" ? "ntf_prio_critical" : "fd_warning"))}</span>`;
+const level = (i: SnIncident): string => alertTagHtml(t, i.kind === "sos" ? "sos" : i.level === "urgent" ? "urgent" : "please_check");
 const stepWord = (s: SnStep): string => (s.what === "alarm" ? alarmWord(s.text) : s.what === "told" ? t("scr_s_told", { name: NAME[s.text] ?? "" }) : s.what === "has_it" ? t("scr_s_has_it", { name: NAME[s.by] ?? "" }) : s.what === "handed" ? `${t("scr_s_handed")} · ${NAME[s.text.split(":")[0] ?? ""] ?? ""}${s.text.includes(": ") ? ` · ${s.text.slice(s.text.indexOf(": ") + 2)}` : ""}` : s.what === "safe" ? t("scr_safe") : s.what === "closed" ? `${t("ppl_sv_state_closed")} · ${s.text}` : s.text);
 const PATH: Record<View, string> = { board: "/protection/incidents", incident: "/protection/incidents", safe: "/protection/incidents", plans: "/protection/incidents", write: "/protection/incidents", warnings: "/protection/incidents" };
 const shown = (): SnIncident[] => (GATE.limited ? [] : X.incidents);
@@ -142,7 +144,7 @@ function warningsView(): string {
 function sosPart(i: SnIncident): string {
   const c = Q.about(i.id); if (!c) return "";
   const from = c.source === "phone" ? t("scr_so_phone") : c.source === "tracker" ? t("scr_so_tracker") : c.source === "button" ? t("scr_so_button") : c.source === "basic_phone" ? t("scr_so_basic") : t("scr_so_other", { name: NAME[c.by ?? ""] ?? "" });
-  return `${c.quiet && !i.closed ? noticeHtml(t, { level: "warning", text: t("scr_so_silent"), how: t("scr_so_silent_how") }) : ""}${c.forced ? noticeHtml(t, { level: "warning", text: t("scr_so_forced") }) : ""}<p class="sub">${esc(from)} · ${esc(C.clock(c.pressed * 1000))}${c.late_s ? ` · ${esc(t("scr_so_late", { n: Math.round(c.late_s / 60) }))}` : ""}</p>`;
+  return `${c.quiet && !i.closed ? alertNoteHtml(t, { word: "take_care", text: t("scr_so_silent"), how: t("scr_so_silent_how") }) : ""}${c.forced ? alertNoteHtml(t, { word: "take_care", text: t("scr_so_forced") }) : ""}<p class="sub">${esc(from)} · ${esc(C.clock(c.pressed * 1000))}${c.late_s ? ` · ${esc(t("scr_so_late", { n: Math.round(c.late_s / 60) }))}` : ""}</p>`;
 }
 
 // ---- response plans ----
@@ -174,7 +176,7 @@ function draftNote(i: SnIncident): string {
 function planPart(i: SnIncident): string {
   const l = P.lines(i.id);
   if (!l.length) return "";
-  const line = (x: SpLine): string => `<li class="row"><div><strong>${esc(x.text)}</strong><span class="sub">${esc(roleWord(x.role))} · ${esc(x.done ? (x.done.how === "done" ? t("ntf_done_by", { name: NAME[x.done.by] ?? "" }) : `${t("scr_pl_skipped")} · ${NAME[x.done.by] ?? ""} · ${x.done.reason}`) : t("ppl_sv_cb_due", { time: C.clock(x.due * 1000) }))}</span></div>${x.late && x.done?.how !== "skipped" ? `<span class="lvl warning">${esc(t("scr_pl_late"))}</span>` : ""}${x.done || i.closed ? "" : `<div class="acts two"><button class="primary" data-act="stepdone:${x.n}" aria-label="${esc(t("ppl_sv_mark_done"))}: ${esc(x.text)}">${esc(t("ppl_sv_mark_done"))}</button><button class="secondary" data-act="stepskip:${x.n}" aria-label="${esc(t("scr_pl_skip"))}: ${esc(x.text)}">${esc(t("scr_pl_skip"))}</button></div>`}</li>`;
+  const line = (x: SpLine): string => `<li class="row"><div><strong>${esc(x.text)}</strong><span class="sub">${esc(roleWord(x.role))} · ${esc(x.done ? (x.done.how === "done" ? t("ntf_done_by", { name: NAME[x.done.by] ?? "" }) : `${t("scr_pl_skipped")} · ${NAME[x.done.by] ?? ""} · ${x.done.reason}`) : t("ppl_sv_cb_due", { time: C.clock(x.due * 1000) }))}</span></div>${x.late && x.done?.how !== "skipped" ? alertTagHtml(t, "overdue") : ""}${x.done || i.closed ? "" : `<div class="acts two"><button class="primary" data-act="stepdone:${x.n}" aria-label="${esc(t("ppl_sv_mark_done"))}: ${esc(x.text)}">${esc(t("ppl_sv_mark_done"))}</button><button class="secondary" data-act="stepskip:${x.n}" aria-label="${esc(t("scr_pl_skip"))}: ${esc(x.text)}">${esc(t("scr_pl_skip"))}</button></div>`}</li>`;
   return `<section class="card" aria-labelledby="c_plan"><h3 id="c_plan">${esc(t("scr_pl_title"))}</h3><ol>${l.map(line).join("")}</ol></section>`;
 }
 /** The review after closing: the figures from the record, a few words, one action, and a second person's approval. */
@@ -192,14 +194,17 @@ function reviewPart(i: SnIncident): string {
     <div class="acts"><button class="primary" data-act="savereview" data-saves>${esc(t("scr_rv_save"))}</button></div></section>`;
 }
 const whoHas = (i: SnIncident): string => (i.has ? t("scr_has", { name: NAME[i.has] ?? "" }) : t("scr_nobody"));
-const row = (i: SnIncident): string => `<li><button class="jb" data-act="open:${i.id}"><strong>${esc(THING[i.about] ?? "")}</strong><span>${esc(kindWord(i.kind))}</span>${i.closed ? `<span>${esc(outcomeWord(i.closed.outcome))}</span>` : `${level(i.level)}<span>${esc(whoHas(i))}</span>`}</button></li>`;
+const row = (i: SnIncident): string => `<li><button class="jb" data-act="open:${i.id}"><strong>${esc(THING[i.about] ?? "")}</strong><span>${esc(kindWord(i.kind))}</span>${i.closed ? `<span>${esc(outcomeWord(i.closed.outcome))}</span>` : `${level(i)}<span>${esc(whoHas(i))}</span>`}</button></li>`;
 function board(): string {
   const waiting = !S.online && LOG.pending().count ? designedState("sync_pending", t, DATA.statePictures, S.dark, null) : "";
   const all = shown(), open = all.filter((i) => !i.closed).sort((a, b) => (a.level === b.level ? a.opened - b.opened : a.level === "urgent" ? -1 : 1)), closed = all.filter((i) => i.closed);
   const col = (id: string, title: string, list: string[]): string => `<section class="col" aria-labelledby="c_${id}"><h3 id="c_${id}">${esc(title)} <span>${list.length}</span></h3>${list.length ? `<ul data-order="fixed" data-why="time_size">${list.join("")}</ul>` : `<p class="sub">${esc(t("ntf_empty_filter"))}</p>`}</section>`;
   const notices = GATE.limited ? [] : X.notices.map((n) => `<li class="row"><div><strong>${esc(THING[n.about] ?? "")}</strong><span class="sub">${esc(alarmWord(n.alarm))} · ${esc(C.clock(n.t * 1000))}</span></div></li>`);
+  // which alarms are often not answered at the first call, so a manager can change who is called or what raises them (LIVE ALERTS)
+  const slow = GATE.limited ? [] : alertOften(X.incidents.map((i) => ({ kind: i.alarms[0]!.alarm, calls: i.steps.filter((x) => x.what === "told").length })));
+  const often = slow.length ? `<section class="card" aria-labelledby="c_often"><h3 id="c_often">${esc(t("al_often"))}</h3>${slow.map((x) => `<div class="row"><div><strong>${esc(alarmWord(x.kind))}</strong></div><span class="tag">${esc(`${new Intl.NumberFormat(C.locale()).format(x.late)} / ${new Intl.NumberFormat(C.locale()).format(x.came)}`)}</span></div>`).join("")}</section>` : "";
   return `${tabs()}${waiting}<h2>${esc(t("scr_board"))}</h2><p class="sub">${esc(t("scr_rule"))}</p>
-    <div class="cols">${col("o", t("ppl_sv_state_open"), open.map(row))}${col("c", t("ppl_sv_state_closed"), closed.map(row))}${col("n", t("scr_notices"), notices)}</div>`;
+    <div class="cols">${col("o", t("ppl_sv_state_open"), open.map(row))}${col("c", t("ppl_sv_state_closed"), closed.map(row))}${col("n", t("scr_notices"), notices)}</div>${often}`;
 }
 function detail(i: SnIncident): string {
   const rv = X.review(i.id), mine = i.has === me(), others = PEOPLE.filter((p) => p.id !== me() && (GUARDING.incidents.manage as readonly string[]).includes(p.role));
@@ -210,7 +215,7 @@ function detail(i: SnIncident): string {
     <section class="card" aria-labelledby="c_close"><h3 id="c_close">${esc(t("scr_close"))}</h3><div class="acts" role="group" aria-labelledby="c_close">${GUARDING.incidents.outcomes.map((o) => `<button class="secondary" data-act="close:${o}" data-saves>${esc(outcomeWord(o))}</button>`).join("")}</div></section>`;
   const review = rv ? [rv.told_s !== null ? t("scr_rv_told", { n: rv.told_s }) : "", rv.had_s !== null ? t("scr_rv_had", { n: rv.had_s }) : "", rv.closed_s !== null ? t("scr_rv_closed", { n: rv.closed_s }) : ""].filter(Boolean).map((x) => `<p class="sub">${esc(x)}</p>`).join("") : "";
   const log = `<section class="card" aria-labelledby="c_log"><h3 id="c_log">${esc(t("ppl_qu_history"))}</h3>${review}${[...i.steps].reverse().map((s) => `<div class="row"><div><strong>${esc(stepWord(s))}</strong><span class="sub">${esc(C.clock(s.t * 1000))}${NAME[s.by] && s.what !== "has_it" ? ` · ${esc(NAME[s.by] ?? "")}` : ""}</span></div></div>`).join("")}</section>`;
-  return `${backLink()}<h2>${esc(THING[i.about] ?? "")}</h2><p>${esc(kindWord(i.kind))}</p><p>${i.closed ? `<span class="tag">${esc(outcomeWord(i.closed.outcome))}</span>` : `${level(i.level)} <span class="tag">${esc(whoHas(i))}</span>`}</p>
+  return `${backLink()}<h2>${esc(THING[i.about] ?? "")}</h2><p>${esc(kindWord(i.kind))}</p><p>${i.closed ? `<span class="tag">${esc(outcomeWord(i.closed.outcome))}</span>` : `${level(i)} <span class="tag">${esc(whoHas(i))}</span>`}</p>
     ${i.kind === "sos" && i.person_safe ? noticeHtml(t, { level: "success", text: t("scr_safe") }) : ""}${sosPart(i)}${problem("incNote")}${planPart(i)}${acts}${reviewPart(i)}${log}`;
 }
 
@@ -290,10 +295,11 @@ function more(k: string, v: string, a: string, i: SnIncident | undefined): void 
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "urgent", "has_it", "sos", "sos_safe", "sos_quiet", "sos_late", "warnings", "no_warnings", "no_note", "closed", "steps_open", "safe_check", "plans", "write_plan", "own_plan", "review"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "often_late", "urgent", "has_it", "sos", "sos_safe", "sos_quiet", "sos_late", "warnings", "no_warnings", "no_note", "closed", "steps_open", "safe_check", "plans", "write_plan", "own_plan", "review"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "board"; S.open = ""; draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); S.msg = ""; S.how = ""; S.typed = ""; S.open = ""; S.view = k === "board" ? "board" : k === "safe_check" ? "safe" : k === "plans" || k === "own_plan" ? "plans" : k === "write_plan" ? "write" : k === "warnings" || k === "no_warnings" ? "warnings" : "incident";
+    GATE.goAfterPin(() => { seed(); S.msg = ""; S.how = ""; S.typed = ""; S.open = ""; S.view = k === "board" || k === "often_late" ? "board" : k === "safe_check" ? "safe" : k === "plans" || k === "own_plan" ? "plans" : k === "write_plan" ? "write" : k === "warnings" || k === "no_warnings" ? "warnings" : "incident";
       const [theft, van, sos, old] = X.incidents.map((x) => x.id);
+      if (k === "often_late") for (const n of [3, 2, 1]) { ago = n * 5000; const id = X.raise({ id: `o${n}`, about: "u3", alarm: "door_opened", level: "warning", t: now() }).id!; ago -= GUARDING.incidents.warning_step_s; X.tick(); X.hasIt(id, "o1"); X.close(id, "o1", "resolved", t("scr_note_hint")); ago = 0; }
       if (k === "urgent" || k === "no_note") S.open = theft!;
       if (k === "has_it") S.open = van!;
       if (k === "sos" || k === "sos_safe") S.open = sos!;

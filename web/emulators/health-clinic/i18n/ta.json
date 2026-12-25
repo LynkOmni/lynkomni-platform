@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "சேர்",
   "hc_add_visit": "வருகையைச் சேர்: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "ரொக்கம் பெறப்பட்டது",
   "hc_choose_colour": "நிறத்தை நீங்களே தேர்ந்தெடுக்கிறீர்கள்.",
   "hc_critical": "ஆபத்தான முடிவு: {name}, {test} {n}",
-  "hc_critical_wait": "{n} நிமிடம் முன் வெளியிடப்பட்டது. {name} அழைக்கப்படுகிறார்.",
   "hc_days": "எத்தனை நாட்களுக்கு",
   "hc_done": "முடிந்தது",
   "hc_finish": "வருகை முடிந்தது",

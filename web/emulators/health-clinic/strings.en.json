@@ -42,7 +42,6 @@
  "hc_not_seen": "Not seen yet",
  "hc_calling": "Calling a doctor or nurse",
  "hc_critical": "Dangerous result: {name}, {test} {n}",
- "hc_critical_wait": "Released {n} min ago. Calling {name}.",
  "hc_medicines": "Medicines",
  "hc_how_many": "How many",
  "hc_prescribe": "Prescribe",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "जोड़ें",
   "hc_add_visit": "मुलाक़ात जोड़ें: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "नकद मिल गया",
   "hc_choose_colour": "रंग आप चुनते हैं।",
   "hc_critical": "ख़तरनाक परिणाम: {name}, {test} {n}",
-  "hc_critical_wait": "{n} मिनट पहले जारी हुआ। {name} को बुलाया जा रहा है।",
   "hc_days": "कितने दिनों के लिए",
   "hc_done": "हो गया",
   "hc_finish": "मुलाक़ात पूरी",
