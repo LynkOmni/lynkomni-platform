@@ -236,6 +236,15 @@ class TestPriceLock(unittest.TestCase):
         self.assertFalse(set(billing.ENGINES) & set(billing.EMULATOR_EXTRA_CENTS))
         self.assertEqual(billing.SERVICE_FEES["payment_partner_share_bps"], 30)
 
+    def test_the_ad_price_list(self):
+        """ADS AND COVERAGE (owner 2026-11-26, blueprint 93.6): the lowest price of every ad stream, and the owner of the place's share."""
+        self.assertEqual(billing.AD_PRICES, {"places": {"cpm": 100}, "receipts": {"cpm": 80}, "till": {"cpm": 100}, "dashboard": {"cpm": 200}, "screens": {"cpm": 150}, "listings": {"cpc": 10},
+                                             "suppliers": {"cpc": 25, "share": 300}, "offers": {"share": 1000}, "sponsor": {"month": 20_000}, "bookings": {"share": 500}, "day_min": 100, "managed_bps": 1500})
+        from core.ad_sales import S
+        from services.ads import PLACES
+        for stream, share in (("receipts", 4000), ("till", 3000), ("screens", 4000), ("places", 0), ("dashboard", 0), ("offers", 0)):
+            self.assertEqual({PLACES[p]["share_bps"] for p in S[stream]["places"]}, {share}, stream)
+
     def test_delivery_share(self):
         """MARKETPLACE UPDATE (owner 2026-12-01, blueprint 104.7): 10% of the delivery fee, only on deliveries LynkOmni matched;
         it replaced the flat $0.10 a delivery."""

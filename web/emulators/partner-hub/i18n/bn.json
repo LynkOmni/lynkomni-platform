@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "b7a8c3de1114fc8460ba98269f32bb82a8e02140399a93a1a9a9ec074890a027",
  "texts": {
   "hub_act_add_keys": "চাবি যোগ হয়েছে",
   "hub_act_add_provider": "সরবরাহকারী যোগ হয়েছে",
@@ -303,6 +303,7 @@
   "role_legal_reviewer": "আইনজীবী",
   "role_partner_manager": "অংশীদার ব্যবস্থাপক",
   "role_security_reviewer": "নিরাপত্তা পর্যালোচক",
-  "role_support": "সহায়তা"
+  "role_support": "সহায়তা",
+  "hub_slot_ad_platforms": "বিজ্ঞাপনের প্ল্যাটফর্ম"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "b7a8c3de1114fc8460ba98269f32bb82a8e02140399a93a1a9a9ec074890a027",
  "texts": {
   "hub_act_add_keys": "چاٻيون شامل ٿيون",
   "hub_act_add_provider": "مهيا ڪندڙ شامل ٿيو",
@@ -303,6 +303,7 @@
   "role_legal_reviewer": "وڪيل",
   "role_partner_manager": "ڀائيوارن جو منتظم",
   "role_security_reviewer": "سيڪيورٽي جائزو وٺندڙ",
-  "role_support": "مدد"
+  "role_support": "مدد",
+  "hub_slot_ad_platforms": "اشتهاري پليٽ فارم"
  }
 }

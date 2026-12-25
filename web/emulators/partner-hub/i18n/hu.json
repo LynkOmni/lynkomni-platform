@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "b7a8c3de1114fc8460ba98269f32bb82a8e02140399a93a1a9a9ec074890a027",
  "texts": {
   "hub_act_add_keys": "Kulcsok hozzáadva",
   "hub_act_add_provider": "Szolgáltató hozzáadva",
@@ -303,6 +303,7 @@
   "role_legal_reviewer": "Ügyvéd",
   "role_partner_manager": "Partnerkapcsolati vezető",
   "role_security_reviewer": "Biztonsági ellenőr",
-  "role_support": "Ügyfélszolgálat"
+  "role_support": "Ügyfélszolgálat",
+  "hub_slot_ad_platforms": "Hirdetési platformok"
  }
 }

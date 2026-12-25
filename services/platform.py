@@ -37,6 +37,10 @@ class Platform(_Base):
         s.ads.billing = s.billing
         s.identity = StepUp()
         s.services.identity = s.identity
+        from services.ad_sales import AdSales
+        from services.ad_outside import AdOutside
+        s.ad_outside = AdOutside(s)                            # LynkAds on outside platforms: one campaign, one budget, one honest count (build section 12)
+        s.ad_sales = AdSales(s)                                # selling adverts: portal, looks, odd clicks and invoices (build section 12, 67.14 and 93.6)
         s.dev = DevPlatform(s.c, s.billing, s.rights)
         s.ids, s.vault, s.caps = IdAllocator(s.c.store.db), PiiVault(s.c.store.db), Capabilities(s.c.store.db)
         s.idp = IdentityPlatform(s.c, s.ids)
@@ -161,6 +165,8 @@ class Platform(_Base):
         s.cart = Cart(s)                                      # LynkCart's basket before paying (section 7)
         from services.market import Market
         s.market = Market(s)                                  # LynkMarket's orders, saved lists and buying again (blueprint 104; section 7)
+        from services.ad_automations import register as register_ads_12
+        register_ads_12(s.flow, s)                            # LynkAds' automations and its links with stock, the queue, orders and the books (build section 12)
         from services.market_pages import MarketPages
         s.market_pages = MarketPages(s)                       # a Storefront's public side: addresses, search, the feed and AI readers (110.9)
         from services.market_automations import register as register_market_7

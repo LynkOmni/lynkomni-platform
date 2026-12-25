@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "b7a8c3de1114fc8460ba98269f32bb82a8e02140399a93a1a9a9ec074890a027",
  "texts": {
   "hub_act_add_keys": "Sleutels toegevoegd",
   "hub_act_add_provider": "Aanbieder toegevoegd",
@@ -303,6 +303,7 @@
   "role_legal_reviewer": "Advocaat",
   "role_partner_manager": "Partnerbeheerder",
   "role_security_reviewer": "Beveiligingscontroleur",
-  "role_support": "Ondersteuning"
+  "role_support": "Ondersteuning",
+  "hub_slot_ad_platforms": "Advertentieplatforms"
  }
 }

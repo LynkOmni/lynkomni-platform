@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "agreed": "2026-12-24 (build section 12, lane M2; blueprint 67.14, 79.10, 93.5 and 93.6)",
+ "rule": "How a business buys an advert, from first draft to invoice. Prices live only in services/billing.py AD_PRICES; the places only in catalog/ads.v1.json. A person at LynkOmni approves every advert and every change of its words, never whoever made it. An advertiser pays only for adverts really seen, real clicks and confirmed sales, never more than its budget for the day or in all. Invalid traffic is taken off before the invoice, or paid back with a credit note after it. An issued invoice never changes.",
+ "streams": {
+  "places": {"how": ["cpm"], "places": ["discover_listing", "shop_search_sponsored", "rider_between_trips", "station_listing", "essential_offer"]},
+  "receipts": {"how": ["cpm"], "places": ["receipt_footer", "parking_receipt_footer"]},
+  "till": {"how": ["cpm"], "places": ["pos_idle", "pos_after_sale"]},
+  "dashboard": {"how": ["cpm"], "places": ["dashboard_card"]},
+  "screens": {"how": ["cpm"], "places": ["customer_display_idle", "dscreen_signage", "station_price_sign", "gate_lane_idle", "stop_board", "public_camera_page"]},
+  "listings": {"how": ["cpc"], "places": ["discover_listing", "shop_search_sponsored", "station_listing", "cctv_installer_listing", "route_services"]},
+  "suppliers": {"how": ["cpc", "share"], "places": ["reorder_promoted", "cctv_installer_listing"]},
+  "offers": {"how": ["share"], "places": ["loyalty_offer", "gate_pass_offer"]},
+  "sponsor": {"how": ["month"], "places": ["category_sponsor"]},
+  "bookings": {"how": ["share"], "places": ["booking_listing"]}
+ },
+ "about": ["food", "goods", "services", "travel", "other"],
+ "about_note": "What an advertiser can pick itself. Any other kind (money, health, alcohol, dating, diet) needs a licence or the country's own yes first, so LynkOmni's people set it up with the advertiser.",
+ "not_sold": ["services_promoted"],
+ "words": {"max": 90, "promises": ["guaranteed", "risk free", "risk-free", "100%", "no risk", "miracle"], "min_shout": 5, "phone_digits": 8},
+ "days": {"longest": 365, "month": 30},
+ "look": {"hours": 24, "outcomes": ["approved", "change", "refused"], "needs_rule": ["change", "refused"]},
+ "pacing": {"ahead_minutes": 120, "low_pct": 80, "rule": "The day's budget opens evenly through the day, two hours ahead, so an advert does not spend it all in the morning."},
+ "invalid": {"burst": 5, "burst_minutes": 10, "shop_clicks": 20, "shop_pct": 30, "outcomes": ["take_off", "keep"], "rule": "The signs only ask a person to look. A shop or a device is never called dishonest: the odd clicks are taken off, and nothing else happens."},
+ "prepaid": {"least": 500, "step": 500, "near_pct": 20, "low_pct": 20, "idle_days": 30, "rule": "Adverts in LynkOmni's own places are paid before they show (owner, 25 December 2026). The payment partner confirms the money first; each advert then holds it in small steps, and what nobody uses goes back when a person asks. Only an advertiser with a signed agreement, up to its limit, pays by the monthly invoice. Working values, in US cents and percent."},
+ "invoice": {"due_days": 14, "hold_days": 7, "rule": "One invoice a month for each advertiser, in US dollars. New showings wait when an invoice is hold_days past its due day, and start again once it is paid."},
+ "media": {
+  "agreed": "2026-12-25 (owner: photos, videos and other display files in the correct format and dimensions, where they fit; LynkAds Studio)",
+  "rule": "An advert is words, one photo, one video, cards to swipe or a collection of the shop's own products. One file is cut for each place it fits. A video plays without sound: in an app only when tapped, on an idle shop screen by itself. Lite mode and data saving show the words only. A person looks at every file before it shows. An advert without a file keeps working as words. Sizes, lengths and counts are working values.",
+  "shapes": {
+   "square": {"ratio": [1, 1], "best": [1080, 1080], "min": [600, 600]},
+   "card": {"ratio": [4, 5], "best": [1080, 1350], "min": [600, 750]},
+   "wide": {"ratio": [16, 9], "best": [1920, 1080], "min": [1280, 720]},
+   "tall": {"ratio": [9, 16], "best": [1080, 1920], "min": [720, 1280]},
+   "banner": {"ratio": [3, 1], "best": [2400, 800], "min": [1200, 400]}
+  },
+  "streams": {
+   "places": {"shapes": ["square", "card"], "formats": ["photo", "video", "cards", "collection"]},
+   "receipts": {"shapes": [], "formats": []},
+   "till": {"shapes": ["square"], "formats": ["photo"]},
+   "dashboard": {"shapes": ["square"], "formats": ["photo"]},
+   "screens": {"shapes": ["wide", "tall"], "formats": ["photo", "video"]},
+   "listings": {"shapes": ["square"], "formats": ["photo", "video", "cards", "collection"]},
+   "suppliers": {"shapes": ["square"], "formats": ["photo"]},
+   "offers": {"shapes": ["square"], "formats": ["photo"]},
+   "sponsor": {"shapes": ["banner"], "formats": ["photo"]},
+   "bookings": {"shapes": ["square"], "formats": ["photo", "cards"]}
+  },
+  "plays_itself": ["screens"],
+  "video": {"types": ["mp4", "webm"], "codecs": ["h264", "vp8", "vp9", "av1"], "max_bytes": 20971520, "max_side": 3840, "count": 20, "seconds": [5, 15], "cover": "Each video has a cover: a photo shown before it plays, and instead of it where video cannot play."},
+  "cards": [2, 10],
+  "products": [3, 4],
+  "description_max": 120,
+  "card_words_max": 40,
+  "captions": {"lines": 6, "max": 60},
+  "zoom_max": 300
+ },
+ "note": "Hours, minutes, percentages and days are working values."
+}

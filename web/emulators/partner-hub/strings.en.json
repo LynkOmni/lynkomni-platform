@@ -296,5 +296,6 @@
  "hub_sp_trouble": "Few problems for customers",
  "hub_sp_works": "It answers",
  "hub_w_sample": "Sample partner {n}",
- "role_legal_reviewer": "Lawyer"
+ "role_legal_reviewer": "Lawyer",
+ "hub_slot_ad_platforms": "Advertising platforms"
 }
