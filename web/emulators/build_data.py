@@ -44,6 +44,8 @@ def imported_modules(emulator):
 # Pages that draw a chat only in their later part (LynkChat's team inbox in the owner's browser; ts/src/later.ts): the chat's words
 # and the two profile pictures travel with them too, although the first part never names the chat.
 LATE_CHAT = ("owner-web",)
+# LynkExchange for a business (ts/src/xcdesk.ts) is drawn in the later part of the owner's browser and the Business app: its words travel too.
+LATE_EXCHANGE = ("owner-web", "merchant-phone")
 
 
 def shared_folders(emulator):
@@ -51,7 +53,7 @@ def shared_folders(emulator):
         src = f.read()
     mods = imported_modules(emulator)
     deep = [folder for module, folder in DEEP_WORDS if module in mods]
-    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep + ([os.path.join("web", "chat")] if emulator in LATE_CHAT else [])))
+    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep + ([os.path.join("web", "chat")] if emulator in LATE_CHAT else []) + ([os.path.join("web", "exchange")] if emulator in LATE_EXCHANGE else [])))
 
 
 def _packs(base):
@@ -238,6 +240,13 @@ def language_packs(emulator):
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder.endswith(os.path.join("web", "gate")):   # each LynkGate screen carries only the words it can show
             keep = imported_literals(emulator) | {"role_guard"}
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
+        if folder.endswith(os.path.join("web", "exchange")):   # a person's phone and the business's pages each carry only their own words
+            keep = imported_literals(emulator)
+            if emulator in LATE_EXCHANGE:
+                import re
+                with open(os.path.join(ROOT, "ts", "src", "xcdesk.ts"), encoding="utf-8") as f:
+                    keep |= set(re.findall(r'"([a-z][a-z0-9]*_[a-z0-9_]+)"', f.read())) | {k for k in shared.get("en", {}).get("texts", {}) if k.startswith(("xd_p_", "xd_paper_", "of_page_xd_"))}
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder.endswith("checkout"):
             keep = checkout_words(emulator, shared.get("en", {}).get("texts", {}))

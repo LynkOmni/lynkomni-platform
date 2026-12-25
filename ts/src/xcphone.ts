@@ -2,6 +2,7 @@
  *  xcratelive.ts): send or change, rates, my payments and my protection. The first price shown is the full price; nothing is sent
  *  offline, and only the partner's answer moves a payment on. Words live in web/exchange (xc_). Acts: xc:<what>. */
 import { noticeHtml } from "./errorbox.js";
+import { xcUnit } from "./exchange.js";
 import type { LiveExchange, XcOrder, XcQuote, XcRes, XcWay } from "./xclive.js";
 
 export const XV_TABS = ["send", "rates", "orders", "safe"] as const;
@@ -20,7 +21,7 @@ const xvDaysBtn = (L: XvLook, n: number): string => `<button type="button" class
 const xvField = (L: XvLook, id: string, key: keyof XvState, label: string, value: string, hint: string, extra = ""): string => `<label class="xv-f" for="${id}"><span>${L.esc(label)}</span><input id="${id}" data-in="xc:${key}" value="${L.esc(value)}" placeholder="${L.esc(hint)}" autocomplete="off" ${extra}></label>`;
 const xvTold = (S: XvState, L: XvLook, field = ""): string => (S.msg ? noticeHtml(L.t, { level: "error", text: S.msg, how: S.how || L.t("fd_check_retry"), ...(field ? { field } : {}) }) : S.good ? noticeHtml(L.t, { level: "success", text: S.good }) : "");
 /** "1 USD = 605.123 XAF" from a fraction of minor units: worked in whole numbers, cut to four digits after the point. */
-export function xvUnit(rate: readonly [number, number], from: string, to: string, L: Pick<XvLook, "decimals" | "num">): string { const n = (BigInt(rate[0]) * 10n ** BigInt(L.decimals(from)) * 10_000n) / (BigInt(rate[1]) * 10n ** BigInt(L.decimals(to))), s = n.toString().padStart(5, "0"), tail = s.slice(-4).replace(/0+$/, ""); return L.num(tail ? `${s.slice(0, -4)}.${tail}` : s.slice(0, -4)); }
+export const xvUnit = (rate: readonly [number, number], from: string, to: string, L: Pick<XvLook, "decimals" | "num">): string => L.num(xcUnit(rate, L.decimals(from), L.decimals(to)));
 const xvLine = (L: XvLook, rate: readonly [number, number], a: string, b: string): string => `<bdi dir="ltr">1 ${L.esc(a)} = ${xvUnit(rate, a, b, L)} ${L.esc(b)}</bdi>`;
 
 export const xvQuote = (X: LiveExchange, S: XvState): XcQuote | undefined => X.quotes.find((q) => q.id === S.quote);

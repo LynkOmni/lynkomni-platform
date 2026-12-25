@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "998b85ae3fbd99e0b82a80478a71f9e1f4c9f4a9e8711ed1e1e05a3651cd6b9f",
  "texts": {
   "account": "खाता",
   "active": "सक्रिय",
@@ -264,6 +264,7 @@
   "it_documents": "दस्तावेज़ और हस्ताक्षर",
   "it_drafts": "ड्राफ़्ट",
   "it_evidence_packs": "सबूत पैकेट",
+  "it_exchange": "विदेश में भुगतान",
   "it_expenses": "ख़र्च",
   "it_export": "निर्यात करें",
   "it_failed": "विफल",

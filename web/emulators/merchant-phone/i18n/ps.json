@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "998b85ae3fbd99e0b82a80478a71f9e1f4c9f4a9e8711ed1e1e05a3651cd6b9f",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -264,6 +264,7 @@
   "it_documents": "اسناد او لاسلیک",
   "it_drafts": "مسودې",
   "it_evidence_packs": "د شواهدو بستې",
+  "it_exchange": "بهر ته تادیه",
   "it_expenses": "لګښتونه",
   "it_export": "صادرول",
   "it_failed": "ناکام",

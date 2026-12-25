@@ -1399,6 +1399,21 @@
    ]
   },
   {
+   "id": "exchange",
+   "blueprint": "65 (EXCHANGE UPDATE, build section 10)",
+   "service_section": 10,
+   "items": [
+    "xd_approve",
+    "xd_lists",
+    "xd_people",
+    "xd_later",
+    "xd_asks",
+    "xd_month",
+    "xd_rules"
+   ],
+   "path": "/exchange"
+  },
+  {
    "id": "developers",
    "blueprint": "50, 73.9, 92 (build section 11)",
    "service_section": 11,

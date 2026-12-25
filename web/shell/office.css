@@ -237,3 +237,6 @@
 .dp-tick { display: flex; gap: 10px; align-items: center; min-height: 44px; min-inline-size: 0; } .dp-tick input { inline-size: 20px; block-size: 20px; min-height: 0; flex: none; margin: 0; } .dp-tick code { overflow-wrap: anywhere; }
 .dp-list { list-style: none; margin: 0; padding: 0; } .dp-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); } .dp-list li:last-child { border-block-end: 0; } .dp-end { margin-inline-start: auto; }
 .dp-once { border-color: var(--status-warning-border); background: var(--status-warning-bg); }
+/* LynkExchange for a business (ts/src/xcdesk.ts): a code that reads left to right, a second line under a name, and the card before a payment. */
+.of-sub { display: block; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; } .xd-code { padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+.xd-step { max-inline-size: 440px; margin-inline: auto; } .xd-list { margin: 0; padding-inline-start: 20px; }

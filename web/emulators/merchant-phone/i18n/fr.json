@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "998b85ae3fbd99e0b82a80478a71f9e1f4c9f4a9e8711ed1e1e05a3651cd6b9f",
  "texts": {
   "account": "Compte",
   "active": "Actif",
@@ -264,6 +264,7 @@
   "it_documents": "Documents et signature",
   "it_drafts": "Brouillons",
   "it_evidence_packs": "Dossiers de preuves",
+  "it_exchange": "Payer à l’étranger",
   "it_expenses": "Dépenses",
   "it_export": "Exporter",
   "it_failed": "Échoué",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "998b85ae3fbd99e0b82a80478a71f9e1f4c9f4a9e8711ed1e1e05a3651cd6b9f",
  "texts": {
   "account": "اکاؤنٹ",
   "active": "فعال",
@@ -264,6 +264,7 @@
   "it_documents": "دستاویزات اور دستخط",
   "it_drafts": "مسودے",
   "it_evidence_packs": "ثبوت کے پیکٹ",
+  "it_exchange": "بیرونِ ملک ادائیگی",
   "it_expenses": "اخراجات",
   "it_export": "ایکسپورٹ",
   "it_failed": "ناکام",

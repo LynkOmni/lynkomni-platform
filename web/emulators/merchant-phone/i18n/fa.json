@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "998b85ae3fbd99e0b82a80478a71f9e1f4c9f4a9e8711ed1e1e05a3651cd6b9f",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -264,6 +264,7 @@
   "it_documents": "اسناد و امضا",
   "it_drafts": "پیش‌نویس‌ها",
   "it_evidence_packs": "بسته‌های مدرک",
+  "it_exchange": "پرداخت به خارج",
   "it_expenses": "هزینه‌ها",
   "it_export": "خروجی",
   "it_failed": "ناموفق",

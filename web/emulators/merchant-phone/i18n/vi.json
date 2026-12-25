@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "998b85ae3fbd99e0b82a80478a71f9e1f4c9f4a9e8711ed1e1e05a3651cd6b9f",
  "texts": {
   "account": "Tài khoản",
   "active": "Đang hoạt động",
@@ -264,6 +264,7 @@
   "it_documents": "Tài liệu & chữ ký",
   "it_drafts": "Bản nháp",
   "it_evidence_packs": "Gói bằng chứng",
+  "it_exchange": "Trả tiền ra nước ngoài",
   "it_expenses": "Chi phí",
   "it_export": "Xuất",
   "it_failed": "Thất bại",

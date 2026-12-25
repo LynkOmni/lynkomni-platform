@@ -468,6 +468,9 @@
   },
   "developers": {
    "template": "list"
+  },
+  "exchange": {
+   "template": "list"
   }
  },
  "places": {

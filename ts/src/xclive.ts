@@ -2,7 +2,7 @@
  *  only the licensed partner's answer moves on, two people to approve, many payments at once, held rates, standing instructions,
  *  asking to be paid, proof, and the protections every plan has. LynkOmni never holds the money. It works alone: partners, and
  *  every other service, are handed in. Money is whole minor units and a rate is a fraction. */
-import { EXCHANGE_RULES, LEVELS, TIER_PART_BPS } from "./exchange.generated.js";
+import { EXCHANGE_RULES, XC_LEVELS, TIER_PART_BPS } from "./exchange.generated.js";
 import { aboveMidBps, partBps, xcArrives, xcNeed, xcReached, xcShares, xcWhy } from "./exchange.js";
 import type { XcRate } from "./exchange.js";
 import { repeatDates } from "./books.js";
@@ -89,7 +89,7 @@ export class LiveExchange {
   open(p: XcPartner): boolean { return p.signed && this.now() < p.page.until; }
   /** Everything sent in the last 30 days, in US cents, for LynkOmni's part. Practice never counts. */
   volume(): number { const t = this.now() - 30 * 86_400; return this.orders.filter((o) => o.state === "settled" && !o.practice && o.settled! > t).reduce((n, o) => n + o.usd, 0); }
-  part(): number { return partBps(TIER_PART_BPS[this.tier()]!, LEVELS, this.volume()); }
+  part(): number { return partBps(TIER_PART_BPS[this.tier()]!, XC_LEVELS, this.volume()); }
   /** Before anything is started: the country's limits and the papers this kind of payment needs. */
   before(country: string, purpose: string, papers: string[] = []): { ok: boolean; least: number; most: number; missing: string[] } | null { const L = this.partners.filter((p) => this.open(p)).map((p) => p.needs(country, purpose)).filter((x) => x !== null); if (!L.length) return null; const x = L[0]!, missing = x.papers.filter((d) => !papers.includes(d)); return { ok: !missing.length, least: x.least, most: x.most, missing }; }
   /** The best full price from every partner signed for this, by what arrives. Give an amount to pay, or what must arrive. Without a

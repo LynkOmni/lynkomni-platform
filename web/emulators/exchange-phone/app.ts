@@ -19,6 +19,7 @@ import { SAMPLE_USD_RATES } from "../../../ts/src/fxsample.generated.js";
 import { LiveExchange } from "../../../ts/src/xclive.js";
 import type { XcPartner } from "../../../ts/src/xclive.js";
 import { LiveRates } from "../../../ts/src/xcratelive.js";
+import { xcTyped } from "../../../ts/src/exchange.js";
 import type { XcRate } from "../../../ts/src/exchange.js";
 import { xvAct, xvFresh, xvHtml, xvPlace, xvQuote } from "../../../ts/src/xcphone.js";
 import type { XvLook, XvTab } from "../../../ts/src/xcphone.js";
@@ -64,7 +65,7 @@ function seed(): void {
   for (const [id, name, bps, fee, counter] of [["s1", "Old Market Change", 60, 0, true], ["s2", "River Bureau", 90, 0.3, false]] as const) X.rates.sellers.push({ id, name, country: "", licence: `S-${id}`, regulator: "", until: now() + 90 * DAY, counter, sells: Object.fromEntries(TOS.map((c) => { const m = mid(f, c.cur); return [`${f}-${c.cur}`, { rate: [m[0] * (10_000 - bps), m[1] * 10_000] as const, fee: fee ? dollars(fee) : 0, least: 1, most: 10 ** 12, t: now() }]; })) });
   market();
 }
-const readMoney = (text: string, cur: string): number | null => { const d = decimals(cur), one = [...text.trim()].map((ch) => { const z = "٠۰०০๐௦".split("").find((q) => ch >= q && ch.charCodeAt(0) <= q.charCodeAt(0) + 9); return z ? String(ch.charCodeAt(0) - z.charCodeAt(0)) : ch; }).join("").replace(/[\s\u00a0\u202f٬']/g, "").replace(/٫/g, "."), m = /^(\d+)(?:[.,](\d+))?$/.exec(one); if (!m || (m[2] ?? "").length > d) return null; const n = Number(m[1]! + (m[2] ?? "").padEnd(d, "0")); return Number.isSafeInteger(n) && n > 0 ? n : null; };
+const readMoney = (text: string, cur: string): number | null => xcTyped(text, decimals(cur));
 /** "2 days" in the language's own plural form; a browser without that language uses the pack's own word. */
 const daysText = (n: number): string => { try { const f = new Intl.NumberFormat(locale(), { style: "unit", unit: "day", unitDisplay: "long" }), l = f.resolvedOptions().locale; if (!S.lang.startsWith("xx") && l.split("-")[0] === S.lang.split("-")[0]) return f.format(n); } catch { /* the pack's word below */ } return t("xc_days", { n: num(String(n)) }); };
 const look = (): XvLook => ({ t, esc, icon: (id) => icon(id), money: (n, cur) => C.money(n, cur), clock: (s) => C.clock(s * 1000), date: (s) => C.date(s * 1000), num, days: daysText, online: S.online, me: ME, from: from(), tos: TOS, decimals, parse: readMoney, source: (name) => (name === "Sample" ? t("xc_sample") : name), curName: (cur) => { try { return `${new Intl.DisplayNames([locale()], { type: "currency" }).of(cur) ?? cur} (${cur})`; } catch { return cur; } } });
