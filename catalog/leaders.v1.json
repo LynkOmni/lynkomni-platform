@@ -1149,7 +1149,7 @@
     {
      "id": "side_conversations",
      "leader": "Side conversations and child tickets to other teams, Slack and Teams",
-     "lynkomni": "Not yet on screen: the engine keeps a side thread to a team or a supplier beside the chat, and neither the customer nor another supplier can reach a word of it (ts/src/chatteam.ts SideThreads, CHT-33)",
+     "lynkomni": "On screen since 25 December 2026 (page cht_side): a side thread to a team or an approved supplier beside the chat; neither the customer nor another supplier can reach a word of it (ts/src/chatteam.ts SideThreads, CHT-33 alone and joined). Still to come: reaching a supplier who has no account, by email",
      "built": false,
      "where": "section 14 (LynkChat's home section)",
      "build_in": "14"
@@ -1188,7 +1188,7 @@
     {
      "id": "offline",
      "leader": "Not offered by the leader",
-     "lynkomni": "Not yet on screen: answers written without internet go in once each, in order, and a second answer is held (ts/src/chatreach.ts OfflineDesk, CHT-22)",
+     "lynkomni": "On screen since 25 December 2026 (page cht_offline): answers written without internet go in once each, in order, and a second answer is held (ts/src/chatreach.ts OfflineDesk, CHT-22). Still to come: keeping them through a restart of the device",
      "built": false,
      "where": "section 14",
      "build_in": "14"

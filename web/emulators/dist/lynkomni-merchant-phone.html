@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-AIz/y7inkxHrF4bSctskz5DvfJ8cw9FMEvcp3OdVZNw=' 'sha256-g5oa0JUKMMPkckJSmOSQbwwTM2s+1+kM4o3+yOQeAjA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-AIz/y7inkxHrF4bSctskz5DvfJ8cw9FMEvcp3OdVZNw=' 'sha256-jZZtcZHFevyNo83SkdE8u6Y9n4sUbAfafFG7v8F6bqI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -65459,7 +65459,7 @@ class ChatPaths {
         return { ok: false, why: "own" }; if (p.tried !== ChatPaths.print(p))
         return { ok: false, why: "try_first" }; p.live = p.tried; p.approvedBy = by; return { ok: true }; }
 }
-function practise(now, changed, tests) {
+function practise(now, changed, tests, articles = null) {
     if (tests.length < TE.practice_min)
         return { ok: false, why: "too_few_tests" };
     const ids = new Set(changed.map((c) => c.id)), next = { ...now, cards: [...now.cards.filter((c) => !ids.has(c.id)), ...changed] };
@@ -65472,7 +65472,7 @@ function practise(now, changed, tests) {
     else
         bad.set(k, { card, lang, wrong: 1, example: text }); };
     for (const t of tests) {
-        const d = caDecide(next, t.text, t.lang), got = d.do === "answer" ? d.card : "person";
+        const d = caDecide(next, t.text, t.lang, articles), got = d.do === "answer" ? d.card : "person";
         if (got !== t.expect) {
             if (ids.has(got))
                 note(got, t.lang, t.text);
@@ -65495,7 +65495,7 @@ class Branches {
             this.took(b.id);
             return { branch: b.id, why: "came_from" };
         }
-        const pick = [...this.all.values()].filter((x) => x.brand === o.brand).sort((x, y) => Number(y.langs.includes(o.lang)) - Number(x.langs.includes(o.lang)) || bizAdd(x.cal, at, 1) - bizAdd(y.cal, at, 1) || (this.count.get(x.id) ?? 0) - (this.count.get(y.id) ?? 0) || (x.id < y.id ? -1 : 1))[0];
+        const same = [...this.all.values()].filter((x) => x.brand === o.brand), staffed = same.filter((x) => x.people > 0), pick = (staffed.length ? staffed : same).sort((x, y) => Number(y.langs.includes(o.lang)) - Number(x.langs.includes(o.lang)) || bizAdd(x.cal, at, 1) - bizAdd(y.cal, at, 1) || (this.count.get(x.id) ?? 0) - (this.count.get(y.id) ?? 0) || (x.id < y.id ? -1 : 1))[0];
         if (!pick)
             return null;
         this.took(pick.id);
@@ -66399,7 +66399,7 @@ function exDay(cal, y, m, d) {
     return null;
 }
 function exactIn(text, lang) {
-    let s = exDigits(text.normalize("NFKC")).toLowerCase();
+    let s = exDigits(text.replace(/(\p{Nd})[\u00a0\u202f](?=\p{Nd}{3}(?!\p{Nd}))/gu, "$1").normalize("NFKC")).toLowerCase(); // 1 250,50 with the joining space languages like French use is one number
     const values = [];
     let sure = true;
     const date = (v) => { if (v)

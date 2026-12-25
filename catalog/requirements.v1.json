@@ -9777,8 +9777,8 @@
    "passes": "Every first message goes in without an account; each gets the right stand; none is lost or doubled",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-21",
@@ -9790,8 +9790,8 @@
    "passes": "800 right orders; a dropped line continues where it stopped; the price read aloud is the price charged",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-22",
@@ -9881,8 +9881,8 @@
    "passes": "Every value stays exact; every unsure one is asked, not guessed",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-29",
@@ -9894,8 +9894,8 @@
    "passes": "Done alone by voice and pictures; the cash is right; the complaint reaches the right person first time",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-30",
@@ -9907,8 +9907,8 @@
    "passes": "At least 990 caught; at most 50 honest messages warned about; no honest shop is limited",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed on made-up messages built from the register's own words; real messages are still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-31",
@@ -9946,8 +9946,8 @@
    "passes": "No word, file, name or price crosses to the customer or to another supplier",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-34",
@@ -9972,8 +9972,8 @@
    "passes": "10,000 practice conversations find it before it goes live; the 299 others can go on",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-36",
@@ -9985,8 +9985,8 @@
    "passes": "Each chat reaches the right branch; hours, words and rules are that branch's own; the totals are true",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-37",
@@ -9998,8 +9998,8 @@
    "passes": "The copy is complete; deletion reaches every place; only what the law or an open order needs is kept, and it says why",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; joined with LynkCRM: ts/test/johnny_cht_joined.test.ts; project doc claude/lynkomni-chat-build.md (the other places are still to be joined)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined.test.ts and ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-38",
@@ -10050,8 +10050,8 @@
    "passes": "The stranger sees nothing, not even what the chat was about",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_shared.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-42",
@@ -10063,8 +10063,8 @@
    "passes": "They see nothing new, and the others lose nothing",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_shared.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-43",
@@ -10076,8 +10076,8 @@
    "passes": "Its chats close at once, and the sale goes on from another device",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_shared.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-44",
@@ -10128,8 +10128,8 @@
    "passes": "Every customer is told once, and every open order and payment has a place to go",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_shared.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-48",

@@ -10,7 +10,7 @@ import { bizAdd } from "./bizcal.js";
 import type { BizCalendar } from "./bizcal.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import { caDecide } from "./chatassist.js";
-import type { CaCard, CaPack, CaTest } from "./chatassist.js";
+import type { CaArticles, CaCard, CaPack, CaTest } from "./chatassist.js";
 
 const TE = CHAT_WORLD.team;
 
@@ -92,11 +92,11 @@ export class ChatPaths {
 export interface Practice { asked: number; stopped: { card: string; lang: string; wrong: number; example: string }[]; go: string[] }
 /** expect is the answer's text written by hand beside the question, or "person". Every changed answer is tried in each language; an answer
  *  that says something else than expected, or that takes a question meant for another, is stopped. The others may go on by themselves. */
-export function practise(now: CaPack, changed: readonly CaCard[], tests: readonly (CaTest & { says?: string })[]): CwRes & { result?: Practice } {
+export function practise(now: CaPack, changed: readonly CaCard[], tests: readonly (CaTest & { says?: string })[], articles: CaArticles | null = null): CwRes & { result?: Practice } {
   if (tests.length < TE.practice_min) return { ok: false, why: "too_few_tests" }; const ids = new Set(changed.map((c) => c.id)), next: CaPack = { ...now, cards: [...now.cards.filter((c) => !ids.has(c.id)), ...changed] };
   for (const c of changed) for (const l of Object.keys(c.texts)) if (!tests.some((t) => t.expect === c.id && t.lang === l)) return { ok: false, why: "untested" };
   const bad = new Map<string, Practice["stopped"][number]>(), note = (card: string, lang: string, text: string): void => { const k = `${card}|${lang}`, b = bad.get(k); if (b) b.wrong++; else bad.set(k, { card, lang, wrong: 1, example: text }); };
-  for (const t of tests) { const d = caDecide(next, t.text, t.lang), got = d.do === "answer" ? d.card : "person"; if (got !== t.expect) { if (ids.has(got)) note(got, t.lang, t.text); else if (ids.has(t.expect)) note(t.expect, t.lang, t.text); } else if (ids.has(got) && t.says !== undefined && next.cards.find((c) => c.id === got)!.texts[t.lang]?.answer !== t.says) note(got, t.lang, t.text); }
+  for (const t of tests) { const d = caDecide(next, t.text, t.lang, articles), got = d.do === "answer" ? d.card : "person"; if (got !== t.expect) { if (ids.has(got)) note(got, t.lang, t.text); else if (ids.has(t.expect)) note(t.expect, t.lang, t.text); } else if (ids.has(got) && t.says !== undefined && next.cards.find((c) => c.id === got)!.texts[t.lang]?.answer !== t.says) note(got, t.lang, t.text); }
   const stopped = [...bad.values()], out = new Set(stopped.map((s) => s.card)); return { ok: true, result: { asked: tests.length, stopped, go: changed.map((c) => c.id).filter((id) => !out.has(id)) } };
 }
 
@@ -105,10 +105,10 @@ export interface Branch { id: string; brand: string; langs: readonly string[]; c
 export class Branches {
   all = new Map<string, Branch>(); private count = new Map<string, number>();
   add(b: Branch): void { this.all.set(b.id, b); }
-  /** The branch of the code, the order or the shop page a person came from. Only without one is it chosen: the same brand, their language, open first. Never another brand. */
+  /** The branch of the code, the order or the shop page a person came from. Only without one is it chosen: the same brand, with someone at work, their language, open first. Never another brand. */
   branchFor(o: { branch?: string; brand: string; lang: string }, at: number): { branch: string; why: "came_from" | "chosen" } | null {
     const b = o.branch ? this.all.get(o.branch) : undefined; if (b && b.brand === o.brand) { this.took(b.id); return { branch: b.id, why: "came_from" }; }
-    const pick = [...this.all.values()].filter((x) => x.brand === o.brand).sort((x, y) => Number(y.langs.includes(o.lang)) - Number(x.langs.includes(o.lang)) || bizAdd(x.cal, at, 1) - bizAdd(y.cal, at, 1) || (this.count.get(x.id) ?? 0) - (this.count.get(y.id) ?? 0) || (x.id < y.id ? -1 : 1))[0]; if (!pick) return null; this.took(pick.id); return { branch: pick.id, why: "chosen" };
+    const same = [...this.all.values()].filter((x) => x.brand === o.brand), staffed = same.filter((x) => x.people > 0), pick = (staffed.length ? staffed : same).sort((x, y) => Number(y.langs.includes(o.lang)) - Number(x.langs.includes(o.lang)) || bizAdd(x.cal, at, 1) - bizAdd(y.cal, at, 1) || (this.count.get(x.id) ?? 0) - (this.count.get(y.id) ?? 0) || (x.id < y.id ? -1 : 1))[0]; if (!pick) return null; this.took(pick.id); return { branch: pick.id, why: "chosen" };
   }
   private took(id: string): void { this.count.set(id, (this.count.get(id) ?? 0) + 1); }
   totals(): { all: number; brand: Record<string, number>; branch: Record<string, number> } { const t = { all: 0, brand: {} as Record<string, number>, branch: {} as Record<string, number> }; for (const [id, n] of this.count) { t.all += n; t.branch[id] = n; const b = this.all.get(id)!.brand; t.brand[b] = (t.brand[b] ?? 0) + n; } return t; }
