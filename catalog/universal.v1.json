@@ -44,7 +44,8 @@
   "lynkcctv": "9",
   "lynkgate": "9",
   "lynkcheck": "7",
-  "lynkmap": "7B"
+  "lynkmap": "7B",
+  "lynksupport": "6"
  },
  "home_sections_note": "The section where the family is finished; a rule not yet met is due there (or in the section being built now, if that is later). LynkAttend, LynkQueue and LynkSurvey were finished in the locked section 3B, so anything still missing for them is a section 4 leftover.",
  "bundles": [
@@ -584,7 +585,6 @@
   "api": "11",
   "sdk": "11",
   "faq": "6",
-  "support": "6",
   "status": "6",
   "feedback": "5",
   "letter": "5",

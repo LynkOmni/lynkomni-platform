@@ -1065,6 +1065,7 @@
   "lynkops": "ops",
   "lynksuite": "suite",
   "lynkcheck": "check",
-  "lynkmap": "map"
+  "lynkmap": "map",
+  "lynksupport": "support"
  }
 }

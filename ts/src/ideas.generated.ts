@@ -530,6 +530,10 @@ export const IDEA_SERVICES: Record<string, { family: string; name: string }> = {
   "family": "lynksuite",
   "name": "LynkSuite"
  },
+ "lynksupport": {
+  "family": "lynksupport",
+  "name": "LynkSupport"
+ },
  "lynksurvey": {
   "family": "lynksurvey",
   "name": "LynkSurvey"
@@ -581,6 +585,10 @@ export const IDEA_SERVICES: Record<string, { family: string; name: string }> = {
  "stock": {
   "family": "lynkstock",
   "name": "LynkStock"
+ },
+ "support-desk": {
+  "family": "lynksupport",
+  "name": "LynkSupport"
  },
  "survey": {
   "family": "lynksurvey",

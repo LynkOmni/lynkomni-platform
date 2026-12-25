@@ -1215,7 +1215,15 @@
    "side": "internal"
   },
   {
+   "address": "/support-desk",
+   "side": "internal"
+  },
+  {
    "address": "/external/check",
+   "side": "external"
+  },
+  {
+   "address": "/external/support-desk",
    "side": "external"
   },
   {
@@ -2681,7 +2689,15 @@
    "kind": "mirrored"
   },
   {
+   "path": "/support-desk",
+   "kind": "mirrored"
+  },
+  {
    "path": "/external/check",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/support-desk",
    "kind": "mirrored"
   },
   {
@@ -3285,6 +3301,10 @@
   {
    "workspace": "/check",
    "storefront": "/external/check"
+  },
+  {
+   "workspace": "/support-desk",
+   "storefront": "/external/support-desk"
   },
   {
    "workspace": "/map",

@@ -1378,6 +1378,22 @@
    "status": "built"
   },
   {
+   "url": "https://lynkomni.com/support-desk",
+   "kind": "product",
+   "title_key": "seo_title_www-support-desk",
+   "description_key": "seo_desc_www-support-desk",
+   "breadcrumb": [
+    "/",
+    "/support-desk"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkSupport",
+   "plain_key": "nm_support",
+   "old_names": []
+  },
+  {
    "url": "https://lynkomni.com/survey",
    "kind": "product",
    "title_key": "seo_title_www-survey",

@@ -4950,9 +4950,9 @@
    "status": "building"
   },
   {
-   "id": "support",
+   "id": "lynksupport",
    "name": "LynkSupport",
-   "kind": "platform_service",
+   "kind": "product",
    "home_section": "6",
    "leader": "Salesforce Service Cloud (case management, Omni-Channel routing, knowledge-grounded replies, swarming with Expert Finder, Customer Service Incident Management and the self-service help centre; a Leader in the 2025 Gartner Magic Quadrant for the CRM Customer Engagement Center for the sixteenth year), with ServiceNow Customer Service Management Zendesk and Intercom compared",
    "sources": [

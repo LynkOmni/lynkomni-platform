@@ -43,7 +43,7 @@
   "control-center": "LynkOmni's own Control Center in a staff member's browser (staff.lynkomni.com/control-center); never assigned to a business.",
   "vote-page": "A voter's own page, opened from a private link on their own phone.",
   "health-ward": "The ward's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
-  "support-own": "LynkSupport for a business's own customers: it joins the panel with its slots when LynkSupport's plans are registered."
+  "support-own": "LynkSupport as a business's own help desk, opened by its owner or a helper in their own browser; its plan counts helpers, never devices."
  },
  "no_panel_services": [
   "lynkacc",
@@ -55,7 +55,8 @@
   "lynkrecover",
   "lynkassist",
   "lynkdev",
-  "lynkvcard"
+  "lynkvcard",
+  "lynksupport"
  ],
  "emulators": [
   {

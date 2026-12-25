@@ -150,7 +150,6 @@
   "blog": "M1",
   "feedback": "M1",
   "faq": "M2",
-  "support": "SUP",
   "status": "M2",
   "safety": "M2",
   "lynkattend": "M2",
@@ -195,7 +194,8 @@
   "lynkexchange": "M5",
   "lynkpos": "M5",
   "lynkvcard": "M5",
-  "lynkmap": "E"
+  "lynkmap": "E",
+  "lynksupport": "SUP"
  },
  "across": {
   "language_waves": "E",
@@ -242,8 +242,8 @@
   "rule": "Owner, 2026-12-25: these are built in a session of their own, in whichever section they stand, and Lynk Build M merges them. This comes before the section's lead.",
   "services": {
    "lynkbooking": "BOOK",
-   "support": "SUP",
-   "lynkchat": "CHAT"
+   "lynkchat": "CHAT",
+   "lynksupport": "SUP"
   },
   "tables": {
    "64.11": "BOOK",

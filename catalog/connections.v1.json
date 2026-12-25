@@ -2031,6 +2031,42 @@
    "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
+  },
+  {
+   "id": "supportdesk-chat",
+   "from": "lynkchat",
+   "to": "lynksupport",
+   "what": "A customer's conversation becomes a ticket of the business's own help desk when someone opens one, with its words staying in LynkChat",
+   "events": [
+    "CaseOpened"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 6
+  },
+  {
+   "id": "supportdesk-crm",
+   "from": "lynksupport",
+   "to": "lynkcrm",
+   "what": "Tickets on the customer's own timeline; both use one case engine, so nothing is kept twice",
+   "events": [
+    "CaseOpened"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 6
+  },
+  {
+   "id": "supportdesk-stat",
+   "from": "lynksupport",
+   "to": "lynkstat",
+   "what": "Tickets, answer times and ratings as totals only, nothing below 5",
+   "events": [
+    "CaseOpened"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 6
   }
  ],
  "journeys": [

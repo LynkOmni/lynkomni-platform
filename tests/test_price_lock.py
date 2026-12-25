@@ -33,6 +33,8 @@ LOCKED_PRICES = {
     # CHECK UPDATE, owner approved 2026-12-23 (blueprint 117.13): LynkCheck per organisation, outside LynkSuite
     "lynkcheck": (0, 9, 29, 79),
     # MAP, owner approved and locked 2026-12-24: LynkMap per organisation, free for people, outside LynkSuite
+    # SUPPORT, owner locked 2026-12-25: a business's own help desk, outside LynkSuite, the same LynkChat plan inside
+    "lynksupport": (0, 15, 49, 149),
     "lynkmap": (0, 9, 29, 79),
 }
 # Section 4 part 1b (owner approved 2026-11-18): what each tier includes, every extra, the levels, the fees and the bundles.
@@ -101,6 +103,50 @@ LOCKED_BOOKING = {"tiers": ("free", "plus", "pro", "max"), "prices": (0, 19, 49,
                   "commission": {"appointment_first_visit_bps": 500, "appointment_first_visit_cap_cents": 500, "stay_bps": 800,
                                  "tour_bps": 1000, "event_bps": 200, "event_ticket_cents": 25, "transport_bps": 300,
                                  "rental_and_space_bps": 600, "table_guest_cents": 25, "class_bps": 500, "own_customers_bps": 0}}
+
+
+class SupportPlanLock(unittest.TestCase):
+    """SUPPORT (owner locked 2026-12-25, claude/lynkomni-support-chat-plans.md): LynkSupport's plans; the screens' register holds the same limits."""
+    LOCKED = {"helpers_included": (2, 5, 20, 75), "extra_helper_cents": (None, 400, 300, 200), "tickets_per_month": (100, 2000, 20000, None), "assistant_solved_per_month": (25, 100, 500, 2500),
+              "ticket_history_months": (6, 24, 60, None), "help_pages": (1, 1, 5, None), "help_articles": (20, 200, None, None), "teams": (1, 5, 25, None), "opening_calendars": (1, 3, None, None),
+              "ready_answers": (20, 200, None, None), "automation_rules": (3, 20, 200, None), "brands": (1, 1, 5, None), "own_addresses": (0, 0, 1, None),
+              "powered_by": ("required", "removable", "removable", "removable"), "chat_included": ("free", "plus", "pro", "max")}
+    SAME = {"helpers_included": "helpers", "tickets_per_month": "tickets_a_month", "assistant_solved_per_month": "assistant_solves_a_month", "ticket_history_months": "history_months",
+            "help_pages": "help_pages", "help_articles": "articles", "teams": "teams", "opening_calendars": "calendars", "ready_answers": "ready_answers", "automation_rules": "rules",
+            "brands": "brands", "own_addresses": "own_addresses"}
+    FROM = {"linked_tickets": "linked_tickets", "side_tasks": "side_tasks", "ask_an_expert": "ask_an_expert", "conversation_reviews": "reviews", "custom_reports": "own_reports", "forecasting": "forecast",
+            "change_history": "action_log", "company_login": "company_sign_in", "custom_roles": "custom_roles", "approval": "answer_approval", "routing_advice": "routing_advice",
+            "try_changes": "try_changes", "stricter_rules": "stricter_rules"}
+
+    @staticmethod
+    def tiers(family, key):
+        got, cur = [], None
+        for d in billing.FEATURES[family]:
+            cur = d.get(key, cur); got.append(cur)
+        return tuple(got)
+
+    def test_the_plans_are_locked(self):
+        self.assertEqual(tuple(billing.FAMILIES["lynksupport"][3]), (0, 15, 49, 149)); self.assertNotIn("lynksupport", billing.SUITE_MEMBERS)
+        for key, want in self.LOCKED.items():
+            self.assertEqual(self.tiers("lynksupport", key), want, key)
+
+    def test_the_screens_read_the_same_limits_and_features(self):
+        import json
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "support-plans.v1.json"), encoding="utf-8") as f:
+            plans = json.load(f)
+        order = ("free", "plus", "pro", "max")
+        for key, there in self.SAME.items():
+            self.assertEqual(self.tiers("lynksupport", key), tuple(plans["limits"][there][t] for t in order), key)
+        for key, there in self.FROM.items():
+            at = order.index(plans["features"][there]); self.assertEqual([bool(v) for v in self.tiers("lynksupport", key)], [i >= at for i in range(4)], key)
+
+    def test_lynkchat_is_inside_and_never_billed_twice(self):
+        self.assertEqual([billing.INCLUDES[("lynksupport", t)] for t in ("plus", "pro", "max")], [{"lynkchat": t} for t in ("plus", "pro", "max")])
+
+    def test_lynkchat_shows_its_locked_month_and_history(self):
+        for key, want in {"conversations_per_month": (500, 3000, 15000, 100000), "extra_1000_conversations_cents": (None, 300, 200, 100), "assistant_solved_per_month": (20, 100, 300, 1000),
+                          "chat_history_months": (6, 24, 60, None), "seats": (1, 2, 5, None)}.items():
+            self.assertEqual(self.tiers("lynkchat", key), want, key)
 
 
 class TestPriceLock(unittest.TestCase):
