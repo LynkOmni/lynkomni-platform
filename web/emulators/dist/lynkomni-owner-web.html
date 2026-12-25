@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-I04jDsNuFY1SXE4hygeBRQqbkywzKZ3Q1YVtaOhUgzY=' 'sha256-gH8n5PMltJPg7QzAAS+1mRBgA/t2cGZifkJiglgQnqA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-I04jDsNuFY1SXE4hygeBRQqbkywzKZ3Q1YVtaOhUgzY=' 'sha256-/+H8HAq+4IG3JAUDAT+D8n35/UsmZKCLAY64RfDoxr0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -65079,6 +65079,8 @@ class LiveLine {
     sellPass(holder, trips, price, by) { if (!this.may(by, "desk"))
         return lnNo("not_allowed"); if (!lnWhole(trips, 1) || !lnWhole(price))
         return lnNo("not_whole"); const id = this.id("pa"); this.passes.set(id, { id, holder, trips, left: trips, price, uses: [], over: [] }); return { ok: true, id }; }
+    passBack(pass, trip, who) { const p = this.passes.get(pass), i = p?.uses.findIndex((u) => u.trip === trip && u.who === who) ?? -1; if (!p || i < 0)
+        return lnNo("not_valid"); p.uses.splice(i, 1); p.left += 1; return { ok: true, left: p.left }; }
     usePass(pass, trip, who, t = this.now()) { const p = this.passes.get(pass); if (!p || !this.trips.has(trip))
         return lnNo("not_valid"); if ([...p.uses, ...p.over].some((u) => u.trip === trip && u.who === who))
         return { ok: true, left: p.left }; if (!p.left) {

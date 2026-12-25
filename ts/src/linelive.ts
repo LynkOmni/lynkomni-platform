@@ -221,6 +221,8 @@ export class LiveLine {
 
   // ---- passes for many trips
   sellPass(holder: string, trips: number, price: number, by: string): LnRes { if (!this.may(by, "desk")) return lnNo("not_allowed"); if (!lnWhole(trips, 1) || !lnWhole(price)) return lnNo("not_whole"); const id = this.id("pa"); this.passes.set(id, { id, holder, trips, left: trips, price, uses: [], over: [] }); return { ok: true, id }; }
+  /** A ticket on a pass was given back in time: the trip is there again, once. */
+  passBack(pass: string, trip: string, who: string): LnRes & { left?: number } { const p = this.passes.get(pass), i = p?.uses.findIndex((u) => u.trip === trip && u.who === who) ?? -1; if (!p || i < 0) return lnNo("not_valid"); p.uses.splice(i, 1); p.left += 1; return { ok: true, left: p.left }; }
   /** One trip for one person. The same person on the same trip counts once; a pass never goes below nothing, a use too many is kept for a person to look at. */
   usePass(pass: string, trip: string, who: string, t = this.now()): LnRes & { left?: number } { const p = this.passes.get(pass); if (!p || !this.trips.has(trip)) return lnNo("not_valid"); if ([...p.uses, ...p.over].some((u) => u.trip === trip && u.who === who)) return { ok: true, left: p.left }; if (!p.left) { p.over.push({ trip, who, t }); return lnNo("empty", { left: 0 }); } p.left -= 1; p.uses.push({ trip, who, t }); return { ok: true, left: p.left }; }
 }
