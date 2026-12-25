@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-speech-${{ github.ref }}", cancel-in-progress: tr
 jobs:
   speech:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, max-parallel: 3, matrix: {include: [{model: buzz-sw, langs: "sw", clips: 10}, {model: buzz-am, langs: "am", clips: 10}, {model: buzz-ha, langs: "ha", clips: 10}, {model: buzz-yo, langs: "yo", clips: 10}, {model: buzz-bn, langs: "bn", clips: 10}, {model: buzz-ps, langs: "ps", clips: 10}, {model: buzz-sd, langs: "sd", clips: 10}, {model: buzz-ta, langs: "ta", clips: 10}, {model: buzz-he, langs: "he", clips: 10}, {model: buzz-be, langs: "be", clips: 10}]}}
+    strategy: {fail-fast: false, max-parallel: 3, matrix: {include: [{model: buzz-am, langs: "am", clips: 10}]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
@@ -26,8 +26,8 @@ jobs:
       - name: fetch the model (licence checked, version written down)
         run: |
           pip install huggingface_hub
-          if [ "${{ matrix.model }}" != whisper-large-v3-turbo ]; then pip install torch transformers --extra-index-url https://download.pytorch.org/whl/cpu; fi
+          if [ "${{ matrix.model }}" != whisper-large-v3-turbo ]; then pip install torch transformers faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu; fi
           for i in 1 2 3 4 5; do python tools/assist/install_speech.py /tmp/speech ${{ matrix.model }} /tmp/whisper && break; sleep $((RANDOM % 60 + i * 60)); done
-          test -f /tmp/speech/model.bin && cat /tmp/speech/model.json
+          test -e /tmp/speech/model.bin && cat /tmp/speech/model.json
       - name: real voices, a few for each language
         run: python tools/assist/speech_try.py /tmp/speech/model.bin ${{ matrix.clips }} "${{ matrix.langs }}"

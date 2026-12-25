@@ -20,7 +20,7 @@ def made(m, sha, out, cpp):
             g = json.load(f)
         print("its mark:", g.get("language"), g.get("forced_decoder_ids"), "vocabulary", size, flush=True)
     if size != 51866:
-        sys.exit(f"refused: {m['repo']} has a vocabulary of its own ({size}), which whisper.cpp cannot read")
+        return own_list(at, out)                                              # a word list of its own, which whisper.cpp cannot read
     for name in ("vocab.json", "added_tokens.json"):
         if not os.path.isfile(os.path.join(at, name)):
             hf_hub_download("openai/whisper-large-v3", name, local_dir=at)
@@ -32,6 +32,21 @@ def made(m, sha, out, cpp):
     subprocess.run([small, os.path.join(out, "ggml-model.bin"), os.path.join(out, "small.bin"), "q5_0"], check=True)
     os.remove(os.path.join(out, "ggml-model.bin"))
     return os.path.join(out, "small.bin")
+
+
+def own_list(at, out):
+    """A folder for CTranslate2 (MIT), which takes the model's own word list with it."""
+    from huggingface_hub import hf_hub_download
+    for name in ("preprocessor_config.json",):
+        if not os.path.isfile(os.path.join(at, name)):
+            hf_hub_download("openai/whisper-large-v3", name, local_dir=at)
+    if not os.path.isfile(os.path.join(at, "tokenizer.json")):
+        from transformers import WhisperTokenizerFast
+        WhisperTokenizerFast.from_pretrained(at).save_pretrained(at)
+    to = os.path.join(out, "own-list")
+    subprocess.run(["ct2-transformers-converter", "--model", at, "--output_dir", to, "--quantization", "int8", "--copy_files", "tokenizer.json", "preprocessor_config.json"], check=True)
+    shutil.rmtree(at)
+    return to
 
 
 def main(out, which=None, cpp=None):
@@ -53,10 +68,11 @@ def main(out, which=None, cpp=None):
     else:
         path, source, version = made(m, base.sha, out, cpp), m["repo"], base.sha
     h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            h.update(block)
-    os.replace(path, os.path.join(out, "model.bin"))
+    for file in [path] if os.path.isfile(path) else sorted(os.path.join(path, x) for x in os.listdir(path)):
+        with open(file, "rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                h.update(block)
+    os.replace(path, os.path.join(out, "model.bin"))                          # a file, or a folder when it has a word list of its own
     with open(os.path.join(out, "model.json"), "w", encoding="utf-8") as f:
         json.dump({"id": m["id"], "maker": m["repo"], "maker_version": base.sha, "licence": licence, "file": source, "file_version": version, "sha256": h.hexdigest()}, f, indent=1)
 

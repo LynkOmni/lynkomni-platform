@@ -40,10 +40,10 @@ export class RnOwnView {
     }
   }
   input(name: string, value: string): void {
-    if (name === "name") this.name = value; else if (name === "from" || name === "to") { const t = this.time ?? [...(this.h.place.state().hours ?? ["", ""])] as [string, string]; t[name === "from" ? 0 : 1] = value; this.time = t; }
+    if (name === "name") this.name = Array.from(value).slice(0, 40).join(""); else if (name === "from" || name === "to") { const t = this.time ?? [...(this.h.place.state().hours ?? ["", ""])] as [string, string]; t[name === "from" ? 0 : 1] = value; this.time = t; }
   }
   private b(act: string, word: string, cls = "", icon = "", off = false): string { return `<button type="button" class="${cls}" data-act="rn:own:${esc(act)}"${off ? " disabled" : ""}>${icon ? `<span class="ic" aria-hidden="true">${this.h.icon(icon)}</span>` : ""}<span>${esc(this.h.t(word))}</span></button>`; }
-  private field(name: string, word: string, hint: string, value: string, time = false): string { return `<div class="rn-field"><label for="rn-own-${name}">${esc(this.h.t(word))}</label><input id="rn-own-${name}" data-in="rn:own:${name}" autocomplete="off" placeholder="${esc(hint)}" value="${esc(value)}"${time ? ' dir="ltr" maxlength="5"' : ' maxlength="40"'}></div>`; }
+  private field(name: string, word: string, hint: string, value: string, time = false): string { return `<div class="rn-field"><label for="rn-own-${name}">${esc(this.h.t(word))}</label><input id="rn-own-${name}" data-in="rn:own:${name}" autocomplete="off" placeholder="${esc(hint)}" value="${esc(value)}"${time ? ' dir="ltr"' : ""}></div>`; }
   private note(word: string): string { return `<p class="rn-note warn" role="status"><span class="ic" aria-hidden="true">${this.h.icon("ui-warning")}</span><span>${esc(this.h.t(word))}</span></p>`; }
   private formHtml(): string {
     const t = this.h.t; if (this.ticket) return `<div class="rn-own-code">${qrSvg(this.ticket, t("rn_own_scan"), esc)}<div class="rn-field"><strong>${esc(this.name)}</strong><p>${esc(t("rn_own_scan"))}</p><div class="rn-row">${this.b("file", "rn_own_file")}${this.b("close", "rn_back", "rn-plain")}</div></div></div>`;

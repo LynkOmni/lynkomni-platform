@@ -7,6 +7,10 @@ from core import rian_speech as S  # noqa: E402
 from services import rian_speech as H  # noqa: E402
 
 BOTH = lambda m: {"whisper-large-v3-turbo": m, "buzz-sw": m}  # noqa: E731
+class Div(list):
+    def __truediv__(self, n): return [x / n for x in self]
+
+
 LOUD = [0, 9000, -9000, 4000] * 4000
 
 
@@ -73,6 +77,21 @@ class RianSpeech(unittest.TestCase):
         p, m = self.program('echo "$@"\n')
         self.assertIn("-l sw ", H.hear(LOUD, "sw", {"buzz-sw": m}, p, trial=True)["text"])
         self.assertEqual("no_reader", H.hear(LOUD, "sw", {"whisper-large-v3-turbo": m}, p, trial=True)["why"])
+
+    def test_a_model_with_its_own_word_list_runs_through_the_second_program(self):
+        import sys, types
+        from unittest import mock
+        seen = []
+
+        class Fake:
+            def __init__(self, folder, **k): seen.append((folder, k["local_files_only"]))
+            def transcribe(self, sound, language, **k): seen.append((len(sound), language)); return iter([types.SimpleNamespace(text=" ኪራይ 500 "), types.SimpleNamespace(text="ብር")]), None
+        d = tempfile.mkdtemp()
+        with mock.patch.dict(sys.modules, {"faster_whisper": types.SimpleNamespace(WhisperModel=Fake), "numpy": types.SimpleNamespace(float32="f", asarray=lambda x, dtype: Div(x))}):
+            for _ in range(2): r = H.hear(LOUD, "am", {"buzz-am": d}, trial=True)
+        self.assertEqual(("ኪራይ 500 ብር", [(d, True), (16000, "am"), (16000, "am")]), (r["text"], seen))   # loaded once, from this computer only
+        self.assertEqual("nothing", H.hear([0] * 16000, "am", {"buzz-am": d}, trial=True)["why"])
+        with mock.patch.dict(sys.modules, {"faster_whisper": None}): self.assertEqual("no_reader", H.hear(LOUD, "am", {"buzz-am": d}, trial=True)["why"])
 
     def test_the_sound_is_gone_afterwards(self):
         log = os.path.join(tempfile.mkdtemp(), "at")
