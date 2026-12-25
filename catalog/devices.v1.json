@@ -593,7 +593,8 @@
    "exchange-phone": "LynkMobile",
    "school-family": "LynkMobile",
    "booking-page": "LynkMobile",
-   "health-supply": "LynkTab"
+   "health-supply": "LynkTab",
+   "property-home": "LynkMobile"
   }
  },
  "shapes": {

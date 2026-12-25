@@ -2980,7 +2980,9 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/property.py repair_told",
+   "never_pause": "A burst main or a storm brings many reports at once: each one still reaches the owner or manager. The owner is told that it is a lot."
   },
   {
    "id": "vote-invite-on-open",
@@ -3339,7 +3341,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/property.py rent_due"
   },
   {
    "id": "jobs-application-update",

@@ -460,6 +460,18 @@
    "root": "#screen",
    "file_kb": 1980,
    "file_kb_reason": "New (MED, build section 9C), 25 December 2026: the medicine supplier's desk with its engine, the device's own keyboard and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "property-home": {
+   "first_tap": "[data-act=\"view:rent\"]",
+   "root": "#screen",
+   "file_kb": 1700,
+   "file_kb_reason": "New on 25 December 2026 (section 9B, lane M4): LynkProperty on a tenant's or an owner's own phone with the property and upkeep engines, its 35 words and the property words it names in all 51 language packs."
+  },
+  "property-care-phone": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 2000,
+   "file_kb_reason": "New on 25 December 2026 (section 9B, lane M4): LynkProperty's caretaker phone with the property and upkeep engines, its 48 words and the property words it names in all 51 language packs."
   }
  }
 }

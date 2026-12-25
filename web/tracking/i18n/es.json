@@ -311,6 +311,10 @@
   "trk_waiting_provider": "Esperando al proveedor",
   "trk_why_clash": "Dos finales no coinciden",
   "trk_why_stuck": "Atascado",
-  "trk_why_waiting_on_customer": "Esperando al cliente"
+  "trk_why_waiting_on_customer": "Esperando al cliente",
+  "trk_k_home_repair": "Reparación en casa",
+  "trk_repair_done": "Trabajo hecho",
+  "trk_repair_given": "Encargada a alguien",
+  "trk_repair_time_agreed": "Hora acordada"
  }
 }

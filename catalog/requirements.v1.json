@@ -16313,6 +16313,266 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "PRP-01",
+   "title": "One home from the first question to the last key",
+   "does": "One home from the first question to the last key",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-02",
+   "title": "One thousand homes billed for a year, twice, and nothing twice",
+   "does": "One thousand homes billed for a year, twice, and nothing twice",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-03",
+   "title": "A move in the middle of a leap February",
+   "does": "A move in the middle of a leap February",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-04",
+   "title": "Three owners, a sale of a share, and every cent of a year",
+   "does": "Three owners, a sale of a share, and every cent of a year",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-05",
+   "title": "Four hundred late tenants, none charged against the country's rule",
+   "does": "Four hundred late tenants, none charged against the country's rule",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-06",
+   "title": "A shopping centre's year of costs, shared, capped and put right",
+   "does": "A shopping centre's year of costs, shared, capped and put right",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-07",
+   "title": "Rent on sales for a shop that opened in July",
+   "does": "Rent on sales for a shop that opened in July",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-08",
+   "title": "An index rise across 300 agreements, held at the ceiling, none told too late",
+   "does": "An index rise across 300 agreements, held at the ceiling, none told too late",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-09",
+   "title": "A student house let by the bed, and never one bed twice",
+   "does": "A student house let by the bed, and never one bed twice",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-10",
+   "title": "A burst pipe on a Sunday night",
+   "does": "A burst pipe on a Sunday night",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-11",
+   "title": "A deposit argued over, line by line",
+   "does": "A deposit argued over, line by line",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-12",
+   "title": "Thirty flats on one water meter that went round",
+   "does": "Thirty flats on one water meter that went round",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-13",
+   "title": "Places in four currencies are never added together",
+   "does": "Places in four currencies are never added together",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-14",
+   "title": "Someone tries every door that is not theirs",
+   "does": "Someone tries every door that is not theirs",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-15",
+   "title": "A plan for old rent that is kept, then broken",
+   "does": "A plan for old rent that is kept, then broken",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-16",
+   "title": "A hundred apply for one flat, all asked the same",
+   "does": "A hundred apply for one flat, all asked the same",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-17",
+   "title": "An association of 240 owners votes for a lift and shares it",
+   "does": "An association of 240 owners votes for a lift and shares it",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-18",
+   "title": "An office agreement read forward: free months, steps, a choice and even rent",
+   "does": "An office agreement read forward: free months, steps, a choice and even rent",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-19",
+   "title": "A rent suggested only from enough of its own agreements, as a range",
+   "does": "A rent suggested only from enough of its own agreements, as a range",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
+  },
+  {
+   "id": "PRP-20",
+   "title": "A tenant takes their record along, and a changed one is found out",
+   "does": "A tenant takes their record along, and a changed one is found out",
+   "products": [
+    "lynkproperty"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkProperty alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prp.test.ts; project doc claude/lynkomni-lynkproperty-tasks.md"
   }
  ]
 }

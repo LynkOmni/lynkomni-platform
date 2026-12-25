@@ -1637,6 +1637,26 @@
     "bk_setup"
    ],
    "path": "/booking"
+  },
+  {
+   "id": "property",
+   "blueprint": "69.6 (SIX SERVICES UPDATE)",
+   "service_section": "9B",
+   "items": [
+    "prp_places",
+    "prp_leases",
+    "prp_rent",
+    "prp_deposits",
+    "prp_owners",
+    "prp_repairs",
+    "prp_upkeep",
+    "prp_apply",
+    "prp_costs",
+    "prp_group",
+    "prp_ahead",
+    "prp_all"
+   ],
+   "path": "/property"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

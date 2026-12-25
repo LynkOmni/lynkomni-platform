@@ -2398,6 +2398,10 @@
     {
      "file": "services/six_partners.py",
      "token": "SandboxRentInsurance"
+    },
+    {
+     "file": "ts/src/propertylinks.ts",
+     "token": "LkSandboxInsurer"
     }
    ],
    "when_off": {
@@ -2433,6 +2437,10 @@
     {
      "file": "services/six_partners.py",
      "token": "SandboxPropertyListings"
+    },
+    {
+     "file": "ts/src/propertylinks.ts",
+     "token": "LkSandboxSites"
     }
    ],
    "when_off": {
@@ -3494,6 +3502,10 @@
     {
      "file": "ts/src/billsinlive.ts",
      "token": "SandboxDocReader"
+    },
+    {
+     "file": "ts/src/propertyread.ts",
+     "token": "LqSandboxReader"
     }
    ],
    "when_off": {

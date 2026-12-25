@@ -1585,6 +1585,10 @@
   {
    "address": "/health/supply/report",
    "side": "internal"
+  },
+  {
+   "address": "/property/care",
+   "side": "internal"
   }
  ],
  "kinds": [
@@ -3090,6 +3094,10 @@
   },
   {
    "path": "/health/supply/report",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/property/care",
    "kind": "workspace_only"
   }
  ],

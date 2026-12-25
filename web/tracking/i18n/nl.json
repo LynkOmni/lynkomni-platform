@@ -311,6 +311,10 @@
   "trk_waiting_provider": "Wacht op de aanbieder",
   "trk_why_clash": "Twee eindes spreken elkaar tegen",
   "trk_why_stuck": "Vastgelopen",
-  "trk_why_waiting_on_customer": "Wacht op de klant"
+  "trk_why_waiting_on_customer": "Wacht op de klant",
+  "trk_k_home_repair": "Reparatie thuis",
+  "trk_repair_done": "Werk gedaan",
+  "trk_repair_given": "Aan iemand gegeven",
+  "trk_repair_time_agreed": "Tijd afgesproken"
  }
 }

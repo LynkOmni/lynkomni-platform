@@ -809,6 +809,7 @@
   "write_message": "Üzenet írása",
   "wrong_code": "Hibás kód. Próbálja újra.",
   "your_data_yours": "Az adatai az Önéi. Bármikor exportálhatja őket.",
-  "your_phone": "Telefonszáma"
+  "your_phone": "Telefonszáma",
+  "it_property": "Ingatlan"
  }
 }

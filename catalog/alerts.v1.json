@@ -754,7 +754,10 @@
    "what": "A leak, gas or fire at a property",
    "word": "urgent",
    "private": false,
-   "shown_in": [],
+   "shown_in": [
+    "property-home",
+    "property-care-phone"
+   ],
    "section": "9B",
    "session": "M4"
   },

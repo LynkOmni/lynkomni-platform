@@ -348,6 +348,13 @@
   "theft_recovery": [
    "started",
    "closed"
+  ],
+  "home_repair": [
+   "received",
+   "repair_given",
+   "repair_time_agreed",
+   "repair_done",
+   "completed"
   ]
  }
 }

@@ -1358,6 +1358,35 @@
     "by_automation"
    ],
    "note": "LynkSchool: a guardian the school and a court allow was told that a learner was marked absent, or that the mark was put right. Never a name, a contact, a reason or that a limit exists."
+  },
+  "RentDue": {
+   "written_by": "automation",
+   "payload": [
+    "lease",
+    "tenant",
+    "due",
+    "channel",
+    "lang",
+    "held_until",
+    "by_automation"
+   ],
+   "note": "LynkProperty: a tenant is reminded that rent is due soon (references only; never an amount, a name, a contact or an address). Paying is always the tenant's own step."
+  },
+  "HomeRepairTold": {
+   "written_by": "automation",
+   "payload": [
+    "job",
+    "place",
+    "to",
+    "kind",
+    "haste",
+    "photos",
+    "channel",
+    "lang",
+    "held_until",
+    "by_automation"
+   ],
+   "note": "LynkProperty: a tenant's report reached the owner or manager of that place (references and how many photos; never the tenant's words, name or address)."
   }
  }
 }

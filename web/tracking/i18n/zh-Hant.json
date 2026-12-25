@@ -311,6 +311,10 @@
   "trk_waiting_provider": "等待服務商",
   "trk_why_clash": "兩個結束狀態互相矛盾",
   "trk_why_stuck": "停滯",
-  "trk_why_waiting_on_customer": "等待客戶"
+  "trk_why_waiting_on_customer": "等待客戶",
+  "trk_k_home_repair": "住處維修",
+  "trk_repair_done": "維修已做完",
+  "trk_repair_given": "已派人處理",
+  "trk_repair_time_agreed": "時間已約定"
  }
 }

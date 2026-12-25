@@ -26154,6 +26154,59 @@
     "/health/supply/arrived",
     "/health/supply/recalls"
    ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/property/care",
+   "trail": [
+    "/",
+    "/property",
+    "/property/care"
+   ],
+   "up": "/property",
+   "siblings": []
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/home/rent",
+   "trail": [
+    "/",
+    "/home",
+    "/home/rent"
+   ],
+   "up": "/home",
+   "siblings": [
+    "/home/repairs",
+    "/home/property"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/home/repairs",
+   "trail": [
+    "/",
+    "/home",
+    "/home/repairs"
+   ],
+   "up": "/home",
+   "siblings": [
+    "/home/rent",
+    "/home/property"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/home/property",
+   "trail": [
+    "/",
+    "/home",
+    "/home/property"
+   ],
+   "up": "/home",
+   "siblings": [
+    "/home/rent",
+    "/home/repairs"
+   ]
   }
  ],
  "wording": [

@@ -311,6 +311,10 @@
   "trk_waiting_provider": "Várakozás a szolgáltatóra",
   "trk_why_clash": "Két lezárás ellentmond egymásnak",
   "trk_why_stuck": "Elakadt",
-  "trk_why_waiting_on_customer": "Az ügyfélre vár"
+  "trk_why_waiting_on_customer": "Az ügyfélre vár",
+  "trk_k_home_repair": "Javítás otthon",
+  "trk_repair_done": "A munka kész",
+  "trk_repair_given": "Kiadva valakinek",
+  "trk_repair_time_agreed": "Időpont egyeztetve"
  }
 }

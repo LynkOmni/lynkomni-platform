@@ -1253,9 +1253,14 @@
     "leases.read",
     "repairs.read",
     "repairs.write",
-    "webhooks"
+    "webhooks",
+    "tracking.read",
+    "tracking.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "tracks": [
+    "home_repair"
+   ]
   },
   {
    "id": "jobs",

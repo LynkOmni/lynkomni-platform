@@ -476,6 +476,57 @@
     "storefront_payouts",
     "storefront_public_page"
    ]
+  },
+  {
+   "service": "business",
+   "family": null,
+   "overview": "business",
+   "lists": [
+    "daily_close",
+    "money",
+    "invoicing",
+    "customers",
+    "books",
+    "loyalty",
+    "growth",
+    "assistant",
+    "agents",
+    "flows",
+    "campaigns",
+    "developers",
+    "protect",
+    "school",
+    "property",
+    "shipments",
+    "driving",
+    "sailing",
+    "flying",
+    "cards",
+    "online_shop",
+    "agent_earnings",
+    "pickup_point",
+    "academy",
+    "deliveries",
+    "team",
+    "people",
+    "projects",
+    "documents",
+    "branches_devices",
+    "plans_billing",
+    "driver",
+    "brand_settings"
+   ],
+   "reports": "reports",
+   "automations": "automations",
+   "emulators": "emulators",
+   "settings": "settings",
+   "storefront": [
+    "storefront",
+    "storefront_listings",
+    "storefront_orders",
+    "storefront_pay_links",
+    "storefront_payouts"
+   ]
   }
  ],
  "header_ways_in": {
@@ -888,7 +939,9 @@
     "booking-ticket-checker",
     "booking-check-in-kiosk",
     "booking-page",
-    "health-supply"
+    "health-supply",
+    "property-home",
+    "property-care-phone"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",

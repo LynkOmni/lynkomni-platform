@@ -809,6 +809,7 @@
   "write_message": "写消息",
   "wrong_code": "验证码错误，请重试。",
   "your_data_yours": "你的数据属于你，随时可以导出。",
-  "your_phone": "您的手机号码"
+  "your_phone": "您的手机号码",
+  "it_property": "房产"
  }
 }

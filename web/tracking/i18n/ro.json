@@ -311,6 +311,10 @@
   "trk_waiting_provider": "Se așteaptă furnizorul",
   "trk_why_clash": "Două încheieri nu se potrivesc",
   "trk_why_stuck": "Blocat",
-  "trk_why_waiting_on_customer": "Așteptați clientul"
+  "trk_why_waiting_on_customer": "Așteptați clientul",
+  "trk_k_home_repair": "Reparație acasă",
+  "trk_repair_done": "Lucrare făcută",
+  "trk_repair_given": "Dată cuiva",
+  "trk_repair_time_agreed": "Oră stabilită"
  }
 }

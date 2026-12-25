@@ -861,7 +861,9 @@
   "permission:voting:tracking.read": "2026-12-24",
   "permission:voting:votes.read": "2026-12-24",
   "permission:voting:votes.write": "2026-12-24",
-  "permission:voting:webhooks": "2026-12-24"
+  "permission:voting:webhooks": "2026-12-24",
+  "permission:property:tracking.events": "2026-12-25",
+  "permission:property:tracking.read": "2026-12-25"
  },
  "announced": {}
 }

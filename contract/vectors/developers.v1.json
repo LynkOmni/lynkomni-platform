@@ -380,7 +380,9 @@
   "jobs:jobs.write": true,
   "jobs:applications.read": false,
   "jobs:offers.write": true,
-  "jobs:webhooks": false
+  "jobs:webhooks": false,
+  "property:tracking.read": false,
+  "property:tracking.events": false
  },
  "signature": {
   "secrets": [
@@ -796,7 +798,9 @@
    "jobs:jobs.write": "jobs.jobs",
    "jobs:applications.read": "jobs.applications",
    "jobs:offers.write": "jobs.offers",
-   "jobs:webhooks": null
+   "jobs:webhooks": null,
+   "property:tracking.read": null,
+   "property:tracking.events": null
   },
   "asked": [
    [
