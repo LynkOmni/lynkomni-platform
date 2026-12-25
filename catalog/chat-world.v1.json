@@ -31,6 +31,22 @@
   ]
  },
  "deal": {
+  "own": {
+   "rule": "A person's own search, folders, labels, quick words and lock stay theirs: no business hears of them. A quick word is never a yes to a price, an agreement or an offer. A locked or hidden chat shows no name, words or preview, and search leaves it out, until the person passes their own check.",
+   "quick_words": [
+    "thanks",
+    "good",
+    "yes",
+    "no",
+    "sorry"
+   ],
+   "folders_max": 20,
+   "labels_max": 10,
+   "name_max": 40,
+   "unlock_minutes": 5,
+   "find_max": 50,
+   "same_start": 4
+  },
   "ask_shops_max": 5,
   "ask_minutes": 1440,
   "counter_rounds": 10,
@@ -847,8 +863,8 @@
    "n": 31,
    "name": "Search by meaning",
    "group": "deal",
-   "state": "later",
-   "where": "the search engine in the cloud (14)"
+   "state": "screen",
+   "where": "chatown.ts findInChats: words, word beginnings, month, year and kind; page cht_mine. Meaning beyond the words waits for the language model (9)"
   },
   {
    "n": 32,
@@ -861,8 +877,8 @@
    "n": 33,
    "name": "Reactions and stickers",
    "group": "deal",
-   "state": "later",
-   "where": "the drawings need the designer (7)"
+   "state": "screen",
+   "where": "chatown.ts OwnChats: quick words, folders and labels; page cht_mine. Drawn stickers wait for the designer (7)"
   },
   {
    "n": 34,
@@ -1008,8 +1024,8 @@
    "n": 54,
    "name": "Private when needed",
    "group": "trust",
-   "state": "later",
-   "where": "the person's app (7)"
+   "state": "screen",
+   "where": "chatown.ts OwnChats lock, hide and preview; page cht_mine"
   },
   {
    "n": 55,

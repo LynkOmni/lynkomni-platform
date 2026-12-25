@@ -11126,5 +11126,22 @@
  "cw_side_only_this": "Only what you write here goes out. The answer comes back here.",
  "of_page_cht_sale": "From chat to sale",
  "cw_rule_sale": "What a customer asks for becomes a quote, then an order. You type it once.",
- "cw_sale_ready": "The quote is ready. The customer can say yes in the chat."
+ "cw_sale_ready": "The quote is ready. The customer can say yes in the chat.",
+ "cw_search": "Search in chats",
+ "cw_search_eg": "shoes March",
+ "cw_search_rule": "Type words, a month, a year or a kind such as photo.",
+ "cw_keep": "Folder, label and lock",
+ "cw_folder": "Folder",
+ "cw_label": "Label",
+ "cw_put": "Put in or take out",
+ "cw_lock_it": "Lock this chat",
+ "cw_lock_hide": "Lock and hide it",
+ "cw_lock_open": "Open it (sample PIN check)",
+ "cw_lock_off": "Take the lock off",
+ "cw_locked": "This chat is locked. Search and previews leave it out.",
+ "cw_quick": "Quick words",
+ "cw_quick_rule": "A quick word is never a yes to a price.",
+ "cw_q_thanks": "Thanks",
+ "cw_q_good": "Well done",
+ "cw_q_sorry": "Sorry"
 }
