@@ -2,6 +2,7 @@
 Rules: a transfer moves responsibility, never the conversation. A conversation and a case are separate records. Nothing is shown as
 done until it is confirmed. Agents can never change credentials or finish recovery. Evidence stays out of general support."""
 import json, os, time, uuid
+from core import support_route
 from core.locale import t
 from identity.platform import STAFF_PERMS
 
@@ -13,7 +14,8 @@ NEXT = {"initiated": {"queued", "assigned"}, "queued": {"assigned"}, "assigned":
 SIDES = ("internal", "external")       # the two sides (core/sides.py); the channel follows the side, the priority follows the highest plan
 SIDE_DEPT = "storefront"               # seller support: the desk for Storefront requests
 ACCOUNT_CATEGORIES = {"account", "billing", "payments", "security"}
-DEPT = {"payments": "payments", "account": "account", "billing": "billing", "technical": "technical", "safety": "safety", "security": "security"}
+URGENT = set(support_route.REG["fast_topics"])                           # safety, access, security and fraud: only their own staff
+OWN_DESKS = set(support_route.REG["fast_topics"]) | {"complaint"}        # never sent to seller support
 FORBIDDEN_ACTIONS = {"reset_credentials", "change_pin", "change_email", "change_phone", "complete_recovery", "disable_2fa", "reveal_recovery_code", "change_payout"}
 ALLOWED_ACTIONS = {"view_case", "view_status", "request_diagnostics", "open_recovery_ticket", "add_note"}
 ASSISTANT_TOOLS = {"search_faq", "summarize", "propose", "handoff"}        # read and propose only: the assistant never changes an account
@@ -28,7 +30,7 @@ class Support:
     def __init__(s, c, ids, idp, billing=None, diagnostics=None):
         s.c, s.ids, s.idp, s.billing, s.diag, s.db = c, ids, idp, billing, diagnostics, c.store.db
         s.db.executescript("""
-        create table if not exists agents(agent text primary key, role text, dept text, languages text, available int);
+        create table if not exists agents(agent text primary key, role text, dept text, languages text, available int, skills text, country text, rights text, knows text);
         create table if not exists cases(case_id text primary key, requester text, category text, status text, created real);
         create table if not exists convs(conv text primary key, route text, case_id text, customer text, account text, category text, product text, language text,
                                         priority int, state text, prev_state text, owner_kind text, owner text, authenticated int, created real, side text default 'internal');
@@ -36,9 +38,11 @@ class Support:
                                              requested_at real, timeout_s real, retried int default 0);""")
     def _log(s, conv, actor, action, detail=None): s.c.store.append("_support", actor or "system", "support.audit", {"conv": conv, "action": action, "detail": detail})
     # agents, priority, routing
-    def register_agent(s, agent, role, dept, languages=("en",)):
+    def register_agent(s, agent, role, dept, languages=("en",), skills=None, country=None, rights=None, knows=()):
+        """skills: what they can solve (catalog/support.v1.json routing); none given means the issues of their own desk. knows: people
+        they know, whose tickets they never get."""
         if role not in STAFF_PERMS: raise ValueError("unknown staff role")
-        s.db.execute("insert or replace into agents values(?,?,?,?,1)", (agent, role, dept, json.dumps(list(languages)))); s.db.commit()
+        s.db.execute("insert or replace into agents values(?,?,?,?,1,?,?,?,?)", (agent, role, dept, json.dumps(list(languages)), json.dumps(skills and list(skills)), country, json.dumps(rights and list(rights)), json.dumps(list(knows)))); s.db.commit()
     def set_available(s, agent, on): s.db.execute("update agents set available=? where agent=?", (int(on), agent)); s.db.commit()
     def _agent(s, a): return s.db.execute("select role,dept,languages,available from agents where agent=?", (a,)).fetchone()
     def can(s, agent, perm): r = s._agent(agent); return bool(r) and perm in STAFF_PERMS[r[0]]
@@ -48,10 +52,15 @@ class Support:
         from services.billing import SUPPORT_LEVELS
         return SUPPORT_LEVELS.index(s.billing.support_level(account))
     def _load(s, agent): return s.db.execute("select count(*) from convs where owner_kind='agent' and owner=? and state not in ('resolved','closed')", (agent,)).fetchone()[0]
-    def _pick(s, dept, language, exclude=()):
-        rows = [(s._load(a), a) for a, _, d, langs, av in s.db.execute("select agent,role,dept,languages,available from agents") if av and d == dept and a not in exclude and language in json.loads(langs)] \
-            or [(s._load(a), a) for a, _, d, langs, av in s.db.execute("select agent,role,dept,languages,available from agents") if av and d == dept and a not in exclude and "en" in json.loads(langs)]
-        return min(rows)[1] if rows else None
+    def _pick(s, dept, language, exclude=(), need=None, country=None, account=None):
+        """Right person, first time (core/support_route.py, the same answer as the app's engine): the skill and right for the issue, then the
+        country, its region, any country, then a colleague with translation. Nobody able: None, and the ticket waits in its own line."""
+        need = need or {}
+        t = {"account": account or "", "desk": dept, "skill": need.get("skill", dept), "right": need.get("right"), "country": country, "region": support_route.region(country), "lang": language}
+        rows = s.db.execute("select agent,dept,languages,skills,country,rights,knows from agents where available=1").fetchall()
+        on = [{"id": a, "desk": d, "langs": json.loads(lg), "skills": json.loads(sk or "null"), "country": co, "region": support_route.region(co), "rights": json.loads(ri or "null"),
+               "knows": json.loads(kn or "[]"), "load": s._load(a), "last": 0} for a, d, lg, sk, co, ri, kn in rows if d == dept and a not in exclude]
+        return support_route.choose(t, [h for h in on if h["load"] < support_route.REG["assignment"]["max_open"]])[0]
     # cases and conversations (separate records)
     def open_case(s, requester, category):
         cid = s.ids.assign("CASE", uuid.uuid4().hex); s.db.execute("insert into cases values(?,?,?,?,?)", (cid, requester, category, "open", time.time())); s.db.commit(); return cid
@@ -66,17 +75,18 @@ class Support:
             if p["action"] == "hardware_problem" and p["detail"]["report_id"] == report_id and p["detail"]["requester"] == requester: return p["conv"]
         conv = s.open_conversation(requester, "technical", language, account=account, case_id=s.open_case(requester, "technical"))
         s._log(conv, requester, "hardware_problem", {"report_id": report_id, "requester": requester, "report": dict(report)}); return conv
-    def open_conversation(s, customer_ref, category, language="en", account=None, authenticated=False, case_id=None, product=None, now=None, side="internal"):
+    def open_conversation(s, customer_ref, category, language="en", account=None, authenticated=False, case_id=None, product=None, now=None, side="internal", issue=None, country=None):
         """side (BIZZ & DEVICE): "internal" for help with using a service in one's own workspace, "external" for Storefront
         matters (selling, offers, buyers, payouts). The same system and the same case rules; the side only picks the channel:
         external requests go to seller support (SIDE_DEPT) and are labelled so in every view. Priority is the same either way:
         the highest support level across all the account's plans, Storefront plan included."""
         if side not in SIDES: raise ValueError("side is internal or external")
         conv = s.ids.assign("CNV", uuid.uuid4().hex)
-        dept = SIDE_DEPT if side == "external" and category not in ("safety", "security") else DEPT.get(category, "general")   # safety and security keep their own desks
+        topic = category if category in support_route.R["topic_skill"] else "general"
+        dept = SIDE_DEPT if side == "external" and category not in OWN_DESKS else support_route.desk(topic, side, "person", product or "")   # urgent matters and complaints keep their own desks
         route = "seller_support" if side == "external" else "support"
         s.db.execute("insert into convs values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (conv, route, case_id, customer_ref, account, category, product, language, s.priority_for(account), "initiated", None, None, None, int(authenticated), _now(now), side))
-        s.db.commit(); agent = s._pick(dept, language); s._track(conv, None, "initiated")
+        s.db.commit(); agent = s._pick(dept, language, need=support_route.needs(topic, product or "", issue), country=country, account=account or customer_ref); s._track(conv, None, "initiated")
         if agent: s._own(conv, "agent", agent, "assigned")
         else: s._own(conv, "queue", f"queue:{dept}", "queued")      # always a responsible agent or a monitored queue
         s._log(conv, "system", "opened", {"category": category, "side": side}); return conv
@@ -105,7 +115,7 @@ class Support:
         if action in FORBIDDEN_ACTIONS: raise PermissionError(f"agents can never {action} (recovery and credential changes have their own secured workflow)")
         if action not in ALLOWED_ACTIONS: raise PermissionError("unknown action")
         if c["owner"] != agent: raise PermissionError("only the responsible agent can act")
-        if c["category"] in ("safety", "security") and s._agent(agent)[0] not in ("safety", "security"): raise PermissionError("restricted category")
+        if c["category"] in URGENT and s._agent(agent)[0] not in ("safety", "security"): raise PermissionError("restricted category")
         if action in ("view_status", "request_diagnostics") and c["category"] in ACCOUNT_CATEGORIES and not c["authenticated"]:
             raise PermissionError("the customer must be signed in before account details are discussed")
         s._log(conv, agent, action)
@@ -125,6 +135,9 @@ class Support:
         c = s.get(conv)
         if c["owner"] != by or not s.can(by, "transfer.request"): raise PermissionError("only the responsible agent with transfer rights can request a transfer")
         if c["state"] not in ("assigned", "in_progress", "pending_customer", "transferred"): raise ValueError("this conversation cannot be transferred in its current state")
+        passed = s.db.execute("select count(*) from transfers where conv=? and status='accepted'", (conv,)).fetchone()[0]
+        if passed >= support_route.R["passes"] and not (dest_kind == "agent" and s._agent(dest) and s._agent(dest)[0] == "support_lead"):
+            raise ValueError("passed on once already: only the team's lead can take it now")
         if not s._eligible(dest_kind, dest, (by,)): raise ValueError("that destination is not available")
         s._state(conv, "transfer_pending")
         s.db.execute("insert into transfers(conv,frm,dest_kind,dest,reason,status,requested_at,timeout_s) values(?,?,?,?,?,?,?,?)", (conv, by, dest_kind, dest, reason, "pending", _now(now), timeout_s)); s.db.commit()
@@ -168,7 +181,7 @@ class Support:
     def context_for(s, conv, agent):
         """What a receiving agent may see: the case, the customer's own words, steps tried. No evidence, no other departments' notes."""
         c = s.get(conv); role, dept = s._agent(agent)[0], s._agent(agent)[1]
-        if c["category"] in ("safety", "security") and role not in ("safety", "security"): raise PermissionError("restricted category")
+        if c["category"] in URGENT and role not in ("safety", "security"): raise PermissionError("restricted category")
         notes = [e["payload"]["text"] for e in s.c.store.of("_support", "support.note") if e["payload"]["conv"] == conv and (e["payload"]["dept"] == dept or role == "support_lead")]
         steps = [e["payload"]["summary"] for e in s.c.store.of("_support", "support.handoff") if e["payload"]["conv"] == conv]
         return {"conv": conv, "case_id": c["case_id"], "category": c["category"], "product": c["product"], "language": c["language"], "notes": notes, "steps_tried": steps}

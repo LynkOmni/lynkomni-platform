@@ -1,0 +1,9042 @@
+{
+ "version": 1,
+ "helpers": [
+  {
+   "id": "h00",
+   "desk": "ads_report",
+   "langs": [
+    "ar",
+    "fr"
+   ],
+   "load": 0,
+   "last": 134,
+   "hard": 2,
+   "wins_bp": 8241,
+   "country": "KE",
+   "region": "africa",
+   "knows": [
+    "a190"
+   ]
+  },
+  {
+   "id": "h01",
+   "desk": "security",
+   "langs": [
+    "pt",
+    "hi"
+   ],
+   "load": 2,
+   "last": 901,
+   "hard": 0,
+   "wins_bp": 6526,
+   "country": "BR",
+   "region": "americas",
+   "knows": [
+    "a183"
+   ],
+   "skills": [
+    "access",
+    "billing",
+    "help",
+    "office",
+    "payouts",
+    "reach",
+    "safety",
+    "scams",
+    "selling"
+   ]
+  },
+  {
+   "id": "h02",
+   "desk": "trace",
+   "langs": [
+    "en",
+    "en"
+   ],
+   "load": 1,
+   "last": 935,
+   "hard": 2,
+   "wins_bp": 893,
+   "country": "GH",
+   "region": "africa",
+   "knows": [
+    "a241"
+   ],
+   "skills": [
+    "access",
+    "developers",
+    "disputes",
+    "health",
+    "help",
+    "location",
+    "people",
+    "reach",
+    "safety",
+    "security"
+   ]
+  },
+  {
+   "id": "h03",
+   "desk": "payments",
+   "langs": [
+    "sw",
+    "pt"
+   ],
+   "load": 1,
+   "last": 997,
+   "hard": 3,
+   "wins_bp": 7055,
+   "country": "TD",
+   "region": "africa",
+   "knows": [
+    "a287"
+   ],
+   "skills": [
+    "adverts",
+    "devices",
+    "life",
+    "money",
+    "orders",
+    "payments",
+    "payouts",
+    "reach",
+    "scams"
+   ]
+  },
+  {
+   "id": "h04",
+   "desk": "general",
+   "langs": [
+    "hi",
+    "ar"
+   ],
+   "load": 3,
+   "last": 744,
+   "hard": 3,
+   "wins_bp": 6893,
+   "country": "US",
+   "region": "americas",
+   "knows": [
+    "a103"
+   ],
+   "skills": [
+    "access",
+    "developers",
+    "money",
+    "office",
+    "orders",
+    "payouts",
+    "privacy",
+    "scams",
+    "selling"
+   ]
+  },
+  {
+   "id": "h05",
+   "desk": "safety",
+   "langs": [
+    "pt",
+    "sw"
+   ],
+   "load": 3,
+   "last": 375,
+   "hard": 2,
+   "wins_bp": 5075,
+   "country": "DE",
+   "region": "europe",
+   "knows": [
+    "a228"
+   ],
+   "skills": [
+    "developers",
+    "devices",
+    "identity",
+    "location",
+    "office",
+    "orders",
+    "selling",
+    "sites"
+   ]
+  },
+  {
+   "id": "h06",
+   "desk": "guard",
+   "langs": [
+    "ar",
+    "pt"
+   ],
+   "load": 0,
+   "last": 458,
+   "hard": 0,
+   "wins_bp": 6899,
+   "country": "BR",
+   "region": "americas",
+   "knows": [
+    "a240"
+   ],
+   "skills": [
+    "adverts",
+    "billing",
+    "disputes",
+    "health",
+    "identity",
+    "location",
+    "office",
+    "payouts",
+    "selling",
+    "sites"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h07",
+   "desk": "trace",
+   "langs": [
+    "pt",
+    "fr"
+   ],
+   "load": 0,
+   "last": 397,
+   "hard": 2,
+   "wins_bp": 9346,
+   "country": "KE",
+   "region": "africa",
+   "knows": [
+    "a8"
+   ]
+  },
+  {
+   "id": "h08",
+   "desk": "payments",
+   "langs": [
+    "fr",
+    "hi"
+   ],
+   "load": 3,
+   "last": 99,
+   "hard": 2,
+   "wins_bp": 2329,
+   "country": "TD",
+   "region": "africa",
+   "knows": [
+    "a68"
+   ],
+   "skills": [
+    "account",
+    "cards",
+    "disputes",
+    "health",
+    "life",
+    "location",
+    "people",
+    "privacy",
+    "scams",
+    "security"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h09",
+   "desk": "storefront",
+   "langs": [
+    "hi",
+    "hi"
+   ],
+   "load": 1,
+   "last": 121,
+   "hard": 0,
+   "wins_bp": 7498,
+   "country": "KE",
+   "region": "africa",
+   "knows": [
+    "a212"
+   ],
+   "skills": [
+    "billing",
+    "cards",
+    "complaints",
+    "health",
+    "help",
+    "identity",
+    "life",
+    "location",
+    "privacy",
+    "reach",
+    "selling",
+    "sites"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h10",
+   "desk": "advertisers",
+   "langs": [
+    "fr",
+    "sw"
+   ],
+   "load": 0,
+   "last": 413,
+   "hard": 3,
+   "wins_bp": 9048,
+   "country": "JP",
+   "region": "asia_pacific",
+   "knows": [
+    "a96"
+   ],
+   "skills": [
+    "access",
+    "health",
+    "location",
+    "money",
+    "office",
+    "privacy",
+    "reach",
+    "scams",
+    "selling"
+   ]
+  },
+  {
+   "id": "h11",
+   "desk": "safety",
+   "langs": [
+    "hi",
+    "hi"
+   ],
+   "load": 2,
+   "last": 702,
+   "hard": 3,
+   "wins_bp": 719,
+   "country": "JP",
+   "region": "asia_pacific",
+   "knows": [
+    "a108"
+   ],
+   "skills": [
+    "access",
+    "adverts",
+    "billing",
+    "cards",
+    "developers",
+    "devices",
+    "life",
+    "location",
+    "office",
+    "reach"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h12",
+   "desk": "safety",
+   "langs": [
+    "en",
+    "pt"
+   ],
+   "load": 2,
+   "last": 992,
+   "hard": 3,
+   "wins_bp": 8575,
+   "country": "BR",
+   "region": "americas",
+   "knows": [
+    "a239"
+   ],
+   "skills": [
+    "account",
+    "billing",
+    "cards",
+    "devices",
+    "disputes",
+    "help",
+    "life",
+    "payments",
+    "payouts",
+    "reach",
+    "safety",
+    "selling"
+   ]
+  },
+  {
+   "id": "h13",
+   "desk": "billing",
+   "langs": [
+    "pt",
+    "en"
+   ],
+   "load": 2,
+   "last": 693,
+   "hard": 2,
+   "wins_bp": 7346,
+   "country": "AE",
+   "region": "middle_east",
+   "knows": [
+    "a291"
+   ],
+   "skills": [
+    "billing",
+    "cards",
+    "developers",
+    "devices",
+    "help",
+    "location",
+    "orders",
+    "privacy",
+    "reach",
+    "security",
+    "sites"
+   ]
+  },
+  {
+   "id": "h14",
+   "desk": "payments",
+   "langs": [
+    "sw",
+    "sw"
+   ],
+   "load": 4,
+   "last": 897,
+   "hard": 3,
+   "wins_bp": 6875,
+   "country": "AE",
+   "region": "middle_east",
+   "knows": [
+    "a92"
+   ],
+   "skills": [
+    "account",
+    "billing",
+    "cards",
+    "health",
+    "help",
+    "identity",
+    "life",
+    "money",
+    "payouts",
+    "security"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h15",
+   "desk": "guard",
+   "langs": [
+    "en",
+    "en"
+   ],
+   "load": 4,
+   "last": 686,
+   "hard": 0,
+   "wins_bp": 1278,
+   "country": "GH",
+   "region": "africa",
+   "knows": [
+    "a141"
+   ],
+   "skills": [
+    "access",
+    "adverts",
+    "billing",
+    "complaints",
+    "disputes",
+    "money",
+    "office",
+    "reach"
+   ]
+  },
+  {
+   "id": "h16",
+   "desk": "technical",
+   "langs": [
+    "pt",
+    "pt"
+   ],
+   "load": 3,
+   "last": 956,
+   "hard": 0,
+   "wins_bp": 3731,
+   "country": "JO",
+   "region": "middle_east",
+   "knows": [
+    "a288"
+   ],
+   "skills": [
+    "billing",
+    "health",
+    "location",
+    "money",
+    "people",
+    "privacy",
+    "reach",
+    "safety",
+    "security",
+    "selling"
+   ]
+  },
+  {
+   "id": "h17",
+   "desk": "ads_report",
+   "langs": [
+    "fr",
+    "sw"
+   ],
+   "load": 3,
+   "last": 173,
+   "hard": 3,
+   "wins_bp": 7693,
+   "country": "KE",
+   "region": "africa",
+   "knows": [
+    "a242"
+   ],
+   "skills": [
+    "complaints",
+    "disputes",
+    "health",
+    "help",
+    "location",
+    "money",
+    "office",
+    "people",
+    "safety"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h18",
+   "desk": "storefront",
+   "langs": [
+    "en",
+    "pt"
+   ],
+   "load": 4,
+   "last": 349,
+   "hard": 2,
+   "wins_bp": 190,
+   "country": "US",
+   "region": "americas",
+   "knows": [
+    "a195"
+   ]
+  },
+  {
+   "id": "h19",
+   "desk": "payments",
+   "langs": [
+    "pt",
+    "ar"
+   ],
+   "load": 0,
+   "last": 730,
+   "hard": 1,
+   "wins_bp": 7018,
+   "country": "US",
+   "region": "americas",
+   "knows": [
+    "a243"
+   ],
+   "skills": [
+    "access",
+    "account",
+    "adverts",
+    "cards",
+    "health",
+    "help",
+    "payouts",
+    "privacy",
+    "security"
+   ]
+  },
+  {
+   "id": "h20",
+   "desk": "payments",
+   "langs": [
+    "ar",
+    "pt"
+   ],
+   "load": 3,
+   "last": 320,
+   "hard": 3,
+   "wins_bp": 9683,
+   "country": "RW",
+   "region": "africa",
+   "knows": [
+    "a33"
+   ]
+  },
+  {
+   "id": "h21",
+   "desk": "motion",
+   "langs": [
+    "hi",
+    "sw"
+   ],
+   "load": 3,
+   "last": 409,
+   "hard": 0,
+   "wins_bp": 6295,
+   "country": "RW",
+   "region": "africa",
+   "knows": [
+    "a92"
+   ],
+   "skills": [
+    "adverts",
+    "billing",
+    "life",
+    "location",
+    "money",
+    "orders",
+    "payments",
+    "payouts",
+    "people",
+    "scams",
+    "sites"
+   ]
+  },
+  {
+   "id": "h22",
+   "desk": "billing",
+   "langs": [
+    "hi",
+    "ar"
+   ],
+   "load": 0,
+   "last": 414,
+   "hard": 1,
+   "wins_bp": 8958,
+   "country": "RW",
+   "region": "africa",
+   "knows": [
+    "a231"
+   ]
+  },
+  {
+   "id": "h23",
+   "desk": "guard",
+   "langs": [
+    "hi",
+    "sw"
+   ],
+   "load": 0,
+   "last": 286,
+   "hard": 2,
+   "wins_bp": 8406,
+   "country": "RW",
+   "region": "africa",
+   "knows": [
+    "a211"
+   ],
+   "skills": [
+    "access",
+    "billing",
+    "developers",
+    "health",
+    "money",
+    "office",
+    "payouts",
+    "scams",
+    "selling",
+    "sites"
+   ]
+  },
+  {
+   "id": "h24",
+   "desk": "billing",
+   "langs": [
+    "sw",
+    "hi"
+   ],
+   "load": 1,
+   "last": 426,
+   "hard": 2,
+   "wins_bp": 5373,
+   "country": "FR",
+   "region": "europe",
+   "knows": [
+    "a243"
+   ],
+   "skills": [
+    "cards",
+    "developers",
+    "devices",
+    "disputes",
+    "health",
+    "identity",
+    "payouts",
+    "selling"
+   ]
+  },
+  {
+   "id": "h25",
+   "desk": "technical",
+   "langs": [
+    "sw",
+    "ar"
+   ],
+   "load": 4,
+   "last": 143,
+   "hard": 1,
+   "wins_bp": 1848,
+   "country": "KE",
+   "region": "africa",
+   "knows": [
+    "a1"
+   ],
+   "skills": [
+    "adverts",
+    "cards",
+    "developers",
+    "devices",
+    "disputes",
+    "help",
+    "location",
+    "orders",
+    "payouts",
+    "safety",
+    "security"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h26",
+   "desk": "ads_report",
+   "langs": [
+    "en",
+    "sw"
+   ],
+   "load": 1,
+   "last": 824,
+   "hard": 2,
+   "wins_bp": 1298,
+   "country": "JO",
+   "region": "middle_east",
+   "knows": [
+    "a228"
+   ],
+   "skills": [
+    "access",
+    "adverts",
+    "complaints",
+    "developers",
+    "life",
+    "money",
+    "office",
+    "payouts",
+    "people",
+    "selling",
+    "sites"
+   ]
+  },
+  {
+   "id": "h27",
+   "desk": "complaints",
+   "langs": [
+    "en",
+    "fr"
+   ],
+   "load": 3,
+   "last": 927,
+   "hard": 1,
+   "wins_bp": 1695,
+   "country": "RW",
+   "region": "africa",
+   "knows": [
+    "a298"
+   ],
+   "skills": [
+    "account",
+    "disputes",
+    "health",
+    "identity",
+    "money",
+    "orders",
+    "payments",
+    "privacy",
+    "safety",
+    "security",
+    "selling"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h28",
+   "desk": "technical",
+   "langs": [
+    "fr",
+    "hi"
+   ],
+   "load": 1,
+   "last": 25,
+   "hard": 1,
+   "wins_bp": 6899,
+   "country": "JO",
+   "region": "middle_east",
+   "knows": [
+    "a292"
+   ],
+   "skills": [
+    "adverts",
+    "cards",
+    "complaints",
+    "life",
+    "office",
+    "orders",
+    "payouts",
+    "safety",
+    "scams",
+    "security",
+    "selling"
+   ]
+  },
+  {
+   "id": "h29",
+   "desk": "billing",
+   "langs": [
+    "pt",
+    "pt"
+   ],
+   "load": 3,
+   "last": 10,
+   "hard": 0,
+   "wins_bp": 8664,
+   "country": "TD",
+   "region": "africa",
+   "knows": [
+    "a132"
+   ],
+   "skills": [
+    "account",
+    "cards",
+    "help",
+    "identity",
+    "life",
+    "location",
+    "office",
+    "orders",
+    "safety",
+    "security"
+   ]
+  },
+  {
+   "id": "h30",
+   "desk": "general",
+   "langs": [
+    "sw",
+    "sw"
+   ],
+   "load": 1,
+   "last": 585,
+   "hard": 0,
+   "wins_bp": 9892,
+   "country": "KE",
+   "region": "africa",
+   "knows": [
+    "a109"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h31",
+   "desk": "general",
+   "langs": [
+    "fr",
+    "en"
+   ],
+   "load": 4,
+   "last": 40,
+   "hard": 0,
+   "wins_bp": 9534,
+   "country": "FR",
+   "region": "europe",
+   "knows": [
+    "a233"
+   ],
+   "skills": [
+    "billing",
+    "developers",
+    "disputes",
+    "life",
+    "office",
+    "people",
+    "privacy",
+    "reach",
+    "security",
+    "selling",
+    "sites"
+   ]
+  },
+  {
+   "id": "h32",
+   "desk": "storefront",
+   "langs": [
+    "pt",
+    "en"
+   ],
+   "load": 1,
+   "last": 247,
+   "hard": 3,
+   "wins_bp": 4811,
+   "country": "FR",
+   "region": "europe",
+   "knows": [
+    "a80"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h33",
+   "desk": "safety",
+   "langs": [
+    "pt",
+    "sw"
+   ],
+   "load": 3,
+   "last": 66,
+   "hard": 0,
+   "wins_bp": 9132,
+   "country": "RW",
+   "region": "africa",
+   "knows": [
+    "a177"
+   ],
+   "skills": [
+    "cards",
+    "complaints",
+    "identity",
+    "life",
+    "location",
+    "money",
+    "privacy",
+    "reach",
+    "scams",
+    "selling"
+   ]
+  },
+  {
+   "id": "h34",
+   "desk": "developers",
+   "langs": [
+    "fr",
+    "sw"
+   ],
+   "load": 0,
+   "last": 209,
+   "hard": 0,
+   "wins_bp": 2145,
+   "country": "US",
+   "region": "americas",
+   "knows": [
+    "a251"
+   ]
+  },
+  {
+   "id": "h35",
+   "desk": "security",
+   "langs": [
+    "sw",
+    "ar"
+   ],
+   "load": 2,
+   "last": 807,
+   "hard": 0,
+   "wins_bp": 6175,
+   "country": "IN",
+   "region": "asia_pacific",
+   "knows": [
+    "a112"
+   ]
+  },
+  {
+   "id": "h36",
+   "desk": "developers",
+   "langs": [
+    "sw",
+    "hi"
+   ],
+   "load": 1,
+   "last": 592,
+   "hard": 0,
+   "wins_bp": 6447,
+   "country": "KE",
+   "region": "africa",
+   "knows": [
+    "a66"
+   ],
+   "skills": [
+    "access",
+    "account",
+    "complaints",
+    "developers",
+    "health",
+    "office",
+    "payouts",
+    "reach",
+    "sites"
+   ]
+  },
+  {
+   "id": "h37",
+   "desk": "general",
+   "langs": [
+    "pt",
+    "ar"
+   ],
+   "load": 0,
+   "last": 33,
+   "hard": 1,
+   "wins_bp": 6814,
+   "country": "RW",
+   "region": "africa",
+   "knows": [
+    "a135"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h38",
+   "desk": "account",
+   "langs": [
+    "en",
+    "sw"
+   ],
+   "load": 4,
+   "last": 903,
+   "hard": 2,
+   "wins_bp": 8958,
+   "country": "AE",
+   "region": "middle_east",
+   "knows": [
+    "a59"
+   ],
+   "skills": [
+    "account",
+    "complaints",
+    "disputes",
+    "identity",
+    "money",
+    "orders",
+    "payouts",
+    "security",
+    "selling"
+   ]
+  },
+  {
+   "id": "h39",
+   "desk": "trace",
+   "langs": [
+    "fr",
+    "ar"
+   ],
+   "load": 4,
+   "last": 643,
+   "hard": 2,
+   "wins_bp": 936,
+   "country": "DE",
+   "region": "europe",
+   "knows": [
+    "a179"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h40",
+   "desk": "security",
+   "langs": [
+    "hi",
+    "fr"
+   ],
+   "load": 1,
+   "last": 882,
+   "hard": 3,
+   "wins_bp": 1074,
+   "country": "KE",
+   "region": "africa",
+   "knows": [
+    "a209"
+   ],
+   "skills": [
+    "access",
+    "account",
+    "cards",
+    "complaints",
+    "health",
+    "payouts",
+    "people",
+    "privacy",
+    "security",
+    "sites"
+   ]
+  },
+  {
+   "id": "h41",
+   "desk": "technical",
+   "langs": [
+    "en",
+    "ar"
+   ],
+   "load": 2,
+   "last": 112,
+   "hard": 3,
+   "wins_bp": 7837,
+   "country": "DE",
+   "region": "europe",
+   "knows": [
+    "a126"
+   ]
+  },
+  {
+   "id": "h42",
+   "desk": "advertisers",
+   "langs": [
+    "sw",
+    "ar"
+   ],
+   "load": 3,
+   "last": 465,
+   "hard": 3,
+   "wins_bp": 7482,
+   "country": "IN",
+   "region": "asia_pacific",
+   "knows": [
+    "a119"
+   ]
+  },
+  {
+   "id": "h43",
+   "desk": "motion",
+   "langs": [
+    "sw",
+    "sw"
+   ],
+   "load": 3,
+   "last": 553,
+   "hard": 3,
+   "wins_bp": 4852,
+   "country": "FR",
+   "region": "europe",
+   "knows": [
+    "a231"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h44",
+   "desk": "developers",
+   "langs": [
+    "fr",
+    "en"
+   ],
+   "load": 1,
+   "last": 576,
+   "hard": 0,
+   "wins_bp": 5711,
+   "country": "RW",
+   "region": "africa",
+   "knows": [
+    "a202"
+   ]
+  },
+  {
+   "id": "h45",
+   "desk": "general",
+   "langs": [
+    "en",
+    "ar"
+   ],
+   "load": 0,
+   "last": 532,
+   "hard": 3,
+   "wins_bp": 133,
+   "country": "TD",
+   "region": "africa",
+   "knows": [
+    "a215"
+   ],
+   "skills": [
+    "access",
+    "complaints",
+    "devices",
+    "help",
+    "payouts",
+    "people",
+    "safety",
+    "scams",
+    "security",
+    "selling"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h46",
+   "desk": "safety",
+   "langs": [
+    "fr",
+    "pt"
+   ],
+   "load": 2,
+   "last": 738,
+   "hard": 2,
+   "wins_bp": 3748,
+   "country": "DE",
+   "region": "europe",
+   "knows": [
+    "a151"
+   ],
+   "skills": [
+    "cards",
+    "complaints",
+    "location",
+    "money",
+    "orders",
+    "people",
+    "reach",
+    "scams",
+    "selling"
+   ]
+  },
+  {
+   "id": "h47",
+   "desk": "general",
+   "langs": [
+    "sw",
+    "sw"
+   ],
+   "load": 0,
+   "last": 741,
+   "hard": 2,
+   "wins_bp": 9256,
+   "country": "FR",
+   "region": "europe",
+   "knows": [
+    "a286"
+   ],
+   "skills": [
+    "adverts",
+    "cards",
+    "complaints",
+    "devices",
+    "disputes",
+    "life",
+    "payments",
+    "safety",
+    "scams"
+   ]
+  },
+  {
+   "id": "h48",
+   "desk": "general",
+   "langs": [
+    "sw",
+    "ar"
+   ],
+   "load": 3,
+   "last": 101,
+   "hard": 3,
+   "wins_bp": 1676,
+   "country": "FR",
+   "region": "europe",
+   "knows": [
+    "a278"
+   ],
+   "skills": [
+    "account",
+    "adverts",
+    "billing",
+    "developers",
+    "devices",
+    "health",
+    "help",
+    "identity",
+    "money",
+    "payouts",
+    "selling",
+    "sites"
+   ]
+  },
+  {
+   "id": "h49",
+   "desk": "account",
+   "langs": [
+    "ar",
+    "fr"
+   ],
+   "load": 0,
+   "last": 658,
+   "hard": 1,
+   "wins_bp": 9356,
+   "country": "RW",
+   "region": "africa",
+   "knows": [
+    "a216"
+   ]
+  },
+  {
+   "id": "h50",
+   "desk": "security",
+   "langs": [
+    "pt",
+    "pt"
+   ],
+   "load": 0,
+   "last": 286,
+   "hard": 1,
+   "wins_bp": 647,
+   "country": "GH",
+   "region": "africa",
+   "knows": [
+    "a70"
+   ],
+   "skills": [
+    "account",
+    "adverts",
+    "complaints",
+    "disputes",
+    "help",
+    "office",
+    "orders",
+    "selling",
+    "sites"
+   ]
+  },
+  {
+   "id": "h51",
+   "desk": "billing",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "load": 0,
+   "last": 52,
+   "hard": 3,
+   "wins_bp": 6074,
+   "country": "BR",
+   "region": "americas",
+   "knows": [
+    "a281"
+   ],
+   "skills": [
+    "access",
+    "billing",
+    "devices",
+    "identity",
+    "life",
+    "people",
+    "selling"
+   ]
+  },
+  {
+   "id": "h52",
+   "desk": "billing",
+   "langs": [
+    "sw",
+    "hi"
+   ],
+   "load": 3,
+   "last": 685,
+   "hard": 1,
+   "wins_bp": 9353,
+   "country": "BR",
+   "region": "americas",
+   "knows": [
+    "a203"
+   ],
+   "skills": [
+    "access",
+    "disputes",
+    "life",
+    "orders",
+    "payments",
+    "payouts",
+    "privacy",
+    "reach",
+    "safety",
+    "sites"
+   ]
+  },
+  {
+   "id": "h53",
+   "desk": "guard",
+   "langs": [
+    "en",
+    "fr"
+   ],
+   "load": 4,
+   "last": 351,
+   "hard": 3,
+   "wins_bp": 4395,
+   "country": "AE",
+   "region": "middle_east",
+   "knows": [
+    "a210"
+   ],
+   "skills": [
+    "access",
+    "cards",
+    "complaints",
+    "identity",
+    "life",
+    "location",
+    "people",
+    "scams",
+    "security"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h54",
+   "desk": "guard",
+   "langs": [
+    "sw",
+    "sw"
+   ],
+   "load": 0,
+   "last": 564,
+   "hard": 0,
+   "wins_bp": 832,
+   "country": "KE",
+   "region": "africa",
+   "knows": [
+    "a196"
+   ]
+  },
+  {
+   "id": "h55",
+   "desk": "trace",
+   "langs": [
+    "hi",
+    "fr"
+   ],
+   "load": 3,
+   "last": 377,
+   "hard": 0,
+   "wins_bp": 8141,
+   "country": "TD",
+   "region": "africa",
+   "knows": [
+    "a125"
+   ],
+   "skills": [
+    "adverts",
+    "developers",
+    "devices",
+    "identity",
+    "location",
+    "money",
+    "orders",
+    "payments",
+    "privacy",
+    "safety"
+   ]
+  },
+  {
+   "id": "h56",
+   "desk": "trace",
+   "langs": [
+    "fr",
+    "pt"
+   ],
+   "load": 3,
+   "last": 921,
+   "hard": 2,
+   "wins_bp": 6968,
+   "country": "AE",
+   "region": "middle_east",
+   "knows": [
+    "a180"
+   ]
+  },
+  {
+   "id": "h57",
+   "desk": "account",
+   "langs": [
+    "pt",
+    "en"
+   ],
+   "load": 4,
+   "last": 932,
+   "hard": 2,
+   "wins_bp": 4619,
+   "country": "US",
+   "region": "americas",
+   "knows": [
+    "a65"
+   ],
+   "skills": [
+    "account",
+    "billing",
+    "devices",
+    "disputes",
+    "health",
+    "life",
+    "location",
+    "office",
+    "privacy",
+    "safety",
+    "scams"
+   ]
+  },
+  {
+   "id": "h58",
+   "desk": "health",
+   "langs": [
+    "fr",
+    "fr"
+   ],
+   "load": 0,
+   "last": 425,
+   "hard": 0,
+   "wins_bp": 8680,
+   "country": "JP",
+   "region": "asia_pacific",
+   "knows": [
+    "a251"
+   ],
+   "skills": [
+    "access",
+    "help",
+    "identity",
+    "life",
+    "office",
+    "payments",
+    "people"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  },
+  {
+   "id": "h59",
+   "desk": "motion",
+   "langs": [
+    "ar",
+    "pt"
+   ],
+   "load": 3,
+   "last": 364,
+   "hard": 3,
+   "wins_bp": 7941,
+   "country": "GH",
+   "region": "africa",
+   "knows": [
+    "a119"
+   ],
+   "rights": [
+    "payment_view",
+    "billing_view"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynkessential",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "close_account"
+   },
+   "ticket": {
+    "account": "a197",
+    "desk": "organisations",
+    "skill": "account",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|account||h36|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkessential",
+    "side": "external",
+    "asks": "business",
+    "issue": "refund_waiting"
+   },
+   "ticket": {
+    "account": "a89",
+    "desk": "storefront",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "GH",
+    "region": "africa",
+    "lang": "hi",
+    "hard": true,
+    "before": "h28",
+    "about": []
+   },
+   "answer": "storefront|payments|payment_view|h55|region"
+  },
+  {
+   "ask": {
+    "topic": "safety",
+    "service": "flow",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a71",
+    "desk": "safety",
+    "skill": "safety",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "safety|safety||h17|country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkdev",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a202",
+    "desk": "developers",
+    "skill": "developers",
+    "right": null,
+    "country": "US",
+    "region": "americas",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "developers|developers||h13|any_country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "feedback",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a36",
+    "desk": "advertisers",
+    "skill": "help",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|help||h17|region"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkqueue",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a232",
+    "desk": "advertisers",
+    "skill": "orders",
+    "right": null,
+    "country": "US",
+    "region": "americas",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|orders||h28|any_country"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "faq",
+    "side": "internal",
+    "asks": "person",
+    "issue": "advert_wrong"
+   },
+   "ticket": {
+    "account": "a223",
+    "desk": "ads_report",
+    "skill": "adverts",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "ar",
+    "hard": false,
+    "before": "h21",
+    "about": []
+   },
+   "answer": "ads_report|adverts||h21|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "general",
+    "service": "lynksurvey",
+    "side": "external",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a107",
+    "desk": "storefront",
+    "skill": "people",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|people||h45|region"
+  },
+  {
+   "ask": {
+    "topic": "access",
+    "service": "lynkads",
+    "side": "external",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a250",
+    "desk": "security",
+    "skill": "access",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|access||h45|region"
+  },
+  {
+   "ask": {
+    "topic": "access",
+    "service": "id",
+    "side": "internal",
+    "asks": "business",
+    "issue": "phone_lost"
+   },
+   "ticket": {
+    "account": "a285",
+    "desk": "security",
+    "skill": "access",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|access||h10|region"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "lynkvcard",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a194",
+    "desk": "advertisers",
+    "skill": "adverts",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|adverts||h06|any_country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkrewards",
+    "side": "external",
+    "asks": "business",
+    "issue": "plan_charged_twice"
+   },
+   "ticket": {
+    "account": "a200",
+    "desk": "storefront",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "TD",
+    "region": "africa",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|billing|billing_view|h23|region"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynktrace",
+    "side": "internal",
+    "asks": "business",
+    "issue": "bill_wrong"
+   },
+   "ticket": {
+    "account": "a211",
+    "desk": "billing",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "KE",
+    "region": "africa",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "billing|billing|billing_view|h31|any_country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkcheckout",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a43",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|orders||h18|region"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "blog",
+    "side": "internal",
+    "asks": "person",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a256",
+    "desk": "payments",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "GH",
+    "region": "africa",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|disputes|payment_view|h02|country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynkmap",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a181",
+    "desk": "account",
+    "skill": "account",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "ar",
+    "hard": false,
+    "before": "h24",
+    "about": []
+   },
+   "answer": "account|account||h49|region"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynktrace",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a90",
+    "desk": "account",
+    "skill": "account",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "account|account||h19|any_country"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkstat",
+    "side": "internal",
+    "asks": "person",
+    "issue": "fake_shop"
+   },
+   "ticket": {
+    "account": "a190",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h08|region"
+  },
+  {
+   "ask": {
+    "topic": "privacy",
+    "service": "lynkschool",
+    "side": "external",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a173",
+    "desk": "storefront",
+    "skill": "privacy",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "hi",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|privacy||h09|any_country"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "id",
+    "side": "internal",
+    "asks": "person",
+    "issue": "advert_wrong"
+   },
+   "ticket": {
+    "account": "a106",
+    "desk": "ads_report",
+    "skill": "adverts",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "ads_report|adverts||h00|region"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkmedix",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "fake_shop"
+   },
+   "ticket": {
+    "account": "a173",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "pt",
+    "hard": true,
+    "before": "h12",
+    "about": []
+   },
+   "answer": "security|scams||h01|country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkstat",
+    "side": "internal",
+    "asks": "business",
+    "issue": "order_missing"
+   },
+   "ticket": {
+    "account": "a144",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "pt",
+    "hard": true,
+    "before": "h27",
+    "about": []
+   },
+   "answer": "storefront|orders||h27|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkgrow",
+    "side": "internal",
+    "asks": "person",
+    "issue": "app_error"
+   },
+   "ticket": {
+    "account": "a116",
+    "desk": "technical",
+    "skill": "reach",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "fr",
+    "hard": true,
+    "before": "h57",
+    "about": []
+   },
+   "answer": "technical|reach||h10|any_country"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "lynkjobs",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a216",
+    "desk": "organisations",
+    "skill": "adverts",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|adverts||h06|any_country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynkmpay",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "staff_access"
+   },
+   "ticket": {
+    "account": "a163",
+    "desk": "advertisers",
+    "skill": "account",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|account||h40|any_country"
+  },
+  {
+   "ask": {
+    "topic": "access",
+    "service": "lynksurvey",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "phone_lost"
+   },
+   "ticket": {
+    "account": "a81",
+    "desk": "security",
+    "skill": "access",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|access||h40|region"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynksurvey",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a257",
+    "desk": "organisations",
+    "skill": "billing",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "sw",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|billing||h48|country"
+  },
+  {
+   "ask": {
+    "topic": "general",
+    "service": "lynksuite",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a37",
+    "desk": "organisations",
+    "skill": "office",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|office||h06|any_country"
+  },
+  {
+   "ask": {
+    "topic": "privacy",
+    "service": "lynkinv",
+    "side": "internal",
+    "asks": "business",
+    "issue": "delete_data"
+   },
+   "ticket": {
+    "account": "a242",
+    "desk": "account",
+    "skill": "privacy",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "account|privacy||h13|country"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkhr",
+    "side": "internal",
+    "asks": "person",
+    "issue": "complaint_helper"
+   },
+   "ticket": {
+    "account": "a280",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "fr",
+    "hard": false,
+    "before": "h34",
+    "about": [
+     "h53"
+    ]
+   },
+   "answer": "complaints|complaints||h28|any_country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkhr",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "app_error"
+   },
+   "ticket": {
+    "account": "a271",
+    "desk": "organisations",
+    "skill": "people",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|people||h45|region"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkmedix",
+    "side": "internal",
+    "asks": "person",
+    "issue": "scam_message"
+   },
+   "ticket": {
+    "account": "a86",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h10|country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "id",
+    "side": "internal",
+    "asks": "person",
+    "issue": "staff_access"
+   },
+   "ticket": {
+    "account": "a27",
+    "desk": "account",
+    "skill": "account",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "account|account||h12|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkschool",
+    "side": "internal",
+    "asks": "business",
+    "issue": "card_problem"
+   },
+   "ticket": {
+    "account": "a296",
+    "desk": "payments",
+    "skill": "cards",
+    "right": "payment_view",
+    "country": "US",
+    "region": "americas",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|cards|payment_view|h28|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkstation",
+    "side": "internal",
+    "asks": "business",
+    "issue": "card_problem"
+   },
+   "ticket": {
+    "account": "a159",
+    "desk": "payments",
+    "skill": "cards",
+    "right": "payment_view",
+    "country": "FR",
+    "region": "europe",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|cards|payment_view|h19|any_country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkmedix",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "plan_charged_twice"
+   },
+   "ticket": {
+    "account": "a142",
+    "desk": "advertisers",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "FR",
+    "region": "europe",
+    "lang": "hi",
+    "hard": false,
+    "before": "h44",
+    "about": []
+   },
+   "answer": "advertisers|billing|billing_view|h23|any_country"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkhr",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "complaint_service"
+   },
+   "ticket": {
+    "account": "a248",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "sw",
+    "hard": true,
+    "before": "h15",
+    "about": [
+     "h10"
+    ]
+   },
+   "answer": "complaints|complaints||h15|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "support",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "advert_wrong"
+   },
+   "ticket": {
+    "account": "a166",
+    "desk": "organisations",
+    "skill": "adverts",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "fr",
+    "hard": true,
+    "before": "h09",
+    "about": []
+   },
+   "answer": "organisations|adverts||h28|region"
+  },
+  {
+   "ask": {
+    "topic": "privacy",
+    "service": "lynkgrow",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "my_data"
+   },
+   "ticket": {
+    "account": "a25",
+    "desk": "advertisers",
+    "skill": "privacy",
+    "right": null,
+    "country": "US",
+    "region": "americas",
+    "lang": "pt",
+    "hard": true,
+    "before": "h07",
+    "about": []
+   },
+   "answer": "advertisers|privacy||h19|country"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkproperty",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a280",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h45|any_country"
+  },
+  {
+   "ask": {
+    "topic": "access",
+    "service": "lynkgate",
+    "side": "external",
+    "asks": "person",
+    "issue": "phone_lost"
+   },
+   "ticket": {
+    "account": "a23",
+    "desk": "security",
+    "skill": "access",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|access||h35|country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynkcrm",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "change_details"
+   },
+   "ticket": {
+    "account": "a278",
+    "desk": "advertisers",
+    "skill": "account",
+    "right": null,
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "hi",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|account||h36|any_country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkvote",
+    "side": "external",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a107",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "hi",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|orders||h28|country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynkrecover",
+    "side": "external",
+    "asks": "person",
+    "issue": "close_account"
+   },
+   "ticket": {
+    "account": "a181",
+    "desk": "storefront",
+    "skill": "account",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|account||h50|region"
+  },
+  {
+   "ask": {
+    "topic": "privacy",
+    "service": "blog",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a8",
+    "desk": "advertisers",
+    "skill": "privacy",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|privacy||h09|region"
+  },
+  {
+   "ask": {
+    "topic": "privacy",
+    "service": "lynkproject",
+    "side": "internal",
+    "asks": "person",
+    "issue": "my_data"
+   },
+   "ticket": {
+    "account": "a89",
+    "desk": "account",
+    "skill": "privacy",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "ar",
+    "hard": false,
+    "before": "h49",
+    "about": []
+   },
+   "answer": "account|privacy||h49|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkbet",
+    "side": "internal",
+    "asks": "business",
+    "issue": "app_error"
+   },
+   "ticket": {
+    "account": "a138",
+    "desk": "technical",
+    "skill": "sites",
+    "right": null,
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "technical|sites||h26|any_country"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkrecover",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a165",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "pt",
+    "hard": false,
+    "before": "h51",
+    "about": []
+   },
+   "answer": "security|scams||h03|any_country"
+  },
+  {
+   "ask": {
+    "topic": "access",
+    "service": "lynkjobs",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a20",
+    "desk": "security",
+    "skill": "access",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "hi",
+    "hard": false,
+    "before": "h05",
+    "about": []
+   },
+   "answer": "security|access||h51|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkmotion_land",
+    "side": "internal",
+    "asks": "person",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a31",
+    "desk": "payments",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "sw",
+    "hard": true,
+    "before": "h41",
+    "about": []
+   },
+   "answer": "payments|disputes|payment_view|h47|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkbet",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a33",
+    "desk": "advertisers",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "FR",
+    "region": "europe",
+    "lang": "hi",
+    "hard": true,
+    "before": "h34",
+    "about": []
+   },
+   "answer": "advertisers|disputes|payment_view|h24|country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkvcard",
+    "side": "internal",
+    "asks": "business",
+    "issue": "order_wrong"
+   },
+   "ticket": {
+    "account": "a271",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "sw",
+    "hard": false,
+    "before": "h49",
+    "about": []
+   },
+   "answer": "storefront|orders||h05|region"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkjobs",
+    "side": "external",
+    "asks": "person",
+    "issue": "figures_wrong"
+   },
+   "ticket": {
+    "account": "a65",
+    "desk": "storefront",
+    "skill": "people",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|people||h45|region"
+  },
+  {
+   "ask": {
+    "topic": "privacy",
+    "service": "status",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": "my_data"
+   },
+   "ticket": {
+    "account": "a28",
+    "desk": "advertisers",
+    "skill": "privacy",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|privacy||h40|country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "sdk",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "sync_stuck"
+   },
+   "ticket": {
+    "account": "a117",
+    "desk": "advertisers",
+    "skill": "devices",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|devices||h55|country"
+  },
+  {
+   "ask": {
+    "topic": "access",
+    "service": "support",
+    "side": "internal",
+    "asks": "business",
+    "issue": "locked_out"
+   },
+   "ticket": {
+    "account": "a11",
+    "desk": "security",
+    "skill": "access",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|access||h40|region"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "mesh",
+    "side": "internal",
+    "asks": "person",
+    "issue": "plan_change"
+   },
+   "ticket": {
+    "account": "a86",
+    "desk": "billing",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "KE",
+    "region": "africa",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "billing|billing|billing_view|h06|any_country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkacc",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a62",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "hi",
+    "hard": true,
+    "before": "h24",
+    "about": []
+   },
+   "answer": "storefront|orders||h28|any_country"
+  },
+  {
+   "ask": {
+    "topic": "privacy",
+    "service": "faq",
+    "side": "external",
+    "asks": "organisation",
+    "issue": "delete_data"
+   },
+   "ticket": {
+    "account": "a45",
+    "desk": "organisations",
+    "skill": "privacy",
+    "right": null,
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|privacy||h13|any_country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "mesh",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "printer"
+   },
+   "ticket": {
+    "account": "a213",
+    "desk": "organisations",
+    "skill": "devices",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|devices||h45|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkcheck",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "refund_waiting"
+   },
+   "ticket": {
+    "account": "a99",
+    "desk": "organisations",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|payments|payment_view|h47|translation"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "safety",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a254",
+    "desk": "advertisers",
+    "skill": "orders",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "en",
+    "hard": true,
+    "before": "h24",
+    "about": []
+   },
+   "answer": "advertisers|orders||h27|country"
+  },
+  {
+   "ask": {
+    "topic": "access",
+    "service": "lynkstation",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a68",
+    "desk": "security",
+    "skill": "access",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|access||h19|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "driver",
+    "side": "external",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a47",
+    "desk": "storefront",
+    "skill": "payments",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "pt",
+    "hard": false,
+    "before": "h56",
+    "about": []
+   },
+   "answer": "storefront|payments||h03|region"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkads",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "complaint_service"
+   },
+   "ticket": {
+    "account": "a74",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": [
+     "h01"
+    ]
+   },
+   "answer": "complaints|complaints||h45|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkads",
+    "side": "internal",
+    "asks": "person",
+    "issue": "card_problem"
+   },
+   "ticket": {
+    "account": "a105",
+    "desk": "payments",
+    "skill": "cards",
+    "right": "payment_view",
+    "country": "FR",
+    "region": "europe",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|cards|payment_view|h19|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkchat",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a124",
+    "desk": "advertisers",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|disputes|payment_view|h17|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkquery",
+    "side": "external",
+    "asks": "organisation",
+    "issue": "payout_missing"
+   },
+   "ticket": {
+    "account": "a14",
+    "desk": "organisations",
+    "skill": "payouts",
+    "right": "payout_view",
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|payouts|payout_view|h19|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "feedback",
+    "side": "external",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a262",
+    "desk": "storefront",
+    "skill": "payments",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|payments||h27|country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynkstation",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "account_taken"
+   },
+   "ticket": {
+    "account": "a38",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|security||h40|region"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynksurvey",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "fake_shop"
+   },
+   "ticket": {
+    "account": "a99",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h45|region"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "lynkbooking",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a187",
+    "desk": "ads_report",
+    "skill": "adverts",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "ads_report|adverts||h26|any_country"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "blog",
+    "side": "internal",
+    "asks": "business",
+    "issue": "complaint_service"
+   },
+   "ticket": {
+    "account": "a289",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "sw",
+    "hard": false,
+    "before": null,
+    "about": [
+     "h51"
+    ]
+   },
+   "answer": "complaints|complaints||h26|country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkrecover",
+    "side": "internal",
+    "asks": "person",
+    "issue": "bill_wrong"
+   },
+   "ticket": {
+    "account": "a43",
+    "desk": "billing",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "US",
+    "region": "americas",
+    "lang": "en",
+    "hard": false,
+    "before": "h46",
+    "about": []
+   },
+   "answer": "billing|billing|billing_view|h57|country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkcheckout",
+    "side": "internal",
+    "asks": "person",
+    "issue": "delivery_late"
+   },
+   "ticket": {
+    "account": "a258",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|orders||h55|region"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkstation",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a170",
+    "desk": "billing",
+    "skill": "billing",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "billing|billing||h15|country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkproperty",
+    "side": "internal",
+    "asks": "person",
+    "issue": "figures_wrong"
+   },
+   "ticket": {
+    "account": "a251",
+    "desk": "technical",
+    "skill": "life",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "en",
+    "hard": false,
+    "before": "h07",
+    "about": []
+   },
+   "answer": "technical|life||h53|country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynkhr",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a139",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "hi",
+    "hard": true,
+    "before": "h51",
+    "about": []
+   },
+   "answer": "security|security||h28|region"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "sdk",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a102",
+    "desk": "organisations",
+    "skill": "billing",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|billing||h06|any_country"
+  },
+  {
+   "ask": {
+    "topic": "access",
+    "service": "doc",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a192",
+    "desk": "security",
+    "skill": "access",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "en",
+    "hard": false,
+    "before": "h16",
+    "about": []
+   },
+   "answer": "security|access||h51|any_country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "doc",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "bill_wrong"
+   },
+   "ticket": {
+    "account": "a101",
+    "desk": "advertisers",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "BR",
+    "region": "americas",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|billing|billing_view|h06|country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynksuite",
+    "side": "internal",
+    "asks": "person",
+    "issue": "account_taken"
+   },
+   "ticket": {
+    "account": "a49",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|security||h31|region"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynksuite",
+    "side": "internal",
+    "asks": "business",
+    "issue": "scanner"
+   },
+   "ticket": {
+    "account": "a292",
+    "desk": "technical",
+    "skill": "devices",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "technical|devices||h45|region"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkjobs",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "app_error"
+   },
+   "ticket": {
+    "account": "a52",
+    "desk": "advertisers",
+    "skill": "people",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|people||h45|region"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "driver",
+    "side": "external",
+    "asks": "person",
+    "issue": "order_missing"
+   },
+   "ticket": {
+    "account": "a22",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|orders||h55|country"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkstation",
+    "side": "internal",
+    "asks": "person",
+    "issue": "complaint_helper"
+   },
+   "ticket": {
+    "account": "a159",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "pt",
+    "hard": true,
+    "before": "h05",
+    "about": [
+     "h33"
+    ]
+   },
+   "answer": "complaints|complaints||h50|region"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkacc",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a297",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "sw",
+    "hard": false,
+    "before": null,
+    "about": [
+     "h34"
+    ]
+   },
+   "answer": "complaints|complaints||h38|country"
+  },
+  {
+   "ask": {
+    "topic": "general",
+    "service": "lynkmotion_air",
+    "side": "internal",
+    "asks": "business",
+    "issue": "how_to"
+   },
+   "ticket": {
+    "account": "a185",
+    "desk": "motion",
+    "skill": "location",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "motion|location||h06|country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkhr",
+    "side": "external",
+    "asks": "business",
+    "issue": "scanner"
+   },
+   "ticket": {
+    "account": "a259",
+    "desk": "storefront",
+    "skill": "devices",
+    "right": null,
+    "country": "US",
+    "region": "americas",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|devices||h57|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkquery",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a77",
+    "desk": "organisations",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|disputes|payment_view|h06|any_country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "blog",
+    "side": "internal",
+    "asks": "person",
+    "issue": "account_taken"
+   },
+   "ticket": {
+    "account": "a223",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|security||h19|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "sdk",
+    "side": "internal",
+    "asks": "person",
+    "issue": "card_problem"
+   },
+   "ticket": {
+    "account": "a228",
+    "desk": "payments",
+    "skill": "cards",
+    "right": "payment_view",
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "pt",
+    "hard": false,
+    "before": "h22",
+    "about": []
+   },
+   "answer": "payments|cards|payment_view|h19|any_country"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkads",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a185",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": [
+     "h15"
+    ]
+   },
+   "answer": "complaints|complaints||h09|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "id",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a5",
+    "desk": "payments",
+    "skill": "payments",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "en",
+    "hard": true,
+    "before": "h53",
+    "about": []
+   },
+   "answer": "payments|payments||h12|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "api",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a227",
+    "desk": "organisations",
+    "skill": "payments",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "pt",
+    "hard": true,
+    "before": "h55",
+    "about": []
+   },
+   "answer": "organisations|payments||h55|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "doc",
+    "side": "internal",
+    "asks": "business",
+    "issue": "paid_not_received"
+   },
+   "ticket": {
+    "account": "a137",
+    "desk": "payments",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|payments|payment_view|h20|any_country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynkguard",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a179",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|security||h45|any_country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "mesh",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "plan_charged_twice"
+   },
+   "ticket": {
+    "account": "a285",
+    "desk": "organisations",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "FR",
+    "region": "europe",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|billing|billing_view|h23|any_country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynkinv",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a17",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "ar",
+    "hard": false,
+    "before": "h26",
+    "about": []
+   },
+   "answer": "security|security||h19|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkessential",
+    "side": "internal",
+    "asks": "person",
+    "issue": "customer_paid_twice"
+   },
+   "ticket": {
+    "account": "a154",
+    "desk": "payments",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|payments|payment_view|h12|any_country"
+  },
+  {
+   "ask": {
+    "topic": "general",
+    "service": "lynkstock",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a295",
+    "desk": "advertisers",
+    "skill": "selling",
+    "right": null,
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "pt",
+    "hard": true,
+    "before": "h44",
+    "about": []
+   },
+   "answer": "advertisers|selling||h06|any_country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynkmpay",
+    "side": "external",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a83",
+    "desk": "storefront",
+    "skill": "account",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|account||h38|region"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkgrow",
+    "side": "internal",
+    "asks": "person",
+    "issue": "scam_message"
+   },
+   "ticket": {
+    "account": "a235",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "hi",
+    "hard": false,
+    "before": "h47",
+    "about": []
+   },
+   "answer": "security|scams||h47|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkacc",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "fake_shop"
+   },
+   "ticket": {
+    "account": "a204",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h03|country"
+  },
+  {
+   "ask": {
+    "topic": "safety",
+    "service": "api",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "in_danger"
+   },
+   "ticket": {
+    "account": "a15",
+    "desk": "safety",
+    "skill": "safety",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "safety|safety||h45|country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkassist",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "order_wrong"
+   },
+   "ticket": {
+    "account": "a220",
+    "desk": "organisations",
+    "skill": "orders",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|orders||h50|any_country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkproperty",
+    "side": "internal",
+    "asks": "person",
+    "issue": "delivery_late"
+   },
+   "ticket": {
+    "account": "a162",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "US",
+    "region": "americas",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|orders||h18|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkacc",
+    "side": "external",
+    "asks": "person",
+    "issue": "payout_missing"
+   },
+   "ticket": {
+    "account": "a119",
+    "desk": "storefront",
+    "skill": "payouts",
+    "right": "payout_view",
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|payouts|payout_view|h26|country"
+  },
+  {
+   "ask": {
+    "topic": "general",
+    "service": "lynkattend",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a258",
+    "desk": "organisations",
+    "skill": "people",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|people||h51|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkquery",
+    "side": "internal",
+    "asks": "person",
+    "issue": "card_problem"
+   },
+   "ticket": {
+    "account": "a153",
+    "desk": "payments",
+    "skill": "cards",
+    "right": "payment_view",
+    "country": "US",
+    "region": "americas",
+    "lang": "en",
+    "hard": false,
+    "before": "h11",
+    "about": []
+   },
+   "answer": "payments|cards|payment_view|h11|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkvcard",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a30",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h01|country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "flow",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "close_account"
+   },
+   "ticket": {
+    "account": "a17",
+    "desk": "advertisers",
+    "skill": "account",
+    "right": null,
+    "country": "US",
+    "region": "americas",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|account||h19|country"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "id",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a258",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": [
+     "h00"
+    ]
+   },
+   "answer": "complaints|complaints||h50|country"
+  },
+  {
+   "ask": {
+    "topic": "privacy",
+    "service": "feedback",
+    "side": "internal",
+    "asks": "business",
+    "issue": "my_data"
+   },
+   "ticket": {
+    "account": "a294",
+    "desk": "account",
+    "skill": "privacy",
+    "right": null,
+    "country": "US",
+    "region": "americas",
+    "lang": "hi",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "account|privacy||h04|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkgrow",
+    "side": "internal",
+    "asks": "business",
+    "issue": "paid_not_received"
+   },
+   "ticket": {
+    "account": "a125",
+    "desk": "payments",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "sw",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|payments|payment_view|h47|any_country"
+  },
+  {
+   "ask": {
+    "topic": "safety",
+    "service": "lynkops",
+    "side": "internal",
+    "asks": "business",
+    "issue": "in_danger"
+   },
+   "ticket": {
+    "account": "a168",
+    "desk": "safety",
+    "skill": "safety",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "hi",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "safety|safety||h28|country"
+  },
+  {
+   "ask": {
+    "topic": "general",
+    "service": "lynkmotion_air",
+    "side": "external",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a281",
+    "desk": "storefront",
+    "skill": "location",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|location||h02|any_country"
+  },
+  {
+   "ask": {
+    "topic": "general",
+    "service": "lynkchat",
+    "side": "internal",
+    "asks": "person",
+    "issue": "how_to"
+   },
+   "ticket": {
+    "account": "a77",
+    "desk": "general",
+    "skill": "reach",
+    "right": null,
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "general|reach||h02|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "blog",
+    "side": "external",
+    "asks": "business",
+    "issue": "refund_waiting"
+   },
+   "ticket": {
+    "account": "a148",
+    "desk": "storefront",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "TD",
+    "region": "africa",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|payments|payment_view|h55|country"
+  },
+  {
+   "ask": {
+    "topic": "general",
+    "service": "lynkguard",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "how_to"
+   },
+   "ticket": {
+    "account": "a114",
+    "desk": "organisations",
+    "skill": "location",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|location||h13|country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkguard",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "bill_wrong"
+   },
+   "ticket": {
+    "account": "a57",
+    "desk": "advertisers",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|billing|billing_view|h14|country"
+  },
+  {
+   "ask": {
+    "topic": "general",
+    "service": "lynksurvey",
+    "side": "external",
+    "asks": "business",
+    "issue": "how_to"
+   },
+   "ticket": {
+    "account": "a293",
+    "desk": "storefront",
+    "skill": "people",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|people||h51|country"
+  },
+  {
+   "ask": {
+    "topic": "access",
+    "service": "lynkinv",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "locked_out"
+   },
+   "ticket": {
+    "account": "a200",
+    "desk": "security",
+    "skill": "access",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "sw",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|access||h23|region"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkquery",
+    "side": "external",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a138",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "hi",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h23|any_country"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "lynkhr",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a150",
+    "desk": "ads_report",
+    "skill": "adverts",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "pt",
+    "hard": false,
+    "before": "h03",
+    "about": []
+   },
+   "answer": "ads_report|adverts||h03|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "faq",
+    "side": "internal",
+    "asks": "business",
+    "issue": "order_wrong"
+   },
+   "ticket": {
+    "account": "a116",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "US",
+    "region": "americas",
+    "lang": "sw",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|orders||h52|region"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkcrm",
+    "side": "internal",
+    "asks": "business",
+    "issue": "app_error"
+   },
+   "ticket": {
+    "account": "a151",
+    "desk": "technical",
+    "skill": "office",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "technical|office||h31|region"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynkcctv",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": "account_taken"
+   },
+   "ticket": {
+    "account": "a264",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|security||h28|country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "blog",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": "order_wrong"
+   },
+   "ticket": {
+    "account": "a38",
+    "desk": "advertisers",
+    "skill": "orders",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|orders||h52|country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynkads",
+    "side": "internal",
+    "asks": "person",
+    "issue": "account_taken"
+   },
+   "ticket": {
+    "account": "a143",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "fr",
+    "hard": false,
+    "before": "h18",
+    "about": []
+   },
+   "answer": "security|security||h28|any_country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynkmpay",
+    "side": "external",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a150",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "US",
+    "region": "americas",
+    "lang": "hi",
+    "hard": true,
+    "before": "h38",
+    "about": []
+   },
+   "answer": "security|security||h38|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkessential",
+    "side": "internal",
+    "asks": "person",
+    "issue": "plan_charged_twice"
+   },
+   "ticket": {
+    "account": "a173",
+    "desk": "billing",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "billing|billing|billing_view|h22|any_country"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "lynkmap",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "advert_wrong"
+   },
+   "ticket": {
+    "account": "a16",
+    "desk": "organisations",
+    "skill": "adverts",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "sw",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|adverts||h26|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkqueue",
+    "side": "internal",
+    "asks": "person",
+    "issue": "refund_waiting"
+   },
+   "ticket": {
+    "account": "a96",
+    "desk": "payments",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "FR",
+    "region": "europe",
+    "lang": "ar",
+    "hard": false,
+    "before": "h55",
+    "about": []
+   },
+   "answer": "payments|payments|payment_view|h55|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "general",
+    "service": "lynkhr",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a242",
+    "desk": "organisations",
+    "skill": "people",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "sw",
+    "hard": false,
+    "before": "h01",
+    "about": []
+   },
+   "answer": "organisations|people||h26|any_country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynkattend",
+    "side": "external",
+    "asks": "person",
+    "issue": "account_taken"
+   },
+   "ticket": {
+    "account": "a23",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|security||h31|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "id",
+    "side": "external",
+    "asks": "organisation",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a135",
+    "desk": "organisations",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "DE",
+    "region": "europe",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|disputes|payment_view|h06|any_country"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "id",
+    "side": "internal",
+    "asks": "business",
+    "issue": "scam_message"
+   },
+   "ticket": {
+    "account": "a144",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h08|country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "status",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a183",
+    "desk": "technical",
+    "skill": "help",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "hi",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "technical|help||h09|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynktrace",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "customer_paid_twice"
+   },
+   "ticket": {
+    "account": "a91",
+    "desk": "advertisers",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "US",
+    "region": "americas",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|payments|payment_view|h12|region"
+  },
+  {
+   "ask": {
+    "topic": "access",
+    "service": "lynkads",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "phone_lost"
+   },
+   "ticket": {
+    "account": "a47",
+    "desk": "security",
+    "skill": "access",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|access||h51|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkattend",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "payout_missing"
+   },
+   "ticket": {
+    "account": "a197",
+    "desk": "organisations",
+    "skill": "payouts",
+    "right": "payout_view",
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|payouts|payout_view|h19|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkgrow",
+    "side": "external",
+    "asks": "person",
+    "issue": "paid_not_received"
+   },
+   "ticket": {
+    "account": "a18",
+    "desk": "storefront",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "KE",
+    "region": "africa",
+    "lang": "fr",
+    "hard": false,
+    "before": "h09",
+    "about": []
+   },
+   "answer": "storefront|payments|payment_view|h55|region"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkrecover",
+    "side": "internal",
+    "asks": "person",
+    "issue": "complaint_helper"
+   },
+   "ticket": {
+    "account": "a298",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": [
+     "h26"
+    ]
+   },
+   "answer": "complaints|complaints||h46|region"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynkinv",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "close_account"
+   },
+   "ticket": {
+    "account": "a241",
+    "desk": "organisations",
+    "skill": "account",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|account||h08|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkvote",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a105",
+    "desk": "payments",
+    "skill": "payments",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "sw",
+    "hard": true,
+    "before": "h40",
+    "about": []
+   },
+   "answer": "payments|payments||h21|country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "api",
+    "side": "internal",
+    "asks": "person",
+    "issue": "order_wrong"
+   },
+   "ticket": {
+    "account": "a62",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "fr",
+    "hard": false,
+    "before": "h05",
+    "about": []
+   },
+   "answer": "storefront|orders||h05|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "general",
+    "service": "feedback",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a181",
+    "desk": "general",
+    "skill": "help",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "general|help||h09|region"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynksurvey",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a227",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "pt",
+    "hard": true,
+    "before": "h47",
+    "about": []
+   },
+   "answer": "security|security||h16|country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkcctv",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": "app_error"
+   },
+   "ticket": {
+    "account": "a187",
+    "desk": "advertisers",
+    "skill": "sites",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|sites||h23|region"
+  },
+  {
+   "ask": {
+    "topic": "access",
+    "service": "lynkmotion_air",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a234",
+    "desk": "security",
+    "skill": "access",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "ar",
+    "hard": true,
+    "before": "h31",
+    "about": []
+   },
+   "answer": "security|access||h35|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "blog",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a52",
+    "desk": "advertisers",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "US",
+    "region": "americas",
+    "lang": "sw",
+    "hard": true,
+    "before": "h07",
+    "about": []
+   },
+   "answer": "advertisers|disputes|payment_view|h52|region"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkmap",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a224",
+    "desk": "payments",
+    "skill": "payments",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|payments||h12|any_country"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkhr",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a217",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": [
+     "h41"
+    ]
+   },
+   "answer": "complaints|complaints||h47|any_country"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "lynkjobs",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "advert_wrong"
+   },
+   "ticket": {
+    "account": "a215",
+    "desk": "advertisers",
+    "skill": "adverts",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|adverts||h15|region"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynkexchange",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a184",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|security||h31|country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkmedix",
+    "side": "external",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a243",
+    "desk": "storefront",
+    "skill": "health",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "pt",
+    "hard": false,
+    "before": "h58",
+    "about": []
+   },
+   "answer": "storefront|health||h06|any_country"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkgate",
+    "side": "external",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a260",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": [
+     "h33"
+    ]
+   },
+   "answer": "complaints|complaints||h50|region"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "hub",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "payout_missing"
+   },
+   "ticket": {
+    "account": "a52",
+    "desk": "organisations",
+    "skill": "payouts",
+    "right": "payout_view",
+    "country": "GH",
+    "region": "africa",
+    "lang": "fr",
+    "hard": false,
+    "before": "h03",
+    "about": []
+   },
+   "answer": "organisations|payouts|payout_view|h03|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkmotion_air",
+    "side": "internal",
+    "asks": "person",
+    "issue": "complaint_helper"
+   },
+   "ticket": {
+    "account": "a218",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": [
+     "h11"
+    ]
+   },
+   "answer": "complaints|complaints||h46|region"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "hub",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "close_account"
+   },
+   "ticket": {
+    "account": "a37",
+    "desk": "advertisers",
+    "skill": "account",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "sw",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|account||h36|any_country"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "feedback",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a178",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h45|region"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "sdk",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a87",
+    "desk": "payments",
+    "skill": "payments",
+    "right": null,
+    "country": "US",
+    "region": "americas",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|payments||h20|any_country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "doc",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "delivery_late"
+   },
+   "ticket": {
+    "account": "a110",
+    "desk": "organisations",
+    "skill": "orders",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|orders||h50|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkstat",
+    "side": "internal",
+    "asks": "person",
+    "issue": "refund_waiting"
+   },
+   "ticket": {
+    "account": "a72",
+    "desk": "payments",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "BR",
+    "region": "americas",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|payments|payment_view|h58|any_country"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynksuite",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a250",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h35|country"
+  },
+  {
+   "ask": {
+    "topic": "privacy",
+    "service": "lynkjobs",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "my_data"
+   },
+   "ticket": {
+    "account": "a273",
+    "desk": "organisations",
+    "skill": "privacy",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|privacy||h09|any_country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkhr",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a39",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|orders||h28|any_country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkdev",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a276",
+    "desk": "billing",
+    "skill": "billing",
+    "right": null,
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "billing|billing||h51|any_country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynksurvey",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "app_error"
+   },
+   "ticket": {
+    "account": "a93",
+    "desk": "advertisers",
+    "skill": "people",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|people||h46|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "market",
+    "side": "internal",
+    "asks": "person",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a32",
+    "desk": "payments",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|disputes|payment_view|h17|any_country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "blog",
+    "side": "internal",
+    "asks": "person",
+    "issue": "delivery_late"
+   },
+   "ticket": {
+    "account": "a26",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|orders||h04|any_country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkcheckout",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "device_other"
+   },
+   "ticket": {
+    "account": "a35",
+    "desk": "advertisers",
+    "skill": "devices",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|devices||h48|country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "status",
+    "side": "external",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a217",
+    "desk": "storefront",
+    "skill": "account",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "sw",
+    "hard": true,
+    "before": "h49",
+    "about": []
+   },
+   "answer": "storefront|account||h36|region"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkcheck",
+    "side": "external",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a103",
+    "desk": "organisations",
+    "skill": "payments",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|payments||h58|any_country"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "lynkstock",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a239",
+    "desk": "ads_report",
+    "skill": "adverts",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "fr",
+    "hard": false,
+    "before": "h42",
+    "about": []
+   },
+   "answer": "ads_report|adverts||h00|any_country"
+  },
+  {
+   "ask": {
+    "topic": "privacy",
+    "service": "lynkessential",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "delete_data"
+   },
+   "ticket": {
+    "account": "a1",
+    "desk": "organisations",
+    "skill": "privacy",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|privacy||h10|region"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "lynkstock",
+    "side": "internal",
+    "asks": "person",
+    "issue": "advert_wrong"
+   },
+   "ticket": {
+    "account": "a257",
+    "desk": "ads_report",
+    "skill": "adverts",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "ads_report|adverts||h15|country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "id",
+    "side": "internal",
+    "asks": "business",
+    "issue": "staff_access"
+   },
+   "ticket": {
+    "account": "a213",
+    "desk": "account",
+    "skill": "account",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "account|account||h08|country"
+  },
+  {
+   "ask": {
+    "topic": "general",
+    "service": "lynktrace",
+    "side": "external",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a43",
+    "desk": "storefront",
+    "skill": "location",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "hi",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|location||h55|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "feedback",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": "card_problem"
+   },
+   "ticket": {
+    "account": "a63",
+    "desk": "advertisers",
+    "skill": "cards",
+    "right": "payment_view",
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|cards|payment_view|h13|country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkops",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": "plan_charged_twice"
+   },
+   "ticket": {
+    "account": "a79",
+    "desk": "advertisers",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "US",
+    "region": "americas",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|billing|billing_view|h57|country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkcctv",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "plan_change"
+   },
+   "ticket": {
+    "account": "a219",
+    "desk": "advertisers",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "BR",
+    "region": "americas",
+    "lang": "hi",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|billing|billing_view|h51|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynksurvey",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "refund_waiting"
+   },
+   "ticket": {
+    "account": "a37",
+    "desk": "organisations",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "hi",
+    "hard": false,
+    "before": "h55",
+    "about": []
+   },
+   "answer": "organisations|payments|payment_view|h55|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkattend",
+    "side": "internal",
+    "asks": "business",
+    "issue": "complaint_decision"
+   },
+   "ticket": {
+    "account": "a103",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": [
+     "h23"
+    ]
+   },
+   "answer": "complaints|complaints||h47|country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkproject",
+    "side": "internal",
+    "asks": "business",
+    "issue": "delivery_late"
+   },
+   "ticket": {
+    "account": "a109",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|orders||h25|region"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkattend",
+    "side": "external",
+    "asks": "organisation",
+    "issue": "delivery_late"
+   },
+   "ticket": {
+    "account": "a214",
+    "desk": "organisations",
+    "skill": "orders",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|orders||h04|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkqueue",
+    "side": "internal",
+    "asks": "person",
+    "issue": "refund_waiting"
+   },
+   "ticket": {
+    "account": "a282",
+    "desk": "payments",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|payments|payment_view|h12|any_country"
+  },
+  {
+   "ask": {
+    "topic": "safety",
+    "service": "lynktrace",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "in_danger"
+   },
+   "ticket": {
+    "account": "a48",
+    "desk": "safety",
+    "skill": "safety",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "safety|safety||h28|any_country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkquery",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "printer"
+   },
+   "ticket": {
+    "account": "a283",
+    "desk": "advertisers",
+    "skill": "devices",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "hi",
+    "hard": false,
+    "before": "h47",
+    "about": []
+   },
+   "answer": "advertisers|devices||h47|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkbooking",
+    "side": "internal",
+    "asks": "person",
+    "issue": "device_other"
+   },
+   "ticket": {
+    "account": "a15",
+    "desk": "technical",
+    "skill": "devices",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "technical|devices||h45|region"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "lynkmedix",
+    "side": "external",
+    "asks": "organisation",
+    "issue": "advert_wrong"
+   },
+   "ticket": {
+    "account": "a83",
+    "desk": "organisations",
+    "skill": "adverts",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "pt",
+    "hard": false,
+    "before": "h19",
+    "about": []
+   },
+   "answer": "organisations|adverts||h19|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkattend",
+    "side": "internal",
+    "asks": "person",
+    "issue": "scam_message"
+   },
+   "ticket": {
+    "account": "a82",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "hi",
+    "hard": true,
+    "before": "h39",
+    "about": []
+   },
+   "answer": "security|scams||h01|country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "status",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": "figures_wrong"
+   },
+   "ticket": {
+    "account": "a12",
+    "desk": "advertisers",
+    "skill": "help",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|help||h45|region"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkinv",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a257",
+    "desk": "billing",
+    "skill": "billing",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "billing|billing||h23|any_country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkads",
+    "side": "internal",
+    "asks": "person",
+    "issue": "order_missing"
+   },
+   "ticket": {
+    "account": "a53",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|orders||h27|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "api",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a31",
+    "desk": "organisations",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "hi",
+    "hard": true,
+    "before": "h28",
+    "about": []
+   },
+   "answer": "organisations|disputes|payment_view|h24|any_country"
+  },
+  {
+   "ask": {
+    "topic": "safety",
+    "service": "lynkbooking",
+    "side": "internal",
+    "asks": "person",
+    "issue": "in_danger"
+   },
+   "ticket": {
+    "account": "a177",
+    "desk": "safety",
+    "skill": "safety",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "pt",
+    "hard": true,
+    "before": "h25",
+    "about": []
+   },
+   "answer": "safety|safety||h25|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynktrace",
+    "side": "external",
+    "asks": "organisation",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a95",
+    "desk": "organisations",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "FR",
+    "region": "europe",
+    "lang": "hi",
+    "hard": false,
+    "before": "h02",
+    "about": []
+   },
+   "answer": "organisations|disputes|payment_view|h02|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "blog",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "bill_wrong"
+   },
+   "ticket": {
+    "account": "a267",
+    "desk": "advertisers",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|billing|billing_view|h31|any_country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "id",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a140",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|security||h19|any_country"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "lynkfiles",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a54",
+    "desk": "ads_report",
+    "skill": "adverts",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "ads_report|adverts||h26|any_country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynksentry",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "plan_change"
+   },
+   "ticket": {
+    "account": "a276",
+    "desk": "organisations",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|billing|billing_view|h16|country"
+  },
+  {
+   "ask": {
+    "topic": "access",
+    "service": "lynksurvey",
+    "side": "internal",
+    "asks": "person",
+    "issue": "locked_out"
+   },
+   "ticket": {
+    "account": "a192",
+    "desk": "security",
+    "skill": "access",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|access||h45|region"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkhr",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "figures_wrong"
+   },
+   "ticket": {
+    "account": "a200",
+    "desk": "organisations",
+    "skill": "people",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "sw",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|people||h17|region"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "api",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "change_details"
+   },
+   "ticket": {
+    "account": "a44",
+    "desk": "advertisers",
+    "skill": "account",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|account||h36|any_country"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "market",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "scam_message"
+   },
+   "ticket": {
+    "account": "a40",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "hi",
+    "hard": false,
+    "before": "h56",
+    "about": []
+   },
+   "answer": "security|scams||h08|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkrecover",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "customer_paid_twice"
+   },
+   "ticket": {
+    "account": "a276",
+    "desk": "organisations",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "FR",
+    "region": "europe",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|payments|payment_view|h47|translation"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkproperty",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a55",
+    "desk": "advertisers",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "FR",
+    "region": "europe",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|disputes|payment_view|h06|any_country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "sdk",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "account_taken"
+   },
+   "ticket": {
+    "account": "a74",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "pt",
+    "hard": false,
+    "before": "h23",
+    "about": []
+   },
+   "answer": "security|security||h19|any_country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "blog",
+    "side": "internal",
+    "asks": "person",
+    "issue": "scanner"
+   },
+   "ticket": {
+    "account": "a96",
+    "desk": "technical",
+    "skill": "devices",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "technical|devices||h12|country"
+  },
+  {
+   "ask": {
+    "topic": "privacy",
+    "service": "lynkmap",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a197",
+    "desk": "organisations",
+    "skill": "privacy",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|privacy||h31|region"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynkbooking",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "staff_access"
+   },
+   "ticket": {
+    "account": "a149",
+    "desk": "organisations",
+    "skill": "account",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|account||h19|any_country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkchat",
+    "side": "internal",
+    "asks": "person",
+    "issue": "delivery_late"
+   },
+   "ticket": {
+    "account": "a211",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "hi",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|orders||h21|country"
+  },
+  {
+   "ask": {
+    "topic": "safety",
+    "service": "lynkqueue",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "in_danger"
+   },
+   "ticket": {
+    "account": "a136",
+    "desk": "safety",
+    "skill": "safety",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "safety|safety||h28|country"
+  },
+  {
+   "ask": {
+    "topic": "general",
+    "service": "driver",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a268",
+    "desk": "general",
+    "skill": "devices",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "hi",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "general|devices||h55|country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "api",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a222",
+    "desk": "advertisers",
+    "skill": "billing",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|billing||h23|region"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkattend",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a127",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h10|region"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkessential",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "fake_shop"
+   },
+   "ticket": {
+    "account": "a142",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h46|region"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkcheck",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a220",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "sw",
+    "hard": true,
+    "before": "h45",
+    "about": []
+   },
+   "answer": "security|scams||h45|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "doc",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "change_details"
+   },
+   "ticket": {
+    "account": "a64",
+    "desk": "organisations",
+    "skill": "account",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|account||h38|region"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkquery",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a200",
+    "desk": "billing",
+    "skill": "billing",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "billing|billing||h22|any_country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynkhr",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a262",
+    "desk": "account",
+    "skill": "account",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "sw",
+    "hard": true,
+    "before": "h35",
+    "about": []
+   },
+   "answer": "account|account||h36|region"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkbet",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "card_problem"
+   },
+   "ticket": {
+    "account": "a238",
+    "desk": "organisations",
+    "skill": "cards",
+    "right": "payment_view",
+    "country": "US",
+    "region": "americas",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|cards|payment_view|h12|region"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkbooking",
+    "side": "internal",
+    "asks": "business",
+    "issue": "card_problem"
+   },
+   "ticket": {
+    "account": "a281",
+    "desk": "payments",
+    "skill": "cards",
+    "right": "payment_view",
+    "country": "BR",
+    "region": "americas",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|cards|payment_view|h12|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "support",
+    "side": "external",
+    "asks": "organisation",
+    "issue": "payout_missing"
+   },
+   "ticket": {
+    "account": "a26",
+    "desk": "organisations",
+    "skill": "payouts",
+    "right": "payout_view",
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "sw",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|payouts|payout_view|h23|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "feedback",
+    "side": "internal",
+    "asks": "person",
+    "issue": "customer_paid_twice"
+   },
+   "ticket": {
+    "account": "a269",
+    "desk": "payments",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "FR",
+    "region": "europe",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|payments|payment_view|h03|any_country"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkacademy",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "scam_message"
+   },
+   "ticket": {
+    "account": "a261",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h45|any_country"
+  },
+  {
+   "ask": {
+    "topic": "general",
+    "service": "lynkquery",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a289",
+    "desk": "organisations",
+    "skill": "help",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|help||h19|region"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkbet",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": "bill_wrong"
+   },
+   "ticket": {
+    "account": "a165",
+    "desk": "advertisers",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|billing|billing_view|h31|any_country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkhr",
+    "side": "external",
+    "asks": "person",
+    "issue": "device_other"
+   },
+   "ticket": {
+    "account": "a70",
+    "desk": "storefront",
+    "skill": "devices",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|devices||h32|country"
+  },
+  {
+   "ask": {
+    "topic": "safety",
+    "service": "hub",
+    "side": "external",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a275",
+    "desk": "safety",
+    "skill": "safety",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "sw",
+    "hard": false,
+    "before": "h05",
+    "about": []
+   },
+   "answer": "safety|safety||h17|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkpos",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a210",
+    "desk": "payments",
+    "skill": "payments",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|payments||h55|country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynktrace",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a264",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|security||h27|country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkmotion_land",
+    "side": "internal",
+    "asks": "person",
+    "issue": "figures_wrong"
+   },
+   "ticket": {
+    "account": "a5",
+    "desk": "motion",
+    "skill": "location",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "sw",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "motion|location||h17|country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkqueue",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "bill_wrong"
+   },
+   "ticket": {
+    "account": "a203",
+    "desk": "organisations",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "GH",
+    "region": "africa",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|billing|billing_view|h06|any_country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkbet",
+    "side": "internal",
+    "asks": "person",
+    "issue": "order_wrong"
+   },
+   "ticket": {
+    "account": "a237",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|orders||h25|region"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "doc",
+    "side": "internal",
+    "asks": "business",
+    "issue": "payout_missing"
+   },
+   "ticket": {
+    "account": "a285",
+    "desk": "payments",
+    "skill": "payouts",
+    "right": "payout_view",
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|payouts|payout_view|h19|any_country"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkrecover",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a204",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": [
+     "h22"
+    ]
+   },
+   "answer": "complaints|complaints||h45|any_country"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkexchange",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a127",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "sw",
+    "hard": false,
+    "before": "h53",
+    "about": []
+   },
+   "answer": "security|scams||h53|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "id",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a166",
+    "desk": "advertisers",
+    "skill": "adverts",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "hi",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|adverts||h55|region"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "market",
+    "side": "internal",
+    "asks": "business",
+    "issue": "close_account"
+   },
+   "ticket": {
+    "account": "a270",
+    "desk": "account",
+    "skill": "account",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "account|account||h36|any_country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkops",
+    "side": "external",
+    "asks": "person",
+    "issue": "sync_stuck"
+   },
+   "ticket": {
+    "account": "a89",
+    "desk": "storefront",
+    "skill": "devices",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "sw",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|devices||h03|region"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynkgate",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a183",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "ar",
+    "hard": false,
+    "before": "h56",
+    "about": []
+   },
+   "answer": "security|security||h35|country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkmap",
+    "side": "internal",
+    "asks": "business",
+    "issue": "app_error"
+   },
+   "ticket": {
+    "account": "a275",
+    "desk": "technical",
+    "skill": "location",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "technical|location||h41|country"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkrewards",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a103",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "ar",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h45|region"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkacademy",
+    "side": "internal",
+    "asks": "person",
+    "issue": "order_wrong"
+   },
+   "ticket": {
+    "account": "a10",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|orders||h50|region"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "lynkacademy",
+    "side": "internal",
+    "asks": "person",
+    "issue": "advert_wrong"
+   },
+   "ticket": {
+    "account": "a108",
+    "desk": "ads_report",
+    "skill": "adverts",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "ar",
+    "hard": true,
+    "before": "h18",
+    "about": []
+   },
+   "answer": "ads_report|adverts||h06|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkmotion_land",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "refund_waiting"
+   },
+   "ticket": {
+    "account": "a10",
+    "desk": "advertisers",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "GH",
+    "region": "africa",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|payments|payment_view|h55|region"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkcctv",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a66",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": [
+     "h35"
+    ]
+   },
+   "answer": "complaints|complaints||h28|any_country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkessential",
+    "side": "external",
+    "asks": "business",
+    "issue": "sync_stuck"
+   },
+   "ticket": {
+    "account": "a74",
+    "desk": "storefront",
+    "skill": "devices",
+    "right": null,
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "en",
+    "hard": true,
+    "before": "h02",
+    "about": []
+   },
+   "answer": "storefront|devices||h51|any_country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynkassist",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a231",
+    "desk": "organisations",
+    "skill": "account",
+    "right": null,
+    "country": "US",
+    "region": "americas",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|account||h57|country"
+  },
+  {
+   "ask": {
+    "topic": "ads",
+    "service": "lynkgate",
+    "side": "internal",
+    "asks": "person",
+    "issue": "advert_wrong"
+   },
+   "ticket": {
+    "account": "a205",
+    "desk": "ads_report",
+    "skill": "adverts",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "ar",
+    "hard": false,
+    "before": "h16",
+    "about": []
+   },
+   "answer": "ads_report|adverts||h00|country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkvote",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": "bill_wrong"
+   },
+   "ticket": {
+    "account": "a191",
+    "desk": "advertisers",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "BR",
+    "region": "americas",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|billing|billing_view|h06|country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "safety",
+    "side": "external",
+    "asks": "person",
+    "issue": "staff_access"
+   },
+   "ticket": {
+    "account": "a17",
+    "desk": "storefront",
+    "skill": "account",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "hi",
+    "hard": true,
+    "before": "h21",
+    "about": []
+   },
+   "answer": "storefront|account||h36|any_country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkquery",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "plan_charged_twice"
+   },
+   "ticket": {
+    "account": "a275",
+    "desk": "organisations",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "RW",
+    "region": "africa",
+    "lang": "ar",
+    "hard": false,
+    "before": "h00",
+    "about": []
+   },
+   "answer": "organisations|billing|billing_view|h06|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "letter",
+    "side": "internal",
+    "asks": "business",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a186",
+    "desk": "payments",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "RW",
+    "region": "africa",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|disputes|payment_view|h27|country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynkchat",
+    "side": "internal",
+    "asks": "business",
+    "issue": "account_taken"
+   },
+   "ticket": {
+    "account": "a22",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "hi",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|security||h08|country"
+  },
+  {
+   "ask": {
+    "topic": "privacy",
+    "service": "lynkcctv",
+    "side": "internal",
+    "asks": "person",
+    "issue": "my_data"
+   },
+   "ticket": {
+    "account": "a97",
+    "desk": "account",
+    "skill": "privacy",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "sw",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "account|privacy||h33|country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynkcctv",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a22",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|security||h16|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkfiles",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a253",
+    "desk": "payments",
+    "skill": "payments",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "pt",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|payments||h03|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkops",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a33",
+    "desk": "advertisers",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "US",
+    "region": "americas",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|disputes|payment_view|h57|country"
+  },
+  {
+   "ask": {
+    "topic": "safety",
+    "service": "lynkcctv",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a69",
+    "desk": "safety",
+    "skill": "safety",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "sw",
+    "hard": false,
+    "before": "h46",
+    "about": []
+   },
+   "answer": "safety|safety||h47|region"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkdev",
+    "side": "internal",
+    "asks": "business",
+    "issue": "complaint_decision"
+   },
+   "ticket": {
+    "account": "a263",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": [
+     "h11"
+    ]
+   },
+   "answer": "complaints|complaints||h28|country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkbooking",
+    "side": "internal",
+    "asks": "person",
+    "issue": "payout_missing"
+   },
+   "ticket": {
+    "account": "a89",
+    "desk": "payments",
+    "skill": "payouts",
+    "right": "payout_view",
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "payments|payouts|payout_view|h19|any_country"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkmotion_sea",
+    "side": "internal",
+    "asks": "business",
+    "issue": "scam_message"
+   },
+   "ticket": {
+    "account": "a155",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h45|any_country"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkacc",
+    "side": "external",
+    "asks": "advertiser",
+    "issue": "complaint_decision"
+   },
+   "ticket": {
+    "account": "a271",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": [
+     "h23"
+    ]
+   },
+   "answer": "complaints|complaints||h45|any_country"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkrewards",
+    "side": "internal",
+    "asks": "business",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a246",
+    "desk": "billing",
+    "skill": "billing",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "en",
+    "hard": true,
+    "before": "h22",
+    "about": []
+   },
+   "answer": "billing|billing||h22|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynkstat",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a234",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|security||h25|region"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "mesh",
+    "side": "internal",
+    "asks": "business",
+    "issue": "sync_stuck"
+   },
+   "ticket": {
+    "account": "a115",
+    "desk": "technical",
+    "skill": "devices",
+    "right": null,
+    "country": "KE",
+    "region": "africa",
+    "lang": "sw",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "technical|devices||h25|country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynkbooking",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a127",
+    "desk": "organisations",
+    "skill": "account",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "fr",
+    "hard": false,
+    "before": "h54",
+    "about": []
+   },
+   "answer": "organisations|account||h40|any_country"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynksentry",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a248",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "sw",
+    "hard": false,
+    "before": "h57",
+    "about": [
+     "h13"
+    ]
+   },
+   "answer": "complaints|complaints||h36|region"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "status",
+    "side": "internal",
+    "asks": "business",
+    "issue": "bill_wrong"
+   },
+   "ticket": {
+    "account": "a213",
+    "desk": "billing",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "US",
+    "region": "americas",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "billing|billing|billing_view|h31|any_country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkinv",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "device_other"
+   },
+   "ticket": {
+    "account": "a139",
+    "desk": "organisations",
+    "skill": "devices",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|devices||h55|any_country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkcrm",
+    "side": "internal",
+    "asks": "person",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a106",
+    "desk": "storefront",
+    "skill": "orders",
+    "right": null,
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "storefront|orders||h04|any_country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkgrow",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "device_other"
+   },
+   "ticket": {
+    "account": "a118",
+    "desk": "organisations",
+    "skill": "devices",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "hi",
+    "hard": true,
+    "before": "h30",
+    "about": []
+   },
+   "answer": "organisations|devices||h24|country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "support",
+    "side": "internal",
+    "asks": "person",
+    "issue": "close_account"
+   },
+   "ticket": {
+    "account": "a86",
+    "desk": "account",
+    "skill": "account",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "hi",
+    "hard": true,
+    "before": "h16",
+    "about": []
+   },
+   "answer": "account|account||h36|any_country"
+  },
+  {
+   "ask": {
+    "topic": "privacy",
+    "service": "lynksentry",
+    "side": "internal",
+    "asks": "person",
+    "issue": "delete_data"
+   },
+   "ticket": {
+    "account": "a241",
+    "desk": "account",
+    "skill": "privacy",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "hi",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "account|privacy||h55|country"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkacc",
+    "side": "external",
+    "asks": "business",
+    "issue": "complaint_service"
+   },
+   "ticket": {
+    "account": "a50",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": [
+     "h11"
+    ]
+   },
+   "answer": "complaints|complaints||h09|any_country"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkrewards",
+    "side": "internal",
+    "asks": "person",
+    "issue": "refund_waiting"
+   },
+   "ticket": {
+    "account": "a257",
+    "desk": "payments",
+    "skill": "payments",
+    "right": "payment_view",
+    "country": "FR",
+    "region": "europe",
+    "lang": "en",
+    "hard": true,
+    "before": "h45",
+    "about": []
+   },
+   "answer": "payments|payments|payment_view|h12|any_country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "support",
+    "side": "external",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a38",
+    "desk": "organisations",
+    "skill": "orders",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|orders||h25|region"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "lynkmotion_land",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "complaint_helper"
+   },
+   "ticket": {
+    "account": "a144",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "fr",
+    "hard": true,
+    "before": null,
+    "about": [
+     "h46"
+    ]
+   },
+   "answer": "complaints|complaints||h40|region"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkacc",
+    "side": "external",
+    "asks": "organisation",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a224",
+    "desk": "organisations",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|disputes|payment_view|h02|any_country"
+  },
+  {
+   "ask": {
+    "topic": "security",
+    "service": "lynkhr",
+    "side": "internal",
+    "asks": "person",
+    "issue": "account_taken"
+   },
+   "ticket": {
+    "account": "a138",
+    "desk": "security",
+    "skill": "security",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "sw",
+    "hard": true,
+    "before": "h15",
+    "about": []
+   },
+   "answer": "security|security||h35|any_country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkads",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "scanner"
+   },
+   "ticket": {
+    "account": "a108",
+    "desk": "advertisers",
+    "skill": "devices",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "fr",
+    "hard": false,
+    "before": "h48",
+    "about": []
+   },
+   "answer": "advertisers|devices||h48|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "payments",
+    "service": "lynkexchange",
+    "side": "external",
+    "asks": "organisation",
+    "issue": "card_dispute"
+   },
+   "ticket": {
+    "account": "a145",
+    "desk": "organisations",
+    "skill": "disputes",
+    "right": "payment_view",
+    "country": "GH",
+    "region": "africa",
+    "lang": "sw",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|disputes|payment_view|h17|region"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynksentry",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "change_details"
+   },
+   "ticket": {
+    "account": "a42",
+    "desk": "organisations",
+    "skill": "account",
+    "right": null,
+    "country": "GH",
+    "region": "africa",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|account||h36|region"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkacc",
+    "side": "internal",
+    "asks": "business",
+    "issue": "scanner"
+   },
+   "ticket": {
+    "account": "a287",
+    "desk": "technical",
+    "skill": "devices",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "en",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "technical|devices||h13|region"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "hub",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": "scanner"
+   },
+   "ticket": {
+    "account": "a60",
+    "desk": "organisations",
+    "skill": "devices",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|devices||h05|country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkops",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a92",
+    "desk": "advertisers",
+    "skill": "office",
+    "right": null,
+    "country": "FR",
+    "region": "europe",
+    "lang": "ar",
+    "hard": false,
+    "before": "h06",
+    "about": []
+   },
+   "answer": "advertisers|office||h06|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "access",
+    "service": "lynkcheckout",
+    "side": "internal",
+    "asks": "person",
+    "issue": "phone_lost"
+   },
+   "ticket": {
+    "account": "a69",
+    "desk": "security",
+    "skill": "access",
+    "right": null,
+    "country": "IN",
+    "region": "asia_pacific",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|access||h11|region"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynkgrow",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "staff_access"
+   },
+   "ticket": {
+    "account": "a71",
+    "desk": "advertisers",
+    "skill": "account",
+    "right": null,
+    "country": "DE",
+    "region": "europe",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|account||h48|region"
+  },
+  {
+   "ask": {
+    "topic": "privacy",
+    "service": "feedback",
+    "side": "internal",
+    "asks": "person",
+    "issue": "my_data"
+   },
+   "ticket": {
+    "account": "a134",
+    "desk": "account",
+    "skill": "privacy",
+    "right": null,
+    "country": "JO",
+    "region": "middle_east",
+    "lang": "hi",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "account|privacy||h09|any_country"
+  },
+  {
+   "ask": {
+    "topic": "technical",
+    "service": "lynkcrm",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": "app_error"
+   },
+   "ticket": {
+    "account": "a168",
+    "desk": "advertisers",
+    "skill": "office",
+    "right": null,
+    "country": "BR",
+    "region": "americas",
+    "lang": "pt",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|office||h06|country"
+  },
+  {
+   "ask": {
+    "topic": "orders",
+    "service": "lynkpos",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a140",
+    "desk": "advertisers",
+    "skill": "orders",
+    "right": null,
+    "country": "TD",
+    "region": "africa",
+    "lang": "en",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "advertisers|orders||h27|region"
+  },
+  {
+   "ask": {
+    "topic": "billing",
+    "service": "lynkhr",
+    "side": "external",
+    "asks": "business",
+    "issue": "plan_change"
+   },
+   "ticket": {
+    "account": "a141",
+    "desk": "storefront",
+    "skill": "billing",
+    "right": "billing_view",
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "sw",
+    "hard": true,
+    "before": "h57",
+    "about": []
+   },
+   "answer": "storefront|billing|billing_view|h57|same_helper"
+  },
+  {
+   "ask": {
+    "topic": "fraud",
+    "service": "lynkpos",
+    "side": "external",
+    "asks": "organisation",
+    "issue": "scam_message"
+   },
+   "ticket": {
+    "account": "a290",
+    "desk": "security",
+    "skill": "scams",
+    "right": null,
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "fr",
+    "hard": false,
+    "before": null,
+    "about": []
+   },
+   "answer": "security|scams||h10|country"
+  },
+  {
+   "ask": {
+    "topic": "complaint",
+    "service": "mesh",
+    "side": "internal",
+    "asks": "business",
+    "issue": "complaint_helper"
+   },
+   "ticket": {
+    "account": "a182",
+    "desk": "complaints",
+    "skill": "complaints",
+    "right": null,
+    "country": "RW",
+    "region": "africa",
+    "lang": "fr",
+    "hard": true,
+    "before": "h12",
+    "about": [
+     "h35"
+    ]
+   },
+   "answer": "complaints|complaints||h40|region"
+  },
+  {
+   "ask": {
+    "topic": "safety",
+    "service": "lynkrewards",
+    "side": "internal",
+    "asks": "advertiser",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a217",
+    "desk": "safety",
+    "skill": "safety",
+    "right": null,
+    "country": "JP",
+    "region": "asia_pacific",
+    "lang": "fr",
+    "hard": false,
+    "before": "h23",
+    "about": []
+   },
+   "answer": "safety|safety||h28|any_country"
+  },
+  {
+   "ask": {
+    "topic": "account",
+    "service": "lynkfiles",
+    "side": "internal",
+    "asks": "organisation",
+    "issue": null
+   },
+   "ticket": {
+    "account": "a70",
+    "desk": "organisations",
+    "skill": "account",
+    "right": null,
+    "country": "AE",
+    "region": "middle_east",
+    "lang": "ar",
+    "hard": true,
+    "before": null,
+    "about": []
+   },
+   "answer": "organisations|account||h19|any_country"
+  }
+ ],
+ "many": {
+  "seed": 20261225,
+  "n": 5000,
+  "sha256": "f5e976181bf4cac46b7e56ce7b30810448635ed968fe60372c81bfb574bcb2c7"
+ },
+ "line": [
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 665,
+   "level": "priority",
+   "stops": "question",
+   "asked": 481,
+   "n": 0
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 401,
+   "level": "priority",
+   "stops": "question",
+   "asked": 36,
+   "n": 1
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 629,
+   "level": "help",
+   "stops": "all",
+   "asked": 335,
+   "n": 2
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 71,
+   "level": "priority",
+   "stops": "all",
+   "asked": 24,
+   "n": 3
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 541,
+   "level": "higher",
+   "stops": "all",
+   "asked": 184,
+   "n": 4
+  },
+  {
+   "fast": true,
+   "risk": true,
+   "promise": 872,
+   "level": "help",
+   "stops": "part",
+   "asked": 473,
+   "n": 5
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 215,
+   "level": "help",
+   "stops": "trouble",
+   "asked": 107,
+   "n": 6
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 632,
+   "level": "priority",
+   "stops": "trouble",
+   "asked": 435,
+   "n": 7
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 506,
+   "level": "priority",
+   "stops": "question",
+   "asked": 277,
+   "n": 8
+  },
+  {
+   "fast": true,
+   "risk": true,
+   "promise": 53,
+   "level": "higher",
+   "stops": "part",
+   "asked": 8,
+   "n": 9
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 60,
+   "level": "priority",
+   "stops": "question",
+   "asked": 52,
+   "n": 10
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 547,
+   "level": "priority",
+   "stops": "part",
+   "asked": 431,
+   "n": 11
+  },
+  {
+   "fast": true,
+   "risk": true,
+   "promise": 772,
+   "level": "higher",
+   "stops": "all",
+   "asked": 388,
+   "n": 12
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 453,
+   "level": "higher",
+   "stops": "question",
+   "asked": 167,
+   "n": 13
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 637,
+   "level": "dedicated",
+   "stops": "all",
+   "asked": 306,
+   "n": 14
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 357,
+   "level": "help",
+   "stops": "part",
+   "asked": 333,
+   "n": 15
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 416,
+   "level": "higher",
+   "stops": "trouble",
+   "asked": 121,
+   "n": 16
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 289,
+   "level": "higher",
+   "stops": "part",
+   "asked": 149,
+   "n": 17
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 514,
+   "level": "priority",
+   "stops": "question",
+   "asked": 333,
+   "n": 18
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 292,
+   "level": "higher",
+   "stops": "all",
+   "asked": 278,
+   "n": 19
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 83,
+   "level": "help",
+   "stops": "part",
+   "asked": 54,
+   "n": 20
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 858,
+   "level": "priority",
+   "stops": "all",
+   "asked": 459,
+   "n": 21
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 369,
+   "level": "help",
+   "stops": "trouble",
+   "asked": 139,
+   "n": 22
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 593,
+   "level": "higher",
+   "stops": "question",
+   "asked": 336,
+   "n": 23
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 350,
+   "level": "help",
+   "stops": "question",
+   "asked": 206,
+   "n": 24
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 399,
+   "level": "priority",
+   "stops": "trouble",
+   "asked": 348,
+   "n": 25
+  },
+  {
+   "fast": true,
+   "risk": false,
+   "promise": 371,
+   "level": "dedicated",
+   "stops": "part",
+   "asked": 195,
+   "n": 26
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 263,
+   "level": "help",
+   "stops": "part",
+   "asked": 220,
+   "n": 27
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 522,
+   "level": "help",
+   "stops": "trouble",
+   "asked": 496,
+   "n": 28
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 443,
+   "level": "priority",
+   "stops": "trouble",
+   "asked": 169,
+   "n": 29
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 680,
+   "level": "help",
+   "stops": "question",
+   "asked": 468,
+   "n": 30
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 85,
+   "level": "higher",
+   "stops": "all",
+   "asked": 55,
+   "n": 31
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 74,
+   "level": "help",
+   "stops": "all",
+   "asked": 67,
+   "n": 32
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 514,
+   "level": "dedicated",
+   "stops": "trouble",
+   "asked": 438,
+   "n": 33
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 364,
+   "level": "priority",
+   "stops": "part",
+   "asked": 141,
+   "n": 34
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 192,
+   "level": "priority",
+   "stops": "all",
+   "asked": 4,
+   "n": 35
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 360,
+   "level": "help",
+   "stops": "part",
+   "asked": 168,
+   "n": 36
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 334,
+   "level": "dedicated",
+   "stops": "part",
+   "asked": 28,
+   "n": 37
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 425,
+   "level": "higher",
+   "stops": "trouble",
+   "asked": 211,
+   "n": 38
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 477,
+   "level": "higher",
+   "stops": "all",
+   "asked": 309,
+   "n": 39
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 676,
+   "level": "priority",
+   "stops": "all",
+   "asked": 336,
+   "n": 40
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 195,
+   "level": "priority",
+   "stops": "part",
+   "asked": 140,
+   "n": 41
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 638,
+   "level": "help",
+   "stops": "trouble",
+   "asked": 383,
+   "n": 42
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 106,
+   "level": "help",
+   "stops": "question",
+   "asked": 19,
+   "n": 43
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 806,
+   "level": "help",
+   "stops": "part",
+   "asked": 472,
+   "n": 44
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 745,
+   "level": "higher",
+   "stops": "part",
+   "asked": 450,
+   "n": 45
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 309,
+   "level": "dedicated",
+   "stops": "trouble",
+   "asked": 227,
+   "n": 46
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 229,
+   "level": "priority",
+   "stops": "part",
+   "asked": 174,
+   "n": 47
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 772,
+   "level": "dedicated",
+   "stops": "all",
+   "asked": 376,
+   "n": 48
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 687,
+   "level": "priority",
+   "stops": "trouble",
+   "asked": 476,
+   "n": 49
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 439,
+   "level": "priority",
+   "stops": "part",
+   "asked": 384,
+   "n": 50
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 436,
+   "level": "help",
+   "stops": "trouble",
+   "asked": 253,
+   "n": 51
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 505,
+   "level": "priority",
+   "stops": "all",
+   "asked": 467,
+   "n": 52
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 366,
+   "level": "help",
+   "stops": "question",
+   "asked": 18,
+   "n": 53
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 349,
+   "level": "priority",
+   "stops": "question",
+   "asked": 166,
+   "n": 54
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 583,
+   "level": "higher",
+   "stops": "part",
+   "asked": 466,
+   "n": 55
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 549,
+   "level": "priority",
+   "stops": "part",
+   "asked": 256,
+   "n": 56
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 828,
+   "level": "help",
+   "stops": "question",
+   "asked": 481,
+   "n": 57
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 428,
+   "level": "higher",
+   "stops": "question",
+   "asked": 91,
+   "n": 58
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 627,
+   "level": "dedicated",
+   "stops": "trouble",
+   "asked": 387,
+   "n": 59
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 373,
+   "level": "help",
+   "stops": "question",
+   "asked": 235,
+   "n": 60
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 701,
+   "level": "help",
+   "stops": "question",
+   "asked": 307,
+   "n": 61
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 269,
+   "level": "help",
+   "stops": "question",
+   "asked": 3,
+   "n": 62
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 607,
+   "level": "higher",
+   "stops": "question",
+   "asked": 344,
+   "n": 63
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 484,
+   "level": "higher",
+   "stops": "all",
+   "asked": 440,
+   "n": 64
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 307,
+   "level": "higher",
+   "stops": "question",
+   "asked": 25,
+   "n": 65
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 239,
+   "level": "dedicated",
+   "stops": "all",
+   "asked": 215,
+   "n": 66
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 285,
+   "level": "dedicated",
+   "stops": "trouble",
+   "asked": 125,
+   "n": 67
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 465,
+   "level": "dedicated",
+   "stops": "question",
+   "asked": 398,
+   "n": 68
+  },
+  {
+   "fast": true,
+   "risk": false,
+   "promise": 348,
+   "level": "higher",
+   "stops": "question",
+   "asked": 159,
+   "n": 69
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 824,
+   "level": "help",
+   "stops": "question",
+   "asked": 429,
+   "n": 70
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 261,
+   "level": "dedicated",
+   "stops": "trouble",
+   "asked": 180,
+   "n": 71
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 412,
+   "level": "priority",
+   "stops": "trouble",
+   "asked": 299,
+   "n": 72
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 583,
+   "level": "help",
+   "stops": "all",
+   "asked": 367,
+   "n": 73
+  },
+  {
+   "fast": true,
+   "risk": false,
+   "promise": 473,
+   "level": "priority",
+   "stops": "trouble",
+   "asked": 334,
+   "n": 74
+  },
+  {
+   "fast": false,
+   "risk": true,
+   "promise": 527,
+   "level": "help",
+   "stops": "all",
+   "asked": 497,
+   "n": 75
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 309,
+   "level": "higher",
+   "stops": "question",
+   "asked": 219,
+   "n": 76
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 155,
+   "level": "help",
+   "stops": "trouble",
+   "asked": 31,
+   "n": 77
+  },
+  {
+   "fast": true,
+   "risk": false,
+   "promise": 476,
+   "level": "higher",
+   "stops": "question",
+   "asked": 326,
+   "n": 78
+  },
+  {
+   "fast": false,
+   "risk": false,
+   "promise": 550,
+   "level": "priority",
+   "stops": "trouble",
+   "asked": 231,
+   "n": 79
+  }
+ ],
+ "order": [
+  9,
+  12,
+  5,
+  26,
+  69,
+  78,
+  74,
+  10,
+  20,
+  31,
+  43,
+  62,
+  67,
+  17,
+  65,
+  46,
+  24,
+  36,
+  58,
+  39,
+  64,
+  52,
+  75,
+  63,
+  0,
+  49,
+  48,
+  66,
+  14,
+  37,
+  71,
+  59,
+  33,
+  68,
+  4,
+  19,
+  45,
+  55,
+  16,
+  38,
+  13,
+  76,
+  23,
+  35,
+  3,
+  40,
+  21,
+  41,
+  34,
+  47,
+  56,
+  50,
+  11,
+  29,
+  79,
+  72,
+  25,
+  7,
+  1,
+  54,
+  8,
+  18,
+  32,
+  2,
+  73,
+  27,
+  15,
+  44,
+  77,
+  6,
+  22,
+  51,
+  42,
+  28,
+  53,
+  60,
+  61,
+  70,
+  30,
+  57
+ ],
+ "regions": {
+  "RW": "africa",
+  "KE": "africa",
+  "GH": "africa",
+  "TD": "africa",
+  "FR": "europe",
+  "DE": "europe",
+  "JO": "middle_east",
+  "AE": "middle_east",
+  "BR": "americas",
+  "US": "americas",
+  "IN": "asia_pacific",
+  "JP": "asia_pacific"
+ }
+}

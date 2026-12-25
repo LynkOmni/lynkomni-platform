@@ -76,7 +76,7 @@ function supCase(H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string {
 }
 /** The person's requests, newest first, one opened in place. */
 function supCases(H: LiveSupport, L: SupLook, st: SupState): string {
-  const mine = H.cases.filter((c) => c.account === st.who.account && c.step !== "joined").reverse();
+  const mine = H.cases.filter((c) => c.account === st.who.account && c.step !== "joined" && c.task === null).reverse();
   const rows = mine.map((c) => { const open = st.open === c.id;
     return `<li class="sup-row"><button type="button" class="sup-q" data-act="sup:open:${L.esc(c.id)}" aria-expanded="${open}"><span class="sup-title">${L.esc(c.text)}</span><span class="sup-step">${L.esc(L.t(`sup_s_${H.forPerson(st.who.account, c.id)!.step}`))}</span></button>${open ? supCase(H, L, st, c) : ""}</li>`; }).join("");
   return `<section class="sup-sec"><h2>${L.esc(L.t("sup_cases"))}</h2>${rows ? `<ul class="sup-list">${rows}</ul>` : supP(L, L.t("sup_none"), "sup-note")}</section>`;
