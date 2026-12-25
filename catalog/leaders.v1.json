@@ -3358,12 +3358,130 @@
    "name": "LynkSchool",
    "kind": "product",
    "home_section": "9B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "PowerSchool SIS (over 60 million students and 18,000 customers in more than 90 countries by its own figures); a leading school system outside North America is compared in the next piece",
+   "sources": [
+    "https://www.businesswire.com/news/home/20240813927044",
+    "https://go.powerschool.com/rs/861-RMI-846/images/PowerSchool_SIS_Feature_Flyer.pdf",
+    "https://www.alabamaachieves.org/wp-content/uploads/2021/07/PowerSchool-SIS_Overview-Flyer.pdf",
+    "https://www.trustradius.com/products/powerschool-student-information-system"
+   ],
+   "gaps": [
+    {
+     "id": "register",
+     "leader": "Attendance by teachers with reports",
+     "lynkomni": "A register for each session that keeps every correction with its reason, tells guardians once, and shows who is not marked yet",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "gradebook",
+     "leader": "A gradebook with standards and a comment bank",
+     "lynkomni": "Marks as whole points with weights, worked exactly and rounded once; excused is never counted as nothing; quiz marks wait for the teacher",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "report_cards",
+     "leader": "Report cards and progress reports",
+     "lynkomni": "A card approved by someone who did not write it, never changed afterwards, never held back over money",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "guardian_view",
+     "leader": "One portal for a family with several children",
+     "lynkomni": "Each guardian sees only their own learners, within the limits a court or the school set, and every look is written down",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "enrolment",
+     "leader": "Online registration and enrolment",
+     "lynkomni": "Applications, waiting list, entrance tests and a named person who admits; the guardian does it once for several children",
+     "built": false,
+     "build_in": "9B"
+    },
+    {
+     "id": "scheduling",
+     "leader": "A master scheduler",
+     "lynkomni": "A timetable built and checked for teachers, rooms and classes, proposed by LynkAssist and confirmed by the head, with cover lessons",
+     "built": false,
+     "build_in": "9B"
+    },
+    {
+     "id": "fees",
+     "leader": "Fee collection and online payment",
+     "lynkomni": "Fees as LynkInv invoices paid by link or cash, family statements, payment plans, sponsors and grants; a learner is never locked out over money",
+     "built": false,
+     "build_in": "9B"
+    },
+    {
+     "id": "health_safety",
+     "leader": "Health records and incidents",
+     "lynkomni": "Health notes only for those who need them, incidents, visitors, an emergency roll call that works offline, a private line about bullying",
+     "built": false,
+     "build_in": "9B"
+    },
+    {
+     "id": "transport_meals",
+     "leader": "Transport in day-to-day operations",
+     "lynkomni": "Bus routes with attendance on the bus, never a child's position; meals with allergy alerts and free meals nobody else sees",
+     "built": false,
+     "build_in": "9B"
+    },
+    {
+     "id": "library_assets",
+     "leader": "Library and school property through partners",
+     "lynkomni": "Textbooks, library loans and devices issued to a learner and returned",
+     "built": false,
+     "build_in": "9B"
+    },
+    {
+     "id": "exams",
+     "leader": "Assessment management",
+     "lynkomni": "Exam timetable, seating with no clash, question bank and results that come back as proposed marks",
+     "built": false,
+     "build_in": "9B"
+    },
+    {
+     "id": "state_reports",
+     "leader": "State and provincial reporting with validation",
+     "lynkomni": "Returns for a ministry built from the records with every total traced, checked before sending; totals only outside the school",
+     "built": false,
+     "build_in": "9B"
+    },
+    {
+     "id": "early_warning",
+     "leader": "An at-risk dashboard",
+     "lynkomni": "A flag for a named person with its reasons, never a verdict and never sent by itself",
+     "built": false,
+     "build_in": "9B"
+    },
+    {
+     "id": "transcripts",
+     "leader": "Transcripts, class rank and grade point averages",
+     "lynkomni": "A learner's record over the years with a check code, in up to two languages, moved to a new school with the guardian's agreement",
+     "built": false,
+     "build_in": "9B"
+    },
+    {
+     "id": "offline",
+     "leader": "Not named in the pages read",
+     "lynkomni": "The school keeper device: registers, marks, cash fees and roll call without internet for days, joined once",
+     "built": false,
+     "build_in": "9B"
+    },
+    {
+     "id": "move_in",
+     "leader": "Data import",
+     "lynkomni": "Learners, guardians, classes and past marks moved in with a check report",
+     "built": false,
+     "build_in": "9B"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "building"
   },
   {
    "id": "lynkacademy",
