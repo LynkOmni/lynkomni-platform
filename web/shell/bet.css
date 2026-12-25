@@ -9,6 +9,6 @@
 .bf-note { display: flex; align-items: flex-start; gap: 8px; } .bf-note { font-size: .92em; } .bf-note .ic { flex: none; } .bf-small { font-size: .92em; }
 .bf-field { display: flex; flex-direction: column; gap: 4px; font-weight: 600; } .bf-field input { box-sizing: border-box; inline-size: 100%; min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; }
 .bf-tick { display: flex; align-items: center; gap: 10px; min-block-size: 44px; } .bf-tick input { inline-size: 24px; block-size: 24px; flex: none; margin: 0; }
-.bf-board { display: flex; flex-direction: column; gap: 16px; padding: 20px; block-size: 100%; box-sizing: border-box; overflow: auto; color: var(--text-primary); background: var(--bg-page, var(--bg-surface)); } .bf-board h2, .bf-board p { margin: 0; }
+.bf-board { display: flex; flex-direction: column; gap: 16px; padding: 20px; block-size: 100%; box-sizing: border-box; overflow: auto; color: var(--text-primary); background: var(--bg-surface); } .bf-board h2, .bf-board p { margin: 0; }
 .bf-cols { display: flex; flex-wrap: wrap; gap: 16px 32px; flex: 1; } .bf-cols > section { flex: 2 1 20rem; min-inline-size: 0; } .bf-cols > section + section { flex: 1 1 10rem; }
 .bf-board table { inline-size: 100%; border-collapse: collapse; } .bf-board th, .bf-board td { padding: 8px; text-align: start; border-block-end: 1px solid var(--border-subtle); overflow-wrap: anywhere; } .bf-board b { font-size: 1.25em; }

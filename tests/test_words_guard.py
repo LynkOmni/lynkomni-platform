@@ -41,6 +41,7 @@ def word_names(emulator):
 
 
 with open(os.path.join(B.ROOT, "web", "essential", "strings.en.json"), encoding="utf-8") as _f: ESSENTIAL = json.load(_f)
+with open(os.path.join(B.ROOT, "web", "betting", "strings.en.json"), encoding="utf-8") as _f: BETTING = json.load(_f)
 
 
 class WordsGuard(unittest.TestCase):
@@ -52,6 +53,7 @@ class WordsGuard(unittest.TestCase):
             if emu == "account-site": used -= {w for w in used if B.account_leaves(w)}   # the business's Brand look page and the public ideas board: this page never draws them
             packs = B.language_packs(emu)
             if B.imports_part(emu, "essentialview.ts"): used -= {w for w in used if w.startswith("es_") and w not in B.essential_words(emu, ESSENTIAL)}      # Pay a provider: a counter and a kiosk never draw a person's own part, an account never the cash lines
+            if B.imports_part(emu, "betself.ts"): used -= {w for w in used if w in BETTING and w not in B.betting_words(emu, BETTING)}      # LynkBet: a kiosk never draws a person's own tickets, the board never a slip
             for lang, pack in packs.items():
                 gone = sorted(used - set(pack["texts"]))
                 if gone:
