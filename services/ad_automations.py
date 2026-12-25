@@ -4,7 +4,7 @@ their records. None raises a total budget, publishes an advert or pays a bill: m
 one press (AdOutside.run_anyway), and the rest only tells. A campaign follows only what its owner chose in AdOutside.watch."""
 import time
 
-from core import ad_campaign as K, ad_formats as F, ad_prepaid as AP
+from core import ad_campaign as K, ad_formats as F, ad_plan as P, ad_prepaid as AP
 from services.billing import PRICE_CURRENCY
 
 DAY = 86400
@@ -125,14 +125,14 @@ class AdAutomations:
             return {"moved": out, "undo": "put_right", "why": "a little of the budget went from the dearest to the cheapest result; the total stays the same"} if out else None
 
         def nearly_used(f, shop, pl, now):
-            out = [i for i, c in self.running(shop) if sum(r["spent"] for r in c["reach"].p.values()) * 100 >= 80 * c["reach"].total and self._once("80", i)]
+            out = [i for i, c in self.running(shop) if sum(r["spent"] for r in c["reach"].p.values()) * 100 >= 80 * c["whole"] and self._once("80", i)]
             return {"campaigns": out, "why": "80% of the budget is used"} if out else None
 
         def unusual(f, shop, pl, now):
             out = []
             for i, c in self.running(shop):
                 d = [v[0] for _, v in sorted(c["days"].items())]; per = [b - a for a, b in zip(d, d[1:])]
-                if len(per) > ODD["days"] and per[-1] * (len(per) - 1) > ODD["times"] * sum(per[:-1]) and self._once("unusual", i, len(per)): out.append({"campaign": i, "today": per[-1], "usual": sum(per[:-1]) // (len(per) - 1)})
+                if len(per) > ODD["days"] and per[-1] * (len(per) - 1) > ODD["times"] * P.times(c["busy"], max(c["days"]) - 1) * sum(per[:-1]) and self._once("unusual", i, len(per)): out.append({"campaign": i, "today": per[-1], "usual": sum(per[:-1]) // (len(per) - 1)})
             return {"campaigns": out, "why": "yesterday cost more than three times a usual day"} if out else None
 
         def odd_clicks(f, shop, pl, now):

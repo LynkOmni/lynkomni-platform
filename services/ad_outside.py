@@ -4,7 +4,7 @@ joined, and otherwise from the business's own shop through order(). The log hold
 import time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_formats as F, ad_insight as N, ad_learn as L, ad_manage as M, ad_reach as Q, ad_results as T
+from core import ad_campaign as K, ad_formats as F, ad_insight as N, ad_learn as L, ad_manage as M, ad_plan as P, ad_reach as Q, ad_results as T
 from core.regions import enabled
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
 from services.ad_control import AdControl
@@ -24,7 +24,7 @@ class AdOutside:
         o = self.p.ad_sales.desk.teams.get(who)
         if not o or o == "staff": raise PermissionError("not_yours")
         return self.control.acting(who) or o
-    def _row(self, org): return self.orgs.setdefault(org, {"plan": "free", "country": "RW", "accounts": {}, "limit": None, "shop": org, "clients": {}, "frozen": False})
+    def _row(self, org): return self.orgs.setdefault(org, {"plan": "free", "country": "RW", "accounts": {}, "limit": None, "shop": org, "clients": {}, "frozen": False, "caps": {"day": None, "month": None}})
 
     def business(self, org, plan="free", country="RW", limit=None, shop=None):
         """The business's plan, country and its own ceiling for all campaigns together (US cents; only its owner raises it).
@@ -69,12 +69,13 @@ class AdOutside:
     def state(self, who, i, now=None):
         """The one true reason why this campaign shows or does not; its hours are read in the clock of now (minutes since 1970 of the shop's own place)."""
         c = self._mine(who, i); now = int(time.time()) // 60 if now is None else now; day = now // 1440; r = c["reach"]; days = c["of"][next(iter(c["of"]))]["days"] or [day, day]
-        return M.state({"start": days[0], "end": days[1], "total": r.total, "spent": sum(x["spent"] for x in r.p.values()), "stopping": r.stopping, "why": c["why"], "rows": [{"state": x["state"], "hours": c["of"][k]["hours"]} for k, x in r.p.items()]}, day, (now + 3 * 1440) % K.WEEK)
+        return M.state({"start": days[0], "end": days[1], "total": c["whole"], "spent": sum(x["spent"] for x in r.p.values()), **({"out": self._now(c)} if self._now(c) < c["whole"] else {}), "stopping": r.stopping, "why": c["why"], "rows": [{"state": x["state"], "hours": c["of"][k]["hours"]} for k, x in r.p.items()]}, day, (now + 3 * 1440) % K.WEEK)
 
     # ---- a campaign
-    def start(self, who, name, brief, formats, total, weights=None, link="", refused=(), inside=None, groups=None, days=None):
+    def start(self, who, name, brief, formats, total, weights=None, link="", refused=(), inside=None, groups=None, days=None, pace=False, busy=(), today=None):
         """Send one campaign. Returns (its id, {format: what it misses}); a format that misses something is left out and named.
-        inside: what LynkOmni's own places need (services/ad_platforms.py LynkOmniPlaces); without it the campaign is outside only."""
+        inside: what LynkOmni's own places need (services/ad_platforms.py LynkOmniPlaces); without it the campaign is outside only.
+        pace: the money goes day by day, more of it on busy days (core/ad_plan.py); without it, and without a ceiling, all of it is usable at once."""
         org = self._org(who); o = self._row(org); ready = self.plan(who, brief, refused)["ready"]
         left = {f: ready.get(f, [["format", "closed", 0]]) for f in formats if ready.get(f, 1)}
         if inside:
@@ -83,7 +84,7 @@ class AdOutside:
         if not good: return None, left
         if o["frozen"]: raise PermissionError("frozen")
         if total <= 0: raise ValueError("budget")
-        if o["limit"] is not None and sum(self._most(c) for c in self.camps.values() if c["org"] == org) + total > o["limit"]: raise ValueError("ceiling")
+        if o["limit"] is not None and sum(self._whole(c) for c in self.camps.values() if c["org"] == org) + total > o["limit"]: raise ValueError("ceiling")
         n = F.limit(o["plan"], "running")
         if 0 <= n <= sum(c["org"] == org and not c["over"] for c in self.camps.values()): raise ValueError("plan")
         by, of = {}, {}
@@ -92,8 +93,13 @@ class AdOutside:
                 if f in good: by.setdefault(q := K.key(F.FORMAT[f]["platform"], n), []).append(f); of[q] = {"hours": g["hours"], "who": g["who"], "days": days}
         if groups: first = K.shares(total, [{**g, "formats": [f for f in g["formats"] if f in good]} for g in groups]); by = {k: by[k] for k in first}
         else: first = Q.split(total, {k: (weights or {}).get(k, 1) for k in by})
+        least = K.C["least"] * len(first); out = min(total, P.released(total, *days, busy, today, least) if pace and days else total)
+        if any(n is not None for n in o["caps"].values()):
+            rows = self._holds(org, today); rows = {k: {**x, "plan": x["now"]} for k, x in rows.items()}; rows[""] = {"plan": out, "now": 0, "most": 0, "spent": 0, "base": {"day": 0, "month": 0}, "open": True}
+            if (out := P.grant(rows, o["caps"])[""]) < min(total, least): raise ValueError("ceiling")
+        if out < total: first = Q.split(out, first)
         i = uuid7()
-        self.camps[i] = {"org": org, "name": name, "brief": brief, "by": by, "link": link, "of": of, "reach": Q.Reach(total, first), "refs": {}, "keys": {}, "n": 0, "seen": {}, "over": False, "diff": {}, "stop_at": None, "inside": inside, "who": self.control.hand(who), "why": [], "anyway": [], "watch": {}, "days": {}, "by_day": {}, "notes": []}
+        self.camps[i] = {"whole": total, "pace": bool(pace and days), "opened": {int(time.time()) // 86400 if today is None else today: 0}, "busy": [list(b) for b in busy], "org": org, "name": name, "brief": brief, "by": by, "link": link, "of": of, "reach": Q.Reach(out, first), "refs": {}, "keys": {}, "n": 0, "seen": {}, "over": False, "diff": {}, "stop_at": None, "inside": inside, "who": self.control.hand(who), "why": [], "anyway": [], "watch": {}, "days": {}, "by_day": {}, "notes": []}
         self._log("adreach.started", campaign=i, platforms=sorted(by), total=total)
         self.turn(i); return i, left
 
@@ -101,13 +107,13 @@ class AdOutside:
         """A whole campaign: one goal, one budget, its days and its groups (core/ad_campaign.py). Returns (its id, what is wrong, {format: what
         it misses}); nothing starts while anything is wrong."""
         bad = K.problems(c, int(time.time()) // 86400 if today is None else today)
-        bad += self.lists.wrong(who, c)
+        bad += self.lists.wrong(who, c) + [[-1, "busy", x] for x in P.busy_wrong(c.get("busy", []), c["start"], c["end"])]
         if bad: return None, bad, {}
         inside = inside and {"category": "other", "countries": c["groups"][0]["who"]["countries"], **inside, "start": c["start"], "end": c["end"]}
-        i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]])
+        i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), today=today)
         if i:
             x = self.camps[i]; known = L.base(self._runs(x["org"]), today_ := int(time.time()) // 86400 if today is None else today)
-            x.update(goal=c["goal"], end=c["end"], known=known, guess=L.guess(known, {k: r["has"] or r["asked"] or 0 for k, r in x["reach"].p.items()}, c["end"] - today_ + 1))
+            x.update(goal=c["goal"], end=c["end"], known=known, guess=L.guess(known, Q.split(c["total"], {k: r["has"] or r["asked"] or 0 for k, r in x["reach"].p.items()}), c["end"] - today_ + 1))
         return i, [], left
 
     def _runs(self, org): return [{"id": i, "days": c["by_day"]} for i, c in self.camps.items() if c["org"] == org]
@@ -170,6 +176,50 @@ class AdOutside:
                              brief, link, inside={"category": category, "words": {lang: words}, "media": media}, today=today)
 
     def _most(self, c): return sum(c["reach"].held(k) for k in c["reach"].p) if c["over"] else c["reach"].total
+
+    def _whole(self, c): return self._most(c) if c["over"] else c["whole"]
+    def _now(self, c): r = c["reach"]; return r.goal if r.goal is not None else r.total
+
+    # ---- days, ceilings and the calendar
+    def _holds(self, org, today):
+        """What core/ad_plan.py grant() must know of every campaign of this business."""
+        today = int(time.time()) // 86400 if today is None else today; out = {}
+        for i, c in self.camps.items():
+            if c["org"] != org: continue
+            days = c["of"][next(iter(c["of"]))]["days"]; least = K.C["least"] * len(c["by"]); spent = sum(x["spent"] for x in c["reach"].p.values())
+            out[i] = {"plan": P.released(c["whole"], *days, c["busy"], today, least) if c["pace"] else c["whole"], "now": self._most(c) if c["over"] else self._now(c), "most": self._most(c), "spent": spent,
+                      "base": {s: P.base(c["opened"], P.first_of(s, today)) for s in P.SPANS}, "open": not c["over"] and not c["reach"].stopping}
+        return out
+
+    def advance(self, org, today=None):
+        """Let go what the days allow by now, and never more than the business's ceilings leave. Returns the campaigns that changed."""
+        rows = self._holds(org, today); new = P.grant(rows, self._row(org)["caps"]); out = []
+        for i, n in new.items():
+            if n != rows[i]["now"] and not self.camps[i]["reach"].resize(n): out.append(i); self.turn(i)
+        return out
+
+    def ceilings(self, who, day=None, month=None, today=None):
+        """The most in one day and in one calendar month over all campaigns together (US cents), None for none; asked through services/ad_control.py."""
+        org = self._org(who)
+        if any(n is not None and (type(n) is not int or n < K.C["least"]) for n in (day, month)): raise ValueError("least")
+        self._row(org)["caps"] = {"day": day, "month": month}; self._log("adreach.ceilings", day=day, month=month); return self.advance(org, today)
+
+    def rebudget(self, i, total, today=None):
+        """A new budget for the whole campaign: "" or why not. Its days and the ceilings still hold what is not due yet."""
+        c = self.camps[i]; r = c["reach"]; capped = any(n is not None for n in self._row(c["org"])["caps"].values())
+        if total < sum(x["spent"] for x in r.p.values()): return "spent"
+        if (total < self._now(c) or not (c["pace"] or capped)) and (bad := r.resize(total)): return bad
+        c["whole"] = total; self.advance(c["org"], today); self.turn(i); return ""
+
+    def calendar(self, who, first, n):
+        """{days: [[day, campaigns, the money of that day]], clashes: [[campaign, campaign, platforms]]}: own adverts that make each other dearer are named."""
+        org, rows = self._org(who), []
+        for i, c in self.camps.items():
+            if c["org"] != org or c["over"] or c["reach"].stopping: continue
+            days = next(iter(c["of"].values()))["days"]; days = days or [first, first + n - 1]
+            rows.append({"id": i, "start": days[0], "end": days[1], "of": c.get("test", ""), "total": c["whole"], "busy": c["busy"],
+                         "groups": [{"places": [K.platform_of(k)], "countries": g["who"].get("countries", []), "near": (g["who"].get("near") or {}).get("place", ""), "hours": g["hours"]} for k, g in c["of"].items()]})
+        return {"days": P.ahead(rows, first, n), "clashes": P.clashes(rows)}
 
     def _adverts(self, i, k):
         c = self.camps[i]
@@ -270,10 +320,12 @@ class AdOutside:
     def day(self, i, day=None):
         """Once a day: look, move a little from the dearest to the cheapest result, and ask."""
         self.look(i); c = self.camps[i]
+        c["opened"].setdefault(int(time.time()) // 86400 if day is None else day, sum(r["spent"] for r in c["reach"].p.values()))
         x = [sum(r["spent"] for r in c["reach"].p.values()), sum(v.get("results", 0) for v in c["seen"].values())]
         if not c["days"] or list(c["days"].values())[-1] != x or day is not None: c["days"][len(c["days"]) if day is None else day] = x
         c["by_day"][int(time.time()) // 86400 if day is None else day] = {k: [x["spent"], c["seen"].get(k, {}).get("results", 0)] for k, x in c["reach"].p.items() if k in c["refs"]}
         m = None if c.get("test") and not self.tests[c["test"]]["chosen"] and not c["over"] else c["reach"].move({k: v.get("results", 0) for k, v in c["seen"].items() if not v.get("late")})
+        self.advance(c["org"], day)
         if m: self._log("adreach.moved", campaign=i, source=m[0], to=m[1], cents=m[2])
         self.turn(i); return m
 
@@ -351,5 +403,5 @@ class AdOutside:
 
     def report(self, who, i):
         c = self._mine(who, i); r = c["reach"]
-        return {"total": r.total, "most": self._most(c), "spent": sum(x["spent"] for x in r.p.values()), "over": c["over"],
+        return {"total": self._whole(c), "most": self._whole(c), "now": self._most(c), "spent": sum(x["spent"] for x in r.p.values()), "over": c["over"],
                 "platforms": {k: {**x, "late": bool(c["seen"].get(k, {}).get("late")), "results": c["seen"].get(k, {}).get("results", 0), "adverts": {f: w for f, w in c["seen"].get(k, {}).get("adverts", {}).items() if w}} for k, x in r.p.items()}}

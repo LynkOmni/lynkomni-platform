@@ -123,20 +123,27 @@ class AdControl:
         if r[0]: self._keep(org, who, "start", r[0], 0, total)
         return "", r
 
-    def _goal(self, i): r = self.x.camps[i]["reach"]; return r.goal if r.goal is not None else r.total
+    def _goal(self, i): return self.x.camps[i]["whole"]
     def _budget(self, who, i, total, second=None):
         c, was = self.x.camps[i], self._goal(i); o = self.x._row(c["org"])
         if c["over"]: return "over"
-        if o["limit"] is not None and total > was and sum(self.x._most(k) for k in self.x.camps.values() if k["org"] == c["org"]) + total - was > o["limit"]: return "ceiling"
-        r = c["reach"].resize(total)
+        if o["limit"] is not None and total > was and sum(self.x._whole(k) for k in self.x.camps.values() if k["org"] == c["org"]) + total - was > o["limit"]: return "ceiling"
+        r = self.x.rebudget(i, total)
         if r: return r
-        self._keep(c["org"], who, "budget", i, was, total, **({"second": second} if second else {})); self.x.turn(i); return ""
+        self._keep(c["org"], who, "budget", i, was, total, **({"second": second} if second else {})); return ""
 
     def budget(self, who, i, total):
         c = self.x._mine(who, i); self._may(who, "budget"); was = self._goal(i)
         if total < CAMP["least"] or total == was: return "least" if total < CAMP["least"] else "same"
         if C.needs(self.role(who), total - was, self.lines.get(c["org"])): return self._ask(c["org"], who, "budget", i, was, total)
         return self._budget(who, i, total)
+
+    def caps(self, who, day=None, month=None, today=None):
+        """The most in one day and in one month over all campaigns; only the owner sets it, and it stands in the history."""
+        org = self.x._org(who); self._may(who, "settings"); was = dict(self.x._row(org)["caps"]); out = self.x.ceilings(who, day, month, today)
+        for s, n in (("day", day), ("month", month)):
+            if was[s] != n: self._keep(org, who, f"most_{s}", "", was[s], n)
+        return out
 
     def pause(self, who, i, on=True):
         self.x._mine(who, i); self._may(who, "pause" if on else "resume")
@@ -182,7 +189,7 @@ class AdControl:
                 if today - r["last"].get(i, -99) < r["days"] or c["why"] or not C.hits(r, c["by_day"], min(c["by_day"]), today): continue
                 r["last"][i] = today; did, was = r["then"], self._goal(i); spent = sum(x["spent"] for x in c["reach"].p.values())
                 new = C.lowered(was, spent, CAMP["least"]) if did == "lower" else None
-                if new is not None and not c["reach"].resize(new): self._keep(c["org"], f"rule:{r['n']}", "budget", i, was, new, at); self.x.turn(i)
+                if new is not None and not self.x.rebudget(i, new, today): self._keep(c["org"], f"rule:{r['n']}", "budget", i, was, new, at)
                 elif did != "tell": did = "pause"; self.x.rest(i, "paused"); self._keep(c["org"], f"rule:{r['n']}", "pause", i, False, True, at)
                 out.append({"rule": r["n"], "campaign": i, "did": did})
         return out

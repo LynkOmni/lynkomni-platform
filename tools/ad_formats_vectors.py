@@ -5,7 +5,7 @@ import copy, json, os, random, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_control as O, ad_manage as M, ad_insight as N, ad_formats as F, ad_reach as Q  # noqa: E402
+from core import ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_control as O, ad_manage as M, ad_insight as N, ad_plan as P, ad_formats as F, ad_reach as Q  # noqa: E402
 
 PL = [p for p in F.PLATFORM if p != "lynkomni"]
 
@@ -146,7 +146,7 @@ def control():
 def manage():
     r, out = random.Random(21), {"state": [], "dear": [], "cells": [], "rows": []}
     for _ in range(200):
-        t = r.choice([500, 5000]); c = {"start": r.choice([98, 100, 101]), "end": r.choice([99, 100, 120]), "total": t, "spent": r.choice([0, 100, 500]), "stopping": r.random() < 0.1, "why": r.choice([[], [], ["busy"]]), "rows": [{"state": r.choice(["confirmed", "confirmed", "sent", "failed", "stopped"]), "hours": r.choice([[], [[[0, 1], 480, 1020]]])} for _ in range(r.randrange(1, 4))]}
+        t = r.choice([500, 5000]); c = {"start": r.choice([98, 100, 101]), "end": r.choice([99, 100, 120]), "total": t, "spent": r.choice([0, 100, 500]), **({"out": r.choice([100, 400, t])} if r.random() < 0.3 else {}), "stopping": r.random() < 0.1, "why": r.choice([[], [], ["busy"]]), "rows": [{"state": r.choice(["confirmed", "confirmed", "sent", "failed", "stopped"]), "hours": r.choice([[], [[[0, 1], 480, 1020]]])} for _ in range(r.randrange(1, 4))]}
         m = r.randrange(K.WEEK); out["state"].append([c, 100, m, M.state(c, 100, m)])
     for a in ([0, 0, 100], [100, 0, 100], [101, 0, 100], [500, 5, 100], [501, 5, 100], [9, 0, None]): out["dear"].append([a, M.too_dear(*a)])
     for x in ("a,b", 'a,"b, c",d', '"say ""hi""";x,y', "a\tb,c\t", "", "a;;b"): out["cells"].append([x, M.cells(x)])
@@ -168,15 +168,36 @@ def insight():
     return out
 
 
+def plans():
+    r, out = random.Random(40), {"shares": [], "released": [], "wrong": [], "first": [], "base": [], "grant": [], "together": [], "clashes": [], "ahead": []}
+    def stretches(a, b): return [[x := r.randrange(a, b + 1), min(b, x + r.randrange(4)), r.randrange(2, 6)] for _ in range(r.randrange(4))]
+    def hours(): return r.choice([[], [[r.sample(range(7), 3), 480, 1080]], [[[r.randrange(7)], 1320, 120]], [[[0, 1], 60, 61], [[5, 6], 0, 1440]]])
+    for _ in range(60):
+        a = 20_800 + r.randrange(60); b = a + r.randrange(40); busy = stretches(a, b); t = r.choice([100, 101, 9_999, 50_000, 123_457]); d = r.randrange(a - 3, b + 4)
+        out["shares"].append([t, a, b, busy, P.shares(t, a, b, busy)]); out["released"].append([t, a, b, busy, d, 100, P.released(t, a, b, busy, d, 100)])
+        w = [[r.randrange(a - 2, b + 3), r.randrange(a - 2, b + 3), r.randrange(0, 7)] for _ in range(r.choice([1, 2, 13]))]; out["wrong"].append([w, a, b, P.busy_wrong(w, a, b)])
+        out["first"].append([d, P.first_of("day", d), P.first_of("month", d)]); days = {k: r.randrange(900) for k in r.sample(range(a, b + 5), r.randrange(4))}; out["base"].append([days, d, P.base(days, d)])
+        rows = {}
+        for n in range(r.randrange(1, 5)):
+            base = r.randrange(900); mon = r.randrange(base + 1); spent = base + r.randrange(400); now = spent + r.choice([0, r.randrange(900)]); rows[f"c{n}"] = {"plan": now + r.choice([0, r.randrange(900)]), "now": now, "most": now + r.choice([0, 0, r.randrange(300)]), "spent": spent, "base": {"day": base, "month": mon}, "open": r.random() < 0.85}
+        caps = {s: r.choice([None, 0, 500, 2_000, 9_000]) for s in P.SPANS}; out["grant"].append([rows, caps, P.grant(rows, caps)])
+        x, y = hours(), hours(); out["together"].append([x, y, P.together(x, y)])
+        camps = []
+        for n in range(r.randrange(5)):
+            s = 100 + r.randrange(20); e = s + r.randrange(15); camps.append({"id": f"c{n}", "start": s, "end": e, "of": r.choice(["", "", "t"]), "total": r.randrange(100, 9_999), "busy": stretches(s, e), "groups": [{"places": r.sample(PL[:5], r.randrange(1, 4)), "countries": r.sample(["CM", "RW", "FR"], r.randrange(1, 3)), "near": r.choice(["", "", "Buea", "buea ", "Limbe"]), "hours": hours()} for _ in range(r.randrange(1, 3))]})
+        out["clashes"].append([camps, P.clashes(camps)]); out["ahead"].append([camps, 98, 28, P.ahead(camps, 98, 28)])
+    return out
+
+
 def some_(r): return None if r.random() < 0.2 else r.randrange(5000)
 
 
 def files():
     d = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n"  # noqa: E731
     keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}
-    keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}; keep["learn"] = {k: v for k, v in keep["learn"].items() if k != "rule"}; keep["inbox"], keep["lists"] = ({k: v for k, v in keep[x].items() if k != "rule"} for x in ("inbox", "lists")); keep["control"] = {k: v for k, v in keep["control"].items() if k != "rule"}
+    keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}; keep["plan"] = {k: v for k, v in keep["plan"].items() if k != "rule"}; keep["learn"] = {k: v for k, v in keep["learn"].items() if k != "rule"}; keep["inbox"], keep["lists"] = ({k: v for k, v in keep[x].items() if k != "rule"} for x in ("inbox", "lists")); keep["control"] = {k: v for k, v in keep["control"].items() if k != "rule"}
     return {"ts/src/adformats.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-formats.v1.json; never edit by hand. */\nexport const AD_FORMATS = " + d(keep)[:-1] + " as const;\n",
-            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-insight.v1.json": d(insight()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
+            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-plan.v1.json": d(plans()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-insight.v1.json": d(insight()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
 
 
 if __name__ == "__main__":

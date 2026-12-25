@@ -5,6 +5,7 @@ import { adFormatFind, adFormatMisses, adFormatStatus, adSpread } from "../src/a
 import { adCampaignProblems, adOnNow, adShares, adSpot } from "../src/adcampaign.js";
 import { adLowered, adMay, adNeeds, adRuleHits } from "../src/adcontrol.js";
 import { adCells, adRows, adStateNow, adTooDear } from "../src/admanage.js";
+import { adAhead, adBase, adBusyWrong, adClashes, adDayShares, adFirstOf, adGrant, adReleased, adTogether } from "../src/adplan.js";
 import { adBestLeft, adLeft, adOfTenThousand, adPath, adWhy, adWhySays } from "../src/adinsight.js";
 import { adInboxOrder } from "../src/adinboxview.js";
 import { adDiffers, adGuess, adGuessCheck, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
@@ -68,4 +69,12 @@ test("why it does not show, the price of a result and pasted rows agree with the
 test("what is left, why it changed and the way to an order agree with the Python reference", () => {
   const v = load("ad-insight"); for (const [o, s, x, b] of v.left) { assert.deepEqual(adLeft(o, s), x); assert.deepEqual(adBestLeft(x), b); }
   for (const [a, b, w, n, says] of v.why) { assert.deepEqual(adWhy(a, b), w); assert.deepEqual(adWhySays(w, n), says); } for (const [p, out] of v.path) assert.deepEqual(adPath(p), out); for (const [[a, b], out] of v.share) assert.equal(adOfTenThousand(a, b), out);
+});
+
+test("days, busy days, ceilings and the calendar agree with Python", () => {
+  const v = load("ad-plan");
+  for (const [t, a, b, busy, out] of v.shares) assert.deepEqual(adDayShares(t, a, b, busy), out); for (const [t, a, b, busy, d, least, out] of v.released) assert.equal(adReleased(t, a, b, busy, d, least), out);
+  for (const [busy, a, b, out] of v.wrong) assert.deepEqual(adBusyWrong(busy, a, b), out); for (const [d, one, month] of v.first) { assert.equal(adFirstOf("day", d), one); assert.equal(adFirstOf("month", d), month); } for (const [days, d, out] of v.base) assert.equal(adBase(days, d), out);
+  for (const [rows, caps, out] of v.grant) assert.deepEqual(adGrant(rows, caps), out); for (const [a, b, out] of v.together) assert.equal(adTogether(a, b), out);
+  for (const [camps, out] of v.clashes) assert.deepEqual(adClashes(camps), out); for (const [camps, first, n, out] of v.ahead) assert.deepEqual(adAhead(camps, first, n), out);
 });
