@@ -5,7 +5,19 @@
  "opens": {"errors_most_bp": 1500, "clips_least": 100, "rule": "A language opens when, on at least clips_least real recordings of different people, at most errors_most_bp of its words (of its letters where words are not parted by spaces) were heard wrong. Until then the microphone says that speech is coming soon in this language, and typing works."},
  "open": [],
  "seconds_max": 300, "rate": 16000,
- "code": {"en": "en", "fr": "fr", "es": "es", "pt": "pt", "de": "de", "it": "it", "nl": "nl", "ro": "ro", "pl": "pl", "sv": "sv", "nb": "no", "hu": "hu", "hr": "hr", "bs": "bs", "sr": "sr", "bg": "bg", "ru": "ru", "uk": "uk", "be": "be", "el": "el", "tr": "tr", "ar": "ar", "fa": "fa", "ur": "ur", "ps": "ps", "sd": "sd", "he": "he", "yi": "yi", "hi": "hi", "bn": "bn", "ta": "ta", "th": "th", "vi": "vi", "id": "id", "ms": "ms", "fil": "tl", "ja": "ja", "ko": "ko", "zh-Hans": "zh", "zh-Hant": "zh"},
- "others": [{"id": "sunflower-51", "repo": "Sunbird/asr-whisper-51-african-languages", "licence": "apache-2.0", "note": "Whisper large-v3 trained further by Sunbird AI for 51 African languages. It uses the language mark of another language for some of its own (Kinyarwanda ps, Zulu br).", "code": {"sw": "sw", "am": "am", "ha": "ha", "yo": "yo", "rw": "ps", "zu": "br"}}],
+ "code": {"en": "en", "fr": "fr", "es": "es", "pt": "pt", "de": "de", "it": "it", "nl": "nl", "ro": "ro", "pl": "pl", "sv": "sv", "nb": "no", "hu": "hu", "hr": "hr", "bs": "bs", "sr": "sr", "bg": "bg", "ru": "ru", "uk": "uk", "el": "el", "tr": "tr", "ar": "ar", "fa": "fa", "ur": "ur", "yi": "yi", "hi": "hi", "th": "th", "vi": "vi", "id": "id", "ms": "ms", "fil": "tl", "ja": "ja", "ko": "ko", "zh-Hans": "zh", "zh-Hant": "zh"},
+ "others_note": "BuzzASR: Whisper large-v3 trained further for one language each (MIT; Lemn Lab with EleutherAI, EMNLP 2026), for the languages the first reader hears badly. One is about 1 GB and is fetched only where its language is spoken. Sunbird AI's model for 51 African languages (Apache 2.0), which also knows Kinyarwanda, asks for an account and a yes to its terms first, so it is not used.",
+ "others": [
+  {"id": "buzz-sw", "repo": "BuzzASR/swahili", "licence": "mit", "code": {"sw": "sw"}},
+  {"id": "buzz-am", "repo": "BuzzASR/amharic", "licence": "mit", "code": {"am": "am"}},
+  {"id": "buzz-ha", "repo": "BuzzASR/hausa", "licence": "mit", "code": {"ha": "ha"}},
+  {"id": "buzz-yo", "repo": "BuzzASR/yoruba", "licence": "mit", "code": {"yo": "yo"}},
+  {"id": "buzz-bn", "repo": "BuzzASR/bengali", "licence": "mit", "code": {"bn": "bn"}},
+  {"id": "buzz-ps", "repo": "BuzzASR/pashto", "licence": "mit", "code": {"ps": "ps"}},
+  {"id": "buzz-sd", "repo": "BuzzASR/sindhi", "licence": "mit", "code": {"sd": "sd"}},
+  {"id": "buzz-ta", "repo": "BuzzASR/tamil", "licence": "mit", "code": {"ta": "ta"}},
+  {"id": "buzz-he", "repo": "BuzzASR/hebrew", "licence": "mit", "code": {"he": "he"}},
+  {"id": "buzz-be", "repo": "BuzzASR/belarusian", "licence": "mit", "code": {"be": "be"}}
+ ],
  "quiet": {"silence": 30, "peak": 24000, "rule": "A recording whose loudest sample is under silence holds no speech, and nothing is made of it. A quiet one is made louder first, up to peak."}
 }

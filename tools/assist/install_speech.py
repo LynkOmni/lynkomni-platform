@@ -12,6 +12,15 @@ def made(m, sha, out, cpp):
     """The maker's files turned into one file of whisper.cpp; the vocabulary files are Whisper's own when the maker left them out."""
     from huggingface_hub import hf_hub_download, snapshot_download
     at = snapshot_download(m["repo"], revision=sha, local_dir=os.path.join(out, "maker"), allow_patterns=["*.json", "*.safetensors", "*.txt"])
+    with open(os.path.join(at, "config.json"), encoding="utf-8") as f:
+        size = json.load(f)["vocab_size"]
+    way = os.path.join(at, "generation_config.json")
+    if os.path.isfile(way):
+        with open(way, encoding="utf-8") as f:
+            g = json.load(f)
+        print("its mark:", g.get("language"), g.get("forced_decoder_ids"), "vocabulary", size, flush=True)
+    if size != 51866:
+        sys.exit(f"refused: {m['repo']} has a vocabulary of its own ({size}), which whisper.cpp cannot read")
     for name in ("vocab.json", "added_tokens.json"):
         if not os.path.isfile(os.path.join(at, name)):
             hf_hub_download("openai/whisper-large-v3", name, local_dir=at)

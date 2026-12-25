@@ -80,7 +80,7 @@ def main(model, clips, langs):
         got, skipped = recordings(lang, clips)
         at = time.time()
         pairs = [(said, hear(s, lang, {S.reader(lang)[0]: model}, trial=True).get("text", "")) for said, s in got]
-        t, r = time.time() - at, S.score(pairs)
+        t, r = time.time() - at, S.score([(S.one_script(x, lang), S.one_script(y, lang)) for x, y in pairs])
         print(f"SPEECH {lang}: {r['errors_bp'] / 100:.1f}% wrong in {r['clips']} recordings, {t / max(1, len(pairs)):.1f} s each" + (f", {skipped} not readable" if skipped else ""), flush=True)
         nothing = sum(not b for _, b in pairs)
         if nothing:

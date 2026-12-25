@@ -8,6 +8,14 @@ with open(os.path.join(_ROOT, "catalog", "rian-speech.v1.json"), encoding="utf-8
 _CLOSE = re.compile("[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]")
 
 
+_CYR = dict(zip("абвгдђежзијклљмнњопрстћуфхцчџш", ("a", "b", "v", "g", "d", "đ", "e", "ž", "z", "i", "j", "k", "l", "lj", "m", "n", "nj", "o", "p", "r", "s", "t", "ć", "u", "f", "h", "c", "č", "dž", "š")))
+
+
+def one_script(text, lang):
+    """Serbian has two alphabets that stand for each other letter by letter; only for counting mistakes."""
+    return "".join(_CYR.get(c, c) for c in text.lower()) if lang == "sr" else text
+
+
 def units(text):
     """What is counted: the words without marks and capitals, or the letters where a language writes without spaces."""
     t = re.sub("[\u064b-\u0652\u0670]", "", unicodedata.normalize("NFKC", text).lower().replace("\u200c", " "))   # vowel marks are optional in Arabic script, and a half space parts a word like a whole one

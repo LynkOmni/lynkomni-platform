@@ -6,7 +6,7 @@ sys.path.insert(0, ROOT)
 from core import rian_speech as S  # noqa: E402
 from services import rian_speech as H  # noqa: E402
 
-BOTH = lambda m: {"whisper-large-v3-turbo": m, "sunflower-51": m}  # noqa: E731
+BOTH = lambda m: {"whisper-large-v3-turbo": m, "buzz-sw": m}  # noqa: E731
 LOUD = [0, 9000, -9000, 4000] * 4000
 
 
@@ -25,6 +25,7 @@ class RianSpeech(unittest.TestCase):
         self.assertEqual((2, 5), S.wrong("pay 500 francs on Monday", "pay 900 francs Monday"))      # one changed, one left out
         self.assertEqual((1, 6), S.wrong("明天付房租吧", "明天付房租"))                                  # letters, where words are not parted
         self.assertEqual((0, 2), S.wrong("عاصفة مُسماة", "عاصفة مسماة"))
+        self.assertEqual("ljubav i džep", S.one_script("Љубав и џеп", "sr"))
         self.assertEqual((0, 2), S.wrong("می\u200cشود", "می شود"))
         self.assertEqual((0, 2), S.wrong("L'été arrive", "l’été arrive"))
         self.assertEqual({"clips": 1, "errors_bp": 4000, "opens": False}, S.score([("pay 500 francs on Monday", "pay 900 francs Monday")]))
@@ -58,12 +59,13 @@ class RianSpeech(unittest.TestCase):
         self.assertEqual([30000, 1], S.louder([30000, 1]))
 
     def test_each_language_has_its_reader(self):
-        self.assertEqual(("sunflower-51", "ps"), S.reader("rw"))
+        self.assertEqual(("buzz-sw", "sw"), S.reader("sw"))
+        self.assertIsNone(S.reader("rw"))
         self.assertEqual(("whisper-large-v3-turbo", "no"), S.reader("nb"))
         self.assertIsNone(S.reader("sm"))
         p, m = self.program('echo "$@"\n')
-        self.assertIn("-l ps ", H.hear(LOUD, "rw", {"sunflower-51": m}, p, trial=True)["text"])
-        self.assertEqual("no_reader", H.hear(LOUD, "rw", {"whisper-large-v3-turbo": m}, p, trial=True)["why"])
+        self.assertIn("-l sw ", H.hear(LOUD, "sw", {"buzz-sw": m}, p, trial=True)["text"])
+        self.assertEqual("no_reader", H.hear(LOUD, "sw", {"whisper-large-v3-turbo": m}, p, trial=True)["why"])
 
     def test_the_sound_is_gone_afterwards(self):
         log = os.path.join(tempfile.mkdtemp(), "at")
