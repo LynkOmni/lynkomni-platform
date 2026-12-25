@@ -107,7 +107,7 @@ function fly(): void {
 
 // ---- buses, trains and boats with stops (ts/src/bookride.ts): a later part too, on sample lines
 /** Words that part shows from the business side, named here so the page carries them. */
-export const RIDE_WORDS = ["ln_b_bag", "ln_b_big", "ln_b_bicycle", "ln_b_motorbike", "ln_b_goods", "ln_s_taken", "ln_s_loaded", "ln_s_moved", "ln_s_unloaded", "ln_s_given", "ln_seat", "ln_seat_women", "ln_seat_chair", "ln_seat_for", "ln_for_any", "ln_for_woman", "ln_for_chair", "ln_bag_rule", "ln_late_now", "ln_to_stop", "ln_on_top", "ln_on_lap", "ln_on_board", "ln_n_kg", "ln_kg", "ln_not_taken", "ln_add_bag", "ln_luggage", "ln_please_check", "ln_why_heavy", "ln_why_room", "ln_why_chair", "ln_why_women", "ln_why_taken", "ln_why_closed"] as const;
+export const RIDE_WORDS = ["ln_b_bag", "ln_b_big", "ln_b_bicycle", "ln_b_motorbike", "ln_b_goods", "ln_s_taken", "ln_s_loaded", "ln_s_moved", "ln_s_unloaded", "ln_s_given", "ln_seat", "ln_seat_women", "ln_seat_chair", "ln_seat_for", "ln_for_any", "ln_for_woman", "ln_for_chair", "ln_bag_rule", "ln_late_now", "ln_to_stop", "ln_on_top", "ln_on_lap", "ln_on_board", "ln_n_kg", "ln_kg", "ln_not_taken", "ln_add_bag", "ln_luggage", "ln_please_check", "ln_why_room", "ln_why_taken", "ln_why_closed"] as const;
 const RIDES: Record<string, LrSvc> = { bus: "bus", train: "train", ferry: "ferry" }, RIDE_OF: Record<string, LrSvc> = { coach: "bus", rail: "train", island: "ferry" };
 let RV: RidePart | null = null, RIDING = false;
 const rides = (): RidePart | null => {
