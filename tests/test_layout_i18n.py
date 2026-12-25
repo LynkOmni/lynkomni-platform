@@ -338,7 +338,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.click('.ch-more >> nth=0'); check("chat message details"); pg.click('[data-act="pc:closedetails"]')
         pg.click('[data-act="pc:back"]'); pg.click('[data-act="pc:open:support"]'); check("chat with LynkSupport")
         # LynkChat for people (ts/src/peopleview.ts): a friend, a stranger who asks, a group, the numbers, reporting and blocking
-        pg.click('#stateButtons button[data-state="messages"]'); pg.wait_for_selector('[data-act="pp:open:mum.w"]'); check("friends and family")
+        pg.click('[data-act="pc:back"]'); pg.wait_for_selector('[data-act="pp:open:mum.w"]'); check("friends and family")
         pg.click('[data-act^="pp:yes:"] >> nth=0'); pg.wait_for_selector('[data-act="pp:all"]'); check("friend said yes")
         pg.click('[data-act="pp:all"]'); pg.click('[data-act="pp:open:aline.m"]'); pg.fill("#chIn", "See you there"); pg.click('[data-act="pp:send"]'); pg.wait_for_selector('[data-act^="pp:back:"] >> nth=1'); check("friend sent")
         pg.click('[data-act="pp:do"]'); check("together form"); pg.fill("#pp-what", "Dinner"); pg.fill("#pp-amount", "45"); pg.click('[data-act="pp:make"]'); pg.wait_for_selector(".pp-card"); check("together split")
@@ -430,7 +430,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
         for st in ("profile", "registration", "tax_number"):
             pg.click(f'[data-act="start:step:{st}"]')
         pg.click('[data-act="start:submit"]'); check("start submitted"); pg.click('[data-act="start:poll"]'); check("start approved")
-        pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="td:part:orders"]'); pg.click('[data-act="td:make"]'); check("data asked, a fresh check first"); step_ok(pg); pg.wait_for_timeout(300); check("data taken"); pg.click('[data-act="td:connect"]'); check("storage asked"); pg.fill("#tdAddr", "4111 1111 1111 1111"); pg.click('[data-act="td:addradd"]'); check("address refused")
+        pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="td:part:orders"]'); pg.click('[data-act="td:make"]'); check("data asked, a fresh check first"); step_ok(pg); pg.wait_for_timeout(300); check("data taken"); pg.click('[data-act="td:connect"]'); check("storage asked"); pg.click('#stateButtons button[data-state="addresses"]'); pg.click('[data-act="ad:add"]'); pg.fill("#ad-text", "4111 1111 1111 1111"); pg.click('[data-act="ad:save"]'); check("address refused"); pg.click('[data-act="ad:close"]'); pg.click('#stateButtons button[data-state="privacy"]')
         pg.click('[data-act="stepup:close"]'); step_ok(pg); check("closing")
         # MASTER UPDATE section 2: Lock everything, the slow contact change, notification settings in use, LynkAssist's card and receipt, the cool-off
         pg.click('#stateButtons button[data-state="security"]'); pg.click('#display [data-act="lock:start"]'); step_ok(pg); check("everything locked")

@@ -12,6 +12,7 @@
  "calls": { "partner": "svc_call_partner", "state": "waiting" },
  "together": ["split_bill", "order", "send_money", "parcel", "trip", "group_booking", "nearby"],
  "doing": { "rule": "What friends do together lives sealed in their chat; LynkOmni reads none of it. A payment counts only when the payment partner says so, one payment counts for one card, and money is never sent without internet. LynkOmni holds no money and takes nothing from friends.", "what_chars": 120, "items_max": 100, "count_max": 99, "amount_max": 100000000000, "online_only": ["pay", "money", "order"], "kinds": ["split", "money", "order", "parcel", "plan"] },
+ "near": { "rule": "Without internet a sealed message may travel from phone to phone. Only people who already chat reach each other this way; a phone that carries learns neither the words nor who wrote to whom. The message stays queued until the other person's phone itself says it arrived. Off until the person switches it on. The radios are LynkMesh's.", "on": false, "hops": 6, "hours": 48, "box_bytes": 24000, "carry": 400, "from_one_giver_a_day": 100, "a_meeting": 100 },
  "assist": { "on": false, "rule": "LynkAssist reads nothing here. A person may hand it the messages they choose, each time by their own tap." },
  "never": ["ads", "staff_chat", "reading by LynkOmni", "a phone number shown", "a back door", "telling the other side they were blocked or reported"]
 }

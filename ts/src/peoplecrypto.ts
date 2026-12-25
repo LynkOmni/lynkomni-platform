@@ -115,3 +115,11 @@ export async function pzSafety(a: { name: string; keys: readonly string[] }, b: 
   const half = async (x: { name: string; keys: readonly string[] }): Promise<string> => { let h = pzText.encode(`lynkomni people-v1 safety|${x.name}|${[...x.keys].sort().join("|")}`) as Uint8Array; for (let i = 0; i < 5200; i++) h = new Uint8Array(await pzS().digest("SHA-512", h as PzB)); let s = ""; for (let i = 0; i < 6; i++) { let n = 0; for (let j = 0; j < 5; j++) n = (n * 256 + h[i * 5 + j]!) % 100_000; s += String(n).padStart(5, "0"); } return s; };
   const all = [await half(a), await half(b)].sort().join(""); return all.match(/.{5}/g)!.join(" ");
 }
+
+// ---- travelling from phone to phone (piece 5) --------------------------------------------------------------------------------------------
+/** A second wrapping for one device, so a phone that only carries it sees neither who wrote nor to whom: a one-time key, HKDF and AES-GCM. */
+export interface PzWrapped { tag: string; ek: string; body: string }
+/** What a device looks for on a day; it changes every day, and says nothing to somebody who does not know the device's key. */
+export async function pzTag(ik: string, day: number): Promise<string> { return pzB64((await pzHkdf(pzBytes(ik), new Uint8Array(32), `lynkomni people-v1 near tag|${day}`, 12))); }
+export async function pzWrap(ik: string, day: number, text: string): Promise<PzWrapped> { const one = await pzPair(), tag = await pzTag(ik, day), { key, opt } = await pzAead(await pzDh(one.priv, ik), pzText.encode(`near|${tag}|${one.pub}`)); return { tag, ek: one.pub, body: pzB64(new Uint8Array(await pzS().encrypt(opt, key, pzPad(text)))) }; }
+export async function pzUnwrap(me: PzPair, w: PzWrapped): Promise<string | null> { try { const { key, opt } = await pzAead(await pzDh(me.priv, w.ek), pzText.encode(`near|${w.tag}|${w.ek}`)); return pzUnpad(new Uint8Array(await pzS().decrypt(opt, key, pzBytes(w.body)))); } catch { return null; } }
