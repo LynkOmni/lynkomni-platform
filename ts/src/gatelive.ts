@@ -4,8 +4,8 @@
  *  internet. A plate, a tag or a phone number is only ever kept as a one-way code. The barrier itself stays with the site's hardware:
  *  this engine answers open, pay, check or stop, and the barrier's own safety sensor always wins. Times are UTC seconds. */
 import { GATE_RULES } from "./gate.generated.js";
-import { gtInHours, gtParkingPrice, gtParkingProblem, gtPassRead, gtPassShort, gtPassToken, gtPlateCode, gtPlateNear, gtSplit, gtTollPrice, gtTooFast, gtZoneDue } from "./gate.js";
-import type { GtHours, GtParking, GtToll } from "./gate.js";
+import { gtSort, gtInHours, gtParkingPrice, gtParkingProblem, gtPassRead, gtPassShort, gtPassToken, gtPlateCode, gtPlateNear, gtSplit, gtTollPrice, gtTooFast, gtZoneDue } from "./gate.js";
+import type { GtAxles, GtHours, GtParking, GtToll } from "./gate.js";
 
 export type GtType = keyof typeof GATE_RULES.types;
 export type GtTier = (typeof GATE_RULES.tiers)[number];
@@ -24,7 +24,7 @@ export interface GtAccount { id: string; name: string; kind: GtAccountKind; site
 export interface GtPass { id: string; kind: GtPassKind; site: string; name: string; from: number; until: number; entries: number | null; plate: string | null; host: string; cancelled: boolean; used: number[] }
 export interface GtStay { id: string; site: string; came: number; lane: string; plate: string | null; account: string | null; given: number; given_by: string[]; paid: number; paid_t: number | null; left: number | null; cls: string }
 export interface GtPay { id: string; for: string; way: GtWay; amount: number; change: number; t: number; by: string; state: "waiting" | "paid" | "failed" }
-export interface GtSeen { cls?: string; plate?: string; sure?: number; tag?: string; qr?: string; ticket?: string; lost?: boolean; grams?: number; goods?: boolean; used_bp?: number; emission?: string }
+export interface GtSeen { cls?: string; plate?: string; sure?: number; tag?: string; qr?: string; ticket?: string; lost?: boolean; grams?: number; goods?: boolean; used_bp?: number; emission?: string; trailer?: boolean; camera?: { cls: string; sure: number }; sensor?: GtAxles }
 export interface GtAnswer { answer: (typeof GATE_RULES.answers)[number]; flags: GtFlag[]; why: string | null; price: number; due: number; how: (typeof GATE_RULES.opened)[number] | null; who: string | null; metres: number | null; marked: boolean }
 export interface GtPassed { id: string; lane: string; site: string; dir: "in" | "out"; t: number; how: (typeof GATE_RULES.opened)[number]; who: string | null; flags: GtFlag[]; price: number; paid: number; by: string | null; second: string | null; reason: string; cls: string; metres: number | null; went: number | null; again: number }
 export interface GtDispute { id: string; passed: string; by: string; t: number; text: string; state: (typeof GATE_RULES.dispute.states)[number]; decided: string | null; reason: string; back: number }
@@ -50,6 +50,8 @@ export class LiveGate {
   log: { t: number; what: (typeof GATE_RULES.log)[number]; by: string | null; ref: string }[] = [];
   /** Cash given back out of somebody's own drawer. */
   handed: { by: string; t: number; amount: number }[] = [];
+  /** What a person at a lane changed after the camera and the sensor had looked, so the reader's mistakes can be counted. */
+  sorted: { t: number; lane: string; from: string | null; to: string; by: string }[] = [];
   online = true;
   private here = new Map<string, GtHere>();
   private n = 0;
@@ -196,14 +198,16 @@ export class LiveGate {
       if (why) { acc = undefined; who = null; how = null; } }
     if (acc && l.dir === "out" && this.leaving?.(acc.id)) why = "guard_says_wait";
     // The price.
-    const cls = seen.cls ?? acc?.cls ?? "car"; let price = 0, due = 0, metres: number | null = null, marked = false;
+    const looked = !seen.cls && (seen.camera || seen.sensor) ? gtSort(seen.camera ?? null, seen.sensor ?? null) : null, unsure = looked?.why && !acc?.cls ? looked.why : null;
+    const cls = seen.cls ?? looked?.cls ?? acc?.cls ?? "car", trailer = seen.trailer ?? looked?.trailer ?? false; let price = 0, due = 0, metres: number | null = null, marked = false;
     if (s.kind === "parking" && l.dir === "out" && !(acc && acc.kind !== "prepaid") && !pass) {
       if (stay) { const o = this.owed(stay.id); price = o.price; due = o.due; } else if (acc?.kind === "prepaid") { stay = this.stays.find((q) => q.account === acc!.id && q.left === null); if (stay) { price = this.owed(stay.id).price; due = price; } }
       else if (seen.lost) { price = due = s.parking!.day_max; why = null; }
     } else if (s.kind === "toll" || (s.kind === "road" && l.dir === "out") || (s.kind === "zone" && l.dir === "in")) {
       if (s.kind === "road") { const from = who && this.passed.filter((p) => p.who === who && p.site === s.id).at(-1) || (plate && this.passed.filter((p) => p.who === `v${plate}` && p.site === s.id).at(-1)); if (from && from.dir === "in") metres = Math.abs(l.at_m - this.lane(from.lane)!.at_m); else if (s.missing_metres !== undefined) { metres = s.missing_metres; marked = true; } else why = "no_way_in"; }
       const v = who ?? (plate ? `v${plate}` : null), again = s.kind === "zone" && !gtZoneDue(s.zone!, v ? this.passed.filter((p) => p.who === v && p.site === s.id && p.price > 0).map((p) => p.t) : [], t, this.offset);
-      if (!again && why !== "no_way_in" && Object.hasOwn(s.toll!.classes, cls)) { const x = gtTollPrice({ ...s.toll!, offset_s: this.offset }, { cls, t, metres: metres ?? 0, grams: seen.grams ?? 0, used_bp: seen.used_bp ?? this.usedBp(s.id), emission: seen.emission ?? "unknown", discount_bp: acc?.discount_bp ?? 0, exempt: acc?.kind === "exempt" }); price = due = x.price; }
+      if (!again && why !== "no_way_in" && unsure && acc?.kind !== "exempt") why = unsure;                       // a person says what it is: nobody is charged on a guess
+      else if (!again && why !== "no_way_in" && Object.hasOwn(s.toll!.classes, cls)) { const x = gtTollPrice({ ...s.toll!, offset_s: this.offset }, { cls, t, metres: metres ?? 0, grams: seen.grams ?? 0, used_bp: seen.used_bp ?? this.usedBp(s.id), emission: seen.emission ?? "unknown", discount_bp: acc?.discount_bp ?? 0, exempt: acc?.kind === "exempt", trailer }); price = due = x.price; }
       else if (!again && why !== "no_way_in") why = "class_unknown";
     }
     if (!who && plate && (s.kind === "toll" || s.kind === "road" || s.kind === "zone")) who = `v${plate}`;
@@ -224,9 +228,14 @@ export class LiveGate {
       else if (this.spacesLeft(s.id) === 0) { answer = "stop"; why = "full"; }
       else how = "ticket";
     } else if (priced && !how) how = price > 0 ? "paid" : "ticket";
-    const h: GtHere = { answer, flags, why, price, due, how, who, metres, marked, seen: { ...seen, cls }, plate, tag, stay: stay?.id ?? null, paid: 0, pay: null, t };
+    const h: GtHere = { answer, flags, why, price, due, how, who, metres, marked, seen: { ...seen, ...(unsure ? {} : { cls, trailer }) }, plate, tag, stay: stay?.id ?? null, paid: 0, pay: null, t };
     this.here.set(lane, h); this.note("arrived", null, lane); if (flags.length) this.note("flagged", null, `${lane}:${flags.join("+")}`);
     return this.show(h);
+  }
+  /** The person at the lane says what kind of vehicle it is; the price is worked again before anything is paid. */
+  setKind(lane: string, cls: string, trailer: boolean, by: string): GtAnswer | GtRes {
+    const h = this.here.get(lane); if (!h) return gtNo("nobody"); if (!this.may(by, "booth") && !this.may(by, "remote")) return gtNo("not_allowed"); if (!(GATE_RULES.classes as readonly string[]).includes(cls)) return gtNo("class_unknown"); if (h.paid || h.pay) return gtNo("paid_already");
+    this.sorted.push({ t: this.now(), lane, from: h.seen.cls ?? null, to: cls, by }); this.note("class_set", by, lane); return this.arrive(lane, { ...h.seen, cls, trailer });
   }
   private show(h: GtHere): GtAnswer { return { answer: h.answer, flags: [...h.flags], why: h.why, price: h.price, due: h.due, how: h.how, who: h.who, metres: h.metres, marked: h.marked }; }
   /** Straight-line metres between two sites, given by whoever knows them (LynkGate keeps no map of its own). */

@@ -2548,23 +2548,23 @@
     {
      "id": "satellite_charging",
      "leader": "Charging by satellite position and a phone as the on-board unit",
-     "lynkomni": "A phone or a tracker drives the distance through LynkMotion's own mileage, with consent and no position in any event",
-     "built": false,
-     "build_in": "9"
+     "lynkomni": "The driver's own phone or tracker works out the stretches driven and sends only the stretch and the time, never a position; a stretch seen by a gantry too counts once; the driver may stop at any time",
+     "built": true,
+     "where": "ts/src/gateroadlive.ts (ts/test/gategaps.test.ts)"
     },
     {
      "id": "vehicle_sorting",
      "leader": "Video and laser classification of vehicles and trailers",
-     "lynkomni": "The class from LynkCCTV's reader or the lane's own sensor, with the booth able to correct it",
-     "built": false,
-     "build_in": "9"
+     "lynkomni": "Kind from the camera and the lane's own axle, height and length sensor, trailers included; when they do not agree a person says, and nobody is charged on a guess",
+     "built": true,
+     "where": "core/gate.py, ts/src/gate.ts, ts/src/gatelive.ts (contract/vectors/gate.v1.json, ts/test/gategaps.test.ts)"
     },
     {
      "id": "guidance_charging",
      "leader": "Guidance to a free space, reservations and electric charging (SKIDATA)",
-     "lynkomni": "Spaces booked through LynkBooking, charging bays with LynkStation, and where did I park",
-     "built": false,
-     "build_in": "9"
+     "lynkomni": "Free spaces by level, the nearest that fits, booked spaces never oversold and given back when nobody comes, charging bays with time to come back, and a parked car found only with its ticket or when it came",
+     "built": true,
+     "where": "ts/src/gatespotslive.ts (ts/test/gategaps.test.ts)"
     }
    ],
    "tasks_target": 20,
