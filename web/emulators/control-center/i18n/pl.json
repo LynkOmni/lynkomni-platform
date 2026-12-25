@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "d4907ce0ff2a1bcd3e482719e11807c2f267c9dbe7f6e3b55cc4d8b5bc22d6bf",
+ "source_sha256": "91ba28766578f69a67ec9df9423f3d1ae44d6b47f868ed23646baed8e1111b24",
  "texts": {
   "adp_alt": "Co widać, dla osób, które nie widzą",
   "adp_files": "Zdjęcie lub film",
@@ -447,6 +447,13 @@
   "si_x_stop": "Trzy osoby mówią, że je oszukano",
   "si_x_why": "Aby zamówienia czekały gotowe, gdy przyjdziesz",
   "si_yes": "Tak, wszyscy mogą jej używać",
-  "title": "Centrum sterowania"
+  "title": "Centrum sterowania",
+  "asv_link": "Zmienione linki",
+  "asv_link_rule": "Link tej reklamy otwiera teraz inną stronę. Reklama jest wstrzymana do Twojej decyzji.",
+  "asv_was": "Wcześniej otwierał",
+  "asv_now": "Teraz otwiera",
+  "asv_link_ok": "Pozwól pokazywać ją znowu",
+  "asv_link_stop": "Zatrzymaj reklamę",
+  "asv_link_hint": "Nowa strona sprzedaje coś innego"
  }
 }

@@ -62,7 +62,7 @@
   {"n": 59, "state": "part", "file": "services/ad_sales.py", "marker": "lite", "left": "no picture in Lite inside LynkOmni's places"},
   {"n": 60, "state": "part", "file": "services/ads.py", "marker": "def bundle", "left": "stored ahead; a photo made small in the cloud waits for storage"},
   {"n": 61, "state": "part", "file": "services/ad_sales.py", "marker": "def look", "left": "looked at together; LynkAssist's marking is open"},
-  {"n": 62, "state": "part", "file": "services/ad_outside.py", "marker": "def link_moved(", "left": "the ad rests until a person looks (link_look); the reader of the pages and the row in the Control Center are open"},
+  {"n": 62, "state": "part", "file": "services/ad_outside.py", "marker": "def link_moved(", "left": "the ad rests until a person decides in the Control Center; the reader of the pages waits for the online account"},
   {"n": 63, "state": "part", "file": "services/ad_automations.py", "marker": "def frozen", "left": "sudden spending freezes; copied photos and lookalike shops are open"},
   {"n": 64, "state": "part", "file": "services/ad_outside.py", "marker": "def freeze", "left": "a business; a whole country with two people is open"},
   {"n": 65, "state": "part", "file": "core/ad_formats.py", "marker": "def spread", "left": "one brief finds every format it fits; making the missing ones is open"},

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "d4907ce0ff2a1bcd3e482719e11807c2f267c9dbe7f6e3b55cc4d8b5bc22d6bf",
+ "source_sha256": "91ba28766578f69a67ec9df9423f3d1ae44d6b47f868ed23646baed8e1111b24",
  "texts": {
   "adp_alt": "Ne gösterdiği, göremeyenler için",
   "adp_files": "Fotoğraf veya video",
@@ -447,6 +447,13 @@
   "si_x_stop": "Üç kişi kandırıldığını söyledi",
   "si_x_why": "Geldiğinizde siparişleriniz hazır olsun diye",
   "si_yes": "Evet, herkes kullanabilir",
-  "title": "Kontrol merkezi"
+  "title": "Kontrol merkezi",
+  "asv_link": "Değişen bağlantılar",
+  "asv_link_rule": "Bu reklamın bağlantısı artık başka bir sayfa açıyor. Siz karar verene kadar reklam dinlenir.",
+  "asv_was": "Önceden açtığı",
+  "asv_now": "Şimdi açtığı",
+  "asv_link_ok": "Yeniden gösterilmesine izin verin",
+  "asv_link_stop": "Reklamı durdurun",
+  "asv_link_hint": "Yeni sayfa başka bir şey satıyor"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "d4907ce0ff2a1bcd3e482719e11807c2f267c9dbe7f6e3b55cc4d8b5bc22d6bf",
+ "source_sha256": "91ba28766578f69a67ec9df9423f3d1ae44d6b47f868ed23646baed8e1111b24",
  "texts": {
   "adp_alt": "Abin da yake nunawa, ga waɗanda ba sa gani",
   "adp_files": "Hoto ko bidiyo",
@@ -447,6 +447,13 @@
   "si_x_stop": "Mutane uku sun ce ta yaudare su",
   "si_x_why": "Don odarka ta kasance a shirye idan ka iso",
   "si_yes": "I, kowa zai iya amfani da ita",
-  "title": "Cibiyar sarrafawa"
+  "title": "Cibiyar sarrafawa",
+  "asv_link": "Hanyoyin haɗi da suka canja",
+  "asv_link_rule": "Hanyar haɗin wannan talla yanzu tana buɗe wani shafi. Tallar tana hutawa har sai ka yanke shawara.",
+  "asv_was": "Tana buɗewa a da",
+  "asv_now": "Tana buɗewa yanzu",
+  "asv_link_ok": "Bari ta sake fitowa",
+  "asv_link_stop": "Dakatar da tallar",
+  "asv_link_hint": "Sabon shafin yana sayar da wani abu dabam"
  }
 }

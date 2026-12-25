@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "d4907ce0ff2a1bcd3e482719e11807c2f267c9dbe7f6e3b55cc4d8b5bc22d6bf",
+ "source_sha256": "91ba28766578f69a67ec9df9423f3d1ae44d6b47f868ed23646baed8e1111b24",
  "texts": {
   "adp_alt": "무엇이 보이는지, 볼 수 없는 분을 위해",
   "adp_files": "사진 또는 동영상",
@@ -447,6 +447,13 @@
   "si_x_stop": "세 사람이 속았다고 말함",
   "si_x_why": "도착했을 때 주문이 준비되도록",
   "si_yes": "예, 모두 사용할 수 있음",
-  "title": "관리 센터"
+  "title": "관리 센터",
+  "asv_link": "바뀐 링크",
+  "asv_link_rule": "이 광고의 링크가 이제 다른 페이지를 엽니다. 결정하실 때까지 광고는 쉽니다.",
+  "asv_was": "이전에 연 페이지",
+  "asv_now": "지금 여는 페이지",
+  "asv_link_ok": "다시 표시하기",
+  "asv_link_stop": "광고 중지하기",
+  "asv_link_hint": "새 페이지는 다른 것을 팝니다"
  }
 }

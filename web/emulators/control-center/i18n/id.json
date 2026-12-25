@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "d4907ce0ff2a1bcd3e482719e11807c2f267c9dbe7f6e3b55cc4d8b5bc22d6bf",
+ "source_sha256": "91ba28766578f69a67ec9df9423f3d1ae44d6b47f868ed23646baed8e1111b24",
  "texts": {
   "adp_alt": "Apa yang tampak, untuk orang yang tidak bisa melihat",
   "adp_files": "Foto atau video",
@@ -447,6 +447,13 @@
   "si_x_stop": "Tiga orang berkata aplikasi ini menipu mereka",
   "si_x_why": "Agar pesanan Anda siap saat Anda tiba",
   "si_yes": "Ya, semua orang boleh memakainya",
-  "title": "Pusat kendali"
+  "title": "Pusat kendali",
+  "asv_link": "Tautan yang berubah",
+  "asv_link_rule": "Tautan iklan ini sekarang membuka halaman lain. Iklan beristirahat sampai Anda memutuskan.",
+  "asv_was": "Dulu membuka",
+  "asv_now": "Sekarang membuka",
+  "asv_link_ok": "Biarkan tampil lagi",
+  "asv_link_stop": "Hentikan iklan",
+  "asv_link_hint": "Halaman baru menjual barang lain"
  }
 }

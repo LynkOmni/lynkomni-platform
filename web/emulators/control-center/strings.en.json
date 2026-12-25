@@ -440,5 +440,12 @@
  "adp_sh_card": "Tall card",
  "adp_sh_wide": "Wide screen",
  "adp_sh_tall": "Tall screen",
- "adp_sh_banner": "Banner"
+ "adp_sh_banner": "Banner",
+ "asv_link": "Links that changed",
+ "asv_link_rule": "The link of this ad now opens another page. The ad rests until you decide.",
+ "asv_was": "Opened before",
+ "asv_now": "Opens now",
+ "asv_link_ok": "Let it show again",
+ "asv_link_stop": "Stop the ad",
+ "asv_link_hint": "The new page sells something else"
 }

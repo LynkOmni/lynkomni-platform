@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "d4907ce0ff2a1bcd3e482719e11807c2f267c9dbe7f6e3b55cc4d8b5bc22d6bf",
+ "source_sha256": "91ba28766578f69a67ec9df9423f3d1ae44d6b47f868ed23646baed8e1111b24",
  "texts": {
   "adp_alt": "Imatam rikuchin, mana rikuqkunapaq",
   "adp_files": "Foto utaq video",
@@ -447,6 +447,13 @@
   "si_x_stop": "Kimsa runa nirqa: llullakuwarqa",
   "si_x_why": "Chayamuptiyki mañakusqaykikuna listo kananpaq",
   "si_yes": "Arí, llapan llamkachiyta atin",
-  "title": "Kamachina wasi"
+  "title": "Kamachina wasi",
+  "asv_link": "Tikrakusqa tinkikuna",
+  "asv_link_rule": "Kay willakuypa tinkiqa kunan huk pankata kichan. Willakuyqa samachkan akllanaykikama.",
+  "asv_was": "Ñawpaq kichasqan",
+  "asv_now": "Kunan kichasqan",
+  "asv_link_ok": "Hukmanta rikuchikuchun",
+  "asv_link_stop": "Willakuyta sayachiy",
+  "asv_link_hint": "Musuq pankaqa hukta rantikun"
  }
 }

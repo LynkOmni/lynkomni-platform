@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "d4907ce0ff2a1bcd3e482719e11807c2f267c9dbe7f6e3b55cc4d8b5bc22d6bf",
+ "source_sha256": "91ba28766578f69a67ec9df9423f3d1ae44d6b47f868ed23646baed8e1111b24",
  "texts": {
   "adp_alt": "Ce qu'on y voit, pour les personnes qui ne peuvent pas voir",
   "adp_files": "Photo ou vidéo",
@@ -447,6 +447,13 @@
   "si_x_stop": "Trois personnes disent avoir été trompées",
   "si_x_why": "Pour que vos commandes soient prêtes à votre arrivée",
   "si_yes": "Oui, tout le monde peut l'utiliser",
-  "title": "Centre de contrôle"
+  "title": "Centre de contrôle",
+  "asv_link": "Liens qui ont changé",
+  "asv_link_rule": "Le lien de cette annonce ouvre maintenant une autre page. L’annonce est en pause jusqu’à votre décision.",
+  "asv_was": "Ouvrait avant",
+  "asv_now": "Ouvre maintenant",
+  "asv_link_ok": "La laisser s’afficher de nouveau",
+  "asv_link_stop": "Arrêter l’annonce",
+  "asv_link_hint": "La nouvelle page vend autre chose"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "d4907ce0ff2a1bcd3e482719e11807c2f267c9dbe7f6e3b55cc4d8b5bc22d6bf",
+ "source_sha256": "91ba28766578f69a67ec9df9423f3d1ae44d6b47f868ed23646baed8e1111b24",
  "texts": {
   "adp_alt": "Ce arată, pentru cei care nu pot vedea",
   "adp_files": "Fotografie sau video",
@@ -447,6 +447,13 @@
   "si_x_stop": "Trei persoane spun că au fost înșelate",
   "si_x_why": "Ca să aveți comenzile gata când ajungeți",
   "si_yes": "Da, o poate folosi oricine",
-  "title": "Centru de control"
+  "title": "Centru de control",
+  "asv_link": "Linkuri schimbate",
+  "asv_link_rule": "Linkul acestui anunț deschide acum altă pagină. Anunțul este în repaus până decideți.",
+  "asv_was": "Deschidea înainte",
+  "asv_now": "Deschide acum",
+  "asv_link_ok": "Lăsați-l să apară din nou",
+  "asv_link_stop": "Opriți anunțul",
+  "asv_link_hint": "Pagina nouă vinde altceva"
  }
 }
