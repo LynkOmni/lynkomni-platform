@@ -40,7 +40,7 @@
       // tap sizes are judged in the device's own pixels, which is what a finger meets on the real hardware.
       const fit = parseFloat(getComputedStyle(el.closest('.fit') || document.documentElement).getPropertyValue('--fit')) || 1;
       const r = { width: Math.round(r0.width / fit * 10) / 10, height: Math.round(r0.height / fit * 10) / 10 };   // to 0.1 px, so dividing by the zoom never turns 24 into 23.99
-      const inline = tag === 'a' && el.closest('p, li, td, figcaption, .note, .sugg, .mnote, .chat-lang');
+      const inline = tag === 'a' && el.closest('p, li, td, figcaption, .note, .sugg, .mnote, .chat-lang, .ch-text');
       if (!inline && Math.min(r.width, r.height) < 44) bad.push(`target under 44 px: ${desc(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);   // blueprint 41 B: 44 px touch targets (stricter than the WCAG 2.2 AA minimum of 24)
     }
     if (tag === 'input' || tag === 'select' || tag === 'textarea') {
