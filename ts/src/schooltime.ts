@@ -12,7 +12,7 @@ export interface StTable { id: string; version: number; lessons: StLesson[]; by:
 export interface StCover { id: string; date: string; lesson: StLesson; away: string; cover: string | null; by: string | null }
 export interface StExam { id: string; paper: string; date: string; from: number; minutes: number; takers: string[]; room: string }
 export interface StSeat { room: string; row: number; seat: number; learner: string; paper: string; minutes: number }
-const stNo = (why: string): ScRes => ({ ok: false, why });
+const schNo = (why: string): ScRes => ({ ok: false, why });
 
 export class LiveTimetable {
   rooms: StRoom[] = []; tables: StTable[] = []; covers: StCover[] = []; exams: StExam[] = [];
@@ -23,8 +23,8 @@ export class LiveTimetable {
   constructor(public school: LiveSchool, public days: number, public periods: number) {}
 
   addRoom(by: string, id: string, seats: number, kind = "class"): ScRes {
-    if (!this.school.can(by, STT.make)) return stNo("not_allowed");
-    if (!id.trim() || this.rooms.some((r) => r.id === id) || !Number.isSafeInteger(seats) || seats < 1) return stNo("room");
+    if (!this.school.can(by, STT.make)) return schNo("not_allowed");
+    if (!id.trim() || this.rooms.some((r) => r.id === id) || !Number.isSafeInteger(seats) || seats < 1) return schNo("room");
     this.rooms.push({ id, seats, kind }); return { ok: true };
   }
   private teacherOf(cls: string, subject: string): string | null { return this.school.cls(cls)?.subjects.find((s) => s.subject === subject)?.teacher ?? null; }
@@ -41,8 +41,8 @@ export class LiveTimetable {
   }
   /** Proposes a timetable. The hardest lessons go first; a subject comes twice in one day only when the week leaves no other way. */
   propose(by: string, needs: readonly StNeed[]): ScRes & { left?: { cls: string; subject: string; missing: number }[] } {
-    if (!this.school.can(by, STT.make)) return stNo("not_allowed");
-    if (needs.some((n) => !this.teacherOf(n.cls, n.subject) || !Number.isSafeInteger(n.per_week) || n.per_week < 1)) return stNo("needs");
+    if (!this.school.can(by, STT.make)) return schNo("not_allowed");
+    if (needs.some((n) => !this.teacherOf(n.cls, n.subject) || !Number.isSafeInteger(n.per_week) || n.per_week < 1)) return schNo("needs");
     const slots = this.days * this.periods, work = [...needs].sort((a, b) => (a.cls + a.subject < b.cls + b.subject ? -1 : 1)).flatMap((n) => {
       const teacher = this.teacherOf(n.cls, n.subject)!, size = this.school.roll(n.cls).length, comes = Array.from({ length: this.days }, (_, d) => d).filter((d) => Array.from({ length: this.periods }, (_, p) => p).some((p) => !this.away.has(`${teacher}:${d}:${p}`))).length;
       const rooms = this.rooms.filter((r) => r.kind === n.kind && r.seats >= size).sort((a, b) => a.seats - b.seats || (a.id < b.id ? -1 : 1)).map((r) => r.id);
@@ -81,17 +81,17 @@ export class LiveTimetable {
   }
   /** A timetable made or changed by hand, held to the same rules. */
   save(by: string, lessons: readonly StLesson[]): ScRes {
-    if (!this.school.can(by, STT.make)) return stNo("not_allowed");
-    if (!lessons.length || lessons.some((l) => l.day < 0 || l.day >= this.days || l.period < 0 || l.period >= this.periods || this.teacherOf(l.cls, l.subject) !== l.teacher)) return stNo("lesson");
-    if (this.clashes(lessons).length) return stNo("clash");
+    if (!this.school.can(by, STT.make)) return schNo("not_allowed");
+    if (!lessons.length || lessons.some((l) => l.day < 0 || l.day >= this.days || l.period < 0 || l.period >= this.periods || this.teacherOf(l.cls, l.subject) !== l.teacher)) return schNo("lesson");
+    if (this.clashes(lessons).length) return schNo("clash");
     const id = `m${++this.n}`; this.tables = this.tables.filter((t) => t.state !== "draft");
     this.tables.push({ id, version: Math.max(0, ...this.tables.map((t) => t.version)) + 1, lessons: lessons.map((l) => ({ ...l })), by, state: "draft", approved_by: null }); return { ok: true, id };
   }
   approve(id: string, by: string): ScRes {
     const t = this.tables.find((x) => x.id === id);
-    if (!this.school.can(by, STT.approve)) return stNo("not_allowed");
-    if (!t || t.state !== "draft") return stNo("nothing_waiting");
-    if (this.clashes(t.lessons).length) return stNo("clash");                       // someone's days changed since it was made
+    if (!this.school.can(by, STT.approve)) return schNo("not_allowed");
+    if (!t || t.state !== "draft") return schNo("nothing_waiting");
+    if (this.clashes(t.lessons).length) return schNo("clash");                       // someone's days changed since it was made
     for (const o of this.tables) if (o.state === "approved") o.state = "replaced";
     t.state = "approved"; t.approved_by = by; return { ok: true };
   }
@@ -108,8 +108,8 @@ export class LiveTimetable {
   /** A teacher is away: each lesson gets a suggestion, or says that nobody is free. */
   teacherAway(by: string, teacher: string, date: string): ScRes & { covers?: StCover[] } {
     const d = this.weekday(date);
-    if (!this.school.can(by, STT.make)) return stNo("not_allowed");
-    if (d === null || !this.now()) return stNo("no_school");
+    if (!this.school.can(by, STT.make)) return schNo("not_allowed");
+    if (d === null || !this.now()) return schNo("no_school");
     const gone = new Set([teacher, ...this.covers.filter((c) => c.date === date).map((c) => c.away)]);
     const made: StCover[] = [];
     // who was to cover someone today and is now away themself: that lesson needs somebody else, confirmed again
@@ -132,35 +132,35 @@ export class LiveTimetable {
   }
   confirmCover(id: string, by: string, teacher?: string): ScRes {
     const c = this.covers.find((x) => x.id === id), t = teacher ?? c?.cover;
-    if (!this.school.can(by, STT.approve)) return stNo("not_allowed");
-    if (!c || c.by) return stNo("nothing_waiting");
-    if (!t || !this.freeFor(c).includes(t)) return stNo("not_free");
+    if (!this.school.can(by, STT.approve)) return schNo("not_allowed");
+    if (!c || c.by) return schNo("nothing_waiting");
+    if (!t || !this.freeFor(c).includes(t)) return schNo("not_free");
     c.cover = t; c.by = by; return { ok: true };
   }
 
   // ---- exams ----
   /** Extra time in basis points of the paper, and a room apart, agreed by the school. */
   arrange(by: string, learner: string, bp: number, apart: boolean): ScRes {
-    if (!this.school.can(by, STT.approve)) return stNo("not_allowed");
-    if (!this.school.learner(learner) || !Number.isSafeInteger(bp) || bp < SCHOOL.exams.extra_bp[0] || bp > SCHOOL.exams.extra_bp[1]) return stNo("figure");
+    if (!this.school.can(by, STT.approve)) return schNo("not_allowed");
+    if (!this.school.learner(learner) || !Number.isSafeInteger(bp) || bp < SCHOOL.exams.extra_bp[0] || bp > SCHOOL.exams.extra_bp[1]) return schNo("figure");
     this.extra.set(learner, { bp, apart }); return { ok: true };
   }
   /** Minutes this learner has, rounded up so nobody loses a minute. */
   minutesFor(e: StExam, learner: string): number { return e.minutes + Math.ceil((e.minutes * (this.extra.get(learner)?.bp ?? 0)) / 10_000); }
   private ends(e: StExam): number { return e.from + Math.max(e.minutes, ...e.takers.map((l) => this.minutesFor(e, l))); }
   addExam(by: string, d: { paper: string; date: string; from: number; minutes: number; takers: readonly string[]; room: string }): ScRes & { who?: string[] } {
-    if (!this.school.can(by, SCHOOL.exams.plan)) return stNo("not_allowed");
+    if (!this.school.can(by, SCHOOL.exams.plan)) return schNo("not_allowed");
     const room = this.rooms.find((r) => r.id === d.room), takers = [...new Set(d.takers)];
-    if (!d.paper.trim() || !takers.length || takers.some((l) => !this.school.learner(l))) return stNo("no_learner");
-    if (this.weekday(d.date) === null) return stNo("no_school");
-    if (!Number.isSafeInteger(d.from) || d.from < 0 || !Number.isSafeInteger(d.minutes) || d.minutes < 1 || d.from + d.minutes > 1440) return stNo("time");
-    if (!room) return stNo("room");
+    if (!d.paper.trim() || !takers.length || takers.some((l) => !this.school.learner(l))) return schNo("no_learner");
+    if (this.weekday(d.date) === null) return schNo("no_school");
+    if (!Number.isSafeInteger(d.from) || d.from < 0 || !Number.isSafeInteger(d.minutes) || d.minutes < 1 || d.from + d.minutes > 1440) return schNo("time");
+    if (!room) return schNo("room");
     const e: StExam = { id: `z${++this.n}`, paper: d.paper.trim(), date: d.date, from: d.from, minutes: d.minutes, takers, room: d.room };
     const same = this.exams.filter((x) => x.date === e.date && x.from < this.ends(e) && e.from < this.ends(x));
     const who = takers.filter((l) => same.some((x) => x.takers.includes(l)));
-    if (who.length) return { ...stNo("two_at_once"), who };
+    if (who.length) return { ...schNo("two_at_once"), who };
     const inRoom = (x: StExam): number => x.takers.filter((l) => !this.extra.get(l)?.apart).length;
-    if (inRoom(e) + same.filter((x) => x.room === e.room).reduce((a, x) => a + inRoom(x), 0) > room.seats) return stNo("room_full");
+    if (inRoom(e) + same.filter((x) => x.room === e.room).reduce((a, x) => a + inRoom(x), 0) > room.seats) return schNo("room_full");
     this.exams.push(e); return { ok: true, id: e.id };
   }
   /** Seats for everyone in a room at a time, column by column, so that who sits beside, in front or behind has another paper wherever it

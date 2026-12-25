@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-qMYRRs73DNE18VV/ogbrQq3kg7LcZM48YJlIbVi7b98=' 'sha256-EX2L6iOc9rQ3L/CbGl1bFNqyMfYAnLzhtrGv8aYnLYw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-qMYRRs73DNE18VV/ogbrQq3kg7LcZM48YJlIbVi7b98=' 'sha256-htSkBnKLW8V6zPb0U+cYfadStYVyUDi9t7wDjm9s4Ns='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -80482,7 +80482,7 @@ class LiveFees {
 
 
 const STT = SCHOOL.timetable;
-const stNo = (why) => ({ ok: false, why });
+const schNo = (why) => ({ ok: false, why });
 class LiveTimetable {
     school;
     days;
@@ -80501,9 +80501,9 @@ class LiveTimetable {
     }
     addRoom(by, id, seats, kind = "class") {
         if (!this.school.can(by, STT.make))
-            return stNo("not_allowed");
+            return schNo("not_allowed");
         if (!id.trim() || this.rooms.some((r) => r.id === id) || !Number.isSafeInteger(seats) || seats < 1)
-            return stNo("room");
+            return schNo("room");
         this.rooms.push({ id, seats, kind });
         return { ok: true };
     }
@@ -80526,9 +80526,9 @@ class LiveTimetable {
     }
     propose(by, needs) {
         if (!this.school.can(by, STT.make))
-            return stNo("not_allowed");
+            return schNo("not_allowed");
         if (needs.some((n) => !this.teacherOf(n.cls, n.subject) || !Number.isSafeInteger(n.per_week) || n.per_week < 1))
-            return stNo("needs");
+            return schNo("needs");
         const slots = this.days * this.periods, work = [...needs].sort((a, b) => (a.cls + a.subject < b.cls + b.subject ? -1 : 1)).flatMap((n) => {
             const teacher = this.teacherOf(n.cls, n.subject), size = this.school.roll(n.cls).length, comes = Array.from({ length: this.days }, (_, d) => d).filter((d) => Array.from({ length: this.periods }, (_, p) => p).some((p) => !this.away.has(`${teacher}:${d}:${p}`))).length;
             const rooms = this.rooms.filter((r) => r.kind === n.kind && r.seats >= size).sort((a, b) => a.seats - b.seats || (a.id < b.id ? -1 : 1)).map((r) => r.id);
@@ -80596,11 +80596,11 @@ class LiveTimetable {
     }
     save(by, lessons) {
         if (!this.school.can(by, STT.make))
-            return stNo("not_allowed");
+            return schNo("not_allowed");
         if (!lessons.length || lessons.some((l) => l.day < 0 || l.day >= this.days || l.period < 0 || l.period >= this.periods || this.teacherOf(l.cls, l.subject) !== l.teacher))
-            return stNo("lesson");
+            return schNo("lesson");
         if (this.clashes(lessons).length)
-            return stNo("clash");
+            return schNo("clash");
         const id = `m${++this.n}`;
         this.tables = this.tables.filter((t) => t.state !== "draft");
         this.tables.push({ id, version: Math.max(0, ...this.tables.map((t) => t.version)) + 1, lessons: lessons.map((l) => ({ ...l })), by, state: "draft", approved_by: null });
@@ -80609,11 +80609,11 @@ class LiveTimetable {
     approve(id, by) {
         const t = this.tables.find((x) => x.id === id);
         if (!this.school.can(by, STT.approve))
-            return stNo("not_allowed");
+            return schNo("not_allowed");
         if (!t || t.state !== "draft")
-            return stNo("nothing_waiting");
+            return schNo("nothing_waiting");
         if (this.clashes(t.lessons).length)
-            return stNo("clash"); // someone's days changed since it was made
+            return schNo("clash"); // someone's days changed since it was made
         for (const o of this.tables)
             if (o.state === "approved")
                 o.state = "replaced";
@@ -80634,9 +80634,9 @@ class LiveTimetable {
     teacherAway(by, teacher, date) {
         const d = this.weekday(date);
         if (!this.school.can(by, STT.make))
-            return stNo("not_allowed");
+            return schNo("not_allowed");
         if (d === null || !this.now())
-            return stNo("no_school");
+            return schNo("no_school");
         const gone = new Set([teacher, ...this.covers.filter((c) => c.date === date).map((c) => c.away)]);
         const made = [];
         for (const c of this.covers)
@@ -80666,20 +80666,20 @@ class LiveTimetable {
     confirmCover(id, by, teacher) {
         const c = this.covers.find((x) => x.id === id), t = teacher ?? c?.cover;
         if (!this.school.can(by, STT.approve))
-            return stNo("not_allowed");
+            return schNo("not_allowed");
         if (!c || c.by)
-            return stNo("nothing_waiting");
+            return schNo("nothing_waiting");
         if (!t || !this.freeFor(c).includes(t))
-            return stNo("not_free");
+            return schNo("not_free");
         c.cover = t;
         c.by = by;
         return { ok: true };
     }
     arrange(by, learner, bp, apart) {
         if (!this.school.can(by, STT.approve))
-            return stNo("not_allowed");
+            return schNo("not_allowed");
         if (!this.school.learner(learner) || !Number.isSafeInteger(bp) || bp < SCHOOL.exams.extra_bp[0] || bp > SCHOOL.exams.extra_bp[1])
-            return stNo("figure");
+            return schNo("figure");
         this.extra.set(learner, { bp, apart });
         return { ok: true };
     }
@@ -80687,24 +80687,24 @@ class LiveTimetable {
     ends(e) { return e.from + Math.max(e.minutes, ...e.takers.map((l) => this.minutesFor(e, l))); }
     addExam(by, d) {
         if (!this.school.can(by, SCHOOL.exams.plan))
-            return stNo("not_allowed");
+            return schNo("not_allowed");
         const room = this.rooms.find((r) => r.id === d.room), takers = [...new Set(d.takers)];
         if (!d.paper.trim() || !takers.length || takers.some((l) => !this.school.learner(l)))
-            return stNo("no_learner");
+            return schNo("no_learner");
         if (this.weekday(d.date) === null)
-            return stNo("no_school");
+            return schNo("no_school");
         if (!Number.isSafeInteger(d.from) || d.from < 0 || !Number.isSafeInteger(d.minutes) || d.minutes < 1 || d.from + d.minutes > 1440)
-            return stNo("time");
+            return schNo("time");
         if (!room)
-            return stNo("room");
+            return schNo("room");
         const e = { id: `z${++this.n}`, paper: d.paper.trim(), date: d.date, from: d.from, minutes: d.minutes, takers, room: d.room };
         const same = this.exams.filter((x) => x.date === e.date && x.from < this.ends(e) && e.from < this.ends(x));
         const who = takers.filter((l) => same.some((x) => x.takers.includes(l)));
         if (who.length)
-            return { ...stNo("two_at_once"), who };
+            return { ...schNo("two_at_once"), who };
         const inRoom = (x) => x.takers.filter((l) => !this.extra.get(l)?.apart).length;
         if (inRoom(e) + same.filter((x) => x.room === e.room).reduce((a, x) => a + inRoom(x), 0) > room.seats)
-            return stNo("room_full");
+            return schNo("room_full");
         this.exams.push(e);
         return { ok: true, id: e.id };
     }
