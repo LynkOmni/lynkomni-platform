@@ -51,6 +51,8 @@ export function qyGroups(rows: QyResults[]): QyGroup[] {
   return out;
 }
 
+/** Whether a heading shows a sign word: the whole word, or the start of a longer one when the sign has four letters or more ("bake" in "bakery", never "car" in "scarf" or "care"). Scripts written without spaces are looked through as they are. */
+export function qyShows(heading: string, sign: string): boolean { if (/[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]/.test(sign)) return heading.includes(sign); const words = ` ${heading.replace(/[^\p{L}\p{N}\p{M}]+/gu, " ")} `, s = sign.replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim(); return !!s && words.includes([...s].length > 3 ? ` ${s}` : ` ${s} `); }
 /** What a word means in one country, from the pages that answer it there. Two meanings close together: not sure. */
 export function qyMeaning(results: { address: string; words: string[] }[], meanings: { id: string; signs: string[] }[]): { main: string | null; sure: boolean; parts: { id: string; pages: string[] }[] } {
   const parts = meanings.map((m) => ({ id: m.id, pages: [] as string[], score: 0 })), signs = meanings.map((m) => new Set(m.signs.map(qyNorm)));

@@ -6,13 +6,13 @@ import type { QsWorld } from "./querysample.js";
 import type { QyPage } from "./querycheck.js";
 
 type QlPage = Pick<QyPage, "address" | "title" | "desc" | "h1" | "hidden" | "status" | "hops" | "lang">;
-type QlSame = "site" | "today" | "health" | "findings" | "asked" | "report" | "words" | "drop" | "voice" | "texts" | "old" | "gone" | "outlines" | "rivals" | "band" | "rising" | "inside" | "open" | "ai" | "all" | "robots" | "tell" | "drafted" | "speeds" | "moves" | "listed" | "checked" | "proofs" | "harm";
+type QlSame = "site" | "today" | "health" | "findings" | "asked" | "report" | "words" | "drop" | "voice" | "texts" | "old" | "gone" | "outlines" | "rivals" | "band" | "rising" | "inside" | "open" | "ai" | "all" | "robots" | "tell" | "drafted" | "speeds" | "moves" | "listed" | "checked" | "lands" | "proofs" | "harm";
 /** The answer of services/query_screen.py. */
 export interface QyScreen { kept: QyKept; world: Pick<QsWorld, QlSame> & { pages: QlPage[]; link_facts: QsWorld["linkFacts"]; server_log: QsWorld["serverLog"] } }
 /** The other way round: what this device shows now, in the cloud's own form, so it can be kept and opened again. */
 export function qyDump(w: QsWorld, who: string): QyScreen {
-  const { live, linkFacts, serverLog, things: _t, told: _s, pages, site, today, health, findings, asked, report, words, drop, voice, texts, old, gone, outlines, rivals, band, rising, inside, open, ai, all, robots, tell, drafted, speeds, moves, listed, checked, proofs, harm } = w;
-  return { kept: live.dump(who, site), world: { site, today, health, findings, asked, report, words, drop, voice, texts, old, gone, outlines, rivals, band, rising, inside, open, ai, all, robots, tell, drafted, speeds, moves, listed, checked, proofs, harm, link_facts: linkFacts, server_log: serverLog, pages: pages.map(({ address, title, desc, h1, hidden, status, hops, lang }) => ({ address, title, desc, h1, hidden, status, hops, lang })) } };
+  const { live, linkFacts, serverLog, things: _t, told: _s, pages, site, today, health, findings, asked, report, words, drop, voice, texts, old, gone, outlines, rivals, band, rising, inside, open, ai, all, robots, tell, drafted, speeds, moves, listed, checked, lands, proofs, harm } = w;
+  return { kept: live.dump(who, site), world: { site, today, health, findings, asked, report, words, drop, voice, texts, old, gone, outlines, rivals, band, rising, inside, open, ai, all, robots, tell, drafted, speeds, moves, listed, checked, lands, proofs, harm, link_facts: linkFacts, server_log: serverLog, pages: pages.map(({ address, title, desc, h1, hidden, status, hops, lang }) => ({ address, title, desc, h1, hidden, status, hops, lang })) } };
 }
 export function qyWorld(d: QyScreen, now: () => number, doors: QyDoors = {}): QsWorld {
   const { pages, link_facts, server_log, ...same } = d.world;

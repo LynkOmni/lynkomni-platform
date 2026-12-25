@@ -20,6 +20,15 @@ test("QRY-02 words share a page only when their results do", async () => {
   v.f["follow"] = "rye loaf\ndark rye loaf\nwedding cakes"; v.act("follow"); for (const [w, l] of [["rye loaf", a], ["dark rye loaf", a], ["wedding cakes", b]] as const) { v.f["ppword"] = w; v.f["ppfrom"] = l.join("\n"); v.act("plan"); } await sync(); await tick(8); await sync();
   const g = card(at("words"), "qy_groups"); assert.ok(g.includes("rye loaf")); assert.equal((g.match(/<li/g) ?? []).length, 2);
 });
+test("QRY-03 one word, a meaning in each country, with its pages", async () => {
+  // Great Britain: the car on two of three pages. Brazil: the animal on two of three
+  const land = { GB: ["Jaguar car dealer", "Used Jaguar engine", "Jaguar the animal"], BR: ["Jaguar wild cat", "The jaguar, an animal of the forest", "Jaguar car"] };
+  await say({ pages: Object.fromEntries(Object.entries(land).flatMap(([c, l]) => l.map((h, i) => [`https://${c.toLowerCase()}${i}.example/jaguar`, `<html lang=en><title>${h}</title><body><h1>${h}</h1>`]))) });
+  v.page = "words"; v.f["mcword"] = "Jaguar"; v.f["mckinds"] = "car: car, engine, dealer\nanimal: animal, wild cat"; v.act("mckeep"); assert.equal(v.note!.ok, true);
+  for (const c of ["GB", "BR"] as const) { v.f["mcland"] = c; v.f["mcfrom"] = range(3).map((i) => `${c.toLowerCase()}${i}.example/jaguar`).join("\n"); v.act("mcread"); }
+  await sync(); await tick(12); await sync(); const m = card(at("words"), "qy_mc");
+  assert.ok(m.includes("Mostly: car. Pages: 2 of 3.") && m.includes("Mostly: animal. Pages: 2 of 3."), m);
+});
 test("QRY-04 and QRY-35 the forecast from the business's own file, and the ad plan it becomes", async () => {
   v.f["rows"] = "Keyword;Avg. monthly searches;Top of page bid (low range);Top of page bid (high range)\nbreadone;10000;0.30;0.50\nbreadtwo;4000;0.90;1.20\nbreadthree;1000;1.10;2.00"; v.act("rows"); v.act("bring"); await sync();
   const n = (): string => card(at("words"), "qy_forecast"); v.f["budget"] = "1000"; v.f["sales"] = "3"; assert.ok(n().includes(W["qy_ad_need"]!), "how many click is not known, so nothing is worked out"); v.f["ctr"] = "5"; v.act("sum");

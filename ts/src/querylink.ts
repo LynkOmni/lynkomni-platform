@@ -29,7 +29,7 @@ export class QyLink {
 
   private ask(kind: QyAsk["kind"], data: Record<string, unknown>): boolean { if (this.asks.length >= QUERY_REG.door.asks_most) return false; if (!this.asks.some((a) => a.kind === kind && JSON.stringify(a.data) === JSON.stringify(data))) this.asks.push({ id: ++this.lastAsk, kind, data }); return true; }
   private doors(): QyDoors {
-    return { ...this.other, keeps: true, check: (site) => this.ask("check", { site }), outline: (site, word, addresses) => this.ask("outline", { site, word, addresses }), draftText: (site, plan) => this.ask("draft", { site, plan }),
+    return { ...this.other, keeps: true, check: (site) => this.ask("check", { site }), outline: (site, word, addresses, country = "") => this.ask("outline", { site, word, addresses, ...(country ? { country } : {}) }), draftText: (site, plan) => this.ask("draft", { site, plan }),
       logKey: (site) => (this.ask("log_key", { site }) ? "" : null), page: this.other.page ?? ((address) => { const s = [...(this.world?.live.sites.values() ?? [])].find((x) => address.startsWith(x.address)); return !!s?.counter; }) };
   }
   /** What this device kept for this very person; anything else, or anything broken, is forgotten. */

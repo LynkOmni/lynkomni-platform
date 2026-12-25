@@ -50,7 +50,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         "clients": [{"id": x["id"], "name": x["name"], "send": x["send"]} for x in c.keep.clients(owner) if not me or x["id"] == client],
         "sites": sites, "words": words,
         "goals": [{"site": g["website"], "kind": g["kind"], "word": g["word"], "target": g["target"], "by_day": g["by_day"]} for g in c.keep.goals(owner, t) if g["website"] in names],
-        "facts": desk.facts(owner, site), "noted": desk.noted(owner, site), "law": [p for p, in db.execute("select page from qy_law where owner=? and site=? order by page", (owner, site))], "links": lists,
+        "facts": desk.facts(owner, site), "meanings": desk.meanings(owner, site), "noted": desk.noted(owner, site), "law": [p for p, in db.execute("select page from qy_law where owner=? and site=? order by page", (owner, site))], "links": lists,
         "questions": c.asks.questions(owner, site), "names": c.asks.names(owner, site), "rivals": [r["rival"] for r in rv["rivals"]], "club": rv["club"], "hand": rv["places"], "rival_words": rv["words"], "said_no": c.begin.said_no(owner),
         "limit": (db.execute("select places from qy_limit where owner=? and site=?", (owner, site)).fetchone() or [None])[0], "ad_results": see.ad_results(owner, site),
         "sheets": [{k: x[k] for k in ("name", "note", "parts", "monthly")} for x in c.write.sheets(owner, site)], "marks": see.marks(owner, site), "tones": see.tones(owner, site),
@@ -93,7 +93,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         "ai": {"assistants": [] if me or not c.asks.source else c.asks.source.assistants(), "accounts": [] if me else c.asks.accounts(owner, t), "result": c.asks.result(owner, site, t)},
         "all": [r for r in see.overview(owner, t) if r["site"] in names], "robots": see.robots(t), "tell": {k: v for k, v in see.tell_state(owner, site).items() if k in ("key", "state")} if not me else {"key": "", "state": ""},
         "server_log": c.logs.result(owner, site, t), "drafted": [{"word": w, "text": x, "out": json.loads(o)} for w, x, o in db.execute("select word, text, out from qy_text where owner=? and site=? order by id desc limit ?", (owner, site, S["drafts"]))],
-        "speeds": st.speeds(owner, site, t), "moves": st.moves(owner, site), "listed": st.listings(owner, site), "proofs": [] if me else c.proofs(owner, site), "harm": None if me else c.harm.report(owner, site), "checked": 0 if me else st.asked(owner, month + "-01", today)}
+        "speeds": st.speeds(owner, site, t), "moves": st.moves(owner, site), "listed": st.listings(owner, site), "lands": desk.lands(owner, site), "proofs": [] if me else c.proofs(owner, site), "harm": None if me else c.harm.report(owner, site), "checked": 0 if me else st.asked(owner, month + "-01", today)}
     if me:
         for k in STAFF_ONLY:
             if k in kept: kept[k] = []

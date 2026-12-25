@@ -51,7 +51,7 @@ export function qyLinked(html: string, address: string, to: string, words: reado
   const flat = (s: string): string => ` ${qyNorm(s).replace(/[^\p{L}\p{N}\p{M}]+/gu, " ")} `, text = flat(p.words.join(" ")), w = words.map((x) => flat(x).trim()).filter(Boolean);
   return { links: !!me, anchor: me ? qyNorm(me.text).slice(0, 120) : "", hidden: !!me && ("hidden" in me.attrs || /display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?![.\d])|text-indent\s*:\s*-\d{3}/i.test(me.attrs["style"] ?? "")), outside: new Set(all.map((x) => x.site).filter((x) => x && x !== own)).size, topic: w.length ? w.some((x) => (/[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff]/.test(x) ? text.includes(x) : text.includes(` ${x} `))) : null, mark: p.words.length >= 30 ? qnMark(p.words) : "" };
 }
-export type QyJob = { do: "linked"; html: string; address: string; to: string; words: string[] } | { do: "attack"; links: QyArrived[] } | { do: "fall"; rows: QyDropRow[] } | { do: "lost"; broken: { address: string; linking: number; visits: number }[]; live: QyHome[] } | { do: "publish"; read: QyRead } | { do: "proof"; changed: QyPair[]; same: QyPair[] } | { do: "front"; read: QyRead; most: number } | ({ do: "seen" } & Parameters<typeof qySeenNow>[0]) | { do: "outline"; html: string } | { do: "pages"; reads: QyRead[]; robots_text: string | null; names?: { to: string; words: string }[] } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: QyPage[]; site: QySiteFacts; front: string; visits: Record<string, number> };
+export type QyJob = { do: "linked"; html: string; address: string; to: string; words: string[] } | { do: "attack"; links: QyArrived[] } | { do: "fall"; rows: QyDropRow[] } | { do: "lost"; broken: { address: string; linking: number; visits: number }[]; live: QyHome[] } | { do: "publish"; read: QyRead } | { do: "paid"; paid: { word: string; spend: number }[]; own: { word: string; position_x10: number }[] } | { do: "proof"; changed: QyPair[]; same: QyPair[] } | { do: "front"; read: QyRead; most: number } | ({ do: "seen" } & Parameters<typeof qySeenNow>[0]) | { do: "outline"; html: string } | { do: "pages"; reads: QyRead[]; robots_text: string | null; names?: { to: string; words: string }[] } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: QyPage[]; site: QySiteFacts; front: string; visits: Record<string, number> };
 /** One job in, one answer out. A page that breaks the reader gives null and never stops the others. */
 export function qyJob(j: QyJob): unknown {
   if (j.do === "pages") return j.reads.map((r) => { try { const later = r.rendered === undefined ? {} : { later: qyFacts({ ...r, html: r.rendered, rendered: undefined }).own }; return j.names ? { ...qyKeep(r, j.robots_text), inside: qyInsidePage(r, j.names), ...later } : qyKeep(r, j.robots_text); } catch { return null; } });
@@ -59,6 +59,7 @@ export function qyJob(j: QyJob): unknown {
   if (j.do === "attack") return qyAttack(j.links);
   if (j.do === "fall") return QY_AUTO.fall(j.rows);
   if (j.do === "lost") return QY_AUTO.lost_links(j.broken, j.live);
+  if (j.do === "paid") return QY_AUTO.free_and_paid(j.paid, j.own);
   if (j.do === "publish") return QY_AUTO.before_publish(j.read);
   if (j.do === "proof") return qyProve(j.changed, j.same);
   if (j.do === "front") return qyFrontCheck(j.read, j.most);

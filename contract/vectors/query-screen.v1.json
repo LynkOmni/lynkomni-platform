@@ -96,6 +96,27 @@
       "source": "https://ama-cafe.example/rye"
      }
     ],
+    "meanings": [
+     {
+      "word": "roll",
+      "lines": [
+       [
+        "bread",
+        [
+         "flour",
+         "bake"
+        ]
+       ],
+       [
+        "sushi",
+        [
+         "fish",
+         "rice"
+        ]
+       ]
+      ]
+     }
+    ],
     "noted": [
      {
       "kind": "answer",
@@ -341,6 +362,12 @@
       "at": 1798156800,
       "who": "Ama",
       "what": "goal_out",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "meaning",
       "about": "ama-cafe.example"
      },
      {
@@ -1694,6 +1721,7 @@
       "day": "2026-12-25"
      }
     ],
+    "lands": [],
     "proofs": [],
     "harm": null,
     "checked": 0
@@ -1767,6 +1795,27 @@
       "name": "Price of rye",
       "value": "3,500",
       "source": "https://ama-cafe.example/rye"
+     }
+    ],
+    "meanings": [
+     {
+      "word": "roll",
+      "lines": [
+       [
+        "bread",
+        [
+         "flour",
+         "bake"
+        ]
+       ],
+       [
+        "sushi",
+        [
+         "fish",
+         "rice"
+        ]
+       ]
+      ]
      }
     ],
     "noted": [
@@ -2913,6 +2962,7 @@
       "day": "2026-12-25"
      }
     ],
+    "lands": [],
     "proofs": [],
     "harm": null,
     "checked": 0
@@ -2950,6 +3000,7 @@
     "words": {},
     "goals": [],
     "facts": [],
+    "meanings": [],
     "noted": [],
     "law": [],
     "links": {},
@@ -3032,6 +3083,7 @@
     "speeds": [],
     "moves": [],
     "listed": [],
+    "lands": [],
     "proofs": [],
     "harm": null,
     "checked": 0

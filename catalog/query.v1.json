@@ -242,6 +242,9 @@
   "again_days": 14,
   "facts_max": 200,
   "noted_max": 2000,
+  "lands_most": 200,
+  "meanings_most": 6,
+  "signs_most": 20,
   "outline_max": 10,
   "every_days": 7,
   "questions_max": 500,
@@ -2754,7 +2757,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/queryauto.ts free_and_paid"
+   "implemented_by": "services/query.py free_and_paid"
   },
   {
    "id": "query-client-reports",

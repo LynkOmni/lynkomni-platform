@@ -43,6 +43,17 @@ def html(title, body="", lang="en", head=""): return f'<!doctype html><html lang
 
 
 class Tasks(unittest.TestCase):
+    def test_03_one_word_in_two_countries(self):
+        s = Service().start(); land = {}
+        for c, l in (("GB", ["Jaguar car dealer", "Used Jaguar engine", "Jaguar the animal"]), ("BR", ["Jaguar wild cat", "The jaguar, an animal of the forest", "Jaguar car"])):
+            for i, h in enumerate(l): s.pages[f"https://{c.lower()}{i}.example/jaguar"] = html(h)
+            land[c] = [f"https://{c.lower()}{i}.example/jaguar" for i in range(3)]
+        s.go(("meaning", {"word": "Jaguar", "lines": [["car", ["car", "engine", "dealer"]], ["animal", ["animal", "wild cat"]]]}), asks=[("outline", {"word": "jaguar", "addresses": a, "country": c}) for c, a in land.items()] + [("outline", {"word": "jaguar", "addresses": land["GB"]})])
+        self.assertEqual({(x["country"], x["waiting"]) for x in s.go()["world"]["lands"]}, {("GB", 3), ("BR", 3)})
+        s.run(12); r = s.go(); got = {x["country"]: x for x in r["world"]["lands"]}
+        self.assertEqual({c: (x["waiting"], len(x["results"])) for c, x in got.items()}, {"GB": (0, 3), "BR": (0, 3)}, "three pages each, neither mixed with the page plan")
+        self.assertIn("Used Jaguar engine", " ".join(x["heads"] for x in got["GB"]["results"])); self.assertEqual(r["kept"]["meanings"][0]["lines"][1], ["animal", ["animal", "wild cat"]])
+
     def test_05_two_halves_of_the_world(self):
         """Two years by month: the north peaks in July (400 against 100), the south in January. Two months ahead is May and November."""
         s = Service().start(); year = lambda peak: [[m, 400 if m == peak else 100] for m in range(1, 13)]

@@ -62,6 +62,11 @@ class Drawn(unittest.TestCase):
 
 class Automations(unittest.TestCase):
     def setUp(self): self.s = Service().start(); self.a = Q.QueryAutomations(types.SimpleNamespace(c=types.SimpleNamespace(store=types.SimpleNamespace(append=lambda *x: self.said.append(x[3]["kind"])))), self.s.q); self.said = []
+    def test_paid_although_already_first_is_one_draft_a_month(self):
+        # rye bread stands first by itself and cost 4,500; cakes stand fourth and are left alone
+        s = self.s; day = Q.time.strftime("%Y-%m-%d", Q.time.gmtime(s.t)); s.q.keep.places("m", A, [("rye bread", "phone", day, 10, 90, 30), ("cakes", "phone", day, 40, 90, 3)]); self.assertIsNone(self.a.free_and_paid("m", {}, s.t), "nothing before LynkAds hands in what it spent")
+        s.q.paid = lambda owner, site: [{"word": "rye bread", "spend": 4500}, {"word": "cakes", "spend": 900}]; self.assertEqual(self.a.free_and_paid("m", {}, s.t), {"drafts": 1}); self.assertIsNone(self.a.free_and_paid("m", {}, s.t)); d = s.q.drafts("m")[0]; self.assertEqual((d["kind"], d["spend"], [w["word"] for w in d["words"]]), ("free_and_paid", 4500, ["rye bread"]))
+
 
     def test_a_fall_is_told_once(self):
         s = self.s; d = lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(s.t - n * DAY)); self.assertIsNone(self.a.fall("m", {}, s.t)); s.q.desk.shown("m", A, [(F, "w", d(40), 1000, 300), (F, "w", d(10), 1000, 100)])

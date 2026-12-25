@@ -92,6 +92,31 @@
   {
    "seq": 9,
    "at": 1798156800,
+   "kind": "meaning",
+   "data": {
+    "site": "ama-cafe.example",
+    "word": "roll",
+    "lines": [
+     [
+      "bread",
+      [
+       "flour",
+       "bake"
+      ]
+     ],
+     [
+      "sushi",
+      [
+       "fish",
+       "rice"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 10,
+   "at": 1798156800,
    "kind": "fact",
    "data": {
     "site": "ama-cafe.example",
@@ -101,7 +126,7 @@
    }
   },
   {
-   "seq": 10,
+   "seq": 11,
    "at": 1798156800,
    "kind": "fact",
    "data": {
@@ -112,7 +137,7 @@
    }
   },
   {
-   "seq": 11,
+   "seq": 12,
    "at": 1798156800,
    "kind": "answer",
    "data": {
@@ -126,7 +151,7 @@
    }
   },
   {
-   "seq": 12,
+   "seq": 13,
    "at": 1798156800,
    "kind": "corrected",
    "data": {
@@ -137,7 +162,7 @@
    }
   },
   {
-   "seq": 13,
+   "seq": 14,
    "at": 1798156800,
    "kind": "fact_out",
    "data": {
@@ -146,7 +171,7 @@
    }
   },
   {
-   "seq": 14,
+   "seq": 15,
    "at": 1798156800,
    "kind": "law",
    "data": {
@@ -156,7 +181,7 @@
    }
   },
   {
-   "seq": 15,
+   "seq": 16,
    "at": 1798156800,
    "kind": "links",
    "data": {
@@ -172,7 +197,7 @@
    }
   },
   {
-   "seq": 16,
+   "seq": 17,
    "at": 1798156800,
    "kind": "links",
    "data": {
@@ -188,7 +213,7 @@
    }
   },
   {
-   "seq": 17,
+   "seq": 18,
    "at": 1798156800,
    "kind": "links_out",
    "data": {
@@ -197,7 +222,7 @@
    }
   },
   {
-   "seq": 18,
+   "seq": 19,
    "at": 1798156800,
    "kind": "question",
    "data": {
@@ -207,7 +232,7 @@
    }
   },
   {
-   "seq": 19,
+   "seq": 20,
    "at": 1798156800,
    "kind": "question",
    "data": {
@@ -217,7 +242,7 @@
    }
   },
   {
-   "seq": 20,
+   "seq": 21,
    "at": 1798156800,
    "kind": "question_out",
    "data": {
@@ -226,7 +251,7 @@
    }
   },
   {
-   "seq": 21,
+   "seq": 22,
    "at": 1798156800,
    "kind": "name",
    "data": {
@@ -236,7 +261,7 @@
    }
   },
   {
-   "seq": 22,
+   "seq": 23,
    "at": 1798156800,
    "kind": "name",
    "data": {
@@ -246,7 +271,7 @@
    }
   },
   {
-   "seq": 23,
+   "seq": 24,
    "at": 1798156800,
    "kind": "name_out",
    "data": {
@@ -255,7 +280,7 @@
    }
   },
   {
-   "seq": 24,
+   "seq": 25,
    "at": 1798156800,
    "kind": "rival",
    "data": {
@@ -264,7 +289,7 @@
    }
   },
   {
-   "seq": 25,
+   "seq": 26,
    "at": 1798156800,
    "kind": "rival",
    "data": {
@@ -273,7 +298,7 @@
    }
   },
   {
-   "seq": 26,
+   "seq": 27,
    "at": 1798156800,
    "kind": "rival_out",
    "data": {
@@ -282,7 +307,7 @@
    }
   },
   {
-   "seq": 27,
+   "seq": 28,
    "at": 1798156800,
    "kind": "watch",
    "data": {
@@ -291,7 +316,7 @@
    }
   },
   {
-   "seq": 28,
+   "seq": 29,
    "at": 1798156800,
    "kind": "club",
    "data": {
@@ -300,7 +325,7 @@
    }
   },
   {
-   "seq": 29,
+   "seq": 30,
    "at": 1798156800,
    "kind": "hand",
    "data": {
@@ -312,7 +337,7 @@
    }
   },
   {
-   "seq": 30,
+   "seq": 31,
    "at": 1798156800,
    "kind": "rival_words",
    "data": {
@@ -327,7 +352,7 @@
    }
   },
   {
-   "seq": 31,
+   "seq": 32,
    "at": 1798156800,
    "kind": "history",
    "data": {
@@ -351,7 +376,7 @@
    }
   },
   {
-   "seq": 32,
+   "seq": 33,
    "at": 1798156800,
    "kind": "history",
    "data": {
@@ -369,7 +394,7 @@
    }
   },
   {
-   "seq": 33,
+   "seq": 34,
    "at": 1798156800,
    "kind": "history_out",
    "data": {
@@ -379,22 +404,11 @@
    }
   },
   {
-   "seq": 34,
+   "seq": 35,
    "at": 1798156800,
    "kind": "no_letter",
    "data": {
     "host": "news.example"
-   }
-  },
-  {
-   "seq": 35,
-   "at": 1798156800,
-   "kind": "tag",
-   "data": {
-    "site": "ama-cafe.example",
-    "word": "mandazi",
-    "tag": "Breakfast",
-    "on": true
    }
   },
   {
@@ -404,7 +418,7 @@
    "data": {
     "site": "ama-cafe.example",
     "word": "mandazi",
-    "tag": "Old",
+    "tag": "Breakfast",
     "on": true
    }
   },
@@ -416,11 +430,22 @@
     "site": "ama-cafe.example",
     "word": "mandazi",
     "tag": "Old",
-    "on": false
+    "on": true
    }
   },
   {
    "seq": 38,
+   "at": 1798156800,
+   "kind": "tag",
+   "data": {
+    "site": "ama-cafe.example",
+    "word": "mandazi",
+    "tag": "Old",
+    "on": false
+   }
+  },
+  {
+   "seq": 39,
    "at": 1798156800,
    "kind": "figures",
    "data": {
@@ -436,7 +461,7 @@
    }
   },
   {
-   "seq": 39,
+   "seq": 40,
    "at": 1798156800,
    "kind": "limit",
    "data": {
@@ -445,7 +470,7 @@
    }
   },
   {
-   "seq": 40,
+   "seq": 41,
    "at": 1798156800,
    "kind": "mark",
    "data": {
@@ -455,7 +480,7 @@
    }
   },
   {
-   "seq": 41,
+   "seq": 42,
    "at": 1798156800,
    "kind": "mark",
    "data": {
@@ -465,7 +490,7 @@
    }
   },
   {
-   "seq": 42,
+   "seq": 43,
    "at": 1798156800,
    "kind": "mark_out",
    "data": {
@@ -475,7 +500,7 @@
    }
   },
   {
-   "seq": 43,
+   "seq": 44,
    "at": 1798156800,
    "kind": "tone",
    "data": {
@@ -485,7 +510,7 @@
    }
   },
   {
-   "seq": 44,
+   "seq": 45,
    "at": 1798156800,
    "kind": "tone",
    "data": {
@@ -495,7 +520,7 @@
    }
   },
   {
-   "seq": 45,
+   "seq": 46,
    "at": 1798156800,
    "kind": "tone_out",
    "data": {
@@ -504,7 +529,7 @@
    }
   },
   {
-   "seq": 46,
+   "seq": 47,
    "at": 1798156800,
    "kind": "announce",
    "data": {
@@ -513,7 +538,7 @@
    }
   },
   {
-   "seq": 47,
+   "seq": 48,
    "at": 1798156800,
    "kind": "sheet",
    "data": {
@@ -528,7 +553,7 @@
    }
   },
   {
-   "seq": 48,
+   "seq": 49,
    "at": 1798156800,
    "kind": "sheet",
    "data": {
@@ -542,7 +567,7 @@
    }
   },
   {
-   "seq": 49,
+   "seq": 50,
    "at": 1798156800,
    "kind": "sheet_out",
    "data": {
@@ -551,7 +576,7 @@
    }
   },
   {
-   "seq": 50,
+   "seq": 51,
    "at": 1798156800,
    "kind": "ad_result",
    "data": {
@@ -564,7 +589,7 @@
    }
   },
   {
-   "seq": 51,
+   "seq": 52,
    "at": 1798156800,
    "kind": "moved",
    "data": {
@@ -578,7 +603,7 @@
    }
   },
   {
-   "seq": 52,
+   "seq": 53,
    "at": 1798156800,
    "kind": "listing",
    "data": {
@@ -587,7 +612,7 @@
    }
   },
   {
-   "seq": 53,
+   "seq": 54,
    "at": 1798156800,
    "kind": "listing_out",
    "data": {
@@ -596,7 +621,7 @@
    }
   },
   {
-   "seq": 54,
+   "seq": 55,
    "at": 1798156800,
    "kind": "fix",
    "data": {
@@ -609,7 +634,7 @@
    }
   },
   {
-   "seq": 55,
+   "seq": 56,
    "at": 1798156800,
    "kind": "fix_move",
    "data": {
@@ -621,7 +646,7 @@
    }
   },
   {
-   "seq": 56,
+   "seq": 57,
    "at": 1798156800,
    "kind": "fix_ask",
    "data": {
@@ -631,7 +656,7 @@
    }
   },
   {
-   "seq": 57,
+   "seq": 58,
    "at": 1798156800,
    "kind": "prove",
    "data": {

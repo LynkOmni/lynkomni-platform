@@ -204,6 +204,7 @@ class QueryCloud:
         s.logs = QueryLogs(s)
         from services.query_site import QuerySite
         s.site = QuerySite(s)
+        s.paid = None                                   # LynkAds: (owner, website) -> [{word, spend}], whole minor units of the last 28 days
         from services.query_harm import QueryHarm
         s.harm = QueryHarm(s)
         from services.query_door import QueryDoor
@@ -625,7 +626,16 @@ class QueryAutomations:
             elif s.q.once(subject, "", "source", a["assistant"], t): s._tell(subject, "query_source_stopped", a["assistant"], "query-source-stopped"); out.append(a["assistant"])
         s.q.db.commit(); return {"stopped": out} if out else None
 
-    def handlers(s): return {"query-fall": s.fall, "query-lost-links": s.lost_links, "query-before-publish": s.before_publish, "query-fix-proof": s.fix_proof, "query-source-stopped": s.source_stopped, "query-links-attack": s.links_attack, "query-draft-fixes": s.draft_fixes, "query-moved-addresses": s.site_day, "query-own-reports": s.own_reports, "query-robot-lists": s.robot_lists, "query-tell-engines": s.tell_engines, "query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
+    def free_and_paid(s, subject, payload, now=None):
+        """Words paid for in LynkAds although the own page is already first, as a draft once a month; nothing before LynkAds hands in what it spent."""
+        out, t = 0, _now(now)
+        for x in s.q.sites(subject):
+            paid = s.q.paid(subject, x) if s.q.paid else []
+            r = s.q.check.reader({"do": "paid", "paid": paid, "own": [{"word": p["word"], "position_x10": s.q.keep._place(subject, x, p["word"]) or 9999} for p in paid]}) if paid else None
+            if r and s.q.once(subject, x, "paid", time.strftime("%Y-%m", time.gmtime(t)), t): s.q.draft(subject, "free_and_paid", {"website": x, **r}, t); out += 1
+        s.q.db.commit(); return {"drafts": out} if out else None
+
+    def handlers(s): return {"query-free-and-paid": s.free_and_paid, "query-fall": s.fall, "query-lost-links": s.lost_links, "query-before-publish": s.before_publish, "query-fix-proof": s.fix_proof, "query-source-stopped": s.source_stopped, "query-links-attack": s.links_attack, "query-draft-fixes": s.draft_fixes, "query-moved-addresses": s.site_day, "query-own-reports": s.own_reports, "query-robot-lists": s.robot_lists, "query-tell-engines": s.tell_engines, "query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
 
 
 def register(flow, platform, cloud):

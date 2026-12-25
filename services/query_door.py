@@ -50,7 +50,7 @@ class QueryDoor:
             kind, d = a["kind"], a["data"]; site = d["site"]
             if s._site(me, site) != site or not site: raise PermissionError("not_yours")
             if kind == "check": s.q.check.start(me.owner, me.role, site, t)
-            elif kind == "outline": s.q.desk.outline(me.owner, me.role, site, d["word"], d["addresses"], t)
+            elif kind == "outline": s.q.desk.outline(me.owner, me.role, site, d["word"], d["addresses"], t, d.get("country", ""))
             elif kind == "draft": s.q.write.draft(me.owner, me.role, site, d["plan"], t)
             elif kind == "log_key": more = {"key": s.q.logs.make_key(me.owner, me.role, me.name, site, t)}
             else: raise ValueError("not_known")

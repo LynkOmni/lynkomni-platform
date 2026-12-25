@@ -36,7 +36,7 @@ def _line(x):
 
 
 class QueryDesk:
-    TABLES = ("qy_fact", "qy_noted", "qy_law", "qy_where", "qy_outline", "qy_shown", "qy_changed", "qy_linklist", "qy_link")
+    TABLES = ("qy_fact", "qy_noted", "qy_law", "qy_where", "qy_outline", "qy_meaning", "qy_shown", "qy_changed", "qy_linklist", "qy_link")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
@@ -45,7 +45,8 @@ class QueryDesk:
         create table if not exists qy_noted(id integer primary key, owner text, site text, kind text, assistant text, question text, day text, named integer, fact text, said text, told integer default 0);
         create table if not exists qy_law(owner text, site text, page text, primary key(owner, site, page));
         create table if not exists qy_where(owner text, site text, page text, said text, primary key(owner, site, page, said));
-        create table if not exists qy_outline(owner text, site text, word text, place integer, address text, asked integer, state text, lang text, heads text, words integer, kinds text, primary key(owner, site, word, address));
+        create table if not exists qy_outline(owner text, site text, word text, place integer, address text, asked integer, state text, lang text, heads text, words integer, kinds text, country text default '', primary key(owner, site, word, country, address));
+        create table if not exists qy_meaning(owner text, site text, word text, lines text, primary key(owner, site, word));
         create index if not exists qy_outline_at on qy_outline(owner, address, state);
         create table if not exists qy_linklist(owner text, site text, of text, day text, at integer, primary key(owner, site, of));
         create table if not exists qy_link(owner text, site text, of text, address text, target text, last_day text, primary key(owner, site, of, address, target));
@@ -164,15 +165,18 @@ class QueryDesk:
         return out
 
     # ---- page plans: pages a person listed, read by their own rules
-    def outline(s, owner, role, site, word, addresses, now=None):
+    def outline(s, owner, role, site, word, addresses, now=None, country=""):
+        """With a country: what search shows for the word there, to tell what it means there. Without: the pages of a page plan."""
         if role not in Q.REG["roles"]["research"]: raise PermissionError("not_allowed")
         t, w, l = Q._now(now), norm(word), list(dict.fromkeys(addresses)); s.q._site(owner, site)
         if not w or not 3 <= len(l) <= R["outline_max"]: raise ValueError("too_few")
         if any(not isinstance(a, str) or len(a) > Q.ROBOT["address_max"] or "." not in (s.q.host_of(a) or "") or Q.search_engine(a) for a in l): raise ValueError("bad_address")
+        if not re.fullmatch(r"([A-Z]{2})?", country): raise ValueError("not_complete")
+        if country and s.db.execute("select count(*) from (select 1 from qy_outline where owner=? and site=? and country<>'' and not (word=? and country=?) group by word, country)", (owner, site, w, country)).fetchone()[0] >= R["lands_most"]: raise ValueError("plan_limit")
         if s.q.left(owner, t) < len(l): raise ValueError("plan_limit")
-        s.db.execute("delete from qy_outline where owner=? and site=? and word=?", (owner, site, w))
+        s.db.execute("delete from qy_outline where owner=? and site=? and word=? and country=?", (owner, site, w, country))
         for i, a in enumerate(l):
-            s.db.execute("insert into qy_outline values(?,?,?,?,?,?,'waiting',null,null,null,null)", (owner, site, w, i, a, t))
+            s.db.execute("insert into qy_outline values(?,?,?,?,?,?,'waiting',null,null,null,null,?)", (owner, site, w, i, a, t, country))
             s.db.execute("insert or ignore into qy_wait(owner, site, address, why, tries, due) values(?,?,?,'outline',0,?)", (owner, s.q.host_of(a), a, t))
         s.db.commit()
 
@@ -186,11 +190,30 @@ class QueryDesk:
 
     def outlines(s, owner, site):
         out = {}
-        for w, a, st, lang, heads, n, kinds in s.db.execute("select word, address, state, lang, heads, words, kinds from qy_outline where owner=? and site=? order by asked desc, word, place", (owner, site)):
+        for w, a, st, lang, heads, n, kinds in s.db.execute("select word, address, state, lang, heads, words, kinds from qy_outline where owner=? and site=? and country='' order by asked desc, word, place", (owner, site)):
             o = out.setdefault(w, {"word": w, "waiting": 0, "closed": 0, "results": []})
             if st == "waiting": o["waiting"] += 1
             elif st == "read": o["results"].append({"address": a, "lang": lang, "headings": json.loads(heads), "words": n, "kinds": json.loads(kinds or "[]"), **({"band": b["band"]} if (b := s.q.rivals.band(s.q.host_of(a))) else {})})
             else: o["closed"] += 1
+        return list(out.values())
+
+    # ---- what a word means in each country: from the headings of the pages search shows there, and the business's own list of meanings
+    def _meaning(s, owner, d, at, now):
+        site, w, l = s.q.keep._own(owner, d["site"]), norm(d["word"]), d["lines"]
+        if not w or not isinstance(l, list) or not 0 < len(l) <= R["meanings_most"]: raise Refused("fields")
+        l = [[_line(n)[:60], [norm(x) for x in signs if norm(x)][:R["signs_most"]]] for n, signs in l]
+        if any(not n or not x for n, x in l): raise Refused("fields")
+        s.db.execute("insert or replace into qy_meaning values(?,?,?,?)", (owner, site, w, json.dumps(l)))
+        return site
+
+    def meanings(s, owner, site): return [{"word": w, "lines": json.loads(l)} for w, l in s.db.execute("select word, lines from qy_meaning where owner=? and site=? order by word", (owner, site))]
+
+    def lands(s, owner, site):
+        out = {}
+        for w, c, a, st, heads in s.db.execute("select word, country, address, state, heads from qy_outline where owner=? and site=? and country<>'' order by word, country, place", (owner, site)):
+            o = out.setdefault((w, c), {"word": w, "country": c, "waiting": 0, "results": []})
+            if st == "waiting": o["waiting"] += 1
+            elif st == "read": o["results"].append({"address": a, "heads": " \n ".join(json.loads(heads))[:4000]})
         return list(out.values())
 
     # ---- old pages

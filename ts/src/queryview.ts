@@ -6,7 +6,7 @@ import { QY_AUTO } from "./queryauto.js";
 import { QUERY_REG } from "./query.generated.js";
 import { qyCheck, qyChecksTotal, qyFacts, qyFirst, qyHealth } from "./querycheck.js";
 import type { QyFinding } from "./querycheck.js";
-import { QyClean, qyDemand, qyFault, qyForecast, qyGroups, qyIdeas, qyJoin, qyNorm, qySeason } from "./querywords.js";
+import { QyClean, qyDemand, qyFault, qyForecast, qyGroups, qyMeaning, qyShows, qyIdeas, qyJoin, qyNorm, qySeason } from "./querywords.js";
 import { qyDrop, qyProve, qySeparate, qyVoice } from "./queryrank.js";
 import type { QyPair, QyProof } from "./queryrank.js";
 import { qyAddress } from "./queryweb.js";
@@ -59,7 +59,7 @@ const qvSum = (l: { name: string; text: string }[], num: (n: number) => string):
 const QV_RIGHT: Record<string, QyRight | "read"> = { ...Object.fromEntries(["go", "who", "line", "all", "ask", "find", "sum", "save", "read", "text", "clean", "copied", "mv", "pv", "ss", "themes", "ideas", "sheet", "part", "partup", "partadd", "out", "open", "seen", "hmout"].map((k) => [k, "read" as const])), ...Object.fromEntries(["yes", "no", "live", "undo", "club", "law", "announce", "hmsave", "hmfine"].map((k) => [k, "approve" as const])), ...Object.fromEntries(["ai", "aiyes", "aiend", "logkey", "prove", "counter"].map((k) => [k, "connect" as const])), ...Object.fromEntries(["askfix", "fact", "factout", "corrected", "draft", "noletter", "letters", "mvwatch", "site"].map((k) => [k, "draft" as const])), client: "clients" };
 /** The part of LynkQuery a change belongs to, by the title of its own card. */
 // The parts as the device names them, then as the cloud does (services/query_keep.py KINDS)
-const QV_PARTS: Record<string, string> = { website: "qy_sites", person: "qy_people", google: "qy_p_ranks", goal: "qy_goals", fact: "qy_fc", answer_noted: "qy_an", answer_corrected: "qy_wrong", links: "qy_lk", questions: "qy_ai_q", rival: "qy_rv", rival_words: "qy_gp", club: "qy_rv_club", no_letter: "qy_lt", limit: "qy_lm", ad_result: "qy_lr", report: "qy_p_report", log: "qy_lg", mark: "qy_nt", announce: "qy_sl", history: "qy_ht", ai: "qy_ai", law: "qy_old", advert: "qy_forecast", task: "qy_three", figures: "qy_searches", moved: "qy_mw", listing: "qy_lb", website_asked: "qy_sh_prove", prove: "qy_sh_prove", harm: "qy_hm", counter: "qy_sh_count",
+const QV_PARTS: Record<string, string> = { website: "qy_sites", person: "qy_people", google: "qy_p_ranks", goal: "qy_goals", fact: "qy_fc", answer_noted: "qy_an", answer_corrected: "qy_wrong", links: "qy_lk", questions: "qy_ai_q", rival: "qy_rv", rival_words: "qy_gp", club: "qy_rv_club", no_letter: "qy_lt", limit: "qy_lm", ad_result: "qy_lr", report: "qy_p_report", log: "qy_lg", mark: "qy_nt", announce: "qy_sl", history: "qy_ht", ai: "qy_ai", law: "qy_old", advert: "qy_forecast", task: "qy_three", figures: "qy_searches", moved: "qy_mw", listing: "qy_lb", website_asked: "qy_sh_prove", prove: "qy_sh_prove", harm: "qy_hm", meaning: "qy_mc", counter: "qy_sh_count",
   site: "qy_sites", follow: "qy_follow", unfollow: "qy_follow", client: "qy_clients", answer: "qy_an", corrected: "qy_wrong", question: "qy_ai_q", name: "qy_ai_rivals", watch: "qy_rv_changed", hand: "qy_hp", tag: "qy_lo", tone: "qy_an", sheet: "qy_p_report", fix: "qy_fixes", fix_move: "qy_fixes", fix_ask: "qy_fixes" };
 const qvApart = (x: string): string => `\u2066${x}\u2069`;
 /** Reasons the cloud gives that have words of their own; any other says to try again. */
@@ -75,6 +75,17 @@ export class QueryView {
   shownOnce(key: string): void { this.logkey = key; }
   private harmOut = new Set<string>();
   private split: ReturnType<typeof qySeparate> | null = null;
+  /** What a word mostly means in each country, from the headings of pages read for that country and the meanings the business wrote down. */
+  private meaningRows(): { name: string; text: string }[] {
+    const t = this.c.t, of = new Map(this.w.live.meanings(this.w.site).map((m) => [m.word, m.lines]));
+    return this.w.lands.map((x) => { const name = `${x.word} · ${this.land(x.country)}`, M = (of.get(x.word) ?? []).map(([id, signs]) => ({ id, signs })); if (x.waiting) return { name, text: t("qy_ck_run") }; if (!x.results.length) return { name, text: t("qy_lb_no") };
+      const r = qyMeaning(x.results.map((y) => { const h = qyNorm(y.heads); return { address: y.address, words: [...new Set(M.flatMap((m) => m.signs))].filter((s) => qyShows(h, s)) }; }), M), n = r.parts[0]?.pages.length ?? 0;
+      return { name, text: !r.main ? t("qy_mc_none") : r.sure ? t("qy_mc_main", { m: r.main, a: n, b: x.results.length }) : t("qy_mc_unsure") }; });
+  }
+  private meaningsCard(): string {
+    const t = this.c.t, l = this.meaningRows();
+    return this.card(t("qy_mc"), `${l.length ? this.listOf(l) : ""}${this.input("mcword", t("qy_h_word"), "roll")}${this.area("mckinds", t("qy_mc_kinds"), t("qy_mc_hint"), false)}${this.btn("mckeep", t("qy_keep_it"))}${this.choose("mcland", t("qy_fi_land"), QUERY_REG.countries.split(" ").map((x): [string, string] => [x, this.land(x)]).sort((a, b) => a[1].localeCompare(b[1]))).replace("<select ", `<select data-own-from="country" `)}${this.area("mcfrom", t("qy_pp_from"), "another-bakery.example/roll")}${this.btn("mcread", t("qy_pp_do"), "main")}`, t("qy_mc_sub"));
+  }
   /** What the cloud did not do, with its reason. */
   told(why: string | null): void { this.note = { ok: false, text: this.c.t(QY_WHYS.has(why ?? "") ? `qy_why_${why}` : "qy_why_again") }; }
   /** Another business or website on the same screens. */
@@ -126,7 +137,7 @@ export class QueryView {
   /** The host's connection went or came back; the note says what that means. */
   line(on: boolean): void { if (this.w.live.online !== on) this.act("line"); }
   act(a: string): void {
-    const [k, x = ""] = a.split(":"), q = this.w.live, t = this.c.t; this.note = null; const said = (r: { ok: boolean; why?: string }, ok: string): void => { this.note = r.ok ? { ok: true, text: t(ok) } : { ok: false, text: t(`qy_why_${r.why}`) }; };
+    const [k, x = ""] = a.split(":"), q = this.w.live, t = this.c.t; this.note = null; const said = (r: { ok: boolean; why?: string }, ok: string): void => { this.note = r.ok ? { ok: true, text: t(ok) } : { ok: false, text: t(r.why === "already_done" && k !== "site" ? "qy_why_done" : `qy_why_${r.why}`) }; };
     if (k !== "logkey") this.logkey = ""; if (k === "go") { this.page = x as QyPageId; this.all = this.sending = false; } else if (k === "who") this.who = x; else if (k === "all") this.all = !this.all;
     else if (k === "yes") said(q.approve(this.who, x), "qy_said_yes"); else if (k === "no") said(q.refuse(this.who, x, this.f[`why_${x}`] ?? ""), "qy_said_no"); else if (k === "live") said(q.goLive(this.who, x), "qy_said_live"); else if (k === "undo") said(q.undo(this.who, x), "qy_said_undone");
     else if (k === "line") { if (q.online) q.online = false; else { q.back(); this.sends.online(); } this.note = { ok: true, text: t(q.online ? "qy_online" : "qy_offline") }; }
@@ -137,6 +148,8 @@ export class QueryView {
     else if (k === "hmout") { if (this.harmOut.has(x)) this.harmOut.delete(x); else this.harmOut.add(x); }
     else if (k === "hmfine" && this.w.harm) { const r = q.harm(this.who, this.w.site, this.w.harm.since, "fine"); if (r.ok) this.w.harm = null; said(r, "qy_said_kept"); }
     else if (k === "hmsave" && this.w.harm) { const l = this.w.harm.sites.map((y) => y.site).filter((y) => !this.harmOut.has(y)); if (!l.length) { this.note = { ok: false, text: t("qy_why_fields") }; return; } const r = q.harm(this.who, this.w.site, this.w.harm.since, "saved"); if (r.ok) { qySaveFile("links-to-reject.txt", "text/plain", `${l.map((y) => `domain:${y}`).join("\n")}\n`); this.w.harm = null; } said(r, "qy_hm_said"); }
+    else if (k === "mckeep") said(q.setMeanings(this.who, this.w.site, this.f["mcword"] ?? "", this.f["mckinds"] ?? ""), "qy_said_kept");
+    else if (k === "mcread") { const word = qyNorm(this.f["mcword"] ?? ""), land = this.f["mcland"] || QUERY_REG.countries.split(" ").map((c) => [c, this.land(c)] as const).sort((x1, y1) => x1[1].localeCompare(y1[1]))[0]![0], r = q.outline(this.who, this.w.site, word, (this.f["mcfrom"] ?? "").split("\n"), land); if (!r.ok) this.note = { ok: false, text: t(r.why === "too_few" ? "qy_why_pages" : `qy_why_${r.why}`) }; else { this.f["mcfrom"] = ""; this.w.lands = [...this.w.lands.filter((y) => y.word !== word || y.country !== land), { word, country: land, waiting: 1, results: [] }]; if (r.waits) this.note = { ok: true, text: t("qy_waits") }; } }
     else if (k === "prove") said(q.askProof(this.who, this.w.site), "qy_sh_wait");
     else if (k === "counter") said(q.setCounter(this.who, this.w.site, x === "on"), x === "on" ? "qy_sh_count_ok" : "qy_said_kept");
     else if (k === "askfix") { const f = this.w.findings[Number(x)], part = f && LiveQuery.partOf(f.id); if (f && part) said(q.askFix(this.who, this.w.site, f.page, part), "qy_said_fix_ask"); }
@@ -187,7 +200,7 @@ export class QueryView {
     else if (k === "untag") { said(q.tag(this.who, this.w.site, this.f["tgword"] || q.followed(this.w.site)[0] || "", a.slice(6), false), "qy_said_out"); if (!q.allTags(this.w.site).includes(this.f["fitag"]!)) this.f["fitag"] = ""; }
     else if (k === "text") { this.texted = false; if (!(this.f["mytext"] ?? "").trim()) this.note = { ok: false, text: t("qy_why_fields") }; else if (this.pagePlan()?.state !== "draft") this.note = { ok: false, text: t("qy_tx_first") }; else this.texted = true; }
     else if (k === "letters") this.write();
-    else if (k === "noletter") { const h = a.slice(9); said(q.noLetter(this.who, h), "qy_said_no"); if (this.wrote) this.write(); }
+    else if (k === "noletter") { const h = a.slice(9); said(q.noLetter(this.who, h), "qy_said_never"); if (this.wrote) this.write(); }
     else if (k === "inside") { const y = this.w.inside[Number(x)]; if (!y) return; const who = this.who, title = t("qy_in_row", { a: y.words, b: new URL(y.to).pathname }), about = ["inside", y.from, y.to].join("|"), make = () => q.toTask(who, `${title}: ${y.from}`, about); if (q.online) said(make(), "qy_said_task"); else { q.later("send_fix", about, make); this.note = { ok: true, text: t("qy_waits") }; } }
     else if (k === "history") this.takeHistory((this.f["hsrows"] ?? "").trim() || (this.oldFile ?? ""));
     else if (k === "historyout") { const h = q.history(this.w.site)[Number(x)]; if (h) said(q.dropHistory(this.who, this.w.site, h.tool, h.kind), "qy_said_out"); }
@@ -312,7 +325,7 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
   /** Many harmful links in a few days: every website with its reasons, any of them left out by a person; the file is saved, never sent. */
   private harmCard(): string {
     const t = this.c.t, h = this.w.harm; if (!h) return ""; const may = this.can("hmsave");
-    return this.card(t("qy_hm"), `<p><b>${qvEsc(t("qy_hm_got", { a: h.bad, b: h.all, c: this.c.day(h.since), d: this.c.day(h.until) }))}</b></p><p>${qvEsc(t("qy_hm_warn"))}</p>${h.read < h.of ? `<p class="qv-sub">${qvEsc(t("qy_hm_read", { a: h.read, b: h.of }))}</p>` : ""}<ul class="qv-list">${h.sites.slice(0, 50).map((x) => { const out = this.harmOut.has(x.site); return `<li class="qv-row"><span class="qv-main"><b>${qvEsc(qvApart(x.site))}</b><span>${qvEsc(x.signs.map((s) => t(`qy_hs_${s}`)).join(" · "))}</span></span>${may ? this.btn(`hmout:${x.site}`, t(out ? "qy_hm_back" : "qy_hm_out"), "soft", ` aria-label="${qvEsc(`${t(out ? "qy_hm_back" : "qy_hm_out")}: ${x.site}`)}"`) : ""}</li>`; }).join("")}</ul>${may ? `${this.btn("hmsave", t("qy_hm_save"), "main")}${this.btn("hmfine", t("qy_hm_fine"))}` : ""}`);
+    return this.card(t("qy_hm"), `<p><b>${qvEsc(t("qy_hm_got", { a: h.bad, b: h.all, c: this.c.day(h.since), d: this.c.day(h.until) }))}</b></p><p>${qvEsc(t("qy_hm_warn"))}</p>${h.read < h.of ? `<p class="qv-sub">${qvEsc(t("qy_hm_read", { a: h.read, b: h.of }))}</p>` : ""}<ul class="qv-list">${h.sites.slice(0, 50).map((x) => { const out = this.harmOut.has(x.site); return `<li class="qv-row"><span class="qv-main"><b>${qvEsc(qvApart(x.site))}</b><span>${qvEsc(x.signs.map((s) => t(`qy_hs_${s}`)).join(" · "))}</span></span>${may ? this.btn(`hmout:${x.site}`, t(out ? "qy_hm_back" : "qy_hm_out"), "soft", ` aria-label="${qvEsc(`${t(out ? "qy_hm_back" : "qy_hm_out")}: ${x.site}`)}"`) : ""}</li>`; }).join("")}</ul>${may ? `${this.btn("hmsave", t("qy_hm_save"), "main")}${this.btn("hmfine", t("qy_hm_keep"))}` : ""}`);
   }
   private proofCard(): string { const t = this.c.t, l = this.w.proofs; return l.length ? this.card(t("qy_px"), this.listOf(l.map((x) => ({ name: t(`qy_f_${x.part}`), text: `${t(`qy_pv_${x.answer}`)} · ${t("qy_pv_range", { a: this.c.num(x.low), b: this.c.num(x.high) })}` }))), t("qy_px_sub")) : ""; }
   private worthCard(): string { const l = this.worthRows(); return l.length ? this.card(this.c.t("qy_lq"), this.listOf(l.slice(0, 50), true)) : ""; }
@@ -401,7 +414,7 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
   private startCard(): string {
     const t = this.c.t, w = this.w, q = w.live, s = q.sites.get(w.site); if (!s || !this.can("prove")) return "";
     const steps: [done: boolean, title: string, body: string][] = [
-      [s.proven, t("qy_sh_prove"), `${s.mark ? `<p>${qvEsc(t("qy_sh_prove_how"))}</p>${this.code(`<meta name="lynkquery" content="${s.mark}">`, t("qy_add_code"))}` : ""}${s.proof === "waiting" ? `<p>${qvEsc(t("qy_sh_wait"))}</p>` : `${s.proof === "not_found" ? `<p>${qvEsc(t("qy_sh_not"))}</p>` : ""}${s.mark ? this.btn("prove", t("qy_sh_prove_do"), "main") : `<p>${qvEsc(t("qy_moment"))}</p>`}`}`],
+      [s.proven, t("qy_sh_prove"), `${s.mark ? `<p>${qvEsc(t("qy_sh_prove_how"))}</p>${this.code(`<meta name="lynkquery" content="${s.mark}">`, t("qy_add_code"))}<p>${qvEsc(t("qy_sh_help"))}</p>` : ""}${s.proof === "waiting" ? `<p>${qvEsc(t("qy_sh_wait"))}</p>` : `${s.proof === "not_found" ? `<p>${qvEsc(t("qy_sh_not"))}</p>` : ""}${s.mark ? this.btn("prove", t("qy_sh_prove_do"), "main") : `<p>${qvEsc(t("qy_moment"))}</p>`}`}`],
       [w.report.last !== null || w.health !== null, t("qy_sh_check"), w.report.running ? "" : this.btn("check", t("qy_ck_do"))],
       [!!s.counter, t("qy_sh_count"), `<p>${qvEsc(t(s.proven ? "qy_came_sub" : "qy_why_prove_first"))}</p>${s.proven ? this.btn("counter:on", t("qy_sh_count_do"), "main") : ""}`],
       [q.followed(w.site).length > 0, t("qy_sh_words"), this.btn("go:setup", t("qy_p_setup"))],
@@ -462,7 +475,7 @@ ${this.card(t("qy_try"), `<label class="qv-field"><span>${qvEsc(t("qy_try_label"
     const c = this.cleaned; return `<div class="qv-cols">${this.card(t("qy_searches"), `${this.filters()}${rows ? `<ul class="qv-list">${rows}</ul>` : `<p>${qvEsc(t("qy_nothing"))}</p>`}${all.length > 12 ? this.btn("all", t(this.all ? "qy_fewer" : "qy_see_all")) : ""}`, `${t("qy_searches_sub")} ${t("qy_hd_how")}`)}
 ${this.card(t("qy_forecast"), `<div class="qv-two"><label class="qv-field"><span>${qvEsc(t("qy_budget"))}</span><input inputmode="decimal" id="qin-budget" data-in="qin-budget" data-qin="budget" aria-label="${qvEsc(t("qy_budget"))}" value="${qvEsc(this.f["budget"])}" placeholder="${this.c.num(320)}"></label><label class="qv-field"><span>${qvEsc(t("qy_sales"))}</span><input inputmode="numeric" id="qin-sales" data-in="qin-sales" data-qin="sales" aria-label="${qvEsc(t("qy_sales"))}" value="${qvEsc(this.f["sales"])}" placeholder="${this.c.num(3)}"></label><label class="qv-field"><span>${qvEsc(t("qy_ctr"))}</span><input inputmode="numeric" id="qin-ctr" data-in="qin-ctr" data-qin="ctr" aria-label="${qvEsc(t("qy_ctr"))}" value="${qvEsc(this.f["ctr"] ?? "")}" placeholder="${this.c.num(4)}"></label></div>${this.btn("sum", t("qy_work_out"), "main")}${!plan.length ? `<p>${qvEsc(t("qy_ad_need"))}</p>` : fc ? `<dl class="qv-dl"><div><dt>${qvEsc(t("qy_clicks"))}</dt><dd>${this.c.num(fc.clicks)}</dd></div><div><dt>${qvEsc(t("qy_cost"))}</dt><dd>${this.c.money(fc.cost)}</dd></div><div><dt>${qvEsc(t("qy_orders"))}</dt><dd>${this.c.num(fc.orders)}</dd></div><div><dt>${qvEsc(t("qy_each"))}</dt><dd>${fc.per_order === null ? qvEsc(t("qy_no_data")) : this.c.money(fc.per_order)}</dd></div></dl><p class="qv-sub">${qvEsc(t("qy_estimate", { a: this.c.num(fc.low_clicks), b: this.c.num(fc.high_clicks) }))}</p>${this.btn("advert", t("qy_ad_do"))}` : `<p class="qv-note bad">${qvEsc(t("qy_whole"))}</p>`}`, t("qy_forecast_sub"))}
 ${this.card(t("qy_groups"), `<ul class="qv-list">${g.map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.head)}</b><span>${x.words.length > 1 ? qvEsc(t("qy_with", { w: x.words.slice(1).join(", ") })) : qvEsc(t("qy_alone"))}</span></span></li>`).join("")}</ul>`, t("qy_groups_sub"))}
-${this.freeCard()}${this.learnCard()}${this.risingCard()}${this.calCard()}${this.topicCard()}${this.reviewCard()}
+${this.meaningsCard()}${this.freeCard()}${this.learnCard()}${this.risingCard()}${this.calCard()}${this.topicCard()}${this.reviewCard()}
 ${this.wordCards()}
 ${this.planCard()}
 ${this.textCard()}
