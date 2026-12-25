@@ -7,7 +7,7 @@ import type { AdArea, AdAreaCtx, AdAreaRow, AdSays, AdSent, AdSide } from "./ada
 
 export interface AdButtonLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; locale: string; money: (cents: number) => string; btn: { primary: string; secondary: string } }
 /** What the page around it knows: the plan and what is connected, the advert written so far, the ready formats, the money paid ahead, own results. */
-export interface AdButtonHost { ctx: () => AdAreaCtx; brief: () => AdBrief; ready: () => string[]; own: () => string[]; goal: () => string; paid: () => number; known: () => Record<string, number[]>; owner: () => boolean; guess: (cents: Record<string, number>, days: number) => { low: number; high: number } | null; right: () => [number, number]; index: () => number }
+export interface AdButtonHost { ctx: () => AdAreaCtx; brief: () => AdBrief; ready: () => string[]; own: () => string[]; goal: () => string; paid: () => number; known: () => Record<string, number[]>; owner: () => boolean; guess: (cents: Record<string, number>, days: number) => { low: number; high: number } | null; right: () => [number, number]; index: () => number; preview: (L: AdButtonLook, area: AdArea) => string }
 export interface AdButtonShare { cents: Record<string, number>; later: string[]; pay: number; sent: Record<string, AdSent> }
 /** A set of ticks the business keeps under a name; ticks themselves are kept as what was unticked, so a new area comes by itself. */
 export interface AdButtonSet { name: string; side: AdSide; off: string[] }
@@ -25,9 +25,9 @@ const AB_WHY: Readonly<Record<string, string>> = { locked: "adp_b_locked", own: 
 const AB_NEED: Readonly<Record<string, string>> = { words: "adp_words", photo: "adp_photo", cards: "adp_cards", video: "adp_video", products: "adp_products" };
 
 export class AdButtonPage {
-  side: AdSide = "all"; off: string[] = []; open = ""; find = ""; sets: AdButtonSet[] = []; locked: string[] = []; locking = false; say = ""; saying: "" | "check" | "none" = ""; name = ""; how = false; much: Record<string, string> = {}; private before = ""; private now = "";
+  side: AdSide = "all"; off: string[] = []; open = ""; find = ""; sets: AdButtonSet[] = []; locked: string[] = []; locking = false; say = ""; saying: "" | "check" | "none" = ""; name = ""; how = false; much: Record<string, string> = {}; looking = ""; private before = ""; private now = "";
   constructor(private h: AdButtonHost, readonly areas: readonly AdArea[] = adAreas()) {}
-  fresh(): void { this.side = "all"; this.off = []; this.open = this.find = this.say = this.saying = this.name = ""; this.locking = this.how = false; this.much = {}; this.before = this.now = ""; }
+  fresh(): void { this.side = "all"; this.off = []; this.open = this.find = this.say = this.saying = this.name = ""; this.locking = this.how = false; this.much = {}; this.before = this.now = this.looking = ""; }
   held(): { side: AdSide; off: string[] } { return { side: this.side, off: [...this.off] }; }
   take(x: { side?: AdSide; off?: string[] }): void { this.side = AB_SIDES.includes(x.side ?? "all") ? x.side ?? "all" : "all"; this.off = (x.off ?? []).filter((a) => typeof a === "string"); }
   rows(): AdAreaRow[] { return adAreaRows(this.areas, this.h.brief(), { ...this.h.ctx(), locked: this.locked }, this.off); }
@@ -46,6 +46,7 @@ export class AdButtonPage {
     if (w === "o_b_side" && v in AB_SIDE) { this.side = v as AdSide; this.before = ""; return true; }
     if (w === "o_b_much") { const [k, m] = v.split("."); if (k && m && m in AD_AREAS.much) this.much[k] = m; return true; }
     if (w === "o_b_open") { this.open = this.open === v ? "" : v; return true; }
+    if (w === "o_b_look") { this.looking = this.looking === v ? "" : v; return true; }
     if (w === "o_b_how") { this.how = !this.how; return true; }
     if (w === "o_b_locking") { this.locking = !this.locking && this.h.owner(); return true; }
     if (w === "o_b_tick") {
@@ -97,7 +98,7 @@ export class AdButtonPage {
     const area = (r: AdAreaRow): string => {
       const id = `ab_${r.id.replace(":", "_")}`, no = this.locking ? r.why === "own" : Boolean(r.why), on = this.locking ? this.locked.includes(r.id) : r.on, sub = no || r.why ? this.why(L, r) : state?.(r.id) || (goal[this.areas.find((a) => a.id === r.id)!.platform] === 0 ? t("adp_b_good") : "");
       const box = no ? '<span class="ad-tick ad-notick">' : `<label class="ad-tick" for="${id}"><input type="checkbox" id="${id}" data-act="adp:o_b_tick:${esc(r.id)}"${on ? " checked" : ""}>`;      // what cannot be used has its reason and no tick
-      return `<li>${box}<span class="sv-main"><span class="sv-nm"${this.areas.find((a) => a.id === r.id)!.name ? ' data-names="off"' : ""}>${esc(this.placeName(t, r.id))}</span>${sub ? `<span class="sv-sub">${esc(sub)}</span>` : ""}</span>${no ? "</span>" : "</label>"}${r.why === "join" && !this.locking ? `<button type="button" class="${L.btn.secondary}" data-act="adp:o_b_join:${esc(this.areas.find((a) => a.id === r.id)!.platform)}">${esc(t("adp_b_connect"))}</button>` : ""}</li>`;
+      return `<li>${box}<span class="sv-main"><span class="sv-nm"${this.areas.find((a) => a.id === r.id)!.name ? ' data-names="off"' : ""}>${esc(this.placeName(t, r.id))}</span>${sub ? `<span class="sv-sub">${esc(sub)}</span>` : ""}</span>${no ? "</span>" : "</label>"}${r.why === "join" && !this.locking ? `<button type="button" class="${L.btn.secondary}" data-act="adp:o_b_join:${esc(this.areas.find((a) => a.id === r.id)!.platform)}">${esc(t("adp_b_connect"))}</button>` : ""}${r.on && !this.locking && !state ? `<button type="button" class="${L.btn.secondary}" aria-expanded="${this.looking === r.id}" aria-label="${esc(`${t("adp_looks")}: ${this.placeName(t, r.id)}`)}" data-act="adp:o_b_look:${esc(r.id)}">${esc(t("adp_looks"))}</button>${this.looking === r.id ? `<div class="ad-look">${this.h.preview(L, this.areas.find((a) => a.id === r.id)!)}</div>` : ""}` : ""}</li>`;
     };
     return `<label class="sv-field" for="abFind"><span>${esc(t("adp_find"))}</span><input class="text" id="abFind" type="search" data-in="adp:o_b_find" data-recents="ad_areas" placeholder="${esc(t("adp_a_receipt"))}" value="${esc(this.find)}" autocomplete="off"></label>
       ${groups.length ? `<ul class="sv-rows ad-areas">${groups.map(({ g, rows: rs, no }) => {

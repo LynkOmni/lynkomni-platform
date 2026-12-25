@@ -7,7 +7,7 @@ import { AD_GOALS, AD_KM, AD_LEAST, AD_OWN, adCampaignProblems, adPlatformOf, ad
 import type { AdCampaign, AdHours } from "./adcampaign.js";
 import { AD_FORMATS } from "./adformats.generated.js";
 import { adNewcomer } from "./adareas.js";
-import type { AdSent, AdSide } from "./adareas.js";
+import type { AdArea, AdSent, AdSide } from "./adareas.js";
 import { AdButtonPage } from "./adbuttonview.js";
 import { AD_TEST, adGuess, adGuessCheck, adKnown, adPairs, adVerdict } from "./adlearn.js";
 import type { AdKnown, AdPair } from "./adlearn.js";
@@ -27,6 +27,7 @@ import { AdReach, adSplit, adTruth } from "./adreach.js";
 import type { AdTruth } from "./adreach.js";
 import { adMediaHtml } from "./admediaview.js";
 import type { AdGood } from "./admediaview.js";
+import type { AdShape } from "./admedia.js";
 import { AdStudio } from "./adstudio.js";
 import type { StudioLook } from "./adstudio.js";
 import { AdTogether } from "./adtogetherview.js";
@@ -85,9 +86,9 @@ export class AdOut {
   inbox: AdInboxPage; control: AdControlPage; together: AdTogether; button: AdButtonPage; private seenAt = 0; private runs1: AdButtonPage;
   constructor(private h: AdoHost, private cents: (v: string) => number) {
     const ctx = { ctx: () => ({ plan: h.plan, live: adPlatforms().map((p) => p.id), mine: this.accounts, refused: [], on: true, locked: [] }), own: () => [...AD_OWN], paid: () => this.paidFree(), known: () => adKnown(this.runs(), h.today()) as unknown as Record<string, number[]>, owner: () => this.control.team.find((x) => x.id === "me")?.role !== "reader",
-      guess: (cents: Record<string, number>, days: number) => adGuess(adKnown(this.runs(), h.today()), cents, days), index: () => h.index?.(this.where) ?? 100, right: (): [number, number] => { const g = this.camps.filter((c) => c.known && this.is(c) === "off").map((c) => adGuessCheck(c.known!, Object.fromEntries(Object.entries(c.reach.p).map(([k, x]) => [k, x.spent])), c.results)).filter((x) => x !== null); return [g.filter((x) => x!.low <= x!.got && x!.got <= x!.high).length, g.length]; } };
+      guess: (cents: Record<string, number>, days: number) => adGuess(adKnown(this.runs(), h.today()), cents, days), index: () => h.index?.(this.where) ?? 100, preview: (): string => "", right: (): [number, number] => { const g = this.camps.filter((c) => c.known && this.is(c) === "off").map((c) => adGuessCheck(c.known!, Object.fromEntries(Object.entries(c.reach.p).map(([k, x]) => [k, x.spent])), c.results)).filter((x) => x !== null); return [g.filter((x) => x!.low <= x!.got && x!.got <= x!.high).length, g.length]; } };
     const said = (): AdBrief => { const b = this.brief(); return this.text.trim() ? b : { ...b, words: { ...b.words, text: ["…"], headline: ["…"], description: ["…"], long_headline: ["…"] } }; };      // before the words are written the list shows what words will open
-    this.button = new AdButtonPage({ ...ctx, brief: said, ready: () => { const b = said(); return this.places().flatMap((k) => this.fit(k, b).ready); }, goal: () => (this.quick ? "visits" : this.goal) });
+    this.button = new AdButtonPage({ ...ctx, brief: said, ready: () => { const b = said(); return this.places().flatMap((k) => this.fit(k, b).ready); }, goal: () => (this.quick ? "visits" : this.goal), preview: (_, a) => this.lookHtml(a) });
     this.runs1 = new AdButtonPage({ ...ctx, brief: () => this.camps.find((c) => c.id === this.open)?.brief ?? this.brief(), ready: () => { const c = this.camps.find((x) => x.id === this.open); return c ? this.places().flatMap((k) => this.fit(k, c.brief).ready) : []; }, goal: () => this.camps.find((c) => c.id === this.open)?.c?.goal ?? "visits" });
      this.inbox = new AdInboxPage({ now: () => Date.now() / 1000, platform: (k) => this.name_(k), campaign: (id) => this.camps.find((c) => c.id === id)?.name ?? "", ask: (fn) => { if (h.practice) h.later(fn); }, log: h.log });
     this.together = new AdTogether({ today: h.today, spent: (id) => { const c = this.camps.find((x) => x.id === id); return c ? this.spent(c) : 0; }, name: (id) => this.camps.find((x) => x.id === id)?.name ?? "", cents, ask: (fn) => { if (h.practice) h.later(fn); }, log: h.log }, "me");
@@ -198,6 +199,12 @@ export class AdOut {
     const orders: Record<string, [number, number]> = {}; for (const c of this.camps) for (const [k, r] of Object.entries(c.truth?.platforms ?? {})) { const o = (orders[adPlatformOf(k)] ??= [0, 0]); o[0] += r.counted; o[1] += r.claimed; }
     const r = adResultsHtml(L, { runs: this.camps.map((c) => ({ id: c.id, days: c.days ?? {} })), names: Object.fromEntries(this.camps.map((c) => [c.id, c.name])), today: this.h.today(), span: this.span, orders, platform: (k) => this.name_(k), money: this.money, spent: Object.fromEntries(this.camps.map((c) => [c.id, this.spent(c)])), path: Object.assign({}, ...this.camps.map((c) => c.path ?? {})) as Record<string, AdPathRow> }); this.doc = r.doc;
     return `<p class="sv-btns">${this.btn(L, "o_page:list", "adp_back")}</p><h2>${L.esc(L.t("adp_o_results"))}</h2>${this.h.practice ? `<p class="sv-note sv-sample">${L.esc(L.t("adp_o_practice"))}</p>` : ""}${r.html}`;
+  }
+  /** The ad as this place would draw it: a line on a receipt, a wide picture on a screen, a card elsewhere; an outside platform in the shape of its format. */
+  private lookHtml(a: AdArea): string {
+    const L = this.look; if (!L) return ""; const m = this.studio.media(), words = this.text.trim() || L.t("adp_x_bread"), sent = this.button.sent()[a.platform], f = sent?.formats[0], shapes = f ? adFormatRow(f).shapes : [], shape: AdShape = a.stream === "receipts" ? "square" : a.stream === "screens" ? "wide" : a.side === "in" ? "square" : (["square", "card", "wide", "tall"] as const).find((s) => shapes.includes(s)) ?? "square";
+    const pic = a.stream === "receipts" || (f && !shapes.length) ? "" : adMediaHtml(L, m, shape, this.h.products?.() ?? []), head = this.head.trim();
+    return a.stream === "receipts" ? `<p class="ad-line"><span class="ad-label">${L.esc(L.t("adp_sponsored"))}</span> <span dir="auto" data-names="off">${L.esc(words)}</span></p>` : `<aside class="ad-slot"><span class="ad-label">${L.esc(L.t("adp_sponsored"))}</span>${a.side === "out" && head ? `<p dir="auto" data-names="off"><strong>${L.esc(head)}</strong></p>` : ""}${pic}<p class="ad-text" dir="auto" data-names="off">${L.esc(words)}</p></aside>`;
   }
   private sidesHtml(L: AdoLook): string {
     const n = this.quick ? (/^\d+$/.test(this.long.trim()) ? Number(this.long) : 1) : adoDay(this.last) - adoDay(this.first) + 1; if (this.h.online()) this.seenAt = Date.now();
@@ -416,7 +423,7 @@ export class AdOut {
     if (w === "o_back") { if (this.form) this.form = false; else this.open = ""; return true; }
     if (w === "o_open") { this.open = v; return true; }
     if (w === "o_b_join") { this.join(v); return true; }
-    if (w === "o_b_open" || w === "o_b_how" || (this.form && w.startsWith("o_b_"))) return (this.form ? this.button : this.runs1).act(w, v, t);
+    if (w === "o_b_open" || w === "o_b_how" || w === "o_b_look" || (this.form && w.startsWith("o_b_"))) return (this.form ? this.button : this.runs1).act(w, v, t);
     if (w === "o_check") {
       const known: Record<string, string> = {}; for (const k of this.places()) for (const n of [k, ...this.name_(k).split(",")]) known[n.trim().toLowerCase()] = k;
       this.report = adRows(this.bring, known, this.h.today()); if (!this.report.length) { this.report = null; this.wrong = [{ field: "adoBring", text: t("adp_e_words") }]; } return true;
