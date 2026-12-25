@@ -501,5 +501,16 @@
  "mp_w_from": "Finished trips on days like this: {n}.",
  "mp_w_market": "Market day today",
  "mp_w_wait": "Usual wait here: {time}. Vehicles counted: {n}.",
- "mp_w_sample": "Sample trips."
+ "mp_w_sample": "Sample trips.",
+ "mp_tr": "Traffic",
+ "mp_tr_flow": "Flowing",
+ "mp_tr_slow": "Slow",
+ "mp_tr_heavy": "Very slow",
+ "mp_tr_none": "No traffic news here yet.",
+ "mp_tr_sample": "Sample",
+ "mp_tr_note": "A road shows only after {n} or more vehicles passed in the last {m} minutes. Nobody sees who they were.",
+ "mp_tr_share": "Share my speed",
+ "mp_tr_what": "Only the road and its speed are sent while you are guided, never your name.",
+ "mp_sure": "Confirmed roads only",
+ "mp_sure_m": "Not confirmed: {km}"
 }

@@ -8,7 +8,8 @@ import type { MpWorld } from "../src/mapgeo.js";
 import { LiveMap, MpHistory, mpDiffer, mpOpen } from "../src/maplive.js";
 import { mpFold } from "../src/mapgeo.js";
 import { MpGuide, MpNet, mpNews } from "../src/mapnet.js";
-import { mpFlow, mpIn, mpNewRoads, mpOut, mpPass, mpRideTo, mpSay, mpUsual } from "../src/mapwork.js";
+import { mpFlow } from "../src/maptraffic.js";
+import { mpIn, mpNewRoads, mpOut, mpPass, mpRideTo, mpSay, mpUsual } from "../src/mapwork.js";
 import { MAP_REG } from "../src/map.generated.js";
 import type { LocPlace } from "../src/location.js";
 

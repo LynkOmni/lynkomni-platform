@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
+ "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
  "texts": {
   "hub_act_add_keys": "کیلي ورزیاتې شوې",
   "hub_act_add_provider": "چمتو کوونکی ورزیات شو",
@@ -262,6 +262,7 @@
   "hub_slot_tap_to_pay": "په تلیفون لمس سره تادیه",
   "hub_slot_tax_filing": "د مالیې د اظهارنامو سپارل",
   "hub_slot_toll_network": "د سړک د محصول شبکې",
+  "hub_slot_traffic_data": "ژوندۍ ګڼه ګوڼه",
   "hub_slot_transport_data": "د کښتیو د ځای او الوتنو د حالت معلومات",
   "hub_slot_travel_activities_supplier": "د فعالیتونو عرضه کوونکی",
   "hub_slot_travel_cover_partner": "د سفر بیمه شریک",

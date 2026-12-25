@@ -180,7 +180,8 @@
   {
    "id": "lynkmap",
    "slots": [
-    "geo_lookup"
+    "geo_lookup",
+    "traffic_data"
    ]
   },
   {

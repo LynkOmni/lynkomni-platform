@@ -519,6 +519,33 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_live_traffic_and_confirmed_roads(self):
+        """MAP: the traffic of every map, in words and widths as well as colours; the way says what traffic adds; a speed is shared only after a yes."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            at = lambda k: (pg.evaluate("k=>document.querySelector(`#stateButtons [data-state='${k}']`).click()", k), pg.wait_for_timeout(1500))
+            at("route")
+            self.assertEqual(pg.locator(".mp-jam").count(), 0, "off until it is asked for")
+            self.assertNotIn("Traffic:", pg.inner_text(".mp-panel"))
+            at("traffic")
+            self.assertEqual(pg.inner_text(".mp-jam").split("\n"), ["Flowing", "Slow", "Very slow", "Sample"])
+            self.assertRegex(pg.inner_text(".mp-panel"), r"Traffic: \+\d+ min")
+            pg.click('[data-act="map:sure"]')
+            self.assertEqual(pg.get_attribute('[data-act="map:sure"]', "aria-pressed"), "true")
+            self.assertGreater(pg.locator(".mp-opt").count(), 0, "every road of the sample map is a confirmed one")
+            at("style")
+            self.assertIn("5 or more vehicles passed in the last 15 minutes", pg.inner_text(".mp-panel"))
+            self.assertEqual(pg.get_attribute('[data-act="map:speed"]', "aria-pressed"), "false")
+            pg.click('[data-act="map:speed"]')
+            self.assertEqual(pg.get_attribute('[data-act="map:speed"]', "aria-pressed"), "true")
+            b.close()
+        self.assertEqual(errs, [])
+
 
 if __name__ == "__main__":
     unittest.main()

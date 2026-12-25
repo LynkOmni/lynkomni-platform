@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
+ "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
  "texts": {
   "hub_act_add_keys": "چابیاں شامل ہوئیں",
   "hub_act_add_provider": "فراہم کنندہ شامل ہو گیا",
@@ -262,6 +262,7 @@
   "hub_slot_tap_to_pay": "فون سے چھو کر ادائیگی",
   "hub_slot_tax_filing": "ٹیکس گوشوارے جمع کرانا",
   "hub_slot_toll_network": "ٹول نیٹ ورک",
+  "hub_slot_traffic_data": "لائیو ٹریفک",
   "hub_slot_transport_data": "جہازوں کے مقام اور پروازوں کی حالت کا ڈیٹا",
   "hub_slot_travel_activities_supplier": "سرگرمیوں کا سپلائر",
   "hub_slot_travel_cover_partner": "سفری بیمہ شراکت دار",

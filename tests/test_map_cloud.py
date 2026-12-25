@@ -76,6 +76,26 @@ class OnThePlatform(unittest.TestCase):
         for bad in ((["ama"], 900), (["kofi"], 30), (["kofi"], 86_401)):
             with self.assertRaises(ValueError): self.c.share_me("ama", *bad, now=T0)
 
+    def test_traffic_needs_five_who_said_yes_keeps_nobody_and_is_gone_in_minutes(self):
+        self.assertFalse(self.c.passed("ama", "e1", True, "car", 5_000, now=T0)); box = [-1_300_000, 36_800_000, -1_200_000, 36_900_000]
+        for i in range(5): self.c.share_speed(f"p{i}")
+        for i in range(4): self.assertTrue(self.c.passed(f"p{i}", "e1", True, "car", 5_000 + i * 100, now=T0 + i))
+        self.c.passed("p0", "e1", True, "car", 5_050, now=T0 + 9); self.assertEqual(self.c.traffic("KE", box, ["e1"], now=T0 + 10), {})      # one person twice is still one
+        self.c.passed("p4", "e1", True, "bus", 9_000, now=T0 + 10); self.assertEqual(self.c.traffic("KE", box, ["e1"], now=T0 + 20), {"e1>big": {"mms": 5_200, "vehicles": 5, "age_s": 10, "source": "LynkOmni"}})
+        self.assertEqual(self.c.traffic("KE", box, ["e"], now=T0 + 20), {}); self.assertNotIn("p0", str(self.c.db.execute("select * from map_pass").fetchall()))
+        for bad in ((0, "car"), (60_001, "car"), (5_000, "walk"), (5.5, "car")): self.assertFalse(self.c.passed("p0", "e1", True, bad[1], bad[0], now=T0 + 20))
+        self.c.share_speed("p4", False); self.assertEqual(self.c.traffic("KE", box, ["e1"], now=T0 + 20), {}); self.c.passed("p1", "e2", False, "car", 5_000, now=T0 + 2_000)
+        self.assertEqual(self.c.db.execute("select count(*) from map_pass").fetchone()[0], 1)
+
+    def test_a_traffic_partner_fills_only_what_nobody_drove_and_only_once_signed(self):
+        from unittest import mock
+        from services import map_cloud as M
+        from services.movement_partners import SandboxTraffic
+        box, P = [-1_300_000, 36_800_000, -1_200_000, 36_900_000], SandboxTraffic(); self.assertEqual(self.c.traffic("KE", box, ["e1"], P, now=T0), {})
+        for i in range(5): self.c.share_speed(f"p{i}"); self.c.passed(f"p{i}", "e1", True, "car", 6_000, now=T0)
+        with mock.patch.object(M, "enabled", lambda c, x: x == "traffic_data"): got = self.c.traffic("KE", box, ["e1", "e2"], P, now=T0 + 5)
+        self.assertEqual({k: (v["mms"], v["source"]) for k, v in got.items()}, {"e1>big": (6_000, "LynkOmni"), "e2>big": (4_000, "Sample")}); self.assertFalse(P.speeds(5, 0, 1, 1, ["e1"], T0)["ok"])
+
     def test_a_closed_road_finds_the_planned_routes_that_use_it_and_fades(self):
         self.c.plan(self.m, "van-1", ["r1", "r2"]); self.c.plan(self.m, "van-2", ["r3"])
         self.assertEqual(self.c.report("ama", "r2", "flood", now=T0), "warns"); self.assertEqual(self.ran("lynkmap", "map-new-way"), [])

@@ -23,9 +23,9 @@ export interface MpRoad {
 }
 export interface MpVehicle { h_cm?: number; w_cm?: number; l_cm?: number; kg?: number; danger?: boolean; fuel_ml_km?: number; wh_km?: number; fuel_minor_l?: number; currency?: string }
 export interface MpReport { road: string; kind: MpReportKind; t: number; by: string; state: "warns" | "stands"; age_s?: number }
-export interface MpAsk { from: number; to: number; mode: MpMode; choice?: MpChoice; at: number; vehicle?: MpVehicle; news?: readonly MpReport[]; checked_only?: boolean; night?: boolean; avoid?: readonly string[] }
-export interface MpLeg { road: string; from: number; to: number; m: number; ms: number; wait_ms: number }
-export interface MpRoute { ok: true; legs: MpLeg[]; m: number; s: number; wait_s: number; arrive: number; tolls: { minor: number; currency: string }[]; fuel_ml: number | null; wh: number | null; cost: { minor: number; currency: string } | null; warned: MpReport[]; unsure_m: number; estimate: true }
+export interface MpAsk { from: number; to: number; mode: MpMode; choice?: MpChoice; at: number; vehicle?: MpVehicle; news?: readonly MpReport[]; checked_only?: boolean; night?: boolean; avoid?: readonly string[]; /** Live traffic: the speed on a road in one direction when it is reached (ts/src/maptraffic.ts), or null. */ flow?: (road: string, on: boolean, after_ms: number) => number | null }
+export interface MpLeg { road: string; from: number; to: number; m: number; ms: number; wait_ms: number; /** Of ms: how much of it is traffic now. */ slow_ms?: number }
+export interface MpRoute { ok: true; legs: MpLeg[]; m: number; s: number; wait_s: number; arrive: number; tolls: { minor: number; currency: string }[]; fuel_ml: number | null; wh: number | null; cost: { minor: number; currency: string } | null; warned: MpReport[]; unsure_m: number; /** How much longer the way takes because of traffic now. */ traffic_s?: number; estimate: true }
 export type MpNoRoute = { ok: false; why: "same_place" | "no_place" | "no_way" | "mode" };
 
 interface Arc { road: MpRoad; from: number; to: number; m: number; inB: number; outB: number }
@@ -95,6 +95,10 @@ export class MpNet {
     return best;
   }
 
+  /** The usual speed on a road in one direction (on: from its first end to its other), 0 where it may not be used. */
+  pace(road: string, on: boolean, mode: MpMode): number { const r = this.roads.get(road), a = r && (this.out.get(on ? r.a : r.b) ?? []).map((i) => this.arcs[i]!).find((x) => x.road.id === road && x.from === (on ? r.a : r.b)); return a ? this.speed(a, mode, {}) : 0; }
+  /** The line of a road, from its first end to its other. */
+  along(road: string): LocPlace[] { const r = this.roads.get(road)!; return [this.nodes.get(r.a)!.at, ...(r.via ?? []), this.nodes.get(r.b)!.at]; }
   /** Millimetres a second on this piece, 0 when this vehicle may not or cannot use it. */
   private speed(a: Arc, mode: MpMode, v: MpVehicle): number {
     const r = a.road, foot = mode === "walk" || mode === "wheelchair", top = mpKindOf[r.kind]![mode]!;
@@ -111,11 +115,11 @@ export class MpNet {
     const v = q.vehicle ?? {}, choice = q.choice ?? "fastest", w = MAP_REG.weights, rep = MAP_REG.reports, turn = MAP_REG.turn_s, foot = q.mode === "walk" || q.mode === "wheelchair", use = mpUse(q.mode);
     const news = new Map<string, MpReport[]>();
     for (const n of q.news ?? []) (news.get(n.road) ?? news.set(n.road, []).get(n.road)!).push(n);
-    const avoid = new Set(q.avoid ?? []), g = new Map<number, number>(), time = new Map<number, number>(), waits = new Map<number, number>(), spent = new Map<number, number>(), from = new Map<number, number>(), done = new Set<number>(), heap = new MpHeap();
+    const avoid = new Set(q.avoid ?? []), g = new Map<number, number>(), time = new Map<number, number>(), waits = new Map<number, number>(), spent = new Map<number, number>(), from = new Map<number, number>(), done = new Set<number>(), late = new Map<number, number>(), heap = new MpHeap();
     const relax = (i: number, prev: number, key: number, ms: number): void => {
       const a = this.arcs[i]!, r = a.road, s0 = this.speed(a, q.mode, v);
       if (!s0 || avoid.has(r.id) || (choice === "paved_only" && r.surface && r.surface !== "paved") || (q.checked_only && r.sure === "unsure")) return;
-      let s = s0, add = 0;
+      const f = foot ? null : q.flow?.(r.id, a.from === r.a, ms) ?? null, s1 = f ? Math.min(s0, f) : s0; let s = s1, add = 0;
       for (const n of news.get(r.id) ?? []) {
         const does = rep.kinds[n.kind].does;
         if (does === "blocks") { if (n.state === "stands") return; } else if (does === "slows") s = Math.min(s, Math.max(1, Math.floor((s0 * rep.slow_bp) / 10_000))); else add += rep.wait_s * 1000;
@@ -143,7 +147,7 @@ export class MpNet {
       else if (choice === "safest_at_night" && r.lit === false) cost = Math.round((cost * w.unlit_bp) / 10_000);
       else if (choice === "easiest") cost = Math.round((cost * (r.narrow || r.kind === "lane" ? w.narrow_easiest_bp : 10_000)) / 10_000) + (prev >= 0 && Math.abs(mpTurn(this.arcs[prev]!.outB, a.inB)) >= MAP_REG.navigate.turn_deg ? w.turn_easiest_s * 1000 : 0);
       const k = key + cost;
-      if (k < (g.get(i) ?? Infinity)) { g.set(i, k); time.set(i, t); waits.set(i, wait); spent.set(i, t - ms); from.set(i, prev); heap.push(k, i); }
+      if (k < (g.get(i) ?? Infinity)) { g.set(i, k); time.set(i, t); waits.set(i, wait); spent.set(i, t - ms); late.set(i, Math.max(0, go - Math.ceil((a.m * 1_000_000) / Math.min(s0, s === s1 ? s0 : s)))); from.set(i, prev); heap.push(k, i); }
     };
     for (const i of this.out.get(q.from) ?? []) relax(i, -1, 0, 0);
     let end = -1;
@@ -156,7 +160,7 @@ export class MpNet {
     }
     if (end < 0) return { ok: false, why: "no_way" };
     const legs: MpLeg[] = [];
-    for (let i = end; i >= 0; i = from.get(i)!) { const a = this.arcs[i]!; legs.unshift({ road: a.road.id, from: a.from, to: a.to, m: a.m, ms: spent.get(i)!, wait_ms: waits.get(i)! }); }
+    for (let i = end; i >= 0; i = from.get(i)!) { const a = this.arcs[i]!; legs.unshift({ road: a.road.id, from: a.from, to: a.to, m: a.m, ms: spent.get(i)!, wait_ms: waits.get(i)!, ...(late.get(i) ? { slow_ms: late.get(i)! } : {}) }); }
     return this.sum(legs, q);
   }
 
@@ -166,7 +170,7 @@ export class MpNet {
     const fuel = use && !v.wh_km ? Math.round((m * (v.fuel_ml_km ?? use.fuel_ml)) / 1000) : null, wh = v.wh_km ? Math.round((m * v.wh_km) / 1000) : null;
     const cost = fuel !== null && v.fuel_minor_l && v.currency && [...tolls.keys()].every((c) => c === v.currency) ? { minor: Math.round((fuel * v.fuel_minor_l) / 1000) + (tolls.get(v.currency) ?? 0), currency: v.currency } : null;
     const on = new Set(legs.map((l) => l.road));
-    return { ok: true, legs, m, s, wait_s: Math.round(legs.reduce((x, l) => x + l.wait_ms, 0) / 1000), arrive: q.at + s, tolls: [...tolls].map(([currency, minor]) => ({ minor, currency })), fuel_ml: fuel, wh, cost, warned: (q.news ?? []).filter((n) => on.has(n.road)), unsure_m: legs.reduce((x, l) => x + (this.roads.get(l.road)!.sure === "unsure" ? l.m : 0), 0), estimate: true };
+    return { ok: true, legs, m, s, wait_s: Math.round(legs.reduce((x, l) => x + l.wait_ms, 0) / 1000), arrive: q.at + s, tolls: [...tolls].map(([currency, minor]) => ({ minor, currency })), fuel_ml: fuel, wh, cost, warned: (q.news ?? []).filter((n) => on.has(n.road)), unsure_m: legs.reduce((x, l) => x + (this.roads.get(l.road)!.sure === "unsure" ? l.m : 0), 0), ...(legs.some((l) => l.slow_ms) ? { traffic_s: Math.round(legs.reduce((x, l) => x + (l.slow_ms ?? 0), 0) / 1000) } : {}), estimate: true };
   }
 
   /** Up to three different ways, each with what makes it different. */

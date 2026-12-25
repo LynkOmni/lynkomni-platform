@@ -2744,9 +2744,9 @@
     {
      "id": "live_traffic",
      "leader": "Live traffic from very many devices",
-     "lynkomni": "Not yet: speeds from LynkOmni's own vehicles from five up, a traffic partner per country",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Speeds now by road and direction from five vehicles up that chose to share them, on every map, in the route's time and round a jam; a partner per country joins once signed; proven on samples only",
+     "built": true,
+     "where": "ts/src/maptraffic.ts; services/map_cloud.py traffic"
     },
     {
      "id": "places",

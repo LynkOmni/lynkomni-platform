@@ -15,6 +15,23 @@ def place_ok(at):
             and abs(at[0]) <= 90_000_000 and abs(at[1]) <= 180_000_000)
 
 
+def flow(passes, now):
+    """Speeds now from [{road, by, t, mms}]: the middle speed of each road from enough different vehicles in the last minutes, each counted
+    once by its newest pass; nothing at all from too few (the same rule as ts/src/maptraffic.ts mpFlow)."""
+    R, per = MAP["learn"], {}
+    for p in passes:
+        if p["t"] <= now and now - p["t"] < R["speed_window_s"]:
+            was = per.setdefault(p["road"], {}).get(p["by"])
+            if was is None or was["t"] < p["t"]:
+                per[p["road"]][p["by"]] = p
+    out = {}
+    for road, by in per.items():
+        if len(by) >= R["min_vehicles"]:
+            v = sorted(p["mms"] for p in by.values())
+            out[road] = {"mms": v[len(v) // 2], "vehicles": len(by), "age_s": now - max(p["t"] for p in by.values())}
+    return out
+
+
 def road_news(raw, now):
     """The road reports that still count: [{road, kind, t, by, gone, checker}] -> [{road, kind, t, state: warns|stands, age_s}].
     One person warns; two different people, or a checker, make it stand; two saying it is gone end it; each kind fades by its age."""

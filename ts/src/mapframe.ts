@@ -9,6 +9,7 @@ import { mpScale } from "./mapdraw.js";
 import { MpScene } from "./mapdraw.js";
 import type { MpOver, MpPicture } from "./mapdraw.js";
 import { MAP_REG } from "./map.generated.js";
+import type { LiveTraffic, MtfLine } from "./maptraffic.js";
 import { MAP_STYLES } from "./mapstyle.generated.js";
 import { mpDecimal, mpFold, mpRead } from "./mapgeo.js";
 import type { MpStyle } from "./mapgeo.js";
@@ -22,6 +23,8 @@ import { locDistanceM } from "./location.js";
 import type { LocPlace } from "./location.js";
 
 export interface MfHost {
+  /** Live traffic from vehicles that share their speed; left out, the map shows its sample and says so. */
+  traffic?: () => LiveTraffic;
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; locale: () => string; lang: () => string; home: () => { country: string; zone: string };
   /** The device's door to its own position; left out, it is the real device. */
   door?: () => MwDoor; dark: () => boolean; still: () => boolean; now: () => number; font: string; facts?: (cc: string) => { name: string } | null;
@@ -33,7 +36,7 @@ export interface MfHit { name: string; by: string; at: LocPlace; zoom: number }
 export const MF_CITY: LocPlace = [-1_284_100, 36_821_900], MF_INNER: readonly MfEnd[] = [{ name: "Upper Hill", at: [-1_299_000, 36_816_000] }, { name: "Westlands", at: [-1_267_600, 36_810_800] }, { name: "Nairobi", at: MF_CITY }, { name: "Eastleigh", at: [-1_275_000, 36_850_000] }];
 /** The words that come through a name put together from a choice, kept with every page that has a map. */
 const MF_LOOKS: Readonly<Record<MpStyle, string>> = { standard: "mp_st_standard", light: "mp_st_light", dark: "mp_st_dark", satellite: "mp_st_satellite", terrain: "mp_st_terrain" };
-const MF_AIDS = [["contrast", "mp_z_contrast"], ["sun", "mp_z_sun"], ["data", "mp_z_data"]] as const;
+const MF_AIDS = [["contrast", "mp_z_contrast"], ["sun", "mp_z_sun"], ["data", "mp_z_data"], ["traffic", "mp_tr"]] as const, MF_JAM = [["flowing", "mp_tr_flow"], ["slow", "mp_tr_slow"], ["heavy", "mp_tr_heavy"]] as const;
 
 export abstract class MapFrame<H extends MfHost = MfHost> {
   protected el!: HTMLElement; protected ui!: MapUi; protected city = new MpScene({}); protected world: MpScene | null = null; protected lang = ""; protected wide_open = false; protected city_open = false;
@@ -53,6 +56,8 @@ export abstract class MapFrame<H extends MfHost = MfHost> {
   /** Tools a map has beyond the ones every map has. */
   protected moreTools(): string { return ""; }
   protected moreSays(): string { return ""; }
+  /** On LynkMap itself a person may share their own speed. */
+  protected jamMore(): string { return ""; }
   protected freed(): void { /* the person took the map in hand, or gave it back */ }
 
   // ---- words and figures, all in the reader's language and units
@@ -88,7 +93,14 @@ export abstract class MapFrame<H extends MfHost = MfHost> {
   protected tool(k: string, on: boolean): void { this.el.querySelector(`.mp-tools [data-act="map:${k}"]`)?.setAttribute("aria-pressed", String(on)); }
   protected picture(): void { if (this.aids.has("data")) return; const s = this.look(), src = this.h.pictures[s]; if (!src || this.pic[s]) return; const i = new Image(); i.onload = () => { const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const g = c.getContext("2d", { willReadFrequently: true }); if (!g) return; g.drawImage(i, 0, 0); this.pic[s] = { w: i.width, h: i.height, data: g.getImageData(0, 0, i.width, i.height).data }; this.ui.paint(); }; i.src = src; }
   /** What every map shows over the ground, whatever else it shows. */
-  protected always(): MpOver { return { grid: this.grid, grid_words: { equator: `${this.T("mp_equator")} 0°`, prime: `${this.T("mp_prime")} 0°` }, night_at: this.night ? this.h.now() : null, credit: false, bold: this.aids.has("contrast") || this.aids.has("sun") }; }
+  protected always(): MpOver { return { grid: this.grid, grid_words: { equator: `${this.T("mp_equator")} 0°`, prime: `${this.T("mp_prime")} 0°` }, night_at: this.night ? this.h.now() : null, credit: false, bold: this.aids.has("contrast") || this.aids.has("sun"), ...(this.jams ? { traffic: this.jam_lines() } : {}) }; }
+  // ---- live traffic: the same on every map of every service
+  protected get jams(): boolean { return this.aids.has("traffic"); }
+  protected flow(): LiveTraffic { return this.h.traffic?.() ?? this.land.traffic(this.h.now()); }
+  private jam: { min: number; lines: readonly MtfLine[] } | null = null;
+  protected jam_lines(): readonly MtfLine[] { if (!this.city_open) return []; const min = Math.floor(this.h.now() / 60); if (this.jam?.min !== min) this.jam = { min, lines: this.flow().lines(this.land.city().net, "car", this.h.now()) }; return this.jam.lines; }
+  /** What the traffic colours mean, in words and widths too. */
+  private jamKey(): string { if (!this.jams || this.ui.cam.zoom < 10) return ""; return `<div class="mp-jam">${this.jam_lines().length ? MF_JAM.map(([k, w]) => `<span><i data-jam="${k}" style="--jam:${MAP_STYLES.standard[k]}"></i>${this.X(w)}</span>`).join("") : `<span>${this.X("mp_tr_none")}</span>`}${this.h.traffic ? "" : `<em>${this.X("mp_tr_sample")}</em>`}</div>`; }
   protected moved(): void {
     const c = this.ui.cam, p = c.pad ?? { top: 0, right: 0, bottom: 0, left: 0 }, x = this.q(".mp-cross").style; x.left = `${(p.left + c.w - p.right) / 2}px`; x.top = `${(p.top + c.h - p.bottom) / 2}px`;
     this.tool("tilt", c.tilt > 5); this.q(".mp-xy").textContent = `\u2066${mpDecimal(c.at, 5)} · ${this.num(c.zoom, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}×\u2069`; if (!this.wide_open && c.zoom > 5.5) this.widen();
@@ -100,10 +112,10 @@ export abstract class MapFrame<H extends MfHost = MfHost> {
   private last_says = "";
   /** The source line, the scale and what the map has to tell. The scale is left out on the globe, where one length is not true everywhere. */
   protected says(): void {
-    const c = this.ui.cam, far = c.zoom < 4 || c.tilt > 5, s = far ? null : mpScale(c, this.mi, 90), html = `<div class="mp-credit">${this.h.esc(MAP_REG.credit)}</div>${s ? `<div class="mp-scale"><i style="inline-size:${s.px}px"></i><b dir="auto">${this.h.esc(this.unit(s.value, { m: "meter", km: "kilometer", ft: "foot", mi: "mile" }[s.unit]))}</b></div>` : ""}${this.moreSays()}`;
+    const c = this.ui.cam, far = c.zoom < 4 || c.tilt > 5, s = far ? null : mpScale(c, this.mi, 90), html = `<div class="mp-credit">${this.h.esc(MAP_REG.credit)}</div>${s ? `<div class="mp-scale"><i style="inline-size:${s.px}px"></i><b dir="auto">${this.h.esc(this.unit(s.value, { m: "meter", km: "kilometer", ft: "foot", mi: "mile" }[s.unit]))}</b></div>` : ""}${this.jamKey()}${this.moreSays()}`;
     if (html !== this.last_says) { this.last_says = html; this.q(".mp-says").innerHTML = html; }
   }
-  protected stylesHtml(): string { return `<h2>${this.X("mp_style")}</h2><div class="mp-looks">${(Object.keys(MAP_STYLES) as MpStyle[]).map((k) => { const s = MAP_STYLES[k]; return `<button type="button" class="mp-look" data-act="map:style:${k}" aria-pressed="${this.look() === k}"><svg viewBox="0 0 96 56" aria-hidden="true" preserveAspectRatio="none"><rect width="96" height="56" fill="${s.land}"/><path d="M0 0h52L18 56H0z" fill="${s.sea}"/><path d="M96 0v22L74 0z" fill="${s.park}"/><path d="M30 56L78 0" stroke="${s.main}" stroke-width="7" fill="none"/><path d="M52 24l44 20" stroke="${s.min}" stroke-width="4" fill="none"/></svg>${this.X(MF_LOOKS[k])}</button>`; }).join("")}</div><div class="mp-row">${MF_AIDS.map(([k, w]) => this.btn(`aid:${k}`, this.T(w), { on: this.aids.has(k) })).join("")}</div><div class="mp-row">${this.btn("style:", this.T("mp_auto"), { on: !this.style })}${this.btn("look", this.T("mp_close"), { main: true })}</div>`; }
+  protected stylesHtml(): string { return `<h2>${this.X("mp_style")}</h2><div class="mp-looks">${(Object.keys(MAP_STYLES) as MpStyle[]).map((k) => { const s = MAP_STYLES[k]; return `<button type="button" class="mp-look" data-act="map:style:${k}" aria-pressed="${this.look() === k}"><svg viewBox="0 0 96 56" aria-hidden="true" preserveAspectRatio="none"><rect width="96" height="56" fill="${s.land}"/><path d="M0 0h52L18 56H0z" fill="${s.sea}"/><path d="M96 0v22L74 0z" fill="${s.park}"/><path d="M30 56L78 0" stroke="${s.main}" stroke-width="7" fill="none"/><path d="M52 24l44 20" stroke="${s.min}" stroke-width="4" fill="none"/></svg>${this.X(MF_LOOKS[k])}</button>`; }).join("")}</div><div class="mp-row">${MF_AIDS.map(([k, w]) => this.btn(`aid:${k}`, this.T(w), { on: this.aids.has(k) })).join("")}</div>${this.jams ? `<p class="mp-sub">${this.X("mp_tr_note", { n: this.num(MAP_REG.learn.min_vehicles), m: this.num(MAP_REG.learn.speed_window_s / 60) })}</p>${this.jamMore()}` : ""}<div class="mp-row">${this.btn("style:", this.T("mp_auto"), { on: !this.style })}${this.btn("look", this.T("mp_close"), { main: true })}</div>`; }
 
   // ---- search: coordinates in any writing, countries, towns, parts of the city and streets
   protected search(): void {

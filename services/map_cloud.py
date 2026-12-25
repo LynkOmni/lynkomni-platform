@@ -10,6 +10,7 @@ import time
 import uuid
 
 from core import map_rules as R
+from core.regions import enabled
 from core.secrethash import lookup_digest
 
 DESK = "lynkmap"          # the map itself: names, road news and corrections belong to no business
@@ -29,6 +30,8 @@ class MapCloud:
         create table if not exists map_link(digest text primary key, owner text, place_id text, ends integer, off integer);
         create table if not exists map_share(share_id text primary key, who text, viewers text, ends integer, off integer);
         create table if not exists map_report(road text, kind text, t integer, by_digest text, gone integer, checker integer);
+        create table if not exists map_pass(road text, by_digest text, t integer, mms integer);
+        create table if not exists map_helps(who text primary key);
         create table if not exists map_route(owner text, route_id text, roads text, primary key(owner, route_id));
         create table if not exists map_fix(fix_id text primary key, target text, kind text, words_ref text, by_digest text, state text, sent integer, decided_by text);
         create table if not exists map_name(change_id text primary key, place text, kind text, lang text, text text, from_day text, source text, by_digest text, said integer, checks text, state text, live_at integer);
@@ -176,6 +179,33 @@ class MapCloud:
         n = s.db.execute("update map_share set off=1 where share_id=? and who=? and off=0", (share_id, who)).rowcount; s.db.commit()
         s.last.pop(share_id, None) if n else None
         return bool(n)
+
+    # ---- live traffic: a road, its direction and a speed, from those who said yes; never who, never a position, and gone within minutes
+    def share_speed(s, who, on=True):
+        """A person's yes, or a business's for its own vehicles; taking it back also takes back what was sent."""
+        if on: s.db.execute("insert or ignore into map_helps values(?)", (who,))
+        else:
+            s.db.execute("delete from map_helps where who=?", (who,)); s.db.execute("delete from map_pass where by_digest=?", (lookup_digest(who),))
+        s.db.commit(); return bool(on)
+
+    def passed(s, who, road, on, mode, mms, now=None):
+        """One road driven from end to end. False without a yes or for a speed that cannot be true. An account counts once, however many trips."""
+        T, t = R.MAP["traffic"], _now(now); g = next((k for k, v in T["groups"].items() if mode in v), None)
+        s.db.execute("delete from map_pass where t <= ?", (t - R.MAP["learn"]["speed_window_s"],)); s.db.commit()
+        if not g or not isinstance(road, str) or not road or type(mms) is not int or not 0 < mms <= T["most_mms"]: return False
+        if not s.db.execute("select 1 from map_helps where who=?", (who,)).fetchone(): return False
+        s.db.execute("insert into map_pass values(?,?,?,?)", (f"{road}{'>' if on else '<'}{g}", lookup_digest(who), t, mms)); s.db.commit(); return True
+
+    def traffic(s, country, box, roads, partner=None, now=None):
+        """Speeds for the roads of an area: LynkOmni's own first, the signed partner's for the rest, each with its source and age."""
+        t = _now(now); own = R.flow([dict(zip(("road", "by", "t", "mms"), r)) for r in s.db.execute("select road, by_digest, t, mms from map_pass")], t)
+        want = {f"{r}{d}" for r in roads for d in "<>"}; out = {k: {**v, "source": "LynkOmni"} for k, v in own.items() if any(k.startswith(w) for w in want)}
+        if partner is not None and enabled(country, "traffic_data"):
+            a = partner.speeds(*box, list(roads), t)
+            for x in a.get("speeds", []) if a.get("ok") else []:
+                k = f"{x['road']}{'>' if x['on'] else '<'}big"
+                if type(x["mms"]) is int and x["mms"] > 0: out.setdefault(k, {"mms": x["mms"], "vehicles": None, "age_s": max(0, t - a["made"]), "source": a["source"]})
+        return out
 
     # ---- road news
     def report(s, by, road, kind, gone=False, checker=False, now=None):
