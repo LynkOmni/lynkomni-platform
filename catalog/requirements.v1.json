@@ -14809,7 +14809,7 @@
   {
    "id": "RWD-04",
    "title": "Half a basket comes back",
-   "does": "60.00 with double points: 60 + 60. Two refunds of 15.00 each take a quarter: 15 + 15, twice. She had spent 100, so 20 left − 30 leaves 10 owed, never money; the next 30.00 (60 points) pays it.",
+   "does": "60.00 with double points: 60 + 60. Two refunds of 15.00 each take a quarter: 15 + 15, twice. She had spent 100, so 20 left − 30 leaves 10 owed, then 40, never money; the next 30.00 (60 points) pays it and leaves 20.",
    "products": [
     "lynkrewards"
    ],
@@ -14912,7 +14912,7 @@
   },
   {
    "id": "RWD-12",
-   "title": "Three hundred queue for twenty bags",
+   "title": "Twenty five ask for twenty bags",
    "does": "20 bags, one each, for Silver and up. 25 Silver members ask: 20 get one, 5 keep their points. A member without the level and a second bag are refused before a point is taken.",
    "products": [
     "lynkrewards"
@@ -15003,7 +15003,7 @@
   },
   {
    "id": "RWD-19",
-   "title": "A family across two countries shops",
+   "title": "A family across two shops",
    "does": "Two shops share one programme. Offers of the home shop count in both, a challenge counts places, and the family spends together: 210 + 30 = 240, ben takes the mug with his own 30 and 170 of hers.",
    "products": [
     "lynkrewards"

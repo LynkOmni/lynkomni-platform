@@ -46,7 +46,7 @@ class Rwd(unittest.TestCase):
         self.r.end_offer(self.m, "owner", "pot")
 
     def test_rwd_04_half_a_basket_comes_back(self):
-        """60.00 with double points: 60 + 60. Two refunds of 15.00 each take a quarter: 15 + 15, twice. She had spent 100, so 20 left − 30 leaves 10 owed, never money; the next 30.00 (60 points) pays it."""
+        """60.00 with double points: 60 + 60. Two refunds of 15.00 each take a quarter: 15 + 15, twice. She had spent 100, so 20 left − 30 leaves 10 owed, then 40, never money; the next 30.00 (60 points) pays it and leaves 20."""
         self.r.set_offer(self.m, "owner", offer("double")); self.buy(6000); W.take(self.w.members[self.ann]["lots"], 100, "2027-03-01")
         self.assertEqual(self.r.refund(self.m, "s1", 1500, T0), 30); x = self.w.members[self.ann]; self.assertEqual((self.bal(), x["debt"]), (0, 10)); self.assertEqual(self.r.refund(self.m, "s1", 1500, T0), 30); self.assertEqual(x["debt"], 40)
         self.buy(3000); self.assertEqual((self.bal(), x["debt"]), (20, 0))
@@ -104,7 +104,7 @@ class Rwd(unittest.TestCase):
         with self.assertRaises(ValueError): c(self.m, "tom", "cashier", self.ann, 5, "because", T0)
         low = c(self.m, "tom", "cashier", self.ann, -400, "mistake", T0); self.assertEqual((low["points"], self.bal()), (-400, 601)); self.w.redeem("ann", self.m, "mug", T0); w = c(self.m, "tom", "cashier", self.ann, -450, "mistake", T0); self.assertEqual((w["points"], self.bal()), (-401, 0))
 
-    def test_rwd_12_three_hundred_queue_for_twenty_bags(self):
+    def test_rwd_12_twenty_five_ask_for_twenty_bags(self):
         """20 bags, one each, for Silver and up. 25 Silver members ask: 20 get one, 5 keep their points. A member without the level and a second bag are refused before a point is taken."""
         self.r.set_stock(self.m, "owner", "bag", left=20, level=0, each=1); ids = self.join(*[f"p{i}" for i in range(25)])
         for i in range(25): self.buy(100_000, f"p{i}")                                        # 1,000 points and Silver
@@ -153,7 +153,7 @@ class Rwd(unittest.TestCase):
         self.assertEqual((self.bal(), self.bal("ben")), (0, 99))
         with self.assertRaises(ValueError): self.r.give_to_cause("ben", self.m, "roof", 100, T0)
 
-    def test_rwd_19_a_family_across_two_countries_shops(self):
+    def test_rwd_19_a_family_across_two_shops(self):
         """Two shops share one programme. Offers of the home shop count in both, a challenge counts places, and the family spends together: 210 + 30 = 240, ben takes the mug with his own 30 and 170 of hers."""
         two = self.shop(); self.w.programmes.pop(two); self.w.share(two, self.m, True, True); self.join("ben"); self.r.set_challenge(self.m, "owner", {"id": "both", "name": "Both shops", "kind": "places", "need": 2, "from": "2027-03-01", "to": "2027-03-31", "points": 10}); self.r.join_challenge("ann", self.m, "both", T0)
         self.buy(10_000); self.buy(10_000, m=two); self.assertEqual(self.bal(), 210); self.buy(3000, "ben", m=two); self.w.start_family("ann", self.m); self.w.ask_family("ann", self.m, self.w.by[(self.m, "ben")]); self.w.join_family("ben", self.m, True); self.assertEqual(self.bal(), 240)
