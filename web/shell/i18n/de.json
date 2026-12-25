@@ -1587,6 +1587,8 @@
   "bd_me_x": "Nach links oder rechts schieben",
   "bd_me_y": "Nach oben oder unten schieben",
   "ntf_al_please_check": "Bitte prüfen",
-  "ntf_al_sos": "SOS"
+  "ntf_al_sos": "SOS",
+  "emk_em_gate_kiosk": "Parkautomat",
+  "emk_em_gate_sign": "Spuranzeige"
  }
 }

@@ -1537,6 +1537,14 @@
   {
    "address": "/health/cover/report",
    "side": "internal"
+  },
+  {
+   "address": "/external/gate/desk",
+   "side": "external"
+  },
+  {
+   "address": "/gate/kiosk",
+   "side": "internal"
   }
  ],
  "kinds": [
@@ -2994,6 +3002,14 @@
   },
   {
    "path": "/health/cover/report",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/external/gate/desk",
+   "kind": "storefront_only"
+  },
+  {
+   "path": "/gate/kiosk",
    "kind": "workspace_only"
   }
  ],

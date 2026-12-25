@@ -1587,6 +1587,8 @@
   "bd_me_x": "Sposta a sinistra o a destra",
   "bd_me_y": "Sposta in alto o in basso",
   "ntf_al_please_check": "Da controllare",
-  "ntf_al_sos": "SOS"
+  "ntf_al_sos": "SOS",
+  "emk_em_gate_kiosk": "Cassa automatica del parcheggio",
+  "emk_em_gate_sign": "Pannello di corsia"
  }
 }

@@ -27343,6 +27343,59 @@
     "/health/cover",
     "/health/sharing"
    ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/gate/desk",
+   "trail": [
+    "/external",
+    "/external/gate",
+    "/external/gate/desk"
+   ],
+   "up": "/external/gate",
+   "siblings": []
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/gate/booth",
+   "trail": [
+    "/",
+    "/gate",
+    "/gate/booth"
+   ],
+   "up": "/gate",
+   "siblings": [
+    "/gate/guard",
+    "/gate/kiosk"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/gate/guard",
+   "trail": [
+    "/",
+    "/gate",
+    "/gate/guard"
+   ],
+   "up": "/gate",
+   "siblings": [
+    "/gate/booth",
+    "/gate/kiosk"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/gate/kiosk",
+   "trail": [
+    "/",
+    "/gate",
+    "/gate/kiosk"
+   ],
+   "up": "/gate",
+   "siblings": [
+    "/gate/booth",
+    "/gate/guard"
+   ]
   }
  ],
  "wording": [

@@ -473,6 +473,51 @@
     "storefront_payouts",
     "storefront_public_page"
    ]
+  },
+  {
+   "service": "business",
+   "family": null,
+   "overview": "business",
+   "lists": [
+    "daily_close",
+    "money",
+    "invoicing",
+    "customers",
+    "books",
+    "loyalty",
+    "growth",
+    "assistant",
+    "agents",
+    "flows",
+    "campaigns",
+    "developers",
+    "exchange",
+    "cards",
+    "online_shop",
+    "agent_earnings",
+    "pickup_point",
+    "academy",
+    "deliveries",
+    "team",
+    "people",
+    "projects",
+    "documents",
+    "branches_devices",
+    "plans_billing",
+    "driver",
+    "brand_settings"
+   ],
+   "reports": "reports",
+   "automations": "automations",
+   "emulators": "emulators",
+   "settings": "settings",
+   "storefront": [
+    "storefront",
+    "storefront_listings",
+    "storefront_orders",
+    "storefront_pay_links",
+    "storefront_payouts"
+   ]
   }
  ],
  "header_ways_in": {
@@ -876,7 +921,9 @@
     "health-ward",
     "health-cover",
     "health-community",
-    "health-checkin"
+    "health-checkin",
+    "gate-kiosk",
+    "gate-desk"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
@@ -893,7 +940,10 @@
     "pay-page": "One public page (pay.lynkomni.com/link, /fix, /download) opened from a link; the payment step opens in place with its own Cancel and Close and is never a place to come back to, so Back never repeats a payment; the phone browser's own Back leaves it.",
     "vote-page": "A voter's private page (vote.lynkomni.com) opened from a link; its steps replace each other in place with their own Back, so Back never casts, tests or shows a ballot again; the phone browser's own Back leaves it.",
     "support-own": "One page (app.lynkomni.com/support-desk) with three parts on it: Your look, Your plan and the customer page; every change can be undone on the page, so nothing is behind it but the browser's own Back.",
-    "health-board": "A display screen showing which number goes to which room; nobody taps it."
+    "health-board": "A display screen showing which number goes to which room; nobody taps it.",
+    "exchange-phone": "One page of the person's own money (lynkomni.com/exchange); its four tabs replace each other, every step has its own Cancel, and nothing about money stays behind for Back.",
+    "gate-pass": "One page of the person's account (account.lynkomni.com/passes); its three tabs replace each other, so nothing is behind it but the browser's own Back.",
+    "gate-sign": "A display screen over a lane; nobody taps it."
    },
    "own_way": {
     "button-phone": "Menus by numbers: 0 is Back and 00 the Main menu on every menu with a Back line, and on a voice call the spoken word back is 0 (core/channels.py, identity/basic_phone.py and their TypeScript ports, contract vectors)."

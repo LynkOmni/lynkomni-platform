@@ -588,7 +588,9 @@
    "health-cover": "LynkTab",
    "health-community": "LynkMobile",
    "health-checkin": "LynkKiosk",
-   "health-board": "LynkDScreen"
+   "health-board": "LynkDScreen",
+   "gate-pass": "LynkMobile",
+   "exchange-phone": "LynkMobile"
   }
  },
  "shapes": {

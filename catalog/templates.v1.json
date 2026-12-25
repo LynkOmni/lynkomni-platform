@@ -498,6 +498,9 @@
   },
   "passes": {
    "template": "settings"
+  },
+  "exchange": {
+   "template": "list"
   }
  },
  "places": {
@@ -558,7 +561,12 @@
   "health-cover": "device",
   "health-community": "device",
   "health-checkin": "device",
-  "health-board": "device"
+  "health-board": "device",
+  "gate-pass": "page",
+  "exchange-phone": "page",
+  "gate-kiosk": "device",
+  "gate-desk": "device",
+  "gate-sign": "device"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

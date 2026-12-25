@@ -11,7 +11,8 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # service -> (engine, view, the pages the view draws)
 # service -> (engine, view, the pages the view draws, the engine's class)
-WORKING = {"lynkacc": ("ts/src/acclive.ts", "ts/src/accview.ts", "ACC_PAGES", "LiveBooks"),
+WORKING = {"lynkexchange": ("ts/src/xclive.ts", "ts/src/xcdesk.ts", "XD_PAGES", "LiveExchange"),
+           "lynkacc": ("ts/src/acclive.ts", "ts/src/accview.ts", "ACC_PAGES", "LiveBooks"),
            "lynkcrm": ("ts/src/crmlive.ts", "ts/src/crmview.ts", "CRM_PAGES", "LiveCRM"),
            "lynkinv": ("ts/src/invlive.ts", "ts/src/invview.ts", "INV_PAGES", "LiveInvoices"),
            "lynkhr": ("ts/src/workforcelive.ts", "ts/src/workforceview.ts", "WORKFORCE_PAGES", "LiveWorkforce"),

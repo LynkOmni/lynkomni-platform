@@ -1587,6 +1587,8 @@
   "bd_me_x": "왼쪽 또는 오른쪽으로 이동",
   "bd_me_y": "위 또는 아래로 이동",
   "ntf_al_please_check": "확인해 주세요",
-  "ntf_al_sos": "긴급 구조 요청"
+  "ntf_al_sos": "긴급 구조 요청",
+  "emk_em_gate_kiosk": "주차 요금 정산기",
+  "emk_em_gate_sign": "차로 안내판"
  }
 }

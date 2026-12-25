@@ -1580,5 +1580,7 @@
  "bd_me_note": "Everyone else sees a plain picture instead.",
  "bd_me_wait": "Nobody else sees it until the safety check is done.",
  "ntf_al_please_check": "Please check",
- "ntf_al_sos": "SOS"
+ "ntf_al_sos": "SOS",
+ "emk_em_gate_kiosk": "Parking pay kiosk",
+ "emk_em_gate_sign": "Lane sign"
 }

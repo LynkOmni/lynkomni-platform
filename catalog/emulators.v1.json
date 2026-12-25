@@ -47,7 +47,9 @@
   "health-cover": "The desk of a health insurer; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "health-community": "The phone of a community health worker; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "health-checkin": "The check-in kiosk of a clinic; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
-  "health-board": "The waiting room screen of a clinic; it joins the panel together with its product, once the ledger item medix_name_clearance is done."
+  "health-board": "The waiting room screen of a clinic; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "exchange-phone": "A person's own exchanges on their own phone; nothing to connect or count.",
+  "gate-pass": "A person's own gate passes, parked car and trips on their own phone; nothing to connect or count."
  },
  "no_panel_services": [
   "lynkacc",
@@ -1622,6 +1624,103 @@
     "outputs": []
    },
    "contract_since": 26
+  },
+  {
+   "id": "gate.kiosk",
+   "service": "lynkgate",
+   "devices": [
+    "LynkKiosk",
+    "LynkTab"
+   ],
+   "built_in": "gate-kiosk",
+   "build_section": 9,
+   "planned": false,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [
+    "receipt_printer",
+    "scanner",
+    "card_reader"
+   ],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 25
+  },
+  {
+   "id": "gate.sign",
+   "service": "lynkgate",
+   "devices": [
+    "LynkDScreen"
+   ],
+   "built_in": "gate-sign",
+   "build_section": 9,
+   "planned": false,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": {
+     "touch": false,
+     "why": "board"
+    },
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 540,
+    "outputs": []
+   },
+   "contract_since": 25
+  },
+  {
+   "id": "gate.operator_desk",
+   "service": "lynkgate",
+   "devices": [
+    "LynkPC",
+    "LynkTab"
+   ],
+   "built_in": "gate-desk",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "external"
+    ]
+   },
+   "hardware": [
+    "receipt_printer",
+    "cash_drawer",
+    "card_reader"
+   ],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 25
   }
  ],
  "later_services": {

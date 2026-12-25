@@ -631,7 +631,9 @@
   "/health/cover/approvals",
   "/health/cover/members",
   "/health/cover/payments",
-  "/health/cover/report"
+  "/health/cover/report",
+  "/external/gate/desk",
+  "/gate/kiosk"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -912,7 +914,8 @@
    "/external/business/public-page",
    "/external/support",
    "/external/survey/panel",
-   "/external/queue/public-page"
+   "/external/queue/public-page",
+   "/external/gate/desk"
   ],
   "shared": [
    "/stock",
@@ -1036,7 +1039,8 @@
    "/health/cover/approvals",
    "/health/cover/members",
    "/health/cover/payments",
-   "/health/cover/report"
+   "/health/cover/report",
+   "/gate/kiosk"
   ],
   "public": {
    "lists": [
@@ -1099,7 +1103,8 @@
    "shop-page",
    "health-my",
    "vote-page",
-   "support-own"
+   "support-own",
+   "exchange-phone"
   ],
   "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.",
   "chat": "Links typed in a chat are never opened by themselves and always go through the notice.",

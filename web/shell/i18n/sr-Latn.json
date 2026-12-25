@@ -1587,6 +1587,8 @@
   "bd_me_x": "Pomeri levo ili desno",
   "bd_me_y": "Pomeri gore ili dole",
   "ntf_al_please_check": "Molimo proverite",
-  "ntf_al_sos": "Poziv u pomoć"
+  "ntf_al_sos": "Poziv u pomoć",
+  "emk_em_gate_kiosk": "Automat za plaćanje parkinga",
+  "emk_em_gate_sign": "Znak iznad trake"
  }
 }

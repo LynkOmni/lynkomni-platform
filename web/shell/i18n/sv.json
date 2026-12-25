@@ -1587,6 +1587,8 @@
   "bd_me_x": "Flytta åt vänster eller höger",
   "bd_me_y": "Flytta uppåt eller nedåt",
   "ntf_al_please_check": "Kontrollera",
-  "ntf_al_sos": "SOS"
+  "ntf_al_sos": "SOS",
+  "emk_em_gate_kiosk": "Betalautomat för parkering",
+  "emk_em_gate_sign": "Körfältsskylt"
  }
 }
