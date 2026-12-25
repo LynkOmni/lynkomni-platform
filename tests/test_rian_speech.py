@@ -6,6 +6,7 @@ sys.path.insert(0, ROOT)
 from core import rian_speech as S  # noqa: E402
 from services import rian_speech as H  # noqa: E402
 
+BOTH = lambda m: {"whisper-large-v3-turbo": m, "sunflower-51": m}  # noqa: E731
 LOUD = [0, 9000, -9000, 4000] * 4000
 
 
@@ -35,23 +36,37 @@ class RianSpeech(unittest.TestCase):
 
     def test_what_is_heard_comes_with_its_figures_marked(self):
         p, m = self.program('echo " Pay 12,500 francs"; echo "by 3 May."\n')
-        r = H.hear(LOUD, "en", m, p, trial=True)
+        r = H.hear(LOUD, "en", BOTH(m), p, trial=True)
         self.assertEqual("Pay 12,500 francs by 3 May.", r["text"])
         self.assertEqual(["12,500", "3"], [r["text"][a:b] for a, b in r["look"]])
 
     def test_every_way_it_cannot_hear_is_said(self):
         p, m = self.program("exit 3\n")
-        self.assertEqual("language", H.hear(LOUD, "en", m, p)["why"])
-        self.assertEqual("language", H.hear(LOUD, "rw", m, p, trial=True)["why"])
-        self.assertEqual("machine", H.hear(LOUD, "en", m, p, trial=True)["why"])
-        self.assertEqual("nothing", H.hear([3, -3] * 500, "en", m, p, trial=True)["why"])
-        self.assertEqual("no_reader", H.hear(LOUD, "en", m, "no-such-program", trial=True)["why"])
-        self.assertEqual("too_long", H.hear(range(301 * 16000), "en", m, p, trial=True)["why"])
+        self.assertEqual("language", H.hear(LOUD, "en", BOTH(m), p)["why"])
+        self.assertEqual("language", H.hear(LOUD, "sm", BOTH(m), p, trial=True)["why"])
+        self.assertEqual("machine", H.hear(LOUD, "en", BOTH(m), p, trial=True)["why"])
+        self.assertEqual("nothing", H.hear([3, -3] * 500, "en", BOTH(m), p, trial=True)["why"])
+        self.assertEqual("no_reader", H.hear(LOUD, "en", BOTH(m), "no-such-program", trial=True)["why"])
+        self.assertEqual("too_long", H.hear(range(301 * 16000), "en", BOTH(m), p, trial=True)["why"])
+
+    def test_a_quiet_voice_is_made_louder_and_silence_is_nothing(self):
+        self.assertIsNone(S.louder([3, -29]))
+        self.assertEqual([24000, -12000, 0], S.louder([100, -50, 0]))
+        self.assertEqual(LOUD[:4], [0, 9000, -9000, 4000])
+        self.assertEqual([30000, 1], S.louder([30000, 1]))
+
+    def test_each_language_has_its_reader(self):
+        self.assertEqual(("sunflower-51", "ps"), S.reader("rw"))
+        self.assertEqual(("whisper-large-v3-turbo", "no"), S.reader("nb"))
+        self.assertIsNone(S.reader("sm"))
+        p, m = self.program('echo "$@"\n')
+        self.assertIn("-l ps ", H.hear(LOUD, "rw", {"sunflower-51": m}, p, trial=True)["text"])
+        self.assertEqual("no_reader", H.hear(LOUD, "rw", {"whisper-large-v3-turbo": m}, p, trial=True)["why"])
 
     def test_the_sound_is_gone_afterwards(self):
         log = os.path.join(tempfile.mkdtemp(), "at")
         p, m = self.program(f'for a in "$@"; do case "$a" in *.wav) test -f "$a" && echo "$a" > {log};; esac; done; echo hello\n')
-        self.assertTrue(H.hear(LOUD, "en", m, p, trial=True)["ok"])
+        self.assertTrue(H.hear(LOUD, "en", BOTH(m), p, trial=True)["ok"])
         with open(log) as f:
             self.assertFalse(os.path.exists(f.read().strip()))
 

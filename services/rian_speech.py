@@ -2,22 +2,25 @@
 comes in as 16-bit samples at 16,000 a second, one channel; it is written to a private folder only while it is read, and deleted then."""
 import array, os, shutil, subprocess, sys, tempfile, wave
 
-from core.rian_speech import SPEECH, look_at
+from core.rian_speech import SPEECH, look_at, louder, reader
 
 PROGRAM = "whisper-cli"
 
 
-def hear(samples, lang, model, program=PROGRAM, trial=False):
-    """{"ok", "text", "look"} or {"ok": False, "why"}: "language" (not opened yet), "too_long", "no_reader", "nothing" or "machine". trial: only the
+def hear(samples, lang, models, program=PROGRAM, trial=False):
+    """models: {model id: its file}. {"ok", "text", "look"} or {"ok": False, "why"}: "language" (not opened yet), "too_long", "no_reader", "nothing" or "machine". trial: only the
     measuring workflow, which hears languages that are not open."""
-    if lang not in SPEECH["code"] or not trial and lang not in SPEECH["open"]:
+    who = reader(lang)
+    if who is None or not trial and lang not in SPEECH["open"]:
         return {"ok": False, "why": "language"}
     if len(samples) > SPEECH["seconds_max"] * SPEECH["rate"]:
         return {"ok": False, "why": "too_long"}
     exe = shutil.which(program)
+    model = models.get(who[0], "")
     if not exe or not os.path.isfile(model):
         return {"ok": False, "why": "no_reader"}
-    if max(map(abs, samples), default=0) < 200:                               # silence: a model makes words up from it
+    samples = louder(samples)
+    if samples is None:                                                       # silence: a model makes words up from it
         return {"ok": False, "why": "nothing"}
     with tempfile.TemporaryDirectory(prefix="lynk-hear-") as box:
         path = os.path.join(box, "a.wav")
@@ -27,7 +30,7 @@ def hear(samples, lang, model, program=PROGRAM, trial=False):
         with wave.open(path, "wb") as f:
             f.setnchannels(1); f.setsampwidth(2); f.setframerate(SPEECH["rate"]); f.writeframes(data.tobytes())
         try:
-            done = subprocess.run([exe, "-m", model, "-l", SPEECH["code"][lang], "-f", path, "-nt", "-np", "-t", str(max(1, os.cpu_count() or 1))], capture_output=True, timeout=600)
+            done = subprocess.run([exe, "-m", model, "-l", who[1], "-f", path, "-nt", "-np", "-t", str(max(1, os.cpu_count() or 1))], capture_output=True, timeout=600)
         except (OSError, subprocess.TimeoutExpired):
             return {"ok": False, "why": "machine"}
     text = " ".join(done.stdout.decode("utf-8", "replace").split())

@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-speech-${{ github.ref }}", cancel-in-progress: tr
 jobs:
   speech:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, matrix: {langs: ["vi,id", "ms,fil", "ja,zh-Hans"]}}
+    strategy: {fail-fast: false, matrix: {include: [{model: sunflower-51, langs: "sw,ha,zu,am,yo", clips: 10}, {model: whisper-large-v3-turbo, langs: "en,fr", clips: 100}, {model: whisper-large-v3-turbo, langs: "es,pt", clips: 100}]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
@@ -21,12 +21,13 @@ jobs:
         run: |
           git clone -q --depth 1 https://github.com/ggml-org/whisper.cpp /tmp/whisper
           cmake -S /tmp/whisper -B /tmp/whisper/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DWHISPER_BUILD_TESTS=OFF > /tmp/cmake.log
-          cmake --build /tmp/whisper/build -j 4 --target whisper-cli > /tmp/make.log || (tail -40 /tmp/make.log; exit 1)
+          cmake --build /tmp/whisper/build -j 4 --target whisper-cli whisper-quantize > /tmp/make.log || (tail -40 /tmp/make.log; exit 1)
           echo "/tmp/whisper/build/bin" >> "$GITHUB_PATH"
       - name: fetch the model (licence checked, version written down)
         run: |
           pip install huggingface_hub
-          for i in 1 2 3 4 5; do python tools/assist/install_speech.py /tmp/speech && break; sleep $((RANDOM % 60 + i * 60)); done
+          if [ "${{ matrix.model }}" != whisper-large-v3-turbo ]; then pip install torch transformers --extra-index-url https://download.pytorch.org/whl/cpu; fi
+          for i in 1 2 3 4 5; do python tools/assist/install_speech.py /tmp/speech ${{ matrix.model }} /tmp/whisper && break; sleep $((RANDOM % 60 + i * 60)); done
           test -f /tmp/speech/model.bin && cat /tmp/speech/model.json
       - name: real voices, a few for each language
-        run: python tools/assist/speech_try.py /tmp/speech/model.bin 100 "${{ matrix.langs }}"
+        run: python tools/assist/speech_try.py /tmp/speech/model.bin ${{ matrix.clips }} "${{ matrix.langs }}"
