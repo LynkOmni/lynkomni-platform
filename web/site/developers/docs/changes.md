@@ -4,6 +4,64 @@
 
 | New |
 |---|
+| analytics:exports.read:every |
+| analytics:exports.read:format |
+| analytics:exports.read:id |
+| analytics:exports.read:next_days |
+| attendance:checkins.read:id |
+| attendance:checkins.read:in_at |
+| attendance:checkins.read:minutes |
+| attendance:checkins.read:out_at |
+| attendance:checkins.read:person |
+| attendance:checkins.read:place |
+| attendance:hours.read:from_day |
+| attendance:hours.read:id |
+| attendance:hours.read:minutes |
+| attendance:hours.read:to_day |
+| attendance:people.read:id |
+| attendance:people.read:place |
+| attendance:people.read:state |
+| attendance:visitors.read:id |
+| attendance:visitors.read:in_at |
+| attendance:visitors.read:place |
+| check:checks.read:id |
+| check:checks.read:kind |
+| check:checks.read:reasons |
+| check:checks.read:result |
+| check:checks.read:service |
+| developer:apps.read:id |
+| developer:apps.read:made_at |
+| developer:apps.read:name |
+| developer:apps.read:on |
+| developer:apps.read:permissions |
+| documents:documents.read:document |
+| documents:documents.read:due_day |
+| documents:documents.read:id |
+| documents:documents.read:signed |
+| documents:documents.read:signers |
+| documents:documents.read:state |
+| documents:documents.read:wanted |
+| documents:documents.read:what |
+| documents:documents.write:due_day |
+| documents:documents.write:record |
+| documents:documents.write:record_kind |
+| documents:documents.write:wanted |
+| exchange:recipients.read:id |
+| exchange:transfers.read:amount_minor |
+| exchange:transfers.read:currency |
+| exchange:transfers.read:id |
+| exchange:transfers.read:kind |
+| exchange:transfers.read:part_minor |
+| exchange:transfers.read:practice |
+| exchange:transfers.read:state |
+| exchange:transfers.read:to_amount_minor |
+| exchange:transfers.read:to_currency |
+| hr:staff.write:branch |
+| hr:staff.write:department |
+| hr:staff.write:kind |
+| hr:staff.write:name |
+| hr:staff.write:role |
+| hr:staff.write:start_day |
 | ops:apps.read tables:can_write |
 | ops:apps.read tables:fields |
 | ops:apps.read tables:id |
@@ -25,6 +83,97 @@
 | ops:records.write:app |
 | ops:records.write:fields |
 | ops:records.write:table |
+| projects:time.read:approved |
+| projects:time.read:billable |
+| projects:time.read:billed |
+| projects:time.read:id |
+| projects:time.read:minutes |
+| projects:time.read:project |
+| queue:places.read:id |
+| queue:places.read:sections |
+| queue:tickets.read:about_minutes |
+| queue:tickets.read:counter |
+| queue:tickets.read:id |
+| queue:tickets.read:number |
+| queue:tickets.read:place |
+| queue:tickets.read:section |
+| queue:tickets.read:state |
+| queue:waits.read sections:longest_wait_minutes |
+| queue:waits.read sections:open_counters |
+| queue:waits.read sections:section |
+| queue:waits.read sections:waiting |
+| queue:waits.read:id |
+| queue:waits.read:sections |
+| storefront:listings.read:barcode |
+| storefront:listings.read:category |
+| storefront:listings.read:currency |
+| storefront:listings.read:id |
+| storefront:listings.read:live |
+| storefront:listings.read:name |
+| storefront:listings.read:on_hand_thousandths |
+| storefront:listings.read:price_minor |
+| storefront:listings.read:product |
+| storefront:listings.read:text |
+| storefront:listings.read:unit |
+| storefront:listings.read:ways |
+| storefront:listings.write:barcode |
+| storefront:listings.write:category |
+| storefront:listings.write:name |
+| storefront:listings.write:on_hand_thousandths |
+| storefront:listings.write:price_minor |
+| storefront:listings.write:product |
+| storefront:listings.write:text |
+| storefront:listings.write:unit |
+| storefront:listings.write:ways |
+| storefront:orders.read lines:listing |
+| storefront:orders.read lines:name |
+| storefront:orders.read lines:price_minor |
+| storefront:orders.read lines:quantity_thousandths |
+| storefront:orders.read:code |
+| storefront:orders.read:currency |
+| storefront:orders.read:id |
+| storefront:orders.read:lines |
+| storefront:orders.read:pay |
+| storefront:orders.read:placed_at |
+| storefront:orders.read:refund |
+| storefront:orders.read:state |
+| storefront:orders.read:total_minor |
+| storefront:orders.read:way |
+| storefront:problems.read:answer_by |
+| storefront:problems.read:id |
+| storefront:problems.read:kind |
+| storefront:problems.read:listings |
+| storefront:problems.read:order |
+| storefront:problems.read:state |
+| storefront:problems.read:wants |
+| storefront:returns.read:id |
+| storefront:returns.read:listing |
+| storefront:returns.read:order |
+| storefront:returns.read:state |
+| storefront:returns.read:who_pays |
+| storefront:reviews.read:answer |
+| storefront:reviews.read:id |
+| storefront:reviews.read:listing |
+| storefront:reviews.read:stars |
+| storefront:reviews.read:text |
+| survey:answers.read answers:choice |
+| survey:answers.read answers:number |
+| survey:answers.read answers:question |
+| survey:answers.read answers:written |
+| survey:answers.read:answers |
+| survey:answers.read:at |
+| survey:answers.read:id |
+| survey:answers.read:survey |
+| survey:answers.read:way |
+| survey:surveys.read:id |
+| survey:surveys.read:kind |
+| survey:surveys.read:state |
+| voting:votes.read:id |
+| voting:votes.read:kind |
+| voting:votes.read:state |
+| voting:votes.write:choices |
+| voting:votes.write:kind |
+| voting:votes.write:method |
 | OwnRecordChanged |
 | ops:apps.read |
 | ops:records.read |

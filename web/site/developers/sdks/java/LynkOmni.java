@@ -47,7 +47,7 @@ public final class LynkOmni {
   public final StockApi stock = new StockApi();
   public final class RewardsApi { public final Records points = new Records("rewards", "points", "lgmc"); }
   public final RewardsApi rewards = new RewardsApi();
-  public final class AnalyticsApi { public final Records reports = new Records("analytics", "reports", "r"); public final Records exports = new Records("analytics", "exports", "r"); }
+  public final class AnalyticsApi { public final Records reports = new Records("analytics", "reports", "r"); public final Records exports = new Records("analytics", "exports", "lg"); }
   public final AnalyticsApi analytics = new AnalyticsApi();
   public final class GrowthApi { public final Records campaigns = new Records("growth", "campaigns", "lg"); public final Records audiences = new Records("growth", "audiences", "lg"); }
   public final GrowthApi growth = new GrowthApi();
@@ -107,11 +107,11 @@ public final class LynkOmni {
   public final ExchangeApi exchange = new ExchangeApi();
   public final class BetApi { public final Records shops = new Records("bet", "shops", "lg"); public final Records bets = new Records("bet", "bets", "lg"); public final Records tickets = new Records("bet", "tickets", "lg"); public final Records payouts = new Records("bet", "payouts", "lg"); public final Records referrals = new Records("bet", "referrals", "lg"); public final Records settlements = new Records("bet", "settlements", "lg"); }
   public final BetApi bet = new BetApi();
-  public final class VotingApi { public final Records votes = new Records("voting", "votes", "lgmc"); public final Records rolls = new Records("voting", "rolls", "mc"); public final Records results = new Records("voting", "results", "lg"); public final Records proofs = new Records("voting", "proofs", "lg"); }
+  public final class VotingApi { public final Records votes = new Records("voting", "votes", "lgm"); public final Records rolls = new Records("voting", "rolls", "mc"); public final Records results = new Records("voting", "results", "lg"); public final Records proofs = new Records("voting", "proofs", "lg"); }
   public final VotingApi voting = new VotingApi();
   public final class CheckApi { public final Records checks = new Records("check", "checks", "lgmc"); public final Records codes = new Records("check", "codes", "lgmc"); }
   public final CheckApi check = new CheckApi();
-  public final class HrApi { public final Records staff = new Records("hr", "staff", "lgmc"); public final Records leave = new Records("hr", "leave", "lgm"); }
+  public final class HrApi { public final Records staff = new Records("hr", "staff", "lgm"); public final Records leave = new Records("hr", "leave", "lgm"); }
   public final HrApi hr = new HrApi();
   public final class ProjectsApi { public final Records projects = new Records("projects", "projects", "lgmc"); public final Records tasks = new Records("projects", "tasks", "lgmc"); public final Records time = new Records("projects", "time", "lg"); }
   public final ProjectsApi projects = new ProjectsApi();

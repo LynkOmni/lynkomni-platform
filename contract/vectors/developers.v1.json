@@ -576,7 +576,7 @@
    "rewards:points.read": "rewards.points",
    "rewards:points.write": "rewards.points",
    "analytics:reports.read": null,
-   "analytics:exports.read": null,
+   "analytics:exports.read": "analytics.exports",
    "growth:campaigns.read": "growth.campaigns",
    "growth:audiences.read": "growth.audiences",
    "chat:conversations.read": "chat.conversations",
@@ -3849,6 +3849,79 @@
    },
    {
     "args": [
+     "storefront:listings.write",
+     {
+      "name": "Sample coffee 250 g",
+      "category": "pantry",
+      "price_minor": 4500,
+      "product": "sample-1",
+      "on_hand_thousandths": 40000
+     },
+     false
+    ],
+    "expect": []
+   },
+   {
+    "args": [
+     "storefront:listings.write",
+     {
+      "price_minor": 4200
+     },
+     true
+    ],
+    "expect": []
+   },
+   {
+    "args": [
+     "hr:staff.write",
+     {
+      "kind": "part_time",
+      "start_day": "2027-02-01",
+      "name": "Sample person",
+      "role": "cashier"
+     },
+     false
+    ],
+    "expect": []
+   },
+   {
+    "args": [
+     "documents:documents.write",
+     {
+      "wanted": "contract",
+      "due_day": "2027-02-01"
+     },
+     false
+    ],
+    "expect": []
+   },
+   {
+    "args": [
+     "documents:documents.write",
+     {
+      "state": "closed"
+     },
+     true
+    ],
+    "expect": []
+   },
+   {
+    "args": [
+     "voting:votes.write",
+     {
+      "kind": "resolution",
+      "method": "yes_no",
+      "choices": [
+       "Yes",
+       "No"
+      ]
+     },
+     false
+    ],
+    "expect": []
+   },
+   {
+    "args": [
      "invoicing:invoices.write",
      null,
      false
@@ -4467,6 +4540,84 @@
     }
    },
    {
+    "scope": "storefront:listings.write",
+    "body": {
+     "name": "Sample coffee 250 g",
+     "category": "pantry",
+     "price_minor": 4500,
+     "product": "sample-1",
+     "on_hand_thousandths": 40000
+    },
+    "answer": {
+     "id": "sample-29",
+     "name": "Sample coffee 250 g",
+     "text": null,
+     "category": "pantry",
+     "price_minor": 4500,
+     "currency": "KES",
+     "live": true,
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "unit": null,
+     "product": "sample-1",
+     "barcode": null,
+     "on_hand_thousandths": 40000
+    }
+   },
+   {
+    "scope": "hr:staff.write",
+    "body": {
+     "kind": "part_time",
+     "start_day": "2027-02-01",
+     "name": "Sample person",
+     "role": "cashier"
+    },
+    "answer": {
+     "id": "sample-30",
+     "kind": "part_time",
+     "role": "cashier",
+     "start_date": "2027-01-15",
+     "branch": null,
+     "department": null,
+     "left": false
+    }
+   },
+   {
+    "scope": "documents:documents.write",
+    "body": {
+     "wanted": "contract",
+     "due_day": "2027-02-01"
+    },
+    "answer": {
+     "id": "sample-31",
+     "what": "document_request",
+     "state": "asked",
+     "document": null,
+     "wanted": "contract",
+     "due_day": "2027-02-01",
+     "signers": null,
+     "signed": null
+    }
+   },
+   {
+    "scope": "voting:votes.write",
+    "body": {
+     "kind": "resolution",
+     "method": "yes_no",
+     "choices": [
+      "Yes",
+      "No"
+     ]
+    },
+    "answer": {
+     "id": "sample-32",
+     "kind": "resolution",
+     "state": "set_up"
+    }
+   },
+   {
     "scope": "invoicing:invoices.write",
     "body": {
      "customer": "sample-4",
@@ -4494,7 +4645,7 @@
      "due_days": 7
     },
     "answer": {
-     "id": "sample-29",
+     "id": "sample-33",
      "number": "P3",
      "customer": "sample-4",
      "state": "issued",
@@ -4595,7 +4746,7 @@
      "kind": "donation"
     },
     "answer": {
-     "id": "sample-30",
+     "id": "sample-34",
      "kind": "donation",
      "currency": "KES",
      "total_minor": null,
@@ -4604,7 +4755,7 @@
      "made_at": 1800000060,
      "ends_at": 1802592060,
      "ref": null,
-     "url": "https://pay.lynkomni.com/link#practice-sample-30"
+     "url": "https://pay.lynkomni.com/link#practice-sample-34"
     }
    },
    {
@@ -4655,7 +4806,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-31",
+     "id": "sample-35",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -4817,7 +4968,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-32",
+     "id": "sample-36",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -4995,7 +5146,7 @@
      "currency": null
     },
     "answer": {
-     "id": "sample-33",
+     "id": "sample-37",
      "kind": "no_go",
      "name": "Town centre",
      "points": [
@@ -5111,7 +5262,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-34",
+     "id": "sample-38",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -5164,7 +5315,7 @@
      "public": true
     },
     "answer": {
-     "id": "sample-35",
+     "id": "sample-39",
      "kind": "shop",
      "name": "Corner shop",
      "latitude_udeg": -1286389,
@@ -5200,7 +5351,7 @@
      "public": true
     },
     "answer": {
-     "id": "sample-36",
+     "id": "sample-40",
      "kind": "shop",
      "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
      "latitude_udeg": -1286389,
@@ -5216,12 +5367,12 @@
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
     },
     "answer": {
-     "id": "sample-37",
+     "id": "sample-41",
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
      "issuer": "@practice",
      "state": "valid",
      "made_at": 1800000060,
-     "code": "PRACTICE-sample-37"
+     "code": "PRACTICE-sample-41"
     }
    },
    {
@@ -5260,8 +5411,8 @@
      "weight_g": 5
     },
     "answer": {
-     "id": "sample-38",
-     "goods": "https://shop.lynkomni.com/track/practice-sample-38",
+     "id": "sample-42",
+     "goods": "https://shop.lynkomni.com/track/practice-sample-42",
      "state": "created",
      "check": "passed",
      "why": [],
@@ -5300,8 +5451,8 @@
      "cold_high_tenths": 80
     },
     "answer": {
-     "id": "sample-39",
-     "goods": "https://shop.lynkomni.com/track/practice-sample-39",
+     "id": "sample-43",
+     "goods": "https://shop.lynkomni.com/track/practice-sample-43",
      "state": "created",
      "check": "passed",
      "why": [],
@@ -5336,6 +5487,244 @@
     ]
    },
    {
+    "scope": "storefront:listings.write",
+    "body": {
+     "name": "Sample coffee 250 g",
+     "category": "pantry",
+     "price_minor": 4500,
+     "product": "sample-1",
+     "on_hand_thousandths": 40000,
+     "barcode": "5901234123457"
+    },
+    "answer": {
+     "id": "sample-44",
+     "name": "Sample coffee 250 g",
+     "text": null,
+     "category": "pantry",
+     "price_minor": 4500,
+     "currency": "KES",
+     "live": true,
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "unit": null,
+     "product": "sample-1",
+     "barcode": "5901234123457",
+     "on_hand_thousandths": 40000
+    }
+   },
+   {
+    "scope": "storefront:listings.write",
+    "body": {
+     "name": "Sample coffee 250 g",
+     "category": "pantry",
+     "price_minor": 4500,
+     "product": "sample-1",
+     "on_hand_thousandths": 40000,
+     "barcode": "5901234123458"
+    },
+    "refused": [
+     422,
+     "this is not a product's barcode number: check each digit"
+    ]
+   },
+   {
+    "scope": "storefront:listings.write",
+    "body": {
+     "name": " ",
+     "category": "pantry",
+     "price_minor": 4500,
+     "product": "sample-1",
+     "on_hand_thousandths": 40000
+    },
+    "refused": [
+     422,
+     "a listing has a name and a whole price"
+    ]
+   },
+   {
+    "scope": "storefront:listings.write",
+    "body": {
+     "name": "Sample coffee 250 g",
+     "category": "pantry",
+     "price_minor": -1,
+     "product": "sample-1",
+     "on_hand_thousandths": 40000
+    },
+    "refused": [
+     422,
+     "a listing has a name and a whole price"
+    ]
+   },
+   {
+    "scope": "storefront:listings.write",
+    "body": {
+     "name": "Sample coffee 250 g",
+     "category": "pantry",
+     "price_minor": 4500,
+     "product": "sample-1",
+     "on_hand_thousandths": 40000,
+     "ways": [
+      "online"
+     ]
+    },
+    "refused": [
+     422,
+     "say how this item is received"
+    ]
+   },
+   {
+    "scope": "storefront:listings.write",
+    "body": {
+     "name": "Sample coffee 250 g",
+     "category": "pantry",
+     "price_minor": 4500,
+     "product": "sample-1",
+     "on_hand_thousandths": 40000,
+     "ways": [
+      "pickup"
+     ]
+    },
+    "answer": {
+     "id": "sample-45",
+     "name": "Sample coffee 250 g",
+     "text": null,
+     "category": "pantry",
+     "price_minor": 4500,
+     "currency": "KES",
+     "live": true,
+     "ways": [
+      "pickup"
+     ],
+     "unit": null,
+     "product": "sample-1",
+     "barcode": null,
+     "on_hand_thousandths": 40000
+    }
+   },
+   {
+    "scope": "storefront:listings.write",
+    "body": {
+     "name": "Sample coffee 250 g",
+     "category": "alcohol",
+     "price_minor": 4500,
+     "product": "sample-1",
+     "on_hand_thousandths": 40000
+    },
+    "refused": [
+     422,
+     "say how this item is received"
+    ]
+   },
+   {
+    "scope": "storefront:listings.write",
+    "body": {
+     "name": "Sample coffee 250 g",
+     "category": "pantry",
+     "price_minor": 4500,
+     "product": "sample-1",
+     "on_hand_thousandths": -1
+    },
+    "refused": [
+     422,
+     "a count is nothing or more"
+    ]
+   },
+   {
+    "scope": "storefront:listings.write",
+    "body": {
+     "name": "Sample coffee 250 g",
+     "category": "moon",
+     "price_minor": 4500,
+     "product": "sample-1",
+     "on_hand_thousandths": 40000,
+     "ways": [
+      5
+     ]
+    },
+    "refused": [
+     422,
+     "say how this item is received"
+    ]
+   },
+   {
+    "scope": "voting:votes.write",
+    "body": {
+     "kind": "resolution",
+     "method": "yes_no",
+     "choices": [
+      "A"
+     ]
+    },
+    "refused": [
+     422,
+     "at least two different choices"
+    ]
+   },
+   {
+    "scope": "voting:votes.write",
+    "body": {
+     "kind": "resolution",
+     "method": "yes_no",
+     "choices": [
+      "A",
+      "A"
+     ]
+    },
+    "refused": [
+     422,
+     "at least two different choices"
+    ]
+   },
+   {
+    "scope": "voting:votes.write",
+    "body": {
+     "kind": "resolution",
+     "method": "yes_no",
+     "choices": [
+      "A",
+      5
+     ]
+    },
+    "refused": [
+     422,
+     "at least two different choices"
+    ]
+   },
+   {
+    "scope": "voting:votes.write",
+    "body": {
+     "kind": "resolution",
+     "method": "yes_no",
+     "choices": [
+      "A",
+      " "
+     ]
+    },
+    "refused": [
+     422,
+     "at least two different choices"
+    ]
+   },
+   {
+    "scope": "voting:votes.write",
+    "body": {
+     "kind": "resolution",
+     "method": "yes_no",
+     "choices": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    "answer": {
+     "id": "sample-46",
+     "kind": "resolution",
+     "state": "set_up"
+    }
+   },
+   {
     "scope": "ops:records.write",
     "body": {
      "app": "sample-11",
@@ -5346,7 +5735,7 @@
      }
     },
     "answer": {
-     "id": "sample-40",
+     "id": "sample-47",
      "app": "sample-11",
      "table": "jobs",
      "number": 2,
@@ -5776,6 +6165,47 @@
    },
    {
     "id": "sample-29",
+    "name": "Sample coffee 250 g",
+    "text": null,
+    "category": "pantry",
+    "price_minor": 4500,
+    "currency": "KES",
+    "live": true,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": null,
+    "product": "sample-1",
+    "barcode": null,
+    "on_hand_thousandths": 40000
+   },
+   {
+    "id": "sample-30",
+    "kind": "part_time",
+    "role": "cashier",
+    "start_date": "2027-01-15",
+    "branch": null,
+    "department": null,
+    "left": false
+   },
+   {
+    "id": "sample-31",
+    "what": "document_request",
+    "state": "asked",
+    "document": null,
+    "wanted": "contract",
+    "due_day": "2027-02-01",
+    "signers": null,
+    "signed": null
+   },
+   {
+    "id": "sample-32",
+    "kind": "resolution",
+    "state": "set_up"
+   },
+   {
+    "id": "sample-33",
     "number": "P3",
     "customer": "sample-4",
     "state": "overdue",
@@ -5790,7 +6220,7 @@
     "due_at": 1800604860
    },
    {
-    "id": "sample-30",
+    "id": "sample-34",
     "kind": "donation",
     "currency": "KES",
     "total_minor": null,
@@ -5801,7 +6231,7 @@
     "ref": null
    },
    {
-    "id": "sample-31",
+    "id": "sample-35",
     "kind": "delivery",
     "name": "Town centre",
     "points": [
@@ -5828,7 +6258,7 @@
     "version": 1
    },
    {
-    "id": "sample-32",
+    "id": "sample-36",
     "kind": "delivery",
     "name": "Town centre",
     "points": [
@@ -5855,7 +6285,7 @@
     "version": 1
    },
    {
-    "id": "sample-33",
+    "id": "sample-37",
     "kind": "no_go",
     "name": "Town centre",
     "points": [
@@ -5882,7 +6312,7 @@
     "version": 1
    },
    {
-    "id": "sample-34",
+    "id": "sample-38",
     "kind": "delivery",
     "name": "Town centre",
     "points": [
@@ -5909,7 +6339,7 @@
     "version": 1
    },
    {
-    "id": "sample-35",
+    "id": "sample-39",
     "kind": "shop",
     "name": "Corner shop",
     "latitude_udeg": -1286389,
@@ -5919,7 +6349,7 @@
     "version": 1
    },
    {
-    "id": "sample-36",
+    "id": "sample-40",
     "kind": "shop",
     "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
     "latitude_udeg": -1286389,
@@ -5929,15 +6359,15 @@
     "version": 1
    },
    {
-    "id": "sample-37",
+    "id": "sample-41",
     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
     "issuer": "@practice",
     "state": "valid",
     "made_at": 1800000060
    },
    {
-    "id": "sample-38",
-    "goods": "https://shop.lynkomni.com/track/practice-sample-38",
+    "id": "sample-42",
+    "goods": "https://shop.lynkomni.com/track/practice-sample-42",
     "state": "created",
     "check": "passed",
     "why": [],
@@ -5948,8 +6378,8 @@
     "changed_at": 1800000060
    },
    {
-    "id": "sample-39",
-    "goods": "https://shop.lynkomni.com/track/practice-sample-39",
+    "id": "sample-43",
+    "goods": "https://shop.lynkomni.com/track/practice-sample-43",
     "state": "created",
     "check": "passed",
     "why": [],
@@ -5960,7 +6390,45 @@
     "changed_at": 1800000060
    },
    {
-    "id": "sample-40",
+    "id": "sample-44",
+    "name": "Sample coffee 250 g",
+    "text": null,
+    "category": "pantry",
+    "price_minor": 4500,
+    "currency": "KES",
+    "live": true,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": null,
+    "product": "sample-1",
+    "barcode": "5901234123457",
+    "on_hand_thousandths": 40000
+   },
+   {
+    "id": "sample-45",
+    "name": "Sample coffee 250 g",
+    "text": null,
+    "category": "pantry",
+    "price_minor": 4500,
+    "currency": "KES",
+    "live": true,
+    "ways": [
+     "pickup"
+    ],
+    "unit": null,
+    "product": "sample-1",
+    "barcode": null,
+    "on_hand_thousandths": 40000
+   },
+   {
+    "id": "sample-46",
+    "kind": "resolution",
+    "state": "set_up"
+   },
+   {
+    "id": "sample-47",
     "app": "sample-11",
     "table": "jobs",
     "number": 2,

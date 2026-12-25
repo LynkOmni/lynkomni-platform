@@ -1,5 +1,6 @@
 """LynkAPI: what each permission answers for a real business, from the services that own the records. Every figure is worked by hand beside it."""
 import base64, json, os, sys, unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 from core import developers as D
@@ -8,27 +9,48 @@ from services.platform import Platform
 T = 1_800_000_000
 NAMES = ("Ama Mensah", "ama@example.com", "+250788000111")
 class Base(unittest.TestCase):
+    m = "m1"
     def setUp(self):
         self.p = Platform(); self.d = self.p.developers; self.d.gate = lambda *a: None; self.p.account.ways.step_up_valid = lambda *a, **k: True
-        for m in ("m1", "m2"):
+        for m in (self.m, "m2"):
             self.p.register(m, "RW")
             for fam in ("lynkinv", "lynkacc", "lynkcrm", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkpos", "lynkstock", "lynkqueue", "lynkattend", "lynksurvey", "lynkvote", "lynkops"): self.p.billing.set_plan(m, fam, "max")
         self.p.billing.set_plan("dev", "lynkdev", "enterprise"); self.scopes = sorted(self.d.routes); self.app = self.d.create_app("dev", "Everything", self.scopes, now=T); self.n = 0
-        self.d.allow("m1", self.app, self.scopes, "m1", now=T); self.key = self.d.new_key(self.app, "dev", "live", token="x", now=T)["key"]
-    def own_app(self, plan=None, m="m1"):
+        self.d.allow(self.m, self.app, self.scopes, self.m, now=T); self.key = self.d.new_key(self.app, "dev", "live", token="x", now=T)["key"]
+    def own_app(self, plan=None, m=None):
         """A live own app like the one in a practice shop, made by one person and approved by another."""
-        plan = plan or {"tables": next(f for k, f in D.REG["practice"]["samples"]["shop"] if k == "ops.apps")["tables"]}; o = self.p.own_apps; [self.p.shared.set_role(m, w, r, "boss") for w, r in (("grace", "owner"), ("ana", "manager"))]
+        m = m or self.m; plan = plan or {"tables": next(f for k, f in D.REG["practice"]["samples"]["shop"] if k == "ops.apps")["tables"]}; o = self.p.own_apps; [self.p.shared.set_role(m, w, r, "boss") for w, r in (("grace", "owner"), ("ana", "manager"))]
         i = o.do(m, "ana", "make", {"name": "Sample repair desk", "plan": plan}, T)["app"]["id"]; [o.do(m, w, what, {"app": i}, T) for w, what in (("ana", "try_out"), ("ana", "send"), ("grace", "approve"))]; return i
-    def ask(self, scope, method="GET", tail="", body=None, m="m1", key=None):
-        self.n += 1; a, r = scope.split(":"); r = self.d.call(key or self.key, scope, m, method, f"/v1/{a}/{r.rsplit('.', 1)[0]}{tail}", body, f"k{self.n}" if method != "GET" else None, now=T + self.n); return r["status"], r["body"]
+    def ask(self, scope, method="GET", tail="", body=None, m=None, key=None):
+        self.n += 1; a, r = scope.split(":"); r = self.d.call(key or self.key, scope, m or self.m, method, f"/v1/{a}/{r.rsplit('.', 1)[0]}{tail}", body, f"k{self.n}" if method != "GET" else None, now=T + self.n); return r["status"], r["body"]
     def ok(self, *a, **k): s, b = self.ask(*a, **k); self.assertEqual(s, 200, b); return b
-    def sale(self, i, product, milli, unit, m="m1", ts="2026-12-24T10:00:00Z"): t = milli * unit // 1000; self.p.c.store.append(m, "till", "SaleRecorded", {"sale_id": i, "receipt_number_local": i, "lines": [{"line_no": 1, "product_id": product, "product_name": "x", "quantity_milli": milli, "unit_price": unit, "discount": 0, "line_total": t}], "subtotal": t, "discount_total": 0, "tax_total": 0, "tax_mode": "none", "total": t, "currency": "RWF"}, ts=ts)
+    def lines(self): return [{"quantity_thousandths": 2000, "unit_minor": 1000}, {"quantity_thousandths": 1500, "unit_minor": 333, "discount_minor": 0}]
+    def sale(self, i, product, milli, unit, m=None, ts="2026-12-24T10:00:00Z"): t = milli * unit // 1000; self.p.c.store.append(m or self.m, "till", "SaleRecorded", {"sale_id": i, "receipt_number_local": i, "lines": [{"line_no": 1, "product_id": product, "product_name": "x", "quantity_milli": milli, "unit_price": unit, "discount": 0, "line_total": t}], "subtotal": t, "discount_total": 0, "tax_total": 0, "tax_mode": "none", "total": t, "currency": "RWF"}, ts=ts)
+
+
+    def shop(self, handle="corner"):
+        """A shop with one order of 2 rice at 300.00 and its delivery of 15.00: 615.00, received by its buyer."""
+        m = self.m; self.p.business.create(m, "Corner shop", "shop", "XX", "USD", now=T); self.p.business.db.execute("update biz set username=? where lynkoid=?", (handle, m)); k = self.p.market
+        k.set_shop(m, own={"rule": "fixed", "fee": 1500, "by": "own_rider"}, show_offers=True, returns={"days": 14, "who_pays": "buyer"}); i = k.put(m, "Rice", "pantry", 30000, on_hand_milli=9000, now=T)
+        with mock.patch.dict(os.environ, LYNK_MODE="sandbox"): v = k.order("b1", m, [{"listing": i, "qty_milli": 2000}], "delivery", "online", 61500, "k1", now=T); k.provider_answer(v["payment"], True, now=T); [k.shop_moves(m, v["order"], x, now=T) for x in ("accepted", "ready", "on_the_way")]; k.hand_over(m, v["order"], k.hand_code("b1", v["order"]), now=T)
+        return i, v["order"]
+    def everything(self):
+        """One of each kind of record this business can have, made by its own service."""
+        p, m = self.p, self.m; i, o = self.shop(); k = p.market; k.report("b1", o, "damaged", [i], "refund", "The bag was open, call Ama Mensah", now=T); k.ask_return("b1", o, i, now=T); k.review("b1", o, i, 5, "Good", now=T)
+        p.projects.log_time(m, p.projects.create(m, "a", "Fence"), "ama", 90); a = p.attendance; a.add_manager(m, "boss", "boss@example.org", now=T); at = a.add_place(m, "boss", now=T); w = a.register(m, at, "boss", "A6F87399", "work", "idcn", NAMES[1], NAMES[0], now=T)
+        db = p.c.store.db; new = lambda t, **v: db.execute(f"insert into {t}({','.join(v)}) values({','.join('?' * len(v))})", tuple(v.values()))
+        new("at_records", record_id="c1", merchant=m, member=w, place=at, in_at=T - 7200.5, out_at=T - 1800.5, minutes=90, flags='["odd_time"]', history="[]", means="pin"); new("at_visitors", visitor_id="v1", merchant=m, place=at, host=w, state="inside", in_at=T + 0.5)
+        p.queue.add_manager(m, "boss"); q = p.queue.add_place(m, "boss", country="RW", tz="UTC", now=T); new("qu_tickets", ticket_id="t1", merchant=m, place=q, section="GEN", first_section="GEN", code="7K2M9Q", state="left", issued=T, calls=0)
+        s = p.survey; s.add_role(m, "boss", "owner"); sv = s.create(m, "boss", "satisfaction", [{"id": "visit", "type": "rating", "text": "How was your visit?"}, {"id": "why", "type": "short", "text": "Why?"}], place=s.add_place(m, "boss", now=T), now=T); s.set_state(m, sv, "boss", "open", now=T)
+        [s.answer(sv, "smartphone", [{"q": "visit", "number": r}, {"q": "why", "text": f"Because {NAMES[0]}"}], seconds=30, now=T + 60 * n) for n, r in enumerate((5, 4, 5, 3, 5))]
+        x = p.exchange_office; x.add_payee(m, "a", NAMES[0], "IBAN 1"); y = x.quote(m, "USD", "EUR", 100_00, practice=True); x.place(m, y["quote_id"], "owner"); p.stats.schedule_export(m, "week", "csv", "2027-02-01", "own")
+        self.ok("documents:documents.write", "POST", body=Shape.F["samples"]["documents:documents.write"]); self.ok("voting:votes.write", "POST", body=Shape.F["samples"]["voting:votes.write"]); self.d.create_app(m, "Own", ["pos:sales.read"], own_business=m, now=T); return {"place": at, "person": w, "survey": sv, "listing": i, "order": o}
 
 
 class Answers(Base):
     def test_every_answer_is_a_list_a_record_or_a_report_and_empty_at_first(self):
         for s in self.scopes:
-            if D.is_write(s) or s in ("usernames:usernames.check", "accounting:reports.read", "analytics:reports.read"): continue
+            if D.is_write(s) or s in ("usernames:usernames.check", "accounting:reports.read", "analytics:reports.read", "usernames:shops.read"): continue
             self.assertEqual(self.ok(s), {"records": [], "next": None}, s)
     def test_the_till_and_the_stock(self):
         a = lambda t, x, ts="2026-12-24T09:00:00Z": self.p.c.store.append("m1", "till", t, x, ts=ts)
@@ -41,7 +63,6 @@ class Answers(Base):
         i = self.ok("invoicing:invoices.write", "POST", body={"customer": "c1", "lines": self.lines()}); self.assertEqual((i["state"], i["owed_minor"]), ("issued", i["total_minor"])); self.assertEqual(self.ok("invoicing:invoices.read", tail=f"/{i['id']}"), i)
         c = self.ok("invoicing:credit_notes.write", "POST", body={"invoice": i["id"], "amount_minor": 100, "reason": "Late"}); self.assertEqual(c["owed_minor"], i["total_minor"] - 100); self.assertEqual(self.ask("invoicing:credit_notes.write", "POST", body={"invoice": i["id"], "amount_minor": 10**9, "reason": "x"})[0], 422)
         self.assertTrue(self.ok("accounting:reports.read")["balanced"]); self.assertEqual(len(self.ok("accounting:books.read")["records"]), 2)
-    def lines(self): return [{"quantity_thousandths": 2000, "unit_minor": 1000}, {"quantity_thousandths": 1500, "unit_minor": 333, "discount_minor": 0}]
     def test_a_contact_without_its_name(self):
         r = self.ok("crm:contacts.write", "POST", body={"kind": "customer", "name": NAMES[0], "email": NAMES[1], "phone": NAMES[2], "tags": ["vip"]}); self.assertEqual((r["kind"], r["tags"]), ("customer", ["vip"])); self.assertEqual([x in json.dumps([r, self.ok("crm:contacts.read")]) for x in NAMES], [False] * 3)
     def test_a_journal_only_waits(self):
@@ -62,9 +83,29 @@ class Answers(Base):
             if not b["next"]: break
             after = f"?after={b['next']}"
         self.assertEqual((n, total), ([50, 50, 20], 7140))                        # 0 + 1 + ... + 119 = 119 x 120 / 2
+    def test_a_new_person_and_a_new_vote(self):
+        r = self.ok("hr:staff.write", "POST", body={"kind": "part_time", "start_day": "2027-02-01", "name": NAMES[0], "department": "Shop"}); self.assertEqual((r["kind"], r["start_date"], r["department"], r["left"]), ("part_time", "2027-02-01", "Shop", False)); self.assertNotIn("Ama", json.dumps(r))
+        v = self.ok("voting:votes.write", "POST", body={"kind": "resolution", "method": "yes_no", "choices": ["Yes", "No"]}); self.assertEqual(v["state"], "set_up"); self.assertEqual(self.ask("voting:votes.write", "POST", body={"kind": "resolution", "method": "yes_no", "choices": ["Yes", "Yes"]})[0], 422); self.assertEqual(self.ok("voting:votes.read")["records"], [v])
     def test_what_is_not_built_says_so(self):
         left = sorted(f"{a['id']}:{s}" for a in D.APIS.values() for s in a["scopes"] if f"{a['id']}:{s}" not in self.d.routes); self.assertIn("cards:limits.write", left); self.assertIn("payments:payments.request", left)
 
+
+
+class Full(Base):
+    m = "0190a000-0000-7000-8000-0000000000a1"
+    def test_a_shop_from_outside(self):
+        i, o = self.shop(); x = self.ok("storefront:listings.read", tail=f"/{i}"); self.assertEqual((x["price_minor"], x["on_hand_thousandths"], x["ways"]), (30000, 7000, ["pickup", "delivery"]))                    # 9 less the 2 sold
+        r = self.ok("storefront:orders.read")["records"][0]; self.assertEqual((r["total_minor"], r["state"], r["lines"][0]["quantity_thousandths"]), (61500, "received", 2000)); self.assertNotIn('"b1"', json.dumps(r))
+        n = self.ok("storefront:listings.write", "POST", body={"name": "Oil", "category": "pantry", "price_minor": 500, "ways": ["pickup"], "text": "Cold pressed", "on_hand_thousandths": 3000}); c = self.ok("storefront:listings.write", "PATCH", f"/{n['id']}", {"price_minor": 450}); self.assertEqual(c, {**n, "price_minor": 450})
+        self.assertFalse(self.ok("storefront:listings.write", "PATCH", f"/{n['id']}", {"live": False})["live"]); self.assertFalse(self.ok("storefront:listings.write", "PATCH", f"/{n['id']}", {"name": "Olive oil"})["live"], "a change never puts it back on sale"); self.assertEqual(self.ask("storefront:listings.write", "PATCH", "/none", {"price_minor": 1})[0], 404)
+        for b in ({"price_minor": -1}, {"name": "  "}, {"ways": ["online"]}, {"barcode": "4006381333932"}, {"category": "alcohol"}): self.assertEqual(self.ask("storefront:listings.write", "PATCH", f"/{i}", b)[0], 422, b)
+        s = self.ok("usernames:shops.read", tail="/@corner"); self.assertEqual((s["name"], s["listings"], s["url"]), ("Corner shop", 1, "https://shop.lynkomni.com/corner")); self.assertEqual(self.ask("usernames:shops.read", tail="/nobody")[0], 404)
+    def test_time_hours_papers_and_answers(self):
+        e = self.everything(); self.assertEqual([x["minutes"] for x in self.ok("projects:time.read")["records"]], [90]); h = self.ok("attendance:hours.read", tail="?from=2027-01-15&to=2027-01-15")["records"][0]; self.assertEqual((h["id"], h["minutes"]), (e["person"], 90))      # T is 15 January 2027, 08:00 UTC
+        self.assertEqual(self.ok("attendance:hours.read", tail="?from=2027-01-01&to=2027-01-14")["records"][0]["minutes"], 0)
+        for q in ("?from=x", "?from=2027-02-01&to=2027-01-01", "?from=2025-01-01&to=2027-01-01"): self.assertEqual(self.ask("attendance:hours.read", tail=q)[0], 422, q)
+        d = self.ok("documents:documents.read")["records"][0]; self.assertEqual((d["what"], d["state"]), ("document_request", "asked")); self.assertEqual(self.ask("documents:documents.write", "PATCH", f"/{d['id']}", {"state": "checked"})[0], 422); self.assertEqual(self.ok("documents:documents.write", "PATCH", f"/{d['id']}", {"state": "closed"})["state"], "closed"); self.assertEqual(self.ask("documents:documents.write", "PATCH", f"/{d['id']}", {"state": "closed"})[0], 422)
+        a = self.ok("survey:answers.read")["records"]; self.assertEqual([x["answers"][0]["number"] for x in a], [5, 4, 5, 3, 5]); self.assertTrue(a[0]["answers"][1]["written"]); seen = json.dumps([self.ok(s) for s in self.scopes if s.endswith(".read") and s not in ("usernames:shops.read",)]); self.assertEqual([x in seen for x in NAMES + ("IBAN", '"b1"')], [False] * 5)
 
 
 class Shape(Base):
@@ -74,21 +115,26 @@ class Shape(Base):
         k = kind.rstrip("?"); whole = isinstance(v, int) and not isinstance(v, bool)
         return whole if k in ("whole", "money", "time") else isinstance(v, {"text": str, "yesno": bool, "list": list, "object": dict, "day": str}[k])
     def test_every_answer_has_exactly_its_fields(self):
-        t = Answers(); t.setUp(); self = t; F = Shape.F; a = lambda ty, x: t.p.c.store.append("m1", "till", ty, x)
+        t = Full(); t.setUp(); self = t; F = Shape.F; a = lambda ty, x: t.p.c.store.append(t.m, "till", ty, x)
         a("ProductCreated", {"product_id": "p1", "name": "Rice", "unit": "kg", "price": 1800, "track_stock": True, "currency": "RWF"}); a("StockReceived", {"stock_receipt_id": "r1", "lines": [{"product_id": "p1", "quantity_milli": 1000}]}); a("ShiftOpened", {"shift_id": "h1", "float_amount": 100, "currency": "RWF"}); t.sale("s1", "p1", 1000, 10)
         i = t.ok("invoicing:invoices.write", "POST", body={"customer": "c", "lines": t.lines()}); t.ok("crm:contacts.write", "POST", body={"kind": "customer"}); pr = t.ok("projects:projects.write", "POST", body={"name": "x"}); t.ok("projects:tasks.write", "POST", body={"project": pr["id"], "title": "y"})
         R = json.load(open(os.path.join(ROOT, "catalog", "files.v1.json"), encoding="utf-8")); t.ok("documents:files.write", "POST", body={"record_kind": sorted(R["record_kinds"])[0], "record": "r", "kind": sorted(R["kinds"])[0], "data": base64.b64encode(b"%PDF-1.4\n%%EOF\n").decode()})
-        sid = t.p.hr.add("m1", "boss", "permanent", "2026-01-01", "x"); t.p.hr.set_entitlement("m1", sid, "annual", 40); t.ok("hr:leave.write", "POST", body={"staff": sid, "kind": "annual", "half_days": 2, "first_day": "2027-02-01", "last_day": "2027-02-01"}); t.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values('m1','RW','RWF')"); t.ok("checkout:paylinks.write", "POST", body={"kind": "pay_link", "amount_minor": 500})
-        t.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values('m1','RW','RWF')"); t.p.business.take_username("m1", "cornershop", now=1_800_000_000)
+        sid = t.p.hr.add(t.m, "boss", "permanent", "2026-01-01", "x"); t.p.hr.set_entitlement(t.m, sid, "annual", 40); t.ok("hr:leave.write", "POST", body={"staff": sid, "kind": "annual", "half_days": 2, "first_day": "2027-02-01", "last_day": "2027-02-01"}); t.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values(?,'RW','RWF')", (t.m,)); t.ok("checkout:paylinks.write", "POST", body={"kind": "pay_link", "amount_minor": 500})
+        t.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values(?,'RW','RWF')", (t.m,)); t.p.business.take_username(t.m, "cornershop", now=1_800_000_000)
         for scope in ("map:places.write", "map:areas.write", "check:codes.write", "trace:passes.write"): t.ok(scope, "POST", body=F["samples"][scope])
-        t.p.contact.of("m1").add_agent("ama", "Ama"); t.ok("chat:conversations.write", "POST", body=F["samples"]["chat:conversations.write"]); t.ok("ops:records.write", "POST", body={**F["samples"]["ops:records.write"], "app": t.own_app()})
+        t.p.contact.of(t.m).add_agent("ama", "Ama"); t.ok("chat:conversations.write", "POST", body=F["samples"]["chat:conversations.write"]); t.ok("ops:records.write", "POST", body={**F["samples"]["ops:records.write"], "app": t.own_app()})
         t.p.map_cloud.know("st1", "street", now=1_800_000_000); t.p.map_cloud.say_name("st1", "en", "Old Road", "official", "council", now=1_800_000_000)
+        t.everything()
         for scope, want in F["gives"].items():
             l = t.ok(scope)["records"]; t.assertTrue(l, scope)
             for r in l:
                 t.assertEqual(set(r), set(want), scope)
                 for k, kind in want.items(): t.assertTrue(Shape.fits(None, kind, r[k]), (scope, k, r[k]))
         for scope in F["takes"]: s, b = t.ask(scope, "POST", body={"made_up": 1}); t.assertEqual((s, "made_up" in b["error"]["message"]), (422, True), scope)
+        for name, want in F["inside"].items():                          # what is inside a list is as published too
+            scope, field = name.split(" ")[:2]
+            if name.count(" ") == 1 and scope in F["gives"]:
+                for x in [x for r in t.ok(scope, tail="?with=messages" if field == "messages" else "")["records"] for x in r[field]]: t.assertTrue(set(x) >= set(want) and all(Shape.fits(None, q, x[k]) for k, q in want.items()), (name, x))
         built = {s for s in t.scopes if D.is_write(s)}; t.assertEqual(built, set(F["takes"]))
     def test_small_answers_and_nothing_changed(self):
         self.sale("s1", "p1", 1000, 10); self.assertEqual(self.ok("pos:sales.read", tail="?only=total_minor")["records"], [{"id": "s1", "total_minor": 10}]); call = lambda have=None: self.d.call(self.key, "pos:sales.read", "m1", "GET", "/v1/pos/sales", now=T + 500, have=have)

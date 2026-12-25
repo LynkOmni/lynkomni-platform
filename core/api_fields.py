@@ -2,7 +2,7 @@
 the same answer from a practice place as from a real business. Pure rules, the same as ts/src/devfields.ts (shared cases:
 contract/vectors/developers.v1.json fields). Whole numbers only. A field or value is refused by name, and every wrong one is named at once."""
 import base64, datetime as dt, hashlib, re
-from core import developers as D, files as FL, map_rules as MR, studio as ST, tracking_pass as TP
+from core import developers as D, files as FL, map_rules as MR, market as MK, studio as ST, tracking_pass as TP
 from core.books import ADDED_TAXES, round_div
 from core.money import FALLBACK_CURRENCY
 
@@ -18,6 +18,9 @@ def _choices():
     return out
 OPEN_LEAVE = ("annual", "public_holiday", "unpaid")                      # every other kind of leave shows as other: it could tell something about a person
 CHOICES, MOVES = _choices(), D._read("project.v1.json")["moves"]
+CHOICES["storefront:listings.write category"] = MK.open_categories()             # one with its own legal rules joins when they are built
+CHOICES["voting:votes.write method"] = [m for m in CHOICES["voting:votes.write method"] if m != "budget"]              # a budget vote also needs each project's cost: made in LynkVote
+WAYS_OF = {c: MK.ways_of({"category": c}) for c in MK.open_categories()}
 
 
 def _day(v):
@@ -73,6 +76,9 @@ def _leave(place, r, now): k = r["fields"].get("kind"); return {"kind": k if k i
 def _task(place, r, now): f = r["fields"]; return {"state": f.get("state") or "todo", "priority": f.get("priority") or "normal", "days": 1 if f.get("days") is None else f["days"]}
 def _project(place, r, now): return {"method": r["fields"].get("method") or "list"}
 def _product(place, r, now): return {"unit": r["fields"].get("unit") or "each", "tracks_stock": r["fields"].get("tracks_stock", True)}
+def _listing(place, r, now): f = r["fields"]; return {"live": f.get("live") is not False, "ways": listed_ways(f)}
+def _vote(place, r, now): return {"state": "set_up"}
+def _paper(place, r, now): return {"what": "document_request", "state": r["fields"].get("state") or "asked"}
 def _spot(place, r, now): return {"version": len(r["history"])}
 def _area(place, r, now): f = r["fields"]; return {"state": f.get("state") or "on", "version": len(r["history"]), "currency": f.get("currency")}
 def _seal(place, r, now): return {"issuer": "@practice", "state": r["fields"].get("state") or "valid"}
@@ -99,7 +105,7 @@ def _own_row(place, r, now): x = own_apps(place); y = ST.find(x.rows, r["id"]); 
 _SV = D._read("service.v1.json")
 CHAT = {"targets": {k: v["first_reply"] for k, v in _SV["contact_centre"]["targets"].items()}, "at_risk_bp": _SV["sla"]["at_risk_bp"],
         "says": {"empty": "write something first", "placeholder": "a word in brackets is still open", "closed": "the conversation is closed: a new message from the customer opens a new one", "solve_first": "a conversation is solved before it is closed", "note": "say in a note why it moves to another group", "group": "nobody is in that group", "custom": "that status is not one of the business's own, or it does not go with away"}}
-WORKS = {"ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+WORKS = {"storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -111,6 +117,11 @@ def shown(place, r, now):
     return {k: have[k] if have.get(k) is not None else None if t.endswith("?") else r["at"] if t == "time" else _utc(r["at"]).date().isoformat() if t == "day" else EMPTY[t] for k, t in gives.items()}
 
 
+def listed_ways(f): return [w for w in WAYS_OF.get(f.get("category"), []) if not f.get("ways") or w in f["ways"]]
+def listing_says(f):
+    """Why an item cannot be listed, in the shop's own order of checks, or None. For real and practice alike."""
+    return "this is not a product's barcode number: check each digit" if f.get("barcode") and not MK.product_code(f["barcode"]) else "a listing has a name and a whole price" if not str(f["name"]).strip() or f["price_minor"] < 0 else "a count is nothing or more" if (f.get("on_hand_thousandths") or 0) < 0 else "say how this item is received" if not listed_ways(f) else None
+def choices_say(l): return None if all(isinstance(x, str) and x.strip() for x in l) and len(set(l)) == len(l) and len(l) >= 2 else "at least two different choices"
 def refused(place, scope, body, id_=None):
     """What a real service would refuse although every field is right, in its own words, or None: (404 or 422, why)."""
     r = lambda kind, i: next((x for x in place["records"] if x["kind"] == kind and x["id"] == i), None)
@@ -121,6 +132,13 @@ def refused(place, scope, body, id_=None):
     if scope == "accounting:journal.draft" and (sum(l["debit_minor"] for l in body["lines"]) != sum(l["credit_minor"] for l in body["lines"]) or any(l["debit_minor"] < 0 or l["credit_minor"] < 0 or bool(l["debit_minor"]) == bool(l["credit_minor"]) for l in body["lines"])): return 422, "a journal must balance and name real accounts"
     if scope == "projects:tasks.write" and id_ is None and not r("projects.projects", body["project"]): return 404, "there is no such project"
     if scope == "projects:tasks.write" and id_ and body["state"] not in MOVES[_task(place, r("projects.tasks", id_), 0)["state"]]: return 422, "a task cannot move that way"
+    if scope == "storefront:listings.write":
+        why = listing_says({**(r("storefront.listings", id_)["fields"] if id_ else {}), **{k: v for k, v in body.items() if v is not None}})
+        if why: return 422, why
+    if scope == "voting:votes.write" and choices_say(body["choices"]): return 422, choices_say(body["choices"])
+    if scope == "documents:documents.write" and id_:
+        was = r("documents.documents", id_)["fields"].get("state")
+        if was or body["state"] == "checked": return 422, f"this request is {was}" if was else "a document is checked only after it arrived"
     if scope == "hr:leave.write" and not r("hr.staff", body["staff"]): return 404, "there is no such person"
     if scope == "documents:files.write":
         try: raw = base64.b64decode(body["data"], validate=True)

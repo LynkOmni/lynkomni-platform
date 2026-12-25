@@ -30,6 +30,24 @@ curl "https://api.lynkomni.com/v1/survey/surveys" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## survey:surveys.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| state | text | No |
+
+## survey:answers.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| survey | text | No |
+| way | text | No |
+| at | time | No |
+| answers | list | No |
+
 ## What your server can hear about
 
 | Notice | Record |

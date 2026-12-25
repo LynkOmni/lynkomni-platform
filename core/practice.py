@@ -48,7 +48,7 @@ def fields_problem(fields):
         left[0] -= 1
         if left[0] < 0 or isinstance(v, float) or deep > P["deep"]: return "too_big"
         if isinstance(v, list): return next((w for x in v if (w := bad(x, deep + 1))), None)
-        if isinstance(v, dict): return next((w for k, x in v.items() if (w := "too_big" if len(k) > 60 else "practice_only" if looks_like_card(k) else bad(x, deep + 1))), None)
+        if isinstance(v, dict): return next((w for k, x in v.items() if (w := "too_big" if len(k) > 60 else "practice_only" if looks_like_card(k) else None if k == "barcode" and isinstance(x, str) and len(x) <= 13 else bad(x, deep + 1))), None)          # a product's own number has 13 digits at most here; no card in use does
         if isinstance(v, str) and len(v) > P["longest_text"] or isinstance(v, int) and not isinstance(v, bool) and abs(v) > 2**53 - 1: return "too_big"
         return "practice_only" if not isinstance(v, bool) and v is not None and looks_like_card(str(v)) else None
     return bad(fields, 0)

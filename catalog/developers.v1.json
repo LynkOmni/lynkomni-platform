@@ -237,7 +237,6 @@
   "not_records": [
    "tracking",
    "reports",
-   "exports",
    "usage",
    "webhooks"
   ],

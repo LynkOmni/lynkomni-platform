@@ -30,6 +30,32 @@ curl "https://api.lynkomni.com/v1/queue/places" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## queue:places.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| sections | list | No |
+
+## queue:tickets.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| number | text | No |
+| section | text | No |
+| state | text | No |
+| place | whole | Yes |
+| about_minutes | whole | Yes |
+| counter | text | Yes |
+
+## queue:waits.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| sections | list | No |
+
 ## What your server can hear about
 
 | Notice | Record |
