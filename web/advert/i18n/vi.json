@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "538aece113c83cb09568ce87bbf9b588ee1cb9c46a7a9d6937e783dd4ed73faf",
+ "source_sha256": "0ee0f0c24cd127aedd69f6dc94066d07b31816d474d88550b4496298e559c0be",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -212,6 +212,16 @@
   "adp_g_contacts": "Danh bạ",
   "adp_e_products": "Chọn từ {a} đến {b} sản phẩm còn hàng.",
   "adp_sold_out": "Hết hàng",
-  "adp_goods_rule": "Tên và giá lấy từ cửa hàng của bạn. Sản phẩm hết hàng tự rời khỏi quảng cáo."
+  "adp_goods_rule": "Tên và giá lấy từ cửa hàng của bạn. Sản phẩm hết hàng tự rời khỏi quảng cáo.",
+  "adp_w_paused": "Đang nghỉ: bạn đã tạm dừng.",
+  "adp_copy": "Tạo một bản sao",
+  "adp_group": "Nhóm {n}",
+  "adp_group_add": "Thêm nhóm",
+  "adp_group_drop": "Bỏ nhóm này",
+  "adp_share": "Số phần của ngân sách (1 đến 100)",
+  "adp_e_share": "Viết một số nguyên từ 1 đến 100.",
+  "adp_f_all": "Tất cả",
+  "adp_find": "Tìm",
+  "adp_no_match": "Không có gì phù hợp."
  }
 }

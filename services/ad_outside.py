@@ -161,6 +161,12 @@ class AdOutside:
         if why not in c["why"]: return "nothing"
         c["anyway"].append(why); self.rest(i, why, False); return ""
 
+    def pause(self, who, ids, on=True):
+        """The person's own pause, for one campaign or many at once; every other reason to rest stays as it is. Returns those that changed."""
+        ids = [ids] if isinstance(ids, str) else list(ids)
+        for i in ids: self._mine(who, i)                                               # all of them are theirs before any of them changes
+        return [i for i in ids if self.rest(i, "paused", on)]
+
     def watch(self, who, i, **what):
         """What this campaign follows in the business: listing (LynkMarket and LynkStock), price (the one its words name), page (checked by its
         address), queue {place, section, most} in minutes, rights (the last day its photo, song or creator may be used), loss (cents without an order)."""

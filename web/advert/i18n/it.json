@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "538aece113c83cb09568ce87bbf9b588ee1cb9c46a7a9d6937e783dd4ed73faf",
+ "source_sha256": "0ee0f0c24cd127aedd69f6dc94066d07b31816d474d88550b4496298e559c0be",
  "texts": {
   "adp_title": "I tuoi annunci",
   "adp_new": "Nuovo annuncio",
@@ -212,6 +212,16 @@
   "adp_g_contacts": "Contatti",
   "adp_e_products": "Scegli tra {a} e {b} prodotti disponibili.",
   "adp_sold_out": "Esaurito",
-  "adp_goods_rule": "Nomi e prezzi vengono dal tuo negozio. Un prodotto esaurito esce da solo dall'annuncio."
+  "adp_goods_rule": "Nomi e prezzi vengono dal tuo negozio. Un prodotto esaurito esce da solo dall'annuncio.",
+  "adp_w_paused": "A riposo: l'hai messo in pausa tu.",
+  "adp_copy": "Fai una copia",
+  "adp_group": "Gruppo {n}",
+  "adp_group_add": "Aggiungi un gruppo",
+  "adp_group_drop": "Togli questo gruppo",
+  "adp_share": "Parti del budget (da 1 a 100)",
+  "adp_e_share": "Scrivi un numero intero da 1 a 100.",
+  "adp_f_all": "Tutto",
+  "adp_find": "Cerca",
+  "adp_no_match": "Nessun risultato."
  }
 }

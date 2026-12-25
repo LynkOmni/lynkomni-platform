@@ -86,3 +86,17 @@ test("products from the shop: 3 or 4 in stock, their own prices, a sold-out one 
   goods[1]!.left = 0; assert.doesNotMatch(adMediaHtml(look, s.media(), "square", goods), /Bread/); goods[0]!.left = 0; assert.doesNotMatch(adMediaHtml(look, s.media(), "square", goods), /ad-goods/);   // two left: the photo alone
   assert.doesNotMatch(new AdStudio("places").html(look), /stu_kind:collection/);
 });
+test("several groups share one budget by their parts, and the group with something wrong comes to the screen", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_new"); p.input("adp:o_name", "Bread"); p.input("adp:o_text", "Fresh bread every morning"); p.input("adp:o_total", "100");
+  act("adp:o_pick:google"); act("adp:o_group:new"); act("adp:o_pick:lynkomni"); act("adp:o_pick:google"); p.input("adp:o_near", "Huye"); p.input("adp:o_km", "99"); act("adp:o_group:0"); assert.equal(o.near, ""); p.input("adp:o_share", "3");
+  act("adp:o_send"); assert.equal(o.at, 1); assert.deepEqual(o.wrong.map((x) => x.field), ["adoNear"]); p.input("adp:o_km", "9"); act("adp:o_send"); assert.deepEqual(o.wrong, []);
+  const c = o.camps[0]!; assert.deepEqual(Object.fromEntries(Object.entries(c.reach.p).map(([k, x]) => [k, x.has])), { lynkomni: 7500, "google.2": 2500 });    // 3 parts and 1 part of $100
+  assert.match(p.html(L), /adp_group\(2\)/); assert.match(p.html(L), /Huye, 9/);
+  act("adp:o_copy"); assert.deepEqual([o.groups.length, o.name, o.total, o.share], [2, "Bread", "100.00", "3"]); act("adp:o_send"); assert.equal(o.camps.length, 4); assert.deepEqual(Object.keys(o.camps[0]!.by), ["lynkomni", "google.2"]);
+});
+test("many campaigns: found by name, shown by state, paused, shown again and stopped together", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; assert.match(p.html(L), /adp_f_all \(2\)/); act("adp:o_show:rest"); assert.deepEqual(o.shown().map((c) => c.id), ["out1"]); act("adp:o_show:all");
+  p.input("adp:o_find", "bre"); assert.deepEqual(o.shown().map((c) => c.id), ["out0"]); act("adp:o_tick:out0"); act("adp:o_tick:out1"); act("adp:o_many:pause"); assert.deepEqual(o.camps.map((c) => c.why), [["paused"], ["sold_out"]]);   // only what is on the screen
+  assert.equal(o.camps[0]!.reach.p["meta"]!.has, 8450); p.input("adp:o_find", ""); act("adp:o_tick:out0"); act("adp:o_tick:out1"); act("adp:o_many:go"); assert.deepEqual(o.camps.map((c) => c.why), [[], ["sold_out"]]); assert.equal(o.camps[0]!.reach.p["meta"]!.has, 13_000);
+  act("adp:o_tick:out0"); act("adp:o_tick:out1"); act("adp:o_many:stop"); assert.ok(o.camps.every((c) => c.reach.stopping)); act("adp:o_show:on"); assert.match(p.html(L), /adp_no_match/);
+});

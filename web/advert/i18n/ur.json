@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "538aece113c83cb09568ce87bbf9b588ee1cb9c46a7a9d6937e783dd4ed73faf",
+ "source_sha256": "0ee0f0c24cd127aedd69f6dc94066d07b31816d474d88550b4496298e559c0be",
  "texts": {
   "adp_title": "آپ کے اشتہارات",
   "adp_new": "نیا اشتہار",
@@ -212,6 +212,16 @@
   "adp_g_contacts": "رابطے",
   "adp_e_products": "موجود چیزوں میں سے {a} سے {b} تک چنیں۔",
   "adp_sold_out": "ختم ہو گیا",
-  "adp_goods_rule": "نام اور قیمتیں آپ کی دکان سے آتی ہیں۔ ختم ہونے والی چیز اشتہار سے خود ہٹ جاتی ہے۔"
+  "adp_goods_rule": "نام اور قیمتیں آپ کی دکان سے آتی ہیں۔ ختم ہونے والی چیز اشتہار سے خود ہٹ جاتی ہے۔",
+  "adp_w_paused": "رکا ہوا: آپ نے اسے روکا ہے۔",
+  "adp_copy": "نقل بنائیں",
+  "adp_group": "گروپ {n}",
+  "adp_group_add": "گروپ شامل کریں",
+  "adp_group_drop": "یہ گروپ ہٹائیں",
+  "adp_share": "بجٹ کے حصے (1 سے 100)",
+  "adp_e_share": "1 سے 100 تک ایک پورا عدد لکھیں۔",
+  "adp_f_all": "سب",
+  "adp_find": "تلاش کریں",
+  "adp_no_match": "کچھ نہیں ملا۔"
  }
 }

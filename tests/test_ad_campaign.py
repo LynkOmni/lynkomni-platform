@@ -89,6 +89,13 @@ class World(unittest.TestCase):
         self.assertTrue(self.x.rest(i, "sold_out", False)); self.assertTrue(self.s.serves(cid, T0)); self.assertEqual([c["limit"] for c in self.w["google"].camps.values()], [15_000])
         self.assertEqual(self.s.desk.ads[ad]["total"], 15_000); self.assertLessEqual(self.most(i), 30_000)
 
+    def test_a_person_pauses_many_at_once(self):
+        a, b = self.inside()[0], self.inside(5_000)[0]; self.assertEqual(self.x.pause("una", [a, b]), [a, b]); self.assertEqual(self.x.pause("una", a), [])
+        self.x.rest(a, "sold_out"); self.assertEqual(self.x.pause("una", [a, b], False), [a, b]); self.assertEqual((self.x.camps[a]["why"], self.x.camps[b]["why"]), (["sold_out"], []))
+        self.s.team("kai", "zeta")
+        with self.assertRaises(PermissionError): self.x.pause("kai", [a])
+        self.assertEqual(self.x.camps[a]["why"], ["sold_out"])
+
     def test_stopping_ends_it_everywhere(self):
         i, *_ = self.inside(); self.approve(); ad = next(iter(self.s.camp))
         self.assertEqual(self.x.stop("una", i), []); self.assertTrue(self.x.camps[i]["over"]); self.assertEqual(self.s.desk.ads[ad]["state"], "ended"); self.assertFalse(self.s.serves(self.s.camp[ad], T0))

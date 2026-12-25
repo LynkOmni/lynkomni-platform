@@ -205,5 +205,15 @@
  "adp_g_contacts": "Contacts",
  "adp_e_products": "Choose {a} to {b} products that are in stock.",
  "adp_sold_out": "Sold out",
- "adp_goods_rule": "Names and prices come from your shop. A sold-out product leaves the advert by itself."
+ "adp_goods_rule": "Names and prices come from your shop. A sold-out product leaves the advert by itself.",
+ "adp_w_paused": "Resting: you paused it.",
+ "adp_copy": "Make a copy",
+ "adp_group": "Group {n}",
+ "adp_group_add": "Add a group",
+ "adp_group_drop": "Take out this group",
+ "adp_share": "Parts of the budget (1 to 100)",
+ "adp_e_share": "Write a whole number from 1 to 100.",
+ "adp_f_all": "All",
+ "adp_find": "Find",
+ "adp_no_match": "Nothing matches."
 }

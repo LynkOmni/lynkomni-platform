@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "538aece113c83cb09568ce87bbf9b588ee1cb9c46a7a9d6937e783dd4ed73faf",
+ "source_sha256": "0ee0f0c24cd127aedd69f6dc94066d07b31816d474d88550b4496298e559c0be",
  "texts": {
   "adp_title": "Amatangazo yawe",
   "adp_new": "Itangazo rishya",
@@ -212,6 +212,16 @@
   "adp_g_contacts": "Abo muhuza",
   "adp_e_products": "Hitamo ibicuruzwa {a} kugeza kuri {b} bihari.",
   "adp_sold_out": "Byashize",
-  "adp_goods_rule": "Amazina n'ibiciro biva mu iduka ryawe. Igicuruzwa cyashize kiva mu itangazo ubwacyo."
+  "adp_goods_rule": "Amazina n'ibiciro biva mu iduka ryawe. Igicuruzwa cyashize kiva mu itangazo ubwacyo.",
+  "adp_w_paused": "Riraruhutse: ni wowe warihagaritse.",
+  "adp_copy": "Kora kopi",
+  "adp_group": "Itsinda {n}",
+  "adp_group_add": "Ongeraho itsinda",
+  "adp_group_drop": "Kuraho iri tsinda",
+  "adp_share": "Imigabane y'ingengo y'imari (1 kugeza kuri 100)",
+  "adp_e_share": "Andika umubare wuzuye kuva kuri 1 kugeza kuri 100.",
+  "adp_f_all": "Byose",
+  "adp_find": "Shakisha",
+  "adp_no_match": "Nta gihuye."
  }
 }
