@@ -41,7 +41,7 @@
 .rn-seen { display: flex; flex-direction: column; gap: 6px; }
 .rn-seen > p { margin: 0; overflow-wrap: anywhere; }
 .rn-seen mark { background: var(--status-warning-bg); color: var(--status-warning-text); border-radius: var(--radius-small); padding-inline: 4px; }
-.rn-write textarea:placeholder-shown { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rn-write textarea { field-sizing: content; min-inline-size: 0; }
 .rn-kept { display: inline-flex; align-items: center; gap: 4px; }
 .rn-easy { font-size: 20px; line-height: 1.6; }
 .rn-easy ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 14px; }
