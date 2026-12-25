@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "Dina annonser",
   "adp_new": "Ny annons",
@@ -452,7 +452,6 @@
   "adp_b_last": "Det här är den sista platsen. Stoppa annonsen i stället.",
   "adp_b_right": "Våra tidigare uppskattningar stämde {n} av {m} gånger.",
   "adp_b_twice": "Samma person kan se den på flera platser.",
-  "adp_b_good": "Bra för ditt mål",
   "adp_w_no_area": "Vilar: ingen av dess platser erbjuds längre.",
   "adp_a_receipt": "Butikskvitton",
   "adp_a_parking": "Parkeringskvitton",
@@ -482,6 +481,12 @@
   "adp_b_less": "Mindre",
   "adp_b_normal": "Normalt",
   "adp_b_most": "Mer",
-  "adp_b_asof": "Priser från {n}. De kontrolleras igen när du skickar."
+  "adp_b_asof": "Priser från {n}. De kontrolleras igen när du skickar.",
+  "adp_b_top": "Det mesta som får användas här",
+  "adp_b_least": "Minsta nyttiga budget: {n}",
+  "adp_b_why_kind": "Bra för ditt mål, eftersom det visar: {kind}",
+  "adp_b_why_own": "Bra för ditt mål: ett resultat kostade minst här",
+  "adp_b_until": "Skärmar utan internet kan visa den till {n}.",
+  "adp_b_unspent": "{n} används inte, eftersom varje plats har nått sitt högsta belopp."
  }
 }

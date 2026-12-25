@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "Reklamlarınız",
   "adp_new": "Yeni reklam",
@@ -452,7 +452,6 @@
   "adp_b_last": "Bu son yer. Bunun yerine reklamı durdurun.",
   "adp_b_right": "Önceki tahminlerimiz {m} seferin {n} tanesinde doğruydu.",
   "adp_b_twice": "Aynı kişi onu birden çok yerde görebilir.",
-  "adp_b_good": "Hedefiniz için iyi",
   "adp_w_no_area": "Dinleniyor: yerlerinin hiçbiri artık sunulmuyor.",
   "adp_a_receipt": "Mağaza fişleri",
   "adp_a_parking": "Otopark fişleri",
@@ -482,6 +481,12 @@
   "adp_b_less": "Daha az",
   "adp_b_normal": "Normal",
   "adp_b_most": "Daha çok",
-  "adp_b_asof": "{n} fiyatları. Gönderirken yeniden kontrol edilir."
+  "adp_b_asof": "{n} fiyatları. Gönderirken yeniden kontrol edilir.",
+  "adp_b_top": "Burada en fazla harcanabilecek",
+  "adp_b_least": "En küçük yararlı bütçe: {n}",
+  "adp_b_why_kind": "Hedefiniz için iyi, çünkü şunu gösterir: {kind}",
+  "adp_b_why_own": "Hedefiniz için iyi: bir sonuç en ucuza burada geldi",
+  "adp_b_until": "İnternetsiz ekranlar bunu şu zamana kadar gösterebilir: {n}.",
+  "adp_b_unspent": "{n} harcanmadan kalır, çünkü her yer kendi üst sınırına ulaştı."
  }
 }

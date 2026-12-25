@@ -6,7 +6,7 @@ import json
 import os
 
 from core.ad_formats import FORMAT, R, misses, status
-from core.ad_reach import split
+from core.ad_reach import Reach, split
 from core.ad_sales import R as SALES, S, floor
 
 A = R["areas"]
@@ -192,6 +192,19 @@ def together(parts):
     out = {}
     for k in ("seen", "clicks"): x = [p[k] for p in parts if p and p.get(k)]; out[k] = [sum(v[0] for v in x), sum(v[1] for v in x)] if x else None
     return out
+
+
+def capped(cents, tops):
+    """No platform above the most its owner allows; what that lets go moves to the others, and stays unspent when every one is at its top."""
+    r = Reach(sum(cents.values()), cents)
+    for k in sorted(tops): r.most(k, tops[k])
+    return {k: x["want"] for k, x in r.p.items()}
+
+
+def people(parts):
+    """How many different people, from each place's own [low, high]: at least the largest low one, at most all high ones added. Nobody is followed to
+    find out, so it stays a range; None when fewer than two places say it."""
+    x = [p for p in parts if p]; return [max(a for a, _ in x), sum(b for _, b in x)] if len(x) > 1 else None
 
 
 def least(streams, days, day_min):

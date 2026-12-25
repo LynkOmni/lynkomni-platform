@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "Willayniykikuna",
   "adp_new": "Musuq willay",
@@ -452,7 +452,6 @@
   "adp_b_last": "Kayqa qhipa kiti. Aswanpas anuncioyta sayachiy.",
   "adp_b_right": "Ñawpaq yupayniykuqa {m} kutimanta {n} kuti allin karqan.",
   "adp_b_twice": "Kikin runa achka kitipi rikunman.",
-  "adp_b_good": "Munasqaykipaq allin",
   "adp_w_no_area": "Samachkan: manaña mayqin kitinpas kanchu.",
   "adp_a_receipt": "Tiendap reciboskuna",
   "adp_a_parking": "Autokuna sayana reciboskuna",
@@ -482,6 +481,12 @@
   "adp_b_less": "Aswan pisi",
   "adp_b_normal": "Sapa kuti hina",
   "adp_b_most": "Aswan achka",
-  "adp_b_asof": "{n} chaninkuna. Apachiptiyki musuqmanta qhawasqa."
+  "adp_b_asof": "{n} chaninkuna. Apachiptiyki musuqmanta qhawasqa.",
+  "adp_b_top": "Kaypi aswan achka gastana",
+  "adp_b_least": "Aswan huchuy allin qullqi: {n}",
+  "adp_b_why_kind": "Munasqaykipaq allin, kayta rikuchiptin: {kind}",
+  "adp_b_why_own": "Munasqaykipaq allin: kaypi huk ruwasqa aswan pisi qullqiwan karqan",
+  "adp_b_until": "Mana internetniyuq pantallakuna {n} kama rikuchinman.",
+  "adp_b_unspent": "{n} mana gastasqachu kanqa, sapa kiti tukukuyninman chayasqanrayku."
  }
 }

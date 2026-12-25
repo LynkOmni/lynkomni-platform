@@ -445,7 +445,6 @@
  "adp_b_last": "This is the last place. Stop the ad instead.",
  "adp_b_right": "Our earlier estimates were right {n} of {m} times.",
  "adp_b_twice": "The same person may see it in more than one place.",
- "adp_b_good": "Good for your goal",
  "adp_w_no_area": "Resting: none of its places is offered any more.",
  "adp_a_receipt": "Shop receipts",
  "adp_a_parking": "Parking receipts",
@@ -475,5 +474,11 @@
  "adp_b_less": "Less",
  "adp_b_normal": "Normal",
  "adp_b_most": "More",
- "adp_b_asof": "Prices of {n}. They are checked again when you send it."
+ "adp_b_asof": "Prices of {n}. They are checked again when you send it.",
+ "adp_b_top": "The most to spend here",
+ "adp_b_least": "Smallest useful budget: {n}",
+ "adp_b_why_kind": "Good for your goal, because it shows: {kind}",
+ "adp_b_why_own": "Good for your goal: a result cost you least here",
+ "adp_b_until": "Screens without internet may show it until {n}.",
+ "adp_b_unspent": "{n} stays unspent, because every place is at its most."
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "Vaši oglasi",
   "adp_new": "Novi oglas",
@@ -452,7 +452,6 @@
   "adp_b_last": "Ovo je posljednje mjesto. Radije zaustavite oglas.",
   "adp_b_right": "Naše ranije procjene bile su točne {n} od {m} puta.",
   "adp_b_twice": "Ista osoba može ga vidjeti na više mjesta.",
-  "adp_b_good": "Dobro za vaš cilj",
   "adp_w_no_area": "Miruje: nijedno od njegovih mjesta više se ne nudi.",
   "adp_a_receipt": "Računi iz trgovine",
   "adp_a_parking": "Računi s parkirališta",
@@ -482,6 +481,12 @@
   "adp_b_less": "Manje",
   "adp_b_normal": "Uobičajeno",
   "adp_b_most": "Više",
-  "adp_b_asof": "Cijene od {n}. Pri slanju se ponovno provjeravaju."
+  "adp_b_asof": "Cijene od {n}. Pri slanju se ponovno provjeravaju.",
+  "adp_b_top": "Najviše se ovdje smije potrošiti",
+  "adp_b_least": "Najmanji koristan proračun: {n}",
+  "adp_b_why_kind": "Dobro za vaš cilj jer prikazuje: {kind}",
+  "adp_b_why_own": "Dobro za vaš cilj: rezultat je ovdje stajao najmanje",
+  "adp_b_until": "Zasloni bez interneta mogu ga prikazivati do {n}.",
+  "adp_b_unspent": "{n} ostaje nepotrošeno jer je svako mjesto na svom maksimumu."
  }
 }

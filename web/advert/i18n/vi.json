@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -452,7 +452,6 @@
   "adp_b_last": "Đây là vị trí cuối cùng. Hãy dừng quảng cáo thay vào đó.",
   "adp_b_right": "Ước tính trước đây của chúng tôi đúng {n} trong {m} lần.",
   "adp_b_twice": "Cùng một người có thể thấy ở nhiều vị trí.",
-  "adp_b_good": "Hợp với mục tiêu của bạn",
   "adp_w_no_area": "Đang nghỉ: không còn vị trí nào của nó được cung cấp.",
   "adp_a_receipt": "Biên lai cửa hàng",
   "adp_a_parking": "Biên lai đỗ xe",
@@ -482,6 +481,12 @@
   "adp_b_less": "Ít hơn",
   "adp_b_normal": "Bình thường",
   "adp_b_most": "Nhiều hơn",
-  "adp_b_asof": "Giá lúc {n}. Sẽ kiểm tra lại khi gửi."
+  "adp_b_asof": "Giá lúc {n}. Sẽ kiểm tra lại khi gửi.",
+  "adp_b_top": "Chi nhiều nhất ở đây",
+  "adp_b_least": "Ngân sách nhỏ nhất có ích: {n}",
+  "adp_b_why_kind": "Hợp với mục tiêu của bạn vì hiển thị: {kind}",
+  "adp_b_why_own": "Hợp với mục tiêu của bạn: một kết quả ở đây tốn ít nhất",
+  "adp_b_until": "Màn hình không có internet có thể còn hiển thị đến {n}.",
+  "adp_b_unspent": "{n} sẽ không được chi, vì mỗi nơi đã đạt mức tối đa của nó."
  }
 }

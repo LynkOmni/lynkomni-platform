@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "Tallace-tallacenka",
   "adp_new": "Sabuwar talla",
@@ -452,7 +452,6 @@
   "adp_b_last": "Wannan ne wuri na ƙarshe. Maimakon haka ka tsayar da tallan.",
   "adp_b_right": "Ƙiyasinmu na baya ya yi daidai sau {n} cikin {m}.",
   "adp_b_twice": "Mutum ɗaya zai iya ganinsa a wuri fiye da ɗaya.",
-  "adp_b_good": "Ya dace da burinka",
   "adp_w_no_area": "Yana hutawa: ba a ƙara ba da ko ɗaya daga wurarensa.",
   "adp_a_receipt": "Rasitin shago",
   "adp_a_parking": "Rasitin ajiye mota",
@@ -482,6 +481,12 @@
   "adp_b_less": "Ƙasa",
   "adp_b_normal": "Na al’ada",
   "adp_b_most": "Ƙari",
-  "adp_b_asof": "Farashin {n}. Ana sake dubawa lokacin aikawa."
+  "adp_b_asof": "Farashin {n}. Ana sake dubawa lokacin aikawa.",
+  "adp_b_top": "Mafi yawan da za a iya kashewa a nan",
+  "adp_b_least": "Mafi ƙarancin kasafi mai amfani: {n}",
+  "adp_b_why_kind": "Ya dace da burinka domin yana nuna: {kind}",
+  "adp_b_why_own": "Ya dace da burinka: sakamako ya fi arha a nan",
+  "adp_b_until": "Allo marasa intanet za su iya nuna shi har zuwa {n}.",
+  "adp_b_unspent": "{n} ba za a kashe ba, domin kowane wuri ya kai iyakarsa."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "Amatangazo yawe",
   "adp_new": "Itangazo rishya",
@@ -452,7 +452,6 @@
   "adp_b_last": "Aha ni ho hantu ha nyuma. Ahubwo hagarika itangazo.",
   "adp_b_right": "Amagereranya yacu ya mbere yari yo inshuro {n} kuri {m}.",
   "adp_b_twice": "Umuntu umwe ashobora kuribona ahantu henshi.",
-  "adp_b_good": "Birakwiriye intego yawe",
   "adp_w_no_area": "Riraruhuka: nta hantu haryo na hamwe hagitangwa.",
   "adp_a_receipt": "Fagitire z’iduka",
   "adp_a_parking": "Fagitire za parikingi",
@@ -482,6 +481,12 @@
   "adp_b_less": "Bike",
   "adp_b_normal": "Bisanzwe",
   "adp_b_most": "Byinshi",
-  "adp_b_asof": "Ibiciro byo ku wa {n}. Byongera kugenzurwa wohereza."
+  "adp_b_asof": "Ibiciro byo ku wa {n}. Byongera kugenzurwa wohereza.",
+  "adp_b_top": "Menshi ashobora gukoreshwa hano",
+  "adp_b_least": "Ingengo y’imari nto ifite akamaro: {n}",
+  "adp_b_why_kind": "Birakwiriye intego yawe kuko byerekana: {kind}",
+  "adp_b_why_own": "Birakwiriye intego yawe: igisubizo kimwe cyahenze gake hano",
+  "adp_b_until": "Ecran zidafite interineti zishobora kuryerekana kugeza ku wa {n}.",
+  "adp_b_unspent": "{n} ntibizakoreshwa, kuko buri hantu hageze ku ntarengwa yaho."
  }
 }

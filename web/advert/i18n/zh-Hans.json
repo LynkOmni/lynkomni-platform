@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "你的广告",
   "adp_new": "新广告",
@@ -452,7 +452,6 @@
   "adp_b_last": "这是最后一个位置。请改为停止广告。",
   "adp_b_right": "我们以前的预估在 {m} 次中对了 {n} 次。",
   "adp_b_twice": "同一个人可能在多个位置看到它。",
-  "adp_b_good": "适合您的目标",
   "adp_w_no_area": "暂停中：它的位置都已不再提供。",
   "adp_a_receipt": "商店收据",
   "adp_a_parking": "停车收据",
@@ -482,6 +481,12 @@
   "adp_b_less": "较少",
   "adp_b_normal": "正常",
   "adp_b_most": "较多",
-  "adp_b_asof": "{n} 的价格。发送时会再次核对。"
+  "adp_b_asof": "{n} 的价格。发送时会再次核对。",
+  "adp_b_top": "这里最多可花费",
+  "adp_b_least": "最小的有效预算：{n}",
+  "adp_b_why_kind": "适合您的目标，因为它展示：{kind}",
+  "adp_b_why_own": "适合您的目标：在这里每个结果花费最少",
+  "adp_b_until": "没有网络的屏幕最晚可能展示到 {n}。",
+  "adp_b_unspent": "{n} 不会花掉，因为每个地方都已达到上限。"
  }
 }

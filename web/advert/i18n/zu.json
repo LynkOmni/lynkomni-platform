@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "Izikhangiso zakho",
   "adp_new": "Isikhangiso esisha",
@@ -452,7 +452,6 @@
   "adp_b_last": "Lena yindawo yokugcina. Kunalokho misa isikhangiso.",
   "adp_b_right": "Izilinganiso zethu zangaphambili bezilungile izikhathi ezingu-{n} kwezingu-{m}.",
   "adp_b_twice": "Umuntu ofanayo angasibona ezindaweni ezingaphezu kweyodwa.",
-  "adp_b_good": "Kulungele inhloso yakho",
   "adp_w_no_area": "Siphumule: ayisekho indawo yaso esanikezwayo.",
   "adp_a_receipt": "Amarisidi esitolo",
   "adp_a_parking": "Amarisidi okupaka",
@@ -482,6 +481,12 @@
   "adp_b_less": "Kancane",
   "adp_b_normal": "Okujwayelekile",
   "adp_b_most": "Okuningi",
-  "adp_b_asof": "Amanani angomhla ka-{n}. Ahlolwa futhi lapho uthumela."
+  "adp_b_asof": "Amanani angomhla ka-{n}. Ahlolwa futhi lapho uthumela.",
+  "adp_b_top": "Okuningi okungasetshenziswa lapha",
+  "adp_b_least": "Isabelomali esincane esiwusizo: {n}",
+  "adp_b_why_kind": "Kulungele inhloso yakho ngoba kubonisa: {kind}",
+  "adp_b_why_own": "Kulungele inhloso yakho: umphumela owodwa ubize kancane kakhulu lapha",
+  "adp_b_until": "Izikrini ezingenayo i-inthanethi zingasibonisa kuze kube ngu-{n}.",
+  "adp_b_unspent": "U-{n} ngeke asetshenziswe, ngoba indawo ngayinye isifike emkhawulweni wayo."
  }
 }

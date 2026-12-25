@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "Ang iyong mga patalastas",
   "adp_new": "Bagong patalastas",
@@ -452,7 +452,6 @@
   "adp_b_last": "Ito na ang huling lugar. Ihinto na lang ang ad.",
   "adp_b_right": "Tama ang mga dati naming tantiya nang {n} sa {m} beses.",
   "adp_b_twice": "Maaaring makita ito ng iisang tao sa higit sa isang lugar.",
-  "adp_b_good": "Maganda para sa layunin mo",
   "adp_w_no_area": "Nagpapahinga: wala nang inaalok sa mga lugar nito.",
   "adp_a_receipt": "Mga resibo ng tindahan",
   "adp_a_parking": "Mga resibo sa paradahan",
@@ -482,6 +481,12 @@
   "adp_b_less": "Mas kaunti",
   "adp_b_normal": "Karaniwan",
   "adp_b_most": "Mas marami",
-  "adp_b_asof": "Mga presyo noong {n}. Sinusuri ulit kapag ipinadala."
+  "adp_b_asof": "Mga presyo noong {n}. Sinusuri ulit kapag ipinadala.",
+  "adp_b_top": "Pinakamalaking puwedeng gastusin dito",
+  "adp_b_least": "Pinakamaliit na sulit na badyet: {n}",
+  "adp_b_why_kind": "Maganda para sa layunin mo dahil ipinapakita nito: {kind}",
+  "adp_b_why_own": "Maganda para sa layunin mo: pinakamura rito ang isang resulta",
+  "adp_b_until": "Maaaring ipakita ito ng mga screen na walang internet hanggang {n}.",
+  "adp_b_unspent": "{n} ang hindi magagastos, dahil naabot na ng bawat lugar ang pinakamataas nito."
  }
 }

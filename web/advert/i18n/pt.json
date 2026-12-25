@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "Os seus anúncios",
   "adp_new": "Novo anúncio",
@@ -452,7 +452,6 @@
   "adp_b_last": "Este é o último local. Em vez disso, pare o anúncio.",
   "adp_b_right": "As nossas estimativas anteriores acertaram {n} de {m} vezes.",
   "adp_b_twice": "A mesma pessoa pode vê-lo em mais do que um local.",
-  "adp_b_good": "Bom para o seu objetivo",
   "adp_w_no_area": "Em pausa: nenhum dos seus locais continua disponível.",
   "adp_a_receipt": "Recibos da loja",
   "adp_a_parking": "Recibos de estacionamento",
@@ -482,6 +481,12 @@
   "adp_b_less": "Menos",
   "adp_b_normal": "Normal",
   "adp_b_most": "Mais",
-  "adp_b_asof": "Preços de {n}. São verificados de novo ao enviar."
+  "adp_b_asof": "Preços de {n}. São verificados de novo ao enviar.",
+  "adp_b_top": "O máximo a gastar aqui",
+  "adp_b_least": "Menor orçamento útil: {n}",
+  "adp_b_why_kind": "Bom para o seu objetivo porque mostra: {kind}",
+  "adp_b_why_own": "Bom para o seu objetivo: aqui um resultado custou menos",
+  "adp_b_until": "Os ecrãs sem internet podem mostrá-lo até {n}.",
+  "adp_b_unspent": "{n} ficam por gastar, porque cada lugar atingiu o seu máximo."
  }
 }

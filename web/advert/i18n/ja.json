@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "あなたの広告",
   "adp_new": "新しい広告",
@@ -452,7 +452,6 @@
   "adp_b_last": "これが最後の場所です。代わりに広告を停止してください。",
   "adp_b_right": "これまでの見積もりは{m}回中{n}回当たりました。",
   "adp_b_twice": "同じ人が複数の場所で見ることがあります。",
-  "adp_b_good": "目的に合っています",
   "adp_w_no_area": "休止中: 利用できる場所がなくなりました。",
   "adp_a_receipt": "お店のレシート",
   "adp_a_parking": "駐車場のレシート",
@@ -482,6 +481,12 @@
   "adp_b_less": "少なめ",
   "adp_b_normal": "標準",
   "adp_b_most": "多め",
-  "adp_b_asof": "{n}時点の価格です。送信時にもう一度確認します。"
+  "adp_b_asof": "{n}時点の価格です。送信時にもう一度確認します。",
+  "adp_b_top": "ここで使える上限",
+  "adp_b_least": "効果のある最小の予算: {n}",
+  "adp_b_why_kind": "目的に合っています。表示できるもの: {kind}",
+  "adp_b_why_own": "目的に合っています。1件の成果の費用がここで最も低くなりました",
+  "adp_b_until": "インターネットのない画面では {n} まで表示されることがあります。",
+  "adp_b_unspent": "どの場所も上限に達しているため、{n} は使われずに残ります。"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "Uw advertenties",
   "adp_new": "Nieuwe advertentie",
@@ -452,7 +452,6 @@
   "adp_b_last": "Dit is de laatste plek. Stop liever de advertentie.",
   "adp_b_right": "Onze eerdere schattingen klopten {n} van de {m} keer.",
   "adp_b_twice": "Dezelfde persoon kan de advertentie op meer plekken zien.",
-  "adp_b_good": "Goed voor uw doel",
   "adp_w_no_area": "In rust: geen van de plekken wordt nog aangeboden.",
   "adp_a_receipt": "Winkelbonnen",
   "adp_a_parking": "Parkeerbonnen",
@@ -482,6 +481,12 @@
   "adp_b_less": "Minder",
   "adp_b_normal": "Normaal",
   "adp_b_most": "Meer",
-  "adp_b_asof": "Prijzen van {n}. Bij het versturen worden ze opnieuw gecontroleerd."
+  "adp_b_asof": "Prijzen van {n}. Bij het versturen worden ze opnieuw gecontroleerd.",
+  "adp_b_top": "Hier hoogstens uitgeven",
+  "adp_b_least": "Kleinste nuttige budget: {n}",
+  "adp_b_why_kind": "Goed voor uw doel, want hier verschijnt: {kind}",
+  "adp_b_why_own": "Goed voor uw doel: een resultaat kostte hier het minst",
+  "adp_b_until": "Schermen zonder internet kunnen de advertentie nog tonen tot {n}.",
+  "adp_b_unspent": "{n} wordt niet uitgegeven, omdat elke plaats op haar maximum zit."
  }
 }

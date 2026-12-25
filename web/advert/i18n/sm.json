@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "Au faʻasalalauga",
   "adp_new": "Faʻasalalauga fou",
@@ -452,7 +452,6 @@
   "adp_b_last": "O le nofoaga mulimuli lenei. Taofi le faasalalauga.",
   "adp_b_right": "Na saʻo a matou fuafaatatau muamua i le {n} o le {m} taimi.",
   "adp_b_twice": "E mafai ona vaai le tagata lava lea e tasi i nofoaga e sili atu ma le tasi.",
-  "adp_b_good": "E lelei mo lau sini",
   "adp_w_no_area": "O loo malolo: ua leai se nofoaga o i ai.",
   "adp_a_receipt": "Lisiti o le faleoloa",
   "adp_a_parking": "Lisiti o paka taavale",
@@ -482,6 +481,12 @@
   "adp_b_less": "Itiiti ifo",
   "adp_b_normal": "Masani",
   "adp_b_most": "Sili atu",
-  "adp_b_asof": "Tau o le {n}. E toe siaki pe a auina atu."
+  "adp_b_asof": "Tau o le {n}. E toe siaki pe a auina atu.",
+  "adp_b_top": "Le tele e mafai ona faʻaalu iinei",
+  "adp_b_least": "Le paketi aoga e pito itiiti: {n}",
+  "adp_b_why_kind": "E lelei mo lau sini ona e faʻaalia ai: {kind}",
+  "adp_b_why_own": "E lelei mo lau sini: e pito taugofie se taunuuga iinei",
+  "adp_b_until": "O lau e leai se initaneti e mafai ona faʻaalia seia oo i le {n}.",
+  "adp_b_unspent": "O le {n} o le a lē faʻaaluina, ona ua oo nofoaga uma i lo latou tapulaʻa."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "Àwọn ìpolówó yín",
   "adp_new": "Ìpolówó tuntun",
@@ -452,7 +452,6 @@
   "adp_b_last": "Èyí ni ibi tó kẹ́yìn. Dípò bẹ́ẹ̀, ẹ dá ìpolówó náà dúró.",
   "adp_b_right": "Ìṣirò wa àtẹ̀yìnwá tọ́ ní ìgbà {n} nínú {m}.",
   "adp_b_twice": "Ẹnì kan náà lè rí i ní ibi tó ju ẹyọ kan lọ.",
-  "adp_b_good": "Ó dára fún àfojúsùn yín",
   "adp_w_no_area": "Ó ń sinmi: kò sí ọ̀kan nínú àwọn ibi rẹ̀ tó ṣì wà.",
   "adp_a_receipt": "Rìsíìtì ilé ìtajà",
   "adp_a_parking": "Rìsíìtì ibi ìgbọ́kọ̀sí",
@@ -482,6 +481,12 @@
   "adp_b_less": "Dín kù",
   "adp_b_normal": "Bó ṣe wà",
   "adp_b_most": "Pọ̀ sí i",
-  "adp_b_asof": "Iye owó ti {n}. A óò tún yẹ̀ ẹ́ wò nígbà tí ẹ bá fi ránṣẹ́."
+  "adp_b_asof": "Iye owó ti {n}. A óò tún yẹ̀ ẹ́ wò nígbà tí ẹ bá fi ránṣẹ́.",
+  "adp_b_top": "Èyí tó pọ̀ jù tí a lè ná níbí",
+  "adp_b_least": "Ìsúná tó kéré jù tó wúlò: {n}",
+  "adp_b_why_kind": "Ó dára fún àfojúsùn yín torí ó ń fi èyí hàn: {kind}",
+  "adp_b_why_own": "Ó dára fún àfojúsùn yín: àbájáde kan kò wọ́n níbí",
+  "adp_b_until": "Àwọn ojú ìbòjú tí kò ní íńtánẹ́ẹ̀tì lè máa fi hàn títí di {n}.",
+  "adp_b_unspent": "{n} kò ní jẹ́ níná, torí ibi kọ̀ọ̀kan ti dé òpin rẹ̀."
  }
 }

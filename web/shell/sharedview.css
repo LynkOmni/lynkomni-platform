@@ -66,3 +66,5 @@
 #adoAreas .sv-btns { margin-block: 8px 12px; }
 .ad-area > .sv-rows > li > .ad-tick { flex: 1 1 0; inline-size: auto; min-width: 130px; }
 .ad-area .ad-look { flex: 1 1 100%; min-width: 0; max-inline-size: 100%; box-sizing: border-box; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); padding: 8px 12px; } .ad-look .ad-slot { margin: 0; } .ad-look p { margin: 0; }
+.sv-note[hidden] { display: none; }
+.sv-rows .sv-chips + .sv-field { margin-block-start: 8px; }

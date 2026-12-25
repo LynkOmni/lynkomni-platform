@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "Twoje reklamy",
   "adp_new": "Nowa reklama",
@@ -452,7 +452,6 @@
   "adp_b_last": "To ostatnie miejsce. Zamiast tego zatrzymaj reklamę.",
   "adp_b_right": "Nasze wcześniejsze szacunki były trafne {n} z {m} razy.",
   "adp_b_twice": "Ta sama osoba może zobaczyć ją w kilku miejscach.",
-  "adp_b_good": "Dobre dla Twojego celu",
   "adp_w_no_area": "Wstrzymana: żadne z jej miejsc nie jest już oferowane.",
   "adp_a_receipt": "Paragony sklepu",
   "adp_a_parking": "Paragony parkingowe",
@@ -482,6 +481,12 @@
   "adp_b_less": "Mniej",
   "adp_b_normal": "Normalnie",
   "adp_b_most": "Więcej",
-  "adp_b_asof": "Ceny z {n}. Przy wysyłaniu są sprawdzane ponownie."
+  "adp_b_asof": "Ceny z {n}. Przy wysyłaniu są sprawdzane ponownie.",
+  "adp_b_top": "Najwięcej, ile można tu wydać",
+  "adp_b_least": "Najmniejszy sensowny budżet: {n}",
+  "adp_b_why_kind": "Dobre dla Twojego celu, bo pokazuje: {kind}",
+  "adp_b_why_own": "Dobre dla Twojego celu: wynik kosztował tu najmniej",
+  "adp_b_until": "Ekrany bez internetu mogą ją pokazywać do {n}.",
+  "adp_b_unspent": "{n} nie zostanie wydane, bo każde miejsce osiągnęło swoje maksimum."
  }
 }

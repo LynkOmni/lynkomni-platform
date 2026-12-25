@@ -3,7 +3,7 @@
 import { adFormatMisses, adFormatRow, adFormatRows, adFormatStatus } from "./adformats.js";
 import type { AdBrief } from "./adformats.js";
 import { AD_FORMATS } from "./adformats.generated.js";
-import { adSplit } from "./adreach.js";
+import { AdReach, adSplit } from "./adreach.js";
 import { ADS } from "./ads.generated.js";
 import { adFloor } from "./adsales.js";
 import type { AdHow } from "./adsales.js";
@@ -18,7 +18,7 @@ export interface AdSays { seen: [number, number] | null; clicks: [number, number
 type AdPart = { id: string; name: string; group?: string };
 type AdOutside = { id: string; name: string; group: string; parts?: readonly AdPart[] };
 
-export const AD_AREAS = AD_FORMATS.areas as unknown as { groups: { in: string[]; out: string[] }; streams: Record<string, string>; sold: string[]; only: Record<string, string>; apart: string[]; itself: string[]; much: Record<string, number>; start_pct: number; dear_pct: number; each: number; sets: number };
+export const AD_AREAS = AD_FORMATS.areas as unknown as { groups: { in: string[]; out: string[] }; streams: Record<string, string>; sold: string[]; only: Record<string, string>; apart: string[]; itself: string[]; much: Record<string, number>; start_pct: number; dear_pct: number; each: number; sets: number; lent: { minutes: number } };
 const AA_S = AD_SALES.streams as unknown as Record<string, { how: AdHow[]; places: string[] }>;
 const aaCut = (a: number, b: number): number => Number(BigInt(a) / BigInt(b)), aaCmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -106,6 +106,11 @@ export function adShareOut(total: number, order: readonly string[], much: Record
     now = now.filter((k) => k !== gone); if (later.length && gone === "lynkomni" && paid < ownLeast) { now.push(later[0]!); later = later.slice(1); } later = [...later, gone];
   }
   return [{}, later, order.includes("lynkomni") ? Math.max(0, total - paid) : 0];
+}
+/** No platform above the most its owner allows; what that lets go moves to the others, and stays unspent when every one is at its top. */
+export function adCapped(cents: Record<string, number>, tops: Record<string, number>): Record<string, number> {
+  const r = new AdReach(Object.values(cents).reduce((s, n) => s + n, 0), cents); for (const k of Object.keys(tops).sort(aaCmp)) r.most(k, tops[k]!);
+  return Object.fromEntries(Object.entries(r.p).map(([k, x]) => [k, x.want]));
 }
 const aaCased = (c: string | undefined): boolean => Boolean(c) && c!.toLowerCase() !== c!.toUpperCase();
 /** Is this name in the text as a word of its own? In scripts with capitals it begins a word, and a short one ends it too. */

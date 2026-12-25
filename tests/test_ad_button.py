@@ -40,6 +40,12 @@ class Rules(unittest.TestCase):
         self.assertEqual([B.advice(k, m) for k, m in (({}, []), ({}, ["google"]), ({"lynkomni": [500, 10], "google": [1_000, 10]}, ["google"]), ({"lynkomni": [1_000, 10], "google": [500, 10]}, ["google"]), (known, ["google"]))],
                          [("in", "begin"), ("all", "learn"), ("in", "cheaper"), ("out", "cheaper"), ("all", "both")])
 
+    def test_the_most_for_each_platform(self):
+        # $90, 3,000 each: at most 1,000 at Google leaves 2,000, half to each other; with everyone at a top the rest stays unspent
+        three = {"google": 3_000, "lynkomni": 3_000, "meta": 3_000}; self.assertEqual(B.capped(three, {"google": 1_000}), {"google": 1_000, "lynkomni": 4_000, "meta": 4_000})
+        self.assertEqual(B.capped(three, {"google": 1_000, "lynkomni": 500}), {"google": 1_000, "lynkomni": 500, "meta": 7_500}); self.assertEqual(B.capped(three, {k: 1_000 for k in three}), {k: 1_000 for k in three})
+        self.assertEqual(B.people([[100, 300], [250, 400], None]), [250, 700]); self.assertIsNone(B.people([[100, 300], None]))                                   # all of the first may be among the second, or nobody
+
     def test_what_money_brings_on_lynkomni(self):
         # $30 over receipts (80 cents for 1,000), screens (150) and listings (10 cents a click), $10 each: 12,500 + 6,666 times seen, 100 clicks; the low one at twice the price
         self.assertEqual(B.own_estimate(3_000, ["screens", "receipts", "listings"], [100]), {"seen": [6_250 + 3_333, 12_500 + 6_666], "clicks": [50, 100]})
@@ -69,6 +75,15 @@ class World(unittest.TestCase):
         self.pay(1_000); i, bad = self.send(); self.assertEqual(bad, []); self.assertEqual(self.wants(i), {"google": 4_000, "lynkomni": 1_000, "meta": 4_000})
         self.assertEqual((self.there()["meta"], self.there()["google"]), (4_000, 4_000)); self.assertEqual(self.b.paid("m1"), 0)
         self.assertEqual(self.send("in", 500), (None, [[-1, "paid", 500]])); self.pay(2_000, "p2"); j, bad = self.send("in", 500); self.assertEqual((bad, self.wants(j)), ([], {"lynkomni": 500})); self.assertEqual(self.b.paid("m1"), 1_500)
+
+    def test_the_owners_most_holds_from_the_first_cent_and_every_day_after(self):
+        self.pay(5_000); i, bad = self.send(tops={"lynkomni": 1_000}); self.assertEqual((bad, self.wants(i)), ([], {"google": 4_000, "lynkomni": 1_000, "meta": 4_000}))
+        for d in range(1, 4): self.x.day(i, D + d); self.assertEqual(self.x.camps[i]["reach"].top["lynkomni"], 1_000)                              # paid ahead is $50; the owner said $10
+        self.x.rebudget(i, 18_000); self.assertEqual(self.wants(i)["lynkomni"], 1_000); self.assertEqual(sum(self.wants(i).values()), 18_000)
+        self.assertEqual(self.send(tops={"google": 99}), (None, [[-1, "most", "least"]])); j, _ = self.send("out", tops={"google": 500, "meta": 700}); self.assertEqual(self.there()["meta"] - self.wants(i)["meta"], 700); self.assertEqual(self.wants(j), {"google": 500, "meta": 700})
+
+    def test_a_most_elsewhere_never_takes_more_than_is_paid_ahead(self):
+        self.pay(1_000); i, bad = self.send(tops={"google": 500}); self.assertEqual((bad, self.wants(i)), ([], {"google": 500, "lynkomni": 1_000, "meta": 7_500}))
 
     def test_unticked_is_zero_at_the_platform_too(self):
         i, bad = self.send("out", off=["meta:threads", "meta:messenger"]); self.assertEqual(bad, []); m = self.w["meta"].camps["meta-1"]; self.assertEqual(m["without"], ["meta:messenger", "meta:threads"])

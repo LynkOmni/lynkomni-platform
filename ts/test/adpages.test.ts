@@ -219,3 +219,17 @@ test("the one button: three choices with their estimates, one tap for a group, w
   act("adp:o_b_undo"); assert.deepEqual([c.reach.p["google"]!.has, c.reach.p["lynkomni"]!.has], [1_000, 1_000]); assert.deepEqual(c.areas!.off, ["google:maps"]);
   for (const g of ["apps", "tills", "receipts", "screens"]) act(`adp:o_b_tick:group:${g}`); act("adp:o_b_tick:google:google"); assert.equal(o.msg!.text, "adp_b_last"); assert.ok(!c.areas!.off.includes("google:google"));
 });
+
+test("the one button: a reason, the smallest useful budget, the most for each platform, and how long a screen without internet may go on", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_quick"); p.input("adp:o_text", "Fresh bread every morning"); p.input("adp:o_total", "30");
+  // by hand: $30 between LynkOmni and Google is $15 each; at most $5 at Google leaves $25 for LynkOmni
+  assert.deepEqual(o.button.share(3_000, "all", 100).cents, { google: 1_500, lynkomni: 1_500 }); p.input("adp:o_b_top_google", "5"); assert.deepEqual(o.button.share(3_000, "all", 100).cents, { google: 500, lynkomni: 2_500 });
+  p.input("adp:o_b_top_lynkomni", "10"); assert.deepEqual(o.button.share(3_000, "all", 100).cents, { google: 500, lynkomni: 1_000 }); assert.match(p.html(L), /adp_b_unspent\(/); assert.match(p.html(L), /abTop_google"[^>]*value="5"/);
+  p.input("adp:o_b_top_google", "0.50"); act("adp:o_send"); assert.ok(o.wrong.some((x) => x.field === "abTop_google")); p.input("adp:o_b_top_google", "5");
+  p.input("adp:o_total", "0.60"); assert.match(p.html(L), /adp_b_least\(/); p.input("adp:o_total", "30"); act("adp:o_b_open:tills"); p.html(L);
+  act("adp:o_b_open:receipts"); act("adp:o_send"); const c = o.camps[0]!; assert.deepEqual([c.reach.p["google"]!.has, c.reach.p["lynkomni"]!.has], [500, 1_000]);
+  assert.equal(c.reach.resize(6_000), ""); assert.deepEqual([c.reach.p["google"]!.want, c.reach.p["lynkomni"]!.want], [500, 1_000]);                 // a bigger budget never passes what its owner allowed
+  act(`adp:o_open:${c.id}`); act("adp:o_b_tick:receipt_footer"); act("adp:o_b_open:receipts"); assert.match(p.html(L), /adp_b_until\(/); act("adp:o_b_undo"); assert.doesNotMatch(p.html(L), /adp_b_until\(/);
+  act("adp:o_back"); act("adp:o_new"); p.input("adp:o_text", "Fresh bread"); p.input("adp:o_goal", "place"); act("adp:o_b_open:search"); assert.match(p.html(L), /adp_b_why_own/);      // by hand: $48.21 for 31 results at Google, $87.62 for 52 at Meta, $44.94 for 21 at TikTok
+  (o.button as unknown as { h: { known: () => object } }).h.known = () => ({}); assert.match(p.html(L), /adp_b_why_kind\(adp_fam_search\)/); p.input("adp:o_goal", "apps"); assert.doesNotMatch(p.html(L), /adp_b_why_kind/);      // words suit a visit to a place, not an app
+});

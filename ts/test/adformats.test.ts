@@ -108,7 +108,7 @@ test("the one button agrees with the Python reference", () => {
   for (const [ks, known, fit, o, t, begin, start] of v.order) { assert.deepEqual(AA.adBestFirst(ks, known, fit), o); assert.deepEqual(AA.adBegin(t, o), begin); assert.equal(AA.adNewcomer(t, 100), start); }
   for (const [t, st, ix, room, out] of v.own) assert.deepEqual(AA.adOwnEstimate(t, st, ix, room), out);
   for (const [ids, ready, own, g, out] of v.best) assert.deepEqual(AA.adBest(some, ids, ready, own, g), out);
-  for (const [t, o, much, paid, out] of v.share) assert.deepEqual(AA.adShareOut(t, o, much, paid, 100, 100), out);
+  for (const [t, o, much, paid, out] of v.share) assert.deepEqual(AA.adShareOut(t, o, much, paid, 100, 100), out); for (const [c, tops, out] of v.capped) assert.deepEqual(AA.adCapped(c, tops), out);
   for (const [w, names, sides, out] of v.words) assert.deepEqual(AA.adByWords(w, names, sides), out, w);
   for (const [known, mine, out] of v.advice) assert.deepEqual(AA.adAdvice(known, mine), out);
   assert.deepEqual(AA.adTogetherSays(v.together[0]), v.together[1]);

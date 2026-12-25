@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "8798c200c0a3888c7fe7ae9c74d15c77e7073b849a8466ddbbe13463caabab47",
+ "source_sha256": "bbbdda38859505788afc8dde226cf68864a5b4f3443e8638cd6932cb7d239fa7",
  "texts": {
   "adp_title": "내 광고",
   "adp_new": "새 광고",
@@ -452,7 +452,6 @@
   "adp_b_last": "마지막 위치입니다. 대신 광고를 중지하세요.",
   "adp_b_right": "이전 예상치는 {m}번 중 {n}번 맞았습니다.",
   "adp_b_twice": "같은 사람이 여러 위치에서 볼 수 있습니다.",
-  "adp_b_good": "목표에 적합함",
   "adp_w_no_area": "쉬는 중: 제공되는 위치가 더 이상 없습니다.",
   "adp_a_receipt": "매장 영수증",
   "adp_a_parking": "주차 영수증",
@@ -482,6 +481,12 @@
   "adp_b_less": "적게",
   "adp_b_normal": "보통",
   "adp_b_most": "많이",
-  "adp_b_asof": "{n} 기준 가격입니다. 보낼 때 다시 확인합니다."
+  "adp_b_asof": "{n} 기준 가격입니다. 보낼 때 다시 확인합니다.",
+  "adp_b_top": "여기서 쓸 수 있는 최대 금액",
+  "adp_b_least": "도움이 되는 가장 작은 예산: {n}",
+  "adp_b_why_kind": "목표에 적합함. 보여 주는 것: {kind}",
+  "adp_b_why_own": "목표에 적합함: 결과 하나의 비용이 여기서 가장 낮았습니다",
+  "adp_b_until": "인터넷이 없는 화면은 {n}까지 보여 줄 수 있습니다.",
+  "adp_b_unspent": "모든 곳이 최대 금액에 도달하여 {n}은 쓰이지 않습니다."
  }
 }
