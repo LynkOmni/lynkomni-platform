@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "מי יכול לראות אותה",
   "bd_me_wait": "אף אחד אחר לא רואה אותה עד שבדיקת הבטיחות מסתיימת.",
   "bd_me_x": "הזזה שמאלה או ימינה",
-  "bd_me_y": "הזזה למעלה או למטה"
+  "bd_me_y": "הזזה למעלה או למטה",
+  "ntf_al_please_check": "נא לבדוק",
+  "ntf_al_sos": "קריאת חירום"
  }
 }

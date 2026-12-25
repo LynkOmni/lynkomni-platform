@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Den ersten Eintrag hinzufügen",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "Wer es sehen kann",
   "bd_me_wait": "Niemand sonst sieht es, bis die Sicherheitsprüfung fertig ist.",
   "bd_me_x": "Nach links oder rechts schieben",
-  "bd_me_y": "Nach oben oder unten schieben"
+  "bd_me_y": "Nach oben oder unten schieben",
+  "ntf_al_please_check": "Bitte prüfen",
+  "ntf_al_sos": "SOS"
  }
 }

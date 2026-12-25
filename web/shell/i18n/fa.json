@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "حساب",
   "action_add": "اولین را اضافه کنید",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "چه کسی می‌تواند ببیند",
   "bd_me_wait": "تا پایان بررسی ایمنی هیچ‌کس دیگر آن را نمی‌بیند.",
   "bd_me_x": "جابه‌جایی به چپ یا راست",
-  "bd_me_y": "جابه‌جایی به بالا یا پایین"
+  "bd_me_y": "جابه‌جایی به بالا یا پایین",
+  "ntf_al_please_check": "لطفاً بررسی کنید",
+  "ntf_al_sos": "درخواست کمک"
  }
 }

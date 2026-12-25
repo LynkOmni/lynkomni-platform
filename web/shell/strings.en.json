@@ -1578,5 +1578,7 @@
  "bd_me_see": "Who can see it",
  "bd_me_nobody": "Nobody",
  "bd_me_note": "Everyone else sees a plain picture instead.",
- "bd_me_wait": "Nobody else sees it until the safety check is done."
+ "bd_me_wait": "Nobody else sees it until the safety check is done.",
+ "ntf_al_please_check": "Please check",
+ "ntf_al_sos": "SOS"
 }

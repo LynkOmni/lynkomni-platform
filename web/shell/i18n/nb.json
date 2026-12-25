@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "Hvem som kan se det",
   "bd_me_wait": "Ingen andre ser det før sikkerhetskontrollen er ferdig.",
   "bd_me_x": "Flytt til venstre eller høyre",
-  "bd_me_y": "Flytt opp eller ned"
+  "bd_me_y": "Flytt opp eller ned",
+  "ntf_al_please_check": "Sjekk dette",
+  "ntf_al_sos": "SOS"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "Ai có thể xem",
   "bd_me_wait": "Không ai khác thấy ảnh cho đến khi kiểm tra an toàn xong.",
   "bd_me_x": "Dời sang trái hoặc phải",
-  "bd_me_y": "Dời lên hoặc xuống"
+  "bd_me_y": "Dời lên hoặc xuống",
+  "ntf_al_please_check": "Vui lòng kiểm tra",
+  "ntf_al_sos": "SOS"
  }
 }

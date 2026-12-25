@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
+ "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
  "texts": {
   "agr_batches": "Masseutsendinger",
   "agr_bulk": "Send til mange",
@@ -1280,7 +1280,6 @@
   "wk_hint_person": "For eksempel: Grace",
   "wk_hours": "{n} t",
   "wk_joining": "Oppstart: {done} av {total} ferdig",
-  "wk_late": "Forsinket",
   "wk_leave_annual": "Ferie",
   "wk_leave_approved_note": "Fraværet er godkjent. Personen får beskjed på sitt språk.",
   "wk_leave_compassionate": "Velferdspermisjon",

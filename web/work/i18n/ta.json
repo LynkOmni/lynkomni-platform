@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
+ "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
  "texts": {
   "agr_batches": "மொத்தமாக அனுப்பியவை",
   "agr_bulk": "பலருக்கு அனுப்பு",
@@ -1280,7 +1280,6 @@
   "wk_hint_person": "எடுத்துக்காட்டு: Grace",
   "wk_hours": "{n} மணி",
   "wk_joining": "சேர்க்கை: {total}-இல் {done} முடிந்தது",
-  "wk_late": "தாமதமானது",
   "wk_leave_annual": "ஆண்டு விடுப்பு",
   "wk_leave_approved_note": "விடுப்பு ஒப்புக்கொள்ளப்பட்டது. நபருக்கு அவர் மொழியில் சொல்லப்படும்.",
   "wk_leave_compassionate": "இரங்கல் விடுப்பு",

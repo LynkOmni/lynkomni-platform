@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "O ai e mafai ona vaʻai i ai",
   "bd_me_wait": "E leai se isi e vaʻai i ai seʻia uma le siaki o le saogalemu.",
   "bd_me_x": "Faʻagaoioi i le agavale poʻo le taumatau",
-  "bd_me_y": "Faʻagaoioi i luga poʻo lalo"
+  "bd_me_y": "Faʻagaoioi i luga poʻo lalo",
+  "ntf_al_please_check": "Faʻamolemole siaki",
+  "ntf_al_sos": "SOS"
  }
 }

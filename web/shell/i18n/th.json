@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "บัญชี",
   "action_add": "เพิ่มรายการแรก",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "ใครเห็นได้บ้าง",
   "bd_me_wait": "ไม่มีใครอื่นเห็นจนกว่าการตรวจความปลอดภัยจะเสร็จ",
   "bd_me_x": "เลื่อนไปทางซ้ายหรือขวา",
-  "bd_me_y": "เลื่อนขึ้นหรือลง"
+  "bd_me_y": "เลื่อนขึ้นหรือลง",
+  "ntf_al_please_check": "โปรดตรวจสอบ",
+  "ntf_al_sos": "ขอความช่วยเหลือฉุกเฉิน"
  }
 }

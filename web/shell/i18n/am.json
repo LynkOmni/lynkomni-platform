@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "ማን ሊያየው ይችላል",
   "bd_me_wait": "የደህንነት ምርመራው እስኪያበቃ ድረስ ሌላ ማንም አያየውም።",
   "bd_me_x": "ወደ ግራ ወይም ቀኝ ያንቀሳቅሱ",
-  "bd_me_y": "ወደ ላይ ወይም ታች ያንቀሳቅሱ"
+  "bd_me_y": "ወደ ላይ ወይም ታች ያንቀሳቅሱ",
+  "ntf_al_please_check": "እባክዎ ይፈትሹ",
+  "ntf_al_sos": "የድንገተኛ ጥሪ"
  }
 }

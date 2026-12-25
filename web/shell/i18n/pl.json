@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "Kto może je zobaczyć",
   "bd_me_wait": "Nikt inny go nie zobaczy, dopóki kontrola bezpieczeństwa się nie zakończy.",
   "bd_me_x": "Przesuń w lewo lub w prawo",
-  "bd_me_y": "Przesuń w górę lub w dół"
+  "bd_me_y": "Przesuń w górę lub w dół",
+  "ntf_al_please_check": "Do sprawdzenia",
+  "ntf_al_sos": "SOS"
  }
 }

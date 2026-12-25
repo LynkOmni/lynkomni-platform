@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
+ "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
  "texts": {
   "agr_batches": "일괄 전송 기록",
   "agr_bulk": "여러 사람에게 보내기",
@@ -1280,7 +1280,6 @@
   "wk_hint_person": "예: Grace",
   "wk_hours": "{n}시간",
   "wk_joining": "입사 절차: {total}개 중 {done}개 완료",
-  "wk_late": "연체",
   "wk_leave_annual": "연차",
   "wk_leave_approved_note": "휴가가 승인되었습니다. 본인의 언어로 알립니다.",
   "wk_leave_compassionate": "경조 휴가",

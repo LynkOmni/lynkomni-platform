@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
+ "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
  "texts": {
   "agr_batches": "Μαζικές αποστολές",
   "agr_bulk": "Αποστολή σε πολλούς",
@@ -1280,7 +1280,6 @@
   "wk_hint_person": "Για παράδειγμα: Γκρέις",
   "wk_hours": "{n} ώ",
   "wk_joining": "Πρόσληψη: έτοιμα {done} από {total}",
-  "wk_late": "Καθυστερεί",
   "wk_leave_annual": "Ετήσια άδεια",
   "wk_leave_approved_note": "Η άδεια εγκρίθηκε. Το άτομο ενημερώνεται στη γλώσσα του.",
   "wk_leave_compassionate": "Άδεια για οικογενειακούς λόγους",

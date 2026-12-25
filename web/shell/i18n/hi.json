@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "इसे कौन देख सकता है",
   "bd_me_wait": "सुरक्षा जाँच पूरी होने तक कोई और इसे नहीं देखता।",
   "bd_me_x": "बाएँ या दाएँ खिसकाएँ",
-  "bd_me_y": "ऊपर या नीचे खिसकाएँ"
+  "bd_me_y": "ऊपर या नीचे खिसकाएँ",
+  "ntf_al_please_check": "कृपया जांचें",
+  "ntf_al_sos": "आपातकालीन मदद"
  }
 }

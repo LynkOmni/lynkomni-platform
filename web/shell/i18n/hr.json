@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "Račun",
   "action_add": "Dodaj prvi",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "Tko je može vidjeti",
   "bd_me_wait": "Nitko drugi je ne vidi dok sigurnosna provjera ne završi.",
   "bd_me_x": "Pomakni lijevo ili desno",
-  "bd_me_y": "Pomakni gore ili dolje"
+  "bd_me_y": "Pomakni gore ili dolje",
+  "ntf_al_please_check": "Molimo provjerite",
+  "ntf_al_sos": "SOS"
  }
 }

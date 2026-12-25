@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "Nalog",
   "action_add": "Dodaj prvi",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "Ko može da je vidi",
   "bd_me_wait": "Niko drugi je ne vidi dok se bezbednosna provera ne završi.",
   "bd_me_x": "Pomeri levo ili desno",
-  "bd_me_y": "Pomeri gore ili dole"
+  "bd_me_y": "Pomeri gore ili dole",
+  "ntf_al_please_check": "Molimo proverite",
+  "ntf_al_sos": "Poziv u pomoć"
  }
 }

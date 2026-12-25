@@ -484,6 +484,7 @@
   },
   {
    "id": "trip_plan_overdue",
+   "alert": "urgent",
    "area": "safety",
    "trigger": "TripPlanOverdue",
    "audience": "trusted_contact",
@@ -1078,6 +1079,7 @@
   },
   {
    "id": "protection_alert",
+   "alert": "urgent",
    "area": "movement",
    "trigger": "ProtectionAlertRaised",
    "audience": "owner",
@@ -1100,6 +1102,7 @@
   },
   {
    "id": "last_report",
+   "alert": "please_check",
    "area": "movement",
    "trigger": "DeviceLastReport",
    "audience": "owner",
@@ -1240,6 +1243,7 @@
    "actions": [],
    "build_section": 3,
    "id": "duress_alert",
+   "alert": "sos",
    "area": "safety",
    "trigger": "DuressSignalled",
    "audience": "trusted_contact",
@@ -2129,6 +2133,7 @@
   },
   {
    "id": "learner_absent",
+   "alert": "please_check",
    "area": "school",
    "trigger": "LearnerAbsent",
    "audience": "guardian",
@@ -2525,6 +2530,7 @@
   },
   {
    "id": "cold_goods_alert",
+   "alert": "please_check",
    "area": "stock",
    "trigger": "SensorThresholdCrossed",
    "audience": "stock_staff",
@@ -3661,6 +3667,7 @@
   },
   {
    "id": "craft_late",
+   "alert": "urgent",
    "area": "safety",
    "trigger": "FlightOverdue",
    "audience": "trusted_contact",

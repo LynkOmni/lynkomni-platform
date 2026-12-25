@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "Vem som kan se den",
   "bd_me_wait": "Ingen annan ser den förrän säkerhetskontrollen är klar.",
   "bd_me_x": "Flytta åt vänster eller höger",
-  "bd_me_y": "Flytta uppåt eller nedåt"
+  "bd_me_y": "Flytta uppåt eller nedåt",
+  "ntf_al_please_check": "Kontrollera",
+  "ntf_al_sos": "SOS"
  }
 }

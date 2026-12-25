@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
+ "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
  "texts": {
   "agr_batches": "Grupna slanja",
   "agr_bulk": "Pošalji mnogima",
@@ -1280,7 +1280,6 @@
   "wk_hint_person": "Na primjer: Grace",
   "wk_hours": "{n} h",
   "wk_joining": "Dolazak: gotovo {done} od {total}",
-  "wk_late": "Kasni",
   "wk_leave_annual": "Godišnji odmor",
   "wk_leave_approved_note": "Odsustvo odobreno. Osoba dobija obavijest na svom jeziku.",
   "wk_leave_compassionate": "Plaćeni odsustvo zbog porodičnih razloga",

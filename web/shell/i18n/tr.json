@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "Hesap",
   "action_add": "İlkini ekle",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "Kim görebilir",
   "bd_me_wait": "Güvenlik kontrolü bitene kadar başka kimse görmez.",
   "bd_me_x": "Sola veya sağa kaydırın",
-  "bd_me_y": "Yukarı veya aşağı kaydırın"
+  "bd_me_y": "Yukarı veya aşağı kaydırın",
+  "ntf_al_please_check": "Kontrol edin",
+  "ntf_al_sos": "SOS"
  }
 }

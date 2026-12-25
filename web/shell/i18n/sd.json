@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "اڪائونٽ",
   "action_add": "پهريون شامل ڪريو",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "ان کي ڪير ڏسي سگهي ٿو",
   "bd_me_wait": "جيستائين حفاظتي جاچ پوري نه ٿئي، ٻيو ڪو ان کي نٿو ڏسي.",
   "bd_me_x": "کاٻي يا ساڄي طرف سِرڪايو",
-  "bd_me_y": "مٿي يا هيٺ سِرڪايو"
+  "bd_me_y": "مٿي يا هيٺ سِرڪايو",
+  "ntf_al_please_check": "مهرباني ڪري چيڪ ڪريو",
+  "ntf_al_sos": "هنگامي مدد"
  }
 }

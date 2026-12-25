@@ -128,6 +128,17 @@ class Screens(unittest.TestCase):
                 self.assertNotEqual(words[f"al_{w}"], app["fd_error"], f"{lang} {w}")
         self.assertGreaterEqual(n, 51)
 
+
+
+class TheBell(unittest.TestCase):
+    """The bell, a phone notification and a locked phone use the same levels: a message about real life carries its word."""
+    def test_a_message_and_its_alert_word_have_the_same_priority(self):
+        reg = json.load(open(os.path.join(ROOT, "catalog", "alerts.v1.json"), encoding="utf-8"))
+        kinds = [k for k in json.load(open(os.path.join(ROOT, "catalog", "messages.v1.json"), encoding="utf-8"))["kinds"] if k.get("alert")]
+        self.assertGreaterEqual(len(kinds), 7)
+        for k in kinds:
+            self.assertEqual(reg["levels"][reg["words"][k["alert"]]]["priority"], k["priority"], k["id"])
+
     def test_every_page_that_draws_an_alert_carries_its_words(self):
         """A page that draws alerts only in its later part once showed "al_overdue" instead of the word."""
         sys.path.insert(0, os.path.join(ROOT, "web", "emulators"))
@@ -142,6 +153,12 @@ class Screens(unittest.TestCase):
                     self.assertIn(os.path.join("web", "alerts"), build_data.shared_folders(f[len("lynkomni-"):-len(".html")]), f)
         self.assertGreater(n, 20)
 
+    def test_the_bell_says_the_words_of_the_card_in_every_language(self):
+        for f in sorted(os.listdir(os.path.join(ROOT, "web", "alerts", "i18n"))):
+            card = json.load(open(os.path.join(ROOT, "web", "alerts", "i18n", f), encoding="utf-8")).get("texts", {})
+            bell = json.load(open(os.path.join(ROOT, "web", "shell", "i18n", f), encoding="utf-8")).get("texts", {})
+            for a, b in (("al_urgent", "ntf_prio_critical"), ("al_sos", "ntf_al_sos"), ("al_please_check", "ntf_al_please_check")):
+                self.assertEqual(card.get(a), bell.get(b), f"{f} {a}")
 
 
 if __name__ == "__main__":

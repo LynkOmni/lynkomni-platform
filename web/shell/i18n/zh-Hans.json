@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "谁可以看到",
   "bd_me_wait": "安全检查完成之前，其他人看不到。",
   "bd_me_x": "左右移动",
-  "bd_me_y": "上下移动"
+  "bd_me_y": "上下移动",
+  "ntf_al_please_check": "请核查",
+  "ntf_al_sos": "紧急求助"
  }
 }

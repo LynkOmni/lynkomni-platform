@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "Налог",
   "action_add": "Додај први",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "Ко може да је види",
   "bd_me_wait": "Нико други је не види док се безбедносна провера не заврши.",
   "bd_me_x": "Помери лево или десно",
-  "bd_me_y": "Помери горе или доле"
+  "bd_me_y": "Помери горе или доле",
+  "ntf_al_please_check": "Молимо проверите",
+  "ntf_al_sos": "Позив у помоћ"
  }
 }

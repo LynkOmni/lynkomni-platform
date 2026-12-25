@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "Nani anaweza kuiona",
   "bd_me_wait": "Hakuna mwingine anayeiona hadi ukaguzi wa usalama ukamilike.",
   "bd_me_x": "Sogeza kushoto au kulia",
-  "bd_me_y": "Sogeza juu au chini"
+  "bd_me_y": "Sogeza juu au chini",
+  "ntf_al_please_check": "Tafadhali kagua",
+  "ntf_al_sos": "SOS"
  }
 }

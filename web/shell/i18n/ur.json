@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "اسے کون دیکھ سکتا ہے",
   "bd_me_wait": "حفاظتی جانچ مکمل ہونے تک کوئی اور اسے نہیں دیکھتا۔",
   "bd_me_x": "بائیں یا دائیں کھسکائیں",
-  "bd_me_y": "اوپر یا نیچے کھسکائیں"
+  "bd_me_y": "اوپر یا نیچے کھسکائیں",
+  "ntf_al_please_check": "براہ کرم چیک کریں",
+  "ntf_al_sos": "ہنگامی مدد"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Añadir el primero",
@@ -1585,6 +1585,8 @@
   "bd_me_see": "Quién puede verla",
   "bd_me_wait": "Nadie más la ve hasta que termina el control de seguridad.",
   "bd_me_x": "Mover a la izquierda o a la derecha",
-  "bd_me_y": "Mover hacia arriba o hacia abajo"
+  "bd_me_y": "Mover hacia arriba o hacia abajo",
+  "ntf_al_please_check": "Revise",
+  "ntf_al_sos": "SOS"
  }
 }

@@ -109,7 +109,6 @@
  "wk_hint_person": "For example: Grace",
  "wk_hours": "{n} h",
  "wk_joining": "Joining: {done} of {total} done",
- "wk_late": "Late",
  "wk_leave_annual": "Annual leave",
  "wk_leave_approved_note": "Leave approved. The person is told in their language.",
  "wk_leave_declined_note": "Leave declined. The person is told in their language.",
