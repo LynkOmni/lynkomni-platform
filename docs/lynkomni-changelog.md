@@ -6,6 +6,7 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 Contract version 27.
 - The events say why a support ticket went where it went, that a booking moved, that a shared chat opened or ended and that two sides agreed, and what a school's staff phone writes without internet. No event says who, or anybody's words.
 - A business can send one of its listed products into a chat as a card with today's price.
+- The website stays inside its first download of 500 KB: the practice vote and its security code load only on the two pages that use them. A product's name on its page is never broken in two.
 
 ## v0.445.0 (2026-12-25)
 LynkBooking for customers and businesses (the LynkBooking session).
