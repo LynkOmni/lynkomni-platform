@@ -13,7 +13,7 @@ const sorted = (x: unknown): unknown => (Array.isArray(x) ? x.map(sorted) : x &&
 test("every step of every desk, the refusals too, and the whole desk at the end", () => {
   for (const [n, v] of V.desks.entries()) {
     const D = new OwnHelpDesk(v.tier, { id: "ama", name: "Ama", langs: ["en"] }, { team: "Help", hours: "Shop", offset: v.offset }, undefined, () => "REF");
-    v.steps.forEach(([op, args, want], i) => { let got = (D as unknown as Record<string, (...a: unknown[]) => unknown>)[op]!(...structuredClone(args)); if (op === "search") got = (got as { id: string }[]).map((x) => x.id); assert.deepEqual(sorted(got ?? null), sorted(want), `desk ${n}, step ${i}: ${op} ${JSON.stringify(args)}`); });
+    v.steps.forEach(([op, args, want], i) => { let got = (D as unknown as Record<string, (...a: unknown[]) => unknown>)[op]!(...structuredClone(args)); if (op === "search") got = (got as { id: string }[]).map((x) => x.id); if (op === "takeData" && got) got = createHash("sha256").update(JSON.stringify(sorted(got))).digest("hex"); assert.deepEqual(sorted(got ?? null), sorted(want), `desk ${n}, step ${i}: ${op} ${JSON.stringify(args)}`); });
     assert.equal(createHash("sha256").update(JSON.stringify(sorted(D.state()))).digest("hex"), v.end, `desk ${n} at the end`);
   }
 });

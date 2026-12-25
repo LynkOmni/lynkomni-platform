@@ -21,8 +21,9 @@ NAMES = {"addHours": "add_hours", "setHours": "set_hours", "addTeam": "add_team"
          "setRole": "set_role", "removePerson": "remove_person", "setOnline": "set_online", "addKind": "add_kind", "setKind": "set_kind", "removeKind": "remove_kind", "addReady": "add_ready", "setReady": "set_ready", "removeReady": "remove_ready",
          "approveReady": "approve_ready", "readyFor": "ready_for", "addArticle": "add_article", "setArticle": "set_article", "removeArticle": "remove_article", "showArticle": "show_article", "addRule": "add_rule", "setRule": "set_rule",
          "removeRule": "remove_rule", "switchRule": "switch_rule", "waitFor": "wait_for", "assistantSolved": "assistant_solved", "pass": "pass_on", "answerAsk": "answer_ask", "answerAll": "answer_all", "toReview": "to_review", "forCustomer": "for_customer",
-         "kindOf": "kind_of", "promiseFor": "promise_for", "tryRule": "try_rule", "setReport": "set_report", "removeReport": "remove_report", "dueReports": "due_reports", "useAdvice": "use_advice"}
-SAID = ["My delivery is LATE", "remboursement s'il vous plaît, Élodie", "Où est ma commande?", "المنتج خاطئ", "refund", "இது உடைந்துள்ளது", "late late refund", "Do you open on Sunday?", "  ", "ok"]
+         "kindOf": "kind_of", "promiseFor": "promise_for", "tryRule": "try_rule", "setReport": "set_report", "removeReport": "remove_report", "dueReports": "due_reports", "useAdvice": "use_advice", "setOwnRole": "set_own_role", "removeOwnRole": "remove_own_role", "setSignIn": "set_sign_in", "removeSignIn": "remove_sign_in", "signInAnswer": "sign_in_answer", "letIn": "let_in", "fromCompany": "from_company",
+         "setStrict": "set_strict", "askData": "ask_data", "needsWhy": "needs_why", "takeData": "take_data"}
+SAID = ["My delivery is LATE", "remboursement s'il vous plaît, Élodie", "Où est ma commande?", "المنتج خاطئ", "refund", "இது உடைந்துள்ளது", "late late refund", "Call 0788 123 456 01 on 2027-01-04 or ٠٧٨٨١٢٣٤٥٦", "Do you open on Sunday?", "  ", "ok"]
 WORDS = [["late", "delivery"], ["refund", "remboursement"], ["خاطئ"], [], ["உடைந்துள்ளது"], ["open"]]
 
 
@@ -38,6 +39,8 @@ def walk(seed, tier, steps):
     ready = lambda: {"title": pick(["Late", "Hours", ""]), "text": pick([{"en": "Hello {name}, {number}"}, {"fr": "Bientôt", "en": "Soon"}, {"en": " "}])}
     art = lambda: {"title": pick([{"en": "Late delivery"}, {"fr": "Commande"}, {"en": ""}]), "text": {"en": pick(["refund within 14 days", "We open on Sunday"])}}
     own = lambda: {"name": pick(["By team", "By helper", "Mondays", " "]), "split": pick(["team", "helper", "weekday", "kind", "lang", "colour"]), "figures": pick([["stars", "tickets"], ["in_time"], ["again"], []]), "every": pick(["", "week", "week", "month", "day"]), "to": pick([["ama"], ["ama"], ["ama"], [ids(d.people)], []])}
+    strict = lambda: {"look_reason": rnd.random() < .5, "second_person": rnd.random() < .4, "hide_numbers": rnd.random() < .4, "no_assistant": rnd.random() < .3, "warn": rnd.random() < .5, "keep_days": pick([0, 0, 30, 90, 7])}
+    lead = lambda: pick(["ama", "ama", by, who()])
     tip = lambda: pick([x["key"] for x in d.advice("ama", at) or []] + ["team:k9:t1"])
     def person(x):
         if rnd.random() < .3: x["brands"] = [pick(["main", "b2"])]
@@ -48,7 +51,7 @@ def walk(seed, tier, steps):
             lambda: ("addHours", [by, pick(["Night", ""]), cal(), at]), lambda: ("setHours", [by, ids(d.hours), cal(), at, pick(["", "New"])]), lambda: ("removeHours", [by, ids(d.hours), at]),
             lambda: ("addTeam", [by, {**team(), **pick([{}, {"answer": 60, "solve": 600}, {"answer": 60, "solve": 30}])}, at]), lambda: ("setTeam", [by, ids(d.teams), team(), at]), lambda: ("removeTeam", [by, ids(d.teams), at]), lambda: ("setTimes", [by, ids(d.teams), pick([30, 240]), pick([600, 20]), at]),
             lambda: ("addPerson", [by, person({"id": f"p{pick([1, 2, 3, 4])}", "name": pick(["Ben", "Eve", ""]), "role": pick(["helper", "helper", "lead", "owner"]), "teams": pick([[ids(d.teams)], [x["id"] for x in d.teams], []]), "langs": [lang()]}), at, pick([True, False])]),
-            lambda: ("setPerson", [by, ids(d.people), person({"name": pick(["Benoit", ""]), "teams": pick([[ids(d.teams)], [x["id"] for x in d.teams]]), "langs": [lang()]}), at]), lambda: ("setRole", [by, ids(d.people), pick(["helper", "lead", "owner"]), at]), lambda: ("removePerson", [by, ids(d.people), at]), lambda: ("setOnline", [ids(d.people), pick([True, True, False]), at]),
+            lambda: ("setPerson", [by, ids(d.people), person({"name": pick(["Benoit", ""]), "teams": pick([[ids(d.teams)], [x["id"] for x in d.teams]]), "langs": [lang()]}), at]), lambda: ("setRole", [by, ids(d.people), pick(["helper", "lead", "owner", ids(d.roles)]), at]), lambda: ("removePerson", [by, ids(d.people), at]), lambda: ("setOnline", [ids(d.people), pick([True, True, False]), at]),
             lambda: ("addKind", [by, kind(), at]), lambda: ("setKind", [by, ids(d.kinds), kind(), at]), lambda: ("removeKind", [by, ids(d.kinds), at]),
             lambda: ("addReady", [by, ready(), at]), lambda: ("setReady", [by, ids(d.ready), ready(), at]), lambda: ("removeReady", [by, ids(d.ready), at]), lambda: ("approveReady", [by, ids(d.ready), at]), lambda: ("readyFor", [ids(d.ready), t]),
             lambda: ("addArticle", [by, {**art(), "live": pick([True, False])}, at]), lambda: ("setArticle", [by, ids(d.articles), art(), at]), lambda: ("removeArticle", [by, ids(d.articles), at]), lambda: ("showArticle", [by, ids(d.articles), pick([True, False]), at]), lambda: ("search", [pick(SAID), lang()]),
@@ -63,6 +66,10 @@ def walk(seed, tier, steps):
             lambda: ("tie", [by, t, [ids(d.tickets), ids(d.tickets)], at]), lambda: ("untie", [by, t, at]), lambda: ("answerAll", [by, t, pick([{"en": "Fixed", "fr": "Réparé"}, {"en": ""}]), pick([True, True, False]), at]), lambda: ("close", [at]), lambda: ("tick", [at]),
             lambda: ("clock", [t, at, pick(["answer", "solve"])]), *[lambda: ("rate", [(x := d.find(t)) and x["customer"] or "jean", t, pick([1, 2, 5, 9]), "fine"])] * 2, lambda: ("review", [by, t, pick([True, False]), pick(["Good", ""])]), lambda: ("report", [by, at - pick([10000, 600000]), at + 1]), lambda: ("used", [at, MON]),
             *[lambda: ("setReport", [by, pick(["", "", ids(d.reports)]), own(), at])] * 2, lambda: ("removeReport", [by, ids(d.reports), at]), lambda: ("dueReports", [at]), lambda: ("rows", [by, pick(["kind", "team", "helper", "way", "brand", "lang", "weekday", "hour"]), at - pick([10000, 600000]), at + 1]),
+            lambda: ("setOwnRole", [lead(), pick(["", ids(d.roles)]), {"name": pick(["Reader", "Night", "Money", " "]), "rights": pick([["reports"], ["review", "answer"], ["take_data", "reports", "people"], []])}, at]), lambda: ("removeOwnRole", [lead(), ids(d.roles), at]),
+            lambda: ("setSignIn", [lead(), {"domain": pick(["Kivu.example", "kivu", "a.b.example "]), "only": pick([True, False]), "team": ids(d.teams)}, at]), lambda: ("removeSignIn", [by, at]) if rnd.random() < .3 else ("letIn", [by, False]), lambda: ("signInAnswer", [pick([True, True, False]), at]), lambda: ("letIn", [by, pick([True, False])]),
+            *[lambda: ("fromCompany", [{"change": pick(["add", "add", "update", "suspend", "remove"]), "user": pick(["p1", "p5", "p6", "ama"]), "name": pick(["Zoe", "Max", ""]), "langs": pick([["fr"], []])}, at])] * 2,
+            lambda: ("setStrict", [lead(), strict(), at]), lambda: ("askData", [lead(), at]), *[lambda: ("agree", [by, ids(d.waits), pick([True, True, False]), at])] * 2, lambda: ("needsWhy", [by, t, at]), lambda: ("look", [by, t, pick(["She called about it", ""]), at]), lambda: ("clear", [at]), lambda: ("takeData", [lead(), at]),
             lambda: ("forecast", [by, at]), lambda: ("advice", [by, at]), lambda: ("useAdvice", [by, tip(), at]), *([lambda: ("hush", [by, tip(), at])] if rnd.random() < .2 else []), lambda: ("forCustomer", [cust(), t])])()
         out.append([op, args, run(d, op, args)])
     return {"tier": tier, "offset": first_offset(seed), "steps": out, "end": print_of(d.state())}
@@ -87,6 +94,25 @@ def busy():
     return {"tier": "max", "offset": 0, "steps": out, "end": print_of(d.state())}
 
 
+def clinic():
+    """A clinic on Max: its own roles, its company's sign-in and every stricter rule, step by step."""
+    d = OwnHelp("max", {"id": "ama", "name": "Ama", "langs": ["en"]}, {"team": "Help", "hours": "Shop", "offset": 0}, new_ref=lambda: "REF"); out = []; at = MON; day = 1440
+    def go(op, *args): r = run(d, op, list(args)); out.append([op, list(args), r]); return r
+    rules = lambda **x: {**{k: False for k in ("look_reason", "second_person", "hide_numbers", "no_assistant", "warn")}, "keep_days": 0, **x}
+    go("setStrict", "ama", rules(second_person=True), at); lea = {"id": "lea", "name": "Lea", "role": "lead", "teams": ["t1"], "langs": ["en"]}; go("addPerson", "ama", lea, at)                    # nobody else yet: refused
+    go("setStrict", "ama", rules(second_person=True, look_reason=True, hide_numbers=True, no_assistant=True, keep_days=30), at); o = go("setOwnRole", "ama", "", {"name": "Reads figures", "rights": ["reports", "people"]}, at)["id"]
+    go("setSignIn", "ama", {"domain": "Clinic.example", "only": True, "team": "t1"}, at); go("fromCompany", {"change": "add", "user": "zoe", "name": "Zoe", "langs": ["fr"]}, at); go("signInAnswer", True, at)
+    for who in ("zoe", "max"): go("fromCompany", {"change": "add", "user": who, "name": who.title(), "langs": ["en"]}, at); go("letIn", who, False); go("letIn", who, True)
+    go("letIn", "ama", False); go("setOnline", "ama", False, at); go("setOnline", "zoe", True, at); t = go("open", {"customer": "jean", "name": "Jean", "way": "chat", "text": "My number is 0788 123 456 since 2027-01-04", "lang": "en", "at": at, "brand": "main", "origin": "o1"})["id"]
+    go("assistantSolved", "jean", t, "See the article", at); go("assign", at); go("attach", "jean", t, {"id": "f1", "name": "photo.jpg", "size": 10}, at); go("needsWhy", "zoe", t, at); go("needsWhy", "lea", t, at); go("look", "lea", t, " ", at); go("look", "lea", t, "She called", at); go("needsWhy", "lea", t, at + day); go("needsWhy", "lea", t, at + day + 1)
+    go("fromCompany", {"change": "suspend", "user": "zoe"}, at + 5); go("letIn", "zoe", True); go("setOnline", "zoe", True, at + 5); go("setOnline", "max", True, at + 5); go("assign", at + 5); go("say", "max", t, "Account 1234-5678-9012", at + 6, 9, "s1"); go("solve", "max", t, at + 7)
+    go("setRole", "ama", "max", o, at + 8); go("setOnline", "max", True, at + 8); go("report", "max", at - 1, at + 9); go("forCustomer", "jean", t); go("removeOwnRole", "ama", o, at + 8); go("setOwnRole", "ama", o, {"name": "Reads", "rights": ["answer"]}, at + 8)
+    go("takeData", "ama", at + 9); w = go("askData", "ama", at + 9)["id"]; go("agree", "ama", w, True, at + 9); go("agree", "max", w, True, at + 9); go("agree", "lea", w, True, at + 10); go("agree", "lea", w, True, at + 10); go("takeData", "ama", at + 11); go("takeData", "ama", at + 11)
+    w = go("setStrict", "ama", rules(second_person=True, keep_days=30), at + 12)["id"]; go("agree", "lea", w, False, at + 13); w = go("setStrict", "ama", rules(keep_days=90), at + 14)["id"]; go("fromCompany", {"change": "remove", "user": "lea"}, at + 15)
+    go("agree", "ama", w, True, at + 16); go("clear", at + 30 * day); go("clear", at + 30 * day + 8); go("clear", at + 31 * day); go("agree", "ama", w, True, at + 14 + 3 * day); go("rate", "jean", t, 5, "x"); go("fromCompany", {"change": "remove", "user": "ama"}, at + 5 * day); go("removeSignIn", "ama", at + 5 * day); go("letIn", "zoe", False)
+    return {"tier": "max", "offset": 0, "steps": out, "end": print_of(d.state())}
+
+
 def first_offset(seed):
     """The first choice of the walk."""
     return random.Random(seed).choice([0, 60, 330, -300])
@@ -95,7 +121,7 @@ def first_offset(seed):
 def run(d, op, args):
     if op == "open": x = dict(args[0]); r = d.open(x.pop("customer"), x.pop("name"), x.pop("way"), x.pop("text"), x.pop("lang"), x.pop("at"), **x)
     else: r = getattr(d, NAMES.get(op, op))(*args)
-    return [a["id"] for a in r] if op == "search" else r
+    return [a["id"] for a in r] if op == "search" else print_of(r) if op == "takeData" and r else r
 
 
 def print_of(state):
@@ -104,7 +130,7 @@ def print_of(state):
 
 
 def text():
-    desks = [walk(seed, tier, 400) for tier in ("free", "plus", "pro", "max") for seed in range(1, 6)] + [busy()]
+    desks = [walk(seed, tier, 400) for tier in ("free", "plus", "pro", "max") for seed in range(1, 6)] + [busy(), clinic()]
     return json.dumps({"about": "GENERATED by tools/own_help_vectors.py from core/own_help.py. Do not edit by hand.", "desks": desks}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 

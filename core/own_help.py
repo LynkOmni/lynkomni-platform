@@ -56,17 +56,35 @@ def yes(id_=None, **more):
     return {"ok": True, **({"id": id_} if id_ is not None else {}), **more}
 
 
+HIDE = re.compile(r"((?<!\d)(?:19|20)[0-9]{2}-[0-9]{2}-[0-9]{2}(?!\d))|\d(?:[ ().\u00a0-]?\d){7,}")
+def hide(text):
+    """Long numbers (accounts, phones, papers) hidden; a date stays."""
+    return HIDE.sub(lambda m: m[0] if m[1] else "••••", text)
+
+
+def mark(text):
+    """A short mark of a text, so the same one sent twice joins once; the words themselves are never in it."""
+    b, h = text.encode("utf-16-le", "surrogatepass"), 0x811C9DC5
+    for i in range(0, len(b), 2): h = ((h ^ (b[i] | b[i + 1] << 8)) * 0x01000193) & 0xFFFFFFFF
+    return f"{h:08x}"
+
+
+def strict_rules(x=None):
+    """The stricter rules, all off unless said."""
+    x = x or {}; return {**{k: bool(x.get(k)) for k in R["strict"]["switches"]}, "keep_days": x.get("keep_days") or 0}
+
+
 words_of = lambda ws: [w.strip() for w in ws if w.strip()]
 any_word = lambda r: any(v.strip() for v in r.values())
 every_word = lambda r: all(v.strip() for v in r.values())
 
 
 class OwnHelp:
-    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "log", "told", "reports", "hushed")
+    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "log", "told", "reports", "hushed", "roles", "waits")
 
     def __init__(s, tier, owner, first, clean=lambda x: x, new_ref=None):
         """clean hides card numbers and codes before a text is kept; new_ref gives a ticket's public number (LOCASE-)."""
-        s.tier, s.clean, s.new_ref, s.n = tier, clean, new_ref or (lambda: ""), 0
+        s.tier, s.mask, s.new_ref, s.n, s.signin, s.strict = tier, clean, new_ref or (lambda: ""), 0, None, strict_rules()
         for k in s.LISTS: setattr(s, k, [])
         s.left, s.seen = {}, set()
         f = R["first"]
@@ -75,16 +93,16 @@ class OwnHelp:
         s.people.append({**owner, "role": "owner", "teams": ["t1"], "online": True, "last": 0})
 
     # ---- kept and opened again
-    def state(s): return copy.deepcopy({"tier": s.tier, "n": s.n, "left": s.left, "seen": sorted(s.seen), **{k: getattr(s, k) for k in s.LISTS}})
+    def state(s): return copy.deepcopy({"tier": s.tier, "n": s.n, "left": s.left, "seen": sorted(s.seen), "signin": s.signin, "strict": s.strict, **{k: getattr(s, k) for k in s.LISTS}})
 
     def set_up(s):
         """Everything but the tickets, which are kept one by one."""
-        return {"tier": s.tier, "n": s.n, "left": s.left, **{k: getattr(s, k) for k in s.LISTS if k != "tickets"}}
+        return {"tier": s.tier, "n": s.n, "left": s.left, "signin": s.signin, "strict": s.strict, **{k: getattr(s, k) for k in s.LISTS if k != "tickets"}}
 
     @classmethod
     def opened(cls, x, clean=lambda t: t, new_ref=None):
-        s = cls.__new__(cls); s.clean, s.new_ref = clean, new_ref or (lambda: ""); x = copy.deepcopy(x)
-        s.tier, s.n, s.left, s.seen = x["tier"], x["n"], x["left"], set(x["seen"])
+        s = cls.__new__(cls); s.mask, s.new_ref = clean, new_ref or (lambda: ""); x = copy.deepcopy(x)
+        s.tier, s.n, s.left, s.seen = x["tier"], x["n"], x["left"], set(x["seen"]); s.signin, s.strict = x.get("signin"), x.get("strict") or strict_rules()
         for k in s.LISTS: setattr(s, k, x.get(k, []))
         return s
 
@@ -92,7 +110,13 @@ class OwnHelp:
     @staticmethod
     def _in(rows, id_): return next((x for x in rows if x["id"] == id_), None)
     def person(s, id_): return s._in(s.people, id_)
-    def may(s, id_, right): p = s.person(id_); return bool(p) and right in R["roles"][p["role"]]
+    def clean(s, text): x = s.mask(text); return hide(x) if s.strict["hide_numbers"] else x
+    def may(s, id_, right): return right in s.rights_of(id_)
+    def rights_of(s, id_):
+        """Their own role's rights, or the standard role's; nothing while the company has stopped them."""
+        p = s.person(id_)
+        return [] if not p or p.get("off") else (s._in(s.roles, p["own"]) or {"rights": []})["rights"] if p.get("own") else R["roles"][p["role"]]
+    def _is_role(s, role): return role in R["roles"] or s._in(s.roles, role) is not None
     def _full(s, what, have): m = limit(s.tier, what); return no("limit", limit=m) if m is not None and have >= m else None
     def _did(s, by, what, id_, at): s.log.append({"at": at, "by": by, "what": what, "id": id_})
     def _id(s, p): s.n += 1; return f"{p}{s.n + 1}"
@@ -172,10 +196,11 @@ class OwnHelp:
         if not s.may(by, "people"): return no("rights")
         if not x["name"].strip() or not x["teams"]: return no("empty")
         if s.person(x["id"]): return no("same")
-        if any(not s._in(s.teams, t) for t in x["teams"]): return no("not_found")
+        if any(not s._in(s.teams, t) for t in x["teams"]) or not s._is_role(x["role"]): return no("not_found")
         f = s._full("helpers", len(s.people))
         if f and (s.tier == "free" or not yes_to_pay): return f
-        s.people.append({**x, "online": False, "last": at}); s._did(by, "person_added", x["id"], at); return yes(x["id"])
+        own = s._in(s.roles, x["role"]) is not None
+        s.people.append({**x, **({"role": "helper", "own": x["role"]} if own else {}), "online": False, "last": at}); s._did(by, "person_added", x["id"], at); return yes(x["id"])
 
     def set_person(s, by, id_, x, at):
         """Open tickets of a team they leave go back to their old place in the line."""
@@ -194,7 +219,11 @@ class OwnHelp:
         p = s.person(id_)
         if not p: return no("not_found")
         if not s.may(by, "people") or by == id_: return no("rights")
-        p["role"] = role; s._did(by, "role_changed", id_, at); return yes(id_)
+        if not s._is_role(role): return no("not_found")
+        if s._in(s.roles, role): p["role"], p["own"] = "helper", role
+        else: p["role"] = role; p.pop("own", None)
+        if not s.may(id_, "answer"): s._stop(p, at)
+        s._did(by, "role_changed", id_, at); return yes(id_)
 
     def remove_person(s, by, id_, at):
         """Whoever leaves gives back their open tickets, at their old place in the line. The last owner cannot leave."""
@@ -202,13 +231,18 @@ class OwnHelp:
         if not p: return no("not_found")
         if not s.may(by, "people"): return no("rights")
         if p["role"] == "owner" and sum(x["role"] == "owner" for x in s.people) == 1: return no("last_owner")
+        s._goes(p, by, at); return yes(id_)
+    def _goes(s, p, by, at): s._stop(p, at); s.left[p["id"]] = p["name"]; s._drop(s.people, p, by, "person_removed", at)
+    def _stop(s, p, at):
+        """Their open tickets go back to the line and nothing new reaches them."""
+        p["online"] = False
         for t in s.tickets:
-            if t["helper"] == id_ and t["step"] not in ("solved", "closed"): s._free(t, at, "helper_left")
-        s.left[id_] = p["name"]; return s._drop(s.people, p, by, "person_removed", at)
+            if t["helper"] == p["id"] and s._is_open(t): s._free(t, at, "helper_left")
 
     def set_online(s, id_, on, at):
         p = s.person(id_)
         if not p: return no("not_found")
+        if on and not s.may(id_, "answer"): return no("rights")
         p["online"] = on
         if on: p["last"] = at
         return yes(id_)
@@ -369,7 +403,7 @@ class OwnHelp:
     def open(s, customer, name, way, text, lang, at, brand=None, kind=None, origin=None, after=None):
         """A customer asks. Never refused for a plan: the month's limit only tells the owner. The same message twice joins once."""
         if not text.strip(): return no("empty")
-        origin = origin if origin is not None else f"{customer}:{at}:{text}"
+        origin = origin if origin is not None else f"{customer}:{at}:{mark(text)}"
         old = next((t for t in s.tickets if t["messages"][0]["origin"] == origin), None)
         if old: return yes(old["id"])
         s.seen.add(origin); text = s.clean(text.strip()); kind = kind if s._in(s.kinds, kind) else s.kind_of(text)
@@ -381,7 +415,7 @@ class OwnHelp:
 
     def _load(s, id_): return sum(t["helper"] == id_ and t["step"] in ("with_helper", "for_customer") for t in s.tickets)
     def _who(s, t):
-        return [p for p in s.people if (s.may(p["id"], "review") if t["kept"] else t["team"] in p["teams"]) and p["id"] != t["customer"] and ("brands" not in p or t["brand"] in p["brands"]) and ("knows" not in p or not t["kind"] or t["kind"] in p["knows"])]
+        return [p for p in s.people if s.may(p["id"], "answer") and (s.may(p["id"], "review") if t["kept"] else t["team"] in p["teams"]) and p["id"] != t["customer"] and ("brands" not in p or t["brand"] in p["brands"]) and ("knows" not in p or not t["kind"] or t["kind"] in p["knows"])]
 
     def line(s, team, at):
         """The line of a team, first to be helped first: urgent, a promise about to be missed, then who asked first."""
@@ -421,12 +455,12 @@ class OwnHelp:
     def sees(s, by, id_):
         """The ticket as this helper may see it: their teams and brands; nobody ever reads their own as staff."""
         t, p = s.find(id_), s.person(by)
-        if not t or not p or t["customer"] == by or ("brands" in p and t["brand"] not in p["brands"]): return None
+        if not t or not p or t["customer"] == by or not (s.may(by, "answer") or s.may(by, "review")) or ("brands" in p and t["brand"] not in p["brands"]): return None
         return t if s.may(by, "review") or t["team"] in p["teams"] or t["helper"] == by or any(a["team"] in p["teams"] for a in t["asks"]) else None
 
     def say(s, by, id_, text, at, read, origin=None):
         """An answer. read: how many messages the writer had seen; one answered since is held until they read it."""
-        origin = origin if origin is not None else f"{by}:{id_}:{at}:{text}"; t = s.sees(by, id_)
+        origin = origin if origin is not None else f"{by}:{id_}:{at}:{mark(text)}"; t = s.sees(by, id_)
         if not t: mine = s.find(id_); return no("own_ticket" if mine and mine["customer"] == by else "not_found")
         if origin in s.seen: return yes(id_)
         if not text.strip(): return no("empty")
@@ -476,7 +510,7 @@ class OwnHelp:
 
     def write(s, customer, id_, text, at, origin=None):
         """The customer writes again: it goes on with the same helper; a solved ticket opens again within fourteen days, later a new one is tied to it."""
-        origin = origin if origin is not None else f"{customer}:{id_}:{at}:{text}"; t = s.find(id_)
+        origin = origin if origin is not None else f"{customer}:{id_}:{at}:{mark(text)}"; t = s.find(id_)
         if not t or t["customer"] != customer: return no("not_found")
         if origin in s.seen: return yes(id_)
         if not text.strip(): return no("empty")
@@ -504,6 +538,7 @@ class OwnHelp:
         """Solved by the business's assistant, only when the customer says it is; anything else goes to a person."""
         t = s.find(id_)
         if not t or t["customer"] != customer: return no("not_found")
+        if s.strict["no_assistant"]: return no("strict")
         if t["step"] != "waiting": return no("step")
         t["messages"].append({"from": "assistant", "who": "assistant", "text": answer, "at": at, "origin": f"assistant:{id_}"}); t["byAssistant"] = True; s._end(t, "assistant", at); return yes(id_)
 
@@ -636,6 +671,132 @@ class OwnHelp:
                 "answeredCount": len(said), "inTime": sum(t["answered"] <= t["promise"] for t in said), "again": sum(did(t, "opened_again") for t in every),
                 "stars": {"count": sum(t["stars"] is not None for t in every), "sum": sum(t["stars"] or 0 for t in every)}, "kinds": count("kind"), "teams": count("team")}
 
+    # ---- own roles, the company's sign-in and stricter rules
+    def set_own_role(s, by, id_, x, at):
+        """Add a role (id empty) or change one. Whoever loses the right to answer gives back their open tickets."""
+        r, had = R["own_roles"], s._in(s.roles, id_)
+        if not s.may(by, "people"): return no("rights")
+        if not has(s.tier, "custom_roles"): return no("plan")
+        if id_ and not had: return no("not_found")
+        rights = [y for y in r["rights"] if y in x["rights"]]
+        if not x["name"].strip() or not rights: return no("empty")
+        if any(y is not had and plain(y["name"]) == plain(x["name"]) for y in s.roles): return no("same")
+        if not had and len(s.roles) >= r["max"]: return no("limit", limit=r["max"])
+        if not had: return s._put(s.roles, "o", {"name": x["name"].strip(), "rights": rights}, by, "role_added", at)
+        had.update(name=x["name"].strip(), rights=rights)
+        if "answer" not in rights:
+            for p in s.people:
+                if p.get("own") == id_: s._stop(p, at)
+        s._did(by, "own_role_changed", id_, at); return yes(id_)
+
+    def remove_own_role(s, by, id_, at):
+        if not s.may(by, "people"): return no("rights")
+        r = s._in(s.roles, id_)
+        if not r: return no("not_found")
+        p = next((y for y in s.people if y.get("own") == id_), None)
+        return no("in_use", by=p["name"]) if p else s._drop(s.roles, r, by, "role_removed", at)
+
+    def set_sign_in(s, by, x, at):
+        """Ask for the company's own sign-in, or change its choices; a new address is asked again."""
+        if not s.may(by, "people"): return no("rights")
+        if not has(s.tier, "company_sign_in"): return no("plan")
+        domain = x["domain"].strip().lower()
+        if not re.fullmatch(r"([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}", domain): return no("domain")
+        if not s._in(s.teams, x["team"]): return no("not_found")
+        s.signin = {"domain": domain, "state": "live" if s.signin and s.signin["domain"] == domain and s.signin["state"] == "live" else "asked", "only": x["only"], "team": x["team"]}; s._did(by, "sign_in_changed", "", at); return yes()
+
+    def remove_sign_in(s, by, at):
+        if not s.may(by, "people"): return no("rights")
+        if not s.signin: return no("not_found")
+        s.signin = None
+        for p in s.people: p.pop("off", None)
+        s._did(by, "sign_in_removed", "", at); return yes()
+
+    def sign_in_answer(s, ok, at):
+        """The directory's answer; written only by the cloud."""
+        if not s.signin: return no("not_found")
+        s.signin["state"] = "live" if ok else "refused"; s._did("company", "sign_in_live" if ok else "sign_in_refused", "", at); return yes()
+
+    def let_in(s, id_, company):
+        """May this person come in this way? An owner always may, so the desk is never locked."""
+        p = s.person(id_); return bool(p) and not p.get("off") and (p["role"] == "owner" or company or not (s.signin is not None and s.signin["state"] == "live" and s.signin["only"]))
+
+    def from_company(s, c, at):
+        """What the company's directory says about one person; written only by the cloud. It never touches an owner."""
+        if not s.signin or s.signin["state"] != "live": return no("not_found")
+        p, name = s.person(c["user"]), (c.get("name") or "").strip()
+        if c["change"] == "add" and not p:
+            f = s._full("helpers", len(s.people))
+            if f: s.told.append({"id": c["user"], "why": "no_room"}); return f
+            if not name: return no("empty")
+            team = s.signin["team"] if s._in(s.teams, s.signin["team"]) else s.teams[0]["id"]
+            s.people.append({"id": c["user"], "name": name, "role": "helper", "teams": [team], "langs": list(c.get("langs") or ["en"]), "online": False, "last": at}); s._did("company", "person_added", c["user"], at); return yes(c["user"])
+        if not p: return no("not_found")
+        if p["role"] == "owner": return no("last_owner")
+        if c["change"] == "remove": s._goes(p, "company", at); return yes(c["user"])
+        if c["change"] == "suspend": s._stop(p, at); p["off"] = True
+        else:
+            p.pop("off", None)
+            if name: p["name"] = name
+        s._did("company", "person_stopped" if c["change"] == "suspend" else "person_changed", c["user"], at); return yes(c["user"])
+
+    def _others(s, by): return [p for p in s.people if p["id"] != by and s.may(p["id"], "review")]
+
+    def set_strict(s, by, x, at):
+        """Choose the stricter rules. Making one weaker waits for a second person while that rule is on; it never needs a plan."""
+        S, to, was = R["strict"], strict_rules(x), s.strict; days = lambda n: n or float("inf")
+        more = any(to[k] and not was[k] for k in S["switches"]) or days(to["keep_days"]) < days(was["keep_days"]); less = any(was[k] and not to[k] for k in S["switches"]) or days(to["keep_days"]) > days(was["keep_days"])
+        if not s.may(by, "people"): return no("rights")
+        if to["keep_days"] not in S["keep_days"]: return no("not_found")
+        if more and not has(s.tier, "stricter_rules"): return no("plan")
+        if to["second_person"] and not was["second_person"] and not s._others(by): return no("alone")
+        if less and was["second_person"]: return s._wait(by, "strict", to, at)
+        s.strict = to; s._did(by, "rules_changed", "", at); return yes()
+
+    def _wait(s, by, what, x, at):
+        s.waits[:] = [w for w in s.waits if not (w["what"] == what and w["by"] == by)]; id_ = s._id("w")
+        s.waits.append({"id": id_, "what": what, "by": by, "at": at, "x": x, "yes": "", "till": 0}); s._did(by, "asked_second", id_, at); return yes(id_, waits=True)
+
+    def ask_data(s, by, at):
+        """Ask a second person before all data is taken away."""
+        if not s.may(by, "take_data"): return no("rights")
+        return s._wait(by, "take_data", None, at) if s.strict["second_person"] else no("step")
+
+    def agree(s, by, id_, ok, at):
+        """The second person's yes or no. The one who asked can never answer, unless nobody else is there and the longer time has passed."""
+        w = s._in(s.waits, id_); S = R["strict"]
+        if not w or w["yes"]: return no("not_found")
+        if (ok and (bool(s._others(by)) or at - w["at"] < S["alone_minutes"])) if by == w["by"] else not s.may(by, "review"): return no("rights")
+        if ok and w["what"] == "take_data": w["yes"], w["till"] = by, at + S["agreed_minutes"]
+        else:
+            s.waits.remove(w)
+            if ok: s.strict = w["x"]
+        s._did(by, "second_yes" if ok else "second_no", id_, at); return yes(id_)
+
+    def needs_why(s, by, id_, at):
+        """Must this person say why before reading this ticket? Never for their own."""
+        t = s.sees(by, id_); return bool(t) and s.strict["look_reason"] and t["helper"] != by and not any(x["what"] == "looked" and x["by"] == by and x["id"] == id_ and at - x["at"] <= R["strict"]["look_minutes"] for x in s.log)
+
+    def look(s, by, id_, why, at):
+        if not s.sees(by, id_): return no("not_found")
+        if not s.needs_why(by, id_, at): return yes(id_)
+        if not why.strip(): return no("no_reason")
+        s.log.append({"at": at, "by": by, "what": "looked", "id": id_, "why": s.clean(why.strip())}); return yes(id_)
+
+    def blank(s, t, gone):
+        """Names and words of a ticket go; the figures stay. Gives the files that must be deleted too."""
+        files, who = [m["file"]["id"] for m in t["messages"] if "file" in m], t["customer"]
+        for i, m in enumerate(t["messages"]): s.seen.discard(m["origin"]); m.pop("file", None); m.update(who=gone if m["from"] == "customer" else m["who"], text="", origin=f"{gone}:{i}")
+        for a in t["asks"]: a["text"], a["answer"] = "", a["answer"] and "-"
+        for x in t["steps"]: x["by"] = gone if x["by"] == who else x["by"]; x.pop("why", None)
+        if t["review"]: t["review"]["text"] = ""
+        t.update(customer=gone, name="", text="", said=""); return files
+
+    def clear(s, at):
+        """Every day: solved tickets older than the business keeps lose their names and words."""
+        d = s.strict["keep_days"]
+        return [{"id": t["id"], "files": s.blank(t, f"kept:{t['id']}")} for t in s.tickets if t["solved"] is not None and not s._is_open(t) and at - t["solved"] > d * 1440 and not t["customer"].startswith("kept:")] if d else []
+
     # ---- a business's own reports, the days to come and advice
     def _local(s, at): return at + s.hours[0]["cal"]["offset"]
     def _split(s, t, by):
@@ -764,6 +925,10 @@ class OwnHelp:
     def take_data(s, by, at):
         """Everything the business wrote and received, for the owner, on every plan."""
         if not s.may(by, "take_data"): return None
+        if s.strict["second_person"]:
+            w = next((w for w in s.waits if w["what"] == "take_data" and w["by"] == by and w["yes"] and w["till"] >= at), None)
+            if not w: return None
+            s.waits.remove(w)
         s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "reports")}})
 
     def for_customer(s, customer, id_):

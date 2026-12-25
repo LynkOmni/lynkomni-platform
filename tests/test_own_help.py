@@ -97,6 +97,26 @@ class OwnHelpTest(unittest.TestCase):
         self.assertEqual([x[:2] for x in told], [("own_help_report", "ama")]); self.assertNotIn("Secret", json.dumps(told)); self.assertNotIn("By team", self.log()); self.assertEqual(self.k.send_reports("kivu", mon + 7 * 86400), [])        # nobody asked anything the week after
         self.assertEqual(self.k.rows("kivu", "ama", "team", MON - 1, MON + 86400)[0]["tickets"], 1); self.assertIsNone(self.k.rows("kivu", "kofi", "team", MON - 1, MON + 86400)); self.assertIsNone(self.k.forecast("kivu", "ama", mon)); self.assertEqual(self.k.advice("kivu", "ama", mon), [])
 
+    def test_only_people_who_come_in_through_the_company_work_at_the_desk_and_who_leaves_is_out_at_once(self):
+        self.k.tier = lambda b: "max"; self.do("ama", "set_sign_in", {"domain": "kivu.example", "only": True, "team": "t1"})
+        with self.assertRaises(PermissionError): self.k.came_in("kivu", "ama", MON)                                                    # not live before the directory's answer
+        self.k.directory_answer("kivu", True, MON); self.assertTrue(self.k.directory_changes("kivu", [{"change": "add", "user": "zoe", "name": "Zoe", "langs": ["en"]}], MON)[0]["ok"]); self.k.on_shift("kivu", "ama", False, MON)
+        with self.assertRaises(PermissionError): self.k.on_shift("kivu", "zoe", True, MON)
+        self.k.came_in("kivu", "zoe", MON); self.k.desks.clear(); self.k.on_shift("kivu", "zoe", True, MON); t = self.ask()["id"]; self.assertEqual(self.k.mine("kivu", "zoe", MON)["yours"], [t])
+        with self.assertRaises(PermissionError): self.k.say("kivu", "zoe", t, "Hello", 1, now=MON + 12 * 3600)                         # one working day, then again
+        self.k.came_in("kivu", "zoe", MON + 12 * 3600); self.k.directory_changes("kivu", [{"change": "suspend", "user": "zoe"}], MON + 13 * 3600); self.assertIsNone(self.k.of("kivu").find(t)["helper"])
+        for f in (lambda: self.k.mine("kivu", "zoe", MON + 13 * 3600), lambda: self.k.came_in("kivu", "zoe", MON + 13 * 3600)):
+            with self.assertRaises(PermissionError): f()
+        self.assertEqual(self.k.mine("kivu", "ama", MON + 13 * 3600)["waiting"], [t])                                                 # an owner is never locked out
+    def test_words_older_than_the_business_keeps_are_gone_everywhere_and_a_second_person_guards_the_data(self):
+        self.k.tier = lambda b: "max"; self.do("ama", "add_person", {"id": "lea", "name": "Lea", "role": "lead", "teams": ["t1"], "langs": ["en"]}); off = {k: False for k in ("look_reason", "second_person", "hide_numbers", "no_assistant", "warn")}
+        self.do("ama", "set_strict", {**off, "second_person": True, "look_reason": True, "hide_numbers": True, "keep_days": 30}); t = self.ask(text="Ring me on 0788 123 456")["id"]; self.assertNotIn("0788", json.dumps(self.k.of("kivu").state()))
+        self.assertEqual(self.do("lea", "look", t, "", ok=False)["why"], "no_reason"); self.do("lea", "look", t, "Jean called again"); self.assertNotIn("called again", self.log())
+        with self.assertRaises(PermissionError): self.k.take_data("kivu", "ama", MON)
+        w = self.do("ama", "ask_data")["id"]; self.do("ama", "agree", w, True, ok=False); self.do("lea", "agree", w, True); self.assertEqual(len(self.k.take_data("kivu", "ama", MON)["tickets"]), 1)
+        self.k.say("kivu", "ama", t, "Yes", 1, "s1", MON + 60); self.do("ama", "solve", t, at=MON + 120); self.k.tick("kivu", MON + 120 + 30 * 86400); self.assertIn("Jean", json.dumps(self.k.of("kivu").find(t))); self.k.tick("kivu", MON + 180 + 30 * 86400); self.k.desks.clear()
+        x = json.dumps(self.k.of("kivu").find(t)); [self.assertNotIn(y, x) for y in ("Jean", "jean", "Ring", "Yes")]; self.assertEqual(self.k.report("kivu", "ama", MON - 60, MON + 60)["solved"], 1)
+
     def test_all_the_business_s_data_in_one_file(self):
         self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "reports"])); json.dumps(x)
 

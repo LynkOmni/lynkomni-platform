@@ -16,7 +16,7 @@ import { SUPPORT_PLANS } from "../../../ts/src/supportplans.generated.js";
 import { alertRing } from "../../../ts/src/alertcard.js";
 import { SOUNDS } from "../../../ts/src/sounds.generated.js";
 import { loadPrefs } from "../../../ts/src/soundprefs.js";
-import { OwnHelpDesk } from "../../../ts/src/ownhelp.js";
+import { OwnHelpDesk, ohStrict } from "../../../ts/src/ownhelp.js";
 import { newOhvState, ownDeskAct, ownDeskFile, ownDeskHtml, ownDeskInput, ownDeskSay, ownDeskTabs } from "../../../ts/src/ownhelpview.js";
 import type { OhvLook } from "../../../ts/src/ownhelpview.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
@@ -33,7 +33,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "own_report", "own_report_form", "days_and_advice", "plan_without_reports", "look_free", "look_plus", "look_ready", "look_colours", "look_words", "look_footer", "look_button", "look_letters", "look_sounds", "look_questions", "look_rating", "look_code", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "visitor_answered", "visitor_account"] as const;
+const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "own_report", "own_report_form", "days_and_advice", "plan_without_reports", "own_roles", "company_sign_in", "stricter_rules", "second_person", "why_you_open_it", "look_free", "look_plus", "look_ready", "look_colours", "look_words", "look_footer", "look_button", "look_letters", "look_sounds", "look_questions", "look_rating", "look_code", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "visitor_answered", "visitor_account"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "desk", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -76,7 +76,7 @@ const deskTabs = (): { id: SowTab; label: string }[] => ownDeskTabs(O).map((id) 
 /** What the page's parts are drawn with. */
 const sview = (): SowView => { const num = new Intl.NumberFormat(C.locale()); return { t, esc, lang: W.htmlLang(), num: (n) => num.format(n), rtl: W.dir() === "rtl", day: (x) => fmt(Date.parse(`${x}T00:00:00Z`) / 60_000, { day: "numeric", month: "long", year: "numeric" }) }; };
 function page(): string {
-  const cal = O.D.hours[0]!.cal; V.clock = O.now; V.looks.tick(O.now); V.hours = `${fmt(DAY + cal.open, { hour: "numeric", minute: "2-digit" })} – ${fmt(DAY + cal.close, { hour: "numeric", minute: "2-digit" })}`; V.page = "https://shop.lynkomni.com/kivufreshmarket/chat";
+  const cal = O.D.hours[0]!.cal; V.clock = O.now; V.warn = O.D.strict.warn; V.looks.tick(O.now); V.hours = `${fmt(DAY + cal.open, { hour: "numeric", minute: "2-digit" })} – ${fmt(DAY + cal.close, { hour: "numeric", minute: "2-digit" })}`; V.page = "https://shop.lynkomni.com/kivufreshmarket/chat";
   V.online = S.online; O.online = S.online; O.brands = [...V.looks.now.values()].map((w) => ({ id: w.look.brand, name: w.look.name })); const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">app.lynkomni.com/support-desk</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("sow_heading"))}</h1>
@@ -151,6 +151,14 @@ function deskStage(k: Stage): boolean {
   else if (k === "help_articles") part("articles");
   else if (k === "automatic_work") { part("rules"); press("ohv:add"); ownDeskInput(L, O, "ohv:words", t("sup_is_delivery_late")); }
   else if (k === "over_the_limit") { O = working("free"); V.tier = "free"; part("teams"); press("ohv:add"); O.f["name"] = t("sud_d_payments"); press("ohv:save"); }
+  else if (["own_roles", "company_sign_in", "stricter_rules", "second_person", "why_you_open_it"].includes(k)) {
+    O = working("max"); V.tier = "max"; const D = O.D, x = ohStrict({ look_reason: true, second_person: true, no_assistant: true, warn: true, keep_days: 365 }), j = D.tickets.find((y) => y.customer === "jean")!.id; D.addPerson("ama", { id: "lea", name: "Lea", role: "lead", teams: ["t1"], langs: [W.htmlLang()] }, at(8));
+    if (k === "own_roles") { part("roles"); const r = D.setOwnRole("ama", "", { name: t("ohv_report"), rights: ["reports", "take_data"] }, at(9)).id!; press(`ohv:edit:${r}`); }
+    else if (k === "company_sign_in") { D.setSignIn("ama", { domain: "kivu.example", only: true, team: "t1" }, at(9)); D.signInAnswer(true, at(9, 5)); part("signin"); }
+    else if (k === "stricter_rules") { part("strict"); press("ohv:set:clinic"); }
+    else if (k === "second_person") { D.setStrict("ama", x, at(9)); D.askData("ama", at(9)); D.setStrict("ama", ohStrict({ second_person: true }), at(9, 10)); O.me = "lea"; part("strict"); }
+    else { D.setStrict("ama", x, at(9)); O.me = "lea"; V.tab = "work"; press(`ohv:open:${j}`); }
+  }
   else if (k === "report") V.tab = "report";
   else if (k.startsWith("own_report") || k === "days_and_advice" || k === "plan_without_reports") { O = busy(k === "plan_without_reports" ? "plus" : "max"); V.tier = O.D.tier; V.tab = "report"; O.last = 30; if (k === "own_report_form") press("ohv:repnew", "ohv:fig:stars"); if (k === "own_report_form") { O.every = "week"; O.f["rname"] = t("ohv_team"); } if (k === "own_report") press(`ohv:rep:${O.D.reports[0]!.id}`); }
   else return false;

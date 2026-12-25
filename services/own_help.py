@@ -9,7 +9,7 @@ import time
 
 from core import support_plan as SP
 from core.chat import mask
-from core.own_help import OwnHelp, no, way
+from core.own_help import R, OwnHelp, no, way
 from services.contact_centre import cleared
 
 STREAM = "_own_help"
@@ -18,15 +18,15 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all")
-MOVES = ("remove_person", "set_person", "pass_on", "remove_kind")         # after these a waiting ticket may have somebody new
+         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all")
+MOVES = ("remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind")         # after these a waiting ticket may have somebody new
 
 
 class OwnHelpDesks:
     def __init__(s, p, code_words=()):
         s.p, s.db, s.words, s.signed, s.desks, s.last = p, p.c.store.db, tuple(code_words), (), {}, {}
         s.db.execute("create table if not exists own_help(business text primary key, ref text)")
-        s.db.execute("create table if not exists own_help_tickets(business text, ticket text, n int, ref text, primary key(business, ticket))"); s.db.execute("create table if not exists own_help_refs(ref text primary key, business text)"); s.db.commit()
+        s.db.execute("create table if not exists own_help_tickets(business text, ticket text, n int, ref text, primary key(business, ticket))"); s.db.execute("create table if not exists own_help_in(business text, person text, until real, primary key(business, person))"); s.db.execute("create table if not exists own_help_refs(ref text primary key, business text)"); s.db.commit()
 
     # ---- kept
     def _clean(s, text): return mask(text, s.words)["text"]
@@ -75,6 +75,7 @@ class OwnHelpDesks:
     def do(s, business, by, step, *args, now=None):
         """One step by a person of the desk. The desk itself says who may do what; a refusal changes and logs nothing."""
         if step not in STAFF: raise ValueError("there is no such step")
+        s._inside(business, by, now)
         d, at = s._desk(business), minute(time.time() if now is None else now)
         r = getattr(d, step)(by, *args, at)
         if r["ok"]:
@@ -83,32 +84,56 @@ class OwnHelpDesks:
         return r
 
     def say(s, business, by, ticket, text, read, origin=None, now=None):
+        s._inside(business, by, now)
         d, at = s._desk(business), minute(time.time() if now is None else now); had = origin in d.seen; r = d.say(by, ticket, text, at, read, origin)
         if r["ok"] and not had: s._keep(business, "answered", s._number(d, ticket), now)
         return r
     def review(s, business, by, ticket, good, text="", now=None):
+        s._inside(business, by, now)
         d = s._desk(business); r = d.review(by, ticket, good, text)
         if r["ok"]: s._keep(business, "reviewed", s._number(d, ticket), now)
         return r
     def on_shift(s, business, by, on, now=None):
         """Only a person puts themself on or off. Who comes on gets what waits for them."""
+        s._inside(business, by, now)
         d, at = s._desk(business), minute(time.time() if now is None else now); r = d.set_online(by, bool(on), at)
         if r["ok"]: d.assign(at); s._keep(business, "on_shift" if on else "off_shift", "", now)
         return r
     def mine(s, business, by, now=None):
         """What this person works on: their own, the line of their teams, what other teams asked, and for a lead what to read."""
-        d, at = s._desk(business), minute(time.time() if now is None else now); p = d.person(by)
+        d, at = s._desk(business), minute(time.time() if now is None else now); p = d.person(by); s._inside(business, by, now)
         if not p: raise PermissionError("this person does not work at this desk")
         teams = [t["id"] for t in d.teams if t["id"] in p["teams"] or d.may(by, "review")]
         return {"yours": [t["id"] for t in d.tickets if t["helper"] == by and d._is_open(t)], "waiting": [t["id"] for m in teams for t in d.line(m, at) if d.sees(by, t["id"])], "asked": [(t["id"], a["id"]) for t, a in d.asked_of(by)], "to_read": [t["id"] for t in d.to_review(by)]}
+    # ---- the company's own sign-in (provider ledger staff_directory): only its answer makes it live, lets a person in or stops one
+    def came_in(s, business, person, now=None):
+        """The company's sign-in said who this person is. It counts for one working day, then they come in again."""
+        d = s._desk(business); now = time.time() if now is None else now
+        if not d.signin or d.signin["state"] != "live" or not d.let_in(person, True): raise PermissionError("the company's sign-in is not live for this person")
+        s.db.execute("insert or replace into own_help_in values(?,?,?)", (business, person, now + R["sign_in"]["session_minutes"] * 60)); s.db.commit()
+    def let_in(s, business, person, now=None):
+        d = s._desk(business); r = s.db.execute("select until from own_help_in where business=? and person=?", (business, person)).fetchone()
+        return d.let_in(person, bool(r) and r[0] > (time.time() if now is None else now))
+    def _inside(s, business, person, now):
+        """A person of the desk who has not come in the way the company asks can do nothing; a stranger is refused by the desk itself."""
+        if s._desk(business).person(person) and not s.let_in(business, person, now): raise PermissionError("sign in through your company first")
+    def directory_answer(s, business, ok, now=None): r = s._desk(business).sign_in_answer(bool(ok), minute(time.time() if now is None else now)); s._keep(business, "sign_in_live" if ok else "sign_in_refused", "", now); return r
+    def directory_changes(s, business, changes, now=None):
+        """What the company's directory says: people come, change, are stopped or leave. A stopped person is out at once."""
+        d, at, out = s._desk(business), minute(time.time() if now is None else now), []
+        for c in changes:
+            r = d.from_company(c, at); out.append(r)
+            if r["ok"] and c["change"] in ("suspend", "remove"): s.db.execute("delete from own_help_in where business=? and person=?", (business, c["user"]))
+        d.assign(at); s._keep(business, "directory", "", now); return out
     def report(s, business, by, start, to): return s._desk(business).report(by, minute(start), minute(to))
     def rows(s, business, by, split, start, to): return s._desk(business).rows(by, split, minute(start), minute(to))
     def forecast(s, business, by, now=None): return s._desk(business).forecast(by, minute(time.time() if now is None else now))
     def advice(s, business, by, now=None): return s._desk(business).advice(by, minute(time.time() if now is None else now))
 
     def take_data(s, business, by, now=None):
+        s._inside(business, by, now)
         d = s._desk(business); x = d.take_data(by, minute(time.time() if now is None else now))
-        if x is None: raise PermissionError("only an owner takes the desk's data")
+        if x is None: raise PermissionError("only an owner takes the desk's data, and with the stricter rule only after a second person said yes")
         s._keep(business, "data_taken", "", now); return x
 
     # ---- files on a ticket, sent and checked by the one attachment engine (services/attachments.py); the conversation is the ticket's number
@@ -116,7 +141,7 @@ class OwnHelpDesks:
         """(business, ticket) of a ticket's public number, or None."""
         r = s.db.execute("select business from own_help_refs where ref=?", (ref,)).fetchone()
         return (r[0], next(t for t in s.of(r[0]).tickets if t["ref"] == ref)) if r else None
-    def reads(s, business, person, ref): d = s.of(business); return d.sees(person, s.of_ticket(ref)[1]["id"]) is not None
+    def reads(s, business, person, ref): d = s.of(business); return s.let_in(business, person) and not d.needs_why(person, s.of_ticket(ref)[1]["id"], minute(time.time())) and d.sees(person, s.of_ticket(ref)[1]["id"]) is not None
     def leads(s, business, person): return s.of(business).may(person, "review")
     def send_file(s, business, who, ticket, file, name, size, sha256, now=None):
         """The customer or the ticket's helper sends a file: it joins the ticket at once and is seen by the other side after its check."""
@@ -194,13 +219,7 @@ class OwnHelpDesks:
         for (business,) in s.db.execute("select business from own_help").fetchall():
             d = s.of(business); had = [t for t in d.tickets if t["customer"] == customer]
             for t in had:
-                gone = f"forgotten:{t['id']}"; t.update(customer=gone, name="", text="", said="")
-                for m in t["messages"]:
-                    if m.pop("file", None): s.p.attachments.drop(m["origin"].partition(":")[2])
-                for i, m in enumerate(t["messages"]): d.seen.discard(m["origin"]); m.update(who=gone if m["from"] == "customer" else m["who"], text="", origin=f"{gone}:{i}")
-                for a in t["asks"]: a["text"], a["answer"] = "", a["answer"] and "-"
-                for x in t["steps"]: x["by"] = gone if x["by"] == customer else x["by"]; x.pop("why", None)
-                if t["review"]: t["review"]["text"] = ""
+                for f in d.blank(t, f"forgotten:{t['id']}"): s.p.attachments.drop(f)
             if had: s._keep(business, "customer_forgotten", "", now, True); n += len(had)
         return n
 
@@ -210,11 +229,13 @@ class OwnHelpDesks:
         """Waiting tickets find a person who came free, long-solved ones close, and each ticket that is nearly late is told once to a lead."""
         d, at = s.of(business), minute(now)
         if not d: return []
-        given, closed, late = d.assign(at), d.close(at), d.tick(at)
+        given, closed, late, cleared = d.assign(at), d.close(at), d.tick(at), d.clear(at)
+        for x in cleared:
+            for f in x["files"]: s.p.attachments.drop(f)
         for id_ in late:
             t = d.find(id_); to = [t["helper"]] if t["helper"] else []
             s.p.c.store.append(business, "server", "AlertSent", {"kind": "own_help_late", "ref": t["ref"], "detail": {"to": to + [p["id"] for p in d.people if d.may(p["id"], "review") and p["id"] not in to]}, "by_automation": "own-help-late"})
-        if given or closed or late: s._keep(business, "minute", "", now, bool(closed))
+        if given or closed or late or cleared: s._keep(business, "minute", "", now, bool(closed or cleared))
         return [s._number(d, x) for x in late]
     def send_reports(s, business, now):
         """The reports the business planned, once for each full week or month that had tickets: a link to each person who may read them, never the figures."""
