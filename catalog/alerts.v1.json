@@ -870,12 +870,63 @@
    "session": "M2"
   },
   {
+   "id": "ticket_late",
+   "service": "support",
+   "what": "An answer or a solution on an open ticket is late",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "support-desk"
+   ],
+   "section": "6",
+   "session": "SUPPORT"
+  },
+  {
+   "id": "ticket_near_time",
+   "service": "support",
+   "what": "An open ticket is close to its promised time",
+   "word": "check_due",
+   "private": true,
+   "shown_in": [
+    "support-desk"
+   ],
+   "section": "6",
+   "session": "SUPPORT"
+  },
+  {
+   "id": "ticket_to_a_person",
+   "service": "support",
+   "what": "A ticket on a topic that goes straight to a person",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "support-desk"
+   ],
+   "section": "6",
+   "session": "SUPPORT"
+  },
+  {
+   "id": "danger_first",
+   "service": "support",
+   "what": "Before someone writes: call the emergency services first when a person is in danger",
+   "word": "take_care",
+   "private": false,
+   "shown_in": [
+    "support-page",
+    "support-own"
+   ],
+   "section": "6",
+   "session": "SUPPORT"
+  },
+  {
    "id": "person_in_danger",
    "service": "safety",
    "what": "A report says a person is in danger",
    "word": "urgent",
    "private": true,
-   "shown_in": [],
+   "shown_in": [
+    "support-desk"
+   ],
    "section": "6",
    "session": "M2"
   },

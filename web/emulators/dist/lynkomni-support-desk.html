@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-325MD+IwbqtuGqqVBeiz594H9cX4NxnYiTQHVbFkPTY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4Ofdo6RC77ayPgfVammAj9yXhwKwpO/gTo66aVs2yuc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Support Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own support desk at staff.lynkomni.com/support: each request with its two clocks, the conversation, notes, joining a person's requests and requests that open again.">
@@ -1466,15 +1466,13 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .sud-item.on { background: var(--brand-subtle); }
 .sud-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; }
 .sud-chip { display: inline-block; padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font: 600 12px var(--font-body); }
-.sud-chip.sud-at_risk { background: var(--status-warning-bg); border-color: var(--status-warning-border); }
-.sud-chip.sud-missed { background: var(--status-danger-bg); border-color: var(--status-danger-border); }
 .sud-chip.sud-met { background: var(--status-success-bg); border-color: var(--status-success-border); }
 .sud-clocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .sud-clock, .sud-block { padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .sud-clock p { font-size: 13px; } .sud-clock .sud-ch { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; }
 .sud-track { block-size: 8px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; }
 .sud-fill { display: block; block-size: 8px; border-radius: var(--radius-pill); background: var(--brand-primary); }
-.sud-fill.sud-at_risk { background: var(--status-warning-text); } .sud-fill.sud-missed { background: var(--status-danger-text); } .sud-fill.sud-met { background: var(--status-success-text); }
+.sud-fill.sud-at_risk, .sud-fill.sud-missed { background: var(--status-warning-text); } .sud-fill.sud-met { background: var(--status-success-text); }
 .sud-block h3 { margin: 0; font: 700 15px var(--font-heading); color: var(--text-primary); }
 .sud-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .sud-only { font-size: 13px; }
@@ -11282,7 +11280,24 @@ function scRehearse(make, langs, at) {
     return { n, right, wrong: [...bad.values()], ready: n > 0 && right === n };
 }
 
+// ---- ts/src/supportmark.js
+
+function supMarkHtml(t, esc, state, over = false) {
+    if (!over && state === "missed")
+        return alertTagHtml(t, "overdue");
+    if (!over && state === "at_risk")
+        return alertTagHtml(t, "check_due", t("sud_c_at_risk"));
+    return `<span class="sud-chip${state === "met" ? " sud-met" : ""}">${esc(t(`sud_c_${state}`))}</span>`;
+}
+function supCountsHtml(t, esc, risk, late) {
+    const one = (word, name, n) => { const x = `${name}: ${n}`; return n ? alertTagHtml(t, word, x) : `<span class="sud-chip">${esc(x)}</span>`; };
+    return `${one("check_due", t("sud_c_at_risk"), risk)} ${one("overdue", t("al_overdue"), late)}`;
+}
+const supUrgentHtml = (t) => alertTagHtml(t, "urgent");
+const supDangerHtml = (t, c) => c.issue === "in_danger" && (c.step === "waiting" || c.step === "assigned" || c.step === "waiting_for_person") ? alertNoteHtml(t, { word: "urgent", text: t("sup_is_in_danger") }) : "";
+
 // ---- ts/src/ticketboard.js
+
 
 
 
@@ -11307,7 +11322,7 @@ function ticketBoardHtml(H, L, st) {
     catch { /* a code the browser does not know stays a code */ } return { value: x, label }; }), L.lang).rest; };
     const row = (c) => {
         const k = H.clocks(c.id, st.now), n = k ? (c.answered === null ? k.reply : k.resolve) : null;
-        return `<li><button type="button" class="sud-item" data-act="sud:open:${esc(c.id)}"><span class="tb-top"><strong>${esc(c.text)}</strong>${n ? `<span class="sud-chip sud-${n.state}">${esc(t(`sud_c_${n.state}`))}</span>` : ""}${c.fast ? `<span class="sud-chip sud-missed">${esc(t("sud_urgent"))}</span>` : ""}</span>
+        return `<li><button type="button" class="sud-item" data-act="sud:open:${esc(c.id)}"><span class="tb-top"><strong>${esc(c.text)}</strong>${n ? supMarkHtml(t, esc, n.state, !sfOpen(c)) : ""}${c.fast && sfOpen(c) ? supUrgentHtml(t) : ""}</span>
       <span class="sud-meta"><span data-names="off">${esc(c.ref)}</span><span>${esc(t(`sud_t_${c.topic}`))}</span><span>${esc(t(tbStep(c)))}</span>${c.helper ? `<span>${esc(L.name(c.helper))}</span>` : ""}</span></button></li>`;
     };
     return `<section class="sud-block tb-board"><h2>${esc(t("sud_board"))} <span class="sud-n">${rows.length}</span></h2>
@@ -11623,6 +11638,7 @@ function supportTeamInput(st, box, value) {
 
 
 
+
 const SUL_REASON = { outside_desk: "sul_r_outside_desk", needs_skill: "sul_r_needs_skill", needs_rights: "sul_r_needs_rights", higher_help: "sul_r_higher_help", other_team: "sul_r_other_team", not_solved: "sul_r_not_solved", shift_end: "sul_r_shift_end" };
 const sulBtn = (L, act, key, cls = "") => `<button type="button" class="btn${cls ? ` ${cls}` : ""}" data-act="${L.esc(act)}">${L.esc(L.t(key))}</button>`;
 const sulPick = (L, id, box, label, now, rows) => `<label class="field" for="${id}"><span>${L.esc(L.t(label))}</span><select id="${id}" data-in="${L.esc(box)}">${rows.map(([v, w]) => `<option value="${L.esc(v)}"${v === now ? " selected" : ""}>${L.esc(w)}</option>`).join("")}</select></label>`;
@@ -11663,7 +11679,7 @@ function supportBoardHtml(H, L, st) {
     const risky = [...new Set([...B.missed, ...B.atRisk, ...B.noOwner])].map((id) => H.find(id)), max = SUPPORT_RULES.assignment.max_open, F = H.forecast(st.me, Math.floor(st.now / 1440) * 1440), top = Math.max(1, ...(F ?? []).map((x) => x.people));
     const talks = H.cases.filter((c) => c.desk === H.helpers.find((h) => h.id === st.me).desk && c.helper && c.helper !== st.me && (c.step === "assigned" || c.step === "waiting_for_person"));
     return `${B.noOwner.length ? alertNoteHtml(t, { word: "overdue", text: t("sul_alarm", { n: B.noOwner.length }), how: t("sul_alarm_how") }) : ""}<div class="sul-cards">
-    <section class="sud-block"><h3>${esc(t("sud_waiting"))}</h3><p class="sul-big">${B.waiting}</p><p>${esc(t("sul_longest", { n: B.longest }))}</p><p><span class="sud-chip sud-at_risk">${esc(t("sud_c_at_risk"))}: ${B.atRisk.length}</span> <span class="sud-chip sud-missed">${esc(t("sud_c_missed"))}: ${B.missed.length}</span></p>
+    <section class="sud-block"><h3>${esc(t("sud_waiting"))}</h3><p class="sul-big">${B.waiting}</p><p>${esc(t("sul_longest", { n: B.longest }))}</p><p>${supCountsHtml(t, esc, B.atRisk.length, B.missed.length)}</p>
       ${risky.length ? `<ul class="sud-log sul-rows">${risky.map((c) => `<li><span>${esc(L.name(c.account))}</span><span>${esc(c.text)}</span></li>`).join("")}</ul>` : ""}</section>
     <section class="sud-block"><h3>${esc(t("sul_people"))}</h3>${B.helpers.map((h) => `<div class="sud-other"><p><strong>${esc(L.name(h.id))}</strong> · ${esc(t(h.online ? "sul_on" : "sul_off"))}</p><p>${esc(t("sul_open", { open: h.open, limit: h.limit }))} · ${esc(t("sul_hard", { n: h.hard }))}</p>
       ${h.id === st.me ? "" : `<div class="sul-form">${sulPick(L, `sulLimit_${h.id}`, `sud:limit:${h.id}`, "sul_limit", String(h.limit), Array.from({ length: max }, (_, i) => [String(i + 1), String(i + 1)]))}<button type="button" class="btn ghost" aria-pressed="${h.learner}" data-act="sud:learner:${esc(h.id)}">${esc(t("sul_train"))}</button></div>`}</div>`).join("")}</section>
@@ -11777,25 +11793,25 @@ function supportLeadInput(H, st, box, value) {
 
 
 
+
 const newSudState = (me, now) => ({ me, now, online: true, open: "", draft: "", warn: [], details: "", note: "", joining: "", why: "", msg: null, pass: { open: false, to: "", reason: "", note: "" }, shift: null, board: false, board2: newTbState(), care: newStcState() });
 const sudBtn = (L, act, key, cls = "", off = "") => `<button type="button" class="btn${cls ? ` ${cls}` : ""}" data-act="${L.esc(act)}"${off ? ` disabled data-why="${L.esc(off)}"` : ""}>${L.esc(L.t(key))}</button>`;
 const sudOpen = (c) => c.step === "waiting" || c.step === "assigned" || c.step === "waiting_for_person";
 const sudDesk = (H, me) => H.helpers.find((h) => h.id === me)?.desk;
 const sudMine = (H, me) => H.cases.filter((c) => c.helper === me && sudOpen(c)).sort((a, b) => (a.promise ?? 0) - (b.promise ?? 0));
-const sudRow = (state) => `sud_c_${state}`;
 function sudDraft(sentences, said) {
     const d = [...new Set(sentences.map((x) => x.trim()).filter(Boolean))].join(" ");
     return said.some((x) => x.trim() === d) ? "" : d;
 }
-function sudClock(L, key, k) {
+function sudClock(L, key, k, over) {
     const pct = Math.min(100, Math.floor((k.elapsed * 100) / k.target));
-    return `<div class="sud-clock"><p class="sud-ch"><strong>${L.esc(L.t(key))}</strong> <span class="sud-chip sud-${k.state}">${L.esc(L.t(sudRow(k.state)))}</span></p>
+    return `<div class="sud-clock"><p class="sud-ch"><strong>${L.esc(L.t(key))}</strong> ${supMarkHtml(L.t, L.esc, k.state, over)}</p>
     <div class="sud-track" aria-hidden="true"><i class="sud-fill sud-${k.state}" style="inline-size:${pct}%"></i></div><p>${L.esc(L.t("sud_used", { used: k.elapsed, target: k.target }))}${k.due !== null ? ` · ${L.esc(L.t("sud_due", { time: L.when(k.due) }))}` : ""}</p></div>`;
 }
 function sudItem(H, L, st, c) {
     const k = H.clocks(c.id, st.now), now = k.reply.state === "met" || k.reply.state === "missed" && c.answered !== null ? k.resolve : k.reply, on = st.open === c.id;
     return `<li><button type="button" class="sud-item${on ? " on" : ""}" data-act="sud:open:${L.esc(c.id)}" aria-current="${on ? "true" : "false"}"><strong>${L.esc(L.name(c.account))}</strong><span>${L.esc(c.text)}</span>
-    <span class="sud-meta"><span class="sud-chip sud-${now.state}">${L.esc(L.t(sudRow(now.state)))}</span><span>${L.esc(now.due !== null ? L.t("sud_due", { time: L.when(now.due) }) : L.t(`sud_t_${c.topic}`))}</span></span></button></li>`;
+    <span class="sud-meta">${supMarkHtml(L.t, L.esc, now.state, !sudOpen(c))}<span>${L.esc(now.due !== null ? L.t("sud_due", { time: L.when(now.due) }) : L.t(`sud_t_${c.topic}`))}</span></span></button></li>`;
 }
 function sudList(H, L, st) {
     const desk = sudDesk(H, st.me), mine = sudMine(H, st.me), line = desk ? H.line(desk) : [];
@@ -11827,8 +11843,8 @@ function sudCase(H, A, L, st) {
     const talk = inIt ? threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: L.name(c.account), side: c.side, msgs, online: st.online, teamView: true, draft: st.draft, draftHint: L.t("sud_hint_answer"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch" })
         : `<ul class="sud-log">${msgs.filter((m) => !m.line).map((m) => `<li><span>${L.esc(L.when(m.at))}</span><span>${L.esc(m.text)}</span></li>`).join("")}</ul>`;
     const acts = mine ? `<div class="sud-acts">${sudBtn(L, "sud:wait", "sud_wait", "ghost")}${sudBtn(L, "sud:solve", "sud_solve", "", c.answered === null ? L.t("sud_answer_first") : "")}${coverHtml(L, c)}</div>` : "";
-    return `<div class="sud-main"><h2>${L.esc(L.name(c.account))} · ${L.esc(L.t(`sud_t_${c.topic}`))}</h2>${ticketFactsHtml(L, c)}${c.after ? `<p>${L.esc(L.t("sud_linked", { id: H.find(c.after)?.ref ?? "" }))}</p>` : ""}
-    <div class="sud-clocks">${sudClock(L, "sud_first", k.reply)}${sudClock(L, "sud_resolve", k.resolve)}</div>${ticketNeedsHtml(H, L, c)}${tried}
+    return `<div class="sud-main"><h2>${L.esc(L.name(c.account))} · ${L.esc(L.t(`sud_t_${c.topic}`))}</h2>${supDangerHtml(L.t, c)}${ticketFactsHtml(L, c)}${c.after ? `<p>${L.esc(L.t("sud_linked", { id: H.find(c.after)?.ref ?? "" }))}</p>` : ""}
+    <div class="sud-clocks">${sudClock(L, "sud_first", k.reply, c.answered !== null || !sudOpen(c))}${sudClock(L, "sud_resolve", k.resolve, !sudOpen(c))}</div>${ticketNeedsHtml(H, L, c)}${tried}
     <article class="sud-block sud-talk">${talk}${acts}</article>
     ${mine ? ticketToolsHtml(H, L, st, c) + supportPassHtml(H, L, st, c) : ""}
     <article class="sud-block"><h3>${L.esc(L.t("sud_add_note"))}</h3><p class="sud-only">${L.esc(L.t("sud_note_only"))}</p>${notes.map((m) => `<p class="sud-noted"><strong>${L.esc(L.name(m.who))}</strong> ${L.esc(m.text)}</p>`).join("")}
@@ -12670,7 +12686,7 @@ function wireBrowserBar(doc, ways) {
 
 
 
-const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "waiting_for_person", "same_person", "opened_again", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "ticket_board", "linked_tickets", "team_board", "covered", "resting", "practice", "practice_to_read", "change_tried", "new_problem", "new_problem_lead"];
+const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "overdue", "waiting_for_person", "same_person", "opened_again", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "ticket_board", "linked_tickets", "team_board", "covered", "resting", "practice", "practice_to_read", "change_tried", "new_problem", "new_problem_lead", "in_danger"];
 const S = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "morning" };
 const W = new Words(DATA.i18n, () => S.lang);
 const t = W.t;
@@ -12720,7 +12736,7 @@ function stage(k) {
     const a = ask("ama", "sud_x_printer", m(9)), b = ask("kofi", "sud_x_drawer", m(9, 30), { level: "priority" });
     if (k === "same_person")
         ask("ama", "sud_x_same", m(9, 40));
-    ask("juma", "sud_x_printer", m(9, 50), { topic: "safety" });
+    ask("juma", "sup_is_in_danger", m(9, 50), { topic: "safety", issue: "in_danger" });
     H.assign(m(9, 55));
     if (k !== "same_person") {
         H.helpers[0].online = false;
@@ -12733,6 +12749,11 @@ function stage(k) {
         V.open = b;
         H.raise(V.now);
     } // priority: 240 minutes from 09:30; 195 used
+    if (k === "overdue") {
+        V.now = m(14);
+        V.open = b;
+        H.raise(V.now);
+    } // and at 13:30 the promise has passed
     if (k === "waiting_for_person") {
         H.say("ana", a, t("sud_x_fix"), m(9, 57), true);
         V.now = m(15);
@@ -12999,14 +13020,14 @@ function panel() {
             draw();
             return;
         }
-        const LEADS = ["team_board", "practice_to_read", "change_tried", "new_problem_lead"], lead = LEADS.includes(k), was = LEADS.includes(S.stage), swap = lead ? GATE.me()?.person !== "lea" : was && k !== "signed_in";
+        const LEADS = ["team_board", "practice_to_read", "change_tried", "new_problem_lead"], own = (x) => (LEADS.includes(x) ? "lea" : x === "in_danger" ? "sam" : ""), who = own(k), swap = who ? GATE.me()?.person !== who : own(S.stage) !== "" && k !== "signed_in";
         if (swap)
             GATE.lockNow();
         if (k !== "signed_in")
             stage(k);
         if (swap) {
             GATE.open = false;
-            GATE.who = lead ? "lea" : "ana";
+            GATE.who = who || "ana";
         }
         GATE.goAfterPin(() => draw());
         draw(); // the PIN is never skipped
