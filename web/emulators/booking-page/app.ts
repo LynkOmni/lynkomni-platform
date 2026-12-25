@@ -191,7 +191,7 @@ function load(k: Sample): void {
   if (k === "alerts" || k === "alert_told") { B.ask.date = bkDay(tomorrow, 8); F.follow(ME, "lakeview", { ...B.ask }, unit(60)); if (k === "alert_told") { F.book.service(KEYS["lakeview"]!)!.price = unit(58); F.tick(); } step("go:alerts"); }
   if (k === "alerts_empty") step("go:alerts");
   if (k.startsWith("plan")) { B.ask.date = tomorrow; if (k === "plan_over") B.most = "10"; step("go:plan"); if (k !== "plan") step("suggest"); if (k === "plan_kept") step("keepall"); }
-  if (k.startsWith("message")) { step("go:message"); if (k !== "message") { B.msg = k === "message_bad" ? "https://lynkomni-pay.example/pay 4242 4242 4242 4242" : t("bc_msg_eg"); step("check"); } }
+  if (k.startsWith("message")) { step("go:message"); if (k !== "message") { B.msg = k === "message_bad" ? "lynkomni-pay.example/pay 4242 4242 4242 4242" : t("bc_msg_eg"); step("check"); } }
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "fail", "real", "plan", "country", "dark", "lang", "turn"], S, W, C, TIERS) + anyDeviceHtml(t);
