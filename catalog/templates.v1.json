@@ -589,8 +589,6 @@
   "health-board": "device",
   "gate-pass": "page",
   "exchange-phone": "page",
-  "gate-kiosk": "device",
-  "gate-desk": "device",
   "school-staff-phone": "device",
   "school-family": "page",
   "booking-front-desk": "device",
