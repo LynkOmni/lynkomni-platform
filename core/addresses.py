@@ -75,6 +75,13 @@ def redirect(host, path):
     return None
 
 
+def well_known(host, path):
+    """What a password or passkey manager finds at a standard address: {"status": 302, "to": page} or {"status": 200, "json": ...}, else None."""
+    to = SYSTEM["well_known"].get(host, {}).get(path) if host != "rule" else None
+    if to is None: return None
+    return {"status": 200, "json": to} if isinstance(to, dict) else {"status": 302, "to": to}
+
+
 def _app_word(app):
     return app.replace("https://", "").replace("app.lynkomni.com", "", 1)
 

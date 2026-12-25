@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "es",
+ "native": "Español",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Página de votación",
+  "vp_chair": "Elegir la nueva presidencia",
+  "vp_con": "Mejor puesto del mercado",
+  "vp_motion": "Abrir los domingos",
+  "vp_no": "No",
+  "vp_order": "¿Qué proyecto primero?",
+  "vp_pet": "Un cruce seguro junto a la escuela",
+  "vp_pet_text": "Los niños cruzan cada mañana una calle con mucho tráfico.",
+  "vp_r_against": "El personal necesita un día de descanso.",
+  "vp_r_for": "Las familias están libres ese día.",
+  "vp_s1": "Más clases por la noche",
+  "vp_s2": "Cuotas anuales más bajas",
+  "vp_s3": "Un parque infantil nuevo",
+  "vp_yes": "Sí"
+ }
+}

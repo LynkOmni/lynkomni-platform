@@ -98,6 +98,7 @@ export class LiveSentryPlans {
       if (k < r.done.length) { r.done[k] = { t: this.desk.now(), by, how, reason }; break; }
       k -= r.done.length;
     }
+    this.desk.sign(incident, by);
     return { ok: true };
   }
   done(incident: string, n: number, by: string): SnRes { return this.settle(incident, n, by, "done", ""); }

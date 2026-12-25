@@ -3537,6 +3537,28 @@
    "section": 5
   },
   {
+   "id": "sh_work_apps",
+   "kind": "feature",
+   "what": "Work apps: other companies' apps the team signs in to with a LynkOmni work account, only those the owner allows, with rules for all of them and leavers out within a minute",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 11
+  },
+  {
+   "id": "sh_passes",
+   "kind": "feature",
+   "what": "Passes and certificates: tickets, memberships and certificates kept on a person's own phone, given, cancelled and checked by the business, with only what is asked for ever shown",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 11
+  },
+  {
    "id": "sh_plans_limits",
    "kind": "feature",
    "what": "Plans and limits: each plan with its numbered limits and how much is used",

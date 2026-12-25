@@ -52,49 +52,51 @@ var says = map[string][2]string{
 
 // Apis are LynkOmni's APIs.
 type Apis struct {
-	Pos        PosAPI
-	Accounting AccountingAPI
-	Invoicing  InvoicingAPI
-	Crm        CrmAPI
-	Stock      StockAPI
-	Rewards    RewardsAPI
-	Analytics  AnalyticsAPI
-	Growth     GrowthAPI
-	Chat       ChatAPI
-	Payments   PaymentsAPI
-	Recovery   RecoveryAPI
-	Checkout   CheckoutAPI
-	Assistant  AssistantAPI
-	Cards      CardsAPI
-	Developer  DeveloperAPI
-	Bookings   BookingsAPI
-	Essentials EssentialsAPI
-	MotionLand MotionLandAPI
-	MotionSea  MotionSeaAPI
-	MotionAir  MotionAirAPI
-	Map        MapAPI
-	Trace      TraceAPI
-	Guard      GuardAPI
-	Sentry     SentryAPI
-	Cctv       CctvAPI
-	Gate       GateAPI
-	Storefront StorefrontAPI
-	Identity   IdentityAPI
-	Usernames  UsernamesAPI
-	Documents  DocumentsAPI
-	Attendance AttendanceAPI
-	Queue      QueueAPI
-	Survey     SurveyAPI
-	Exchange   ExchangeAPI
-	Bet        BetAPI
-	Voting     VotingAPI
-	Check      CheckAPI
-	Hr         HrAPI
-	Projects   ProjectsAPI
-	School     SchoolAPI
-	Academy    AcademyAPI
-	Property   PropertyAPI
-	Jobs       JobsAPI
+	Pos         PosAPI
+	Accounting  AccountingAPI
+	Invoicing   InvoicingAPI
+	Crm         CrmAPI
+	Stock       StockAPI
+	Rewards     RewardsAPI
+	Analytics   AnalyticsAPI
+	Growth      GrowthAPI
+	Chat        ChatAPI
+	Payments    PaymentsAPI
+	Recovery    RecoveryAPI
+	Checkout    CheckoutAPI
+	Assistant   AssistantAPI
+	Cards       CardsAPI
+	Developer   DeveloperAPI
+	Bookings    BookingsAPI
+	Essentials  EssentialsAPI
+	MotionLand  MotionLandAPI
+	MotionSea   MotionSeaAPI
+	MotionAir   MotionAirAPI
+	Map         MapAPI
+	Trace       TraceAPI
+	Guard       GuardAPI
+	Sentry      SentryAPI
+	Cctv        CctvAPI
+	Gate        GateAPI
+	Ops         OpsAPI
+	Storefront  StorefrontAPI
+	Translation TranslationAPI
+	Identity    IdentityAPI
+	Usernames   UsernamesAPI
+	Documents   DocumentsAPI
+	Attendance  AttendanceAPI
+	Queue       QueueAPI
+	Survey      SurveyAPI
+	Exchange    ExchangeAPI
+	Bet         BetAPI
+	Voting      VotingAPI
+	Check       CheckAPI
+	Hr          HrAPI
+	Projects    ProjectsAPI
+	School      SchoolAPI
+	Academy     AcademyAPI
+	Property    PropertyAPI
+	Jobs        JobsAPI
 }
 type PosAPI struct {
 	Catalog Records
@@ -119,6 +121,7 @@ type CrmAPI struct {
 }
 type StockAPI struct {
 	Stock     Records
+	Holds     Records
 	Transfers Records
 	Reorders  Records
 }
@@ -134,6 +137,8 @@ type GrowthAPI struct {
 type ChatAPI struct {
 	Conversations Records
 	Messages      Records
+	Queues        Records
+	Statuses      Records
 }
 type PaymentsAPI struct {
 	Payments Records
@@ -141,7 +146,10 @@ type PaymentsAPI struct {
 }
 type RecoveryAPI struct{ Retries Records }
 type CheckoutAPI struct{ Paylinks Records }
-type AssistantAPI struct{ Assist Records }
+type AssistantAPI struct {
+	Assist Records
+	Drafts Records
+}
 type CardsAPI struct {
 	Cards      Records
 	Limits     Records
@@ -200,6 +208,10 @@ type GateAPI struct {
 	Passages Records
 	Passes   Records
 }
+type OpsAPI struct {
+	Apps    Records
+	Records Records
+}
 type StorefrontAPI struct {
 	Listings Records
 	Orders   Records
@@ -207,6 +219,7 @@ type StorefrontAPI struct {
 	Returns  Records
 	Problems Records
 }
+type TranslationAPI struct{ Texts Records }
 type IdentityAPI struct{ Identity Records }
 type UsernamesAPI struct{ Shops Records }
 type DocumentsAPI struct {
@@ -290,49 +303,51 @@ type JobsAPI struct {
 func apis(c *Client) Apis {
 	r := func(api, name, ways string) Records { return Records{c, api, name, ways} }
 	return Apis{
-		Pos:        PosAPI{Catalog: r("pos", "catalog", "lgmc"), Orders: r("pos", "orders", "mc"), Sales: r("pos", "sales", "lg"), Shifts: r("pos", "shifts", "lg")},
-		Accounting: AccountingAPI{Books: r("accounting", "books", "lg"), Journal: r("accounting", "journal", "m"), Reports: r("accounting", "reports", "r")},
-		Invoicing:  InvoicingAPI{Invoices: r("invoicing", "invoices", "lgm"), CreditNotes: r("invoicing", "credit_notes", "m")},
-		Crm:        CrmAPI{Contacts: r("crm", "contacts", "lgmc"), PartnersRegistrations: r("crm", "partners.registrations", "mc"), PartnersUpdates: r("crm", "partners.updates", "lg"), Tasks: r("crm", "tasks", "mc")},
-		Stock:      StockAPI{Stock: r("stock", "stock", "lgm"), Transfers: r("stock", "transfers", "mc"), Reorders: r("stock", "reorders", "mc")},
-		Rewards:    RewardsAPI{Points: r("rewards", "points", "lgmc")},
-		Analytics:  AnalyticsAPI{Reports: r("analytics", "reports", "r"), Exports: r("analytics", "exports", "r")},
-		Growth:     GrowthAPI{Campaigns: r("growth", "campaigns", "lg"), Audiences: r("growth", "audiences", "lg")},
-		Chat:       ChatAPI{Conversations: r("chat", "conversations", "lg"), Messages: r("chat", "messages", "m")},
-		Payments:   PaymentsAPI{Payments: r("payments", "payments", "lgmc"), Refunds: r("payments", "refunds", "mc")},
-		Recovery:   RecoveryAPI{Retries: r("recovery", "retries", "lgmc")},
-		Checkout:   CheckoutAPI{Paylinks: r("checkout", "paylinks", "lgmc")},
-		Assistant:  AssistantAPI{Assist: r("assistant", "assist", "mc")},
-		Cards:      CardsAPI{Cards: r("cards", "cards", "mc"), Limits: r("cards", "limits", "mc"), Statements: r("cards", "statements", "lg")},
-		Developer:  DeveloperAPI{Apps: r("developer", "apps", "lgmc")},
-		Bookings:   BookingsAPI{Availability: r("bookings", "availability", "lg"), Bookings: r("bookings", "bookings", "mc")},
-		Essentials: EssentialsAPI{Purchases: r("essentials", "purchases", "lgmc")},
-		MotionLand: MotionLandAPI{Units: r("motion-land", "units", "lg"), Trips: r("motion-land", "trips", "lg"), Places: r("motion-land", "places", "lg"), Routes: r("motion-land", "routes", "lg"), Maps: r("motion-land", "maps", "lg")},
-		MotionSea:  MotionSeaAPI{Units: r("motion-sea", "units", "lg"), Voyages: r("motion-sea", "voyages", "lg"), Places: r("motion-sea", "places", "lg"), Maps: r("motion-sea", "maps", "lg")},
-		MotionAir:  MotionAirAPI{Units: r("motion-air", "units", "lg"), Flights: r("motion-air", "flights", "lg"), Places: r("motion-air", "places", "lg"), Maps: r("motion-air", "maps", "lg")},
-		Map:        MapAPI{Maps: r("map", "maps", "lg"), Places: r("map", "places", "lgmc"), Areas: r("map", "areas", "lgmc")},
-		Trace:      TraceAPI{Shipments: r("trace", "shipments", "lgmc"), Proof: r("trace", "proof", "lg"), Passes: r("trace", "passes", "lgmc")},
-		Guard:      GuardAPI{Assets: r("guard", "assets", "lg"), Rules: r("guard", "rules", "lg")},
-		Sentry:     SentryAPI{Alerts: r("sentry", "alerts", "lg"), Incidents: r("sentry", "incidents", "lg")},
-		Cctv:       CctvAPI{Cameras: r("cctv", "cameras", "lg"), Clips: r("cctv", "clips", "lg"), Alarms: r("cctv", "alarms", "lg")},
-		Gate:       GateAPI{Lanes: r("gate", "lanes", "lg"), Passages: r("gate", "passages", "lg"), Passes: r("gate", "passes", "lgmc")},
-		Storefront: StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg")},
-		Identity:   IdentityAPI{Identity: r("identity", "identity", "lgmc")},
-		Usernames:  UsernamesAPI{Shops: r("usernames", "shops", "lg")},
-		Documents:  DocumentsAPI{Files: r("documents", "files", "lgm"), Documents: r("documents", "documents", "lgmc"), Signatures: r("documents", "signatures", "mc")},
-		Attendance: AttendanceAPI{People: r("attendance", "people", "lgmc"), Checkins: r("attendance", "checkins", "lg"), Visitors: r("attendance", "visitors", "lg"), Hours: r("attendance", "hours", "lg")},
-		Queue:      QueueAPI{Places: r("queue", "places", "lg"), Tickets: r("queue", "tickets", "lgmc"), Waits: r("queue", "waits", "lg")},
-		Survey:     SurveyAPI{Surveys: r("survey", "surveys", "lgmc"), Answers: r("survey", "answers", "lg"), Results: r("survey", "results", "lg")},
-		Exchange:   ExchangeAPI{Rates: r("exchange", "rates", "lg"), Quotes: r("exchange", "quotes", "mc"), Transfers: r("exchange", "transfers", "lgmc"), Recipients: r("exchange", "recipients", "lg")},
-		Bet:        BetAPI{Shops: r("bet", "shops", "lg"), Bets: r("bet", "bets", "lg"), Tickets: r("bet", "tickets", "lg"), Payouts: r("bet", "payouts", "lg"), Referrals: r("bet", "referrals", "lg"), Settlements: r("bet", "settlements", "lg")},
-		Voting:     VotingAPI{Votes: r("voting", "votes", "lgmc"), Rolls: r("voting", "rolls", "mc"), Results: r("voting", "results", "lg"), Proofs: r("voting", "proofs", "lg")},
-		Check:      CheckAPI{Checks: r("check", "checks", "lgmc"), Codes: r("check", "codes", "lgmc")},
-		Hr:         HrAPI{Staff: r("hr", "staff", "lgmc"), Leave: r("hr", "leave", "lgm")},
-		Projects:   ProjectsAPI{Projects: r("projects", "projects", "lgmc"), Tasks: r("projects", "tasks", "lgmc"), Time: r("projects", "time", "lg")},
-		School:     SchoolAPI{Classes: r("school", "classes", "lg"), Timetable: r("school", "timetable", "lg"), Attendance: r("school", "attendance", "lg"), Marks: r("school", "marks", "lg"), Fees: r("school", "fees", "lg")},
-		Academy:    AcademyAPI{Courses: r("academy", "courses", "lgmc"), Learners: r("academy", "learners", "lg"), Results: r("academy", "results", "lg")},
-		Property:   PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgmc")},
-		Jobs:       JobsAPI{Jobs: r("jobs", "jobs", "lgmc"), Applications: r("jobs", "applications", "lg"), Offers: r("jobs", "offers", "mc")},
+		Pos:         PosAPI{Catalog: r("pos", "catalog", "lgmc"), Orders: r("pos", "orders", "lgmc"), Sales: r("pos", "sales", "lg"), Shifts: r("pos", "shifts", "lg")},
+		Accounting:  AccountingAPI{Books: r("accounting", "books", "lg"), Journal: r("accounting", "journal", "m"), Reports: r("accounting", "reports", "r")},
+		Invoicing:   InvoicingAPI{Invoices: r("invoicing", "invoices", "lgm"), CreditNotes: r("invoicing", "credit_notes", "m")},
+		Crm:         CrmAPI{Contacts: r("crm", "contacts", "lgmc"), PartnersRegistrations: r("crm", "partners.registrations", "mc"), PartnersUpdates: r("crm", "partners.updates", "lg"), Tasks: r("crm", "tasks", "mc")},
+		Stock:       StockAPI{Stock: r("stock", "stock", "lg"), Holds: r("stock", "holds", "lgmc"), Transfers: r("stock", "transfers", "mc"), Reorders: r("stock", "reorders", "mc")},
+		Rewards:     RewardsAPI{Points: r("rewards", "points", "lgmc")},
+		Analytics:   AnalyticsAPI{Reports: r("analytics", "reports", "r"), Exports: r("analytics", "exports", "lg")},
+		Growth:      GrowthAPI{Campaigns: r("growth", "campaigns", "lg"), Audiences: r("growth", "audiences", "lg")},
+		Chat:        ChatAPI{Conversations: r("chat", "conversations", "lgmc"), Messages: r("chat", "messages", "m"), Queues: r("chat", "queues", "lg"), Statuses: r("chat", "statuses", "lgm")},
+		Payments:    PaymentsAPI{Payments: r("payments", "payments", "lgmc"), Refunds: r("payments", "refunds", "mc")},
+		Recovery:    RecoveryAPI{Retries: r("recovery", "retries", "lgmc")},
+		Checkout:    CheckoutAPI{Paylinks: r("checkout", "paylinks", "lgmc")},
+		Assistant:   AssistantAPI{Assist: r("assistant", "assist", "m"), Drafts: r("assistant", "drafts", "m")},
+		Cards:       CardsAPI{Cards: r("cards", "cards", "mc"), Limits: r("cards", "limits", "mc"), Statements: r("cards", "statements", "lg")},
+		Developer:   DeveloperAPI{Apps: r("developer", "apps", "lgmc")},
+		Bookings:    BookingsAPI{Availability: r("bookings", "availability", "lg"), Bookings: r("bookings", "bookings", "mc")},
+		Essentials:  EssentialsAPI{Purchases: r("essentials", "purchases", "lgmc")},
+		MotionLand:  MotionLandAPI{Units: r("motion-land", "units", "lg"), Trips: r("motion-land", "trips", "lg"), Places: r("motion-land", "places", "lg"), Routes: r("motion-land", "routes", "lg"), Maps: r("motion-land", "maps", "lg")},
+		MotionSea:   MotionSeaAPI{Units: r("motion-sea", "units", "lg"), Voyages: r("motion-sea", "voyages", "lg"), Places: r("motion-sea", "places", "lg"), Maps: r("motion-sea", "maps", "lg")},
+		MotionAir:   MotionAirAPI{Units: r("motion-air", "units", "lg"), Flights: r("motion-air", "flights", "lg"), Places: r("motion-air", "places", "lg"), Maps: r("motion-air", "maps", "lg")},
+		Map:         MapAPI{Maps: r("map", "maps", "lg"), Places: r("map", "places", "lgmc"), Areas: r("map", "areas", "lgmc")},
+		Trace:       TraceAPI{Shipments: r("trace", "shipments", "lgmc"), Proof: r("trace", "proof", "lg"), Passes: r("trace", "passes", "lgmc")},
+		Guard:       GuardAPI{Assets: r("guard", "assets", "lg"), Rules: r("guard", "rules", "lg")},
+		Sentry:      SentryAPI{Alerts: r("sentry", "alerts", "lg"), Incidents: r("sentry", "incidents", "lg")},
+		Cctv:        CctvAPI{Cameras: r("cctv", "cameras", "lg"), Clips: r("cctv", "clips", "lg"), Alarms: r("cctv", "alarms", "lg")},
+		Gate:        GateAPI{Lanes: r("gate", "lanes", "lg"), Passages: r("gate", "passages", "lg"), Passes: r("gate", "passes", "lgmc")},
+		Ops:         OpsAPI{Apps: r("ops", "apps", "lg"), Records: r("ops", "records", "lgmc")},
+		Storefront:  StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg")},
+		Translation: TranslationAPI{Texts: r("translation", "texts", "m")},
+		Identity:    IdentityAPI{Identity: r("identity", "identity", "lgmc")},
+		Usernames:   UsernamesAPI{Shops: r("usernames", "shops", "lg")},
+		Documents:   DocumentsAPI{Files: r("documents", "files", "lgm"), Documents: r("documents", "documents", "lgmc"), Signatures: r("documents", "signatures", "mc")},
+		Attendance:  AttendanceAPI{People: r("attendance", "people", "lgmc"), Checkins: r("attendance", "checkins", "lg"), Visitors: r("attendance", "visitors", "lg"), Hours: r("attendance", "hours", "lg")},
+		Queue:       QueueAPI{Places: r("queue", "places", "lg"), Tickets: r("queue", "tickets", "lgm"), Waits: r("queue", "waits", "lg")},
+		Survey:      SurveyAPI{Surveys: r("survey", "surveys", "lgm"), Answers: r("survey", "answers", "lg"), Results: r("survey", "results", "lg")},
+		Exchange:    ExchangeAPI{Rates: r("exchange", "rates", "lg"), Quotes: r("exchange", "quotes", "mc"), Transfers: r("exchange", "transfers", "lgmc"), Recipients: r("exchange", "recipients", "lg")},
+		Bet:         BetAPI{Shops: r("bet", "shops", "lg"), Bets: r("bet", "bets", "lg"), Tickets: r("bet", "tickets", "lg"), Payouts: r("bet", "payouts", "lg"), Referrals: r("bet", "referrals", "lg"), Settlements: r("bet", "settlements", "lg")},
+		Voting:      VotingAPI{Votes: r("voting", "votes", "lgm"), Rolls: r("voting", "rolls", "mc"), Results: r("voting", "results", "lg"), Proofs: r("voting", "proofs", "lg")},
+		Check:       CheckAPI{Checks: r("check", "checks", "lgmc"), Codes: r("check", "codes", "lgmc")},
+		Hr:          HrAPI{Staff: r("hr", "staff", "lgm"), Leave: r("hr", "leave", "lgm")},
+		Projects:    ProjectsAPI{Projects: r("projects", "projects", "lgmc"), Tasks: r("projects", "tasks", "lgmc"), Time: r("projects", "time", "lg")},
+		School:      SchoolAPI{Classes: r("school", "classes", "lg"), Timetable: r("school", "timetable", "lg"), Attendance: r("school", "attendance", "lg"), Marks: r("school", "marks", "lg"), Fees: r("school", "fees", "lg")},
+		Academy:     AcademyAPI{Courses: r("academy", "courses", "lgmc"), Learners: r("academy", "learners", "lg"), Results: r("academy", "results", "lg")},
+		Property:    PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgmc")},
+		Jobs:        JobsAPI{Jobs: r("jobs", "jobs", "lgmc"), Applications: r("jobs", "applications", "lg"), Offers: r("jobs", "offers", "mc")},
 	}
 }
 
@@ -369,6 +384,49 @@ type MapAreasPoints struct {
 	LatitudeUdeg  int64 `json:"latitude_udeg"`
 	LongitudeUdeg int64 `json:"longitude_udeg"`
 }
+type ChatConversationsMessages struct {
+	Id   string `json:"id"`
+	By   string `json:"by"`
+	Text string `json:"text"`
+	At   int64  `json:"at"`
+}
+type OpsAppsTables struct {
+	Id       string `json:"id"`
+	Name     string `json:"name"`
+	CanWrite bool   `json:"can_write"`
+	Fields   []any  `json:"fields"`
+	Steps    []any  `json:"steps"`
+}
+type StorefrontOrdersLines struct {
+	Listing             string `json:"listing"`
+	Name                string `json:"name"`
+	QuantityThousandths int64  `json:"quantity_thousandths"`
+	PriceMinor          int64  `json:"price_minor"`
+}
+type PosOrdersLinesNew struct {
+	Product             string `json:"product"`
+	QuantityThousandths int64  `json:"quantity_thousandths"`
+	UnitMinor           int64  `json:"unit_minor"`
+}
+type PosOrdersLines struct {
+	Product             string `json:"product"`
+	Name                string `json:"name"`
+	QuantityThousandths int64  `json:"quantity_thousandths"`
+	UnitMinor           int64  `json:"unit_minor"`
+	TotalMinor          int64  `json:"total_minor"`
+}
+type QueueWaitsSections struct {
+	Section            string `json:"section"`
+	Waiting            int64  `json:"waiting"`
+	LongestWaitMinutes int64  `json:"longest_wait_minutes"`
+	OpenCounters       int64  `json:"open_counters"`
+}
+type SurveyAnswersAnswers struct {
+	Question string  `json:"question"`
+	Number   *int64  `json:"number,omitempty"`
+	Choice   *string `json:"choice,omitempty"`
+	Written  bool    `json:"written"`
+}
 type PosSales struct {
 	Id            string          `json:"id"`
 	MadeAt        int64           `json:"made_at"`
@@ -390,7 +448,16 @@ type PosCatalog struct {
 	Sku         *string `json:"sku,omitempty"`
 	TracksStock bool    `json:"tracks_stock"`
 	Archived    bool    `json:"archived"`
+	Waiting     bool    `json:"waiting"`
 	ChangedAt   int64   `json:"changed_at"`
+}
+type StockHolds struct {
+	Id                  string `json:"id"`
+	Product             string `json:"product"`
+	QuantityThousandths int64  `json:"quantity_thousandths"`
+	Order               string `json:"order"`
+	State               string `json:"state"`
+	EndsAt              int64  `json:"ends_at"`
 }
 type PosShifts struct {
 	Id            string `json:"id"`
@@ -400,6 +467,32 @@ type PosShifts struct {
 	FloatMinor    *int64 `json:"float_minor,omitempty"`
 	CountedMinor  *int64 `json:"counted_minor,omitempty"`
 	ExpectedMinor *int64 `json:"expected_minor,omitempty"`
+}
+type PosOrders struct {
+	Id         string           `json:"id"`
+	Channel    string           `json:"channel"`
+	Number     string           `json:"number"`
+	State      string           `json:"state"`
+	Way        string           `json:"way"`
+	Paid       string           `json:"paid"`
+	TotalMinor int64            `json:"total_minor"`
+	Currency   string           `json:"currency"`
+	Reason     *string          `json:"reason,omitempty"`
+	AnswerBy   *int64           `json:"answer_by,omitempty"`
+	Sale       *string          `json:"sale,omitempty"`
+	MadeAt     int64            `json:"made_at"`
+	ChangedAt  int64            `json:"changed_at"`
+	Lines      []PosOrdersLines `json:"lines"`
+}
+type PaymentsPayments struct {
+	Id          string  `json:"id"`
+	Sale        *string `json:"sale,omitempty"`
+	Method      string  `json:"method"`
+	AmountMinor int64   `json:"amount_minor"`
+	Currency    string  `json:"currency"`
+	State       string  `json:"state"`
+	MadeAt      int64   `json:"made_at"`
+	ChangedAt   int64   `json:"changed_at"`
 }
 type StockStock struct {
 	Id                  string `json:"id"`
@@ -536,6 +629,215 @@ type TracePasses struct {
 	Record    map[string]any `json:"record"`
 	ChangedAt int64          `json:"changed_at"`
 }
+type ChatConversations struct {
+	Id         string                      `json:"id"`
+	Channel    string                      `json:"channel"`
+	Lang       string                      `json:"lang"`
+	State      string                      `json:"state"`
+	Priority   string                      `json:"priority"`
+	Tags       []any                       `json:"tags"`
+	Queue      string                      `json:"queue"`
+	Customer   string                      `json:"customer"`
+	WithPerson bool                        `json:"with_person"`
+	Unanswered int64                       `json:"unanswered"`
+	OpenedAt   int64                       `json:"opened_at"`
+	LastAt     int64                       `json:"last_at"`
+	Reply      *string                     `json:"reply,omitempty"`
+	ReplyDueAt *int64                      `json:"reply_due_at,omitempty"`
+	Messages   []ChatConversationsMessages `json:"messages,omitempty"`
+}
+type ChatQueues struct {
+	Id             string `json:"id"`
+	Name           string `json:"name"`
+	Waiting        int64  `json:"waiting"`
+	Offered        int64  `json:"offered"`
+	LongestMinutes int64  `json:"longest_minutes"`
+	AtRisk         int64  `json:"at_risk"`
+	Missed         int64  `json:"missed"`
+}
+type ChatStatuses struct {
+	Id       string  `json:"id"`
+	Status   string  `json:"status"`
+	Custom   *string `json:"custom,omitempty"`
+	Load     int64   `json:"load"`
+	Capacity int64   `json:"capacity"`
+}
+type OpsApps struct {
+	Id      string          `json:"id"`
+	Name    string          `json:"name"`
+	Version int64           `json:"version"`
+	Tables  []OpsAppsTables `json:"tables"`
+}
+type OpsRecords struct {
+	Id        string         `json:"id"`
+	App       string         `json:"app"`
+	Table     string         `json:"table"`
+	Number    int64          `json:"number"`
+	Step      *string        `json:"step,omitempty"`
+	Version   int64          `json:"version"`
+	Fields    map[string]any `json:"fields"`
+	MadeAt    int64          `json:"made_at"`
+	ChangedAt int64          `json:"changed_at"`
+}
+type StorefrontListings struct {
+	Id                string  `json:"id"`
+	Name              string  `json:"name"`
+	Text              *string `json:"text,omitempty"`
+	Category          string  `json:"category"`
+	PriceMinor        int64   `json:"price_minor"`
+	Currency          string  `json:"currency"`
+	Live              bool    `json:"live"`
+	Ways              []any   `json:"ways"`
+	Unit              *string `json:"unit,omitempty"`
+	Product           *string `json:"product,omitempty"`
+	Barcode           *string `json:"barcode,omitempty"`
+	OnHandThousandths *int64  `json:"on_hand_thousandths,omitempty"`
+}
+type StorefrontOrders struct {
+	Id         string                  `json:"id"`
+	Code       string                  `json:"code"`
+	State      string                  `json:"state"`
+	Way        string                  `json:"way"`
+	Pay        string                  `json:"pay"`
+	TotalMinor int64                   `json:"total_minor"`
+	Currency   string                  `json:"currency"`
+	Refund     *string                 `json:"refund,omitempty"`
+	PlacedAt   int64                   `json:"placed_at"`
+	Lines      []StorefrontOrdersLines `json:"lines"`
+}
+type StorefrontReturns struct {
+	Id      string  `json:"id"`
+	Order   string  `json:"order"`
+	Listing string  `json:"listing"`
+	State   string  `json:"state"`
+	WhoPays *string `json:"who_pays,omitempty"`
+}
+type StorefrontProblems struct {
+	Id       string `json:"id"`
+	Order    string `json:"order"`
+	Kind     string `json:"kind"`
+	Wants    string `json:"wants"`
+	State    string `json:"state"`
+	Listings []any  `json:"listings"`
+	AnswerBy *int64 `json:"answer_by,omitempty"`
+}
+type StorefrontReviews struct {
+	Id      string  `json:"id"`
+	Listing string  `json:"listing"`
+	Stars   int64   `json:"stars"`
+	Text    *string `json:"text,omitempty"`
+	Answer  *string `json:"answer,omitempty"`
+}
+type ProjectsTime struct {
+	Id       string `json:"id"`
+	Project  string `json:"project"`
+	Minutes  int64  `json:"minutes"`
+	Billable bool   `json:"billable"`
+	Approved bool   `json:"approved"`
+	Billed   bool   `json:"billed"`
+}
+type AttendanceHours struct {
+	Id      string `json:"id"`
+	FromDay string `json:"from_day"`
+	ToDay   string `json:"to_day"`
+	Minutes int64  `json:"minutes"`
+}
+type DocumentsDocuments struct {
+	Id       string  `json:"id"`
+	What     string  `json:"what"`
+	State    string  `json:"state"`
+	Document *string `json:"document,omitempty"`
+	Wanted   *string `json:"wanted,omitempty"`
+	DueDay   *string `json:"due_day,omitempty"`
+	Signers  *int64  `json:"signers,omitempty"`
+	Signed   *int64  `json:"signed,omitempty"`
+}
+type ExchangeTransfers struct {
+	Id            string `json:"id"`
+	Kind          string `json:"kind"`
+	State         string `json:"state"`
+	AmountMinor   int64  `json:"amount_minor"`
+	Currency      string `json:"currency"`
+	ToAmountMinor int64  `json:"to_amount_minor"`
+	ToCurrency    string `json:"to_currency"`
+	PartMinor     int64  `json:"part_minor"`
+	Practice      bool   `json:"practice"`
+}
+type ExchangeRecipients struct {
+	Id string `json:"id"`
+}
+type AnalyticsExports struct {
+	Id       string `json:"id"`
+	Every    string `json:"every"`
+	Format   string `json:"format"`
+	NextDays []any  `json:"next_days"`
+}
+type SurveyAnswers struct {
+	Id      string                 `json:"id"`
+	Survey  string                 `json:"survey"`
+	Way     string                 `json:"way"`
+	At      int64                  `json:"at"`
+	Answers []SurveyAnswersAnswers `json:"answers"`
+}
+type AttendancePeople struct {
+	Id    string `json:"id"`
+	Place string `json:"place"`
+	State string `json:"state"`
+}
+type AttendanceCheckins struct {
+	Id      string `json:"id"`
+	Person  string `json:"person"`
+	Place   string `json:"place"`
+	InAt    int64  `json:"in_at"`
+	OutAt   *int64 `json:"out_at,omitempty"`
+	Minutes *int64 `json:"minutes,omitempty"`
+}
+type AttendanceVisitors struct {
+	Id    string `json:"id"`
+	Place string `json:"place"`
+	InAt  int64  `json:"in_at"`
+}
+type QueuePlaces struct {
+	Id       string `json:"id"`
+	Sections []any  `json:"sections"`
+}
+type QueueWaits struct {
+	Id       string               `json:"id"`
+	Sections []QueueWaitsSections `json:"sections"`
+}
+type QueueTickets struct {
+	Id           string  `json:"id"`
+	Number       string  `json:"number"`
+	Section      string  `json:"section"`
+	State        string  `json:"state"`
+	Position     *int64  `json:"position,omitempty"`
+	AboutMinutes *int64  `json:"about_minutes,omitempty"`
+	Counter      *string `json:"counter,omitempty"`
+}
+type SurveySurveys struct {
+	Id    string `json:"id"`
+	Kind  string `json:"kind"`
+	State string `json:"state"`
+}
+type VotingVotes struct {
+	Id    string `json:"id"`
+	Kind  string `json:"kind"`
+	State string `json:"state"`
+}
+type CheckChecks struct {
+	Id      string `json:"id"`
+	Service string `json:"service"`
+	Kind    string `json:"kind"`
+	Result  string `json:"result"`
+	Reasons []any  `json:"reasons"`
+}
+type DeveloperApps struct {
+	Id          string `json:"id"`
+	Name        string `json:"name"`
+	On          bool   `json:"on"`
+	Permissions []any  `json:"permissions"`
+	MadeAt      int64  `json:"made_at"`
+}
 type InvoicingInvoicesNew struct {
 	Customer string                      `json:"customer"`
 	Lines    []InvoicingInvoicesLinesNew `json:"lines"`
@@ -614,6 +916,101 @@ type TracePassesNew struct {
 	ColdHighTenths *int64         `json:"cold_high_tenths,omitempty"`
 	Record         map[string]any `json:"record,omitempty"`
 }
+type ChatConversationsNew struct {
+	Channel  string  `json:"channel"`
+	Customer string  `json:"customer"`
+	Text     string  `json:"text"`
+	Lang     *string `json:"lang,omitempty"`
+	Subject  *string `json:"subject,omitempty"`
+	Priority *string `json:"priority,omitempty"`
+	Ref      *string `json:"ref,omitempty"`
+}
+type ChatMessagesNew struct {
+	Conversation string  `json:"conversation"`
+	Text         string  `json:"text"`
+	Kind         *string `json:"kind,omitempty"`
+}
+type ChatStatusesNew struct {
+	Person string  `json:"person"`
+	Status string  `json:"status"`
+	Custom *string `json:"custom,omitempty"`
+}
+type OpsRecordsNew struct {
+	App    string         `json:"app"`
+	Table  string         `json:"table"`
+	Fields map[string]any `json:"fields"`
+}
+type StorefrontListingsNew struct {
+	Name              string  `json:"name"`
+	Category          string  `json:"category"`
+	PriceMinor        int64   `json:"price_minor"`
+	Text              *string `json:"text,omitempty"`
+	Ways              []any   `json:"ways,omitempty"`
+	Unit              *string `json:"unit,omitempty"`
+	Product           *string `json:"product,omitempty"`
+	Barcode           *string `json:"barcode,omitempty"`
+	OnHandThousandths *int64  `json:"on_hand_thousandths,omitempty"`
+}
+type HrStaffNew struct {
+	Kind       string  `json:"kind"`
+	StartDay   string  `json:"start_day"`
+	Name       string  `json:"name"`
+	Role       *string `json:"role,omitempty"`
+	Branch     *string `json:"branch,omitempty"`
+	Department *string `json:"department,omitempty"`
+}
+type DocumentsDocumentsNew struct {
+	Wanted     string  `json:"wanted"`
+	DueDay     string  `json:"due_day"`
+	RecordKind *string `json:"record_kind,omitempty"`
+	Record     *string `json:"record,omitempty"`
+}
+type PosCatalogNew struct {
+	Name        string  `json:"name"`
+	PriceMinor  int64   `json:"price_minor"`
+	Unit        *string `json:"unit,omitempty"`
+	Barcode     *string `json:"barcode,omitempty"`
+	Sku         *string `json:"sku,omitempty"`
+	TracksStock *bool   `json:"tracks_stock,omitempty"`
+}
+type PosOrdersNew struct {
+	Channel string              `json:"channel"`
+	Number  string              `json:"number"`
+	Way     string              `json:"way"`
+	Paid    string              `json:"paid"`
+	Lines   []PosOrdersLinesNew `json:"lines"`
+}
+type TranslationTextsNew struct {
+	To     string  `json:"to"`
+	Source *string `json:"source,omitempty"`
+	Texts  []any   `json:"texts"`
+}
+type AssistantAssistNew struct {
+	Question string `json:"question"`
+}
+type AssistantDraftsNew struct {
+	Invoice     string `json:"invoice"`
+	Instalments *int64 `json:"instalments,omitempty"`
+}
+type SurveySurveysNew struct {
+	Contact string `json:"contact"`
+}
+type StockHoldsNew struct {
+	Product             string `json:"product"`
+	QuantityThousandths int64  `json:"quantity_thousandths"`
+	Order               string `json:"order"`
+}
+type QueueTicketsNew struct {
+	Place    string  `json:"place"`
+	Section  string  `json:"section"`
+	Contact  string  `json:"contact"`
+	Language *string `json:"language,omitempty"`
+}
+type VotingVotesNew struct {
+	Kind    string `json:"kind"`
+	Method  string `json:"method"`
+	Choices []any  `json:"choices"`
+}
 type CrmContactsChange struct {
 	Fields map[string]any `json:"fields"`
 }
@@ -652,6 +1049,46 @@ type TracePassesChange struct {
 }
 type ProjectsProjectsChange struct {
 	Calendar string `json:"calendar"`
+}
+type ChatConversationsChange struct {
+	State *string `json:"state,omitempty"`
+	Tags  []any   `json:"tags,omitempty"`
+	Group *string `json:"group,omitempty"`
+	Note  *string `json:"note,omitempty"`
+}
+type OpsRecordsChange struct {
+	Version int64          `json:"version"`
+	Fields  map[string]any `json:"fields,omitempty"`
+	Step    *string        `json:"step,omitempty"`
+}
+type StorefrontListingsChange struct {
+	Name              *string `json:"name,omitempty"`
+	Category          *string `json:"category,omitempty"`
+	PriceMinor        *int64  `json:"price_minor,omitempty"`
+	Text              *string `json:"text,omitempty"`
+	Ways              []any   `json:"ways,omitempty"`
+	Unit              *string `json:"unit,omitempty"`
+	Product           *string `json:"product,omitempty"`
+	Barcode           *string `json:"barcode,omitempty"`
+	OnHandThousandths *int64  `json:"on_hand_thousandths,omitempty"`
+	Live              *bool   `json:"live,omitempty"`
+}
+type PosCatalogChange struct {
+	Name        *string `json:"name,omitempty"`
+	PriceMinor  *int64  `json:"price_minor,omitempty"`
+	Unit        *string `json:"unit,omitempty"`
+	Barcode     *string `json:"barcode,omitempty"`
+	Sku         *string `json:"sku,omitempty"`
+	TracksStock *bool   `json:"tracks_stock,omitempty"`
+}
+type PosOrdersChange struct {
+	State string `json:"state"`
+}
+type StockHoldsChange struct {
+	State string `json:"state"`
+}
+type DocumentsDocumentsChange struct {
+	State string `json:"state"`
 }
 
 // </register>

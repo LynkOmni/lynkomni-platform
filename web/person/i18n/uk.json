@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Адреса під кодом",
   "pn_camera_on": "Триває пошук коду.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Підключити цей пристрій до компанії",
   "pn_k_join_queue": "Стати в чергу",
   "pn_k_open": "Відкрити сторінку LynkOmni",
+  "pn_k_open_ballot": "Відкрити бюлетень",
   "pn_k_pay": "Оплатити",
   "pn_needs_net": "Підключіться до інтернету, щоб продовжити. Код залишиться тут.",
   "pn_no_camera": "Камера не може читати коди тут. Введіть адресу, указану під кодом.",

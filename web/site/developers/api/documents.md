@@ -63,6 +63,28 @@ curl -X POST "https://api.lynkomni.com/v1/documents/files" \
 | kind | text | No |
 | data | text | No |
 
+## documents:documents.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| what | text | No |
+| state | text | No |
+| document | text | Yes |
+| wanted | text | Yes |
+| due_day | day | Yes |
+| signers | whole | Yes |
+| signed | whole | Yes |
+
+## documents:documents.write
+
+| Field | Type | Optional |
+|---|---|---|
+| wanted | text | No |
+| due_day | day | No |
+| record_kind | text | Yes |
+| record | text | Yes |
+
 ## What your server can hear about
 
 | Notice | Record |

@@ -54,9 +54,9 @@ button, input, select { font: inherit; color: inherit; }
 .netchip.off { background: var(--status-neutral-bg); border-color: var(--status-neutral-border); color: var(--status-neutral-text); }
 .netchip .count { flex: none; min-width: 18px; padding: 0 4px; border-radius: var(--radius-control); background: var(--brand-primary); color: var(--on-brand); text-align: center; }
 .body { flex: 1; min-height: 0; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
-.tabbar { flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--border-subtle); background: var(--bg-surface); }
-.tabbar button { position: relative; min-height: 56px; padding: 6px 2px 4px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 600; color: var(--text-secondary); cursor: pointer; min-width: 0; }
-.tabbar button > span:not(.ic):not(.dot) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabbar { flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, auto));   /* a long word takes the room that short ones leave: a menu label is never cut */ border-top: 1px solid var(--border-subtle); background: var(--bg-surface); }
+.tabbar button { position: relative; min-height: 56px; padding: 6px 0 4px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 600; color: var(--text-secondary); cursor: pointer; min-width: 0; }
+.tabbar button > span:not(.ic):not(.dot) { max-width: 100%; line-height: 1.2; text-align: center; overflow-wrap: break-word; hyphens: auto; }
 .tabbar button[aria-current="page"] { color: var(--brand-ink); }
 .tabbar button[aria-current="page"] .ic { color: var(--brand-primary); }
 .tabbar .ic { width: 22px; height: 22px; }
@@ -269,7 +269,7 @@ button, input, select { font: inherit; color: inherit; }
 .rail button[aria-current="page"] { background: var(--brand-subtle); color: var(--brand-ink); }
 .rail .ic { width: 22px; height: 22px; }
 .display.tablet .body, .display.web .body { padding: 14px 18px; }
-.display.side .rail { width: 84px; padding: 6px 4px; gap: 2px; }
+.display.side .rail { width: 90px; padding: 6px 4px; gap: 2px; }
 .display.side .rail button { min-height: 44px; }
 .display.tablet .grid, .display.web .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .display.tablet .toast, .display.web .toast { inset-inline-start: 110px; }
@@ -310,6 +310,7 @@ button, input, select { font: inherit; color: inherit; }
 /* Picture mode for people who read little (S4, 43 G): bigger pictures and words on every tile, tab and method; never a picture alone. */
 .lowlit .tabbar .ic, .lowlit .rail .ic { width: 30px; height: 30px; }
 .lowlit .tabbar button, .lowlit .rail button { font-size: 12px; min-height: 66px; }
+.lowlit .tabbar button { font-size: 10px; }   /* five across a phone: the picture grows, the word keeps its size so it is never broken */
 .lowlit .method .ic, .lowlit .tile .ic, .lowlit .prod { width: 32px; height: 32px; }
 .lowlit .method, .lowlit .rowbtn { min-height: 64px; font-size: 16px; }
 .lowlit .tile { min-height: 88px; font-size: 15px; }
@@ -348,6 +349,7 @@ button, input, select { font: inherit; color: inherit; }
 .ms-acts > button span { min-inline-size: 0; overflow-wrap: anywhere; }
 .ms-empty { text-align: start; }
 /* LynkCart for the seller (ts/src/cartdesk.ts) */
+.pb-choices { display: flex; flex-direction: column; gap: 16px; } .pb-choice { display: flex; flex-direction: column; gap: 6px; }
 .ck-url { overflow-wrap: anywhere; font-weight: 600; }
 .ck-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .ck-bar { display: block; block-size: 8px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; margin-block-start: 4px; } .ck-bar i { display: block; block-size: 100%; background: var(--brand-primary); }
 .ms input[type="date"].text { appearance: none; }

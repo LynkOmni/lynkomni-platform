@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "کوڈ کے نیچے کا پتہ",
   "pn_camera_on": "کوڈ تلاش کیا جا رہا ہے۔",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "اس ڈیوائس کو کاروبار سے جوڑیں",
   "pn_k_join_queue": "قطار میں شامل ہوں",
   "pn_k_open": "LynkOmni کا صفحہ کھولیں",
+  "pn_k_open_ballot": "ووٹ کی پرچی کھولیں",
   "pn_k_pay": "ادائیگی کریں",
   "pn_needs_net": "آگے بڑھنے کے لیے انٹرنیٹ سے جڑیں۔ کوڈ یہیں رہے گا۔",
   "pn_no_camera": "کیمرا یہاں کوڈ نہیں پڑھ سکتا۔ کوڈ کے نیچے لکھا پتہ ٹائپ کریں۔",

@@ -39,9 +39,11 @@
   "health-my": "A person's own health records in their own account.",
   "health-laboratory": "The laboratory's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "health-pharmacy": "The pharmacy's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
-  "health-ward": "The ward's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "health-clinic": "The clinic's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
-  "control-center": "LynkOmni's own Control Center in a staff member's browser (staff.lynkomni.com/control-center); never assigned to a business."
+  "control-center": "LynkOmni's own Control Center in a staff member's browser (staff.lynkomni.com/control-center); never assigned to a business.",
+  "vote-page": "A voter's own page, opened from a private link on their own phone.",
+  "health-ward": "The ward's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "support-own": "LynkSupport for a business's own customers: it joins the panel with its slots when LynkSupport's plans are registered."
  },
  "no_panel_services": [
   "lynkacc",
@@ -1551,6 +1553,70 @@
     "outputs": []
    },
    "contract_since": 25
+  },
+  {
+   "id": "gate.lane_booth",
+   "service": "lynkgate",
+   "devices": [
+    "LynkTab",
+    "LynkPC"
+   ],
+   "built_in": "gate-lane-booth",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [
+    "receipt_printer",
+    "scanner",
+    "cash_drawer",
+    "card_reader"
+   ],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 26
+  },
+  {
+   "id": "gate.guard",
+   "service": "lynkgate",
+   "devices": [
+    "LynkMobile"
+   ],
+   "built_in": "gate-guard",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [
+    "scanner"
+   ],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 26
   }
  ],
  "later_services": {

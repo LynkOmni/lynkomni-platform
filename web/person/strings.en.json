@@ -27,5 +27,6 @@
  "pn_scan_help": "Hold the phone over the code, or type the address written under it.",
  "pn_stop_camera": "Close the camera",
  "pn_unknown": "This is not a LynkOmni code, or it is damaged.",
- "pn_unknown_fix": "Scan it again in better light, or ask for a new code."
+ "pn_unknown_fix": "Scan it again in better light, or ask for a new code.",
+ "pn_k_open_ballot": "Open a ballot"
 }

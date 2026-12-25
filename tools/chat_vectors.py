@@ -85,6 +85,7 @@ def build():
                 "labels": [{"author": a, "name": n, "supervisor": sv, "business": b, "own": o, "expect": C.identity_label(a, n, sv, b, o)}
                            for a in ("assistant", "support", "business", "customer", "system") for n in ("Ama", "", " ") for sv in (False, True) for b in ("", "Kivu Fresh Market") for o in (False, True)],
                 "headers": [{"who": w, "name": n, "supervisor": sv, "expect": C.identity_header(w, n, sv)} for w in ("assistant", "support", "business") for n in ("Daniel", "") for sv in (False, True)],
+                "finding": [{"state": k, "values": v, "expect": C.identity_finding(k, v)} for k in list(C.IDENTITY["finding"]["states"]) + ["dancing"] for v in ({}, {"name": "Ama", "team": "Payments", "when": "Monday"})],
                 "lines": [{"kind": k, "values": v, "expect": C.identity_line(k, v)} for k in list(C.ID_LINES) + ["vanished"]
                           for v in ({}, {"name": "Ama"}, {"name": "Daniel", "next": "Grace"}, {"from": "Ama", "to": "Daniel", "team": "Payments"}, {"place": 1, "minutes": 2}, {"place": 0, "minutes": 0}, {"name": " "})]}}
 

@@ -71,10 +71,10 @@ class AppAutomations(unittest.TestCase):
 
     def test_a_circle_is_found_through_other_automations(self):
         key = self.d.new_key(self.app, "dev", "test", now=T, place=self.d.places.make(self.app, "dev", "P", "empty", now=T))["key_id"]
-        same = {"name": "Again", "when": "ProductUpdated", "do": CATW, "how": "change", "fields": {"seen": True}}
+        same = {"name": "Again", "when": "ProductUpdated", "do": CATW, "how": "change", "fields": {"tracks_stock": True}}
         with self.assertRaisesRegex(ValueError, "rule_loop"): self.r.make(self.app, "dev", key, same, T)
         self.r.make(self.app, "dev", key, {**same, "when": "ProductCreated"}, T)
-        with self.assertRaisesRegex(ValueError, "rule_loop"): self.r.make(self.app, "dev", key, {**same, "when": "ProductUpdated", "how": "make"}, T)      # makes a product, whose change starts it again
+        with self.assertRaisesRegex(ValueError, "rule_loop"): self.r.make(self.app, "dev", key, {**same, "when": "ProductUpdated", "how": "make", "fields": {"name": "x", "price_minor": 1}}, T)      # makes a product, whose change starts it again
 
     def test_in_a_practice_place_it_needs_nobody_s_yes_and_touches_nothing_real(self):
         a, b = (self.d.places.make(self.app, "dev", n, "empty", now=T) for n in "AB"); key = self.d.new_key(self.app, "dev", "test", now=T, place=a)["key_id"]; rule = self.r.make(self.app, "dev", key, BILL, T)

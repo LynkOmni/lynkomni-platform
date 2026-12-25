@@ -907,8 +907,17 @@
    "items": [
     "cht_inbox",
     "cht_assistant",
+    "cht_deals",
+    "cht_shared",
+    "cht_reach",
     "cht_people",
     "cht_queues",
+    "cht_look",
+    "cht_side",
+    "cht_paths",
+    "cht_news",
+    "cht_day",
+    "cht_safe",
     "cht_levels"
    ],
    "path": "/chat"
@@ -956,11 +965,21 @@
   },
   {
    "id": "academy",
-   "blueprint": "44 I N13",
+   "blueprint": "78 (section 7, ACA-01 to ACA-20); 44 I N13",
    "items": [
+    "ac_courses",
+    "ac_build",
+    "ac_give",
+    "ac_mark",
+    "ac_live",
+    "ac_people",
+    "ac_figures",
+    "ac_sell",
+    "ac_learn",
     "lessons"
    ],
-   "path": "/academy"
+   "path": "/academy",
+   "service_section": 7
   },
   {
    "id": "automations",
@@ -1409,6 +1428,7 @@
     "dev_agents",
     "dev_rules",
     "dev_file",
+    "dev_signin",
     "dev_places",
     "dev_record",
     "dev_notices",
@@ -1475,6 +1495,68 @@
     "vf_planes"
    ],
    "path": "/motion/air"
+  },
+  {
+   "id": "checks",
+   "blueprint": "117 (section 7, CHK-01 to CHK-20)",
+   "service_section": 7,
+   "items": [
+    "ck_desk",
+    "ck_all",
+    "ck_scan",
+    "ck_inspect",
+    "ck_yesno",
+    "ck_flows",
+    "ck_owners",
+    "ck_links",
+    "ck_figures",
+    "ck_trust"
+   ],
+   "path": "/check"
+  },
+  {
+   "id": "storefront_public_page",
+   "path": "/external/business/public-page",
+   "items": [
+    "public_page",
+    "public_address",
+    "public_choices",
+    "public_items",
+    "public_delete"
+   ]
+  },
+  {
+   "id": "own_apps",
+   "blueprint": "112 (build section 11, LynkOps and LynkSuite)",
+   "service_section": 11,
+   "items": [
+    "ow_use",
+    "ow_build",
+    "ow_people"
+   ],
+   "path": "/business/apps"
+  },
+  {
+   "id": "work_apps",
+   "blueprint": "101",
+   "items": [
+    "allow",
+    "people",
+    "rules",
+    "history"
+   ],
+   "path": "/business/settings/work-apps"
+  },
+  {
+   "id": "passes",
+   "blueprint": "101",
+   "items": [
+    "check",
+    "give",
+    "out",
+    "history"
+   ],
+   "path": "/business/settings/passes"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

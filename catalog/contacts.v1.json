@@ -253,6 +253,13 @@
    "reply": "in the record's own place"
   },
   {
+   "id": "hidden_email",
+   "address": "{token}@hidden.lynkomni.com",
+   "shown_on": "the page where a person signs in to another app and chooses Hide my email",
+   "lands_in": "the person's own confirmed email address, only from a domain the company proved and only while the person leaves it on; never kept",
+   "reply": "from the person's own email"
+  },
+  {
    "id": "email_in_bills",
    "address": "{username}+bills@in.lynkomni.com",
    "shown_on": "app.lynkomni.com/accounting (Bills, Forward by email)",

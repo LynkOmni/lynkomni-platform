@@ -454,7 +454,9 @@
     "branches_devices",
     "plans_billing",
     "driver",
-    "brand_settings"
+    "brand_settings",
+    "checks",
+    "own_apps"
    ],
    "reports": "reports",
    "automations": "automations",
@@ -465,7 +467,8 @@
     "storefront_listings",
     "storefront_orders",
     "storefront_pay_links",
-    "storefront_payouts"
+    "storefront_payouts",
+    "storefront_public_page"
    ]
   }
  ],
@@ -620,6 +623,14 @@
    },
    {
     "screen": "suggestions",
+    "via": "tap"
+   },
+   {
+    "screen": "work_apps",
+    "via": "tap"
+   },
+   {
+    "screen": "passes",
     "via": "tap"
    },
    {
@@ -842,11 +853,6 @@
     "motion-dispatch-desk",
     "support-desk",
     "guard-patrol-phone",
-    "health-clinic",
-    "health-pharmacy",
-    "health-ward",
-    "health-laboratory",
-    "health-my",
     "shop-page",
     "control-center",
     "guard-gate-post",
@@ -857,7 +863,14 @@
     "motion-flight-ops",
     "motion-drone-pilot",
     "motion-hangar",
-    "trace-rider-phone"
+    "trace-rider-phone",
+    "health-clinic",
+    "health-pharmacy",
+    "health-laboratory",
+    "health-my",
+    "gate-lane-booth",
+    "gate-guard",
+    "health-ward"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
@@ -871,7 +884,9 @@
     "help-center": "One public page (lynkomni.com/faq); a question opens in place and a search shows its results on the same page, so nothing is behind it but the browser's own Back.",
     "support-page": "One page (lynkomni.com/support); a request opens in place on the same page, so nothing is behind it but the browser's own Back.",
     "safety-page": "One page (lynkomni.com/safety); the form, the person's reports and decisions stay on the same page, so nothing is behind it but the browser's own Back.",
-    "pay-page": "One public page (pay.lynkomni.com/link, /fix, /download) opened from a link; the payment step opens in place with its own Cancel and Close and is never a place to come back to, so Back never repeats a payment; the phone browser's own Back leaves it."
+    "pay-page": "One public page (pay.lynkomni.com/link, /fix, /download) opened from a link; the payment step opens in place with its own Cancel and Close and is never a place to come back to, so Back never repeats a payment; the phone browser's own Back leaves it.",
+    "vote-page": "A voter's private page (vote.lynkomni.com) opened from a link; its steps replace each other in place with their own Back, so Back never casts, tests or shows a ballot again; the phone browser's own Back leaves it.",
+    "support-own": "One page (app.lynkomni.com/support) with three parts on it: Your look, Your plan and the customer page; every change can be undone on the page, so nothing is behind it but the browser's own Back."
    },
    "own_way": {
     "button-phone": "Menus by numbers: 0 is Back and 00 the Main menu on every menu with a Back line, and on a voice call the spoken word back is 0 (core/channels.py, identity/basic_phone.py and their TypeScript ports, contract vectors)."

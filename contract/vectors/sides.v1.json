@@ -1331,6 +1331,18 @@
    "side": "internal"
   },
   {
+   "address": "/external/business/public-page",
+   "side": "external"
+  },
+  {
+   "address": "/gate/booth",
+   "side": "internal"
+  },
+  {
+   "address": "/gate/guard",
+   "side": "internal"
+  },
+  {
    "address": "/health/ward",
    "side": "internal"
   },
@@ -1349,6 +1361,30 @@
   {
    "address": "/health/ward/shift",
    "side": "internal"
+  },
+  {
+   "address": "/business/apps",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/apps",
+   "side": "external"
+  },
+  {
+   "address": "/business/settings/work-apps",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/settings/work-apps",
+   "side": "external"
+  },
+  {
+   "address": "/business/settings/passes",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/settings/passes",
+   "side": "external"
   },
   {
    "address": "/",
@@ -2761,6 +2797,18 @@
    "kind": "workspace_only"
   },
   {
+   "path": "/external/business/public-page",
+   "kind": "storefront_only"
+  },
+  {
+   "path": "/gate/booth",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/gate/guard",
+   "kind": "workspace_only"
+  },
+  {
    "path": "/health/ward",
    "kind": "workspace_only"
   },
@@ -2779,6 +2827,30 @@
   {
    "path": "/health/ward/shift",
    "kind": "workspace_only"
+  },
+  {
+   "path": "/business/apps",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/apps",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/settings/work-apps",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/settings/work-apps",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/business/settings/passes",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/settings/passes",
+   "kind": "mirrored"
   }
  ],
  "twins": [
@@ -2921,6 +2993,10 @@
   {
    "workspace": "/assistant",
    "storefront": "/external/assistant"
+  },
+  {
+   "workspace": "/business/apps",
+   "storefront": "/external/business/apps"
   },
   {
    "workspace": "/business/automations",
@@ -3213,6 +3289,14 @@
   {
    "workspace": "/map",
    "storefront": "/external/map"
+  },
+  {
+   "workspace": "/business/settings/work-apps",
+   "storefront": "/external/business/settings/work-apps"
+  },
+  {
+   "workspace": "/business/settings/passes",
+   "storefront": "/external/business/settings/passes"
   }
  ]
 }

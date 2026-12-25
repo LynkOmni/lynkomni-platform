@@ -10,7 +10,7 @@ import type { HintKind } from "./hints.js";
 /** A column. hint is a word key (an example in the reader's language); format is a hint that is a format, the same in every
  *  language (an email, a phone number, a country code: example gives the page's own country code). rest marks a last
  *  column whose value may hold a comma (two numbers of a place): a pasted line's remaining cells all go into it. */
-export interface GridCol { key: string; label: string; kind: "text" | "amount" | "date" | "choice"; options?: readonly [string, string][]; hint?: string; format?: HintKind; example?: string; /** an example that is the same in every language (a number, a time) */ eg?: string; rest?: true }
+export interface GridCol { key: string; label: string; kind: "text" | "amount" | "date" | "choice"; options?: readonly [string, string][]; hint?: string; format?: HintKind; example?: string; /** an example that is the same in every language (a number, a time) */ eg?: string; long?: boolean; rest?: true }   // long: a whole sentence, shown on several lines so it can be read
 export type GridRow = Record<string, string>;
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -53,13 +53,14 @@ export class DataGrid {
       if (c.kind === "choice") return `<select id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}">${(c.options ?? []).map(([val, lab]) => `<option value="${esc(val)}"${val === this.rows[r]![c.key] ? " selected" : ""}>${esc(lab)}</option>`).join("")}</select>`;
       const mode = c.kind === "amount" ? "decimal" : c.kind === "date" ? "numeric" : "text";
       const eg = r !== 0 ? "" : c.eg ? c.eg : c.hint ? t(c.hint) : c.format ? hintFor(c.format, t, undefined, c.example) : "";
+      if (c.long) return `<textarea id="${id}" class="dg-long" rows="${Math.min(5, Math.max(2, Math.ceil(v.length / 18)))}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}" autocomplete="off"${eg ? ` placeholder="${esc(t("of_grid_eg", { x: eg }))}"` : ""}>${esc(v)}</textarea>`;
       return `<input id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}" inputmode="${mode}" autocomplete="off" value="${esc(v)}"${eg ? ` placeholder="${esc(t("of_grid_eg", { x: eg }))}"` : ""}>`;   // examples only on the first row, marked as examples, so an empty table never looks like real lines
     };
     const rows = this.rows.map((_, r) => {
       const why = problems[r];
       return `<tr${why ? ' class="dg-bad"' : ""}>${this.cols.map((c) => `<td data-label="${esc(t(c.label))}">${box(c, r)}</td>`).join("")}<td class="dg-act"><button class="link" data-act="${prefix}:${this.id}:del:${r}" aria-label="${esc(t("of_grid_remove", { n: r + 1 }))}"${this.rows.length <= 1 ? ' disabled data-why="of_grid_last"' : ""}>${esc(t("of_grid_remove_short"))}</button></td></tr>${why ? `<tr class="dg-why"><td colspan="${this.cols.length + 1}">${esc(t("of_grid_row", { n: r + 1 }))}: ${esc(t(why))}</td></tr>` : ""}`;
     }).join("");
-    return `<div class="dg-wrap${this.cols.length >= 5 ? " dg-many" : ""}"><table class="of-table dg"><thead><tr>${this.cols.map((c) => `<th>${esc(t(c.label))}</th>`).join("")}<th><span class="sr-only">${esc(t("of_col_action"))}</span></th></tr></thead><tbody>${rows}</tbody></table></div>
+    return `<div class="dg-wrap${this.cols.length >= 5 || this.cols.length + this.cols.filter((c) => c.long).length >= 6 ? " dg-many" : ""}"><table class="of-table dg"><thead><tr>${this.cols.map((c) => `<th>${esc(t(c.label))}</th>`).join("")}<th><span class="sr-only">${esc(t("of_col_action"))}</span></th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:add">${esc(t("of_grid_add"))}</button></div>
       <details class="dg-paste"${this.pasted ? " open" : ""}><summary>${esc(t("of_grid_paste"))}</summary><label class="of-field" for="dg-${this.id}-paste"><span>${esc(t("of_grid_paste_how"))}</span><textarea id="dg-${this.id}-paste" rows="3" data-draft data-in="${prefix}:${this.id}:paste" placeholder="${esc(this.cols.some((c) => c.eg) ? this.cols.map((c) => c.eg ?? (c.hint ? t(c.hint) : "")).join(", ") : t("of_grid_paste_hint"))}"></textarea></label>
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:fill">${esc(t("of_grid_fill"))}</button></div></details>`;
@@ -80,7 +81,7 @@ export class DataGrid {
     if (id !== this.id) return false;
     if (r === "paste") { this.pasted = value; return true; }
     const row = this.rows[Number(r)];
-    if (row && this.cols.some((c) => c.key === key)) row[key] = value;
+    if (row && this.cols.some((c) => c.key === key)) row[key] = value.replace(/\s*\n\s*/g, " ");
     return true;
   }
 }

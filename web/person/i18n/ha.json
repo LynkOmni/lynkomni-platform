@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Adireshin da ke ƙarƙashin lambar",
   "pn_camera_on": "Ana neman lamba.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Haɗa wannan na'ura da kasuwanci",
   "pn_k_join_queue": "Shiga layi",
   "pn_k_open": "Buɗe shafin LynkOmni",
+  "pn_k_open_ballot": "Buɗe takardar zaɓe",
   "pn_k_pay": "Biya",
   "pn_needs_net": "Haɗa intanet don ci gaba. Lambar tana nan.",
   "pn_no_camera": "Kyamara ba ta iya karanta lamba a nan. Rubuta adireshin da ke ƙarƙashin lambar.",

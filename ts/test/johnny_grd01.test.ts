@@ -115,9 +115,9 @@ test("SEN-01: one incident, people told in turn, handed over, closed by a person
   assert.equal(s.hasIt(i, "lee").why, "not_allowed");
   assert.ok(s.hasIt(i, "op1").ok);
   assert.equal(s.hasIt(i, "johnny").why, "someone_has_it");
-  t = T + 5_000; assert.equal(s.tick(), 0);
+  t = T + 1_499; assert.equal(s.tick(), 0, "taken at 900 s: ten quiet minutes end at 1,500 s");
   assert.equal(s.handOver(i, "op1", "johnny", "").why, "note_missing");
-  assert.ok(s.handOver(i, "op1", "johnny", "Guard is walking over").ok);
+  assert.ok(s.handOver(i, "op1", "johnny", "Guard is walking over").ok); assert.ok(s.accept(i, "johnny").ok); t = T + 5_000;
   assert.equal(s.close(i, "johnny", "resolved", " ").why, "reason_missing");
   assert.ok(s.close(i, "johnny", "resolved", "Loose cover, refitted").ok);
   assert.deepEqual(s.review(i), { told_s: 0, had_s: 900, closed_s: 5_000, people_told: 2, alarms: 2 });

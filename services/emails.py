@@ -39,7 +39,8 @@ class EmailDesk:
     """profile(person) gives what the vault and the account hold for one email: to, word, year and any lines; it is read for the
     one email and never kept. other is the sender of the other channels."""
 
-    def __init__(self, door, profile, other=None, on_tell=None, today=None):
+    def __init__(self, door, profile, other=None, on_tell=None, today=None, stopped=None):
+        self.stopped = stopped or (lambda address: False)          # services/message_care.py: addresses whose emails came back
         self.door, self.profile, self.other, self.on_tell = door, profile, other, on_tell
         self.today = today or (lambda: dt.datetime.now(dt.timezone.utc).date())
         self.totals = {s["id"]: {"sent": 0, "bounced": 0, "complained": 0} for s in E.REG["streams"]}
@@ -51,7 +52,7 @@ class EmailDesk:
         return self.send(person, kind, lang) == "sent"
 
     def send(self, person, kind, lang):
-        """sent, or why not: no_words, no_address, no_proof, paused, not_ready or not_taken."""
+        """sent, or why not: no_words, no_address, came_back, no_proof, paused, not_ready or not_taken."""
         if not E.has_words(kind):
             return self._held(kind, "no_words")
         sender = E.KINDS[kind]["sender"]
@@ -64,6 +65,8 @@ class EmailDesk:
         who = dict(self.profile(person) or {})
         if not who.get("to"):
             return self._held(kind, "no_address")
+        if self.stopped(who["to"]):
+            return self._held(kind, "came_back")
         try:
             message = E.compose(kind, lang, self.today().year, **who)
         except ValueError:

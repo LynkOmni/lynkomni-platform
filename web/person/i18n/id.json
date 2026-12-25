@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Alamat di bawah kode",
   "pn_camera_on": "Mencari kode.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Hubungkan perangkat ini ke bisnis",
   "pn_k_join_queue": "Ikut antrean",
   "pn_k_open": "Buka halaman LynkOmni",
+  "pn_k_open_ballot": "Buka surat suara",
   "pn_k_pay": "Bayar",
   "pn_needs_net": "Sambungkan ke internet untuk melanjutkan. Kode tetap di sini.",
   "pn_no_camera": "Kamera tidak dapat membaca kode di sini. Ketik alamat yang tertulis di bawah kode.",

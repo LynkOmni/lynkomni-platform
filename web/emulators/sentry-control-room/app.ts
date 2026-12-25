@@ -88,7 +88,7 @@ const kindWord = (k: SnKind): string => t(k === "theft" ? "scr_k_theft" : k === 
 const alarmWord = (a: string): string => t(a === "moved_without_owner" ? "scr_a_moved_without_owner" : a === "towed" ? "scr_a_towed" : a === "after_hours" ? "scr_a_after_hours" : a === "zone_breach" ? "scr_a_zone_breach" : a === "tamper" ? "scr_a_tamper" : a === "jamming" ? "scr_a_jamming" : a === "power_cut" ? "scr_a_power_cut" : a === "seal_broken" ? "scr_a_seal_broken" : a === "door_opened" ? "scr_a_door_opened" : a === "shock" ? "scr_a_shock" : a === "gone_silent" ? "scr_a_gone_silent" : a === "crash" ? "scr_a_crash" : "scr_a_sos");
 const outcomeWord = (o: SnOutcome): string => t(o === "found" ? "scr_o_found" : o === "resolved" ? "scr_o_resolved" : o === "false_alarm" ? "scr_o_false_alarm" : "scr_o_handed_to_police");
 const level = (i: SnIncident): string => alertTagHtml(t, i.kind === "sos" ? "sos" : i.level === "urgent" ? "urgent" : "please_check");
-const stepWord = (s: SnStep): string => (s.what === "alarm" ? alarmWord(s.text) : s.what === "told" ? t("scr_s_told", { name: NAME[s.text] ?? "" }) : s.what === "has_it" ? t("scr_s_has_it", { name: NAME[s.by] ?? "" }) : s.what === "handed" ? `${t("scr_s_handed")} · ${NAME[s.text.split(":")[0] ?? ""] ?? ""}${s.text.includes(": ") ? ` · ${s.text.slice(s.text.indexOf(": ") + 2)}` : ""}` : s.what === "safe" ? t("scr_safe") : s.what === "closed" ? `${t("ppl_sv_state_closed")} · ${s.text}` : s.text);
+const stepWord = (s: SnStep): string => (s.what === "alarm" ? alarmWord(s.text) : s.what === "told" ? t("scr_s_told", { name: NAME[s.text] ?? "" }) : s.what === "has_it" ? t("scr_s_has_it", { name: NAME[s.by] ?? "" }) : s.what === "still" ? t("scr_s_has_it", { name: NAME[s.by] ?? "" }) : s.what === "accepted" ? t("scr_s_handed") : s.what === "quiet" ? t("al_again", { name: NAME[s.text] ?? "" }) : s.what === "handed" ? `${t("al_passing", { name: NAME[s.text.split(":")[0] ?? ""] ?? "" })}${s.text.includes(": ") ? ` · ${s.text.slice(s.text.indexOf(": ") + 2)}` : ""}` : s.what === "safe" ? t("scr_safe") : s.what === "closed" ? `${t("ppl_sv_state_closed")} · ${s.text}` : s.text);
 const PATH: Record<View, string> = { board: "/protection/incidents", incident: "/protection/incidents", safe: "/protection/incidents", plans: "/protection/incidents", write: "/protection/incidents", warnings: "/protection/incidents" };
 const shown = (): SnIncident[] => (GATE.limited ? [] : X.incidents);
 
@@ -193,7 +193,7 @@ function reviewPart(i: SnIncident): string {
     ${choice("rvWho", "actWho", t("scr_pl_who"), [["m1", NAME["m1"]!], ["o1", NAME["o1"]!]], S.actWho)}${choice("rvDay", "actDays", t("scr_rv_day"), ["7", "14", "30"].map((n) => [n, shownDay(day(Number(n)))] as const), S.actDays)}
     <div class="acts"><button class="primary" data-act="savereview" data-saves>${esc(t("scr_rv_save"))}</button></div></section>`;
 }
-const whoHas = (i: SnIncident): string => (i.has ? t("scr_has", { name: NAME[i.has] ?? "" }) : t("scr_nobody"));
+const whoHas = (i: SnIncident): string => (i.has ? [t("scr_has", { name: NAME[i.has] ?? "" }), i.to ? t("al_passing", { name: NAME[i.to] ?? "" }) : "", i.again ? t("al_again", { name: NAME[i.has] ?? "" }) : ""].filter(Boolean).join(" · ") : t("scr_nobody"));
 const row = (i: SnIncident): string => `<li><button class="jb" data-act="open:${i.id}"><strong>${esc(THING[i.about] ?? "")}</strong><span>${esc(kindWord(i.kind))}</span>${i.closed ? `<span>${esc(outcomeWord(i.closed.outcome))}</span>` : `${level(i)}<span>${esc(whoHas(i))}</span>`}</button></li>`;
 function board(): string {
   const waiting = !S.online && LOG.pending().count ? designedState("sync_pending", t, DATA.statePictures, S.dark, null) : "";
@@ -201,14 +201,14 @@ function board(): string {
   const col = (id: string, title: string, list: string[]): string => `<section class="col" aria-labelledby="c_${id}"><h3 id="c_${id}">${esc(title)} <span>${list.length}</span></h3>${list.length ? `<ul data-order="fixed" data-why="time_size">${list.join("")}</ul>` : `<p class="sub">${esc(t("ntf_empty_filter"))}</p>`}</section>`;
   const notices = GATE.limited ? [] : X.notices.map((n) => `<li class="row"><div><strong>${esc(THING[n.about] ?? "")}</strong><span class="sub">${esc(alarmWord(n.alarm))} · ${esc(C.clock(n.t * 1000))}</span></div></li>`);
   // which alarms are often not answered at the first call, so a manager can change who is called or what raises them (LIVE ALERTS)
-  const slow = GATE.limited ? [] : alertOften(X.incidents.map((i) => ({ kind: i.alarms[0]!.alarm, calls: i.steps.filter((x) => x.what === "told").length })));
+  const slow = GATE.limited ? [] : alertOften(X.incidents.map((i) => ({ kind: i.alarms[0]!.alarm, calls: i.steps.filter((x) => x.what === "told" && !i.steps.slice(0, i.steps.indexOf(x)).some((y) => y.what === "has_it")).length })));
   const often = slow.length ? `<section class="card" aria-labelledby="c_often"><h3 id="c_often">${esc(t("al_often"))}</h3>${slow.map((x) => `<div class="row"><div><strong>${esc(alarmWord(x.kind))}</strong></div><span class="tag">${esc(`${new Intl.NumberFormat(C.locale()).format(x.late)} / ${new Intl.NumberFormat(C.locale()).format(x.came)}`)}</span></div>`).join("")}</section>` : "";
   return `${tabs()}${waiting}<h2>${esc(t("scr_board"))}</h2><p class="sub">${esc(t("scr_rule"))}</p>
     <div class="cols">${col("o", t("ppl_sv_state_open"), open.map(row))}${col("c", t("ppl_sv_state_closed"), closed.map(row))}${col("n", t("scr_notices"), notices)}</div>${often}`;
 }
 function detail(i: SnIncident): string {
   const rv = X.review(i.id), mine = i.has === me(), others = PEOPLE.filter((p) => p.id !== me() && (GUARDING.incidents.manage as readonly string[]).includes(p.role));
-  const acts = i.closed ? "" : `${i.has ? "" : `<div class="acts"><button class="primary" data-act="has">${esc(t("scr_i_have"))}</button></div>`}
+  const acts = i.closed ? "" : `${i.has ? "" : `<div class="acts"><button class="primary" data-act="has">${esc(t("scr_i_have"))}</button></div>`}${i.to === me() ? `<div class="acts"><button class="primary" data-act="accept">${esc(t("al_accept_act"))}</button></div>` : mine && i.again ? `<div class="acts"><button class="primary" data-act="has">${esc(t("al_still_act"))}</button></div>` : ""}
     <label class="field" for="incNote"><span>${esc(t("scr_note"))}</span><input id="incNote" data-field="note" value="${esc(S.typed)}" placeholder="${esc(t("scr_note_hint"))}" autocomplete="off"></label>
     ${writeForMe("draftnote", !!S.typed && S.typed === S.drafted)}
     <div class="acts"><button class="secondary" data-act="note" data-saves>${esc(t("scr_add_note"))}</button>${mine ? others.map((p) => `<button class="secondary" data-act="hand:${p.id}" data-saves>${esc(t("scr_hand_to", { name: NAME[p.id] ?? "" }))}</button>`).join("") : ""}</div>
@@ -253,11 +253,11 @@ function act(a: string): void {
   if (k === "view") { S.view = v === "safe" || v === "plans" || v === "warnings" ? v : "board"; S.open = ""; S.msg = ""; S.typed = ""; }
   else if (k === "open") { const ok = shown().some((y) => y.id === v); S.open = ok ? v : ""; S.view = ok ? "incident" : "board"; S.typed = ""; S.msg = ""; S.well = ""; S.better = ""; S.action = ""; }
   else if (k === "back") { back(); return; }
-  else if (i && !GATE.limited && (k === "has" || k === "note" || k === "hand" || k === "close")) {
+  else if (i && !GATE.limited && (k === "has" || k === "accept" || k === "note" || k === "hand" || k === "close")) {
     const o = GUARDING.incidents.outcomes.find((y) => y === v);
-    const r = k === "has" ? X.hasIt(i.id, me()) : k === "note" ? X.note(i.id, me(), S.typed) : k === "hand" ? X.handOver(i.id, me(), v, S.typed) : o ? X.close(i.id, me(), o, S.typed) : { ok: false };
+    const r = k === "has" ? X.hasIt(i.id, me()) : k === "accept" ? X.accept(i.id, me()) : k === "note" ? X.note(i.id, me(), S.typed) : k === "hand" ? X.handOver(i.id, me(), v, S.typed) : o ? X.close(i.id, me(), o, S.typed) : { ok: false };
     S.msg = ""; S.how = ""; S.at = "incNote";
-    if (r.ok) { if (k !== "has") S.typed = ""; }
+    if (r.ok) { if (k !== "has" && k !== "accept") S.typed = ""; }
     else if (r.why === "note_missing" || r.why === "reason_missing") { S.msg = t("scr_need_text"); S.how = t("scr_need_how"); }
     else if (r.why === "person_not_safe") { S.msg = t("scr_not_safe"); S.how = t("fd_ask_manager"); }
     else if (r.why === "steps_open") { S.msg = t("scr_pl_open"); S.how = t("scr_pl_open_how"); }
@@ -295,13 +295,17 @@ function more(k: string, v: string, a: string, i: SnIncident | undefined): void 
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "often_late", "urgent", "has_it", "sos", "sos_safe", "sos_quiet", "sos_late", "warnings", "no_warnings", "no_note", "closed", "steps_open", "safe_check", "plans", "write_plan", "own_plan", "review"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "often_late", "urgent", "has_it", "quiet", "pass_on", "sos", "sos_safe", "sos_quiet", "sos_late", "warnings", "no_warnings", "no_note", "closed", "steps_open", "safe_check", "plans", "write_plan", "own_plan", "review"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "board"; S.open = ""; draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); S.msg = ""; S.how = ""; S.typed = ""; S.open = ""; S.view = k === "board" || k === "often_late" ? "board" : k === "safe_check" ? "safe" : k === "plans" || k === "own_plan" ? "plans" : k === "write_plan" ? "write" : k === "warnings" || k === "no_warnings" ? "warnings" : "incident";
       const [theft, van, sos, old] = X.incidents.map((x) => x.id);
       if (k === "often_late") for (const n of [3, 2, 1]) { ago = n * 5000; const id = X.raise({ id: `o${n}`, about: "u3", alarm: "door_opened", level: "warning", t: now() }).id!; ago -= GUARDING.incidents.warning_step_s; X.tick(); X.hasIt(id, "o1"); X.close(id, "o1", "resolved", t("scr_note_hint")); ago = 0; }
       if (k === "urgent" || k === "no_note") S.open = theft!;
       if (k === "has_it") S.open = van!;
+      if (k === "quiet" || k === "pass_on") {
+        const from = X.incident(X.incidents.find((y) => y.about === "u1")!.id)!, other = me() === "m1" ? "o1" : "m1"; S.open = from.id;
+        if (k === "quiet") { from.opened -= 760; for (const y of from.steps) y.t -= 760; ago = 700; X.hasIt(from.id, me()); ago = 0; X.tick(); } else { X.hasIt(from.id, other); X.handOver(from.id, other, me(), t("scr_note_hint")); }
+      }
       if (k === "sos" || k === "sos_safe") S.open = sos!;
       if (k === "sos_safe") X.safe(sos!, "d1");
       if (k === "sos_quiet") { Q.press({ source: "phone", from: "d1", t: now() - 60, way: "text", quiet: true }); Q.safe("d1", "duress"); S.open = sos!; }

@@ -140,7 +140,7 @@ class Notifier:
         return self._deliver(k, line, person, now, lang, country, prefs, contacts, business)
 
     def _line(self, k, person, event_id, now, record, business, role, facts):
-        for l in self.lines.values():                        # in-place updates and bursts reuse a line
+        for l in self.lines.values() if k["group"] in ("update", "burst") else ():      # in-place updates and bursts reuse a line
             if l["person"] != person or l["kind"] != k["id"] or l["business"] != business or l["cleared"]:
                 continue
             if k["group"] == "update" and record and l["record"] == record:

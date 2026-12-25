@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Sent in bulk",
   "agr_bulk": "Send to many",
@@ -1280,6 +1280,7 @@
   "wk_hint_person": "For example: Grace",
   "wk_hours": "{n} h",
   "wk_joining": "Joining: {done} of {total} done",
+  "wk_late": "Late",
   "wk_leave_annual": "Annual leave",
   "wk_leave_approved_note": "Leave approved. The person is told in their language.",
   "wk_leave_compassionate": "Compassionate leave",

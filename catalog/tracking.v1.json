@@ -4015,6 +4015,16 @@
     "event": "theft_recovery.state",
     "kind": "theft_recovery",
     "record": "recovery_id"
+   },
+   {
+    "event": "OutsideOrderPlaced",
+    "kind": "market_order",
+    "record": "order_id"
+   },
+   {
+    "event": "OutsideOrderMoved",
+    "kind": "market_order",
+    "record": "order_id"
    }
   ]
  },

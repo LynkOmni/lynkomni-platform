@@ -599,11 +599,20 @@
   "/health/medicines/recalls",
   "/health/medicines/questions",
   "/health/open",
+  "/external/business/public-page",
+  "/gate/booth",
+  "/gate/guard",
   "/health/ward",
   "/health/ward/patient",
   "/health/ward/round",
   "/health/ward/dose",
-  "/health/ward/shift"
+  "/health/ward/shift",
+  "/business/apps",
+  "/external/business/apps",
+  "/business/settings/work-apps",
+  "/external/business/settings/work-apps",
+  "/business/settings/passes",
+  "/external/business/settings/passes"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -674,7 +683,12 @@
   "/health",
   "/health/card",
   "/health/sharing",
-  "/health/looks"
+  "/health/looks",
+  "/learning",
+  "/authorize",
+  "/code",
+  "/passes",
+  "/passes/show"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -776,6 +790,7 @@
    "/marketing/campaigns",
    "/loyalty",
    "/assistant",
+   "/business/apps",
    "/business/automations",
    "/business/automations/history",
    "/business/plans",
@@ -848,7 +863,9 @@
    "/motion/checks",
    "/motion/checks/new",
    "/check",
-   "/map"
+   "/map",
+   "/business/settings/work-apps",
+   "/business/settings/passes"
   ],
   "storefront_only": [
    "/external/academy/listings",
@@ -865,6 +882,7 @@
    "/external/stock/listings/{LOLST}",
    "/external/business/money/payouts",
    "/external/business/orders",
+   "/external/business/public-page",
    "/external/support",
    "/external/survey/panel",
    "/external/queue/public-page"
@@ -922,28 +940,6 @@
    "/guard/assets/{LOAST}",
    "/guard/gate",
    "/guard/rounds",
-   "/health/waiting",
-   "/health/visit",
-   "/health/tests",
-   "/health/tests/sample",
-   "/health/tests/quality",
-   "/health/tests/machine",
-   "/health/tests/released",
-   "/health/medicines",
-   "/health/medicines/pack",
-   "/health/medicines/packed",
-   "/health/medicines/stock",
-   "/health/medicines/batch",
-   "/health/medicines/controlled",
-   "/health/medicines/orders",
-   "/health/medicines/recalls",
-   "/health/medicines/questions",
-   "/health/open",
-   "/health/ward",
-   "/health/ward/patient",
-   "/health/ward/round",
-   "/health/ward/dose",
-   "/health/ward/shift",
    "/protection/alerts",
    "/protection/incidents",
    "/protection/incidents/{LOSNT}",
@@ -975,7 +971,31 @@
    "/motion/air/cockpit",
    "/motion/air/operations",
    "/motion/air/drone",
-   "/motion/air/hangar"
+   "/motion/air/hangar",
+   "/health/waiting",
+   "/health/visit",
+   "/health/tests",
+   "/health/tests/sample",
+   "/health/tests/quality",
+   "/health/tests/machine",
+   "/health/tests/released",
+   "/health/medicines",
+   "/health/medicines/pack",
+   "/health/medicines/packed",
+   "/health/medicines/stock",
+   "/health/medicines/batch",
+   "/health/medicines/controlled",
+   "/health/medicines/orders",
+   "/health/medicines/recalls",
+   "/health/medicines/questions",
+   "/health/open",
+   "/gate/booth",
+   "/gate/guard",
+   "/health/ward",
+   "/health/ward/patient",
+   "/health/ward/round",
+   "/health/ward/dose",
+   "/health/ward/shift"
   ],
   "public": {
    "lists": [
@@ -1036,7 +1056,9 @@
    "support-page",
    "safety-page",
    "shop-page",
-   "health-my"
+   "health-my",
+   "vote-page",
+   "support-own"
   ],
   "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.",
   "chat": "Links typed in a chat are never opened by themselves and always go through the notice.",
@@ -1198,6 +1220,19 @@
    "paths": [
     "/gps"
    ]
+  },
+  "well_known": {
+   "rule": "Addresses that password managers and passkey managers look for on their own (the web standards A Well-Known URL for Changing Passwords and Passkey Endpoints). Each goes in one step, for now only (302), to the page that does the work; nothing private is in them, and they are never in search.",
+   "account.lynkomni.com": {
+    "/.well-known/change-password": "/security",
+    "/.well-known/passkey-endpoints": {
+     "enroll": "https://account.lynkomni.com/security",
+     "manage": "https://account.lynkomni.com/security"
+    }
+   },
+   "lynkomni.com": {
+    "/.well-known/change-password": "https://account.lynkomni.com/security"
+   }
   }
  }
 }

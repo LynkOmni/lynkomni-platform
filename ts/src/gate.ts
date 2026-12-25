@@ -1,7 +1,7 @@
 /** LynkGate's prices and codes (GATE UPDATE, master blueprint section 90): the port of core/gate.py on catalog/gate.v1.json. Shared
  *  cases in contract/vectors/gate.v1.json (python3 tools/gate_vectors.py after a change). Whole numbers only; every price is worked
  *  exactly and rounded once, half up. */
-import { GATE } from "./gate.generated.js";
+import { GATE_RULES } from "./gate.generated.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 const G_DAY = 86_400;
@@ -87,9 +87,9 @@ export const gtPlateNorm = (s: string): string => s.normalize("NFKC").toUpperCas
 export function gtPlateCode(key: string, s: string): string | null { const p = gtPlateNorm(s); return p ? gtHmac(key, `plate|${p}`) : null; }
 /** The codes of the plates a camera could have meant (0 and O, 1 and I, and the rest). */
 export function gtPlateNear(key: string, s: string): string[] {
-  const pairs = new Map<string, string>(); for (const c of GATE.plate.confused) { pairs.set(c[0]!, c[1]!); pairs.set(c[1]!, c[0]!); }
+  const pairs = new Map<string, string>(); for (const c of GATE_RULES.plate.confused) { pairs.set(c[0]!, c[1]!); pairs.set(c[1]!, c[0]!); }
   const p = gtPlateNorm(s), seen = new Set([p]); let level = [p];
-  for (let n = 0; n < GATE.plate.swaps_max; n++) {
+  for (let n = 0; n < GATE_RULES.plate.swaps_max; n++) {
     const next: string[] = [];
     for (const w of level) { const L = [...w]; L.forEach((ch, i) => { const o = pairs.get(ch); if (!o) return; const v = [...L.slice(0, i), o, ...L.slice(i + 1)].join(""); if (!seen.has(v)) { seen.add(v); next.push(v); } }); }
     level = next;
@@ -97,14 +97,14 @@ export function gtPlateNear(key: string, s: string): string[] {
   seen.delete(p); return [...seen].map((v) => gtHmac(key, `plate|${v}`)).sort();
 }
 export function gtPassToken(key: string, id: string, from: number, until: number): string {
-  const body = `${GATE.pass.token}.${id}.${from}.${until}`; return `${body}.${gtHmac(key, `pass|${body}`).slice(0, 32)}`;
+  const body = `${GATE_RULES.pass.token}.${id}.${from}.${until}`; return `${body}.${gtHmac(key, `pass|${body}`).slice(0, 32)}`;
 }
 /** The pass in a QR, or null when it was changed or belongs to another site. Works without the internet. */
 export function gtPassRead(key: string, token: string): { id: string; from: number; until: number } | null {
-  const p = token.split("."); if (p.length !== 5 || p[0] !== GATE.pass.token || !/^[0-9]+$/.test(p[2]!) || !/^[0-9]+$/.test(p[3]!)) return null;
+  const p = token.split("."); if (p.length !== 5 || p[0] !== GATE_RULES.pass.token || !/^[0-9]+$/.test(p[2]!) || !/^[0-9]+$/.test(p[3]!)) return null;
   const want = gtHmac(key, `pass|${p.slice(0, 4).join(".")}`).slice(0, 32); if (want.length !== p[4]!.length) return null;
   let d = 0; for (let i = 0; i < want.length; i++) d |= want.charCodeAt(i) ^ p[4]!.charCodeAt(i);
   return d ? null : { id: p[1]!, from: Number(p[2]), until: Number(p[3]) };
 }
 /** Could one tag be at both gates in this time? */
-export const gtTooFast = (metres: number, seconds: number): boolean => metres > 0 && metres * 3600 > GATE.clone.max_kmh * 1000 * Math.max(seconds, 0);
+export const gtTooFast = (metres: number, seconds: number): boolean => metres > 0 && metres * 3600 > GATE_RULES.clone.max_kmh * 1000 * Math.max(seconds, 0);

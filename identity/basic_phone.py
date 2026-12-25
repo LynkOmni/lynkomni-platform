@@ -31,31 +31,32 @@ from core.ways_in import age_check
 from core import channels
 
 SCREENS = ("welcome", "pin", "locked", "age", "age_month", "age_day", "age_confirm", "too_young", "username", "new_pin", "pin_again", "terms", "created", "home",
-           "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "pin_reset_sent", "pin_reset_shop", "link_sent", "handed", "articles", "article", "bye")
+           "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "pin_reset_sent", "pin_reset_shop", "link_sent", "handed", "articles", "article", "app", "app_pin", "app_done", "bye")
 WELCOME = ("sign_in", "create", "help")
 HOME = ("messages", "help")
 HELP = ("states", "pin_help", "pin_reset", "link", "person", "articles")       # section 4C point 5: Reset my PIN by menu number
 STATES = ("queued", "sent", "accepted", "confirmed", "failed")
-MENUS = ("terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "articles", "article")   # the menus with a Back line take 00 too
+MENUS = ("terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "articles", "article", "app")   # the menus with a Back line take 00 too
 MAX_LINES = 5                                   # messages listed on one page (a USSD screen holds about 182 characters)
 
 ARTICLES_SHOWN = 2                              # help article titles on one page; 9 shows more
 
 
 def start():
-    return {"screen": "welcome", "signed_in": False, "limited": False, "username": None, "pin": None, "note": None, "pick": None, "back": "welcome", "birth": None, "at": 0}
+    return {"screen": "welcome", "signed_in": False, "limited": False, "username": None, "pin": None, "note": None, "pick": None, "back": "welcome", "birth": None, "at": 0, "app": None}
 
 
 def page(state, ctx):
     """The page for a state: [(word key, values)]. ctx: age (country's age of majority, never shown), today [y, m, d], age_blocked
     (this number came out under age and no ID check has cleared it), lines [(nid, title)] unread newest first,
     articles [(id, title, short answer)] the public help articles in the person's language,
+    signins [(id, app, screen, the facts it needs in the person's language, [numbers])] apps on other screens that wait for a yes, newest first,
     recovery (shown once after sign-up), case (a support case reference after a hand-over), security_unread (an unread security
     alert waits: LynkOmni never texts its own alerts, so it is shown first on the home page)."""
     s, note = state["screen"], ([(state["note"][0], state["note"][1])] if state.get("note") else [])
     back = [("ch_back", {"n": 0}), ("ch_main_menu", {"n": channels.MAIN_MENU})]   # NAVIGATION UPDATE 102.3: 0 Back, 00 Main menu
     if state.get("limited"):                                   # the duress home: the same pages, no messages
-        ctx = dict(ctx, lines=[])
+        ctx = dict(ctx, lines=[], signins=[])
     if s == "welcome":
         return [("bp_title", {})] + [(f"bp_{k}", {"n": i + 1}) for i, k in enumerate(WELCOME)] + [("ch_end", {"n": 0})]
     if s == "pin":
@@ -85,7 +86,14 @@ def page(state, ctx):
         return [("bp_created", {"username": state["username"]}), ("bp_recovery", {"code": ctx.get("recovery", "")}), ("bp_limits", {})]
     if s == "home":
         alert = [("bp_alert", {})] if ctx.get("security_unread") else []   # LynkOmni never texts: an unread security alert waits here
-        return alert + [("bp_home", {}), ("bp_messages", {"n": 1, "count": len(ctx["lines"])}), ("bp_help", {"n": 2}), ("ch_end", {"n": 0})]
+        return alert + [("bp_home", {}), ("bp_messages", {"n": 1, "count": len(ctx["lines"])}), ("bp_help", {"n": 2})] + ([("bp_app_line", {"n": 3, "count": len(ctx["signins"])})] if ctx.get("signins") else []) + [("ch_end", {"n": 0})]
+    if s == "app":                                             # Continue with LynkOmni on another screen: who asks, what it gets, and the number that stands there
+        _, app, screen, facts, numbers = state["app"]
+        return [("bp_app_asks", {"app": app})] + ([("bp_msg_read", {"title": screen})] if screen else []) + ([("bp_app_gets", {"facts": facts})] if facts else []) + [("bp_app_number", {"numbers": " ".join(numbers)}), ("bp_app_no", {"n": 1})] + back
+    if s == "app_pin":
+        return note + [("bp_enter_pin", {})]
+    if s == "app_done":
+        return [("bp_app_done", {})]
     if s == "messages":
         lines = ctx["lines"][:MAX_LINES]
         return ([("bp_msg_line", {"n": i + 1, "title": t}) for i, (_nid, t) in enumerate(lines)] or [("bp_no_messages", {})]) + back
@@ -126,7 +134,7 @@ def _to(s, screen, note=None):
 def step(state, text, ctx):
     """One reply. Returns (state, ends, action or None). Actions: {"sign_in": True}, {"wrong_pin": n_left},
     {"create": {"username", "pin"}} (the cloud hashes the PIN and never stores it), {"read": nid}, {"send_link": "help" or an article's id},
-    {"hand_over": "help"}, {"pin_reset": "menu"} (identity/recover.py basic_pin_reset: a code to the phone, then 24 hours). ctx: pin_check(pin) -> "ok" | "duress" | ("wrong", left) | "locked"; username_check(u) -> None or a reason
+    {"app_answer": {"id", "number", "yes", "pin"}} (identity/elsewhere_phone.py answer; with duress the cloud signs nothing in), {"hand_over": "help"}, {"pin_reset": "menu"} (identity/recover.py basic_pin_reset: a code to the phone, then 24 hours). ctx: pin_check(pin) -> "ok" | "duress" | ("wrong", left) | "locked"; username_check(u) -> None or a reason
     word key; taken(u) -> bool."""
     s, t = dict(state), (text or "").strip()
     scr = s["screen"]
@@ -198,7 +206,21 @@ def step(state, text, ctx):
         if t == "0": return _to(s, "bye"), True, None
         if t == "1": return _to(s, "messages"), False, None
         if t == "2": s["back"] = "home"; return _to(s, "help"), False, None
+        if t == "3" and ctx.get("signins") and not s.get("limited"): s["app"] = list(ctx["signins"][0]); return _to(s, "app"), False, None
         return s, False, None
+    if scr == "app":
+        i, numbers = s["app"][0], s["app"][4]
+        if t == "0": return _to(s, "home"), False, None
+        if t == "1": return _to(s, "app_done"), True, {"app_answer": {"id": i, "yes": False}}
+        if t in numbers: s["pick"] = numbers.index(t); return _to(s, "app_pin"), False, None
+        return s, False, None
+    if scr == "app_pin":                                       # the PIN again: a phone left open signs nobody in
+        r = ctx["pin_check"](t)
+        if r == "locked": return _to(s, "locked"), True, None
+        if r not in ("ok", "duress"): return _to(s, "app_pin", ("bp_wrong_pin", {"left": r[1]})), False, {"wrong_pin": r[1]}
+        a = {"app_answer": {"id": s["app"][0], "number": s["app"][4][s["pick"]], "yes": True, "pin": t}}
+        if r == "duress": a["duress"] = True
+        return _to(s, "app_done"), True, a                     # the same words for every end: the other screen shows the rest
     if scr == "messages":
         if t == "0": return _to(s, "home"), False, None
         lines = ctx["lines"][:MAX_LINES]

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Адрас пад кодам",
   "pn_camera_on": "Ідзе пошук кода.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Падключыць гэту прыладу да кампаніі",
   "pn_k_join_queue": "Стаць у чаргу",
   "pn_k_open": "Адкрыць старонку LynkOmni",
+  "pn_k_open_ballot": "Адкрыць бюлетэнь",
   "pn_k_pay": "Аплаціць",
   "pn_needs_net": "Падключыцеся да інтэрнэту, каб працягнуць. Код застанецца тут.",
   "pn_no_camera": "Камера не можа чытаць коды тут. Увядзіце адрас, напісаны пад кодам.",

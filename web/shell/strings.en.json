@@ -1571,5 +1571,7 @@
  "ctr_g_tickets": "Tickets",
  "ctr_g_results": "Results",
  "ctr_g_devices": "Devices",
- "ctr_g_things": "Products"
+ "ctr_g_things": "Products",
+ "emk_em_gate_lane_booth": "Lane booth app",
+ "emk_em_gate_guard": "Gate guard app"
 }

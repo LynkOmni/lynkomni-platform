@@ -7,7 +7,7 @@
  "source_sha256": "8aba6b113a0c4d8d8f192ce2f74c04efb9dcaf3ad7eb4a0722a343c99a305b53",
  "texts": {
   "ma_again": "Opnieuw voorschrijven",
-  "ma_answer": "Je antwoord",
+  "ma_answer": "Uw antwoord",
   "ma_answer_hint": "De test was negatief",
   "ma_ending": "Raakt op",
   "ma_go": "Doorgaan",
@@ -118,7 +118,7 @@
   "rx_waits_doctor": "Wacht op het antwoord van de arts",
   "rx_wrong_pack": "Dit is een andere verpakking. Gebruik die niet.",
   "rx_yes_door": "Bezorging is goedgekeurd",
-  "rx_your_question": "Jouw vraag",
+  "rx_your_question": "Uw vraag",
   "title": "Apotheek"
  }
 }

@@ -7,11 +7,11 @@
  "source_sha256": "5de558789482aad8999a805acf9d80c334889d1850df81370e8ec96465eba06a",
  "texts": {
   "battery_10": "Batería muy baja. El seguimiento se actualiza con menos frecuencia para ahorrar energía.",
-  "battery_20": "Batería baja. Cárgala pronto: tu entrega se está siguiendo.",
+  "battery_20": "Batería baja. Cárguela pronto: su entrega se está siguiendo.",
   "car_next": "Siguiente: {step}",
-  "car_stop": "Detén el vehículo para usar la pantalla.",
-  "car_voice_only": "Conduciendo: solo voz. Di «siguiente entrega» o «recogido».",
-  "last_report": "Último mensaje enviado: la tienda sabe que tu teléfono se va a apagar, y por qué.",
+  "car_stop": "Detenga el vehículo para usar la pantalla.",
+  "car_voice_only": "Conduciendo: solo voz. Diga «siguiente entrega» o «recogido».",
+  "last_report": "Último mensaje enviado: la tienda sabe que su teléfono se va a apagar, y por qué.",
   "rk_battery": "Batería",
   "rk_car": "Pantalla del coche",
   "rk_device": "Dispositivo (prueba)",
@@ -24,9 +24,9 @@
   "shift_on": "En turno",
   "sos": "SOS",
   "sos_cancel": "Cancelar",
-  "sos_confirm": "¿Enviar un SOS a tu tienda y a tus contactos de confianza?",
+  "sos_confirm": "¿Enviar un SOS a su tienda y a sus contactos de confianza?",
   "sos_send": "Enviar SOS",
-  "sos_sent": "SOS enviado. Se ha avisado a tu tienda y a tus contactos de confianza. Si estás en peligro, llama al número de emergencias local.",
+  "sos_sent": "SOS enviado. Se ha avisado a su tienda y a sus contactos de confianza. Si está en peligro, llame al número de emergencias local.",
   "title": "Teléfono del repartidor para entregas del propio personal",
   "watch_more": "Más en el teléfono"
  }

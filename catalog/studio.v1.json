@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "rule": "Own apps and spaces (build section 11; the low-code and spaces gaps of LynkOps and LynkSuite). A business makes its own small apps without code, and spaces that group what each team uses. Read only through ts/src/studiolive.ts (python3 tools/studio_register.py after a change). A version goes live only after it was tried as it stands and someone else approved it; a space or an own app never gives anyone more than their role allows; amounts are whole minor units.",
+ "roles": ["owner", "manager", "accountant", "staff"],
+ "builders": ["owner", "manager"],
+ "approvers": ["owner", "manager"],
+ "limits": {"apps": 50, "tables": 20, "fields": 60, "choices": 100, "steps": 12, "rows": 50000, "spaces": 40, "space_items": 40, "name": 60, "text": 200, "long": 4000, "formula": 300, "many": 500},
+ "fields": {
+  "text": {"note": "One line"},
+  "long": {"note": "Several lines"},
+  "number": {"note": "A number with 0 to 3 places, kept as a whole number of its smallest part"},
+  "money": {"note": "Whole minor units in the business's own currency"},
+  "date": {"note": "A real calendar day"},
+  "yes_no": {"note": "Yes or no"},
+  "choice": {"note": "One of the choices the business wrote"},
+  "person": {"note": "Someone who works here"},
+  "link": {"note": "A record of another own table, or of a service, read through that service"},
+  "formula": {"note": "Worked out from the other fields, exact and rounded once"},
+  "rollup": {"note": "How many linked records there are, or what they add up to"}
+ },
+ "links": ["customer", "invoice", "item", "project"],
+ "version_states": {"draft": ["sent"], "sent": ["draft", "live"], "live": ["old"], "old": []},
+ "row_refusals": ["role", "gone", "locked", "step", "own", "needs", "linked", "limit", "live", "changed"],
+ "setup_refusals": ["role", "name", "double", "limit", "field", "choices", "link", "formula", "circle", "steps", "roles", "empty", "own", "tried", "state", "fits", "unknown"],
+ "kinds_of_change": ["added", "changed", "moved", "removed", "restored"],
+ "outside": {
+  "note": "An outside app has the rights of a member of staff: it never sees a table or a field staff may not see, sees only its own records where staff see only their own, writes only where staff may, and never passes a step that waits for a person's yes. It changes a record only as it stands now.",
+  "role": "staff",
+  "says": {"needed": "is needed", "text": "is a text that is too long or has several lines", "number": "is not a whole number", "low": "is below the least allowed", "high": "is above the most allowed", "date": "is not a day such as 2027-01-31", "yes_no": "is not true or false", "choice": "is not one of its choices", "link": "points to nothing that can be seen here", "worked_out": "is worked out, never written", "double": "is already on another record", "unknown": "is not known here",
+   "role": "staff may not do this here, so an app may not either", "locked": "the record is closed", "step": "the record cannot go to that step", "person": "this step waits for a person", "changed": "it changed since you last read it", "one": "send fields or a step, one at a time", "limit": "there is no room for more records", "missing": "there is no such record"}
+ }
+}
