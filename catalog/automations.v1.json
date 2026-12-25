@@ -1485,7 +1485,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/docs.py docs_assistant"
   },
   {
    "id": "licence-expiry",
@@ -1639,7 +1640,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/message_care.py deliver"
   },
   {
    "id": "bounce-handling",
@@ -1655,7 +1657,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/message_care.py stop"
   },
   {
    "id": "unsubscribe-within-a-day",
@@ -1671,7 +1674,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/message_care.py remove"
   },
   {
    "id": "dmarc-reading",
@@ -1687,7 +1691,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/message_care.py read"
   },
   {
    "id": "autoscale",
@@ -5515,6 +5520,41 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "identity/automations.py history_auto_delete (daily): identity/my_data.py tick"
+  },
+  {
+   "id": "chat-reply-due",
+   "area": "LynkChat",
+   "build_section": 11,
+   "family": "lynkchat",
+   "min_tier": "pro",
+   "trigger": "schedule:minutely",
+   "action": "Tell the person who has a conversation, or the leads when nobody has it, once when its reply is nearly late and once when it is late",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/contact_centre.py"
+  },
+  {
+   "id": "chat-quiet-reminder",
+   "area": "LynkChat",
+   "build_section": 11,
+   "family": "lynkchat",
+   "min_tier": "pro",
+   "trigger": "schedule:hourly",
+   "action": "Send the business's own reminder once when a conversation waits on a customer who stays quiet",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "off",
+   "standing_instruction": false,
+   "implemented_by": "services/contact_centre.py",
+   "consent": "transactional"
   }
  ],
  "careful": [

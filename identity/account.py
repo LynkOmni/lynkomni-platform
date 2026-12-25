@@ -99,6 +99,8 @@ class Account:
         from identity.take_data import TakeData
         s.follow, s.take = Follow(s), TakeData(s)      # LynkID: choices that follow the person, and the file they take away
         s.outside = OutsideSignIn(s)    # OUTSIDE SIGN-IN UPDATE: Continue with Google, Microsoft and Apple (blueprint 101)
+        from identity.elsewhere import SignInElsewhere
+        s.elsewhere = SignInElsewhere(s)    # Continue with LynkOmni: signing in to other companies' apps (build section 11)
     # ---- events
     def _lynkid(s, person):
         r = s.db.execute("select lynkid from acct_people where person=?", (person,)).fetchone(); return r[0] if r else None
@@ -500,7 +502,7 @@ class Account:
         return False
     def sign_out_everywhere(s, person, now=None):
         for r in s.sessions(person): s.revoke_session(person, r["token_tail"], "self", now)
-        s.idp.revoke_sessions(person, now)
+        s.idp.revoke_sessions(person, now); s.elsewhere.end_all(person, now)
     # ---- Security Center (blueprint 22)
     def security_center(s, person, now=None):
         lid = s._lynkid(person)
@@ -620,7 +622,7 @@ class Account:
     def close_if_due(s, person, now=None):
         r = s.db.execute("select status,closes_at,lynkid from acct_people where person=?", (person,)).fetchone()
         if r[0] != "closing" or _now(now) < r[1]: return False
-        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.idp.close_person(person); s.p.vault.delete_subject(person); s.my_data.gone(person); s.p.person_side.gone(person); s.p.rewards.gone(person); s.follow.gone(person); s.take.gone(person)
+        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.elsewhere.end_all(person, now, stop=True); s.idp.close_person(person); s.p.vault.delete_subject(person); s.my_data.gone(person); s.p.person_side.gone(person); s.p.rewards.gone(person); s.follow.gone(person); s.take.gone(person)
         s.db.execute("update acct_people set status='closed' where person=?", (person,)); s.db.commit()
         s.emit(person, "AccountClosed", {"lynkid": r[2]}, now); return True                      # the LynkID and the username stay reserved for ever
     # ---- businesses and the accountant's client switcher

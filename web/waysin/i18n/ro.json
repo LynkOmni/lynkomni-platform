@@ -329,6 +329,24 @@
   "wy_word_rule": "Între 3 și 30 de litere, cifre sau spații, în orice limbă. Majusculele și literele mici se păstrează exact cum le scrieți.",
   "wy_word_title": "Cuvânt anti-phishing",
   "wy_word_too_long": "Folosiți cel mult 30 de caractere.",
-  "wy_word_too_short": "Folosiți cel puțin 3 caractere."
+  "wy_word_too_short": "Folosiți cel puțin 3 caractere.",
+  "wy_el_adult": "Că ești major, niciodată vârsta ta",
+  "wy_el_apps": "Aplicații la care te conectezi cu LynkOmni",
+  "wy_el_back": "După aceasta revii la {site}.",
+  "wy_el_email": "Adresa ta de e-mail",
+  "wy_el_gets": "Ce primește {app}",
+  "wy_el_language": "Limba ta",
+  "wy_el_name": "Numele tău afișat",
+  "wy_el_needed": "Necesar pentru conectare",
+  "wy_el_never": "Nu primește niciodată numele tău legal, numărul de telefon, data nașterii sau parola.",
+  "wy_el_none": "Nu te-ai conectat încă la altă aplicație cu LynkOmni.",
+  "wy_el_show": "Arată un exemplu de conectare",
+  "wy_el_signed": "Ești conectat la {app}.",
+  "wy_el_stopped": "{app} nu te mai poate conecta și a fost anunțată.",
+  "wy_el_team": "LynkOmni nu a verificat încă această aplicație, așa că doar echipa ei o poate folosi.",
+  "wy_el_title": "Conectează-te la {app} cu LynkOmni",
+  "wy_el_username": "Numele tău de utilizator",
+  "wy_el_yes": "Da, conectează-mă",
+  "wy_su_act_elsewhere_sign_in": "te conectezi la altă aplicație"
  }
 }

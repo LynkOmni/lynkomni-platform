@@ -329,6 +329,24 @@
   "wy_word_rule": "De 3 a 30 letras, números o espacios, en cualquier idioma. Las mayúsculas y minúsculas se guardan tal como las escribe.",
   "wy_word_title": "Palabra contra la suplantación",
   "wy_word_too_long": "Use 30 letras o menos.",
-  "wy_word_too_short": "Use al menos 3 letras."
+  "wy_word_too_short": "Use al menos 3 letras.",
+  "wy_el_adult": "Que eres mayor de edad, nunca tu edad",
+  "wy_el_apps": "Aplicaciones en las que inicias sesión con LynkOmni",
+  "wy_el_back": "Después vuelves a {site}.",
+  "wy_el_email": "Tu correo electrónico",
+  "wy_el_gets": "Lo que recibe {app}",
+  "wy_el_language": "Tu idioma",
+  "wy_el_name": "Tu nombre visible",
+  "wy_el_needed": "Necesario para iniciar sesión",
+  "wy_el_never": "Nunca recibe tu nombre legal, tu número de teléfono, tu fecha de nacimiento ni tu contraseña.",
+  "wy_el_none": "Todavía no has iniciado sesión en otra aplicación con LynkOmni.",
+  "wy_el_show": "Mostrar un ejemplo de inicio de sesión",
+  "wy_el_signed": "Has iniciado sesión en {app}.",
+  "wy_el_stopped": "{app} ya no puede iniciar tu sesión y se le ha avisado.",
+  "wy_el_team": "LynkOmni aún no ha revisado esta aplicación, así que solo puede usarla su propio equipo.",
+  "wy_el_title": "Inicia sesión en {app} con LynkOmni",
+  "wy_el_username": "Tu nombre de usuario",
+  "wy_el_yes": "Sí, iniciar sesión",
+  "wy_su_act_elsewhere_sign_in": "iniciar sesión en otra aplicación"
  }
 }

@@ -329,6 +329,24 @@
   "wy_word_rule": "3manta 30kama qillqakuna, yupaykuna utaq espaciokuna, ima simipipas. Hatun huch'uy qillqakunaqa qillqasqayki hinallam waqaychakun.",
   "wy_word_title": "Q'utuy contra simi",
   "wy_word_too_long": "Aswan achkaqa 30 qillqakunata llamk'achiy.",
-  "wy_word_too_short": "Aswanta 3 qillqakunata llamk'achiy."
+  "wy_word_too_short": "Aswanta 3 qillqakunata llamk'achiy.",
+  "wy_el_adult": "Kuraq runa kasqayki, manam hayka watayuq kasqaykichu",
+  "wy_el_apps": "LynkOmniwan yaykusqayki aplicacionkuna",
+  "wy_el_back": "Kaymanta {site} nisqaman kutinki.",
+  "wy_el_email": "Correo direccionniyki",
+  "wy_el_gets": "{app} nisqa imata chaskin",
+  "wy_el_language": "Rimayniyki",
+  "wy_el_name": "Rikuchina sutiyki",
+  "wy_el_needed": "Yaykunapaq necesario",
+  "wy_el_never": "Manam haykaqpas chaskinchu legal sutiykita, telefono yupaykita, nacesqayki punchawta nitaq contraseñaykita.",
+  "wy_el_none": "Manaraqmi huk aplicacionman LynkOmniwan yaykurqankichu.",
+  "wy_el_show": "Yaykuymanta huk qatinata rikuchiy",
+  "wy_el_signed": "{app} nisqaman yaykurqanki.",
+  "wy_el_stopped": "{app} manaña yaykuchisunkimanchu, chaytam willarqaku.",
+  "wy_el_team": "LynkOmni manaraqmi kay aplicacionta qawanchu, chaymi equipollan servichikunman.",
+  "wy_el_title": "LynkOmniwan {app} nisqaman yaykuy",
+  "wy_el_username": "Usuario sutiyki",
+  "wy_el_yes": "Arí, yaykuy",
+  "wy_su_act_elsewhere_sign_in": "huk aplicacionman yaykuy"
  }
 }

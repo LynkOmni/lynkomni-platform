@@ -329,6 +329,24 @@
   "wy_word_rule": "Từ 3 đến 30 chữ cái, chữ số hoặc dấu cách, bằng bất kỳ ngôn ngữ nào. Chữ hoa và chữ thường được giữ đúng như bạn gõ.",
   "wy_word_title": "Từ chống lừa đảo",
   "wy_word_too_long": "Dùng tối đa 30 chữ cái.",
-  "wy_word_too_short": "Dùng ít nhất 3 chữ cái."
+  "wy_word_too_short": "Dùng ít nhất 3 chữ cái.",
+  "wy_el_adult": "Rằng bạn là người trưởng thành, không bao giờ là tuổi của bạn",
+  "wy_el_apps": "Ứng dụng bạn đăng nhập bằng LynkOmni",
+  "wy_el_back": "Sau đó bạn quay lại {site}.",
+  "wy_el_email": "Địa chỉ email của bạn",
+  "wy_el_gets": "Những gì {app} nhận được",
+  "wy_el_language": "Ngôn ngữ của bạn",
+  "wy_el_name": "Tên hiển thị của bạn",
+  "wy_el_needed": "Cần để đăng nhập",
+  "wy_el_never": "Ứng dụng không bao giờ nhận được tên pháp lý, số điện thoại, ngày sinh hay mật khẩu của bạn.",
+  "wy_el_none": "Bạn chưa đăng nhập vào ứng dụng nào khác bằng LynkOmni.",
+  "wy_el_show": "Hiện một ví dụ đăng nhập",
+  "wy_el_signed": "Bạn đã đăng nhập vào {app}.",
+  "wy_el_stopped": "{app} không thể đăng nhập cho bạn nữa và đã được báo.",
+  "wy_el_team": "LynkOmni chưa kiểm tra ứng dụng này, nên chỉ nhóm của ứng dụng dùng được.",
+  "wy_el_title": "Đăng nhập vào {app} bằng LynkOmni",
+  "wy_el_username": "Tên người dùng của bạn",
+  "wy_el_yes": "Có, đăng nhập",
+  "wy_su_act_elsewhere_sign_in": "đăng nhập vào ứng dụng khác"
  }
 }

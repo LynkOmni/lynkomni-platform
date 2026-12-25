@@ -1179,9 +1179,9 @@
     {
      "id": "api_and_automation",
      "leader": "APIs and triggers on queues, statuses and SLAs",
-     "lynkomni": "Not yet: the contact centre's own API endpoints and automations (SLA at risk alerts, idle reminders) in catalog/apis.v1.json and catalog/automations.v1.json",
-     "built": false,
-     "where": "section 14",
+     "lynkomni": "Conversations, messages, queues with their waits and late replies, and people's statuses in the API; an app never answers over a person, notes and contacts never leave; a warning once when a reply is nearly late and once when it is late; one reminder to a quiet customer in the business's own words and open hours",
+     "built": true,
+     "where": "services/contact_centre.py, core/inbox.py; chat permissions in services/api_routes.py; automations chat-reply-due and chat-quiet-reminder",
      "build_in": "11"
     },
     {
@@ -3888,35 +3888,56 @@
     {
      "id": "spaces",
      "leader": "Spaces that group apps per team",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Spaces that gather what each team uses, with what waits for each person; a space never opens more than a role allows",
+     "built": true,
+     "where": "ts/src/studiolive.ts saveSpace, mySpaces, waiting; ts/src/studioview.ts ow_spaces, ow_people"
     },
     {
      "id": "low_code",
      "leader": "Low-code app builder (Zoho Creator, Odoo Studio)",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Own apps without code: tables, checked fields, exact formulas and totals, steps with approval by someone else, versions tried on every record before they go live; the same in the cloud and through the API, and a change starts a LynkFlow automation",
+     "built": true,
+     "where": "ts/src/studiolive.ts; ts/src/studioview.ts ow_use, ow_build; ts/src/studioflow.ts; core/studio.py; services/studio.py; catalog/studio.v1.json"
     },
     {
      "id": "marketplace_apps",
      "leader": "Marketplace of third-party apps",
-     "lynkomni": "Through LynkDev in section 11",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "LynkHub: apps are checked by people before they are listed and join with a yes for each permission",
+     "built": true,
+     "where": "core/hub.py, services/hub.py, ts/src/hubview.ts"
     },
     {
      "id": "agent_server",
      "leader": "An MCP server for agents across apps",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "One door for outside AI agents across the services, where every change waits for the person's yes",
+     "built": true,
+     "where": "ts/src/devdoor.ts, core/agent_door.py"
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
+   "johnny_tasks": [
+    "OPS-01",
+    "OPS-02",
+    "OPS-03",
+    "OPS-04",
+    "OPS-05",
+    "OPS-06",
+    "OPS-07",
+    "OPS-08",
+    "OPS-09",
+    "OPS-10",
+    "OPS-11",
+    "OPS-12",
+    "OPS-13",
+    "OPS-14",
+    "OPS-15",
+    "OPS-16",
+    "OPS-17",
+    "OPS-18",
+    "OPS-19",
+    "OPS-20"
+   ],
+   "status": "passed",
    "compared": "2026-12-18"
   },
   {
@@ -3934,7 +3955,7 @@
     {
      "id": "one_price",
      "leader": "All apps for one price",
-     "lynkomni": "One price for nine services and LynkOps, about 36% below buying them one by one",
+     "lynkomni": "One price for nine services and LynkOps: Pro is $81 a month, against $159 for the nine one by one",
      "built": true,
      "where": "services/billing.py SUITE_MEMBERS"
     },
@@ -3962,35 +3983,56 @@
     {
      "id": "studio",
      "leader": "Studio for custom screens and automations",
-     "lynkomni": "LynkFlow automations exist; a custom screen builder does not",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "The same app builder as LynkOps, beside LynkFlow's automations",
+     "built": true,
+     "where": "ts/src/studiolive.ts; ts/src/studioview.ts; catalog/studio.v1.json"
     },
     {
      "id": "app_store",
      "leader": "Tens of thousands of community apps",
-     "lynkomni": "Through LynkDev in section 11",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "LynkHub: apps are checked by people before they are listed and join with a yes for each permission; on leaving the data is deleted",
+     "built": true,
+     "where": "core/hub.py, services/hub.py, ts/src/hubview.ts"
     },
     {
      "id": "ecommerce",
      "leader": "eCommerce and website builder",
-     "lynkomni": "Storefront pages and LynkMarket in section 7",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Storefront pages with their own web address, LynkCart and LynkMarket",
+     "built": true,
+     "where": "services/market_pages.py, services/domains.py, services/cart.py, core/market.py"
     },
     {
      "id": "manufacturing",
      "leader": "Manufacturing",
-     "lynkomni": "Enterprise step 10 (ERP-06)",
-     "built": false,
-     "build_in": "10"
+     "lynkomni": "Bills of materials, standard cost, production orders, quality and variances in LynkStock",
+     "built": true,
+     "where": "ts/src/makinglive.ts, catalog/making.v1.json"
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
+   "johnny_tasks": [
+    "SUI-01",
+    "SUI-02",
+    "SUI-03",
+    "SUI-04",
+    "SUI-05",
+    "SUI-06",
+    "SUI-07",
+    "SUI-08",
+    "SUI-09",
+    "SUI-10",
+    "SUI-11",
+    "SUI-12",
+    "SUI-13",
+    "SUI-14",
+    "SUI-15",
+    "SUI-16",
+    "SUI-17",
+    "SUI-18",
+    "SUI-19",
+    "SUI-20"
+   ],
+   "status": "passed",
    "compared": "2026-12-18"
   },
   {
@@ -6058,8 +6100,9 @@
     {
      "id": "sign_in_elsewhere",
      "leader": "Signs people in to other companies' apps",
-     "lynkomni": "Not yet: sign in to other apps with LynkOmni, sharing only what the person agrees to",
+     "lynkomni": "In part: Continue with LynkOmni works in the cloud on the open standards, each app with its own number for a person, each fact with its own yes, apps told of a sign-out; its screens and button come next",
      "built": false,
+     "where": "identity/elsewhere.py, core/elsewhere.py",
      "build_in": "11"
     },
     {

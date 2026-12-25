@@ -805,6 +805,7 @@
   "write_message": "Write a message",
   "wrong_code": "Wrong code. Try again.",
   "your_data_yours": "Your data is yours. Export it at any time.",
-  "your_phone": "Your phone number"
+  "your_phone": "Your phone number",
+  "it_own_apps": "Own apps"
  }
 }

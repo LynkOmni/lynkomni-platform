@@ -329,6 +329,24 @@
   "wy_word_rule": "어떤 언어로든 글자, 숫자, 띄어쓰기 3~30자. 대문자와 소문자는 입력한 그대로 저장됩니다.",
   "wy_word_title": "사기 방지 단어",
   "wy_word_too_long": "30자 이하로 쓰세요.",
-  "wy_word_too_short": "3자 이상 쓰세요."
+  "wy_word_too_short": "3자 이상 쓰세요.",
+  "wy_el_adult": "성인이라는 사실만, 나이는 절대 아님",
+  "wy_el_apps": "LynkOmni로 로그인하는 앱",
+  "wy_el_back": "그다음 {site}(으)로 돌아갑니다.",
+  "wy_el_email": "내 이메일 주소",
+  "wy_el_gets": "{app}이(가) 받는 정보",
+  "wy_el_language": "내 언어",
+  "wy_el_name": "내 표시 이름",
+  "wy_el_needed": "로그인에 필요함",
+  "wy_el_never": "법적 이름, 전화번호, 생년월일, 비밀번호는 절대 전달되지 않습니다.",
+  "wy_el_none": "아직 LynkOmni로 다른 앱에 로그인한 적이 없습니다.",
+  "wy_el_show": "로그인 예시 보기",
+  "wy_el_signed": "{app}에 로그인했습니다.",
+  "wy_el_stopped": "{app}은(는) 더 이상 회원님을 로그인시킬 수 없으며 이 사실을 전달받았습니다.",
+  "wy_el_team": "LynkOmni가 아직 이 앱을 확인하지 않아 앱의 자체 팀만 사용할 수 있습니다.",
+  "wy_el_title": "LynkOmni로 {app}에 로그인",
+  "wy_el_username": "내 사용자 이름",
+  "wy_el_yes": "예, 로그인합니다",
+  "wy_su_act_elsewhere_sign_in": "다른 앱에 로그인"
  }
 }

@@ -329,6 +329,24 @@
   "wy_word_rule": "3 tot 30 letters, cijfers of spaties, in elke taal. Hoofdletters en kleine letters blijven precies zoals u ze typt.",
   "wy_word_title": "Antiphishingwoord",
   "wy_word_too_long": "Gebruik 30 letters of minder.",
-  "wy_word_too_short": "Gebruik minstens 3 letters."
+  "wy_word_too_short": "Gebruik minstens 3 letters.",
+  "wy_el_adult": "Dat je volwassen bent, nooit je leeftijd",
+  "wy_el_apps": "Apps waarbij je met LynkOmni inlogt",
+  "wy_el_back": "Hierna ga je terug naar {site}.",
+  "wy_el_email": "Je e-mailadres",
+  "wy_el_gets": "Wat {app} krijgt",
+  "wy_el_language": "Je taal",
+  "wy_el_name": "Je weergavenaam",
+  "wy_el_needed": "Nodig om in te loggen",
+  "wy_el_never": "De app krijgt nooit je wettelijke naam, telefoonnummer, geboortedatum of wachtwoord.",
+  "wy_el_none": "Je bent nog niet met LynkOmni bij een andere app ingelogd.",
+  "wy_el_show": "Toon een voorbeeld van inloggen",
+  "wy_el_signed": "Je bent ingelogd bij {app}.",
+  "wy_el_stopped": "{app} kan je niet meer inloggen en heeft bericht gekregen.",
+  "wy_el_team": "LynkOmni heeft deze app nog niet gecontroleerd, dus alleen het eigen team kan hem gebruiken.",
+  "wy_el_title": "Inloggen bij {app} met LynkOmni",
+  "wy_el_username": "Je gebruikersnaam",
+  "wy_el_yes": "Ja, inloggen",
+  "wy_su_act_elsewhere_sign_in": "bij een andere app in te loggen"
  }
 }

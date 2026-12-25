@@ -329,6 +329,24 @@
   "wy_word_rule": "Inyuguti, imibare cyangwa imyanya biri hagati ya 3 na 30, mu rurimi urwo ari rwo rwose. Inyuguti nkuru n'into zibikwa uko wazanditse neza.",
   "wy_word_title": "Ijambo rirwanya uburiganya",
   "wy_word_too_long": "Koresha inyuguti 30 cyangwa munsi.",
-  "wy_word_too_short": "Koresha nibura inyuguti 3."
+  "wy_word_too_short": "Koresha nibura inyuguti 3.",
+  "wy_el_adult": "Ko uri umuntu mukuru, ntabwo ari imyaka yawe",
+  "wy_el_apps": "Porogaramu winjiramo ukoresheje LynkOmni",
+  "wy_el_back": "Nyuma y'ibi usubira kuri {site}.",
+  "wy_el_email": "Aderesi ya imeyili yawe",
+  "wy_el_gets": "Ibyo {app} ihabwa",
+  "wy_el_language": "Ururimi rwawe",
+  "wy_el_name": "Izina ryawe rigaragara",
+  "wy_el_needed": "Bikenewe kugira ngo winjire",
+  "wy_el_never": "Ntihabwa na rimwe izina ryawe ryemewe n'amategeko, nimero ya telefoni, itariki y'amavuko cyangwa ijambo ry'ibanga.",
+  "wy_el_none": "Ntabwo urinjira mu yindi porogaramu ukoresheje LynkOmni.",
+  "wy_el_show": "Erekana urugero rwo kwinjira",
+  "wy_el_signed": "Winjiye muri {app}.",
+  "wy_el_stopped": "{app} ntishobora kongera kukwinjiza kandi yabimenyeshejwe.",
+  "wy_el_team": "LynkOmni ntiragenzura iyi porogaramu, bityo itsinda ryayo ni ryo ryonyine ryayikoresha.",
+  "wy_el_title": "Injira muri {app} ukoresheje LynkOmni",
+  "wy_el_username": "Izina ryawe ry'ukoresha",
+  "wy_el_yes": "Yego, injira",
+  "wy_su_act_elsewhere_sign_in": "winjire mu yindi porogaramu"
  }
 }

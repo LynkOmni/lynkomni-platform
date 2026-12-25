@@ -329,6 +329,24 @@
   "wy_word_rule": "ከ3 እስከ 30 ፊደሎች፣ ቁጥሮች ወይም ክፍተቶች፣ በማንኛውም ቋንቋ። ትላልቅ እና ትናንሽ ፊደሎች ልክ እንደጻፉት ይቀመጣሉ።",
   "wy_word_title": "የማጭበርበር መከላከያ ቃል",
   "wy_word_too_long": "30 ወይም ያነሱ ፊደላትን ይጠቀሙ።",
-  "wy_word_too_short": "ቢያንስ 3 ፊደላትን ይጠቀሙ።"
+  "wy_word_too_short": "ቢያንስ 3 ፊደላትን ይጠቀሙ።",
+  "wy_el_adult": "አዋቂ መሆንዎ ብቻ፣ ዕድሜዎ በፍጹም አይደለም",
+  "wy_el_apps": "በLynkOmni የሚገቡባቸው መተግበሪያዎች",
+  "wy_el_back": "ከዚህ በኋላ ወደ {site} ይመለሳሉ።",
+  "wy_el_email": "የኢሜይል አድራሻዎ",
+  "wy_el_gets": "{app} የሚያገኘው",
+  "wy_el_language": "ቋንቋዎ",
+  "wy_el_name": "የሚታየው ስምዎ",
+  "wy_el_needed": "ለመግባት ያስፈልጋል",
+  "wy_el_never": "ሕጋዊ ስምዎን፣ ስልክ ቁጥርዎን፣ የትውልድ ቀንዎን ወይም የይለፍ ቃልዎን በፍጹም አያገኝም።",
+  "wy_el_none": "እስካሁን በLynkOmni ወደ ሌላ መተግበሪያ አልገቡም።",
+  "wy_el_show": "የመግቢያ ናሙና አሳይ",
+  "wy_el_signed": "ወደ {app} ገብተዋል።",
+  "wy_el_stopped": "{app} ከእንግዲህ ሊያስገባዎ አይችልም፤ ይህም ተነግሮታል።",
+  "wy_el_team": "LynkOmni ይህን መተግበሪያ ገና አላረጋገጠም፤ ስለዚህ የራሱ ቡድን ብቻ ሊጠቀምበት ይችላል።",
+  "wy_el_title": "በLynkOmni ወደ {app} ይግቡ",
+  "wy_el_username": "የተጠቃሚ ስምዎ",
+  "wy_el_yes": "አዎ፣ ግባ",
+  "wy_su_act_elsewhere_sign_in": "ወደ ሌላ መተግበሪያ ለመግባት"
  }
 }

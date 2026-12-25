@@ -329,6 +329,24 @@
   "wy_word_rule": "3 sampai 30 huruf, angka, atau spasi, dalam bahasa apa pun. Huruf besar dan kecil disimpan persis seperti yang Anda ketik.",
   "wy_word_title": "Kata antipenipuan",
   "wy_word_too_long": "Gunakan 30 huruf atau kurang.",
-  "wy_word_too_short": "Gunakan paling sedikit 3 huruf."
+  "wy_word_too_short": "Gunakan paling sedikit 3 huruf.",
+  "wy_el_adult": "Bahwa Anda sudah dewasa, tidak pernah usia Anda",
+  "wy_el_apps": "Aplikasi yang Anda masuki dengan LynkOmni",
+  "wy_el_back": "Setelah ini Anda kembali ke {site}.",
+  "wy_el_email": "Alamat email Anda",
+  "wy_el_gets": "Yang diterima {app}",
+  "wy_el_language": "Bahasa Anda",
+  "wy_el_name": "Nama tampilan Anda",
+  "wy_el_needed": "Diperlukan untuk masuk",
+  "wy_el_never": "Aplikasi ini tidak pernah menerima nama resmi, nomor telepon, tanggal lahir, atau kata sandi Anda.",
+  "wy_el_none": "Anda belum masuk ke aplikasi lain dengan LynkOmni.",
+  "wy_el_show": "Tampilkan contoh masuk",
+  "wy_el_signed": "Anda sudah masuk ke {app}.",
+  "wy_el_stopped": "{app} tidak dapat lagi memasukkan Anda dan sudah diberi tahu.",
+  "wy_el_team": "LynkOmni belum memeriksa aplikasi ini, jadi hanya timnya sendiri yang dapat memakainya.",
+  "wy_el_title": "Masuk ke {app} dengan LynkOmni",
+  "wy_el_username": "Nama pengguna Anda",
+  "wy_el_yes": "Ya, masuk",
+  "wy_su_act_elsewhere_sign_in": "masuk ke aplikasi lain"
  }
 }

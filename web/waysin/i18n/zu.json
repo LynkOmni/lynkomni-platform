@@ -329,6 +329,24 @@
   "wy_word_rule": "Izinhlamvu, izinombolo noma izikhala ezi-3 kuya kwezingama-30, nganoma yiluphi ulimi. Izinhlamvu ezinkulu nezincane zigcinwa njengoba uzibhala.",
   "wy_word_title": "Igama lokuvimba inkohliso",
   "wy_word_too_long": "Sebenzisa izinhlamvu ezingu 30 noma ngaphansi.",
-  "wy_word_too_short": "Sebenzisa okungenani izinhlamvu ezingu 3."
+  "wy_word_too_short": "Sebenzisa okungenani izinhlamvu ezingu 3.",
+  "wy_el_adult": "Ukuthi ungumuntu omdala, hhayi iminyaka yakho nanini",
+  "wy_el_apps": "Izinhlelo zokusebenza ongena kuzo nge-LynkOmni",
+  "wy_el_back": "Ngemva kwalokhu ubuyela ku-{site}.",
+  "wy_el_email": "Ikheli lakho le-imeyili",
+  "wy_el_gets": "Lokho okutholwa yi-{app}",
+  "wy_el_language": "Ulimi lwakho",
+  "wy_el_name": "Igama lakho elibonakalayo",
+  "wy_el_needed": "Kuyadingeka ukuze ungene",
+  "wy_el_never": "Ayilitholi nanini igama lakho elisemthethweni, inombolo yocingo, usuku lokuzalwa noma iphasiwedi.",
+  "wy_el_none": "Awukangeni kolunye uhlelo lokusebenza nge-LynkOmni.",
+  "wy_el_show": "Bonisa isibonelo sokungena",
+  "wy_el_signed": "Ungenile ku-{app}.",
+  "wy_el_stopped": "I-{app} ayisakwazi ukukungenisa futhi yazisiwe.",
+  "wy_el_team": "I-LynkOmni ayikaluhloli lolu hlelo lokusebenza, ngakho ithimba lalo kuphela elingalusebenzisa.",
+  "wy_el_title": "Ngena ku-{app} nge-LynkOmni",
+  "wy_el_username": "Igama lakho lomsebenzisi",
+  "wy_el_yes": "Yebo, ngena",
+  "wy_su_act_elsewhere_sign_in": "ungene kolunye uhlelo lokusebenza"
  }
 }

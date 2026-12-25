@@ -1,0 +1,143 @@
+"""LynkChat's contact centre in the cloud (build section 11; rules core/inbox.py and catalog/service.v1.json): each business's conversations, queues,
+people and service levels, the same on every device and through the API.
+
+Rules kept here: an event says only that a conversation was opened, written in or closed, with a fingerprint of the words, never the words; an app
+answers a customer only while no person has the conversation, and otherwise leaves a note; what an app reads has no notes, contacts, card numbers or
+codes in it; an alert names the conversation, never the customer or what was said."""
+import hashlib, re, time
+
+from core import inbox as I
+from core.api_fields import CHAT
+from identity.arrive_safe import uuid7
+
+APP = "app"
+SAYS = {**CHAT["says"], "conversation": "there is no such conversation", "with_person": "a person is answering this customer: leave a note for them instead (kind note)", "state": "a conversation never goes back to new", "agent": "there is no such person"}
+minute = lambda t: int(t // 60)
+
+
+def cleared(text):
+    """Emails and long numbers taken out of what an app reads: contacts have their own permission. An order number keeps its letters."""
+    return re.sub(r"(?<![A-Za-z0-9-])\+?\d(?:[\s().-]?\d){6,}(?![A-Za-z0-9])", "••••", re.sub(r"\S+@\S+", "••••", text))
+
+
+class Centre(I.Inbox):
+    """One business's inbox: the same engine, with the platform's own ids for what is kept and told."""
+    def _id(s, p): return uuid7() if p in ("cv", "m") else super()._id(p)
+
+
+class ContactCentre:
+    def __init__(s, p):
+        s.p, s.boxes, s.reminders, s.told = p, {}, {}, set()
+    def of(s, m):
+        if m not in s.boxes: s.boxes[m] = Centre()
+        return s.boxes[m]
+    def _event(s, m, type_, **x): s.p.c.store.append(m, "server", type_, x)
+    def _said(s, m, conv, author, r):
+        """A new message is told as a fact with its fingerprint; a repeat told nothing."""
+        msg = s.of(m).by_msg[r["id"]]
+        if msg["kind"] == "public": s._event(m, "MessagePosted", message_id=r["id"], conversation_id=conv, author=author, body="text", masked=bool(r.get("masked")), content_sha256=hashlib.sha256(msg["text"].encode()).hexdigest())
+
+    # ---- customers
+    def receive(s, m, channel, customer, text, lang="en", subject="", priority=None, ref=None, conv=None, now=None):
+        """A customer writes: into their conversation when it is named, or into a new one. The channel's own number (ref) twice is one message."""
+        b, at = s.of(m), minute(time.time() if now is None else now)
+        if not str(text).strip(): raise ValueError("empty")
+        had = b.refs.get((channel, ref)) if ref else None
+        if had: return {"id": had["id"], "conv": had["conv"], "ok": True}
+        before = set(b.convs)
+        if conv is None:
+            o = b.open(channel, customer, m, lang, subject, at, priority or "normal")
+            if not o["ok"]: raise ValueError(o["why"])
+            conv = o["id"]
+        elif conv not in b.convs: raise KeyError("there is no such record")
+        r = b.from_customer(conv, text, at, channel, ref)
+        for c in [c for c in b.convs if c not in before]: s._event(m, "ConversationOpened", conversation_id=c, kind="customer_business", opened_by="customer")
+        s._said(m, r["conv"], "customer", r); b.route(at); return r
+
+    # ---- people and apps
+    def taken(s, m, conv, at):
+        """Does a person have it: assigned, offered, being looked at, or already answered by one? What an app or the assistant wrote does not count."""
+        b = s.of(m); c = b.convs[conv]
+        return bool(c["assignee"] or c["offered"] or b._answering(conv, APP, at) or any(x["kind"] == "public" and not x["from_customer"] and x["author"] not in (APP, I.ASSISTANT) for x in b.of(conv)))
+    def answer(s, m, conv, person, text, kind="public", confirm=False, seen=None, now=None):
+        b, at = s.of(m), minute(time.time() if now is None else now)
+        if person == APP and kind == "public" and conv in b.convs and s.taken(m, conv, at): raise ValueError("with_person")
+        r = b.write(conv, person, kind, text, at, confirm, seen)
+        if r["ok"]: s._said(m, conv, "business", r)
+        elif person == APP: raise (KeyError("there is no such record") if r["why"] == "conversation" else ValueError(r["why"]))
+        return r
+    def move(s, m, conv, by, state=None, tags=None, group=None, note=None, now=None):
+        """A new state, more tags, or another group with a note. Checked whole before anything changes."""
+        b, at = s.of(m), minute(time.time() if now is None else now); c = b.convs.get(conv)
+        if not c: raise KeyError("there is no such record")
+        if state and c["state"] == "closed": raise ValueError("closed")
+        if state == "closed" and c["state"] != "solved": raise ValueError("solve_first")
+        if state == "new": raise ValueError("state")
+        if group and not (note or "").strip(): raise ValueError("note")
+        if group and not any(not a["gone"] and group in a["groups"] for a in b.agents.values()): raise ValueError("group")
+        if (group or note) and c["state"] == "closed": raise ValueError("closed")
+        if note:
+            r = b.write(conv, by, "note", note, at)
+            if not r["ok"]: raise ValueError(r["why"])
+        if group: c["group"] = c["handed"] = group; b._give(c, None); c["declined"] = []; c["waiting_since"] = at; b._mark(c, at, "transferred", by); s._event(m, "ConversationHandedOver", conversation_id=conv, **{"from": "staff", "to": "staff"})
+        if tags: b.tag(conv, tags)
+        if state:
+            b.set_state(conv, state, by, at)
+            if state == "closed": s._event(m, "ConversationClosed", conversation_id=conv, reason="solved")
+        b.route(at); return c
+    def status(s, m, person, status, custom=None, now=None):
+        b, at = s.of(m), minute(time.time() if now is None else now)
+        if person not in b.agents or b.agents[person]["gone"]: raise KeyError("there is no such record")
+        r = b.set_status(person, status, at, custom)
+        if not r["ok"]: raise ValueError(r["why"])
+        b.route(at); return s.person(m, person, now)
+
+    # ---- what the API shows
+    def shown(s, m, c, now=None, words=False):
+        b, at = s.of(m), minute(time.time() if now is None else now); t = b.reply(c, at); q = b.queue_for(c)
+        out = {"id": c["id"], "channel": c["channel"], "lang": c["lang"], "state": c["state"], "priority": c["priority"], "tags": list(c["tags"]), "queue": q["id"] if q else c["handed"] or "standard", "customer": c["customer"], "with_person": s.taken(m, c["id"], at), "unanswered": len(b.unanswered(c["id"])),
+               "opened_at": c["opened"] * 60, "last_at": c["last"] * 60, "reply": t["state"] if t else None, "reply_due_at": t["due"] * 60 if t and t["due"] is not None else None, "messages": None}
+        if words: out["messages"] = [{"id": x["id"], "by": "customer" if x["from_customer"] else "assistant" if x["author"] == I.ASSISTANT else "app" if x["author"] == APP else "business", "text": cleared(x["text"]), "at": x["at"] * 60} for x in b.customer_view(c["id"])]
+        return out
+    def queues(s, m, now=None): return [{"id": q["id"], "name": q["name"] or "Standard", "waiting": q["waiting"], "offered": q["offered"], "longest_minutes": q["longest"], "at_risk": q["at_risk"], "missed": q["missed"]} for q in s.of(m).board(minute(time.time() if now is None else now))["queues"]]
+    def people(s, m, now=None): return [{k: a[k] for k in ("id", "status", "custom", "load", "capacity")} for a in s.of(m).board(minute(time.time() if now is None else now))["agents"]]
+    def person(s, m, id_, now=None): return next((a for a in s.people(m, now) if a["id"] == id_), {"id": id_, "status": s.of(m).agents[id_]["status"], "custom": s.of(m).agents[id_]["custom"], "load": 0, "capacity": 0})
+
+    # ---- the two automations
+    def set_reminder(s, m, by, saved, after_minutes=None):
+        """An owner or a lead chooses the saved reply a quiet customer gets, and after how long."""
+        b = s.of(m); n = I.CC["reminder"]["after_minutes"] if after_minutes is None else after_minutes
+        if not b._lead(by): raise PermissionError("an owner or a lead chooses the reminder")
+        r = next((x for x in b.saved if x["id"] == saved and x["owner"] is None), None)
+        if not r or any(I.LEFT.search(x) for x in (r["text"], *r["variants"].values())): raise ValueError("choose one of the team's saved replies with nothing left to fill in")
+        if not isinstance(n, int) or isinstance(n, bool) or not 60 <= n <= 43200: raise ValueError("between an hour and 30 days")
+        s.reminders[m] = {"saved": saved, "after": n}
+    def due(s, m, now):
+        """Replies that are nearly late or late: each told once for its clock, to the person who has it or to the leads."""
+        b, at, out = s.of(m), minute(now), []
+        for c in b.convs.values():
+            t = b.reply(c, at)
+            if not t or t["state"] not in ("at_risk", "missed") or (key := (m, c["id"], t["metric"], t["start"], t["state"])) in s.told: continue
+            s.told.add(key); to = [c["assignee"]] if c["assignee"] else [a["id"] for a in b.agents.values() if a["role"] in ("lead", "admin") and not a["gone"]]
+            s._event(m, "AlertSent", kind="chat_reply_" + ("late" if t["state"] == "missed" else "due"), ref=c["id"], detail={"to": to, "metric": t["metric"], "minutes": t["elapsed"], "target": t["target"]}, by_automation="chat-reply-due"); out.append(c["id"])
+        return out
+    def remind(s, m, now):
+        b, at, r, out = s.of(m), minute(now), s.reminders.get(m), []
+        if not r: return out
+        for c in list(b.convs.values()):
+            if c["state"] != "pending" or at - c["last"] < r["after"]: continue
+            f = b.fill(r["saved"], {}, c["lang"]); x = b.remind(c["id"], f["text"], at) if f["ok"] else f
+            if x["ok"]: s._said(m, c["id"], "assistant", x); out.append(c["id"])
+        return out
+
+
+def register(flow, p):
+    k = p.contact
+
+    def reply_due(f, m, pl, now):
+        ids = k.due(m, now) if m in k.boxes else []; return {"conversations": ids, "why": "a customer's reply is nearly late or late"} if ids else None
+
+    def quiet(f, m, pl, now):
+        ids = k.remind(m, now) if m in k.boxes else []; return {"conversations": ids, "why": "the customer stayed quiet, so your own reminder went out once"} if ids else None
+    flow.handle("chat-reply-due", reply_due); flow.handle("chat-quiet-reminder", quiet)
+    flow.on_tick.append(lambda kind, subjects, now: [k.boxes[m].tick(minute(now)) for m in subjects if m in k.boxes] and [] if kind == "minutely" else [])

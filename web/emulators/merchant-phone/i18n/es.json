@@ -805,6 +805,7 @@
   "write_message": "Escriba un mensaje",
   "wrong_code": "Código incorrecto. Inténtelo de nuevo.",
   "your_data_yours": "Sus datos son suyos. Expórtelos cuando quiera.",
-  "your_phone": "Su número de teléfono"
+  "your_phone": "Su número de teléfono",
+  "it_own_apps": "Aplicaciones propias"
  }
 }

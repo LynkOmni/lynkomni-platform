@@ -329,6 +329,24 @@
   "wy_word_rule": "Lẹ́tà, nọ́ńbà tàbí àlàfo láti 3 sí 30, ní èdè èyíkéyìí. A máa ń pa àwọn lẹ́tà ńlá àti kékeré mọ́ gẹ́gẹ́ bí ẹ ṣe tẹ̀ wọ́n.",
   "wy_word_title": "Ọ̀rọ̀ ìdènà jìbìtì",
   "wy_word_too_long": "Ẹ lo lẹ́tà 30 tàbí kò tó bẹ́ẹ̀.",
-  "wy_word_too_short": "Ẹ lo ó kéré tán lẹ́tà 3."
+  "wy_word_too_short": "Ẹ lo ó kéré tán lẹ́tà 3.",
+  "wy_el_adult": "Pé o jẹ́ àgbàlagbà, kì í ṣe ọjọ́ orí rẹ láé",
+  "wy_el_apps": "Àwọn áàpù tí o ń wọlé sí pẹ̀lú LynkOmni",
+  "wy_el_back": "Lẹ́yìn èyí, o máa padà sí {site}.",
+  "wy_el_email": "Àdírẹ́sì ímeèlì rẹ",
+  "wy_el_gets": "Ohun tí {app} máa gbà",
+  "wy_el_language": "Èdè rẹ",
+  "wy_el_name": "Orúkọ ìfihàn rẹ",
+  "wy_el_needed": "A nílò rẹ̀ láti wọlé",
+  "wy_el_never": "Kò ní gba orúkọ òfin rẹ, nọ́mbà fóònù, ọjọ́ ìbí tàbí ọ̀rọ̀ aṣínà rẹ láé.",
+  "wy_el_none": "O kò tíì wọlé sí áàpù mìíràn pẹ̀lú LynkOmni.",
+  "wy_el_show": "Fi àpẹẹrẹ wíwọlé hàn",
+  "wy_el_signed": "O ti wọlé sí {app}.",
+  "wy_el_stopped": "{app} kò lè mú ọ wọlé mọ́, a sì ti sọ fún un.",
+  "wy_el_team": "LynkOmni kò tíì yẹ áàpù yìí wò, nítorí náà ẹgbẹ́ rẹ̀ nìkan ló lè lò ó.",
+  "wy_el_title": "Wọlé sí {app} pẹ̀lú LynkOmni",
+  "wy_el_username": "Orúkọ olùmúlò rẹ",
+  "wy_el_yes": "Bẹ́ẹ̀ ni, wọlé",
+  "wy_su_act_elsewhere_sign_in": "wọlé sí áàpù mìíràn"
  }
 }

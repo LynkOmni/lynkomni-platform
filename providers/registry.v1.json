@@ -591,6 +591,10 @@
     {
      "file": "services/emails.py",
      "token": "SandboxEmailDoor"
+    },
+    {
+     "file": "services/message_care.py",
+     "token": "SandboxMailReports"
     }
    ],
    "when_off": {

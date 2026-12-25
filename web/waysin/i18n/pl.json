@@ -329,6 +329,24 @@
   "wy_word_rule": "Od 3 do 30 liter, cyfr lub spacji, w dowolnym języku. Wielkie i małe litery zostają dokładnie tak, jak je wpiszesz.",
   "wy_word_title": "Słowo chroniące przed oszustwami",
   "wy_word_too_long": "Użyj najwyżej 30 liter.",
-  "wy_word_too_short": "Użyj co najmniej 3 liter."
+  "wy_word_too_short": "Użyj co najmniej 3 liter.",
+  "wy_el_adult": "Że jesteś osobą dorosłą, nigdy Twój wiek",
+  "wy_el_apps": "Aplikacje, do których logujesz się przez LynkOmni",
+  "wy_el_back": "Potem wrócisz do {site}.",
+  "wy_el_email": "Twój adres e-mail",
+  "wy_el_gets": "Co otrzymuje {app}",
+  "wy_el_language": "Twój język",
+  "wy_el_name": "Twoja nazwa wyświetlana",
+  "wy_el_needed": "Potrzebne do logowania",
+  "wy_el_never": "Aplikacja nigdy nie otrzyma Twojego imienia i nazwiska z dokumentu, numeru telefonu, daty urodzenia ani hasła.",
+  "wy_el_none": "Nie logujesz się jeszcze do żadnej innej aplikacji przez LynkOmni.",
+  "wy_el_show": "Pokaż przykład logowania",
+  "wy_el_signed": "Zalogowano do {app}.",
+  "wy_el_stopped": "{app} nie może już Cię logować i otrzymuje o tym wiadomość.",
+  "wy_el_team": "LynkOmni nie sprawdziło jeszcze tej aplikacji, więc może jej używać tylko jej własny zespół.",
+  "wy_el_title": "Zaloguj się do {app} przez LynkOmni",
+  "wy_el_username": "Twoja nazwa użytkownika",
+  "wy_el_yes": "Tak, zaloguj",
+  "wy_su_act_elsewhere_sign_in": "zalogować się do innej aplikacji"
  }
 }

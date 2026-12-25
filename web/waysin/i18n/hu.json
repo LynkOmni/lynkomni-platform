@@ -329,6 +329,24 @@
   "wy_word_rule": "3–30 betű, szám vagy szóköz, bármilyen nyelven. A kis- és nagybetűket pontosan úgy őrizzük meg, ahogy beírja.",
   "wy_word_title": "Adathalászat elleni szó",
   "wy_word_too_long": "Legfeljebb 30 karaktert használjon.",
-  "wy_word_too_short": "Legalább 3 karaktert használjon."
+  "wy_word_too_short": "Legalább 3 karaktert használjon.",
+  "wy_el_adult": "Hogy Ön nagykorú, az életkorát soha",
+  "wy_el_apps": "Alkalmazások, amelyekbe a LynkOmni segítségével jelentkezik be",
+  "wy_el_back": "Ezután visszatér ide: {site}.",
+  "wy_el_email": "Az Ön e-mail-címe",
+  "wy_el_gets": "Amit ez az alkalmazás kap: {app}",
+  "wy_el_language": "Az Ön nyelve",
+  "wy_el_name": "Az Ön megjelenített neve",
+  "wy_el_needed": "A bejelentkezéshez szükséges",
+  "wy_el_never": "Soha nem kapja meg a hivatalos nevét, a telefonszámát, a születési dátumát vagy a jelszavát.",
+  "wy_el_none": "Még nem jelentkezett be más alkalmazásba a LynkOmni segítségével.",
+  "wy_el_show": "Minta bejelentkezés megjelenítése",
+  "wy_el_signed": "Bejelentkezett ide: {app}.",
+  "wy_el_stopped": "Ez az alkalmazás már nem tudja bejelentkeztetni Önt, és értesítést kapott erről: {app}.",
+  "wy_el_team": "A LynkOmni még nem ellenőrizte ezt az alkalmazást, ezért csak a saját csapata használhatja.",
+  "wy_el_title": "Bejelentkezés ide: {app}, a LynkOmni segítségével",
+  "wy_el_username": "Az Ön felhasználóneve",
+  "wy_el_yes": "Igen, bejelentkezem",
+  "wy_su_act_elsewhere_sign_in": "bejelentkezz egy másik alkalmazásba"
  }
 }

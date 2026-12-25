@@ -10,7 +10,7 @@ from core import api_fields as F, developers as D, practice as P
 A = D.REG["door"]
 META, NEW, OLD = "io.modelcontextprotocol/", A["versions"][0], A["versions"][1:]
 FIELDS = {"type": "object", "description": "Fields of the record. Whole numbers only: money in its smallest unit.", "additionalProperties": {"type": ["string", "integer", "boolean", "null", "array", "object"]}, "minProperties": 1, "maxProperties": P.P["fields"]}
-KIND = {"text": "string", "day": "string", "whole": "integer", "money": "integer", "list": "array", "object": "object"}
+KIND = {"text": "string", "day": "string", "whole": "integer", "money": "integer", "yesno": "boolean", "list": "array", "object": "object"}
 def fields_of(full, changing=False):
     """The fields this permission takes, named one by one so an agent knows what to send; free when no list is published yet."""
     want = F.F["changes" if changing else "takes"].get(full)

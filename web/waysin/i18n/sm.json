@@ -329,6 +329,24 @@
   "wy_word_rule": "3 i le 30 mataitusi, numera poʻo avanoa, i soʻo se gagana. E teuina mataitusi tetele ma laiti e pei lava ona e tusia.",
   "wy_word_title": "Upu tetee i le faʻaʻoleʻole",
   "wy_word_too_long": "Faʻaaoga le sili atu i le 30 mataitusi.",
-  "wy_word_too_short": "Faʻaaoga le itiiti ifo i le 3 mataitusi."
+  "wy_word_too_short": "Faʻaaoga le itiiti ifo i le 3 mataitusi.",
+  "wy_el_adult": "O oe o se tagata matua, ae lē o lou matua lava",
+  "wy_el_apps": "Polokalama e te saini ai ma le LynkOmni",
+  "wy_el_back": "A maeʻa lenei e te toe foʻi i le {site}.",
+  "wy_el_email": "Lau tuatusi imeli",
+  "wy_el_gets": "Mea e maua e le {app}",
+  "wy_el_language": "Lau gagana",
+  "wy_el_name": "Lou igoa faʻaali",
+  "wy_el_needed": "E manaʻomia e saini ai",
+  "wy_el_never": "E lē maua lava lou igoa faʻaletulafono, numera telefoni, aso fanau poʻo le upu faʻataga.",
+  "wy_el_none": "E te leʻi saini i se isi polokalama ma le LynkOmni.",
+  "wy_el_show": "Faʻaali se faʻataʻitaʻiga o le saini",
+  "wy_el_signed": "Ua e saini i totonu o le {app}.",
+  "wy_el_stopped": "E lē toe mafai e le {app} ona saini oe i totonu ma ua logoina.",
+  "wy_el_team": "E leʻi siakiina e LynkOmni lenei polokalama, o lea e naʻo lana lava ʻau e mafai ona faʻaaogaina.",
+  "wy_el_title": "Saini i totonu o le {app} ma le LynkOmni",
+  "wy_el_username": "Lou igoa faʻaaoga",
+  "wy_el_yes": "Ioe, saini i totonu",
+  "wy_su_act_elsewhere_sign_in": "saini i se isi polokalama"
  }
 }

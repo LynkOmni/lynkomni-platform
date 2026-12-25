@@ -606,7 +606,9 @@
   "/health/ward/patient",
   "/health/ward/round",
   "/health/ward/dose",
-  "/health/ward/shift"
+  "/health/ward/shift",
+  "/business/apps",
+  "/external/business/apps"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -678,7 +680,8 @@
   "/health/card",
   "/health/sharing",
   "/health/looks",
-  "/learning"
+  "/learning",
+  "/authorize"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -780,6 +783,7 @@
    "/marketing/campaigns",
    "/loyalty",
    "/assistant",
+   "/business/apps",
    "/business/automations",
    "/business/automations/history",
    "/business/plans",

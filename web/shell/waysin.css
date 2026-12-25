@@ -18,6 +18,8 @@
 .wy-date-part:has(input[maxlength="4"]) { flex-grow: 1.6; }
 .wy-date-part input { box-sizing: border-box; inline-size: 100%; min-block-size: 48px; padding-inline: 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 400 16px var(--font-body); text-align: center; }
 .wy-check { display: flex; align-items: center; gap: 8px; min-block-size: 44px; overflow-wrap: anywhere; }
+.wy-rows li > .wy-el { flex: 1 1 100%; }   /* Continue with LynkOmni: the tick, then the fact and what would be given */
+.ebx + .wy-el-head { margin-block-start: 12px; }
 .wy-check input { inline-size: 20px; block-size: 20px; flex: none; margin: 0; }
 .wy-ways, .wy-btns, .wy-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .wy-ways > button, .wy-btns > button, .wy-links > button, .wy > button { white-space: normal; overflow-wrap: break-word; max-inline-size: 100%; }

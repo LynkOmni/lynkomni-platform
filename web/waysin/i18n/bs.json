@@ -329,6 +329,24 @@
   "wy_word_rule": "Od 3 do 30 slova, brojeva ili razmaka, na bilo kojem jeziku. Velika i mala slova čuvaju se tačno kako ih upišete.",
   "wy_word_title": "Riječ protiv krađe identiteta",
   "wy_word_too_long": "Koristite najviše 30 znakova.",
-  "wy_word_too_short": "Koristite najmanje 3 znaka."
+  "wy_word_too_short": "Koristite najmanje 3 znaka.",
+  "wy_el_adult": "Da ste punoljetni, ali nikada vaše godine",
+  "wy_el_apps": "Aplikacije u koje se prijavljujete putem LynkOmni",
+  "wy_el_back": "Nakon ovoga vraćate se na {site}.",
+  "wy_el_email": "Vaša adresa e-pošte",
+  "wy_el_gets": "Šta dobija {app}",
+  "wy_el_language": "Vaš jezik",
+  "wy_el_name": "Vaše prikazno ime",
+  "wy_el_needed": "Potrebno za prijavu",
+  "wy_el_never": "Aplikacija nikada ne dobija vaše službeno ime, broj telefona, datum rođenja ili lozinku.",
+  "wy_el_none": "Još se niste prijavili u drugu aplikaciju putem LynkOmni.",
+  "wy_el_show": "Prikaži primjer prijave",
+  "wy_el_signed": "Prijavljeni ste u {app}.",
+  "wy_el_stopped": "{app} vas više ne može prijaviti i o tome je obaviještena.",
+  "wy_el_team": "LynkOmni još nije provjerio ovu aplikaciju, pa je može koristiti samo njen tim.",
+  "wy_el_title": "Prijava u {app} putem LynkOmni",
+  "wy_el_username": "Vaše korisničko ime",
+  "wy_el_yes": "Da, prijavi me",
+  "wy_su_act_elsewhere_sign_in": "pristupiti drugoj aplikaciji"
  }
 }

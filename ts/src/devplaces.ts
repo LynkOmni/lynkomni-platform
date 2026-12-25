@@ -50,7 +50,7 @@ export function devFieldsProblem(fields: unknown): DevPlaceWhy | null {
   const bad = (v: unknown, deep: number): DevPlaceWhy | null => {
     if (--left < 0 || deep > DP_R.deep || v === undefined || (typeof v === "number" && !Number.isSafeInteger(v)) || (typeof v === "string" && [...v].length > DP_R.longest_text)) return "too_big";
     if (Array.isArray(v)) { for (const x of v) { const w = bad(x, deep + 1); if (w) return w; } return null; }
-    if (v && typeof v === "object") { for (const [k, x] of Object.entries(v)) { const w = [...k].length > 60 ? "too_big" : devLooksLikeCard(k) ? "practice_only" : bad(x, deep + 1); if (w) return w; } return null; }
+    if (v && typeof v === "object") { for (const [k, x] of Object.entries(v)) { const w = [...k].length > 60 ? "too_big" : devLooksLikeCard(k) ? "practice_only" : k === "barcode" && typeof x === "string" && x.length <= 13 ? null : bad(x, deep + 1); if (w) return w; } return null; }
     return (typeof v === "string" || typeof v === "number") && devLooksLikeCard(String(v)) ? "practice_only" : null;
   };
   return bad(fields, 0);

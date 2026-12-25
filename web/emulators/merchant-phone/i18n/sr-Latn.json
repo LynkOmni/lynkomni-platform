@@ -805,6 +805,7 @@
   "write_message": "Napišite poruku",
   "wrong_code": "Pogrešan kod. Pokušajte ponovo.",
   "your_data_yours": "Vaši podaci su vaši. Izvezite ih bilo kada.",
-  "your_phone": "Vaš broj telefona"
+  "your_phone": "Vaš broj telefona",
+  "it_own_apps": "Sopstvene aplikacije"
  }
 }

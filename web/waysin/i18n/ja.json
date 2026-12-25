@@ -329,6 +329,24 @@
   "wy_word_rule": "3〜30文字の文字、数字、スペースで、どの言語でも使えます。大文字と小文字は入力したとおりに保存されます。",
   "wy_word_title": "詐欺対策の合言葉",
   "wy_word_too_long": "30 文字以内にしてください。",
-  "wy_word_too_short": "3 文字以上にしてください。"
+  "wy_word_too_short": "3 文字以上にしてください。",
+  "wy_el_adult": "成人であることだけ。年齢は渡しません",
+  "wy_el_apps": "LynkOmniでサインインするアプリ",
+  "wy_el_back": "このあと{site}に戻ります。",
+  "wy_el_email": "あなたのメールアドレス",
+  "wy_el_gets": "{app}が受け取るもの",
+  "wy_el_language": "あなたの言語",
+  "wy_el_name": "あなたの表示名",
+  "wy_el_needed": "サインインに必要",
+  "wy_el_never": "法的な氏名、電話番号、生年月日、パスワードは決して渡されません。",
+  "wy_el_none": "LynkOmniでほかのアプリにサインインしたことはまだありません。",
+  "wy_el_show": "サインインの見本を表示",
+  "wy_el_signed": "{app}にサインインしました。",
+  "wy_el_stopped": "{app}はもうあなたをサインインさせることができず、そのことが伝えられました。",
+  "wy_el_team": "LynkOmniはまだこのアプリを確認していないため、アプリ自身のチームだけが使えます。",
+  "wy_el_title": "LynkOmniで{app}にサインイン",
+  "wy_el_username": "あなたのユーザー名",
+  "wy_el_yes": "はい、サインインします",
+  "wy_su_act_elsewhere_sign_in": "ほかのアプリへのサインイン"
  }
 }

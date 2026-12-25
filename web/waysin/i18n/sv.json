@@ -329,6 +329,24 @@
   "wy_word_rule": "3 till 30 bokstäver, siffror eller mellanslag, på vilket språk som helst. Stora och små bokstäver sparas exakt som du skriver dem.",
   "wy_word_title": "Antinätfiskeord",
   "wy_word_too_long": "Använd högst 30 tecken.",
-  "wy_word_too_short": "Använd minst 3 tecken."
+  "wy_word_too_short": "Använd minst 3 tecken.",
+  "wy_el_adult": "Att du är vuxen, aldrig din ålder",
+  "wy_el_apps": "Appar du loggar in på med LynkOmni",
+  "wy_el_back": "Efter detta går du tillbaka till {site}.",
+  "wy_el_email": "Din e-postadress",
+  "wy_el_gets": "Det här får {app}",
+  "wy_el_language": "Ditt språk",
+  "wy_el_name": "Ditt visningsnamn",
+  "wy_el_needed": "Behövs för att logga in",
+  "wy_el_never": "Appen får aldrig ditt juridiska namn, telefonnummer, födelsedatum eller lösenord.",
+  "wy_el_none": "Du har inte loggat in på någon annan app med LynkOmni ännu.",
+  "wy_el_show": "Visa ett exempel på inloggning",
+  "wy_el_signed": "Du är inloggad på {app}.",
+  "wy_el_stopped": "{app} kan inte längre logga in dig och har fått veta det.",
+  "wy_el_team": "LynkOmni har inte kontrollerat den här appen ännu, så bara dess eget team kan använda den.",
+  "wy_el_title": "Logga in på {app} med LynkOmni",
+  "wy_el_username": "Ditt användarnamn",
+  "wy_el_yes": "Ja, logga in",
+  "wy_su_act_elsewhere_sign_in": "logga in på en annan app"
  }
 }

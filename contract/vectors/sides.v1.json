@@ -1441,6 +1441,14 @@
   {
    "address": "app.lynkomni.com/business",
    "side": "internal"
+  },
+  {
+   "address": "/business/apps",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/apps",
+   "side": "external"
   }
  ],
  "kinds": [
@@ -2803,6 +2811,14 @@
   {
    "path": "/health/ward/shift",
    "kind": "workspace_only"
+  },
+  {
+   "path": "/business/apps",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/apps",
+   "kind": "mirrored"
   }
  ],
  "twins": [
@@ -2945,6 +2961,10 @@
   {
    "workspace": "/assistant",
    "storefront": "/external/assistant"
+  },
+  {
+   "workspace": "/business/apps",
+   "storefront": "/external/business/apps"
   },
   {
    "workspace": "/business/automations",

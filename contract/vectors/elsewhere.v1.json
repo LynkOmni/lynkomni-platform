@@ -1,0 +1,185 @@
+{
+ "$note": "Written by tools/elsewhere_vectors.py. Never edit by hand.",
+ "redirects": [
+  {
+   "url": "https://app.example.com/back",
+   "test": false,
+   "ok": true
+  },
+  {
+   "url": "https://app.example.com/back",
+   "test": true,
+   "ok": true
+  },
+  {
+   "url": "https://app.example.com/back?x=1",
+   "test": false,
+   "ok": true
+  },
+  {
+   "url": "https://app.example.com/back?x=1",
+   "test": true,
+   "ok": true
+  },
+  {
+   "url": "https://app.example.com",
+   "test": false,
+   "ok": true
+  },
+  {
+   "url": "https://app.example.com",
+   "test": true,
+   "ok": true
+  },
+  {
+   "url": "http://app.example.com/x",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "http://app.example.com/x",
+   "test": true,
+   "ok": false
+  },
+  {
+   "url": "http://localhost:3000/back",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "http://localhost:3000/back",
+   "test": true,
+   "ok": true
+  },
+  {
+   "url": "http://127.0.0.1/back",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "http://127.0.0.1/back",
+   "test": true,
+   "ok": true
+  },
+  {
+   "url": "http://localhost.evil.example/x",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "http://localhost.evil.example/x",
+   "test": true,
+   "ok": false
+  },
+  {
+   "url": "https://localhost/x",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "https://localhost/x",
+   "test": true,
+   "ok": false
+  },
+  {
+   "url": "https://10.0.0.1/x",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "https://10.0.0.1/x",
+   "test": true,
+   "ok": false
+  },
+  {
+   "url": "https://a.example.com/#x",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "https://a.example.com/#x",
+   "test": true,
+   "ok": false
+  },
+  {
+   "url": "https://u:p@a.example.com/",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "https://u:p@a.example.com/",
+   "test": true,
+   "ok": false
+  },
+  {
+   "url": "https://a.example.com:8443/",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "https://a.example.com:8443/",
+   "test": true,
+   "ok": false
+  },
+  {
+   "url": "https://*.example.com/",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "https://*.example.com/",
+   "test": true,
+   "ok": false
+  },
+  {
+   "url": "https://a.example.com/a b",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "https://a.example.com/a b",
+   "test": true,
+   "ok": false
+  },
+  {
+   "url": "https://a.example.com\\x",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "https://a.example.com\\x",
+   "test": true,
+   "ok": false
+  },
+  {
+   "url": "javascript:alert(1)",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "javascript:alert(1)",
+   "test": true,
+   "ok": false
+  },
+  {
+   "url": "",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "",
+   "test": true,
+   "ok": false
+  },
+  {
+   "url": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com",
+   "test": false,
+   "ok": false
+  },
+  {
+   "url": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com",
+   "test": true,
+   "ok": false
+  }
+ ]
+}

@@ -73,6 +73,15 @@
   "bounce_max_bp": 200,
   "rule": "Counted by stream from the sending partner's reports, as totals only. Above either limit the news stream pauses until a person at LynkOmni starts it again; any other stream only tells the staff, because a security alert or a receipt must still go out."
  },
+ "reports": {
+  "soft_limit": 5,
+  "soft_days": 30,
+  "min_messages": 100,
+  "fail_max_bp": 200,
+  "silent_days": 3,
+  "max_kb": 5120,
+  "rule": "An address that does not exist, or that refused soft_limit emails in soft_days, gets no more emails until its owner confirms it again; the other ways still reach the person, and the account checkup asks them to put it right. Someone who asks to stop is off LynkOmni's news at once, with their consent record kept as proof. The daily reports of the mail providers are counted by sending domain only: staff are told once when more than fail_max_bp of at least min_messages emails fail their proof, when no report came for silent_days, or when a provider gives the domain a low reputation, and once more when it is over."
+ },
  "postal_address": null,
  "postal_address_note": "The law in many countries asks for the sender's postal address on optional emails. It is filled in once the company has its address; until then the news stream does not send.",
  "signs": {

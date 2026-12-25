@@ -1,0 +1,27 @@
+/** Continue with LynkOmni on a developer's page: what an app registers to sign people in (build section 11; the same rules as core/elsewhere.py and
+ *  identity/elsewhere.py, shared cases in contract/vectors/elsewhere.v1.json). */
+import { ELSEWHERE } from "./elsewhere.generated.js";
+import { devEndpointProblem } from "./devrules.js";
+
+export type ElFact = keyof typeof ELSEWHERE.facts;
+export type ElWant = "needs" | "wants" | "off";
+/** The facts an app may ask for beside its own number for the person. */
+export const EL_FACTS = (Object.keys(ELSEWHERE.facts) as ElFact[]).filter((f) => f !== "openid");
+export interface ElSetup { redirects: string[]; purpose: string; facts: Record<string, ElWant>; server: boolean; signOut: string }
+
+/** May an app be answered at this address? A developer's own computer only for the app's own team. */
+export function elRedirectOk(url: string, team: boolean): boolean {
+  if (url.length > 500 || !/^[!-~]+$/.test(url) || /[\\*]/.test(url)) return false;
+  return (team && /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?(\/[^#]*)?$/.test(url)) || devEndpointProblem(url) === null;
+}
+/** What is wrong with a setup, or null: the addresses, the reason, or the address told of a sign-out. */
+export function elProblem(s: ElSetup): "back" | "why" | "out" | null {
+  if (!s.redirects.length || s.redirects.length > ELSEWHERE.limits.redirects || !s.redirects.every((u) => elRedirectOk(u, true))) return "back";
+  const n = [...s.purpose.trim()].length; if (n < 10 || n > 200) return "why";
+  return s.signOut && devEndpointProblem(s.signOut) !== null ? "out" : null;
+}
+/** The address the app sends the browser to. State and code_challenge are made new for each sign-in by the app's own library. */
+export function elLink(app: string, s: ElSetup): string {
+  const q = new URLSearchParams({ client_id: app, response_type: "code", redirect_uri: s.redirects[0] ?? "", scope: ["openid", ...EL_FACTS.filter((f) => s.facts[f] === "needs" || s.facts[f] === "wants")].join(" "), code_challenge_method: "S256" });
+  return `${ELSEWHERE.issuer}/authorize?${q.toString()}&state=NEW_EACH_TIME&code_challenge=NEW_EACH_TIME`;
+}

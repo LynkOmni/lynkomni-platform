@@ -329,6 +329,24 @@
   "wy_word_rule": "Herufi, nambari au nafasi 3 hadi 30, kwa lugha yoyote. Herufi kubwa na ndogo huhifadhiwa kama ulivyoziandika.",
   "wy_word_title": "Neno la kuzuia ulaghai",
   "wy_word_too_long": "Tumia herufi 30 au chini.",
-  "wy_word_too_short": "Tumia angalau herufi 3."
+  "wy_word_too_short": "Tumia angalau herufi 3.",
+  "wy_el_adult": "Kwamba wewe ni mtu mzima, kamwe si umri wako",
+  "wy_el_apps": "Programu unazoingia kwa LynkOmni",
+  "wy_el_back": "Baada ya hapa unarudi kwenye {site}.",
+  "wy_el_email": "Anwani yako ya barua pepe",
+  "wy_el_gets": "Kile {app} inapata",
+  "wy_el_language": "Lugha yako",
+  "wy_el_name": "Jina lako la kuonyeshwa",
+  "wy_el_needed": "Inahitajika ili kuingia",
+  "wy_el_never": "Haipati kamwe jina lako la kisheria, nambari ya simu, tarehe ya kuzaliwa au nenosiri.",
+  "wy_el_none": "Bado hujaingia kwenye programu nyingine kwa LynkOmni.",
+  "wy_el_show": "Onyesha mfano wa kuingia",
+  "wy_el_signed": "Umeingia kwenye {app}.",
+  "wy_el_stopped": "{app} haiwezi tena kukuingiza na imejulishwa.",
+  "wy_el_team": "LynkOmni bado haijakagua programu hii, kwa hiyo timu yake pekee inaweza kuitumia.",
+  "wy_el_title": "Ingia kwenye {app} kwa LynkOmni",
+  "wy_el_username": "Jina lako la mtumiaji",
+  "wy_el_yes": "Ndiyo, ingia",
+  "wy_su_act_elsewhere_sign_in": "kuingia kwenye programu nyingine"
  }
 }

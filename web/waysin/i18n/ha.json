@@ -329,6 +329,24 @@
   "wy_word_rule": "Haruffa, lambobi ko sarari daga 3 zuwa 30, a kowane harshe. Ana adana manyan da ƙananan haruffa daidai yadda ka rubuta su.",
   "wy_word_title": "Kalmar hana zamba",
   "wy_word_too_long": "Yi amfani da haruffa 30 ko ƙasa da haka.",
-  "wy_word_too_short": "Yi amfani da akalla haruffa 3."
+  "wy_word_too_short": "Yi amfani da akalla haruffa 3.",
+  "wy_el_adult": "Cewa kai baligi ne, ba shekarunka ba",
+  "wy_el_apps": "Manhajojin da kake shiga da LynkOmni",
+  "wy_el_back": "Bayan wannan za ka koma {site}.",
+  "wy_el_email": "Adireshin imel naka",
+  "wy_el_gets": "Abin da {app} zai samu",
+  "wy_el_language": "Harshenka",
+  "wy_el_name": "Sunan nunawa naka",
+  "wy_el_needed": "Ana buƙata don shiga",
+  "wy_el_never": "Ba zai taɓa samun sunanka na doka, lambar waya, ranar haihuwa ko kalmar sirri ba.",
+  "wy_el_none": "Ba ka shiga wata manhaja da LynkOmni ba tukuna.",
+  "wy_el_show": "Nuna samfurin shiga",
+  "wy_el_signed": "Ka shiga {app}.",
+  "wy_el_stopped": "{app} ba zai iya sake shigar da kai ba, an kuma sanar da shi.",
+  "wy_el_team": "LynkOmni bai duba wannan manhaja ba tukuna, don haka ma'aikatanta kaɗai za su iya amfani da ita.",
+  "wy_el_title": "Shiga {app} da LynkOmni",
+  "wy_el_username": "Sunan mai amfani naka",
+  "wy_el_yes": "I, shiga",
+  "wy_su_act_elsewhere_sign_in": "shiga wata manhaja"
  }
 }

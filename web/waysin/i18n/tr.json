@@ -329,6 +329,24 @@
   "wy_word_rule": "Herhangi bir dilde 3 ile 30 arası harf, rakam veya boşluk. Büyük ve küçük harfler tam yazdığınız gibi saklanır.",
   "wy_word_title": "Dolandırıcılığa karşı kelime",
   "wy_word_too_long": "En fazla 30 harf kullanın.",
-  "wy_word_too_short": "En az 3 harf kullanın."
+  "wy_word_too_short": "En az 3 harf kullanın.",
+  "wy_el_adult": "Yetişkin olduğunuz, yaşınız asla",
+  "wy_el_apps": "LynkOmni ile oturum açtığınız uygulamalar",
+  "wy_el_back": "Bundan sonra {site} sitesine dönersiniz.",
+  "wy_el_email": "E-posta adresiniz",
+  "wy_el_gets": "{app} neleri alır",
+  "wy_el_language": "Diliniz",
+  "wy_el_name": "Görünen adınız",
+  "wy_el_needed": "Oturum açmak için gerekli",
+  "wy_el_never": "Yasal adınızı, telefon numaranızı, doğum tarihinizi veya şifrenizi asla almaz.",
+  "wy_el_none": "Henüz LynkOmni ile başka bir uygulamada oturum açmadınız.",
+  "wy_el_show": "Örnek bir oturum açma göster",
+  "wy_el_signed": "{app} uygulamasında oturum açtınız.",
+  "wy_el_stopped": "{app} artık sizin için oturum açamaz ve bu kendisine bildirildi.",
+  "wy_el_team": "LynkOmni bu uygulamayı henüz kontrol etmedi, bu yüzden yalnızca kendi ekibi kullanabilir.",
+  "wy_el_title": "LynkOmni ile {app} uygulamasında oturum açın",
+  "wy_el_username": "Kullanıcı adınız",
+  "wy_el_yes": "Evet, oturum aç",
+  "wy_su_act_elsewhere_sign_in": "başka bir uygulamada oturum açmak"
  }
 }

@@ -329,6 +329,24 @@
   "wy_word_rule": "Da 3 a 30 lettere, numeri o spazi, in qualsiasi lingua. Maiuscole e minuscole restano esattamente come le scrive.",
   "wy_word_title": "Parola anti-phishing",
   "wy_word_too_long": "Usi 30 lettere o meno.",
-  "wy_word_too_short": "Usi almeno 3 lettere."
+  "wy_word_too_short": "Usi almeno 3 lettere.",
+  "wy_el_adult": "Che sei maggiorenne, mai la tua età",
+  "wy_el_apps": "App a cui accedi con LynkOmni",
+  "wy_el_back": "Dopo torni a {site}.",
+  "wy_el_email": "Il tuo indirizzo email",
+  "wy_el_gets": "Cosa riceve {app}",
+  "wy_el_language": "La tua lingua",
+  "wy_el_name": "Il tuo nome visibile",
+  "wy_el_needed": "Necessario per accedere",
+  "wy_el_never": "Non riceve mai il tuo nome legale, il numero di telefono, la data di nascita o la password.",
+  "wy_el_none": "Non hai ancora effettuato l'accesso a un'altra app con LynkOmni.",
+  "wy_el_show": "Mostra un esempio di accesso",
+  "wy_el_signed": "Hai effettuato l'accesso a {app}.",
+  "wy_el_stopped": "{app} non può più farti accedere ed è stata avvisata.",
+  "wy_el_team": "LynkOmni non ha ancora controllato questa app, quindi può usarla solo il suo team.",
+  "wy_el_title": "Accedi a {app} con LynkOmni",
+  "wy_el_username": "Il tuo nome utente",
+  "wy_el_yes": "Sì, accedi",
+  "wy_su_act_elsewhere_sign_in": "accedere a un'altra app"
  }
 }

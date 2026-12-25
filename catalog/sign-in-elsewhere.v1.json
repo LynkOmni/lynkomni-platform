@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "description": "Continue with LynkOmni: signing in to other companies' apps with a LynkOmni account (build section 11; core/elsewhere.py, identity/elsewhere.py). The open standards OpenID Connect and OAuth 2.0, code flow with PKCE only (RFC 9700).",
+ "issuer": "https://account.lynkomni.com",
+ "facts": {
+  "openid": {"claims": ["sub"], "always": true, "note": "A number that means this person to this app only. Another company's app gets another number, so two companies can never compare people."},
+  "name": {"claims": ["name"], "note": "The display name the person chose, never the legal name."},
+  "username": {"claims": ["preferred_username"], "note": "The @username."},
+  "email": {"claims": ["email", "email_verified"], "note": "The confirmed email address."},
+  "language": {"claims": ["locale"], "note": "The language of the account."},
+  "adult": {"claims": ["adult"], "note": "Only that the person is an adult where they live. Never a birth date or an age."}
+ },
+ "never": ["legal_name", "phone", "birth_date", "address", "position", "businesses", "orders", "payments"],
+ "never_note": "What an app can never ask for here. A phone number, a legal name or an identity goes only through a check of its own, with its own yes.",
+ "limits": {"code_s": 60, "token_s": 3600, "id_token_s": 600, "ask_s": 600, "redirects": 10, "wrong_secrets": 10, "wrong_window_s": 600, "consent_days": 365, "key_days": 90, "key_ahead_days": 7, "pushed_s": 60, "proof_s": 60, "stay_days": 90, "asks": 10, "asks_window_s": 3600},
+ "stay": {"scope": "offline_access", "note": "The app may keep the person signed in without asking them each time. Its key changes at every use, stops after 90 days without use, and ends with the person's yes. One key used twice ends all of them."},
+ "sign_out_waits_s": [0, 60, 600, 3600, 21600, 86400],
+ "rule": "A person at LynkOmni looks at an app before anyone outside its team can sign in with it, two people when it asks for the email address, and again when it changes. The person sees who asks, what for and each fact by name, and may leave out every fact the app does not need. Nothing is shared before their yes; a new fact asks again; a yes ends after a year or when the person stops it, and then every token stops at once and the app is told. A code works once, for one minute, for one app and one address; the same code twice stops everything it gave. The browser is sent only to an address the app registered, letter for letter. A token given to an app that proves its own key (DPoP) works only with that key. After ten requests in an hour that the person did not finish, asking stops for the rest of the hour and the person is told. On a device that is new to the account, a yes needs a fresh check. The limits are placeholders until tested at scale."
+}

@@ -329,6 +329,24 @@
   "wy_word_rule": "De 3 à 30 lettres, chiffres ou espaces, dans n’importe quelle langue. Les majuscules et minuscules sont gardées telles que vous les tapez.",
   "wy_word_title": "Mot anti-hameçonnage",
   "wy_word_too_long": "Utilisez 30 lettres ou moins.",
-  "wy_word_too_short": "Utilisez au moins 3 lettres."
+  "wy_word_too_short": "Utilisez au moins 3 lettres.",
+  "wy_el_adult": "Que vous êtes majeur, jamais votre âge",
+  "wy_el_apps": "Applications ouvertes avec votre compte LynkOmni",
+  "wy_el_back": "Ensuite, vous revenez à {site}.",
+  "wy_el_email": "Votre adresse e-mail",
+  "wy_el_gets": "Ce que reçoit {app}",
+  "wy_el_language": "Votre langue",
+  "wy_el_name": "Votre nom affiché",
+  "wy_el_needed": "Nécessaire pour se connecter",
+  "wy_el_never": "Elle ne reçoit jamais votre nom légal, votre numéro de téléphone, votre date de naissance ni votre mot de passe.",
+  "wy_el_none": "Vous ne vous êtes pas encore connecté à une autre application avec LynkOmni.",
+  "wy_el_show": "Montrer un exemple de connexion",
+  "wy_el_signed": "Vous êtes connecté à {app}.",
+  "wy_el_stopped": "{app} ne peut plus vous connecter et en a été informée.",
+  "wy_el_team": "LynkOmni n'a pas encore vérifié cette application, donc seule sa propre équipe peut l'utiliser.",
+  "wy_el_title": "Se connecter à {app} avec LynkOmni",
+  "wy_el_username": "Votre nom d'utilisateur",
+  "wy_el_yes": "Oui, me connecter",
+  "wy_su_act_elsewhere_sign_in": "vous connecter à une autre application"
  }
 }

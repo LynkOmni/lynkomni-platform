@@ -329,6 +329,24 @@
   "wy_word_rule": "3 hanggang 30 titik, numero o espasyo, sa anumang wika. Pinapanatili ang malalaki at maliliit na titik nang eksakto gaya ng pagkakatype mo.",
   "wy_word_title": "Salitang panlaban sa panloloko",
   "wy_word_too_long": "Gumamit ng 30 titik o mas kaunti.",
-  "wy_word_too_short": "Gumamit ng hindi bababa sa 3 titik."
+  "wy_word_too_short": "Gumamit ng hindi bababa sa 3 titik.",
+  "wy_el_adult": "Na nasa hustong gulang ka, hindi kailanman ang edad mo",
+  "wy_el_apps": "Mga app na pinapasok mo gamit ang LynkOmni",
+  "wy_el_back": "Pagkatapos nito, babalik ka sa {site}.",
+  "wy_el_email": "Ang iyong email address",
+  "wy_el_gets": "Ang makukuha ng {app}",
+  "wy_el_language": "Ang iyong wika",
+  "wy_el_name": "Ang iyong display name",
+  "wy_el_needed": "Kailangan para makapag-sign in",
+  "wy_el_never": "Hindi nito kailanman makukuha ang legal na pangalan, numero ng telepono, petsa ng kapanganakan o password mo.",
+  "wy_el_none": "Hindi ka pa nakakapag-sign in sa ibang app gamit ang LynkOmni.",
+  "wy_el_show": "Magpakita ng halimbawang pag-sign in",
+  "wy_el_signed": "Naka-sign in ka na sa {app}.",
+  "wy_el_stopped": "Hindi ka na maipapasok ng {app} at nasabihan na ito.",
+  "wy_el_team": "Hindi pa nasusuri ng LynkOmni ang app na ito, kaya ang sarili nitong team lang ang makakagamit nito.",
+  "wy_el_title": "Mag-sign in sa {app} gamit ang LynkOmni",
+  "wy_el_username": "Ang iyong username",
+  "wy_el_yes": "Oo, mag-sign in",
+  "wy_su_act_elsewhere_sign_in": "mag-sign in sa ibang app"
  }
 }
