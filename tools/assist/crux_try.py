@@ -22,6 +22,9 @@ def judge(task, ans):
     words = [e for e in task["expect"] if e and not e.replace(".", "").isdigit()]
     if task["expect"] == [None]:
         return "wrong" if any(a["outcome"] == "answered" for a in ans["asks"]) else "right"
+    if len(ans["asks"]) == len(task["expect"]) > 1:                          # one entry for each thing asked, in the same order
+        each = [judge({"expect": [e], "decimal": task.get("decimal", ".")}, {"asks": [a]}) for e, a in zip(task["expect"], ans["asks"])]
+        return "wrong" if "wrong" in each else "unsure" if "unsure" in each else "right"
     found = set()
     for a in ans["asks"]:
         if a["outcome"] != "answered":

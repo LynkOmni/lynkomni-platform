@@ -359,6 +359,7 @@ def take(job, reply, ms=0):
         a = next(a for a in job["asks"] if a["outcome"] is None)
         a["tries"].append(_try_sum(job, r) if a["kind"] == "number" else _try_words(job, r))
         _settle(a)
+        _twice(job, a)
         if job["kept"] and a["kind"] == "number" and a["outcome"] in ("unsure", "not_in_documents"):
             job.update(kept=False, state="reading", read_to=0)              # the kept figures were not enough: read again for this question
             a.update(outcome=None, why=None, tries=[])
@@ -493,6 +494,20 @@ def _settle(a):
             a.update(outcome="answered", why=None)
     elif hopeless or not left_weight or 2 * top - every + left_weight < D["lead"] and left_weight * 2 - (every + left_weight) < D["lead"]:
         a.update(outcome="unsure", why="tries_differ")
+
+
+def _twice(job, a):
+    """Two things asked that end on the same value from the same figures: the model answered one of them twice, and nobody can tell which."""
+    if a["kind"] != "number" or a["outcome"] != "answered":
+        return
+    def end(x):
+        best = max(c := _score(x)[0], key=lambda k: c[k])
+        return best, {f for t in x["tries"] if t["key"] == best for f in re.findall(r"F[0-9]+", t["sum"])}
+    for other in job["asks"]:
+        if other is not a and other["kind"] == "number" and other["outcome"] == "answered" and end(other) == end(a):
+            other.update(outcome="unsure", why="same_answer")
+            a.update(outcome="unsure", why="same_answer")
+            return
 
 
 def stop(job):

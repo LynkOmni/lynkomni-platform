@@ -214,6 +214,12 @@ function riSettle(a: RiAsk): void {
   if (both && 2 * top - every >= RD.lead) { a.outcome = b === "missing" ? "not_in_documents" : "answered"; a.why = b === "missing" ? "missing" : null; }
   else if (hopeless || !left || (2 * top - every + left < RD.lead && 2 * left - (every + left) < RD.lead)) { a.outcome = "unsure"; a.why = "tries_differ"; }
 }
+/** Two things asked that end on the same value from the same figures: the model answered one of them twice, and nobody can tell which. */
+function riTwice(job: RiJob, a: RiAsk): void {
+  const end = (x: RiAsk): string => { const b = riBest(riCount(x)); return b + " " + [...new Set(x.tries.filter((t) => t.key === b).flatMap((t) => t.sum!.match(/F[0-9]+/g) ?? []))].sort().join(); };
+  if (a.kind !== "number" || a.outcome !== "answered") return;
+  for (const o of job.asks!) if (o !== a && o.kind === "number" && o.outcome === "answered" && end(o) === end(a)) { o.outcome = a.outcome = "unsure"; o.why = a.why = "same_answer"; return; }
+}
 export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
   const want = riAskModel(job); if (!want) return job; job.calls++; job.ms += ms; const r = riJson(reply);
   if (want.kind === "plan") {
@@ -231,7 +237,7 @@ export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
       if (!job.facts.some((x) => x.name === fact.name && x.value === fact.value && x.passage === fact.passage)) job.facts.push(fact);
     }
     job.read_to += RD.chunk_passages; if (job.read_to >= riOpen(job).length) { job.state = "working"; if (!job.facts.length) job.facts = riOwnReading(job); }
-  } else { const a = job.asks!.find((x) => x.outcome === null)!; a.tries.push(a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r)); riSettle(a);
+  } else { const a = job.asks!.find((x) => x.outcome === null)!; a.tries.push(a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r)); riSettle(a); riTwice(job, a);
     if (job.kept && a.kind === "number" && (a.outcome === "unsure" || a.outcome === "not_in_documents")) { job.kept = false; job.state = "reading"; job.read_to = 0; a.outcome = null; a.why = null; a.tries = []; }
   }
   if (job.calls >= RD.calls_max || job.place === "lynkomni_server" && job.ms >= RIAN.selling.server_seconds_max * 1000) {

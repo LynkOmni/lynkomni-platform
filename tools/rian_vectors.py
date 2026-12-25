@@ -36,6 +36,8 @@ JOBS = [
     *(("What do 40 books and 10 lamps cost with tax?", [{"name": "Order", "text": "Lamps cost 180 USD in all and carry 18 percent tax."}], "business_computer", None,
        [PLAN1, '{"facts":[{"name":"lamps","value":"180","passage":1},{"name":"Tax, 18 PERCENT","value":"18","passage":1}]}'] + [json.dumps({"sum": s, "unit": "USD"}) for s in ss])
       for ss in (("F1 + F1 * F2",) * 5, ("F1 + F1 * F2", "F1 * (100 + F2) / 100", "F1 * (1 + F2 / 100)", "F1 + F1 * F2 / 100"), ("F2", "F2", "F2"), ("F1", "F1 * 2", "F1 / 2", "F1 / 2", "F1 / 2"))),
+    *(("How many, and what do they cost?", DOCS, "business_computer", None, ['{"asks":[{"ask":"how many","kind":"number"},{"ask":"the cost","kind":"number"}]}', READ] + [json.dumps({"sum": s}) for s in ss])
+      for ss in (("F1 - F2", "F1 - F2", "F1 - F2", "F1-F2", "F1 - F2", "-F2 + F1"), ("F1 - F2", "F1 - F2", "F1 - F2", "F1", "F1", "F1"), ("F1", "F1", "F1", "F1 * F2 / F2", "F1 * F2 / F2", "F1 * F2 / F2"))),
     ("STOP", DOCS, "lynkomni_server", "crux_100", [PLAN, READ, M]),
 ]
 
