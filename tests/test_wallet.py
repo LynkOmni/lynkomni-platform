@@ -125,5 +125,11 @@ class Wallet(unittest.TestCase):
         self.assertNotIn('"ann"', json.dumps([e["payload"] for e in self.p.c.store.since(self.m, 0)]))
 
 
+class Copies(unittest.TestCase):
+    def test_the_device_copies_are_current(self):
+        import subprocess, sys
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "wallet_vectors.py"), "--check"], capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

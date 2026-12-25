@@ -47,3 +47,15 @@
 .rw-sure { flex: 1 1 100%; }
 :is(.rw-cards, .wl-trip) .field { display: flex; flex-direction: column; gap: 4px; font-weight: 600; min-inline-size: 0; }
 :is(.rw-cards, .wl-trip) .field input { box-sizing: border-box; inline-size: 100%; min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 400; }
+.kd-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.kd-pick button.on { background: var(--brand-subtle); border-color: var(--brand-ink); color: var(--text-primary); }
+.kd-name { margin: 4px 0 0; overflow-wrap: anywhere; }
+.rw-list li > .kd-full { flex: 1 1 100%; }
+.rw-list li > .kd-full + button { margin-inline-start: auto; }
+.kd-form { display: flex; flex-direction: column; gap: 10px; }
+.kd-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 4px 12px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.kd-ways legend { padding: 0; font-weight: 600; }
+.kd-switch { display: flex; align-items: center; gap: 10px; min-block-size: 44px; }
+.kd-switch input { flex: none; inline-size: 20px; block-size: 20px; accent-color: var(--brand-primary); }
+.kd-chosen { display: inline-flex; gap: 8px; }
+.rw-cards .field textarea { box-sizing: border-box; inline-size: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 400; resize: vertical; }

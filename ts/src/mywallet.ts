@@ -90,6 +90,8 @@ export class MyWallet {
   openGift(code: string): boolean { const c = code.trim().replace(WL_GIFT, ""), g = this.d.gifts.find((x) => x.code === c); this.note = null; if (!g) { this.bad("gifts", "gift"); return false; } this.gift = g; this.f["gift"] = ""; return true; }
   startAt(id: string): void { const s = this.d.shops.find((x) => x.id === id); if (s && (!this.trip || this.trip.state === "out")) this.trip = new LiveTrip(s.id, () => s.items); }
 
+  /** One of each sample item in the bag, as the staff find it before they weigh and check. */
+  sampleBag(): void { const s = this.d.shops[0]; if (!s) return; this.startAt(s.id); for (const x of s.items) this.trip?.scan(x.code); }
   act(a: string): "shopping" | "pay" | true | false {
     if (!a.startsWith(this.c.prefix)) return false; const [k = "", id = ""] = a.slice(this.c.prefix.length).split(":"), was = this.sure, T = this.trip, D = this.d, card = D.cards.find((x) => x.id === id); this.note = null; this.sure = ""; if (k !== "copy") this.copied = "";
     const net = ["show", "make", "back", "look", "keep", "drop", "begin", "pay", "add", "more", "left"].includes(k) && !this.c.online();

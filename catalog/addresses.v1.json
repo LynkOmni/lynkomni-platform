@@ -621,6 +621,7 @@
   "/transactions",
   "/wallet",
   "/shopping",
+  "/cards",
   "/trips",
   "/collect",
   "/messages",

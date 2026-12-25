@@ -171,6 +171,8 @@ class Platform(_Base):
         s.rewards = Rewards(s)                                # LynkRewards for its members (SERVICES UPDATE 67.4; section 7)
         from services.wallet import Wallet
         s.wallet = Wallet(s)                                  # gift cards, store credit, scan and pay yourself, orders waiting (SERVICES UPDATE 67.2; section 7)
+        from services.card_side import CardSide
+        s.card_side = CardSide(s)                             # a cardholder's own side of LynkVCard (SERVICES UPDATE 67.11; section 7)
         register_person_7(s.flow, s)
         from services.location import PositionStore
         s.location = PositionStore(s)                         # the one encrypted, time-limited place a position is kept (LOCATION UPDATE, section 7B)

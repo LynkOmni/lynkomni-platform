@@ -79,7 +79,8 @@
    "checks",
    "votes",
    "learning",
-   "shopping"
+   "shopping",
+   "cards"
   ]
  },
  "recovery": [
