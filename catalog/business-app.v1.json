@@ -907,8 +907,13 @@
    "items": [
     "cht_inbox",
     "cht_assistant",
+    "cht_deals",
+    "cht_shared",
+    "cht_reach",
     "cht_people",
     "cht_queues",
+    "cht_look",
+    "cht_safe",
     "cht_levels"
    ],
    "path": "/chat"

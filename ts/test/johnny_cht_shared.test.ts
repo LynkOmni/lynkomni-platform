@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { LiveInbox } from "../src/inboxlive.js";
 import { LiveReach } from "../src/chatreach.js";
 import { LiveShared } from "../src/chatgroup.js";
-import { Agreements, RefundMirror, split } from "../src/chatdeal.js";
+import { Agreements, RefundMirror, splitBill } from "../src/chatdeal.js";
 import { Devices, Helpers, childMay, closeBusiness, picture, place, strict, takeBack, tidy } from "../src/chattrust.js";
 import type { TrMsg } from "../src/chattrust.js";
 import { ChatUse, READY_COLOURS, checkLook, nameMay, nearestLook, readable, readablePair } from "../src/chatlook.js";
@@ -27,7 +27,7 @@ test("CHT-40: twenty people order together, three change their mind, two pay the
   assert.deepEqual([by("p0"), by("p1"), by("p2"), by("p3"), by("p19")], [1_251, 1_251, 2_451, 51, 900]);                                      // delivery 1,010 / 20 = 50 and 10 over: the first ten pay 51
   assert.equal(S.order(id, "p5", "stew", 9, 1).why, "agreed"); for (let i = 0; i < 18; i++) { S.paid(id, `p${i}`, by(`p${i}`), `ref${i}`); S.paid(id, `p${i}`, by(`p${i}`), `ref${i}`); }
   assert.deepEqual(S.stillOwed(id), [{ person: "p18", owes: 1_250 }, { person: "p19", owes: 900 }]); assert.equal(S.end(id, "p0", D + 60).why, "money"); S.paid(id, "p18", 1_250, "late1"); S.paid(id, "p19", 900, "late2"); const e = S.end(id, "p0", D + 90); assert.ok(e.ok); assert.deepEqual([e.summary!.people, e.summary!.owed.length], [20, 0]);
-  assert.deepEqual(split(1_000, ["a", "b", "c"]), [{ person: "a", part: 334 }, { person: "b", part: 333 }, { person: "c", part: 333 }]);
+  assert.deepEqual(splitBill(1_000, ["a", "b", "c"]), [{ person: "a", part: 334 }, { person: "b", part: 333 }, { person: "c", part: 333 }]);
 });
 
 test("CHT-41: a stranger gets a shared chat's link after it was closed, and sees nothing", () => {

@@ -1699,6 +1699,14 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .dp-tick { display: flex; gap: 10px; align-items: center; min-height: 44px; min-inline-size: 0; } .dp-tick input { inline-size: 20px; block-size: 20px; min-height: 0; flex: none; margin: 0; } .dp-tick code { overflow-wrap: anywhere; }
 .dp-list { list-style: none; margin: 0; padding: 0; } .dp-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); } .dp-list li:last-child { border-block-end: 0; } .dp-end { margin-inline-start: auto; }
 .dp-once { border-color: var(--status-warning-border); background: var(--status-warning-bg); }
+/* LynkChat's CHAT pages (ts/src/cwview.ts): a printed chat code and the preview of a business's own look */
+.cw-qr { display: inline-block; inline-size: 132px; max-inline-size: 100%; color: var(--on-device-paper); }   /* a code is printed: dark on white paper in both themes, or a phone cannot read it */
+.cw-qr svg { display: block; inline-size: 100%; block-size: auto; }
+.cw-qr .qr-bg { fill: var(--device-paper); }
+.cw-look { display: flex; flex-direction: column; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; max-inline-size: 420px; }
+.cw-look p { margin: 0; padding: 12px; overflow-wrap: anywhere; }
+.cw-look-top { font-weight: 700; }
+.cw-look-foot { border-block-start: 1px solid var(--border-subtle); color: var(--text-secondary); }
 
 /* Sign-up, sign-in, Can't sign in? and the security page (ts/src/waysview.ts, section 4C points 3 and 5). Design tokens only;
    logical properties so right-to-left mirrors; text wraps in every language; corners from the token shapes. */

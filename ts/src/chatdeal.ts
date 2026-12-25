@@ -9,7 +9,7 @@ import type { CwRes } from "./chatreach.js";
 const DE = CHAT_WORLD.deal;
 
 /** The minute (UTC) a day ends in a place: midnight at the end of `day` (YYYY-MM-DD) on that place's own clock, clock changes included. */
-export function dayEnd(day: string, zone: string): number {
+export function zoneDayEnd(day: string, zone: string): number {
   const next = Date.parse(`${day}T00:00:00Z`) + 86_400_000, f = zoneClock(zone); let at = next;
   for (let i = 0; i < 3; i++) at = next - (wall(f, at) - at);
   return at / 60_000;
@@ -64,7 +64,7 @@ export class Agreements {
   all = new Map<string, DeAgreement>(); private n = 0;
   propose(by: string, to: string, terms: DeTerms, ends: { day: string; zone: string }, at: number): CwRes {
     if (by === to) return { ok: false, why: "sides" }; if (!this.good(terms)) return { ok: false, why: "terms" };
-    const end = dayEnd(ends.day, ends.zone); if (end <= at) return { ok: false, why: "ended" };
+    const end = zoneDayEnd(ends.day, ends.zone); if (end <= at) return { ok: false, why: "ended" };
     const id = `ag-${++this.n}`; this.all.set(id, { id, sides: [by, to], versions: [{ by, terms: { ...terms }, at }], yes: new Set([by]), ends: end, endsOn: { ...ends }, state: "open", agreedAt: null }); return { ok: true, id };
   }
   private good(t: DeTerms): boolean { return !!t.what.trim() && Number.isInteger(t.price) && t.price >= 0 && Number.isInteger(t.quantity) && t.quantity > 0 && /^[A-Z]{3}$/.test(t.currency); }
@@ -170,7 +170,7 @@ export class Plans {
 }
 
 /** A bill in parts that add up exactly; the first people carry the odd cents. */
-export function split(total: number, people: readonly string[]): { person: string; part: number }[] | null {
+export function splitBill(total: number, people: readonly string[]): { person: string; part: number }[] | null {
   const p = [...new Set(people)]; if (!Number.isInteger(total) || total < 0 || !p.length || p.length > DE.split_people_max) return null;
   const base = Math.floor(total / p.length), over = total - base * p.length; return p.map((person, i) => ({ person, part: base + (i < over ? 1 : 0) }));
 }

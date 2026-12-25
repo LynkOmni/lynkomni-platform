@@ -5,8 +5,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LiveInbox } from "../src/inboxlive.js";
-import { LiveReach, OfflineDesk, find } from "../src/chatreach.js";
-import { Agreements, Plans, RefundMirror, SharedBaskets, ShopRequests, dayEnd } from "../src/chatdeal.js";
+import { LiveReach, OfflineDesk, findBusiness } from "../src/chatreach.js";
+import { Agreements, Plans, RefundMirror, SharedBaskets, ShopRequests, zoneDayEnd } from "../src/chatdeal.js";
 import type { DeDoor, DeStock } from "../src/chatdeal.js";
 import { checkMeaning, exactIn, exNumber } from "../src/chatexact.js";
 import { MyData, OutsideDoor, Senders, fairHour, outsideSign, scam } from "../src/chattrust.js";
@@ -113,7 +113,7 @@ test("CHT-25: 90 prices agreed with buyers in 11 time zones, each ending at midn
   // the first 60 say yes one minute before their own midnight, the last 30 exactly at it
   for (const [i, id] of ids.entries()) { const e = T(z[i % 11]![1]); if (i < 60) { assert.ok(A.sayYes(id, `buyer${i}`, 1, e - 1).ok); assert.equal(A.price(id, e + 100_000), 10_000 + i); assert.equal(A.counter(id, "wholesale", t(i, 1), e).why, "agreed"); } else { assert.equal(A.sayYes(id, `buyer${i}`, 1, e).why, "ended"); assert.equal(A.price(id, e), null); } }
   // the night the clock changes in New York (14 March 2027): midnight before it is 05:00 UTC, midnight after it 04:00 UTC
-  assert.equal(dayEnd("2027-03-13", "America/New_York"), T("2027-03-14T05:00Z")); assert.equal(dayEnd("2027-03-14", "America/New_York"), T("2027-03-15T04:00Z"));
+  assert.equal(zoneDayEnd("2027-03-13", "America/New_York"), T("2027-03-14T05:00Z")); assert.equal(zoneDayEnd("2027-03-14", "America/New_York"), T("2027-03-15T04:00Z"));
   // a yes to the old price is never a yes to the new one
   const f = A.propose("wholesale", "zoe", t(1, 500), { day: "2026-12-31", zone: "Africa/Kigali" }, D).id!; A.counter(f, "zoe", t(1, 450), D + 1); assert.equal(A.sayYes(f, "wholesale", 1, D + 2).why, "changed"); assert.ok(A.sayYes(f, "wholesale", 2, D + 2).ok); assert.equal(A.price(f, D + 3), 450); assert.equal(A.history(f, "zoe")!.length, 2); assert.equal(A.history(f, "stranger"), null);
 });
@@ -278,5 +278,5 @@ test("CHT-39 (the counting part): 1,000,000 conversations in a day for 5,000 sta
 
 test("Find a business: nobody buys a better place", () => {
   const b = (id: string, metres: number, open: boolean, advert = false) => ({ id, does: ["pharmacy"], metres, open, opensIn: open ? null : 60, replyMinutes: 5, advert });
-  const r = find("open pharmacy near me", [b("far", 900, true, true), b("near", 100, true), b("shut", 10, false)]); assert.deepEqual(r.found.map((x) => x.id), ["near", "far", "shut"]); assert.deepEqual(r.adverts.map((x) => x.id), ["far"]);
+  const r = findBusiness("open pharmacy near me", [b("far", 900, true, true), b("near", 100, true), b("shut", 10, false)]); assert.deepEqual(r.found.map((x) => x.id), ["near", "far", "shut"]); assert.deepEqual(r.adverts.map((x) => x.id), ["far"]);
 });

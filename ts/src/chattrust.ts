@@ -10,13 +10,13 @@ import { localTime } from "./chatdeal.js";
 import { skeleton } from "./usernames.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
-const TR = CHAT_WORLD.trust;
+const TRU = CHAT_WORLD.trust;
 type TrList = "paid" | "out" | "rush" | "secret";
-const trWords = TR.scam.words as unknown as Record<string, Record<TrList, readonly string[]>>;
+const trWords = TRU.scam.words as unknown as Record<string, Record<TrList, readonly string[]>>;
 const trPlain = (s: string): string => ` ${s.normalize("NFKC").toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ")} `;
 
 // ---- 49. the scam shield -----------------------------------------------------------------------------------------------------------
-export type TrReason = keyof typeof TR.scam.weights;
+export type TrReason = keyof typeof TRU.scam.weights;
 export interface TrMessage { text: string; lang: string; from: "customer" | "business"; name?: string; senderDays: number }
 /** What LynkChat itself knows about the chat: whether the payment partner confirmed a payment, and the real shops' names. */
 export interface TrFacts { confirmed: boolean | null; shops?: readonly string[]; knownHosts?: readonly string[] }
@@ -31,7 +31,7 @@ export function scam(m: TrMessage, f: TrFacts): TrVerdict {
   if (m.name) { const mine = skeleton(m.name.replace(/[\s._-]/g, "")); if ((f.shops ?? []).some((s) => s !== m.name && skeleton(s.replace(/[\s._-]/g, "")) === mine)) reasons.push("copied_name"); }
   if ([...t.matchAll(/https?:\/\/([^\s/?#]+)/g)].some((x) => { const h = x[1]!; return h !== "lynkomni.com" && !h.endsWith(".lynkomni.com") && !(f.knownHosts ?? []).includes(h); })) reasons.push("link_outside");
   if (m.senderDays < 7) reasons.push("new_sender");
-  const points = reasons.reduce((s, r) => s + TR.scam.weights[r], 0); return { warn: points >= TR.scam.warn_at, reasons, points };
+  const points = reasons.reduce((s, r) => s + TRU.scam.weights[r], 0); return { warn: points >= TRU.scam.warn_at, reasons, points };
 }
 
 // ---- 52. new senders, 44 and 45. news and offers, 57. the fair hour -----------------------------------------------------------------
@@ -39,8 +39,8 @@ export interface TrSender { id: string; since: number; marks: string[]; reached:
 export interface TrYes { person: string; zone: string; child: boolean; news: Set<string>; offers: Set<string>; got: Map<string, number[]>; since: number }
 /** The minute (UTC) an offer may reach someone: now, or the end of the quiet hours where they are. */
 export function fairHour(at: number, zone: string): number {
-  const quiet = (t: number): boolean => { const m = localTime(t, zone).minute; return m >= TR.quiet_from || m < TR.quiet_to; }; if (!quiet(at)) return at;
-  const m = localTime(at, zone).minute; let t = at + (m < TR.quiet_to ? TR.quiet_to - m : 1440 - m + TR.quiet_to); const l = localTime(t, zone).minute; t += TR.quiet_to - l; return t;   // a clock change in the night is put right
+  const quiet = (t: number): boolean => { const m = localTime(t, zone).minute; return m >= TRU.quiet_from || m < TRU.quiet_to; }; if (!quiet(at)) return at;
+  const m = localTime(at, zone).minute; let t = at + (m < TRU.quiet_to ? TRU.quiet_to - m : 1440 - m + TRU.quiet_to); const l = localTime(t, zone).minute; t += TRU.quiet_to - l; return t;   // a clock change in the night is put right
 }
 export class Senders {
   all = new Map<string, TrSender>(); people = new Map<string, TrYes>(); private written = new Map<string, Set<string>>();
@@ -55,7 +55,7 @@ export class Senders {
   wrote(person: string, business: string): void { (this.written.get(business) ?? this.written.set(business, new Set()).get(business)!).add(person); }
   /** Following gives news in its own place; a yes to offers is a separate yes. Both are the person's own and end in one tap. */
   follow(person: string, business: string, what: "news" | "offers", yes: boolean): CwRes { const p = this.people.get(person); if (!p) return { ok: false, why: "person" }; if (yes && p.child) return { ok: false, why: "child" }; if (yes) p[what].add(business); else p[what].delete(business); return { ok: true }; }
-  daily(id: string, at: number): number | null { const days = Math.floor((at - (this.all.get(id)?.since ?? at)) / 1440); let n: number | null = 0; for (const l of TR.sender_levels) if (days >= l.after_days) n = l.new_people_a_day; return n; }
+  daily(id: string, at: number): number | null { const days = Math.floor((at - (this.all.get(id)?.since ?? at)) / 1440); let n: number | null = 0; for (const l of TRU.sender_levels) if (days >= l.after_days) n = l.new_people_a_day; return n; }
   /** May this business write first to this person? Only someone who wrote before or said yes; new people count against the day's limit of every linked account together. */
   mayStart(id: string, person: string, at: number): CwRes {
     const s = this.all.get(id); if (!s) return { ok: false, why: "sender" }; const group = this.linked(id); if (group.some((g) => this.all.get(g)!.state !== "ok")) return { ok: false, why: "held" };
@@ -70,7 +70,7 @@ export class Senders {
     if (held) for (const g of group) { const s = this.all.get(g)!; if (s.state === "ok") s.state = "held"; } return { may: held ? [] : may, refused, held };
   }
   /** Reports and stops: too many hold the sender, and only a person decides what follows. */
-  report(id: string): void { const s = this.all.get(id); if (!s) return; s.bad++; if (s.state === "ok" && s.bad >= TR.bad_min && s.bad * 10000 > s.sent * TR.bad_share_bp) s.state = "held"; }
+  report(id: string): void { const s = this.all.get(id); if (!s) return; s.bad++; if (s.state === "ok" && s.bad >= TRU.bad_min && s.bad * 10000 > s.sent * TRU.bad_share_bp) s.state = "held"; }
   decide(id: string, staff: string, limit: boolean): CwRes { const s = this.all.get(id); if (!s || s.state !== "held") return { ok: false, why: "state" }; for (const g of this.linked(id)) { const x = this.all.get(g)!; if (x.state === "held") { x.state = limit ? "limited" : "ok"; x.decidedBy = staff; if (!limit) x.bad = 0; } } return { ok: true }; }
   askAgain(id: string): CwRes { const s = this.all.get(id); if (!s || s.state !== "limited" || s.appeal !== "none") return { ok: false, why: "state" }; s.appeal = "open"; return { ok: true }; }
   /** Someone else hears the appeal, never the person who decided. */
@@ -81,7 +81,7 @@ export class Senders {
     if (this.linked(id).some((g) => this.all.get(g)?.state !== "ok")) return { send, why: { held: 1 } };
     for (const p of this.people.values()) {
       if (!p.offers.has(id)) { no("no_yes"); continue; } if (p.child) { no("child"); continue; } if (this.offered.has(`${offerId}|${p.person}`)) { no("once"); continue; }
-      const when = hours.get(p.zone) ?? hours.set(p.zone, fairHour(at, p.zone)).get(p.zone)!, week = [...p.got.values()].flat().filter((t) => when - t < 7 * 1440).length; if (week >= TR.offers_per_week) { no("weekly"); continue; } if (send.length >= max) { no("plan"); continue; }
+      const when = hours.get(p.zone) ?? hours.set(p.zone, fairHour(at, p.zone)).get(p.zone)!, week = [...p.got.values()].flat().filter((t) => when - t < 7 * 1440).length; if (week >= TRU.offers_per_week) { no("weekly"); continue; } if (send.length >= max) { no("plan"); continue; }
       this.offered.add(`${offerId}|${p.person}`); (p.got.get(id) ?? p.got.set(id, []).get(id)!).push(when); send.push({ person: p.person, at: when });
     }
     return { send, why };
@@ -96,7 +96,7 @@ export class Senders {
 }
 
 // ---- 51. what a business knows about me ---------------------------------------------------------------------------------------------
-export type TrKeep = (typeof TR.keep_reasons)[number];
+export type TrKeep = (typeof TRU.keep_reasons)[number];
 /** Every place that keeps something about a person joins with what it has and its own way to delete it. */
 export interface TrPlace { name: string; list(person: string): { id: string; business: string; kind: string; at: number; keep: TrKeep | null }[]; remove(person: string, ids: readonly string[]): number }
 export class MyData {
@@ -127,10 +127,10 @@ export class OutsideDoor {
   take(business: string, m: { id: string; to: string; text: string; at: number; sign: string }, now: number): CwRes & { again?: boolean; wait?: number } {
     const secret = this.keys.get(business); if (!secret) return { ok: false, why: "signature" }; const body = JSON.stringify([m.to, m.text]), want = outsideSign(secret, m.id, m.at, body);
     let diff = want.length ^ m.sign.length; for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ (m.sign.charCodeAt(i) || 0);   // the same time for every wrong signature
-    if (diff) return { ok: false, why: "signature" }; if (Math.abs(now - m.at) > TR.signature_minutes) return { ok: false, why: "old" };
+    if (diff) return { ok: false, why: "signature" }; if (Math.abs(now - m.at) > TRU.signature_minutes) return { ok: false, why: "old" };
     const seen = this.seen.get(business) ?? this.seen.set(business, new Map()).get(business)!, print = shaHex(sha256(shaUtf8(body))), had = seen.get(m.id);
     if (had) return had.print === print ? { ok: true, id: had.id, again: true } : { ok: false, why: "other_words" };
-    const p = this.pace.get(business); if (!p || now > p.from) this.pace.set(business, { from: now, n: 0 }); const q = this.pace.get(business)!; if (q.n >= TR.outside_per_minute) return { ok: false, why: "slow_down", wait: 1 };
+    const p = this.pace.get(business); if (!p || now > p.from) this.pace.set(business, { from: now, n: 0 }); const q = this.pace.get(business)!; if (q.n >= TRU.outside_per_minute) return { ok: false, why: "slow_down", wait: 1 };
     const id = this.deliver(business, m.to, m.text, now); if (!id) return { ok: false, why: "person" }; q.n++; this.n++; seen.set(m.id, { print, id }); return { ok: true, id };
   }
 }
@@ -140,24 +140,24 @@ export class Helpers {
   allow(id: string, person: string, name: string, child = false): CwRes { if (child) return { ok: false, why: "child" }; if (!name.trim()) return { ok: false, why: "empty" }; this.all.set(id, { person, name: name.trim(), on: true, day: 0, n: 0 }); return { ok: true, id }; }
   stop(id: string, person: string): CwRes { const h = this.all.get(id); if (!h || h.person !== person) return { ok: false, why: "missing" }; h.on = false; return { ok: true }; }
   /** What a helper does in a chat: writing goes in with its mark; anything binding waits for the person's own yes. */
-  may(id: string, act: "write" | (typeof TR.helper_never)[number], at: number): CwRes & { mark?: string; asks?: string } {
-    const h = this.all.get(id); if (!h || !h.on) return { ok: false, why: "missing" }; if ((TR.helper_never as readonly string[]).includes(act)) return { ok: false, why: "person_only", asks: h.person };
-    const d = Math.floor(at / 1440); if (h.day !== d) { h.day = d; h.n = 0; } if (h.n >= TR.helper_a_day) return { ok: false, why: "limit" }; h.n++; return { ok: true, mark: h.name };
+  may(id: string, act: "write" | (typeof TRU.helper_never)[number], at: number): CwRes & { mark?: string; asks?: string } {
+    const h = this.all.get(id); if (!h || !h.on) return { ok: false, why: "missing" }; if ((TRU.helper_never as readonly string[]).includes(act)) return { ok: false, why: "person_only", asks: h.person };
+    const d = Math.floor(at / 1440); if (h.day !== d) { h.day = d; h.n = 0; } if (h.n >= TRU.helper_a_day) return { ok: false, why: "limit" }; h.n++; return { ok: true, mark: h.name };
   }
 }
 
 // ---- 53, 59, 63, 66 to 69, 71 and 74 ------------------------------------------------------------------------------------------------
-export const childMay = (what: string): boolean => !(TR.children_never as readonly string[]).includes(what);
-export type TrStrict = keyof typeof TR.strict;
+export const childMay = (what: string): boolean => !(TRU.children_never as readonly string[]).includes(what);
+export type TrStrict = keyof typeof TRU.strict;
 /** The stricter chats of clinics, banks, schools and betting shops: who may read and what may never be written. The time chats are kept is the country's law, unknown until its lawyer confirms it. */
-export function strict(kind: TrStrict, who: string, what?: string): CwRes { const r = TR.strict[kind]; if (!(r.readers as readonly string[]).includes(who)) return { ok: false, why: "reader" }; return what && (r.never as readonly string[]).includes(what) ? { ok: false, why: "never_here" } : { ok: true }; }
+export function strict(kind: TrStrict, who: string, what?: string): CwRes { const r = TRU.strict[kind]; if (!(r.readers as readonly string[]).includes(who)) return { ok: false, why: "reader" }; return what && (r.never as readonly string[]).includes(what) ? { ok: false, why: "never_here" } : { ok: true }; }
 export interface TrMsg { id: string; by: string; kind: "text" | "photo" | "file" | "voice" | "price" | "agreement" | "payment"; text: string; at: number; removed?: boolean }
 /** Taken back for a short time, by its writer only: "message removed" stays in its place for both. */
-export function takeBack(m: TrMsg, who: string, at: number): CwRes { if (m.by !== who) return { ok: false, why: "not_yours" }; if ((TR.never_taken_back as readonly string[]).includes(m.kind)) return { ok: false, why: "stays" }; if (m.removed) return { ok: true }; if (at - m.at > TR.take_back_minutes) return { ok: false, why: "too_late" }; m.removed = true; m.text = ""; return { ok: true }; }
+export function takeBack(m: TrMsg, who: string, at: number): CwRes { if (m.by !== who) return { ok: false, why: "not_yours" }; if ((TRU.never_taken_back as readonly string[]).includes(m.kind)) return { ok: false, why: "stays" }; if (m.removed) return { ok: true }; if (at - m.at > TRU.take_back_minutes) return { ok: false, why: "too_late" }; m.removed = true; m.text = ""; return { ok: true }; }
 /** A picture from someone the person has never answered stays covered until they choose to see it. */
 export const picture = (o: { answeredBefore: boolean; flagged: boolean; opened: boolean }): "shown" | "covered" => (o.opened || (o.answeredBefore && !o.flagged) ? "shown" : "covered");
 /** Where I am, for a set time and one of three reasons; it ends by itself and can be stopped at once. The place itself is never kept here. */
-export function place(reason: string, minutes: number, at: number): CwRes & { ends?: number } { if (!(TR.place_reasons as readonly string[]).includes(reason)) return { ok: false, why: "reason" }; return (TR.place_minutes as readonly number[]).includes(minutes) ? { ok: true, ends: at + minutes } : { ok: false, why: "time" }; }
+export function place(reason: string, minutes: number, at: number): CwRes & { ends?: number } { if (!(TRU.place_reasons as readonly string[]).includes(reason)) return { ok: false, why: "reason" }; return (TRU.place_minutes as readonly number[]).includes(minutes) ? { ok: true, ends: at + minutes } : { ok: false, why: "time" }; }
 /** Old photos, videos and voice notes that can go; orders, bills and agreements always stay. */
 export function tidy<M extends { id: string; kind: string; at: number; kb: number; kept?: boolean }>(msgs: readonly M[], before: number): { ids: string[]; kb: number } { const go = msgs.filter((m) => ["photo", "video", "voice"].includes(m.kind) && m.at < before && !m.kept); return { ids: go.map((m) => m.id), kb: go.reduce((s, m) => s + m.kb, 0) }; }
 

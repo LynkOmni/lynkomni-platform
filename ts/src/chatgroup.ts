@@ -6,8 +6,8 @@
 import { CHAT_WORLD } from "./chatworld.generated.js";
 import type { CwPlan, CwRes } from "./chatreach.js";
 
-const SH = CHAT_WORLD.shared;
-export type ShAbout = (typeof SH.about)[number];
+const SHA = CHAT_WORLD.shared;
+export type ShAbout = (typeof SHA.about)[number];
 export interface ShPerson { id: string; name: string; staff: boolean; from: number; joined: number; until: number | null; left: number | null }
 export interface ShLine { n: number; by: string; kind: "text" | "joined" | "left" | "vote" | "ended"; text: string; at: number }
 export interface ShItem { id: string; by: string; sku: string; quantity: number; price: number }
@@ -23,7 +23,7 @@ export class LiveShared {
   private id(p: string): string { this.n += 1; return `${p}-${this.n}`; }
   private here(c: SharedChat, who: string): ShPerson | undefined { return c.people.find((p) => p.id === who && p.left === null); }
   open(o: { about: ShAbout; record: string; by: string; name: string; staff?: boolean; currency?: string }, at: number): CwRes {
-    if (!(SH.about as readonly string[]).includes(o.about)) return { ok: false, why: "about" };
+    if (!(SHA.about as readonly string[]).includes(o.about)) return { ok: false, why: "about" };
     if (!o.record.trim()) return { ok: false, why: "record" };                                             // always about one thing
     const max = CHAT_WORLD.plans[this.plan].shared_open; if (max !== null && [...this.chats.values()].filter((c) => c.ended === null).length >= max) return { ok: false, why: "plan" };
     const id = this.id("sh"), c: SharedChat = { id, about: o.about, record: o.record, opener: o.by, people: [], lines: [], link: null, asked: new Set(), items: [], currency: o.currency ?? "", votes: [], brings: [], paid: new Map(), frozen: null, ended: null };
@@ -34,7 +34,7 @@ export class LiveShared {
   /** Only someone in the chat makes the link; a new link ends the old one. */
   invite(chat: string, by: string, at: number): CwRes & { code?: string } {
     const c = this.chats.get(chat); if (!c || c.ended !== null || !this.here(c, by)) return { ok: false, why: "chat" };
-    c.link = { code: this.code(), ends: at + SH.invite_days * 1440 }; return { ok: true, code: c.link.code };
+    c.link = { code: this.code(), ends: at + SHA.invite_days * 1440 }; return { ok: true, code: c.link.code };
   }
   stopLink(chat: string, by: string): CwRes { const c = this.chats.get(chat); if (!c || !this.here(c, by)) return { ok: false, why: "chat" }; c.link = null; return { ok: true }; }
   /** What a link shows before joining: its kind and who opened it, or one same answer for every link that does not work. */
@@ -45,7 +45,7 @@ export class LiveShared {
     const c = this.byLink(code, at); if (!c) return { ok: false, why: "link" };
     if (!yes) return { ok: false, why: "yes" };
     if (this.here(c, who.id)) return { ok: true, id: c.id };
-    const now = c.people.filter((p) => p.left === null); if (now.length >= SH.max_people) return { ok: false, why: "full" };
+    const now = c.people.filter((p) => p.left === null); if (now.length >= SHA.max_people) return { ok: false, why: "full" };
     if (who.staff && now.every((p) => p.staff)) return { ok: false, why: "staff_only" };                  // never staff to staff
     this.enter(c, who.id, who.name, !!who.staff, at); return { ok: true, id: c.id };
   }
@@ -65,7 +65,7 @@ export class LiveShared {
   }
   /** What one person sees: from when they joined until they left; for a stranger nothing, and the same nothing as for a chat that never was. */
   view(chat: string, who: string, at: number): ShLine[] {
-    const c = this.chats.get(chat); if (!c || (c.ended !== null && at - c.ended > SH.ended_read_days * 1440)) return [];
+    const c = this.chats.get(chat); if (!c || (c.ended !== null && at - c.ended > SHA.ended_read_days * 1440)) return [];
     const mine = c.people.filter((p) => p.id === who); return c.lines.filter((l) => mine.some((p) => l.n >= p.from && (p.until === null || l.n <= p.until)));
   }
 
@@ -100,7 +100,7 @@ export class LiveShared {
   stillOwed(chat: string): { person: string; owes: number }[] { const c = this.chats.get(chat); return (c?.frozen ?? []).map((x) => ({ person: x.person, owes: x.owes - (c!.paid.get(x.person) ?? 0) })).filter((x) => x.owes !== 0); }
   ask(chat: string, by: string, question: string, options: string[], at: number): CwRes {
     const c = this.chats.get(chat); if (!c || c.ended !== null || !this.here(c, by)) return { ok: false, why: "chat" };
-    const os = options.map((o) => o.trim()).filter(Boolean); if (!question.trim() || os.length < 2 || os.length > SH.options_max || new Set(os).size !== os.length) return { ok: false, why: "options" };
+    const os = options.map((o) => o.trim()).filter(Boolean); if (!question.trim() || os.length < 2 || os.length > SHA.options_max || new Set(os).size !== os.length) return { ok: false, why: "options" };
     const id = this.id("vt"); c.votes.push({ id, question: question.trim(), options: os, votes: new Map(), closed: false }); this.say(c, by, "vote", question.trim(), at); return { ok: true, id };
   }
   vote(chat: string, vote: string, who: string, option: number): CwRes { const c = this.chats.get(chat), v = c?.votes.find((x) => x.id === vote); if (!c || !v || v.closed || !this.here(c, who)) return { ok: false, why: "chat" }; if (!v.options[option]) return { ok: false, why: "options" }; v.votes.set(who, option); return { ok: true }; }

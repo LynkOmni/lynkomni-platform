@@ -127,7 +127,7 @@ export class LiveReach {
 
 export interface ReBusiness { id: string; does: readonly string[]; metres: number; open: boolean; opensIn: number | null; replyMinutes: number | null; advert?: boolean }
 /** A business found by need: open now first, then the nearest, then the quickest to answer. An advert never moves up: it stands apart, marked. */
-export function find(need: string, list: readonly ReBusiness[], within: number = RE.find_radius_m): { found: ReBusiness[]; adverts: ReBusiness[] } {
+export function findBusiness(need: string, list: readonly ReBusiness[], within: number = RE.find_radius_m): { found: ReBusiness[]; adverts: ReBusiness[] } {
   const w = need.trim().toLowerCase(), fit = list.filter((b) => b.metres <= within && b.does.some((d) => d.toLowerCase() === w || w.split(/\s+/).includes(d.toLowerCase())));
   const by = (a: ReBusiness, b: ReBusiness): number => Number(b.open) - Number(a.open) || (a.open ? 0 : (a.opensIn ?? 1e9) - (b.opensIn ?? 1e9)) || a.metres - b.metres || (a.replyMinutes ?? 1e9) - (b.replyMinutes ?? 1e9) || (a.id < b.id ? -1 : 1);
   return { found: [...fit].sort(by), adverts: fit.filter((b) => b.advert) };

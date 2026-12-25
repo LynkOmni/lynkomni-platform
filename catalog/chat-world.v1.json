@@ -620,19 +620,25 @@
    ]
   ]
  },
+ "states": {
+  "screen": "Works on a LynkChat screen",
+  "engine": "The engine works and is tested; its screen is still to come",
+  "partner": "Built up to the partner's part, which runs on a test version until a partner is signed",
+  "later": "Not built yet; where says who builds it"
+ },
  "improvements": [
   {
    "n": 1,
    "name": "One link and one code to chat",
    "group": "reach",
-   "state": "built",
+   "state": "screen",
    "where": "chatreach.ts addLink, link"
   },
   {
    "n": 2,
    "name": "Guest chat",
    "group": "reach",
-   "state": "built",
+   "state": "screen",
    "where": "chatreach.ts scan, guestWrite, leaveContact"
   },
   {
@@ -646,14 +652,14 @@
    "n": 4,
    "name": "Very little data",
    "group": "reach",
-   "state": "built",
+   "state": "engine",
    "where": "chatreach.ts light"
   },
   {
    "n": 5,
    "name": "No internet",
    "group": "reach",
-   "state": "built",
+   "state": "engine",
    "where": "chatreach.ts OfflineDesk; nearby relay waits for LynkMesh (14)"
   },
   {
@@ -667,15 +673,15 @@
    "n": 7,
    "name": "Easy move",
    "group": "reach",
-   "state": "built",
+   "state": "engine",
    "where": "chatreach.ts bring"
   },
   {
    "n": 8,
    "name": "Find a business by need",
    "group": "reach",
-   "state": "built",
-   "where": "chatreach.ts find"
+   "state": "engine",
+   "where": "chatreach.ts findBusiness"
   },
   {
    "n": 9,
@@ -695,35 +701,35 @@
    "n": 11,
    "name": "One basket, two hands",
    "group": "deal",
-   "state": "built",
+   "state": "engine",
    "where": "chatdeal.ts basket"
   },
   {
    "n": 12,
    "name": "Living cards",
    "group": "deal",
-   "state": "built",
+   "state": "engine",
    "where": "chatdeal.ts card"
   },
   {
    "n": 13,
    "name": "What we agreed",
    "group": "deal",
-   "state": "built",
+   "state": "screen",
    "where": "chatdeal.ts propose, sayYes"
   },
   {
    "n": 14,
    "name": "Fair offers",
    "group": "deal",
-   "state": "built",
+   "state": "screen",
    "where": "chatdeal.ts counter"
   },
   {
    "n": 15,
    "name": "Ask several shops at once",
    "group": "deal",
-   "state": "built",
+   "state": "engine",
    "where": "chatdeal.ts ask, offer, choose"
   },
   {
@@ -731,34 +737,34 @@
    "name": "Pay, share the bill, get money back",
    "group": "deal",
    "state": "partner",
-   "where": "chatdeal.ts split, refund (payment partner on a test version)"
+   "where": "chatdeal.ts splitBill, RefundMirror (payment partner on a test version)"
   },
   {
    "n": 17,
    "name": "Order again",
    "group": "deal",
-   "state": "built",
+   "state": "engine",
    "where": "chatdeal.ts again"
   },
   {
    "n": 18,
    "name": "Returns, repairs and guarantees",
    "group": "deal",
-   "state": "built",
+   "state": "engine",
    "where": "chatdeal.ts aftercare"
   },
   {
    "n": 19,
    "name": "Remind me",
    "group": "deal",
-   "state": "built",
+   "state": "engine",
    "where": "chatdeal.ts remind"
   },
   {
    "n": 20,
    "name": "Gifts",
    "group": "deal",
-   "state": "built",
+   "state": "engine",
    "where": "chatdeal.ts gift"
   },
   {
@@ -793,7 +799,7 @@
    "n": 25,
    "name": "For people who do not read",
    "group": "reach",
-   "state": "built",
+   "state": "engine",
    "where": "chatreach.ts phone picture steps, every step has a picture, a colour and a number"
   },
   {
@@ -807,28 +813,28 @@
    "n": 27,
    "name": "Both sides write in their own language",
    "group": "team",
-   "state": "built",
+   "state": "engine",
    "where": "services/translation.py with chatexact.ts"
   },
   {
    "n": 28,
    "name": "The business's own words",
    "group": "team",
-   "state": "built",
+   "state": "engine",
    "where": "chatexact.ts keepWords"
   },
   {
    "n": 29,
    "name": "Checked meaning",
    "group": "team",
-   "state": "built",
+   "state": "engine",
    "where": "chatexact.ts checkMeaning"
   },
   {
    "n": 30,
    "name": "Money, dates and units",
    "group": "team",
-   "state": "built",
+   "state": "engine",
    "where": "chatexact.ts moneyFor"
   },
   {
@@ -842,7 +848,7 @@
    "n": 32,
    "name": "Catch me up",
    "group": "deal",
-   "state": "built",
+   "state": "engine",
    "where": "chatdeal.ts catchUp"
   },
   {
@@ -870,7 +876,7 @@
    "n": 36,
    "name": "Side threads",
    "group": "team",
-   "state": "built",
+   "state": "engine",
    "where": "chatteam.ts side"
   },
   {
@@ -884,14 +890,14 @@
    "n": 38,
    "name": "Answer offline",
    "group": "reach",
-   "state": "built",
+   "state": "engine",
    "where": "chatreach.ts OfflineDesk"
   },
   {
    "n": 39,
    "name": "The customer at a glance",
    "group": "team",
-   "state": "built",
+   "state": "engine",
    "where": "chatteam.ts glance"
   },
   {
@@ -905,91 +911,91 @@
    "n": 41,
    "name": "Build a chat path without code",
    "group": "team",
-   "state": "built",
+   "state": "engine",
    "where": "chatteam.ts path"
   },
   {
    "n": 42,
    "name": "The assistant finishes work",
    "group": "deal",
-   "state": "built",
+   "state": "engine",
    "where": "chatdeal.ts Plan with the owner's limits"
   },
   {
    "n": 43,
    "name": "Practice conversations",
    "group": "team",
-   "state": "built",
+   "state": "engine",
    "where": "chatteam.ts practise"
   },
   {
    "n": 44,
    "name": "News from a business",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts follow"
   },
   {
    "n": 45,
    "name": "Offers people want",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts offer"
   },
   {
    "n": 46,
    "name": "Coaching",
    "group": "team",
-   "state": "built",
+   "state": "engine",
    "where": "chatteam.ts week"
   },
   {
    "n": 47,
    "name": "Branches and brands",
    "group": "team",
-   "state": "built",
+   "state": "engine",
    "where": "chatteam.ts branchFor, totals"
   },
   {
    "n": 48,
    "name": "Open to other tools",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts OutsideDoor; its public API pages are M1's (11)"
   },
   {
    "n": 49,
    "name": "Scam shield",
    "group": "trust",
-   "state": "built",
+   "state": "screen",
    "where": "chattrust.ts scam"
   },
   {
    "n": 50,
    "name": "Your number stays yours",
    "group": "reach",
-   "state": "built",
+   "state": "engine",
    "where": "chatreach.ts seenBy"
   },
   {
    "n": 51,
    "name": "What does this business know about me",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts know, forget"
   },
   {
    "n": 52,
    "name": "Fair limits for new senders",
    "group": "trust",
-   "state": "built",
+   "state": "screen",
    "where": "chattrust.ts mayStart, bringList"
   },
   {
    "n": 53,
    "name": "Children",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts childMay"
   },
   {
@@ -1003,42 +1009,42 @@
    "n": 55,
    "name": "Honest words about security",
    "group": "trust",
-   "state": "built",
+   "state": "screen",
    "where": "rule, checked by tests/test_chat_world.py"
   },
   {
    "n": 56,
    "name": "Every chat ends well",
    "group": "team",
-   "state": "built",
+   "state": "engine",
    "where": "chatteam.ts openAtClose"
   },
   {
    "n": 57,
    "name": "The right hour",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts fairHour"
   },
   {
    "n": 58,
    "name": "Holidays and busy days",
    "group": "team",
-   "state": "built",
+   "state": "engine",
    "where": "chatteam.ts answerBy"
   },
   {
    "n": 59,
    "name": "When a business closes for good",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts closeBusiness"
   },
   {
    "n": 60,
    "name": "Business to business",
    "group": "deal",
-   "state": "built",
+   "state": "engine",
    "where": "chatdeal.ts with a business as the customer"
   },
   {
@@ -1052,21 +1058,21 @@
    "n": 62,
    "name": "Your own assistant may write for you",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts helperMay"
   },
   {
    "n": 63,
    "name": "Share where you are, for a set time",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts place"
   },
   {
    "n": 64,
    "name": "Shared chats that finish the job",
    "group": "shared",
-   "state": "built",
+   "state": "screen",
    "where": "chatgroup.ts vote, owe, bring, summary"
   },
   {
@@ -1080,70 +1086,70 @@
    "n": 66,
    "name": "Stricter rules where they are needed",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts strict"
   },
   {
    "n": 67,
    "name": "Take a message back",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts takeBack"
   },
   {
    "n": 68,
    "name": "A lost or stolen phone",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts lostPhone"
   },
   {
    "n": 69,
    "name": "Is this person really from the shop",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts isStaff"
   },
   {
    "n": 70,
    "name": "Help with a disagreement",
    "group": "deal",
-   "state": "built",
+   "state": "engine",
    "where": "chatdeal.ts history"
   },
   {
    "n": 71,
    "name": "Safe pictures",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts picture"
   },
   {
    "n": 72,
    "name": "Fair search",
    "group": "reach",
-   "state": "built",
-   "where": "chatreach.ts find"
+   "state": "engine",
+   "where": "chatreach.ts findBusiness"
   },
   {
    "n": 73,
    "name": "What customers ask",
    "group": "team",
-   "state": "built",
+   "state": "engine",
    "where": "chatteam.ts week"
   },
   {
    "n": 74,
    "name": "Keep it tidy",
    "group": "trust",
-   "state": "built",
+   "state": "engine",
    "where": "chattrust.ts tidy"
   },
   {
    "n": 75,
    "name": "The leaders are checked every quarter",
    "group": "team",
-   "state": "built",
+   "state": "engine",
    "where": "catalog/leaders.v1.json next_check"
   }
  ]
