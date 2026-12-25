@@ -242,7 +242,7 @@ export class OfficeView {
     this.gw = new GwView({ t: c.t, icon: c.icon, today: c.today, grow: () => this.gr.X });
     this.cd = new CdView({ t: c.t, icon: c.icon, today: c.today, crm: () => this.crm.crm, crmSample: () => { this.crm.act("of:crm:sample"); this.crm.takeJump(); }, grow: () => this.gr.X, forms: () => this.gw.X,
       mustKeep: (id) => ((this.crm.crm.contact(id)?.accounts ?? []).some((a) => this.sales.sales.statusFor(this.crm.crm.account(a.account)?.name ?? "").invoices.length) ? ["invoices"] : []) });
-    this.ow = new OwView({ t: c.t, icon: c.icon, today: c.today, money: c.money ?? ((n) => String(n)), currency: () => this.acc.books.gl.entity.currency, ...(c.openAct ? { openAct: c.openAct } : {}) });
+    this.ow = new OwView({ t: c.t, icon: c.icon, today: c.today, money: c.money ?? ((n) => String(n)), currency: () => this.acc.books.gl.entity.currency, ...(c.openAct ? { openAct: c.openAct } : {}), ...(c.online ? { online: c.online } : {}) });
     this.dp = new DpView({ t: c.t, icon: c.icon, today: c.today, money: c.money, currency: () => this.acc.books.gl.entity.currency });
     this.co = new CoView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, procure: () => this.buy.proc, ...(c.workforce ? { workforce: c.workforce } : {}) });
     this.fc = new FcView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, crm: () => this.crm.crm, deals: () => this.pipe.deals, base: () => this.acc.books.gl.entity.currency, ...(c.country ? { country: c.country } : {}), commission: () => this.com.X, partners: () => this.pt.X, ...(c.workforce ? { workforce: c.workforce } : {}) });

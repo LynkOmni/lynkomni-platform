@@ -98,6 +98,13 @@ class OwnApps:
         if not isinstance(v, str) or not v.startswith("$"): return v
         r = s.db.execute("select answer from ow_sent where business=? and person=? and k=?", (m, who, v[1:])).fetchone(); a = json.loads(r[0])["answer"] if r else {}; return next((a[k]["id"] for k in ("row", "app", "space") if isinstance(a, dict) and k in a), v)
 
+    def exchange(s, m, who, items=(), mark="", now=None):
+        """One round of a person's device: its waiting work goes in, and what changed for this person comes back."""
+        if not isinstance(mark, str): raise ValueError("a mark is what the last round gave")
+        done = s.take(m, who, items, now) if items else []; x = s.of(m)
+        if who == S.APP or not x.person(who): raise PermissionError("no role in this business")
+        return {"done": done, **S.feed(x, who, mark), "people": [p for p in x.people if p["id"] != S.APP]}
+
     # ---- what the API shows and does
     def _times(s, x):
         out = {}

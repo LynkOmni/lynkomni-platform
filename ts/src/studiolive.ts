@@ -20,7 +20,7 @@ export interface StTable { id: string; name: string; fields: StField[]; steps: S
 export interface StDef { tables: StTable[] }
 export interface StVersion { n: number; state: "draft" | "sent" | "live" | "old"; def: StDef; by: string; approved: string; tried: string }
 export interface StApp { id: string; name: string; icon: string; versions: StVersion[] }
-export interface StRow { id: string; app: string; table: string; no: number; by: string; at: number; step: string; rev: number; gone: boolean; v: Record<string, StVal>; /** The change number that last touched each field. */ revs: Record<string, number> }
+export interface StRow { id: string; app: string; table: string; no: number; by: string; at: number; step: string; rev: number; gone: boolean; v: Record<string, StVal>; /** The change number that last touched each field. */ revs: Record<string, number>; /** On a device: worked-out values as the cloud gave them, because a person may not hold every record they are worked out from. */ given?: Record<string, StVal> }
 export interface StNote { row: string; at: number; who: string; what: (typeof STU.kinds_of_change)[number]; field: string; from: StVal; to: StVal }
 export interface StClash { id: number; row: string; field: string; mine: StVal; theirs: StVal; by: string; settled: string }
 export interface StPerson { id: string; name: string; role: StRole; teams: string[] }
@@ -120,7 +120,7 @@ export function stValueBad(f: StField, v: StVal): string {
 export class LiveStudio {
   apps: StApp[] = []; rows: StRow[] = []; notes: StNote[] = []; clashes: StClash[] = []; spaces: StSpace[] = []; people: StPerson[] = [];
   /** Decimal places of the business's currency: in a formula an amount is read in its main unit, so "+ 5" is five francs or five dollars. */
-  digits = 0; now: () => number = () => 0; private seq = 0; /** Told of each change with its names only, never a value: LynkFlow and apps start from it. */ on: (e: { app: string; table: string; row: string; what: StNote["what"]; step: string }) => void = () => undefined;
+  digits = 0; now: () => number = () => 0; private seq = 0; /** Where a record's id comes from: here, or handed in by a device or the cloud. */ newId = (p: string): string => `${p}${++this.seq}`; /** Told of each change with its names only, never a value: LynkFlow and apps start from it. */ on: (e: { app: string; table: string; row: string; what: StNote["what"]; step: string }) => void = () => undefined;
   constructor(private door: StDoor = { list: () => [] }) {}
   person(id: string): StPerson | undefined { return this.people.find((p) => p.id === id); }
   app(id: string): StApp | undefined { return this.apps.find((a) => a.id === id); }
@@ -131,7 +131,7 @@ export class LiveStudio {
   // ---- making an app
   make(who: string, name: string, icon: string, def: StDef = { tables: [] }): StDone<{ app: StApp }> {
     if (!this.builds(who)) return stNo("role"); if (this.apps.length >= STL.apps) return stNo("limit"); const n = name.trim(); if (!n || stLen(n) > STL.name) return stNo("name"); if (this.apps.some((a) => a.name.toLowerCase() === n.toLowerCase())) return stNo("double");
-    const app: StApp = { id: `a${++this.seq}`, name: n, icon, versions: [{ n: 1, state: "draft", def: structuredClone(def), by: who, approved: "", tried: "" }] }; this.apps.push(app); return { ok: true, app };
+    const app: StApp = { id: this.newId("a"), name: n, icon, versions: [{ n: 1, state: "draft", def: structuredClone(def), by: who, approved: "", tried: "" }] }; this.apps.push(app); return { ok: true, app };
   }
   /** Change the plan. A live app gets a new draft beside it, so nobody's work stops. */
   edit(id: string, who: string, def: StDef): StDone<{ bad: StBad[] }> {
@@ -172,12 +172,15 @@ export class LiveStudio {
   private rowsOf(app: string, table: string): StRow[] { return this.rows.filter((r) => r.app === app && r.table === table && !r.gone); }
   /** Which records point to which through a link field, kept until the next change, so a total over many thousand records stays quick. */
   private links = new Map<string, Map<string, StRow[]>>(); private linked = "";
+  /** The records were put in from outside: what was worked out before no longer counts. */
+  touch(): void { this.linked = ""; }
   private pointing(app: string, table: string, via: string): Map<string, StRow[]> {
     const mark = `${this.notes.length}:${this.rows.length}:${this.apps.length}`; if (mark !== this.linked) { this.links.clear(); this.linked = mark; } const k = `${app} ${table} ${via}`; let m = this.links.get(k);
     if (!m) { m = new Map(); for (const x of this.rowsOf(app, table)) { const to = x.v[via]; if (typeof to === "string" && to) { const l = m.get(to); if (l) l.push(x); else m.set(to, [x]); } } this.links.set(k, m); } return m;
   }
   /** A field's value; a worked-out one is worked out now, exactly, and rounded once. */
   value(r: StRow, f: StField): StVal {
+    if (r.given && f.id in r.given) return r.given[f.id]!;
     if (f.kind === "rollup") { const l = this.pointing(r.app, f.from!, f.via!).get(r.id) ?? []; if (!f.sum) return l.length; const g = this.at(r.app, f.from!)?.fields.find((x) => x.id === f.sum); if (!g) return null; let n = 0n; for (const x of l) { const v = this.value(x, g); if (typeof v === "number") n += BigInt(v); } return n <= 9007199254740991n && n >= -9007199254740991n ? Number(n) : null; }
     if (f.kind !== "formula") return r.v[f.id] ?? null; const t = this.tableOf(r)!, get = (id: string): StField => t.fields.find((x) => x.id === id)!;
     const v = stRun(stTokens(f.expr!)!, (id) => { const g = get(id), x = this.value(r, g); return typeof x === "number" ? stQ(BigInt(x), 10n ** BigInt(this.isMoney(r.app, g) ? this.digits : this.placesOf(r.app, g))) : null; }, (id) => stDayNo(this.value(r, get(id))));
@@ -203,7 +206,7 @@ export class LiveStudio {
   }
   add(app: string, table: string, who: string, v: Record<string, StVal>): StDone<{ row: StRow }> {
     const t = this.at(app, table); if (!t) return stNo("live"); if (!this.edits(t, who)) return stNo("role"); if (this.rows.filter((r) => r.app === app).length >= STL.rows) return stNo("limit"); const bad = this.check(t, app, who, v, null, true); if (bad.length) return stNo("needs", bad);
-    const row: StRow = { id: `r${++this.seq}`, app, table, no: Math.max(0, ...this.rows.filter((r) => r.app === app && r.table === table).map((r) => r.no)) + 1, by: who, at: this.now(), step: t.steps[0]?.id ?? "", rev: 1, gone: false, v: { ...v }, revs: Object.fromEntries(Object.keys(v).map((k) => [k, 1])) };
+    const row: StRow = { id: this.newId("r"), app, table, no: Math.max(0, ...this.rows.filter((r) => r.app === app && r.table === table).map((r) => r.no)) + 1, by: who, at: this.now(), step: t.steps[0]?.id ?? "", rev: 1, gone: false, v: { ...v }, revs: Object.fromEntries(Object.keys(v).map((k) => [k, 1])) };
     this.rows.push(row); this.said(row, who, "added"); return { ok: true, row };
   }
   /** Several at once: every good one is kept, every other one comes back with its reason. */
@@ -213,11 +216,12 @@ export class LiveStudio {
   private said(r: StRow, who: string, what: StNote["what"], field = "", from: StVal = null, to: StVal = null): void { this.notes.push({ row: r.id, at: this.now(), who, what, field, from, to }); if (!field) this.on({ app: r.app, table: r.table, row: r.id, what, step: r.step }); }
   private reach(id: string, who: string): { r: StRow; t: StTable } | null { const r = this.rows.find((x) => x.id === id), t = r && this.tableOf(r); return r && t && this.sees(t, r, who) ? { r, t } : null; }
   private closed(t: StTable, r: StRow): boolean { const s = t.steps.find((x) => x.id === r.step); return !!s && !s.to.length; }
-  /** Change a record. `rev` is what the person was looking at: two people's changes to different fields both stay, and to the same field are kept both for a person to settle. */
+  /** Change a record. `rev` is what the person was looking at: a person's own later change follows their earlier one; two people's changes to different fields both stay, and to the same field are kept both for a person to settle. */
   change(id: string, who: string, v: Record<string, StVal>, rev: number): StDone<{ clashes: StClash[] }> {
     const x = this.reach(id, who); if (!x) return stNo("unknown"); const { r, t } = x; if (r.gone) return stNo("gone"); if (!this.edits(t, who)) return stNo("role"); if (this.closed(t, r)) return stNo("locked"); const bad = this.check(t, r.app, who, v, r, false); if (bad.length) return stNo("needs", bad);
-    const mine = Object.entries(v).filter(([k, y]) => (r.v[k] ?? null) !== y), clash = mine.filter(([k]) => (r.revs[k] ?? 0) > rev), good = mine.filter(([k]) => (r.revs[k] ?? 0) <= rev), out: StClash[] = [];
+    const mine = Object.entries(v).filter(([k, y]) => (r.v[k] ?? null) !== y), since = (k: string): boolean => (r.revs[k] ?? 0) > rev && [...this.notes].reverse().find((n) => n.row === id && n.field === k)?.who !== who, clash = mine.filter(([k]) => since(k)), good = mine.filter(([k]) => !clash.some(([c]) => c === k)), out: StClash[] = [];
     for (const [k, y] of clash) { const c = { id: ++this.seq, row: r.id, field: k, mine: y, theirs: r.v[k] ?? null, by: who, settled: "" }; this.clashes.push(c); out.push(c); }
+    if (good.length && r.given) for (const f of t.fields) if (f.kind === "formula") delete r.given[f.id];
     if (good.length) { r.rev++; for (const [k, y] of good) { this.said(r, who, "changed", k, r.v[k] ?? null, y); r.v[k] = y; r.revs[k] = r.rev; } this.said(r, who, "changed"); } return { ok: true, clashes: out };
   }
   /** One of the two is chosen by someone who made neither change. */
@@ -260,7 +264,7 @@ export class LiveStudio {
   saveSpace(who: string, s: Omit<StSpace, "id"> & { id?: string }): StDone<{ space: StSpace }> {
     if (!this.builds(who)) return stNo("role"); const n = s.name.trim(); if (!n || stLen(n) > STL.name) return stNo("name"); if (this.spaces.some((x) => x.id !== s.id && x.name.toLowerCase() === n.toLowerCase())) return stNo("double"); if (stLen(s.note) > STL.text) return stNo("limit");
     if (!s.items.length) return stNo("empty"); if (s.items.length > STL.space_items || (!s.id && this.spaces.length >= STL.spaces)) return stNo("limit"); if (new Set(s.items.map((i) => `${i.kind}:${i.id}`)).size !== s.items.length || s.items.some((i) => i.kind === "own" && !this.app(i.id))) return stNo("double"); if (!s.roles.length && !s.teams.length && !s.people.length) return stNo("roles");
-    const space: StSpace = { ...structuredClone(s), name: n, id: s.id ?? `s${++this.seq}` }, at = this.spaces.findIndex((x) => x.id === space.id); if (at >= 0) this.spaces[at] = space; else this.spaces.push(space); return { ok: true, space };
+    const space: StSpace = { ...structuredClone(s), name: n, id: s.id ?? this.newId("s") }, at = this.spaces.findIndex((x) => x.id === space.id); if (at >= 0) this.spaces[at] = space; else this.spaces.push(space); return { ok: true, space };
   }
   dropSpace(who: string, id: string): StDone { if (!this.builds(who)) return stNo("role"); if (!this.spaces.some((s) => s.id === id)) return stNo("unknown"); this.spaces = this.spaces.filter((s) => s.id !== id); return { ok: true }; }
   /** The spaces a person belongs to, each with only what the person may open. One with nothing left is not shown. */

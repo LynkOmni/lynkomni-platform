@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-fJE1EZT+jCx8l5KApLCqlaaVneM+dJjT83kdQXMd45w=' 'sha256-vaaT6ue2Nsj2Sxp5DwZa2UQZTZDabdfXnv49L7XQDoU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-fJE1EZT+jCx8l5KApLCqlaaVneM+dJjT83kdQXMd45w=' 'sha256-zi8s8IQpusokAhA8pFs5F7+t6PhkACfQa1S6Gm+wrk4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -16914,7 +16914,8 @@ class LiveStudio {
     people = [];
     digits = 0;
     now = () => 0;
-    seq = 0; /** Told of each change with its names only, never a value: LynkFlow and apps start from it. */
+    seq = 0; /** Where a record's id comes from: here, or handed in by a device or the cloud. */
+    newId = (p) => `${p}${++this.seq}`; /** Told of each change with its names only, never a value: LynkFlow and apps start from it. */
     on = () => undefined;
     constructor(door = { list: () => [] }) {
         this.door = door;
@@ -16934,7 +16935,7 @@ class LiveStudio {
             return stNo("name");
         if (this.apps.some((a) => a.name.toLowerCase() === n.toLowerCase()))
             return stNo("double");
-        const app = { id: `a${++this.seq}`, name: n, icon, versions: [{ n: 1, state: "draft", def: structuredClone(def), by: who, approved: "", tried: "" }] };
+        const app = { id: this.newId("a"), name: n, icon, versions: [{ n: 1, state: "draft", def: structuredClone(def), by: who, approved: "", tried: "" }] };
         this.apps.push(app);
         return { ok: true, app };
     }
@@ -17039,6 +17040,7 @@ class LiveStudio {
     rowsOf(app, table) { return this.rows.filter((r) => r.app === app && r.table === table && !r.gone); }
     links = new Map();
     linked = "";
+    touch() { this.linked = ""; }
     pointing(app, table, via) {
         const mark = `${this.notes.length}:${this.rows.length}:${this.apps.length}`;
         if (mark !== this.linked) {
@@ -17064,6 +17066,8 @@ class LiveStudio {
         return m;
     }
     value(r, f) {
+        if (r.given && f.id in r.given)
+            return r.given[f.id];
         if (f.kind === "rollup") {
             const l = this.pointing(r.app, f.from, f.via).get(r.id) ?? [];
             if (!f.sum)
@@ -17134,7 +17138,7 @@ class LiveStudio {
         const bad = this.check(t, app, who, v, null, true);
         if (bad.length)
             return stNo("needs", bad);
-        const row = { id: `r${++this.seq}`, app, table, no: Math.max(0, ...this.rows.filter((r) => r.app === app && r.table === table).map((r) => r.no)) + 1, by: who, at: this.now(), step: t.steps[0]?.id ?? "", rev: 1, gone: false, v: { ...v }, revs: Object.fromEntries(Object.keys(v).map((k) => [k, 1])) };
+        const row = { id: this.newId("r"), app, table, no: Math.max(0, ...this.rows.filter((r) => r.app === app && r.table === table).map((r) => r.no)) + 1, by: who, at: this.now(), step: t.steps[0]?.id ?? "", rev: 1, gone: false, v: { ...v }, revs: Object.fromEntries(Object.keys(v).map((k) => [k, 1])) };
         this.rows.push(row);
         this.said(row, who, "added");
         return { ok: true, row };
@@ -17165,12 +17169,16 @@ class LiveStudio {
         const bad = this.check(t, r.app, who, v, r, false);
         if (bad.length)
             return stNo("needs", bad);
-        const mine = Object.entries(v).filter(([k, y]) => (r.v[k] ?? null) !== y), clash = mine.filter(([k]) => (r.revs[k] ?? 0) > rev), good = mine.filter(([k]) => (r.revs[k] ?? 0) <= rev), out = [];
+        const mine = Object.entries(v).filter(([k, y]) => (r.v[k] ?? null) !== y), since = (k) => (r.revs[k] ?? 0) > rev && [...this.notes].reverse().find((n) => n.row === id && n.field === k)?.who !== who, clash = mine.filter(([k]) => since(k)), good = mine.filter(([k]) => !clash.some(([c]) => c === k)), out = [];
         for (const [k, y] of clash) {
             const c = { id: ++this.seq, row: r.id, field: k, mine: y, theirs: r.v[k] ?? null, by: who, settled: "" };
             this.clashes.push(c);
             out.push(c);
         }
+        if (good.length && r.given)
+            for (const f of t.fields)
+                if (f.kind === "formula")
+                    delete r.given[f.id];
         if (good.length) {
             r.rev++;
             for (const [k, y] of good) {
@@ -17295,7 +17303,7 @@ class LiveStudio {
             return stNo("double");
         if (!s.roles.length && !s.teams.length && !s.people.length)
             return stNo("roles");
-        const space = { ...structuredClone(s), name: n, id: s.id ?? `s${++this.seq}` }, at = this.spaces.findIndex((x) => x.id === space.id);
+        const space = { ...structuredClone(s), name: n, id: s.id ?? this.newId("s") }, at = this.spaces.findIndex((x) => x.id === space.id);
         if (at >= 0)
             this.spaces[at] = space;
         else

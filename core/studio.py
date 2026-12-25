@@ -323,14 +323,14 @@ class Studio:
         """The record and its table when this person may change it now, or why not."""
         r, t = s.reach(i, who); return r, t, no("unknown") if not r else no("gone") if r["gone"] else no("role") if not s.edits(t, who) else no("locked") if s._closed(t, r) else None
     def change(s, i, who, v, rev):
-        """Two people's changes to different fields both stay; to the same field both are kept, for a person to settle."""
+        """A person's own later change follows their earlier one. Two people's changes to different fields both stay; to the same field both are kept, for a person to settle."""
         r, t, why = s._hand(i, who)
         if why: return why
         if bad := s._check(t, r["app"], who, v, r, False): return no("needs", bad)
-        out, good = [], []
+        out, good = [], []; by = {n["field"]: n["who"] for n in s.notes if n["row"] == i and n["field"]}      # who touched each field last
         for k, y in v.items():
             if r["v"].get(k) == y and isinstance(r["v"].get(k), bool) == isinstance(y, bool): continue
-            if r["revs"].get(k, 0) > rev: s.seq += 1; c = {"id": s.seq, "row": i, "field": k, "mine": y, "theirs": r["v"].get(k), "by": who, "settled": ""}; s.clashes.append(c); out.append(c)
+            if r["revs"].get(k, 0) > rev and by.get(k) != who: s.seq += 1; c = {"id": s.seq, "row": i, "field": k, "mine": y, "theirs": r["v"].get(k), "by": who, "settled": ""}; s.clashes.append(c); out.append(c)
             else: good.append((k, y))
         if good:
             r["rev"] += 1
@@ -417,6 +417,35 @@ class Studio:
         mine = [x for x in s.spaces if who in x["people"] or p["role"] in x["roles"] or set(x["teams"]) & set(p["teams"])]
         out = [{**x, "items": [y for y in x["items"] if (bool(s.app(y["id"])) and s.opens(s.app(y["id"]), who) if y["kind"] == "own" else s.may(p["role"], y["id"]))]} for x in mine]
         return [x for x in out if x["items"]]
+
+
+# ---- what one person's device holds
+def held(x, who):
+    """What this person's device is held against: when it changes, the device gets everything again. Role, teams and the live plans decide it."""
+    p = x.person(who); return json.dumps([p["role"], p["teams"], [[a["id"], v["n"]] for a in x.apps if (v := x.live(a))]], separators=(",", ":"), ensure_ascii=False)
+def feed(x, who, mark=""):
+    """What changed since a mark, for one person: only the apps, tables, fields and records they may see, with worked-out values as the cloud has
+    them. A mark that no longer fits brings everything."""
+    p, builds = x.person(who), x._builds(who); fp = held(x, who); was, _, n = mark.rpartition("~"); full = was != fp or not n.isdigit() or int(n) > len(x.notes); start = 0 if full else int(n)
+    def seen(v): return {**v, "tried": bool(v["tried"]), "def": v["def"] if builds else {"tables": [{**t, "fields": x.shown_fields(t, who)} for t in v["def"]["tables"] if t["see"][p["role"]] != "none"]}}
+    apps = [{**a, "versions": [seen(v) for v in a["versions"] if builds or v["state"] == "live"]} for a in x.apps if builds or x.opens(a, who)]
+    ids = {r["id"]: r for r in x.rows}; todo = list(ids) if full else list(dict.fromkeys(y["row"] for y in x.notes[start:])); hit = {}
+    old = {}
+    for y in x.notes[start:]:
+        if y["field"] and isinstance(y["from"], str): old.setdefault(y["row"], []).append(y["from"])
+    while todo:                                                            # a changed record also changes the totals of what it points to, now or before
+        i = todo.pop()
+        if i in hit or i not in ids: continue
+        r = hit[i] = ids[i]; t = x.table_of(r); todo += [v for f in (t["fields"] if t else ()) if f["kind"] == "link" and (v := r["v"].get(f["id"]))] + old.get(i, [])
+    rows, gone = [], []
+    for r in x.rows:
+        if r["id"] not in hit: continue
+        t = x.table_of(r)
+        if not t or not x.sees(t, r, who): gone.append(r["id"]); continue
+        F = x.shown_fields(t, who); keep = {f["id"] for f in F if not calc(f)}
+        rows.append({**r, "v": {k: v for k, v in r["v"].items() if k in keep}, "revs": {k: v for k, v in r["revs"].items() if k in keep}, "given": {f["id"]: x.value(r, f) for f in F if calc(f)}})
+    here = {r["id"]: {f["id"] for f in x.shown_fields(x.table_of(r), who)} for r in rows}; notes = [y for y in x.notes[start:] if y["row"] in here and (not y["field"] or y["field"] in here[y["row"]])]
+    return {"mark": f"{fp}~{len(x.notes)}", "full": full, "apps": apps, "rows": rows, "gone": gone, "notes": notes, "clashes": [c for c in x.clashes if not c["settled"]] if builds else [], "spaces": x.spaces if builds else x.my_spaces(who), "people": x.people, "digits": x.digits}
 
 
 # ---- what an outside app may see and do: the same for a real business and a practice place

@@ -2,7 +2,7 @@
 steps on ts/src/studiolive.ts, so the cloud and a device never disagree. Run after a change to catalog/studio.v1.json or either engine."""
 import copy, json, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from core.studio import Studio, names, problems, value_bad
+from core.studio import Studio, feed, names, problems, value_bad
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "contract", "vectors", "studio.v1.json")
 PEOPLE = [{"id": i, "name": i.title(), "role": r, "teams": t} for i, r, t in [("grace", "owner", []), ("ana", "manager", ["floor"]), ("kofi", "accountant", ["office"]), ("lin", "staff", ["floor"]), ("sam", "staff", [])]]
@@ -62,9 +62,28 @@ def story(seed, steps):
     return {"digits": X.digits, "steps": out, "heard": heard}
 
 
+def feeds():
+    """What each person's device is told after every few steps, from the mark of the time before."""
+    r = random.Random(3); clock = [0]
+    def tick(): clock[0] += 1; return clock[0]
+    X = Studio(lambda k, who: [{"id": "c1", "name": "Ama"}], now=tick); X.people = copy.deepcopy(PEOPLE); X.digits = 2; steps, out, marks = [], [], {}
+    def do(name, *a): steps.append([name, copy.deepcopy(list(a))]); return getattr(X, name)(*a)
+    do("make", "ana", "Repairs", "", PLAN); do("try_out", "a1", "ana"); do("send", "a1", "ana"); do("approve", "a1", "grace")
+    for n in range(60):
+        j = [x["id"] for x in X.rows if x["table"] == "jobs"]; k = r.random(); w = r.choice(["ana", "lin", "sam"])
+        if k < .35 or not j: do("add", "a1", "jobs", w, {"what": f"J{n}", "hours": r.randrange(300), "customer": "c1", **({"rate": 500} if w == "ana" else {})})
+        elif k < .6: do("add", "a1", "parts", w, {"name": "Seal", "job": r.choice(j), "cost": r.randrange(900)})
+        elif k < .8: do("change", r.choice(j), "ana", {"hours": r.randrange(300)}, 99)
+        elif k < .9: p = [x["id"] for x in X.rows if x["table"] == "parts"]; p and do("change", r.choice(p), "ana", {"job": r.choice(j)}, 99)
+        else: do("remove", r.choice(j), "ana")
+        if n % 6 == 5:
+            for who in ("grace", "lin", "kofi"): f = feed(X, who, marks.get(who, "")); steps.append(["feed", []]); out.append({"who": who, "mark": marks.get(who, ""), "feed": copy.deepcopy(f)}); marks[who] = f["mark"]
+    return {"feed_steps": steps, "feeds": out}
+
+
 def data():
     r = random.Random(7); plans = [PLAN, *(broken(r) for _ in range(60))]; fields = [{**x, **e} for x in PLAN["tables"][0]["fields"] for e in ({}, {"required": True})]
-    return {"$note": "Written by tools/studio_vectors.py from core/studio.py. Never edit by hand.", "people": PEOPLE, "sums": [[x, names(x)] for x in SUMS], "plans": [[p, problems(p)] for p in plans], "values": [[x, [value_bad(x, v) for v in VALUES]] for x in fields], "tried_values": VALUES, "stories": [story(i, 140) for i in range(4)]}
+    return {"$note": "Written by tools/studio_vectors.py from core/studio.py. Never edit by hand.", "people": PEOPLE, "sums": [[x, names(x)] for x in SUMS], "plans": [[p, problems(p)] for p in plans], "values": [[x, [value_bad(x, v) for v in VALUES]] for x in fields], "tried_values": VALUES, "stories": [story(i, 140) for i in range(4)], **feeds()}
 
 
 if __name__ == "__main__":

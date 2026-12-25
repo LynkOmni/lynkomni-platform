@@ -46,6 +46,15 @@ class Cloud(Shop):
         a = self.o.take("m1", "lin", w, T); self.assertEqual([x["answer"]["ok"] for x in a], [True, True, False, True, False]); self.assertEqual((a[2]["answer"]["bad"][0]["why"], a[4]["answer"]["why"]), ("double", "refused")); n = len(self.events())
         b = self.o.take("m1", "lin", w, T + 60); self.assertEqual([x["again"] for x in b], [True] * 5); self.assertEqual([x["answer"] for x in b], [x["answer"] for x in a]); self.assertEqual((len(self.events()), len(self.o.of("m1").rows)), (n, 2))
         self.assertEqual(self.o.of("m1").list(self.app_id, "jobs", "ana")[0]["v"]["parts"], 500)
+    def test_a_device_gets_only_what_changed_and_only_what_its_person_may_see(self):
+        a, b = self.job(what="Secret pump", rate=7777), self.job("lin", what="Fan"); x = self.o.exchange("m1", "lin", now=T); self.assertEqual((x["full"], [r["id"] for r in x["rows"]]), (True, [b])); self.assertEqual([w in json.dumps(x) for w in ("Secret pump", "7777", '"rate"')], [False] * 3)
+        g = self.o.exchange("m1", "grace", now=T); self.assertEqual({r["id"] for r in g["rows"]}, {a, b}); w = [{"key": "k1", "do": "add", "args": {"app": self.app_id, "table": "jobs", "values": {"what": "Lamp", "hours": 10}}}, {"key": "k2", "do": "move", "args": {"record": "$k1", "to": "check"}}]
+        for again in (False, True):
+            y = self.o.exchange("m1", "lin", w, x["mark"], T); self.assertEqual(([d["again"] for d in y["done"]], y["full"], [(r["v"]["what"], r["step"]) for r in y["rows"]]), ([again] * 2, False, [("Lamp", "check")]))
+        z = self.o.exchange("m1", "lin", mark=y["mark"], now=T); self.assertEqual((z["rows"], z["notes"], z["gone"]), ([], [], [])); self.assertEqual(len(self.o.exchange("m1", "grace", mark=g["mark"], now=T)["rows"]), 1)
+        with self.assertRaises(PermissionError): self.o.exchange("m1", "nobody")
+        with self.assertRaises(PermissionError): self.o.exchange("m1", "app")
+        self.assertTrue(self.o.exchange("m1", "lin", mark="made up~3")["full"])
     def test_a_field_points_to_a_real_customer_of_this_business_only(self):
         c = self.p.crm.create("m1", "ana", "customer", name="Ama Mensah"); d = self.p.crm.create("m2", "x", "customer", name="Bo"); self.job(customer=c); self.assertEqual(self.do("ana", "add", app=self.app_id, table="jobs", values={"what": "x", "customer": d})["bad"][0]["why"], "link")
     def test_thirty_thousand_records_stay_quick(self):
