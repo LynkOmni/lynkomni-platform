@@ -26,7 +26,7 @@ class MPay:
     def connect(s, m, role, provider, ways, currencies, fee, **k):
         """A provider this business has signed with. k: least_amount, most_amount, hold_days, over_bp, can_raise, most_charges, dispute_fee."""
         s._lead(role); rows = s.providers.setdefault(m, []); rows[:] = [r for r in rows if r["id"] != provider] + [{"id": provider, "ways": tuple(ways), "currencies": tuple(currencies), "fee": dict(fee), "live": True, **k}]
-    def _pv(s, m, i): return next(r for r in s.providers.get(m, []) if r["id"] == i)
+    def _pv(s, m, i): return next((r for r in s.providers.get(m, []) if r["id"] == i), {})   # cash and a payment nobody took have none
     def fault(s, m, provider, until): s._pv(m, provider)["fault_until"] = until
     def set_limits(s, m, role, second_person_from=None, confirm_from=None): s._lead(role); s.limits[m] = {"second_person_from": second_person_from, "confirm_from": confirm_from}
     def set_country_rule(s, m, rule): s.rules[m] = rule                              # the country pack's own rule on extra charges, once confirmed
