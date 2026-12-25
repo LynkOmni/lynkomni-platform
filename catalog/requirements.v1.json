@@ -15030,7 +15030,7 @@
   {
    "id": "REC-01",
    "title": "No money on monday paid a week later",
-   "does": "Failed 1 March at noon. Tries on day 3 (4 March), 5 more (9 March): the second goes through. One case, two requests, won after 8 days.",
+   "does": "Failed 1 March at noon. Tries on day 3 (4 March), 5 more (9 March): the second goes through. One case, two requests, won after 7 whole days.",
    "products": [
     "lynkrecover"
    ],

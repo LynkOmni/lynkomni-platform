@@ -25,7 +25,7 @@ class Rec(unittest.TestCase):
     def ask(self, i, t, ok, reason=None): q = next(x for x in self.due(t) if x["case"] == i); return self.r.answer(q["id"], ok, reason, now=t)
 
     def test_rec_01_no_money_on_monday_paid_a_week_later(self):
-        """Failed 1 March at noon. Tries on day 3 (4 March), 5 more (9 March): the second goes through. One case, two requests, won after 8 days."""
+        """Failed 1 March at noon. Tries on day 3 (4 March), 5 more (9 March): the second goes through. One case, two requests, won after 7 whole days."""
         self.way(); i = self.fail(last_ok=at(2027, 2, 1, 9)); self.assertEqual(self.fail(), i); self.assertEqual(self.due(at(2027, 3, 4, 8)), [])
         self.assertEqual(say(self.case(i)["next_at"]), "03-04 09"); self.assertEqual(self.ask(i, at(2027, 3, 4, 9), False, "insufficient_funds"), "failed"); self.assertEqual(say(self.case(i)["next_at"]), "03-09 09")
         self.assertEqual(self.ask(i, at(2027, 3, 9, 9), True), "confirmed"); c = self.case(i); self.assertEqual((c["state"], c["won_by"], c["days"]), ("won", "try_again", 7))    # 1 March noon to 9 March 09:00 is 7 whole days
