@@ -261,6 +261,39 @@
   "still_min_s": 2,
   "still_max_s": 60
  },
+ "care": {
+  "rule": "The recorder looks after itself. New software is taken only when it is signed by LynkOmni, whole and newer. It is put in on one recorder or a few cameras at a time, never while an alarm is open, the spare first, and it must record every camera again within its trial or the one before comes back by itself and nothing else is touched. The health page says the one thing to do, never a code.",
+  "trial_s": 180,
+  "together_bp": 1000,
+  "kept": 2,
+  "look": {
+   "disk_bp": 9000,
+   "hot_tenths_c": 800,
+   "busy_bp": 8500,
+   "late_s": 5,
+   "lost_bp": 50,
+   "alone_s": 30
+  },
+  "danger": {
+   "disk_bp": 9800,
+   "hot_tenths_c": 900,
+   "busy_bp": 9700,
+   "late_s": 30,
+   "lost_bp": 500,
+   "alone_s": 300
+  },
+  "todo": [
+   "disk_full",
+   "disk_failing",
+   "too_hot",
+   "too_busy",
+   "pictures_late",
+   "pictures_lost",
+   "spare_quiet",
+   "clock_off",
+   "no_spare"
+  ]
+ },
  "quality": {
   "rule": "What a camera writes, in kilobits a second. The person sees before saving how many days then fit on the disk.",
   "kbps": {
