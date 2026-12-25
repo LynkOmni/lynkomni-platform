@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-WdLgE7HyU6hgRyAcwsQtp48oL+Eez+62YxMORTQu2EU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-64cXQ/HolEWlH+xcqHlaCzB3ZoFxf5kU/65aTsklS68='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Map on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkMotion map on a tablet: sign in with your own PIN and see where your vehicles and your workers on shift are, replay a trip, and see who came into or left a zone. Each person sees only what their role allows, and every look at a position is written down.">
@@ -623,6 +623,12 @@ html { font-size: 100%; }
 .mp.mp-pane { block-size: 480px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); }
 .mp.mp-pane.mp-full { position: absolute; inset-inline: 0; inset-block-start: 0; z-index: 40; border: 0; border-radius: 0; } body > .mp.mp-pane.mp-full { position: fixed; inset: 0; block-size: auto; }
 .mp-pane .mp-panel.low { display: none; }
+/* Narrow: the tools stand under the map, not on it. */
+.mp.mp-pane[data-narrow="true"]:not(.mp-full) { block-size: 600px; }
+.mp-pane[data-narrow="true"] > .mp-map { inset-block-end: var(--mp-tools, 170px); }
+.mp-pane[data-narrow="true"] > .mp-tools { inset: auto 0 0; display: flex; flex-wrap: wrap; padding: 8px; background: var(--bg-base); border-block-start: 1px solid var(--border-subtle); }
+.mp-pane[data-narrow="true"] > .mp-tools button { flex: 1 1 22%; box-shadow: none; } .mp.mp-pane[data-narrow="true"] .mp-tools button { min-inline-size: min-content; }
+.mp-pane[data-narrow="true"] > :is(.mp-xy, .mp-says) { max-inline-size: calc(100% - 20px); }
 .mp .fm-mark { display: grid; place-items: center; min-inline-size: 34px; block-size: 34px; padding: 0 4px; border-radius: var(--radius-pill); border: 3px solid var(--bg-surface); background: var(--brand-primary); color: var(--on-brand); font: 700 15px/1 var(--font-body); white-space: nowrap; }
 .mp .fm-mark.still, .mp .fm-mark.stop { border-radius: var(--radius-small); }
 .mp .fm-mark.still, .mp .fm-mark.silent { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); }
@@ -12543,7 +12549,7 @@ class FleetMap extends MapFrame {
             this.fit(0); }).observe(this.q(".mp-map"));
         return b;
     }
-    words() { this.names_again(); this.dress_frame(this.T("mp_search")); this.panel(); this.moved(); this.ui.paint(); this.picture(); }
+    words() { this.names_again(); this.dress_frame(this.T("mp_search")); this.room(); this.ui.size(); this.panel(); this.moved(); this.ui.paint(); this.picture(); }
     moreTools() { return `${this.btn("whole", this.f.all())}${this.btn("full", this.T("mp_full"), { on: !!this.big })}`; }
     over() {
         const s = this.on, W = this.whereI, me = W.fix && W.near ? { at: [W.fix.at[0], W.fix.at[1]], turn: null, acc_m: W.fix.acc_m, ...(W.guides ? {} : { estimated: true }) } : null;
@@ -12578,8 +12584,12 @@ class FleetMap extends MapFrame {
             b.querySelector(`[data-act="${CSS.escape(had)}"]`)?.focus({ preventScroll: true });
         this.tool("look", this.styles);
     }
-    room() { this.el.dataset["wide"] = String(this.large); return this.pad(); }
-    pad() { const w = this.el.clientWidth, h = this.el.clientHeight, side = Math.min(this.q(".mp-tools").offsetWidth + 34, w * 0.45), said = this.q(".mp-says"); return { top: Math.min(said.offsetTop + Math.max(said.offsetHeight, 60) + 24, h * 0.42), bottom: 34, left: this.rtl ? side : 34, right: this.rtl ? 34 : side }; }
+    room() { const n = this.narrow, h = n ? this.q(".mp-tools").offsetHeight : 0; this.el.dataset["wide"] = String(this.large); if (this.el.dataset["narrow"] !== String(n)) {
+        this.el.dataset["narrow"] = String(n);
+        return this.room();
+    } this.el.style.setProperty("--mp-tools", `${h}px`); return this.pad(); }
+    get narrow() { return this.el.clientWidth < 480; }
+    pad() { const w = this.ui.cam.w, h = this.ui.cam.h, side = this.narrow ? 34 : Math.min(this.q(".mp-tools").offsetWidth + 34, w * 0.45), said = this.q(".mp-says"); return { top: Math.min(said.offsetTop + Math.max(said.offsetHeight, 60) + 24, h * 0.42), bottom: 34, left: this.rtl ? side : 34, right: this.rtl ? 34 : side }; }
     fit(ms) {
         const s = this.on, c = this.ui.cam, p = this.pad();
         if (!s?.fit.length || c.w < 2)
@@ -12649,6 +12659,7 @@ class FleetMap extends MapFrame {
             g.host.style.overflow = g.over;
             b.classList.remove("mp-full");
             b.removeAttribute("style");
+            this.room();
             if (this.slot?.isConnected)
                 this.slot.append(b);
             else

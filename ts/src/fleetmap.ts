@@ -52,7 +52,7 @@ export class FleetMap extends MapFrame {
     new ResizeObserver(() => { const c = this.ui.cam, w = c.w, h = c.h; this.ui.size(); this.room(); if (this.ui.cam.w !== w || this.ui.cam.h !== h) this.fit(0); }).observe(this.q(".mp-map"));
     return b;
   }
-  words(): void { this.names_again(); this.dress_frame(this.T("mp_search")); this.panel(); this.moved(); this.ui.paint(); this.picture(); }
+  words(): void { this.names_again(); this.dress_frame(this.T("mp_search")); this.room(); this.ui.size(); this.panel(); this.moved(); this.ui.paint(); this.picture(); }
   protected override moreTools(): string { return `${this.btn("whole", this.f.all())}${this.btn("full", this.T("mp_full"), { on: !!this.big })}`; }
   protected over(): MpOver {
     const s = this.on, W = this.whereI, me = W.fix && W.near ? { at: [W.fix.at[0], W.fix.at[1]] as LocPlace, turn: null, acc_m: W.fix.acc_m, ...(W.guides ? {} : { estimated: true }) } : null;
@@ -67,9 +67,11 @@ export class FleetMap extends MapFrame {
     const b = this.q(".mp-body"), had = (document.activeElement as HTMLElement | null)?.dataset["act"], at = b.scrollTop, html = this.styles ? `${this.stylesHtml()}<h3>${this.X("mp_units")}</h3><div class="mp-seg">${this.btn("miles:0", this.T("mp_km"), { on: !this.mi })}${this.btn("miles:1", this.T("mp_mi"), { on: this.mi })}</div>` : this.whereHtml();
     b.innerHTML = html; this.open(!!html); b.scrollTop = at; if (had && b.contains(document.activeElement) === false && this.styles) b.querySelector<HTMLElement>(`[data-act="${CSS.escape(had)}"]`)?.focus({ preventScroll: true }); this.tool("look", this.styles);
   }
-  protected room(): MuPad { this.el.dataset["wide"] = String(this.large); return this.pad(); }
+  /** Narrow, the tools stand under the map instead of on it, as high as their words need. */
+  protected room(): MuPad { const n = this.narrow, h = n ? this.q(".mp-tools").offsetHeight : 0; this.el.dataset["wide"] = String(this.large); if (this.el.dataset["narrow"] !== String(n)) { this.el.dataset["narrow"] = String(n); return this.room(); } this.el.style.setProperty("--mp-tools", `${h}px`); return this.pad(); }
+  private get narrow(): boolean { return this.el.clientWidth < 480; }
   /** What the search box, the tools and the words cover, so that everything of the page lies where it can be seen. */
-  private pad(): MuPad { const w = this.el.clientWidth, h = this.el.clientHeight, side = Math.min(this.q(".mp-tools").offsetWidth + 34, w * 0.45), said = this.q(".mp-says"); return { top: Math.min(said.offsetTop + Math.max(said.offsetHeight, 60) + 24, h * 0.42), bottom: 34, left: this.rtl ? side : 34, right: this.rtl ? 34 : side }; }
+  private pad(): MuPad { const w = this.ui.cam.w, h = this.ui.cam.h, side = this.narrow ? 34 : Math.min(this.q(".mp-tools").offsetWidth + 34, w * 0.45), said = this.q(".mp-says"); return { top: Math.min(said.offsetTop + Math.max(said.offsetHeight, 60) + 24, h * 0.42), bottom: 34, left: this.rtl ? side : 34, right: this.rtl ? 34 : side }; }
   private fit(ms: number): void {
     const s = this.on, c = this.ui.cam, p = this.pad(); if (!s?.fit.length || c.w < 2) return;
     // Places on both sides of the world cannot all be seen on the globe: then the world lies flat, and the Globe button says so.
@@ -85,7 +87,7 @@ export class FleetMap extends MapFrame {
   }
   /** The whole screen of the device, and back into the page. */
   private full(y: boolean): void {
-    const b = this.box!; if (!y) { const g = this.big; if (!g) return; this.big = null; g.watch.disconnect(); g.host.style.overflow = g.over; b.classList.remove("mp-full"); b.removeAttribute("style"); if (this.slot?.isConnected) this.slot.append(b); else b.remove(); }
+    const b = this.box!; if (!y) { const g = this.big; if (!g) return; this.big = null; g.watch.disconnect(); g.host.style.overflow = g.over; b.classList.remove("mp-full"); b.removeAttribute("style"); this.room(); if (this.slot?.isConnected) this.slot.append(b); else b.remove(); }
     else { const host = b.closest<HTMLElement>("#screen, .lscreen") ?? document.body, watch = new MutationObserver(() => { if (!this.slot?.isConnected) this.full(false); }); this.big = { host, over: host.style.overflow, watch }; b.classList.add("mp-full"); this.cover(); watch.observe(host, { childList: true, subtree: true }); }
     this.tool("full", y); this.ui.size(); this.fit(0); this.q(`[data-act="map:full"]`).focus({ preventScroll: true });
   }

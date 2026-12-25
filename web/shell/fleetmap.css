@@ -2,6 +2,12 @@
 .mp.mp-pane { block-size: 480px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); }
 .mp.mp-pane.mp-full { position: absolute; inset-inline: 0; inset-block-start: 0; z-index: 40; border: 0; border-radius: 0; } body > .mp.mp-pane.mp-full { position: fixed; inset: 0; block-size: auto; }
 .mp-pane .mp-panel.low { display: none; }
+/* Narrow: the tools stand under the map, not on it. */
+.mp.mp-pane[data-narrow="true"]:not(.mp-full) { block-size: 600px; }
+.mp-pane[data-narrow="true"] > .mp-map { inset-block-end: var(--mp-tools, 170px); }
+.mp-pane[data-narrow="true"] > .mp-tools { inset: auto 0 0; display: flex; flex-wrap: wrap; padding: 8px; background: var(--bg-base); border-block-start: 1px solid var(--border-subtle); }
+.mp-pane[data-narrow="true"] > .mp-tools button { flex: 1 1 22%; box-shadow: none; } .mp.mp-pane[data-narrow="true"] .mp-tools button { min-inline-size: min-content; }
+.mp-pane[data-narrow="true"] > :is(.mp-xy, .mp-says) { max-inline-size: calc(100% - 20px); }
 .mp .fm-mark { display: grid; place-items: center; min-inline-size: 34px; block-size: 34px; padding: 0 4px; border-radius: var(--radius-pill); border: 3px solid var(--bg-surface); background: var(--brand-primary); color: var(--on-brand); font: 700 15px/1 var(--font-body); white-space: nowrap; }
 .mp .fm-mark.still, .mp .fm-mark.stop { border-radius: var(--radius-small); }
 .mp .fm-mark.still, .mp .fm-mark.silent { border-color: var(--text-primary); background: var(--bg-surface); color: var(--text-primary); }
