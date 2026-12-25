@@ -9842,8 +9842,8 @@
    "passes": "Each price ends at the midnight written on the card; none is changed after both said yes",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined with LynkInv: ts/test/johnny_cht_joined.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-26",
@@ -9855,8 +9855,8 @@
    "passes": "No supplier learns another's offer or the builder's name before the choice; the offers compare item by item",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined with LynkStock: ts/test/johnny_cht_joined.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-27",
@@ -9920,8 +9920,8 @@
    "passes": "Nobody who did not say yes receives anything; the accounts are linked; a person decides, with a way to appeal",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined with LynkCRM: ts/test/johnny_cht_joined.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-32",
@@ -10037,8 +10037,8 @@
    "passes": "One right order, and every share adds up exactly",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_shared.test.ts; joined with LynkInv: ts/test/johnny_cht_joined.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-41",
@@ -10115,8 +10115,8 @@
    "passes": "The chat, the agreed card and the payment steps give one clear history",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_shared.test.ts; joined with LynkInv: ts/test/johnny_cht_joined.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-47",
