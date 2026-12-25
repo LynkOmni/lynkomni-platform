@@ -451,6 +451,8 @@ DEVICES = {
     "motion-driver-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-gate-post": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-lane-booth": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "gate-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "gate-sign": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-guard": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-patrol-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-map": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

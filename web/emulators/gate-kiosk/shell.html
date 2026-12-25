@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LynkGate Pay Kiosk on LynkKiosk</title>
+<meta name="description" content="Interactive emulator of the pay kiosk of a car park with LynkGate: scan the ticket or type the plate, see what is due, pay in cash, by card or by mobile money, take the change and the receipt, and call for help from any screen. Cash works with no connection.">
+<style>/*@TOKENS@*/
+/*@STYLE@*/</style>
+</head>
+<body>
+<header class="pagehead">
+  <h1>LynkGate Pay Kiosk <span class="draft">Draft design</span></h1>
+  <p class="address" aria-live="polite">Address: <code id="address"></code></p>
+  <p>Interactive emulator of the pay kiosk of a car park with LynkGate: scan the ticket or type the plate, see what is due, pay in cash, by card or by mobile money, take the change and the receipt, and call for help from any screen. Cash works with no connection. Sample data only. Not reviewed by a designer yet.</p>
+</header>
+<main class="stage">
+  <section class="rig" id="rig" aria-label="LynkGate pay kiosk" data-width="420">
+    <div class="fit"><div class="kiosk">
+      <div class="khead"><span class="kcam" aria-hidden="true"></span><span class="kspk" aria-hidden="true"></span></div>
+      <div class="kscreen light" id="screen"></div>
+      <div class="kshelf"><span class="kreader" id="reader" role="img" aria-label="Card"><span aria-hidden="true"></span></span><span class="knotes" aria-hidden="true"></span>
+        <div class="kslot" aria-hidden="true"><div class="kpaper" id="paper" hidden></div></div><div class="mark" aria-hidden="true">/*@BODYMARK@*/</div></div>
+      <div class="kpad" id="pad"></div>
+      <div class="kneck" aria-hidden="true"></div><div class="kbase" aria-hidden="true"></div>
+    </div><p class="khint" id="hint"></p></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Emulator controls"></aside>
+</main>
+<script>/*@SCRIPT@*/</script>
+</body>
+</html>

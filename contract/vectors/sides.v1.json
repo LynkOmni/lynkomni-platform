@@ -1239,6 +1239,10 @@
    "side": "internal"
   },
   {
+   "address": "/gate/kiosk",
+   "side": "internal"
+  },
+  {
    "address": "/external/business/orders",
    "side": "external"
   },
@@ -2558,6 +2562,10 @@
   },
   {
    "path": "/gate/guard",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/gate/kiosk",
    "kind": "workspace_only"
   },
   {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
+ "source_sha256": "78e1d89714d4c26c1bd067c9c86b458fc050a711193487b06acd1ea953b41240",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -179,7 +179,9 @@
   "emk_em_attend_visitor_kiosk": "Watukuqkunapa kioskon",
   "emk_em_essential_agent_counter": "Agentepa mesan",
   "emk_em_gate_guard": "Punku qhawaqpaq app",
+  "emk_em_gate_kiosk": "Karru sayana pagana makina",
   "emk_em_gate_lane_booth": "Ñanpa wasichanpaq app",
+  "emk_em_gate_sign": "Ñanpa willaynin",
   "emk_em_guard_gate_post": "Punku aplicación",
   "emk_em_guard_patrol_phone": "Qhawaq aplicación",
   "emk_em_motion_dispatch_desk": "Kachana misa",

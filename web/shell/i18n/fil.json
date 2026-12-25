@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
+ "source_sha256": "78e1d89714d4c26c1bd067c9c86b458fc050a711193487b06acd1ea953b41240",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -179,7 +179,9 @@
   "emk_em_attend_visitor_kiosk": "Kiosk ng bisita",
   "emk_em_essential_agent_counter": "Counter ng ahente",
   "emk_em_gate_guard": "App para sa guwardiya ng gate",
+  "emk_em_gate_kiosk": "Kiosk ng bayad sa paradahan",
   "emk_em_gate_lane_booth": "App para sa booth ng linya",
+  "emk_em_gate_sign": "Karatula ng linya",
   "emk_em_guard_gate_post": "App ng tarangkahan",
   "emk_em_guard_patrol_phone": "App ng ronda",
   "emk_em_motion_dispatch_desk": "Dispatch desk",

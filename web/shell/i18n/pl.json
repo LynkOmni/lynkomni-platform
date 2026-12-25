@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
+ "source_sha256": "78e1d89714d4c26c1bd067c9c86b458fc050a711193487b06acd1ea953b41240",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -179,7 +179,9 @@
   "emk_em_attend_visitor_kiosk": "Kiosk dla gości",
   "emk_em_essential_agent_counter": "Stanowisko agenta",
   "emk_em_gate_guard": "Aplikacja strażnika przy bramie",
+  "emk_em_gate_kiosk": "Kasa parkingowa",
   "emk_em_gate_lane_booth": "Aplikacja budki przy pasie",
+  "emk_em_gate_sign": "Tablica nad pasem",
   "emk_em_guard_gate_post": "Aplikacja posterunku",
   "emk_em_guard_patrol_phone": "Aplikacja obchodu",
   "emk_em_motion_dispatch_desk": "Stanowisko dyspozytora",

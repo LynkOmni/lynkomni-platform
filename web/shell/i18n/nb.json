@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
+ "source_sha256": "78e1d89714d4c26c1bd067c9c86b458fc050a711193487b06acd1ea953b41240",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -179,7 +179,9 @@
   "emk_em_attend_visitor_kiosk": "Besøkskiosk",
   "emk_em_essential_agent_counter": "Agentdisk",
   "emk_em_gate_guard": "App for portvakten",
+  "emk_em_gate_kiosk": "Betalingsautomat for parkering",
   "emk_em_gate_lane_booth": "App for feltboden",
+  "emk_em_gate_sign": "Feltskilt",
   "emk_em_guard_gate_post": "Portpostapp",
   "emk_em_guard_patrol_phone": "Rundeapp",
   "emk_em_motion_dispatch_desk": "Trafikkledelse",

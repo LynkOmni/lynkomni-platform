@@ -143,6 +143,9 @@ export class LiveGate {
     return l.dir === "in" && this.spacesLeft(l.site) === 0 ? "full" : "welcome";
   }
 
+  /** What the vehicle at a lane still has to pay, for the sign above it. */
+  waitingAt(lane: string): number { return this.here.get(lane)?.due ?? 0; }
+
   // ---- a vehicle or a person at the lane
   isOpen(lane: string): boolean { const l = this.lane(lane); if (!l || l.turn) return false; const t = this.now(); return !(l.shut && t >= l.shut.from && t < l.shut.until); }
   private findAccount(site: string, code: string, by: "plates" | "tags"): GtAccount | undefined { return this.accounts.find((a) => !a.closed && (a.site === null || a.site === site) && a[by].includes(code)); }
@@ -284,7 +287,14 @@ export class LiveGate {
     if (p.for.startsWith("ga")) { this.account(p.for)!.balance += p.amount; return { ok: true, id: pay }; }
     const lane = [...this.here].find(([, h]) => h.pay === pay)?.[0]; if (lane) this.settleHere(lane, p); else if (p.for.startsWith("gt")) this.paidStay(p.for, p.amount); return { ok: true, id: pay };
   }
-  topUp(account: string, way: GtWay, amount: number, by: string, given = amount): GtRes {
+  /** Pay a road charge billed by plate (ts/src/gateflowlive.ts LiveFreeFlow) at a kiosk or a booth: the bills it pays are named, and
+   *  they are marked paid only once this payment is. */
+  payBills(bills: readonly string[], amount: number, way: GtWay, by: string, given = 0): GtRes & { change?: number } {
+    const ref = bills.join("+"); if (!bills.length || !bills.every((b) => b.startsWith("gfb")) || !gtOk(amount) || !amount) return gtNo("nothing_due");
+    if (this.pays.some((p) => p.state !== "failed" && p.for.split("+").some((b) => bills.includes(b)))) return gtNo("already");
+    return this.take(ref, way, amount, given, by);
+  }
+  topUp(account: string, way: GtWay, amount: number, by: string, given = amount): GtRes & { change?: number } {
     const a = this.account(account); if (!a || a.kind !== "prepaid") return gtNo("no_account"); if (!gtOk(amount) || !amount) return gtNo("not_whole");
     const r = this.take(account, way, amount, given, by); if (r.ok && way === "cash") a.balance += amount; return r;
   }

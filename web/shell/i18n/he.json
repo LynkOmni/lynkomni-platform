@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
+ "source_sha256": "78e1d89714d4c26c1bd067c9c86b458fc050a711193487b06acd1ea953b41240",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -179,7 +179,9 @@
   "emk_em_attend_visitor_kiosk": "קיוסק מבקרים",
   "emk_em_essential_agent_counter": "דלפק סוכן",
   "emk_em_gate_guard": "אפליקציית שומר השער",
+  "emk_em_gate_kiosk": "עמדת תשלום לחניה",
   "emk_em_gate_lane_booth": "אפליקציית תא הנתיב",
+  "emk_em_gate_sign": "שלט נתיב",
   "emk_em_guard_gate_post": "אפליקציית השער",
   "emk_em_guard_patrol_phone": "אפליקציית הסיור",
   "emk_em_motion_dispatch_desk": "עמדת שיבוץ",

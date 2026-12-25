@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
+ "source_sha256": "78e1d89714d4c26c1bd067c9c86b458fc050a711193487b06acd1ea953b41240",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -179,7 +179,9 @@
   "emk_em_attend_visitor_kiosk": "आगंतुक कियोस्क",
   "emk_em_essential_agent_counter": "एजेंट काउंटर",
   "emk_em_gate_guard": "गेट गार्ड ऐप",
+  "emk_em_gate_kiosk": "पार्किंग भुगतान कियोस्क",
   "emk_em_gate_lane_booth": "लेन बूथ ऐप",
+  "emk_em_gate_sign": "लेन का बोर्ड",
   "emk_em_guard_gate_post": "गेट चौकी ऐप",
   "emk_em_guard_patrol_phone": "गश्त ऐप",
   "emk_em_motion_dispatch_desk": "डिस्पैच डेस्क",

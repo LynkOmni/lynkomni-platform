@@ -573,6 +573,7 @@
   "/guard/rounds",
   "/gate/booth",
   "/gate/guard",
+  "/gate/kiosk",
   "/external/business/orders"
  ],
  "redirects": {
@@ -890,6 +891,7 @@
    "/guard/rounds",
    "/gate/booth",
    "/gate/guard",
+   "/gate/kiosk",
    "/protection/alerts",
    "/protection/incidents",
    "/protection/incidents/{LOSNT}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
+ "source_sha256": "78e1d89714d4c26c1bd067c9c86b458fc050a711193487b06acd1ea953b41240",
  "texts": {
   "account_menu": "Account",
   "action_add": "Voeg de eerste toe",
@@ -179,7 +179,9 @@
   "emk_em_attend_visitor_kiosk": "Bezoekerskiosk",
   "emk_em_essential_agent_counter": "Agentenbalie",
   "emk_em_gate_guard": "App voor de poortbewaker",
+  "emk_em_gate_kiosk": "Betaalautomaat voor parkeren",
   "emk_em_gate_lane_booth": "App voor de rijstrookcabine",
+  "emk_em_gate_sign": "Rijstrookbord",
   "emk_em_guard_gate_post": "Poortpost-app",
   "emk_em_guard_patrol_phone": "Ronde-app",
   "emk_em_motion_dispatch_desk": "Planbalie",

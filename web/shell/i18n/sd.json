@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
+ "source_sha256": "78e1d89714d4c26c1bd067c9c86b458fc050a711193487b06acd1ea953b41240",
  "texts": {
   "account_menu": "اڪائونٽ",
   "action_add": "پهريون شامل ڪريو",
@@ -179,7 +179,9 @@
   "emk_em_attend_visitor_kiosk": "مهمانن جو ڪيوسڪ",
   "emk_em_essential_agent_counter": "ايجنٽ ڪائونٽر",
   "emk_em_gate_guard": "گيٽ محافظ ايپ",
+  "emk_em_gate_kiosk": "پارڪنگ جي ادائگي جي مشين",
   "emk_em_gate_lane_booth": "لين بوٿ ايپ",
+  "emk_em_gate_sign": "لين جو بورڊ",
   "emk_em_guard_gate_post": "گيٽ پوسٽ ايپ",
   "emk_em_guard_patrol_phone": "گشت ايپ",
   "emk_em_motion_dispatch_desk": "موڪلڻ واري ميز",
