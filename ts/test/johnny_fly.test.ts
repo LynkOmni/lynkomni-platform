@@ -3,6 +3,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LiveFlights, tvAge, tvDays, tvLine, tvMinutes, tvNameFits, tvPrice, tvAges, tvWarns, tvYears } from "../src/flightlive.js";
+import { tvAskHelp, tvCheaper, tvHelpAnswer, tvHelpState, tvNewDate, tvRepair, tvRepaired, tvSplit } from "../src/flightcare.js";
+import type { TvOther } from "../src/flightcare.js";
 import type { TvAirport, TvAsk, TvDoors, TvLeg, TvOffer, TvPerson, TvSlice, TvTerms } from "../src/flightlive.js";
 
 const A: Record<string, TvAirport> = { NBO: { code: "NBO", zone: "Africa/Nairobi", country: "KE" }, DLA: { code: "DLA", zone: "Africa/Douala", country: "CM" }, ADD: { code: "ADD", zone: "Africa/Addis_Ababa", country: "ET" }, CDG: { code: "CDG", zone: "Europe/Paris", country: "FR" }, AKL: { code: "AKL", zone: "Pacific/Auckland", country: "NZ" }, HNL: { code: "HNL", zone: "Pacific/Honolulu", country: "US" }, LHR: { code: "LHR", zone: "Europe/London", country: "GB" } };
@@ -136,4 +138,46 @@ test("no licensed way to take the money: not sold; with a partner that holds it,
 test("the order of the list never looks at what LynkOmni earns", () => {
   const list = [offer({ id: "a" }), offer({ id: "b", slices: [{ legs: [leg("7", "NBO", "DLA", "2027-02-10T07:00", "2027-02-10T11:30")], fare: fare([19_000, 4_000]) }, offer().slices[1]!] })], ids = (fee: (o: TvOffer) => number): string[] => world(list, { fee }).F.find({ people: grown(1), bags: 0 }).map((r) => r.offer.id);
   assert.deepEqual(ids(() => 0), ["b", "a"]); assert.deepEqual(ids(() => 900), ["b", "a"]);
+});
+
+// ---- after booking (ts/src/flightcare.ts)
+test("FLY-07 four cities on three airlines, one flight cancelled: the whole trip is put right", () => {
+  const S = (l: TvLeg): TvSlice => ({ legs: [l], fare: fare([10_000, 2_000]) }), l1 = leg("1", "NBO", "ADD", "2027-03-01T06:00", "2027-03-01T08:10", "XA"), l2 = leg("2", "ADD", "CDG", "2027-03-04T20:00", "2027-03-05T04:00", "XB"), l3 = leg("3", "CDG", "DLA", "2027-03-05T14:00", "2027-03-05T20:30", "XC"), l4 = leg("4", "DLA", "NBO", "2027-03-09T10:00", "2027-03-09T14:20", "XA");
+  const w = bought(offer({ slices: [S(l1), S(l2), S(l3), S(l4)] }), { people: grown(2), bags: 0 }), o = w.F.get(w.id)!; w.F.moved(w.id, 1, 0, null, null); assert.equal(o.right, true);
+  const x = (id: string, dep: string, arr: string, seats: number, extra = 0): TvOther => ({ id, legs: [leg(id, "ADD", "CDG", dep, arr, "XB")], seats, extra });
+  // two travellers, three hours before the next flight at 14:00: one that lands at 11:30 is too late, one seat is too few, 85.00 more comes after a free one
+  const all = [x("late", "2027-03-05T03:00", "2027-03-05T11:30", 9), x("one", "2027-03-04T18:00", "2027-03-05T02:00", 1), x("dear", "2027-03-04T21:00", "2027-03-05T05:00", 9, 8_500), x("free", "2027-03-04T08:00", "2027-03-04T16:00", 4), x("near", "2027-03-05T01:00", "2027-03-05T09:00", 2)];
+  const r = tvRepair(w.F, o, 1, all); assert.deepEqual(r.fits.map((f) => f.id), ["near", "free", "dear"]);              // near lands 5 hours from the first time, free 12 hours
+  assert.equal(tvRepair(w.F, o, 1, [all[0]!]).stuck, "after"); assert.equal(tvRepair(w.F, o, 1, [all[1]!]).stuck, "seats"); assert.equal(tvRepair(w.F, o, 1, [{ ...x("b", "2027-03-01T10:00", "2027-03-01T18:00", 5) }]).stuck, "before");
+  assert.equal(tvRepaired(w.F, o, 1, all[4]!, T0).ok, true); assert.deepEqual([o.right, w.F.story(w.id), w.F.missed(w.id)], [false, [], []]); assert.deepEqual(o.offer.slices.map((s) => s.legs[0]!.number), ["1", "near", "3", "4"]);
+  assert.equal(w.F.paidIn(o), 2 * 4 * 12_000 + 500);                                                              // 96,500: nothing more was paid
+});
+test("FLY-13 the price drops after booking: a change is offered only when it saves money after fees", () => {
+  const w = bought(offer()), o = w.F.get(w.id)!, at2 = (a: number): TvOffer => offer({ slices: [{ legs: [out], fare: fare([a, 4_000]) }, offer().slices[1]!] }); w.pass(2 * 86_400);
+  // cancelling now gives 45,500 - 5,000 = 40,500; the new one costs a + 4,000 + 21,500 + 500
+  assert.equal(tvCheaper(w.F, o, at2(15_000), 500), null);                                                         // 41,000: 45.00 cheaper on the screen, 5.00 dearer in truth
+  assert.equal(tvCheaper(w.F, o, at2(14_500), 500), null);                                                         // 40,500: saves nothing
+  assert.deepEqual(tvCheaper(w.F, o, at2(12_000), 500), { pay: 38_000, back: 40_500, saves: 2_500 });
+  assert.equal(tvCheaper(w.F, o, { ...at2(12_000), bags: 0 }, 500), null); assert.equal(tvCheaper(w.F, o, { ...at2(12_000), terms: { ...TERMS, cancel: "taxes" } }, 500), null);      // fewer bags or a weaker right to cancel is not the same thing
+  assert.equal(tvCheaper(w.F, o, offer({ slices: [{ legs: [{ ...out, dep: out.dep + 3600 }], fare: fare([12_000, 4_000]) }, offer().slices[1]!] }), 500), null);
+  const v = bought(offer()), q = v.F.get(v.id)!; assert.deepEqual(tvCheaper(v.F, q, at2(15_000), 500), { pay: 41_000, back: 46_000, saves: 5_000 });         // inside the free hours everything comes back
+});
+test("FLY-19 help on every flight: confirmed, or clearly not yet", () => {
+  const w = bought(offer({ slices: [{ legs: [leg("1", "NBO", "ADD", "2027-02-10T06:00", "2027-02-10T08:00", "XA"), leg("2", "ADD", "DLA", "2027-02-10T11:00", "2027-02-10T15:00", "XB")], fare: fare([20_000, 4_000]) }] })), o = w.F.get(w.id)!;
+  let h = tvAskHelp(o, "vault:p0", "wheelchair"); assert.deepEqual(h.map((x) => [x.airline, x.state]), [["XA", "sent"], ["XB", "sent"]]);
+  h = tvHelpAnswer(h, 0, 0, true); let s = tvHelpState(w.F, o, h, T0); assert.deepEqual([s.state, s.open.map((x) => x.airline), s.person], ["sent", ["XB"], false]);              // one of two: not confirmed
+  s = tvHelpState(w.F, o, h, at("2027-02-08T11:00")); assert.equal(s.person, true);                                // 48 hours before the second flight, still no answer
+  assert.equal(tvHelpState(w.F, o, h, at("2027-02-08T10:59")).person, false);
+  s = tvHelpState(w.F, o, tvHelpAnswer(h, 0, 1, false), T0); assert.deepEqual([s.state, s.person], ["failed", true]); s = tvHelpState(w.F, o, tvHelpAnswer(h, 0, 1, true), T0); assert.deepEqual([s.state, s.open.length], ["confirmed", 0]);
+});
+test("FLY-21 nine on one booking: three take another date and one cancels", () => {
+  const w = bought(offer(), { people: grown(9), bags: 11 }), o = w.F.get(w.id)!; w.pass(2 * 86_400);
+  // 9 x 45,500 = 409,500; two more bags x 3,000 x 2 directions = 12,000; fee 500: 422,000
+  assert.equal(o.price.total, 422_000); const who = ["vault:p0", "vault:p1", "vault:p2"], a = tvSplit(w.F, w.id, who, 1, T0).id!, b = tvSplit(w.F, w.id, ["vault:p3"], 1, T0).id!;
+  const A1 = w.F.get(a)!, B1 = w.F.get(b)!; assert.deepEqual([A1.price.total, B1.price.total, o.price.total], [142_500, 51_500, 228_000]);      // 136,500 + 6,000; 45,500 + 6,000; 5 x 45,500 + 500
+  assert.equal(142_500 + 51_500 + 228_000, 422_000); assert.deepEqual([A1.bags, B1.bags, o.bags], [4, 2, 5]); assert.deepEqual([A1, B1, o].map((x) => x.tickets.map((t) => t.number)), [["T0", "T1", "T2"], ["T3"], ["T4", "T5", "T6", "T7", "T8"]]);
+  const later = offer({ slices: [{ legs: [{ ...out, dep: out.dep + 86_400, arr: out.arr + 86_400 }], fare: fare([21_500, 4_000]) }, offer().slices[1]!] }); assert.deepEqual(tvNewDate(A1, later), { fare: 4_500, fee: 15_000, ask: 19_500 });       // 3 x 1,500 and 3 x 5,000
+  assert.equal(tvNewDate(A1, offer({ slices: [{ legs: [out], fare: fare([10_000, 4_000]) }, offer().slices[1]!] }))!.ask, 15_000);                // cheaper: only the airline's fee
+  assert.equal(w.F.cancelling(b)!.back, 46_500); w.F.cancel(b, 46_500); assert.equal(B1.state, "refund_due"); assert.deepEqual([A1.state, o.state], ["ticketed", "ticketed"]);      // 51,500 - 5,000: only the one who left
+  assert.equal(tvSplit(w.F, w.id, ["vault:p9"], 0, T0).ok, false);
 });

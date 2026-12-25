@@ -9710,6 +9710,162 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-07",
+   "title": "Four cities on three airlines, one flight cancelled: the whole trip is put right",
+   "does": "Four cities on three airlines, one flight cancelled: the whole trip is put right",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-13",
+   "title": "The price drops after booking: a change is offered only when it saves money after fees",
+   "does": "The price drops after booking: a change is offered only when it saves money after fees",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-14",
+   "title": "300 passengers disrupted at once: each is told once and offered only seats that are there",
+   "does": "300 passengers disrupted at once: each is told once and offered only seats that are there",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-15",
+   "title": "A mobile money payment on a weak phone loses its connection: paid once, ticket once",
+   "does": "A mobile money payment on a weak phone loses its connection: paid once, ticket once",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-17",
+   "title": "A stolen card is stopped with nothing charged, and an honest traveller is not",
+   "does": "A stolen card is stopped with nothing charged, and an honest traveller is not",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-19",
+   "title": "Help for a wheelchair user on a connection: confirmed on every flight, or clearly not yet",
+   "does": "Help for a wheelchair user on a connection: confirmed on every flight, or clearly not yet",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-20",
+   "title": "An airline stops flying: every affected traveller, amount owed and next step is found",
+   "does": "An airline stops flying: every affected traveller, amount owed and next step is found",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-21",
+   "title": "Nine on one booking, three take another date and one cancels: every fare, bag and ticket stays right",
+   "does": "Nine on one booking, three take another date and one cancels: every fare, bag and ticket stays right",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-27",
+   "title": "An agency's fee, LynkOmni's fee and the fare never mix on any paper over 3,000 tickets",
+   "does": "An agency's fee, LynkOmni's fee and the fare never mix on any paper over 3,000 tickets",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-28",
+   "title": "A currency falls 18% before payment: nothing is asked before a yes to the new amount",
+   "does": "A currency falls 18% before payment: nothing is asked before a yes to the new amount",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-29",
+   "title": "A wrong fare sold to 600 people: each airline answer is kept and everyone is told the truth",
+   "does": "A wrong fare sold to 600 people: each airline answer is kept and everyone is told the truth",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-30",
+   "title": "A sanctioned name nearly matches an honest traveller: a trained person clears it before the hold ends",
+   "does": "A sanctioned name nearly matches an honest traveller: a trained person clears it before the hold ends",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fly_cloud.py; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
   }
  ]
 }

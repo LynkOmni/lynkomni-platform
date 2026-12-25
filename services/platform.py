@@ -139,6 +139,9 @@ class Platform(_Base):
         from services.booking_automations import register as register_booking_8
         register_booking_8(s.flow, s)                         # LynkBooking's automations of build section 8 (blueprint 64.11, 64.12, 63.4)
         s.flow.on_tick.append(lambda kind, subjects, now: s.booking_links.tick(now) and [])  # a link whose place is no longer kept stops by itself
+        from services.travel import Travel
+        s.travel = Travel(s)                                  # LynkBooking's flights in the cloud (blueprint 64.12, section 8); no supplier is signed
+        s.flow.on_tick.append(lambda kind, subjects, now: s.travel.tick(now) and [])  # paid with no ticket in time is owed back; a hold that ran out ends
         from services.cold_goods import ColdGoods, register as register_cold
         s.cold = ColdGoods(s)                                 # cold goods in LynkStock: limits, readings and the alert (67.3; section 7B)
         register_cold(s.flow, s)
