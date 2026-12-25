@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1UhgKe2+m9aLHtynC9y3GiJCfwFnYk7UuYb3cVFDGo8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-POqdqLnDujqyVNEJrZIol7e797F0qn+ROGytDWo3ZM8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Pass on Your Phone</title>
 <meta name="description" content="Interactive emulator of LynkGate on a person's own phone: open my gate, my balance and top-up, a season permit and its waiting line, a pass for a visitor with a code that works without internet, my parked car, valet, my trips and a charge that is wrong.">
@@ -9733,7 +9733,7 @@ function tripsTab(M, S, L) {
     }).join("") || `<p>${L.esc(t("ga_none"))}</p>`}</section>`;
 }
 function gpHtml(M, S, L) {
-    return `<div class="gp-tabs" role="tablist" data-order="fixed" data-why="most_used">${GP_TABS.map((k) => `<button type="button" role="tab" aria-selected="${S.tab === k}" data-act="gp:tab:${k}">${L.icon(TAB_ICON[k])}<span>${L.esc(L.t(TAB_WORD[k]))}</span></button>`).join("")}</div><div class="gp-body" role="tabpanel">${S.tab === "passes" ? passesTab(M, S, L) : S.tab === "car" ? carTab(M, S, L) : tripsTab(M, S, L)}</div>`;
+    return `<div class="gp-tabs" role="tablist" data-order="fixed" data-why="most_used">${GP_TABS.map((k) => `<button type="button" role="tab" aria-selected="${S.tab === k}" data-act="gp:tab:${k}">${L.icon(TAB_ICON[k])}<span>${L.esc(L.t(TAB_WORD[k]))}</span></button>`).join("")}</div><div class="gp-body gp-${S.tab}" role="tabpanel" data-wait-area data-shape="list">${S.tab === "passes" ? passesTab(M, S, L) : S.tab === "car" ? carTab(M, S, L) : tripsTab(M, S, L)}</div>`;
 }
 const WHY = { name_missing: ["ga_p_need_name", "ga_need_how"], needs_internet: ["ga_p_not_done", "fd_go_online"], someone_there: ["ga_p_not_done", "ga_b_not_open"], lane_closed: ["ga_p_not_done", "ga_b_not_open"], reason_missing: ["ga_need_reason", "ga_need_how"] };
 function gpAct(a, M, S, L, plate) {
