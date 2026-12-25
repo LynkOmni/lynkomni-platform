@@ -1590,6 +1590,7 @@
     "sch_fees",
     "sch_times",
     "sch_exams",
+    "sch_bank",
     "sch_health",
     "sch_gate",
     "sch_bus",

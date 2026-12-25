@@ -476,5 +476,19 @@
   "keeper": {
    "rule": "One device keeps the school going without internet for days. What each device did waits sealed, in its own order, and joins once. Two devices that say different things about one learner are kept side by side for a person to settle, never overwritten."
   }
+ },
+ "bank": {
+  "check": [
+   "owner",
+   "head"
+  ],
+  "minutes": [
+   5,
+   240
+  ],
+  "look_least": 20,
+  "look_bp": 2000,
+  "engine": "lynkacademy",
+  "rule": "A teacher of the subject writes a question and somebody else checks it; only a checked question is ever drawn, and a checked question never changes. LynkAssist's drafts are marked as drafts and wait for a person. Every learner gets a fair paper of their own from the same rule, worth exactly the points of the piece of work, with the extra time the school agreed. An answer given in time counts even when the device had no internet and sent it later. Closed questions are marked at once, open ones by the subject's teacher, and the result is only a proposed mark until that teacher confirms it. When a question was wrong, everyone who had it gets its points and nobody loses a mark. Right answers are shown only after the teacher closed the paper."
  }
 }
