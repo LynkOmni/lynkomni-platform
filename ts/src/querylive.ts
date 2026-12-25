@@ -34,6 +34,8 @@ export interface QyDoors {
   page?: (address: string, part: string, value: string) => boolean;
   /** LynkCRM, LynkInv, LynkMarket or LynkBooking: orders and money that came from a page, totals only. */
   sales?: (address: string, from: string, to: string) => { orders: number; money: number; currency: string } | null;
+  /** The cloud checks the whole website (services/query_check.py); false when it cannot begin, because the month's pages are used. */
+  check?: (site: string) => boolean;
   /** LynkProj: a task from a finding; null when that person may not plan there. */
   task?: (title: string, by: string, about?: string) => string | null;
   /** LynkProj: whether that task is still to be done. */
@@ -113,6 +115,8 @@ export class LiveQuery {
   removeGoal(by: string, id: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); const g = this.goals.get(id); if (!g) return qyNo("not_found"); this.goals.delete(id); this.change("goal_out", { site: g.site, kind: g.kind, word: g.word }); this.note(by, "goal_removed", id); return { ok: true }; }
 
   // ---- checking a website
+  /** Asks the cloud to check a website now; offline it waits and begins by itself. */
+  checkNow(by: string, site: string): QyDo<{ waits: boolean }> { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); if (!this.doors.check) return qyNo("no_door"); const go = (): boolean => this.doors.check!(site); if (!this.online) { this.later("crawl", site, go); return { ok: true, waits: true }; } return go() ? { ok: true, waits: false } : qyNo("plan_limit"); }
   check(who: string, site: string, pages: QyPage[], whole: Record<string, number>, visits: (page: string) => number = () => 0): QyDo<{ health: number | null; findings: QyFinding[]; asked: number; pages: number; stopped_at_limit: boolean }> {
     const w = this.may(who, "research"); if (w) return qyNo(w); const s = this.see(who, site); if (!s.ok) return s; const take = this.usePages(pages.length); if (!take && pages.length) return qyNo("plan_limit");
     const r = [...pages.slice(0, take).map((p) => qyCheck(p.facts, p.address, p.data)), qyCheck(whole, s.site.address)]; return { ok: true, health: qyHealth(r), findings: qyFirst(r.flatMap((x) => x.findings), visits), asked: r.reduce((n, x) => n + x.asked, 0), pages: take, stopped_at_limit: take < pages.length };

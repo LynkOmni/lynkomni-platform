@@ -81,6 +81,7 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("#screen [data-qy]"); if (!b || b.hasAttribute("disabled")) return;
     KEYS.hide(); if (V.out(b.dataset["qy"] ?? "", W.htmlLang(), el().getAttribute("dir") === "rtl" ? "rtl" : "ltr")) return; V.act(b.dataset["qy"] ?? ""); draw(); if (V.note) $("#screen").querySelector(".qv-note")?.scrollIntoView({ block: "nearest" }); });
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, n = i.dataset?.["qin"]; if (n) V.f[n] = i.value; });
+  document.addEventListener("keydown", (e) => { const i = e.target as HTMLElement, a = i.dataset?.["enter"]; if (e.key === "Enter" && a) { e.preventDefault(); KEYS.hide(); V.act(a); draw(); } });
   document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement & HTMLSelectElement;
     if (i.dataset?.["qcol"]) { V.column(i.dataset["qcol"] as "word" | "count", Number(i.value)); draw(); }
     else if (i.dataset?.["qpick"]) { V.f[i.dataset["qpick"]] = i.value; if (i.dataset["qpick"] === "sendway") draw(); }
@@ -88,6 +89,7 @@ function main(): void {
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); refit(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined);
     // the sandbox cloud answers what was sent a moment ago; never in the middle of typing
+    if (W2.report.running && S.online && S.ticks % 12 === 0) { const now = Math.floor(Date.now() / 1000); W2.report.running = false; W2.report.last = { ended: now, new: 0, fixed: 0, back: 0 }; W2.report.history.push({ at: now, health: W2.health ?? 0 }); if (!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "")) draw(); }   // the sandbox cloud ends its check
     if (S.online && S.ticks % 5 === 0) { const l = W2.live.send(); if (l.length) { W2.live.answered(l.map((c) => ({ seq: c.seq, state: "accepted" as const, why: null }))); if (!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "")) draw(); } }
     const sent = V.sends.items.find((x) => x.state === "sent"); if (sent && S.online && S.ticks % 5 === 0) { V.sends.cloudAnswer(sent.id, "accepted"); if (!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "")) draw(); } }, 400);
   refit(); window.addEventListener("resize", refit);

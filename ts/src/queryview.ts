@@ -12,6 +12,8 @@ import type { QyPair, QyProof } from "./queryrank.js";
 import { qyAddress } from "./queryweb.js";
 import { qyLinkGap, qyRescue } from "./querylinks.js";
 import { qyMove, qyParts100, qyShares } from "./queryrivals.js";
+import { QY_ASKS, qyAsk } from "./queryask.js";
+import type { QyAskHit, QyAskId } from "./queryask.js";
 import { qyGoalState } from "./querylive.js";
 import type { QyGoalState } from "./querylive.js";
 import type { QsWorld } from "./querysample.js";
@@ -33,7 +35,7 @@ const qvCents = (s: string): number | null => { const m = /^(\d{1,9})(?:[.٫](\d
 const QV_SITE = "my-bakery.example", QV_CLIENT = "Hill Bread";
 const qvApart = (x: string): string => `\u2066${x}\u2069`;
 export class QueryView {
-  page: QyPageId = "home"; who = "Ama"; f: Record<string, string> = { budget: "320", sales: "3", words: "", html: "", site: "", follow: "", rows: "", client: "", of: "", goal: "visits", target: "", until: "", mvold: "", mvnew: "", pva: "", pvb: "", ssin: "", sendway: "email", sendclient: "", sendto: "", sendfile: "pdf" }; readonly sends = new SendOut(); private sending = false; private moved: { map: [string, string][]; ask: string[] } | null = null; private proof: QyProof | null = null; private season: ReturnType<typeof qySeason> | null = null; note: { ok: boolean; text: string } | null = null; private all = false; private own: { findings: QyFinding[]; asked: number; health: number | null } | null = null; private cleaned: QyClean | null = null; private table: QyTable | null = null;
+  page: QyPageId = "home"; who = "Ama"; f: Record<string, string> = { budget: "320", sales: "3", words: "", html: "", site: "", follow: "", rows: "", client: "", of: "", goal: "visits", target: "", until: "", mvold: "", mvnew: "", pva: "", pvb: "", ssin: "", sendway: "email", sendclient: "", ask: "", sendto: "", sendfile: "pdf" }; readonly sends = new SendOut(); private sending = false; private asked: QyAskHit = null; private moved: { map: [string, string][]; ask: string[] } | null = null; private proof: QyProof | null = null; private season: ReturnType<typeof qySeason> | null = null; note: { ok: boolean; text: string } | null = null; private all = false; private own: { findings: QyFinding[]; asked: number; health: number | null } | null = null; private cleaned: QyClean | null = null; private table: QyTable | null = null;
   private c: QyCtx;
   // money and page addresses keep their own direction inside a right-to-left sentence
   // every number, also one written inside a translated sentence, is shown in the reader's own digits and grouping (never 3,000 beside 3.500)
@@ -82,6 +84,8 @@ export class QueryView {
     else if (k === "clean") { const c = new QyClean(); (this.f["words"] ?? "").split("\n").forEach((l, i) => c.add("typed", i + 1, l)); this.cleaned = c; }
     else if (k === "task") { const f = this.w.findings[Number(x)]; if (!f) return; const [, fix] = this.said(f), about = this.about(f), who = this.who, make = () => q.toTask(who, `${fix}: ${f.page}`, about); if (q.online) said(make(), "qy_said_task"); else { q.later("send_fix", about, make); this.note = { ok: true, text: t("qy_waits") }; } }
     else if (k === "site") { const r = q.addSite(this.who, (this.f["site"] ?? "").trim(), this.f["of"] || null); said(r, "qy_said_site"); if (r.ok) this.f["site"] = ""; }
+    else if (k === "check") { const r = q.checkNow(this.who, this.w.site); if (!r.ok) said(r, ""); else if (r.waits) this.note = { ok: true, text: t("qy_waits") }; }
+    else if (k === "ask") { this.asked = x ? { kind: "question", id: x as QyAskId } : qyAsk(this.f["ask"] ?? "", this.questions(), q.followed(this.w.site)); if (!this.asked) this.note = { ok: false, text: t("qy_ask_no") }; }
     else if (k === "sendopen") this.sending = !this.sending;
     else if (k === "send") { const chat = this.f["sendway"] === "chat" && q.clients.size > 0, why = this.sends.ask({ page: this.page, file: this.f["sendfile"] || "pdf", way: chat ? "chat" : "email", to: chat ? this.f["sendclient"] || [...q.clients.values()][0]?.name || "" : this.f["sendto"] ?? "", card: chat ? "report" : null, online: q.online }); this.note = why ? { ok: false, text: t(why) } : { ok: true, text: t(q.online ? "of_send_sent" : "of_send_queued") }; if (!why) { this.sending = false; this.f["sendto"] = ""; } }
     else if (k === "mv") { const L = (id: string): string[] => [...new Set((this.f[id] ?? "").split("\n").map((l) => l.trim()).filter(Boolean).map((l) => qyAddress(/^[a-z]+:/i.test(l) ? l : ["https", l].join("://"))).filter((l): l is string => l !== null))], old = L("mvold"), now = L("mvnew"); if (!old.length || !now.length) { this.moved = null; this.note = { ok: false, text: t("qy_why_tool") }; return; } const r = qyMove(old.map((address) => ({ address })), now.map((address) => ({ address, title: "" }))); this.moved = { map: [...r.map], ask: [...new Set([...r.ask, ...r.circles])] }; }
@@ -98,9 +102,10 @@ export class QueryView {
   async file(b: Uint8Array): Promise<void> { this.note = null; const x = await qyOpenFile(b); if (x === null) { this.table = null; this.note = { ok: false, text: this.c.t("qy_why_file") }; } else this.found(x); }
   /** The last days of the coming months: 1, 2, 3, 6 and 12 months from now. */
   private until(): string[] { const d = new Date(`${this.w.today}T00:00:00Z`); return [1, 2, 3, 6, 12].map((m) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + m + 1, 0)).toISOString().slice(0, 10)); }
+  private monthVisits(): number | null { const m = this.w.today.slice(0, 7), days = Object.entries(this.w.live.visitsOf(this.w.site, "day")).filter(([d]) => d.startsWith(m)); return days.length ? days.reduce((n, x) => n + x[1], 0) : null; }
   /** Each goal with today's real figure: visits of this month from the counter, places from the business's own figures. */
   private goals(): { id: string; name: string; now: string; to: string; by: string; state: QyGoalState }[] {
-    const w = this.w, q = w.live, month = w.today.slice(0, 7), days = Object.entries(q.visitsOf(w.site, "day")).filter(([d]) => d.startsWith(month)), seen = days.length ? days.reduce((n, x) => n + x[1], 0) : null;
+    const w = this.w, q = w.live, seen = this.monthVisits();
     return [...q.goals.values()].filter((g) => g.site === w.site).map((g) => { const at = g.kind === "visits" ? seen : (w.words.find((x) => qyNorm(x.word) === g.word)?.now || 0) / 10 || null; return { id: g.id, name: g.word ?? this.c.t("qy_goal_visits"), now: at === null ? this.c.t("qy_no_data") : this.c.num(at), to: this.c.num(g.target), by: this.c.day(g.by_day), state: qyGoalState(g, at, w.today) }; });
   }
   private goalList(edit: boolean): string { const t = this.c.t; return `<ul class="qv-list">${this.goals().map((g) => `<li class="qv-row qv-find"><span class="qv-main"><b>${qvEsc(g.name)}</b><span>${qvEsc(t("qy_goal_now", { a: g.now, b: g.to, c: g.by }))}</span></span><span class="qv-lvl${g.state === "reached" ? " good" : g.state === "missed" ? " medium" : " low"}">${qvEsc(t(g.state === "no_data" ? "qy_no_data" : `qy_goal_${g.state}`))}</span>${edit ? this.btn(`goalout:${g.id}`, t("qy_goal_out"), "soft", ` aria-label="${qvEsc(`${t("qy_goal_out")}: ${g.name}`)}"`) : ""}</li>`).join("")}</ul>`; }
@@ -125,16 +130,40 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
   }
   /** What is not yet with the cloud, by its state and number; nothing shows when all of it is. */
   private waiting(): string { const l = this.w.live.changes, one = (s: "queued" | "sent" | "failed"): string => { const n = l.filter((c) => c.state === s).length; return n && this.c.chip ? `${this.c.chip(s)} <span class="qv-n">${this.c.num(n)}</span>` : ""; }, h = [one("queued"), one("sent"), one("failed")].filter(Boolean).join(" "); return h ? `<p class="qv-state" role="status">${h}</p>` : ""; }
+  private questions(): Record<QyAskId, string> { return Object.fromEntries(QY_ASKS.map((id) => [id, this.c.t(`qy_ask_${id}`)])) as Record<QyAskId, string>; }
+  /** The answer, only from what LynkQuery already keeps for this business; no figure means "No data". */
+  private answer(): { title: string; lines: string[]; go: QyPageId } | null {
+    const t = this.c.t, a = this.asked, w = this.w, q = w.live, none = (l: string[]): string[] => (l.length ? l : [t("qy_no_data")]), at = (x: number): string => (x ? this.c.num(x / 10) : t("qy_no_data")); if (!a) return null;
+    if (a.kind === "word") { const x = w.words.find((y) => qyNorm(y.word) === a.word), j = x ? qyJoin(x.figs) : null; return { title: a.word, go: "words", lines: [`${t("qy_places")}: ${at(x?.now ?? 0)}`, `${t("qy_searches")}: ${!j || j.state === "no_data" ? t("qy_no_data") : j.low === j.high ? this.c.num(j.low) : `${this.c.num(j.low)} – ${this.c.num(j.high)}`}`] }; }
+    const lines: Record<QyAskId, () => [string[], QyPageId]> = {
+      first: () => [(QY_AUTO.three_things(w.things) ?? []).map((x) => `${t(x.what)}. ${t("qy_worth", { money: this.c.money(x.worth), n: x.minutes })}`), "approve"],
+      fell: () => [this.fellBars().map((x) => `${x.name}: ${x.text}`), "ranks"],
+      visits: () => { const g = this.monthVisits(); return [g === null ? [] : [`${t("qy_goal_visits")}: ${this.c.num(g)}`, ...this.visitBars("source").map((x) => `${x.name}: ${x.text}`)], "visitors"]; },
+      places: () => [this.tracked().map((x) => `${x.word}: ${at(x.now)}`), "ranks"],
+      missing: () => [q.searches(w.site, false).map((x) => `${x.word}: ${this.c.num(x.n)}`), "visitors"],
+      goals: () => [this.goals().map((g) => `${g.name}: ${t(g.state === "no_data" ? "qy_no_data" : `qy_goal_${g.state}`)}. ${t("qy_goal_now", { a: g.now, b: g.to, c: g.by })}`), "setup"],
+      health: () => [w.health === null ? [] : [`${this.c.num(w.health)}/${this.c.num(100)}`, t("qy_health_sub", { n: this.c.num(w.findings.length), all: qyChecksTotal() })], "site"] };
+    const [l, go] = lines[a.id](); return { title: t(`qy_ask_${a.id}`), lines: none(l), go };
+  }
+  private askCard(): string {
+    const t = this.c.t, a = this.answer();
+    return this.card(t("qy_ask"), `<label class="qv-field"><span>${qvEsc(t("qy_ask_label"))}</span><input id="qin-ask" data-in="qin-ask" data-qin="ask" data-enter="ask" aria-label="${qvEsc(t("qy_ask_label"))}" value="${qvEsc(this.f["ask"])}" placeholder="${qvEsc(t("qy_ask_fell"))}"></label>${this.btn("ask", t("qy_ask_do"), "main")}${a ? `<div role="status" class="qv-ans"><p><b>${qvEsc(a.title)}</b></p><ul class="qv-list">${a.lines.map((x) => `<li class="qv-row"><span>${qvEsc(x)}</span></li>`).join("")}</ul>${this.btn(`go:${a.go}`, t("qy_open"))}</div>` : ""}<div class="qv-asks" data-order="fixed" data-why="most_used">${QY_ASKS.map((id) => `<button type="button" class="qv-btn soft" data-qy="ask:${id}">${qvEsc(t(`qy_ask_${id}`))}</button>`).join("")}</div>`, t("qy_ask_sub"));
+  }
+  /** What the cloud's last whole check changed, and the health of each check before it. */
+  private checked(): string {
+    const t = this.c.t, r = this.w.report, L = r.last, day = (s: number): string => this.c.day(new Date(s * 1000).toISOString().slice(0, 10));
+    return this.card(t("qy_health"), `${L ? `<p class="qv-sub">${qvEsc(t("qy_ck_last", { d: day(L.ended), a: L.new, b: L.fixed, c: L.back }))}</p>` : ""}${r.running ? `<p class="qv-note ok" role="status">${qvEsc(t("qy_ck_run"))}</p>` : this.btn("check", t("qy_ck_do"), "main")}${r.history.length > 1 ? `<h3>${qvEsc(t("qy_ck_hist"))}</h3>${this.bars(r.history.slice(-6).map((x) => ({ name: day(x.at), bp: x.health * 100, text: `${this.c.num(x.health)}/${this.c.num(100)}` })))}` : ""}`);
+  }
   private home(): string {
     const t = this.c.t, w = this.w, q = w.live, l = QY_AUTO.three_things(w.things) ?? [], go: Record<string, QyPageId> = { fix: "approve", write: "words", link: "links", advert: "words", answer: "answers" };
-    return `<div class="qv-cols">${this.card(t("qy_three"), `<ol class="qv-three">${l.map((x) => `<li><b>${qvEsc(t(x.what))}</b><span>${qvEsc(t("qy_worth", { money: this.c.money(x.worth), n: x.minutes }))}</span>${this.btn(`go:${go[x.kind]}`, t("qy_open"), "main")}</li>`).join("")}</ol>`, t("qy_three_sub"))}
+    return `<div class="qv-cols">${this.askCard()}${this.card(t("qy_three"), `<ol class="qv-three">${l.map((x) => `<li><b>${qvEsc(t(x.what))}</b><span>${qvEsc(t("qy_worth", { money: this.c.money(x.worth), n: x.minutes }))}</span>${this.btn(`go:${go[x.kind]}`, t("qy_open"), "main")}</li>`).join("")}</ol>`, t("qy_three_sub"))}
 ${this.card(t("qy_health"), `<p class="qv-big">${w.health === null ? qvEsc(t("qy_no_data")) : `${this.c.num(w.health)}<small>/${this.c.num(100)}</small>`}</p><p class="qv-sub">${qvEsc(t("qy_health_sub", { n: this.c.num(w.findings.length), all: qyChecksTotal() }))}</p>${this.btn("go:site", t("qy_see_all"))}`)}${q.goals.size ? this.card(t("qy_goals"), `${this.goalList(false)}${this.btn("go:setup", t("qy_open"))}`, t("qy_goals_sub")) : ""}${this.fell()}</div>`;
   }
   private fellBars(): { name: string; bp: number; text: string }[] { return qyDrop(this.w.drop).causes.map((c) => ({ name: this.c.t(`qy_c_${c.cause}`), bp: c.share_bp, text: `${this.pct(c.share_bp)} · ${this.c.num(c.lost)}` })); }
   private fell(): string { const t = this.c.t; return this.card(t("qy_fell"), this.bars(this.fellBars()), t("qy_fell_sub", { n: this.c.num(qyDrop(this.w.drop).lost) })); }
   private site(): string {
     const t = this.c.t, w = this.w, show = this.all ? w.findings : w.findings.slice(0, 6), o = this.own;
-    return `${this.card(t("qy_found", { n: this.c.num(w.findings.length) }), `<ul class="qv-list">${show.map((f) => this.finding(f)).join("")}</ul>${this.btn("all", t(this.all ? "qy_fewer" : "qy_see_all"))}`, t("qy_found_sub", { p: w.pages.length, n: this.c.num(w.asked) }))}
+    return `${this.checked()}${this.card(t("qy_found", { n: this.c.num(w.findings.length) }), `<ul class="qv-list">${show.map((f) => this.finding(f)).join("")}</ul>${this.btn("all", t(this.all ? "qy_fewer" : "qy_see_all"))}`, t("qy_found_sub", { p: w.pages.length, n: this.c.num(w.asked) }))}
 ${this.card(t("qy_try"), `<label class="qv-field"><span>${qvEsc(t("qy_try_label"))}</span><textarea id="qin-html" data-in="qin-html" data-qin="html" aria-label="${qvEsc(t("qy_try_label"))}" data-draft="query:html" rows="5" spellcheck="false" placeholder="${qvEsc(t("qy_try_hint"))}">${qvEsc(this.f["html"])}</textarea></label>${this.btn("read", t("qy_try_do"), "main")}${o ? `<p class="qv-big">${this.c.num(o.health ?? 0)}<small>/${this.c.num(100)}</small></p><p class="qv-sub">${qvEsc(t("qy_try_got", { n: o.findings.length, all: o.asked }))}</p><ul class="qv-list">${o.findings.map((f) => this.finding(f)).join("")}</ul>` : ""}`, t("qy_try_sub"))}`;
   }
   private words(): string {

@@ -1,7 +1,8 @@
 /** A person's own websites, words and files in LynkQuery, and a finding that becomes a LynkProj task. Figures worked by hand. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { QY_ASKS, qyAsk } from "../src/queryask.js";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { qyFinish, qyJob, qyKeep } from "../src/queryrun.js";
@@ -91,4 +92,14 @@ test("the program the cloud runs is the one these checks make", () => {
   execFileSync(process.execPath, [fileURLToPath(new URL("../../../tools/query_worker.mjs", import.meta.url)), "--check"], { stdio: "pipe" });
   const p = qyKeep({ address: "https://a.example/x", status: 200, hops: 1, headers: {}, html: "<h1>Hi</h1>", ms: 1 }); assert.ok(!("h1_n" in p.facts) && p.facts["hops"] === 1); assert.equal(qyFinish([], { robots_status: 404, robots_text: "", list_status: 404, list: null, now: 0 }, "https://a.example/").pages, 0);
   assert.deepEqual(qyJob({ do: "pages", robots_text: null, reads: [{ address: "nonsense", status: 200, hops: 0, headers: {}, html: "", ms: 0 }] }), [null]);
+});
+test("a question in one's own words finds its answer in every language, and an unclear one is not guessed", () => {
+  const langs = readdirSync(new URL("../../../web/query/i18n/", import.meta.url)).map((f) => f.slice(0, -5)), wrong: string[] = [];
+  for (const l of langs) { const T = JSON.parse(readFileSync(new URL(`../../../web/query/i18n/${l}.json`, import.meta.url), "utf8")).texts as Record<string, string>, Q = Object.fromEntries(QY_ASKS.map((id) => [id, T[`qy_ask_${id}`]!])) as Record<typeof QY_ASKS[number], string>; for (const id of QY_ASKS) { const h = qyAsk(Q[id], Q, []); if (h?.kind !== "question" || h.id !== id) wrong.push(`${l} ${id}`); } }
+  assert.deepEqual(wrong, []); const E = Object.fromEntries(QY_ASKS.map((id) => [id, W[`qy_ask_${id}`]!])) as Record<typeof QY_ASKS[number], string>, ask = (s: string): string | null => { const h = qyAsk(s, E, ["rye bread"]); return h === null ? null : h.kind === "word" ? h.word : h.id; };
+  assert.deepEqual(["why are visits falling", "did we reach the goal", "how is RYE BREAD doing?", "is the site healthy", "what do people not find", "what first"].map(ask), ["fell", "goals", "rye bread", "health", "missing", "first"]); assert.deepEqual(["", "???", "what is the weather in Paris", "website"].map(ask), [null, null, null, null]);
+});
+test("answers come from the screens' own figures; a check now runs once, and waits while offline", () => {
+  const { v, w } = make(); v.f["ask"] = "How many visits this month?"; v.act("ask"); assert.ok(v.draw().includes("Visits in one month: 1260")); v.act("ask:places"); assert.ok(v.draw().includes("bread kigali: 2.1")); v.f["ask"] = "tell me about rye bread"; v.act("ask"); assert.ok(v.draw().includes(`${W["qy_searches"]}: 900 – 1000`)); v.f["ask"] = "football"; v.act("ask"); assert.equal(v.note!.text, W["qy_ask_no"]);
+  v.act("go:site"); assert.ok(v.draw().includes("New: 3. Fixed: 5. Came back: 1.")); v.act("line"); v.act("check"); assert.equal(v.note!.text, W["qy_waits"]); assert.equal(w.report.running, false); v.act("line"); assert.equal(w.report.running, true); const h = v.draw(); assert.ok(h.includes(W["qy_ck_run"]!) && !h.includes('data-qy="check"')); w.report.running = false; v.act("who:Lina"); v.act("check"); assert.equal(v.note!.text, W["qy_why_not_allowed"]);
 });
