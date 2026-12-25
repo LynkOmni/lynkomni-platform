@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Adjon meg legalább egy szót, de legfeljebb 30-at.",
   "fb_write": "Kérdés írása",
   "fb_yes": "Igen",
+  "fbm_rule": "Minden jel egy hely és annak eredménye. A túl kevés válaszon alapuló eredmény soha nem látható.",
+  "fbm_title": "Eredmények a térképen",
   "fc_activate": "Életbe léptetés ekkortól: {day}",
   "fc_allow": "Engedélyezés",
   "fc_approve_plan": "A terv jóváhagyása",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Lejárati dátummal",
   "wh_write_off_rule": "A leírás vezetőre vagy a tulajdonosra vár, soha nem a kérőre.",
   "wh_write_offs": "Leírások",
-  "wh_yes": "Igen"
+  "wh_yes": "Igen",
+  "whm_holds": "Készlet",
+  "whm_rule": "Minden jel egy raktár vagy egy üzlet. A szaggatott vonal elküldött, de még nem teljesen átvett árut jelent.",
+  "whm_title": "Raktárak a térképen",
+  "whm_way": "Úton ide: {in}. Úton innen: {out}."
  }
 }

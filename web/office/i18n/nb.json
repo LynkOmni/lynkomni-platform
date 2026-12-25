@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Oppgi minst ett ord og høyst 30.",
   "fb_write": "Skriv et spørsmål",
   "fb_yes": "Ja",
+  "fbm_rule": "Hvert merke er et sted og resultatet der. Et resultat med for få svar vises aldri.",
+  "fbm_title": "Resultatene på kartet",
   "fc_activate": "Ta i bruk fra {day}",
   "fc_allow": "Tillat",
   "fc_approve_plan": "Godkjenn denne planen",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Med utløpsdato",
   "wh_write_off_rule": "En avskrivning venter på en leder eller eieren, aldri den som spør.",
   "wh_write_offs": "Avskrivning av varer",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "whm_holds": "Inneholder",
+  "whm_rule": "Hvert merke er et lager eller en butikk. En stiplet linje er varer som er sendt, men ikke alle mottatt ennå.",
+  "whm_title": "Lagrene på kartet",
+  "whm_way": "På vei inn: {in}. På vei ut: {out}."
  }
 }

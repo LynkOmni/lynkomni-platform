@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "請至少給出一個詞，且不超過 30 個。",
   "fb_write": "撰寫問題",
   "fb_yes": "是",
+  "fbm_rule": "每個標記是一個地點及其結果。回答太少的結果絕不顯示。",
+  "fbm_title": "地圖上的結果",
   "fc_activate": "自 {day} 起生效",
   "fc_allow": "允許",
   "fc_approve_plan": "核准此計畫",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "有到期日",
   "wh_write_off_rule": "報廢等待經理或擁有者批准，絕不由申請人批准。",
   "wh_write_offs": "報廢",
-  "wh_yes": "是"
+  "wh_yes": "是",
+  "whm_holds": "庫存",
+  "whm_rule": "每個標記是一個倉庫或門市。虛線表示已寄出但尚未全部收到的貨物。",
+  "whm_title": "地圖上的倉庫",
+  "whm_way": "運入途中：{in}。運出途中：{out}。"
  }
 }

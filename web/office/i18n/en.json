@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Give at least one word and no more than 30.",
   "fb_write": "Write a question",
   "fb_yes": "Yes",
+  "fbm_rule": "Each mark is a place and its result. A result with too few answers is never shown.",
+  "fbm_title": "Results on the map",
   "fc_activate": "Put live from {day}",
   "fc_allow": "Allow",
   "fc_approve_plan": "Approve this plan",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "With expiry date",
   "wh_write_off_rule": "A write-off waits for a manager or the owner, never the person asking.",
   "wh_write_offs": "Write-offs",
-  "wh_yes": "Yes"
+  "wh_yes": "Yes",
+  "whm_holds": "Holds",
+  "whm_rule": "Each mark is a warehouse or a store. A dashed line is goods sent and not all received yet.",
+  "whm_title": "Warehouses on the map",
+  "whm_way": "On the way in: {in}. On the way out: {out}."
  }
 }

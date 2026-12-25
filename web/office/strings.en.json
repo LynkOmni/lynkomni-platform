@@ -10166,5 +10166,11 @@
  "tcm_places": "Where the places are",
  "tcm_town": "A larger town is found by its name.",
  "sdm_title": "Visits on the map",
- "sdm_rule": "The numbers follow the arrival times. The map shows customers' addresses, never where a person is now."
+ "sdm_rule": "The numbers follow the arrival times. The map shows customers' addresses, never where a person is now.",
+ "whm_title": "Warehouses on the map",
+ "whm_rule": "Each mark is a warehouse or a store. A dashed line is goods sent and not all received yet.",
+ "whm_holds": "Holds",
+ "whm_way": "On the way in: {in}. On the way out: {out}.",
+ "fbm_title": "Results on the map",
+ "fbm_rule": "Each mark is a place and its result. A result with too few answers is never shown."
 }

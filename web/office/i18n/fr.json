@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Donnez au moins un mot et pas plus de 30.",
   "fb_write": "Rédiger une question",
   "fb_yes": "Oui",
+  "fbm_rule": "Chaque repère est un lieu et son résultat. Un résultat qui repose sur trop peu de réponses n'est jamais montré.",
+  "fbm_title": "Les résultats sur la carte",
   "fc_activate": "Mettre en service le {day}",
   "fc_allow": "Autoriser",
   "fc_approve_plan": "Approuver ce plan",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Avec date de péremption",
   "wh_write_off_rule": "Une mise au rebut attend un responsable ou le propriétaire, jamais la personne qui la demande.",
   "wh_write_offs": "Mises au rebut",
-  "wh_yes": "Oui"
+  "wh_yes": "Oui",
+  "whm_holds": "Contient",
+  "whm_rule": "Chaque repère est un entrepôt ou un magasin. Un trait en pointillés montre des marchandises envoyées et pas encore toutes reçues.",
+  "whm_title": "Les entrepôts sur la carte",
+  "whm_way": "En route vers ce lieu : {in}. Parties de ce lieu : {out}."
  }
 }

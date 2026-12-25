@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Ange minst ett ord och högst 30.",
   "fb_write": "Skriv en fråga",
   "fb_yes": "Ja",
+  "fbm_rule": "Varje märke är en plats och dess resultat. Ett resultat med för få svar visas aldrig.",
+  "fbm_title": "Resultaten på kartan",
   "fc_activate": "Gör gällande från {day}",
   "fc_allow": "Tillåt",
   "fc_approve_plan": "Godkänn den här planen",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Med utgångsdatum",
   "wh_write_off_rule": "En avskrivning väntar på en chef eller ägaren, aldrig den som frågar.",
   "wh_write_offs": "Avskrivningar av varor",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "whm_holds": "Innehåller",
+  "whm_rule": "Varje märke är ett lager eller en butik. En streckad linje är varor som har skickats men inte alla tagits emot ännu.",
+  "whm_title": "Lagren på kartan",
+  "whm_way": "På väg in: {in}. På väg ut: {out}."
  }
 }

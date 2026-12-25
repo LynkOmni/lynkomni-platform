@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Magbigay ng kahit isang salita at hindi hihigit sa 30.",
   "fb_write": "Sumulat ng tanong",
   "fb_yes": "Oo",
+  "fbm_rule": "Bawat marka ay isang lugar at ang resulta nito. Hindi kailanman ipinapakita ang resultang kakaunti ang sagot.",
+  "fbm_title": "Mga resulta sa mapa",
   "fc_activate": "Ipatupad mula {day}",
   "fc_allow": "Payagan",
   "fc_approve_plan": "Aprubahan ang planong ito",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "May petsa ng pag-expire",
   "wh_write_off_rule": "Ang pag-alis sa stock ay naghihintay ng manager o may-ari, hindi kailanman ng humiling.",
   "wh_write_offs": "Mga pag-alis sa stock",
-  "wh_yes": "Oo"
+  "wh_yes": "Oo",
+  "whm_holds": "Laman",
+  "whm_rule": "Bawat marka ay bodega o tindahan. Ang linyang may puwang ay mga paninda na naipadala na pero hindi pa natatanggap lahat.",
+  "whm_title": "Mga bodega sa mapa",
+  "whm_way": "Paparating dito: {in}. Paalis dito: {out}."
  }
 }

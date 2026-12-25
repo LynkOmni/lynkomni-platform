@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Ba da aƙalla kalma ɗaya kuma ba fiye da 30 ba.",
   "fb_write": "Rubuta tambaya",
   "fb_yes": "E",
+  "fbm_rule": "Kowace alama wuri ne da sakamakonsa. Ba a taɓa nuna sakamako mai amsoshi kaɗan ƙwarai ba.",
+  "fbm_title": "Sakamako a kan taswira",
   "fc_activate": "Fara aiki daga {day}",
   "fc_allow": "Ba da izini",
   "fc_approve_plan": "Amince da wannan tsari",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Mai ranar ƙarewa",
   "wh_write_off_rule": "Cire kaya yana jiran manaja ko mai shi, ba wanda ya nema ba.",
   "wh_write_offs": "Kayan da aka cire",
-  "wh_yes": "E"
+  "wh_yes": "E",
+  "whm_holds": "Yana ɗauke da",
+  "whm_rule": "Kowace alama ma'aji ce ko shago. Layi mai yankewa kaya ne da aka aika kuma ba a karɓi duka ba tukuna.",
+  "whm_title": "Ma'ajiyoyi a kan taswira",
+  "whm_way": "A hanyar shigowa: {in}. A hanyar fita: {out}."
  }
 }

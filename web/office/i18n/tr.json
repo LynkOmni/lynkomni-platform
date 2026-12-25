@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "En az bir, en fazla 30 kelime verin.",
   "fb_write": "Bir soru yazın",
   "fb_yes": "Evet",
+  "fbm_rule": "Her işaret bir yer ve onun sonucudur. Çok az yanıtı olan bir sonuç asla gösterilmez.",
+  "fbm_title": "Haritada sonuçlar",
   "fc_activate": "{day} tarihinden itibaren yürürlüğe al",
   "fc_allow": "İzin ver",
   "fc_approve_plan": "Bu planı onayla",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Son kullanma tarihli",
   "wh_write_off_rule": "Bir imha, isteyen kişiyi değil, bir yöneticiyi ya da sahibi bekler.",
   "wh_write_offs": "İmhalar",
-  "wh_yes": "Evet"
+  "wh_yes": "Evet",
+  "whm_holds": "İçindeki",
+  "whm_rule": "Her işaret bir depo veya mağazadır. Kesikli çizgi, gönderilmiş ama henüz tamamı teslim alınmamış mallardır.",
+  "whm_title": "Haritada depolar",
+  "whm_way": "Buraya yolda: {in}. Buradan yolda: {out}."
  }
 }

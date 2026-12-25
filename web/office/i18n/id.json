@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Beri paling sedikit satu kata dan paling banyak 30.",
   "fb_write": "Tulis pertanyaan",
   "fb_yes": "Ya",
+  "fbm_rule": "Setiap tanda adalah tempat dan hasilnya. Hasil dengan jawaban yang terlalu sedikit tidak pernah ditampilkan.",
+  "fbm_title": "Hasil di peta",
   "fc_activate": "Berlakukan mulai {day}",
   "fc_allow": "Izinkan",
   "fc_approve_plan": "Setujui rencana ini",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Dengan tanggal kedaluwarsa",
   "wh_write_off_rule": "Penghapusan menunggu manajer atau pemilik, tidak pernah peminta.",
   "wh_write_offs": "Penghapusan",
-  "wh_yes": "Ya"
+  "wh_yes": "Ya",
+  "whm_holds": "Berisi",
+  "whm_rule": "Setiap tanda adalah gudang atau toko. Garis putus berarti barang sudah dikirim tetapi belum semuanya diterima.",
+  "whm_title": "Gudang di peta",
+  "whm_way": "Dalam perjalanan masuk: {in}. Dalam perjalanan keluar: {out}."
  }
 }

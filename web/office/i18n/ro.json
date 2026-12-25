@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Dați cel puțin un cuvânt și cel mult 30.",
   "fb_write": "Scrieți o întrebare",
   "fb_yes": "Da",
+  "fbm_rule": "Fiecare semn este un loc și rezultatul lui. Un rezultat cu prea puține răspunsuri nu este arătat niciodată.",
+  "fbm_title": "Rezultatele pe hartă",
   "fc_activate": "Puneți în vigoare din {day}",
   "fc_allow": "Permiteți",
   "fc_approve_plan": "Aprobați acest plan",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Cu dată de expirare",
   "wh_write_off_rule": "O scoatere din evidență așteaptă un manager sau proprietarul, niciodată persoana care cere.",
   "wh_write_offs": "Scoateri din evidență",
-  "wh_yes": "Da"
+  "wh_yes": "Da",
+  "whm_holds": "Conține",
+  "whm_rule": "Fiecare semn este un depozit sau un magazin. O linie întreruptă înseamnă marfă trimisă și încă neprimită în întregime.",
+  "whm_title": "Depozitele pe hartă",
+  "whm_way": "Pe drum încoace: {in}. Pe drum de aici: {out}."
  }
 }

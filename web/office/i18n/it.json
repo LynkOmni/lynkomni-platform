@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiunga tutti i conti che le servono: ne scriva uno per riga, aggiunga righe o li incolli da un foglio di calcolo.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Indichi almeno una parola e non più di 30.",
   "fb_write": "Scrivi una domanda",
   "fb_yes": "Sì",
+  "fbm_rule": "Ogni segno è un luogo con il suo risultato. Un risultato con troppo poche risposte non viene mai mostrato.",
+  "fbm_title": "I risultati sulla mappa",
   "fc_activate": "Attivare dal {day}",
   "fc_allow": "Consentire",
   "fc_approve_plan": "Approva questo piano",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Con data di scadenza",
   "wh_write_off_rule": "Una svalutazione attende un responsabile o il titolare, mai chi la chiede.",
   "wh_write_offs": "Scarti",
-  "wh_yes": "Sì"
+  "wh_yes": "Sì",
+  "whm_holds": "Contiene",
+  "whm_rule": "Ogni segno è un magazzino o un negozio. Una linea tratteggiata è merce spedita e non ancora ricevuta del tutto.",
+  "whm_title": "I magazzini sulla mappa",
+  "whm_way": "In arrivo: {in}. In partenza: {out}."
  }
 }

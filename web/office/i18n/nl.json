@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als u nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Geef minstens één woord en niet meer dan 30.",
   "fb_write": "Een vraag schrijven",
   "fb_yes": "Ja",
+  "fbm_rule": "Elk teken is een plaats met het resultaat. Een resultaat met te weinig antwoorden wordt nooit getoond.",
+  "fbm_title": "Resultaten op de kaart",
   "fc_activate": "Vanaf {day} in gebruik nemen",
   "fc_allow": "Toestaan",
   "fc_approve_plan": "Dit plan goedkeuren",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Met houdbaarheidsdatum",
   "wh_write_off_rule": "Een afboeking wacht op een manager of de eigenaar, nooit op de aanvrager.",
   "wh_write_offs": "Afboekingen",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "whm_holds": "Bevat",
+  "whm_rule": "Elk teken is een magazijn of een winkel. Een stippellijn is verzonden waar die nog niet helemaal is ontvangen.",
+  "whm_title": "Magazijnen op de kaart",
+  "whm_way": "Onderweg hierheen: {in}. Onderweg hiervandaan: {out}."
  }
 }

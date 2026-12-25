@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Navedite bar jednu reč i ne više od 30.",
   "fb_write": "Napišite pitanje",
   "fb_yes": "Da",
+  "fbm_rule": "Svaka oznaka je mesto i njegov rezultat. Kada ima premalo odgovora, nikada se ne prikazuje.",
+  "fbm_title": "Rezultati na mapi",
   "fc_activate": "Pokreni od {day}",
   "fc_allow": "Dozvoli",
   "fc_approve_plan": "Odobri ovaj plan",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Sa datumom isteka",
   "wh_write_off_rule": "Otpis čeka menadžera ili vlasnika, nikad osobu koja ga traži.",
   "wh_write_offs": "Otpisi",
-  "wh_yes": "Da"
+  "wh_yes": "Da",
+  "whm_holds": "Čuva",
+  "whm_rule": "Svaka oznaka je skladište ili prodavnica. Isprekidana linija je roba koja je poslata, a još nije sva primljena.",
+  "whm_title": "Skladišta na mapi",
+  "whm_way": "Na putu ovamo: {in}. Na putu odavde: {out}."
  }
 }

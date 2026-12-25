@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "言葉を 1 つ以上、30 以下で入れてください。",
   "fb_write": "質問を書く",
   "fb_yes": "はい",
+  "fbm_rule": "印はそれぞれ場所とその結果です。回答が少なすぎる結果は決して表示されません。",
+  "fbm_title": "地図上の結果",
   "fc_activate": "{day} から適用",
   "fc_allow": "許可する",
   "fc_approve_plan": "この計画を承認",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "有効期限あり",
   "wh_write_off_rule": "評価損はマネージャーかオーナーを待ちます。申請者が承認することはありません。",
   "wh_write_offs": "廃棄",
-  "wh_yes": "はい"
+  "wh_yes": "はい",
+  "whm_holds": "在庫",
+  "whm_rule": "印はそれぞれ倉庫または店舗です。破線は、発送済みでまだすべては受け取っていない商品です。",
+  "whm_title": "地図上の倉庫",
+  "whm_way": "入ってくる途中：{in}。出ていく途中：{out}。"
  }
 }

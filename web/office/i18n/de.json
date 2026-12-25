@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Geben Sie mindestens ein Wort und höchstens 30 an.",
   "fb_write": "Eine Frage schreiben",
   "fb_yes": "Ja",
+  "fbm_rule": "Jede Markierung ist ein Ort mit seinem Ergebnis. Ein Ergebnis mit zu wenigen Antworten wird nie gezeigt.",
+  "fbm_title": "Ergebnisse auf der Karte",
   "fc_activate": "Ab {day} in Kraft setzen",
   "fc_allow": "Erlauben",
   "fc_approve_plan": "Diesen Plan freigeben",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Mit Ablaufdatum",
   "wh_write_off_rule": "Eine Abschreibung wartet auf eine Führungskraft oder den Inhaber, nie auf die beantragende Person.",
   "wh_write_offs": "Abschreibungen",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "whm_holds": "Bestand",
+  "whm_rule": "Jede Markierung ist ein Lager oder ein Geschäft. Eine gestrichelte Linie zeigt Ware, die verschickt, aber noch nicht vollständig angekommen ist.",
+  "whm_title": "Lager auf der Karte",
+  "whm_way": "Unterwegs hierher: {in}. Unterwegs von hier: {out}."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Beri sekurang-kurangnya satu perkataan dan tidak lebih 30.",
   "fb_write": "Tulis soalan",
   "fb_yes": "Ya",
+  "fbm_rule": "Setiap tanda ialah tempat dan keputusannya. Keputusan dengan jawapan yang terlalu sedikit tidak pernah ditunjukkan.",
+  "fbm_title": "Keputusan pada peta",
   "fc_activate": "Kuatkuasakan mulai {day}",
   "fc_allow": "Benarkan",
   "fc_approve_plan": "Luluskan pelan ini",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Dengan tarikh luput",
   "wh_write_off_rule": "Hapus kira menunggu pengurus atau pemilik, tidak pernah peminta.",
   "wh_write_offs": "Hapus kira",
-  "wh_yes": "Ya"
+  "wh_yes": "Ya",
+  "whm_holds": "Mengandungi",
+  "whm_rule": "Setiap tanda ialah gudang atau kedai. Garis putus ialah barang yang sudah dihantar tetapi belum diterima semuanya.",
+  "whm_title": "Gudang pada peta",
+  "whm_way": "Dalam perjalanan masuk: {in}. Dalam perjalanan keluar: {out}."
  }
 }

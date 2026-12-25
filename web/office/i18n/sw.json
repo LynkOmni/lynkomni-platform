@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Toa angalau neno moja na yasiyozidi 30.",
   "fb_write": "Andika swali",
   "fb_yes": "Ndiyo",
+  "fbm_rule": "Kila alama ni mahali na matokeo yake. Matokeo yenye majibu machache mno hayaonyeshwi kamwe.",
+  "fbm_title": "Matokeo kwenye ramani",
   "fc_activate": "Anza kutumika kuanzia {day}",
   "fc_allow": "Ruhusu",
   "fc_approve_plan": "Idhinisha mpango huu",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Ina tarehe ya kuisha muda",
   "wh_write_off_rule": "Kufuta bidhaa husubiri meneja au mmiliki, kamwe si aliyeomba.",
   "wh_write_offs": "Bidhaa zilizofutwa",
-  "wh_yes": "Ndiyo"
+  "wh_yes": "Ndiyo",
+  "whm_holds": "Ina",
+  "whm_rule": "Kila alama ni ghala au duka. Mstari wa vipande ni bidhaa zilizotumwa na bado hazijapokelewa zote.",
+  "whm_title": "Maghala kwenye ramani",
+  "whm_way": "Njiani kuingia: {in}. Njiani kutoka: {out}."
  }
 }

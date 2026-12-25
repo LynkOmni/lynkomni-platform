@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Nikeza okungenani igama elilodwa futhi elingadluli kuma-30.",
   "fb_write": "Bhala umbuzo",
   "fb_yes": "Yebo",
+  "fbm_rule": "Uphawu ngalunye luyindawo nomphumela wayo. Umphumela onezimpendulo ezimbalwa kakhulu awuboniswa neze.",
+  "fbm_title": "Imiphumela kumephu",
   "fc_activate": "Qala ukusebenza kusukela ngo-{day}",
   "fc_allow": "Vumela",
   "fc_approve_plan": "Gunyaza lolu hlelo",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Inosuku lokuphelelwa",
   "wh_write_off_rule": "Ukususa isitoko kulinda umphathi noma umnikazi, hhayi lowo ocelayo.",
   "wh_write_offs": "Isitoko esisusiwe",
-  "wh_yes": "Yebo"
+  "wh_yes": "Yebo",
+  "whm_holds": "Kuqukethe",
+  "whm_rule": "Uphawu ngalunye luyinqolobane noma isitolo. Umugqa onqamukile yizimpahla ezithunyelwe ezingakatholakali zonke.",
+  "whm_title": "Izinqolobane kumephu",
+  "whm_way": "Ezindleleni ezingenayo: {in}. Ezindleleni eziphumayo: {out}."
  }
 }

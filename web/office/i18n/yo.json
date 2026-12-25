@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ẹ ṣàfikún iye àkáǹtì tí ẹ nílò: ẹ tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Ẹ fún un ní ọ̀rọ̀ kan ó kéré tán, tí kò ju 30 lọ.",
   "fb_write": "Kọ ìbéèrè kan",
   "fb_yes": "Bẹ́ẹ̀ni",
+  "fbm_rule": "Àmì kọ̀ọ̀kan jẹ́ ibi kan àti èsì rẹ̀. A kì í fi èsì tí ìdáhùn rẹ̀ kéré jù hàn láé.",
+  "fbm_title": "Àwọn èsì lórí àwòrán ilẹ̀",
   "fc_activate": "Bẹ̀rẹ̀ lílò láti {day}",
   "fc_allow": "Fàyègba",
   "fc_approve_plan": "Fọwọ́ sí ètò yìí",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Pẹ̀lú ọjọ́ ìparí",
   "wh_write_off_rule": "Yíyọ ọjà kúrò ń dúró de alákòóso tàbí ẹni tó ni, kì í ṣe ẹni tó béèrè.",
   "wh_write_offs": "Ọjà tí a yọ kúrò",
-  "wh_yes": "Bẹ́ẹ̀ni"
+  "wh_yes": "Bẹ́ẹ̀ni",
+  "whm_holds": "Ó ní",
+  "whm_rule": "Àmì kọ̀ọ̀kan jẹ́ ilé ìpamọ́ tàbí ilé ìtajà. Ìlà tó gé ni ọjà tí a ti fi ránṣẹ́ tí a kò tíì gba gbogbo rẹ̀.",
+  "whm_title": "Àwọn ilé ìpamọ́ lórí àwòrán ilẹ̀",
+  "whm_way": "Ó ń bọ̀ wá síbí: {in}. Ó ń kúrò níbí: {out}."
  }
 }

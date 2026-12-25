@@ -14,14 +14,12 @@ import type { GridCol } from "./datagrid.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import { maTrace } from "./moveassist.js";
 import { PlaceBook, pbKey } from "./placebook.js";
-import { PageMap } from "./pagemap.js";
-import type { PmShow } from "./pagemap.js";
 import { mwTown } from "./mapworld.js";
-import { tmPlace } from "./terrmap.js";
-import type { LocPlace } from "./location.js";
+import { PlaceMap } from "./placemap.js";
+import type { PlShow } from "./placemap.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface TvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; currency: () => string; /** Draws an outside address the way this page may: a link behind the leaving notice, or the address with its QR. */ out?: (href: string, label: string) => string; money?: (minor: number, currency: string) => string; minor?: (typed: string, currency: string) => number | null; /** Where a customer of LynkCRM with this name is, when LynkCRM is there. */ placeOf?: (name: string) => LocPlace | null }
+export interface TvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; currency: () => string; /** Draws an outside address the way this page may: a link behind the leaving notice, or the address with its QR. */ out?: (href: string, label: string) => string; money?: (minor: number, currency: string) => string; minor?: (typed: string, currency: string) => number | null; /** Where a customer of LynkCRM with this name is, when LynkCRM is there. */ places?: PlaceBook }
 export const TC_PAGES = ["tc_shipments", "tc_windows", "tc_checks", "tc_packing", "tc_claims", "tc_offers", "tc_shared"] as const;
 const tvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const TV_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
@@ -37,7 +35,8 @@ export class TraceView {
   private people: { id: string; role: string }[] = TV_STAFF.map((p) => ({ id: p.id, role: p.role }));
   private L: LiveTrace; private W: LiveTraceWide; private P!: TracePack;
   /** Where the business's places are, and the map they stand on (MAP). */
-  book = new PlaceBook((n) => this.c.placeOf?.(n) ?? null, mwTown); private spot = ""; private map = new PageMap((k, v) => this.t(k, v), "tcMap", () => this.mapWhat());
+  private own: PlaceBook | null = null; private get book(): PlaceBook { return this.c.places ?? (this.own ??= new PlaceBook(undefined, mwTown)); }
+  private map = new PlaceMap((k, v) => this.t(k, v), "of:tc", "tcMap", () => this.book, () => this.mapWhat());
   private fresh: { id: string; code: string } | null = null; private seenId = "";
   constructor(private c: TvCtx) { this.now = (tvDay(c.today) ?? 0) + 8 * 3600; this.L = new LiveTrace(this.people, () => this.now); this.W = this.wide(); }
   private wide(): LiveTraceWide {
@@ -122,7 +121,7 @@ export class TraceView {
   private shipmentsPage(): string {
     const rows = this.L.shipments.map((s) => { const a = this.L.arrival(s.id)!; return [`<strong>${tvEsc(s.ref)}</strong><br><span class="note">${tvEsc(this.way(s))}</span>`, tvEsc(s.legs[0]!.carrier), this.stateCell(s), `${tvEsc(this.when(a.arrive))}<br><span class="note">${tvEsc(this.t(a.from === "arrived" ? "tc_arrived" : a.from === "history" ? "tc_from_past" : "tc_from_plan"))}</span>`, this.btn(`open:${s.id}`, "sd_open", "link")]; });
     const add = this.section(this.t("tc_add"), `${this.grid().html(this.c.t, tvEsc, "of:tc:grid", this.tgWhy)}<div class="acl-acts">${this.btn("saveships", "acl_save", "primary")}${this.L.shipments.length ? "" : this.btn("sample", "so_load_sample")}</div>`);
-    return `${this.top("tc_shipments")}${this.open ? this.onePart(this.open) : ""}${rows.length ? this.table(["tc_shipment", "tc_carrier", "of_col_state", "tc_arrives", "of_col_action"], rows) : `<div class="of-empty"><p>${tvEsc(this.t("sd_none"))}</p><p class="note">${tvEsc(this.t("tc_first"))}</p></div>`}${this.mapPart()}${add}`;
+    return `${this.top("tc_shipments")}${this.open ? this.onePart(this.open) : ""}${rows.length ? this.table(["tc_shipment", "tc_carrier", "of_col_state", "tc_arrives", "of_col_action"], rows) : `<div class="of-empty"><p>${tvEsc(this.t("sd_none"))}</p><p class="note">${tvEsc(this.t("tc_first"))}</p></div>`}${this.map.html()}${add}`;
   }
   /** LynkAssist's skill in LynkTrace: why it is late or stuck, and what fits. */
   private help(id: string): string {
@@ -204,23 +203,17 @@ export class TraceView {
   }
   private stands(): Map<string, { name: string; list: TrShipment[] }> { const m = new Map<string, { name: string; list: TrShipment[] }>(); for (const s of this.onWay()) { const w = this.seen(s), n = w.way[w.at]!, k = pbKey(n); (m.get(k) ?? m.set(k, { name: n, list: [] }).get(k)!).list.push(s); } return m; }
   private names(): string[] { return this.onWay().flatMap((s) => this.seen(s).way); }
-  private mapWhat(): PmShow {
-    const at = (n: string): LocPlace | null => this.book.get(n)?.at ?? null, keys = [...this.stands()], paths: { pts: LocPlace[]; gap?: boolean }[] = [], drawn = new Set<string>();
-    for (const s of this.onWay()) { const w = this.seen(s); w.way.forEach((b, i) => { const a = i ? at(w.way[i - 1]!) : null, c = at(b), gap = i > w.at, k = `${a}|${c}|${gap}`; if (a && c && !drawn.has(k)) { drawn.add(k); paths.push({ pts: [a, c], ...(gap ? { gap } : {}) }); } }); }
-    const ends = new Map(this.names().map((n) => [pbKey(n), n] as const)), all = [...ends].map(([k, name], i) => ({ k, name, i, list: keys.find(([x]) => x === k)?.[1].list ?? [] }));
-    return { label: this.t("tcm_title"), act: "of:tc:place", paths, many: (x) => `×${x.length}`, items: all.flatMap((p) => { const q = at(p.name); return q ? [{ id: `p${p.i}`, at: q, text: String(p.list.length), name: `${p.name}: ${this.t("of_page_tc_shipments")} ${p.list.length}`, on: this.spot === p.k }] : []; }) };
-  }
-  private mapPart(): string {
-    if (!this.onWay().length) return ""; const names = this.names(), missing = this.book.missing(names), placed = names.some((n) => this.book.get(n)), here = this.stands().get(this.spot);
-    const list = !this.spot || !placed ? "" : `<p aria-live="polite"><strong>${tvEsc(this.names().find((n) => pbKey(n) === this.spot) ?? "")}</strong></p>${here ? `<ul class="rows">${here.list.map((s) => `<li><span><strong>${tvEsc(s.ref)}</strong><br><span class="note">${tvEsc(this.way(s))}</span></span>${this.btn(`open:${s.id}`, "sd_open", "link")}</li>`).join("")}</ul>` : `<p class="note">${tvEsc(this.t("sd_none"))}</p>`}`;
-    const put = missing.length ? `<h3>${tvEsc(this.t("tcm_places"))}</h3><p class="note">${tvEsc(this.t("fcm_places_rule"))} ${tvEsc(this.t("tcm_town"))}</p><div class="acl-form">${this.select("tcPn", "pn", "fcm_col_missing", missing.map((n) => [n, n]))}${this.field("tcPp", "pp", "fcm_col_place", "-1.9441, 30.0619")}</div><div class="acl-acts">${this.btn("placed", "acl_save")}</div>` : "";
-    return this.section(this.t("tcm_title"), `${placed ? this.map.html() : ""}${list}${put}`, "tcm_rule");
+  private mapWhat(): PlShow | null {
+    if (!this.onWay().length) return null; const stands = this.stands(), ends = new Map(this.names().map((n) => [pbKey(n), n] as const));
+    return { title: "tcm_title", rule: "tcm_rule", many: (x) => `×${x.length}`, lines: this.onWay().flatMap((s) => { const w = this.seen(s); return w.way.slice(1).map((to, i) => ({ from: w.way[i]!, to, gap: i + 1 > w.at })); }),
+      marks: [...ends].map(([key, name]) => { const n = stands.get(key)?.list.length ?? 0; return { key, place: name, text: String(n), name: `${name}: ${this.t("of_page_tc_shipments")} ${n}` }; }),
+      card: (key) => { const here = stands.get(key); return `<p><strong>${tvEsc(ends.get(key) ?? "")}</strong></p>${here ? `<ul class="rows">${here.list.map((s) => `<li><span><strong>${tvEsc(s.ref)}</strong><br><span class="note">${tvEsc(this.way(s))}</span></span>${this.btn(`open:${s.id}`, "sd_open", "link")}</li>`).join("")}</ul>` : `<p class="note">${tvEsc(this.t("sd_none"))}</p>`}`; } };
   }
   // ---- the sample --------------------------------------------------------------------------------------------------------------
   private loadSample(): void {
     const t0 = this.now = (tvDay(this.c.today) ?? 0) + 8 * 3600 - this.off(), H = 3600, cur = this.cur(), city = (n: 1 | 2 | 3): string => this.t(n === 1 ? "tc_eg_shop" : n === 2 ? "tc_eg_who" : "tc_eg_place");
     this.people = [...TV_STAFF.map((p) => ({ id: p.id as string, role: p.role as string })), { id: "RoadCo", role: "carrier" }, { id: "SkyCo", role: "carrier" }];
-    this.sampleOn = true; this.book = new PlaceBook((n) => this.c.placeOf?.(n) ?? null, mwTown); for (const [n, at] of [[1, [-1_286_400, 36_817_200]], [2, [-91_700, 34_768_000]], [3, [-303_100, 36_080_000]]] as const) this.book.set(city(n), [...at], "grace"); this.L = new LiveTrace(this.people, () => this.now); this.W = this.wide();
+    this.sampleOn = true; for (const [n, at] of [[1, [-1_286_400, 36_817_200]], [2, [-91_700, 34_768_000]], [3, [-303_100, 36_080_000]]] as const) this.book.set(city(n), [...at], "grace"); this.L = new LiveTrace(this.people, () => this.now); this.W = this.wide();
     const L = this.L, W = this.W, one = (ref: string, pieces: number, kg: number, from: string, to: string, carrier: string, leave: number, arrive: number, cost = 0): string => L.send({ ref, weights: Array.from({ length: pieces }, () => kg * 1000), by: "grace", legs: [{ mode: "road", carrier, from, to, leave: t0 + leave * H, arrive: t0 + arrive * H, cost, currency: cur }] }).id!;
     W.join("RoadCo", { COLLECTED: "picked_up", "DEPOT IN": "at_hub", "ON VAN": "out_for_delivery" }, "grace"); W.setPage("RoadCo", "https://roadco.example/track/{ref}", "grace"); W.join("SkyCo", { UPLIFTED: "picked_up", LANDED: "at_hub" }, "grace");
     for (let i = 0; i < 5; i++) { const id = one(`CM-09${i + 1}0`, 1, 5, city(1), city(2), "RoadCo", -150 + i * 24, -144 + i * 24 - (i === 2 ? 2 : 0), 1_500); const l = L.get(id)!.legs[0]!; L.leg(id, 0, "left", l.leave, "RoadCo"); L.leg(id, 0, "came", l.leave + 5 * H, "RoadCo"); L.handOver(id, { pieces: [1], from: "sender", to: "receiver", method: "code", proof_ok: true, t: l.leave + 5 * H, by: "grace" }); }
@@ -246,11 +239,10 @@ export class TraceView {
     if (!a.startsWith("of:tc:")) return false;
     const p = a.split(":"), k = p[2] ?? "", v = p[3] ?? "", f = this.f, W = this.W, L = this.L, clear = (...ks: string[]): void => { for (const x of ks) f[x] = ""; };
     this.note = null; if (k !== "share") this.fresh = null;
+    const m = this.map.act(a, this.who); if (m) { this.note = m.note; return true; }
     if (k === "sample") this.loadSample();
     else if (k === "tick") this.now += Number(v);
     else if (k === "grid") { const n = this.grid().act(p.slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
-    else if (k === "place") { const ids = v.split("+"), names = [...new Map(this.names().map((n) => [pbKey(n), n] as const)).keys()], i = Number(ids[0]!.slice(1)); this.map.pressed(ids); this.spot = this.spot === names[i] ? "" : names[i] ?? ""; }
-    else if (k === "placed") { const list = this.book.missing(this.names()), n = list.includes(f["pn"] ?? "") ? f["pn"]! : list[0] ?? "", r = this.book.set(n, tmPlace(f["pp"] ?? ""), this.who); this.note = r.ok ? { ok: true, text: this.t("fcm_ok_places", { n: 1 }) } : { ok: false, text: this.t(r.why!) }; if (r.ok) clear("pn", "pp"); }
     else if (k === "saveships") this.saveShipments();
     else if (k === "open") { this.open = v; clear("piece", "place"); }
     else if (k === "close") this.open = "";
@@ -304,7 +296,7 @@ export class TraceView {
     return true;
   }
   input(key: string, value: string): boolean {
-    if (!key.startsWith("of:tc:")) return false;
+    if (!key.startsWith("of:tc:") || this.map.input(key, value)) return false;
     const k = key.slice(6);
     if (k === "who") { this.who = value; this.note = null; return true; }
     if (k.startsWith("grid:")) { this.grid().input(k.slice(5), value); return false; }

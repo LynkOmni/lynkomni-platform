@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Ghi ít nhất một từ và không quá 30.",
   "fb_write": "Viết một câu hỏi",
   "fb_yes": "Có",
+  "fbm_rule": "Mỗi dấu là một nơi và kết quả của nơi đó. Kết quả có quá ít câu trả lời không bao giờ được hiển thị.",
+  "fbm_title": "Kết quả trên bản đồ",
   "fc_activate": "Áp dụng từ {day}",
   "fc_allow": "Cho phép",
   "fc_approve_plan": "Duyệt kế hoạch này",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Có hạn sử dụng",
   "wh_write_off_rule": "Hủy hàng chờ quản lý hoặc chủ sở hữu, không bao giờ là người đề nghị.",
   "wh_write_offs": "Hủy hàng",
-  "wh_yes": "Có"
+  "wh_yes": "Có",
+  "whm_holds": "Đang chứa",
+  "whm_rule": "Mỗi dấu là một kho hoặc một cửa hàng. Đường đứt là hàng đã gửi nhưng chưa nhận đủ.",
+  "whm_title": "Kho hàng trên bản đồ",
+  "whm_way": "Đang đến: {in}. Đang đi: {out}."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Indique pelo menos uma palavra e no máximo 30.",
   "fb_write": "Escrever uma pergunta",
   "fb_yes": "Sim",
+  "fbm_rule": "Cada marca é um lugar e o seu resultado. Um resultado com muito poucas respostas nunca é mostrado.",
+  "fbm_title": "Resultados no mapa",
   "fc_activate": "Ativar a partir de {day}",
   "fc_allow": "Permitir",
   "fc_approve_plan": "Aprovar este plano",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Com data de validade",
   "wh_write_off_rule": "Um abate espera por um responsável ou pelo proprietário, nunca por quem o pede.",
   "wh_write_offs": "Abates",
-  "wh_yes": "Sim"
+  "wh_yes": "Sim",
+  "whm_holds": "Contém",
+  "whm_rule": "Cada marca é um armazém ou uma loja. Uma linha tracejada é mercadoria enviada e ainda não recebida por completo.",
+  "whm_title": "Armazéns no mapa",
+  "whm_way": "A caminho daqui: {in}. A sair daqui: {out}."
  }
 }

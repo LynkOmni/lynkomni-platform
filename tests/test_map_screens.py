@@ -302,8 +302,8 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
-    def test_visits_and_shipments_stand_on_the_same_map(self):
-        """LynkCRM's visits in the order of arrival and LynkTrace's shipments at the place each was last seen; never where a person is."""
+    def test_the_services_stand_on_the_same_map(self):
+        """LynkCRM's visits in the order of arrival, LynkTrace's shipments where each was last seen, LynkStock's warehouses and LynkSurvey's results by place; never where a person is."""
         errs = []
         with sync_playwright() as p:
             b = p.chromium.launch()
@@ -313,7 +313,8 @@ class WhenLocationIsOff(unittest.TestCase):
             pg.wait_for_function("()=>globalThis.__lynkLate")
             pg.wait_for_timeout(500)
             pg.context.set_offline(True)
-            for page, slot, act, sample in (("crm_visits", "sdMap", "of:sd:spot", "of:sd:sample"), ("tc_shipments", "tcMap", "of:tc:place", "of:tc:sample")):
+            for page, slot, act, sample in (("crm_visits", "sdMap", "of:sd:mspot", "of:sd:sample"), ("tc_shipments", "tcMap", "of:tc:mspot", "of:tc:sample"),
+                                            ("st_warehouses", "whMap", "of:wh:mspot", "of:wh:sample"), ("fb_results", "fbMap", "of:fb:mspot", "of:fb:sample")):
                 with self.subTest(page):
                     pg.evaluate("s=>document.querySelector(`#stateButtons [data-state='${s}']`).click()", page)
                     pg.wait_for_timeout(700)

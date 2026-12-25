@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Pisimanta huk simita quy, 30manta mana aswanta.",
   "fb_write": "Huk tapuyta qillqay",
   "fb_yes": "Arí",
+  "fbm_rule": "Sapa unanchaqa huk kitim, ruwasqanwan. Ancha pisi kutichiyniyuq ruwasqaqa manam haykaqpas rikuchikunchu.",
+  "fbm_title": "Ruwasqakuna mapapi",
   "fc_activate": "{day} p'unchawmanta llamk'achiy",
   "fc_allow": "Saqiy",
   "fc_approve_plan": "Kay yuyaykuyta chaskiy",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Tukukuy p'unchawniyuq",
   "wh_write_off_rule": "Qulluyqa huk kamachiqta utaq dueñota suyan, manam hayk'appas mañakuqtachu.",
   "wh_write_offs": "Stockmanta qichuykuna",
-  "wh_yes": "Arí"
+  "wh_yes": "Arí",
+  "whm_holds": "Kaykunam kachkan",
+  "whm_rule": "Sapa unanchaqa waqaychana wasim utaq qhatuna wasim. Pʼakisqa siqiqa apachisqa, manaraq llapan chaskisqa imakunam.",
+  "whm_title": "Waqaychana wasikuna mapapi",
+  "whm_way": "Yaykumuchkan: {in}. Lluqsichkan: {out}."
  }
 }

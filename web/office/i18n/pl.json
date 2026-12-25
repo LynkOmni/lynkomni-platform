@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "82018799700ceb1a4fd8638727606661eed20ddefe9a818fe40c2bf7ce3e3b74",
+ "source_sha256": "b3484f39918faa54f65b81c7dc1a80dba1c30a48f2924ab140f4b9bf564e3e80",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -4523,6 +4523,8 @@
   "fb_why_words": "Podaj co najmniej jedno słowo i nie więcej niż 30.",
   "fb_write": "Napisz pytanie",
   "fb_yes": "Tak",
+  "fbm_rule": "Każdy znak to miejsce i jego wynik. Gdy odpowiedzi jest za mało, nigdy nie jest pokazywany.",
+  "fbm_title": "Wyniki na mapie",
   "fc_activate": "Uruchom od {day}",
   "fc_allow": "Zezwól",
   "fc_approve_plan": "Zatwierdź ten plan",
@@ -10173,6 +10175,10 @@
   "wh_with_expiry": "Z datą ważności",
   "wh_write_off_rule": "Odpis czeka na kierownika lub właściciela, nigdy na osobę, która o niego prosi.",
   "wh_write_offs": "Odpisy",
-  "wh_yes": "Tak"
+  "wh_yes": "Tak",
+  "whm_holds": "Zawiera",
+  "whm_rule": "Każdy znak to magazyn lub sklep. Linia przerywana to towar wysłany i jeszcze nie w całości odebrany.",
+  "whm_title": "Magazyny na mapie",
+  "whm_way": "W drodze tutaj: {in}. W drodze stąd: {out}."
  }
 }
