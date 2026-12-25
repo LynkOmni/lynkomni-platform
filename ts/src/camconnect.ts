@@ -30,6 +30,6 @@ export class LiveConnect {
 /** Sample cameras for the emulator and the tests: any password connects, unless the review panel asks for a trouble. */
 export class SandboxCameraDoor implements CameraDoor {
   why: CcFix | null = null; empty = false; clock = 0;
-  find(): CcFound[] { return this.empty ? [] : [{ id: "f1", address: "http://192.168.1.21/onvif/device_service", name: "Camera 21", hardware: "Dome 4" }, { id: "f2", address: "http://192.168.1.22/onvif/device_service", name: "Camera 22", hardware: "Bullet 2" }]; }
+  find(): CcFound[] { return this.empty ? [] : [{ id: "f1", address: "192.168.1.21", name: "Camera 21", hardware: "Dome 4" }, { id: "f2", address: "192.168.1.22", name: "Camera 22", hardware: "Bullet 2" }]; }
   connect(): CcTry { return this.why ? { ok: false, why: this.why } : { ok: true, maker: "Sample Maker", model: "Dome 4", first_picture_ms: 812, clock_off_s: this.clock }; }
 }
