@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Bakit namin ito dapat baguhin?",
   "sfr_ask_online": "Maaari mo itong ipadala kapag online ka na ulit.",
   "sfr_attached": "Inuulat mo ang: {what}",
+  "sfr_call": "Tumawag sa {number}",
+  "sfr_call_in": "Numerong pang-emerhensiya sa {country}:",
   "sfr_check": "Subaybayan ang isang ulat",
   "sfr_check_go": "Ipakita",
   "sfr_check_hint": "Ang numerong ibinigay namin sa iyo",
@@ -88,6 +90,7 @@
   "sfr_send": "Ipadala ang ulat",
   "sfr_sent": "Salamat. Ang numero ng ulat mo ay {id}.",
   "sfr_sent_next": "Itago ang numerong ito para magtanong tungkol sa ulat mo.",
+  "sfr_stay": "Pananatiling ligtas",
   "sfr_text": "Magkuwento pa kung gusto mo",
   "sfr_text_hint": "Pinagbabayad nila ako gamit ang gift card",
   "sfr_thing": "Ano ang gusto mong iulat?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "Sinabi sa amin ng gumawa na peke ang bag na ito.",
   "sfr_x_item": "Bag na katad",
   "sfr_x_restored": "Ipinapakita ng resibo na tunay ang bag.",
-  "title": "Pahina ng Kaligtasan",
-  "sfr_call": "Tumawag sa {number}",
-  "sfr_call_in": "Numerong pang-emerhensiya sa {country}:",
-  "sfr_stay": "Pananatiling ligtas"
+  "title": "Pahina ng Kaligtasan"
  }
 }

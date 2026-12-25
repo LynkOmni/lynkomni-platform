@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Compte",
   "active": "Actif",
@@ -236,6 +236,7 @@
   "it_attendance": "Présence",
   "it_audit_export": "Export d'audit",
   "it_automations": "Automatisations",
+  "it_bookings": "Réservations",
   "it_books": "Comptes",
   "it_branches": "Succursales",
   "it_branches_devices": "Succursales et appareils",
@@ -246,6 +247,7 @@
   "it_cards": "Cartes",
   "it_cash_book": "Livre de caisse",
   "it_cash_expected": "Argent que vous devriez avoir",
+  "it_checks": "Vérifications",
   "it_collect_code": "Code du colis ou Collect Pass",
   "it_commissions": "Commissions",
   "it_confirmed": "Confirmé",
@@ -265,6 +267,7 @@
   "it_drafts": "Brouillons",
   "it_driving": "Véhicules",
   "it_evidence_packs": "Dossiers de preuves",
+  "it_exchange": "Payer à l’étranger",
   "it_expenses": "Dépenses",
   "it_export": "Exporter",
   "it_failed": "Échoué",
@@ -301,6 +304,7 @@
   "it_online_shop": "Boutique en ligne",
   "it_outlets": "Points de vente",
   "it_owed_to_me": "Ce qu'on me doit",
+  "it_own_apps": "Applications maison",
   "it_parcels": "Colis en attente",
   "it_pay_links": "Liens de paiement",
   "it_pay_on_collection": "Paiement au retrait",
@@ -321,7 +325,6 @@
   "it_profit": "Bénéfice",
   "it_profit_loss": "Compte de résultat",
   "it_projects": "Projets",
-  "it_property": "Immobilier",
   "it_protect": "Protéger mes biens",
   "it_protection": "Protection",
   "it_qr": "QR de la boutique",
@@ -806,6 +809,7 @@
   "write_message": "Écrire un message",
   "wrong_code": "Code incorrect. Réessayez.",
   "your_data_yours": "Vos données vous appartiennent. Exportez-les à tout moment.",
-  "your_phone": "Votre numéro de téléphone"
+  "your_phone": "Votre numéro de téléphone",
+  "it_property": "Immobilier"
  }
 }

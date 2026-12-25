@@ -167,7 +167,11 @@ class Queue:
                 if sec in blocks: later.setdefault(sec, []).append(b)
                 else: blocks[sec] = b
         return {"place_id": place, "sections": s._sections(place), "counters": s._counters(place), "priority_balance": pl["balance"], "join_from": pl["join_from"], "blocks": blocks, "later_blocks": later, "tz": pl["tz"],
-                "keeper": pl["keeper"], "free_limit_reached": s._free_limit_reached(merchant, place, _now(now))}
+                "keeper": pl["keeper"], "free_limit_reached": s._free_limit_reached(merchant, place, _now(now)), "appointments": s._appointments(place, pl["tz"], _now(now))}
+    def _appointments(s, place, tz, n):
+        """Today's booked times from LynkBooking (services/booking_automations.py): the booking, its section and its minute, never a customer."""
+        auto, day = getattr(s.p, "booking_auto", None), common.midnight(tz, common.local(tz, n)[0])
+        return [{"booking": a["booking"], "section": a["section"], "minute": common.local(tz, a["starts"])[1]} for a in auto.appointments(place, day, day + DAY)] if auto else []
     def lock_device(s, merchant, device_id, by, now=None):
         """Lost or stolen: it can no longer give out or call tickets, and its unused codes are closed for good."""
         s._need_manager(merchant, by); d = s._device(merchant, device_id)

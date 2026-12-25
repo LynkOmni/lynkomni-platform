@@ -42,9 +42,10 @@ import { LegalNames, LegalRequests } from "../../../ts/src/legaldesk.js";
 import { legalDeskAct, legalDeskHtml, legalDeskInput, newLdvView } from "../../../ts/src/legaldeskview.js";
 import type { LdvData, LdvLook } from "../../../ts/src/legaldeskview.js";
 import { tokens } from "../../../ts/src/tokens.js";
+import { SignInDesk, newSiView, signInDeskAct, signInDeskHtml, signInDeskInput, siSample } from "../../../ts/src/signindesk.js";
 
 declare const DATA: Build;
-const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board", "fairness", "regulator_view", "report_draft", "report_public", "picture_reported", "name_reported", "another_look", "looks_waiting", "legal_new", "legal_second", "legal_answer", "legal_name"] as const;
+const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board", "apps_waiting", "app_open", "app_reported", "app_stopped", "fairness", "regulator_view", "report_draft", "report_public", "picture_reported", "name_reported", "another_look", "looks_waiting", "legal_new", "legal_second", "legal_answer", "legal_name"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "ideas_to_check" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -67,6 +68,8 @@ const STAFF = new StaffLock([
   { person: "eva", name: "Eva", role: "check_reviewer", pin: "5812" },
   { person: "lea", name: "Lea", role: "legal_reviewer", pin: "6350" },
   { person: "femi", name: "Femi", role: "fairness_reviewer", pin: "7206" },
+  { person: "max", name: "Max", role: "signin_staff", pin: "3479" },
+  { person: "ivy", name: "Ivy", role: "signin_lead", pin: "8150" },
 ]);
 const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "control-center", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); }, onLock: () => { LGV.shown = ""; TRAIL?.clear("staff_lock"); } });
 const DM = new DeviceMode(DEVICES, "computer", "non_touch");
@@ -168,10 +171,13 @@ function legal(k: Stage): LdvData {
   if (k === "legal_answer") r.approve("owner", "ola", "legal-1", AT - 60); else r.open(L1, "lea", "legal-2", court, "KE", "LODOC-4820-5137-3967", "life_in_danger", who, ["contact"], AT - 40), r.confirm(L1, "legal-2", "in_person");
   return d;
 }
+/** The review desk for Continue with LynkOmni (samples; identity/elsewhere_more.py desk and reported in real use). */
+let SI = new SignInDesk([]), SIV = newSiView(); const SIGNIN_STAGE: Partial<Record<Stage, string>> = { apps_waiting: "max", app_open: "max", app_reported: "max", app_stopped: "max" };
 const ASSIST_STAGE: Partial<Record<Stage, true>> = { answers_to_read: true, answer_could_harm: true, scores_got_worse: true, switched_off: true };
 /** Sample ideas and ratings up to a stage, made by the engine's own steps. */
 function stage(k: Stage): void {
-  S.stage = k; D = team(); Object.assign(V, newCcView(V.me)); CASES = null; DATA2 = totals(k); PART = k === "names" ? "names" : k === "searches" ? "finds" : k === "all_is_fine" || k === "something_fell" ? "health" : k in ASSIST_STAGE ? "assist" : k in CHECK_STAGE ? "checks" : k in LEGAL_STAGE ? "legal" : k in LOOK_STAGE ? "looks" : k in TRUST_STAGE ? "trust" : "feedback"; AQ = quality(k); CD = checks(k); CDV = newCrView(); LG = legal(k); LGV = newLdvView(); LK = looks(k); LKV = newLrvView(); TR = trust(k); TRV = newCtvView(); AQV = newAqView(DATA.packOrder); if (k === "nothing_yet") { DATA2 = { names: [], finds: [], rows: [], min: 5 }; return; }
+  S.stage = k; D = team(); Object.assign(V, newCcView(V.me)); CASES = null; DATA2 = totals(k); SI = new SignInDesk(siSample(t("si_x_why"), t("si_x_stop"))); SIV = newSiView(); SIV.open = k === "app_open" ? "wait/night-bus" : k === "app_reported" ? "rep/prize-club" : k === "app_stopped" ? "off/fast-gifts" : "";
+  PART = k in SIGNIN_STAGE ? "apps" : k === "names" ? "names" : k === "searches" ? "finds" : k === "all_is_fine" || k === "something_fell" ? "health" : k in ASSIST_STAGE ? "assist" : k in CHECK_STAGE ? "checks" : k in LEGAL_STAGE ? "legal" : k in LOOK_STAGE ? "looks" : k in TRUST_STAGE ? "trust" : "feedback"; AQ = quality(k); CD = checks(k); CDV = newCrView(); LG = legal(k); LGV = newLdvView(); LK = looks(k); LKV = newLrvView(); TR = trust(k); TRV = newCtvView(); AQV = newAqView(DATA.packOrder); if (k === "nothing_yet") { DATA2 = { names: [], finds: [], rows: [], min: 5 }; return; }
   CASES = { n: 38, average100: 442 };
   const idea = (key: string, service: string, kind: IdKind, country: string, daysAgo: number, votes: number, path: IdStatus[] = [], check = false): string => {
     const at = NOW - daysAgo * DAYMS, r = D.suggest(`p-${key}`, { kind, service, title: t(key), text: "", lang: S.lang, country, public: true }, at), id = r.ok && "id" in r.value ? r.value.id : "";
@@ -203,6 +209,7 @@ function act(a: string): void {
   if (PART === "legal" && !GATE.limited && legalDeskAct(LG, LGV, t, { person: GATE.me()?.person ?? "", role: role() }, S.online, AT, a, (type, payload) => LOG.emit(type, payload, "server"))) { draw(); return; }
   if (PART === "looks" && !GATE.limited && lookReviewAct(LK, LKV, t, GATE.me()?.person ?? "", S.online, AT, a, (type, payload) => LOG.emit(type, payload, "server"))) { draw(); return; }
   if (PART === "trust" && !GATE.limited && checkTrustAct(TR, TRV, t, { person: GATE.me()?.person ?? "", role: role() }, S.online, AT, a, (type, payload) => LOG.emit(type, payload, "server"))) { draw(); return; }
+  if (PART === "apps" && !GATE.limited && signInDeskAct(SI, SIV, t, GATE.me()?.person ?? "", S.online, a, (type, app) => LOG.emit(type, { app_id: app }, "server"))) { draw(); return; }
   const n = D.events.length;
   if (!ccDeskAct(D, V, t, S.online, NOW, a)) return;
   for (const e of D.events.slice(n)) LOG.emit(e.type, { idea: e.ref, ...(e.to ? { to: e.to } : {}) }, "server");
@@ -214,7 +221,7 @@ function screen(): string {
   const wrap = (body: string): string => `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list" class="cc-desk">${body}</div></main>`;
   if (GATE.limited) return wrap(ccDeskHtml(QUIET, look(), newCcView("ben"), NOW, null));
   signedIn(); { const mine = cpParts(role()); if (!mine.includes(PART)) PART = mine[0] ?? "feedback"; }
-  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "legal" ? legalDeskHtml(lglook(), LG, LGV, GATE.me()?.person ?? "", role(), AT) : PART === "looks" ? lookReviewHtml(LK, lklook(), LKV, GATE.me()?.person ?? "", role(), AT) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role()) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
+  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "apps" ? signInDeskHtml(SI, { t, esc, lang: C.locale(), person: qlook().person }, SIV, GATE.me()?.person ?? "") : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "legal" ? legalDeskHtml(lglook(), LG, LGV, GATE.me()?.person ?? "", role(), AT) : PART === "looks" ? lookReviewHtml(LK, lklook(), LKV, GATE.me()?.person ?? "", role(), AT) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role()) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
 }
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
@@ -231,7 +238,7 @@ function panel(): void {
   stateButtons($("#stateButtons"), STAGES, (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }
     // a part that belongs to one role asks for that person's PIN; any other page asks for Noor's again
-    const whose = (x: string): string => (x === "all_is_fine" || x === "something_fell" ? "ola" : x in ASSIST_STAGE ? "mina" : CHECK_STAGE[x as Stage] ?? TRUST_STAGE[x as Stage] ?? LOOK_STAGE[x as Stage] ?? LEGAL_STAGE[x as Stage] ?? "noor"), swap = k !== "signed_in" && whose(k) !== (GATE.me()?.person ?? GATE.who) && (whose(k) !== "noor" || whose(S.stage) !== "noor"); if (swap) GATE.lockNow();
+    const whose = (x: string): string => (x === "all_is_fine" || x === "something_fell" ? "ola" : x in ASSIST_STAGE ? "mina" : CHECK_STAGE[x as Stage] ?? SIGNIN_STAGE[x as Stage] ?? TRUST_STAGE[x as Stage] ?? LOOK_STAGE[x as Stage] ?? LEGAL_STAGE[x as Stage] ?? "noor"), swap = k !== "signed_in" && whose(k) !== (GATE.me()?.person ?? GATE.who) && (whose(k) !== "noor" || whose(S.stage) !== "noor"); if (swap) GATE.lockNow();
     if (k !== "signed_in") stage(k as Stage);
     if (swap) { GATE.open = false; GATE.who = whose(k); }
     GATE.goAfterPin(() => draw()); draw();                                            // the PIN is never skipped
@@ -257,7 +264,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; stage("ideas_to_check"); panel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k && i.tagName === "INPUT" && !qualityInput(AQV, k, i.value) && !lookReviewInput(LKV, k, i.value) && !legalDeskInput(LGV, k, i.value, i.checked) && !checkDeskInput(CDV, k, i.value, i.checked) && !checkTrustInput(TRV, k, i.value)) ccDeskInput(D, V, NOW, k, i.value); });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k && i.tagName === "INPUT" && !signInDeskInput(SIV, k, i.value) && !qualityInput(AQV, k, i.value) && !lookReviewInput(LKV, k, i.value) && !legalDeskInput(LGV, k, i.value, i.checked) && !checkDeskInput(CDV, k, i.value, i.checked) && !checkTrustInput(TRV, k, i.value)) ccDeskInput(D, V, NOW, k, i.value); });
   document.addEventListener("keydown", (e) => { GATE.key(e); });
   document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k && i.tagName === "SELECT" && !checkTrustInput(TRV, k, i.value) && !legalDeskInput(LGV, k, i.value) && (lookReviewInput(LKV, k, i.value) || qualityInput(AQV, k, i.value) || checkDeskInput(CDV, k, i.value) || ccDeskInput(D, V, NOW, k, i.value)) === "chosen") draw(); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } const lang = S.lang; if (panelChange(el as unknown as HTMLSelectElement, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); draw(); });

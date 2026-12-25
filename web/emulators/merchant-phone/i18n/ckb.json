@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "هەژمار",
   "active": "چالاک",
@@ -236,6 +236,7 @@
   "it_attendance": "ئامادەبوون",
   "it_audit_export": "هەناردەی وردبینی",
   "it_automations": "ئۆتۆماتیکەکان",
+  "it_bookings": "حجزەکان",
   "it_books": "دەفتەرەکان",
   "it_branches": "لقەکان",
   "it_branches_devices": "لقەکان و ئامێرەکان",
@@ -246,6 +247,7 @@
   "it_cards": "کارتەکان",
   "it_cash_book": "دەفتەری پارە",
   "it_cash_expected": "ئەو پارەیەی دەبێت هەتبێت",
+  "it_checks": "پشکنینەکان",
   "it_collect_code": "کۆدی پاکەت یان کۆدی وەرگرتن",
   "it_commissions": "کۆمیسیۆنەکان",
   "it_confirmed": "پشتڕاستکرایەوە",
@@ -265,6 +267,7 @@
   "it_drafts": "ڕەشنووسەکان",
   "it_driving": "ئۆتۆمبێلەکان",
   "it_evidence_packs": "پاکێجەکانی بەڵگە",
+  "it_exchange": "پارەدان بۆ دەرەوە",
   "it_expenses": "خەرجییەکان",
   "it_export": "هەناردە",
   "it_failed": "سەرنەکەوت",
@@ -301,6 +304,7 @@
   "it_online_shop": "دوکانی ئۆنلاین",
   "it_outlets": "خاڵەکانی فرۆشتن",
   "it_owed_to_me": "قەرزی خەڵک لای من",
+  "it_own_apps": "ئەپە تایبەتەکان",
   "it_parcels": "پاکەتە چاوەڕوانەکان",
   "it_pay_links": "بەستەرەکانی پارەدان",
   "it_pay_on_collection": "پارەدان لە کاتی وەرگرتن",
@@ -321,7 +325,6 @@
   "it_profit": "قازانج",
   "it_profit_loss": "قازانج و زیان",
   "it_projects": "پڕۆژەکان",
-  "it_property": "موڵکەکان",
   "it_protect": "شتەکانم بپارێزە",
   "it_protection": "پاراستن",
   "it_qr": "QR ـی دوکان",
@@ -806,6 +809,7 @@
   "write_message": "نامەیەک بنووسە",
   "wrong_code": "کۆدەکە هەڵەیە. دووبارە هەوڵ بدەوە.",
   "your_data_yours": "داتاکانت هی خۆتن. هەر کاتێک هەناردەیان بکە.",
-  "your_phone": "ژمارەی مۆبایلەکەت"
+  "your_phone": "ژمارەی مۆبایلەکەت",
+  "it_property": "موڵکەکان"
  }
 }

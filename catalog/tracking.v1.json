@@ -4093,6 +4093,16 @@
     "event": "home_repair.state",
     "kind": "home_repair",
     "record": "job_id"
+   },
+   {
+    "event": "OutsideOrderPlaced",
+    "kind": "market_order",
+    "record": "order_id"
+   },
+   {
+    "event": "OutsideOrderMoved",
+    "kind": "market_order",
+    "record": "order_id"
    }
   ]
  },

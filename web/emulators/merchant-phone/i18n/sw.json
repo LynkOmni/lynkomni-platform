@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Akaunti",
   "active": "Inatumika",
@@ -236,6 +236,7 @@
   "it_attendance": "Mahudhurio",
   "it_audit_export": "Uhamishaji wa ukaguzi",
   "it_automations": "Mitambo otomatiki",
+  "it_bookings": "Nafasi zilizowekwa",
   "it_books": "Hesabu",
   "it_branches": "Matawi",
   "it_branches_devices": "Matawi na vifaa",
@@ -246,6 +247,7 @@
   "it_cards": "Kadi",
   "it_cash_book": "Daftari la fedha",
   "it_cash_expected": "Fedha unazopaswa kuwa nazo",
+  "it_checks": "Ukaguzi",
   "it_collect_code": "Msimbo wa kifurushi au Collect Pass",
   "it_commissions": "Kamisheni",
   "it_confirmed": "Imethibitishwa",
@@ -265,6 +267,7 @@
   "it_drafts": "Rasimu",
   "it_driving": "Magari",
   "it_evidence_packs": "Vifurushi vya ushahidi",
+  "it_exchange": "Lipa nje ya nchi",
   "it_expenses": "Matumizi",
   "it_export": "Hamisha",
   "it_failed": "Imeshindikana",
@@ -301,6 +304,7 @@
   "it_online_shop": "Duka la mtandaoni",
   "it_outlets": "Vituo",
   "it_owed_to_me": "Ninachodai",
+  "it_own_apps": "Programu zetu",
   "it_parcels": "Vifurushi vinavyosubiri",
   "it_pay_links": "Viungo vya malipo",
   "it_pay_on_collection": "Lipa unapochukua",
@@ -321,7 +325,6 @@
   "it_profit": "Faida",
   "it_profit_loss": "Faida na hasara",
   "it_projects": "Miradi",
-  "it_property": "Mali",
   "it_protect": "Linda vitu vyangu",
   "it_protection": "Ulinzi",
   "it_qr": "QR ya duka",
@@ -806,6 +809,7 @@
   "write_message": "Andika ujumbe",
   "wrong_code": "Msimbo si sahihi. Jaribu tena.",
   "your_data_yours": "Data yako ni yako. Ihamishe wakati wowote.",
-  "your_phone": "Namba yako ya simu"
+  "your_phone": "Namba yako ya simu",
+  "it_property": "Mali"
  }
 }

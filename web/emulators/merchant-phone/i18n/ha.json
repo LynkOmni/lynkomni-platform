@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Asusu",
   "active": "Mai aiki",
@@ -236,6 +236,7 @@
   "it_attendance": "Halartar aiki",
   "it_audit_export": "Fitarwa don bincike",
   "it_automations": "Ayyukan kai tsaye",
+  "it_bookings": "Ajiyoyi",
   "it_books": "Littattafai",
   "it_branches": "Rassa",
   "it_branches_devices": "Rassa da na'urori",
@@ -246,6 +247,7 @@
   "it_cards": "Katuna",
   "it_cash_book": "Littafin kuɗi",
   "it_cash_expected": "Kuɗin da ya kamata ku samu",
+  "it_checks": "Bincike",
   "it_collect_code": "Lambar kunshi ko Collect Pass",
   "it_commissions": "Lada",
   "it_confirmed": "An tabbatar",
@@ -265,6 +267,7 @@
   "it_drafts": "Daftari",
   "it_driving": "Motoci",
   "it_evidence_packs": "Fakitin shaida",
+  "it_exchange": "Biya zuwa waje",
   "it_expenses": "Kashe kuɗi",
   "it_export": "Fitarwa",
   "it_failed": "Ya kasa",
@@ -301,6 +304,7 @@
   "it_online_shop": "Shagon intanet",
   "it_outlets": "Rassan sayarwa",
   "it_owed_to_me": "Bashin da ake bina",
+  "it_own_apps": "Manhajojin kanmu",
   "it_parcels": "Kunshin da ke jira",
   "it_pay_links": "Hanyoyin biya",
   "it_pay_on_collection": "Biya lokacin karɓa",
@@ -321,7 +325,6 @@
   "it_profit": "Riba",
   "it_profit_loss": "Riba da asara",
   "it_projects": "Shirin ayyuka",
-  "it_property": "Kadarori",
   "it_protect": "Kare kayana",
   "it_protection": "Kariya",
   "it_qr": "QR na shago",
@@ -806,6 +809,7 @@
   "write_message": "Rubuta saƙo",
   "wrong_code": "Lamba ba daidai ba. Sake gwadawa.",
   "your_data_yours": "Bayananku naku ne. Fitar da su kowane lokaci.",
-  "your_phone": "Lambar wayarku"
+  "your_phone": "Lambar wayarku",
+  "it_property": "Kadarori"
  }
 }

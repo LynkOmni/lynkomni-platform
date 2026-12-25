@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bs",
+ "native": "Bosanski",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Stranica za glasanje",
+  "vp_chair": "Izaberi novo vodstvo",
+  "vp_con": "Najbolji štand na pijaci",
+  "vp_motion": "Otvoreno nedjeljom",
+  "vp_no": "Ne",
+  "vp_order": "Koji projekt prvi?",
+  "vp_pet": "Siguran prelaz kod škole",
+  "vp_pet_text": "Djeca svako jutro prelaze prometnu cestu.",
+  "vp_r_against": "Osoblju treba dan odmora.",
+  "vp_r_for": "Porodice su tada slobodne.",
+  "vp_s1": "Više večernjih kurseva",
+  "vp_s2": "Niže godišnje članarine",
+  "vp_s3": "Novo igralište",
+  "vp_yes": "Da"
+ }
+}

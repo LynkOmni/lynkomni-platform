@@ -104,7 +104,7 @@
    "name": "Hvordan når jeg en person?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Åpne et spørsmål her og velg Står fortsatt fast. Det du spurte om og det du leste, følger med deg."
+    "text": "Åpne et spørsmål her og velg Står du fortsatt fast. Det du spurte om og det du leste, følger med deg."
    }
   },
   {
@@ -240,7 +240,7 @@
    "name": "Hvordan melder jeg en annonse?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Velg Meld denne annonsen under annonsen, og si hvorfor."
+    "text": "Velg Rapporter denne annonsen under annonsen, og si hvorfor."
    }
   },
   {

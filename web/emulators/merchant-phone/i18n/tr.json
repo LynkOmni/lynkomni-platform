@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Hesap",
   "active": "Etkin",
@@ -236,6 +236,7 @@
   "it_attendance": "Devam",
   "it_audit_export": "Denetim dışa aktarımı",
   "it_automations": "Otomasyonlar",
+  "it_bookings": "Rezervasyonlar",
   "it_books": "Defterler",
   "it_branches": "Şubeler",
   "it_branches_devices": "Şubeler ve cihazlar",
@@ -246,6 +247,7 @@
   "it_cards": "Kartlar",
   "it_cash_book": "Kasa defteri",
   "it_cash_expected": "Olması gereken nakit",
+  "it_checks": "Kontroller",
   "it_collect_code": "Paket kodu veya Collect Pass",
   "it_commissions": "Komisyonlar",
   "it_confirmed": "Onaylandı",
@@ -265,6 +267,7 @@
   "it_drafts": "Taslaklar",
   "it_driving": "Araçlar",
   "it_evidence_packs": "Kanıt paketleri",
+  "it_exchange": "Yurt dışına öde",
   "it_expenses": "Giderler",
   "it_export": "Dışa aktar",
   "it_failed": "Başarısız",
@@ -301,6 +304,7 @@
   "it_online_shop": "Çevrimiçi dükkân",
   "it_outlets": "Satış noktaları",
   "it_owed_to_me": "Bana borçlu olunan",
+  "it_own_apps": "Kendi uygulamalarımız",
   "it_parcels": "Bekleyen paketler",
   "it_pay_links": "Ödeme bağlantıları",
   "it_pay_on_collection": "Teslimde ödeme",
@@ -321,7 +325,6 @@
   "it_profit": "Kâr",
   "it_profit_loss": "Kâr ve zarar",
   "it_projects": "Projeler",
-  "it_property": "Mülk",
   "it_protect": "Eşyalarımı koru",
   "it_protection": "Koruma",
   "it_qr": "Dükkân QR'ı",
@@ -806,6 +809,7 @@
   "write_message": "Mesaj yazın",
   "wrong_code": "Yanlış kod. Tekrar deneyin.",
   "your_data_yours": "Verileriniz sizindir. İstediğiniz zaman dışa aktarın.",
-  "your_phone": "Telefon numaranız"
+  "your_phone": "Telefon numaranız",
+  "it_property": "Mülk"
  }
 }

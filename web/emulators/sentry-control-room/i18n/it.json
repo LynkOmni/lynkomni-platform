@@ -12,7 +12,6 @@
   "scr_a_gone_silent": "Ha smesso di trasmettere",
   "scr_a_jamming": "Le sue posizioni non avevano più senso",
   "scr_a_moved_without_owner": "Si è mosso mentre era sorvegliato",
-  "scr_a_not_heard": "Nessuno ha notizie di questa persona",
   "scr_a_power_cut": "Il localizzatore ha perso l'alimentazione del veicolo",
   "scr_a_seal_broken": "Un sigillo è stato rotto",
   "scr_a_shock": "Ha ricevuto un colpo",
@@ -49,7 +48,7 @@
   "scr_k_sos": "Richiesta di aiuto",
   "scr_k_tamper": "Manomissione",
   "scr_k_theft": "Possibile furto",
-  "scr_need_how": "Scrivila nella casella, poi riprova.",
+  "scr_need_how": "La scriva nella casella, poi riprovi.",
   "scr_need_text": "Serve una nota.",
   "scr_nobody": "Nessuno se ne occupa ancora",
   "scr_not_safe": "Solo il titolare o un responsabile chiude una richiesta di aiuto prima che la persona dica di essere al sicuro.",
@@ -119,6 +118,8 @@
   "scr_so_silent": "È una richiesta di aiuto silenziosa.",
   "scr_so_silent_how": "Non chiami e non scriva a questa persona: potrebbe metterla in pericolo.",
   "scr_so_tracker": "Da un localizzatore",
+  "title": "Sala di controllo LynkSentry",
+  "scr_a_not_heard": "Nessuno ha notizie di questa persona",
   "scr_te_alone": "Nessun altro",
   "scr_te_ask": "Chiedere di andare",
   "scr_te_back": "Rientro avvenuto",
@@ -151,7 +152,6 @@
   "scr_te_spoke": "Ho parlato con {name}: tutto bene",
   "scr_te_tab": "Squadre fuori sede",
   "scr_te_two": "Nessuno porta da solo schede elettorali o contanti.",
-  "scr_te_two_how": "Scelga un’altra persona.",
-  "title": "Sala di controllo LynkSentry"
+  "scr_te_two_how": "Scelga un’altra persona."
  }
 }

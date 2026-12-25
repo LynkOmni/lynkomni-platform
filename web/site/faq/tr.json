@@ -64,7 +64,7 @@
    "name": "Oturum açamıyorum. Ne yapabilirim?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Oturum açma ekranında Oturum açamıyor musunuz? seçeneğini seçin. Ayarladığınız geri dönüş yollarını, en güçlüsü önce olacak şekilde gösterir."
+    "text": "Oturum açma ekranında Giriş yapamıyor musunuz? seçeneğini seçin. Ayarladığınız geri dönüş yollarını, en güçlüsü önce olacak şekilde gösterir."
    }
   },
   {
@@ -104,7 +104,7 @@
    "name": "Bir kişiye nasıl ulaşırım?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Burada bir soru açın ve Hâlâ takıldım seçeneğini seçin. Sorduğunuz ve okuduğunuz şeyler sizinle birlikte gider."
+    "text": "Burada bir soru açın ve Hâlâ takıldınız mı seçeneğini seçin. Sorduğunuz ve okuduğunuz şeyler sizinle birlikte gider."
    }
   },
   {

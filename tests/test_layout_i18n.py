@@ -7,7 +7,7 @@ import json
 from tests.staff_pin import sign_in
 import re, os, unittest
 from services import translation
-from tests.phone_sample import choose_and_type_who, fill_phone, pass_age, sign_in_business, seller_desk, cart_desk
+from tests.phone_sample import choose_and_type_who, fill_phone, pass_age, sign_in_business, seller_desk, cart_desk, public_page
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALL_LANGS = list(translation.languages()) + ["xx", "xx-rtl"]
@@ -215,6 +215,7 @@ class PhoneLayout(DarkPass, unittest.TestCase):
                 pg.evaluate(f"__go('{sid}')"); check(f"work {sid}")
         seller_desk(pg, check)
         cart_desk(pg, check)
+        public_page(pg, check)
         pg.evaluate("__go('pay')"); pg.click('[data-act="way:mobile_money"]'); fill_phone(pg, "#momoIn"); check("mobile money")
         pg.click('.top [data-act="view:pay"]'); pg.click('[data-act="view:split"]'); check("split payment")
         pg.click('.top [data-act="view:pay"]'); pg.click('[data-act="way:credit"]'); check("credit")
@@ -341,6 +342,25 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.click('[data-act^="sp:open:"] >> nth=0'); check("saved post corrected"); pg.click('[data-act="sp:back"]')
         pg.click('[data-act^="sp:open:"] >> nth=1'); check("saved post moved"); pg.click('[data-act="sp:back"]'); check("saved posts with notes")
         pg.click('[data-act^="sp:remove:"] >> nth=0'); pg.click('[data-act^="sp:remove:"] >> nth=0'); check("saved posts emptied")
+        # section 7: My checks (LynkCheck 117.6, ts/src/mychecks.ts): agreeing, saying it is wrong, asking twice before deleting
+        # section 7: what is kept and the privacy checkup (LynkID, ts/src/mydata.ts): looking, deleting one and all, the time, a step that comes back
+        pg.click('#stateButtons button[data-state="privacy"]'); check("my data"); pg.click('[data-act="md:looked:sharing"]'); check("my data looked")
+        pg.click('[data-act="md:open:memory"]'); check("my data lines"); pg.click('[data-act="md:drop:memory:1"]'); check("my data one deleted")
+        pg.click('[data-act="md:all:memory"]'); check("my data asked again"); pg.click('[data-act="md:all:memory"]'); check("my data all deleted")
+        pg.click('[data-act="md:looked:kept"]'); pg.evaluate("() => { const e = document.querySelector('#md_messages'); e.value = '30'; e.dispatchEvent(new Event('change', { bubbles: true })); }"); check("my data time")
+        if pg.locator('[data-act="md:looked:kept"]').count() != 1: found["my data step"] = "a changed step did not come back"
+        pg.locator('input[data-act="md:memory"]').click(); check("my data memory off")
+        if pg.locator('input[data-act="md:memory"]').is_checked(): found["my data tick"] = "a tick made by hand does not count"
+        pg.click('#stateButtons button[data-state="votes"]'); check("my votes"); pg.click('[data-act="mv:drop:v2"]'); check("my votes delete"); pg.click('[data-act="mv:drop:v2"]'); check("my votes deleted"); pg.click('[data-act="mv:vote:v1"]'); check("my votes open"); [x.click() for x in pg.locator(".md details summary").all()]; check("my votes questions")
+        pg.click('#stateButtons button[data-state="messages"]'); [pg.click('[data-act="pc:back"]') for _ in range(pg.locator('[data-act="pc:back"]').count())]; pg.click('[data-act="pc:open:coop"]'); check("chat vote card")
+        pg.click('#stateButtons button[data-state="checks"]'); check("my checks")
+        pg.click('[data-act="mc:told:"]'); check("my checks nobody chosen"); pg.click('[data-act="mc:tell:u1"]'); pg.click('[data-act="mc:told:"]'); check("my checks told")
+        if pg.locator(".mc-up").count(): found["my checks tick"] = "a tick made by hand does not count"
+        pg.fill("#ynCode", "nope"); pg.click('[data-act="mc:ynlook:"]'); check("yes or no: wrong code"); pg.fill("#ynCode", "adut 2345 6789"); pg.click('[data-act="mc:ynlook:"]'); check("yes or no: the question"); pg.click('[data-act="mc:ynyes:"]'); check("yes or no: said yes")
+        pg.click('[data-act="mc:ynlook2:"]'); check("yes or no: no check for this"); pg.click('[data-act="mc:ynno:"]')
+        pg.click('[data-act="mc:write:c2"]'); check("my checks say it is wrong"); pg.click('[data-act="mc:wrong:c2"]'); check("my checks nothing typed")
+        pg.fill("#mcw-c2", "This is my own paper"); pg.click('[data-act="mc:wrong:c2"]'); check("my checks sent"); pg.click('[data-act="mc:delete:c3"]'); check("my checks delete asked"); pg.click('[data-act="mc:delete:c3"]'); check("my checks kept by law")
+        pg.click('[data-act="mc:yes:c1"]'); check("my checks agreed")
         # section 4C points 3 and 5: the shared sign-up, sign-in and Can't sign in? part (ts/src/waysview.ts)
         # OUTSIDE SIGN-IN UPDATE 101: the start choice, the provider's page (sample), Check your details
         pg.click('#stateButtons button[data-state="signup"]'); check("signup start")
@@ -399,7 +419,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
         for st in ("profile", "registration", "tax_number"):
             pg.click(f'[data-act="start:step:{st}"]')
         pg.click('[data-act="start:submit"]'); check("start submitted"); pg.click('[data-act="start:poll"]'); check("start approved")
-        pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="data:request"]'); check("data requested")
+        pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="td:part:orders"]'); pg.click('[data-act="td:make"]'); check("data asked, a fresh check first"); step_ok(pg); pg.wait_for_timeout(300); check("data taken"); pg.click('[data-act="td:connect"]'); check("storage asked"); pg.fill("#tdAddr", "4111 1111 1111 1111"); pg.click('[data-act="td:addradd"]'); check("address refused")
         pg.click('[data-act="stepup:close"]'); step_ok(pg); check("closing")
         # MASTER UPDATE section 2: Lock everything, the slow contact change, notification settings in use, LynkAssist's card and receipt, the cool-off
         pg.click('#stateButtons button[data-state="security"]'); pg.click('#display [data-act="lock:start"]'); step_ok(pg); check("everything locked")
@@ -460,11 +480,26 @@ DEVICES = {
     "motion-bridge": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-monitoring-wall": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-gate-post": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "gate-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "gate-lane-booth": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "exchange-phone": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "gate-pass": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "gate-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "gate-sign": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "gate-guard": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "booking-front-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "booking-ticket-checker": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "booking-check-in-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "booking-arrivals-board": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-patrol-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-clinic": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # MED (blueprint 121)
     "health-laboratory": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-pharmacy": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "health-cover": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-ward": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "health-community": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "health-checkin": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "health-board": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-my": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "school-family": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "property-home": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
@@ -482,12 +517,15 @@ DEVICES = {
     "mesh-relay": (["#screenA", "#screenB"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "owner-web": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "track-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "vote-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),           # build section 7 (blueprint 68.14)
     "pay-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 7 (blueprint 67.9, 67.10)
     "status-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
+    "booking-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 8 (blueprint 64.4)
     "shop-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 7 (blueprint 104)
     "help-center": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
     "map-app": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),              # MAP
     "support-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 6
+    "support-own":  (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # SUPPORT part 2
     "safety-page":  (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 6
     "support-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # build section 6: the support team's desk
     "control-center": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # build section 12: LynkOmni's Control Center

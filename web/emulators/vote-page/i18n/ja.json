@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "投票ページ",
+  "vp_chair": "新しい代表を選ぶ",
+  "vp_con": "市場の一番の屋台",
+  "vp_motion": "日曜日に開ける",
+  "vp_no": "いいえ",
+  "vp_order": "どの計画が先？",
+  "vp_pet": "学校のそばに安全な横断歩道を",
+  "vp_pet_text": "子どもたちは毎朝、交通量の多い道を渡っています。",
+  "vp_r_against": "職員には休みの日が必要です。",
+  "vp_r_for": "その日は家族の時間が空いています。",
+  "vp_s1": "夜の教室を増やす",
+  "vp_s2": "年会費を下げる",
+  "vp_s3": "新しい遊び場",
+  "vp_yes": "はい"
+ }
+}

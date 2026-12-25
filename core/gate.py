@@ -91,7 +91,7 @@ def toll(t, x):
 
     t: classes {class: flat}, per_km {class: price}, weight [{up_to_g, price}], times [{days, from_min, to_min, bp}],
        space [{used_bp, bp}], emission {class: bp}, max (or None), offset_s
-    x: cls, t, metres, grams, used_bp, emission, discount_bp, exempt"""
+    x: cls, t, metres, grams, used_bp, emission, discount_bp, exempt, trailer (a light vehicle pulling one; trailer_bp in t)"""
     if x.get("exempt"):
         return {"price": 0, "base": 0, "factors": [], "exempt": True}
     c = x["cls"]
@@ -104,6 +104,8 @@ def toll(t, x):
     if t.get("weight"):
         num += _band(t["weight"], x.get("grams", 0), "up_to_g")["price"] * 1000
     factors = []
+    if x.get("trailer") and t.get("trailer_bp") is not None:
+        factors.append(["trailer", t["trailer_bp"]])
     for h in t.get("times", []):
         if in_hours(h, x["t"], t.get("offset_s", 0)):
             factors.append(["time", h["bp"]])
@@ -121,6 +123,28 @@ def toll(t, x):
     if t.get("max") is not None:
         price = min(price, t["max"])
     return {"price": price, "base": half_up(num, 1000), "factors": factors, "exempt": False}
+
+
+def sort_vehicle(camera, sensor):
+    """The kind of vehicle from the lane's camera and its own sensor, or why a person has to say.
+
+    camera: None (no camera) or {cls, sure}; sensor: None or {axles, height_mm, length_mm, trailer_axles}"""
+    r, trucks = REG["sorting"], ("truck_2", "truck_3", "truck_4", "truck_5")
+    cam = camera["cls"] if camera and camera["sure"] >= r["sure"] else None
+    out = lambda cls, trailer=False, why=None: {"cls": cls, "trailer": trailer, "why": why}
+    if not sensor or not _whole(sensor["axles"], sensor["height_mm"], sensor["length_mm"], sensor.get("trailer_axles", 0)) or sensor["axles"] - sensor.get("trailer_axles", 0) < 1:
+        return out(cam) if cam else out(None, why="class_unsure")
+    if sensor["height_mm"] >= r["heavy_mm"]:
+        counted = "truck_%d" % min(max(sensor["axles"], 2), r["axles_max"])
+        if cam and cam != "bus" and cam not in trucks:
+            return out(None, why="class_differs")
+        if cam == "bus":
+            return out("bus") if sensor["axles"] <= 3 else out(None, why="class_differs")
+        return out(counted) if cam or camera is None or sensor["axles"] > 3 else out(None, why="class_unsure")
+    if cam == "bus" or cam in trucks:
+        return out(None, why="class_differs")
+    size = "motorbike" if sensor["length_mm"] < r["motorbike_mm"] else "car" if sensor["length_mm"] <= r["car_mm"] else "van"
+    return out(cam or size, sensor.get("trailer_axles", 0) > 0)
 
 
 def zone_due(hours, seen, t, offset_s):
@@ -182,6 +206,11 @@ def pass_token(key, pid, start, end):
     """What a pass's QR holds: its number, its time and a seal made with the site's key, checked without the internet."""
     body = f"{REG['pass']['token']}.{pid}.{start}.{end}"
     return body + "." + code(key, "pass|" + body)[:32]
+
+
+def pass_short(key, pid, start, end):
+    """The same pass as eight digits, for a visitor or a host with a basic phone."""
+    return str(int(code(key, f"short|{pid}|{start}|{end}")[:12], 16) % 100_000_000).zfill(8)
 
 
 def pass_read(key, token):

@@ -130,12 +130,13 @@ export class LiveInvoices {
   adoptCredit(o: { no: string; invoice: string; day: string; net: number; tax: number; reason: string }, by: string): IvRes {
     const i = this.inv(o.invoice), amount = o.net + o.tax;
     if (!i || !i.no || this.byNo.has(o.no)) return { ok: false, why: "iv_why_state" };
-    if (!ivWhole(amount) || amount <= 0 || amount > this.open(i)) return { ok: false, why: "of_credit_too_much" };
-    this.baseSettle(i, amount);
+    if (!ivWhole(amount) || amount <= 0 || amount > i.total) return { ok: false, why: "of_credit_too_much" };
+    const now = Math.min(amount, this.open(i)), back = amount - now;       // what was already paid becomes the customer's credit balance
+    if (now) this.baseSettle(i, now);
     const note: Invoice = { ...i, id: this.pid("INV"), no: o.no, kind: "credit_note", lines: [{ text: o.reason, qty: -1000, unit: o.net, tax_bp: 0 }], net: -o.net, tax: -o.tax, total: -amount,
       base: { net: -o.net, tax: -o.tax, total: -amount }, state: "issued", issued: o.day, due: o.day, paid: 0, credited: 0, writtenOff: 0, baseDone: 0, of: i.no, reason: o.reason, reminders: [], plan: null, created: o.day, preparedBy: by, approvedBy: null, promise: null, disputed: false };
     this.invoices.push(note); this.byId.set(note.id, note); this.byNo.set(o.no, note);
-    i.credited += amount; this.settle(i, "credit");
+    if (now) { i.credited += now; this.settle(i, "credit"); } if (back) this.credit.set(this.key(i.customer, i.currency), this.creditOf(i.customer, i.currency) + back);
     this.say(this.customer(i.customer)!, o.no, "credit_note");
     return { ok: true, id: o.no };
   }

@@ -1,0 +1,45 @@
+/* The waiting room screen: a wall screen with a speaker bar. An original LynkOmni design; every colour is a design token. Sizes are those of
+   a wall screen drawn small, so they keep the proportions a real one has at room distance. */
+.wall { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.tv { inline-size: 700px; padding: 12px 12px 0; border-radius: var(--radius-control); background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 40%, var(--device-glass)); box-shadow: 0 24px 50px -22px color-mix(in srgb, var(--device-shell) 70%, transparent); }
+.tvscreen { block-size: 394px; border-radius: 4px; padding: 16px 20px; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
+.tvbar { block-size: 26px; display: flex; align-items: center; justify-content: center; gap: 14px; } .tvspk { inline-size: 120px; block-size: 4px; border-radius: 2px; background: var(--device-glass); opacity: .7; }
+.tvbar .mark { inline-size: 14px; color: var(--on-device-key); opacity: .6; }
+.tvpad { display: flex; justify-content: center; } .tvpad:empty { display: none; }
+.tvscreen { background: var(--bg-base); color: var(--text-primary); font-family: var(--font-body); }
+.tvscreen.dark { color-scheme: dark; }
+.tvscreen h2 { margin: 0; font: 700 18px/1.25 var(--font-heading); overflow-wrap: anywhere; } .tvscreen p { margin: 0; overflow-wrap: anywhere; } .tvscreen .sub { color: var(--text-secondary); font-size: 13px; }
+.tvscreen button { font: inherit; } .tvscreen .primary { min-block-size: var(--touch-target); padding: 8px 16px; border-radius: var(--radius-control); border: 0; background: var(--brand-primary); color: var(--on-brand); font-weight: 700; cursor: pointer; }
+.tvscreen .ghost { min-block-size: var(--touch-target); padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); cursor: pointer; }
+.tvscreen .ghost[aria-pressed="true"] { border: 2px solid var(--brand-primary); background: var(--brand-subtle); }
+.tvscreen :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.ic { display: inline-flex; inline-size: 20px; block-size: 20px; } .ic svg { inline-size: 100%; block-size: 100%; display: block; } .chip .ic { inline-size: 12px; block-size: 12px; }
+.rig .fit { display: flex; gap: 32px; align-items: flex-end; flex-wrap: wrap; justify-content: center; }
+.mark svg { inline-size: 100%; block-size: auto; display: block; }
+.fake-till { inline-size: 280px; padding: 14px; border-radius: var(--radius-control); border: 1px dashed var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font-size: 13px; overflow-wrap: anywhere; }
+.fake-till h3 { margin: 0 0 4px; font-size: 14px; } .fake-till p { margin: 0 0 6px; } .fake-till .sub { color: var(--text-secondary); } .fake-till .tname { font-weight: 600; margin: 8px 0 4px; }
+.tbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-block-end: 6px; }
+.tbtns button { min-block-size: 36px; padding: 4px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font: 600 12px var(--font-body); cursor: pointer; }
+.tbtns button[disabled] { opacity: .5; cursor: not-allowed; } .tbtns button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.ctl-extra label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.tv[data-turn="sideways"] { inline-size: 420px; } .tv[data-turn="sideways"] .tvscreen { block-size: 700px; overflow-y: auto; }
+.tvscreen .ghost { min-block-size: 32px; padding: 2px 12px; font-size: 13px; flex: none; }
+.bo-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; } .bo-top h2 { font-size: 20px; } .bo-clock { font: 700 20px/1.2 var(--font-heading); font-variant-numeric: tabular-nums; }
+.bo-end { display: flex; align-items: center; gap: 14px; } .bo-main { flex: 1; min-block-size: 0; display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 18px; }
+.bo-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 18px; border-block-start: 1px solid var(--border-subtle); padding-block-start: 6px; overflow-wrap: anywhere; }
+.bo-calls { min-inline-size: 0; } .tvscreen h3 { margin: 0 0 8px; font: 700 15px/1.25 var(--font-heading); color: var(--brand-ink); }
+.bo-calls ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.bo-calls li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; border-radius: var(--radius-card); border: 1px solid var(--border-subtle); background: var(--bg-surface); padding: 4px 14px; }
+.bo-num { font-family: var(--font-heading); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; } .bo-room { font-weight: 700; overflow-wrap: anywhere; }
+.bo-arrow .ic { color: var(--brand-ink); } .tvscreen[dir="rtl"] .bo-arrow { transform: scaleX(-1); } .bo-arrow { display: inline-flex; }
+.bo-calls .bo-first { border: 3px solid var(--brand-primary); background: var(--brand-subtle); padding: 8px 14px; } .bo-first .bo-num { font-size: 32px; line-height: 1.15; } .bo-first .bo-room { font-size: 26px; line-height: 1.2; }
+.bo-row .bo-num { font-size: 19px; } .bo-row .bo-room { font-size: 17px; }
+.bo-tag { padding: 1px 10px; border-radius: var(--radius-pill); border: 1px solid var(--brand-ink); color: var(--brand-ink); font-size: 13px; font-weight: 600; }
+.bo-calls .bo-none { font-size: 18px; padding: 24px 16px; color: var(--text-secondary); }
+.bo-side { min-inline-size: 0; display: flex; flex-direction: column; gap: 6px; border-inline-start: 1px solid var(--border-subtle); padding-inline-start: 18px; overflow-wrap: anywhere; }
+.bo-side p:empty { display: none; } .bo-wait { font: 700 20px/1.2 var(--font-heading); } .bo-soon { font-weight: 600; } .bo-note { font-size: 13px; color: var(--text-secondary); } .bo-strong { color: var(--text-primary); font-weight: 700; }
+.bo-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; } .bo-voice { font-size: 13px; color: var(--text-secondary); min-inline-size: 0; } .bo-voice span { display: inline-block; margin-inline-end: 10px; }
+.bo-old { flex: 1; display: grid; align-content: center; justify-items: center; text-align: center; gap: 10px; font-size: 20px; } .bo-big { font: 700 28px/1.2 var(--font-heading); }
+@media (prefers-reduced-motion: no-preference) { .bo-first.fresh { animation: bo-look 1.1s ease-in-out 3; } } @keyframes bo-look { 50% { border-color: var(--border-strong); background: var(--bg-surface); } }
+.tv[data-turn="sideways"] .bo-main { grid-template-columns: minmax(0, 1fr); align-content: start; } .tv[data-turn="sideways"] .bo-notes { grid-template-columns: minmax(0, 1fr); } .tv[data-turn="sideways"] .bo-side { border-inline-start: 0; border-block-start: 1px solid var(--border-subtle); padding-inline-start: 0; padding-block-start: 12px; }
+.fake-till .bo-msg { font-weight: 600; } .bo-more { border-block-start: 1px solid var(--border-subtle); padding-block-start: 10px; margin-block-start: 10px; } .fake-till .tbtns p { margin: 0; inline-size: 100%; }

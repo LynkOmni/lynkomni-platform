@@ -64,7 +64,7 @@ class Flow:
         return ran
     def tick(s, kind, subjects, now=None):
         """Scheduled runs: kind is 'minutely', 'hourly', 'daily', 'weekly' or a daily moment such as 'closing_time' or 'shift_start'. Each (automation, subject) runs at most once per period."""
-        period = {"minutely": 60, "hourly": 3600, "weekly": 7 * 86400}.get(kind, 86400)
+        period = {"minutely": 60, "hourly": 3600, "weekly": 7 * 86400, "quarterly": 90 * 86400, "yearly": 365 * 86400}.get(kind, 86400)
         ran = []
         for a in s.by_trigger(f"schedule:{kind}"):
             for subject in subjects:
@@ -254,7 +254,6 @@ class Flow:
             for b in on[i + 1:]:
                 named = b["id"] in a.get("clashes_with", []) or a["id"] in b.get("clashes_with", [])
                 double = a["trigger"] == b["trigger"] and a["trigger"].startswith("event:") and a["customer_message"] and b["customer_message"]   # a shared clock is no clash: each run is about its own records
-                if b["id"] in a.get("never_doubles_with", []) or a["id"] in b.get("never_doubles_with", []): double = False   # their code never messages about the same event
                 if b["id"] in a.get("never_doubles_with", []) or a["id"] in b.get("never_doubles_with", []): double = False   # their code never messages about the same event
                 if named or double:
                     out.append({"a": a["id"], "b": b["id"], "trigger": a["trigger"], "why": "named" if named else "two_customer_messages"})

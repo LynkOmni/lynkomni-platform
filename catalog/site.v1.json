@@ -180,7 +180,8 @@
      "lynkstock",
      "lynktrace",
      "lynkcheck",
-     "lynkmap"
+     "lynkmap",
+     "lynksupport"
     ]
    },
    {
@@ -241,7 +242,8 @@
      "lynkproject",
      "lynkstat",
      "lynksuite",
-     "lynkcheck"
+     "lynkcheck",
+     "lynksupport"
     ]
    },
    {
@@ -263,7 +265,8 @@
      "lynkstat",
      "lynksurvey",
      "lynkvote",
-     "lynkcheck"
+     "lynkcheck",
+     "lynksupport"
     ]
    },
    {
@@ -303,7 +306,8 @@
      "lynkqueue",
      "lynkstat",
      "lynksurvey",
-     "lynkvote"
+     "lynkvote",
+     "lynksupport"
     ]
    },
    {

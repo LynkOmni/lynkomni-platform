@@ -78,9 +78,17 @@ class Screens(unittest.TestCase):
                 if shown != s["id"]:
                     missing[s["id"]] = [f"shows {shown}"]
                     continue
+                if s["id"] == "storefront_public_page" and pg.locator('[data-act="hub:online_shop"]').count():   # nothing is public before the shop has its handle
+                    pg.click('[data-act="hub:online_shop"]'); pg.fill("#userIn", "mamas.kitchen"); pg.click('[data-act="takeusername"]')
+                    pg.evaluate(f"__go({json.dumps(s['id'])})"); pg.wait_for_selector('[data-item="public_choices"]')
                 gone = [i for i in s["items"] if not pg.locator(f'#display [data-item="{i}"]').count()]
                 if gone:
                     missing[s["id"]] = gone
+                pg.select_option("#cSize", "web")   # the path line of the computer view names every screen in real words, never by its word name
+                crumbs = pg.locator("#display .top + nav, #display .top nav").all_text_contents()
+                if any("_" in x or x.strip().endswith("undefined") for x in crumbs):
+                    missing.setdefault(s["id"], []).append(f"path line {crumbs}")
+                pg.select_option("#cSize", "phone")
                 want = s["path"] if s["path"].startswith("account.") else "app.lynkomni.com" + s["path"]
                 got = pg.text_content("#address")
                 if "{" not in want and got != want:

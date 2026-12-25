@@ -1,0 +1,16 @@
+{
+ "title": "Vote page",
+ "vp_chair": "Choose the new chair",
+ "vp_motion": "Open on Sundays",
+ "vp_order": "Which project first?",
+ "vp_s1": "More evening classes",
+ "vp_s2": "Lower yearly fees",
+ "vp_s3": "A new playground",
+ "vp_yes": "Yes",
+ "vp_no": "No",
+ "vp_pet": "A safe crossing by the school",
+ "vp_pet_text": "Children cross a busy road every morning.",
+ "vp_r_for": "Families are free that day.",
+ "vp_r_against": "Staff need a day of rest.",
+ "vp_con": "Best market stall"
+}

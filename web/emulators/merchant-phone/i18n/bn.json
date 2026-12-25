@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -236,6 +236,7 @@
   "it_attendance": "উপস্থিতি",
   "it_audit_export": "নিরীক্ষার জন্য রপ্তানি",
   "it_automations": "অটোমেশন",
+  "it_bookings": "বুকিং তালিকা",
   "it_books": "খাতা",
   "it_branches": "শাখা",
   "it_branches_devices": "শাখা ও ডিভাইস",
@@ -246,6 +247,7 @@
   "it_cards": "কার্ড",
   "it_cash_book": "নগদ খাতা",
   "it_cash_expected": "যে নগদ থাকা উচিত",
+  "it_checks": "যাচাই",
   "it_collect_code": "পার্সেল কোড বা সংগ্রহ কোড",
   "it_commissions": "কমিশন",
   "it_confirmed": "নিশ্চিত",
@@ -265,6 +267,7 @@
   "it_drafts": "খসড়া",
   "it_driving": "গাড়ি",
   "it_evidence_packs": "প্রমাণের প্যাক",
+  "it_exchange": "বিদেশে পেমেন্ট",
   "it_expenses": "খরচ",
   "it_export": "রপ্তানি",
   "it_failed": "ব্যর্থ",
@@ -301,6 +304,7 @@
   "it_online_shop": "অনলাইন দোকান",
   "it_outlets": "বিক্রয় কেন্দ্র",
   "it_owed_to_me": "আমার পাওনা",
+  "it_own_apps": "নিজস্ব অ্যাপ",
   "it_parcels": "অপেক্ষমাণ পার্সেল",
   "it_pay_links": "পেমেন্ট লিংক",
   "it_pay_on_collection": "নেওয়ার সময় পরিশোধ",
@@ -321,7 +325,6 @@
   "it_profit": "লাভ",
   "it_profit_loss": "লাভ ও ক্ষতি",
   "it_projects": "প্রকল্প",
-  "it_property": "সম্পত্তি",
   "it_protect": "আমার জিনিস সুরক্ষা করুন",
   "it_protection": "সুরক্ষা",
   "it_qr": "দোকানের QR",
@@ -806,6 +809,7 @@
   "write_message": "বার্তা লিখুন",
   "wrong_code": "কোড ভুল। আবার চেষ্টা করুন।",
   "your_data_yours": "আপনার তথ্য আপনার। যেকোনো সময় রপ্তানি করুন।",
-  "your_phone": "আপনার ফোন নম্বর"
+  "your_phone": "আপনার ফোন নম্বর",
+  "it_property": "সম্পত্তি"
  }
 }

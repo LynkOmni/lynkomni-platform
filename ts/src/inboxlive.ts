@@ -184,6 +184,17 @@ export class LiveInbox {
     c.history.push({ at, what: "to_people", by: IN_ASSISTANT });
     return { ok: true };
   }
+  /** One reminder while a conversation waits on a quiet customer: once for each wait, in open hours only. It answers nothing and moves nothing. */
+  remind(conv: string, text: string, at: number): InRes {
+    const c = this.conv(conv); if (!c) return { ok: false, why: "conversation" };
+    if (!text.trim() || /\{\w+\}/.test(text)) return { ok: false, why: "placeholder" };
+    const since = c.log[c.log.length - 1]!.at;
+    if (c.state !== "pending" || this.unanswered(conv).length || c.history.some((h) => h.what === "reminded" && h.at >= since)) return { ok: false, why: "not_waiting" };
+    if (bizMinutes(this.cal(c.calendar), at, at + 1) === 0) return { ok: false, why: "closed_hours" };
+    const id = this.id("m"); this.keep({ id, conv, kind: "public", author: IN_ASSISTANT, fromCustomer: false, text, at, channel: c.channel, answers: [], answeredBy: null });
+    c.last = Math.max(c.last, at); c.history.push({ at, what: "reminded", by: IN_ASSISTANT });
+    return { ok: true, id };
+  }
   private answeredSince(conv: string, seenId: string, person: string): boolean {
     const all = this.of(conv), i = all.findIndex((m) => m.id === seenId);
     return all.some((m, j) => j > i && !m.fromCustomer && m.kind === "public" && m.author !== person);

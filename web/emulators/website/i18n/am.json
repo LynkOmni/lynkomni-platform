@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "6ef99d54f9503de83dbdd96fa4fd415c54711fb20b1af4b7efb5dc60722f7d64",
  "texts": {
   "seo_desc_www-about": "LynkOmni ንግድዎን፣ ገንዘብዎንና ሕይወትዎን ከአንድ መተግበሪያ፣ በመስመር ላይም ሆነ ከመስመር ውጭ እንዲያስተዳድሩ ይረዳዎታል። በCruxOmni Group የተሠራ።",
   "seo_desc_www-about-facts": "በዚህ ገጽ ላይ ያለ እያንዳንዱ ቁጥር ከራሳችን መዝገቦች የመጣ ነው። ይህን ገጽ መጥቀስ ይችላሉ።",
@@ -339,6 +339,7 @@
   "ws_ck_map_areas": "በይነመረብ በማይኖርበት ጊዜ ለመጠቀም ያስቀመጧቸው የካርታ አካባቢዎች",
   "ws_ck_map_mine": "በካርታው ላይ ያሉ የእርስዎ ቦታዎችና ዝርዝሮች",
   "ws_ck_menu_pins": "በረጅም ምናሌዎች ውስጥ የሰኩዋቸው ንጥሎች",
+  "ws_ck_menu_recent": "ምናሌዎች በቅርቡ የከፈቱትን ያሳዩ እንደሆነ",
   "ws_ck_menu_seen": "የፊደል ቅደም ተከተል ምናሌዎች ማሳወቂያውን እና ነጥቦቹን ዘግተው እንደሆነ",
   "ws_ck_names_brackets": "ቀላል ቃላት ከምርት ስሞች አጠገብ ይቆዩ እንደሆነ",
   "ws_ck_names_device": "ያው ምርጫ፣ ባለቤቱ ለንግድ መሣሪያ ያዘጋጀው",

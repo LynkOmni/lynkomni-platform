@@ -4495,7 +4495,8 @@
     "age_id_check",
     "files_signer_identity",
     "vote_identity_connectors",
-    "six_background_checks"
+    "six_background_checks",
+    "check_identity"
    ],
    "covers": [
     "@ALL"
@@ -4528,7 +4529,8 @@
    "slots": [
     "age_id_check",
     "files_signer_identity",
-    "vote_identity_connectors"
+    "vote_identity_connectors",
+    "check_identity"
    ],
    "covers": [
     "@ALL"
@@ -4559,7 +4561,9 @@
    "slots": [
     "age_id_check",
     "files_signer_identity",
-    "registration_gateway"
+    "registration_gateway",
+    "check_identity",
+    "check_registry"
    ],
    "covers": [
     "@ALL"
@@ -4590,7 +4594,8 @@
    "name": "Jumio",
    "slots": [
     "age_id_check",
-    "files_signer_identity"
+    "files_signer_identity",
+    "check_identity"
    ],
    "covers": [
     "@ALL"
@@ -4620,7 +4625,8 @@
    "slots": [
     "age_id_check",
     "files_signer_identity",
-    "registration_gateway"
+    "registration_gateway",
+    "check_identity"
    ],
    "covers": [
     "@ALL"
@@ -4652,7 +4658,8 @@
    "slots": [
     "age_id_check",
     "files_signer_identity",
-    "files_qualified_signature"
+    "files_qualified_signature",
+    "check_identity"
    ],
    "covers": [
     "@ALL"
@@ -4684,7 +4691,8 @@
     "age_id_check",
     "files_signer_identity",
     "vote_identity_connectors",
-    "files_qualified_signature"
+    "files_qualified_signature",
+    "check_identity"
    ],
    "covers": [
     "@EEA",
@@ -4713,7 +4721,8 @@
     "files_signer_identity",
     "vote_identity_connectors",
     "registration_gateway",
-    "six_background_checks"
+    "six_background_checks",
+    "check_identity"
    ],
    "covers": [
     "NG",
@@ -4767,7 +4776,8 @@
     "age_id_check",
     "registration_gateway",
     "six_background_checks",
-    "six_tenant_screening"
+    "six_tenant_screening",
+    "check_identity"
    ],
    "covers": [
     "NG",
@@ -4797,7 +4807,8 @@
    "slots": [
     "age_id_check",
     "registration_gateway",
-    "six_background_checks"
+    "six_background_checks",
+    "check_identity"
    ],
    "covers": [
     "NG",
@@ -4828,7 +4839,8 @@
     "files_signer_identity",
     "files_qualified_signature",
     "vote_trust_seal",
-    "age_id_check"
+    "age_id_check",
+    "check_identity"
    ],
    "covers": [
     "@EEA",
@@ -4883,7 +4895,8 @@
    "id": "kyckr",
    "name": "Kyckr",
    "slots": [
-    "registration_gateway"
+    "registration_gateway",
+    "check_registry"
    ],
    "covers": [
     "@ALL"
@@ -11326,6 +11339,152 @@
     "permission to use the aggregated warnings, and the attribution text",
     "how often the feeds may be read"
    ]
+  },
+  {
+   "id": "sumsub_bank",
+   "name": "Sumsub bank account check",
+   "slots": [
+    "check_bank_account"
+   ],
+   "covers": [
+    "@EEA",
+    "ZA"
+   ],
+   "how": [
+    "rest_api",
+    "webhooks"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "self_serve",
+   "route": "sales",
+   "signup": "https://sumsub.com/",
+   "docs": "https://docs.sumsub.com/reference/south-africa-bank-check-details",
+   "ask_for": [
+    "app token and secret key"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "paystack_accounts",
+   "name": "Paystack account check",
+   "slots": [
+    "check_bank_account"
+   ],
+   "covers": [
+    "NG",
+    "GH",
+    "ZA"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://paystack.com/",
+   "docs": "https://paystack.com/docs/identity-verification/verify-account-number/",
+   "ask_for": [
+    "secret API key"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "lean",
+   "name": "Lean Technologies",
+   "slots": [
+    "check_bank_account"
+   ],
+   "covers": [
+    "AE"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.leantech.me/",
+   "docs": "https://docs.leantech.me/docs/how-to-use-international-account-verification",
+   "ask_for": [
+    "application token",
+    "the list of countries beyond the United Arab Emirates"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "google_drive_copy",
+   "name": "Google Drive API",
+   "slots": [
+    "data_copy"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "signup": "https://console.cloud.google.com/",
+   "docs": "https://developers.google.com/workspace/drive/api/guides/about-sdk",
+   "ask_for": [
+    "OAuth client ID and secret, kept only in the secret store",
+    "consent for files made by this application only (drive.file)"
+   ],
+   "except_": [
+    "CN"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "microsoft_onedrive_copy",
+   "name": "Microsoft Graph (OneDrive)",
+   "slots": [
+    "data_copy"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://entra.microsoft.com/",
+   "docs": "https://learn.microsoft.com/graph/onedrive-concept-overview",
+   "ask_for": [
+    "application (client) ID and secret, kept only in the secret store",
+    "consent for the application's own folder only"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "dropbox_copy",
+   "name": "Dropbox API",
+   "slots": [
+    "data_copy"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "signup": "https://www.dropbox.com/developers/apps",
+   "docs": "https://www.dropbox.com/developers/documentation/http/documentation",
+   "ask_for": [
+    "app key and secret, kept only in the secret store",
+    "access to the application's own folder only"
+   ],
+   "except_": [
+    "CN"
+   ],
+   "cost": "free"
   }
  ],
  "authorities": {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "アカウント",
   "active": "有効",
@@ -236,6 +236,7 @@
   "it_attendance": "勤怠",
   "it_audit_export": "監査用エクスポート",
   "it_automations": "自動化",
+  "it_bookings": "予約一覧",
   "it_books": "帳簿",
   "it_branches": "支店",
   "it_branches_devices": "支店と端末",
@@ -246,6 +247,7 @@
   "it_cards": "カード",
   "it_cash_book": "現金出納帳",
   "it_cash_expected": "手元にあるはずの現金",
+  "it_checks": "確認",
   "it_collect_code": "荷物コードまたは受け取りコード",
   "it_commissions": "手数料",
   "it_confirmed": "確認済み",
@@ -265,6 +267,7 @@
   "it_drafts": "下書き",
   "it_driving": "車両",
   "it_evidence_packs": "証拠パック",
+  "it_exchange": "海外へ支払う",
   "it_expenses": "経費",
   "it_export": "エクスポート",
   "it_failed": "失敗",
@@ -301,6 +304,7 @@
   "it_online_shop": "オンラインショップ",
   "it_outlets": "拠点",
   "it_owed_to_me": "受け取るべき額",
+  "it_own_apps": "自社アプリ",
   "it_parcels": "受け取り待ちの荷物",
   "it_pay_links": "支払いリンク",
   "it_pay_on_collection": "受け取り時のお支払い",
@@ -321,7 +325,6 @@
   "it_profit": "利益",
   "it_profit_loss": "損益",
   "it_projects": "プロジェクト",
-  "it_property": "不動産",
   "it_protect": "持ち物を守る",
   "it_protection": "保護",
   "it_qr": "店の QR",
@@ -806,6 +809,7 @@
   "write_message": "メッセージを書く",
   "wrong_code": "コードが違います。もう一度お試しください。",
   "your_data_yours": "データはあなたのものです。いつでもエクスポートできます。",
-  "your_phone": "あなたの電話番号"
+  "your_phone": "あなたの電話番号",
+  "it_property": "不動産"
  }
 }

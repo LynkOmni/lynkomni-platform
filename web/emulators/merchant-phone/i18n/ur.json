@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "اکاؤنٹ",
   "active": "فعال",
@@ -236,6 +236,7 @@
   "it_attendance": "حاضری",
   "it_audit_export": "آڈٹ ایکسپورٹ",
   "it_automations": "خودکار کام",
+  "it_bookings": "بکنگز",
   "it_books": "کھاتے",
   "it_branches": "شاخیں",
   "it_branches_devices": "شاخیں اور ڈیوائسز",
@@ -246,6 +247,7 @@
   "it_cards": "کارڈز",
   "it_cash_book": "کیش بک",
   "it_cash_expected": "آپ کے پاس ہونے والی نقدی",
+  "it_checks": "جانچیں",
   "it_collect_code": "پارسل کوڈ یا وصولی کوڈ",
   "it_commissions": "کمیشن",
   "it_confirmed": "تصدیق شدہ",
@@ -265,6 +267,7 @@
   "it_drafts": "مسودے",
   "it_driving": "گاڑیاں",
   "it_evidence_packs": "ثبوت کے پیکٹ",
+  "it_exchange": "بیرونِ ملک ادائیگی",
   "it_expenses": "اخراجات",
   "it_export": "ایکسپورٹ",
   "it_failed": "ناکام",
@@ -301,6 +304,7 @@
   "it_online_shop": "آن لائن دکان",
   "it_outlets": "آؤٹ لیٹس",
   "it_owed_to_me": "مجھ پر واجب الادا",
+  "it_own_apps": "اپنی ایپس",
   "it_parcels": "انتظار میں پارسل",
   "it_pay_links": "ادائیگی لنکس",
   "it_pay_on_collection": "وصولی پر ادائیگی",
@@ -321,7 +325,6 @@
   "it_profit": "منافع",
   "it_profit_loss": "نفع و نقصان",
   "it_projects": "منصوبے",
-  "it_property": "جائیداد",
   "it_protect": "میری چیزوں کی حفاظت",
   "it_protection": "تحفظ",
   "it_qr": "دکان کا QR",
@@ -806,6 +809,7 @@
   "write_message": "پیغام لکھیں",
   "wrong_code": "غلط کوڈ۔ دوبارہ کوشش کریں۔",
   "your_data_yours": "آپ کا ڈیٹا آپ کا ہے۔ اسے کبھی بھی ایکسپورٹ کریں۔",
-  "your_phone": "آپ کا فون نمبر"
+  "your_phone": "آپ کا فون نمبر",
+  "it_property": "جائیداد"
  }
 }

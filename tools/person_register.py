@@ -30,6 +30,8 @@ def texts():
             "https://app.lynkomni.com/business/emulators?code=K7M2", "https://app.lynkomni.com/business/emulators?code=K7M2QX&next=/x",
             "https://staff.lynkomni.com/partner-hub", "https://api.lynkomni.com/v1", "https://hub.lynkomni.com/", "https://lynkomni.com/booking", "https://lynkomni.com",
             "https://example.com/pay", "https://lynkomni.com.example.com/pay", "https://lynk-omni.com/listings/1", "javascript:alert(1)", "WIFI:S:Shop;T:WPA;P:secret;;",
+            "https://vote.lynkomni.com/ballot#k3Jd-88xQ_2", "https://vote.lynkomni.com/check#b1.0f9a", "https://vote.lynkomni.com/ballot", "https://vote.lynkomni.com/ballot#", "https://vote.lynkomni.com/ballot#<b>", "https://vote.lynkomni.com/results#k3Jd-88xQ_2",
+            "https://vote.lynkomni.com/ballot?x=1#k3Jd-88xQ_2", "https://vote.lynkomni.com.example.com/ballot#k3Jd-88xQ_2", "https://example.com/a#b",
             "", "   ", "hello", "https://", "https://pay.lynkomni.com/listings/" + "1" * 600, "https://pay.lynkomni.com/../listings/" + lst, "https://pay.lynkomni.com/%2e%2e/listings/" + lst]
 
 

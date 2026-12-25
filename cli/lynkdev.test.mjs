@@ -14,7 +14,7 @@ test("lynkdev on a computer: its file is private, windows never lose each other'
   const home = mkdtempSync(join(tmpdir(), "lynkdev-")), dir = join(home, "d");
   try {
     assert.equal((await run(dir, "start", "Till")).code, 0); assert.equal(statSync(join(dir, "practice.json")).mode & 0o77, 0);
-    const many = await Promise.all(Array.from({ length: 6 }, (_, i) => run(dir, "post", "pos/catalog", `name=Item ${i}`, "--json"))); assert.ok(many.every((r) => r.code === 0), JSON.stringify(many));
+    const many = await Promise.all(Array.from({ length: 6 }, (_, i) => run(dir, "post", "pos/catalog", `name=Item ${i}`, "price_minor=900", "--json"))); assert.ok(many.every((r) => r.code === 0), JSON.stringify(many));
     assert.equal(JSON.parse((await run(dir, "log", "--json")).out).length, 6); assert.equal(new Set(many.map((r) => JSON.parse(r.out).id)).size, 6);
     writeFileSync(join(home, "rows.json"), '[["pos.catalog",{"name":"From a file"}]]'); assert.equal((await run(dir, "fill", join(home, "rows.json"))).code, 0); assert.equal((await run(dir, "fill", join(home, "none.json"))).code, 1);
     writeFileSync(join(dir, "practice.json"), "broken"); const b = await run(dir, "apps"); assert.equal(b.code, 1); assert.ok(b.err.includes("cannot be read"));
@@ -44,7 +44,7 @@ test("lynkdev door: an AI tool works over a pipe and over http, by the open prot
 });
 test("lynkdev batch and apply read files and wait for the speed limit by themselves", async () => {
   const home = mkdtempSync(join(tmpdir(), "lynkdev-")); try {
-    await run(home, "start", "Till"); writeFileSync(join(home, "many.jsonl"), Array.from({ length: 60 }, (_, i) => JSON.stringify({ ref: `r${i}`, do: "make", in: "pos/catalog", fields: { n: i } })).join("\n")); const r = await run(home, "batch", join(home, "many.jsonl"), "--json"); assert.equal(r.code, 0, r.err); assert.deepEqual(JSON.parse(r.out), { state: "done", lines: 60, done: 60, refused: 0, waiting: 0 });
+    await run(home, "start", "Till"); writeFileSync(join(home, "many.jsonl"), Array.from({ length: 60 }, (_, i) => JSON.stringify({ ref: `r${i}`, do: "make", in: "pos/catalog", fields: { name: `Item ${i}`, price_minor: i } })).join("\n")); const r = await run(home, "batch", join(home, "many.jsonl"), "--json"); assert.equal(r.code, 0, r.err); assert.deepEqual(JSON.parse(r.out), { state: "done", lines: 60, done: 60, refused: 0, waiting: 0 });
     writeFileSync(join(home, "lynkdev.json"), (await run(home, "settings")).out.replace('"places": [', '"places": [{"name": "Second"},')); assert.equal((await run(home, "apply", join(home, "lynkdev.json"))).code, 0); assert.equal(JSON.parse((await run(home, "places", "--json")).out).length, 2);
   } finally { rmSync(home, { recursive: true, force: true }); }
 });

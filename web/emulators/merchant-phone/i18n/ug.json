@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "ھېسابات",
   "active": "ئاكتىپ",
@@ -236,6 +236,7 @@
   "it_attendance": "ئىشقا كېلىش",
   "it_audit_export": "تەپتىش چىقىرىش",
   "it_automations": "ئاپتوماتلاشتۇرۇش",
+  "it_bookings": "زاكازلار",
   "it_books": "دەپتەرلەر",
   "it_branches": "شۆبىلەر",
   "it_branches_devices": "شۆبىلەر ۋە ئۈسكۈنىلەر",
@@ -246,6 +247,7 @@
   "it_cards": "كارتىلار",
   "it_cash_book": "نەق پۇل دەپتىرى",
   "it_cash_expected": "بولۇشقا تېگىشلىك نەق پۇل",
+  "it_checks": "تەكشۈرۈشلەر",
   "it_collect_code": "ئورامى كودى ياكى ئېلىش كودى",
   "it_commissions": "كومىسسىيەلەر",
   "it_confirmed": "جەزملەندى",
@@ -265,6 +267,7 @@
   "it_drafts": "لايىھەلەر",
   "it_driving": "ماشىنىلار",
   "it_evidence_packs": "ئىسپات بوغچىلىرى",
+  "it_exchange": "چەت ئەلگە تۆلەش",
   "it_expenses": "چىقىملار",
   "it_export": "چىقىرىش",
   "it_failed": "مەغلۇپ",
@@ -301,6 +304,7 @@
   "it_online_shop": "تور دۇكىنى",
   "it_outlets": "سېتىش نۇقتىلىرى",
   "it_owed_to_me": "ماڭا قەرزدارلار",
+  "it_own_apps": "ئۆز ئەپلىرىمىز",
   "it_parcels": "كۈتۈۋاتقان ئورامىلار",
   "it_pay_links": "پۇل تۆلەش ئۇلانمىلىرى",
   "it_pay_on_collection": "ئالغاندا تۆلەش",
@@ -321,7 +325,6 @@
   "it_profit": "پايدا",
   "it_profit_loss": "پايدا ۋە زىيان",
   "it_projects": "تۈرلەر",
-  "it_property": "مۈلۈكلەر",
   "it_protect": "نەرسىلىرىمنى قوغداش",
   "it_protection": "قوغداش",
   "it_qr": "دۇكان QR كودى",
@@ -806,6 +809,7 @@
   "write_message": "ئۇچۇر يېزىڭ",
   "wrong_code": "كود خاتا. قايتا سىناڭ.",
   "your_data_yours": "سانلىق مەلۇماتىڭىز ئۆزىڭىزنىڭ. خالىغان ۋاقىتتا چىقىرىڭ.",
-  "your_phone": "تېلېفون نومۇرىڭىز"
+  "your_phone": "تېلېفون نومۇرىڭىز",
+  "it_property": "مۈلۈكلەر"
  }
 }

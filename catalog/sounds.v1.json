@@ -49,8 +49,6 @@
         "guard-monitoring-wall",
         "motion-bridge",
         "motion-crew-phone",
-        "school-staff-phone",
-        "property-care-phone",
         "motion-shore-office",
         "motion-cockpit",
         "motion-flight-ops",
@@ -58,8 +56,21 @@
         "motion-hangar",
         "health-clinic",
         "health-pharmacy",
+        "health-laboratory",
+        "gate-lane-booth",
+        "gate-guard",
         "health-ward",
-        "health-laboratory"
+        "health-cover",
+        "health-community",
+        "gate-kiosk",
+        "gate-desk",
+        "gate-sign",
+        "school-staff-phone",
+        "property-care-phone",
+        "booking-front-desk",
+        "booking-ticket-checker",
+        "booking-check-in-kiosk",
+        "booking-arrivals-board"
       ],
       "switch": "Device settings: Key tones on or off, Vibration on or off, Volume low, medium or high",
       "controls": "manager for the device; the signed-in person's own choice where the manager allows it; customer-facing screens follow the manager",
@@ -86,8 +97,6 @@
         "motion-dispatch-desk",
         "motion-bridge",
         "motion-crew-phone",
-        "school-staff-phone",
-        "property-care-phone",
         "motion-shore-office",
         "motion-cockpit",
         "motion-flight-ops",
@@ -95,8 +104,19 @@
         "motion-hangar",
         "health-clinic",
         "health-pharmacy",
+        "health-laboratory",
+        "gate-lane-booth",
+        "gate-guard",
         "health-ward",
-        "health-laboratory"
+        "health-cover",
+        "health-community",
+        "gate-kiosk",
+        "gate-desk",
+        "gate-sign",
+        "school-staff-phone",
+        "property-care-phone",
+        "booking-front-desk",
+        "booking-ticket-checker"
       ],
       "switch": "Device settings: Key tones; the manager chooses per-key or same tone",
       "controls": "manager; the person's choice where allowed",
@@ -146,7 +166,8 @@
       "id": "queue_calling",
       "what": "The chime and spoken call on the LynkQueue calling screen",
       "emulators": [
-        "lynk-dscreen"
+        "lynk-dscreen",
+        "health-board"
       ],
       "switch": "The screen's sound switch (off until switched on) and Device settings",
       "controls": "manager",
@@ -248,6 +269,18 @@
       "area": "safety",
       "status": "built",
       "build_section": "7B"
+    },
+    {
+      "id": "vote_read_aloud",
+      "what": "Read aloud on a ballot: the question and the names in the order this voter sees them, by the device's own voice; never what was chosen",
+      "emulators": [
+        "vote-page"
+      ],
+      "switch": "Silent until the person presses Read aloud; the same button stops it, at the volume of Sounds and vibration",
+      "controls": "the person",
+      "can_turn_off": true,
+      "status": "built",
+      "build_section": "7"
     },
     {
       "id": "live_alerts",

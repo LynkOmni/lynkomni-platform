@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Konti",
   "active": "Irakora",
@@ -236,6 +236,7 @@
   "it_attendance": "Kwitabira",
   "it_audit_export": "Kohereza igenzura",
   "it_automations": "Ibikorwa byikora",
+  "it_bookings": "Imyanya yabitswe",
   "it_books": "Ibitabo",
   "it_branches": "Amashami",
   "it_branches_devices": "Amashami n'ibikoresho",
@@ -246,6 +247,7 @@
   "it_cards": "Amakarita",
   "it_cash_book": "Igitabo cy'amafaranga",
   "it_cash_expected": "Amafaranga ukwiye kuba ufite",
+  "it_checks": "Amagenzura",
   "it_collect_code": "Kode y'ipaki cyangwa Collect Pass",
   "it_commissions": "Komisiyo",
   "it_confirmed": "Byemejwe",
@@ -265,6 +267,7 @@
   "it_drafts": "Imishinga",
   "it_driving": "Ibinyabiziga",
   "it_evidence_packs": "Udupaki tw'ibimenyetso",
+  "it_exchange": "Kwishyura mu mahanga",
   "it_expenses": "Amafaranga yakoreshejwe",
   "it_export": "Ohereza hanze",
   "it_failed": "Byanze",
@@ -301,6 +304,7 @@
   "it_online_shop": "Iduka ryo kuri murandasi",
   "it_outlets": "Amashami y'abakozi",
   "it_owed_to_me": "Abamfitiye umwenda",
+  "it_own_apps": "Porogaramu zacu bwite",
   "it_parcels": "Amapaki ategereje",
   "it_pay_links": "Amahuza yo kwishyura",
   "it_pay_on_collection": "Kwishyura ufata",
@@ -321,7 +325,6 @@
   "it_profit": "Inyungu",
   "it_profit_loss": "Inyungu n'igihombo",
   "it_projects": "Imishinga",
-  "it_property": "Imitungo",
   "it_protect": "Rinda ibintu byanjye",
   "it_protection": "Uburinzi",
   "it_qr": "QR y'iduka",
@@ -806,6 +809,7 @@
   "write_message": "Andika ubutumwa",
   "wrong_code": "Kode si yo. Ongera ugerageze.",
   "your_data_yours": "Amakuru yawe ni ayawe. Yohereze hanze igihe icyo ari cyo cyose.",
-  "your_phone": "Nimero ya telefoni yawe"
+  "your_phone": "Nimero ya telefoni yawe",
+  "it_property": "Imitungo"
  }
 }

@@ -48,6 +48,7 @@
    "scopes": [
     "catalog.read",
     "catalog.write",
+    "orders.read",
     "orders.write",
     "sales.read",
     "shifts.read",
@@ -138,7 +139,8 @@
    "build_section": 11,
    "scopes": [
     "stock.read",
-    "stock.hold",
+    "holds.read",
+    "holds.write",
     "transfers.write",
     "reorders.draft",
     "tracking.read",
@@ -192,12 +194,31 @@
    "id": "chat",
    "family": "lynkchat",
    "name": "LynkChat API",
-   "can": "Customer-business messages and support only, routing and summaries",
+   "can": "Customer-business messages and support only, queues, people's statuses, reply times and routing",
    "usage": "partner_cost_outside_channels",
    "build_section": 7,
    "scopes": [
     "conversations.read",
-    "messages.write"
+    "conversations.write",
+    "messages.write",
+    "queues.read",
+    "statuses.read",
+    "statuses.write"
+   ],
+   "own_account": true
+  },
+  {
+   "id": "support",
+   "family": "lynksupport",
+   "name": "LynkSupport API",
+   "can": "Tickets, their steps, help articles, teams, answer times and ratings of the account's own help desk, with webhooks; never a customer's words, name or contact in any event",
+   "usage": "plan_limits",
+   "build_section": 11,
+   "scopes": [
+    "tickets.read",
+    "tickets.write",
+    "articles.read",
+    "articles.write"
    ],
    "own_account": true
   },
@@ -262,7 +283,7 @@
    "build_section": 11,
    "scopes": [
     "assist.ask",
-    "assist.draft"
+    "drafts.write"
    ],
    "own_account": true
   },
@@ -871,10 +892,14 @@
    "id": "ops",
    "family": "lynkops",
    "name": "LynkOps",
-   "can": "Follows the APIs of LynkAcc, LynkInv, LynkCRM and LynkStat",
+   "can": "The business's own apps: their tables, records and steps, webhooks on record changes; its other parts follow the APIs of LynkAcc, LynkInv, LynkCRM and LynkStat",
    "usage": "as_members",
    "build_section": 4,
-   "scopes": [],
+   "scopes": [
+    "apps.read",
+    "records.read",
+    "records.write"
+   ],
    "own_account": true
   },
   {
@@ -932,7 +957,7 @@
    "usage": "translation_per_million_chars_cents",
    "build_section": 11,
    "scopes": [
-    "translate"
+    "texts.write"
    ],
    "own_account": true
   },

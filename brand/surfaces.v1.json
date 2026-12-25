@@ -439,6 +439,28 @@
    "colour": "theme"
   },
   {
+   "id": "signin-button",
+   "status": "live",
+   "kind": "web",
+   "offline": true,
+   "uses": [
+    {
+     "asset": "emblem",
+     "variants": [
+      "light",
+      "dark"
+     ]
+    }
+   ],
+   "choose": [
+    {
+     "asset": "emblem"
+    }
+   ],
+   "colour": "theme",
+   "note": "The Continue with LynkOmni button on other companies' websites (sdk/signin-button): the emblem beside the words, at 24 px or wider."
+  },
+  {
    "id": "chat-launcher",
    "status": "planned",
    "kind": "web",

@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Votana p'anqa",
+  "vp_chair": "Musuq umalliqta akllay",
+  "vp_con": "Aswan allin qhatu",
+  "vp_motion": "Domingopi kichay",
+  "vp_no": "Manam",
+  "vp_order": "Mayqin ruway ñawpaqta?",
+  "vp_pet": "Yachay wasi waqtapi allin chimpana",
+  "vp_pet_text": "Sapa paqarin wawakuna carro hunt'a ñanta chimpanku.",
+  "vp_r_against": "Llamk'aqkuna samana p'unchawta munanku.",
+  "vp_r_for": "Chay p'unchaw ayllukuna qasilla kanku.",
+  "vp_s1": "Aswan ch'isi yachaykuna",
+  "vp_s2": "Aswan pisi wata qullqi",
+  "vp_s3": "Musuq pukllana pampa",
+  "vp_yes": "Ari"
+ }
+}

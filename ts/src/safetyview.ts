@@ -7,6 +7,7 @@ import { saDue, saReasons, saUrgent } from "./safetylive.js";
 import type { LiveSafety, SaReason, SaTarget, SaThing } from "./safetylive.js";
 import { sortedOptions } from "./menuorder.js";
 import { noticeHtml } from "./errorbox.js";
+import { alertNoteHtml } from "./alertcard.js";
 import { HELP_RULES } from "./help.generated.js";
 import { easyButtonHtml, easyHtml, easyReading, readAloudHtml, readAloudNote } from "./readaloud.js";
 import type { ReadAloud } from "./readaloud.js";
@@ -28,7 +29,7 @@ const sfSelect = (L: SfLook, id: string, dataIn: string, label: string, opts: re
 /** Danger to a person: the local emergency number at once, one tap to call it. LynkOmni never makes the call and is no emergency service. */
 export function emergencyHtml(L: SfLook): string {
   const e = L.emergency, calls = e?.numbers.length ? `${sfP(L, L.t("sfr_call_in", { country: e.country }))}<div class="sfr-btns">${e.numbers.map((n, i) => `<a class="sfr-call${i === 0 ? " sfr-primary" : ""}" href="tel:${L.esc(n.replace(/\D/g, ""))}">${L.esc(L.t("sfr_call", { number: n }))}</a>`).join("")}</div>` : "";
-  return noticeHtml(L.t, { level: "warning", text: L.t("sfr_danger") }) + calls;
+  return alertNoteHtml(L.t, { word: "take_care", text: L.t("sfr_danger") }) + calls;
 }
 /** The one report form. Attached: only what is wrong is asked. Danger shows the emergency line at once. */
 export function reportFormHtml(L: SfLook, f: SfForm, o: { now: number; account: string }): string {

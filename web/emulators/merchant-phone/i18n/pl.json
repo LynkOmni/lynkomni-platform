@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Konto",
   "active": "Aktywne",
@@ -236,6 +236,7 @@
   "it_attendance": "Obecność",
   "it_audit_export": "Eksport do audytu",
   "it_automations": "Automatyzacje",
+  "it_bookings": "Rezerwacje",
   "it_books": "Księgi",
   "it_branches": "Oddziały",
   "it_branches_devices": "Oddziały i urządzenia",
@@ -246,6 +247,7 @@
   "it_cards": "Karty",
   "it_cash_book": "Książka kasowa",
   "it_cash_expected": "Gotówka, którą powinieneś mieć",
+  "it_checks": "Sprawdzenia",
   "it_collect_code": "Kod paczki lub Collect Pass",
   "it_commissions": "Prowizje",
   "it_confirmed": "Potwierdzone",
@@ -265,6 +267,7 @@
   "it_drafts": "Szkice",
   "it_driving": "Pojazdy",
   "it_evidence_packs": "Pakiety dowodów",
+  "it_exchange": "Zapłać za granicę",
   "it_expenses": "Wydatki",
   "it_export": "Eksport",
   "it_failed": "Nieudane",
@@ -301,6 +304,7 @@
   "it_online_shop": "Sklep internetowy",
   "it_outlets": "Punkty sprzedaży",
   "it_owed_to_me": "Należne mi",
+  "it_own_apps": "Własne aplikacje",
   "it_parcels": "Paczki czekające",
   "it_pay_links": "Linki do płatności",
   "it_pay_on_collection": "Płatność przy odbiorze",
@@ -321,7 +325,6 @@
   "it_profit": "Zysk",
   "it_profit_loss": "Zyski i straty",
   "it_projects": "Projekty",
-  "it_property": "Nieruchomości",
   "it_protect": "Chroń moje rzeczy",
   "it_protection": "Ochrona",
   "it_qr": "Kod QR sklepu",
@@ -806,6 +809,7 @@
   "write_message": "Napisz wiadomość",
   "wrong_code": "Błędny kod. Spróbuj ponownie.",
   "your_data_yours": "Twoje dane należą do Ciebie. Eksportuj je w każdej chwili.",
-  "your_phone": "Twój numer telefonu"
+  "your_phone": "Twój numer telefonu",
+  "it_property": "Nieruchomości"
  }
 }

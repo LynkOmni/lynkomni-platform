@@ -472,9 +472,6 @@
   "protect": {
    "template": "list"
   },
-  "school": {
-   "template": "list"
-  },
   "shipments": {
    "template": "list"
   },
@@ -485,6 +482,30 @@
    "template": "list"
   },
   "flying": {
+   "template": "list"
+  },
+  "storefront_public_page": {
+   "template": "settings"
+  },
+  "checks": {
+   "template": "list"
+  },
+  "own_apps": {
+   "template": "list"
+  },
+  "work_apps": {
+   "template": "settings"
+  },
+  "passes": {
+   "template": "settings"
+  },
+  "exchange": {
+   "template": "list"
+  },
+  "school": {
+   "template": "list"
+  },
+  "bookings": {
    "template": "list"
   },
   "property": {
@@ -521,8 +542,6 @@
   "trace-rider-phone": "device",
   "motion-drone-pilot": "device",
   "motion-crew-phone": "device",
-  "school-staff-phone": "device",
-  "property-care-phone": "device",
   "motion-bridge": "device",
   "guard-monitoring-wall": "device",
   "guard-gate-post": "device",
@@ -541,10 +560,30 @@
   "shop-page": "page",
   "health-clinic": "device",
   "health-pharmacy": "device",
-  "health-ward": "device",
   "health-laboratory": "device",
   "health-my": "page",
+  "vote-page": "page",
+  "gate-lane-booth": "device",
+  "gate-guard": "device",
+  "health-ward": "device",
+  "support-own": "page",
+  "health-cover": "device",
+  "health-community": "device",
+  "health-checkin": "device",
+  "health-board": "device",
+  "gate-pass": "page",
+  "exchange-phone": "page",
+  "gate-kiosk": "device",
+  "gate-desk": "device",
+  "gate-sign": "device",
+  "school-staff-phone": "device",
   "school-family": "page",
+  "booking-front-desk": "device",
+  "booking-ticket-checker": "device",
+  "booking-check-in-kiosk": "device",
+  "booking-arrivals-board": "device",
+  "booking-page": "page",
+  "property-care-phone": "device",
   "property-home": "page"
  },
  "frames": {

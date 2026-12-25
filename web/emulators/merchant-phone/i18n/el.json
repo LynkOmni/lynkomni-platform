@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Λογαριασμός",
   "active": "Ενεργό",
@@ -110,8 +110,8 @@
   "cf_assigned": "Ανατεθειμένα σε μένα",
   "cf_orders": "Παραγγελίες",
   "cf_unread": "Μη αναγνωσμένα",
-  "change": "Ρέστα",
-  "change_setting": "Ρέστα",
+  "change": "Αλλαγή",
+  "change_setting": "Αλλαγή",
   "change_with_globe": "Επιλέξτε γλώσσα και περιοχή από τα χειριστήρια δίπλα στο τηλέφωνο.",
   "charge": "Χρέωση",
   "chat_actions": "Ενέργειες συνομιλίας",
@@ -236,6 +236,7 @@
   "it_attendance": "Παρουσίες",
   "it_audit_export": "Εξαγωγή για έλεγχο",
   "it_automations": "Αυτοματισμοί",
+  "it_bookings": "Κρατήσεις",
   "it_books": "Βιβλία",
   "it_branches": "Υποκαταστήματα",
   "it_branches_devices": "Καταστήματα και συσκευές",
@@ -246,6 +247,7 @@
   "it_cards": "Κάρτες",
   "it_cash_book": "Βιβλίο ταμείου",
   "it_cash_expected": "Μετρητά που πρέπει να έχετε",
+  "it_checks": "Έλεγχοι",
   "it_collect_code": "Κωδικός δέματος ή κωδικός παραλαβής",
   "it_commissions": "Προμήθειες",
   "it_confirmed": "Επιβεβαιώθηκε",
@@ -265,6 +267,7 @@
   "it_drafts": "Πρόχειρα",
   "it_driving": "Οχήματα",
   "it_evidence_packs": "Πακέτα αποδεικτικών",
+  "it_exchange": "Πληρωμή στο εξωτερικό",
   "it_expenses": "Έξοδα",
   "it_export": "Εξαγωγή",
   "it_failed": "Απέτυχε",
@@ -301,6 +304,7 @@
   "it_online_shop": "Ηλεκτρονικό κατάστημα",
   "it_outlets": "Σημεία πώλησης",
   "it_owed_to_me": "Μου οφείλουν",
+  "it_own_apps": "Δικές μας εφαρμογές",
   "it_parcels": "Δέματα σε αναμονή",
   "it_pay_links": "Σύνδεσμοι πληρωμής",
   "it_pay_on_collection": "Πληρωμή κατά την παραλαβή",
@@ -321,7 +325,6 @@
   "it_profit": "Κέρδος",
   "it_profit_loss": "Αποτελέσματα χρήσης",
   "it_projects": "Έργα",
-  "it_property": "Ακίνητα",
   "it_protect": "Προστασία των πραγμάτων μου",
   "it_protection": "Προστασία",
   "it_qr": "Κωδικός QR καταστήματος",
@@ -806,6 +809,7 @@
   "write_message": "Γράψτε ένα μήνυμα",
   "wrong_code": "Λάθος κωδικός. Δοκιμάστε ξανά.",
   "your_data_yours": "Τα δεδομένα σας είναι δικά σας. Εξαγάγετέ τα οποτεδήποτε.",
-  "your_phone": "Ο αριθμός τηλεφώνου σας"
+  "your_phone": "Ο αριθμός τηλεφώνου σας",
+  "it_property": "Ακίνητα"
  }
 }

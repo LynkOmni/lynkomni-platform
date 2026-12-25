@@ -1,0 +1,77 @@
+"""What is kept about a person and the privacy checkup: the rules alone (catalog/my-data.v1.json; LynkID, build section 7).
+
+The cloud service is identity/my_data.py and the device side ts/src/mydata.ts (python3 tools/my_data_vectors.py after a change)."""
+import json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(ROOT, "catalog", "my-data.v1.json"), encoding="utf-8") as _f:
+    REG = json.load(_f)
+KINDS = {k["id"]: k for k in REG["kinds"]}
+STEPS = [s["id"] for s in REG["checkup"]["steps"]]
+DAY = 86400
+
+
+def may_delete(kind, one=False):
+    """Whether the person may delete this kind here: one line, or all of it."""
+    how = KINDS[kind]["delete"]
+    return how == "item" or (how == "all" and not one)
+
+
+def keep_problem(kind, days):
+    """Why this time cannot be chosen, or None. None as days means: only when I delete it."""
+    k = KINDS.get(kind)
+    if k is None: return "kind"
+    if k["delete"] == "never" or not k["days"]: return "fixed"
+    if days is None: return None if k["default_days"] is None else "days"
+    return None if type(days) is int and days in k["days"] else "days"
+
+
+def due(at, days, now):
+    """True once something is older than the time the person chose."""
+    return days is not None and now - at >= days * DAY
+
+
+def step_state(seen_at, seen, value, now):
+    """new: never looked at; changed: something was added since (what went away needs no second look); again: a year has passed; fine
+    otherwise. seen and value are lists of marks, one for each thing the step shows."""
+    if seen_at is None: return "new"
+    if set(value) - set(seen or ()): return "changed"
+    return "again" if now - seen_at >= REG["checkup"]["again_days"] * DAY else "fine"
+
+
+# ---- choices that follow the person, and the file they take away
+FOLLOW = {c["id"]: c for c in REG["follow"]["choices"]}
+with open(os.path.join(ROOT, "design", "fonts", "scripts.v1.json"), encoding="utf-8") as _f:
+    LANGUAGES = tuple(sorted(json.load(_f)["languages"]))
+
+
+def choice_problem(key, value):
+    """Why this value cannot follow the person, or None: its kind, its size, and never a card number or code."""
+    from core import chat
+    c = FOLLOW.get(key)
+    if c is None: return "choice"
+    if c["is"] == "language": return None if value in LANGUAGES else "value"
+    if c["is"] == "one_of": return None if isinstance(value, str) and value in c["of"] else "value"
+    if not isinstance(value, dict): return "value"
+    text = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    if len(text.encode()) > REG["follow"]["most_bytes"]: return "size"
+    return "secret" if chat.mask(text)["found"] else None
+
+
+def newer(old, at, device):
+    """Whether a change made at this time on this device takes the place of the one kept: the later one, and on a tie the same one everywhere."""
+    return old is None or (at, device) > (old["at"], old["device"])
+
+
+def address_problem(label, text, held):
+    from core import chat
+    a = REG["follow"]["addresses"]
+    if label not in a["labels"]: return "label"
+    if not str(text).strip(): return "empty"
+    if len(str(text)) > a["most_letters"]: return "long"
+    if held >= a["most"]: return "full"
+    return "secret" if chat.mask(str(text))["found"] else None
+
+
+def parts_problem(parts):
+    return "parts" if not parts or set(parts) - set(REG["download"]["parts"]) or len(set(parts)) != len(parts) else None

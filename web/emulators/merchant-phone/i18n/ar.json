@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "الحساب",
   "active": "نشط",
@@ -236,6 +236,7 @@
   "it_attendance": "الحضور",
   "it_audit_export": "تصدير التدقيق",
   "it_automations": "الأتمتة",
+  "it_bookings": "الحجوزات",
   "it_books": "الدفاتر",
   "it_branches": "الفروع",
   "it_branches_devices": "الفروع والأجهزة",
@@ -246,6 +247,7 @@
   "it_cards": "البطاقات",
   "it_cash_book": "دفتر النقدية",
   "it_cash_expected": "النقد الذي ينبغي أن يكون لديك",
+  "it_checks": "عمليات التحقق",
   "it_collect_code": "رمز الطرد أو رمز الاستلام",
   "it_commissions": "العمولات",
   "it_confirmed": "مؤكَّد",
@@ -265,6 +267,7 @@
   "it_drafts": "المسودات",
   "it_driving": "المركبات",
   "it_evidence_packs": "حزم الأدلة",
+  "it_exchange": "الدفع إلى الخارج",
   "it_expenses": "المصروفات",
   "it_export": "تصدير",
   "it_failed": "فشل",
@@ -301,6 +304,7 @@
   "it_online_shop": "المتجر الإلكتروني",
   "it_outlets": "نقاط البيع",
   "it_owed_to_me": "المستحق لي",
+  "it_own_apps": "تطبيقاتنا الخاصة",
   "it_parcels": "طرود في الانتظار",
   "it_pay_links": "روابط الدفع",
   "it_pay_on_collection": "الدفع عند الاستلام",
@@ -321,7 +325,6 @@
   "it_profit": "الربح",
   "it_profit_loss": "الأرباح والخسائر",
   "it_projects": "المشاريع",
-  "it_property": "العقارات",
   "it_protect": "حماية أشيائي",
   "it_protection": "الحماية",
   "it_qr": "رمز QR للمتجر",
@@ -806,6 +809,7 @@
   "write_message": "اكتب رسالة",
   "wrong_code": "رمز خاطئ. حاول مرة أخرى.",
   "your_data_yours": "بياناتك ملكك. صدّرها في أي وقت.",
-  "your_phone": "رقم هاتفك"
+  "your_phone": "رقم هاتفك",
+  "it_property": "العقارات"
  }
 }

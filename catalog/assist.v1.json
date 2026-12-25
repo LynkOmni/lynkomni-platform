@@ -1926,7 +1926,8 @@
    "roles": [
     "person",
     "owner",
-    "manager"
+    "manager",
+    "staff"
    ],
    "limits": {
     "per_day": 200
@@ -1934,8 +1935,8 @@
    "verify": "none",
    "undo": null,
    "build_section": 7,
-   "status": "planned",
-   "note": "LynkAssist's LynkCheck skill (CHECK UPDATE 117.10): explains a result, lists what is missing, guides a person through a check and drafts a flow; it never decides about a person, never opens an ID picture, and its own actions carry a helper proof",
+   "status": "built",
+   "note": "LynkAssist's LynkCheck skill (CHECK UPDATE 117.10; services/assist_checks.py): explains an open check to the person who decides it, with what is open, where to look and how many must agree, and tells the checked person what is missing and how to fix it; it never decides about a person, never says yes or no and never opens an ID picture",
    "offline": "device"
   },
   {
@@ -2127,6 +2128,157 @@
    "offline": "device"
   },
   {
+   "id": "academy_study_help",
+   "area": "learning",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "The study helper (blueprint 78.19; ts/src/academy.ts acHelp): answers only with the course's own words, names the lesson, says when the course does not cover it and never gives a quiz answer",
+   "offline": "device"
+  },
+  {
+   "id": "academy_revision_plan",
+   "area": "learning",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "A revision plan from what the learner missed and has not done yet (ts/src/academyassist.ts aaRevision); it names lessons and days, never an answer",
+   "offline": "device"
+  },
+  {
+   "id": "academy_draft_lessons",
+   "area": "learning",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "Draft lessons from the teacher's own notes and draft questions from a lesson (ts/src/academyassist.ts aaLessons, ts/src/academyview.ts acDraftQuestions); nothing is kept until the person saves it, and somebody else publishes",
+   "offline": "device"
+  },
+  {
+   "id": "academy_suggest_training",
+   "area": "learning",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "Training for somebody whose colleagues in the same job already have it (ts/src/academyassist.ts aaTraining); nothing is given until the person agrees",
+   "offline": "device"
+  },
+  {
+   "id": "academy_who_is_late",
+   "area": "learning",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "Who has not finished a course yet, only for the people the asker sees (ts/src/academylive.ts duties)",
+   "offline": "device"
+  },
+  {
+   "id": "academy_where_they_stop",
+   "area": "learning",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "The lesson most learners stop at and what to try (ts/src/academyassist.ts aaTip); nothing below five learners",
+   "offline": "device"
+  },
+  {
+   "id": "vote_help",
+   "area": "voting",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "LynkAssist's LynkVote skill for voters (row 75.9; services/assist_account.py on catalog/vote.v1.json voter.helper): explains voting and lists the person's own votes with their times; it never suggests a choice, asks how somebody voted, gives or takes a code, or casts a ballot",
+   "offline": "device"
+  },
+  {
+   "id": "check_draft_flow",
+   "area": "checks",
+   "class": "B",
+   "touches": [],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "note": "Drafts a check flow from the fixed templates and what the person ticked, with the reason for each step; nothing is kept until the person saves it",
+   "offline": "device"
+  },
+  {
    "id": "school_today",
    "area": "school",
    "class": "A",
@@ -2220,6 +2372,78 @@
    "status": "built",
    "note": "LynkSchool: a revision plan from the exam days and the marks so far; the learner moves days as they like and it promises no mark",
    "offline": "device"
+  },
+  {
+   "id": "booking_find",
+   "area": "booking",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Finds what is really free in LynkBooking with the full price; nothing is held",
+   "offline": "never"
+  },
+  {
+   "id": "booking_plan",
+   "area": "booking",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Suggests a whole trip from what is free, inside the person's most to pay; nothing is held or booked",
+   "offline": "never"
+  },
+  {
+   "id": "booking_move",
+   "area": "booking",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 20
+   },
+   "verify": "read_back",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Moves the person's own booking to a free time they picked; only while changing is free",
+   "offline": "never"
+  },
+  {
+   "id": "booking_cancel",
+   "area": "booking",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 20
+   },
+   "verify": "read_back",
+   "undo": null,
+   "build_section": 8,
+   "status": "built",
+   "note": "Cancels the person's own booking; what is kept and what comes back is shown with the question",
+   "offline": "never"
   }
  ],
  "offline_rule": "Offline layer 2 (MASTER UPDATE 1.11; build section 3): every action says what it does without a network. device: changes only this device, done at once and recorded, synced later. queue: the person confirms now, it is sealed on the device and shown as queued, carried out when the network returns, then verified and told; never shown as done before that, and it expires if the device stays offline too long. cloud_check: needs the cloud's fresh identity check, so it waits. never: needs a provider, a partner or a person, so it is not offered offline (LynkAssist prepares the case to send later; the one exception, a card freeze, is queued and shown frozen only when the issuer confirms).",

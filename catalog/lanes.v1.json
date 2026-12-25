@@ -21,7 +21,7 @@
   },
   "M4": {
    "name": "Lynk Build M4",
-   "does": "Location, bookings, schools and property"
+   "does": "Location, schools, property and LynkMesh"
   },
   "M5": {
    "name": "Lynk Build M5",
@@ -34,6 +34,30 @@
   "MED": {
    "name": "the MED session",
    "does": "LynkMedix"
+  },
+  "BOOK": {
+   "name": "the LynkBooking session",
+   "does": "All of LynkBooking and travel, in every section"
+  },
+  "SUP": {
+   "name": "the SUPPORT session",
+   "does": "LynkSupport"
+  },
+  "CHAT": {
+   "name": "the CHAT session",
+   "does": "LynkChat"
+  },
+  "CWL": {
+   "name": "the Continue with LynkOmni session",
+   "does": "Signing in to other companies' apps with a LynkOmni account"
+  },
+  "QUERY": {
+   "name": "the LynkQuery session",
+   "does": "LynkQuery"
+  },
+  "ALERTS": {
+   "name": "the LIVE ALERTS session",
+   "does": "The shared part of alerts about real life"
   }
  },
  "sections": {
@@ -65,7 +89,6 @@
    "lead": "M3",
    "shared": true,
    "tables": {
-    "64.12": "M4",
     "88.6": "M5",
     "89.10": "M5",
     "90.7": "M5",
@@ -94,8 +117,6 @@
    "lead": "M",
    "shared": true,
    "tables": {
-    "64.11": "M4",
-    "64.12": "M4",
     "65.9": "M5",
     "66.10": "M5",
     "68.14": "M3",
@@ -129,7 +150,6 @@
   "blog": "M1",
   "feedback": "M1",
   "faq": "M2",
-  "support": "M2",
   "status": "M2",
   "safety": "M2",
   "lynkattend": "M2",
@@ -155,7 +175,7 @@
   "lynktrace": "M4",
   "lynkguard": "M4",
   "lynksentry": "M4",
-  "lynkbooking": "M4",
+  "lynkbooking": "BOOK",
   "lynkschool": "M4",
   "lynkproperty": "M4",
   "mesh": "M4",
@@ -168,13 +188,14 @@
   "flow": "M5",
   "lynkstock": "M5",
   "lynkgrow": "M5",
-  "lynkchat": "M5",
+  "lynkchat": "CHAT",
   "lynkcctv": "M5",
   "lynkgate": "M5",
   "lynkexchange": "M5",
   "lynkpos": "M5",
   "lynkvcard": "M5",
-  "lynkmap": "E"
+  "lynkmap": "E",
+  "lynksupport": "SUP"
  },
  "across": {
   "language_waves": "E",
@@ -190,7 +211,31 @@
    "section": "9",
    "tasks": "STN-01 to STN-20",
    "leader_recorded_in": "claude/lynkomni-lynkstation-tasks.md",
-   "waits_for": "Lynk Build M registers its family, prices and name (build table 88.6)"
+   "waits_for": "its product mark in the icons release (lynkomni-icons pull request 19); its family, prices and name are ready on branch lynkomni-m-station"
+  },
+  {
+   "name": "LynkAds",
+   "session": "M2",
+   "section": "12",
+   "tasks": "ADS-01 to ADS-40",
+   "leader_recorded_in": "claude/lynkomni-ads-manager.md",
+   "waits_for": "the lawyer clears the names (ledger item lynkads_name_clearance); its prices are locked in services/billing.py APPROVED_PLANS"
+  },
+  {
+   "name": "LynkQuery",
+   "session": "QUERY",
+   "section": "12",
+   "tasks": "QRY-01 to QRY-40",
+   "leader_recorded_in": "claude/lynkomni-lynkquery.md",
+   "waits_for": "the lawyer clears the name (ledger item lynkquery_name_clearance); its prices are locked in services/billing.py APPROVED_PLANS"
+  },
+  {
+   "name": "LynkRian",
+   "session": "M5",
+   "section": "14",
+   "tasks": "AST-21 to AST-40",
+   "leader_recorded_in": "claude/lynkomni-assist-own-ai.md",
+   "waits_for": "the lawyer clears the names (ledger item lynkrian_name_clearance); it is the model behind LynkAssist, never a product with a plan"
   },
   {
    "name": "LynkMedix",
@@ -200,5 +245,26 @@
    "leader_recorded_in": "claude/lynkomni-lynkmedix.md",
    "waits_for": "the lawyer clears the names (ledger item medix_name_clearance)"
   }
- ]
+ ],
+ "own_sessions": {
+  "rule": "Owner, 2026-12-25: these are built in a session of their own, in whichever section they stand, and Lynk Build M merges them. This comes before the section's lead.",
+  "services": {
+   "lynkbooking": "BOOK",
+   "lynkchat": "CHAT",
+   "lynksupport": "SUP"
+  },
+  "tables": {
+   "64.11": "BOOK",
+   "64.12": "BOOK",
+   "122.4": "ALERTS",
+   "123.4": "CWL",
+   "124.4": "SUP",
+   "125.4": "CHAT",
+   "127.4": "QUERY"
+  },
+  "features": {
+   "sign_in_elsewhere": "CWL",
+   "live_alerts": "ALERTS"
+  }
+ }
 }

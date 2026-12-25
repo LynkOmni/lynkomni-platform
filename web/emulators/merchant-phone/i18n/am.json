@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "መለያ",
   "active": "ንቁ",
@@ -236,6 +236,7 @@
   "it_attendance": "መገኘት",
   "it_audit_export": "የኦዲት መላኪያ",
   "it_automations": "ራስ-ሰር ሥራዎች",
+  "it_bookings": "ምዝገባዎች",
   "it_books": "መዝገቦች",
   "it_branches": "ቅርንጫፎች",
   "it_branches_devices": "ቅርንጫፎችና መሣሪያዎች",
@@ -246,6 +247,7 @@
   "it_cards": "ካርዶች",
   "it_cash_book": "የጥሬ ገንዘብ መዝገብ",
   "it_cash_expected": "ሊኖርዎት የሚገባ ጥሬ ገንዘብ",
+  "it_checks": "ማረጋገጫዎች",
   "it_collect_code": "የጥቅል ኮድ ወይም የመቀበያ ኮድ",
   "it_commissions": "ኮሚሽኖች",
   "it_confirmed": "ተረጋግጧል",
@@ -265,6 +267,7 @@
   "it_drafts": "ረቂቆች",
   "it_driving": "ተሽከርካሪዎች",
   "it_evidence_packs": "የማስረጃ ጥቅሎች",
+  "it_exchange": "ወደ ውጭ አገር ክፈል",
   "it_expenses": "ወጪዎች",
   "it_export": "ወደ ውጭ ላክ",
   "it_failed": "አልተሳካም",
@@ -301,6 +304,7 @@
   "it_online_shop": "የመስመር ላይ ሱቅ",
   "it_outlets": "ቅርንጫፍ ሱቆች",
   "it_owed_to_me": "የሚገባኝ ዕዳ",
+  "it_own_apps": "የራስ መተግበሪያዎች",
   "it_parcels": "በመጠባበቅ ላይ ያሉ ጥቅሎች",
   "it_pay_links": "የክፍያ አገናኞች",
   "it_pay_on_collection": "ሲቀበሉ ክፍያ",
@@ -321,7 +325,6 @@
   "it_profit": "ትርፍ",
   "it_profit_loss": "ትርፍና ኪሳራ",
   "it_projects": "ፕሮጀክቶች",
-  "it_property": "ንብረቶች",
   "it_protect": "ዕቃዎቼን ጠብቅ",
   "it_protection": "ጥበቃ",
   "it_qr": "የሱቅ QR",
@@ -806,6 +809,7 @@
   "write_message": "መልእክት ይጻፉ",
   "wrong_code": "የተሳሳተ ኮድ። እንደገና ይሞክሩ።",
   "your_data_yours": "ውሂብዎ የእርስዎ ነው። በማንኛውም ጊዜ ወደ ውጭ ይላኩት።",
-  "your_phone": "የእርስዎ ስልክ ቁጥር"
+  "your_phone": "የእርስዎ ስልክ ቁጥር",
+  "it_property": "ንብረቶች"
  }
 }

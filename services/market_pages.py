@@ -13,6 +13,8 @@ from providers.connect import major_string
 
 HOST, LEAST = "shop.lynkomni.com", 5
 SWITCHES = ("search", "feed", "ai")
+FULL = ("picture", "text", "code")                 # what a complete item has besides its name and price: easier to find, never required
+OVER = ("received", "refused", "cancelled", "lapsed", "failed", "payment_failed")
 MAY = ("owner", "manager")
 # The names AI readers give themselves in a robots file, as they publish them.
 AI_READERS = ("Amazonbot", "Applebot-Extended", "Bytespider", "CCBot", "ChatGPT-User", "ClaudeBot", "Google-Extended", "GPTBot", "Meta-ExternalAgent", "PerplexityBot")
@@ -24,20 +26,41 @@ class MarketPages:
         s.on, s.deleted = {}, {}
 
     # ---- the seller's choices
-    def switch(s, m, role, name, on):
+    def switch(s, m, role, name, on, now=None):
         if role not in MAY: raise PermissionError("the owner or a manager decides this")
         if name not in SWITCHES: raise ValueError("unknown choice")
-        s.on.setdefault(m, dict.fromkeys(SWITCHES, False))[name] = bool(on); return dict(s.on[m])
+        if m in s.deleted: raise ValueError("deleted")
+        now_on = s.on.setdefault(m, dict.fromkeys(SWITCHES, False))
+        if now_on[name] != bool(on): now_on[name] = bool(on); s.p.cloud.signal(m, "ShopPublicSet", {"choice": name, "on": bool(on), "role": role}, now=now)
+        return dict(now_on)
+
+    def view(s, m, role):
+        """What the seller's screen shows: the address buyers see, the three choices and which live items could say more."""
+        if role not in MAY: raise PermissionError("the owner or a manager decides this")
+        live = sorted(s._live(m), key=lambda x: (x["name"], x["id"])); lacks = [(x, s.lacks(x)) for x in live]
+        return {"address": s.home(m), "on": {n: s._on(m, n) for n in SWITCHES}, "in_search": s.indexed(m), "feed": s.home(m).rstrip("/") + "/feed.xml" if s._on(m, "feed") else None,
+                "live": len(live), "complete": sum(not l for _, l in lacks), "lacks": [{"listing": x["id"], "name": x["name"], "lacks": l} for x, l in lacks if l],
+                "waiting": s._open(m)}
+
+    def lacks(s, x):
+        has = {"picture": bool(s.p.images.shown(x["merchant"], "product_photo", x["product"] or x["id"])), "text": bool(x["text"]), "code": bool(x.get("code"))}
+        return [k for k in FULL if not has[k]]
+
+    def _open(s, m):
+        """What buyers still wait for: orders, problems not settled and returns on their way."""
+        mine = lambda rows, over: sum(x["merchant"] == m and x["step"] not in over for x in rows.values()); ends = lambda k: [a for a, b in M.MARKET[k]["steps"].items() if not b]
+        return mine(s.k.orders, OVER) + mine(s.k.problems, ends("problems")) + mine(s.k.returns, ends("returns"))
 
     def _on(s, m, name): return s.on.get(m, {}).get(name, False) and m not in s.deleted
 
-    def delete(s, m, role, now=None):
-        """Deletes the Storefront for good. Refused while an order is open: buyers get what they paid for first."""
+    def delete(s, m, role, person, stepup_token, now=None):
+        """Deletes the Storefront for good, after the step-up card. Refused while a buyer still waits for something."""
         if role != "owner": raise PermissionError("only the owner deletes the Storefront")
-        if any(o["merchant"] == m and o["step"] not in ("received", "refused", "cancelled", "lapsed", "failed", "payment_failed") for o in s.k.orders.values()): raise ValueError("open_orders")
-        for x in s.k.listings.values():
-            if x["merchant"] == m: x["live"] = False
-        s.deleted[m] = s._handle(m)
+        if m in s.deleted: return
+        if s._open(m): raise ValueError("buyers_wait")
+        if not s.p.account.ways.step_up_valid(stepup_token, "storefront_delete", now=now, person=person): raise PermissionError("step_up")
+        s.k.close(m, now)
+        s.deleted[m] = s._handle(m); s.p.cloud.signal(m, "StorefrontDeleted", {"role": role}, now=now)
 
     # ---- addresses
     def _handle(s, m): return s.p.business.db.execute("select username from biz where lynkoid=?", (m,)).fetchone()[0]

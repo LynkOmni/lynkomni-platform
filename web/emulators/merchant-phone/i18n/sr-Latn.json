@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Nalog",
   "active": "Aktivno",
@@ -110,8 +110,8 @@
   "cf_assigned": "Dodeljeno meni",
   "cf_orders": "Porudžbine",
   "cf_unread": "Nepročitano",
-  "change": "Kusur",
-  "change_setting": "Kusur",
+  "change": "Promeni",
+  "change_setting": "Promeni",
   "change_with_globe": "Izaberite jezik i region u kontrolama pored telefona.",
   "charge": "Naplati",
   "chat_actions": "Radnje u razgovoru",
@@ -236,6 +236,7 @@
   "it_attendance": "Prisustvo",
   "it_audit_export": "Izvoz za reviziju",
   "it_automations": "Automatizacije",
+  "it_bookings": "Rezervacije",
   "it_books": "Knjige",
   "it_branches": "Filijale",
   "it_branches_devices": "Poslovnice i uređaji",
@@ -246,6 +247,7 @@
   "it_cards": "Kartice",
   "it_cash_book": "Blagajnički dnevnik",
   "it_cash_expected": "Gotovina koju bi trebalo da imate",
+  "it_checks": "Provere",
   "it_collect_code": "Kod paketa ili kod za preuzimanje",
   "it_commissions": "Provizije",
   "it_confirmed": "Potvrđeno",
@@ -265,6 +267,7 @@
   "it_drafts": "Nacrti",
   "it_driving": "Vozila",
   "it_evidence_packs": "Paketi dokaza",
+  "it_exchange": "Plati u inostranstvo",
   "it_expenses": "Troškovi",
   "it_export": "Izvoz",
   "it_failed": "Neuspelo",
@@ -301,6 +304,7 @@
   "it_online_shop": "Onlajn prodavnica",
   "it_outlets": "Prodajna mesta",
   "it_owed_to_me": "Duguju mi",
+  "it_own_apps": "Sopstvene aplikacije",
   "it_parcels": "Paketi na čekanju",
   "it_pay_links": "Linkovi za plaćanje",
   "it_pay_on_collection": "Plaćanje pri preuzimanju",
@@ -321,7 +325,6 @@
   "it_profit": "Dobit",
   "it_profit_loss": "Bilans uspeha",
   "it_projects": "Projekti",
-  "it_property": "Nekretnine",
   "it_protect": "Zaštiti moje stvari",
   "it_protection": "Zaštita",
   "it_qr": "QR kod prodavnice",
@@ -806,6 +809,7 @@
   "write_message": "Napišite poruku",
   "wrong_code": "Pogrešan kod. Pokušajte ponovo.",
   "your_data_yours": "Vaši podaci su vaši. Izvezite ih bilo kada.",
-  "your_phone": "Vaš broj telefona"
+  "your_phone": "Vaš broj telefona",
+  "it_property": "Nekretnine"
  }
 }

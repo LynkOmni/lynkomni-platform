@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "texts": {
+  "bc_m_bad": "Vé của bạn chưa được trả tiền. Hãy trả lại tại {address}",
+  "bc_m_hello": "Chào mừng! Cửa mở lúc 14:00.",
+  "bc_m_thanks": "Cảm ơn, hẹn gặp lại.",
+  "title": "LynkBooking"
+ }
+}

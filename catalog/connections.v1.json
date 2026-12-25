@@ -341,7 +341,7 @@
    "id": "chat-support",
    "from": "lynkchat",
    "to": "support",
-   "what": "A conversation becomes a support case (LOCASE-) only when someone opens one",
+   "what": "A conversation becomes a support case (LOCASE-) only when someone opens one; a request to LynkSupport is always a support ticket with that number",
    "events": [
     "CaseOpened"
    ],
@@ -365,7 +365,7 @@
    "id": "booking-checkout",
    "from": "lynkbooking",
    "to": "lynkcheckout",
-   "what": "Deposits and prepaid bookings through the provider; cash bookings confirm or release",
+   "what": "Deposits and prepaid bookings through the provider; cash bookings confirm or release; one booking paid by several people or by someone else",
    "events": [
     "BookingPaid"
    ],
@@ -438,11 +438,11 @@
    "from": "lynkschool",
    "to": "lynkacademy",
    "what": "One list of learners and classes; quiz and exam results come back as proposed marks the teacher confirms",
-   "events": [],
-   "planned_events": [
+   "events": [
     "ClassSynced",
     "MarkProposed"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "9B"
   },
@@ -451,10 +451,10 @@
    "from": "lynkschool",
    "to": "lynkinv",
    "what": "School fees become invoices paid through LynkCart or in cash",
-   "events": [],
-   "planned_events": [
+   "events": [
     "FeeInvoiced"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "9B"
   },
@@ -463,10 +463,10 @@
    "from": "lynkschool",
    "to": "lynkattend",
    "what": "Class attendance, and joining a live class, recorded in the register",
-   "events": [],
-   "planned_events": [
+   "events": [
     "LessonAttended"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "9B"
   },
@@ -768,6 +768,18 @@
    "planned_events": [],
    "consent": "person",
    "build_section": "8"
+  },
+  {
+   "id": "vote-chat",
+   "from": "lynkvote",
+   "to": "lynkchat",
+   "what": "An invitation to vote sent as a card: what is being voted on and until when; it opens the person's own ballot at vote.lynkomni.com, never the ballot itself",
+   "events": [
+    "ConversationCardSent"
+   ],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": "7"
   },
   {
    "id": "files-chat",
@@ -1181,7 +1193,9 @@
    "from": "lynkgate",
    "to": "lynkcctv",
    "what": "A lane reads plates with LynkCCTV's reader at no extra charge; no plate in any event",
-   "events": ["GatePassageRecorded"],
+   "events": [
+    "GatePassageRecorded"
+   ],
    "planned_events": [],
    "consent": "none",
    "build_section": "9"
@@ -1191,10 +1205,10 @@
    "from": "lynkattend",
    "to": "lynkcheck",
    "what": "Door checks (Face, Finger, IDCN), visitor ID and Was this you? ask the one check engine; the result goes back as passed, not passed or please check; proof of attendance carries a check code",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "7"
   },
@@ -1203,11 +1217,11 @@
    "from": "lynkqueue",
    "to": "lynkcheck",
    "what": "Check ticket asks the check engine; a ticket is used once; people who fail a check are sent to a help desk queue",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckResultRecorded",
     "CheckCodeUsed"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "7"
   },
@@ -1216,11 +1230,11 @@
    "from": "lynksurvey",
    "to": "lynkcheck",
    "what": "Verified survey results carry a check code; a corrected result shows Replaced with its reason",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckCodeIssued",
     "CheckCodeReplaced"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7"
   },
@@ -1229,10 +1243,10 @@
    "from": "lynkvote",
    "to": "lynkcheck",
    "what": "The voter roll match and the public results checking are reached from the one public check page; /voting/verify keeps its address",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckCodeIssued"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "7"
   },
@@ -1241,12 +1255,12 @@
    "from": "lynkhr",
    "to": "lynkcheck",
    "what": "New staff checks, right to work, first-day check, papers that expire, yearly re-check rounds, staff badges and access review rounds",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckRequested",
     "CheckResultRecorded",
     "CheckMarkRemoved"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "7"
   },
@@ -1255,11 +1269,11 @@
    "from": "lynkjobs",
    "to": "lynkcheck",
    "what": "Employer verification; candidate, reference, qualification and background checks and professional licences, a record check only where the law allows",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckRequested",
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "8B"
   },
@@ -1268,11 +1282,11 @@
    "from": "lynkproperty",
    "to": "lynkcheck",
    "what": "Landlord verification, tenant screening, lease check codes, property title checks and inspections",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckRequested",
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "9B"
   },
@@ -1281,12 +1295,12 @@
    "from": "lynkschool",
    "to": "lynkcheck",
    "what": "Verified school and teacher, child-safety clearance with the guardian's agreement first, certificates and results with check codes",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckRequested",
     "CheckResultRecorded",
     "CheckCodeIssued"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "9B"
   },
@@ -1295,10 +1309,10 @@
    "from": "lynkacademy",
    "to": "lynkcheck",
    "what": "Certificates and results carry check codes; the issuer directory; lessons on spotting fakes and the reviewer course",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckCodeIssued"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "7"
   },
@@ -1307,12 +1321,12 @@
    "from": "lynkbooking",
    "to": "lynkcheck",
    "what": "Verified LynkBooking businesses, tickets used once, travel sanctions screening through the partner, event staff and press passes",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckRequested",
     "CheckResultRecorded",
     "CheckCodeUsed"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "8"
   },
@@ -1321,11 +1335,11 @@
    "from": "lynkbet",
    "to": "lynkcheck",
    "what": "Check my ticket and age checks through the licensed partner",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckCodeUsed",
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "9"
   },
@@ -1334,11 +1348,11 @@
    "from": "lynkgate",
    "to": "lynkcheck",
    "what": "Passes checked once; cloned tag and fake plate flags arrive in the one Please check list, never an accusation",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckCodeUsed",
     "CheckFlagRaised"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "9"
   },
@@ -1347,11 +1361,11 @@
    "from": "lynkcctv",
    "to": "lynkcheck",
    "what": "Please check matches arrive in the one list; sealed clips carry where and when they were made",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckFlagRaised",
     "CheckCodeIssued"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "9"
   },
@@ -1360,11 +1374,11 @@
    "from": "lynkfiles",
    "to": "lynkcheck",
    "what": "Identity signatures, check codes on signed files, sealed bids and tenders, date proof and origin marks",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckCodeIssued",
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "7"
   },
@@ -1373,11 +1387,11 @@
    "from": "lynkinv",
    "to": "lynkcheck",
    "what": "Invoices, quotes, statements and credit notes carry a check code anyone can scan: real or not, who issued it, when, and whether it was changed, replaced or cancelled",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckCodeIssued",
     "CheckCodeReplaced"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "7"
   },
@@ -1386,10 +1400,10 @@
    "from": "lynkcheck",
    "to": "lynkacc",
    "what": "A partner check's fee, shown and agreed first, is booked in LynkAcc with LynkOmni's share; nothing is booked for a check the partner does not charge",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckFeeRecorded"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7"
   },
@@ -1398,11 +1412,11 @@
    "from": "lynkpos",
    "to": "lynkcheck",
    "what": "Receipts carry a check code checked online and offline; age-checked items ask the check engine",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckCodeIssued",
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "7"
   },
@@ -1411,10 +1425,10 @@
    "from": "lynkcheck",
    "to": "lynkcrm",
    "what": "A customer's or supplier's checks appear on the one timeline as results only; supplier and customer onboarding; supplier risk level with its reasons, never a score on a person",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7"
   },
@@ -1423,11 +1437,11 @@
    "from": "lynkstock",
    "to": "lynkcheck",
    "what": "Supplier checks, batch and recall papers, and a check code per item for genuine-product labels joined to batches and serials",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckCodeIssued",
     "CheckFlagRaised"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7"
   },
@@ -1436,11 +1450,11 @@
    "from": "lynkexchange",
    "to": "lynkcheck",
    "what": "The licensed partner's customer checks reused with the person's agreement; proof of exchange carries a check code",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckResultRecorded",
     "CheckCodeIssued"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "10"
   },
@@ -1449,10 +1463,10 @@
    "from": "lynkvcard",
    "to": "lynkcheck",
    "what": "The licensed issuer's customer check reused with the person's agreement each time",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "14"
   },
@@ -1461,10 +1475,10 @@
    "from": "lynkessential",
    "to": "lynkcheck",
    "what": "The holder's name check in Pay a provider and Is this agent real?",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "9"
   },
@@ -1473,11 +1487,11 @@
    "from": "lynkmpay",
    "to": "lynkcheck",
    "what": "Payout account in the business's own name through the partner; Still you before a payout change; flags sent to the partner",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckRequested",
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7"
   },
@@ -1486,12 +1500,12 @@
    "from": "lynkmotion_land",
    "to": "lynkcheck",
    "what": "Driver, vehicle paper and vehicle ownership checks; a rider whose paper expires stops getting orders on the day (engine side in section 7; the 7B screens follow build table 117.16)",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckRequested",
     "CheckResultRecorded",
     "CheckMarkRemoved"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "7"
   },
@@ -1500,10 +1514,10 @@
    "from": "lynktrace",
    "to": "lynkcheck",
    "what": "A checked hand-over at every step of a delivery and custody checks (engine side in section 7; the 7B screens follow build table 117.16)",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckCodeUsed"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "7"
   },
@@ -1512,11 +1526,11 @@
    "from": "lynkguard",
    "to": "lynkcheck",
    "what": "Vehicle and asset ownership checks through official registers and partners (engine side in section 7; the 7B screens follow build table 117.16)",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckRequested",
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7"
   },
@@ -1525,10 +1539,10 @@
    "from": "lynksentry",
    "to": "lynkcheck",
    "what": "I did not start this check and stolen-identity reports go to the safety desk (engine side in section 7; the 7B screens follow build table 117.16)",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckStoppedByPerson"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "7"
   },
@@ -1537,11 +1551,11 @@
    "from": "lynkchat",
    "to": "lynkcheck",
    "what": "Check request and result cards, the verified mark, PIN and link warnings, checking a code sent in a chat and the checked caller on calls",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckRequested",
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "7"
   },
@@ -1560,10 +1574,10 @@
    "from": "lynkcheck",
    "to": "lynkstat",
    "what": "Reports as counts only: time to pass, pass rates, where people drop out, cost per check, flags by reason; never a person",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7"
   },
@@ -1572,11 +1586,11 @@
    "from": "lynkdev",
    "to": "lynkcheck",
    "what": "The check API, webhooks, the Check button and SDK, test people for developers; developer apps and software helpers are checked before they act",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckRequested",
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "11"
   },
@@ -1605,10 +1619,10 @@
    "from": "lynkrewards",
    "to": "lynkcheck",
    "what": "Checked reviews: only from people who really bought or attended",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "7"
   },
@@ -1617,10 +1631,10 @@
    "from": "lynkproject",
    "to": "lynkcheck",
    "what": "Inspections booked as tasks and sealed tender files of a project",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckCodeIssued"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7"
   },
@@ -1797,7 +1811,7 @@
    "id": "booking-map",
    "from": "lynkbooking",
    "to": "lynkmap",
-   "what": "Bookings nearby, the way there and the right entrance",
+   "what": "Bookings nearby, the way there and the right entrance, and when to leave to be on time",
    "events": [
     "PlaceNameChanged"
    ],
@@ -1882,10 +1896,10 @@
    "from": "lynkcheck",
    "to": "lynkmap",
    "what": "A business changes its own place only after LynkCheck passed the claim",
-   "events": [],
-   "planned_events": [
+   "events": [
     "CheckResultRecorded"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7"
   },
@@ -2005,19 +2019,6 @@
    "build_section": "7B"
   },
   {
-   "id": "vote-sentry",
-   "from": "lynkvote",
-   "to": "lynksentry",
-   "what": "The people working at polling places and carrying election material say they are fine at set times; someone not heard from becomes an incident. Never where they are, and never anything about a voter or a ballot",
-   "events": [
-    "SentryIncidentOpened",
-    "SentryIncidentClosed"
-   ],
-   "planned_events": [],
-   "consent": "person",
-   "build_section": "7B"
-  },
-  {
    "id": "sentry-chat",
    "from": "lynksentry",
    "to": "lynkchat",
@@ -2029,6 +2030,55 @@
    ],
    "planned_events": [],
    "consent": "merchant",
+   "build_section": "7B"
+  },
+  {
+   "id": "supportdesk-chat",
+   "from": "lynkchat",
+   "to": "lynksupport",
+   "what": "A customer's conversation becomes a ticket of the business's own help desk when someone opens one, with its words staying in LynkChat",
+   "events": [
+    "CaseOpened"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 6
+  },
+  {
+   "id": "supportdesk-crm",
+   "from": "lynksupport",
+   "to": "lynkcrm",
+   "what": "Tickets on the customer's own timeline; both use one case engine, so nothing is kept twice",
+   "events": [
+    "CaseOpened"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 6
+  },
+  {
+   "id": "supportdesk-stat",
+   "from": "lynksupport",
+   "to": "lynkstat",
+   "what": "Tickets, answer times and ratings as totals only, nothing below 5",
+   "events": [
+    "CaseOpened"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 6
+  },
+  {
+   "id": "vote-sentry",
+   "from": "lynkvote",
+   "to": "lynksentry",
+   "what": "The people working at polling places and carrying election material say they are fine at set times; someone not heard from becomes an incident. Never where they are, and never anything about a voter or a ballot",
+   "events": [
+    "SentryIncidentOpened",
+    "SentryIncidentClosed"
+   ],
+   "planned_events": [],
+   "consent": "person",
    "build_section": "7B"
   }
  ],

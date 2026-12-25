@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "6ef99d54f9503de83dbdd96fa4fd415c54711fb20b1af4b7efb5dc60722f7d64",
  "texts": {
   "seo_desc_www-about": "LynkOmni yana taimaka maka gudanar da kasuwancinka, kuɗinka da rayuwarka, duka daga manhaja ɗaya, a intanet ko babu. CruxOmni Group ne ke ƙera shi.",
   "seo_desc_www-about-facts": "Kowace lamba a wannan shafi ta fito ne daga bayananmu. Za ku iya kawo maganar wannan shafi.",
@@ -339,6 +339,7 @@
   "ws_ck_map_areas": "Yankunan taswira da ka ajiye don lokacin da babu intanet",
   "ws_ck_map_mine": "Wurarenka da jerinka a taswira",
   "ws_ck_menu_pins": "Abubuwan da kuka maƙala a cikin dogayen menu",
+  "ws_ck_menu_recent": "Ko menu suna nuna abin da ka buɗe kwanan nan",
   "ws_ck_menu_seen": "Ko kun rufe sanarwar menu daga A zuwa Z da ɗigoginta",
   "ws_ck_names_brackets": "Ko kalmomi masu sauƙi za su zauna kusa da sunayen kaya",
   "ws_ck_names_device": "Zaɓin guda, wanda mai kasuwanci ya saita don na'urar kasuwanci",

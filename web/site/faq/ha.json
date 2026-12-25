@@ -104,7 +104,7 @@
    "name": "Ta yaya zan kai ga mutum?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Buɗe tambaya a nan ka zaɓi Har yanzu ina bukatar taimako. Abin da ka tambaya da abin da ka karanta suna tafiya tare da kai."
+    "text": "Buɗe tambaya a nan ka zaɓi Har yanzu kana bukatar taimako. Abin da ka tambaya da abin da ka karanta suna tafiya tare da kai."
    }
   },
   {
@@ -240,7 +240,7 @@
    "name": "Yaya zan kai rahoton talla?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Zaɓi Kai rahoton wannan talla a ƙarƙashinsa ka faɗi dalili."
+    "text": "Zaɓi Ba da rahoton wannan talla a ƙarƙashinsa ka faɗi dalili."
    }
   },
   {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ff9f0009ab446ec6e977cab2cfb7759d4dcba97a607d86852fc3a8033923af56",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Tài khoản",
   "active": "Đang hoạt động",
@@ -236,6 +236,7 @@
   "it_attendance": "Chấm công",
   "it_audit_export": "Xuất dữ liệu kiểm toán",
   "it_automations": "Tự động hóa",
+  "it_bookings": "Các lượt đặt",
   "it_books": "Sổ sách",
   "it_branches": "Chi nhánh",
   "it_branches_devices": "Chi nhánh và thiết bị",
@@ -246,6 +247,7 @@
   "it_cards": "Thẻ",
   "it_cash_book": "Sổ quỹ",
   "it_cash_expected": "Tiền mặt cần có",
+  "it_checks": "Kiểm tra",
   "it_collect_code": "Mã bưu kiện hoặc Collect Pass",
   "it_commissions": "Hoa hồng",
   "it_confirmed": "Đã xác nhận",
@@ -265,6 +267,7 @@
   "it_drafts": "Bản nháp",
   "it_driving": "Xe",
   "it_evidence_packs": "Gói bằng chứng",
+  "it_exchange": "Trả tiền ra nước ngoài",
   "it_expenses": "Chi phí",
   "it_export": "Xuất",
   "it_failed": "Thất bại",
@@ -301,6 +304,7 @@
   "it_online_shop": "Cửa hàng trực tuyến",
   "it_outlets": "Điểm bán",
   "it_owed_to_me": "Người khác nợ tôi",
+  "it_own_apps": "Ứng dụng riêng",
   "it_parcels": "Bưu kiện đang chờ",
   "it_pay_links": "Liên kết thanh toán",
   "it_pay_on_collection": "Trả tiền khi nhận",
@@ -321,7 +325,6 @@
   "it_profit": "Lợi nhuận",
   "it_profit_loss": "Lãi và lỗ",
   "it_projects": "Dự án",
-  "it_property": "Bất động sản",
   "it_protect": "Bảo vệ đồ của tôi",
   "it_protection": "Bảo vệ",
   "it_qr": "Mã QR cửa hàng",
@@ -806,6 +809,7 @@
   "write_message": "Viết tin nhắn",
   "wrong_code": "Sai mã. Thử lại.",
   "your_data_yours": "Dữ liệu là của bạn. Hãy xuất bất cứ lúc nào.",
-  "your_phone": "Số điện thoại của bạn"
+  "your_phone": "Số điện thoại của bạn",
+  "it_property": "Bất động sản"
  }
 }

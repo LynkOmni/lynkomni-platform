@@ -13,7 +13,6 @@ import { outLinkHtml } from "./outlink.js";
 import { PERSON } from "./person.generated.js";
 import { personPlaceOf } from "./personscan.js";
 import type { CodeRead, PayStep } from "./personscan.js";
-import { readQr } from "./qrread.js";
 
 const pnEsc = (s: string): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export interface PersonLook { t: T; icon: Icon; lang: string }
@@ -39,7 +38,7 @@ export function placeMenuHtml(look: PersonLook, o: { page: string; look: "row" |
 }
 
 export interface ScanView { text: string; read: CodeRead | null; camera: "off" | "on" | "none"; online: boolean; samples: readonly { kind: string; text: string }[] }
-const SCAN_ICON: Record<string, string> = { pay: "ui-pay-card", collect: "ui-cart", join_queue: "product-queue", connect_emulator: "ui-grid", open: "ui-globe" };
+const SCAN_ICON: Record<string, string> = { pay: "ui-pay-card", collect: "ui-cart", join_queue: "product-queue", connect_emulator: "ui-grid", open_ballot: "product-vote", gift: "ui-pay-wallet", shop_trip: "ui-cart", open: "ui-globe" };
 
 function readHtml(look: PersonLook, v: ScanView): string {
   const { t } = look, r = v.read;
@@ -81,31 +80,4 @@ export function payHtml(look: PersonLook, v: PayView): string {
     : v.step === "done" ? `${noticeHtml(t, { level: "success", text: t("pn_pay_done"), ...(v.when ? { how: v.when } : {}) })}<div class="actions">${back}</div>`
     : `${noticeHtml(t, { level: "error", text: t("pn_pay_failed"), fix: { label: t("fd_try_again"), act: "pay:again" } })}<div class="actions">${back}</div>`;
   return `<div class="card pn-pay">${who}${step}</div>`;
-}
-
-/** Looks at the open camera four times a second until it reads a code: with the browser's own reader where there is one, otherwise with
- *  LynkOmni's (ts/src/qrread.ts), so Scan works in every browser. Returns how to stop. Nothing the camera sees is kept or sent. */
-export function watchCode(video: () => HTMLVideoElement | null, found: (text: string) => void): () => void {
-  type Reader = { detect(v: HTMLVideoElement): Promise<{ rawValue: string }[]> };
-  const R = (globalThis as unknown as { BarcodeDetector?: new (o: { formats: string[] }) => Reader }).BarcodeDetector;
-  let on = true, reader: Reader | null = null;
-  try { reader = R ? new R({ formats: ["qr_code"] }) : null; } catch { reader = null; }
-  const canvas = document.createElement("canvas"), pen = canvas.getContext("2d", { willReadFrequently: true });
-  const own = (v: HTMLVideoElement): string | null => {
-    const side = Math.min(v.videoWidth, v.videoHeight), px = Math.min(480, side);
-    if (!side || !pen) return null;
-    canvas.width = canvas.height = px;
-    pen.drawImage(v, (v.videoWidth - side) / 2, (v.videoHeight - side) / 2, side, side, 0, 0, px, px);
-    return readQr(pen.getImageData(0, 0, px, px));
-  };
-  const look = async (): Promise<void> => {
-    if (!on) return;
-    const v = video();
-    let hit: string | null | undefined = null;
-    if (v) { try { hit = reader ? (await reader.detect(v))[0]?.rawValue : own(v); } catch { reader = null; } }   // the browser's reader failed: LynkOmni's takes over
-    if (hit && on) { on = false; found(hit); return; }
-    if (on) window.setTimeout(() => void look(), 250);
-  };
-  void look();
-  return () => { on = false; };
 }
