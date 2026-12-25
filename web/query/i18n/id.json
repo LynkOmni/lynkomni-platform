@@ -7,7 +7,7 @@
  "source_sha256": "8da38d58eb6efbaf7b2ee0355becbff9815a0c28064b5d823f50acdaab3e2590",
  "texts": {
   "qy_ad_do": "Buat draf iklan",
-  "qy_ad_need": "Belum ada data. Di halaman pengaturan, masukkan daftar kata dengan harga klik, dan ketik berapa dari 100 pencarian yang menghasilkan klik.",
+  "qy_ad_need": "Belum ada data. Di halaman “Penyiapan”, masukkan daftar kata dengan harga klik, dan ketik berapa dari 100 pencarian yang menghasilkan klik.",
   "qy_add": "Tambahkan ini ke situs Anda",
   "qy_add_code": "Kode untuk ditempel",
   "qy_add_sub": "Tempelkan ini sekali. Anda mendapat penghitung pengunjung dan kotak pencarian dengan gaya situs Anda.",
@@ -543,7 +543,7 @@
   "qy_said_client": "Klien ditambahkan.",
   "qy_said_corrected": "Dicatat. Dua minggu lagi Anda diingatkan untuk bertanya kembali.",
   "qy_said_file": "Kata yang dimasukkan: {n}. Lihat di halaman “Kata”.",
-  "qy_said_fix_ask": "LynkAssist sedang menulis. Anda menemukannya di halaman persetujuan.",
+  "qy_said_fix_ask": "LynkAssist sedang menulis. Anda menemukannya di halaman “Untuk disetujui”.",
   "qy_said_follow": "Kata baru yang dipantau: {a}. Tidak muat di paket Anda: {b}.",
   "qy_said_goal": "Target ditetapkan. Lihat di halaman “Beranda”.",
   "qy_said_goal_out": "Target dihapus.",

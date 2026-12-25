@@ -543,7 +543,7 @@
   "qy_said_client": "Az ügyfél bekerült.",
   "qy_said_corrected": "Feljegyezve. Két hét múlva emlékeztetjük, hogy kérdezze meg újra.",
   "qy_said_file": "Behozott szavak: {n}. A(z) „Szavak” oldalon látja őket.",
-  "qy_said_fix_ask": "A LynkAssist megírja. A jóváhagyások oldalán találja.",
+  "qy_said_fix_ask": "A LynkAssist megírja. A szöveget a(z) „Jóváhagyásra vár” oldalon találja.",
   "qy_said_follow": "Új követett szavak: {a}. Nem fért a csomagjába: {b}.",
   "qy_said_goal": "A cél ki van tűzve. A(z) „Kezdőlap” oldalon látja.",
   "qy_said_goal_out": "A cél eltávolítva.",

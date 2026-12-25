@@ -543,7 +543,7 @@
   "qy_said_client": "Cliente aggiunto.",
   "qy_said_corrected": "Annotato. Tra due settimane Le ricorderemo di chiedere di nuovo.",
   "qy_said_file": "Parole inserite: {n}. Le vede nella pagina «Parole».",
-  "qy_said_fix_ask": "LynkAssist lo scrive. Lo troverà nella pagina delle approvazioni.",
+  "qy_said_fix_ask": "LynkAssist lo scrive. Lo troverà nella pagina «Da approvare».",
   "qy_said_follow": "Nuove parole seguite: {a}. Senza spazio nel Suo piano: {b}.",
   "qy_said_goal": "Obiettivo fissato. Lo vede nella pagina «Home».",
   "qy_said_goal_out": "Obiettivo tolto.",
