@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from core import channels as C, interfaces as I
 
-EN = json.load(open(os.path.join(ROOT, "web", "pos", "strings.en.json"), encoding="utf-8"))
+EN = {**json.load(open(os.path.join(ROOT, "web", "emulators", "button-phone", "strings.en.json"), encoding="utf-8")), **json.load(open(os.path.join(ROOT, "web", "pos", "strings.en.json"), encoding="utf-8"))}
 CTX = {"products": [["Cooking oil 1 L", "12,500", "2"], ["Sugar 1 kg", "1,400", "6"], ["Rice 1 kg", "1,500", "24"], ["Bread", "1,000", "12"], ["Soap", "500", "18"]],
        "today": [14, "42,000"], "receipt": "BP-14", "pin_ok": lambda t: t == "1234"}
 
@@ -20,6 +20,13 @@ class Channels(unittest.TestCase):
             st = {"screen": scr, "prod": 0, "qty": 999}
             text = C.render(C.page(st, CTX), EN)
             self.assertLessEqual(len(text), C.USSD_MAX, f"{scr}: {len(text)} characters")
+
+    def test_an_idea_in_a_few_words(self):
+        """FEEDBACK UPDATE 115.2: line 5 of the menu, and "5 <words>" by text. Digits alone are not an idea; at most 160 characters go."""
+        st, _, _ = C.step(C.start(), "5", CTX); self.assertEqual(st["screen"], "suggest")
+        for x in ("12", "ab", "", "?"): self.assertEqual(C.step(st, x, CTX), (st, False, None))
+        end, ends, action = C.step(st, "  Make   the text bigger ", CTX); self.assertEqual((end["screen"], ends, action), ("suggested", True, {"suggest": "Make the text bigger"})); self.assertEqual(C.step(st, "0", CTX)[0], C.start())
+        self.assertEqual(C.parse_sms("5 Bigger text"), {"command": "suggest", "text": "Bigger text"}); self.assertEqual(C.parse_sms("5"), {"command": "suggest"}); self.assertEqual(len(C.idea("a" * 500)), 160)
 
     def test_a_sale_needs_the_pin_and_a_wrong_pin_records_nothing(self):
         st = C.start()
