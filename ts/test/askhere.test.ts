@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { AH_MAX, AskHere, ahSample } from "../src/askhere.js";
-import type { AhLook } from "../src/askhere.js";
+import { AH_MAX, AskHere, ahPlaces, ahSample } from "../src/askhere.js";
+import type { AhLook, AhPlace } from "../src/askhere.js";
 
 const root = new URL("../../../web/askhere/", import.meta.url), en = JSON.parse(readFileSync(new URL("strings.en.json", root), "utf8")) as Record<string, string>;
 const texts: Record<string, Record<string, string>> = { en, ...Object.fromEntries(existsSync(new URL("i18n/", root)) ? readdirSync(new URL("i18n/", root)).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(new URL(`i18n/${f}`, root), "utf8")).texts]) : []) };
@@ -23,4 +23,12 @@ test("never an invented answer, and nothing anybody typed in a note", () => {
 });
 test("a language the business has not written goes to a person; the box is bounded and safe", () => {
   const { a, at } = make(); at.lang = "xx"; a.ask("toilet"); assert.deepEqual(a.state, { on: "person", reason: "language", urgent: false }); at.lang = "en"; a.clear(); a.input("ah:q", "x".repeat(900)); assert.equal(a.typed.length, AH_MAX); a.input("ah:q", `"><img src=x>`); assert.doesNotMatch(a.html(L), /<img/); a.act("ah:card:nope"); assert.equal(a.state.on, "start");
+});
+
+test("the helper finds the way on this device, in scripts with and without spaces, and a word every place shares says nothing", () => {
+  const P = (l: string[]): AhPlace[] => l.map((label, i) => ({ act: `go:${i}`, label, icon: "" })), acts = (q: string, l: string[], lang: string): string[] => ahPlaces(q, P(l), lang).map((x) => x.label);
+  const en = ["Check in or out", "Take a ticket", "Give your opinion", "Track an order"];
+  assert.deepEqual(acts("Where do I get tickets?", en, "en"), ["Take a ticket"]); assert.deepEqual(acts("my ORDER please", en, "en"), ["Track an order"]); assert.deepEqual(acts("What is the weather?", en, "en"), []);
+  assert.deepEqual(acts("où est mon numéro", ["Prendre un numero", "Donner votre avis", "Suivre une commande"], "fr"), ["Prendre un numero"]); assert.deepEqual(acts("我的订单在哪里", ["取号", "跟踪订单", "提意见"], "zh-Hans"), ["跟踪订单"]);
+  assert.deepEqual(acts("kiosk", ["kiosk one", "kiosk two", "kiosk three"], "en"), []);
 });

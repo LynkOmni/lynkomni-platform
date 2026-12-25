@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NVNHjI3mfYktz/MANnyUgmU8O/3hHHUQtglEl77VUrM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-WHqvo0AxyRddkHSDa8d0NDOmRbXVEdhEcCTCJMc+MHw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkDScreen</title>
 <meta name="description" content="Interactive emulator of LynkDScreen, the main calling screen of LynkQueue: the tickets being called and their counters, the chime and the voice, back soon, how many are waiting and the QR code to join, with or without internet.">
@@ -616,7 +616,7 @@ body { margin: 0; min-height: 100vh; }
 .mw-n { flex: none; display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 50%; border: 2px solid var(--bg-surface); background: var(--text-primary); color: var(--bg-surface); font: 700 14px/1 var(--font-heading); } /* a round mark */
 .mw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; } .mw-list li { display: flex; align-items: center; gap: 10px; min-inline-size: 0; font-size: 16px; } .mw-list li span { min-inline-size: 0; } .mw-list strong { overflow-wrap: anywhere; } .mw-list small { display: block; font-size: 13px; color: var(--text-secondary); overflow-wrap: anywhere; }
 .mw-dot { flex: none; inline-size: 28px; block-size: 28px; border-radius: 50%; border: 5px solid var(--bg-surface); background: var(--brand-primary); box-shadow: 0 0 0 2px var(--brand-primary); transform: scale(.7); }
-.mw-help { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 14px; border-radius: var(--radius-card); background: var(--status-danger-bg); color: var(--status-danger-text); font-size: 18px; } .mw-help .ic { flex: none; inline-size: 24px; block-size: 24px; } .mw [data-unit="help"].mw-n, .mw [data-unit="help"] .mw-n { background: var(--status-danger-text); }
+.mw-help { font-size: 18px; font-weight: 600; margin: 0; } .mw [data-unit="help"].mw-n, .mw [data-unit="help"] .mw-n { background: var(--status-danger-text); }
 .tv[data-turn="sideways"] .mw { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(220px, 1fr) auto; } .mw-private { display: flex; align-items: center; gap: 10px; min-block-size: 44px; } .mw-private input { inline-size: 22px; block-size: 22px; flex: none; }
 
 /* The code to LynkOmni's suggestion form on shared screens (ts/src/ideasqr.ts): always dark on white, so every camera reads it; never on somebody's own phone. */
@@ -13328,6 +13328,7 @@ const MAP_WALL_SAMPLE = { "at": [-1284100, 36821900], "names": ["Processional Wa
 
 
 
+
 const WR = MAP_WALL;
 const MW_BY = new Intl.Collator("en", { numeric: true }); // 2 before 10
 const mwLetters = (s) => [...s.trim()].length, mwContact = (s) => /@|:\/\//.test(s) || [...s].filter((c) => /\p{Nd}/u.test(c)).length >= 7;
@@ -13380,7 +13381,7 @@ function mwUnitsHtml(w, L) {
     const { t } = L, v = w.view(L.now);
     if (!w.private)
         return `${mwHead(t("mw_vehicles"), L, L.place)}<p class="ab-none">${mwE(t("mw_rule"))}</p><footer class="ab-foot">${L.footer}</footer>`;
-    const alarm = v.all.filter((r) => r.state === "help").map((r) => `<p class="mw-help" role="alert">${L.icon("ui-warning")}<strong>${mwE(t("mw_help", { name: r.name }))}</strong></p>`).join("");
+    const alarm = v.all.filter((r) => r.state === "help").map((r) => `${noticeHtml(t, { level: "warning", text: t("mw_help", { name: r.name }), cls: "mw-help" })}`).join("");
     return `${mwHead(t("mw_vehicles"), L, L.place)}${L.online ? "" : `<p class="notice" role="status">${mwE(t("mw_offline"))}</p>`}${alarm}<div class="mw" data-wait-area data-shape="media">${mwMap(t("mw_vehicles"))}${v.rows.length ? `<ul class="mw-list" data-order="fixed" data-why="time_size">${v.rows.map((r) => `<li data-unit="${r.state}"><b class="mw-n">${L.digits(r.n)}</b><span><strong><bdi>${mwE(r.name)}</bdi></strong><small>${mwE(mwSay(r, L))}</small></span></li>`).join("")}</ul>` : `<p class="ab-none">${mwE(t("mw_none"))}</p>`}</div>
     <footer class="ab-foot">${v.pages > 1 ? `<span><bdi dir="ltr">${L.digits(v.page + 1)} / ${L.digits(v.pages)}</bdi></span>` : ""}${L.footer}</footer>`;
 }

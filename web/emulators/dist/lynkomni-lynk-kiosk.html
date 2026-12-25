@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1ivja6DrIdbD5KvhBtTeLLS3WQyMfTqw2JeyzhH+m2Y='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-mmWYlCEPcX4kZesJfrOLauAnltDC5HQHXumm4CSzujk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkKiosk</title>
 <meta name="description" content="Interactive emulator of LynkKiosk, the self-service kiosk: check in or out with LynkAttend, take a ticket with LynkQueue and give an answer with LynkSurvey, by touch or by buttons only, with or without internet.">
@@ -15934,23 +15934,45 @@ function easyAct(act) { if (act !== "ra-easy")
 
 const ahE = (x) => String(x).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const AH_MAX = 200;
+const ahFold = (s) => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+function ahWords(s, lang) {
+    const f = ahFold(s), S = Intl.Segmenter;
+    try {
+        if (S)
+            return [...new S(lang, { granularity: "word" }).segment(f)].filter((x) => x.isWordLike).map((x) => x.segment);
+    }
+    catch { /* a language the device does not know */ }
+    return f.split(/[^\p{L}\p{Nd}]+/u).filter(Boolean);
+}
+function ahPlaces(q, places, lang) {
+    const rows = places.map((p) => ({ p, w: new Set(ahWords(p.label, lang)) })), wide = (w) => /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}]/u.test(w), long = (w) => [...w].length >= (wide(w) ? 2 : 4);
+    const same = (a, b) => { if (a === b)
+        return true; const n = Math.min(a.length, b.length); return n >= 4 && a.slice(0, Math.max(4, n - 2)) === b.slice(0, Math.max(4, n - 2)); };
+    const ask = [...new Set(ahWords(q, lang))].filter(long).filter((w) => rows.filter((r) => [...r.w].some((x) => same(x, w))).length * 2 <= rows.length);
+    return rows.map((r, i) => ({ p: r.p, i, n: ask.filter((w) => [...r.w].some((x) => long(x) && same(x, w))).length })).filter((r) => r.n).sort((a, b) => b.n - a.n || a.i - b.i).slice(0, 3).map((r) => r.p);
+}
 class AskHere {
     p;
+    near = [];
     typed = "";
     state = { on: "start" };
     constructor(p) {
         this.p = p;
     }
-    clear() { this.typed = ""; this.state = { on: "start" }; }
+    clear() { this.typed = ""; this.near = []; this.state = { on: "start" }; }
     go(s) { this.state = s; if (s.on !== "start")
-        this.p.note(s.on === "answer" ? "answered" : s.on, s.on === "person" ? s.reason : ""); }
+        this.p.note(s.on === "answer" || s.on === "place" ? "answered" : s.on, s.on === "person" ? s.reason : s.on === "place" ? "place" : ""); }
     ask(text) {
         const q = [...text.trim()].slice(0, AH_MAX).join("");
         if (!q)
             return;
+        this.near = ahPlaces(q, this.p.places?.() ?? [], this.p.lang());
         const d = caDecide(this.p.pack(), q, this.p.lang());
+        const way = this.near.length > 0 && d.do === "person" && !d.urgent && d.reason !== "asked_person" && d.reason !== "person_topic";
         this.typed = "";
-        if (d.do === "answer")
+        if (way)
+            this.go({ on: "place" });
+        else if (d.do === "answer")
             this.go({ on: "answer", card: d.card });
         else if (d.do === "which")
             this.go({ on: "which", cards: d.cards });
@@ -15982,10 +16004,13 @@ class AskHere {
         const { t } = L, s = this.state, lang = this.p.lang(), cards = this.p.pack().cards.filter((c) => c.texts[lang]), label = `<p class="ah-label">${L.icon("ui-info")}<span>${ahE(t("ah_label"))}</span></p>`;
         const list = (ids) => `<div class="ah-list" data-order="alpha">${L.sort(cards.filter((c) => ids.includes(c.id)).map((c) => ({ id: c.id, label: c.texts[lang].ask[0] }))).map((c) => `<button type="button" class="kchoice" data-act="ah:card:${ahE(c.id)}" data-label="${ahE(c.label)}"><span><strong dir="auto">${ahE(c.label)}</strong></span></button>`).join("")}</div>`;
         const btn = (a, w, cls = "ghost") => `<button type="button" class="${cls}" data-act="${a}">${ahE(w)}</button>`, again = btn("ah:again", t("ah_other")), person = btn("ah:person", t("ah_person"));
+        const ways = this.near.map((p) => `<button type="button" class="kchoice" data-act="${ahE(p.act)}">${L.icon(p.icon)}<span><strong dir="auto">${ahE(p.label)}</strong></span></button>`).join(""), way = ways ? `<div class="ah-list" data-order="fixed" data-why="most_used">${ways}</div>` : "";
+        if (s.on === "place")
+            return `<div class="ah">${label}${way}${person}${again}</div>`;
         if (s.on === "answer") {
             const c = cards.find((x) => x.id === s.card);
             if (c)
-                return `<div class="ah">${label}<section class="ah-answer" role="status"><h3 dir="auto">${ahE(c.texts[lang].ask[0])}</h3><p dir="auto">${ahE(c.texts[lang].answer)}</p>${L.sample ? `<p class="sub">${ahE(t("ah_sample"))}</p>` : ""}${L.aloud?.("answer") ?? ""}</section>
+                return `<div class="ah">${label}<section class="ah-answer" role="status"><h3 dir="auto">${ahE(c.texts[lang].ask[0])}</h3><p dir="auto">${ahE(c.texts[lang].answer)}</p>${L.sample ? `<p class="sub">${ahE(t("ah_sample"))}</p>` : ""}${L.aloud?.("answer") ?? ""}</section>${way}
       <p class="ah-q">${ahE(t("ah_helped"))}</p><div class="ah-two">${btn("ah:yes", t("ah_yes"))}${btn("ah:no", t("ah_no"))}</div>${again}</div>`;
         }
         if (s.on === "which")
@@ -17870,7 +17895,8 @@ function staffDemo() {
 }
 const chatHtml = () => PL.html({ t, icon, chip, clock, reducedMotion: reducedMotion(), place: t("k_place") });
 const HELP_PACK = ahSample(Object.fromEntries(Object.keys(DATA.i18n).map((l) => [l, (k) => DATA.i18n[l]?.texts[k] ?? DATA.i18n["en"]?.texts[k] ?? k])));
-const ASK = new AskHere({ pack: () => HELP_PACK, lang: () => (DATA.i18n[S.lang] ? S.lang : "en"), note: (outcome, reason) => { LOG.emit("PlaceHelperAsked", { device_id: PH.att.deviceId, outcome, reason }); } });
+const KPLACES = [["go:door", "product-attend", "k_attend"], ["go:visitor", "ui-user", "vp_k_visitor"], ["go:tickets", "product-queue", "k_ticket"], ["go:answer", "product-survey", "k_answer"], ["go:track", "ui-qr", "kt_title"], ["go:real", "ui-check", "rh_title"], ["go:chat", "product-chat", "pl_title"], ["go:near", "product-map", "mp_h_near"]];
+const ASK = new AskHere({ pack: () => HELP_PACK, lang: () => (DATA.i18n[S.lang] ? S.lang : "en"), places: () => KPLACES.map(([a, i, w]) => ({ act: a, icon: i, label: t(w) })), note: (outcome, reason) => { LOG.emit("PlaceHelperAsked", { device_id: PH.att.deviceId, outcome, reason }); } });
 const ALOUD = new ReadAloud(() => draw());
 const askHtml = () => ASK.html({ t, icon: (id) => icon(id), sample: true, tickets: true, aloud: (id) => readAloudHtml(t, esc, ALOUD, id) + readAloudNote(t, ALOUD, id), sort: (r) => menuOrder(r, W.htmlLang()) });
 let ownLang = "en";
@@ -18052,7 +18078,7 @@ function panel() {
     const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
     const typePin = (pin) => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin)
         PH.att.doorDigit(d); };
-    stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "door-initials", "tickets", "ticket-taken", "answer", "answer-done", "near", "ask", "ask-answer", "ask-which", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "chat-file", "real", "real-passed", "real-fake", "real-none", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
+    stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "door-initials", "tickets", "ticket-taken", "answer", "answer-done", "near", "ask", "ask-answer", "ask-which", "ask-place", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "chat-file", "real", "real-passed", "real-fake", "real-none", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
         VE.state = "live";
         if (k === "welcome-screen" || k === "still-there") {
             S.mode = k === "still-there" ? "tickets" : "home";
@@ -18092,7 +18118,7 @@ function panel() {
             if (k === "real-passed")
                 RH.look("https://lynkomni.com/pricing");
             else if (k === "real-fake")
-                RH.look("https://lynkomn1.com/pay");
+                RH.look("lynkomn1.com/pay");
             else if (k === "real-none")
                 RH.look(t("k_welcome"));
         }
@@ -18111,6 +18137,8 @@ function panel() {
             ASK.clear();
             if (k === "ask-answer")
                 ASK.act("ah:card:s2");
+            else if (k === "ask-place")
+                ASK.ask(t("k_ticket"));
             else if (k === "ask-person")
                 ASK.act("ah:no");
             else if (k === "ask-which")
@@ -18216,7 +18244,7 @@ function main() {
         draw();
     } });
     $("#cam").addEventListener("click", () => { if (S.mode === "real") {
-        RH.look("https://lynkomn1.com/pay");
+        RH.look("lynkomn1.com/pay");
         draw();
         return;
     } if (S.mode === "track") {

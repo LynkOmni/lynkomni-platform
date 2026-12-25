@@ -1,6 +1,7 @@
 /** Map walls (build section 13, row 120.12): a map on a fixed screen that nobody touches. Two maps, never mixed: the place (You are here and
  *  what the business chose to show), and the vehicles, only on a screen no customer can see. Rules only in catalog/map-wall.v1.json; the
  *  map itself is drawn only by mapdraw.ts. A place is never made up: an old one says since when, a very old one leaves the screen. */
+import { noticeHtml } from "./errorbox.js";
 import { locDistanceM } from "./location.js";
 import type { LocPlace } from "./location.js";
 import { mpDraw, mpFit, mpProject } from "./mapdraw.js";
@@ -59,7 +60,7 @@ export const mwSay = (r: MwRow, L: Pick<MwLook, "t" | "clock">): string => (r.st
 /** The vehicles, only on a screen no customer can see. */
 export function mwUnitsHtml(w: LiveMapWall, L: MwLook): string {
   const { t } = L, v = w.view(L.now); if (!w.private) return `${mwHead(t("mw_vehicles"), L, L.place)}<p class="ab-none">${mwE(t("mw_rule"))}</p><footer class="ab-foot">${L.footer}</footer>`;
-  const alarm = v.all.filter((r) => r.state === "help").map((r) => `<p class="mw-help" role="alert">${L.icon("ui-warning")}<strong>${mwE(t("mw_help", { name: r.name }))}</strong></p>`).join("");
+  const alarm = v.all.filter((r) => r.state === "help").map((r) => `${noticeHtml(t, { level: "warning", text: t("mw_help", { name: r.name }), cls: "mw-help" })}`).join("");
   return `${mwHead(t("mw_vehicles"), L, L.place)}${L.online ? "" : `<p class="notice" role="status">${mwE(t("mw_offline"))}</p>`}${alarm}<div class="mw" data-wait-area data-shape="media">${mwMap(t("mw_vehicles"))}${v.rows.length ? `<ul class="mw-list" data-order="fixed" data-why="time_size">${v.rows.map((r) => `<li data-unit="${r.state}"><b class="mw-n">${L.digits(r.n)}</b><span><strong><bdi>${mwE(r.name)}</bdi></strong><small>${mwE(mwSay(r, L))}</small></span></li>`).join("")}</ul>` : `<p class="ab-none">${mwE(t("mw_none"))}</p>`}</div>
     <footer class="ab-foot">${v.pages > 1 ? `<span><bdi dir="ltr">${L.digits(v.page + 1)} / ${L.digits(v.pages)}</bdi></span>` : ""}${L.footer}</footer>`;
 }

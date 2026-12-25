@@ -18,7 +18,7 @@ test("only the organisation's own vehicles: never a worker, a person or a child,
 test("states by hand: help first, on the way, parked since, no report since; then gone after 12 hours, help stays", () => {
   const w = wall(); w.take(car("1", { at_ms: now - 6 * MIN }), now); w.take(car("2", { moving: false, since: now - 42 * MIN }), now); w.take(car("3"), now); w.take(car("4", { help: true, at_ms: now - 60 * MIN }), now);
   assert.deepEqual(w.view(now).all.map((r) => [r.name, r.state, (now - r.since) / MIN]), [["V4", "help", 60], ["V3", "moving", 0], ["V2", "parked", 42], ["V1", "silent", 6]]);
-  const h = mwUnitsHtml(w, L); assert.match(h, /mw_help\(V4\)/); assert.match(h, /mw_parked\(@42\)/); assert.match(h, /mw_silent\(@6\)/); assert.deepEqual(w.view(now + 13 * 3_600_000).all.map((r) => r.name), ["V4"]);
+  const h = mwUnitsHtml(w, L); assert.match(h, /mw_help\(V4\)/); assert.match(h, /data-level="warning"/); assert.match(h, /mw_parked\(@42\)/); assert.match(h, /mw_silent\(@6\)/); assert.deepEqual(w.view(now + 13 * 3_600_000).all.map((r) => r.name), ["V4"]);
 });
 test("an older word never replaces a newer one, and a stale 5 minutes is the edge", () => {
   const w = wall(); w.take(car("1", { moving: false }), now); assert.ok(!w.take(car("1", { at_ms: now - 1 }), now)); assert.equal(w.view(now + 5 * MIN).all[0]!.state, "parked"); assert.equal(w.view(now + 5 * MIN + 1).all[0]!.state, "silent");
