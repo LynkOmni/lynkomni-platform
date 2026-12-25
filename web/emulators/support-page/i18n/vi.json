@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"Khóa tất cả\" đăng xuất mọi thiết bị của bạn. Hãy báo cả ngân hàng và công an địa phương.",
   "sck_btn": "Sai rồi",
@@ -99,6 +99,8 @@
   "sup_offline": "Bạn đang ngoại tuyến. Những gì bạn viết được giữ lại và gửi khi bạn trực tuyến trở lại.",
   "sup_on": "Bật",
   "sup_place": "Bạn đứng thứ {n} trong hàng.",
+  "sup_plan": "Kế hoạch",
+  "sup_plan_done": "Xong",
   "sup_promise_closed": "LynkAssist trả lời ngay. Đội ngũ của chúng tôi hiện không có mặt, nên một người sẽ trả lời trước {when}.",
   "sup_promise_open": "LynkAssist trả lời ngay. Nếu bạn muốn gặp người hỗ trợ, họ trả lời trước {when}.",
   "sup_range": "Thời gian chờ thường từ {low} đến {high} phút.",

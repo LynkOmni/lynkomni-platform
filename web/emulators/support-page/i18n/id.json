@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"Kunci semua\" mengeluarkan semua perangkat Anda. Beri tahu juga bank Anda dan polisi setempat.",
   "sck_btn": "Itu salah",
@@ -99,6 +99,8 @@
   "sup_offline": "Anda sedang offline. Yang Anda tulis disimpan dan dikirim saat Anda online lagi.",
   "sup_on": "Aktif",
   "sup_place": "Anda nomor {n} dalam antrean.",
+  "sup_plan": "Rencana",
+  "sup_plan_done": "Selesai",
   "sup_promise_closed": "LynkAssist langsung menjawab. Tim kami sedang tidak ada, jadi seseorang menjawab paling lambat {when}.",
   "sup_promise_open": "LynkAssist langsung menjawab. Jika Anda meminta bicara dengan orang, ia menjawab paling lambat {when}.",
   "sup_range": "Waktu tunggu biasanya {low} sampai {high} menit.",

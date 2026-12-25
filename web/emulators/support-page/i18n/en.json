@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "Lock everything signs out all your devices. Tell your bank and the local police too.",
   "sck_btn": "That is wrong",
@@ -99,6 +99,8 @@
   "sup_offline": "You are offline. What you write is kept and sent when you are back online.",
   "sup_on": "On",
   "sup_place": "You are number {n} in line.",
+  "sup_plan": "The plan",
+  "sup_plan_done": "Done",
   "sup_promise_closed": "LynkAssist answers at once. Our team is away now, so a person answers by {when}.",
   "sup_promise_open": "LynkAssist answers at once. If you ask for a person, they answer by {when}.",
   "sup_range": "The wait is usually {low} to {high} minutes.",

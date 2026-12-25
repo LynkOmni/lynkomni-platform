@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"Kulle komai\" yana fitar da duk na’urorinka. Ka kuma sanar da bankinka da ’yan sandan yankinku.",
   "sck_btn": "Wannan kuskure ne",
@@ -99,6 +99,8 @@
   "sup_offline": "Ba ka kan layi. Ana adana abin da ka rubuta kuma a aika idan ka dawo kan layi.",
   "sup_on": "A kunne",
   "sup_place": "Kai ne lamba {n} a layi.",
+  "sup_plan": "Tsarin",
+  "sup_plan_done": "An gama",
   "sup_promise_closed": "LynkAssist yana amsawa nan take. Ƙungiyarmu ba ta nan yanzu, don haka mutum zai amsa kafin {when}.",
   "sup_promise_open": "LynkAssist yana amsawa nan take. Idan ka nemi mutum, zai amsa kafin {when}.",
   "sup_range": "Yawanci jira yana ɗaukar minti {low} zuwa {high}.",

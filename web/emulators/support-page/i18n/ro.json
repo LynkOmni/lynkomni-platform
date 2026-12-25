@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "„Blochează tot” vă deconectează toate dispozitivele. Anunțați și banca, și poliția locală.",
   "sck_btn": "Este greșit",
@@ -99,6 +99,8 @@
   "sup_offline": "Sunteți offline. Ce scrieți este păstrat și trimis când reveniți online.",
   "sup_on": "Pornit",
   "sup_place": "Sunteți numărul {n} la rând.",
+  "sup_plan": "Planul",
+  "sup_plan_done": "Gata",
   "sup_promise_closed": "LynkAssist răspunde imediat. Echipa noastră lipsește acum, așa că o persoană răspunde până la {when}.",
   "sup_promise_open": "LynkAssist răspunde imediat. Dacă cereți o persoană, aceasta răspunde până la {when}.",
   "sup_range": "Așteptarea este de obicei între {low} și {high} minute.",

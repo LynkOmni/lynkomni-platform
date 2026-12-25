@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"Alles vergrendelen\" logt al uw apparaten uit. Vertel het ook uw bank en de plaatselijke politie.",
   "sck_btn": "Dat klopt niet",
@@ -99,6 +99,8 @@
   "sup_offline": "U bent offline. Wat u schrijft, wordt bewaard en verzonden als u weer online bent.",
   "sup_on": "Aan",
   "sup_place": "U bent nummer {n} in de rij.",
+  "sup_plan": "Het plan",
+  "sup_plan_done": "Klaar",
   "sup_promise_closed": "LynkAssist antwoordt meteen. Ons team is nu afwezig, dus een persoon antwoordt uiterlijk {when}.",
   "sup_promise_open": "LynkAssist antwoordt meteen. Als u een persoon vraagt, antwoordt die uiterlijk {when}.",
   "sup_range": "De wachttijd is meestal {low} tot {high} minuten.",

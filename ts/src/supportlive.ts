@@ -51,7 +51,7 @@ export interface SuCase extends SuAsk {
   kept: boolean;                         // the lead has it to the end
   linked: string[]; voice: string | null; task: { until: number } | null;      // other tickets of the same matter; whose helper speaks for this one; work asked of another team
   experts: { who: string; until: number }[]; words: { by: string; until: number; kept: number | null }[];       // who was asked to look, and the helpers' own promises
-  money: (typeof SR.routing.money.states)[number] | null; reminded: number; review: { by: string; good: boolean; why: string; at: number } | null;
+  money: (typeof SR.routing.money.states)[number] | null; reminded: number; /** The short plan both sides see. */ plan: { text: string; done: number | null }[]; review: { by: string; good: boolean; why: string; at: number } | null;
   audit: { who: string; what: string; at: number; why: string }[];
 }
 export interface SuClock { target: number; elapsed: number; state: "running" | "at_risk" | "missed" | "met" | "paused"; due: number | null }
@@ -161,7 +161,7 @@ export class LiveSupport {
     if (x.issue && !this.known(x.issue)) return { ok: false, why: "issue" };
     const id = `case${++this.n}`, fast = suFast(x.topic);
     const c: SuCase = { ...x, text: x.text.trim(), id, ref: this.ref(), on: null, desk: suDesk(x), fast, step: "assistant", helper: null, messages: [{ from: "person", who: x.account, text: x.text.trim(), at: x.at, origin: id }],
-      tried: [], asked: null, answered: null, pauses: [], resolved: null, written: false, promise: null, into: null, after: null, incident: null, raised: false, pass: null, lines: [], with: [], found: null, kept: false, linked: [], voice: null, task: null, experts: [], words: [], money: null, reminded: 0, review: null, audit: [] };
+      tried: [], asked: null, answered: null, pauses: [], resolved: null, written: false, promise: null, into: null, after: null, incident: null, raised: false, pass: null, lines: [], with: [], found: null, kept: false, linked: [], voice: null, task: null, experts: [], words: [], money: null, reminded: 0, plan: [], review: null, audit: [] };
     this.cases.push(c); this.log(c, x.account, "opened", x.at);
     if (fast) this.person(id, x.at);
     return { ok: true, id };
@@ -524,6 +524,9 @@ export class LiveSupport {
   offer(account: string, kind: string, record: string): boolean { const k = `${account}|${kind}|${record}`; if (!(SR.help_first.kinds as readonly string[]).includes(kind) || this.offered.has(k)) return false; this.offered.set(k, "offered"); return true; }
   answerOffer(account: string, kind: string, record: string, yes: boolean): SuRes { const k = `${account}|${kind}|${record}`; if (this.offered.get(k) !== "offered") return { ok: false, why: "unknown" }; this.offered.set(k, yes ? "yes" : "no"); return { ok: true }; }
 
+  /** The helper's short plan for this ticket, in plain words; the person sees it move. At most six steps, and never a word that money is on its way too early. */
+  planStep(who: string, id: string, text: string, at: number): SuRes { const c = this.find(id); if (!c || c.helper !== who) return { ok: false, why: "not_yours" }; if (text.trim() === "") return { ok: false, why: "empty" }; if (c.plan.length >= 6) return { ok: false, why: "full" }; if (this.moneyClaim(c, text)) return { ok: false, why: "money_not_confirmed" }; c.plan.push({ text: text.trim(), done: null }); this.log(c, who, "plan", at); return { ok: true, id }; }
+  planDone(who: string, id: string, n: number, at: number): SuRes { const c = this.find(id), s = c?.plan[n]; if (!c || !s || c.helper !== who) return { ok: false, why: "not_yours" }; if (s.done !== null) return { ok: false, why: "step" }; s.done = at; return { ok: true, id }; }
   /** What the person sees of their own case: their step, their messages, never a note. */
   forPerson(account: string, id: string): { id: string; step: SuTrack; promise: number | null; messages: SuMessage[] } | null {
     let c = this.find(id); if (!c || c.account !== account) return null;

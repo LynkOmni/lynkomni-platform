@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "يسجّل «قفل كل شيء» الخروج من جميع أجهزتكم. وأخبروا أيضًا مصرفكم والشرطة المحلية.",
   "sck_btn": "هذا خطأ",
@@ -99,6 +99,8 @@
   "sup_offline": "أنت غير متصل. يُحفظ ما تكتبه ويُرسل عند عودتك إلى الاتصال.",
   "sup_on": "يعمل",
   "sup_place": "رقمك في الطابور {n}.",
+  "sup_plan": "الخطة",
+  "sup_plan_done": "تم",
   "sup_promise_closed": "يجيب LynkAssist فورًا. فريقنا غير متاح الآن، لذا سيجيب شخص قبل {when}.",
   "sup_promise_open": "يجيب LynkAssist فورًا. إذا طلبت شخصًا، فسيجيب قبل {when}.",
   "sup_range": "يكون الانتظار عادة من {low} إلى {high} دقيقة.",

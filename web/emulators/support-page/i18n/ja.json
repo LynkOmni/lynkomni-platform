@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "「すべてロック」で、すべての端末からサインアウトします。銀行と地元の警察にも知らせてください。",
   "sck_btn": "これは間違いです",
@@ -99,6 +99,8 @@
   "sup_offline": "オフラインです。書いた内容は保存され、オンラインに戻ると送信されます。",
   "sup_on": "オン",
   "sup_place": "あなたは {n} 番目です。",
+  "sup_plan": "計画",
+  "sup_plan_done": "完了",
   "sup_promise_closed": "LynkAssist がすぐに答えます。今はチームが不在のため、担当者は {when} までに答えます。",
   "sup_promise_open": "LynkAssist がすぐに答えます。担当者を希望すると、{when} までに担当者が答えます。",
   "sup_range": "待ち時間は通常 {low}～{high} 分です。",

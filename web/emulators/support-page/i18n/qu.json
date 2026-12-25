@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"Tukuyta llaviy\" llapan dispositivoykikunamanta lluqsichin. Bancoykimanpas llaqta policiamanpas willay.",
   "sck_btn": "Chayqa pantasqam",
@@ -99,6 +99,8 @@
   "sup_offline": "Mana tinkisqachu kachkanki. Qillqasqaykiqa waqaychakun, tinkikuptiykitaq apachikun.",
   "sup_on": "Hap'isqa",
   "sup_place": "Filapi {n} kaqmi kanki.",
+  "sup_plan": "Yuyaykuy",
+  "sup_plan_done": "Tukusqa",
   "sup_promise_closed": "LynkAssist chayllapuni kutichin. Huñuykuqa manam kunan kaypichu, chayrayku huk runa {when} ñawpaqta kutichinqa.",
   "sup_promise_open": "LynkAssist chayllapuni kutichin. Huk runata mañakuptiyki, {when} ñawpaqta kutichinqa.",
   "sup_range": "Suyayqa {low} manta {high} minutokamam aswanta.",

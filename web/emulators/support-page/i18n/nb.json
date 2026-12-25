@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "«Lås alt» logger ut alle enhetene dine. Si også fra til banken din og det lokale politiet.",
   "sck_btn": "Det er feil",
@@ -99,6 +99,8 @@
   "sup_offline": "Du er frakoblet. Det du skriver, blir lagret og sendt når du er på nett igjen.",
   "sup_on": "På",
   "sup_place": "Du er nummer {n} i køen.",
+  "sup_plan": "Planen",
+  "sup_plan_done": "Ferdig",
   "sup_promise_closed": "LynkAssist svarer med en gang. Teamet vårt er borte nå, så en person svarer innen {when}.",
   "sup_promise_open": "LynkAssist svarer med en gang. Hvis du ber om en person, svarer den innen {when}.",
   "sup_range": "Ventetiden er vanligvis {low} til {high} minutter.",

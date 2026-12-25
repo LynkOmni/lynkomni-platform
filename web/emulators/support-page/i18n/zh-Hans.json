@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "“全部锁定”会退出您的所有设备。也请告知您的银行和当地警方。",
   "sck_btn": "这不对",
@@ -99,6 +99,8 @@
   "sup_offline": "您处于离线状态。您写的内容会被保存，恢复在线后发送。",
   "sup_on": "开",
   "sup_place": "您排在第 {n} 位。",
+  "sup_plan": "计划",
+  "sup_plan_done": "完成",
   "sup_promise_closed": "LynkAssist 会立即回答。我们的团队现在不在，因此真人会在 {when} 前回答。",
   "sup_promise_open": "LynkAssist 会立即回答。如果您要求真人协助，对方会在 {when} 前回答。",
   "sup_range": "通常需要等待 {low} 到 {high} 分钟。",

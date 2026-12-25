@@ -101,7 +101,7 @@ function stage(k: Stage): void {
   }
   H.opened("ana", a, m(9, 56));
   if (k === "ticket_board") { H.helpers.push({ id: "bilal", desk: "technical", langs: ["en", S.lang], lead: false, online: true, last: 0 }); for (const [who, text, h] of [["grace", "sud_x_same", 7], ["dora", "sud_x_printer", 8]] as const) { const x = ask(who, text, m(h)); H.assign(m(h)); const by = H.find(x)!.helper; if (h === 7 && by) { H.say(by, x, t("sud_x_fix"), m(h, 5)); H.resolve(by, x, m(h, 6)); } } V.board2.on = true; }
-  if (k === "linked_tickets") { H.split("ana", a, [{ topic: "payments", text: t("sud_x_drawer") }, { topic: "billing", text: t("sud_x_same") }], m(9, 57)); H.helpers.push({ id: "bilal", desk: "payments", langs: ["en"], lead: false, online: true, last: 0 }); H.assign(m(9, 58)); H.askExpert("ana", a, "bilal", 30, m(9, 58)); H.giveWord("ana", a, m(11), m(9, 58)); }
+  if (k === "linked_tickets") { H.split("ana", a, [{ topic: "payments", text: t("sud_x_drawer") }, { topic: "billing", text: t("sud_x_same") }], m(9, 57)); H.helpers.push({ id: "bilal", desk: "payments", langs: ["en"], lead: false, online: true, last: 0 }); H.assign(m(9, 58)); H.askExpert("ana", a, "bilal", 30, m(9, 58)); H.giveWord("ana", a, m(11), m(9, 58)); H.planStep("ana", a, t("sup_plan_hint"), m(9, 58)); }
   if (k === "evening") V.now = m(19, 50);
   if (k === "offered" || k === "end_of_shift" || k === "team_board") teamDay(k, a, b);
   if (GATE.open && V.me === "sam") V.open = sudMine(H, "sam")[0]?.id ?? "";

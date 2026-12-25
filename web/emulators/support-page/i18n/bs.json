@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "„Zaključaj sve” odjavljuje sve vaše uređaje. Javite i svojoj banci i lokalnoj policiji.",
   "sck_btn": "To je pogrešno",
@@ -99,6 +99,8 @@
   "sup_offline": "Niste na mreži. Ono šta napišete čuva se i šalje kad ponovno budete na mreži.",
   "sup_on": "Uključeno",
   "sup_place": "Vi ste broj {n} u redu.",
+  "sup_plan": "Plan",
+  "sup_plan_done": "Gotovo",
   "sup_promise_closed": "LynkAssist odgovara odmah. Naš tim sada nije tu, pa osoba odgovara do {when}.",
   "sup_promise_open": "LynkAssist odgovara odmah. Ako zatražite osobu, ona odgovara do {when}.",
   "sup_range": "Obično se čeka od {low} do {high} minuta.",

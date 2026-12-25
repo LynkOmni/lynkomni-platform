@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "„Alles sperren“ meldet alle Ihre Geräte ab. Informieren Sie auch Ihre Bank und die örtliche Polizei.",
   "sck_btn": "Das ist falsch",
@@ -99,6 +99,8 @@
   "sup_offline": "Sie sind offline. Was Sie schreiben, wird gespeichert und gesendet, wenn Sie wieder online sind.",
   "sup_on": "An",
   "sup_place": "Sie sind Nummer {n} in der Reihe.",
+  "sup_plan": "Der Plan",
+  "sup_plan_done": "Erledigt",
   "sup_promise_closed": "LynkAssist antwortet sofort. Unser Team ist gerade nicht da, daher antwortet eine Person bis {when}.",
   "sup_promise_open": "LynkAssist antwortet sofort. Wenn Sie eine Person wünschen, antwortet sie bis {when}.",
   "sup_range": "Die Wartezeit beträgt meist {low} bis {high} Minuten.",

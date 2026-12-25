@@ -467,6 +467,7 @@ DEVICES = {
     "help-center": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
     "map-app": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),              # MAP
     "support-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 6
+    "support-own":  (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # SUPPORT part 2
     "safety-page":  (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 6
     "support-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # build section 6: the support team's desk
     "control-center": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # build section 12: LynkOmni's Control Center

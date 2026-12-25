@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"Lås allt\" loggar ut alla dina enheter. Berätta också för din bank och den lokala polisen.",
   "sck_btn": "Det är fel",
@@ -99,6 +99,8 @@
   "sup_offline": "Du är offline. Det du skriver sparas och skickas när du är online igen.",
   "sup_on": "På",
   "sup_place": "Du är nummer {n} i kön.",
+  "sup_plan": "Planen",
+  "sup_plan_done": "Klart",
   "sup_promise_closed": "LynkAssist svarar direkt. Vårt team är borta just nu, så en person svarar senast {when}.",
   "sup_promise_open": "LynkAssist svarar direkt. Om du ber om en person svarar den senast {when}.",
   "sup_range": "Väntan är oftast {low} till {high} minuter.",

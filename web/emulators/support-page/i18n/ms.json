@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"Kunci semua\" mengeluarkan semua peranti anda. Beritahu juga bank anda dan polis tempatan.",
   "sck_btn": "Itu salah",
@@ -99,6 +99,8 @@
   "sup_offline": "Anda di luar talian. Apa yang anda tulis disimpan dan dihantar apabila anda kembali dalam talian.",
   "sup_on": "Hidup",
   "sup_place": "Anda nombor {n} dalam giliran.",
+  "sup_plan": "Pelan",
+  "sup_plan_done": "Selesai",
   "sup_promise_closed": "LynkAssist menjawab serta-merta. Pasukan kami tiada sekarang, jadi seorang petugas menjawab selewat-lewatnya {when}.",
   "sup_promise_open": "LynkAssist menjawab serta-merta. Jika anda meminta seorang petugas, dia menjawab selewat-lewatnya {when}.",
   "sup_range": "Masa menunggu biasanya {low} hingga {high} minit.",

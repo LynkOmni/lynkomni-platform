@@ -146,5 +146,7 @@
  "sud_no": "Support ticket {id}",
  "sup_find": "Search",
  "sup_all": "All",
- "sup_no_match": "No results. Try other words."
+ "sup_no_match": "No results. Try other words.",
+ "sup_plan": "The plan",
+ "sup_plan_done": "Done"
 }

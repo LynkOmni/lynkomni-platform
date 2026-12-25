@@ -15,9 +15,9 @@ import type { Notice } from "./errorbox.js";
 /** A step in the staff's words: they wait for the customer, not for themselves. */
 const tbStep = (c: SuCase): string => (c.step === "waiting_for_person" ? "sud_s_customer" : sfStep(c));
 export interface TbFilter { topic: string; country: string; lang: string; step: string; words: string; urgent: boolean }
-export interface TbState { on: boolean; f: TbFilter; views: TbFilter[]; tool: "" | "side" | "expert"; side: { topic: string; text: string }; expert: string; review: Record<string, string> }
+export interface TbState { on: boolean; f: TbFilter; views: TbFilter[]; tool: "" | "side" | "expert"; side: { topic: string; text: string }; expert: string; review: Record<string, string>; step: string }
 const TB_ALL: TbFilter = { topic: "", country: "", lang: "", step: "", words: "", urgent: false };
-export const newTbState = (): TbState => ({ on: false, f: { ...TB_ALL }, views: [], tool: "", side: { topic: "", text: "" }, expert: "", review: {} });
+export const newTbState = (): TbState => ({ on: false, f: { ...TB_ALL }, views: [], tool: "", side: { topic: "", text: "" }, expert: "", review: {}, step: "" });
 
 /** The tickets of this person's desk that fit every filter, urgent and soonest promise first, solved ones last. */
 export function tbRows(H: LiveSupport, me: string, f: TbFilter): SuCase[] {
@@ -55,8 +55,10 @@ export function ticketToolsHtml(H: LiveSupport, L: SudLook, st: SudState, c: SuC
     <label class="field" for="tbSide"><span>${esc(t("sud_side_text"))}</span><input id="tbSide" data-in="sud:side:text" value="${esc(B.side.text)}" placeholder="${esc(t("sud_side_hint"))}" autocomplete="off"></label><div class="sud-acts">${tbBtn(L, "sud:sidego", "sud_side", "")}${tbBtn(L, "sud:tool:", "sul_stay")}</div></article>`;
   const people = H.helpers.filter((h) => h.online && h.desk !== c.desk && !SUPPORT_RULES.desks.find((d) => d.id === h.desk && "restricted" in d));
   const expert = B.tool !== "expert" ? "" : `<article class="sud-block"><h3>${esc(t("sud_expert"))}</h3>${tbSel(L, "tbExpert", "sud:expertwho", "sul_to", B.expert, [{ value: "", label: t("sul_choose") }, ...people.map((h) => ({ value: h.id, label: L.name(h.id) }))])}<div class="sud-acts">${tbBtn(L, "sud:expertgo", "sud_expert", "")}${tbBtn(L, "sud:tool:", "sul_stay")}</div></article>`;
+  const plan = `<article class="sud-block"><h3>${esc(t("sup_plan"))}</h3>${c.plan.length ? `<ol class="tb-plan" data-order="fixed" data-why="steps">${c.plan.map((s, i) => `<li><span dir="auto">${esc(s.text)}</span> ${s.done !== null ? `<strong>${esc(t("sup_plan_done"))}</strong>` : tbBtn(L, `sud:plandone:${i}`, "sup_plan_done")}</li>`).join("")}</ol>` : ""}
+    <label class="field" for="tbStepNew"><span>${esc(t("sup_plan_next"))}</span><input id="tbStepNew" data-in="sud:step" value="${esc(B.step)}" placeholder="${esc(t("sup_plan_hint"))}" autocomplete="off"></label>${tbBtn(L, "sud:planadd", "sup_plan_add")}</article>`;
   return `${money}${word ? `<p class="sud-only">${esc(t("sud_word_on", { time: L.when(word.until) }))}</p>` : ""}${looking.map((e) => `<p class="sud-only">${esc(t("sud_expert_ok", { name: L.name(e.who), time: L.when(e.until) }))}</p>`).join("")}
-    <div class="sud-acts">${B.tool ? "" : `${tbBtn(L, "sud:tool:side", "sud_side")}${people.length ? tbBtn(L, "sud:tool:expert", "sud_expert") : ""}`}${word ? "" : tbBtn(L, "sud:word", "sud_word")}${!c.money && (c.topic === "payments" || c.topic === "billing" || c.topic === "orders") ? tbBtn(L, "sud:refund", "sud_refund") : ""}</div>${side}${expert}${linked}`;
+    <div class="sud-acts">${B.tool ? "" : `${tbBtn(L, "sud:tool:side", "sud_side")}${people.length ? tbBtn(L, "sud:tool:expert", "sud_expert") : ""}`}${word ? "" : tbBtn(L, "sud:word", "sud_word")}${!c.money && (c.topic === "payments" || c.topic === "billing" || c.topic === "orders") ? tbBtn(L, "sud:refund", "sud_refund") : ""}</div>${side}${expert}${plan}${linked}`;
 }
 /** For the lead: the promise in figures, wrong turns, what nobody on shift can solve, and solved tickets to read. */
 export function ticketLeadHtml(H: LiveSupport, L: SudLook, st: SudState): string {
@@ -68,7 +70,7 @@ export function ticketLeadHtml(H: LiveSupport, L: SudLook, st: SudState): string
     ${lack.length ? `<section class="sud-block"><h3>${esc(t("sud_missing"))}</h3><ul class="sud-log sul-rows">${lack.map((x) => `<li><span>${esc(t(`sud_t_${x.topic}`))}</span><span>${x.waiting}</span></li>`).join("")}</ul></section>` : ""}
     ${read.length ? `<section class="sud-block"><h3>${esc(t("sud_review"))}</h3>${read.map((id) => { const c = H.find(id)!; return `<div class="sud-other"><p><strong>${esc(c.text)}</strong></p>${c.messages.filter((m) => m.from === "helper").map((m) => `<p>${esc(L.name(m.who))}: ${esc(m.text)}</p>`).join("")}<label class="field" for="tbRev_${esc(id)}"><span>${esc(t("sud_review_why"))}</span><input id="tbRev_${esc(id)}" data-in="sud:rev:${esc(id)}" value="${esc(st.board2.review[id] ?? "")}" placeholder="${esc(t("sud_review_hint"))}" autocomplete="off"></label><div class="sud-acts">${tbBtn(L, `sud:good:${id}`, "sud_good")}${tbBtn(L, `sud:better:${id}`, "sud_better")}</div></div>`; }).join("")}</section>` : ""}`;
 }
-const TB_ACTS = ["tickets", "urgent", "find", "saveview", "view", "tool", "sidego", "expertgo", "word", "refund", "good", "better"];
+const TB_ACTS = ["tickets", "urgent", "find", "saveview", "view", "tool", "sidego", "expertgo", "word", "refund", "good", "better", "planadd", "plandone"];
 export function ticketBoardAct(H: LiveSupport, st: SudState, t: SudLook["t"], act: string): boolean {
   const [area, what = "", a = ""] = act.split(":"), B = st.board2; if (area !== "sud" || !TB_ACTS.includes(what)) return false;
   const need = (key: string, label: string, focus: string): Notice => ({ level: "error", text: t(key), fix: { label: t(label), focus } }), ok = (key: string): Notice => ({ level: "success", text: t(key) }); st.msg = null;
@@ -83,6 +85,8 @@ export function ticketBoardAct(H: LiveSupport, st: SudState, t: SudLook["t"], ac
     if (!B.side.topic) st.msg = need("sul_choose", "sud_area", "tbSideTopic"); else if (B.side.text.trim() === "") st.msg = need("sud_empty", "sud_side_text", "tbSide");
     else if (H.sideTask(st.me, st.open, { topic: B.side.topic as SuTopic, text: B.side.text }, SUPPORT_RULES.routing.expert_minutes[2]!, st.now).ok) { B.tool = ""; B.side = { topic: "", text: "" }; st.msg = ok("sud_side_ok"); }
   } else if (what === "expertgo") { if (!B.expert) st.msg = need("sul_choose", "sul_to", "tbExpert"); else if (H.askExpert(st.me, st.open, B.expert, SUPPORT_RULES.routing.expert_minutes[0]!, st.now).ok) { B.tool = ""; B.expert = ""; } }
+  else if (what === "planadd") { const r = H.planStep(st.me, st.open, B.step, st.now); if (r.ok) B.step = ""; else st.msg = r.why === "empty" ? need("sud_empty", "sup_plan_next", "tbStepNew") : { level: "warning", text: t(r.why === "full" ? "sup_plan_full" : "sud_money") }; }
+  else if (what === "plandone") H.planDone(st.me, st.open, Number(a), st.now);
   else if (what === "word") H.giveWord(st.me, st.open, st.now + 60, st.now);
   else if (what === "refund") H.askRefund(st.me, st.open, st.now);
   else if (what === "good" || what === "better") { const r = H.review(st.me, a, what === "good", B.review[a] ?? "", st.now); if (r.why === "reason") st.msg = need("sud_write_why", "sud_review_why", `tbRev_${a}`); else if (r.ok) st.msg = ok("sud_ok_note"); }
@@ -93,6 +97,7 @@ export function ticketBoardInput(st: SudState, box: string, value: string): "typ
   const [area, k, id = ""] = box.split(":"), B = st.board2; if (area !== "sud") return "";
   if (k === "f") { if (id === "words") { B.f.words = value; return "typed"; } (B.f as unknown as Record<string, string>)[id] = value; return "chosen"; }
   if (k === "side") { if (id === "topic") B.side.topic = value; else B.side.text = value; return "typed"; }
+  if (k === "step") { B.step = value; return "typed"; }
   if (k === "expertwho") { B.expert = value; return "typed"; }
   if (k === "rev") { B.review[id] = value; return "typed"; }
   return "";

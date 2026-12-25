@@ -851,6 +851,7 @@
     "status-page": "One public page (status.lynkomni.com); a service opens in place, so nothing is behind it but the browser's own Back.",
     "help-center": "One public page (lynkomni.com/faq); a question opens in place and a search shows its results on the same page, so nothing is behind it but the browser's own Back.",
     "support-page": "One page (lynkomni.com/support); a request opens in place on the same page, so nothing is behind it but the browser's own Back.",
+    "support-own": "One page (app.lynkomni.com/support) with three parts on it: Your look, Your plan and the customer page; every change can be undone on the page, so nothing is behind it but the browser's own Back.",
     "safety-page": "One page (lynkomni.com/safety); the form, the person's reports and decisions stay on the same page, so nothing is behind it but the browser's own Back.",
     "pay-page": "One public page (pay.lynkomni.com/link, /fix, /download) opened from a link; the payment step opens in place with its own Cancel and Close and is never a place to come back to, so Back never repeats a payment; the phone browser's own Back leaves it."
    },

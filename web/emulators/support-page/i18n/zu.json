@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"Khiya konke\" kuphuma kuwo wonke amadivayisi akho. Tshela nebhange lakho namaphoyisa endawo.",
   "sck_btn": "Lokho akulungile",
@@ -99,6 +99,8 @@
   "sup_offline": "Awuxhunyiwe. Okubhalayo kuyagcinwa futhi kuthunyelwe lapho usuxhunyiwe futhi.",
   "sup_on": "Kuvuliwe",
   "sup_place": "Uyinombolo {n} kulayini.",
+  "sup_plan": "Uhlelo",
+  "sup_plan_done": "Kuqediwe",
   "sup_promise_closed": "I-LynkAssist iphendula ngokushesha. Ithimba lethu alikho manje, ngakho umuntu uphendula ngaphambi kuka-{when}.",
   "sup_promise_open": "I-LynkAssist iphendula ngokushesha. Uma ucela umuntu, uphendula ngaphambi kuka-{when}.",
   "sup_range": "Ukulinda kuvame ukuba yimizuzu engu-{low} kuya ku-{high}.",

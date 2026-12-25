@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "« Tout verrouiller » déconnecte tous vos appareils. Prévenez aussi votre banque et la police locale.",
   "sck_btn": "C’est faux",
@@ -99,6 +99,8 @@
   "sup_offline": "Vous êtes hors ligne. Ce que vous écrivez est gardé et envoyé quand vous êtes de nouveau en ligne.",
   "sup_on": "Activé",
   "sup_place": "Vous êtes numéro {n} dans la file.",
+  "sup_plan": "Le plan",
+  "sup_plan_done": "Terminé",
   "sup_promise_closed": "LynkAssist répond tout de suite. Notre équipe est absente en ce moment, une personne répond donc avant le {when}.",
   "sup_promise_open": "LynkAssist répond tout de suite. Si vous demandez une personne, elle répond avant le {when}.",
   "sup_range": "L'attente est en général de {low} à {high} minutes.",

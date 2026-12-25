@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"Funga kila kitu\" huondoa vifaa vyako vyote. Iambie pia benki yako na polisi wa eneo lako.",
   "sck_btn": "Hiyo si sahihi",
@@ -99,6 +99,8 @@
   "sup_offline": "Uko nje ya mtandao. Unachoandika kinahifadhiwa na kutumwa ukirudi mtandaoni.",
   "sup_on": "Imewashwa",
   "sup_place": "Wewe ni nambari {n} kwenye foleni.",
+  "sup_plan": "Mpango",
+  "sup_plan_done": "Imekamilika",
   "sup_promise_closed": "LynkAssist hujibu mara moja. Timu yetu haipo sasa, hivyo mtu atajibu kabla ya {when}.",
   "sup_promise_open": "LynkAssist hujibu mara moja. Ukiomba mtu, atajibu kabla ya {when}.",
   "sup_range": "Kwa kawaida kusubiri ni dakika {low} hadi {high}.",

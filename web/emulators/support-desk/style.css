@@ -82,3 +82,4 @@
 .tb-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .tb-filters { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .tb-facts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; color: var(--text-primary); }
+.tb-plan { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 8px; }

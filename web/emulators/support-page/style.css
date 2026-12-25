@@ -69,3 +69,5 @@
 .sup-find { display: flex; flex-wrap: wrap; gap: 12px; margin-block-end: 12px; }
 .sup-find .sup-field { flex: 1 1 140px; min-inline-size: 0; }
 .sup-field input { min-height: 48px; padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.4 var(--font-body); inline-size: 100%; }
+.sup-plan h3 { margin: 0 0 4px; font: 700 15px var(--font-heading); color: var(--brand-ink); }
+.sup-plan ol { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; }

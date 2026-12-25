@@ -65,6 +65,7 @@ function supWhere(H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string {
   const place = H.place(c.id, st.now);
   if (place) out.push(supP(L, L.t("sup_place", { n: place.position })), supP(L, place.low === null ? L.t("sup_range_none") : L.t("sup_range", { low: place.low, high: place.high! })), `<div class="sup-btns">${supBtn(L, `sup:message:${c.id}`, "sup_message_me")}</div>`);
   else if (c.step === "waiting" && c.promise !== null && c.answered === null && !inc) out.push(supP(L, L.t("sup_will_message", { when: L.when(c.promise) })));
+  if (c.plan.length && sfOpen(c)) out.push(`<section class="sup-plan"><h3>${L.esc(L.t("sup_plan"))}</h3><ol data-order="fixed" data-why="steps">${c.plan.map((s) => `<li><span dir="auto">${L.esc(s.text)}</span>${s.done !== null ? ` <strong>${L.esc(L.t("sup_plan_done"))}</strong>` : ""}</li>`).join("")}</ol></section>`);
   if (c.money) out.push(noticeHtml(L.t, { level: c.money === "confirmed" ? "success" : c.money === "refused" ? "warning" : "info", text: L.t(`sup_m_${c.money}`) }));
   if (c.step === "resolved" && c.asked !== null && st.now <= c.resolved! + SUPPORT_RULES.reopen.minutes) out.push(`<div class="sup-btns">${supBtn(L, `sup:notsolved:${c.id}`, "sup_not_solved")}</div>`);
   if (c.step === "resolved") out.push(supP(L, L.t("sup_reopen", { when: L.when(c.resolved! + SUPPORT_RULES.reopen.minutes) })));

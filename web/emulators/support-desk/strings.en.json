@@ -207,5 +207,11 @@
  "sup_no_match": "No results. Try other words.",
  "sud_country": "Country",
  "sud_lang": "Language",
- "sud_urgent": "Urgent"
+ "sud_urgent": "Urgent",
+ "sup_plan": "The plan",
+ "sup_plan_done": "Done",
+ "sup_plan_next": "Next step",
+ "sup_plan_hint": "Check the payout",
+ "sup_plan_add": "Add this step",
+ "sup_plan_full": "A plan has at most six steps. Finish one first."
 }

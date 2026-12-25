@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "O le \"Loka mea uma\" e tatipi ese ai au masini uma. Taʻu atu foi i lau faletupe ma leoleo o le nuu.",
   "sck_btn": "E sese lena",
@@ -99,6 +99,8 @@
   "sup_offline": "E te lē o fesoʻotaʻi. E teuina mea e te tusia ma lafo pe a e toe fesoʻotaʻi.",
   "sup_on": "Ola",
   "sup_place": "O lou numera i le laina o le {n}.",
+  "sup_plan": "Le fuafuaga",
+  "sup_plan_done": "Ua uma",
   "sup_promise_closed": "E tali vave LynkAssist. E lē o iinei le matou ʻau, o lea e tali mai ai se tagata aʻo leʻi oʻo i le {when}.",
   "sup_promise_open": "E tali vave LynkAssist. Afai e te talosaga mo se tagata, e tali mai aʻo leʻi oʻo i le {when}.",
   "sup_range": "E masani ona faʻatali mo le {low} i le {high} minute.",

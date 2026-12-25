@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "「全部鎖定」會登出您的所有裝置。也請告知您的銀行和當地警方。",
   "sck_btn": "這不對",
@@ -99,6 +99,8 @@
   "sup_offline": "您目前離線。您寫的內容會被保存，恢復連線後傳送。",
   "sup_on": "開",
   "sup_place": "您排在第 {n} 位。",
+  "sup_plan": "計畫",
+  "sup_plan_done": "完成",
   "sup_promise_closed": "LynkAssist 會立即回答。我們的團隊現在不在，因此真人會在 {when} 前回答。",
   "sup_promise_open": "LynkAssist 會立即回答。如果您要求真人協助，對方會在 {when} 前回答。",
   "sup_range": "通常需要等待 {low} 到 {high} 分鐘。",

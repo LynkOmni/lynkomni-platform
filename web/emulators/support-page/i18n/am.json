@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"ሁሉንም ቆልፍ\" ከሁሉም መሣሪያዎችዎ ያስወጣል። ለባንክዎና ለአካባቢው ፖሊስም ይንገሩ።",
   "sck_btn": "ይህ ስህተት ነው",
@@ -99,6 +99,8 @@
   "sup_offline": "ከመስመር ውጭ ነዎት። የሚጽፉት ይቀመጣል፣ ወደ መስመር ሲመለሱም ይላካል።",
   "sup_on": "በርቷል",
   "sup_place": "በወረፋው ውስጥ ቁጥርዎ {n} ነው።",
+  "sup_plan": "ዕቅዱ",
+  "sup_plan_done": "ተጠናቋል",
   "sup_promise_closed": "LynkAssist ወዲያውኑ ይመልሳል። ቡድናችን አሁን የለም፣ ስለዚህ ሰው እስከ {when} ድረስ ይመልሳል።",
   "sup_promise_open": "LynkAssist ወዲያውኑ ይመልሳል። ሰው ከጠየቁ እስከ {when} ድረስ ይመልሳል።",
   "sup_range": "ጥበቃው ብዙውን ጊዜ ከ{low} እስከ {high} ደቂቃ ነው።",

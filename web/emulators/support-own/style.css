@@ -1,0 +1,91 @@
+/* A business's own help desk in a phone browser: an original LynkOmni phone body. Every colour is a design token. */
+.phone { width: 380px; height: 780px; border-radius: 52px; padding: 16px; position: relative; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 30%, var(--device-glass)); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); }
+.notch { position: absolute; top: 24px; left: 50%; width: 90px; height: 22px; margin-left: -45px; border-radius: var(--radius-control); background: var(--device-glass); z-index: 2; }
+.homebar { position: absolute; bottom: 24px; left: 50%; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px; background: var(--on-device-key); opacity: .5; }
+.pscreen { height: 100%; border-radius: 38px; overflow: hidden; background: var(--bg-base); color: var(--text-primary); display: flex; flex-direction: column; font-family: var(--font-body); font-size: 14px; }
+.pscreen.dark { color-scheme: dark; }
+.ic { display: inline-block; width: 16px; height: 16px; vertical-align: middle; }
+.ic svg { width: 100%; height: 100%; display: block; }
+.urlbar { display: flex; align-items: center; gap: 6px; margin: 48px 12px 0; padding: 6px 10px; border-radius: var(--radius-pill); background: var(--bg-subtle); color: var(--text-primary); font: 12px var(--font-body); min-width: 0; }
+.urlbar .u { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.tbody { flex: 1; overflow: auto; padding: 14px 16px 40px; display: flex; flex-direction: column; gap: 12px; }
+.thead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.thead .from { color: var(--text-secondary); overflow-wrap: anywhere; }
+.tlogo { display: inline-flex; inline-size: 96px; } .tlogo svg { inline-size: 100%; block-size: auto; display: block; }
+.tbody h1 { margin: 0; font: 700 22px var(--font-heading); overflow-wrap: anywhere; }
+.card { padding: 12px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
+.card h2 { margin: 0; font: 600 15px var(--font-heading); overflow-wrap: anywhere; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btns button { min-height: 44px; padding: 0 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.btns button[aria-pressed="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
+.note { margin: 0; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; }
+.banner { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px; border-radius: var(--radius-card); background: var(--status-warning-bg); color: var(--status-warning-text); border: 1px solid var(--status-warning-border); overflow-wrap: anywhere; }
+.banner .ic { flex: none; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-pill); font: 600 11px var(--font-body); }
+
+/* TURN UPDATE 76.8: the phone turned sideways keeps every screen; only the shape changes */
+.phone[data-turn="sideways"] { width: 780px; height: 380px; }
+.phone[data-turn="sideways"] .notch, .phone[data-turn="sideways"] .homebar { display: none; }
+.twait { display: flex; flex-direction: column; gap: 14px; }
+
+/* LynkSupport (ts/src/supportview.ts). Text on a tinted box is always the primary text colour. */
+.sup-card, .sup-sec { display: flex; flex-direction: column; gap: 10px; }
+.sup-card { padding: 14px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+.sup-tint { background: var(--brand-subtle); }
+.sup-card h2, .sup-card h3, .sup-sec h2 { margin: 0; font: 700 16px var(--font-heading); color: var(--brand-ink); overflow-wrap: anywhere; }
+.sup-card h3 { font-size: 15px; }
+.sup-card p, .sup-sec p, .sup-where p, .sup-live p { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+.sup-card .sup-note, .sup-sec .sup-note { font-size: 13px; }
+.sup-field { display: flex; flex-direction: column; gap: 6px; font: 600 14px var(--font-body); color: var(--text-primary); min-width: 0; }
+.sup-field textarea { min-height: 84px; padding: 10px 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.4 var(--font-body); inline-size: 100%; box-sizing: border-box; resize: vertical; }
+.sup-field select { min-height: 48px; inline-size: 100%; }
+.sup-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.sup-btns button, .sup-live button { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; overflow-wrap: anywhere; text-align: start; }
+.sup-btns button.sup-primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
+.sup-facts { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.sup-facts div { display: flex; justify-content: space-between; gap: 12px; }
+.sup-facts dt { color: var(--text-primary); min-width: 0; overflow-wrap: anywhere; } .sup-facts dd { margin: 0; font-weight: 600; text-align: end; overflow-wrap: anywhere; }
+.sup-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); overflow: hidden; }
+.sup-row + .sup-row { border-block-start: 1px solid var(--border-subtle); }
+.sup-q { inline-size: 100%; min-height: 48px; padding: 10px 12px; border: 0; background: transparent; color: var(--text-primary); font: 500 15px var(--font-body); text-align: start; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.sup-title { overflow-wrap: anywhere; font-weight: 600; }
+.sup-step { font-size: 13px; color: var(--brand-ink); font-weight: 600; }
+.sup-k { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--text-primary); overflow-wrap: anywhere; }
+.sup-open { margin-block-start: 6px; padding: 10px 0 0; border-block-start: 1px dashed var(--border-strong); display: flex; flex-direction: column; gap: 10px; }
+.sup-open > .sup-card { margin: 0 12px; }
+.sup-open .ch-protect { padding: 0 12px 12px; margin: 0; }
+.sup-where { padding: 0 12px; display: flex; flex-direction: column; gap: 8px; }
+.sup-live { margin: 0 12px; padding: 10px 12px; border-radius: var(--radius-card); border: 2px solid var(--brand-ink); background: var(--bg-surface); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.sup-q:focus-visible, .sup-btns button:focus-visible, .sup-live button:focus-visible, .sup-field textarea:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+/* text on a tinted box is the primary text colour (also inside the shared chat part and beside a Lynk name) */
+.sup-open .ch-msg.out .ch-meta, .sup-open .ch-msg.out .ch-more, .sup-open .ch-help .lpl, .sup-tint .lpl { color: var(--text-primary); }
+
+/* LynkCheck's help (ts/src/checkhelpview.ts) */
+.sck-row { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
+.sck-go { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); background: var(--brand-primary); color: var(--on-brand); font: 600 14px var(--font-body); text-decoration: none; }
+.sck-go:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+/* the person's tickets: the number under the step, and the list's own search once there are more than three */
+.sup-ref { font-size: 13px; color: var(--text-secondary); }
+.sup-find { display: flex; flex-wrap: wrap; gap: 12px; margin-block-end: 12px; }
+.sup-find .sup-field { flex: 1 1 140px; min-inline-size: 0; }
+.sup-field input { min-height: 48px; padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.4 var(--font-body); inline-size: 100%; }
+.sup-plan h3 { margin: 0 0 4px; font: 700 15px var(--font-heading); color: var(--brand-ink); }
+.sup-plan ol { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; }
+/* the business's own look and plan (ts/src/supportownview.ts) */
+.sow-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.sow-tab { flex: 1 1 auto; min-height: 44px; padding: 6px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px/1.25 var(--font-body); cursor: pointer; overflow-wrap: anywhere; }
+.sow-tab[aria-current="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
+.sow-set { border: 0; margin: 0; padding: 0; min-width: 0; } .sow-set legend { padding: 0; margin-block-end: 8px; font: 600 14px var(--font-body); }
+.sow-colours { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.sow-dot { block-size: 44px; border: 2px solid var(--bg-surface); outline: 1px solid var(--border-input); border-radius: var(--radius-control); cursor: pointer; }
+.sow-dot[aria-pressed="true"] { outline: 3px solid var(--text-primary); }
+.sow-dot:focus-visible, .sow-tab:focus-visible, .sow-tick input:focus-visible, .sup-field input:focus-visible { outline: 3px solid var(--focus-ring); }
+.sow-from { display: inline-block; font: 600 12px var(--font-body); color: var(--brand-ink); }
+.sow-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 400 14px/1.4 var(--font-body); } .sow-tick input { flex: none; inline-size: 24px; block-size: 24px; }
+.sow-pv { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: hidden; background: var(--bg-surface); display: flex; flex-direction: column; gap: 8px; padding-block-end: 12px; }
+.sow-pv p { margin: 0; padding-inline: 12px; overflow-wrap: anywhere; }
+.sow-bar { display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--sow-fill, var(--bg-subtle)); color: var(--sow-on, var(--text-primary)); font: 700 16px var(--font-heading); min-width: 0; } .sow-bar strong { overflow-wrap: anywhere; min-width: 0; }
+.sow-says { font: 600 16px/1.4 var(--font-body); color: var(--text-primary); } .sow-who { font-size: 13px; color: var(--text-primary); } .sow-foot { font-size: 13px; color: var(--text-secondary); }
+.sow-rows { margin: 0; display: flex; flex-direction: column; } .sow-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; } .sow-row + .sow-row { border-block-start: 1px solid var(--border-subtle); } .sow-row dt { flex: 1 1 50%; overflow-wrap: anywhere; min-width: 0; } .sow-row dd { margin: 0; font-weight: 600; text-align: end; overflow-wrap: anywhere; min-width: 0; }
+.sup-btns button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
+.sup-field input:disabled { background: var(--bg-subtle); }

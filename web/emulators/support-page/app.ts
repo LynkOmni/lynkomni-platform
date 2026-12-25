@@ -146,6 +146,7 @@ function stage(k: Stage): void {
     if (k === "back" || k === "lost") { H.opened("ana", id, at + 10); H.say("ana", id, t("sup_x_helper", { who: "Ana" }), at + 11); H.dropped("ana", V.now); if (k === "lost") H.lostNow(V.now + 2); }
     if (k === "passed") { H.assign(at + 10); H.say("ana", id, t("sup_x_helper", { who: "Ana" }), at + 11); H.helpers.push({ id: "ben", desk: "technical", langs: ["en"], lead: false, online: true, last: 0 }); H.pass("ana", id, { helper: "ben" }, "needs_skill", "-", at + 12); H.accept("ben", id, at + 13); H.say("ben", id, t("sup_x_helper", { who: "Ben" }), at + 14); }
     if (k === "with_person" || k === "allow_facts" || k === "allow_screen" || k === "viewing" || k === "solved") { H.assign(at + 10); H.say("ana", id, t("sup_x_helper", { who: "Ana" }), at + 11); }
+    if (k === "with_person") { H.planStep("ana", id, t("sup_x_assist"), at + 12); H.planStep("ana", id, t("sup_x_why"), at + 12); H.planDone("ana", id, 0, at + 13); }
     if (k === "allow_facts") H.askConsent("ana", id, "diagnostics", 30, t("sup_x_why"));
     if (k === "allow_screen" || k === "viewing") { const y = H.askConsent("ana", id, "screen", 15, t("sup_x_why")).id!; if (k === "viewing") { H.answerConsent("ama", y, true, V.now); H.startView("ana", id, V.now); } }
     if (k === "known_problem") { H.incident("inc1", ["lynkpos"], [], true); H.link("ana", id, "inc1", at + 12); H.incidentStep("inc1", "fixing", at + 20); }

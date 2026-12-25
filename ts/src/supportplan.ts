@@ -3,7 +3,7 @@
  *  live in catalog/support-plans.v1.json; prices live only in services/billing.py. LynkOmni's own help for its users has no plan and no
  *  limit. Names here start with sp. */
 import { SUPPORT_PLANS } from "./supportplans.generated.js";
-import { nearLynkomni, palette, parseColour } from "./branding.js";
+import { palette, parseColour } from "./branding.js";
 import type { Palette } from "./branding.js";
 
 export type SpTier = "free" | "plus" | "pro" | "max";
@@ -38,11 +38,11 @@ export const spTaken = (name: string, proven: readonly string[]): boolean => { c
 export function spLook(tier: SpTier, x: SpLook, proven: readonly string[] = []): { bad: SpBad[]; colours: Palette | null; moved: boolean } {
   const bad: SpBad[] = [], ready = SUPPORT_PLANS.look.ready_colours as readonly string[];
   if (x.name.trim() === "") bad.push("name_empty"); else if (spTaken(x.name, proven)) bad.push("name_taken");
-  const rgb = parseColour(x.colour); if (!rgb || nearLynkomni(rgb)) bad.push("colour"); else if (!spHas(tier, "any_colour") && !ready.includes(x.colour.toUpperCase())) bad.push("colour_plan");
+  const rgb = parseColour(x.colour); if (!rgb) bad.push("colour"); else if (!spHas(tier, "any_colour") && !ready.includes(x.colour.toUpperCase())) bad.push("colour_plan");
   if (x.assistant && !spHas(tier, "assistant_name")) bad.push("assistant_plan"); if (x.assistant && spTaken(x.assistant, proven)) bad.push("name_taken");
   if (!x.powered && !spHas(tier, "remove_powered_by")) bad.push("powered_plan"); if (x.address && !spHas(tier, "own_address")) bad.push("address_plan");
   if (Object.values(x.welcome).some((w) => w.trim() === "")) bad.push("welcome_empty"); const max = spLimit(tier, "footer_links"); if (max !== null && x.footer.length > max) bad.push("footer_plan");
-  const colours = rgb ? palette(x.colour) : null; return { bad: [...new Set(bad)], colours, moved: !!colours?.adjusted };
+  const colours = rgb ? palette(x.colour) : null; return { bad: [...new Set(bad)], colours, moved: !!colours && colours.light.fill.toUpperCase() !== x.colour.toUpperCase() };
 }
 export interface SpPage { brand: string; title: string; welcome: string; footer: string[]; address: string; assistant: string; /** Always said, on every plan. */ not_a_person: true; powered: boolean; behind: string }
 /** One brand's page in one language, made only from that brand's own look. Nothing falls back to another brand. */

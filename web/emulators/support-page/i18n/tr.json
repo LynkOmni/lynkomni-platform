@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"Her şeyi kilitle\" tüm cihazlarınızda oturumu kapatır. Bankanıza ve yerel polise de haber verin.",
   "sck_btn": "Bu yanlış",
@@ -99,6 +99,8 @@
   "sup_offline": "Çevrimdışısınız. Yazdıklarınız saklanır ve yeniden çevrimiçi olduğunuzda gönderilir.",
   "sup_on": "Açık",
   "sup_place": "Sıradaki numaranız {n}.",
+  "sup_plan": "Plan",
+  "sup_plan_done": "Bitti",
   "sup_promise_closed": "LynkAssist hemen yanıtlar. Ekibimiz şu anda yok, bu yüzden bir kişi en geç {when} yanıtlar.",
   "sup_promise_open": "LynkAssist hemen yanıtlar. Bir kişi isterseniz en geç {when} yanıtlar.",
   "sup_range": "Bekleme genellikle {low} ile {high} dakika arasıdır.",

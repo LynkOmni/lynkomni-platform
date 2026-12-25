@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"נעילת הכול\" מנתקת את כל המכשירים שלכם. ספרו גם לבנק ולמשטרה המקומית.",
   "sck_btn": "זה לא נכון",
@@ -99,6 +99,8 @@
   "sup_offline": "אתם במצב לא מקוון. מה שתכתבו נשמר ונשלח כשתחזרו להיות מקוונים.",
   "sup_on": "פועל",
   "sup_place": "אתם מספר {n} בתור.",
+  "sup_plan": "התוכנית",
+  "sup_plan_done": "בוצע",
   "sup_promise_closed": "LynkAssist עונה מיד. הצוות שלנו לא נמצא עכשיו, ולכן אדם עונה עד {when}.",
   "sup_promise_open": "LynkAssist עונה מיד. אם תבקשו אדם, הוא עונה עד {when}.",
   "sup_range": "ההמתנה היא בדרך כלל {low} עד {high} דקות.",

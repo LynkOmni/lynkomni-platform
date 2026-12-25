@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"Ti gbogbo rẹ̀ pa\" ń yọ gbogbo ẹ̀rọ yín jáde. Ẹ sọ fún báǹkì yín àti ọlọ́pàá àdúgbò pẹ̀lú.",
   "sck_btn": "Èyí kò tọ́",
@@ -99,6 +99,8 @@
   "sup_offline": "O kò sí lórí ayélujára. A ń fi ohun tí o kọ pamọ́, a ó sì fi ránṣẹ́ nígbà tí o bá padà sórí ayélujára.",
   "sup_on": "Ó wà ní títàn",
   "sup_place": "Ìwọ ni nọ́ńbà {n} lórí ìlà.",
+  "sup_plan": "Ètò náà",
+  "sup_plan_done": "Ó ti parí",
   "sup_promise_closed": "LynkAssist ń dáhùn lójú ẹsẹ̀. Ẹgbẹ́ wa kò sí níbí báyìí, nítorí náà ènìyàn kan yóò dáhùn kí ó tó di {when}.",
   "sup_promise_open": "LynkAssist ń dáhùn lójú ẹsẹ̀. Bí o bá béèrè fún ènìyàn, yóò dáhùn kí ó tó di {when}.",
   "sup_range": "Ìdúró sábà máa ń jẹ́ ìṣẹ́jú {low} sí {high}.",

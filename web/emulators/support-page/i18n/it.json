@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"Blocca tutto\" disconnette tutti i vostri dispositivi. Avvisate anche la vostra banca e la polizia locale.",
   "sck_btn": "È sbagliato",
@@ -99,6 +99,8 @@
   "sup_offline": "Sei offline. Ciò che scrivi viene conservato e inviato quando torni online.",
   "sup_on": "Attivo",
   "sup_place": "Sei il numero {n} in fila.",
+  "sup_plan": "Il piano",
+  "sup_plan_done": "Fatto",
   "sup_promise_closed": "LynkAssist risponde subito. Ora il nostro team non c'è, quindi una persona risponde entro {when}.",
   "sup_promise_open": "LynkAssist risponde subito. Se chiedi una persona, risponde entro {when}.",
   "sup_range": "L'attesa è di solito da {low} a {high} minuti.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "Isinasara ng \"I-lock lahat\" ang pag-sign in sa lahat ng device mo. Sabihin din sa bangko mo at sa lokal na pulisya.",
   "sck_btn": "Mali iyan",
@@ -99,6 +99,8 @@
   "sup_offline": "Offline ka. Itinatago ang isinusulat mo at ipinapadala kapag online ka na ulit.",
   "sup_on": "Naka-on",
   "sup_place": "Ikaw ang numero {n} sa pila.",
+  "sup_plan": "Ang plano",
+  "sup_plan_done": "Tapos",
   "sup_promise_closed": "Sumasagot agad ang LynkAssist. Wala ngayon ang team namin, kaya may taong sasagot bago ang {when}.",
   "sup_promise_open": "Sumasagot agad ang LynkAssist. Kung hihiling ka ng tao, sasagot siya bago ang {when}.",
   "sup_range": "Karaniwang {low} hanggang {high} minuto ang paghihintay.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "\"모두 잠그기\"는 모든 기기에서 로그아웃합니다. 은행과 지역 경찰에도 알리세요.",
   "sck_btn": "틀렸어요",
@@ -99,6 +99,8 @@
   "sup_offline": "오프라인 상태입니다. 쓴 내용은 보관되었다가 다시 온라인이 되면 전송됩니다.",
   "sup_on": "켜짐",
   "sup_place": "대기 순서는 {n}번입니다.",
+  "sup_plan": "계획",
+  "sup_plan_done": "완료",
   "sup_promise_closed": "LynkAssist가 바로 답합니다. 지금은 팀이 자리에 없어 상담원이 {when}까지 답변합니다.",
   "sup_promise_open": "LynkAssist가 바로 답합니다. 상담원을 요청하면 {when}까지 답변합니다.",
   "sup_range": "대기 시간은 보통 {low}~{high}분입니다.",

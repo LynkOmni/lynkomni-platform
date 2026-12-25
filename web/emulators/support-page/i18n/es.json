@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "0e2818001af34f31653ae51b6711b6c0a3b5f1d448b6498ce5f638350360e9c7",
+ "source_sha256": "73b69d7d6cd0d9a06a74826de129f004a6b8057aed715d907d3c53e8b02dfa53",
  "texts": {
   "sck_also": "«Bloquear todo» cierra la sesión en todos sus dispositivos. Avise también a su banco y a la policía local.",
   "sck_btn": "Eso está mal",
@@ -99,6 +99,8 @@
   "sup_offline": "Estás sin conexión. Lo que escribas se guarda y se envía cuando vuelvas a estar en línea.",
   "sup_on": "Activado",
   "sup_place": "Eres el número {n} en la fila.",
+  "sup_plan": "El plan",
+  "sup_plan_done": "Hecho",
   "sup_promise_closed": "LynkAssist responde al momento. Nuestro equipo no está ahora, así que una persona responde antes del {when}.",
   "sup_promise_open": "LynkAssist responde al momento. Si pides hablar con una persona, responde antes del {when}.",
   "sup_range": "La espera suele ser de {low} a {high} minutos.",
