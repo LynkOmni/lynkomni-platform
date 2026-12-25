@@ -95,6 +95,8 @@ export interface OfficeCtx {
   t: Tf; money: (minor: number) => string; icon: (id: string) => string; chip: (state: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
   /** LynkAssist's and LynkSupport's pictures (brand.identity), for a page whose first part has no chat; the business's name beside its people's */ pictures?: IdentityPictures; business?: () => string;
   nav: NavRegister; role: string; user: string; today: string; taxBp: () => number; online?: () => boolean;
+  /** The reader's language, for numbers, dates and the order of lists. */
+  lang?: () => string;
   /** The page's own country code (examples in country fields). */
   country?: () => string;
   /** Draws an address outside LynkOmni: outLinkHtml in the person's own browser, outAddressHtml on a device (EXTERNAL LINKS). */
@@ -266,7 +268,7 @@ export class OfficeView {
     this.sea = new SeaView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) }); this.air = new AirView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.dv = new DriveView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), books: () => this.acc.books, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.tc = new TraceView({ t: c.t, out: (h, l) => c.out?.(h, l) ?? "", icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => Number(x) * 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
-    this.bo = new BookView({ t: c.t, icon: c.icon, today: c.today, zone: () => glCountryDefaults(c.country?.() ?? "")?.time_zone ?? this.acc.books.gl.entity.time_zone, currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), unit: (cur) => 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
+    this.bo = new BookView({ locale: () => c.lang?.() ?? "en", t: c.t, icon: c.icon, today: c.today, zone: () => glCountryDefaults(c.country?.() ?? "")?.time_zone ?? this.acc.books.gl.entity.time_zone, currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), unit: (cur) => 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.gw = new GwView({ t: c.t, icon: c.icon, today: c.today, grow: () => this.gr.X });
     this.cd = new CdView({ t: c.t, icon: c.icon, today: c.today, crm: () => this.crm.crm, crmSample: () => { this.crm.act("of:crm:sample"); this.crm.takeJump(); }, grow: () => this.gr.X, forms: () => this.gw.X,
       mustKeep: (id) => ((this.crm.crm.contact(id)?.accounts ?? []).some((a) => this.sales.sales.statusFor(this.crm.crm.account(a.account)?.name ?? "").invoices.length) ? ["invoices"] : []) });

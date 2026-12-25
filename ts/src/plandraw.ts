@@ -1,0 +1,56 @@
+/** The picture of a place plan (ts/src/placeplan.ts), the same for who makes it and who chooses in it (section 8; blueprint 64.12.12). Plain SVG in the page's own colours; the
+ *  picture never flips in a language that is read from the right. Words come from the page. */
+import { ppBox, ppTable } from "./placeplan.js";
+import type { PlacePlan, PpPart, PpPlace, PpThing } from "./placeplan.js";
+
+export interface PdLook {
+  t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; num: (n: number) => string;
+  /** The parts that are chosen, and the words of a place for who cannot see it; no words means that places are not pressed one by one. */
+  on?: ReadonlySet<string>; press?: (x: PpPlace) => { act: string; label: string } | null; part?: (p: PpPart) => string; state?: (x: PpPlace) => "" | "taken" | "yours"; people?: (table: string) => string; guides?: { x: number | null; y: number | null }; box?: PdBox; handles?: boolean; lit?: string;
+}
+export interface PdBox { x: number; y: number; w: number; h: number }
+/** Eight colours for sections, from the page's own tokens, so that both themes have them. */
+export const PD_COLOURS = ["--accent-booking-ink", "--accent-exchange-ink", "--accent-essential-ink", "--accent-vcard-ink", "--text-secondary", "--accent-booking", "--accent-exchange", "--accent-essential"] as const;
+export const PD_THINGS: readonly PpThing[] = ["stage", "screen", "dance", "field", "bar", "food", "cake", "music", "door", "exit", "toilet", "walkway", "wall"];
+export function pdBox(P: PlacePlan): PdBox { const e = P.edges(), m = 150; return { x: e.x0 - m, y: e.y0 - m, w: e.x1 - e.x0 + 2 * m, h: e.y1 - e.y0 + 2 * m }; }
+const pdC = (P: PlacePlan, section: string): string => `var(${PD_COLOURS[(P.sections.find((s) => s.id === section)?.colour ?? 0) % PD_COLOURS.length]!})`;
+/** A small picture of each kind of part, for its button. */
+const PD_ICON: Record<string, string> = { rows: "M3 3h5v5H3zM10 3h5v5h-5zM17 3h5v5h-5zM3 12h5v5H3zM10 12h5v5h-5zM17 12h5v5h-5z", round: "M12.5 5a5.5 5.5 0 1 0 .1 0zM12.5 1v1M12.5 19v1M3 10.5h1M21 10.5h1", long: "M3 7h19v7H3zM6 3h2M12 3h2M18 3h2M6 18h2M12 18h2M18 18h2", bar1: "M3 6h19v6H3zM6 16h2M12 16h2M18 16h2", area: "M3 3h19v15H3zM8 11h.1M12.5 8h.1M17 12h.1", stage: "M2 5h21v9H2zM5 18h15", screen: "M2 5h21v4H2zM7 17h11", dance: "M4 3h8v8H4zM12 11h8v8h-8z", field: "M2 3h21v15H2zM12.5 3v15", bar: "M3 5h19v11H3zM7 9h11", food: "M3 8h19v8H3zM7 4v2M12 4v2M17 4v2", door: "M6 19V2h12v17M3 19h19M15 11h.1", exit: "M4 19V2h9v17M10 11h12M18 7l4 4l-4 4", cake: "M4 10h17v9H4zM12.5 10V5M12.5 2v.1", music: "M9 17V4l11-2v13M9 17a3 2.5 0 1 1-1-2M20 15a3 2.5 0 1 1-1-2", toilet: "M6 3h13v15H6zM12.5 3v15", walkway: "M8 2v17M17 2v17", wall: "M2 10h21" };
+export const pdIcon = (k: string): string => `<svg class="pp-ic" width="25" height="21" viewBox="0 0 25 21" aria-hidden="true"><path d="${PD_ICON[k] ?? PD_ICON["bar"]!}"/></svg>`;
+const PD_WC = (x: number, y: number, s: number): string => `<g class="pp-wc" transform="translate(${x} ${y}) scale(${s})"><circle cx="-1" cy="-8" r="1.6"/><path d="M-1-4V2H5L7 7M-1-1H4M-4-1A5.5 5.5 0 1 0 4 6"/></g>`;
+const pdText = (x: number, y: number, size: number, s: string, cls = ""): string => `<text x="${x}" y="${y}" font-size="${size}"${cls ? ` class="${cls}"` : ""}>${s}</text>`;
+/** Room beside a part for the names of its rows. */
+const pdPad = (p: PpPart): number => (p.kind === "rows" ? 62 : 22);
+function pdPart(P: PlacePlan, p: PpPart, L: PdLook): string {
+  const b = ppBox(p), c = pdC(P, p.section), name = L.esc(p.name), up = p.turn > 90 && p.turn < 270 ? 180 : 0, flat = (s: string): string => (up ? `<g transform="rotate(180)">${s}</g>` : s); let h = "";
+  if (p.kind === "thing") { const dark = p.what === "stage" || p.what === "screen", soft = p.what === "dance" || p.what === "walkway" || p.what === "field", word = name || L.esc(L.t(`pp_${p.what}`)), tall = p.h > p.w * 1.4, size = Math.max(16, Math.min(34, Math.floor(((tall ? p.h : p.w) * 1.5) / Math.max(4, word.length)))); h = p.what === "cake" ? `<circle r="${Math.round(p.w / 2)}" class="pp-obj"/>` : `<rect x="${-p.w / 2}" y="${-p.h / 2}" width="${p.w}" height="${p.h}" rx="${Math.min(14, Math.round(p.h / 4))}" class="${dark ? "pp-dark" : soft ? "pp-soft" : p.what === "exit" ? "pp-exit" : "pp-obj"}"/>`; const out = p.h < size + 6 && !tall; h += tall ? `<g transform="rotate(-90)">${pdText(0, 0, size, word)}</g>` : flat(pdText(0, out ? p.h / 2 + size : 0, size, word, out ? "" : dark ? "pp-on-dark" : p.what === "exit" ? "pp-on-exit" : "")); }
+  if (p.kind === "area") h = `<rect x="${-p.w / 2}" y="${-p.h / 2}" width="${p.w}" height="${p.h}" rx="24" class="pp-area" style="stroke:${c};fill:${c}"/>${flat(`${name ? pdText(0, -24, 40, name, "pp-b") : ""}${pdText(0, name ? 24 : 0, 32, L.esc(L.t("pp_n_places", { n: L.num(p.room) })))}`)}`;
+  if (p.kind === "table") { const T = ppTable(p), who = L.people?.(p.id) ?? ""; h = `${p.shape === "round" ? `<circle r="${T.w / 2}" class="pp-table${L.lit === p.id ? " pp-lit" : ""}" style="stroke:${c}"/>` : `<rect x="${-T.w / 2}" y="${-T.h / 2}" width="${T.w}" height="${T.h}" rx="12" class="pp-table${L.lit === p.id ? " pp-lit" : ""}" style="stroke:${c}"/>`}<g transform="rotate(${-p.turn})">${pdText(0, who ? -14 : 0, name.length > 4 ? Math.max(14, Math.round((T.w * 1.3) / name.length)) : 34, name, "pp-b")}${who ? pdText(0, 22, 22, who) : ""}</g>`; }
+  if (p.kind === "rows") h = `<rect x="${-b.w / 2 - 14}" y="${-b.h / 2 - 14}" width="${b.w + 28}" height="${b.h + 28}" rx="18" class="pp-block" style="fill:${c}"/>${name ? flat(pdText(0, up ? b.h / 2 + 34 : -b.h / 2 - 34, 30, name, "pp-b")) : ""}`;
+  const chosen = L.on?.has(p.id), act = L.part?.(p) ?? "", pad = pdPad(p);
+  return `<g class="pp-part${chosen ? " pp-on" : ""}${p.lock ? " pp-lock" : ""}" data-pp="${p.id}" transform="translate(${p.x} ${p.y}) rotate(${p.turn})"${act}>${h}${chosen ? `<rect x="${-b.w / 2 - pad}" y="${-b.h / 2 - 22}" width="${b.w + 2 * pad}" height="${b.h + 44}" rx="22" class="pp-ring"/>` : ""}</g>`;
+}
+function pdPlace(P: PlacePlan, x: PpPlace, L: PdLook, tiny: boolean, turn: number): string {
+  const st = L.state?.(x) ?? "", c = pdC(P, x.section), pr = L.press?.(x) ?? null, off = x.mark === "closed" || st === "taken", s = 40;
+  const box = `<rect x="${x.x - s / 2}" y="${x.y - s / 2}" width="${s}" height="${s}" rx="11"${turn % 90 ? ` transform="rotate(${turn} ${x.x} ${x.y})"` : ""} class="${st === "yours" ? "pp-mine" : off ? "pp-off" : x.mark === "sofa" ? "pp-sofa" : "pp-seat"}" style="${st === "yours" || off ? "" : `stroke:${c}${x.mark === "sofa" ? `;fill:${c}` : ""}`}"/>`;
+  const on = x.mark === "wheelchair" ? PD_WC(x.x, x.y, 1.7) : off ? `<path class="pp-x" d="M${x.x - 9} ${x.y - 9}l18 18m0-18l-18 18"/>` : tiny ? "" : pdText(x.x, x.y, 17, L.num(x.no), st === "yours" ? "pp-on-dark" : "");
+  return `<g class="pp-place" data-pl="${x.id}"${pr ? ` ${pr.act} role="button" tabindex="0" aria-label="${L.esc(pr.label)}" aria-pressed="${st === "yours"}"` : ""}>${box}${on}</g>`;
+}
+/** The names of the rows at both ends. */
+function pdRowNames(places: readonly PpPlace[], L: PdLook): string { const ends = new Map<string, [PpPlace, PpPlace]>(); for (const x of places) { const k = `${x.part}|${x.row}`, e = ends.get(k); if (!e) ends.set(k, [x, x]); else { if (x.no < e[0].no) e[0] = x; if (x.no > e[1].no) e[1] = x; } } return [...ends.values()].map(([a, b]) => { const n = Math.max(1, Math.hypot(b.x - a.x, b.y - a.y)), dx = a === b ? 1 : (b.x - a.x) / n, dy = a === b ? 0 : (b.y - a.y) / n; return `${pdText(Math.round(a.x - dx * 42), Math.round(a.y - dy * 42), 20, L.esc(a.row), "pp-dim")}${pdText(Math.round(b.x + dx * 42), Math.round(b.y + dy * 42), 20, L.esc(b.row), "pp-dim")}`; }).join(""); }
+/** Round buttons on the chosen part, each with its own work. Their size stays the same on screen, however large the plan is. */
+function pdHandles(p: PpPart, unit: number): string {
+  const b = ppBox(p), z = 13 * unit, o = 22 + 18 * unit, at = (k: string, x: number, y: number, d: string): string => `<g class="pp-h" data-h="${k}" transform="translate(${Math.round(x)} ${Math.round(y)})"><circle r="${22 * unit}" class="pp-h-tap"/><circle r="${z}"/><path transform="scale(${z / 12})" d="${d}"/></g>`, w = b.w / 2 + pdPad(p) - 22, h = b.h / 2, cake = p.what === "cake";
+  return `<g transform="translate(${p.x} ${p.y}) rotate(${p.turn})">${at("wide", w + o, 0, "M-6 0H6M-3-3L-6 0L-3 3M3-3L6 0L3 3")}${p.kind === "table" || cake ? "" : at("deep", 0, h + o, "M0-6V6M-3-3L0-6L3-3M-3 3L0 6L3 3")}${p.kind === "rows" ? at("bend", 0, -h - o, "M-6-3Q0 6 6-3") : ""}${p.kind === "table" ? at("size", w + o, h + o, "M-5-5L5 5M-5-1V-5H-1M5 1V5H1") : ""}${at("copy", -w - o, h + o, "M-6 0H6M0-6V6")}${at("turn", w + o, -h - o, "M5-2A5.5 5.5 0 1 0 5 3M5-7V-2H0")}</g>`;
+}
+/** What is inside the picture; unit is how many centimetres one pixel shows, for the round buttons. */
+export function pdInner(P: PlacePlan, L: PdLook, unit = 1): string {
+  const places = P.places(), tiny = places.length > 900, turn = new Map(P.parts.map((p) => [p.id, p.turn])), rows = new Set(P.parts.filter((p) => p.kind === "rows").map((p) => p.id)), under = (p: PpPart): boolean => p.kind === "thing" && ["walkway", "dance", "field"].includes(p.what), l = [...P.parts].sort((a, b) => Number(under(b)) - Number(under(a))), g = L.guides, B = L.box ?? pdBox(P), one = L.on?.size === 1 ? P.part([...L.on][0]!) : undefined;
+  return `${l.map((p) => pdPart(P, p, L)).join("")}${places.map((x) => pdPlace(P, x, L, tiny, turn.get(x.part)!)).join("")}${pdRowNames(places.filter((x) => rows.has(x.part)), L)}${g?.x != null ? `<path class="pp-guide" d="M${g.x} ${B.y}V${B.y + B.h}"/>` : ""}${g?.y != null ? `<path class="pp-guide" d="M${B.x} ${g.y}H${B.x + B.w}"/>` : ""}${L.handles && one && !one.lock ? pdHandles(one, unit) : ""}`;
+}
+export function pdSvg(P: PlacePlan, L: PdLook, zoom: number, unit = 1, label = ""): string { const B = L.box ?? pdBox(P); return `<svg class="pp-svg" dir="ltr" viewBox="${B.x} ${B.y} ${B.w} ${B.h}" style="inline-size:${zoom}%" role="group" aria-label="${L.esc(label)}">${pdInner(P, L, unit)}</svg>`; }
+/** What the colours mean, with the price of each section. */
+export function pdKey(P: PlacePlan, L: PdLook, price: (n: number) => string, taken: boolean): string {
+  const used = new Set(P.parts.filter((p) => p.kind !== "thing").map((p) => p.section)), marks = new Set(P.places().map((x) => x.mark)), row = (dot: string, w: string): string => `<li>${dot}<span>${L.esc(w)}</span></li>`, dot = (cls: string, style = ""): string => `<i class="pp-dot ${cls}"${style ? ` style="${style}"` : ""}></i>`;
+  return `<ul class="pp-key">${P.sections.filter((s) => used.has(s.id)).map((s, i) => row(dot("", `border-color:${pdC(P, s.id)}`), [s.name || L.t("pp_section_n", { n: L.num(i + 1) }), s.price ? price(s.price) : ""].filter(Boolean).join(" · "))).join("")}${marks.has("wheelchair") ? `<li><svg class="pp-ic" width="20" height="22" viewBox="-10 -12 20 22" aria-hidden="true">${PD_WC(0, 0, 1)}</svg><span>${L.esc(L.t("pp_wheelchair"))}</span></li>` : ""}${marks.has("sofa") ? row(dot("pp-dot-sofa"), L.t("pp_sofa")) : ""}${taken ? row(dot("pp-dot-off"), L.t("bo_taken")) + row(dot("pp-dot-mine"), L.t("pp_yours")) : ""}</ul>`;
+}
