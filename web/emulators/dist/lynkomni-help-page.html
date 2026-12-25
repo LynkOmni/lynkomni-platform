@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-yyEMg82RCJm41HhRWp4d0fQAHsiGsnIBJxm7piydQwk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-av9CCGCMdg9tMNFLhBTiUijffsnltrrk6YK3HBAcPy4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Help Page of a Business</title>
 <meta name="description" content="Interactive emulator of a business's help page as its customers use it: search, ask, follow a ticket and rate.">
@@ -13550,7 +13550,7 @@ const olvOff = (L, st, from) => (["free", "plus", "pro", "max"].indexOf(st.tier)
 const olvFrom = (L, st, from) => (olvOff(L, st, from) ? ` <span class="sow-from">${L.esc(L.t("sow_from", { plan: L.t(`pv_${from}`) }))}</span>` : "");
 function olvBox(L, st, box, label, value, hint, o = {}) {
     const from = o.from ?? "free", id = `olv_${box.replace(/\W/g, "_")}`, more = ` data-in="olv:${box}"${o.ltr ? ' dir="ltr"' : ""}${olvOff(L, st, from)}`;
-    return `<label class="sup-field" for="${id}"><span>${L.esc(L.t(label))}${o.n ? ` ${L.esc(L.num(o.n))}` : ""}${olvFrom(L, st, from)}</span>${o.long ? `<textarea id="${id}" class="sow-long" rows="2" data-draft="support:look" placeholder="${L.esc(hint)}"${more}>${L.esc(value)}</textarea>` : `<input id="${id}" autocomplete="off" value="${L.esc(value)}" placeholder="${L.esc(hint)}"${more}>`}</label>`;
+    return `<label class="sup-field" for="${id}"><span>${L.esc(L.t(label))}${o.n ? ` ${L.esc(L.num(o.n))}` : ""}${olvFrom(L, st, from)}</span>${o.long ? `<textarea id="${id}" class="sow-long" rows="${o.rows ?? 2}" data-draft="support:look" placeholder="${L.esc(hint)}"${more}>${L.esc(value)}</textarea>` : `<input id="${id}" autocomplete="off" value="${L.esc(value)}" placeholder="${L.esc(hint)}"${more}>`}</label>`;
 }
 const olvPick = (L, box, label, now, list) => { const id = `olv_${box.replace(/\W/g, "_")}`; return `<label class="sup-field" for="${id}"><span>${L.esc(L.t(label))}</span><select id="${id}" data-in="olv:${box}">${list.map((o) => `<option value="${L.esc(o.value)}"${o.value === now ? " selected" : ""}>${L.esc(o.label)}</option>`).join("")}</select></label>`; };
 function olvChoices(L, st, what, now, draw) {
@@ -13593,7 +13593,7 @@ function olvPartHtml(L, st, look) {
         case "layout": return olvChoices(L, st, "layout", m.layout ?? 0, (i) => `<span class="olv-lay olv-lay-${OV.layouts[i].head}" aria-hidden="true"><b></b>${OV.layouts[i].order.map((x) => `<i class="olv-lay-${x}"></i>`).join("")}</span>`);
         case "questions": return `${m.questions.map((q, i) => olvQuestion(L, st, q, i)).join("")}<div class="sup-btns"><button type="button" data-act="olv:ask">${esc(t("ohv_add"))}</button></div>`;
         case "greets": return `<p>${esc(t("olw_rule")).replace("/shop*", '<bdi dir="ltr">/shop*</bdi>')}</p>${m.greets.map((g, i) => olvGreet(L, st, g, i)).join("")}<div class="sup-btns"><button type="button" data-act="olv:greet"${olvOff(L, st, OV.greets.from)}>${esc(t("ohv_add"))}${olvFrom(L, st, OV.greets.from)}</button></div>`;
-        case "rating": return `${ways(["stars", "faces", "thumbs", "own"], m.rating.style, "style", OV.ratings, (x) => `olv_r_${x}`)}${olvRatingHtml(L, m)}${m.rating.style === "own" ? olvBox(L, st, "marks", "olv_r_marks", olvLang(m.rating.marks, L.lang), ["bad", "ok", "good"].map((x) => t(`olv_m_${x}`)).join("\n"), { from: OV.ratings.own, long: true }) : ""}${olvBox(L, st, "rask", "olv_r_ask", olvLang(m.rating.ask, L.lang), t("olv_r_hint"), { from: OV.rating_question_from, long: true })}`;
+        case "rating": return `${ways(["stars", "faces", "thumbs", "own"], m.rating.style, "style", OV.ratings, (x) => `olv_r_${x}`)}${olvRatingHtml(L, m)}${m.rating.style === "own" ? olvBox(L, st, "marks", "olv_r_marks", olvLang(m.rating.marks, L.lang), ["bad", "ok", "good"].map((x) => t(`olv_m_${x}`)).join("\n"), { from: OV.ratings.own, long: true, rows: OV.own_marks[1] }) : ""}${olvBox(L, st, "rask", "olv_r_ask", olvLang(m.rating.ask, L.lang), t("olv_r_hint"), { from: OV.rating_question_from, long: true })}`;
         case "code": return `${ways(["standard", "colour", "framed"], m.code, "code", OV.codes, (x) => `olv_c_${x}`)}`;
         default: return "";
     }
