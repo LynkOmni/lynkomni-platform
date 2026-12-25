@@ -31,10 +31,13 @@ export class LiveCameraWatch {
   faces: { on: boolean; what_for: string; by: string } = { on: false, what_for: "", by: "" };
   constructor(public a: LiveCameraAlarms, private key: string) {}
 
+  /** Told of every new sighting (alerts in the owner's own words). */
+  heard: ((s: CwSeen) => void)[] = [];
+
   // ---- what was seen, so a moment can be found
   add(x: Omit<CwSeen, "id" | "plate" | "end"> & { id: string; plate?: string; end?: CvPoint; sure?: number }): CmRes {
     const c = this.a.c, cam = c.camera(x.camera); if (!cam) return cmNo("no_camera"); if (this.seen.some((s) => s.id === x.id)) return { ok: true, id: x.id }; if (![x.from, x.to].every(cmOk) || x.to < x.from || x.to > c.now()) return cmNo("times"); if (c.hidden(x.camera, x.at)) return cmNo("masked");
-    const reads = c.has("plates") && !!x.plate, plate = reads ? gtPlateCode(this.key, x.plate!) : null; this.seen.push({ id: x.id, camera: x.camera, from: x.from, to: x.to, kind: x.kind, colour: x.colour, at: x.at, end: x.end ?? x.at, plate, sub: x.sub ?? null }); if (reads) this.compare(x.camera, x.plate!, plate, x.from, x.sure ?? 100); return { ok: true, id: x.id };
+    const reads = c.has("plates") && !!x.plate, plate = reads ? gtPlateCode(this.key, x.plate!) : null; this.seen.push({ id: x.id, camera: x.camera, from: x.from, to: x.to, kind: x.kind, colour: x.colour, at: x.at, end: x.end ?? x.at, plate, sub: x.sub ?? null }); for (const f of this.heard) f(this.seen.at(-1)!); if (reads) this.compare(x.camera, x.plate!, plate, x.from, x.sure ?? 100); return { ok: true, id: x.id };
   }
   /** "A red car at the gate yesterday afternoon", after the words were turned into what they mean. Only cameras this person may see
    *  recorded, newest first; a search is written down as a look. */

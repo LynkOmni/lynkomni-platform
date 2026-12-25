@@ -51,6 +51,6 @@ export function camDayHtml(L: CvLook, d: { from: number; until: number; now: num
     <label class="field" for="${d.id}"><span>${L.esc(L.t("cv_time"))}: <strong>${L.esc(L.clock(d.at))}</strong></span><input type="range" id="${d.id}" data-field="at" min="${d.from}" max="${d.now}" step="60" value="${d.at}" aria-valuetext="${L.esc(L.clock(d.at))}"></label>
     ${gaps.length ? `<p class="sub">${gaps.map(([a, b]) => L.esc(L.t("cv_gap", { from: L.clock(a), to: L.clock(Math.min(b, d.now)) }))).join("<br>")}</p>` : ""}</div>`;
 }
-const CV_WHY: Record<CaKind, string> = { intrusion: "cv_a_intrusion", line: "cv_a_line", loiter: "cv_a_loiter", left: "cv_a_left", crowd: "cv_a_crowd", motion: "cv_a_motion", covered: "cv_a_covered", moved: "cv_a_moved", offline: "cv_a_offline", panic: "cv_a_panic", duress: "cv_a_duress", smoke: "cv_a_smoke", fall: "cv_a_fall", sensor: "cv_a_sensor" };
+const CV_WHY: Record<CaKind, string> = { intrusion: "cv_a_intrusion", line: "cv_a_line", loiter: "cv_a_loiter", left: "cv_a_left", crowd: "cv_a_crowd", motion: "cv_a_motion", covered: "cv_a_covered", moved: "cv_a_moved", offline: "cv_a_offline", panic: "cv_a_panic", duress: "cv_a_duress", smoke: "cv_a_smoke", fall: "cv_a_fall", sensor: "cv_a_sensor", own: "cv_a_own", not_opened: "cv_a_not_opened", not_closed: "cv_a_not_closed" };
 /** What an alarm says, in one plain sentence. It says what was seen, never who and never that somebody did wrong. */
 export const cvAlarm = (L: CvLook, k: CaKind): string => L.t(CV_WHY[k]);

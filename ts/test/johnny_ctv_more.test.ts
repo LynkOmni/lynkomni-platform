@@ -57,3 +57,38 @@ test("CTV-29: the drafted story has one wrong sentence, and the person finds it 
   Q.note(id, "One more thing", "m"); assert.equal(c.signed, null); assert.equal(c.story, null);                       // something new: the story is drafted and checked again
   assert.equal(Q.close(id, "solved", "", "m").why, "reason_missing"); assert.ok(Q.close(id, "solved", "The window was paid for.", "m").ok); assert.equal(Q.note(id, "later", "m").why, "closed");
 });
+
+test("CTV-24: an owner writes an alert in Kinyarwanda, tries it on last week, and corrects it before using it", async () => {
+  const { LiveOwnAlerts } = await import("../src/camownlive.js"), { C, W, site, cam, saw, go } = world(["back", "front"]), O = new LiveOwnAlerts(W), own = () => W.a.alarms.filter((a) => a.kind === "own");
+  // last week at the back door: a car each day at 19:00, and a van on two evenings at 21:00
+  for (let d = 1; d <= 7; d += 1) saw(`car${d}`, "back", 20_000 * D - d * D + 19 * 3600, "vehicle", null, { sub: "car" }); for (const d of [2, 5]) saw(`van${d}`, "back", 20_000 * D - d * D + 21 * 3600, "vehicle", null, { sub: "van" });
+  assert.equal(O.add({ site, text: "mbwira", lang: "rw" }, "o").why, "not_understood"); const id = O.add({ site, text: "Imodoka nyuma ya 18:00", lang: "rw", cameras: [cam["back"]!] }, "o").id!;      // a car after 18:00
+  assert.equal(O.turn(id, true, "o").why, "try_first"); const one = O.try(id, "o")!; assert.deepEqual([one.hits.length, one.a_day_x10], [7, 10]);                    // seven times in seven days: once a day. Too often: she meant a van
+  assert.ok(O.change(id, "Vani nyuma ya 18:00", "rw", "o").ok); assert.equal(O.turn(id, true, "o").why, "try_first"); const two = O.try(id, "o")!; assert.deepEqual([two.hits.map((s) => s.id), two.a_day_x10], [["van2", "van5"], 3]);
+  assert.ok(O.turn(id, true, "o").ok); assert.equal(O.turn(id, true, "g").why, "not_allowed"); go(3 * 3600); saw("x1", "back", C.now() - 20, "vehicle", null, { sub: "van" }); assert.equal(own().length, 0);          // 17:00: too early
+  go(2 * 3600); saw("x2", "back", C.now() - 20, "vehicle", null, { sub: "car" }); saw("x3", "front", C.now() - 20, "vehicle", null, { sub: "van" }); assert.equal(own().length, 0); saw("x4", "back", C.now() - 20, "vehicle", null, { sub: "van" });
+  assert.deepEqual(own().map((a) => [a.camera, a.zone, a.level]), [[cam["back"], id, "check"]]);
+});
+
+test("CTV-25: 40 wrong alarms a week become fewer than one after the site is taught, and a person is still seen there", () => {
+  let t = T0; const C = new LiveCameras([{ id: "o", role: "owner" }], "k", () => t), site = C.addSite({ name: "Yard" }, "o").id!, A = new LiveCameraAlarms(C), cam = C.addCamera({ site, name: "yard", place: "public", kbps: 1000 }, "o").id!; C.setMode(site, "closed", "o");
+  A.addZone({ camera: cam, kind: "intrusion", points: [[0, 0], [10_000, 0], [10_000, 10_000], [0, 10_000]] }, "o"); let n = 0;
+  // a flag in one corner looks like a person 40 times a week, 62 to 70 sure
+  const week = () => { const was = A.alarms.length; for (let i = 0; i < 40; i += 1) { t += 4 * 3600; A.sight({ id: `f${n += 1}`, camera: cam, t, track: `f${n}`, kind: "person", at: [9200, 3100], sure: 62 + (i % 9) }); for (const a of A.alarms) if (!a.done) { A.see(a.id, "o"); A.close(a.id, "false", "The flag", "o"); } } return A.alarms.length - was; };
+  assert.equal(week(), 3);            // 62 and 63 call and teach: 63 + 5 = 68 is needed. 68 calls once more: 68 + 5 = 73. The other 37 are all below 73
+  assert.equal(week(), 0); assert.deepEqual(A.taught.map((x) => [x.kind, x.cell, x.most]), [["person", "9:3", 68]]);
+  t += 60; assert.equal(A.sight({ id: "p1", camera: cam, t, track: "p", kind: "person", at: [9200, 3100], sure: 88 }).length, 1);                // a real person in that very corner
+  A.see(A.alarms.at(-1)!.id, "o"); A.close(A.alarms.at(-1)!.id, "real", "A man at the fence", "o"); assert.deepEqual(A.taught, []);              // and the corner is no longer doubted
+  t += 600; assert.equal(A.sight({ id: "p2", camera: cam, t, track: "q", kind: "person", at: [3000, 3100], sure: 61 }).length, 1);                // nowhere else was anything taught
+});
+
+test("two things together, a place not opened on time, and a calm warning", async () => {
+  const { LiveOwnAlerts } = await import("../src/camownlive.js"), { C, W, site, cam, saw, go } = world(["door", "till"]), O = new LiveOwnAlerts(W), own = () => W.a.alarms.filter((a) => a.kind === "own").length;
+  const id = O.add({ site, text: "person", lang: "en", cameras: [cam["door"]!], also: { text: "person", cameras: [cam["till"]!], there: false, within_s: 60 } }, "o").id!; O.try(id, "o"); O.turn(id, true, "o");       // somebody at the door and nobody at the till
+  go(600); saw("a", "door", C.now() - 20, "person", null); O.tick(); assert.equal(own(), 0); saw("b", "till", C.now() - 10, "person", null); go(60); O.tick(); assert.equal(own(), 0);
+  go(600); saw("c", "door", C.now() - 20, "person", null); go(60); O.tick(); O.tick(); assert.equal(own(), 1);
+  C.setMode(site, "closed", "o"); O.setHours(site, 15 * 60, null, "o"); go(3600); O.tick(); O.tick(); assert.equal(W.a.alarms.filter((a) => a.kind === "not_opened").length, 1);                                  // 14:00 and 22 minutes and an hour: 15:22, still closed
+  assert.equal(O.setSpeak(cam["door"]!, true, "o").why, "cannot_speak"); C.camera(cam["door"]!)!.tools = ["talk"]; assert.equal(O.setSpeak(cam["door"]!, true, "m").why, "not_allowed"); assert.ok(O.setSpeak(cam["door"]!, true, "o").ok);
+  W.a.addZone({ camera: cam["door"]!, kind: "intrusion", points: [[0, 0], [10_000, 0], [10_000, 10_000], [0, 10_000]] }, "o"); W.a.sight({ id: "z", camera: cam["door"]!, t: C.now(), track: "z", kind: "person", at: [5000, 5000], sure: 90 }); assert.deepEqual(O.warn(), [cam["door"]]); assert.deepEqual(O.warn(), []);
+  go(120); W.a.sight({ id: "z2", camera: cam["door"]!, t: C.now(), track: "z", kind: "person", at: [5000, 5000], sure: 90 }); W.a.duress(site, "g"); assert.deepEqual(O.warn(), []);                                                // a silent alarm: nothing makes a sound
+});

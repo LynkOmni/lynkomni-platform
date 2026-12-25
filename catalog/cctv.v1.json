@@ -142,7 +142,10 @@
   "duress",
   "smoke",
   "fall",
-  "sensor"
+  "sensor",
+  "own",
+  "not_opened",
+  "not_closed"
  ],
  "levels": {
   "urgent": [
@@ -160,10 +163,13 @@
    "moved",
    "fall",
    "sensor",
-   "motion"
+   "motion",
+   "own"
   ],
   "care": [
-   "offline"
+   "offline",
+   "not_opened",
+   "not_closed"
   ]
  },
  "alarm": {
@@ -369,6 +375,16 @@
   ],
   "moment_pad_s": 10,
   "moment_days": 365
+ },
+ "own": {
+  "rule": "An owner writes an alert in their own words. It is tried on the days that are already recorded and shows how often it would have called before anybody can switch it on. A wrong alarm teaches LynkCCTV about that one spot of that one camera only, and nothing leaves the site: there it must be surer the next time. For a person it never asks for more than the limit below, so a person is never taught away. What was learned is listed and can be forgotten; a real alarm there forgets it at once. A spoken warning is the owner's choice, only while the place is closed, never while a silent alarm is open, and it never accuses anybody.",
+  "try_days": 7,
+  "many_a_day": 5,
+  "wrong_before": 2,
+  "surer": 5,
+  "person_most": 85,
+  "cell": 1000,
+  "say_again_s": 60
  },
  "log": [
   "site_added",
