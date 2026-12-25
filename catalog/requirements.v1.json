@@ -9920,6 +9920,19 @@
    "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
   },
   {
+   "id": "STK-15",
+   "title": "People, planet and honesty",
+   "does": "Two suppliers answer the same questions; one has a no that stops new orders, a plan, and a late plan",
+   "products": [
+    "lynkstock"
+   ],
+   "passes": "Every figure agrees with the hand-worked one, only the owner goes on, and a late plan stops new orders again",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk15.test.ts"
+  },
+  {
    "id": "CRT-01",
    "title": "An order of two hundred lines adds up to the cent",
    "does": "200 lines of 1 item at 9.99 with 8.88% tax and 7% off the order.",

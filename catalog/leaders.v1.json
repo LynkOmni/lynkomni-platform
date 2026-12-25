@@ -689,10 +689,9 @@
     {
      "id": "sustainability",
      "leader": "Sustainability ratings and standard questionnaires (human rights) on the profile",
-     "lynkomni": "Not built",
-     "built": false,
-     "where": "section 9",
-     "build_in": "9"
+     "lynkomni": "The same 13 questions about people, planet and honesty for every supplier, in its own language; a yes counts in full only once its evidence was checked; a no about children, forced work or bribery stops new orders until the owner goes on with a plan; a rating from outside is kept with its proof and never mixed into the figures",
+     "built": true,
+     "where": "fairlive.ts; fairview.ts st_fair; fairpage.ts on the supplier's own page"
     },
     {
      "id": "auctions",
@@ -723,7 +722,8 @@
     "STK-11",
     "STK-12",
     "STK-13",
-    "STK-14"
+    "STK-14",
+    "STK-15"
    ],
    "status": "building",
    "compared": "2026-12-16",
