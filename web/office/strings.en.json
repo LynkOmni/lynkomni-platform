@@ -11262,5 +11262,9 @@
  "sch_why_max_differs": "The questions must give exactly the points of the piece of work.",
  "sch_why_work_used": "This piece of work already has a quiz.",
  "sch_why_quiz_open": "The quiz is not open now.",
- "sch_rule_bank": "A teacher writes a question and somebody else checks it. Each learner gets a fair quiz of their own, and the result waits for the teacher."
+ "sch_rule_bank": "A teacher writes a question and somebody else checks it. Each learner gets a fair quiz of their own, and the result waits for the teacher.",
+ "prp_room": "Private room",
+ "prp_hood": "Neighbourhood",
+ "prp_hood_eg": "Old Harbour",
+ "prp_ad_costs": "Other costs each month"
 }

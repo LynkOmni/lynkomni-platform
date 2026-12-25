@@ -46,12 +46,12 @@ export class LkSandboxSites implements LkSites { names = ["Site A", "Site B"]; l
 export class LkSandboxInsurer implements LkInsurer { log: string[] = []; ask(id: string): boolean { this.log.push(`ask:${id}`); return true; } take(id: string): boolean { this.log.push(`take:${id}`); return true; } claim(id: string, amount: number): boolean { this.log.push(`claim:${id}:${amount}`); return true; } }
 
 export interface LkCode { id: string; lease: string; digest: string; by: string; made: string; ended: { by: string; reason: string; day: string } | null }
-export interface LkAdvert { id: string; unit: string; words: string; rent: number; from: string; version: number; by: string; state: "up" | "down"; why: string; sites: Record<string, { state: "asked" | "live" | "refused" | "down"; version: number; why: string }> }
+export interface LkAdvert { id: string; unit: string; words: string; rent: number; /** Every other cost that must be paid each month. */ costs: { name: string; amount: number }[]; deposit: number; from: string; version: number; by: string; state: "up" | "down"; why: string; sites: Record<string, { state: "asked" | "live" | "refused" | "down"; version: number; why: string }> }
 export interface LkCover { id: string; kind: (typeof LK.cover.kinds)[number]; lease: string; for: string; state: (typeof LK.cover.states)[number]; offer: { price: number; every: "month" | "year"; covers: string; insurer: string; until: string } | null; from: string | null; to: string | null; why: string; claims: { amount: number; day: string; by: string; state: "sent" | "paid" | "refused"; why: string }[] }
 export interface LkSpot { lat: number; lon: number }
 
 export class LivePropertyLinks {
-  sent: Record<string, { id: string; amount: number }> = {}; carried: string[] = []; signing: Record<string, string> = {}; codes: LkCode[] = []; spots: Record<string, LkSpot> = {}; adverts: LkAdvert[] = []; covers: LkCover[] = []; private n = 0;
+  sent: Record<string, { id: string; amount: number }> = {}; carried: string[] = []; signing: Record<string, string> = {}; codes: LkCode[] = []; spots: Record<string, LkSpot> = {}; hoods: Record<string, string> = {}; adverts: LkAdvert[] = []; covers: LkCover[] = []; private n = 0;
   constructor(readonly h: LiveProperty, readonly ahead: LiveAhead, private d: { inv?: LkInvoicer; sign?: LiveSign; sites?: LkSites; insurer?: LkInsurer; sitesOn?: () => boolean; insurerOn?: () => boolean; now?: () => number; pick?: (n: number) => number } = {}) {}
 
   // ---- rent becomes invoices ----
@@ -100,6 +100,8 @@ export class LivePropertyLinks {
 
   // ---- on the map ----
   setSpot(by: string, place: string, s: LkSpot): LetRes { if (!this.h.can(by, LK.map.set)) return lkNo("not_allowed"); if (!this.h.place(place)) return lkNo("place"); if (!Number.isSafeInteger(s.lat) || !Number.isSafeInteger(s.lon) || Math.abs(s.lat) > 90_000_000 || Math.abs(s.lon) > 180_000_000) return lkNo("where"); this.spots[place] = { ...s }; return { ok: true }; }
+  /** The neighbourhood as an ad names it: never the place's own name. */
+  setHood(by: string, place: string, name: string): LetRes { const p = this.h.place(place), w = name.trim(); if (!this.h.can(by, LK.map.set)) return lkNo("not_allowed"); if (!p) return lkNo("place"); if (!w || w.length > 60 || w.toLowerCase().includes(p.name.toLowerCase())) return lkNo("where"); this.hoods[place] = w; return { ok: true }; }
   /** The middle of the square a place stands in: wider in degrees near the poles, where a degree is shorter. */
   static near(s: LkSpot): LkSpot { const a = LK.map.step, far = Math.abs(s.lat), b = far > 75_000_000 ? a * 4 : far > 45_000_000 ? a * 2 : a, mid = (v: number, step: number): number => Math.floor(v / step) * step + step / 2; return { lat: mid(s.lat, a), lon: mid(s.lon, b) }; }
   /** Where a home is, for this person now: the exact door only for an agreed viewing until it ends, its tenants and the office. */
@@ -110,16 +112,17 @@ export class LivePropertyLinks {
 
   // ---- adverts ----
   private free(unit: string, day: string): boolean { return !this.h.holding(unit, day, null).length; }
-  advert(by: string, d: { unit: string; rent: number; from: string; words: string }): LetRes {
+  advert(by: string, d: { unit: string; rent: number; from: string; words: string; costs?: readonly { name: string; amount: number }[]; deposit?: number }): LetRes {
+    const costs = (d.costs ?? []).map((x) => ({ name: x.name.trim(), amount: x.amount })), deposit = d.deposit ?? 0; if (costs.length > LK.advert.costs_max || costs.some((x) => !x.name || !lkWhole(x.amount)) || !lkWhole(deposit, 0)) return lkNo("amount");
     if (!this.h.can(by, LK.advert.set)) return lkNo("not_allowed"); const u = this.h.unit(d.unit), w = d.words.trim(); if (!u) return lkNo("unit"); if (!lkWhole(d.rent)) return lkNo("amount"); if (!w || w.length > LK.advert.words_max) return lkNo("what");
     if (d.from < this.h.today() || letAdd(d.from, 0) !== d.from) return lkNo("days"); if (!this.free(d.unit, d.from)) return lkNo("taken");
     const names = this.h.leases.filter((l) => l.unit === d.unit).flatMap((l) => l.tenants); if (names.some((x) => x.length > 2 && w.toLowerCase().includes(x.toLowerCase()))) return lkNo("a_name");
     const was = this.adverts.find((a) => a.unit === d.unit && a.state === "up");
-    if (was) { if (was.rent === d.rent && was.from === d.from && was.words === w) return lkNo("already"); Object.assign(was, { rent: d.rent, from: d.from, words: w, by, version: was.version + 1 }); for (const [s, x] of Object.entries(was.sites)) if (x.state === "live" || x.state === "asked") this.send(was, s); return { ok: true, id: was.id }; }
-    const id = `a${++this.n}`; this.adverts.push({ id, unit: d.unit, words: w, rent: d.rent, from: d.from, version: 1, by, state: "up", why: "", sites: {} }); return { ok: true, id };
+    if (was) { if (was.rent === d.rent && was.from === d.from && was.words === w && was.deposit === deposit && JSON.stringify(was.costs) === JSON.stringify(costs)) return lkNo("already"); Object.assign(was, { rent: d.rent, costs, deposit, from: d.from, words: w, by, version: was.version + 1 }); for (const [s, x] of Object.entries(was.sites)) if (x.state === "live" || x.state === "asked") this.send(was, s); return { ok: true, id: was.id }; }
+    const id = `a${++this.n}`; this.adverts.push({ id, unit: d.unit, words: w, rent: d.rent, costs, deposit, from: d.from, version: 1, by, state: "up", why: "", sites: {} }); return { ok: true, id };
   }
   /** What people see: never a name or the exact door. */
-  shown(id: string): { rent: number; currency: string; area: number; kind: string; from: string; words: string; near: LkSpot | null } | null { const a = this.adverts.find((x) => x.id === id && x.state === "up"), u = a && this.h.unit(a.unit); if (!a || !u) return null; const s = this.spots[u.place]; return { rent: a.rent, currency: this.h.place(u.place)!.currency, area: u.area, kind: u.kind, from: a.from, words: a.words, near: s ? LivePropertyLinks.near(s) : null }; }
+  shown(id: string): { rent: number; costs: { name: string; amount: number }[]; monthly: number; deposit: number; currency: string; area: number; kind: string; from: string; words: string; hood: string; near: LkSpot | null } | null { const a = this.adverts.find((x) => x.id === id && x.state === "up"), u = a && this.h.unit(a.unit); if (!a || !u) return null; const s = this.spots[u.place]; return { rent: a.rent, costs: a.costs.map((x) => ({ ...x })), monthly: a.rent + a.costs.reduce((n, x) => n + x.amount, 0), deposit: a.deposit, currency: this.h.place(u.place)!.currency, area: u.area, kind: u.kind, from: a.from, words: a.words, hood: this.hoods[u.place] ?? "", near: s ? LivePropertyLinks.near(s) : null }; }
   sitesOn = (): boolean => !!this.d.sites && (this.d.sitesOn ?? ((): boolean => false))();
   siteNames(): readonly string[] { return this.d.sites?.names ?? []; }
   private send(a: LkAdvert, site: string): boolean { if (!this.d.sites!.publish(a.id, a.version, site)) return false; a.sites[site] = { state: "asked", version: a.version, why: "" }; return true; }

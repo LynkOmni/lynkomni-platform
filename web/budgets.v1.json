@@ -461,6 +461,12 @@
    "file_kb": 1700,
    "file_kb_reason": "New on 25 December 2026 (section 9B, lane M4): LynkProperty on a tenant's or an owner's own phone with the property and upkeep engines, its 35 words and the property words it names in all 51 language packs."
   },
+  "property-homes": {
+   "first_tap": "[data-act=\"view:mine\"]",
+   "root": "#screen",
+   "file_kb": 1700,
+   "file_kb_reason": "New on 25 December 2026 (section 9B, lane M4): the homes a business has to let on anyone's phone, with the property, viewing and ad engines, its 36 words and the property words it names in all 51 language packs."
+  },
   "property-care-phone": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",

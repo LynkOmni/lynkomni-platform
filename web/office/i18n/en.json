@@ -3,7 +3,7 @@
  "dir": "ltr",
  "native": "English",
  "engine": "source",
- "source_sha256": "2c52f466ad2e7476da7aa627ed01e96b4dd3321c6c8fb54edef3cf32d1f63a37",
+ "source_sha256": "9145c77a6aa028048a6c144415275aa1f38bebd83f936108bb9d707fff8d7b4b",
  "texts": {
   "of_act_cash": "Cash received: {amount}",
   "of_act_created": "Added on {date}",
@@ -11268,7 +11268,11 @@
   "sch_why_max_differs": "The questions must give exactly the points of the piece of work.",
   "sch_why_work_used": "This piece of work already has a quiz.",
   "sch_why_quiz_open": "The quiz is not open now.",
-  "sch_rule_bank": "A teacher writes a question and somebody else checks it. Each learner gets a fair quiz of their own, and the result waits for the teacher."
+  "sch_rule_bank": "A teacher writes a question and somebody else checks it. Each learner gets a fair quiz of their own, and the result waits for the teacher.",
+  "prp_ad_costs": "Other costs each month",
+  "prp_hood": "Neighbourhood",
+  "prp_hood_eg": "Old Harbour",
+  "prp_room": "Private room"
  },
  "kept_in_english": []
 }
