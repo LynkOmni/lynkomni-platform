@@ -49,7 +49,7 @@ import { ticketCard } from "../../../ts/src/peopleparts.js";
 import { breadcrumbBar, siblings, trail, wireCrumbs } from "../../../ts/src/breadcrumbs.js";
 import { loadPrefs, savePrefs } from "../../../ts/src/soundprefs.js";
 import type { SoundPrefs, Volume } from "../../../ts/src/soundprefs.js";
-import type { ptBuyerHtml } from "../../../ts/src/portalbuyer.js";
+import type { ptBuyerHtml, ptStatementDoc } from "../../../ts/src/portalbuyer.js";
 import type { PT_SAMPLE } from "../../../ts/src/portalsample.generated.js";
 import type { suSupplierHtml } from "../../../ts/src/supplierpage.js";
 import type { skSupplierHtml, skTyped } from "../../../ts/src/supacctpage.js";
@@ -88,6 +88,7 @@ import type { rwAddDays } from "../../../ts/src/rewardslive.js";
 import { WALLET } from "../../../ts/src/wallet.generated.js";
 import { ScanCam } from "../../../ts/src/scancam.js";
 import { readBar } from "../../../ts/src/barread.js";
+import type { MyExpenses, xpSample } from "../../../ts/src/myexpenses.js";
 import type { MyPapers, MyRewards, rwPapers, rwSample } from "../../../ts/src/myrewards.js";
 import { MyVotes, myVotesHtml, voteCardHtml } from "../../../ts/src/myvotes.js";
 import type { MvLook, MvVote } from "../../../ts/src/myvotes.js";
@@ -447,6 +448,7 @@ const MV = new MyVotes([
 const mvLook = (): MvLook => ({ t, esc, icon, prefix: "mv:", when: (at) => dateOf(at / 1000) }), mvIn = (x: MvVote): MvVote => ({ ...x, title: t(x.title) });
 const mvPage = (): string => myVotesHtml(Object.assign(Object.create(MV) as MyVotes, { list: MV.list.map(mvIn) }), mvLook());
 // My learning (LynkAcademy, ACADEMY UPDATE 78.4): a sample business's courses for this person; in use the cloud sends them
+const ptCash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
 const lvDay = (): string => new Date(T_NOW() * 1000).toISOString().slice(0, 10);
 const LV: LearnView = madeLater((): LearnView => new (late<typeof LearnView>("LearnView"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "al:", online: () => S.link !== "offline", now: () => Date.now() }, late<typeof acSample>("acSample")(lvDay()), "amina"));
 // My points, stamps, rewards and clubs (LynkRewards, SERVICES UPDATE 67.4): a sample café and pharmacy; in use the cloud sends them (services/rewards.py mine)
@@ -463,6 +465,8 @@ const MW: MyWallet = madeLater((): MyWallet => new (late<typeof MyWallet>("MyWal
   me: () => ({ name: MNS.display(), username: "grace.k", checked: MNS.d.mark && MNS.d.checked }), code: wlDigits, gift: () => Array.from({ length: 24 }, () => "abcdefghjkmnpqrstuvwxyz23456789"[wlDraw(31)]).join(""), look: () => wlDraw(WALLET.scan_pay.check_one_in_default) === 0,
   later: (fn) => { window.setTimeout(() => { fn(); if (S.screen === "shopping") draw(); }, 1500); }, copy: (text) => { try { void navigator.clipboard?.writeText(text).catch(() => undefined); } catch { /* the link stays on screen to be copied by hand */ } },
   camera: () => (WL_CAM ??= new ScanCam(PM_GATE, (text) => { MW.read(text); draw(); }, () => draw(), "wlVideo", readBar)).view(), pay: (total, shop) => { S.pay = { step: "review", way: "", ref: `trip-${Date.now()}`, at: 0, trip: shop, amount: total }; } }, late<typeof wlSample>("wlSample")(mrDec() ? 10 ** mrDec() : 100)));
+// My expenses for the business they work for (OFFICE UPDATE 66.10): a sample employer on LynkAcc's own expense engine
+const XP: MyExpenses = madeLater((): MyExpenses => new (late<typeof MyExpenses>("MyExpenses"))({ ...OWN_LOOK, today: lvDay, prefix: "xp:", money: mrMoney, decimals: mrDec }, late<typeof xpSample>("xpSample")(lvDay(), 10 ** mrDec(), pack().currency, t), "me"));
 // Your names (REAL NAME UPDATE 103): a sample; in use the cloud answers (identity/account.py) and the legal name comes from the vault for this person alone
 // The person's own picture, ideas and ratings (ts/src/myown.ts); in use the cloud scans the picture (services/images.py) and keeps the ideas
 setMenuViewer({ id: "me", recent: true });   // MENU ORDER: a person's own pins and Recent, with their own switch
@@ -527,7 +531,7 @@ const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";
 const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
 const placeMenu = (look: "row" | "column" | "list"): string => placeMenuHtml(personLook(), { page: S.screen, look, of: (p) => ({ label: t(`page_${p}`), icon: PAGE_ICON[p as Page] ?? "ui-grid" }) });
 const PAGE_ICON: Record<Page, string> = { learning: "ui-doc", overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
-  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc", passes: "ui-qr", checks: "ui-check", votes: "product-vote", shopping: "ui-cart", cards: "ui-pay-card", names: "ui-user", ideas: "ui-bolt" };
+  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc", passes: "ui-qr", checks: "ui-check", votes: "product-vote", shopping: "ui-cart", cards: "ui-pay-card", names: "ui-user", ideas: "ui-bolt", expenses: "ui-receipt" };
 const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : S.screen === "authorize" ? "/authorize" : S.screen === "code" ? "/code" : S.screen === "showpass" ? "/passes/show" : S.screen === "pay" ? "/pay" : pagePath(S.screen));
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: false, forcedOffline: false });
 const statePic = (kind: StateKind): Pic | null => {
@@ -729,7 +733,7 @@ function paySend(): void {
 
 // ---------------------------------------------------------------- pages
 /** Pages whose parts load right after the first screen (LITE UPDATE 96): until then they wait in their own shape. */
-const LATE_PAGES = new Set<string>(["learning", "shopping", "cards", "names", "ideas", "profile", "wallet", "memberships", "privacy", "invoices", "buyers"]);
+const LATE_PAGES = new Set<string>(["learning", "shopping", "cards", "names", "ideas", "profile", "wallet", "memberships", "privacy", "invoices", "buyers", "expenses"]);
 function page(): string {
   if (!lateReady() && LATE_PAGES.has(S.screen)) { whenLate(() => draw()); return `${pageTitle(S.screen as Page)}<div class="card">${skeletonHtml("list", t("loading"))}</div>`; }
   const now = T_NOW();
@@ -744,6 +748,7 @@ function page(): string {
     case "shopping": if (S.pay.trip && (S.pay.step === "review" || S.pay.step === "failed")) { MW.answered(false); S.pay.trip = ""; } return `${pageTitle("shopping")}${MW.shoppingHtml()}`;   // back from paying: the bag as it was
     case "cards": return `${pageTitle("cards")}${S.realUser ? `<div class="cards">${cardsByGroup()}</div>` : MCD.html()}`;
     case "names": MNS.d.partner = !S.realUser; return `${pageTitle("names")}${MNS.html()}`;
+    case "expenses": return `${pageTitle("expenses")}<p class="muted xp-sample">${esc(t("xp_sample_on"))}</p>${XP.html()}`;   // sent to the person's manager; the answers come from their business
     case "ideas": return `${pageTitle("ideas")}${MIDEAS.html()}`;
     case "passes": return `${pageTitle("passes")}${passWalletHtml(PASSES, psLook())}`;
     case "showpass": return PASSES.ask ? authMark() + passAskHtml(PASSES, psLook()) : "";
@@ -877,9 +882,8 @@ function page(): string {
       return `${pageTitle("panel")}<div class="cards"><div class="card">${body}</div><div class="card"><h2>${esc(t("panel_rewards"))}</h2>${pay}</div></div>`;
     }
     case "invoices": { const PT_S = late<typeof PT_SAMPLE>("PT_SAMPLE");   // LynkInv's customer portal: the businesses you buy from on account (catalog/portal.v1.json; ts/src/portalbuyer.ts)
-      const cash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
       const note = S.ptNote ? noticeHtml(t, { level: "info", text: t(S.ptNote) }) : "";
-      return `${pageTitle("invoices")}<div class="card"><p class="muted">${esc(t("pt_sample_on"))}</p>${note}${late<typeof ptBuyerHtml>("ptBuyerHtml")(PT_S.views as unknown as PtView[], S.ptCompany, { t, money: cash, icon, prefix: "pt:", role: PT_S.role }, { ...S.ptF, today: PT_S.today })}</div>`;
+      return `${pageTitle("invoices")}<div class="card"><p class="muted">${esc(t("pt_sample_on"))}</p>${note}${late<typeof ptBuyerHtml>("ptBuyerHtml")(PT_S.views as unknown as PtView[], S.ptCompany, { t, money: ptCash, icon, prefix: "pt:", role: PT_S.role }, { ...S.ptF, today: PT_S.today })}</div>`;
     }
     case "buyers": { const SU_S = late<typeof SU_SAMPLE>("SU_SAMPLE");   // LynkStock's supplier portal: the businesses you supply (catalog/sourcing.v1.json portal; ts/src/supplierpage.ts)
       const cash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
@@ -1018,6 +1022,7 @@ function act(a: string): void {
     case "keep": return;
     case "pt": {   // the customer portal: every action is a request the business or the provider answers; it shows here once confirmed
       const [what = "", ref = ""] = v.split(/:(.*)/s);
+      if (what === "stmt") { const S_ = late<typeof PT_SAMPLE>("PT_SAMPLE"), view = (S_.views as unknown as PtView[]).find((x) => x.customer === S.ptCompany) ?? (S_.views as unknown as PtView[])[0], kind = OUTPUT_KINDS.find((x) => x === ref); if (view && kind) deliverOutput(late<typeof ptStatementDoc>("ptStatementDoc")(view, t, ptCash, S_.today, isTest() ? "en" : S.lang, document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr"), kind); return; }
       if (what === "company") { S.ptCompany = ref; S.ptNote = ""; }
       else S.ptNote = what === "download" ? "pt_ok_downloaded_sample" : what === "pay" || what === "payall" ? "pt_ok_sent" : what === "dispute" ? "pt_ok_disputed" : what === "promise" ? "pt_ok_promised" : what === "plan" ? "pt_ok_plan_asked" : what === "accept" ? "pt_ok_accepted" : "pt_ok_turned_down";
       draw(); return;
@@ -1084,6 +1089,7 @@ function act(a: string): void {
     case "mn": MNS.act(`mn:${v}`); draw(); return;   // your names
     case "kd": MCD.act(`kd:${v}`); if (S.overlay !== "stepup") draw(); return;   // my cards
     case "mrp": MRP.act(`mrp:${v}`); draw(); return;   // the wallet's own copies
+    case "xp": XP.act(`xp:${v}`); draw(); return;   // My expenses
     case "mr": MR.act(`mr:${v}`); draw(); return;   // My points and rewards
     case "al": LV.act(`al:${v}`); draw(); return;   // My learning
     case "mv": { const [what = "", id = ""] = v.split(":"), to = MV.act(what, id, S.link !== "offline"); if (S.screen === "messages") S.screen = "votes"; if (to) record("PageOpened", "device", { address: to }); draw(); return; }   // My votes: the ballot opens at vote.lynkomni.com
@@ -1342,12 +1348,14 @@ function init(): void {
     if (el.dataset["file"]?.startsWith("su:")) { S.suNote = "su_ok_sample"; draw(); return; }
     if (el.dataset["in"]?.startsWith("su:sk:f:")) { S.suAcct.f[el.dataset["in"].slice(8)] = el.value; return; }
     if (el.dataset["in"]?.startsWith("su:sk:skc:")) { S.suAcct.grid.input(el.dataset["in"].slice(6), el.value); return; }
+    if (el.dataset["file"] === "xp:file") { const f = el.files?.[0]; if (f) XP.take(f); el.value = ""; return; }
     if (el.dataset["file"] === "op:pic") { const f = el.files?.[0]; if (f) MPIC.file(f); el.value = ""; return; }
     if (el.dataset["in"]?.startsWith("op:")) { MPIC.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("fk:")) { IDH.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("mn:")) { MNS.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("kd:")) { if (MCD.input(el.dataset["in"], el.value)) draw(); return; }
     if (el.dataset["in"]?.startsWith("wl:")) { MW.input(el.dataset["in"], el.value); return; }
+    if (el.dataset["in"]?.startsWith("xp:")) { XP.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("mr:")) { MR.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"]?.startsWith("al:")) { if (!LV.redraws(el.dataset["in"])) LV.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"] === "mc:yncode") { MCK.yes.typed = el.value; return; }

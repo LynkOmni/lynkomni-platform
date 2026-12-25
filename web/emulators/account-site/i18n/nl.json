@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "22c02e0e2dd3c0107ccf33e9374771c6b0fa11c99fbef305388c2dc167a0f6cc",
+ "source_sha256": "37d4b1e54325576a722ff0ebdd5725f886a58d94da903cc80f092a30c11b2a43",
  "texts": {
   "active_sessions": "Actieve sessies",
   "add_passkey": "Toegangssleutel toevoegen",
@@ -195,6 +195,7 @@
   "page_cards": "Kaarten",
   "page_checks": "Mijn controles",
   "page_collect": "Collect Pass",
+  "page_expenses": "Mijn onkosten",
   "page_ideas": "Ideeën en beoordelingen",
   "page_invoices": "Van uw leveranciers",
   "page_learning": "Mijn leren",

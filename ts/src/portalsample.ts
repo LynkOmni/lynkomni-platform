@@ -11,10 +11,10 @@ export function ptSample(): { today: string; role: "buyer_admin"; views: PtView[
   const L = new LiveInvoices([{ id: "u-owner", role: "owner" }], () => clock.day);
   const traders = L.addCustomer({ name: "Northwind Traders", currency: "USD", terms: "net_30" }).id!;
   const retail = L.addCustomer({ name: "Northwind Retail", currency: "USD", terms: "net_30" }).id!;
-  const bill = (c: string, text: string, unit: number): void => { const d = L.draft({ customer: c, lines: [{ text, qty: 1000, unit, tax_bp: 0 }] }, "u-owner").id!; L.issue(d, "u-owner"); };
+  const bill = (c: string, text: string, unit: number, more: [string, number][] = []): void => { const d = L.draft({ customer: c, lines: [{ text, qty: 1000, unit, tax_bp: 0 }, ...more.map(([x, u]) => ({ text: x, qty: 1000, unit: u, tax_bp: 0 }))] }, "u-owner").id!; L.issue(d, "u-owner"); };
   bill(traders, "Consulting", 120_000);
   clock.day = "2026-12-01";
-  bill(traders, "Licences", 45_000); bill(retail, "Training", 30_000);
+  bill(traders, "Licences", 30_000, [["Support", 15_000]]); bill(retail, "Training", 30_000);
   L.creditNote("INV-1002", 5_000, "Returned licence", "u-owner");
   const P = new LivePortal(L);
   const me = P.invite("u-owner", "acct-sample", [traders, retail], "buyer_admin").id!; P.join(me, "acct-sample");

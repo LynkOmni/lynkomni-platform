@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "22c02e0e2dd3c0107ccf33e9374771c6b0fa11c99fbef305388c2dc167a0f6cc",
+ "source_sha256": "37d4b1e54325576a722ff0ebdd5725f886a58d94da903cc80f092a30c11b2a43",
  "texts": {
   "active_sessions": "فعال ناستې",
   "add_passkey": "پاس کیلي ور زیاته کړئ",
@@ -195,6 +195,7 @@
   "page_cards": "کارتونه",
   "page_checks": "زما پلټنې",
   "page_collect": "د اخیستلو کوډ",
+  "page_expenses": "زما لګښتونه",
   "page_ideas": "نظرونه او ارزونې",
   "page_invoices": "ستاسو له عرضه کوونکو",
   "page_learning": "زما زده کړه",

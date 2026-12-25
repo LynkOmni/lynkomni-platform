@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "22c02e0e2dd3c0107ccf33e9374771c6b0fa11c99fbef305388c2dc167a0f6cc",
+ "source_sha256": "37d4b1e54325576a722ff0ebdd5725f886a58d94da903cc80f092a30c11b2a43",
  "texts": {
   "active_sessions": "সক্রিয় সেশন",
   "add_passkey": "পাসকি যোগ করুন",
@@ -195,6 +195,7 @@
   "page_cards": "কার্ড",
   "page_checks": "আমার যাচাই",
   "page_collect": "সংগ্রহ কোড",
+  "page_expenses": "আমার খরচ",
   "page_ideas": "ধারণা ও রেটিং",
   "page_invoices": "আপনার সরবরাহকারীদের থেকে",
   "page_learning": "আমার শেখা",

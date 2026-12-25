@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "22c02e0e2dd3c0107ccf33e9374771c6b0fa11c99fbef305388c2dc167a0f6cc",
+ "source_sha256": "37d4b1e54325576a722ff0ebdd5725f886a58d94da903cc80f092a30c11b2a43",
  "texts": {
   "active_sessions": "活动会话",
   "add_passkey": "添加通行密钥",
@@ -195,6 +195,7 @@
   "page_cards": "卡片",
   "page_checks": "我的核查",
   "page_collect": "取件码",
+  "page_expenses": "我的费用",
   "page_ideas": "想法和评分",
   "page_invoices": "来自您的供应商",
   "page_learning": "我的学习",

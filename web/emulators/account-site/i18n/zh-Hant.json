@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "22c02e0e2dd3c0107ccf33e9374771c6b0fa11c99fbef305388c2dc167a0f6cc",
+ "source_sha256": "37d4b1e54325576a722ff0ebdd5725f886a58d94da903cc80f092a30c11b2a43",
  "texts": {
   "active_sessions": "使用中的工作階段",
   "add_passkey": "新增密碼金鑰",
@@ -195,6 +195,7 @@
   "page_cards": "卡片",
   "page_checks": "我的查核",
   "page_collect": "取件碼",
+  "page_expenses": "我的費用",
   "page_ideas": "想法和評分",
   "page_invoices": "來自您的供應商",
   "page_learning": "我的學習",

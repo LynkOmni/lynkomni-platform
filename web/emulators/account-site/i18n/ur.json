@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "22c02e0e2dd3c0107ccf33e9374771c6b0fa11c99fbef305388c2dc167a0f6cc",
+ "source_sha256": "37d4b1e54325576a722ff0ebdd5725f886a58d94da903cc80f092a30c11b2a43",
  "texts": {
   "active_sessions": "فعال سیشن",
   "add_passkey": "پاس کی شامل کریں",
@@ -195,6 +195,7 @@
   "page_cards": "کارڈز",
   "page_checks": "میری جانچیں",
   "page_collect": "وصولی کوڈ",
+  "page_expenses": "میرے اخراجات",
   "page_ideas": "خیالات اور درجہ بندیاں",
   "page_invoices": "آپ کے سپلائرز سے",
   "page_learning": "میری تعلیم",

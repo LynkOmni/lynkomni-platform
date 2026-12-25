@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "22c02e0e2dd3c0107ccf33e9374771c6b0fa11c99fbef305388c2dc167a0f6cc",
+ "source_sha256": "37d4b1e54325576a722ff0ebdd5725f886a58d94da903cc80f092a30c11b2a43",
  "texts": {
   "active_sessions": "Sesi aktif",
   "add_passkey": "Tambahkan passkey",
@@ -195,6 +195,7 @@
   "page_cards": "Kartu",
   "page_checks": "Pemeriksaan saya",
   "page_collect": "Collect Pass",
+  "page_expenses": "Biaya saya",
   "page_ideas": "Ide dan penilaian",
   "page_invoices": "Dari pemasok Anda",
   "page_learning": "Belajar saya",
