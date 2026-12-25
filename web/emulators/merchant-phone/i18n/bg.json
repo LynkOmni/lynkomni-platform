@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "Профил",
   "active": "Активно",
@@ -299,6 +299,7 @@
   "it_online_shop": "Онлайн магазин",
   "it_outlets": "Търговски обекти",
   "it_owed_to_me": "Дължат ми",
+  "it_own_apps": "Собствени приложения",
   "it_parcels": "Чакащи пратки",
   "it_pay_links": "Линкове за плащане",
   "it_pay_on_collection": "Плащане при получаване",

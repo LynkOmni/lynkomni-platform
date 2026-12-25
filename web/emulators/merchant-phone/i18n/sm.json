@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "Teugatupe",
   "active": "Ola",
@@ -299,6 +299,7 @@
   "it_online_shop": "Faleoloa i luga o le initaneti",
   "it_outlets": "Nofoaga faʻatau",
   "it_owed_to_me": "Nofo aitalafu ia te au",
+  "it_own_apps": "Polokalama faʻapitoa",
   "it_parcels": "Afifi o loo faatali",
   "it_pay_links": "Fesootaiga totogi",
   "it_pay_on_collection": "Totogi pe a aumai",

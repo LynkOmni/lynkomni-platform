@@ -51,6 +51,10 @@
    "side": "internal"
   },
   {
+   "address": "/business/apps",
+   "side": "internal"
+  },
+  {
    "address": "/business/automations",
    "side": "internal"
   },
@@ -440,6 +444,10 @@
   },
   {
    "address": "/external/assistant",
+   "side": "external"
+  },
+  {
+   "address": "/external/business/apps",
    "side": "external"
   },
   {
@@ -1365,6 +1373,10 @@
    "kind": "mirrored"
   },
   {
+   "path": "/business/apps",
+   "kind": "mirrored"
+  },
+  {
    "path": "/business/automations",
    "kind": "mirrored"
   },
@@ -1754,6 +1766,10 @@
   },
   {
    "path": "/external/assistant",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/apps",
    "kind": "mirrored"
   },
   {
@@ -2689,6 +2705,10 @@
   {
    "workspace": "/assistant",
    "storefront": "/external/assistant"
+  },
+  {
+   "workspace": "/business/apps",
+   "storefront": "/external/business/apps"
   },
   {
    "workspace": "/business/automations",

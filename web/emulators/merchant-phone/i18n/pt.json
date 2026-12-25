@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "Conta",
   "active": "Ativo",
@@ -299,6 +299,7 @@
   "it_online_shop": "Loja online",
   "it_outlets": "Pontos de venda",
   "it_owed_to_me": "O que me devem",
+  "it_own_apps": "Aplicações próprias",
   "it_parcels": "Encomendas à espera",
   "it_pay_links": "Links de pagamento",
   "it_pay_on_collection": "Pagamento na recolha",

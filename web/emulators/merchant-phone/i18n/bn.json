@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -299,6 +299,7 @@
   "it_online_shop": "অনলাইন দোকান",
   "it_outlets": "বিক্রয় কেন্দ্র",
   "it_owed_to_me": "আমার পাওনা",
+  "it_own_apps": "নিজস্ব অ্যাপ",
   "it_parcels": "অপেক্ষমাণ পার্সেল",
   "it_pay_links": "পেমেন্ট লিংক",
   "it_pay_on_collection": "নেওয়ার সময় পরিশোধ",

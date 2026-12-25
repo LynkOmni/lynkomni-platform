@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "アカウント",
   "active": "有効",
@@ -299,6 +299,7 @@
   "it_online_shop": "オンラインショップ",
   "it_outlets": "拠点",
   "it_owed_to_me": "受け取るべき額",
+  "it_own_apps": "自社アプリ",
   "it_parcels": "受け取り待ちの荷物",
   "it_pay_links": "支払いリンク",
   "it_pay_on_collection": "受け取り時のお支払い",

@@ -1421,6 +1421,17 @@
     "dev_connected"
    ],
    "path": "/developers"
+  },
+  {
+   "id": "own_apps",
+   "blueprint": "112 (build section 11, LynkOps and LynkSuite)",
+   "service_section": 11,
+   "items": [
+    "ow_use",
+    "ow_build",
+    "ow_people"
+   ],
+   "path": "/business/apps"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

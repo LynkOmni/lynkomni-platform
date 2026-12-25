@@ -3529,30 +3529,30 @@
     {
      "id": "spaces",
      "leader": "Spaces that group apps per team",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Spaces that gather what each team uses, with what waits for each person; a space never opens more than a role allows",
+     "built": true,
+     "where": "ts/src/studiolive.ts saveSpace, mySpaces, waiting; ts/src/studioview.ts ow_spaces, ow_people"
     },
     {
      "id": "low_code",
      "leader": "Low-code app builder (Zoho Creator, Odoo Studio)",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Own apps without code: tables, checked fields, exact formulas and totals, steps with approval by someone else, versions tried on every record before they go live",
+     "built": true,
+     "where": "ts/src/studiolive.ts; ts/src/studioview.ts ow_use, ow_build; catalog/studio.v1.json"
     },
     {
      "id": "marketplace_apps",
      "leader": "Marketplace of third-party apps",
-     "lynkomni": "Through LynkDev in section 11",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "LynkHub: apps are checked by people before they are listed and join with a yes for each permission",
+     "built": true,
+     "where": "core/hub.py, services/hub.py, ts/src/hubview.ts"
     },
     {
      "id": "agent_server",
      "leader": "An MCP server for agents across apps",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "One door for outside AI agents across the services, where every change waits for the person's yes",
+     "built": true,
+     "where": "ts/src/devdoor.ts, core/agent_door.py"
     }
    ],
    "tasks_target": 20,
@@ -3603,16 +3603,16 @@
     {
      "id": "studio",
      "leader": "Studio for custom screens and automations",
-     "lynkomni": "LynkFlow automations exist; a custom screen builder does not",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "The same app builder as LynkOps, beside LynkFlow's automations",
+     "built": true,
+     "where": "ts/src/studiolive.ts; ts/src/studioview.ts; catalog/studio.v1.json"
     },
     {
      "id": "app_store",
      "leader": "Tens of thousands of community apps",
-     "lynkomni": "Through LynkDev in section 11",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "LynkHub: apps are checked by people before they are listed and join with a yes for each permission; on leaving the data is deleted",
+     "built": true,
+     "where": "core/hub.py, services/hub.py, ts/src/hubview.ts"
     },
     {
      "id": "ecommerce",

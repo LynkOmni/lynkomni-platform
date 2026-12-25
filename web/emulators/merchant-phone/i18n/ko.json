@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -299,6 +299,7 @@
   "it_online_shop": "온라인 가게",
   "it_outlets": "판매점",
   "it_owed_to_me": "받을 돈",
+  "it_own_apps": "자체 앱",
   "it_parcels": "대기 중인 소포",
   "it_pay_links": "결제 링크",
   "it_pay_on_collection": "수령 시 결제",

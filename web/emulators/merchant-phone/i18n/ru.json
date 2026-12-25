@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "Аккаунт",
   "active": "Активно",
@@ -299,6 +299,7 @@
   "it_online_shop": "Онлайн-магазин",
   "it_outlets": "Точки",
   "it_owed_to_me": "Мне должны",
+  "it_own_apps": "Свои приложения",
   "it_parcels": "Посылки в ожидании",
   "it_pay_links": "Ссылки на оплату",
   "it_pay_on_collection": "Оплата при получении",

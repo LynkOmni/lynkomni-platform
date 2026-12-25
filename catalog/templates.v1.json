@@ -468,6 +468,9 @@
   },
   "developers": {
    "template": "list"
+  },
+  "own_apps": {
+   "template": "list"
   }
  },
  "places": {

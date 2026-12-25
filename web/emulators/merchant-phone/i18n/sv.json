@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -299,6 +299,7 @@
   "it_online_shop": "Webbutik",
   "it_outlets": "Försäljningsställen",
   "it_owed_to_me": "Skyldiga mig",
+  "it_own_apps": "Egna appar",
   "it_parcels": "Paket som väntar",
   "it_pay_links": "Betallänkar",
   "it_pay_on_collection": "Betala vid hämtning",

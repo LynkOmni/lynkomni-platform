@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "Àkọọ́lẹ̀",
   "active": "Ó ń ṣiṣẹ́",
@@ -299,6 +299,7 @@
   "it_online_shop": "Ṣọ́ọ̀bù orí ayélujára",
   "it_outlets": "Ibi títà",
   "it_owed_to_me": "Gbèsè tí wọ́n jẹ mí",
+  "it_own_apps": "Àwọn áàpù tiwa",
   "it_parcels": "Ẹru tó ń dúró",
   "it_pay_links": "Ìjápọ̀ ìsanwó",
   "it_pay_on_collection": "Sanwó nígbà gbígbà",

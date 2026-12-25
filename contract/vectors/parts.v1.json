@@ -8567,6 +8567,7 @@
    "up": "/business",
    "siblings": [
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -8598,6 +8599,7 @@
    "up": "/business",
    "siblings": [
     "/business/agent-earnings",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -8671,6 +8673,38 @@
   },
   {
    "host": "app.lynkomni.com",
+   "path": "/business/apps",
+   "trail": [
+    "/",
+    "/business",
+    "/business/apps"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
    "path": "/business/automations",
    "trail": [
     "/",
@@ -8681,6 +8715,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/daily-close",
     "/business/devices",
     "/business/money",
@@ -8775,6 +8810,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/devices",
     "/business/money",
@@ -8806,6 +8842,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/money",
@@ -8965,6 +9002,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -8996,6 +9034,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -9027,6 +9066,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -9058,6 +9098,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -9089,6 +9130,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -9120,6 +9162,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -9211,6 +9254,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -11249,6 +11293,7 @@
    "siblings": [
     "/external/business/pay-links",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",
@@ -11276,6 +11321,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",
@@ -11303,6 +11349,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",
@@ -11554,6 +11601,34 @@
   },
   {
    "host": "app.lynkomni.com",
+   "path": "/external/business/apps",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/apps"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
    "path": "/external/business/automations",
    "trail": [
     "/external",
@@ -11565,6 +11640,7 @@
     "/external/business/money",
     "/external/business/pay-links",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/plans",
     "/external/business/team",
     "/external/business/settings",
@@ -11604,6 +11680,7 @@
     "/external/business/money",
     "/external/business/pay-links",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/team",
     "/external/business/settings",
@@ -11631,6 +11708,7 @@
     "/external/business/money",
     "/external/business/pay-links",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/settings",
@@ -11658,6 +11736,7 @@
     "/external/business/money",
     "/external/business/pay-links",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",
@@ -14332,6 +14411,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -14472,6 +14552,7 @@
     "/external/business/money",
     "/external/business/pay-links",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",
@@ -15491,6 +15572,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -15523,6 +15605,7 @@
     "/external/business/money",
     "/external/business/pay-links",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",
@@ -15549,6 +15632,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -15581,6 +15665,7 @@
     "/external/business/money",
     "/external/business/pay-links",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",
@@ -15607,6 +15692,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -15639,6 +15725,7 @@
     "/external/business/money",
     "/external/business/pay-links",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",
@@ -15665,6 +15752,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -15697,6 +15785,7 @@
     "/external/business/money",
     "/external/business/pay-links",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",
@@ -15837,6 +15926,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -15869,6 +15959,7 @@
     "/external/business/money",
     "/external/business/pay-links",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",
@@ -15895,6 +15986,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -15927,6 +16019,7 @@
     "/external/business/money",
     "/external/business/pay-links",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",
@@ -15953,6 +16046,7 @@
    "siblings": [
     "/business/agent-earnings",
     "/business/pickup-point",
+    "/business/apps",
     "/business/automations",
     "/business/daily-close",
     "/business/devices",
@@ -15985,6 +16079,7 @@
     "/external/business/money",
     "/external/business/pay-links",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",
@@ -16781,6 +16876,7 @@
     "/external/business/money",
     "/external/business/pay-links",
     "/external/business/recovery",
+    "/external/business/apps",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",

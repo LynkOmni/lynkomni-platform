@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "கணக்கு",
   "active": "செயலில்",
@@ -299,6 +299,7 @@
   "it_online_shop": "இணையக் கடை",
   "it_outlets": "கிளைக் கடைகள்",
   "it_owed_to_me": "எனக்குச் செலுத்த வேண்டியவை",
+  "it_own_apps": "சொந்தச் செயலிகள்",
   "it_parcels": "காத்திருக்கும் பொதிகள்",
   "it_pay_links": "பணம் செலுத்தும் இணைப்புகள்",
   "it_pay_on_collection": "பெறும்போது கட்டணம்",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "I-akhawunti",
   "active": "Kuyasebenza",
@@ -299,6 +299,7 @@
   "it_online_shop": "Isitolo se-inthanethi",
   "it_outlets": "Izindawo zokuthengisa",
   "it_owed_to_me": "Engikweletwayo",
+  "it_own_apps": "Izinhlelo zethu",
   "it_parcels": "Amaphasela alindile",
   "it_pay_links": "Izixhumanisi zenkokhelo",
   "it_pay_on_collection": "Khokha lapho ulanda",

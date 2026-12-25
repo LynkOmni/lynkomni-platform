@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "Hesap",
   "active": "Etkin",
@@ -299,6 +299,7 @@
   "it_online_shop": "Çevrimiçi dükkân",
   "it_outlets": "Satış noktaları",
   "it_owed_to_me": "Bana borçlu olunan",
+  "it_own_apps": "Kendi uygulamalarımız",
   "it_parcels": "Bekleyen paketler",
   "it_pay_links": "Ödeme bağlantıları",
   "it_pay_on_collection": "Teslimde ödeme",

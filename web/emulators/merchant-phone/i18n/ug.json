@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "ھېسابات",
   "active": "ئاكتىپ",
@@ -299,6 +299,7 @@
   "it_online_shop": "تور دۇكىنى",
   "it_outlets": "سېتىش نۇقتىلىرى",
   "it_owed_to_me": "ماڭا قەرزدارلار",
+  "it_own_apps": "ئۆز ئەپلىرىمىز",
   "it_parcels": "كۈتۈۋاتقان ئورامىلار",
   "it_pay_links": "پۇل تۆلەش ئۇلانمىلىرى",
   "it_pay_on_collection": "ئالغاندا تۆلەش",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "Tài khoản",
   "active": "Đang hoạt động",
@@ -299,6 +299,7 @@
   "it_online_shop": "Cửa hàng trực tuyến",
   "it_outlets": "Điểm bán",
   "it_owed_to_me": "Người khác nợ tôi",
+  "it_own_apps": "Ứng dụng riêng",
   "it_parcels": "Bưu kiện đang chờ",
   "it_pay_links": "Liên kết thanh toán",
   "it_pay_on_collection": "Trả tiền khi nhận",

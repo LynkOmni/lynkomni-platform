@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "c6ea5f15d254ac94c811bb784fcb87da127b399f7f5646b03ad044b39b733fa8",
  "texts": {
   "account": "Compte",
   "active": "Actif",
@@ -299,6 +299,7 @@
   "it_online_shop": "Boutique en ligne",
   "it_outlets": "Points de vente",
   "it_owed_to_me": "Ce qu'on me doit",
+  "it_own_apps": "Applications maison",
   "it_parcels": "Colis en attente",
   "it_pay_links": "Liens de paiement",
   "it_pay_on_collection": "Paiement au retrait",
