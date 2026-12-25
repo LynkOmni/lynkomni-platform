@@ -1059,7 +1059,7 @@
    "name": "Your own assistant may write for you",
    "group": "trust",
    "state": "engine",
-   "where": "chattrust.ts helperMay"
+   "where": "chattrust.ts Helpers"
   },
   {
    "n": 63,

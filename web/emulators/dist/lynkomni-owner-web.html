@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-K7ghLnvt3dkeOA6gSr/Qcyrz66QvNozbEMay5fzZbkc=' 'sha256-ddvbR0X2pkh/EGWq+SYROj1rRZHBKCt5QvQWGqGA62s='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-K7ghLnvt3dkeOA6gSr/Qcyrz66QvNozbEMay5fzZbkc=' 'sha256-D4cNSbhYT1ju3QQmBRPiaaUo7+lotCniJg/UwRMSkG4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -1763,6 +1763,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .cw-look p { margin: 0; padding: 12px; overflow-wrap: anywhere; }
 .cw-look-top { font-weight: 700; }
 .cw-look-foot { border-block-start: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.cw-table td { overflow-wrap: anywhere; } .of-table.cw-table td button.link { white-space: normal; word-break: normal; overflow-wrap: anywhere; text-align: start; max-inline-size: 100%; min-inline-size: 0; block-size: auto; }   /* long words in a cell turn onto a new line on a phone */
+.cw-table .acl-acts { flex-wrap: wrap; min-inline-size: 0; }
 
 /* The shared parts' pages (ts/src/sharedview.ts, CONNECT UPDATE 71.3): calendar, contacts, recycle bin, audit, consents, test copy,
    plans and limits. Design tokens only; logical properties so right-to-left mirrors; text wraps in every language. */
@@ -55365,7 +55367,7 @@ class CwView {
     btn(act, word, cls = "secondary") { return `<button class="${cls}" data-act="of:cw:${cwEsc(act)}">${cwEsc(this.t(word))}</button>`; }
     field(key, label, hint, mode = "") { return `<label class="of-field" for="cw_${key}"><span>${cwEsc(this.t(label))}</span><input id="cw_${key}" data-in="of:cw:f:${key}" autocomplete="off"${mode ? ` inputmode="${mode}"` : ""} value="${cwEsc(this.f[key] ?? "")}" placeholder="${cwEsc(this.t("of_grid_eg", { x: hint }))}"></label>`; }
     select(key, label, opts) { const v = this.f[key] ?? opts[0][0]; return `<label class="of-field" for="cw_${key}"><span>${cwEsc(this.t(label))}</span><select id="cw_${key}" data-in="of:cw:f:${key}">${opts.map(([a, b]) => `<option value="${cwEsc(a)}"${a === v ? " selected" : ""}>${cwEsc(b)}</option>`).join("")}</select></label>`; }
-    table(head, rows, num = []) { const h = head.map((x) => this.t(x)); return `<div class="dg-wrap acl-wrap acl-wide"><table class="of-table of-stack"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${cwEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${cwEsc(h[i])}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
+    table(head, rows, num = []) { const h = head.map((x) => this.t(x)); return `<div class="dg-wrap acl-wrap acl-wide"><table class="of-table of-stack cw-table"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${cwEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${cwEsc(h[i])}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
     section(title, body, rule = "") { return `<section class="of-form"><h2>${cwEsc(this.t(title))}</h2>${rule ? `<p class="note">${cwEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
     none() { return `<p class="note">${cwEsc(this.t("sd_none"))}</p>`; }
     top(page) { const n = this.note; return `<h1>${cwEsc(this.t(`of_page_${page}`))}</h1>${n ? noticeHtml(this.t, n.ok ? { level: "success", text: n.text } : { level: "error", text: n.text, how: this.t("dp_fix") }) : ""}<p class="note">${cwEsc(this.t(`cw_rule_${page.slice(4)}`))}</p>`; }
@@ -55394,7 +55396,7 @@ class CwView {
             return [`<strong>${cwEsc(v.terms.what)}</strong><br><span class="note">${cwEsc(this.t("cw_versions", { n: a.versions.length }))}</span>`, cwEsc(this.c.money(v.terms.price)), cwEsc(end), cwEsc(this.t(a.state === "open" ? "cw_st_open" : a.state === "agreed" ? "of_agreed" : a.state === "refused" ? "sc_f_refused" : "cw_why_ended")), turn ? `<span class="acl-acts">${this.btn(`yes:${a.id}:${a.versions.length}`, "cw_yes", "link")}${this.btn(`counter:${a.id}`, "cw_counter", "link")}${this.btn(`refuse:${a.id}`, "cw_no", "link")}</span>` : ""];
         });
         const who = `<div class="acl-form">${this.select("side", "acl_working_as", [["shop", this.c.business()], ["customer", `${CW_CUSTOMER} · ${this.t("of_customer")}`]])}</div>`;
-        const form = `<div class="acl-form">${this.field("what", "of_col_what", this.t("cw_hint_what"))}${this.field("price", "of_price", "45.00", "decimal")}<label class="of-field" for="cw_ends"><span>${cwEsc(this.t("cw_f_ends"))}</span><input id="cw_ends" type="date" data-in="of:cw:f:ends" value="${cwEsc(this.f["ends"] ?? this.c.today)}"></label></div><div class="acl-acts">${this.btn("offer", "cw_offer", "primary")}</div>`;
+        const form = `<div class="acl-form">${this.field("what", "of_col_what", this.t("cw_hint_what"))}${this.field("price", "of_price", "45.00", "decimal")}<label class="of-field" for="cw_ends"><span>${cwEsc(this.t("cw_f_ends"))}</span><input id="cw_ends" type="date" placeholder="2027-12-31" data-in="of:cw:f:ends" value="${cwEsc(this.f["ends"] ?? this.c.today)}"></label></div><div class="acl-acts">${this.btn("offer", "cw_offer", "primary")}</div>`;
         return `${this.top("cht_deals")}${who}${this.section("cw_new_offer", form)}${this.section("pt_col_offers", rows.length ? this.table(["of_col_what", "of_price", "cw_f_ends", "of_col_state", "of_col_action"], rows, [1]) : this.none())}`;
     }
     sharedPage() {
