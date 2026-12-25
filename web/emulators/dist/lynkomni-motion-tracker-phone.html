@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-o7cqL9Etk1rzL3vVBjC0jU4SzYSzRElmZQn0OE1WsGA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-6pJ4gafX/7KFi37j2msJQkkqgmxwHC7T4/iZjBeOJeY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Tracker App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of a worker&#39;s phone used as a tracker with LynkMotion: the worker agrees first, the position is shared only during the shift and only with the owner and managers, sharing stops in one tap, the phone reports less often on a low battery, and positions made offline are kept and sent when a link exists.">
@@ -1661,6 +1661,20 @@ function stUsed(s) {
         if (k && storageItemFor("local_storage", k))
             n += stBytes(k) + stBytes(s.getItem(k) ?? "");
     }
+    return n;
+}
+function keptBytes(kind) {
+    const s = stLocal();
+    let n = 0;
+    try {
+        if (s)
+            for (let i = 0; i < s.length; i++) {
+                const k = s.key(i);
+                if (k && storageItemFor("local_storage", k)?.kind === kind)
+                    n += stBytes(k) + stBytes(s.getItem(k) ?? "");
+            }
+    }
+    catch { /* blocked store: nothing kept there */ }
     return n;
 }
 function clearMySettings() {

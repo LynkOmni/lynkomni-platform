@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-AoYnQd/gwKQdGsd5snKQA51VrP40qdmcJD5EA6FJZ08='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+Ejc4X2jxQVyYrHZJ1ItGFhpSAjQwqPsANcjOHTGHqk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Customer Screen</title>
 <meta name="description" content="Interactive emulator of the standalone customer-facing display some shops mount apart from the till: welcome, the basket line by line, the total with an estimate in a second currency, scan to pay and thank you. It shows only what the till sends.">
@@ -1580,6 +1580,20 @@ function stUsed(s) {
         if (k && storageItemFor("local_storage", k))
             n += stBytes(k) + stBytes(s.getItem(k) ?? "");
     }
+    return n;
+}
+function keptBytes(kind) {
+    const s = stLocal();
+    let n = 0;
+    try {
+        if (s)
+            for (let i = 0; i < s.length; i++) {
+                const k = s.key(i);
+                if (k && storageItemFor("local_storage", k)?.kind === kind)
+                    n += stBytes(k) + stBytes(s.getItem(k) ?? "");
+            }
+    }
+    catch { /* blocked store: nothing kept there */ }
     return n;
 }
 function clearMySettings() {

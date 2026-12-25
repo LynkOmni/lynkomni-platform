@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4cou9Dd8jZh9OcUuo8FWtZ+CWJRIrVhuNEwUf/O8OXk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-m4AaVVYtG1xkHQ7J8Smq2oV4Rcga3dhghuTr2TjdJ9w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Service Status Page</title>
 <meta name="description" content="Interactive emulator of the public service status page: how every service is for the reader's country, what is happening now with each dated update and what still works, planned work, and every service A to Z with its last 90 days.">
@@ -1489,6 +1489,20 @@ function stUsed(s) {
         if (k && storageItemFor("local_storage", k))
             n += stBytes(k) + stBytes(s.getItem(k) ?? "");
     }
+    return n;
+}
+function keptBytes(kind) {
+    const s = stLocal();
+    let n = 0;
+    try {
+        if (s)
+            for (let i = 0; i < s.length; i++) {
+                const k = s.key(i);
+                if (k && storageItemFor("local_storage", k)?.kind === kind)
+                    n += stBytes(k) + stBytes(s.getItem(k) ?? "");
+            }
+    }
+    catch { /* blocked store: nothing kept there */ }
     return n;
 }
 function clearMySettings() {

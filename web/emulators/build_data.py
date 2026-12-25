@@ -263,10 +263,10 @@ def language_packs(emulator):
             with open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8") as f: app = f.read()
             office, mine, page = ("ts/src/officeview.js" in app), ("ts/src/mychecks.js" in app), ("ts/src/checkpage.js" in app)
             if (office and folder.endswith("person")) or (not office and (mine or page) and not folder.endswith("person")):
-                parts, named = (["scanview.ts"] if office or page else []) + (["checkpage.ts", "checktrustlive.ts", "marketview.ts"] if page else []) + (["mychecks.ts", "outputs.ts", "yesno.ts"] if mine else []) + (["myexpenses.ts"] if imports_part(emulator, "myexpenses.ts") else []), set()
+                parts, named = (["scanview.ts"] if office or page else []) + (["checkpage.ts", "checktrustlive.ts", "marketview.ts"] if page else []) + (["mychecks.ts", "outputs.ts", "yesno.ts"] if mine else []) + (["myexpenses.ts"] if imports_part(emulator, "myexpenses.ts") else []) + (["mywork.ts"] if imports_part(emulator, "mywork.ts") else []), set()
                 for m in parts:
                     with open(os.path.join(ROOT, "ts", "src", m), encoding="utf-8") as f: named |= set(re.findall(r'"([a-z]+_[a-z0-9_]+)"', f.read()))
-                begins = (("mc_", "mm_", "of_out_", "yn_q_") if mine else ()) + (("ex_st_", "ex_cat_") if imports_part(emulator, "myexpenses.ts") else ()) + (("kc_r_", "kc_h_", "kt_k_", "mc_s_") if page else ()) + (("of_grid_", "of_col_action") if imports_part(emulator, "datagrid.ts") else ())
+                begins = (("mc_", "mm_", "of_out_", "yn_q_") if mine else ()) + (("ex_st_", "ex_cat_") if imports_part(emulator, "myexpenses.ts") else ()) + (("wk_leave_", "wk_step_", "wf_lv_") if imports_part(emulator, "mywork.ts") else ()) + (("kc_r_", "kc_h_", "kt_k_", "mc_s_") if page else ()) + (("of_grid_", "of_col_action") if imports_part(emulator, "datagrid.ts") else ())
                 shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in named or k.startswith(begins)}} for lang, v in shared.items()}
         if folder.endswith("academy") and emulator == "account-site":   # My learning carries only the learner's words (size budget)
             import re

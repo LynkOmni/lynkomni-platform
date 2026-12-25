@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-trAM9pR3azdI2tnaSTaAeRbb8C1GBZiD04z+E+YngRE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-FDaPnEq1/tyF+qRL+0ZSCpq2IbFggDfP3QQcvcAfOb0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Support Page</title>
 <meta name="description" content="Interactive emulator of the support page: LynkAssist first and a person one tap away, promises shown before writing, and a yes before a helper sees anything.">
@@ -1633,6 +1633,20 @@ function stUsed(s) {
         if (k && storageItemFor("local_storage", k))
             n += stBytes(k) + stBytes(s.getItem(k) ?? "");
     }
+    return n;
+}
+function keptBytes(kind) {
+    const s = stLocal();
+    let n = 0;
+    try {
+        if (s)
+            for (let i = 0; i < s.length; i++) {
+                const k = s.key(i);
+                if (k && storageItemFor("local_storage", k)?.kind === kind)
+                    n += stBytes(k) + stBytes(s.getItem(k) ?? "");
+            }
+    }
+    catch { /* blocked store: nothing kept there */ }
     return n;
 }
 function clearMySettings() {

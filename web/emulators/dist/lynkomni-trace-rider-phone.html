@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-JIInXIQWdoWaDuGbNS70pFQzc+9ZcYTHSryUQDf+Qe8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-WkvLOvtjBAY2qbPRcn2jA6wKzmvXAdfNIVb6FC+v+eM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkTrace Rider App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the phone a rider uses with LynkTrace: sign in with your own PIN, read each parcel&#39;s label while loading, take the cash that is due, read the seal, and hand each parcel over with the receiver&#39;s own code or say what went wrong, all offline and sent when a link exists.">
@@ -1666,6 +1666,20 @@ function stUsed(s) {
         if (k && storageItemFor("local_storage", k))
             n += stBytes(k) + stBytes(s.getItem(k) ?? "");
     }
+    return n;
+}
+function keptBytes(kind) {
+    const s = stLocal();
+    let n = 0;
+    try {
+        if (s)
+            for (let i = 0; i < s.length; i++) {
+                const k = s.key(i);
+                if (k && storageItemFor("local_storage", k)?.kind === kind)
+                    n += stBytes(k) + stBytes(s.getItem(k) ?? "");
+            }
+    }
+    catch { /* blocked store: nothing kept there */ }
     return n;
 }
 function clearMySettings() {
