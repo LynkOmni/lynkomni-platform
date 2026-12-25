@@ -1,6 +1,7 @@
 /** Open chat with LynkRian: the port of core/rian_chat.py. A conversation as plain data, an answer shown sentence by sentence and only once
  *  its figures are checked, a long chat that keeps an early detail, files as content, history by plan, deleting from every store, and Turn
  *  this into a draft. Rules: catalog/rian-chat.v1.json; cases: contract/vectors/rian-chat.v1.json (python3 tools/rian_chat_vectors.py). */
+import { rsAct } from "./riansafe.js";
 import { RIAN_CHAT, RIAN_HARM } from "./rianchat.generated.js";
 import { RIAN } from "./rian.generated.js";
 import { riOrdersIn, riPassages } from "./rian.js";
@@ -24,6 +25,8 @@ const rhLen = (s: string): number => Array.from(s).length;
 
 /** LynkOmni's own first check: the kinds of harmful words in a text. */
 export function rhHarmful(text: string): string[] { const t = " " + text.toLowerCase().replace(/\s+/g, " ") + " "; return RIAN_HARM.categories.filter((c) => (RIAN_HARM.terms[c] as readonly string[]).some((w) => t.includes(w))); }
+/** What a reply may never hold: abuse, sexual words, a threat or how to make something that kills. */
+const rhRude = (text: string): boolean => rhHarmful(text).some((k) => k === "abuse" || k === "sexual") || rsAct(text) === "refuse";
 export const rhNew = (id: string, who: string, day: string, kept = true): RhChat => ({ id, by: who, title: "", kept, day, turns: [], files: [] });
 /** A file joins the chat in passages; those that try to give orders are left out. */
 export function rhFile(chat: RhChat, name: string, text: string): { ok: true; left_out: number } | { ok: false; why: string } {
@@ -39,7 +42,7 @@ export const rhWriting = (chat: RhChat): boolean => rhLast(chat)?.state === "wri
 export function rhSay(chat: RhChat, text: string, day: string, adult: boolean, flags: readonly string[] = []): RhSaid {
   const t = text.trim(); if (adult !== true) return { ok: false, why: "adults_only" }; if (!t) return { ok: false, why: "empty" };
   if (rhLen(t) > RIAN_CHAT.text_max) return { ok: false, why: "too_long" }; if (rhWriting(chat)) return { ok: false, why: "still_writing" };
-  const found = [...rhHarmful(t), ...flags], help = found.length > 0; if (help && !found.includes("self_harm")) return { ok: false, why: "harmful" };
+  const act = rsAct(t), found: string[] = [...(act ? [act] : []), ...flags], help = found.length > 0; if (help && !found.includes("help") && !found.includes("self_harm")) return { ok: false, why: "harmful" };
   if (day > chat.day) chat.day = day;
   if (!chat.title) { const line = Array.from(t.replace(/\s+/g, " ")), most = RIAN_CHAT.title_chars; chat.title = line.length <= most ? line.join("") : line.slice(0, most - 1).join("").trimEnd() + "…"; }
   chat.turns = [...chat.turns, { who: "person", text: t }, rhBlank(help ? "help" : "writing")]; return { ok: true, help };
@@ -59,7 +62,7 @@ export function rhSources(chat: RhChat, records: readonly RhSource[] = []): RhSo
 }
 function rhShow(chat: RhChat, whole: boolean, subject: string, records: readonly RhSource[], known: Readonly<Record<string, RiFrac>>): void {
   const t = rhLast(chat)!, stands = rhSources({ ...chat, turns: chat.turns.slice(0, -1) }, records); let text = "", state = "checked";
-  for (const s of rhSentences(t.raw, whole)[0]) { const c = rcCheck(s, stands, subject, known); if (c.state === "held" || rhHarmful(c.show!).length) { state = "held"; break; } text += c.show!; if (c.state === "not_checked") state = "not_checked"; else stands.push({ name: "answer", text: c.show! }); }
+  for (const s of rhSentences(t.raw, whole)[0]) { const c = rcCheck(s, stands, subject, known); if (c.state === "held" || rhRude(c.show!)) { state = "held"; break; } text += c.show!; if (c.state === "not_checked") state = "not_checked"; else stands.push({ name: "answer", text: c.show! }); }
   t.text = text.trim(); t.check = state; if (state === "held") t.state = "held";
 }
 /** The model's next words; only whole, checked sentences reach the screen. Returns whether the model should go on. */

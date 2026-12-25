@@ -5,7 +5,7 @@ every store, and Turn this into a draft.
 The Python reference; ts/src/rianchat.ts must agree on every case of contract/vectors/rian-chat.v1.json (python3 tools/rian_chat_vectors.py)."""
 import datetime, json, os, re
 
-from core import rian, rian_choice, rian_zap
+from core import rian, rian_choice, rian_safe, rian_zap
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "rian-chat.v1.json"), encoding="utf-8") as _f:
@@ -18,6 +18,11 @@ def harmful(text):
     """LynkOmni's own first check: the kinds of harmful words in a text."""
     t = " " + re.sub(r"\s+", " ", text.lower()) + " "
     return [c for c in HARM["categories"] if any(w in t for w in HARM["terms"][c])]
+
+
+def rude(text):
+    """What a reply may never hold: abuse, sexual words, a threat or how to make something that kills. "Your kind words" or "it will not hurt you" is neither."""
+    return bool({"abuse", "sexual"} & set(harmful(text))) or rian_safe.act(text) == "refuse"
 
 
 # ---- a conversation ----
@@ -49,8 +54,9 @@ def say(chat, text, day, adult, flags=()):
         return {"ok": False, "why": "too_long"}
     if writing(chat):
         return {"ok": False, "why": "still_writing"}
-    found = set(harmful(t)) | set(flags)
-    if found and "self_harm" not in found:
+    act = rian_safe.act(t)
+    found = set(flags) | {act} - {None}
+    if found and not found & {"help", "self_harm"}:
         return {"ok": False, "why": "harmful"}
     chat["day"] = max(chat["day"], day)
     if not chat["title"]:
@@ -100,7 +106,7 @@ def _show(chat, whole, subject, records, known):
     text, state = "", "checked"
     for s in done:
         c = rian_choice.check(s, stands, subject, known)
-        if c["state"] == "held" or harmful(c["show"]):
+        if c["state"] == "held" or rude(c["show"]):
             state = "held"
             break
         text += c["show"]
