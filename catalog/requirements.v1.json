@@ -11745,6 +11745,396 @@
    "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
   },
   {
+   "id": "CAR-01",
+   "title": "40 cars in five classes and 212 trips: nobody is promised the same car, and the fewest upgrades",
+   "does": "40 cars in five classes and 212 trips: nobody is promised the same car, and the fewest upgrades",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-02",
+   "title": "Five hours late while somebody waits: the next one gets an equal or better car, the late one pays the rule shown",
+   "does": "Five hours late while somebody waits: the next one gets an equal or better car, the late one pays the rule shown",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-03",
+   "title": "One way over a border: licence, papers, fee and the way home before the yes",
+   "does": "One way over a border: licence, papers, fee and the way home before the yes",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-04",
+   "title": "A scratch: the photos before and after decide, and the deposit part is right",
+   "does": "A scratch: the photos before and after decide, and the deposit part is right",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-05",
+   "title": "A licence that ends on day 4 of 9 is seen at booking",
+   "does": "A licence that ends on day 4 of 9 is seen at booking",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-06",
+   "title": "The price: a week, days, hours, a young driver, a child seat, tax; the bill is the price and only what was used",
+   "does": "The price: a week, days, hours, a young driver, a child seat, tax; the bill is the price and only what was used",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-07",
+   "title": "Fuel from 5/8 to 3/8 in a 60 litre tank",
+   "does": "Fuel from 5/8 to 3/8 in a 60 litre tank",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-08",
+   "title": "A fine seven weeks later, three drivers that day: the right one, with proof",
+   "does": "A fine seven weeks later, three drivers that day: the right one, with proof",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-09",
+   "title": "A stolen car: one plan, and nobody sees a private trip",
+   "does": "A stolen car: one plan, and nobody sees a private trip",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-10",
+   "title": "A stolen identity is stopped, an honest customer with a new phone is not",
+   "does": "A stolen identity is stopped, an honest customer with a new phone is not",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-11",
+   "title": "The flight is six hours late and the desk is closed: kept, by key box or in the morning",
+   "does": "The flight is six hours late and the desk is closed: kept, by key box or in the morning",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-12",
+   "title": "An owner lends a car: both checked, the cover is real, the share is right",
+   "does": "An owner lends a car: both checked, the cover is real, the share is right",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-13",
+   "title": "An electric car at 11% and 240 km to go: the time at the plug, or another car",
+   "does": "An electric car at 11% and 240 km to go: the time at the plug, or another car",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-14",
+   "title": "A company with rules: class, limit, approval, one bill, and an exception that stays visible",
+   "does": "A company with rules: class, limit, approval, one bill, and an exception that stays visible",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-15",
+   "title": "A driver added on the way: the cover starts with the check",
+   "does": "A driver added on the way: the cover starts with the check",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-16",
+   "title": "A model is called back for its brakes: found, told, swapped",
+   "does": "A model is called back for its brakes: found, told, swapped",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-17",
+   "title": "The season changes on day 15 of 30: the customer pays what was shown",
+   "does": "The season changes on day 15 of 30: the customer pays what was shown",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-18",
+   "title": "Three more days, but the car is promised tomorrow: an honest choice for both",
+   "does": "Three more days, but the car is promised tomorrow: an honest choice for both",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-19",
+   "title": "A desk with no network for six hours: 14 out, 9 back, 3 walk-ins, and all agrees",
+   "does": "A desk with no network for six hours: 14 out, 9 back, 3 walk-ins, and all agrees",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-20",
+   "title": "Tolls from three countries over 60 days: once each, with the receipt",
+   "does": "Tolls from three countries over 60 days: once each, with the receipt",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-21",
+   "title": "85 branches and 130 cars to where next week needs them: cheaper than the lost rentals",
+   "does": "85 branches and 130 cars to where next week needs them: cheaper than the lost rentals",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-22",
+   "title": "Hand controls: confirmed only when the car is really fitted",
+   "does": "Hand controls: confirmed only when the car is really fitted",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-23",
+   "title": "An accident with injured people: help first, then the report, then another car, and no word about money",
+   "does": "An accident with injured people: help first, then the report, then another car, and no word about money",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-24",
+   "title": "Motorbikes, vans, trucks and bicycles by the hour, each with its own rule",
+   "does": "Motorbikes, vans, trucks and bicycles by the hour, each with its own rule",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-25",
+   "title": "The bank blocks a deposit twice: the wrong one is released, and the customer sees the day",
+   "does": "The bank blocks a deposit twice: the wrong one is released, and the customer sees the day",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-26",
+   "title": "Sand and smoke: the cleaning fee needs proof and has a limit",
+   "does": "Sand and smoke: the cleaning fee needs proof and has a limit",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-27",
+   "title": "A wedding: 11 white cars with drivers for 7 hours, all or none, and a spare by name",
+   "does": "A wedding: 11 white cars with drivers for 7 hours, all or none, and a spare by name",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-28",
+   "title": "Fourteen months: services, tyres, a new tax, and leaving early as agreed",
+   "does": "Fourteen months: services, tyres, a new tax, and leaving early as agreed",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-29",
+   "title": "Forty attacks from somebody who never rented: none is shown, and the real bad one stays",
+   "does": "Forty attacks from somebody who never rented: none is shown, and the real bad one stays",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
+   "id": "CAR-30",
+   "title": "The year closes: use, repairs, 60 cars sold, commission and tax agree with LynkAcc",
+   "does": "The year closes: use, repairs, 60 cars sold, commission and tax agree with LynkAcc",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_car.test.ts; project doc claude/lynkomni-lynkbooking-car-tasks.md"
+  },
+  {
    "id": "STK-03",
    "title": "Supplier account",
    "does": "A supplier uploads its catalogue for an agreement, ships an order in parts and turns it into invoices, and two suppliers bid in a live reverse auction that ends in an award; first on LynkStock alone, then joined with LynkAcc's incoming bills",

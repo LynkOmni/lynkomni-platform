@@ -1824,6 +1824,34 @@
      "lynkomni": "Medicine and food first, then everyone on the next sailing that truly has room, another ship with the same cabin or better, berths shared by several operators, a boat on request that keeps every promised time",
      "built": true,
      "where": "ts/src/boatlive.ts (ts/test/johnny_fry.test.ts)"
+    },
+    {
+     "id": "car_plan",
+     "leader": "Car rental with free upgrades",
+     "lynkomni": "The whole plan is worked out at every booking: nobody is promised a car that somebody else has, with the fewest upgrades and the proof that fewer are not possible, washing, one way over a border and the way home included",
+     "built": true,
+     "where": "ts/src/carlive.ts (ts/test/johnny_car.test.ts)"
+    },
+    {
+     "id": "car_proof",
+     "leader": "Charges after the return",
+     "lynkomni": "Every charge after the return carries its proof: photos of both ends decide about damage and cleaning, a fine goes to who drove at that minute, a toll once, and a limit that was shown before",
+     "built": true,
+     "where": "ts/src/carcare.ts (ts/test/johnny_car.test.ts)"
+    },
+    {
+     "id": "car_trouble",
+     "leader": "Help on the road",
+     "lynkomni": "After an accident help comes first and nothing asks for money; a recalled model is found, told and swapped; a stolen car is found without showing anybody a private trip",
+     "built": true,
+     "where": "ts/src/carcare.ts (ts/test/johnny_car.test.ts)"
+    },
+    {
+     "id": "car_work",
+     "leader": "Fleet planning",
+     "lynkomni": "The best moves between branches worked out exactly, company rules with visible exceptions, long rentals by the month, an owner who lends a car with real cover, and the year in LynkAcc",
+     "built": true,
+     "where": "ts/src/carcare.ts (ts/test/johnny_car.test.ts)"
     }
    ],
    "tasks_target": 20,
@@ -2016,7 +2044,37 @@
     "FRY-27",
     "FRY-28",
     "FRY-29",
-    "FRY-30"
+    "FRY-30",
+    "CAR-01",
+    "CAR-02",
+    "CAR-03",
+    "CAR-04",
+    "CAR-05",
+    "CAR-06",
+    "CAR-07",
+    "CAR-08",
+    "CAR-09",
+    "CAR-10",
+    "CAR-11",
+    "CAR-12",
+    "CAR-13",
+    "CAR-14",
+    "CAR-15",
+    "CAR-16",
+    "CAR-17",
+    "CAR-18",
+    "CAR-19",
+    "CAR-20",
+    "CAR-21",
+    "CAR-22",
+    "CAR-23",
+    "CAR-24",
+    "CAR-25",
+    "CAR-26",
+    "CAR-27",
+    "CAR-28",
+    "CAR-29",
+    "CAR-30"
    ],
    "status": "building",
    "compared": "2026-12-24"
