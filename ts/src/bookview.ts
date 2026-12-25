@@ -17,6 +17,7 @@ import { CB_PAGES, CabPages } from "./cabview.js";
 import { SHOWDESK_PAGES, ShowPages } from "./showview.js";
 import { DeskExtra } from "./visitextra.js";
 import { PL_KINDS, plKind } from "./placekinds.js";
+import { LiveLayouts } from "./layoutlive.js";
 import { PlanView } from "./planview.js";
 import { VISITDESK_PAGES, VisitPages } from "./visitview.js";
 import { CV_PAGES, CarPages } from "./carview.js";
@@ -43,7 +44,7 @@ export class BookView {
   who = "grace"; note: { ok: boolean; text: string; how?: string } | null = null; sampleOn = false; open = "";
   f: Record<string, string> = {}; day: string; now: number;
   private people: { id: string; role: string }[] = BO_STAFF.map((p) => ({ id: p.id, role: p.role }));
-  private B!: LiveBooking; private X!: LiveBookingPlus; private H!: LiveHotel; private hp!: HotelPages; private L!: LiveHomes; private mp!: HomePages; private N!: LiveLine; private NO!: LineOps; private lp!: LinePages; private cv!: CarPages; private cb!: CabPages; private sv!: ShowPages; private vt!: VisitPages; private vm!: DeskExtra; private pp!: PlanView; private codes = new Map<string, string>(); private fresh = ""; private outText = "";
+  private B!: LiveBooking; private X!: LiveBookingPlus; private H!: LiveHotel; private hp!: HotelPages; private L!: LiveHomes; private mp!: HomePages; private N!: LiveLine; private NO!: LineOps; private lp!: LinePages; private cv!: CarPages; private cb!: CabPages; private sv!: ShowPages; private vt!: VisitPages; private vm!: DeskExtra; private pp!: PlanView; private ly!: LiveLayouts; private codes = new Map<string, string>(); private fresh = ""; private outText = "";
   constructor(private c: BoCtx) { this.day = c.today; this.now = Date.parse(`${c.today}T08:00:00Z`) / 1000; this.make(); }
   private make(): void {
     const dg = (x: string): string => shaHex(sha256(shaUtf8(x.trim().toUpperCase())));
@@ -51,6 +52,7 @@ export class BookView {
     this.X = new LiveBookingPlus(this.B, dg); this.H = new LiveHotel(this.B); this.hp = new HotelPages(this);
     this.L = new LiveHomes(this.B, this.H, { digest: dg, commission: (b, n) => bkShare(n, ["lynkbooking", "partner"].includes(b.source) ? HOMES.commission.stay_bps : HOMES.commission.own_customers_bps) }); this.mp = new HomePages(this);
     this.N = new LiveLine(this.people, () => this.now, { code: () => this.code(8), digest: dg }); this.NO = new LineOps(this.N); this.lp = new LinePages(this); this.cv = new CarPages(this); this.cb = new CabPages(this); this.sv = new ShowPages(this); this.vt = new VisitPages(this); this.vm = new DeskExtra(this);
+    this.ly = new LiveLayouts(this.people, () => this.now);
     this.pp = new PlanView({ t: this.t, esc: boEsc, num: (n) => new Intl.NumberFormat(this.c.locale()).format(n), lang: () => this.c.locale(), money: (n) => this.c.money(n, this.cur()), minor: (x) => this.minor(x), by: () => this.t(BO_STAFF.find((p) => p.id === this.who)!.word), now: () => this.now, act: "of:bo:pp", kinds: PL_KINDS.filter((k) => !plKind(k).staff), sample: () => (this.sampleOn ? this.c.unit(this.cur()) : null) });
   }
   t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
@@ -60,7 +62,8 @@ export class BookView {
   get homes(): LiveHomes { return this.L; }
   get rent(): CarPages { return this.cv; }
   get cabs(): CabPages { return this.cb; }
-  get showDesk(): ShowPages { return this.sv; } get visitDesk(): VisitPages { return this.vt; } get extra(): DeskExtra { return this.vm; } get planner(): PlanView { return this.pp; }
+  get showDesk(): ShowPages { return this.sv; } get visitDesk(): VisitPages { return this.vt; } get extra(): DeskExtra { return this.vm; } get planner(): PlanView { return this.pp; } get layouts(): LiveLayouts { return this.ly; }
+  digits(n: number): string { return new Intl.NumberFormat(this.c.locale()).format(n); }
   get line(): LiveLine { return this.N; }
   get lineOps(): LineOps { return this.NO; }
   unit(): number { return this.c.unit(this.cur()); }
@@ -347,7 +350,7 @@ export class BookView {
     if (k.startsWith("grid:")) { this.grid().input(k.slice(5), value); return false; }
     if (k.startsWith("pp:")) return this.pp.input(k.slice(3), value);
     if (this.hp.input(k, value) || this.lp.input(k, value) || this.cv.input(k, value) || this.cb.input(k, value) || this.sv.input(k, value) || this.vt.input(k, value) || this.vm.input(k, value)) return false;
-    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["ns", "ps", "qs", "sk", "hb", "ow", "oh", "mb", "gh", "lt", "la", "lb", "lw", "zs", "yk", "sk1", "dd"].includes(k.slice(2)); }
+    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["ns", "ps", "qs", "sk", "hb", "ow", "oh", "mb", "gh", "lt", "la", "lb", "lw", "zs", "yk", "sk1", "dd", "bl", "cl2", "sy", "sw"].includes(k.slice(2)); }
     return false;
   }
 }

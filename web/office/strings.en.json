@@ -11257,5 +11257,18 @@
  "pp_k_open": "Free place",
  "pp_confirm": "Confirm",
  "pp_m_gone": "Remove",
- "pp_open": "Open"
+ "pp_open": "Open",
+ "pp_u_layout": "Layout",
+ "pp_u_first": "Make a layout in LynkLayout first. Then it can be chosen here.",
+ "pp_u_another": "Another layout",
+ "pp_u_use": "Use this layout",
+ "pp_u_price": "Each section of this layout needs a price. Set it in LynkLayout first.",
+ "pp_u_lose": "These people would lose their place: {who}. Give them another place or the money back first.",
+ "ln_layout_made": "Made from the number of seats",
+ "ln_seats_locked": "Seats locked",
+ "ln_changed": "The vehicle was changed",
+ "ln_changed_rule": "Seats are entered once for each vehicle and stay. Change them only when the vehicle itself has other seats.",
+ "ln_changed_what": "What was changed?",
+ "ln_changed_eg": "Two rows of seats taken out",
+ "sh_layout_own": "I write the sections myself"
 }

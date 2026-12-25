@@ -42,8 +42,8 @@ export class PlanPick {
     if (set.some((q) => this.gone(q))) { this.note = "pp_k_taken"; return false; } const n = this.h.people?.(); if (n !== undefined) { if (set.length > n) { this.note = "pp_k_most"; return false; } while (this.count() + set.length > n) { const old = [...this.mine][0]; if (old === undefined) { this.areas.clear(); break; } this.mine.delete(old); } } else if (this.count() + set.length > this.most) { this.note = "pp_k_most"; return false; } for (const q of set) this.mine.add(q.id); return true;
   }
   /** The chosen places by their names, and the same the other way, for a page that keeps them itself. */
-  get seats(): string[] { const by = new Map(this.P.places().map((x) => [x.id, x.label])); return [...this.mine].map((i) => by.get(i)!).filter(Boolean); }
-  set seats(l: readonly string[]) { const by = new Map(this.P.places().map((x) => [x.label, x.id])); this.mine = new Set(l.map((s) => by.get(s)!).filter(Boolean)); }
+  get seats(): string[] { const by = this.P.names(); return [...this.mine].map((i) => by.get(i)!).filter(Boolean); }
+  set seats(l: readonly string[]) { const by = new Map([...this.P.names()].map(([i, w]) => [w, i])); this.mine = new Set(l.map((s) => by.get(s)!).filter(Boolean)); }
   best(): boolean {
     if (this.h.people) this.n = this.h.people(); this.mine.clear(); this.areas.clear(); this.note = ""; const whole = this.P.parts.filter((p) => this.whole(p) && (!this.section || p.section === this.section)), of = (p: PpPart): PpPlace[] => this.P.places().filter((x) => x.part === p.id && x.mark !== "closed"), l = this.P.best(this.n, this.taken, this.section);
     if (l && !this.whole(this.P.part(l[0]!.split(":")[0]!)!)) { for (const i of l) this.mine.add(i); this.show(l); return true; } const T = whole.map((p) => of(p)).filter((x) => x.length >= this.n && !x.some((q) => this.gone(q))).sort((a, b) => a.length - b.length)[0]; if (T) { for (const q of T) this.mine.add(q.id); this.show(T.map((q) => q.id)); return true; }

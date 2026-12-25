@@ -831,5 +831,30 @@
   "lynkmap": [],
   "lynkkiosk": [],
   "lynkdscreen": []
+ },
+ "in_use": {
+  "$comment": "ts/src/layoutlive.ts. A layout of something that was built with its seats is locked as soon as it is used; changing it needs an owner or a manager and a reason. What an organiser may change in a hired hall is what its owner allows. One hall has many layouts, each for its own hours, with time to set up in between.",
+  "built": [
+   "bus",
+   "boat"
+  ],
+  "may_change": [
+   "owner",
+   "manager"
+  ],
+  "hire": [
+   "price",
+   "tables",
+   "things",
+   "rows"
+  ],
+  "setup_min": 60,
+  "always_owner": [
+   "door",
+   "exit",
+   "toilet",
+   "walkway",
+   "wall"
+  ]
  }
 }

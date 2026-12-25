@@ -74,7 +74,7 @@ export class PlacePlan {
   stay(who: string): PpDone { if (this.fixed) return "fixed"; if (!this.b.ok) return "none"; this.fixed = { by: "user", who }; return "ok"; }
   release(who: string): PpDone { if (!this.fixed) return "none"; if (this.fixed.by === "provider" || (this.fixed.who !== who && !this.may.has(who))) return "fixed"; this.fixed = null; return "ok"; }
   /** A provider sent its layout again: it is shown as it arrives. Told are the sold places that are not in it any more, so that their people hear of it. */
-  arrive(next: PlacePlan): string[] { const was = new Map(this.places().map((x) => [x.id, x.label])), sold = [...this.sold].map((i) => was.get(i) ?? i); this.b = JSON.parse(next.book) as PpBook; this.b.ok = true; this.back = []; this.on = []; const now = new Map(this.places().map((x) => [x.label, x.id])); this.sold = new Set(sold.flatMap((l) => now.get(l) ?? [])); return sold.filter((l) => !now.has(l)); }
+  arrive(next: PlacePlan): string[] { const was = this.names(), sold = [...this.sold].map((i) => was.get(i) ?? i); this.b = JSON.parse(next.book) as PpBook; this.b.ok = true; this.back = []; this.on = []; const now = new Map([...this.names()].map(([i, w]) => [w, i])); this.sold = new Set(sold.flatMap((l) => now.get(l) ?? [])); return sold.filter((l) => !now.has(l)); }
   get parts(): readonly PpPart[] { return this.b.parts; } get sections(): readonly PpSection[] { return this.b.sections; } get guests(): readonly PpGuest[] { return this.b.guests; } get most(): number { return this.b.most; }
   part(id: string): PpPart | undefined { return this.b.parts.find((p) => p.id === id); }
 
@@ -173,6 +173,8 @@ export class PlacePlan {
   /** The nearest of them and how far it is, about, in metres; not known without one. */
   near(x: number, y: number): { part: PpPart; m: number } | null { const l = this.front().map((p) => ({ part: p, m: Math.hypot(Math.max(0, Math.abs(p.x - x) - p.w / 2), Math.max(0, Math.abs(p.y - y) - p.h / 2)) })).sort((a, b) => a.m - b.m)[0]; return l ? { part: l.part, m: Math.max(1, Math.round((l.m * LAYOUTS.unit_cm) / 100)) } : null; }
   far(place: string): number | null { const x = this.places().find((q) => q.id === place); return x ? this.near(x.x, x.y)?.m ?? null : null; }
+  /** The name that belongs to one place alone. Where two sections both have an A1, their own name comes first: Balcony A1. */
+  names(): Map<string, string> { const l = this.places(), n = new Map<string, number>(), out = new Map<string, string>(), used = new Set<string>(); for (const x of l) n.set(x.label, (n.get(x.label) ?? 0) + 1); for (const x of l) { const p = this.part(x.part)!; let w = n.get(x.label) === 1 ? x.label : `${this.title(p)} ${x.label}`.trim(); for (let i = 2; used.has(w); i++) w = `${this.title(p)} ${i} ${x.label}`.trim(); used.add(w); out.set(x.id, w); } return out; }
   /** The best free places together: one row or one table, nearest to the stage and to its middle, and none that leaves one seat alone when others are as good. */
   best(n: number, taken: ReadonlySet<string>, section = ""): string[] | null {
     if (!ppWhole(n, 1, 200)) return null; const s = this.front()[0], all = this.places().filter((x) => (!section || x.section === section) && x.mark !== "closed" && x.mark !== "wheelchair" && !this.sold.has(x.id) && !taken.has(x.id)), rows = new Map<string, PpPlace[]>(); for (const x of all) { const k = `${x.part}|${x.row}`; (rows.get(k) ?? rows.set(k, []).get(k)!).push(x); }
