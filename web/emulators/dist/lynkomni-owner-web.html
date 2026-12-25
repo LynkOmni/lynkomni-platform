@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-rWxIiLLGLmpEvNoN6yW5Xgx7SBdULQ9Ix1zSILoGDoA=' 'sha256-DUXr+2gDDDyNwFHP5PSSvE9dWobuhR0n1AnRKrxKJHY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-rWxIiLLGLmpEvNoN6yW5Xgx7SBdULQ9Ix1zSILoGDoA=' 'sha256-eo/4LRKDeHxpiNSPJ2V/lLatCT7KCX1i5IP4rmQ8VOM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -1868,6 +1868,7 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .pp-m-poor, .pp-m-women, .pp-m-companion, .pp-m-kept { stroke-dasharray: 5 3; } .pp-m-kept { fill: var(--brand-subtle); } .pp input[type="file"] { max-inline-size: 100%; }
 .pp-v-wall { fill: var(--brand-subtle); } .pp-v-man { fill: var(--brand-primary); } .pp .pp-guests li > select, .pp .pp-guests li > :nth-child(2):not(button) { flex: 0 0 130px; }
 .lu-more { flex: 1 1 100% !important; display: grid; gap: 10px; min-inline-size: 0; } .lu-more h3 { margin: 8px 0 0; font-size: 16px; }
+.pp.pp .pp-grip strong { min-inline-size: min-content; overflow-wrap: break-word; } .pp.pp .pp-grip small { flex: 1 1 0; min-inline-size: 0; }
 
 /* The shared parts' pages (ts/src/sharedview.ts, CONNECT UPDATE 71.3): calendar, contacts, recycle bin, audit, consents, test copy,
    plans and limits. Design tokens only; logical properties so right-to-left mirrors; text wraps in every language. */
@@ -39338,7 +39339,7 @@ class OfficeView {
         this.air = new AirView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) });
         this.dv = new DriveView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), books: () => this.acc.books, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0) });
         this.tc = new TraceView({ t: c.t, out: (h, l) => c.out?.(h, l) ?? "", icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => Number(x) * 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
-        this.bo = new BookView({ locale: () => c.lang?.() ?? "en", t: c.t, icon: c.icon, today: c.today, zone: () => glCountryDefaults(c.country?.() ?? "")?.time_zone ?? this.acc.books.gl.entity.time_zone, currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), unit: (cur) => 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
+        this.bo = new BookView({ locale: () => { const l = c.lang?.() ?? "en"; return l === "xx-rtl" ? "ar" : l; }, t: c.t, icon: c.icon, today: c.today, zone: () => glCountryDefaults(c.country?.() ?? "")?.time_zone ?? this.acc.books.gl.entity.time_zone, currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), unit: (cur) => 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
         this.gw = new GwView({ t: c.t, icon: c.icon, today: c.today, grow: () => this.gr.X });
         this.cd = new CdView({ t: c.t, icon: c.icon, today: c.today, crm: () => this.crm.crm, crmSample: () => { this.crm.act("of:crm:sample"); this.crm.takeJump(); }, grow: () => this.gr.X, forms: () => this.gw.X,
             mustKeep: (id) => ((this.crm.crm.contact(id)?.accounts ?? []).some((a) => this.sales.sales.statusFor(this.crm.crm.account(a.account)?.name ?? "").invoices.length) ? ["invoices"] : []) });

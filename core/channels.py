@@ -319,6 +319,52 @@ def map_step(state, text, ctx):
     return s, True
 
 
+# ---- LynkLayout for a person with a basic phone (SEAT, build section 8): the same choice by USSD and read aloud on a call. A section, how many,
+# and the free places together that the layout offers. The menu only asks: places are booked when the payment provider confirms.
+SEATS_MAX = 6
+
+
+def seats_start():
+    return {"screen": "sections", "section": -1, "n": 0, "off": 0}
+
+
+def seats_page(state, ctx):
+    """ctx: name (text), sections [[name, price, free]], offers(section, n) -> [[places, total]], both already written for the person."""
+    s, back = state["screen"], [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    if s == "sections":
+        return [("ch_b_title", {"name": ctx["name"]})] + [("ch_b_section" if c[2] else "ch_b_full", {"n": i + 1, "name": c[0], "price": c[1], "left": c[2]}) for i, c in enumerate(ctx["sections"])] + [("ch_end", {"n": 0})]
+    if s == "many":
+        return [("ch_b_many", {"max": SEATS_MAX}), *back]
+    if s == "offer":
+        l = ctx["offers"](state["section"], state["n"]); o = l[state["off"]] if state["off"] < len(l) else None
+        return ([("ch_b_offer", {"places": o[0], "total": o[1]}), ("ch_b_take", {"n": 1})] + ([("ch_b_other", {"n": 2})] if state["off"] + 1 < len(l) else []) if o else [("ch_b_none", {})]) + back
+    if s == "asked":
+        return [("ch_b_asked", {"places": ctx["offers"](state["section"], state["n"])[state["off"]][0]})]
+    return [("ch_bye", {})]
+
+
+def seats_step(state, text, ctx):
+    """One reply. Returns (new state, ends, action or None); the action {"ask": [section, n, which offer]} goes to the cloud, which holds the places only
+    while the payment is asked for."""
+    s, t = dict(state), (text or "").strip(); at = s["screen"]
+    if at == "sections":
+        if t == "0": s["screen"] = "bye"; return s, True, None
+        if t.isdigit() and 1 <= int(t) <= len(ctx["sections"]) and ctx["sections"][int(t) - 1][2]: s.update(screen="many", section=int(t) - 1)
+        return s, False, None
+    if at in ("many", "offer") and t == MAIN_MENU: return seats_start(), False, None
+    if at == "many":
+        if t == "0": return seats_start(), False, None
+        if t.isdigit() and 1 <= int(t) <= SEATS_MAX: s.update(screen="offer", n=int(t), off=0)
+        return s, False, None
+    if at == "offer":
+        l = ctx["offers"](s["section"], s["n"])
+        if t == "0": s.update(screen="many", off=0)
+        elif t == "1" and s["off"] < len(l): s["screen"] = "asked"; return s, True, {"ask": [s["section"], s["n"], s["off"]]}
+        elif t == "2" and s["off"] + 1 < len(l): s["off"] += 1
+        return s, False, None
+    return s, True, None
+
+
 def render(lines, words):
     """English (or any language) text of a page; words maps keys to templates with {name} values."""
     out = []

@@ -72,6 +72,11 @@ class Cloud(unittest.TestCase):
         tiny = copy.deepcopy(small); tiny["parts"][0]["seats"] = [2]; L.arrive(M, "flight", "f1", "air", tiny, sold=["A1", "A3"], holders={"A1": "ama", "A3": "kofi"}, now=NOW)
         self.assertEqual(L.choose("kofi", L.waiting(M, "flight", "f1")[0]["id"])["state"], "refund_due")
 
+    def test_a_basic_phone_is_offered_free_places_together(self):
+        s = self.hall["parts"][0]["section"]; self.L.use(M, "event", "e1", self.hall, "own", now=NOW); o = lambda n, t=(): self.L.offers(M, "event", "e1", s, n, t, NOW)      # a row of 3 and a row of 4
+        self.assertEqual(o(2), [["A1", "A2"], ["B1", "B2"], ["B3", "B4"]]); self.assertEqual(o(2, ["A2", "B1"]), [["B2", "B3"]]); self.assertEqual((o(5), self.L.offers(M, "event", "none", s, 1)), ([], []))
+        self.assertEqual(LY.offers(BOOKS[1], "s1", 1, (), NOW), [["Stalls B2"]] if "Stalls B2" in LY.names(BOOKS[1], NOW).values() else [["B2"]])      # the wheelchair place and its companion are not given out unasked
+
     def test_the_businesss_own_website_shows_the_same_layout_without_guests(self):
         self.L.use(M, "event", "e1", {**self.hall, "guests": [{"id": "g1", "name": "Ama Osei"}]}, "own", now=NOW); self.L.use("m2", "event", "e9", self.hall, "own", now=NOW) if self.p.shared.set_role("m2", "own", "owner", "x") else None
         l = self.p.developers.routes["bookings:layouts.read"](M, "GET", "/v1/bookings/layouts", None); self.assertEqual([(r["id"], r["places"], r["set_by"]) for r in l["records"]], [("event.e1", 7, None)]); self.assertNotIn("Ama", str(l))

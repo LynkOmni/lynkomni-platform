@@ -143,6 +143,10 @@ class Layouts:
             if b == m: out.append({"id": f"{service}.{ref}", "service": service, "name": r["name"], "set_by": r["provider"] or None, "version": r["n"], "places": LY.capacity(r["book"], time.time()), "layout": LY.public(r["book"])})
         return out
 
+    def offers(s, m, service, ref, section, n, taken=(), now=None):
+        """What a basic phone or a call offers (core/channels.py seats menu): only from the layout in use."""
+        r = s.t.get(s._key(m, service, ref)); return LY.offers(r["book"], section, n, taken, time.time() if now is None else now) if r else []
+
     def versions(s, m, service, ref):
         key = s._key(m, service, ref) + "|"
         return [{"n": v["n"], "by": v["by"], "why": v["why"], "at": v["at"]} for k, v in s.v.items() if k.startswith(key) and v["book"]]

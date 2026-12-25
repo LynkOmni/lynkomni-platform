@@ -85,6 +85,21 @@ def gone(book, sold, now=0):
     return [s for s in sold if s not in ids or marks[ids[s]] == "closed"]
 
 
+def offers(book, section, n, taken=(), now=0):
+    """Free places together for a phone with no screen for a layout: each offer is n places side by side in one row or at one table, first rows first,
+    and no place is in two offers. Places kept for a wheelchair, a companion or women are never given out unasked."""
+    called, taken, rows, out = names(book, now), set(taken), {}, []
+    for x in places(book, now):
+        part, k = x["id"].split(":"); row, no = k.split("-") if "-" in k else ("", k)
+        if x["section"] == section and not x["mark"] and called[x["id"]] not in taken: rows.setdefault((part, row), []).append((int(no), called[x["id"]]))
+    for l in rows.values():
+        run = []
+        for no, name in l:
+            run = [*run, (no, name)] if run and run[-1][0] == no - 1 else [(no, name)]
+            if len(run) == n: out.append([w for _, w in run]); run = []
+    return out
+
+
 def public(book):
     """What everybody may see: no guest, no table of a guest, no answer and no note of its maker."""
     b = {**json.loads(json.dumps(book)), **json.loads(json.dumps(PRIVATE))}; b.pop("kept", None); return b
