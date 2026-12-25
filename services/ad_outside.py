@@ -103,7 +103,7 @@ class AdOutside:
             if (out := P.grant(rows, o["caps"])[""]) < min(total, least): raise ValueError("ceiling")
         if out < total: first = Q.split(out, first)
         i = uuid7()
-        self.camps[i] = {"whole": total, "pace": bool(pace and days), "opened": {int(time.time()) // 86400 if today is None else today: 0}, "busy": [list(b) for b in busy], "org": org, "name": name, "brief": brief, "by": by, "link": link, "of": of, "reach": Q.Reach(out, first), "refs": {}, "keys": {}, "n": 0, "seen": {}, "over": False, "diff": {}, "stop_at": None, "inside": inside, "who": self.control.hand(who), "why": [], "anyway": [], "watch": {}, "days": {}, "by_day": {}, "notes": [], "button": button, "due": {}}
+        self.camps[i] = {"whole": total, "pace": bool(pace and days), "opened": {int(time.time()) // 86400 if today is None else today: 0}, "busy": [list(b) for b in busy], "org": org, "name": name, "brief": brief, "by": by, "link": link, "of": of, "first": dict(first), "reach": Q.Reach(out, first), "refs": {}, "keys": {}, "n": 0, "seen": {}, "over": False, "diff": {}, "stop_at": None, "inside": inside, "who": self.control.hand(who), "why": [], "anyway": [], "watch": {}, "days": {}, "by_day": {}, "notes": [], "button": button, "due": {}}
         self._log("adreach.started", campaign=i, platforms=sorted(by), total=total)
         self.turn(i); return i, left
 
@@ -388,6 +388,35 @@ class AdOutside:
         return self.not_stopped(i)
 
     def not_stopped(self, i): return [k for k, x in self.camps[i]["reach"].p.items() if x["state"] not in ("stopped",) and not (x["state"] == "failed" and k not in self.camps[i]["refs"])]
+
+    def fix(self, who, i, brief):
+        """The corrected ad to every platform that refused it, all in one go, each with the part of the budget it began with; the total never grows.
+        Returns {again: platforms asked again, still: {format: what it misses}, closed: platforms that closed the account: those are appealed
+        there and never tried another way, own: LynkOmni's own places, whose new words go through the staff look (services/ad_sales.py)}."""
+        c = self._mine(who, i); self.control._may(who, "start"); r = c["reach"]; org = c["org"]
+        if c["over"] or r.stopping: raise ValueError("over")
+        if self._row(org)["frozen"]: raise PermissionError("frozen")
+        lands = {k for g in c["of"].values() for k in g["who"].get("countries", [])}
+        if bad := [e for e in self.waves.wrong(org, brief, c["link"], sorted(lands), 0) if e[2] != "most"]: raise ValueError(bad[0][2])
+        ready = self.plan(who, brief)["ready"]; out = {"again": [], "still": {}, "closed": [], "own": []}
+        no = [k for k, x in r.p.items() if x["state"] == "failed" and k not in r.off]
+        for k in no:
+            if K.platform_of(k) == "lynkomni": out["own"].append(k); continue
+            if c["seen"].get(k, {}).get("state") == "blocked": out["closed"].append(k); continue
+            miss = {f: m for f in c["by"][k] if (m := ready.get(f, [["format", "closed", 0]]))}
+            if miss: out["still"].update(miss)
+            if len(miss) == len(c["by"][k]): continue
+            c["by"][k] = [f for f in c["by"][k] if f not in miss]; out["again"].append(k)
+        if not out["again"]: return out
+        c["brief"] = brief
+        for k in out["again"]:
+            r.back(k)
+            if k in c["refs"]: c["n"] += 1; c["due"][k] = f"{i}:{c['n']}"; continue
+            r.off.add(k)
+        r.join({k: c["first"][k] for k in out["again"] if k not in c["refs"]})
+        self.control._keep(org, who, "fixed", i, "", ""); self._log("adreach.fixed", campaign=i, platforms=sorted(out["again"]))
+        for _ in range(2): self.turn(i)                                                  # what the others give back is confirmed first, then asked for here
+        return out
 
     def crisis(self, who, word="", product=""):
         """One word or product out of every campaign everywhere: {campaign: platforms that have not answered yet}."""

@@ -101,15 +101,20 @@ class Reach:
 
     def add(s, k, cents):
         """Ticked, new or again: it starts with cents, taken from what the others have not used, never beside the budget."""
-        if s.stopping or (k in s.p and k not in s.off): return "nothing"
-        s.off.discard(k); fresh = k not in s.p
-        if fresh:
+        return "nothing" if s.stopping or (k in s.p and k not in s.off) else s.join({k: cents})
+
+    def join(s, parts):
+        """Several at once, {place: cents}: together they take from those that were there before, never from each other; too little is shared by their parts."""
+        if s.stopping or any(k in s.p and k not in s.off for k in parts): return "nothing"
+        for k in parts:
+            s.off.discard(k)
+            if k in s.p: continue
             s.p[k] = {"want": 0, "has": 0, "asked": None, "spent": 0, "state": "queued", "why": ""}
             if s.kept is not None: s.kept[k] = 0
-        now = s._plan(); others = {p: max(0, now[p] - s.p[p]["spent"]) for p in s.p if p != k and s._live(p)}
-        idle = max(0, (s.total if s.goal is None else s.goal) - sum(now[p] if s._live(p) else s.held(p) for p in s.p if p != k) - s.p[k]["spent"])
-        take = min(cents, sum(others.values()) + idle); less = split(max(0, take - idle), others); s._set({**{p: now[p] - n for p, n in less.items()}, k: s.p[k]["spent"] + take})
-        s._level(); return ""
+        now = s._plan(); others = {p: max(0, now[p] - s.p[p]["spent"]) for p in s.p if p not in parts and s._live(p)}
+        idle = max(0, (s.total if s.goal is None else s.goal) - sum(now[p] if s._live(p) else s.held(p) for p in s.p if p not in parts) - sum(s.p[k]["spent"] for k in parts))
+        take = min(sum(parts.values()), sum(others.values()) + idle); less = split(max(0, take - idle), others); got = split(take, parts)
+        s._set({**{p: now[p] - n for p, n in less.items()}, **{k: s.p[k]["spent"] + n for k, n in got.items()}}); s._level(); return ""
 
     def most(s, k, cents):
         """The most this one may ever take (what was paid ahead, or what its owner says), None for no such limit. What is above it goes to the others."""

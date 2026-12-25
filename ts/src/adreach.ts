@@ -80,13 +80,15 @@ export class AdReach {
     this.set(out); this.level(); return "";
   }
   /** Ticked, new or again: it starts with cents, taken from what the others have not used, never beside the budget. */
-  add(k: string, cents: number): string {
-    if (this.stopping || (this.p[k] && !this.off.has(k))) return "nothing";
-    this.off.delete(k); if (!this.p[k]) { this.p[k] = { want: 0, has: 0, asked: null, spent: 0, state: "queued", why: "" }; if (this.kept) this.kept[k] = 0; }
-    const now = { ...this.plan() }, keys = Object.keys(this.p).filter((q) => q !== k), others = Object.fromEntries(keys.filter((q) => this.live(q)).map((q) => [q, Math.max(0, now[q]! - this.p[q]!.spent)]));
-    const idle = Math.max(0, (this.goal ?? this.total) - keys.reduce((s, q) => s + (this.live(q) ? now[q]! : this.held(q)), 0) - this.p[k]!.spent);
-    const take = Math.min(cents, Object.values(others).reduce((s, n) => s + n, 0) + idle), out: Record<string, number> = { [k]: this.p[k]!.spent + take };
+  add(k: string, cents: number): string { return this.stopping || (this.p[k] && !this.off.has(k)) ? "nothing" : this.join({ [k]: cents }); }
+  /** Several at once: together they take from those that were there before, never from each other. */
+  join(parts: Record<string, number>): string {
+    const ks = Object.keys(parts), sum = (a: number[]): number => a.reduce((s, n) => s + n, 0); if (this.stopping || ks.some((k) => this.p[k] && !this.off.has(k))) return "nothing";
+    for (const k of ks) { this.off.delete(k); if (!this.p[k]) { this.p[k] = { want: 0, has: 0, asked: null, spent: 0, state: "queued", why: "" }; if (this.kept) this.kept[k] = 0; } }
+    const now = { ...this.plan() }, keys = Object.keys(this.p).filter((q) => !(q in parts)), others = Object.fromEntries(keys.filter((q) => this.live(q)).map((q) => [q, Math.max(0, now[q]! - this.p[q]!.spent)]));
+    const idle = Math.max(0, (this.goal ?? this.total) - sum(keys.map((q) => (this.live(q) ? now[q]! : this.held(q)))) - sum(ks.map((k) => this.p[k]!.spent))), take = Math.min(sum(Object.values(parts)), sum(Object.values(others)) + idle), out: Record<string, number> = {};
     for (const [q, n] of Object.entries(adSplit(Math.max(0, take - idle), others))) out[q] = now[q]! - n;
+    for (const [k, n] of Object.entries(adSplit(take, parts))) out[k] = this.p[k]!.spent + n;
     this.set(out); this.level(); return "";
   }
   /** The most this one may ever take (what was paid ahead, or what its owner says), null for no such limit. */

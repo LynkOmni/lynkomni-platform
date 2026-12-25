@@ -37,7 +37,7 @@ def reach(seed):
     r = random.Random(seed); ks = r.sample(["meta", "google", "tiktok", "lynkomni", "x"], r.randrange(2, 6)); total = r.choice([1, 999, 100_000, 10_000_000_01])
     w = {k: r.randrange(1, 9) for k in ks}; q, steps = Q.Reach(total, Q.split(total, w)), []
     for n in range(60):
-        do, k = r.choice(["ask", "ask", "ask", "answer", "answer", "answer", "spent", "spent", "move", "move", "lose", "back", "rest", "resize", "resize", "drop", "add", "add", "most"] + (["stop"] if n > 40 else [])), r.choice(ks); a, res = [], None
+        do, k = r.choice(["ask", "ask", "ask", "answer", "answer", "answer", "spent", "spent", "move", "move", "lose", "back", "rest", "resize", "resize", "drop", "add", "add", "most", "join"] + (["stop"] if n > 40 else [])), r.choice(ks); a, res = [], None
         if do == "ask": res = q.ask()
         elif do == "answer": a = [k, r.random() < 0.85, "" if r.random() < 0.5 else "words"]; res = q.answer(*a)
         elif do == "spent": a = [k, min(q.p[k]["has"], q.p[k]["spent"] + r.randrange(max(1, q.p[k]["has"] // 6 + 1)))]; q.spent(*a)
@@ -50,6 +50,7 @@ def reach(seed):
         elif do == "resize": a = [r.choice([q.total // 2, q.total * 2, q.total * 3 // 4 + 1])]; res = q.resize(*a)
         elif do == "drop": a = [k]; res = q.drop(*a)
         elif do == "add": a = [r.choice([k, k, "radio"]), r.choice([100, total // 20, total])]; res = q.add(*a)
+        elif do == "join": a = [{x: r.choice([100, total // 20, total]) for x in [*ks, "radio"] if x in q.off or x not in q.p}]; res = q.join(*a)
         elif do == "most": a = [k, r.choice([None, total // 5, total // 2])]; q.most(*a)
         else: q.stop()
         assert sum(map(q.held, q.p)) <= q.total, (do, a)

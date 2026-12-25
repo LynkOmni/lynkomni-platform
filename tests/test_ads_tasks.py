@@ -118,6 +118,20 @@ class World(unittest.TestCase):
         out = self.x.crisis("una", product="L7"); self.assertEqual(out, {i: ["meta"] for i in hit}); self.assertEqual(sum(c["state"] == "stopped" for c in self.w["google"].camps.values()), 40); self.assertEqual(sum(c["state"] == "running" for c in self.w["google"].camps.values()), 20)
         self.w["meta"].down = False; [self.x.turn(i) for i in hit]; self.assertEqual({tuple(self.x.not_stopped(i)) for i in hit}, {()}); self.assertEqual(sum(c["state"] == "running" for c in self.w["meta"].camps.values()), 20)
 
+    def test_ads_19_refused_by_four_for_four_reasons_and_fixed_in_one_go(self):
+        # $900 over six: 15,000 each. Four say no, each for its own reason, so the two that took it share all of it. One corrected ad: 15,000 each again, and never more than $900 on the way.
+        # A seventh campaign's account was closed: it is named, and nothing is tried there
+        six = ["meta", "google", "tiktok", "x", "reddit", "quora"]; self.world(six); why = {"meta": "text_in_photo", "x": "claim", "reddit": "landing_page", "quora": "price_words"}
+        for k, w in why.items(): self.w[k].refuse = w
+        i = self.start(six, 90_000); [self.x.turn(i) for _ in range(2)]; r = self.x.report("una", i)["platforms"]; self.assertEqual({k: r[k]["why"] for k in why}, why); self.assertEqual(self.there(i), 90_000)
+        for k in ("meta", "x", "reddit"): self.w[k].refuse = ""
+        bad = {**BRIEF, "files": []}; self.assertEqual(set(self.x.fix("una", i, bad)["still"]), {FORMAT[k] for k in why}); self.assertEqual(self.there(i), 90_000)                                     # a fix that still misses something is sent nowhere
+        new = {**BRIEF, "words": {**BRIEF["words"], "text": ["Fresh bread"]}}; self.w["quora"].refuse = "price_words"; out = self.x.fix("una", i, new); self.assertEqual((sorted(out["again"]), out["still"], out["closed"]), (sorted(why), {}, [])); [self.x.turn(i) for _ in range(3)]
+        r = self.x.report("una", i)["platforms"]; self.assertEqual([k for k in six if r[k]["state"] != "confirmed"], ["quora"]); self.assertEqual(self.w["meta"].camps["meta-1"]["sent"][0]["words"]["text"], ["Fresh bread"]); self.assertEqual(self.there(i), 90_000)
+        self.w["quora"].refuse = ""; self.x.fix("una", i, new); [self.x.turn(i) for _ in range(3)]; self.assertEqual({x["state"] for x in self.x.report("una", i)["platforms"].values()}, {"confirmed"}); self.assertEqual(self.there(i), 90_000)
+        self.assertEqual({self.w[k].camps[f"{k}-1"]["limit"] for k in six}, {15_000}); self.w["x"].camps["x-1"].update(state="blocked", why="policy"); self.x.look(i); asked = self.w["x"].asked
+        self.assertEqual(self.x.fix("una", i, new), {"again": [], "still": {}, "closed": ["x"], "own": []}); self.assertEqual(self.w["x"].asked, asked)
+
     def test_ads_21_a_takeover_at_night(self):
         # at 02:00 somebody signs in on a new device, adds a card and asks for $50,000 instead of $900. Everything rests at once: what the platforms may still spend is what they have spent
         self.world(["google", "meta"]); i = self.start(["google", "meta"], 90_000); [w.spend(4_000) for w in self.w.values()]; self.x.look(i)
@@ -162,6 +176,19 @@ class World(unittest.TestCase):
         for k, x in S.bills(due, billed, "head", True).items(): billed[k] = billed.get(k, 0) + x                                             # the last month also gives back
         self.assertEqual(spent, 17_777_977); self.assertEqual(sum(billed.values()) + due["head"], spent); self.assertEqual(len(billed), 1_200); self.assertLessEqual(max(billed.values()) - min(billed.values()), 1); self.assertLess(abs(due["head"] - Fr(spent * 2, 5)), 1)
 
+
+    def test_ads_29_a_world_brand_and_thirty_country_teams(self):
+        # the head office locks "Baked at six", forbids "cheap" and one website, and at most $500 in each country. 30 teams, one country each: their own words and money are free, the locked parts are not
+        from core.regions import COUNTRIES
+        self.world(["google"]); lands = sorted(COUNTRIES)[:30]; self.x.waves.lock("una", must=["Baked at six"], never=["cheap"], sites=["bread.example"], most={k: 50_000 for k in lands})
+        def go(who, land, text, total=20_000, link="https://rw.bread.example/"):
+            c = {"name": f"{land} bread", "goal": "visits", "total": total, "start": 30_000, "end": 30_009, "groups": [{"formats": ["google_search"], "weight": 1, "hours": [], "who": {"countries": [land]}}]}; return self.x.campaign(who, c, {**BRIEF, "words": {**BRIEF["words"], "text": [text]}}, link, today=29_990)[:2]
+        for n, k in enumerate(lands):
+            p = f"t{n}"; self.p.ad_sales.team(p, "m1"); self.x.control.give("una", p, "manager"); self.x.waves.place("una", p, [k])
+            self.assertEqual(go(p, k, "Bread")[1], [[-1, "brand", "must", "Baked at six"]]); self.assertEqual(go(p, k, "Cheap. Baked at six")[1], [[-1, "brand", "never", "cheap"]]); self.assertEqual(go(p, k, "Baked at six", link="https://other.example/")[1][0][:3], [-1, "brand", "site"])
+            self.assertIn([-1, "who", "country"], go(p, lands[n - 1], "Baked at six")[1]); i, bad = go(p, k, f"Our own words {n}. Baked at six"); self.assertEqual(bad, []); self.assertEqual(go(p, k, "Baked at six", 30_001)[1], [[-1, "brand", "most", k]]); self.assertEqual(go(p, k, "Baked at six", 30_000)[1], [])
+            with self.assertRaises(PermissionError): self.x.waves.lock(p, must=[])
+        self.assertEqual(len(self.x.camps), 60); self.assertEqual(sum(c["whole"] for c in self.x.camps.values()), 1_500_000)
 
     def test_ads_31_a_years_audit(self):
         # 365 days, one change of the budget each, by two people in turn. Every one can be read with who, what, when, from and to; the sum of the steps is the budget; the log shows any change made to it afterwards
