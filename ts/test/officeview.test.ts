@@ -1305,7 +1305,7 @@ test("LynkSchool: health, the gate, the bus, meals, years and reports on the pag
 
 test("LynkBooking's pages: set up, book at the desk, check the ticket, answer, passes, gifts and shared calendars (section 8)", () => {
   const v = view(), B = v.bo, clean = (p: string): string => { const h = v.draw("lynkbooking", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{30}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:bo:${a}`), put = (k: string, x: string) => v.input(`of:bo:f:${k}`, x), g = (r: number, k: string, x: string) => v.input(`of:bo:grid:bo:${r}:${k}`, x);
-  const pages = ["bk_day", "bk_calendar", "bk_waiting", "bk_prices", "bk_passes", "bk_reviews", "bk_setup"]; for (const p of pages) clean(p);
+  const pages = ["bk_day", "bk_calendar", "bk_waiting", "bk_prices", "bk_passes", "bk_reviews", "bk_setup"], homes = ["bk_bills", "bk_rooms", "bk_groups", "bk_close", "bk_house", "bk_homes", "bk_owners", "bk_moves", "bk_helpers"]; for (const p of [...pages, ...homes]) clean(p);
   // from nothing: a chair and a room in one save, a row without a name stays with its reason
   g(0, "name", "Chair"); g(0, "kind", "person"); g(1, "kind", "room"); g(1, "fits", "2"); act("units"); assert.deepEqual(B.booking.units.map((u) => [u.name, u.kind, u.fits]), [["Chair", "person", 1]]); assert.ok(clean("bk_setup").includes(EN["bo_why_name"]!));
   g(0, "name", "Room 9"); act("units"); assert.equal(B.booking.units.length, 2);
@@ -1316,7 +1316,7 @@ test("LynkBooking's pages: set up, book at the desk, check the ticket, answer, p
   act(`open:${b.id}`); assert.ok(clean("bk_day").includes(EN["bo_got_cash"]!)); act(`cash:${b.id}`); assert.equal(B.booking.paidIn(b), 1250);
   put("code", "WRONG"); act("door"); assert.equal(B.note?.ok, false); B.now = b.from; put("code", code.toLowerCase()); act("door"); assert.equal(B.note?.ok, true); put("code", code); act("door"); assert.equal(B.note?.text, EN["bo_d_used"]);
   // the sample shows every page with something on it
-  act("sample"); for (const p of pages) assert.ok(clean(p).length > 900 && !clean(p).includes("of-empty"), p); const ask = B.booking.bookings.find((x) => x.state === "asked")!; act(`no:${ask.id}`); assert.equal(ask.state, "cancelled"); assert.ok(clean("bk_waiting").includes("Hope Cooperative"));
+  act("sample"); for (const p of [...pages, ...homes]) assert.ok(clean(p).length > 900 && !clean(p).includes("of-empty"), p); const ask = B.booking.bookings.find((x) => x.state === "asked")!; act(`no:${ask.id}`); assert.equal(ask.state, "cancelled"); assert.ok(clean("bk_waiting").includes("Hope Cooperative"));
   const offered = B.booking.waits[0]!.offer!; act(`take:${offered.booking}`); assert.equal(B.booking.get(offered.booking)!.state, "asked");
   put("ga", "50"); put("gd", "365"); act("gift"); assert.match(clean("bk_passes"), /<code[^>]*>[A-Z0-9]{10}</); act(`giftcash:${B.more.gifts.at(-1)!.id}`); assert.ok(B.more.gifts.at(-1)!.paid);
   act("write"); assert.ok(clean("bk_calendar").includes("BEGIN:VCALENDAR")); act("tick:86400"); for (const p of pages) clean(p);
