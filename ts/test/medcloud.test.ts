@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { LiveMed } from "../src/medcare.js";
 import type { MedOp } from "../src/medcare.js";
-import { LiveMedSync } from "../src/medcloud.js";
+import { LiveMedDesk, LiveMedSync, MedSandCloud, medNewAllergies } from "../src/medcloud.js";
 
 const TEAM = [{ id: "rex", role: "reception" }, { id: "nia", role: "nurse" }] as const;
 const cloud = () => {
@@ -36,3 +36,31 @@ test("a restart goes on where it was, and two rounds never run at once", async (
 });
 test("an entry a colleague's device carried here goes to the cloud too", async () => { const { C, a, b } = pair(); reg(b.M); a.M.join(b.M.log.all()); await a.S.round(); assert.deepEqual(C.log.map((o) => o.id), ["d2:1"]); await b.S.round(); assert.equal(C.log.length, 1); });
 test("the day the Python cloud is tested with is the one the engines write today", () => { const tool = ["../tools/health_day.mjs", "tools/health_day.mjs"].find((f) => existsSync(f)); assert.ok(tool); const r = spawnSync(process.execPath, [tool, "--check"], { encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); });
+
+const TEAM2 = [...TEAM, { id: "cleo", role: "clinical_lead" }, { id: "own", role: "owner" }] as const;
+const deskDay = () => { const t = { n: 1000 }, net = { on: true }, M = new LiveMed("tab", TEAM2, () => t.n++), C = new MedSandCloud(() => "K7P2M9QRTW", () => net.on), S = new LiveMedSync(M, C, () => t.n), D = new LiveMedDesk(M, C, () => net.on, () => S.round()); const p = reg(M); return { net, M, C, S, D, p }; };
+
+test("what did not fit: only the clinical lead takes it in, and a changed entry never goes over the first", async () => {
+  const { M, C, D, p } = deskDay(), e = (n: number, kind: string, d: Record<string, unknown>): MedOp => ({ id: `lake:${n}`, at: 900, by: "rex", p, kind, d });
+  C.aside = [{ ref: "A1", why: "role", entry: e(1, "allergy", { to: "latex" }) }, { ref: "A2", why: "changed", entry: e(2, "allergy", { to: "nuts" }) }];
+  assert.deepEqual(await D.load("nia"), { ok: false, why: "role" }); assert.deepEqual(await D.load("own"), { ok: true }); assert.equal(D.list.length, 2);
+  assert.deepEqual(await D.settle("own", "A1", true), { ok: false, why: "role" }); assert.deepEqual(await D.settle("cleo", "A2", true), { ok: false, why: "unknown" });
+  assert.deepEqual(M.allergies(p), []); assert.deepEqual(await D.settle("cleo", "A1", true), { ok: true }); assert.deepEqual(M.allergies(p), ["latex"], "it comes down to the tablet by itself");
+  assert.deepEqual(await D.settle("cleo", "A2", false), { ok: true }); assert.deepEqual([D.list.length, C.aside.length, M.allergies(p).length], [0, 0, 1]);
+});
+
+test("what is asked is for one person, for one moment, and never written down on the tablet", async () => {
+  const { net, M, C, D, p } = deskDay(), n = M.log.size;
+  C.shared.set(p, [{ place: "Lake", entries: [{ id: "l:1", at: 1, by: "x", p: "q", kind: "allergy", d: { to: "Ibuprofen" } }, { id: "l:2", at: 1, by: "x", p: "q", kind: "allergy", d: { to: "penicillin" } }] }]);
+  assert.deepEqual(await D.elsewhere("nia", p), { ok: true }); const x = D.shown("nia", p); assert.ok(x?.kind === "elsewhere"); assert.deepEqual(medNewAllergies(x.places, ["Penicillin"]), ["ibuprofen"]);
+  assert.equal(D.shown("rex", p), null, "not for the next person"); assert.equal(D.shown("nia", "other"), null); D.clear(); assert.equal(D.shown("nia", p), null);
+  assert.deepEqual(await D.elsewhere("nia", "tab-P9"), { ok: false, why: "not_shared" }); assert.deepEqual(await D.code("rex", p), { ok: true }); assert.equal(D.shown("rex", p)?.kind, "code");
+  net.on = false; assert.deepEqual(await D.code("rex", p), { ok: false, why: "offline" }); net.on = true;
+  const late = D.elsewhere("nia", p); D.clear(); await late; assert.equal(D.shown("nia", p), null, "an answer that comes after Lock is dropped"); assert.equal(M.log.size, n);
+});
+
+test("the emergency card needs a right and a reason, and the reason goes with the look", async () => {
+  const { C, D } = deskDay(); C.cards.set("K7P2M9QRT4WXH3VA", { allergies: ["penicillin"], medicines: [] });
+  assert.deepEqual(await D.card("rex", "K7P2M9QRT4WXH3VA", "x"), { ok: false, why: "role" }); assert.deepEqual(await D.card("nia", "K7P2M9QRT4WXH3VA", " "), { ok: false, why: "reason" }); assert.deepEqual(await D.card("nia", "ZZZZ", "x"), { ok: false, why: "unknown" });
+  assert.equal(C.looks.length, 0); assert.deepEqual(await D.card("nia", "k7p2 m9qr-t4wx h3va", " Unconscious "), { ok: true }); assert.equal(D.shown("nia")?.kind, "card"); assert.deepEqual(C.looks, [{ by: "nia", why: "Unconscious" }]);
+});

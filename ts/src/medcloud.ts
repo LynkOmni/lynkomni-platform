@@ -47,3 +47,68 @@ export class LiveMedSync {
     } catch { this.away = new Set(); this.nextTry = this.now() + Math.min(300_000, 5_000 * 2 ** this.fails++); return false; }
   }
 }
+
+/** What staff ask the cloud for one moment (services/health.py: set_aside, settle_aside, person_code, from_elsewhere, emergency). */
+export interface MedAside { ref: string; why: string; entry: MedOp }
+export interface MedElsewhere { place: string; entries: MedOp[] }
+export interface MedCardFacts { allergies: string[]; medicines: string[]; blood_group?: string[]; conditions?: string[]; contact?: string[] }
+export interface MedDeskDoor extends MedCloudDoor {
+  asides(by: string): Promise<MedAside[]>;
+  settle(by: string, ref: string, takeIn: boolean): Promise<void>;
+  personCode(by: string, p: string): Promise<string>;
+  elsewhere(by: string, p: string): Promise<MedElsewhere[]>;
+  emergency(by: string, code: string, why: string): Promise<MedCardFacts>;
+}
+export type MedShown = { kind: "code"; p: string; code: string } | { kind: "elsewhere"; p: string; places: MedElsewhere[] } | { kind: "card"; p: ""; facts: MedCardFacts };
+/** The cloud's lists on a staff tablet. Nothing asked here is written down on the device: it is held for the person who asked, and gone at
+ *  Lock, at the next person's record and when another member of staff signs in. The cloud checks every right again. */
+export class LiveMedDesk {
+  list: MedAside[] = [];
+  private held: { by: string; what: MedShown } | null = null;
+  private turn = 0;
+  constructor(private readonly M: LiveMed, private readonly door: MedDeskDoor, private readonly online: () => boolean, private readonly after: () => Promise<unknown> = async () => undefined) {}
+  shown(by: string, p = ""): MedShown | null { return this.held?.by === by && this.held.what.p === p ? this.held.what : null; }
+  clear(): void { this.turn++; this.held = null; this.list = []; }
+  private async ask<T>(f: () => Promise<T>, keep: (v: T) => void): Promise<{ ok: true } | { ok: false; why: string }> {
+    if (!this.online()) return { ok: false, why: "offline" };
+    const turn = this.turn;
+    try { const v = await f(); if (turn === this.turn) keep(v); return { ok: true }; }
+    catch (e) { const w = e instanceof Error ? e.message : ""; return { ok: false, why: ["role", "not_shared", "unknown", "reason"].includes(w) ? w : "offline" }; }
+  }
+  /** Only the clinical lead and the owner see what did not fit, and only the clinical lead settles it. */
+  leads(by: string): boolean { return ["clinical_lead", "owner"].includes(this.M.roleOf(by) ?? ""); }
+  load(by: string) { return this.leads(by) ? this.ask(() => this.door.asides(by), (l) => { this.list = l; }) : Promise.resolve({ ok: false as const, why: "role" }); }
+  /** A changed entry, a wrong device or something unreadable is never taken in over what is there. */
+  mayTake(a: MedAside): boolean { return a.why === "role" || a.why === "person_unknown"; }
+  async settle(by: string, ref: string, takeIn: boolean): Promise<{ ok: true } | { ok: false; why: string }> {
+    const a = this.list.find((x) => x.ref === ref); if (this.M.roleOf(by) !== "clinical_lead") return { ok: false, why: "role" };
+    if (!a || (takeIn && !this.mayTake(a))) return { ok: false, why: "unknown" };
+    const r = await this.ask(() => this.door.settle(by, ref, takeIn), () => { this.list = this.list.filter((x) => x.ref !== ref); }); if (r.ok) await this.after(); return r;
+  }
+  code(by: string, p: string) { return this.M.can(by, "register") ? this.ask(() => this.door.personCode(by, p), (code) => { this.held = { by, what: { kind: "code", p, code } }; }) : Promise.resolve({ ok: false as const, why: "role" }); }
+  elsewhere(by: string, p: string) { return this.ask(() => this.door.elsewhere(by, p), (places) => { this.held = { by, what: { kind: "elsewhere", p, places } }; }); }
+  card(by: string, code: string, why: string): Promise<{ ok: true } | { ok: false; why: string }> {
+    if (!this.M.can(by, "break_glass")) return Promise.resolve({ ok: false, why: "role" }); if (!why.trim()) return Promise.resolve({ ok: false, why: "reason" });
+    return this.ask(() => this.door.emergency(by, code.replace(/[\s-]/g, "").toUpperCase(), why.trim()), (facts) => { this.held = { by, what: { kind: "card", p: "", facts } }; });
+  }
+}
+/** An allergy another place wrote that nobody wrote here yet. */
+export const medNewAllergies = (places: readonly MedElsewhere[], here: readonly string[]): string[] => [...new Set(places.flatMap((x) => x.entries.filter((o) => o.kind === "allergy").map((o) => String(o.d.to).toLowerCase())))].filter((a) => !here.some((h) => h.toLowerCase() === a)).sort();
+
+/** A stand-in for the cloud in demos and tests: the same answers as services/health.py for one place, kept in memory only. */
+export class MedSandCloud implements MedDeskDoor {
+  readonly log: MedOp[] = [];
+  readonly shared = new Map<string, MedElsewhere[]>();
+  readonly cards = new Map<string, MedCardFacts>();
+  readonly looks: { by: string; why: string | null }[] = [];
+  aside: MedAside[] = [];
+  constructor(private readonly newCode: () => string, public online: () => boolean = () => true) {}
+  private net(): void { if (!this.online()) throw new Error("offline"); }
+  async take(l: readonly MedOp[]) { this.net(); for (const o of l) if (!this.log.some((x) => x.id === o.id)) this.log.push(o); return { got: l.map((o) => o.id), aside: [], clock_ahead: false }; }
+  async give(after: number) { this.net(); return { entries: this.log.slice(after), at: this.log.length, more: false }; }
+  async asides() { this.net(); return [...this.aside]; }
+  async settle(_by: string, ref: string, takeIn: boolean) { this.net(); const a = this.aside.find((x) => x.ref === ref); if (!a) throw new Error("unknown"); if (takeIn) this.log.push(a.entry); this.aside = this.aside.filter((x) => x !== a); }
+  async personCode(_by: string, _p: string) { this.net(); return this.newCode(); }
+  async elsewhere(by: string, p: string) { this.net(); const l = this.shared.get(p); if (!l) throw new Error("not_shared"); this.looks.push({ by, why: null }); return l; }
+  async emergency(by: string, code: string, why: string) { this.net(); const c = this.cards.get(code); if (!c) throw new Error("unknown"); this.looks.push({ by, why }); return c; }
+}

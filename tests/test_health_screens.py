@@ -14,7 +14,7 @@ except ImportError:  # pragma: no cover
 from tests.health_steps import Register, Steps  # noqa: F401  (MED-27: the ten everyday tasks run here, with their limits)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PINS = {"ama": "2580", "nia": "1357", "rosa": "2468", "paul": "3691", "leo": "4719", "sara": "5937"}
+PINS = {"ama": "2580", "nia": "1357", "rosa": "2468", "paul": "3691", "leo": "4719", "sara": "5937", "cleo": "5937"}
 
 
 def shared(part, lang="en"):
@@ -142,6 +142,56 @@ class HealthScreens(unittest.TestCase):
         self.assertNotIn("Listening. The sound is not kept.", text())
         self.assertEqual(self.errors, [])
 
+    def test_the_tablet_asks_the_cloud_and_forgets_at_lock(self):
+        """Taking in what did not fit, reading other places, a code for the person, the emergency card, and no internet."""
+        pg = self.page("health-clinic")
+        text = lambda: pg.inner_text("#screen")
+        pg.click('#stateButtons [data-state="set_aside"]')
+        self.sign(pg, "nia")
+        self.assertNotIn("Did not fit in the record", text())
+        self.sign(pg, "cleo")
+        self.tap(pg, "view:open")
+        pg.wait_for_selector('#screen [data-act="as_in:A1"]')
+        self.assertEqual(pg.locator('#screen [data-act="as_in:A2"]').count(), 0, "a changed entry is never taken in")
+        self.tap(pg, "as_in:A1")
+        self.tap(pg, "as_out:A2")
+        pg.wait_for_function('!document.querySelector("#screen").innerText.includes("Did not fit in the record")')
+        pg.click('#stateButtons [data-state="elsewhere"]')
+        pg.wait_for_selector('#screen [data-act="el_add:ibuprofen"]')
+        self.assertEqual(pg.locator('#screen [data-act="el_add:penicillin"]').count(), 0)
+        self.tap(pg, "el_add:ibuprofen")
+        self.assertEqual(pg.locator('#screen [data-act="el_add:ibuprofen"]').count(), 0)
+        self.sign(pg, "rosa")
+        pg.click('#stateButtons [data-state="own_code"]')
+        code = pg.locator("#screen .pcode")
+        code.wait_for()
+        self.assertRegex(code.inner_text(), r"^[2-9A-HJ-NP-Z]{10}$")
+        self.assertNotIn("From other places", text())
+        self.sign(pg, "nia")
+        self.assertEqual(pg.locator("#screen .pcode").count(), 0)
+        self.tap(pg, "em_sample")
+        self.tap(pg, "em_open")
+        self.assertIn("Fill this in first.", text())
+        pg.fill('#screen [data-field="em_why"]', "Unconscious")
+        self.tap(pg, "em_open")
+        pg.wait_for_selector('#screen :text("Blood group: O+")')
+        self.sign(pg, "ama")
+        self.assertNotIn("Blood group: O+", text())
+        self.assertEqual(self.errors, [])
+
+    def test_the_cloud_lists_fit_in_every_language(self):
+        """The clinical lead's list is not walked by the fit guard, which signs in as the doctor."""
+        pg = self.page("health-clinic")
+        self.sign(pg, "cleo")
+        langs = pg.eval_on_selector_all('#panel [data-ctl="lang"] option', "(l) => l.map((o) => o.value)")
+        self.assertGreaterEqual(len(langs), 50)
+        for lang in langs:
+            pg.eval_on_selector('#panel [data-ctl="lang"]', "(el, v) => { el.value = v; el.dispatchEvent(new Event('change', {bubbles: true})); }", lang)
+            self.tap(pg, "view:open")
+            pg.wait_for_selector('#screen [data-act="as_in:A1"]')
+            wide = pg.evaluate("[...document.querySelectorAll('#screen .rbody *')].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth && getComputedStyle(e).display !== 'inline').map((e) => e.className || e.tagName)")
+            self.assertEqual(wide, [], lang)
+
     def test_people_to_call_and_the_alert_for_i_feel_ill(self):
         """MED-31: the alert stays until a person says what was done; the others wait in the list."""
         pg = self.page("health-clinic")
@@ -210,10 +260,10 @@ class HealthScreens(unittest.TestCase):
         pg.click('#stateButtons [data-state="waiting"]')
         self.sign(pg, "ama")
         room = '#screen [data-field="room"]'
-        change = """(el, v) => { const o = document.createElement('option'); o.value = v; o.textContent = v; el.append(o); el.value = v; el.dispatchEvent(new Event('change', {bubbles: true})); }"""
-        pg.eval_on_selector(room, change, '3"><b id="in">x</b>')
+        change = """([q, v]) => { const el = document.querySelector(q); const o = document.createElement('option'); o.value = v; o.textContent = v; el.append(o); el.value = v; el.dispatchEvent(new Event('change', {bubbles: true})); }"""
+        pg.evaluate(change, [room, '3"><b id="in">x</b>'])
         self.assertEqual(pg.locator("#in").count(), 0)
-        pg.eval_on_selector(room, change, "2")
+        pg.evaluate(change, [room, "2"])   # found and changed in one step: the page may draw itself again each minute
         self.assertEqual(pg.input_value(room), "2")
         self.assertEqual(self.errors, [])
 

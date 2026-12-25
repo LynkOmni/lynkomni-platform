@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-hg5U/CMsSJPTfjYLff3YF52rQTUP9nts4stVDl0aWns='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-HHZ/leepI4IXWbhYaSoLN60bo08yCMfN3kS1+tW6qhw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratory on LynkTab</title>
 <meta name="description" content="Interactive emulator of a laboratory's tablet: tubes known by number, quality checks before results, a second look, corrections and other laboratories.">
@@ -11718,7 +11718,7 @@ function ringNow() {
     if (now() !== MINUTE) {
         const f = document.activeElement;
         MINUTE = now();
-        if (!(f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) && M.dangerous([]).length)
+        if (!(f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) && !$("#screen").querySelector('[aria-expanded="true"]') && M.dangerous([]).length)
             draw();
     }
 }
