@@ -92,7 +92,7 @@
     "measure",
     "offline"
    ],
-   "state": "due",
+   "state": "built",
    "screens": [
     "web/emulators/motion-map/app.ts",
     "web/emulators/motion-dispatch-desk/app.ts"

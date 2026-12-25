@@ -23,9 +23,15 @@ test("measuring counts the points and the area, and stops when it is put away", 
 });
 
 test("near me only after the person asked; layers go off and on; a gap in a trip is said, never drawn", () => {
-  let me: LocPlace | null = null; const O = new MapOffer({ ...base, me: () => me, clock: (t) => `t${t}` }), marks = [{ at: [0, 20_000] as LocPlace, name: "Far", act: "p:far" }, { at: [0, 10_000] as LocPlace, name: "Close", act: "p:close" }];
+  let me: LocPlace | null = null; const O = new MapOffer({ ...base, me: () => me, clock: (t) => `t${t}`, when: (t) => `d${t}` }), marks = [{ at: [0, 20_000] as LocPlace, name: "Far", act: "p:far" }, { at: [0, 10_000] as LocPlace, name: "Close", act: "p:close" }];
   assert.ok(!O.html({}, marks).includes("Far"), "nothing is offered that the service did not give"); O.act("near", ""); assert.ok(!O.html({ near: true }, marks).includes("Close")); me = [0, 0]; const h = O.html({ near: true }, marks); assert.ok(h.indexOf("Close") < h.indexOf("Far")); assert.ok(h.includes("1112 m") || h.includes("1113 m"));
   assert.ok(O.shows("zones")); O.act("layer", "zones"); assert.ok(!O.shows("zones")); assert.ok(O.shows()); O.act("layer", "zones"); assert.ok(O.shows("zones"));
   const o = { replay: { track: [{ t: 0, at: [0, 0] as LocPlace, acc_m: 5 }, { t: 100, at: [0, 1_000] as LocPlace, acc_m: 5 }, { t: 5_000, at: [0, 9_000] as LocPlace, acc_m: 5 }], gap_s: 600, say: () => "10 km/h" } };
   assert.equal(O.moment(o), null); O.at = 50; assert.deepEqual(O.moment(o)!.at, [0, 500]); assert.ok(O.saysHtml(o).includes("mp_worked")); O.at = 100; assert.ok(O.saysHtml(o).includes("10 km/h")); O.at = 2_000; assert.equal(O.moment(o)!.at, null); assert.ok(O.saysHtml(o).includes("mp_unknown"));
+});
+
+test("road news: the newest first, who says so, and gone from the map when it is switched off", () => {
+  const O = new MapOffer({ ...base, me: () => null, clock: (t) => `t${t}`, when: (t) => `d${t}` }), o = { news: [{ at: [1, 2] as LocPlace, kind: "flood" as const, t: 5, sure: false }, { at: [3, 4] as LocPlace, kind: "closed" as const, t: 9, sure: true }] }, h = O.html(o, []);
+  assert.ok(h.indexOf("mp_r_closed") < h.indexOf("mp_r_flood")); assert.ok(h.includes('mp_news_sure{"time":"d9"}')); assert.ok(h.includes('mp_news_one{"time":"d5"}')); assert.ok(h.includes('data-near="3,4"'));
+  O.act("news", ""); assert.equal(O.road, false); assert.ok(!O.html(o, []).includes("mp_r_flood")); assert.ok(!O.html({}, []).includes("mp_news"));
 });
