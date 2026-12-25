@@ -63,11 +63,11 @@ export class CallDesk {
 
 // ---- 41. chat paths without code ----------------------------------------------------------------------------------------------------
 export interface PathStep { id: string; kind: (typeof TE.path_kinds)[number]; text: string; next?: string; choices?: { label: string; to: string }[] }
-export interface ChatPath { id: string; name: string; start: string; steps: PathStep[]; by: string; tried: string | null; live: string | null; approvedBy: string | null }
+export interface ChatPath { id: string; name: string; start: string; steps: PathStep[]; by: string; tried: string | null; live: string | null; approvedBy: string | null; /** What customers walk now: the last version someone else approved, kept while a newer one is written. */ running: { start: string; steps: PathStep[] } | null }
 export class ChatPaths {
   all: ChatPath[] = []; private n = 0;
   constructor(public plan: CwPlan) {}
-  save(o: { id?: string; name: string; start: string; steps: PathStep[] }, by: string): CwRes { const old = this.all.find((p) => p.id === o.id); if (!old) { const max = CHAT_WORLD.plans[this.plan].paths; if (max !== null && this.all.length >= max) return { ok: false, why: "plan" }; } if (!o.name.trim() || !o.steps.length || o.steps.length > TE.path_steps_max) return { ok: false, why: "steps" }; const id = old?.id ?? `pa-${++this.n}`, p: ChatPath = { id, name: o.name.trim(), start: o.start, steps: o.steps.map((s) => ({ ...s, ...(s.choices ? { choices: s.choices.map((c) => ({ ...c })) } : {}) })), by, tried: null, live: old?.live ?? null, approvedBy: old?.approvedBy ?? null }; if (old) this.all[this.all.indexOf(old)] = p; else this.all.push(p); return { ok: true, id }; }
+  save(o: { id?: string; name: string; start: string; steps: PathStep[] }, by: string): CwRes { const old = this.all.find((p) => p.id === o.id); if (!old) { const max = CHAT_WORLD.plans[this.plan].paths; if (max !== null && this.all.length >= max) return { ok: false, why: "plan" }; } if (!o.name.trim() || !o.steps.length || o.steps.length > TE.path_steps_max) return { ok: false, why: "steps" }; const id = old?.id ?? `pa-${++this.n}`, p: ChatPath = { id, name: o.name.trim(), start: o.start, steps: o.steps.map((s) => ({ ...s, ...(s.choices ? { choices: s.choices.map((c) => ({ ...c })) } : {}) })), by, tried: null, live: old?.live ?? null, approvedBy: old?.approvedBy ?? null, running: old?.running ?? null }; if (old) this.all[this.all.indexOf(old)] = p; else this.all.push(p); return { ok: true, id }; }
   static print(p: ChatPath): string { return shaHex(sha256(shaUtf8(JSON.stringify([p.start, p.steps])))); }
   /** What is wrong with a path, step by step: a step that leads nowhere, one nobody reaches, a circle no choice leaves, and no way to a person. */
   static problems(p: ChatPath): { step: string; why: "missing" | "empty" | "unreached" | "circle" | "no_person" | "double" }[] {
@@ -79,13 +79,13 @@ export class ChatPaths {
     if (![...seen].some((id) => by.get(id)!.kind === "person")) out.push({ step: "", why: "no_person" }); return out;
   }
   /** Tried with sample customers: each is a list of choices; nothing is sent. "person" typed anywhere always reaches a person. */
-  static walk(p: ChatPath, answers: readonly string[]): { steps: string[]; ends: "end" | "person" | "waiting" } {
+  static walk(p: Pick<ChatPath, "start" | "steps">, answers: readonly string[]): { steps: string[]; ends: "end" | "person" | "waiting" } {
     const by = new Map(p.steps.map((s) => [s.id, s])), steps: string[] = []; let id = p.start, i = 0;
     for (let guard = 0; guard < 1000; guard++) { const s = by.get(id); if (!s) return { steps, ends: "person" }; steps.push(id); if (s.kind === "end" || s.kind === "person") return { steps, ends: s.kind }; if (s.kind === "say") { id = s.next ?? ""; continue; } const a = answers[i++]; if (a === undefined) return { steps, ends: "waiting" }; if (a === "person") return { steps, ends: "person" }; if (s.kind === "ask") { id = s.next ?? ""; continue; } const c = s.choices!.find((x) => x.label === a); if (c) id = c.to; }
     return { steps, ends: "person" };
   }
   try(id: string): CwRes { const p = this.all.find((x) => x.id === id); if (!p) return { ok: false, why: "missing" }; const bad = ChatPaths.problems(p); if (bad.length) return { ok: false, why: bad[0]!.why }; p.tried = ChatPaths.print(p); return { ok: true }; }
-  switchOn(id: string, by: string): CwRes { const p = this.all.find((x) => x.id === id); if (!p) return { ok: false, why: "missing" }; if (by === p.by) return { ok: false, why: "own" }; if (p.tried !== ChatPaths.print(p)) return { ok: false, why: "try_first" }; p.live = p.tried; p.approvedBy = by; return { ok: true }; }
+  switchOn(id: string, by: string): CwRes { const p = this.all.find((x) => x.id === id); if (!p) return { ok: false, why: "missing" }; if (by === p.by) return { ok: false, why: "own" }; if (p.tried !== ChatPaths.print(p)) return { ok: false, why: "try_first" }; p.live = p.tried; p.approvedBy = by; p.running = { start: p.start, steps: p.steps.map((s) => ({ ...s, ...(s.choices ? { choices: s.choices.map((c) => ({ ...c })) } : {}) })) }; return { ok: true }; }
 }
 
 // ---- 43. practice conversations -------------------------------------------------------------------------------------------------------

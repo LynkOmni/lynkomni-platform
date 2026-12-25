@@ -119,7 +119,96 @@ def vectors():
     back = [{"in": [k, ago, who, r], "out": W.take_back("ana", k, 1000, who, 1000 + ago, r)} for k in ("text", "photo", "price", "agreement", "payment") for ago in (0, 15, 16) for who in ("ana", "ben") for r in (False, True)]
     marks = [{f"s{i}": [f"k{rnd.randrange(12)}" for _ in range(rnd.randrange(0, 3))] for i in range(8)} for _ in range(20)]
     return json.dumps({"register": "catalog/chat-world.v1.json", "use": use, "day_end": ends, "fair_hour": fair, "scam": scams, "deals": deals, "offline": offline, "take_back": back,
-                       "linked": [{"marks": m, "out": W.linked(m, "s0")} for m in marks], "daily": [{"days": d, "out": W.daily(0, d * 1440)} for d in (0, 6, 7, 29, 30, 89, 90, 1000)]}, ensure_ascii=False, separators=(",", ":")) + "\n"
+                       "linked": [{"marks": m, "out": W.linked(m, "s0")} for m in marks], "daily": [{"days": d, "out": W.daily(0, d * 1440)} for d in (0, 6, 7, 29, 30, 89, 90, 1000)], **job_vectors()}, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
+class Shelf:
+    """A small shop for the basket cases."""
+    def __init__(s): s.left, s.prices, s.taken = {"rice": 5, "beans": 3, "oil": 2}, {"rice": 450, "beans": 200, "oil": 999}, {}
+    def price(s, sku): return s.prices.get(sku)
+    def free(s, sku): return s.left.get(sku, 0)
+
+    def take(s, key, lines):
+        if key in s.taken: return True
+        if any(s.free(x["sku"]) < x["quantity"] for x in lines): return False
+        for x in lines: s.left[x["sku"]] -= x["quantity"]
+        s.taken[key] = lines; return True
+
+    def give(s, key):
+        for x in s.taken.pop(key, ()): s.left[x["sku"]] += x["quantity"]
+
+
+def job_vectors():
+    """The jobs inside a chat (core/chat_jobs.py): long random scripts, each step with its answer, and what everyone sees at the end."""
+    from core import chat_jobs as J
+    r = random.Random(6420); at0 = 30_000_000; out = {}
+    out["shared"] = []
+    for i in range(42):
+        at = at0; x, _ = J.Shared.open("order", "Lunch (sample)", "p0", "Ana", i % 5 == 0, "USD", at); steps = [["invite", "p0", [], at, x.invite("p0", "c1", at)]]; code = 1; votes = 0
+        for n in range(1, 20 if i % 6 == 1 else 5):
+            a = ["c1", i % 5 == 0 and n == 1, True]; steps.append(["join", f"p{n}", a, at, x.join("c1", f"p{n}", "N", a[1], True, at)])
+        for n in range(3): steps.append(["order", f"p{n}", ["rice", n + 1, 333], at, x.order(f"p{n}", "rice", n + 1, 333)])
+        if i % 3 == 0: steps.append(["agree", "p0", [101], at, x.agree("p0", 101)])
+        for _ in range(r.randrange(10, 70)):
+            at += r.choice([0, 0, 1, 1, 30, 1500]); who = f"p{r.randrange(24 if i % 6 == 1 else 6)}"; k = r.choice(["invite", "join", "leave", "write", "write", "order", "order", "agree", "paid", "paid", "paid", "ask", "vote", "vote", "bring", "end", "stop"] if i % 6 != 1 else ["invite", "join", "join", "join", "join", "join"])
+            if k == "agree" and r.random() < .6 or k == "end" and r.random() < .7: continue
+            if k == "invite": a = []; why = x.invite(who, f"c{code + 1}", at); code += not why
+            elif k == "stop": a = []; why = x.stop_link(who)
+            elif k == "join": a = [f"c{max(0, code - (r.random() < .1))}", r.random() < .3, r.random() < .9]; why = x.join(a[0], who, "N", a[1], a[2], at)
+            elif k == "leave": a = []; why = x.leave(who, at)
+            elif k == "write": a = [r.choice(["Hello (sample)", "  "])]; why = x.write(who, a[0], at)
+            elif k == "order": a = [r.choice(["rice", "beans"]), r.choice([0, 1, 2, 3, -1]), r.choice([450, 333])]; why = x.order(who, *a)
+            elif k == "agree": who = r.choice(["p0", who]); a = [r.choice([0, 100, 101, -5])]; why = x.agree(who, a[0])
+            elif k == "paid": owed = x.still_owed(); who = r.choice([who, *(o["person"] for o in owed)]); a = [r.choice([1, 333, 0, *(o["owes"] for o in owed if o["person"] == who)]), f"ref{r.randrange(8)}"]; why = x.paid(who, *a)
+            elif k == "ask": a = [r.choice([["a", "b"], ["a", " a "], ["a"], ["x", "y", "z"]])]; why = x.ask(who, "Where? (sample)", a[0], at); votes += not why
+            elif k == "vote": a = [r.randrange(max(1, votes)), r.randrange(3)]; why = x.vote(a[0], who, a[1])
+            elif k == "bring": who = r.choice([who, None]); a = [r.choice(["cups", "ice"])]; why = x.bring(a[0], who)
+            else: who = r.choice(["p0", who]); a = []; why = x.end(who, at)
+            steps.append([k, who, a, at, why])
+        out["shared"].append({"staff": i % 5 == 0, "steps": steps, "summary": x.summary(), "owe": x.owe(0), "views": [len(x.view(f"p{n}", at)) for n in range(6)], "late": len(x.view("p0", at + 31 * 1440)), "results": [x.result(n) for n in range(votes)]})
+    out["basket"] = []
+    for _ in range(60):
+        sh, b, steps = Shelf(), J.Basket(), []
+        for n in range(r.randrange(4, 24)):
+            k = r.choice(["add", "add", "add", "set", "set", "agree", "cancel"])
+            if k == "cancel" and r.random() < .8: continue
+            sku, rev = r.choice(["rice", "beans", "oil", "gone"]), max(0, b.d["rev"] - r.choice([0, 0, 1, 2]))
+            if k == "add": a = [sku, r.choice([1, 1, 2, -1]), f"r{r.randrange(n + 1)}"]; why, short = b.change("customer", a[2], sh, sku, add=a[1]), []
+            elif k == "set": a = [sku, r.choice([0, 1, 4]), f"r{r.randrange(n + 1)}", rev]; why, short = b.change("seller", a[2], sh, sku, set_=a[1], rev=rev), []
+            elif k == "agree": a = [rev]; why, short = b.agree("b", rev, sh)
+            else: a = []; b.cancel("b", sh); why, short = "", []
+            steps.append([k, a, why, short, b.see(sh)])
+        out["basket"].append({"steps": steps, "left": sh.left})
+    out["request"] = []
+    for _ in range(60):
+        shops = [f"s{r.randrange(7)}" for _ in range(r.randrange(1, 7))]; items = [{"sku": k, "quantity": r.choice([1, 2, 5])} for k in r.sample(["rice", "beans", "oil"], r.randrange(1, 4))]
+        q, why = J.Request.ask("ana", items, shops, "USD", at0); steps = []
+        for _ in range(r.randrange(2, 9)) if q else ():
+            shop, at = f"s{r.randrange(7)}", at0 + r.choice([1, 5, 1439, 1440]); lines = [{"sku": k, "price": r.choice([100, 90, 90, 250]), "quantity": r.choice([1, 2, 5])} for k in r.sample(["rice", "beans", "oil"], r.randrange(1, 4))]
+            lines = [{**x, "quantity": min(x["quantity"], next((i["quantity"] for i in items if i["sku"] == x["sku"]), 9))} for x in lines if r.random() < .2 or any(i["sku"] == x["sku"] for i in items)]
+            steps.append([shop, lines, at, q.offer(shop, lines, at)])
+        pick = [r.choice(["ana", "eve"]) if r.random() < .2 else "ana", f"s{r.randrange(7)}"]
+        out["request"].append({"shops": shops, "items": items, "why": why, "steps": steps, "compare": q and q.compare("ana"), "pick": pick, "picked": q and q.choose(*pick), "views": q and [q.shop_view(f"s{n}", at0 + 2) for n in range(7)]})
+    out["refund"] = []
+    for _ in range(40):
+        f, _w = J.Refund.ask(1000, "USD", at0); steps = []
+        for _ in range(r.randrange(1, 9)):
+            a = [f"n{r.randrange(8)}", r.choice(["sent_to_partner", "partner_working", "returned", "returned", "refused"]), r.choice([1000, 400, 600, 0, -1]), at0 + r.randrange(20)]; steps.append([*a, f.partner(*a), f.state(), f.d["returned"]])
+        out["refund"].append({"steps": steps, "order": [x["step"] for x in f.d["steps"]]})
+    out["path"] = []
+    for _ in range(80):
+        ids = [f"t{n}" for n in range(r.randrange(2, 8))]; to = ids + ["gone"] if r.random() < .3 else ids
+        steps = [{"id": i, "kind": k, "text": r.choice(["Hi (sample)"] * 6 + [" "]), **({"next": r.choice(to)} if k in ("say", "ask") else {}), **({"choices": [{"label": str(c), "to": r.choice(to)} for c in range(r.choice([1, 2, 3, 3]))]} if k == "choose" else {})} for i in ids for k in [r.choice(["say", "choose", "choose", "ask", "person", "end"])]]
+        answers = [r.choice(["0", "1", "2", "person" if r.random() < .3 else "0"]) for _ in range(r.randrange(0, 6))]
+        out["path"].append({"start": ids[0], "steps": steps, "problems": J.path_problems(ids[0], steps), "answers": answers, "walk": J.path_walk(ids[0], steps, answers)})
+    known = [{"name": "Kivu Market", "business": "kivu"}, {"name": "Lake", "business": "lake"}]; out["look"] = []
+    for _ in range(36):
+        cs = ["#%06X" % r.randrange(1 << 24) for _ in range(3)]
+        x = {"name": r.choice(["Hill Store", "Kivu Market", "K1vu-Market 2", "Lake Shop", "LynkChat help", " ", "Lak e"]), "colours": {"main": r.choice([cs[0], r.choice(J.READY), "#zz0000"]), **({"message": cs[1]} if r.random() < .4 else {}), **({"button": cs[2]} if r.random() < .3 else {})},
+             "ready": r.randrange(35), "welcome": [{"when": "open", "text": "Hi (sample)"}] * r.randrange(5), "footer": {"kind": r.choice(J.FOOT), "text": "Thanks (sample)"}, "poweredBy": r.random() < .5, "button": r.randrange(12), "before": ["name"] * r.randrange(5), "address": r.choice([None, "chat.example.com"])}
+        out["look"].append({"in": x, "out": {p: {"check": J.check_look(x, billing.CHAT_LIMITS[p]["look"], known, "hill"), "nearest": J.nearest_look(x, billing.CHAT_LIMITS[p]["look"])} for p in ("free", "plus", "pro", "max")}})
+    out["known"] = known
+    return out
 
 
 def main(argv):

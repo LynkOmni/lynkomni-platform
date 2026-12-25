@@ -9,7 +9,9 @@ import json
 import re
 import secrets
 
+from core import chat_jobs as J
 from core import chat_world as W
+from core.secrethash import lookup_digest
 from services.billing import CHAT_LIMITS
 
 OWNER_ROLES = ("owner",)
@@ -32,7 +34,13 @@ class ChatWorld:
         create table if not exists cw_yes(person text, business text, what text, primary key(person, business, what));
         create table if not exists cw_reached(id text, day int, person text, primary key(id, day, person));
         create table if not exists cw_got(person text, offer text, business text, at int, primary key(person, offer, business));
-        create index if not exists cw_msg_conv on cw_msg(business, conv, n); create index if not exists cw_write_guest on cw_write(guest, at);
+        create table if not exists cw_job(id text primary key, kind text, business text, about text, sealed text, open int default 1, link text);
+        create table if not exists cw_side(id text primary key, business text, conv text, with_kind text, with_id text);
+        create table if not exists cw_side_line(n integer primary key autoincrement, side text, by_whom text, words text, file text, at int);
+        create table if not exists cw_path(id text primary key, business text, name text, draft text, made_by text, tried text, running text, approved_by text);
+        create table if not exists cw_look(business text primary key, full text, kept_until int);
+        create table if not exists cw_name(business text primary key, name text);
+        create index if not exists cw_job_link on cw_job(link); create index if not exists cw_msg_conv on cw_msg(business, conv, n); create index if not exists cw_write_guest on cw_write(guest, at);
         """)
 
     def _one(s, q, *a):
@@ -289,3 +297,211 @@ class ChatWorld:
             with s.db: s.db.execute("insert into cw_got values(?,?,?,?)", (person, offer, business, when if reaches else 0))
             (send if reaches else quiet).append({"person": person, "at": when})
         return {"send": send, "why": why, "counted": len(send) + len(quiet)}
+
+    # ---- the jobs inside a chat --------------------------------------------------------------------------------------------------------
+    # Each is one record, sealed whole in the vault; the table holds only its kind, its business and whether it is still open.
+    def _new(s, kind, business, about, state):
+        i = {"shared": "sh-", "basket": "bk-", "request": "rq-", "refund": "rf-"}[kind] + secrets.token_hex(8)
+        with s.db: s.db.execute("insert into cw_job(id, kind, business, about, sealed) values(?,?,?,?,?)", (i, kind, business, about, s.p.vault.put(i, "chat_job", json.dumps(state))))
+        return i
+
+    def _job(s, i, kind):
+        r = s._one("select sealed from cw_job where id=? and kind=?", i, kind)
+        return (r[0], json.loads(s.p.vault.get(r[0]))) if r else (None, None)
+
+    def _do(s, i, kind, cls, act, missing="missing"):
+        ref, d = s._job(i, kind)
+        if d is None: return {"ok": False, "why": missing}
+        x = cls(d); why = act(x)
+        if not why: s.p.vault.replace(ref, json.dumps(x.d))
+        return {"ok": not why, **({"why": why} if why else {})}
+
+    # ---- shared chats ------------------------------------------------------------------------------------------------------------------
+    def shared_open(s, business, about, record, by, name, at, staff=False, currency=""):
+        most = CHAT_LIMITS[s._plan(business)]["shared_open"]
+        if most is not None and s._one("select count(*) from cw_job where kind='shared' and business=? and open=1", business)[0] >= most: return {"ok": False, "why": "plan"}
+        x, why = J.Shared.open(about, record, by, name, staff, currency, at)
+        return {"ok": False, "why": why} if why else {"ok": True, "id": s._new("shared", business, about, x.d)}
+
+    def shared(s, i, step, *a):
+        """One step of a shared chat: leave, write, order, agree, ask, vote, bring, stop_link."""
+        if step not in ("leave", "write", "order", "agree", "ask", "vote", "bring", "stop_link"): raise ValueError(step)
+        r = s._do(i, "shared", J.Shared, lambda x: getattr(x, step)(*a), "chat")
+        if step == "stop_link" and r["ok"]:
+            with s.db: s.db.execute("update cw_job set link=null where id=?", (i,))
+        return r
+
+    def shared_invite(s, i, by, at):
+        code = secrets.token_urlsafe(16); d = lookup_digest(code); r = s._do(i, "shared", J.Shared, lambda x: x.invite(by, d, at), "chat")
+        if r["ok"]:
+            with s.db: s.db.execute("update cw_job set link=? where id=?", (d, i))
+            r["code"] = code
+        return r
+
+    def shared_peek(s, code, at):
+        """What a link shows before joining: what it is about and who opened it. Every link that does not work gives the same nothing."""
+        r = s._one("select id from cw_job where link=?", lookup_digest(code)); x = J.Shared(s._job(r[0], "shared")[1]) if r else None
+        return {"about": x.d["about"], "from": x.d["people"][0]["name"]} if x and x.link_works(lookup_digest(code), at) else None
+
+    def shared_join(s, code, who, name, yes, at, staff=False):
+        d = lookup_digest(code); r = s._one("select id from cw_job where link=?", d)
+        if not r: return {"ok": False, "why": "link"}
+        out = s._do(r[0], "shared", J.Shared, lambda x: x.join(d, who, name, staff, yes is True, at))
+        return {**out, **({"id": r[0]} if out["ok"] else {})}
+
+    def shared_paid(s, i, person, amount, partner_ref):
+        """Called only with the payment partner's own confirmation."""
+        return s._do(i, "shared", J.Shared, lambda x: x.paid(person, amount, partner_ref), "chat")
+
+    def shared_end(s, i, by, at):
+        r = s._do(i, "shared", J.Shared, lambda x: x.end(by, at), "chat")
+        if r["ok"]:
+            with s.db: s.db.execute("update cw_job set open=0, link=null where id=?", (i,))
+            r["summary"] = J.Shared(s._job(i, "shared")[1]).summary()
+        return r
+
+    def shared_view(s, i, who, at):
+        """For someone who was never in it, the same nothing as for a chat that does not exist."""
+        d = s._job(i, "shared")[1]; x = J.Shared(d) if d else None; lines = x.view(who, at) if x else []
+        return {"lines": lines, **({"basket": x.basket(), "owe": x.owe(), "still_owed": x.still_owed()} if x and x._here(who) and lines else {})}
+
+    def tidy_ended(s, at):
+        """Ended shared chats are deleted once nobody may read them any more."""
+        n = 0
+        for i, ref in s.db.execute("select id, sealed from cw_job where kind='shared' and open=0").fetchall():
+            ended = json.loads(s.p.vault.get(ref))["ended"]
+            if at - ended > J.SHARED["ended_read_days"] * W.DAY:
+                s.p.vault.delete_subject(i); n += 1
+                with s.db: s.db.execute("delete from cw_job where id=?", (i,))
+        return n
+
+    # ---- one basket, two hands (stock is the shop's own door: price, free, take, give) ---------------------------------------------------
+    def basket_open(s, business):
+        if not CHAT_LIMITS[s._plan(business)]["basket"]: return {"ok": False, "why": "plan"}
+        return {"ok": True, "id": s._new("basket", business, "", J.Basket().d)}
+
+    def basket_change(s, i, by, ref, stock, sku, add=None, set_=None, rev=None):
+        if by not in ("customer", "seller"): return {"ok": False, "why": "choice"}
+        return s._do(i, "basket", J.Basket, lambda x: x.change(by, ref, stock, sku, add, set_, rev))
+
+    def basket_see(s, i, stock):
+        d = s._job(i, "basket")[1]; return J.Basket(d).see(stock) if d else None
+
+    def basket_agree(s, i, rev, stock):
+        short = []
+
+        def act(x):
+            why, sh = x.agree(i, rev, stock); short.extend(sh); return why
+        r = s._do(i, "basket", J.Basket, act); return {**r, **({"short": short} if short else {})}
+
+    def basket_cancel(s, i, stock): return s._do(i, "basket", J.Basket, lambda x: x.cancel(i, stock) or "")
+
+    # ---- one request to several shops --------------------------------------------------------------------------------------------------
+    def request(s, by, items, shops, currency, at):
+        x, why = J.Request.ask(by, items, shops, currency, at)
+        return {"ok": False, "why": why} if why else {"ok": True, "id": s._new("request", "", "", x.d)}
+
+    def request_offer(s, i, shop, lines, at): return s._do(i, "request", J.Request, lambda x: x.offer(shop, lines, at))
+    def request_choose(s, i, who, shop): return s._do(i, "request", J.Request, lambda x: x.choose(who, shop))
+
+    def request_view(s, i, shop, at):
+        d = s._job(i, "request")[1]; return J.Request(d).shop_view(shop, at) if d else None
+
+    def request_compare(s, i, who):
+        d = s._job(i, "request")[1]; return J.Request(d).compare(who) if d else None
+
+    # ---- refunds, as the payment partner tells them ------------------------------------------------------------------------------------
+    def refund_ask(s, business, order, amount, currency, at):
+        """One refund for one order: asking again is the same refund."""
+        had = s._one("select id from cw_job where kind='refund' and business=? and about=?", business, order)
+        if had: return {"ok": True, "id": had[0], "again": True}
+        x, why = J.Refund.ask(amount, currency, at)
+        return {"ok": False, "why": why} if why else {"ok": True, "id": s._new("refund", business, order, x.d)}
+
+    def refund_notice(s, i, ref, step, amount, at): return s._do(i, "refund", J.Refund, lambda x: x.partner(ref, step, amount, at))
+
+    def refund(s, i):
+        d = s._job(i, "refund")[1]
+        return {"state": J.Refund(d).state(), "steps": d["steps"], "asked": d["asked"], "returned": d["returned"], "currency": d["currency"]} if d else None
+
+    # ---- side threads: beside the customer's chat, never in it -------------------------------------------------------------------------
+    def side_open(s, business, conv, kind, other):
+        k = CHAT_LIMITS[s._plan(business)]
+        if kind not in ("team", "supplier"): return {"ok": False, "why": "choice"}
+        if not k["side_threads"] or (kind == "supplier" and not k["suppliers"]): return {"ok": False, "why": "plan"}
+        i = "sd-" + secrets.token_hex(8)
+        with s.db: s.db.execute("insert into cw_side values(?,?,?,?,?)", (i, business, conv, kind, other))
+        return {"ok": True, "id": i}
+
+    def side_write(s, i, side, by, text, at, file=None):
+        """side: ('staff', the business), ('team', id) or ('supplier', id): only the business itself or the other side of this very thread."""
+        r = s._one("select business, with_kind, with_id from cw_side where id=?", i)
+        if not r or tuple(side) not in (("staff", r[0]), (r[1], r[2])): return {"ok": False, "why": "missing"}
+        if not text.strip() and not file: return {"ok": False, "why": "empty"}
+        with s.db: s.db.execute("insert into cw_side_line(side, by_whom, words, file, at) values(?,?,?,?,?)", (i, by, s.p.vault.put(i, "chat_words", text), file, at))
+        return {"ok": True}
+
+    def _lines(s, i): return [{"by": b, "text": s.p.vault.get(w) or "", "file": f, "at": t} for b, w, f, t in s.db.execute("select by_whom, words, file, at from cw_side_line where side=? order by n", (i,))]
+
+    def side_for_staff(s, business, conv):
+        return [{"id": i, "with": [k, o], "lines": s._lines(i)} for i, k, o in s.db.execute("select id, with_kind, with_id from cw_side where business=? and conv=?", (business, conv)).fetchall()]
+
+    def side_for_supplier(s, supplier):
+        """Everything a supplier can ever reach: its own threads, without the customer's chat, and nobody else's."""
+        return [{"id": i, "lines": s._lines(i)} for (i,) in s.db.execute("select id from cw_side where with_kind='supplier' and with_id=?", (supplier,)).fetchall()]
+
+    # ---- chat paths --------------------------------------------------------------------------------------------------------------------
+    def path_save(s, business, by, name, start, steps, path=None):
+        old = s._one("select id from cw_path where id=? and business=?", path, business) if path else None
+        if path and not old: return {"ok": False, "why": "missing"}
+        if not old:
+            most = CHAT_LIMITS[s._plan(business)]["paths"]
+            if most is not None and s._one("select count(*) from cw_path where business=?", business)[0] >= most: return {"ok": False, "why": "plan"}
+        if not name.strip() or not 0 < len(steps) <= J.TEAM["path_steps_max"] or any(x["kind"] not in J.TEAM["path_kinds"] for x in steps): return {"ok": False, "why": "steps"}
+        i, draft = path or "pa-" + secrets.token_hex(8), json.dumps([start, steps])
+        with s.db:
+            if old: s.db.execute("update cw_path set name=?, draft=?, made_by=?, tried=null where id=?", (name.strip(), draft, by, i))
+            else: s.db.execute("insert into cw_path(id, business, name, draft, made_by) values(?,?,?,?,?)", (i, business, name.strip(), draft, by))
+        return {"ok": True, "id": i}
+
+    def path_try(s, business, path, answers=()):
+        r = s._one("select draft from cw_path where id=? and business=?", path, business)
+        if not r: return {"ok": False, "why": "missing"}
+        start, steps = json.loads(r[0]); bad = J.path_problems(start, steps)
+        if bad: return {"ok": False, "why": bad[0][1], "problems": bad}
+        with s.db: s.db.execute("update cw_path set tried=? where id=?", (J.path_print(start, steps), path))
+        return {"ok": True, **J.path_walk(start, steps, answers)}
+
+    def path_on(s, business, path, by):
+        """Someone other than its maker switches it on, only as it was tried. Until then customers go on with the approved one."""
+        r = s._one("select draft, made_by, tried from cw_path where id=? and business=?", path, business)
+        if not r: return {"ok": False, "why": "missing"}
+        if by == r[1]: return {"ok": False, "why": "own"}
+        if r[2] != J.path_print(*json.loads(r[0])): return {"ok": False, "why": "try_first"}
+        with s.db: s.db.execute("update cw_path set running=draft, approved_by=? where id=?", (by, path))
+        return {"ok": True}
+
+    def path_go(s, business, path, answers):
+        """A customer on the path: always the approved version; with none, a person answers."""
+        r = s._one("select running from cw_path where id=? and business=?", path, business)
+        return J.path_walk(*json.loads(r[0]), answers) if r and r[0] else {"steps": [], "ends": "person"}
+
+    # ---- the business's own look ---------------------------------------------------------------------------------------------------------
+    def look_save(s, business, look, at):
+        """Saved only without a problem; every reason comes back at once. A name belongs to the first business that uses it."""
+        known = [{"name": n, "business": b} for b, n in s.db.execute("select business, name from cw_name")]
+        r = J.check_look(look, CHAT_LIMITS[s._plan(business)]["look"], known, business)
+        if r["problems"]: return {"ok": False, "why": r["problems"][0]["why"], "problems": r["problems"]}
+        with s.db:
+            s.db.execute("insert or replace into cw_look values(?,?,null)", (business, json.dumps(r["look"]))); s.db.execute("insert or replace into cw_name values(?,?)", (business, look["name"]))
+        return {"ok": True, "moved": r["moved"], "words": r["words"]}
+
+    def look(s, business, at):
+        """What people see: the nearest look the plan allows. The full one waits twelve months for the plan to come back."""
+        r = s._one("select full, kept_until from cw_look where business=?", business)
+        if not r: return None
+        full, limits = json.loads(r[0]), CHAT_LIMITS[s._plan(business)]["look"]; shown = J.nearest_look(full, limits); same = shown == J.nearest_look(full, CHAT_LIMITS["max"]["look"])
+        until = None if same else r[1] or at + J.LOOK["keep_look_months"] * 30 * W.DAY
+        if until and at > until: full, until = shown, None
+        with s.db: s.db.execute("update cw_look set full=?, kept_until=? where business=?", (json.dumps(full), until, business))
+        return {"look": shown, "kept_until": until, "always": list(J.LOOK["never_changed"])}

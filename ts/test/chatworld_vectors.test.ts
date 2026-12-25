@@ -2,8 +2,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ChatUse } from "../src/chatlook.js";
-import { Agreements, zoneDayEnd } from "../src/chatdeal.js";
+import { ChatUse, checkLook, nearestLook } from "../src/chatlook.js";
+import { LiveShared } from "../src/chatgroup.js";
+import { ChatPaths } from "../src/chatteam.js";
+import type { ChatPath } from "../src/chatteam.js";
+import { Agreements, RefundMirror, SharedBaskets, ShopRequests, zoneDayEnd } from "../src/chatdeal.js";
 import type { DeTerms } from "../src/chatdeal.js";
 import { Senders, fairHour, scam, takeBack } from "../src/chattrust.js";
 import type { TrFacts, TrMessage, TrMsg } from "../src/chattrust.js";
@@ -39,4 +42,34 @@ test("taking back, linked senders and the day's limit agree", () => {
   for (const c of V["take_back"] as unknown as Case<[TrMsg["kind"], number, string, boolean], string>[]) assert.equal(takeBack({ id: "m", by: "ana", kind: c.in[0], text: "x", at: 1000, removed: c.in[3] }, c.in[2], 1000 + c.in[1]).why ?? "", c.out);
   for (const c of V["linked"] as unknown as { marks: Record<string, string[]>; out: string[] }[]) { const S = new Senders(); for (const [k, m] of Object.entries(c.marks)) S.add(k, m, 0); assert.deepEqual(S.linked("s0"), c.out); }
   const S = new Senders(); S.add("a", [], 0); for (const c of V["daily"] as unknown as { days: number; out: number | null }[]) assert.equal(S.daily("a", c.days * 1440), c.out);
+});
+
+// ---- the jobs inside a chat (core/chat_jobs.py) --------------------------------------------------------------------------------------
+type Any = ReturnType<typeof JSON.parse>;
+test("shared chats go the same way, step by step", () => {
+  for (const c of V["shared"] as unknown as Any[]) {
+    let n = 0; const S = new LiveShared("max", () => `c${++n}`), id = S.open({ about: "order", record: "Lunch (sample)", by: "p0", name: "Ana", staff: c.staff, currency: "USD" }, 30_000_000).id!, ids = (): string[] => S.chats.get(id)!.votes.map((v) => v.id); let at = 0;
+    for (const [k, who, a, t, want] of c.steps as Any[]) {
+      at = t; const r = k === "invite" ? S.invite(id, who, t) : k === "stop" ? S.stopLink(id, who) : k === "join" ? S.join(a[0], { id: who, name: "N", staff: a[1] }, a[2], t) : k === "leave" ? S.leave(id, who, t) : k === "write" ? S.write(id, who, a[0], t) : k === "order" ? S.order(id, who, a[0], a[1], a[2])
+        : k === "agree" ? S.agree(id, who, a[0]) : k === "paid" ? S.paid(id, who, a[0], a[1]) : k === "ask" ? S.ask(id, who, "Where? (sample)", a[0], t) : k === "vote" ? S.vote(id, ids()[a[0]] ?? "", who, a[1]) : k === "bring" ? S.bring(id, a[0], who) : S.end(id, who, t); assert.equal(r.why ?? "", want, `${k} ${who} ${JSON.stringify(a)}`);
+    }
+    assert.deepEqual(S.summary(id), c.summary); assert.deepEqual(S.owe(id), c.owe); assert.deepEqual(c.views.map((_: unknown, i: number) => S.view(id, `p${i}`, at).length), c.views); assert.equal(S.view(id, "p0", at + 31 * 1440).length, c.late); assert.deepEqual(ids().map((v) => S.result(id, v)), c.results);
+  }
+});
+test("one basket with two hands ends the same, piece by piece", () => {
+  for (const c of V["basket"] as unknown as Any[]) {
+    const left: Record<string, number> = { rice: 5, beans: 3, oil: 2 }, price: Record<string, number> = { rice: 450, beans: 200, oil: 999 }, taken = new Map<string, readonly { sku: string; quantity: number }[]>();
+    const B = new SharedBaskets({ price: (s) => price[s] ?? null, free: (s) => left[s] ?? 0, take: (k, l) => { if (taken.has(k)) return true; if (l.some((x) => (left[x.sku] ?? 0) < x.quantity)) return false; for (const x of l) left[x.sku]! -= x.quantity; taken.set(k, l); return true; }, give: (k) => { for (const x of taken.get(k) ?? []) left[x.sku]! += x.quantity; taken.delete(k); } }), id = B.open();
+    for (const [k, a, want, short, see] of c.steps as Any[]) { const r: { why?: string; short?: string[] } = k === "add" ? B.change(id, "customer", a[2], { sku: a[0], add: a[1] }) : k === "set" ? B.change(id, "seller", a[2], { sku: a[0], set: a[1], rev: a[3] }) : k === "agree" ? B.agree(id, a[0]) : (B.cancel(id), {}); assert.equal(r.why ?? "", want); assert.deepEqual([...(r.short ?? [])].sort(), short); assert.deepEqual(B.see(id), see); } assert.deepEqual(left, c.left);
+  }
+});
+test("requests to several shops compare the same, and each shop sees the same little", () => {
+  for (const c of V["request"] as unknown as Any[]) { const R = new ShopRequests(), q = R.ask("ana", c.items, c.shops, "USD", 30_000_000); assert.equal(q.why ?? "", c.why); if (!q.ok) continue; for (const [shop, lines, at, want] of c.steps as Any[]) assert.equal(R.offer(q.id!, shop, lines, at).why ?? "", want); assert.deepEqual(R.compare(q.id!, "ana"), c.compare); assert.equal(R.choose(q.id!, c.pick[0], c.pick[1]).why ?? "", c.picked); assert.deepEqual(c.views.map((_: unknown, i: number) => R.shopView(q.id!, `s${i}`, 30_000_002)), c.views); }
+});
+test("a refund mirrors the partner's notices the same way", () => { for (const c of V["refund"] as unknown as Any[]) { const M = new RefundMirror(); M.ask("r", 1000, "USD", 30_000_000); for (const [ref, step, amount, at, want, state, back] of c.steps as Any[]) { assert.equal(M.partner("r", { ref, step, amount, at }).why ?? "", want); assert.equal(M.state("r"), state); assert.equal(M.all.get("r")!.returned, back); } assert.deepEqual(M.all.get("r")!.steps.map((s) => s.step), c.order); } });
+test("chat paths have the same problems and lead to the same place", () => { for (const c of V["path"] as unknown as Any[]) { const p = { start: c.start, steps: c.steps } as ChatPath; assert.deepEqual(ChatPaths.problems(p).map((x) => [x.step, x.why]), c.problems); if (!c.problems.length || c.steps.every((s: Any) => s.kind !== "choose" || s.choices)) assert.deepEqual(ChatPaths.walk(p, c.answers), c.walk); } });
+test("a look is judged and made smaller the same way on every plan", () => { for (const c of V["look"] as unknown as Any[]) for (const p of ["free", "plus", "pro", "max"] as const) { assert.deepEqual(checkLook(c.in, p, V["known"] as never, "hill"), c.out[p].check, JSON.stringify(c.in)); assert.deepEqual(nearestLook(c.in, p), c.out[p].nearest); } });
+test("customers walk the approved path while a newer one is written", () => {
+  const P = new ChatPaths("pro"), steps = [{ id: "a", kind: "say" as const, text: "Old (sample)", next: "p" }, { id: "p", kind: "person" as const, text: "" }], id = P.save({ name: "Hours", start: "a", steps }, "ana").id!; assert.equal(P.all[0]!.running, null); P.try(id); assert.ok(P.switchOn(id, "ben").ok); P.save({ id, name: "Hours", start: "a", steps: [{ ...steps[0]!, text: "New (sample)" }, steps[1]!] }, "ana");
+  assert.equal(P.all[0]!.running!.steps[0]!.text, "Old (sample)"); assert.equal(P.switchOn(id, "ben").why, "try_first"); P.try(id); P.switchOn(id, "ben"); assert.equal(P.all[0]!.running!.steps[0]!.text, "New (sample)");
 });

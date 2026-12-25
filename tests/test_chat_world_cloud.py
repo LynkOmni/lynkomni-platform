@@ -122,6 +122,70 @@ class Cloud(unittest.TestCase):
         self.assertEqual(c.offer(SHOP, "o1", night), {"send": [], "why": {"once": 3}, "counted": 0}); self.assertEqual(len(c.offer("m-b", "o2", night)["send"]), 2); self.assertEqual(c.offer("m-c", "o3", night), {"send": [], "why": {"weekly": 2}, "counted": 0})
         c.follow("aline", "m-c", "offers", False); self.assertEqual([x["person"] for x in c.offer("m-c", "o4", night + 8 * W.DAY)["send"]], ["mei"])
 
+    # ---- the jobs inside a chat ----
+    def plan(self, tier): self.p.billing.set_plan(SHOP, "lynkchat", tier)
+
+    def test_a_shared_order_for_twenty_adds_up_and_a_stranger_sees_nothing(self):
+        c = self.c; i = c.shared_open(SHOP, "order", "Lunch (sample)", "p0", "Ana Kingfisher", T, currency="USD")["id"]; code = c.shared_invite(i, "p0", T)["code"]
+        self.assertEqual(c.shared_peek(code, T), {"about": "order", "from": "Ana Kingfisher"}); self.assertIsNone(c.shared_peek("other", T)); self.assertEqual(c.shared_join(code, "p1", "Ben", False, T)["why"], "yes")
+        for n in range(1, 20): self.assertEqual(c.shared_join(code, f"p{n}", f"P{n}", True, T)["id"], i)
+        self.assertEqual(c.shared_join(code, "p20", "Late", True, T)["why"], "full")
+        for n in range(20): self.assertTrue(c.shared(i, "order", f"p{n}", "stew" if n % 2 else "rice", 1, 850 if n % 2 else 1200)["ok"])
+        c.shared(i, "leave", "p19", T + 1); self.assertTrue(c.shared(i, "agree", "p0", 500)["ok"]); v = c.shared_view(i, "p0", T + 2)
+        # 10 x 12.00 and 9 x 8.50, and 5.00 for delivery: 12,000 + 7,650 + 500 = 20,150 in parts of 19
+        self.assertEqual(sum(x["owes"] for x in v["owe"]), 20_150); self.assertEqual(c.shared_end(i, "p0", T + 3)["why"], "money")
+        for n, x in enumerate(v["owe"]):
+            for _ in range(2): self.assertTrue(c.shared_paid(i, x["person"], x["owes"], f"partner-{n}")["ok"])
+        self.assertEqual(c.shared_view(i, "stranger", T), {"lines": []}); self.assertEqual(c.shared_view("sh-none", "p0", T), {"lines": []}); self.assertNotIn("basket", c.shared_view(i, "p19", T + 3), "who left sees nothing new")
+        r = c.shared_end(i, "p0", T + 4); self.assertEqual((r["ok"], r["summary"]["owed"], r["summary"]["people"]), (True, [], 19)); self.assertIsNone(c.shared_peek(code, T + 4))
+        self.assertEqual((c.tidy_ended(T + 5), c.tidy_ended(T + 32 * W.DAY)), (0, 1)); self.assertIsNone(self.p.c.store.db.execute("select 1 from pii_vault where value like '%Kingfisher%'").fetchone())
+
+    def test_the_link_code_is_never_kept_and_a_new_one_ends_the_old(self):
+        c = self.c; i = c.shared_open(SHOP, "trip", "Airport (sample)", "p0", "Ana", T)["id"]; a, b = c.shared_invite(i, "p0", T)["code"], c.shared_invite(i, "p0", T)["code"]
+        self.assertEqual((c.shared_join(a, "p1", "Ben", True, T)["why"], c.shared_join(b, "p1", "Ben", True, T + 7 * W.DAY)["why"], c.shared_join(b, "p1", "Ben", True, T)["ok"]), ("link", "link", True))
+        self.assertNotIn(b, "\n".join(self.p.c.store.db.iterdump())); c.shared(i, "stop_link", "p1"); self.assertEqual(c.shared_join(b, "p2", "Cleo", True, T)["why"], "link")
+        for _ in range(2): c.shared_open(SHOP, "trip", "x", "p0", "Ana", T)
+        self.assertEqual(c.shared_open(SHOP, "trip", "x", "p0", "Ana", T)["why"], "plan"); self.assertRaises(ValueError, c.shared, i, "end", "p0", T)
+
+    def test_the_last_pieces_go_to_one_basket_and_come_back_when_it_is_cancelled(self):
+        from tools.chat_world_register import Shelf
+        c, sh = self.c, Shelf(); self.assertEqual(c.basket_open(SHOP)["why"], "plan"); self.plan("plus"); a, b = c.basket_open(SHOP)["id"], c.basket_open(SHOP)["id"]
+        for i in (a, b):
+            for _ in range(2): self.assertTrue(c.basket_change(i, "customer", "tap-1", sh, "oil", add=1)["ok"])
+            self.assertTrue(c.basket_change(i, "seller", "tap-1b", sh, "oil", add=1)["ok"])
+        self.assertEqual(c.basket_see(a, sh)["total"], 1998); self.assertEqual(c.basket_agree(a, 1, sh)["why"], "changed"); self.assertTrue(c.basket_agree(a, 2, sh)["ok"]); self.assertEqual(c.basket_agree(b, 2, sh), {"ok": False, "why": "short", "short": ["oil"]})
+        self.assertEqual(sh.left["oil"], 0); c.basket_cancel(a, sh); c.basket_cancel(a, sh); self.assertEqual(sh.left["oil"], 2); self.assertTrue(c.basket_agree(b, 2, sh)["ok"]); self.assertEqual(c.basket_change(b, "eve", "z", sh, "oil", add=1)["why"], "choice")
+
+    def test_shops_never_learn_who_asks_or_who_else_was_asked(self):
+        c = self.c; i = c.request("Aline Kingfisher", [{"sku": "rice", "quantity": 2}], ["s1", "s2", "s3"], "USD", T)["id"]
+        c.request_offer(i, "s1", [{"sku": "rice", "price": 500, "quantity": 2}], T); c.request_offer(i, "s2", [{"sku": "rice", "price": 450, "quantity": 2}], T); v = json.dumps(c.request_view(i, "s1", T))
+        for hidden in ("Kingfisher", "s2", "s3", "450"): self.assertNotIn(hidden, v)
+        self.assertIsNone(c.request_view(i, "s9", T)); self.assertIsNone(c.request_compare(i, "s1")); self.assertEqual(c.request_compare(i, "Aline Kingfisher")["cheapestWhole"], "s2"); self.assertEqual(c.request_choose(i, "s1", "s1")["why"], "missing")
+        self.assertTrue(c.request_choose(i, "Aline Kingfisher", "s2")["ok"]); self.assertEqual((c.request_view(i, "s2", T)["person"], c.request_view(i, "s1", T)["person"], c.request_view(i, "s1", T)["state"]), ("Aline Kingfisher", None, "ended"))
+
+    def test_a_refund_is_returned_only_when_the_partner_says_so_and_never_too_much(self):
+        c = self.c; i = c.refund_ask(SHOP, "order-1", 1000, "USD", T)["id"]; self.assertEqual(c.refund_ask(SHOP, "order-1", 1000, "USD", T), {"ok": True, "id": i, "again": True}); self.assertEqual(c.refund(i)["state"], "asked")
+        for _ in range(3): c.refund_notice(i, "n1", "returned", 400, T + 1)
+        self.assertEqual((c.refund(i)["state"], c.refund(i)["returned"]), ("part_returned", 400)); self.assertEqual(c.refund_notice(i, "n2", "returned", 700, T + 2)["why"], "amount"); self.assertEqual(c.refund_notice(i, "n3", "asked", 1, T)["why"], "step"); c.refund_notice(i, "n4", "returned", 600, T + 3); self.assertEqual(c.refund(i)["state"], "returned")
+
+    def test_a_supplier_reaches_its_own_thread_only(self):
+        c = self.c; self.plan("pro"); self.assertEqual(c.side_open(SHOP, "cv-1", "supplier", "sup-1")["why"], "plan"); self.plan("max"); a, b = (c.side_open(SHOP, "cv-1", "supplier", x)["id"] for x in ("sup-1", "sup-2"))
+        self.assertTrue(c.side_write(a, ("staff", SHOP), "ana", "Is size 42 back? (sample)", T)["ok"]); self.assertTrue(c.side_write(a, ("supplier", "sup-1"), "raj", "Tomorrow (sample)", T)["ok"]); self.assertEqual(c.side_write(b, ("supplier", "sup-1"), "raj", "x", T)["why"], "missing"); self.assertEqual(c.side_write(a, ("staff", "m-other"), "eve", "x", T)["why"], "missing")
+        self.assertEqual([len(x["lines"]) for x in c.side_for_supplier("sup-1")], [2]); self.assertNotIn("cv-1", json.dumps(c.side_for_supplier("sup-1"))); self.assertEqual(len(c.side_for_staff(SHOP, "cv-1")), 2); self.assertEqual(c.side_for_staff("m-other", "cv-1"), [])
+
+    def test_customers_walk_only_an_approved_path(self):
+        c = self.c; steps = [{"id": "a", "kind": "choose", "text": "What do you need? (sample)", "choices": [{"label": "hours", "to": "b"}, {"label": "help", "to": "p"}]}, {"id": "b", "kind": "end", "text": "08:00 (sample)"}, {"id": "p", "kind": "person", "text": ""}]
+        self.assertEqual(c.path_save(SHOP, "ana", "Start", "a", steps)["why"], "plan"); self.plan("plus"); i = c.path_save(SHOP, "ana", "Start", "a", steps)["id"]; self.assertEqual(c.path_on(SHOP, i, "ben")["why"], "try_first"); self.assertEqual(c.path_go(SHOP, i, ["hours"])["ends"], "person")
+        self.assertEqual(c.path_try(SHOP, i, ["hours"])["steps"], ["a", "b"]); self.assertEqual(c.path_on(SHOP, i, "ana")["why"], "own"); self.assertTrue(c.path_on(SHOP, i, "ben")["ok"])
+        c.path_save(SHOP, "ana", "Start", "p", steps[2:], i); self.assertEqual(c.path_go(SHOP, i, ["hours"])["steps"], ["a", "b"], "the newer one waits"); self.assertEqual(c.path_on(SHOP, i, "ben")["why"], "try_first"); self.assertEqual(c.path_save("m-other", "eve", "x", "a", steps, i)["why"], "missing")
+
+    def test_a_smaller_plan_keeps_the_full_look_a_year_and_a_copied_name_is_refused(self):
+        c = self.c; full = {"name": "Kivu Market", "colours": {"main": "#123456", "message": "#0F766E"}, "ready": 20, "welcome": [{"when": "open", "text": "Hi (sample)"}] * 4, "footer": {"kind": "columns", "text": "Thanks (sample)"}, "poweredBy": False, "button": 11, "before": ["a"] * 5, "address": "chat.example.com"}
+        r = c.look_save(SHOP, full, T); self.assertEqual({x["part"] for x in r["problems"]}, {"colours", "ready", "button", "welcome", "footer", "powered_by", "before", "address"}); self.plan("pro"); self.assertTrue(c.look_save(SHOP, full, T)["ok"]); self.assertIsNone(c.look(SHOP, T)["kept_until"])
+        self.plan("free"); x = c.look(SHOP, T); self.assertTrue(x["look"]["poweredBy"]); self.assertEqual(len(x["look"]["welcome"]), 1); self.assertEqual(x["kept_until"], T + 360 * W.DAY); self.assertIn("not_a_person", x["always"])
+        self.plan("pro"); self.assertEqual(len(c.look(SHOP, T + 100 * W.DAY)["look"]["welcome"]), 4); self.plan("free"); c.look(SHOP, T + 101 * W.DAY); c.look(SHOP, T + 500 * W.DAY); self.plan("pro"); self.assertEqual(len(c.look(SHOP, T + 501 * W.DAY)["look"]["welcome"]), 1, "after a year only the smaller look is left")
+        self.assertEqual(c.look_save("m-other", {**full, "name": "K1vu Market"}, T)["problems"][0], {"part": "name", "why": "copies", "like": "Kivu Market"})
+
     def test_the_plan_limits_come_from_one_place(self):
         self.assertEqual(self.c.use(SHOP, T)["limit"], CHAT_LIMITS["free"]["conversations"])
 
