@@ -92,6 +92,8 @@
 .rn-steps li.now i { border-color: var(--brand-ink); border-inline-end-color: transparent; animation: rn-turn 1s linear infinite; }
 .rn-steps li.done i { background: var(--status-success-bg); border-color: var(--status-success-border); color: var(--status-success-text); }
 @keyframes rn-turn { to { transform: rotate(360deg); } }
+/* A phone keeps room for the name: its settings are on the page with the chats. */
+@container rn (max-width: 879.98px) { .rn-only-wide { display: none !important; } }
 @container rn (min-width: 880px) {
   .rn-side { display: flex; flex-direction: column; gap: 14px; inline-size: 288px; padding: 16px 12px; border-inline-end: 1px solid var(--border-subtle); background: var(--bg-surface); overflow-y: auto; }
   .rn-only-small { display: none !important; }
