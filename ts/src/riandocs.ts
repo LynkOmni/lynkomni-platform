@@ -5,7 +5,7 @@ import { readXlsx, stUnzip, stXml } from "./statements.js";
 
 export type RfWhy = "kind" | "locked" | "scan" | "too_big" | "broken" | "unclear";
 import type { RpPiece } from "./rianphoto.js";
-export type RfResult = { ok: true; text: string; pages: number; left_out: number; photo?: RpPiece[][] } | { ok: false; why: RfWhy };
+export type RfResult = { ok: true; text: string; pages: number; left_out: number; photo?: RpPiece[][]; /** The text of each page, where the file has pages. */ by_page?: string[] } | { ok: false; why: RfWhy };
 const RF_BYTES = 40_000_000, RF_PAGES = 500, RF_OPEN = 120_000_000;
 
 export async function rfRead(bytes: Uint8Array): Promise<RfResult> {
@@ -237,6 +237,6 @@ function rfLines(marks: readonly RfMark[]): string {
 async function rfPdf(bytes: Uint8Array): Promise<RfResult> {
   const p = new RfPdf(rfLatin(bytes)); await p.load(); const pages = p.pages(), out: string[] = []; if (!pages.length) throw new RfStop("broken");
   for (const page of pages.slice(0, RF_PAGES)) { const marks: RfMark[] = []; await p.marks(await p.content(page), p.dict(page.get("Resources")), RF_ONE, marks); out.push(rfLines(marks)); }
-  const text = rfSigns(out.join("\n\n").replace(/[\u0000-\u0008\u000b-\u001f\u00ad\t]/g, "").replace(/[\u2e80-\u2fdf]/g, (c) => c.normalize("NFKC"))).trim(), letters = (text.match(/[\p{L}\p{N}]/gu) ?? []).length, lost = (text.match(/\ufffd/g) ?? []).length;
-  if (letters < 3 * Math.min(pages.length, RF_PAGES) || lost * 20 > letters) throw new RfStop("scan"); return { ok: true, text, pages: Math.min(pages.length, RF_PAGES), left_out: Math.max(0, pages.length - RF_PAGES) };
+  const by_page = out.map((x) => rfSigns(x.replace(/[\u0000-\u0008\u000b-\u001f\u00ad\t]/g, "").replace(/[\u2e80-\u2fdf]/g, (c) => c.normalize("NFKC"))).trim()), text = by_page.join("\n\n").trim(), letters = (text.match(/[\p{L}\p{N}]/gu) ?? []).length, lost = (text.match(/\ufffd/g) ?? []).length;
+  if (letters < 3 * Math.min(pages.length, RF_PAGES) || lost * 20 > letters) throw new RfStop("scan"); return { ok: true, text, pages: Math.min(pages.length, RF_PAGES), left_out: Math.max(0, pages.length - RF_PAGES), by_page };
 }

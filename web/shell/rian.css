@@ -42,6 +42,8 @@
 .rn-seen > p { margin: 0; overflow-wrap: anywhere; }
 .rn-seen mark { background: var(--status-warning-bg); color: var(--status-warning-text); border-radius: var(--radius-small); padding-inline: 4px; }
 .rn-write textarea { field-sizing: content; min-inline-size: 0; }
+.rn-dg blockquote { margin: 0; padding-inline-start: 10px; border-inline-start: 3px solid var(--border-subtle); color: var(--text-secondary); font-size: 14px; overflow-wrap: anywhere; }
+.rn progress { inline-size: 100%; accent-color: var(--brand-primary); }
 .rn-kept { display: inline-flex; align-items: center; gap: 4px; }
 .rn-easy { font-size: 20px; line-height: 1.6; }
 .rn-easy ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 14px; }

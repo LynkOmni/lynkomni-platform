@@ -1,0 +1,44 @@
+// A long document summed up, each point tied to its page (task AST-25): the port of core/rian_digest.py on catalog/rian-digest.v1.json. The model
+// names the passage and its exact words; LynkOmni looks both up, and a point that does not stand there is left out and counted.
+import { RIAN } from "./rian.generated.js";
+import { RIAN_DIGEST } from "./riandigest.generated.js";
+import { riJson, riMarks, riNamed, riNumbersIn, riOrdersIn, riOwnDecimal, riPassages, riSame, riSpaces } from "./rian.js";
+
+export interface RgPassage { n: number; page: number; text: string }
+export interface RgPoint { point: string; page: number; quote: string; passage: number }
+export interface RgJob { ok: true; state: "reading" | "done" | "stopped"; lang: string; decimal: string; passages: RgPassage[]; at: number; tried: number; points: RgPoint[]; dropped: number; left_out: number }
+const RGD = RIAN_DIGEST, RG_CHUNK = RIAN.crux.chunk_passages;
+/** pages: the text of each page, or of each part where a file has no pages. Passages that try to give orders are left out. */
+export function rgStart(pages: readonly string[], langName: string): RgJob | { ok: false; why: "empty" | "too_long" } {
+  const ps: RgPassage[] = [], texts: string[] = []; let held = 0;
+  pages.forEach((text, i) => { for (const p of riPassages([{ name: "", text }])) { texts.push(p.text); if (riOrdersIn(p.text)) held++; else ps.push({ n: ps.length + 1, page: i + 1, text: p.text }); } });
+  if (ps.length > RIAN.crux.passages_max) return { ok: false, why: "too_long" }; if (!ps.length) return { ok: false, why: "empty" };
+  return { ok: true, state: "reading", lang: langName, decimal: riOwnDecimal(texts), passages: ps, at: 0, tried: 0, points: [], dropped: 0, left_out: held };
+}
+const rgPart = (job: RgJob): RgPassage[] => job.passages.slice(job.at, job.at + RG_CHUNK);
+/** The next prompt, or null when the document is read or stopped. */
+export function rgAskModel(job: RgJob): { system: string; user: string } | null {
+  if (job.state !== "reading") return null; const fill: Record<string, string> = { passages: rgPart(job).map((p) => `[${p.n}] ${p.text}`).join("\n"), lang: job.lang, most: String(RGD.points_per_part) };
+  return { system: RGD.prompt.system, user: RGD.prompt.part.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!) };
+}
+/** The points of one part, after looking each up. A reply that is no list at all is asked for once more. */
+export function rgTake(job: RgJob, reply: string): RgJob {
+  if (job.state !== "reading") return job; const r = riJson(reply); job.tried++; if (!Array.isArray(r.points) && job.tried < RGD.tries) return job; const part = rgPart(job);
+  for (const x of (Array.isArray(r.points) ? r.points as unknown[] : []).slice(0, RGD.points_per_part)) {
+    const p = x && typeof x === "object" && !Array.isArray(x) ? rgChecked(job, part, x as Record<string, unknown>) : null;
+    if (!p) job.dropped++; else if (job.points.length < RGD.points_max && job.points.every((q) => q.quote !== p.quote)) job.points.push(p);
+  }
+  job.at += RG_CHUNK; job.tried = 0; if (job.at >= job.passages.length) job.state = "done"; return job;
+}
+function rgChecked(job: RgJob, part: readonly RgPassage[], x: Record<string, unknown>): RgPoint | null {
+  if (typeof x.point !== "string" || typeof x.quote !== "string") return null; const point = riSpaces(x.point), q = riSpaces(x.quote).replace(/^[ .,;:\u2026"'\u201c\u201d\u2018\u2019]+|[ .,;:\u2026"'\u201c\u201d\u2018\u2019]+$/g, ""), long = (s: string): number => Array.from(s).length;
+  const short = /[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]/.test(q) ? long(q) < 6 : q.split(" ").length < RGD.quote_words_min; if (!point || short || long(point) > RGD.point_chars || long(q) > RGD.quote_chars_max) return null;
+  const p = riNamed(part, x.passage, (p) => riMarks(riSpaces(p.text)).includes(riMarks(q))); if (!p) return null; const stands = riNumbersIn(p.text, job.decimal); if (riNumbersIn(point, job.decimal).some((v) => !stands.some((s) => riSame(s, v)))) return null;
+  const whole = riSpaces(p.text), at = riMarks(whole).indexOf(riMarks(q)); return { point, page: p.page, quote: whole.slice(at, at + q.length), passage: p.n };
+}
+export function rgStop(job: RgJob): RgJob { if (job.state === "reading") job.state = "stopped"; return job; }
+/** The points in the document's order, and what a reader must know about the summary itself: unsaid are the pages read that hold figures and have no point. */
+export function rgResult(job: RgJob): { state: string; points: RgPoint[]; dropped: number; left_out: number; unsaid: number[]; read: number; of: number } {
+  const read = job.passages.filter((p) => p.n <= job.at), said = new Set(job.points.map((p) => p.page)), pages = [...new Set(read.filter((p) => riNumbersIn(p.text, job.decimal).length).map((p) => p.page))].filter((n) => !said.has(n)).sort((a, b) => a - b);
+  return { state: job.state, points: [...job.points].sort((a, b) => a.passage - b.passage), dropped: job.dropped, left_out: job.left_out, unsaid: pages, read: read.length, of: job.passages.length };
+}

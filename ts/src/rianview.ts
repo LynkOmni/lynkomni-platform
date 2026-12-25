@@ -18,6 +18,7 @@ import { RIAN_PHOTO } from "./rianphoto.generated.js";
 import type { RzAnswer, RzFormKind, RzOwn, RzTask } from "./rianzap.js";
 import { ReadAloud, easyAct, easyHtml, easyReading, readAloudNote } from "./readaloud.js";
 import type { RaVoice } from "./readaloud.js";
+import { RgView } from "./riandigestview.js";
 import { RvCompare } from "./riancompareview.js";
 import { RkTask, rkCan } from "./riantaskview.js";
 import type { RkHost } from "./riantaskview.js";
@@ -47,7 +48,7 @@ export interface RnHost {
   /** The quick starts people saved here, their own and those shared with the team. */
   saved?: RzTask[];
 }
-type RnScreen = "chat" | "history" | "use" | "controls" | "crux" | "compare";
+type RnScreen = "chat" | "history" | "use" | "controls" | "crux" | "compare" | "digest";
 interface RnBeside { zap: RzAnswer | null; why: string | null; next: string[]; back: boolean; tried: string[] }
 const RN_ROLES = ["manager", "cashier", "stock_staff", "accountant"] as const, RN_SUBJECTS = ["chat", "write", "ideas", "translate", "study", "document"] as const;
 
@@ -59,10 +60,10 @@ const RN_HINT: Readonly<Record<string, string>> = { customer: "rn_h_name", who: 
 
 export class RianView {
   screen: RnScreen = "chat"; chat: RhChat; text = ""; search = ""; onlyHere = false; note = ""; ask: "" | "delete" | "title" | "wrong" | "into" | "read" | "save" = ""; typed = ""; keeping = -1; share = false; changing: number | null = null; showing: Record<number, number> = {};
-  draft: { kind: RzFormKind; fields: Record<string, string>; saved: boolean } | null = null; later: string[] = []; task: RkTask | null = null; readonly pair: RvCompare; readonly aloud: ReadAloud;
+  draft: { kind: RzFormKind; fields: Record<string, string>; saved: boolean } | null = null; later: string[] = []; task: RkTask | null = null; readonly pair: RvCompare; readonly digest: RgView; readonly aloud: ReadAloud;
   crux: { q: string; docs: string; job: RiJob | null; step: "ask" | "see" | "work" | "done"; why: string | null } = { q: "", docs: "", job: null, step: "ask", why: null };
   private beside = new Map<string, RnBeside>(); private pack: RzIndex; private n = 0; private halt = false; private cruxPack: RiPack = riNewPack("crux_30");
-  constructor(readonly h: RnHost) { this.pack = rzIndex(h.pack); this.pair = new RvCompare({ ...h, pickFile: (got) => this.pick(got) }); this.aloud = new ReadAloud(() => h.change(), h.voice); this.chat = this.fresh(true); }
+  constructor(readonly h: RnHost) { this.pack = rzIndex(h.pack); this.pair = new RvCompare({ ...h, pickFile: (got) => this.pick(got) }); this.digest = new RgView({ ...h, pickFile: (got) => this.pick(got), pick: (pages) => this.reader(pages) }); this.aloud = new ReadAloud(() => h.change(), h.voice); this.chat = this.fresh(true); }
 
   // ---- the talk ----
   private fresh(kept: boolean): RhChat { let id: string; do { id = `chat-${++this.n}`; } while (Object.hasOwn(this.h.stores.chats, id)); return rhNew(id, this.h.me.id, this.h.day(), kept); }
@@ -100,7 +101,7 @@ export class RianView {
     this.ask = ""; this.draft = null; this.aloud.stop(); this.h.me.today++; await this.reply([], true, true);
   }
   open(id: string): void { const c = this.h.stores.chats[id]; if (c && c.by === this.h.me.id) { this.leave(); this.chat = c; this.screen = "chat"; } }
-  private leave(): void { this.halt = true; this.aloud.stop(); if (rhWriting(this.chat)) rhStop(this.chat); this.note = ""; this.ask = ""; this.draft = null; this.task = null; this.changing = null; this.showing = {}; }
+  private leave(): void { this.halt = true; this.digest.leave(); this.aloud.stop(); if (rhWriting(this.chat)) rhStop(this.chat); this.note = ""; this.ask = ""; this.draft = null; this.task = null; this.changing = null; this.showing = {}; }
 
   // ---- hard questions ----
   private docs(): { name: string; text: string }[] { return this.crux.docs.trim() ? [{ name: this.h.t("rn_crux_docs"), text: this.crux.docs }] : []; }
@@ -112,6 +113,12 @@ export class RianView {
     try { for (let p = riAskModel(job); p && x.job === job; p = riAskModel(job)) { riTake(job, await ask(p)); h.change(); } } catch { riStop(job); x.why = "machine"; }
     if (x.job !== job) return; x.step = "done";
     const got = riAnswer(job).asks.some((a) => a.outcome === "answered" || a.outcome === "not_in_documents") || job.state === "stopped" && x.why === null; if (this.onServer()) rcCount(h.meter, h.plan, `crux-${++this.n}`, "crux", got, h.day()); h.change();
+  }
+
+  /** The model that reads a long document, chosen and counted like any other question. */
+  private reader(pages: number): ReturnType<ConstructorParameters<typeof RgView>[0]["pick"]> {
+    const h = this.h, p = rcChoose({ zap: "none", kind: "document", pages, lang: h.lang, country: h.country, clear: true, asked_back: true, unsure: [], crux: false }, this.nowOf()), model = p.model === "flex" || p.model === "volt" ? h.models[p.model] : undefined; if (p.do !== "answer" || !model) return { why: p.why ?? "busy" };
+    return { model: async (x, stop) => { let out = ""; for await (const piece of model({ system: x.system, messages: [{ role: "user", content: x.user }] }, stop)) { if (stop()) break; out += piece; } return out; }, done: (answered) => { if (p.counts) rcCount(h.meter, h.plan, `digest-${++this.n}`, p.model!, answered, h.day()); } };
   }
 
   // ---- a photo or a scan ----
@@ -147,6 +154,7 @@ export class RianView {
     else if (k === "rename") { if (rhRename(this.chat, h.me.id, this.typed)) this.ask = ""; }
     else if (k === "delete") { this.leave(); rhDelete(h.stores, this.chat.id, h.me.id); this.chat = this.fresh(true); this.screen = "chat"; }
     else if (k === "wrong") { const l = this.side(), r = rzOwnPropose(h.own, h.me.id, l.zap?.q ?? this.question(), this.typed, h.day(), l.zap?.id ?? null); if (r.ok) { if (h.me.role === "owner") rzOwnDecide(h.own, h.me.id, "owner", r.id!, true); this.ask = ""; this.note = t("rn_wrong_sent"); } else this.note = t("rn_why_empty"); }
+    else if (k === "dg") this.digest.act(x);
     else if (k === "photouse") { const p = this.photo; this.photo = null; if (p) p.got(p.name, { ...p.file, text: rpText(p.rows, p.answers) }); }
     else if (k === "photono") this.photo = null;
     else if (k === "file") this.pick((name, f) => { if (!f.ok) { this.note = t(`rn_doc_${f.why}`); h.change(); return; } const r = rhFile(this.chat, name, f.text); this.note = r.ok ? t(r.left_out ? "rn_file_part" : "rn_file_added", { name }) : t(r.why === "orders" ? "rn_file_bad" : r.why === "too_many" ? "rn_file_many" : "rn_file_empty", { n: RIAN_CHAT.files.max }) ; if (r.ok && f.left_out) this.note += ` ${t("rn_doc_part", { n: f.pages })}`; h.change(); });
@@ -206,9 +214,9 @@ export class RianView {
   }
   html(): string {
     const t = this.h.t, s = this.screen, wide = this.sideHtml();
-    return `<div class="rn"><header class="rn-head">${s === "chat" ? this.h.picture("header") : this.iconB("go:chat", "ui-arrow-left", "rn_back")}<div class="rn-name"><strong>${esc(s === "chat" ? "LynkAssist" : t(s === "history" ? "rn_open_history" : s === "use" ? "rn_open_use" : s === "controls" ? "rn_controls" : s === "compare" ? "rn_cmp" : "rn_crux"))}</strong>${s === "chat" ? `<span>${esc(t("ch_id_not_person"))}</span>` : ""}</div>
+    return `<div class="rn"><header class="rn-head">${s === "chat" ? this.h.picture("header") : this.iconB("go:chat", "ui-arrow-left", "rn_back")}<div class="rn-name"><strong>${esc(s === "chat" ? "LynkAssist" : t(s === "history" ? "rn_open_history" : s === "use" ? "rn_open_use" : s === "controls" ? "rn_controls" : s === "compare" ? "rn_cmp" : s === "digest" ? "rn_dg" : "rn_crux"))}</strong>${s === "chat" ? `<span>${esc(t("ch_id_not_person"))}</span>` : ""}</div>
       ${s === "chat" ? this.iconB("go:history", "ui-clock", "rn_open_history", "rn-only-small") + this.iconB("new", "ui-plus", "rn_new", "rn-only-small") + this.iconB("go:use", "ui-settings", "rn_open_use", "rn-only-wide") : ""}</header>
-      <div class="rn-main"><aside class="rn-side" aria-label="${esc(t("rn_open_history"))}">${wide}</aside>${this.photo ? `<div class="rn-page"><div class="rn-in">${this.photoHtml()}</div></div>` : s === "chat" ? this.talkHtml() : `<div class="rn-page"><div class="rn-in">${s === "history" ? wide + this.b("go:use", "rn_open_use", { icon: "ui-settings" }) : s === "use" ? this.useHtml() : s === "controls" ? this.controlsHtml() : s === "compare" ? this.pair.html() : this.cruxHtml()}</div></div>`}</div></div>`;
+      <div class="rn-main"><aside class="rn-side" aria-label="${esc(t("rn_open_history"))}">${wide}</aside>${this.photo ? `<div class="rn-page"><div class="rn-in">${this.photoHtml()}</div></div>` : s === "chat" ? this.talkHtml() : `<div class="rn-page"><div class="rn-in">${s === "history" ? wide + this.b("go:use", "rn_open_use", { icon: "ui-settings" }) : s === "use" ? this.useHtml() : s === "controls" ? this.controlsHtml() : s === "compare" ? this.pair.html() : s === "digest" ? this.digest.html() : this.cruxHtml()}</div></div>`}</div></div>`;
   }
   private sideHtml(): string {
     const t = this.h.t, all = rhHistory(this.h.stores.chats, this.h.me.id, this.h.plan, this.h.day()), found = rhHistory(this.h.stores.chats, this.h.me.id, this.h.plan, this.h.day(), this.search), id = this.screen === "history" ? "rn-search" : "rn-search-side";
@@ -217,7 +225,7 @@ export class RianView {
   }
   private talkHtml(): string {
     const t = this.h.t, c = this.chat, empty = !c.turns.length, busy = rhWriting(c), tasks = rzTasksFor(this.h.trade, this.h.me.role, this.h.canRead).slice(0, 6);
-    const hello = `<div class="rn-hello"><h2>${esc(t("rn_welcome"))}</h2><p class="rn-dim">${esc(t("rn_welcome_note"))}</p></div>${this.alone ? "" : `<div class="rn-field"><span class="rn-lab">${esc(t("rn_tasks"))}</span><div class="rn-chips" data-order="fixed" data-why="most_used">${tasks.map((k) => `<button type="button" class="rn-chip" data-act="rn:task:${k}">${esc(t(`rn_task_${k}`))}</button>`).join("")}${this.b("go:crux", "rn_crux", { cls: "rn-chip", icon: "ui-doc" })}</div></div>`}${this.savedHtml()}<div class="rn-chips">${this.b("go:compare", "rn_cmp", { cls: "rn-chip", icon: "ui-doc" })}</div>`;
+    const hello = `<div class="rn-hello"><h2>${esc(t("rn_welcome"))}</h2><p class="rn-dim">${esc(t("rn_welcome_note"))}</p></div>${this.alone ? "" : `<div class="rn-field"><span class="rn-lab">${esc(t("rn_tasks"))}</span><div class="rn-chips" data-order="fixed" data-why="most_used">${tasks.map((k) => `<button type="button" class="rn-chip" data-act="rn:task:${k}">${esc(t(`rn_task_${k}`))}</button>`).join("")}${this.b("go:crux", "rn_crux", { cls: "rn-chip", icon: "ui-doc" })}</div></div>`}${this.savedHtml()}<div class="rn-chips">${this.b("go:digest", "rn_dg", { cls: "rn-chip", icon: "ui-doc" })}${this.b("go:compare", "rn_cmp", { cls: "rn-chip", icon: "ui-doc" })}</div>`;
     const top = `${c.kept ? "" : this.say(t("rn_not_kept"), "", "ui-lock")}${this.onlyHere ? this.say(t("rn_only_here_note"), "", "ui-lock") : ""}`;
     return `<section class="rn-talk"><div class="rn-log" id="rn-log" role="log" aria-live="polite"><div class="rn-in">${top}${empty ? (this.task ? "" : hello) : `${this.titleHtml()}${c.turns.map((x, i) => (x.who === "person" ? this.meHtml(x.text, i, busy) : this.itHtml(x, i))).join("")}`}${this.task ? this.task.html() : ""}${this.draft ? this.draftHtml() : ""}</div></div>
       ${this.task?.kind === "price_change" ? "" : `<div class="rn-foot">${this.note ? this.say(this.note) : ""}${this.changing !== null ? `<div class="rn-row"><span class="rn-dim">${esc(t("rn_change_note"))}</span>${this.b("nochange", "rn_back", { cls: "rn-plain" })}</div>` : ""}${c.files.length ? `<div class="rn-files">${c.files.map((f) => `<span>${this.ic("ui-doc")}${esc(f.name)}</span>`).join("")}</div>` : ""}

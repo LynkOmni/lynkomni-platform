@@ -6,6 +6,7 @@ import type { RnHost, RnModel } from "./rianview.js";
 import { rcNewMeter } from "./rianchoice.js";
 import type { RcPlan } from "./rianchoice.js";
 import { riDigits } from "./rian.js";
+import { RIAN_DIGEST } from "./riandigest.generated.js";
 import { rfRead } from "./riandocs.js";
 import type { RfResult } from "./riandocs.js";
 import type { RkRecords } from "./riantaskview.js";
@@ -30,7 +31,7 @@ export class RianDemo {
   /** The sample papers of a hard question, in the reader's own words. */
   private papers(): string { const c = this.c; return RO_LINES.map(([name, price, count]) => `${name} · ${c.t("rn_f_price")}: ${price} · ${c.t("rn_f_quantity")}: ${count}`).join("\n"); }
   /** The sample reply, piece by piece as a model would give it. */
-  private readonly say: RnModel = (_p, stop) => { const c = this.c; return (async function* () { await roWait(RO_WAIT); for (const w of c.t("rn_sample_say").split(/(?<=\s)/)) { if (stop()) return; yield w; await roWait(25); } })(); };
+  private readonly say: RnModel = (p, stop) => { const c = this.c; return (async function* () { await roWait(RO_WAIT); if (p.system === RIAN_DIGEST.prompt.system) { yield roPoints(p.messages[0]!.content); return; } for (const w of c.t("rn_sample_say").split(/(?<=\s)/)) { if (stop()) return; yield w; await roWait(25); } })(); };
   /** Sample records in the business's own currency, counted from today. */
   private records(): RkRecords {
     const c = this.c, t = c.t, cur = c.currency!(), one = 10 ** roPlaces(cur), at = (n: number): string => new Date(Date.parse(`${c.day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10), who = t("rn_h_name"), firm = t("rn_h_supplier"), money = (n: number, amount: number): { day: string; amount: number; currency: string } => ({ day: at(n), amount: amount * one, currency: cur });
@@ -87,6 +88,11 @@ function roMinor(typed: string, cur: string): number | null {
 function roFile(got: (name: string, file: RfResult) => void): void {
   const i = document.createElement("input"); i.type = "file"; i.accept = ".pdf,.docx,.xlsx,.txt,.md,.csv,text/plain,application/pdf";
   i.onchange = () => { const f = i.files?.[0]; if (f) void f.arrayBuffer().then(async (b) => got(f.name, await rfRead(new Uint8Array(b)))); }; i.click();
+}
+/** The sandbox sums up no document: it only picks the first sentence with a figure of each passage, in the document's own words. */
+function roPoints(asked: string): string {
+  const points = [...asked.split("\n\nWrite in ")[0]!.matchAll(/^\[(\d+)\] ([\s\S]*?)(?=^\[\d+\] |$(?![\s\S]))/gm)].flatMap((m) => { const said = m[2]!.replace(/\s+/g, " ").match(/[^.!?\u3002\u061f\u0964]*\p{N}[^!?\u3002\u061f\u0964]*?(?:[.!?\u3002\u061f\u0964](?=\s|$)|$)/u)?.[0].trim(); return said && said.length < 280 ? [{ point: said, passage: Number(m[1]), quote: said }] : []; });
+  return JSON.stringify({ points: points.slice(0, RIAN_DIGEST.points_per_part) });
 }
 /** The page itself scrolls (web/shell/rian.css .rn-room), or the talk itself on a phone: a new reply is brought into view, unless the person has scrolled up to read. */
 const roLog = (): HTMLElement | null => document.querySelector<HTMLElement>(".rn-room .rn-log, .rn-room .rn-page"), roBack = (top: number): void => { const l = roLog(); if (l) l.scrollTop = top; };

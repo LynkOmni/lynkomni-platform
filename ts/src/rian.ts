@@ -133,7 +133,7 @@ export function riStart(question: string, docs: readonly { name: string; text: s
   const decimal = o.decimal ?? riOwnDecimal([question, ...ps.map((p) => p.text)]), kept = !!o.kept?.facts.length && o.kept.print === riPrint(ps, decimal);
   return { ok: true, state: "reading", question: question.trim(), decimal, passages: ps, left_out: ps.filter((p) => riOrdersIn(p.text)).map((p) => p.n), place, kept, read_to: 0, calls: 0, ms: 0, facts: kept ? o.kept!.facts.map((f) => ({ ...f })) : [], asks: null };
 }
-function riJson(text: string): Record<string, unknown> {                       // the last whole object; notes may stand before it
+export function riJson(text: string): Record<string, unknown> {                       // the last whole object; notes may stand before it
   const j = text.lastIndexOf("}");
   for (let i = j < 0 ? -1 : text.lastIndexOf("{", j); i >= 0; i = i ? text.lastIndexOf("{", i - 1) : -1) { try { const v: unknown = JSON.parse(text.slice(i, j + 1)); return v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : {}; } catch { /* not a whole object yet */ } }
   return {};
@@ -153,7 +153,7 @@ function riNear(job: RiJob, a: { ask: string }): RiPassage[] {
   return ps;
 }
 /** The passage a reply names; a wrong number is put right only when exactly one passage holds what was given. */
-function riNamed(ps: readonly RiPassage[], n: unknown, holds: (p: RiPassage) => boolean): RiPassage | null {
+export function riNamed<P extends { n: number; text: string }>(ps: readonly P[], n: unknown, holds: (p: P) => boolean): P | null {
   const want = typeof n === "string" && /^[0-9]{1,6}$/.test(n) ? Number(n) : n, p = ps.find((x) => x.n === want); if (p && holds(p)) return p;
   const found = ps.filter(holds); return found.length === 1 ? found[0]! : null;
 }
