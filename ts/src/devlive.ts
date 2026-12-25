@@ -1,0 +1,278 @@
+/** LynkDev on the page (build section 11; the cloud's own copy is services/developers.py): apps and their team, keys, a business's
+ *  permission, requests with why they failed, notices to an app's server, use and the monthly limit. It works on practice businesses
+ *  and a practice server, on its own and offline; the rules are ts/src/devrules.ts. A key or a secret is handed back once and only its
+ *  mark is kept. Times are whole seconds, money whole US cents. */
+import { DEVELOPERS } from "./developers.generated.js";
+import { DEV_EVENTS, devClean, devCost, devDestination, devEndpointProblem, devMay, devNextTry, devScopes, devSign, devWrites } from "./devrules.js";
+import type { DevCode } from "./devrules.js";
+import type { DevAgent } from "./devdoor.js";
+import type { DevJob } from "./devfile.js";
+import type { DevRule } from "./devauto.js";
+import { devAsked, devChange, devFieldsProblem, devFill, devFind, devForward, devKind, devKindRule, devMake, devPage, devPlaceNew, devRelated, devReset, devShown } from "./devplaces.js";
+import { devKept, devLike, devRefuses, devReply, devTakes, devWrong } from "./devfields.js";
+import type { DevFields, DevPlace, DevRecord } from "./devplaces.js";
+import { sha256, shaHex, shaUtf8 } from "./sha256.js";
+
+export type DevEnv = "test" | "live";
+export type DevRole = "owner" | "developer" | "viewer";
+export interface DevKey { id: string; env: DevEnv; mark: string; hint: string; scopes: string[]; networks: string[]; at: number; ends: number; stopped: boolean; used: number | null; place: string | null }
+export interface DevSend { id: string; about: string; from: string; event: string; type: string; n: number; body: string; signed: string; state: "queued" | "sent" | "confirmed" | "failed"; tries: number; first: number; next: number | null; said: string }
+export interface DevHook { id: string; env: DevEnv; url: string; events: string[]; secret: string; old: { secret: string; ends: number } | null; on: "on" | "off" | "stopped"; n: number; failing: number | null; sends: DevSend[] }
+export interface DevApp { id: string; name: string; scopes: string[]; on: boolean; version: string; team: { person: string; role: DevRole }[]; keys: DevKey[]; hooks: DevHook[]; places: DevSpot[]; agents: DevAgent[]; jobs: DevJob[]; rules: DevRule[] }
+/** A practice place of an app, with its own number. */
+export interface DevSpot { id: string; doc: DevPlace }
+export interface DevReq { id: string; at: number; app: string; env: DevEnv | null; business: string; scope: string; method: string; status: number; code: DevCode | null; sent: unknown; again: boolean; place: string | null; record: string | null }
+export interface DevAnswer { status: number; body: unknown; again: boolean; id: string }
+export type DevWhy = "name" | "rights" | "scopes" | "many" | "prove" | "gone" | "own_role" | "person" | "days" | "network" | "events" | "off" | "cents" | "plan" | "url_https" | "url_private" | "url_bad" | "place_name" | "place_many" | "place_gone" | "time" | "practice_only" | "no_fields" | "too_big" | "calls" | "cloud_soon" | "file" | "moved" | "rule_name" | "rule_never" | "rule_same" | "rule_fields" | "rule_loop" | "rule_first" | "join_first" | "last_scope";
+export type DevDone<X = object> = ({ ok: true } & X) | { ok: false; why: DevWhy };
+const devNo = (why: DevWhy): { ok: false; why: DevWhy } => ({ ok: false, why });
+const DEV_DAY = 86400;
+const devDay = (t: number): string => new Date(t * 1000).toISOString().slice(0, 10);
+
+export class LiveDev {
+  apps: DevApp[] = []; log: DevReq[] = []; days = new Map<string, number>(); cap: number | null = null; plan: keyof typeof DEVELOPERS.plans = "starter";
+  /** What each business allows: business, then app, then its permissions. */
+  allowed = new Map<string, Map<string, Set<string>>>();
+  /** What the practice server of the developer answers. */
+  server = 200;
+  /** LynkHub says here whether a permission may be allowed: only for an app this business joined, and only what was looked at. */
+  gate: ((business: string, app: string, scope: string) => boolean) | null = null;
+  /** The app automations listen here: the app, where it happened, what, the record, the event, and whether it is real. */
+  heard: ((a: DevApp, from: string, type: string, record: string, event: string, live: boolean) => void) | null = null;
+  private repeats = new Map<string, { mark: string; answer: DevAnswer; at: number }>(); private second = new Map<string, { at: number; n: number }>(); private made = 0;
+  /** The money of the samples: the business's own, handed in by the page. */
+  currency: string | null = null;
+  constructor(public now: () => number, private random: (n: number) => string = devRandom) {}
+
+  app(id: string): DevApp | undefined { return this.apps.find((a) => a.id === id); }
+  role(app: DevApp, who: string): DevRole | null { return app.team.find((m) => m.person === who)?.role ?? null; }
+  private may(app: DevApp | undefined, who: string, what: string): app is DevApp { return !!app && devMay(this.role(app, who) ?? "", what); }
+
+  create(who: string, name: string, scopes: readonly string[]): DevDone<{ app: DevApp }> {
+    const n = name.trim(), s = devScopes(scopes);
+    if (!n || [...n].length > 50) return devNo("name");
+    if (!s.ok) return devNo("scopes");
+    const app: DevApp = { id: `app${++this.made}`, name: n, scopes: s.scopes, on: true, version: DEVELOPERS.versions.current, team: [{ person: who, role: "owner" }], keys: [], hooks: [], places: [], agents: [], jobs: [], rules: [] };
+    this.apps.push(app); return { ok: true, app };
+  }
+  askMore(id: string, who: string, scopes: readonly string[]): DevDone {
+    const a = this.app(id), s = devScopes(scopes); if (!this.may(a, who, "build")) return devNo("rights"); if (!s.ok) return devNo("scopes");
+    a.scopes = [...new Set([...a.scopes, ...s.scopes])].sort(); return { ok: true };
+  }
+  /** The app gives permissions up: gone from every business, key and notice at once. A key left with nothing stops. */
+  askLess(id: string, who: string, scopes: readonly string[]): DevDone {
+    const a = this.app(id); if (!this.may(a, who, "team")) return devNo("rights"); const left = a.scopes.filter((s) => !scopes.includes(s)); if (!left.length) return devNo("last_scope"); a.scopes = left;
+    for (const b of this.allowed.values()) { const s = b.get(id); if (s) for (const x of scopes) s.delete(x); }
+    for (const k of [...a.keys]) { k.scopes = k.scopes.filter((s) => !scopes.includes(s)); if (!k.scopes.length) this.stopKey(id, who, k.id); }
+    const can = this.eventsFor(a); for (const h of a.hooks) h.events = h.events.filter((e) => can.includes(e)); a.hooks = a.hooks.filter((h) => h.events.length); return { ok: true };
+  }
+  /** The next number for something made here. */
+  next(): number { return ++this.made; }
+  switchApp(id: string, who: string, on: boolean): DevDone { const a = this.app(id); if (!this.may(a, who, "team")) return devNo("rights"); a.on = on; return { ok: true }; }
+  /** The owner sets the team; nobody changes their own role and the app keeps its owner. */
+  setRole(id: string, who: string, person: string, role: DevRole | null): DevDone {
+    const a = this.app(id); if (!this.may(a, who, "team")) return devNo("rights");
+    if (!/^(?!\.)(?!.*\.\.)[a-z0-9._]{3,30}(?<!\.)$/.test(person)) return devNo("person");
+    if (person === who || role === "owner" || this.role(a, person) === "owner") return devNo("own_role");
+    a.team = a.team.filter((m) => m.person !== person); if (role) a.team.push({ person, role }); return { ok: true };
+  }
+
+  // ---- keys
+  works(k: DevKey): boolean { return !k.stopped && k.ends > this.now(); }
+  newKey(id: string, who: string, env: DevEnv, proved: boolean, o: { scopes?: readonly string[]; networks?: readonly string[]; days?: number; place?: string | null } = {}): DevDone<{ key: string; id: string }> {
+    const a = this.app(id), t = this.now(); if (!this.may(a, who, env === "live" ? "live" : "keys")) return devNo("rights");
+    if (env === "live" && this.plan === "free") return devNo("plan");
+    if (env === "live" && !proved) return devNo("prove");
+    if (o.place && (env !== "test" || !a.places.some((x) => x.id === o.place))) return devNo("place_gone");
+    const s = devScopes(o.scopes ?? a.scopes), days = o.days ?? DEVELOPERS.keys.longest_days; if (!s.ok || s.scopes.some((x) => !a.scopes.includes(x))) return devNo("scopes");
+    if (!Number.isInteger(days) || days < 1 || days > DEVELOPERS.keys.longest_days) return devNo("days");
+    if ((o.networks ?? []).some((n) => devNetwork(n) === null)) return devNo("network");
+    if (a.keys.filter((k) => this.works(k)).length >= DEVELOPERS.keys.per_app) return devNo("many");
+    const key = DEVELOPERS.environments[env].prefix + this.random(32), kid = `key${++this.made}`;
+    a.keys.push({ id: kid, env, mark: shaHex(sha256(shaUtf8(key))), hint: key.slice(-4), scopes: s.scopes, networks: [...(o.networks ?? [])], at: t, ends: t + days * DEV_DAY, stopped: false, used: null, place: o.place ?? null });
+    return { ok: true, key, id: kid };
+  }
+  /** A new key with the same permissions; the old one works on for the chosen hours. */
+  rollKey(id: string, who: string, kid: string, proved: boolean, hours = 24): DevDone<{ key: string; id: string }> {
+    const a = this.app(id), k = a?.keys.find((x) => x.id === kid); if (!a || !k || !this.works(k)) return devNo("gone");
+    const end = k.ends; k.ends = Math.min(end, this.now() + hours * 3600);
+    const r = this.newKey(id, who, k.env, proved, { scopes: k.scopes, networks: k.networks, place: k.place }); if (!r.ok) k.ends = end; return r;
+  }
+  stopKey(id: string, who: string, kid: string): DevDone { const a = this.app(id), k = a?.keys.find((x) => x.id === kid); if (!this.may(a, who, "keys")) return devNo("rights"); if (!k) return devNo("gone"); k.stopped = true; return { ok: true }; }
+
+  // ---- a business's permission
+  gives(business: string, app: string): Set<string> { return this.allowed.get(business)?.get(app) ?? new Set(); }
+  allow(business: string, app: string, scope: string, yes: boolean): DevDone {
+    const a = this.app(app); if (!a) return devNo("gone"); if (yes && this.gate && !this.gate(business, app, scope)) return devNo("join_first"); if (yes && !a.scopes.includes(scope)) return devNo("scopes");
+    const b = this.allowed.get(business) ?? new Map<string, Set<string>>(), s = b.get(app) ?? new Set<string>(); if (yes) s.add(scope); else s.delete(scope);
+    b.set(app, s); this.allowed.set(business, b);
+    if (!yes) for (const h of a.hooks) for (const x of h.sends) { const e = DEV_EVENTS[x.type]!; if (x.from === business && (x.state === "queued" || x.state === "sent") && `${e.api}:${e.scope}` === scope) { x.state = "failed"; x.said = "no_consent"; x.next = null; } }
+    return { ok: true };
+  }
+  lastLook(business: string, app: string): number | null { return this.log.filter((r) => r.app === app && r.business === business && r.env === "live" && r.status < 400).at(-1)?.at ?? null; }
+
+  // ---- the front door
+  /** One request, answered as the cloud answers it: the reason of every refusal comes with it. */
+  call(key: string, scope: string, business: string, method = "GET", body: unknown = null, repeat = "", address = "93.184.216.34", path = "", door = ""): DevAnswer {
+    const t = this.now(), id = `req_${this.random(9)}`; let record: string | null = null; let app: DevApp | undefined, k: DevKey | undefined;
+    const done = (status: number, out: unknown, code: DevCode | null = null, again = false): DevAnswer => {
+      this.log.push({ id, at: t, app: app?.id ?? "", env: k?.env ?? null, business: app ? business : "", scope: app ? scope : "", method, status, code, sent: devClean(body), again, place: k?.place ?? null, record });
+      return { status, body: out, again, id };
+    };
+    const no = (code: DevCode, fields: readonly string[] = []): DevAnswer => done(DEVELOPERS.errors[code], { error: { code, ...(fields.length ? { fields } : {}), request_id: id } }, code);
+    if (!key && !door) return no("no_key");
+    const mark = shaHex(sha256(shaUtf8(key))); app = this.apps.find((a) => (k = a.keys.find((x) => (door ? x.id === door : x.mark === mark))));
+    if (!app || !k) return no("bad_key"); if (!door && app.agents.some((g) => g.id === k!.id)) return no("agent_only");
+    if (k.stopped) return no("key_stopped"); if (k.ends <= t) return no("key_ended");
+    if (!door && k.networks.length && !k.networks.some((n) => devInside(n, address))) return no("wrong_network");
+    if (!app.on) return no("app_stopped");
+    const most = DEVELOPERS.rates.per_second[k.env === "test" ? "test" : this.plan], sec = this.second.get(k.id), n = (sec?.at === t ? sec.n : 0) + 1;
+    if (n > most) return no("too_fast"); this.second.set(k.id, { at: t, n });
+    const s = devScopes([scope]); if (!s.ok) return no(s.code); if (!k.scopes.includes(scope)) return no("scope_missing");
+    if (k.env === "live" && !this.gives(business, app.id).has(scope)) return no("no_consent");
+    if (method === "POST" && !repeat) return no("repeat_key_needed");
+    const rk = `${app.id}|${k.env}|${k.place ?? ""}|${repeat}`, rm = JSON.stringify([method, business, scope, path, body]), old = repeat ? this.repeats.get(rk) : undefined;
+    if (old && t - old.at <= DEVELOPERS.idempotency.keep_days * DEV_DAY) return old.mark !== rm ? no("repeat_key_changed") : done(old.answer.status, old.answer.body, null, true);
+    if (k.env === "live") {
+      const day = devDay(t), used = this.days.get(day) ?? 0, limit = DEVELOPERS.plans[this.plan];
+      if (limit !== null && used >= limit) { if (!this.cap) return no("day_used_up"); if (this.extra(day.slice(0, 7), 1) > this.cap) return no("cap_reached"); }
+      this.days.set(day, used + 1);
+    }
+    if (k.place) {
+      const spot = app.places.find((x) => x.id === k!.place), kind = devKind(scope); if (!spot) return no("place_gone");
+      if (kind) {
+        k.used = t; let shown: unknown; const doc = spot.doc, now = t + doc.ahead, look = (r: DevRecord): DevFields => devLike(doc, r, now) ?? devShown(r); // as a real business answers, or as it was kept when no list of fields is published yet
+        const q = devAsked(scope, method, path); if (!q.want) return no("wrong_method"); record = q.id;
+        if (!devWrites(scope)) {
+          if (record) { const r = devFind(spot.doc, record); if (r?.kind !== kind) return no("not_found"); shown = look(r); }
+          else { const w = new URLSearchParams(path.split("?")[1] ?? ""), day = (r: DevRecord): string => devDay(r.at), pg = devPage(spot.doc, kind, w.get("after"), look, (r) => ["state", "project"].every((f) => !w.has(f) || !(f in look(r)) || look(r)[f] === w.get(f)) && (kind !== "pos.sales" || (day(r) >= (w.get("from") ?? "") && day(r) <= (w.get("to") ?? "9")))); if (!pg) return no("not_found"); shown = pg; }
+        } else {
+          const bad = devWrong(scope, body, !!record); if (record && bad === null && devTakes(scope)) return no(devKindRule(kind).fixed ? "never_changes" : "wrong_method");
+          let f = (body ?? {}) as DevFields; if (devFieldsProblem(scope === "documents:files.write" ? { ...f, data: "" } : f) === "practice_only") return no("practice_only"); if (bad?.length) return no("wrong_fields", bad);
+          if (bad) { if (record && devFind(doc, record)?.kind !== kind) return no("not_found"); const r = devRefuses(doc, scope, f, record); if (r) { const a = done(r.status, { error: { code: "refused", message: r.why, request_id: id } }, "refused"); if (repeat) this.repeats.set(rk, { mark: rm, answer: a, at: t }); return a; } f = devKept(scope, f); }
+          const w = record ? devChange(spot.doc, record, kind, f, k.id, t) : devMake(spot.doc, kind, f, k.id, t); if (!w.ok) return no(w.why);
+          const did = record ? "changed" : "made"; record = w.record.id; shown = devReply(doc, scope, w.record, now) ?? devShown(w.record); if (w.names.length) this.told(app, spot, kind, w.record, did);
+        }
+        const a = done(200, shown); if (repeat) this.repeats.set(rk, { mark: rm, answer: a, at: t }); return a;
+      }
+    }
+    if (devWrites(scope)) { const bad = devWrong(scope, body, method === "PATCH"); if (bad?.length) return no("wrong_fields", bad); }
+    k.used = t; const out = { practice: true, api: scope.split(":")[0], ...(devWrites(scope) ? { made: `sample-${++this.made}` } : { records: [{ id: "sample-1" }, { id: "sample-2" }] }) };
+    const a = done(200, out); if (repeat) this.repeats.set(rk, { mark: rm, answer: a, at: t }); return a;
+  }
+  // ---- practice places
+  spot(app: DevApp, id: string): DevSpot | undefined { return app.places.find((x) => x.id === id); }
+  newPlace(id: string, who: string, name: string, sample = "shop", copy: string | null = null): DevDone<{ place: DevSpot }> {
+    const a = this.app(id), n = name.trim(); if (!this.may(a, who, "build")) return devNo("rights");
+    if (!n || [...n].length > 50 || a.places.some((x) => x.doc.name.toLowerCase() === n.toLowerCase())) return devNo("place_name"); if (a.places.length >= DEVELOPERS.practice.per_app) return devNo("place_many");
+    let doc = devPlaceNew(n); if (copy) { const o = this.spot(a, copy); if (!o) return devNo("place_gone"); doc = { ...(JSON.parse(JSON.stringify(o.doc)) as DevPlace), name: n }; } else devReset(doc, sample, "sample", this.now(), this.currency);
+    const place = { id: `pp${++this.made}`, doc }; a.places.push(place); return { ok: true, place };
+  }
+  private build(id: string, who: string, pid: string): { a: DevApp; p: DevSpot } | DevWhy { const a = this.app(id); if (!this.may(a, who, "build")) return "rights"; const p = this.spot(a, pid); return p ? { a, p } : "place_gone"; }
+  private forget(a: DevApp, pid: string): void { for (const k of [...this.repeats.keys()]) if (k.startsWith(`${a.id}|test|${pid}|`)) this.repeats.delete(k); for (const h of a.hooks) h.sends = h.sends.filter((s) => s.from !== pid); }
+  resetPlace(id: string, who: string, pid: string, sample: string): DevDone { const x = this.build(id, who, pid); if (typeof x === "string") return devNo(x); devReset(x.p.doc, sample, "sample", this.now(), this.currency); this.forget(x.a, pid); return { ok: true }; }
+  deletePlace(id: string, who: string, pid: string): DevDone { const x = this.build(id, who, pid); if (typeof x === "string") return devNo(x); this.forget(x.a, pid); x.a.places = x.a.places.filter((p) => p.id !== pid); for (const k of x.a.keys) if (k.place === pid) k.stopped = true; return { ok: true }; }
+  /** Many records at once, all of them or none; where the place starts from, so nobody is told. */
+  fillPlace(id: string, who: string, pid: string, rows: readonly unknown[]): DevDone<ReturnType<typeof devFill>> { const x = this.build(id, who, pid); if (typeof x === "string") return devNo(x); return { ok: true, ...devFill(x.p.doc, rows, "person", this.now()) }; }
+  /** The place's clock and the next turn of its waiting notices go forward together. */
+  forwardPlace(id: string, who: string, pid: string, seconds: number): DevDone { const x = this.build(id, who, pid); if (typeof x === "string") return devNo(x); if (!devForward(x.p.doc, seconds)) return devNo("time"); for (const h of x.a.hooks) for (const s of h.sends) if (s.from === pid && s.next !== null) { s.next -= seconds; s.first -= seconds; } return { ok: true }; }
+  /** Something happens in the practice business itself, as if at its till. */
+  happenIn(id: string, who: string, pid: string, kind: string, fields: DevFields): DevDone<{ record: DevRecord }> { const x = this.build(id, who, pid); if (typeof x === "string") return devNo(x); const w = devMake(x.p.doc, kind, fields, "person", this.now()); if (!w.ok) return devNo(w.why as DevWhy); this.told(x.a, x.p, kind, w.record, "made"); return { ok: true, record: w.record }; }
+  private told(a: DevApp, p: DevSpot, kind: string, r: DevRecord, did: "made" | "changed"): void {
+    const type = devKindRule(kind)[did === "made" ? "new" : "change"], e = type ? DEV_EVENTS[type] : undefined; if (!type || !e || !a.on || !a.scopes.includes(`${e.api}:${e.scope}`)) return;
+    const t = this.now(), event = `ev${++this.made}`; for (const h of a.hooks) if (h.env === "test" && h.on !== "off" && h.events.includes(type)) this.line(h, type, r.id, event, p.id, t + p.doc.ahead, false);
+    this.heard?.(a, p.id, type, r.id, event, false);
+  }
+  /** All about one practice record: its fields, who changed what, what it belongs with, the requests and the notices about it. */
+  about(a: DevApp, pid: string, id: string): { record: DevRecord; related: ReturnType<typeof devRelated>; requests: DevReq[]; notices: DevSend[] } | null {
+    const p = this.spot(a, pid), record = p && devFind(p.doc, id); if (!p || !record) return null;
+    return { record, related: devRelated(p.doc, id), requests: this.log.filter((r) => r.app === a.id && r.place === pid && r.record === id), notices: a.hooks.flatMap((h) => h.sends.filter((s) => s.from === pid && s.about === id)) };
+  }
+  /** This month's price of the calls above each day's part of the plan. */
+  extra(month: string, more = 0): number {
+    const limit = DEVELOPERS.plans[this.plan]; if (limit === null) return 0; let over = 0; const today = devDay(this.now()), d = new Map(this.days); if (more) d.set(today, (d.get(today) ?? 0) + more);
+    for (const [day, n] of d) if (day.startsWith(month)) over += Math.max(0, n - limit); return devCost(over, 0, DEVELOPERS.extra_cents_per_1000);
+  }
+  setCap(cents: number | null): DevDone { if (cents !== null && (!Number.isSafeInteger(cents) || cents < 0)) return devNo("cents"); this.cap = cents; return { ok: true }; }
+  requests(app: string, bad = false): DevReq[] { const from = this.now() - DEVELOPERS.logs.keep_days * DEV_DAY; return this.log.filter((r) => r.app === app && r.at > from && (!bad || r.status >= 400)).reverse(); }
+  /** The last day: how many, how many failed, and the reasons, the most common first. */
+  health(app: string): { calls: number; bad: number; why: { code: DevCode; times: number }[] } {
+    const l = this.log.filter((r) => r.app === app && r.at > this.now() - DEV_DAY), by = new Map<DevCode, number>(); for (const r of l) if (r.code) by.set(r.code, (by.get(r.code) ?? 0) + 1);
+    return { calls: l.length, bad: l.filter((r) => r.status >= 400).length, why: [...by].map(([code, times]) => ({ code, times })).sort((a, b) => b.times - a.times || (a.code < b.code ? -1 : 1)) };
+  }
+
+  // ---- notices
+  /** The events an app may be told about: those its permissions already let it read. */
+  eventsFor(a: DevApp): string[] { return Object.values(DEV_EVENTS).filter((e) => a.scopes.includes(`${e.api}:${e.scope}`)).map((e) => e.type).sort(); }
+  addHook(id: string, who: string, env: DevEnv, url: string, events: readonly string[], onThisComputer = false): DevDone<{ secret: string; hook: DevHook }> {
+    const a = this.app(id); if (!this.may(a, who, "build")) return devNo("rights");
+    if (devDestination(url.trim()) && env === "live") return devNo("cloud_soon");
+    const bad = devDestination(url.trim()) || onThisComputer && env === "test" && devOwnComputer(url.trim()) ? null : devEndpointProblem(url.trim()); if (bad) return devNo(bad === "needs_https" ? "url_https" : bad === "private_place" ? "url_private" : "url_bad");
+    const can = this.eventsFor(a); if (!events.length || events.some((e) => !can.includes(e))) return devNo("events");
+    if (a.hooks.length >= DEVELOPERS.webhooks.per_app) return devNo("many");
+    const secret = `lkwh_${this.random(32)}`, hook: DevHook = { id: `we${++this.made}`, env, url: url.trim(), events: [...new Set(events)].sort(), secret, old: null, on: "on", n: 0, failing: null, sends: [] };
+    a.hooks.push(hook); return { ok: true, secret, hook };
+  }
+  private hook(id: string, who: string, hid: string, what: string): DevHook | DevWhy { const a = this.app(id), h = a?.hooks.find((x) => x.id === hid); return !this.may(a, who, what) ? "rights" : h ?? "gone"; }
+  rollSecret(id: string, who: string, hid: string, hours = 24): DevDone<{ secret: string }> { const h = this.hook(id, who, hid, "keys"); if (typeof h === "string") return devNo(h); h.old = { secret: h.secret, ends: this.now() + hours * 3600 }; h.secret = `lkwh_${this.random(32)}`; return { ok: true, secret: h.secret }; }
+  removeHook(id: string, who: string, hid: string): DevDone { const h = this.hook(id, who, hid, "build"); if (typeof h === "string") return devNo(h); const a = this.app(id)!; a.hooks = a.hooks.filter((x) => x !== h); return { ok: true }; }
+  setEvents(id: string, who: string, hid: string, events: readonly string[]): DevDone { const h = this.hook(id, who, hid, "build"), can = this.eventsFor(this.app(id)!); if (typeof h === "string") return devNo(h); if (!events.length || events.some((e) => !can.includes(e))) return devNo("events"); h.events = [...new Set(events)].sort(); return { ok: true }; }
+  switchHook(id: string, who: string, hid: string, on: boolean): DevDone { const h = this.hook(id, who, hid, "build"); if (typeof h === "string") return devNo(h); h.on = on ? "on" : "off"; h.failing = null; return { ok: true }; }
+  /** Something happened in a business: every endpoint that may hear of it gets a thin notice in line. */
+  happened(business: string, type: string, record: string, event: string): number {
+    const e = DEV_EVENTS[type]; if (!e) return 0; let n = 0; const t = this.now();
+    for (const a of this.apps) for (const h of a.hooks) {
+      if (!a.on || h.on === "off" || h.env !== "live" || !h.events.includes(type) || !this.gives(business, a.id).has(`${e.api}:${e.scope}`) || h.sends.some((s) => s.event === event)) continue;
+      n++; this.line(h, type, record, event, business, t, true);
+    }
+    for (const a of this.apps) if (a.on && this.gives(business, a.id).has(`${e.api}:${e.scope}`)) this.heard?.(a, business, type, record, event, true);
+    return n;
+  }
+  private line(h: DevHook, type: string, record: string, event: string, from: string, at: number, live: boolean): void {
+    const e = DEV_EVENTS[type]!, up = h.on === "on", t = this.now(); h.n++;
+    h.sends.push({ id: `wh${++this.made}`, about: record, from, event, type, n: h.n, body: JSON.stringify({ id: event, type, created: new Date(at * 1000).toISOString().replace(".000", ""), business: from, live, sequence: h.n, api: e.api, record: { field: e.record, id: record } }), signed: "", state: up ? "queued" : "failed", tries: 0, first: t, next: up ? t : null, said: up ? "" : "endpoint_stopped" });
+  }
+  private marks(h: DevHook, t: number): string[] { return [h.secret, ...(h.old && h.old.ends > t ? [h.old.secret] : [])]; }
+  /** Sends what is due. A failed notice waits for its own next turn; the later ones go on, and the number tells the app the order. */
+  deliver(): { confirmed: number; failed: number } {
+    const t = this.now(); let confirmed = 0, failed = 0;
+    for (const a of this.apps) for (const h of a.hooks) {
+      if (!a.on || h.on !== "on") continue;
+      for (const s of h.sends.filter((x) => (x.state === "queued" || x.state === "sent") && x.next !== null && x.next <= t)) {
+        this.sign(h, s); if (this.settle(h, s, this.server)) { confirmed++; continue; } failed++;
+        break;
+      }
+    }
+    return { confirmed, failed };
+  }
+  /** The mark a notice carries at this moment, with every secret in use. */
+  sign(h: DevHook, s: DevSend): void { s.signed = devSign(this.marks(h, this.now()), this.now(), s.body); }
+  /** What the developer's server answered (a status, or why there was none): confirmed, or when it is tried again. */
+  settle(h: DevHook, s: DevSend, said: number | string): boolean {
+    const t = this.now(); s.tries++; s.said = String(said);
+    if (typeof said === "number" && said >= 200 && said < 300) { s.state = "confirmed"; s.next = null; h.failing = null; return true; }
+    const nx = devNextTry(s.first, s.tries); s.state = nx === null ? "failed" : "sent"; s.next = nx === null ? null : Math.max(nx, t + 1); h.failing ??= t;
+    if (t - h.failing >= DEVELOPERS.webhooks.give_up_hours * 3600) { h.on = "stopped"; for (const x of h.sends) if (x.state === "queued" || x.state === "sent") { x.state = "failed"; x.next = null; x.said ||= "endpoint_stopped"; } }
+    return false;
+  }
+  /** Everything of this practice engine as text, and back: the command line tool keeps it in the developer's own file. */
+  keep(): string { return JSON.stringify({ v: 1, apps: this.apps, log: this.log, days: [...this.days], cap: this.cap, plan: this.plan, currency: this.currency, server: this.server, made: this.made, repeats: [...this.repeats], allowed: [...this.allowed].map(([b, m]) => [b, [...m].map(([a, s]) => [a, [...s]])]) }); }
+  static from(text: string, now: () => number, random?: (n: number) => string): LiveDev {
+    const d = JSON.parse(text) as { v: number; apps: DevApp[]; log: DevReq[]; days: [string, number][]; cap: number | null; plan: LiveDev["plan"]; currency: string | null; server: number; made: number; repeats: [string, { mark: string; answer: DevAnswer; at: number }][]; allowed: [string, [string, string[]][]][] };
+    if (d.v !== 1 || !Array.isArray(d.apps)) throw new Error("not a practice file"); const X = random ? new LiveDev(now, random) : new LiveDev(now);
+    X.apps = d.apps.map((a) => ({ ...a, agents: a.agents ?? [], jobs: a.jobs ?? [], rules: a.rules ?? [] })); X.log = d.log; X.days = new Map(d.days); X.cap = d.cap; X.plan = d.plan; X.currency = d.currency; X.server = d.server; X.made = d.made; X.repeats = new Map(d.repeats); X.allowed = new Map(d.allowed.map(([b, m]) => [b, new Map(m.map(([a, s]) => [a, new Set(s)]))])); return X;
+  }
+  resend(id: string, who: string, hid: string): DevDone<{ n: number }> {
+    const h = this.hook(id, who, hid, "build"); if (typeof h === "string") return devNo(h); if (h.on !== "on") return devNo("off"); const t = this.now(); let n = 0;
+    for (const s of h.sends) { const e = DEV_EVENTS[s.type]!; const b = (JSON.parse(s.body) as { business: string }).business; if (s.state !== "failed" || t - s.first > DEVELOPERS.webhooks.resend_days * DEV_DAY || (h.env === "live" && !this.gives(b, id).has(`${e.api}:${e.scope}`))) continue; s.state = "queued"; s.tries = 0; s.first = t; s.next = t; n++; }
+    return { ok: true, n };
+  }
+}
+/** An address on the developer's own computer: only the command line tool sends there, and only practice notices. */
+export function devOwnComputer(url: string): boolean { let u: URL; try { u = new URL(url); } catch { return false; } return (u.protocol === "http:" || u.protocol === "https:") && ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname) && !u.username && !u.password && !u.hash; }
+/** Random characters for a key, from the device's own secure source. */
+export function devRandom(n: number): string { const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", b = new Uint8Array(n); crypto.getRandomValues(b); return Array.from(b, (x) => A[x & 63]).join(""); }
+function devNumber(ip: string): number | null { const p = ip.split("."); if (p.length !== 4 || p.some((x) => !/^\d{1,3}$/.test(x) || Number(x) > 255)) return null; return p.reduce((a, x) => a * 256 + Number(x), 0); }
+/** A network such as 203.0.113.0/24, or null when it is not one. */
+export function devNetwork(n: string): { from: number; size: number } | null { const m = /^([\d.]+)(?:\/(\d{1,2}))?$/.exec(n.trim()), a = m ? devNumber(m[1]!) : null, b = Number(m?.[2] ?? 32); if (a === null || b > 32) return null; const size = 2 ** (32 - b); return { from: Math.floor(a / size) * size, size }; }
+export function devInside(n: string, ip: string): boolean { const w = devNetwork(n), a = devNumber(ip); return !!w && a !== null && a >= w.from && a < w.from + w.size; }

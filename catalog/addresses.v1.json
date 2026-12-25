@@ -212,7 +212,59 @@
   "/verify",
   "/map",
   "/ads/policy",
-  "/hardware/check"
+  "/hardware/check",
+  "/faq/how-lynkassist-works",
+  "/voting/demo",
+  "/voting/directory",
+  "/voting/oversight",
+  "/voting/security",
+  "/voting/transparency",
+  "/voting/verify",
+  "/availability",
+  "/pricing/compare",
+  "/{product}/pricing",
+  "/{product}/features/{feature}",
+  "/tools",
+  "/tools/camera-planner",
+  "/tools/chat-button",
+  "/tools/buy-button",
+  "/tools/loan-calculator",
+  "/tools/margin-calculator",
+  "/tools/qr-code-maker",
+  "/glossary",
+  "/glossary/{term}",
+  "/developers/api/{api}",
+  "/developers/docs/{page}",
+  "/industries",
+  "/industries/clinics",
+  "/industries/construction",
+  "/industries/farms",
+  "/industries/hotels",
+  "/industries/pharmacies",
+  "/industries/restaurants",
+  "/industries/salons",
+  "/industries/transport",
+  "/templates",
+  "/templates/credit-note",
+  "/templates/delivery-note",
+  "/templates/invoice",
+  "/templates/payslip",
+  "/templates/purchase-order",
+  "/templates/quote",
+  "/templates/receipt",
+  "/templates/timesheet",
+  "/check/coverage",
+  "/map/coverage",
+  "/about/facts",
+  "/assistant/quality",
+  "/comparisons",
+  "/comparisons/online-only-tills",
+  "/comparisons/paper-records",
+  "/comparisons/separate-apps",
+  "/comparisons/spreadsheets",
+  "/hardware/works-with",
+  "/hardware/guides",
+  "/hardware/order"
  ],
  "app_paths": [
   "/accounting",
@@ -529,7 +581,24 @@
   "/motion/air/cockpit",
   "/motion/air/operations",
   "/motion/air/drone",
-  "/motion/air/hangar"
+  "/motion/air/hangar",
+  "/health/waiting",
+  "/health/visit",
+  "/health/tests",
+  "/health/tests/sample",
+  "/health/tests/quality",
+  "/health/tests/machine",
+  "/health/tests/released",
+  "/health/medicines",
+  "/health/medicines/pack",
+  "/health/medicines/packed",
+  "/health/medicines/stock",
+  "/health/medicines/batch",
+  "/health/medicines/controlled",
+  "/health/medicines/orders",
+  "/health/medicines/recalls",
+  "/health/medicines/questions",
+  "/health/open"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -596,7 +665,11 @@
   "/me",
   "/pay",
   "/scan",
-  "/checks"
+  "/checks",
+  "/health",
+  "/health/card",
+  "/health/sharing",
+  "/health/looks"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -626,6 +699,7 @@
   "/{username}/betting",
   "/track/shared",
   "/{username}/check",
+  "/{username}/chat",
   "/{username}/map"
  ],
  "username_rule": {
@@ -875,7 +949,24 @@
    "/motion/air/cockpit",
    "/motion/air/operations",
    "/motion/air/drone",
-   "/motion/air/hangar"
+   "/motion/air/hangar",
+   "/health/waiting",
+   "/health/visit",
+   "/health/tests",
+   "/health/tests/sample",
+   "/health/tests/quality",
+   "/health/tests/machine",
+   "/health/tests/released",
+   "/health/medicines",
+   "/health/medicines/pack",
+   "/health/medicines/packed",
+   "/health/medicines/stock",
+   "/health/medicines/batch",
+   "/health/medicines/controlled",
+   "/health/medicines/orders",
+   "/health/medicines/recalls",
+   "/health/medicines/questions",
+   "/health/open"
   ],
   "public": {
    "lists": [
@@ -898,7 +989,8 @@
     "shop.lynkomni.com/track/{LOTKT}",
     "shop.lynkomni.com/{username}/surveys/{LOSRV}",
     "shop.lynkomni.com/{username}/certificates/{LODOC}",
-    "shop.lynkomni.com/{username}/check"
+    "shop.lynkomni.com/{username}/check",
+    "shop.lynkomni.com/{username}/chat"
    ]
   }
  },
@@ -936,7 +1028,8 @@
    "support-page",
    "safety-page",
    "shop-page",
-   "booking-page"
+   "booking-page",
+   "health-my"
   ],
   "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.",
   "chat": "Links typed in a chat are never opened by themselves and always go through the notice.",
@@ -983,7 +1076,12 @@
    "/{username}/feed.xml",
    "/blog/feed.xml",
    "/blog/atom.xml",
-   "/blog/feed.json"
+   "/blog/feed.json",
+   "/developers/openapi.json",
+   "/developers/docs/llms-full.txt",
+   "/developers/docs/{page}.md",
+   "/developers/sdks/sha256.txt",
+   "/developers/sdks/{language}/{file}"
   ],
   "hosts_rule": "One host per kind of site: lynkomni.com (LynkOmni's public site, in search), shop.lynkomni.com (every Storefront, listing and LynkMarket, in search), app.lynkomni.com (the Business app, both sides, never in search), account.lynkomni.com (a person's own account), pay.lynkomni.com (pay links, receipts, quotes and short QR addresses), vote.lynkomni.com (voting, kept apart; published results only in search), api.lynkomni.com (the API under /v1), status.lynkomni.com, the staff and partner doors, and mail and news for sending only. A retired host redirects forever to its forward address.",
   "word_fixes": [
@@ -1069,6 +1167,10 @@
   },
   "languages": {
    "default": "en",
+   "folders": {
+    "hr": "hr-hr"
+   },
+   "folders_rule": "A language folder is the language's code in small letters. Where that code is already the address of a product (/hr is LynkHR), the folder is the full standard code with the country instead (/hr-hr for Croatian), so one address never means two pages; tests/test_address_system.py checks every language against every address.",
    "rule": "English at the root of lynkomni.com; every other language in a folder of its lowercase standard code (/fr/pricing, /pt-br/accounting), every page listing all its language versions with English as the default. Never an automatic redirect by place or browser; a bar offers the person's language. A seller's Storefront has a language folder only for pages the seller has translated. App, account, pay and shop addresses never change by language."
   },
   "items": {

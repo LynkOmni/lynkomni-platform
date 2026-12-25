@@ -269,7 +269,7 @@
  "mp_k_day_sum": "{km}, back at {time}",
  "mp_k_stop": "Stop {n}",
  "mp_k_promised": "Promised: {a} to {b}",
- "mp_k_reached": "{n} of {all} customers are within {time} by car",
+ "mp_k_reached": "Customers within {time} by car: {n} of {all}",
  "mp_k_heat_s": "Darker squares have more customers.",
  "mp_k_reach_s": "Tap the map to start from another place.",
  "mp_k_in": "Bring in places",
@@ -421,7 +421,7 @@
  "mp_d_h": "Road news from phones nearby",
  "mp_d_s": "Works with no internet. It carries the road and the problem, never who or where you are.",
  "mp_d_try": "Receive a sample",
- "mp_d_got": "{what}: {road}. {time} old, passed on by {n} phones.",
+ "mp_d_got": "{what}: {road}. {time} old. Phones that passed it on: {n}.",
  "mp_o_h": "Maps for no internet",
  "mp_o_save": "Save this area",
  "mp_o_row": "Roads: {n}. Saved {date}.",
@@ -451,5 +451,8 @@
  "mp_z_sun": "Bright sunlight",
  "mp_z_data": "Use less data",
  "mp_f_where": "Where are you? Type a town, a street or a place code.",
- "mp_f_need": "Near {place}. What do you need?"
+ "mp_f_need": "Near {place}. What do you need?",
+ "mp_see_all": "Whole route",
+ "mp_see_me": "Back to me",
+ "mp_see_turns": "All turns"
 }

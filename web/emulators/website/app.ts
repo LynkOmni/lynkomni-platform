@@ -8,58 +8,97 @@ import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
-import { PageWait } from "../../../ts/src/placeholder.js";
-import { watchNames } from "../../../ts/src/names.js";
-import { clearMySettings } from "../../../ts/src/storage.js";
+import { PAGE_RETRY, PageWait, TIMING, skeletonHtml } from "../../../ts/src/placeholder.js";
+import { nameById, watchNames } from "../../../ts/src/names.js";
+import { clearMySettings, freeSpace, keepValue, keptValue } from "../../../ts/src/storage.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
 import { markFor } from "../../../ts/src/brand.js";
-import { SITE_ORIGIN, addressIn, deviceHere, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, sitePageHtml, titleOf } from "../../../ts/src/site.js";
-import type { DemoDevice, SiteData, SiteDevice, SiteLook } from "../../../ts/src/site.js";
+import { LANGUAGE_FOLDERS, SITE_ORIGIN, addressIn, deviceHere, docsFrameHtml, link, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, sitePageHtml, titleOf } from "../../../ts/src/site.js";
+import type { SiteReal, DemoDevice, SiteData, SiteDevice, SiteLook } from "../../../ts/src/site.js";
+import { DemoVote } from "../../../ts/src/votedemo.js";
+import { LiveBlog } from "../../../ts/src/bloglive.js";
+import { LiteApp, PathWindow, deviceFacts, languageReady, lightMode, liteChoice, liteFiles } from "../../../ts/src/lite.js";
+import type { LiteChoice } from "../../../ts/src/lite.js";
+import { TemplateDesk, type TplKind } from "../../../ts/src/doctemplates.js";
+import { deliverOutput, type OutputKind } from "../../../ts/src/outputs.js";
+import { SiteChat, siteChatButton, siteChatPanel } from "../../../ts/src/sitechat.js";
+import { chatToEnd, setChatPictures, type ChatLook } from "../../../ts/src/chatview.js";
+import { CHAT } from "../../../ts/src/chat.generated.js";
 import { wireSiteMotion } from "../../../ts/src/sitemotion.js";
 import { BrowserTrail, HashWindow, MemoryWindow } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
-import { blogAct, blogFacts, blogFactsFrom, blogInput, blogPageHtml, sampleBlog } from "../../../ts/src/blogview.js";
+import type { docAt as docAtT, docPage as docPageT } from "../../../ts/src/docslive.js";
+import { late, lateReady, madeLater, wantLate, whenLate } from "../../../ts/src/later.js";
+import type { DocsView, docsKeep as docsKeepT, DocsHost } from "../../../ts/src/docsview.js";
+import { blogAct, blogFacts, blogFactsFrom, blogInput, blogPageHtml, BL_STAFF, sampleBlog } from "../../../ts/src/blogview.js";
 import type { BlogPage } from "../../../ts/src/blogview.js";
 import { IdeasHost, ideasBoardHtml, ideasBoardTyped, ideasLinksHtml, ideasSheetHtml, ideasTyped } from "../../../ts/src/ideasview.js";
 import type { BoardFilters } from "../../../ts/src/ideasview.js";
 
 declare const DATA: Build & { site: SiteData; blogArt: { light: string; dark: string } };
-const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/blog", "/blog/lynkpos-sells-at-the-counter-and-online-in-one-place", "/blog/topics/run-the-office", "/feedback", "/about", "/names", "/solutions", "/solutions/merchants", "/how-it-works", "/faq", "/start", "/download", "/newsroom", "/investors", "/careers", "/contact", "/support", "/safety", "/trust", "/trust/security", "/trust/disclosure", "/enterprise", "/enterprise/integrations", "/partners", "/partners/accountants", "/agents", "/suppliers", "/ads", "/hardware", "/download/driver", "/brand", "/roadmap", "/developers/api", "/developers/docs", "/developers/sdks", "/marketplace", "/marketplace/delivery", "/solutions/schools", "/solutions/public-bodies", "/solutions/large-organisations", "/ads/policy", "/hardware/check", "/gps", "/no-such-page"] as const;
-const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string; need: string[]; ask: { q: string; asked: string }; track: { q: string; asked: string }; dev: SiteDevice; yearly: boolean; cleared: number | null } =
-  { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", need: [], ask: { q: "", asked: "" }, track: { q: "", asked: "" }, dev: deviceHere(window), yearly: false, cleared: null };
+const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/blog", "/blog/lynkpos-sells-at-the-counter-and-online-in-one-place", "/blog/topics/run-the-office", "/developers/docs/start", "/developers/docs/errors", "/developers/api/pos", "/feedback", "/about", "/names", "/solutions", "/solutions/merchants", "/how-it-works", "/faq", "/start", "/download", "/newsroom", "/investors", "/careers", "/contact", "/support", "/safety", "/trust", "/trust/security", "/trust/disclosure", "/enterprise", "/enterprise/integrations", "/partners", "/partners/accountants", "/agents", "/suppliers", "/ads", "/hardware", "/download/driver", "/brand", "/roadmap", "/developers/api", "/developers/docs", "/developers/sdks", "/marketplace", "/marketplace/delivery", "/solutions/schools", "/solutions/public-bodies", "/solutions/large-organisations", "/ads/policy", "/hardware/check", "/hardware/guides", "/hardware/order", "/tools/chat-button", "/tools/buy-button", "/verify", "/check", "/check/coverage", "/map/coverage", "/hardware/works-with", "/voting/demo", "/voting/directory", "/voting/oversight", "/voting/security", "/voting/transparency", "/voting/verify", "/availability", "/pricing/compare", "/pos/pricing", "/pos/features/devices", "/tools", "/tools/camera-planner", "/tools/loan-calculator", "/tools/margin-calculator", "/tools/qr-code-maker", "/industries", "/industries/restaurants", "/glossary", "/glossary/margin", "/templates", "/templates/invoice", "/templates/timesheet", "/gps", "/no-such-page"] as const;
+const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string; need: string[]; ask: { q: string; asked: string }; track: { q: string; asked: string }; dev: SiteDevice; compare: string[]; yearly: boolean; cleared: number | null } =
+  { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", need: [], ask: { q: "", asked: "" }, track: { q: "", asked: "" }, dev: deviceHere(window), compare: ["lynkacc", "lynkinv", "lynkcrm"], yearly: false, cleared: null };
+const TOOL: { v: Record<string, string>; asked: Record<string, string> | null; copied?: string } = { v: {}, asked: null };   // the free tools: what is typed and what was last worked out, on this page only
+const REAL: SiteReal = { text: "", asked: null, what: "", where: "", state: "", canSend: !document.documentElement.dataset["hosted"] };   // Is it real? and Report a fake: what is typed, on this page only
+const TPLS = new TemplateDesk(), tplHere = (): TplKind => (DATA.site.templates ?? []).find((y) => y.path === S.path)?.id ?? "invoice";   // the free templates: what is typed, on this page only
+/** The visitor's own country, language and light mode, remembered on this device (catalog/storage.v1.json site_choices), and the Lite web app. */
+const SET = { open: false, choice: "auto" as LiteChoice, facts: deviceFacts(), missing: "" }, KEPT = "lynkomni.site.v1";
+const APP = new LiteApp(() => redraw());
+const PRACTICE = new DemoVote();                                            // the demo vote: worked out on this device, never kept or sent
 const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
 /** The full-screen copy of this page (web/emulators/dist/full/lynkomni-website.html, written by web/build.mjs): the website fills the browser it is opened in,
  *  phone or computer, with no frame or panel, and follows that browser's light or dark setting. */
 const SITE_VIEW = document.documentElement.dataset["view"] === "site";
+/** The published website (tools/publish_site.py): real addresses with the language as their first step, and never a sample post or idea. */
+const HOSTED = document.documentElement.dataset["hosted"] === "path";
+const folderOf = (lang: string): string => (lang === "en" ? "" : LANGUAGE_FOLDERS[lang] ?? lang.toLowerCase());
+let FOLDER = "";                                                      // the language folder of the address now
+const FOLDERS = Object.keys(DATA.i18n).map(folderOf).filter(Boolean), PATHS = new PathWindow(window, () => FOLDER, FOLDERS);
 const siteShape = (): "phone" | "computer" => (window.innerWidth < 760 ? "phone" : "computer");
 let STOP: (() => void) | null = null;
 let DRAWN = "";                                                       // the page last drawn: a choice on it keeps what was already seen
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
-const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
+const icon = (id: string, cls = "ic"): string => `<span class="${cls}" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
 const WAIT = new PageWait();
 /** The website sends nothing on its own: the log stays empty (Notify me keeps its consent and contact in the account, services/waitlist.py). */
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, () => "", t("no_events")); });
 const NEWS = { text: "" };
-const look = (): SiteLook => ({ t, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
+const AD = { why: false, reported: false };
+const redraw = (): void => { const at = $("#screen").scrollTop; draw(); $("#screen").scrollTop = at; };
+const light = () => lightMode(SET.facts, SET.choice);
+const keepSite = (): void => { keepValue(KEPT, JSON.stringify({ lang: S.lang, country: S.country, light: SET.choice })); };
+/** A new language: its words arrive first (the hosted copy fetches them once); when they cannot, the visitor keeps the one they have. */
+async function speak(code: string): Promise<boolean> {
+  const packs = DATA.i18n as Record<string, { native?: string; texts?: Record<string, string> }>, ok = await languageReady(code, packs, (DATA as unknown as { K?: string[] }).K ?? []);
+  SET.missing = ok ? "" : packs[code]?.native ?? code; if (ok) { if (S.lang !== code) CB.restart(); S.lang = code; if (HOSTED) { FOLDER = folderOf(code); history.replaceState(history.state, "", PATHS.outside(S.path)); } }
+  return ok;
+}
+const CB = new SiteChat();                                             // the website's chat: answered on this device, never sent or kept
+setChatPictures(DATA.brand.identity);
+const chatLook = (): ChatLook => ({ t, icon: (id, cls) => icon(id, cls), chip: () => "", clock: (at) => { try { return new Intl.DateTimeFormat(C.locale(), { hour: "numeric", minute: "2-digit" }).format(at); } catch { return ""; } }, reducedMotion: light().on || matchMedia("(prefers-reduced-motion: reduce)").matches });
+const look = (): SiteLook => { const L = lookNow(); L.chat = { button: siteChatButton(CB, L, CHAT), panel: siteChatPanel(CB, L, chatLook(), CHAT, S.online) }; return L; };
+const lookNow = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
-  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, need: S.need, ask: S.ask, track: S.track, dev: S.dev, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
+  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, need: S.need, ask: S.ask, ad: AD, real: REAL, track: S.track, dev: S.dev, vote: PRACTICE.view, tool: TOOL, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
 /** LynkBlog (catalog/blog.v1.json): the blog with its two sample posts, published through the engine from the English words, and the
  *  reader's own choices on its pages. */
 const EN = (k: string): string => W.english(k);
-const BLOGS = sampleBlog(blogFactsFrom(DATA.site), EN);
-const BP: Omit<BlogPage, "L" | "art"> = { site: DATA.site, blog: BLOGS, en: EN, original: false, q: "", asked: null, voted: {}, copied: "", sub: { choice: "weekly", topics: [], done: false, email: "", valid: false, consent: false, tried: false } };
+let BLOGS: LiveBlog | null = null;       // made when the first blog page opens: checking the sample posts is work the home page never waits for
+const blogs = (): LiveBlog => BLOGS ??= HOSTED ? new LiveBlog(BL_STAFF, blogFactsFrom(DATA.site)) : sampleBlog(blogFactsFrom(DATA.site), EN);
+const BP: Omit<BlogPage, "L" | "art"> = { site: DATA.site, get blog() { return blogs(); }, en: EN, original: false, q: "", asked: null, voted: {}, copied: "", sub: { choice: "weekly", topics: [], done: false, email: "", valid: false, consent: false, tried: false } };
 const blogPage = (): BlogPage => Object.assign(BP, { L: look(), art: S.dark ? DATA.blogArt.dark : DATA.blogArt.light }) as BlogPage;
 /** LynkFeedback (FEEDBACK UPDATE, catalog/ideas.v1.json): Suggest an improvement and Rate this service on every product page and the
  *  public ideas board on /feedback, through the one shared part; the visitor is a signed-in sample person. */
-const IH = new IdeasHost("visitor", () => ({ service: IH.service, language: S.lang, country: C.pack().code }), EN, Date.now());
+const IH = new IdeasHost("visitor", () => ({ service: IH.service, language: S.lang, country: C.pack().code }), HOSTED ? undefined : EN, Date.now());
 const FB: BoardFilters = { service: "", status: "", sort: "most_voted", q: "" };
 const services = (): { id: string; name: string }[] => DATA.site.products.map((p) => ({ id: p.family, name: p.name }));
-const serviceName = (f: string): string => DATA.site.products.find((p) => p.family === f)?.name ?? f;
+const serviceName = (f: string): string => DATA.site.products.find((p) => p.family === f)?.name ?? nameById(f) ?? f;
 function feedbackPageHtml(): string {
   const sheet = IH.mode ? `<section class="ws-sec fk-open"><div class="ws-wrap"><div class="fk-sheetwrap">${ideasSheetHtml(IH, t, icon, serviceName)}</div></div></section>` : "";
   return `<section class="ws-hero fk-hero"><div class="ws-wrap"><div class="ws-herotext"><h1 class="ws-display">${esc(t("fk_board"))}</h1><p class="ws-lead">${esc(t("fk_lead"))}</p><div class="ws-ctas"><button type="button" class="ws-primary" data-act="fk:suggest:${esc(FB.service)}">${esc(t("fk_suggest"))}</button><button type="button" class="ws-ghost" data-act="fk:rate:${esc(FB.service)}">${esc(t("fk_rate"))}</button></div></div></div></section>${sheet}<section class="ws-sec"><div class="ws-wrap">${ideasBoardHtml(IH, FB, t, icon, services(), false)}</div></section>`;
@@ -78,6 +117,20 @@ function footer(): string {
     esc, (id) => DATA.icons[id] ?? "", (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), { light: markFor(DATA.brand.places, "web-footer", false, 160).svg, dark: markFor(DATA.brand.places, "web-footer", true, 160).svg },
     (label) => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: NEWS.text }), newsArt(DATA)));
 }
+/** LynkDoc (/developers/docs, its pages and /developers/api/(api)): drawn by ts/src/docsview.ts from the same registers as the APIs. */
+// LynkDoc is this page's later part: nobody waits for it, or downloads it, before opening one of its pages.
+const DOCS = madeLater(() => new (late<typeof DocsView>("DocsView"))()), docsAt = (p: string): string | null => (lateReady() ? late<typeof docAtT>("docAt")(p) : null);
+const docsDue = (p: string): boolean => p.startsWith("/developers/") && !lateReady(); let docsSince = 0;
+/** One of its pages opened before the part is here: a page published ahead stays as it is, otherwise its outline shows and the page follows by itself. */
+function docsWait(el: HTMLElement): string | null {
+  if (!docsSince) { docsSince = Date.now(); whenLate(draw); }
+  wantLate(); if (!DRAWN && el.childElementCount) return null;
+  const left = TIMING.SLOW_AFTER - (Date.now() - docsSince); if (left > 0) window.setTimeout(() => { if (docsDue(S.path)) draw(); }, left + 5);
+  return `<div class="ws-sec" data-due><div class="ws-wrap">${skeletonHtml("text", t("loading"), 6)}${left > 0 ? "" : `<p class="ph-slow" role="status">${esc(t("ph_slow"))} <button type="button" class="ws-secondary" data-act="${PAGE_RETRY}">${esc(t("action_retry"))}</button></p>`}</div></div>`;
+}
+const docsHost = (): DocsHost => ({ t: (k, v) => t(k, v), lang: S.lang, act: "dx:", go: (id, label) => link(id.startsWith("api/") ? `/developers/${id}` : `/developers/docs/${id}`, esc(label)) });
+DATA.site.docs = (path, w) => { const id = docsAt(path); if (!id) return null; const p = late<typeof docPageT>("docPage")(id, w); return { title: p.title, about: p.blocks.find((b) => b.kind === "line")?.text ?? w("ws_dc_lead") }; };
+const docsHtml = (path: string): string | null => { const id = docsAt(path); return id || path === "/developers/docs" ? docsFrameHtml(DATA.site, look(), path, id ? DOCS.page(docsHost(), id) : DOCS.home(docsHost())) : null; };
 function facts(): void {
   const f = S.path.startsWith("/blog") ? { ...pageFacts(DATA.site, S.path, S.lang, t), ...blogFacts(blogPage(), S.path) } : pageFacts(DATA.site, S.path, S.lang, t);
   const here = DATA.site.products.find((p) => p.page === S.path);
@@ -87,9 +140,10 @@ function facts(): void {
   $("#factsHead").textContent = t("ws_facts");
 }
 function draw(): void {
-  const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); if (light().on) el.setAttribute("data-mode", "lite"); else el.removeAttribute("data-mode");
+  const due = docsDue(S.path) ? docsWait(el) : ""; if (due === null) return;
   STOP?.();                                                         // the content waits; the header stays
-  const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${S.path === "/feedback" ? feedbackPageHtml() : ((S.path.startsWith("/blog") ? blogPageHtml(blogPage(), S.path) : null) ?? sitePageHtml(DATA.site, look(), S.path) + productIdeas())}</main>`;
+  const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${due ? due : S.path === "/feedback" ? feedbackPageHtml() : ((S.path.startsWith("/blog") ? blogPageHtml(blogPage(), S.path) : docsHtml(S.path)) ?? sitePageHtml(DATA.site, look(), S.path) + productIdeas())}</main>`;
   // The footer stays where it is while only the header and the page change (speed budget: a tap never lays the footer out again);
   // a new language, theme or country draws everything.
   const page = el.querySelector<HTMLElement>(":scope > .ws-page"), live = page?.querySelector<HTMLElement>(":scope > footer.mainfoot"), liveKey = `${S.lang}|${S.dark}|${C.pack().code}`;
@@ -99,7 +153,8 @@ function draw(): void {
     page.insertBefore(tpl.content, live);
   } else { el.innerHTML = `<div class="ws-page">${top}${footer()}</div>`; FOOT.live = liveKey; }
   const again = DRAWN === `${S.path}|${S.lang}|${S.dark}`; DRAWN = `${S.path}|${S.lang}|${S.dark}`;
-  STOP = wireSiteMotion({ root: el, scroller: el, still: () => false, locale: () => C.locale(), again,
+  if (HOSTED && FOLDER) for (const a of el.querySelectorAll<HTMLAnchorElement>("a[href^='/']")) { const h = a.getAttribute("href") ?? "/"; if (PATHS.inside(h) === h) a.setAttribute("href", PATHS.outside(h)); }   // links to copy or open in a new tab keep the language
+  STOP = wireSiteMotion({ root: el, scroller: el, still: () => light().on, locale: () => C.locale(), again,
     onDemoTick: () => {                                               // the walkthrough moves to the next device; only it is redrawn
       if (S.trying) return;
       S.device = DEVICES_ORDER[(DEVICES_ORDER.indexOf(S.device) + 1) % DEVICES_ORDER.length] ?? "phone";
@@ -121,7 +176,8 @@ function draw(): void {
  *  its own in-memory history with the browser bar's Back, Forward and Reload, Alt with the arrows and the mouse's buttons. */
 let TRAIL: BrowserTrail;
 function open(path: string, scroll: number): void {
-  S.path = path; S.menu = false; S.trying = false; S.offline = false; S.device = "phone"; S.cleared = null; draw();
+  TOOL.v = {}; TOOL.asked = null; TOOL.copied = ""; Object.assign(REAL, { text: "", asked: null, what: "", where: "", state: "" });
+  S.path = path; S.menu = false; SET.open = false; CB.open = false; S.trying = false; S.offline = false; S.device = "phone"; S.cleared = null; draw();
   $("#main")?.focus({ preventScroll: true });
   restoreScroll(scroll);
 }
@@ -134,7 +190,7 @@ function restoreScroll(to: number): void {
   el.addEventListener("wheel", () => { RESTORE += 1; }, { once: true, passive: true });   // the person scrolls: their place wins
 }
 function go(path: string): void {
-  if (path === S.path && !S.menu) { $("#screen").scrollTop = 0; return; }
+  if (path === S.path && !S.menu && !SET.open && !CB.open) { $("#screen").scrollTop = 0; return; }
   if (TRAIL.go("page", path).did === "refused") return;
   open(path, 0);
 }
@@ -148,26 +204,59 @@ function act(a: string): void {
   const [k = "", v = "", x = ""] = a.split(":");
   if (k === "bl") { if (blogAct(blogPage(), S.path, a)) { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
   if (k === "fk") { IH.act(a, Date.now()); if ((v === "suggest" || v === "rate") && x) FB.service = x; if (S.path !== "/feedback" && IH.mode) { go("/feedback"); return; } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; return; }
+  if (k === "dx") { const keep = $("#screen").scrollTop, r = DOCS.act(docsHost(), docsAt(S.path), a.slice(3)); if (r?.copy !== undefined) void navigator.clipboard?.writeText(r.copy).catch(() => undefined); if (r?.file) late<typeof docsKeepT>("docsKeep")(r.file); draw(); $("#screen").scrollTop = keep; return; }
   if (k === "support") { IH.close(); go("/support"); return; }
+  if (k === "ad") { if (v === "why") AD.why = !AD.why; else if (v === "report") AD.reported = true; redraw(); return; }   // the sample ad on /ads: nothing is counted or sent
   if (k !== "site") return;
-  if (v === "menu") { S.menu = !S.menu; if (S.menu) TRAIL.openPopup("menu"); else TRAIL.closedPopup(); }
+  if (v === "menu") { if (SET.open || CB.open) { SET.open = false; CB.open = false; TRAIL.closedPopup(); } S.menu = !S.menu; if (S.menu) TRAIL.openPopup("menu"); else TRAIL.closedPopup(); }
   else if (v === "try") S.trying = true;
   else if (v === "device" && (x === "phone" || x === "tablet" || x === "computer")) { S.device = x; S.trying = true; }
   else if (v === "offline") S.offline = !S.offline;
-  else if (v === "calc") S.calc = Number(x) || 2;
+  else if (v === "calc") S.calc = x === "0" ? 0 : Number(x) || 2;
   else if (v === "group") S.group = x;
   else if (v === "ask") S.ask = { q: S.ask.q, asked: S.ask.q.trim().slice(0, 200) };            // the product question box: answered on the page, never kept or sent
   else if (v === "track") S.track = { q: S.track.q, asked: S.track.q.trim().slice(0, 200) };   // the Track box: only the form of the number is checked here
   else if (v === "dev" && (x === "small" || x === "phone" || x === "tablet" || x === "large")) S.dev = { ...S.dev, size: x };   // Will It Work?: worked out here, never sent
   else if (v === "dev" && (x === "touch" || x === "keys" || x === "camera" || x === "sound")) S.dev = { ...S.dev, [x]: !S.dev[x] };
   else if (v === "need" && x) S.need = S.need.includes(x) ? S.need.filter((f) => f !== x) : [...S.need, x];   // the plan finder: tick or untick a service
+  else if (v === "cmp" && x) S.compare = S.compare.includes(x) ? S.compare.filter((f) => f !== x) : S.compare.length < 3 ? [...S.compare, x] : S.compare;   // Compare Products: at most three
+  else if (v === "tpl") {
+    const kind = tplHere();
+    if (x === "out") { if (TPLS.doc) deliverOutput(TPLS.doc, (a.split(":")[3] ?? "print") as OutputKind); return; }
+    if (x === "g") TPLS.press(kind, a.split(":").slice(3).join(":"));
+    else { const nf = (n: number, places: number, exact: boolean): string => { try { return new Intl.NumberFormat(C.locale(), { minimumFractionDigits: exact ? places : 0, maximumFractionDigits: places }).format(n / 10 ** places); } catch { return String(n / 10 ** places); } };
+      TPLS.make(kind, t, t(["delivery_note", "payslip", "timesheet"].includes(kind) ? `ws_tp_${kind}` : `ws_gl_${kind}`), { lang: S.lang, dir: W.dir(), fmt: nf, currency: C.pack().currency ?? "" }); }
+  }
+  else if (v === "real") {                                             // checked here and never sent; only Report a fake goes to the safety desk
+    if (x === "check") REAL.asked = REAL.text.trim(); else if (x === "what") REAL.what = a.split(":")[3] ?? "";
+    else REAL.state = REAL.what && REAL.where.trim() ? "sent" : "bad";
+  }
+  else if (v === "copy") { TOOL.copied = x; void navigator.clipboard?.writeText(document.getElementById(`wsCopy_${x}`)?.textContent ?? "").catch(() => { TOOL.copied = ""; }); }
+  else if (v === "tool") { TOOL.asked = { ...TOOL.v }; TOOL.copied = ""; }
+  else if (v === "vote") {
+    const redraw = (): void => { if (!S.path.startsWith("/voting/")) return; const at = $("#screen").scrollTop; draw(); $("#screen").scrollTop = at; };
+    if (x === "pick") PRACTICE.pick(Number(a.split(":")[3])); else if (x === "again") PRACTICE.again(); else if (x === "relock") PRACTICE.relock();
+    else { const work = x === "lock" ? PRACTICE.lock() : x === "device" ? PRACTICE.device() : x === "cast" ? PRACTICE.cast() : x === "count" ? PRACTICE.count() : x === "check" ? PRACTICE.verify(false) : x === "change" ? PRACTICE.verify(true) : null; if (work) PRACTICE.run(work, redraw); return; }
+  }
   else if (v === "period") S.yearly = x === "year";
   else if (v === "clear") S.cleared = clearMySettings();                         // Clear my settings: only the visitor's own choices on this device
   else if (v === "app") return;                                                   // Open LynkOmni leaves the website for the app: its own emulators
   else if (v === "notify" && x && !S.notified.includes(x)) S.notified.push(x);   // told once: consent and contact live in the account (services/waitlist.py)
-  else if (v === "globe") { document.querySelector<HTMLElement>('[data-ctl="lang"] select, #panel select')?.focus(); return; }
+  else if (v === "chat") {                                                          // the website's chat: one pop-up at a time
+    if (S.menu || SET.open) { S.menu = false; SET.open = false; TRAIL.closedPopup(); }
+    CB.toggle(lookNow()); if (CB.open) TRAIL.openPopup("chat"); else TRAIL.closedPopup();
+    redraw(); chatEnd(); document.querySelector<HTMLElement>(CB.open ? "#wsChat input" : ".ws-chatbtn")?.focus(); return;
+  }
+  else if (v === "cb") {
+    if (x === "send" || x === "sendmasked") { if (!CB.send(DATA.site, lookNow(), CHAT, x === "sendmasked")) { document.getElementById("chIn")?.focus(); return; } } else if (x === "choice") CB.choose(lookNow(), a.split(":")[4] ?? ""); else if (x === "edit") CB.warning = [];
+    redraw(); chatEnd(); document.getElementById("chIn")?.focus(); return;
+  }
+  else if (v === "globe") { if (S.menu || CB.open) { S.menu = false; CB.open = false; TRAIL.closedPopup(); } SET.open = !SET.open; SET.missing = ""; if (SET.open) TRAIL.openPopup("settings"); else TRAIL.closedPopup(); redraw(); document.querySelector<HTMLElement>(SET.open ? "#wsSet button" : ".ws-globe")?.focus(); return; }
+  else if (v === "lite") { SET.choice = liteChoice(x); keepSite(); }
+  else if (v === "install") { void APP.install(); return; }
   const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep;       // a choice on the page keeps the place on it
 }
+const chatEnd = (): void => { const el = document.getElementById("wsChat"); if (el) chatToEnd(el); };
 function fit(): void {
   if (SITE_VIEW) { document.documentElement.style.setProperty("--fit", "1"); return; }
   fitToWidth($("#rig"), S.shown === "phone" ? (S.turn === "sideways" ? 860 : 420) : 1280);
@@ -184,26 +273,38 @@ function main(): void {
     try { S.dark = matchMedia("(prefers-color-scheme: dark)").matches; } catch { /* the light theme */ }
     addEventListener("resize", () => { const was = S.shown; S.shown = siteShape(); if (TRAIL) TRAIL.trail.device = S.shown === "phone" ? "phone" : "computer"; if (was !== S.shown && S.menu) TRAIL.closedPopup(); if (was !== S.shown) S.menu = false; draw(); });
   }
-  TRAIL = new BrowserTrail(HISTORY_RULES, SITE_VIEW ? new HashWindow(window) : new MemoryWindow("/"), {
+  { const f = /^\/([^/]+)/.exec(location.pathname)?.[1] ?? ""; if (HOSTED && FOLDERS.includes(f)) FOLDER = f; }
+  TRAIL = new BrowserTrail(HISTORY_RULES, HOSTED ? PATHS : SITE_VIEW ? new HashWindow(window) : new MemoryWindow("/"), {
     show: (path, state) => open(path, typeof state["scroll"] === "number" ? state["scroll"] : 0),
     view: () => ({ scroll: $("#screen").scrollTop }),
-    closePopup: () => { S.menu = false; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; },
+    closePopup: () => { S.menu = false; SET.open = false; CB.open = false; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; },
   }, { device: S.shown === "phone" ? "phone" : "computer", keys: !SITE_VIEW });
   S.path = TRAIL.trail.here.address;
-  panel(); draw(); fit();
+  let kept: { lang?: string; country?: string; light?: string } = {};
+  try { kept = JSON.parse(keptValue(KEPT) ?? "{}") as typeof kept; } catch { /* unreadable: the usual start */ }
+  SET.choice = liteChoice(kept.light); if (kept.country && DATA.packs[kept.country]) S.country = kept.country;
+  const start = (): void => { panel(); draw(); fit(); void APP.start(); void freeSpace().then((mb) => { if (mb === undefined) return; const was = light().on; SET.facts = { ...SET.facts, storage_mb: mb }; if (light().on !== was) redraw(); }); };
+  // the published page speaks the language of its address; only the installed app opens in the language the person chose
+  const byAddress = Object.keys(DATA.i18n).find((l) => folderOf(l) !== "" && folderOf(l) === FOLDER), mine = kept.lang && kept.lang in DATA.i18n ? kept.lang : "en";
+  const own = HOSTED ? byAddress ?? (matchMedia("(display-mode: standalone)").matches ? mine : "en") : mine;
+  if (own !== "en" && liteFiles()) void speak(own).then((ok) => { if (ok || !HOSTED) start(); });   // no words, no internet: the page as it was published stays
+  else { S.lang = own; start(); }
   document.addEventListener("click", (e) => {
+    if (HOSTED && (e.ctrlKey || e.metaKey || e.shiftKey)) return;      // a new tab is the browser's own business
     const g = (e.target as HTMLElement).closest<HTMLElement>("[data-go]");
     if (g) { e.preventDefault(); go(g.dataset["go"] ?? "/"); return; }
     const f = (e.target as HTMLElement).closest<HTMLAnchorElement>("footer.mainfoot a[href^='/']");   // the footer's own pages open on the website
-    if (f) { e.preventDefault(); const [path = "/", part] = (f.getAttribute("href") ?? "/").split("#"); go(path); if (part) document.getElementById(part)?.scrollIntoView({ block: "start" }); return; }
+    if (f) { e.preventDefault(); const [path = "/", part] = PATHS.inside(f.getAttribute("href") ?? "/").split("#"); go(path); if (part) document.getElementById(part)?.scrollIntoView({ block: "start" }); return; }
     const h = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-hist]");
     if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") TRAIL.back(); else if (w === "forward") TRAIL.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");
   });
-  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k === "site:ask") S.ask.q = el.value; else if (k === "site:track") S.track.q = el.value; else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k.startsWith("dx:") && k !== "dx:code") { if (DOCS.input(docsHost(), k.slice(3), el.value) === "found") $("#dxFound").innerHTML = DOCS.found(docsHost()); } else if (k === "site:ask") S.ask.q = el.value; else if (k === "chat") CB.draft = el.value; else if (k === "site:real:text") REAL.text = el.value; else if (k === "site:real:where") REAL.where = el.value; else if (k === "site:track") S.track.q = el.value; else if (k.startsWith("site:tpl:v:")) TPLS.v[k.slice(11)] = el.value; else if (k.startsWith("site:tpl:g:")) TPLS.grid(tplHere()).input(k.slice(11), el.value); else if (k.startsWith("site:tool:")) TOOL.v[k.slice(10)] = el.value; else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
+  document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, w = el.dataset?.["set"]; if (w === "country") { S.country = el.value; keepSite(); panel(); redraw(); } else if (w === "languages") void speak(el.value).then((ok) => { if (ok) { keepSite(); panel(); } redraw(); document.getElementById("wsSetLang")?.closest("label")?.querySelector("button")?.focus(); }); });
+  document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset?.["in"] === "dx:code" && DOCS.input(docsHost(), "code", el.value) === "draw") { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, k = el.dataset?.["in"] ?? ""; if (k === "fk:svc" || k === "fk:st" || k === "fk:sort") { if (k === "fk:svc") FB.service = el.value; else if (k === "fk:st") FB.status = el.value; else FB.sort = el.value as BoardFilters["sort"]; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });   // typing on the blog is kept without drawing again
-  document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && (el.dataset?.["in"] === "bl:q" || el.dataset?.["in"] === "bl:ask")) { e.preventDefault(); act(el.dataset["in"] === "bl:q" ? "bl:search" : "bl:ask"); return; } if (e.key === "Enter" && (el.dataset?.["in"] === "site:ask" || el.dataset?.["in"] === "site:track")) { e.preventDefault(); act(el.dataset["in"]!); return; } });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.menu) { e.preventDefault(); act("site:menu"); document.querySelector<HTMLElement>(".ws-menubtn")?.focus(); } });   // Escape closes the menu (102.6)
+  document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && (el.dataset?.["in"] === "bl:q" || el.dataset?.["in"] === "bl:ask")) { e.preventDefault(); act(el.dataset["in"] === "bl:q" ? "bl:search" : "bl:ask"); return; } if (e.key === "Enter" && el.dataset?.["in"] === "dx:ask") { e.preventDefault(); act("dx:ask"); return; } if (e.key === "Enter" && el.dataset?.["in"] === "chat") { e.preventDefault(); act("site:cb:send"); return; } if (e.key === "Enter" && (el.dataset?.["in"] === "site:ask" || el.dataset?.["in"] === "site:track")) { e.preventDefault(); act(el.dataset["in"]!); return; } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && SET.open) { e.preventDefault(); act("site:globe"); } else if (e.key === "Escape" && CB.open) { e.preventDefault(); act("site:chat"); } else if (e.key === "Escape" && S.menu) { e.preventDefault(); act("site:menu"); document.querySelector<HTMLElement>(".ws-menubtn")?.focus(); } });   // Escape closes the menu (102.6)
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fit(); });
   $("#cShown").addEventListener("change", (e) => { S.shown = (e.target as HTMLSelectElement).value === "phone" ? "phone" : "computer"; if (S.menu) TRAIL.closedPopup(); TRAIL.trail.device = S.shown; S.menu = false; draw(); fit(); });
 }

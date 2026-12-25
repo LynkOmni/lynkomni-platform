@@ -243,9 +243,10 @@ class PartnerHub(unittest.TestCase):
         with self.assertRaises(PermissionError):
             self.hub.start("x", "cashier", "pawapay", "momo_mtn", "RW")
 
-    def test_provider_without_a_ready_connector_says_so(self):
-        cid = self.hub.start("ana", "partner_manager", "wave", "momo_mtn", "SN")["connection"]
-        self.assertEqual(self.hub.test("ana", "partner_manager", cid)["detail"], "needs_connector")
+    def test_provider_without_a_ready_connector_is_connected_by_its_own_way(self):
+        r = self.hub.start("ana", "partner_manager", "wave", "momo_mtn", "SN")
+        self.assertEqual(r["keys_needed"], ["base_url", "test_path", "secret_key"])
+        self.assertEqual(self.hub.test("ana", "partner_manager", r["connection"]), {"ok": False, "detail": "keys_missing", "missing": r["keys_needed"]})
 
 
 if __name__ == "__main__":

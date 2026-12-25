@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "876da427710ca68a4c1366124e7159c342851ce443448c5e40a7bcb765fc6a9c",
+ "source_sha256": "e43da23e77ab65818d85adf05733c812548d5d9b05f83e3c4ff9e48af023764a",
  "texts": {
   "lb_add": "Huk partita yapay",
   "lb_all": "Llapan rimanakuykuna",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Llamkaq huñuykita invitay, sapa runam kikinpa PIN nisqanwan yaykun.",
   "lb_s1_p1": "Kunanqa sapa tiendam mostradorpi, internetpipas huk chiqasmanta qhatuyta atin. Cajapi qhatuypas, Storefront nisqaykimanta pidiypas kaqlla ruruykunata, kaqlla chaninkunata, kaqlla waqaychasqakunata llamk'achinku, chayrayku manam imapas iskay kutita qillqakunchu.",
   "lb_s1_p2": "Internet chinkaptinqa, cajaqa llamkayta qatin. Rantikuykunaqa aparatopi allinta suyanku, tinkiy kutimuqtinmi apachikun. Manam imapas chinkanchu, manataq pipas mostradorpi suyanchu.",
-  "lb_s1_p3": "Plankunaqa mana qullqiyuqmanta qallarin. Achka tiendakunapa akllasqan planmi kaypi rikukun, chanin sinriykumanta chaypachalla ñawinchasqa, chayrayku kay qillqasqaqa manam hayk'aqpas mawk'a chaninta rikuchinchu.",
+  "lb_s1_p3": "Plankunaqa mana qullqiyuqmanta qallarin. Huk planpa chaninmi kaypi rikukun, chanin sinriykumanta chaypachalla ñawinchasqa, chayrayku kay qillqasqaqa manam hayk'aqpas mawk'a chaninta rikuchinchu.",
   "lb_s1_title": "LynkPOS mostradorpi, internetpipas huk chiqaspi qhatun",
   "lb_s2_desc": "Sapa qhatuy, factura, pagopas LynkAcc nisqaman kikinmanta yaykun, allin cuentaman, librokunayki listo kanankupaq qampas listo kaptiyki.",
   "lb_s2_h1": "Imaraykum allin",

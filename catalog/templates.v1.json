@@ -203,6 +203,9 @@
   "storefront_orders": {
    "template": "list"
   },
+  "storefront_pay_links": {
+   "template": "list"
+  },
   "storefront_stock": {
    "template": "list"
   },
@@ -460,13 +463,16 @@
   "campaigns": {
    "template": "list"
   },
+  "suggestions": {
+   "template": "settings"
+  },
+  "developers": {
+   "template": "list"
+  },
   "protect": {
    "template": "list"
   },
   "shipments": {
-   "template": "list"
-  },
-  "bookings": {
    "template": "list"
   },
   "driving": {
@@ -478,8 +484,8 @@
   "flying": {
    "template": "list"
   },
-  "suggestions": {
-   "template": "settings"
+  "bookings": {
+   "template": "list"
   }
  },
  "places": {
@@ -527,11 +533,15 @@
   "support-page": "page",
   "safety-page": "page",
   "guard-patrol-phone": "device",
+  "shop-page": "page",
+  "health-clinic": "device",
+  "health-pharmacy": "device",
+  "health-laboratory": "device",
+  "health-my": "page",
   "booking-front-desk": "device",
   "booking-ticket-checker": "device",
   "booking-check-in-kiosk": "device",
   "booking-arrivals-board": "device",
-  "shop-page": "page",
   "booking-page": "page"
  },
  "frames": {

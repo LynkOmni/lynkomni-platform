@@ -79,9 +79,9 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-23",
-   "fingerprint": "d3c40df133f93fb568f75917e93b8b67c725cff6eabd2c088a8c984135a5ba8d",
-   "retranslated": 3,
+   "date": "2026-12-24",
+   "fingerprint": "b36c0198a277a1143f601f2be6b188f06dd19aedd861f83b25e4618f9364b145",
+   "retranslated": 0,
    "texts": 311
   },
   "blog-desk": {
@@ -303,10 +303,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-22",
-   "fingerprint": "eb1b7cde842ed489077f1589d0cedb4cfafa08d890fd1bb01ef26e1ffc11a196",
-   "retranslated": 16,
-   "texts": 791
+   "date": "2026-12-24",
+   "fingerprint": "e1735a3945e624f683d5ae12ade772522405a3c129de16377b1674ed667cd943",
+   "retranslated": 5,
+   "texts": 799
   },
   "mesh-relay": {
    "checks": [
@@ -335,6 +335,34 @@
    "fingerprint": "2b129c7b2d02e6aba8c665db226d7689df0a9bb6e14a6e1c767553a66422b9a4",
    "retranslated": 4,
    "texts": 41
+  },
+  "nameinfo": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-24",
+   "fingerprint": "93e615d6778f04f321e5f57a327205fd6899c62ccb2b469b29c9584852b9f755",
+   "retranslated": 5,
+   "texts": 65
+  },
+  "names": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-24",
+   "fingerprint": "acb99720a4579d6d91e0077c6e7131cff401b7d5186e2cc9d59ab05eadb3221d",
+   "retranslated": 1,
+   "texts": 86
   },
   "navigation": {
    "checks": [
@@ -387,10 +415,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-23",
-   "fingerprint": "960a5231e32fbbe009bb8d104104954f11df9c5ac0c5325693e04b00f7b97b6b",
-   "retranslated": 0,
-   "texts": 218
+   "date": "2026-12-24",
+   "fingerprint": "decf6492391a24aa1b560b622edfacea82f9568c8e42e3457aed980fc665cd81",
+   "retranslated": 63,
+   "texts": 298
   },
   "permissions": {
    "checks": [
@@ -420,6 +448,20 @@
    "retranslated": 0,
    "texts": 29
   },
+  "plans": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-24",
+   "fingerprint": "d5995d71ed524e3aa9a3d0d43adf1bb8a2efcd1b52a8626597cb92a2ebbeb8c0",
+   "retranslated": 13,
+   "texts": 735
+  },
   "portal": {
    "checks": [
     "counts",
@@ -429,10 +471,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-22",
-   "fingerprint": "8252b6644ba9f4e59b606d4e100bf597be804fa440b2c26f377cf805bd52b13c",
-   "retranslated": 2,
-   "texts": 307
+   "date": "2026-12-24",
+   "fingerprint": "e9918ae0eb6ca5bfe72c771f9b311486bc24c31b004b0da4273321d69202ce8c",
+   "retranslated": 6,
+   "texts": 406
   },
   "pos": {
    "checks": [
@@ -443,10 +485,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-22",
-   "fingerprint": "58cbce34d78b33c0bf49f7e37a1ef2fd8f43148bd9764b58454d24d9e3e06e74",
-   "retranslated": 9,
-   "texts": 515
+   "date": "2026-12-24",
+   "fingerprint": "480dedb409023a7538bc9adddb523169a49c78e1a67a509fac2ee1a4154c927e",
+   "retranslated": 4,
+   "texts": 521
   },
   "pos-terminal": {
    "checks": [
@@ -514,9 +556,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "01d8ac839f2486c259250756084fa11251abf66232fb10a4a9bf2b1086247744",
-   "retranslated": 1,
-   "texts": 1493
+   "fingerprint": "be274087c87ea173f3bc7020abf3dfadaeeabb3226b84b4fd19386f26fc91cef",
+   "retranslated": 28,
+   "texts": 1571
   },
   "status-page": {
    "checks": [
@@ -528,9 +570,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "c9fb5c9861f8829e6ecc631acd4f8ab697274944601bc47e66ee2bf51bcc3102",
+   "fingerprint": "4367d1c8d77a38e7866d9a71b3c2e807a77a85bfb6a8ef7a479e075068d2bc36",
    "retranslated": 0,
-   "texts": 90
+   "texts": 102
   },
   "stock-scanner": {
    "checks": [
@@ -598,9 +640,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "caa402f5121d7dfa4ba729dadef411d81d4441a4e688e0887ed82b3b0052e1a2",
-   "retranslated": 1,
-   "texts": 285
+   "fingerprint": "32c791c2a69ca65e739c7d4c15afa7cff241b97bcb5d1816d8915f029fec8b96",
+   "retranslated": 21,
+   "texts": 306
   },
   "vcard-card": {
    "checks": [

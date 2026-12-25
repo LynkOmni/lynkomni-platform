@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Afectează",
   "stu_all_normal": "Toate serviciile funcționează normal.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Am reînnoit certificatul și am verificat fiecare regiune.",
   "stu_x_effect": "Conectările noi au eșuat. Dispozitivele deja conectate au continuat să funcționeze.",
   "title": "Pagina de stare a serviciilor",
-  "stu_mine": "Ce urmăriți"
+  "stu_mine": "Ce urmăriți",
+  "stu_sc_title": "Cât de bine ne ținem promisiunile",
+  "stu_sc_note": "Numărat de sistem, niciodată scris de mână. Contează doar promisiunile ajunse la termen, iar o lună ratată rămâne aici.",
+  "stu_sc_m_support": "O persoană răspunde la timp unei cereri de asistență",
+  "stu_sc_m_safety": "O persoană verifică la timp o sesizare de siguranță",
+  "stu_sc_m_wrong": "Un răspuns greșit este verificat la timp",
+  "stu_sc_m_review": "Ce s-a întâmplat se publică la timp",
+  "stu_sc_working": "Serviciile noastre funcționau",
+  "stu_sc_kept": "{kept} din {n} respectate ({percent}%)",
+  "stu_sc_few": "Mai puțin de 5, deci nu se arată nicio cifră",
+  "stu_sc_none": "Nimic nu a ajuns la termen",
+  "stu_sc_more": "Arată lunile anterioare",
+  "stu_sc_less": "Arată doar luna aceasta"
  }
 }

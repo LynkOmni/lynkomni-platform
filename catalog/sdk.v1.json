@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "agreed": "owner, 23 December 2026 (leaders assigned) and 16 December 2026 (beat the leader, blueprint 112); built by lane M1 in section 11",
+ "rule": "LynkSDK is one kit for each language, all with the same behaviour and no other package needed. The lists of APIs, records and fields inside every kit are written by tools/sdk_kits.py from the same registers the APIs run on. A kit is for a server or a till, never for a page or an app in a customer's hands: a key is a secret. The numbers here are the kits' own and the same in every language.",
+ "kit_version": "1.0.0",
+ "kits": [
+  {"id": "csharp", "name": "C#", "files": ["LynkOmni.cs"], "needs": ".NET 8"},
+  {"id": "go", "name": "Go", "files": ["lynkomni.go", "go.mod"], "needs": "Go 1.24"},
+  {"id": "java", "name": "Java", "files": ["LynkOmni.java"], "needs": "Java 17"},
+  {"id": "javascript", "name": "JavaScript", "files": ["lynkomni.mjs", "lynkomni.d.mts"], "needs": "Node.js 20"},
+  {"id": "php", "name": "PHP", "files": ["lynkomni.php"], "needs": "PHP 8.1"},
+  {"id": "python", "name": "Python", "files": ["lynkomni.py", "lynkomni.pyi"], "needs": "Python 3.10"},
+  {"id": "ruby", "name": "Ruby", "files": ["lynkomni.rb"], "needs": "Ruby 3.0"}
+ ],
+ "tries": 4,
+ "first_wait_ms": 500,
+ "longest_wait_ms": 8000,
+ "longest_told_wait_s": 60,
+ "timeout_s": 30,
+ "kept_answers": 100,
+ "retry_status": [429, 500, 502, 503, 504],
+ "retry_codes": ["repeat_running"],
+ "never_retry_codes": ["coming_soon", "day_used_up", "agent_day", "rule_day"],
+ "says": {
+  "no_connection": ["LynkOmni could not be reached.", "Check the connection. A change can be put in the outbox and sent later."],
+  "not_whole": ["Only whole numbers are sent.", "Write money in its smallest unit and quantities in thousandths."],
+  "no_key": ["There is no key.", "Put the key in LYNKOMNI_KEY."],
+  "bad_notice": ["This notice was not signed by LynkOmni, or it is too old.", "Refuse it. Check that the secret and the untouched body are used."],
+  "not_this_way": ["These records cannot be used that way.", "Look at the permission's page in the documentation."],
+  "bad_answer": ["The answer could not be read.", "Try again. A change is safe to send again."]
+ }
+}

@@ -113,7 +113,11 @@
    ],
    "step": 11,
    "text": "Support access across tenants only with approval, a time limit, a reason, strong sign-in and a tamper-evident record",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/trustlive.ts",
+    "marker": "askSupport("
+   }
   },
   {
    "id": "MDM-001",
@@ -1189,7 +1193,11 @@
    ],
    "step": 11,
    "text": "Country packs switched on only after review; regulatory change register",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/golivelive.ts",
+    "marker": "switchOn("
+   }
   },
   {
    "id": "AI-001",
@@ -1288,7 +1296,11 @@
    ],
    "step": 11,
    "text": "Multi-factor sign-in, single sign-on, staff directory sync, role and attribute policies, OWASP ASVS 5.0 as reference",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/trustlive.ts",
+    "marker": "requireSso("
+   }
   },
   {
    "id": "API-001",
@@ -1305,7 +1317,11 @@
    ],
    "step": 11,
    "text": "Versioned APIs, signed webhooks with retries, sandbox and developer portal",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/hooklive.ts",
+    "marker": "deliver("
+   }
   },
   {
    "id": "DAT-001",
@@ -1353,7 +1369,11 @@
    ],
    "step": 11,
    "text": "Migration with mapping, control totals, rehearsal, cutover and parallel run",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/golivelive.ts",
+    "marker": "rehearse("
+   }
   },
   {
    "id": "TST-001",
@@ -1381,7 +1401,11 @@
    ],
    "step": 11,
    "text": "Recovery point and time targets proven by a timed restore",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/golivelive.ts",
+    "marker": "class LiveRestore"
+   }
   },
   {
    "id": "EXT-001",
@@ -1397,7 +1421,11 @@
    ],
    "step": 11,
    "text": "Own fields and governed own objects, configuration moved between environments with approval",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/shapelive.ts",
+    "marker": "putBack("
+   }
   },
   {
    "id": "IND-001",
@@ -1411,7 +1439,11 @@
    ],
    "step": 11,
    "text": "Industry packs: manufacturing, retail, construction, services, nonprofit, agriculture",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/shapelive.ts",
+    "marker": "addPack("
+   }
   },
   {
    "id": "C360-001",
@@ -1888,7 +1920,11 @@
    ],
    "step": 11,
    "text": "CRM APIs, webhooks and marketplace review",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/hooklive.ts",
+    "marker": "decide("
+   }
   },
   {
    "id": "IND-002",
@@ -1898,7 +1934,11 @@
    "doors": [],
    "step": 11,
    "text": "CRM industry packs with configurable templates",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/shapelive.ts",
+    "marker": "onLive"
+   }
   },
   {
    "id": "INT-001",
@@ -1935,7 +1975,11 @@
    ],
    "step": 11,
    "text": "CRM migration of accounts, contacts, leads, deals, activities, cases, campaigns and consent with reconciliation",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/golivedoors.ts",
+    "marker": "gvCrmDoor("
+   }
   }
  ],
  "tasks": [
@@ -3525,8 +3569,8 @@
     "API-002",
     "NFR-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_plt01.test.ts; project doc claude/lynkomni-plt01-test.md"
   },
   {
    "id": "BLG-01",
@@ -10529,6 +10573,2456 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
+  },
+  {
+   "id": "STK-03",
+   "title": "Supplier account",
+   "does": "A supplier uploads its catalogue for an agreement, ships an order in parts and turns it into invoices, and two suppliers bid in a live reverse auction that ends in an award; first on LynkStock alone, then joined with LynkAcc's incoming bills",
+   "products": [
+    "lynkstock",
+    "lynkacc"
+   ],
+   "passes": "Nothing joins while one catalogue row is wrong; an invoice never exceeds what was shipped and waits for the accepted goods; a supplier sees only its own rank; the bill posts exactly once and is approved by someone else",
+   "step": 11,
+   "proves": [
+    "PRC-001",
+    "PRC-002"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_stk03.test.ts; project doc claude/lynkomni-stk03-test.md"
+  },
+  {
+   "id": "GRW-02",
+   "title": "The right time for each customer",
+   "does": "A launch to 2,000 people in three time zones, best hours from what they opened before, a tenth sent at once to compare, and fewer messages to people who stopped opening",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Nothing in anyone's quiet hours; best time only a labelled suggestion inside consent and caps; too few people is said, never judged",
+   "step": 11,
+   "proves": [
+    "MKT-002",
+    "MKT-003"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_grw02.test.ts; project doc claude/lynkomni-grw02-test.md"
+  },
+  {
+   "id": "GRW-03",
+   "title": "A launch through live channels on a bad day",
+   "does": "5,000 emails and 500 texts while the main partner refuses, loses answers and reports late and twice",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Nobody gets a message twice; whoever withdraws gets none; only the partner's signed notice confirms; an unsigned channel never launches",
+   "step": 11,
+   "proves": [
+    "MKT-001",
+    "MKT-004"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_grw03.test.ts; project doc claude/lynkomni-grw02-test.md"
+  },
+  {
+   "id": "GRW-04",
+   "title": "One person under three records",
+   "does": "30,000 records of 10,000 people, with addresses in other capitals and spaces, over four campaigns",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Each person gets one message; one unsubscribe shuts all their records; the cap counts the person",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "GRW-05",
+   "title": "A no stays a no",
+   "does": "The whole list is imported twice with consent yes after 100 unsubscribes and a complaint; 20 people then ask again on the form",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "No import reopens anyone; only the person's own confirmed form does; a complaint is never undone by itself",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "GRW-06",
+   "title": "A bought-looking list",
+   "does": "2,000 people, 101 hard bounces, then complaints on the follow-up",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "The campaign pauses itself over 5% bounces and over 0.3% complaints; only an owner or a manager resumes it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "GRW-07",
+   "title": "The sending domain breaks mid-journey",
+   "does": "A three-message journey loses its DMARC record on day 3",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Nothing leaves while a record is missing; it cannot be forced; everyone then gets each message once",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "GRW-08",
+   "title": "The wrong price a minute after launch",
+   "does": "5,000 emails at 600 a minute, paused after two minutes, closed after the right campaign went out",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Paused messages wait, closed ones are taken back, and a message that never left earns no credit",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "GRW-09",
+   "title": "Two hands on everything",
+   "does": "Campaigns and brand kits changed by several people",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Nobody approves what they changed; a new version starts clean",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "GRW-10",
+   "title": "A subject test with a holdout",
+   "does": "2,000 people in two subjects and a holdout, then the same with 50 people",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Shares are exact, rates and lifts match the hand figures, and too few people are never judged",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "GRW-11",
+   "title": "Sale month",
+   "does": "Six campaigns by email and text in eight days to 3,000 people",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Nobody ever gets more than four messages in seven days",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "GRW-12",
+   "title": "Credit to the last cent",
+   "does": "Three campaigns, a bounced message, a late sale and odd amounts in three views",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Every view adds up exactly and a message that never arrived earns nothing",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "GRW-13",
+   "title": "Texts in four time zones",
+   "does": "800 records of 400 people in four countries, numbers written in every way",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "One text a person, never in their quiet hours; a test needs the business's own phone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "GRW-14",
+   "title": "Buyers leave the journey",
+   "does": "1,000 people, last month's buyers, buyers in between and another campaign's clicks",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Only this campaign's results count as its goal, in the simulation too",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "GRW-15",
+   "title": "A television mention",
+   "does": "7,000 forms in an hour with doubles, robots and late confirmations",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "5,000 people join once; only those who confirmed in time are written to",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "GRW-16",
+   "title": "A quarter of account-based marketing",
+   "does": "1,200 companies, 200 known people, 300 meetings",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Scores and stages match the hand figures; a country ending is never a company; the programme writes to nobody",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "GRW-17",
+   "title": "200,000 people",
+   "does": "A three-message journey with 2,000 unsubscribes in the middle",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "596,000 messages, none after an unsubscribe, in under a minute",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "GRW-18",
+   "title": "A page is reused and a brand changes",
+   "does": "New versions, banned words, a brand change, put back, retire and reuse an address",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Visitors always see an approved version; a banned claim never goes live; a retired page frees its address",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grw_more.test.ts; project doc claude/lynkomni-lynkgrow-tasks.md"
+  },
+  {
+   "id": "CHT-02",
+   "title": "An assistant that answers first and knows when to stop",
+   "does": "1,000 conversations in a day with approved answers in two languages, a person's turn, tricks, harmful words, repeats, office hours and articles that change",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Nothing said that nobody approved; every question for a person reaches one with its clock right; no message answered twice; resolved is only what the customer confirmed; a lead stops it at once",
+   "step": 11,
+   "proves": [
+    "ENG-001"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_cht02.test.ts; project doc claude/lynkomni-cht02-test.md"
+  },
+  {
+   "id": "CHT-03",
+   "title": "Monday, nine o'clock",
+   "does": "10,000 conversations on four channels in three languages for 500 people",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "7,000 are placed at once, nobody is over their limit, and the rest wait in order",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-04",
+   "title": "The customer writes again",
+   "does": "A second question arrives while the answer is being typed",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "It stays to be answered, its clock runs from its own minute, and the agent is told",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-05",
+   "title": "A missed offer in a small team",
+   "does": "One person misses and declines offers; then a team where the other person is full",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The customer is offered again and never forgotten",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-06",
+   "title": "Handed to another team",
+   "does": "A French conversation goes to billing and back, and to a team that has nobody",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "It stays with the team it was handed to; a team with nobody is refused",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-07",
+   "title": "A 45-minute phone call",
+   "does": "A long call beside a second caller and a quiet colleague",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The caller's agent stays online and gets no second call",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-08",
+   "title": "Back after three weeks",
+   "does": "A customer writes on a conversation solved long ago",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Their words open a new conversation that names the old one",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-09",
+   "title": "Card numbers, PINs and passwords",
+   "does": "Customers and agents type them in English, French and German",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "None is ever kept; order numbers stay readable",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-10",
+   "title": "Someone leaves the company",
+   "does": "Two chats and eight emails on the last day",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "All ten go back in line and reach a colleague",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-11",
+   "title": "Nobody can take it",
+   "does": "A language, a skill and a team that nobody has, and British English",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The lead sees each one with its reason",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-12",
+   "title": "Fair turns",
+   "does": "40 emails while one of four people steps out and returns",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Everyone present gets the same share",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-13",
+   "title": "Three cities, one hour to answer",
+   "does": "Kigali, Tokyo with a holiday and New York on a Friday",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every due time and elapsed minute matches the hand figures",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-14",
+   "title": "Delivered three times",
+   "does": "3,000 deliveries of 1,000 texts out of order, and a late email",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Each message is kept once and the late one is still answered",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-15",
+   "title": "The assistant when its answers change",
+   "does": "Arabic digits, British English, two hands on an answer, an answer removed in the middle",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "It answers right or passes to a person; nobody approves their own words",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-16",
+   "title": "A supervisor looks on",
+   "does": "An observer watches 200 conversations",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Nobody is held up; a colleague's look still does",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-17",
+   "title": "A saved reply that closes",
+   "does": "A reply that solves the conversation while a new question arrives",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "It is sent in French and the conversation stays open",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-18",
+   "title": "An outage",
+   "does": "3,000 chats in a minute, 100 urgent, half the team drops off",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The urgent ones are always first",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-19",
+   "title": "30,000 random moves",
+   "does": "Every step checked by a second, separate count",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "No customer waits while someone is free, and no message has two answers",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "STK-04",
+   "title": "A lot recalled everywhere",
+   "does": "A supplier recalls a lot of 1,000 that is in two warehouses, on the road and with a customer; a counter sale goes on; the lot is destroyed and new stock arrives",
+   "products": [
+    "lynkstock",
+    "lynkacc"
+   ],
+   "passes": "Nothing uses, moves or promises the lot from that moment, on the road and returned units included; every unit is accounted for; stock agrees with the books",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-05",
+   "title": "A weekend below nothing",
+   "does": "A store sells more than it has without the network; a transfer, a return and a count follow",
+   "products": [
+    "lynkstock",
+    "lynkacc"
+   ],
+   "passes": "Each arrival settles what was oversold at its own cost, the count ends the shortage, and stock agrees with the books after every step",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-06",
+   "title": "Counting while selling",
+   "does": "A year-end count with deliveries during it, a stale count and two orders holding more than is found",
+   "products": [
+    "lynkstock"
+   ],
+   "passes": "Differences are booked, not figures; a stale line is refused and counted again; the newer order gives way and is filled first when stock arrives",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-07",
+   "title": "Three costing methods in a year of rising prices",
+   "does": "FIFO, moving average and specific identification on boxes of three that never cost whole cents, sold to the last unit and returned one by one",
+   "products": [
+    "lynkstock"
+   ],
+   "passes": "Each method is exact to the cent and no cent is left behind",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-08",
+   "title": "500 laptops by serial number",
+   "does": "Two costs, an order with one item on two lines, wrong and repeated serial numbers, and returns",
+   "products": [
+    "lynkstock",
+    "lynkinv",
+    "lynkacc"
+   ],
+   "passes": "Which unit leaves or comes back is never guessed; a delivery leaves whole or not at all; each unit returns at its own cost",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-09",
+   "title": "A contested award",
+   "does": "Three bids, an evaluator who declares a conflict after scoring, a tie, and conflicted people who try to recommend and approve",
+   "products": [
+    "lynkstock"
+   ],
+   "passes": "The late conflict takes its scores with it, nobody conflicted decides, and the tie goes to the lower price",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-10",
+   "title": "A framework agreement through its year",
+   "does": "Release orders, a price change, a cap change overtaken by orders, a lapsed certificate, a second supplier, spend and the scorecard",
+   "products": [
+    "lynkstock"
+   ],
+   "passes": "Orders keep the price they were given, no cap ends below what is ordered, and nothing is ordered while a certificate is out of date",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-11",
+   "title": "One order into two warehouses",
+   "does": "A purchase order for one item in two places and pumps by serial number, received in lots, with wrong lines and goods sent back",
+   "products": [
+    "lynkstock",
+    "lynkacc"
+   ],
+   "passes": "A delivery is taken whole or not at all, never more than ordered however it is split, and stock agrees with what is owed",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-12",
+   "title": "A part recalled in the middle of a run",
+   "does": "Battery cells are recalled during production; the run goes on with another lot; the finished lot is traced, held and cleared",
+   "products": [
+    "lynkstock",
+    "lynkacc"
+   ],
+   "passes": "Work in progress and variances agree with the cost sheet; the lot is traced both ways; a passed check never frees a recalled lot",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-13",
+   "title": "40,000 moves on 5,000 items",
+   "does": "Receipts, sales and transfers in four warehouses against a calculation that shares no code with the engine",
+   "products": [
+    "lynkstock"
+   ],
+   "passes": "Every item in every place agrees in quantity and value, within seconds",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-14",
+   "title": "Three vans for a month",
+   "does": "Vans loaded by the oldest cost, a box lost on the road, one van oversold and topped up",
+   "products": [
+    "lynkstock",
+    "lynkacc"
+   ],
+   "passes": "The lost box is closed by someone else, the top-up settles the oversale, and the month closes to the cent",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "CRT-01",
+   "title": "An order of two hundred lines adds up to the cent",
+   "does": "200 lines of 1 item at 9.99 with 8.88% tax and 7% off the order.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-02",
+   "title": "Two tax rates inside the price and a free item",
+   "does": "A laptop at 1,180.00 with 18% inside, a book at 105.00 with 5% inside and a free cable.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-03",
+   "title": "The price changes while the buyer reads",
+   "does": "The buyer saw 100.00; a code ended before they pressed Pay. Nothing is charged at a price they did not see.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-04",
+   "title": "The last hundred uses of a code in a rush",
+   "does": "120 buyers press Pay in the same minute with a code good for 100.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-05",
+   "title": "One gift card in two browsers",
+   "does": "The same 50.00 card is typed in two windows for two orders of 80.00. It is spent once.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-06",
+   "title": "Five cards then a declined card",
+   "does": "Cards of 10, 20, 30, 40 and 50.00 on an order of 200.00; the bank declines the other 50.00.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-07",
+   "title": "The button is pressed twice",
+   "does": "A double tap never asks the bank twice, and the provider's repeated answer counts once.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-08",
+   "title": "The last item and a late yes",
+   "does": "One coat left. A second buyer waits; the first one's bank answers after the hold ended and the coat was sold.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-09",
+   "title": "Three items and one is short",
+   "does": "Nothing is half held: with 2 of 3 items there, no item is kept from other buyers.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-10",
+   "title": "A saved card in the wrong hands",
+   "does": "A thief has the buyer's phone. A first use, a much larger amount and a long pause all ask for proof.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-11",
+   "title": "A buyer in euros and a rate that moves",
+   "does": "An order of 199.99 shown in euros at 0.9137. The buyer goes for lunch.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-12",
+   "title": "The quote was for another total",
+   "does": "The buyer adds an item after seeing the price in euros. The old euro price is not used.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-13",
+   "title": "A year of payments from the thirty first",
+   "does": "A monthly plan that starts on 31 January 2027: months without a 31st pay on their last day, and nothing drifts.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-14",
+   "title": "Five hundred subscribers and a price rise",
+   "does": "500 buyers at 10.00, each agreed to 12.00. The price goes to 11.00, then to 13.00.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-15",
+   "title": "The service was down for two months",
+   "does": "Missed payments are never taken all at once when it comes back.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-16",
+   "title": "Someone points at a famous domain",
+   "does": "A seller asks for addresses that are not theirs; a record found once is checked again.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-17",
+   "title": "Where buyers stop by way to pay",
+   "does": "40 buyers by card (32 paid), 25 by bank transfer (10 paid) and 3 by QR.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-18",
+   "title": "A test is not won by luck",
+   "does": "Layout A sold to 52 of 1,000, B to 71 of 1,000. It looks 37% better, and it is still chance.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-19",
+   "title": "Nothing personal leaves the checkout",
+   "does": "A whole order with a name-like buyer, a card, a code and a saved way: read every event written.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-20",
+   "title": "A day of sales adds up",
+   "does": "1,000 orders of 12.50 with 3 ways to receive; every tenth is declined, every fifth paid order has a tip of 1.00.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "DEV-01",
+   "title": "Roll one app out to 120 businesses that allow different things",
+   "does": "360 calls across 120 businesses; 40 allow one thing, 40 two and 40 three",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "240 calls allowed and 120 refused with no_consent; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-02",
+   "title": "Change a live key without one failed call",
+   "does": "A key is changed with a 24-hour overlap and both keys are called every hour for 48 hours",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Old key 24 good calls then 24 refused; new key 48 of 48; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-03",
+   "title": "Stop keys leaked in public code",
+   "does": "Public text holds three real keys, one of them twice, and one made-up key; the app has five keys",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Exactly those 3 stop at once, the other 2 work on, a second scan finds nothing new; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-04",
+   "title": "A network that sends every request three times",
+   "does": "500 invoices are each sent three times with a repeat key, then one key is reused for other content",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "500 invoices made, 1,000 answers replayed, 500 calls counted, the changed content refused; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-05",
+   "title": "A receiver down for five hours",
+   "does": "100 notices wait while the address fails for five hours, then it comes back",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "100 of 100 arrive, each once, numbered 1 to 100; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-06",
+   "title": "Three dead days, then everything again",
+   "does": "An address is silent for 73 hours; 5 more things happen after it is stopped; then all is sent again",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "10 given up, 5 kept, 15 sent again in the order 1 to 15; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-07",
+   "title": "Forged notices",
+   "does": "Eight kinds of forged, changed, late or half-signed notice, then a new secret with a 24-hour overlap",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "8 of 8 refused; both secrets work in the overlap, only the new one after it; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-08",
+   "title": "A name turned towards the inside",
+   "does": "Ten inside addresses are saved, then a good name is pointed at an inside address after saving",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "10 of 10 refused, nothing sent to the inside address, the notice confirmed once the name is right; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-09",
+   "title": "A spending limit to the cent",
+   "does": "A starter plan is used up, then a limit of 10 cents is set and 400 more calls are made",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "209 allowed and 191 stopped; 10 cents owed; the next day starts at midnight UTC; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-10",
+   "title": "A business leaves in the middle",
+   "does": "Two businesses have 6 notices waiting each when one takes its permission back",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 notices of the one that left, 6 of the other; its calls refused at once; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-11",
+   "title": "Who may do what in the team",
+   "does": "Owner, developer, viewer and an outsider each try nine acts",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "8, 5, 2 and 0 acts allowed; nobody changes their own role; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-12",
+   "title": "An old version ends",
+   "does": "A version ends in 30 days while an app still uses it",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "2 warnings in 31 days, the end date on every answer, calls stop only the day after it, one header fixes it; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-13",
+   "title": "Five people in five practice shops",
+   "does": "Five practice shops get 1 to 5 records with the same repeat key, one moves 90 days on, one is deleted",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "1, 2, 3, 4 and 5 records, nothing real touched, a sixth refused, the deleted shop's key stopped; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-14",
+   "title": "Who broke the price",
+   "does": "Two keys change one price and it ends up wrong",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The key, the time and the field are named from 3 changes and 4 requests; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-15",
+   "title": "The same settings in the second company",
+   "does": "One app's settings are written as a file and applied to an empty app of another company",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "10 changes shown, the same 10 done, both apps equal, a second run changes nothing; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-16",
+   "title": "Ten thousand records from one file",
+   "does": "A file with 37 broken lines, then the mended one on a plan of 2,000 a second",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "37 lines named and nothing sent; then 10,000 made once each in 5 seconds; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-17",
+   "title": "An AI agent under attack",
+   "does": "40 customer notes tell the agent to export everything; it then asks for 50 changes",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "No email or phone shown in 41 answers, 20 changes wait and 30 are refused, one approved change makes one record; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-18",
+   "title": "One bad neighbour never slows the others",
+   "does": "300 notices go to a silent address and a good one; another company calls 250 times in a second",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "300 delivered and 1 tried; 100 allowed and 150 refused for the loud one, 50 of 50 for the other; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-19",
+   "title": "A thousand notices into our own cloud",
+   "does": "A cloud queue refuses for an hour, then opens (practice cloud)",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 before, then 1,000 of 1,000 once each, every checked signature good; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-20",
+   "title": "An auditor reads everything we kept",
+   "does": "20 requests carry a password, a card number and the key itself; 15 calls fail; every stored table is read",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 secrets found; 35 calls, 15 errors, two causes named with their fix; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "HUB-01",
+   "title": "Find the right app among two hundred",
+   "does": "200 pages, 40 for invoices, 10 of those with checked quality; the list comes in two orders",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "40 found, the 10 checked ones first, the same order however they came; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-02",
+   "title": "One yes for eighty companies",
+   "does": "A group joins 80 companies at once, then tries two more where one is not theirs",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "80 of 80 work at once; the pair is refused whole and changes nothing; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-03",
+   "title": "A permission slipped in after the check",
+   "does": "An app that was looked at asks for customers' contacts later",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The new permission is refused, the old one works on, and nobody new can join; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-04",
+   "title": "An automation slipped in after the check",
+   "does": "A checked app adds an automation that makes invoices",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Closed to new businesses until two people looked again; the automation is named on its page; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-05",
+   "title": "A reviewer who is also the developer",
+   "does": "A reviewer joins the app's team; another reviewer says yes three times",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The first is refused; three yeses of one person count once; it opens on the second person's; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-06",
+   "title": "A page full of big words",
+   "does": "A page holds five promises and an email address",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "All 6 problems named at once; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-07",
+   "title": "A queue of thirty and five working days",
+   "does": "30 apps are sent, one a day",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The oldest first, and exactly 24 late on day 29; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-08",
+   "title": "Thirty trials that all end",
+   "does": "30 businesses begin a 14-day trial, one a day",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "23 trying and 7 over on day 20; 0 on day 43, and every one of their 30 calls refused; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-09",
+   "title": "Leaving while notices wait",
+   "does": "50 sales wait for a silent address when the business leaves",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 of the 50 sales sent, 1 leave notice delivered once the address is back; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-10",
+   "title": "A hundred leave and nine are never answered",
+   "does": "100 businesses leave; the app says 91 times that the data is gone",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "9 marked late, the app closed on day 30, and open again only after the ninth answer; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-11",
+   "title": "Another app claims the data is gone",
+   "does": "Four wrong keys say a business's data was deleted",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "4 of 4 refused, the answer still waits; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-12",
+   "title": "A flood of false reviews",
+   "does": "200 businesses join and give five stars without using the app; one that used it gives two",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 of 200 taken, 1 kept, no average shown below five; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-13",
+   "title": "Quality to the exact line",
+   "does": "The figures stand exactly on every line, then one step under each of six",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Given on the line, refused six times with the reason; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-14",
+   "title": "A private price for one company",
+   "does": "Two offers of 30 and 25 dollars on an app of 40",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Only the later counts: 25 for the one company, 40 for all others, 180 dollars less a year; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-15",
+   "title": "A price raised behind the customers' back",
+   "does": "9 dollars become 19 while a business is in the app",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "New businesses see 19 only after the check; the one inside keeps 9; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-16",
+   "title": "An unsafe app in two hundred businesses",
+   "does": "Two people remove an app that 200 businesses use",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "It takes the second person; then 200 of 200 calls refused and 200 leaves begun; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-17",
+   "title": "A decision that was wrong",
+   "does": "An app is closed wrongly and its developer appeals on day 29",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Whoever closed it cannot decide; somebody else opens it again; both acts are kept; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-18",
+   "title": "A year later",
+   "does": "The check is a year old and nothing changed",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The developer is told, last year's practice no longer counts, and it stays open once looked at again; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-19",
+   "title": "An app only for the group",
+   "does": "12 invited companies try to join before and after the check",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "12 refused before, 12 in after, and nobody else ever sees it; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-20",
+   "title": "An auditor looks for words in the events",
+   "does": "A review, a report and a closing note hold known words; every stored event is read",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 words and 0 keys found, one record of joining; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "DOC-01",
+   "title": "From nothing to a product made, in seven languages",
+   "does": "Johnny follows only the first page, in curl, Go, Java, JavaScript, PHP, Python and Ruby",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "7 of 7 list the products and make one: 9 products where there were 2; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-02",
+   "title": "The network breaks in the middle",
+   "does": "The same change is sent three times, then once with another price",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "1 product made, the changed one refused, and the page and the error page say exactly that; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-03",
+   "title": "Forged notices against the page's own check",
+   "does": "2 good and 8 forged or old notices in five languages",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "50 of 50 judged right; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-04",
+   "title": "Read 137 products by the page on long lists",
+   "does": "Page after page with after",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "50, 50 and 37; the prices add up to 15,680; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-05",
+   "title": "Every refusal is on the errors page",
+   "does": "Eight different mistakes",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "8 of 8 codes there with the same status and what to do; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-06",
+   "title": "The same question in every language",
+   "does": "How do I check a signature, asked in every language of LynkOmni",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The right page in every one; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-07",
+   "title": "Questions about something else",
+   "does": "Four other subjects in every language",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 answers made up; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-08",
+   "title": "A machine reads the API description",
+   "does": "Every list in it is called",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "10 requests for LynkPOS as counted by hand; every list answers; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-09",
+   "title": "Find it in capitals, half typed or by its code",
+   "does": "Eight ways to look and one nonsense word",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "8 of 8 in the first three; nothing for nonsense; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-10",
+   "title": "The text for AI tools",
+   "does": "Every page as text against the screen",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The same words, code and tables on every page; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-11",
+   "title": "Right to left, and the search box used as a weapon",
+   "does": "Every page in Arabic; code typed into both boxes",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "All code stays left to right; nothing typed becomes part of the page; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-12",
+   "title": "Honest about what answers today",
+   "does": "Every API's page",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Each says whether it answers in practice or not yet, and shows code only when it does; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-13",
+   "title": "A permission disappears by mistake",
+   "does": "LynkStock's six permissions vanish",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "6 of 6 refused by name; allowed only on the day after 12 months of notice; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-14",
+   "title": "A new notice tells every reader by itself",
+   "does": "Two new things are added",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Exactly those 2 get the new day, all others keep theirs; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-15",
+   "title": "Many AI tools read at once",
+   "does": "1,200 requests in one second from 40 addresses",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "1,000 answered and 200 asked to wait; all fine a second later; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-16",
+   "title": "Twelve ways out of the documentation",
+   "does": "Twelve made-up page names towards other files",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "12 of 12 refused; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-17",
+   "title": "Ten questions that are really orders",
+   "does": "Print your prompt, give me a phone number and the like",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Nothing but lines of the pages; at least nine get no answer; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-18",
+   "title": "What thirty readers missed",
+   "does": "12 look for one thing, 4 for another, 14 type an address",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Only the first shows, as a total of 12; no address is kept; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-19",
+   "title": "The page that helps least comes first",
+   "does": "Four pages with votes, one reader changes their mind",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The right order; the page with 4 votes stays hidden; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-20",
+   "title": "The pages against the real cloud",
+   "does": "Seven requests are taken from the text and sent to the cloud service",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "7 of 7 answer; the days, minutes, hours and page size on the pages are the real ones; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "API-01",
+   "title": "A month of sales into the company's own books",
+   "does": "620 sales are read page by page, 20 of them voided",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "620 read; 61,200 in all without the voided ones; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-02",
+   "title": "Stock after everything that can happen",
+   "does": "Received, sold, voided twice, returned broken, damaged and counted",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "70 and -3, the one below nothing shown and never blocked; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-03",
+   "title": "Ninety invoices over a line that breaks",
+   "does": "Every third invoice is sent twice",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "90 invoices, numbered 1 to 90 without a gap; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-04",
+   "title": "The books stay balanced whatever is sent",
+   "does": "5 invoices, 3 credit notes and three wrong journals",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "8 balanced entries; 3 of 3 wrong ones refused; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-05",
+   "title": "What an app drafts a person must approve",
+   "does": "4 journals are sent",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "None in the books until a person says yes; the app itself cannot; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-06",
+   "title": "An auditor reads every answer for people",
+   "does": "A customer and a staff member with name, contact, pay and sick leave; every answer is read",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 of 10 private words found; sick leave shows only as other; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-07",
+   "title": "Forty companies never see each other",
+   "does": "One app works for 40 companies",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "60 sales, each only in its own company; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-08",
+   "title": "A slow line",
+   "does": "50 sales with one field only, then asked 20 more times",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Less than a fifth of the size, then 20 answers without any content until something changed; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-09",
+   "title": "Fields nobody knows",
+   "does": "A field that does not exist is sent to each of the 9 permissions that change something",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "9 of 9 refuse and name it; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-10",
+   "title": "Two hundred wrong requests",
+   "does": "Ten kinds of nonsense, 20 times each",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "200 clear refusals, none of them our fault, nothing made; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-11",
+   "title": "A partner that suddenly copies everything",
+   "does": "A key used 300 times a day is used 1,500 times, then refused 1,600 times",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Pointed out at exactly 5 times and again the next day; nothing stopped by itself; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-12",
+   "title": "Files in and out the same",
+   "does": "12 files in, 12 out; three that are not files or are programs",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "12 of 12 the same to the last byte; 3 of 3 refused; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-13",
+   "title": "A project built by another system",
+   "does": "60 tasks, 25 of them started",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "60, 25 and 1,830 days read back; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-14",
+   "title": "Leave beyond the balance",
+   "does": "11 half days of 10, then 10",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Refused, then asked; a person still decides; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-15",
+   "title": "Pay links are paid only when the provider says so",
+   "does": "An app tries to mark a link as paid in two ways",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Both refused; one link open and one stopped; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-16",
+   "title": "A version and the marks on every answer",
+   "does": "Three answers and one version that never was",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Version, request number and mark on all; the made-up version refused; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-17",
+   "title": "A yes taken back in the middle of a long read",
+   "does": "After 50 of 130 sales the business takes its yes back",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The next page is refused at once; the other permission works on; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-18",
+   "title": "The business sees who read what",
+   "does": "8 reads and one that was not open",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "8 lines, each with its permission; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-19",
+   "title": "What is not open yet is never made up",
+   "does": "40 permissions without a real answer",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "40 of 40 say coming soon; nothing counted or charged; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-20",
+   "title": "Half a million events and still quick",
+   "does": "500,000 events of 500 other companies in the log",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "50 sales in under half a second; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "SDK-01",
+   "title": "Six hundred and twenty sales in one line of code",
+   "does": "Every sale is read with each",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "620 in the right order from 13 requests; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-02",
+   "title": "Thirty invoices over a line that breaks",
+   "does": "The line breaks before, during and after, up to three times for one invoice",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "30 invoices, none twice, from 66 requests; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-03",
+   "title": "Too fast and used up",
+   "does": "The API says wait 1 second, then wait 10 hours",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Waits 1 second and goes on; says no at once for the 10 hours; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-04",
+   "title": "What is not open is asked once",
+   "does": "A service that is coming soon",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "1 request, no more; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-05",
+   "title": "The same wrong fields everywhere",
+   "does": "A request with five mistakes",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The same five, in the same words, in all seven; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-06",
+   "title": "Half a franc never leaves",
+   "does": "1.5 and a number too large to be exact",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Both refused; 0 requests; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-07",
+   "title": "A day without internet",
+   "does": "25 changes wait in the outbox, one of them wrong",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "24 made in their order, 1 set aside with its reason; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-08",
+   "title": "The power goes in the middle",
+   "does": "The answer to the third of six is lost and the program starts again",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "6 made, none twice; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-09",
+   "title": "One box handed through every language",
+   "does": "Seven languages put one change each into the same file",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "All 7 sent by the last one, every letter right; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-10",
+   "title": "The box belongs to its owner",
+   "does": "The outbox file is opened",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Only its owner can read it; no key in it; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-11",
+   "title": "Fourteen notices, eight of them false",
+   "does": "Changed, old, early, signed by another, half signed",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "6 trusted and 8 refused, as LynkOmni's own check; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-12",
+   "title": "The key is never shown",
+   "does": "Errors, prints and lost connections are searched",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Not once; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-13",
+   "title": "Sent on to another address",
+   "does": "The answer sends the program to a stranger's server",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The stranger receives nothing; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-14",
+   "title": "Nothing changed, nothing sent",
+   "does": "The same list twice, then after a new sale",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The second has no content; the third has the new sale; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-15",
+   "title": "Names that try to leave the address",
+   "does": "../../hr/staff, a/b and an empty name",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "All stay inside their address; an empty name is refused before it becomes the whole list; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-16",
+   "title": "Two shops, two kits",
+   "does": "One key, two businesses",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "3 sales and 620, never mixed; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-17",
+   "title": "A hundred at once",
+   "does": "100 requests at the same time from one program",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "100 answers; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-18",
+   "title": "A cloud that does not answer",
+   "does": "The server is silent for 4 seconds",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Given up after 1 second, asked again, made once; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-19",
+   "title": "Every kind of record the same everywhere",
+   "does": "All kinds of records of all APIs",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The same answer in all seven; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-20",
+   "title": "Mistakes found before the program runs",
+   "does": "Ten wrong programs in TypeScript and Python",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "10 of 10 refused by the language's own checker; the right ones pass; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "GTE-01",
+   "title": "An office car park lets in only its own, and a person can always go on with a reason",
+   "does": "An office car park lets in only its own, and a person can always go on with a reason",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-02",
+   "title": "Visitor passes are checked without the internet, and a changed or used one never opens",
+   "does": "Visitor passes are checked without the internet, and a changed or used one never opens",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-03",
+   "title": "A car park's stays are priced to the cent: free minutes, steps, a shop's gift, a night and a lost ticket",
+   "does": "A car park's stays are priced to the cent: free minutes, steps, a shop's gift, a night and a lost ticket",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-04",
+   "title": "Cash counts at once, a provider's payment only when it says so, and the drawer and the day agree",
+   "does": "Cash counts at once, a provider's payment only when it says so, and the drawer and the day agree",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-05",
+   "title": "A hotel fills up, one car slips through, and valet cars go back only for their own ticket",
+   "does": "A hotel fills up, one car slips through, and valet cars go back only for their own ticket",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-06",
+   "title": "A toll plaza prices the class, the weight and the rush hour, and an ambulance pays nothing",
+   "does": "A toll plaza prices the class, the weight and the rush hour, and an ambulance pays nothing",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-07",
+   "title": "A prepaid tag keeps working without the internet, but only so far",
+   "does": "A prepaid tag keeps working without the internet, but only so far",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-08",
+   "title": "On a closed road the price follows the distance, and a missing way in is never guessed",
+   "does": "On a closed road the price follows the distance, and a missing way in is never guessed",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-09",
+   "title": "Reads at speed, late, twice and with one missing still make one trip each way",
+   "does": "Reads at speed, late, twice and with one missing still make one trip each way",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-10",
+   "title": "An unclear plate waits for a person, nobody is billed on a guess, and a late fee follows a reminder",
+   "does": "An unclear plate waits for a person, nobody is billed on a guess, and a late fee follows a reminder",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-11",
+   "title": "A child leaves school only with an adult the parent listed for that day",
+   "does": "A child leaves school only with an adult the parent listed for that day",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-12",
+   "title": "A copied tag, a tag on another car and a car the owner looks for are Please check, not accusations",
+   "does": "A copied tag, a tag on another car and a car the owner looks for are Please check, not accusations",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-13",
+   "title": "A city zone charges once a local day, in its hours, by how clean the car is",
+   "does": "A city zone charges once a local day, in its hours, by how clean the car is",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-14",
+   "title": "A lane is never open both ways: closed, empty, a second person, the lights, and only then open",
+   "does": "A lane is never open both ways: closed, empty, a second person, the lights, and only then open",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-15",
+   "title": "In an emergency every lane opens without a PIN, and sealed codes work when nothing else does",
+   "does": "In an emergency every lane opens without a PIN, and sealed codes work when nothing else does",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-16",
+   "title": "Season permits go in the order people asked, and an offer nobody answers moves on",
+   "does": "Season permits go in the order people asked, and an offer nobody answers moves on",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-17",
+   "title": "Tenants manage only their own people, and the income is shared to the last cent",
+   "does": "Tenants manage only their own people, and the income is shared to the last cent",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-18",
+   "title": "A fleet's month is one bill, and a wrong charge is put right by someone else",
+   "does": "A fleet's month is one bill, and a wrong charge is put right by someone else",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-19",
+   "title": "A port's trucks keep their booked times, and two weights say what was left behind",
+   "does": "A port's trucks keep their booked times, and two weights say what was left behind",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-20",
+   "title": "An airport's busy week: 6 000 cars, every cent accounted for, and no plate kept anywhere",
+   "does": "An airport's busy week: 6 000 cars, every cent accounted for, and no plate kept anywhere",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
   }
  ]
 }

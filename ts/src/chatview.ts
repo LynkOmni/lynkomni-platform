@@ -16,6 +16,7 @@
 import type { ChatRegister, ChatState, SoundMoment } from "./chat.js";
 import { liveSign, mask, ownConnection, shownState, chatSoundFor, identityPicture, identityLabel, identityHeader, identityLine } from "./chat.js";
 import { identityPictureSvg, type IdentityPictures } from "./brand.js";
+import { setIdentityPictures } from "./identitymark.js";
 import type { SoundSet, Sound } from "./keytones.js";
 import { playSound } from "./keytones.js";
 import { noticeHtml } from "./errorbox.js";
@@ -35,7 +36,7 @@ export interface ChatLook {
 }
 /** The page's two profile pictures (the build's brand.identity), set once by each page that draws a chat. */
 let CH_PICS: IdentityPictures | null = null;
-export function setChatPictures(p: IdentityPictures | null | undefined): void { CH_PICS = p ?? null; }
+export function setChatPictures(p: IdentityPictures | null | undefined): void { CH_PICS = p ?? null; setIdentityPictures(p); }
 /** LynkAssist's or LynkSupport's picture for a place (list, header, message, label): the register gives the size, the brand
  *  module the drawing; both themes travel and the page's theme shows its own. Nothing for anyone else: agents have no photo. */
 export function chatPictureHtml(reg: ChatRegister, who: "assistant" | "support", place: "list" | "header" | "message" | "label"): string {
@@ -95,6 +96,8 @@ export interface ThreadView {
   /** the host's own tools just above the composer (a business's card buttons, saved replies) */
   beforeCompose?: string;
   act?: string;
+  /** LynkAssist answers on the reader's own device and nothing is sent (the website's chat): no states, files, voice or sending note */
+  local?: boolean;
   /** the chat header (CHAT IDENTITY 119): LynkAssist ('Assistant, not a person') or LynkSupport with who is on now */
   identity?: { who: "assistant" | "support"; name?: string; supervisor?: boolean };
 }
@@ -118,6 +121,7 @@ export function signHtml(reg: ChatRegister, look: ChatLook, v: Pick<ThreadView, 
 }
 
 function chMeta(reg: ChatRegister, look: ChatLook, m: ChatMsg, v: ThreadView, act: string): string {
+  if (v.local) return `<span class="ch-meta">${chEsc(look.clock(m.at))}</span>`;
   const st = m.out ? shownState(m.state, v.reader ?? "customer", v.readerShowsSeen !== false) : null;
   return `<span class="ch-meta">${chEsc(look.clock(m.at))}${m.edited ? ` · <span>${chEsc(look.t("ch_edited"))}</span>` : ""}${st ? look.chip(st) : ""}
     <button class="ch-more" data-act="${act}:details:${chEsc(m.id)}" aria-label="${chEsc(look.t("ch_details"))}">${look.icon("ui-info")}</button></span>${st === "failed" ? `<button class="ch-retry" data-act="${act}:retry:${chEsc(m.id)}">${chEsc(look.t("ch_try_again"))}</button>` : ""}`;
@@ -183,16 +187,21 @@ export function chatLineHtml(reg: ChatRegister, look: ChatLook, kind: string, va
   return `<p class="ch-line" data-line="${chEsc(ln.kind)}" data-names="off">${look.icon(ln.icon)}<span>${chEsc(look.t(ln.words, ln.vars))}</span></p>`;
 }
 
+/** The label on LynkAssist's help for an agent: only the team sees it (also above a suggestion that is not a message yet). */
+export function agentHelpHtml(reg: ChatRegister, look: Pick<ChatLook, "t">): string {
+  return `<span class="ch-who ch-only" data-who="agent_help" data-names="off">${chatPictureHtml(reg, "assistant", "label")}<span>${chEsc(look.t(reg.identity.agent_help.words))}</span></span>`;
+}
+
 /** One message: who is speaking (picture and label), a quoted reply, the card from its service, the text, tools, then time,
  *  state and details. A line (someone joined, passed on, left) is drawn as a line, never as a bubble. */
 export function messageHtml(reg: ChatRegister, look: ChatLook, m: ChatMsg, v: ThreadView, quoted?: ChatMsg): string {
   if (m.line) return chatLineHtml(reg, look, m.line.kind, m.line.values);
   const act = v.act ?? "ch";
   if (m.agentOnly && !v.teamView) return "";                       // LynkAssist's help for the agent never reaches the customer
-  const who = m.agentOnly ? `<span class="ch-who ch-only" data-who="agent_help" data-names="off">${chatPictureHtml(reg, "assistant", "label")}<span>${chEsc(look.t(reg.identity.agent_help.words))}</span></span>` : chWho(reg, look, m);
+  const who = m.agentOnly ? agentHelpHtml(reg, look) : chWho(reg, look, m);
   const quote = quoted ? `<span class="ch-quote"><span class="ch-note">${chEsc(look.t("ch_reply_to"))}</span>${chEsc(quoted.text.slice(0, 80))}</span>` : "";
   const card = m.card && look.card ? look.card(m.card.kind, m.card.label) : "";
-  const bubble = (label: string): string => `<div class="ch-msg ${m.out ? "out" : "in"}${m.author === "assistant" ? " assist" : ""}${m.agentOnly ? " only" : ""}" data-id="${chEsc(m.id)}">${label}${quote}${card}${m.text ? `<span class="ch-text">${chEsc(m.text)}</span>` : ""}${m.noteHtml ?? ""}
+  const bubble = (label: string): string => `<div class="ch-msg ${m.out ? "out" : "in"}${m.author === "assistant" ? " assist" : ""}${m.agentOnly ? " only" : ""}" data-id="${chEsc(m.id)}">${label}${quote}${card}${m.text ? `<span class="ch-text" dir="auto">${chEsc(m.text)}</span>` : ""}${m.noteHtml ?? ""}
     ${chStream(reg, look, m, act)}${chUpload(look, m, act)}${chTools(reg, look, m, act)}${chMeta(reg, look, m, v, act)}</div>`;
   const side = m.agentOnly ? "" : chSide(reg, m);
   // with a picture beside it, the name sits above the bubble (the approved boards); without one it stays inside, as before
@@ -223,12 +232,12 @@ export function warningHtml(look: ChatLook, found: readonly string[], act = "ch"
 }
 
 /** The composer: a visible label, an example as its hint, Send, a voice message and a photo or file. */
-export function composerHtml(look: ChatLook, v: Pick<ThreadView, "draft" | "draftHint" | "act">): string {
+export function composerHtml(look: ChatLook, v: Pick<ThreadView, "draft" | "draftHint" | "act" | "local">): string {
   const act = v.act ?? "ch";
-  return `<div class="ch-compose"><label class="ch-label" for="chIn">${chEsc(look.t("ch_write"))}</label>
-    <button class="iconbtn" data-act="${act}:attach" aria-label="${chEsc(look.t("ch_attach"))}">${look.icon("ui-doc")}</button>
+  return `<div class="ch-compose"${v.local ? ' data-local' : ""}><label class="ch-label" for="chIn">${chEsc(look.t("ch_write"))}</label>
+    ${v.local ? "" : `<button class="iconbtn" data-act="${act}:attach" aria-label="${chEsc(look.t("ch_attach"))}">${look.icon("ui-doc")}</button>`}
     <input id="chIn" data-in="chat" data-draft="chat:${chEsc(v.act ?? "thread")}" value="${chEsc(v.draft)}" placeholder="${chEsc(v.draftHint)}" autocomplete="off" enterkeyhint="send">
-    <button class="iconbtn" data-act="${act}:record" aria-label="${chEsc(look.t("ch_record"))}">${look.icon("ui-mic")}</button>
+    ${v.local ? "" : `<button class="iconbtn" data-act="${act}:record" aria-label="${chEsc(look.t("ch_record"))}">${look.icon("ui-mic")}</button>`}
     <button class="iconbtn primary" data-act="${act}:send" aria-label="${chEsc(look.t("ch_send"))}">${look.icon("ui-chevron-right", "ic fwd")}</button></div>`;
 }
 
@@ -249,7 +258,7 @@ export function threadHtml(reg: ChatRegister, look: ChatLook, v: ThreadView): st
     <div class="ch-msgs" role="log" aria-label="${chEsc(v.title)}">${v.msgs.map((m) => `${m.id === v.unreadFrom ? `<p class="ch-unread"><span>${chEsc(look.t("ch_unread_line"))}</span></p>` : ""}${messageHtml(reg, look, m, v, m.replyTo ? byId.get(m.replyTo) : undefined)}`).join("")}</div>
     ${signHtml(reg, look, v)}${conn ? `<p class="ch-conn" role="status">${look.icon(v.online ? "ui-sync" : "ui-offline")}<span>${chEsc(look.t(conn.words, { n: conn.n }))}</span></p>` : ""}
     ${details ? detailsHtml(reg, look, details, act) : ""}${warningHtml(look, v.warning ?? [], act)}${v.beforeCompose ?? ""}${composerHtml(look, v)}
-    <p class="ch-protect">${chEsc(look.t("ch_protected_note"))}</p></div>`;
+    ${v.local ? "" : `<p class="ch-protect">${chEsc(look.t("ch_protected_note"))}</p>`}</div>`;
 }
 
 export interface InboxRow { id: string; name: string; last: string; at: number | null; unread: number; support?: boolean; /** a chat with LynkAssist */ assistant?: boolean; side?: "internal" | "external"; sign?: { sign: string; author: string }; muted?: boolean }

@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "请在安全页面上举报。如果有人进入了您的账户，请将其锁定。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "如何举报广告？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "在广告下方选择“举报此广告”，并说明原因。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我的广告为什么被停止？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "工作人员发现它违反了规则。我们会告诉您是哪一条以及原因。"
+   }
   }
  ]
 }

@@ -1,0 +1,7858 @@
+{
+ "plans": {
+  "P1": {
+   "free_s": 900,
+   "steps": [
+    {
+     "up_to_s": 3600,
+     "price": 200
+    },
+    {
+     "up_to_s": 10800,
+     "price": 500
+    }
+   ],
+   "block_s": 3600,
+   "block": 100,
+   "day_max": 1500
+  },
+  "P2": {
+   "free_s": 0,
+   "steps": [
+    {
+     "up_to_s": 86400,
+     "price": 1000
+    }
+   ],
+   "block_s": 86400,
+   "block": 1000,
+   "day_max": 1000
+  }
+ },
+ "tolls": {
+  "T1": {
+   "classes": {
+    "car": 100,
+    "truck_5": 400
+   },
+   "per_km": {
+    "car": 7,
+    "truck_5": 31
+   },
+   "weight": [
+    {
+     "up_to_g": 3500000,
+     "price": 0
+    },
+    {
+     "up_to_g": 12000000,
+     "price": 250
+    },
+    {
+     "up_to_g": null,
+     "price": 900
+    }
+   ],
+   "times": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "from_min": 420,
+     "to_min": 540,
+     "bp": 15000
+    },
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "from_min": 1320,
+     "to_min": 300,
+     "bp": 5000
+    }
+   ],
+   "space": [
+    {
+     "used_bp": 7000,
+     "bp": 10000
+    },
+    {
+     "used_bp": 9000,
+     "bp": 12500
+    },
+    {
+     "used_bp": null,
+     "bp": 20000
+    }
+   ],
+   "emission": {
+    "zero": 0,
+    "low": 8000,
+    "standard": 10000,
+    "high": 13000,
+    "unknown": 13000
+   },
+   "max": 5000,
+   "offset_s": 3600
+  },
+  "T2": {
+   "classes": {
+    "motorbike": 50,
+    "car": 150
+   }
+  }
+ },
+ "key": "sample-site-key",
+ "parking": [
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 1000,
+   "given": 0,
+   "price": 0
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 1000,
+   "given": 7200,
+   "price": 0
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 1001,
+   "given": 0,
+   "price": 0
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 1001,
+   "given": 7200,
+   "price": 0
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 1900,
+   "given": 0,
+   "price": 0
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 1900,
+   "given": 7200,
+   "price": 0
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 1901,
+   "given": 0,
+   "price": 200
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 1901,
+   "given": 7200,
+   "price": 0
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 4600,
+   "given": 0,
+   "price": 200
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 4600,
+   "given": 7200,
+   "price": 0
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 4601,
+   "given": 0,
+   "price": 500
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 4601,
+   "given": 7200,
+   "price": 0
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 11800,
+   "given": 0,
+   "price": 500
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 11800,
+   "given": 7200,
+   "price": 200
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 11801,
+   "given": 0,
+   "price": 600
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 11801,
+   "given": 7200,
+   "price": 500
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 33400,
+   "given": 0,
+   "price": 1100
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 33400,
+   "given": 7200,
+   "price": 900
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 51400,
+   "given": 0,
+   "price": 1500
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 51400,
+   "given": 7200,
+   "price": 1400
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 87399,
+   "given": 0,
+   "price": 1500
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 87399,
+   "given": 7200,
+   "price": 1500
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 87400,
+   "given": 0,
+   "price": 1500
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 87400,
+   "given": 7200,
+   "price": 1500
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 87401,
+   "given": 0,
+   "price": 1700
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 87401,
+   "given": 7200,
+   "price": 1500
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 191800,
+   "given": 0,
+   "price": 3700
+  },
+  {
+   "plan": "P1",
+   "came": 1000,
+   "left": 191800,
+   "given": 7200,
+   "price": 3500
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 1000,
+   "given": 0,
+   "price": 0
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 1000,
+   "given": 7200,
+   "price": 0
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 1001,
+   "given": 0,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 1001,
+   "given": 7200,
+   "price": 0
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 1900,
+   "given": 0,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 1900,
+   "given": 7200,
+   "price": 0
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 1901,
+   "given": 0,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 1901,
+   "given": 7200,
+   "price": 0
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 4600,
+   "given": 0,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 4600,
+   "given": 7200,
+   "price": 0
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 4601,
+   "given": 0,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 4601,
+   "given": 7200,
+   "price": 0
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 11800,
+   "given": 0,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 11800,
+   "given": 7200,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 11801,
+   "given": 0,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 11801,
+   "given": 7200,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 33400,
+   "given": 0,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 33400,
+   "given": 7200,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 51400,
+   "given": 0,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 51400,
+   "given": 7200,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 87399,
+   "given": 0,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 87399,
+   "given": 7200,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 87400,
+   "given": 0,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 87400,
+   "given": 7200,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 87401,
+   "given": 0,
+   "price": 2000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 87401,
+   "given": 7200,
+   "price": 1000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 191800,
+   "given": 0,
+   "price": 3000
+  },
+  {
+   "plan": "P2",
+   "came": 1000,
+   "left": 191800,
+   "given": 7200,
+   "price": 3000
+  }
+ ],
+ "parking_problems": [
+  {
+   "plan": {
+    "free_s": 900,
+    "steps": [
+     {
+      "up_to_s": 3600,
+      "price": 200
+     },
+     {
+      "up_to_s": 10800,
+      "price": 500
+     }
+    ],
+    "block_s": 3600,
+    "block": 100,
+    "day_max": 1500
+   },
+   "why": null
+  },
+  {
+   "plan": {
+    "free_s": 900,
+    "steps": [],
+    "block_s": 3600,
+    "block": 100,
+    "day_max": 1500
+   },
+   "why": "price"
+  },
+  {
+   "plan": {
+    "free_s": 900,
+    "steps": [
+     {
+      "up_to_s": 3600,
+      "price": 200
+     },
+     {
+      "up_to_s": 10800,
+      "price": 500
+     }
+    ],
+    "block_s": 0,
+    "block": 100,
+    "day_max": 1500
+   },
+   "why": "price"
+  },
+  {
+   "plan": {
+    "free_s": 900,
+    "steps": [
+     {
+      "up_to_s": 3600,
+      "price": 200
+     },
+     {
+      "up_to_s": 10800,
+      "price": 500
+     }
+    ],
+    "block_s": 3600,
+    "block": 100,
+    "day_max": 400
+   },
+   "why": "day_max"
+  },
+  {
+   "plan": {
+    "free_s": 900,
+    "steps": [
+     {
+      "up_to_s": 3600,
+      "price": 200
+     },
+     {
+      "up_to_s": 3600,
+      "price": 300
+     }
+    ],
+    "block_s": 3600,
+    "block": 100,
+    "day_max": 1500
+   },
+   "why": "steps"
+  },
+  {
+   "plan": {
+    "free_s": 900,
+    "steps": [
+     {
+      "up_to_s": 3600,
+      "price": 200
+     },
+     {
+      "up_to_s": 7200,
+      "price": 100
+     }
+    ],
+    "block_s": 3600,
+    "block": 100,
+    "day_max": 1500
+   },
+   "why": "steps"
+  },
+  {
+   "plan": {
+    "free_s": -1,
+    "steps": [
+     {
+      "up_to_s": 3600,
+      "price": 200
+     },
+     {
+      "up_to_s": 10800,
+      "price": 500
+     }
+    ],
+    "block_s": 3600,
+    "block": 100,
+    "day_max": 1500
+   },
+   "why": "price"
+  }
+ ],
+ "toll": [
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794376792,
+    "metres": 252197,
+    "grams": 38561086,
+    "used_bp": 9603,
+    "emission": "standard",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 4978,
+    "base": 2765,
+    "factors": [
+     [
+      "space",
+      20000
+     ],
+     [
+      "emission",
+      10000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794737573,
+    "metres": 256046,
+    "grams": 18309319,
+    "used_bp": 6058,
+    "emission": "zero",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 9237,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794982118,
+    "metres": 195379,
+    "grams": 30852660,
+    "used_bp": 1735,
+    "emission": "low",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 2368,
+    "factors": [
+     [
+      "time",
+      15000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      8000
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794296302,
+    "metres": 356179,
+    "grams": 5166341,
+    "used_bp": 404,
+    "emission": "zero",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 2843,
+    "factors": [
+     [
+      "time",
+      15000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794442009,
+    "metres": 53906,
+    "grams": 28461050,
+    "used_bp": 1224,
+    "emission": "zero",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 1377,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794240930,
+    "metres": 287684,
+    "grams": 29201947,
+    "used_bp": 8260,
+    "emission": "zero",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 3014,
+    "factors": [
+     [
+      "space",
+      12500
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795382073,
+    "metres": 144216,
+    "grams": 11809291,
+    "used_bp": 9883,
+    "emission": "standard",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 4609,
+    "base": 5121,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      20000
+     ],
+     [
+      "emission",
+      10000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795298401,
+    "metres": 299167,
+    "grams": 28441440,
+    "used_bp": 8185,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 10574,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      12500
+     ],
+     [
+      "emission",
+      13000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795081813,
+    "metres": 286422,
+    "grams": 12061631,
+    "used_bp": 4266,
+    "emission": "low",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 10179,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      8000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795184545,
+    "metres": 84505,
+    "grams": 7752913,
+    "used_bp": 9134,
+    "emission": "low",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 3270,
+    "factors": [
+     [
+      "space",
+      20000
+     ],
+     [
+      "emission",
+      8000
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794655414,
+    "metres": 292816,
+    "grams": 20209692,
+    "used_bp": 3357,
+    "emission": "low",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 2196,
+    "base": 3050,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      8000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794434262,
+    "metres": 186490,
+    "grams": 3525103,
+    "used_bp": 4942,
+    "emission": "high",
+    "discount_bp": 10000,
+    "exempt": true
+   },
+   "out": {
+    "price": 0,
+    "base": 0,
+    "factors": [],
+    "exempt": true
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795365897,
+    "metres": 257156,
+    "grams": 26609166,
+    "used_bp": 2136,
+    "emission": "zero",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 2800,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795387445,
+    "metres": 322756,
+    "grams": 33987413,
+    "used_bp": 1344,
+    "emission": "high",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 11305,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794351159,
+    "metres": 159242,
+    "grams": 36727160,
+    "used_bp": 7024,
+    "emission": "zero",
+    "discount_bp": 0,
+    "exempt": true
+   },
+   "out": {
+    "price": 0,
+    "base": 0,
+    "factors": [],
+    "exempt": true
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794363591,
+    "metres": 191533,
+    "grams": 32285525,
+    "used_bp": 2755,
+    "emission": "high",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 1014,
+    "base": 2341,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794527182,
+    "metres": 244261,
+    "grams": 29527536,
+    "used_bp": 999,
+    "emission": "high",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 8872,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794359796,
+    "metres": 133916,
+    "grams": 28018866,
+    "used_bp": 7709,
+    "emission": "zero",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 1937,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      12500
+     ],
+     [
+      "emission",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795036734,
+    "metres": 164357,
+    "grams": 40046437,
+    "used_bp": 9532,
+    "emission": "low",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 6395,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      20000
+     ],
+     [
+      "emission",
+      8000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795004085,
+    "metres": 67546,
+    "grams": 36422314,
+    "used_bp": 5571,
+    "emission": "low",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 2444,
+    "base": 3394,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      8000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794729659,
+    "metres": 390952,
+    "grams": 34681177,
+    "used_bp": 916,
+    "emission": "low",
+    "discount_bp": 0,
+    "exempt": true
+   },
+   "out": {
+    "price": 0,
+    "base": 0,
+    "factors": [],
+    "exempt": true
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794618390,
+    "metres": 378944,
+    "grams": 4337319,
+    "used_bp": 2825,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 12397,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794890711,
+    "metres": 155936,
+    "grams": 33353952,
+    "used_bp": 3552,
+    "emission": "high",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 6134,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794468943,
+    "metres": 325272,
+    "grams": 40307306,
+    "used_bp": 228,
+    "emission": "zero",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 3277,
+    "factors": [
+     [
+      "time",
+      15000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794846922,
+    "metres": 293103,
+    "grams": 16532199,
+    "used_bp": 8615,
+    "emission": "zero",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 10386,
+    "factors": [
+     [
+      "space",
+      12500
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794580399,
+    "metres": 261919,
+    "grams": 39331363,
+    "used_bp": 7855,
+    "emission": "zero",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 9419,
+    "factors": [
+     [
+      "space",
+      12500
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795183622,
+    "metres": 163898,
+    "grams": 39578996,
+    "used_bp": 2111,
+    "emission": "zero",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 6381,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795042231,
+    "metres": 255409,
+    "grams": 38006684,
+    "used_bp": 6601,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 1812,
+    "base": 2788,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794328693,
+    "metres": 322961,
+    "grams": 131575,
+    "used_bp": 5951,
+    "emission": "unknown",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 10412,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794719405,
+    "metres": 327921,
+    "grams": 14047825,
+    "used_bp": 2522,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 3295,
+    "base": 3295,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      10000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794934734,
+    "metres": 105508,
+    "grams": 40628631,
+    "used_bp": 3769,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 4571,
+    "base": 4571,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      10000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795312832,
+    "metres": 55269,
+    "grams": 18325077,
+    "used_bp": 559,
+    "emission": "zero",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 1387,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794836322,
+    "metres": 393371,
+    "grams": 5735571,
+    "used_bp": 828,
+    "emission": "standard",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 2793,
+    "base": 3104,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      10000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794900528,
+    "metres": 199776,
+    "grams": 24496829,
+    "used_bp": 406,
+    "emission": "low",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 2398,
+    "factors": [
+     [
+      "time",
+      15000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      8000
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795274848,
+    "metres": 287144,
+    "grams": 71020,
+    "used_bp": 126,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 9301,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795222624,
+    "metres": 249139,
+    "grams": 8422836,
+    "used_bp": 6224,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 8373,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794221466,
+    "metres": 342984,
+    "grams": 29583041,
+    "used_bp": 9078,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 3401,
+    "factors": [
+     [
+      "space",
+      20000
+     ],
+     [
+      "emission",
+      13000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794734578,
+    "metres": 128652,
+    "grams": 22384891,
+    "used_bp": 4905,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 5288,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795309420,
+    "metres": 296204,
+    "grams": 2597576,
+    "used_bp": 7758,
+    "emission": "unknown",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 9582,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      12500
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795331115,
+    "metres": 390450,
+    "grams": 16630804,
+    "used_bp": 1050,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 4853,
+    "base": 3733,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794931531,
+    "metres": 16853,
+    "grams": 14770903,
+    "used_bp": 2849,
+    "emission": "unknown",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 1580,
+    "base": 1822,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794519324,
+    "metres": 165045,
+    "grams": 30158892,
+    "used_bp": 4467,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 1078,
+    "base": 2155,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      10000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794721070,
+    "metres": 56376,
+    "grams": 20996987,
+    "used_bp": 6849,
+    "emission": "unknown",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 2641,
+    "base": 3048,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794560440,
+    "metres": 102216,
+    "grams": 1770570,
+    "used_bp": 6545,
+    "emission": "high",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 954,
+    "base": 816,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794661366,
+    "metres": 129614,
+    "grams": 6578529,
+    "used_bp": 2191,
+    "emission": "standard",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 4668,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      10000
+     ],
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794605631,
+    "metres": 166016,
+    "grams": 40971272,
+    "used_bp": 5638,
+    "emission": "standard",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 973,
+    "base": 2162,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      10000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794507676,
+    "metres": 384231,
+    "grams": 12587157,
+    "used_bp": 8862,
+    "emission": "low",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 2460,
+    "base": 3690,
+    "factors": [
+     [
+      "space",
+      12500
+     ],
+     [
+      "emission",
+      8000
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795300412,
+    "metres": 116197,
+    "grams": 22996327,
+    "used_bp": 4490,
+    "emission": "zero",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 1813,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795326416,
+    "metres": 347563,
+    "grams": 1947587,
+    "used_bp": 9097,
+    "emission": "zero",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 2533,
+    "factors": [
+     [
+      "space",
+      20000
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794352780,
+    "metres": 250144,
+    "grams": 14795957,
+    "used_bp": 2007,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 1376,
+    "base": 2751,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      10000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795008449,
+    "metres": 25172,
+    "grams": 24925181,
+    "used_bp": 3276,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 1529,
+    "base": 1176,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      13000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795153695,
+    "metres": 152786,
+    "grams": 8423192,
+    "used_bp": 4746,
+    "emission": "zero",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 1420,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794950352,
+    "metres": 201974,
+    "grams": 34529698,
+    "used_bp": 8715,
+    "emission": "unknown",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 7561,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      12500
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794284055,
+    "metres": 265371,
+    "grams": 20058053,
+    "used_bp": 2873,
+    "emission": "low",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 5000,
+    "base": 9527,
+    "factors": [
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      8000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794347163,
+    "metres": 44763,
+    "grams": 6149169,
+    "used_bp": 9308,
+    "emission": "zero",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 663,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      20000
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794780350,
+    "metres": 206303,
+    "grams": 30552252,
+    "used_bp": 7081,
+    "emission": "unknown",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 1787,
+    "base": 2444,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      12500
+     ],
+     [
+      "emission",
+      13000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1795046059,
+    "metres": 178730,
+    "grams": 20226276,
+    "used_bp": 1631,
+    "emission": "zero",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 6841,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      0
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "truck_5",
+    "t": 1794540715,
+    "metres": 59569,
+    "grams": 20938520,
+    "used_bp": 1536,
+    "emission": "low",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 839,
+    "base": 3147,
+    "factors": [
+     [
+      "time",
+      5000
+     ],
+     [
+      "space",
+      10000
+     ],
+     [
+      "emission",
+      8000
+     ],
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1795089259,
+    "metres": 142826,
+    "grams": 36597349,
+    "used_bp": 8275,
+    "emission": "low",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 1800,
+    "base": 2000,
+    "factors": [
+     [
+      "space",
+      12500
+     ],
+     [
+      "emission",
+      8000
+     ],
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T1",
+   "x": {
+    "cls": "car",
+    "t": 1794950854,
+    "metres": 398635,
+    "grams": 3863401,
+    "used_bp": 5759,
+    "emission": "standard",
+    "discount_bp": 10000,
+    "exempt": true
+   },
+   "out": {
+    "price": 0,
+    "base": 0,
+    "factors": [],
+    "exempt": true
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794225879,
+    "metres": 278177,
+    "grams": 13375569,
+    "used_bp": 2733,
+    "emission": "low",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795116770,
+    "metres": 139116,
+    "grams": 8025775,
+    "used_bp": 1275,
+    "emission": "low",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 100,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794528063,
+    "metres": 238530,
+    "grams": 21989452,
+    "used_bp": 9836,
+    "emission": "high",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794276129,
+    "metres": 249060,
+    "grams": 14675012,
+    "used_bp": 4221,
+    "emission": "high",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 45,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794876348,
+    "metres": 294969,
+    "grams": 12609683,
+    "used_bp": 8018,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795278751,
+    "metres": 237223,
+    "grams": 25311857,
+    "used_bp": 2651,
+    "emission": "low",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 100,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794273556,
+    "metres": 185367,
+    "grams": 124381,
+    "used_bp": 6016,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794442115,
+    "metres": 166869,
+    "grams": 19435624,
+    "used_bp": 1499,
+    "emission": "low",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 135,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794651994,
+    "metres": 323422,
+    "grams": 27960614,
+    "used_bp": 2950,
+    "emission": "zero",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 33,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794463705,
+    "metres": 282183,
+    "grams": 34347792,
+    "used_bp": 3958,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794841509,
+    "metres": 146360,
+    "grams": 16017681,
+    "used_bp": 3230,
+    "emission": "high",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 33,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795215087,
+    "metres": 132396,
+    "grams": 16787959,
+    "used_bp": 8841,
+    "emission": "zero",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794945303,
+    "metres": 336496,
+    "grams": 26721525,
+    "used_bp": 6016,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794722840,
+    "metres": 243574,
+    "grams": 43451789,
+    "used_bp": 7911,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794956279,
+    "metres": 215130,
+    "grams": 26762202,
+    "used_bp": 1683,
+    "emission": "low",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 45,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794676574,
+    "metres": 99977,
+    "grams": 33015558,
+    "used_bp": 2907,
+    "emission": "low",
+    "discount_bp": 10000,
+    "exempt": true
+   },
+   "out": {
+    "price": 0,
+    "base": 0,
+    "factors": [],
+    "exempt": true
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794667201,
+    "metres": 226845,
+    "grams": 19041634,
+    "used_bp": 4564,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794950248,
+    "metres": 389947,
+    "grams": 26754048,
+    "used_bp": 1654,
+    "emission": "unknown",
+    "discount_bp": 3333,
+    "exempt": true
+   },
+   "out": {
+    "price": 0,
+    "base": 0,
+    "factors": [],
+    "exempt": true
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794731948,
+    "metres": 143795,
+    "grams": 37240874,
+    "used_bp": 2400,
+    "emission": "low",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795096188,
+    "metres": 15874,
+    "grams": 37386360,
+    "used_bp": 1491,
+    "emission": "low",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 100,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794691017,
+    "metres": 218182,
+    "grams": 3666530,
+    "used_bp": 1976,
+    "emission": "high",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794865322,
+    "metres": 301384,
+    "grams": 12811117,
+    "used_bp": 197,
+    "emission": "low",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 33,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794856917,
+    "metres": 139254,
+    "grams": 5804962,
+    "used_bp": 8359,
+    "emission": "standard",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795190671,
+    "metres": 17970,
+    "grams": 34464209,
+    "used_bp": 7251,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794417048,
+    "metres": 33568,
+    "grams": 43569236,
+    "used_bp": 6229,
+    "emission": "standard",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 33,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795355109,
+    "metres": 596,
+    "grams": 22483773,
+    "used_bp": 4781,
+    "emission": "unknown",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 33,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794297607,
+    "metres": 300308,
+    "grams": 37730522,
+    "used_bp": 9613,
+    "emission": "standard",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794269036,
+    "metres": 205602,
+    "grams": 15159623,
+    "used_bp": 7555,
+    "emission": "low",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794842905,
+    "metres": 59472,
+    "grams": 10512141,
+    "used_bp": 7686,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794977170,
+    "metres": 388807,
+    "grams": 15956146,
+    "used_bp": 7384,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794344529,
+    "metres": 283133,
+    "grams": 34634683,
+    "used_bp": 6438,
+    "emission": "unknown",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 33,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794616382,
+    "metres": 11333,
+    "grams": 21244687,
+    "used_bp": 4754,
+    "emission": "standard",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 33,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795326753,
+    "metres": 36694,
+    "grams": 39544237,
+    "used_bp": 1287,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794464952,
+    "metres": 214046,
+    "grams": 15935509,
+    "used_bp": 8575,
+    "emission": "high",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 45,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794687635,
+    "metres": 48117,
+    "grams": 37672927,
+    "used_bp": 5130,
+    "emission": "standard",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 45,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795044737,
+    "metres": 17519,
+    "grams": 35773988,
+    "used_bp": 5849,
+    "emission": "unknown",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 45,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794726811,
+    "metres": 168157,
+    "grams": 7062705,
+    "used_bp": 9456,
+    "emission": "standard",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794876339,
+    "metres": 361320,
+    "grams": 2318781,
+    "used_bp": 5990,
+    "emission": "low",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794885926,
+    "metres": 389652,
+    "grams": 22270376,
+    "used_bp": 9123,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794834607,
+    "metres": 340698,
+    "grams": 12071712,
+    "used_bp": 300,
+    "emission": "low",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795091702,
+    "metres": 92223,
+    "grams": 25040500,
+    "used_bp": 7400,
+    "emission": "high",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795145326,
+    "metres": 212458,
+    "grams": 25239287,
+    "used_bp": 6829,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794758379,
+    "metres": 216090,
+    "grams": 10437829,
+    "used_bp": 1264,
+    "emission": "zero",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 45,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794939178,
+    "metres": 54637,
+    "grams": 3754095,
+    "used_bp": 6609,
+    "emission": "high",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794958102,
+    "metres": 138487,
+    "grams": 40453604,
+    "used_bp": 4283,
+    "emission": "zero",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795056826,
+    "metres": 231727,
+    "grams": 32437743,
+    "used_bp": 9665,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795034686,
+    "metres": 320017,
+    "grams": 21186915,
+    "used_bp": 8326,
+    "emission": "high",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795108810,
+    "metres": 380483,
+    "grams": 39033929,
+    "used_bp": 5927,
+    "emission": "zero",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794253556,
+    "metres": 320732,
+    "grams": 22355928,
+    "used_bp": 4403,
+    "emission": "low",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 100,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795145207,
+    "metres": 282734,
+    "grams": 2631713,
+    "used_bp": 9651,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795356300,
+    "metres": 92449,
+    "grams": 11624355,
+    "used_bp": 5898,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794246480,
+    "metres": 190749,
+    "grams": 5962986,
+    "used_bp": 1944,
+    "emission": "unknown",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 135,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795188337,
+    "metres": 120151,
+    "grams": 40119848,
+    "used_bp": 5626,
+    "emission": "standard",
+    "discount_bp": 3333,
+    "exempt": false
+   },
+   "out": {
+    "price": 33,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      6667
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794851443,
+    "metres": 239974,
+    "grams": 5770861,
+    "used_bp": 8038,
+    "emission": "zero",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795211339,
+    "metres": 388399,
+    "grams": 24392444,
+    "used_bp": 4657,
+    "emission": "zero",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1795147342,
+    "metres": 291843,
+    "grams": 2730604,
+    "used_bp": 4769,
+    "emission": "low",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794857848,
+    "metres": 766,
+    "grams": 26683641,
+    "used_bp": 4349,
+    "emission": "low",
+    "discount_bp": 10000,
+    "exempt": false
+   },
+   "out": {
+    "price": 0,
+    "base": 150,
+    "factors": [
+     [
+      "discount",
+      0
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "car",
+    "t": 1794254048,
+    "metres": 303290,
+    "grams": 10849505,
+    "used_bp": 7699,
+    "emission": "unknown",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 150,
+    "base": 150,
+    "factors": [],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1795270603,
+    "metres": 170339,
+    "grams": 13514768,
+    "used_bp": 9699,
+    "emission": "standard",
+    "discount_bp": 1000,
+    "exempt": false
+   },
+   "out": {
+    "price": 45,
+    "base": 50,
+    "factors": [
+     [
+      "discount",
+      9000
+     ]
+    ],
+    "exempt": false
+   }
+  },
+  {
+   "plan": "T2",
+   "x": {
+    "cls": "motorbike",
+    "t": 1794662020,
+    "metres": 305524,
+    "grams": 18567194,
+    "used_bp": 7214,
+    "emission": "standard",
+    "discount_bp": 0,
+    "exempt": false
+   },
+   "out": {
+    "price": 50,
+    "base": 50,
+    "factors": [],
+    "exempt": false
+   }
+  }
+ ],
+ "hours": [
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794182400,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794182400,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794182400,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794200340,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794200340,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794200340,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794200400,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794200400,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794200400,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794207540,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794207540,
+   "offset": 3600,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794207540,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794207600,
+   "offset": 0,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794207600,
+   "offset": 3600,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794207600,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794214740,
+   "offset": 0,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794214740,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794214740,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794214800,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794214800,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794214800,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794261540,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794261540,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794261540,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794261600,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794261600,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794261600,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794268740,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794268740,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794268740,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794614400,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794614400,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794614400,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794632340,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794632340,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794632340,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794632400,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794632400,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794632400,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794639540,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794639540,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794639540,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794639600,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794639600,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794639600,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794646740,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794646740,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794646740,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794646800,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794646800,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794646800,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794693540,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794693540,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794693540,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794693600,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794693600,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794693600,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794700740,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794700740,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794700740,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794700800,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794700800,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794700800,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794718740,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794718740,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794718740,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794718800,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794718800,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794718800,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794725940,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794725940,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794725940,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794726000,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794726000,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794726000,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794733140,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794733140,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794733140,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794733200,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794733200,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794733200,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794779940,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794779940,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794779940,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794780000,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794780000,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794780000,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794787140,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794787140,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "from_min": 420,
+    "to_min": 540,
+    "bp": 15000
+   },
+   "t": 1794787140,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794182400,
+   "offset": 0,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794182400,
+   "offset": 3600,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794182400,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794200340,
+   "offset": 0,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794200340,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794200340,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794200400,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794200400,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794200400,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794207540,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794207540,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794207540,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794207600,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794207600,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794207600,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794214740,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794214740,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794214740,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794214800,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794214800,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794214800,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794261540,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794261540,
+   "offset": 3600,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794261540,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794261600,
+   "offset": 0,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794261600,
+   "offset": 3600,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794261600,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794268740,
+   "offset": 0,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794268740,
+   "offset": 3600,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794268740,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794614400,
+   "offset": 0,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794614400,
+   "offset": 3600,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794614400,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794632340,
+   "offset": 0,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794632340,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794632340,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794632400,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794632400,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794632400,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794639540,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794639540,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794639540,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794639600,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794639600,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794639600,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794646740,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794646740,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794646740,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794646800,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794646800,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794646800,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794693540,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794693540,
+   "offset": 3600,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794693540,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794693600,
+   "offset": 0,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794693600,
+   "offset": 3600,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794693600,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794700740,
+   "offset": 0,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794700740,
+   "offset": 3600,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794700740,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794700800,
+   "offset": 0,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794700800,
+   "offset": 3600,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794700800,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794718740,
+   "offset": 0,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794718740,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794718740,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794718800,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794718800,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794718800,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794725940,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794725940,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794725940,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794726000,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794726000,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794726000,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794733140,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794733140,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794733140,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794733200,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794733200,
+   "offset": 3600,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794733200,
+   "offset": -18000,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794779940,
+   "offset": 0,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794779940,
+   "offset": 3600,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794779940,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794780000,
+   "offset": 0,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794780000,
+   "offset": 3600,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794780000,
+   "offset": -18000,
+   "inside": false
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794787140,
+   "offset": 0,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794787140,
+   "offset": 3600,
+   "inside": true
+  },
+  {
+   "h": {
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "from_min": 1320,
+    "to_min": 300,
+    "bp": 5000
+   },
+   "t": 1794787140,
+   "offset": -18000,
+   "inside": false
+  }
+ ],
+ "zone": [
+  {
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "from_min": 420,
+     "to_min": 1080
+    }
+   ],
+   "seen": [],
+   "t": 1794211200,
+   "offset": 3600,
+   "due": true
+  },
+  {
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "from_min": 420,
+     "to_min": 1080
+    }
+   ],
+   "seen": [
+    1794207600
+   ],
+   "t": 1794211200,
+   "offset": 3600,
+   "due": false
+  },
+  {
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "from_min": 420,
+     "to_min": 1080
+    }
+   ],
+   "seen": [],
+   "t": 1794200400,
+   "offset": 3600,
+   "due": false
+  },
+  {
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "from_min": 420,
+     "to_min": 1080
+    }
+   ],
+   "seen": [
+    1794207600
+   ],
+   "t": 1794200400,
+   "offset": 3600,
+   "due": false
+  },
+  {
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "from_min": 420,
+     "to_min": 1080
+    }
+   ],
+   "seen": [],
+   "t": 1794646800,
+   "offset": 3600,
+   "due": false
+  },
+  {
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "from_min": 420,
+     "to_min": 1080
+    }
+   ],
+   "seen": [
+    1794207600
+   ],
+   "t": 1794646800,
+   "offset": 3600,
+   "due": false
+  },
+  {
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "from_min": 420,
+     "to_min": 1080
+    }
+   ],
+   "seen": [],
+   "t": 1794297600,
+   "offset": 3600,
+   "due": true
+  },
+  {
+   "hours": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "from_min": 420,
+     "to_min": 1080
+    }
+   ],
+   "seen": [
+    1794207600
+   ],
+   "t": 1794297600,
+   "offset": 3600,
+   "due": true
+  }
+ ],
+ "splits": [
+  {
+   "total": 0,
+   "bp": [
+    10000
+   ],
+   "out": [
+    0
+   ]
+  },
+  {
+   "total": 0,
+   "bp": [
+    7000,
+    3000
+   ],
+   "out": [
+    0,
+    0
+   ]
+  },
+  {
+   "total": 0,
+   "bp": [
+    3333,
+    3333,
+    3334
+   ],
+   "out": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "total": 0,
+   "bp": [
+    1,
+    9999
+   ],
+   "out": [
+    0,
+    0
+   ]
+  },
+  {
+   "total": 1,
+   "bp": [
+    10000
+   ],
+   "out": [
+    1
+   ]
+  },
+  {
+   "total": 1,
+   "bp": [
+    7000,
+    3000
+   ],
+   "out": [
+    1,
+    0
+   ]
+  },
+  {
+   "total": 1,
+   "bp": [
+    3333,
+    3333,
+    3334
+   ],
+   "out": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "total": 1,
+   "bp": [
+    1,
+    9999
+   ],
+   "out": [
+    0,
+    1
+   ]
+  },
+  {
+   "total": 2,
+   "bp": [
+    10000
+   ],
+   "out": [
+    2
+   ]
+  },
+  {
+   "total": 2,
+   "bp": [
+    7000,
+    3000
+   ],
+   "out": [
+    1,
+    1
+   ]
+  },
+  {
+   "total": 2,
+   "bp": [
+    3333,
+    3333,
+    3334
+   ],
+   "out": [
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "total": 2,
+   "bp": [
+    1,
+    9999
+   ],
+   "out": [
+    0,
+    2
+   ]
+  },
+  {
+   "total": 100,
+   "bp": [
+    10000
+   ],
+   "out": [
+    100
+   ]
+  },
+  {
+   "total": 100,
+   "bp": [
+    7000,
+    3000
+   ],
+   "out": [
+    70,
+    30
+   ]
+  },
+  {
+   "total": 100,
+   "bp": [
+    3333,
+    3333,
+    3334
+   ],
+   "out": [
+    33,
+    33,
+    34
+   ]
+  },
+  {
+   "total": 100,
+   "bp": [
+    1,
+    9999
+   ],
+   "out": [
+    0,
+    100
+   ]
+  },
+  {
+   "total": 101,
+   "bp": [
+    10000
+   ],
+   "out": [
+    101
+   ]
+  },
+  {
+   "total": 101,
+   "bp": [
+    7000,
+    3000
+   ],
+   "out": [
+    71,
+    30
+   ]
+  },
+  {
+   "total": 101,
+   "bp": [
+    3333,
+    3333,
+    3334
+   ],
+   "out": [
+    34,
+    33,
+    34
+   ]
+  },
+  {
+   "total": 101,
+   "bp": [
+    1,
+    9999
+   ],
+   "out": [
+    0,
+    101
+   ]
+  },
+  {
+   "total": 99999,
+   "bp": [
+    10000
+   ],
+   "out": [
+    99999
+   ]
+  },
+  {
+   "total": 99999,
+   "bp": [
+    7000,
+    3000
+   ],
+   "out": [
+    69999,
+    30000
+   ]
+  },
+  {
+   "total": 99999,
+   "bp": [
+    3333,
+    3333,
+    3334
+   ],
+   "out": [
+    33330,
+    33330,
+    33339
+   ]
+  },
+  {
+   "total": 99999,
+   "bp": [
+    1,
+    9999
+   ],
+   "out": [
+    10,
+    99989
+   ]
+  },
+  {
+   "total": 12345678,
+   "bp": [
+    10000
+   ],
+   "out": [
+    12345678
+   ]
+  },
+  {
+   "total": 12345678,
+   "bp": [
+    7000,
+    3000
+   ],
+   "out": [
+    8641975,
+    3703703
+   ]
+  },
+  {
+   "total": 12345678,
+   "bp": [
+    3333,
+    3333,
+    3334
+   ],
+   "out": [
+    4114815,
+    4114814,
+    4116049
+   ]
+  },
+  {
+   "total": 12345678,
+   "bp": [
+    1,
+    9999
+   ],
+   "out": [
+    1235,
+    12344443
+   ]
+  }
+ ],
+ "plates": [
+  {
+   "plate": "RAB 123 C",
+   "norm": "RAB123C",
+   "code": "a1b1988acca7edd666d28dfc43a614d76d5814efd31aac88a9526415dfd933d5",
+   "near": [
+    "421da281342f92b40d55169e9aa10e50e8759830a7f0cc53c9a9042398ac1a04",
+    "7196eb705f8ea9a6d67070230c5f97f5626fff4ef50b9de365ee9b7e5ea10bdb",
+    "787d75696ba6d3606eb6b6d6139799cbe7c7d0726997c967c80d73ca108c5249",
+    "a52e3544d0670bdbf293285534b68186970f482c18591dddf144352a69a34a02",
+    "c86e5b0d6ab6fd8d0a7e8393acf9a621636a1c0552e524269a1a3ce52a61c4a8",
+    "d1f181deb6069e6bc56afd32003f7674b2fd03a247bb90b9837178e222e4c9be"
+   ]
+  },
+  {
+   "plate": "rab123c",
+   "norm": "RAB123C",
+   "code": "a1b1988acca7edd666d28dfc43a614d76d5814efd31aac88a9526415dfd933d5",
+   "near": [
+    "421da281342f92b40d55169e9aa10e50e8759830a7f0cc53c9a9042398ac1a04",
+    "7196eb705f8ea9a6d67070230c5f97f5626fff4ef50b9de365ee9b7e5ea10bdb",
+    "787d75696ba6d3606eb6b6d6139799cbe7c7d0726997c967c80d73ca108c5249",
+    "a52e3544d0670bdbf293285534b68186970f482c18591dddf144352a69a34a02",
+    "c86e5b0d6ab6fd8d0a7e8393acf9a621636a1c0552e524269a1a3ce52a61c4a8",
+    "d1f181deb6069e6bc56afd32003f7674b2fd03a247bb90b9837178e222e4c9be"
+   ]
+  },
+  {
+   "plate": "RAB-123.C",
+   "norm": "RAB123C",
+   "code": "a1b1988acca7edd666d28dfc43a614d76d5814efd31aac88a9526415dfd933d5",
+   "near": [
+    "421da281342f92b40d55169e9aa10e50e8759830a7f0cc53c9a9042398ac1a04",
+    "7196eb705f8ea9a6d67070230c5f97f5626fff4ef50b9de365ee9b7e5ea10bdb",
+    "787d75696ba6d3606eb6b6d6139799cbe7c7d0726997c967c80d73ca108c5249",
+    "a52e3544d0670bdbf293285534b68186970f482c18591dddf144352a69a34a02",
+    "c86e5b0d6ab6fd8d0a7e8393acf9a621636a1c0552e524269a1a3ce52a61c4a8",
+    "d1f181deb6069e6bc56afd32003f7674b2fd03a247bb90b9837178e222e4c9be"
+   ]
+  },
+  {
+   "plate": "ＲＡＢ１２３Ｃ",
+   "norm": "RAB123C",
+   "code": "a1b1988acca7edd666d28dfc43a614d76d5814efd31aac88a9526415dfd933d5",
+   "near": [
+    "421da281342f92b40d55169e9aa10e50e8759830a7f0cc53c9a9042398ac1a04",
+    "7196eb705f8ea9a6d67070230c5f97f5626fff4ef50b9de365ee9b7e5ea10bdb",
+    "787d75696ba6d3606eb6b6d6139799cbe7c7d0726997c967c80d73ca108c5249",
+    "a52e3544d0670bdbf293285534b68186970f482c18591dddf144352a69a34a02",
+    "c86e5b0d6ab6fd8d0a7e8393acf9a621636a1c0552e524269a1a3ce52a61c4a8",
+    "d1f181deb6069e6bc56afd32003f7674b2fd03a247bb90b9837178e222e4c9be"
+   ]
+  },
+  {
+   "plate": "80O1",
+   "norm": "80O1",
+   "code": "a1554310141b2fe0385b83f106adb1ff4eb9cc78d4a164695286bcc9091dcd67",
+   "near": [
+    "08d98be0279820d1bb1c6c79e15d8b06cd6d21ab2ba03997efc727be375f9fbd",
+    "3a3ffac81730d64b126cc9662b5f5793c93b4675328895b382b1c54f20cbcbae",
+    "3f515f6cf1e39acc433c1e367103bb3798ca86f46b133fc34fd381ebbeca2320",
+    "5eef80d73e90c07043f6d125d7aa1f89463f64d23fcb42ed8f47877b0ebeddd2",
+    "62eb660ab06fc1f202ae5bcb91f34c5f5fc2666867ae831e0bc703f5487c6be6",
+    "7575bbb4493682fcee77bb06e5abb63ff729dc3d0d242365360e98eb8038e4fa",
+    "84f50b38c38082429805707ada9bd2d0072fc899f165c83e7357988220581cae",
+    "9284267a60ad7819b2595a93db6baad1373e93d5aaec84534d32bfffc235ceca",
+    "a9b19fce342483f7c7a85969d75131328c94ae7ab09e1786059a3b27430d4d7c",
+    "fb9898277c45d4fe21ff0d3fbf9157c297cffb0d64d914e0a2a3d8f5696bb0da"
+   ]
+  },
+  {
+   "plate": "京A·12345",
+   "norm": "京A12345",
+   "code": "ab08274704b8bbc6a93fe3ed0cc4ab4c3b6da39d59b966b8e8933f9a56710268",
+   "near": [
+    "059d1041a2066960d30d84b3da8e1fe88bc47ab2e09e741525497d2606cea6fb",
+    "3c4597d6031f59917e9c34558703a961cab9a70a3ecb9b8fa5c041d5ccabb52f",
+    "56113af10e7204d19cc39c57886d5ff03ee03e46b4bc4daefd80573f41527ab6",
+    "63641dda82952e5f9a5e849962158416d56a9232b77704614d72f5ee0201fb2d",
+    "b37c43127902194521a387c021bf071ab57fbda39817c31381f327c037d72dea",
+    "df50756d10f65de061d7d6be56d12bd878a916beca32ea5914f4e403dcfaf307"
+   ]
+  },
+  {
+   "plate": "أ ب ج 123",
+   "norm": "أبج123",
+   "code": "c84a7f240e3559e14681b32423d7264ce66673963b2368587e7472798d58ea2e",
+   "near": [
+    "197844b7739a414dd1682cc68650179d1fb8b9fa15f1b59c8ea10f1875a2c990",
+    "29113838da741b51d512949e702ab4e250e5c36897215e79f9a19aba7f86f7de",
+    "bb336419577c0a240f9e7b8557dc47b0326638b2770487524f71eea464c65cc4"
+   ]
+  },
+  {
+   "plate": "กข 1234",
+   "norm": "กข1234",
+   "code": "e26d08def649f161a10b013da74108db94faacac726cc9642c726fda0d5f00ca",
+   "near": [
+    "1aa1a63bc3d5a94ba76ea5ec3cc8746b541ba59e2b2be734e725b5cdd753ea94",
+    "842aad5ba69eb0ac57ffdecc09c7da399b4358a2d4ba205d6633612c1ef0dc5e",
+    "cc4f54c25d8a0dc7196e77cd2d5cf41d76692fa48dd78039043682be2256edd7"
+   ]
+  },
+  {
+   "plate": "डीएल 01",
+   "norm": "डीएल01",
+   "code": "9002d1bb0f7b4a8c3dba5db59a8cbee7dd24615e0a9a07b14efe5bc578c990f9",
+   "near": [
+    "30263149c0a55c56a80f50fb83992ce3966b5e324373387f30273cd67a2326ef",
+    "5fae68efd4dc846d0bd036653c956ac564d1e11fe94e0636d721038ce7f566d8",
+    "9e2596a94e9b8490d4b7ac530fc0226ef1972b843ee7cec00e66b98ff30522a9"
+   ]
+  },
+  {
+   "plate": "",
+   "norm": "",
+   "code": null,
+   "near": []
+  },
+  {
+   "plate": " - ",
+   "norm": "",
+   "code": null,
+   "near": []
+  }
+ ],
+ "token": {
+  "id": "gp7",
+  "start": 1794182400,
+  "end": 1794268800,
+  "token": "g1.gp7.1794182400.1794268800.bb0952302a40ab6058667b289f78e677"
+ },
+ "reads": [
+  {
+   "key": "sample-site-key",
+   "token": "g1.gp7.1794182400.1794268800.bb0952302a40ab6058667b289f78e677",
+   "out": {
+    "id": "gp7",
+    "from": 1794182400,
+    "until": 1794268800
+   }
+  },
+  {
+   "key": "sample-site-key",
+   "token": "g1.gp8.1794182400.1794268800.bb0952302a40ab6058667b289f78e677",
+   "out": null
+  },
+  {
+   "key": "sample-site-key",
+   "token": "g1.gp7.1794182400.1794268800.bb0952302a40ab6058667b289f78e670",
+   "out": null
+  },
+  {
+   "key": "sample-site-key",
+   "token": "hello",
+   "out": null
+  },
+  {
+   "key": "sample-site-key",
+   "token": "g1.gp7.1794182400.1794268800.bb0952302a40ab6058667b289f78e677.x",
+   "out": null
+  },
+  {
+   "key": "another-site",
+   "token": "g1.gp7.1794182400.1794268800.bb0952302a40ab6058667b289f78e677",
+   "out": null
+  },
+  {
+   "key": "another-site",
+   "token": "g1.gp8.1794182400.1794268800.bb0952302a40ab6058667b289f78e677",
+   "out": null
+  },
+  {
+   "key": "another-site",
+   "token": "g1.gp7.1794182400.1794268800.bb0952302a40ab6058667b289f78e670",
+   "out": null
+  },
+  {
+   "key": "another-site",
+   "token": "hello",
+   "out": null
+  },
+  {
+   "key": "another-site",
+   "token": "g1.gp7.1794182400.1794268800.bb0952302a40ab6058667b289f78e677.x",
+   "out": null
+  }
+ ],
+ "fast": [
+  {
+   "metres": 0,
+   "seconds": -5,
+   "fast": false
+  },
+  {
+   "metres": 0,
+   "seconds": 0,
+   "fast": false
+  },
+  {
+   "metres": 0,
+   "seconds": 17,
+   "fast": false
+  },
+  {
+   "metres": 0,
+   "seconds": 18,
+   "fast": false
+  },
+  {
+   "metres": 0,
+   "seconds": 3599,
+   "fast": false
+  },
+  {
+   "metres": 0,
+   "seconds": 3600,
+   "fast": false
+  },
+  {
+   "metres": 0,
+   "seconds": 3601,
+   "fast": false
+  },
+  {
+   "metres": 1000,
+   "seconds": -5,
+   "fast": true
+  },
+  {
+   "metres": 1000,
+   "seconds": 0,
+   "fast": true
+  },
+  {
+   "metres": 1000,
+   "seconds": 17,
+   "fast": true
+  },
+  {
+   "metres": 1000,
+   "seconds": 18,
+   "fast": false
+  },
+  {
+   "metres": 1000,
+   "seconds": 3599,
+   "fast": false
+  },
+  {
+   "metres": 1000,
+   "seconds": 3600,
+   "fast": false
+  },
+  {
+   "metres": 1000,
+   "seconds": 3601,
+   "fast": false
+  },
+  {
+   "metres": 200000,
+   "seconds": -5,
+   "fast": true
+  },
+  {
+   "metres": 200000,
+   "seconds": 0,
+   "fast": true
+  },
+  {
+   "metres": 200000,
+   "seconds": 17,
+   "fast": true
+  },
+  {
+   "metres": 200000,
+   "seconds": 18,
+   "fast": true
+  },
+  {
+   "metres": 200000,
+   "seconds": 3599,
+   "fast": true
+  },
+  {
+   "metres": 200000,
+   "seconds": 3600,
+   "fast": false
+  },
+  {
+   "metres": 200000,
+   "seconds": 3601,
+   "fast": false
+  }
+ ]
+}

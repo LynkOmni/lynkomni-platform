@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Accademia",
   "academy_hint": "Un breve corso si apre accanto alla schermata che spiega.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "Prepara un riordino quando le scorte sono basse",
   "auto_negative_stock_flag": "Segnala scorte sotto zero",
   "auto_order_updates": "Informare i clienti su ogni fase dell'ordine",
+  "auto_paper_low_reorder": "Prepara un ordine di carta quando una stampante ne ha poca",
   "auto_product_from_photo": "Prodotto da una foto",
   "auto_receipt_delivery": "Invia le ricevute come ha scelto il cliente",
   "auto_reorder_one_tap": "Riordina con un tocco dall'ultimo fornitore",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. Menu principale",
   "ch_menu_help": "{n}. Aiuto",
   "ch_menu_sell": "{n}. Vendi",
+  "ch_menu_sos": "{n}. Chiedi aiuto ora",
   "ch_menu_stock": "{n}. Scorte",
   "ch_menu_today": "{n}. Vendite di oggi",
   "ch_more": "{n}. Altro",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. Inizia",
   "ch_s_yes": "{n}. Sì",
   "ch_sale_saved": "Vendita salvata. Ricevuta {receipt}.",
+  "ch_sos": "Inviare ora una richiesta di aiuto?",
+  "ch_sos_sent": "Inviata. I responsabili sono avvisati. Se può, chiami il numero di emergenza locale.",
+  "ch_sos_yes": "{n}. Sì, inviala",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Punto vendita (LynkPOS)",
   "ch_today": "Oggi: {count} vendite, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "Il tuo float presso un partner è sceso sotto un quinto di una giornata normale.",
   "why_low_stock_reorder": "Le scorte hanno raggiunto il livello di riordino; è stato preparato un acquisto da confermare.",
   "why_negative_stock_flag": "Una vendita offline ha portato le scorte sotto zero. La vendita non è mai stata bloccata; conta il prodotto.",
+  "why_paper_low_reorder": "Una stampante ha poca carta, quindi è stato preparato un ordine. Non parte nulla finché non confermi.",
   "why_product_from_photo": "Hai scattato una foto; LynkAssist ha preparato nome, prezzo e categoria. Niente viene salvato finché non confermi.",
   "why_receipt_delivery": "La ricevuta è stata inviata tramite il canale scelto dal cliente, entro il tuo piano.",
   "why_reorder_one_tap": "Hai già ricevuto questo prodotto; un tocco lo riordina dallo stesso fornitore dopo la tua conferma.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "La connessione è tornata; prima sono state inviate vendite e pagamenti, per ultime le immagini.",
   "wrong_code": "Codice errato",
   "wrong_pin": "PIN errato",
-  "your_total": "Il tuo totale",
-  "ch_menu_sos": "{n}. Chiedi aiuto ora",
-  "ch_sos": "Inviare ora una richiesta di aiuto?",
-  "ch_sos_sent": "Inviata. I responsabili sono avvisati. Se può, chiami il numero di emergenza locale.",
-  "ch_sos_yes": "{n}. Sì, inviala"
+  "your_total": "Il tuo totale"
  }
 }

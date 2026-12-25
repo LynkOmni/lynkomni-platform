@@ -93,7 +93,8 @@ class Emulators(unittest.TestCase):
         gave dark text on the brand colour in the dark theme). Every var(--x) must be a design token, set in the same file,
         or one of the values the runtime sets (RUNTIME_VARS)."""
         tokens = set(re.findall(r"(--[\w-]+)\s*:", read(os.path.join(ROOT, "design", "generated", "tokens.css"))))
-        RUNTIME_VARS = {"--fit"}   # emulator.ts fitToWidth: how much a device is shown smaller to fit the window
+        RUNTIME_VARS = {"--fit",         # emulator.ts fitToWidth: how much a device is shown smaller to fit the window
+                        "--mp-under"}   # mapview.ts: how tall the next-turn card is, so nothing on the map stands under it
         files = SOURCES + glob.glob(os.path.join(ROOT, "web", "device", "*.css")) + glob.glob(os.path.join(ROOT, "web", "shell", "*.css")) + [os.path.join(ROOT, "ts", "src", "emulator.ts")]
         for f in files:
             txt = read(f); own = set(re.findall(r"(--[\w-]+)\s*:", txt))
@@ -117,6 +118,9 @@ class Emulators(unittest.TestCase):
             urls -= {"http://www.opengis.net/kml/2.2", "http://www.topografix.com/GPX/1/1"}   # names inside the KML and GPX map files LynkMap writes (ts/src/mapwork.ts, MAP); never loaded
             urls -= {"https://roadco.example/track/{ref}"}   # the example and the sample carrier's page address in LynkTrace (ts/src/traceview.ts, 7B); opened only by a person through the leaving notice, never loaded
             urls = {u for u in urls if not u.startswith("http://schemas.openxmlformats.org/")}   # names inside the Word and Excel files a page makes (ts/src/outputs.ts, v0.151.0); never loaded
+            # the example address of a typing box and of sample apps, on the domains reserved for examples (PLT-01, v0.318.0; the Partner Hub's ways, v0.320.0), and the pattern
+            # a typed address is checked with ("https://" and then not a space); never loaded
+            urls = {u for u in urls if not re.match(r"https://([a-z]+\.)?example\.(com|org)(/|$)", u) and u != "https://[^"}
             self.assertEqual(urls, set(), f"{f}: must not load anything from the web")
             self.assertNotRegex(txt, r"""(src|href)=["']https?://|url\(["']?https?://|fetch\(|XMLHttpRequest|navigator\.sendBeacon""", f"{f}: must not load anything from the web")
             # the only <link> allowed is the favicon, built in as data (brand surface favicon: the emblem for light and for dark)

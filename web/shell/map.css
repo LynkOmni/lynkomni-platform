@@ -62,6 +62,10 @@
 .mp-sign path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .mp-turn { position: absolute; inset-block-start: 10px; inset-inline: 10px; z-index: 4; display: flex; align-items: center; gap: 14px; max-inline-size: 420px; padding: 12px 16px; border-radius: var(--radius-card); background: var(--brand-primary); color: var(--on-brand); }
 .mp-turn .mp-sign { inline-size: 44px; block-size: 44px; } .mp-turn b { display: block; min-block-size: 29px; font-size: 26px; line-height: 1.1; } .mp-turn span { font-size: 17px; overflow-wrap: anywhere; }
+.mp { --mp-under: 112px; } /* how far down the turn card reaches; the page sets it as the words change */ .mp.driving > :is(.mp-hand, .mp-says) { inset-block-start: var(--mp-under); } .mp[data-wide="true"].driving > :is(.mp-hand, .mp-says) { inset-block-start: 10px; } .mp-turn small { color: inherit; font-size: 14px; }
+.mp-hand { position: absolute; inset-block-start: 112px; inset-inline-end: 10px; z-index: 2; display: grid; gap: 6px; max-inline-size: 134px; } .mp-hand:empty { display: none; } .mp-hand div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mp .mp-hand button { min-inline-size: 48px; padding: 2px 8px; font-size: 13px; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; box-shadow: 0 1px 6px color-mix(in srgb, var(--device-glass) 30%, transparent); }
+.mp .mp-steps.go li { padding: 0; } .mp .mp-steps.go button { display: flex; align-items: center; gap: 10px; inline-size: 100%; padding: 8px 0; border: 0; border-radius: 0; background: none; text-align: start; font-weight: inherit; }
 .mp.driving > :is(.mp-top, .mp-tools, .mp-xy, .mp-cross) { display: none; }
 .mp-puck { inline-size: 46px; block-size: 46px; pointer-events: none; } .mp-puck circle { fill: var(--on-brand); } .mp-puck path { fill: var(--brand-primary); }
 .mp .mp-unit { inline-size: 44px; block-size: 44px; padding: 7px; border: 4px solid transparent; border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--brand-primary) padding-box; color: var(--on-brand); }

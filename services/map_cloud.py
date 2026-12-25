@@ -33,7 +33,10 @@ class MapCloud:
         create table if not exists map_fix(fix_id text primary key, target text, kind text, words_ref text, by_digest text, state text, sent integer, decided_by text);
         create table if not exists map_name(change_id text primary key, place text, kind text, lang text, text text, from_day text, source text, by_digest text, said integer, checks text, state text, live_at integer);
         create table if not exists map_known(place text primary key, kind text, seen_at integer);
+        create table if not exists map_after(place text primary key, how text, next text, at integer);
         create table if not exists map_use(owner text, service text, record text, paper text, place text, primary key(owner, service, record));
+        create table if not exists map_shape(area_id text primary key, owner text, kind text, ref text, minor integer, currency text, state text, version integer, made integer);
+        create table if not exists map_told(n integer primary key autoincrement, change_id text unique);
         create table if not exists map_area(owner text, area_id text, saved integer, primary key(owner, area_id));""")
 
     # ---- places and lists, on every device of their owner
@@ -88,6 +91,40 @@ class MapCloud:
         out = {}
         for n, p in s.db.execute("select name, place_id from map_list where owner=? order by name, place_id", (owner,)): out.setdefault(n, []).append(p)
         return out
+
+    # ---- a business's own areas: where it delivers and for how much, where it sells, where it never goes
+    AREA = ("area_id", "kind", "ref", "price_minor", "currency", "state", "version")
+
+    def put_area(s, owner, x, area_id=None, now=None):
+        """A new area, or a change to one: only the fields given change. The name and the corners are kept in the vault."""
+        was = s.area(owner, area_id) if area_id else None
+        if area_id and not was: raise LookupError("no such area")
+        y = {k: x[k] if k in x else (was or {}).get(k) for k in ("name", "kind", "points", "price_minor", "currency")}; state = x.get("state") or (was or {}).get("state") or "on"
+        bad = R.area_problems(y)
+        if bad: raise ValueError(bad[0])
+        if state not in ("on", "off"): raise ValueError("state")
+        most = R.MAP["plans"][s._tier(owner)]["areas"]
+        if state == "on" and most is not None and sum(a["state"] == "on" and a["area_id"] != area_id for a in s.areas(owner)) >= most: raise ValueError("plan_areas")
+        t, i, old = _now(now), area_id or str(uuid.uuid4()), s.db.execute("select ref, made from map_shape where area_id=?", (area_id,)).fetchone() if was else None
+        ref = s.vault.put(owner, "map_area", json.dumps({"name": y["name"].strip(), "points": [list(p) for p in y["points"]]}))
+        if old: s.db.execute("delete from pii_vault where ref=?", (old[0],))
+        s.db.execute("insert or replace into map_shape values(?,?,?,?,?,?,?,?,?)", (i, owner, y["kind"], ref, y["price_minor"], y["currency"], state, (was["version"] + 1) if was else 1, old[1] if old else t)); s.db.commit()
+        return s.area(owner, i)
+
+    def areas(s, owner):
+        return [s._area(r) for r in s.db.execute("select area_id, kind, ref, minor, currency, state, version from map_shape where owner=? order by made, area_id", (owner,)).fetchall()]
+
+    def area(s, owner, area_id):
+        r = s.db.execute("select area_id, kind, ref, minor, currency, state, version from map_shape where owner=? and area_id=?", (owner, area_id)).fetchone()
+        return s._area(r) if r else None
+
+    def _area(s, r):
+        x = dict(zip(s.AREA, r)); ref = x.pop("ref"); return {**x, **json.loads(s.vault.get(ref))}
+
+    def deliver_to(s, owner, at, currency=None):
+        """The area that counts for a door (R.area_for): its price, or that nobody goes there. The door itself is never kept."""
+        if not R.place_ok(at): raise ValueError("place")
+        a = R.area_for([{**x, "id": x["area_id"]} for x in s.areas(owner)], at, currency); return s.area(owner, a["area_id"]) if a else None
 
     # ---- links that end
     def link(s, owner, place_id, days=None, now=None):
@@ -192,13 +229,13 @@ class MapCloud:
         if not text or len(text) > R.MAP["names"]["text_max"] or "://" in text or "@" in text or sum(c.isdigit() for c in text) >= 7: raise ValueError("name")
         if R.name_step(k[0], source, 1, [], 0, 0) == "refused": raise PermissionError("source")
         t, d = _now(now), lookup_digest(by)
-        if s.db.execute("select 1 from map_name where place=? and lang=? and text=? and by_digest=? and state!='refused'", (place, lang, text, d)).fetchone(): raise ValueError("asked_twice")
+        if s.db.execute("select 1 from map_name where place=? and lang=? and text=? and by_digest=? and state not in ('refused','undone')", (place, lang, text, d)).fetchone(): raise ValueError("asked_twice")
         cid = str(uuid.uuid4())
         s.db.execute("insert into map_name values(?,?,?,?,?,?,?,?,?,?,?,null)", (cid, place, k[0], lang, text, from_day, source, d, t, "[]", "said")); s.db.commit(); s._walk(t)
         return {"change_id": cid, "state": s.db.execute("select state from map_name where change_id=?", (cid,)).fetchone()[0]}
 
     def check_name(s, change_id, checker, now=None):
-        r = s.db.execute("select by_digest, checks from map_name where change_id=? and state not in ('live','refused')", (change_id,)).fetchone()
+        r = s.db.execute("select by_digest, checks from map_name where change_id=? and state not in ('live','refused','undone')", (change_id,)).fetchone()
         if not r: raise LookupError("nothing waits")
         if lookup_digest(checker) == r[0]: raise PermissionError("nobody checks their own name")
         s.db.execute("update map_name set checks=? where change_id=?", (json.dumps(sorted(set(json.loads(r[1])) | {checker})), change_id)); s.db.commit(); s._walk(_now(now))
@@ -207,22 +244,60 @@ class MapCloud:
     def _walk(s, t):
         """Moves each name one step where its rule allows it; answers what became live now."""
         day, live = time.strftime("%Y-%m-%d", time.gmtime(t)), []
-        for cid, place, kind, lang, text, from_day, source, said, checks in s.db.execute("select change_id, place, kind, lang, text, from_day, source, said, checks from map_name where state not in ('live','refused') order by said, change_id").fetchall():
-            people = s.db.execute("select count(distinct by_digest) from map_name where place=? and lang=? and text=? and source='person' and said>? and state!='refused'", (place, lang, text, t - R.MAP["names"]["agree_window_s"])).fetchone()[0]
+        for cid, place, kind, lang, text, from_day, source, said, checks in s.db.execute("select change_id, place, kind, lang, text, from_day, source, said, checks from map_name where state not in ('live','refused','undone') order by said, change_id").fetchall():
+            people = s.db.execute("select count(distinct by_digest) from map_name where place=? and lang=? and text=? and source='person' and said>? and state not in ('refused','undone')", (place, lang, text, t - R.MAP["names"]["agree_window_s"])).fetchone()[0]
             st = R.name_step(kind, source, people, json.loads(checks), said, t)
             if st == "live" and from_day and from_day > day: st = "waiting"
             if st == "live" and s.name(place, lang) == text: s.db.execute("update map_name set state='live', live_at=? where change_id=?", (t, cid)); continue      # five people said the same: one change, told once
             s.db.execute("update map_name set state=?, live_at=? where change_id=?", (st, t if st == "live" else None, cid))
-            if st == "live": s.db.execute("update map_known set seen_at=? where place=?", (t, place)); live.append((cid, place, kind))
+            if st == "live": s.db.execute("insert or ignore into map_told(change_id) values(?)", (cid,)); s.db.execute("update map_known set seen_at=? where place=?", (t, place)); live.append((cid, place, kind))
         s.db.commit()
-        for cid, place, kind in live:
-            s.p.cloud.signal(DESK, "PlaceNameChanged", {"change_id": cid, "place_ref": place, "kind": kind}, now=t)
-            for (owner,) in s.db.execute("select distinct owner from map_use where place=? order by owner", (place,)).fetchall(): s.p.cloud.signal(owner, "PlaceNameChanged", {"change_id": cid, "place_ref": place, "kind": kind}, now=t)
+        for cid, place, kind in live: s._tell(place, "PlaceNameChanged", {"change_id": cid, "place_ref": place, "kind": kind}, t)
         return [c for c, _, _ in live]
+
+    def _tell(s, place, type_, payload, t):
+        """A fact about a place (contract version 24), once to LynkMap's own team and once to each business that has a record there."""
+        for who in [DESK] + [o for (o,) in s.db.execute("select distinct owner from map_use where place=? order by owner", (place,)).fetchall()]: s.p.cloud.fact(who, type_, payload, now=t)
+
+    def undo_name(s, change_id, by, why, now=None):
+        """A name that was wrong is taken back: the one before it shows again. Only the newest live name of its language, with a reason, and never by who said it."""
+        r = s.db.execute("select place, kind, lang, by_digest, live_at from map_name where change_id=? and state='live'", (change_id,)).fetchone()
+        if not r or s.db.execute("select 1 from map_name where place=? and lang=? and state='live' and live_at>?", (r[0], r[2], r[4])).fetchone(): raise LookupError("not the name that shows now")
+        if not (why or "").strip(): raise ValueError("reason")
+        if lookup_digest(by) == r[3]: raise PermissionError("nobody checks their own name")
+        t = _now(now); s.db.execute("update map_name set state='undone' where change_id=? or (place=? and lang=? and state='live' and live_at=?)", (change_id, r[0], r[2], r[4])); s.db.commit()
+        s._tell(r[0], "PlaceNameUndone", {"change_id": change_id, "place_ref": r[0], "kind": r[1]}, t)
+        return s.name(r[0], r[2])
+
+    def became(s, place, how, next_places, by, checked_by, now=None):
+        """Towns join, countries part, a street is cut in two or is gone: the old one stays findable and points to what it became (ts/src/mapnames.ts became)."""
+        known = lambda x: s.db.execute("select 1 from map_known where place=?", (x,)).fetchone()
+        nxt = list(dict.fromkeys(next_places))
+        if not known(place) or s.after(place): raise LookupError("no such place")
+        if by == checked_by: raise PermissionError("nobody checks their own change")
+        if how not in ("merged", "split", "removed") or place in nxt or not all(known(x) for x in nxt) or not {"merged": len(nxt) == 1, "split": len(nxt) >= 2, "removed": not nxt}[how]: raise ValueError("how")
+        t = _now(now); s.db.execute("insert into map_after values(?,?,?,?)", (place, how, json.dumps(nxt), t)); s.db.commit()
+        s._tell(place, "PlaceSucceeded", {"place_ref": place, "how": how, "next_refs": nxt}, t)
+
+    def after(s, place):
+        r = s.db.execute("select how, next from map_after where place=?", (place,)).fetchone()
+        return {"how": r[0], "next": json.loads(r[1])} if r else None
 
     def name(s, place, lang="en"):
         r = s.db.execute("select text from map_name where place=? and lang=? and state='live' order by live_at desc, change_id limit 1", (place, lang)).fetchone()
         return r[0] if r else None
+
+    def changes(s, after=0, place=None, lang=None, limit=50):
+        """Every name that changed, in order, after a number: what a program or a phone without internet takes next. Never who said it."""
+        q, v = "select t.n, m.place, m.kind, m.lang, m.text, coalesce(m.from_day, date(m.live_at,'unixepoch')) from map_told t join map_name m using(change_id) where t.n>?", [after]
+        for col, x in (("place", place), ("lang", lang)):
+            if x is not None: q += f" and m.{col}=?"; v.append(x)
+        return [dict(zip(("n", "place", "kind", "lang", "name", "from_day"), r)) for r in s.db.execute(q + " order by t.n limit ?", (*v, limit)).fetchall()]
+
+    def name_on(s, place, lang, day):
+        """The name that counted on a day, or None when none is known that far back."""
+        r = [x for x in s.changes(0, place, lang, -1) if x["from_day"] <= day]
+        return max(r, key=lambda x: (x["from_day"], x["n"])) if r else None
 
     def uses(s, owner, service, record, paper, place):
         """A record that stands at a place. paper: what kind it is, so an issued one keeps the name of its day."""

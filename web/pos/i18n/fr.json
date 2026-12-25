@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Académie",
   "academy_hint": "Un court cours s'ouvre à côté de l'écran qu'il explique.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "Préparer une commande quand le stock est bas",
   "auto_negative_stock_flag": "Signaler le stock sous zéro",
   "auto_order_updates": "Informer les clients de chaque étape de leur commande",
+  "auto_paper_low_reorder": "Préparer une commande de papier quand une imprimante n'en a presque plus",
   "auto_product_from_photo": "Produit à partir d'une photo",
   "auto_receipt_delivery": "Envoyer les reçus comme le client l'a choisi",
   "auto_reorder_one_tap": "Recommander en une touche chez le dernier fournisseur",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. Menu principal",
   "ch_menu_help": "{n}. Aide",
   "ch_menu_sell": "{n}. Vendre",
+  "ch_menu_sos": "{n}. Demander de l'aide maintenant",
   "ch_menu_stock": "{n}. Stock",
   "ch_menu_today": "{n}. Ventes du jour",
   "ch_more": "{n}. Plus",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. Commencer",
   "ch_s_yes": "{n}. Oui",
   "ch_sale_saved": "Vente enregistrée. Reçu {receipt}.",
+  "ch_sos": "Envoyer un appel à l'aide maintenant ?",
+  "ch_sos_sent": "Envoyé. Les responsables sont prévenus. Si vous le pouvez, appelez votre numéro d'urgence local.",
+  "ch_sos_yes": "{n}. Oui, l'envoyer",
   "ch_stock_line": "{name} : {level}",
   "ch_title": "Point de vente (LynkPOS)",
   "ch_today": "Aujourd'hui : {count} ventes, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "Votre float chez un partenaire est passé sous le cinquième d'une journée habituelle.",
   "why_low_stock_reorder": "Le stock a atteint son seuil de réapprovisionnement ; un achat a été préparé pour votre confirmation.",
   "why_negative_stock_flag": "Une vente a fait passer le stock sous zéro hors ligne. La vente n'a jamais été bloquée ; comptez le produit.",
+  "why_paper_low_reorder": "Une imprimante n'a presque plus de papier, une commande a donc été préparée. Rien ne part sans votre accord.",
   "why_product_from_photo": "Vous avez pris une photo ; LynkAssist a préparé le nom, le prix et la catégorie. Rien n'est enregistré avant votre confirmation.",
   "why_receipt_delivery": "Le reçu est parti par le canal choisi par le client, dans le cadre de votre formule.",
   "why_reorder_one_tap": "Vous avez déjà reçu ce produit ; une touche le recommande au même fournisseur après votre confirmation.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "La connexion est revenue ; les ventes et paiements ont été envoyés en premier, les images en dernier.",
   "wrong_code": "Code erroné",
   "wrong_pin": "Code PIN erroné",
-  "your_total": "Votre total",
-  "ch_menu_sos": "{n}. Demander de l'aide maintenant",
-  "ch_sos": "Envoyer un appel à l'aide maintenant ?",
-  "ch_sos_sent": "Envoyé. Les responsables sont prévenus. Si vous le pouvez, appelez votre numéro d'urgence local.",
-  "ch_sos_yes": "{n}. Oui, l'envoyer"
+  "your_total": "Votre total"
  }
 }

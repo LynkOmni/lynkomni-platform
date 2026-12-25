@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Academie",
   "academy_hint": "Un curs scurt se deschide lângă ecranul pe care îl explică.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "Fă o ciornă de reaprovizionare când stocul e scăzut",
   "auto_negative_stock_flag": "Semnalează stocul sub zero",
   "auto_order_updates": "Spune-le clienților fiecare pas al comenzii",
+  "auto_paper_low_reorder": "Pregătește o comandă de hârtie când o imprimantă are puțină",
   "auto_product_from_photo": "Produs dintr-o fotografie",
   "auto_receipt_delivery": "Trimite bonurile cum a ales clientul",
   "auto_reorder_one_tap": "Comandă din nou cu o atingere de la ultimul furnizor",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. Meniu principal",
   "ch_menu_help": "{n}. Ajutor",
   "ch_menu_sell": "{n}. Vinde",
+  "ch_menu_sos": "{n}. Cereți ajutor acum",
   "ch_menu_stock": "{n}. Stoc",
   "ch_menu_today": "{n}. Vânzările de azi",
   "ch_more": "{n}. Mai mult",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. Începe",
   "ch_s_yes": "{n}. Da",
   "ch_sale_saved": "Vânzare salvată. Bonul {receipt}.",
+  "ch_sos": "Trimiteți acum un apel de ajutor?",
+  "ch_sos_sent": "Trimis. Responsabilii au fost anunțați. Dacă puteți, sunați la numărul local de urgență.",
+  "ch_sos_yes": "{n}. Da, trimiteți-l",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Casă de marcat (LynkPOS)",
   "ch_today": "Azi: {count} vânzări, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "Fondul tău de schimb la un partener a scăzut sub o cincime dintr-o zi obișnuită.",
   "why_low_stock_reorder": "Stocul a atins nivelul de reaprovizionare; s-a pregătit o achiziție pe care s-o confirmi.",
   "why_negative_stock_flag": "O vânzare a dus stocul sub zero offline. Vânzarea n-a fost blocată niciodată; numără produsul.",
+  "why_paper_low_reorder": "O imprimantă are puțină hârtie, așa că s-a pregătit o comandă. Nimic nu se trimite până nu confirmați.",
   "why_product_from_photo": "Ai făcut o fotografie; LynkAssist a propus numele, prețul și categoria. Nimic nu se salvează până nu confirmi.",
   "why_receipt_delivery": "Bonul a plecat pe canalul ales de client, în limitele planului tău.",
   "why_reorder_one_tap": "Ai mai primit acest produs; o atingere comandă din nou de la același furnizor după ce confirmi.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "Conexiunea a revenit; vânzările și plățile au fost trimise primele, imaginile ultimele.",
   "wrong_code": "Cod greșit",
   "wrong_pin": "PIN greșit",
-  "your_total": "Totalul tău",
-  "ch_menu_sos": "{n}. Cereți ajutor acum",
-  "ch_sos": "Trimiteți acum un apel de ajutor?",
-  "ch_sos_sent": "Trimis. Responsabilii au fost anunțați. Dacă puteți, sunați la numărul local de urgență.",
-  "ch_sos_yes": "{n}. Da, trimiteți-l"
+  "your_total": "Totalul tău"
  }
 }

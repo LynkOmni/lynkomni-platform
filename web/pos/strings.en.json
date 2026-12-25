@@ -514,6 +514,8 @@
  "wrong_pin": "Wrong PIN",
  "your_total": "Your total",
  "ch_more": "{n}. More",
+ "auto_paper_low_reorder": "Draft a paper order when a printer runs low",
+ "why_paper_low_reorder": "A printer is running low on paper, so an order was drafted. Nothing is sent until you confirm.",
  "ch_menu_sos": "{n}. Ask for help now",
  "ch_sos": "Send a call for help now?",
  "ch_sos_yes": "{n}. Yes, send it",

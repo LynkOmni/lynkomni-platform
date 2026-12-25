@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "84a38a8896e10bed3cb52fcc2ffff23684774bd7f76cfa321d24c79c05196c1d",
+ "source_sha256": "ac3616a554d41c78e4358bb2e0c1c831b8cd10c3ef387d3bcaf9a399078501e0",
  "texts": {
   "sup_active": "{who} 在 {when} 前可以查看。",
   "sup_ask_minutes": "為時 {n} 分鐘。到時自動結束。",
@@ -113,6 +113,17 @@
   "sck_why": "為什麼我們應該更改決定？",
   "sck_need": "請先寫明原因。",
   "sck_btn": "這不對",
-  "sck_also": "「全部鎖定」會登出您的所有裝置。也請告知您的銀行和當地警方。"
+  "sck_also": "「全部鎖定」會登出您的所有裝置。也請告知您的銀行和當地警方。",
+  "sud_d_general": "一般協助",
+  "sud_d_account": "科目",
+  "sud_d_billing": "方案與帳單",
+  "sud_d_payments": "收款",
+  "sud_d_technical": "技術協助",
+  "sud_d_storefront": "店面",
+  "sud_d_ads_report": "被檢舉的廣告",
+  "sud_d_advertisers": "廣告主",
+  "sud_d_organisations": "組織",
+  "sud_d_safety": "人身安全",
+  "sud_d_security": "安全"
  }
 }

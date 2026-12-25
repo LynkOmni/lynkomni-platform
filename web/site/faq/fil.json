@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Iulat ito sa pahina ng kaligtasan. Kung may nakapasok sa account mo, i-lock ito."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako mag-uulat ng ad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Piliin ang Iulat ang ad na ito sa ilalim ng ad at sabihin kung bakit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bakit itinigil ang ad ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "May taong nakakita na lumabag ito sa patakaran. Sinasabi namin kung alin at bakit."
+   }
   }
  ]
 }

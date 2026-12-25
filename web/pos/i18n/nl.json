@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Academie",
   "academy_hint": "Een korte cursus opent naast het scherm dat hij uitlegt.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "Een nabestelling klaarzetten bij lage voorraad",
   "auto_negative_stock_flag": "Voorraad onder nul markeren",
   "auto_order_updates": "Klanten elke stap van hun bestelling laten weten",
+  "auto_paper_low_reorder": "Papierbestelling klaarzetten als een printer weinig heeft",
   "auto_product_from_photo": "Product uit een foto",
   "auto_receipt_delivery": "Bonnen sturen zoals de klant koos",
   "auto_reorder_one_tap": "Met één tik nabestellen bij de laatste leverancier",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. Hoofdmenu",
   "ch_menu_help": "{n}. Hulp",
   "ch_menu_sell": "{n}. Verkopen",
+  "ch_menu_sos": "{n}. Nu om hulp vragen",
   "ch_menu_stock": "{n}. Voorraad",
   "ch_menu_today": "{n}. Verkopen van vandaag",
   "ch_more": "{n}. Meer",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. Beginnen",
   "ch_s_yes": "{n}. Ja",
   "ch_sale_saved": "Verkoop opgeslagen. Bon {receipt}.",
+  "ch_sos": "Nu een hulproep versturen?",
+  "ch_sos_sent": "Verstuurd. De verantwoordelijken weten het. Bel als het kan het lokale noodnummer.",
+  "ch_sos_yes": "{n}. Ja, versturen",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Kassa (LynkPOS)",
   "ch_today": "Vandaag: {count} verkopen, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "Je werksaldo bij een partner zakte onder een vijfde van een gewone dag.",
   "why_low_stock_reorder": "De voorraad bereikte het nabestelniveau; er is een inkoop klaargezet voor jouw bevestiging.",
   "why_negative_stock_flag": "Een verkoop bracht de voorraad offline onder nul. De verkoop werd nooit geblokkeerd; tel het product.",
+  "why_paper_low_reorder": "Een printer heeft weinig papier, dus er staat een bestelling klaar. Er gaat niets weg tot je bevestigt.",
   "why_product_from_photo": "Je nam een foto; LynkAssist zette naam, prijs en categorie klaar. Niets wordt opgeslagen totdat je bevestigt.",
   "why_receipt_delivery": "De bon ging via het kanaal dat de klant koos, binnen je abonnement.",
   "why_reorder_one_tap": "Je hebt dit product eerder ontvangen; met één tik bestel je het na bevestiging opnieuw bij dezelfde leverancier.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "De verbinding kwam terug; verkopen en betalingen gingen eerst, afbeeldingen als laatste.",
   "wrong_code": "Onjuiste code",
   "wrong_pin": "Onjuiste pincode",
-  "your_total": "Je totaal",
-  "ch_menu_sos": "{n}. Nu om hulp vragen",
-  "ch_sos": "Nu een hulproep versturen?",
-  "ch_sos_sent": "Verstuurd. De verantwoordelijken weten het. Bel als het kan het lokale noodnummer.",
-  "ch_sos_yes": "{n}. Ja, versturen"
+  "your_total": "Je totaal"
  }
 }

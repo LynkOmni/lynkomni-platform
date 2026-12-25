@@ -23,6 +23,14 @@ class Platform(_Base):
         s.credit, s.shopqr, s.receipts, s.staff = Credit(s.c), ShopQR(s.c), Receipts(s.c), Staff(s.c)
         s.assistant = Assistant(s.c, s.accountant, s.inventory, s.credit, s.rights, ai)
         s.control = ControlCenter(s.c)
+        from services.assist_quality import AssistQuality
+        from services.check_desk import CheckDesk
+        from services.check_trust import CheckTrust
+        from services.partner_watch import PartnerWatch
+        s.check_desk = s.control.check_desk = CheckDesk(s)     # LynkCheck's staff review desk (build section 12, table 117.16)
+        s.check_trust = CheckTrust(s)                          # LynkCheck's fairness file, regulator's view and yearly report (table 117.16)
+        s.partner_watch = PartnerWatch(s)                      # partners' papers, scorecards and backups (build section 12, blueprint 44 G)
+        s.assist_quality = AssistQuality(s)                    # LynkAssist's quality desk and safety switches (build section 12, table 75.9)
         s.services = ServiceCatalog(s.c, s.payments, s.rights, s.control)
         s.ads = Ads(s.c, s.control)
         s.billing = Billing(s.c, s.control)
@@ -73,6 +81,8 @@ class Platform(_Base):
         s.vote = Voting(s)                                    # LynkVote in the cloud (VOTE UPDATE, section 4 step E2)
         from services.office_chat import OfficeChat
         s.office_chat = OfficeChat(s)                         # the office services in a customer conversation (section 4 step D4c)
+        from services.attachments import Attachments
+        s.attachments = Attachments(s)                        # files in every chat and support request (ATTACH UPDATE 94, build section 6)
         from services.flow import Flow
         from identity.account import Account
         from identity.automations import register as register_section_2
@@ -98,6 +108,10 @@ class Platform(_Base):
         s.notifier = Notifier()                               # the one message engine (catalog/messages.v1.json)
         s.notifier.on_state = lambda line, state, channel: s.c.store.append(line["business"] or line["person"], "server", "notification.state",
                                                                             {"nid": line["nid"], "kind": line["kind"], "state": state, "channel": channel})
+        from services.look_review import LookReview
+        from services.legal_desk import LegalDesk
+        s.legal_desk = LegalDesk(s)                           # legal requests, and a legal name with the person's own yes (build section 12, table 103.9)
+        s.look_review = LookReview(s)                         # the staff review of display names and pictures (build section 12, tables 103.9 and 106.9)
         s.attendance = Attendance(s.cloud, s, s.notifier, SandboxPeopleMessages())   # LynkAttend in full (build section 3B)
         from people.queue import Queue
         s.queue = Queue(s.cloud, s, s.notifier, SandboxPeopleMessages())             # LynkQueue in full (build section 3B)
@@ -109,6 +123,10 @@ class Platform(_Base):
         from services.deliverers import Deliverers
         s.deliverers = Deliverers(s)                          # who may deliver for shops: every rider and company checked in full (blueprint 104.8)
         from services.checks import Checks
+        from services.sealed_codes import SealedCodes
+        from services.track_passes import TrackPasses
+        s.track_passes = TrackPasses(s)                       # one record of goods from company to company, signed line by line
+        s.sealed_codes = SealedCodes(s)                         # the codes a business seals its own documents with
         s.checks = Checks(s)                                  # LynkCheck's one check engine in the cloud (CHECK UPDATE, blueprint 117; the catch-up of v0.275.0)
         s.panel = EmulatorPanel(s.cloud, s, s.notifier)                                 # the Emulator Panel (build section 3A)
         register_section_3b(s.flow, s)
@@ -145,8 +163,14 @@ class Platform(_Base):
         from services.cold_goods import ColdGoods, register as register_cold
         s.cold = ColdGoods(s)                                 # cold goods in LynkStock: limits, readings and the alert (67.3; section 7B)
         register_cold(s.flow, s)
+        from services.cart import Cart
+        from services.domains import Domains
+        s.domains = Domains(lambda m: bool(s.billing.entitlement(m, "lynkcheckout").get("custom_domain")))      # a business's own web addresses (section 7)
+        s.cart = Cart(s)                                      # LynkCart's basket before paying (section 7)
         from services.market import Market
         s.market = Market(s)                                  # LynkMarket's orders, saved lists and buying again (blueprint 104; section 7)
+        from services.market_pages import MarketPages
+        s.market_pages = MarketPages(s)                       # a Storefront's public side: addresses, search, the feed and AI readers (110.9)
         from services.market_automations import register as register_market_7
         register_market_7(s.flow, s)
         from services.location import PositionStore
@@ -165,6 +189,16 @@ class Platform(_Base):
         register_map_7b(s.flow, s)
         from services.site_automations import register as register_site_5
         register_site_5(s.flow, s)                            # the website's plan finder and sales questions (build section 5)
+        from services.public_check import FakeReports, register as register_check_5
+        s.fake_reports = FakeReports(s)                       # Report a fake on lynkomni.com/verify (LynkCheck, build section 5)
+        register_check_5(s.flow, s)
+        from services.developers import Developers, register as register_dev_11
+        from services.docs import Docs, register as register_docs
+        s.docs = Docs(s.c)                                    # LynkDoc: the open door for AI tools and the answers about the APIs (section 11)
+        s.developers = Developers(s)                          # LynkDev: the one front door of every API (blueprint 50 and 92; section 11)
+        register_dev_11(s.flow, s); register_docs(s.flow, s)
+        from services.api_routes import register as register_apis
+        register_apis(s)                                      # LynkAPI: what each permission really answers, from the service that owns the records (section 11)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay

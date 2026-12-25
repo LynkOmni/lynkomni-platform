@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "አካዳሚ",
   "academy_hint": "አጭር ትምህርት ከሚያስተምረው ማያ አጠገብ ይከፈታል።",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "ክምችት ሲቀንስ የዳግም ትዕዛዝ ረቂቅ አዘጋጅ",
   "auto_negative_stock_flag": "ከዜሮ በታች ያለ ክምችትን ምልክት አድርግ",
   "auto_order_updates": "ደንበኞችን ስለ ትዕዛዛቸው እያንዳንዱ ደረጃ አሳውቅ",
+  "auto_paper_low_reorder": "የአታሚ ወረቀት ሲያንስ የወረቀት ትዕዛዝ አዘጋጅ",
   "auto_product_from_photo": "ከፎቶ ምርት",
   "auto_receipt_delivery": "ደረሰኞችን ደንበኛው በሚፈልገው መንገድ ላክ",
   "auto_reorder_one_tap": "ከመጨረሻው አቅራቢ በአንድ ንክኪ ዳግም እዘዝ",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. ዋና ምናሌ",
   "ch_menu_help": "{n}. እገዛ",
   "ch_menu_sell": "{n}. ሽጥ",
+  "ch_menu_sos": "{n}. አሁን እርዳታ ይጠይቁ",
   "ch_menu_stock": "{n}. ክምችት",
   "ch_menu_today": "{n}. የዛሬ ሽያጭ",
   "ch_more": "{n}. ተጨማሪ",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. ጀምር",
   "ch_s_yes": "{n}. አዎ",
   "ch_sale_saved": "ሽያጩ ተቀምጧል። ደረሰኝ {receipt}።",
+  "ch_sos": "የእርዳታ ጥሪ አሁን ይላክ?",
+  "ch_sos_sent": "ተልኳል። ኃላፊዎቹ ተነግሯቸዋል። ከቻሉ ወደ አካባቢው የአደጋ ጊዜ ቁጥር ይደውሉ።",
+  "ch_sos_yes": "{n}. አዎ፣ ላክ",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "የሽያጭ ቦታ (LynkPOS)",
   "ch_today": "ዛሬ: {count} ሽያጮች፣ {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "በአንድ አጋር ያለ ተዘዋዋሪ ገንዘብዎ ከተለመደው ቀን አምስተኛ በታች ወርዷል።",
   "why_low_stock_reorder": "ክምችቱ የዳግም ትዕዛዝ ደረጃ ደርሷል፤ እንዲያረጋግጡ የግዢ ረቂቅ ተዘጋጅቷል።",
   "why_negative_stock_flag": "ከመስመር ውጭ የተደረገ ሽያጭ ክምችቱን ከዜሮ በታች አወረደ። ሽያጭ ፈጽሞ አልታገደም፤ ምርቱን ይቁጠሩ።",
+  "why_paper_low_reorder": "በአንድ አታሚ ወረቀት እያለቀ ስለሆነ ትዕዛዝ ተዘጋጅቷል። እስኪያረጋግጡ ድረስ ምንም አይላክም።",
   "why_product_from_photo": "ፎቶ አንስተዋል፤ LynkAssist ስም፣ ዋጋና ምድብ በረቂቅ አዘጋጅቷል። እስኪያረጋግጡ ምንም አይቀመጥም።",
   "why_receipt_delivery": "ደረሰኙ ደንበኛው በመረጠው መንገድ፣ በዕቅድዎ ውስጥ ተልኳል።",
   "why_reorder_one_tap": "ይህን ምርት ከዚህ በፊት ተቀብለዋል፤ ካረጋገጡ በኋላ ከተመሳሳይ አቅራቢ በአንድ ንክኪ ዳግም ማዘዝ ይችላሉ።",
@@ -520,10 +526,6 @@
   "why_sync_retry": "ግንኙነቱ ተመልሷል፤ ሽያጮችና ክፍያዎች ቀድመው፣ ምስሎች በመጨረሻ ተልከዋል።",
   "wrong_code": "የተሳሳተ ኮድ",
   "wrong_pin": "የተሳሳተ ፒን",
-  "your_total": "የእርስዎ ጠቅላላ",
-  "ch_menu_sos": "{n}. አሁን እርዳታ ይጠይቁ",
-  "ch_sos": "የእርዳታ ጥሪ አሁን ይላክ?",
-  "ch_sos_sent": "ተልኳል። ኃላፊዎቹ ተነግሯቸዋል። ከቻሉ ወደ አካባቢው የአደጋ ጊዜ ቁጥር ይደውሉ።",
-  "ch_sos_yes": "{n}. አዎ፣ ላክ"
+  "your_total": "የእርስዎ ጠቅላላ"
  }
 }

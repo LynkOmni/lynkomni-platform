@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Kursus singkat terbuka di samping layar yang diajarkannya.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "Siapkan pesanan ulang saat stok menipis",
   "auto_negative_stock_flag": "Tandai stok di bawah nol",
   "auto_order_updates": "Beri tahu pelanggan setiap tahap pesanan mereka",
+  "auto_paper_low_reorder": "Siapkan pesanan kertas saat printer hampir kehabisan",
   "auto_product_from_photo": "Produk dari foto",
   "auto_receipt_delivery": "Kirim struk sesuai pilihan pelanggan",
   "auto_reorder_one_tap": "Pesan ulang sekali ketuk dari pemasok terakhir",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. Menu utama",
   "ch_menu_help": "{n}. Bantuan",
   "ch_menu_sell": "{n}. Jual",
+  "ch_menu_sos": "{n}. Minta tolong sekarang",
   "ch_menu_stock": "{n}. Stok",
   "ch_menu_today": "{n}. Penjualan hari ini",
   "ch_more": "{n}. Lainnya",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. Mulai",
   "ch_s_yes": "{n}. Ya",
   "ch_sale_saved": "Penjualan tersimpan. Struk {receipt}.",
+  "ch_sos": "Kirim panggilan minta tolong sekarang?",
+  "ch_sos_sent": "Terkirim. Para penanggung jawab sudah diberi tahu. Jika bisa, hubungi nomor darurat setempat.",
+  "ch_sos_yes": "{n}. Ya, kirim",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Kasir (LynkPOS)",
   "ch_today": "Hari ini: {count} penjualan, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "Saldo float Anda di mitra turun di bawah seperlima hari biasa.",
   "why_low_stock_reorder": "Stok mencapai batas pesan ulang; pembelian disiapkan untuk Anda konfirmasi.",
   "why_negative_stock_flag": "Penjualan offline membuat stok di bawah nol. Penjualan tidak pernah diblokir; hitung produknya.",
+  "why_paper_low_reorder": "Kertas di sebuah printer hampir habis, jadi pesanan disiapkan. Tidak ada yang dikirim sebelum Anda mengonfirmasi.",
   "why_product_from_photo": "Anda mengambil foto; LynkAssist menyiapkan nama, harga, dan kategori. Tidak ada yang disimpan sebelum Anda konfirmasi.",
   "why_receipt_delivery": "Struk dikirim lewat saluran pilihan pelanggan, sesuai paket Anda.",
   "why_reorder_one_tap": "Anda pernah menerima produk ini; satu ketukan memesannya ulang dari pemasok yang sama setelah Anda konfirmasi.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "Koneksi kembali; penjualan dan pembayaran dikirim lebih dulu, gambar terakhir.",
   "wrong_code": "Kode salah",
   "wrong_pin": "PIN salah",
-  "your_total": "Total Anda",
-  "ch_menu_sos": "{n}. Minta tolong sekarang",
-  "ch_sos": "Kirim panggilan minta tolong sekarang?",
-  "ch_sos_sent": "Terkirim. Para penanggung jawab sudah diberi tahu. Jika bisa, hubungi nomor darurat setempat.",
-  "ch_sos_yes": "{n}. Ya, kirim"
+  "your_total": "Total Anda"
  }
 }

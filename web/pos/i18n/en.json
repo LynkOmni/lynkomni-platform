@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Academy",
   "academy_hint": "A short course opens beside the screen it teaches.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "Draft a reorder when stock is low",
   "auto_negative_stock_flag": "Flag stock below zero",
   "auto_order_updates": "Tell customers each step of their order",
+  "auto_paper_low_reorder": "Draft a paper order when a printer runs low",
   "auto_product_from_photo": "Product from a photo",
   "auto_receipt_delivery": "Send receipts the way the customer chose",
   "auto_reorder_one_tap": "One-tap reorder from the last supplier",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. Main menu",
   "ch_menu_help": "{n}. Help",
   "ch_menu_sell": "{n}. Sell",
+  "ch_menu_sos": "{n}. Ask for help now",
   "ch_menu_stock": "{n}. Stock",
   "ch_menu_today": "{n}. Today's sales",
   "ch_more": "{n}. More",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. Start",
   "ch_s_yes": "{n}. Yes",
   "ch_sale_saved": "Sale saved. Receipt {receipt}.",
+  "ch_sos": "Send a call for help now?",
+  "ch_sos_sent": "Sent. The people in charge are told. If you can, call your local emergency number.",
+  "ch_sos_yes": "{n}. Yes, send it",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Point of sale (LynkPOS)",
   "ch_today": "Today: {count} sales, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "Your float at a partner fell under a fifth of a usual day.",
   "why_low_stock_reorder": "Stock reached its reorder level; a purchase was drafted for you to confirm.",
   "why_negative_stock_flag": "A sale took stock below zero while offline. The sale was never blocked; count the product.",
+  "why_paper_low_reorder": "A printer is running low on paper, so an order was drafted. Nothing is sent until you confirm.",
   "why_product_from_photo": "You took a photo; LynkAssist drafted the name, price and category. Nothing is saved until you confirm.",
   "why_receipt_delivery": "The receipt went out by the channel the customer chose, within your plan.",
   "why_reorder_one_tap": "You received this product before; one tap reorders from the same supplier after you confirm.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "The link came back; sales and payments were sent first, pictures last.",
   "wrong_code": "Wrong code",
   "wrong_pin": "Wrong PIN",
-  "your_total": "Your total",
-  "ch_menu_sos": "{n}. Ask for help now",
-  "ch_sos": "Send a call for help now?",
-  "ch_sos_sent": "Sent. The people in charge are told. If you can, call your local emergency number.",
-  "ch_sos_yes": "{n}. Yes, send it"
+  "your_total": "Your total"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Ya shafi",
   "stu_all_normal": "Dukkan ayyuka suna aiki yadda ya kamata.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Mun sabunta takardar shaidar kuma mun duba kowane yanki.",
   "stu_x_effect": "Sabbin shiga sun gaza. Na'urorin da suka riga suka shiga sun ci gaba da aiki.",
   "title": "Shafin yanayin ayyuka",
-  "stu_mine": "Abubuwan da kuke bi"
+  "stu_mine": "Abubuwan da kuke bi",
+  "stu_sc_title": "Yadda muke cika alkawuranmu",
+  "stu_sc_note": "Tsarin ne yake ƙirgawa, ba a taɓa rubutawa da hannu. Alkawuran da lokacinsu ya yi kawai ake ƙirgawa, kuma watan da muka kasa yana nan.",
+  "stu_sc_m_support": "Mutum yana amsa buƙatar taimako a kan lokaci",
+  "stu_sc_m_safety": "Mutum yana duba rahoton tsaro a kan lokaci",
+  "stu_sc_m_wrong": "Ana duba amsar da ba daidai ba a kan lokaci",
+  "stu_sc_m_review": "Ana wallafa abin da ya faru a kan lokaci",
+  "stu_sc_working": "Ayyukanmu suna aiki",
+  "stu_sc_kept": "An cika {kept} cikin {n} ({percent}%)",
+  "stu_sc_few": "Ƙasa da 5, don haka ba a nuna adadi",
+  "stu_sc_none": "Babu abin da lokacinsa ya yi",
+  "stu_sc_more": "Nuna watannin baya",
+  "stu_sc_less": "Nuna wannan watan kawai"
  }
 }

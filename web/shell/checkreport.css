@@ -1,0 +1,8 @@
+/* LynkCheck's yearly report (ts/src/checkreport.ts). */
+.ctr { display: flex; flex-direction: column; gap: 10px; min-width: 0; } .ctr h2, .ctr h3, .ctr p { margin: 0; }
+.ctr h2 { font: 700 20px var(--font-heading); } .ctr h3 { font: 700 15px var(--font-heading); }
+.ctr-small { color: var(--text-secondary); font-size: 13px; }
+.ctr-cols { columns: 2 300px; column-gap: 14px; }
+.ctr-box { break-inside: avoid; margin-block-end: 14px; padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); display: flex; flex-direction: column; gap: 8px; }
+.ctr-box ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ctr-box li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; } .ctr-box li span { min-width: 0; overflow-wrap: anywhere; } .ctr-box li strong { text-align: end; }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "En kort kurs öppnas bredvid skärmen den lär ut.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "Gör ett utkast till nybeställning när lagret är lågt",
   "auto_negative_stock_flag": "Flagga lager under noll",
   "auto_order_updates": "Berätta för kunderna om varje steg i beställningen",
+  "auto_paper_low_reorder": "Förbered en pappersbeställning när en skrivare har lite kvar",
   "auto_product_from_photo": "Produkt från ett foto",
   "auto_receipt_delivery": "Skicka kvitton som kunden har valt",
   "auto_reorder_one_tap": "Beställ om med ett tryck från senaste leverantören",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. Huvudmeny",
   "ch_menu_help": "{n}. Hjälp",
   "ch_menu_sell": "{n}. Sälj",
+  "ch_menu_sos": "{n}. Be om hjälp nu",
   "ch_menu_stock": "{n}. Lager",
   "ch_menu_today": "{n}. Dagens försäljning",
   "ch_more": "{n}. Mer",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. Starta",
   "ch_s_yes": "{n}. Ja",
   "ch_sale_saved": "Försäljningen sparad. Kvitto {receipt}.",
+  "ch_sos": "Skicka ett nödrop nu?",
+  "ch_sos_sent": "Skickat. De ansvariga har fått veta. Ring det lokala nödnumret om du kan.",
+  "ch_sos_yes": "{n}. Ja, skicka det",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Kassa (LynkPOS)",
   "ch_today": "Idag: {count} försäljningar, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "Din växelkassa hos en partner sjönk under en femtedel av en vanlig dag.",
   "why_low_stock_reorder": "Lagret nådde sin beställningsnivå; ett inköp förbereddes för dig att bekräfta.",
   "why_negative_stock_flag": "En försäljning tog lagret under noll offline. Försäljningen blockerades aldrig; räkna produkten.",
+  "why_paper_low_reorder": "En skrivare har lite papper, så en beställning förbereddes. Inget skickas förrän du bekräftar.",
   "why_product_from_photo": "Du tog ett foto; LynkAssist föreslog namn, pris och kategori. Inget sparas förrän du bekräftar.",
   "why_receipt_delivery": "Kvittot skickades via den kanal kunden valde, inom ditt abonnemang.",
   "why_reorder_one_tap": "Du har tagit emot den här produkten tidigare; ett tryck beställer om från samma leverantör efter att du bekräftat.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "Anslutningen kom tillbaka; försäljning och betalningar skickades först, bilder sist.",
   "wrong_code": "Fel kod",
   "wrong_pin": "Fel PIN-kod",
-  "your_total": "Din summa",
-  "ch_menu_sos": "{n}. Be om hjälp nu",
-  "ch_sos": "Skicka ett nödrop nu?",
-  "ch_sos_sent": "Skickat. De ansvariga har fått veta. Ring det lokala nödnumret om du kan.",
-  "ch_sos_yes": "{n}. Ja, skicka det"
+  "your_total": "Din summa"
  }
 }

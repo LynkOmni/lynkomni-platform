@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "agreed": "2026-12-24 (build section 12, lane M2; CHECK UPDATE, master blueprint 117 and table 117.16)",
+ "rule": "LynkCheck's staff review desk in the Control Center: the checks LynkOmni's own people must look at because a computer never decides them. A reviewer never chooses a case: the desk gives the one due first. Nobody looks at a case about themselves, one they decided before, or someone they know (I know this person passes it on, no reason asked). The desk shows why a case is here, never a name, face, number or document. Sensitive cases need two people who do not see each other's answer; when they differ, a lead or the owner who has not looked decides. Some cases one person decided are given to a second person without saying so, and what they find is shown as totals from 5 up. New reviewers pass training cases first. Asking for more stops the clock. LynkAssist never decides here, nothing decides by itself when time runs out, and an answer is never an accusation. The numbers are working values.",
+ "roles": {"look": ["check_lead", "check_reviewer"], "lead": ["check_lead", "owner"], "board": ["check_lead", "owner"]},
+ "topics": {
+  "result": {"what": "A person says a result about them is wrong", "hours": 72, "people": 1, "signs": ["says_wrong"], "ticks": ["both", "source"]},
+  "result_sensitive": {"what": "The same for the sensitive kinds of catalog/checks.v1.json help.dispute.two_people", "hours": 72, "people": 2, "signs": ["says_wrong"], "ticks": ["both", "source"]},
+  "connected": {"what": "Many accounts share a device or a number", "hours": 72, "people": 2, "signs": ["same_device", "same_number", "new_sim"], "ticks": ["shared", "both"]},
+  "fake": {"what": "A document, label or ticket reported as a fake", "hours": 24, "people": 1, "signs": ["reported", "many_scans"], "ticks": ["source"]},
+  "not_me": {"what": "A person says they did not start a check", "hours": 24, "people": 1, "signs": ["not_started"], "ticks": ["both"]},
+  "issuer": {"what": "A school, exam board or other body asks to join the list of checked issuers", "hours": 120, "people": 2, "signs": ["new_issuer"], "ticks": ["registry", "source"]}
+ },
+ "outcomes": {"fine": ["match", "shared", "mistake"], "not_fine": ["no_match", "copied", "not_real"]},
+ "hold_minutes": 30,
+ "day_limit": 40,
+ "again": {"share_bp": 1000, "hours": 120, "min_group": 5},
+ "training": {"cases": 10, "right": 9}
+}

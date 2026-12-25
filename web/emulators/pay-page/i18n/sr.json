@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "4b50047c1409a9d78f36e52eb1b6226eb9400b28cb7552b455fe4b7d1a49558a",
+ "source_sha256": "bf030b881ce850c97b47f0bf714bfbd85a8c328522cd32d8f23e04b40b731de9",
  "texts": {
   "pp_book": "Књига рецепата",
+  "pp_box": "Месечна кутија чаја",
   "pp_fund": "Фонд за кров школе",
   "pp_gift": "Опроштајни поклон за колегиницу",
   "title": "Страница за плаћање"

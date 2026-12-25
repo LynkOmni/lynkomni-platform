@@ -151,6 +151,98 @@ class PolicyAndDevicePages(unittest.TestCase):
         self.assertGreaterEqual(max(sides), max(r["min_short_side_px"] for r in runs)); self.assertEqual(sides, sorted(sides))
 
 
+class VotePages(unittest.TestCase):
+    PAGES = ("security", "demo", "verify", "directory", "oversight", "transparency")
+
+    def test_the_numbers_come_from_the_registers(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, "web", "emulators"))
+        import build_data
+        v, reg = build_data.site()["site"]["vote"], load("catalog", "vote.v1.json")
+        self.assertEqual(v["trustees"], [reg["trustees"]["min"], reg["trustees"]["max"]]); self.assertEqual(v["small"], reg["small_group_min"])
+        self.assertIn(v["host"], [h["host"] for h in load("catalog", "addresses.v1.json")["hosts"]])
+        paths = load("catalog", "addresses.v1.json")["website_paths"]; built = load("catalog", "site.v1.json")["built"]
+        for p in self.PAGES: self.assertIn(f"/voting/{p}", paths); self.assertIn(f"/voting/{p}", built)
+
+    def test_honest_words_in_every_language(self):
+        never = load("catalog", "vote.v1.json")["honest_words"]["never"]
+        d = os.path.join(ROOT, "web", "emulators", "website", "i18n")
+        for f in sorted(os.listdir(d)):
+            texts = load("web", "emulators", "website", "i18n", f)["texts"]
+            for k, x in texts.items():
+                if k.startswith("ws_vt_"):
+                    for w in never: self.assertNotIn(w, x.lower(), f"{f} {k}")
+
+    def test_nothing_that_does_not_exist_is_shown(self):
+        words = load("web", "emulators", "website", "strings.en.json")
+        self.assertIn("no public votes yet", words["ws_vt_dir_none"]); self.assertIn("not chosen yet", words["ws_vt_ov_none"]); self.assertIn("no report yet", words["ws_vt_tr_none"])
+
+
+class AddressPages(unittest.TestCase):
+    def test_every_product_has_its_pricing_page_in_the_sitemap_in_small_letters(self):
+        import re
+        with open(os.path.join(ROOT, "web", "site", "sitemap.xml"), encoding="utf-8") as f: xml = f.read()
+        for p in load("catalog", "products.v1.json")["products"]:
+            if p["page"].startswith("/"): self.assertIn(f"<loc>https://lynkomni.com{p['page']}/pricing</loc>", xml)
+        locs = re.findall(r"<loc>([^<]+)</loc>", xml)
+        self.assertEqual([x for x in locs if x != x.lower()], [], "every address is in small letters, the language folder too")
+        self.assertEqual(len(locs), len(set(locs))); self.assertLess(len(locs), 50000, "one sitemap holds at most 50,000 addresses")
+        self.assertFalse([x for x in locs if "/features/" in x], "feature pages are not for search until they have text of their own")
+
+    def test_a_feature_never_shares_its_address_with_another(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, "web", "emulators"))
+        import build_data
+        for p in build_data.site()["site"]["products"]:
+            keys = list(dict.fromkeys(k for d in p.get("features", []) for k, _ in d)); slugs = [k.replace("_", "-") for k in keys]
+            self.assertEqual(len(slugs), len(set(slugs)), p["family"])
+
+
+class FreeTools(unittest.TestCase):
+    def test_every_tool_has_its_page_words_and_product(self):
+        words = load("web", "emulators", "website", "strings.en.json"); paths = load("catalog", "addresses.v1.json")["website_paths"]
+        fams = {p["family"] for p in load("catalog", "products.v1.json")["products"]}
+        for x in load("catalog", "site.v1.json")["tools"]["list"]:
+            self.assertIn(x["path"], paths); self.assertIn(x["family"], fams)
+            for k in ("nav", "lead"): self.assertIn(f"ws_tl_{x['id']}_{k}", words)
+
+    def test_the_sums_never_send_or_keep_anything(self):
+        with open(os.path.join(ROOT, "ts", "src", "freetools.ts"), encoding="utf-8") as f: src = f.read()
+        for w in ("fetch(", "localStorage", "keepValue", "parseFloat", "Math.round", "sendBeacon"): self.assertNotIn(w, src)
+
+
+class IndustriesAndGlossary(unittest.TestCase):
+    def test_every_page_and_word_comes_from_the_register(self):
+        words = load("web", "emulators", "website", "strings.en.json"); paths = load("catalog", "addresses.v1.json")["website_paths"]; site = load("catalog", "site.v1.json")
+        fams = {p["family"] for p in load("catalog", "products.v1.json")["products"]}
+        for x in site["industries"]["pages"]:
+            self.assertIn(f"/industries/{x['id']}", paths); self.assertIn(f"/industries/{x['id']}", site["built"]); self.assertTrue(set(x["families"]) <= fams)
+            for k in (f"ws_ind_{x['id']}", f"ws_ind_{x['id']}_lead"): self.assertIn(k, words)
+        for x in site["glossary"]["terms"]:
+            self.assertIn(x["family"], fams)
+            for k in (f"ws_gl_{x['id']}", f"ws_gl_{x['id']}_is"): self.assertIn(k, words)
+        self.assertFalse({x["id"] for x in site["industries"]["pages"]} & {x["id"] for x in site["solutions"]["pages"]}, "one page for one search")
+
+    def test_the_examples_are_right(self):
+        words = load("web", "emulators", "website", "strings.en.json")      # buy at 80, sell at 100: 20 of 100 is 20%, 20 of 80 is 25%
+        self.assertIn("20%", words["ws_gl_margin_is"]); self.assertIn("25%", words["ws_gl_markup_is"])
+
+
+class FreeTemplates(unittest.TestCase):
+    def test_every_template_has_its_page_words_and_product(self):
+        words = load("web", "emulators", "website", "strings.en.json"); paths = load("catalog", "addresses.v1.json")["website_paths"]; site = load("catalog", "site.v1.json")
+        fams = {p["family"] for p in load("catalog", "products.v1.json")["products"]}; own = {"delivery_note", "payslip", "timesheet"}
+        for x in site["templates"]["list"]:
+            self.assertIn(x["path"], paths); self.assertIn(x["path"], site["built"]); self.assertIn(x["family"], fams)
+            pre = "ws_tp_" if x["id"] in own else "ws_gl_"
+            for k in (pre + x["id"], f"{pre}{x['id']}_is"): self.assertIn(k, words)
+            self.assertNotIn("tax invoice", words[pre + x["id"]].lower())
+
+    def test_nothing_typed_is_sent_or_kept_and_no_sum_uses_floats(self):
+        with open(os.path.join(ROOT, "ts", "src", "doctemplates.ts"), encoding="utf-8") as f: src = f.read()
+        for w in ("fetch(", "localStorage", "keepValue", "parseFloat", "Math.round", "sendBeacon"): self.assertNotIn(w, src)
+
+
 class OnLynkFlow(unittest.TestCase):
     def setUp(self):
         os.environ.pop("LYNK_MODE", None); self.p = Platform(); self.v = str(uuid.uuid4())

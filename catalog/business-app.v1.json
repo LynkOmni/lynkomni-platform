@@ -901,89 +901,12 @@
    "path": "/marketing/campaigns"
   },
   {
-   "id": "protect",
-   "blueprint": "91 (LOCATION UPDATE)",
-   "service_section": "7B",
-   "items": [
-    "gd_lending",
-    "gd_trackers",
-    "gd_evidence"
-   ],
-   "path": "/guard"
-  },
-  {
-   "id": "bookings",
-   "blueprint": "64 (BOOKING UPDATE)",
-   "service_section": "8",
-   "items": [
-    "bk_calendar",
-    "bk_waiting",
-    "bk_bills",
-    "bk_rooms",
-    "bk_groups",
-    "bk_close",
-    "bk_homes",
-    "bk_owners",
-    "bk_moves",
-    "bk_helpers",
-    "bk_passes",
-    "bk_reviews",
-    "bk_prices",
-    "bk_house",
-    "bk_setup"
-   ],
-   "path": "/booking"
-  },
-  {
-   "id": "shipments",
-   "blueprint": "91 (LOCATION UPDATE)",
-   "service_section": "7B",
-   "items": [
-    "tc_windows",
-    "tc_checks",
-    "tc_packing",
-    "tc_claims",
-    "tc_offers",
-    "tc_shared"
-   ],
-   "path": "/tracking"
-  },
-  {
-   "id": "driving",
-   "blueprint": "91 (LOCATION UPDATE)",
-   "service_section": "7B",
-   "items": [
-    "dv_costs",
-    "dv_drive",
-    "dv_hours",
-    "dv_ask"
-   ],
-   "path": "/motion/land"
-  },
-  {
-   "id": "sailing",
-   "blueprint": "91 (LOCATION UPDATE)",
-   "service_section": "7B",
-   "items": [
-    "vf_ships"
-   ],
-   "path": "/motion/sea"
-  },
-  {
-   "id": "flying",
-   "blueprint": "91 (LOCATION UPDATE)",
-   "service_section": "7B",
-   "items": [
-    "vf_planes"
-   ],
-   "path": "/motion/air"
-  },
-  {
    "id": "contact_centre",
    "blueprint": "74",
    "service_section": 7,
    "items": [
     "cht_inbox",
+    "cht_assistant",
     "cht_people",
     "cht_queues",
     "cht_levels"
@@ -1462,6 +1385,119 @@
     "test_mode"
    ],
    "path": "/business/settings/message-wording"
+  },
+  {
+   "id": "storefront_pay_links",
+   "path": "/external/business/pay-links",
+   "items": [
+    "cart_desk",
+    "cart_links",
+    "cart_codes",
+    "cart_plans",
+    "cart_figures",
+    "cart_address"
+   ]
+  },
+  {
+   "id": "developers",
+   "blueprint": "50, 73.9, 92 (build section 11)",
+   "service_section": 11,
+   "items": [
+    "dev_keys",
+    "dev_requests",
+    "dev_try",
+    "dev_agents",
+    "dev_rules",
+    "dev_file",
+    "dev_places",
+    "dev_record",
+    "dev_notices",
+    "dev_usage",
+    "hub_show",
+    "hub_find",
+    "dev_docs",
+    "hub_mine",
+    "dev_connected"
+   ],
+   "path": "/developers"
+  },
+  {
+   "id": "protect",
+   "blueprint": "91 (LOCATION UPDATE)",
+   "service_section": "7B",
+   "items": [
+    "gd_lending",
+    "gd_trackers",
+    "gd_evidence"
+   ],
+   "path": "/guard"
+  },
+  {
+   "id": "bookings",
+   "blueprint": "64 (BOOKING UPDATE)",
+   "service_section": "8",
+   "items": [
+    "bk_calendar",
+    "bk_waiting",
+    "bk_bills",
+    "bk_rooms",
+    "bk_groups",
+    "bk_close",
+    "bk_homes",
+    "bk_owners",
+    "bk_moves",
+    "bk_helpers",
+    "bk_passes",
+    "bk_reviews",
+    "bk_prices",
+    "bk_house",
+    "bk_setup"
+   ],
+   "path": "/booking"
+  },
+  {
+   "id": "shipments",
+   "blueprint": "91 (LOCATION UPDATE)",
+   "service_section": "7B",
+   "items": [
+    "tc_windows",
+    "tc_checks",
+    "tc_packing",
+    "tc_claims",
+    "tc_offers",
+    "tc_shared"
+   ],
+   "path": "/tracking"
+  },
+  {
+   "id": "driving",
+   "blueprint": "91 (LOCATION UPDATE)",
+   "service_section": "7B",
+   "items": [
+    "dv_costs",
+    "dv_drive",
+    "dv_hours",
+    "dv_ask"
+   ],
+   "path": "/motion/land"
+  },
+  {
+   "id": "sailing",
+   "blueprint": "91 (LOCATION UPDATE)",
+   "service_section": "7B",
+   "items": [
+    "vf_ships"
+   ],
+   "path": "/motion/sea"
+  },
+  {
+   "id": "flying",
+   "blueprint": "91 (LOCATION UPDATE)",
+   "service_section": "7B",
+   "items": [
+    "vf_planes"
+   ],
+   "path": "/motion/air"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

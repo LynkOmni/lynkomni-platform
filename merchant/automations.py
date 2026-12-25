@@ -4,6 +4,7 @@ auto with undo (the owner's rule, undoable). None moves money, changes a credent
 explains, summarises and watches, and every draft is labelled a suggestion. Outputs are signals in merchant/events.v1.json."""
 import time
 
+from core import hardware
 from merchant.cloud import SIGNALS
 
 IDLE_LOCK_S = 120            # staff PIN lock after two idle minutes
@@ -33,6 +34,12 @@ def register(flow, biz, agent, deliveries, restaurant, devices, platform):
     def low_stock_reorder(f, m, p, now):
         _emit(f, m, "DraftCreated", {"kind": "reorder", "ref": p["product_id"], "lines": [f"quantity_milli:{max(p['reorder_at_milli'] * 2 - p['level_milli'], 1000)}"]}, "low-stock-reorder", now)
         return {"draft": "reorder", "product_id": p["product_id"], "why": "stock reached its reorder level; a purchase is drafted for the owner to confirm"}
+
+    def paper_low_reorder(f, m, p, now):
+        """A printer says its paper is running low (DRIVER UPDATE D28): the order is only drafted, a person sends it."""
+        if p["paper_percent"] > hardware.REGISTER["warnings"]["limits"]["paper_low"]["at_most"]: return None
+        _emit(f, m, "DraftCreated", {"kind": "reorder", "ref": p["device_ref"], "lines": [f"paper_width_mm:{p['width_mm']}"]}, "paper-low-reorder", now)
+        return {"draft": "reorder", "why": "a printer is running low on paper; an order is drafted for a person to confirm"}
 
     def reorder_one_tap(f, m, p, now):
         last = next((e for e in reversed(c.store.of(m, "StockReceived")) if any(l["product_id"] == p["product_id"] for l in e["payload"]["lines"])), None)
@@ -179,7 +186,7 @@ def register(flow, biz, agent, deliveries, restaurant, devices, platform):
         return {"level": level, "due_at": due, "why": "a LynkDriver update is out; security updates install now, required ones within 3 days and normal ones within 7. Only the affected device pauses at the deadline, and a sale is never blocked (it ends with a digital receipt)"}
 
     for aid, fn in {"setup-autofill": setup_autofill, "product-from-photo": product_from_photo, "day-close-prepare": day_close_prepare, "cash-difference-flag": cash_difference_flag,
-                    "shift-reminder": shift_reminder, "low-stock-reorder": low_stock_reorder, "expiry-alert": expiry_alert, "negative-stock-flag": negative_stock_flag,
+                    "shift-reminder": shift_reminder, "low-stock-reorder": low_stock_reorder, "paper-low-reorder": paper_low_reorder, "expiry-alert": expiry_alert, "negative-stock-flag": negative_stock_flag,
                     "receipt-delivery": receipt_delivery, "kitchen-routing": kitchen_routing, "delivery-auto-request": delivery_auto_request, "low-float-warning": low_float_warning,
                     "commission-match": commission_match, "sync-retry": sync_retry, "device-health": device_health, "staff-pin-lock": staff_pin_lock,
                     "chat-suggested-replies": chat_suggested_replies, "chat-routing": chat_routing, "chat-summary": chat_summary, "reorder-one-tap": reorder_one_tap,

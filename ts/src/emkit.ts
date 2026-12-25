@@ -16,7 +16,7 @@ import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
 import { newId } from "./emulator.js";
 import { canRun, deliveryWays, fitScreen, hardwareAdvice, tones } from "./emulators.js";
-import { HwSim, hardwareLineHtml, hardwarePanelHtml, intakeSheetHtml } from "./hardware.js";
+import { HwSim, hardwareLineHtml, hardwarePanelHtml, fixSheetHtml, intakeSheetHtml } from "./hardware.js";
 import { DeviceKeyboard } from "./keyboard.js";
 import type { Caps, EmulatorRegister, Tones, ToneSetting, Way } from "./emulators.js";
 import { PRIVATE_ENTRY, playSound, soundForAct } from "./keytones.js";
@@ -121,6 +121,9 @@ export class EmKit extends PageWait {
   /** Whether the screen behind may be used: only when connected (practice included). */
   usable(): boolean { return this.link === "connected"; }
 
+  get customerFacing(): boolean { return this.o.customerFacing; }
+  get emulatorId(): string { return this.o.emulator; }
+
   act(a: string, L: KitLook): boolean {
     if (!a.startsWith("emk:")) return false;
     const [, k = "", v = ""] = a.split(":");
@@ -139,6 +142,10 @@ export class EmKit extends PageWait {
       case "paper": this.hw.open(v, "paper"); this.press("key"); break;
       case "fisample": this.hw.sample(v === "program" ? "program" : "good"); this.press("key"); break;
       case "fisend": this.hw.send(L.online); this.press(this.hw.intake?.state === "failed" ? "error" : "confirm"); break;
+      case "fix": this.hw.openFix(v); this.press("key"); break;                       // Fix this and Report a problem (D25, D30, D76)
+      case "fxtick": this.hw.tick(v); this.press("key"); break;
+      case "fxcheck": this.press(this.hw.recheck() ? "confirm" : "error"); break;
+      case "fxreport": this.hw.report(L.online); this.press("confirm"); break;
       case "ficlose": this.hw.close(); this.press("key"); break;
       case "way": this.lastWay = v; this.press(v === "print" ? "printer" : "confirm"); break;
       default: return false;
@@ -304,11 +311,11 @@ export function wireKit(k: EmKit, o: { t: T; icon: Icon; online: () => boolean; 
       const b = k.banner(look());
       const locked = Boolean(screen.querySelector(".pinpad"));         // nothing is sent from a locked screen: the staff PIN comes first
       if (locked) k.hw.close();
-      const hl = hardwareLineHtml(o.t, k.hw, !locked);               // a piece that is down shows what is used instead (D12, D18)
+      const hl = hardwareLineHtml(o.t, k.hw, !locked, !k.customerFacing);               // a piece that is down shows what is used instead (D12, D18)
       if (hl) screen.insertAdjacentHTML("afterbegin", hl);
       if (b) screen.insertAdjacentHTML("afterbegin", b);
       if (sh) screen.insertAdjacentHTML("beforeend", sh);
-      const ih = locked ? "" : intakeSheetHtml(o.t, k.hw);                         // sending a file, photo or paper form instead (D19 to D21)
+      const ih = locked ? "" : intakeSheetHtml(o.t, k.hw) + fixSheetHtml(o.t, k.hw, k.emulatorId);                         // sending a file, photo or paper form instead (D19 to D21)
       if (ih) screen.insertAdjacentHTML("beforeend", ih);
     },
   };

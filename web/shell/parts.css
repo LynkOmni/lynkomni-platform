@@ -6,7 +6,7 @@
 .pdots-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; min-block-size: 18px; max-inline-size: 100%; }
 .pdot { inline-size: 14px; block-size: 14px; border-radius: 50%; border: 2px solid var(--border-strong); }
 .pdot.on { background: var(--text-primary); border-color: var(--text-primary); }
-.pkeys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; inline-size: 100%; }
+.pkeys { direction: ltr; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; inline-size: 100%; }
 .pkey { display: grid; justify-items: center; align-content: center; gap: 2px; min-block-size: 60px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font: 700 var(--text-20)/1 var(--font-body); font-feature-settings: var(--font-feature-tabular); }
 .pkey:not(:disabled):hover { border-color: var(--brand-primary); }
 .pkey:disabled { opacity: .45; }
@@ -51,6 +51,8 @@
 .mail { border: 1px solid var(--border-subtle); border-radius: var(--radius-control); padding: 16px; background: var(--bg-surface); }
 .mail .mhead { padding-block-end: 8px; border-block-end: 1px solid var(--border-subtle); margin-block-end: 8px; color: var(--text-primary); }
 .mail .mhead svg { block-size: 20px; inline-size: auto; }
+.mfrom { display: flex; align-items: center; gap: 10px; } .mfrom > span:last-child { display: grid; min-inline-size: 0; overflow-wrap: anywhere; }
+.mfrom span span { color: var(--text-secondary); font-size: var(--text-12); }
 .mail h3 { margin: 4px 0 8px; } .mail p { margin: 4px 0; overflow-wrap: anywhere; }
 .mbtn { display: inline-flex; padding: 8px 16px; border-radius: var(--radius-control); background: var(--brand-primary); color: var(--on-brand) !important; font-weight: 600; }
 .mfoot { margin-block-start: 12px; padding-block-start: 8px; border-block-start: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: var(--text-12); }

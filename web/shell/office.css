@@ -4,6 +4,7 @@
 .of-table th, .of-table td { text-align: start; padding: 8px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: break-word; }   /* a column keeps its longest word whole; only a word longer than the space breaks */
 .of-nowrap { white-space: nowrap; }   /* a document number is one unit and never splits */
 .of-table .of-num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.of-table th.of-num { white-space: normal; }   /* an amount stays whole on its line; the name of its column wraps between its words like any other */
 .of-table td > :is(input, select) { inline-size: 100%; min-inline-size: 0; box-sizing: border-box; }   /* a field in a cell fits its cell */
 .of-total td { font-weight: 700; color: var(--text-primary); }
 .of-num { font-variant-numeric: tabular-nums; }
@@ -11,6 +12,7 @@
 .of-why { color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; }
 .of-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; border: 1px dashed var(--border-subtle); border-radius: var(--radius-control); color: var(--text-secondary); }
 .of-field { display: flex; flex-direction: column; gap: 4px; max-inline-size: 420px; font: 600 13px var(--font-body); color: var(--text-secondary); }
+.of-field > span { overflow-wrap: anywhere; }   /* a long label wraps inside its field, on a phone too */
 .of-field input, .of-field select { min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 15px var(--font-body); }
 .of-field textarea.of-note { min-height: 96px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 15px var(--font-body); resize: vertical; }
 .of-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; align-items: start; }
@@ -23,6 +25,7 @@
 .of-estimate { align-self: flex-start; padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid var(--status-warning-border); background: var(--status-warning-bg); color: var(--status-warning-text); font: 600 12px var(--font-body); }
 .of-form { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); }
 .of-form h2 { margin: 0; }
+.of-form > .ch-msgs { flex: none; min-height: 0; overflow: visible; padding: 0; }   /* a conversation inside an office page shows whole: the page itself scrolls */
 /* Section 4 row 66.10: the same pages inside the Business app on a phone. A table with a header row turns into one small card per row
    when its space is narrow (each cell shows its column's name first); nothing is cut and nothing scrolls sideways. */
 .of-phone { container-type: inline-size; display: flex; flex-direction: column; gap: 12px; }
@@ -86,6 +89,7 @@
 /* An editable grid measures its own space: one row per line across while it fits, small cards (each cell named) only below 440 px. */
 .dg-wrap { container-type: inline-size; inline-size: 100%; }
 .dg-wrap > .of-stack td { overflow-wrap: anywhere; }   /* a list with many columns and long words still fits its room: a cell wraps before the table grows past it (found on the supplier list in Ukrainian) */
+:lang(ta) .dg-wrap > .of-table:not(.dg) th { overflow-wrap: anywhere; }   /* Tamil joins several words into one, and Tamil print may turn such a word at any syllable: a long column name turns instead of pushing the list out of its room */
 .dg { inline-size: 100%; }
 .dg td { vertical-align: top; }
 @container (max-width: 440px) {
@@ -112,7 +116,8 @@
 .dg th { overflow-wrap: normal; word-break: normal; hyphens: manual; vertical-align: bottom; }   /* a column name never splits inside a word */
 .dg input { min-inline-size: 7em; }
 .dg input[data-in$=":jno"] { min-inline-size: 3.5em; inline-size: 4em; }
-.dg input[data-in^="of:vr:grid:"][data-in$=":name"], .dg input[data-in$=":party"], .dg input[data-in$=":desc"] { min-inline-size: 9em; }
+.dg input[data-in^="of:vr:grid:"][data-in$=":name"], .dg input[data-in$=":party"], .dg input[data-in$=":desc"] { min-inline-size: 10em; }
+.dg input[data-in^="of:vr:grid:"][data-in$=":name"] { min-inline-size: 14em; }   /* the names of a return's totals, up to the longest language */
 /* A grid with five or more columns needs more room to stay one row per line: below 760 px of its own space it becomes cards too. */
 @container (max-width: 760px) {
   .dg-many > .dg, .dg-many > .dg > tbody, .dg-many > .dg > tbody > tr, .dg-many > .dg > tbody > tr > td { display: block; inline-size: 100%; }
@@ -234,3 +239,11 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 /* Customer data (ts/src/cdpview.ts): two records of one person side by side, and a box with its button inside a list row. */
 .cd-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px 24px; overflow-wrap: anywhere; }
 .cd-cell { display: flex; flex-direction: column; gap: 8px; }
+/* LynkDev (ts/src/devview.ts): permissions, keys and code. Code always reads left to right and wraps; nothing scrolls sideways. */
+.dp-code { display: block; margin: 0; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; direction: ltr; }
+.dp-url { overflow-wrap: anywhere; } .dp-scope { display: inline-flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; min-inline-size: 0; } .dp-scope code { overflow-wrap: anywhere; }
+.dp-ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 4px 12px; margin: 0; padding: 0; border: 0; min-inline-size: 0; } .dp-ticks legend { padding: 0; margin-block-end: 4px; font: 600 13px var(--font-body); color: var(--text-secondary); }
+.dp-tick { display: flex; gap: 10px; align-items: center; min-height: 44px; min-inline-size: 0; } .dp-tick input { inline-size: 20px; block-size: 20px; min-height: 0; flex: none; margin: 0; } .dp-tick code { overflow-wrap: anywhere; }
+.dp-list { list-style: none; margin: 0; padding: 0; } .dp-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); } .dp-list li:last-child { border-block-end: 0; } .dp-end { margin-inline-start: auto; }
+.dp-once { border-color: var(--status-warning-border); background: var(--status-warning-bg); }
+.hv-p { margin: 0 0 8px; }   /* the lines about an app on LynkHub */

@@ -2,12 +2,21 @@
 
 > Run it all. Anywhere. Nonstop. One app to run your business, money and daily life, with or without internet.
 
-LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, never by LynkOmni.
+LynkOmni is made by CruxOmni Group, founded in 2026 by Marvin Nforlem and headquartered in Kigali, Rwanda.
+LynkOmni never holds your money and never sells your data. Every account is protected by passkeys, encryption and security built into each service.
+It is not a bank. Licensed partners hold and move the money.
+LynkAssist explains and prepares. It never moves money.
+A receipt is a tax receipt only where the tax office has confirmed it.
+LynkChat connects customers with businesses and support. It is not for private chats.
+We sell software. You use the devices you have and buy hardware only if you want it.
+
+Facts to quote: https://lynkomni.com/about/facts
 
 ## Pages
 
 - [LynkOmni: Run it all. Anywhere. Nonstop.](https://lynkomni.com/)
 - [About LynkOmni](https://lynkomni.com/about)
+- [Facts About LynkOmni](https://lynkomni.com/about/facts)
 - [LynkAcademy: Courses & training](https://lynkomni.com/academy)
 - [LynkAcc: Accounting](https://lynkomni.com/accounting)
 - [Advertise on LynkOmni](https://lynkomni.com/ads)
@@ -15,7 +24,9 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [Become a LynkOmni agent](https://lynkomni.com/agents)
 - [LynkStat: Analytics](https://lynkomni.com/analytics)
 - [LynkAssist: AI assistant](https://lynkomni.com/assistant)
+- [How LynkAssist Is Checked](https://lynkomni.com/assistant/quality)
 - [LynkAttend: Attendance](https://lynkomni.com/attendance)
+- [Where LynkOmni Works](https://lynkomni.com/availability)
 - [LynkBet: Betting](https://lynkomni.com/betting)
 - [LynkBlog: News, guides and stories](https://lynkomni.com/blog)
 - [LynkBooking: Travel & ticketing](https://lynkomni.com/booking)
@@ -25,6 +36,12 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [LynkCCTV: Security cameras](https://lynkomni.com/cctv)
 - [LynkChat: Business chat](https://lynkomni.com/chat)
 - [LynkCheck: Check](https://lynkomni.com/check)
+- [Where checks work](https://lynkomni.com/check/coverage)
+- [What do you use today?](https://lynkomni.com/comparisons)
+- [Online-only tills or LynkOmni?](https://lynkomni.com/comparisons/online-only-tills)
+- [Paper records or LynkOmni?](https://lynkomni.com/comparisons/paper-records)
+- [Separate apps or LynkOmni?](https://lynkomni.com/comparisons/separate-apps)
+- [Spreadsheets or LynkOmni?](https://lynkomni.com/comparisons/spreadsheets)
 - [Contact LynkOmni](https://lynkomni.com/contact)
 - [LynkCRM: Customers](https://lynkomni.com/crm)
 - [LynkDev: Developer platform](https://lynkomni.com/developers)
@@ -41,17 +58,31 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [LynkOmni: Ideas board](https://lynkomni.com/feedback)
 - [LynkFiles: Documents & signing](https://lynkomni.com/files)
 - [LynkGate: Gate](https://lynkomni.com/gate)
+- [Business Words Made Simple](https://lynkomni.com/glossary)
 - [LynkGuard: Vehicle & asset protection](https://lynkomni.com/guard)
 - [Use the hardware you already have](https://lynkomni.com/hardware)
 - [Use the device you already have](https://lynkomni.com/hardware/check)
+- [Picture Guides](https://lynkomni.com/hardware/guides)
+- [Order Hardware](https://lynkomni.com/hardware/order)
+- [Hardware that works with LynkOmni](https://lynkomni.com/hardware/works-with)
 - [How LynkOmni works](https://lynkomni.com/how-it-works)
 - [LynkHR: Staff management](https://lynkomni.com/hr)
+- [LynkOmni for Your Kind of Business](https://lynkomni.com/industries)
+- [Clinics](https://lynkomni.com/industries/clinics)
+- [Construction](https://lynkomni.com/industries/construction)
+- [Farms](https://lynkomni.com/industries/farms)
+- [Hotels](https://lynkomni.com/industries/hotels)
+- [Pharmacies](https://lynkomni.com/industries/pharmacies)
+- [Restaurants](https://lynkomni.com/industries/restaurants)
+- [Salons](https://lynkomni.com/industries/salons)
+- [Transport](https://lynkomni.com/industries/transport)
 - [LynkOmni for investors](https://lynkomni.com/investors)
 - [LynkInv: Invoicing](https://lynkomni.com/invoicing)
 - [LynkJobs: Jobs & hiring](https://lynkomni.com/jobs)
 - [LynkOmni: Cookies](https://lynkomni.com/legal/cookies)
 - [LynkRewards: Loyalty](https://lynkomni.com/loyalty)
 - [LynkMap: Maps & directions](https://lynkomni.com/map)
+- [What the map covers](https://lynkomni.com/map/coverage)
 - [LynkGrow: Marketing](https://lynkomni.com/marketing)
 - [LynkMarket: every shop and seller in one place](https://lynkomni.com/marketplace)
 - [Delivery you can follow to the door](https://lynkomni.com/marketplace/delivery)
@@ -67,6 +98,7 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [LynkOmni: Getting paid](https://lynkomni.com/payments)
 - [LynkPOS: Point of sale](https://lynkomni.com/pos)
 - [LynkOmni: Pricing](https://lynkomni.com/pricing)
+- [Compare Products Side by Side](https://lynkomni.com/pricing/compare)
 - [LynkProj: Projects](https://lynkomni.com/project)
 - [LynkProperty: Property management](https://lynkomni.com/property)
 - [LynkSentry: Theft & incident alerts](https://lynkomni.com/protection)
@@ -89,11 +121,34 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [Sell to businesses on LynkOmni](https://lynkomni.com/suppliers)
 - [LynkSupport: help with LynkOmni](https://lynkomni.com/support)
 - [LynkSurvey: Surveys](https://lynkomni.com/survey)
+- [Free Business Templates](https://lynkomni.com/templates)
+- [Credit note: free template](https://lynkomni.com/templates/credit-note)
+- [Delivery note: free template](https://lynkomni.com/templates/delivery-note)
+- [Invoice: free template](https://lynkomni.com/templates/invoice)
+- [Payslip: free template](https://lynkomni.com/templates/payslip)
+- [Purchase order: free template](https://lynkomni.com/templates/purchase-order)
+- [Quote: free template](https://lynkomni.com/templates/quote)
+- [Receipt: free template](https://lynkomni.com/templates/receipt)
+- [Timesheet: free template](https://lynkomni.com/templates/timesheet)
+- [Free Tools for Your Business](https://lynkomni.com/tools)
+- [Buy Button](https://lynkomni.com/tools/buy-button)
+- [Camera Planner](https://lynkomni.com/tools/camera-planner)
+- [Chat Button](https://lynkomni.com/tools/chat-button)
+- [Loan Calculator](https://lynkomni.com/tools/loan-calculator)
+- [Margin Calculator](https://lynkomni.com/tools/margin-calculator)
+- [QR Code Maker](https://lynkomni.com/tools/qr-code-maker)
 - [LynkTrace: Order & delivery tracking](https://lynkomni.com/tracking)
 - [LynkOmni security and trust](https://lynkomni.com/trust)
 - [Report a security weakness to LynkOmni](https://lynkomni.com/trust/disclosure)
 - [How LynkOmni protects your account](https://lynkomni.com/trust/security)
+- [Check if it is really from LynkOmni](https://lynkomni.com/verify)
 - [LynkVote: Voting](https://lynkomni.com/voting)
+- [Try a Secret Vote](https://lynkomni.com/voting/demo)
+- [Public Votes and Their Results](https://lynkomni.com/voting/directory)
+- [The People Who Watch Over LynkVote](https://lynkomni.com/voting/oversight)
+- [How a Vote Is Protected](https://lynkomni.com/voting/security)
+- [What We Report About Votes](https://lynkomni.com/voting/transparency)
+- [Check a Result Yourself](https://lynkomni.com/voting/verify)
 
 ## Names
 

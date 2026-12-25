@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Makaranta",
   "academy_hint": "Ɗan gajeren darasi yana buɗewa kusa da allon da yake koyarwa.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "Shirya sake oda idan kaya sun yi ƙasa",
   "auto_negative_stock_flag": "Yi alama ga kaya ƙasa da sifili",
   "auto_order_updates": "Sanar da abokan ciniki kowane mataki na odar su",
+  "auto_paper_low_reorder": "Shirya odar takarda idan na'urar bugu ta kusa ƙarewa",
   "auto_product_from_photo": "Kaya daga hoto",
   "auto_receipt_delivery": "Aika rasit yadda abokin ciniki ya zaɓa",
   "auto_reorder_one_tap": "Sake oda da taɓawa ɗaya daga mai kawo kaya na ƙarshe",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. Babban menu",
   "ch_menu_help": "{n}. Taimako",
   "ch_menu_sell": "{n}. Sayar",
+  "ch_menu_sos": "{n}. Nemi taimako yanzu",
   "ch_menu_stock": "{n}. Kaya a ajiye",
   "ch_menu_today": "{n}. Sayarwar yau",
   "ch_more": "{n}. Ƙari",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. Fara",
   "ch_s_yes": "{n}. E",
   "ch_sale_saved": "An adana sayarwa. Rasit {receipt}.",
+  "ch_sos": "A aika kiran neman agaji yanzu?",
+  "ch_sos_sent": "An aika. An sanar da masu kula. Idan za ku iya, ku kira lambar gaggawa ta yankinku.",
+  "ch_sos_yes": "{n}. Eh, aika",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Wurin sayarwa (LynkPOS)",
   "ch_today": "Yau: sayarwa {count}, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "Jarinku a wani abokin hulɗa ya faɗi ƙasa da kashi ɗaya cikin biyar na rana ta yau da kullum.",
   "why_low_stock_reorder": "Kaya sun kai matakin sake oda; an shirya sayayya don ku tabbatar.",
   "why_negative_stock_flag": "Sayarwa ta kai kaya ƙasa da sifili lokacin da babu haɗi. Ba a taɓa hana sayarwar ba; ƙirga kayan.",
+  "why_paper_low_reorder": "Takarda a wata na'urar bugu ta kusa ƙarewa, don haka an shirya oda. Ba a aika komai sai ka tabbatar.",
   "why_product_from_photo": "Kun ɗauki hoto; LynkAssist ya shirya suna, farashi da rukuni. Babu abin da ake ajiyewa sai kun tabbatar.",
   "why_receipt_delivery": "An aika rasit ta hanyar da abokin ciniki ya zaɓa, cikin tsarinku.",
   "why_reorder_one_tap": "Kun taɓa karɓar wannan kaya; taɓawa ɗaya tana sake oda daga mai kawo kaya ɗaya bayan kun tabbatar.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "Haɗi ya dawo; an fara aika sayarwa da biya, hotuna a ƙarshe.",
   "wrong_code": "Lamba ba daidai ba",
   "wrong_pin": "PIN ba daidai ba",
-  "your_total": "Jimillarku",
-  "ch_menu_sos": "{n}. Nemi taimako yanzu",
-  "ch_sos": "A aika kiran neman agaji yanzu?",
-  "ch_sos_sent": "An aika. An sanar da masu kula. Idan za ku iya, ku kira lambar gaggawa ta yankinku.",
-  "ch_sos_yes": "{n}. Eh, aika"
+  "your_total": "Jimillarku"
  }
 }

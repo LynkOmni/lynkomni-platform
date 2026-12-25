@@ -25,12 +25,10 @@ import type { TrNext, TrProblem, TrShipment } from "../../../ts/src/tracelive.js
 import { LiveTraceWide } from "../../../ts/src/tracewide.js";
 import { LiveTraceCare } from "../../../ts/src/tracecare.js";
 import { SHIPPING } from "../../../ts/src/shipping.generated.js";
-import { mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 
 declare const DATA: Build;
 type View = "home" | "load" | "stops" | "stop";
 const S: PanelState & { view: View; open: string; typed: string; label: string; seal: string; msg: string; ok: string; ticks: number; failing: boolean; issue: string } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "home", open: "", typed: "", label: "", seal: "", msg: "", ok: "", ticks: 0, failing: false, issue: "" };
-const AD = { on: false, why: false, reported: false };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -96,14 +94,11 @@ const DSH = panelShell({
 
 const backLink = (): string => `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button>`;
 const note = (): string => (S.ok ? noticeHtml(t, { level: "success", text: S.ok }) : "");
-/** One labelled card on LynkTrace Free, only between two trips: never with a parcel on board, at a stop or in the duress view. */
-const ad = (): string => (S.view !== "home" || !empty() || GATE.limited || !mayShow("trace_rider_between_trips", { audience: "staff", ad_free: S.tier !== "free", country_on: AD.on, hosting: true }) ? ""
-  : slotHtml("trace_rider_between_trips", { id: "sample-ad", text: t("ad_sample_text"), sample: true }, { t, esc, icon }) + (AD.why ? whyHtml({ t, esc, icon }) : "") + (AD.reported ? `<p class="ad-why" role="status">${esc(t("ad_reported"))}</p>` : ""));
 function home(): string {
   const waiting = !S.online && LOG.pending().count ? designedState("sync_pending", t, DATA.statePictures, S.dark, null) : "", q = GATE.limited, n = q ? 0 : left(), ready = !q && round().some((s) => all(s) && !done(s)), back = q ? [] : round().filter((s) => STOPS[s.id]!.back);
   return `${waiting}<h2>${esc(t("trr_today"))}</h2>
     <section class="mcard" aria-labelledby="mRound"><h3 id="mRound">${esc(t("trr_stops"))}</h3><p><strong>${esc(n ? t("trr_round", { n }) : t("trr_empty"))}</strong></p>${cash() && !q ? `<p>${esc(t("trr_hand_in", { amount: C.money(cash()) }))}</p>` : ""}${back.length ? `<p>${esc(t("trr_back"))}: ${esc(back.map((s) => s.ref).join(", "))}</p>` : ""}</section>
-    <div class="mgrid"><button class="${ready ? "secondary" : "primary"}" data-act="view:load">${esc(t("trr_load"))}</button><button class="${ready ? "primary" : "secondary"}" data-act="view:stops">${esc(t("trr_stops"))}</button></div>${ad()}${appShortFooter(C)}`;
+    <div class="mgrid"><button class="${ready ? "secondary" : "primary"}" data-act="view:load">${esc(t("trr_load"))}</button><button class="${ready ? "primary" : "secondary"}" data-act="view:stops">${esc(t("trr_stops"))}</button></div>${appShortFooter(C)}`;
 }
 function load(): string {
   const list = GATE.limited ? [] : round(), wait = list.flatMap((s) => s.weights.flatMap((_, i) => (LOADED(s, i + 1) || BOXES.where(s.id, i + 1).delivered ? [] : [label(s, i + 1)])));
@@ -171,7 +166,6 @@ function act(a: string): void {
   if (k === "view") { S.view = v === "load" ? "load" : v === "stops" ? "stops" : "home"; S.open = ""; clear(); }
   else if (k === "open") { const ok = !GATE.limited && Boolean(LTR.get(v)); S.open = ok ? v : ""; S.view = ok ? "stop" : "stops"; clear(); }
   else if (k === "back") { back(); return; }
-  else if (k === "ad") { if (v.startsWith("why")) AD.why = !AD.why; else AD.reported = true; }
   else if (k === "sample") S.label = v;
   else if (k === "read") readLabel();
   else if (k === "cash" && s && all(s) && !STOPS[s.id]!.paid) { const x = STOPS[s.id]!; x.paid = true; LOG.emit("PaymentRecorded", { payment_id: newId(), sale_id: x.uid, method: "cash", amount: x.cash, status: "cash_received", currency: C.pack().currency }); }
@@ -208,11 +202,11 @@ function hand(s: TrShipment): void {
   LOG.emit("ShipmentHandedOver", { shipment_id: x.uid, handover_id: newId(), from_role: "rider", to_role: "receiver", method: "code", seal: s.hands.at(-1)!.seal });
 }
 function panel(): void {
-  $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + `<label><input type="checkbox" data-ctl="ads"${AD.on ? " checked" : ""}> <span>${esc(t("ad_sponsored"))} · ${esc(t("ad_sample"))}</span></label>` + DEV.control();
+  $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "home", "load", "not_yours", "held", "stops", "cash_due", "sealed", "wrong", "locked", "failing", "next", "delivered", "advert"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "home", "load", "not_yours", "held", "stops", "cash_due", "sealed", "wrong", "locked", "failing", "next", "delivered"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "home"; S.open = ""; draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); clear(); S.open = ""; AD.on = k === "advert"; const [a1, b1, c1, d1] = round() as [TrShipment, TrShipment, TrShipment, TrShipment];
+    GATE.goAfterPin(() => { seed(); clear(); S.open = ""; const [a1, b1, c1, d1] = round() as [TrShipment, TrShipment, TrShipment, TrShipment];
       const on = (s: TrShipment): void => { s.weights.forEach((_, i) => { S.label = label(s, i + 1); readLabel(); }); S.ok = ""; S.msg = ""; };
       const at = (s: TrShipment): void => { on(s); S.view = "stop"; S.open = s.id; };
       if (k === "load" || k === "not_yours" || k === "held") { S.view = "load"; if (k !== "load") { S.label = k === "held" ? label(d1, 1) : "LT-9000 1/1"; readLabel(); } }
@@ -233,7 +227,6 @@ function main(): void {
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; if (el.dataset["field"] === "code") { S.typed = plain(el.value).replace(/\D/g, "").slice(0, 6); const pos = el.selectionStart; draw(); const n = document.querySelector<HTMLInputElement>('[data-field="code"]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } } });
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["field"]; if (f !== "label" && f !== "seal") return; S[f] = el.value; const pos = el.selectionStart; draw(); const n = document.querySelector<HTMLInputElement>(`[data-field="${f}"]`); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
-    if (c.dataset["ctl"] === "ads") { AD.on = c.checked; AD.why = false; AD.reported = false; draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); if (c.dataset["ctl"] === "turn") (window as unknown as { __refit: () => void }).__refit(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (GATE.tick()) draw(); }, 400);
   const base = Number($("#rig").dataset["width"]) || 400;

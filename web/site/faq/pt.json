@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Denuncie na página de segurança. Se alguém entrou na sua conta, bloqueie-a."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Como denuncio um anúncio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Escolha Denunciar este anúncio por baixo do anúncio e diga porquê."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Porque foi parado o meu anúncio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Uma pessoa verificou que violava uma regra. Dizemos-lhe qual e porquê."
+   }
   }
  ]
 }

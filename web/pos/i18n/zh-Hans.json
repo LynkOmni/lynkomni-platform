@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "学院",
   "academy_hint": "简短课程会在它所讲解的屏幕旁边打开。",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "库存不足时起草订单",
   "auto_negative_stock_flag": "标记负库存",
   "auto_order_updates": "告知顾客订单的每一步",
+  "auto_paper_low_reorder": "打印机纸张不足时起草订单",
   "auto_product_from_photo": "拍照建商品",
   "auto_receipt_delivery": "按顾客选择发送收据",
   "auto_reorder_one_tap": "一键向上次的供应商再订货",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. 主菜单",
   "ch_menu_help": "{n}. 帮助",
   "ch_menu_sell": "{n}. 销售",
+  "ch_menu_sos": "{n}. 立即求助",
   "ch_menu_stock": "{n}. 库存",
   "ch_menu_today": "{n}. 今日销售",
   "ch_more": "{n}. 更多",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. 开始",
   "ch_s_yes": "{n}. 是",
   "ch_sale_saved": "销售已保存。收据 {receipt}。",
+  "ch_sos": "现在发送求助吗？",
+  "ch_sos_sent": "已发送。负责人已收到通知。如果可以，请拨打当地紧急电话。",
+  "ch_sos_yes": "{n}. 是，发送",
   "ch_stock_line": "{name}：{level}",
   "ch_title": "收银（LynkPOS）",
   "ch_today": "今天：{count} 笔销售，{total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "您在某合作伙伴处的余额已低于平常一天用量的五分之一。",
   "why_low_stock_reorder": "库存已到补货点；已起草采购单供您确认。",
   "why_negative_stock_flag": "一笔离线销售使库存低于零。销售从未被阻止；请清点该商品。",
+  "why_paper_low_reorder": "一台打印机的纸快用完了，因此起草了订单。在您确认之前不会发送任何内容。",
   "why_product_from_photo": "您拍了照片；LynkAssist 起草了名称、价格和类别。确认前不会保存。",
   "why_receipt_delivery": "收据已按顾客选择的方式，在您的套餐范围内发出。",
   "why_reorder_one_tap": "您之前收到过这件商品；确认后一键即可向同一供应商再次订货。",
@@ -520,10 +526,6 @@
   "why_sync_retry": "网络已恢复；先发送了销售和付款，图片最后发送。",
   "wrong_code": "代码错误",
   "wrong_pin": "密码错误",
-  "your_total": "您的合计",
-  "ch_menu_sos": "{n}. 立即求助",
-  "ch_sos": "现在发送求助吗？",
-  "ch_sos_sent": "已发送。负责人已收到通知。如果可以，请拨打当地紧急电话。",
-  "ch_sos_yes": "{n}. 是，发送"
+  "your_total": "您的合计"
  }
 }

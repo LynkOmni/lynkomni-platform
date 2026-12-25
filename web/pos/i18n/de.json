@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Akademie",
   "academy_hint": "Ein kurzer Kurs öffnet sich neben dem Bildschirm, den er erklärt.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "Bei niedrigem Bestand eine Nachbestellung entwerfen",
   "auto_negative_stock_flag": "Bestand unter null markieren",
   "auto_order_updates": "Kunden über jeden Schritt ihrer Bestellung informieren",
+  "auto_paper_low_reorder": "Papierbestellung vorbereiten, wenn ein Drucker wenig hat",
   "auto_product_from_photo": "Produkt aus einem Foto",
   "auto_receipt_delivery": "Belege so senden, wie der Kunde es wählte",
   "auto_reorder_one_tap": "Mit einem Tippen beim letzten Lieferanten nachbestellen",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. Hauptmenü",
   "ch_menu_help": "{n}. Hilfe",
   "ch_menu_sell": "{n}. Verkaufen",
+  "ch_menu_sos": "{n}. Jetzt um Hilfe bitten",
   "ch_menu_stock": "{n}. Bestand",
   "ch_menu_today": "{n}. Verkäufe heute",
   "ch_more": "{n}. Mehr",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. Starten",
   "ch_s_yes": "{n}. Ja",
   "ch_sale_saved": "Verkauf gespeichert. Beleg {receipt}.",
+  "ch_sos": "Jetzt einen Hilferuf senden?",
+  "ch_sos_sent": "Gesendet. Die Verantwortlichen sind informiert. Wenn Sie können, rufen Sie den örtlichen Notruf an.",
+  "ch_sos_yes": "{n}. Ja, senden",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Kasse (LynkPOS)",
   "ch_today": "Heute: {count} Verkäufe, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "Ihr Float bei einem Partner fiel unter ein Fünftel eines üblichen Tages.",
   "why_low_stock_reorder": "Der Bestand hat seinen Nachbestellpunkt erreicht; ein Einkauf wurde zur Bestätigung entworfen.",
   "why_negative_stock_flag": "Ein Offline-Verkauf hat den Bestand unter null gebracht. Der Verkauf wurde nie blockiert; zählen Sie das Produkt.",
+  "why_paper_low_reorder": "Ein Drucker hat wenig Papier, deshalb wurde eine Bestellung vorbereitet. Nichts wird ohne Ihre Bestätigung gesendet.",
   "why_product_from_photo": "Sie haben ein Foto gemacht; LynkAssist hat Name, Preis und Kategorie entworfen. Nichts wird gespeichert, bevor Sie bestätigen.",
   "why_receipt_delivery": "Der Beleg wurde über den vom Kunden gewählten Kanal gesendet, im Rahmen Ihres Tarifs.",
   "why_reorder_one_tap": "Sie haben dieses Produkt schon erhalten; ein Tippen bestellt es nach Ihrer Bestätigung beim selben Lieferanten nach.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "Die Verbindung ist zurück; zuerst wurden Verkäufe und Zahlungen gesendet, Bilder zuletzt.",
   "wrong_code": "Falscher Code",
   "wrong_pin": "Falsche PIN",
-  "your_total": "Ihre Summe",
-  "ch_menu_sos": "{n}. Jetzt um Hilfe bitten",
-  "ch_sos": "Jetzt einen Hilferuf senden?",
-  "ch_sos_sent": "Gesendet. Die Verantwortlichen sind informiert. Wenn Sie können, rufen Sie den örtlichen Notruf an.",
-  "ch_sos_yes": "{n}. Ja, senden"
+  "your_total": "Ihre Summe"
  }
 }

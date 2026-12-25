@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratory on LynkTab</title>
+<meta name="description" content="Interactive emulator of a laboratory's tablet: tubes known by number, quality checks before results, a second look, corrections and other laboratories.">
+<style>/*@TOKENS@*/
+/*@STYLE@*/</style>
+</head>
+<body>
+<header class="pagehead">
+  <h1>Laboratory <span class="draft">Draft design</span></h1>
+  <p class="address" aria-live="polite">Address: <code id="address"></code></p>
+  <p>Interactive emulator of a laboratory's tablet. Everyone signs in with their own PIN. A tube is known only by its number, a quality check comes before any result, a dangerous or very different value is looked at again, a correction keeps the old value, and a machine's message that fits no tube waits for a person. It works with no internet. Sample people, ranges and limits only, not medical advice. Not reviewed by a designer or a laboratory lead yet.</p>
+</header>
+<main class="stage">
+  <section class="rig" id="rig" aria-label="Laboratory tablet" data-width="760">
+    <div class="fit"><div class="tab"><div class="tscreen light" id="screen"></div><div class="mark" aria-hidden="true" id="mark"></div></div><div class="tpad" id="pad"></div></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Emulator controls"></aside>
+</main>
+<script>/*@SCRIPT@*/</script>
+</body>
+</html>

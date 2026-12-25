@@ -836,6 +836,7 @@
   {
    "id": "assist_fix_done",
    "area": "assist",
+   "speaker": "assistant",
    "trigger": "AutomationApplied",
    "audience": "person",
    "basis": "transaction",
@@ -855,6 +856,7 @@
   {
    "id": "assist_needs_confirm",
    "area": "assist",
+   "speaker": "assistant",
    "trigger": "AutomationDrafted",
    "audience": "person",
    "basis": "transaction",
@@ -1093,28 +1095,6 @@
    "lock_screen": "neutral",
    "actions": [
     "acknowledge"
-   ],
-   "build_section": "7B"
-  },
-  {
-   "id": "safe_check",
-   "area": "movement",
-   "trigger": "SafeCheckAsked",
-   "audience": "staff",
-   "basis": "safety",
-   "priority": "critical",
-   "channels": [
-    "bell",
-    "push",
-    "text"
-   ],
-   "sender": "notifications@mail.lynkomni.com",
-   "group": "none",
-   "can_turn_off": false,
-   "lock_screen": "neutral",
-   "actions": [
-    "i_am_safe",
-    "i_need_help"
    ],
    "build_section": "7B"
   },
@@ -2791,6 +2771,7 @@
   {
    "id": "assist_morning_brief",
    "area": "assist",
+   "speaker": "assistant",
    "trigger": "AssistBriefSent",
    "audience": "owner",
    "basis": "opt_in",
@@ -2810,6 +2791,7 @@
   {
    "id": "assist_saved_answer",
    "area": "assist",
+   "speaker": "assistant",
    "trigger": "AssistSavedAnswered",
    "audience": "person",
    "basis": "opt_in",
@@ -3619,6 +3601,105 @@
    "note": "LynkMarket: a regular order was not placed, and why (104)"
   },
   {
+   "id": "support_request_received",
+   "area": "support",
+   "speaker": "support",
+   "trigger": "CaseOpened",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 6
+  },
+  {
+   "id": "support_answered",
+   "area": "support",
+   "speaker": "support",
+   "trigger": "MessagePosted",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 6
+  },
+  {
+   "id": "support_solved",
+   "area": "support",
+   "speaker": "support",
+   "trigger": "CaseStateChanged",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 6
+  },
+  {
+   "id": "subscription_payment_soon",
+   "area": "money",
+   "trigger": "CartPlanTold",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCart: a subscription's next payment, a few days before, or why it is held"
+  },
+  {
+   "id": "safe_check",
+   "area": "movement",
+   "trigger": "SafeCheckAsked",
+   "audience": "staff",
+   "basis": "safety",
+   "priority": "critical",
+   "channels": [
+    "bell",
+    "push",
+    "text"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "i_am_safe",
+    "i_need_help"
+   ],
+   "build_section": "7B"
+  },
+  {
    "id": "craft_late",
    "area": "safety",
    "trigger": "FlightOverdue",
@@ -3640,6 +3721,120 @@
    ],
    "build_section": "7B",
    "note": "an aircraft or a vessel has not arrived by the deadline of its plan; never says where it is, and never that LynkOmni has called anybody"
+  },
+  {
+   "id": "picture_may_show",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A person at LynkOmni looked: the picture shows. Sent only when its owner was waiting (asked for a check, a scan held it, or another look)."
+  },
+  {
+   "id": "picture_hidden",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A person at LynkOmni decided the picture may not show, with the reason in words and how to ask once for another look (catalog/look-review.v1.json again_days)."
+  },
+  {
+   "id": "name_not_used",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A person at LynkOmni decided the display name may not stay, with the reason, what shows meanwhile, and how to choose another or ask once for another look."
+  },
+  {
+   "id": "name_may_stay",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "Another person looked again and the display name may stay after all."
+  },
+  {
+   "id": "legal_request_told",
+   "area": "account",
+   "trigger": "legal.told",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A court, the police or another authority asked for data about this person: who asked, what, and what was given or refused. Sent at once, or on the day a ban on telling ends (catalog/legal-desk.v1.json)."
+  },
+  {
+   "id": "legal_name_asked",
+   "area": "account",
+   "trigger": "legal.name_asked",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "Staff ask to see the legal name for one case. Nothing is seen unless the person says yes in their account; a yes lasts one day and can be taken back."
   }
  ],
  "system": {
@@ -3852,5 +4047,10 @@
     "failed": "failed"
    }
   }
+ },
+ "speakers": {
+  "assistant": "LynkAssist speaks: its picture, its name and 'Assistant, not a person'.",
+  "support": "LynkSupport speaks: its emblem picture and its name, or the helper's display name and LynkSupport; never a photo of the helper.",
+  "rule": "CHAT IDENTITY (blueprint 119): a notification or email in which LynkAssist or LynkSupport speaks carries that picture, from the brand places assistant-profile-picture and support-profile-picture and, in an email, the release's email images. Every other message is from LynkOmni itself and carries neither."
  }
 }

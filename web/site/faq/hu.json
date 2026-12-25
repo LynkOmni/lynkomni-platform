@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Jelentse a biztonsági oldalon. Ha valaki bejutott a fiókjába, zárolja."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan jelenthetek be egy hirdetést?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Válassza a hirdetés alatt a Hirdetés bejelentése gombot, és írja meg, miért."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Miért állították le a hirdetésemet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Egy ember megállapította, hogy szabályt sért. Megmondjuk, melyiket és miért."
+   }
   }
  ]
 }

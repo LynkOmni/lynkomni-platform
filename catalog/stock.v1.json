@@ -25,7 +25,13 @@
  "negative": {
   "policies": ["refuse", "allow_flag"],
   "default": "refuse",
-  "rule": "A counter sale is never blocked: below nothing it is kept and flagged for a person (StockConflictFlagged). Other issues follow the business's policy: refused below nothing, or kept and flagged. When stock arrives for a negative balance, the difference between the cost charged and the cost that arrived is handed to LynkAcc as cost of goods, once."
+  "rule": "A counter sale is never blocked: below nothing it is kept and flagged for a person (StockConflictFlagged). What was sold beyond the usable stock is kept as short beside what is there, so a held or expired lot still on the shelf never hides it. Other issues follow the business's policy: refused below nothing, or kept and flagged. When stock arrives for a negative balance, the difference between the cost charged and the cost that arrived is handed to LynkAcc as cost of goods, once. A transfer or a return that arrives settles it the same way, and an approved count ends it."
+ },
+ "recalls": {
+  "rule": "An owner or manager holds a lot everywhere at once with a reason: in every warehouse, on the road and when it comes back. Nothing uses, moves, promises or delivers it; a counter sale is still never blocked. Orders that were promised it wait for other stock. Someone else, an owner or manager, lets it go again with a reason. Where every unit of the lot is always adds up to what came in."
+ },
+ "holds": {
+  "rule": "An order never holds more than there is, and never an expired or held lot. When a counter sale, a count, a write-off or a recall leaves less, the newest orders give way first and wait for the next stock."
  },
  "warehouses": {
   "kinds": ["warehouse", "store", "van", "consignment"],
@@ -39,7 +45,7 @@
  "counts": {
   "states": ["counting", "submitted", "approved", "rejected"],
   "account": "5010",
-  "rule": "A count lists what the books expect at its start (hidden on a blind count). The counter types what is there; a person other than the counter approves. Only then each difference moves stock and posts to stock count differences (5010) at cost: shortages at the cost they would leave at, surpluses at the item's current cost."
+  "rule": "A count lists what the books expect at its start (hidden on a blind count). The counter types what is there; a person other than the counter approves. Only then each difference moves stock and posts to stock count differences (5010) at cost: shortages at the cost they would leave at, surpluses at the item's current cost. A count whose missing stock has moved since is refused and counted again."
  },
  "write_offs": {
   "reasons": ["expired", "damaged", "lost", "other"],

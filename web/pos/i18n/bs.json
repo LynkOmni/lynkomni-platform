@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Akademija",
   "academy_hint": "Kratki kurs otvara se pokraj ekrana koji objašnjava.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "Napravi nacrt ponovne narudžbe kad su zalihe niske",
   "auto_negative_stock_flag": "Označi zalihe ispod nule",
   "auto_order_updates": "Javi kupcima svaki korak narudžbe",
+  "auto_paper_low_reorder": "Pripremi narudžbu papira kad ga štampač ima malo",
   "auto_product_from_photo": "Proizvod iz fotografije",
   "auto_receipt_delivery": "Šalji račune kako je kupac izabrao",
   "auto_reorder_one_tap": "Ponovna narudžba jednim dodirom od posljednjeg dobavljača",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. Glavni meni",
   "ch_menu_help": "{n}. Pomoć",
   "ch_menu_sell": "{n}. Prodaj",
+  "ch_menu_sos": "{n}. Zatraži pomoć sada",
   "ch_menu_stock": "{n}. Zalihe",
   "ch_menu_today": "{n}. Današnja prodaja",
   "ch_more": "{n}. Više",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. Počni",
   "ch_s_yes": "{n}. Da",
   "ch_sale_saved": "Prodaja sačuvana. Račun {receipt}.",
+  "ch_sos": "Poslati sada poziv u pomoć?",
+  "ch_sos_sent": "Poslano. Odgovorne osobe su obaviještene. Ako možete, pozovite lokalni broj za hitne slučajeve.",
+  "ch_sos_yes": "{n}. Da, pošalji",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Blagajna (LynkPOS)",
   "ch_today": "Danas: prodaja {count}, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "Vaš sitniš kod partnera pao je ispod petine uobičajenog dana.",
   "why_low_stock_reorder": "Zalihe su dostigle nivo za ponovnu narudžbu; pripremljen je nacrt nabave za vašu potvrdu.",
   "why_negative_stock_flag": "Prodaja je izvan mreže spustila zalihe ispod nule. Prodaja nikad nije blokirana; prebrojite proizvod.",
+  "why_paper_low_reorder": "Štampač ima malo papira, pa je pripremljena narudžba. Ništa se ne šalje dok ne potvrdite.",
   "why_product_from_photo": "Snimili ste fotografiju; LynkAssist je predložio naziv, cijenu i kategoriju. Ništa se ne čuva dok ne potvrdite.",
   "why_receipt_delivery": "Račun je otišao kanalom koji je kupac izabrao, unutar vašeg plana.",
   "why_reorder_one_tap": "Ovaj ste proizvod već primili; jedan dodir naručuje ponovo od istog dobavljača nakon vaše potvrde.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "Veza se vratila; prodaje i plaćanja poslani su prvi, slike posljednje.",
   "wrong_code": "Pogrešan kod",
   "wrong_pin": "Pogrešan PIN",
-  "your_total": "Vaš ukupni iznos",
-  "ch_menu_sos": "{n}. Zatraži pomoć sada",
-  "ch_sos": "Poslati sada poziv u pomoć?",
-  "ch_sos_sent": "Poslano. Odgovorne osobe su obaviještene. Ako možete, pozovite lokalni broj za hitne slučajeve.",
-  "ch_sos_yes": "{n}. Da, pošalji"
+  "your_total": "Vaš ukupni iznos"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "אקדמיה",
   "academy_hint": "שיעור קצר נפתח ליד המסך שהוא מלמד.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "הכנת הזמנה כשהמלאי נמוך",
   "auto_negative_stock_flag": "סימון מלאי מתחת לאפס",
   "auto_order_updates": "לעדכן לקוחות על כל שלב בהזמנה שלהם",
+  "auto_paper_low_reorder": "הכנת הזמנת נייר כשהוא מתמעט במדפסת",
   "auto_product_from_photo": "פריט מתמונה",
   "auto_receipt_delivery": "שליחת קבלות כפי שהלקוח בחר",
   "auto_reorder_one_tap": "הזמנה חוזרת מהספק האחרון בנגיעה",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. תפריט ראשי",
   "ch_menu_help": "{n}. עזרה",
   "ch_menu_sell": "{n}. מכירה",
+  "ch_menu_sos": "{n}. בקשת עזרה עכשיו",
   "ch_menu_stock": "{n}. מלאי",
   "ch_menu_today": "{n}. המכירות של היום",
   "ch_more": "{n}. עוד",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. התחלה",
   "ch_s_yes": "{n}. כן",
   "ch_sale_saved": "המכירה נשמרה. קבלה {receipt}.",
+  "ch_sos": "לשלוח עכשיו קריאה לעזרה?",
+  "ch_sos_sent": "נשלח. האחראים עודכנו. אם אפשר, התקשרו למספר החירום המקומי.",
+  "ch_sos_yes": "{n}. כן, לשלוח",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "נקודת מכירה (LynkPOS)",
   "ch_today": "היום: {count} מכירות, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "היתרה שלך אצל שותף ירדה מתחת לחמישית של יום רגיל.",
   "why_low_stock_reorder": "המלאי הגיע לרמת ההזמנה מחדש; הוכנה רכישה לאישורך.",
   "why_negative_stock_flag": "מכירה בלי אינטרנט הורידה את המלאי מתחת לאפס. המכירה אף פעם לא נחסמה; ספרו את הפריט.",
+  "why_paper_low_reorder": "הנייר במדפסת אחת עומד להיגמר, ולכן הוכנה הזמנה. שום דבר לא נשלח עד שתאשרו.",
   "why_product_from_photo": "צילמת תמונה; LynkAssist הכינה שם, מחיר וקטגוריה. שום דבר לא נשמר עד שתאשרו.",
   "why_receipt_delivery": "הקבלה נשלחה בדרך שהלקוח בחר, בתוך התוכנית שלך.",
   "why_reorder_one_tap": "כבר קיבלת את הפריט הזה; אחרי אישורך נגיעה אחת מזמינה אותו שוב מאותו ספק.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "החיבור חזר; קודם נשלחו מכירות ותשלומים, התמונות בסוף.",
   "wrong_code": "קוד שגוי",
   "wrong_pin": "קוד אישי שגוי",
-  "your_total": "הסכום שלך",
-  "ch_menu_sos": "{n}. בקשת עזרה עכשיו",
-  "ch_sos": "לשלוח עכשיו קריאה לעזרה?",
-  "ch_sos_sent": "נשלח. האחראים עודכנו. אם אפשר, התקשרו למספר החירום המקומי.",
-  "ch_sos_yes": "{n}. כן, לשלוח"
+  "your_total": "הסכום שלך"
  }
 }

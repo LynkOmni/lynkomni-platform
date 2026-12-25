@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Apektado",
   "stu_all_normal": "Normal na tumatakbo ang lahat ng serbisyo.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Ni-renew namin ang certificate at sinuri ang bawat rehiyon.",
   "stu_x_effect": "Pumalya ang mga bagong pag-sign in. Patuloy na gumana ang mga device na naka-sign in na.",
   "title": "Pahina ng status ng mga serbisyo",
-  "stu_mine": "Mga sinusubaybayan mo"
+  "stu_mine": "Mga sinusubaybayan mo",
+  "stu_sc_title": "Gaano namin tinutupad ang aming mga pangako",
+  "stu_sc_note": "Binibilang ng sistema, hindi kailanman tina-type. Ang mga pangakong lumipas na ang takda lang ang binibilang, at nananatili rito ang buwang pumalya kami.",
+  "stu_sc_m_support": "May taong sumasagot sa hiling ng suporta sa tamang oras",
+  "stu_sc_m_safety": "May taong tumitingin sa ulat ng kaligtasan sa tamang oras",
+  "stu_sc_m_wrong": "Sinusuri sa tamang oras ang maling sagot",
+  "stu_sc_m_review": "Inilalathala sa tamang oras ang nangyari",
+  "stu_sc_working": "Gumagana ang aming mga serbisyo",
+  "stu_sc_kept": "{kept} sa {n} ang natupad ({percent}%)",
+  "stu_sc_few": "Mas kaunti sa 5, kaya walang ipinapakitang numero",
+  "stu_sc_none": "Walang nakatakda",
+  "stu_sc_more": "Ipakita ang mga naunang buwan",
+  "stu_sc_less": "Ipakita lang ang buwang ito"
  }
 }

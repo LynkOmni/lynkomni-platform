@@ -26,6 +26,7 @@ class Checkout:
         s.p = platform
         s.links, s.by_code = {}, {}            # link id -> link; code digest -> ("link" | "fix" | "download", id)
         s.pays, s.fixes, s.grants = {}, {}, {}
+        s.on_answer = []                       # who else must know of a provider's answer (services/cart.py)
 
     # ---- the business
     def _biz(s, m):
@@ -81,7 +82,7 @@ class Checkout:
         if link["kind"] == "collect":
             return None if member not in link["shares"] else link["shares"][member] - link["paid_by"].get(member, 0)
         if C.RULES["kinds"][link["kind"]]["payers"] == "many": return link["total"]          # each buyer pays the whole price (a donor: any amount)
-        return None if link["total"] is None else link["total"] - link["paid"]
+        return None if link["total"] is None else link["total"] - link["paid"] - link.get("held", 0)          # what gift cards hold is not asked for again
 
     def state(s, link_id, now=None):
         link = s.links[link_id]
@@ -150,6 +151,7 @@ class Checkout:
             if link["kind"] == "collect": link["paid_by"][p["member"]] = link["paid_by"].get(p["member"], 0) + p["amount"]
         else:
             p["reason"] = C.fix_advice(reason)["reason"]
+        for f in s.on_answer: f(p, t)
         payload = {"payment_id": payment_id, "from_status": "pending_confirmation", "to_status": "confirmed" if confirmed else "failed", "source": "provider_callback", "side": link["side"]}
         if reference: payload["provider_reference"] = reference
         s.p.cloud.event(p["merchant"], "PaymentStatusChanged", payload, now=t)

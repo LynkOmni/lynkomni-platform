@@ -18,7 +18,15 @@ export type SuTrack = (typeof SR.tracker)[SuStep];
 export type SuIncStep = (typeof SR.incident.steps)[number];
 export interface SuRes { ok: boolean; why?: string; id?: string }
 export interface SuDesk { id: SuDeskId; topics: readonly string[]; calendar: "office" | "always"; side?: string; asks?: string; services?: readonly string[]; restricted?: boolean }
-export interface SuHelper { id: string; desk: SuDeskId; langs: string[]; lead: boolean; online: boolean; last: number }
+export interface SuHelper { id: string; desk: SuDeskId; langs: string[]; lead: boolean; online: boolean; last: number;
+  /** The most open conversations their lead gave them; the register's limit when absent. */ limit?: number;
+  /** In training: answers go out only while their lead is in the conversation. */ learner?: boolean }
+export type SuPassReason = (typeof SR.desk_team.pass_reasons)[number];
+/** A conversation offered to a colleague or a team; whoever has it keeps it until this is accepted. */
+export interface SuPass { from: string; to: string | null; desk: SuDeskId; reason: SuPassReason; note: string; at: number; until: number }
+/** A line both sides see: someone passed the conversation on, a shift ended, a lead joined. */
+export interface SuLine { kind: "passed" | "shift_end" | "supervisor_joined"; who: string; to: string; desk: SuDeskId; at: number }
+export interface SuBoard { waiting: number; longest: number; atRisk: string[]; missed: string[]; noOwner: string[]; passing: string[]; helpers: { id: string; online: boolean; open: number; limit: number; hard: number; learner: boolean }[]; moves: { case: string; at: number; from: string; to: string; reason: string; note: string }[] }
 export interface SuAsk { account: string; topic: SuTopic; side: "internal" | "external"; asks: SuAsks; service: string; level: SuLevel; lang: string; country: string; text: string; at: number }
 export interface SuMessage { from: "person" | "assist" | "helper" | "note" | "system"; who: string; text: string; at: number; origin: string }
 export interface SuCase extends SuAsk {
@@ -27,7 +35,9 @@ export interface SuCase extends SuAsk {
   answered: number | null;               // a person's first answer
   pauses: { from: number; to: number | null }[]; resolved: number | null;
   written: boolean;                      // true: a case with a promised time, not a live wait
-  promise: number | null; into: string | null; after: string | null; incident: string | null; raised: boolean; audit: { who: string; what: string; at: number; why: string }[];
+  promise: number | null; into: string | null; after: string | null; incident: string | null; raised: boolean;
+  pass: SuPass | null; lines: SuLine[]; with: string[];     // offered to someone, the lines both sides see, the leads who joined
+  audit: { who: string; what: string; at: number; why: string }[];
 }
 export interface SuClock { target: number; elapsed: number; state: "running" | "at_risk" | "missed" | "met" | "paused"; due: number | null }
 export interface SuPromise { desk: SuDeskId; minutes: number; due: number; open: boolean }
@@ -81,7 +91,7 @@ export class LiveSupport {
   find(id: string): SuCase | undefined { return this.cases.find((c) => c.id === id); }
   private helper(id: string): SuHelper | undefined { return this.helpers.find((h) => h.id === id); }
   /** Who may work on a case: its desk's people; a restricted desk is closed to everyone else. */
-  private atDesk(who: string, c: SuCase): boolean { return this.helper(who)?.desk === c.desk; }
+  private atDesk(who: string, c: SuCase): boolean { return this.helper(who)?.desk === c.desk || c.helper === who || c.pass?.to === who; }
   private log(c: SuCase, who: string, what: string, at: number, why = ""): void { c.audit.push({ who, what, at, why }); }
 
   /** The person writes. A fast topic goes straight to a person; anything else is met by LynkAssist first. */
@@ -92,7 +102,7 @@ export class LiveSupport {
     if (!(SR.levels as readonly string[]).includes(x.level)) return { ok: false, why: "level" };
     const id = `case${++this.n}`, fast = suFast(x.topic);
     const c: SuCase = { ...x, text: x.text.trim(), id, desk: suDesk(x), fast, step: "assistant", helper: null, messages: [{ from: "person", who: x.account, text: x.text.trim(), at: x.at, origin: id }],
-      tried: [], asked: null, answered: null, pauses: [], resolved: null, written: false, promise: null, into: null, after: null, incident: null, raised: false, audit: [] };
+      tried: [], asked: null, answered: null, pauses: [], resolved: null, written: false, promise: null, into: null, after: null, incident: null, raised: false, pass: null, lines: [], with: [], audit: [] };
     this.cases.push(c); this.log(c, x.account, "opened", x.at);
     if (fast) this.person(id, x.at);
     return { ok: true, id };
@@ -139,6 +149,12 @@ export class LiveSupport {
   /** Message me instead: the same promise and the same place, without waiting on the page. */
   messageMe(id: string, at: number): SuRes { const c = this.find(id); if (!c || c.step !== "waiting") return { ok: false, why: "step" }; if (!c.written) { c.written = true; this.log(c, c.account, "message_me", at); } return { ok: true, id }; }
 
+  /** The most open conversations this helper takes: never above the register's limit. */
+  private room(h: SuHelper): number { return Math.min(h.limit ?? SR.assignment.max_open, SR.assignment.max_open) - this.load(h.id); }
+  /** A hard request: the fast lane, a higher level, or one that came back. */
+  hard(c: SuCase): boolean { return c.fast || (SR.desk_team.hard.levels as readonly string[]).includes(c.level) || c.after !== null || c.audit.some((a) => a.what === "reopened"); }
+  /** How many hard ones someone was given in the last days. */
+  hardLately(who: string, at: number): number { return this.cases.filter((c) => this.hard(c) && c.audit.some((a) => a.what === "given" && a.why === who && a.at > at - SR.desk_team.hard.days * 1440 && a.at <= at)).length; }
   private load(h: string): number { return this.cases.filter((c) => c.helper === h && c.step === "assigned").length; }
   /** Gives waiting cases to helpers; returns what was given. A desk outside its hours gives nothing. */
   assign(at: number): { case: string; helper: string }[] {
@@ -146,11 +162,15 @@ export class LiveSupport {
     for (const d of SU_DESKS) {
       if (!suOpen(d.id, at)) continue;
       for (const c of this.line(d.id)) {
-        const free = this.helpers.filter((h) => h.desk === d.id && h.online && this.load(h.id) < A.max_open);
-        if (free.length === 0) break;
+        let free = this.helpers.filter((h) => h.desk === d.id && h.online && this.room(h) > 0);
+        if (free.length === 0) {                                                     // a quieter desk helps only when a promise is at risk
+          const other = (SR.desk_team.overflow as Readonly<Record<string, readonly string[]>>)[d.id] ?? [], k = c.fast ? null : this.clocks(c.id, at)!.reply.state;
+          if (k === "at_risk" || k === "missed") free = this.helpers.filter((h) => other.includes(h.desk) && !h.learner && h.online && this.room(h) > 0 && !this.line(h.desk).length);
+          if (free.length === 0) continue;
+        }
         const before = c.helper ?? [...this.cases].reverse().find((x) => x.account === c.account && x.id !== c.id && x.helper && x.messages.some((m) => m.from === "helper" && m.at > at - A.same_helper_minutes))?.helper;
         const same = free.find((h) => h.id === before), speak = free.filter((h) => h.langs.includes(c.lang));
-        const h = same ?? [...(speak.length ? speak : free)].sort((a, b) => this.load(a.id) - this.load(b.id) || a.last - b.last || a.id.localeCompare(b.id))[0]!;
+        const h = same ?? [...(speak.length ? speak : free)].sort((a, b) => this.load(a.id) - this.load(b.id) || (this.hard(c) ? this.hardLately(a.id, at) - this.hardLately(b.id, at) : 0) || a.last - b.last || a.id.localeCompare(b.id))[0]!;
         c.helper = h.id; c.step = "assigned"; h.last = at; if (c.answered === null && !c.written) this.waits.push({ desk: c.desk, ended: at, minutes: at - c.asked! });
         this.log(c, "system", "given", at, h.id); out.push({ case: c.id, helper: h.id });
       }
@@ -161,14 +181,16 @@ export class LiveSupport {
   offline(who: string, at: number): string[] {
     const h = this.helper(who); if (!h) return []; h.online = false;
     const back = this.cases.filter((c) => c.helper === who && c.step === "assigned");
-    for (const c of back) { c.step = "waiting"; c.helper = null; this.log(c, "system", "back_in_line", at, who); }
+    for (const c of this.cases) if (c.pass?.to === who) this.passBack(c, at, "offline");
+    for (const c of back) { c.step = "waiting"; c.helper = null; c.pass = null; this.log(c, "system", "back_in_line", at, who); }
     return back.map((c) => c.id);
   }
   /** The helper answers. wait: LynkOmni now waits for the person, so the resolve clock pauses. */
   say(who: string, id: string, text: string, at: number, wait = false): SuRes {
     const c = this.find(id); if (!c) return { ok: false, why: "unknown" };
-    if (c.helper !== who || (c.step !== "assigned" && c.step !== "waiting_for_person")) return { ok: false, why: "not_yours" };
+    if ((c.helper !== who && !c.with.includes(who)) || (c.step !== "assigned" && c.step !== "waiting_for_person")) return { ok: false, why: "not_yours" };
     if (text.trim() === "") return { ok: false, why: "empty" };
+    if (this.helper(who)?.learner && c.with.length === 0) return { ok: false, why: "learner" };
     c.messages.push({ from: "helper", who, text: text.trim(), at, origin: id }); if (c.answered === null) c.answered = at;
     if (wait && c.step === "assigned") { c.step = "waiting_for_person"; c.pauses.push({ from: at, to: null }); }
     return { ok: true, id };
@@ -201,7 +223,7 @@ export class LiveSupport {
     if (c.answered === null) return { ok: false, why: "no_answer" };
     this.finish(c, who, at); return { ok: true, id };
   }
-  private finish(c: SuCase, who: string, at: number): void { this.resume(c, at); c.step = "resolved"; c.resolved = at; this.log(c, who, "resolved", at); this.endConsents(c.id, at); }
+  private finish(c: SuCase, who: string, at: number): void { this.resume(c, at); c.step = "resolved"; c.resolved = at; c.pass = null; c.with = []; this.log(c, who, "resolved", at); this.endConsents(c.id, at); }
   /** Closes what was resolved longer ago than the reopening window. */
   closeOld(at: number): string[] { const old = this.cases.filter((c) => c.step === "resolved" && at > c.resolved! + SR.reopen.minutes); for (const c of old) { c.step = "closed"; this.log(c, "system", "closed", at); } return old.map((c) => c.id); }
 
@@ -223,6 +245,97 @@ export class LiveSupport {
       if (c.raised || c.answered !== null || (c.step !== "waiting" && c.step !== "assigned")) continue;
       const k = this.clocks(c.id, at)!.reply; if (k.state !== "at_risk" && k.state !== "missed") continue;
       c.raised = true; const lead = this.helpers.find((h) => h.lead && h.desk === c.desk)?.id ?? null; this.log(c, "system", "raised", at, lead ?? ""); out.push({ case: c.id, lead });
+    }
+    return out;
+  }
+
+  // ---- passing on, shifts and the lead's board (build section 12; support.v1.json desk_team) ------------------------------------
+  private lead(who: string, c: SuCase): boolean { const h = this.helper(who); return !!h?.lead && h.desk === c.desk; }
+  /** Who could take this conversation now: colleagues who are on with room, and the desks it may go to. */
+  passTo(id: string): { helpers: string[]; desks: SuDeskId[] } {
+    const c = this.find(id); if (!c) return { helpers: [], desks: [] };
+    return { helpers: this.helpers.filter((h) => h.desk === c.desk && h.id !== c.helper && h.online && this.room(h) > 0).map((h) => h.id), desks: SU_DESKS.filter((d) => d.id !== c.desk && (!c.fast || d.restricted)).map((d) => d.id) };
+  }
+  /** Offers the conversation to a colleague or a team, always with a reason and a note. Nothing moves until it is accepted. */
+  pass(who: string, id: string, to: { helper?: string; desk?: SuDeskId }, reason: string, note: string, at: number): SuRes {
+    const c = this.find(id); if (!c) return { ok: false, why: "unknown" };
+    if (c.helper !== who || (c.step !== "assigned" && c.step !== "waiting_for_person")) return { ok: false, why: "not_yours" };
+    if (c.pass) return { ok: false, why: "passing" };
+    const can = this.passTo(id); if (to.helper ? !can.helpers.includes(to.helper) : !to.desk || !can.desks.includes(to.desk)) return { ok: false, why: "to" };
+    if (!(SR.desk_team.pass_reasons as readonly string[]).includes(reason)) return { ok: false, why: "reason" };
+    if (note.trim() === "") return { ok: false, why: "note" };
+    c.pass = { from: who, to: to.helper ?? null, desk: to.helper ? c.desk : to.desk!, reason: reason as SuPassReason, note: note.trim(), at, until: at + SR.desk_team.accept_minutes };
+    this.log(c, who, "pass_asked", at, to.helper ?? to.desk!); return { ok: true, id };
+  }
+  private passBack(c: SuCase, at: number, why: string): void { const p = c.pass!; c.pass = null; this.log(c, p.from, "pass_back", at, why); }
+  /** What is offered to this helper now, oldest first: to them by name, or to their team. */
+  offeredTo(who: string, at: number): SuCase[] { const h = this.helper(who); return !h ? [] : this.cases.filter((c) => c.pass && at < c.pass.until && c.pass.from !== who && (c.pass.to === who || (c.pass.to === null && c.pass.desk === h.desk))).sort((a, b) => a.pass!.at - b.pass!.at); }
+  /** The receiver accepts: only now is it theirs. The note stays for the team and both sides see the line. */
+  accept(who: string, id: string, at: number): SuRes {
+    const c = this.find(id), h = this.helper(who); if (!c || !h || !this.offeredTo(who, at).includes(c)) return { ok: false, why: "unknown" };
+    if (!h.online || this.room(h) <= 0) return { ok: false, why: "full" };
+    const p = c.pass!; c.messages.push({ from: "note", who: p.from, text: p.note, at, origin: id }); this.endConsents(id, at);
+    c.helper = who; c.desk = p.desk; c.pass = null; h.last = at; c.with = [];
+    c.lines.push({ kind: "passed", who: p.from, to: who, desk: p.desk, at }); this.log(c, p.from, "passed", at, `${who}|${p.reason}|${p.note}`); return { ok: true, id };
+  }
+  /** The receiver says no, or the one who offered it takes it back. */
+  decline(who: string, id: string, at: number): SuRes { const c = this.find(id); if (!c?.pass || (c.pass.from !== who && !this.offeredTo(who, at).includes(c))) return { ok: false, why: "unknown" }; this.passBack(c, at, c.pass.from === who ? "taken_back" : "declined"); return { ok: true, id }; }
+  /** Offers nobody accepted in time come back to the one who still has the conversation. */
+  passLate(at: number): string[] { const late = this.cases.filter((c) => c.pass && at >= c.pass.until); for (const c of late) this.passBack(c, at, "no_answer"); return late.map((c) => c.id); }
+  /** The end of a shift: every open conversation needs its note first. Each goes to the least busy colleague of the desk who is on, best
+   *  one who speaks the language; with nobody free it waits in line at its old place and nothing is claimed. */
+  endShift(who: string, notes: Readonly<Record<string, string>>, at: number): SuRes & { needs?: string[]; given?: { case: string; to: string | null }[] } {
+    const h = this.helper(who); if (!h) return { ok: false, why: "unknown" };
+    const mine = this.cases.filter((c) => c.helper === who && (c.step === "assigned" || c.step === "waiting_for_person")), needs = mine.filter((c) => !notes[c.id]?.trim()).map((c) => c.id);
+    if (needs.length) return { ok: false, why: "note", needs };
+    h.online = false; const given: { case: string; to: string | null }[] = [];
+    for (const c of this.cases) if (c.pass?.to === who) this.passBack(c, at, "offline");
+    for (const c of mine) {
+      const free = this.helpers.filter((x) => x.desk === c.desk && x.online && this.room(x) > 0), speak = free.filter((x) => x.langs.includes(c.lang));
+      const next = [...(speak.length ? speak : free)].sort((a, b) => this.load(a.id) - this.load(b.id) || a.last - b.last || a.id.localeCompare(b.id))[0];
+      c.pass = null; c.messages.push({ from: "note", who, text: notes[c.id]!.trim(), at, origin: c.id }); this.endConsents(c.id, at);
+      if (next) { c.helper = next.id; next.last = at; c.with = []; c.lines.push({ kind: "shift_end", who, to: next.id, desk: c.desk, at }); this.log(c, who, "passed", at, `${next.id}|shift_end|${notes[c.id]!.trim()}`); }
+      else if (c.step === "assigned") { c.helper = null; c.step = "waiting"; this.log(c, "system", "back_in_line", at, who); }
+      given.push({ case: c.id, to: next?.id ?? null });
+    }
+    return { ok: true, given };
+  }
+  /** A lead joins a conversation of their desk: both sides see it at once, and the lead stays until it ends. */
+  joinIn(who: string, id: string, at: number): SuRes {
+    const c = this.find(id); if (!c || !this.lead(who, c)) return { ok: false, why: "desk" };
+    if (c.helper === who || c.with.includes(who) || (c.step !== "assigned" && c.step !== "waiting_for_person")) return { ok: false, why: "step" };
+    c.with.push(who); c.lines.push({ kind: "supervisor_joined", who, to: "", desk: c.desk, at }); this.log(c, who, "lead_joined", at); return { ok: true, id };
+  }
+  /** A lead sets how many conversations someone of their desk takes at once, and whether they are in training. */
+  setHelper(who: string, helper: string, x: { limit?: number; learner?: boolean }): SuRes {
+    const l = this.helper(who), h = this.helper(helper); if (!l?.lead || !h || h.desk !== l.desk) return { ok: false, why: "desk" };
+    if (x.limit !== undefined && (!Number.isInteger(x.limit) || x.limit < 1 || x.limit > SR.assignment.max_open)) return { ok: false, why: "limit" };
+    if (x.learner && h.lead) return { ok: false, why: "lead" };
+    if (x.limit !== undefined) h.limit = x.limit; if (x.learner !== undefined) h.learner = x.learner; return { ok: true };
+  }
+  /** Requests that wait with nobody on them for longer than the register allows, counted in the minutes the desk is open. */
+  noOwner(at: number): string[] { const A = SR.desk_team.no_owner_minutes; return this.cases.filter((c) => c.step === "waiting" && !c.helper && bizMinutes(suCal(c.desk), c.asked!, at) >= (c.fast ? A.fast : A.other)).map((c) => c.id); }
+  /** The lead's board: their own desk only. */
+  board(who: string, at: number): SuBoard | null {
+    const l = this.helper(who); if (!l?.lead) return null;
+    const mine = this.cases.filter((c) => c.desk === l.desk), wait = this.line(l.desk), alone = this.noOwner(at), late = (s: SuClock["state"]): string[] => mine.filter((c) => c.answered === null && (c.step === "waiting" || c.step === "assigned") && this.clocks(c.id, at)!.reply.state === s).map((c) => c.id);
+    const ours = (x: string): boolean => this.helper(x)?.desk === l.desk;
+    // what was passed from or to this desk; the note only while the conversation is still here
+    const moves = this.cases.flatMap((c) => c.audit.filter((a) => a.what === "passed" && (ours(a.who) || ours(a.why.split("|")[0]!))).map((a) => { const [to = "", reason = "", ...n] = a.why.split("|"); return { case: c.id, at: a.at, from: a.who, to, reason, note: c.desk === l.desk ? n.join("|") : "" }; })).sort((a, b) => b.at - a.at);
+    return { waiting: wait.length, longest: wait.reduce((m, c) => Math.max(m, bizMinutes(suCal(c.desk), c.asked!, at)), 0), atRisk: late("at_risk"), missed: late("missed"), noOwner: alone.filter((id) => mine.some((c) => c.id === id)), passing: mine.filter((c) => c.pass).map((c) => c.id),
+      helpers: this.helpers.filter((h) => h.desk === l.desk).map((h) => ({ id: h.id, online: h.online, open: this.load(h.id), limit: Math.min(h.limit ?? SR.assignment.max_open, SR.assignment.max_open), hard: this.hardLately(h.id, at), learner: !!h.learner })), moves };
+  }
+  /** People needed for each hour of a day (minutes from its midnight), from the same weekday of the last weeks. Always an estimate; null
+   *  while the desk is younger than min_weeks. */
+  forecast(who: string, day: number): { hour: number; asked: number; people: number }[] | null {
+    const l = this.helper(who), F = SR.desk_team.forecast; if (!l?.lead) return null;
+    const all = this.cases.filter((c) => c.desk === l.desk && c.asked !== null), first = all.reduce((m, c) => Math.min(m, c.asked!), day), weeks = Math.min(F.weeks, Math.floor((day - first + 1439) / 10080));
+    if (weeks < F.min_weeks) return null;
+    const out: { hour: number; asked: number; people: number }[] = [];
+    for (let hour = 0; hour < 24; hour++) {
+      if (!suOpen(l.desk, day + hour * 60)) continue;
+      let n = 0; for (let w = 1; w <= weeks; w++) { const from = day - w * 10080 + hour * 60; n += all.filter((c) => c.asked! >= from && c.asked! < from + 60).length; }
+      out.push({ hour, asked: n, people: n === 0 ? 0 : Math.ceil((n * F.minutes_each * 10_000) / (weeks * 60 * F.full_bp)) });
     }
     return out;
   }

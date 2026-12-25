@@ -312,6 +312,27 @@
    "code": "ts/src/checkhelp.ts LiveCheckHelp"
   },
   {
+   "id": "attachment.scan",
+   "service": "chat",
+   "group": "people",
+   "what": "Every file sent in a chat, a case or a comment is looked at before it is delivered: its bytes against its name, programs, hidden macros and size. A held file waits for a person and is never lost",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "device_first",
+   "native": {
+    "safe": "passed",
+    "warned": "passed",
+    "held": "please_check",
+    "refused": "not_passed",
+    "waiting": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "core/attachments.py judge"
+  },
+  {
    "id": "account.sent_me",
    "service": "account",
    "group": "people",
@@ -332,6 +353,50 @@
    "billed": "inside_own_plan",
    "status": "built",
    "code": "ts/src/sentme.ts smeOutcome"
+  },
+  {
+   "id": "device.fit",
+   "service": "lynkcheck",
+   "group": "devices",
+   "what": "Will It Work?: whether a device a person has can show a service's screens, all of them, with something missing, or not at all",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "works": "passed",
+    "needs_more": "please_check",
+    "too_small": "not_passed"
+   },
+   "billed": "always_free",
+   "status": "built",
+   "code": "ts/src/site.ts deviceCheckHtml"
+  },
+  {
+   "id": "message.origin",
+   "service": "lynkcheck",
+   "group": "things",
+   "what": "Is it real? on lynkomni.com/verify: a pasted link, email address, message or LynkOmni code",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "link_ours": "passed",
+    "link_outside": "please_check",
+    "link_look_alike": "not_passed",
+    "link_unsafe": "not_passed",
+    "email_ours": "please_check",
+    "email_outside": "not_passed",
+    "email_look_alike": "not_passed",
+    "code_written_right": "waiting",
+    "code_mistyped": "not_passed"
+   },
+   "billed": "always_free",
+   "status": "built",
+   "code": "core/verify.py find"
   },
   {
    "id": "motion.paper",
@@ -495,9 +560,106 @@
    "status": "built",
    "code": "services/deliverers.py Deliverers.state"
   },
-  {"id": "booking.business", "service": "lynkbooking", "group": "businesses", "what": "A business shown to people who book is verified; one that is not, or whose check has not ended, never shows in the search", "how": "own", "partner": null, "consent": "merchant", "record": "own", "offline": "never", "native": {"verified": "passed", "refused": "not_passed", "look": "please_check", "waiting": "waiting"}, "billed": "inside_own_plan", "status": "built", "code": "ts/src/bookfind.ts LiveFind.find"},
-  {"id": "booking.ticket", "service": "lynkbooking", "group": "tickets", "what": "A booking's ticket at the door: real, for this place, this time and not used yet, or Not valid here", "how": "own", "partner": null, "consent": "none", "record": "own", "offline": "works", "native": {"ok": "passed", "used": "not_passed", "early": "not_passed", "over": "not_passed", "elsewhere": "not_passed", "not_valid": "not_passed"}, "billed": "inside_own_plan", "status": "built", "code": "ts/src/booklive.ts LiveBooking door answers"},
-  {"id": "booking.message", "service": "lynkbooking", "group": "things", "what": "A message about a booking checked on the person's own device: no warning sign found, or a person should look because it asks for money, a card or a code, or leads outside LynkOmni", "how": "own", "partner": null, "consent": "person", "record": "own", "offline": "works", "native": {"no_sign": "passed", "signs": "please_check"}, "billed": "inside_own_plan", "status": "built", "code": "ts/src/bookfind.ts bfMessage"}
+  {
+   "id": "booking.business",
+   "service": "lynkbooking",
+   "group": "businesses",
+   "what": "A business shown to people who book is verified; one that is not, or whose check has not ended, never shows in the search",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "verified": "passed",
+    "refused": "not_passed",
+    "look": "please_check",
+    "waiting": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/bookfind.ts LiveFind.find"
+  },
+  {
+   "id": "booking.ticket",
+   "service": "lynkbooking",
+   "group": "tickets",
+   "what": "A booking's ticket at the door: real, for this place, this time and not used yet, or Not valid here",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "ok": "passed",
+    "used": "not_passed",
+    "early": "not_passed",
+    "over": "not_passed",
+    "elsewhere": "not_passed",
+    "not_valid": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/booklive.ts LiveBooking door answers"
+  },
+  {
+   "id": "booking.message",
+   "service": "lynkbooking",
+   "group": "things",
+   "what": "A message about a booking checked on the person's own device: no warning sign found, or a person should look because it asks for money, a card or a code, or leads outside LynkOmni",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "no_sign": "passed",
+    "signs": "please_check"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/bookfind.ts bfMessage"
+  },
+  {
+   "id": "trace.pass",
+   "service": "lynktrace",
+   "group": "results",
+   "what": "An open tracking pass: every line signed and sealed, a line a person should look at, or a pass that was changed",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "intact": "passed",
+    "look": "please_check",
+    "broken": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/track_passes.py TrackPasses.take"
+  },
+  {
+   "id": "partner.paper",
+   "service": "partner_hub",
+   "group": "businesses",
+   "what": "A partner's own licence, contract, data terms or insurance, filed in the Partner Hub and checked by a second person",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "needs_internet",
+   "native": {
+    "fine": "passed",
+    "ending": "please_check",
+    "waiting": "waiting",
+    "ended": "not_passed",
+    "missing": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/partner_watch.py PartnerWatch.check"
+  }
  ],
  "planned": [
   {
@@ -525,22 +687,10 @@
    "build_section": "8B"
   },
   {
-   "id": "device.fit",
-   "group": "devices",
-   "what": "Will It Work?, device fit, the LynkDriver connection test and device health",
-   "build_section": "5"
-  },
-  {
    "id": "thing.label",
    "group": "things",
    "what": "Genuine-product labels, vehicles, property and inspections",
    "build_section": "7"
-  },
-  {
-   "id": "message.origin",
-   "group": "things",
-   "what": "Is this really from them? for messages, links, QR codes and agents",
-   "build_section": "5"
   },
   {
    "id": "helper.proof",

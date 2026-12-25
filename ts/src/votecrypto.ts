@@ -12,7 +12,6 @@ export const G = BigInt(VOTE.group.g);
 
 // ---- SHA-256 and HMAC (FIPS 180-4, RFC 2104) -------------------------------------------------------------------------------------
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
-export { sha256 };
 export const hex = shaHex;
 const utf8 = shaUtf8;
 export function hmacSha256(key: Uint8Array, msg: Uint8Array): Uint8Array {
@@ -149,10 +148,14 @@ export function lagrangeAtZero(j: number, indices: readonly number[]): bigint {
   for (const k of indices) if (k !== j) { num = md(num * BigInt(-k), Q); den = md(den * BigInt(j - k), Q); }
   return md(num * modPow(den, Q - 2n, Q), Q);
 }
-export function combine(ct: Ct, parts: readonly Partial[], limit: number): number {
+/** What a threshold of parts opens: g to the power of the locked number. */
+export function combineValue(ct: Ct, parts: readonly Partial[]): bigint {
   const idx = parts.map((p) => p.index);
   let D = 1n; for (const p of parts) D = (D * modPow(p.d, lagrangeAtZero(p.index, idx), P)) % P;
-  const gm = (ct[1] * inv(D)) % P;
+  return (ct[1] * inv(D)) % P;
+}
+export function combine(ct: Ct, parts: readonly Partial[], limit: number): number {
+  const gm = combineValue(ct, parts);
   let acc = 1n;
   for (let m = 0; m <= limit; m++) { if (acc === gm) return m; acc = (acc * G) % P; }
   throw new Error("the opened value is out of range");

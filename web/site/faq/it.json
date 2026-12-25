@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Segnalatelo nella pagina sulla sicurezza. Se qualcuno è entrato nel vostro account, bloccatelo."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Come segnalo un annuncio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Scegli Segnala questo annuncio sotto l’annuncio e di’ perché."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Perché il mio annuncio è stato fermato?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Una persona ha accertato che violava una regola. Ti diciamo quale e perché."
+   }
   }
  ]
 }

@@ -5286,6 +5286,8 @@
    "name": "Twilio",
    "slots": [
     "sms_otp",
+    "campaign_email",
+    "campaign_text",
     "people_messaging",
     "svc_call_partner",
     "survey_voice_calls"
@@ -5319,6 +5321,7 @@
    "name": "Vonage",
    "slots": [
     "sms_otp",
+    "campaign_text",
     "people_messaging",
     "svc_call_partner",
     "survey_voice_calls"
@@ -5351,6 +5354,8 @@
    "name": "Infobip",
    "slots": [
     "sms_otp",
+    "campaign_email",
+    "campaign_text",
     "people_messaging",
     "svc_call_partner",
     "survey_voice_calls",
@@ -5387,6 +5392,8 @@
    "name": "Sinch",
    "slots": [
     "sms_otp",
+    "campaign_email",
+    "campaign_text",
     "people_messaging",
     "svc_call_partner",
     "survey_voice_calls",
@@ -5419,6 +5426,7 @@
    "name": "Africa's Talking",
    "slots": [
     "sms_otp",
+    "campaign_text",
     "people_messaging",
     "svc_call_partner",
     "survey_voice_calls",
@@ -5460,6 +5468,7 @@
    "name": "Termii",
    "slots": [
     "sms_otp",
+    "campaign_text",
     "people_messaging"
    ],
    "covers": [
@@ -5490,6 +5499,7 @@
    "name": "Plivo",
    "slots": [
     "sms_otp",
+    "campaign_text",
     "people_messaging",
     "svc_call_partner",
     "survey_voice_calls"
@@ -5520,6 +5530,7 @@
    "name": "Telnyx",
    "slots": [
     "sms_otp",
+    "campaign_text",
     "people_messaging",
     "svc_call_partner",
     "survey_voice_calls"
@@ -5551,6 +5562,7 @@
    "slots": [
     "sms_otp",
     "ussd_gateway",
+    "campaign_text",
     "people_messaging"
    ],
    "covers": [
@@ -5577,6 +5589,7 @@
    "name": "Amazon SES (email)",
    "slots": [
     "sms_otp",
+    "campaign_email",
     "people_messaging"
    ],
    "covers": [
@@ -5602,6 +5615,7 @@
    "name": "Postmark (email)",
    "slots": [
     "sms_otp",
+    "campaign_email",
     "people_messaging"
    ],
    "covers": [
@@ -6082,7 +6096,8 @@
     "content_store",
     "logo_storage",
     "files_scanning",
-    "document_reading"
+    "document_reading",
+    "cloud_events"
    ],
    "covers": [
     "@ALL"

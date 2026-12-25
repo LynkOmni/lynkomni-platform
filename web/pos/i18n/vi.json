@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Học viện",
   "academy_hint": "Một khóa học ngắn mở ra bên cạnh màn hình mà nó hướng dẫn.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "Soạn đơn đặt lại khi sắp hết hàng",
   "auto_negative_stock_flag": "Đánh dấu tồn kho dưới không",
   "auto_order_updates": "Báo cho khách hàng từng bước của đơn hàng",
+  "auto_paper_low_reorder": "Soạn đơn đặt giấy khi máy in sắp hết",
   "auto_product_from_photo": "Sản phẩm từ ảnh chụp",
   "auto_receipt_delivery": "Gửi biên nhận theo cách khách đã chọn",
   "auto_reorder_one_tap": "Đặt lại một chạm từ nhà cung cấp gần nhất",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. Menu chính",
   "ch_menu_help": "{n}. Trợ giúp",
   "ch_menu_sell": "{n}. Bán",
+  "ch_menu_sos": "{n}. Xin giúp đỡ ngay",
   "ch_menu_stock": "{n}. Tồn kho",
   "ch_menu_today": "{n}. Doanh số hôm nay",
   "ch_more": "{n}. Thêm",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. Bắt đầu",
   "ch_s_yes": "{n}. Có",
   "ch_sale_saved": "Đã lưu đơn bán. Biên lai {receipt}.",
+  "ch_sos": "Gửi lời kêu cứu ngay bây giờ?",
+  "ch_sos_sent": "Đã gửi. Những người phụ trách đã được báo. Nếu có thể, hãy gọi số khẩn cấp tại địa phương.",
+  "ch_sos_yes": "{n}. Có, gửi đi",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Bán hàng tại quầy (LynkPOS)",
   "ch_today": "Hôm nay: {count} đơn, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "Số dư đại lý của bạn tại một đối tác xuống dưới một phần năm của một ngày thường.",
   "why_low_stock_reorder": "Tồn kho chạm mức đặt lại; một đơn mua đã được soạn để bạn xác nhận.",
   "why_negative_stock_flag": "Một giao dịch ngoại tuyến đã đưa tồn kho xuống dưới không. Giao dịch không hề bị chặn; hãy đếm sản phẩm.",
+  "why_paper_low_reorder": "Một máy in sắp hết giấy nên đã soạn một đơn đặt. Không gửi gì cho đến khi bạn xác nhận.",
   "why_product_from_photo": "Bạn đã chụp ảnh; LynkAssist soạn tên, giá và danh mục. Không có gì được lưu cho tới khi bạn xác nhận.",
   "why_receipt_delivery": "Biên nhận đã gửi qua kênh khách chọn, trong phạm vi gói của bạn.",
   "why_reorder_one_tap": "Bạn đã từng nhận sản phẩm này; một chạm sẽ đặt lại từ cùng nhà cung cấp sau khi bạn xác nhận.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "Kết nối đã trở lại; doanh số và thanh toán được gửi trước, hình ảnh sau cùng.",
   "wrong_code": "Sai mã",
   "wrong_pin": "Sai mã PIN",
-  "your_total": "Tổng của bạn",
-  "ch_menu_sos": "{n}. Xin giúp đỡ ngay",
-  "ch_sos": "Gửi lời kêu cứu ngay bây giờ?",
-  "ch_sos_sent": "Đã gửi. Những người phụ trách đã được báo. Nếu có thể, hãy gọi số khẩn cấp tại địa phương.",
-  "ch_sos_yes": "{n}. Có, gửi đi"
+  "your_total": "Tổng của bạn"
  }
 }

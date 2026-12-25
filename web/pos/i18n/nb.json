@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Et kort kurs åpnes ved siden av skjermen det lærer bort.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "Lag et utkast til etterbestilling når lageret er lavt",
   "auto_negative_stock_flag": "Flagg lager under null",
   "auto_order_updates": "Fortell kundene om hvert trinn i bestillingen",
+  "auto_paper_low_reorder": "Klargjør en papirbestilling når en skriver har lite",
   "auto_product_from_photo": "Produkt fra et bilde",
   "auto_receipt_delivery": "Send kvitteringer slik kunden har valgt",
   "auto_reorder_one_tap": "Bestill på nytt med ett trykk fra siste leverandør",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. Hovedmeny",
   "ch_menu_help": "{n}. Hjelp",
   "ch_menu_sell": "{n}. Selg",
+  "ch_menu_sos": "{n}. Be om hjelp nå",
   "ch_menu_stock": "{n}. Lager",
   "ch_menu_today": "{n}. Dagens salg",
   "ch_more": "{n}. Mer",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. Start",
   "ch_s_yes": "{n}. Ja",
   "ch_sale_saved": "Salget er lagret. Kvittering {receipt}.",
+  "ch_sos": "Sende et nødrop nå?",
+  "ch_sos_sent": "Sendt. De ansvarlige har fått beskjed. Ring det lokale nødnummeret hvis du kan.",
+  "ch_sos_yes": "{n}. Ja, send det",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Kasse (LynkPOS)",
   "ch_today": "I dag: {count} salg, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "Vekselkassen din hos en partner falt under en femtedel av en vanlig dag.",
   "why_low_stock_reorder": "Lageret nådde bestillingsnivået; et innkjøp ble laget som utkast for deg å bekrefte.",
   "why_negative_stock_flag": "Et salg tok lageret under null uten nett. Salget ble aldri blokkert; tell produktet.",
+  "why_paper_low_reorder": "En skriver har lite papir, så en bestilling ble klargjort. Ingenting sendes før du bekrefter.",
   "why_product_from_photo": "Du tok et bilde; LynkAssist foreslo navn, pris og kategori. Ingenting lagres før du bekrefter.",
   "why_receipt_delivery": "Kvitteringen gikk ut på kanalen kunden valgte, innenfor abonnementet ditt.",
   "why_reorder_one_tap": "Du har mottatt dette produktet før; ett trykk bestiller på nytt fra samme leverandør etter at du har bekreftet.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "Forbindelsen kom tilbake; salg og betalinger ble sendt først, bilder sist.",
   "wrong_code": "Feil kode",
   "wrong_pin": "Feil PIN-kode",
-  "your_total": "Din sum",
-  "ch_menu_sos": "{n}. Be om hjelp nå",
-  "ch_sos": "Sende et nødrop nå?",
-  "ch_sos_sent": "Sendt. De ansvarlige har fått beskjed. Ring det lokale nødnummeret hvis du kan.",
-  "ch_sos_yes": "{n}. Ja, send det"
+  "your_total": "Din sum"
  }
 }

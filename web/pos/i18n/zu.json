@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Isikhungo sokufunda",
   "academy_hint": "Isifundo esifushane sivuleka eduze kwesikrini esisifundisayo.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "Bhala i-oda kabusha uma isitoko siphansi",
   "auto_negative_stock_flag": "Phawula isitoko esingaphansi kweqanda",
   "auto_order_updates": "Yazisa amakhasimende ngesinyathelo ngasinye se-oda yawo",
+  "auto_paper_low_reorder": "Lungisa i-oda lephepha uma iphrinta isizophelelwa",
   "auto_product_from_photo": "Umkhiqizo osuka esithombeni",
   "auto_receipt_delivery": "Thumela amarisidi ngendlela ekhethwe yikhasimende",
   "auto_reorder_one_tap": "I-oda kabusha ngokuthepha kanye kumhlinzeki wokugcina",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. Imenyu enkulu",
   "ch_menu_help": "{n}. Usizo",
   "ch_menu_sell": "{n}. Thengisa",
+  "ch_menu_sos": "{n}. Cela usizo manje",
   "ch_menu_stock": "{n}. Isitoko",
   "ch_menu_today": "{n}. Okuthengiswe namuhla",
   "ch_more": "{n}. Okuningi",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. Qala",
   "ch_s_yes": "{n}. Yebo",
   "ch_sale_saved": "Ukuthengisa kulondoloziwe. Irisidi {receipt}.",
+  "ch_sos": "Thumela isicelo sosizo manje?",
+  "ch_sos_sent": "Sithunyelwe. Abaphethe batsheliwe. Uma ukwazi, shayela inombolo yezimo eziphuthumayo yendawo yakho.",
+  "ch_sos_yes": "{n}. Yebo, sithumele",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Indawo yokuthengisa (LynkPOS)",
   "ch_today": "Namuhla: ukuthengisa okungu-{count}, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "Imali yakho yokusebenza kozakwethu yehle ngaphansi kwengxenye eyodwa kweziyisihlanu zosuku olujwayelekile.",
   "why_low_stock_reorder": "Isitoko sifinyelele ezingeni le-oda kabusha; kubhalwe ukuthenga ukuze ukuqinisekise.",
   "why_negative_stock_flag": "Ukuthengisa kwehlise isitoko ngaphansi kweqanda ungaxhunyiwe. Ukuthengisa akuzange kuvinjwe; bala umkhiqizo.",
+  "why_paper_low_reorder": "Iphrinta isizophelelwa yiphepha, ngakho kulungiswe i-oda. Akukho okuthunyelwayo uze uqinisekise.",
   "why_product_from_photo": "Uthathe isithombe; i-LynkAssist ibhale igama, intengo nesigaba. Akukho okulondolozwayo uze uqinisekise.",
   "why_receipt_delivery": "Irisidi ithunyelwe ngomgudu okhethwe yikhasimende, ngaphakathi kohlelo lwakho.",
   "why_reorder_one_tap": "Wake wamukela lo mkhiqizo; ukuthepha kanye kuwuoda kabusha kumhlinzeki ofanayo ngemva kokuqinisekisa.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "Ukuxhumana kubuyile; ukuthengisa nezinkokhelo kuthunyelwe kuqala, izithombe ekugcineni.",
   "wrong_code": "Ikhodi ayilungile",
   "wrong_pin": "I-PIN ayilungile",
-  "your_total": "Isamba sakho",
-  "ch_menu_sos": "{n}. Cela usizo manje",
-  "ch_sos": "Thumela isicelo sosizo manje?",
-  "ch_sos_sent": "Sithunyelwe. Abaphethe batsheliwe. Uma ukwazi, shayela inombolo yezimo eziphuthumayo yendawo yakho.",
-  "ch_sos_yes": "{n}. Yebo, sithumele"
+  "your_total": "Isamba sakho"
  }
 }

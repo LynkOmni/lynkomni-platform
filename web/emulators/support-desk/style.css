@@ -30,7 +30,7 @@
 .sud-side, .sud-main, .sud-sec { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .sud-main h2, .sud-sec h2 { margin: 0; font: 700 16px var(--font-heading); color: var(--text-primary); overflow-wrap: anywhere; }
 .sud-n { font-weight: 600; color: var(--text-secondary); }
-.sud-main p, .sud-sec p { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+.sud-main p:not(.ch-line), .sud-sec p { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
 .sud-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); overflow: hidden; }
 .sud-list li + li { border-block-start: 1px solid var(--border-subtle); }
 .sud-item { inline-size: 100%; min-height: 48px; padding: 10px 12px; border: 0; background: transparent; color: var(--text-primary); font: 400 14px/1.4 var(--font-body); text-align: start; cursor: pointer; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
@@ -47,7 +47,6 @@
 .sud-fill { display: block; block-size: 8px; border-radius: var(--radius-pill); background: var(--brand-primary); }
 .sud-fill.sud-at_risk { background: var(--status-warning-text); } .sud-fill.sud-missed { background: var(--status-danger-text); } .sud-fill.sud-met { background: var(--status-success-text); }
 .sud-block h3 { margin: 0; font: 700 15px var(--font-heading); color: var(--text-primary); }
-.sud-tip { padding: 10px 12px; border-radius: var(--radius-card); background: var(--brand-subtle); display: flex; flex-direction: column; gap: 8px; }
 .sud-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .sud-only { font-size: 13px; }
 .sud-noted { padding: 8px 10px; border-radius: var(--radius-small); background: var(--bg-subtle); }
@@ -55,8 +54,9 @@
 .sud-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-primary); }
 .sud-log li { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px; overflow-wrap: anywhere; }
 .sud-item:focus-visible, .sud-main input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
-.sud-talk .ch-msg.out .ch-meta, .sud-talk .ch-msg.out .ch-more, .sud-talk .ch-help .lpl, .sud-tip .lpl { color: var(--text-primary); }
+.sud-talk .ch-msg.out .ch-meta, .sud-talk .ch-msg.out .ch-more, .sud-talk .ch-help .lpl { color: var(--text-primary); }
 .sud-talk .ch-compose { row-gap: 8px; }
+.sud-talk .ch-thread { flex: none; overflow: visible; } .sud-talk .ch-msgs { min-block-size: 200px; max-block-size: 380px; overflow-y: auto; }   /* the conversation has its own room and opens at its end */
 
 /* Answers people said are wrong (ts/src/wrongview.ts) */
 .aw-desk { display: flex; flex-direction: column; gap: 12px; margin-block-end: 16px; }
@@ -65,3 +65,15 @@
 .aw-list > .sud-block { break-inside: avoid; margin-block-end: 12px; }
 .aw-list p, .aw-why { margin: 0; color: var(--text-primary); }
 .aw-why { padding-inline-start: 20px; }
+
+/* Passing on, shifts and the lead's board (ts/src/supportleadview.ts) */
+.sul-bar { margin-block-end: 12px; } .sul-tab[aria-current="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
+.sul-shift { margin-block-end: 16px; }
+.sul-offers { display: flex; flex-direction: column; gap: 12px; margin-block-end: 12px; } .sul-offers h2 { margin: 0; font: 700 17px var(--font-heading); }
+.sul-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; align-items: end; }
+.sul-form > .btn { justify-self: start; }
+.sul-cards { columns: 2 340px; column-gap: 16px; margin-block-start: 12px; } .sul-cards > .sud-block { break-inside: avoid; margin-block-end: 12px; }
+.sul-cards p, .sul-offers p { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; } .sul-big { font: 700 24px var(--font-heading); }
+.sul-rows li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.sul-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; } .sul-bars li { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) 2em; align-items: center; gap: 8px; }
+[aria-pressed="true"].btn { background: var(--brand-subtle); border-color: var(--brand-ink); }

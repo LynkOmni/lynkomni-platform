@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Akademia",
   "academy_hint": "Krótki kurs otwiera się obok ekranu, którego dotyczy.",
@@ -41,6 +41,7 @@
   "auto_low_stock_reorder": "Szkic zamówienia przy niskim stanie",
   "auto_negative_stock_flag": "Oznacz stan poniżej zera",
   "auto_order_updates": "Informuj klientów o każdym etapie zamówienia",
+  "auto_paper_low_reorder": "Przygotuj zamówienie papieru, gdy drukarka ma go mało",
   "auto_product_from_photo": "Produkt ze zdjęcia",
   "auto_receipt_delivery": "Wysyłaj paragony tak, jak wybrał klient",
   "auto_reorder_one_tap": "Ponowne zamówienie jednym dotknięciem u ostatniego dostawcy",
@@ -93,6 +94,7 @@
   "ch_main_menu": "{n}. Menu główne",
   "ch_menu_help": "{n}. Pomoc",
   "ch_menu_sell": "{n}. Sprzedaż",
+  "ch_menu_sos": "{n}. Poproś teraz o pomoc",
   "ch_menu_stock": "{n}. Stan",
   "ch_menu_today": "{n}. Dzisiejsza sprzedaż",
   "ch_more": "{n}. Więcej",
@@ -129,6 +131,9 @@
   "ch_s_start": "{n}. Zacznij",
   "ch_s_yes": "{n}. Tak",
   "ch_sale_saved": "Sprzedaż zapisana. Paragon {receipt}.",
+  "ch_sos": "Wysłać teraz wezwanie pomocy?",
+  "ch_sos_sent": "Wysłano. Osoby odpowiedzialne już wiedzą. Jeśli możesz, zadzwoń na lokalny numer alarmowy.",
+  "ch_sos_yes": "{n}. Tak, wyślij",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Punkt sprzedaży (LynkPOS)",
   "ch_today": "Dzisiaj: {count} sprzedaży, {total}",
@@ -511,6 +516,7 @@
   "why_low_float_warning": "Twoje saldo obrotowe u partnera spadło poniżej jednej piątej zwykłego dnia.",
   "why_low_stock_reorder": "Stan osiągnął poziom ponownego zamówienia; przygotowano szkic zakupu do potwierdzenia.",
   "why_negative_stock_flag": "Sprzedaż offline obniżyła stan poniżej zera. Sprzedaż nigdy nie była blokowana; policz produkt.",
+  "why_paper_low_reorder": "Drukarka ma mało papieru, więc przygotowano zamówienie. Nic nie zostanie wysłane bez Twojego potwierdzenia.",
   "why_product_from_photo": "Zrobiłeś zdjęcie; LynkAssist przygotował nazwę, cenę i kategorię. Nic nie zostanie zapisane, dopóki nie potwierdzisz.",
   "why_receipt_delivery": "Paragon wysłano kanałem wybranym przez klienta, w ramach Twojego planu.",
   "why_reorder_one_tap": "Ten produkt był już u Ciebie przyjmowany; jedno dotknięcie zamawia go ponownie u tego samego dostawcy po Twoim potwierdzeniu.",
@@ -520,10 +526,6 @@
   "why_sync_retry": "Połączenie wróciło; sprzedaż i płatności wysłano najpierw, obrazy na końcu.",
   "wrong_code": "Błędny kod",
   "wrong_pin": "Błędny PIN",
-  "your_total": "Do zapłaty",
-  "ch_menu_sos": "{n}. Poproś teraz o pomoc",
-  "ch_sos": "Wysłać teraz wezwanie pomocy?",
-  "ch_sos_sent": "Wysłano. Osoby odpowiedzialne już wiedzą. Jeśli możesz, zadzwoń na lokalny numer alarmowy.",
-  "ch_sos_yes": "{n}. Tak, wyślij"
+  "your_total": "Do zapłaty"
  }
 }

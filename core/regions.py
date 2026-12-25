@@ -13,7 +13,10 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
-            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "vehicle_register", "document_reading", "tax_filing", "mail_calendar", "official_warnings"]
+            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "vehicle_register", "document_reading", "tax_filing", "mail_calendar", "official_warnings",
+            "campaign_email", "campaign_text", "cloud_events", "app_charges"]
+# CAMPAIGNS (enterprise step 11, 2026-12-23): "campaign_email" and "campaign_text" (the partners that send a business's own marketing
+# messages; the business pays) are off until one is signed in the country (services/campaign_partners.py); in-app messages work everywhere.
 # TAX FILING (enterprise step 11, 2026-12-23): "tax_filing" (the tax authority's own filing connection or a certified filing partner; the
 # business pays its fee, shown first or inside its plan) is off until one is signed in the country (services/tax_filing_partners.py);
 # returns are prepared, agreed with the books, reviewed and printed everywhere meanwhile, and the business files them itself.
@@ -34,6 +37,8 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
 # DOCUMENT READING (enterprise step 11, 2026-12-23): "document_reading" (the partner that reads a photo or PDF of a supplier's bill into
 # suggested fields; the business pays its fee, shown first or inside its plan) is off until one is signed in the country
 # (services/document_reading_partners.py); typing a bill and importing a file work everywhere meanwhile.
+# APP CHARGES (build section 11, 2026-12-24): "app_charges" (paying for an app on LynkHub: the licensed merchant of record sells it, takes the
+# payment and pays its developer) is off until one is signed in the country (services/hub_money.py); a price is agreed meanwhile, never charged.
 # PAYROLL (enterprise step 5b, 2026-12-09): "payroll_engine" (the validated country payroll engine or licensed payroll partner that
 # gives tax and social contributions; the business pays its fee, shown first or inside its plan) is off until one is signed in the
 # country (services/payroll_partners.py); meanwhile the sandbox engine shows the steps with made-up rates, labelled Sample.
