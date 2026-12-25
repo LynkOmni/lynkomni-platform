@@ -319,7 +319,7 @@ class ShellLayout(DarkPass, unittest.TestCase):
 class AccountLayout(DarkPass, unittest.TestCase):
     """LynkOmni Account (build section 2): sign-in, the ten sign-up steps, the Can't sign in? hub, every account page, the
     step-up sheet and the shell's overlays, at computer, tablet and phone size, in every language."""
-    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay", "saved"]
+    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay", "saved", "names", "ideas", "cards", "expenses", "device", "work", "documents", "learning", "shopping"]
 
     def walk(self, pg, lang="en"):
         found = {}
