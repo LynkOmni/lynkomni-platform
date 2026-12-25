@@ -35,6 +35,9 @@ const RN_ROLES = ["manager", "cashier", "stock_staff", "accountant"] as const, R
 /** The line of a paper a figure stands on, to show beside it. */
 const rnLine = (text: string, value: string): string => { const lines = text.split("\n"); return lines.find((l) => riNumbersIn(l).some((v) => riPlain(v) === value)) ?? lines[0]!; };
 
+/** An example for each field of a draft that takes words. */
+const RN_HINT: Readonly<Record<string, string>> = { customer: "rn_h_name", who: "rn_h_name", supplier: "rn_h_supplier", what: "rn_task_chase_late" };
+
 export class RianView {
   screen: RnScreen = "chat"; chat: RhChat; text = ""; search = ""; onlyHere = false; note = ""; ask: "" | "delete" | "title" | "wrong" | "into" = ""; typed = ""; changing: number | null = null; showing: Record<number, number> = {};
   draft: { kind: RzFormKind; fields: Record<string, string>; saved: boolean } | null = null; later: string[] = [];
@@ -138,7 +141,7 @@ export class RianView {
   private iconB(act: string, icon: string, word: string, cls = ""): string { return `<button type="button" class="rn-icon ${cls}" data-act="rn:${act}" aria-label="${esc(this.h.t(word))}" title="${esc(this.h.t(word))}">${this.ic(icon)}</button>`; }
   private say(text: string, cls = "", icon = "ui-info"): string { return `<p class="rn-note ${cls}" role="status">${this.ic(icon)}<span>${esc(text)}</span></p>`; }
   private field(name: string, word: string, hint: string, value: string, o: { area?: number; need?: boolean; mode?: string; id?: string; off?: boolean } = {}): string {
-    const id = o.id ?? "rn-" + name.replace(/\W/g, "-"), at = `id="${id}" data-in="rn:${name}" placeholder="${esc(hint)}" autocomplete="off"${o.off ? " disabled" : ""}`; return `<div class="rn-field${o.need ? " need" : ""}"><label for="${id}">${esc(word)}</label>${o.area ? `<textarea ${at} rows="${o.area}" data-draft="rn-${name}">${esc(value)}</textarea>` : `<input ${at} value="${esc(value)}"${o.mode ? ` inputmode="${o.mode}"` : ""}>`}</div>`;
+    const id = o.id ?? "rn-" + name.replace(/\W/g, "-"), at = `data-in="rn:${name}" autocomplete="off"${o.off ? ' disabled data-why="shown"' : ""}`, example = esc(hint); return `<div class="rn-field${o.need ? " need" : ""}"><label for="${id}">${esc(word)}</label>${o.area ? `<textarea id="${id}" ${at} placeholder="${example}" rows="${o.area}" data-draft="rn-${name}">${esc(value)}</textarea>` : `<input id="${id}" ${at} placeholder="${example}" value="${esc(value)}"${o.mode ? ` inputmode="${o.mode}"` : ""}>`}</div>`;
   }
   html(): string {
     const t = this.h.t, s = this.screen, wide = this.sideHtml();
@@ -188,7 +191,7 @@ export class RianView {
   }
   private draftHtml(): string {
     const t = this.h.t, d = this.draft!, need = Object.keys(d.fields).filter((f) => !d.fields[f]!.trim());
-    return `<section class="rn-card"><h3>${esc(t("rn_draft"))}: ${esc(t(`rn_into_${d.kind}`))}</h3>${d.saved ? this.say(t("rn_confirmed"), "good", "ui-check") : `<p class="rn-dim">${esc(t("rn_draft_note"))}</p><div class="rn-grid">${Object.entries(RIAN_ZAP.forms.kinds[d.kind]).map(([f, of]) => this.field(`f:${f}`, t(`rn_f_${f}`), of === "day" ? "2027-01-31" : of === "time" ? "09:30" : of === "number" ? "20" : "", d.fields[f]!, { need: need.includes(f), mode: of === "number" ? "decimal" : "text" })).join("")}</div>${need.length ? `<p class="rn-dim">${esc(t("rn_missing", { what: need.map((f) => t(`rn_f_${f}`)).join(", ") }))}</p>` : ""}<div class="rn-row">${this.b("confirm", "rn_confirm", { cls: "rn-go" })}${this.b("nodraft", "rn_back", { cls: "rn-plain" })}</div>`}</section>`;
+    return `<section class="rn-card"><h3>${esc(t("rn_draft"))}: ${esc(t(`rn_into_${d.kind}`))}</h3>${d.saved ? this.say(t("rn_confirmed"), "good", "ui-check") : `<p class="rn-dim">${esc(t("rn_draft_note"))}</p><div class="rn-grid">${Object.entries(RIAN_ZAP.forms.kinds[d.kind]).map(([f, of]) => this.field(`f:${f}`, t(`rn_f_${f}`), of === "day" ? "2027-01-31" : of === "time" ? "09:30" : of === "number" ? "20" : t(RN_HINT[f] ?? "rn_h_item"), d.fields[f]!, { need: need.includes(f), mode: of === "number" ? "decimal" : "text" })).join("")}</div>${need.length ? `<p class="rn-dim">${esc(t("rn_missing", { what: need.map((f) => t(`rn_f_${f}`)).join(", ") }))}</p>` : ""}<div class="rn-row">${this.b("confirm", "rn_confirm", { cls: "rn-go" })}${this.b("nodraft", "rn_back", { cls: "rn-plain" })}</div>`}</section>`;
   }
   private useHtml(): string {
     const t = this.h.t, n = this.h.number, word = { volt: "rn_model_volt", crux: "rn_model_crux", crux_extra: "rn_model_extra" } as const;
@@ -196,7 +199,7 @@ export class RianView {
       <section class="rn-card"><label class="rn-tick" for="rn-here"><input type="checkbox" id="rn-here" data-act="rn:here"${this.onlyHere ? " checked" : ""}><span><strong>${esc(t("rn_only_here"))}</strong><span class="rn-dim">${esc(t("rn_only_here_note"))}</span></span></label></section>${this.alone ? "" : this.b("go:controls", "rn_controls", { icon: "ui-settings" })}`;
   }
   private controlsHtml(): string {
-    const t = this.h.t, r = this.h.rules, holds = RIAN_CHOICE.plans[this.h.plan].controls as readonly string[], own = this.h.me.role === "owner", tick = (act: string, on: boolean, word: string, id: string): string => `<label class="rn-tick" for="rn-${id}"><input type="checkbox" id="rn-${id}" data-act="rn:${act}"${on ? " checked" : ""}${own ? "" : " disabled"}><span>${esc(t(word))}</span></label>`;
+    const t = this.h.t, r = this.h.rules, holds = RIAN_CHOICE.plans[this.h.plan].controls as readonly string[], own = this.h.me.role === "owner", tick = (act: string, on: boolean, word: string, id: string): string => `<label class="rn-tick" for="rn-${id}"><input type="checkbox" id="rn-${id}" data-act="rn:${act}"${on ? " checked" : ""}${own ? "" : ' disabled data-why="shown"'}><span>${esc(t(word))}</span></label>`;
     return `<p class="rn-dim">${esc(t("rn_controls_note"))}</p>${own ? "" : this.say(t("rn_team_only_owner"), "", "ui-lock")}<section class="rn-card">${tick("on", r.on !== false, "rn_everyone", "on")}${holds.includes("person_day") ? this.field("limit", t("rn_limit"), t("rn_limit_hint"), r.person_day == null ? "" : String(r.person_day), { mode: "numeric", off: !own }) + `<p class="rn-dim">${esc(t("rn_limit_none"))}</p>` : ""}</section>
       ${holds.includes("roles_off") ? `<section class="rn-card"><h3>${esc(t("rn_roles"))}</h3><div class="rn-ticks">${RN_ROLES.map((x) => tick(`role:${x}`, !r.roles_off?.includes(x), `rn_role_${x}`, `role-${x}`)).join("")}</div></section>` : ""}${holds.includes("subjects_off") ? `<section class="rn-card"><h3>${esc(t("rn_subjects"))}</h3><div class="rn-ticks">${RN_SUBJECTS.map((x) => tick(`subject:${x}`, !r.subjects_off?.includes(x), `rn_subject_${x}`, `subject-${x}`)).join("")}</div></section>` : ""}`;
   }

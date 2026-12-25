@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
+ "source_sha256": "d00a31dff39a17cbfdcf4d6d05b10473cabdaa80c63be12de872a69d09ea4dda",
  "texts": {
   "rn_add_file": "Bestand toevoegen",
   "rn_agreed": "{n} aparte pogingen kwamen overeen, waarvan één zorgvuldige.",
@@ -61,6 +61,9 @@
   "rn_from_own": "Eigen antwoord van uw bedrijf",
   "rn_from_pack": "Kant-en-klaar antwoord, werkt zonder internet",
   "rn_from_records": "Uit uw gegevens",
+  "rn_h_item": "Reparatie",
+  "rn_h_name": "Amina Uwase",
+  "rn_h_supplier": "Heuvel",
   "rn_held": "De rest wordt niet getoond: er stond een cijfer in dat nergens in uw woorden, bestanden of gegevens staat.",
   "rn_help": "U bent belangrijk en u hoeft dit niet alleen te doorstaan. Bent u nu in gevaar, bel dan het plaatselijke noodnummer. Praat met iemand die u vertrouwt, of met iemand die kan helpen.",
   "rn_help_go": "Bekijk wie kan helpen",

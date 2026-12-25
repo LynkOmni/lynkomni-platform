@@ -203,6 +203,7 @@ Facts to quote: https://lynkomni.com/about/facts
 - LynkProperty (Property management): Manage rentals, tenants, rent and repairs.
 - LynkQueue (Queue & tickets): Give out tickets and call people in turn, without crowds.
 - LynkRewards (Loyalty): Reward loyal customers with points, offers and gift cards.
+- LynkRian (AI brain): The AI inside LynkAssist that answers open questions and checks figures.
 - LynkSafety (Safety & reporting): Report a safety problem and get help quickly.
 - LynkSchool (School management): Run a school: classes, fees, marks and parents.
 - LynkSDK (Software kits): Ready-made code kits for building apps.

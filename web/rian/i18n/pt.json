@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
+ "source_sha256": "d00a31dff39a17cbfdcf4d6d05b10473cabdaa80c63be12de872a69d09ea4dda",
  "texts": {
   "rn_add_file": "Adicionar um ficheiro",
   "rn_agreed": "{n} tentativas separadas concordam, uma delas cuidadosa.",
@@ -61,6 +61,9 @@
   "rn_from_own": "Resposta própria do seu negócio",
   "rn_from_pack": "Resposta pronta, funciona sem Internet",
   "rn_from_records": "Dos seus registos",
+  "rn_h_item": "Conserto",
+  "rn_h_name": "Amina Uwase",
+  "rn_h_supplier": "Colina",
   "rn_held": "O resto não é mostrado: tinha um número que não está nas suas palavras, ficheiros ou registos.",
   "rn_help": "Você é importante e não tem de passar por isto sem companhia. Se está em perigo agora, ligue para o número de emergência local. Fale com alguém de confiança ou com uma pessoa que possa ajudar.",
   "rn_help_go": "Ver quem pode ajudar",

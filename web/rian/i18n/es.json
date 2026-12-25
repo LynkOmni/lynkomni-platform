@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
+ "source_sha256": "d00a31dff39a17cbfdcf4d6d05b10473cabdaa80c63be12de872a69d09ea4dda",
  "texts": {
   "rn_add_file": "Añadir un archivo",
   "rn_agreed": "{n} intentos separados coinciden, uno de ellos cuidadoso.",
@@ -61,6 +61,9 @@
   "rn_from_own": "Respuesta propia de su negocio",
   "rn_from_pack": "Respuesta lista, funciona sin Internet",
   "rn_from_records": "De sus registros",
+  "rn_h_item": "Reparación",
+  "rn_h_name": "Amina Uwase",
+  "rn_h_supplier": "Colina",
   "rn_held": "El resto no se muestra: tenía una cifra que no aparece en sus palabras, archivos ni registros.",
   "rn_help": "Usted importa y no tiene que pasar por esto sin compañía. Si está en peligro ahora, llame al número de emergencias local. Hable con alguien de confianza o con una persona que pueda ayudar.",
   "rn_help_go": "Ver quién puede ayudar",

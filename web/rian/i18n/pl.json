@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
+ "source_sha256": "d00a31dff39a17cbfdcf4d6d05b10473cabdaa80c63be12de872a69d09ea4dda",
  "texts": {
   "rn_add_file": "Dodaj plik",
   "rn_agreed": "Liczba zgodnych osobnych prób: {n}, w tym jedna dokładna.",
@@ -61,6 +61,9 @@
   "rn_from_own": "Własna odpowiedź Twojej firmy",
   "rn_from_pack": "Gotowa odpowiedź, działa bez internetu",
   "rn_from_records": "Z Twoich zapisów",
+  "rn_h_item": "Naprawa",
+  "rn_h_name": "Amina Uwase",
+  "rn_h_supplier": "Wzgórze",
   "rn_held": "Reszty nie pokazano: była w niej liczba, której nie ma w Twoich słowach, plikach ani zapisach.",
   "rn_help": "Jesteś ważną osobą i nie musisz przechodzić przez to w samotności. Jeśli teraz grozi Ci niebezpieczeństwo, zadzwoń pod lokalny numer alarmowy. Porozmawiaj z kimś, komu ufasz, lub z osobą, która może pomóc.",
   "rn_help_go": "Zobacz, kto może pomóc",

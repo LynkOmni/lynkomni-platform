@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
+ "source_sha256": "d00a31dff39a17cbfdcf4d6d05b10473cabdaa80c63be12de872a69d09ea4dda",
  "texts": {
   "rn_add_file": "Ongeraho dosiye",
   "rn_agreed": "Igerageza {n} ritandukanye ryemeranyije, rimwe muri yo ryitondewe.",
@@ -61,6 +61,9 @@
   "rn_from_own": "Igisubizo cy'ubucuruzi bwawe",
   "rn_from_pack": "Igisubizo cyateguwe, gikora nta interineti",
   "rn_from_records": "Mu byo wabitse",
+  "rn_h_item": "Gusana",
+  "rn_h_name": "Amina Uwase",
+  "rn_h_supplier": "Agasozi",
   "rn_held": "Ibisigaye ntibyerekanwe: harimo umubare utari mu magambo yawe, muri dosiye cyangwa mu byo wabitse.",
   "rn_help": "Ufite agaciro, kandi ntugomba kunyura muri ibi wenyine. Niba uri mu kaga ubu, hamagara nimero y'ubutabazi y'aho uri. Vugana n'umuntu wizeye cyangwa umuntu ushobora kugufasha.",
   "rn_help_go": "Reba uwagufasha",

@@ -37,9 +37,9 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-23",
-   "fingerprint": "6eaed09f83526a8362748e5b6b3b1b744775d560376b3cc21e2d6add5d2fa455",
-   "retranslated": 1,
+   "date": "2026-12-25",
+   "fingerprint": "526e3615be80ffd256868ff1e3a0e5fe78be22f6156faf6b80e553ff2673a0fc",
+   "retranslated": 2,
    "texts": 432
   },
   "assist": {
@@ -303,10 +303,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-24",
-   "fingerprint": "e1735a3945e624f683d5ae12ade772522405a3c129de16377b1674ed667cd943",
-   "retranslated": 5,
-   "texts": 799
+   "date": "2026-12-25",
+   "fingerprint": "de285dd4e71de9619b03d5bd9b1f04f642d4900a571deba9754a25be563ef45f",
+   "retranslated": 6,
+   "texts": 800
   },
   "mesh-relay": {
    "checks": [

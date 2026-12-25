@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
+ "source_sha256": "d00a31dff39a17cbfdcf4d6d05b10473cabdaa80c63be12de872a69d09ea4dda",
  "texts": {
   "rn_add_file": "Adaugă un fișier",
   "rn_agreed": "{n} încercări separate au dat același rezultat, una dintre ele atentă.",
@@ -61,6 +61,9 @@
   "rn_from_own": "Răspunsul propriu al afacerii tale",
   "rn_from_pack": "Răspuns gata pregătit, merge fără internet",
   "rn_from_records": "Din evidențele tale",
+  "rn_h_item": "Lucrări de reparații",
+  "rn_h_name": "Amina Uwase",
+  "rn_h_supplier": "Dealul",
   "rn_held": "Restul nu este afișat: conținea o cifră care nu apare în cuvintele, fișierele sau evidențele tale.",
   "rn_help": "Ești important și nu trebuie să treci prin asta fără ajutor. Dacă ești în pericol acum, sună la numărul local de urgență. Vorbește cu cineva în care ai încredere sau cu o persoană care te poate ajuta.",
   "rn_help_go": "Vezi cine te poate ajuta",

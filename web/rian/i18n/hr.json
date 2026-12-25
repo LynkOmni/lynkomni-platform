@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
+ "source_sha256": "d00a31dff39a17cbfdcf4d6d05b10473cabdaa80c63be12de872a69d09ea4dda",
  "texts": {
   "rn_add_file": "Dodaj datoteku",
   "rn_agreed": "Broj odvojenih pokušaja koji se slažu: {n}, jedan od njih je temeljit.",
@@ -61,6 +61,9 @@
   "rn_from_own": "Vlastiti odgovor vaše tvrtke",
   "rn_from_pack": "Spreman odgovor, radi bez interneta",
   "rn_from_records": "Iz vaših evidencija",
+  "rn_h_item": "Popravak",
+  "rn_h_name": "Amina Uwase",
+  "rn_h_supplier": "Brežuljak",
   "rn_held": "Ostatak nije prikazan: sadržavao je brojku koje nema u vašim riječima, datotekama ni evidencijama.",
   "rn_help": "Važni ste i ne morate sami prolaziti kroz ovo. Ako ste sada u opasnosti, nazovite lokalni broj za hitne slučajeve. Razgovarajte s nekim kome vjerujete ili s osobom koja može pomoći.",
   "rn_help_go": "Pogledajte tko može pomoći",

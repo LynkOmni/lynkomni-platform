@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
+ "source_sha256": "d00a31dff39a17cbfdcf4d6d05b10473cabdaa80c63be12de872a69d09ea4dda",
  "texts": {
   "rn_add_file": "新增檔案",
   "rn_agreed": "{n} 次獨立計算結果一致，其中一次為仔細計算。",
@@ -61,6 +61,9 @@
   "rn_from_own": "您企業自己的回答",
   "rn_from_pack": "現成回答，不需連網",
   "rn_from_records": "來自您的紀錄",
+  "rn_h_item": "維修",
+  "rn_h_name": "王芳",
+  "rn_h_supplier": "山丘",
   "rn_held": "其餘內容未顯示：其中有一個數字在您的話、檔案或紀錄中都找不到。",
   "rn_help": "您很重要，不必獨自承受這一切。如果您現在有危險，請撥打當地的緊急電話。請和您信任的人，或能提供幫助的人談一談。",
   "rn_help_go": "看看誰能幫忙",

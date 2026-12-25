@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
+ "source_sha256": "d00a31dff39a17cbfdcf4d6d05b10473cabdaa80c63be12de872a69d09ea4dda",
  "texts": {
   "rn_add_file": "Dosya ekle",
   "rn_agreed": "{n} ayrı deneme aynı sonucu verdi, biri titiz bir denemeydi.",
@@ -61,6 +61,9 @@
   "rn_from_own": "İşletmenizin kendi yanıtı",
   "rn_from_pack": "Hazır yanıt, internetsiz çalışır",
   "rn_from_records": "Kayıtlarınızdan",
+  "rn_h_item": "Onarım",
+  "rn_h_name": "Amina Uwase",
+  "rn_h_supplier": "Tepe",
   "rn_held": "Gerisi gösterilmiyor: sözlerinizde, dosyalarınızda veya kayıtlarınızda olmayan bir rakam içeriyordu.",
   "rn_help": "Siz değerlisiniz ve bunu tek başınıza yaşamak zorunda değilsiniz. Şu anda tehlikedeyseniz yerel acil numarayı arayın. Lütfen güvendiğiniz biriyle ya da yardım edebilecek bir kişiyle konuşun.",
   "rn_help_go": "Kimin yardım edebileceğini gör",

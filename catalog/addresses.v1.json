@@ -378,6 +378,7 @@
   "/external/marketing/campaigns",
   "/external/loyalty",
   "/external/assistant",
+  "/external/assistant/chat",
   "/external/business/automations",
   "/external/business/automations/history",
   "/external/business/plans",

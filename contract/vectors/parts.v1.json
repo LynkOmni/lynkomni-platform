@@ -8701,6 +8701,17 @@
   },
   {
    "host": "app.lynkomni.com",
+   "path": "/assistant/chat",
+   "trail": [
+    "/",
+    "/assistant",
+    "/assistant/chat"
+   ],
+   "up": "/assistant",
+   "siblings": []
+  },
+  {
+   "host": "app.lynkomni.com",
    "path": "/business/automations",
    "trail": [
     "/",
@@ -11646,6 +11657,17 @@
     "/external/check",
     "/external/map"
    ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/assistant/chat",
+   "trail": [
+    "/external",
+    "/external/assistant",
+    "/external/assistant/chat"
+   ],
+   "up": "/external/assistant",
+   "siblings": []
   },
   {
    "host": "app.lynkomni.com",
@@ -35844,6 +35866,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-rian",
+    "topic": "how_to",
+    "q": "What is LynkRian?",
+    "a": "LynkRian (AI brain): The AI inside LynkAssist that answers open questions and checks figures.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-support",
     "topic": "how_to",
     "q": "What is LynkSupport?",
@@ -37374,6 +37403,13 @@
     "topic": "how_to",
     "q": "ما هو LynkFAQ؟",
     "a": "LynkFAQ (أسئلة وأجوبة): إجابات عن أكثر الأسئلة شيوعًا.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-rian",
+    "topic": "how_to",
+    "q": "ما هو LynkRian؟",
+    "a": "LynkRian (عقل الذكاء الاصطناعي): الذكاء الاصطناعي داخل LynkAssist الذي يجيب عن الأسئلة المفتوحة ويتحقق من الأرقام.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -38909,6 +38945,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-rian",
+    "topic": "how_to",
+    "q": "LynkRianとは何ですか？",
+    "a": "LynkRian（AI の頭脳）：LynkAssist の中にある AI。自由な質問に答え、数字を確認します。",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-support",
     "topic": "how_to",
     "q": "LynkSupportとは何ですか？",
@@ -40438,6 +40481,13 @@
     "topic": "how_to",
     "q": "Qu'est-ce que LynkFAQ ?",
     "a": "LynkFAQ (Questions et réponses) : Les réponses aux questions les plus fréquentes.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-rian",
+    "topic": "how_to",
+    "q": "Qu'est-ce que LynkRian ?",
+    "a": "LynkRian (Cerveau IA) : L'IA intégrée à LynkAssist qui répond aux questions ouvertes et vérifie les chiffres.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -41973,6 +42023,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-rian",
+    "topic": "how_to",
+    "q": "LynkRian ni nini?",
+    "a": "LynkRian (Ubongo wa AI): AI iliyo ndani ya LynkAssist inayojibu maswali ya wazi na kukagua takwimu.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-support",
     "topic": "how_to",
     "q": "LynkSupport ni nini?",
@@ -43505,6 +43562,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-rian",
+    "topic": "how_to",
+    "q": "LynkRian是什么？",
+    "a": "LynkRian（AI 大脑）：LynkAssist 内部的 AI，回答开放问题并核对数字。",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-support",
     "topic": "how_to",
     "q": "LynkSupport是什么？",
@@ -45034,6 +45098,13 @@
     "topic": "how_to",
     "q": "LynkFAQ क्या है?",
     "a": "LynkFAQ (सवाल और जवाब): सबसे ज़्यादा पूछे जाने वाले सवालों के जवाब।",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-rian",
+    "topic": "how_to",
+    "q": "LynkRian क्या है?",
+    "a": "LynkRian (AI दिमाग): LynkAssist के अंदर का AI जो खुले सवालों के जवाब देता है और आँकड़े जाँचता है।",
     "source": "catalog/names.v1.json"
    },
    {

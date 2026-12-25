@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
+ "source_sha256": "d00a31dff39a17cbfdcf4d6d05b10473cabdaa80c63be12de872a69d09ea4dda",
  "texts": {
   "rn_add_file": "파일 추가",
   "rn_agreed": "독립된 계산 {n}회가 일치했으며, 그중 하나는 꼼꼼한 계산입니다.",
@@ -61,6 +61,9 @@
   "rn_from_own": "내 비즈니스의 자체 답변",
   "rn_from_pack": "준비된 답변, 인터넷 없이 작동",
   "rn_from_records": "내 기록에서",
+  "rn_h_item": "수리 작업",
+  "rn_h_name": "김민지",
+  "rn_h_supplier": "언덕",
   "rn_held": "내 말, 파일, 기록 어디에도 없는 숫자가 들어 있어 나머지는 표시하지 않습니다.",
   "rn_help": "당신은 소중한 사람이며, 이 일을 혼자 견디지 않아도 됩니다. 지금 위험하다면 가까운 응급 전화번호로 연락하세요. 믿을 수 있는 사람이나 도와줄 수 있는 사람과 이야기해 주세요.",
   "rn_help_go": "도와줄 수 있는 사람 보기",
