@@ -93,8 +93,8 @@ export function rhContext(chat: RhChat, room: number = RIAN_CHAT.context.chars):
   return turns.filter(({ n }) => took.has(n)).map(({ n, t }) => ({ n, who: t.who, text: t.text }));
 }
 /** What goes to the model; files and records come as numbered passages nearest to the question. */
-export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSource[] = [], room: number = RIAN_CHAT.context.chars): { system: string; messages: { role: "user" | "assistant"; content: string }[] } {
-  const fill: Record<string, string> = { lang: langName, open: "{{", close: "}}" }, system = RIAN_CHAT.prompt.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!);
+export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSource[] = [], room: number = RIAN_CHAT.context.chars, trade = ""): { system: string; messages: { role: "user" | "assistant"; content: string }[] } {
+  const fill: Record<string, string> = { lang: langName, open: "{{", close: "}}" }, system = RIAN_CHAT.prompt.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!) + trade;
   const messages = rhContext(chat, room).map((t) => ({ role: t.who === "person" ? "user" as const : "assistant" as const, content: t.text })), want = new Set(rzWords([...chat.turns].reverse().find((t) => t.who === "person")?.text ?? ""));
   const ps = [...chat.files.flatMap((f) => f.passages.map((p) => ({ name: f.name, text: p }))), ...records].map((p, i) => ({ ...p, i, near: rhShared(want, p.text) }));
   const near = ps.sort((a, b) => b.near - a.near || a.i - b.i).slice(0, RIAN.crux.chunk_passages).sort((a, b) => a.i - b.i), last = [...messages].reverse().find((m) => m.role === "user");

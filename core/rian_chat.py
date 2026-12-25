@@ -193,11 +193,12 @@ def context(chat, room=None):
     return [{"n": i, "who": t["who"], "text": t["text"]} for i, t in turns if i in took]
 
 
-def prompt(chat, lang_name, records=(), room=None):
-    """What goes to the model: {"system", "messages": [{"role", "content"}]}. Files come as numbered passages nearest to the question."""
+def prompt(chat, lang_name, records=(), room=None, trade=""):
+    """What goes to the model: {"system", "messages": [{"role", "content"}]}. Files come as numbered passages nearest to the question. trade: the words
+    of the business's trade (core/rian_trades.py tell)."""
     seen = context(chat, room)
     fill = {"lang": lang_name, "open": "{{", "close": "}}"}
-    system = re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], CHAT["prompt"])
+    system = re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], CHAT["prompt"]) + trade
     asked = next((t["text"] for t in reversed(chat["turns"]) if t["who"] == "person"), "")
     want = set(rian_zap.words(asked))
     ps = [(f["name"], p) for f in chat["files"] for p in f["passages"]] + [(r["name"], r["text"]) for r in records]

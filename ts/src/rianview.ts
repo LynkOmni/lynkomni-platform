@@ -10,6 +10,7 @@ import type { RcKind, RcMeter, RcNow, RcPerson, RcPlan, RcRules } from "./rianch
 import { rhAgain, rhChange, rhDelete, rhFile, rhFinish, rhHistory, rhNew, rhPrompt, rhRename, rhSay, rhStop, rhTurnInto, rhWrite, rhWriting } from "./rianchat.js";
 import type { RhAnswer, RhChat, RhSource, RhStores } from "./rianchat.js";
 import { rzAsk, rzOwnDecide, rzOwnEntries, rzOwnPropose, rzTasksFor, rzTaskSave } from "./rianzap.js";
+import { rwTell } from "./riantrades.js";
 import { rpText, rpToCheck } from "./rianphoto.js";
 import type { RpPiece } from "./rianphoto.js";
 import { RIAN_PHOTO } from "./rianphoto.generated.js";
@@ -85,7 +86,7 @@ export class RianView {
     const model = pick.model === "flex" || pick.model === "volt" ? h.models[pick.model] : undefined;
     if (pick.do !== "answer" || !model) { const t = this.last(); t.state = "done"; t.check = "checked"; b.back = pick.do === "ask_back"; b.why = pick.do === "stop" ? pick.why : pick.do === "answer" ? "busy" : null; h.change(); return; }
     this.halt = false; const records = h.records(q), chat = this.chat, turn = this.last(), mine = (): boolean => !this.halt && chat.turns[chat.turns.length - 1] === turn; h.change();
-    try { for await (const piece of model(rhPrompt(chat, h.langName, records), () => !mine())) { if (!mine() || !rhWrite(chat, piece, subject, records)) break; h.change(); } }
+    try { for await (const piece of model(rhPrompt(chat, h.langName, records, undefined, rwTell(h.trade, h.lang, (x) => h.t(`rn_w_${x}`))), () => !mine())) { if (!mine() || !rhWrite(chat, piece, subject, records)) break; h.change(); } }
     catch { b.why = "machine"; rhStop(chat); }
     if (chat.turns[chat.turns.length - 1] !== turn) return;
     const r = rhFinish(chat, subject, pick.model!, pick.place!, records); if (pick.counts) rcCount(h.meter, h.plan, `${chat.id}|${at}|${turn.before.length}`, pick.model!, r.answered, h.day()); h.change();

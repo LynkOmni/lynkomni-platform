@@ -24,9 +24,9 @@ jobs:
         with: {path: /home/runner/lynkrian, key: "lynkrian-qwen3.5-9b-${{ hashFiles('tools/assist/install_model.py') }}"}
       - name: fetch the model (licence checked, version written down)
         if: steps.model.outputs.cache-hit != 'true'
-        run: pip install huggingface_hub && python tools/assist/install_model.py qwen3.5-9b "$MODEL_DIR" && rm -rf "$MODEL_DIR/.cache"
+        run: pip install huggingface_hub && for i in 1 2 3 4 5; do python tools/assist/install_model.py qwen3.5-9b "$MODEL_DIR" && break; sleep $((RANDOM % 60 + i * 60)); done; test -f "$MODEL_DIR/model.gguf" && rm -rf "$MODEL_DIR/.cache"
       - name: fetch the second model, for the careful tries (not kept in the cache, which is shared)
-        run: pip install huggingface_hub && python tools/assist/install_model.py ministral-3-8b /tmp/second && df -h / && free -g
+        run: pip install huggingface_hub && for i in 1 2 3 4 5; do python tools/assist/install_model.py ministral-3-8b /tmp/second && break; sleep $((RANDOM % 60 + i * 60)); done; test -f /tmp/second/model.gguf && df -h / && free -g
       - name: the open source program that runs it (llama.cpp, MIT)
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |

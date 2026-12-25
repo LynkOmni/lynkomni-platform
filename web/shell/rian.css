@@ -122,7 +122,6 @@
 @media (prefers-reduced-motion: reduce) { .rn *, .rn *::before { animation: none !important; } }
 .lite .rn * { animation: none !important; }
 /* A long hint stays on one line in the box to write in. */
-.rn-write textarea::placeholder { white-space: nowrap; }
 /* With a whole phone screen to itself: the talk scrolls inside, the box to write in stays above the keyboard. */
 .rn-body { padding: 0 !important; gap: 0 !important; overflow: hidden !important; }
 .rn-body > .of-sample { margin: 8px 10px; }
