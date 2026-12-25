@@ -83,7 +83,7 @@ export class CwView {
   }
   private safePage(): string {
     const v = this.verdict, out = v ? (v.warn ? noticeHtml(this.t, { level: "warning", text: this.t("cw_warn"), how: v.reasons.map((r) => this.t(`cw_r_${r}`)).join(" ") }) : noticeHtml(this.t, { level: "success", text: this.t("cw_fine") })) : "";
-    const check = `<div class="acl-form">${this.field("msg", "gw_fld_message", this.t("cw_hint_message"))}</div><div class="acl-acts">${this.btn("check", "of_col_check", "primary")}</div>${out}`;
+    const check = `<div class="acl-form">${this.field("msg", "gw_fld_message", this.t("cw_hint_message"))}</div><div class="acl-acts">${this.btn("check", "bi_check", "primary")}</div>${out}`;
     const levels = CHAT_WORLD.trust.sender_levels.map((l) => [cwEsc(this.t("cw_after_days", { n: l.after_days })), cwEsc(l.new_people_a_day === null ? this.t("so_no_limit") : l.new_people_a_day.toLocaleString(this.c.lang()))]);
     return `${this.top("cht_safe")}${this.section("cw_check_title", check)}${this.section("cw_first_title", this.table(["cw_col_age", "cw_col_people"], levels, [1]), "cw_first_rule")}`;
   }
