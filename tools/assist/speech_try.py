@@ -48,31 +48,39 @@ def samples(data):
     return None
 
 
+def recordings(lang, clips):
+    """[(what was written, the sound)] and how many could not be read: all fetched before the first is heard, because a line left waiting closes."""
+    for i in range(4):
+        got, skipped = [], 0
+        try:
+            with fetch(FLEURS + CODES[lang] + "/test.tsv") as f:
+                rows = [r.split("\t") for r in f.read().decode("utf-8").split("\n") if r]
+            said = {r[1]: r[2] for r in rows}                                  # file name -> the sentence as it was written
+            with fetch(FLEURS + CODES[lang] + "/audio/test.tar.gz") as f, tarfile.open(fileobj=f, mode="r|gz") as tar:
+                for m in tar:
+                    name = os.path.basename(m.name)
+                    if not m.isfile() or name not in said:
+                        continue
+                    s = samples(tar.extractfile(m).read())
+                    if s is None:
+                        skipped += 1
+                    else:
+                        got.append((said[name], s))
+                    if len(got) >= clips or skipped > 5:
+                        break
+            return got, skipped
+        except (OSError, EOFError, tarfile.TarError) as e:
+            print("   again:", lang, type(e).__name__, flush=True)
+            time.sleep(20 * (i + 1))
+    return [], 0
+
+
 def main(model, clips, langs):
     for lang in langs.split(","):
-        base = FLEURS + CODES[lang]
-        with fetch(base + "/test.tsv") as f:
-            rows = [r.split("\t") for r in f.read().decode("utf-8").split("\n") if r]
-        said = {r[1]: r[2] for r in rows}                                      # file name -> the sentence as it was written
-        pairs, t, skipped = [], 0, 0
-        with fetch(base + "/audio/test.tar.gz") as f, tarfile.open(fileobj=f, mode="r|gz") as tar:
-            for m in tar:
-                name = os.path.basename(m.name)
-                if not m.isfile() or name not in said:
-                    continue
-                s = samples(tar.extractfile(m).read())
-                if s is None:
-                    skipped += 1
-                    if skipped > 5:
-                        break
-                    continue
-                at = time.time()
-                r = hear(s, lang, model, trial=True)
-                t += time.time() - at
-                pairs.append((said[name], r.get("text", "")))
-                if len(pairs) >= clips:
-                    break
-        r = S.score(pairs)
+        got, skipped = recordings(lang, clips)
+        at = time.time()
+        pairs = [(said, hear(s, lang, model, trial=True).get("text", "")) for said, s in got]
+        t, r = time.time() - at, S.score(pairs)
         print(f"SPEECH {lang}: {r['errors_bp'] / 100:.1f}% wrong in {r['clips']} recordings, {t / max(1, len(pairs)):.1f} s each" + (f", {skipped} not readable" if skipped else ""), flush=True)
         for a, b in pairs[:2]:
             print("   said :", a[:200], "\n   heard:", b[:200], flush=True)
