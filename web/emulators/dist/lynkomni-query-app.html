@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Zv0x3MFygVtSrC0a2F2b/vffLh0x5AFv39ce4eUQ/nY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XX5hJWP8bLMWXaKmfDAngfGCjFUNU6RkS9VzkeRIu0Y='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQuery</title>
 <meta name="description" content="Interactive emulator of LynkQuery on a person's own phone, tablet or computer: three things to do this week, website checks, words people search, rankings, links and rivals, AI answers, visitors and fixes waiting for a yes.">
@@ -640,6 +640,8 @@ body { margin: 0; min-height: 100vh; }
 .qv-asks .qv-btn { text-align: start; }
 .qv-ans { display: grid; gap: 8px; }
 .qv-btn[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
+
+.qv-code code { color: inherit; }
 
 /* The LynkOmni footer (blueprint section 26): the main footer on websites and web apps, the one-line short footer inside
    apps. Design tokens only; logical properties so right-to-left mirrors; text wraps in every language. */
@@ -1373,8 +1375,9 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 <header class="pagehead">
   <h1>LynkQuery <span class="draft">Draft design</span></h1>
   <p class="address" aria-live="polite">Address: <code id="address"></code></p>
-  <p>Interactive emulator of LynkQuery on a person's own phone, tablet or computer. The bakery and all its figures are made up; the checks, the clean-up of a word list and the advert estimate really work on what you type. Not reviewed by a designer yet.</p>
+  <p>Interactive emulator of LynkQuery on a person's own phone, tablet or computer. The bakery and all its figures are made up; the checks, the clean-up of a word list and the ad estimate really work on what you type. Not reviewed by a designer yet.</p>
 </header>
+<p id="said" class="sr" role="status" aria-live="polite"></p>
 <main class="stage">
   <section class="rig" id="rig" aria-label="LynkQuery" data-width="400">
     <div class="fit"><div class="qbody phone" id="body"><div class="notch" aria-hidden="true"></div><div class="qscreen light" id="screen"></div><div class="homebar" aria-hidden="true"></div></div></div>
@@ -12833,6 +12836,43 @@ const qvSum = (l, num) => { const m = new Map(); for (const x of l) {
         m.set(k, { ...x, n: 1 });
 } return [...m.values()].map((x) => ({ name: x.name, text: x.n > 1 ? `${x.text} · ×${num(x.n)}` : x.text })); };
 const QV_RIGHT = { ...Object.fromEntries(["go", "who", "line", "all", "ask", "find", "sum", "save", "read", "text", "clean", "copied", "mv", "pv", "ss", "themes", "ideas", "sheet", "part", "partup", "partadd", "out", "open", "seen", "hmout"].map((k) => [k, "read"])), ...Object.fromEntries(["yes", "no", "live", "undo", "club", "law", "announce", "hmsave", "hmfine"].map((k) => [k, "approve"])), ...Object.fromEntries(["ai", "aiyes", "aiend", "logkey", "prove", "counter", "siteout", "sitekeep", "everything"].map((k) => [k, "connect"])), ...Object.fromEntries(["askfix", "fact", "factout", "corrected", "draft", "noletter", "letters", "mvwatch", "site"].map((k) => [k, "draft"])), client: "clients" };
+function qvNamed(html) {
+    const acts = new Map(), boxes = new Map(), box = /<(?:input|select|textarea) [^>]*?aria-label="([^"]*)"/g;
+    for (const m of html.matchAll(/<button ([^>]*)>([^<]+)<\/button>/g)) {
+        const a = /data-qy="([^"]*)"/.exec(m[1])?.[1];
+        if (a !== undefined && !m[1].includes("aria-label"))
+            (acts.get(m[2]) ?? acts.set(m[2], new Set()).get(m[2])).add(a);
+    }
+    for (const m of html.matchAll(box))
+        boxes.set(m[1], (boxes.get(m[1]) ?? 0) + 1);
+    let card = "", row = null, inRow = false;
+    const own = (x) => `${x}: ${(row ?? card).replace(/"/g, "&quot;")}`;
+    return html.replace(/<h2>([^<]*)<\/h2>|(<li[^>]*>)|(<\/li>)|<b>((?:(?!<\/b>)[\s\S])*)<\/b>|<button ([^>]*)>([^<]+)<\/button>|(<(?:input|select|textarea) [^>]*?aria-label=")([^"]*)"/g, (all, h, li, end, b, more, label, start, name) => {
+        if (h !== undefined) {
+            card = h;
+            row = null;
+        }
+        else if (li) {
+            inRow = true;
+            row = null;
+        }
+        else if (end) {
+            inRow = false;
+            row = null;
+        }
+        else if (b !== undefined) {
+            if (inRow && row === null)
+                row = b.replace(/<[^>]*>/g, "");
+        }
+        else if (start && name !== undefined) {
+            if ((boxes.get(name) ?? 0) > 1 && (row ?? card))
+                return `${start}${own(name)}"`;
+        }
+        else if (more && label && !more.includes("aria-label") && (acts.get(label)?.size ?? 0) > 1 && (row ?? card))
+            return `<button ${more} aria-label="${own(label)}">${label}</button>`;
+        return all;
+    });
+}
 const QV_PARTS = { website: "qy_sites", person: "qy_people", google: "qy_p_ranks", goal: "qy_goals", fact: "qy_fc", answer_noted: "qy_an", answer_corrected: "qy_wrong", links: "qy_lk", questions: "qy_ai_q", rival: "qy_rv", rival_words: "qy_gp", club: "qy_rv_club", no_letter: "qy_lt", limit: "qy_lm", ad_result: "qy_lr", report: "qy_p_report", log: "qy_lg", mark: "qy_nt", announce: "qy_sl", history: "qy_ht", ai: "qy_ai", law: "qy_old", advert: "qy_forecast", task: "qy_three", figures: "qy_searches", moved: "qy_mw", listing: "qy_lb", website_asked: "qy_sh_prove", prove: "qy_sh_prove", harm: "qy_hm", meaning: "qy_mc", site_out: "qy_sites", site_gone: "qy_sites", counter: "qy_sh_count",
     site: "qy_sites", follow: "qy_follow", unfollow: "qy_follow", client: "qy_clients", answer: "qy_an", corrected: "qy_wrong", question: "qy_ai_q", name: "qy_ai_rivals", watch: "qy_rv_changed", hand: "qy_hp", tag: "qy_lo", tone: "qy_an", sheet: "qy_p_report", fix: "qy_fixes", fix_move: "qy_fixes", fix_ask: "qy_fixes" };
 const qvApart = (x) => `\u2066${x}\u2069`;
@@ -13692,13 +13732,14 @@ class QueryView {
         const lost = (part) => { let main = false, any = false; const l = part.replace(/<button\b[^>]*data-qy="([a-z]+)[^"]*"[^>]*>[\s\S]*?<\/button>/g, (m, k) => (this.can(k) ? m : ((any = true), (main ||= m.startsWith('<button type="button" class="qv-btn main"')), ""))); return (main && !l.includes('class="qv-btn main"')) || (any && !l.includes('class="qv-btn')) ? l.replace(/<label class="qv-field">[\s\S]*?<\/label>/g, "").replace(/<div class="qv-pick">[\s\S]*?<\/div>/g, "") : l; };
         return html.replace(/<section class="qv-card">[\s\S]*?<\/section>/g, (m) => { const l = lost(m); return l === m || l.replace(/<h2>[\s\S]*?<\/h2>|<h3>[\s\S]*?<\/h3>|<p class="qv-sub">[\s\S]*?<\/p>/g, "").replace(/<(?!svg|input|select|textarea|button)[^>]*>/g, "").trim() ? l : ""; }).replace(/<li class="qv-fix">[\s\S]*?<\/li>/g, (m) => (/class="qv-btn main"/.test(m) ? m : m.replace(/<label class="qv-field">[\s\S]*?<\/label>/g, "")));
     }
-    draw() {
+    draw() { return qvNamed(this.whole()); }
+    whole() {
         if (this.page === "shop")
             return this.mine() ? this.shop() : `<p>${qvEsc(this.c.t("qy_not_shared"))}</p>`;
         if (this.page !== "report" && !this.pages().includes(this.page))
             this.page = "home";
         const t = this.c.t, q = this.w.live, wait = [...q.fixes.values()].filter((x) => x.state === "draft").length;
-        return `<div class="qv"><header class="qv-head"><div><p class="qv-name">LynkQuery</p><p class="qv-sub">${qvEsc(t("qy_plain"))}</p>${q.mySites(this.who).length > 1 && this.mine() ? `<p class="qv-at">${qvEsc(qvApart(this.w.site))}</p>` : ""}</div>${this.c.host ? "" : this.btn("line", t(q.online ? "qy_go_offline" : "qy_go_online"))}</header>
+        return `<div class="qv"><header class="qv-head"><div><p class="qv-name" role="heading" aria-level="1">LynkQuery</p><p class="qv-sub">${qvEsc(t("qy_plain"))}</p>${q.mySites(this.who).length > 1 && this.mine() ? `<p class="qv-at">${qvEsc(qvApart(this.w.site))}</p>` : ""}</div>${this.c.host ? "" : this.btn("line", t(q.online ? "qy_go_offline" : "qy_go_online"))}</header>
 <nav class="qv-nav tabs" aria-label="${qvEsc(t("qy_menu"))}" data-order="fixed" data-why="most_used">${this.pages().map((p) => `<button type="button" data-qy="go:${p}"${p === this.page ? ` aria-current="page"` : ""}>${qvEsc(t(`qy_p_${p}`))}${p === "approve" && wait ? ` <span class="qv-n">${this.c.num(wait)}</span>` : ""}</button>`).join("")}</nav>
 ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">${qvEsc(this.note.text)}</p>` : ""}${this.waiting()}<main class="qv-page" id="qv-page">${!q.sites.size && this.can("site") ? this.gate(this.firstSite()) : this.mine() ? this.gate(this[this.page]()) : this.card("LynkQuery", `<p>${qvEsc(t("qy_not_shared"))}</p>`)}${this.c.host && this.doc("en", "ltr") ? outputsHtml((k) => t(k), qvEsc, "out", "qv-btn soft").replace(/data-act=/g, "data-qy=") + (this.can("send") ? this.sendHtml() : "") : ""}</main></div>`;
     }
@@ -14226,7 +14267,7 @@ ${this.card(t("qy_ai_names"), `<ul class="qv-list">${ns.map((x, i) => li(x.name,
     }
     approve() {
         const t = this.c.t, q = this.w.live;
-        return `${this.c.host ? "" : `<div class="qv-who" role="group" aria-label="${qvEsc(t("qy_you_are"))}"><span>${qvEsc(t("qy_you_are"))}</span>${q.team.map((x) => x.who).map((p) => `<button type="button" data-qy="who:${p}" aria-pressed="${p === this.who}">${p}, ${qvEsc(t(`qy_role_${q.role(p)}`))}</button>`).join("")}</div>`}${this.card(t("qy_fixes"), `<ul class="qv-list">${[...q.fixes.values()].map((x) => `<li class="qv-fix"><b>${qvEsc(t(`qy_f_${x.check}`))} <code>${qvEsc(new URL(x.page).pathname)}</code></b><p>${x.before ? `<s>${qvEsc(x.check === "search" ? t("qy_c_hidden") : x.before)}</s>` : `<span class="qv-sub">${qvEsc(t("qy_nothing"))}</span>`}</p><p>${qvEsc(x.check === "search" ? t("qy_f_search") : x.after)}</p><p class="qv-sub">${qvEsc(t("qy_by", { who: x.by }))} · ${qvEsc(t(`qy_st_${x.state}`))}${x.reason ? `: ${qvEsc(x.reason)}` : ""}</p>${x.state === "draft" ? `<label class="qv-field"><span>${qvEsc(t("qy_why_no"))}</span><input id="qin-why_${x.id}" data-in="qin-why_${x.id}" data-qin="why_${x.id}" aria-label="${qvEsc(t("qy_why_no"))}" value="${qvEsc(this.f[`why_${x.id}`] ?? "")}" placeholder="${qvEsc(t("qy_why_no_hint"))}"></label><div class="qv-acts">${this.btn(`yes:${x.id}`, t("qy_yes"), "main")}${this.btn(`no:${x.id}`, t("qy_no"))}</div>` : x.state === "approved" ? this.btn(`live:${x.id}`, t("qy_put_live"), "main") : x.state === "live" ? this.btn(`undo:${x.id}`, t("qy_undo")) : ""}</li>`).join("")}</ul>`, t("qy_fixes_sub"))}${this.fixCard()}${this.whoCard()}${this.proofCard()}`;
+        return `${this.c.host ? "" : `<div class="qv-who" role="group" aria-label="${qvEsc(t("qy_you_are"))}"><span>${qvEsc(t("qy_you_are"))}</span>${q.team.map((x) => x.who).map((p) => `<button type="button" data-qy="who:${p}" aria-pressed="${p === this.who}">${p}, ${qvEsc(t(`qy_role_${q.role(p)}`))}</button>`).join("")}</div>`}${this.card(t("qy_fixes"), `<ul class="qv-list">${[...q.fixes.values()].map((x) => `<li class="qv-fix"><b>${qvEsc(t(`qy_f_${x.check}`))} <code>${qvEsc(new URL(x.page).pathname)}</code></b><p>${x.before ? `<s>${qvEsc(x.check === "search" ? t("qy_c_hidden") : x.before)}</s>` : `<span class="qv-sub">${qvEsc(t("qy_nothing"))}</span>`}</p><p>${qvEsc(x.check === "search" ? t("qy_f_search") : x.after)}</p><p class="qv-sub">${qvEsc(t("qy_by", { who: x.by }))} · ${qvEsc(t(`qy_st_${x.state}`))}${x.reason ? `: ${qvEsc(x.reason)}` : ""}</p>${x.state === "draft" ? `<label class="qv-field"><span>${qvEsc(t("qy_why_no"))}</span><input id="qin-why_${x.id}" data-in="qin-why_${x.id}" data-qin="why_${x.id}" aria-label="${qvEsc(`${t("qy_why_no")}: ${t(`qy_f_${x.check}`)} ${new URL(x.page).pathname}`)}" value="${qvEsc(this.f[`why_${x.id}`] ?? "")}" placeholder="${qvEsc(t("qy_why_no_hint"))}"></label><div class="qv-acts">${this.btn(`yes:${x.id}`, t("qy_yes"), "main")}${this.btn(`no:${x.id}`, t("qy_no"))}</div>` : x.state === "approved" ? this.btn(`live:${x.id}`, t("qy_put_live"), "main") : x.state === "live" ? this.btn(`undo:${x.id}`, t("qy_undo")) : ""}</li>`).join("")}</ul>`, t("qy_fixes_sub"))}${this.fixCard()}${this.whoCard()}${this.proofCard()}`;
     }
     setup() {
         const t = this.c.t, q = this.w.live, w = this.w, l = q.left(), T = this.table, r = T ? qyReadTable(T) : null, n = q.followed(w.site), clients = [...q.clients.values()], may = ["owner", "manager"].includes(q.role(this.who) ?? ""), text = (id, label, hint, keys = "text") => `<label class="qv-field"><span>${qvEsc(label)}</span><input inputmode="${keys}" id="qin-${id}" data-in="qin-${id}" data-qin="${id}" aria-label="${qvEsc(label)}" value="${qvEsc(this.f[id])}" placeholder="${qvEsc(hint)}"></label>`, field = (id, label, hint, lines = 0) => `<label class="qv-field"><span>${qvEsc(label)}</span>${lines ? `<textarea rows="${lines}" id="qin-${id}" data-in="qin-${id}" data-qin="${id}" data-draft="query:${id}" aria-label="${qvEsc(label)}" placeholder="${qvEsc(hint)}">${qvEsc(this.f[id])}</textarea>` : `<input type="url" inputmode="url" autocapitalize="none" dir="ltr" id="qin-${id}" data-in="qin-${id}" data-qin="${id}" aria-label="${qvEsc(label)}" value="${qvEsc(this.f[id])}" placeholder="${qvEsc(hint)}">`}</label>`;
@@ -14255,7 +14296,73 @@ ${this.card(t("qy_ss"), `${box("ssin", t("qy_ss_in"), "2026-12; 500")}${this.btn
     }
 }
 
+// ---- ts/src/queryput.js
+const CAN = "button:not([disabled]), input, select, textarea, a[href]";
+class QyPut {
+    say;
+    shown = "";
+    said = "";
+    constructor(say) {
+        this.say = say;
+    }
+    where(el) {
+        const a = document.activeElement;
+        if (!a || !el.contains(a))
+            return null;
+        const card = a.closest(".qv-card"), i = a;
+        let from = null, to = null;
+        try {
+            from = i.selectionStart;
+            to = i.selectionEnd;
+        }
+        catch { /* a control without a caret */ }
+        return { act: a.dataset["qy"], id: a.id, card: card?.querySelector("h2")?.textContent ?? "", at: card ? [...card.querySelectorAll(CAN)].indexOf(a) : -1, from, to };
+    }
+    back(el, w) {
+        const same = w.act !== undefined ? [...el.querySelectorAll("[data-qy]")].find((x) => x.dataset["qy"] === w.act && !x.hasAttribute("disabled")) : w.id ? el.querySelector(`[id="${w.id}"]`) : null;
+        if (same) {
+            same.focus({ preventScroll: true });
+            if (w.from !== null)
+                try {
+                    same.setSelectionRange(w.from, w.to);
+                }
+                catch { /* no caret here */ }
+            return;
+        }
+        const cards = [...el.querySelectorAll(".qv-card")], card = cards.find((x) => x.querySelector("h2")?.textContent === w.card), l = card ? [...card.querySelectorAll(CAN)] : [], next = l[Math.min(w.at, l.length - 1)], title = card?.querySelector("h2") ?? el.querySelector("h1, [role=heading]");
+        if (next)
+            next.focus({ preventScroll: true });
+        else if (title) {
+            title.tabIndex = -1;
+            title.focus({ preventScroll: true });
+        }
+    }
+    put(el, v) {
+        const menu = el.querySelector(".qv-nav")?.scrollLeft ?? 0, fresh = this.shown !== v.page, down = fresh ? 0 : el.querySelector(".qscroll")?.scrollTop ?? 0, w = this.where(el), first = !this.shown;
+        el.innerHTML = `<div class="qscroll" data-wait-area data-shape="list">${v.draw()}</div>`;
+        this.shown = v.page;
+        const nav = el.querySelector(".qv-nav"), now = nav?.querySelector("[aria-current]"), box = el.querySelector(".qscroll");
+        if (nav && now) {
+            nav.scrollLeft = menu;
+            const n = nav.getBoundingClientRect(), x = now.getBoundingClientRect();
+            if (x.left < n.left)
+                nav.scrollLeft += x.left - n.left - 12;
+            else if (x.right > n.right)
+                nav.scrollLeft += x.right - n.right + 12;
+        }
+        if (box)
+            box.scrollTop = down;
+        if (w)
+            this.back(el, w);
+        const text = v.note?.text ?? "", what = text || (fresh && !first ? now?.textContent ?? "" : ""), place = this.say();
+        if (place && what && (what !== this.said || w))
+            place.textContent = what === place.textContent ? `${what}\u00a0` : what;
+        this.said = text;
+    }
+}
+
 // ---- web/emulators/query-app/app.js
+
 
 
 
@@ -14307,7 +14414,7 @@ let TRAIL = null;
 const place = () => ({ id: V.page, path: PATH, ...(V.page === "home" ? {} : { step: V.page }) });
 const seen = () => { const a = document.getElementById("address"), p = place(); if (a)
     a.textContent = `app.lynkomni.com${p.path}${p.step ? `?step=${p.step}` : ""}`; TRAIL?.seen(); };
-let SHOWN = "";
+const PUT = new QyPut(() => document.getElementById("said"));
 function draw() {
     const el = $("#screen"), turned = S.turn ?? "upright", b = BODY[S.body];
     V.line(S.online);
@@ -14318,22 +14425,7 @@ function draw() {
     body.className = `qbody ${S.body}`;
     body.setAttribute("data-turn", S.body === "computer" ? "upright" : turned);
     applyLayout(el, layoutFor(DEVICES, S.body === "computer" ? b.shape : turnedShape(turned, b.shape)));
-    const menu = el.querySelector(".qv-nav")?.scrollLeft ?? 0, down = SHOWN === V.page ? el.querySelector(".qscroll")?.scrollTop ?? 0 : 0, used = document.activeElement?.dataset?.["qy"];
-    el.innerHTML = `<div class="qscroll" data-wait-area data-shape="list">${V.draw()}</div>`;
-    SHOWN = V.page;
-    const nav = el.querySelector(".qv-nav"), now = nav?.querySelector("[aria-current]"), box = el.querySelector(".qscroll");
-    if (nav && now) {
-        nav.scrollLeft = menu;
-        const n = nav.getBoundingClientRect(), x = now.getBoundingClientRect();
-        if (x.left < n.left)
-            nav.scrollLeft += x.left - n.left - 12;
-        else if (x.right > n.right)
-            nav.scrollLeft += x.right - n.right + 12;
-    }
-    if (box)
-        box.scrollTop = down;
-    if (used)
-        [...el.querySelectorAll("[data-qy]")].find((x) => x.dataset["qy"] === used)?.focus({ preventScroll: true });
+    PUT.put(el, V);
     wireEmails(el, { t, onEmail: (_id, v) => { V.f["sendto"] = v.text; } });
     pageWaiting(WAIT, S, el, t, draw);
     seen();

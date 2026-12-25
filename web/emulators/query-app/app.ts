@@ -13,6 +13,7 @@ import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
+import { QyPut } from "../../../ts/src/queryput.js";
 import { QY_PAGES, QueryView } from "../../../ts/src/queryview.js";
 import type { QyPageId } from "../../../ts/src/queryview.js";
 import { wireEmails } from "../../../ts/src/emailfield.js";
@@ -55,18 +56,13 @@ let TRAIL: ScreenTrail<Partial<typeof N>> | null = null;
 const place = (): { id: string; path: string; step?: string } => ({ id: V.page, path: PATH, ...(V.page === "home" ? {} : { step: V.page }) });
 const seen = (): void => { const a = document.getElementById("address"), p = place(); if (a) a.textContent = `app.lynkomni.com${p.path}${p.step ? `?step=${p.step}` : ""}`; TRAIL?.seen(); };
 /** Draws the page again and keeps the menu, the reading place and the button in use where they were. */
-let SHOWN = "";
+const PUT = new QyPut(() => document.getElementById("said"));
 function draw(): void {
   const el = $("#screen"), turned = S.turn ?? "upright", b = BODY[S.body]; V.line(S.online);
   el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const body = $("#body"); body.className = `qbody ${S.body}`; body.setAttribute("data-turn", S.body === "computer" ? "upright" : turned);
   applyLayout(el, layoutFor(DEVICES, S.body === "computer" ? b.shape : turnedShape(turned, b.shape)));
-  const menu = el.querySelector(".qv-nav")?.scrollLeft ?? 0, down = SHOWN === V.page ? el.querySelector(".qscroll")?.scrollTop ?? 0 : 0, used = (document.activeElement as HTMLElement | null)?.dataset?.["qy"];
-  el.innerHTML = `<div class="qscroll" data-wait-area data-shape="list">${V.draw()}</div>`; SHOWN = V.page;
-  const nav = el.querySelector<HTMLElement>(".qv-nav"), now = nav?.querySelector<HTMLElement>("[aria-current]"), box = el.querySelector<HTMLElement>(".qscroll");
-  if (nav && now) { nav.scrollLeft = menu; const n = nav.getBoundingClientRect(), x = now.getBoundingClientRect(); if (x.left < n.left) nav.scrollLeft += x.left - n.left - 12; else if (x.right > n.right) nav.scrollLeft += x.right - n.right + 12; }
-  if (box) box.scrollTop = down;
-  if (used) [...el.querySelectorAll<HTMLElement>("[data-qy]")].find((x) => x.dataset["qy"] === used)?.focus({ preventScroll: true });
+  PUT.put(el, V);
   wireEmails(el, { t, onEmail: (_id, v) => { V.f["sendto"] = v.text; } });
   pageWaiting(WAIT, S, el, t, draw); seen();
 }

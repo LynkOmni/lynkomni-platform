@@ -69,3 +69,5 @@
 .qv-asks .qv-btn { text-align: start; }
 .qv-ans { display: grid; gap: 8px; }
 .qv-btn[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
+
+.qv-code code { color: inherit; }
