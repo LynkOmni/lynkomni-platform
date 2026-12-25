@@ -434,7 +434,8 @@ FEATURES["lynkbet"] = [
 # never counts (core/emulators.py). Extra devices on Plus and Pro: EMULATOR_EXTRA_CENTS; a day pass for events: SERVICE_FEES.
 EMULATOR_LADDER = (1, 2, 5, None)
 EMULATOR_FAMILIES = ("lynkpos", "lynkstock", "lynkrewards", "lynkessential", "lynkbooking", "lynkmotion_land", "lynkmotion_sea", "lynkmotion_air", "lynktrace", "lynkguard", "lynksentry",
-                     "lynkattend", "lynkqueue", "lynksurvey", "lynkbet", "lynkhr", "lynkproject", "lynkfiles", "lynkgate")   # build section 4B and LynkGate: no new limit, their own locked units
+                     "lynkattend", "lynkqueue", "lynksurvey", "lynkbet", "lynkhr", "lynkproject", "lynkfiles", "lynkgate",   # build section 4B and LynkGate: no new limit, their own locked units
+                     "lynkcheck")   # CHECK UPDATE 117: no device number of its own, so the LynkPOS ladder; the price of one more device waits for the owner
 for _f in EMULATOR_FAMILIES:
     for _i in range(len(MT)):
         if _f == "lynkpos":

@@ -480,6 +480,7 @@ DEVICES = {
     "guard-gate-post": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-lane-booth": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-guard": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "check-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-patrol-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-clinic": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # MED (blueprint 121)
     "health-laboratory": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

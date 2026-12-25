@@ -6327,6 +6327,239 @@
    ]
   ]
  },
+ "check": {
+  "found": {
+   "RECE-2345-AB67": {
+    "native": "real",
+    "name": "Mama's Kitchen",
+    "day": "10 Dec 2026"
+   },
+   "NVCE-2345-AB68": {
+    "native": "cancelled",
+    "name": "Mama's Kitchen",
+    "day": "9 Dec 2026"
+   }
+  },
+  "sessions": [
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "kc_code",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "",
+     "page": [
+      [
+       "kc_code",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "RECE-2345-AB67",
+     "page": [
+      [
+       "kc_r_real",
+       {}
+      ],
+      [
+       "kc_made",
+       {
+        "name": "Mama's Kitchen",
+        "day": "10 Dec 2026"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "7",
+     "page": [
+      [
+       "kc_r_real",
+       {}
+      ],
+      [
+       "kc_made",
+       {
+        "name": "Mama's Kitchen",
+        "day": "10 Dec 2026"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "kc_code",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "NVCE-2345-AB68",
+     "page": [
+      [
+       "kc_r_cancelled",
+       {}
+      ],
+      [
+       "kc_h_cancelled",
+       {
+        "name": "Mama's Kitchen"
+       }
+      ],
+      [
+       "kc_made",
+       {
+        "name": "Mama's Kitchen",
+        "day": "9 Dec 2026"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "kc_code",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "kc_code",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "ABCD-2345-WXYZ",
+     "page": [
+      [
+       "kc_r_not_found",
+       {}
+      ],
+      [
+       "kc_h_not_found",
+       {
+        "name": ""
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "kc_code",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true
+    }
+   ]
+  ]
+ },
  "main_menu": "00",
  "heard": [
   {

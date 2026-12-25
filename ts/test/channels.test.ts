@@ -81,3 +81,8 @@ test("LynkMap on a basic phone gives the same pages as the Python reference, and
   const { mfStart, mfPage, mfStep } = await import("../src/mapphone.js"), M = V.map, ctx = { names: M.names, place: (t: string) => M.places[t.toLowerCase()] ?? null, find: (_p: string, n: string) => M.found[n] };
   for (const steps of M.sessions) { let s = mfStart(); assert.deepEqual(mfPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends] = mfStep(s, w.input, ctx); s = n; assert.deepEqual(mfPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); } }
 });
+
+test("LynkCheck on a basic phone gives the same pages as the Python reference: a code typed, its answer, never a holder's name", async () => {
+  const { cyStart, cyPage, cyStep } = await import("../src/checkphone.js"), K = V.check, ctx = { find: (x: string) => K.found[x] ?? null };
+  for (const steps of K.sessions) { let s = cyStart(); assert.deepEqual(cyPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends] = cyStep(s, w.input); s = n; assert.deepEqual(cyPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); } }
+});

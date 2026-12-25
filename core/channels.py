@@ -319,6 +319,37 @@ def map_step(state, text, ctx):
     return s, True
 
 
+# LynkCheck by basic phone (CHECK UPDATE, blueprint 117; build section 7): the person types the code printed on a paper, a ticket or a
+# product label and hears whether it is real. No account is needed, nobody's name is said and nothing is kept.
+CHECK_HOW = ("replaced", "cancelled", "expired", "not_real", "not_found", "used", "scanned_too_often", "recalled")
+
+
+def check_start():
+    return {"screen": "ask", "code": ""}
+
+
+def check_page(state, ctx):
+    """ctx: find(text) -> {"native", "name", "day"} of the code, or None when no such code exists."""
+    if state["screen"] == "ask": return [("kc_code", {}), ("ch_end", {"n": 0})]
+    if state["screen"] == "said":
+        x = ctx["find"](state["code"]) or {"native": "not_found"}; n = x["native"]
+        return [(f"kc_r_{n}", {})] + ([(f"kc_h_{n}", {"name": x.get("name", "")})] if n in CHECK_HOW else []) + ([("kc_made", {"name": x["name"], "day": x["day"]})] if x.get("name") else []) + [("ch_back", {"n": 0})]
+    return [("ch_bye", {})]
+
+
+def check_step(state, text, ctx):
+    """One reply. Returns (new state, ends). 0 goes back, and ends the call on the first page."""
+    s, t = dict(state), (text or "").strip()
+    if s["screen"] == "ask":
+        if t == "0": s["screen"] = "bye"; return s, True
+        if t: s.update(screen="said", code=t)
+        return s, False
+    if s["screen"] == "said":
+        if t in ("0", MAIN_MENU): return check_start(), False
+        return s, False
+    return s, True
+
+
 def render(lines, words):
     """English (or any language) text of a page; words maps keys to templates with {name} values."""
     out = []

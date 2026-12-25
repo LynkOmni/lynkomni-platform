@@ -544,6 +544,7 @@
   "pay-page": "page",
   "support-page": "page",
   "safety-page": "page",
+  "check-phone": "device",
   "guard-patrol-phone": "device",
   "shop-page": "page",
   "health-clinic": "device",
