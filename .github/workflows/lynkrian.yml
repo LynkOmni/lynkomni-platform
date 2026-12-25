@@ -10,6 +10,7 @@ concurrency: {group: "lynkrian-${{ github.ref }}", cancel-in-progress: true}
 jobs:
   crux:
     if: ${{ !github.event.repository.private }}
+    strategy: {fail-fast: false, matrix: {set: [new, third, second, first]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env: {MODEL_DIR: /home/runner/lynkrian}
@@ -37,10 +38,10 @@ jobs:
           LD_LIBRARY_PATH=$(dirname "$BIN") nohup "$BIN" -m "$MODEL_DIR/model.gguf" --host 127.0.0.1 --port 8080 -c 16384 -np 1 -t 4 --jinja > /tmp/llama.log 2>&1 &
           for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health && break; sleep 2; done; curl -sf http://127.0.0.1:8080/health || (tail -50 /tmp/llama.log; exit 1)
       - name: the hard questions
-        run: python tools/assist/crux_try.py 8080 qwen3.5-9b crux-report.json
+        run: python tools/assist/crux_try.py 8080 qwen3.5-9b crux-report.json ${{ matrix.set }}
       - if: always()
         run: tail -5 /tmp/llama.log || true
       - name: upload the report
         if: always()
         uses: actions/upload-artifact@v7
-        with: {name: crux-report, path: crux-report.json, if-no-files-found: warn}
+        with: {name: "crux-report-${{ matrix.set }}", path: crux-report.json, if-no-files-found: warn}

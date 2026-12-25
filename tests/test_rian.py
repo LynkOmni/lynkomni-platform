@@ -26,12 +26,20 @@ class Rian(unittest.TestCase):
     def test_tries_that_differ_are_unsure_and_missing_is_said(self):
         a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1-F2"}', '{"sum":"F1+F2"}']))["asks"][0]                  # four results: a lead of three can no longer come
         self.assertEqual((a["outcome"], a["why"]), ("unsure", "tries_differ")); self.assertNotIn("value", a)
-        a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1"}', '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F2"}']))["asks"][0]     # three of six: not enough
+        a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1"}']))["asks"][0]     # 5 against 3: too close
         self.assertEqual(a["outcome"], "unsure")
         a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1"}', '{"sum":"F1"}', '{"sum":"F1"}']))["asks"][0]
-        self.assertEqual((a["outcome"], a["agreed"]), ("answered", 4))
+        self.assertEqual((a["outcome"], a["agreed"]), ("answered", 3))
         a = R.answer(self.go([PLAN, READ] + ['{"sum":"","missing":"rent"}'] * 3))["asks"][0]
         self.assertEqual(a["outcome"], "not_in_documents")
+
+    def test_quick_tries_alone_never_decide(self):
+        seen = []
+        replies = iter([PLAN, READ, '{"sum":"F1"}', '{"sum":"F1"}'] + ['{"sum":"F1 - F2"}'] * 3)              # both quick ones misread; the careful ones do not
+        job = R.run(R.start("What is the margin?", DOCS, "business_computer"), lambda p: seen.append(p["careful"]) or next(replies))
+        self.assertEqual((R.answer(job)["asks"][0]["value"], seen), ("1697500", [False] * 4 + [True] * 3))      # 6 against 2
+        a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F1"}', "no answer", "no answer", "no answer"]))["asks"][0]
+        self.assertEqual(a["outcome"], "unsure")
 
     def test_whole_things_and_a_model_that_read_nothing(self):
         known = {"F1": R.Fraction(152), "F2": R.Fraction(38)}

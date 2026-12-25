@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tries LynkRian Crux on a real open model running on this computer, with the hard questions of tools/assist/crux_tasks.v1.json, and
 writes a report. A plain ask of the same model (no checks) runs beside it, to show what Crux adds.
-  python3 tools/assist/crux_try.py PORT MODEL REPORT.json"""
+  python3 tools/assist/crux_try.py PORT MODEL REPORT.json [SET]"""
 import json, os, sys, time
 from fractions import Fraction
 
@@ -51,9 +51,9 @@ def plain_right(task, text):
     return ("not in" in text.lower()) if task["expect"] == [None] else v is not None and same(figures[0], v)
 
 
-def main(port, name, path):
+def main(port, name, path, only=None):
     with open(os.path.join(ROOT, "tools", "assist", "crux_tasks.v1.json"), encoding="utf-8") as f:
-        tasks = json.load(f)["tasks"]
+        tasks = [t for t in json.load(f)["tasks"] if only in (None, t["set"])]
     rows = []
     for t in tasks:
         model = LocalModel(int(port))
@@ -75,7 +75,7 @@ def main(port, name, path):
         for a in ans["asks"]:
             print("   ", {k: a.get(k) for k in ("ask", "outcome", "value", "sum", "quote", "agreed", "tries")}, flush=True)
         print("    figures:", [(f["value"], f["name"], f["passage"]) for f in job["facts"]], "tries:", rows[-1]["tries"], flush=True)
-    for part in ("first", "second", "new"):
+    for part in sorted({t["set"] for t in tasks}):
         ids = {t["id"] for t in tasks if t["set"] == part}
         print("SET", part, {v: sum(r["verdict"] == v for r in rows if r["id"] in ids) for v in ("right", "unsure", "wrong")}, "plain right", sum(bool(r["plain_right"]) for r in rows if r["id"] in ids))
     total = {v: sum(r["verdict"] == v for r in rows) for v in ("right", "unsure", "wrong")}
@@ -85,6 +85,6 @@ def main(port, name, path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
+    if len(sys.argv) not in (4, 5):
         sys.exit(__doc__)
     main(*sys.argv[1:])

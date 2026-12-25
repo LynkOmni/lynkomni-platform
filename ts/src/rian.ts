@@ -14,7 +14,7 @@ export interface RiFact { name: string; value: string; passage: number }
 export interface RiJob { ok: true; state: string; question: string; decimal: string; passages: RiPassage[]; left_out: number[]; place: string; kept: boolean; read_to: number; calls: number; ms: number; facts: RiFact[]; asks: RiAsk[] | null; settled?: boolean }
 export interface RiKept { print: string; facts: RiFact[] }
 export interface RiPack { id: string; questions: number; used: number; running: number }
-export interface RiPrompt { kind: string; try: number; system: string; user: string }
+export interface RiPrompt { kind: string; try: number; careful: boolean; system: string; user: string }
 export interface RiRow { ask: string; outcome: string; why: string | null; agreed: number; tries: number; value?: string; rounded?: boolean; sum?: string; facts?: (RiFact & { id: string })[]; passages?: number[]; quote?: string; say?: string }
 
 const riAbs = (a: bigint): bigint => (a < 0n ? -a : a);
@@ -149,7 +149,7 @@ function riNamed(ps: readonly RiPassage[], n: unknown, holds: (p: RiPassage) => 
 const riMarks = (t: string): string => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
 export function riAskModel(job: RiJob): RiPrompt | null {
   if (job.state === "done" || job.state === "stopped") return null;
-  const T = RIAN.prompts, say = (kind: "plan" | "read" | "sum" | "words", n: number, v: Record<string, string | number>): RiPrompt => ({ kind, try: n, system: T.system, user: riFill(T[kind], { question: job.question, ...v }) });
+  const T = RIAN.prompts, say = (kind: "plan" | "read" | "sum" | "words", n: number, v: Record<string, string | number>): RiPrompt => { const slow = (kind === "sum" || kind === "words") && n >= RD.quick; return { kind, try: n, careful: slow, system: T.system, user: riFill(T[kind], { question: job.question, ...v }) + (slow ? T.careful : "") }; };
   if (!job.asks) return say("plan", 0, { asks_max: RD.asks_max });
   if (job.state === "reading") return say("read", 0, { passages: riShow(riOpen(job).slice(job.read_to, job.read_to + RD.chunk_passages)) });
   const a = job.asks.find((x) => x.outcome === null)!;
@@ -180,12 +180,15 @@ function riTryWords(job: RiJob, r: Record<string, unknown>): RiTry {
   if (riNumbersIn(say, job.decimal).some((v) => !stands.some((s) => riSame(s, v)))) say = "";
   return { key: `p${p.n}`, quote: q, say };
 }
-function riCount(a: RiAsk): Map<string, number> { const c = new Map<string, number>(); for (const t of a.tries) if (t.key !== "bad") c.set(t.key, (c.get(t.key) ?? 0) + 1); return c; }
+/** A careful try counts double. */
+const riWeight = (i: number): number => (i < RD.quick ? 1 : RD.careful_counts);
+function riCount(a: RiAsk): Map<string, number> { const c = new Map<string, number>(); a.tries.forEach((t, i) => { if (t.key !== "bad") c.set(t.key, (c.get(t.key) ?? 0) + riWeight(i)); }); return c; }
 const riBest = (c: Map<string, number>): string | null => { let b: string | null = null; for (const [k, n] of c) if (b === null || n > c.get(b)!) b = k; return b; };
 function riSettle(a: RiAsk): void {
-  const c = riCount(a), b = riBest(c), n = a.tries.length, top = b === null ? 0 : c.get(b)!;
-  if (2 * top - n >= RD.lead) { a.outcome = b === "missing" ? "not_in_documents" : "answered"; a.why = b === "missing" ? "missing" : null; }
-  else if (2 * top - n + RD.tries_max - n < RD.lead) { a.outcome = "unsure"; a.why = "tries_differ"; }
+  const c = riCount(a), b = riBest(c), n = a.tries.length, top = b === null ? 0 : c.get(b)!, slow = a.tries.slice(RD.quick).some((t) => t.key === b);
+  let every = 0, left = 0; for (let i = 0; i < RD.quick + RD.careful; i++) { if (i < n) every += riWeight(i); else left += riWeight(i); }
+  if (slow && 2 * top - every >= RD.lead) { a.outcome = b === "missing" ? "not_in_documents" : "answered"; a.why = b === "missing" ? "missing" : null; }
+  else if (!left || (2 * top - every + left < RD.lead && 2 * left - (every + left) < RD.lead)) { a.outcome = "unsure"; a.why = "tries_differ"; }
 }
 export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
   const want = riAskModel(job); if (!want) return job; job.calls++; job.ms += ms; const r = riJson(reply);
@@ -223,7 +226,7 @@ function riWrittenOut(job: RiJob, s: string): number[] {
 export function riAnswer(job: RiJob): { state: string; asks: RiRow[]; left_out: number[]; calls: number } {
   const asks = (job.asks ?? []).map((a): RiRow => {
     const row: RiRow = { ask: a.ask, outcome: a.outcome ?? "unsure", why: a.why ?? null, agreed: 0, tries: a.tries.length }; if (a.outcome !== "answered") return row;
-    const c = riCount(a), b = riBest(c)!, same = a.tries.filter((t) => t.key === b); row.agreed = c.get(b)!;
+    const c = riCount(a), b = riBest(c)!, same = a.tries.filter((t) => t.key === b); row.agreed = same.length;
     if (a.kind === "number") {
       const t = same[0]!, s = riShown(riParse(b)), used = [...new Set([...t.sum!.matchAll(/F([0-9]+)/g)].map((m) => Number(m[1])))].sort((x, y) => x - y), facts = used.map((i) => ({ ...job.facts[i - 1]!, id: `F${i}` }));
       return { ...row, value: s.text, rounded: s.rounded, sum: t.sum!, facts, passages: [...new Set([...facts.map((f) => f.passage), ...riWrittenOut(job, t.sum!)])].sort((x, y) => x - y) };

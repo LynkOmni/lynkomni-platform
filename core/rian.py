@@ -278,7 +278,8 @@ def _show(ps):
 
 def _say(kind, n, job, **v):
     v = {"question": job["question"], **{k: str(x) for k, x in v.items()}}
-    return {"kind": kind, "try": n, "system": RIAN["prompts"]["system"], "user": re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], RIAN["prompts"][kind])}
+    slow = kind in ("sum", "words") and n >= D["quick"]
+    return {"kind": kind, "try": n, "careful": slow, "system": RIAN["prompts"]["system"], "user": re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], RIAN["prompts"][kind]) + (RIAN["prompts"]["careful"] if slow else "")}
 
 
 def _near(job, a):
@@ -431,21 +432,32 @@ def _try_words(job, r):
     return {"key": f"p{p['n']}", "quote": q, "say": say}
 
 
-def _settle(a):
-    """Answered once one result leads all the other tries together by lead (3 of 3, 4 of 5, 5 of 7); unsure once that can no longer happen.
-    Three of four is not enough: on a real model that is where the confident mistakes were."""
-    count = {}
-    for t in a["tries"]:
+def _score(a):
+    """Every result's weight, and the weight of all tries: a careful try counts double."""
+    count, every = {}, 0
+    for i, t in enumerate(a["tries"]):
+        w = 1 if i < D["quick"] else D["careful_counts"]
+        every += w
         if t["key"] != "bad":
-            count[t["key"]] = count.get(t["key"], 0) + 1
+            count[t["key"]] = count.get(t["key"], 0) + w
+    return count, every
+
+
+def _settle(a):
+    """Answered once one result outweighs all the others by lead and a careful try is behind it; unsure once that can no longer happen. Quick
+    tries alone never decide: on a real model they misread a question in the same way and then agree on the mistake."""
+    count, every = _score(a)
+    n = len(a["tries"])
     best = max(count, key=lambda k: count[k]) if count else None
-    n, top = len(a["tries"]), count[best] if best is not None else 0
-    if 2 * top - n >= D["lead"]:
+    top = count[best] if best is not None else 0
+    slow = any(t["key"] == best for t in a["tries"][D["quick"]:])
+    left_weight = sum(1 if i < D["quick"] else D["careful_counts"] for i in range(n, D["quick"] + D["careful"]))
+    if slow and 2 * top - every >= D["lead"]:
         if best == "missing":
             a.update(outcome="not_in_documents", why="missing")
         else:
             a.update(outcome="answered", why=None)
-    elif 2 * top - n + D["tries_max"] - n < D["lead"]:
+    elif not left_weight or 2 * top - every + left_weight < D["lead"] and left_weight * 2 - (every + left_weight) < D["lead"]:
         a.update(outcome="unsure", why="tries_differ")
 
 
@@ -476,7 +488,8 @@ def answer(job):
         row = {"ask": a["ask"], "outcome": a["outcome"] or "unsure", "why": a.get("why"), "agreed": 0, "tries": len(a["tries"])}
         if a["outcome"] == "answered":
             keys = [t["key"] for t in a["tries"] if t["key"] != "bad"]
-            best = max(dict.fromkeys(keys), key=keys.count)
+            count = _score(a)[0]
+            best = max(count, key=lambda k: count[k])
             t = next(t for t in a["tries"] if t["key"] == best and (a["kind"] == "number" or t["say"] or all(not u.get("say") for u in a["tries"] if u["key"] == best)))
             row["agreed"] = keys.count(best)
             if a["kind"] == "number":

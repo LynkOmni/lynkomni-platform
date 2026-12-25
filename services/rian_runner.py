@@ -17,8 +17,10 @@ class LocalModel:
     def __call__(self, prompt):
         # the first try is the model's steadiest answer; later tries are drawn separately, so agreeing means something
         body = {"messages": [{"role": "system", "content": prompt["system"]}, {"role": "user", "content": prompt["user"]}],
-                "temperature": 0 if prompt["try"] == 0 else 0.5, "seed": 1000 + prompt["try"], "max_tokens": self.max_tokens * (2 if prompt["kind"] == "read" else 1),
-                "response_format": {"type": "json_object"}, "chat_template_kwargs": {"enable_thinking": False}}
+                "temperature": 0 if prompt["try"] == 0 else 0.5, "seed": 1000 + prompt["try"], "max_tokens": self.max_tokens * (4 if prompt.get("careful") else 2 if prompt["kind"] == "read" else 1),
+                "chat_template_kwargs": {"enable_thinking": bool(prompt.get("careful"))}}
+        if not prompt.get("careful"):                                         # a careful try thinks in words first, then gives its object
+            body["response_format"] = {"type": "json_object"}
         req = urllib.request.Request(self.url, json.dumps(body).encode("utf-8"), {"Content-Type": "application/json"})
         with self.open.open(req, timeout=self.timeout) as r:
             out = json.load(r)
