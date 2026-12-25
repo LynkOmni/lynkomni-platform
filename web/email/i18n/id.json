@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
  "texts": {
   "em_account_close_requested": "Akun Anda akan ditutup",
   "em_account_created": "Akun LynkOmni Anda siap",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "Satu tulisan perlu diperiksa",
   "em_blog_weekly_digest": "Minggu ini di LynkBlog",
   "em_board_pack_ready": "Laporan dewan sudah siap",
+  "em_booking_place_gone": "Silakan pilih tempat lain",
   "em_confirm_your_number": "Harap pastikan nomor telepon Anda",
   "em_consent_ending": "Izin yang Anda berikan segera berakhir",
   "em_contact_change_requested": "Perubahan email atau telepon Anda sedang menunggu",

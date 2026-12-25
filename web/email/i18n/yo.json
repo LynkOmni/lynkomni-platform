@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
  "texts": {
   "em_account_close_requested": "A máa ti àkántì rẹ",
   "em_account_created": "Àkántì LynkOmni rẹ ti ṣetán",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "Àròkọ kan nílò àyẹ̀wò",
   "em_blog_weekly_digest": "Ọ̀sẹ̀ yìí lórí LynkBlog",
   "em_board_pack_ready": "Ìròyìn ìgbìmọ̀ ti ṣetán",
+  "em_booking_place_gone": "Jọ̀wọ́ yan àyè mìíràn",
   "em_confirm_your_number": "Jọ̀wọ́ jẹ́rìí sí nọ́ńbà fóònù rẹ",
   "em_consent_ending": "Ìyọ̀ǹda tí o fún wa máa parí láìpẹ́",
   "em_contact_change_requested": "Ìyípadà ímeèlì tàbí fóònù rẹ ń dúró",

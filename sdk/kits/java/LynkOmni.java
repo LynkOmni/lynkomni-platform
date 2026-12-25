@@ -65,7 +65,7 @@ public final class LynkOmni {
   public final CardsApi cards = new CardsApi();
   public final class DeveloperApi { public final Records apps = new Records("developer", "apps", "lgmc"); }
   public final DeveloperApi developer = new DeveloperApi();
-  public final class BookingsApi { public final Records availability = new Records("bookings", "availability", "lg"); public final Records bookings = new Records("bookings", "bookings", "mc"); }
+  public final class BookingsApi { public final Records availability = new Records("bookings", "availability", "lg"); public final Records bookings = new Records("bookings", "bookings", "mc"); public final Records layouts = new Records("bookings", "layouts", "lg"); }
   public final BookingsApi bookings = new BookingsApi();
   public final class EssentialsApi { public final Records purchases = new Records("essentials", "purchases", "lgmc"); }
   public final EssentialsApi essentials = new EssentialsApi();

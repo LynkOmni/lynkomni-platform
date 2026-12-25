@@ -195,6 +195,8 @@ def register(p):
         except (PermissionError, ValueError): raise ValueError("a vote's record is published once it is counted; after is a line's number") from None
         return {"records": step[:20], "next": str(after + 20) if len(step) > 20 else None}
     d.route("voting:proofs.read", proofs)
+    # ---- LynkBooking: the layouts of seats, tables and places, for the business's own website
+    reads("bookings:layouts.read", lambda m, q: p.layouts.shown_all(m))
 
     # ---- LynkMap: a business's own places and areas, the price at a door, and every name that changed. Map pieces, open search and routes join with
     # LynkOmni's own map data (ledger later item map_hosting); until then they are not answered, never made up

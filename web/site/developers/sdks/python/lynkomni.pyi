@@ -28,6 +28,14 @@ class MapAreasPointsNew(TypedDict):
 class MapAreasPoints(TypedDict):
     latitude_udeg: int
     longitude_udeg: int
+class BookingsLayouts(TypedDict):
+    id: str
+    service: str
+    name: str
+    set_by: str | None
+    version: int
+    places: int
+    layout: dict[str, Any]
 class PosSales(TypedDict):
     id: str
     made_at: int
@@ -456,9 +464,14 @@ class _BookingsAvailability:
 class _BookingsBookings:
     def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
     def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+class _BookingsLayouts:
+    def list(self, **query: Any) -> Page[BookingsLayouts]: ...
+    def each(self, **query: Any) -> Iterator[BookingsLayouts]: ...
+    def get(self, id: str, **query: Any) -> BookingsLayouts: ...
 class _Bookings:
     availability: _BookingsAvailability
     bookings: _BookingsBookings
+    layouts: _BookingsLayouts
 class _EssentialsPurchases:
     def list(self, **query: Any) -> Page[dict[str, Any]]: ...
     def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...

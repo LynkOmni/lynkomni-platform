@@ -22,7 +22,7 @@ class Refused(ValueError):
 
 class Layouts:
     def __init__(s, platform):
-        s.p, s.t, s.v = platform, Table(platform.c.store.db, "ly_uses"), Table(platform.c.store.db, "ly_versions")
+        s.p, s.t, s.v, s.lost = platform, Table(platform.c.store.db, "ly_uses"), Table(platform.c.store.db, "ly_versions"), Table(platform.c.store.db, "ly_lost")
         s.on_gone = {}                                              # service: fn(merchant, ref, names of the places that are gone, now)
 
     @staticmethod
@@ -63,15 +63,41 @@ class Layouts:
         built = book["kind"] in LY.LAYOUTS["in_use"]["built"]
         return s._put(m, service, ref, book, by, why.strip()[:200], t, set_by=(was["set_by"] if was else None) or (by if built else None), was=was)
 
-    def arrive(s, m, service, ref, provider, book, sold=(), now=None):
-        """A provider sent its layout: kept as it is. The service that sold the places hears which of them are gone, once for each change."""
+    def arrive(s, m, service, ref, provider, book, sold=(), now=None, holders=None):
+        """A provider sent its layout: kept as it is. The service that sold the places hears which of them are gone, once for each change, and
+        each person who bought one (holders: place -> account) is told once and chooses another free place or the money back."""
         t = time.time() if now is None else now; bad = LY.problems(book)
         if bad: raise Refused(bad[0])
         was, book = s.t.get(s._key(m, service, ref)), {**book, "ok": True}
         if was and was["provider"] and LY.public(was["book"]) == LY.public(book): return []
         s._put(m, service, ref, book, provider, "", t, provider=provider, was=was); lost = LY.gone(book, sold, t)
         if lost and service in s.on_gone: s.on_gone[service](m, ref, lost, t)
+        people = {}
+        for name in lost:
+            if (holders or {}).get(name): people.setdefault(holders[name], []).append(name)
+        for person, names in people.items():
+            i = f"{s._key(m, service, ref)}|{s.t.get(s._key(m, service, ref))['n']}|{person}"
+            s.lost.put(i, {"id": i, "m": m, "service": service, "ref": ref, "person": person, "places": names, "state": "waits", "to": [], "at": t})
+            s.p.notifier.notify("booking_place_gone", person, f"place:{i}", t, record=i, facts={"places": len(names)})
         return lost
+
+    def waiting(s, m, service, ref):
+        """The people whose places are gone and who have not chosen yet, for the business's own page."""
+        return [r for _, r in s.lost.items() if (r["m"], r["service"], r["ref"]) == (m, service, ref) and r["state"] == "waits"]
+
+    def choose(s, person, i, places=None, sold=()):
+        """The person's own answer, once: as many other places as they lost, all free, or (none named) their money back. The places are given by the
+        service that sells them; the money is owed until the payment provider confirms it."""
+        r = s.lost.get(i)
+        if r is None or r["person"] != person: raise KeyError("there is no such change")
+        if r["state"] != "waits": return r
+        if places:
+            use = s.t.get(s._key(r["m"], r["service"], r["ref"])); out = set(LY.gone(use["book"], places, r["at"]) if use else places)
+            taken = [x for x in places if x in out or x in sold or any(x in o["to"] for _, o in s.lost.items() if (o["m"], o["service"], o["ref"]) == (r["m"], r["service"], r["ref"]))]
+            if taken or len(set(places)) != len(r["places"]): raise Refused("taken" if taken else "how_many", taken)
+            r.update(state="moved", to=list(places))
+        else: r["state"] = "refund_due"
+        s.lost.put(i, r); return r
 
     def withdraw(s, m, service, ref):
         """The provider sends none any more: then there is none, and none is made up."""
@@ -108,6 +134,14 @@ class Layouts:
         """What a customer's page, a kiosk or the business's own website shows, with who set it."""
         r = s.t.get(s._key(m, service, ref))
         return None if r is None else {"layout": LY.public(r["book"]), "set_by": r["provider"] or None, "version": r["n"], "places": LY.capacity(r["book"], time.time())}
+
+    def shown_all(s, m):
+        """Every layout of this business in use, as its own website may show it: never a guest, an answer or a note of its maker."""
+        out = []
+        for k, r in s.t.items():
+            b, service, ref = k.split("|", 2)
+            if b == m: out.append({"id": f"{service}.{ref}", "service": service, "name": r["name"], "set_by": r["provider"] or None, "version": r["n"], "places": LY.capacity(r["book"], time.time()), "layout": LY.public(r["book"])})
+        return out
 
     def versions(s, m, service, ref):
         key = s._key(m, service, ref) + "|"

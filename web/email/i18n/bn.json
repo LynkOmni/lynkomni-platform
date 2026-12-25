@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
  "texts": {
   "em_account_close_requested": "আপনার অ্যাকাউন্ট বন্ধ হয়ে যাবে",
   "em_account_created": "আপনার LynkOmni অ্যাকাউন্ট তৈরি",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "একটি লেখা যাচাই করা দরকার",
   "em_blog_weekly_digest": "এই সপ্তাহে LynkBlog-এ",
   "em_board_pack_ready": "বোর্ডের প্রতিবেদন তৈরি",
+  "em_booking_place_gone": "অনুগ্রহ করে অন্য একটি আসন বেছে নিন",
   "em_confirm_your_number": "অনুগ্রহ করে আপনার ফোন নম্বর নিশ্চিত করুন",
   "em_consent_ending": "আপনার দেওয়া একটি অনুমতি শিগগির শেষ হবে",
   "em_contact_change_requested": "আপনার ইমেল বা ফোনের বদল অপেক্ষায় আছে",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
  "texts": {
   "em_account_close_requested": "Il tuo account sarà chiuso",
   "em_account_created": "Il tuo account LynkOmni è pronto",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "Un articolo va controllato",
   "em_blog_weekly_digest": "Questa settimana su LynkBlog",
   "em_board_pack_ready": "Il rapporto per il consiglio è pronto",
+  "em_booking_place_gone": "Scelga un altro posto",
   "em_confirm_your_number": "Conferma il tuo numero di telefono",
   "em_consent_ending": "Un permesso che hai dato sta per finire",
   "em_contact_change_requested": "Una modifica della tua email o del telefono è in attesa",

@@ -61,6 +61,22 @@ class Cloud(unittest.TestCase):
     def test_another_business_never_reads_it(self):
         self.L.use(M, "event", "e1", self.hall, "own", now=NOW); self.assertIsNone(self.L.shown("m2", "event", "e1")); self.refused("none", self.L.own, "m2", "event", "e1", "own")
 
+    def test_who_lost_a_place_is_told_once_and_chooses(self):
+        L, sent = self.L, []; real = self.p.notifier.notify; self.p.notifier.notify = lambda kind, to, *a, **k: sent.append((kind, to, k["facts"])) or real(kind, to, *a, **k)
+        L.arrive(M, "flight", "f1", "air", self.hall, now=NOW); small = copy.deepcopy(self.hall); small["parts"][0]["seats"] = [3, 1]; held = {"A1": "ama", "B2": "kofi", "B3": "kofi"}
+        for _ in range(2): L.arrive(M, "flight", "f1", "air", small, sold=list(held), holders=held, now=NOW)
+        self.assertEqual(sent, [("booking_place_gone", "kofi", {"places": 2})]); w, = L.waiting(M, "flight", "f1"); i = w["id"]; self.assertEqual(w["places"], ["B2", "B3"])
+        with self.assertRaises(KeyError): L.choose("ama", i)
+        self.assertEqual(self.refused("taken", L.choose, "kofi", i, ["A1", "A2"], sold=["A1"]).places, ["A1"]); self.refused("taken", L.choose, "kofi", i, ["A2", "B3"]); self.refused("how_many", L.choose, "kofi", i, ["A2"])
+        self.assertEqual(L.choose("kofi", i, ["A2", "A3"], sold=["A1"])["state"], "moved"); self.assertEqual(L.choose("kofi", i)["to"], ["A2", "A3"]); self.assertEqual(L.waiting(M, "flight", "f1"), [])
+        tiny = copy.deepcopy(small); tiny["parts"][0]["seats"] = [2]; L.arrive(M, "flight", "f1", "air", tiny, sold=["A1", "A3"], holders={"A1": "ama", "A3": "kofi"}, now=NOW)
+        self.assertEqual(L.choose("kofi", L.waiting(M, "flight", "f1")[0]["id"])["state"], "refund_due")
+
+    def test_the_businesss_own_website_shows_the_same_layout_without_guests(self):
+        self.L.use(M, "event", "e1", {**self.hall, "guests": [{"id": "g1", "name": "Ama Osei"}]}, "own", now=NOW); self.L.use("m2", "event", "e9", self.hall, "own", now=NOW) if self.p.shared.set_role("m2", "own", "owner", "x") else None
+        l = self.p.developers.routes["bookings:layouts.read"](M, "GET", "/v1/bookings/layouts", None); self.assertEqual([(r["id"], r["places"], r["set_by"]) for r in l["records"]], [("event.e1", 7, None)]); self.assertNotIn("Ama", str(l))
+        self.assertEqual(self.p.developers.routes["bookings:layouts.read"](M, "GET", "/v1/bookings/layouts/event.e1", None)["layout"]["parts"], self.hall["parts"])
+
     def test_public_keeps_what_a_customer_needs(self):
         b = LY.public(BOOKS[5]); self.assertEqual(b["parts"], BOOKS[5]["parts"]); self.assertEqual(b["answers"], {}); self.assertNotIn("kept", b)
 

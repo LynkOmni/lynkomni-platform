@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
  "texts": {
   "em_account_close_requested": "هەژمارەکەت دادەخرێت",
   "em_account_created": "هەژماری LynkOmniت ئامادەیە",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "بابەتێک پێویستی بە پشکنینە",
   "em_blog_weekly_digest": "ئەم هەفتەیە لە LynkBlog",
   "em_board_pack_ready": "ڕاپۆرتی ئەنجوومەن ئامادەیە",
+  "em_booking_place_gone": "تکایە شوێنێکی تر هەڵبژێرە",
   "em_confirm_your_number": "تکایە ژمارەی تەلەفۆنت پشتڕاست بکەرەوە",
   "em_consent_ending": "ڕێپێدانێک کە داوتە بەم زووانە کۆتایی دێت",
   "em_contact_change_requested": "گۆڕینی ئیمەیل یان تەلەفۆنت چاوەڕێیە",

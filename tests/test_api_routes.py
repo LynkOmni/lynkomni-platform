@@ -3,6 +3,7 @@ import base64, json, os, sys, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 from core import developers as D
+from tools.layouts_vectors import BOOKS as LAYOUTS  # noqa: E402
 from services.platform import Platform
 
 T = 1_800_000_000
@@ -78,6 +79,7 @@ class Shape(Base):
         t.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values('m1','RW','RWF')"); t.p.business.take_username("m1", "cornershop", now=1_800_000_000)
         for scope in ("map:places.write", "map:areas.write", "check:codes.write", "trace:passes.write"): t.ok(scope, "POST", body=F["samples"][scope])
         t.p.map_cloud.know("st1", "street", now=1_800_000_000); t.p.map_cloud.say_name("st1", "en", "Old Road", "official", "council", now=1_800_000_000)
+        t.p.shared.set_role("m1", "own", "owner", "x"); t.p.layouts.use("m1", "event", "e1", LAYOUTS[0], "own", now=1_800_000_000)
         for scope, want in F["gives"].items():
             l = t.ok(scope)["records"]; t.assertTrue(l, scope)
             for r in l:

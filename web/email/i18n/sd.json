@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
  "texts": {
   "em_account_close_requested": "توهان جو کاتو بند ڪيو ويندو",
   "em_account_created": "توهان جو LynkOmni کاتو تيار آهي",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "هڪ لکڻي جي جانچ ضروري آهي",
   "em_blog_weekly_digest": "هن هفتي LynkBlog تي",
   "em_board_pack_ready": "بورڊ جي رپورٽ تيار آهي",
+  "em_booking_place_gone": "مهرباني ڪري ٻي جاءِ چونڊيو",
   "em_confirm_your_number": "مهرباني ڪري پنهنجو فون نمبر پڪو ڪريو",
   "em_consent_ending": "توهان جي ڏنل اجازت جلد ختم ٿيندي",
   "em_contact_change_requested": "توهان جي اي ميل يا فون جي تبديلي انتظار ۾ آهي",

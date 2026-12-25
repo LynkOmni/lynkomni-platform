@@ -298,12 +298,13 @@
    "id": "bookings",
    "family": "lynkbooking",
    "name": "LynkBooking API",
-   "can": "Availability, bookings, reminders and on-the-way visits",
+   "can": "Availability, bookings, reminders, on-the-way visits and the business's own layouts of seats and tables, without guests",
    "usage": "none",
    "build_section": 8,
    "scopes": [
     "availability.read",
-    "bookings.write"
+    "bookings.write",
+    "layouts.read"
    ],
    "own_account": false
   },

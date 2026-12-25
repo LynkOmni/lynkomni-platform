@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
  "texts": {
   "em_account_close_requested": "Contul dvs. va fi închis",
   "em_account_created": "Contul dvs. LynkOmni este gata",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "O postare trebuie verificată",
   "em_blog_weekly_digest": "Săptămâna aceasta pe LynkBlog",
   "em_board_pack_ready": "Raportul pentru consiliu este gata",
+  "em_booking_place_gone": "Vă rugăm să alegeți alt loc",
   "em_confirm_your_number": "Confirmați numărul de telefon",
   "em_consent_ending": "O permisiune dată de dvs. expiră curând",
   "em_contact_change_requested": "O schimbare a e-mailului sau telefonului așteaptă",

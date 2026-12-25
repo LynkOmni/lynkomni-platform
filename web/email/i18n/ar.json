@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
  "texts": {
   "em_account_close_requested": "سيُغلق حسابك",
   "em_account_created": "حسابك في LynkOmni جاهز",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "مقال يحتاج إلى تدقيق",
   "em_blog_weekly_digest": "هذا الأسبوع على LynkBlog",
   "em_board_pack_ready": "تقرير مجلس الإدارة جاهز",
+  "em_booking_place_gone": "يرجى اختيار مكان آخر",
   "em_confirm_your_number": "يرجى تأكيد رقم هاتفك",
   "em_consent_ending": "إذن منحته سينتهي قريبًا",
   "em_contact_change_requested": "تغيير بريدك أو هاتفك في الانتظار",

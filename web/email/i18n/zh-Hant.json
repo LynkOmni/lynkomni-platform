@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
  "texts": {
   "em_account_close_requested": "您的賬戶將被關閉",
   "em_account_created": "您的 LynkOmni 賬戶已就緒",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "有一篇文章需要核對",
   "em_blog_weekly_digest": "本週 LynkBlog",
   "em_board_pack_ready": "董事會報告已準備好",
+  "em_booking_place_gone": "請選擇其他座位",
   "em_confirm_your_number": "請確認您的電話號碼",
   "em_consent_ending": "您給出的一項許可即將結束",
   "em_contact_change_requested": "您的郵箱或電話更改正在等待",

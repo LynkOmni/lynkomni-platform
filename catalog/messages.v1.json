@@ -2979,6 +2979,26 @@
    "note": "A part of the person's journey is late or cancelled: which bookings it breaks and the other times that are free; the person chooses (disruption-rebook)"
   },
   {
+   "id": "booking_place_gone",
+   "area": "bookings",
+   "trigger": "layout change by a provider",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "The hall, airline or bus company changed its layout and a place the person bought is no longer there: they choose another free place or their money back (services/layouts.py)"
+  },
+  {
    "id": "leave_request_waiting",
    "area": "work",
    "trigger": "LeaveRequested",

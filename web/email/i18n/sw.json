@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
  "texts": {
   "em_account_close_requested": "Akaunti yako itafungwa",
   "em_account_created": "Akaunti yako ya LynkOmni iko tayari",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "Chapisho linahitaji kukaguliwa",
   "em_blog_weekly_digest": "Wiki hii kwenye LynkBlog",
   "em_board_pack_ready": "Ripoti ya bodi iko tayari",
+  "em_booking_place_gone": "Tafadhali chagua nafasi nyingine",
   "em_confirm_your_number": "Tafadhali thibitisha nambari yako ya simu",
   "em_consent_ending": "Ruhusa uliyotoa inaisha hivi karibuni",
   "em_contact_change_requested": "Badiliko la barua pepe au simu yako linasubiri",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
  "texts": {
   "em_account_close_requested": "Профилът ви ще бъде закрит",
   "em_account_created": "Профилът ви в LynkOmni е готов",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "Публикация трябва да се провери",
   "em_blog_weekly_digest": "Тази седмица в LynkBlog",
   "em_board_pack_ready": "Докладът за борда е готов",
+  "em_booking_place_gone": "Моля, изберете друго място",
   "em_confirm_your_number": "Моля, потвърдете телефонния си номер",
   "em_consent_ending": "Дадено от вас разрешение скоро изтича",
   "em_contact_change_requested": "Промяна на имейла или телефона ви чака",

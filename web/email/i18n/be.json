@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "75f7f00f2a1373aa85c1d749e8d61f3dd6a2165d46d2bcf48232f73fc447db9e",
  "texts": {
   "em_account_close_requested": "Ваш уліковы запіс будзе закрыты",
   "em_account_created": "Ваш уліковы запіс LynkOmni гатовы",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "Допіс трэба праверыць",
   "em_blog_weekly_digest": "Гэты тыдзень у LynkBlog",
   "em_board_pack_ready": "Справаздача для савета гатовая",
+  "em_booking_place_gone": "Калі ласка, выберыце іншае месца",
   "em_confirm_your_number": "Пацвердзіце свой нумар тэлефона",
   "em_consent_ending": "Дадзены вамі дазвол хутка скончыцца",
   "em_contact_change_requested": "Змена вашай пошты або тэлефона чакае",
