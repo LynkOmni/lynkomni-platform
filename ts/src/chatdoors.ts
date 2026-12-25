@@ -19,6 +19,7 @@ import type { SharedBaskets } from "./chatdeal.js";
 import type { Devices } from "./chattrust.js";
 import type { CaArticles, CaCard } from "./chatassist.js";
 import type { ExactAnswer } from "./chatexact.js";
+import type { LiveDev } from "./devlive.js";
 
 /** LynkStock counts whole thousandths of a unit; a basket counts whole pieces. A hold is taken for every line or for none. */
 export function cdStock(st: LiveStock, wh: string, prices: (sku: string) => number | null, today: () => string): DeStock {
@@ -133,4 +134,13 @@ export function cdSale(V: Devices, B: SharedBaskets, inv: LiveInvoices): (device
     if (V.goOn(device, conv) === null) return { ok: false, why: "lost" }; const had = done.get(basket); if (had) return { ok: true, id: had }; const s = B.see(basket), a = B.agree(basket, s.rev); if (!a.ok) return { ok: false, why: a.why! };
     const d = inv.draft({ customer, currency, ref: basket, lines: s.lines.map((l) => ({ text: l.sku, qty: l.quantity * 1000, unit: l.price, tax_bp: 0 })) }, by), r = d.ok ? inv.issue(d.id!, by) : d; if (!r.ok) { if (d.id) inv.dropDraft(d.id); B.cancel(basket); return { ok: false, why: r.why! }; } done.set(basket, r.id!); return { ok: true, id: r.id! };
   };
+}
+/** An outside tool writes through LynkDev's own front door: its key, the business's consent, the pace and the repeat number are LynkDev's
+ *  to judge, and only a new, accepted request puts one message into the chat. */
+export function cdTool(dev: LiveDev, deliver: (business: string, to: string, text: string) => string | null): (key: string, business: string, m: { id: string; to: string; text: string }) => CwRes & { again?: boolean } {
+  return (key, business, m) => { const r = dev.call(key, "chat:messages.write", business, "POST", { to: m.to, text: m.text }, m.id); if (r.status >= 400) return { ok: false, why: (r.body as { error: { code: string } }).error.code }; if (r.again) return { ok: true, again: true }; const id = deliver(business, m.to, m.text); return id ? { ok: true, id } : { ok: false, why: "person" }; };
+}
+/** Answers written without internet that promised a piece: only an answer that was really sent takes it from LynkStock; a held one takes nothing. */
+export function cdPromises(desks: readonly { waiting: readonly { ref: string }[]; held: readonly { ref: string }[] }[], stock: DeStock, promised: readonly { answer: string; sku: string; quantity: number }[]): { kept: string[]; none: string[]; short: string[] } {
+  const not = new Set(desks.flatMap((d) => [...d.waiting, ...d.held]).map((a) => a.ref)), out = { kept: [] as string[], none: [] as string[], short: [] as string[] }; for (const p of promised) if (not.has(p.answer)) out.none.push(p.answer); else (stock.take(p.answer, [{ sku: p.sku, quantity: p.quantity }]) ? out.kept : out.short).push(p.answer); return out;
 }

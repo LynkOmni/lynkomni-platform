@@ -9803,8 +9803,8 @@
    "passes": "Nothing is lost, doubled or out of order, and no customer gets two answers to one question",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-23",
@@ -10011,8 +10011,8 @@
    "passes": "Each customer gets each message once; wrongly signed ones are refused; other businesses feel no delay",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_leaders.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_leaders.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "CHT-39",
@@ -10154,8 +10154,8 @@
    "passes": "Every customer is still answered; the owner is told in time and charged nothing without a yes",
    "step": 11,
    "proves": [],
-   "status": "due",
-   "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+   "status": "passed",
+   "report": "ts/test/johnny_cht_shared.test.ts; joined: ts/test/johnny_cht_joined2.test.ts; project doc claude/lynkomni-chat-build.md"
   },
   {
    "id": "STK-04",

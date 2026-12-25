@@ -1,5 +1,5 @@
 /** Johnny's CHAT tasks joined with LynkOmni's real services, second part (rule 3 of claude/lynkomni-support-chat-leader-tasks.md):
- *  CHT-20 and CHT-43 on LynkStock, CHT-21 and CHT-29 on LynkStock, LynkInv and LynkCRM's cases, CHT-28, CHT-30, CHT-41, CHT-42 and
+ *  CHT-20, CHT-22 and CHT-43 on LynkStock, CHT-38 on LynkDev, CHT-49 on LynkStock and LynkInv, CHT-21 and CHT-29 on LynkStock, LynkInv and LynkCRM's cases, CHT-28, CHT-30, CHT-41, CHT-42 and
  *  CHT-47 on LynkInv, CHT-33 on LynkStock's suppliers, CHT-35 on LynkCRM's articles, CHT-36 on LynkHR, CHT-37 on LynkCRM and LynkInv.
  *  Every expected figure is worked out by hand beside it (TST-001). */
 import { test } from "node:test";
@@ -11,7 +11,9 @@ import { LiveInbox } from "../src/inboxlive.js";
 import { LiveService } from "../src/servicelive.js";
 import { LiveSuppliers } from "../src/suplive.js";
 import { LiveWorkforce } from "../src/workforcelive.js";
-import { LiveReach } from "../src/chatreach.js";
+import { LiveDev } from "../src/devlive.js";
+import { ChatUse } from "../src/chatlook.js";
+import { LiveReach, OfflineDesk } from "../src/chatreach.js";
 import { SharedBaskets } from "../src/chatdeal.js";
 import { Devices, MyData, closeBusiness, scam } from "../src/chattrust.js";
 import { Branches, SideThreads, practise } from "../src/chatteam.js";
@@ -21,7 +23,7 @@ import type { CaCard, CaPack } from "../src/chatassist.js";
 import { ALWAYS } from "../src/bizcal.js";
 import { checkMeaning } from "../src/chatexact.js";
 import { CHAT_WORLD } from "../src/chatworld.generated.js";
-import { cdArticles, cdBillSays, cdBranch, cdCare, cdClosing, cdCrmPlace, cdInvPlace, cdPaid, cdPhone, cdSale, cdShared, cdStock, cdSuppliers, cdWorksHere } from "../src/chatdoors.js";
+import { cdArticles, cdBillSays, cdBranch, cdCare, cdClosing, cdCrmPlace, cdInvPlace, cdPaid, cdPhone, cdPromises, cdSale, cdShared, cdStock, cdSuppliers, cdTool, cdWorksHere } from "../src/chatdoors.js";
 
 const DAY = "2026-12-14", D = Date.parse(`${DAY}T09:00:00Z`) / 60_000, PEOPLE = [{ id: "johnny", role: "manager" }, { id: "owner", role: "owner" }], pad = (n: number, l = 3): string => String(n).padStart(l, "0");
 const shelf = (goods: Record<string, number>, wh = "SHOP", st = new LiveStock()): LiveStock => { st.people = PEOPLE as never; assert.ok(st.addWarehouse(wh, wh).ok); for (const [sku, n] of Object.entries(goods)) { st.addItem(sku, sku); assert.ok(st.receive({ sku, wh, qty: n * 1000, unitCost: 50, ref: `G-${wh}-${sku}`, day: DAY }).ok); } return st; };
@@ -148,4 +150,29 @@ test("CHT-47 joined: a business with 3,000 open chats closes; no unpaid LynkInv 
 
 test("an amount written the French way, with its joining space, is one number; two numbers with a plain space stay two", async () => {
   const { exactIn } = await import("../src/chatexact.js"); for (const gap of ["\u00a0", "\u202f"]) assert.deepEqual(exactIn(`1${gap}250,50 €`, "fr").values.map((v) => v.value), ["1250.5"]); assert.deepEqual(exactIn("2 500 mg", "fr").values.map((v) => v.value), ["2", "500"]); assert.deepEqual(exactIn("12\u00a03456", "fr").values.map((v) => v.value).length, 2);
+});
+
+test("CHT-22 joined: two hours without internet while the counter sells on: only answers really sent take a piece from LynkStock", () => {
+  const I = new LiveInbox(); for (let s = 0; s < 9; s++) I.addAgent({ id: `s${s}`, name: `s${s}` }); const conv = Array.from({ length: 150 }, (_, i) => I.open("chat", `c${i}`, "market", "en", "", D).id!), desks = Array.from({ length: 9 }, () => new OfflineDesk()), at = (k: number): number => D + Math.floor((k * 120) / 300), st = shelf({ rice: 300 }), S = cdStock(st, "SHOP", () => 450, () => DAY);
+  for (let k = 0; k < 300; k++) for (const d of [k % 9, (k + 4) % 9]) desks[d]!.hear({ ref: `m${pad(k)}`, conv: conv[k % 150]!, text: `One bag, please ${pad(k)} (sample)`, at: at(k) });
+  const promised: { answer: string; sku: string; quantity: number }[] = []; for (let a = 0; a < 260; a++) { const k = a < 240 ? a : a - 240, d = (a < 240 ? k : k + 4) % 9, ref = `a${pad(a)}`; desks[d]!.write({ ref, conv: conv[k % 150]!, person: `s${d}`, text: `Kept for you ${pad(k)} (sample)`, at: at(k) + (a < 240 ? 0 : 1), seen: `m${pad(k)}` }); promised.push({ answer: ref, sku: "rice", quantity: 1 }); }
+  // meanwhile the counter sells 70 bags of the 300: 230 are left for the 240 answers that go out; the 20 second answers are held and take nothing
+  assert.deepEqual(cdPromises(desks, S, promised).none.length, 260, "nothing is taken while the answers still wait"); assert.ok(st.sell({ sku: "rice", wh: "SHOP", qty: 70_000, ref: "counter", day: DAY }).ok); assert.deepEqual(OfflineDesk.settle(I, desks, D + 120), { messages: 300, sent: 240, held: 20 }); const r = cdPromises(desks, S, promised); assert.deepEqual([r.kept.length, r.short.length, r.none.length, S.free("rice"), st.flags.length], [230, 10, 20, 0, 0]); assert.deepEqual(r.none, promised.slice(240).map((p) => p.answer));
+  const again = cdPromises(desks, S, promised); assert.equal(again.kept.length, 230, "the devices connect once more: nothing is taken twice"); assert.equal(S.free("rice"), 0); for (const c of conv) { const l = I.of(c).filter((m) => m.fromCustomer).map((m) => m.ref!); assert.deepEqual(l, [...l].sort()); } assert.equal(I.messages.filter((m) => m.fromCustomer).length, 300);
+});
+
+test("CHT-38 joined: a faulty tool repeats 5,000 messages through LynkDev's front door; each customer gets one, and a calm business feels nothing", () => {
+  let t = D * 60; const X = new LiveDev(() => t), I = new LiveInbox(), where = new Map<string, string>(), T = cdTool(X, (b, to, text) => { const k = `${b}|${to}`, c = where.get(k) ?? I.open("chat", to, b, "en", "", D).id!; where.set(k, c); return I.write(c, "tool", "public", text, D, true).id ?? null; }); X.plan = "enterprise"; const scope = "chat:messages.write"; I.addAgent({ id: "tool", name: "Tool" });
+  const app = (name: string): { id: string; key: string } => { const a = X.create(name, name, [scope]); assert.ok(a.ok); const k = X.newKey((a as { app: { id: string } }).app.id, name, "live", true); assert.ok(k.ok); return { id: (a as { app: { id: string } }).app.id, key: (k as { key: string }).key }; }, faulty = app("faulty"), calm = app("calm"); assert.equal(T(faulty.key, "shop", { id: "m0", to: "p0", text: "x" }).why, "no_consent"); X.allow("shop", faulty.id, scope, true); X.allow("bakery", calm.id, scope, true);
+  let refused = 0, again = 0, fresh = 0, quiet = 0; for (let i = 0; i < 5_000; i++) { t++; const bad = i % 50 === 49, times = i < 20 ? 1_000 : 1 + (i % 9); for (let k = 0; k < times; k++) { const r = T(bad ? `${faulty.key}x` : faulty.key, "shop", { id: `m${i}`, to: `p${i}`, text: `Your order ${i} (sample)` }); if (!r.ok) { assert.equal(r.why, "bad_key"); refused++; } else if (r.again) again++; else fresh++; } if (i % 100 === 0) { assert.ok(T(calm.key, "bakery", { id: `c${i}`, to: `q${i}`, text: "Bread is ready (sample)" }).ok); quiet++; } }
+  // wrong keys: 100 messages, 500 tries (worked out in CHT-38 alone). Right ones: 4,900 messages. Tries: 20 x 1,000, and from 20 to 4,999 1 + i mod 9 each: 4,980 is 553 rounds of 45 and 3 more (4,997 to 4,999: 2 + 3 + 4 + 3 = 12) = 24,897; together 44,897, less 500 refused, less 4,900 new = 39,497 repeats
+  assert.deepEqual([refused, fresh, again, quiet], [500, 4_900, 39_497, 50]); assert.equal(I.messages.length, 4_950); assert.ok([...where.values()].every((c) => I.of(c).length === 1)); t++; assert.equal(T(faulty.key, "shop", { id: "m1", to: "p1", text: "Other words (sample)" }).why, "repeat_key_changed"); assert.equal(T(faulty.key, "bakery", { id: "n1", to: "p1", text: "x" }).why, "no_consent"); X.allow("shop", faulty.id, scope, false); assert.equal(T(faulty.key, "shop", { id: "n2", to: "p1", text: "x" }).why, "no_consent", "the business stops it with one tap");
+});
+
+test("CHT-49 joined: a shop on Free passes its limit on its busiest day, and still answers, sells and bills everyone, with nothing charged", () => {
+  const I = new LiveInbox(), R = new LiveReach(I, "kivu", "free"), U = new ChatUse("free"), L = inv(), st = shelf({ rice: 250 }), S = cdStock(st, "SHOP", () => 450, () => DAY), link = R.addLink({ place: "window", name: "Window" }).id!; I.addAgent({ id: "ana", name: "Ana", capacity: { chat: 5_000 } }); I.setStatus("ana", "online", D); const told: [number, string][] = []; let sold = 0, out = 0, late = 0;
+  for (let i = 1; i <= 1_200; i++) { assert.ok(R.guestWrite(R.scan(link, `d${i}`, "en", D).guest!, `Hello ${i} (sample)`, D, "1").ok); const u = U.conversation(); assert.ok(u.taken); if (u.tell) told.push([i, u.tell]); } I.route(D);
+  for (const [n, c] of I.convs.entries()) { I.accept(c.id, "ana", D); let text = "Yes, we are open (sample)."; if (n % 4 === 0) { if (S.take(c.id, [{ sku: "rice", quantity: 1 }])) { const who = L.addCustomer({ name: `Guest ${n}`, currency: "USD" }).id!; bill(L, who, "USD", 450); pay(L, who, "USD", 450); sold++; if (n >= 500) late++; } else { out++; text = "Sorry, sold out (sample)."; } } assert.ok(I.write(c.id, "ana", "public", text, D, true).ok); }
+  // 300 of 1,200 want rice, 250 bags exist: 250 sold (n = 0, 4, ... 996), 125 of them after the limit of 500 (n = 500, 504, ... 996), 50 told the truth
+  assert.deepEqual([sold, out, late, S.free("rice"), U.charged], [250, 50, 125, 0, 0]); assert.deepEqual(told, [[400, "near"], [500, "reached"]]); assert.equal(I.messages.filter((m) => m.fromCustomer && !m.answeredBy).length, 0); assert.equal(L.receipts.reduce((s, r) => s + r.amount, 0), 112_500); assert.ok(L.invoices.every((i) => i.state === "paid"));
 });
