@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Актыўныя сеансы",
   "ad_add": "Дадаць адрас",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Дасылаць мне Гэта былі вы? пасля кожнай адзнакі прыходу",
   "att_yesterday": "Учора",
   "att_your_details": "Вашы звесткі",
+  "auth_line": "Адна праграма, каб весці бізнес, грошы і штодзённае жыццё, з інтэрнэтам або без.",
   "av_eg_chair": "Выбар новага старшыні",
   "av_eg_project": "Які праект першым?",
   "av_eg_sunday": "Працаваць па нядзелях",

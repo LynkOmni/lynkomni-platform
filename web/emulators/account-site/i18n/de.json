@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Aktive Sitzungen",
   "ad_add": "Adresse hinzufügen",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Nach jeder Anmeldung „Waren Sie das?“ senden",
   "att_yesterday": "Gestern",
   "att_your_details": "Ihre Angaben",
+  "auth_line": "Eine App für Ihr Geschäft, Ihr Geld und Ihren Alltag, mit und ohne Internet.",
   "av_eg_chair": "Den neuen Vorsitz wählen",
   "av_eg_project": "Welches Projekt zuerst?",
   "av_eg_sunday": "Sonntags öffnen",

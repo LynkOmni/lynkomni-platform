@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "نشست‌های فعال",
   "ad_add": "افزودن نشانی",
@@ -79,6 +79,7 @@
   "att_was_this_you": "پس از هر ورود «این شما بودید؟» را برایم بفرست",
   "att_yesterday": "دیروز",
   "att_your_details": "مشخصات شما",
+  "auth_line": "یک برنامه برای اداره کسب‌وکار، پول و زندگی روزمره شما، با اینترنت یا بدون آن.",
   "av_eg_chair": "انتخاب رئیس تازه",
   "av_eg_project": "کدام پروژه اول؟",
   "av_eg_sunday": "باز بودن در یکشنبه‌ها",

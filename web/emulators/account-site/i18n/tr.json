@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Etkin oturumlar",
   "ad_add": "Adres ekle",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Her girişten sonra bana \"Bu siz miydiniz?\" gönder",
   "att_yesterday": "Dün",
   "att_your_details": "Bilgileriniz",
+  "auth_line": "İşinizi, paranızı ve günlük hayatınızı yönetmek için tek uygulama, internetle de internetsiz de.",
   "av_eg_chair": "Yeni başkanı seçin",
   "av_eg_project": "Önce hangi proje?",
   "av_eg_sunday": "Pazar günleri açık",

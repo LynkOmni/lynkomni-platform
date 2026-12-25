@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "فعال سیشن",
   "ad_add": "پتا شامل کریں",
@@ -79,6 +79,7 @@
   "att_was_this_you": "ہر حاضری کے بعد مجھے «کیا یہ آپ تھے؟» بھیجیں",
   "att_yesterday": "کل",
   "att_your_details": "آپ کی تفصیلات",
+  "auth_line": "آپ کا کاروبار، پیسہ اور روزمرہ زندگی چلانے کے لیے ایک ایپ، انٹرنیٹ کے ساتھ یا اس کے بغیر۔",
   "av_eg_chair": "نیا چیئرپرسن چنیں",
   "av_eg_project": "پہلے کون سا منصوبہ؟",
   "av_eg_sunday": "اتوار کو کھلا رکھنا",

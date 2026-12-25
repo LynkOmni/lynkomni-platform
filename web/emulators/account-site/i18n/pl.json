@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Aktywne sesje",
   "ad_add": "Dodaj adres",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Wysyłaj mi „Czy to Ty?” po każdym wejściu",
   "att_yesterday": "Wczoraj",
   "att_your_details": "Twoje informacje",
+  "auth_line": "Jedna aplikacja do prowadzenia firmy, finansów i codziennego życia, z internetem i bez niego.",
   "av_eg_chair": "Wybierz nowe przewodnictwo",
   "av_eg_project": "Który projekt najpierw?",
   "av_eg_sunday": "Otwarcie w niedziele",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "אַקטיווע סעסיעס",
   "ad_add": "לייגט צו אַן אַדרעס",
@@ -79,6 +79,7 @@
   "att_was_this_you": "שיק מיר „ביסטו עס געווען?” נאָך יעדן אַרײַנקומען",
   "att_yesterday": "נעכטן",
   "att_your_details": "אײַערע פּרטים",
+  "auth_line": "איין אַפּ צו פירן דיין געשעפט, געלט און טעגלעכן לעבן, מיט אָדער אָן אינטערנעט.",
   "av_eg_chair": "קלײַבן אַ נײַעם פֿאָרזיצער",
   "av_eg_project": "וועלכער פּראָיעקט ערשט?",
   "av_eg_sunday": "אָפֿן זונטיק",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "الجلسات النشطة",
   "ad_add": "إضافة عنوان",
@@ -79,6 +79,7 @@
   "att_was_this_you": "أرسل لي «هل كان هذا أنت؟» بعد كل تسجيل حضور",
   "att_yesterday": "أمس",
   "att_your_details": "تفاصيلك",
+  "auth_line": "تطبيق واحد لإدارة عملك وأموالك وحياتك اليومية، مع الإنترنت أو بدونه.",
   "av_eg_chair": "اختيار الرئاسة الجديدة",
   "av_eg_project": "أي مشروع أولًا؟",
   "av_eg_sunday": "الفتح يوم الأحد",

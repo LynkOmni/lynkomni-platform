@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Ενεργές συνεδρίες",
   "ad_add": "Προσθήκη διεύθυνσης",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Στείλε μου Εσείς ήσασταν; μετά από κάθε καταγραφή άφιξης",
   "att_yesterday": "Χθες",
   "att_your_details": "Τα στοιχεία σας",
+  "auth_line": "Μία εφαρμογή για την επιχείρηση, τα χρήματα και την καθημερινότητά σας, με ή χωρίς internet.",
   "av_eg_chair": "Επιλογή νέας προεδρίας",
   "av_eg_project": "Ποιο έργο πρώτα;",
   "av_eg_sunday": "Ανοιχτά τις Κυριακές",

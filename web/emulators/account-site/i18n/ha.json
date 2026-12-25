@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Zaman da ke aiki",
   "ad_add": "Ƙara adireshi",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Aiko min \"Kai ne?\" bayan kowace shiga",
   "att_yesterday": "Jiya",
   "att_your_details": "Bayananku na kai",
+  "auth_line": "Manhaja guda don gudanar da kasuwancinka, kuɗinka da rayuwarka ta yau da kullum, da intanet ko ba tare da shi ba.",
   "av_eg_chair": "Zaɓi sabon shugaba",
   "av_eg_project": "Wane aiki ne na farko?",
   "av_eg_sunday": "Buɗewa ranar Lahadi",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Aktív munkamenetek",
   "ad_add": "Cím hozzáadása",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Küldjék el az Ön volt? kérdést minden belépés után",
   "att_yesterday": "Tegnap",
   "att_your_details": "Az Ön adatai",
+  "auth_line": "Egy alkalmazás a vállalkozása, a pénze és a mindennapjai irányításához, internettel vagy anélkül.",
   "av_eg_chair": "Az új elnök megválasztása",
   "av_eg_project": "Melyik projekt legyen az első?",
   "av_eg_sunday": "Nyitva vasárnap",

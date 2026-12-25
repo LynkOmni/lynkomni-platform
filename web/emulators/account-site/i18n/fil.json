@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Mga aktibong session",
   "ad_add": "Magdagdag ng address",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Padalhan ako ng \"Ikaw ba ito?\" pagkatapos ng bawat pagpasok",
   "att_yesterday": "Kahapon",
   "att_your_details": "Mga detalye mo",
+  "auth_line": "Isang app para patakbuhin ang iyong negosyo, pera at buhay sa bawat araw, may internet man o wala.",
   "av_eg_chair": "Piliin ang bagong tagapangulo",
   "av_eg_project": "Aling proyekto ang una?",
   "av_eg_sunday": "Bukas tuwing Linggo",

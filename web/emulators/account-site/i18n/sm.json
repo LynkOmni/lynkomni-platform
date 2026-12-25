@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Taimi ulufale o loʻo faʻagaoioia",
   "ad_add": "Faʻaopoopo se tuatusi",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Auina mai O oe lea? pe a uma ona faʻailoa le taunuu",
   "att_yesterday": "Ananafi",
   "att_your_details": "Ou faʻamatalaga",
+  "auth_line": "Tasi le polokalame e faʻatautaia ai lau pisinisi, tupe ma le olaga i aso uma, ma pe leai foʻi se initaneti.",
   "av_eg_chair": "Filifili le taʻitaʻifono fou",
   "av_eg_project": "O le fea galuega e muamua?",
   "av_eg_sunday": "Tatala i Aso Sa",

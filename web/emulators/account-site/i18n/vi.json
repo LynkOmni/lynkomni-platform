@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Phiên đang hoạt động",
   "ad_add": "Thêm địa chỉ",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Gửi tôi \"Đây có phải bạn?\" sau mỗi lần vào",
   "att_yesterday": "Hôm qua",
   "att_your_details": "Thông tin của bạn",
+  "auth_line": "Một ứng dụng để vận hành công việc kinh doanh, tiền bạc và cuộc sống hằng ngày, dù có hay không có internet.",
   "av_eg_chair": "Chọn chủ tịch mới",
   "av_eg_project": "Dự án nào trước?",
   "av_eg_sunday": "Mở cửa Chủ nhật",

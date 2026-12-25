@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "ንቁ ክፍለ ጊዜዎች",
   "ad_add": "አድራሻ ያክሉ",
@@ -79,6 +79,7 @@
   "att_was_this_you": "ከእያንዳንዱ መግቢያ በኋላ «እርስዎ ነበሩ?» ላኩልኝ",
   "att_yesterday": "ትናንት",
   "att_your_details": "ዝርዝሮችዎ",
+  "auth_line": "ንግድዎን፣ ገንዘብዎን እና የዕለት ኑሮዎን የሚያስተዳድሩበት አንድ መተግበሪያ፣ በበይነመረብም ያለ በይነመረብም።",
   "av_eg_chair": "አዲሱን ሊቀመንበር ምረጥ",
   "av_eg_project": "የትኛው ፕሮጀክት ይቅደም?",
   "av_eg_sunday": "እሑድ መክፈት",

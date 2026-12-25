@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SavedShelf, SP, spListHtml, spReadHtml, spWhy } from "../src/savedposts.js";
+import { SavedShelf, spHomeHtml, SP, spListHtml, spReadHtml, spWhy } from "../src/savedposts.js";
 import type { SpAnswer, SpLook } from "../src/savedposts.js";
 import { SP_SAMPLE } from "../src/savedsample.generated.js";
 import { LiveBlog } from "../src/bloglive.js";
@@ -104,4 +104,13 @@ test("the generated sample is current (stale: run node tools/saved_sample.mjs)",
   const { execFileSync } = await import("node:child_process"); const { fileURLToPath } = await import("node:url"); const { dirname, join } = await import("node:path");
   const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
   assert.match(execFileSync("node", [join(root, "tools", "saved_sample.mjs"), "--check"], { cwd: root, encoding: "utf8" }), /up to date/);
+});
+
+test("new posts come to Home only for a person who chose it, one at a time, and never one already saved or put away", () => {
+  const m = mem(), a = shelf(m), posts = [pack("p3"), pack("p2"), pack("p1")];
+  assert.equal(a.onHome(posts, true), null); assert.equal(m.store.size, 0);                      // off until chosen, and nothing is kept
+  a.showOnHome(true); assert.equal(a.onHome(posts, true)!.key, "p3"); assert.equal(a.onHome(posts, false), null);
+  a.putAway("p3"); assert.ok(a.save(posts[1]!).ok); assert.equal(shelf(m).onHome(posts, true)!.key, "p1");   // kept on the device: the next opening goes on from here
+  assert.match(spHomeHtml(posts[2]!, look), /data-act="sp:save:p1"[\s\S]*data-act="sp:away:p1"/); assert.equal(spHomeHtml(null, look), "");
+  a.remove("p2"); a.showOnHome(false); assert.equal(m.store.get("k"), null); assert.equal(shelf(m).onHome(posts, true), null);
 });

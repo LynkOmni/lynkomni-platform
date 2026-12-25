@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Aktive økter",
   "ad_add": "Legg til en adresse",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Send meg Var dette deg? etter hver innsjekking",
   "att_yesterday": "I går",
   "att_your_details": "Opplysningene dine",
+  "auth_line": "Én app for å drive bedriften, pengene og hverdagen din, med eller uten internett.",
   "av_eg_chair": "Velg ny leder",
   "av_eg_project": "Hvilket prosjekt først?",
   "av_eg_sunday": "Åpent på søndager",

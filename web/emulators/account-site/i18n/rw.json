@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Ibihe byo kwinjira birimo",
   "ad_add": "Ongeraho aho utuye",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Nyoherereza \"Ni wowe?\" nyuma yo kwinjira kose",
   "att_yesterday": "Ejo hashize",
   "att_your_details": "Umwirondoro wawe",
+  "auth_line": "Porogaramu imwe yo gucunga ubucuruzi bwawe, amafaranga yawe n'ubuzima bwa buri munsi, ufite interineti cyangwa utayifite.",
   "av_eg_chair": "Hitamo umuyobozi mushya",
   "av_eg_project": "Ni uwuhe mushinga wa mbere?",
   "av_eg_sunday": "Gufungura ku cyumweru",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Sesi aktif",
   "ad_add": "Tambahkan alamat",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Kirimi saya \"Apakah ini Anda?\" setelah setiap kehadiran",
   "att_yesterday": "Kemarin",
   "att_your_details": "Rincian Anda",
+  "auth_line": "Satu aplikasi untuk menjalankan bisnis, uang, dan kehidupan sehari-hari Anda, dengan atau tanpa internet.",
   "av_eg_chair": "Pilih ketua baru",
   "av_eg_project": "Proyek mana dulu?",
   "av_eg_sunday": "Buka hari Minggu",

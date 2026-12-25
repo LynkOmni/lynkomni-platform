@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "فعال سيشن",
   "ad_add": "پتو شامل ڪريو",
@@ -79,6 +79,7 @@
   "att_was_this_you": "هر حاضري کانپوءِ مونکي «ڇا اهو توهان هئا؟» موڪليو",
   "att_yesterday": "ڪالهه",
   "att_your_details": "توهان جا تفصيل",
+  "auth_line": "توهان جي ڪاروبار، پئسي ۽ روزاني زندگي هلائڻ لاءِ هڪ ايپ، انٽرنيٽ سان يا ان کان سواءِ.",
   "av_eg_chair": "نئون چيئرپرسن چونڊيو",
   "av_eg_project": "پهريان ڪهڙو منصوبو؟",
   "av_eg_sunday": "آچر تي کليل",

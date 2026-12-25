@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Активне сесије",
   "ad_add": "Додај адресу",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Пошаљи ми Да ли сте то били ви? после сваке пријаве доласка",
   "att_yesterday": "Јуче",
   "att_your_details": "Ваши подаци",
+  "auth_line": "Једна апликација за вођење посла, новца и свакодневног живота, са интернетом или без њега.",
   "av_eg_chair": "Изаберите ново председништво",
   "av_eg_project": "Који пројекат први?",
   "av_eg_sunday": "Отворено недељом",

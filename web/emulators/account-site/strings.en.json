@@ -649,5 +649,6 @@
  "ad_err_pin": "This is not a place code or coordinates.",
  "ad_err_long": "Use at most {n} letters.",
  "ad_err_ring": "Choose either to ring or not to ring.",
- "ad_no_code": "Nothing is left without your code."
+ "ad_no_code": "Nothing is left without your code.",
+ "auth_line": "One app to run your business, money and daily life, with or without internet."
 }

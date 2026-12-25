@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Sessioni attive",
   "ad_add": "Aggiungi un indirizzo",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Mi invii «Era lei?» dopo ogni entrata",
   "att_yesterday": "Ieri",
   "att_your_details": "I tuoi dettagli",
+  "auth_line": "Un'unica app per gestire la sua attività, il suo denaro e la sua vita quotidiana, con o senza internet.",
   "av_eg_chair": "Scegli la nuova presidenza",
   "av_eg_project": "Quale progetto per primo?",
   "av_eg_sunday": "Aprire la domenica",

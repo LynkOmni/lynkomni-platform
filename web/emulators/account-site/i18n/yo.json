@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "Àwọn ìgbà tó ń ṣiṣẹ́",
   "ad_add": "Fi àdírẹ́sì kún un",
@@ -79,6 +79,7 @@
   "att_was_this_you": "Ẹ fi \"Ṣé ẹ̀yin ni?\" ránṣẹ́ sí mi lẹ́yìn gbogbo ìwọlé",
   "att_yesterday": "Àná",
   "att_your_details": "Àlàyé nípa rẹ",
+  "auth_line": "Áàpù kan láti ṣàkóso iṣẹ́ yín, owó yín àti ìgbésí ayé yín ojoojúmọ́, pẹ̀lú íńtánẹ́ẹ̀tì tàbí láìsí rẹ̀.",
   "av_eg_chair": "Yan alága tuntun",
   "av_eg_project": "Iṣẹ́ wo ló kọ́kọ́?",
   "av_eg_sunday": "Ṣíṣí ní ọjọ́ Àìkú",

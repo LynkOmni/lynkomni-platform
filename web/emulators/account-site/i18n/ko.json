@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "활성 세션",
   "ad_add": "주소 추가",
@@ -79,6 +79,7 @@
   "att_was_this_you": "출근할 때마다 \"본인이 맞나요?\" 보내기",
   "att_yesterday": "어제",
   "att_your_details": "내 정보",
+  "auth_line": "인터넷이 있어도 없어도 비즈니스, 돈, 일상생활을 하나의 앱으로 운영하세요.",
   "av_eg_chair": "새 의장 선출",
   "av_eg_project": "어떤 사업을 먼저 할까요?",
   "av_eg_sunday": "일요일 개방",

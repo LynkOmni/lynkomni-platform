@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "8a866fcbf2e00ac0d41cb57059cb4022151e644e4af8d82ff318f95315e1d4a7",
+ "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
  "texts": {
   "active_sessions": "活动会话",
   "ad_add": "添加地址",
@@ -79,6 +79,7 @@
   "att_was_this_you": "每次签到后给我发送“是您本人吗？”",
   "att_yesterday": "昨天",
   "att_your_details": "您的资料",
+  "auth_line": "一个应用，打理你的生意、钱和日常生活，有没有网络都能用。",
   "av_eg_chair": "选出新主席",
   "av_eg_project": "先做哪个项目？",
   "av_eg_sunday": "周日开放",
