@@ -4672,9 +4672,9 @@
     {
      "id": "screens",
      "leader": "A dashboard for payments, holds, refunds, disputes and payouts",
-     "lynkomni": "The Money pages for all of this, in every language",
-     "built": false,
-     "build_in": "14"
+     "lynkomni": "The Money pages in LynkAcc and the Business app: payments and holds, disputed payments, payouts, and paying many people, in every language",
+     "built": true,
+     "where": "ts/src/moneyview.ts; ts/src/mpaylive.ts"
     },
     {
      "id": "providers_live",
