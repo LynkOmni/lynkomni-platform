@@ -31,6 +31,7 @@ class NoticeCare:
         self.emit = emit or (lambda who, type_, payload: None)
         self.mine, self.held, self.guests, self.rung, self.must, self.drills, self.waits = {}, {}, {}, [], {}, [], {}
         self.lead, self.proofs, self.moved = lead or (lambda b, p: None), [], {}
+        self.again, self.disaster = {}, set()
 
     # ---- one person
     def of(self, person):
@@ -111,6 +112,8 @@ class NoticeCare:
         why = "fewer" if kind in self.of(person)["fewer"] else self.rings(person, kind, *_clock(now, kw.get("country")))
         if why != "ring" and N.KINDS[kind]["can_turn_off"]:
             kw["contacts"] = ("bell",)
+        if (kw.get("country") in self.disaster or "*" in self.disaster) and N.family(kind) not in ("danger", "security"):
+            why, kw["contacts"] = "disaster", ("bell",)                       # the little line there is belongs to danger
         res = self.n.notify(kind, person, event_id, now, prefs=st, **kw)
         res["rings"] = why
         if why == "ring" and res.get("nid"):
@@ -120,6 +123,36 @@ class NoticeCare:
                 if state == "yes":
                     self.n.notify(kind, who, event_id, now, business=kw.get("business"), record=kw.get("record"))
         return res
+
+    def snooze(self, nid, person, minutes, now, until_done=False):
+        """Again in so many minutes, once or until it is done (point 40). Danger is taken over or answered, never put off."""
+        l = self.n.lines[nid]
+        if l["person"] != person:
+            raise PermissionError("only your own")
+        if N.family(l["kind"]) == "danger":
+            raise PermissionError("danger is not put off")
+        if not PERSON["snooze_least_min"] <= minutes <= PERSON["snooze_most_min"]:
+            raise ValueError("between 5 minutes and 7 days")
+        self.again[nid] = {"at": now + minutes * 60, "every": minutes * 60 if until_done else None}
+
+    def ring_again(self, now):
+        """What was put off and is due: rings unless it is done, over, or the person is in a quiet time (then when that ends)."""
+        out = []
+        for nid, a in list(self.again.items()):
+            l = self.n.lines.get(nid)
+            if not l or l["done_by"] or l["cleared"] or (a["at"] <= now and not N.still_useful(l["kind"], l["at"], now)):
+                del self.again[nid]
+            elif a["at"] <= now and self.rings(l["person"], l["kind"], *_clock(now, None)) == "ring":
+                out.append(nid)
+                if a["every"]:
+                    a["at"] = now + a["every"]
+                else:
+                    del self.again[nid]
+        return out
+
+    def set_disaster(self, country, on):
+        """Weak or full networks after a disaster (point 124): in that country ("*" for everywhere) only danger and security go out; the rest waits in the bell."""
+        (self.disaster.add if on else self.disaster.discard)(country)
 
     # ---- teams
     def before_sending(self, sender, receiver, kind, next_shift=None):

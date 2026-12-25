@@ -762,7 +762,9 @@
   "copy": "A person of trust gets a copy of danger messages only after they said yes, and either of the two ends it at any time.",
   "discreet": "A neutral name, picture and words. Danger still says its level.",
   "sound_diary": 10,
-  "undo_s": 10
+  "undo_s": 10,
+  "snooze_least_min": 5,
+  "snooze_most_min": 10080
  },
  "team": {
   "job_limit_an_hour": {

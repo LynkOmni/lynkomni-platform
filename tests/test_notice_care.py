@@ -108,6 +108,16 @@ class LastPieces(Care):
         r = self.c.notify("staff_request", "ben", "e", T0, business="b"); self.assertRaises(PermissionError, self.c.not_for_me, r["nid"], "ben")
         self.c.lead = lambda b, p: "ama"; self.c.not_for_me(r["nid"], "ben", now=T0); self.assertEqual(self.c.n.lines[r["nid"]]["done_by"], "ama")
 
+    def test_put_off_until_it_is_done_and_never_danger(self):
+        r = self.c.notify("staff_request", "ama", "e", T0, business="b"); self.c.snooze(r["nid"], "ama", 30, T0, until_done=True)
+        self.assertEqual([self.c.ring_again(T0 + m * 60) for m in (29, 30, 45, 60)], [[], [r["nid"]], [], [r["nid"]]]); self.c.n.act(r["nid"], "ama"); self.assertEqual(self.c.ring_again(T0 + 7200), [])
+        d = self.c.notify("protection_alert", "ama", "d", T0, business="b"); self.assertRaises(PermissionError, self.c.snooze, d["nid"], "ama", 30, T0); self.assertRaises(ValueError, self.c.snooze, r["nid"], "ama", 1, T0)
+
+    def test_after_a_disaster_only_danger_uses_the_line(self):
+        self.c.set_disaster("RW", True); f = lambda k, e, c: self.c.notify(k, "ama", e, T0, business="b", record=e, country=c, contacts=("bell", "push"))
+        self.assertEqual([f("order_step", "1", "RW")["channels"], "push" in f("protection_alert", "2", "RW")["channels"], "push" in f("order_step", "3", "CM")["channels"]], [["bell"], True, True])
+        self.c.set_disaster("RW", False); self.assertIn("push", f("order_step", "4", "RW")["channels"])
+
     def test_a_proof_shows_any_later_change_and_carries_no_words_or_person(self):
         for i in range(3): self.c.prove(self.c.notify("staff_request", "secret-ama", f"e{i}", T0 + i, business="b", record=str(i), facts={"n": f"Secret {i}"})["nid"])
         self.assertIsNone(self.c.proofs_hold()); self.assertNotIn("ecret", str(self.c.proofs))
