@@ -4,10 +4,17 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Acepto",
   "bp_alert": "Alerta de seguridad pendiente. Abra Mensajes para leerla.",
+  "bp_app_asks": "{app} pide iniciar tu sesión.",
+  "bp_app_done": "Mira la otra pantalla. Si no se abrió, empieza allí de nuevo.",
+  "bp_app_gets": "Recibe: {facts}",
+  "bp_app_line": "{n}. Entrar en una app ({count})",
+  "bp_app_no": "{n}. Ese no soy yo",
+  "bp_app_number": "Escribe el número de esa pantalla: {numbers}",
+  "bp_app_x_fact": "Tu nombre visible",
   "bp_birth_confirm": "Día {d}, mes {m}, año {y}. ¿Es correcto?",
   "bp_birth_day": "Escriba el día en que nació (1 a 31):",
   "bp_birth_forget": "Comprobamos su edad y luego olvidamos la fecha.",
@@ -45,6 +52,7 @@
   "bp_new_pin": "Elija un PIN de 4 a 8 dígitos:",
   "bp_new_sign_in": "Nuevo inicio de sesión en su cuenta",
   "bp_no_messages": "No hay mensajes nuevos.",
+  "bp_pay": "Pagar a un proveedor",
   "bp_pin_again": "Introduzca el mismo PIN otra vez:",
   "bp_pin_help": "El PIN de un empleado lo restablece el dueño o un encargado en el dispositivo. Para el PIN de su cuenta, elija Restablecer mi PIN.",
   "bp_pin_mismatch": "Los PIN no coincidían.",
@@ -87,13 +95,6 @@
   "ch_text": "Enviar un SMS",
   "ch_voice": "Llamar al menú de voz",
   "ch_working": "Un momento, estamos en ello.",
-  "title": "LynkPOS en un teléfono de teclas",
-  "bp_app_asks": "{app} pide iniciar tu sesión.",
-  "bp_app_done": "Mira la otra pantalla. Si no se abrió, empieza allí de nuevo.",
-  "bp_app_gets": "Recibe: {facts}",
-  "bp_app_line": "{n}. Entrar en una app ({count})",
-  "bp_app_no": "{n}. Ese no soy yo",
-  "bp_app_number": "Escribe el número de esa pantalla: {numbers}",
-  "bp_app_x_fact": "Tu nombre visible"
+  "title": "LynkPOS en un teléfono de teclas"
  }
 }

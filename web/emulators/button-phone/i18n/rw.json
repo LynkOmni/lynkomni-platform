@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Ndemera",
   "bp_alert": "Hari imenyesha ry'umutekano. Fungura Ubutumwa urisome.",
@@ -52,6 +52,7 @@
   "bp_new_pin": "Hitamo PIN y'imibare 4 kugeza ku 8:",
   "bp_new_sign_in": "Kwinjira gushya kuri konti yawe",
   "bp_no_messages": "Nta butumwa bushya.",
+  "bp_pay": "Ishyura utanga serivisi",
   "bp_pin_again": "Ongera wandike PIN imwe:",
   "bp_pin_help": "PIN y'umukozi ihindurwa na nyir'ubucuruzi cyangwa umuyobozi ku gikoresho. Ku PIN ya konti yawe, hitamo Hindura PIN yanjye.",
   "bp_pin_mismatch": "PIN ntizari zimwe.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Sumasang-ayon ako",
   "bp_alert": "May naghihintay na security alert. Buksan ang Mga Mensahe para basahin.",
@@ -52,6 +52,7 @@
   "bp_new_pin": "Pumili ng PIN na 4 hanggang 8 numero:",
   "bp_new_sign_in": "Bagong sign-in sa iyong account",
   "bp_no_messages": "Walang bagong mensahe.",
+  "bp_pay": "Magbayad sa provider",
   "bp_pin_again": "Ilagay muli ang parehong PIN:",
   "bp_pin_help": "Ang PIN ng staff ay nire-reset ng may-ari o manager sa device. Para sa sarili mong PIN ng account, piliin ang I-reset ang aking PIN.",
   "bp_pin_mismatch": "Hindi magkapareho ang mga PIN.",

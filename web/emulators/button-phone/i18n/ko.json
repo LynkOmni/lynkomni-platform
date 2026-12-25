@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. 동의합니다",
   "bp_alert": "보안 알림이 있습니다. 메시지를 열어 확인하세요.",
@@ -52,6 +52,7 @@
   "bp_new_pin": "4~8자리 PIN을 고르세요:",
   "bp_new_sign_in": "계정에 새로 로그인함",
   "bp_no_messages": "새 메시지가 없습니다.",
+  "bp_pay": "공급업체에 결제",
   "bp_pin_again": "같은 PIN을 다시 입력하세요:",
   "bp_pin_help": "직원 PIN은 소유자나 관리자가 기기에서 재설정합니다. 본인 계정 PIN은 내 PIN 재설정을 고르세요.",
   "bp_pin_mismatch": "PIN이 일치하지 않았습니다.",

@@ -2,7 +2,7 @@
  *  for the person's account, a counter and LynkKiosk. In use every answer here is written by the cloud; a page never confirms anything by
  *  itself: only `paid` (the payment partner) and `answer` (the provider) move a purchase on. */
 import { ESSENTIAL } from "./essential.generated.js";
-import { ES_SERVICES, esAskAgainAt, esBestValue, esBudget, esBulkCheck, esDetailProblem, esHealth, esHeld, esMayMove, esMayReport, esMustConfirm, esNextDay, esOffersAge, esPrice, esRegularDue, esService, esSigns } from "./essential.js";
+import { esHabit, ES_SERVICES, esAskAgainAt, esBestValue, esBudget, esBulkCheck, esDetailProblem, esHealth, esHeld, esMayMove, esMayReport, esMustConfirm, esNextDay, esOffersAge, esPrice, esRegularDue, esService, esSigns } from "./essential.js";
 import type { EsEvery, EsHealth, EsOffer, EsPast, EsPrice, EsRate, EsRule, EsServiceId, EsSign, EsState } from "./essential.js";
 
 export interface EsAnswer { state: "delivered" | "failed" | "unknown"; result?: { kind: string; text: string }; why?: string }
@@ -110,6 +110,11 @@ export class LiveEssential {
   }
   reportAnswer(id: string, giveBack: boolean): void { const r = this.reports.get(id); if (!r || r.answer) return; r.answer = giveBack ? "given_back" : "stands"; if (giveBack) this.owe(this.b(id), r.reason); }
 
+  /** What this person buys again and again: a suggestion only, with their latest purchase of it. */
+  habits(): { purchase: EsPurchase; every: EsEvery }[] {
+    const own = this.mine().filter((b) => b.who === this.who && b.state === "delivered");
+    return esHabit(own.map((b) => ({ service: b.quote.ask.service, detail: b.quote.ask.detail, day: Math.floor(b.delivered_at! / 86400) })), this.regular.filter((r) => r.on).map((r) => [r.ask.service, r.ask.detail] as const)).map((h) => ({ purchase: own.find((b) => b.quote.ask.service === h.service && b.quote.ask.detail === h.detail)!, every: h.every }));
+  }
   startRegular(quote: string, every: EsEvery, first: number, most: number): string {
     const q = this.quotes.get(quote); if (!q || !Number.isSafeInteger(most) || most < q.total) throw new Error("terms"); this.plan("scheduled_payments");
     const id = this.id("r"); this.regular.push({ id, ask: { ...q.ask, amount: q.ask.offer ? null : q.amount }, every, first, n: 0, most, told: null, on: true }); return id;

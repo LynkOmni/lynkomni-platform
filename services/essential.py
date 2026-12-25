@@ -160,8 +160,23 @@ class Essential:
             return
         s.answers.setdefault(b["provider"], []).append((t, a["state"])); del s.answers[b["provider"]][:-E.RULES["health"]["last"]]
         if a["state"] == "delivered":
-            b["result"], b["commission"], b["delivered_at"] = a.get("result"), a.get("commission", 0), int(t); s._to(i, "delivered", t); s._books(b)
+            b["result"], b["commission"], b["delivered_at"] = a.get("result"), a.get("commission", 0), int(t); s._to(i, "delivered", t); s._books(b); s._receipt(b, t)
         else: s._owe(i, a.get("why", "provider"), t)
+
+    def _receipt(s, b, t):
+        """A business's purchase files its receipt in LynkFiles by itself, once; the code is never in it, only on the purchase. A shop that
+        took the cash gives its member points on what the shop earned, never on the customer's bill."""
+        if b["merchant"]:
+            s.p.files.store(b["merchant"], b["person"], "other", b["id"], "receipt", ("\n".join([s.providers[b["provider"]]["name"], b["service"], f"{b['total']} {b['currency']} (whole minor units; fee {b['fee']})", time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(t)), b["id"]]) + "\n").encode())
+        if b["taken_by"] and b["commission"]:
+            try: s.p.rewards.sale(b["taken_by"][0], b["id"], b["person"], b["commission"], served_by=b["taken_by"][1], now=t)
+            except KeyError: pass                                                                      # no programme here, or not a member
+
+    def habits(s, person, now=None):
+        """What LynkAssist may suggest buying regularly (essential_regular_suggest); the person sets it up themselves, with their own limit."""
+        own = [b for b in s.buys.values() if b["person"] == person and b["state"] == "delivered"]; last = {(b["service"], b["digest"]): b for b in own}
+        found = E.habit([{"service": b["service"], "detail": b["digest"], "day": int(b["delivered_at"] // E.DAY)} for b in own], [(r["q"]["service"], _digest(r["q"]["service"], r["detail"])) for r in s.regular.values() if r["person"] == person and r["on"]])
+        return [{"purchase": last[(x["service"], x["detail"])]["id"], "service": x["service"], "every": x["every"], "label": "suggestion"} for x in found]
 
     def _owe(s, i, why, t):
         """Owed back in full, and asked for by itself."""

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Saya bersetuju",
   "bp_alert": "Ada amaran keselamatan menunggu. Buka Mesej untuk membacanya.",
@@ -52,6 +52,7 @@
   "bp_new_pin": "Pilih PIN 4 hingga 8 digit:",
   "bp_new_sign_in": "Log masuk baharu ke akaun anda",
   "bp_no_messages": "Tiada mesej baharu.",
+  "bp_pay": "Bayar pembekal",
   "bp_pin_again": "Masukkan PIN yang sama sekali lagi:",
   "bp_pin_help": "PIN kakitangan ditetapkan semula oleh pemilik atau pengurus pada peranti. Untuk PIN akaun anda sendiri, pilih Tetapkan semula PIN saya.",
   "bp_pin_mismatch": "PIN tidak sama.",

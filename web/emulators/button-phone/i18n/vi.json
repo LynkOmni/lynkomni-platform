@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Tôi đồng ý",
   "bp_alert": "Có cảnh báo bảo mật đang chờ. Mở Tin nhắn để đọc.",
@@ -52,6 +52,7 @@
   "bp_new_pin": "Chọn mã PIN từ 4 đến 8 chữ số:",
   "bp_new_sign_in": "Đăng nhập mới vào tài khoản của bạn",
   "bp_no_messages": "Không có tin nhắn mới.",
+  "bp_pay": "Trả nhà cung cấp",
   "bp_pin_again": "Nhập lại đúng mã PIN đó:",
   "bp_pin_help": "Mã PIN của nhân viên do chủ hoặc quản lý đặt lại trên thiết bị. Với mã PIN tài khoản của bạn, chọn Đặt lại mã PIN của tôi.",
   "bp_pin_mismatch": "Hai mã PIN không khớp.",

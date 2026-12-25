@@ -4,10 +4,17 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Elfogadom",
   "bp_alert": "Biztonsági riasztás vár. Nyissa meg az Üzeneteket az elolvasásához.",
+  "bp_app_asks": "A(z) {app} szeretné beléptetni.",
+  "bp_app_done": "Nézze meg a másik képernyőt. Ha nem nyílt meg, ott kezdje újra.",
+  "bp_app_gets": "Megkapja: {facts}",
+  "bp_app_line": "{n}. Belépés alkalmazásba ({count})",
+  "bp_app_no": "{n}. Nem, ez nem én vagyok",
+  "bp_app_number": "Írja be a másik képernyőn látható számot: {numbers}",
+  "bp_app_x_fact": "Az Ön megjelenített neve",
   "bp_birth_confirm": "Év: {y}, hónap: {m}, nap: {d}. Ez így helyes?",
   "bp_birth_day": "Írja be, hányadikán született (1–31):",
   "bp_birth_forget": "Ellenőrizzük az életkorát, aztán elfelejtjük a dátumot.",
@@ -45,6 +52,7 @@
   "bp_new_pin": "Válasszon 4–8 számjegyű PIN-kódot:",
   "bp_new_sign_in": "Új bejelentkezés a fiókjába",
   "bp_no_messages": "Nincs új üzenet.",
+  "bp_pay": "Fizetés szolgáltatónak",
   "bp_pin_again": "Adja meg újra ugyanazt a PIN-kódot:",
   "bp_pin_help": "A munkatársi PIN-kódot a tulajdonos vagy egy vezető állítja vissza az eszközön. A saját fiókja PIN-kódjához válassza a PIN-kód visszaállítása pontot.",
   "bp_pin_mismatch": "A két PIN-kód nem egyezett.",
@@ -87,13 +95,6 @@
   "ch_text": "SMS küldése",
   "ch_voice": "Hangmenü hívása",
   "ch_working": "Egy pillanat, dolgozom rajta.",
-  "title": "LynkPOS nyomógombos telefonon",
-  "bp_app_asks": "A(z) {app} szeretné beléptetni.",
-  "bp_app_done": "Nézze meg a másik képernyőt. Ha nem nyílt meg, ott kezdje újra.",
-  "bp_app_gets": "Megkapja: {facts}",
-  "bp_app_line": "{n}. Belépés alkalmazásba ({count})",
-  "bp_app_no": "{n}. Nem, ez nem én vagyok",
-  "bp_app_number": "Írja be a másik képernyőn látható számot: {numbers}",
-  "bp_app_x_fact": "Az Ön megjelenített neve"
+  "title": "LynkPOS nyomógombos telefonon"
  }
 }

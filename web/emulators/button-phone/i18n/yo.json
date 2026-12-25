@@ -4,10 +4,17 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Mo gbà",
   "bp_alert": "Ìkìlọ̀ ààbò ń dúró. Ẹ ṣí Àwọn ìfiránṣẹ́ láti kà á.",
+  "bp_app_asks": "{app} ń béèrè láti mú ọ wọlé.",
+  "bp_app_done": "Wo ojú ẹ̀rọ kejì. Tí kò bá ṣí, bẹ̀rẹ̀ lẹ́ẹ̀kan sí i níbẹ̀.",
+  "bp_app_gets": "Ó ń gba: {facts}",
+  "bp_app_line": "{n}. Ìwọlé sí áàpù ({count})",
+  "bp_app_no": "{n}. Rárá, èmi kọ́",
+  "bp_app_number": "Tẹ nọ́mbà tó wà lórí ojú ẹ̀rọ yẹn: {numbers}",
+  "bp_app_x_fact": "Orúkọ ìfihàn rẹ",
   "bp_birth_confirm": "Ọjọ́ {d}, oṣù {m}, ọdún {y}. Ṣé ó tọ́?",
   "bp_birth_day": "Ẹ tẹ ọjọ́ tí a bí yín (1 sí 31):",
   "bp_birth_forget": "A ń ṣàyẹ̀wò ọjọ́ orí yín, lẹ́yìn náà a gbàgbé ọjọ́ náà.",
@@ -45,6 +52,7 @@
   "bp_new_pin": "Yan PIN oní-nọ́ńbà 4 sí 8:",
   "bp_new_sign_in": "Ìwọlé tuntun sí àkáǹtì yín",
   "bp_no_messages": "Kò sí ìfiránṣẹ́ tuntun.",
+  "bp_pay": "San owó fún olùpèsè",
   "bp_pin_again": "Tún PIN kan náà tẹ̀:",
   "bp_pin_help": "Olùní tàbí alábòójútó ló ń tún PIN òṣìṣẹ́ ṣe lórí ẹ̀rọ. Fún PIN àkọọ́lẹ̀ tiyín, yan Tún PIN mi ṣe.",
   "bp_pin_mismatch": "Àwọn PIN náà kò bára mu.",
@@ -87,13 +95,6 @@
   "ch_text": "Fi àtẹ̀jíṣẹ́ ránṣẹ́",
   "ch_voice": "Pe àkójọ ohùn",
   "ch_working": "Ẹ dúró díẹ̀, à ń ṣiṣẹ́ lé e lórí.",
-  "title": "LynkPOS lórí fóònù oníbọ́tìnnì",
-  "bp_app_asks": "{app} ń béèrè láti mú ọ wọlé.",
-  "bp_app_done": "Wo ojú ẹ̀rọ kejì. Tí kò bá ṣí, bẹ̀rẹ̀ lẹ́ẹ̀kan sí i níbẹ̀.",
-  "bp_app_gets": "Ó ń gba: {facts}",
-  "bp_app_line": "{n}. Ìwọlé sí áàpù ({count})",
-  "bp_app_no": "{n}. Rárá, èmi kọ́",
-  "bp_app_number": "Tẹ nọ́mbà tó wà lórí ojú ẹ̀rọ yẹn: {numbers}",
-  "bp_app_x_fact": "Orúkọ ìfihàn rẹ"
+  "title": "LynkPOS lórí fóònù oníbọ́tìnnì"
  }
 }

@@ -6,6 +6,7 @@ import { esService } from "./essential.js";
 import type { EsEvery, EsHealth, EsOffer, EsServiceId, EsSign } from "./essential.js";
 import type { EsPurchase, EsQuote, EsRefusal, LiveEssential } from "./essentiallive.js";
 import { ckParseAmount } from "./checkout.js";
+import { ReadAloud, readAloudNote } from "./readaloud.js";
 import { noticeHtml } from "./errorbox.js";
 
 export interface EsLook {
@@ -14,6 +15,9 @@ export interface EsLook {
   /** The shared phone field for a number to top up, and the whole number once it is complete. */ phone: (id: string, label: string) => string; number: (id: string) => string | null;
   chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string; copy: (text: string) => void;
   /** The licensed partner's payment: the page only asks for it and hears the answer. */ pay: (b: EsPurchase, answer: (ok: boolean) => void) => void;
+  /** At a counter or a kiosk: which services this place sells, whether cash is taken by the person serving, and the partner's commission for one purchase. */ till?: { only: () => readonly EsServiceId[]; cash: boolean; /** The device's own bar has Back. */ ownBack?: boolean; commission?: (b: EsPurchase) => number | null };
+  /** A page whose style names differ: this part's class names and the page's own. */ classes?: Record<string, string>;
+  /** Saves or prints the receipt of a delivered purchase. */ receipt?: (b: EsPurchase, rows: readonly (readonly [string, string])[]) => void;
   /** The step-up card (password, passkey or 2FA) before money leaves for another person. */ stepUp: (then: () => void) => void; draw: () => void;
 }
 type EsStep = "home" | "offers" | "details" | "review" | "one" | "mine";
@@ -21,6 +25,8 @@ const esEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").rep
 const ES_SERVICE: Record<EsServiceId, string> = { airtime: "es_s_airtime", data: "es_s_data", esim: "es_s_esim", power_token: "es_s_power_token", power_bill: "es_s_power_bill", water: "es_s_water", internet: "es_s_internet", tv: "es_s_tv", rent_dues: "es_s_rent_dues", voucher: "es_s_voucher", school_fees: "es_s_school_fees", tickets: "es_s_tickets", transport_card: "es_s_transport_card", toll: "es_s_toll", parking: "es_s_parking", government: "es_s_government", transfer: "es_s_transfer", loan: "es_s_loan", insurance: "es_s_insurance", savings: "es_s_savings" };
 const ES_GROUP: Record<string, string> = { phone: "es_g_phone", home: "es_g_home", learning: "es_g_learning", travel: "es_g_travel", public: "es_g_public", money: "es_g_money" };
 const ES_GROUP_ICON: Record<string, string> = { phone: "ui-phone", home: "ui-home", learning: "ui-doc", travel: "ui-globe", public: "ui-receipt", money: "ui-pay-wallet" };
+const ES_SAY: Record<string, [("success" | "info" | "warning" | "error"), string]> = { approval: ["info", "es_t_approval"], waiting_payment: ["info", "es_t_waiting"], paid: ["info", "es_t_paid"], asking: ["info", "es_t_asking"], delivered: ["success", "es_t_delivered"], refund_due: ["warning", "es_t_refund"], refund_asked: ["warning", "es_t_refund"], refunded: ["info", "es_t_refunded"], payment_failed: ["warning", "es_t_failed"], stopped: ["info", "es_t_stopped"] };
+const ES_ICON: Record<EsServiceId, string> = { airtime: "ui-phone", data: "lit-airtime-data", esim: "ui-globe", power_token: "ui-bolt", power_bill: "lit-bills", water: "ui-receipt", internet: "ui-layers", tv: "ui-layers", rent_dues: "ui-home", voucher: "ui-commission", school_fees: "ui-doc", tickets: "lit-tickets", transport_card: "ui-pay-card", toll: "ui-route", parking: "ui-locate", government: "lit-government", transfer: "ui-transfer", loan: "lit-partner-finance", insurance: "ui-lock", savings: "ui-pay-wallet" };
 const ES_DETAIL: Record<string, string> = { phone: "es_d_phone", meter: "es_d_meter", account: "es_d_account", smart_card: "es_d_smart_card", reference: "es_d_reference", plate: "es_d_plate", passengers: "es_d_passengers", receiver: "es_d_receiver", device: "es_d_device" };
 const ES_SIGN: Record<EsSign, string> = { same_again: "es_c_same_again", new_detail: "es_c_new_detail", many_today: "es_c_many_today", larger_than_usual: "es_c_larger_than_usual", name_unknown: "es_c_name_unknown", nobody_asks: "es_c_nobody_asks", moved_network: "es_c_moved_network" };
 const ES_NO: Record<EsRefusal, string> = { coming_soon: "coming_soon", partner_decides: "es_n_partner", provider_down: "es_n_down", offer_gone: "es_n_offer_gone", offer: "es_n_offer", amount: "es_n_amount", missing: "es_n_missing", only_digits: "es_n_digits", length: "es_n_length", check_digit: "es_n_check", not_known: "es_n_not_known", rate_ended: "es_n_rate", ask_again: "es_n_rate", confirm: "es_n_confirm", step_up: "es_n_confirm" };
@@ -50,22 +56,31 @@ export class EssentialView {
 
   html(): string {
     const told = this.told ? noticeHtml(this.t, this.told) : "", off = this.c.online() ? "" : noticeHtml(this.t, { level: "info", text: this.t("es_offline") });
-    const back = this.step === "home" ? "" : `<div class="es-back">${this.act("back", "nv_back", { icon: "ui-arrow-left" })}</div>`;
+    const back = this.step === "home" || this.c.till?.ownBack ? "" : `<div class="es-back">${this.act("back", "ln_back", { icon: "ui-arrow-left" })}</div>`;
     const body = this.step === "home" ? this.homeHtml() : this.step === "offers" ? this.offersHtml() : this.step === "details" ? this.detailsHtml() : this.step === "review" ? this.reviewHtml() : this.step === "one" ? this.oneHtml() : this.mineHtml();
-    return `<div class="rw es" data-step="${this.step}">${back}${off}${told}${body}</div>`;
+    const out = `<div class="rw es" data-step="${this.step}">${back}${off}${told}${body}</div>`, own = this.c.classes; return own ? out.replace(/class="([^"]*)"/g, (_m, names: string) => `class="${names.split(" ").map((n) => own[n] ?? n).join(" ")}"`) : out;
   }
+  /** A counter shows what this place sells and nothing of anybody's own. */
+  private tillHtml(): string {
+    const only = this.c.till!.only(), open = this.k.services(this.c.country());
+    return `<div class="es-tiles" role="group" aria-label="${esEsc(this.t("es_first"))}" data-order="alpha">${only.map((id) => `<button type="button" class="es-tile" data-label="${esEsc(this.t(ES_SERVICE[id]))}" data-act="${esEsc(this.c.prefix)}service:${id}">${this.c.icon(ES_ICON[id])}<span>${esEsc(this.t(ES_SERVICE[id]))}</span>${open.find((s) => s.id === id)?.open ? "" : `<small class="note">${esEsc(this.t("coming_soon"))}</small>`}</button>`).join("")}</div>`;
+  }
+  /** Starts at the first page for these services; one service alone opens at once. */
+  start(): void { this.go("home"); this.need = ""; this.told = null; const only = this.c.till?.only() ?? []; if (only.length === 1) this.doAct(`${this.c.prefix}service:${only[0]}`); }
   private homeHtml(): string {
+    if (this.c.till) return this.tillHtml();
     const country = this.c.country(), f = this.find.trim().toLocaleLowerCase(this.c.lang()), fits = (s: string): boolean => !f || s.toLocaleLowerCase(this.c.lang()).includes(f);
     const waits = this.k.waits().map((b) => this.row(b)).join(""), due = this.k.billsDue().map((d) => `<li><strong data-names="off">${esEsc(d.saved.name)}</strong><span class="note">${esEsc(this.t("es_due", { amount: this.c.money(d.total, d.currency), day: this.day(d.day) }))}</span>${this.act(`saved:${d.saved.id}`, "es_pay_it", { cls: "primary" })}</li>`).join("");
     const saved = this.k.saved.map((s) => `<li data-label="${esEsc(s.name)}"><strong data-names="off">${esEsc(s.name)}</strong><span class="note">${esEsc(this.t(ES_SERVICE[s.service]))} · <bdi>${esEsc(this.who(s.provider))}</bdi></span><span class="es-two">${this.act(`saved:${s.id}`, "es_again")}${esService(s.service).result === "receipt" ? "" : this.act(`low:${s.id}`, this.k.watches.some((w) => w.saved.id === s.id) ? "es_low_change" : "es_low")}${this.act(`forget:${s.id}`, "es_remove", {})}</span>${this.open === "low" && this.low === s.id ? this.lowHtml(s) : ""}</li>`).join("");
     const reg = this.k.regular.filter((r) => r.on).map((r) => `<li><strong>${esEsc(this.t(ES_SERVICE[r.ask.service]))}</strong><span class="note"><bdi>${esEsc(this.who(r.ask.provider))}</bdi> · ${esEsc(this.t(ES_EVERY[r.every]))}</span>${this.act(`stopreg:${r.id}`, "es_stop")}</li>`).join("");
+    const habit = this.k.habits().map((h) => `<li><strong>${esEsc(this.t(ES_SERVICE[h.purchase.quote.ask.service]))}</strong><span class="note"><bdi>${esEsc(this.who(h.purchase.quote.ask.provider))}</bdi> · ${esEsc(this.t(ES_EVERY[h.every]))}</span>${this.act(`habit:${h.purchase.id}:${h.every}`, "es_make_regular")}</li>`).join("");
     const asks = this.k.mine().filter((b) => b.state === "approval" && b.asks === this.k.who).map((b) => `<li><strong data-names="off">${esEsc(b.who)}</strong><span class="note">${esEsc(this.t(ES_SERVICE[b.quote.ask.service]))} · ${esEsc(this.c.money(b.quote.total, b.quote.currency))}</span><span class="es-two">${this.act(`homeyes:${b.id}`, "es_home_yes", { cls: "primary" })}${this.act(`homeno:${b.id}`, "es_home_no")}</span></li>`).join("");
     const groups = ESSENTIAL.groups.map((g) => {
       const rows = this.k.services(country).filter((s) => s.group === g && (fits(this.t(ES_SERVICE[s.id])) || this.k.find(s.id, country).some((p) => fits(p.name))));
-      return rows.length ? `<section class="card rw-card es-group"><h2>${this.c.icon(ES_GROUP_ICON[g]!)}<span>${esEsc(this.t(ES_GROUP[g]!))}</span></h2><div class="es-tiles" role="group" aria-label="${esEsc(this.t(ES_GROUP[g]!))}" data-order="alpha">${rows.map((s) => `<button type="button" class="es-tile" data-label="${esEsc(this.t(ES_SERVICE[s.id]))}" data-act="${esEsc(this.c.prefix)}service:${s.id}"><span>${esEsc(this.t(ES_SERVICE[s.id]))}</span>${s.open ? "" : `<small class="note">${esEsc(this.t("coming_soon"))}</small>`}</button>`).join("")}</div></section>` : "";
+      return rows.length ? `<section class="card rw-card es-group"><h2>${this.c.icon(ES_GROUP_ICON[g]!)}<span>${esEsc(this.t(ES_GROUP[g]!))}</span></h2><div class="es-tiles" role="group" aria-label="${esEsc(this.t(ES_GROUP[g]!))}" data-order="alpha">${rows.map((s) => `<button type="button" class="es-tile" data-label="${esEsc(this.t(ES_SERVICE[s.id]))}" data-act="${esEsc(this.c.prefix)}service:${s.id}">${this.c.icon(ES_ICON[s.id])}<span>${esEsc(this.t(ES_SERVICE[s.id]))}</span>${s.open ? "" : `<small class="note">${esEsc(this.t("coming_soon"))}</small>`}</button>`).join("")}</div></section>` : "";
     }).join("");
     return `<label class="field es-find" for="esFind"><span>${esEsc(this.t("es_find"))}</span><input id="esFind" type="search" autocomplete="off" data-in="${esEsc(this.c.prefix)}find" data-recents value="${esEsc(this.find)}" placeholder="${esEsc(this.t("es_find_hint"))}"></label>
-      <div class="rw-cards">${f ? "" : `${asks ? this.card(this.t("es_home_asks"), this.list(asks, "time_size")) : ""}${waits ? this.card(this.t("es_waits"), this.list(waits, "time_size")) : ""}${due ? this.card(this.t("es_bills"), this.list(due, "time_size")) : ""}${saved ? this.card(this.t("es_saved"), this.list(saved, "alpha")) : ""}${reg ? this.card(this.t("es_regular"), this.list(reg, "time_size")) : ""}`}${groups || `<section class="card rw-card"><p>${esEsc(this.t("es_none"))}</p>${this.act("clearfind", "es_show_all")}</section>`}${f ? "" : this.homeCard()}</div>
+      <div class="rw-cards">${f ? "" : `${asks ? this.card(this.t("es_home_asks"), this.list(asks, "time_size")) : ""}${waits ? this.card(this.t("es_waits"), this.list(waits, "time_size")) : ""}${due ? this.card(this.t("es_bills"), this.list(due, "time_size")) : ""}${saved ? this.card(this.t("es_saved"), this.list(saved, "alpha")) : ""}${reg ? this.card(this.t("es_regular"), this.list(reg, "time_size")) : ""}${habit ? this.card(this.t("ca_suggest"), this.list(habit, "time_size")) : ""}`}${groups || `<section class="card rw-card"><p>${esEsc(this.t("es_none"))}</p>${this.act("clearfind", "es_show_all")}</section>`}${f ? "" : this.homeCard()}</div>
       <div class="actions">${this.act("mine", "es_mine", { icon: "ui-receipt" })}</div>`;
   }
   private lowHtml(s: { id: string; provider: string }): string {
@@ -104,32 +119,54 @@ export class EssentialView {
     const limits = rule.least && rule.most ? `<p class="note">${esEsc(this.t("es_limits", { least: this.c.money(rule.least, p.currency), most: this.c.money(rule.most, p.currency) }))}</p>` : "";
     const amount = asks ? this.box("esAmount", s.amount === "due_or_open" ? "es_amount_due" : "es_amount", this.amount, "amount", new Intl.NumberFormat(this.c.lang(), { minimumFractionDigits: this.c.decimals(p.currency) }).format(10), ' inputmode="decimal" dir="ltr"') + limits : "";
     const wrong = this.tried && this.problem ? noticeHtml(this.t, { level: "error", text: this.t(ES_NO[this.problem]), how: this.t(this.problem === "amount" ? "es_f_amount" : this.problem === "provider_down" ? "es_f_later" : this.problem === "offer_gone" || this.problem === "offer" ? "es_f_offer" : "es_f_detail") }) : "";
-    return this.card(this.t(ES_SERVICE[this.service]), `<p class="note"><bdi data-names="off">${esEsc(p.name)}</bdi>${o ? ` · <bdi>${esEsc(this.size(o))}</bdi> · ${esEsc(this.c.money(o.amount, o.currency))}` : ""}</p>${field}${amount}${this.box("esWhom", "es_whom", this.whom, "whom", this.t("es_whom_hint"))}${wrong}${this.act("check", "es_check", { cls: "primary", attrs: " data-wait", ...(this.c.online() ? {} : { why: this.t("es_offline") }) })}`);
+    return this.card(this.t(ES_SERVICE[this.service]), `<p class="note"><bdi data-names="off">${esEsc(p.name)}</bdi>${o ? `${this.size(o) ? ` · <bdi>${esEsc(this.size(o))}</bdi>` : ""} · ${esEsc(this.c.money(o.amount, o.currency))}` : ""}</p>${field}${amount}${this.box("esWhom", "es_whom", this.whom, "whom", this.t("es_whom_hint"))}${wrong}${this.act("check", "es_check", { cls: "primary", attrs: " data-wait", ...(this.c.online() ? {} : { why: this.t("es_offline") }) })}`);
+  }
+  /** What the person reads before and after paying, as words and values: the page, the voice and the receipt say the same. */
+  private rows(q: EsQuote): (readonly [string, string, "" | "name" | "code" | "total"])[] {
+    const m = (n: number, cur = q.currency): string => this.c.money(n, cur), one = this.step === "one" ? this.k.buys.get(this.one)?.for ?? "" : this.whom;
+    return [["es_provider", this.who(q.ask.provider), "name"], ...(q.ask.detail ? [[ES_DETAIL[esService(q.ask.service).detail]!, q.ask.detail, "code"] as const] : []), ...(q.holder ? [["es_holder", q.holder, "name"] as const] : []), ...(one ? [["es_whom_is", one, "name"] as const] : []),
+      ...(q.amount_currency !== q.currency ? [["es_their_price", m(q.amount, q.amount_currency), ""] as const] : []), ["es_price", m(q.pay), ""], ["es_fee", m(q.fee), ""], ["es_total", m(q.total), "total"]];
   }
   private sums(q: EsQuote): string {
-    const line = (w: string, v: string, cls = ""): string => `<div${cls ? ` class="${cls}"` : ""}><dt>${esEsc(this.t(w))}</dt><dd>${v}</dd></div>`, m = (n: number, cur = q.currency): string => esEsc(this.c.money(n, cur));
-    return `<dl class="es-sums">${line("es_provider", `<bdi data-names="off">${esEsc(this.who(q.ask.provider))}</bdi>`)}${q.ask.detail ? line(ES_DETAIL[esService(q.ask.service).detail]!, `<bdi dir="ltr">${esEsc(q.ask.detail)}</bdi>`) : ""}${q.holder ? line("es_holder", `<strong><bdi data-names="off">${esEsc(q.holder)}</bdi></strong>`) : ""}${this.whom || this.k.buys.get(this.one)?.for ? line("es_whom_is", `<bdi data-names="off">${esEsc(this.step === "one" ? this.k.buys.get(this.one)!.for : this.whom)}</bdi>`) : ""}${q.amount_currency !== q.currency ? line("es_their_price", m(q.amount, q.amount_currency)) : ""}${line("es_price", m(q.pay))}${line("es_fee", m(q.fee))}${line("es_total", m(q.total), "es-total")}</dl>`;
+    return `<dl class="es-sums">${this.rows(q).map(([w, v, how]) => `<div${how === "total" ? ' class="es-total"' : ""}><dt>${esEsc(this.t(w))}</dt><dd>${how === "name" ? `<bdi data-names="off">${esEsc(v)}</bdi>` : how === "code" ? `<bdi dir="ltr">${esEsc(v)}</bdi>` : esEsc(v)}</dd></div>`).join("")}</dl>`;
   }
+  /** The lines a counter or a kiosk prints once the provider has delivered: what was bought, the figures and the code. Null before that. */
+  slip(id = this.one): string[] | null {
+    const b = this.k.buys.get(id); if (!b || b.state !== "delivered") return null;
+    return [this.t(ES_SERVICE[b.quote.ask.service]), ...this.rows(b.quote).map(([w, v]) => `${this.t(w)}: ${v}`), ...(b.result ? [`${this.t("es_code")}: ${b.result.text}`] : []), this.when(b.delivered_at!)];
+  }
+  /** The words read aloud on this step: what is bought, for how much, and what to look at twice; after paying, what happened and the code digit by digit. */
+  aloudText(): string {
+    const b = this.step === "one" ? this.k.buys.get(this.one) : undefined, q = b?.quote ?? this.quote; if (!q) return "";
+    const said = b ? [this.t(ES_SAY[b.state]![1]), ...(b.result ? [`${this.t("es_code")}: ${[...b.result.text.replace(/\s/g, "")].join(" ")}`] : [])] : q.signs.map((s) => this.t(ES_SIGN[s]));
+    return [this.t(ES_SERVICE[q.ask.service]), ...this.rows(q).map(([w, v, how]) => `${this.t(w)}: ${how === "code" ? [...v].join(" ") : v}`), ...said].join(". ");
+  }
+  /** Read this aloud, for anyone who would rather listen; it starts only when pressed and stops at the next step. */
+  private readonly voice = new ReadAloud(() => this.c.draw());
+  quiet(): void { this.voice.stop(); }
+  private aloud(): string { return `<div class="actions">${this.act("read", this.voice.reading ? "ra_stop" : "ra_read")}</div>${readAloudNote(this.t, this.voice, "es")}`; }
   private reviewHtml(): string {
     const q = this.quote!, must = q.must, tell = q.signs.filter((s) => !must.includes(s)), left = must.filter((s) => !this.agreed.has(s));
     const warns = must.map((s) => `<label class="es-agree"><input type="checkbox" data-act="${esEsc(this.c.prefix)}agree:${s}"${this.agreed.has(s) ? " checked" : ""}><span>${esEsc(this.t(ES_SIGN[s]))}</span></label>`).join("");
-    return this.card(this.t("es_review"), `${this.sums(q)}${q.until ? `<p class="note">${esEsc(this.t("es_until", { time: new Intl.DateTimeFormat(this.c.lang(), { timeStyle: "short" }).format(q.until * 1000) }))}</p>` : ""}${tell.length ? noticeHtml(this.t, { level: "info", text: tell.map((s) => this.t(ES_SIGN[s])).join(" ") }) : ""}${must.length ? `<fieldset class="es-must"><legend>${esEsc(this.t("es_look_again"))}</legend>${warns}</fieldset>` : ""}${this.problem ? noticeHtml(this.t, { level: "error", text: this.t(ES_NO[this.problem]), fix: { label: this.t("es_new_price"), act: `${this.c.prefix}check` } }) : ""}
-      ${this.act("pay", "es_pay", { cls: "primary", v: { amount: this.c.money(q.total, q.currency) }, attrs: " data-wait", ...(left.length ? { why: this.t("es_n_confirm") } : this.c.online() ? {} : { why: this.t("es_offline") }) })}<p class="note">${this.c.icon("ui-lock")}<span>${esEsc(this.t("es_safe"))}</span></p>`);
+    return this.card(this.t("es_review"), `${this.sums(q)}${this.aloud()}${q.until ? `<p class="note">${esEsc(this.t("es_until", { time: new Intl.DateTimeFormat(this.c.lang(), { timeStyle: "short" }).format(q.until * 1000) }))}</p>` : ""}${tell.length ? noticeHtml(this.t, { level: "info", text: tell.map((s) => this.t(ES_SIGN[s])).join(" ") }) : ""}${must.length ? `<fieldset class="es-must"><legend>${esEsc(this.t("es_look_again"))}</legend>${warns}</fieldset>` : ""}${this.problem ? noticeHtml(this.t, { level: "error", text: this.t(ES_NO[this.problem]), fix: { label: this.t("es_new_price"), act: `${this.c.prefix}check` } }) : ""}
+      ${this.c.till?.cash ? `<p class="note">${esEsc(this.t("es_cash_rule"))}</p>` : ""}${this.act("pay", this.c.till?.cash ? "es_cash" : "es_pay", { cls: "primary", v: { amount: this.c.money(q.total, q.currency) }, attrs: " data-wait", ...(left.length ? { why: this.t("es_n_confirm") } : this.c.online() ? {} : { why: this.t("es_offline") }) })}<p class="note">${this.c.icon("ui-lock")}<span>${esEsc(this.t("es_safe"))}</span></p>`);
   }
   private oneHtml(): string {
-    const b = this.k.buys.get(this.one)!, s = b.state, r = this.k.reports.get(b.id), say: Record<string, [("success" | "info" | "warning" | "error"), string]> = { approval: ["info", "es_t_approval"], waiting_payment: ["info", "es_t_waiting"], paid: ["info", "es_t_paid"], asking: ["info", "es_t_asking"], delivered: ["success", "es_t_delivered"], refund_due: ["warning", "es_t_refund"], refund_asked: ["warning", "es_t_refund"], refunded: ["info", "es_t_refunded"], payment_failed: ["warning", "es_t_failed"], stopped: ["info", "es_t_stopped"] };
-    const [level, word] = say[s]!, note = level === "error" ? "" : noticeHtml(this.t, { level, text: this.t(word) }), token = b.result ? `<div class="es-token"><span>${esEsc(this.t("es_code"))}</span><output dir="ltr">${esEsc(b.result.text)}</output>${this.act("copy", "es_copy", { icon: "ui-copy" })}</div>` : "";
+    const b = this.k.buys.get(this.one)!, s = b.state, r = this.k.reports.get(b.id);
+    const [level, word] = ES_SAY[s]!, note = level === "error" ? "" : noticeHtml(this.t, { level, text: this.t(word) }), token = b.result ? `<div class="es-token"><span>${esEsc(this.t("es_code"))}</span><output dir="ltr">${esEsc(b.result.text)}</output>${(this.c.till ? "" : this.act("copy", "es_copy", { icon: "ui-copy" }))}</div>` : "";
     const done = s === "delivered", more = this.open === "save" ? `${this.box("esName", "es_name", this.field, "field", this.t("es_name_hint"))}<label class="es-agree"><input type="checkbox" data-act="${esEsc(this.c.prefix)}remind"${this.remind ? " checked" : ""}><span>${esEsc(this.t("es_remind"))}</span></label>${this.act("dosave", "es_save", { cls: "primary" })}`
       : this.open === "regular" ? `<div class="kd-pick" role="group" aria-label="${esEsc(this.t("es_how_often"))}" data-order="fixed" data-why="time_size">${ESSENTIAL.regular.every.map((e) => `<button type="button" class="secondary${this.every === e ? " on" : ""}" aria-pressed="${this.every === e}" data-act="${esEsc(this.c.prefix)}every:${e}"><span>${esEsc(this.t(ES_EVERY[e]))}</span></button>`).join("")}</div>${this.box("esMost", "es_most", this.field, "field", new Intl.NumberFormat(this.c.lang()).format(b.quote.total / 10 ** this.c.decimals(b.quote.currency)), ' inputmode="decimal" dir="ltr"')}<p class="note">${esEsc(this.t("es_regular_rule"))}</p>${this.act("doregular", "es_start", { cls: "primary" })}`
       : this.open === "report" ? `<div class="es-reasons" role="group" aria-label="${esEsc(this.t("es_problem"))}" data-order="fixed" data-why="most_used">${ESSENTIAL.problems.reasons.map((x) => this.act(`doreport:${x}`, ES_REASON[x]!)).join("")}</div>`
       : this.open === "split" ? `<label class="field" for="esPeople"><span>${esEsc(this.t("es_people"))}</span><input id="esPeople" type="text" inputmode="numeric" dir="ltr" data-in="${esEsc(this.c.prefix)}people" value="${esEsc(this.people)}" placeholder="2"></label>${this.act("dosplit", "es_split_go", { cls: "primary" })}` : "";
-    const share = this.k.shares.get(b.id), shared = share ? `<p class="note">${esEsc(this.t("es_shared", { n: Object.keys(share).length - 1, amount: this.c.money(Object.values(share).at(-1)!, b.quote.currency) }))}</p>` : "";
+    const com = this.c.till?.commission?.(b), earned = done && com ? `<p class="note">${esEsc(this.t("es_commission", { amount: this.c.money(com, b.quote.currency) }))}</p>` : ""; const share = this.k.shares.get(b.id), shared = share ? `<p class="note">${esEsc(this.t("es_shared", { n: Object.keys(share).length - 1, amount: this.c.money(Object.values(share).at(-1)!, b.quote.currency) }))}</p>` : "";
     const report = r ? noticeHtml(this.t, { level: "info", text: this.t(r.answer === "given_back" ? "es_p_back" : r.answer ? "es_p_stands" : "es_p_asked", { day: this.when(r.answer_by) }) }) : "";
-    const acts = `<div class="actions">${done ? this.act(`again:${b.id}`, "es_again", { icon: "ui-undo", cls: "primary" }) + this.act("open:save", "es_save_it") + this.act("open:regular", "es_make_regular") + (share ? "" : this.act("open:split", "es_split")) + (r ? "" : this.act("open:report", "es_problem")) : ""}${s === "waiting_payment" || s === "approval" ? this.act("stop", "es_stop") : ""}${["payment_failed", "stopped", "refunded"].includes(s) ? this.act(`again:${b.id}`, "es_try", { cls: "primary" }) : ""}</div>`;
-    return this.card(this.t(ES_SERVICE[b.quote.ask.service]), `${this.c.chip(ESSENTIAL.shown[s])}${note}${token}${report}${this.sums(b.quote)}${shared}${acts}${more ? `<div class="es-more">${more}</div>` : ""}`);
+    const acts = `<div class="actions">${done ? this.act(`again:${b.id}`, "es_again", { icon: "ui-undo", cls: "primary" }) + (this.c.till ? (r ? "" : this.act("open:report", "es_problem")) : this.act("open:save", "es_save_it") + this.act("open:regular", "es_make_regular") + (share ? "" : this.act("open:split", "es_split")) + (this.c.receipt ? this.act("receipt", "receipt", { icon: "ui-receipt" }) : "") + (r ? "" : this.act("open:report", "es_problem"))) : ""}${s === "waiting_payment" || s === "approval" ? this.act("stop", "es_stop") : ""}${["payment_failed", "stopped", "refunded"].includes(s) ? this.act(`again:${b.id}`, "es_try", { cls: "primary" }) : ""}</div>`;
+    return this.card(this.t(ES_SERVICE[b.quote.ask.service]), `${this.c.chip(ESSENTIAL.shown[s])}${note}${token}${report}${this.sums(b.quote)}${this.aloud()}${shared}${earned}${acts}${more ? `<div class="es-more">${more}</div>` : ""}`);
   }
 
-  private go(step: EsStep): void { this.step = step; this.open = ""; this.problem = null; this.tried = false; }
+  private go(step: EsStep): void {
+    if (step !== this.step && typeof document !== "undefined") setTimeout(() => { const el = document.querySelector(".es[data-step]"); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" }); });   // a new step starts at its top
+    this.quiet(); this.step = step; this.open = ""; this.problem = null; this.tried = false; }
   private fill(service: EsServiceId, provider: string, detail: string): void { this.service = service; this.provider = provider; this.offer = ""; this.detail = detail; this.whom = ""; this.amount = ""; }
   private ask(): void {
     const dec = this.c.decimals(this.k.providers.find((p) => p.id === this.provider)!.currency), n = this.amount.trim() ? ckParseAmount(this.amount, dec) : null; this.tried = true;
@@ -137,7 +174,7 @@ export class EssentialView {
     this.quote = r; this.agreed.clear(); this.go("review");
   }
   private buy(steppedUp = false): void {
-    const q = this.quote!, r = this.k.buy(q.id, `s${this.key}`, { confirmed: [...this.agreed], stepped_up: steppedUp, for: this.whom });
+    const q = this.quote!, r = this.k.buy(q.id, `s${this.key}`, { confirmed: [...this.agreed], stepped_up: steppedUp, for: this.whom, cash: !!this.c.till?.cash });
     if ("changed" in r) { this.quote = r.changed; this.agreed.clear(); this.told = { level: "warning", text: this.t("es_changed") }; return; }
     if ("refused" in r) { if (r.refused === "step_up") { this.c.stepUp(() => { this.buy(true); this.c.draw(); }); return; } this.problem = r.refused; return; }
     this.key++; this.one = r.purchase; this.go("one"); const b = this.k.buys.get(r.purchase)!; if (b.state === "waiting_payment") this.c.pay(b, (ok) => { this.k.paid(b.id, ok); this.c.draw(); });
@@ -145,6 +182,7 @@ export class EssentialView {
   doAct(a: string): boolean {
     const p = this.c.prefix; if (!a.startsWith(p)) return false; const [w = "", x = "", y = ""] = a.slice(p.length).split(":"), b = this.k.buys.get(this.one); this.told = null;
     if (w === "home" || w === "back") { if (w === "back" && this.step === "review") this.go("details"); else if (w === "back" && this.step === "details") this.go("offers"); else { this.go("home"); this.need = ""; } }
+    else if (w === "read") this.voice.press("es", this.aloudText(), this.c.lang());
     else if (w === "mine") this.go("mine");
     else if (w === "clearfind") this.find = "";
     else if (w === "service") { this.fill(x as EsServiceId, "", ""); if (this.c.online()) for (const q of this.k.find(this.service, this.c.country())) this.k.offers(q.id, this.service); this.go("offers"); }
@@ -154,6 +192,7 @@ export class EssentialView {
     else if (w === "check") this.ask();
     else if (w === "agree") { if (this.agreed.has(x as EsSign)) this.agreed.delete(x as EsSign); else this.agreed.add(x as EsSign); }
     else if (w === "pay") this.buy();
+    else if (w === "habit") { this.one = x; this.go("one"); this.open = "regular"; this.every = y as EsEvery; this.field = ""; }
     else if (w === "one") { this.one = x; this.go("one"); }
     else if (w === "saved") { const s = this.k.saved.find((q) => q.id === x); if (s) { this.fill(s.service, s.provider, s.detail); this.whom = s.name; if (esService(s.service).amount === "due") this.ask(); else this.go("details"); } }
     else if (w === "again") { const o = this.k.buys.get(x); if (o) { this.fill(o.quote.ask.service, o.quote.ask.provider, o.quote.ask.detail); this.offer = o.quote.ask.offer ?? ""; this.whom = o.for; if (!this.offer) this.amount = String(o.quote.amount / 10 ** this.c.decimals(o.quote.amount_currency)); this.go("details"); } }
@@ -170,6 +209,7 @@ export class EssentialView {
     else if (w === "forget") this.k.forget(x);
     else if (w === "stopreg") { const r = this.k.regular.find((q) => q.id === x); if (r) r.on = false; }
     else if (w === "stop") this.k.stop(this.one);
+    else if (w === "receipt" && b) this.c.receipt?.(b, this.rows(b.quote).map(([k, v]) => [this.t(k), v] as const));
     else if (w === "copy" && b?.result) { this.c.copy(b.result.text); this.told = { level: "success", text: this.t("copied") }; }
     else if (w === "open") { this.open = this.open === x ? "" : x as typeof this.open; this.field = x === "save" ? b?.for ?? "" : ""; }
     else if (w === "remind") this.remind = !this.remind;

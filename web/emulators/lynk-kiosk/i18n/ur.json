@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "اپنی رائے دیں",
   "k_answer_sub": "سروے",
@@ -13,6 +13,7 @@
   "k_camera": "کیمرا کام کر رہا ہے",
   "k_choose": "جو چاہیے وہ چنیں۔",
   "k_home": "دوبارہ شروع کریں",
+  "k_pay": "فراہم کنندہ کو ادائیگی",
   "k_place": "نمونے کی جگہ",
   "k_reader": "انگلی کا نشان پڑھنے والا آلہ جڑا ہے",
   "k_ticket": "ٹکٹ لیں",

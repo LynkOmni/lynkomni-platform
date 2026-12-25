@@ -87,5 +87,6 @@
  "bp_app_no": "{n}. No, not me",
  "bp_app_done": "Look at the other screen. If it did not open, start again there.",
  "bp_app_gets": "It gets: {facts}",
- "bp_app_x_fact": "Your display name"
+ "bp_app_x_fact": "Your display name",
+ "bp_pay": "Pay a provider"
 }

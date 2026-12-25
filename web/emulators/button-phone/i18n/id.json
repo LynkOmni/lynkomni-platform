@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Saya setuju",
   "bp_alert": "Ada peringatan keamanan. Buka Pesan untuk membacanya.",
@@ -52,6 +52,7 @@
   "bp_new_pin": "Pilih PIN 4 sampai 8 angka:",
   "bp_new_sign_in": "Login baru ke akun Anda",
   "bp_no_messages": "Tidak ada pesan baru.",
+  "bp_pay": "Bayar penyedia",
   "bp_pin_again": "Masukkan PIN yang sama sekali lagi:",
   "bp_pin_help": "PIN staf diatur ulang oleh pemilik atau manajer di perangkat. Untuk PIN akun Anda sendiri, pilih Atur ulang PIN saya.",
   "bp_pin_mismatch": "PIN tidak sama.",

@@ -44,6 +44,7 @@
   "same_again_s": 600, "many_in_day": 5, "larger_than_usual": 5, "usual_needs": 3,
   "signs": ["same_again", "new_detail", "many_today", "larger_than_usual", "name_unknown", "nobody_asks", "moved_network"]
  },
+ "habit": {"times": 3, "slack_days": 3, "month_days": 30},
  "problems": {"reasons": ["not_received", "wrong_amount", "wrong_detail", "does_not_work", "charged_twice"], "within_s": 7776000, "answer_s": 259200},
  "health": {"fresh_s": 3600, "last": 20, "least": 10, "slow_bp": 2000, "down_bp": 5000},
  "saved": {"most": 50},

@@ -3834,7 +3834,7 @@
   },
   {
    "id": "essential_purchase",
-   "contract_since": 28,
+   "contract_since": 29,
    "record": "TXN",
    "key": "purchase_id",
    "family": "lynkessential",

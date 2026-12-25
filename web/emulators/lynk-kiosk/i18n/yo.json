@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Ẹ sọ èrò yín",
   "k_answer_sub": "Ìwádìí",
@@ -13,6 +13,7 @@
   "k_camera": "Kámẹ́rà ń ṣiṣẹ́",
   "k_choose": "Ẹ yan ohun tí ẹ nílò.",
   "k_home": "Bẹ̀rẹ̀ lẹ́ẹ̀kan sí i",
+  "k_pay": "San owó fún olùpèsè",
   "k_place": "Ibi àpẹẹrẹ",
   "k_reader": "A ti so ẹ̀rọ ìka ọwọ́ pọ̀",
   "k_ticket": "Gba tíkẹ́ẹ̀tì",

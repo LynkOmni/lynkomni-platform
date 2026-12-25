@@ -1979,6 +1979,24 @@
    "offline": "device"
   },
   {
+   "id": "essential_regular_suggest",
+   "area": "essential",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 20
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 9,
+   "status": "built",
+   "note": "Points out what the person buys about every week, two weeks or month; it buys nothing, and the person sets a regular purchase up with their own limit",
+   "offline": "never"
+  },
+  {
    "id": "market_find",
    "area": "market",
    "class": "A",

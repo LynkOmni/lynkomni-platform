@@ -4,10 +4,17 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. Accetto",
   "bp_alert": "Avviso di sicurezza in attesa. Apra Messaggi per leggerlo.",
+  "bp_app_asks": "{app} chiede di farti accedere.",
+  "bp_app_done": "Guarda l'altro schermo. Se non si è aperto, ricomincia da lì.",
+  "bp_app_gets": "Riceve: {facts}",
+  "bp_app_line": "{n}. Accesso a un'app ({count})",
+  "bp_app_no": "{n}. No, non sono io",
+  "bp_app_number": "Scrivi il numero su quello schermo: {numbers}",
+  "bp_app_x_fact": "Il tuo nome visibile",
   "bp_birth_confirm": "Giorno {d}, mese {m}, anno {y}. È corretto?",
   "bp_birth_day": "Scriva il giorno in cui è nato (da 1 a 31):",
   "bp_birth_forget": "Verifichiamo la sua età, poi dimentichiamo la data.",
@@ -45,6 +52,7 @@
   "bp_new_pin": "Scegli un PIN da 4 a 8 cifre:",
   "bp_new_sign_in": "Nuovo accesso al suo account",
   "bp_no_messages": "Nessun nuovo messaggio.",
+  "bp_pay": "Paga un fornitore",
   "bp_pin_again": "Inserisci di nuovo lo stesso PIN:",
   "bp_pin_help": "Il PIN di un dipendente lo reimposta il titolare o un responsabile sul dispositivo. Per il PIN del suo account, scelga Reimposta il mio PIN.",
   "bp_pin_mismatch": "I PIN non coincidevano.",
@@ -87,13 +95,6 @@
   "ch_text": "Invia un SMS",
   "ch_voice": "Chiama il menu vocale",
   "ch_working": "Un momento, ci stiamo lavorando.",
-  "title": "LynkPOS su un telefono a tasti",
-  "bp_app_asks": "{app} chiede di farti accedere.",
-  "bp_app_done": "Guarda l'altro schermo. Se non si è aperto, ricomincia da lì.",
-  "bp_app_gets": "Riceve: {facts}",
-  "bp_app_line": "{n}. Accesso a un'app ({count})",
-  "bp_app_no": "{n}. No, non sono io",
-  "bp_app_number": "Scrivi il numero su quello schermo: {numbers}",
-  "bp_app_x_fact": "Il tuo nome visibile"
+  "title": "LynkPOS su un telefono a tasti"
  }
 }

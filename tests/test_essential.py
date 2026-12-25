@@ -67,6 +67,23 @@ class Cloud(unittest.TestCase):
         for d, a, why in (("999999", 5000, "not_known"), ("11111", 5000, "length"), ("111111", 99, "amount"), ("111111", 100001, "amount"), ("111111", 10.5, "amount")): self.assertEqual(self.q(d, a), {"refused": why})
         self.assertEqual(self.k.quote("g", "p1", "power_token", "KE", "111111", amount=5000, now=T0), {"refused": "coming_soon"})
 
+    def test_a_basic_phone_buys_once_and_reads_its_code_again(self):
+        from services.essential_phone import PhoneSession
+        from core.channels import USSD_MAX, render
+        W = {}
+        for f in ("web/essential", "web/pos"): W.update(json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f, "strings.en.json"), encoding="utf-8")))
+        now = [T0]; call = lambda key: PhoneSession(self.k, "g", "+250780000001", "RW", lambda k: W[k], lambda n, c: f"{n // 100}.{n % 100:02d}", lambda x, c: int(x) * 100 if x.isdigit() else None, key, clock=lambda: now[0])
+        c = call("s1"); pages = [c.page()]
+        for x in ("1", "2", "1", "50"): pages.append(c.reply(x))                                       # prepaid electricity is the second of the two sold here
+        self.assertEqual(pages[-1][0][0], "es_d_meter"); self.assertEqual(c.reply("11111")[0][0], "es_n_length"); c.reply("0")
+        self.assertEqual(c.reply("111111")[1][0], "es_c_new_detail"); p = c.reply("1"); pages.append(p); self.assertEqual([v.get("level") for _, v in p[:4]], ["Sample Power", "A. S.", "0.25", "50.25"])   # 50.00 and a fee of 0.25
+        self.assertEqual(c.reply("1")[0][0], "es_t_waiting"); self.assertTrue(c.ended); c.reply("1"); self.assertEqual((len(self.k.buys), self.power.calls), (1, 0))
+        self.k.payment_answer(self.k.buys[c.bought]["payment"], True, T0); d = call("s2"); d.reply("2"); code = d.reply("1"); self.assertEqual(code[1][1]["level"], self.k.buys[c.bought]["result"]["text"])
+        for pg in pages: self.assertLessEqual(len(render(pg, W)), USSD_MAX)
+        e = call("s3"); e.reply("1"); e.reply("2"); e.reply("1"); e.reply("50"); e.reply("111111"); self.power._rules["power_token"]["fee"] = 75     # the provider raises its fee while the page is open
+        while e.state["screen"] != "asked" and e.state["screen"] != "check": e.reply("1")
+        self.assertEqual(e.reply("1")[-3][1].get("level"), "50.75"); self.assertFalse(e.ended); self.assertEqual(len(self.k.buys), 1)
+
     def test_a_rate_is_held_ten_minutes(self):
         self.k.rate = lambda a, b, t: {"num": 13, "den": 1, "source": "Sample", "at": t}; q = self.q(mine="RWF"); self.assertEqual((q["pay"], q["total"], q["until"]), (65000, 65025, T0 + 600))      # 5,000 * 13
         self.assertEqual(self.k.buy("g", q["id"], "a", now=T0 + 600), {"refused": "rate_ended"}); self.k.rate = lambda a, b, t: {"num": 14, "den": 1, "source": "Sample", "at": t}
@@ -142,6 +159,19 @@ class Cloud(unittest.TestCase):
     def test_cash_in_person_is_owed_to_the_partner(self):
         i = self.got(taken_by=(self.m, "ann")); self.assertEqual((self.state(i), [list(l) for l in self.lines()]), ("delivered", [["1000", 5025, 0], ["2000", 0, 5025]]))
         self.k.report("g", i, "does_not_work", T0); self.k.report_answer(i, True, "staff", T0); self.k.payment_answer(self.k.buys[i]["payment"], True, T0); self.assertEqual([list(l) for l in self.lines()[2:]], [["1000", 0, 5025], ["2000", 5025, 0]])
+
+    def test_a_shop_gives_points_on_what_it_earned_and_files_its_own_receipts(self):
+        self.p.rewards.set_programme(self.m, "owner", {"points": {"every": 100, "give": 1, "months": 12}}); self.p.rewards.join("g", self.m, True, now=T0)
+        self.got(taken_by=(self.m, "ann")); self.assertEqual(self.p.rewards.balance("g", self.m, T0), 1)                    # 2 % of 50.00 is 1.00 earned: 1 point, not 50
+        self.got(who="stranger", detail="222222", taken_by=(self.m, "ann")); i = self.got(who="ben", detail="333333", merchant=self.m)
+        d = [x for x in (v for _, v in self.p.files.docs.items()) if x["record_id"] == i]; self.assertEqual([(x["kind"], x["merchant"]) for x in d], [("receipt", self.m)])
+        text = self.p.files.open(self.m, d[0]["id"], "owner")["data"].decode(); self.assertIn("5025 USD", text); self.assertNotIn("SAMPLE", text)
+
+    def test_what_is_bought_every_month_is_only_suggested(self):
+        for n in (0, 30, 61): self.got(now=T0 + n * D)
+        for n in (0, 1, 2): self.got(detail="222222", now=T0 + n * D)
+        h = self.k.habits("g", T0 + 62 * D); self.assertEqual([(x["service"], x["every"], x["label"]) for x in h], [("power_token", "month", "suggestion")]); self.assertEqual(self.k.buys[h[0]["purchase"]]["detail"], "111111")
+        self.assertEqual((self.k.regular, self.k.habits("somebody")), ({}, []))
 
     def test_a_low_balance_is_told_or_topped_up_inside_the_persons_limit(self):
         f = self.k.save("g", "Home", "power_token", "p1", "RW", "111111"); w = self.k.watch("g", f, 500); ran = lambda: [e["payload"]["automation"] for e in self.p.c.store.since("g") if e["type"] == "AutomationRan"]

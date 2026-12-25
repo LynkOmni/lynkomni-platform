@@ -86,3 +86,9 @@ test("LynkCheck on a basic phone gives the same pages as the Python reference: a
   const { cyStart, cyPage, cyStep } = await import("../src/checkphone.js"), K = V.check, ctx = { find: (x: string) => K.found[x] ?? null };
   for (const steps of K.sessions) { let s = cyStart(); assert.deepEqual(cyPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends] = cyStep(s, w.input); s = n; assert.deepEqual(cyPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); } }
 });
+
+test("Pay a provider on a basic phone gives the same pages as the Python reference, and pays only after Yes on the full total", async () => {
+  const { pvStart, pvPage, pvStep, PV_LATEST } = await import("../src/providerphone.js"), P = V.provider; assert.equal(PV_LATEST, P.latest);
+  const ctx = { say: (w: string) => P.say[w], own: P.own, services: () => P.services, providers: (s: string) => P.providers[s] ?? [], offers: (_s: string, p: string) => P.offers[p] ?? [], kind: (s: string) => P.kind[s] ?? "offer", detail: (s: string) => P.detail[s] ?? "account", limits: () => P.limits, minor: (t: string) => (/^[0-9]+$/.test(t) ? Number(t) * 100 : null), quote: (s: { detail: string }) => P.quotes[s.detail] ?? { refused: "es_n_not_known" }, asked: () => "waiting", mine: () => P.mine };
+  for (const steps of P.sessions) { let s = pvStart(); assert.deepEqual(pvPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends, action] = pvStep(s, w.input, ctx); s = n; assert.deepEqual(pvPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); assert.deepEqual(action, w.action); } }
+});

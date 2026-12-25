@@ -126,6 +126,19 @@ def next_day(first, every, n):
     return (datetime.date(y, m, min(d.day, last)) - datetime.date(1970, 1, 1)).days
 
 
+def habit(past, regular=()):
+    """What a person buys again and again: the same service and number at least habit.times times, about a week, two weeks or a month
+    apart each time. `past`: {"service", "detail", "day"} of what was delivered; `regular`: (service, detail) already bought regularly.
+    Returns [{"service", "detail", "every"}], the most recent first. It is only a suggestion; nothing is set up by it."""
+    regular = [tuple(x) for x in regular]; H, found = RULES["habit"], []; spans = {**RULES["regular"]["days"], "month": H["month_days"]}
+    for k in dict.fromkeys((x["service"], x["detail"]) for x in sorted(past, key=lambda x: -x["day"])):
+        days = sorted(x["day"] for x in past if (x["service"], x["detail"]) == k)[-H["times"]:]
+        if k in regular or not k[1] or len(days) < H["times"]: continue
+        gaps = [b - a for a, b in zip(days, days[1:])]; every = next((e for e in RULES["regular"]["every"] if all(abs(g - spans[e]) <= H["slack_days"] for g in gaps)), None)
+        if every: found.append({"service": k[0], "detail": k[1], "every": every})
+    return found
+
+
 def regular_due(total, told, most):
     """May this regular purchase go ahead by itself? Only at or below what the person was told and their own limit; else it asks again."""
     return "ask" if told is None or total > told or total > most else "go"

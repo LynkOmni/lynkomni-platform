@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "3e95675711cb36630631a1487b0741b688cd306157e334877a8e4d91470c4caf",
+ "source_sha256": "8eeb56d199d889bb75a6d63a1e7490334b5f517c5fc4d9991439433f32d09322",
  "texts": {
   "bp_agree": "{n}. I agree",
   "bp_alert": "Security alert waiting. Open Messages to read it.",
@@ -52,6 +52,7 @@
   "bp_new_pin": "Choose a PIN of 4 to 8 digits:",
   "bp_new_sign_in": "New sign-in on your account",
   "bp_no_messages": "No new messages.",
+  "bp_pay": "Pay a provider",
   "bp_pin_again": "Enter the same PIN again:",
   "bp_pin_help": "A staff PIN is reset by the owner or a manager on the device. For your own account PIN, choose Reset my PIN.",
   "bp_pin_mismatch": "The PINs were not the same.",

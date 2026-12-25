@@ -68,6 +68,17 @@ export function esNextDay(first: number, every: EsEvery, n: number): number {
   if (every !== "month") return first + ESSENTIAL.regular.days[every] * n;
   const d = new Date(first * ES_DAY_LEN * 1000), y = d.getUTCFullYear(), m = d.getUTCMonth() + n, last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); return Date.UTC(y, m, Math.min(d.getUTCDate(), last)) / 1000 / ES_DAY_LEN;
 }
+/** What a person buys again and again, about a week, two weeks or a month apart; only a suggestion (core/essential.py habit). */
+export function esHabit(past: readonly { service: string; detail: string; day: number }[], regular: readonly (readonly [string, string])[] = []): { service: string; detail: string; every: EsEvery }[] {
+  const H = ESSENTIAL.habit, spans: Record<string, number> = { ...ESSENTIAL.regular.days, month: H.month_days }, seen = new Set<string>(), out: { service: string; detail: string; every: EsEvery }[] = [];
+  for (const x of [...past].sort((a, b) => b.day - a.day)) {
+    const k = JSON.stringify([x.service, x.detail]); if (seen.has(k)) continue; seen.add(k);
+    const days = past.filter((y) => y.service === x.service && y.detail === x.detail).map((y) => y.day).sort((a, b) => a - b).slice(-H.times);
+    if (!x.detail || days.length < H.times || regular.some((r) => r[0] === x.service && r[1] === x.detail)) continue;
+    const every = ESSENTIAL.regular.every.find((e) => days.slice(1).every((d, i) => Math.abs(d - days[i]! - spans[e]!) <= H.slack_days)); if (every) out.push({ service: x.service, detail: x.detail, every });
+  }
+  return out;
+}
 export const esRegularDue = (total: number, told: number | null, most: number): "go" | "ask" => (told === null || total > told || total > most ? "ask" : "go");
 export function esBudget(spent: number, limit: number, add = 0): { left: number; near: boolean; over: boolean } { const after = spent + add; return { left: limit - after, near: after * 10000 >= limit * ESSENTIAL.household.near_bp, over: after > limit }; }
 export function esBulkCheck(rows: readonly EsRow[]): { rows: [number, string][]; total: number; ok: boolean } {
