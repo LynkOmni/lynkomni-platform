@@ -17806,7 +17806,38 @@
     "/cctv/control"
    ],
    "up": "/cctv",
-   "siblings": []
+   "siblings": [
+    "/cctv/recorder",
+    "/cctv/camera"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/cctv/recorder",
+   "trail": [
+    "/",
+    "/cctv",
+    "/cctv/recorder"
+   ],
+   "up": "/cctv",
+   "siblings": [
+    "/cctv/control",
+    "/cctv/camera"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/cctv/camera",
+   "trail": [
+    "/",
+    "/cctv",
+    "/cctv/camera"
+   ],
+   "up": "/cctv",
+   "siblings": [
+    "/cctv/control",
+    "/cctv/recorder"
+   ]
   },
   {
    "host": "app.lynkomni.com",

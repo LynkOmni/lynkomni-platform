@@ -1351,6 +1351,14 @@
    "side": "internal"
   },
   {
+   "address": "/cctv/recorder",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/camera",
+   "side": "internal"
+  },
+  {
    "address": "/gate/guard",
    "side": "internal"
   },
@@ -2830,6 +2838,14 @@
   },
   {
    "path": "/cctv/control",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/recorder",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/camera",
    "kind": "workspace_only"
   },
   {

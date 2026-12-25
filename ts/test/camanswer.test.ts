@@ -4,6 +4,7 @@ import test from "node:test";
 import { LiveCameraAlarms } from "../src/camalarmlive.js";
 import { LiveCameraAnswers, cnWord } from "../src/camanswer.js";
 import { LiveCameras } from "../src/camlive.js";
+import { LivePhoneCamera } from "../src/camphone.js";
 import { LiveCameraWatch } from "../src/camwatchlive.js";
 
 function site() {
@@ -33,4 +34,11 @@ test("a siren in an open shop is a manager's, everything stops by itself, and no
   assert.equal(q.use(cam, "talk", "g").ok, true); assert.deepEqual(q.use(cam, "talk", "h"), { ok: false, why: "in_use", who: "g" }); assert.equal(q.off(cam, "talk", "h").why, "not_allowed"); assert.equal(q.off(cam, "talk", "g").ok, true); assert.equal(q.use(cam, "talk", "h").ok, true);
   c.setMode(s, "away", "o"); assert.equal(q.use(cam, "siren", "g").ok, true); a.duress(s, "h"); assert.equal(q.use(cam, "siren", "g").why, "silent"); assert.equal(q.use(cam, "talk", "g").why, "silent");
   assert.equal(c.log.filter((l) => l.what === "tool_on").length, 4);
+});
+test("an old phone films only with a yes, rests when hot, and sends stills on slow internet; days kept stay inside the country's rule", () => {
+  let t = 1_000_000; const c = new LiveCameras([{ id: "o", role: "owner" }, { id: "g", role: "guard" }], "k", () => t, "Pro", 0, { keep_days: 60, request_days: null, sound: null, faces: null }), s = c.addSite({ name: "Shop" }, "o").id!, cam = c.addCamera({ site: s, name: "Old phone", place: "public", kbps: 1000 }, "o").id!, p = new LivePhoneCamera(c, cam, () => t);
+  assert.equal(p.start("o", false).why, "no_camera_yes"); assert.equal(p.start("g", true).why, "not_allowed"); assert.equal(p.start("o", true).ok, true); assert.deepEqual([p.films(), p.sends(true), p.sends(false)], [true, "video", "nothing"]);
+  p.kbps = 299; assert.equal(p.sends(true), "stills"); p.kbps = 300; assert.equal(p.sends(true), "video"); p.heat(450); assert.equal(p.films(), false); p.heat(420); assert.equal(p.films(), false); p.heat(399); assert.equal(p.films(), true);   // stops at 45.0, starts again below 40.0
+  assert.equal(p.stop("g").why, "not_allowed"); assert.equal(p.stop("o").ok, true); assert.equal(c.camera(cam)!.at.state, "offline");
+  assert.equal(c.setKeep(s, 61, "o").why, "days"); assert.equal(c.setKeep(s, 0, "o").why, "days"); assert.equal(c.setKeep(s, 60, "g").why, "not_allowed"); assert.equal(c.setKeep(s, 60, "o").ok, true); assert.equal(c.keepDays(s), 60);
 });

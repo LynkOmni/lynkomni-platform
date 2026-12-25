@@ -233,6 +233,20 @@
    "light": 900
   }
  },
+ "quality": {
+  "rule": "What a camera writes, in kilobits a second. The person sees before saving how many days then fit on the disk.",
+  "kbps": {
+   "low": 1000,
+   "mid": 2000,
+   "high": 6000
+  }
+ },
+ "old_phone": {
+  "rule": "An old phone or tablet becomes a camera only after its owner says yes to its camera. While it films it says so on its own screen, for everybody in front of it. On slow internet only still pictures leave it and the full video waits on the phone. Too hot, it stops until it is cooler, and says so. Stopping needs a PIN.",
+  "weak_kbps": 300,
+  "hot_tenths_c": 450,
+  "cool_tenths_c": 400
+ },
  "sales": {
   "window_s": 20,
   "kinds": [
@@ -281,6 +295,7 @@
   "evacuation",
   "evacuation_ended",
   "tool_on",
-  "tool_off"
+  "tool_off",
+  "keep_set"
  ]
 }

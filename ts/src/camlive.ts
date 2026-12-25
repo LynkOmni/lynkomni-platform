@@ -154,6 +154,9 @@ export class LiveCameras {
   /** Before buying or changing anything: what a site writes in a day and how many days fit. */
   forecast(recorder: string): { daily: number; days: number | null; enough: boolean } { const r = this.recorders.find((q) => q.id === recorder)!, daily = this.cameras.filter((c) => c.recorder === recorder && !c.off).reduce((n, c) => n + cvBytesADay(c.kbps, 1440, c.share_bp), 0), days = cvDaysOnDisk(r.disk, daily); return { daily, days, enough: days === null || days >= this.keepDays(r.site) }; }
 
+  /** How many days a site keeps video: from one to the register's most, and never longer than the country allows. */
+  setKeep(site: string, days: number, by: string): CmRes { const s = this.site(site); if (!s) return cmNo("no_site"); if (!this.may(by, "manage")) return cmNo("not_allowed"); if (!cmOk(days) || !days || days > cvKeepDays(CCTV_RULES.keep.days_max, this.law.keep_days)) return cmNo("days"); s.keep_days = days; this.note("keep_set", by, site); return { ok: true }; }
+
   // ---- evidence
   lock(x: { cameras: string[]; start: number; end: number; days: number; reason: string }, by: string): CmRes {
     if (!this.may(by, "decide")) return cmNo("not_allowed"); if (!x.reason.trim()) return cmNo("reason_missing"); if (!x.cameras.length || x.cameras.some((c) => !this.camera(c))) return cmNo("no_camera"); if (![x.start, x.end, x.days].every(cmOk) || x.end <= x.start || !x.days || x.days > CCTV_RULES.evidence.lock_days_max) return cmNo("times");

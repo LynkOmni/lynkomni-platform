@@ -43,7 +43,7 @@ export function camPictureHtml(L: CvLook, p: CvPicture): string {
     + `${bad ? `<span class="cv-over">${L.icon("ui-warning")}<span>${L.esc(bad)}</span></span>` : ""}<span class="cv-foot"><bdi>${L.esc(p.name)}</bdi><span>${p.live && !dark ? `<span class="cv-dot" aria-hidden="true"></span>${L.esc(L.t("cv_live"))}` : L.esc(L.clock(p.at))}</span></span>${p.stamp ? `<span class="cv-stamp">${L.esc(p.stamp)}</span>` : ""}</span>`;
 }
 /** Many cameras: each a button that opens it. */
-export const camGridHtml = (L: CvLook, all: readonly CvPicture[], act: (id: string) => string): string => `<div class="cv-grid">${all.map((p) => `<button type="button" class="cv-tile" data-act="${L.esc(act(p.id))}">${camPictureHtml(L, p)}</button>`).join("")}</div>`;
+export const camGridHtml = (L: CvLook, all: readonly CvPicture[], act: ((id: string) => string) | null): string => `<div class="cv-grid">${all.map((p) => act ? `<button type="button" class="cv-tile" data-act="${L.esc(act(p.id))}">${camPictureHtml(L, p)}</button>` : `<div class="cv-tile">${camPictureHtml(L, p)}</div>`).join("")}</div>`;
 /** The day of one camera: what was recorded, what is missing (said in words too), the alarms, and where the picture is now. */
 export function camDayHtml(L: CvLook, d: { from: number; until: number; now: number; at: number; gaps: readonly (readonly [number, number])[]; alarms: readonly number[]; id: string }): string {
   const all = d.until - d.from, w = (a: number, b: number): string => `inset-inline-start:${((a - d.from) / all) * 100}%;inline-size:${Math.max(0.4, ((Math.min(b, d.now) - a) / all) * 100)}%`, gaps = d.gaps.filter(([a, b]) => b > d.from && a < d.now);

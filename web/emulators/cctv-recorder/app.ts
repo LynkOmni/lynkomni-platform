@@ -1,0 +1,183 @@
+/** The LynkCCTV recorder, the on-site keeper (build section 9; CCTV UPDATE, master blueprint section 89, emulator cctv.recorder). It
+ *  stands on the site, writes the video of its cameras and works with no internet. The person who set it up sees what is recorded now,
+ *  adds a camera and sees at once how many days then fit, stops or starts one, and sets how long video is kept. The real engine is
+ *  ts/src/camlive.ts LiveCameras; pictures are drawings, never photos of anybody. Sample data only. */
+import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
+import type { UserState } from "../../../ts/src/pos.js";
+import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons } from "../../../ts/src/emulator.js";
+import type { Build, PanelState } from "../../../ts/src/emulator.js";
+import { designedState, panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
+import type { Entry } from "../../../ts/src/shell.js";
+import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
+import { turnDevice } from "../../../ts/src/turn.js";
+import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { watchNames } from "../../../ts/src/names.js";
+import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
+import { camGridHtml, cvBad, type CvLook, type CvPicture } from "../../../ts/src/camview.js";
+import { cvBytesADay, cvDaysOnDisk, cvKeepDays } from "../../../ts/src/cctv.js";
+import { CCTV_RULES } from "../../../ts/src/cctv.generated.js";
+import { camSample } from "../../../ts/src/camsample.js";
+
+declare const DATA: Build & { brand: { body: string } };
+const REC_VIEWS = ["recording", "add", "keeping"] as const, REC_WORD = { recording: "cv_r_now", add: "cv_r_add", keeping: "cv_r_store" } as const;
+type Quality = keyof typeof CCTV_RULES.quality.kbps;
+type Place = "public" | "staff" | "toilet";
+const S: PanelState & { view: string; camera: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "recording", camera: "", ticks: 0 };
+const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+const C = new Country(DATA, () => S.country, () => S.lang);
+const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
+const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
+const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
+const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); draw(); });
+/** The staff lock (owner rule 2026-11-24): each person signs in with their own PIN, so every look and every answer is theirs. 8642 is the
+ *  sample duress PIN: the screen looks the same but shows no cameras, while the alert leaves silently. Samples only. */
+const STAFF = new StaffLock([
+  { person: "m1", name: "Eric", role: "manager", pin: "2580", duress: "8642" },
+  { person: "o1", name: "Grace", role: "owner", pin: "4719" },
+]);
+const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "cctv-recorder", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); } });
+
+// ---- the real engine, with a sample shop
+const now = (): number => Math.floor(Date.now() / 1000), me = (): string => GATE.me()?.person ?? "";
+let W0 = camSample(""), CAMS = W0.cams, CAM = W0.cam, SITE = W0.site;
+const PATH = "/cctv/recorder", num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n), clock = (n: number): string => C.clock(n * 1000);
+const L: CvLook = { t, esc, icon: (id) => icon(id), clock };
+/** What the person typed and chose; battery: minutes left when the power is off. */
+const F = { name: "", place: "public" as Place, quality: "mid" as Quality, days: "30", msg: "", how: "", field: "", done: "", battery: 0, names: {} as Record<string, string> };
+function clear(): void { F.name = ""; F.place = "public"; F.quality = "mid"; F.msg = ""; F.how = ""; F.field = ""; }
+/** One recorder at the shop and its spare. */
+function seed(): void {
+  W0 = camSample(""); CAMS = W0.cams; CAM = W0.cam; SITE = W0.site; clear(); F.done = ""; F.battery = 0; F.names = {}; F.days = String(CAMS.site(SITE)!.keep_days);
+  CAMS.addRecorder({ site: SITE, disk: 2_000_000_000_000, room: 8, spare: true }, "o1");
+}
+const mine = () => CAMS.recorders.filter((x) => x.site === SITE), cams = () => CAMS.cameras.filter((x) => x.site === SITE), camName = (id: string): string => F.names[id] ?? t(CAMS.camera(id)!.name);
+const boss = (): boolean => CAMS.may(me(), "set_up");
+const picture = (id: string): CvPicture => { const c = CAMS.camera(id)!; return { id, name: camName(id), scene: W0.scene[id] ?? "hall", state: c.at.state, since: c.at.t, at: now(), live: !c.off, masks: c.masks, seen: [] }; };
+const live = (): string => JSON.stringify([cams().map((c) => [c.at.state, c.off, c.recorder]), mine().map((x) => CAMS.quiet(x.id)), Math.floor(now() / 60), S.online]);
+const btn = (a: string, word: string, main = false): string => `<button class="${main ? "primary" : "secondary"}" data-act="${a}">${esc(t(word))}</button>`;
+const error = (field: string): string => (F.msg && F.field === field ? noticeHtml(t, { level: "error", text: F.msg, field, how: F.how }) : "");
+const facts = (...l: string[]): string => l.filter(Boolean).map((x) => `<bdi>${esc(x)}</bdi>`).join(" · ");
+const choices = <K extends string>(name: string, now_: K, opts: readonly (readonly [K, string])[]): string => `<div class="acts" role="group" data-order="fixed" data-why="most_used">${opts.map(([v, w]) => `<button class="secondary" aria-pressed="${now_ === v}" data-act="${name}:${v}">${esc(t(w))}</button>`).join("")}</div>`;
+function recordingView(): string {
+  const all = cams(), on = all.filter((c) => !c.off && c.at.state !== "offline" && c.at.state !== "not_recording" && CAMS.records(c.id)).length, moved = all.filter((c) => c.home && c.recorder !== c.home).length;
+  return `<h2>${esc(t("cv_r_now"))}</h2><section class="card" aria-labelledby="r_a"><h3 id="r_a">${esc(on === all.length ? t("cv_r_all", { n: num(on) }) : t("cv_r_some", { n: num(on), m: num(all.length) }))}</h3>
+      <p>${esc(F.battery ? t("cv_r_battery", { n: num(F.battery) }) : t("cv_r_power"))}</p><p>${esc(t(S.online ? "cv_r_net" : "cv_r_nonet"))}</p><p>${esc(t(all.some((c) => CAMS.broken(c.id)) ? "cv_changed" : "cv_r_sealed"))}</p></section>
+    ${moved ? noticeHtml(t, { level: "info", text: t("cv_r_moved", { n: num(moved) }) }) : ""}
+    ${camGridHtml(L, all.map((c) => picture(c.id)), null)}
+    <section class="card" aria-labelledby="r_c"><h3 id="r_c">${esc(t("cv_cameras"))}</h3>${all.map((c) => `<div class="row"><div><strong>${esc(camName(c.id))}</strong><span class="sub">${facts(c.off ? t("cv_r_off_now") : c.at.state !== "ok" ? cvBad(L, c.at.state, c.at.t) : !CAMS.records(c.id) ? t("cv_r_staff") : t("cv_live"), t(quality(c.kbps)))}</span></div>${boss() ? btn(`off:${c.id}`, c.off ? "cv_r_on" : "cv_r_off") : ""}</div>`).join("")}</section>`;
+}
+const quality = (kbps: number): string => (kbps <= CCTV_RULES.quality.kbps.low ? "cv_q_low" : kbps >= CCTV_RULES.quality.kbps.high ? "cv_q_high" : "cv_q_mid");
+/** How many days fit once this camera writes too: seen before it is saved. */
+function after(): number | null { const x = mine()[0]!, f = CAMS.forecast(x.id), more = cvBytesADay(CCTV_RULES.quality.kbps[F.quality], 1440, 4000); return cvDaysOnDisk(x.disk, f.daily + more); }
+function addView(): string {
+  const fit = after();
+  return `<h2>${esc(t("cv_r_add"))}</h2>${error("rName")}<label class="field" for="rName"><span>${esc(t("cv_r_name"))}</span><input id="rName" data-field="name" value="${esc(F.name)}" placeholder="${esc(t("cv_s_yard"))}" autocomplete="off"></label>
+    <section class="card" aria-labelledby="rPlace"><h3 id="rPlace">${esc(t("cv_r_where"))}</h3>${error("rPlace")}${choices("place", F.place, [["public", "cv_r_public"], ["staff", "cv_r_staffp"], ["toilet", "cv_r_toilet"]])}${F.place === "staff" ? `<p class="sub">${esc(t("cv_r_staff"))}</p>` : ""}</section>
+    <section class="card" aria-labelledby="r_q"><h3 id="r_q">${esc(t("cv_r_quality"))}</h3>${choices("quality", F.quality, [["low", "cv_q_low"], ["mid", "cv_q_mid"], ["high", "cv_q_high"]])}<p role="status">${esc(fit === null ? "" : t("cv_r_after", { n: num(fit) }))}</p></section><div class="acts">${btn("save", "cv_r_add", true)}</div>`;
+}
+function keepingView(): string {
+  const s = CAMS.site(SITE)!, most = cvKeepDays(CCTV_RULES.keep.days_max, CAMS.law.keep_days);
+  return `<h2>${esc(t("cv_r_store"))}</h2>${mine().map((x) => { const f = CAMS.forecast(x.id), pc = Math.round((x.used * 100) / x.disk); return `<section class="card" aria-labelledby="k_${x.id}"><h3 id="k_${x.id}">${esc(t(x.spare ? "cv_r_spare" : "cv_recorder"))}</h3><div class="cv-bar" role="img" aria-label="${esc(t("cv_disk", { n: num(pc) }))}"><span class="cv-rec" style="inset-inline-start:0;inline-size:${pc}%"></span></div><p>${facts(t(CAMS.quiet(x.id) ? "cv_rec_quiet" : "cv_rec_ok"), t("cv_disk", { n: num(pc) }), f.days === null ? "" : t("cv_fits", { n: num(f.days) }))}</p></section>`; }).join("")}
+    <section class="card" aria-labelledby="r_k"><h3 id="r_k">${esc(t("cv_r_days"))}</h3><p class="sub">${esc(t("cv_keeps", { n: num(CAMS.keepDays(s.id)) }))}</p>${error("rDays")}<label class="field" for="rDays"><span>${esc(t("cv_r_days_no"))}</span><input id="rDays" data-field="days" inputmode="numeric" value="${esc(F.days)}" placeholder="30" autocomplete="off"></label><p class="sub">${esc(t("cv_r_days_max", { n: num(most) }))}</p><div class="acts">${btn("keep", "save", true)}</div></section>`;
+}
+const tell = (field: string, word: string, how: string): void => { F.field = field; F.msg = t(word); F.how = t(how); };
+/** What this recorder does with a button; its own work only, never the alarms. */
+function work(k: string, v: string): void {
+  F.done = ""; F.msg = "";
+  if (k === "place") F.place = v as Place; else if (k === "quality") F.quality = v as Quality;
+  else if (k === "off") { const c = CAMS.camera(v); if (c) CAMS.change([v], { off: !c.off }, me()); }
+  else if (k === "save") {
+    const x = CAMS.addCamera({ site: SITE, name: F.name, place: F.place, kbps: CCTV_RULES.quality.kbps[F.quality], share_bp: 4000, recorder: mine()[0]!.id }, me());
+    if (x.ok) { F.names[x.id!] = F.name.trim(); clear(); S.view = "recording"; F.done = t("cv_r_added"); }
+    else if (x.why === "never_here") tell("rPlace", "cv_r_never", "cv_r_never_how"); else if (x.why === "recorder_full" || x.why === "higher_plan") tell("rName", "cv_r_full", "cv_r_full_how"); else tell("rName", "cv_need_name", "ga_need_how");
+  } else if (k === "keep") { const x = CAMS.setKeep(SITE, /^\d{1,4}$/.test(F.days.trim()) ? Number(F.days.trim()) : -1, me()); if (x.ok) F.done = t("saved"); else tell("rDays", "cv_r_days_bad", x.why === "not_allowed" ? "fd_ask_manager" : "ga_need_how"); }
+}
+// ---- the shell parts on this device (41 B): search, help, account, connection chip, first-run card, the screen's address ----
+const shellTitle = (): string => document.querySelector("#screen h1, #screen h2")?.textContent?.trim() || t("sample_shop");
+const DSH = panelShell({
+  st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
+  native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
+  pending: () => LOG.pending().count, lastSync: () => LOG.events.find((e) => e.sync === "accepted")?.at ?? null,
+  screen: () => ({ id: S.view, title: shellTitle(), path: PATH }),
+  entries: (): Entry[] => [...REC_VIEWS.map((v): Entry => ({ id: v, kind: "action", title: t(REC_WORD[v]), act: `view:${v}` }))],
+  account: () => sampleAccount(t, GATE.role() || "manager", ["manager", "owner"], t("sample_shop"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
+  run: (a) => { act(a); }, redraw: () => draw(),
+});
+
+const tabsHtml = (): string => `<div class="tabs" role="tablist" data-order="fixed" data-why="most_used">${REC_VIEWS.map((v) => `<button type="button" role="tab" aria-selected="${S.view === v}" data-act="view:${v}">${esc(t(REC_WORD[v]))}</button>`).join("")}</div>`;
+/** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */
+const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "cctv.recorder", "Camera recorder", { short_side: 768, touch: true, speaker: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
+KIT.role = () => GATE.role() || null;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
+const KW = wireKit(KIT, { t, icon: (id) => icon(id), online: () => S.online, redraw: () => draw() });
+/** The recorder is a computer or a tablet that stays on the site, with a touch screen or with keys and no touch (catalog/devices.v1.json: the tablet); the panel chooses. */
+const DM = new DeviceMode(DEVICES, "tablet");
+const DEV = wireDevice(DM, { t, icon, screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => back(), redraw: () => draw(), rtl: () => document.getElementById("screen")?.getAttribute("dir") === "rtl" });
+let REFIT: () => void = () => undefined;
+const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tab"), screens: [$("#screen")], turn: S.turn, width: 760, sidewaysWidth: 540, shape: { width: 1280, height: 800, device: "tablet" } }, REFIT);
+let SHOWN = "";
+function draw(): void { SHOWN = live(); drawScreen(); KW.after($("#screen")); wireNotices($("#screen")); if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
+/** Back and Forward (NAVIGATION UPDATE 102): each tab and one camera; Lock clears them. */
+let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
+function startTrail(): void {
+  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (GATE.open ? { id: S.view, path: PATH, step: S.view === "recording" ? undefined : S.view } : null),
+    state: S, keys: ["view", "camera"], draw: () => draw(), scroll: () => $("#screen").querySelector<HTMLElement>(".rbody"), device: "tablet" });
+}
+function back(): void { if (TRAIL?.canBack()) { clear(); TRAIL.back(); } else { clear(); S.view = "recording"; S.camera = ""; draw(); } }
+function drawScreen(): void {
+  const el = $("#screen"); if (!el) return;
+  DEV.draw(el);
+  el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  const top = (bar: string): string => `<header class="rtop"><span class="rmark">${icon("product-cctv")}</span><strong>${esc(t("title"))}</strong>${bar}</header>`;
+  if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
+  else { el.classList.toggle("lowlit", DSH.pictures);
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${body()}</div>${DSH.overlay()}`; }
+  $("#mark").innerHTML = DATA.brand.body;
+  const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
+}
+function body(): string {
+  if (GATE.limited) return `${tabsHtml()}<p class="sub">${esc(t("ga_none"))}</p>`;            // the quiet view under duress: no cameras and no alerts
+  const done = F.done ? noticeHtml(t, { level: "success", text: F.done }) : "";
+  return `${tabsHtml()}${done}${S.view === "add" ? addView() : S.view === "keeping" ? keepingView() : recordingView()}`;
+}
+function act(a: string): void {
+  const [k = "", v = ""] = a.split(":");
+  if (GATE.act(a)) { if (!GATE.open) { clear(); F.done = ""; S.view = "recording"; S.camera = ""; } return; }
+  if (k === "back") { back(); return; }
+  if (GATE.limited) { if (k === "view" && (REC_VIEWS as readonly string[]).includes(v)) S.view = v; draw(); return; }
+  if (k === "view") { clear(); F.done = ""; S.view = v; F.days = String(CAMS.site(SITE)!.keep_days); } else work(k, v); draw();
+}
+/** The sample recorders speak by themselves, as real ones do. */
+function alive(): boolean { if (S.ticks % 25 === 0) { for (const r of CAMS.recorders) if (r.id !== QUIET) CAMS.beat(r.id); CAMS.watchRecorders(); } return live() !== SHOWN; }
+let QUIET = "";
+function panel(): void {
+  $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
+  $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...REC_VIEWS, "one_stopped", "on_battery", "spare_working", "name_missing", "toilet", "high_quality", "added", "no_room", "days_wrong", "days_saved"], (k) => {
+    if (k === "lock_screen" || k === "duress") { GATE.lockNow(); clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
+    GATE.goAfterPin(() => { seed(); QUIET = ""; S.view = "recording"; const main_ = mine()[0]!;
+      if ((REC_VIEWS as readonly string[]).includes(k)) act(`view:${k}`);
+      if (k === "one_stopped") act(`off:${CAM["till"]!}`); if (k === "on_battery") F.battery = 45;
+      if (k === "spare_working") { QUIET = main_.id; main_.beat = now() - 120; CAMS.watchRecorders(); }
+      if (["name_missing", "toilet", "high_quality", "added", "no_room"].includes(k)) { act("view:add"); if (k !== "name_missing") F.name = t("cv_s_hall"); if (k === "toilet") act("place:toilet"); if (k === "high_quality") act("quality:high"); if (k === "no_room") main_.room = 5; if (k !== "high_quality") act("save"); }
+      if (k === "days_wrong" || k === "days_saved") { act("view:keeping"); F.days = k === "days_wrong" ? "999" : "14"; act("keep"); }
+      draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
+}
+function main(): void {
+  S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (DEV.act(b.dataset["act"] ?? "")) return; if (b.classList.contains("dsh-scrim") && (e.target as HTMLElement).closest("[data-stop]")) return; if (!DSH.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
+  document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
+  (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; const f = el.dataset["field"] ?? "", v = plain(el.value).slice(0, 300);
+if (f === "name" || f === "days") F[f] = v; });
+  $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
+    if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const l = alive(); if (GATE.tick() || (l && GATE.open && !(document.activeElement instanceof HTMLInputElement && $("#screen").contains(document.activeElement)))) draw(); }, 400);
+  REFIT = fitRig($("#rig"), 760); turnNow();
+}
+main(); startTrail();
+/** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
+watchNames(document.body, () => t);
