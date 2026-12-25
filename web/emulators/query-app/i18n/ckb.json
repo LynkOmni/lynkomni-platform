@@ -4,8 +4,14 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "a4455188c74816ebd5584c481cbf6ed7ee01406f32ba1b357e8f8c66b1512686",
+ "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
  "texts": {
+  "of_out_csv": "فایلی CSV",
+  "of_out_docx": "بەڵگەنامەی Word",
+  "of_out_label": "وەربگرە وەک",
+  "of_out_pdf": "فایلی PDF",
+  "of_out_print": "چاپکردن",
+  "of_out_xlsx": "پەڕاوی Excel",
   "title": "توێژینەوەی وشەی سەرەکی و پلەی گەڕان"
  }
 }

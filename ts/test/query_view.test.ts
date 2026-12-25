@@ -31,3 +31,13 @@ test("every number is in the reader's own digits, and those digits can be typed"
   for (const p of QY_PAGES) { v.act(`go:${p}`); const text = v.draw().replace(/<code[\s\S]*?<\/code>|<textarea[\s\S]*?<\/textarea>|<[^>]*>|&\w+;/g, " "); left.push(...(text.match(/\S*[0-9]\S*/g) ?? []).map((x) => `${p}: ${x}`)); }
   assert.deepEqual(left, []); v.act("go:words"); v.f["budget"] = "৪৫০"; v.f["sales"] = "৫"; assert.ok(v.draw().includes("qv-dl"));
 });
+test("every page's results can be taken away: the same figures as on the screen, in the reader's language, and never the sample's code words", () => {
+  const v = make();
+  for (const p of QY_PAGES) {
+    v.page = p; const d = v.doc("en", "ltr"); assert.ok(d, p); assert.equal(d.about.length, 2); assert.ok(d.sections.every((s) => (s.lines?.length ?? 0) + (s.table?.rows.length ?? 0) > 0), p);
+    for (const s of d.sections) for (const r of s.table?.rows ?? []) assert.equal(r.length, s.table!.head.length, p);
+    assert.doesNotMatch(JSON.stringify(d), /\bq[yc]_|undefined|\\u206[69]/, p);
+  }
+  v.page = "site"; assert.match(v.doc("en", "ltr")!.sections[0]!.heading, new RegExp(String(v.doc("en", "ltr")!.sections[0]!.table!.rows.length)));   // the number in the heading is the number of rows
+  assert.equal(v.out("go:home", "en", "ltr"), false); assert.equal(v.out("out:csv", "en", "ltr"), true);
+});

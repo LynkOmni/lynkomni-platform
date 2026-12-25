@@ -50,3 +50,4 @@
 .qv-code { direction: ltr; text-align: left; margin: 0; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font: 13px/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .qv-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 @container qv (min-width: 760px) { .qv-cols { display: block; columns: 2; column-gap: 16px; } .qv-cols > * { break-inside: avoid; margin-block-end: 16px; } .qv-two { grid-template-columns: 1fr 1fr; } }
+.qv .out-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .qv .out-label { color: var(--text-secondary); font: 600 14px var(--font-body); }

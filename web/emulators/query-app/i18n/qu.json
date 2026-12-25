@@ -4,8 +4,14 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "a4455188c74816ebd5584c481cbf6ed7ee01406f32ba1b357e8f8c66b1512686",
+ "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
  "texts": {
+  "of_out_csv": "CSV archivo",
+  "of_out_docx": "Word qillqa",
+  "of_out_label": "Kayhina chaskiy",
+  "of_out_pdf": "PDF",
+  "of_out_print": "Imprimiy",
+  "of_out_xlsx": "Excel yupana",
   "title": "Hatun simikunamanta maskaypi maypi kasqaykimantapas k'uskiy"
  }
 }

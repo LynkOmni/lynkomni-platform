@@ -4,8 +4,14 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "a4455188c74816ebd5584c481cbf6ed7ee01406f32ba1b357e8f8c66b1512686",
+ "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
  "texts": {
+  "of_out_csv": "CSV फ़ाइल",
+  "of_out_docx": "Word दस्तावेज़",
+  "of_out_label": "इस रूप में पाएँ",
+  "of_out_pdf": "PDF फ़ाइल",
+  "of_out_print": "प्रिंट",
+  "of_out_xlsx": "Excel वर्कबुक",
   "title": "कीवर्ड और खोज रैंकिंग की पड़ताल"
  }
 }

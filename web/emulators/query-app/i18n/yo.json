@@ -4,8 +4,14 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "a4455188c74816ebd5584c481cbf6ed7ee01406f32ba1b357e8f8c66b1512686",
+ "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
  "texts": {
+  "of_out_csv": "Fáìlì CSV",
+  "of_out_docx": "Ìwé Word",
+  "of_out_label": "Gbà á gẹ́gẹ́ bí",
+  "of_out_pdf": "PDF",
+  "of_out_print": "Tẹ̀ ẹ́ jáde",
+  "of_out_xlsx": "Ìwé iṣẹ́ Excel",
   "title": "Ìwádìí ọ̀rọ̀ pàtàkì àti ipò nínú ìwádìí"
  }
 }

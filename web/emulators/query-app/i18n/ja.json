@@ -4,8 +4,14 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "a4455188c74816ebd5584c481cbf6ed7ee01406f32ba1b357e8f8c66b1512686",
+ "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
  "texts": {
+  "of_out_csv": "CSV ファイル",
+  "of_out_docx": "Word 文書",
+  "of_out_label": "次の形式で取得",
+  "of_out_pdf": "PDF ファイル",
+  "of_out_print": "印刷",
+  "of_out_xlsx": "Excel ブック",
   "title": "キーワードと検索順位の調査"
  }
 }

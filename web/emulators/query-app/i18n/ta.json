@@ -4,8 +4,14 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "a4455188c74816ebd5584c481cbf6ed7ee01406f32ba1b357e8f8c66b1512686",
+ "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
  "texts": {
+  "of_out_csv": "CSV கோப்பு",
+  "of_out_docx": "Word ஆவணம்",
+  "of_out_label": "இவ்வாறு பெறுக",
+  "of_out_pdf": "PDF கோப்பு",
+  "of_out_print": "அச்சிடு",
+  "of_out_xlsx": "Excel பணிப்புத்தகம்",
   "title": "முக்கியச் சொல் மற்றும் தேடல் தரவரிசை ஆய்வு"
  }
 }

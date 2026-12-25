@@ -4,8 +4,14 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "a4455188c74816ebd5584c481cbf6ed7ee01406f32ba1b357e8f8c66b1512686",
+ "source_sha256": "b43829d9fc88033baa1dc0488488b4e919d803a0c6010e3b47e2c91625b7abac",
  "texts": {
+  "of_out_csv": "Fail CSV",
+  "of_out_docx": "Dokumen Word",
+  "of_out_label": "Dapatkan sebagai",
+  "of_out_pdf": "PDF",
+  "of_out_print": "Cetak",
+  "of_out_xlsx": "Buku kerja Excel",
   "title": "Penyelidikan kata kunci dan kedudukan carian"
  }
 }

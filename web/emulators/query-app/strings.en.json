@@ -1,3 +1,9 @@
 {
- "title": "Keyword & search ranking research"
+ "title": "Keyword & search ranking research",
+ "of_out_label": "Get this as",
+ "of_out_print": "Print",
+ "of_out_pdf": "PDF",
+ "of_out_docx": "Word document",
+ "of_out_xlsx": "Excel workbook",
+ "of_out_csv": "CSV file"
 }

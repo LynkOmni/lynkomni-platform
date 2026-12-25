@@ -29,7 +29,8 @@ export interface QyDoors {
   page?: (address: string, part: string, value: string) => boolean;
   /** LynkCRM, LynkInv, LynkMarket or LynkBooking: orders and money that came from a page, totals only. */
   sales?: (address: string, from: string, to: string) => { orders: number; money: number; currency: string } | null;
-  task?: (title: string, by: string) => string;
+  /** LynkProj: a task from a finding; null when that person may not plan there. */
+  task?: (title: string, by: string) => string | null;
   tell?: (to: string, kind: QyNews, about: string) => void;
 }
 export type QyNews = "query_site_down" | "query_site_hidden" | "query_fall" | "query_links_attack" | "query_report_ready" | "query_wrong_answer" | "query_fix_waiting" | "query_source_stopped";
@@ -123,7 +124,7 @@ export class LiveQuery {
   // ---- doors
   toAds(by: string, d: QyAdDraft): QyDo<{ id: string }> { const w = this.may(by, "draft"); if (w) return qyNo(w); if (!this.doors.ads) return qyNo("no_door"); const id = this.doors.ads(d, by); this.note(by, "advert_draft", id); return { ok: true, id }; }
   sales(who: string, page: string, from: string, to: string): QyDo<{ orders: number; money: number; currency: string }> { const s = this.see(who, qySite(page)); if (!s.ok) return s; const x = this.doors.sales?.(page, from, to); return x ? { ok: true, ...x } : qyNo("no_door"); }
-  toTask(by: string, title: string): QyDo<{ id: string }> { const w = this.may(by, "draft"); if (w) return qyNo(w); return this.doors.task ? { ok: true, id: this.doors.task(title, by) } : qyNo("no_door"); }
+  toTask(by: string, title: string): QyDo<{ id: string }> { const w = this.may(by, "draft"); if (w) return qyNo(w); if (!this.doors.task) return qyNo("no_door"); if (!title.trim()) return qyNo("needs_reason"); const id = this.doors.task(title, by); return id === null ? qyNo("not_allowed") : { ok: true, id }; }
 }
 
 /** LynkOmni's own searches: totals only. A word shows once enough different businesses' pages were searched for it, never who searched. */

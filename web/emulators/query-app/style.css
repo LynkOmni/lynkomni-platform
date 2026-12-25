@@ -12,6 +12,6 @@
 .qbody.phone .qscreen { border-radius: 38px /* hardware shape */; } .qbody.tablet .qscreen { border-radius: 12px /* hardware shape */; } .qbody.computer .qscreen { border-radius: 8px /* hardware shape */; }
 .qscreen.dark { color-scheme: dark; }
 .qscroll { flex: 1; min-block-size: 0; overflow-y: auto; }
-.qbody.phone[data-turn="upright"] .qscroll { padding-block: 36px 24px; }
+.qbody.phone[data-turn="upright"] .qscreen { box-sizing: border-box; padding-block-start: 36px; } .qbody.phone[data-turn="upright"] .qscroll { padding-block-end: 24px; }
 .qbody.computer .qv { max-inline-size: 1080px; margin-inline: auto; }
 .ic { display: inline-block; width: 16px; height: 16px; vertical-align: middle; } .ic svg { width: 100%; height: 100%; display: block; }

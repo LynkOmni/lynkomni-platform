@@ -43,6 +43,7 @@ const V = new QueryView({
   day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)),
 }, qsWorld(Math.floor(Date.now() / 1000)));
 
+const el = (): HTMLElement => $("#screen");
 const WAIT = new PageWait();
 const PATH = "/search-research";
 /** Back and Forward (NAVIGATION UPDATE 102): each page of LynkQuery is a place of its own. */
@@ -75,7 +76,7 @@ function panel(): void {
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("#screen [data-qy]"); if (!b || b.hasAttribute("disabled")) return;
-    KEYS.hide(); V.act(b.dataset["qy"] ?? ""); draw(); if (V.note) $("#screen").querySelector(".qv-note")?.scrollIntoView({ block: "nearest" }); });
+    KEYS.hide(); if (V.out(b.dataset["qy"] ?? "", W.htmlLang(), el().getAttribute("dir") === "rtl" ? "rtl" : "ltr")) return; V.act(b.dataset["qy"] ?? ""); draw(); if (V.note) $("#screen").querySelector(".qv-note")?.scrollIntoView({ block: "nearest" }); });
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, n = i.dataset?.["qin"]; if (n) V.f[n] = i.value; });
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); refit(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
