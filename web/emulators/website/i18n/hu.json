@@ -316,6 +316,7 @@
   "ws_ck_clear": "Beállításaim törlése",
   "ws_ck_clear_keeps": "A bejelentkezése, az el nem küldött szöveg és a küldésre váró rekordok megmaradnak.",
   "ws_ck_cleared": "Törölt beállítások ezen az eszközön: {n}.",
+  "ws_ck_device_key": "Kulcs, amely elzárja a várakozó válaszait, hogy más ne olvashassa el őket",
   "ws_ck_device_only": "Csak ezen az eszközön",
   "ws_ck_draft": "Megőrzi, amit beírt és még nem küldött el",
   "ws_ck_easy_reading": "Mondatonként jelenjen-e meg a súgó",

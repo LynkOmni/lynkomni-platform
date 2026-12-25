@@ -316,6 +316,7 @@
   "ws_ck_clear": "Ayarlarımı temizle",
   "ws_ck_clear_keeps": "Oturumunuz, gönderilmemiş yazılarınız ve gönderilmeyi bekleyen kayıtlar kalır.",
   "ws_ck_cleared": "Bu cihazda temizlenen ayarlar: {n}.",
+  "ws_ck_device_key": "Bekleyen yanıtlarınızı kilitleyen ve başkasının okumasını önleyen anahtar",
   "ws_ck_device_only": "Yalnızca bu cihazda",
   "ws_ck_draft": "Yazdığınız ve henüz göndermediğiniz şeyi saklar",
   "ws_ck_easy_reading": "Yardımın her seferinde bir cümle gösterip göstermeyeceği",

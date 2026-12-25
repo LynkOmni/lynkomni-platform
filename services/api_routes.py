@@ -272,9 +272,11 @@ def register(p):
         words = q.get("with") == "messages"; l = [c for c in chat.of(m).convs.values() if q.get("state") in (None, c["state"]) and q.get("customer") in (None, c["customer"])]
         return [chat.shown(m, c, words=words) for c in reversed(l)]
     def begin(m, b):
-        r = said(chat.receive, m, b["channel"], b["customer"], b["text"], b.get("lang") or "en", b.get("subject") or "", b.get("priority"), b.get("ref")); return chat.shown(m, chat.of(m).convs[r["conv"]])
+        mark = p.chat_world.helper_for(d.agents._agent(d.via), b["customer"]) if d.via else None
+        r = said(chat.receive, m, b["channel"], b["customer"], b["text"], b.get("lang") or "en", b.get("subject") or "", b.get("priority"), b.get("ref")); p.chat_world.marked(chat.of(m), r, mark); return chat.shown(m, chat.of(m).convs[r["conv"]])
     def tell(m, b):
-        r = said(chat.answer, m, b["conversation"], APP, b["text"], b.get("kind") or "public"); return {"id": r["id"], "conversation": b["conversation"], "answered": r["answered"], "hidden": r.get("masked", [])}
+        mark = p.chat_world.helper_for(d.agents._agent(d.via)) if d.via else None
+        r = said(chat.answer, m, b["conversation"], APP, b["text"], b.get("kind") or "public"); p.chat_world.marked(chat.of(m), {**r, "conv": b["conversation"]}, mark); return {"id": r["id"], "conversation": b["conversation"], "answered": r["answered"], "hidden": r.get("masked", [])}
     reads("chat:conversations.read", talks); reads("chat:queues.read", lambda m, q: chat.queues(m)); reads("chat:statuses.read", lambda m, q: chat.people(m)); writes("chat:messages.write", tell)
     writes("chat:conversations.write", begin, lambda m, i, b: chat.shown(m, said(chat.move, m, i, APP, b.get("state"), b.get("tags"), b.get("group"), b.get("note"))))
     writes("chat:statuses.write", lambda m, b: said(chat.status, m, b["person"], b["status"], b.get("custom")))

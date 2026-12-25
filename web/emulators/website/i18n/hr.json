@@ -316,6 +316,7 @@
   "ws_ck_clear": "Očisti moje postavke",
   "ws_ck_clear_keeps": "Vaša prijava, neposlani tekst i zapisi koji čekaju slanje ostaju.",
   "ws_ck_cleared": "Očišćene postavke na ovom uređaju: {n}.",
+  "ws_ck_device_key": "Ključ koji zaključava vaše odgovore na čekanju da ih nitko drugi ne pročita",
   "ws_ck_device_only": "Samo na ovom uređaju",
   "ws_ck_draft": "Čuva ono što ste upisali, a još niste poslali",
   "ws_ck_easy_reading": "Prikazuje li se pomoć rečenicu po rečenicu",

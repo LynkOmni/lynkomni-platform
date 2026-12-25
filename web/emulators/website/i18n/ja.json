@@ -316,6 +316,7 @@
   "ws_ck_clear": "設定を消去",
   "ws_ck_clear_keeps": "ログイン、未送信の入力、送信待ちの記録はそのまま残ります。",
   "ws_ck_cleared": "この端末で消去した設定：{n}。",
+  "ws_ck_device_key": "送信待ちの返事に鍵をかけ、ほかの人が読めないようにする鍵",
   "ws_ck_device_only": "この端末だけ",
   "ws_ck_draft": "入力してまだ送っていない内容を保存します",
   "ws_ck_easy_reading": "ヘルプを一文ずつ表示するかどうか",

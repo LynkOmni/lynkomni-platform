@@ -316,6 +316,7 @@
   "ws_ck_clear": "Rensa mina inställningar",
   "ws_ck_clear_keeps": "Din inloggning, oskickad text och poster som väntar på att skickas ligger kvar.",
   "ws_ck_cleared": "Inställningar rensade på den här enheten: {n}.",
+  "ws_ck_device_key": "En nyckel som låser dina väntande svar så att ingen annan kan läsa dem",
   "ws_ck_device_only": "Bara på den här enheten",
   "ws_ck_draft": "Behåller det du skrivit och inte har skickat än",
   "ws_ck_easy_reading": "Om hjälpen visas en mening i taget",

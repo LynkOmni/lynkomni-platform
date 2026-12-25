@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Cmd9hwdlUhSXBwenZqxE04tAp1kgD9vaj0e4IaFSkSs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-riz8vWkcP3/d/mJVnJwdAynjURAsB05FfdWS0JXf/Z0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Air Flight Operations on LynkPC</title>
 <meta name="description" content="Interactive emulator of the flight operations computer with LynkMotion Air: sign in with your own PIN and see every flight, the ones that need you first. A flight that is late, silent or may not leave comes to the top with what to do next. Keep who you called, set a new time with a reason, plan flights, check pilots and read or print the flight logs. LynkOmni never calls a rescue service by itself: it says when you must call.">
@@ -847,6 +847,14 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .cw-look-foot { border-block-start: 1px solid var(--border-subtle); color: var(--text-secondary); }
 .cw-table td { overflow-wrap: anywhere; } .of-table.cw-table td button.link { white-space: normal; word-break: normal; overflow-wrap: anywhere; text-align: start; max-inline-size: 100%; min-inline-size: 0; block-size: auto; }   /* long words in a cell turn onto a new line on a phone */
 .cw-table .acl-acts { flex-wrap: wrap; min-inline-size: 0; }
+.cw-list { inline-size: 100%; padding: 12px 14px; font: inherit; font-weight: 400; line-height: 1.5; resize: vertical; }   /* a list typed or pasted line by line, in the same letters as every other box */
+.cw-listbox { max-inline-size: none; }
+.cw-key { overflow-wrap: anywhere; }
+.cw-phone { max-inline-size: 420px; } .cw-presses { display: flex; flex-direction: column; gap: 8px; margin-block: 12px; }
+.cw-press { display: flex; align-items: center; gap: 12px; min-block-size: 52px; padding: 8px 14px; border: 2px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; text-align: start; overflow-wrap: anywhere; }
+.cw-press .cw-digit { flex: none; min-inline-size: 28px; font-size: 1.25em; font-weight: 700; text-align: center; }   /* each number keeps its own colour, beside the number and the word, never alone */
+.cw-c1 { border-color: var(--status-success-border); background: var(--status-success-bg); color: var(--status-success-text); } .cw-c2 { border-color: var(--status-warning-border); background: var(--status-warning-bg); color: var(--status-warning-text); } .cw-c3 { border-color: var(--status-info-border); background: var(--status-info-bg); color: var(--status-info-text); }
+#cwDesk { display: contents; }
 /* LynkExchange for a business (ts/src/xcdesk.ts): a code that reads left to right, a second line under a name, and the card before a payment. */
 .of-sub { display: block; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; } .xd-code { padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font-weight: 600; overflow-wrap: anywhere; user-select: all; }
 .xp { margin: 8px 0; display: grid; gap: 8px; } .xp div { display: grid; gap: 2px; } .xp dt { font-weight: 600; } .xp dd { margin: 0; overflow-wrap: anywhere; } .xp-note { display: block; color: var(--text-secondary); font-size: 13px; }
@@ -1848,7 +1856,7 @@ if (typeof document !== "undefined")
     keepLinksInPage(document);
 
 // ---- ts/src/storage.generated.js
-const STORAGE = { "budgets": { "local_storage_bytes": 65536, "write_after_idle_ms": 400, "write_latest_ms": 2000 }, "items": [{ "id": "signin", "key": "__Host-lynk_s", "kind": "essential", "max_bytes": 200, "place": "cookie", "status": "planned" }, { "id": "draft", "key": "lynk.draft.*", "kind": "essential", "max_bytes": 8192, "place": "local_storage", "status": "in_use" }, { "id": "queue", "key": "lynkomni-queue", "kind": "essential", "max_bytes": 52428800, "place": "indexed_db", "status": "planned" }, { "id": "app_files", "key": "lynkomni-app-*", "kind": "essential", "max_bytes": 31457280, "place": "cache", "status": "planned" }, { "id": "recent_searches", "key": "lynk.recent.*", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "names_first", "key": "lynkomni.names.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "names_device", "key": "lynkomni.names.device.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "names_brackets", "key": "lynkomni.names.keep.v1", "kind": "your_choice", "max_bytes": 16, "place": "local_storage", "status": "in_use" }, { "id": "names_seen", "key": "lynkomni.names.seen.v1", "kind": "your_choice", "max_bytes": 4096, "place": "local_storage", "status": "in_use" }, { "id": "names_welcomed", "key": "lynkomni.names.welcomed.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "names_renamed", "key": "lynkomni.names.renamed.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "sounds", "key": "lynkomni.sounds.v1", "kind": "your_choice", "max_bytes": 512, "place": "local_storage", "status": "in_use" }, { "id": "map", "key": "lynkomni.map.v1", "kind": "your_choice", "max_bytes": 256, "place": "local_storage", "status": "in_use" }, { "id": "map_mine", "key": "lynkomni.map.mine.v1", "kind": "your_choice", "max_bytes": 8192, "place": "local_storage", "status": "in_use" }, { "id": "map_areas", "key": "lynkomni.map.areas.v1", "kind": "your_choice", "max_bytes": 32768, "place": "local_storage", "status": "in_use" }, { "id": "books", "key": "lynkomni.books.v1*", "kind": "essential", "max_bytes": 2097152, "place": "local_storage", "status": "in_use" }, { "id": "menu_pins", "key": "lynkomni.menu.pins.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "menu_seen", "key": "lynkomni.menu.seen.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "menu_recent", "key": "lynkomni.menu.recent.v1", "kind": "your_choice", "max_bytes": 8, "place": "local_storage", "status": "in_use" }, { "id": "saved_posts", "key": "lynkomni.blog.saved.v1", "kind": "your_choice", "max_bytes": 40960, "place": "local_storage", "status": "in_use" }, { "id": "easy_reading", "key": "lynkomni.reading.v1", "kind": "your_choice", "max_bytes": 16, "place": "local_storage", "status": "in_use" }, { "id": "site_choices", "key": "lynkomni.site.v1", "kind": "your_choice", "max_bytes": 160, "place": "local_storage", "status": "in_use" }], "kinds": ["essential", "your_choice", "optional"], "never": ["third_party_cookies", "tracking_pixels", "fingerprinting", "cross_site_tracking", "advertising_cookies", "selling_data"] };
+const STORAGE = { "budgets": { "local_storage_bytes": 65536, "write_after_idle_ms": 400, "write_latest_ms": 2000 }, "items": [{ "id": "signin", "key": "__Host-lynk_s", "kind": "essential", "max_bytes": 200, "place": "cookie", "status": "planned" }, { "id": "draft", "key": "lynk.draft.*", "kind": "essential", "max_bytes": 8192, "place": "local_storage", "status": "in_use" }, { "id": "device_key", "key": "lynkomni-key", "kind": "essential", "max_bytes": 1024, "place": "indexed_db", "status": "in_use" }, { "id": "queue", "key": "lynkomni-queue", "kind": "essential", "max_bytes": 52428800, "place": "indexed_db", "status": "planned" }, { "id": "app_files", "key": "lynkomni-app-*", "kind": "essential", "max_bytes": 31457280, "place": "cache", "status": "planned" }, { "id": "recent_searches", "key": "lynk.recent.*", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "names_first", "key": "lynkomni.names.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "names_device", "key": "lynkomni.names.device.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "names_brackets", "key": "lynkomni.names.keep.v1", "kind": "your_choice", "max_bytes": 16, "place": "local_storage", "status": "in_use" }, { "id": "names_seen", "key": "lynkomni.names.seen.v1", "kind": "your_choice", "max_bytes": 4096, "place": "local_storage", "status": "in_use" }, { "id": "names_welcomed", "key": "lynkomni.names.welcomed.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "names_renamed", "key": "lynkomni.names.renamed.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "sounds", "key": "lynkomni.sounds.v1", "kind": "your_choice", "max_bytes": 512, "place": "local_storage", "status": "in_use" }, { "id": "map", "key": "lynkomni.map.v1", "kind": "your_choice", "max_bytes": 256, "place": "local_storage", "status": "in_use" }, { "id": "map_mine", "key": "lynkomni.map.mine.v1", "kind": "your_choice", "max_bytes": 8192, "place": "local_storage", "status": "in_use" }, { "id": "map_areas", "key": "lynkomni.map.areas.v1", "kind": "your_choice", "max_bytes": 32768, "place": "local_storage", "status": "in_use" }, { "id": "books", "key": "lynkomni.books.v1*", "kind": "essential", "max_bytes": 2097152, "place": "local_storage", "status": "in_use" }, { "id": "menu_pins", "key": "lynkomni.menu.pins.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "menu_seen", "key": "lynkomni.menu.seen.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "menu_recent", "key": "lynkomni.menu.recent.v1", "kind": "your_choice", "max_bytes": 8, "place": "local_storage", "status": "in_use" }, { "id": "saved_posts", "key": "lynkomni.blog.saved.v1", "kind": "your_choice", "max_bytes": 40960, "place": "local_storage", "status": "in_use" }, { "id": "easy_reading", "key": "lynkomni.reading.v1", "kind": "your_choice", "max_bytes": 16, "place": "local_storage", "status": "in_use" }, { "id": "site_choices", "key": "lynkomni.site.v1", "kind": "your_choice", "max_bytes": 160, "place": "local_storage", "status": "in_use" }], "kinds": ["essential", "your_choice", "optional"], "never": ["third_party_cookies", "tracking_pixels", "fingerprinting", "cross_site_tracking", "advertising_cookies", "selling_data"] };
 
 // ---- ts/src/storage.js
 
@@ -1955,6 +1963,32 @@ function clearMySettings() {
     catch { /* blocked store: nothing kept there */ }
     return n;
 }
+function keptKeys(prefix) {
+    const s = stLocal(), out = new Set();
+    try {
+        if (s)
+            for (let i = 0; i < s.length; i++) {
+                const k = s.key(i);
+                if (k?.startsWith(prefix))
+                    out.add(k);
+            }
+    }
+    catch { /* blocked store */ }
+    for (const [k, v] of stMemory)
+        if (k.startsWith(prefix)) {
+            if (v === null)
+                out.delete(k);
+            else
+                out.add(k);
+        }
+    return [...out].sort();
+}
+const inStore = (key) => { try {
+    return stLocal()?.getItem(key) === keptValue(key);
+}
+catch {
+    return false;
+} };
 async function freeSpace() {
     try {
         const e = await navigator.storage.estimate();

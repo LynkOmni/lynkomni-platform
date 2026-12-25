@@ -316,6 +316,7 @@
   "ws_ck_clear": "Effacer mes réglages",
   "ws_ck_clear_keeps": "Votre connexion, la saisie non envoyée et les fiches en attente d'envoi restent.",
   "ws_ck_cleared": "Réglages effacés sur cet appareil : {n}.",
+  "ws_ck_device_key": "Une clé qui verrouille vos réponses en attente, pour que personne d'autre ne les lise",
   "ws_ck_device_only": "Seulement sur cet appareil",
   "ws_ck_draft": "Garde ce que vous avez tapé et pas encore envoyé",
   "ws_ck_easy_reading": "Si l'aide s'affiche une phrase à la fois",

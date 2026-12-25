@@ -316,6 +316,7 @@
   "ws_ck_clear": "Wyczyść moje ustawienia",
   "ws_ck_clear_keeps": "Zalogowanie, niewysłany tekst i wpisy czekające na wysłanie zostają.",
   "ws_ck_cleared": "Ustawienia wyczyszczone na tym urządzeniu: {n}.",
+  "ws_ck_device_key": "Klucz, który zamyka Twoje oczekujące odpowiedzi, aby nikt inny ich nie przeczytał",
   "ws_ck_device_only": "Tylko na tym urządzeniu",
   "ws_ck_draft": "Przechowuje to, co wpisano i jeszcze nie wysłano",
   "ws_ck_easy_reading": "Czy pomoc jest pokazywana zdanie po zdaniu",

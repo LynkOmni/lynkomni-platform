@@ -316,6 +316,7 @@
   "ws_ck_clear": "Mijn instellingen wissen",
   "ws_ck_clear_keeps": "Uw inlog, niet verstuurd typwerk en gegevens die nog verstuurd moeten worden blijven.",
   "ws_ck_cleared": "Instellingen gewist op dit apparaat: {n}.",
+  "ws_ck_device_key": "Een sleutel die uw wachtende antwoorden vergrendelt, zodat niemand anders ze kan lezen",
   "ws_ck_device_only": "Alleen op dit apparaat",
   "ws_ck_draft": "Bewaart wat u typte en nog niet verstuurde",
   "ws_ck_easy_reading": "Of de hulp zin voor zin wordt getoond",

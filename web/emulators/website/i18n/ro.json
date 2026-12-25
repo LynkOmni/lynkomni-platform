@@ -316,6 +316,7 @@
   "ws_ck_clear": "Ștergeți setările mele",
   "ws_ck_clear_keeps": "Conectarea, textul netrimis și înregistrările care așteaptă să fie trimise rămân.",
   "ws_ck_cleared": "Setări șterse pe acest dispozitiv: {n}.",
+  "ws_ck_device_key": "O cheie care vă încuie răspunsurile în așteptare, ca nimeni altcineva să nu le citească",
   "ws_ck_device_only": "Doar pe acest dispozitiv",
   "ws_ck_draft": "Păstrează ce ați scris și nu ați trimis încă",
   "ws_ck_easy_reading": "Dacă ajutorul apare câte o propoziție pe rând",

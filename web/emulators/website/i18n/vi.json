@@ -316,6 +316,7 @@
   "ws_ck_clear": "Xóa cài đặt của tôi",
   "ws_ck_clear_keeps": "Phiên đăng nhập, nội dung gõ chưa gửi và bản ghi đang chờ gửi vẫn được giữ.",
   "ws_ck_cleared": "Số cài đặt đã xóa trên thiết bị này: {n}.",
+  "ws_ck_device_key": "Chìa khóa bảo vệ các câu trả lời đang chờ của bạn để không ai khác đọc được",
   "ws_ck_device_only": "Chỉ trên thiết bị này",
   "ws_ck_draft": "Giữ những gì bạn đã gõ mà chưa gửi",
   "ws_ck_easy_reading": "Trợ giúp có hiện từng câu một hay không",

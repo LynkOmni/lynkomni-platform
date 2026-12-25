@@ -75,6 +75,16 @@ export function clearMySettings(): number {
   } catch { /* blocked store: nothing kept there */ }
   return n;
 }
+/** The kept keys that begin with this, from the store and from this visit. */
+export function keptKeys(prefix: string): string[] {
+  const s = stLocal(), out = new Set<string>();
+  try { if (s) for (let i = 0; i < s.length; i++) { const k = s.key(i); if (k?.startsWith(prefix)) out.add(k); } } catch { /* blocked store */ }
+  for (const [k, v] of stMemory) if (k.startsWith(prefix)) { if (v === null) out.delete(k); else out.add(k); }
+  return [...out].sort();
+}
+
+/** Is the value really in the device's store (true), or only in this visit (false)? */
+export const inStore = (key: string): boolean => { try { return stLocal()?.getItem(key) === keptValue(key); } catch { return false; } };
 /** The free space this device still offers the page, in whole megabytes, when the browser says (light mode, ts/src/lite.ts). */
 export async function freeSpace(): Promise<number | undefined> {
   try { const e = await navigator.storage.estimate(); return e.quota === undefined ? undefined : Math.floor((e.quota - (e.usage ?? 0)) / 1048576); } catch { return undefined; }

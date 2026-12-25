@@ -151,6 +151,8 @@ class Platform(_Base):
         register_section_3b(s.flow, s)
         from services.panel_automations import register as register_section_3a
         register_section_3a(s.flow, s)
+        from services.chat_world import ChatWorld
+        s.chat_world = ChatWorld(s)                           # LynkChat's CHAT additions in the cloud (catalog/chat-world.v1.json)
         from services.office_automations import register as register_section_4
         register_section_4(s.flow, s)                         # the automations of build section 4 (catch-up 10)
         from services.shared import Shared

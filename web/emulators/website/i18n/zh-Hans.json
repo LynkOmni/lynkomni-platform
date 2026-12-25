@@ -316,6 +316,7 @@
   "ws_ck_clear": "清除我的设置",
   "ws_ck_clear_keeps": "你的登录、未发送的输入以及等待发送的记录会保留。",
   "ws_ck_cleared": "已在这台设备上清除的设置：{n}。",
+  "ws_ck_device_key": "一把锁住您待发回答的钥匙，让别人无法读取",
   "ws_ck_device_only": "仅在这台设备上",
   "ws_ck_draft": "保存你已输入但尚未发送的内容",
   "ws_ck_easy_reading": "帮助是否一次显示一句话",

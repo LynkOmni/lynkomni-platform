@@ -26,7 +26,7 @@ export type CcMetric = keyof typeof CC.metrics;
 export type CcRole = (typeof CC.agent_roles)[number];
 export type CcMode = (typeof CC.assignment)[number];
 export const CC_METRICS = Object.keys(CC.metrics) as CcMetric[];
-export interface InRes { ok: boolean; why?: string; id?: string; held?: boolean; answered?: number; /** Customer messages that came after the writer looked and still wait. */ newer?: number; /** Card numbers or codes that were hidden. */ masked?: string[]; /** The conversation the message joined, when the old one was closed. */ conv?: string }
+export interface InRes { ok: boolean; why?: string; id?: string; held?: boolean; answered?: number; /** This answer came before: nothing was added. */ again?: boolean; /** Customer messages that came after the writer looked and still wait. */ newer?: number; /** Card numbers or codes that were hidden. */ masked?: string[]; /** The conversation the message joined, when the old one was closed. */ conv?: string }
 export interface InMessage { id: string; conv: string; kind: InKind; author: string; fromCustomer: boolean; text: string; at: number; channel: InChannel; answers: string[]; answeredBy: string | null; /** The channel's own number for the message: a second delivery is the same message. */ ref?: string }
 export interface Conversation {
   id: string; seq: number; channel: InChannel; customer: string; org: string; lang: string; assignee: string | null; subject: string; opened: number; last: number;
@@ -136,8 +136,9 @@ export class LiveInbox {
    *  is assigned to someone else, or when another person's answer arrived after `seenId` (the last message the writer saw). Each public
    *  answer answers only the customer messages nobody has answered yet: no two people ever answer the same message. A customer message
    *  that came after `seenId` was not read by the writer: it stays to be answered and its clock runs on. */
-  write(conv: string, person: string, kind: InKind, text: string, at: number, confirm = false, seenId?: string): InRes {
+  write(conv: string, person: string, kind: InKind, text: string, at: number, confirm = false, seenId?: string, ref?: string): InRes {
     const c = this.conv(conv); if (!c) return { ok: false, why: "conversation" };
+    const own = ref ? `answer|${ref}` : "", had = own ? this.refs.get(own) : undefined; if (had) return { ok: true, id: had.id, again: true };   // the same answer came before: once is enough
     if (!(IN.message_kinds as readonly string[]).includes(kind)) return { ok: false, why: "kind" };
     if (!text.trim()) return { ok: false, why: "empty" };
     if (/\{\w+\}/.test(text)) return { ok: false, why: "placeholder" };
@@ -153,11 +154,14 @@ export class LiveInbox {
     const read = upTo < 0 ? open : open.filter((m) => all.indexOf(m) <= upTo), answers = read.map((m) => m.id), newer = open.length - read.length;
     for (const m of read) m.answeredBy = id;
     const safe = this.hide(c, text);
-    this.keep({ id, conv, kind, author: person, fromCustomer: false, text: safe.text, at, channel: c.channel, answers, answeredBy: null });
+    const m: InMessage = { id, conv, kind, author: person, fromCustomer: false, text: safe.text, at, channel: c.channel, answers, answeredBy: null };
+    this.keep(m); if (own) this.refs.set(own, m);
     c.last = Math.max(c.last, at);
     if (kind === "public" && c.state === "new") this.move(c, "open", at, person);
     return { ok: true, id, answered: answers.length, ...(newer ? { newer } : {}), ...(safe.found.length ? { masked: safe.found } : {}) };
   }
+  /** Did this answer (by its own reference) already come in? */
+  hasAnswer(ref: string): boolean { return this.refs.has(`answer|${ref}`); }
   /** The assistant's answer, only on a conversation no person has, was offered, is looking at or has answered; it then waits on the customer. */
   assist(conv: string, text: string, at: number, answering: boolean): InRes {
     const c = this.conv(conv); if (!c) return { ok: false, why: "conversation" };
@@ -199,6 +203,8 @@ export class LiveInbox {
     const all = this.of(conv), i = all.findIndex((m) => m.id === seenId);
     return all.some((m, j) => j > i && !m.fromCustomer && m.kind === "public" && m.author !== person);
   }
+  /** A person asks for their words to go (CHAT 51): every text, subject and name of theirs in these conversations is emptied, on both sides; that a conversation took place stays as a number. */
+  forget(convs: readonly string[]): number { let n = 0; for (const id of convs) { const c = this.conv(id); if (!c || !c.customer) continue; for (const m of this.of(id)) { m.text = ""; if (m.fromCustomer) m.author = ""; } if (c.state !== "solved" && c.state !== "closed") c.state = "closed"; for (const m of this.of(id)) if (m.fromCustomer && !m.answeredBy) m.answeredBy = m.id; for (const h of c.history) if (h.by === c.customer) h.by = ""; c.customer = ""; c.subject = ""; n++; } return n; }
   /** What the organisation's people see: every message, notes marked. */
   staffView(conv: string): InMessage[] { return [...this.of(conv)]; }
   /** What the customer sees on any channel or the portal: never a note. */

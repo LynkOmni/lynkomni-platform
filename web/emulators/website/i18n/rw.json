@@ -316,6 +316,7 @@
   "ws_ck_clear": "Siba igenamiterere ryanjye",
   "ws_ck_clear_keeps": "Kwinjira kwawe, ibyanditswe bitoherejwe n'inyandiko zitegereje koherezwa biraguma.",
   "ws_ck_cleared": "Igenamiterere ryasibwe kuri iki gikoresho: {n}.",
+  "ws_ck_device_key": "Urufunguzo rufunga ibisubizo byawe bitegereje, kugira ngo hatagira undi ubisoma",
   "ws_ck_device_only": "Kuri iki gikoresho gusa",
   "ws_ck_draft": "Kibika ibyo wanditse utarohereza",
   "ws_ck_easy_reading": "Niba ubufasha bwerekana interuro imwe icyarimwe",

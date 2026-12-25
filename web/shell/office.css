@@ -266,6 +266,14 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .cw-look-foot { border-block-start: 1px solid var(--border-subtle); color: var(--text-secondary); }
 .cw-table td { overflow-wrap: anywhere; } .of-table.cw-table td button.link { white-space: normal; word-break: normal; overflow-wrap: anywhere; text-align: start; max-inline-size: 100%; min-inline-size: 0; block-size: auto; }   /* long words in a cell turn onto a new line on a phone */
 .cw-table .acl-acts { flex-wrap: wrap; min-inline-size: 0; }
+.cw-list { inline-size: 100%; padding: 12px 14px; font: inherit; font-weight: 400; line-height: 1.5; resize: vertical; }   /* a list typed or pasted line by line, in the same letters as every other box */
+.cw-listbox { max-inline-size: none; }
+.cw-key { overflow-wrap: anywhere; }
+.cw-phone { max-inline-size: 420px; } .cw-presses { display: flex; flex-direction: column; gap: 8px; margin-block: 12px; }
+.cw-press { display: flex; align-items: center; gap: 12px; min-block-size: 52px; padding: 8px 14px; border: 2px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; text-align: start; overflow-wrap: anywhere; }
+.cw-press .cw-digit { flex: none; min-inline-size: 28px; font-size: 1.25em; font-weight: 700; text-align: center; }   /* each number keeps its own colour, beside the number and the word, never alone */
+.cw-c1 { border-color: var(--status-success-border); background: var(--status-success-bg); color: var(--status-success-text); } .cw-c2 { border-color: var(--status-warning-border); background: var(--status-warning-bg); color: var(--status-warning-text); } .cw-c3 { border-color: var(--status-info-border); background: var(--status-info-bg); color: var(--status-info-text); }
+#cwDesk { display: contents; }
 /* LynkExchange for a business (ts/src/xcdesk.ts): a code that reads left to right, a second line under a name, and the card before a payment. */
 .of-sub { display: block; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; } .xd-code { padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font-weight: 600; overflow-wrap: anywhere; user-select: all; }
 .xp { margin: 8px 0; display: grid; gap: 8px; } .xp div { display: grid; gap: 2px; } .xp dt { font-weight: 600; } .xp dd { margin: 0; overflow-wrap: anywhere; } .xp-note { display: block; color: var(--text-secondary); font-size: 13px; }

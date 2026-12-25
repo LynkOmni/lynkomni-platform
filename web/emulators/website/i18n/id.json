@@ -316,6 +316,7 @@
   "ws_ck_clear": "Hapus pengaturan saya",
   "ws_ck_clear_keeps": "Status masuk, ketikan yang belum dikirim, dan catatan yang menunggu dikirim tetap ada.",
   "ws_ck_cleared": "Pengaturan dihapus di perangkat ini: {n}.",
+  "ws_ck_device_key": "Kunci yang mengunci jawaban Anda yang menunggu agar tidak dibaca orang lain",
   "ws_ck_device_only": "Hanya di perangkat ini",
   "ws_ck_draft": "Menyimpan ketikan yang belum dikirim",
   "ws_ck_easy_reading": "Apakah bantuan ditampilkan satu kalimat setiap kali",
