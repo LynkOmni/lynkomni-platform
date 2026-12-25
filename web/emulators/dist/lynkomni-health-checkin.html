@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-VsACMeQYaLbTY2WdfcwtJx/C2et7ZCfBwwyiIILH2Uw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-yJeh26yyod8m4GcvlQSACwSJafOaInzid+ERQtkzewI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check In on LynkKiosk</title>
 <meta name="description" content="Interactive emulator of a clinic's check-in kiosk: a code, a name or no name, a number in the line, and one button for help, with no internet needed.">
@@ -11806,8 +11806,9 @@ function main() {
         return; act(b.dataset["act"] ?? ""); });
     document.addEventListener("keydown", (e) => { V.touched = Date.now(); DEV.key(e); });
     const typed = (e) => { const el = e.target; V.touched = Date.now(); if (el.hasAttribute?.("data-lang")) {
-        if (e.type === "change") {
-            V.lang = el.value;
+        const lang = Object.keys(DATA.i18n).find((x) => x === el.value);
+        if (e.type === "change" && lang) {
+            V.lang = lang;
             draw();
         }
         return;

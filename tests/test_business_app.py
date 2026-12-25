@@ -17,6 +17,15 @@ except ImportError:          # pragma: no cover
 
 
 class Register(unittest.TestCase):
+    def test_every_office_section_draws_its_pages(self):
+        """A section listed in OF_HUB but not drawn shows a menu whose rows open nothing (found by eye in LynkProperty, 25 December 2026)."""
+        import re as _re
+        with open(os.path.join(ROOT, "web", "emulators", "merchant-phone", "app.ts"), encoding="utf-8") as f:
+            app = f.read()
+        hubs = _re.findall(r'(\w+): "lynk', _re.search(r"const OF_HUB[^{]*\{([^}]*)\}", app).group(1))
+        line = next(x for x in app.splitlines() if "extra = officeHub(id, OF_HUB[id]!)" in x)
+        self.assertEqual([h for h in hubs if f'case "{h}"' not in line and not _re.search(rf'case "{h}":[^\n]*(?:extra|return)', app)], [])
+
     def test_every_screen_has_an_address_in_the_address_map(self):
         paths = set(ADDR["app_paths"]) | {"/"}
         for s in REG["screens"]:
