@@ -263,6 +263,12 @@
    "file_kb": 1950,
    "file_kb_reason": "New (MED, build section 9C), 24 December 2026: the ward's staff tablet with the clinic and ward engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
+  "health-cover": {
+   "first_tap": "[data-act=\"pin:3\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "New (MED, build section 9C), 25 December 2026: the insurer's desk with its engine, the device's own keyboard and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "health-pharmacy": {
    "first_tap": "[data-act=\"pin:3\"]",
    "root": "#screen",

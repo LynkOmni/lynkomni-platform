@@ -344,6 +344,30 @@
    "session": "MED"
   },
   {
+   "id": "claim_to_look_at",
+   "service": "lynkmedix",
+   "what": "A claim has something a person at the insurer should look at",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-cover"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "contribution_late",
+   "service": "lynkmedix",
+   "what": "A member's payment to the insurer is late",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "health-cover"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
    "id": "sos",
    "service": "lynksentry",
    "what": "A person asks for help",

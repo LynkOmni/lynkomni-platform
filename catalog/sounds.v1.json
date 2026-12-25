@@ -56,6 +56,7 @@
         "motion-hangar",
         "health-clinic",
         "health-pharmacy",
+        "health-cover",
         "health-ward",
         "health-community",
         "health-laboratory"
@@ -92,6 +93,7 @@
         "motion-hangar",
         "health-clinic",
         "health-pharmacy",
+        "health-cover",
         "health-ward",
         "health-community",
         "health-laboratory"

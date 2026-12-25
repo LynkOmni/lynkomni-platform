@@ -35,7 +35,7 @@ class NameWaits(unittest.TestCase):
         with open(os.path.join(ROOT, "providers", "registry.v1.json"), encoding="utf-8") as f:
             waiting = "medix_name_clearance" in f.read()
         if waiting:
-            for emu in ("health-clinic", "health-my", "health-pharmacy", "health-laboratory", "health-ward", "health-community", "health-checkin", "health-board"):
+            for emu in ("health-clinic", "health-my", "health-pharmacy", "health-laboratory", "health-ward", "health-community", "health-checkin", "health-board", "health-cover"):
                 self.assertNotIn("medix", json.dumps(words(emu)).lower(), emu)
 
 
@@ -72,6 +72,13 @@ class HealthScreens(unittest.TestCase):
         for d in pin or PINS[who]:
             self.tap(pg, f"pin:{d}")
         pg.evaluate("window.__settle && window.__settle()")
+
+    def pick(self, pg, who):
+        for act in ("gate:lock", "staff:change"):
+            if pg.locator(f'#screen [data-act="{act}"]').count():
+                self.tap(pg, act)
+        self.tap(pg, f"staff:pick:{who}")
+        return True
 
     def test_the_clinic_from_the_door_to_the_medicine(self):
         w, pg = words("health-clinic"), self.page("health-clinic")
@@ -428,6 +435,65 @@ class HealthScreens(unittest.TestCase):
             self.tap(pg, f"view:{v}")
             for n in ("Alma", "Jean", "Omar", "Bea", "Lina", "Morphine"):
                 self.assertNotIn(n, pg.inner_text("#screen"), v)
+        self.assertEqual(self.errors, [])
+
+    def test_the_insurer_decides_and_never_the_same_person_twice(self):
+        w, pg = words("health-cover"), self.page("health-cover")
+        sign = lambda who, pin: self.sign(pg, who, pin)
+        text = lambda: pg.inner_text("#screen")
+        sign("ines", "1357")
+        self.assertEqual(pg.locator('#screen [data-act="quick"]').count(), 0)          # only a senior runs the quick yes
+        self.tap(pg, "claim:K-312")
+        self.assertIn(w["cv_f_double"], text()); self.assertIn(w["cv_f_how"], text())  # a flag says look, never an accusation
+        self.tap(pg, "decide:refused")
+        self.assertIn(w["cv_need"], text())                                            # a no always carries its reason
+        pg.fill("#f_why", "Same tests on the same day"); self.tap(pg, "decide:refused")
+        self.assertIn(w["cv_saved"], text())
+        self.assertEqual(pg.locator('#screen [data-act="claim:K-312"]').count(), 0)
+        sign("kofi", "2580")
+        self.tap(pg, "claim:K-301"); self.tap(pg, "appeal:approved")
+        self.assertIn(w["cv_need"], text())
+        pg.fill("#f_why", "The day was covered"); self.tap(pg, "appeal:approved")
+        self.assertEqual(pg.locator('#screen [data-act="claim:K-301"]').count(), 0)
+        self.tap(pg, "view:pay"); self.tap(pg, "prepare:north")
+        self.assertEqual(pg.locator('#screen [data-act^="release:"]').count(), 0)       # whoever prepares never releases
+        self.assertIn(w["cv_other"], text())
+        sign("paul", "3691")
+        self.assertEqual(pg.locator('#screen [data-act="view:todo"]').count(), 0)       # payments never opens a claim
+        self.tap(pg, "release:PAY-1")
+        self.assertIn(w["cv_partner"], text())                                          # paid only on the partner's own answer
+        pg.wait_for_function("(x) => !document.querySelector('#screen').innerText.includes(x)", arg=w["cv_partner"], timeout=15000)
+        self.assertIn(w["cv_paid"], text())
+        self.assertEqual(self.errors, [])
+
+    def test_the_insurers_duress_pin_shows_nobody(self):
+        pg = self.page("health-cover")
+        self.sign(pg, "ines", "8642")
+        self.assertEqual(pg.locator("#screen .jb").count(), 0)
+        self.assertNotIn("M-10", pg.inner_text("#screen"))
+        self.assertEqual(self.errors, [])
+
+    def test_the_clinic_sees_cover_and_care_never_waits_for_it(self):
+        w, pg = words("health-clinic"), self.page("health-clinic")
+        pg.click('#stateButtons [data-state="cover"]')
+        for d in PINS["rosa"] if self.pick(pg, "rosa") else "":
+            self.tap(pg, f"pin:{d}")
+        self.assertIn(w["hc_cv_urgent"], pg.inner_text("#screen"))
+        pg.locator('#panel [data-ctl="online"]').first.uncheck()
+        self.assertIn("M-1041", pg.inner_text("#screen"))                                # offline the last answer stays, with its day
+        self.tap(pg, "cv_scan")
+        self.assertIn(w["hc_cv_waits"], pg.inner_text("#screen"))                        # and what is asked says that it waits
+        self.assertEqual(self.errors, [])
+
+    def test_a_person_asks_the_insurer_to_look_again(self):
+        w, pg = words("health-my"), self.page("health-my")
+        self.tap(pg, "view:cover")
+        self.assertIn(w["mh_cv_note"], pg.inner_text("#screen"))
+        self.tap(pg, pg.locator('#screen [data-act^="look:"]').first.get_attribute("data-act"))
+        self.assertIn(w["mh_cv_again"], pg.inner_text("#screen"))
+        self.assertEqual(pg.locator('#screen [data-act^="look:"]').count(), 0)
+        self.tap(pg, "view:sharing"); self.tap(pg, "view:looks")                         # who looked is one tap inside Sharing
+        self.assertIn(w["mh_looks"], pg.inner_text("#screen h2"))
         self.assertEqual(self.errors, [])
 
     def test_my_health_is_the_persons_own(self):

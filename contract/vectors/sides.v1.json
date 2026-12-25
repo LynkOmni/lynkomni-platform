@@ -1351,6 +1351,30 @@
    "side": "internal"
   },
   {
+   "address": "/health/cover",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/claim",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/approvals",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/members",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/payments",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/report",
+   "side": "internal"
+  },
+  {
    "address": "/external/business/orders",
    "side": "external"
   },
@@ -2810,6 +2834,30 @@
   },
   {
    "path": "/health/board",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/claim",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/approvals",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/members",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/payments",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/report",
    "kind": "workspace_only"
   },
   {

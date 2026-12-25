@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover Desk on LynkTab</title>
+<meta name="description" content="Interactive emulator of a health insurer's own desk: claims, approval before treatment, members and payments to clinics.">
+<style>/*@TOKENS@*/
+/*@STYLE@*/</style>
+</head>
+<body>
+<header class="pagehead">
+  <h1>Cover Desk <span class="draft">Draft design</span></h1>
+  <p class="address" aria-live="polite">Address: <code id="address"></code></p>
+  <p>Interactive emulator of a health insurer's own desk. Everyone signs in with their own PIN. LynkOmni only carries the question and the answer: a named person at the insurer decides, the insurer's own rule may only say yes, an appeal goes to somebody else, two people release a payment, and only the payment partner says that it is paid. The insurer sees the claim, never the patient's record. Sample people and amounts only. Not reviewed by a designer or an insurance expert yet.</p>
+</header>
+<main class="stage">
+  <section class="rig" id="rig" aria-label="Cover desk" data-width="760">
+    <div class="fit"><div class="tab"><div class="tscreen light" id="screen"></div><div class="mark" aria-hidden="true" id="mark"></div></div><div class="tpad" id="pad"></div></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Emulator controls"></aside>
+</main>
+<script>/*@SCRIPT@*/</script>
+</body>
+</html>

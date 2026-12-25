@@ -844,6 +844,7 @@
     "guard-patrol-phone",
     "health-clinic",
     "health-pharmacy",
+    "health-cover",
     "health-ward",
     "health-community",
     "health-checkin",

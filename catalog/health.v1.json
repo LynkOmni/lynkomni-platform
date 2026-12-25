@@ -214,6 +214,13 @@
    "nurse",
    "doctor",
    "clinical_lead"
+  ],
+  "cover": [
+   "reception",
+   "billing",
+   "clinical_lead",
+   "nurse",
+   "doctor"
   ]
  },
  "always_together": [
@@ -1111,5 +1118,52 @@
   "never_says_why": true,
   "never_calls_somebody_in_danger": true,
   "nobody_is_dropped": true
+ },
+ "cover_desk": {
+  "note": "The insurer's own desk (section 121.12, group 9). LynkMedix carries, shows and reminds; every decision is written by a named person at the insurer, or is a yes by the insurer's own rule. Plans, prices, rules and grace days are the insurer's own.",
+  "roles": {
+   "claims": [
+    "decide",
+    "approval"
+   ],
+   "members": [
+    "issue"
+   ],
+   "senior": [
+    "decide",
+    "approval",
+    "issue",
+    "appeal",
+    "rule",
+    "pay",
+    "release",
+    "plan"
+   ],
+   "payments": [
+    "pay",
+    "release"
+   ]
+  },
+  "asks": [
+   "join",
+   "family",
+   "leave",
+   "lost_card",
+   "died"
+  ],
+  "flags": [
+   "likely_double",
+   "not_in_plan",
+   "not_covered_that_day",
+   "over_the_limit"
+  ],
+  "told_before_days": 7,
+  "flagged_never_by_rule": true,
+  "a_no_needs_a_person": true,
+  "appeal_by_another": true,
+  "two_people_to_pay": true,
+  "paid_only_by_the_partner": true,
+  "never_holds_money": true,
+  "terms_and_money_before_a_card": true
  }
 }

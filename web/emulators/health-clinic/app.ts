@@ -22,6 +22,8 @@ import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { alertListHtml, alertNoteHtml, alertTagHtml, AlertBell, alertRing } from "../../../ts/src/alertcard.js";
 import type { AlertCard } from "../../../ts/src/alertcard.js";
 import { HEALTH_REG } from "../../../ts/src/health.generated.js";
+import { LiveCoverDesk, LiveCoverPlace } from "../../../ts/src/medcover.js";
+import type { MedCoverState } from "../../../ts/src/medlink.js";
 import { LiveBoard } from "../../../ts/src/medboard.js";
 import type { MedCalled } from "../../../ts/src/medboard.js";
 import { medAlertAct, medAlertCards, medArrivalCards, medAlertsHtml } from "../../../ts/src/medalert.js";
@@ -67,7 +69,7 @@ const ITEMS = ["Amoxicillin", "Ibuprofen", "Paracetamol", "Warfarin"], TESTS = M
 /** The list and limits a licensed partner and the laboratory lead hand in; here a sample of them. */
 const LIST = (): MedList => ({ day: now() - 3 * CLINIC_DAY, of: { Amoxicillin: ["penicillin"], Ibuprofen: ["anti-inflammatory"], Paracetamol: ["paracetamol"], Warfarin: ["thinner"] }, clash: [["thinner", "anti-inflammatory"]] });
 const ROOMS = ["1", "2", "3"] as const;
-let M: LiveMed, P: LivePharmacy, KIOSK: LiveCheckIn, BOARD: LiveBoard, NAMES: Record<string, string> = {}, sent = 0, TRACK: Record<string, string> = {};
+let M: LiveMed, P: LivePharmacy, KIOSK: LiveCheckIn, BOARD: LiveBoard, DESK: LiveCoverDesk, COV: LiveCoverPlace, NAMES: Record<string, string> = {}, sent = 0, TRACK: Record<string, string> = {};
 function seed(): void {
   let at = now() - 60; const c = () => at;
   M = new LiveMed("tab", [...TEAM.map((x) => ({ id: x.id, role: x.role })), { id: "kiosk", role: "kiosk" as const }], () => (at ? c() : now()), { list: LIST(), limits: MED_SAMPLE_LIMITS }); P = new LivePharmacy(M);
@@ -78,6 +80,10 @@ function seed(): void {
   { const old = M.prescribe("ama", omar, "Amoxicillin", 21, undefined, t("hc_take_hint")); if (old.ok) { M.allergy("nia", omar, "penicillin"); P.ask("paul", old.id, t("ma_question_hint")); } }
   M.allergy("nia", alma, "penicillin"); M.prescribe("ama", jean, "Warfarin", 10, undefined, t("hc_take_hint")); M.order("ama", omar, "glucose"); M.seen("ama", omar); M.seen("ama", lina); M.prescribe("ama", lina, "Paracetamol", 20, undefined, t("hc_take_hint")); M.bill("rosa", lina, [{ code: "C1", cents: VISIT }, { code: "M1", cents: 1_500 }]); M.refer("ama", omar, "eye_clinic");
   at = now(); KIOSK.withoutName({ lang: "sw", needs: ["wheelchair", "sign_language"] }); KIOSK.help("fr");
+  const d0 = coverDay(), cover = (p: string, member: string): void => { M.put("rosa", p, "cover_link", { insurer: "sample", member }); };
+  DESK = new LiveCoverDesk([{ id: "Ines", insurer: "sample", role: "senior" }], coverDay); COV = new LiveCoverPlace(DESK, "north", () => S.online); DESK.plan("Ines", { insurer: "sample", id: "std", pays_bp: { C1: 8_000, S1: 9_000 }, needs_yes: ["S1"], limit_cents: 150_000 });
+  for (const [m, to] of [["M-1041", 200], ["M-1042", 90], ["M-1043", -4]] as const) DESK.L.issue("Ines", { insurer: "sample", member: m, plan: "std", from: d0 - 300, paid_to: d0 + to, grace: 15 });
+  cover(alma, "M-1041"); cover(omar, "M-1042"); cover(lina, "M-1043"); DESK.L.send({ id: "K-1", insurer: "sample", member: "M-1042", place: "north", code: "C1", day: d0 - 6, cents: VISIT }); DESK.decide("Ines", "K-1", "refused", { why: t("hc_cv_why") });
   at = 0; sent = M.log.size;
 }
 /** What leaves the device: a kind, a time and a tracking number, never who with what (ts/src/medreach.ts medEvent). */
@@ -168,6 +174,23 @@ function waiting(): string {
 const burning = (o: MedOrder): boolean => o.critical && !o.steps.some((x) => x.what === "done");
 const orderLine = (o: MedOrder): string => line(testWord(o.test), o.result === null ? t("hc_no_result") : `${t("hc_result")}: ${val(o.test, o.result)}`,
   o.released === null ? "" : burning(o) ? alertTagHtml(t, "urgent") : o.confirmed ? `<span class="tag">${esc(t("hc_seen_by", { name: who(o.confirmed.by) }))}</span>` : M.can(me(), "confirm") ? `<button class="secondary" data-act="seen:${esc(o.id)}">${esc(t("hc_seen_it"))}</button>` : "");
+/** What the insurer says, never what LynkOmni says: covered or not, about how much, and each claim's answer with the name behind it. With no
+ *  internet the last answer shows with its day, and what is asked waits on the tablet. Urgent care never waits for any of it. */
+const coverDay = (): number => Math.floor(Date.now() / 86_400_000), cvDay = (d: number): string => C.date(d * 86_400_000 + 43_200_000);
+const coverOf = (p: string): { insurer: string; member: string } | null => { const o = M.of(p, "cover_link").at(-1); return o ? { insurer: String(o.d.insurer), member: String(o.d.member) } : null; };
+const coverWord = (s: MedCoverState): string => t(s === "covered" ? "hc_cv_covered" : s === "grace" ? "hc_cv_late" : s === "waiting" || s === "ended" ? "hc_cv_ended" : "hc_cv_unknown");
+const claimWord = (s: string): string => t(s === "sent" ? "hc_cv_sent" : s === "asked" ? "hc_cv_asked" : s === "refused" ? "hc_cv_no" : s === "paid" ? "hc_cv_paid" : "hc_cv_yes");
+function coverCard(p: string): string {
+  const l = coverOf(p); if (!l) return card("cover", t("hc_cover"), `<div class="inline">${field("member", t("hc_cv_number"), "M-1041", { max: 20 })}${btn("cv_link", t("hc_add"))}</div>`);
+  const { answer: a, fresh } = COV.check(l.insurer, l.member, "C1"), price = COV.price(l.insurer, l.member, "C1", VISIT), scan = `Q-${l.member}`, q = DESK.approvals.get(scan), claims = DESK.claimsOf(l.insurer).filter((c) => c.member === l.member);
+  const bill = M.of(p, "bill").find((b) => { const id = claimId(b.id); return !DESK.L.claims.has(id) && !COV.waiting(`c:${id}`); }), queued = M.of(p, "bill").filter((b) => COV.waiting(`c:${claimId(b.id)}`)).length, on = a && (a.state === "covered" || a.state === "grace");
+  return card("cover", t("hc_cover"), `<p><strong>${esc(`${t("hc_cv_insurer")} · ${l.member}`)}</strong> ${a ? `<span class="tag">${esc(coverWord(a.state))}</span>` : ""}</p>${a ? (fresh ? "" : `<p class="sub">${esc(t("hc_cv_old", { day: cvDay(a.day) }))}</p>`) : `<p class="sub">${esc(t("hc_cv_waits"))}</p>`}
+    ${price && on ? `<p>${esc(t("hc_cv_about", { a: C.money(price.insurer), b: C.money(price.person) }))}</p><p class="sub">${esc(t("hc_cv_decides"))}</p>` : ""}
+    ${list(claims.map((c) => line(`${C.money(c.cents)} · ${cvDay(c.day)}`, c.why ? `${c.by}: ${c.why}` : c.pays ? C.money(c.pays) : "", `<span class="tag">${esc(DESK.appeals.get(c.id)?.open ? t("hc_cv_again") : claimWord(c.state))}</span>`)), "").replace('<p class="sub"></p>', "")}
+    ${claims.some((c) => c.state === "refused" && !DESK.appeals.has(c.id)) ? `<div class="inline">${field("cv_why", t("hc_cv_right"), t("hc_cv_right_hint"), { max: 200 })}${btn("cv_appeal", t("hc_cv_look"))}</div>` : ""}
+    ${queued ? `<p class="sub">${esc(t("hc_cv_waits"))}</p>` : ""}<div class="acts">${on && bill ? btn("cv_claim", t("hc_cv_send"), true) : ""}${q ? `<span class="tag">${esc(`${t("hc_cv_scan")} · ${q.answer ? t(q.answer.ok ? "hc_cv_yes" : "hc_cv_no") : t("hc_cv_sent")}`)}</span>` : COV.waiting(`a:${scan}`) ? `<span class="tag">${esc(t("hc_cv_waits"))}</span>` : on ? btn("cv_scan", `${t("hc_cv_scan")} · ${t("hc_cv_ask_scan")}`) : ""}</div><p class="sub">${esc(t("hc_cv_urgent"))}</p>`);
+}
+const claimId = (bill: string): string => `K-${bill.replace(":", "-").toUpperCase()}`;
 function patient(): string {
   const p = S.p, r = role(), can = (a: Parameters<LiveMed["can"]>[1]) => M.can(me(), a), v = SHOWN;
   const last = M.of(p, "signs").at(-1), signs = (last?.d.s ?? {}) as Record<string, number>, colour = last?.d.colour as MedColour | undefined;
@@ -182,6 +205,7 @@ function patient(): string {
   if (can("refer")) parts.push(card("refer", t("hc_refer"), `<div class="inline">${field("to", t("hc_refer_to"), t("hc_refer_hint"), { max: 80 })}${btn("refer", t("hc_send"))}</div>`));
   if (can("bill")) { const bills = M.of(p, "bill"), owed = bills.reduce((n, b) => n + M.owed(b.id), 0);
     parts.push(card("bill", t("hc_bill"), `<p><strong>${esc(t("hc_owed", { amount: C.money(owed) }))}</strong></p><div class="acts">${owed ? btn("cash", t("hc_cash_all"), true) : ""}${btn("bill", t("hc_add_visit", { amount: C.money(VISIT) }))}</div>`)); }
+  if (can("cover")) parts.push(coverCard(p));
   return `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(name(p))}</h2>${notice()}${parts.join("")}${can("note") && M.line().some((x) => x.p === p) ? `<div class="acts">${btn("finish", t("hc_finish"), true)}</div>` : ""}`;
 }
 const VISIT = 5_000;
@@ -241,6 +265,10 @@ function act(a: string): void {
   if (k === "view") { S.view = v as View; S.p = ""; S.msg = null; S.f = {}; }
   else if (k === "open") { if (M.patients().includes(v) && tabs().includes("waiting")) { S.view = "patient"; S.p = v; S.msg = null; S.f = {}; look(); } }
   else if (k.startsWith("c_")) { const R = myRoom(); S.msg = null; if (k === "c_next") BOARD.next(u, R); else if (k === "c_again") BOARD.again(u, R); else if (k === "c_came") BOARD.came(u, R); else if (k === "c_missed") BOARD.missed(u, R); else if (k === "c_later") BOARD.later(u, R); else if (k === "c_fetch") BOARD.bring(u, R, v); else if (k === "c_back") BOARD.back(u, v); else BOARD.setRoom(u, R, k === "c_open" ? "open" : k === "c_soon" ? "soon" : "closed"); }
+  else if (k === "cv_link") { const m = plain(f("member")).toUpperCase(); if (!m) need("member"); else { M.put(u, p, "cover_link", { insurer: "sample", member: m }); done("member"); } }
+  else if (k === "cv_claim") { const l = coverOf(p); if (l) for (const b of M.of(p, "bill")) if (!DESK.L.claims.has(claimId(b.id))) COV.claim({ id: claimId(b.id), ...l, code: "C1", day: Math.floor(b.at / 1440), cents: Number(b.d.cents) }); done(); }
+  else if (k === "cv_scan") { const l = coverOf(p); if (l) COV.approval({ id: `Q-${l.member}`, ...l, code: "S1", cents: 8 * VISIT, emergency: false }); done(); }
+  else if (k === "cv_appeal") { const l = coverOf(p), c = DESK.claimsOf("sample").find((x) => x.member === l?.member && x.state === "refused" && !DESK.appeals.has(x.id)); if (!f("cv_why")) need("cv_why"); else if (c && DESK.askAppeal(c.id, f("cv_why")).ok) done("cv_why"); }
   else if (k === "register") { if (!f("name")) need("name"); else { const r = M.register(u, { ref: `vault-${M.patients().length + 1}` }); if (r.ok) { NAMES[r.p] = f("name"); const n = KIOSK.atDesk(u, r.p, { lang: S.lang }); done("name"); if (n.ok) S.msg = { level: "success", text: `${t("hc_saved")} ${n.ticket.number}` }; } } }
   else if (k === "allergy") { if (!f("allergy")) need("allergy"); else if (M.allergy(u, p, f("allergy").toLowerCase()).ok) done("allergy"); }
   else if (k === "colour") { const s: Record<string, number> = {}; for (const x of ["pulse", "breaths"]) { const n = whole(x); if (n === null && f(x)) { need(x, t("hc_need_whole")); draw(); return; } if (n !== null) s[x] = n; } if (M.signs(u, p, s, v as MedColour).ok) done("pulse", "breaths"); }
@@ -263,11 +291,12 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "calling", "look_for", "visit", "allergy_warning", "critical", "medicines", "tests", "open"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "calling", "look_for", "visit", "cover", "cover_no", "allergy_warning", "critical", "medicines", "tests", "open"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "waiting"; S.p = ""; draw(); return; }
     GATE.goAfterPin(() => { seed(); S.msg = null; S.f = {}; WARN = null; S.p = ""; S.view = (k === "medicines" || k === "tests" || k === "open") ? k : "waiting"; const [alma, , , omar] = M.patients();
       if (k === "visit" || k === "allergy_warning") { S.view = "patient"; S.p = alma!; look(); if (k === "allergy_warning") { S.f = { item: "Amoxicillin", qty: "20", take: t("hc_take_hint") }; WARN = M.check(alma!, "Amoxicillin").warnings; } }
       if (k === "calling" || k === "look_for") { const g = BOARD.waiting()[0]!; KIOSK.answer("rosa", g.number, "going"); const j = BOARD.waiting()[0]!; if (BOARD.danger(j.p)) BOARD.bring("nia", "2", j.number); BOARD.next("ama", "1"); if (k === "look_for") { BOARD.again("ama", "1"); BOARD.again("ama", "1"); BOARD.missed("ama", "1"); BOARD.next("ama", "1"); } }
+      if (k === "cover" || k === "cover_no") { S.view = "patient"; S.p = k === "cover" ? alma! : omar!; look(); }
       if (k === "critical") { M.order("ama", omar!, "potassium"); M.result("leo", M.orders(omar!).at(-1)!.id, 68); }
       tell(); draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
@@ -279,7 +308,7 @@ function main(): void {
   const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const k = el.dataset?.["field"]; if (k === "room") { if (e.type === "change" && ROOM_OF[me()] !== el.value) { ROOM_OF[me()] = el.value; S.msg = null; draw(); } return; } if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw(); ringNow(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (COV.flush() && GATE.open && S.view === "patient" && !(document.activeElement instanceof HTMLInputElement)) draw(); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw(); ringNow(); }, 400);
   new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
   REFIT = fitRig($("#rig"), 760); turnNow();
 }

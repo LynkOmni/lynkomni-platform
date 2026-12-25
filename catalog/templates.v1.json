@@ -533,6 +533,7 @@
   "shop-page": "page",
   "health-clinic": "device",
   "health-pharmacy": "device",
+  "health-cover": "device",
   "health-ward": "device",
   "health-community": "device",
   "health-checkin": "device",
