@@ -12,6 +12,7 @@ import type { ObT, ObWhat } from "../../../ts/src/orderboard.js";
 import { sha256, shaHex, shaUtf8 } from "../../../ts/src/sha256.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { ScreenShow, ssBandHtml, ssToday } from "../../../ts/src/screenshow.js";
 import { watchNames } from "../../../ts/src/names.js";
 
 declare const DATA: Build;
@@ -54,8 +55,16 @@ function chime(texts: { text: string; lang: string }[]): void {
     if ("speechSynthesis" in window) for (const x of texts) { const u = new SpeechSynthesisUtterance(x.text); u.lang = x.lang; window.speechSynthesis.speak(u); }
   } catch { /* no sound on this device: the screen still shows the call in numbers */ }
 }
-const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.order_board", "Order board", { short_side: 1080, keys: true, speaker: true }, "tv"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
+const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.order_board", "Order Board", { short_side: 1080, keys: true, speaker: true }, "tv"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => S.online, redraw: () => draw() });
+/** The business's own news and offers between calls: a sample of what the owner put on the screens. */
+const SHOW = new ScreenShow(); const OWNER = { id: "o1", role: "owner" };
+const today = (): string => ssToday(Date.now(), C.pack().tz);
+const showDay = (d: string): string => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", day: "numeric", month: "long" }).format(Date.parse(d));
+function band(lastCall: number | null): string {
+  const d = today(); SHOW.items = []; for (const [kind, title, text] of [["news", "ss_h_title", "ss_h_text"], ["offer", "p_soup", ""]] as const) SHOW.add({ kind, title: t(title), text: text ? t(text) : "", from: d, until: kind === "offer" ? ssToday(Date.now() + 5 * 86_400_000, C.pack().tz) : "" }, OWNER, Date.now(), d);
+  return ssBandHtml(SHOW.current(Date.now(), d, lastCall), { t, day: showDay, icon });
+}
 let REFIT: (() => void) | undefined;
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tv"), screens: [$("#screen")], turn: S.turn, width: 724, sidewaysWidth: 460, shape: { width: 1920, height: 1080, device: "queue-display" } }, REFIT);
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); }
@@ -64,7 +73,7 @@ function drawScreen(): void {
   if (!S.silent) { for (const o of B.due(now)) B.take(B.again(o, now), now); B.heard(now); }
   const v = B.view(S.silent ? now + MIN : now, S.turn === "sideways" ? "sideways" : "upright"), key = v.call?.key ?? "", fresh = v.call !== null && now - Number(key.split(":").pop()) < 12_000;
   el.innerHTML = obBoardHtml(v, { t, place: t("sample_shop"), clock: C.clock(now), flash: fresh, bell: DATA.icons["ui-bell"] ?? "", digits, footer: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>` })
-    + `<div class="ds-keys"><button type="button" class="ghost" data-act="ob:say" ${v.call ? "" : "disabled"}>${esc(t("ob_call"))}</button><button type="button" class="ghost" data-act="ob:sound" aria-pressed="${S.sound}">${esc(t("obd_sound"))}: ${esc(t(S.sound ? "ppl_on" : "ppl_off"))}</button></div>`;
+    + (v.fresh ? band(v.call ? Number(key.split(":").pop()) : null) : "") + `<div class="ds-keys"><button type="button" class="ghost" data-act="ob:say" ${v.call ? "" : "disabled"}>${esc(t("ob_call"))}</button><button type="button" class="ghost" data-act="ob:sound" aria-pressed="${S.sound}">${esc(t("obd_sound"))}: ${esc(t(S.sound ? "ppl_on" : "ppl_off"))}</button></div>`;
   if (v.call && key !== S.said && (fresh || S.said === "again")) chime([S.lang, ...(S.second && S.second !== S.lang ? [S.second] : [])].map((l) => ({ text: obVoice(v.call!.number, speakIn(l)), lang: W.isTest() ? "en" : l })));
   S.said = key;
   const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns"><button type="button" data-act="ob:new">+ ${esc(t("ob_new"))}</button></div>${obStaffHtml(B, now, t)}`;
@@ -80,10 +89,11 @@ function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "plan", "country", "dark", "lang", "turn"], S, W, C, { tiers: TIERS })
     + `<div class="ctl-extra"><label class="center"><span>${esc(t("obd_second"))}</span> <select data-kctl="second"><option value="">–</option>${langs.map((l) => `<option value="${esc(l)}" ${S.second === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label></div>` + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["busy", "called", "empty", "not-collected", "two-pages", "till-silent"], (k) => {
-    S.silent = false; sample(k === "empty" ? 0 : k === "two-pages" ? 20 : 7, k === "empty" ? 0 : 3); const now = Date.now();
+  stateButtons($("#stateButtons"), ["busy", "called", "empty", "not-collected", "two-pages", "between-calls", "till-silent"], (k) => {
+    S.silent = false; sample(k === "empty" ? 0 : k === "two-pages" || k === "between-calls" ? 20 : 7, k === "empty" || k === "between-calls" ? 0 : 3); const now = Date.now();
     if (k === "called") { const o = B.orders(now).find((x) => x.state === "preparing"); if (o) obdSay(o.order, "ready", now); }
     if (k === "not-collected") for (let i = 0; i < 2; i++) { const o = place(now - 40 * MIN); obdSay(o, "ready", now - (25 + i) * MIN); }
+    if (k === "between-calls") for (let i = 0; i < 6; i++) { const o = place(now - 20 * MIN), m = i ? 10 : 25; obdSay(o, "ready", now - m * MIN); obdSay(o, "call", now - (m - 3) * MIN); obdSay(o, "call", now - (m - 6) * MIN); }
     if (k === "till-silent") { S.silent = true; }
     draw();
   });

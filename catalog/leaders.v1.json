@@ -2636,8 +2636,8 @@
     {
      "id": "digital_signage",
      "leader": "Digital signage content between calls",
-     "lynkomni": "Not yet",
-     "built": false,
+     "lynkomni": "The business's own news and offers on the calling screen and the order board between calls, with approval, first and last day, and without internet",
+     "built": true,
      "build_in": "13"
     },
     {

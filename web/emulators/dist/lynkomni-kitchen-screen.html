@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-366vE/JOJicQWvo4QLgDgKlgY9zb/vH0hrNjLRRcAYo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-rrkzPzN4Y+JO6jbyccX810knD6d5jpf9HfzKbX6a5ug='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Kitchen Screen</title>
 <meta name="description" content="Interactive emulator of the kitchen screen for restaurant mode (N1): a wall-mounted display that shows every table order as it is sent from the till, with a bump bar to mark items ready. Works offline over the shop's network or LynkMesh.">
@@ -10406,7 +10406,7 @@ const shaUtf8 = (s) => new TextEncoder().encode(s);
 const shaHex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
 
 // ---- ts/src/orderboard.generated.js
-const ORDER_BOARD = { "number": { "letters": "ABCDEFGHJKLMNPRSTUVWXYZ", "highest": 999, "rule": "Each till has its own letter and counts from 1 every day, so two tills without a network never give the same number. A number still on the board is never given again." }, "ready": { "call_again_after_seconds": 180, "calls": 3, "missed_after_minutes": 20, "off_after_minutes": 90, "undo_seconds": 120 }, "preparing": { "off_after_minutes": 240 }, "page": { "upright": 14, "sideways": 12, "seconds": 8 }, "wait": { "from_last": 10, "within_minutes": 60, "at_least": 5, "round_up_to_minutes": 5, "longest_shown_minutes": 60, "rule": "The wait is the middle one of the last orders, rounded up, always said as about. With too few orders to go by, nothing is shown." }, "fresh": { "silent_after_seconds": 45, "rule": "The till is heard every few seconds, also when nothing happens. After silent_after_seconds without a word the board says it is not up to date and calls nobody." } };
+const ORDER_BOARD = { "number": { "letters": "ABCDEFGHJKLMNPRSTUVWXYZ", "highest": 999, "rule": "Each till has its own letter and counts from 1 every day, so two tills without a network never give the same number. A number still on the board is never given again." }, "ready": { "call_again_after_seconds": 180, "calls": 3, "missed_after_minutes": 20, "off_after_minutes": 90, "undo_seconds": 120 }, "preparing": { "off_after_minutes": 240 }, "page": { "upright": 12, "sideways": 12, "seconds": 8 }, "wait": { "from_last": 10, "within_minutes": 60, "at_least": 5, "round_up_to_minutes": 5, "longest_shown_minutes": 60, "rule": "The wait is the middle one of the last orders, rounded up, always said as about. With too few orders to go by, nothing is shown." }, "fresh": { "silent_after_seconds": 45, "rule": "The till is heard every few seconds, also when nothing happens. After silent_after_seconds without a word the board says it is not up to date and calls nobody." } };
 
 // ---- ts/src/orderboard.js
 
@@ -10532,7 +10532,7 @@ function obBoardHtml(v, o) {
     return `<header class="ob-head"><h2>${obE(o.place)}</h2><span class="ob-clock">${obE(o.clock)}</span></header>
     ${v.fresh ? "" : `<p class="notice ob-stale" role="status">${obE(t("ob_stale"))}</p>`}
     <div class="ob-cols${v.fresh ? "" : " old"}"><section class="ob-ready" aria-live="polite"><h3>${obE(t("ob_ready"))}</h3>${list(v.ready, "ob_ready_none", true)}${v.missed.length ? `<p class="ob-missed"><strong>${v.missed.map((n) => `<bdi dir="ltr">${obE(n)}</bdi>`).join(" · ")}</strong> <span>${obE(t("ob_missed"))}</span></p>` : ""}</section>
-    <section class="ob-prep"><h3>${obE(t("ob_preparing"))}</h3>${list(v.preparing, "ob_prep_none", false)}${v.wait !== null && v.fresh ? `<p class="ob-wait">${obE(t("ob_wait", { n: o.digits(v.wait) }))}</p>` : ""}</section></div>
+    <section class="ob-prep"><div class="ob-top"><h3>${obE(t("ob_preparing"))}</h3>${v.wait !== null && v.fresh ? `<p class="ob-wait">${obE(t("ob_wait", { n: o.digits(v.wait) }))}</p>` : ""}</div>${list(v.preparing, "ob_prep_none", false)}</section></div>
     <footer class="ob-foot"><span>${obE(t("ob_look"))}</span>${v.pages > 1 ? `<span class="ob-page">${obE(t("ob_page", { n: o.digits(v.page + 1), total: o.digits(v.pages) }))}</span>` : ""}${o.footer}</footer>`;
 }
 function obStaffHtml(b, now, t, only) {

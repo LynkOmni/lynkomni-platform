@@ -101,7 +101,7 @@ export function obBoardHtml(v: ObView, o: { t: ObT; place: string; clock: string
   return `<header class="ob-head"><h2>${obE(o.place)}</h2><span class="ob-clock">${obE(o.clock)}</span></header>
     ${v.fresh ? "" : `<p class="notice ob-stale" role="status">${obE(t("ob_stale"))}</p>`}
     <div class="ob-cols${v.fresh ? "" : " old"}"><section class="ob-ready" aria-live="polite"><h3>${obE(t("ob_ready"))}</h3>${list(v.ready, "ob_ready_none", true)}${v.missed.length ? `<p class="ob-missed"><strong>${v.missed.map((n) => `<bdi dir="ltr">${obE(n)}</bdi>`).join(" · ")}</strong> <span>${obE(t("ob_missed"))}</span></p>` : ""}</section>
-    <section class="ob-prep"><h3>${obE(t("ob_preparing"))}</h3>${list(v.preparing, "ob_prep_none", false)}${v.wait !== null && v.fresh ? `<p class="ob-wait">${obE(t("ob_wait", { n: o.digits(v.wait) }))}</p>` : ""}</section></div>
+    <section class="ob-prep"><div class="ob-top"><h3>${obE(t("ob_preparing"))}</h3>${v.wait !== null && v.fresh ? `<p class="ob-wait">${obE(t("ob_wait", { n: o.digits(v.wait) }))}</p>` : ""}</div>${list(v.preparing, "ob_prep_none", false)}</section></div>
     <footer class="ob-foot"><span>${obE(t("ob_look"))}</span>${v.pages > 1 ? `<span class="ob-page">${obE(t("ob_page", { n: o.digits(v.page + 1), total: o.digits(v.pages) }))}</span>` : ""}${o.footer}</footer>`;
 }
 /** The staff's side: every order to collect with its next step, or only the ready ones where the tickets show the rest. Used on the
