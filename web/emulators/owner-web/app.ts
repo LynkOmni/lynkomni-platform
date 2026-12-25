@@ -152,10 +152,12 @@ function pmTeam(): string {
   return `<div class="pm-two">${permissionsPageHtml(t, PM_STATES)}<div>${PM.done ? noticeHtml(t, { level: "success", text: PM.done }) : ""}${teamRolesHtml(t, pmPeople(), pmPeople()[0]!, PM.open, PM_AREAS)}${step}</div></div>`;
 }
 const WA = new WorkApps(waSample(), 3);
+/** The language for numbers and days; the made-up test languages (xx-long, xx-rtl) are not real ones, so they count in English. */
+const tag = (): string => (S.lang.startsWith("xx") ? "en" : S.lang);
 /** Work apps (ts/src/workapps.ts): every change waits for the step-up card, then the cloud writes it down. */
 function waPage(): string {
   WY.now = Math.floor(Date.now() / 1000); WY.online = S.online; const name = countryNamer(S.lang, DATA.packs as unknown as Record<string, FieldPack>, t("sample_country"));
-  return `${workAppsHtml(WA, { t, owner: S.online, country: name, countries: DATA.packOrder.filter((c) => c !== "XX"), num: (n) => new Intl.NumberFormat(S.lang).format(n), notice: (level, text) => noticeHtml(t, level === "error" ? { level, text, how: t("fd_type_again") } : { level, text }) })}${WA.wait && WY.step?.action === "work_apps" ? stepUpHtml(wyLook(), WY) : ""}`;
+  return `${workAppsHtml(WA, { t, owner: S.online, country: name, countries: DATA.packOrder.filter((c) => c !== "XX"), num: (n) => new Intl.NumberFormat(tag()).format(n), notice: (level, text) => noticeHtml(t, level === "error" ? { level, text, how: t("fd_type_again") } : { level, text }) })}${WA.wait && WY.step?.action === "work_apps" ? stepUpHtml(wyLook(), WY) : ""}`;
 }
 function waAct(k: string): void { if (WA.act(k, t)) { if (WA.wait) stepUpOpen(WY, "work_apps", "go:workapps"); draw(); } }
 function pmChange(k: string, value: string): void {
