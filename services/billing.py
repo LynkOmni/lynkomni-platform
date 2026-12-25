@@ -149,7 +149,7 @@ FEATURES = {
                    reports=("daily_summary", "daily_alert", "weekly", "monthly", "assist_weekly_insight"), forecasts=True),
               dict(businesses=None, viewers=None, imported_records_per_month=1000000, outside_sources=None, history_months=None, predictions=True,
                    custom_ai_reports=True, consolidation=True, white_label=True, api=True, webhooks=True, custom_reports=True, scheduled_reports=True)],   # LynkStat (took over LynkDash); LynkOmni's own data is never counted
- "lynkgrow": [dict(daily_insight=True), dict(weekly_insights=True), dict(full_intelligence=True, marketplace_tools=True, financing_access=True), dict(business_protection=True, priority_financing=True)],
+ "lynkgrow": [dict(found_report="month_total", daily_insight=True), dict(found_report="monthly", weekly_insights=True), dict(found_report="weekly", full_intelligence=True, marketplace_tools=True, financing_access=True), dict(found_report="daily", business_protection=True, priority_financing=True)],
  "lynkchat": [dict(seats=1, customer_messaging=True), dict(seats=2, shared_inbox=True, saved_replies=True), dict(seats=5, team_inbox=True, automation=True), dict(seats=None, api=True, priority_messaging=True)],
  "lynkmpay": [dict(providers=1, proof_packs_per_month=3, proof_fee_cents=500, split_max_legs=0, split_discount_pct=0),
               dict(providers=2, higher_limits=True, proof_packs_per_month=20, split_max_legs=2),

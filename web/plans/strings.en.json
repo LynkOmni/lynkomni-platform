@@ -733,5 +733,8 @@
  "pf_map_pin_colour": "Your own colour for pins and areas",
  "pf_map_inside_buildings": "Maps inside buildings",
  "pf_map_files_api": "Import and export of map files, full API",
- "pf_map_roles_records": "Own roles, approvals and records of every change"
+ "pf_map_roles_records": "Own roles, approvals and records of every change",
+ "pf_found_report": "How people find you",
+ "pv_month_total": "Monthly total",
+ "pv_daily": "Daily"
 }
