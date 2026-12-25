@@ -278,3 +278,9 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .sch-choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .sch-choices button[aria-pressed="true"] { border-color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand-ink); background: var(--brand-subtle); }
 .sch-choices button[aria-pressed="true"]::before { content: "\2713"; margin-inline-end: 6px; }
+/* LynkSchool's paper sheets: a code for each learner, printed and cut apart (section 9B). The code stays dark on light so every scanner reads it. */
+.sch-slips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-block: 12px; }
+.sch-slip { margin: 0; padding: 12px; border-radius: var(--radius-control); text-align: center; overflow-wrap: anywhere; background: var(--device-paper); color: var(--on-device-paper); }
+.sch-slip .qr-code { inline-size: 112px; block-size: 112px; }
+.sch-slip .qr-bg { fill: var(--device-paper); }
+.sch-day { white-space: nowrap; }
