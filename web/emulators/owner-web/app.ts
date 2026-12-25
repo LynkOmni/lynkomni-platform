@@ -47,6 +47,7 @@ import type { TowerLook } from "../../../ts/src/trackview.js";
 import { SHARED_PAGES, sampleShared, sharedPage, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
 import type { SharedLook, SharedPage, ConsentLink } from "../../../ts/src/sharedview.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
+import { OwnRoles } from "../../../ts/src/ownroles.js";
 import { ACCESS_KINDS, AccessGate, BASE_ROLES, accessState, permissionsPageHtml, pmRoleChange, teamRolesHtml } from "../../../ts/src/permissions.js";
 import type { Access, AccessState, PmPerson } from "../../../ts/src/permissions.js";
 import { stepUpHtml, stepUpOpen, waysAct, waysInput, waysStart, waysTyped } from "../../../ts/src/waysview.js";
@@ -128,6 +129,9 @@ function devices(): string {
 const PM_STATES: Partial<Record<Access, AccessState>> = {};
 let pmLoaded = false;
 const PM = { done: "", open: null as string | null, roles: {} as Record<string, string>, pending: null as { id: string; role: string } | null };
+/** The organisation's own roles (ts/src/ownroles.ts), for the Max plan with an Enterprise agreement: a sample one to start from. */
+const OR = new OwnRoles((id) => pmPeople().filter((p) => p.role === id).length);
+const orIds = (): string[] => OR.roles.map((x) => x.id), orWord = (r: string): string => OR.roles.find((x) => x.id === r)?.name ?? t(`pm_role_${r}`);
 const PM_PEOPLE: PmPerson[] = [{ id: "o1", name: "Grace", role: "owner" }, { id: "m1", name: "Eric", role: "manager" }, { id: "c1", name: "Aline", role: "staff" }];
 const pmPeople = (): PmPerson[] => PM_PEOPLE.map((p) => ({ ...p, role: PM.roles[p.id] ?? p.role }));
 const PM_AREAS = ["acc", "inv", "crm", "stat"] as const;
@@ -146,13 +150,13 @@ async function pmAsk(kind: Access): Promise<void> { const d = await PM_GATE.need
 function pmTeam(): string {
   pmLoad();
   WY.now = Math.floor(Date.now() / 1000); WY.online = S.online;
-  const step = PM.pending && WY.step?.action === "staff_role_change" ? stepUpHtml(wyLook(), WY) : "";
-  return `<div class="pm-two">${permissionsPageHtml(t, PM_STATES)}<div>${PM.done ? noticeHtml(t, { level: "success", text: PM.done }) : ""}${teamRolesHtml(t, pmPeople(), pmPeople()[0]!, PM.open, PM_AREAS)}${step}</div></div>`;
+  const step = (PM.pending || OR.pending) && WY.step?.action === "staff_role_change" ? stepUpHtml(wyLook(), WY) : "";
+  return `<div class="pm-two">${permissionsPageHtml(t, PM_STATES)}<div>${PM.done ? noticeHtml(t, { level: "success", text: PM.done }) : ""}${teamRolesHtml(t, pmPeople(), pmPeople()[0]!, PM.open, PM_AREAS, OR.roles)}${OR.html(t, PM_AREAS, true, S.tier === "max", { primary: "primary", secondary: "secondary" })}${step}</div></div>`;
 }
 function pmChange(k: string, value: string): void {
   if (!k.startsWith("role:")) return;
   const who = pmPeople().find((p) => p.id === k.slice(5)), me = pmPeople()[0]!;
-  if (!who || !BASE_ROLES.includes(value) || pmRoleChange(me.id, me.role, who.id, who.role, value)) { draw(); return; }
+  if (!who || (!BASE_ROLES.includes(value) && !orIds().includes(value)) || pmRoleChange(me.id, me.role, who.id, who.role, value, orIds())) { draw(); return; }
   if (!S.online) { PM.done = ""; draw(); return; }                                  // offline the page already says to go online; a role change asks the cloud
   PM.pending = { id: who.id, role: value }; PM.done = "";
   stepUpOpen(WY, "staff_role_change", "go:pmrole");
@@ -160,16 +164,17 @@ function pmChange(k: string, value: string): void {
 }
 function wyAct(a: string): void {
   const r = waysAct(WY, a, randomBelow);   // codes come from the crypto source (code scanning rule)
+  if (r.go === "pmrole" && OR.pending) { const p = OR.pending; OR.done(); LOG.emit(p.do === "build" ? "role.built" : "role.dropped", { role: p.do === "build" ? p.role.id : p.id, by: pmPeople()[0]!.id }, "server"); }
   if (r.go === "pmrole" && PM.pending) {
     const p = PM.pending, me = pmPeople()[0]!, who = pmPeople().find((x) => x.id === p.id);
     PM.pending = null;
-    if (who && !pmRoleChange(me.id, me.role, who.id, who.role, p.role)) {
+    if (who && !pmRoleChange(me.id, me.role, who.id, who.role, p.role, orIds())) {
       PM.roles[p.id] = p.role;
       LOG.emit("role.set", { person: p.id, role: p.role, by: me.id }, "server");      // the audit line, written by the cloud
-      PM.done = t("pm_role_changed", { name: who.name, role: t(`pm_role_${p.role}`) });
+      PM.done = t("pm_role_changed", { name: who.name, role: orWord(p.role) });
     }
   }
-  if (!WY.step) PM.pending = null;
+  if (!WY.step) { PM.pending = null; OR.pending = null; }
   draw();
 }
 function staff(): string {
@@ -409,8 +414,9 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const OFFICE_STATES = OFFICE_SERVICES.flatMap((svc) => OFFICE_PAGES[svc].map((p) => p.id));
   const WORK_STATES = WORK_SERVICES.flatMap((svc) => WORK_PAGES[svc].map((p) => p.id));        // every LynkHR, LynkProj and LynkFiles page too        // every office page, so every check visits it
-  stateButtons($("#stateButtons"), [...PAGES, "why", "new-sale", "sg-open", "sg-first", ...OFFICE_STATES, ...WORK_STATES, ...["pj_portfolio", "pj_plan", "pj_resources", "pj_money", "pj_billing", "acc_projects", "crm_projects", "iv_projects", "hr_projects"].map((x) => `po:${x}`), ...["ow_spaces", "ow_use", "ow_record", "ow_build", "ow_people"].map((x) => `ow:${x}`), ...["cht_assistant", "cht_inbox", "cht_board"].map((x) => `ca:${x}`), ...["gr_campaigns", "gr_journey", "gr_audience", "gr_email", "gr_results", "gr_test"].map((x) => `gr:${x}`), ...["pj_intake", "pj_scenarios", "pj_sprints", "pj_risk"].map((x) => `dm:${x}`), ...["crm_success", "crm_renewals", "iv_subscriptions", "acc_subscriptions", "pj_onboarding"].map((x) => `cs:${x}`), "co:acc_cycles", "co:acc_costing", "gp:ap_group_runs", "mk:mk_orders", "mk:mk_boms", "mk:mk_quality", "mk:mk_costs", "wh:recall", "sn:st_plan", "sn:st_landed", "sn:st_floor", "sn:mk_changes", "sn:st_care", "gc:gc_structure", "gc:gc_between", "gc:gc_accounts", "bf:acc_feeds", "cd:crm_same_person", "cd:crm_data_use", "cd:crm_privacy", "cu:crm_community", "gv:go_plan", "gv1:go_plan", "gv:go_country", "gv:go_access", "gv:go_shape", "gv1:go_shape", "gv:go_apps", "gv1:go_apps", "gv:go_restore", "gv:crm_move_in", "gv:crm_packs", "vr:acc_returns", "vr1:acc_returns", "dr:crm_mywork", "dr1:crm_deals", "ei:inv_einvoice", "bn:ap_bills_in", "bn1:ap_bills_in", "sk:st_catalogues", "sk:st_supplier_bills", "sk:st_auctions", "sk:st_portal_supplier", "ts:acc_investments", "rd:ag_suggest", "rd:ag_outlook", "rd:acc_assist", "ag:ag_runs", "inv_record", "crm_record", "crm_lead", "crm_deal", "fl_contract", "acc_send"], function onState(k: string): void {
+  stateButtons($("#stateButtons"), [...PAGES, "own-roles", "own-role-form", "why", "new-sale", "sg-open", "sg-first", ...OFFICE_STATES, ...WORK_STATES, ...["pj_portfolio", "pj_plan", "pj_resources", "pj_money", "pj_billing", "acc_projects", "crm_projects", "iv_projects", "hr_projects"].map((x) => `po:${x}`), ...["ow_spaces", "ow_use", "ow_record", "ow_build", "ow_people"].map((x) => `ow:${x}`), ...["cht_assistant", "cht_inbox", "cht_board"].map((x) => `ca:${x}`), ...["gr_campaigns", "gr_journey", "gr_audience", "gr_email", "gr_results", "gr_test"].map((x) => `gr:${x}`), ...["pj_intake", "pj_scenarios", "pj_sprints", "pj_risk"].map((x) => `dm:${x}`), ...["crm_success", "crm_renewals", "iv_subscriptions", "acc_subscriptions", "pj_onboarding"].map((x) => `cs:${x}`), "co:acc_cycles", "co:acc_costing", "gp:ap_group_runs", "mk:mk_orders", "mk:mk_boms", "mk:mk_quality", "mk:mk_costs", "wh:recall", "sn:st_plan", "sn:st_landed", "sn:st_floor", "sn:mk_changes", "sn:st_care", "gc:gc_structure", "gc:gc_between", "gc:gc_accounts", "bf:acc_feeds", "cd:crm_same_person", "cd:crm_data_use", "cd:crm_privacy", "cu:crm_community", "gv:go_plan", "gv1:go_plan", "gv:go_country", "gv:go_access", "gv:go_shape", "gv1:go_shape", "gv:go_apps", "gv1:go_apps", "gv:go_restore", "gv:crm_move_in", "gv:crm_packs", "vr:acc_returns", "vr1:acc_returns", "dr:crm_mywork", "dr1:crm_deals", "ei:inv_einvoice", "bn:ap_bills_in", "bn1:ap_bills_in", "sk:st_catalogues", "sk:st_supplier_bills", "sk:st_auctions", "sk:st_portal_supplier", "ts:acc_investments", "rd:ag_suggest", "rd:ag_outlook", "rd:acc_assist", "ag:ag_runs", "inv_record", "crm_record", "crm_lead", "crm_deal", "fl_contract", "acc_send"], function onState(k: string): void {
     if (!lateReady()) { whenLate(() => onState(k)); return; }   // the review buttons that open office pages wait for the later part
+    if (k.startsWith("own-role")) { S.page = "staff"; S.tier = "max"; panel(); OR.roles = [{ id: "own:s1", name: t("or_name_eg"), base: "manager", perms: { inv: ["view", "approve"], crm: ["view"] } }]; PM.roles = { c1: "own:s1" }; PM.open = "c1"; OR.form = null; OR.used = ""; if (k === "own-role-form") { OR.act("or:new", true); OR.input("or:p:acc:prepare", "", true); OR.input("or:p:acc:approve", "", true); OR.act("or:save", true); } draw(); return; }
     OV.reset();
     const svc = OFFICE_SERVICES.find((x) => OFFICE_PAGES[x].some((p) => p.id === k));
     if (svc) { S.place = svc; S.office = k; draw(); return; }
@@ -461,13 +467,16 @@ function main(): void {
     if (pm.startsWith("rights:")) { const id = pm.slice(7); PM.open = PM.open === id ? null : id; draw(); return; }
     const b = tg.closest<HTMLElement>("[data-act]"); if (!b) return; const a = b.dataset["act"] ?? "";
     if (a.startsWith("wy:")) { wyAct(a); return; }
+    if (a.startsWith("or:")) { if (OR.act(a, true) === "ask") { if (S.online) { PM.done = ""; stepUpOpen(WY, "staff_role_change", "go:pmrole"); } else OR.pending = null; } draw(); return; }
     if (b.classList.contains("dsh-scrim") && tg.closest("[data-stop]")) return; if (!DSH.act(a)) act(a); });
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement;
     if ((el.dataset["in"] ?? "").startsWith("wy:")) { WY_TYPED[el.id] = el.value; waysInput(WY, el.dataset["in"] ?? "", el.value, el.checked); waysTyped(document, WY, el.dataset["in"] ?? "", t); return; }
+    if (el.dataset["in"] === "or:name") { OR.input("or:name", el.value); return; }
     if (el.id === "ofSearch" && lateReady()) { OV.search(el.value); keepFocus(el.id); return; }
     const k = el.dataset["in"] ?? ""; if (k.startsWith("shv:")) { if (sharedInput(SHV, k, el.value)) draw(); return; } if (trkInput(k, el.value)) { keepFocus(el.id); return; } if (lateReady() && WV.input(k, el.value)) { keepFocus(el.id); return; } if (OV.input(k, el.value)) { keepFocus(el.id); return; } DSH.input(el); });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement;
     if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el.value); return; }
+    if ((el.dataset["in"] ?? "").startsWith("or:")) { OR.input(el.dataset["in"] ?? "", el.value, (el as unknown as HTMLInputElement).checked); if (el.dataset["in"] !== "or:name") draw(); return; }
     if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as unknown as HTMLInputElement, f = inp.files?.[0]; if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
     if (el.tagName === "SELECT" && (el.dataset["in"] ?? "").startsWith("shv:")) { if (sharedInput(SHV, el.dataset["in"] ?? "", el.value)) draw(); return; } if (el.closest("#screen") && el.tagName === "SELECT" && (trkInput(el.dataset["in"] ?? "", el.value) || (lateReady() && (WV.input(el.dataset["in"] ?? "", el.value) || OV.input(el.dataset["in"] ?? "", el.value))))) draw(); });
   document.addEventListener("keydown", (e) => { DSH.key(e); });

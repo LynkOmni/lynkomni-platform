@@ -13,6 +13,7 @@ import { logoInitialsHtml, skeletonHtml } from "../../../ts/src/placeholder.js";
 import { phoneFieldHtml, wireFields, countryNamer, phoneValue, phoneDisplay, type FieldCtx } from "../../../ts/src/fields.js";
 import { codeFieldHtml, resendWait, asciiDigits } from "../../../ts/src/codefield.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
+import { OwnRoles } from "../../../ts/src/ownroles.js";
 import { ACCESS_KINDS, AccessGate, BASE_ROLES, accessState, deviceAccessHtml, permissionsPageHtml, pmRoleChange, teamRolesHtml } from "../../../ts/src/permissions.js";
 import type { Access, AccessState, PmPerson } from "../../../ts/src/permissions.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
@@ -1978,15 +1979,18 @@ const wySync = (): typeof WY => { WY.now = Math.floor(Date.now() / 1000); WY.onl
 const PM = { open: null as string | null, roles: {} as Record<string, string>, pending: null as { id: string; role: string } | null };
 const PM_AREAS = ["acc", "inv", "crm", "stat"] as const;
 const pmBase = (r: string): string => (BASE_ROLES.includes(r) ? r : "staff");
+/** The organisation's own roles (ts/src/ownroles.ts), for the Max plan with an Enterprise agreement. */
+const OR = new OwnRoles((id) => pmPeople().filter((p) => p.role === id).length);
+const orIds = (): string[] => OR.roles.map((x) => x.id), orMay = (): boolean => !pmRoleChange(pmMe().id, pmMe().role, "-", "staff", "auditor");
 const pmPeople = (): PmPerson[] => S.staff.map((x) => ({ id: x.id, name: x.name, role: PM.roles[x.id] ?? pmBase(x.role) }));
 const pmMe = (): PmPerson => pmPeople().find((p) => p.role === pmBase(S.role)) ?? { id: "me", name: "", role: pmBase(S.role) };
 function pmTeam(): string {
-  const step = PM.pending && WY.step?.action === "staff_role_change" ? stepUpHtml(wyLook(), wySync()) : "";
+  const step = (PM.pending || OR.pending) && WY.step?.action === "staff_role_change" ? stepUpHtml(wyLook(), wySync()) : "";
   // a shared till: the owner or a manager decides this device's access once (the same setting as the device's own settings sheet);
   // the owner's own phone: what this phone lets LynkOmni use, with Ask now through LynkOmni's card
   const access = staffTill() ? deviceAccessHtml(t, KIT.access, KIT.mayChangeAccess()) : permissionsPageHtml(t, PM_STATES);
   if (!staffTill()) pmLoad();
-  return `${access}${teamRolesHtml(t, pmPeople(), pmMe(), PM.open, PM_AREAS)}${step}`;
+  return `${access}${teamRolesHtml(t, pmPeople(), pmMe(), PM.open, PM_AREAS, OR.roles)}${OR.html(t, PM_AREAS, orMay(), S.tier === "max")}${step}`;
 }
 const PM_STATES: Partial<Record<Access, AccessState>> = {};
 let pmLoaded = false;
@@ -2005,19 +2009,20 @@ function pmChange(k: string, el: HTMLInputElement & HTMLSelectElement): void {
   if (k.startsWith("device:")) { KIT.setAccess(k.slice(7), el.checked); draw(); return; }
   if (!k.startsWith("role:")) return;
   const who = pmPeople().find((p) => p.id === k.slice(5)), me = pmMe();
-  if (!who || pmRoleChange(me.id, me.role, who.id, who.role, el.value)) { draw(); return; }
+  if (!who || pmRoleChange(me.id, me.role, who.id, who.role, el.value, orIds())) { draw(); return; }
   PM.pending = { id: who.id, role: el.value };
   stepUpOpen(WY, "staff_role_change", "go:pmrole");
   draw();
 }
 function pmRoleDone(): void {
+  if (OR.pending) { const o = OR.pending; OR.done(); emit(o.do === "build" ? "role.built" : "role.dropped", { role: o.do === "build" ? o.role.id : o.id, by: pmMe().id }, "server"); return; }
   const p = PM.pending; PM.pending = null;
   if (!p) return;
   const who = pmPeople().find((x) => x.id === p.id), me = pmMe();
-  if (!who || pmRoleChange(me.id, me.role, who.id, who.role, p.role)) return;
+  if (!who || pmRoleChange(me.id, me.role, who.id, who.role, p.role, orIds())) return;
   PM.roles[p.id] = p.role;
   emit("role.set", { person: p.id, role: p.role, by: me.id }, "server");   // the audit line, written by the cloud
-  toast(t("pm_role_changed", { name: who.name, role: t(`pm_role_${p.role}`) }));
+  toast(t("pm_role_changed", { name: who.name, role: OR.roles.find((x) => x.id === p.role)?.name ?? t(`pm_role_${p.role}`) }));
 }
 function wyAct(a: string): void {
   const r = waysAct(WY, a, wySample);
@@ -2470,6 +2475,7 @@ function keepOf(id: string): void { if (!id) return; const el = document.getElem
 function onInput(el: HTMLInputElement): void {
   const k = el.dataset["in"] ?? "", digits = (n: number): string => asciiDigits(el.value).replace(/[^0-9]/g, "").slice(0, n);
   if (el.id.startsWith("wy") && !k && !el.closest("[data-phone]")) WY_TYPED[el.id] = el.value;   // sign-up email and code boxes keep their text
+  if (k === "or:name") { OR.input(k, el.value); return; }
   if (k === "la:remember") { LA.draft = el.value.slice(0, 200); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, k, t); return; }
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); if (el.type === "color") draw(); return; }
@@ -2516,6 +2522,7 @@ function m3Change(k: string, el: HTMLInputElement & HTMLSelectElement): void {
 function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   const k = el.dataset["in"] ?? "";
   if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el); return; }   // PERMISSIONS UPDATE: this device's access, a team member's role
+  if (k.startsWith("or:")) { OR.input(k, el.value, el.checked); if (k !== "or:name") draw(); return; }
   if ((el.dataset["act"] ?? "") === "ppl:checker") { PH.pickChecker(el.value); draw(); return; }
   if (k === "la:brief") { AX.brief = (el as HTMLInputElement).checked; draw(); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, (el as HTMLInputElement).checked); if ((el as HTMLInputElement).type === "checkbox" || el.tagName === "SELECT") draw(); return; }   // typing already updated in place
@@ -2599,6 +2606,7 @@ function wire(): void {
     if (!el || (el as HTMLButtonElement).disabled) return;
     if (el.dataset["act"] === "closesheet" && el.classList.contains("scrim") && target.closest("[data-stop]")) return;   // taps inside the sheet
     const a = el.dataset["act"] ?? "";
+    if (a.startsWith("or:")) { if (OR.act(a, orMay()) === "ask") { if (online()) stepUpOpen(WY, "staff_role_change", "go:pmrole"); else OR.pending = null; } draw(); return; }
     if (el.classList.contains("dsh-scrim") && target.closest("[data-stop]")) return;
     if ((a.startsWith("dsh:") || DSH.panel) && DSH.act(a)) return;   // the shell panels (search, help) handle their own taps
     act(a);

@@ -69,10 +69,34 @@ def rights(role, area):
     return list(_ENT["roles"]["base"].get(role, {}).get(area, []))
 
 
-def role_change(actor_id, actor_role, target_id, target_role, new_role):
-    """None when the change may go ahead (after the step-up card), else the reason it may not."""
+def _own_base(role, area):
+    return _ENT["roles"]["base"].get(role, {}).get(area, [])
+
+
+def own_role_rights(role, area):
+    """What an organisation's own role {base, perms} may do in an area: only what its base role still may."""
+    base = _own_base(role["base"], area)
+    return [p for p in base if p in (role["perms"].get(area) or [])]
+
+
+def own_role_problems(role, taken=()):
+    """Every problem at once with an own role {name, base, perms}: name, base, nothing, more, both (109.6, large organisations)."""
+    O, out = REG["roles"]["own"], []
+    name = (role.get("name") or "").strip()
+    if not name or len(name) > O["name_letters"] or name.casefold() in {t.strip().casefold() for t in taken}: out.append("name")
+    if role.get("base") not in O["base"]: return out + ["base"]
+    perms = {a: list(v) for a, v in (role.get("perms") or {}).items() if v}
+    if not perms: out.append("nothing")
+    if any(p not in _own_base(role["base"], a) for a, v in perms.items() for p in v): out.append("more")
+    if any(x in v and y in v for v in perms.values() for x, y in _ENT["roles"]["kept_apart"]): out.append("both")
+    return out
+
+
+def role_change(actor_id, actor_role, target_id, target_role, new_role, own=()):
+    """None when the change may go ahead (after the step-up card), else the reason it may not. own: the ids of the organisation's own
+    roles; whoever holds one changes nobody's role."""
     rr = REG["roles"]
-    if new_role not in BASE_ROLES or target_role not in BASE_ROLES:
+    if (new_role not in BASE_ROLES and new_role not in own) or (target_role not in BASE_ROLES and target_role not in own):
         return "unknown_role"
     if actor_id == target_id:
         return "own_role"

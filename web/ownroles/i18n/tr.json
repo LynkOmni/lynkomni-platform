@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "İptal",
+  "or_e_both": "Kimse aynı şeyi hem hazırlayıp hem onaylamaz. İkisinden birini çıkarın.",
+  "or_e_name": "Başka bir rolde olmayan, en çok {n} harfli bir ad yazın.",
+  "or_e_nothing": "Bu rolün yapabileceği en az bir şey seçin.",
+  "or_from": "Temel alınan rol",
+  "or_intro": "Beş rolden birinden oluşturduğunuz bir rol. Daha azını yapabilir, asla fazlasını değil.",
+  "or_name": "Rolün adı",
+  "or_name_eg": "Vardiya lideri",
+  "or_new": "Yeni rol",
+  "or_plan": "Max planı ve Enterprise sözleşmesiyle gelir.",
+  "or_remove": "Kaldır",
+  "or_save": "Kaydet",
+  "or_title": "Kendi rolleriniz",
+  "or_used": "Bu roldeki kişiler: {n}. Önce onlara başka bir rol verin."
+ }
+}

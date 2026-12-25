@@ -36,6 +36,7 @@
   "change_by": ["owner", "manager"],
   "owner_role_by": ["owner"],
   "step_up": "staff_role_change",
-  "rights_words": ["view", "prepare", "approve", "post", "export", "admin"]
+  "own": {"base": ["manager", "accountant", "auditor", "staff"], "name_letters": 30, "most": 20, "plan": "The Max plan of the service and an Enterprise agreement (services/enterprise.py on)", "rule": "An organisation builds its own role from one of the base roles, never the owner. It may do only what that base role may do, never more, and never prepares and approves in the same service. It is given and taken back by the same rule and the same step-up card as every role. Whoever holds one counts as staff anywhere a base role is asked for, so nothing opens by mistake; its own rights are read with may. If its base role loses a right, it loses it too. A role somebody holds is not removed."},
+   "rights_words": ["view", "prepare", "approve", "post", "export", "admin"]
  }
 }
