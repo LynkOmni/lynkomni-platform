@@ -12,7 +12,7 @@ import { pfFix, pfRead } from "../../../ts/src/picturefile.js";
 import type { PfRead } from "../../../ts/src/picturefile.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import type { SpLook, SpTier } from "../../../ts/src/supportplan.js";
-import { supportSite, newSowState, supportLookAct, supportLookInput, supportOwnAct, supportOwnHtml, supportOwnInput } from "../../../ts/src/supportownview.js";
+import { supportSite, newSowState, supportLookAct, supportLookInput, supportOwnAct, sowPicKey, supportOwnHtml, supportOwnInput } from "../../../ts/src/supportownview.js";
 import type { SowTab, SowView } from "../../../ts/src/supportownview.js";
 import { SUPPORT_PLANS } from "../../../ts/src/supportplans.generated.js";
 import { alertRing } from "../../../ts/src/alertcard.js";
@@ -37,7 +37,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "own_report", "own_report_form", "days_and_advice", "plan_without_reports", "trying_changes", "a_copy_tried", "a_copy_went_live", "own_roles", "company_sign_in", "stricter_rules", "second_person", "why_you_open_it", "finding_tickets", "a_view_for_the_team", "asking_an_expert", "what_your_lead_wrote", "times_by_customer", "a_contract", "look_free", "look_plus", "look_logo", "look_logo_refused", "look_ready", "look_colours", "look_words", "look_welcomes", "look_two_versions", "look_footer", "look_button", "look_letters", "look_sounds", "look_layout", "look_questions", "look_rating", "look_code", "own_web_address", "own_web_address_on", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_trying_pro", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "visitor_answered", "visitor_account"] as const;
+const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "own_report", "own_report_form", "days_and_advice", "plan_without_reports", "trying_changes", "a_copy_tried", "a_copy_went_live", "own_roles", "company_sign_in", "stricter_rules", "second_person", "why_you_open_it", "finding_tickets", "a_view_for_the_team", "asking_an_expert", "what_your_lead_wrote", "times_by_customer", "a_contract", "look_free", "look_plus", "look_logo", "look_logo_refused", "look_ready", "look_colours", "look_words", "look_welcomes", "look_two_versions", "look_footer", "look_button", "look_letters", "look_sounds", "look_layout", "look_saved_looks", "look_dark_and_feet", "look_own_icon", "look_questions", "look_rating", "look_code", "own_web_address", "own_web_address_on", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_trying_pro", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "visitor_answered", "visitor_account"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "desk", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -96,12 +96,12 @@ function sampleLogo(): string {
 /** A chosen logo: checked on the device by every rule; the cloud's scan comes a moment later (a sample of it here), and customers see it only after that. */
 let PIC: PfRead | null = null;
 function logoCame(r: PfRead): void {
-  const b = V.now.brand, had = V.logos.get(b); PIC = r; if (r.problems.length) { V.logos.set(b, { src: had?.src ?? "", wait: false, problems: r.problems, held: r.src, name: r.name }); draw(); return; }
+  const b = sowPicKey(V), had = V.logos.get(b); PIC = r; if (r.problems.length) { V.logos.set(b, { src: had?.src ?? "", wait: false, problems: r.problems, held: r.src, name: r.name }); draw(); return; }
   const v = V; v.logos.set(b, { src: r.src, wait: true, problems: [], held: "", name: r.name }); draw(); const go = (): void => { if (!S.online) { window.setTimeout(go, 1000); return; } const x = v.logos.get(b); if (x?.src === r.src) { x.wait = false; if (V === v) drawSoon(); } }; window.setTimeout(go, 1500);
 }
 function logoAct(a: string): void {
-  if (a === "pick") document.getElementById("sowLogo")?.click(); else if (a === "drop") { V.logos.delete(V.now.brand); draw(); }
-  else if (a === "ask" && PIC) { const b = V.now.brand; V.logos.set(b, { src: V.logos.get(b)?.src ?? "", wait: true, problems: [], held: "", name: PIC.name }); draw(); } else if (PIC) pfFix("logo", a, PIC, [], logoCame);
+  if (a === "pick") document.getElementById("sowLogo")?.click(); else if (a === "drop") { V.logos.delete(sowPicKey(V)); draw(); }
+  else if (a === "ask" && PIC) { const b = sowPicKey(V); V.logos.set(b, { src: V.logos.get(b)?.src ?? "", wait: true, problems: [], held: "", name: PIC.name }); draw(); } else if (PIC) pfFix("logo", a, PIC, [], logoCame);
 }
 /** What the page's parts are drawn with. */
 const sview = (): SowView => { const num = new Intl.NumberFormat(C.locale()); return { t, esc, lang: W.htmlLang(), num: (n) => num.format(n), rtl: W.dir() === "rtl", day: (x) => fmt(Date.parse(`${x}T00:00:00Z`) / 60_000, { day: "numeric", month: "long", year: "numeric" }) }; };
@@ -157,6 +157,9 @@ function helpStage(k: Stage): void {
 function lookStage(k: Stage): void {
   const L = sview(), say = (box: string, x: string): void => { supportLookInput(L, V, `olv:${box}`, x); }, part = (x: string): void => say("part", x), press = (a: string): void => { supportLookAct(L, V, a); };
   if (k === "look_layout") { V.tier = V.looks.tier = V.more.tier = "pro"; part("layout"); press("olv:layout:3"); }
+  else if (k === "look_saved_looks") { V.tier = V.looks.tier = V.more.tier = "max"; part("ready"); press("olv:ready:4"); part("looks"); for (const n of [t("ohr_month"), t("ohr_week")]) { V.lookName = n; supportOwnAct(V, "sow:keeplook"); V.now.colour = "#B45309"; } V.lookName = t("ohr_month"); supportOwnAct(V, "sow:keeplook"); }
+  else if (k === "look_dark_and_feet") { V.tier = V.looks.tier = V.more.tier = "max"; V.mode = "dark"; part("colours"); say("dark_main", "#B45309"); say("dark_button", "#1D4ED8"); part("footer"); press("olv:footer:7"); say("contact", "help@example.com"); say("links", "https://example.com/returns"); press("olv:foot"); say("fpage0", "/shop*"); say("fpreset0", "1"); }
+  else if (k === "look_own_icon") { V.tier = V.looks.tier = V.more.tier = "pro"; part("chat"); press("olv:chat:3"); press("olv:size:large"); V.logos.set(sowPicKey(V), { src: sampleLogo(), wait: false, problems: [], held: "", name: "icon.png" }); }
   else if (k === "look_ready") { part("ready"); press("olv:ready:3"); }
   else if (k === "look_colours") { V.tier = "pro"; part("colours"); say("second", "#1D4ED8"); say("message", "#B45309"); }
   else if (k === "look_welcomes" || k === "look_two_versions") {

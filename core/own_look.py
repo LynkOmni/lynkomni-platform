@@ -22,7 +22,7 @@ PAGE = re.compile(r"/(?!/)[^\s*?#]*\*?")
 
 def new_more():
     return {"ready": 0, "second": "", "message": "", "button": "", "words": {}, "welcomes": {}, "greets": [], "footer": {"preset": 0, "contact": "", "links": [], "social": [], "legal": ""},
-            "chat": {"shape": 0, "side": "end", "words": {}, "size": "medium"}, "letters": 0, "sounds": 0, "layout": 0, "questions": [], "rating": {"style": "stars", "ask": {}}, "code": "standard"}
+            "chat": {"shape": 0, "side": "end", "words": {}, "size": "medium"}, "letters": 0, "sounds": 0, "layout": 0, "questions": [], "rating": {"style": "stars", "ask": {}}, "code": "standard", "dark": no_dark(), "feet": []}
 
 
 def new_look(name, colour=None):
@@ -59,7 +59,8 @@ def whole(x):
                 "footer": {"preset": number(f["preset"]), "contact": text(f["contact"]), "links": rows(f["links"], 60, lambda v: text(v, 2000)), "social": rows(f["social"], 60, lambda v: text(v, 2000)), "legal": text(f["legal"])},
                 "chat": {"shape": number(c["shape"]), "side": one(c["side"], ("start", "end")), "words": words(c["words"]), "size": one(c["size"], P["button_sizes"])}, "letters": number(m["letters"]), "sounds": number(m["sounds"]), "layout": number(m.get("layout", 0)),
                 "questions": rows(m["questions"], 100, lambda q: {"id": text(q["id"], 12), "ask": words(q["ask"]), "kind": one(q["kind"], ("text", "choice", "number")), "choices": rows(q["choices"], 100, text), "must": yes(q["must"]), **({"after": {"id": text(q["after"]["id"], 12), "is": text(q["after"]["is"])}} if q.get("after") else {})}),
-                "rating": {"style": one(r["style"], tuple(P["ratings"])), "ask": words(r["ask"])}, "code": one(m["code"], tuple(P["codes"]))}
+                "rating": {"style": one(r["style"], tuple(P["ratings"])), "ask": words(r["ask"])}, "code": one(m["code"], tuple(P["codes"])),
+                "dark": {k: text(m.get("dark", {}).get(k, ""), 12) for k in no_dark()}, "feet": rows(m.get("feet", []), P["feet"]["max"], lambda v: {"page": text(v["page"], 300), "preset": number(v["preset"])})}
     except (KeyError, TypeError, AttributeError):
         raise ValueError("this is not a look") from None
     for k in ("greets", "questions"):
@@ -150,6 +151,16 @@ def check(tier, m):
                 if not f[k]: no("footer", "empty", k)
                 elif not all(map(link, f[k])): no("footer", "link", k)
         if links is not None and sum(len(f[k]) for k in ("links", "social") if k in parts) > links: no("footer", "limit", "links")
+    for k in ("main", "second", "message", "button"):
+        if m.get("dark", {}).get(k):
+            if not may(P["dark"]["from"]): no("colours", "plan", f"dark_{k}")
+            elif parse(m["dark"][k]) is None: no("colours", "colour", f"dark_{k}")
+    if len(m.get("feet", [])) > P["feet"]["max"]: no("footer", "limit", "feet")
+    for i, x in enumerate(m.get("feet", [])):
+        if not may(P["feet"]["from"]) or x["preset"] >= len(P["footers"]): no("footer", "plan", f"fpage{i}"); continue
+        parts = P["footers"][x["preset"]]
+        if not page_part(x["page"]): no("footer", "page", f"fpage{i}")
+        if any(k in parts and not f[k].strip() for k in ("contact", "legal")) or any(k in parts and not (f[k] and all(map(link, f[k]))) for k in ("links", "social")): no("footer", "foot", f"fpage{i}")
     if m["chat"]["shape"] >= many(tier, "chat"): no("chat", "plan", "shape")
     if said(m["chat"]["words"]) and not may(P["button_words_from"]): no("chat", "plan", "words")
     if m["chat"]["size"] != "medium" and not may(P["button_size_from"]): no("chat", "plan", "size")
@@ -238,18 +249,22 @@ def answers(m, done):
     return {"bad": bad, "kept": kept}
 
 
-def foot(name, m, hours):
-    f = m["footer"]; have = {"name": [name], "contact": [f["contact"]], "hours": [hours], "links": f["links"], "social": f["social"], "legal": [f["legal"]]}
+def foot(name, m, hours, page=""):
+    """The foot in its order; from Max another one for the page it stands on, the closest match first."""
+    fit = sorted(((-_fit(x["page"], page), i) for i, x in enumerate(m.get("feet", [])) if _fit(x["page"], page) >= 0)) if page else []
+    f = {**m["footer"], "preset": m["feet"][fit[0][1]]["preset"]} if fit else m["footer"]; have = {"name": [name], "contact": [f["contact"]], "hours": [hours], "links": f["links"], "social": f["social"], "legal": [f["legal"]]}
     rows = [{"part": k, "text": [x.strip() for x in have[k] if x.strip()]} for k in P["footers"][f["preset"] if f["preset"] < len(P["footers"]) else 0]]
     return [r for r in rows if r["text"]]
 
 
 def colours(look, m, mode):
     """Each colour of the page, moved until its text can be read; one that is not chosen follows the main one."""
-    main = palette(look["colour"])
-    if not main: return None
-    of = lambda x: (lambda p: {"fill": p["fill"], "on": p["on_fill"], "ink": p["ink"]})(((palette(x) if x else None) or main)[mode])
-    return {"main": of(""), "second": of(m["second"]), "message": of(m["message"]), "button": of(m["button"])}
+    d, base = m.get("dark", {}) if mode == "dark" else {}, palette(look["colour"])
+    if not base: return None
+    main = (palette(d["main"]) if d.get("main") else None) or base
+    def of(k):
+        x = d.get(k) or ("" if k == "main" else m[k]); p = ((palette(x) if x else None) or main)[mode]; return {"fill": p["fill"], "on": p["on_fill"], "ink": p["ink"]}
+    return {k: of(k) for k in ("main", "second", "message", "button")}
 
 
 # ---- another plan
@@ -273,11 +288,16 @@ def down(tier, m):
     if not may(P["rating_question_from"]): x["rating"]["ask"] = {}
     if not may(P["codes"][x["code"]]): x["code"] = "standard"
     if not may(P["question_after_from"]): x["questions"] = [q for q in x["questions"] if "after" not in q]
+    if not may(P["dark"]["from"]) or "dark" not in x: x["dark"] = no_dark()
+    if not may(P["feet"]["from"]) or "feet" not in x: x["feet"] = []
     most, links = limit(tier, "questions_before"), limit(tier, "footer_links")
     if most is not None: x["questions"] = x["questions"][:most]
     if links is not None: x["footer"]["links"] = x["footer"]["links"][:links]; x["footer"]["social"] = x["footer"]["social"][:max(0, links - len(x["footer"]["links"]))]
     if any(b["part"] == "footer" for b in check(tier, x)): x["footer"]["preset"] = 0
     return x
+
+
+def no_dark(): return {"main": "", "second": "", "message": "", "button": ""}
 
 
 def lower(tier, w):
@@ -293,13 +313,13 @@ def lower(tier, w):
 class Looks:
     """The looks of a business's brands: what customers see now, what is planned for a day, and what can be undone or taken back."""
     def __init__(s, tier, first, met=None):
-        s.tier, s.n, s.gone, s.planned, s.past, s.kept, s.trials = tier, 0, set(), [], {}, {}, {}
+        s.tier, s.n, s.gone, s.planned, s.past, s.kept, s.trials, s.own = tier, 0, set(), [], {}, {}, {}, []
         s.now = {x["look"]["brand"]: copy.deepcopy(x) for x in first}; s.met = set() if met is None else met
 
-    def state(s): return copy.deepcopy({"tier": s.tier, "n": s.n, "gone": sorted(s.gone), "now": list(s.now.values()), "planned": s.planned, "past": s.past, "kept": s.kept, "trials": s.trials})
+    def state(s): return copy.deepcopy({"tier": s.tier, "n": s.n, "gone": sorted(s.gone), "now": list(s.now.values()), "planned": s.planned, "past": s.past, "kept": s.kept, "trials": s.trials, "own": s.own})
     @classmethod
     def opened(cls, x, met=None):
-        x = copy.deepcopy(x); s = cls(x["tier"], x["now"], met); s.n, s.gone, s.planned, s.past, s.kept, s.trials = x["n"], set(x["gone"]), x["planned"], x["past"], x["kept"], x["trials"]; return s
+        x = copy.deepcopy(x); s = cls(x["tier"], x["now"], met); s.n, s.gone, s.planned, s.past, s.kept, s.trials = x["n"], set(x["gone"]), x["planned"], x["past"], x["kept"], x["trials"]; s.own = x.get("own", []); return s
 
     def _put(s, brand, w):
         if brand in s.now: s.past[brand] = (s.past.get(brand, []) + [s.now[brand]])[-PAST:]
@@ -342,12 +362,30 @@ class Looks:
 
     def copy(s, from_, to):
         """The same look for another brand; its name, words and address stay its own."""
-        if from_ not in s.now or to not in s.now or from_ == to: return False
-        a, b = s.now[from_], s.now[to]; m = copy.deepcopy(a["more"]); o = b["more"]
+        return from_ in s.now and from_ != to and s._dress(s.now[from_], to)
+    def _dress(s, a, to):
+        """The looks of `a` on the words of `to`; a foot that needs something this brand has not written stays as it was."""
+        b = s.now.get(to)
+        if not b: return False
+        m = copy.deepcopy(a["more"]); o = b["more"]; m["feet"] = o.get("feet", [])
         m["words"], m["welcomes"], m["greets"], m["questions"], m["footer"] = o["words"], o["welcomes"], o["greets"], o["questions"], {**o["footer"], "preset": m["footer"]["preset"]}
         m["chat"]["words"], m["rating"]["ask"] = o["chat"]["words"], o["rating"]["ask"]
         if any(x["part"] == "footer" for x in check(s.tier, m)): m["footer"]["preset"] = o["footer"]["preset"]
         s._put(to, {"look": {**b["look"], "colour": a["look"]["colour"]}, "more": m}); return True
+
+    # looks saved under a name: only how things look is kept, never words, contacts or links
+    def own_for(s, brand): return [x for x in s.own if x["brand"] == brand or at_least(s.tier, P["own"]["shared_from"])] if at_least(s.tier, P["own"]["from"]) else []
+    def keep_look(s, w, name):
+        n, same = name.strip(), lambda x: unicodedata.normalize("NFKC", x).strip().lower()
+        why = "plan" if not at_least(s.tier, P["own"]["from"]) else "empty" if not n or len(n) > P["own"]["name"] else "limit" if len(s.own) >= P["own"]["max"] else "same" if any(same(x["name"]) == same(n) for x in s.own) else "look" if check(s.tier, w["more"]) else None
+        if why: return {"ok": False, "why": why}
+        m, e = copy.deepcopy(w["more"]), new_more(); s.n += 1; brand = w["look"]["brand"]
+        m.update(words={}, welcomes={}, greets=[], feet=[], questions=[], footer={**e["footer"], "preset": m["footer"]["preset"]}); m["chat"]["words"] = {}; m["rating"]["ask"] = {}
+        s.own.append({"id": f"o{s.n}", "name": n, "brand": brand, "whole": {"look": {"brand": brand, "name": "", "colour": w["look"]["colour"], "welcome": {}, "footer": [], "address": "", "powered": True, "assistant": ""}, "more": m}}); return {"ok": True, "id": f"o{s.n}"}
+    def use_look(s, id_, brand):
+        x = next((y for y in s.own_for(brand) if y["id"] == id_), None); return bool(x) and s._dress(lower(s.tier, x["whole"]), brand)
+    def drop_look(s, id_):
+        had = len(s.own); s.own[:] = [x for x in s.own if x["id"] != id_]; return len(s.own) < had
 
     def saw(s, brand, g, visitor): s._count(brand, g, visitor, "saw")
     def asked(s, brand, g, visitor):

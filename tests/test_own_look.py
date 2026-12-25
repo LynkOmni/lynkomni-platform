@@ -33,6 +33,20 @@ class OwnLookTest(unittest.TestCase):
         self.assertIn("Karibu again soon", mail("own_help_solved", "plus")[1]); self.assertEqual(desk.send("jean", "own_help_solved", "en"), "sent")
         self.assertEqual(E.compose("own_help_answered", "en", 2026, business="N" * 50)["Subject"], "N" * 29 + "… answered your request")
         self.assertEqual(self.h.letter("eve", "own_help_answered", "en"), {})
+    def test_a_look_kept_under_a_name_dresses_another_brand_and_never_takes_its_words(self):
+        self.plan("max"); b = self.k.change("kivu", "ama", "add_brand", "main", "Hill", now=MON)["id"]; w = self.now(); w["look"].update(colour="#B45309"); w["more"].update(layout=3, words={"waiting": {"en": "Soon"}}); w["more"]["dark"]["main"] = "#1D4ED8"
+        r = self.k.keep_look("kivu", "ama", w, "Winter", MON); self.assertTrue(r["ok"]); self.assertEqual(self.k.keep_look("kivu", "ama", w, "winter ", MON)["why"], "same"); self.assertNotIn("Soon", str(self.k.of("kivu").own))
+        self.assertTrue(self.k.change("kivu", "ama", "use_look", r["id"], b, now=MON)); x = self.now(b); self.assertEqual((x["look"]["name"], x["look"]["colour"], x["more"]["layout"], x["more"]["words"]), ("Hill", "#B45309", 3, {}))
+        page = self.k.page("kivu", b, now=MON); self.assertNotEqual(page["colours"]["dark"]["main"], page["colours"]["light"]["main"])
+        self.plan("pro"); self.assertFalse(self.k.change("kivu", "ama", "use_look", r["id"], b, now=MON)); self.assertTrue(self.k.change("kivu", "ama", "use_look", r["id"], "main", now=MON))        # Pro: only the brand it was made for
+        self.plan("plus"); self.assertEqual(self.k.keep_look("kivu", "ama", self.now(), "More", MON)["why"], "plan")
+    def test_another_foot_for_some_pages_on_max(self):
+        self.plan("max"); w = self.now(); w["more"]["footer"]["contact"] = "+250 788 000 000"; w["more"]["feet"] = [{"page": "/shop*", "preset": 1}]; self.assertEqual(self.k.save("kivu", "ama", w, MON), [])
+        parts = lambda page: [x["part"] for x in self.page(page)["foot"]]; self.assertIn("contact", parts("/shop/hats")); self.assertNotIn("contact", parts("/prices")); w["more"]["footer"]["contact"] = ""; self.assertEqual([x["why"] for x in self.k.save("kivu", "ama", w, MON)], ["foot"])
+    def test_a_picture_on_the_button_comes_with_pro_and_leaves_with_it(self):
+        self.plan("plus")
+        with self.assertRaises(PermissionError): self.k.set_logo("kivu", "ama", "main", b"x", now=MON, icon=True)
+        self.assertIsNone(self.page()["icon"])
     def test_a_customer_hears_once_until_they_write_again(self):
         told = lambda: [k for _, _, k, _ in self.p.notifier.sender.sent if k.startswith("own_help_")]
         r = self.h.ask("kivu", "jean", "Jean", "Hello", "en", brand="main", now=MON)

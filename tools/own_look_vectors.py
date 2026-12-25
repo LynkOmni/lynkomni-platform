@@ -41,6 +41,9 @@ def random_whole(r, loud):
         if some(): m["words"][k] = words()
     for k in O.WHEN:
         if some(): m["welcomes"][k] = words()
+    for k in m["dark"]:
+        if some(): m["dark"][k] = pick(["#1D4ED8", "blue", "#FFEE00", "#101010"])
+    if some(): m["feet"] = [{"page": pick(PAGES), "preset": r.randrange(26)} for _ in range(pick([1, 2, 5]))]
     if some(): m["footer"] = {"preset": r.randrange(26), "contact": pick(["", "+250 788"]), "legal": pick(["", "No 12"]), "links": [pick(LINKS) for _ in range(pick([0, 1, 1, 11]))], "social": [pick(LINKS[:3]) for _ in range(pick([0, 1, 25]))]}
     if some(): m["chat"] = {"shape": r.randrange(11), "side": pick(["start", "end"]), "words": words(), "size": pick(["small", "medium", "large"])}
     if some(): m["letters"] = r.randrange(8)
@@ -70,7 +73,7 @@ def checks(r):
         w, tier, proven = random_whole(r, r.choice([.05, .2, .6])), TIERS[i % 4], ["Equity Bank"]
         if i % 2: w["more"]["greets"] = two(r, 6)
         now = {"open": r.random() < .7, "back": r.random() < .5, "page": r.choice(VISITS), "day": r.randrange(1, 8), "visitor": f"v{i}"}; lang = r.choice(["en", "fr", "fr-CA", "ar", "de"]); said = {f"q{j}": r.choice(["Yes", "No", " ", "12", "x" * 501]) for j in range(1, r.choice([1, 5]))}
-        out.append({"tier": tier, "whole": w, "proven": proven, "bad": O.check(tier, w["more"]), "look": O.look_bad(tier, w["look"], proven), "lower": print_of(O.lower(tier, w)), "now": now, "lang": lang, "greet": O.greet(w["more"], lang, now), "welcome": O.welcome(w["look"], w["more"], lang, now), "said": said, "answers": O.answers(w["more"], said), "foot": O.foot(w["look"]["name"], w["more"], "9 to 6"), "colours": O.colours(w["look"], w["more"], ("light", "dark")[i % 2])})
+        out.append({"tier": tier, "whole": w, "proven": proven, "bad": O.check(tier, w["more"]), "look": O.look_bad(tier, w["look"], proven), "lower": print_of(O.lower(tier, w)), "now": now, "lang": lang, "greet": O.greet(w["more"], lang, now), "welcome": O.welcome(w["look"], w["more"], lang, now), "said": said, "answers": O.answers(w["more"], said), "foot": O.foot(w["look"]["name"], w["more"], "9 to 6", now["page"]), "colours": O.colours(w["look"], w["more"], ("light", "dark")[i % 2])})
     return out
 
 
@@ -80,13 +83,13 @@ def walk(seed):
         at += pick([0, 5, 1440, 40 * 1440]); b, b2 = pick([*s.now, "b9"]), pick([*s.now])
         def fresh(): w = random_whole(r, pick([.02, .1])); w["look"]["brand"] = b2; w["more"]["greets"] = w["more"]["greets"] or two(r, 2) if r.random() < .5 else []; return w
         g = {"id": pick(["g1", "g2"]), "version": pick("ab")}; who = f"v{r.randrange(40)}"
-        op, args = pick([*[lambda: ("save", [fresh()])] * 4, lambda: ("addBrand", [b, pick(["Sea", "Hill", "Lake", " "])]), lambda: ("removeBrand", [b]), *[lambda: ("undo", [b])] * 2, lambda: ("canUndo", [b]), *[lambda: ("plan", [fresh(), at + pick([-5, 60, 2000, 900 * 1440]), at])] * 2, lambda: ("unplan", [f"l{r.randrange(1, 9)}"]),
+        op, args = pick([*[lambda: ("save", [fresh()])] * 4, lambda: ("addBrand", [b, pick(["Sea", "Hill", "Lake", " "])]), lambda: ("removeBrand", [b]), *[lambda: ("undo", [b])] * 2, lambda: ("canUndo", [b]), *[lambda: ("keepLook", [fresh(), pick(["Sea", "sea ", "Snow", "Eid", " ", "x" * 41])])] * 2, *[lambda: ("useLook", [pick([*[x["id"] for x in s.own], "o0"]), b])] * 2, lambda: ("dropLook", [pick([*[x["id"] for x in s.own], "o0"])]), *[lambda: ("plan", [fresh(), at + pick([-5, 60, 2000, 900 * 1440]), at])] * 2, lambda: ("unplan", [f"l{r.randrange(1, 9)}"]),
                          *[lambda: ("tick", [at])] * 2, *[lambda: ("copy", [b, b2])] * 2, *[lambda: ("saw", [b2, g, who])] * 3, *[lambda: ("asked", [b2, g, who])] * 3, lambda: ("trial", [b2, g["id"]]), *[lambda: ("keepVersion", [b2, g["id"], g["version"]])] * 2, *[lambda: ("move", [pick(TIERS), at])] * 2])()
         out.append([op, args, run(s, op, args)])
     return {"tier": TIERS[seed % 4], "first": first, "steps": out, "end": print_of(s.state())}
 
 
-def run(s, op, args): return getattr(s, {"addBrand": "add_brand", "removeBrand": "remove_brand", "canUndo": "can_undo", "keepVersion": "keep_version"}.get(op, op))(*args)
+def run(s, op, args): return getattr(s, {"addBrand": "add_brand", "removeBrand": "remove_brand", "canUndo": "can_undo", "keepLook": "keep_look", "useLook": "use_look", "dropLook": "drop_look", "keepVersion": "keep_version"}.get(op, op))(*args)
 
 
 def text():

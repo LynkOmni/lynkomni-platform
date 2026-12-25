@@ -163,3 +163,6 @@
 .owp .ch-msgs { min-height: 260px; }
 /* the email a customer gets, as it will look */
 .olv-mail .sow-bar { border-block-end: 0; border-radius: var(--radius-card); margin: 12px 12px 0; } .olv-mail-t, .olv-mail-x { padding-inline: 24px; } .olv-mail-t { font: 700 18px/1.35 var(--font-heading); } .olv-plain .sow-bar { background: none; color: var(--text-primary); }
+.olv-own { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .olv-own .olv-swatch { inline-size: 32px; block-size: 32px; flex: none; } .olv-own strong { flex: 1 1 120px; overflow-wrap: anywhere; }
+.olv-icon { display: inline-flex; flex: none; }
+.sow-set > .olv-q { margin-block-end: 12px; }

@@ -445,5 +445,14 @@
  "ohw_lead": "What your team lead wrote",
  "olv_p_layout": "Layout",
  "olv_mail": "Email",
- "olv_mail_title": "We have your request"
+ "olv_mail_title": "We have your request",
+ "olv_look_use": "Use this",
+ "olv_dark": "Colours when the screen is dark",
+ "olv_feet": "A different foot for some pages",
+ "olv_p_looks": "Your saved looks",
+ "olv_look_name": "Name of this look",
+ "olv_look_rule": "Keeps the colours, letters, layout, button and foot. Your words stay as they are.",
+ "olv_e_foot": "This foot needs a contact or a link you have not written yet.",
+ "olv_look_shared": "Every brand of yours can use it.",
+ "olv_icon": "Picture on the chat button"
 }
