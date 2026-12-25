@@ -593,6 +593,8 @@
   "notice:DealStageChanged": "2026-12-24",
   "notice:DocumentSigned": "2026-12-24",
   "notice:EInvoiceStateChanged": "2026-12-24",
+  "notice:EmulatorConnected": "2026-12-25",
+  "notice:EmulatorDisconnected": "2026-12-25",
   "notice:ExpenseClaimApproved": "2026-12-24",
   "notice:InvoiceDisputed": "2026-12-24",
   "notice:InvoiceIssued": "2026-12-24",

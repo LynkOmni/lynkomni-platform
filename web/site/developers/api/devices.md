@@ -73,4 +73,11 @@ curl -X POST "https://api.lynkomni.com/v1/devices/connections" \
 | device | text | No |
 | screen | text | No |
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| EmulatorConnected | device_id |
+| EmulatorDisconnected | device_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

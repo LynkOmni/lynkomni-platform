@@ -825,6 +825,18 @@
    "api": "trace",
    "scope": "shipments.read",
    "record": "shipment_id"
+  },
+  {
+   "type": "EmulatorConnected",
+   "api": "devices",
+   "scope": "connections.read",
+   "record": "device_id"
+  },
+  {
+   "type": "EmulatorDisconnected",
+   "api": "devices",
+   "scope": "connections.read",
+   "record": "device_id"
   }
  ]
 }

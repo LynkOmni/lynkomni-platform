@@ -247,6 +247,8 @@
 | voting:votes.write:choices |
 | voting:votes.write:kind |
 | voting:votes.write:method |
+| EmulatorConnected |
+| EmulatorDisconnected |
 | OutsideOrderMoved |
 | OutsideOrderPlaced |
 | OwnRecordChanged |
