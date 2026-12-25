@@ -1,0 +1,24 @@
+/* LynkRewards: a member's points, stamps and vouchers (ts/src/myrewards.ts) and the shop's desk (ts/src/rewardsview.ts). Tokens only. */
+.rw { display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; }
+.rw-cards { columns: 320px 3; column-gap: 12px; }
+.rw-cards:has(> :only-child) { columns: auto; }
+.rw-card { display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; break-inside: avoid; min-inline-size: 0; }
+.rw-card h2, .rw-card h3, .rw-card p { margin: 0; overflow-wrap: anywhere; }
+.rw-big { font-size: 1.6rem; font-weight: 700; color: var(--brand-ink); }
+.rw-line { display: flex; align-items: flex-start; gap: 6px; }
+.rw-line svg { flex: none; inline-size: 20px; block-size: 20px; }
+.rw-stamps { display: flex; flex-direction: column; gap: 6px; }
+.rw-dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.rw-dots i { display: inline-flex; align-items: center; justify-content: center; inline-size: 28px; block-size: 28px; border: 2px dashed var(--border-strong); border-radius: var(--radius-pill); }
+.rw-dots i.on { border-style: solid; border-color: var(--brand-ink); color: var(--brand-ink); background: var(--brand-subtle); }
+.rw-dots svg { inline-size: 16px; block-size: 16px; }
+.rw-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.rw-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 0; border-block-start: 1px solid var(--border-subtle); }
+.rw-list li > strong { flex: 1 1 10rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.rw-code { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rw-more { border-block-start: 1px solid var(--border-subtle); }
+.rw-more > summary { display: flex; align-items: center; min-block-size: 44px; font-weight: 600; cursor: pointer; }
+.rw-more > summary::before { content: "+"; inline-size: 1.4em; color: var(--brand-ink); font-weight: 700; }
+.rw-more[open] > summary::before { content: "–"; }
+.rw-more > :not(summary) { margin-block-end: 10px; }
+.rw-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 10px; }

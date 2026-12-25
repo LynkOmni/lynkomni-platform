@@ -445,6 +445,9 @@
    "id": "loyalty",
    "blueprint": "41 E",
    "items": [
+    "rw_programme",
+    "rw_till",
+    "rw_members",
     "points",
     "coupons",
     "campaigns",

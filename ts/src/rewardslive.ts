@@ -39,9 +39,9 @@ export function rwIsBirthday(md: string, day: string): boolean { const y = Numbe
 
 export class LiveRewards {
   programme: RwProgramme = {}; members = new Map<string, RwMember>(); sales = new Map<string, { member: string; day: string; total: number; base: number; points: number; back: number; taken: number; gave: RwGave }>(); vouchers = new Map<string, RwVoucher>(); families = new Map<string, { by: string; members: string[] }>(); asks = new Map<string, string>(); checks: { member: string; why: "own_sale" | "many_sales"; sale: string; settled: boolean }[] = []; pays = new Map<string, { member: string; period: "month" | "year"; amount: number; state: string }>();
-  private n = 0;
+  private n: Record<string, number> = {};
   constructor(readonly most: number | null = null, private readonly told: { level?: (m: RwMember, up: boolean) => void; credit?: (m: RwMember, amount: number) => void } = {}) {}
-  private id = (p: string): string => `${p}${String(++this.n).padStart(4, "0")}`;
+  private id = (p: string): string => `${p}${String((this.n[p] = (this.n[p] ?? 0) + 1)).padStart(4, "0")}`;
   setProgramme(role: string, p: RwProgramme): RwRes { if (role !== "owner" && role !== "manager") return rwNo("role"); const bad = rwProblem(p); if (bad) return rwNo(bad); this.programme = p; return rwYes(); }
   join(person: string, name: string, yes: boolean, day: string): RwRes {
     if (yes !== true) return rwNo("yes"); const had = this.of(person); if (had) return rwYes({ id: had.id }); if (this.most !== null && this.members.size >= this.most) return rwNo("full");

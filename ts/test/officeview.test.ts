@@ -1,4 +1,6 @@
 import { CD_PAGES } from "../src/cdpview.js";
+import { MyRewards, rwSample } from "../src/myrewards.js";
+import { RW_PAGES } from "../src/rewardsview.js";
 import { AC_PAGES } from "../src/academyview.js";
 import { KD_PAGES } from "../src/checkview.js";
 import { CU_PAGES } from "../src/communityview.js";
@@ -50,7 +52,8 @@ const SH: Record<string, string> = JSON.parse(readFileSync(`${root}/web/shell/st
 const PL: Record<string, string> = JSON.parse(readFileSync(`${root}/web/portal/strings.en.json`, "utf8"));   // the supplier's own words
 const CK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/check/strings.en.json`, "utf8"));     // LynkCheck's own words
 const AK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/academy/strings.en.json`, "utf8"));   // LynkAcademy's own words
-const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? SH[k] ?? PL[k] ?? CK[k] ?? AK[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
+const RK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/rewards/strings.en.json`, "utf8"));   // LynkRewards' own words
+const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? SH[k] ?? PL[k] ?? CK[k] ?? AK[k] ?? RK[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
 const view = (role = "owner", user = "u-owner") => { keepValue(ACC_KEEP, null); keepValue(`${ACC_KEEP}.sample`, null); keepValue(`${ACC_KEEP}.group`, null); return fresh(role, user); };   // each test starts with empty books
 const fresh = (role: string, user: string) => new OfficeView({ t, money: (n) => `$${(n / 100).toFixed(2)}`, icon: () => "", chip: (s) => `[${s}]`, nav: NAV, role, user, today: "2026-11-20", taxBp: () => 1800 });
 
@@ -948,4 +951,33 @@ test("LynkAcademy's builder: rows typed at once, drafts from the lessons, what i
   v.input("of:ac:grid:qs:0:text", "Rest it?"); v.input("of:ac:grid:qs:0:options", "yes; later"); v.input("of:ac:grid:qs:0:right", "never"); v.act("of:ac:questions"); assert.equal(c.bank.length, 1); v.input("of:ac:grid:qs:0:right", "Later"); v.act("of:ac:questions"); assert.deepEqual(c.bank[1]!.right, [1]);
   v.input("of:ac:f:qn", "3"); v.input("of:ac:f:qpass", "80"); v.input("of:ac:f:qtries", "2"); v.act("of:ac:quiz"); assert.ok(D("ac_build").includes(AK["ac_p_bank_small"]!)); v.act(`of:ac:drop:${c.lessons[1]!.id}`); v.input("of:ac:f:qn", "2"); v.act("of:ac:quiz"); v.act(`of:ac:send:${c.id}`); assert.equal(c.state, "review");
   v.act(`of:ac:publish:${c.id}`); assert.ok(D("ac_courses").includes(AK["ac_why_own"]!)); who("jean"); v.act(`of:ac:publish:${c.id}`); assert.equal(c.state, "published");
+});
+test("LynkRewards' desk: a programme typed in once, points at the till worked by hand, and a wrong row keeps its reason", () => {
+  const v = view(), D = (p: string) => v.draw("lynkrewards", p), F = (k: string, x: string) => v.input(`of:rw:f:${k}`, x), R = () => v.rw.R;
+  for (const p of RW_PAGES) { const h = D(p); assert.ok(!h.includes(RK["rw_sample_on"]!), p); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
+  D("rw_programme"); v.act("of:rw:save"); assert.ok(D("rw_programme").includes(RK["rw_why_nothing"]!));
+  F("every", "1"); F("give", "2"); F("back", "1"); v.input("of:rw:grid:lv:0:name", "Silver"); v.input("of:rw:grid:lv:0:from", "100"); v.input("of:rw:grid:lv:0:bonus", "10");
+  v.input("of:rw:grid:st:0:reward", "Coffee"); v.input("of:rw:grid:st:0:need", "2"); v.input("of:rw:grid:st:0:least", "3"); v.input("of:rw:grid:re:0:name", "Mug"); v.input("of:rw:grid:re:0:cost", "150"); v.act("of:rw:save");
+  assert.ok(D("rw_programme").includes(RK["rw_why_need"]!)); assert.deepEqual(R().programme, {}); v.input("of:rw:grid:st:0:need", "3"); v.input("of:rw:who", "tom"); assert.ok(D("rw_programme").includes(RK["rw_why_role"]!)); v.act("of:rw:save"); assert.deepEqual(R().programme, {}); v.input("of:rw:who", "jean"); v.act("of:rw:save"); assert.ok(D("rw_programme").includes(RK["rw_programme_saved"]!));
+  D("rw_till"); F("name", "Grace"); v.act("of:rw:join"); assert.ok(D("rw_till").includes(RK["rw_why_yes"]!)); F("yes", "yes"); v.act("of:rw:join"); D("rw_till"); const m = [...R().members.values()][0]!, sale = (x: string, ref = "") => { F("total", x); F("ref", ref); v.act("of:rw:sale"); return D("rw_till"); };
+  assert.ok(sale("49", "A1").includes("98 points given.")); assert.ok(sale("49", "A1").includes(RK["rw_why_twice"]!));      // 49 x 2; the same receipt once
+  assert.ok(sale("60").includes("120 points given.")); const h = sale("10"); assert.ok(h.includes("22 points given.") && h.includes("The stamp card is full: Coffee."));   // 98 + 120 reach Silver; 20 + 10%; the third stamp
+  assert.equal(R().balance(m.person, m.since), 240); const mug = R().programme.rewards![0]!.id; v.act(`of:rw:redeem:${mug}`); assert.equal(R().balance(m.person, m.since), 90); D("rw_till");
+  const [cup] = R().mine(m.person, m.since); v.act(`of:rw:use:${cup!.id}`); assert.ok(D("rw_till").includes(RK["rw_used"]!)); v.act(`of:rw:use:${cup!.id}`); assert.ok(D("rw_till").includes(RK["rw_why_voucher"]!));
+  F("backpart", "20"); v.act("of:rw:refund:A1"); assert.equal(R().balance(m.person, m.since), 50);                             // 20 of 49 back: 98 x 20 / 49 = 40
+  D("rw_programme"); F("give", "3"); v.act("of:rw:save"); assert.equal(R().programme.rewards![0]!.id, mug); assert.equal(R().programme.points!.give, 3);
+});
+test("LynkRewards' sample is labelled on every page, settles a please check, and hides figures below five members", () => {
+  const v = view(); v.act("of:rw:sample"); for (const p of RW_PAGES) { const h = v.draw("lynkrewards", p); assert.ok(h.includes(RK["rw_sample_on"]!), p); assert.ok(!/MISSING:|undefined|NaN/.test(h), `${p}: ${h.match(/MISSING:\w+|undefined|NaN/)?.[0]}`); }
+  assert.deepEqual(v.rw.R.checks.map((c) => c.why), ["many_sales", "own_sale"]); assert.ok(v.draw("lynkrewards", "rw_members").includes("Members: 6")); v.act("of:rw:fine:0"); v.act("of:rw:fine:1"); assert.ok(!v.draw("lynkrewards", "rw_members").includes(RK["rw_checks_rule"]!));
+  for (const p of ["ben", "daniel"]) v.rw.R.leave(p); assert.ok(v.draw("lynkrewards", "rw_members").includes(RK["rw_few_members"]!));
+});
+test("My rewards: a member's own page, offline nothing changes, leaving asks first", () => {
+  let on = true; const day = "2027-01-10", shops = rwSample(day, 100), M = new MyRewards({ t, icon: () => "", today: () => day, lang: () => "en", prefix: "mr:", online: () => on, money: (n) => `$${n / 100}` }, shops, "amina"), A = shops[0]!.R;
+  const h = M.html(); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|undefined|NaN/)?.[0]); assert.equal(M.points().length, 2); assert.equal(M.vouchers().length, 1); const had = A.balance("amina", day);
+  assert.equal(had, 219); assert.ok(h.includes("5 of 8 stamps") && h.includes("50 points run out after January 18, 2027."));   // 100, then Silver: 20 + 2, 120 + 12, 9, 6; less the 50 of the coffee
+  on = false; M.act("mr:get:cafe:coffee"); assert.ok(M.html().includes(RK["rw_why_offline"]!)); assert.equal(A.balance("amina", day), had); on = true; M.act("mr:get:cafe:coffee"); assert.equal(A.balance("amina", day), had - 50); assert.equal(M.vouchers().length, 2);
+  M.act("mr:joinfam:cafe"); assert.ok(M.html().includes("2 of 6 people")); M.act("mr:leavefam:cafe"); M.input("mr:cafe:to", "m0002"); M.input("mr:cafe:n", "٢٠"); const ben = A.balance("ben", day); M.act("mr:give:cafe"); assert.equal(A.balance("ben", day), ben + 20);
+  M.input("mr:cafe:day", "31"); M.input("mr:cafe:month", "02"); M.act("mr:birthday:cafe"); assert.ok(M.html().includes(RK["rw_why_day"]!)); M.input("mr:cafe:day", "29"); M.act("mr:birthday:cafe"); assert.equal(A.of("amina")!.birthday!.md, "02-29");
+  M.act("mr:club:cafe:month"); assert.ok(M.html().includes(RK["rw_club_sent"]!)); assert.equal(A.inClub("amina", day), false); M.act("mr:leave:cafe"); assert.ok(A.of("amina")); M.act("mr:leave:cafe"); assert.equal(A.of("amina"), undefined); assert.equal(M.points().length, 1);
 });
