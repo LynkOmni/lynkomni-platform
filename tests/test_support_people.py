@@ -60,6 +60,27 @@ class People(unittest.TestCase):
         self.p.billing.set_plan("vip", "lynkpos", "max"); self.p.register("vip", "RW"); h = self.s.open_conversation(self.kofi, "technical", account="vip")
         self.s._state(h, "in_progress"); self.s.resolve(h, "ana", True); self.assertTrue(self.q.may_rest("ana")); self.assertFalse(self.q.may_rest("ana", time.time() + R["rest"]["within"] * 60 + 5))
 
+    def test_a_changed_problem_waits_until_someone_practised_it(self):
+        ask = lambda: self.s.open_conversation(self.ama, "technical", issue="printer")
+        self.assertEqual(self.s.get(ask())["owner"], "ana"); self.assertEqual(self.q.fresh_for("ana"), [])
+        with self.assertRaises(ValueError): self.q.release(["printer", "no_such_problem"])
+        self.assertFalse(self.q.is_fresh("printer")); self.q.release(["printer"]); w = ask(); self.assertEqual(self.s.get(w)["owner_kind"], "queue")
+        with self.assertRaises(PermissionError): self.s.take_from_queue("ana", w)
+        self.assertEqual(self.s.get(self.conv())["owner"], "ana")                                                   # every other ticket still comes
+        with self.assertRaises(ValueError): self.q.sample_fresh("ana", "printer")
+        with self.assertRaises(PermissionError): self.q.write_sample("ana", "printer", "x")
+        self.q.write_sample("lea", "printer", "The printer stopped, call +233 20 000 1111"); self.assertEqual(self.q.fresh_for("lea"), []); self.assertEqual(self.q.fresh_for("ana"), [{"issue": "printer", "sample": True}])
+        a = self.q.sample_fresh("ana", "printer"); self.q.send_sample("ana", a, "Turn it off"); self.assertFalse(self.q.judge("lea", a, False))
+        with self.assertRaises(PermissionError): self.s.take_from_queue("ana", w)
+        b = self.q.sample_fresh("ana", "printer"); self.assertNotEqual(a, b); self.q.send_sample("ana", b, "Update the driver, then print a test page"); self.assertTrue(self.q.judge("lea", b, True))
+        self.s.take_from_queue("ana", w); self.assertEqual(self.s.get(w)["owner"], "ana"); self.assertEqual(self.s.get(ask())["owner"], "ana")
+        self.q.release(["printer"]); self.assertEqual(self.s.get(ask())["owner_kind"], "queue")                       # changed again: practised again
+
+    def test_only_someone_who_can_solve_it_takes_it_from_the_line(self):
+        self.s.set_available("ana", False); w = self.s.open_conversation(self.ama, "technical", issue="printer"); self.s.register_agent("newt", "support_agent", "technical", skills=["printing"])
+        with self.assertRaises(PermissionError): self.s.take_from_queue("newt", w)
+        self.s.take_from_queue("lea", w); self.assertEqual(self.s.get(w)["owner"], "lea")
+
     def test_blank_takes_out_everything_personal(self):
         self.assertEqual(blank("LOCASE-2101-7710-0042 @kofi.shop 4111 1111 1111 1111"), "… … …")
 
