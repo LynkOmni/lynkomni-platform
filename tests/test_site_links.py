@@ -51,6 +51,21 @@ class Registers(unittest.TestCase):
 
 @unittest.skipUnless(sync_playwright and os.path.isfile(DIST), "needs the browser and the built website")
 class EveryLinkLeadsSomewhere(unittest.TestCase):
+    def test_a_product_s_name_is_never_broken_in_two(self):
+        """Seven product pages said "LynkSuppor" and "t" on the next line on a computer (seen 2026-12-25)."""
+        with open(os.path.join(ROOT, "catalog", "products.v1.json"), encoding="utf-8") as f: pages = [p["page"] for p in json.load(f)["products"]]
+        broken = """() => { const h = document.querySelector('#screen h1'), n = h && h.querySelector('.lnm'); if (!n) return 'no name'; const r = document.createRange(); r.selectNodeContents(n); return r.getClientRects().length > 1 || n.getBoundingClientRect().width > h.getBoundingClientRect().width + 1 ? n.textContent : ''; }"""
+        with sync_playwright() as p:
+            br = p.chromium.launch(); bad = []
+            for w in (320, 390, 768, 1280, 1440):
+                pg = br.new_page(viewport={"width": w, "height": 900}, reduced_motion="reduce"); pg.goto("file://" + os.path.join(os.path.dirname(DIST), "full", "lynkomni-website.html")); pg.wait_for_selector("html[data-ready]", state="attached", timeout=60000)
+                for x in pages:
+                    pg.evaluate(GO, x); r = pg.evaluate(broken)
+                    if r: bad.append((w, x, r))
+                pg.close()
+            br.close()
+        self.assertEqual(bad, [])
+
     def test_every_link_on_every_built_page(self):
         built, every, redirects, gone = known_paths()
         bad, others = [], {}

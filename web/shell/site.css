@@ -52,6 +52,9 @@
 .ws-sechead.ws-row { flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; max-inline-size: none; }
 .ws-sec h2, .ws-sechead h2 { margin: 0; font: 800 clamp(26px, 4cqi, 44px)/1.12 var(--font-heading); overflow-wrap: anywhere; }
 .ws-display { margin: 0; font: 800 clamp(38px, 7cqi, 84px)/1.04 var(--font-heading); overflow-wrap: anywhere; }
+/* A product's name is never broken in two: it takes the size its own column has room for ("LynkEssential", the longest, fits). */
+.ws-producthero .ws-display { container-type: inline-size; }
+.ws-producthero .ws-display .lname { display: block; font-size: min(1em, 12cqi); line-height: 1.06; }
 .ws-lead { margin: 0; font-size: clamp(17px, 2cqi, 21px); line-height: 1.55; color: var(--text-secondary); overflow-wrap: anywhere; }
 .ws-eyebrow { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 6px 18px 6px 6px; border-radius: var(--radius-pill);
   background: var(--brand-subtle); border: 1px solid color-mix(in srgb, var(--brand-primary) 30%, transparent); color: var(--brand-ink); font: 600 16px/1.3 var(--font-heading); max-inline-size: 100%; }
