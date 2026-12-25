@@ -86,6 +86,12 @@ class Rian(unittest.TestCase):
         self.assertEqual((e["server"], e["payment"], e["profit"], e["margin_bp"]), (31250, 5700, 53050, 5894))
         self.assertTrue(all(R.earns(p)["ok"] for p in R.RIAN["selling"]["packs"])); self.assertFalse(R.earns({"questions": 100, "cents": 1000})["ok"])
 
+    def test_a_slow_reply_is_an_empty_try(self):
+        m = LocalModel(8080)
+        class Slow:
+            def open(self, *a, **k): raise TimeoutError
+        m.open = Slow(); self.assertEqual(m({"kind": "sum", "try": 2, "careful": True, "system": "", "user": ""}), "")
+
     def test_the_runner_calls_only_this_computer(self):
         self.assertTrue(LocalModel(8080).url.startswith("http://127.0.0.1:8080/"))
         for bad in ("8080/@evil.example", 80, 70000):

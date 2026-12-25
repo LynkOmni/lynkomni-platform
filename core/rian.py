@@ -259,13 +259,16 @@ def keep(job, kept=None):
 
 
 def _json(text):
-    """The first JSON object in a model's reply, or {}."""
-    i, j = text.find("{"), text.rfind("}")
-    try:
-        v = json.loads(text[i:j + 1]) if i >= 0 else {}
-    except ValueError:
-        v = {}
-    return v if isinstance(v, dict) else {}
+    """The last whole JSON object in a model's reply (notes may stand before it), or {}."""
+    j = text.rfind("}")
+    i = text.rfind("{", 0, j + 1)
+    while i >= 0:
+        try:
+            v = json.loads(text[i:j + 1])
+            return v if isinstance(v, dict) else {}
+        except ValueError:
+            i = text.rfind("{", 0, i)
+    return {}
 
 
 def _open(job):

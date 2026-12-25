@@ -126,7 +126,11 @@ export function riStart(question: string, docs: readonly { name: string; text: s
   const decimal = o.decimal ?? ".", kept = !!o.kept?.facts.length && o.kept.print === riPrint(ps, decimal);
   return { ok: true, state: "reading", question: question.trim(), decimal, passages: ps, left_out: ps.filter((p) => riOrdersIn(p.text)).map((p) => p.n), place, kept, read_to: 0, calls: 0, ms: 0, facts: kept ? o.kept!.facts.map((f) => ({ ...f })) : [], asks: null };
 }
-function riJson(text: string): Record<string, unknown> { const i = text.indexOf("{"), j = text.lastIndexOf("}"); try { const v: unknown = i >= 0 ? JSON.parse(text.slice(i, j + 1)) : {}; return v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : {}; } catch { return {}; } }
+function riJson(text: string): Record<string, unknown> {                       // the last whole object; notes may stand before it
+  const j = text.lastIndexOf("}");
+  for (let i = j < 0 ? -1 : text.lastIndexOf("{", j); i >= 0; i = i ? text.lastIndexOf("{", i - 1) : -1) { try { const v: unknown = JSON.parse(text.slice(i, j + 1)); return v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : {}; } catch { /* not a whole object yet */ } }
+  return {};
+}
 /** See before you use: what Crux would do, before anything starts or counts. */
 export function riPreview(question: string, docs: readonly { name: string; text: string }[], place: string, pack: RiPack | null = null): { ok: boolean; why: string | null; uses: number; left_after: number | null; documents: number; passages: number; left_out: number[]; flex: boolean } {
   const trial = pack ? { ...pack } : null, job = riStart(question, docs, place, { pack: trial }), paid = place === "lynkomni_server";
