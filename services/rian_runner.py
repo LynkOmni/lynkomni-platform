@@ -6,7 +6,7 @@ import json, urllib.request
 class LocalModel:
     retention = "zero"
 
-    def __init__(self, port=8080, max_tokens=700, timeout=900):
+    def __init__(self, port=8080, max_tokens=1200, timeout=900):
         if not isinstance(port, int) or not 1024 <= port <= 65535:
             raise ValueError("not a port of this computer")
         self.url = f"http://127.0.0.1:{port}/v1/chat/completions"
@@ -17,7 +17,7 @@ class LocalModel:
     def __call__(self, prompt):
         # the first try is the model's steadiest answer; later tries are drawn separately, so agreeing means something
         body = {"messages": [{"role": "system", "content": prompt["system"]}, {"role": "user", "content": prompt["user"]}],
-                "temperature": 0 if prompt["try"] == 0 else 0.7, "seed": 1000 + prompt["try"], "max_tokens": self.max_tokens * (3 if prompt["kind"] == "read" else 1),
+                "temperature": 0 if prompt["try"] == 0 else 0.5, "seed": 1000 + prompt["try"], "max_tokens": self.max_tokens * (2 if prompt["kind"] == "read" else 1),
                 "response_format": {"type": "json_object"}, "chat_template_kwargs": {"enable_thinking": False}}
         req = urllib.request.Request(self.url, json.dumps(body).encode("utf-8"), {"Content-Type": "application/json"})
         with self.open.open(req, timeout=self.timeout) as r:

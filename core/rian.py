@@ -150,11 +150,11 @@ def numbers_in(text, decimal="."):
 
 # ---- the exact sum ----
 def work_out(sum_text, known, allowed=()):
-    """The exact value of a sum with + - * / ( ), names from known, and only numbers that are register constants or in allowed. None when it is
+    """The exact value of a sum with + - * / ( ), up( ) and down( ) to a whole number, names from known, and only numbers that are register constants or in allowed. None when it is
     not such a sum, divides by nothing or names something unknown."""
     if not isinstance(sum_text, str) or len(sum_text) > D["sum_chars"]:
         return None
-    parts = re.findall(r"\s*([A-Z][0-9]+|[0-9]+(?:\.[0-9]+)?|[-+*/()])", sum_text)
+    parts = re.findall(r"\s*([A-Z][0-9]+|up|down|[0-9]+(?:\.[0-9]+)?|[-+*/()])", sum_text)
     if "".join(parts) != re.sub(r"\s+", "", sum_text) or not parts:
         return None
     ok = {Fraction(c) for c in D["constants"]} | set(allowed)
@@ -180,6 +180,11 @@ def work_out(sum_text, known, allowed=()):
                 raise ValueError
             take()
             return v
+        if t in ("up", "down"):
+            if peek() != "(":
+                raise ValueError
+            v = atom()
+            return Fraction(-((-v.numerator) // v.denominator) if t == "up" else v.numerator // v.denominator)
         if t in known:
             return known[t]
         if t[0].isdigit() and Fraction(t) in ok:
@@ -334,7 +339,7 @@ def take(job, reply, ms=0):
         for f in r.get("facts", []) if isinstance(r.get("facts"), list) else []:
             if len(job["facts"]) >= D["facts_max"] or not isinstance(f, dict) or not isinstance(f.get("name"), str):
                 continue
-            v = number(str(f.get("value", "")), job["decimal"])
+            v = _one_number(str(f.get("value", "")), job["decimal"])
             p = _named(chunk, f.get("passage"), lambda p: v in numbers_in(p["text"], job["decimal"])) if v is not None else None
             if p is None:
                 continue                                                     # not in the document: never kept
@@ -344,6 +349,8 @@ def take(job, reply, ms=0):
         job["read_to"] += D["chunk_passages"]
         if job["read_to"] >= len(_open(job)):
             job["state"] = "working"
+            if not job["facts"]:
+                job["facts"] = _own_reading(job)
     else:
         a = next(a for a in job["asks"] if a["outcome"] is None)
         a["tries"].append(_try_sum(job, r) if a["kind"] == "number" else _try_words(job, r))
@@ -361,6 +368,27 @@ def take(job, reply, ms=0):
     return job
 
 
+def _one_number(text, decimal):
+    """The number in "230,000 RWF" or "25 %"; None when a text holds none or several."""
+    v = number(text, decimal)
+    if v is None:
+        found = numbers_in(text, decimal)
+        v = found[0] if len(found) == 1 else None
+    return v
+
+
+def _own_reading(job):
+    """When the model read no figure at all: every number of the passages, named by the line it stands in."""
+    out = []
+    for p in _near(job, {"ask": ""}):
+        for line in p["text"].split("\n"):
+            for v in numbers_in(line, job["decimal"]):
+                f = {"name": line[:120], "value": _plain(v), "passage": p["n"]}
+                if f not in out and len(out) < D["facts_max"]:
+                    out.append(f)
+    return out
+
+
 def _plain(v):
     """A fraction read from a document, written with a full stop as its decimal sign."""
     k = 0
@@ -371,12 +399,18 @@ def _plain(v):
     return "-" + t if v < 0 else t
 
 
+def _standing(job):
+    """The numbers a sum may write out: those of the question and of the passages shown with it."""
+    a = next(a for a in job["asks"] if a["outcome"] is None)
+    return numbers_in(job["question"], job["decimal"]) + [v for p in _near(job, a) for v in numbers_in(p["text"], job["decimal"])]
+
+
 def _try_sum(job, r):
     known = {f"F{i + 1}": Fraction(f["value"]) for i, f in enumerate(job["facts"])}
     s = r.get("sum") if isinstance(r.get("sum"), str) else ""
     if not s.strip():
         return {"key": "missing" if str(r.get("missing", "")).strip() else "bad"}
-    v = work_out(s, known, numbers_in(job["question"], job["decimal"]))
+    v = work_out(s, known, _standing(job))
     return {"key": f"{v.numerator}/{v.denominator}", "sum": s.strip()} if v is not None else {"key": "bad"}
 
 
@@ -398,19 +432,20 @@ def _try_words(job, r):
 
 
 def _settle(a):
-    """Answered when the first tries all gave the same result, or nearly all of the most tries did; unsure after the last try. Three of four
-    is not enough: on a real model that is where the confident mistakes were."""
+    """Answered once one result leads all the other tries together by lead (3 of 3, 4 of 5, 5 of 7); unsure once that can no longer happen.
+    Three of four is not enough: on a real model that is where the confident mistakes were."""
     count = {}
     for t in a["tries"]:
         if t["key"] != "bad":
             count[t["key"]] = count.get(t["key"], 0) + 1
     best = max(count, key=lambda k: count[k]) if count else None
-    if best is not None and count[best] >= (D["agree"] if len(a["tries"]) == count[best] else D["agree_mixed"]):
+    n, top = len(a["tries"]), count[best] if best is not None else 0
+    if 2 * top - n >= D["lead"]:
         if best == "missing":
             a.update(outcome="not_in_documents", why="missing")
         else:
             a.update(outcome="answered", why=None)
-    elif len(a["tries"]) >= D["tries_max"]:
+    elif 2 * top - n + D["tries_max"] - n < D["lead"]:
         a.update(outcome="unsure", why="tries_differ")
 
 

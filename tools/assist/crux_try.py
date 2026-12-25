@@ -46,7 +46,9 @@ def plain(model, task):
 def plain_right(task, text):
     v = R.number(str(R._json(text).get("answer", "")).rstrip("% "), ".")
     figures = [Fraction(e) for e in task["expect"] if e and e.replace(".", "").isdigit()]
-    return None if len(task["expect"]) > 1 else ("not in" in text.lower()) if task["expect"] == [None] else v is not None and same(figures[0], v)
+    if len(task["expect"]) > 1 or task["expect"] != [None] and not figures:
+        return None                                                          # two answers or one in words: read by a person
+    return ("not in" in text.lower()) if task["expect"] == [None] else v is not None and same(figures[0], v)
 
 
 def main(port, name, path):
@@ -73,7 +75,7 @@ def main(port, name, path):
         for a in ans["asks"]:
             print("   ", {k: a.get(k) for k in ("ask", "outcome", "value", "sum", "quote", "agreed", "tries")}, flush=True)
         print("    figures:", [(f["value"], f["name"], f["passage"]) for f in job["facts"]], "tries:", rows[-1]["tries"], flush=True)
-    for part in ("first", "new"):
+    for part in ("first", "second", "new"):
         ids = {t["id"] for t in tasks if t["set"] == part}
         print("SET", part, {v: sum(r["verdict"] == v for r in rows if r["id"] in ids) for v in ("right", "unsure", "wrong")}, "plain right", sum(bool(r["plain_right"]) for r in rows if r["id"] in ids))
     total = {v: sum(r["verdict"] == v for r in rows) for v in ("right", "unsure", "wrong")}

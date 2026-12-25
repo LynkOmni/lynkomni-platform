@@ -24,14 +24,20 @@ class Rian(unittest.TestCase):
         self.assertEqual([f["value"] for f in a["asks"][0]["facts"]], ["4850000", "3152500"])
 
     def test_tries_that_differ_are_unsure_and_missing_is_said(self):
-        a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1-F2"}', '{"sum":"F1"}', '{"sum":"F2"}']))["asks"][0]
+        a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1-F2"}', '{"sum":"F1+F2"}']))["asks"][0]                  # four results: a lead of three can no longer come
         self.assertEqual((a["outcome"], a["why"]), ("unsure", "tries_differ")); self.assertNotIn("value", a)
-        a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1"}', '{"sum":"F1"}', '{"sum":"F2"}']))["asks"][0]     # three of five: not enough
+        a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1"}', '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F2"}']))["asks"][0]     # three of six: not enough
         self.assertEqual(a["outcome"], "unsure")
         a = R.answer(self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1"}', '{"sum":"F1"}', '{"sum":"F1"}']))["asks"][0]
         self.assertEqual((a["outcome"], a["agreed"]), ("answered", 4))
         a = R.answer(self.go([PLAN, READ] + ['{"sum":"","missing":"rent"}'] * 3))["asks"][0]
         self.assertEqual(a["outcome"], "not_in_documents")
+
+    def test_whole_things_and_a_model_that_read_nothing(self):
+        known = {"F1": R.Fraction(152), "F2": R.Fraction(38)}
+        self.assertEqual([str(R.work_out(x, known, [R.Fraction(37), R.Fraction(15), R.Fraction(7)])) for x in ("up(F1 / F2)", "up(F1 / 37)", "down(15 / 7)")], ["4", "5", "2"])
+        a = R.answer(self.go([PLAN, '{"facts":[]}'] + ['{"sum":"F1 - F2"}'] * 3))["asks"][0]                  # LynkOmni lists the numbers itself
+        self.assertEqual((a["value"], a["facts"][0]["name"]), ("1697500", "Sales came to 4,850,000 RWF."))
 
     def test_a_job_goes_on_after_a_stop_in_power(self):
         replies = [PLAN, READ] + ['{"sum":"F1 - F2"}'] * 3
@@ -54,7 +60,7 @@ class Rian(unittest.TestCase):
         self.assertEqual(R.start("Q", DOCS, "lynkomni_server"), {"ok": False, "why": "pack_needed"})
         self.assertEqual(R.may_run("crux", "free_test_machine"), (False, "tests_only")); self.assertEqual(R.may_run("crux", "device"), (False, "too_weak"))
         pack = R.new_pack("crux_30")
-        job = self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1-F2"}', '{"sum":"F1"}', '{"sum":"F2"}'], "lynkomni_server", pack=pack)
+        job = self.go([PLAN, READ, '{"sum":"F1"}', '{"sum":"F2"}', '{"sum":"F1-F2"}', '{"sum":"F1+F2"}'], "lynkomni_server", pack=pack)
         self.assertEqual((R.left(pack), R.settle_pack(pack, job), R.left(pack)), (29, False, 30))            # nothing answered: given back
         with self.assertRaises(ValueError): R.settle_pack(pack, job)
         job = self.go([PLAN, READ] + ['{"sum":"F1"}'] * 3, "lynkomni_server", pack=pack)

@@ -11,7 +11,7 @@ jobs:
   crux:
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 300
     env: {MODEL_DIR: /home/runner/lynkrian}
     steps:
       - uses: actions/checkout@v7
