@@ -37,7 +37,7 @@ test("SCH-06 joined: every bill of 20 classes is in LynkInv once, with help take
   // 500 x 68,833 less 20 x 22,942 (33.33 % of 68,833, rounded down) = 34,416,500 - 458,840
   assert.equal(sum(inv.invoices.map((i) => i.total)), 33_957_660); assert.equal(inv.invoices.length, 500); assert.ok(!JSON.stringify(inv.invoices).includes("Hope Fund") && !/bursary/.test(JSON.stringify(inv.invoices)));
   kids.flat().forEach((l, i) => { if (i % 2 === 0) f.pay("off", `h${l}`, 30_000, "cash"); }); assert.equal(L.toInv("bur").pays, 250); assert.equal(L.toInv("bur").pays, 0);
-  assert.equal(sum(inv.invoices.map((i) => inv.open(i))), 33_957_660 - 7_500_000); assert.equal(sum(f.bills.map((b) => f.owed(b.id))), 26_457_660); assert.ok(f.bills.every((b) => b.invoice)); assert.equal(L.told.filter((x) => x.event === "FeeInvoiced").length, 500); assert.ok(!/Learner|g\d/.test(JSON.stringify(L.told)), "references only");
+  assert.equal(sum(inv.invoices.map((i) => inv.open(i))), 33_957_660 - 7_500_000); assert.equal(sum(f.bills.map((b) => f.owed(b.id))), 26_457_660); assert.ok(f.bills.every((b) => b.invoice)); assert.equal(L.told.filter((x) => x.event === "FeeInvoiced").length, 500); assert.ok(!/Learner|g\d/.test(JSON.stringify(L.told.map((x) => x.refs))), "references only");
 });
 
 test("SCH-07 joined: a payment that is only sent never reaches LynkInv; answered twice it arrives once, and what is over pays the next term", () => {
@@ -73,5 +73,5 @@ test("SCH-15 joined: LynkAcademy's results come back as proposed marks, a mended
 test("SCH-02 joined: checked in at the door through LynkAttend, 500 learners are present, and the rest wait for the teacher, never absent by themselves", () => {
   const { s, cls, kids, L } = world(20, 25), day = "2026-09-18"; let marked = 0; cls.forEach((k, i) => { const r = L.attended(`t${i}`, k, day, 1, kids[i]!.slice(0, 24).concat(kids[(i + 1) % 20]![0]!), "lynkattend"); marked += r.marked; assert.deepEqual(r.left, [kids[i]![24]]); });
   assert.equal(marked, 480); assert.equal(L.attended("t0", cls[0]!, day, 1, kids[0]!, "lynkattend").marked, 1, "the last one came late to the door"); assert.equal(L.attended("t1", cls[0]!, day, 2, kids[0]!, "lynkattend").why, "not_allowed");
-  assert.equal(sum(kids.flat().map((l) => s.here(l, day, day).absent)), 0); assert.equal(s.open(cls[1]!, day).length, 1); assert.ok(!/Learner/.test(JSON.stringify(L.told)));
+  assert.equal(sum(kids.flat().map((l) => s.here(l, day, day).absent)), 0); assert.equal(s.open(cls[1]!, day).length, 1); assert.deepEqual({ event: L.told[0]!.event, refs: L.told[0]!.refs }, { event: "LessonAttended", refs: { class: "Class 1", present: 24, absent: 0 } }); assert.ok(!/Learner/.test(JSON.stringify(L.told)) && kids.flat().every((l) => !JSON.stringify(L.told.map((x) => x.refs)).includes(`"${l}"`)), "counts, never a learner");
 });

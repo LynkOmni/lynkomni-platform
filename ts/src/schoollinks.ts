@@ -7,6 +7,7 @@ import type { LiveAcademy } from "./academylive.js";
 import type { LkInvoicer, LkRate } from "./propertylinks.js";
 import type { LiveFees } from "./schoolfees.js";
 import type { LiveSchool, ScRes } from "./schoollive.js";
+import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 const SLK = SCHOOL.links, slNo = (why: string): ScRes => ({ ok: false, why });
 /** LynkAcademy as LynkSchool sees it: the list of people, a result, and who was in a live class. Nothing else is read or written there. */
@@ -33,11 +34,12 @@ export function skAcademyFor(A: LiveAcademy, day: () => string): SkAcademy {
   };
 }
 
-export type SkTold = { event: "FeeInvoiced" | "ClassSynced" | "MarkProposed" | "LessonAttended"; refs: Record<string, string | number> };
+/** What the cloud writes (services/school.py linked). `ref` only keeps the same thing from being written twice; it never goes into an event. */
+export type SkTold = { ref: string; event: "FeeInvoiced" | "ClassSynced" | "MarkProposed" | "LessonAttended"; refs: Record<string, string | number> };   // as the contract holds them: counts, a class's own label and fingerprints, never a learner
 export class LiveSchoolLinks {
   sent: Record<string, { id: string; amount: number }> = {}; carried: string[] = []; told: SkTold[] = [];
   constructor(readonly s: LiveSchool, readonly f: LiveFees, private d: { inv?: LkInvoicer; academy?: SkAcademy; extra?: (learner: string) => number } = {}) {}
-  private tell(event: SkTold["event"], refs: SkTold["refs"]): void { this.told.push({ event, refs }); }
+  private tell(event: SkTold["event"], ref: string, refs: SkTold["refs"]): void { this.told.push({ ref, event, refs }); }
 
   // ---- fees become invoices ----
   /** The family's name on its invoices: the people the school may write to, or a grown learner. */
@@ -49,7 +51,7 @@ export class LiveSchoolLinks {
     for (const b of f.bills) {
       if (this.sent[b.id] || b.total <= 0) continue;
       const r = inv.bill({ customer: this.payer(b.family), currency: f.currency, text: `${this.s.learner(b.learner)!.name} · ${this.s.term(b.term)?.name ?? ""}`, amount: b.total, ref: b.id, rate }, by);
-      if (r.ok) { this.sent[b.id] = { id: r.id!, amount: b.total }; b.invoice = inv.number(r.id!); out.bills++; this.tell("FeeInvoiced", { bill: b.id, learner: b.learner, amount_minor: b.total, currency: f.currency }); } else out.left.push({ bill: b.id, why: r.why ?? "" });
+      if (r.ok) { this.sent[b.id] = { id: r.id!, amount: b.total }; b.invoice = inv.number(r.id!); out.bills++; this.tell("FeeInvoiced", b.id, { amount: b.total, currency: f.currency }); } else out.left.push({ bill: b.id, why: r.why ?? "" });
     }
     for (const p of f.pays) {
       if (p.state !== "confirmed" || this.carried.includes(p.id)) continue; const first = f.bills.find((b) => b.family === p.family && this.sent[b.id]), named = p.put.map((x) => (this.sent[x.bill] ? inv.number(this.sent[x.bill]!.id) : null));
@@ -68,14 +70,14 @@ export class LiveSchoolLinks {
       const cls = l.cls ?? ""; if (l.state === "applied") continue;
       const r = A.person({ id: l.id, name: l.name, adult: l.adult, unit: cls, extra: Math.ceil((this.d.extra?.(l.id) ?? 0) / 100), left: l.left?.day ?? null }); if (r === "new") out.added++; if (r === "changed") out.changed++; if (r !== "same" && cls) touched.add(cls);
     }
-    out.classes = touched.size; for (const c of touched) this.tell("ClassSynced", { class: c, learners: this.s.roll(c).length }); return out;
+    out.classes = touched.size; for (const c of touched) this.tell("ClassSynced", `${c}|${this.s.today()}|${out.added}|${out.changed}|${this.s.roll(c).length}`, { class: this.s.cls(c)!.name, learners: this.s.roll(c).length }); return out;
   }
   /** The results of a LynkAcademy quiz or exam for a piece of work, as proposed marks. Nothing is scaled, nobody is guessed. */
   results(by: string, work: string, course: string, lesson: string): ScRes & { proposed: number; none: string[] } {
     const out = { ok: true, proposed: 0, none: [] as string[] }, A = this.d.academy, w = this.s.works.find((x) => x.id === work); if (!A) return { ...out, ...slNo("not_joined") };
     if (!w || !this.s.cls(w.cls)?.subjects.some((x) => x.subject === w.subject && x.teacher === by)) return { ...out, ...slNo("not_allowed") };
     const got = this.s.roll(w.cls).map((l) => ({ l: l.id, r: A.result(l.id, course, lesson) })); if (got.some((x) => x.r && x.r.of !== w.max)) return { ...out, ...slNo("max_differs") };
-    for (const { l, r } of got) { if (!r) { out.none.push(l); continue; } const had = this.s.markOf(work, l); if (had?.state === "proposed" && had.points === r.points) continue; if (this.s.propose("lynkacademy", work, l, r.points).ok) { out.proposed++; this.tell("MarkProposed", { work, learner: l, from: "lynkacademy" }); } }
+    for (const { l, r } of got) { if (!r) { out.none.push(l); continue; } const had = this.s.markOf(work, l); if (had?.state === "proposed" && had.points === r.points) continue; if (this.s.propose("lynkacademy", work, l, r.points).ok) { out.proposed++; this.tell("MarkProposed", `${work}|${l}|${r.points}`, { class: this.s.cls(w.cls)!.name, proposal: shaHex(sha256(shaUtf8(`${work}|${l}|${r.points}`))) }); } }
     return out;
   }
 
@@ -83,7 +85,8 @@ export class LiveSchoolLinks {
   /** Those who were in a live class, or checked in through LynkAttend, are marked present. Anyone else is left for the teacher. */
   attended(by: string, cls: string, day: string, part: number, there: readonly string[], source: (typeof SLK.register.sources)[number]): ScRes & { marked: number; left: string[] } {
     const out = { ok: true, marked: 0, left: [] as string[] }, here = new Set(there); if (!(SLK.register.sources as readonly string[]).includes(source)) return { ...out, ...slNo("not_allowed") };
-    for (const l of this.s.open(cls, day, part)) { if (!here.has(l)) { out.left.push(l); continue; } const r = this.s.tick(by, cls, day, l, "present", "", part); if (!r.ok) return { ...out, ...slNo(r.why ?? "") }; out.marked++; this.tell("LessonAttended", { class: cls, learner: l, day, from: source }); }
+    for (const l of this.s.open(cls, day, part)) { if (!here.has(l)) { out.left.push(l); continue; } const r = this.s.tick(by, cls, day, l, "present", "", part); if (!r.ok) return { ...out, ...slNo(r.why ?? "") }; out.marked++; }
+    if (out.marked) { const m = Object.values(this.s.session(cls, day, part)?.ticks ?? {}).map((x) => x.at(-1)?.mark); this.tell("LessonAttended", `${cls}|${day}|${part}|${m.length}`, { class: this.s.cls(cls)!.name, present: m.filter((x) => x === "present" || x === "late").length, absent: m.filter((x) => x === "absent").length }); }
     return out;
   }
   liveClass(by: string, cls: string, day: string, part: number, live: string): ReturnType<LiveSchoolLinks["attended"]> { const t = this.d.academy?.there(live); return t ? this.attended(by, cls, day, part, t, "lynkacademy") : { ...slNo(this.d.academy ? "not_open" : "not_joined"), marked: 0, left: [] }; }
