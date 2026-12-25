@@ -84,3 +84,4 @@
 .bc button:focus-visible, .bc input:focus-visible, .bc select:focus-visible, .bc summary:focus-visible, .bc textarea:focus-visible { outline: 3px solid var(--brand-primary); outline-offset: 2px; }
 .bc-more summary::after, .bc-again::after { content: ""; inline-size: 8px; block-size: 8px; margin-inline-start: auto; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); flex: none; } .bc-more[open] > summary::after, .bc-again[aria-expanded="true"]::after { transform: rotate(-135deg) translateY(-2px); } .bc-more summary { gap: 12px; }
 .bc-free { font: 700 14px var(--font-heading); color: var(--brand-ink); }
+.bc-shop { display: flex; align-items: center; gap: 12px; } .bc-shop > div:last-child { display: grid; gap: 2px; min-inline-size: 0; overflow-wrap: anywhere; } .bc-chat { min-inline-size: 0; }

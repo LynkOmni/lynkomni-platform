@@ -6,26 +6,30 @@ import { BOOKFIND } from "./bookfind.generated.js";
 import { BOOKINGS } from "./bookings.generated.js";
 import { bkDate, bkDay } from "./booklive.js";
 import type { Bk, BkAsk, BkQuote } from "./booklive.js";
+import { prepareSend, threadHtml } from "./chatview.js";
+import type { ChatLook, ChatMsg } from "./chatview.js";
+import type { ChatRegister } from "./chat.js";
 import { bfMessage, bfRead, bfService } from "./bookfind.js";
 import type { BfAsk, BfBroken, BfListing, BfNeed, BfPlan, BfRow, BfSign, BfSort, BfSvc, LiveFind } from "./bookfind.js";
 import { noticeHtml } from "./errorbox.js";
 import { menuOrder } from "./navigation.js";
 import { qrSvg } from "./qr.js";
 
-export type BcPlace = { at: "home" } | { at: "results" } | { at: "item"; id: string } | { at: "ticket"; id: string } | { at: "mine" } | { at: "late"; id: string } | { at: "alerts" } | { at: "plan" } | { at: "message" };
+export type BcPlace = { at: "home" } | { at: "results" } | { at: "shop"; id: string } | { at: "chat"; id: string } | { at: "item"; id: string } | { at: "ticket"; id: string } | { at: "mine" } | { at: "late"; id: string } | { at: "alerts" } | { at: "plan" } | { at: "message" };
 export interface BcState {
   place: BcPlace; text: string; most: string; ask: BfAsk; more: boolean; /** The search is open on the results page. */ again: boolean; /** The picked time on the open page. */ pick: BkAsk | null;
   alertAt: string; alertWhy: string; cancelling: boolean; moving: boolean; lateMin: number; parts: BfSvc[]; plan: BfPlan | null; planned: { ids: string[]; until: number } | null;
-  msg: string; signs: BfSign[] | null; told: { level: "success" | "info" | "warning"; text: string } | null; notified: Set<string>;
+  msg: string; signs: BfSign[] | null; /** The messages about each booking, drawn by the shared chat part. */ chats: Record<string, { from: "business" | "me"; text: string; t: number; waits?: boolean }[]>; draft: string; warn: string[]; details: string; /** The business whose own page this is, by its handle; its own page costs it no commission. */ shop: string; told: { level: "success" | "info" | "warning"; text: string } | null; notified: Set<string>;
 }
 export interface BcWorld { F: LiveFind; me: string; online: boolean; decimals: number; currency: string; /** The person's own ticket codes, kept on their device. */ codes: ReadonlyMap<string, string>; /** Price alerts are in the person's LynkBooking Pass (services/billing.py). */ alerts: boolean; /** Whether a partner's service is switched on where the person is. */ open: (svc: BfSvc) => boolean }
-export interface BcLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string; locale: string; money: (n: number, cur?: string) => string; num: (n: number, d?: number) => string; amountHint: string }
+export interface BcLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string; locale: string; money: (n: number, cur?: string) => string; num: (n: number, d?: number) => string; amountHint: string; chat: ChatLook; reg: ChatRegister; /** A business's own logo, or its placeholder. */ logo: (name: string) => string }
 /** What the host does: ask the provider, or write the event of a step the person took. */
-export type BcAsked = { do: "pay"; booking: string } | { do: "booked" | "cancelled" | "changed"; booking: string } | null;
+export type BcAsked = { do: "pay"; booking: string } | { do: "booked" | "cancelled" | "changed" | "came"; booking: string } | null;
 
-export const bcStart = (): BcState => ({ place: { at: "home" }, text: "", most: "", ask: { svc: "", date: "", nights: 1, guests: 1, max: null, needs: [], sort: "best" }, more: false, again: false, pick: null, alertAt: "", alertWhy: "", cancelling: false, moving: false, lateMin: 0, parts: ["hotel", "transfer", "tour"], plan: null, planned: null, msg: "", signs: null, told: null, notified: new Set() });
+export const bcStart = (): BcState => ({ place: { at: "home" }, text: "", most: "", ask: { svc: "", date: "", nights: 1, guests: 1, max: null, needs: [], sort: "best" }, more: false, again: false, pick: null, alertAt: "", alertWhy: "", cancelling: false, moving: false, lateMin: 0, parts: ["hotel", "transfer", "tour"], plan: null, planned: null, msg: "", signs: null, chats: {}, draft: "", warn: [], details: "", shop: "", told: null, notified: new Set() });
 export const bcAddress = (S: BcState): string => {
   const p = S.place, path = S.ask.svc ? bfService(S.ask.svc)!.path : "";
+  if (p.at === "shop") return `/${p.id}/booking`;
   return p.at === "home" ? "/booking" : p.at === "results" ? `/booking${path || "?step=results"}` : p.at === "item" ? "/booking?step=pick" : `/booking?step=${p.at}`;
 };
 
@@ -43,7 +47,7 @@ export const bcMine = (w: BcWorld): Bk[] => w.F.book.bookings.filter((b) => b.cu
 const ahead = (w: BcWorld, b: Bk): boolean => b.to > w.F.book.now() && ["held", "asked", "confirmed", "checked_in"].includes(b.state);
 const headHtml = (L: BcLook, word: string, back = true): string => `<div class="bc-head">${back ? `<button type="button" class="bc-back" data-act="bc:back" aria-label="${L.esc(L.t("back"))}">${L.icon("ui-arrow-left")}</button>` : ""}<h1>${L.esc(word)}</h1></div>`;
 const facts = (L: BcLook, l: BfListing): string => {
-  const s = l.stars.n >= BOOKFIND.find.stars_from && l.stars.tenths !== null ? L.t("bc_reviews", { stars: L.num(l.stars.tenths / 10, 1), n: L.num(l.stars.n) }) : L.t("bc_reviews_new");
+  const s = l.stars.n >= BOOKFIND.find.stars_from && l.stars.tenths !== null ? L.t("bc_reviews", { n: L.num(l.stars.tenths / 10, 1), total: L.num(l.stars.n) }) : L.t("bc_reviews_new");
   return [s, ...(l.metres === null ? [] : [L.t("bc_away", { n: L.num(l.metres / 1000, 1) })])].join(" · ");
 };
 const rowHtml = (L: BcLook, w: BcWorld, r: BfRow, S: BcState): string => {
@@ -78,9 +82,20 @@ function resultsHtml(S: BcState, w: BcWorld, L: BcLook): string {
   const head = `${headHtml(L, svc ? t(`bc_s_${svc}`) : t("bc_everything"))}<div class="bc-ask0"><button type="button" class="bc-again" aria-expanded="${S.again}" data-act="bc:again"><span>${esc(t("bc_understood", { what: readBack(S, L) }))}</span></button>${S.again ? formHtml(S, w, L) : ""}</div>`;
   if (gate && "partner_only" in gate && !w.open(gate.id)) return head + (S.notified.has(gate.id) ? noticeHtml(t, { level: "success", text: t("done") }) : noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: `bc:notify:${gate.id}` } }));
   const all = w.F.find(S.ask), rows = all.rows.filter((r) => r.listing.source === "direct" || w.open(r.listing.svc)), paid = all.paid.slice(0, 1);
-  const how = `<details class="bc-more"><summary>${esc(t("bc_how_order"))}</summary><ol class="bc-how">${["bc_how_1", "bc_how_2", "bc_how_3", "bc_how_4", "bc_how_5"].map((k) => `<li>${esc(t(k, { n: L.num(BOOKFIND.find.stars_from) }))}</li>`).join("")}</ol></details>`;
+  const how = `<details class="bc-more"><summary>${esc(t("bc_how_order"))}</summary><p>${esc(t("bc_order_rule"))}</p><p>${esc(t("bc_how_2", { n: L.num(BOOKFIND.find.stars_from) }))}</p></details>`;
   if (!rows.length && !paid.length) return `${head}${noticeHtml(t, { level: "info", text: t("bc_none"), how: t("bc_none_how") })}`;
   return `${head}<p class="bc-sub">${esc(t("bc_found_n", { n: L.num(rows.length) }))}</p>${paid.length ? `<section class="bc-paid"><h2 class="bc-g">${esc(t("bc_advert"))}</h2><ul class="bc-list">${paid.map((r) => rowHtml(L, w, r, S)).join("")}</ul></section>` : ""}<ul class="bc-list">${rows.map((r) => rowHtml(L, w, r, S)).join("")}</ul>${how}`;
+}
+
+// ---- a business's own page: everything it takes bookings for, and nothing else
+function shopHtml(S: BcState, w: BcWorld, L: BcLook, handle: string): string {
+  const { t, esc } = L, all = w.F.listings.filter((l) => l.handle === handle), first = all[0], date = S.ask.date || today(w); if (!first) return resultsHtml(S, w, L);
+  const row = (l: BfListing): string => {
+    const r = w.F.on(l, date, S.ask), price = !r ? "" : r.quote.total ? `<strong>${esc(L.money(r.quote.total, r.quote.currency))}</strong><span class="bc-sub">${esc(t("bc_full_price"))}</span>` : `<span class="bc-free">${esc(t("bc_free"))}</span>`;
+    return `<li class="bc-row"><button type="button" class="bc-open" data-act="bc:item:${esc(l.id)}~${date}"><span class="bc-ic">${L.icon(bfService(l.svc)!.icon)}</span><span class="bc-txt"><strong>${esc(t(`bc_s_${l.svc}`))}</strong><span class="bc-when">${esc(r ? moment(L, w, r.from, l.service) : t("bc_none"))}</span></span><span class="bc-price">${price}</span></button></li>`;
+  };
+  return `${headHtml(L, first.name)}<div class="bc-shop">${L.logo(first.name)}<div><span dir="ltr">@${esc(handle)}</span>${first.checked ? `<span class="bc-ok">${L.icon("ui-check")}${esc(t("bc_checked"))}</span>` : ""}<span class="bc-sub">${esc(facts(L, first))}</span></div></div>
+    <ul class="bc-list" data-order="alpha" data-menu="booking-shop">${menuOrder(all.map((l) => ({ id: l.id, label: t(`bc_s_${l.svc}`), l })), L.lang).map((x) => row(x.l)).join("")}</ul>`;
 }
 
 // ---- one place, its times, its seats and its full price
@@ -106,7 +121,7 @@ function itemHtml(S: BcState, w: BcWorld, L: BcLook, id: string): string {
   const s = w.F.book.service(l.service)!, q = S.pick ? w.F.book.quote(l.service, S.pick) : null, no = S.pick ? w.F.book.can(l.service, S.pick, w.me) : null, first = today(w);
   const days = Array.from({ length: 60 }, (_, i) => ({ v: bkDay(first, i), w: i ? day(L, bkDay(first, i)) : `${t("bo_today")}, ${day(L, first)}` }));
   const go = q && typeof q !== "string" && no === null ? `<div class="bc-buy">${priceHtml(L, w, q, l.service)}<div class="bc-acts">${btn(L, "pay", t(q.total ? "bc_pay_now" : "bc_book"), "primary", w.online ? " data-wait" : ` disabled data-why="${esc(t("bc_offline"))}"`)}${s.cash && !q.deposit && q.total ? btn(L, "there", t("bc_pay_place"), "secondary", w.online ? " data-wait" : ` disabled data-why="${esc(t("bc_offline"))}"`) : ""}</div></div>` : S.pick || isNights(l) ? noticeHtml(t, { level: "info", text: t("bo_nothing_free") }) : "";
-  return `${headHtml(L, l.name)}<div class="bc-hero" aria-hidden="true">${L.icon(bfService(l.svc)!.icon)}</div><p class="bc-facts"><span class="bc-ok">${L.icon("ui-check")}${esc(t("bc_checked"))}</span> <span>${esc(facts(L, l))}</span></p>
+  return `${headHtml(L, l.name)}<div class="bc-hero" aria-hidden="true">${L.icon(bfService(l.svc)!.icon)}</div><p class="bc-facts"><span class="bc-ok">${L.icon("ui-check")}${esc(t("bc_checked"))}</span> <span>${esc(facts(L, l))}</span></p>${S.shop || w.F.listings.filter((x) => x.handle === l.handle).length < 2 ? "" : `<div class="bc-acts">${btn(L, `shop:${l.handle}`, t("bc_all_of", { name: l.name }))}</div>`}
     ${l.needs.length ? `<ul class="bc-has">${menuOrder(l.needs.map((n) => ({ id: n as string, label: t(`bc_n_${n}`) })), L.lang).map((n) => `<li>${L.icon("ui-check")}<span>${esc(n.label)}</span></li>`).join("")}</ul>` : ""}
     <div class="bc-grid">${bcPick(L, "date", isNights(l) ? t("bo_first_night") : t("bc_day"), S.ask.date, days, "time_size")}${isNights(l) ? bcPick(L, "nights", t("bc_nights"), String(S.ask.nights), bcCount(L, BOOKFIND.find.nights_max), "time_size") : ""}${bcPick(L, "guests", t("bc_people"), String(S.ask.guests), bcCount(L, BOOKFIND.find.guests_max), "time_size")}</div>
     ${isNights(l) ? "" : timesHtml(S, w, L, l, "time", S.pick)}${seatsHtml(S, w, L)}${go}
@@ -126,16 +141,18 @@ function cardHtml(_S: BcState, w: BcWorld, L: BcLook, b: Bk): string {
 function ticketHtml(S: BcState, w: BcWorld, L: BcLook, id: string): string {
   const { t, esc } = L, B = w.F.book, b = B.get(id), l = b && bcListing(w, b); if (!b || !l || b.customer !== w.me) return mineHtml(S, w, L);
   const m = (n: number): string => L.money(n, b.quote.currency), code = w.codes.get(id), due = b.quote.total - B.paidIn(b), live = b.state === "confirmed", save = live ? w.F.cheaperNow(id) : 0;
+  const door = !(BOOKINGS.door.self_ways as readonly string[]).includes(B.service(b.service)!.way), early = B.now() < b.from - BOOKINGS.door.early_s;
+  const self = !live || door ? "" : early ? `<p class="bc-sub">${esc(t("bc_check_from", { time: moment(L, w, b.from - BOOKINGS.door.early_s, b.service) }))}</p>` : `<div class="bc-acts">${btn(L, `in:${id}`, t("bc_in"), "primary", w.online ? "" : ` disabled data-why="${esc(t("bc_offline"))}"`)}</div>`;
   const seats = b.seats.length ? `<p>${esc(t("bc_pick_seats"))}: <strong>${esc(b.seats.join(", "))}</strong></p>` : "";
-  const pay = b.state === "held" ? `${noticeHtml(t, { level: "info", text: t("bc_held", { time: clock(L, w, b.until!, b.service) }) })}${priceHtml(L, w, b.quote, b.service)}<div class="bc-acts">${btn(L, `paynow:${id}`, t("bc_pay_now"), "primary", w.online ? " data-wait" : ` disabled data-why="${esc(t("bc_offline"))}"`)}${B.service(b.service)!.cash && !b.quote.deposit ? btn(L, `therenow:${id}`, t("bc_pay_place")) : ""}</div>` : "";
+  const pay = b.state === "held" ? `${noticeHtml(t, { level: "info", text: t("bc_held", { n: L.num(Math.max(1, Math.ceil((b.until! - B.now()) / 60))) }) })}${priceHtml(L, w, b.quote, b.service)}<div class="bc-acts">${btn(L, `paynow:${id}`, t("bc_pay_now"), "primary", w.online ? " data-wait" : ` disabled data-why="${esc(t("bc_offline"))}"`)}${B.service(b.service)!.cash && !b.quote.deposit ? btn(L, `therenow:${id}`, t("bc_pay_place")) : ""}</div>` : "";
   const fee = live ? Math.min(B.feeNow(b), b.quote.total) : 0, back = Math.max(0, B.paidIn(b) - fee);
-  const cancel = S.cancelling ? `<div class="bc-ask">${noticeHtml(t, { level: fee ? "warning" : "info", text: fee ? t("bc_cancel_fee", { fee: m(fee), amount: m(back) }) : back ? t("bc_cancel_free", { amount: m(back) }) : t("bc_cancel_nothing") })}<div class="bc-acts">${btn(L, `cancel:${id}`, t("bc_cancel_yes"), "primary", " data-wait")}${btn(L, "keep", t("bc_keep"))}</div></div>` : "";
+  const cancel = S.cancelling ? `<div class="bc-ask"><h2 class="bc-g">${esc(t("bc_cancel"))}</h2>${noticeHtml(t, { level: fee ? "warning" : "info", text: fee ? t("bc_cancel_fee", { fee: m(fee) }) : t("bc_cancel_nothing"), ...(back ? { how: t("bc_cancel_free", { amount: m(back) }) } : {}) })}<div class="bc-acts">${btn(L, `cancel:${id}`, t("bo_cancel_booking"), "primary", " data-wait")}${btn(L, "keep", t("bc_keep"))}</div></div>` : "";
   const move = S.moving && !fee ? `<div class="bc-ask">${bcPick(L, "date", t("bc_day"), S.ask.date, Array.from({ length: 60 }, (_, i) => ({ v: bkDay(today(w), i), w: day(L, bkDay(today(w), i)) })), "time_size")}${isNights(l) ? (b.ask.date === S.ask.date ? "" : B.can(b.service, { ...b.ask, date: S.ask.date }, w.me) === null ? btn(L, `move:${id}~${S.ask.date}`, t("bc_change"), "primary", " data-wait") : noticeHtml(t, { level: "info", text: t("bo_nothing_free") })) : timesHtml({ ...S, ask: { ...S.ask, guests: b.guests } }, w, L, l, `moveto:${id}`, null)}</div>` : "";
   return `${headHtml(L, live || b.state === "checked_in" ? t("bc_ticket") : l.name)}<article class="bc-tkt"><header><strong>${esc(l.name)}</strong>${stateChip(L, b)}</header><p class="bc-big">${esc(moment(L, w, b.from, b.service))}</p><p class="bc-sub">${esc(`${t(`bc_s_${l.svc}`)} · ${t("bo_guests_n", { n: L.num(b.guests) })}`)}</p>${seats}
-    ${live && code ? `<div class="bc-qr">${qrSvg(code, t("bo_ticket_code"), esc)}</div><p class="bc-code" dir="ltr" aria-label="${esc(t("bo_ticket_code"))}">${esc(`${code.slice(0, 4)} ${code.slice(4)}`)}</p><p class="bc-sub">${esc(t("bc_ticket_how"))}</p>` : ""}
-    ${(live || b.state === "checked_in") && b.quote.total ? `<p>${esc(due > 0 ? t("bc_pay_there", { amount: m(due) }) : t("bc_paid", { amount: m(b.quote.total) }))}</p>` : ""}</article>${pay}${backHtml(w, L, b)}
+    ${live && code ? `<div class="bc-qr">${qrSvg(code, t("bo_ticket_code"), esc)}</div><p class="bc-code" dir="ltr" aria-label="${esc(t("bo_ticket_code"))}">${esc(`${code.slice(0, 4)} ${code.slice(4)}`)}</p><p class="bc-sub">${esc(t(door ? "bc_ticket_how" : "bc_ticket_desk"))}</p>` : ""}
+    ${(live || b.state === "checked_in") && b.quote.total ? `<p>${esc(due > 0 ? t("bc_pay_there", { amount: m(due) }) : t("bc_paid", { amount: m(b.quote.total) }))}</p>` : ""}</article>${self}${pay}${backHtml(w, L, b)}
     ${save ? noticeHtml(t, { level: "info", text: t("bc_cheaper", { amount: m(save) }), fix: { label: t("bc_cheaper_yes"), act: `bc:cheaper:${id}` } }) : ""}
-    ${live ? `${cancel || move || `<div class="bc-acts">${due > 0 && !b.coming ? btn(L, `coming:${id}`, t("bc_coming"), "primary") : ""}${fee ? "" : btn(L, "moving", t("bc_change"))}${btn(L, `late:${id}`, t("bc_late"))}${btn(L, "cancelling", t("bc_cancel"))}</div>${fee ? `<p class="bc-sub">${esc(t("bc_move_cost", { name: l.name }))}</p>` : ""}`}` : ""}`;
+    ${live ? `${cancel || move || `<div class="bc-acts">${due > 0 && !b.coming ? btn(L, `coming:${id}`, t("bc_coming"), "primary") : ""}${fee ? "" : btn(L, "moving", t("bc_change"))}${btn(L, `late:${id}`, t("bc_late"))}${btn(L, "cancelling", t("bo_cancel_booking"))}</div>${fee ? `<p class="bc-sub">${esc(t("bc_too_late"))}</p>` : ""}`}` : ""}${b.state === "held" ? "" : `<div class="bc-acts">${btn(L, `chat:${id}`, t("bc_write"))}</div>`}`;
 }
 function mineHtml(S: BcState, w: BcWorld, L: BcLook): string {
   const { t, esc } = L, all = bcMine(w), next = all.filter((b) => ahead(w, b)), past = all.filter((b) => !ahead(w, b)).reverse();
@@ -149,7 +166,7 @@ function lateHtml(S: BcState, w: BcWorld, L: BcLook, id: string): string {
   const { t, esc } = L, b = w.F.book.get(id), l = b && bcListing(w, b); if (!b || !l) return mineHtml(S, w, L);
   const gone = b.state === "cancelled", list = gone || S.lateMin ? w.F.broken(bcMine(w).map((x) => x.id), id, gone ? null : b.to + S.lateMin * 60) : [];
   const one = (x: BfBroken): string => { const p = w.F.book.get(x.booking)!, pl = bcListing(w, p); if (!pl) return "";
-    return `<li class="bc-card"><strong>${esc(pl.name)}</strong><span class="bc-sub">${esc(moment(L, w, p.from, p.service))}</span><p>${esc(x.why === "part_gone" ? t("bc_breaks_gone") : t("bc_breaks_close", { n: L.num(x.short_min) }))} ${esc(x.cost ? t("bc_move_cost", { name: pl.name }) : t("bc_move_free"))}</p>${x.cost ? "" : `<div class="bc-acts">${x.options.map((o) => btn(L, `fix:${x.booking}~${o.ask.session ?? o.ask.start ?? o.ask.date}`, t("bc_move_to", { time: moment(L, w, o.from, p.service) }))).join("")}</div>`}</li>`; };
+    return `<li class="bc-card"><strong>${esc(pl.name)}</strong><span class="bc-sub">${esc(moment(L, w, p.from, p.service))}</span><p>${esc(x.why === "part_gone" ? t("bc_breaks_gone") : t("bc_breaks_close", { n: L.num(x.short_min) }))} ${esc(x.cost ? t("bc_too_late") : t("bc_move_free"))}</p>${x.cost ? "" : `<div class="bc-acts">${x.options.map((o) => btn(L, `fix:${x.booking}~${o.ask.session ?? o.ask.start ?? o.ask.date}`, t("bc_move_to", { time: moment(L, w, o.from, p.service) }))).join("")}</div>`}</li>`; };
   return `${headHtml(L, l.name)}${gone ? "" : `<fieldset class="bc-times" data-order="fixed" data-why="time_size"><legend>${esc(t("bc_late_how"))}</legend>${[15, 30, 60, 120, 180].map((n) => `<button type="button" class="bc-time" aria-pressed="${S.lateMin === n}" data-act="bc:latemin:${n}">${esc(t("bc_late_min", { n: L.num(n) }))}</button>`).join("")}</fieldset>`}
     ${list.length ? `<h2 class="bc-g">${esc(t("bc_breaks"))}</h2><ul class="bc-list">${list.map(one).join("")}</ul>` : gone || S.lateMin ? noticeHtml(t, { level: "success", text: t("bc_late_fine") }) : ""}`;
 }
@@ -157,7 +174,7 @@ function lateHtml(S: BcState, w: BcWorld, L: BcLook, id: string): string {
 // ---- alerts, a whole trip, a message
 function alertsHtml(w: BcWorld, L: BcLook): string {
   const { t, esc } = L, list = w.F.alerts.filter((a) => a.who === w.me && (a.state === "on" || a.state === "told"));
-  return `${headHtml(L, t("bc_alerts"))}${list.length ? `<ul class="bc-list">${list.map((a) => { const l = w.F.listing(a.listing)!; return `<li class="bc-card"><strong>${esc(l.name)}</strong><span class="bc-sub">${esc(day(L, a.ask.date))}</span><p>${esc(a.told ? t("bc_alert_told", { amount: L.money(a.told.total, a.currency) }) : t("bc_alert_on", { amount: L.money(a.under, a.currency) }))}</p><div class="bc-acts">${btn(L, `item:${a.listing}~${a.ask.date}`, t("bc_open"), a.told ? "primary" : "secondary")}${a.told ? "" : btn(L, `stop:${a.id}`, t("bc_alert_stop"))}</div></li>`; }).join("")}</ul>` : `<div class="bc-empty">${L.icon("ui-bell")}<p>${esc(t("bc_alerts_none"))}</p>${btn(L, "go:home", t("bc_find"), "primary")}</div>`}`;
+  return `${headHtml(L, t("bc_alerts"))}${list.length ? `<ul class="bc-list">${list.map((a) => { const l = w.F.listing(a.listing)!; return `<li class="bc-card"><strong>${esc(l.name)}</strong><span class="bc-sub">${esc(day(L, a.ask.date))}</span><p>${esc(a.told ? t("bc_alert_told", { price: L.money(a.told.total, a.currency) }) : t("bc_alert_on", { price: L.money(a.under, a.currency) }))}</p><div class="bc-acts">${btn(L, `item:${a.listing}~${a.ask.date}`, t("bc_open"), a.told ? "primary" : "secondary")}${a.told ? "" : btn(L, `stop:${a.id}`, t("bc_alert_stop"))}</div></li>`; }).join("")}</ul>` : `<div class="bc-empty">${L.icon("ui-bell")}<p>${esc(t("bc_alerts_none"))}</p>${btn(L, "go:home", t("bc_find"), "primary")}</div>`}`;
 }
 function planHtml(S: BcState, w: BcWorld, L: BcLook): string {
   const { t, esc } = L, first = today(w), p = S.plan, open = BOOKFIND.services.filter((s) => w.F.listings.some((l) => l.svc === s.id) && !("partner_only" in s && !w.open(s.id)));
@@ -167,14 +184,31 @@ function planHtml(S: BcState, w: BcWorld, L: BcLook): string {
   const list = (x: readonly string[]): string => new Intl.ListFormat(L.locale, { type: "conjunction" }).format(x);
   return `${headHtml(L, t("bc_plan"))}${form}<section class="bc-plan-out" aria-live="polite">${p.rows.length ? `<p class="bc-mark">${L.icon("product-assist")}<span>${esc(t("bc_plan_mark"))}</span></p><ul class="bc-list">${p.rows.map((r) => rowHtml(L, w, r, S)).join("")}</ul><p class="bc-big">${esc(t("bc_plan_total", { amount: list(p.totals.map((x) => L.money(x.total, x.currency))) }))}</p>` : ""}${p.inside ? "" : noticeHtml(t, { level: "warning", text: t("bc_plan_over") })}${p.missing.length ? noticeHtml(t, { level: "info", text: t("bc_plan_missing", { list: list(p.missing.map((s) => t(`bc_s_${s}`))) }) }) : ""}${p.rows.length ? `<div class="bc-acts">${btn(L, "keepall", t("bc_plan_book"), "primary", w.online ? " data-wait" : ` disabled data-why="${esc(t("bc_offline"))}"`)}</div>` : ""}</section>`;
 }
-function messageHtml(S: BcState, L: BcLook): string {
+function bcMessageHtml(S: BcState, L: BcLook): string {
   const { t, esc } = L;
   return `${headHtml(L, t("bc_msg"))}<p>${esc(t("bc_msg_how"))}</p><label class="bc-f" for="msg"><span>${esc(t("bc_msg_it"))}</span><textarea id="msg" rows="4" data-in="bc:msg" data-unsaved="off" placeholder="${esc(t("bc_msg_eg"))}">${esc(S.msg)}</textarea></label><div class="bc-acts">${btn(L, "check", t("bc_msg_check"), "primary")}</div>
-    ${S.signs === null ? "" : S.signs.length ? `${noticeHtml(t, { level: "warning", text: t("bc_msg_bad"), how: S.signs.map((x) => t(`bc_m_${x}`)).join(" ") })}` : noticeHtml(t, { level: "info", text: t("bc_msg_good") })}<p class="bc-rule">${L.icon("ui-lock")}<span>${esc(t("bc_msg_rule"))}</span></p>`;
+    ${S.signs === null ? "" : S.signs.length ? `${noticeHtml(t, { level: "warning", text: t("bc_msg_bad"), how: `${[...new Set(S.signs.map((x) => t(`bc_m_${x}`)))].join(" ")} ${t("bc_r_how")}` })}` : noticeHtml(t, { level: "info", text: t("bc_msg_good") })}<p class="bc-rule">${L.icon("ui-lock")}<span>${esc(t("bc_r_how"))}</span></p>`;
+}
+/** The messages about one booking, by the shared chat part. A message that asks for money or leads away carries the plain note. */
+function bcChatHtml(S: BcState, w: BcWorld, L: BcLook, id: string): string {
+  const { t, esc } = L, b = w.F.book.get(id), l = b && bcListing(w, b); if (!b || !l) return mineHtml(S, w, L);
+  const list = S.chats[id] ?? [], note = (x: string): string => { const s = bfMessage(x); return s.length ? noticeHtml(t, { level: "warning", text: t(`bc_m_${s[0]!}`), how: t("bc_r_how") }) : ""; };
+  const msgs = list.map((m, i): ChatMsg => ({ id: `${id}-${i}`, author: m.from === "me" ? "customer" : "business", out: m.from === "me", text: m.text, at: m.t * 1000, state: m.waits ? (w.online ? "sent" : "queued") : "accepted", times: { written: m.t * 1000 }, ...(m.from === "me" ? {} : { from: { business: l.name, logoHtml: L.logo(l.name) }, noteHtml: note(m.text) }) }));
+  return `${headHtml(L, l.name)}<p class="bc-sub">${esc(`${t(`bc_s_${l.svc}`)} · ${moment(L, w, b.from, b.service)}`)}</p><p class="bc-rule">${L.icon("ui-lock")}<span>${esc(t("bc_chat_rule"))}</span></p>${list.length ? "" : `<p>${esc(t("msg_none"))}</p>`}<div class="bc-chat">${threadHtml(L.reg, L.chat, { id, kind: "business", title: l.name, side: "internal", msgs, online: w.online, queued: list.filter((m) => m.waits && !w.online).length, draft: S.draft, draftHint: t("bc_coming"), warning: S.warn, readerShowsSeen: true, act: "ch", ...(S.details ? { details: S.details } : {}) })}</div>`;
+}
+/** A tap in the chat part. Card numbers and codes are hidden before anything leaves the phone. */
+export function bcChat(S: BcState, w: BcWorld, L: BcLook, what: string, v = ""): void {
+  const id = S.place.at === "chat" ? S.place.id : ""; if (!id) return;
+  if (what === "edit") S.warn = []; else if (what === "details") S.details = S.details === v ? "" : v; else if (what === "closedetails") S.details = "";
+  else if (["send", "sendmasked", "attach", "record"].includes(what)) {
+    const r = prepareSend(L.reg, L.t, what === "attach" ? "photo.jpg" : what === "record" ? "voice-0-05.m4a" : S.draft); if (!r.text) return;
+    if (r.found.length && what !== "sendmasked") { S.warn = r.found; return; }
+    S.chats[id] = [...(S.chats[id] ?? []), { from: "me", text: r.text, t: w.F.book.now(), waits: true }]; S.warn = []; if (what.startsWith("send")) S.draft = "";
+  }
 }
 export function bcHtml(S: BcState, w: BcWorld, L: BcLook): string {
   const p = S.place, told = S.told ? noticeHtml(L.t, { level: S.told.level, text: S.told.text }) : "", off = w.online ? "" : noticeHtml(L.t, { level: "info", text: L.t("bc_offline") });
-  const body = p.at === "home" ? homeHtml(S, w, L) : p.at === "results" ? resultsHtml(S, w, L) : p.at === "item" ? itemHtml(S, w, L, p.id) : p.at === "ticket" ? ticketHtml(S, w, L, p.id) : p.at === "late" ? lateHtml(S, w, L, p.id) : p.at === "alerts" ? alertsHtml(w, L) : p.at === "plan" ? planHtml(S, w, L) : p.at === "message" ? messageHtml(S, L) : mineHtml(S, w, L);
+  const body = p.at === "home" ? homeHtml(S, w, L) : p.at === "results" ? resultsHtml(S, w, L) : p.at === "shop" ? shopHtml(S, w, L, p.id) : p.at === "chat" ? bcChatHtml(S, w, L, p.id) : p.at === "item" ? itemHtml(S, w, L, p.id) : p.at === "ticket" ? ticketHtml(S, w, L, p.id) : p.at === "late" ? lateHtml(S, w, L, p.id) : p.at === "alerts" ? alertsHtml(w, L) : p.at === "plan" ? planHtml(S, w, L) : p.at === "message" ? bcMessageHtml(S, L) : mineHtml(S, w, L);
   return `<div class="bc">${off}${told}${body}</div>`;
 }
 
@@ -188,7 +222,7 @@ function prepick(S: BcState, w: BcWorld): void {
 /** The same place taken again, for the pick the person made. */
 function hold(S: BcState, w: BcWorld, L: BcLook): string | null {
   const l = S.place.at === "item" ? w.F.listing(S.place.id) : undefined; if (!l || !S.pick || !w.online) return null;
-  const first = !w.F.book.bookings.some((b) => b.customer === w.me && b.service === l.service && b.state === "checked_in"), h = w.F.book.hold(l.service, S.pick, { customer: w.me, source: "lynkbooking", first });
+  const first = !w.F.book.bookings.some((b) => b.customer === w.me && b.service === l.service && b.state === "checked_in"), h = w.F.book.hold(l.service, S.pick, { customer: w.me, source: S.shop && l.handle === S.shop ? "own_link" : "lynkbooking", first });
   if (!h.ok) { S.told = { level: "warning", text: L.t("bo_why_full") }; prepick(S, w); return null; }
   return h.id!;
 }
@@ -197,8 +231,12 @@ export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<s
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), B = w.F.book; S.told = null;
   const go = (p: BcPlace): null => { S.place = p; S.cancelling = S.moving = false; return null; };
   const keep = (id: string, code?: string): void => { if (code) codes.set(id, code); };
+  if (k === "go") S.shop = "";
   if (k === "go") return go(v === "home" ? { at: "home" } : { at: v as "mine" });
-  if (k === "back") return go(S.place.at === "item" ? { at: "results" } : S.place.at === "ticket" || S.place.at === "late" ? { at: "mine" } : { at: "home" });
+  if (k === "shop") { S.shop = v; return go({ at: "shop", id: v }); }
+  if (k === "chat") return go({ at: "chat", id: v });
+  if (k === "in") { const r = B.selfIn(v, w.me); S.told = r.ok ? { level: "success", text: L.t("bc_in_done") } : { level: "warning", text: L.t(r.why === "over" ? "bo_why_past" : "bc_offline") }; return r.ok ? { do: "came", booking: v } : null; }
+  if (k === "back") return go(S.place.at === "chat" ? { at: "ticket", id: S.place.id } : S.place.at === "item" ? (S.shop ? { at: "shop", id: S.shop } : { at: "results" }) : S.place.at === "ticket" || S.place.at === "late" ? { at: "mine" } : { at: "home" });
   if (k === "svc") { S.ask = { ...S.ask, svc: v as BfSvc }; S.again = false; return go({ at: "results" }); }
   if (k === "say") {
     S.ask.max = S.most.trim() ? amount(S.most) : null;
@@ -243,7 +281,7 @@ export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<s
   if (k === "follow" && w.alerts) {
     const n = amount(S.alertAt); if (n === null) { S.alertWhy = L.t("bo_why_number"); return null; }
     const r = w.F.follow(w.me, v, { ...S.ask, svc: "" }, n), l = w.F.listing(v)!;
-    S.alertWhy = r.ok ? L.t("bc_alert_on", { amount: L.money(n, B.service(l.service)!.currency) }) : r.why === "cheap_now" ? L.t("bc_alert_cheap") : L.t("bo_why_number"); return null;
+    S.alertWhy = r.ok ? L.t("bc_alert_on", { price: L.money(n, B.service(l.service)!.currency) }) : r.why === "cheap_now" ? L.t("bc_alert_cheap") : L.t("bo_why_number"); return null;
   }
   if (k === "stop") { w.F.stop(v, w.me); return null; }
   if (k === "part") { const s = v as BfSvc; S.plan = null; S.parts = S.parts.includes(s) ? S.parts.filter((x) => x !== s) : [...S.parts, s].slice(0, BOOKFIND.plan.parts_max); return null; }

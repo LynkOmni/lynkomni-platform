@@ -463,6 +463,23 @@ export class LiveBooking {
     this.set(b, "checked_in", by);
     return { answer: "ok", booking: b.id, guests: b.guests, to_pay: Math.max(0, b.quote.total - this.paidIn(b)) };
   }
+  /** The person's name goes on a held place just before it is booked; how many one person may book is checked again for that name. */
+  nameHold(id: string, who: string): BkRes {
+    const b = this.get(id); if (!b) return bkRefuse("no_booking"); if (!who.trim()) return bkRefuse("customer"); if (!this.isHeld(b)) return bkRefuse("hold_over");
+    const f = this.fit(this.service(b.service)!, b.ask, who.trim(), b.id); if (typeof f === "string") return bkRefuse(f);
+    b.customer = who.trim(); return { ok: true, id };
+  }
+  /** The guest checks in on their own phone, where nobody checks tickets at a door. */
+  selfIn(id: string, who: string): BkRes {
+    const b = this.get(id);
+    if (!b || b.customer !== who) return bkRefuse("no_booking");
+    if (!(R.door.self_ways as readonly string[]).includes(this.service(b.service)!.way)) return bkRefuse("at_the_door");
+    if (b.state === "checked_in") return { ok: true, id };
+    if (b.state !== "confirmed" || b.clash) return bkRefuse("state");
+    if (this.now() < b.from - R.door.early_s) return bkRefuse("too_early");
+    if (this.now() >= b.to) return bkRefuse("over");
+    this.set(b, "checked_in", who); return { ok: true, id };
+  }
   /** Passing a ticket on to someone else, never above the price paid. The old code stops at once. */
   passOn(id: string, from: string, to: string, price: number): BkRes & { code?: string } {
     const b = this.get(id);

@@ -22,10 +22,10 @@ export class BookHouse {
   /** The labelled sample tickets an emulator offers in place of a real one: each goes through the real check. */
   samples: { code: string; word: string; guests: number }[] = [];
   private codes = new Map<string, string>(); private at: number | null = null;
-  constructor(private clock: () => number, zone: string, public currency: string, doors: { code: () => string; digest: (x: string) => string }, people: readonly { id: string; role: string }[], private emit: (e: BhEvent) => void) {
+  constructor(private clock: () => number, zone: string, public currency: string, doors: { code: () => string; digest: (x: string) => string }, people: readonly { id: string; role: string }[], private emit: (e: BhEvent) => void, sample = true) {
     this.B = new LiveBooking(people, () => this.now(), doors);
     this.place = this.B.addPlace("House", zone, "o1").id!; this.other = this.B.addPlace("Second house", zone, "o1").id!;
-    this.fill();
+    if (sample) this.fill();
   }
   now(): number { return this.at ?? this.clock(); }
   private zone(): string { return this.B.place(this.place)!.zone; }
@@ -35,7 +35,7 @@ export class BookHouse {
   private fill(): void {
     const B = this.B, by = "o1", start = this.clock(), day = bkDate(start, this.zone()), m = (h: number, min = 0): number => bkAt(day, h * 60 + min, this.zone()), cur = this.currency;
     this.at = m(7);
-    const unit = (name: string, kind: "person" | "room", fits = 1): string => B.addUnit({ place: this.place, name, kind, fits, by }).id!;
+    const unit = (name: string, kind: "person" | "room", fits = 1): string => B.addUnit({ place: this.place, name, kind, fits, by, ...(kind === "person" ? { hours: Array.from({ length: 7 }, () => [[480, 1080]] as [number, number][]) } : {}) }).id!;
     const p1 = unit("Nia", "person"), p2 = unit("Omar", "person"), rooms = [1, 2, 3].map((n) => unit(String(n), "room", 2));
     const sv = (name: string, x: Record<string, unknown>): string => B.addService({ place: this.place, name, currency: cur, price: 0, by, ...x } as Parameters<LiveBooking["addService"]>[0]).id!;
     const show = sv("bo_k_event", { way: "tickets", kind: "event", price: 1200, minutes: 90, no_show_bp: 0 }), tour = sv("bo_k_tour", { way: "tickets", kind: "tour", price: 800, minutes: 60 }), cls = sv("bo_k_class", { way: "class", kind: "class", price: 500, minutes: 45 });
@@ -90,13 +90,13 @@ export class BookHouse {
 
   // ---- the desk
   /** What can be booked at the desk right now, so nothing that is not free is ever offered. */
-  offers(guests: number): BhOffer[] {
-    const out: BhOffer[] = [], day = this.today();
+  offers(guests: number, day = this.today(), nights = 1): BhOffer[] {
+    const out: BhOffer[] = [], end = bkAt(bkDay(day, 1), 0, this.zone()), begin = bkAt(day, 0, this.zone());
     for (const s of this.B.services) {
       if (s.place !== this.place) continue;
-      if (["tickets", "seats", "class"].includes(s.way)) for (const x of this.B.sessions) { if (x.service === s.id && this.B.can(s.id, { session: x.id, guests }) === null) out.push({ key: x.id, service: s.id, word: s.name, ask: { session: x.id }, from: x.from, left: this.B.left(x.id).room, each: s.price }); }
-      if (s.way === "time") for (const t of this.B.free(s.id, day, guests).slice(0, 6)) out.push({ key: `${s.id}@${t}`, service: s.id, word: s.name, ask: { start: t }, from: t, left: null, each: s.price });
-      if (s.way === "nights" && this.B.can(s.id, { date: day, nights: 1, guests }) === null) out.push({ key: `${s.id}@${day}`, service: s.id, word: s.name, ask: { date: day, nights: 1 }, from: bkAt(day, s.enter, this.zone()), left: null, each: s.price });
+      if (["tickets", "seats", "class"].includes(s.way)) for (const x of this.B.sessions) { if (x.service === s.id && x.from >= begin && x.from < end && this.B.can(s.id, { session: x.id, guests }) === null) out.push({ key: x.id, service: s.id, word: s.name, ask: { session: x.id }, from: x.from, left: this.B.left(x.id).room, each: s.price }); }
+      if (s.way === "time" || s.way === "table") for (const t of this.B.free(s.id, day, guests)) out.push({ key: `${s.id}@${t}`, service: s.id, word: s.name, ask: { start: t }, from: t, left: null, each: s.price });
+      if (s.way === "nights" && this.B.can(s.id, { date: day, nights, guests }) === null) out.push({ key: `${s.id}@${day}`, service: s.id, word: s.name, ask: { date: day, nights }, from: bkAt(day, s.enter, this.zone()), left: null, each: s.price });
     }
     return out.sort((a, b) => a.from - b.from);
   }

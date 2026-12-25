@@ -22,7 +22,7 @@
   {"id": "class", "group": "everyday", "path": "/class", "way": "class", "icon": "ui-doc", "partner": null},
   {"id": "space", "group": "everyday", "path": "/space", "way": "thing", "icon": "ui-chart", "partner": null}
  ],
- "needs": ["step_free", "power", "wifi", "parking", "family", "women", "quiet", "pay_there"],
+ "needs": ["step_free", "power", "wifi", "parking", "family", "women", "quiet", "toilet", "sign_language", "pay_there"],
  "find": {
   "look_days": 14,
   "guests_max": 20,

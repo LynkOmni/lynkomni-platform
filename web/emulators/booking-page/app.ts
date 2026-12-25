@@ -10,13 +10,13 @@ import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { Country, EventLog, Words, appShortFooter, applyRoot, esc, fitToWidth, newId, pageWaiting, panelChange, panelHtml, randomBelow, stateButtons } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
-import { brandMark } from "../../../ts/src/brand.js";
+import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { LiveBooking, bkAt, bkDate, bkDay } from "../../../ts/src/booklive.js";
 import type { BkAsk, BkService } from "../../../ts/src/booklive.js";
 import { LiveFind, bfAmount, bfDigits, bfService } from "../../../ts/src/bookfind.js";
 import type { BfListing, BfNeed, BfSvc } from "../../../ts/src/bookfind.js";
 import { BOOKFIND } from "../../../ts/src/bookfind.generated.js";
-import { bcAct, bcAddress, bcHtml, bcInput, bcListing, bcStart } from "../../../ts/src/bookcust.js";
+import { bcAct, bcAddress, bcChat, bcHtml, bcInput, bcListing, bcStart } from "../../../ts/src/bookcust.js";
 import type { BcAsked, BcLook, BcState, BcWorld } from "../../../ts/src/bookcust.js";
 import { ScreenTrail, wireBrowserBar, wireSystemBack } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
@@ -25,13 +25,16 @@ import { payMove } from "../../../ts/src/personscan.js";
 import type { PayStep } from "../../../ts/src/personscan.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import { hintFor } from "../../../ts/src/hints.js";
+import { CHAT } from "../../../ts/src/chat.generated.js";
+import { chatToEnd, setChatPictures } from "../../../ts/src/chatview.js";
+import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/brandview.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const SAMPLES = ["home", "home_next", "results", "typed", "none", "choices", "soon", "nights", "seats", "table", "class", "full", "pay_review", "pay_waiting", "pay_done", "pay_failed", "held", "ticket", "ticket_place", "changing", "cancelling", "cancelled", "refunded", "cheaper", "mine", "mine_empty", "late", "late_breaks", "part_gone", "alerts", "alerts_empty", "alert_told", "plan", "plan_out", "plan_over", "plan_kept", "message", "message_bad", "message_good"] as const;
+const SAMPLES = ["home", "home_next", "results", "typed", "none", "choices", "soon", "nights", "seats", "table", "class", "full", "pay_review", "pay_waiting", "pay_done", "pay_failed", "held", "ticket", "ticket_place", "check_in", "checked_in", "chat", "own_page", "changing", "cancelling", "cancelled", "refunded", "cheaper", "mine", "mine_empty", "late", "late_breaks", "part_gone", "alerts", "alerts_empty", "alert_told", "plan", "plan_out", "plan_over", "plan_kept", "message", "message_bad", "message_good"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 let B: BcState = bcStart();
@@ -67,6 +70,7 @@ function town(): void {
   const plan = (rows: number, letters: string): string[] => Array.from({ length: rows }, (_, r) => [...letters].map((l) => `${r + 1}${l}`)).flat();
   const needs = (...n: BfNeed[]): { needs: BfNeed[] } => ({ needs: n });
   add("lakeview", "hotel", "Lake View Hotel", "stay", 65, { needs: [units("room", [2, 2, 4])], rule: "flexible", late_bp: 5000, no_show_bp: 10000 }, { metres: 1200, stars: { n: 212, tenths: 47 }, ...needs("pay_there", "power", "wifi", "step_free", "parking") });
+  for (const [k, svc, kind, price, n] of [["lakeview-table", "table", "table", 0, [2, 4, 4]], ["lakeview-hall", "space", "space", 40, [60]]] as const) add(k, svc, "Lake View Hotel", kind, price, { needs: [units(kind, n, [720, 1380])], minutes: 90, step: 30, rule: "flexible" }, { handle: "lakeview", metres: 1200, stars: { n: 212, tenths: 47 }, ...needs("pay_there", "step_free", "toilet") });
   add("hilltop", "hotel", "Hilltop Lodge", "stay", 42, { needs: [units("room", [2, 3])], rule: "standard", late_bp: 3000, no_show_bp: 10000 }, { metres: 4800, stars: { n: 96, tenths: 43 }, ...needs("pay_there", "wifi", "quiet", "family") });
   add("central", "hotel", "Central Rooms", "stay", 38, { needs: [units("room", [2, 2])], rule: "flexible" }, { metres: 700, stars: { n: 3, tenths: 50 }, paid_place: true, ...needs("pay_there", "wifi") });
   add("garden", "accommodation", "Garden Apartment", "stay", 55, { needs: [units("room", [4])], rule: "standard", late_bp: 5000 }, { metres: 2300, stars: { n: 58, tenths: 49 }, ...needs("wifi", "family", "power") });
@@ -87,16 +91,19 @@ function town(): void {
   for (const [k, i, n] of [["coach", 0, 5], ["cinema", 1, 9], ["rail", 0, 3]] as const) { const x = E.sessions.filter((y) => y.service === KEYS[k] && y.from >= bkAt(bkDay(day, 1), 0, zone))[i]; if (x?.seats) E.book(E.hold(x.service, { session: x.id, seats: x.seats.slice(2, 2 + n), guests: n }, { customer: "other", source: "front_desk" }).id ?? ""); }
 }
 const world = (): BcWorld => ({ F, me: ME, online: S.online, decimals: decimals(), currency: cur(), codes: CODES, alerts: S.tier !== "free", open: (svc) => { const p = bfService(svc)!; return !S.realUser || !p.partner || (C.pack().ready[p.partner]?.ok ?? false); } });
-const look = (): BcLook => ({ t, esc, icon: (id) => icon(id), lang: W.htmlLang(), locale: C.locale(), money: (n, c) => C.money(n, c), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), amountHint: hintFor("amount", t, W.htmlLang()) });
+const look = (): BcLook => ({ t, esc, icon: (id) => icon(id), lang: W.htmlLang(), locale: C.locale(), money: (n, c) => C.money(n, c), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), amountHint: hintFor("amount", t, W.htmlLang()), reg: CHAT, logo: (name) => avatarHtml({ name, shape: "square", size: "s" }),
+  chat: { t, icon, chip, clock: (at: number) => C.clock(at), ...(matchMedia("(prefers-reduced-motion: reduce)").matches ? { reducedMotion: true } : {}) } });
 const amount = (s: string): number | null => bfAmount(bfDigits(s).replace(/٫/g, ".").replace(/٬/g, ","), decimals());
 const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
 const ways = () => paymentOptions(C.pack(), C.pack().sample).filter((m) => m.id !== "cash").map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
 const address = (): string => (P.step ? "/booking?step=pay" : bcAddress(B));
+const site = (): string => (B.place.at === "shop" && !P.step ? "shop.lynkomni.com" : "lynkomni.com");
 
 /** The event of a step, without a name, a contact or a code. */
 function wrote(a: NonNullable<BcAsked>): void {
   const b = F.book.get(a.booking)!, kind = F.book.service(b.service)!.kind;
-  if (a.do === "booked") LOG.emit("BookingConfirmed", { booking_id: b.id, kind, starts_at: new Date(b.from * 1000).toISOString(), guests: b.guests, source: "lynkbooking", total: b.quote.total, currency: b.quote.currency }, "server");
+  if (a.do === "booked") LOG.emit("BookingConfirmed", { booking_id: b.id, kind, starts_at: new Date(b.from * 1000).toISOString(), guests: b.guests, source: b.source, total: b.quote.total, currency: b.quote.currency }, "server");
+  if (a.do === "came") LOG.emit("BookingCheckedIn", { booking_id: b.id }, "server");
   if (a.do === "cancelled") {
     LOG.emit("BookingCancelled", { booking_id: b.id, by: "customer", fee: b.fee, currency: b.quote.currency });
     if (b.owed_back) window.setTimeout(() => { const n = b.owed_back; if (S.fail || !n) return; F.book.refunded(b.id, n, `back-${b.id}`); LOG.emit("BookingRefunded", { booking_id: b.id, amount: n, currency: b.quote.currency }, "server"); draw(); }, 6000);   // the provider's own answer
@@ -126,7 +133,7 @@ function body(): string {
 }
 const nav = (["back", "forward"] as const).map((k) => `<button type="button" class="navb ${k === "back" ? "bk" : "fwd"}" id="${k === "back" ? "hBack" : "hFwd"}" data-hist="${k}"`);
 function page(): string {
-  return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`lynkomni.com${address()}`)}</span></div><div class="pbody"><div>${brandMark(DATA.brand.places, "web-header", S.dark, "plogo", 96)}</div>
+  return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`${site()}${address()}`)}</span></div><div class="pbody"><div>${brandMark(DATA.brand.places, "web-header", S.dark, "plogo", 96)}</div>
     <div class="pwait" data-wait-area data-shape="cards">${body()}</div>${appShortFooter(C)}</div>`;
 }
 type Copy = { B: BcState; P: typeof P };
@@ -136,9 +143,9 @@ function draw(): void {
   F.tick(); F.book.tick(); el.innerHTML = page();
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
-  const a = address() + JSON.stringify(B.place), out = document.getElementById("address"); if (out) out.textContent = `lynkomni.com${address()}`;
+  const a = address() + JSON.stringify(B.place), out = document.getElementById("address"); if (out) out.textContent = `${site()}${address()}`;
   if (a === shown) { const b = el.querySelector(".pbody"); if (b) b.scrollTop = was; }   // the same place keeps its scroll
-  shown = a; wireNotices(el);
+  shown = a; wireNotices(el); if (B.place.at === "chat") chatToEnd(el);
   pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the page waits well on a first open
   TRAIL?.seen(); BAR?.();
 }
@@ -146,6 +153,10 @@ function act(a: string): void {
   const [k = "", ...rest] = a.split(":"), v = rest.join(":");
   if (k === "notify") P.notified = true;
   if (k === "bc") { const r = bcAct(B, world(), v, look(), CODES, amount); if (r?.do === "pay") { P.booking = r.booking; P.step = "review"; P.at = 0; } else if (r) wrote(r); }
+  if (k === "ch") {
+    bcChat(B, world(), look(), rest[0] ?? "", rest.slice(1).join(":")); const id = B.place.at === "chat" ? B.place.id : "";
+    window.setTimeout(() => { if (S.online && (B.chats[id] ?? []).some((m) => m.waits)) { for (const m of B.chats[id]!) m.waits = false; if (B.place.at === "chat" && !(document.activeElement instanceof HTMLInputElement)) draw(); } }, 1200);   // the cloud alone accepts
+  }
   if (k === "pay") { if (v === "send") send(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { P.step = null; B.place = { at: "ticket", id: P.booking }; } }
   draw();
 }
@@ -171,6 +182,9 @@ function load(k: Sample): void {
     if (k === "refunded") F.book.refunded(id, F.book.get(id)!.owed_back, "back"); if (k === "cheaper") F.book.service(KEYS["lakeview"]!)!.price = unit(52);
   }
   if (k === "ticket_place") step(`ticket:${mine("grill", 1, false, 19 * 60)}`);
+  if (k === "check_in" || k === "checked_in") { const id = mine("airport", 0, true, undefined, 1); step(`ticket:${id}`); if (k === "checked_in") step(`in:${id}`); }
+  if (k === "chat") { const id = mine("lakeview", 2, true); B.chats[id] = [{ from: "business", text: t("bc_m_hello"), t: now() - 1200 }, { from: "me", text: t("bc_m_thanks"), t: now() - 900 }, { from: "business", text: t("bc_m_bad", { address: "pay-tickets.example/pay" }), t: now() - 60 }]; step(`chat:${id}`); }
+  if (k === "own_page") { B.ask.date = tomorrow; step("shop:lakeview"); }
   if (k === "mine") { mine("lakeview", 1, true); mine("walk", 2, false); mine("coach", 5, true); step(`cancel:${mine("concert", 6, true)}`); step("go:mine"); }
   if (k === "mine_empty") step("go:mine");
   if (k === "late" || k === "late_breaks" || k === "part_gone") { const id = mine("coach", 1, true, 10 * 60); mine("walk", 1, false, 14 * 60); mine("grill", 1, false, 19 * 60); if (k === "part_gone") F.book.cancel(id, "business", BY); step(`late:${id}`); if (k === "late_breaks") step("latemin:120"); }
@@ -185,9 +199,11 @@ function panel(): void {
   stateButtons($("#stateButtons"), SAMPLES, (k) => { load(k as Sample); panel(); draw(); });
 }
 function main(): void {
+  setChatPictures(DATA.brand.identity);
+  setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
   S.country = DATA.packOrder[0] ?? ""; load("home_next"); panel(); draw();
   TRAIL = new ScreenTrail<Copy>(HISTORY_RULES, {
-    address: () => `${address()}${"id" in B.place && !P.step ? `${address().includes("?") ? "&" : "?"}of=${B.place.id}` : ""}`, snapshot: () => structuredClone({ B, P }), restore: (c) => { B = c.B; Object.assign(P, c.P); draw(); },   // Back changes the place, never a booking
+    address: () => `${address()}${"id" in B.place && !P.step ? `${address().includes("?") ? "&" : "?"}of=${B.place.id}` : ""}`, snapshot: () => structuredClone({ B, P }), restore: (c) => { const { chats, notified } = B; B = { ...c.B, chats, notified, told: null }; Object.assign(P, c.P); draw(); },   // Back changes the place, never a booking
     view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
     flowOf: (a) => (/step=pay$/.test(a) ? "payment" : null),
   }, { device: "phone", keys: true });
@@ -200,8 +216,8 @@ function main(): void {
     else if (f.startsWith("bc:") && el.tagName === "SELECT" && bcInput(B, world(), f.slice(3), el.value)) draw();
   });
   $("#screen").addEventListener("toggle", (e) => { const d = e.target as HTMLDetailsElement; if (d.dataset["more"] === "1") B.more = d.open; }, true);
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("bc:") && el.tagName !== "SELECT") bcInput(B, world(), f.slice(3), el.value); });   // typing never redraws: nothing typed is lost
-  $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? "", k = e as KeyboardEvent; if (k.key === "Enter" && (f === "bc:text" || (f === "bc:most" && B.place.at !== "plan"))) { e.preventDefault(); act("bc:say"); } });
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f === "chat") B.draft = el.value; else if (f.startsWith("bc:") && el.tagName !== "SELECT") bcInput(B, world(), f.slice(3), el.value); });   // typing never redraws: nothing typed is lost
+  $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? "", k = e as KeyboardEvent; if (k.key === "Enter" && (f === "bc:text" || (f === "bc:most" && B.place.at !== "plan"))) { e.preventDefault(); act("bc:say"); } else if (k.key === "Enter" && f === "chat") { e.preventDefault(); act("ch:send"); } });
   $("#panel").addEventListener("change", (e) => { const was = S.country; if (panelChange(e.target as HTMLSelectElement, S, DATA, TIERS)) panel(); if (S.country !== was) load("home_next"); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);

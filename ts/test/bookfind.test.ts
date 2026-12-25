@@ -80,3 +80,7 @@ test("a lower price later is found only when changing is free", () => {
   const { B, F, id } = world(), h = B.hold(id["hotelA"]!, { date: "2027-01-20", nights: 2, guests: 2 }, { customer: "me", source: "lynkbooking" }); B.paid(h.id!, 10000, "p1");
   assert.equal(F.cheaperNow(h.id!), 0); B.service(id["hotelA"]!)!.price = 4000; assert.equal(F.cheaperNow(h.id!), 2000);       // 2 x 50.00 against 2 x 40.00
 });
+test("a message in any digits or script that leads away or asks for a number carries its sign", () => {
+  assert.deepEqual(["See you at 14:30, room 2.", "Your ticket: shop.lynkomni.com/track/x", "We open at 9.30 and close at 18.00", "It costs 2,500"].map((x) => bfMessage(x).length), [0, 0, 0, 0]);
+  assert.deepEqual(["Pay at pay-lynkomni.com/x", "lynkomni.com.pay-now.net", "Send it to 4111 1111 1111 1111", "IBAN DE89 3704 0044 0532 0130 00", "Write to me@mail.com", "Call +250 788 123 456", "٤١١١ ١١١١ ١١١١ ١١١١"].map((x) => bfMessage(x)[0]), ["link", "link", "card", "account", "email", "phone", "card"]);
+});
