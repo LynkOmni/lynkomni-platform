@@ -5823,7 +5823,7 @@
   "gr_delivery_rule": "Mesej disahkan hanya apabila rakan kongsi melaporkan bahawa ia telah sampai.",
   "gr_dom_failed": "Rekod tiada",
   "gr_dom_pending": "Menunggu semakan",
-  "gr_dom_verified": "Sudah diperiksa",
+  "gr_dom_verified": "Disemak",
   "gr_domain": "Domain",
   "gr_domains": "Domain penghantaran",
   "gr_domains_rule": "Rakan kongsi e-mel menyemak SPF, DKIM dan DMARC; hanya domain yang mempunyai ketiga-tiganya boleh menghantar.",
