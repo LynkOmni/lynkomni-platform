@@ -64,4 +64,5 @@ function roFile(got: (name: string, text: string) => void): void {
 const roLog = (): HTMLElement | null => document.querySelector<HTMLElement>(".rn-room .rn-log, .rn-room .rn-page"), roBack = (top: number): void => { const l = roLog(); if (l) l.scrollTop = top; };
 const roLast = (): HTMLElement | null => document.querySelector<HTMLElement>(".rn-room .rn-log .rn-in > :last-child");
 function roNear(): boolean { const foot = document.querySelector(".rn-room .rn-foot"), last = roLast(); return !!foot && !!last && last.getBoundingClientRect().bottom - foot.getBoundingClientRect().top < 220; }
-function roToNewest(): void { roLast()?.scrollIntoView({ block: "end" }); }
+/** A reply longer than what is on screen shows from its first line. */
+function roToNewest(): void { const last = roLast(), log = document.querySelector<HTMLElement>(".rn-body .rn-log"); last?.scrollIntoView({ block: log && last.offsetHeight > log.clientHeight - 24 ? "start" : "end" }); }
