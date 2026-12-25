@@ -73,7 +73,7 @@ export class ShowPart extends MpPart<SwState> {
   private seating: PlanPick | null = null;
   private picker(P: PlacePlan, took: ReadonlySet<string>, people: () => number): PlanPick {
     const old = this.seating, k = new PlanPick({ t: this.t, esc: (x) => this.e(x), num: (n) => this.num(n), money: (n) => this.money(n), act: "mp:pk", people, own_alone: !!this.lone() }, P, new Set(P.places().filter((x) => took.has(x.label)).map((x) => x.id)));
-    k.seats = this.S.seats; k.areas = this.areas; if (old) { k.zoom = old.zoom; k.whole = old.whole; k.note = old.note; } return (this.seating = k);
+    k.seats = this.S.seats; k.areas = this.areas; if (old) { k.zoom = old.zoom; k.note = old.note; } return (this.seating = k);
   }
   private areas = new Map<string, number>();
   /** An event's seats, chair places and standing places on one picture. */

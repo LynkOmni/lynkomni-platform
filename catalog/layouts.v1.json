@@ -1,0 +1,835 @@
+{
+ "$comment": "LynkLayout (locked as SEAT by the owner, 25 December 2026; project doc lynkomni-lynkbooking-plan-maker; blueprint 64.12.12). One shared part lays out seats, tables, beds, desks, stalls and bays for every service; no service draws its own. Run python3 tools/layouts_register.py after a change.",
+ "version": 1,
+ "name": "LynkLayout",
+ "view": "ts/src/planview.ts",
+ "rules": "ts/src/placeplan.ts",
+ "words": "pp_",
+ "which_first": [
+  "provider",
+  "user",
+  "lynklayout"
+ ],
+ "kinds": {
+  "cinema": {
+   "icon": "screen",
+   "ask": [
+    "n",
+    "price",
+    "wc",
+    "sofa"
+   ],
+   "start": {
+    "n": 120,
+    "wc": {
+     "one_in": 100
+    },
+    "sofa": false
+   },
+   "templates": [
+    {
+     "id": "standard",
+     "n": 120
+    },
+    {
+     "id": "small",
+     "n": 48
+    },
+    {
+     "id": "sofa",
+     "n": 80,
+     "sofa": true
+    },
+    {
+     "id": "large",
+     "n": 300
+    }
+   ]
+  },
+  "concert": {
+   "icon": "stage",
+   "least": 20,
+   "ask": [
+    "n",
+    "vip",
+    "vprice",
+    "price",
+    "wc",
+    "stand",
+    "side"
+   ],
+   "start": {
+    "n": 600,
+    "vip": {
+     "share_bp": 1200
+    },
+    "wc": {
+     "one_in": 100
+    },
+    "stand": true,
+    "side": true
+   },
+   "templates": [
+    {
+     "id": "mixed",
+     "n": 600
+    },
+    {
+     "id": "seated",
+     "n": 400,
+     "stand": false
+    },
+    {
+     "id": "club",
+     "n": 250,
+     "vip": 0,
+     "side": false
+    },
+    {
+     "id": "vip",
+     "n": 200,
+     "vip": 80,
+     "stand": false,
+     "side": false
+    }
+   ]
+  },
+  "theatre": {
+   "icon": "rows",
+   "ask": [
+    "n",
+    "price",
+    "wc",
+    "balc"
+   ],
+   "start": {
+    "n": 240,
+    "wc": {
+     "one_in": 100
+    },
+    "balc": true
+   },
+   "templates": [
+    {
+     "id": "balcony",
+     "n": 240
+    },
+    {
+     "id": "one",
+     "n": 120,
+     "balc": false
+    },
+    {
+     "id": "small",
+     "n": 50,
+     "balc": false
+    }
+   ]
+  },
+  "wedding": {
+   "icon": "round",
+   "private": true,
+   "ask": [
+    "n",
+    "shape",
+    "per",
+    "high",
+    "wc",
+    "dance",
+    "cake",
+    "music",
+    "food"
+   ],
+   "start": {
+    "n": 120,
+    "shape": "round",
+    "per": 10,
+    "high": 8,
+    "wc": {
+     "one_in": 100
+    },
+    "dance": true,
+    "cake": true,
+    "music": true,
+    "food": false
+   },
+   "templates": [
+    {
+     "id": "round",
+     "n": 120,
+     "per": 10
+    },
+    {
+     "id": "long",
+     "n": 96,
+     "per": 12,
+     "shape": "long"
+    },
+    {
+     "id": "ceremony",
+     "n": 100,
+     "shape": "rows"
+    },
+    {
+     "id": "small",
+     "n": 40,
+     "per": 8,
+     "high": 6
+    },
+    {
+     "id": "grand",
+     "n": 300,
+     "per": 10,
+     "high": 14,
+     "food": true
+    }
+   ]
+  },
+  "birthday": {
+   "icon": "cake",
+   "private": true,
+   "ask": [
+    "n",
+    "shape",
+    "per",
+    "wc",
+    "dance",
+    "cake",
+    "music",
+    "food",
+    "play"
+   ],
+   "start": {
+    "n": 40,
+    "shape": "long",
+    "per": 10,
+    "wc": {
+     "one_in": 100
+    },
+    "dance": false,
+    "cake": true,
+    "music": true,
+    "food": true,
+    "play": true
+   },
+   "templates": [
+    {
+     "id": "children",
+     "n": 24,
+     "per": 8
+    },
+    {
+     "id": "family",
+     "n": 40,
+     "per": 10,
+     "shape": "round",
+     "play": false
+    },
+    {
+     "id": "dance",
+     "n": 60,
+     "per": 6,
+     "shape": "round",
+     "dance": true,
+     "play": false
+    }
+   ]
+  },
+  "conference": {
+   "icon": "long",
+   "ask": [
+    "n",
+    "sit",
+    "per",
+    "work",
+    "price",
+    "wc"
+   ],
+   "start": {
+    "n": 160,
+    "sit": "rows",
+    "per": 8,
+    "work": {
+     "share_bp": 3000
+    },
+    "wc": {
+     "one_in": 100
+    }
+   },
+   "templates": [
+    {
+     "id": "mixed",
+     "n": 160,
+     "per": 8
+    },
+    {
+     "id": "rows",
+     "n": 200,
+     "work": 0,
+     "per": 8
+    },
+    {
+     "id": "round",
+     "n": 80,
+     "sit": "round",
+     "per": 8
+    },
+    {
+     "id": "board",
+     "n": 16,
+     "sit": "board",
+     "per": 8
+    }
+   ]
+  },
+  "restaurant": {
+   "icon": "round",
+   "ask": [
+    "n",
+    "big",
+    "wc",
+    "bar",
+    "ter"
+   ],
+   "start": {
+    "n": 64,
+    "big": "4",
+    "wc": {
+     "one_in": 100
+    },
+    "bar": true,
+    "ter": true
+   },
+   "templates": [
+    {
+     "id": "terrace",
+     "n": 64
+    },
+    {
+     "id": "cafe",
+     "n": 24,
+     "big": "2",
+     "ter": false
+    },
+    {
+     "id": "family",
+     "n": 90,
+     "big": "6",
+     "ter": false
+    }
+   ]
+  },
+  "stadium": {
+   "icon": "field",
+   "ask": [
+    "n",
+    "price",
+    "wc"
+   ],
+   "start": {
+    "n": 640,
+    "wc": {
+     "one_in": 100
+    }
+   },
+   "templates": [
+    {
+     "id": "town",
+     "n": 640
+    },
+    {
+     "id": "school",
+     "n": 200
+    }
+   ]
+  },
+  "exam": {
+   "icon": "rows",
+   "ask": [
+    "n",
+    "gap",
+    "wc"
+   ],
+   "start": {
+    "n": 48,
+    "gap": 26,
+    "wc": {
+     "one_in": 100
+    }
+   },
+   "templates": [
+    {
+     "id": "hall",
+     "n": 48,
+     "gap": 26
+    },
+    {
+     "id": "classroom",
+     "n": 30,
+     "gap": 8
+    },
+    {
+     "id": "large",
+     "n": 150,
+     "gap": 26
+    }
+   ]
+  },
+  "bus": {
+   "icon": "rows",
+   "ask": [
+    "n",
+    "across",
+    "price"
+   ],
+   "start": {
+    "n": 49,
+    "across": "4"
+   },
+   "templates": [
+    {
+     "id": "coach",
+     "n": 49,
+     "across": "4"
+    },
+    {
+     "id": "minibus",
+     "n": 16,
+     "across": "3"
+    },
+    {
+     "id": "vip",
+     "n": 31,
+     "across": "3"
+    },
+    {
+     "id": "city",
+     "n": 56,
+     "across": "5"
+    }
+   ]
+  },
+  "boat": {
+   "icon": "area",
+   "least": 5,
+   "ask": [
+    "n",
+    "price",
+    "wc",
+    "deck"
+   ],
+   "start": {
+    "n": 180,
+    "wc": {
+     "one_in": 100
+    },
+    "deck": true
+   },
+   "templates": [
+    {
+     "id": "ferry",
+     "n": 180
+    },
+    {
+     "id": "small",
+     "n": 20,
+     "deck": false
+    }
+   ]
+  },
+  "flight": {
+   "icon": "rows",
+   "fixed": "provider",
+   "ask": [],
+   "start": {
+    "n": 180
+   },
+   "templates": [
+    {
+     "id": "medium",
+     "n": 180
+    },
+    {
+     "id": "small",
+     "n": 40
+    }
+   ]
+  },
+  "office": {
+   "icon": "long",
+   "unit": "desk",
+   "ask": [
+    "n",
+    "per",
+    "wc"
+   ],
+   "start": {
+    "n": 48,
+    "per": 6,
+    "wc": {
+     "one_in": 100
+    }
+   },
+   "templates": [
+    {
+     "id": "teams",
+     "n": 48,
+     "per": 6
+    },
+    {
+     "id": "small",
+     "n": 12,
+     "per": 4
+    },
+    {
+     "id": "large",
+     "n": 160,
+     "per": 8
+    }
+   ]
+  },
+  "ward": {
+   "icon": "rows",
+   "unit": "bed",
+   "staff_only": true,
+   "ask": [
+    "n",
+    "wc"
+   ],
+   "start": {
+    "n": 24,
+    "wc": {
+     "one_in": 100
+    }
+   },
+   "templates": [
+    {
+     "id": "two",
+     "n": 24
+    },
+    {
+     "id": "small",
+     "n": 8
+    }
+   ]
+  },
+  "market": {
+   "icon": "area",
+   "unit": "stall",
+   "ask": [
+    "n",
+    "price",
+    "wc"
+   ],
+   "start": {
+    "n": 60,
+    "wc": {
+     "one_in": 100
+    }
+   },
+   "templates": [
+    {
+     "id": "town",
+     "n": 60
+    },
+    {
+     "id": "weekend",
+     "n": 24
+    },
+    {
+     "id": "large",
+     "n": 200
+    }
+   ]
+  },
+  "parking": {
+   "icon": "rows",
+   "unit": "bay",
+   "ask": [
+    "n",
+    "price",
+    "wc"
+   ],
+   "start": {
+    "n": 80,
+    "wc": {
+     "one_in": 100
+    }
+   },
+   "templates": [
+    {
+     "id": "car",
+     "n": 80
+    },
+    {
+     "id": "shop",
+     "n": 20
+    },
+    {
+     "id": "large",
+     "n": 300
+    }
+   ]
+  },
+  "empty": {
+   "icon": "wall",
+   "ask": [],
+   "start": {},
+   "templates": []
+  }
+ },
+ "questions": {
+  "n": {
+   "kind": "number",
+   "least": 1,
+   "most": 2000
+  },
+  "per": {
+   "kind": "number",
+   "least": 2,
+   "most": 24
+  },
+  "price": {
+   "kind": "money"
+  },
+  "vip": {
+   "kind": "number",
+   "least": 0,
+   "most": 2000
+  },
+  "vprice": {
+   "kind": "money"
+  },
+  "high": {
+   "kind": "number",
+   "least": 0,
+   "most": 30
+  },
+  "work": {
+   "kind": "number",
+   "least": 0,
+   "most": 2000
+  },
+  "wc": {
+   "kind": "number",
+   "least": 0,
+   "most": 200
+  },
+  "gap": {
+   "kind": "number",
+   "least": 0,
+   "most": 60
+  },
+  "shape": {
+   "kind": "choice",
+   "of": [
+    "round",
+    "long",
+    "rows"
+   ]
+  },
+  "sit": {
+   "kind": "choice",
+   "of": [
+    "rows",
+    "round",
+    "board"
+   ]
+  },
+  "big": {
+   "kind": "choice",
+   "of": [
+    "2",
+    "4",
+    "6"
+   ]
+  },
+  "across": {
+   "kind": "choice",
+   "of": [
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  "sofa": {
+   "kind": "tick"
+  },
+  "balc": {
+   "kind": "tick"
+  },
+  "stand": {
+   "kind": "tick"
+  },
+  "side": {
+   "kind": "tick"
+  },
+  "dance": {
+   "kind": "tick"
+  },
+  "cake": {
+   "kind": "tick"
+  },
+  "music": {
+   "kind": "tick"
+  },
+  "food": {
+   "kind": "tick"
+  },
+  "play": {
+   "kind": "tick"
+  },
+  "ter": {
+   "kind": "tick"
+  },
+  "bar": {
+   "kind": "tick"
+  },
+  "deck": {
+   "kind": "tick"
+  }
+ },
+ "sample_prices": {
+  "$comment": "Whole units of the sample's own currency, shown only on samples. A real layout starts without a price.",
+  "cinema": 7,
+  "cinema.sofa": 10,
+  "concert": 35,
+  "concert.club": 15,
+  "concert.vip": 35,
+  "theatre": 28,
+  "theatre.small": 15,
+  "conference": 60,
+  "stadium": 22,
+  "stadium.school": 3,
+  "bus": 12,
+  "bus.vip": 25,
+  "boat": 15,
+  "market": 5,
+  "parking": 2,
+  "parking.shop": 1,
+  "flight": 140,
+  "vip": 90,
+  "vip.vip": 120,
+  "side": 50,
+  "balcony": 18,
+  "deck": 10,
+  "workshop": 80,
+  "business": 420
+ },
+ "limits": {
+  "rows": 60,
+  "seats": 60,
+  "chairs": 40,
+  "gap": 80,
+  "bend": 90,
+  "size": [
+   50,
+   300
+  ],
+  "copies": 30,
+  "undo": 200
+ },
+ "sofa_bp": 15000,
+ "unit_cm": 1.8,
+ "fixed": [
+  {
+   "what": "flights",
+   "by": "provider",
+   "ledger": "travel_flights"
+  },
+  {
+   "what": "rail through the partner",
+   "by": "provider"
+  },
+  {
+   "what": "stays through the supplier",
+   "by": "provider"
+  },
+  {
+   "what": "tours through the partner",
+   "by": "provider"
+  },
+  {
+   "what": "a bus, train or boat",
+   "by": "user",
+   "why": "built_so"
+  },
+  {
+   "what": "a hall hired out",
+   "by": "user",
+   "why": "owner_locked"
+  }
+ ],
+ "services": {
+  "lynkbooking": [
+   "cinema",
+   "concert",
+   "theatre",
+   "wedding",
+   "birthday",
+   "conference",
+   "restaurant",
+   "stadium",
+   "exam",
+   "bus",
+   "boat",
+   "flight",
+   "office",
+   "market",
+   "parking",
+   "empty"
+  ],
+  "lynkpos": [
+   "restaurant"
+  ],
+  "lynkschool": [
+   "exam",
+   "bus",
+   "restaurant",
+   "ward"
+  ],
+  "lynkacademy": [
+   "exam"
+  ],
+  "lynkmedix": [
+   "ward"
+  ],
+  "lynkqueue": [
+   "empty"
+  ],
+  "lynkhr": [
+   "office"
+  ],
+  "lynkattend": [
+   "office"
+  ],
+  "lynkvote": [
+   "conference",
+   "empty"
+  ],
+  "lynkproperty": [
+   "parking",
+   "empty"
+  ],
+  "lynkgate": [
+   "parking"
+  ],
+  "lynkcctv": [
+   "empty"
+  ],
+  "lynkstation": [
+   "parking",
+   "empty"
+  ],
+  "lynkstock": [
+   "market",
+   "empty"
+  ],
+  "lynkbet": [
+   "empty"
+  ],
+  "lynkmap": [],
+  "lynkkiosk": [],
+  "lynkdscreen": []
+ }
+}

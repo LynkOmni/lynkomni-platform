@@ -16,6 +16,7 @@ import { LiveHomes } from "./homelive.js";
 import { CB_PAGES, CabPages } from "./cabview.js";
 import { SHOWDESK_PAGES, ShowPages } from "./showview.js";
 import { DeskExtra } from "./visitextra.js";
+import { PL_KINDS, plKind } from "./placekinds.js";
 import { PlanView } from "./planview.js";
 import { VISITDESK_PAGES, VisitPages } from "./visitview.js";
 import { CV_PAGES, CarPages } from "./carview.js";
@@ -50,7 +51,7 @@ export class BookView {
     this.X = new LiveBookingPlus(this.B, dg); this.H = new LiveHotel(this.B); this.hp = new HotelPages(this);
     this.L = new LiveHomes(this.B, this.H, { digest: dg, commission: (b, n) => bkShare(n, ["lynkbooking", "partner"].includes(b.source) ? HOMES.commission.stay_bps : HOMES.commission.own_customers_bps) }); this.mp = new HomePages(this);
     this.N = new LiveLine(this.people, () => this.now, { code: () => this.code(8), digest: dg }); this.NO = new LineOps(this.N); this.lp = new LinePages(this); this.cv = new CarPages(this); this.cb = new CabPages(this); this.sv = new ShowPages(this); this.vt = new VisitPages(this); this.vm = new DeskExtra(this);
-    this.pp = new PlanView({ t: this.t, esc: boEsc, num: (n) => new Intl.NumberFormat(this.c.locale()).format(n), lang: () => this.c.locale(), money: (n) => this.c.money(n, this.cur()), minor: (x) => this.minor(x), by: () => this.t(BO_STAFF.find((p) => p.id === this.who)!.word), now: () => this.now, act: "of:bo:pp" });
+    this.pp = new PlanView({ t: this.t, esc: boEsc, num: (n) => new Intl.NumberFormat(this.c.locale()).format(n), lang: () => this.c.locale(), money: (n) => this.c.money(n, this.cur()), minor: (x) => this.minor(x), by: () => this.t(BO_STAFF.find((p) => p.id === this.who)!.word), now: () => this.now, act: "of:bo:pp", kinds: PL_KINDS.filter((k) => !plKind(k).staff), sample: () => (this.sampleOn ? this.c.unit(this.cur()) : null) });
   }
   t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   get booking(): LiveBooking { return this.B; }
@@ -251,7 +252,7 @@ export class BookView {
 
   // ---- the sample --------------------------------------------------------------------------------------------------------------
   private loadSample(): void {
-    this.make(); this.pp.sample(["Ama Osei", "Leo Park", "Nia Costa", "Kofi Osei", "Mia Park", "Sam Costa", "Ada Osei", "Jin Park", "Eva Costa", "Tom Reed", "Zoe Reed", "Ben Cole"], ["pp_g_side1", "pp_g_side2"].map((k) => this.t(k)) as [string, string]); this.codes.clear(); this.sampleOn = true; this.open = ""; this.fresh = "";
+    this.make(); this.sampleOn = true; this.pp.sampleOf(["Ama Osei", "Leo Park", "Nia Costa", "Kofi Osei", "Mia Park", "Sam Costa", "Ada Osei", "Jin Park", "Eva Costa", "Tom Reed", "Zoe Reed", "Ben Cole"], ["pp_g_side1", "pp_g_side2"].map((k) => this.t(k)) as [string, string]); this.codes.clear(); this.sampleOn = true; this.open = ""; this.fresh = "";
     const z = this.c.zone(), d = this.c.today, cur = this.cur(), u1 = this.c.unit(cur), B = this.B, X = this.X, by = "grace"; this.now = bkAt(bkDay(d, -2), 480, z); this.day = d;
     const pl = B.addPlace(this.t("of_sample_business"), z, by).id!, open = [0, 1, 2, 3, 4, 5, 6].map(() => [[540, 1320] as const]);
     const unit = (kind: BkUnit["kind"], n: number, fits: number, h: BkUnit["hours"] = null): string => B.addUnit({ place: pl, name: `${this.t(`bo_u_${kind}`)} ${n}`, kind, fits, hours: h, by }).id!;
