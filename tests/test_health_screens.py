@@ -80,6 +80,19 @@ class HealthScreens(unittest.TestCase):
         self.tap(pg, f"staff:pick:{who}")
         return True
 
+    def test_the_room_chooser_takes_only_the_clinics_own_rooms(self):
+        """GitHub's security scan, 25 December 2026: what a page says a choice is never goes back into the page unchecked."""
+        pg = self.page("health-clinic")
+        pg.click('#stateButtons [data-state="waiting"]')
+        self.sign(pg, "ama")
+        room = '#screen [data-field="room"]'
+        change = """(el, v) => { const o = document.createElement('option'); o.value = v; o.textContent = v; el.append(o); el.value = v; el.dispatchEvent(new Event('change', {bubbles: true})); }"""
+        pg.eval_on_selector(room, change, '3"><b id="in">x</b>')
+        self.assertEqual(pg.locator("#in").count(), 0)
+        pg.eval_on_selector(room, change, "2")
+        self.assertEqual(pg.input_value(room), "2")
+        self.assertEqual(self.errors, [])
+
     def test_the_clinic_from_the_door_to_the_medicine(self):
         w, pg = words("health-clinic"), self.page("health-clinic")
         screen = lambda: pg.inner_text("#screen")

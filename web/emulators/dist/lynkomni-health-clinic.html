@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-EHVB0nuEw7RCOimFOlK5pz8wlLkt+d3+ZzoS3dmO8pI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-6FR2R4Z4tztSeri8Kcmcx303vncJ786fwrXQDObZ6eQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinic on LynkTab</title>
 <meta name="description" content="Interactive emulator of a clinic's tablet: reception, nurse, doctor, pharmacist and laboratory, each with their own PIN and their own part.">
@@ -12501,7 +12501,7 @@ function ringNow() {
 }
 const kioskNeed = (n) => t(n === "wheelchair" ? "hc_n_chair" : n === "sign_language" ? "hc_n_sign" : n === "reading" ? "hc_n_read" : "hc_n_quiet");
 const came = (p) => { const a = KIOSK.arrivals().find((x) => x.p === p); return a ? `<span>${esc([name(p) === a.number ? "" : a.number, DATA.i18n[a.lang]?.native ?? "", ...a.needs.map(kioskNeed)].filter(Boolean).join(" · "))}</span>` : ""; };
-const ROOM_OF = { ama: "1", nia: "2" };
+const ROOM_OF = { ama: "1", nia: "2" }; // only ever one of the clinic's own rooms, never what the page says
 const myRoom = () => ROOM_OF[me()] ?? "1";
 const roomWord = (r) => t("hc_room_n", { n: num(Number(r)) });
 const called = (x) => { const n = name(x.p); return n === x.number ? n : `${n} · ${x.number}`; };
@@ -12963,8 +12963,9 @@ function main() {
     window.__settle = () => { DSH.settle(); draw(); };
     const typed = (e) => { const el = e.target; if (e.type === "input" && DSH.input(el))
         return; const k = el.dataset?.["field"]; if (k === "room") {
-        if (e.type === "change" && ROOM_OF[me()] !== el.value) {
-            ROOM_OF[me()] = el.value;
+        const room = ROOMS.find((x) => x === el.value);
+        if (e.type === "change" && room && ROOM_OF[me()] !== room) {
+            ROOM_OF[me()] = room;
             S.msg = null;
             draw();
         }
