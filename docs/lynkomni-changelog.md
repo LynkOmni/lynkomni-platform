@@ -2,6 +2,69 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.433.0 (2026-12-25)
+LynkQuery's engine (its own session, #480).
+- 351 checks of a website, a polite crawler, keywords, rankings and proof that a fix worked, on LynkOmni's own data. No public page or advert before the lawyer clears the name.
+
+## v0.432.0 (2026-12-25)
+LynkChat's shared chats and nine new pages (the CHAT session, #484).
+- Chat links and codes, agreements, shared chats around one thing for up to 20 people, scam warnings, side chats, chat paths, news and offers, and the business's own look.
+
+## v0.431.0 (2026-12-25)
+LynkSupport for a business's own customers (#487, #488).
+- A business's own help desk with its look, step-by-step help, people on a ticket and help without an account. The team practises a new problem before its tickets come.
+- Its people rules also run in the cloud.
+
+## v0.430.0 (2026-12-25)
+LynkSupport finds the right person (the SUPPORT session, #482).
+- A live ring turns while a person is found, then says Online. A ticket goes only to someone who can solve it, with one pass at most.
+
+## v0.429.0 (2026-12-25)
+Messages keep arriving (lane M1).
+- One door chooses how every message reaches a person. An email address that does not exist gets no more emails, and who asks to stop is off LynkOmni's news at once.
+
+## v0.428.0 (2026-12-25)
+What outside apps can ask in words (lane M1).
+- They can translate texts, ask LynkAssist about the week and read payments. Nothing with a price is used unless the payer set a spending limit.
+
+## v0.427.0 (2026-12-25)
+Products, stock and orders from other sales channels (lane M1).
+- Other systems can send products to a business's tills and hold stock while their customer pays.
+- Orders from food apps and other online shops arrive beside the shop's own online orders and are handed over as an ordinary sale.
+
+## v0.426.0 (2026-12-25)
+More of LynkAPI answers (lane M1).
+- Outside apps can work with a business's shop, project time, hours, document requests, queue tickets, survey answers, new staff and new votes. An answer shows figures and states, never who.
+
+## v0.425.0 (2026-12-25)
+Own apps work without a connection (lane M1).
+- Each device holds only what its person may see. Work done offline goes in once and in its order.
+
+## v0.424.0 (2026-12-25)
+LynkOps' and LynkSuite's 20 tasks each passed (lane M1).
+- Goods that come back on a paid invoice become the customer's credit. LynkAcc reads one customer five times quicker when there are thousands of invoices.
+
+## v0.423.0 (2026-12-25)
+Own apps and spaces for LynkOps and LynkSuite (lane M1).
+- A business builds its own small apps without code, and gives each team a space with what it uses. An own app goes live only after a try and another person's approval.
+
+## v0.422.0 (2026-12-25)
+Passes and certificates, closed until the security review (#485).
+- A person keeps a ticket, a membership or a certificate on their own phone and shows only what is asked for.
+
+## v0.421.0 (2026-12-25)
+Continue with LynkOmni: the review desk (#483).
+- LynkOmni's reviewers look at each app before everyone can sign in, and can stop one everywhere. Someone with a button phone can say yes by menu once the partner is signed.
+
+## v0.420.0 (2026-12-25)
+Continue with LynkOmni (lane M1 and its own session, #481).
+- A person signs in to another company's app with their LynkOmni account, sees exactly what the app gets and chooses each fact.
+- It works on a TV with a code and a number, can hide the email address, and has pages for developers and for organisations.
+
+## v0.419.0 (2026-12-25)
+LynkChat's contact centre in the cloud (lane M1).
+- The same queues and reply times run in the cloud and through the API, with one warning before a reply is late. An app never answers over a person.
+
 ## v0.418.0 (2026-12-25)
 Who builds what, brought up to date.
 - LynkBooking, LynkSupport and LynkChat are built in sessions of their own, in whichever section their work stands. LynkAds and LynkQuery are on the list, waiting to be registered.

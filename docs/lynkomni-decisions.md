@@ -4,6 +4,11 @@ Every decision the owner made, newest first. Lines are never deleted: a changed 
 
 | Date | Decision | Applied in |
 |---|---|---|
+| 2026-12-25 | Owner, CHAT locked: shared chats about one thing (an order, trip, bill; at most 20 people) are allowed, later personal and group chats for people; staff-to-staff chat stays out; prices unchanged. This changes the rule "never add personal or group chat". (v0.432.0) | "Apply all", "lock as CHAT" (25 December 2026, 02:58) |
+| 2026-12-25 | Owner, SUPPORT locked: LynkSupport's ring, support tickets and the right person the first time; nobody else is added to a personal, safety or security ticket; $0, $15, $49 and $149 a month. (v0.430.0, v0.431.0) | the owner's messages of 25 December 2026, 02:55 and 03:10 |
+| 2026-12-25 | Owner, LynkQuery approved: own data only, no paid data supplier; $0, $29, $89 and $249; 40 tasks. (v0.433.0) | "Apply all" (25 December 2026, 02:19) |
+| 2026-12-25 | Lane M1: one app builder behind LynkOps and LynkSuite, live only after a try and another person's approval; the till alone writes a product or a sale, an outside system only asks; an API answer never shows who. (v0.423.0 to v0.429.0) | Lynk Build M1's hand-over |
+| 2026-12-25 | Continue with LynkOmni: a change to an app people use waits until LynkOmni has looked; passes, the browser's own window and proofs stay closed until the outside security review. (v0.420.0 to v0.422.0) | pull requests #481, #483 and #485 |
 | 2026-12-25 | Owner: LynkBooking (510 tasks), LynkSupport (48) and LynkChat (50) are each built in a session of their own and merged by Lynk Build M; LynkQuery likewise; LynkAds is built by Lynk Build M2. Every session goes on building by itself. (v0.418.0) | the owner's messages of 25 December 2026, 02:19 to 03:32 |
 | 2026-12-25 | Lynk Build M: the events never name a ballot that was replaced (contract version 26), so nobody who reads them can learn whose it was. LynkCheck's events are contract events written by the cloud alone. (v0.417.0) | the locked voting rules |
 | 2026-12-25 | LynkSentry: quiet means 10 minutes for an urgent incident and an hour for a warning; after twice that time the calls start again from the first person. (v0.415.0, lane M4) | pull request #477 |
