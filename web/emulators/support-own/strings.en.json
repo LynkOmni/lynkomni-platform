@@ -471,5 +471,7 @@
  "olv_hello": "Greeting beside the button",
  "olv_columns": "Foot in two columns",
  "olv_poster": "Poster",
- "olv_labels": "Sheet of labels"
+ "olv_labels": "Sheet of labels",
+ "olv_p_assistant": "Assistant",
+ "olv_two_people": "Another person reads new words before customers see them"
 }

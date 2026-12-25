@@ -321,16 +321,22 @@ def lower(tier, w):
     return {"look": l, "more": down(tier, w["more"])}
 
 
+def spoken(w):
+    """All the words a customer reads in a look; an empty one counts as none."""
+    m, l = w["more"], w["look"]; some = lambda x: sorted([k, v.strip()] for k, v in (x or {}).items() if v.strip())
+    return [some(l["welcome"]), l["name"], l["assistant"], l.get("team") or "", *([k, some(m["words"].get(k))] for k in P["words"]), *([k, some(m["welcomes"].get(k))] for k in WHEN), [[some(g["words"]), some(g["second"])] for g in m["greets"]], some(m["chat"]["words"]), some(m["chat"].get("hello")), [[some(q["ask"]), [c.strip() for c in q["choices"]]] for q in m["questions"]], some(m["rating"]["ask"]), m["footer"]["contact"].strip(), m["footer"]["legal"].strip()]
+
+
 class Looks:
     """The looks of a business's brands: what customers see now, what is planned for a day, and what can be undone or taken back."""
     def __init__(s, tier, first, met=None):
-        s.tier, s.n, s.gone, s.planned, s.past, s.kept, s.trials, s.own = tier, 0, set(), [], {}, {}, {}, []
+        s.tier, s.n, s.gone, s.planned, s.past, s.kept, s.trials, s.own = tier, 0, set(), [], {}, {}, {}, []; s.second, s.asks = False, {}
         s.now = {x["look"]["brand"]: copy.deepcopy(x) for x in first}; s.met = set() if met is None else met
 
-    def state(s): return copy.deepcopy({"tier": s.tier, "n": s.n, "gone": sorted(s.gone), "now": list(s.now.values()), "planned": s.planned, "past": s.past, "kept": s.kept, "trials": s.trials, "own": s.own})
+    def state(s): return copy.deepcopy({"tier": s.tier, "n": s.n, "gone": sorted(s.gone), "now": list(s.now.values()), "planned": s.planned, "past": s.past, "kept": s.kept, "trials": s.trials, "own": s.own, "second": s.second, "asks": s.asks})
     @classmethod
     def opened(cls, x, met=None):
-        x = copy.deepcopy(x); s = cls(x["tier"], x["now"], met); s.n, s.gone, s.planned, s.past, s.kept, s.trials = x["n"], set(x["gone"]), x["planned"], x["past"], x["kept"], x["trials"]; s.own = x.get("own", []); return s
+        x = copy.deepcopy(x); s = cls(x["tier"], x["now"], met); s.n, s.gone, s.planned, s.past, s.kept, s.trials = x["n"], set(x["gone"]), x["planned"], x["past"], x["kept"], x["trials"]; s.own = x.get("own", []); s.second, s.asks = x.get("second", False), x.get("asks", {}); return s
 
     def _put(s, brand, w):
         if brand in s.now: s.past[brand] = (s.past.get(brand, []) + [s.now[brand]])[-PAST:]
@@ -352,7 +358,7 @@ class Looks:
     def remove_brand(s, brand):
         """The last one stays. A number is never given out again."""
         if len(s.now) < 2 or brand not in s.now: return False
-        del s.now[brand]; s.gone.add(brand); s.past.pop(brand, None); s.planned[:] = [p for p in s.planned if p["brand"] != brand]; return True
+        del s.now[brand]; s.gone.add(brand); s.past.pop(brand, None); s.asks.pop(brand, None); s.planned[:] = [p for p in s.planned if p["brand"] != brand]; return True
     def undo(s, brand):
         if not s.past.get(brand): return False
         s.now[brand] = lower(s.tier, s.past[brand].pop()); return True
@@ -383,6 +389,24 @@ class Looks:
         m["chat"]["words"], m["chat"]["hello"], m["rating"]["ask"] = o["chat"]["words"], o["chat"].get("hello", {}), o["rating"]["ask"]
         if any(x["part"] == "footer" for x in check(s.tier, m)): m["footer"]["preset"] = o["footer"]["preset"]
         s._put(to, {"look": {**b["look"], "colour": a["look"]["colour"]}, "more": m}); return True
+
+    # another person reads new words first (Max, when switched on)
+    def set_second(s, on):
+        if on and not at_least(s.tier, P["second"]["from"]): return False
+        s.second = bool(on); return True
+    def needs_second(s, w):
+        a = s.now.get(w["look"]["brand"]); return bool(a) and s.second and at_least(s.tier, P["second"]["from"]) and spoken(a) != spoken(w)
+    def ask_second(s, w, by, at=0):
+        """The whole change waits, at most one for each brand. at: the minute it was planned for, or 0 for at once."""
+        if check(s.tier, w["more"]): return False
+        s.asks[w["look"]["brand"]] = {"by": by, "at": at, "whole": copy.deepcopy(w)}; return True
+    def agree(s, brand, by, yes_, now):
+        a = s.asks.get(brand)
+        if not a or (yes_ and a["by"] == by): return False
+        del s.asks[brand]
+        if not yes_ or brand not in s.now: return True
+        if a["at"] > now: return s.plan(a["whole"], a["at"], now)["ok"]
+        s._put(brand, lower(s.tier, a["whole"])); return True
 
     # looks saved under a name: only how things look is kept, never words, contacts or links
     def own_for(s, brand): return [x for x in s.own if x["brand"] == brand or at_least(s.tier, P["own"]["shared_from"])] if at_least(s.tier, P["own"]["from"]) else []

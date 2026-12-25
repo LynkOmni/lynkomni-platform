@@ -148,7 +148,14 @@ export function olLower(tier: SpTier, w: OlWhole): OlWhole {
   return { look: { ...w.look, ...(spHas(tier, "any_colour") || (SUPPORT_PLANS.look.ready_colours as readonly string[]).includes(w.look.colour.toUpperCase()) ? {} : { colour: SUPPORT_PLANS.look.ready_colours[0]! }), ...(spHas(tier, "remove_powered_by") ? {} : { powered: true }), ...(spHas(tier, "own_address") ? {} : { address: "" }), ...(spHas(tier, "assistant_name") ? {} : { assistant: "" }), ...(spHas(tier, "own_team_name") ? {} : { team: "" }) }, more: olDown(tier, w.more) };
 }
 /** Everything about the looks as it is kept, the same in the cloud (core/own_look.py). */
-export interface OlState { tier: SpTier; n: number; gone: string[]; now: OlWhole[]; planned: { id: string; brand: string; at: number; whole: OlWhole }[]; past: Record<string, OlWhole[]>; kept: Record<string, { whole: OlWhole; until: number }>; trials: Record<string, OlTrial>; /** Looks the business saved under a name. */ own?: OlOwn[] }
+export interface OlState { tier: SpTier; n: number; gone: string[]; now: OlWhole[]; planned: { id: string; brand: string; at: number; whole: OlWhole }[]; past: Record<string, OlWhole[]>; kept: Record<string, { whole: OlWhole; until: number }>; trials: Record<string, OlTrial>; /** Looks the business saved under a name. */ own?: OlOwn[]; second?: boolean; asks?: Record<string, OlAskFirst> }
+/** A change with new words that waits for another person; `at`: the minute it was planned for, or 0 for at once. */
+export interface OlAskFirst { by: string; at: number; whole: OlWhole }
+/** All the words a customer reads in a look; an empty one counts as none. */
+export function olSpoken(w: OlWhole): unknown[] {
+  const m = w.more, l = w.look, some = (x?: OlWords): string[][] => Object.entries(x ?? {}).filter(([, v]) => v.trim() !== "").map(([k, v]) => [k, v.trim()]).sort((a, b) => (a[0]! < b[0]! ? -1 : 1));
+  return [some(l.welcome), l.name, l.assistant, l.team ?? "", ...(OP.words as readonly OlMoment[]).map((k) => [k, some(m.words[k])]), ...(Object.keys(OP.welcome_when) as OlWhen[]).map((k) => [k, some(m.welcomes[k])]), m.greets.map((g) => [some(g.words), some(g.second)]), some(m.chat.words), some(m.chat.hello), m.questions.map((q) => [some(q.ask), q.choices.map((c) => c.trim())]), some(m.rating.ask), m.footer.contact.trim(), m.footer.legal.trim()];
+}
 /** A saved look: how things look, never what they say. `brand`: whose it is; from Max every brand may use it. */
 export interface OlOwn { id: string; name: string; brand: string; whole: OlWhole }
 const OL_PAST = 20;                                                                      // how many changes of one brand can be undone
@@ -156,8 +163,8 @@ const OL_PAST = 20;                                                             
 export class OwnLooks {
   readonly now = new Map<string, OlWhole>(); readonly planned: { id: string; brand: string; at: number; whole: OlWhole }[] = []; private readonly past = new Map<string, OlWhole[]>(); private readonly kept = new Map<string, { whole: OlWhole; until: number }>(); private n = 0; private readonly gone = new Set<string>();
   constructor(public tier: SpTier, first: readonly OlWhole[]) { for (const x of first) this.now.set(x.look.brand, structuredClone(x)); }
-  state(): OlState { return structuredClone({ tier: this.tier, n: this.n, gone: [...this.gone].sort(), now: [...this.now.values()], planned: this.planned, past: Object.fromEntries(this.past), kept: Object.fromEntries(this.kept), trials: Object.fromEntries(this.trials), own: this.own }); }
-  static opened(x: OlState): OwnLooks { const y = structuredClone(x), L = new OwnLooks(y.tier, y.now); L.n = y.n; for (const g of y.gone) L.gone.add(g); L.planned.push(...y.planned); for (const [k, v] of Object.entries(y.past)) L.past.set(k, v); for (const [k, v] of Object.entries(y.kept)) L.kept.set(k, v); for (const [k, v] of Object.entries(y.trials)) L.trials.set(k, v); L.own.push(...(y.own ?? [])); return L; }
+  state(): OlState { return structuredClone({ tier: this.tier, n: this.n, gone: [...this.gone].sort(), now: [...this.now.values()], planned: this.planned, past: Object.fromEntries(this.past), kept: Object.fromEntries(this.kept), trials: Object.fromEntries(this.trials), own: this.own, second: this.second, asks: Object.fromEntries(this.asks) }); }
+  static opened(x: OlState): OwnLooks { const y = structuredClone(x), L = new OwnLooks(y.tier, y.now); L.n = y.n; for (const g of y.gone) L.gone.add(g); L.planned.push(...y.planned); for (const [k, v] of Object.entries(y.past)) L.past.set(k, v); for (const [k, v] of Object.entries(y.kept)) L.kept.set(k, v); for (const [k, v] of Object.entries(y.trials)) L.trials.set(k, v); L.own.push(...(y.own ?? [])); L.second = y.second ?? false; for (const [k, v] of Object.entries(y.asks ?? {})) L.asks.set(k, v); return L; }
   private put(brand: string, w: OlWhole): void { const was = this.now.get(brand); if (was) this.past.set(brand, [...(this.past.get(brand) ?? []), was].slice(-OL_PAST)); this.now.set(brand, structuredClone(w)); }
   save(w: OlWhole): OlBad[] { const bad = olCheck(this.tier, w.more); if (!bad.length) this.put(w.look.brand, w); return bad; }
   /** Another brand with its own name, page and words, starting from the look of one that is there; the plan says how many there may be. */
@@ -166,7 +173,7 @@ export class OwnLooks {
     let i = 2; while (this.now.has(`b${i}`) || this.gone.has(`b${i}`)) i++; const w = structuredClone(a); w.look = { ...w.look, brand: `b${i}`, name: name.trim(), address: "" }; this.now.set(`b${i}`, w); return { ok: true, id: `b${i}` };
   }
   /** A brand leaves with what was planned for it; the last one stays, and its tickets stay readable. A number is never given out again. */
-  removeBrand(brand: string): boolean { if (this.now.size < 2 || !this.now.delete(brand)) return false; this.gone.add(brand); this.past.delete(brand); for (const p of this.planned.filter((x) => x.brand === brand)) this.unplan(p.id); return true; }
+  removeBrand(brand: string): boolean { if (this.now.size < 2 || !this.now.delete(brand)) return false; this.gone.add(brand); this.past.delete(brand); this.asks.delete(brand); for (const p of this.planned.filter((x) => x.brand === brand)) this.unplan(p.id); return true; }
   undo(brand: string): boolean { const p = this.past.get(brand)?.pop(); if (!p) return false; this.now.set(brand, olLower(this.tier, p)); return true; }
   canUndo(brand: string): boolean { return (this.past.get(brand)?.length ?? 0) > 0; }
   /** The look changes by itself at that moment; it is checked now, so nothing broken waits. On a lower plan by then, the nearest look comes. */
@@ -177,6 +184,14 @@ export class OwnLooks {
   copy(from: string, to: string): boolean { const a = this.now.get(from); return !!a && from !== to && this.dress(a, to); }
   /** The looks of `a` on the words of `to`; a foot that needs something this brand has not written stays as it was. */
   private dress(a: OlWhole, to: string): boolean { const b = this.now.get(to); if (!b) return false; const m = structuredClone(a.more), o = b.more; m.words = o.words; m.welcomes = o.welcomes; m.greets = o.greets; m.feet = o.feet ?? []; m.footer = { ...o.footer, preset: a.more.footer.preset, columns: a.more.footer.columns ?? 1 }; m.questions = o.questions; m.chat.words = o.chat.words; m.chat.hello = o.chat.hello ?? {}; m.rating.ask = o.rating.ask; if (olCheck(this.tier, m).some((x) => x.part === "footer")) m.footer.preset = o.footer.preset; this.put(to, { look: { ...b.look, colour: a.look.colour }, more: m }); return true; }
+  /** Another person reads new words before customers see them (Max, when switched on). */
+  second = false; readonly asks = new Map<string, OlAskFirst>();
+  setSecond(on: boolean): boolean { if (on && !olFrom(this.tier, OP.second.from)) return false; this.second = on; return true; }
+  needsSecond(w: OlWhole): boolean { const a = this.now.get(w.look.brand); return !!a && this.second && olFrom(this.tier, OP.second.from) && JSON.stringify(olSpoken(a)) !== JSON.stringify(olSpoken(w)); }
+  /** The whole change waits, at most one for each brand. */
+  askSecond(w: OlWhole, by: string, at = 0): boolean { if (olCheck(this.tier, w.more).length) return false; this.asks.set(w.look.brand, { by, at, whole: structuredClone(w) }); return true; }
+  /** The one who made it can take it back, never say yes to it. */
+  agree(brand: string, by: string, yes: boolean, now: number): boolean { const a = this.asks.get(brand); if (!a || (yes && a.by === by)) return false; this.asks.delete(brand); if (!yes || !this.now.has(brand)) return true; if (a.at > now) return this.plan(a.whole, a.at, now).ok; this.put(brand, olLower(this.tier, a.whole)); return true; }
   /** Looks saved under a name. Only how things look is kept: no words, contacts or links. */
   readonly own: OlOwn[] = [];
   ownFor(brand: string): OlOwn[] { return olFrom(this.tier, OP.own.from) ? this.own.filter((x) => x.brand === brand || olFrom(this.tier, OP.own.shared_from)) : []; }

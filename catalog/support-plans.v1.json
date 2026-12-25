@@ -66,6 +66,7 @@
    "hello_from": "pro",
    "columns_from": "pro",
    "poster_from": "max",
+   "second": {"rule": "Another person of the desk reads new words before customers see them, when the owner switches it on. The whole change waits; the one who made it can take it back but never say yes to it.", "from": "max"},
    "plan_ahead_days": 366
   }
  },

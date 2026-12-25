@@ -63,8 +63,25 @@ class OwnLooks:
         L, w = s._may(business, by, now), O.whole(sent)
         if w["look"]["brand"] not in L.now: raise KeyError("there is no such brand")
         bad = s._faults(business, L, w)
-        if not bad: L.save(w); s._keep(business, "saved", now)
+        if not bad:
+            wait = L.needs_second(w)
+            if wait: L.ask_second(w, by)
+            else: L.save(w)
+            s._keep(business, "words_wait" if wait else "saved", now)
         return bad
+    def set_second(s, business, by, on, now=None):
+        """The owner chooses whether another person reads new words first (Max)."""
+        L = s._may(business, by, now)
+        if not s.desks._desk(business).may(by, "people"): raise PermissionError("only an owner chooses this")
+        done = L.set_second(on is True)
+        if done: s._keep(business, "second_on" if on is True else "second_off", now)
+        return done
+    def waiting(s, business, by, now=None): return {k: {"by": a["by"], "at": a["at"], "whole": a["whole"]} for k, a in s._may(business, by, now).asks.items()}
+    def agree(s, business, by, brand, yes, now=None):
+        """The one who made a change can take it back, never say yes to it."""
+        L = s._may(business, by, now); done = L.agree(brand, by, yes is True, minute(time.time() if now is None else now))
+        if done: s._keep(business, "words_yes" if yes is True else "words_no", now)
+        return done
     def keep_look(s, business, by, sent, name, now=None):
         """How this look looks is kept under a name of the business's own; its words, contacts and links are not part of it."""
         L, w = s._may(business, by, now), O.whole(sent)
@@ -77,6 +94,8 @@ class OwnLooks:
         L, w, n = s._may(business, by, now), O.whole(sent), time.time() if now is None else now
         if w["look"]["brand"] not in L.now: raise KeyError("there is no such brand")
         if s._faults(business, L, w): return {"ok": False, "why": "look"}
+        if L.needs_second(w) and minute(n) < minute(at) <= minute(n) + O.P["plan_ahead_days"] * 1440:
+            L.ask_second(w, by, minute(at)); s._keep(business, "words_wait", now); return {"ok": True, "waits": True}
         r = L.plan(w, minute(at), minute(n))
         if r["ok"]: s._keep(business, "planned", now)
         return r
@@ -86,29 +105,30 @@ class OwnLooks:
         if step == "add_brand" and O.taken(args[1], s.proven(business)): return {"ok": False, "why": "name_taken"}
         r = getattr(L, step)(*args)
         if step == "remove_brand" and r:
-            for what in ("", ":icon"):
+            for what in ("", ":icon", ":assistant"):
                 for x in s.p.images.shown(business, "logo", s._logo_id(business, args[0], what)): s.p.images.remove(business, x)
         if r is None or r is True or (isinstance(r, dict) and r["ok"]): s._keep(business, step, now)
         return r
 
     # ---- the logo of each brand's page. It is kept, checked and scanned by services/images.py; until the main page has its own, the business's logo shows there.
     def _logo_id(s, business, brand, what=""): return str(uuid.uuid5(uuid.NAMESPACE_URL, f"own_look:{business}:{brand}{what}"))
-    def icon(s, business, brand="main"):
-        """The business's own picture on the chat button, from Pro; nothing shows before its check."""
-        own = s.p.images.shown(business, "logo", s._logo_id(business, brand, ":icon")) if O.at_least(s.of(business).tier, O.P["icon"]["from"]) else None; return own[0] if own else None
+    def icon(s, business, brand="main", what="icon"):
+        """The business's own picture on the chat button, or of its assistant, from Pro; nothing shows before its check."""
+        own = s.p.images.shown(business, "logo", s._logo_id(business, brand, f":{what}")) if O.at_least(s.of(business).tier, O.P["icon"]["from"]) else None; return own[0] if own else None
     def logo(s, business, brand="main"):
         """The number of the picture customers see on this page, or None; nothing shows before its check."""
         own = s.p.images.shown(business, "logo", s._logo_id(business, brand)); return own[0] if own else next(iter(s.p.images.shown(business, "logo")), None) if brand == "main" else None
-    def set_logo(s, business, by, brand, data, ask_for_check=False, now=None, icon=False):
-        """A new logo for one brand. A picture that breaks a rule raises PictureRefused with every reason, and the old one stays."""
+    def set_logo(s, business, by, brand, data, ask_for_check=False, now=None, icon=""):
+        """icon: "icon" for the chat button, "assistant" for the assistant. A new logo for one brand. A picture that breaks a rule raises PictureRefused with every reason, and the old one stays."""
         L = s._may(business, by, now)
         if brand not in L.now: raise KeyError("there is no such brand")
+        if icon not in ("", "icon", "assistant"): raise ValueError("there is no such picture")
         if icon and not O.at_least(L.tier, O.P["icon"]["from"]): raise PermissionError("a picture on the button comes with a higher plan")
-        r = s.p.images.add(business, "logo", data, for_id=s._logo_id(business, brand, ":icon" if icon else ""), ask_for_check=ask_for_check); s._keep(business, "icon" if icon else "logo", now); return r
-    def drop_logo(s, business, by, brand, now=None, icon=False):
-        s._may(business, by, now); own = s.p.images.shown(business, "logo", s._logo_id(business, brand, ":icon" if icon else ""))
+        r = s.p.images.add(business, "logo", data, for_id=s._logo_id(business, brand, f":{icon}" if icon else ""), ask_for_check=ask_for_check); s._keep(business, icon or "logo", now); return r
+    def drop_logo(s, business, by, brand, now=None, icon=""):
+        s._may(business, by, now); own = s.p.images.shown(business, "logo", s._logo_id(business, brand, f":{icon}" if icon else ""))
         for x in own: s.p.images.remove(business, x)
-        if own: s._keep(business, "icon_removed" if icon else "logo_removed", now)
+        if own: s._keep(business, f"{icon}_removed" if icon else "logo_removed", now)
         return bool(own)
 
     # ---- the emails a customer gets about a ticket, in the business's own look (core/emails.py compose look)
@@ -226,7 +246,7 @@ class OwnLooks:
         w = L.now[brand]; look, more = w["look"], w["more"]; when = s._moment(d, page, customer is not None and any(t["customer"] == customer for t in d.tickets), visitor, at); g = O.greet(more, lang, when)
         if g and visitor and O.said(next(x for x in more["greets"] if x["id"] == g["id"])["second"]): L.saw(brand, g, visitor); s._keep(business, "", now)
         return {"brand": brand, "title": look["name"], "behind": L.now["main"]["look"]["name"] if "main" in L.now else look["name"], "powered": look["powered"], "assistant": look["assistant"], "team": look.get("team") or look["name"], "logo": s.logo(business, brand), "not_a_person": True, "open": when["open"], "welcome": O.welcome(look, more, lang, when), "greet": g and {"id": g["id"], "version": g["version"]},
-                "words": {k: O.say(more["words"].get(k), lang) for k in O.P["words"]}, "colours": {m: O.colours(look, more, m) for m in ("light", "dark")}, "letters": more["letters"], "sounds": more["sounds"], "layout": O.P["layouts"][more.get("layout", 0)], "chat": {**more["chat"], "words": O.say(more["chat"]["words"], lang), "hello": O.say(more["chat"].get("hello"), lang)}, "foot": O.foot(look["name"], more, hours, when["page"]), "foot_columns": more["footer"].get("columns", 1), "icon": s.icon(business, brand),
+                "words": {k: O.say(more["words"].get(k), lang) for k in O.P["words"]}, "colours": {m: O.colours(look, more, m) for m in ("light", "dark")}, "letters": more["letters"], "sounds": more["sounds"], "layout": O.P["layouts"][more.get("layout", 0)], "chat": {**more["chat"], "words": O.say(more["chat"]["words"], lang), "hello": O.say(more["chat"].get("hello"), lang)}, "foot": O.foot(look["name"], more, hours, when["page"]), "foot_columns": more["footer"].get("columns", 1), "icon": s.icon(business, brand), "assistant_picture": s.icon(business, brand, "assistant"),
                 "questions": [{**{k: v for k, v in q.items() if k != "ask"}, "ask": O.say(q["ask"], lang)} for q in more["questions"]], "rating": {"style": more["rating"]["style"], "ask": O.say(more["rating"]["ask"], lang)}, "warn": d.strict["warn"], "address": s.address(business, brand)}
     def ask(s, business, customer, name, text, lang, brand="main", said=None, page="", visitor=None, greet=None, now=None, **more):
         """A customer asks on that page: the answers to the questions before the chat are checked here, and join the ticket as its first note."""

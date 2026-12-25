@@ -45,7 +45,7 @@ class OwnLookTest(unittest.TestCase):
         parts = lambda page: [x["part"] for x in self.page(page)["foot"]]; self.assertIn("contact", parts("/shop/hats")); self.assertNotIn("contact", parts("/prices")); w["more"]["footer"]["contact"] = ""; self.assertEqual([x["why"] for x in self.k.save("kivu", "ama", w, MON)], ["foot"])
     def test_a_picture_on_the_button_comes_with_pro_and_leaves_with_it(self):
         self.plan("plus")
-        with self.assertRaises(PermissionError): self.k.set_logo("kivu", "ama", "main", b"x", now=MON, icon=True)
+        with self.assertRaises(PermissionError): self.k.set_logo("kivu", "ama", "main", b"x", now=MON, icon="icon")
         self.assertIsNone(self.page()["icon"])
     def test_emails_from_the_business_own_address_only_while_its_records_are_found(self):
         from services import emails as S
@@ -60,6 +60,13 @@ class OwnLookTest(unittest.TestCase):
         desk.send("jean", "own_help_received", "en"); self.assertIn("<help@kivu.example>", last()); self.assertNotIn("via", last()); self.assertEqual(door.sent[-1][1]["Reply-To"], "help@kivu.example")
         door.found["kivu.example"]["spf"] = False; desk.send("jean", "own_help_received", "en"); self.assertIn("via LynkOmni", last())                      # a record is gone: the email still goes
         door.found["kivu.example"]["spf"] = True; self.plan("plus"); desk.send("jean", "own_help_received", "en"); self.assertIn("via LynkOmni", last())
+    def test_another_person_reads_new_words_before_customers_do(self):
+        self.plan("max"); self.h.do("kivu", "ama", "add_person", {"id": "lea", "name": "Lea", "role": "lead", "teams": ["t1"], "langs": ["en"]}, now=MON); self.assertTrue(self.k.set_second("kivu", "ama", True, MON))
+        with self.assertRaises(PermissionError): self.k.set_second("kivu", "lea", False, MON)
+        w = self.now(); w["look"]["colour"] = "#B45309"; self.assertEqual(self.k.save("kivu", "lea", w, MON), []); self.assertEqual(self.now()["look"]["colour"], "#B45309")          # colours alone need nobody
+        w["more"]["words"] = {"solved": {"en": "All done"}}; self.assertEqual(self.k.save("kivu", "lea", w, MON), []); self.assertEqual(self.now()["more"]["words"], {}); self.assertEqual(self.k.waiting("kivu", "ama", MON)["main"]["by"], "lea")
+        self.assertFalse(self.k.agree("kivu", "lea", "main", True, MON)); self.assertTrue(self.k.agree("kivu", "ama", "main", True, MON)); self.assertEqual(self.page()["words"]["solved"], "All done")
+        w["more"]["words"] = {"solved": {"en": "Bye"}}; self.assertTrue(self.k.plan("kivu", "lea", w, MON + 86400, MON)["waits"]); self.assertEqual(self.k.of("kivu").planned, []); self.assertTrue(self.k.agree("kivu", "ama", "main", True, MON)); self.assertEqual(len(self.k.of("kivu").planned), 1); self.assertEqual(self.page()["words"]["solved"], "All done")
     def test_a_customer_hears_once_until_they_write_again(self):
         told = lambda: [k for _, _, k, _ in self.p.notifier.sender.sent if k.startswith("own_help_")]
         r = self.h.ask("kivu", "jean", "Jean", "Hello", "en", brand="main", now=MON)

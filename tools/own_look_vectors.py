@@ -83,13 +83,13 @@ def walk(seed):
         at += pick([0, 5, 1440, 40 * 1440]); b, b2 = pick([*s.now, "b9"]), pick([*s.now])
         def fresh(): w = random_whole(r, pick([.02, .1])); w["look"]["brand"] = b2; w["more"]["greets"] = w["more"]["greets"] or two(r, 2) if r.random() < .5 else []; return w
         g = {"id": pick(["g1", "g2"]), "version": pick("ab")}; who = f"v{r.randrange(40)}"
-        op, args = pick([*[lambda: ("save", [fresh()])] * 4, lambda: ("addBrand", [b, pick(["Sea", "Hill", "Lake", " "])]), lambda: ("removeBrand", [b]), *[lambda: ("undo", [b])] * 2, lambda: ("canUndo", [b]), *[lambda: ("keepLook", [fresh(), pick(["Sea", "sea ", "Snow", "Eid", " ", "x" * 41])])] * 2, *[lambda: ("useLook", [pick([*[x["id"] for x in s.own], "o0"]), b])] * 2, lambda: ("dropLook", [pick([*[x["id"] for x in s.own], "o0"])]), *[lambda: ("plan", [fresh(), at + pick([-5, 60, 2000, 900 * 1440]), at])] * 2, lambda: ("unplan", [f"l{r.randrange(1, 9)}"]),
+        op, args = pick([*[lambda: ("save", [fresh()])] * 4, lambda: ("addBrand", [b, pick(["Sea", "Hill", "Lake", " "])]), lambda: ("removeBrand", [b]), *[lambda: ("undo", [b])] * 2, lambda: ("canUndo", [b]), lambda: ("setSecond", [pick([True, True, False])]), *[lambda: ("needsSecond", [fresh()])] * 2, *[lambda: ("askSecond", [fresh(), pick(["ama", "ben"]), pick([0, 0, at + 900])])] * 2, *[lambda: ("agree", [b2, pick(["ama", "ben"]), pick([True, True, False]), at])] * 2, *[lambda: ("keepLook", [fresh(), pick(["Sea", "sea ", "Snow", "Eid", " ", "x" * 41])])] * 2, *[lambda: ("useLook", [pick([*[x["id"] for x in s.own], "o0"]), b])] * 2, lambda: ("dropLook", [pick([*[x["id"] for x in s.own], "o0"])]), *[lambda: ("plan", [fresh(), at + pick([-5, 60, 2000, 900 * 1440]), at])] * 2, lambda: ("unplan", [f"l{r.randrange(1, 9)}"]),
                          *[lambda: ("tick", [at])] * 2, *[lambda: ("copy", [b, b2])] * 2, *[lambda: ("saw", [b2, g, who])] * 3, *[lambda: ("asked", [b2, g, who])] * 3, lambda: ("trial", [b2, g["id"]]), *[lambda: ("keepVersion", [b2, g["id"], g["version"]])] * 2, *[lambda: ("move", [pick(TIERS), at])] * 2])()
         out.append([op, args, run(s, op, args)])
     return {"tier": TIERS[seed % 4], "first": first, "steps": out, "end": print_of(s.state())}
 
 
-def run(s, op, args): return getattr(s, {"addBrand": "add_brand", "removeBrand": "remove_brand", "canUndo": "can_undo", "keepLook": "keep_look", "useLook": "use_look", "dropLook": "drop_look", "keepVersion": "keep_version"}.get(op, op))(*args)
+def run(s, op, args): return getattr(s, {"addBrand": "add_brand", "removeBrand": "remove_brand", "canUndo": "can_undo", "keepLook": "keep_look", "setSecond": "set_second", "needsSecond": "needs_second", "askSecond": "ask_second", "useLook": "use_look", "dropLook": "drop_look", "keepVersion": "keep_version"}.get(op, op))(*args)
 
 
 def text():

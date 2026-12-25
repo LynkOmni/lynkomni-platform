@@ -15,8 +15,8 @@ import type { Mode } from "./branding.js";
 const OV = SUPPORT_PLANS.look.parts;
 type OvT = (k: string, v?: Record<string, string | number>) => string;
 export interface OlvLook { t: OvT; esc: (s: string) => string; lang: string; num: (n: number) => string; /** Read from right to left: the start of a line is then its right side. */ rtl?: boolean; /** A day (2027-02-01) as this person reads it. */ day?: (iso: string) => string }
-export type OlvPart = "main" | "looks" | OlPart;
-export const OLV_PARTS: readonly OlvPart[] = ["main", "looks", "ready", "colours", "words", "greets", "footer", "chat", "letters", "sounds", "layout", "questions", "rating", "code"];
+export type OlvPart = "main" | "looks" | "assistant" | OlPart;
+export const OLV_PARTS: readonly OlvPart[] = ["main", "looks", "assistant", "ready", "colours", "words", "greets", "footer", "chat", "letters", "sounds", "layout", "questions", "rating", "code"];
 export interface OlvState { tier: SpTier; part: OlvPart; more: OlMore; tried: boolean; day: string; planned: string; /** The figures of a welcome with two versions, handed in by the host. */ trial?: (id: string) => OlTrial }
 
 const olvOff = (L: OlvLook, st: OlvState, from: string): string => (["free", "plus", "pro", "max"].indexOf(st.tier) >= ["free", "plus", "pro", "max"].indexOf(from) ? "" : ` disabled data-why="${L.esc(L.t("sow_e_plan"))}"`);
@@ -112,11 +112,11 @@ export const olvLay = (m: OlMore): (typeof OV.layouts)[number] => OV.layouts[m.l
 /** The business's own logo beside its name; without one only the name. */
 export const olvLogo = (name: string, src: string): string => (src ? `<span class="sow-mark" aria-hidden="true">${avatarHtml({ name, src, size: "m", shape: "square" })}</span>` : "");
 /** The customer page with everything chosen: the first words, the questions, the foot and the button. */
-export function olvPreviewHtml(L: OlvLook, look: SpLook, m: OlMore, mode: Mode, business: string, hours: string, now: OlNow = { open: true, back: false }, logo = "", icon = ""): string {
+export function olvPreviewHtml(L: OlvLook, look: SpLook, m: OlMore, mode: Mode, business: string, hours: string, now: OlNow = { open: true, back: false }, logo = "", icon = "", face = ""): string {
   const c = olColours(look, m, mode); if (!c) return ""; const f = olFooter(look.name || business, m, hours, now.page ?? ""), waits = olWord(m, "waiting", L.lang);
   return `<div class="olv-pv ${mode} olv-head-${olvLay(m).head}" data-names="off" style="--sow-fill:${c.main.fill};--sow-on:${c.main.on};--olv-second:${c.second.fill};--olv-msg:${c.message.fill};--olv-on-msg:${c.message.on};--olv-main:${c.button.fill};--olv-on-main:${c.button.on};--olv-line:${c.button.ink};${olvFont(m.letters)}">
     <div class="sow-bar" style="${olvFont(m.letters, true)}">${olvLogo(look.name || business, logo)}<strong dir="auto">${L.esc(look.name || business)}</strong></div><p class="olv-msg" dir="auto">${L.esc(olWelcome(look, m, L.lang, now))}</p>${waits ? `<p class="olv-msg" dir="auto">${L.esc(waits)}</p>` : ""}
-    ${m.questions.filter((q) => !q.after).map((q) => `<p class="olv-ask" dir="auto">${L.esc(olvLang(q.ask, L.lang))}</p>`).join("")}<p class="sow-who">${look.assistant ? `<strong dir="auto">${L.esc(look.assistant)}</strong> · ` : ""}${L.esc(L.t("sow_np"))}</p>
+    ${m.questions.filter((q) => !q.after).map((q) => `<p class="olv-ask" dir="auto">${L.esc(olvLang(q.ask, L.lang))}</p>`).join("")}<p class="sow-who">${face ? `<span class="olv-face" aria-hidden="true">${avatarHtml({ name: "", src: face, size: "s", shape: "circle" })}</span> ` : ""}${look.assistant ? `<strong dir="auto">${L.esc(look.assistant)}</strong> · ` : ""}${L.esc(L.t("sow_np"))}</p>
     <div class="olv-feet${m.footer.columns === 2 ? " olv-two" : ""}">${f.map((x) => x.text.map((y) => `<p class="sow-foot"><bdi>${L.esc(y.replace(/^https:\/\//, ""))}</bdi></p>`).join("")).join("")}<p class="sow-foot">${L.esc(L.t("sow_behind", { name: business }))}</p>${look.powered ? `<p class="sow-foot">${L.esc(L.t("sow_powered_by"))}</p>` : ""}</div><div class="olv-place olv-${m.chat.side}">${olSay(m.chat.hello, L.lang) ? `<p class="olv-hello" dir="auto">${L.esc(olSay(m.chat.hello, L.lang))}</p>` : ""}${olvButtonHtml(L, m, m.chat.shape, false, icon)}</div></div>`;
 }
 /** The email a customer gets about a ticket, as it will look: the name on every plan, the logo and colours from Plus, the page's own head from Pro (services/own_look.py letter). */
