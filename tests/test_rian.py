@@ -33,7 +33,7 @@ class Rian(unittest.TestCase):
 
     def test_numbers_an_agreed_sum_leaves_out_are_looked_at_once_more(self):
         jobs = [j for j in json.load(open(os.path.join(ROOT, "contract", "vectors", "rian.v1.json"), encoding="utf-8"))["jobs"] if j["question"] == "What did the stall gain?"]
-        self.assertEqual([j["answer"]["asks"][0]["outcome"] for j in jobs], ["unsure", "answered", "answered", "unsure", "unsure"])   # 44 x 4,000 - 50 x 2,600 = 46,000, not 61,600
+        self.assertEqual([j["answer"]["asks"][0]["outcome"] for j in jobs], ["unsure", "answered", "answered", "unsure", "unsure", "unsure", "answered"])   # 44 x 4,000 - 50 x 2,600 = 46,000, not 61,600
         look = next(s["prompt"] for s in jobs[0]["steps"] if s["prompt"]["kind"] == "rest")
         left = look["user"].split("does not use these numbers of the passages: ")[1]
         self.assertTrue(look["careful"] and "50 (" in left and "6 (" in left and "4000 (" not in left)
