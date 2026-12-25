@@ -30,7 +30,7 @@ export class CwShop extends CwMore {
 
   // ---- 15. ask several shops -----------------------------------------------------------------------------------------------------
   private askPage(): string {
-    const S = this.requests, r = S.all.get(this.asked), shops = [this.c.business(), ...CW_SHOPS], top = this.top("cht_ask"), now = this.c.now();
+    const S = this.requests, r = S.all.get(this.asked), shops = [this.c.business(), ...CW_SHOPS], top = `${this.top("cht_ask")}<p class="of-sample">${this.c.icon("ui-info")}<span>${cwEsc(this.t("of_sample_note"))}</span></p>`, now = this.c.now();
     if (!r) return `${top}${this.section("of_page_cht_ask", `${this.wish.length ? `<p><strong>${cwEsc(this.things(this.wish))}</strong></p>` : ""}<div class="acl-form">${this.field("wish", "of_item", this.t("cw_hint_what"))}${this.field("wishn", "of_quantity", "2", "numeric")}</div><div class="acl-acts">${this.btn("askadd", "ex_add_line")}${this.wish.length ? this.btn("asksend", "cw_send_request", "primary") : ""}</div>`)}`;
     const seat = this.f["seat"] ?? "person", who = `<div class="acl-form">${this.select("seat", "acl_working_as", [["person", `${CW_ASKER} · ${this.t("of_customer")}`], ...shops.map((s) => [s, s] as [string, string])])}</div>`;
     if (seat !== "person") {
