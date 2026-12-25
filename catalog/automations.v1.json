@@ -3437,7 +3437,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py promotion"
   },
   {
    "id": "pre-order-arrived",
@@ -3475,6 +3476,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py hold_reminder",
    "consent": "transactional"
   },
   {
@@ -3491,7 +3493,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py cash_high"
   },
   {
    "id": "recall-list",
@@ -3507,7 +3510,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py recall_list"
   },
   {
    "id": "planned-count",
@@ -3523,7 +3527,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py planned_count"
   },
   {
    "id": "slow-stock-price-cut",
@@ -3539,7 +3544,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py slow_stock"
   },
   {
    "id": "back-order-fill",
@@ -3555,7 +3561,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py fill_orders"
   },
   {
    "id": "cold-goods-alert",
@@ -3659,6 +3666,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py win_back",
    "consent": "opt_in"
   },
   {
@@ -3675,7 +3683,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py post_due"
   },
   {
    "id": "listing-sync",
@@ -3693,7 +3702,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py sync_listing"
   },
   {
    "id": "campaign-ideas",
@@ -3709,7 +3719,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/shop_automations.py ideas"
   },
   {
    "id": "chat-assistant-answer",

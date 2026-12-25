@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Q5FQIEThc3NUGPBYD28WMP+nJgrDMMewzOS8ox//WFE=' 'sha256-LZGoWvlE5CR9uXr5SlPTD4tHp57VZ1/dQlTKzjhMg6g='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Q5FQIEThc3NUGPBYD28WMP+nJgrDMMewzOS8ox//WFE=' 'sha256-xdCcYWFKbFTdKoYjYnOdE+twyxz7XrmplgM8vRPeNzM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -2055,6 +2055,9 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 /* LynkExchange: a money changer sees its own wall board as customers do (ts/src/xcboard.ts) */
 .xb { display: grid; gap: 6px; } .xb h2 { margin: 0; font: 700 16px/1.3 var(--font-heading); } .xb-top { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; justify-content: space-between; } .xb-t { inline-size: 100%; border-collapse: collapse; } .xb-t th, .xb-t td { padding: 6px 4px; text-align: end; border-block-end: 1px solid var(--border-subtle); } .xb-t th:first-child { text-align: start; } .xb-t thead th { font-size: 12px; font-weight: 600; color: var(--text-secondary); } .xb-t td { font-feature-settings: var(--font-feature-tabular); white-space: nowrap; } .xb-foot { overflow-wrap: anywhere; } .xb .notice { display: flex; gap: 8px; align-items: center; margin: 0; }
 .xd-wall { max-inline-size: 560px; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-surface); } .xd-wall .sub { color: var(--text-secondary); font-size: 13px; margin: 0; }
+
+/* a supplier's questions (ts/src/fairpage.ts): every row takes the whole width, so its boxes line up */
+.rows li > .fr-line { flex: 1; min-inline-size: 0; }
 
 /* The shared parts' pages (ts/src/sharedview.ts, CONNECT UPDATE 71.3): calendar, contacts, recycle bin, audit, consents, test copy,
    plans and limits. Design tokens only; logical properties so right-to-left mirrors; text wraps in every language. */
@@ -103027,14 +103030,14 @@ function frSupplierHtml(v, L, f) {
     const t = L.t, p = `${L.prefix}fr:`;
     if (!v.asked)
         return "";
-    const may = L.role !== "viewer", hint = frEsc(t("su_eg", { x: "LODOC-1001-0001-3003" }));
+    const may = L.role !== "viewer", hint = frEsc(t("su_eg", { x: "LODOC-1001-0001-3000" }));
     const parts = frParts(t).map(([part, word]) => `<h3>${frEsc(word)}</h3><ul class="rows">${v.lines.filter((l) => l.part === part).map((l) => {
         const a = f[`a:${l.q}`] ?? l.answer ?? "", said = l.state === "accepted" ? t("fr_seen") : l.state === "turned_down" ? `${t("fr_turned_down")} ${l.note}` : "";
-        const box = (key, label, val, eg) => `<label class="of-field"><span>${frEsc(t(label))}</span><input data-in="${frEsc(`${p}f:${key}:${l.q}`)}" autocomplete="off" value="${frEsc(f[`${key}:${l.q}`] ?? val)}" placeholder="${eg}"></label>`;
+        const box = (key, label, val, eg) => `<label class="of-field"><span>${frEsc(t(label))}</span><input data-in="${frEsc(`${p}f:${key}:${l.q}`)}" aria-label="${frEsc(t(label))}" autocomplete="off" value="${frEsc(f[`${key}:${l.q}`] ?? val)}" placeholder="${eg}"></label>`;
         const form = `<div class="acl-form"><label class="of-field"><span>${frEsc(t("fr_answer"))}</span><select data-in="${frEsc(`${p}f:a:${l.q}`)}">${["", ...FR_SET.answers].map((x) => `<option value="${x}"${x === a ? " selected" : ""}>${frEsc(frAnswerWord(t, x || null))}</option>`).join("")}</select></label>${a === "yes" ? box("r", "su_f_ref", l.ref, hint) : a ? box("w", "fr_why", l.why, frEsc(t("fr_why_hint"))) : ""}</div>`;
-        return `<li><span><strong>${frEsc(t(`fr_q_${l.q}`))}</strong>${said ? `<br><span class="note">${frEsc(said)}</span>` : ""}${may ? form : `<br>${frEsc(frAnswerWord(t, l.answer))}`}</span></li>`;
+        return `<li><div class="fr-line"><strong>${frEsc(t(`fr_q_${l.q}`))}</strong>${said ? `<br><span class="note">${frEsc(said)}</span>` : ""}${may ? form : `<br>${frEsc(frAnswerWord(t, l.answer))}`}</div></li>`;
     }).join("")}</ul>`).join("");
-    const plans = v.plans.map((x) => `<li><span><strong>${frEsc(x.todo)}</strong><br><span class="note">${frEsc(t(`fr_q_${x.q}`))} · ${frEsc(frPlanWord(t, x.state, x.due))}</span>${may && (x.state === "open" || x.state === "late") ? `<div class="acl-form"><label class="of-field"><span>${frEsc(t("su_f_ref"))}</span><input data-in="${frEsc(`${p}f:d:${x.id}`)}" autocomplete="off" value="${frEsc(f[`d:${x.id}`] ?? "")}" placeholder="${hint}"></label></div><div class="acl-acts"><button class="secondary" data-act="${frEsc(`${p}done:${x.id}`)}">${frEsc(t("fr_done"))}</button></div>` : ""}</span></li>`).join("");
+    const plans = v.plans.map((x) => `<li><div class="fr-line"><strong>${frEsc(x.todo)}</strong><br><span class="note">${frEsc(t(`fr_q_${x.q}`))} · ${frEsc(frPlanWord(t, x.state, x.due))}</span>${may && (x.state === "open" || x.state === "late") ? `<div class="acl-form"><label class="of-field"><span>${frEsc(t("su_f_ref"))}</span><input data-in="${frEsc(`${p}f:d:${x.id}`)}" aria-label="${frEsc(t("su_f_ref"))}" autocomplete="off" value="${frEsc(f[`d:${x.id}`] ?? "")}" placeholder="${hint}"></label></div><div class="acl-acts"><button class="secondary" data-act="${frEsc(`${p}done:${x.id}`)}">${frEsc(t("fr_done"))}</button></div>` : ""}</div></li>`).join("");
     return `<section class="of-form"><h2>${frEsc(t("fr_title"))}</h2><p class="note">${frEsc(t("fr_you"))}</p>${v.held ? `<p><strong>${frEsc(t("fr_held_you"))}</strong></p>` : ""}${plans ? `<ul class="rows">${plans}</ul>` : ""}${parts}${v.until ? `<p class="note">${frEsc(t("fr_until", { day: v.until }))}</p>` : ""}${may ? `<div class="acl-acts"><button class="primary" data-act="${frEsc(`${p}send`)}">${frEsc(t("fr_send"))}</button></div>` : ""}</section>`;
 }
 function frSupplierAct(E, reg, me, parts, f) {
@@ -103733,6 +103736,7 @@ class LiveFair {
 
 
 const FR_PAGES = ["st_fair"];
+const FR_DOCS = ["LODOC-2001-0001-5003", "LODOC-2001-0001-5011", "LODOC-2001-0001-5029", "LODOC-2001-0001-5037", "LODOC-2001-0001-5045", "LODOC-2001-0001-5052", "LODOC-2001-0001-5060", "LODOC-2001-0001-5078", "LODOC-2001-0001-5086", "LODOC-2001-0001-5094", "LODOC-2001-0001-5102", "LODOC-2001-0001-5110", "LODOC-2001-0001-5128"];
 const frPct = (bp) => (bp === null ? "–" : `${Math.trunc(bp / 100)}%`);
 class FrView {
     c;
@@ -103789,7 +103793,7 @@ class FrView {
         const rate = E.rating(reg).map((x) => `<li><span><strong>${frEsc(x.org)}</strong> · ${frEsc(x.words)}<br><span class="note">${frEsc(this.t("fr_until", { day: x.until }))}</span></span></li>`).join("");
         return `<section class="of-form"><h2>${frEsc(r.name)}</h2>${held.length ? noticeHtml(this.t, { level: "warning", text: this.t("fr_held"), how: this.t("fr_held_how") }) : ""}${this.table(["fr_question", "fr_answer", "su_col_state", "sa_col_action"], lines)}<div class="acl-form">${this.field("why", "sa_f_why", this.t("sa_hint_why"))}</div></section>
       ${planForm}${plans.length ? `<section class="of-form"><h3>${frEsc(this.t("fr_plan"))}</h3>${this.table(["fr_todo", "su_col_state", "sa_col_action"], plans)}</section>` : ""}
-      <section class="of-form"><h3>${frEsc(this.t("fr_rating"))}</h3><p class="note">${frEsc(this.t("fr_rating_how"))}</p>${rate ? `<ul class="rows">${rate}</ul>` : ""}<div class="acl-form">${this.field("org", "fr_org", "Fabrikam")}${this.field("words", "fr_words", this.t("fr_words_hint"))}${this.field("ref", "su_f_ref", "LODOC-1001-0001-3003")}${this.field("until", "gl_f_until", fromDayNumber(dayNumber(this.c.today) + 365), "numeric")}</div><div class="acl-acts">${this.btn("rate", "fr_save")}</div></section>`;
+      <section class="of-form"><h3>${frEsc(this.t("fr_rating"))}</h3><p class="note">${frEsc(this.t("fr_rating_how"))}</p>${rate ? `<ul class="rows">${rate}</ul>` : ""}<div class="acl-form">${this.field("org", "fr_org", "Fabrikam")}${this.field("words", "fr_words", this.t("fr_words_hint"))}${this.field("ref", "su_f_ref", "LODOC-1001-0001-3000")}${this.field("until", "gl_f_until", fromDayNumber(dayNumber(this.c.today) + 365), "numeric")}</div><div class="acl-acts">${this.btn("rate", "fr_save")}</div></section>`;
     }
     loadSample() {
         this.c.sample();
@@ -103798,7 +103802,7 @@ class FrView {
         R.forEach((r, i) => {
             E.ask(r.id, "u-owner");
             for (const { id } of FAIR.questions)
-                E.answer(r.id, id, i && id === "forced_labour" ? { answer: "no" } : id === "chemicals" ? { answer: "not_us", why: this.t("fr_why_hint") } : { answer: "yes", ref: id === "own_suppliers" ? "" : `LODOC-2001-0001-${5000 + FAIR.questions.findIndex((x) => x.id === id)}` }, `portal:${r.id}`);
+                E.answer(r.id, id, i && id === "forced_labour" ? { answer: "no" } : id === "chemicals" ? { answer: "not_us", why: this.t("fr_why_hint") } : { answer: "yes", ref: id === "own_suppliers" ? "" : FR_DOCS[FAIR.questions.findIndex((x) => x.id === id)] }, `portal:${r.id}`);
             E.send(r.id, `portal:${r.id}`);
             if (!i)
                 for (const { id } of FAIR.questions)

@@ -1379,6 +1379,13 @@
     "until"
    ],
    "note": "A season permit became free and is offered to the next in line until this time."
+  },
+  "BusinessDetailsChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "fields"
+   ],
+   "note": "Something the public may see changed (hours, address, phone, name or website): only which fields, never what they say."
   }
  }
 }
