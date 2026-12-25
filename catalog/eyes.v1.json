@@ -1,0 +1,91 @@
+{
+ "version": 1,
+ "agreed": "Owner, 25 December 2026, 15:11: all 40 LynkCCTV improvements approved (claude/lynkomni-lynkcctv-beat-the-leaders.md, points 1 to 5 and 10).",
+ "rule": "Picture recognition runs on the site's own computer and works with no connection; no picture leaves the site for it. Only a model written here, with one of the licences below and the exact fingerprint, is ever loaded. It says what a thing looks like (a person, a vehicle), never who somebody is. How well it works is measured on a fixed test set and never claimed: a kind stays on trial, seen by the owner but calling nobody, until it passes its bar in every group measured, the weakest one included.",
+ "licences": ["Apache-2.0", "MIT"],
+ "models": [
+  {
+   "id": "yolox-nano",
+   "version": "0.1.1rc0",
+   "file": "yolox_nano.onnx",
+   "url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_nano.onnx",
+   "sha256": "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d",
+   "licence": "Apache-2.0",
+   "licence_at": "https://github.com/Megvii-BaseDetection/YOLOX/blob/main/LICENSE",
+   "trained_on": "COCO 2017",
+   "lawyer_checked": false,
+   "input": 416,
+   "strides": [8, 16, 32],
+   "for": "small computers and many cameras"
+  },
+  {
+   "id": "yolox-tiny",
+   "version": "0.1.1rc0",
+   "file": "yolox_tiny.onnx",
+   "url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.onnx",
+   "sha256": "427cc366d34e27ff7a03e2899b5e3671425c262ea2291f88bb942bc1cc70b0f7",
+   "licence": "Apache-2.0",
+   "licence_at": "https://github.com/Megvii-BaseDetection/YOLOX/blob/main/LICENSE",
+   "trained_on": "COCO 2017",
+   "lawyer_checked": false,
+   "input": 416,
+   "strides": [8, 16, 32],
+   "for": "an ordinary computer"
+  },
+  {
+   "id": "yolox-s",
+   "version": "0.1.1rc0",
+   "file": "yolox_s.onnx",
+   "url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx",
+   "sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+   "licence": "Apache-2.0",
+   "licence_at": "https://github.com/Megvii-BaseDetection/YOLOX/blob/main/LICENSE",
+   "trained_on": "COCO 2017",
+   "lawyer_checked": false,
+   "input": 640,
+   "strides": [8, 16, 32],
+   "for": "a strong computer and people far away"
+  }
+ ],
+ "kinds": {
+  "COCO 2017": {
+   "person": [0],
+   "bicycle": [1],
+   "vehicle": [2, 3, 5, 7],
+   "animal": [14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+   "bag": [24, 26, 28]
+  }
+ },
+ "not_yet": {
+  "smoke": "No openly licensed model in this register knows smoke, so nothing here says it sees smoke. LynkCCTV is never a fire alarm."
+ },
+ "look": {
+  "sure": 45,
+  "overlap_bp": 4500,
+  "cells": [32, 18],
+  "light_step": 14,
+  "least_cells": 2,
+  "margin_bp": 3500,
+  "whole_bp": 6000,
+  "rest_s": 10,
+  "every_ms": 500,
+  "keep_track_s": 6,
+  "same_track_bp": 2500,
+  "same_height_bp": 5500,
+  "reserve_bp": 3000
+ },
+ "bar": {
+  "match_bp": 5000,
+  "least_shown": 100,
+  "groups": ["day", "night", "rain", "fog", "crowd"],
+  "found_bp": {
+   "day": 9500,
+   "night": 9000,
+   "rain": 9000,
+   "fog": 9000,
+   "crowd": 9000
+  },
+  "right_bp": 9500
+ },
+ "measured": []
+}

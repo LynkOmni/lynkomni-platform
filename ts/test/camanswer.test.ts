@@ -4,6 +4,7 @@ import test from "node:test";
 import { LiveCameraAlarms } from "../src/camalarmlive.js";
 import { LiveCameraAnswers, cnWord } from "../src/camanswer.js";
 import { LiveCameras } from "../src/camlive.js";
+import { LiveMonitoring } from "../src/cammonitor.js";
 import { LivePhoneCamera } from "../src/camphone.js";
 import { LiveCameraWatch } from "../src/camwatchlive.js";
 
@@ -41,4 +42,23 @@ test("an old phone films only with a yes, rests when hot, and sends stills on sl
   p.kbps = 299; assert.equal(p.sends(true), "stills"); p.kbps = 300; assert.equal(p.sends(true), "video"); p.heat(450); assert.equal(p.films(), false); p.heat(420); assert.equal(p.films(), false); p.heat(399); assert.equal(p.films(), true);   // stops at 45.0, starts again below 40.0
   assert.equal(p.stop("g").why, "not_allowed"); assert.equal(p.stop("o").ok, true); assert.equal(c.camera(cam)!.at.state, "offline");
   assert.equal(c.setKeep(s, 61, "o").why, "days"); assert.equal(c.setKeep(s, 0, "o").why, "days"); assert.equal(c.setKeep(s, 60, "g").why, "not_allowed"); assert.equal(c.setKeep(s, 60, "o").ok, true); assert.equal(c.keepDays(s), 60);
+});
+test("a monitoring company sees only what was opened, looks first, calls in the owner's order, and finishes a real alarm only once somebody knows", () => {
+  let t = 1_000_000; const now = (): number => t, c = new LiveCameras([{ id: "o", role: "owner" }], "k", now, "Pro"), s = c.addSite({ name: "Shop" }, "o").id!, yard = c.addCamera({ site: s, name: "Yard", place: "public", kbps: 1000 }, "o").id!, till = c.addCamera({ site: s, name: "Till", place: "public", kbps: 1000 }, "o").id!;
+  const a = new LiveCameraAlarms(c), w = new LiveCameraWatch(a, "k"); w.open({ who: "watchers", kind: "monitoring", cameras: [yard], alarms: true, until: t + 86_400 }, "o"); const seen: string[] = [];
+  const m = new LiveMonitoring("watchers", [{ id: "p1", role: "operator" }, { id: "p2", role: "operator" }, { id: "l", role: "lead" }], [{ id: "k1", name: "Corner Shop", watch: w, call: ["Grace", "Eric"], guard: false }], now, (x) => { seen.push(x.done!.what); });
+  a.panic(s, "o", till); assert.equal(m.open().length, 0); const id = a.panic(s, "o", yard); assert.equal(m.open().length, 1); t += 61; assert.equal(m.open()[0]!.over, true);                       // urgent: 60 seconds
+  assert.equal(m.take("k1", id, "x").why, "not_allowed"); const k = m.take("k1", id, "p1").id!; assert.deepEqual(m.take("k1", id, "p2"), { ok: false, why: "somebody_has_it", who: "p1" }); assert.equal(m.called(k, true, "p1").why, "look_first");
+  assert.equal(m.look(k, "p2").why, "not_yours"); t += 9; assert.equal(m.look(k, "p1").ok, true); assert.equal(m.send(k, "p1").why, "not_agreed"); assert.equal(m.next(k), "Grace"); m.called(k, false, "p1"); assert.equal(m.next(k), "Eric");
+  assert.equal(m.finish(k, "real", "A thief ran away", "p1").why, "tell_somebody"); m.called(k, false, "p1"); assert.equal(m.next(k), "Grace"); m.called(k, true, "p1"); assert.equal(m.finish(k, "real", " ", "p1").why, "reason_missing");
+  assert.equal(m.pass(k, "p2", "p2").why, "not_yours"); assert.equal(m.pass(k, "p2", "l").ok, true); assert.equal(m.finish(k, "real", "A thief ran away", "p2").ok, true); assert.deepEqual(seen, ["real"]); assert.equal(m.open().length, 0);
+  assert.deepEqual(m.report("k1", 0, t + 1), { alarms: 1, wait_s: 70, nothing: 0 });                                                                                     // 61 + 9 seconds
+  t += 86_400; a.panic(s, "o", yard); assert.equal(m.open().length, 0);                                                                                                   // the owner's day is over
+});
+test("an alarm says why it called, and a kind still on trial calls nobody", () => {
+  let t = 1_000_000; const c = new LiveCameras([{ id: "o", role: "owner" }], "k", () => t, "Pro"), s = c.addSite({ name: "Shop" }, "o").id!, cam = c.addCamera({ site: s, name: "Yard", place: "public", kbps: 1000 }, "o").id!, a = new LiveCameraAlarms(c); c.setMode(s, "closed", "o");
+  const z = a.addZone({ camera: cam, kind: "intrusion", points: [[0, 0], [10000, 0], [10000, 10000], [0, 10000]] }, "o").id!;
+  assert.deepEqual(a.sight({ id: "1", camera: cam, t, track: "1", kind: "person", at: [5000, 9000], sure: 91, by: "yolox-nano 0.1.1rc0", trial: true }), []); assert.equal(a.tried.length, 1);
+  assert.equal(a.sight({ id: "2", camera: cam, t, track: "1", kind: "person", at: [5000, 9000], sure: 91, by: "yolox-nano 0.1.1rc0" }).length, 1); assert.deepEqual(a.alarms[0]!.why, { kind: "person", sure: 91, by: "yolox-nano 0.1.1rc0", zone: z });
+  a.panic(s, "o"); assert.equal(a.alarms[1]!.why, null);
 });

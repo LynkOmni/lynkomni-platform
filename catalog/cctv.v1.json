@@ -247,6 +247,14 @@
   "hot_tenths_c": 450,
   "cool_tenths_c": 400
  },
+ "monitoring": {
+  "rule": "A monitoring company sees only the cameras and alarms an owner opened to it, until the day the owner set, and the owner can read every look. One operator has an alarm at a time. The operator looks first, then calls the owner's people in the owner's order, and sends the company's own guard only where the owner agreed. A real alarm closes only after somebody was reached, a guard was sent, or everybody was called. LynkOmni never calls the police by itself, and an alarm is never an accusation.",
+  "waits_s": {
+   "urgent": 60,
+   "check": 180
+  },
+  "rounds": 2
+ },
  "sales": {
   "window_s": 20,
   "kinds": [
