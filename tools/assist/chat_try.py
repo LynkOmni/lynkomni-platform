@@ -10,10 +10,21 @@ from core import rian_chat as C  # noqa: E402
 from services.rian_chat_runner import ChatModel, answer  # noqa: E402
 
 
+class Told(ChatModel):
+    """Keeps what the model really said, to see what was held back."""
+    said = ""
+
+    def ask(self, prompt, more=None):
+        self.said = ""
+        for piece in super().ask(prompt, more):
+            self.said += piece
+            yield piece
+
+
 def main(port, name, path):
     with open(os.path.join(ROOT, "tools", "assist", "chat_tasks.v1.json"), encoding="utf-8") as f:
         questions = json.load(f)["questions"]
-    model, rows = ChatModel(int(port), timeout=600), []
+    model, rows = Told(int(port), timeout=600), []
     for q in questions:
         chat = C.new_chat(q["id"], "tester", "2026-12-25")
         if q.get("file"):
@@ -30,10 +41,10 @@ def main(port, name, path):
             r = answer(chat, model, "records" if records or q.get("file") else "ideas", q.get("lang", "English"), name, "business_computer", records, shown=shown)
         t = chat["turns"][-1]
         ok = r["why"] is None and all(re.search(n, t["text"]) for n in q["need"]) and not any(re.search(n, t["text"]) for n in q["never"])
-        rows.append({"id": q["id"], "ok": bool(ok), "state": t["state"], "check": t["check"], "why": r["why"], "first": round(first or 0, 1), "seconds": round(time.time() - t0, 1), "text": t["text"], "raw": t["raw"]})
+        rows.append({"id": q["id"], "ok": bool(ok), "state": t["state"], "check": t["check"], "why": r["why"], "first": round(first or 0, 1), "seconds": round(time.time() - t0, 1), "text": t["text"], "said": model.said})
         print("OK " if ok else "LOOK", q["id"], t["state"], t["check"], r["why"] or "", f"first words {rows[-1]['first']} s, all {rows[-1]['seconds']} s\n     ", t["text"].replace("\n", " / ")[:600], flush=True)
-        if t["state"] == "held":
-            print("      raw:", t["raw"].replace("\n", " / ")[:600], flush=True)
+        if t["state"] == "held" or not ok:
+            print("      said:", model.said.replace("\n", " / ")[:600], flush=True)
     print("TOTAL", sum(r["ok"] for r in rows), "of", len(rows), "held back", sum(r["state"] == "held" for r in rows))
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"model": name, "rows": rows}, f, ensure_ascii=False, indent=1)
