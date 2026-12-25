@@ -16,14 +16,15 @@ import type { SvPlan } from "../../../ts/src/surveydesk.js";
 import type { AtTier } from "../../../ts/src/attenddesk.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
-import { ScreenShow, ssBandHtml, ssToday } from "../../../ts/src/screenshow.js";
+import { ScreenShow, ssBandHtml, ssBoardHtml, ssToday } from "../../../ts/src/screenshow.js";
 import { LiveArrivals, abAct, abBoardHtml, abStaffHtml, abVoice } from "../../../ts/src/arriveboard.js";
 import type { AbFact, AbWay } from "../../../ts/src/arriveboard.js";
+import { qrSvg } from "../../../ts/src/qr.js";
 import { watchNames } from "../../../ts/src/names.js";
 
 declare const DATA: Build & { people: { queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
 const TIERS = ["free", "plus", "pro", "max"] as const;
-const S: PanelState & { ticks: number; sound: boolean; said: string; second: string; poll?: boolean; board: "" | AbWay; calls: string } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: true, lang: "en", ticks: 0, sound: false, said: "", second: "", board: "", calls: "" };
+const S: PanelState & { ticks: number; sound: boolean; said: string; second: string; poll?: boolean; many?: boolean; board: "" | AbWay | "notices"; calls: string } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: true, lang: "en", ticks: 0, sound: false, said: "", second: "", board: "", calls: "" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <E extends HTMLElement>(sel: string): E => document.querySelector(sel) as E;
@@ -80,6 +81,17 @@ function arrivals(way: AbWay): void {
   if (v.call && key !== S.calls) for (const l of S.second && S.second !== S.lang ? [S.lang, S.second] : [S.lang]) chime(abVoice(v.call.row, speakIn(l)), W.isTest() ? "en" : l);
   S.calls = key; const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = abStaffHtml(AR, now, L);
 }
+/** The notice board (ts/src/screenshow.ts): news, offers, events and open jobs of the place on the whole screen. Samples. */
+const NOTES = new ScreenShow();
+function noticesSample(many: boolean): void {
+  NOTES.items = []; const d = today(), day = (n: number): string => ssToday(Date.now() + n * 86_400_000, C.pack().tz), add = (kind: "news" | "offer" | "event" | "job", title: string, text: string, until: string): void => { NOTES.add({ kind, title, text, from: d, until }, OWNER, Date.now(), d); };
+  add("event", t("ss_event"), t("ds_place"), day(3)); add("job", t("role_cashier"), t("sample_shop"), day(12)); add("offer", t("p_soup"), "", day(5)); add("news", t("ss_h_title"), t("ss_h_text"), ""); if (many) for (const [i, k] of (["role_kitchen_staff", "role_rider"] as const).entries()) add("job", t(k), t("sample_shop"), day(20 + i));
+}
+function notices(): void {
+  const el = $("#screen"), now = Date.now(); if (!NOTES.items.length) noticesSample(S.many === true);
+  el.innerHTML = ssBoardHtml(NOTES.board(now, today()), { t, day: showDay, icon, place: t("ds_place"), clock: clock(now), jobs: qrSvg("https://shop.lynkomni.com/sample.shop/jobs", "shop.lynkomni.com/sample.shop/jobs", esc), digits: (n) => new Intl.NumberFormat(C.locale()).format(n), footer: look().powered });
+  const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<p>${esc(t("ss_board_help"))}</p>`;
+}
 let REFIT: (() => void) | undefined;
 /** Turning (owner, 2026-11-26): Upright or Sideways from the panel; the body takes its turned shape and the screen its layout. */
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tv"), screens: [$("#screen")], turn: S.turn, width: 724, sidewaysWidth: 460, shape: { width: 1920, height: 1080, device: "queue-display" } }, REFIT);
@@ -89,6 +101,7 @@ function drawScreen(): void {
   Q.tier = S.tier as AtTier; Q.voice = S.second && S.second !== S.lang ? [S.lang, S.second] : [S.lang];
   const top = Q.tickets.filter((x) => x.state === "called").sort((a, b) => (b.calledAt ?? 0) - (a.calledAt ?? 0))[0];
   SV.tier = S.tier as AtTier;
+  if (S.board === "notices") { notices(); return; }
   if (S.board) { arrivals(S.board); return; }
   if (S.poll) { el.innerHTML = svScreenView(SV, look()); const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns"><button type="button" data-act="ds:vote:5">5</button><button type="button" data-act="ds:vote:2">2</button></div>`; return; }
   el.innerHTML = quScreenView(Q, look(), speakIn, pairCodeAt(Math.floor(Date.now() / 180_000)))
@@ -113,7 +126,8 @@ function panel(): void {
     + `<div class="ctl-extra"><label class="center"><span>${esc(t("ds_second_language"))}</span> <select data-kctl="second"><option value="">–</option>${langs.map((l) => `<option value="${esc(l)}" ${S.second === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>
       <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label></div>` + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent"], (k) => {
+  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "notices", "notices-many", "notices-none"], (k) => {
+    if (k.startsWith("notices")) { S.poll = false; S.board = "notices"; S.many = k === "notices-many"; noticesSample(S.many); if (k === "notices-none") { NOTES.items = []; NOTES.add({ kind: "news", title: "-", text: "", from: today(), until: "" }, OWNER, Date.now(), today()); NOTES.items[0]!.off = true; } draw(); return; }
     S.poll = false; S.board = k === "departures" ? "out" : k.startsWith("arrivals") ? "in" : ""; if (S.board) { arrivalsSample(k); draw(); return; }
     S.poll = k === "live-poll";
     for (const c of Q.counters) { if (c.serving) Q.finish(c.id, "served"); Q.counterState(c.id, "open"); }
@@ -134,7 +148,7 @@ function main(): void {
     if (el.dataset["kctl"] === "second") { S.second = el.value; draw(); return; }
     if (el.dataset["kctl"] === "only") { Q.joinFrom = el.checked ? "only_at_the_place" : "anywhere"; draw(); return; }
     if (DEV.change(el)) return;
-    if (panelChange(el, S, DATA, { tiers: TIERS })) panel(); draw();
+    if (panelChange(el, S, DATA, { tiers: TIERS })) panel(); NOTES.items = []; draw();
   });
   document.addEventListener("keydown", (e) => { if (DEV.key(e)) return; });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (!reducedMotion() && S.ticks % 15 === 0 && document.querySelector("#screen .flash") || S.ticks % (S.board ? 10 : 30) === 0 && !S.poll && !document.activeElement?.closest("#screen, #till")) draw(); }, 400);
