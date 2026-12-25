@@ -71,3 +71,13 @@
 .sup-field input { min-height: 48px; padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.4 var(--font-body); inline-size: 100%; }
 .sup-plan h3 { margin: 0 0 4px; font: 700 15px var(--font-heading); color: var(--brand-ink); }
 .sup-plan ol { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; }
+
+/* what helps the person, who else is on a ticket, and its history */
+.sup-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 400 14px/1.4 var(--font-body); color: var(--text-primary); overflow-wrap: anywhere; } .sup-tick input { flex: none; inline-size: 24px; block-size: 24px; }
+.sup-tick span { min-inline-size: 0; }
+.sup-plan { display: flex; flex-direction: column; gap: 8px; } .sup-open > .sup-plan, .sup-open > .sup-where { padding: 0 12px; } .sup-open > :last-child { padding-block-end: 12px; }
+.sup-plan p { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; } .sup-plan li { color: var(--text-primary); overflow-wrap: anywhere; } .sup-plan li[aria-current="step"] { font-weight: 700; }
+.sup-mates { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; } .sup-mates li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .sup-mates span { min-inline-size: 0; overflow-wrap: anywhere; }
+.sup-mates button, .sup-where .out-row button { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.sup-where h3 { margin: 0; font: 700 15px var(--font-heading); color: var(--brand-ink); } .sup-where .out-row { display: flex; flex-wrap: wrap; gap: 8px; } .sup-where .out-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.sup-tick input:focus-visible, .sup-mates button:focus-visible, .out-row button:focus-visible { outline: 3px solid var(--focus-ring); }

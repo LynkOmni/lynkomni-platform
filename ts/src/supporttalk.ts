@@ -11,7 +11,9 @@ export const supTeam = (t: (k: string) => string, d: SuDeskId): string => ST_PRO
 export interface StTalk { msgs: ChatMsg[]; /** Who is on now, or "" when nobody has it. */ live: string; lead: (who: string) => boolean }
 export function supportTalk(H: LiveSupport, c: SuCase, o: { /** Display name, never the legal name. */ name: (id: string) => string; now: number; /** The reader: their own messages stand on their side. */ me: string;
   /** A team's name in the reader's language, for "passed you to ... in ...". */ team?: (desk: SuDeskId) => string;
-  /** How many of the last messages still wait on the device. */ queued?: number }): StTalk {
+  /** How many of the last messages still wait on the device. */ queued?: number;
+  /** At the desk: what stands in place of a covered message, and what is drawn under one. */ covered?: (n: number) => { text: string; noteHtml: string } | null;
+  /** Escapes text for a name shown under a message of someone the person added. */ esc?: (s: string) => string }): StTalk {
   const msgs: ChatMsg[] = [], said = c.messages.filter((m) => m.from !== "note"), waits = o.queued ?? 0, lead = (who: string): boolean => !!H.helpers.find((h) => h.id === who)?.lead;
   const line = (key: string, at: number, kind: string, values: Record<string, string>): void => { msgs.push({ id: `${c.id}-${key}`, author: "system", out: false, text: "", at, state: "accepted", line: { kind, values } }); };
   /** Who is in the conversation: one helper at a time, and the leads who joined, who stay. */
@@ -32,7 +34,8 @@ export function supportTalk(H: LiveSupport, c: SuCase, o: { /** Display name, ne
   said.forEach((m, i) => {
     upTo(m.from === "helper" ? m.at : m.at - 1);
     if (m.from === "helper" && !here(m.who)) join(m.who, m.at, String(i));
-    msgs.push({ id: `${c.id}-${i}`, author: m.from === "assist" ? "assistant" : m.from === "person" ? "customer" : "support", out: m.who === o.me, text: m.text, at: m.at,
+    const hid = m.covered ? o.covered?.(c.messages.indexOf(m)) : null, other = m.from === "person" && m.who !== c.account && m.who !== o.me && o.esc ? `<span class="ch-note" dir="auto">${o.esc(o.name(m.who))}</span>` : "";
+    msgs.push({ id: `${c.id}-${i}`, author: m.from === "assist" ? "assistant" : m.from === "person" ? "customer" : "support", out: m.who === o.me, text: hid ? hid.text : m.text, at: m.at, ...(hid || other ? { noteHtml: hid ? hid.noteHtml + other : other } : {}),
       state: i < said.length - waits ? "accepted" : "queued", times: { written: m.at }, ...(m.from === "helper" ? { from: { name: o.name(m.who), supervisor: lead(m.who) } } : {}) });
   });
   upTo(Number.MAX_SAFE_INTEGER);

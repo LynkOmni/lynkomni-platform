@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LiveSupport } from "../src/supportlive.js";
 import { newSowState, supportOwnAct, supportOwnHtml, supportOwnInput } from "../src/supportownview.js";
+import { visitorAct } from "../src/supportvisit.js";
 import type { SpLook } from "../src/supportplan.js";
 const look: SpLook = { brand: "main", name: "Kivu Fresh Market", colour: "#0F766E", welcome: { en: "Hello" }, footer: [], address: "", powered: true, assistant: "" };
 const V = { t: (k: string, v: Record<string, string | number> = {}): string => [k, ...Object.values(v)].join(" "), esc: (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;"), lang: "en", num: String };
@@ -15,8 +16,8 @@ test("Your look: nothing is saved until it is right, every save can be undone, a
 });
 test("the plan never cuts a customer off, and a visitor learns nothing about accounts", () => {
   const st = newSowState("plus", look); st.tab = "plan"; st.used = { helpers: 5, tickets_a_month: 2140 }; const h = supportOwnHtml(V, st); assert.ok(h.includes("sow_over_how")); st.other = "max"; assert.ok(supportOwnHtml(V, st).includes("sow_move_ok"));
-  st.tab = "page"; st.ask.text = "Does ama@shop.example have an account?"; supportOwnAct(st, "sow:send"); assert.equal(st.ask.answer, ""); st.ask.email = { text: "me@mail.example", valid: true }; supportOwnAct(st, "sow:send"); assert.equal(st.ask.answer, "sign_in");
-  st.ask.text = "How do I print?"; supportOwnAct(st, "sow:send"); assert.equal(st.ask.answer, "general");
+  st.tab = "page"; st.ask.text = "Does ama@shop.example have an account?"; visitorAct(st.ask, "sv:send"); assert.equal(st.ask.answer, ""); st.ask.email = { text: "me@mail.example", valid: true }; visitorAct(st.ask, "sv:send"); assert.equal(st.ask.answer, "sign_in");
+  st.ask.text = "How do I print?"; visitorAct(st.ask, "sv:send"); assert.equal(st.ask.answer, "general");
 });
 test("the plan of a ticket: six steps at most, done once, and never a word that money is on its way", () => {
   const S = new LiveSupport([{ id: "ana", desk: "payments", langs: ["en"], lead: false, online: true, last: 0 }]), at = Date.UTC(2027, 0, 4, 9) / 60_000, id = S.open({ account: "ama", topic: "payments", side: "internal", asks: "business", service: "lynkpos", level: "help", lang: "en", country: "GH", text: "x", at }).id!;

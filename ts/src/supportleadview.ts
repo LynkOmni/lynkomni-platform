@@ -6,6 +6,7 @@ import { SUPPORT_RULES } from "./support.generated.js";
 import type { LiveSupport, SuCase, SuTopic } from "./supportlive.js";
 import { supTeam } from "./supporttalk.js";
 import type { SudLook, SudState } from "./supportdesk.js";
+import { mayPractise, teamCareHtml } from "./supportteam.js";
 import { ticketLeadHtml } from "./ticketboard.js";
 import { noticeHtml } from "./errorbox.js";
 import type { Notice } from "./errorbox.js";
@@ -44,7 +45,7 @@ export function supportShiftHtml(H: LiveSupport, L: SudLook, st: SudState): stri
 /** The two views of a lead, and End my shift for everyone. */
 export function supportBarHtml(H: LiveSupport, L: SudLook, st: SudState): string {
   const { t, esc } = L, tab = (on: boolean, act: string, key: string): string => `<button type="button" class="btn ghost sul-tab" data-act="${act}" aria-current="${on}">${esc(t(key))}</button>`;
-  return `<div class="sud-acts sul-bar">${sulLead(H, st.me) ? `${tab(!st.board && !st.board2.on, "sud:mine", "sul_mine")}${tab(st.board, "sud:board", "sul_board")}` : tab(!st.board2.on, "sud:mine", "sul_mine")}${tab(!st.board && st.board2.on, "sud:tickets", "sud_board")}${st.shift ? "" : sulBtn(L, "sud:shift", "sul_shift", "ghost")}</div>`;
+  return `<div class="sud-acts sul-bar">${sulLead(H, st.me) ? `${tab(!st.board && !st.board2.on, "sud:mine", "sul_mine")}${tab(st.board, "sud:board", "sul_board")}` : tab(!st.board2.on && !st.care.practice, "sud:mine", "sul_mine")}${tab(!st.board && st.board2.on, "sud:tickets", "sud_board")}${mayPractise(H, st) ? tab(st.care.practice, "stc:practice", "sud_pr") : ""}${st.shift ? "" : sulBtn(L, "sud:shift", "sul_shift", "ghost")}</div>`;
 }
 export function supportBoardHtml(H: LiveSupport, L: SudLook, st: SudState): string {
   const { t, esc } = L, B = H.board(st.me, st.now); if (!B) return "";
@@ -56,7 +57,7 @@ export function supportBoardHtml(H: LiveSupport, L: SudLook, st: SudState): stri
     <section class="sud-block"><h3>${esc(t("sul_people"))}</h3>${B.helpers.map((h) => `<div class="sud-other"><p><strong>${esc(L.name(h.id))}</strong> · ${esc(t(h.online ? "sul_on" : "sul_off"))}</p><p>${esc(t("sul_open", { open: h.open, limit: h.limit }))} · ${esc(t("sul_hard", { n: h.hard }))}</p>
       ${h.id === st.me ? "" : `<div class="sul-form">${sulPick(L, `sulLimit_${h.id}`, `sud:limit:${h.id}`, "sul_limit", String(h.limit), Array.from({ length: max }, (_, i) => [String(i + 1), String(i + 1)] as const))}<button type="button" class="btn ghost" aria-pressed="${h.learner}" data-act="sud:learner:${esc(h.id)}">${esc(t("sul_train"))}</button></div>`}</div>`).join("")}</section>
     ${talks.length ? `<section class="sud-block"><h3>${esc(t("sul_talks"))}</h3>${talks.map((c) => `<div class="sud-other"><p><strong>${esc(L.name(c.account))}</strong> · ${esc(L.name(c.helper!))}</p><p>${esc(c.text)}</p>${c.with.includes(st.me) ? `<p class="sud-only">${esc(t("sul_in"))}</p>` : sulBtn(L, `sud:joinin:${c.id}`, "sul_join", "ghost")}</div>`).join("")}</section>` : ""}
-    ${ticketLeadHtml(H, L, st)}
+    ${ticketLeadHtml(H, L, st)}${teamCareHtml(H, L, st)}
     <section class="sud-block"><h3>${esc(t("sul_forecast"))}</h3>${F ? `<p class="sud-only">${esc(t("sul_fc_note"))}</p><ul class="sul-bars" data-order="fixed" data-why="time_size">${F.map((x) => `<li><span>${esc(L.chat.clock(x.hour * 60))}</span><span class="sud-track" aria-hidden="true"><i class="sud-fill" style="inline-size:${Math.floor((x.people * 100) / top)}%"></i></span><strong>${x.people}</strong></li>`).join("")}</ul>` : `<p>${esc(t("sul_fc_few"))}</p>`}</section>
     ${B.moves.length ? `<section class="sud-block"><h3>${esc(t("sul_moves"))}</h3><ul class="sud-log">${B.moves.map((m) => `<li><span>${esc(L.when(m.at))}</span><span>${esc(t("sul_move", { from: L.name(m.from), to: L.name(m.to) }))}. ${esc(t(SUL_REASON[m.reason] ?? "sul_r_other_team"))}${m.note ? `: ${esc(m.note)}` : ""}</span></li>`).join("")}</ul></section>` : ""}</div>`;
 }
@@ -68,7 +69,7 @@ export function supportLeadAct(H: LiveSupport, st: SudState, t: SudLook["t"], ac
   st.msg = null;
   if (what === "passing") { st.pass = { open: !st.pass.open, to: "", reason: "", note: "" }; return true; }
   if (what === "shift") { st.shift = st.shift ? null : {}; return true; }
-  if (what === "board" || what === "mine") { st.board = what === "board"; st.board2.on = false; return true; }
+  if (what === "board" || what === "mine") { st.board = what === "board"; st.board2.on = false; st.care.practice = false; return true; }
   if (!st.online) { st.msg = { level: "error", text: t("offline"), how: t("fd_go_online") }; return true; }
   if (what === "offer") {
     const { to, reason, note } = st.pass, id = to.slice(2), r = H.pass(st.me, st.open, to.startsWith("h.") ? { helper: id } : { turn: { topic: id as SuTopic } }, reason, note, st.now);

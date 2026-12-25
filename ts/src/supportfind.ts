@@ -30,5 +30,5 @@ export const sfOpen = (c: SuCase): boolean => !["resolved", "closed", "joined"].
 /** A person's own tickets, newest first: never a joined copy, never work between teams. */
 export function sfMine(H: LiveSupport, account: string, show: "all" | "open" | "solved" = "all", words = ""): SuCase[] {
   const w = words.trim().toLowerCase(), fit = (c: SuCase): boolean => w === "" || c.ref.toLowerCase().includes(w) || c.text.toLowerCase().includes(w) || c.messages.some((m) => m.from !== "note" && m.text.toLowerCase().includes(w));
-  return H.cases.filter((c) => c.account === account && c.step !== "joined" && c.task === null && (show === "all" || (show === "open") === sfOpen(c)) && fit(c)).reverse();
+  return H.cases.filter((c) => (c.account === account || H.isMate(c, account)) && c.step !== "joined" && c.task === null && (show === "all" || (show === "open") === sfOpen(c)) && fit(c)).reverse();
 }

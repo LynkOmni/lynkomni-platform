@@ -14,7 +14,11 @@ import { CHAT } from "../../../ts/src/chat.generated.js";
 import { chatToEnd, prepareSend, setChatPictures } from "../../../ts/src/chatview.js";
 import { LiveSupport } from "../../../ts/src/supportlive.js";
 import type { SuTopic } from "../../../ts/src/supportlive.js";
-import { supportAct, supportPageHtml } from "../../../ts/src/supportview.js";
+import { newSvState, visitorAct, visitorHtml } from "../../../ts/src/supportvisit.js";
+import { SupportSteps } from "../../../ts/src/supportcare.js";
+import { SUPPORT_RULES } from "../../../ts/src/support.generated.js";
+import { wireEmails } from "../../../ts/src/emailfield.js";
+import { newSupMore, supportAct, supportInput, supportPageHtml } from "../../../ts/src/supportview.js";
 import type { SupLook, SupState } from "../../../ts/src/supportview.js";
 import { LiveCheckHelp } from "../../../ts/src/checkhelp.js";
 import { callerHtml, checkHelpAct, checkHelpHtml, newSckState } from "../../../ts/src/checkhelpview.js";
@@ -24,7 +28,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["start", "assistant", "in_line", "next", "reading", "back", "lost", "closed", "danger", "with_person", "allow_facts", "allow_screen", "viewing", "known_problem", "passed", "refund", "solved", "tickets", "help_offered", "is_this_you", "caller_confirmed", "your_checks", "result_wrong", "result_checked", "identity_used"] as const;
+const STAGES = ["start", "assistant", "in_line", "next", "reading", "back", "lost", "closed", "danger", "with_person", "allow_facts", "allow_screen", "viewing", "known_problem", "passed", "refund", "solved", "tickets", "help_offered", "is_this_you", "caller_confirmed", "your_checks", "result_wrong", "result_checked", "identity_used", "steps_asked", "steps_done", "someone_added", "invited", "what_helps", "visitor", "visitor_sent"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "start", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -37,14 +41,16 @@ const WAIT = new PageWait();
 /** The sample day: today, or Monday when today is Sunday and the desks are closed. Morning is 10:00 UTC, night is 21:00 UTC. */
 const DAY = (() => { const d = Math.floor(Date.now() / 86_400_000); return (d + 4) % 7 === 0 ? d + 1 : d; })() * 1440;
 const MORNING = DAY + 600, NIGHT = DAY + 1260;
-const NAMES: Record<string, string> = { ana: "Ana", ben: "Ben", sam: "Sam" };
+const NAMES: Record<string, string> = { ana: "Ana", ben: "Ben", sam: "Sam", ama: "Ama", kofi: "Kofi" };
 const fmt = (at: number, o: Intl.DateTimeFormatOptions): string => new Intl.DateTimeFormat(C.locale(), o).format(at * 60_000);
-const look = (): SupLook => ({ t, esc, lang: W.htmlLang(), reg: CHAT, first: (id) => NAMES[id] ?? id, when: (at) => fmt(at, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }),
+const look = (): SupLook => ({ t, esc, lang: W.htmlLang(), dir: W.dir(), reg: CHAT, first: (id) => NAMES[id] ?? id, when: (at) => fmt(at, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }),
   chat: { t, icon: (id, cls) => icon(id, cls), chip: (s) => chip(s as UserState), clock: (at) => fmt(at, { hour: "numeric", minute: "2-digit" }), reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches } });
 
 setChatPictures(DATA.brand.identity);   // LynkAssist's and LynkSupport's profile pictures (CHAT IDENTITY 119)
 let H = new LiveSupport([]);
-const V: SupState = { who: { account: "ama", side: "internal", asks: "person", service: "lynkpos", level: "help", lang: "en", country: "" }, now: MORNING, topic: "general", text: "", open: "", draft: "", warn: [], details: "", online: true, queued: 0, stops: "", same: "", words: "", show: "all", typing: false, offer: null, why: false, missing: false, facts: {} };
+const V: SupState = { who: { account: "ama", side: "internal", asks: "person", service: "lynkpos", level: "help", lang: "en", country: "" }, now: MORNING, topic: "general", text: "", open: "", draft: "", warn: [], details: "", online: true, queued: 0, stops: "", same: "", words: "", show: "all", typing: false, offer: null, why: false, missing: false, facts: {}, ...newSupMore() };
+/** Someone who is not signed in: only what happened and an email address. */
+let GUEST = false, VS = newSvState();
 /** LynkCheck's help: the caller check, results a person says are wrong, and someone using their identity (ts/src/checkhelp.ts). */
 const two = (): number => { let v = 100; while (v >= 90) v = crypto.getRandomValues(new Uint8Array(1))[0]! & 127; return 10 + v; };
 let CKH = new LiveCheckHelp(H, [], two);
@@ -59,7 +65,7 @@ function page(): string {
   const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">${esc(GO || "lynkomni.com/support")}</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("sup_heading"))}</h1>
-    <div class="twait" data-wait-area data-shape="chat">${callerHtml(CKH, look(), Q)}${supportPageHtml(H, look(), V)}${checkHelpHtml(CKH, look(), Q)}</div>${appShortFooter(C)}</div>`;
+    <div class="twait" data-wait-area data-shape="chat">${GUEST ? `<section class="sup-sec"><h2>${esc(t("sup_vis"))}</h2>${visitorHtml({ t, esc }, VS)}</section>` : `${callerHtml(CKH, look(), Q)}${supportPageHtml(H, look(), V)}${checkHelpHtml(CKH, look(), Q)}`}</div>${appShortFooter(C)}</div>`;
 }
 function draw(): void {
   const el = $("#screen"), body = el.querySelector(".tbody"), top = body ? body.scrollTop : 0;
@@ -69,7 +75,7 @@ function draw(): void {
   const a = document.getElementById("address"); if (a) a.textContent = "lynkomni.com/support";
   const again = el.querySelector(".tbody"); if (again) again.scrollTop = top;
   for (const w of el.querySelectorAll(".ch-who")) w.setAttribute("data-names", "off");   // the chat part already says what LynkAssist is
-  wireNotices(el); chatToEnd(el);
+  wireNotices(el); wireEmails(el, { t, onEmail: (_id, v) => { VS.email = v; } }); chatToEnd(el);
   pageWaiting(WAIT, S, el, t, draw);                                               // PLACEHOLDER UPDATE 83
 }
 const assistAnswers = (id: string): void => { const c = H.find(id); if (c && c.step === "assistant") H.assistSays(id, t(c.topic === "technical" ? "sup_x_assist" : "sup_x_assist_none"), c.topic === "technical" ? "printer" : "", V.now); };
@@ -77,12 +83,14 @@ const assistAnswers = (id: string): void => { const c = H.find(id); if (c && c.s
 const helperJoins = (id: string): void => { for (const g of H.assign(V.now)) if (g.case === id) { V.typing = false; later(() => { H.opened(g.helper, id, V.now); V.typing = true; later(() => { V.typing = false; H.say(g.helper, id, t("sup_x_helper", { who: NAMES[g.helper] ?? "" }), V.now); }); }); } };
 function later(run: () => void): void { NEXT = { run, ticks: 5 }; }
 /** The next thing on the other side of the request that is open. */
-function follow(id: string): void { const c = H.find(id); if (!c || !S.online) return; if (c.step === "assistant") later(() => assistAnswers(id)); else if (c.step === "waiting") later(() => helperJoins(id)); }
+/** LynkAssist does the step the person said yes to; here a sample device proves it, one step at a time. */
+const goOn = (id: string): void => { const P = V.steps[id]; if (P?.state === "running" && P.step) { P.did(P.step.id, "sample"); if (P.state === "running") later(() => goOn(id)); } };
+function follow(id: string): void { const c = H.find(id); if (!c || !S.online) return; if (V.steps[id]?.state === "running") { later(() => goOn(id)); return; } if (V.steps[id] && c.step === "assistant") return; if (c.step === "assistant") later(() => assistAnswers(id)); else if (c.step === "waiting") later(() => helperJoins(id)); }
 
 function send(text: string, confirmed = false): void {
   const r = prepareSend(CHAT, t, text); if (r.text === "" || V.open === "") return;
   if (r.found.length && !confirmed) { V.warn = r.found; draw(); return; }
-  const w = H.write(V.open, r.text, V.now); if (w.ok && w.id) V.open = w.id; if (!S.online) V.queued += 1; V.draft = ""; V.warn = []; draw();
+  const w = H.write(V.open, r.text, V.now, V.who.account); if (w.ok && w.id) V.open = w.id; if (!S.online) V.queued += 1; V.draft = ""; V.warn = []; draw();
 }
 function act(a: string): void {
   const [area = "", what = "", id = ""] = a.split(":");
@@ -102,15 +110,16 @@ function act(a: string): void {
     GO = "account.lynkomni.com/security"; if (a === "sck:allow") later(() => { CKH.allowAgain("ama", true); GO = ""; }); draw(); return;
   }
   if (area === "sck") { if (checkHelpAct(CKH, Q, V.who, t("sck_stolen"), a)) { if (what === "stolen") V.open = ""; draw(); } return; }
+  if (visitorAct(VS, a)) { draw(); return; }
   if (area !== "sup") return;
-  if (supportAct(H, V, a)) { if (what === "start" && !V.missing) follow(V.open); draw(); }
+  if (supportAct(H, V, a, look())) { if ((what === "start" && !V.missing) || what === "stepyes" || what === "stepno") follow(V.open); draw(); }
 }
 
 /** A state of the page for review, made by the engine's own steps. */
 function stage(k: Stage): void {
   S.stage = k; NEXT = null;
   H = new LiveSupport([{ id: "ana", desk: "technical", langs: ["en", S.lang], lead: false, online: true, last: 0 }, { id: "sam", desk: "safety", langs: ["en"], lead: true, online: true, last: 0 }]);
-  Object.assign(V, { now: MORNING, topic: "general", text: "", open: "", draft: "", warn: [], details: "", queued: 0, offer: null, why: false, missing: false, stops: "", same: "", words: "", show: "all", typing: false }); V.who = { ...V.who, lang: S.lang, country: S.country };
+  Object.assign(V, { now: MORNING, topic: "general", text: "", open: "", draft: "", warn: [], details: "", queued: 0, offer: null, why: false, missing: false, stops: "", same: "", words: "", show: "all", typing: false, ...newSupMore() }); GUEST = k === "visitor" || k === "visitor_sent"; VS = newSvState(); V.who = { ...V.who, account: "ama", lang: S.lang, country: S.country };
   CKH = new LiveCheckHelp(H, ["sam", "ana"], two); Object.assign(Q, newSckState("ama", V.now)); GO = "";
   const at = V.now - 30, ask = (topic: SuTopic, when: number, account = "ama"): string => { const text = t("sup_text_hint"), id = H.open({ ...V.who, account, topic, text, at: when }).id!; return id; };
   if (k === "closed") V.now = NIGHT;
@@ -129,7 +138,17 @@ function stage(k: Stage): void {
       if (k === "identity_used") CKH.stolen({ ...V.who, text: t("sck_stolen"), at: V.now });
     }
   }
-  if (!checks && k !== "start" && k !== "closed" && k !== "danger" && k !== "help_offered") {
+  if (GUEST) { if (k === "visitor_sent") { VS.text = t("sup_text_hint"); VS.email = { text: "name@example.com", valid: true }; visitorAct(VS, "sv:send"); } draw(); return; }
+  if (k === "what_helps") H.setNeeds("ama", ["more_time", "simple_words"], true);
+  if (k === "steps_asked" || k === "steps_done") {
+    const id = ask("technical", at), P = new SupportSteps(H, id, SUPPORT_RULES.routing.procedures.printer); H.find(id)!.issue = "printer"; V.steps[id] = P; V.open = id;
+    P.did("check_link", "sample"); if (k === "steps_done") for (const x of ["connect_again", "test_page"]) { P.answer(x, true, at); P.did(x, "sample"); }
+  }
+  if (k === "someone_added" || k === "invited") {
+    const id = ask("technical", at); H.person(id, at + 1); H.assign(at + 2); H.say("ana", id, t("sup_x_helper", { who: "Ana" }), at + 3); H.invite("ama", id, "kofi", "colleague", at + 4);
+    if (k === "invited") V.who = { ...V.who, account: "kofi" }; else { H.answerInvite("kofi", id, true, at + 5); H.write(id, t("sup_reply_hint"), at + 6, "kofi"); H.invite("ama", id, "grace.m", "for_me", at + 7); V.open = id; }
+  }
+  if (!checks && !["steps_asked", "steps_done", "someone_added", "invited", "what_helps"].includes(k) && k !== "start" && k !== "closed" && k !== "danger" && k !== "help_offered") {
     if (k === "tickets") {
       for (const [topic, when, end] of [["billing", at - 4000, true], ["payments", at - 3000, true], ["account", at - 60, false], ["technical", at - 20, false]] as const) { H.helpers[0]!.desk = topic; const x = ask(topic, when); H.person(x, when); H.assign(when); if (end) { H.say("ana", x, t("sup_x_done"), when + 5); H.resolve("ana", x, when + 6); } else H.opened("ana", x, when + 1); }
       H.helpers[0]!.desk = "technical"; draw(); return;
@@ -165,8 +184,8 @@ function main(): void {
   panel(); stage("start");
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "sup:text") V.text = i.value; else if (k === "sup:find") V.words = i.value; else if (k === "chat") V.draft = i.value; else if (k === "sck:why") Q.why = i.value; });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement; if (i.dataset?.["in"] === "sup:topic") { V.topic = i.value as SuTopic; V.same = ""; draw(); } else if (i.dataset?.["in"] === "sup:stops") V.stops = i.value as SupState["stops"]; else if (i.dataset?.["in"] === "sup:show") { V.show = i.value as SupState["show"]; draw(); } else if (i.dataset?.["in"] === "sup:find") { V.words = i.value; draw(); } });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (i.type === "checkbox" || i.tagName === "SELECT") return; if (k === "chat") V.draft = i.value; else if (k === "sck:why") Q.why = i.value; else if (k === "sv:text") VS.text = i.value; else supportInput(H, V, k, i.value); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (supportInput(H, V, k, i.value, i.checked) === "chosen" || k === "sup:find") draw(); });
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "sup:find") { V.words = i.value; draw(); } if (e.key === "Enter" && i.dataset?.["in"] === "chat") { e.preventDefault(); V.draft = i.value; send(V.draft); } });
   $("#panel").addEventListener("change", (e) => {
     const lang = S.lang, was = S.online; if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel();

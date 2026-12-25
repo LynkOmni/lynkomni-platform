@@ -6,18 +6,17 @@
 import { SUPPORT_PLANS } from "./supportplans.generated.js";
 import { spHas, spLimit, spLook, spMonth, spMove, spPage } from "./supportplan.js";
 import type { SpBad, SpLimit, SpLook, SpTier } from "./supportplan.js";
-import { scVisitor } from "./supportcare.js";
+import { newSvState, visitorHtml } from "./supportvisit.js";
+import type { SvState } from "./supportvisit.js";
 import { avatarHtml } from "./brandview.js";
-import { emailFieldHtml } from "./emailfield.js";
-import type { EmailValue } from "./emailfield.js";
 import { noticeHtml } from "./errorbox.js";
 import type { Mode, Palette } from "./branding.js";
 
 type SowT = (k: string, v?: Record<string, string | number>) => string;
 export interface SowView { t: SowT; esc: (s: string) => string; lang: string; /** Whole numbers in the reader's digits. */ num: (n: number) => string }
 export interface SowState { tab: "look" | "plan" | "page"; tier: SpTier; other: SpTier | ""; used: Partial<Record<SpLimit, number>>; open: number; proven: string[];
-  now: SpLook; saved: SpLook; past: SpLook[]; mode: Mode; tried: boolean; done: boolean; online: boolean; ask: { text: string; email: EmailValue; tried: boolean; answer: "" | "general" | "sign_in" | "urgent" } }
-export const newSowState = (tier: SpTier, look: SpLook): SowState => ({ tab: "look", tier, other: "", used: {}, open: 0, proven: [], now: structuredClone(look), saved: structuredClone(look), past: [], mode: "light", tried: false, done: false, online: true, ask: { text: "", email: { text: "", valid: false }, tried: false, answer: "" } });
+  now: SpLook; saved: SpLook; past: SpLook[]; mode: Mode; tried: boolean; done: boolean; online: boolean; ask: SvState }
+export const newSowState = (tier: SpTier, look: SpLook): SowState => ({ tab: "look", tier, other: "", used: {}, open: 0, proven: [], now: structuredClone(look), saved: structuredClone(look), past: [], mode: "light", tried: false, done: false, online: true, ask: newSvState() });
 
 const SOW_LIMITS: readonly SpLimit[] = ["helpers", "tickets_a_month", "assistant_solves_a_month", "teams", "ready_answers", "articles", "brands", "history_months"];
 const sowBtn = (L: SowView, act: string, key: string, cls = "", more = ""): string => `<button type="button"${cls ? ` class="${cls}"` : ""} data-act="${L.esc(act)}"${more}>${L.esc(L.t(key))}</button>`;
@@ -64,13 +63,8 @@ function sowPlanHtml(L: SowView, st: SowState): string {
 }
 /** The business's own help page as a customer meets it, with or without an account. */
 function sowPageHtml(L: SowView, st: SowState): string {
-  const { t, esc } = L, r = spLook(st.tier, st.saved, st.proven), A = st.ask;
-  const said = A.answer === "" ? "" : noticeHtml(t, A.answer === "general" ? { level: "success", text: t("sow_v_ok") } : A.answer === "urgent" ? { level: "warning", text: t("sow_v_urgent"), how: t("sow_v_ok") } : { level: "info", text: t("sow_v_sign") });
-  return `${sowPreviewHtml(L, st.saved, r.colours, st.mode, st.saved.name)}<section class="sup-card">${said}
-    <label class="sup-field" for="sowText"><span>${esc(t("sow_v_text"))}</span><textarea id="sowText" rows="3" data-in="sow:text" data-draft="support:visitor" placeholder="${esc(t("sup_text_hint"))}">${esc(A.text)}</textarea></label>
-    ${A.tried && A.text.trim() === "" ? noticeHtml(t, { level: "error", text: t("sup_text_missing"), fix: { label: t("sow_v_text"), focus: "sowText" } }) : ""}
-    ${emailFieldHtml({ t }, { id: "sowEmail", label: t("sow_v_email"), text: A.email.text, submitted: A.tried, dataIn: "sow:email" })}
-    <div class="sup-btns">${sowBtn(L, "sow:send", "sup_start", "sup-primary")}</div></section>`;
+  const r = spLook(st.tier, st.saved, st.proven);
+  return `${sowPreviewHtml(L, st.saved, r.colours, st.mode, st.saved.name)}${visitorHtml(L, st.ask)}`;
 }
 export function supportOwnHtml(L: SowView, st: SowState): string {
   const tab = (id: SowState["tab"]): string => `<button type="button" class="sow-tab" data-act="sow:tab:${id}" aria-current="${st.tab === id}">${L.esc(L.t(`sow_tab_${id}`))}</button>`;
@@ -87,7 +81,6 @@ export function supportOwnAct(st: SowState, act: string): boolean {
     st.tried = true; if (spLook(st.tier, st.now, st.proven).bad.length) return true;
     if (JSON.stringify(st.now) !== JSON.stringify(st.saved)) { st.past.push(st.saved); st.saved = structuredClone(st.now); } st.tried = false; st.done = true; return true;
   }
-  if (what === "send") { const A = st.ask; A.tried = true; A.answer = ""; if (A.text.trim() === "" || !A.email.valid) return true; A.answer = scVisitor(A.email.text, A.text, "general"); A.text = ""; A.tried = false; return true; }
   return false;
 }
 /** Typing and choosing; "chosen" draws again. */
@@ -95,8 +88,6 @@ export function supportOwnInput(st: SowState, lang: string, box: string, value: 
   const [area, k] = box.split(":"), n = st.now; if (area !== "sow") return "";
   if (k === "other") { st.other = value as SpTier | ""; return "chosen"; }
   if (k === "powered") { n.powered = on; st.done = false; return "chosen"; }
-  if (k === "text") { st.ask.text = value; return "typed"; }
-  if (k === "email") return "typed";
   st.done = false;
   if (k === "name") n.name = value; else if (k === "code") n.colour = value.trim(); else if (k === "welcome") n.welcome[lang] = value; else if (k === "footer") n.footer = value.trim() ? [value] : []; else if (k === "assist") n.assistant = value; else if (k === "address") n.address = value.trim(); else return "";
   return "typed";
