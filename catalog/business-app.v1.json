@@ -1417,6 +1417,7 @@
     "dev_try",
     "dev_agents",
     "dev_rules",
+    "dev_devices",
     "dev_file",
     "dev_signin",
     "dev_places",

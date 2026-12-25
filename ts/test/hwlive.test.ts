@@ -1,5 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { MakerKit, mkMark, mkReadLine, mkSettings, mkSelfTest } from "../src/makerkit.js";
+import type { MkProfile, MkRead } from "../src/makerkit.js";
 import { readFileSync } from "node:fs";
 import { hwAbilities, hwLane, hwMayAllowAgain, hwMayChange, hwMorning, hwOffers, hwPrintAs, hwWarnings, type HwProfile } from "../src/hwrules.js";
 import { LiveHardware, PRACTICE_HARDWARE, PracticeBus, type HwFound } from "../src/hwlive.js";
@@ -10,6 +12,14 @@ const vec = JSON.parse(readFileSync(`${process.cwd()}/../contract/vectors/hardwa
 const DAY = 86400;
 function shop(): { h: LiveHardware; bus: PracticeBus; clock: { t: number } } { const clock = { t: vec.now }, bus = new PracticeBus([...PRACTICE_HARDWARE]); return { h: new LiveHardware(bus, "main", () => clock.t), bus, clock }; }
 
+test("device profiles: the self-test and the weight a scale means are the same here and in the cloud", () => {
+  const v = vec as unknown as { makers: { profile: MkProfile; expect: Record<string, boolean>; taken: { maker: string; model: string }[]; mark: string }[]; reads: { rule: MkRead; line: string; grams: number | null }[] };
+  assert.ok(v.makers.length > 40 && v.reads.length === 120); for (const m of v.makers) { assert.deepEqual(mkSelfTest(m.profile, m.taken), m.expect, JSON.stringify(m.profile)); assert.equal(mkMark(m.profile), m.mark); } for (const r of v.reads) assert.equal(mkReadLine(r.rule, r.line), r.grams, JSON.stringify(r));
+});
+test("a profile is sent only as it passed the self-test; a change starts again", () => {
+  const k = new MakerKit(), p: MkProfile = { maker: "Acme", model: "P", kind: "receipt_printer", ways: ["usb"], standard: "esc_pos", width_mm: 80 }, x = k.save(p)!; assert.ok(!k.send(x.id)); assert.ok(k.test(x.id)); k.save({ ...p, width_mm: 58 }, x.id); assert.ok(!k.send(x.id)); assert.ok(k.test(x.id) && k.send(x.id)); assert.equal(x.state, "sent"); assert.ok(!k.remove(x.id));
+  const y = k.save({ ...p, model: " p " })!; assert.ok(!k.test(y.id)); assert.equal(y.result!.free, false); assert.equal(hwAbilities(mkSettings(p))["width_mm"], 80);
+});
 test("the hardware rules answer as the Python reference does", () => {
   for (const c of vec.warnings) assert.deepEqual(hwWarnings(c.readings, c.last_seen, vec.now), c.expect);
   for (const c of vec.morning) assert.deepEqual(hwMorning(c.devices, vec.now), c.expect);
