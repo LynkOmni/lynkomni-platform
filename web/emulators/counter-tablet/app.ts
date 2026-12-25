@@ -40,6 +40,10 @@ import { NAV } from "../../../ts/src/navigation.generated.js";
 import { layoutFor } from "../../../ts/src/interfaces.js";
 import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
 import { watchNames } from "../../../ts/src/names.js";
+import { LiveTill } from "../../../ts/src/tilllive.js";
+import { TillCart, tcShop } from "../../../ts/src/tillcart.js";
+import type { TcItem } from "../../../ts/src/tillcart.js";
+import { TillPart } from "../../../ts/src/tillpart.js";
 import { mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 import type { Ad, AdLook } from "../../../ts/src/ads.js";
 
@@ -48,14 +52,14 @@ type Tab = "home" | "sell" | "stock" | "chats" | "business" | "tables" | "kitche
 type View = "main" | "pay" | "cash" | "waiting" | "done" | "shift" | "table" | "dayclose" | "locked" | "staff" | "deliver" | "group" | "setup" | "credit" | "voice";
 const SUBVIEWS: View[] = ["shift", "dayclose", "pay", "main", "staff", "deliver", "group", "setup", "credit", "voice"];
 const TIERS = ["free", "plus", "pro", "max"] as const;
-interface Sale extends DaySale { at: number; tendered?: number; tableId?: string; tip?: number }
+interface Sale extends DaySale { till?: string; at: number; tendered?: number; tableId?: string; tip?: number }
 interface Table { id: string; label: string; covers: number; open: boolean; orders: { id: string; lines: { lineNo: number; name: string; qty: number; ready: boolean }[] }[]; sales: string[] }
-interface Item extends Product { cost: number; barcode: string; level: number }
+interface Item extends TcItem { cost: number; barcode: string; level: number }
 
 const S = {
   lang: "en", country: "", dark: false, online: true, fail: false, realUser: false, practice: false, tier: "plus" as (typeof TIERS)[number], type: "shop" as BusinessType,
   tab: "sell" as Tab, view: "locked" as View, pin: "", unlocked: false, idleTicks: 0, cat: "all", cart: new Cart(), current: null as Sale | null, sales: [] as Sale[], levels: {} as Levels,
-  method: "cash" as PaymentMethod, tendered: 0, flash: "", shift: null as { id: string; float: number; cash: number } | null, counted: "", tables: [] as Table[], table: "", receiptNo: 0, ticks: 0,
+  method: "cash" as PaymentMethod, tendered: 0, flash: "", shift: null as { id: string; float: number; cash: number } | null, counted: "", seen: false, tables: [] as Table[], table: "", receiptNo: 0, ticks: 0,
   cdisplay: "welcome" as "welcome" | "basket" | "pay" | "thanks", registered: true, lastInput: Date.now(), tipPct: 0,
   clocked: {} as Record<string, number>, deliveries: [] as { id: string; partner: string; price: number; state: UserState }[], prefer: "cheapest" as "cheapest" | "fastest", riders: 0,
   group: { total: 6_000_000, target: 10_000_000, joined: false, outcome: "" as "" | "reached" | "failed" }, setup: new Set<string>(), credit: [{ name: "Aline", owes: 4500, due: 3 }, { name: "Eric", owes: 12000, due: -2 }] as { name: string; owes: number; due: number }[], heard: "",
@@ -72,9 +76,20 @@ const P = (n: number): number => n * 1000;
 
 const CATALOG: Item[] = ([["p_rice", 1500, 1150, "food", 24, "6001"], ["p_sugar", 1400, 1100, "food", 6, "6002"], ["p_beans", 1200, 900, "food", 30, "6003"], ["p_oil", 3200, 2600, "food", 2, "6004"],
   ["p_bread", 1000, 700, "food", 12, "6005"], ["p_eggs", 4500, 3800, "food", 1, "6006"], ["p_milk", 600, 420, "drinks", 20, "6007"], ["p_water", 700, 450, "drinks", 36, "6008"],
-  ["p_soda", 500, 330, "drinks", 40, "6009"], ["p_soup", 2500, 1200, "food", 50, "6010"], ["p_chicken", 6000, 3500, "food", 50, "6011"], ["p_juice", 1500, 600, "drinks", 50, "6012"]] as const)
-  .map(([key, price, cost, category, level, barcode]) => ({ id: newId(), name: key, price, cost, category, barcode, level: P(level) }));
+  ["p_soda", 500, 330, "drinks", 40, "6009"], ["p_soup", 2500, 1200, "food", 50, "6010"], ["p_chicken", 6000, 3500, "food", 50, "6011"], ["p_juice", 1500, 600, "drinks", 50, "6012"], ["p_wine", 8000, 5200, "drinks", 12, "6013"]] as const)
+  .map(([key, price, cost, category, level, barcode]) => ({ id: newId(), name: key, price, cost, category, barcode, level: P(level), ...(key === "p_wine" ? { age: 18 } : {}) }));
 S.levels = Object.fromEntries(CATALOG.map((p) => [p.id, p.level]));
+/** One till, one basket (ts/src/tillcart.ts), with the sample shop's offer and its code. The shop sets both in Tills and prices. */
+const nowSec = (): number => Math.floor(Date.now() / 1000), BREAD = CATALOG.find((p) => p.name === "p_bread")!.id;
+const TILL = new LiveTill(tcShop({ items: CATALOG, people: STAFF.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [BREAD], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), "CT", nowSec);
+const CART = new TillCart(TILL, () => CATALOG, () => WHO); S.cart = CART;
+const PART = new TillPart(CART, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : t(CATALOG.find((p) => p.id === id)?.name ?? "") || id), staff: STAFF, who: () => WHO, now: nowSec, clock: (ms) => C.clock(ms), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 0, digits: (x) => plain(x), gaveBack });
+/** Goods given back at what they really cost (ReturnRecorded); a damaged piece never goes on the shelf again. */
+function gaveBack(tillSale: string, sku: string, qty: number, amount: number, why: string): void {
+  const s = S.sales.find((x) => x.till === tillSale), l = s?.sale.lines.find((x) => x.product_id === sku); if (!s || !l) return; const shelf = why !== "damaged";
+  LOG.emit("ReturnRecorded", { return_id: newId(), sale_id: s.sale.sale_id, lines: [{ line_no: l.line_no, product_id: sku, quantity_milli: qty, restock: shelf, refund_amount: amount }], refund_total: amount, reason_code: why === "damaged" ? "defective" : why === "wrong_item" ? "wrong_item" : "price_error", currency: C.pack().currency });
+  if (shelf) S.levels = { ...S.levels, [sku]: (S.levels[sku] ?? 0) + qty }; if (S.shift && s.payments.some((p) => p.method === "cash")) { S.shift.cash -= amount; openDrawer(); }
+}
 const COSTS = Object.fromEntries(CATALOG.map((p) => [p.id, p.cost]));
 /** The app address of each place (catalog/addresses.v1.json app_paths), shown in the address line and used by search and help. */
 const TAB_PATH: Record<Tab, string> = { home: "/", sell: "/pos", stock: "/stock", chats: "/chat", business: "/business", tables: "/pos/tables", kitchen: "/pos/kitchen", invoices: "/invoicing", customers: "/crm", services: "/services", float: "/float" };
@@ -107,7 +122,7 @@ function askProvider(s: Sale, p: PaymentPayload): void {
     asking.delete(p.payment_id); if (!S.online) return;
     const to: PaymentStatus = S.fail ? "failed" : "confirmed";
     LOG.emit("PaymentStatusChanged", { payment_id: p.payment_id, from_status: p.status, to_status: to, source: "provider_callback", provider_reference: `SBX-${p.payment_id.slice(-8).toUpperCase()}` }, "server");
-    p.status = to; if (S.current === s && S.view === "waiting") { S.view = to === "confirmed" ? "done" : "pay"; if (to === "confirmed") S.cdisplay = "thanks"; }
+    p.status = to; CART.answered(p.payment_id, to === "confirmed"); if (S.current === s && S.view === "waiting") { const all = to === "confirmed" && CART.due() <= 0; S.view = all ? "done" : "pay"; if (all) S.cdisplay = "thanks"; }
     draw();
   }, reducedMotion() ? 300 : 2200);
 }
@@ -124,21 +139,22 @@ function tick(): void {
 function recordSale(): Sale {
   if (S.current) return S.current;
   S.receiptNo += 1;
-  const cart = new Cart(); for (const l of S.cart.lines()) cart.add(named(l.product), l.qtyMilli);
-  const sale = salePayload(cart, newId(), `CT-${S.receiptNo}`, C.pack().currency);
+  const sale = salePayload({ lines: () => S.cart.lines().map((l) => ({ ...l, product: named(l.product) })) }, newId(), `CT-${S.receiptNo}`, C.pack().currency);
   LOG.emit("SaleRecorded", sale); LOG.emit("ReceiptIssued", { receipt_id: newId(), sale_id: sale.sale_id, receipt_number_local: sale.receipt_number_local, copy_number: 1, validity: "provisional" });
   S.levels = afterSale(S.levels, sale);
-  const s: Sale = { sale, payments: [], voided: false, at: Date.now(), tableId: S.table || undefined };
+  const s: Sale = { sale, payments: [], voided: false, at: Date.now(), till: CART.id, tableId: S.table || undefined };
   S.sales.unshift(s); S.current = s; return s;
 }
 function pay(method: PaymentMethod, tendered?: number): void {
-  const s = recordSale(); const p = paymentPayload(newId(), s.sale.sale_id, method, s.sale.total);
+  const amount = PART.takes(); if (!amount) { draw(); return; } const whole = amount === total();
+  const id = newId(); if (!CART.took({ payment_id: id, method, amount }, method === "cash" ? Math.max(amount, tendered ?? amount) : undefined)) { toast(PART.refused()); return; } PART.took();
+  const s = recordSale(); const p = paymentPayload(id, s.sale.sale_id, method, amount);
   s.payments.push(p); LOG.emit("PaymentRecorded", p);
-  if (method === "cash") { s.tendered = tendered; if (S.shift) S.shift.cash += s.sale.total; S.view = "done"; S.cdisplay = "thanks"; openDrawer(); } else { S.view = "waiting"; S.cdisplay = "pay"; }
+  if (method === "cash") { if (whole) s.tendered = tendered; if (S.shift) { S.shift.cash += amount; S.seen = false; } const left = CART.due() > 0; S.view = left ? "pay" : "done"; S.cdisplay = left ? "pay" : "thanks"; openDrawer(); } else { S.view = "waiting"; S.cdisplay = "pay"; }
   if (S.tipPct && restaurantLimits(ent()).tips) { const tip = Math.round(s.sale.total * S.tipPct / 100); s.tip = tip; LOG.emit("TipRecorded", { tip_id: newId(), sale_id: s.sale.sale_id, amount: tip, currency: C.pack().currency }); }
   draw();
 }
-function newSale(): void { S.cart.clear(); S.current = null; S.tendered = 0; S.view = "main"; S.tab = S.type === "restaurant" ? "tables" : "sell"; S.cdisplay = "welcome"; S.tipPct = 0; draw(); }
+function newSale(): void { S.cart.clear(); PART.shut(); S.current = null; S.tendered = 0; S.view = "main"; S.tab = S.type === "restaurant" ? "tables" : "sell"; S.cdisplay = "welcome"; S.tipPct = 0; draw(); }
 const last = (): PaymentPayload | undefined => S.current?.payments[S.current.payments.length - 1];
 function openDrawer(): void { const d = $("#drawer"); d.classList.add("open"); $("#drawerStatus").textContent = t("cash_in_drawer"); window.setTimeout(() => { d.classList.remove("open"); $("#drawerStatus").textContent = ""; }, reducedMotion() ? 200 : 1800); }
 function printReceipt(): void {
@@ -152,7 +168,7 @@ function printReceipt(): void {
 function scan(): void {
   const p = CATALOG[Math.floor(Math.random() * CATALOG.length)]; if (!p) return;
   if (S.view !== "main" || S.tab !== "sell") { S.tab = "sell"; S.view = "main"; }
-  S.cart.add(p); S.cdisplay = "basket"; toast(t("scanned", { name: t(p.name) }));
+  S.cart.add(p); S.cdisplay = "basket"; if (CART.why) { toast(PART.refused()); return; } toast(t("scanned", { name: t(p.name) }));
 }
 
 // ---- screens
@@ -196,19 +212,19 @@ function sellScreen(): string {
   return `<div class="sell"><div class="grid-side"><div class="cats">${cats.map((c) => `<button class="pill${S.cat === c ? " on" : ""}" data-act="cat:${c}">${esc(t(`cat_${c}`))}</button>`).join("")}</div>
     <div class="pgrid">${items.map((p) => `<button class="prod${(S.levels[p.id] ?? 0) <= 0 ? " out" : ""}" data-act="add:${p.id}"><span class="nm">${esc(t(p.name))}</span><span class="pr">${esc(money(p.price))}</span><span class="lv">${esc(t("in_stock", { n: qtyText(S.levels[p.id] ?? 0) }))}</span></button>`).join("")}</div></div>
     <div class="basket"><h2>${esc(t("basket"))}</h2><ul>${S.cart.lines().map((l) => `<li><span class="nm">${esc(t(l.product.name))}</span><span class="q"><button data-act="minus:${l.product.id}" aria-label="${esc(t("cancel"))}">${icon("ui-minus")}</button>${qtyText(l.qtyMilli)}<button data-act="add:${l.product.id}" aria-label="${esc(t("next"))}">${icon("ui-plus")}</button></span><span class="pr">${esc(money(l.product.price * l.qtyMilli / 1000))}</span></li>`).join("") || `<li class="empty">${esc(t("new_sale"))}</li>`}</ul>
-    <div class="tot"><span>${esc(t("total"))}</span><strong>${esc(money(total()))}</strong></div>${second ? `<p class="second">${esc(t("second_currency", { amount: C.money(second.amount, second.currency), currency: cur }))}</p>` : ""}
-    <div class="bact"><button class="mic" data-act="voice" aria-label="${esc(t("voice"))}" title="${esc(t("voice"))}">${icon("ui-mic")}</button><button class="primary" data-act="charge" ${S.cart.lines().length ? "" : "disabled"}>${esc(t("charge"))}</button></div></div></div>`;
+    ${PART.basketHtml()}<div class="tot"><span>${esc(t("total"))}</span><strong>${esc(money(total()))}</strong></div>${second ? `<p class="second">${esc(t("second_currency", { amount: C.money(second.amount, second.currency), currency: cur }))}</p>` : ""}
+    <div class="bact"><button class="mic" data-act="voice" aria-label="${esc(t("voice"))}" title="${esc(t("voice"))}">${icon("ui-mic")}</button>${PART.moreHtml("mic")}<button class="primary" data-act="charge" ${S.cart.lines().length ? "" : "disabled"}>${esc(t("charge"))}</button></div></div></div>`;
 }
 function payScreen(): string {
   const methods: PaymentMethod[] = ["cash", "card", "mobile_money", "bank_transfer"];
   const l = last(); const failed = l && l.status === "failed";
-  return `<div class="paybox"><h2>${esc(money(total()))}</h2>${failed ? noticeHtml(t, { level: "error", text: t("failed_try_again"), how: t("fd_choose_other") }) : ""}<p class="note">${esc(t("not_proof"))}</p>
+  return `<div class="paybox"><h2>${esc(money(CART.due() || total()))}</h2>${failed ? noticeHtml(t, { level: "error", text: t("failed_try_again"), how: t("fd_choose_other") }) : ""}<p class="note">${esc(t("not_proof"))}</p>${PART.payHtml()}
     <div class="methods">${methods.map((m) => { const ok = C.methodOk(m, S.realUser); return `<button class="method" data-act="method:${m}" ${ok ? "" : 'aria-disabled="true"'}>${icon(m === "cash" ? "ui-pay-wallet" : m === "card" ? "ui-pay-card" : m === "mobile_money" ? "ui-pay-mobile-money" : "ui-pay-bank")}<span>${esc(t(m))}</span>${ok ? "" : `<small>${esc(t("coming_soon"))}</small>`}</button>`; }).join("")}</div>
     ${restaurantLimits(ent()).tips ? `<div class="tips"><span>${esc(t("tip"))}</span>${[0, 5, 10, 15].map((p) => `<button class="pill${S.tipPct === p ? " on" : ""}" data-act="tip:${p}">${p}%</button>`).join("")}<small>${esc(t("tips_belong"))}</small></div>` : ""}
     <button class="link" data-act="back">${esc(t("back"))}</button></div>`;
 }
 function cashScreen(): string {
-  const tot = total();
+  const tot = PART.takes() || CART.due();
   return `<div class="paybox"><h2>${esc(t("tendered"))}</h2><div class="quick">${quickCash(tot, [500, 1000, 2000, 5000, 10000]).map((n) => `<button class="pill${S.tendered === n ? " on" : ""}" data-act="tender:${n}">${esc(money(n))}</button>`).join("")}</div>
     <p class="big">${esc(t("change"))}: <strong>${esc(S.tendered >= tot ? money(change(tot, S.tendered)) : "—")}</strong></p><button class="primary" data-act="paycash" ${S.tendered >= tot ? "" : "disabled"}>${esc(t("confirm"))}</button><button class="link" data-act="go:pay">${esc(t("back"))}</button></div>`;
 }
@@ -254,15 +270,15 @@ function kitchenScreen(): string {
 }
 function shiftScreen(): string {
   const sh = S.shift; const counted = Number(S.counted || 0);
-  return `<div class="paybox"><h2>${esc(t("shift"))}</h2>${sh ? `<p>${esc(t("expected_cash"))}: <strong>${esc(money(sh.cash))}</strong></p><label>${esc(t("counted_cash"))} <input inputmode="numeric" id="counted" value="${esc(S.counted)}" data-filter="counted" aria-label="${esc(t("counted_cash"))}" placeholder="${esc(hintFor("amount", t, S.lang))}"></label>
-    <p>${esc(t("difference"))}: ${esc(money(counted - sh.cash))}</p><div class="row"><button data-act="countcash">${esc(t("count_cash"))}</button><button class="primary" data-act="closeshift">${esc(t("close_shift"))}</button></div><p class="note">${esc(t("difference_flagged"))}</p>`
+  return `<div class="paybox"><h2>${esc(t("shift"))}</h2>${sh ? `${S.seen ? `<p>${esc(t("expected_cash"))}: <strong>${esc(money(sh.cash))}</strong></p>` : ""}<label>${esc(t("counted_cash"))} <input inputmode="numeric" id="counted" value="${esc(S.counted)}" data-filter="counted" ${S.seen ? "disabled" : ""} aria-label="${esc(t("counted_cash"))}" placeholder="${esc(hintFor("amount", t, S.lang))}"></label>
+    ${S.seen ? `<p>${esc(t("difference"))}: ${esc(money(counted - sh.cash))}</p>` : ""}<div class="row"><button class="${S.seen ? "" : "primary"}" data-act="countcash" ${S.seen ? "disabled" : ""}>${esc(t("count_cash"))}</button><button class="${S.seen ? "primary" : ""}" data-act="closeshift" ${S.seen ? "" : `disabled data-why="${esc(t("tp_count_first"))}"`}>${esc(t("close_shift"))}</button></div><p class="note">${esc(t(S.seen ? "difference_flagged" : "tp_count_first"))}</p>`
     : `<p>${esc(t("float_amount"))}</p><div class="quick">${[0, 2000, 5000, 10000].map((n) => `<button class="pill" data-act="openshift:${n}">${esc(money(n))}</button>`).join("")}</div>`}<button class="link" data-act="tab:business">${esc(t("back"))}</button></div>`;
 }
 function homeScreen(): string {
   const sm = daySummary(S.sales, COSTS); const best = insight(S.sales);
   return `<div class="home"><div class="cards"><div class="card"><span>${esc(t("today_sales"))}</span><strong>${esc(money(sm.total))}</strong><small>${sm.count}</small></div><div class="card"><span>${esc(t("today_profit"))}</span><strong>${esc(money(sm.profit))}</strong></div>
-    <div class="card"><span>${esc(t("cash_in_drawer"))}</span><strong>${esc(money(S.shift ? S.shift.cash : sm.cash))}</strong></div><div class="card"><span>${esc(t("insight"))}</span><strong>${esc(best ? t("best_seller", { name: best.name }) : t("no_sales_yet"))}</strong></div></div>
-    <div class="row"><button class="primary" data-act="new">${esc(t("new_sale"))}</button><button data-act="go:shift">${esc(t(S.shift ? "count_cash" : "open_shift"))}</button><button data-act="go:dayclose">${esc(t("day_close"))}</button></div><p class="note">${esc(t("setup_done_in"))}</p>${S.sales.length ? "" : designedState("empty", t, DATA.statePictures, S.dark, { label: t("new_sale"), act: "new" })}${adBlock("pos_idle", "home")}</div>`;
+    <div class="card"><span>${esc(t("cash_in_drawer"))}</span><strong>${esc(STAFF.find(WHO)?.role === "cashier" && S.shift && !S.seen ? "–" : money(S.shift ? S.shift.cash : sm.cash))}</strong></div><div class="card"><span>${esc(t("insight"))}</span><strong>${esc(best ? t("best_seller", { name: best.name }) : t("no_sales_yet"))}</strong></div></div>
+    <div class="row"><button class="primary" data-act="new">${esc(t("new_sale"))}</button><button data-act="go:shift">${esc(t(S.shift ? "count_cash" : "open_shift"))}</button><button data-act="go:dayclose">${esc(t("day_close"))}</button><button data-act="tp:open:back">${esc(t("tp_give_back"))}</button></div><p class="note">${esc(t("setup_done_in"))}</p>${S.sales.length ? "" : designedState("empty", t, DATA.statePictures, S.dark, { label: t("new_sale"), act: "new" })}${adBlock("pos_idle", "home")}</div>`;
 }
 function dayCloseScreen(): string {
   const sm = daySummary(S.sales, COSTS); const low = CATALOG.filter((p) => (S.levels[p.id] ?? 0) <= P(5)).map((p) => t(p.name));
@@ -317,14 +333,14 @@ function lockedScreen(): string {
     <div class="soft">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<button data-act="d${d}">${d}</button>`).join("")}<button data-act="clear" aria-label="${esc(t("cancel"))}">${icon("ui-arrow-left")}</button><button data-act="d0">0</button><button data-act="enter" aria-label="${esc(t("unlock"))}">${icon("ui-check")}</button></div><p class="hint">${esc(t("dk_pin_sample", { list: STAFF.staff.map((x) => `${t(`role_${x.role}`)} ${x.pin}`).join(", ") }))}</p>${me?.duress ? `<p class="hint">${esc(t("dk_duress_sample", { pin: me.duress }))}</p>` : ""}</div>`;
 }
 function page(): string {
-  if (!S.unlocked) return lockedScreen();
+  if (!S.unlocked) return lockedScreen(); const step = PART.view && (S.view === "main" || PART.view === "yes") ? PART.html() : "";
   const me = STAFF.find(WHO);
-  return (me ? staffWhoRow(me.name, me.role, t, (id) => icon(id)) : "") + unlockedPage();   // who is serving, with Lock (owner, 2026-11-25)
+  return (me ? staffWhoRow(me.name, me.role, t, (id) => icon(id)) : "") + (step || unlockedPage());   // who is serving, with Lock (owner, 2026-11-25)
 }
 /** Lock now: the same as two minutes without use, by the person's own choice. */
 /** The screen a panel button chose, opened once a correct PIN is typed (owner, 2026-11-26: the panel never skips the PIN). */
 let THEN: (() => void) | null = null;
-function lockNow(): void { S.unlocked = false; S.view = "locked"; S.pin = ""; PINNOTE = ""; THEN = null; LOG.emit("DeviceLocked", { device_id: "tablet", after_s: 0 }, "device", "accepted"); }
+function lockNow(): void { S.unlocked = false; PART.shut(); S.view = "locked"; S.pin = ""; PINNOTE = ""; THEN = null; LOG.emit("DeviceLocked", { device_id: "tablet", after_s: 0 }, "device", "accepted"); }
 function unlockedPage(): string {
   switch (S.view) {
     case "pay": return payScreen(); case "cash": return cashScreen(); case "waiting": return waitingScreen(); case "done": return doneScreen();
@@ -343,7 +359,7 @@ function customerDisplay(): string {
   if (S.cdisplay === "welcome" || !S.unlocked || (S.cdisplay === "basket" && !S.cart.lines().length)) return `<div class="cwelcome">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "cmark", 118)}<h2>${esc(t("welcome"))}</h2><p>${esc(t("sample_shop"))}</p></div>`;
   if (S.cdisplay === "thanks") return `<div class="cwelcome"><h2>${esc(t("thank_you_visit"))}</h2><p>${esc(money(S.current?.sale.total ?? 0))}</p></div>`;
   const second = secondCurrency(total(), cur, cur === "USD" ? "EUR" : "USD", fxEstimate(DATA.fx, DATA.fxDecimals));
-  return `<div class="cbasket"><ul>${S.cart.lines().map((l) => `<li><span>${esc(t(l.product.name))} × ${qtyText(l.qtyMilli)}</span><span>${esc(money(l.product.price * l.qtyMilli / 1000))}</span></li>`).join("")}</ul><div class="ctot"><span>${esc(t("your_total"))}</span><strong>${esc(money(total()))}</strong></div>${second ? `<small>${esc(t("second_currency", { amount: C.money(second.amount, second.currency), currency: cur }))}</small>` : ""}${S.cdisplay === "pay" && S.method !== "cash" ? `<p class="cpay">${icon("ui-qr")} ${esc(t("pay_by_qr"))}</p>` : ""}${S.tier === "free" && S.cdisplay !== "pay" ? `<small class="pb">${esc(t("powered_by"))} LynkOmni</small>` : ""}</div>`;   // never on the payment step (powered_by rule)
+  return `<div class="cbasket"><ul>${S.cart.lines().map((l) => `<li><span>${esc(t(l.product.name))} × ${qtyText(l.qtyMilli)}</span><span>${esc(money(l.product.price * l.qtyMilli / 1000))}</span></li>`).join("")}${CART.offers().map(([n, x]) => `<li><span>${esc(n.startsWith("tp_") ? t(n) : n)}</span><span>${esc(money(-x))}</span></li>`).join("")}</ul><div class="ctot"><span>${esc(t("your_total"))}</span><strong>${esc(money(total()))}</strong></div>${second ? `<small>${esc(t("second_currency", { amount: C.money(second.amount, second.currency), currency: cur }))}</small>` : ""}${S.cdisplay === "pay" && S.method !== "cash" ? `<p class="cpay">${icon("ui-qr")} ${esc(t("pay_by_qr"))}</p>` : ""}${S.tier === "free" && S.cdisplay !== "pay" ? `<small class="pb">${esc(t("powered_by"))} LynkOmni</small>` : ""}</div>`;   // never on the payment step (powered_by rule)
 }
 
 /** A counter tablet is made with a touch screen only (catalog/devices.v1.json wall-tablet, dual-screen-pos): its screen carries that interface. */
@@ -385,14 +401,15 @@ function act(a: string): void {
     draw(); return;
   }
   if (a === "gate:lock") { lockNow(); draw(); return; }
+  if (PART.act(a)) { S.cdisplay = S.cart.lines().length ? "basket" : "welcome"; if (PART.goesOn()) S.view = "pay"; const said = PART.said(); if (said) toast(said); else draw(); return; }
   const prod = CATALOG.find((p) => p.id === v);
   switch (k) {
-    case "tab": S.tab = LIMITED ? "sell" : pick([...TABS[S.type]] as Tab[], v, "home"); S.view = "main";   // the duress view only sells if (S.tab === "sell") S.cdisplay = S.cart.lines().length ? "basket" : "welcome"; break;
+    case "tab": S.tab = LIMITED ? "sell" : pick([...TABS[S.type]] as Tab[], v, "home"); S.view = "main";   /* the duress view only sells */ PART.shut(); if (S.tab === "sell") S.cdisplay = S.cart.lines().length ? "basket" : "welcome"; break;
     case "cat": S.cat = pick(["all", "food", "drinks", "home"], v, "all"); break;
-    case "add": if (prod) { S.cart.add(prod); S.cdisplay = "basket"; } break;
+    case "add": if (prod) { S.cart.add(prod); S.cdisplay = "basket"; if (CART.why) { toast(PART.refused()); return; } } break;
     case "minus": if (prod) { const l = S.cart.lines().find((x) => x.product.id === prod.id); if (l) S.cart.setQty(prod.id, l.qtyMilli - 1000); } break;
-    case "charge": if (webRule("sell", S.registered) !== "ok") { toast(t("needs_registered_device")); return; } S.view = "pay"; S.cdisplay = "basket"; break;
-    case "method": { const m = pick(["cash", "card", "mobile_money", "bank_transfer"] as PaymentMethod[], v, "cash"); if (!C.methodOk(m, S.realUser)) { toast(t("coming_soon")); return; } S.method = m; if (m === "cash") { S.view = "cash"; S.tendered = total(); } else { S.cdisplay = "pay"; pay(m); return; } break; }
+    case "charge": if (webRule("sell", S.registered) !== "ok") { toast(t("needs_registered_device")); return; } if (PART.ready()) { S.view = "pay"; S.cdisplay = "basket"; } break;
+    case "method": { const m = pick(["cash", "card", "mobile_money", "bank_transfer"] as PaymentMethod[], v, "cash"); if (!C.methodOk(m, S.realUser)) { toast(t("coming_soon")); return; } S.method = m; if (m === "cash") { const part = PART.takes(); if (!part) break; S.view = "cash"; S.tendered = part; } else { S.cdisplay = "pay"; pay(m); return; } break; }
     case "tip": S.tipPct = pick(["0", "5", "10", "15"], v, "0") === v ? Number(v) : 0; break;
     case "tender": S.tendered = Math.max(0, Number(v) || 0); break;
     case "paycash": try { pay("cash", S.tendered); return; } catch (e) { toast((e as PosError).reason ?? "error"); return; }
@@ -409,7 +426,7 @@ function act(a: string): void {
     case "setup": if ((SETUP_STEPS as readonly string[]).includes(v)) S.setup.add(v); break;
     case "creditpay": { const c = S.credit[Number(v)]; if (c && c.owes) { LOG.emit("CustomerCreditPaid", { payment_id: newId(), credit_id: newId(), amount: c.owes, currency: C.pack().currency, method: "cash" }); if (S.shift) S.shift.cash += c.owes; c.owes = 0; } break; }
     case "remind": toast(t("reminder_sent")); return;     // sent by chat or SMS only to a customer who agreed to reminders
-    case "sellcredit": { const s = recordSale(); const name = "Aline"; LOG.emit("CustomerCreditRecorded", { credit_id: newId(), customer_id: newId(), sale_id: s.sale.sale_id, amount: s.sale.total, currency: C.pack().currency }); const c = S.credit.find((x) => x.name === name); if (c) c.owes += s.sale.total; S.cart.clear(); S.current = null; break; }
+    case "sellcredit": { if (!PART.ready()) { S.view = "main"; S.tab = "sell"; break; } const s = recordSale(); { const cid = newId(); CART.took({ payment_id: cid, method: "credit", amount: CART.due() }); CART.answered(cid, true); } const name = "Aline"; LOG.emit("CustomerCreditRecorded", { credit_id: newId(), customer_id: newId(), sale_id: s.sale.sale_id, amount: s.sale.total, currency: C.pack().currency }); const c = S.credit.find((x) => x.name === name); if (c) c.owes += s.sale.total; S.cart.clear(); S.current = null; break; }
     case "voice": S.view = "voice"; S.heard = ""; break;
     case "listen": { const phrase = "two bags of rice, one soap"; S.heard = phrase; const lines = parseVoice(phrase, CATALOG.map((p) => ({ id: p.id, name: t(p.name).replace(/ \d.*$/, "") }))); for (const [id, q] of lines) { const p = CATALOG.find((x) => x.id === id); if (p) S.cart.add(p, q); } if (!lines.length) toast(t("nothing_understood")); break; }
     case "back": S.view = "main"; S.cdisplay = S.cart.lines().length ? "basket" : "welcome"; break;
@@ -418,15 +435,15 @@ function act(a: string): void {
     case "qr": KIT.toAccount(); break;   // the customer scans it into their own account
     case "msg": LOG.emit("ReceiptDelivered", { sale_id: S.current?.sale.sale_id, channel: "message", by_automation: "receipt-delivery" }, "server"); toast(t("receipt_sent")); return;
     case "openshift": { const f = Math.max(0, Number(v) || 0); S.shift = { id: newId(), float: f, cash: f }; LOG.emit("ShiftOpened", { shift_id: S.shift.id, float_amount: f, currency: C.pack().currency }); break; }
-    case "countcash": if (S.shift) { const c = Math.max(0, Number(S.counted) || 0); const id = newId(); LOG.emit("CashCounted", { count_id: id, shift_id: S.shift.id, kind: "spot", counted_cash: c, expected_cash: S.shift.cash, currency: C.pack().currency }); if (c !== S.shift.cash) LOG.emit("CashDifferenceFlagged", { count_id: id, difference: c - S.shift.cash, currency: C.pack().currency }, "server"); toast(t(c === S.shift.cash ? "no_difference" : "difference_flagged")); return; } break;
-    case "closeshift": if (S.shift) { const c = Math.max(0, Number(S.counted) || 0); LOG.emit("ShiftClosed", { shift_id: S.shift.id, counted_cash: c, expected_cash: S.shift.cash, currency: C.pack().currency }); S.shift = null; S.counted = ""; S.view = "main"; S.tab = "home"; } break;
+    case "countcash": if (S.shift && /\d/.test(S.counted)) { S.seen = true; const c = Math.max(0, Number(S.counted) || 0); const id = newId(); LOG.emit("CashCounted", { count_id: id, shift_id: S.shift.id, kind: "spot", counted_cash: c, expected_cash: S.shift.cash, currency: C.pack().currency }); if (c !== S.shift.cash) LOG.emit("CashDifferenceFlagged", { count_id: id, difference: c - S.shift.cash, currency: C.pack().currency }, "server"); toast(t(c === S.shift.cash ? "no_difference" : "difference_flagged")); return; } break;
+    case "closeshift": if (S.shift && S.seen) { const c = Math.max(0, Number(S.counted) || 0); LOG.emit("ShiftClosed", { shift_id: S.shift.id, counted_cash: c, expected_cash: S.shift.cash, currency: C.pack().currency }); S.shift = null; S.counted = ""; S.seen = false; S.view = "main"; S.tab = "home"; } break;
     case "count": if (prod) { LOG.emit("StockCounted", { count_id: newId(), product_id: prod.id, counted_milli: Math.max(S.levels[prod.id] ?? 0, 0), device_view_milli: S.levels[prod.id] ?? 0 }); S.levels = { ...S.levels, [prod.id]: Math.max(S.levels[prod.id] ?? 0, 0) }; toast(t("saved")); return; } break;
-    case "opentable": { const id = newId(); const label = String(S.tables.length + 1); S.tables.push({ id, label, covers: 2, open: true, orders: [], sales: [] }); LOG.emit("TableOpened", { table_id: id, table_label: label, covers: 2 }); S.table = id; S.view = "table"; S.cart.clear(); break; }
-    case "table": S.table = S.tables.some((x) => x.id === v) ? v : ""; S.view = S.table ? "table" : "main"; S.cart.clear(); break;
+    case "opentable": { const id = newId(); const label = String(S.tables.length + 1); S.tables.push({ id, label, covers: 2, open: true, orders: [], sales: [] }); LOG.emit("TableOpened", { table_id: id, table_label: label, covers: 2 }); S.table = id; S.view = "table"; CART.leave(); break; }
+    case "table": S.table = S.tables.some((x) => x.id === v) ? v : ""; S.view = S.table ? "table" : "main"; CART.leave(); break;
     case "kitchen": { const x = S.tables.find((y) => y.id === S.table); if (!x) break; const oid = newId(); const lines = S.cart.lines().map((l, i) => ({ lineNo: i + 1, name: t(l.product.name), qty: Math.ceil(l.qtyMilli / 1000), ready: false }));
-      LOG.emit("OrderSentToKitchen", { order_id: oid, table_id: x.id, lines: S.cart.lines().map((l, i) => ({ line_no: i + 1, product_id: l.product.id, quantity_milli: l.qtyMilli })) }); x.orders.push({ id: oid, lines }); S.cart.clear(); break; }
+      LOG.emit("OrderSentToKitchen", { order_id: oid, table_id: x.id, lines: S.cart.lines().map((l, i) => ({ line_no: i + 1, product_id: l.product.id, quantity_milli: l.qtyMilli })) }); x.orders.push({ id: oid, lines }); CART.leave(); break; }
     case "ready": for (const x of S.tables) for (const o of x.orders) if (o.id === v) for (const l of o.lines) if (l.lineNo === Number(v2)) { l.ready = true; LOG.emit("KitchenItemReady", { order_id: o.id, line_no: l.lineNo }); } break;
-    case "split": { const x = S.tables.find((y) => y.id === S.table); if (!x) break; const ids: string[] = []; for (const l of S.cart.lines()) { const c = new Cart(); c.add(named(l.product), l.qtyMilli); S.receiptNo += 1; const sale = salePayload(c, newId(), `CT-${S.receiptNo}`, C.pack().currency); LOG.emit("SaleRecorded", sale); ids.push(sale.sale_id); S.sales.unshift({ sale, payments: [paymentPayload(newId(), sale.sale_id, "cash", sale.total)], voided: false, at: Date.now() }); } LOG.emit("TableBillSplit", { table_id: x.id, sale_ids: ids }); x.sales.push(...ids); S.cart.clear(); toast(t("split_bill")); return; }
+    case "split": { const x = S.tables.find((y) => y.id === S.table); if (!x) break; const ids: string[] = []; for (const l of S.cart.lines()) { S.receiptNo += 1; const sale = salePayload({ lines: () => [{ ...l, product: named(l.product) }] }, newId(), `CT-${S.receiptNo}`, C.pack().currency); LOG.emit("SaleRecorded", sale); ids.push(sale.sale_id); S.sales.unshift({ sale, payments: [paymentPayload(newId(), sale.sale_id, "cash", sale.total)], voided: false, at: Date.now() }); } LOG.emit("TableBillSplit", { table_id: x.id, sale_ids: ids }); x.sales.push(...ids); CART.leave(); toast(t("split_bill")); return; }
     case "closetable": { const x = S.tables.find((y) => y.id === S.table); if (x && x.orders.every((o) => o.lines.every((l) => l.ready))) { x.open = false; LOG.emit("TableClosed", { table_id: x.id }); S.view = "main"; S.tab = "tables"; } break; }
     default: break;
   }
@@ -450,11 +467,11 @@ function main(): void {
     const a = b.dataset["act"] ?? ""; if (b.classList.contains("dsh-scrim") && tg.closest("[data-stop]")) return; if (DSH.act(a)) return; act(a); });
   document.addEventListener("keydown", (e) => { if (S.unlocked || DSH.panel || DSH.firstRun) DSH.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
-  document.addEventListener("input", (e) => { DSH.input(e.target as HTMLInputElement); const el = e.target as HTMLInputElement; if (el.dataset["filter"] === "counted") { S.counted = plain(el.value).replace(/\D/g, ""); } });
+  document.addEventListener("input", (e) => { DSH.input(e.target as HTMLInputElement); const el = e.target as HTMLInputElement; if (el.dataset["tp"] && PART.input(el.dataset["tp"], el.value)) return; if (el.dataset["filter"] === "counted") { S.counted = plain(el.value).replace(/\D/g, ""); } });
   $("#cOnline").addEventListener("change", (e) => { S.online = (e.target as HTMLInputElement).checked; draw(); });
   $("#cFail").addEventListener("change", (e) => { S.fail = (e.target as HTMLInputElement).checked; });
   $("#cReal").addEventListener("change", (e) => { S.realUser = (e.target as HTMLInputElement).checked; draw(); });
-  $("#cPractice").addEventListener("change", (e) => { S.practice = (e.target as HTMLInputElement).checked; draw(); });
+  $("#cPractice").addEventListener("change", (e) => { S.practice = (e.target as HTMLInputElement).checked; TILL.practice = S.practice; draw(); });
   $("#cDark").addEventListener("change", (e) => { S.dark = (e.target as HTMLInputElement).checked; draw(); });
   $("#cAds").addEventListener("change", (e) => { AD.on = (e.target as HTMLInputElement).checked; AD.why = false; AD.reported = false; draw(); });
   $("#cAdHost").addEventListener("change", (e) => { AD.host = (e.target as HTMLInputElement).checked; draw(); });

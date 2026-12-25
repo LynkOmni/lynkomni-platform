@@ -1,0 +1,27 @@
+/* The selling part of every LynkPOS screen (ts/src/tillpart.ts): offers, age check, held baskets, discounts, a second person's PIN, giving back. */
+.tp-gave { list-style: none; margin: 4px 0; padding: 0; }
+.tp-gave li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border: 0; color: var(--status-success-text); font: 600 13px var(--font-body); }
+.tp-row, .tp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
+.tp-row > button, .tp-chip { min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; text-align: center; }
+.tp-row > button.primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
+.tp-row > button:disabled { opacity: .55; cursor: default; }
+.tp-chip[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); color: var(--brand-ink); }
+.tp-step { display: flex; flex-direction: column; gap: 4px; inline-size: 100%; max-inline-size: 560px; margin-inline: auto; padding: 12px; box-sizing: border-box; }
+.tp-head { display: flex; align-items: center; gap: 12px; }
+.tp-head h2 { margin: 0; font: 700 20px var(--font-heading); }
+.tp-head button { min-block-size: 44px; padding: 8px; border: 0; background: none; color: var(--brand-ink); font: 600 14px var(--font-body); cursor: pointer; }
+.tp-list { list-style: none; margin: 0; padding: 0; }
+.tp-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-block-end: 1px solid var(--border-subtle); }
+.tp-list li > button { flex: none; min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.tp-list small { color: var(--text-secondary); }
+.tp-label { margin: 8px 0 0; font: 600 14px var(--font-body); }
+.tp-field { display: flex; flex-direction: column; gap: 4px; font: 600 14px var(--font-body); }
+.tp-field input { block-size: 48px; padding-inline: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); }
+.tp-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-block: 8px; }
+.tp-menu > button { min-block-size: 48px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.tp-dots { position: relative; }
+.tp-n { position: absolute; inset-block-start: -4px; inset-inline-end: -4px; min-inline-size: 18px; padding-inline: 4px; box-sizing: border-box; border-radius: var(--radius-pill); background: var(--brand-primary); color: var(--on-brand); font: 700 11px/18px var(--font-body); }
+.tp-step .popts { display: none; }
+.basket ul.tp-gave { flex: none; min-height: 0; overflow: visible; }
+.basket ul.tp-gave li { display: flex; font-size: 11px; }
+.tp-step .dk-staff h2, .tp-step .dk-note { display: none; }
