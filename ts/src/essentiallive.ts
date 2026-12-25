@@ -2,7 +2,7 @@
  *  for the person's account, a counter and LynkKiosk. In use every answer here is written by the cloud; a page never confirms anything by
  *  itself: only `paid` (the payment partner) and `answer` (the provider) move a purchase on. */
 import { ESSENTIAL } from "./essential.generated.js";
-import { ES_SERVICES, esAskAgainAt, esBestValue, esBudget, esDetailProblem, esHealth, esHeld, esMayMove, esMayReport, esMustConfirm, esNextDay, esOffersAge, esPrice, esRegularDue, esService, esSigns } from "./essential.js";
+import { ES_SERVICES, esAskAgainAt, esBestValue, esBudget, esBulkCheck, esDetailProblem, esHealth, esHeld, esMayMove, esMayReport, esMustConfirm, esNextDay, esOffersAge, esPrice, esRegularDue, esService, esSigns } from "./essential.js";
 import type { EsEvery, EsHealth, EsOffer, EsPast, EsPrice, EsRate, EsRule, EsServiceId, EsSign, EsState } from "./essential.js";
 
 export interface EsAnswer { state: "delivered" | "failed" | "unknown"; result?: { kind: string; text: string }; why?: string }
@@ -19,11 +19,15 @@ export interface EsPurchase { id: string; who: string; quote: EsQuote; for: stri
 export interface EsSaved { id: string; name: string; service: EsServiceId; provider: string; country: string; detail: string; remind: boolean }
 export interface EsRegular { id: string; ask: EsAsk; every: EsEvery; first: number; n: number; most: number; told: number | null; on: boolean }
 export interface EsReport { purchase: string; reason: string; at: number; answer_by: number; answer: "given_back" | "stands" | null }
+/** A balance the supplier shares: told under `line`, or bought by itself inside the person's own monthly limit. */
+export interface EsWatch { id: string; saved: EsSaved; line: number; buy: { offer: string | null; amount: number | null; most: number } | null; low: boolean }
+export interface EsBulkRow { detail: string; amount: number | null; for: string }
+export interface EsBulk { id: string; by: string; provider: string; service: EsServiceId; country: string; rows: EsBulkRow[]; total: number; fees: number; currency: string; state: "ready" | "sent"; purchases: string[] }
 export type EsBought = { purchase: string } | { refused: EsRefusal; signs?: EsSign[] } | { changed: EsQuote };
 const ES_DAY = 86400, ES_OVER = ["payment_failed", "stopped", "refunded"];
 
 export class LiveEssential {
-  readonly buys = new Map<string, EsPurchase>(); readonly quotes = new Map<string, EsQuote>(); saved: EsSaved[] = []; readonly regular: EsRegular[] = []; readonly reports = new Map<string, EsReport>(); readonly shares = new Map<string, Record<string, number>>();
+  readonly buys = new Map<string, EsPurchase>(); readonly quotes = new Map<string, EsQuote>(); saved: EsSaved[] = []; readonly regular: EsRegular[] = []; watches: EsWatch[] = []; readonly bulks: EsBulk[] = []; readonly reports = new Map<string, EsReport>(); readonly shares = new Map<string, Record<string, number>>();
   home: { payer: string; members: Record<string, number> } | null = null; private readonly answers = new Map<string, [number, string][]>(); private readonly keys = new Map<string, string>(); private readonly seen = new Map<string, { at: number; offers: readonly EsOffer[] }>(); private n = 0;
   /** `rate`: a live rate from the licensed exchange partner, or null where there is none. */
   constructor(readonly providers: readonly EsProvider[], readonly who: string, private readonly now: () => number, private readonly rate: (from: string, to: string, at: number) => EsRate | null = () => null, private readonly opts: { ready?: (service: EsServiceId, country: string) => boolean; may?: (feature: string) => boolean } = {}) {}
@@ -124,6 +128,35 @@ export class LiveEssential {
   setHome(members: Record<string, number>): void { if (this.who in members || Object.values(members).some((v) => !Number.isSafeInteger(v) || v < 0)) throw new Error("members"); this.plan("household_members"); this.home = { payer: this.who, members: { ...members } }; }
   month(who: string): number { const m = new Date(this.now() * 1000).toISOString().slice(0, 7); return [...this.buys.values()].filter((b) => b.who === who && b.state !== "approval" && !ES_OVER.includes(b.state) && new Date(b.at * 1000).toISOString().slice(0, 7) === m).reduce((s, b) => s + b.quote.total, 0); }
   homeAnswer(id: string, yes: boolean): void { const b = this.b(id); if (b.asks !== this.who) throw new Error("payer"); if (b.state === "approval") this.to(b, yes ? "waiting_payment" : "stopped"); }
+  watch(saved: string, line: number, buy: EsWatch["buy"] = null): string {
+    const s = this.saved.find((x) => x.id === saved); if (!s || !Number.isSafeInteger(line) || line <= 0 || (buy && (!Number.isSafeInteger(buy.most) || buy.most <= 0))) throw new Error("terms"); if (buy) this.plan("scheduled_payments");
+    const id = this.id("w"); this.watches = [...this.watches.filter((w) => w.saved.id !== saved), { id, saved: s, line, buy, low: false }]; return id;
+  }
+  unwatch(id: string): void { this.watches = this.watches.filter((w) => w.id !== id); }
+  /** The supplier's news of what is left. One crossing counts once, until the balance is above the line again. */
+  balance(id: string, left: number): "none" | "told" | "bought" | "ask" {
+    const w = this.watches.find((x) => x.id === id); if (!w) return "none"; const low = left < w.line, crossed = low && !w.low; w.low = low; if (!crossed) return "none"; if (!w.buy) return "told";
+    const q = this.quote({ provider: w.saved.provider, service: w.saved.service, country: w.saved.country, detail: w.saved.detail, offer: w.buy.offer, amount: w.buy.amount }); if ("refused" in q) return "ask";
+    const m = new Date(this.now() * 1000).toISOString().slice(0, 7), spent = [...this.buys.values()].filter((b) => b.watch === id && !ES_OVER.includes(b.state) && new Date(b.at * 1000).toISOString().slice(0, 7) === m).reduce((s, b) => s + b.quote.total, 0); if (spent + q.total > w.buy.most) return "ask";
+    const r = this.buy(q.id, `watch:${id}:${this.now()}`, { confirmed: q.must, stepped_up: true, for: w.saved.name }); if (!("purchase" in r)) return "ask"; this.buys.get(r.purchase)!.watch = id; return "bought";
+  }
+
+  // ---- many at once, for a business
+  /** Every row's own problem before anybody pays: the row's number from one, and why. */
+  bulkLook(provider: string, service: EsServiceId, rows: readonly EsBulkRow[]): { rows: [number, string][]; total: number; ok: boolean } {
+    const p = this.p(provider), rule = p.rule(service), kind = esService(service).detail;
+    return esBulkCheck(rows.map((r) => { const wrong = r.detail ? esDetailProblem(kind, r.detail, rule) : null, c = r.detail && !wrong ? p.check(service, r.detail) : null, n = r.amount; return { detail: r.detail, amount: n, currency: p.currency, why: wrong ?? (c && !c.ok ? c.why ?? "not_known" : n && ((rule.least && n < rule.least) || (rule.most && n > rule.most)) ? "amount" : null) }; }));
+  }
+  bulk(by: string, provider: string, service: EsServiceId, country: string, rows: readonly EsBulkRow[]): string {
+    this.plan("bulk_topups"); const c = this.bulkLook(provider, service, rows); if (!c.ok) throw new Error("rows"); const p = this.p(provider), id = this.id("b");
+    this.bulks.unshift({ id, by, provider, service, country, rows: rows.map((r) => ({ ...r })), total: c.total, fees: (p.rule(service).fee ?? 0) * rows.length, currency: p.currency, state: "ready", purchases: [] }); return id;
+  }
+  /** Approved by an owner or a manager who did not prepare it. Every row is its own purchase, so one that fails gives back only its own money. */
+  bulkApprove(id: string, by: string, role: string): string[] {
+    const x = this.bulks.find((b) => b.id === id); if (!x) throw new Error("bulk"); if (by === x.by || !(ESSENTIAL.bulk.may_approve as readonly string[]).includes(role)) throw new Error("someone_else"); if (x.state !== "ready") return x.purchases;
+    x.state = "sent"; x.rows.forEach((r, i) => { const q = this.quote({ provider: x.provider, service: x.service, country: x.country, detail: r.detail, amount: r.amount }); if ("refused" in q) return; const b = this.buy(q.id, `bulk:${id}:${i}`, { confirmed: q.must, stepped_up: true, for: r.for }); if ("purchase" in b) x.purchases.push(b.purchase); }); return x.purchases;
+  }
+  bulkDrop(id: string): void { const i = this.bulks.findIndex((b) => b.id === id && b.state === "ready"); if (i >= 0) this.bulks.splice(i, 1); }
   split(id: string, others: readonly string[]): Record<string, number> {
     const b = this.b(id), o = [...new Set(others)].filter((x) => x !== this.who).sort(), part = Math.floor(b.quote.total / (o.length + 1)); if (b.state !== "delivered" || !o.length || !part || this.shares.has(id)) throw new Error("not_now");
     const s = { [this.who]: b.quote.total - part * o.length, ...Object.fromEntries(o.map((x) => [x, part])) }; this.shares.set(id, s); return s;

@@ -459,7 +459,8 @@
     "driver",
     "brand_settings",
     "checks",
-    "own_apps"
+    "own_apps",
+    "buy_many"
    ],
    "reports": "reports",
    "automations": "automations",

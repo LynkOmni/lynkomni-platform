@@ -1530,6 +1530,15 @@
    ]
   },
   {
+   "id": "buy_many",
+   "blueprint": "85.4 (section 9, buying for many people)",
+   "service_section": 9,
+   "items": [
+    "es_many"
+   ],
+   "path": "/essential"
+  },
+  {
    "id": "own_apps",
    "blueprint": "112 (build section 11, LynkOps and LynkSuite)",
    "service_section": 11,

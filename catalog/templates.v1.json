@@ -493,6 +493,9 @@
   "own_apps": {
    "template": "list"
   },
+  "buy_many": {
+   "template": "list"
+  },
   "work_apps": {
    "template": "settings"
   },
