@@ -1345,3 +1345,18 @@ test("LynkProperty's pages: a place of one's own, then a labelled sample worked 
   put("place", H.places[0]!.id); const tom = H.leases.find((x) => x.tenants[0] === "Tom")!; act("open:nothing"); act(`open:${tom.id}`); clean("prp_rent"); act(`jcov:${tom.id}`); ok("ask"); const cv = v.prp.join.L.covers[0]!; act(`jsays:${cv.id}`); act(`jtake:${cv.id}`); ok("take"); assert.ok(!v.prp.join.L.covered(cv.id)); act(`jsays:${cv.id}`); assert.ok(v.prp.join.L.covered(cv.id)); clean("prp_rent");
   who("mia"); act("open:nothing"); for (const p of PRP_PAGES) clean(p);
 });
+
+test("LynkSchool's question bank: typed in a table, checked by somebody else, a quiz made, taken on screen, marked and confirmed", () => {
+  const v = view(), clean = (): string => { const h = v.draw("lynkschool", "sch_bank"); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/.{40}(MISSING:\w+|undefined|NaN).{20}/)?.[0]); return h; }, act = (a: string) => v.act(`of:sch:${a}`), put = (k: string, x: string) => v.input(`of:sch:f:${k}`, x), who = (x: string) => v.input("of:sch:who", x), ok = (x: string) => assert.ok(v.sch.note?.ok, `${x}: ${v.sch.note?.text}`), cell = (i: number, k: string, x: string) => v.input(`of:sch:bank:g:sb:${i}:${k}`, x);
+  act("sample"); const S = v.sch, B = S.bank.B, M = EN["sch_maths"]!; assert.ok(clean().includes(EN["sch_q_draft"]!));
+  // the sample: Ida's own words wait for the teacher; Tom is answering now
+  const p = B.papers[0]!, ida = B.sits[0]!; assert.equal(B.waiting(p.id).length, 1); who("ben"); put(`bg-${ida.learner}-${B.waiting(p.id)[0]!.question}`, "4"); act(`bank:give:${ida.learner}/${B.waiting(p.id)[0]!.question}`); assert.equal(S.note!.ok, false, "only the subject's teacher marks");
+  who("tia"); act(`bank:give:${ida.learner}/${B.waiting(p.id)[0]!.question}`); ok("give"); assert.equal(ida.points, 2 + 0 + 3 + 4); assert.ok(clean().includes("9 / 12"));
+  const tom = B.sits[1]!, sheet = B.sheet(p.id, tom.learner), pick = sheet.find((q) => q.kind === "one")!; act(`bank:press:${pick.id}:${B.question(pick.id)!.right![0]}`); assert.ok(clean().includes('aria-pressed="true"')); v.input(`of:sch:bankq:${sheet.find((q) => q.kind === "number")!.id}`, "2"); act("bank:hand:"); ok("hand"); assert.equal(tom.points, 2 + 0 + 3 + 0, "nothing written earns nothing and waits for nobody");
+  // a teacher types two questions, one of them without a right choice; the good one is saved and the other stays with its reason
+  put("bsub", M); clean(); cell(0, "bank", "Shapes"); cell(0, "text", "How many sides has a square?"); cell(0, "options", "3; 4; 5"); cell(0, "right", "2"); cell(0, "points", "30"); cell(1, "bank", "Shapes"); cell(1, "text", "And a triangle?"); cell(1, "options", "3; 4"); cell(1, "right", "7"); cell(1, "points", "30");
+  act("bank:save:"); assert.equal(S.note!.ok, false); const q = B.questions.at(-1)!; assert.deepEqual([q.text, q.right, q.ok], ["How many sides has a square?", [1], null]); assert.ok(clean().includes(EN["sch_why_question"]!)); act(`bank:check:${q.id}`); assert.equal(S.note!.text, EN["sch_why_own_q"]); who("ama"); act(`bank:check:${q.id}`); ok("check");
+  // the quiz must give exactly the points of the piece of work: 30 of 30
+  who("tia"); const w = S.E.works.find((x) => x.max === 30)!; put("bwork", w.id); put("bn-Shapes", "1"); assert.ok(clean().includes("30 / 30")); put("bmin", "20"); put("bday", "2026-11-23"); put("bfrom", "09:00"); put("bto", "12:00"); act("bank:make:"); ok("make"); assert.equal(B.papers.length, 2); clean();
+  act("bank:close:"); ok("close"); clean(); act(`bank:out:${q.id}`); ok("out"); assert.ok(!B.questions.some((x) => x.id === q.id && !x.retired));
+});

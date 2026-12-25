@@ -41085,7 +41085,7 @@
     "id": "help-legal_name_why",
     "topic": "how_to",
     "q": "Why does LynkOmni ask for my legal name?",
-    "a": "The law and licensed partners need to know who holds an account. Everyone else sees only your display name and username. Your legal name is kept in a protected vault. It is never shown on a public page, in search or in an advert.",
+    "a": "The law and licensed partners need to know who holds an account. Everyone else sees only your display name and username. Your legal name is kept in a protected vault. It is never shown on a public page, in search or in an ad.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -41148,7 +41148,7 @@
     "id": "help-fake_job",
     "topic": "how_to",
     "q": "How do I spot a fake job?",
-    "a": "A real employer never asks you to pay to get a job. Never send money, a PIN or a code for an interview, training or a uniform. Check the company's own website before you share your documents. If anyone asks for a fee, report the advert.",
+    "a": "A real employer never asks you to pay to get a job. Never send money, a PIN or a code for an interview, training or a uniform. Check the company's own website before you share your documents. If anyone asks for a fee, report the ad.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -41196,8 +41196,8 @@
    {
     "id": "help-ads_why",
     "topic": "how_to",
-    "q": "Why do I see adverts?",
-    "a": "Adverts help pay for the free plan. Paid plans have none. An advert matches the page you are on, not who you are. Each one is labelled, says why you see it and can be reported.",
+    "q": "Why do I see ads?",
+    "a": "Ads help pay for the free plan. Paid plans have none. An ad matches the page you are on, not who you are. Each one is labelled, says why you see it and can be reported.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -41252,14 +41252,14 @@
    {
     "id": "help-ad_report",
     "topic": "how_to",
-    "q": "How do I report an advert?",
-    "a": "Choose Report this ad under the advert and say why. When several different shops report the same advert, it stops until a person decides. The advertiser never learns who reported it.",
+    "q": "How do I report an ad?",
+    "a": "Choose Report this ad under the ad and say why. When several different shops report the same ad, it stops until a person decides. The advertiser never learns who reported it.",
     "source": "catalog/help.v1.json"
    },
    {
     "id": "help-ad_stopped",
     "topic": "how_to",
-    "q": "Why was my advert stopped?",
+    "q": "Why was my ad stopped?",
     "a": "A person found that it broke a rule. We tell you which one and why. You can ask once for another look, and a different person answers. If we asked for a change, send the new words and we look again.",
     "source": "catalog/help.v1.json"
    }

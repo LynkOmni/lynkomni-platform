@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "58eb2721610e0d25c5a8d2aa95715744f02dae83e7d075c41889935ad6b028af",
+ "source_sha256": "e6cfd3e1633e9491115f33bfd5a878c3454de875e8691c250ee8792764dd4584",
  "texts": {
   "th_all": "All",
   "th_answer": "Answer it",
@@ -121,7 +121,7 @@
   "trk_joined": "Shops joined",
   "trk_joining_ready": "Ready to start",
   "trk_joining_started": "Joining started",
-  "trk_k_advert_review": "Advert review",
+  "trk_k_advert_review": "Ad review",
   "trk_k_agent_request": "Service request",
   "trk_k_app_review": "App review",
   "trk_k_approval_route": "Approval",
@@ -149,7 +149,6 @@
   "trk_k_flight": "Flight",
   "trk_k_group_order": "Group order",
   "trk_k_held_payment": "Held payment",
-  "trk_k_home_repair": "Repair at home",
   "trk_k_invoice": "Invoice",
   "trk_k_joining": "Joining",
   "trk_k_journey": "Journey",
@@ -246,9 +245,6 @@
   "trk_rejected": "Not approved",
   "trk_renewed": "Renewed",
   "trk_repaid": "Repaid",
-  "trk_repair_done": "Work done",
-  "trk_repair_given": "Given to someone",
-  "trk_repair_time_agreed": "Time agreed",
   "trk_repairing": "Being repaired",
   "trk_report_decided": "Decided",
   "trk_requested": "Requested",
@@ -315,6 +311,10 @@
   "trk_waiting_provider": "Waiting for the provider",
   "trk_why_clash": "Two endings disagree",
   "trk_why_stuck": "Stuck",
-  "trk_why_waiting_on_customer": "Waiting for the customer"
+  "trk_why_waiting_on_customer": "Waiting for the customer",
+  "trk_k_home_repair": "Repair at home",
+  "trk_repair_done": "Work done",
+  "trk_repair_given": "Given to someone",
+  "trk_repair_time_agreed": "Time agreed"
  }
 }

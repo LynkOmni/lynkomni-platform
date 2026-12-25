@@ -3868,7 +3868,7 @@
    "id": "advert_review",
    "record": "LST",
    "ui_section": "8B",
-   "note": "A job or property advert's review before it goes live: sent, checked, live or returned with a reason."
+   "note": "A job or property ad's review before it goes live: sent, checked, live or returned with a reason."
   },
   {
    "id": "deposit_return",

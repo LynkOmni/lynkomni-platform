@@ -2,6 +2,15 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.448.0 (2026-12-25)
+Ads, never adverts.
+- Every screen, message and register now says ad or ads, as in LynkAds. A test refuses the old word from now on.
+
+## v0.447.0 (2026-12-25)
+One map everywhere: the rule and its list.
+- Every map in every service must be the full LynkMap with its five colours and the settings that fit the service. The list names 26 services linked to LynkMap and 6 more to link, each with its session and section.
+- A check stops a service from drawing a map of its own, and a build section cannot close while one of its maps is still plain. The shared map frame itself is built next.
+
 ## v0.446.0 (2026-12-25)
 Contract version 27.
 - The events say why a support ticket went where it went, that a booking moved, that a shared chat opened or ended and that two sides agreed, and what a school's staff phone writes without internet. No event says who, or anybody's words.
@@ -66,7 +75,7 @@ A faster account page, and screen checks that always finish.
 - The account page opens faster on slow phones: My learning, From your suppliers and Businesses you supply load right after the first screen, and the long footer is drawn just after it, in its own place.
 - LynkVote's two answers fit on a small phone in every language (Kinyarwanda was too wide).
 - A page always carries every word of the parts it loads later. This also brought back nine words the owner's view was missing.
-- GitHub shares the owner's view out over four of its typing checks, so none runs out of time, and downloads the code a second time when the first download is stuck.
+- GitHub shares the owner's view out over four of its typing checks, so none runs out of time, and downloads the code a second time when the first download is stuck. Three long checks moved to the parts that finish early.
 
 ## v0.433.1 (2026-12-25)
 The checks have everything the tests need.

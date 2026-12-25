@@ -20,7 +20,7 @@
   "TaskShared": {"area": "tasks", "join": "latest"},
   "HelpCalled": {"area": "safety", "join": "add"}
  },
- "never": ["money or a payment order", "a card number, PIN, password or code", "a private chat", "a health note", "a ballot", "a position of a person", "an advert"],
+ "never": ["money or a payment order", "a card number, PIN, password or code", "a private chat", "a health note", "a ballot", "a position of a person", "an ad"],
  "join_rule": "Every record is kept with who wrote it and in which order. Two devices that hold the same records show the same thing, whatever order they arrived in. Amounts add up; a step never goes back; of two values written without knowing of each other the later one shows and the other is flagged for a person, never thrown away.",
  "first": {"sos": 0, "alert": 1, "receipt": 1, "notice": 1, "record": 2, "batch": 3, "file": 4},
  "packet": {"hops": 8, "live_s": 604800, "sos_live_s": 86400, "copies": 4, "rule": "A packet passes at most 8 devices, is taken once by each, goes back to nobody it came from and ends after 7 days on other devices; the device that made it keeps it until the cloud answers. At most 4 devices carry one batch, so a busy street does not carry it a hundred times; the last copy still goes to a device that has the internet now."},
