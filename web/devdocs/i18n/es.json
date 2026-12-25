@@ -82,7 +82,7 @@
   "dc_key_2": "Nunca ponga una clave en código público ni en una aplicación que la gente instala. Una clave vista en público se detiene al momento.",
   "dc_kit_1": "Hay un kit para cada uno de estos lenguajes. No necesita ningún otro paquete.",
   "dc_kit_2": "El kit lo intenta de nuevo cuando se corta la conexión y nunca hace dos veces el mismo cambio.",
-  "dc_kit_3": "Sin internet, pon un cambio en la bandeja de salida. Se envía más tarde, en orden y una sola vez.",
+  "dc_kit_3": "Sin internet, ponga un cambio en la bandeja de salida. Se envía más tarde, en orden y una sola vez.",
   "dc_kit_4": "Use un kit en un servidor o una caja, nunca en una página o aplicación que tengan sus clientes. La clave es un secreto.",
   "dc_lim_1": "Cuando el estado es 429, espera tantos segundos como diga Retry-After.",
   "dc_lis_1": "Una lista muestra {page} registros a la vez. Para ver los siguientes, envía el número del último registro como after.",

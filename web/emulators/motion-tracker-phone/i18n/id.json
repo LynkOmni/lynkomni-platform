@@ -32,11 +32,6 @@
   "mtp_sc_title": "Apakah Anda aman?",
   "mtp_sc_wait": "Tidak ada internet: jawaban Anda terkirim begitu ada koneksi. Jika butuh bantuan sekarang, telepon seseorang.",
   "mtp_sent": "Posisi terkirim: {n}",
-  "mtp_start": "Mulai giliran saya",
-  "mtp_still": "Diam",
-  "mtp_stop": "Berhenti membagikan",
-  "mtp_why_shift": "Anda sedang tidak bertugas. Tidak ada yang disimpan.",
-  "title": "Ponsel pelacak LynkMotion",
   "mtp_so_ask": "Minta tolong sekarang",
   "mtp_so_call": "Jika Anda dalam bahaya, hubungi nomor darurat setempat.",
   "mtp_so_count": "Panggilan minta tolong Anda terkirim dalam {n} detik",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Kirim tanpa suara",
   "mtp_so_quiet_how": "Tanpa suara: tidak ada yang tampil di ponsel ini, dan tidak ada yang menelepon atau membalas.",
   "mtp_so_sent": "Panggilan minta tolong Anda sudah terkirim. Orang yang diberi tahu: {n}.",
-  "mtp_so_wait": "Tidak ada internet: panggilan minta tolong dikirim begitu ada koneksi. Jika bisa, telepon seseorang."
+  "mtp_so_wait": "Tidak ada internet: panggilan minta tolong dikirim begitu ada koneksi. Jika bisa, telepon seseorang.",
+  "mtp_start": "Mulai giliran saya",
+  "mtp_still": "Diam",
+  "mtp_stop": "Berhenti membagikan",
+  "mtp_why_shift": "Anda sedang tidak bertugas. Tidak ada yang disimpan.",
+  "title": "Ponsel pelacak LynkMotion"
  }
 }

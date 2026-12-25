@@ -32,11 +32,6 @@
   "mtp_sc_title": "Jesteś w bezpiecznym miejscu?",
   "mtp_sc_wait": "Brak internetu: odpowiedź zostanie wysłana, gdy tylko pojawi się połączenie. Jeśli potrzebujesz pomocy teraz, zadzwoń do kogoś.",
   "mtp_sent": "Wysłane pozycje: {n}",
-  "mtp_start": "Zacznij moją zmianę",
-  "mtp_still": "Stoi w miejscu",
-  "mtp_stop": "Przestań udostępniać",
-  "mtp_why_shift": "Nie jesteś na zmianie. Nic nie jest zapisywane.",
-  "title": "Telefon lokalizujący LynkMotion",
   "mtp_so_ask": "Poproś teraz o pomoc",
   "mtp_so_call": "Jeśli grozi ci niebezpieczeństwo, zadzwoń na lokalny numer alarmowy.",
   "mtp_so_count": "Twoje wezwanie pomocy zostanie wysłane za {n} s",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Wyślij po cichu",
   "mtp_so_quiet_how": "Po cichu: na tym telefonie nic nie widać i nikt nie oddzwania ani nie odpisuje.",
   "mtp_so_sent": "Twoje wezwanie pomocy zostało wysłane. Powiadomione osoby: {n}.",
-  "mtp_so_wait": "Brak internetu: wezwanie pomocy zostanie wysłane, gdy tylko pojawi się połączenie. Jeśli możesz, zadzwoń do kogoś."
+  "mtp_so_wait": "Brak internetu: wezwanie pomocy zostanie wysłane, gdy tylko pojawi się połączenie. Jeśli możesz, zadzwoń do kogoś.",
+  "mtp_start": "Zacznij moją zmianę",
+  "mtp_still": "Stoi w miejscu",
+  "mtp_stop": "Przestań udostępniać",
+  "mtp_why_shift": "Nie jesteś na zmianie. Nic nie jest zapisywane.",
+  "title": "Telefon lokalizujący LynkMotion"
  }
 }

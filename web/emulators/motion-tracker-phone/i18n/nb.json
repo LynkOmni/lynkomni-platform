@@ -32,11 +32,6 @@
   "mtp_sc_title": "Er du trygg?",
   "mtp_sc_wait": "Ikke internett: svaret sendes så snart det er forbindelse. Ring noen hvis du trenger hjelp nå.",
   "mtp_sent": "Sendte posisjoner: {n}",
-  "mtp_start": "Start vakten min",
-  "mtp_still": "Står stille",
-  "mtp_stop": "Stopp deling",
-  "mtp_why_shift": "Du er ikke på vakt. Ingenting lagres.",
-  "title": "LynkMotion sporingstelefon",
   "mtp_so_ask": "Be om hjelp nå",
   "mtp_so_call": "Er du i fare, ring det lokale nødnummeret.",
   "mtp_so_count": "Nødropet ditt sendes om {n} s",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Send det stille",
   "mtp_so_quiet_how": "Stille: ingenting vises på denne telefonen, og ingen ringer eller skriver tilbake.",
   "mtp_so_sent": "Nødropet ditt er sendt. Personer som har fått beskjed: {n}.",
-  "mtp_so_wait": "Ikke noe internett: nødropet sendes så snart det er forbindelse. Ring noen hvis du kan."
+  "mtp_so_wait": "Ikke noe internett: nødropet sendes så snart det er forbindelse. Ring noen hvis du kan.",
+  "mtp_start": "Start vakten min",
+  "mtp_still": "Står stille",
+  "mtp_stop": "Stopp deling",
+  "mtp_why_shift": "Du er ikke på vakt. Ingenting lagres.",
+  "title": "LynkMotion sporingstelefon"
  }
 }

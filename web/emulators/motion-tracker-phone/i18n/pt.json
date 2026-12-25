@@ -32,11 +32,6 @@
   "mtp_sc_title": "Está em segurança?",
   "mtp_sc_wait": "Sem internet: a sua resposta segue assim que houver ligação. Se precisa de ajuda agora, ligue a alguém.",
   "mtp_sent": "Posições enviadas: {n}",
-  "mtp_start": "Iniciar o meu turno",
-  "mtp_still": "Parado",
-  "mtp_stop": "Parar a partilha",
-  "mtp_why_shift": "Está fora do turno. Nada é guardado.",
-  "title": "Telefone localizador LynkMotion",
   "mtp_so_ask": "Pedir ajuda agora",
   "mtp_so_call": "Se estiver em perigo, ligue para o número de emergência local.",
   "mtp_so_count": "O seu pedido de socorro sai em {n} s",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Enviar em silêncio",
   "mtp_so_quiet_how": "Em silêncio: nada aparece neste telefone, e ninguém lhe liga nem escreve de volta.",
   "mtp_so_sent": "O seu pedido de socorro foi enviado. Pessoas avisadas: {n}.",
-  "mtp_so_wait": "Sem Internet: o seu pedido de socorro sai assim que houver ligação. Se puder, ligue a alguém."
+  "mtp_so_wait": "Sem Internet: o seu pedido de socorro sai assim que houver ligação. Se puder, ligue a alguém.",
+  "mtp_start": "Iniciar o meu turno",
+  "mtp_still": "Parado",
+  "mtp_stop": "Parar a partilha",
+  "mtp_why_shift": "Está fora do turno. Nada é guardado.",
+  "title": "Telefone localizador LynkMotion"
  }
 }

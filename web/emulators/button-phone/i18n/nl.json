@@ -14,7 +14,7 @@
   "bp_app_line": "{n}. Inloggen bij app ({count})",
   "bp_app_no": "{n}. Nee, dat ben ik niet",
   "bp_app_number": "Typ het getal op dat scherm: {numbers}",
-  "bp_app_x_fact": "Je weergavenaam",
+  "bp_app_x_fact": "Uw weergavenaam",
   "bp_birth_confirm": "Dag {d}, maand {m}, jaar {y}. Klopt dat?",
   "bp_birth_day": "Typ de dag waarop u bent geboren (1 tot 31):",
   "bp_birth_forget": "We controleren uw leeftijd en vergeten daarna de datum.",

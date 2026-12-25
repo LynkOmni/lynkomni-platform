@@ -32,11 +32,6 @@
   "mtp_sc_title": "Mbese uri amahoro?",
   "mtp_sc_wait": "Nta interineti: igisubizo cyawe kiragenda umuyoboro ukimara kuboneka. Niba ukeneye ubufasha ubu, hamagara umuntu.",
   "mtp_sent": "Aho wari hari hoherejwe: {n}",
-  "mtp_start": "Tangira akazi kanjye",
-  "mtp_still": "Irahagaze",
-  "mtp_stop": "Hagarika gusangiza",
-  "mtp_why_shift": "Nturi ku kazi. Nta kibikwa.",
-  "title": "Telefoni ikurikirana ya LynkMotion",
   "mtp_so_ask": "Saba ubufasha ubu",
   "mtp_so_call": "Niba uri mu kaga, hamagara nimero y'ubutabazi y'aho uri.",
   "mtp_so_count": "Ubusabe bwawe bw'ubufasha buroherezwa mu masegonda {n}",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Bwohereze bucece",
   "mtp_so_quiet_how": "Bucece: nta kintu kigaragara kuri iyi telefone, kandi nta muntu uguhamagara cyangwa ukwandikira.",
   "mtp_so_sent": "Ubusabe bwawe bw'ubufasha bwoherejwe. Abantu babimenyeshejwe: {n}.",
-  "mtp_so_wait": "Nta interineti: ubusabe bw'ubufasha bwoherezwa ihuzanzira rikiboneka. Niba ubishoboye, hamagara umuntu."
+  "mtp_so_wait": "Nta interineti: ubusabe bw'ubufasha bwoherezwa ihuzanzira rikiboneka. Niba ubishoboye, hamagara umuntu.",
+  "mtp_start": "Tangira akazi kanjye",
+  "mtp_still": "Irahagaze",
+  "mtp_stop": "Hagarika gusangiza",
+  "mtp_why_shift": "Nturi ku kazi. Nta kibikwa.",
+  "title": "Telefoni ikurikirana ya LynkMotion"
  }
 }

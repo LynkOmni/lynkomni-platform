@@ -32,11 +32,6 @@
   "mtp_sc_title": "Sind Sie in Sicherheit?",
   "mtp_sc_wait": "Kein Internet: Ihre Antwort geht raus, sobald eine Verbindung besteht. Wenn Sie jetzt Hilfe brauchen, rufen Sie jemanden an.",
   "mtp_sent": "Gesendete Standorte: {n}",
-  "mtp_start": "Meine Schicht beginnen",
-  "mtp_still": "Steht still",
-  "mtp_stop": "Teilen beenden",
-  "mtp_why_shift": "Sie sind nicht im Dienst. Nichts wird gespeichert.",
-  "title": "LynkMotion-Tracker-Telefon",
   "mtp_so_ask": "Jetzt um Hilfe bitten",
   "mtp_so_call": "Wenn Sie in Gefahr sind, rufen Sie den örtlichen Notruf an.",
   "mtp_so_count": "Ihr Hilferuf geht in {n} s hinaus",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Still senden",
   "mtp_so_quiet_how": "Still: Auf diesem Telefon ist nichts zu sehen, und niemand ruft oder schreibt zurück.",
   "mtp_so_sent": "Ihr Hilferuf ist gesendet. Informierte Personen: {n}.",
-  "mtp_so_wait": "Kein Internet: Ihr Hilferuf geht hinaus, sobald eine Verbindung besteht. Wenn Sie können, rufen Sie jemanden an."
+  "mtp_so_wait": "Kein Internet: Ihr Hilferuf geht hinaus, sobald eine Verbindung besteht. Wenn Sie können, rufen Sie jemanden an.",
+  "mtp_start": "Meine Schicht beginnen",
+  "mtp_still": "Steht still",
+  "mtp_stop": "Teilen beenden",
+  "mtp_why_shift": "Sie sind nicht im Dienst. Nichts wird gespeichert.",
+  "title": "LynkMotion-Tracker-Telefon"
  }
 }

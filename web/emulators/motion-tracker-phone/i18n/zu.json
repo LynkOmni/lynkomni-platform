@@ -32,11 +32,6 @@
   "mtp_sc_title": "Ingabe uphephile?",
   "mtp_sc_wait": "Ayikho i-inthanethi: impendulo yakho izohamba lapho nje kunokuxhumana. Uma udinga usizo manje, shayela othile ucingo.",
   "mtp_sent": "Izindawo ezithunyelwe: {n}",
-  "mtp_start": "Qala ishifu yami",
-  "mtp_still": "Imile",
-  "mtp_stop": "Yeka ukwabelana",
-  "mtp_why_shift": "Awukho emsebenzini. Akukho okugcinwayo.",
-  "title": "Ifoni yokulandelela ye-LynkMotion",
   "mtp_so_ask": "Cela usizo manje",
   "mtp_so_call": "Uma usengozini, shayela inombolo yezimo eziphuthumayo yendawo yakho.",
   "mtp_so_count": "Isicelo sakho sosizo sihamba emizuzwaneni engu-{n}",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Sithumele buthule",
   "mtp_so_quiet_how": "Buthule: akukho okuvela kule foni, futhi akekho okushayelayo noma okubhalelayo.",
   "mtp_so_sent": "Isicelo sakho sosizo sithunyelwe. Abantu abatsheliwe: {n}.",
-  "mtp_so_wait": "Ayikho i-inthanethi: isicelo sosizo sihamba lapho nje kuba nokuxhumana. Uma ukwazi, shayela othile."
+  "mtp_so_wait": "Ayikho i-inthanethi: isicelo sosizo sihamba lapho nje kuba nokuxhumana. Uma ukwazi, shayela othile.",
+  "mtp_start": "Qala ishifu yami",
+  "mtp_still": "Imile",
+  "mtp_stop": "Yeka ukwabelana",
+  "mtp_why_shift": "Awukho emsebenzini. Akukho okugcinwayo.",
+  "title": "Ifoni yokulandelela ye-LynkMotion"
  }
 }

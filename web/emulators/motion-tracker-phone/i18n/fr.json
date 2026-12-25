@@ -32,11 +32,6 @@
   "mtp_sc_title": "Êtes-vous en sécurité ?",
   "mtp_sc_wait": "Pas d'Internet : votre réponse part dès qu'une connexion existe. Si vous avez besoin d'aide maintenant, appelez quelqu'un.",
   "mtp_sent": "Positions envoyées : {n}",
-  "mtp_start": "Commencer mon service",
-  "mtp_still": "À l'arrêt",
-  "mtp_stop": "Arrêter le partage",
-  "mtp_why_shift": "Vous n'êtes pas en service. Rien n'est conservé.",
-  "title": "Téléphone traceur LynkMotion",
   "mtp_so_ask": "Demander de l'aide maintenant",
   "mtp_so_call": "Si vous êtes en danger, appelez votre numéro d'urgence local.",
   "mtp_so_count": "Votre appel à l'aide part dans {n} s",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "L'envoyer discrètement",
   "mtp_so_quiet_how": "Discrètement : rien ne s'affiche sur ce téléphone, et personne ne vous rappelle ni ne vous écrit.",
   "mtp_so_sent": "Votre appel à l'aide est envoyé. Personnes prévenues : {n}.",
-  "mtp_so_wait": "Pas d'Internet : votre appel à l'aide part dès qu'une connexion existe. Si vous le pouvez, appelez quelqu'un."
+  "mtp_so_wait": "Pas d'Internet : votre appel à l'aide part dès qu'une connexion existe. Si vous le pouvez, appelez quelqu'un.",
+  "mtp_start": "Commencer mon service",
+  "mtp_still": "À l'arrêt",
+  "mtp_stop": "Arrêter le partage",
+  "mtp_why_shift": "Vous n'êtes pas en service. Rien n'est conservé.",
+  "title": "Téléphone traceur LynkMotion"
  }
 }

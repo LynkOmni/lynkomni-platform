@@ -14,7 +14,7 @@
   "bp_app_line": "{n}. Entrar en una app ({count})",
   "bp_app_no": "{n}. Ese no soy yo",
   "bp_app_number": "Escriba el número de esa pantalla: {numbers}",
-  "bp_app_x_fact": "Tu nombre visible",
+  "bp_app_x_fact": "Su nombre visible",
   "bp_birth_confirm": "Día {d}, mes {m}, año {y}. ¿Es correcto?",
   "bp_birth_day": "Escriba el día en que nació (1 a 31):",
   "bp_birth_forget": "Comprobamos su edad y luego olvidamos la fecha.",

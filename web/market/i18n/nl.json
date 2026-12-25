@@ -306,7 +306,7 @@
   "mkd_pb_delete": "Mijn etalage verwijderen",
   "mkd_pb_delete_how": "Alle adressen van uw winkel werken nooit meer, en niemand anders kan de naam overnemen. Uw verkoopgegevens blijven bewaard.",
   "mkd_pb_delete_wait": "Kopers wachten nog op iets: {n}. Rond dat eerst af.",
-  "mkd_pb_deleted": "Je etalage is verwijderd.",
+  "mkd_pb_deleted": "Uw etalage is verwijderd.",
   "mkd_pb_feed": "Een productlijst delen",
   "mkd_pb_feed_how": "Winkelsites en apps kunnen uw artikelen, prijzen en voorraad vanaf één adres lezen.",
   "mkd_pb_full": "Volledige artikelen: {n} van {all}",

@@ -32,11 +32,6 @@
   "mtp_sc_title": "O e saogalemu?",
   "mtp_sc_wait": "Leai se initaneti: e alu lau tali pe a iai loa se fesoʻotaʻiga. Afai e te manaʻomia le fesoasoani nei, valaʻau i se tasi.",
   "mtp_sent": "Tulaga ua lafo: {n}",
-  "mtp_start": "Amata laʻu sifi",
-  "mtp_still": "O loʻo tu",
-  "mtp_stop": "Taofi le faʻasoa",
-  "mtp_why_shift": "E te lē o galue. E leai se mea e teuina.",
-  "title": "Telefoni tulituliloa a le LynkMotion",
   "mtp_so_ask": "Ole atu mo se fesoasoani nei",
   "mtp_so_call": "Afai o e i se tulaga lamatia, valaau le numera o faalavelave faafuaseʻi i lou nuʻu.",
   "mtp_so_count": "E alu atu lau valaau mo se fesoasoani i le {n} sekone",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Auina lemu atu",
   "mtp_so_quiet_how": "Lemu: e leai se mea e faʻaalia i lenei telefoni, ma e leai se tasi e toe valaau pe tusi mai.",
   "mtp_so_sent": "Ua auina atu lau valaau mo se fesoasoani. Tagata ua logoina: {n}.",
-  "mtp_so_wait": "E leai se initaneti: e alu atu lau valaau mo se fesoasoani pe a maua loa se fesoʻotaiga. A mafai, valaau i se tasi."
+  "mtp_so_wait": "E leai se initaneti: e alu atu lau valaau mo se fesoasoani pe a maua loa se fesoʻotaiga. A mafai, valaau i se tasi.",
+  "mtp_start": "Amata laʻu sifi",
+  "mtp_still": "O loʻo tu",
+  "mtp_stop": "Taofi le faʻasoa",
+  "mtp_why_shift": "E te lē o galue. E leai se mea e teuina.",
+  "title": "Telefoni tulituliloa a le LynkMotion"
  }
 }

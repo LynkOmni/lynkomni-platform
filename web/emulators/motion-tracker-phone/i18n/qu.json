@@ -32,11 +32,6 @@
   "mtp_sc_title": "¿Allinllachu kachkanki?",
   "mtp_sc_wait": "Mana internet kanchu: tinkiy kaptillanmi kutichisqayki rinqa. Kunan yanapayta munaspaykiqa pitapas waqyay.",
   "mtp_sent": "Apachisqa maypi kasqakuna: {n}",
-  "mtp_start": "Llamkay pachayta qallariy",
-  "mtp_still": "Sayachkan",
-  "mtp_stop": "Rakinakuyta sayachiy",
-  "mtp_why_shift": "Manam llamkay pachaykipichu kachkanki. Manam imapas waqaychakunchu.",
-  "title": "LynkMotion qatipana telefono",
   "mtp_so_ask": "Kunan yanapayta mañakuy",
   "mtp_so_call": "Sasachakuypi kaspaykiqa, llaqtaykipa usqay yanapay yupayninta waqyay.",
   "mtp_so_count": "Yanapay mañakusqayki {n} segundopi rinqa",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Upallalla apachiy",
   "mtp_so_quiet_how": "Upallalla: kay telefonopi manam imapas rikukunchu, manam pipas waqyasunkichu nitaq qillqasunkichu.",
   "mtp_so_sent": "Yanapay mañakusqayki apachisqañam. Willasqa runakuna: {n}.",
-  "mtp_so_wait": "Mana internet kanchu: tinkuy kaptinlla yanapay mañakuy rinqa. Atispaykiqa, pitapas waqyay."
+  "mtp_so_wait": "Mana internet kanchu: tinkuy kaptinlla yanapay mañakuy rinqa. Atispaykiqa, pitapas waqyay.",
+  "mtp_start": "Llamkay pachayta qallariy",
+  "mtp_still": "Sayachkan",
+  "mtp_stop": "Rakinakuyta sayachiy",
+  "mtp_why_shift": "Manam llamkay pachaykipichu kachkanki. Manam imapas waqaychakunchu.",
+  "title": "LynkMotion qatipana telefono"
  }
 }

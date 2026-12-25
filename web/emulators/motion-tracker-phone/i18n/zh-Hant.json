@@ -32,11 +32,6 @@
   "mtp_sc_title": "您安全嗎？",
   "mtp_sc_wait": "沒有網路：一有連線就會送出您的回答。如果現在就需要協助，請打電話給別人。",
   "mtp_sent": "已傳送的位置：{n}",
-  "mtp_start": "開始我的班次",
-  "mtp_still": "靜止",
-  "mtp_stop": "停止共享",
-  "mtp_why_shift": "您不在班次中。不保存任何內容。",
-  "title": "LynkMotion 定位手機",
   "mtp_so_ask": "立即求助",
   "mtp_so_call": "如果您有危險，請撥打當地緊急電話。",
   "mtp_so_count": "您的求助將在 {n} 秒後發出",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "靜默發送",
   "mtp_so_quiet_how": "靜默：這部手機上不顯示任何內容，也沒有人給您回電或回信。",
   "mtp_so_sent": "您的求助已發出。已通知的人數：{n}。",
-  "mtp_so_wait": "沒有網路：一有連線就會發出求助。如果可以，請打電話給別人。"
+  "mtp_so_wait": "沒有網路：一有連線就會發出求助。如果可以，請打電話給別人。",
+  "mtp_start": "開始我的班次",
+  "mtp_still": "靜止",
+  "mtp_stop": "停止共享",
+  "mtp_why_shift": "您不在班次中。不保存任何內容。",
+  "title": "LynkMotion 定位手機"
  }
 }

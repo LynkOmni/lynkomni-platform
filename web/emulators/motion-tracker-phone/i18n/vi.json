@@ -32,11 +32,6 @@
   "mtp_sc_title": "Bạn có an toàn không?",
   "mtp_sc_wait": "Không có internet: câu trả lời sẽ được gửi ngay khi có kết nối. Nếu cần giúp đỡ ngay, hãy gọi cho ai đó.",
   "mtp_sent": "Vị trí đã gửi: {n}",
-  "mtp_start": "Bắt đầu ca của tôi",
-  "mtp_still": "Đứng yên",
-  "mtp_stop": "Dừng chia sẻ",
-  "mtp_why_shift": "Bạn không trong ca. Không có gì được lưu.",
-  "title": "Điện thoại định vị LynkMotion",
   "mtp_so_ask": "Xin giúp đỡ ngay",
   "mtp_so_call": "Nếu bạn gặp nguy hiểm, hãy gọi số khẩn cấp tại địa phương.",
   "mtp_so_count": "Lời kêu cứu của bạn sẽ gửi sau {n} giây",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Gửi âm thầm",
   "mtp_so_quiet_how": "Âm thầm: không có gì hiện trên điện thoại này và không ai gọi hay nhắn lại.",
   "mtp_so_sent": "Lời kêu cứu của bạn đã được gửi. Số người được báo: {n}.",
-  "mtp_so_wait": "Không có Internet: lời kêu cứu sẽ gửi ngay khi có kết nối. Nếu có thể, hãy gọi cho ai đó."
+  "mtp_so_wait": "Không có Internet: lời kêu cứu sẽ gửi ngay khi có kết nối. Nếu có thể, hãy gọi cho ai đó.",
+  "mtp_start": "Bắt đầu ca của tôi",
+  "mtp_still": "Đứng yên",
+  "mtp_stop": "Dừng chia sẻ",
+  "mtp_why_shift": "Bạn không trong ca. Không có gì được lưu.",
+  "title": "Điện thoại định vị LynkMotion"
  }
 }

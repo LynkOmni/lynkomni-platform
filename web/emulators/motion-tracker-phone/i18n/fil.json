@@ -32,11 +32,6 @@
   "mtp_sc_title": "Ligtas ka ba?",
   "mtp_sc_wait": "Walang internet: aalis ang sagot mo kapag may koneksyon na. Kung kailangan mo ng tulong ngayon, tumawag sa isang tao.",
   "mtp_sent": "Mga posisyong naipadala: {n}",
-  "mtp_start": "Simulan ang shift ko",
-  "mtp_still": "Nakahinto",
-  "mtp_stop": "Ihinto ang pagbabahagi",
-  "mtp_why_shift": "Wala ka sa shift. Walang itinatago.",
-  "title": "Tracker na telepono ng LynkMotion",
   "mtp_so_ask": "Humingi ng tulong ngayon",
   "mtp_so_call": "Kung nasa panganib ka, tumawag sa lokal na numero ng emergency.",
   "mtp_so_count": "Aalis ang tawag mo ng saklolo sa loob ng {n} segundo",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Ipadala nang tahimik",
   "mtp_so_quiet_how": "Tahimik: walang makikita sa teleponong ito, at walang tatawag o susulat pabalik.",
   "mtp_so_sent": "Naipadala na ang tawag mo ng saklolo. Mga taong nasabihan: {n}.",
-  "mtp_so_wait": "Walang internet: aalis ang tawag ng saklolo kapag may koneksiyon na. Kung kaya mo, tumawag sa isang tao."
+  "mtp_so_wait": "Walang internet: aalis ang tawag ng saklolo kapag may koneksiyon na. Kung kaya mo, tumawag sa isang tao.",
+  "mtp_start": "Simulan ang shift ko",
+  "mtp_still": "Nakahinto",
+  "mtp_stop": "Ihinto ang pagbabahagi",
+  "mtp_why_shift": "Wala ka sa shift. Walang itinatago.",
+  "title": "Tracker na telepono ng LynkMotion"
  }
 }

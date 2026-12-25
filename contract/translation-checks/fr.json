@@ -192,9 +192,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "d4f8a3b77a0c85bf2de227f281531cb4aff598a83bb9c8ab95ff71971cfc6bf9",
-   "retranslated": 0,
-   "texts": 78
+   "fingerprint": "015152433d959fe63ed4ab8c14ab9511269150222b477eb3fd58cfb7e9ca33d0",
+   "retranslated": 4,
+   "texts": 82
   },
   "fields": {
    "checks": [
@@ -710,9 +710,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "5b9cd11f7119cf117d905512734f9a70f9e501647015a469aeb30100e8aef29c",
-   "retranslated": 0,
-   "texts": 119
+   "fingerprint": "4515cb763b5552cf8a8f3bee1070f4e89fb9cba7903733b1884e2a37489de9c8",
+   "retranslated": 126,
+   "texts": 245
   },
   "survey-page": {
    "checks": [

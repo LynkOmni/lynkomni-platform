@@ -32,11 +32,6 @@
   "mtp_sc_title": "Je, uko salama?",
   "mtp_sc_wait": "Hakuna intaneti: jibu lako litatumwa mara mtandao utakapopatikana. Ukihitaji msaada sasa, mpigie mtu simu.",
   "mtp_sent": "Maeneo yaliyotumwa: {n}",
-  "mtp_start": "Anza zamu yangu",
-  "mtp_still": "Imesimama",
-  "mtp_stop": "Acha kushiriki",
-  "mtp_why_shift": "Hauko zamuni. Hakuna kinachohifadhiwa.",
-  "title": "Simu ya ufuatiliaji ya LynkMotion",
   "mtp_so_ask": "Omba msaada sasa",
   "mtp_so_call": "Ukiwa hatarini, piga nambari ya dharura ya eneo lako.",
   "mtp_so_count": "Wito wako wa msaada utatumwa baada ya sekunde {n}",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Tuma kimyakimya",
   "mtp_so_quiet_how": "Kimyakimya: hakuna kinachoonekana kwenye simu hii, na hakuna anayekupigia wala kukuandikia.",
   "mtp_so_sent": "Wito wako wa msaada umetumwa. Watu walioambiwa: {n}.",
-  "mtp_so_wait": "Hakuna intaneti: wito wa msaada utatumwa mara mtandao utakapopatikana. Ukiweza, mpigie mtu simu."
+  "mtp_so_wait": "Hakuna intaneti: wito wa msaada utatumwa mara mtandao utakapopatikana. Ukiweza, mpigie mtu simu.",
+  "mtp_start": "Anza zamu yangu",
+  "mtp_still": "Imesimama",
+  "mtp_stop": "Acha kushiriki",
+  "mtp_why_shift": "Hauko zamuni. Hakuna kinachohifadhiwa.",
+  "title": "Simu ya ufuatiliaji ya LynkMotion"
  }
 }

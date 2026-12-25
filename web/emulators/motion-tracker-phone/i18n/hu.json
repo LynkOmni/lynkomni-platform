@@ -32,11 +32,6 @@
   "mtp_sc_title": "Biztonságban van?",
   "mtp_sc_wait": "Nincs internet: a válasz elindul, amint van kapcsolat. Ha most kell segítség, hívjon fel valakit.",
   "mtp_sent": "Elküldött helyzetek: {n}",
-  "mtp_start": "Műszakom indítása",
-  "mtp_still": "Áll",
-  "mtp_stop": "Megosztás leállítása",
-  "mtp_why_shift": "Nincs műszakban. Semmit sem őrzünk meg.",
-  "title": "LynkMotion nyomkövető telefon",
   "mtp_so_ask": "Segítséget kérek most",
   "mtp_so_call": "Ha veszélyben van, hívja a helyi segélyhívót.",
   "mtp_so_count": "A segélykérés {n} mp múlva elmegy",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Küldés csendben",
   "mtp_so_quiet_how": "Csendben: ezen a telefonon semmi sem látszik, és senki sem hívja vagy írja vissza.",
   "mtp_so_sent": "A segélykérés elment. Értesített emberek: {n}.",
-  "mtp_so_wait": "Nincs internet: a segélykérés azonnal elmegy, amint van kapcsolat. Ha tudja, hívjon fel valakit."
+  "mtp_so_wait": "Nincs internet: a segélykérés azonnal elmegy, amint van kapcsolat. Ha tudja, hívjon fel valakit.",
+  "mtp_start": "Műszakom indítása",
+  "mtp_still": "Áll",
+  "mtp_stop": "Megosztás leállítása",
+  "mtp_why_shift": "Nincs műszakban. Semmit sem őrzünk meg.",
+  "title": "LynkMotion nyomkövető telefon"
  }
 }

@@ -32,11 +32,6 @@
   "mtp_sc_title": "Är du i säkerhet?",
   "mtp_sc_wait": "Inget internet: ditt svar skickas så snart det finns en anslutning. Ring någon om du behöver hjälp nu.",
   "mtp_sent": "Skickade positioner: {n}",
-  "mtp_start": "Börja mitt pass",
-  "mtp_still": "Står still",
-  "mtp_stop": "Sluta dela",
-  "mtp_why_shift": "Du är inte i tjänst. Ingenting sparas.",
-  "title": "LynkMotion spårartelefon",
   "mtp_so_ask": "Be om hjälp nu",
   "mtp_so_call": "Ring det lokala nödnumret om du är i fara.",
   "mtp_so_count": "Ditt nödrop skickas om {n} s",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Skicka det tyst",
   "mtp_so_quiet_how": "Tyst: inget syns på den här telefonen, och ingen ringer eller skriver tillbaka.",
   "mtp_so_sent": "Ditt nödrop är skickat. Personer som har fått veta: {n}.",
-  "mtp_so_wait": "Inget internet: ditt nödrop skickas så fort det finns en anslutning. Ring någon om du kan."
+  "mtp_so_wait": "Inget internet: ditt nödrop skickas så fort det finns en anslutning. Ring någon om du kan.",
+  "mtp_start": "Börja mitt pass",
+  "mtp_still": "Står still",
+  "mtp_stop": "Sluta dela",
+  "mtp_why_shift": "Du är inte i tjänst. Ingenting sparas.",
+  "title": "LynkMotion spårartelefon"
  }
 }

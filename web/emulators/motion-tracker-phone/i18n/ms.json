@@ -32,11 +32,6 @@
   "mtp_sc_title": "Adakah anda selamat?",
   "mtp_sc_wait": "Tiada internet: jawapan anda dihantar sebaik sahaja ada sambungan. Jika perlukan bantuan sekarang, telefon seseorang.",
   "mtp_sent": "Kedudukan dihantar: {n}",
-  "mtp_start": "Mulakan syif saya",
-  "mtp_still": "Tidak bergerak",
-  "mtp_stop": "Henti berkongsi",
-  "mtp_why_shift": "Anda di luar syif. Tiada sebarang data disimpan.",
-  "title": "Telefon penjejak LynkMotion",
   "mtp_so_ask": "Minta bantuan sekarang",
   "mtp_so_call": "Jika anda dalam bahaya, hubungi nombor kecemasan tempatan.",
   "mtp_so_count": "Panggilan bantuan anda dihantar dalam {n} saat",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Hantar secara senyap",
   "mtp_so_quiet_how": "Secara senyap: tiada apa dipaparkan pada telefon ini, dan tiada siapa menelefon atau membalas.",
   "mtp_so_sent": "Panggilan bantuan anda telah dihantar. Orang yang diberitahu: {n}.",
-  "mtp_so_wait": "Tiada internet: panggilan bantuan dihantar sebaik sahaja ada sambungan. Jika boleh, telefon seseorang."
+  "mtp_so_wait": "Tiada internet: panggilan bantuan dihantar sebaik sahaja ada sambungan. Jika boleh, telefon seseorang.",
+  "mtp_start": "Mulakan syif saya",
+  "mtp_still": "Tidak bergerak",
+  "mtp_stop": "Henti berkongsi",
+  "mtp_why_shift": "Anda di luar syif. Tiada sebarang data disimpan.",
+  "title": "Telefon penjejak LynkMotion"
  }
 }

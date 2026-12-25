@@ -32,11 +32,6 @@
   "mtp_sc_title": "Güvende misiniz?",
   "mtp_sc_wait": "İnternet yok: cevabınız bağlantı kurulur kurulmaz gider. Şimdi yardıma ihtiyacınız varsa birini arayın.",
   "mtp_sent": "Gönderilen konumlar: {n}",
-  "mtp_start": "Vardiyamı başlat",
-  "mtp_still": "Duruyor",
-  "mtp_stop": "Paylaşmayı durdur",
-  "mtp_why_shift": "Vardiyada değilsiniz. Hiçbir şey saklanmıyor.",
-  "title": "LynkMotion takip telefonu",
   "mtp_so_ask": "Şimdi yardım iste",
   "mtp_so_call": "Tehlikedeyseniz yerel acil numarayı arayın.",
   "mtp_so_count": "Yardım çağrınız {n} sn içinde gidiyor",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Sessizce gönder",
   "mtp_so_quiet_how": "Sessizce: bu telefonda hiçbir şey görünmez ve kimse sizi aramaz ya da size yazmaz.",
   "mtp_so_sent": "Yardım çağrınız gönderildi. Haber verilen kişiler: {n}.",
-  "mtp_so_wait": "İnternet yok: yardım çağrınız bağlantı olur olmaz gider. Yapabiliyorsanız birini arayın."
+  "mtp_so_wait": "İnternet yok: yardım çağrınız bağlantı olur olmaz gider. Yapabiliyorsanız birini arayın.",
+  "mtp_start": "Vardiyamı başlat",
+  "mtp_still": "Duruyor",
+  "mtp_stop": "Paylaşmayı durdur",
+  "mtp_why_shift": "Vardiyada değilsiniz. Hiçbir şey saklanmıyor.",
+  "title": "LynkMotion takip telefonu"
  }
 }
