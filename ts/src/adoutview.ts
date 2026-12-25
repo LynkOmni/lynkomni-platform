@@ -3,30 +3,51 @@
  *  platforms answer in the cloud (services/ad_outside.py); on a page that is not in the cloud yet they are practice platforms. */
 import { adFormatMisses, adFormatRow, adFormatRows, adFormatStatus, adMayJoin, adPlanLimit, adPlatforms } from "./adformats.js";
 import type { AdBrief } from "./adformats.js";
-import { AdReach, adSplit, adTruth } from "./adreach.js";
+import { AD_GOALS, AD_KM, AD_LEAST, AD_OWN, adCampaignProblems, adPlatformOf, adShares, adSpot } from "./adcampaign.js";
+import type { AdCampaign, AdHours } from "./adcampaign.js";
+import { AdReach, adTruth } from "./adreach.js";
 import type { AdTruth } from "./adreach.js";
 import { AdStudio, adMediaHtml } from "./adstudio.js";
 import type { StudioLook } from "./adstudio.js";
 import { noticeHtml, summaryHtml } from "./errorbox.js";
 import type { Notice } from "./errorbox.js";
 
-export interface AdoLook extends StudioLook { money: (cents: number) => string; language: string }
-export interface AdoHost { online: () => boolean; plan: string; practice: boolean; later: (fn: () => void) => void; log: (type: string, payload: Record<string, unknown>) => void }
-interface AdoCamp { id: string; name: string; text: string; reach: AdReach; by: Record<string, string[]>; results: Record<string, number>; truth: AdTruth | null }
+export interface AdoLook extends StudioLook { money: (cents: number) => string; language: string; day: (day: number) => string; country: (code: string) => string }
+export interface AdoHost { today: () => number; countries: () => string[]; home: () => string; online: () => boolean; plan: string; practice: boolean; later: (fn: () => void) => void; log: (type: string, payload: Record<string, unknown>) => void }
+interface AdoCamp { id: string; name: string; text: string; reach: AdReach; by: Record<string, string[]>; results: Record<string, number>; truth: AdTruth | null; why: string[]; c?: AdCampaign; loss?: number }
 const ADO_FAM: Readonly<Record<string, string>> = { search: "adp_fam_search", answers: "adp_fam_answers", photo: "adp_photo", short: "adp_fam_short", video: "adp_video", cards: "adp_cards", shopping: "adp_fam_shopping", creators: "adp_fam_creators", messages: "adp_fam_messages", leads: "adp_fam_leads", interactive: "adp_fam_interactive", apps: "adp_fam_apps", banners: "adp_fam_banners", sound: "adp_fam_sound", world: "adp_fam_world" };
 const ADO_STATE: Readonly<Record<string, string>> = { queued: "adp_o_waits", sent: "adp_o_waits", confirmed: "adp_s_approved", failed: "adp_s_refused", stopped: "adp_o_stopped" };
+
+const ADO_GOAL: Readonly<Record<string, string>> = { seen: "adp_g_seen", visits: "adp_g_visits", messages: "adp_fam_messages", contacts: "adp_g_contacts", sales: "adp_sales", bookings: "adp_g_bookings", place: "adp_g_place", apps: "adp_g_apps" };
+/** Why an advert rests by itself (services/ad_automations.py); every reason but safety can be passed over by its owner. */
+const ADO_REST: Readonly<Record<string, string>> = { sold_out: "adp_w_sold_out", busy: "adp_w_busy", page: "adp_w_page", price: "adp_w_price", gone: "adp_w_gone", rights: "adp_w_rights", loss: "adp_w_loss", security: "adp_w_security" };
+const adoTime = (n: number): string => `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+const adoMinute = (v: string): number => { const m = /^(\d\d):(\d\d)$/.exec(v); return m ? Number(m[1]) * 60 + Number(m[2]) : -1; };
+const adoDay = (iso: string): number => { const m = Date.parse(`${iso}T00:00:00Z`); return Number.isFinite(m) ? Math.floor(m / 86_400_000) : -1; };
+const adoIso = (day: number): string => new Date(day * 86_400_000).toISOString().slice(0, 10);
 
 export class AdOut {
   accounts: string[] = []; camps: AdoCamp[] = []; open = ""; form = false; msg: Notice | null = null; wrong: { field: string; text: string }[] = [];
   name = ""; text = ""; head = ""; total = "50.00"; chosen: string[] = []; studio = new AdStudio("places"); private n = 0;
+  quick = false; goal = "visits"; where = ""; near = ""; km = ""; adults = false; timed = false; days: number[] = [0, 1, 2, 3, 4]; from = "08:00"; to = "18:00"; first = ""; last = ""; long = "7"; loss = "";
   constructor(private h: AdoHost, private cents: (v: string) => number) {}
+  private places(): string[] { return ["lynkomni", ...this.accounts]; }
+  private fresh(quick: boolean): void { const d = this.h.today(); this.quick = quick; this.form = true; this.chosen = this.places(); this.where = this.h.home(); this.first = adoIso(d); this.last = adoIso(d + 6); this.timed = false; this.near = this.km = this.loss = ""; this.total = quick ? "20.00" : "50.00"; }
+  /** What the form says now, as one campaign with one group. */
+  private made(): AdCampaign {
+    const d = this.h.today(), have = ["words", ...(this.studio.media()?.files.some((f) => !f.ms) ? ["photo"] : []), ...(this.studio.media()?.files.some((f) => f.ms) ? ["video"] : [])], ready = this.places().flatMap((k) => this.fit(k).ready), total = this.cents(this.total);
+    const formats = this.quick ? adSpot("visits", have, this.h.plan, this.accounts, this.accounts, total, AD_OWN.filter((f) => ready.includes(f))).filter((f) => ready.includes(f)) : ready.filter((f) => this.chosen.includes(adFormatRow(f).platform));
+    const hours: AdHours = !this.quick && this.timed ? [[[...this.days].sort(), adoMinute(this.from), adoMinute(this.to)]] : [], near = !this.quick && (this.near.trim() || this.km.trim()) ? { place: this.near.trim(), km: /^\d+$/.test(this.km.trim()) ? Number(this.km) : 0 } : null;
+    const start = this.quick ? d : adoDay(this.first), end = this.quick ? d + (/^\d+$/.test(this.long.trim()) ? Number(this.long) : 0) - 1 : adoDay(this.last);
+    return { name: this.quick ? [...this.text.trim()].slice(0, 40).join("") : this.name, goal: this.quick ? "visits" : this.goal, total, start, end, groups: [{ formats, weight: 1, hours, who: { countries: this.where ? [this.where] : [], ...(near ? { near } : {}), ...(this.adults ? { adults: true } : {}) } }] };
+  }
 
   brief(): AdBrief { const m = this.studio.media(), one = (v: string): string[] => (v.trim() ? [v.trim()] : []); return { files: (m?.files ?? []).map((f) => ({ w: f.w, h: f.h, ...(f.ms ? { ms: f.ms } : {}) })), words: { text: one(this.text), headline: one(this.head || this.text), description: one(this.text), long_headline: one(this.text), name: one(this.name), subject: one(this.head) }, products: [] }; }
   /** For one platform: the formats that are ready, and what would open more of them. */
   fit(k: string): { ready: string[]; more: string[] } {
     const b = this.brief(), ready: string[] = [], good = new Set<string>(), more = new Map<string, Set<string>>();
     for (const x of adFormatRows()) {
-      if (x.platform !== k || adFormatStatus(x.id, this.h.plan, [k], [k]) !== "open") continue;
+      if (x.platform !== k || (k === "lynkomni" && !AD_OWN.includes(x.id)) || adFormatStatus(x.id, this.h.plan, [k], [k]) !== "open") continue;
       const miss = adFormatMisses(x.id, b); if (!miss.length) { ready.push(x.id); good.add(x.family); continue; }
       const has = (f: (m: [string, string, number]) => boolean): boolean => miss.some(f);
       const need = has(([p]) => p === "products") ? "adp_products" : has(([, c]) => c === "video" || c === "short") ? "adp_video" : has(([p, c]) => p === "files" && c === "few") ? "adp_cards" : has(([p, c]) => p.startsWith("file") && (c === "none" || c === "small")) ? "adp_photo" : has(([p]) => p === "headline") ? "adp_o_head" : "adp_words";
@@ -37,7 +58,7 @@ export class AdOut {
   private join(k: string): void { if (k && !this.accounts.includes(k) && adMayJoin(this.h.plan, this.accounts)) { this.accounts.push(k); this.chosen.push(k); this.h.log("adplatform.connected", { platform: k }); } }
 
   // ---- drawing
-  private name_(k: string): string { return adPlatforms().find((x) => x.id === k)?.name ?? k; }
+  private name_(k: string): string { return adPlatforms().find((x) => x.id === adPlatformOf(k))?.name ?? k; }
   private btn(L: AdoLook, act: string, word: string, main = false): string { return `<button type="button" class="${main ? L.btn.primary : L.btn.secondary}" data-act="adp:${L.esc(act)}">${L.esc(L.t(word))}</button>`; }
   html(L: AdoLook): string {
     const c = this.camps.find((x) => x.id === this.open);
@@ -50,37 +71,66 @@ export class AdOut {
   }
   private list(L: AdoLook): string {
     const { t, esc } = L;
-    return `${this.h.practice ? `<p class="sv-note sv-sample">${esc(t("adp_o_practice"))}</p>` : ""}<p class="sv-note">${esc(t("adp_o_intro"))}</p><p class="sv-btns">${this.btn(L, "o_new", "adp_new", true)}</p>
-      ${this.camps.length ? `<ul class="sv-rows">${this.camps.map((c) => `<li><span class="sv-main"><span class="sv-nm" dir="auto" data-names="off">${esc(c.name)}</span><span class="sv-sub">${esc(L.money(this.spent(c)))} / ${esc(L.money(c.reach.total))} · <span data-names="off">${esc(Object.keys(c.by).map((k) => this.name_(k).split(",")[0]!).join(", "))}</span></span></span><button type="button" class="${L.btn.secondary}" data-act="adp:o_open:${c.id}" aria-label="${esc(`${t("adp_open")}: ${c.name}`)}">${esc(t("adp_open"))}</button></li>`).join("")}</ul>` : `<p class="sv-note">${esc(t("adp_none"))}</p>`}${this.accountsHtml(L)}`;
+    return `${this.h.practice ? `<p class="sv-note sv-sample">${esc(t("adp_o_practice"))}</p>` : ""}<p class="sv-note">${esc(t("adp_o_intro"))}</p><p class="sv-btns">${this.btn(L, "o_quick", "adp_q_new", true)}${this.btn(L, "o_new", "adp_new")}</p><p class="sv-note">${esc(t("adp_q_hint"))}</p>
+      ${this.camps.length ? `<ul class="sv-rows">${this.camps.map((c) => `<li><span class="sv-main"><span class="sv-nm" dir="auto" data-names="off">${esc(c.name)}</span><span class="sv-sub">${esc(L.money(this.spent(c)))} / ${esc(L.money(c.reach.total))}${c.why.length ? ` · <strong>${esc(t("adp_o_rests"))}</strong>` : ""} · <span data-names="off">${esc(Object.keys(c.by).map((k) => this.name_(k).split(",")[0]!).join(", "))}</span></span></span><button type="button" class="${L.btn.secondary}" data-act="adp:o_open:${c.id}" aria-label="${esc(`${t("adp_open")}: ${c.name}`)}">${esc(t("adp_open"))}</button></li>`).join("")}</ul>` : `<p class="sv-note">${esc(t("adp_none"))}</p>`}${this.accountsHtml(L)}`;
   }
   private spent(c: AdoCamp): number { return Object.values(c.reach.p).reduce((s, x) => s + x.spent, 0); }
   private one(L: AdoLook, c: AdoCamp): string {
     const { t, esc } = L, rows = Object.entries(c.reach.p), num = (n: number): string => new Intl.NumberFormat(L.locale).format(n), late = c.reach.stopping ? rows.filter(([, x]) => x.state !== "stopped" && x.state !== "failed").map(([k]) => this.name_(k)) : [], over = c.reach.stopping && !late.length, tr = c.truth;
-    return `<p class="sv-btns">${this.btn(L, "o_back", "adp_back")}</p><h2 dir="auto" data-names="off">${esc(c.name)}</h2><p class="ad-text" dir="auto" data-names="off">${esc(c.text)}</p><p><strong>${esc(t("adp_spent"))}: ${esc(L.money(this.spent(c)))} / ${esc(L.money(c.reach.total))}</strong></p><p class="sv-note">${esc(t("adp_o_most", { n: L.money(c.reach.total) }))}</p>
+    return `<p class="sv-btns">${this.btn(L, "o_back", "adp_back")}</p><h2 dir="auto" data-names="off">${esc(c.name)}</h2>${c.text === c.name ? "" : `<p class="ad-text" dir="auto" data-names="off">${esc(c.text)}</p>`}<p><strong>${esc(t("adp_spent"))}: ${esc(L.money(this.spent(c)))} / ${esc(L.money(c.reach.total))}</strong></p><p class="sv-note">${esc(t("adp_o_most", { n: L.money(c.reach.total) }))}</p>
+      ${over ? "" : c.why.map((w) => `${noticeHtml(t, { level: "info", text: t(ADO_REST[w]!) })}${w === "security" ? "" : `<p class="sv-btns"><button type="button" class="${L.btn.secondary}" data-act="adp:o_anyway:${w}">${esc(t("adp_anyway"))}</button></p>`}`).join("")}${c.c ? `<ul class="sv-rows">${this.facts(L, c.c)}${c.loss ? `<li><span class="sv-main"><span class="sv-nm">${esc(t("adp_loss"))}</span></span><span>${esc(L.money(c.loss))}</span></li>` : ""}</ul>` : ""}
       ${late.length ? noticeHtml(t, { level: "warning", text: t("adp_o_wait", { name: late.join(", ") }) }) : ""}
-      <ul class="sv-rows">${rows.map(([k, x]) => `<li><span class="sv-main"><span class="sv-nm" data-names="off">${esc(this.name_(k))}</span><span class="sv-sub">${esc(t(ADO_STATE[x.state]!))} · ${esc(L.money(x.spent))}${x.state === "stopped" ? "" : ` / ${esc(L.money(Math.max(x.has, x.asked ?? 0)))}`}</span><span class="sv-sub">${esc([...new Set((c.by[k] ?? []).map((f) => t(ADO_FAM[adFormatRow(f).family]!)))].join(", "))}</span></span><span class="ad-num"><strong>${num(c.results[k] ?? 0)}</strong> ${esc(t("adp_o_results"))}</span></li>`).join("")}</ul>
+      <ul class="sv-rows">${rows.map(([k, x]) => `<li><span class="sv-main"><span class="sv-nm" data-names="off">${esc(this.name_(k))}</span><span class="sv-sub">${esc(t(c.why.length && x.state === "confirmed" ? "adp_o_rests" : ADO_STATE[x.state]!))} · ${esc(L.money(x.spent))}${x.state === "stopped" ? "" : ` / ${esc(L.money(Math.max(x.has, x.asked ?? 0)))}`}</span><span class="sv-sub">${esc([...new Set((c.by[k] ?? []).map((f) => t(ADO_FAM[adFormatRow(f).family]!)))].join(", "))}</span></span><span class="ad-num"><strong>${num(c.results[k] ?? 0)}</strong> ${esc(t("adp_o_results"))}</span></li>`).join("")}</ul>
       ${tr ? `<p><strong>${esc(t("adp_o_truth", { n: num(tr.orders), m: num(tr.claimed) }))}</strong></p>` : ""}${over ? "" : `<p class="sv-btns">${c.reach.stopping ? "" : `<button type="button" class="${L.btn.secondary}" data-act="adp:o_stop">${esc(t("adp_o_stop"))}</button>`}</p>`}`;
   }
+  private dayName(L: AdoLook, d: number): string { return new Intl.DateTimeFormat(L.locale, { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 1 + d))); }
+  private facts(L: AdoLook, c: AdCampaign): string {
+    const g = c.groups[0]!, row = (word: string, v: string): string => `<li><span class="sv-main"><span class="sv-nm">${L.esc(L.t(word))}</span></span><span>${L.esc(v)}</span></li>`, h = g.hours[0];
+    return `${row("adp_goal", L.t(ADO_GOAL[c.goal]!))}${row("adp_who", [L.country(g.who.countries[0]!), ...(g.who.near ? [`${g.who.near.place}, ${new Intl.NumberFormat(L.locale, { style: "unit", unit: "kilometer" }).format(g.who.near.km)}`] : []), ...(g.who.adults ? [L.t("adp_adults")] : [])].join(" · "))}${h ? row("adp_hours", `${h[0].map((d) => this.dayName(L, d)).join(", ")} · ${adoTime(h[1])} – ${adoTime(h[2])}`) : ""}${row("adp_dates", `${L.day(c.start)} – ${L.day(c.end)}`)}`;
+  }
+  private quickHtml(L: AdoLook): string {
+    const { t, esc } = L, c = this.made(), box = (id: string, word: string, k: string, v: string, hint: string, mode: string): string => `<label class="sv-field" for="${id}"><span>${esc(t(word))}${k === "total" ? " ($)" : ""}</span><input class="text" id="${id}" data-in="adp:o_${k}" inputmode="${mode}" placeholder="${esc(hint)}" value="${esc(v)}" autocomplete="off"></label>`;
+    const fam = c.groups[0]!.formats.map((f) => `${this.name_(adFormatRow(f).platform)}: ${t(ADO_FAM[adFormatRow(f).family]!)}`);
+    return `<p class="sv-btns">${this.btn(L, "o_back", "adp_back")}</p><h2>${esc(t("adp_q_new"))}</h2><p class="sv-note">${esc(t("adp_q_hint"))}</p>
+      <label class="sv-field" for="adoText"><span>${esc(t("adp_words"))} (${esc(L.language)})</span><textarea id="adoText" rows="2" data-in="adp:o_text" data-draft="adp:o_text" placeholder="${esc(t("adp_x_bread"))}">${esc(this.text)}</textarea></label>${this.studio.html(L)}
+      ${box("adoTotal", "adp_all", "total", this.total, "20.00", "decimal")}${box("adoLong", "adp_days_n", "long", this.long, "7", "numeric")}
+      ${fam.length ? `<h3>${esc(t("adp_where"))}</h3><ul class="sv-rows">${fam.map((x) => `<li><span class="sv-main"><span class="sv-nm" data-names="off">${esc(x)}</span></span></li>`).join("")}</ul>` : ""}<p class="sv-btns">${this.btn(L, "o_send", "adp_send", true)}${this.btn(L, "o_more", "adp_edit")}</p>`;
+  }
+  private whoHtml(L: AdoLook): string {
+    const { t, esc } = L, box = (id: string, word: string, k: string, v: string, hint: string, type = "text", mode = ""): string => `<label class="sv-field" for="${id}"><span>${esc(t(word))}${k === "loss" ? " ($)" : ""}</span><input class="text" type="${type}" id="${id}" data-in="adp:o_${k}"${mode ? ` inputmode="${mode}"` : ""} placeholder="${esc(hint)}" value="${esc(v)}" autocomplete="off"></label>`;
+    const chip = (act: string, on: boolean, text: string): string => `<button type="button" class="${L.btn.secondary}" aria-pressed="${on}" data-act="adp:${act}">${esc(text)}</button>`;
+    return `<h3>${esc(t("adp_who"))}</h3><label class="sv-field" for="adoCountry"><span>${esc(t("adp_country"))}</span><select id="adoCountry" data-in="adp:o_where">${this.h.countries().map((c): [string, string] => [c, L.country(c)]).sort((a, b) => a[1].localeCompare(b[1], L.locale)).map(([c, n]) => `<option value="${c}"${c === this.where ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
+      ${box("adoNear", "adp_near", "near", this.near, t("adp_x_town"))}${box("adoKm", "adp_km", "km", this.km, "10", "text", "numeric")}<label class="ad-tick" for="adoAdults"><input type="checkbox" id="adoAdults" data-act="adp:o_adults"${this.adults ? " checked" : ""}><span class="sv-main"><span class="sv-nm">${esc(t("adp_adults"))}</span></span></label>
+      <h3>${esc(t("adp_hours"))}</h3><div class="sv-chips" role="group" aria-label="${esc(t("adp_hours"))}">${chip("o_timed:0", !this.timed, t("adp_always"))}${chip("o_timed:1", this.timed, t("adp_some_hours"))}</div>${this.timed ? `<div class="sv-chips" id="adoDays" tabindex="-1" role="group" aria-label="${esc(t("adp_dates"))}">${[0, 1, 2, 3, 4, 5, 6].map((d) => chip(`o_day:${d}`, this.days.includes(d), this.dayName(L, d))).join("")}</div>${box("adoFrom", "adp_from", "from", this.from, "08:00", "time")}${box("adoTo", "adp_until", "to", this.to, "18:00", "time")}` : ""}
+      ${box("adoFirst", "adp_first", "first", this.first, "", "date")}${box("adoLast", "adp_last", "last", this.last, "", "date")}${box("adoLoss", "adp_loss", "loss", this.loss, "10.00", "text", "decimal")}`;
+  }
   private formHtml(L: AdoLook): string {
+    if (this.quick) return this.quickHtml(L);
     const { t, esc } = L, input = (id: string, word: string, k: string, v: string, hint: string, money = false): string => `<label class="sv-field" for="${id}"><span>${esc(t(word))}${money ? " ($)" : ""}</span><input class="text" id="${id}" data-in="adp:o_${k}"${money ? ' inputmode="decimal"' : ""} placeholder="${esc(hint)}" value="${esc(v)}" autocomplete="off"></label>`;
     return `<p class="sv-btns">${this.btn(L, "o_back", "adp_back")}</p><h2>${esc(t("adp_new"))}</h2>${input("adoName", "adp_name", "name", this.name, t("adp_x_bread"))}
+      <label class="sv-field" for="adoGoal"><span>${esc(t("adp_goal"))}</span><select id="adoGoal" data-in="adp:o_goal">${AD_GOALS.map((g) => `<option value="${g}"${g === this.goal ? " selected" : ""}>${esc(t(ADO_GOAL[g]!))}</option>`).join("")}</select></label>
       <label class="sv-field" for="adoText"><span>${esc(t("adp_words"))} (${esc(L.language)})</span><textarea id="adoText" rows="2" data-in="adp:o_text" data-draft="adp:o_text" placeholder="${esc(t("adp_x_bread"))}">${esc(this.text)}</textarea></label>${input("adoHead", "adp_o_head", "head", this.head, t("adp_x_bread"))}
       ${this.studio.html(L)}${this.studio.media()?.files.length || this.text.trim() ? `<h3>${esc(t("adp_looks"))}</h3><aside class="ad-slot"><span class="ad-label">${esc(t("adp_sponsored"))}</span>${adMediaHtml(L, this.studio.media(), "square")}<p class="ad-text" dir="auto" data-names="off">${esc(this.text)}</p></aside>` : ""}
-      <h3>${esc(t("adp_where"))}</h3><ul class="sv-rows ad-where">${this.accounts.map((k) => { const f = this.fit(k), on = this.chosen.includes(k), fam = [...new Set(f.ready.map((x) => t(ADO_FAM[adFormatRow(x).family]!)))], id = `ado_${k}`;
+      <h3>${esc(t("adp_where"))}</h3><ul class="sv-rows ad-where">${this.places().map((k) => { const f = this.fit(k), on = this.chosen.includes(k), fam = [...new Set(f.ready.map((x) => t(ADO_FAM[adFormatRow(x).family]!)))], id = `ado_${k}`;
         return `<li><label class="ad-tick" for="${id}"><input type="checkbox" id="${id}" data-act="adp:o_pick:${k}"${on ? " checked" : ""}><span class="sv-main"><span class="sv-nm" data-names="off">${esc(this.name_(k))}</span>${fam.length ? `<span class="sv-sub">${esc(t("adp_o_ready"))}: ${esc(fam.join(", "))}</span>` : ""}${f.more.length ? `<span class="sv-sub">${esc(t("adp_o_needs", { name: f.more.map((n) => t(n)).join(", ") }))}</span>` : ""}</span></label></li>`; }).join("")}</ul>${this.accounts.length ? "" : this.accountsHtml(L)}
-      ${input("adoTotal", "adp_all", "total", this.total, "50.00", true)}<p class="sv-note">${esc(t("adp_o_move"))}</p><p class="sv-btns">${this.btn(L, "o_send", "adp_send", true)}${this.btn(L, "o_keep", "adp_keep")}</p>`;
+      ${this.whoHtml(L)}${input("adoTotal", "adp_all", "total", this.total, "50.00", true)}<p class="sv-note">${esc(t("adp_o_move"))}</p><p class="sv-btns">${this.btn(L, "o_send", "adp_send", true)}${this.btn(L, "o_keep", "adp_keep")}</p>`;
   }
 
   // ---- pressing and typing
   input(w: string, v: string): "redraw" | "typed" {
     if (w === "o_join") { this.join(v); return "redraw"; }
-    if (w === "o_name") this.name = v; else if (w === "o_text") this.text = v; else if (w === "o_head") this.head = v; else if (w === "o_total") this.total = v;
+    if (w === "o_name") this.name = v; else if (w === "o_text") this.text = v; else if (w === "o_head") this.head = v; else if (w === "o_total") this.total = v; else if (w === "o_goal") this.goal = v; else if (w === "o_near") this.near = v; else if (w === "o_km") this.km = v;
+    else if (w === "o_from") this.from = v; else if (w === "o_to") this.to = v; else if (w === "o_first") this.first = v; else if (w === "o_last") this.last = v; else if (w === "o_long") this.long = v; else if (w === "o_loss") this.loss = v; else if (w === "o_where") this.where = v;
     return "typed";
   }
   act(w: string, v: string, t: AdoLook["t"], money: (n: number) => string): boolean {
     const c = this.camps.find((x) => x.id === this.open); this.msg = null; this.wrong = [];
     if (w.startsWith("stu")) return this.studio.act(w, v);
-    if (w === "o_new") { this.form = true; this.chosen = [...this.accounts]; return true; }
+    if (w === "o_new" || w === "o_quick") { this.fresh(w === "o_quick"); return true; }
+    if (w === "o_more") { this.quick = false; this.name ||= [...this.text.trim()].slice(0, 40).join(""); return true; }
+    if (w === "o_adults") { this.adults = !this.adults; return true; }
+    if (w === "o_timed") { this.timed = v === "1"; return true; }
+    if (w === "o_day") { const d = Number(v); this.days = this.days.includes(d) ? this.days.filter((x) => x !== d) : [...this.days, d]; return true; }
     if (w === "o_back") { if (this.form) this.form = false; else this.open = ""; return true; }
     if (w === "o_open") { this.open = v; return true; }
     if (w === "o_pick") { this.chosen = this.chosen.includes(v) ? this.chosen.filter((x) => x !== v) : [...this.chosen, v]; return true; }
@@ -88,14 +138,19 @@ export class AdOut {
     if (!this.h.online()) { this.msg = { level: "error", text: t("offline"), how: t("adp_o_kept") }; return true; }
     if (w === "o_leave") { if (this.camps.some((x) => x.reach.p[v] && !["stopped", "failed"].includes(x.reach.p[v]!.state))) { this.msg = { level: "error", text: t("adp_o_running", { name: this.name_(v) }), how: t("adp_o_stop") }; return true; } this.accounts = this.accounts.filter((x) => x !== v); this.chosen = this.chosen.filter((x) => x !== v); this.h.log("adplatform.left", { platform: v }); return true; }
     if (w === "o_send") {
-      const total = this.cents(this.total), by: Record<string, string[]> = {}; for (const k of this.chosen) { const r = this.fit(k).ready; if (r.length) by[k] = r; }
-      if (!this.name.trim()) this.wrong.push({ field: "adoName", text: t("adp_e_name") }); if (!this.text.trim()) this.wrong.push({ field: "adoText", text: t("adp_e_words") });
+      const m = this.made(), g = m.groups[0]!, total = m.total, at: Readonly<Record<string, string>> = { name: "adoName", total: "adoTotal", start: this.quick ? "adoLong" : "adoFirst", end: this.quick ? "adoLong" : "adoLast", hours: "adoFrom", who: "adoNear" };
+      const say: Readonly<Record<string, () => string>> = { name: () => t("adp_e_name"), least: () => t("adp_e_least", { n: money(AD_LEAST) }), past: () => t("adp_e_past"), order: () => t(this.quick ? "adp_e_number" : "adp_e_order"), longest: () => t("adp_e_longest", { n: 366 }), hours: () => t("adp_e_hours"), near: () => t("adp_e_near", { a: AD_KM[0], b: AD_KM[1] }) };
+      if (!this.text.trim()) this.wrong.push({ field: "adoText", text: t("adp_e_words") });
       for (const [f, code] of this.studio.kind === "words" ? [] : this.studio.problems()) this.wrong.push({ field: this.studio.box(f, code), text: this.studio.why(t, f, code) });
-      if (!Object.keys(by).length) this.wrong.push({ field: this.accounts[0] ? `ado_${this.accounts[0]}` : "adpJoin", text: t("adp_e_platform") }); if (total < 100) this.wrong.push({ field: "adoTotal", text: t("adp_e_day", { n: money(100) }) });
+      for (const [, f, code] of adCampaignProblems(m, this.h.today())) if (say[code] && !(this.quick && code === "name")) this.wrong.push({ field: at[f]!, text: say[code]!() });
+      if (!g.formats.length && this.text.trim()) this.wrong.push({ field: this.quick ? "adoText" : "ado_lynkomni", text: t("adp_e_platform") });
+      if (this.loss.trim() && !this.quick && this.cents(this.loss) < 1) this.wrong.push({ field: "adoLoss", text: t("adp_e_least", { n: money(1) }) });
       if (this.wrong.length) return true;
-      const id = `out${++this.n}`, x: AdoCamp = { id, name: this.name.trim(), text: this.text.trim(), by, reach: new AdReach(total, adSplit(total, Object.fromEntries(Object.keys(by).map((k) => [k, 1])))), results: {}, truth: null };
+      const first = adShares(total, m.groups), by: Record<string, string[]> = Object.fromEntries(Object.keys(first).map((k) => [k, g.formats.filter((f) => adFormatRow(f).platform === adPlatformOf(k))]));
+      const id = `out${++this.n + 1}`, x: AdoCamp = { id, name: m.name.trim(), text: this.text.trim(), by, reach: new AdReach(total, first), results: {}, truth: null, why: [], c: m, ...(this.loss.trim() && !this.quick ? { loss: this.cents(this.loss) } : {}) };
       this.camps.unshift(x); this.form = false; this.open = id; this.name = this.text = this.head = ""; this.studio = new AdStudio("places"); this.msg = { level: "success", text: t("adp_o_sent") }; this.h.log("adreach.started", { campaign: id, platforms: Object.keys(by), total }); this.turn(x); return true;
     }
+    if (w === "o_anyway" && c && v !== "security") { c.why = c.why.filter((x) => x !== v); if (!c.why.length) c.reach.rest(false); this.h.log("adreach.awake", { campaign: c.id, why: v }); this.turn(c); return true; }
     if (w === "o_stop" && c) { c.reach.stop(); this.h.log("adreach.stopping", { campaign: c.id }); this.turn(c); return true; }
     return false;
   }
@@ -103,11 +158,13 @@ export class AdOut {
   private turn(c: AdoCamp): void { c.reach.ask(); const w = c.reach.waiting(); if (w.length && this.h.practice) this.h.later(() => { for (const k of w) c.reach.answer(k, true); if (c.reach.ask().length) this.turn(c); }); }
 
   /** A sample campaign that has run for a while. */
-  static sample(h: AdoHost, cents: (v: string) => number, words: string): AdOut {
+  static sample(h: AdoHost, cents: (v: string) => number, words: string, second = ""): AdOut {
     const o = new AdOut(h, cents); o.accounts = ["meta", "google", "tiktok"];
     const by = { meta: ["meta_feed", "meta_cards"], google: ["google_search", "google_demand"], tiktok: ["tiktok_feed"] }, r = new AdReach(30_000, { meta: 13_000, google: 10_000, tiktok: 7_000 }); r.ask(); for (const k of Object.keys(by)) r.answer(k, true);
     r.spent("meta", 8_450); r.spent("google", 5_120); r.spent("tiktok", 4_980);
     const orders = Array.from({ length: 58 }, (_, i) => ({ id: `o${i}`, by: i < 21 ? "meta" : i < 37 ? "google" : i < 42 ? "tiktok" : "", state: i % 29 === 3 ? "returned" : "confirmed" })), claims = { meta: 47, google: 33, tiktok: 24 };
-    o.camps = [{ id: "out0", name: words, text: words, reach: r, by, results: claims, truth: adTruth(orders, claims) }]; return o;
+    o.camps = [{ id: "out0", name: words, text: words, reach: r, by, results: claims, truth: adTruth(orders, claims), why: [], c: { name: words, goal: "sales", total: 30_000, start: h.today() - 6, end: h.today() + 8, groups: [{ formats: Object.values(by).flat(), weight: 1, hours: [[[0, 1, 2, 3, 4, 5], 360, 1200]], who: { countries: [h.home()] } }] } }];
+    const q = new AdReach(5_000, { meta: 5_000 }); q.ask(); q.answer("meta", true); q.spent("meta", 1_240); q.rest(); q.ask(); q.answer("meta", true);      // one that rests because the product is sold out
+    if (second) o.camps.push({ id: "out1", name: second, text: second, reach: q, by: { meta: ["meta_feed"] }, results: { meta: 11 }, truth: null, why: ["sold_out"] }); return o;
   }
 }

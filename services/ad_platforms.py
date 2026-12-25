@@ -6,6 +6,8 @@ Rules every connection keeps: the business's own account at the platform is used
 LynkOmni pays nothing and holds nothing; every request carries a key and the same key never does a thing twice; only the platform's own
 answer counts; a refusal comes back as a reason code; nothing about a customer is sent; keys are kept only as references."""
 
+from core.ad_campaign import C
+
 
 class AdPlatformDown(Exception):
     """No answer. The request may or may not have arrived: the same key is asked again."""
@@ -34,7 +36,7 @@ class LynkOmniPlaces(AdPlatform):
     """LynkOmni's own places in the same campaign: the shared budget covers search results, screens, receipts and the rest beside the outside
     platforms. It asks services/ad_sales.py, which keeps every rule of its own: a person looks first, only seen adverts cost, never one cent
     over. extra: what LynkOmni's places need beside the words: {category, countries, start, end, lang, media, licensed}."""
-    STREAM = {"lynk_listing": "listings", "lynk_words": "listings", "lynk_photo": "places", "lynk_video": "places", "lynk_cards": "places", "lynk_screen": "screens", "lynk_receipt": "receipts"}
+    STREAM = C["own"]                                                                # format -> stream of catalog/ad-sales.v1.json
 
     def __init__(self, sales): self.sales, self.camps, self.done, self.per_cent = sales, {}, {}, [1, 1]
     def join(self, org, account_ref): return {"ok": True, "currency": "USD", "per_cent": [1, 1]}

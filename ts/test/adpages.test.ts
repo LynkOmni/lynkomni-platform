@@ -43,7 +43,7 @@ test("every platform: what fits, what is missing, one budget, stopped everywhere
   assert.match(h, /\$185\.50 \/ \$300\.00/);                                                  // 84.50 + 51.20 + 49.80
   act("adp:o_stop"); assert.ok(Object.values(o.camps[0]!.reach.p).every((x) => x.state === "stopped")); act("adp:o_back");
   p.input("adp:o_join", "x"); assert.deepEqual(o.accounts, ["meta", "google", "tiktok", "x"]);
-  act("adp:o_new"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoName", "adoText", "ado_meta"]);
+  act("adp:o_new"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoText", "adoName"]);
   p.input("adp:o_name", "Bread"); p.input("adp:o_text", "Fresh bread every morning");
   assert.deepEqual(o.fit("google").ready.includes("google_search"), true); assert.deepEqual(o.fit("tiktok").ready, []);
  
@@ -51,7 +51,23 @@ test("every platform: what fits, what is missing, one budget, stopped everywhere
   assert.ok(o.fit("meta").ready.includes("meta_feed")); assert.deepEqual(o.fit("tiktok").more, ["adp_video", "adp_cards", "adp_products"]);
   p.input("adp:o_total", "0.99"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoTotal"]);
   p.input("adp:o_total", "100"); act("adp:o_send"); const c = o.camps[0]!;
-  assert.deepEqual(Object.fromEntries(Object.entries(c.reach.p).map(([k, x]) => [k, x.has])), { meta: 3333, google: 3334, x: 3333 });   // the odd cent goes to the first by name
+  assert.deepEqual(Object.fromEntries(Object.entries(c.reach.p).map(([k, x]) => [k, x.has])), { lynkomni: 2500, meta: 2500, google: 2500, x: 2500 });   // LynkOmni's own places are in the same budget
+  assert.equal(o.camps.length, 3);
+});
+test("a campaign: its goal, hours, area and days are said back, and what is wrong is named with its box", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_new"); p.input("adp:o_name", "Bread"); p.input("adp:o_text", "Fresh bread every morning");
+  p.input("adp:o_goal", "place"); p.input("adp:o_near", "Huye"); p.input("adp:o_km", "81"); act("adp:o_timed:1"); for (const d of [0, 1, 2, 3, 4]) act(`adp:o_day:${d}`);
+  p.input("adp:o_last", "2020-01-01"); p.input("adp:o_loss", "x"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoLast", "adoFrom", "adoNear", "adoLoss"]);
+  p.input("adp:o_km", "12"); act("adp:o_day:5"); p.input("adp:o_from", "22:00"); p.input("adp:o_to", "02:00"); p.input("adp:o_last", o.first); p.input("adp:o_loss", "15"); act("adp:o_send"); assert.deepEqual(o.wrong, []);
+  const c = o.camps[0]!; assert.deepEqual([c.c!.goal, c.c!.groups[0]!.hours, c.c!.groups[0]!.who.near, c.loss], ["place", [[[5], 1320, 120]], { place: "Huye", km: 12 }, 1500]);
+  assert.match(p.html(L), /Huye, 12/); assert.match(p.html(L), /22:00 – 02:00/);
+});
+test("the quick advert picks our own places first, and a resting advert says why and goes on when its owner says so", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_quick"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoText"]);
+  p.input("adp:o_text", "Fresh bread every morning"); p.input("adp:o_long", "0"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.text), ["adp_e_number"]);
+  p.input("adp:o_long", "3"); p.input("adp:o_total", "5"); act("adp:o_send"); const c = o.camps[0]!; assert.deepEqual(Object.entries(c.reach.p).map(([k, x]) => [k, x.has]), [["lynkomni", 500]]); assert.equal(c.c!.end - c.c!.start, 2);
+  act("adp:o_back"); act("adp:o_open:out1"); assert.match(p.html(L), /adp_w_sold_out/); const r = o.camps.find((x) => x.id === "out1")!; assert.equal(r.reach.p["meta"]!.has, 1240);
+  act("adp:o_anyway:sold_out"); assert.deepEqual([r.why, r.reach.p["meta"]!.has], [[], 5000]); assert.doesNotMatch(p.html(L), /adp_w_sold_out/);
 });
 test("the studio: a photo is cut for each place, and only what is wrong is said", () => {
   const { p, act } = make(); act("adp:new"); p.input("adp:stream", "screens"); act("adp:stu_kind:photo"); assert.deepEqual(p.studio.problems(), [["files", "file"]]);

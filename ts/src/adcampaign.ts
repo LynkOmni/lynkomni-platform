@@ -8,7 +8,8 @@ export type AdHours = [number[], number, number][];
 export interface AdWho { countries: string[]; near?: { place: string; km: number } | null; languages?: string[]; adults?: boolean }
 export interface AdGroup { name?: string; formats: string[]; weight: number; hours: AdHours; who: AdWho }
 export interface AdCampaign { name: string; goal: string; total: number; start: number; end: number; groups: AdGroup[] }
-const ADC = AD_FORMATS.campaign as unknown as { who: string[]; km: [number, number]; least: number; spot_each: number; longest: number; groups: number; own_first: string[] };
+const ADC = AD_FORMATS.campaign as unknown as { who: string[]; km: [number, number]; least: number; spot_each: number; longest: number; groups: number; own_first: string[]; own: Record<string, string> };
+export const AD_OWN: readonly string[] = Object.keys(ADC.own);
 export const AD_LEAST = ADC.least, AD_KM = ADC.km, AD_GOALS: readonly string[] = Object.keys(AD_FORMATS.goals);
 
 export const adKey = (platform: string, n: number): string => (n ? `${platform}.${n + 1}` : platform);

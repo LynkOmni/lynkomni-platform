@@ -183,5 +183,5 @@ export function sampleAdverts(h: AdpHost, lang: string, words: { bread: string; 
   const counts: Record<string, AdpCount> = { ad1: { seen: 4_210, clicks: Object.values(days).reduce((n, d) => n + d[0], 0), sales: null, days } };
   D.close_month(h.org, "sample", { ad1: Math.floor(adSpent(D.ads.get("ad1")!, days) / 2000) }, at - 3 * 1440);
   const p = new AdPages(D, counts, h);
-  p.outside = AdOut.sample({ online: h.online, plan: "pro", practice: true, later: h.later, log: h.log }, adpCents, words.bread); return p;
+  p.outside = AdOut.sample({ online: h.online, plan: "pro", practice: true, later: h.later, log: h.log, today: () => Math.floor(h.at() / 1440), home: h.home, countries: () => Object.keys(h.countries()).filter((c) => h.countries()[c]!.on) }, adpCents, words.bread, words.beds); return p;
 }
