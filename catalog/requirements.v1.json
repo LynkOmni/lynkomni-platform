@@ -16408,7 +16408,7 @@
   {
    "id": "NTF-08",
    "title": "A stolen phone reads nothing",
-   "does": "The thief sees a locked phone whose owner chose \"full\" for everything. Of the 205 kinds none that is sensitive shows its words, and every alert shows only its level.",
+   "does": "The thief sees a locked phone whose owner chose \"full\" for everything. Of all kinds in the register none that is sensitive shows its words, and every alert shows only its level.",
    "products": [
     "lynkchat"
    ],
@@ -16421,7 +16421,7 @@
   {
    "id": "NTF-09",
    "title": "The shared till shows nothing personal",
-   "does": "On a shared device all 205 kinds show no words when locked, except the danger alerts' level.",
+   "does": "On a shared device every kind shows no words when locked, except the danger alerts' level.",
    "products": [
     "lynkchat"
    ],
@@ -16447,7 +16447,7 @@
   {
    "id": "NTF-11",
    "title": "The board meeting on a shared screen",
-   "does": "While the screen is shown to others all 205 kinds hide their words; danger still says its level.",
+   "does": "While the screen is shown to others every kind hides its words; danger still says its level.",
    "products": [
     "lynkchat"
    ],
@@ -16499,7 +16499,7 @@
   {
    "id": "NTF-15",
    "title": "A vote never becomes a live line",
-   "does": "Of LynkOmni's 59 trackers exactly 6 may be live lines; a vote, a pay-out and a safety report never are.",
+   "does": "Of LynkOmni's trackers (59 on 25 December 2026) exactly 6 may be live lines; a vote, a pay-out and a safety report never are.",
    "products": [
     "lynkchat"
    ],
@@ -16876,7 +16876,7 @@
   {
    "id": "NTF-44",
    "title": "Every function and link answers and nothing costs",
-   "does": "205 messages + 321 automations + 109 LynkAssist skills (105 and the 4 of NOTICE) + 59 trackers + the pop-ups: each answers 9 questions; each of the 163 links says tells, tells quietly or tells nobody and why.",
+   "does": "At least 205 messages + 321 automations + 109 LynkAssist skills (105 and the 4 of NOTICE) + 59 trackers + the pop-ups: each answers 9 questions; each of the 163 links says tells, tells quietly or tells nobody and why.",
    "products": [
     "lynkchat"
    ],
